@@ -24,7 +24,7 @@ namespace {
 // Struct_140261490_lVar4b: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_140261490_lVar4b {
     unsigned char _pad_0[0x40];
-    unsigned char unk40[0x8];  // 40  src: SHAPE (embedded object: address only)
+    unsigned char model[0x8];  // 40  src: SHAPE (embedded object: address only); name src: GUESS (low)
 };
 static_assert(sizeof(Struct_140261490_lVar4b) == 0x48, "Struct_140261490_lVar4b layout");
 }
@@ -79,7 +79,7 @@ namespace {
 // Struct_140261490_lVar4: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_140261490_lVar4 {
     unsigned char _pad_0[0x20];
-    void* unk20;  // 20
+    void* modelHolder;  // 20  src: GUESS (low)
 };
 static_assert(sizeof(Struct_140261490_lVar4) == 0x28, "Struct_140261490_lVar4 layout");
 }
@@ -98,7 +98,7 @@ namespace {
 // Struct_140261490_obj: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_140261490_obj {
     unsigned char _pad_0[0x20];
-    void* unk20;  // 20
+    void* queueModels;  // 20  src: GUESS (low)
 };
 static_assert(sizeof(Struct_140261490_obj) == 0x28, "Struct_140261490_obj layout");
 }
@@ -532,8 +532,8 @@ void BGSExplosion::QueueModelsImpl(void* queuedCollection /* src: GUESS (low) */
     }
     Struct_140261490_lVar4* subObjectRef = (Struct_140261490_lVar4*)explosionView->subObjectRef;
     if (subObjectRef != nullptr) {
-        Struct_140261490_obj* obj = (Struct_140261490_obj*)*(void***)&subObjectRef->unk20;
-        ((void (*)(void*, void*, unsigned int, void*))obj->unk20)(&subObjectRef->unk20, queuedCollection, ioPriority, queuedFileRef);
+        Struct_140261490_obj* obj = (Struct_140261490_obj*)*(void***)&subObjectRef->modelHolder;
+        ((void (*)(void*, void*, unsigned int, void*))obj->queueModels)(&subObjectRef->modelHolder, queuedCollection, ioPriority, queuedFileRef);
     }
     Struct_140261490_lVar4b* lVar4b = (Struct_140261490_lVar4b*)pWaterExplosion;
     if (lVar4b != nullptr) {
@@ -541,7 +541,7 @@ void BGSExplosion::QueueModelsImpl(void* queuedCollection /* src: GUESS (low) */
         local[1] = 3;
         local[2] = 0x1010001;
         void** collectionHandle = (void**)BSAutoQueuedResourceCollection_arrow_b3120(queuedCollection);
-        TESModelDB_TESQueuedHandles_AddRequest(*collectionHandle, &lVar4b->unk40, local);
+        TESModelDB_TESQueuedHandles_AddRequest(*collectionHandle, &lVar4b->model, local);
     }
 }
 

@@ -15,9 +15,9 @@ namespace {
 // Struct_14057db00_gfxVal: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_14057db00_gfxVal {
     unsigned char _pad_0[0x8];
-    unsigned int unk08;  // 08
+    unsigned int valueType;  // 08  src: GUESS (medium)
     unsigned char _pad_C[0x4];
-    unsigned char unk10[0x8];  // 10  src: SHAPE (embedded object: address only)
+    unsigned char stringValue[0x8];  // 10  src: SHAPE (embedded object: address only); name src: GUESS (medium)
 };
 static_assert(sizeof(Struct_14057db00_gfxVal) == 0x18, "Struct_14057db00_gfxVal layout");
 }
@@ -88,11 +88,11 @@ extern "C" void sub_14057db00(Struct_14057db00_gfxVal* gfxVal, char optIn) {
 
     QuickAccountData acc;
 
-    const char** strSlot = (const char**)&gfxVal->unk10;
-    const char* s1 = ((gfxVal->unk08 >> 6) & 1) ? *(const char**)(*strSlot) : *strSlot;
+    const char** strSlot = (const char**)&gfxVal->stringValue;
+    const char* s1 = ((gfxVal->valueType >> 6) & 1) ? *(const char**)(*strSlot) : *strSlot;
     BSString_Set_0d710((BSStr*)g_LoginMenu_ResetGlobals_pBSStr_2, s1, 0);
 
-    if ((gfxVal->unk08 >> 6) & 1) {
+    if ((gfxVal->valueType >> 6) & 1) {
         strSlot = (const char**)(*strSlot);
     }
     BSString_Set_0d710((BSStr*)&acc, *strSlot, 0);

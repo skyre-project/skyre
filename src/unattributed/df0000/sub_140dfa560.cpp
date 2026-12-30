@@ -8,9 +8,9 @@ struct GStringBuffer;
 namespace {
 // Struct_140dfa560_obj: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_140dfa560_obj {
-    unsigned long long unk00;           // 00
-    volatile long unk08;                // 08
-    unsigned char unk0C[0x4];           // 0C  src: SHAPE (embedded object: address only)
+    unsigned long long lengthAndFlags;           // 00  src: GUESS (medium)
+    volatile long refCount;                // 08  src: GUESS (medium)
+    unsigned char text[0x4];           // 0C  src: SHAPE (embedded object: address only); name src: GUESS (medium)
 };
 static_assert(sizeof(Struct_140dfa560_obj) == 0x10, "Struct_140dfa560_obj layout");
 }
@@ -33,7 +33,7 @@ extern "C" void sub_140dfa560(int* list /* src: GUESS (low) */, Opaque_140dfa560
         if (0 < list[0]) {
             do {
                 Struct_140dfa560_obj* obj = (Struct_140dfa560_obj*)(tagged & ~3ULL);  // strip tag bits
-                Scaleform_StringBuffer_AppendString((GStringBuffer*)(list + 2), obj->unk0C, obj->unk00 & 0x7fffffffffffffffULL);
+                Scaleform_StringBuffer_AppendString((GStringBuffer*)(list + 2), obj->text, obj->lengthAndFlags & 0x7fffffffffffffffULL);
                 i = i + 1;
             } while (i < list[0]);
         }
@@ -41,7 +41,7 @@ extern "C" void sub_140dfa560(int* list /* src: GUESS (low) */, Opaque_140dfa560
         Scaleform_StringBuffer_AppendString((GStringBuffer*)(list + 2), Table_Scaleform_Render_Text_StyledText_ParseHtmlImpl_wchar_t, 0xffffffffffffffffULL);
         Struct_140dfa560_obj* obj = (Struct_140dfa560_obj*)(tagged & ~3ULL);  // src: GUESS (medium) object to release
         // Drop the reference; last owner hands the object to the manager's release slot.
-        long refCount = _InterlockedExchangeAdd(&obj->unk08, -1);  // src: GUESS (medium)
+        long refCount = _InterlockedExchangeAdd(&obj->refCount, -1);  // src: GUESS (medium)
         if (refCount == 1) {
             GMemoryHeap* manager = (GMemoryHeap*)GMemory_pGlobalHeap;  // src: SCALEFORM_SDK (GMemory::pGlobalHeap)
             manager->vtbl->Free(manager, obj);

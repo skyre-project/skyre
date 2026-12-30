@@ -19,7 +19,7 @@ namespace {
 // Struct_1412df690_ptr: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_1412df690_ptr {
     unsigned char _pad_0[0x4F8];
-    unsigned long long unk4F8;  // 4F8
+    unsigned long long userId;  // 4F8  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_1412df690_ptr) == 0x500, "Struct_1412df690_ptr layout");
 }
@@ -28,7 +28,7 @@ namespace {
 // Struct_1412df690_mgr: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_1412df690_mgr {
     unsigned char _pad_0[0x1A70];
-    char* unk1A70;  // 1A70
+    char* network;  // 1A70  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_1412df690_mgr) == 0x1A78, "Struct_1412df690_mgr layout");
 }
@@ -143,7 +143,7 @@ extern "C" void* sub_1412df690(void* self /* src: GUESS (medium) */, unsigned lo
     } else {
         UniquePtr up1;
         (*(UniquePtr * (**)(void*, UniquePtr*)) vtbl->unk18)(factory, &up1);
-        ((Struct_1412df690_ptr*)up1.ptr)->unk4F8 = key;
+        ((Struct_1412df690_ptr*)up1.ptr)->userId = key;
         SharedLocal sp(key);
         if (std_shared_ptr_ReleaseAndTest(&SP(sp.raw))) {
             const char* s = *contentIdPtr;
@@ -157,7 +157,7 @@ extern "C" void* sub_1412df690(void* self /* src: GUESS (medium) */, unsigned lo
                 tp.pad0 = 0;
                 tp.pad1 = 0;
                 Struct_1412df690_mgr* mgr = (Struct_1412df690_mgr*)bnet_GetGlobalContext();
-                bnet_Network_StartRequest(mgr->unk1A70, self, &tp);
+                bnet_Network_StartRequest(mgr->network, self, &tp);
                 if (tp.del)
                     tp.del(tp.ptr);
                 tp.ptr = 0;

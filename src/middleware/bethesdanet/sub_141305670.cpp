@@ -7,8 +7,8 @@ namespace {
 // Struct_141305670_p: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_141305670_p {
     unsigned char _pad_0[0x8];
-    unsigned char unk08[0x40];          // 08  src: SHAPE (embedded object: address only)
-    unsigned char unk48[0x8];           // 48  src: SHAPE (embedded object: address only)
+    unsigned char lock[0x40];          // 08  src: SHAPE (embedded object: address only); name src: GUESS (medium)
+    unsigned char text[0x8];           // 48  src: SHAPE (embedded object: address only); name src: GUESS (medium)
 };
 static_assert(sizeof(Struct_141305670_p) == 0x50, "Struct_141305670_p layout");
 }
@@ -17,7 +17,7 @@ namespace {
 // Struct_141305670_a1: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_141305670_a1 {
     unsigned char _pad_0[0x8];
-    char* unk08;  // 08
+    char* session;  // 08  src: GUESS (low)
 };
 static_assert(sizeof(Struct_141305670_a1) == 0x10, "Struct_141305670_a1 layout");
 }
@@ -39,10 +39,10 @@ struct SharedLockGuard {
 }
 
 extern "C" const char* sub_141305670(Struct_141305670_a1* self /* src: GUESS (medium) */) {
-    Struct_141305670_p* p = (Struct_141305670_p*)self->unk08;
+    Struct_141305670_p* p = (Struct_141305670_p*)self->session;
     if (p) {
-        SharedLockGuard g((char*)&p->unk08);
-        return (char*)&p->unk48;
+        SharedLockGuard g((char*)&p->lock);
+        return (char*)&p->text;
     }
     return str_Empty_19;
 }

@@ -23,9 +23,9 @@ struct Struct_14160f530_line {
     int unk00;                          // 00  how it is shown
     float unk04[4];                     // 04  left, top, right, bottom
     unsigned int unk14[4];              // 14
-    int unk24;                          // 24  the level of a heading
+    int level;                          // 24  the level of a heading  src: GUESS (low)
     msvc::Vector<UI_Text*> unk28;       // 28  its text elements
-    bool unk40;                         // 40  the line before it is empty
+    bool afterEmptyLine;                         // 40  the line before it is empty  src: GUESS (low)
     unsigned char _pad_41[0x7];
     unsigned long long unk48;           // 48
     int unk50;                          // 50  the size of its letters
@@ -40,12 +40,12 @@ struct Struct_14160f530_line {
             unk04[i] = other.unk04[i];
         for (int i = 0; i < 4; ++i)
             unk14[i] = other.unk14[i];
-        unk24 = other.unk24;
+        level = other.level;
         unk28 = other.unk28;
         other.unk28.first = nullptr;
         other.unk28.last = nullptr;
         other.unk28.endOfBlock = nullptr;
-        unk40 = other.unk40;
+        afterEmptyLine = other.afterEmptyLine;
         unk48 = other.unk48;
         unk50 = other.unk50;
     }
@@ -53,6 +53,7 @@ struct Struct_14160f530_line {
 static_assert(sizeof(Struct_14160f530_line) == 0x58, "Struct_14160f530_line layout");
 
 // Struct_14160f530_text: UI_MarkdownText with the members this function uses; src: SHAPE (unk<offset>)
+// field names: those of UI_MarkdownText at the same offsets
 struct Struct_14160f530_text {
     unsigned char _pad_0[0xC];
     float unk0C;                        // 0C  left
@@ -60,7 +61,7 @@ struct Struct_14160f530_text {
     float unk14;                        // 14  right
     float unk18;                        // 18  bottom
     unsigned char _pad_1C[0x3C];
-    msvc::Vector<Struct_14160f530_line> unk58;  // 58
+    msvc::Vector<Struct_14160f530_line> lines;  // 58  src: GUESS (medium)
     std::string unk70;                          // 70  the text
     int unk90;                                  // 90  the size of the letters
     unsigned int _pad_94;
@@ -180,9 +181,9 @@ __forceinline void ParseLine(Struct_14160f530_text* text, const char* source, bo
     line.unk04[2] = 1700.0f;
     line.unk04[3] = 100.0f;
     line.unk50 = text->unk90;
-    line.unk40 = afterEmptyLine;
+    line.afterEmptyLine = afterEmptyLine;
     MarkupParser_FeedText(&line, source);
-    Append(&text->unk58, &line);
+    Append(&text->lines, &line);
 }
 
 __forceinline void PlaceElements(const Struct_14160f530_line& line) {
@@ -204,10 +205,10 @@ __forceinline void UnderlineHeadings(Lines* lines) {
         if (lines->first[i].unk00 != kLine_Underline)
             continue;
         Struct_14160f530_line* above = &lines->first[i] - 1;
-        const int level = lines->first[i].unk24;
+        const int level = lines->first[i].level;
         if (above->unk00 == kLine_Text) {
             above->unk00 = kLine_Heading;
-            above->unk24 = level;
+            above->level = level;
             UI_MarkdownText_SetLineFontSize(above, above->unk50);
         } else {
             lines->first[i].unk00 = kLine_Rule;
@@ -239,7 +240,7 @@ extern "C" void sub_14160f530(Struct_14160f530_text* text /* src: GUESS (high) *
         const float width = Width(text);  // src: GUESS (high)
         ParseLine(text, line.c_str(), afterEmptyLine);
 
-        Struct_14160f530_line& added = text->unk58.last[-1];  // src: GUESS (high)
+        Struct_14160f530_line& added = text->lines.last[-1];  // src: GUESS (high)
         added.unk04[0] = 0.0f;
         added.unk04[1] = 0.0f;
         added.unk04[2] = width;
@@ -250,6 +251,6 @@ extern "C" void sub_14160f530(Struct_14160f530_text* text /* src: GUESS (high) *
     }
     text->unk18 = height + text->unk10;
 
-    UnderlineHeadings(&text->unk58);
+    UnderlineHeadings(&text->lines);
     sub_14160ee30(text);
 }

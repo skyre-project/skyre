@@ -13,7 +13,7 @@ namespace {
 // Struct_140a3f780_p: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_140a3f780_p {
     unsigned char _pad_0[0x8];
-    void* unk08;  // 08
+    void* typeInfo;  // 08  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_140a3f780_p) == 0x10, "Struct_140a3f780_p layout");
 }
@@ -22,7 +22,7 @@ namespace {
 // Struct_140a3f780_rdi: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_140a3f780_rdi {
     unsigned char _pad_0[0x8];
-    unsigned long long unk08;  // 08
+    unsigned long long name;  // 08  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_140a3f780_rdi) == 0x10, "Struct_140a3f780_rdi layout");
 }
@@ -146,8 +146,8 @@ extern "C" unsigned long long* sub_140a3f780(
     char* handlePolicy = (*(char* (**)(char*))(*(char**)owner + 0x168))(owner);
     void* primaryHandle = (*(void* (**)(char*, unsigned int, void*))(*(char**)handlePolicy + 0x20))(handlePolicy, 0xB, key);
     if (!(*(bool (**)(char*, void*, unsigned long long, long long*))(*(char**)owner + 0xE0))(
-            owner, primaryHandle, rdi->unk08, &rec.p)) {
-        if (!(*(bool (**)(char*, unsigned long long, long long*))(*(char**)owner + 0xA8))(owner, (unsigned long long)&rdi->unk08, &rec.p))
+            owner, primaryHandle, rdi->name, &rec.p)) {
+        if (!(*(bool (**)(char*, unsigned long long, long long*))(*(char**)owner + 0xA8))(owner, (unsigned long long)&rdi->name, &rec.p))
             goto finish;
         if (!rec.p)
             return out;
@@ -155,7 +155,7 @@ extern "C" unsigned long long* sub_140a3f780(
         char* secondPolicy = (*(char* (**)(char*))(*(char**)owner + 0x168))(owner);
         unsigned int typeFlags = 0;
         SmartPtr objectHolder;
-        RefObj* objectRef = (RefObj*)((Struct_140a3f780_p*)rec.p)->unk08;
+        RefObj* objectRef = (RefObj*)((Struct_140a3f780_p*)rec.p)->typeInfo;
         if (objectRef) {
             _InterlockedIncrement(&objectRef->rc);
             objectHolder.p = objectRef;

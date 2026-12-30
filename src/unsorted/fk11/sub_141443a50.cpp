@@ -28,7 +28,7 @@ namespace {
 // Struct_141443a50_a1: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_141443a50_a1 {
     unsigned char _pad_0[0x23028];
-    char* unk23028;  // 23028
+    char* callback;  // 23028  src: GUESS (medium)
     unsigned char _pad_23030[0x10];
     unsigned int unk23040;  // 23040
     unsigned char _pad_23044[0x4];
@@ -179,13 +179,13 @@ extern "C" void** sub_141443a50(Struct_141443a50_a1* handler /* src: GUESS (low)
                 (*(void (**)(char*, char*))(*(char**)handler + 0x30))((char*)handler, errBuf.msg);
                 (*(void (**)(char*, void**, uint64_t))(*(char**)handler + 0x20))((char*)handler, (void**)output, parseErr);
             } else {
-                Struct_141443a50_target* target = (Struct_141443a50_target*)handler->unk23028;
+                Struct_141443a50_target* target = (Struct_141443a50_target*)handler->callback;
                 ScopedPtr* targetPtr = reinterpret_cast<ScopedPtr*>((char*)((Struct_141443a50_target_2*)target)->itemDetails);
                 guard.swap_and_reset(*targetPtr);
                 target->isDone = 1;
-                ((Struct_141443a50_unk23028*)handler->unk23028)->status = status;
-                Struct_141443a50_resultObj* resultObj = (Struct_141443a50_resultObj*)handler->unk23028;
-                handler->unk23028 = nullptr;
+                ((Struct_141443a50_unk23028*)handler->callback)->status = status;
+                Struct_141443a50_resultObj* resultObj = (Struct_141443a50_resultObj*)handler->callback;
+                handler->callback = nullptr;
                 output->resultObj = resultObj;
                 output->resultDeleter = reinterpret_cast<void*>(&bnet_DeleteObject_09e30);
             }

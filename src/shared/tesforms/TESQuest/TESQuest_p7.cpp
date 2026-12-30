@@ -12,7 +12,7 @@
 namespace {
 // Struct_1403dacb0_this_el: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_1403dacb0_this_el {
-    unsigned char unk00[0x8];  // 00  src: SHAPE (embedded object: address only)
+    unsigned char branchMap[0x8];  // 00  src: SHAPE (embedded object: address only); name src: GUESS (low)
     unsigned char _pad_8[0x28];
 };
 static_assert(sizeof(Struct_1403dacb0_this_el) == 0x30, "Struct_1403dacb0_this_el layout");
@@ -21,9 +21,9 @@ namespace {
 // Struct_1403dacb0_bucket: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
 struct Struct_1403dacb0_bucket {
     unsigned char _pad_0[0x4];
-    unsigned int unk04;  // 04
+    unsigned int capacity;  // 04  src: GUESS (medium)
     unsigned char _pad_8[0x8];
-    void* unk10;  // 10
+    void* sentinel;  // 10  src: GUESS (medium)
     unsigned char _pad_18[0x8];
     unsigned long long entries;  // 20  src: GUESS (low)
 };
@@ -32,7 +32,7 @@ static_assert(sizeof(Struct_1403dacb0_bucket) == 0x28, "Struct_1403dacb0_bucket 
 namespace {
 // Struct_1403dacb0_node: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
 struct Struct_1403dacb0_node {
-    unsigned long long unk00;  // 00
+    unsigned long long key;  // 00  src: GUESS (medium)
     unsigned char _pad_8[0x8];
     unsigned long long next;  // 10  src: GUESS (medium)
 };
@@ -147,16 +147,16 @@ void TESQuest::AddBranch(int tableIndex /* src: GUESS (low) */, BGSDialogueBranc
     SKD_FN(1403dacb0);
     if (key) {
         BGSDialogueBranch* keyCopy = key;  // src: GUESS (medium) copy passed by address to insert
-        Struct_1403dacb0_bucket* bucket = (Struct_1403dacb0_bucket*)((Struct_1403dacb0_this_el*)this)[((long long)tableIndex + 6)].unk00;  // src: GUESS (medium) per-index sub-table
+        Struct_1403dacb0_bucket* bucket = (Struct_1403dacb0_bucket*)((Struct_1403dacb0_this_el*)this)[((long long)tableIndex + 6)].branchMap;  // src: GUESS (medium) per-index sub-table
         unsigned hash;  // src: GUESS (high) CRC32 of key
         BSCRC32_CRC_8Bytes(&hash, (unsigned long long)key);
         unsigned long long entries = bucket->entries;  // src: GUESS (medium) entry array base
         Struct_1403dacb0_node* node;  // src: GUESS (medium) current chain node
         unsigned long long value[3];  // src: GUESS (low) output slot for insert
-        if (entries && (node = &((Struct_1403dacb0_node*)entries)[(hash & (bucket->unk04 - 1))], node->next)) {
-            while (node->unk00 != (unsigned long long)key) {
+        if (entries && (node = &((Struct_1403dacb0_node*)entries)[(hash & (bucket->capacity - 1))], node->next)) {
+            while (node->key != (unsigned long long)key) {
                 node = (Struct_1403dacb0_node*)node->next;
-                if ((unsigned long long*)node == (unsigned long long*)bucket->unk10)
+                if ((unsigned long long*)node == (unsigned long long*)bucket->sentinel)
                     goto L6;
             }
         } else {
@@ -173,7 +173,7 @@ Struct_14038ce30* TESQuest::GetTopicArray(int index /* src: GUESS (medium) */, B
     SKD_FN(1403daea0);
     if (index >= 2)
         return (Struct_14038ce30*)(&((unsigned long long*)this)[(index - 2 + 2LL * (index - 2) + 0x2F)]);
-    Struct_1403daea0_bucket* bucket = (Struct_1403daea0_bucket*)((Struct_1403dacb0_this_el*)this)[index + 6LL].unk00;  // src: GUESS (medium)
+    Struct_1403daea0_bucket* bucket = (Struct_1403daea0_bucket*)((Struct_1403dacb0_this_el*)this)[index + 6LL].branchMap;  // src: GUESS (medium)
     unsigned hash;  // src: GUESS (medium)
     BSCRC32_CRC_8Bytes(&hash, (unsigned long long)key);
     char* entries = (char*)bucket->entries;  // src: GUESS (medium)

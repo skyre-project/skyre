@@ -13,10 +13,10 @@ namespace {
 // Struct_14155c850_data: the fields this code uses; src: SHAPE (3 accesses, class not known)
 struct Struct_14155c850_data {
     unsigned char _pad_0[0xCC];
-    unsigned int unkCC;  // CC
+    unsigned int fadeScale;  // CC  src: GUESS (low)
     unsigned char _pad_D0[0x10];
     void* unkE0;                        // E0
-    unsigned char unkE8;                // E8
+    unsigned char isEnabled;                // E8  src: GUESS (low)
 };
 }
 
@@ -133,8 +133,8 @@ void BSShadowLight::SetShadowMapCount(unsigned n /* src: GUESS (medium) */) {
             u64 left = n - (unsigned)i;  // src: GUESS (low)
             u64 off = i * 0xF0;  // src: GUESS (medium) byte offset of slice i
             do {
-                ((Struct_14155c850_data*)((char*)this->shadowMapDataList.data + off))->unkCC = 0x3F800000;  // 1.0f
-                ((Struct_14155c850_data*)((char*)this->shadowMapDataList.data + off))->unkE8 = 1;
+                ((Struct_14155c850_data*)((char*)this->shadowMapDataList.data + off))->fadeScale = 0x3F800000;  // 1.0f
+                ((Struct_14155c850_data*)((char*)this->shadowMapDataList.data + off))->isEnabled = 1;
                 Struct_14155c850_slice* slice = (Struct_14155c850_slice*)((char*)this->shadowMapDataList.data + off);  // src: GUESS (medium)
                 NiRefObject* ref = (NiRefObject*)slice->ref;  // src: GUESS (medium) ref-counted object
                 if (ref) {

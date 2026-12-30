@@ -8,7 +8,7 @@ namespace {
 // Struct_141187a20_v3: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_141187a20_v3 {
     unsigned char _pad_0[0x640];
-    unsigned char unk640[0x8];  // 640  src: SHAPE (embedded object: address only)
+    unsigned char lock[0x8];  // 640  src: SHAPE (embedded object: address only); name src: GUESS (medium)
 };
 static_assert(sizeof(Struct_141187a20_v3) == 0x648, "Struct_141187a20_v3 layout");
 }
@@ -17,7 +17,7 @@ namespace {
 // Struct_141187a20_unk10: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_141187a20_unk10 {
     unsigned char _pad_0[0x8];
-    void* unk08;  // 08
+    void* prev;  // 08  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_141187a20_unk10) == 0x10, "Struct_141187a20_unk10 layout");
 }
@@ -40,14 +40,14 @@ extern "C" __int64 sub_141187a20(GVClass_141ab7618* self) {
     }
     Struct_141187a20_v3* unk68 = (Struct_141187a20_v3*)self->renderer;
     if (unk68) {
-        EnterCriticalSection((LPCRITICAL_SECTION)&unk68->unk640);
+        EnterCriticalSection((LPCRITICAL_SECTION)&unk68->lock);
         if (self->prev) {
-            ((Struct_141187a20_unk10*)self->unk10)->unk08 = self->prev;
+            ((Struct_141187a20_unk10*)self->unk10)->prev = self->prev;
             *(void**)self->prev = self->unk10;
             self->unk10 = 0;
             self->prev = 0;
         }
-        LeaveCriticalSection((LPCRITICAL_SECTION)&unk68->unk640);
+        LeaveCriticalSection((LPCRITICAL_SECTION)&unk68->lock);
     }
     return GTextureImplNode_dtor(self);
 }

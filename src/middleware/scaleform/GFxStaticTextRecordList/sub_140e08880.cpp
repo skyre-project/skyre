@@ -8,11 +8,11 @@
 namespace {
 // Struct_140e08880_entry: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
 struct Struct_140e08880_entry {
-    void* unk00;  // 00
+    void* chars;  // 00  src: GUESS (low)
     unsigned char _pad_8[0x10];
-    int unk18;  // 18
+    int type;  // 18  src: GUESS (low)
     unsigned char _pad_1C[0x4];
-    void* unk20;  // 20
+    void* resource;  // 20  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_140e08880_entry) == 0x28, "Struct_140e08880_entry layout");
 }
@@ -40,12 +40,12 @@ extern "C" long long sub_140e08880(ScaleformByteBuffer* self) {
         do {
             Struct_140e08880_entry* entry = (Struct_140e08880_entry*)((char**)(base->data))[i];  // src: GUESS (medium) pointer-array element
             if (entry) {
-                if (!entry->unk18) {
-                    void* payload = entry->unk20;  // src: GUESS (low) owned sub-object
+                if (!entry->type) {
+                    void* payload = entry->resource;  // src: GUESS (low) owned sub-object
                     if (payload)
                         GFxResource_Release_07fb0((void**)payload);
                 }
-                GMemory_pGlobalHeap->vtbl->Free(GMemory_pGlobalHeap, entry->unk00);
+                GMemory_pGlobalHeap->vtbl->Free(GMemory_pGlobalHeap, entry->chars);
                 GMemory_pGlobalHeap->vtbl->Free(GMemory_pGlobalHeap, entry);
             }
             ++i;

@@ -47,7 +47,7 @@ namespace {
 // Struct_140870ce0_ctx: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_140870ce0_ctx {
     unsigned char _pad_0[0x138];
-    void* unk138;  // 138
+    void* currentNode;  // 138  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_140870ce0_ctx) == 0x140, "Struct_140870ce0_ctx layout");
 }
@@ -55,7 +55,7 @@ namespace {
 // Struct_140870ce0_ctx2: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_140870ce0_ctx2 {
     unsigned char _pad_0[0x150];
-    unsigned int unk150;  // 150
+    unsigned int flags;  // 150  src: GUESS (medium)
     unsigned char _pad_154[0x4];
 };
 static_assert(sizeof(Struct_140870ce0_ctx2) == 0x158, "Struct_140870ce0_ctx2 layout");
@@ -64,9 +64,9 @@ namespace {
 // Struct_140870ce0_target: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
 struct Struct_140870ce0_target {
     unsigned char _pad_0[0x138];
-    void* unk138;  // 138
+    void* currentNode;  // 138  src: GUESS (low) (field of CombatBehaviorThread)
     unsigned char _pad_140[0x8];
-    unsigned int unk148;  // 148
+    unsigned int status;  // 148  src: GUESS (low) (field of CombatBehaviorThread)
     unsigned char _pad_14C[0x4];
 };
 static_assert(sizeof(Struct_140870ce0_target) == 0x150, "Struct_140870ce0_target layout");
@@ -172,8 +172,8 @@ void CombatBehaviorDynamicConditionalNode::Update() {
     SKD_FN(140870ce0);
     CombatBehaviorDynamicConditionalNode* node /* src: GUESS (low) */ = this;
     Struct_140870ce0_target* target = (Struct_140870ce0_target*)node->childThread;  // src: GUESS (low) (object pointed to by node)
-    if (target->unk138 == nullptr) {
-        unsigned int state = target->unk148 - 1;  // src: GUESS (low) (state code, 0 or 1 is active)
+    if (target->currentNode == nullptr) {
+        unsigned int state = target->status - 1;  // src: GUESS (low) (state code, 0 or 1 is active)
         Struct_140870ce0_tls* tls = (Struct_140870ce0_tls*)((char**)__readgsqword(0x58))[_tls_index];  // src: GUESS (medium) (thread-local storage block)
         char* ctx = tls->context;  // src: GUESS (medium) (thread context from TLS +0x6a0)
         if (state <= 1) {
@@ -187,12 +187,12 @@ void CombatBehaviorDynamicConditionalNode::Update() {
     if (now - node->updateTimer.startTime > node->updateTimer.targetTime) {
         Struct_140870ce0_tls* tls = (Struct_140870ce0_tls*)((char**)__readgsqword(0x58))[_tls_index];  // src: GUESS (medium) (thread-local storage block)
         Struct_140870ce0_ctx* ctx = (Struct_140870ce0_ctx*)tls->context;  // src: GUESS (medium) (thread context from TLS +0x6a0)
-        void* obj = ctx->unk138;  // src: GUESS (low) (sub-object of context)
+        void* obj = ctx->currentNode;  // src: GUESS (low) (sub-object of context)
         int res = ((int (*)(void*))(*(const CombatBehaviorTreeValueNodeT_vtbl**)obj)->GetValue)(obj);  // src: GUESS (low) (query result, 0 means failed)
         if (res == 0) {
             CombatBehaviorThread_Abort(node->childThread);
             Struct_140870ce0_ctx2* ctx2 = (Struct_140870ce0_ctx2*)tls->context;  // src: GUESS (medium) (re-read of thread context)
-            ctx2->unk150 |= 1u;
+            ctx2->flags |= 1u;
         }
         float interval = node->updateTimer.targetTime;  // src: GUESS (low) (saved interval value)
         node->updateTimer.startTime = AITimer_fTimer;

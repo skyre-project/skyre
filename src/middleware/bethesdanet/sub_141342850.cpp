@@ -7,8 +7,8 @@ namespace {
 struct Struct_141342850_p {
     void* unk00;  // 00
     unsigned char _pad_8[0x21FB8];
-    unsigned char unk21FC0[0x10];       // 21FC0  src: SHAPE (embedded object: address only)
-    void* unk21FD0;                     // 21FD0
+    unsigned char callbackStorage[0x10];       // 21FC0  src: SHAPE (embedded object: address only); name src: GUESS (low)
+    void* uploadData;                     // 21FD0  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_141342850_p) == 0x21FD8, "Struct_141342850_p layout");
 }
@@ -21,8 +21,8 @@ extern "C" void* sub_141342850(void* self, long long host /* src: GUESS (medium)
     Struct_141342850_p* p = (Struct_141342850_p*)self;
     bnet_HttpTransportBase_ctor_dba50(self, 2, (void*)host, port, path, pathText, secure);
     p->unk00 = bnet_UploadChunkRequest_vftable;
-    (*(void (**)(void*, void*))(*(char**)callback + 0x18))(callback, &p->unk21FC0);
-    p->unk21FD0 = uploadData;
+    (*(void (**)(void*, void*))(*(char**)callback + 0x18))(callback, &p->callbackStorage);
+    p->uploadData = uploadData;
     if (useOctetStream)
         bnet_Request_AddHeader_d4050(self, str_applicationOctetStream);
     return self;

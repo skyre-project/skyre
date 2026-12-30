@@ -17,14 +17,14 @@
 namespace {
 // Struct_1404b10e0_x100_el: the fields this code uses; src: SHAPE (1 accesses, class not known)
 struct Struct_1404b10e0_x100_el {
-    unsigned char unk00[0xC];  // 00
+    unsigned char position[0xC];  // 00  src: GUESS (medium)
 };
 }
 
 namespace {
 // Struct_1404b10e0_x120_el: the fields this code uses; src: SHAPE (1 accesses, class not known)
 struct Struct_1404b10e0_x120_el {
-    unsigned char unk00[0x8];  // 00
+    unsigned char texCoord[0x8];  // 00  src: GUESS (medium)
 };
 }
 
@@ -32,7 +32,7 @@ namespace {
 // Struct_1404b10e0_target: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_1404b10e0_target {
     unsigned char _pad_0[0x8C];
-    float unk8C;  // 8C
+    float worldRotationRow;  // 8C  src: GUESS (low)
 };
 static_assert(sizeof(Struct_1404b10e0_target) == 0x90, "Struct_1404b10e0_target layout");
 }
@@ -53,9 +53,9 @@ static_assert(sizeof(Struct_1404b10e0_rtti) == 0x10, "Struct_1404b10e0_rtti layo
 namespace {
 // Struct_1404b10e0_vBase: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_1404b10e0_vBase {
-    float unk00;                        // 00
-    float unk04;                        // 04
-    float unk08;                        // 08
+    float x;                        // 00  src: GUESS (medium)
+    float y;                        // 04  src: GUESS (medium)
+    float z;                        // 08  src: GUESS (medium)
     unsigned char _pad_C[0x4];
 };
 static_assert(sizeof(Struct_1404b10e0_vBase) == 0x10, "Struct_1404b10e0_vBase layout");
@@ -138,7 +138,7 @@ bool BSTempEffectSimpleDecal::ProcessGeometry(NiAVObject* target /* src: GUESS (
             invZZ = target->local.rotate.entry[2][2];
         } else {
             row01 = _mm_loadu_ps((const float*)&target->world);
-            row12 = _mm_loadu_ps(&((Struct_1404b10e0_target*)target)->unk8C);
+            row12 = _mm_loadu_ps(&((Struct_1404b10e0_target*)target)->worldRotationRow);
             invZZ = target->world.rotate.entry[2][2];
         }
 
@@ -321,9 +321,9 @@ bool BSTempEffectSimpleDecal::ProcessGeometry(NiAVObject* target /* src: GUESS (
     int vCount = *(int*)&this->planes.activePlanes;
     for (int i = 0; i < vCount; ++i) {
         Struct_1404b10e0_vBase* vBase = (Struct_1404b10e0_vBase*)&((Struct_1404b10e0_x100_el*)(*(char**)&this->planes.unk68))[(size_t)i];
-        float dz = vBase->unk08 - this->origin2.z;
-        float dy = vBase->unk04 - this->origin2.y;
-        float dx = vBase->unk00 - this->origin2.x;
+        float dz = vBase->z - this->origin2.z;
+        float dy = vBase->y - this->origin2.y;
+        float dx = vBase->x - this->origin2.x;
         uint8_t subTex = this->subTextureIndex;
 
         float u = ((dy * xAxisY + xAxisX * dx + dz * xAxisZ) * invWidth) * 0.5f + 0.25f;

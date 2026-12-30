@@ -10,7 +10,7 @@ namespace {
 // Struct_140d8f2f0_a4: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_140d8f2f0_a4 {
     unsigned long long rStart;           // 00  src: GUESS (low)
-    unsigned long long unk08;           // 08
+    unsigned long long length;           // 08  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_140d8f2f0_a4) == 0x10, "Struct_140d8f2f0_a4 layout");
 }
@@ -19,7 +19,7 @@ namespace {
 // Struct_140d8f2f0_doc: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_140d8f2f0_doc {
     unsigned char _pad_0[0x10];
-    void* unk10;  // 10
+    void* styledText;  // 10  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_140d8f2f0_doc) == 0x18, "Struct_140d8f2f0_doc layout");
 }
@@ -125,7 +125,7 @@ extern "C" void sub_140d8f2f0(Struct_140d97ae0* view /* src: GUESS (low) */, int
             if (!count)
                 return;
             uint64_t rStart = range->rStart;
-            uint64_t rEnd = rStart + range->unk08;
+            uint64_t rEnd = rStart + range->length;
             UrlEntry* entries = linkData->entries;
             for (;;) {
                 entry = &entries[idx];
@@ -191,7 +191,7 @@ extern "C" void sub_140d8f2f0(Struct_140d97ae0* view /* src: GUESS (low) */, int
             if (!count)
                 return;
             uint64_t rStart = range->rStart;
-            uint64_t rEnd = rStart + range->unk08;
+            uint64_t rEnd = rStart + range->length;
             UrlEntry* entries = linkData->entries;
             for (;;) {
                 entry = &entries[idx];
@@ -248,9 +248,9 @@ extern "C" void sub_140d8f2f0(Struct_140d97ae0* view /* src: GUESS (low) */, int
         if (start + len < start)
             len = 0;
         Struct_140d8f2f0_doc* doc = (Struct_140d8f2f0_doc*)view->document;
-        GFxStyledText_Remove((long long*)doc->unk10, start, len);
+        GFxStyledText_Remove((long long*)doc->styledText, start, len);
         doc = (Struct_140d8f2f0_doc*)view->document;
-        GFxStyledText_InsertStyledText(doc->unk10, entry->savedFmt, start, ~0ULL);
+        GFxStyledText_InsertStyledText(doc->styledText, entry->savedFmt, start, ~0ULL);
     }
 
     if (!stateStr)

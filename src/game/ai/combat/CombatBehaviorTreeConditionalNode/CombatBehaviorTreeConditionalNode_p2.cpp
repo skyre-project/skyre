@@ -11,10 +11,10 @@ namespace {
 // Struct_1408b0090_this: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_1408b0090_this {
     unsigned char _pad_0[0x28];
-    unsigned char unk28[0x8];           // 28  src: SHAPE (embedded object: address only)
-    unsigned int unk30;                 // 30
+    unsigned char valueFunction[0x8];           // 28  src: SHAPE (embedded object: address only); name src: GUESS (medium)
+    unsigned int compareValue;                 // 30  src: GUESS (medium)
     unsigned char _pad_34[0x4];
-    unsigned char unk38[0x8];  // 38  src: SHAPE (embedded object: address only)
+    unsigned char isFailOnFalse[0x8];  // 38  src: SHAPE (embedded object: address only); name src: GUESS (low)
 };
 static_assert(sizeof(Struct_1408b0090_this) == 0x40, "Struct_1408b0090_this layout");
 }
@@ -40,11 +40,11 @@ void CombatBehaviorTreeConditionalNode::Enter(Struct_1408b0090* apThread /* name
     Actor* attacker = (Actor*)CombatBehaviorController_GetCurrentAttacker();  // src: GUESS (high) (GetCurrentAttacker)
     ActorState* attackerSub = (ActorState*)(attacker ? (char*)&static_cast<ActorState&>(*attacker) : 0);  // src: GUESS (medium)
     // 0x28 is a function pointer and 0x30 a stored value; neither is in the shared header yet
-    if ((*(FunctionPointer<unsigned(char*)>*)((Struct_1408b0090_this*)this)->unk28)((char*)attackerSub) == ((Struct_1408b0090_this*)this)->unk30) {
+    if ((*(FunctionPointer<unsigned(char*)>*)((Struct_1408b0090_this*)this)->valueFunction)((char*)attackerSub) == ((Struct_1408b0090_this*)this)->compareValue) {
         CombatBehaviorThread_Descend(apThread, 0);
         return;
     }
-    if (*((char*)((Struct_1408b0090_this*)this)->unk38))
+    if (*((char*)((Struct_1408b0090_this*)this)->isFailOnFalse))
         apThread->unk148 = 1;
     CombatBehaviorThread_Ascend(apThread);
 }

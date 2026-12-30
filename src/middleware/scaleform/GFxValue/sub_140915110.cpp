@@ -8,10 +8,10 @@ namespace {
 // Struct_140915110_a1: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
 struct Struct_140915110_a1 {
     unsigned char _pad_0[0x18];
-    void* unk18;                        // 18
-    unsigned int unk20;                 // 20
+    void* objectInterface;                        // 18  src: GUESS (medium)
+    unsigned int valueType;                 // 20  src: GUESS (medium)
     unsigned char _pad_24[0x4];
-    void* unk28;  // 28
+    void* objectData;  // 28  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_140915110_a1) == 0x30, "Struct_140915110_a1 layout");
 }
@@ -39,8 +39,8 @@ extern "C" void* sub_140915110(Struct_140915110_a1* self /* src: GUESS (medium) 
     l.b = 0;
     Cleanup g{&l};
     void* name = nullptr;
-    GFxValue_ObjectInterface_GetMember((void**)self->unk18, (VObj*)self->unk28, str_text, (char*)&l,
-                                       (self->unk20 & 0x8f) == 8);
+    GFxValue_ObjectInterface_GetMember((void**)self->objectInterface, (VObj*)self->objectData, str_text, (char*)&l,
+                                       (self->valueType & 0x8f) == 8);
     if ((l.b & 0x8f) == 4) {
         if (l.b & 0x40)
             name = *(void**)l.c;

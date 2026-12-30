@@ -99,8 +99,8 @@ namespace {
 struct Struct_14032ac90_DAT_1431df9f0 {
     unsigned char _pad_0[0xC];
     unsigned char unk0C[0x8];           // 0C  src: SHAPE (embedded object: address only)
-    int unk14;                          // 14
-    char* unk18;                        // 18
+    int freeCount;                          // 14  src: GUESS (low)
+    char* sentinel;                        // 18  src: GUESS (low)
 };
 static_assert(sizeof(Struct_14032ac90_DAT_1431df9f0) == 0x20, "Struct_14032ac90_DAT_1431df9f0 layout");
 }
@@ -108,7 +108,7 @@ namespace {
 // Struct_14032ac90_tlsBlock: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_14032ac90_tlsBlock {
     unsigned char _pad_0[0x2A08];
-    int unk2A08;  // 2A08
+    int initThreadEpoch;  // 2A08  src: GUESS (medium)
     unsigned char _pad_2A0C[0x4];
 };
 static_assert(sizeof(Struct_14032ac90_tlsBlock) == 0x2A10, "Struct_14032ac90_tlsBlock layout");
@@ -420,15 +420,15 @@ Struct_14032a3e0* BGSSoundDescriptorForm::GetStaticTable() {
     unsigned int slotIndex = g_tls_index;  // src: GUESS (medium) TLS slot index for this module
     ModuleTlsBlock** tlsBlocks = (ModuleTlsBlock**)__readgsqword(0x58);  // src: GUESS (medium) per-thread TLS block array
     Struct_14032ac90_tlsBlock* tlsBlock = (Struct_14032ac90_tlsBlock*)tlsBlocks[slotIndex];  // src: GUESS (medium) this thread's block for the module
-    if (BGSSoundDescriptorForm_GetStaticTable_guard <= tlsBlock->unk2A08)
+    if (BGSSoundDescriptorForm_GetStaticTable_guard <= tlsBlock->initThreadEpoch)
         return (Struct_14032a3e0*)g_BGSSoundDescriptorForm_GetStaticTable_data;
     crt_Init_thread_header(&BGSSoundDescriptorForm_GetStaticTable_guard);
     if (BGSSoundDescriptorForm_GetStaticTable_guard != -1)
         return (Struct_14032a3e0*)g_BGSSoundDescriptorForm_GetStaticTable_data;
     crt_memset(BGSSoundDescriptorForm_GetStaticTable_static_data_2, 0, 0xe0);
     *(long long*)((Struct_14032ac90_DAT_1431df9f0*)g_BGSSoundDescriptorForm_GetStaticTable_data)->unk0C = 0;
-    ((Struct_14032ac90_DAT_1431df9f0*)g_BGSSoundDescriptorForm_GetStaticTable_data)->unk14 = 0;
-    ((Struct_14032ac90_DAT_1431df9f0*)g_BGSSoundDescriptorForm_GetStaticTable_data)->unk18 = BGSSoundDescriptorForm_GetStaticTable_static_data;
+    ((Struct_14032ac90_DAT_1431df9f0*)g_BGSSoundDescriptorForm_GetStaticTable_data)->freeCount = 0;
+    ((Struct_14032ac90_DAT_1431df9f0*)g_BGSSoundDescriptorForm_GetStaticTable_data)->sentinel = BGSSoundDescriptorForm_GetStaticTable_static_data;
     *(long long*)BGSSoundDescriptorForm_GetStaticTable_static_ptr = 0;
     crt_atexit(sub_14174a220);
     crt_Init_thread_footer(&BGSSoundDescriptorForm_GetStaticTable_guard);

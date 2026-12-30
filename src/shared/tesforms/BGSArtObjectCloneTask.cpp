@@ -86,7 +86,7 @@ struct Struct_14025d220_obj {
     unsigned char _pad_5C[0x14];
     unsigned char queuedCount[0x8];           // 70  src: SHAPE (embedded object: address only); name src: GUESS (low)
     long long apArtObject;                    // 78  src: GUESS (low)
-    long long unk80;                    // 80
+    long long entryCount;                    // 80  src: GUESS (low) (field of BGSArtObjectCloneTask)
     unsigned int unk88;                 // 88
     unsigned char _pad_8C[0x4];
 };
@@ -242,7 +242,7 @@ void BGSArtObjectCloneTask::Create(BGSArtObject* apArtObject /* name src: FO4_PD
         obj->unk00 = BGSArtObjectCloneTask_vftable;
         obj->unk38 = BGSArtObjectCloneTask_vftable_BSResource_IEntryDB_PostFlushNotify;
         obj->apArtObject = (long long)apArtObject;
-        obj->unk80 = 0;
+        obj->entryCount = 0;
         obj->unk88 = 0;
     } else {
         obj = 0;

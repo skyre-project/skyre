@@ -41,7 +41,7 @@ namespace {
 // Struct_140718750_pkgState_2: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_140718750_pkgState_2 {
     unsigned char _pad_0[0xE0];
-    float unkE0;  // E0
+    float warningTimer;  // E0  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_140718750_pkgState_2) == 0xE4, "Struct_140718750_pkgState_2 layout");
 }
@@ -68,7 +68,7 @@ namespace {
 // Struct_140718750_pendingRef: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_140718750_pendingRef {
     unsigned char _pad_0[0x204];
-    unsigned int unk204;  // 204
+    unsigned int boolFlags;  // 204  src: GUESS (low) (field of Actor)
 };
 static_assert(sizeof(Struct_140718750_pendingRef) == 0x208, "Struct_140718750_pendingRef layout");
 }
@@ -90,9 +90,9 @@ namespace {
 // Struct_1406f12d0_obj: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_1406f12d0_obj {
     unsigned char _pad_0[0x54];
-    unsigned int unk54;                 // 54
-    unsigned int unk58;                 // 58
-    unsigned int unk5C;                 // 5C
+    unsigned int positionX;                 // 54  src: GUESS (low)
+    unsigned int positionY;                 // 58  src: GUESS (low)
+    unsigned int positionZ;                 // 5C  src: GUESS (low)
 };
 static_assert(sizeof(Struct_1406f12d0_obj) == 0x60, "Struct_1406f12d0_obj layout");
 }
@@ -254,9 +254,9 @@ void AIProcess::UpdateMiddleHighTargetLocation() {
         if (obj) {
             // middleHigh data receives the target's position dwords (+0x54..+0x5C)
             MiddleHighProcessData* middleHighData = self->middleHigh;  // src: GUESS (medium)
-            *(unsigned int*)&middleHighData->lastSeenPosition.x = obj->unk54;
-            *(unsigned int*)&middleHighData->lastSeenPosition.y = obj->unk58;
-            *(unsigned int*)&middleHighData->lastSeenPosition.z = obj->unk5C;
+            *(unsigned int*)&middleHighData->lastSeenPosition.x = obj->positionX;
+            *(unsigned int*)&middleHighData->lastSeenPosition.y = obj->positionY;
+            *(unsigned int*)&middleHighData->lastSeenPosition.z = obj->positionZ;
         }
     }
 }
@@ -401,8 +401,8 @@ void AIProcess::ProcessPendingPackage(Actor* actor /* src: GUESS (medium) */) {
             pendingRef = (Struct_140718750_pendingRef*)pending;
         if (pendingRef) {
             if (pkgState && (char)pkgState->packData.packType == 0x17) {
-                if ((pendingRef->unk204 >> 12) & 1) {
-                    if ((((Struct_140718750_pkgState_2*)pkgState)->unkE0) > 0.0f)
+                if ((pendingRef->boolFlags >> 12) & 1) {
+                    if ((((Struct_140718750_pkgState_2*)pkgState)->warningTimer) > 0.0f)
                         goto done;
                     ModuleTlsBlock* tlsBlock = (ModuleTlsBlock*)((char**)__readgsqword(0x58))[g_tls_index];  // src: GUESS (low)
                     tlsBlock->unk658 = 0;
@@ -411,7 +411,7 @@ void AIProcess::ProcessPendingPackage(Actor* actor /* src: GUESS (medium) */) {
                     this->SetupSpecialIdle(actor, 0x60u, 0LL, 1, 0, 0LL);
                     // sub_1406f45c0 = Actor::DispatchTopicEvent
                     AIProcess_ProcessGreet_f45c0(this, actor, 3u, 0x31u, (long long)g_pPlayer, 0, 0, 0, 0, 0);
-                    (((Struct_140718750_pkgState_2*)pkgState)->unkE0) = fAITrespassWarningTimer + (((Struct_140718750_pkgState_2*)pkgState)->unkE0);
+                    (((Struct_140718750_pkgState_2*)pkgState)->warningTimer) = fAITrespassWarningTimer + (((Struct_140718750_pkgState_2*)pkgState)->warningTimer);
                     TrespassPackage_ModWarning((char*)pkgState, (char*)1);
                     // sub_1406e9b70 = AIProcess::AddToProcedureIndexRunning
                     this->AddToProcedureIndexRunning(actor, -1);

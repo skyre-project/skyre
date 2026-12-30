@@ -23,9 +23,9 @@ namespace {
 // Struct_14049e620_dataWords: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
 struct Struct_14049e620_dataWords {
     unsigned char _pad_0[0x8];
-    long long unk08;                    // 08
-    long long unk10;                    // 10
-    long long unk18;                    // 18
+    long long primaryLocation;                    // 08  src: GUESS (low)
+    long long secondaryLocation;                    // 10  src: GUESS (low)
+    long long tertiaryLocation;                    // 18  src: GUESS (low)
 };
 static_assert(sizeof(Struct_14049e620_dataWords) == 0x20, "Struct_14049e620_dataWords layout");
 }
@@ -98,17 +98,17 @@ float TESPackage::GetPackageRadiusTargetToLocation(Actor* refHandle /* src: GUES
             switch (packType) {
             case 0xF:
             case 0x1C:
-                selector = dataWords->unk18;
+                selector = dataWords->tertiaryLocation;
                 break;
             case 3:
             case 2:
             case 9:
             case 8:
             case 1:
-                selector = dataWords->unk08;
+                selector = dataWords->primaryLocation;
                 break;
             case 0x10:
-                selector = dataWords->unk10;
+                selector = dataWords->secondaryLocation;
                 break;
             }
         }

@@ -10,7 +10,7 @@ namespace {
 // Struct_140dde090_v4: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_140dde090_v4 {
     unsigned char _pad_0[0x68];
-    void* unk68;  // 68
+    void* filterParams;  // 68  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_140dde090_v4) == 0x70, "Struct_140dde090_v4 layout");
 }
@@ -19,7 +19,7 @@ namespace {
 // Struct_140dde090_v3: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_140dde090_v3 {
     unsigned char _pad_0[0x68];
-    unsigned char unk68[0x8];  // 68  src: SHAPE (embedded object: address only)
+    unsigned char filterParams[0x8];  // 68  src: SHAPE (embedded object: address only); name src: GUESS (medium)
 };
 static_assert(sizeof(Struct_140dde090_v3) == 0x70, "Struct_140dde090_v3 layout");
 }
@@ -28,7 +28,7 @@ namespace {
 // Struct_140dde090_p: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_140dde090_p {
     unsigned char _pad_0[0x140];
-    unsigned char unk140[0x8];  // 140  src: SHAPE (embedded object: address only)
+    unsigned char filterClassName[0x8];  // 140  src: SHAPE (embedded object: address only); name src: GUESS (medium)
 };
 static_assert(sizeof(Struct_140dde090_p) == 0x148, "Struct_140dde090_p layout");
 }
@@ -49,8 +49,8 @@ extern "C" void sub_140dde090(GASFnCall* self) {
         if (filterBase) {
             GASEnvironment* ctx = (GASEnvironment*)(*(void**)&self->Env);
             GASGlobalContext* p = ctx->StringContext_pContext;
-            GASObject* newFilter = GASEnvironment_OperatorNew_2c5e0(ctx, (char*)(void*)p->FlashFiltersPackage, ((Struct_140dde090_p*)p)->unk140, 0, 0xFFFFFFFF);
-            GASFilterParams_Copy((char*)&(((Struct_140dde090_v4*)newFilter)->unk68), (char*)&filterBase->unk68);
+            GASObject* newFilter = GASEnvironment_OperatorNew_2c5e0(ctx, (char*)(void*)p->FlashFiltersPackage, ((Struct_140dde090_p*)p)->filterClassName, 0, 0xFFFFFFFF);
+            GASFilterParams_Copy((char*)&(((Struct_140dde090_v4*)newFilter)->filterParams), (char*)&filterBase->filterParams);
             GASValue_SetAsObject((char*)(*(int64_t*)&self->Result), (char*)newFilter);
             if (newFilter) {
                 int refCount = newFilter->RefCount;

@@ -8,7 +8,7 @@ namespace {
 // Struct_1402422f0_obj: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_1402422f0_obj {
     unsigned char _pad_0[0x1A];
-    char unk1A;  // 1A
+    char formType;  // 1A  src: GUESS (medium)
     unsigned char _pad_1B[0x182];
     signed char index;  // 19D  src: GUESS (low)
 };
@@ -22,7 +22,7 @@ extern "C" int DAT_14207b1b0[];
 extern "C" __int64 sub_1402422f0(InventoryUtils___A0x3f954fdf__GetWornMaskVisitor* self, char** itemRef /* src: GUESS (medium) */) {
     Struct_1402422f0_obj* obj = (Struct_1402422f0_obj*)*itemRef;
     if (obj) {
-        char c = obj->unk1A;
+        char c = obj->formType;
         if (c != 0x1f && (unsigned char)(c - 0x29) > 1) {
             int wornMask = 0;
             BGSBipedObjectForm* r = (BGSBipedObjectForm*)TESForm_GetBipedModel(obj);
@@ -30,13 +30,13 @@ extern "C" __int64 sub_1402422f0(InventoryUtils___A0x3f954fdf__GetWornMaskVisito
                 wornMask = r->bipedModelData.bipedObjectSlots;
             } else {
                 obj = (Struct_1402422f0_obj*)*itemRef;
-                if (obj && obj->unk1A != 0x1f) {
-                    if (obj->unk1A == 0x29) {
+                if (obj && obj->formType != 0x1f) {
+                    if (obj->formType == 0x29) {
                         int idx = obj->index;
                         wornMask = -1;
                         if (idx != -1 && idx < 10)
                             wornMask = weaponToBipedObject[idx];
-                    } else if (obj->unk1A == 0x2a) {
+                    } else if (obj->formType == 0x2a) {
                         wornMask = 0x29;
                     }
                 }

@@ -38,7 +38,7 @@ namespace {
 // Struct_1414dd8f0_s: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_1414dd8f0_s {
     unsigned char _pad_0[0x10];
-    char* unk10;  // 10
+    char* writePosition;  // 10  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_1414dd8f0_s) == 0x18, "Struct_1414dd8f0_s layout");
 }
@@ -47,7 +47,7 @@ namespace {
 // Struct_1414dd8f0_p: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_1414dd8f0_p {
     unsigned char _pad_0[0x8];
-    unsigned char unk08[0x8];  // 08  src: SHAPE (embedded object: address only)
+    unsigned char name[0x8];  // 08  src: SHAPE (embedded object: address only); name src: GUESS (medium)
 };
 static_assert(sizeof(Struct_1414dd8f0_p) == 0x10, "Struct_1414dd8f0_p layout");
 }
@@ -55,9 +55,9 @@ static_assert(sizeof(Struct_1414dd8f0_p) == 0x10, "Struct_1414dd8f0_p layout");
 namespace {
 // Struct_1414dd760_refCounted: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_1414dd760_refCounted {
-    long unk00;  // 00
+    long _refCount;  // 00  src: GUESS (low) (field of BSScript__ObjectTypeInfo)
     unsigned char _pad_4[0x4];
-    unsigned char unk08[0x8];  // 08  src: SHAPE (embedded object: address only)
+    unsigned char name[0x8];  // 08  src: SHAPE (embedded object: address only); name src: GUESS (low) (field of BSScript__ObjectTypeInfo)
 };
 static_assert(sizeof(Struct_1414dd760_refCounted) == 0x10, "Struct_1414dd760_refCounted layout");
 }
@@ -316,7 +316,7 @@ __int64 BSScript__Internal__IFuncCallQuery::PreSave(char* obj /* src: GUESS (low
     Struct_1414aafe0* dstList = (Struct_1414aafe0*)((void* (*)(void*))(*(const BSScript__IVMSaveLoadInterface_vtbl**)obj)->GetWritableStringTable2)(obj);  // src: GUESS (medium)
     char ok = ((char (*)(void*, int*, volatile long**, void*, void*, void*, void*))(*(const BSScript__Internal__IFuncCallQuery_vtbl**)this)->GetFunctionCallInfo)(this, &entryCount, (volatile long**)&refCounted, &srcList, tmp, scrap, 0);  // src: GUESS (medium)
     if (refCounted)
-        BSScript_Internal_WritableStringTable_AddToStringTableCI(dstList, (void*)&refCounted->unk08);
+        BSScript_Internal_WritableStringTable_AddToStringTableCI(dstList, (void*)&refCounted->name);
     BSScript_Internal_WritableStringTable_AddToStringTableCI(dstList, &srcList);
     BSScript_Variable_PreSave(tmp, (BSScript__IVMSaveLoadInterface*)obj);
     idx = 0;
@@ -342,10 +342,10 @@ __int64 BSScript__Internal__IFuncCallQuery::PreSave(char* obj /* src: GUESS (low
     }
     BSScript_Variable_Cleanup(tmp);
     BSFixedString_Release(&srcList);
-    rc = &refCounted->unk00;
+    rc = &refCounted->_refCount;
     if (refCounted) {
         // drop our reference; the last owner destroys the object
-        result = (unsigned)_InterlockedExchangeAdd(&refCounted->unk00, -1);
+        result = (unsigned)_InterlockedExchangeAdd(&refCounted->_refCount, -1);
         if ((int)result == 1) {
             ((BSScript__ObjectTypeInfo*)rc)->Destruct_141491e00();
             operator_delete_sized((void*)rc, 0x38);
@@ -386,7 +386,7 @@ bool BSScript__Internal__IFuncCallQuery::SerializeEventMessage(BSMemStorage* str
         if (stream->useStreamBuffer && stream->streamBuffer) {
             if (!BSStorage_PrepareStreamBuffer(stream, 1)) {
                 Struct_1414dd8f0_s* s = (Struct_1414dd8f0_s*)*(char**)&stream->streamBuffer;  // src: GUESS (medium)
-                *(s->unk10)++ = b;
+                *(s->writePosition)++ = b;
                 wrote = 1;
             } else {
                 wrote = 0;
@@ -399,7 +399,7 @@ bool BSScript__Internal__IFuncCallQuery::SerializeEventMessage(BSMemStorage* str
     }
 
     if (ref.p) {
-        if (!wrote || !BSScript_Internal_WritableStringTable_WriteStringCI(helper, stream, ((Struct_1414dd8f0_p*)ref.p)->unk08))
+        if (!wrote || !BSScript_Internal_WritableStringTable_WriteStringCI(helper, stream, ((Struct_1414dd8f0_p*)ref.p)->name))
             goto fail;
     } else {
         if (!wrote)
@@ -417,8 +417,8 @@ bool BSScript__Internal__IFuncCallQuery::SerializeEventMessage(BSMemStorage* str
             if (BSStorage_PrepareStreamBuffer(stream, 4))
                 goto fail;
             Struct_1414dd8f0_s* s = (Struct_1414dd8f0_s*)*(char**)&stream->streamBuffer;  // src: GUESS (medium)
-            *(unsigned int*)s->unk10 = count;
-            s->unk10 += 4;
+            *(unsigned int*)s->writePosition = count;
+            s->writePosition += 4;
             ok = true;
         } else {
             if (stream->Write(4, &count))

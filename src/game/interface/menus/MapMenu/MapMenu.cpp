@@ -70,7 +70,7 @@ static_assert(sizeof(Struct_14099d2d0_outObj) == 0x58, "Struct_14099d2d0_outObj 
 namespace {
 // Struct_14099c180_data_el: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_14099c180_data_el {
-    unsigned char unk00[0x8];  // 00  src: SHAPE (embedded object: address only)
+    unsigned char marker[0x8];  // 00  src: SHAPE (embedded object: address only); name src: GUESS (medium)
     unsigned char _pad_8[0x30];
 };
 static_assert(sizeof(Struct_14099c180_data_el) == 0x38, "Struct_14099c180_data_el layout");
@@ -83,7 +83,7 @@ struct Struct_14099ac90_this {
     unsigned int unk30584;  // 30584
     unsigned char _pad_30588[0x1];
     unsigned char unk30589[0x1];        // 30589  src: SHAPE (embedded object: address only)
-    unsigned char unk3058A;             // 3058A
+    unsigned char isWorldSpaceSet;             // 3058A  src: GUESS (medium)
     unsigned char _pad_3058B[0x1];
 };
 static_assert(sizeof(Struct_14099ac90_this) == 0x3058C, "Struct_14099ac90_this layout");
@@ -120,9 +120,9 @@ namespace {
 // Struct_14099bd30_this: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_14099bd30_this {
     unsigned char _pad_0[0x30584];
-    unsigned char unk30584;  // 30584
+    unsigned char wasPlayerUnderwater;  // 30584  src: GUESS (medium)
     unsigned char _pad_30585[0x6];
-    unsigned char unk3058B;  // 3058B
+    unsigned char needsCameraSetup;  // 3058B  src: GUESS (low)
 };
 static_assert(sizeof(Struct_14099bd30_this) == 0x3058C, "Struct_14099bd30_this layout");
 }
@@ -240,11 +240,11 @@ struct Struct_14099f000_self {
     unsigned char moveHandler[0x8];           // 40  src: SHAPE (embedded object: address only)
     unsigned char lookHandler[0x8];           // 48  src: SHAPE (embedded object: address only)
     unsigned char zoomHandler[0x303D8];       // 50  src: SHAPE (embedded object: address only); name src: GUESS (low) (field of MapMenu)
-    unsigned int unk30428;              // 30428
+    unsigned int focusHandle;              // 30428  src: GUESS (medium)
     unsigned char _pad_3042C[0x123];
     unsigned char unk3054F;  // 3054F
     unsigned char _pad_30550[0x24];
-    unsigned char unk30574[0x16];       // 30574  src: SHAPE (embedded object: address only)
+    unsigned char loopSoundHandle[0x16];       // 30574  src: SHAPE (embedded object: address only); name src: GUESS (low) (field of MapMenu)
     unsigned char unk3058A[0x6];        // 3058A  src: SHAPE (embedded object: address only)
     unsigned char unk30590[0x8];        // 30590  src: SHAPE (embedded object: address only)
 };
@@ -1151,7 +1151,7 @@ MapMenu* MapMenu::Construct() {
     *(char**)&this->camera.worldSpace = ws;
     if (ws && !TES_GetWorldSpace((char*)g_tes)) {
         TES_SetWorldSpace((char*)g_tes, this->worldSpace, 0);
-        ((Struct_14099ac90_this*)this)->unk3058A = 1;
+        ((Struct_14099ac90_this*)this)->isWorldSpaceSet = 1;
     }
     g_MapMenu_ctor_flag = 1;
     *(char*)&this->unk30590 = MapMarker_CreatePlayerMarker();
@@ -1206,9 +1206,9 @@ void MapMenu::AdvanceMovie(float interval /* src: GUESS (high) */, unsigned curr
     BSFadeNode_iFadeEnableCounter = 0;
 
     TES* tes = g_tes;  // src: GUESS (medium)
-    if (((Struct_14099bd30_this*)this)->unk3058B != 0) {
+    if (((Struct_14099bd30_this*)this)->needsCameraSetup != 0) {
         if (tes->sky != nullptr) {
-            ((Struct_14099bd30_this*)this)->unk30584 = (*(unsigned char*)&TESWaterSystem_pInstance->playerUnderwater);
+            ((Struct_14099bd30_this*)this)->wasPlayerUnderwater = (*(unsigned char*)&TESWaterSystem_pInstance->playerUnderwater);
             BSShaderAccumulator_bSimpleWaterMode = 1;
             BSShaderManager_SetInterior(0);
             BSPortalGraphEntry* r = (BSPortalGraphEntry*)sub_14065c8f0();  // src: GUESS (low)
@@ -1270,7 +1270,7 @@ void MapMenu::AdvanceMovie(float interval /* src: GUESS (high) */, unsigned curr
     }
 
     RefObjGuard objGuard;
-    ((Struct_14099bd30_this*)this)->unk3058B = !TESCamera_GetCameraRoot((char*)&this->camera, &objGuard.p);
+    ((Struct_14099bd30_this*)this)->needsCameraSetup = !TESCamera_GetCameraRoot((char*)&this->camera, &objGuard.p);
 
     if (!UI_GetMenuOpen_69530(UI_pInstance, &g_pInterfaceStrings->console)) {
         sub_1409969f0((char*)&this->camera, interval);
@@ -1573,9 +1573,9 @@ __int64 MapMenu::ProcessMessage(UIMessage* msg /* src: GUESS (medium) */) {
                             if (nextIdx == startIdx) {
                                 break;
                             }
-                            Struct_14099c180_elem* elem = (Struct_14099c180_elem*)((Struct_14099c180_data_el*)this->mapMarkers.data)[(uintptr_t)nextIdx].unk00;
+                            Struct_14099c180_elem* elem = (Struct_14099c180_elem*)((Struct_14099c180_data_el*)this->mapMarkers.data)[(uintptr_t)nextIdx].marker;
                             if (TESQuest_GetActive((char*)elem->quest)) {
-                                Struct_14099c180_curElem* curElem = (Struct_14099c180_curElem*)((Struct_14099c180_data_el*)this->mapMarkers.data)[(uintptr_t)g_MapMenu_int_2].unk00;
+                                Struct_14099c180_curElem* curElem = (Struct_14099c180_curElem*)((Struct_14099c180_data_el*)this->mapMarkers.data)[(uintptr_t)g_MapMenu_int_2].marker;
                                 unsigned h = curElem->handleBits;
                                 char* ref = nullptr;
                                 BSPointerHandleManagerInterface_GetSmartPointer_7ed00(&h, &ref);
@@ -1776,7 +1776,7 @@ void MapMenu::RefreshMapMarkers() {
         idx = BSTArrayBase_AddUninitialized(&arr1->markerCount, &fs.f, arr1->capacity, 0x38);
     }
     if (idx != 0xFFFFFFFF) {
-        Opaque_14099d2d0_elem* elem = (Opaque_14099d2d0_elem*)(arr1->markers)[(uint64_t)idx].unk00;
+        Opaque_14099d2d0_elem* elem = (Opaque_14099d2d0_elem*)(arr1->markers)[(uint64_t)idx].marker;
         unsigned tmp = intArg;
         MapMarker_ctor((char*)elem, &tmp, 2, 0, strArg);
     }
@@ -1813,7 +1813,7 @@ void MapMenu::RefreshMapMarkers() {
         unsigned total = this->mapMarkers.size;
         if (total) {
             do {
-                clib::MapMenuMarker* item = (clib::MapMenuMarker*)(arr1->markers)[(uint64_t)i].unk00;
+                clib::MapMenuMarker* item = (clib::MapMenuMarker*)(arr1->markers)[(uint64_t)i].marker;
                 char* base = (char*)arr2->markerValues;
                 Struct_14020d100* displayName = (Struct_14020d100*)sub_14099a4d0((char*)item);
                 char* trimmedName = SkipIDTagPrefix((char**)displayName);
@@ -2051,7 +2051,7 @@ long long MapMenu::OnWorldStateEnter() {
     *(unsigned short*)((Struct_14099f000_self_2*)self)->unk3054D = 0x101;
     self->unk3054F = 0;
     TutorialMenu_OpenTutorialMenu(0xfb);
-    if (self->unk30428 == hPlayer &&
+    if (self->focusHandle == hPlayer &&
         (TESObjectREFR_GetInterior(g_pPlayer) || (MapMenu_bPrevLocalMap))) {
         return ((long long)MapMenu_SetRenderLocalMap((MapMenu*)((char*)self - 0x38), 1));
     }
@@ -2059,7 +2059,7 @@ long long MapMenu::OnWorldStateEnter() {
     long long retval = playerValid;  // src: GUESS (low)
     if (playerValid) {
         Struct_14099f000_cacheObj* cacheObj = nullptr;  // src: GUESS (medium)
-        BSPointerHandleManagerInterface_GetSmartPointer(&self->unk30428, (char**)&cacheObj);
+        BSPointerHandleManagerInterface_GetSmartPointer(&self->focusHandle, (char**)&cacheObj);
         retval = (long long)cacheObj;
         if (cacheObj && cacheObj->parentCell == (long long)g_pPlayer->parentCell) {
             MapMenu_SetRenderLocalMap((MapMenu*)((char*)self - 0x38), 1);

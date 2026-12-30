@@ -44,7 +44,7 @@ namespace {
 // Struct_1405ef4c0_lastSelectedDialogue: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_1405ef4c0_lastSelectedDialogue {
     unsigned char _pad_0[0x18];
-    unsigned char unk18[0x8];  // 18  src: SHAPE (embedded object: address only)
+    unsigned char responses[0x8];  // 18  src: SHAPE (embedded object: address only); name src: GUESS (medium)
 };
 static_assert(sizeof(Struct_1405ef4c0_lastSelectedDialogue) == 0x20, "Struct_1405ef4c0_lastSelectedDialogue layout");
 }
@@ -53,7 +53,7 @@ namespace {
 // Struct_1405ef4c0_v9: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_1405ef4c0_v9 {
     unsigned char _pad_0[0xF8];
-    void* unkF8;  // F8
+    void* currentProcess;  // F8  src: GUESS (low) (field of Actor)
 };
 static_assert(sizeof(Struct_1405ef4c0_v9) == 0x100, "Struct_1405ef4c0_v9 layout");
 }
@@ -396,7 +396,7 @@ L97:
             }
             if (!flagCopy) {
                 g_MenuTopicManager_flag_2 = 1;
-                *(char**)&this->lastSelectedDialogue->topicRecord = (char*)((Struct_1405ef4c0_lastSelectedDialogue*)this->lastSelectedDialogue)->unk18;
+                *(char**)&this->lastSelectedDialogue->topicRecord = (char*)((Struct_1405ef4c0_lastSelectedDialogue*)this->lastSelectedDialogue)->responses;
                 MenuTopicManager_AdvanceDialogue(this);
                 g_MenuTopicManager_flag_2 = flagCopy;
             }
@@ -404,8 +404,8 @@ L97:
     }
     {
         char* p = 0;
-        if (speakerActor && (p = AIProcess_GetSubtitleItem(speakerActor->unkF8)) != 0 && *p) {
-            DialogueMenuUtils_ShowDialogueText(AIProcess_GetSubtitleItem(speakerActor->unkF8));
+        if (speakerActor && (p = AIProcess_GetSubtitleItem(speakerActor->currentProcess)) != 0 && *p) {
+            DialogueMenuUtils_ShowDialogueText(AIProcess_GetSubtitleItem(speakerActor->currentProcess));
             if (flagCopy) goto L117;
             goto L115;
         }

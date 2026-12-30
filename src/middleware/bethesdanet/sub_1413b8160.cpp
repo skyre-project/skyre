@@ -22,7 +22,7 @@ static_assert(sizeof(Struct_1413b8160_holder) == 0x2C8, "Struct_1413b8160_holder
 // Struct_1413b8160_owner: the object the function is called on; only the sub-object pointer at +0x23028 is used; src: SHAPE (class not known)
 struct Struct_1413b8160_owner {
     unsigned char _pad_0[0x23028];
-    Struct_1413b8160_holder* unk23028;  // 23028
+    Struct_1413b8160_holder* callback;  // 23028  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_1413b8160_owner) == 0x23030, "Struct_1413b8160_owner layout");
 }
@@ -30,7 +30,7 @@ static_assert(sizeof(Struct_1413b8160_owner) == 0x23030, "Struct_1413b8160_owner
 extern "C" void FixedString_Append_28a50(char* self, const char* text);  // 141328a50
 
 extern "C" void sub_1413b8160(Struct_1413b8160_owner* self /* src: GUESS (high) */, const char* text /* src: GUESS (high) */) {
-    Struct_1413b8160_holder* holder = self->unk23028;
+    Struct_1413b8160_holder* holder = self->callback;
     if (holder->buffer.inUse != 0)
         return;
     Struct_1413b8160_textBuffer* buffer = &holder->buffer;

@@ -10,7 +10,7 @@ namespace {
 // Struct_140dac1e0_a0: the fields this code uses; src: SHAPE (6 accesses, class not known)
 struct Struct_140dac1e0_a0 {
     unsigned char _pad_0[0x20];
-    void* unk20;  // 20
+    void* objectInterface;  // 20  src: GUESS (low) (field of GASRectangleObject)
     unsigned char _pad_28[0x40];
     void* unk68;                        // 68
     void* unk70;                        // 70
@@ -57,19 +57,19 @@ void** GASRectangleObject::GetProperties(GASEnvironment* ctx) {
     GASObject_ctor_10f50((GASObject*)self, ctx);
     char** psc = (char**)&ctx->StringContext_pContext;
     self[0] = vtbl_141a32270;
-    ((Struct_140dac1e0_a0*)self)->unk20 = vtbl_141a322b8;
+    ((Struct_140dac1e0_a0*)self)->objectInterface = vtbl_141a322b8;
     ((Struct_140dac1e0_a0*)self)->unk68 = 0;
     ((Struct_140dac1e0_a0*)self)->unk70 = 0;
 
     unsigned long long proto = GASGlobalContext_GetPrototype(*psc, 0x1E);
-    ((void(__fastcall*)(void**, char**, unsigned long long))((const GASObjectInterface_vtbl*)(((Struct_140dac1e0_a0*)self)->unk20))->Set__proto__)(self + 4, psc, proto);  // class: GUESS (confidence: medium) (read, not recorded)
+    ((void(__fastcall*)(void**, char**, unsigned long long))((const GASObjectInterface_vtbl*)(((Struct_140dac1e0_a0*)self)->objectInterface))->Set__proto__)(self + 4, psc, proto);  // class: GUESS (confidence: medium) (read, not recorded)
 
     Struct_140dac1e0_env* env = (Struct_140dac1e0_env*)*psc;
     flags = 4;
     val[0] = 0xA;
     str = (Struct_140dac1e0_str*)GASStringManager_CreateConstStringNode(env->StringManager, "width", 5, 0);
     ++str->refCount;
-    ((void(__fastcall*)(void**, char**, unsigned long long**, char*, char*))((const GASObjectInterface_vtbl*)(((Struct_140dac1e0_a0*)self)->unk20))->GASObjectInterface_0A)(  // class: GUESS (confidence: medium) (read, not recorded)
+    ((void(__fastcall*)(void**, char**, unsigned long long**, char*, char*))((const GASObjectInterface_vtbl*)(((Struct_140dac1e0_a0*)self)->objectInterface))->GASObjectInterface_0A)(  // class: GUESS (confidence: medium) (read, not recorded)
         self + 4, psc, (unsigned long long**)&str, val, &flags);
     if ((str->refCount += -1) == 0)
         GASStringNode_ReleaseNode(str);
@@ -80,7 +80,7 @@ void** GASRectangleObject::GetProperties(GASEnvironment* ctx) {
     val[0] = 0xA;
     str = (Struct_140dac1e0_str*)GASStringManager_CreateConstStringNode(env2->StringManager, "height", 6, 0);
     ++str->refCount;
-    ((void(__fastcall*)(void**, char**, unsigned long long**, char*, char*))((const GASObjectInterface_vtbl*)(((Struct_140dac1e0_a0*)self)->unk20))->GASObjectInterface_0A)(  // class: GUESS (confidence: medium) (read, not recorded)
+    ((void(__fastcall*)(void**, char**, unsigned long long**, char*, char*))((const GASObjectInterface_vtbl*)(((Struct_140dac1e0_a0*)self)->objectInterface))->GASObjectInterface_0A)(  // class: GUESS (confidence: medium) (read, not recorded)
         self + 4, psc, (unsigned long long**)&str, val, &flags);
     if ((str->refCount += -1) == 0)
         GASStringNode_ReleaseNode(str);

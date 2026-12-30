@@ -19,10 +19,10 @@ namespace {
 // Struct_140fcddd0_process: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_140fcddd0_process {
     unsigned char _pad_0[0x30190];
-    char* unk30190;                     // 30190
-    int unk30198;                       // 30198
+    char* portalGraphEntry;                     // 30190  src: GUESS (medium)
+    int cullMode;                       // 30198  src: GUESS (medium)
     unsigned char _pad_3019C[0x4];
-    long long unk301A0;  // 301A0
+    long long compoundFrustum;  // 301A0  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_140fcddd0_process) == 0x301A8, "Struct_140fcddd0_process layout");
 }
@@ -318,22 +318,22 @@ void BSMultiBoundRoom::Destruct() {
 void BSMultiBoundRoom::OnVisible(NiCullingProcess* process /* src: GUESS (high) */, int32_t alphaGroupIndex) {
     SKD_FN(140fcddd0);
     if (this->children.size || this->portalList.numItems) {
-        BSPortalGraphEntry* cullTable = (BSPortalGraphEntry*)((Struct_140fcddd0_process*)process)->unk30190;  // src: GUESS (low)
+        BSPortalGraphEntry* cullTable = (BSPortalGraphEntry*)((Struct_140fcddd0_process*)process)->portalGraphEntry;  // src: GUESS (low)
         unsigned int childIdx = 0;  // src: GUESS (high)
         long long cachedState = 0;  // src: GUESS (low)
-        long long savedState = ((Struct_140fcddd0_process*)process)->unk301A0;  // src: GUESS (medium)
+        long long savedState = ((Struct_140fcddd0_process*)process)->compoundFrustum;  // src: GUESS (medium)
         if (cullTable)
             cachedState = cullTable->GetVisibilityFromMap(this);
-        int savedMode = ((Struct_140fcddd0_process*)process)->unk30198;  // src: GUESS (low)
+        int savedMode = ((Struct_140fcddd0_process*)process)->cullMode;  // src: GUESS (low)
         if (cachedState || ((savedMode - 1) & 0xFFFFFFFD) == 0) {
             int newMode = this->cullingMode;  // src: GUESS (low)
             if (((newMode - 1) & 0xFFFFFFFD) != 0) {
                 if (cachedState)
                     BSCompoundFrustum_PrethreadOpList((char*)cachedState);
-                ((Struct_140fcddd0_process*)process)->unk301A0 = cachedState;
+                ((Struct_140fcddd0_process*)process)->compoundFrustum = cachedState;
             }
             if ((unsigned)(savedMode - 3) > 1)
-                ((Struct_140fcddd0_process*)process)->unk30198 = newMode;
+                ((Struct_140fcddd0_process*)process)->cullMode = newMode;
             if (this->children.freeIdx) {
                 do {
                     NiAVObject* child = ((NiAVObject**)this->children.data)[(size_t)childIdx];  // src: GUESS (medium)
@@ -342,9 +342,9 @@ void BSMultiBoundRoom::OnVisible(NiCullingProcess* process /* src: GUESS (high) 
                     ++childIdx;
                 } while (childIdx < this->children.freeIdx);
             }
-            ((Struct_140fcddd0_process*)process)->unk30198 = savedMode;
+            ((Struct_140fcddd0_process*)process)->cullMode = savedMode;
             if (((savedMode - 1) & 0xFFFFFFFD) != 0)
-                ((Struct_140fcddd0_process*)process)->unk301A0 = savedState;
+                ((Struct_140fcddd0_process*)process)->compoundFrustum = savedState;
         }
     }
 }

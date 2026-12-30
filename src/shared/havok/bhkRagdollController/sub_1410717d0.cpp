@@ -7,7 +7,7 @@ namespace {
 // Struct_1410717d0_node12: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_1410717d0_node12 {
     unsigned char _pad_0[0xF4];
-    unsigned int unkF4;  // F4
+    unsigned int flags;  // F4  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_1410717d0_node12) == 0xF8, "Struct_1410717d0_node12 layout");
 }
@@ -30,7 +30,7 @@ extern "C" bool sub_1410717d0(bhkRagdollController* self /* src: GUESS (high) */
             Struct_1410717d0_node12* node13 = (Struct_1410717d0_node12*)(nodeCount <= nodeIdx13 ? 0 : *(char**)(*(char**)&self->boneNodes + 8ULL * nodeIdx13));  // src: GUESS (medium)
             unsigned nodeIdx12 = (unsigned)(int)record[0xC];  // src: GUESS (medium)
             Struct_1410717d0_node12* node12 = (Struct_1410717d0_node12*)(nodeCount <= nodeIdx12 ? 0 : *(char**)(*(char**)&self->boneNodes + 8ULL * nodeIdx12));  // src: GUESS (medium)
-            found = (node14 && ((unsigned char)(node14->unkF4 >> 1) & 1) == 0) || (node13 && ((unsigned char)(node13->unkF4 >> 1) & 1) == 0) || (node12 && ((unsigned char)(node12->unkF4 >> 1) & 1) == 0);
+            found = (node14 && ((unsigned char)(node14->flags >> 1) & 1) == 0) || (node13 && ((unsigned char)(node13->flags >> 1) & 1) == 0) || (node12 && ((unsigned char)(node12->flags >> 1) & 1) == 0);
             ++recordIdx;
             recordOffset += 0xd0;
         } while (recordIdx < recordCount);

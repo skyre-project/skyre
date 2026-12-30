@@ -10,9 +10,9 @@ namespace {
 // Struct_140946e00_self_2: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_140946e00_self_2 {
     unsigned char _pad_0[0x18];
-    unsigned char unk18[0x18];          // 18  src: SHAPE (embedded object: address only)
-    unsigned char unk30[0x18];          // 30  src: SHAPE (embedded object: address only)
-    unsigned char unk48[0x8];           // 48  src: SHAPE (embedded object: address only)
+    unsigned char pendingAdds[0x18];          // 18  src: SHAPE (embedded object: address only); name src: GUESS (medium)
+    unsigned char pendingRemoves[0x18];          // 30  src: SHAPE (embedded object: address only); name src: GUESS (medium)
+    unsigned char lock[0x8];           // 48  src: SHAPE (embedded object: address only); name src: GUESS (medium)
 };
 static_assert(sizeof(Struct_140946e00_self_2) == 0x50, "Struct_140946e00_self_2 layout");
 }
@@ -79,17 +79,17 @@ __forceinline void EraseOne(Arr* list /* src: GUESS (medium) */, unsigned idx /*
 }
 extern "C" void sub_140946e00(Struct_140946e00_self* self /* src: GUESS (high) object the list lives in */, void* item /* src: GUESS (medium) listener being removed */) {
     if (!item) return;
-    LockGuard lockGuard((char*)((Struct_140946e00_self_2*)self)->unk48);  // src: GUESS (medium)
+    LockGuard lockGuard((char*)((Struct_140946e00_self_2*)self)->lock);  // src: GUESS (medium)
     if (self->notifying) {
         // Iterating: defer the removal by queueing it on the pending-remove list.
-        Arr* pendingRemove = (Arr*)((Struct_140946e00_self_2*)self)->unk30;  // src: GUESS (medium)
+        Arr* pendingRemove = (Arr*)((Struct_140946e00_self_2*)self)->pendingRemoves;  // src: GUESS (medium)
         if (Find(pendingRemove, item) == 0xFFFFFFFFu) BSTArray_push_back_465a0(pendingRemove, &item);
     } else {
         unsigned idx = Find((Arr*)self, item);  // src: GUESS (high)
         if (idx != 0xFFFFFFFFu) sub_140946da0(self, idx, 1);
     }
     // Drop any matching entry from the pending-add list.
-    Arr* pendingAdd = (Arr*)((Struct_140946e00_self_2*)self)->unk18;  // src: GUESS (medium)
+    Arr* pendingAdd = (Arr*)((Struct_140946e00_self_2*)self)->pendingAdds;  // src: GUESS (medium)
     unsigned idx = Find(pendingAdd, item);  // src: GUESS (high)
     if (idx != 0xFFFFFFFFu) EraseOne(pendingAdd, idx);
 }

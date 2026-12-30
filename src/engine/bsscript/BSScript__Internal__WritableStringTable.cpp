@@ -101,7 +101,7 @@ namespace {
 struct Struct_1414aafc0_buf {
     unsigned long long unk00;           // 00
     unsigned long long unk08;           // 08
-    int unk10;                          // 10
+    int indexSize;                          // 10  src: GUESS (low)
     unsigned char _pad_14[0x4];
 };
 static_assert(sizeof(Struct_1414aafc0_buf) == 0x18, "Struct_1414aafc0_buf layout");
@@ -267,7 +267,7 @@ void* BSScript__Internal__WritableStringTable::WritableStringTable(int value /* 
     Struct_1414aafc0_buf* buf /* src: GUESS (medium) */ = (Struct_1414aafc0_buf*)this;
     buf->unk00 = 0;
     buf->unk08 = 0;
-    buf->unk10 = value;
+    buf->indexSize = value;
     return buf;  // src: GUESS (low)
 }
 

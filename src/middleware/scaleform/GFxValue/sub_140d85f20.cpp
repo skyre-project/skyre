@@ -10,7 +10,7 @@ namespace {
 // Struct_140d85f20_a1: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_140d85f20_a1 {
     unsigned char _pad_0[0x20];
-    unsigned char unk20[0x8];  // 20  src: SHAPE (embedded object: address only)
+    unsigned char objectInterface[0x8];  // 20  src: SHAPE (embedded object: address only); name src: GUESS (medium)
 };
 static_assert(sizeof(Struct_140d85f20_a1) == 0x28, "Struct_140d85f20_a1 layout");
 }
@@ -19,7 +19,7 @@ namespace {
 // Struct_140d85f20_v12: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_140d85f20_v12 {
     unsigned char _pad_0[0x10];
-    int unk10;  // 10
+    int refCount;  // 10  src: GUESS (medium)
     unsigned char _pad_14[0x4];
 };
 static_assert(sizeof(Struct_140d85f20_v12) == 0x18, "Struct_140d85f20_v12 layout");
@@ -59,11 +59,11 @@ extern "C" char* sub_140d85f20(GASMovieClipLoader* self, GASEnvironment* environ
     GASValue_ctor_0bc90((char*)stack, (char*)asCharacter);
     int firstArgBottomIndex = (int)(((long long)environment->Stack - (long long)environment->Stack_pPageStart) >> 5) + (environment->Stack_Pages_Size << 5) - 0x20;
     Struct_140d85f20_v12* constStringNode = (Struct_140d85f20_v12*)GASStringManager_CreateConstStringNode((char*)environment->StringContext_pContext->StringManager, "onLoadInit", 10, 0);
-    char* pthis = self ? (char*)((Struct_140d85f20_a1*)self)->unk20 : (char*)0;
-    ++constStringNode->unk10;
+    char* pthis = self ? (char*)((Struct_140d85f20_a1*)self)->objectInterface : (char*)0;
+    ++constStringNode->refCount;
     GASAsBroadcaster_BroadcastMessage((char*)environment, pthis, &constStringNode, 1, firstArgBottomIndex);
     char* nameNode = (char*)constStringNode;
-    if ((constStringNode->unk10)-- == 1)
+    if ((constStringNode->refCount)-- == 1)
         GASStringNode_ReleaseNode((Obj*)nameNode);
     GASValue_dtor((char*)environment->Stack);
     *(long long*)&environment->Stack -= 0x20;

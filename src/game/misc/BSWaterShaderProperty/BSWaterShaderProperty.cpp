@@ -116,7 +116,7 @@ namespace {
 struct Struct_14152c1d0_oldRef {
     long unk00;  // 00
     unsigned char _pad_4[0x4];
-    int unk08;  // 08
+    int refCount;  // 08  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_14152c1d0_oldRef) == 0xC, "Struct_14152c1d0_oldRef layout");
 }
@@ -569,7 +569,7 @@ __int64 BSWaterShaderProperty::CopyMembers_14152c1d0(BSWaterShaderProperty* dst 
             _InterlockedIncrement((volatile long*)(value + 8));
         *(long long*)&dst->unkB0 = value;
         if (oldRef) {
-            value = (unsigned int)_InterlockedExchangeAdd((volatile long*)&oldRef->unk08, -1);
+            value = (unsigned int)_InterlockedExchangeAdd((volatile long*)&oldRef->refCount, -1);
             if ((int)value == 1)
                 return ((long long (*)(volatile long*))(*(const NiRefObject_vtbl**)&oldRef->unk00)->DeleteThis)(&oldRef->unk00);
         }

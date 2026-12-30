@@ -17,7 +17,7 @@ static_assert(sizeof(Struct_140665eb0_unk00) == 0x50, "Struct_140665eb0_unk00 la
 namespace {
 // Struct_140665eb0_objPtr: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_140665eb0_objPtr {
-    Struct_140665eb0_unk00* unk00;  // 00
+    Struct_140665eb0_unk00* sourceRef;  // 00  src: GUESS (low)
 };
 static_assert(sizeof(Struct_140665eb0_objPtr) == 0x8, "Struct_140665eb0_objPtr layout");
 }
@@ -44,7 +44,7 @@ extern "C" void sub_140665eb0(Struct_140665eb0_objPtr* objPtr /* src: GUESS (med
         unsigned n;
     };
     Out out;
-    Opaque_140665eb0_child* child = (Opaque_140665eb0_child*)(objPtr->unk00)->unk48;  // field at +0x48 of the object (src: GUESS (low))
+    Opaque_140665eb0_child* child = (Opaque_140665eb0_child*)(objPtr->sourceRef)->unk48;  // field at +0x48 of the object (src: GUESS (low))
     Opaque_140665eb0_globalObj* globalObj = (Opaque_140665eb0_globalObj*)BSGraphics_gRenderer;  // src: GUESS (medium)
     BSGraphics_Renderer_Lock(globalObj);  // Renderer::Lock
     BSGraphics_MapBuffer(globalObj, child, 1, &out);  // MapBuffer (src: GUESS (low))
@@ -52,7 +52,7 @@ extern "C" void sub_140665eb0(Struct_140665eb0_objPtr* objPtr /* src: GUESS (med
     *(int*)&callbackObj->_absoluteCurrentPos += (((int (*)(char*, long long, unsigned int, int*, int))callbackObj->_writeFn))((char*)callbackObj, out.p, out.n, &count, 1);
     sub_14100e460(globalObj, child);  // src: GUESS (low)
     BSGraphics_Renderer_Unlock(globalObj);  // Renderer::Unlock
-    NiRefObject* obj = (NiRefObject*)objPtr->unk00;  // src: GUESS (medium)
+    NiRefObject* obj = (NiRefObject*)objPtr->sourceRef;  // src: GUESS (medium)
     if (obj) {
         long refs = _InterlockedExchangeAdd((volatile long*)&obj->_refCount, -1);  // src: GUESS (medium)
         if (refs == 1)

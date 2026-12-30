@@ -60,10 +60,10 @@ struct Struct_141212790_self {
 namespace {
 // Struct_141212860_obj: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_141212860_obj {
-    long unk00;  // 00
+    long refCount;  // 00  src: GUESS (medium)
     unsigned char _pad_4[0x4];
     unsigned char unk08[0x2B8];         // 08  src: SHAPE (embedded object: address only)
-    unsigned char unk2C0[0x8];          // 2C0  src: SHAPE (embedded object: address only)
+    unsigned char location[0x8];          // 2C0  src: SHAPE (embedded object: address only); name src: GUESS (medium)
 };
 static_assert(sizeof(Struct_141212860_obj) == 0x2C8, "Struct_141212860_obj layout");
 }
@@ -115,10 +115,10 @@ unsigned MovementNavmeshBoundsManager::RemoveAllPendingOperations() {
                 volatile Struct_141212860_obj* obj = (Struct_141212860_obj*)*slots;  // src: GUESS (medium)
                 if (obj) {
                     // Last reference: destroy and free the object.
-                    status = _InterlockedExchangeAdd(&obj->unk00, -1);
+                    status = _InterlockedExchangeAdd(&obj->refCount, -1);
                     if (status == 1) {
                         try {
-                            BSPathingLocation_dtor_b6ab0((char*)&obj->unk2C0);
+                            BSPathingLocation_dtor_b6ab0((char*)&obj->location);
                         } catch (...) { throw; }
                         try {
                             BSTArray_dtor_12bf0((char*)&obj->unk08);

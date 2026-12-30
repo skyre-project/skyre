@@ -15,7 +15,7 @@ namespace {
 // Struct_140c2f390_v9: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_140c2f390_v9 {
     unsigned char _pad_0[0x18];
-    int unk18;  // 18
+    int shapeType;  // 18  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_140c2f390_v9) == 0x1C, "Struct_140c2f390_v9 layout");
 }
@@ -26,7 +26,7 @@ extern "C" long long sub_140c2f390(long long** shapePair /* src: GUESS (medium) 
     long long shapeA = **shapePair;
     long long* shapePtr = shapePair[1];
     Struct_140c2f390_v9* shapeB = (Struct_140c2f390_v9*)*shapePtr;
-    if (shapeB->unk18 == 3)
+    if (shapeB->shapeType == 3)
         hkpGskCache_initTriangle(object, shapeA, shapeB, shapePair + 6);
     else
         hkpGskCache_init(object, shapeA, shapeB, shapePair + 6);

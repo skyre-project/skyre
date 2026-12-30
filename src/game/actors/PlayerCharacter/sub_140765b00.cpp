@@ -15,7 +15,7 @@ namespace {
 // Struct_140765b00_p: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_140765b00_p {
     unsigned char _pad_0[0xB0];
-    unsigned int unkB0;  // B0
+    unsigned int activeGraph;  // B0  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_140765b00_p) == 0xB4, "Struct_140765b00_p layout");
 }
@@ -53,7 +53,7 @@ extern "C" bool sub_140765b00(Struct_140765b00_self* self /* src: GUESS (medium)
     // 0xFFFFFFFF means "use the object's default index", stored at obj+0xB0.
     if (idx == 0xFFFFFFFFu) {
         if (ref.p)
-            objIdx = ((Struct_140765b00_p*)ref.p)->unkB0;
+            objIdx = ((Struct_140765b00_p*)ref.p)->activeGraph;
         idx = objIdx;
     }
     bool forwarded = GetAnimationGraphEventSource(&ref.p, idx, out);  // src: GUESS (low)

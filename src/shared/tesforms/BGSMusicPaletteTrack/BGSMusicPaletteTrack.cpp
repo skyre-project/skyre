@@ -26,10 +26,10 @@ static_assert(sizeof(Struct_140324d80_layerBase) == 0x18, "Struct_140324d80_laye
 namespace {
 // Struct_1403249b0_arr: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_1403249b0_arr {
-    void* unk00;                        // 00
-    unsigned int unk08;                 // 08
+    void* formIDs;                        // 00  src: GUESS (medium)
+    unsigned int capacity;                 // 08  src: GUESS (medium)
     unsigned char _pad_C[0x4];
-    unsigned char unk10[0x8];  // 10  src: SHAPE (embedded object: address only)
+    unsigned char count[0x8];  // 10  src: SHAPE (embedded object: address only); name src: GUESS (medium)
 };
 static_assert(sizeof(Struct_1403249b0_arr) == 0x18, "Struct_1403249b0_arr layout");
 }
@@ -140,9 +140,9 @@ char BGSMusicPaletteTrack::Load_1403249b0(TESFile* mod) {
                             unsigned idx;  // src: GUESS (medium)
                             {
                                 AllocFn f(((char*)arr));  // src: GUESS (medium)
-                                idx = BSTArrayBase_AddUninitialized((unsigned*)&arr->unk10, &f, arr->unk08, 8);
+                                idx = BSTArrayBase_AddUninitialized((unsigned*)&arr->count, &f, arr->capacity, 8);
                             }
-                            ((unsigned long long*)arr->unk00)[idx] = id;
+                            ((unsigned long long*)arr->formIDs)[idx] = id;
                         } else {
                             // zero id ends the current slot
                             ++slot;

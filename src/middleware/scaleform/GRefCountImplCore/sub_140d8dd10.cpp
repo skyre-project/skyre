@@ -10,9 +10,9 @@ struct Struct_140d8dd10_a1 {
     unsigned char _pad_C[0x4];
     int SType;  // 10
     unsigned char _pad_14[0x4];
-    long long unk18;                    // 18
-    long long unk20;                    // 20
-    long long unk28;                    // 28
+    long long entries;                    // 18  src: GUESS (low)
+    long long count;                    // 20  src: GUESS (low)
+    long long capacity;                    // 28  src: GUESS (low)
 };
 static_assert(sizeof(Struct_140d8dd10_a1) == 0x30, "Struct_140d8dd10_a1 layout");
 }
@@ -24,8 +24,8 @@ extern "C" void* sub_140d8dd10(Struct_140d8dd10_a1* styledClipboard /* src: GUES
     styledClipboard->__vftable = vtbl_1418ef390;
     styledClipboard->__vftable = vtbl_141a2f208;
     styledClipboard->RefCount = 1;
-    styledClipboard->unk18 = 0;
-    styledClipboard->unk20 = 0;
-    styledClipboard->unk28 = 0;
+    styledClipboard->entries = 0;
+    styledClipboard->count = 0;
+    styledClipboard->capacity = 0;
     return styledClipboard;
 }

@@ -6,9 +6,9 @@
 namespace {
 // Struct_14079bf70_secondBase: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_14079bf70_secondBase {
-    unsigned int unk00;  // 00
+    unsigned int capacity;  // 00  src: GUESS (medium)
     unsigned char _pad_4[0x104];
-    unsigned char unk108[0x8];  // 108  src: SHAPE (embedded object: address only)
+    unsigned char count[0x8];  // 108  src: SHAPE (embedded object: address only); name src: GUESS (medium)
 };
 static_assert(sizeof(Struct_14079bf70_secondBase) == 0x110, "Struct_14079bf70_secondBase layout");
 }
@@ -38,8 +38,8 @@ char* MovementAgentPathFollower::Construct_14079bf70() {
         self->unk00 = 0x80000000u;
         BSTArrayBase_ctor(&self->unk48);  // src: GUESS (low)
         Struct_14079bf70_secondBase* secondBase = (Struct_14079bf70_secondBase*)&self->unk50;  // src: GUESS (low) second sub-object at +0x50
-        secondBase->unk00 = 0x80000000u;
-        BSTArrayBase_ctor(&secondBase->unk108);
+        secondBase->capacity = 0x80000000u;
+        BSTArrayBase_ctor(&secondBase->count);
         uintptr_t selfAddr = (uintptr_t)self + 0x160;  // src: GUESS (low) back-pointer check
         if (selfAddr != 0)
             g_Main_Shutdown_ptr_11 = (void*)(selfAddr - 0x160);

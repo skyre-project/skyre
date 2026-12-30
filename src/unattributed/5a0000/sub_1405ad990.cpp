@@ -9,8 +9,8 @@
 namespace {
 // Struct_1405ad990_entry: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
 struct Struct_1405ad990_entry {
-    unsigned int unk00;                 // 00
-    unsigned int unk04;                 // 04
+    unsigned int contentKind;                 // 00  src: GUESS (medium)
+    unsigned int hasInnerFolder;                 // 04  src: GUESS (medium)
     void* primaryText;                        // 08  src: GUESS (low)
     unsigned int unk10;                 // 10
     unsigned char _pad_14[0x4];
@@ -59,8 +59,8 @@ extern "C" unsigned sub_1405ad990(clib::BSScrapArray<void>* self /* src: GUESS (
     if (slot != 0xFFFFFFFFu) {
         // each entry is 0x28 bytes; copy header then the two strings
         Struct_1405ad990_entry* entry = &((Struct_1405ad990_entry*)self->data)[(size_t)slot];  // src: GUESS (medium)
-        entry->unk00 = src->contentKind;
-        entry->unk04 = src->hasInnerFolder;
+        entry->contentKind = src->contentKind;
+        entry->hasInnerFolder = src->hasInnerFolder;
         entry->primaryText = 0;
         entry->unk10 = 0;
         const char* defaultStr2 = str_Empty_19;  // src: GUESS (low)

@@ -5,11 +5,11 @@
 namespace {
 // Struct_14091bec0_rec: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
 struct Struct_14091bec0_rec {
-    int unk00;  // 00
+    int capacity;  // 00  src: GUESS (low)
     unsigned char _pad_4[0x4];
-    void* unk08;  // 08
+    void* storage;  // 08  src: GUESS (medium)
     unsigned char _pad_10[0x8];
-    unsigned char unk18[0x1];  // 18 only its address is used: extent unknown
+    unsigned char count[0x1];  // 18 only its address is used: extent unknown  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_14091bec0_rec) == 0x20, "Struct_14091bec0_rec layout");
 }
@@ -19,10 +19,10 @@ extern "C" void BSTArrayBase_dtor_e0ca0(void* self);  // 140ce0ca0
 
 extern "C" void sub_14091bec0(Struct_14091bec0_rec* rec /* src: GUESS (medium) */) {
     try {
-        char* target = (char*)&rec->unk08;  // src: GUESS (low)
-        if (rec->unk00 >= 0)
-            target = (char*)rec->unk08;
-        char* slot = (char*)&rec->unk18;  // src: GUESS (medium)
+        char* target = (char*)&rec->storage;  // src: GUESS (low)
+        if (rec->capacity >= 0)
+            target = (char*)rec->storage;
+        char* slot = (char*)&rec->count;  // src: GUESS (medium)
         if (target) {
             // release the owned buffer, then clear the int stored at +0x18
             BSTSmallArrayHeapAllocatorCore_Deallocate(rec);

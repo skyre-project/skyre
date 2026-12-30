@@ -7,10 +7,11 @@ struct ButtonDefinition {  // GFxButtonCharacterDef
     char unk00[0x30];                   // 00
     size_t numRecords;                  // 30  one for every character in a state of the button
 };
+// field names: those of GFxButtonCharacter at the same offsets
 struct ButtonCharacter {  // GFxButtonCharacter
     char unk00[0x110];                       // 00
     ButtonDefinition* definition;            // 110
-    char unk118[8];                          // 118
+    char scaleGrid[8];                          // 118  src: GUESS (medium)
     gfx::StageCharacter** recordCharacters;  // 120
 };
 static_assert(offsetof(ButtonDefinition, numRecords) == 0x30, "GFxButtonCharacterDef layout");

@@ -10,7 +10,7 @@ namespace {
 // Struct_140ba9670_base: the fields this code uses; src: SHAPE (1 accesses, class not known)
 struct Struct_140ba9670_base {
     unsigned char _pad_0[0x8];
-    unsigned long long unk08;  // 08
+    unsigned long long partner;  // 08  src: GUESS (medium)
 };
 }
 
@@ -27,7 +27,7 @@ namespace {
 // Struct_140ba9670_ctx_10: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_140ba9670_ctx_10 {
     unsigned char _pad_0[0xC8];
-    unsigned long long unkC8;  // C8
+    unsigned long long collisionInput;  // C8  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_140ba9670_ctx_10) == 0xD0, "Struct_140ba9670_ctx_10 layout");
 }
@@ -36,7 +36,7 @@ namespace {
 // Struct_140ba9670_first_elem: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_140ba9670_first_elem {
     unsigned char _pad_0[0x10];
-    Struct_140ba9670_ctx_10* unk10;  // 10
+    Struct_140ba9670_ctx_10* world;  // 10  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_140ba9670_first_elem) == 0x18, "Struct_140ba9670_first_elem layout");
 }
@@ -79,7 +79,7 @@ struct Opaque_140ba9670_a4;  // src: SHAPE (opaque placeholder: the pointer is o
 extern "C" void sub_140ba9670(Opaque_140ba9670_a1* a1, char** bodyPtrs /* src: GUESS (low) */, int bodyCount /* src: GUESS (low) */, Opaque_140ba9670_a4* outSys /* src: GUESS (low) */) {
     long long count = bodyCount;
     Struct_140ba9670_first_elem* first_elem = (Struct_140ba9670_first_elem*)bodyPtrs[0];
-    Struct_140ba9670_ctx_10* ctx_10 = first_elem->unk10;
+    Struct_140ba9670_ctx_10* ctx_10 = first_elem->world;
 
     Map map;
     map.data = 0;
@@ -107,14 +107,14 @@ extern "C" void sub_140ba9670(Opaque_140ba9670_a1* a1, char** bodyPtrs /* src: G
                 long long offset = 0;
                 do {
                     char* base = arr.data;
-                    int idx = hkMapBase_findKey(&map, ((Struct_140ba9670_base*)((char*)base + offset))->unk08);
+                    int idx = hkMapBase_findKey(&map, ((Struct_140ba9670_base*)((char*)base + offset))->partner);
                     if (idx > map.cap_mask) {
                         hkMemoryRouter* tls = (hkMemoryRouter*)TlsGetValue(hkMemoryRouter_s_memoryRouter);
                         hkMemoryAllocator* alloc = tls->heap;
                         hkpSerializedAgentNnEntry* mem = (hkpSerializedAgentNnEntry*)alloc->blockAlloc(0x170);
                         mem->memSizeAndFlags = 0x170;
                         RefObj* obj = hkpSerializedAgentNnEntry_ctor(mem);
-                        if (!hkpSaveContactPointsUtil_serializeCollisionEntry(a1, *(unsigned long long*)(base + offset), ctx_10->unkC8, obj)) {
+                        if (!hkpSaveContactPointsUtil_serializeCollisionEntry(a1, *(unsigned long long*)(base + offset), ctx_10->collisionInput, obj)) {
                             hkpPhysicsSystemWithContacts_addContact(outSys, (char*)obj);
                         }
                         hkReferencedObject_RemoveReference(obj);

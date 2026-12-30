@@ -6,7 +6,7 @@ namespace {
 // Struct_140f77790_self: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_140f77790_self {
     unsigned char _pad_0[0x298];
-    char* unk298;  // 298
+    char* inputStream;  // 298  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_140f77790_self) == 0x2A0, "Struct_140f77790_self layout");
 }
@@ -18,17 +18,17 @@ namespace {
 // Struct_140f77790_subObject: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_140f77790_subObject {
     unsigned char _pad_0[0x8];
-    int unk08;  // 08
+    int position;  // 08  src: GUESS (medium)
     unsigned char _pad_C[0x4];
-    void* unk10;  // 10
+    void* readFn;  // 10  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_140f77790_subObject) == 0x18, "Struct_140f77790_subObject layout");
 }
 
 extern "C" int sub_140f77790(NiBSplineData* self /* src: GUESS (medium) */, Opaque_140f77790_context* context /* src: GUESS (low) */, int count /* src: GUESS (medium) */) {
-    Struct_140f77790_subObject* subObject = (Struct_140f77790_subObject*)((Struct_140f77790_self*)self)->unk298;  // src: GUESS (medium) sub-object at +0x298, no header type
+    Struct_140f77790_subObject* subObject = (Struct_140f77790_subObject*)((Struct_140f77790_self*)self)->inputStream;  // src: GUESS (medium) sub-object at +0x298, no header type
     int streamFlags = 2;  // src: GUESS (low) passed by pointer to the callee
-    int result = ((int (*)(void*, void*, int, int*, int))(subObject->unk10))(subObject, context, count * 2, &streamFlags, 1);  // src: GUESS (medium)
-    subObject->unk08 += result;
+    int result = ((int (*)(void*, void*, int, int*, int))(subObject->readFn))(subObject, context, count * 2, &streamFlags, 1);  // src: GUESS (medium)
+    subObject->position += result;
     return result;
 }

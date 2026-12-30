@@ -5,10 +5,10 @@
 namespace {
 // Struct_140ea58e0_a1: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_140ea58e0_a1 {
-    void* unk00;  // 00
+    void* buffer;  // 00  src: GUESS (medium)
     unsigned char _pad_8[0x8];
-    unsigned long long unk10;           // 10
-    unsigned long long unk18;           // 18
+    unsigned long long length;           // 10  src: GUESS (medium)
+    unsigned long long capacity;           // 18  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_140ea58e0_a1) == 0x20, "Struct_140ea58e0_a1 layout");
 }
@@ -17,8 +17,8 @@ extern "C" void* DAT_143280d90;
 
 extern "C" __int64 sub_140ea58e0(Struct_140ea58e0_a1* text /* src: GUESS (medium) */) {
     try {
-        if (text->unk18 >= 8) {
-            void* p = text->unk00;
+        if (text->capacity >= 8) {
+            void* p = text->buffer;
             if (p) {
                 if (g_scePad_Shutdown_data)
                     ((void (*)(void*))g_scePad_Shutdown_data)(p);
@@ -26,8 +26,8 @@ extern "C" __int64 sub_140ea58e0(Struct_140ea58e0_a1* text /* src: GUESS (medium
                     free(p);
             }
         }
-        text->unk10 = 0;
-        text->unk18 = 7;
+        text->length = 0;
+        text->capacity = 7;
         *(unsigned short*)text = 0;
     } catch (...) {
         throw;

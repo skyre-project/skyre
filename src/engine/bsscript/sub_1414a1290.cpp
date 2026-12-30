@@ -8,8 +8,8 @@ namespace {
 // Struct_1414a1290_recBytes: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_1414a1290_recBytes {
     unsigned char _pad_0[0x8];
-    unsigned char unk08[0x30];          // 08  src: SHAPE (embedded object: address only)
-    unsigned int unk38;                 // 38
+    unsigned char elements[0x30];          // 08  src: SHAPE (embedded object: address only); name src: GUESS (medium)
+    unsigned int count;                 // 38  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_1414a1290_recBytes) == 0x3C, "Struct_1414a1290_recBytes layout");
 }
@@ -22,11 +22,11 @@ extern "C" int DAT_14369ac98;
 extern "C" void sub_1414a1290(int* rec /* src: GUESS (medium) (record with flag at +0, array at +8, count at +0x38) */) {
     int flag = rec[0];  // src: GUESS (medium) (sign bit selects inline vs heap storage)
     Struct_1414a1290_recBytes* recBytes = (Struct_1414a1290_recBytes*)rec;  // src: GUESS (low)
-    void** cursor = (void**)&recBytes->unk08;  // src: GUESS (medium)
-    void** arrayData = (void**)&recBytes->unk08;  // src: GUESS (medium)
+    void** cursor = (void**)&recBytes->elements;  // src: GUESS (medium)
+    void** arrayData = (void**)&recBytes->elements;  // src: GUESS (medium)
     if (flag >= 0)
         arrayData = (void**)*cursor;
-    unsigned* entryCount = &recBytes->unk38;  // src: GUESS (medium)
+    unsigned* entryCount = &recBytes->count;  // src: GUESS (medium)
     if (arrayData) {
         if (flag >= 0)
             cursor = (void**)*cursor;

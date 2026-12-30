@@ -8,9 +8,9 @@
 namespace {
 // Struct_140af95c0_a: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
 struct Struct_140af95c0_a {
-    void* unk00;                        // 00
-    unsigned int unk08;                 // 08
-    unsigned int unk0C;                 // 0C
+    void* entries;                        // 00  src: GUESS (medium)
+    unsigned int count;                 // 08  src: GUESS (medium)
+    unsigned int capacityAndFlags;                 // 0C  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_140af95c0_a) == 0x10, "Struct_140af95c0_a layout");
 }
@@ -29,9 +29,9 @@ extern "C" hkbStateMachine* sub_140af95c0(hkbStateMachine* self, int f) {
     *(char**)self = hkbStateMachine_vftable;
     for (int k = 0; k < 4; ++k) {
         Struct_140af95c0_a* a = &((Struct_140af95c0_a*)(&self->activeTransitions))[k];
-        a->unk00 = 0;
-        a->unk08 = 0;
-        a->unk0C = 0x80000000;
+        a->entries = 0;
+        a->count = 0;
+        a->capacityAndFlags = 0x80000000;
     }
     if (f) {
         self->nextStartStateIndexOverride = -1;

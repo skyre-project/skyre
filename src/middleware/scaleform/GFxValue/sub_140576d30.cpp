@@ -4,16 +4,16 @@
 namespace {
 // Struct_140576d30_a0_el: the fields this code uses; src: SHAPE (1 accesses, class not known)
 struct Struct_140576d30_a0_el {
-    unsigned char unk00[0x28];  // 00
+    unsigned char request[0x28];  // 00  src: GUESS (medium)
 };
 }
 
 namespace {
 // Struct_140576d30_a1: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_140576d30_a1 {
-    unsigned int unk00;  // 00
+    unsigned int count;  // 00  src: GUESS (medium)
     unsigned char _pad_4[0x4];
-    char* unk08;  // 08
+    char* requests;  // 08  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_140576d30_a1) == 0x10, "Struct_140576d30_a1 layout");
 }
@@ -23,9 +23,9 @@ extern "C" __declspec(dllimport) int __cdecl _stricmp(const char*, const char*);
 
 extern "C" char* sub_140576d30(Struct_140576d30_a1* list /* src: GUESS (medium) */, const char* wantedName /* src: GUESS (medium) */) {
     unsigned i = 0;
-    if (list->unk00 == 0) return 0;
+    if (list->count == 0) return 0;
     for (;;) {
-        char* el = (char*)&((Struct_140576d30_a0_el*)list->unk08)[(unsigned long long)i];
+        char* el = (char*)&((Struct_140576d30_a0_el*)list->requests)[(unsigned long long)i];
         char* p = ImageRequest_GetName(el);
         if (p && *p) {
             if (_stricmp(ImageRequest_GetName(el), wantedName) == 0) return el;
@@ -33,6 +33,6 @@ extern "C" char* sub_140576d30(Struct_140576d30_a1* list /* src: GUESS (medium) 
         p = ImageRequest_GetName(el);
         if ((!p || !*p) && (!wantedName || !*wantedName)) return el;
         i++;
-        if (i >= list->unk00) return 0;
+        if (i >= list->count) return 0;
     }
 }

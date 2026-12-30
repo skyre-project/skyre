@@ -52,9 +52,9 @@ namespace {
 // Struct_1409c88f0_a1: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_1409c88f0_a1 {
     unsigned char _pad_0[0x4];
-    unsigned int unk04;                 // 04
-    unsigned char unk08[0x8];           // 08  src: SHAPE (embedded object: address only)
-    unsigned char unk10[0x8];           // 10  src: SHAPE (embedded object: address only)
+    unsigned int formID;                 // 04  src: GUESS (medium)
+    unsigned char entryMap[0x8];           // 08  src: SHAPE (embedded object: address only); name src: GUESS (low)
+    unsigned char entryTable[0x8];           // 10  src: SHAPE (embedded object: address only); name src: GUESS (low)
 };
 static_assert(sizeof(Struct_1409c88f0_a1) == 0x18, "Struct_1409c88f0_a1 layout");
 }
@@ -64,7 +64,7 @@ namespace {
 struct Struct_1409c88f0_dst {
     unsigned int elemId;  // 00  src: GUESS (low)
     unsigned char _pad_4[0x4];
-    void* unk08;  // 08
+    void* heldRef;  // 08  src: GUESS (low)
 };
 static_assert(sizeof(Struct_1409c88f0_dst) == 0x10, "Struct_1409c88f0_dst layout");
 }
@@ -246,15 +246,15 @@ extern "C" bool sub_1409c88f0(Struct_1409c88f0_a1* owner /* src: GUESS (medium) 
     unsigned elemId = itemId;  // src: GUESS (medium)
     uint16_t shortKey = tableKey;
 
-    if (!BSTScrapHashMap_Find_cb430((char*)&owner->unk08, &tableKey, (long long*)&ptr.p) || !ptr.p) {
-        TESForm* form = TESForm_GetFormByNumericID(owner->unk04);  // src: GUESS (medium)
+    if (!BSTScrapHashMap_Find_cb430((char*)&owner->entryMap, &tableKey, (long long*)&ptr.p) || !ptr.p) {
+        TESForm* form = TESForm_GetFormByNumericID(owner->formID);  // src: GUESS (medium)
         if (form->formType == 0x4D) {
             {
                 EntryPtr tmp(new Entry(form, shortKey, &scratch));
                 ptr.Assign(tmp.p);
             }
             char outFlag[3];
-            BSTScatterTable_Insert_ca680(&owner->unk10, &tableKey, &ptr.p, outFlag);
+            BSTScatterTable_Insert_ca680(&owner->entryTable, &tableKey, &ptr.p, outFlag);
             elemId = itemId;
         }
         if (!ptr.p) {
@@ -272,7 +272,7 @@ extern "C" bool sub_1409c88f0(Struct_1409c88f0_a1* owner /* src: GUESS (medium) 
         }
         Struct_1409c88f0_dst* dst = &((Struct_1409c88f0_dst*)heap->data)[(uint64_t)idx];
         dst->elemId = elemId;
-        dst->unk08 = object;
+        dst->heldRef = object;
         if (object) {
             _InterlockedIncrement(&object->refCount);
         }

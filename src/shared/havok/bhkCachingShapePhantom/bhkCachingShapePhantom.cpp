@@ -29,8 +29,8 @@ namespace {
 // Struct_141096750_buffer: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_141096750_buffer {
     unsigned char _pad_0[0x20];
-    int unk20;                          // 20
-    int unk24;                          // 24
+    int count;                          // 20  src: GUESS (medium)
+    int capacityAndFlags;                          // 24  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_141096750_buffer) == 0x28, "Struct_141096750_buffer layout");
 }
@@ -254,15 +254,15 @@ void bhkCachingShapePhantom::KillCinfo(char releaseBuffer /* src: GUESS (medium)
     if (releaseBuffer) {
         bhkSerializable* buffer = this->serializable;
         if (buffer) {
-            ((Struct_141096750_buffer*)buffer)->unk20 = 0;
-            int capRaw = ((Struct_141096750_buffer*)buffer)->unk24;  // src: GUESS (low)
+            ((Struct_141096750_buffer*)buffer)->count = 0;
+            int capRaw = ((Struct_141096750_buffer*)buffer)->capacityAndFlags;  // src: GUESS (low)
             if (capRaw >= 0) {
                 unsigned int count = (unsigned int)capRaw & 0x3fffffffu;  // src: GUESS (low)
                 ((void (*)(char*, void*, unsigned int))(*(hkContainerHeapAllocator__Allocator_vtbl**)hkContainerHeapAllocator_s_alloc)->bufFree)(
                     hkContainerHeapAllocator_s_alloc, buffer->serializable, count * 8);
             }
             buffer->serializable = nullptr;
-            ((Struct_141096750_buffer*)buffer)->unk24 = 0x80000000u;
+            ((Struct_141096750_buffer*)buffer)->capacityAndFlags = 0x80000000u;
             if ((*(int*)&MemoryManager_Instance_uiinitFence) != 2)
                 MemoryManager_Instance_cbuffer.OneTimeInit(&(*(int*)&MemoryManager_Instance_uiinitFence));
             ScrapHeap* heap = MemoryManager_GetThreadScrapHeap_dd7e0(&MemoryManager_Instance_cbuffer, nullptr);  // src: GUESS (medium)

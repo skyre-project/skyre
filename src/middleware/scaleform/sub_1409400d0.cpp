@@ -7,7 +7,7 @@ namespace {
 // Struct_1409400d0_a2: the fields this code uses; src: SHAPE (1 accesses, class not known)
 struct Struct_1409400d0_a2 {
     unsigned char _pad_0[0x8];
-    unsigned long long unk08;  // 08
+    unsigned long long entryData;  // 08  src: GUESS (medium)
 };
 }
 
@@ -15,7 +15,7 @@ namespace {
 // Struct_1409400d0_a3: the fields this code uses; src: SHAPE (1 accesses, class not known)
 struct Struct_1409400d0_a3 {
     unsigned char _pad_0[0x8];
-    unsigned long long unk08;  // 08
+    unsigned long long entryData;  // 08  src: GUESS (medium)
 };
 }
 
@@ -23,7 +23,7 @@ namespace {
 // Struct_1409400d0_p2: the fields this code uses; src: SHAPE (1 accesses, class not known)
 struct Struct_1409400d0_p2 {
     unsigned char _pad_0[0x14];
-    unsigned int unk14;  // 14
+    unsigned int formID;  // 14  src: GUESS (medium)
 };
 }
 
@@ -31,7 +31,7 @@ namespace {
 // Struct_1409400d0_p3: the fields this code uses; src: SHAPE (1 accesses, class not known)
 struct Struct_1409400d0_p3 {
     unsigned char _pad_0[0x14];
-    unsigned int unk14;  // 14
+    unsigned int formID;  // 14  src: GUESS (medium)
 };
 }
 
@@ -43,10 +43,10 @@ extern "C" int sub_1409400d0(const uint8_t* order /* src: GUESS (low) */, char**
     const char* s2 = (const char*)ItemList_Item_GetName(*left);
     int cmp = strcmp(s2, s3);
     if (cmp == 0) {
-        char* leftFormPtr = (char*)(*(uintptr_t*)&((Struct_1409400d0_a2*)(*left))->unk08);
-        char* rightFormPtr = (char*)(*(uintptr_t*)&((Struct_1409400d0_a3*)(*right))->unk08);
-        uint32_t leftRank = *(uint32_t*)&((Struct_1409400d0_p2*)(*(uintptr_t*)leftFormPtr))->unk14;
-        uint32_t rightRank = *(uint32_t*)&((Struct_1409400d0_p3*)(*(uintptr_t*)rightFormPtr))->unk14;
+        char* leftFormPtr = (char*)(*(uintptr_t*)&((Struct_1409400d0_a2*)(*left))->entryData);
+        char* rightFormPtr = (char*)(*(uintptr_t*)&((Struct_1409400d0_a3*)(*right))->entryData);
+        uint32_t leftRank = *(uint32_t*)&((Struct_1409400d0_p2*)(*(uintptr_t*)leftFormPtr))->formID;
+        uint32_t rightRank = *(uint32_t*)&((Struct_1409400d0_p3*)(*(uintptr_t*)rightFormPtr))->formID;
         if (leftRank < rightRank) {
             cmp = -1;
         } else if (leftRank > rightRank) {

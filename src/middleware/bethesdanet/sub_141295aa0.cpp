@@ -17,7 +17,7 @@ namespace {
 // Struct_141295aa0_asyncReq: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_141295aa0_asyncReq {
     unsigned char _pad_0[0x80];
-    void* unk80;  // 80
+    void* callbackImpl;  // 80  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_141295aa0_asyncReq) == 0x88, "Struct_141295aa0_asyncReq layout");
 }
@@ -143,7 +143,7 @@ extern "C" void sub_141295aa0(unsigned long long key /* src: GUESS (medium) */, 
 
     Struct_141295aa0_asyncReq* asyncReq = (Struct_141295aa0_asyncReq*)RTDynamicCast_a97da(req, 0, desc_14217baf8, desc_14217bb30, 0);
     if (asyncReq) {
-        void* fn = asyncReq->unk80;
+        void* fn = asyncReq->callbackImpl;
         if (fn) {
             char* pStr1 = str1.c_str();
             unsigned long long k = key;

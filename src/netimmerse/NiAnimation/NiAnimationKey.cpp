@@ -14,10 +14,10 @@ namespace {
 // Struct_140f606c0_block: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_140f606c0_block {
     unsigned char _pad_0[0x20];
-    int unk20;  // 20
+    int keyType;  // 20  src: GUESS (medium)
     unsigned char _pad_24[0x8];
-    unsigned char unk2C[0x4];           // 2C  src: SHAPE (embedded object: address only)
-    long long unk30;                    // 30
+    unsigned char keySizes[0x4];           // 2C  src: SHAPE (embedded object: address only); name src: GUESS (medium)
+    long long keys;                    // 30  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_140f606c0_block) == 0x38, "Struct_140f606c0_block layout");
 }
@@ -58,9 +58,9 @@ __int64 NiAnimationKey::GuaranteeKeyAtStartAndEnd(s64 tableRow /* src: GUESS (lo
     if (kind == 4) {
         int remaining = kind - 1;  // src: GUESS (low)
         Struct_140f606c0_block* block = (Struct_140f606c0_block*)(*ctx);  // src: GUESS (medium)
-        unsigned char* outPtr = (unsigned char*)&block->unk2C;  // src: GUESS (low)
-        int* entry = &block->unk20;  // src: GUESS (low)
-        __int64* dst = &block->unk30;  // src: GUESS (low)
+        unsigned char* outPtr = (unsigned char*)&block->keySizes;  // src: GUESS (low)
+        int* entry = &block->keyType;  // src: GUESS (low)
+        __int64* dst = &block->keys;  // src: GUESS (low)
         __int64 result;  // src: GUESS (low)
         do {
             int flagVal = entry[-3];  // src: GUESS (low)

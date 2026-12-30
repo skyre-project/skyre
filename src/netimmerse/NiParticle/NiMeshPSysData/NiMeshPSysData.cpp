@@ -21,7 +21,7 @@ namespace {
 // Struct_140fa34f0_meshToRelease: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_140fa34f0_meshToRelease {
     unsigned char _pad_0[0x8];
-    unsigned char unk08[0x8];  // 08  src: SHAPE (embedded object: address only)
+    unsigned char refCount[0x8];  // 08  src: SHAPE (embedded object: address only); name src: GUESS (medium)
 };
 static_assert(sizeof(Struct_140fa34f0_meshToRelease) == 0x10, "Struct_140fa34f0_meshToRelease layout");
 }
@@ -39,7 +39,7 @@ namespace {
 // Struct_140fa34f0_meshAtIndex: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_140fa34f0_meshAtIndex {
     unsigned char _pad_0[0x8];
-    int unk08;  // 08
+    int refCount;  // 08  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_140fa34f0_meshAtIndex) == 0xC, "Struct_140fa34f0_meshAtIndex layout");
 }
@@ -48,7 +48,7 @@ namespace {
 // Struct_140fa3b50_embedded: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_140fa3b50_embedded {
     void* unk00;                        // 00
-    unsigned long long unk08;           // 08
+    unsigned long long entries;           // 08  src: GUESS (low)
     unsigned int unk10;                 // 10
     unsigned int unk14;                 // 14
 };
@@ -654,7 +654,7 @@ long long NiMeshPSysData::RemoveParticle_140fa34f0(unsigned short index /* src: 
     }
     h.p = (long long)meshAtIndex;
     if (meshAtIndex)
-        _InterlockedIncrement((volatile long*)&meshAtIndex->unk08);
+        _InterlockedIncrement((volatile long*)&meshAtIndex->refCount);
     QueueNiRefObjectForDeferredRelease(&h.p);
     NiRefObject* tempRef = (NiRefObject*)h.p;  // src: GUESS (low) temp released after lookup
     if (tempRef && _InterlockedExchangeAdd((volatile long*)&tempRef->_refCount, -1) == 1)
@@ -662,12 +662,12 @@ long long NiMeshPSysData::RemoveParticle_140fa34f0(unsigned short index /* src: 
     long long meshCopy = (long long)meshAtIndex;  // src: GUESS (medium) new reference passed onward
     long long meshArg = (long long)meshAtIndex;  // src: GUESS (low) argument for sub_140fa3e90
     if (meshAtIndex)
-        _InterlockedIncrement((volatile long*)&meshAtIndex->unk08);
+        _InterlockedIncrement((volatile long*)&meshAtIndex->refCount);
     meshArg = meshCopy;
     long long ret = NiMeshPSysData_ReturnMeshToPool(s, particleFlags, &meshArg);  // src: GUESS (low) forwarded result
     Struct_140fa34f0_meshToRelease* meshToRelease = (Struct_140fa34f0_meshToRelease*)meshAtIndex;  // src: GUESS (low) final release target
     if (meshAtIndex) {
-        if (_InterlockedExchangeAdd((volatile long*)&meshToRelease->unk08, -1) == 1)
+        if (_InterlockedExchangeAdd((volatile long*)&meshToRelease->refCount, -1) == 1)
             return ((long long (*)(void*))(*(const NiRefObject_vtbl**)meshToRelease)->DeleteThis)(meshToRelease);
     }
     return ret;  // src: GUESS (low)
@@ -732,7 +732,7 @@ NiMeshPSysData* NiMeshPSysData::Construct() {
     Struct_140fa3b50_embedded* embedded = (Struct_140fa3b50_embedded*)&this->pools;  // src: GUESS (low) embedded array at +0xB8, no header type
     embedded->unk10 = 0;
     embedded->unk14 = 0x10000;
-    embedded->unk08 = 0;
+    embedded->entries = 0;
     embedded->unk00 = NiTPrimitiveArray_NiTObjectArray_NiPointer_NiAVObject_Ptr_vftable;
     return this;
 }

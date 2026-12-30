@@ -13,10 +13,10 @@ namespace {
 struct Struct_140adbdd0_v6 {
     unsigned char _pad_0[0x8];
     unsigned short objSize;               // 08  src: GUESS (low)
-    unsigned short unk0A;               // 0A
+    unsigned short referenceCount;               // 0A  src: GUESS (low) (field of hkbNode)
     unsigned char _pad_C[0x2C];
-    unsigned char unk38[0xA];           // 38  src: SHAPE (embedded object: address only)
-    unsigned char unk42;                // 42
+    unsigned char name[0xA];           // 38  src: SHAPE (embedded object: address only); name src: GUESS (low) (field of hkbNode)
+    unsigned char cloneState;                // 42  src: GUESS (low) (field of hkbNode)
     unsigned char _pad_43[0x1];
 };
 static_assert(sizeof(Struct_140adbdd0_v6) == 0x44, "Struct_140adbdd0_v6 layout");
@@ -41,17 +41,17 @@ extern "C" char* sub_140adbdd0(hkbNode* self) {
     hkMemoryAllocator* o = tv->heap;
     Struct_140adbdd0_v6* result = (Struct_140adbdd0_v6*)(char*)o->blockAlloc(objSize);
     hkString_memCpy((char*)result, (char*)self, (char*)(unsigned long long)objSize);
-    char* b = (char*)&result->unk38;
+    char* b = (char*)&result->name;
     if (b)
         hkStringPtr_ctor_a76c0(b);
-    hkStringPtr_assign_a7820(&result->unk38, (unsigned long long*)&self->name);
+    hkStringPtr_assign_a7820(&result->name, (unsigned long long*)&self->name);
     char* typeRegistry = (*(char* (**)(char*))(*(char**)hkSingleton_hkBuiltinTypeRegistry_s_instance + 0x18))(hkSingleton_hkBuiltinTypeRegistry_s_instance);
     char* registryVtable = *(char**)typeRegistry;
     unsigned long long className = hkClass_getName(classInfo);
     (*(void (**)(char*, char*, unsigned long long))(registryVtable + 0x20))(typeRegistry, (char*)result, className);
     result->objSize = objSize;
-    result->unk0A = 1;
-    result->unk42 = 2;
+    result->referenceCount = 1;
+    result->cloneState = 2;
     char* variableBindingSet = (char*)self->variableBindingSet;
     self->cloneState = 1;
     if (variableBindingSet)

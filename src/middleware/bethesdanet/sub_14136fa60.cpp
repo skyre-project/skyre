@@ -38,10 +38,10 @@ static_assert(offsetof(Struct_14136fa60_job, isDone) == 0x4C8, "job unk4C8");
 struct Struct_14136fa60_self {
     Struct_14136fa60_vtbl* vtbl;  // 00
     unsigned char _pad_8[0x23028 - 0x8];
-    Struct_14136fa60_job* unk23028;  // 23028
+    Struct_14136fa60_job* callback;  // 23028  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_14136fa60_self) == 0x23030, "Struct_14136fa60_self layout");
-static_assert(offsetof(Struct_14136fa60_self, unk23028) == 0x23028, "self unk23028");
+static_assert(offsetof(Struct_14136fa60_self, callback) == 0x23028, "self unk23028");
 
 // what the function returns through its hidden result pointer; src: SHAPE (unk<offset>)
 struct Struct_14136fa60_result {
@@ -199,7 +199,7 @@ extern "C" Struct_14136fa60_result* sub_14136fa60(Struct_14136fa60_self* self /*
     }
 
     // Hand the answer to the job, taking its old answer and deleter in exchange.
-    Struct_14136fa60_job* job = self->unk23028;
+    Struct_14136fa60_job* job = self->callback;
     void (*oldDeleter)(void*) = job->unk88;
     job->unk88 = DeleteReleaseNotes;
     void* oldAnswer = job->unk80;
@@ -207,10 +207,10 @@ extern "C" Struct_14136fa60_result* sub_14136fa60(Struct_14136fa60_self* self /*
     if (oldDeleter)
         oldDeleter(oldAnswer);
     job->isDone = 1;
-    self->unk23028->status = 0;
+    self->callback->status = 0;
 
-    Struct_14136fa60_job* finished = self->unk23028;
-    self->unk23028 = nullptr;
+    Struct_14136fa60_job* finished = self->callback;
+    self->callback = nullptr;
     out->unk0 = finished;
     out->unk8 = bnet_DeleteObject_09e30;
     if (oldDeleter)

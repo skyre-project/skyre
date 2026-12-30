@@ -11,9 +11,9 @@ struct Struct_140dc8960_self {
     unsigned char _pad_8[0x18];
     char* objectInterfaceVtable;  // 20
     unsigned char _pad_28[0x40];
-    unsigned char unk68[0x48];          // 68  src: SHAPE (embedded object: address only)
-    unsigned char unkB0[0x20];          // B0  src: SHAPE (embedded object: address only)
-    char* unkD0;                        // D0
+    unsigned char textFormat[0x48];          // 68  src: SHAPE (embedded object: address only); name src: GUESS (medium)
+    unsigned char paragraphFormat[0x20];          // B0  src: SHAPE (embedded object: address only); name src: GUESS (medium)
+    char* prototypeBase;                        // D0  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_140dc8960_self) == 0xD8, "Struct_140dc8960_self layout");
 }
@@ -31,10 +31,10 @@ extern "C" void crt_global_delete(char*);  // 141177a80
 extern "C" char* sub_140dc8960(Struct_140dc8960_self* self, char flags) {
     self->__vftable = GASPrototype_GASTextFormatObject_GASEnvironment_vftable;
     self->objectInterfaceVtable = Scaleform_vftable_with_thunk_GASPrototype_GASTextFormatObject_GASEnvironment_scalar_deleting_destruct;
-    self->unkD0 = FunctionTable_BSScaleformMovieLoadTask_DestructFromSecondaryBase;
-    GASPrototypeBase_dtor(&self->unkD0);
-    GFxTextParagraphFormat_FreeTabStops(&self->unkB0);
-    GFxTextFormat_dtor(&self->unk68);
+    self->prototypeBase = FunctionTable_BSScaleformMovieLoadTask_DestructFromSecondaryBase;
+    GASPrototypeBase_dtor(&self->prototypeBase);
+    GFxTextParagraphFormat_FreeTabStops(&self->paragraphFormat);
+    GFxTextFormat_dtor(&self->textFormat);
     GASObject_dtor((GASObject*)self);
     if (flags & 1) {
         if (!(flags & 4)) {

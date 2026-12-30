@@ -5,9 +5,9 @@ namespace {
 // Struct_1415f5280_self: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
 struct Struct_1415f5280_self {
     unsigned char _pad_0[0x9C];
-    int unk9C;  // 9C
+    int alignment;  // 9C  src: GUESS (low)
     unsigned char _pad_A0[0x38];
-    long long unkD8;  // D8
+    long long cachedLayout;  // D8  src: GUESS (low)
 };
 static_assert(sizeof(Struct_1415f5280_self) == 0xE0, "Struct_1415f5280_self layout");
 }
@@ -15,12 +15,12 @@ extern "C" __int64 GRefCountNTSImpl_Release(__int64);  // 140cf3270
 
 extern "C" __int64 sub_1415f5280(Struct_1415f5280_self* self /* src: GUESS (medium) */, int newValue /* src: GUESS (medium) */) {
     __int64 result;  // src: GUESS (low) (return value, only set when the old handle is non-null)
-    if (self->unk9C != newValue) {
-        __int64 oldHandle = self->unkD8;  // src: GUESS (low) (previous handle at +0xD8)
+    if (self->alignment != newValue) {
+        __int64 oldHandle = self->cachedLayout;  // src: GUESS (low) (previous handle at +0xD8)
         if (oldHandle)
             result = GRefCountNTSImpl_Release(oldHandle);
-        self->unkD8 = 0;
-        self->unk9C = newValue;
+        self->cachedLayout = 0;
+        self->alignment = newValue;
     }
     return result;
 }

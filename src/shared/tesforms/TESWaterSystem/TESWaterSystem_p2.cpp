@@ -108,7 +108,7 @@ namespace {
 // Struct_1405293a0_root: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_1405293a0_root {
     unsigned char _pad_0[0x118];
-    void* unk118;  // 118
+    void* children;  // 118  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_1405293a0_root) == 0x120, "Struct_1405293a0_root layout");
 }
@@ -123,7 +123,7 @@ static_assert(sizeof(Struct_1405293a0_vt) == 0x10, "Struct_1405293a0_vt layout")
 namespace {
 // Struct_1405293a0_subchildren: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_1405293a0_subchildren {
-    void* unk00;  // 00
+    void* firstChild;  // 00  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_1405293a0_subchildren) == 0x8, "Struct_1405293a0_subchildren layout");
 }
@@ -628,12 +628,12 @@ void* TESWaterSystem::Construct_1405293a0() {
 
     Node* root = nifRef.p;
     if (root && root->unk124 != 0) {
-        Node** children = (Node**)((Struct_1405293a0_root*)root)->unk118;
+        Node** children = (Node**)((Struct_1405293a0_root*)root)->children;
         Node* child = *children;
         if (child) {
             if (((NiObject*)child)->AsMultiBoundNode() && child->unk124 != 0) {
-                Struct_1405293a0_subchildren* subchildren = (Struct_1405293a0_subchildren*)*(void***)&((Struct_1405293a0_root*)child)->unk118;
-                NiPointer_NiAVObject_assign(&self->f128, (NiAVObject*)subchildren->unk00);
+                Struct_1405293a0_subchildren* subchildren = (Struct_1405293a0_subchildren*)*(void***)&((Struct_1405293a0_root*)child)->children;
+                NiPointer_NiAVObject_assign(&self->f128, (NiAVObject*)subchildren->firstChild);
             }
         }
     }

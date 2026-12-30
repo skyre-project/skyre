@@ -16,7 +16,7 @@ struct Opaque_140633270_bucketTable;
 namespace {
 // Struct_1406332f0_entryList: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
 struct Struct_1406332f0_entryList {
-    void* unk00;                        // 00
+    void* savedStat;                        // 00  src: GUESS (medium)
     void* next;                        // 08  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_1406332f0_entryList) == 0x10, "Struct_1406332f0_entryList layout");
@@ -26,7 +26,7 @@ namespace {
 // Struct_1406332f0_node: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
 struct Struct_1406332f0_node {
     void* next;                        // 00  src: GUESS (medium)
-    unsigned int unk08;                 // 08
+    unsigned int key;                 // 08  src: GUESS (medium)
     unsigned char _pad_C[0x4];
     void* entryList;  // 10  src: GUESS (low)
 };
@@ -183,7 +183,7 @@ void BGSSaveLoadStatsMap::Destruct() {
                 node = (Struct_1406332f0_node*)node->next;
             } else {
                 // advance to the next non-empty bucket using the map's hash function
-                unsigned nextBucket = ((unsigned (*)(char*, unsigned))(*(const BGSSaveLoadStatsMap_vtbl**)this)->hash_function)((char*)this, node->unk08) + 1;  // src: GUESS (medium)
+                unsigned nextBucket = ((unsigned (*)(char*, unsigned))(*(const BGSSaveLoadStatsMap_vtbl**)this)->hash_function)((char*)this, node->key) + 1;  // src: GUESS (medium)
                 unsigned bucketCount2 = this->bucketCount;  // src: GUESS (medium)
                 if (nextBucket >= bucketCount2) {
                     node = 0;
@@ -201,14 +201,14 @@ void BGSSaveLoadStatsMap::Destruct() {
                 }
             }
             for (; entryList; entryList = (Struct_1406332f0_entryList*)entryList->next)
-                ((void (*)(void*, unsigned))operator_delete_sized)(entryList->unk00, 0x22u);
+                ((void (*)(void*, unsigned))operator_delete_sized)(entryList->savedStat, 0x22u);
         } while (node);
     }
 L16: {
     Struct_1406332f0_entryList* sentinel = (Struct_1406332f0_entryList*)&this->miscSaveStats;  // src: GUESS (medium)
     if (sentinel) {
         do {
-            ((void (*)(void*, unsigned))operator_delete_sized)(sentinel->unk00, 0x10cu);
+            ((void (*)(void*, unsigned))operator_delete_sized)(sentinel->savedStat, 0x10cu);
             sentinel = (Struct_1406332f0_entryList*)sentinel->next;
         } while (sentinel);
     }

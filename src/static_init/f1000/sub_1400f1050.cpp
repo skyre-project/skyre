@@ -11,7 +11,7 @@ struct Struct_1400f1050_DAT_1431edf88 {
     unsigned char _pad_0[0x4];
     unsigned char unk04[0x8];           // 04  src: SHAPE (embedded object: address only)
     int unk0C;                          // 0C
-    void* unk10;                        // 10
+    void* entries;                        // 10  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_1400f1050_DAT_1431edf88) == 0x18, "Struct_1400f1050_DAT_1431edf88 layout");
 }
@@ -55,7 +55,7 @@ extern "C" int sub_1400f1050() {
                 memset(AutoRegisterCombatPathingRequestGeneric_ctor_ee790_static_data_2, 0, 0x620);
                 *(unsigned long long*)((Struct_1400f1050_DAT_1431edf88*)AutoRegisterCombatPathingRequestGeneric_ctor_ee790_static_data_2)->unk04 = 0;
                 ((Struct_1400f1050_DAT_1431edf88*)AutoRegisterCombatPathingRequestGeneric_ctor_ee790_static_data_2)->unk0C = 0;
-                ((Struct_1400f1050_DAT_1431edf88*)AutoRegisterCombatPathingRequestGeneric_ctor_ee790_static_data_2)->unk10 = (void*)AutoRegisterCombatPathingRequestGeneric_ctor_ee790_static_data;
+                ((Struct_1400f1050_DAT_1431edf88*)AutoRegisterCombatPathingRequestGeneric_ctor_ee790_static_data_2)->entries = (void*)AutoRegisterCombatPathingRequestGeneric_ctor_ee790_static_data;
                 *(unsigned long long*)AutoRegisterCombatPathingRequestGeneric_ctor_ee790_static_pScatterEntry_2 = 0;
                 crt_atexit(sub_14178dd40);
                 crt_Init_thread_footer(&AutoRegisterCombatPathingRequestGeneric_ctor_ee790_guard);

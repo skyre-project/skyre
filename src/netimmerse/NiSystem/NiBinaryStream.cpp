@@ -14,14 +14,14 @@
 namespace {
 // Struct_140541600_data_el: the fields this code uses; src: SHAPE (1 accesses, class not known)
 struct Struct_140541600_data_el {
-    unsigned char unk00[0x10];  // 00
+    unsigned char translationKey[0x10];  // 00  src: GUESS (medium)
 };
 }
 
 namespace {
 // Struct_140541600_data_el_b: the fields this code uses; src: SHAPE (1 accesses, class not known)
 struct Struct_140541600_data_el_b {
-    unsigned char unk00[0x14];  // 00
+    unsigned char rotationKey[0x14];  // 00  src: GUESS (medium)
 };
 }
 
@@ -30,8 +30,8 @@ namespace {
 struct Struct_140541600_base_el {
     float unk00;  // 00
     unsigned char _pad_4[0x4];
-    unsigned char unk08[0x20];          // 08
-    unsigned char unk28[0x20];          // 28
+    unsigned char translationKeys[0x20];          // 08  src: GUESS (medium)
+    unsigned char rotationKeys[0x20];          // 28  src: GUESS (medium)
 };
 }
 
@@ -39,7 +39,7 @@ namespace {
 // Struct_140541600_elem: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_140541600_elem {
     unsigned char _pad_0[0x4];
-    unsigned char unk04[0x4];  // 04  src: SHAPE (embedded object: address only)
+    unsigned char rotation[0x4];  // 04  src: SHAPE (embedded object: address only); name src: GUESS (medium)
 };
 static_assert(sizeof(Struct_140541600_elem) == 0x8, "Struct_140541600_elem layout");
 }
@@ -287,7 +287,7 @@ bool NiBinaryStream::ReadBoundAnimData(char* outArr__p /* src: GUESS (medium) */
                     __m128 shuf1 = _mm_move_ss(_mm_shuffle_ps(firstVec, firstVec, 0x00), _mm_set_ss(keySecond));
                     __m128 shuf2 = _mm_move_ss(_mm_shuffle_ps(shuf1, shuf1, 0x27), _mm_set_ss(keyThird));
                     __m128 shuf3 = _mm_move_ss(_mm_shuffle_ps(shuf2, shuf2, 0x39), _mm_set_ss(keyFourth));
-                    _mm_storeu_ps(reinterpret_cast<float*>((char*)&elem->unk04), shuf3);
+                    _mm_storeu_ps(reinterpret_cast<float*>((char*)&elem->rotation), shuf3);
                 }
             }
 
@@ -401,8 +401,8 @@ bool NiBinaryStream::ReadBoundAnimData(char* outArr__p /* src: GUESS (medium) */
                             outIdx,
                             1u,
                             val,
-                            (char*)&((Struct_140541600_base_el*)base)[i].unk08[0],
-                            (char*)&((Struct_140541600_base_el*)base)[i].unk28[0]);
+                            (char*)&((Struct_140541600_base_el*)base)[i].translationKeys[0],
+                            (char*)&((Struct_140541600_base_el*)base)[i].rotationKeys[0]);
                     }
                 }
             }

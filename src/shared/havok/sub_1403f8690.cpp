@@ -19,7 +19,7 @@ namespace {
 struct Struct_1403f8690_self {
     Struct_1403f8690_unk00* unk00;  // 00
     unsigned char _pad_8[0x20];
-    void* unk28;  // 28
+    void* carriageNode;  // 28  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_1403f8690_self) == 0x30, "Struct_1403f8690_self layout");
 }
@@ -55,10 +55,10 @@ extern "C" char sub_1403f8690(Struct_1403f8690_self* self /* src: GUESS (medium)
         }
         unsigned long long result = BSUtilities_GetObjectByName((Obj*)target, g_strFrontHorseCarriage01, true);  // src: GUESS (low) (lookup result)
         if (result) {
-            NiRefObject* oldPtr = (NiRefObject*)self->unk28;  // src: GUESS (medium) (currently held refcounted ptr)
+            NiRefObject* oldPtr = (NiRefObject*)self->carriageNode;  // src: GUESS (medium) (currently held refcounted ptr)
             if (((char*)oldPtr) != (char*)result) {
                 _InterlockedIncrement((volatile long*)(result + 8));
-                *(unsigned long long*)&self->unk28 = result;
+                *(unsigned long long*)&self->carriageNode = result;
                 // release the previous holder; free it when the count hits zero
                 if (oldPtr) {
                     if (_InterlockedExchangeAdd((volatile long*)&oldPtr->_refCount, -1) == 1)

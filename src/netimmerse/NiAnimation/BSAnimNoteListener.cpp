@@ -55,7 +55,7 @@ namespace {
 // Struct_140f6a620_event: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_140f6a620_event {
     unsigned char _pad_0[0x10];
-    int unk10;  // 10
+    int noteType;  // 10  src: GUESS (low)
     unsigned char _pad_14[0x4];
 };
 static_assert(sizeof(Struct_140f6a620_event) == 0x18, "Struct_140f6a620_event layout");
@@ -63,9 +63,9 @@ static_assert(sizeof(Struct_140f6a620_event) == 0x18, "Struct_140f6a620_event la
 namespace {
 // Struct_140f6a620_entry: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
 struct Struct_140f6a620_entry {
-    int unk00;  // 00
+    int noteType;  // 00  src: GUESS (low)
     unsigned char _pad_4[0x4];
-    void* unk08;  // 08
+    void* listener;  // 08  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_140f6a620_entry) == 0x10, "Struct_140f6a620_entry layout");
 }
@@ -88,8 +88,8 @@ void BSAnimNoteListener::Update(void* apNote__p) {
     if (source->freeIdx) {
         do {
             Struct_140f6a620_entry* entry = (Struct_140f6a620_entry*)*(char**)((char*)source->data + index * 8);  // src: GUESS (medium)
-            if (entry->unk00 == apNote->unk10) {
-                char* target = (char*)entry->unk08;  // src: GUESS (medium)
+            if (entry->noteType == apNote->noteType) {
+                char* target = (char*)entry->listener;  // src: GUESS (medium)
                 // Matching entry: call its vtable slot 1 with the event.
                 (*(void (**)(void*, void*))(*(char**)target + 8))(target, apNote);
             }

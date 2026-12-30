@@ -24,16 +24,16 @@ static_assert(offsetof(Struct_141358800_state, text) == 0x2B0, "text offset");
 // Struct_141358800_owner: the object passed as the first argument; src: SHAPE (prefix view, class not known)
 struct Struct_141358800_owner {
     unsigned char _pad_0[0x23028];
-    Struct_141358800_state* state;  // 23028
+    Struct_141358800_state* callback;  // 23028  src: GUESS (medium)
 };
-static_assert(offsetof(Struct_141358800_owner, state) == 0x23028, "state offset");
+static_assert(offsetof(Struct_141358800_owner, callback) == 0x23028, "state offset");
 }
 
 extern "C" void FixedString_Append_28a50(char* self, const char* text);  // 141328a50
 
 // Appends the text to the slot only when the slot's length word is zero; the append is the last step (retail jumps into it).
 extern "C" void sub_141358800(Struct_141358800_owner* owner /* src: GUESS (high) */, const char* text /* src: GUESS (high) */) {
-    Struct_141358800_state* state = owner->state;
+    Struct_141358800_state* state = owner->callback;
     if (state->text.unk8 != 0)
         return;
     state->text.unk8 = 0;

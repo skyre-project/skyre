@@ -5,7 +5,7 @@ namespace {
 // Struct_140131f10_d: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_140131f10_d {
     unsigned char _pad_0[0x38];
-    void* unk38;                        // 38
+    void* impl;                        // 38  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_140131f10_d) == 0x40, "Struct_140131f10_d layout");
 }
@@ -14,7 +14,7 @@ namespace {
 // Struct_140131f10_i: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_140131f10_i {
     unsigned char _pad_0[0x38];
-    char* unk38;                        // 38
+    char* impl;                        // 38  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_140131f10_i) == 0x40, "Struct_140131f10_i layout");
 }
@@ -24,11 +24,11 @@ extern "C" void* sub_140131f10(void* a1, char* begin, char* end, char* dest) {
     Struct_140131f10_d* d = (Struct_140131f10_d*)dest;
     try {
         for (; (char*)i != end; ++i) {
-            d->unk38 = nullptr;
-            char* src = i->unk38;
+            d->impl = nullptr;
+            char* src = i->impl;
             if (src) {
                 result = (*(void* (**)(void*, void*))(*(char**)src))(src, d);
-                d->unk38 = result;
+                d->impl = result;
             }
             ++d;
         }

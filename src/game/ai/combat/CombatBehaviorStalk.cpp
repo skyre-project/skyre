@@ -26,7 +26,7 @@ namespace {
 // Struct_140898650_controller: the fields this code uses; src: SHAPE (1 accesses, class not known)
 struct Struct_140898650_controller {
     unsigned char _pad_0[0x20];
-    char* unk20;  // 20
+    char* threadContext;  // 20  src: GUESS (medium)
 };
 }
 
@@ -34,7 +34,7 @@ namespace {
 // Struct_140898650_ctrl: the fields this code uses; src: SHAPE (1 accesses, class not known)
 struct Struct_140898650_ctrl {
     unsigned char _pad_0[0x2C];
-    unsigned char unk2C;  // 2C
+    unsigned char flags;  // 2C  src: GUESS (medium)
 };
 }
 namespace {
@@ -94,7 +94,7 @@ namespace {
 // Struct_140898650_unk158: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_140898650_unk158 {
     unsigned char _pad_0[0x20];
-    unsigned char unk20[0x8];  // 20  src: SHAPE (embedded object: address only)
+    unsigned char threadContext[0x8];  // 20  src: SHAPE (embedded object: address only); name src: GUESS (medium)
 };
 static_assert(sizeof(Struct_140898650_unk158) == 0x28, "Struct_140898650_unk158 layout");
 }
@@ -286,7 +286,7 @@ void CombatBehaviorStalk::Update() {
     SKD_FN(140898650);
     volatile long** ctrlSlot /* src: GUESS (medium) */ = (volatile long**)this;
     Struct_140898650* tlsA = (Struct_140898650*)combat_tls6a0;  // src: GUESS (medium)
-    CombatBehaviorContext* rootCtx = (CombatBehaviorContext*)*reinterpret_cast<char**>((char*)((Struct_140898650_unk158*)tlsA->activeBehavior)->unk20);  // src: GUESS (medium)
+    CombatBehaviorContext* rootCtx = (CombatBehaviorContext*)*reinterpret_cast<char**>((char*)((Struct_140898650_unk158*)tlsA->activeBehavior)->threadContext);  // src: GUESS (medium)
 
     HandlePair pairA;  // src: GUESS (medium)
     if (rootCtx->state) {
@@ -309,7 +309,7 @@ void CombatBehaviorStalk::Update() {
         return;
     }
 
-    CombatBehaviorContext* ctx = (CombatBehaviorContext*)((Struct_140898650_controller*)(*reinterpret_cast<char**>(&((CombatBehaviorThread*)combat_tls6a0)->controller)))->unk20;
+    CombatBehaviorContext* ctx = (CombatBehaviorContext*)((Struct_140898650_controller*)(*reinterpret_cast<char**>(&((CombatBehaviorThread*)combat_tls6a0)->controller)))->threadContext;
     Struct_140898650_data* data = (Struct_140898650_data*)ctx->unk10;
     float curTime = data->time;
 
@@ -319,7 +319,7 @@ void CombatBehaviorStalk::Update() {
         uint32_t ctrlState = static_cast<uint32_t>(ctrl[5]) - 1u;  // src: GUESS (low)
         bool release = false;
         if (ctrlState <= 2u &&
-            (((Struct_140898650_ctrl*)(reinterpret_cast<uintptr_t*>(const_cast<long*>(ctrl))[6]))->unk2C & 1) != 0 &&
+            (((Struct_140898650_ctrl*)(reinterpret_cast<uintptr_t*>(const_cast<long*>(ctrl))[6]))->flags & 1) != 0 &&
             CombatBehaviorContextFlankingMovement_CheckShouldStop(sub_14089da50(), data->time)) {
             ctrl = *ctrlSlot;
             release = true;

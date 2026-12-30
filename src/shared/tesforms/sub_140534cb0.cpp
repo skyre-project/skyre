@@ -4,9 +4,9 @@ namespace {
 // Struct_140534cb0_map: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_140534cb0_map {
     unsigned char _pad_0[0x24];
-    unsigned int unk24;  // 24
+    unsigned int capacity;  // 24  src: GUESS (medium)
     unsigned char _pad_28[0x8];
-    void* unk30;  // 30
+    void* sentinel;  // 30  src: GUESS (medium)
     unsigned char _pad_38[0x8];
     void* buckets;  // 40  src: GUESS (low)
 };
@@ -16,8 +16,8 @@ static_assert(sizeof(Struct_140534cb0_map) == 0x48, "Struct_140534cb0_map layout
 namespace {
 // Struct_140534cb0_node: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_140534cb0_node {
-    unsigned long long unk00;           // 00
-    unsigned long long unk08;           // 08
+    unsigned long long key;           // 00  src: GUESS (medium)
+    unsigned long long item;           // 08  src: GUESS (low)
     unsigned long long next;           // 10  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_140534cb0_node) == 0x18, "Struct_140534cb0_node layout");
@@ -31,15 +31,15 @@ extern "C" __int64 sub_140534cb0(Struct_140534cb0_map* map /* src: GUESS (high) 
     if (!buckets)
         return 0;
     // bucket count is a power of two, so the mask selects the bucket index
-    unsigned long long idx = (unsigned long long)(map->unk24 - 1) & (unsigned long long)hash;  // src: GUESS (medium)
+    unsigned long long idx = (unsigned long long)(map->capacity - 1) & (unsigned long long)hash;  // src: GUESS (medium)
     Struct_140534cb0_node* node = (Struct_140534cb0_node*)(buckets + idx * 0x18);  // src: GUESS (medium) 0x18-byte bucket entries
     if (!node->next)
         return 0;
     // walk the collision chain until the stored key matches
-    while (node->unk00 != key) {
+    while (node->key != key) {
         node = (Struct_140534cb0_node*)node->next;
-        if ((unsigned long long*)node == (unsigned long long*)map->unk30)
+        if ((unsigned long long*)node == (unsigned long long*)map->sentinel)
             return 0;
     }
-    return node->unk08;
+    return node->item;
 }

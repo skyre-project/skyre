@@ -8,8 +8,8 @@ namespace {
 // Struct_140ebddc0_ring_2: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_140ebddc0_ring_2 {
     unsigned char _pad_0[0x1C];
-    unsigned char unk1C[0x1FE4];        // 1C  src: SHAPE (embedded object: address only)
-    unsigned char unk2000[0x8];         // 2000  src: SHAPE (embedded object: address only)
+    unsigned char slots[0x1FE4];        // 1C  src: SHAPE (embedded object: address only); name src: GUESS (medium)
+    unsigned char readCursor[0x8];         // 2000  src: SHAPE (embedded object: address only); name src: GUESS (medium)
 };
 static_assert(sizeof(Struct_140ebddc0_ring_2) == 0x2008, "Struct_140ebddc0_ring_2 layout");
 }
@@ -18,21 +18,21 @@ namespace {
 // Struct_140ebddc0_ring: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_140ebddc0_ring {
     unsigned char _pad_0[0x2008];
-    unsigned char unk2008[0x8];  // 2008  src: SHAPE (embedded object: address only)
+    unsigned char writeCursor[0x8];  // 2008  src: SHAPE (embedded object: address only); name src: GUESS (medium)
 };
 static_assert(sizeof(Struct_140ebddc0_ring) == 0x2010, "Struct_140ebddc0_ring layout");
 }
 
 extern "C" long long sub_140ebddc0(Struct_140ebddc0_ring* ring /* src: GUESS (medium) */) {
-    volatile long long* consumerCursor = (volatile long long*)((Struct_140ebddc0_ring_2*)ring)->unk2000;  // src: GUESS (medium)
+    volatile long long* consumerCursor = (volatile long long*)((Struct_140ebddc0_ring_2*)ring)->readCursor;  // src: GUESS (medium)
     long long cur = *consumerCursor;  // src: GUESS (medium)
     long long seen = cur;  // src: GUESS (medium)
     long long slotOffset = (unsigned char)cur;  // src: GUESS (medium)
     long long next = cur + 1;  // src: GUESS (medium)
     // Skip slots whose byte-count is zero (empty) until the consumer catches the producer.
-    while ((cur & 0xffull) != (*(volatile unsigned long long*)&ring->unk2008 & 0xffull)) {
+    while ((cur & 0xffull) != (*(volatile unsigned long long*)&ring->writeCursor & 0xffull)) {
         slotOffset *= 0x20;
-        if (*(int*)(slotOffset + (char*)((Struct_140ebddc0_ring_2*)ring)->unk1C))
+        if (*(int*)(slotOffset + (char*)((Struct_140ebddc0_ring_2*)ring)->slots))
             break;
         volatile long long nextVal = next;  // src: GUESS (low)
         volatile long long expectedVal = cur;  // src: GUESS (low)

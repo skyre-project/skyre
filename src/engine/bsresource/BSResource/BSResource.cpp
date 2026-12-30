@@ -164,7 +164,7 @@ namespace {
 // Struct_140ecf090_lookupKey: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_140ecf090_lookupKey {
     unsigned char _pad_0[0x4];
-    unsigned int unk04;  // 04
+    unsigned int extension;  // 04  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_140ecf090_lookupKey) == 0x8, "Struct_140ecf090_lookupKey layout");
 }
@@ -632,9 +632,9 @@ bool BSResource::RegisterStream(long long formRef /* src: GUESS (low) */, void**
     BSResource_ID_ctor(lookupKey, (const void*)formRef);
     // per-thread cache: reload the cached object when the key changes
     ModuleTlsBlock* tlsBlock = (ModuleTlsBlock*)((char**)__readgsqword(0x58))[(*(unsigned*)&g_tls_index)];  // src: GUESS (medium) TLS slot block
-    if (tlsBlock->unk898 != ((Struct_140ecf090_lookupKey*)lookupKey)->unk04) {
-        tlsBlock->unk898 = ((Struct_140ecf090_lookupKey*)lookupKey)->unk04;
-        BSResource_ExtensionToDB_GetDB(BSTSingletonSDMBase_QInstancePtr_pinstanceS_3, ((Struct_140ecf090_lookupKey*)lookupKey)->unk04, &tlsBlock->unk890);
+    if (tlsBlock->unk898 != ((Struct_140ecf090_lookupKey*)lookupKey)->extension) {
+        tlsBlock->unk898 = ((Struct_140ecf090_lookupKey*)lookupKey)->extension;
+        BSResource_ExtensionToDB_GetDB(BSTSingletonSDMBase_QInstancePtr_pinstanceS_3, ((Struct_140ecf090_lookupKey*)lookupKey)->extension, &tlsBlock->unk890);
     }
     Opaque_140ecf090_cacheObj* cacheObj = (Opaque_140ecf090_cacheObj*)tlsBlock->unk890;  // src: GUESS (medium) cached lookup object
     if (cacheObj)

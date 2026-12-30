@@ -18,7 +18,7 @@ extern "C" void* sub_141377380(Struct_14134b2f0* self, long long a2, int port /*
     JsonWriter_ctor_ffec0(&(*(unsigned char*)&self->jsonWriter));
     unsigned long long* src = (unsigned long long*)callbackRef;
     (self->callback) = src[0];
-    (self->callbackControl) = src[1];
+    (self->callbackDeleter) = src[1];
     src[0] = 0;
     src[1] = 0;
     (self->unk23038) = 0;

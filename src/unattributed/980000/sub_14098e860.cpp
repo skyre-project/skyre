@@ -8,7 +8,7 @@
 namespace {
 // Struct_14098e860_buckets_el: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_14098e860_buckets_el {
-    unsigned char unk00[0x8];  // 00  src: SHAPE (embedded object: address only)
+    unsigned char key[0x8];  // 00  src: SHAPE (embedded object: address only); name src: GUESS (medium)
     unsigned char _pad_8[0x10];
 };
 static_assert(sizeof(Struct_14098e860_buckets_el) == 0x18, "Struct_14098e860_buckets_el layout");
@@ -52,9 +52,9 @@ extern "C" char sub_14098e860(Struct_14098e860* self /* src: GUESS (high) */, cl
         BSScatterTable_Resize_8ebe0(self);
     }
     mask = self->bucketCount - 1;
-    bucket = (MapNode*)((Struct_14098e860_buckets_el*)buckets)[(hash & (unsigned)mask)].unk00;
+    bucket = (MapNode*)((Struct_14098e860_buckets_el*)buckets)[(hash & (unsigned)mask)].key;
     if (bucket->next) {
-        cur = (MapNode*)((Struct_14098e860_buckets_el*)buckets)[(hash & (unsigned)(self->bucketCount - 1))].unk00;
+        cur = (MapNode*)((Struct_14098e860_buckets_el*)buckets)[(hash & (unsigned)(self->bucketCount - 1))].key;
         do {
             if (cur->key == (unsigned long long)keyPtr->data) {
                 cur->val = *valPtr;
@@ -70,14 +70,14 @@ extern "C" char sub_14098e860(Struct_14098e860* self /* src: GUESS (high) */, cl
         do {
             freeIdx = mask & (freeIdx - 1);
             self->unk0C = freeIdx;
-            cand = (MapNode*)((Struct_14098e860_buckets_el*)buckets)[freeIdx].unk00;
+            cand = (MapNode*)((Struct_14098e860_buckets_el*)buckets)[freeIdx].key;
             if (cand->next)
                 cand = freeNode;
             freeNode = cand;
         } while (!cand);
         self->freeCount = count - 1;
         BSCRC32_CRC_8Bytes(hashOut2, bucket->key);
-        prevBucket = (MapNode*)((Struct_14098e860_buckets_el*)buckets)[(hashOut2[0] & (unsigned)(self->bucketCount - 1))].unk00;
+        prevBucket = (MapNode*)((Struct_14098e860_buckets_el*)buckets)[(hashOut2[0] & (unsigned)(self->bucketCount - 1))].key;
         if (bucket == prevBucket) {
             oldNext = bucket->next;
             BSFixedString_ctor_b1040(freeNode, keyPtr);

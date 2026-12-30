@@ -7,8 +7,8 @@ namespace {
 struct Struct_1412ff470_v6 {
     long unk00;  // 00
     unsigned char _pad_4[0x4];
-    int unk08;                          // 08
-    int unk0C;                          // 0C
+    int useCount;                          // 08  src: GUESS (medium)
+    int weakCount;                          // 0C  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_1412ff470_v6) == 0x10, "Struct_1412ff470_v6 layout");
 }
@@ -17,7 +17,7 @@ namespace {
 // Struct_1412ff470_i: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_1412ff470_i {
     unsigned char _pad_0[0x19];
-    unsigned char unk19[0x7];  // 19  src: SHAPE (embedded object: address only)
+    unsigned char isNil[0x7];  // 19  src: SHAPE (embedded object: address only); name src: GUESS (medium)
 };
 static_assert(sizeof(Struct_1412ff470_i) == 0x20, "Struct_1412ff470_i layout");
 }
@@ -31,16 +31,16 @@ extern "C" __int64 sub_1412ff470(__int64 a1, __int64* root /* src: GUESS (low) *
     __int64* parent = root;
     Struct_1412ff470_i* i = (Struct_1412ff470_i*)root;
     __int64 result = 0;
-    while (!*(char*)&i->unk19) {
+    while (!*(char*)&i->isNil) {
         result = sub_1412ff470(a1, (__int64*)((__int64*)i)[2]);
         i = (Struct_1412ff470_i*)*(__int64*)i;
         volatile Struct_1412ff470_v6* control = (Struct_1412ff470_v6*)parent[6];
         if (control) {
-            volatile long* rc = (volatile long*)&control->unk08;
+            volatile long* rc = (volatile long*)&control->useCount;
             result = (unsigned int)_InterlockedExchangeAdd(rc, 0xFFFFFFFF);
             if ((int)result == 1) {
                 (*(void (**)(void*))(*(char**)control))((void*)control);
-                volatile long* wc = (volatile long*)&control->unk0C;
+                volatile long* wc = (volatile long*)&control->weakCount;
                 result = (unsigned int)_InterlockedExchangeAdd(wc, 0xFFFFFFFF);
                 if ((int)result == 1)
                     result = (*(__int64 (**)(void*))(*(char**)control + 8))((void*)control);

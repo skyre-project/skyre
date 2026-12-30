@@ -6,7 +6,7 @@
 namespace {
 // Struct_14103de60_block_el: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_14103de60_block_el {
-    unsigned char unk00[0x8];  // 00  src: SHAPE (embedded object: address only)
+    unsigned char endpoints[0x8];  // 00  src: SHAPE (embedded object: address only); name src: GUESS (medium)
     unsigned char _pad_8[0x10];
 };
 static_assert(sizeof(Struct_14103de60_block_el) == 0x18, "Struct_14103de60_block_el layout");
@@ -16,8 +16,8 @@ namespace {
 // Struct_14103de60_block: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_14103de60_block {
     unsigned char _pad_0[0x5];
-    unsigned char unk05;                // 05
-    unsigned char unk06;                // 06
+    unsigned char modeIndex;                // 05  src: GUESS (medium)
+    unsigned char subsetIndex;                // 06  src: GUESS (low)
     unsigned char _pad_7[0x1];
 };
 static_assert(sizeof(Struct_14103de60_block) == 0x8, "Struct_14103de60_block layout");
@@ -38,8 +38,8 @@ struct RGB {
 // locals: src: GUESS (confidence: medium) (named from their use)
 extern "C" void sub_14103de60(const Struct_14103de60_block* block /* src: GUESS (low) */, size_t index /* src: GUESS (low) */, RGB* out /* src: GUESS (medium) */) {
     // endpoint pair selected by block header bytes [5] and [6]
-    const int* endpoints = (const int*)((Struct_14103de60_block_el*)block)[(index + 2ULL * (const uint8_t)block->unk06)].unk00;  // src: GUESS (medium)
-    uint32_t indexBits = g_RefineEndpointPairComponent_data[20 * (size_t)(const uint8_t)block->unk05 + 3];  // src: GUESS (high)
+    const int* endpoints = (const int*)((Struct_14103de60_block_el*)block)[(index + 2ULL * (const uint8_t)block->subsetIndex)].endpoints;  // src: GUESS (medium)
+    uint32_t indexBits = g_RefineEndpointPairComponent_data[20 * (size_t)(const uint8_t)block->modeIndex + 3];  // src: GUESS (high)
     uint8_t count = 1U << indexBits;  // src: GUESS (medium)
 
     const int* weights;  // src: GUESS (medium)

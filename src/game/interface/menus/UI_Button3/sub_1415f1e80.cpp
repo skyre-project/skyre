@@ -11,8 +11,8 @@ namespace {
 // Struct_1415f1e80_vec: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_1415f1e80_vec {
     unsigned char _pad_0[0x8];
-    void* unk08;                        // 08
-    void* unk10;                        // 10
+    void* last;                        // 08  src: GUESS (medium)
+    void* end;                        // 10  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_1415f1e80_vec) == 0x18, "Struct_1415f1e80_vec layout");
 }
@@ -43,12 +43,12 @@ struct Fn {
 
 extern "C" void sub_1415f1e80(UI_Button3* self, Fn src /* src: GUESS (high) */) {
     Struct_1415f1e80_vec* vec = (Struct_1415f1e80_vec*)&self->handlers;  // src: GUESS (medium) pointer to the callable vector header
-    Fn* last = (Fn*)vec->unk08;  // src: GUESS (medium) current end-of-elements slot
-    if ((Fn*)vec->unk10 != last) {
+    Fn* last = (Fn*)vec->last;  // src: GUESS (medium) current end-of-elements slot
+    if ((Fn*)vec->end != last) {
         last->impl = 0;
         Struct_1415f1e80_p* p = (Struct_1415f1e80_p*)src.impl;  // src: GUESS (medium) impl of the source callable
         if (p) last->impl = ((void** (*)(void*, void*))((void**)p->unk00)[0])(p, last);
-        *(char**)&vec->unk08 += 0x40;
+        *(char**)&vec->last += 0x40;
     } else {
         std_vector_function_Emplace_reallocate(vec, last, &src);
     }

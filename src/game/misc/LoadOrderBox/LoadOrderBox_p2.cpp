@@ -70,7 +70,7 @@ struct Opaque_141602f10_u;
 namespace {
 // Struct_141602860_arr: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_141602860_arr {
-    void* unk00;  // 00
+    void* entry;  // 00  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_141602860_arr) == 0x8, "Struct_141602860_arr layout");
 }
@@ -80,7 +80,7 @@ namespace {
 struct Struct_1416030a0_entryName {
     Struct_1416030a0_entryName* next;  // 00  src: GUESS (medium)
     unsigned char _pad_8[0x10];
-    unsigned long long unk18;  // 18
+    unsigned long long capacity;  // 18  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_1416030a0_entryName) == 0x20, "Struct_1416030a0_entryName layout");
 }
@@ -173,7 +173,7 @@ namespace {
 struct Struct_141602860_key {
     void* entryKey;  // 00  src: GUESS (low)
     unsigned char _pad_8[0x10];
-    unsigned long long unk18;  // 18
+    unsigned long long capacity;  // 18  src: GUESS (medium)
     unsigned char _pad_20[0x60];
     void* entryName;  // 80  src: GUESS (low)
 };
@@ -197,9 +197,9 @@ extern "C" char str_141b58fa0[];
 namespace {
 // Struct_1416030a0_name: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
 struct Struct_1416030a0_name {
-    void* unk00;  // 00
+    void* chars;  // 00  src: GUESS (medium)
     unsigned char _pad_8[0x10];
-    unsigned long long unk18;  // 18
+    unsigned long long capacity;  // 18  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_1416030a0_name) == 0x20, "Struct_1416030a0_name layout");
 }
@@ -382,7 +382,7 @@ char LoadOrderBox::RemoveEntryByName(Struct_141602860* key__p) {
                 keyName = keyStr;
             if (entryName ? (_stricmp(keyName, entryName) == 0) : (keyStr == 0)) {
                 char* entryKey = (char*)entry;  // src: GUESS (low) string data pointer for entry
-                if (entry->unk18 >= 0x10)
+                if (entry->capacity >= 0x10)
                     entryKey = (char*)entry->entryKey;
                 char* searchKey = (char*)key;  // src: GUESS (low) string data pointer for key
                 if (key->unk18 >= 0x10)
@@ -668,11 +668,11 @@ char LoadOrderBox::FindAndRemoveByName(void* name__p) {
         entry = (Struct_1416030a0_entry*)((char**)list)[(size_t)idx];
         Struct_1416030a0_entryName* entryName = (Struct_1416030a0_entryName*)entry->entryName;  // src: GUESS (low)
         if (entryName) {
-            if (entryName->unk18 >= 0x10ULL)
+            if (entryName->capacity >= 0x10ULL)
                 entryName = entryName->next;
             char* key = (char*)name;  // src: GUESS (low)
-            if (name->unk18 >= 0x10ULL)
-                key = (char*)name->unk00;
+            if (name->capacity >= 0x10ULL)
+                key = (char*)name->chars;
             if ((char*)entryName == key) break;
         }
         if (++idx >= count) return 0;
@@ -700,7 +700,7 @@ LABEL_18: {
 }
     {
         Struct_141602860_arr* slot = (Struct_141602860_arr*)((char*)(*(void**)&this->entries) + 8 * (size_t)idx);
-        char* obj = (char*)slot->unk00;  // src: GUESS (medium)
+        char* obj = (char*)slot->entry;  // src: GUESS (medium)
         if (obj)
             ((PolymorphicObject*)obj)->DeletingDtor(1);
     }

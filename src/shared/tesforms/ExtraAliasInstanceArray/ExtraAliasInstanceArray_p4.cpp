@@ -9,14 +9,14 @@
 namespace {
 // Struct_140187650_arr_el: the fields this code uses; src: SHAPE (2 accesses, class not known)
 struct Struct_140187650_arr_el {
-    unsigned char unk00[0x8];  // 00
+    unsigned char entry[0x8];  // 00  src: GUESS (medium)
 };
 }
 namespace {
 // Struct_140187650_node: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
 struct Struct_140187650_node {
-    long long unk00;                    // 00
-    long long unk08;                    // 08
+    long long quest;                    // 00  src: GUESS (medium)
+    long long alias;                    // 08  src: GUESS (medium)
     long long flags;                    // 10  src: GUESS (low)
 };
 static_assert(sizeof(Struct_140187650_node) == 0x18, "Struct_140187650_node layout");
@@ -38,12 +38,12 @@ void ExtraAliasInstanceArray::AddAlias(TESQuest* data /* src: GUESS (low) */, BG
 
     Struct_140187650_node* node = (Struct_140187650_node*)MMAlloc(0x18);  // src: GUESS (high)
     if (node != 0) {
-        node->unk00 = 0;
-        node->unk08 = 0;
+        node->quest = 0;
+        node->alias = 0;
         node->flags = 0;
     }
-    node->unk08 = (long long)extra;
-    node->unk00 = (long long)data;
+    node->alias = (long long)extra;
+    node->quest = (long long)data;
     node->flags = flags;
 
     BSReadWriteLock_LockForWrite(&this->lock);

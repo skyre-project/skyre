@@ -12,7 +12,7 @@ static_assert(sizeof(Struct_1413b9bd0_record) == 0x2E0, "Struct_1413b9bd0_record
 // Struct_1413b9bd0_owner: the object this function reads; src: SHAPE (unk<offset>)
 struct Struct_1413b9bd0_owner {
     unsigned char _pad_0[0x23028];
-    Struct_1413b9bd0_record* record;  // 23028  // src: GUESS (confidence: low) (may be null)
+    Struct_1413b9bd0_record* callback;  // 23028  // src: GUESS (confidence: low) (may be null)
 };
 static_assert(sizeof(Struct_1413b9bd0_owner) == 0x23030, "Struct_1413b9bd0_owner layout");
 }
@@ -21,7 +21,7 @@ static_assert(sizeof(Struct_1413b9bd0_owner) == 0x23030, "Struct_1413b9bd0_owner
 extern "C" const char* bnet_Request_GetDefaultErrorMessage(Struct_1413b9bd0_owner* owner /* src: GUESS (high) */);  // 1413d67b0
 
 extern "C" const char* sub_1413b9bd0(Struct_1413b9bd0_owner* owner /* src: GUESS (high) */) {
-    Struct_1413b9bd0_record* record = owner->record;
+    Struct_1413b9bd0_record* record = owner->callback;
     if (record)
         return record->name;
     return bnet_Request_GetDefaultErrorMessage(owner);

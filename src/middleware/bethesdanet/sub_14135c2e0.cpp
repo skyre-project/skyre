@@ -22,10 +22,10 @@ namespace {
 struct Struct_14135c2e0_a1 {
     char* unk00;  // 00
     unsigned char _pad_8[0x21FB0];
-    unsigned char unk21FB8[0x1070];     // 21FB8  src: SHAPE (embedded object: address only)
-    void* unk23028;                     // 23028
-    void* unk23030;                     // 23030
-    void* unk23038;                     // 23038
+    unsigned char jsonWriter[0x1070];     // 21FB8  src: SHAPE (embedded object: address only); name src: GUESS (medium)
+    void* callback;                     // 23028  src: GUESS (medium)
+    void* callbackDeleter;                     // 23030  src: GUESS (medium)
+    void* error;                     // 23038  src: GUESS (low)
 };
 static_assert(sizeof(Struct_14135c2e0_a1) == 0x23040, "Struct_14135c2e0_a1 layout");
 }
@@ -97,14 +97,14 @@ extern "C" char* sub_14135c2e0(Struct_14135c2e0_a1* self, void** session /* src:
         s = (char*)&url->inlineBuffer;
     bnet_Request_ctor_d39a0(self, 10, s, 0, 0, 0);
     self->unk00 = bnet_Mods_GetUploadStatusRequest_Base_vftable;
-    JsonWriter_ctor_ffec0((char*)&self->unk21FB8);
+    JsonWriter_ctor_ffec0((char*)&self->jsonWriter);
     void* t0 = callback[0];
     void* t1 = callback[1];
-    self->unk23028 = t0;
-    self->unk23030 = t1;
+    self->callback = t0;
+    self->callbackDeleter = t1;
     callback[0] = 0;
     callback[1] = 0;
-    self->unk23038 = 0;
+    self->error = 0;
     bnet_Request_AddAgentHeader_5c820((char*)self);
     const wchar_t* acceptType = L"application/json";
     bnet_Request_AddHeader_49740((char*)self, L"Accept", (void**)&acceptType);

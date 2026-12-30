@@ -19,7 +19,7 @@ namespace {
 // Struct_140872310_ret: the fields this code uses; src: SHAPE (1 accesses, class not known)
 struct Struct_140872310_ret {
     unsigned char _pad_0[0x6A0];
-    char* unk6A0;  // 6A0
+    char* currentThread;  // 6A0  src: GUESS (medium)
 };
 }
 struct CombatBehaviorResource;
@@ -117,7 +117,7 @@ namespace {
 // Struct_140872310_tls: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_140872310_tls {
     unsigned char _pad_0[0x6A0];
-    Struct_140872310_unk6A0* unk6A0;  // 6A0
+    Struct_140872310_unk6A0* currentThread;  // 6A0  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_140872310_tls) == 0x6A8, "Struct_140872310_tls layout");
 }
@@ -317,12 +317,12 @@ void CombatBehaviorAcquireResource::Abort() {
     CombatBehaviorAcquireResource* self /* src: GUESS (high) */ = this;
     CombatBehaviorThread* parent = (CombatBehaviorThread*)self->childThread;  // src: GUESS (medium) (pointer at +0x10 of self)
     if (!parent || !parent->currentNode) {
-        ((void (*)(void* self /* src: GUESS (medium) (per-thread object passed to Ascend) */))CombatBehaviorThread_Ascend)(((Struct_140872310_ret*)(tls_block()))->unk6A0);
+        ((void (*)(void* self /* src: GUESS (medium) (per-thread object passed to Ascend) */))CombatBehaviorThread_Ascend)(((Struct_140872310_ret*)(tls_block()))->currentThread);
         return;
     }
     CombatBehaviorThread_Abort(parent);
     Struct_140872310_tls* tls = (Struct_140872310_tls*)tls_block();  // src: GUESS (medium) (per-thread block, reused for the flag write)
-    (tls->unk6A0)->unk150 |= 1u;
+    (tls->currentThread)->unk150 |= 1u;
 }
 
 // sub_140872420  name: CombatBehaviorAcquireResource::LoadGame  // src: FO4_PDB (order: between 140872310 and 140872810; position, no other candidate close, callees or strings agree, 1 direct neighbour paired; FO4 size 275, here 297)

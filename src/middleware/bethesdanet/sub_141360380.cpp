@@ -14,7 +14,7 @@ namespace {
 // Struct_141360380_self: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_141360380_self {
     unsigned char _pad_0[0x23028];
-    Struct_141360380_self_unk23028* unk23028;  // 23028
+    Struct_141360380_self_unk23028* callback;  // 23028  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_141360380_self) == 0x23030, "Struct_141360380_self layout");
 }
@@ -22,9 +22,9 @@ extern "C" void* bnet_DeleteObject_09e30(void* p);  // 141309e30
 extern "C" void* sub_141360380(Struct_141360380_self* self, void** out, void* status /* src: GUESS (medium) */) {
     try {
         void* v;
-        self->unk23028->unk90 = status;
-        v = self->unk23028;
-        self->unk23028 = 0;
+        self->callback->unk90 = status;
+        v = self->callback;
+        self->callback = 0;
         out[0] = v;
         out[1] = (void*)bnet_DeleteObject_09e30;
         return out;

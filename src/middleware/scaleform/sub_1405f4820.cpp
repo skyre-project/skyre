@@ -7,7 +7,7 @@ namespace {
 // Struct_1405f4820_self: the fields this code uses; src: SHAPE (1 accesses, class not known)
 struct Struct_1405f4820_self {
     unsigned char _pad_0[0x11F];
-    signed char unk11F;  // 11F
+    signed char isNetworkEnabled;  // 11F  src: GUESS (low)
 };
 }
 
@@ -15,7 +15,7 @@ namespace {
 // Struct_1405f4820_a1: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_1405f4820_a1 {
     unsigned char _pad_0[0x8];
-    unsigned char unk08[0x8];  // 08  src: SHAPE (embedded object: address only)
+    unsigned char requestList[0x8];  // 08  src: SHAPE (embedded object: address only); name src: GUESS (medium)
 };
 static_assert(sizeof(Struct_1405f4820_a1) == 0x10, "Struct_1405f4820_a1 layout");
 }
@@ -24,7 +24,7 @@ namespace {
 // Struct_1405f4820_a3: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_1405f4820_a3 {
     unsigned char _pad_0[0x8];
-    int unk08;  // 08
+    int thisAdjust;  // 08  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_1405f4820_a3) == 0xC, "Struct_1405f4820_a3 layout");
 }
@@ -37,9 +37,9 @@ extern "C" long long DAT_1431e0138;
 
 // locals: src: GUESS (confidence: low) (named from their use)
 extern "C" unsigned long long sub_1405f4820(Struct_1405f4820_a1* self /* src: GUESS (medium) */, unsigned requestCode /* src: GUESS (medium) */, Struct_1405f4820_a3* requestFn /* src: GUESS (low) */, void* srcName /* src: GUESS (medium) */) {
-    if (*(char*)&((Struct_1405f4820_self*)(((void* (*)(long long))BSWin32SystemUtility_func)((long long)self)))->unk11F) {
+    if (*(char*)&((Struct_1405f4820_self*)(((void* (*)(long long))BSWin32SystemUtility_func)((long long)self)))->isNetworkEnabled) {
         void* callbackStorage[9];
-        long long platformObject = g_pBSPlatform_BSBethesdaPlatform + requestFn->unk08;
+        long long platformObject = g_pBSPlatform_BSBethesdaPlatform + requestFn->thisAdjust;
         callbackStorage[0] = std_Func_impl_no_alloc_void_cdecl_BSPlatform_BNetResult_unsigned_int64_char_const_ptr64_char_const_ptr64_void;
         callbackStorage[1] = (void*)sub_1405fa160;
         callbackStorage[7] = callbackStorage;
@@ -48,7 +48,7 @@ extern "C" unsigned long long sub_1405f4820(Struct_1405f4820_a1* self /* src: GU
         if (platformHandle == -1)
             BNETRequester_QueueRequestResponse((long long)self, requestCode, (unsigned char*)srcName, 2);
         else
-            BNETRequestList_Add((char*)&self->unk08, requestCode, srcName, (void*)platformHandle);
+            BNETRequestList_Add((char*)&self->requestList, requestCode, srcName, (void*)platformHandle);
         return result;
     } else {
         BNETRequester_QueueRequestResponse((long long)self, requestCode, (unsigned char*)srcName, 0x30);

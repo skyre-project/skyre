@@ -31,8 +31,8 @@ namespace {
 // Struct_1410ae8c0_blend: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_1410ae8c0_blend {
     unsigned char _pad_0[0x8];
-    unsigned char unk08[0x10];          // 08  src: SHAPE (embedded object: address only)
-    unsigned char unk18[0x8];           // 18  src: SHAPE (embedded object: address only)
+    unsigned char vertices[0x10];          // 08  src: SHAPE (embedded object: address only); name src: GUESS (medium)
+    unsigned char planeEquations[0x8];           // 18  src: SHAPE (embedded object: address only); name src: GUESS (medium)
 };
 static_assert(sizeof(Struct_1410ae8c0_blend) == 0x20, "Struct_1410ae8c0_blend layout");
 }
@@ -70,11 +70,11 @@ namespace {
 // Struct_1410ae700_geomCache: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_1410ae700_geomCache {
     unsigned char _pad_0[0x4];
-    float unk04;                        // 04
-    unsigned long long unk08;           // 08
-    int unk10;                          // 10
+    float radius;                        // 04  src: GUESS (medium)
+    unsigned long long vertices;           // 08  src: GUESS (medium)
+    int vertexCount;                          // 10  src: GUESS (medium)
     unsigned char _pad_14[0x4];
-    unsigned char unk18[0x8];  // 18
+    unsigned char planeEquations[0x8];  // 18  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_1410ae700_geomCache) == 0x20, "Struct_1410ae700_geomCache layout");
 }
@@ -391,12 +391,12 @@ __int64 bhkConvexVerticesShape::InitFromGeometryCache(char* geomCache /* src: GU
     TagScope_1410ae700 tag(0x35);  // src: GUESS (medium)
 
     StridedVerts verts;  // src: GUESS (medium)
-    verts.numVertices = ((Struct_1410ae700_geomCache*)geomCache)->unk10;
+    verts.numVertices = ((Struct_1410ae700_geomCache*)geomCache)->vertexCount;
     verts.stride = 0x10;
-    verts.vertices = ((Struct_1410ae700_geomCache*)geomCache)->unk08;
+    verts.vertices = ((Struct_1410ae700_geomCache*)geomCache)->vertices;
 
     Shape90* raw = new Shape90;  // src: GUESS (medium)
-    RefObj* shape = (RefObj*)hkpConvexVerticesShape_ctor_3a870(raw, &verts, (char*)&((Struct_1410ae700_geomCache*)geomCache)->unk18[0], ((Struct_1410ae700_geomCache*)geomCache)->unk04);  // src: GUESS (medium)
+    RefObj* shape = (RefObj*)hkpConvexVerticesShape_ctor_3a870(raw, &verts, (char*)&((Struct_1410ae700_geomCache*)geomCache)->planeEquations[0], ((Struct_1410ae700_geomCache*)geomCache)->radius);  // src: GUESS (medium)
 
     // Hand the new shape to the object, then drop our own reference to it.
     this->SetReferencedObject((hkReferencedObject*)shape);
@@ -444,11 +444,11 @@ void bhkConvexVerticesShape::LoadBinary(NiStream* ctx__p /* src: GUESS (low) */)
     // byte at ctx+0x20D is the high byte of BSStream::unk20C; checked against 1 as a flag
     if (ctx->sourceIsLittleEndian != 1) {
         int scale = ((int (*)(void*))(*(const bhkConvexVerticesShape_vtbl**)this)->QCinfoSize)(this);  // src: GUESS (low)
-        ByteSwapDWordArray((long long)blend, scale, (__m128i*)&blend->unk08);
-        ByteSwapDWordArray((long long)blend, scale, (__m128i*)&blend->unk18);
+        ByteSwapDWordArray((long long)blend, scale, (__m128i*)&blend->vertices);
+        ByteSwapDWordArray((long long)blend, scale, (__m128i*)&blend->planeEquations);
     }
-    ReadVector4ArrayEndianAware(ctx, &blend->unk08);
-    long long result = ReadVector4ArrayEndianAware(ctx, &blend->unk18);  // src: GUESS (low)
+    ReadVector4ArrayEndianAware(ctx, &blend->vertices);
+    long long result = ReadVector4ArrayEndianAware(ctx, &blend->planeEquations);  // src: GUESS (low)
     // ctx+8 is BSStream::header[0]; version-gated tail path below 0x2F
     if (*((unsigned int*)(&ctx->header)) < 0x2Fu) {
         Opaque_1410ae8c0_tail* tail = (Opaque_1410ae8c0_tail*)this->CreateCinfo((bool*)&scratch);  // src: GUESS (low)

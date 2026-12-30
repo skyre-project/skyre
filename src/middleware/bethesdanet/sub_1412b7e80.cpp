@@ -6,12 +6,12 @@ namespace {
 // Struct_1412b7e80_a1: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_1412b7e80_a1 {
     unsigned char _pad_0[0x10];
-    unsigned int unk10;  // 10
+    unsigned int status;  // 10  src: GUESS (medium)
     unsigned char _pad_14[0x4];
-    unsigned char unk18[0x10];          // 18  src: SHAPE (embedded object: address only)
-    unsigned int unk28;                 // 28
+    unsigned char entries[0x10];          // 18  src: SHAPE (embedded object: address only); name src: GUESS (medium)
+    unsigned int entryCount;                 // 28  src: GUESS (medium)
     unsigned char _pad_2C[0x1C];
-    unsigned char unk48[0x38];          // 48  src: SHAPE (embedded object: address only)
+    unsigned char callbackStorage[0x38];          // 48  src: SHAPE (embedded object: address only); name src: GUESS (medium)
     void* handler;                        // 80  src: GUESS (low)
 };
 static_assert(sizeof(Struct_1412b7e80_a1) == 0x88, "Struct_1412b7e80_a1 layout");
@@ -48,7 +48,7 @@ struct Arg2Guard {
 extern "C" uint64_t sub_1412b7e80(Struct_1412b7e80_a1* owner /* src: GUESS (medium) */, FuncStorage* source /* src: GUESS (medium) */) {
     Arg2Guard guard{source};
 
-    FuncStorage* dst = (FuncStorage*)&owner->unk48;
+    FuncStorage* dst = (FuncStorage*)&owner->callbackStorage;
     FuncStorage tmp1;
     FuncStorage tmp2;
 
@@ -91,8 +91,8 @@ extern "C" uint64_t sub_1412b7e80(Struct_1412b7e80_a1* owner /* src: GUESS (medi
     }
 
     void* handler = owner->handler;
-    if (handler && owner->unk10 == 0 && owner->unk28 > 0) {
-        (*(void (**)(void*, void*))(*(char**)handler + 0x10))(handler, &owner->unk18);
+    if (handler && owner->status == 0 && owner->entryCount > 0) {
+        (*(void (**)(void*, void*))(*(char**)handler + 0x10))(handler, &owner->entries);
     }
 
     return 0;

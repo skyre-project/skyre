@@ -16,7 +16,7 @@ namespace {
 // Struct_140765d60_p: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_140765d60_p {
     unsigned char _pad_0[0xB0];
-    unsigned int unkB0;  // B0
+    unsigned int activeGraph;  // B0  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_140765d60_p) == 0xB4, "Struct_140765d60_p layout");
 }
@@ -54,7 +54,7 @@ extern "C" unsigned char sub_140765d60(Struct_140765d60_holder* holder /* src: G
     (*(void (**)(void*, long long**))(holder->unk38)->unk10)(&holder->unk38, &guard.p);
     if (index == 0xFFFFFFFF) {
         if (guard.p)
-            resolved = ((Struct_140765d60_p*)guard.p)->unkB0;
+            resolved = ((Struct_140765d60_p*)guard.p)->activeGraph;
         index = resolved;
     }
     unsigned char status = AnimationSystemUtils_GetEventSourcePointerFromGraph(&guard.p, index, outRef);  // src: GUESS (medium) lookup status

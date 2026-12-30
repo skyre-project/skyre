@@ -7,9 +7,9 @@ namespace {
 // Struct_14140a0e0_v4: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_14140a0e0_v4 {
     unsigned char _pad_0[0x8];
-    unsigned int unk08;  // 08
+    unsigned int valueType;  // 08  src: GUESS (medium)
     unsigned char _pad_C[0x4];
-    void* unk10;  // 10
+    void* intValue;  // 10  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_14140a0e0_v4) == 0x18, "Struct_14140a0e0_v4 layout");
 }
@@ -18,9 +18,9 @@ namespace {
 // Struct_14140a0e0_a1: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_14140a0e0_a1 {
     unsigned char _pad_0[0x8];
-    unsigned int unk08;  // 08
+    unsigned int valueType;  // 08  src: GUESS (medium)
     unsigned char _pad_C[0x4];
-    void* unk10;  // 10
+    void* intValue;  // 10  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_14140a0e0_a1) == 0x18, "Struct_14140a0e0_a1 layout");
 }
@@ -33,9 +33,9 @@ extern "C" void** sub_14140a0e0(Struct_14140a0e0_a1* self /* src: GUESS (medium)
     try {
         Struct_14140a0e0_v4* memory = (Struct_14140a0e0_v4*)g_bnet_ModDetails_dtor_pItem(0x18);
         *(void**)memory = bnet_CustomData_Value_vftable;
-        memory->unk08 = self->unk08;
+        memory->valueType = self->valueType;
         *(void**)memory = bnet_CustomData_Int64Value_vftable;
-        memory->unk10 = self->unk10;
+        memory->intValue = self->intValue;
         *out = memory;
         out[1] = (void*)bnet_DeleteObject_08c70;
         return out;

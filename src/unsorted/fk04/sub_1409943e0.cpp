@@ -18,7 +18,7 @@ namespace {
 // Struct_1409943e0_a1: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_1409943e0_a1 {
     unsigned char _pad_0[0x302A0];
-    unsigned char unk302A0[0x8];  // 302A0  src: SHAPE (embedded object: address only)
+    unsigned char camera[0x8];  // 302A0  src: SHAPE (embedded object: address only); name src: GUESS (medium)
 };
 static_assert(sizeof(Struct_1409943e0_a1) == 0x302A8, "Struct_1409943e0_a1 layout");
 }
@@ -98,7 +98,7 @@ extern "C" bool sub_1409943e0(Container* container /* src: GUESS (low) */, Struc
             pos[0] = target->x;
             pos[1] = target->y;
             pos[2] = target->z;
-            LocalMapCamera_FocusOnPosition((LocalMapCamera*)((Struct_1409943e0_a1*)container)->unk302A0, pos);
+            LocalMapCamera_FocusOnPosition((LocalMapCamera*)((Struct_1409943e0_a1*)container)->camera, pos);
             found = true;
         }
     }

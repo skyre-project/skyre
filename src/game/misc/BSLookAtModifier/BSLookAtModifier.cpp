@@ -50,7 +50,7 @@ namespace {
 // Struct_140bb9d90_arContext: the fields this code uses; src: SHAPE (1 accesses, class not known)
 struct Struct_140bb9d90_arContext {
     unsigned char _pad_0[0x50];
-    char* unk50;  // 50
+    char* character;  // 50  src: GUESS (low)
 };
 }
 
@@ -67,7 +67,7 @@ namespace {
 struct Struct_140bb9c10_self {
     char* unk00;  // 00
     unsigned char _pad_8[0x88];
-    float unk90;  // 90
+    float targetLocation;  // 90  src: GUESS (low)
     unsigned char _pad_94[0x4];
 };
 static_assert(sizeof(Struct_140bb9c10_self) == 0x98, "Struct_140bb9c10_self layout");
@@ -98,7 +98,7 @@ namespace {
 // Struct_140bb9d90_childRef: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_140bb9d90_childRef {
     unsigned char _pad_0[0x20];
-    void* unk20;  // 20
+    void* skeleton;  // 20  src: GUESS (low)
 };
 static_assert(sizeof(Struct_140bb9d90_childRef) == 0x28, "Struct_140bb9d90_childRef layout");
 }
@@ -237,7 +237,7 @@ namespace {
 struct Struct_140bba2e0_self {
     void* unk00;  // 00
     unsigned char _pad_8[0x28];
-    long long unk30;  // 30
+    long long userData;  // 30  src: GUESS (low) (field of BSLookAtModifier)
     unsigned char _pad_38[0x10];
     char enable;  // 48  src: GUESS (medium)
     unsigned char _pad_49[0x7];
@@ -271,7 +271,7 @@ struct Struct_140bba2e0_self {
     unsigned int lookAtCameraZ;                 // C4  src: GUESS (low)
     unsigned int timeStep;                 // C8  src: GUESS (medium)
     unsigned char _pad_CC[0x4];
-    long long unkD0;  // D0
+    long long skeletonMemory;  // D0  src: GUESS (low) (field of BSLookAtModifier)
 };
 static_assert(sizeof(Struct_140bba2e0_self) == 0xD8, "Struct_140bba2e0_self layout");
 }
@@ -369,7 +369,7 @@ BSLookAtModifier* BSLookAtModifier::Construct_140bb9c10() {
     this->onGain = 0x3d4ccccd;
     this->offGain = 0x3d4ccccd;
     this->useBoneGains = 0;
-    _mm_store_ps(&self->unk90, _mm_setzero_ps());
+    _mm_store_ps(&self->targetLocation, _mm_setzero_ps());
     this->targetOutsideLimits = 0;
     this->targetOutOfLimitEventId = 0xFFFFFFFFu;
     this->targetOutOfLimitEventPayload = 0;
@@ -425,12 +425,12 @@ void BSLookAtModifier::Activate(void** arContext /* name src: FO4_PDB */) {
 
     this->timeStep = 0;
     this->targetOutsideLimits = 0;
-    childRef = (Struct_140bb9d90_childRef*)((Struct_140bb9d90_arContext*)(*arContext))->unk50;
+    childRef = (Struct_140bb9d90_childRef*)((Struct_140bb9d90_arContext*)(*arContext))->character;
     if (childRef) {
-        childObj = (Opaque_140bb9d90_childObj*)childRef->unk20;
+        childObj = (Opaque_140bb9d90_childObj*)childRef->skeleton;
         if (childObj)
             hkReferencedObject_AddReference((char*)childObj);
-        prevRef = (char*)childRef->unk20;
+        prevRef = (char*)childRef->skeleton;
         releaseMask = 1;
         oldRef = (char*)savedPtr;
         thresholdSrc = (Struct_140bb9d90_thresholdSrc*)prevRef;
@@ -677,8 +677,8 @@ void* BSLookAtModifier::Construct_140bba2e0(BSLookAtModifier* mod /* name src: F
     self->lookAtCameraY = *(unsigned int*)&mod->lookAtCameraY;
     self->lookAtCameraZ = *(unsigned int*)&mod->lookAtCameraZ;
     self->timeStep = mod->timeStep;
-    self->unkD0 = 0;
-    self->unk30 = 0;
+    self->skeletonMemory = 0;
+    self->userData = 0;
     int bonesCount = mod->bonesSize;  // src: GUESS (medium) source array count
     CopyArray((char*)self, (char*)mod, offsetof(BSLookAtModifier, bonesData));
     self->bonesCount = bonesCount;

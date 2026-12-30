@@ -7,7 +7,7 @@ namespace {
 // Struct_1414dc490_elements: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_1414dc490_elements {
     unsigned char _pad_0[0x8];
-    unsigned long long unk08;  // 08
+    unsigned long long next;  // 08  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_1414dc490_elements) == 0x10, "Struct_1414dc490_elements layout");
 }
@@ -16,7 +16,7 @@ namespace {
 // Struct_1414dc490_self: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_1414dc490_self {
     unsigned char _pad_0[0x4];
-    unsigned char unk04[0x4];  // 04  src: SHAPE (embedded object: address only)
+    unsigned char capacity[0x4];  // 04  src: SHAPE (embedded object: address only); name src: GUESS (low)
 };
 static_assert(sizeof(Struct_1414dc490_self) == 0x8, "Struct_1414dc490_self layout");
 }
@@ -34,9 +34,9 @@ extern "C" void sub_1414dc490(clib::BSTScatterTableBody* self /* src: GUESS (med
                 do {
                     --remaining;
                     // element's own payload at +0x8 is released before the slot is cleared
-                    if (elements->unk08) {
+                    if (elements->next) {
                         EmptyFunction_dcc30(elements, (unsigned long long)elements + 0x4);
-                        elements->unk08 = 0;
+                        elements->next = 0;
                     }
                     ++elements;
                 } while (remaining);
@@ -44,12 +44,12 @@ extern "C" void sub_1414dc490(clib::BSTScatterTableBody* self /* src: GUESS (med
             }
             // free the array through the heap at +0x18 (ScrapHeap::Deallocate)
             ScrapHeap_Deallocate((ScrapHeap*)self->allocPad, elements);
-            *(unsigned long long*)((Struct_1414dc490_self*)self)->unk04 = 0;
+            *(unsigned long long*)((Struct_1414dc490_self*)self)->capacity = 0;
             self->entries = 0;
             self->good = 0;
         } else {
             // nothing allocated: only reset count and header
-            *(unsigned long long*)((Struct_1414dc490_self*)self)->unk04 = 0;
+            *(unsigned long long*)((Struct_1414dc490_self*)self)->capacity = 0;
             self->good = 0;
         }
     } catch (...) {

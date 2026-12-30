@@ -13,7 +13,7 @@ namespace {
 // Struct_14097a2e0_from: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_14097a2e0_from {
     unsigned char _pad_0[0x30];
-    unsigned char unk30[0x8];  // 30  src: SHAPE (embedded object: address only)
+    unsigned char description[0x8];  // 30  src: SHAPE (embedded object: address only); name src: GUESS (medium)
 };
 static_assert(sizeof(Struct_14097a2e0_from) == 0x38, "Struct_14097a2e0_from layout");
 }
@@ -21,7 +21,7 @@ namespace {
 // Struct_14097a2e0_p: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_14097a2e0_p {
     unsigned char _pad_0[0x78];
-    char* unk78;  // 78
+    char* nextPerk;  // 78  src: GUESS (low) (field of BGSPerk)
 };
 static_assert(sizeof(Struct_14097a2e0_p) == 0x80, "Struct_14097a2e0_p layout");
 }
@@ -31,7 +31,7 @@ namespace {
 // Struct_14097a2e0_node: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
 struct Struct_14097a2e0_node {
     unsigned char _pad_0[0x40];
-    void* unk40;  // 40
+    void* perk;  // 40  src: GUESS (medium)
     unsigned char _pad_48[0x10];
     void* tree;  // 58  src: GUESS (low)
 };
@@ -242,7 +242,7 @@ void StatsMenu::UpdateDescriptionCard() {
             unsigned owned = 0;  // src: GUESS (medium)
             unsigned ranks = 0;  // src: GUESS (medium)
             Struct_14097a2e0_p* p;  // src: GUESS (medium)
-            if (node && (p = (Struct_14097a2e0_p*)node->unk40) != nullptr) {
+            if (node && (p = (Struct_14097a2e0_p*)node->perk) != nullptr) {
                 bool stop = false;  // src: GUESS (medium)
                 do {
                     if (!stop) {
@@ -253,7 +253,7 @@ void StatsMenu::UpdateDescriptionCard() {
                         prev = cur;
                         cur = (char*)p;
                     }
-                    p = (Struct_14097a2e0_p*)p->unk78;
+                    p = (Struct_14097a2e0_p*)p->nextPerk;
                     ++ranks;
                 } while (p);
             }
@@ -264,7 +264,7 @@ void StatsMenu::UpdateDescriptionCard() {
                 pushNum(args, progress);
                 if (!canBuy) {
                     Struct_14097a2e0_from* from = (Struct_14097a2e0_from*)((prev && ranks > 1 && owned < ranks) ? prev : cur);  // src: GUESS (medium)
-                    TESDescription_GetDescription((char*)&from->unk30, &desc, nullptr, 0x43534544);
+                    TESDescription_GetDescription((char*)&from->description, &desc, nullptr, 0x43534544);
                     pushStr(args, desc.data ? desc.data : "");
                 } else {
                     TESDescription_GetDescription(cur + 0x30, &desc, nullptr, 0x43534544);

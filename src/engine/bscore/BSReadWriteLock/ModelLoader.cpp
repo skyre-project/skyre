@@ -645,10 +645,10 @@ namespace {
 // Struct_140196ff0_self: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_140196ff0_self {
     unsigned char _pad_0[0x44];
-    unsigned int unk44;                 // 44
-    unsigned int unk48;                 // 48
+    unsigned int queuedCount;                 // 44  src: GUESS (low)
+    unsigned int processedCount;                 // 48  src: GUESS (low)
     unsigned char _pad_4C[0x4C];
-    unsigned char unk98[0x8];  // 98  src: SHAPE (embedded object: address only)
+    unsigned char lockReferences[0x8];  // 98  src: SHAPE (embedded object: address only); name src: GUESS (low) (field of ModelLoader)
 };
 static_assert(sizeof(Struct_140196ff0_self) == 0xA0, "Struct_140196ff0_self layout");
 }
@@ -656,10 +656,10 @@ namespace {
 // Struct_140197050_self: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_140197050_self {
     unsigned char _pad_0[0x74];
-    unsigned int unk74;                 // 74
-    unsigned int unk78;                 // 78
+    unsigned int totalCount;                 // 74  src: GUESS (low)
+    unsigned int usedCount;                 // 78  src: GUESS (low)
     unsigned char _pad_7C[0x24];
-    unsigned char unkA0[0x8];  // A0  src: SHAPE (embedded object: address only)
+    unsigned char lock[0x8];  // A0  src: SHAPE (embedded object: address only); name src: GUESS (medium)
 };
 static_assert(sizeof(Struct_140197050_self) == 0xA8, "Struct_140197050_self layout");
 }
@@ -1755,9 +1755,9 @@ unsigned ModelLoader::GetPendingCount() {
     SKD_FN(140196ff0);
     Struct_140196ff0_self* self /* src: GUESS (high) */ = (Struct_140196ff0_self*)this;
     try {
-        char* lockPtr = (char*)&self->unk98;  // src: GUESS (medium) lock at +0x98, passed to lock/unlock
+        char* lockPtr = (char*)&self->lockReferences;  // src: GUESS (medium) lock at +0x98, passed to lock/unlock
         BSReadWriteLock_LockForRead(lockPtr);
-        unsigned delta = self->unk44 - self->unk48;  // src: GUESS (medium) difference of two counters
+        unsigned delta = self->queuedCount - self->processedCount;  // src: GUESS (medium) difference of two counters
         if (lockPtr)
             BSReadWriteLock_UnlockForRead(lockPtr);
         return delta;  // src: GUESS (low)
@@ -1771,9 +1771,9 @@ unsigned ModelLoader::GetPendingCount() {
 unsigned ModelLoader::GetAvailableCount() {
     SKD_FN(140197050);
     Struct_140197050_self* self /* src: GUESS (high) */ = (Struct_140197050_self*)this;
-    BSReadWriteLock_LockForRead(&self->unkA0);
+    BSReadWriteLock_LockForRead(&self->lock);
     UnlockGuard guard;  // releases the read lock on every return path (src: GUESS (low))
-    guard.p = &self->unkA0;
-    unsigned diff = self->unk74 - self->unk78;  // src: GUESS (medium)
+    guard.p = &self->lock;
+    unsigned diff = self->totalCount - self->usedCount;  // src: GUESS (medium)
     return diff;  // src: GUESS (low)
 }

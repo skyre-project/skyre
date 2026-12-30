@@ -26,7 +26,7 @@ namespace {
 // Struct_1403acf60_tlsBase: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_1403acf60_tlsBase {
     unsigned char _pad_0[0x2A08];
-    int unk2A08;  // 2A08
+    int initThreadEpoch;  // 2A08  src: GUESS (medium)
     unsigned char _pad_2A0C[0x4];
 };
 static_assert(sizeof(Struct_1403acf60_tlsBase) == 0x2A10, "Struct_1403acf60_tlsBase layout");
@@ -84,9 +84,9 @@ namespace {
 // Struct_1403ad2c0_form: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_1403ad2c0_form {
     unsigned char _pad_0[0x80];
-    void* unk80;  // 80
+    void* actions;  // 80  src: GUESS (medium)
     unsigned char _pad_88[0x8];
-    unsigned int unk90;  // 90
+    unsigned int actionCount;  // 90  src: GUESS (medium)
     unsigned char _pad_94[0x4];
 };
 static_assert(sizeof(Struct_1403ad2c0_form) == 0x98, "Struct_1403ad2c0_form layout");
@@ -95,9 +95,9 @@ namespace {
 // Struct_1403ad2c0_entry: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_1403ad2c0_entry {
     unsigned char _pad_0[0x18];
-    unsigned int unk18;  // 18
+    unsigned int actionIndex;  // 18  src: GUESS (medium)
     unsigned char _pad_1C[0xD];
-    unsigned char unk29;  // 29
+    unsigned char isExpired;  // 29  src: GUESS (low)
     unsigned char _pad_2A[0x6];
 };
 static_assert(sizeof(Struct_1403ad2c0_entry) == 0x30, "Struct_1403ad2c0_entry layout");
@@ -171,7 +171,7 @@ void BGSSceneActionTimer::EndAction(BGSScene* scene /* src: GUESS (medium) */) {
         unsigned int tlsIdx = g_tls_index;  // src: GUESS (low)
         char* tls = (char*)__readgsqword(0x58);  // src: GUESS (medium)
         Struct_1403acf60_tlsBase* tlsBase = (Struct_1403acf60_tlsBase*)((char**)tls)[(unsigned long long)tlsIdx];  // src: GUESS (low)
-        int curVal = tlsBase->unk2A08;  // src: GUESS (low)
+        int curVal = tlsBase->initThreadEpoch;  // src: GUESS (low)
         if (BookMenu_InitBook_guard > curVal) {
             crt_Init_thread_header(&BookMenu_InitBook_guard);
             if (BookMenu_InitBook_guard == -1) {
@@ -284,16 +284,16 @@ unsigned long long BGSSceneActionTimer::ScriptCallback(unsigned key /* src: GUES
     TESForm* form = TESForm_GetFormByNumericID(key);  // src: GUESS (medium) lookup result
     unsigned long long retval = (unsigned long long)form;  // src: GUESS (medium) returned as-is when no form
     if (!form) return retval;
-    unsigned count = ((Struct_1403ad2c0_form*)form)->unk90;  // src: GUESS (medium) entry count at +0x90
+    unsigned count = ((Struct_1403ad2c0_form*)form)->actionCount;  // src: GUESS (medium) entry count at +0x90
     unsigned index = 0;  // src: GUESS (high) loop index
     if (count) {
-        char** entries = (char**)((Struct_1403ad2c0_form*)form)->unk80;  // src: GUESS (medium) entry array at +0x80
+        char** entries = (char**)((Struct_1403ad2c0_form*)form)->actions;  // src: GUESS (medium) entry array at +0x80
         do {
             Struct_1403ad2c0_entry* entry = (Struct_1403ad2c0_entry*)entries[index];  // src: GUESS (medium) current entry
-            retval = entry->unk18 & 0x3FFFFFFFu;  // low 30 bits of the entry's 32-bit field at +0x18
+            retval = entry->actionIndex & 0x3FFFFFFFu;  // low 30 bits of the entry's 32-bit field at +0x18
             if ((int)retval == targetValue) {
                 // Flag the first matching entry and stop.
-                if (entry) entry->unk29 = 1;
+                if (entry) entry->isExpired = 1;
                 break;
             }
             index++;

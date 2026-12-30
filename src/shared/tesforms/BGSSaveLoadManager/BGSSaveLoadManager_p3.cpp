@@ -209,10 +209,10 @@ namespace {
 // Struct_140625a10_request: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_140625a10_request {
     void* unk00;                        // 00
-    unsigned char unk08[0x4];           // 08  src: SHAPE (embedded object: address only)
-    int unk0C;                          // 0C
+    unsigned char refCount[0x4];           // 08  src: SHAPE (embedded object: address only); name src: GUESS (medium)
+    int priority;                          // 0C  src: GUESS (low)
     unsigned char _pad_10[0x8];
-    char* unk18;  // 18
+    char* fileEntry;  // 18  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_140625a10_request) == 0x20, "Struct_140625a10_request layout");
 }
@@ -1639,16 +1639,16 @@ void BGSSaveLoadManager::PostLoadEntryRequest(BGSSaveLoadFileEntry* entry /* src
     if (request) {
         BGSSaveLoadRequest_ctor((bgs__saveload__Request*)request, 0x50001000, 1);
         request->unk00 = bgs_saveload_LoadEntryRequest_vftable;
-        request->unk18 = (char*)entry;
+        request->fileEntry = (char*)entry;
     } else {
         request = 0;
     }
     held.p = (char*)request;
     if (request) {
-        _InterlockedIncrement((volatile long*)&request->unk08);
+        _InterlockedIncrement((volatile long*)&request->refCount);
         request = (Struct_140625a10_request*)held.p;
     }
-    if (request->unk0C >= 0)
+    if (request->priority >= 0)
         ((void (*)(void* slot, void* ref))BGSSaveLoadManager_Thread_RequestTask)(&this->saveLoadThread, &held.p);
     else
         (*(void (**)(void*, void*))((char*)this->mainThreadRequestQueue + 8))(&this->mainThreadRequestQueue, &held.p);

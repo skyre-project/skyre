@@ -8,7 +8,7 @@ namespace {
 // Struct_1410caa50_cursor: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_1410caa50_cursor {
     unsigned char _pad_0[0x18];
-    char* unk18;  // 18
+    char* parent;  // 18  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_1410caa50_cursor) == 0x20, "Struct_1410caa50_cursor layout");
 }
@@ -17,7 +17,7 @@ namespace {
 // Struct_1410caa50_hitChain: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_1410caa50_hitChain {
     unsigned char _pad_0[0x18];
-    char* unk18;  // 18
+    char* parent;  // 18  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_1410caa50_hitChain) == 0x20, "Struct_1410caa50_hitChain layout");
 }
@@ -26,9 +26,9 @@ namespace {
 // Struct_1410caa50_lastNode: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_1410caa50_lastNode {
     unsigned char _pad_0[0x20];
-    signed char unk20;  // 20
+    signed char ownerOffset;  // 20  src: GUESS (medium)
     unsigned char _pad_21[0x7];
-    unsigned char unk28;  // 28
+    unsigned char ownerType;  // 28  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_1410caa50_lastNode) == 0x29, "Struct_1410caa50_lastNode layout");
 }
@@ -39,10 +39,10 @@ extern "C" void hkpClosestRayHitCollector_addRayHit(hkpClosestRayHitCollector* c
 
 extern "C" void sub_1410caa50(_A0xa5798209__bhkClosestRBRayHitCollector* self /* src: GUESS (medium) */, Struct_1410caa50_hitChain* hitChain /* src: GUESS (low) */, Opaque_1410caa50_hitInfo* hitInfo /* src: GUESS (low) */) {
     Struct_1410caa50_lastNode* lastNode = (Struct_1410caa50_lastNode*)hitChain;  // src: GUESS (low)  // tracks the tail of the +0x18 chain
-    for (Struct_1410caa50_cursor* cursor = (Struct_1410caa50_cursor*)hitChain->unk18; cursor; cursor = (Struct_1410caa50_cursor*)cursor->unk18)  // src: GUESS (low)
+    for (Struct_1410caa50_cursor* cursor = (Struct_1410caa50_cursor*)hitChain->parent; cursor; cursor = (Struct_1410caa50_cursor*)cursor->parent)  // src: GUESS (low)
         lastNode = (Struct_1410caa50_lastNode*)cursor;
-    if (lastNode->unk28 == 1) {
-        if ((char*)lastNode + (long long)lastNode->unk20)
+    if (lastNode->ownerType == 1) {
+        if ((char*)lastNode + (long long)lastNode->ownerOffset)
             hkpClosestRayHitCollector_addRayHit(self, hitChain, hitInfo);
     }
 }

@@ -50,7 +50,7 @@ namespace {
 // Struct_14092c8f0_info: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_14092c8f0_info {
     unsigned char _pad_0[0x18];
-    void* unk18;  // 18
+    void* userEvent;  // 18  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_14092c8f0_info) == 0x20, "Struct_14092c8f0_info layout");
 }
@@ -59,7 +59,7 @@ namespace {
 // Struct_14092c8f0_payload: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_14092c8f0_payload {
     unsigned char _pad_0[0x10];
-    int unk10;  // 10
+    int refHandle;  // 10  src: GUESS (medium)
     unsigned char _pad_14[0x4];
     void* unk18;  // 18
 };
@@ -443,13 +443,13 @@ int FavoritesMenu::ProcessMessage_14092c8f0(UIMessage* message /* src: GUESS (me
             if (info) {
                 UserEvents* globals = g_pUserEvents;  // src: GUESS (low)
                 if (this->isVampire) {
-                    Opaque_14092c8f0_form* formA = (Opaque_14092c8f0_form*)info->unk18;  // src: GUESS (low)
+                    Opaque_14092c8f0_form* formA = (Opaque_14092c8f0_form*)info->userEvent;  // src: GUESS (low)
                     if (formA == (void*)globals->leftAttack.data || formA == (void*)globals->rightAttack.data) {
                         FavoritesMenu_UseSelectedItem((char*)this, nullptr);
                         return 0;
                     }
                 }
-                Opaque_14092c8f0_form* form = (Opaque_14092c8f0_form*)info->unk18;  // src: GUESS (low)
+                Opaque_14092c8f0_form* form = (Opaque_14092c8f0_form*)info->userEvent;  // src: GUESS (low)
                 if (form == (void*)globals->leftAttack.data) {
                     Opaque_14092c8f0_formRes* formRes = (Opaque_14092c8f0_formRes*)BGSEquipSlot_GetLeftHandSlot();  // src: GUESS (low)
                     FavoritesMenu_UseSelectedItem((char*)this, formRes);
@@ -465,7 +465,7 @@ int FavoritesMenu::ProcessMessage_14092c8f0(UIMessage* message /* src: GUESS (me
         break;
     case 8: {
         Struct_14092c8f0_payload* payload = (Struct_14092c8f0_payload*)*(char**)&message->data;  // src: GUESS (medium)
-        if (payload && payload->unk10 == hPlayer && !payload->unk18 && !FavoritesMenu_RefreshFavoriteItems((char*)this)) {
+        if (payload && payload->refHandle == hPlayer && !payload->unk18 && !FavoritesMenu_RefreshFavoriteItems((char*)this)) {
             Opaque_14092c8f0_unused* unused;  // src: GUESS (low)
             RArgs ra;  // src: GUESS (low)
             FxValue_AssignAndInvokeCall(self_->uiMovie, str_StartFadeOut, (Provider*)&ra.vt, unused);

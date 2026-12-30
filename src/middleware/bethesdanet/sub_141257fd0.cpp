@@ -6,7 +6,7 @@ namespace {
 // Struct_141257fd0_a1: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_141257fd0_a1 {
     unsigned char _pad_0[0x38];
-    void* unk38;  // 38
+    void* accountService;  // 38  src: GUESS (low)
     unsigned char _pad_40[0x18];
     unsigned char unk58[0x8];  // 58  src: SHAPE (embedded object: address only)
 };
@@ -46,10 +46,10 @@ extern "C" unsigned long long sub_141257fd0(Struct_141257fd0_a1* self /* src: GU
         if (!enableFlag) {
             f.vt = std_Func_impl_no_alloc_lambda_c50f3fc9fa3024e7b3f4780f5bd55f23_void_BSPlatform_BNetResult_unsigned_int64_vftab;
             p = &f;
-            if (((char*)self)[9] != 0 && self->unk38) {
+            if (((char*)self)[9] != 0 && self->accountService) {
                 callbackResult = 0;
                 callbackResult = ((unsigned long long (*)(void*, void*))(*(void**)std_Func_impl_no_alloc_lambda_c50f3fc9fa3024e7b3f4780f5bd55f23_void_BSPlatform_BNetResult_unsigned_int64_vftab))(&f, buf);
-                result = BSPlatform_Mods_UpdateFirstPartyEntitlements((char*)self->unk38, buf);
+                result = BSPlatform_Mods_UpdateFirstPartyEntitlements((char*)self->accountService, buf);
             }
             if (p) {
                 return (*(unsigned long long (**)(void*, unsigned char))(*(char**)p + 0x20))(p, p != &f);

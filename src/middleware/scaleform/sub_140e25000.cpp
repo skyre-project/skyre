@@ -6,8 +6,8 @@
 namespace {
 // Struct_140e25000_a1: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
 struct Struct_140e25000_a1 {
-    void* unk00;                        // 00
-    long long unk08;                    // 08
+    void* entries;                        // 00  src: GUESS (medium)
+    long long count;                    // 08  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_140e25000_a1) == 0x10, "Struct_140e25000_a1 layout");
 }
@@ -15,11 +15,11 @@ extern "C" void GFxFillStyle_dtor(void* elem);  // 140e03a50
 extern "C" GMemoryHeap* DAT_143275ae0;
 
 extern "C" long long sub_140e25000(Struct_140e25000_a1* self /* src: GUESS (medium) */) {
-    long long n = self->unk08;
-    char* i = (char*)self->unk00 + 0x38 * n - 0x38;
+    long long n = self->count;
+    char* i = (char*)self->entries + 0x38 * n - 0x38;
     for (; n; --n) {
         GFxFillStyle_dtor(i);
         i -= 0x38;
     }
-    return ((long long (*)(void*, void*))GMemory_pGlobalHeap->vtbl->Free)(GMemory_pGlobalHeap, self->unk00);
+    return ((long long (*)(void*, void*))GMemory_pGlobalHeap->vtbl->Free)(GMemory_pGlobalHeap, self->entries);
 }

@@ -20,7 +20,7 @@ namespace {
 // Struct_140407460_slot: the fields this code uses; src: SHAPE (1 accesses, class not known)
 struct Struct_140407460_slot {
     unsigned char _pad_0[0x2A08];
-    int unk2A08;  // 2A08
+    int initThreadEpoch;  // 2A08  src: GUESS (medium)
 };
 }
 
@@ -110,7 +110,7 @@ extern "C" void sub_140407460(int* self, Opaque_140407460_source* source /* src:
                             Opaque_140407460_smartOut* smartOut = (Opaque_140407460_smartOut*)refObj->GetHandle((unsigned*)tmpBuf);  // src: GUESS (low)
                             Handle handle1;  // src: GUESS (medium)
                             BSPointerHandleManagerInterface_GetSmartPointer_7ed00(smartOut, &handle1);
-                            if (BookMenu_InitBook_guard > ((Struct_140407460_slot*)(*slot))->unk2A08) {
+                            if (BookMenu_InitBook_guard > ((Struct_140407460_slot*)(*slot))->initThreadEpoch) {
                                 crt_Init_thread_header(&BookMenu_InitBook_guard);
                                 if (BookMenu_InitBook_guard == -1) {
                                     ScriptEventSourceHolder_ctor(g_ScriptEventSourceHolder);

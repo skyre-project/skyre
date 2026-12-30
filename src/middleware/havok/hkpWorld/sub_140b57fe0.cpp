@@ -6,8 +6,8 @@ namespace {
 // Struct_140b57fe0_e: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_140b57fe0_e {
     unsigned char _pad_0[0x60];
-    void* unk60;                        // 60
-    unsigned int unk68;                 // 68
+    void* entities;                        // 60  src: GUESS (medium)
+    unsigned int entityCount;                 // 68  src: GUESS (medium)
     unsigned char _pad_6C[0x4];
 };
 static_assert(sizeof(Struct_140b57fe0_e) == 0x70, "Struct_140b57fe0_e layout");
@@ -21,7 +21,7 @@ extern "C" void sub_140b57fe0(hkpWorld* world /* src: GUESS (high) */) {
         long long rsi = 0;
         do {
             Struct_140b57fe0_e* e = (Struct_140b57fe0_e*)*(char**)(rsi + (char*)world->activeSimulationIslands.data);
-            hkpWorld_findInitialContactPoints(world, e->unk60, (void*)(unsigned long long)e->unk68);
+            hkpWorld_findInitialContactPoints(world, e->entities, (void*)(unsigned long long)e->entityCount);
             ++ebp;
             rsi += 8;
         } while (ebp < world->activeSimulationIslands.size);
@@ -30,7 +30,7 @@ extern "C" void sub_140b57fe0(hkpWorld* world /* src: GUESS (high) */) {
         long long rsi = 0;
         do {
             Struct_140b57fe0_e* e = (Struct_140b57fe0_e*)*(char**)(rsi + (char*)world->inactiveSimulationIslands.data);
-            hkpWorld_findInitialContactPoints(world, e->unk60, (void*)(unsigned long long)e->unk68);
+            hkpWorld_findInitialContactPoints(world, e->entities, (void*)(unsigned long long)e->entityCount);
             ++edi;
             rsi += 8;
         } while (edi < world->inactiveSimulationIslands.size);

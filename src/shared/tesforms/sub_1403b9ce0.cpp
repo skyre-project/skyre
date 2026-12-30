@@ -15,7 +15,7 @@ struct Struct_1403b9ce0_newArr {
     unsigned char _pad_0[0x20];
     unsigned char unk20[0x1C];          // 20  src: SHAPE (embedded object: address only)
     int unk3C;                          // 3C
-    void* unk40;                        // 40
+    void* name;                        // 40  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_1403b9ce0_newArr) == 0x48, "Struct_1403b9ce0_newArr layout");
 }
@@ -56,7 +56,7 @@ extern "C" NiFormArray* sub_1403b9ce0(char* owner /* src: GUESS (low) */, clib::
             second->_size = 0;
             second->_data = 0;
             *(void**)second = NiFormArray_vftable;
-            BSFixedString_ctor_b1040(&((Struct_1403b9ce0_newArr*)newArr)->unk40, name);
+            BSFixedString_ctor_b1040(&((Struct_1403b9ce0_newArr*)newArr)->name, name);
             NiTLargeArray_SetSize_4afc0(newArr, BGSAction_uiActionCount);
             newArr->_growthSize = 1;
             NiTLargeArray_SetSize_4afc0(second, 1u);

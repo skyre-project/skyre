@@ -7,7 +7,7 @@ namespace {
 // Struct_141254890_a1: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_141254890_a1 {
     unsigned char _pad_0[0xE0];
-    void* unkE0;  // E0
+    void* modsService;  // E0  src: GUESS (low)
 };
 static_assert(sizeof(Struct_141254890_a1) == 0xE8, "Struct_141254890_a1 layout");
 }
@@ -16,7 +16,7 @@ namespace {
 // Struct_141254890_a4: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_141254890_a4 {
     unsigned char _pad_0[0x38];
-    void* unk38;  // 38
+    void* callbackImpl;  // 38  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_141254890_a4) == 0x40, "Struct_141254890_a4 layout");
 }
@@ -43,14 +43,14 @@ extern "C" __int64 sub_141254890(Struct_141254890_a1* self /* src: GUESS (medium
     alignas(16) unsigned char buf[0x40];
     if (((char*)self)[9]) {
         if (((char*)self)[0xa]) {
-            void* c = self->unkE0;
+            void* c = self->modsService;
             if (c) {
                 __int64& copy = *reinterpret_cast<__int64*>(buf + 0x38);
                 copy = 0;
-                void** o = (void**)callbackHolder->unk38;
+                void** o = (void**)callbackHolder->callbackImpl;
                 if (o) {
                     copy = (*(__int64 (**)(void*, void*))(*(char**)o))(o, buf);
-                    c = self->unkE0;
+                    c = self->modsService;
                 }
                 result = BSPlatform_Mods_Purchase(c, a3, buf);
             }

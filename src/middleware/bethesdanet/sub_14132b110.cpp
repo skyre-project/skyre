@@ -4,7 +4,7 @@ namespace {
 // Struct_14132b110_obj: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_14132b110_obj {
     unsigned char _pad_0[0x38];
-    char* unk38;  // 38
+    char* callbackImpl;  // 38  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_14132b110_obj) == 0x40, "Struct_14132b110_obj layout");
 }
@@ -21,14 +21,14 @@ extern "C" long long sub_14132b110(void* self /* src: GUESS (medium) */, Struct_
     slf_local_t1& callResult = *reinterpret_cast<slf_local_t1*>(slf_local + 0x8 + 0x38);
     static_assert(sizeof(slf_local_t1) <= 0x8, "splitlocal_fix: callResult overruns its retail slot");
     callResult = 0;
-    char* callable = obj->unk38;
+    char* callable = obj->callbackImpl;
     if (callable)
         callResult = (*(long long (**)(void*, void*))(*(char**)callable))(callable, local);
     long long r = BSPlatform_StartPagedAuthorContentSearch(self, 0, local);
-    char* callableRef = obj->unk38;
+    char* callableRef = obj->callbackImpl;
     if (callableRef) {
         (*(void (**)(void*, bool))(*(char**)callableRef + 0x20))(callableRef, callableRef != (char*)obj);
-        obj->unk38 = 0;
+        obj->callbackImpl = 0;
     }
     return r;
 }

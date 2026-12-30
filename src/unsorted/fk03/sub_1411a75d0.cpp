@@ -5,10 +5,10 @@
 namespace {
 // Struct_1411a75d0_hdr: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
 struct Struct_1411a75d0_hdr {
-    unsigned int unk00;  // 00
+    unsigned int frameCount;  // 00  src: GUESS (low)
     unsigned char _pad_4[0x5];
-    unsigned char unk09;                // 09
-    unsigned char unk0A;                // 0A
+    unsigned char bitsPerSample;                // 09  src: GUESS (medium)
+    unsigned char channelCount;                // 0A  src: GUESS (low)
     unsigned char _pad_B[0x5];
 };
 static_assert(sizeof(Struct_1411a75d0_hdr) == 0x10, "Struct_1411a75d0_hdr layout");
@@ -16,8 +16,8 @@ static_assert(sizeof(Struct_1411a75d0_hdr) == 0x10, "Struct_1411a75d0_hdr layout
 
 // locals: src: GUESS (confidence: medium) (named from their use)
 extern "C" void sub_1411a75d0(const Struct_1411a75d0_hdr* hdr, uint8_t* cursor /* src: GUESS (medium) */) {
-    if ((const uint8_t)hdr->unk09 == 0x10) {
-        uint32_t count = static_cast<uint32_t>((const uint8_t)hdr->unk0A) * (const uint32_t)hdr->unk00;
+    if ((const uint8_t)hdr->bitsPerSample == 0x10) {
+        uint32_t count = static_cast<uint32_t>((const uint8_t)hdr->channelCount) * (const uint32_t)hdr->frameCount;
         if (count != 0) {
             size_t n = count;
             do {

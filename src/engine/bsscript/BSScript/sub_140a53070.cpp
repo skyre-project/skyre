@@ -13,7 +13,7 @@ namespace {
 // Struct_140a53070_p: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_140a53070_p {
     unsigned char _pad_0[0x8];
-    unsigned char unk08[0x8];  // 08  src: SHAPE (embedded object: address only)
+    unsigned char name[0x8];  // 08  src: SHAPE (embedded object: address only); name src: GUESS (medium)
 };
 static_assert(sizeof(Struct_140a53070_p) == 0x10, "Struct_140a53070_p layout");
 }
@@ -22,7 +22,7 @@ namespace {
 // Struct_140a53070_refOrId: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_140a53070_refOrId {
     unsigned char _pad_0[0x8];
-    unsigned char unk08[0x8];  // 08  src: SHAPE (embedded object: address only)
+    unsigned char name[0x8];  // 08  src: SHAPE (embedded object: address only); name src: GUESS (medium)
 };
 static_assert(sizeof(Struct_140a53070_refOrId) == 0x10, "Struct_140a53070_refOrId layout");
 }
@@ -142,8 +142,8 @@ extern "C" unsigned long long* sub_140a53070(unsigned long long* result /* src: 
     void* keyObj = (*(void* (**)(void*, unsigned int, void*))(*(char**)handler + 0x20))(handler, 0x2B, key);  // src: GUESS (low)
 
     if (!(*(bool (**)(void*, void*, uintptr_t, Rec**,
-                      int))((char*)*owner + 0xE0))(owner, keyObj, *(uintptr_t*)&refOrId->unk08, &rec.p, 1)) {
-        if ((*(bool (**)(void*, uintptr_t, Rec**))((char*)*owner + 0xA8))(owner, (uintptr_t)&refOrId->unk08, &rec.p)) {
+                      int))((char*)*owner + 0xE0))(owner, keyObj, *(uintptr_t*)&refOrId->name, &rec.p, 1)) {
+        if ((*(bool (**)(void*, uintptr_t, Rec**))((char*)*owner + 0xA8))(owner, (uintptr_t)&refOrId->name, &rec.p)) {
             if (!rec.p) {
                 return result;
             }
@@ -159,7 +159,7 @@ extern "C" unsigned long long* sub_140a53070(unsigned long long* result /* src: 
                 }
 
                 if ((*(bool (**)(void*, char*, unsigned int*))((char*)*owner + 0x68))(
-                        owner, (char*)((Struct_140a53070_p*)innerRef.p)->unk08, &slot)) {
+                        owner, (char*)((Struct_140a53070_p*)innerRef.p)->name, &slot)) {
                     void* target = (*(void* (**)(void*, unsigned int, void*))((char*)*handler2 + 0x20))(handler2, 0x2B, key);  // src: GUESS (low)
                     if ((*(bool (**)(void*, unsigned int, void*))((char*)*handler2 + 0x8))(handler2, slot, target) ||
                         target == (*(void* (**)(void*))((char*)*handler2 + 0x18))(handler2)) {

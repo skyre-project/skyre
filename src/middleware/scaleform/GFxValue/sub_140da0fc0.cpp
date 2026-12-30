@@ -4,10 +4,10 @@
 #include "types/GASFnCall.h"
 
 namespace {
-// Struct_140da0fc0_v5: a record only this function uses, as far as it is known; src: SHAPE (class not known)
+// Struct_140da0fc0_v5: a record only this function uses, as far as it is known; src: SHAPE (passed to methods of GASMatrixObject, field names from there)
 struct Struct_140da0fc0_v5 {
     unsigned char _pad_0[0x20];
-    char* unk20;  // 20
+    char* objectInterface;  // 20  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_140da0fc0_v5) == 0x28, "Struct_140da0fc0_v5 layout");
 }
@@ -50,7 +50,7 @@ extern "C" long long sub_140da0fc0(GASFnCall* fnCall) {
     if (matrixBase && fnCall->NArgs > 0) {
         char* argValue = GASFnCall_Arg((void**)fnCall, 0);
         Struct_140da0fc0_v5* otherObject = (Struct_140da0fc0_v5*)GASValue_ToObject(argValue, (long long*)fnCall->Env);
-        result = (*(long long (**)(void*))(otherObject->unk20 + 0x10))(&otherObject->unk20);
+        result = (*(long long (**)(void*))(otherObject->objectInterface + 0x10))(&otherObject->objectInterface);
         if ((int)result == 0xF) {
             GASMatrixObject_GetMatrixTwips(matrixBase, matrixObject, fnCall->Env);
             float* matrixTwips = (float*)GASMatrixObject_GetMatrixTwips(otherObject, buffer, fnCall->Env);

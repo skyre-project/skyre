@@ -17,7 +17,7 @@ namespace {
 // Struct_1409c9710_val: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_1409c9710_val {
     unsigned char _pad_0[0x8];
-    unsigned char unk08[0x10];          // 08  src: SHAPE (embedded object: address only)
+    unsigned char waitingScripts[0x10];          // 08  src: SHAPE (embedded object: address only); name src: GUESS (medium)
     unsigned int unk18;                 // 18
 };
 static_assert(sizeof(Struct_1409c9710_val) == 0x1C, "Struct_1409c9710_val layout");
@@ -160,7 +160,7 @@ extern "C" unsigned int sub_1409c9710(Table* table /* src: GUESS (medium) */, Vi
                 SubVisitor sv;  // src: GUESS (medium)
                 sv.ok = 1;
                 sv.stream = s;
-                SkyrimScript_QuestCallbackMgr_SaveWaitingScripts(&val->unk08, &sv.ok);
+                SkyrimScript_QuestCallbackMgr_SaveWaitingScripts(&val->waitingScripts, &sv.ok);
                 w_ok = sv.ok != 0;
             }
             if (w_ok) {

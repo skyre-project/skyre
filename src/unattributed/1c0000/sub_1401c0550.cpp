@@ -12,7 +12,7 @@ namespace {
 // Struct_1401c0550_item: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_1401c0550_item {
     unsigned char _pad_0[0x58];
-    unsigned char unk58[0x8];  // 58  src: SHAPE (embedded object: address only)
+    unsigned char fileName[0x8];  // 58  src: SHAPE (embedded object: address only); name src: GUESS (medium)
 };
 static_assert(sizeof(Struct_1401c0550_item) == 0x60, "Struct_1401c0550_item layout");
 }
@@ -26,7 +26,7 @@ struct Opaque_1401c0550_reserved3;
 namespace {
 // Struct_1401c0550_pluginList: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
 struct Struct_1401c0550_pluginList {
-    void* unk00;  // 00
+    void* entries;  // 00  src: GUESS (medium)
     unsigned char _pad_8[0x8];
     unsigned int count;  // 10  src: GUESS (low)
     unsigned char _pad_14[0x4];
@@ -182,17 +182,17 @@ extern "C" bool sub_1401c0550(Struct_1401c0550_pluginList* pluginList /* src: GU
 
         uint32_t count = pluginList->count;  // src: GUESS (medium)
         if (count != 0) {
-            char** cur = (char**)pluginList->unk00;  // src: GUESS (medium)
+            char** cur = (char**)pluginList->entries;  // src: GUESS (medium)
             char** end = cur + count;  // src: GUESS (medium)
             for (; cur != end; ++cur) {
                 Struct_1401c0550_item* item = (Struct_1401c0550_item*)*cur;  // src: GUESS (medium)
-                if (item && !BSGameDataSystemUtility_IsDLCMasterOrCCFile((char*)&item->unk58)) {
+                if (item && !BSGameDataSystemUtility_IsDLCMasterOrCCFile((char*)&item->fileName)) {
                     FixedStrBuf lineBuf;  // src: GUESS (medium)
                     lineBuf.str.data = nullptr;
                     *(uint32_t*)&lineBuf.str.len = 0;
                     bool isActive = TESFile_GetChecked((char*)item);  // src: GUESS (medium)
                     const char* prefix = isActive ? str_Char2A : str_Empty_19;  // src: GUESS (medium)
-                    BSString_Format_c9390(lineBuf.buf, str_SS_copy9, prefix, (char*)&item->unk58);
+                    BSString_Format_c9390(lineBuf.buf, str_SS_copy9, prefix, (char*)&item->fileName);
                     char* lineData = lineBuf.str.data;  // src: GUESS (medium)
                     uint16_t lineLen = lineBuf.str.len;  // src: GUESS (medium)
                     size_t nWrite;  // src: GUESS (medium)

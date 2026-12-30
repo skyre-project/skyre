@@ -22,7 +22,7 @@ static_assert(sizeof(Struct_1413504b0_state) == 0x2C8, "Struct_1413504b0_state l
 // Struct_1413504b0_owner: the object the function is called on, only the pointer it uses; src: SHAPE (a view, class not known)
 struct Struct_1413504b0_owner {
     unsigned char _pad_0[0x23028];
-    Struct_1413504b0_state* unk23028;  // 23028
+    Struct_1413504b0_state* callback;  // 23028  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_1413504b0_owner) == 0x23030, "Struct_1413504b0_owner layout");
 }
@@ -30,7 +30,7 @@ static_assert(sizeof(Struct_1413504b0_owner) == 0x23030, "Struct_1413504b0_owner
 extern "C" void FixedString_Append_28a50(char* self, const char* text);  // 141328a50
 
 extern "C" void sub_1413504b0(Struct_1413504b0_owner* owner /* src: GUESS (high) */, const char* text /* src: GUESS (high) */) {
-    Struct_1413504b0_state* state = owner->unk23028;
+    Struct_1413504b0_state* state = owner->callback;
     Struct_1413504b0_string* str = &state->text;
     if (str->length != 0)
         return;

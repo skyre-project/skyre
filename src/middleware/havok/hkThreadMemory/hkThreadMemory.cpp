@@ -44,13 +44,13 @@ namespace {
 // Struct_1410e0de0_self_b: the fields this code uses; src: SHAPE (1 accesses, class not known)
 struct Struct_1410e0de0_self_b {
     unsigned char _pad_0[0x16C];
-    signed char unk16C;  // 16C
+    signed char smallRowIndices;  // 16C  src: GUESS (medium)
 };
 }
 namespace {
 // Struct_1410e0de0_self_el: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_1410e0de0_self_el {
-    unsigned char unk00[0x8];  // 00  src: SHAPE (embedded object: address only)
+    unsigned char freeListRow[0x8];  // 00  src: SHAPE (embedded object: address only); name src: GUESS (low)
     unsigned char _pad_8[0x8];
 };
 static_assert(sizeof(Struct_1410e0de0_self_el) == 0x10, "Struct_1410e0de0_self_el layout");
@@ -78,7 +78,7 @@ namespace {
 struct Struct_1410e0de0_freeRow {
     unsigned char _pad_0[0x18];
     void* freeHead;                        // 18  src: GUESS (low)
-    int unk20;                          // 20
+    int freeCount;                          // 20  src: GUESS (medium)
     unsigned char _pad_24[0x4];
 };
 static_assert(sizeof(Struct_1410e0de0_freeRow) == 0x28, "Struct_1410e0de0_freeRow layout");
@@ -89,7 +89,7 @@ namespace {
 // Struct_1410e0de0_self_a: the arrays this code reads in it (one element each, the length is not known); src: SHAPE (class not known)
 struct Struct_1410e0de0_self_a {
     unsigned char _pad_0[0x198];
-    int unk198[1];  // 198
+    int largeRowIndices[1];  // 198  src: GUESS (medium)
 };
 }
 namespace {
@@ -245,13 +245,13 @@ void* hkThreadMemory::blockAlloc_1410e0de0(int size /* src: GUESS (high) */) {
     }
     int row;  // src: GUESS (medium) free-list row index
     if (size > 0x280)
-        row = ((Struct_1410e0de0_self_a*)self)->unk198[((long long)(size - 1) >> 0xa)];
+        row = ((Struct_1410e0de0_self_a*)self)->largeRowIndices[((long long)(size - 1) >> 0xa)];
     else
-        row = ((Struct_1410e0de0_self_b*)((char*)self + ((long long)(size + 0xf) >> 4)))->unk16C;
-    Struct_1410e0de0_freeRow* freeRow = (Struct_1410e0de0_freeRow*)self[(long long)row].unk00;  // src: GUESS (medium) row entry in free-list table
+        row = ((Struct_1410e0de0_self_b*)((char*)self + ((long long)(size + 0xf) >> 4)))->smallRowIndices;
+    Struct_1410e0de0_freeRow* freeRow = (Struct_1410e0de0_freeRow*)self[(long long)row].freeListRow;  // src: GUESS (medium) row entry in free-list table
     Struct_1410e0de0_freeHead* freeHead = (Struct_1410e0de0_freeHead*)freeRow->freeHead;  // src: GUESS (medium) head block of the row
     if (!freeHead) return hkThreadMemory_onRowEmpty((char*)self, row);  // refill path when the row is empty
-    --freeRow->unk20;
+    --freeRow->freeCount;
     freeRow->freeHead = freeHead->freeHead;
     return freeHead;
 }

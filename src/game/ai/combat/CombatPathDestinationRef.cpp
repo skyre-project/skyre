@@ -112,9 +112,9 @@ namespace {
 // Struct_1408dbda0_obj: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_1408dbda0_obj {
     unsigned char _pad_0[0x14];
-    int unk14;  // 14
+    int formId;  // 14  src: GUESS (medium)
     unsigned char _pad_18[0x2];
-    signed char unk1A;  // 1A
+    signed char formType;  // 1A  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_1408dbda0_obj) == 0x1C, "Struct_1408dbda0_obj layout");
 }
@@ -122,7 +122,7 @@ namespace {
 // Struct_1408dbda0_self: a record only this function uses, as far as it is known; src: SHAPE (used as CombatPathDestinationRef by the code it comes from or goes to, field names from there)
 struct Struct_1408dbda0_self {
     unsigned char _pad_0[0x8];
-    unsigned char unk08[0x18];          // 08  src: SHAPE (embedded object: address only)
+    unsigned char destination[0x18];          // 08  src: SHAPE (embedded object: address only); name src: GUESS (low) (field of CombatPathDestinationRef)
     float destinationRadius;                        // 20
 };
 static_assert(sizeof(Struct_1408dbda0_self) == 0x24, "Struct_1408dbda0_self layout");
@@ -297,7 +297,7 @@ void CombatPathDestinationRef::SetupRequest(int* owner /* src: GUESS (low) */) {
     BSPathingRequest* target = (BSPathingRequest*)((CombatPath*)owner)->GetRequest();  // src: GUESS (medium) resolved via vtable+0x28
     {
         Tmp t;  // src: GUESS (low) scratch buffer for lookup
-        void* lookup = Pathing_MakePathingLocation_d7630(Pathing_pInstance, t.d, (float*)&self->unk08);  // src: GUESS (medium) lookup result
+        void* lookup = Pathing_MakePathingLocation_d7630(Pathing_pInstance, t.d, (float*)&self->destination);  // src: GUESS (medium) lookup result
         char savedFlag = target->goal.location.clientData;  // src: GUESS (medium) byte at +0x83 preserved across copy
         BSPathingLocation_assign(&target->goal.location, lookup);
         target->goal.location.clientData = savedFlag;
@@ -315,8 +315,8 @@ void CombatPathDestinationRef::SetupRequest(int* owner /* src: GUESS (low) */) {
         BSPointerHandleManagerInterface_GetSmartPointer_7ed00(self, &handleRef.p);
         Struct_1408dbda0_obj* obj = (Struct_1408dbda0_obj*)handleRef.p;  // src: GUESS (medium) looked-up object
         if (obj) {
-            if (obj->unk1A == 0x3E) hitObj = (char*)obj;
-            if (hitObj) BSPathingRequest_SetActorAvoidanceParametersIgnoreOneActor(target, obj->unk14);
+            if (obj->formType == 0x3E) hitObj = (char*)obj;
+            if (hitObj) BSPathingRequest_SetActorAvoidanceParametersIgnoreOneActor(target, obj->formId);
         }
     }
 }

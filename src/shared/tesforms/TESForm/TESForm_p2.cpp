@@ -213,7 +213,7 @@ namespace {
 // Struct_1403ad770_slot: the fields this code uses; src: SHAPE (1 accesses, class not known)
 struct Struct_1403ad770_slot {
     unsigned char _pad_0[0x12];
-    signed char unk12;  // 12
+    signed char isDirty;  // 12  src: GUESS (low)
 };
 static_assert(sizeof(Struct_1403ad770_slot) == 0x13, "Struct_1403ad770_slot layout");
 }
@@ -535,11 +535,11 @@ namespace {
 // Struct_1403ad770_table: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
 struct Struct_1403ad770_table {
     unsigned char _pad_0[0x20];
-    void* unk20;  // 20
+    void* slots;  // 20  src: GUESS (medium)
     unsigned char _pad_28[0x8];
-    unsigned int unk30;  // 30
+    unsigned int slotCount;  // 30  src: GUESS (medium)
     unsigned char _pad_34[0x7C];
-    char unkB0;  // B0
+    char isActive;  // B0  src: GUESS (low)
     unsigned char _pad_B1[0x7];
 };
 static_assert(sizeof(Struct_1403ad770_table) == 0xB8, "Struct_1403ad770_table layout");
@@ -1479,11 +1479,11 @@ void* TESForm::MarkFormSlotDirty() {
     SKD_FN(1403ad770);
     unsigned formId = this->formID;  // src: GUESS (high)
     Struct_1403ad770_table* table = (Struct_1403ad770_table*)TESForm_GetFormByNumericID(this->formFlags);  // src: GUESS (medium) TESForm::LookupByID result used as table
-    if (table && table->unkB0 && table->unk30 > formId) {
-        table = (Struct_1403ad770_table*)table->unk20;
+    if (table && table->isActive && table->slotCount > formId) {
+        table = (Struct_1403ad770_table*)table->slots;
         Struct_1403ad770_slot* slot = (Struct_1403ad770_slot*)((char**)table)[formId];  // src: GUESS (medium)
         if (slot)
-            slot->unk12 = 1;
+            slot->isDirty = 1;
     }
     return table;  // src: GUESS (low)
 }

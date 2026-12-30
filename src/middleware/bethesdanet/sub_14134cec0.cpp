@@ -10,7 +10,7 @@ namespace {
 // Struct_14134cec0_a1: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_14134cec0_a1 {
     unsigned char _pad_0[0x23028];
-    unsigned char unk23028[0x8];  // 23028  src: SHAPE (embedded object: address only)
+    unsigned char callback[0x8];  // 23028  src: SHAPE (embedded object: address only); name src: GUESS (medium)
 };
 static_assert(sizeof(Struct_14134cec0_a1) == 0x23030, "Struct_14134cec0_a1 layout");
 }
@@ -150,13 +150,13 @@ extern "C" void** sub_14134cec0(Struct_14134cec0_a1* self /* src: GUESS (medium)
                 (*reinterpret_cast<void (**)(char*, void**, long long)>(*reinterpret_cast<char**>(self) + 0x20))(
                     (char*)self, out, parseErr);
             } else {
-                Struct_14134cec0_target* target = (Struct_14134cec0_target*)*(char**)&self->unk23028;
+                Struct_14134cec0_target* target = (Struct_14134cec0_target*)*(char**)&self->callback;
                 sub_14134b7b0((char*)&target->uploadStatus, reinterpret_cast<char*>(payload));
                 bnet_FixedString_assign_4b6e0((char*)&target->detailText, reinterpret_cast<char*>(&payload->str));
                 *(uint8_t*)&target->hasUploadStatus = 1;
-                *reinterpret_cast<uint64_t*>(*(char**)&self->unk23028 + 0x670) = 0;
-                void* res = *(void**)&self->unk23028;
-                *(void**)&self->unk23028 = nullptr;
+                *reinterpret_cast<uint64_t*>(*(char**)&self->callback + 0x670) = 0;
+                void* res = *(void**)&self->callback;
+                *(void**)&self->callback = nullptr;
                 out[0] = res;
                 out[1] = reinterpret_cast<void*>(&bnet_DeleteObject_09e30);
             }

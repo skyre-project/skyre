@@ -11,7 +11,7 @@ namespace {
 // Struct_1409eefb0_base: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_1409eefb0_base {
     unsigned char _pad_0[0x768];
-    int unk768;  // 768
+    int allocTag;  // 768  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_1409eefb0_base) == 0x76C, "Struct_1409eefb0_base layout");
 }
@@ -20,7 +20,7 @@ namespace {
 // Struct_1409eefb0_out: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
 struct Struct_1409eefb0_out {
     unsigned char _pad_0[0x8];
-    void* unk08;  // 08
+    void* elements;  // 08  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_1409eefb0_out) == 0x10, "Struct_1409eefb0_out layout");
 }
@@ -45,7 +45,7 @@ struct VGuard {
 extern "C" char sub_1409eefb0(_A0x025735f6__SingleActorArgument* self /* src: GUESS (low) */, Struct_1409eefb0_out* out /* src: GUESS (low) */) {
     ModuleTlsBlock** tls = (ModuleTlsBlock**)__readgsqword(0x58);  // src: GUESS (medium)
     Struct_1409eefb0_base* base = (Struct_1409eefb0_base*)tls[g_tls_index];  // src: GUESS (medium)
-    int* state = &base->unk768;  // src: GUESS (medium) TLS state slot
+    int* state = &base->allocTag;  // src: GUESS (medium) TLS state slot
     int prevState = *state;  // src: GUESS (medium)
     *state = 0x14;
     BSTArray_T_SetSize(out, 1);
@@ -56,14 +56,14 @@ extern "C" char sub_1409eefb0(_A0x025735f6__SingleActorArgument* self /* src: GU
         if (validObj) {
             VGuard guard;  // src: GUESS (medium)
             BSScript_Internal_VirtualMachine_GetPropertyValue_e88d0(guard.v, obj, self->virtualMachine);
-            BSScript_Variable_Assign(out->unk08, guard.v);
+            BSScript_Variable_Assign(out->elements, guard.v);
         } else {
-            unsigned long long* dst = (unsigned long long*)out->unk08;  // src: GUESS (medium)
+            unsigned long long* dst = (unsigned long long*)out->elements;  // src: GUESS (medium)
             void* src = BSScript_GetNoneVariable();  // src: GUESS (medium)
             BSScript_Variable_Assign(dst, src);
         }
     } else {
-        unsigned long long* dst = (unsigned long long*)out->unk08;  // src: GUESS (medium)
+        unsigned long long* dst = (unsigned long long*)out->elements;  // src: GUESS (medium)
         void* src = BSScript_GetNoneVariable();  // src: GUESS (medium)
         BSScript_Variable_Assign(dst, src);
     }

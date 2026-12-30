@@ -11,8 +11,8 @@
 namespace {
 // Struct_140fe3d60_entries_el: the fields this code uses; src: SHAPE (2 accesses, class not known)
 struct Struct_140fe3d60_entries_el {
-    unsigned long long unk00;           // 00
-    char* unk08;                        // 08
+    unsigned long long shape;           // 00  src: GUESS (medium)
+    char* partition;                        // 08  src: GUESS (low)
     unsigned char _pad_10[0x8];         // 10
 };
 }
@@ -21,7 +21,7 @@ namespace {
 struct Struct_140fe3d60_payload {
     void* unk00;  // 00
     unsigned char _pad_8[0x38];
-    void* unk40;  // 40
+    void* buffer;  // 40  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_140fe3d60_payload) == 0x48, "Struct_140fe3d60_payload layout");
 }
@@ -52,11 +52,11 @@ void BSMultiStreamInstanceTriShape::RemoveFromGroupAttachQueue(BSMultiStreamInst
     if (count != 0) {
         do {
             char* entries = BSTArray_BSMultiStreamInstanceTriShape_GroupAttachQueue;  // src: GUESS (medium)
-            if (((unsigned long long)self) == ((Struct_140fe3d60_entries_el*)entries)[(unsigned long long)index].unk00) {
-                Struct_140fe3d60_payload* payload = (Struct_140fe3d60_payload*)((Struct_140fe3d60_entries_el*)entries)[(unsigned long long)index].unk08;  // src: GUESS (medium)
+            if (((unsigned long long)self) == ((Struct_140fe3d60_entries_el*)entries)[(unsigned long long)index].shape) {
+                Struct_140fe3d60_payload* payload = (Struct_140fe3d60_payload*)((Struct_140fe3d60_entries_el*)entries)[(unsigned long long)index].partition;  // src: GUESS (medium)
                 if (payload != 0) {
                     // manager vfn 0xf8 releases the payload's sub-object before the payload is freed
-                    ((void (*)(void*, void*))(*(const IRendererResourceManager_vtbl**)IRendererResourceManager_pInstance)->DestroySkinPartitionBuffer)(IRendererResourceManager_pInstance, payload->unk40);
+                    ((void (*)(void*, void*))(*(const IRendererResourceManager_vtbl**)IRendererResourceManager_pInstance)->DestroySkinPartitionBuffer)(IRendererResourceManager_pInstance, payload->buffer);
                     payload->unk00 = vtbl_1417fffb8;
                     _InterlockedDecrement(&NiRefObject_ms_uiObjects);
                     operator_delete_sized(payload, 0x58);

@@ -1278,7 +1278,7 @@ namespace {
 // Struct_14065cdf0_p: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_14065cdf0_p {
     unsigned char _pad_0[0x170];
-    float unk170;  // 170
+    float masterVolume;  // 170  src: GUESS (low) (field of BSAudioManager)
     unsigned char _pad_174[0x4];
 };
 static_assert(sizeof(Struct_14065cdf0_p) == 0x178, "Struct_14065cdf0_p layout");
@@ -2959,7 +2959,7 @@ int Main::ProcessEvent_14065cdf0(void* a2__p) {
             if (BSAudioManager_QInitialized()) {
                 float f = *((float*)TESAudio_QMasterAudioVolumeSetting() + 2);
                 Struct_14065cdf0_p* p = (Struct_14065cdf0_p*)BSAudioManager_GetSingleton_ca610();
-                p->unk170 = f;
+                p->masterVolume = f;
                 BSAudioManager_RefreshAllSounds((BSAudioManager*)p);
             }
 

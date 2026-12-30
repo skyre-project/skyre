@@ -15,7 +15,7 @@ namespace {
 // Struct_140fb5740_owner: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_140fb5740_owner {
     unsigned char _pad_0[0x168];
-    char* unk168;  // 168
+    char* modifierListHead;  // 168  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_140fb5740_owner) == 0x170, "Struct_140fb5740_owner layout");
 }
@@ -30,7 +30,7 @@ namespace {
 struct Struct_140fb5740_node {
     Struct_140fb5740_node* next;  // 00  src: GUESS (medium)
     unsigned char _pad_8[0x8];
-    Struct_140fb5740_value* unk10;  // 10
+    Struct_140fb5740_value* modifier;  // 10  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_140fb5740_node) == 0x18, "Struct_140fb5740_node layout");
 }
@@ -43,7 +43,7 @@ namespace {
 // Struct_140fb5740_value: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_140fb5740_value {
     unsigned char _pad_0[0x10];
-    void* unk10;  // 10
+    void* name;  // 10  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_140fb5740_value) == 0x18, "Struct_140fb5740_value layout");
 }
@@ -130,14 +130,14 @@ char NiPSysModifierActiveCtlr::InterpTargetIsCorrectType(char* owner /* src: GUE
     SKD_FN(140fb5740);
     if (!this->NiPSysModifierCtlr::InterpTargetIsCorrectType(owner))
         return 0;
-    Struct_140fb5740_node* node = (Struct_140fb5740_node*)((Struct_140fb5740_owner*)owner)->unk168;  // src: GUESS (medium)
+    Struct_140fb5740_node* node = (Struct_140fb5740_node*)((Struct_140fb5740_owner*)owner)->modifierListHead;  // src: GUESS (medium)
     if (!node)
         return 0;
     for (;;) {
-        Struct_140fb5740_value* value = node->unk10;  // src: GUESS (medium)
+        Struct_140fb5740_value* value = node->modifier;  // src: GUESS (medium)
         node = node->next;
         if (value) {
-            if ((char*)value->unk10 == (char*)(*(void**)&this->modifierName))
+            if ((char*)value->name == (char*)(*(void**)&this->modifierName))
                 return 1;
         }
         if (!node)

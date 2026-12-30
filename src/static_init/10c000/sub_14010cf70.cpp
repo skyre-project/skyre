@@ -9,8 +9,8 @@ namespace {
 // Struct_14010cf70_a2: the fields this code uses; src: SHAPE (confidence: low, one object only because its slots are read by fixed numbers; 4 accesses, class not known)
 struct Struct_14010cf70_a2 {
     unsigned char _pad_0[0x8];
-    long long unk08;                    // 08
-    long long unk10;                    // 10
+    long long last;                    // 08  src: GUESS (medium)
+    long long capacityEnd;                    // 10  src: GUESS (medium)
 };
 }
 
@@ -31,14 +31,14 @@ static __forceinline void AdjustAligned(void*& p, u64& bytes) {
 
 extern "C" void sub_14010cf70(long long* v) {
   if (*v != 0) {
-    DestroyStringRange(*v, ((Struct_14010cf70_a2*)v)->unk08, v);
+    DestroyStringRange(*v, ((Struct_14010cf70_a2*)v)->last, v);
     long long first = *v;
-    u64 bytes = (u64)(((Struct_14010cf70_a2*)v)->unk10 - first) & 0xffffffffffffffe0ULL;
+    u64 bytes = (u64)(((Struct_14010cf70_a2*)v)->capacityEnd - first) & 0xffffffffffffffe0ULL;
     void* base = (void*)first;
     if (bytes >= 0x1000) AdjustAligned(base, bytes);
     operator_delete_sized(base, bytes);
     *v = 0;
-    ((Struct_14010cf70_a2*)v)->unk08 = 0;
-    ((Struct_14010cf70_a2*)v)->unk10 = 0;
+    ((Struct_14010cf70_a2*)v)->last = 0;
+    ((Struct_14010cf70_a2*)v)->capacityEnd = 0;
   }
 }

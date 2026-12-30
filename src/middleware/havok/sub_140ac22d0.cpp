@@ -14,7 +14,7 @@ struct Struct_140ac22d0_a2 {
 namespace {
 // Struct_140ac22d0_a1: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
 struct Struct_140ac22d0_a1 {
-    unsigned char unk00;  // 00
+    unsigned char isFound;  // 00  src: GUESS (low)
     unsigned char _pad_1[0x7];
 };
 static_assert(sizeof(Struct_140ac22d0_a1) == 0x8, "Struct_140ac22d0_a1 layout");
@@ -43,7 +43,7 @@ extern "C" uint8_t* sub_140ac22d0(Struct_140ac22d0_a1* self /* src: GUESS (mediu
     if (res == 1) {
         int cap = arr.capAndFlags;
         void* alloc = hkDefaultMemoryTrackerAllocator_s_allocator;
-        self->unk00 = res;
+        self->isFound = res;
         arr.size = 0;
         if (cap >= 0) {
             typedef void(__fastcall * FreeFn)(void*, void*, unsigned int);
@@ -58,11 +58,11 @@ extern "C" uint8_t* sub_140ac22d0(Struct_140ac22d0_a1* self /* src: GUESS (mediu
                 if (p >= end)
                     goto not_found;
             }
-            self->unk00 = 1;
+            self->isFound = 1;
             goto cleanup;
         }
     not_found:
-        self->unk00 = 0;
+        self->isFound = 0;
     cleanup:
         int cap = arr.capAndFlags;
         void* alloc = hkDefaultMemoryTrackerAllocator_s_allocator;

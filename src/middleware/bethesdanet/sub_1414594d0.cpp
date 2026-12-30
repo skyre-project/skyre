@@ -5,10 +5,10 @@
 namespace {
 // Struct_1414594d0_a2: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_1414594d0_a2 {
-    void* unk00;                        // 00
-    void* unk08;                        // 08
+    void* bufferStart;                        // 00  src: GUESS (medium)
+    void* bufferEnd;                        // 08  src: GUESS (medium)
     unsigned char _pad_10[0x8];
-    long long unk18;  // 18
+    long long length;  // 18  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_1414594d0_a2) == 0x20, "Struct_1414594d0_a2 layout");
 }
@@ -18,10 +18,10 @@ extern "C" void FixedString_Append_ae090(void* self, const char* s, unsigned lon
 
 extern "C" char* sub_1414594d0(const char* text /* src: GUESS (medium) */, Struct_1414594d0_a2* textOut /* src: GUESS (medium) */) {
     char* dotPosition = ((char* (*)(char*, char*, char*))bnet_FindChar)((char*)text, (char*)0x2e, 0);
-    textOut->unk18 = 0;
+    textOut->length = 0;
     char* savedDot = dotPosition;
     ((char*)textOut)[0x20] = 0;
-    textOut->unk08 = textOut->unk00;
+    textOut->bufferEnd = textOut->bufferStart;
     if (dotPosition) {
         FixedString_Append_ae090(textOut, text, dotPosition - (char*)text);
         return savedDot + 1;

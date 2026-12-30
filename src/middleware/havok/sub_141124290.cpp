@@ -8,10 +8,10 @@ namespace {
 // Struct_141124290_a1: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
 struct Struct_141124290_a1 {
     unsigned char _pad_0[0x10];
-    void* unk10;  // 10
+    void* stream;  // 10  src: GUESS (low)
     unsigned char _pad_18[0x18];
-    void* unk30;                        // 30
-    int unk38;                          // 38
+    void* listeners;                        // 30  src: GUESS (medium)
+    int listenerCount;                          // 38  src: GUESS (medium)
     unsigned char _pad_3C[0x4];
 };
 static_assert(sizeof(Struct_141124290_a1) == 0x40, "Struct_141124290_a1 layout");
@@ -38,18 +38,18 @@ extern "C" void sub_141124290(Struct_141124290_a1* self, char command) {
     static_assert(sizeof(slf_v11_t1) <= 0x10, "splitlocal_fix: typeNameStr overruns its retail slot");
     errorDetails = 0;
     hkStringPtr_ctor_a76c0((char*)typeNameStr);
-    char* receivedObject = hkObjectSerialize_readObject((char*)self->unk10, &errorDetails);
+    char* receivedObject = hkObjectSerialize_readObject((char*)self->stream, &errorDetails);
     char* classRegistry = (*(char* (**)(void*))(*(char**)hkSingleton_hkBuiltinTypeRegistry_s_instance + 0x28))(hkSingleton_hkBuiltinTypeRegistry_s_instance);
     char* objectClass = (*(char* (**)(char*, char*))(*(char**)classRegistry + 0x20))(classRegistry, receivedObject);
     if (receivedObject) {
-        if (self->unk38 > 0) {
+        if (self->listenerCount > 0) {
             size_t offset = 0;
             do {
-                char* p = *(char**)((char*)self->unk30 + offset);
+                char* p = *(char**)((char*)self->listeners + offset);
                 (*(void (**)(char*, char*, char*))(*(char**)p + 8))(p, receivedObject, objectClass);
                 ++index;
                 offset += 8;
-            } while (index < self->unk38);
+            } while (index < self->listenerCount);
         }
         hkReferencedObject_RemoveReference((RefObj*)receivedObject);
     }

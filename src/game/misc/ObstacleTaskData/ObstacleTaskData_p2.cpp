@@ -30,7 +30,7 @@ namespace {
 // Struct_1404d6110_slots: the fields this code uses; src: SHAPE (1 accesses, class not known)
 struct Struct_1404d6110_slots {
     unsigned char _pad_0[0x30];
-    unsigned char unk30[0x8];  // 30
+    unsigned char refCount[0x8];  // 30  src: GUESS (medium)
 };
 }
 
@@ -38,7 +38,7 @@ namespace {
 // Struct_1404d6110_slots_b: the fields this code uses; src: SHAPE (1 accesses, class not known)
 struct Struct_1404d6110_slots_b {
     unsigned char _pad_0[0x30];
-    unsigned char unk30[0x8];  // 30
+    unsigned char refCount[0x8];  // 30  src: GUESS (medium)
 };
 }
 
@@ -46,7 +46,7 @@ namespace {
 // Struct_1404d6370_unk10: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_1404d6370_unk10 {
     unsigned char _pad_0[0x10];
-    int unk10;  // 10
+    int formID;  // 10  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_1404d6370_unk10) == 0x14, "Struct_1404d6370_unk10 layout");
 }
@@ -101,7 +101,7 @@ static_assert(sizeof(Struct_1404d6370_unk00) == 0x18, "Struct_1404d6370_unk00 la
 namespace {
 // Struct_1404d6370_entry: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_1404d6370_entry {
-    Struct_1404d6370_unk00* unk00;      // 00
+    Struct_1404d6370_unk00* obstacle;      // 00  src: GUESS (medium)
     unsigned int type;                 // 08  src: GUESS (low)
     unsigned char _pad_C[0x4];
 };
@@ -155,10 +155,10 @@ char ObstacleTaskData::ReplaceNavMesh() {
         char* slots[2];  // [0] = +0x60 (pairA based), [1] = +0x68 (pairB based)
         slots[1] = pairB ? pairB - 0x28 : 0;
         if (slots[1])
-            _InterlockedIncrement((volatile long*)&((Struct_1404d6110_slots*)slots[1])->unk30[0]);
+            _InterlockedIncrement((volatile long*)&((Struct_1404d6110_slots*)slots[1])->refCount[0]);
         slots[0] = pairA ? pairA - 0x28 : 0;
         if (slots[0])
-            _InterlockedIncrement((volatile long*)&((Struct_1404d6110_slots_b*)slots[0])->unk30[0]);
+            _InterlockedIncrement((volatile long*)&((Struct_1404d6110_slots_b*)slots[0])->refCount[0]);
         TESObjectCELL_ReplaceNavmesh(target, (void**)&slots[0], (void**)&slots[1]);
         relRef(slots[0]);
         relRef(slots[1]);
@@ -248,7 +248,7 @@ long long ObstacleTaskData::PrintDebugText(unsigned int channel /* src: GUESS (l
         LABEL_9:
             lastResult = (*(long long (**)(void*, unsigned int, long long, const char*, int))(*(char**)printer + 0x30))(
                 printer, channel, 1, fmt,
-                ((Struct_1404d6370_unk10*)entry->unk00->unk10)->unk10);
+                ((Struct_1404d6370_unk10*)entry->obstacle->unk10)->formID);
             break;
         default:
             lastResult = (long long)(unsigned int)(type - 0x10);

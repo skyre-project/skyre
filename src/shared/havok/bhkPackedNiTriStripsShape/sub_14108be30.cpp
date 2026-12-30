@@ -8,7 +8,7 @@ namespace {
 // Struct_14108be30_other: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_14108be30_other {
     unsigned char _pad_0[0x10];
-    void* unk10;  // 10
+    void* referencedObject;  // 10  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_14108be30_other) == 0x18, "Struct_14108be30_other layout");
 }
@@ -24,7 +24,7 @@ static_assert(sizeof(Struct_14108be30_otherRef) == 0xA0, "Struct_14108be30_other
 
 extern "C" bool sub_14108be30(bhkPackedNiTriStripsShape* self, NiObject* other /* src: GUESS (medium) */) {
     if (self->bhkShape::IsEqual(other)) {
-        hkReferencedObject* otherRef = (hkReferencedObject*)((Struct_14108be30_other*)other)->unk10;  // src: GUESS (medium)
+        hkReferencedObject* otherRef = (hkReferencedObject*)((Struct_14108be30_other*)other)->referencedObject;  // src: GUESS (medium)
         unsigned long long otherKey = ((Struct_14108be30_otherRef*)otherRef)->unk98;  // src: GUESS (low)
         hkReferencedObject* selfRef = self->referencedObject;  // src: GUESS (medium)
         return ((Struct_14108be30_otherRef*)selfRef)->unk98 == otherKey;

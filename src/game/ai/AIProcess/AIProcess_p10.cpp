@@ -97,7 +97,7 @@ namespace {
 // Struct_1406e84a0_self: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_1406e84a0_self {
     unsigned char _pad_0[0x118];
-    unsigned int unk118;                // 118
+    unsigned int locationHandle;                // 118  src: GUESS (low)
     unsigned int unk11C;                // 11C
 };
 }
@@ -369,7 +369,7 @@ TESObjectREFR* AIProcess::SetLocationForPackage(Actor* unkArg /* src: GUESS (low
     } else {
         handleValue = (BSUntypedPointerHandle_16_10_hNull);
     }
-    ((Struct_1406e84a0_self*)self)->unk118 = handleValue;
+    ((Struct_1406e84a0_self*)self)->locationHandle = handleValue;
     return loadedRef;
 }
 

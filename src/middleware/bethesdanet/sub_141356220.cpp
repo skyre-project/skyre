@@ -8,7 +8,7 @@ namespace {
 // Struct_141356220_v8: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_141356220_v8 {
     unsigned char _pad_0[0x20];
-    unsigned char unk20[0x8];  // 20  src: SHAPE (embedded object: address only)
+    unsigned char inlineBuffer[0x8];  // 20  src: SHAPE (embedded object: address only); name src: GUESS (medium)
 };
 static_assert(sizeof(Struct_141356220_v8) == 0x28, "Struct_141356220_v8 layout");
 }
@@ -16,8 +16,8 @@ static_assert(sizeof(Struct_141356220_v8) == 0x28, "Struct_141356220_v8 layout")
 namespace {
 // Struct_141356220_a3: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_141356220_a3 {
-    char* unk00;                        // 00
-    char* unk08;                        // 08
+    char* collectionId;                        // 00  src: GUESS (medium)
+    char* product;                        // 08  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_141356220_a3) == 0x10, "Struct_141356220_a3 layout");
 }
@@ -44,13 +44,13 @@ extern "C" void* sub_141356220(void* self, long long* session /* src: GUESS (low
     long long languageSession[2];
 
     Struct_141356220_v8* url = (Struct_141356220_v8*)bnet_Url_ctor((char*)urlBuffer, str_ugcmodsV2Collection_3);
-    bnet_Url_AppendPath((char*)urlBuffer, object->unk00);
-    if (!bnet_IsNullOrEmpty(object->unk08))
-        bnet_Url_AppendParameter(urlBuffer, str_product, object->unk08);
+    bnet_Url_AppendPath((char*)urlBuffer, object->collectionId);
+    if (!bnet_IsNullOrEmpty(object->product))
+        bnet_Url_AppendParameter(urlBuffer, str_product, object->product);
 
     void* p = (void*)((long long*)url)[0];
     if (((long long*)url)[2] == ((long long*)url)[0])
-        p = &url->unk20;
+        p = &url->inlineBuffer;
     bnet_Mods_CollectionRequest_Base_ctor(self, 0xA, p, 0, callback, false, false);
 
     if (urlBuffer[0]) {

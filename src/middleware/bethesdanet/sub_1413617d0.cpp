@@ -5,7 +5,7 @@ namespace {
 // Struct_1413617d0_owner: the owner object, only the field this function reads; src: SHAPE (a view, class not known)
 struct Struct_1413617d0_owner {
     unsigned char _pad_0[0x23028];
-    char* unk23028;  // 23028  // src: GUESS (confidence: medium) (pointer to a text block, null when absent)
+    char* callback;  // 23028  // src: GUESS (confidence: medium) (pointer to a text block, null when absent); name src: GUESS (medium)
 };
 static_assert(sizeof(Struct_1413617d0_owner) == 0x23030, "Struct_1413617d0_owner layout");
 
@@ -17,7 +17,7 @@ const unsigned long long kTextOffset = 0x2C0;
 extern "C" const char* bnet_Request_GetDefaultErrorMessage(Struct_1413617d0_owner* owner /* src: GUESS (high) */);  // 1413d67b0
 
 extern "C" const char* sub_1413617d0(Struct_1413617d0_owner* self /* src: GUESS (high) */) {
-    char* block = self->unk23028;
+    char* block = self->callback;
     if (block)
         return block + kTextOffset;
     return bnet_Request_GetDefaultErrorMessage(self);

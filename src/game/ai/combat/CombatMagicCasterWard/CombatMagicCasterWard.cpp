@@ -59,9 +59,9 @@ static_assert(sizeof(Struct_140834b30_entry) == 0x18, "Struct_140834b30_entry la
 namespace {
 // Struct_140834b30_handleArray: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_140834b30_handleArray {
-    void* unk00;  // 00
+    void* threats;  // 00  src: GUESS (medium)
     unsigned char _pad_8[0x8];
-    unsigned int unk10;  // 10
+    unsigned int threatCount;  // 10  src: GUESS (medium)
     unsigned char _pad_14[0x4];
 };
 static_assert(sizeof(Struct_140834b30_handleArray) == 0x18, "Struct_140834b30_handleArray layout");
@@ -391,9 +391,9 @@ bool CombatMagicCasterWard::CheckForIncomingProjectile(char* owner__p /* src: GU
     Struct_140834b30_handleArray* handleArray = (Struct_140834b30_handleArray*)&((CombatState*)container)->anticipatedThreatArray.data;  // src: GUESS (medium)
     if (handleArray) {
         unsigned index = 0;  // src: GUESS (high)
-        if (handleArray->unk10) {
+        if (handleArray->threatCount) {
             do {
-                Struct_140834b30_entry* entry = (Struct_140834b30_entry*)((char**)handleArray->unk00)[index];  // src: GUESS (medium)
+                Struct_140834b30_entry* entry = (Struct_140834b30_entry*)((char**)handleArray->threats)[index];  // src: GUESS (medium)
                 unsigned handleId = entry->handleId;  // src: GUESS (medium)
                 char* resolved = 0;  // src: GUESS (medium)
                 BSPointerHandleManagerInterface_GetSmartPointer_7ed00(&handleId, &resolved);
@@ -401,7 +401,7 @@ bool CombatMagicCasterWard::CheckForIncomingProjectile(char* owner__p /* src: GU
                 if (resolved && ((TESObjectREFR*)resolved)->AsProjectile())
                     anyTrue = true;
                 ++index;
-            } while (index < handleArray->unk10);
+            } while (index < handleArray->threatCount);
         }
     }
     return anyTrue;  // src: GUESS (low)

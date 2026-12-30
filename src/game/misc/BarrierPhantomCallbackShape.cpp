@@ -12,7 +12,7 @@ namespace {
 // Struct_1407de9e0_ret_el: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_1407de9e0_ret_el {
     unsigned char _pad_0[0x4];
-    unsigned int unk04;  // 04
+    unsigned int refCount;  // 04  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_1407de9e0_ret_el) == 0x8, "Struct_1407de9e0_ret_el layout");
 }
@@ -21,9 +21,9 @@ namespace {
 // Struct_1407de9e0_owner: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_1407de9e0_owner {
     unsigned char _pad_0[0x1E8];
-    char* unk1E8;  // 1E8
+    char* trackedRefs;  // 1E8  src: GUESS (medium)
     unsigned char _pad_1F0[0x8];
-    unsigned int unk1F8;  // 1F8
+    unsigned int trackedRefCount;  // 1F8  src: GUESS (medium)
     unsigned char _pad_1FC[0x4];
 };
 static_assert(sizeof(Struct_1407de9e0_owner) == 0x200, "Struct_1407de9e0_owner layout");
@@ -148,15 +148,15 @@ long long BarrierPhantomCallbackShape::phantomLeaveEvent(void* collidable /* src
         } else {
             ret = BSUntypedPointerHandle_16_10_hNull;
         }
-        count = ((Struct_1407de9e0_owner*)owner)->unk1F8;
+        count = ((Struct_1407de9e0_owner*)owner)->trackedRefCount;
         idx = 0;
         for (found = 0xFFFFFFFF; idx < count; idx++) {
             if (found != 0xFFFFFFFF) break;
-            if (*(unsigned*)(((Struct_1407de9e0_owner*)owner)->unk1E8 + 8 * (long long)idx) == (unsigned)ret) found = idx;
+            if (*(unsigned*)(((Struct_1407de9e0_owner*)owner)->trackedRefs + 8 * (long long)idx) == (unsigned)ret) found = idx;
         }
         if (found < count) {
-            ret = (long long)((Struct_1407de9e0_owner*)owner)->unk1E8;
-            if (--((Struct_1407de9e0_ret_el*)ret)[(long long)found].unk04 == 0)
+            ret = (long long)((Struct_1407de9e0_owner*)owner)->trackedRefs;
+            if (--((Struct_1407de9e0_ret_el*)ret)[(long long)found].refCount == 0)
                 return BarrierProjectile_OnLeaveBarrier(owner, found);
         }
     }

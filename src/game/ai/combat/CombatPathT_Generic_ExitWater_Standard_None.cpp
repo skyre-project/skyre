@@ -42,11 +42,11 @@ namespace {
 // Struct_1408bfdf0_newRequest: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_1408bfdf0_newRequest {
     unsigned char _pad_0[0x118];
-    unsigned long long unk118;  // 118
+    unsigned long long goalPolicy;  // 118  src: GUESS (low)
     unsigned char _pad_120[0x8];
-    unsigned int unk128;  // 128
+    unsigned int goalParam;  // 128  src: GUESS (low)
     unsigned char _pad_12C[0x4];
-    unsigned char unk130[0x8];  // 130  src: SHAPE (embedded object: address only)
+    unsigned char searchPolicy[0x8];  // 130  src: SHAPE (embedded object: address only); name src: GUESS (medium)
 };
 static_assert(sizeof(Struct_1408bfdf0_newRequest) == 0x138, "Struct_1408bfdf0_newRequest layout");
 }
@@ -242,11 +242,11 @@ void* CombatPathT_Generic_ExitWater_Standard_None::CreateCombatPathingRequest() 
     if (newRequest) {
         newRequest->Construct();  // src: GUESS (low)
         *(void**)newRequest = CombatPathingRequestGeneric_CombatPathingRequestGeneric_CombatPathingGoalPolicyExitWater_Comba_vftable;
-        ((Struct_1408bfdf0_newRequest*)newRequest)->unk118 = *(unsigned long long*)&this->unk40;
+        ((Struct_1408bfdf0_newRequest*)newRequest)->goalPolicy = *(unsigned long long*)&this->unk40;
         newRequest->unk120 = this->unk48;
         newRequest->unk124 = this->unk4C;
         newRequest->unk128 = this->unk50;
-        _mm_storeu_si128((__m128i*)((Struct_1408bfdf0_newRequest*)newRequest)->unk130, _mm_loadu_si128((__m128i*)((Struct_1408bfac0_this*)this)->unk58));
+        _mm_storeu_si128((__m128i*)((Struct_1408bfdf0_newRequest*)newRequest)->searchPolicy, _mm_loadu_si128((__m128i*)((Struct_1408bfac0_this*)this)->unk58));
     } else {
         newRequest = 0;
     }

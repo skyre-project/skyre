@@ -25,7 +25,7 @@ namespace {
 // Struct_14132eea0_objPtr: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_14132eea0_objPtr {
     unsigned char _pad_0[0x6E0];
-    long long unk6E0;  // 6E0
+    long long requestId;  // 6E0  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_14132eea0_objPtr) == 0x6E8, "Struct_14132eea0_objPtr layout");
 }
@@ -45,7 +45,7 @@ static_assert(sizeof(Struct_14132eea0_inner) == 0xF0, "Struct_14132eea0_inner la
 namespace {
 // Struct_14132eea0_a2: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
 struct Struct_14132eea0_a2 {
-    Struct_14132eea0_unk00_el* unk00;  // 00
+    Struct_14132eea0_unk00_el* entries;  // 00  src: GUESS (medium)
     unsigned char _pad_8[0x8];
     unsigned int count;  // 10  src: GUESS (low)
     unsigned char _pad_14[0x4];
@@ -159,10 +159,10 @@ extern "C" long long sub_14132eea0(BSPlatform__BSUserContentSearcherAgent* agent
         }
 
         unsigned int count = request->count;
-        char* cur = count ? (char*)request->unk00 : nullptr;
+        char* cur = count ? (char*)request->entries : nullptr;
         while (true) {
             unsigned int n = request->count;
-            char* end = n ? ((char*)(request->unk00)[(unsigned long long)n].unk00) : nullptr;
+            char* end = n ? ((char*)(request->entries)[(unsigned long long)n].unk00) : nullptr;
             if (cur == end)
                 break;
 
@@ -292,7 +292,7 @@ extern "C" long long sub_14132eea0(BSPlatform__BSUserContentSearcherAgent* agent
         sp.ptr = (char*)objPtr;
         sp.rep = blk;
         result = bnet_Mods_ListAuthoredContent(&sp);
-        objPtr->unk6E0 = result;
+        objPtr->requestId = result;
 
         if (blk) {
             if (_InterlockedExchangeAdd(&blk->uses, -1) == 1) {

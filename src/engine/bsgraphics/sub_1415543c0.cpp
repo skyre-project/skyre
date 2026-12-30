@@ -8,8 +8,8 @@ struct Struct_1415543c0_self {
     unsigned char _pad_0[0x60];
     void* table;  // 60  src: GUESS (low)
     unsigned char _pad_68[0x2];
-    unsigned short unk6A;               // 6A
-    unsigned short unk6C;               // 6C
+    unsigned short endIndex;               // 6A  src: GUESS (medium)
+    unsigned short itemCount;               // 6C  src: GUESS (medium)
     unsigned char _pad_6E[0x2];
 };
 static_assert(sizeof(Struct_1415543c0_self) == 0x70, "Struct_1415543c0_self layout");
@@ -33,15 +33,15 @@ extern "C" int* sub_1415543c0(Struct_1415543c0_self* self /* src: GUESS (medium)
     node[0] = field0;
     node[2] = field2;
     unsigned long long* tbl = (unsigned long long*)self->table;  // src: GUESS (medium) pointer table
-    if (idx < self->unk6A) {
+    if (idx < self->endIndex) {
         // empty slot: bump the used count
         if (!tbl[idx])
-            ++self->unk6C;
+            ++self->itemCount;
         tbl[idx] = (unsigned long long)node;
     } else {
         // index beyond capacity: grow the used range to idx + 1
-        ++self->unk6C;
-        self->unk6A = idx + 1;
+        ++self->itemCount;
+        self->endIndex = idx + 1;
         tbl[(unsigned long long)idx] = (unsigned long long)node;
     }
     return node;  // src: GUESS (low)

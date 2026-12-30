@@ -15,7 +15,7 @@ namespace {
 // Struct_141432830_result: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_141432830_result {
     unsigned char _pad_0[0x1A70];
-    char* unk1A70;  // 1A70
+    char* client;  // 1A70  src: GUESS (low)
 };
 static_assert(sizeof(Struct_141432830_result) == 0x1A78, "Struct_141432830_result layout");
 }
@@ -25,7 +25,7 @@ namespace {
 struct Struct_141432830_a1 {
     unsigned char _pad_0[0x18];
     unsigned char unk18[0x140];         // 18  src: SHAPE (embedded object: address only)
-    unsigned char unk158[0x28];         // 158  src: SHAPE (embedded object: address only)
+    unsigned char session[0x28];         // 158  src: SHAPE (embedded object: address only); name src: GUESS (medium)
     long long unk180;                   // 180
 };
 static_assert(sizeof(Struct_141432830_a1) == 0x188, "Struct_141432830_a1 layout");
@@ -92,7 +92,7 @@ __forceinline void VCall18(char* a1, void* h) {
 
 // locals: src: GUESS (confidence: medium) (named from their use)
 extern "C" long long sub_141432830(Struct_141432830_a1* self /* src: GUESS (medium) */) {
-    char* unk158 = (char*)&self->unk158;
+    char* unk158 = (char*)&self->session;
     struct {
         void* p;
         volatile long* c;
@@ -235,7 +235,7 @@ extern "C" long long sub_141432830(Struct_141432830_a1* self /* src: GUESS (medi
     Release(o54.c);
     if (savedResult) {
         result = (Struct_141432830_result*)bnet_GetGlobalContext();
-        char* unk1A70 = result->unk1A70;
+        char* unk1A70 = result->client;
         if (unk1A70[0xB958]) {
             if (!unk1A70[0xB959]) {
                 alignas(16) char cbt[0x6E0];

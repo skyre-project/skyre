@@ -22,7 +22,7 @@ namespace {
 struct Struct_140d383a0_root {
     unsigned char _pad_0[0x38];
     unsigned char unk38[0x90];          // 38  src: SHAPE (embedded object: address only)
-    unsigned char unkC8[0x8];           // C8  src: SHAPE (embedded object: address only)
+    unsigned char visibleRect[0x8];           // C8  src: SHAPE (embedded object: address only); name src: GUESS (low)
 };
 static_assert(sizeof(Struct_140d383a0_root) == 0xD0, "Struct_140d383a0_root layout");
 }
@@ -31,7 +31,7 @@ namespace {
 // Struct_140d383a0_state: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_140d383a0_state {
     unsigned char _pad_0[0x18];
-    void* unk18;  // 18
+    void* renderer;  // 18  src: GUESS (low)
 };
 static_assert(sizeof(Struct_140d383a0_state) == 0x20, "Struct_140d383a0_state layout");
 }
@@ -80,7 +80,7 @@ extern "C" void sub_140d383a0(GFxCharacter* character /* src: GUESS (high) */, f
         Struct_140d383a0_state* state = (Struct_140d383a0_state*)getState(root);
         void* obj;
         if (state) {
-            obj = state->unk18;
+            obj = state->renderer;
             if (obj)
                 RefCountImpl_AddRef(obj);
         } else {
@@ -103,7 +103,7 @@ extern "C" void sub_140d383a0(GFxCharacter* character /* src: GUESS (high) */, f
     Struct_140d383a0_state* state = (Struct_140d383a0_state*)getState(root);
     void* obj;
     if (state) {
-        obj = state->unk18;
+        obj = state->renderer;
         if (obj)
             RefCountImpl_AddRef(obj);
         RefCountImpl_Release(state);
@@ -111,7 +111,7 @@ extern "C" void sub_140d383a0(GFxCharacter* character /* src: GUESS (high) */, f
         obj = 0;
     }
     ((void (*)(void*, void*, void*, void*, float, unsigned char))(*(void***)obj)[0xc0 / 8])(
-        obj, &root->unkC8, second, first, self->PerspFOV, 0);
+        obj, &root->visibleRect, second, first, self->PerspFOV, 0);
     RefCountImpl_Release(obj);
 
     if (!self->pPerspectiveMatrix3D)

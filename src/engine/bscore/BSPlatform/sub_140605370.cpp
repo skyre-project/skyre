@@ -19,7 +19,7 @@ namespace {
 // Struct_140605370_DAT_1431e0138: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_140605370_DAT_1431e0138 {
     unsigned char _pad_0[0x10];
-    int unk10;  // 10
+    int platformKind;  // 10  src: GUESS (low)
 };
 static_assert(sizeof(Struct_140605370_DAT_1431e0138) == 0x14, "Struct_140605370_DAT_1431e0138 layout");
 }
@@ -32,7 +32,7 @@ extern "C" int* sub_140605370(Struct_140605370_self* self /* src: GUESS (low) */
     try {
         BSPlatform_ContentId_ctor_5ac80(out);  // src: GUESS (low)
         state = 1;
-        int kind = ((Struct_140605370_DAT_1431e0138*)g_pBSPlatform_BSBethesdaPlatform)->unk10;  // src: GUESS (medium) -- selects which sub-object to copy
+        int kind = ((Struct_140605370_DAT_1431e0138*)g_pBSPlatform_BSBethesdaPlatform)->platformKind;  // src: GUESS (medium) -- selects which sub-object to copy
         if (kind == 6) {
             BSPlatform_ContentId_assign(out, &self->unk28);  // src: GUESS (low)
             return out;  // src: GUESS (low)

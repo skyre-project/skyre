@@ -5,7 +5,7 @@ namespace {
 // Struct_14118f960_a: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
 struct Struct_14118f960_a {
     unsigned char _pad_0[0x8];
-    unsigned long long unk08;           // 08
+    unsigned long long count;           // 08  src: GUESS (medium)
     unsigned long long capacity;           // 10  src: GUESS (low)
 };
 static_assert(sizeof(Struct_14118f960_a) == 0x18, "Struct_14118f960_a layout");
@@ -15,16 +15,16 @@ extern "C" void GArrayDataBase_GRenderer_BlendType_Reserve(void*, void*, unsigne
 extern "C" void sub_14118f960(Struct_14118f960_a* rcx, unsigned long long rdx) {
     Struct_14118f960_a* a = rcx;
     unsigned long long cap = a->capacity;
-    if (rdx >= a->unk08) {
+    if (rdx >= a->count) {
         if (rdx >= cap) {
             GArrayDataBase_GRenderer_BlendType_Reserve(rcx, rcx, rdx + (rdx >> 2));
-            a->unk08 = rdx;
+            a->count = rdx;
             return;
         }
     } else if (rdx < (cap >> 1)) {
         GArrayDataBase_GRenderer_BlendType_Reserve(rcx, rcx, rdx);
-        a->unk08 = rdx;
+        a->count = rdx;
         return;
     }
-    a->unk08 = rdx;
+    a->count = rdx;
 }

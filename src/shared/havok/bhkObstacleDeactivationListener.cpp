@@ -10,10 +10,10 @@
 namespace {
 // Struct_1404d11e0_arrayHdr: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_1404d11e0_arrayHdr {
-    char* unk00;                        // 00
-    unsigned int unk08;                 // 08
+    char* entries;                        // 00  src: GUESS (medium)
+    unsigned int capacity;                 // 08  src: GUESS (medium)
     unsigned char _pad_C[0x4];
-    unsigned char unk10[0x8];  // 10  src: SHAPE (embedded object: address only)
+    unsigned char count[0x8];  // 10  src: SHAPE (embedded object: address only); name src: GUESS (medium)
 };
 static_assert(sizeof(Struct_1404d11e0_arrayHdr) == 0x18, "Struct_1404d11e0_arrayHdr layout");
 }
@@ -56,9 +56,9 @@ void bhkObstacleDeactivationListener::entityDeactivatedCallback(hkpWorldObject* 
         BSTArrayFunctor allocFunctor;  // src: GUESS (medium) allocator passed to growth routine
         allocFunctor.vt = BSTArrayAllocatorFunctor_BSTArrayHeapAllocator_vftable;
         allocFunctor.self = (char*)arrayHdr;
-        unsigned index = BSTArrayBase_AddUninitialized(&arrayHdr->unk10, &allocFunctor, arrayHdr->unk08, 8);  // src: GUESS (medium) new element index
+        unsigned index = BSTArrayBase_AddUninitialized(&arrayHdr->count, &allocFunctor, arrayHdr->capacity, 8);  // src: GUESS (medium) new element index
         if (index != 0xFFFFFFFFu)
-            ((void**)(arrayHdr->unk00))[index] = item;
+            ((void**)(arrayHdr->entries))[index] = item;
         _mm_lfence();
         if (g_TESForm_AppendToArray_lock == (long)GetCurrentThreadId()) {
             if (g_TESForm_AppendToArray_int == 1) {

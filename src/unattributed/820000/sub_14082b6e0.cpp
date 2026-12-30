@@ -4,11 +4,11 @@
 namespace {
 // Struct_14082b6e0_self: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
 struct Struct_14082b6e0_self {
-    int unk00;  // 00
+    int allocFlags;  // 00  src: GUESS (medium)
     unsigned char _pad_4[0x4];
     void* dataPtr;  // 08  src: GUESS (low)
     unsigned char _pad_10[0x7F8];
-    int unk808;  // 808
+    int count;  // 808  src: GUESS (medium)
     unsigned char _pad_80C[0x4];
 };
 static_assert(sizeof(Struct_14082b6e0_self) == 0x810, "Struct_14082b6e0_self layout");
@@ -19,13 +19,13 @@ extern "C" void BSTSmallArrayHeapAllocatorCore_Deallocate(void* rec);  // 140ce2
 extern "C" void sub_14082b6e0(Struct_14082b6e0_self* self /* src: GUESS (medium) */) {
     try {
         char* dataPtr = (char*)&self->dataPtr;  // src: GUESS (medium) inline buffer or heap pointer
-        if (self->unk00 >= 0)
+        if (self->allocFlags >= 0)
             dataPtr = (char*)self->dataPtr;
         if (dataPtr) {
             BSTSmallArrayHeapAllocatorCore_Deallocate(self);
-            self->unk808 = 0;
+            self->count = 0;
         }
-        BSTArrayBase_dtor_e0ca0(&self->unk808);
+        BSTArrayBase_dtor_e0ca0(&self->count);
     } catch (...) {
         throw;
     }

@@ -31,7 +31,7 @@
 namespace {
 // Struct_1408f54b0_self: the fields this code uses; src: SHAPE (3 accesses, class not known)
 struct Struct_1408f54b0_self {
-    char* unk00;                        // 00
+    char* camera;                        // 00  src: GUESS (medium)
     unsigned char _pad_8[0x8];          // 08
 };
 }
@@ -97,9 +97,9 @@ struct Opaque_1408f5430_eventKey;
 namespace {
 // Struct_1408f51b0_tableEntry: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_1408f51b0_tableEntry {
-    int unk00;  // 00
+    int handleFlags;  // 00  src: GUESS (medium)
     unsigned char _pad_4[0x4];
-    Struct_1408f51b0_unk08* unk08;  // 08
+    Struct_1408f51b0_unk08* handleObject;  // 08  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_1408f51b0_tableEntry) == 0x10, "Struct_1408f51b0_tableEntry layout");
 }
@@ -538,7 +538,7 @@ void FirstPersonState::GetRotation(void* outRotation /* src: GUESS (medium) */) 
         unsigned int playerFlags = ((PlayerCharacter*)g_pPlayer)->cartHandle;  // src: GUESS (low)
         unsigned int tableIndex = playerFlags & 0xfffff;  // src: GUESS (low)
         Struct_1408f51b0_tableEntry* tableEntry = ARRAY_ELEMENT(Struct_1408f51b0_tableEntry, BSPointerHandleManager_5_HandleEntries, tableIndex);  // src: GUESS (low)
-        if (((unsigned int)tableEntry->unk00 & 0x4000000) != 0 && ((playerFlags ^ (unsigned int)tableEntry->unk00) & 0x3f00000) == 0 && (tableEntry->unk08->unk08 >> 11) == tableIndex && this->unk8B != 0) {
+        if (((unsigned int)tableEntry->handleFlags & 0x4000000) != 0 && ((playerFlags ^ (unsigned int)tableEntry->handleFlags) & 0x3f00000) == 0 && (tableEntry->handleObject->unk08 >> 11) == tableIndex && this->unk8B != 0) {
             float rotA;  // src: GUESS (low)
             float rotB;  // src: GUESS (low)
             unsigned int rotC;  // src: GUESS (low)
@@ -620,7 +620,7 @@ void* FirstPersonState::ProcessButton(float* input /* src: GUESS (low) */) {
         cameraSingleton = g_pUserEvents;
         handle = (void**)((InputEvent*)input)->QUserEvent();
         if (*handle == (void*)cameraSingleton->zoomOut.data) {
-            PlayerCamera_ForceThirdPerson(((Struct_1408f54b0_self*)self)[-1].unk00);  // retail: mov rcx,[rsi-0x10] (the pointer stored there)
+            PlayerCamera_ForceThirdPerson(((Struct_1408f54b0_self*)self)[-1].camera);  // retail: mov rcx,[rsi-0x10] (the pointer stored there)
             return handle;  // src: GUESS (low)
         }
     }
@@ -639,13 +639,13 @@ void* FirstPersonState::ProcessButton(float* input /* src: GUESS (low) */) {
         }
         if (rate == 0.0f) {
             if (fTogglePOVDelay_Controls <= ((ButtonEvent*)input)->heldDownSecs) {
-                sub_1408f8ed0(((Struct_1408f54b0_self*)self)[-1].unk00);
+                sub_1408f8ed0(((Struct_1408f54b0_self*)self)[-1].camera);
                 goto LABEL_16;
             }
             goto LABEL_16;
         }
         if (f1st3rdSwitchDelay_Camera <= ((ButtonEvent*)input)->heldDownSecs)
-            PlayerCamera_ForceThirdPerson(((Struct_1408f54b0_self*)self)[-1].unk00);  // retail: mov rcx,[rsi-0x10] (the pointer stored there)
+            PlayerCamera_ForceThirdPerson(((Struct_1408f54b0_self*)self)[-1].camera);  // retail: mov rcx,[rsi-0x10] (the pointer stored there)
         goto LABEL_16;
     }
     return handle;  // src: GUESS (low)

@@ -62,8 +62,8 @@ namespace {
 // Struct_140519b20_base: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_140519b20_base {
     unsigned char _pad_0[0x50];
-    unsigned char unk50[0x50];          // 50  src: SHAPE (embedded object: address only)
-    unsigned char unkA0[0x50];          // A0  src: SHAPE (embedded object: address only)
+    unsigned char secondChild[0x50];          // 50  src: SHAPE (embedded object: address only); name src: GUESS (medium)
+    unsigned char thirdChild[0x50];          // A0  src: SHAPE (embedded object: address only); name src: GUESS (medium)
     unsigned char unkF0[0x8];           // F0  src: SHAPE (embedded object: address only)
 };
 static_assert(sizeof(Struct_140519b20_base) == 0xF8, "Struct_140519b20_base layout");
@@ -84,8 +84,8 @@ void* SpatialQuadNode::QuadNode_Subdivide(unsigned int span /* src: GUESS (low) 
         unsigned short parentDepth = node->depth;  // src: GUESS (low)
         Struct_1405175a0* owner = (Struct_1405175a0*)node->terrainManager;  // src: GUESS (low)
         node->children = childAt30;  // cache first child at +0x30
-        ((SpatialQuadNode * (*)(void* p, void* q, SpatialQuadNode* self, unsigned int a4, unsigned short a5, unsigned int a6)) BGSTerrainNode_ctor)(&base->unk50, owner, node, parentDepth, coordB, halfSpan);
-        ((SpatialQuadNode * (*)(void* p, void* q, SpatialQuadNode* self, unsigned int a4, unsigned short a5, unsigned int a6)) BGSTerrainNode_ctor)(&base->unkA0, node->terrainManager, node, coordA, node->flags, halfSpan);
+        ((SpatialQuadNode * (*)(void* p, void* q, SpatialQuadNode* self, unsigned int a4, unsigned short a5, unsigned int a6)) BGSTerrainNode_ctor)(&base->secondChild, owner, node, parentDepth, coordB, halfSpan);
+        ((SpatialQuadNode * (*)(void* p, void* q, SpatialQuadNode* self, unsigned int a4, unsigned short a5, unsigned int a6)) BGSTerrainNode_ctor)(&base->thirdChild, node->terrainManager, node, coordA, node->flags, halfSpan);
         return ((SpatialQuadNode * (*)(void* p, void* q, SpatialQuadNode* self, unsigned int a4, unsigned short a5, unsigned int a6)) BGSTerrainNode_ctor)(&base->unkF0, node->terrainManager, node, coordA, coordB, halfSpan);
     }
     return firstChild;  // src: GUESS (low)

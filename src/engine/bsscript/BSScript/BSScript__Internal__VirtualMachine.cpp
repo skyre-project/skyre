@@ -97,7 +97,7 @@ namespace {
 // Struct_1414ba260_cached_2: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_1414ba260_cached_2 {
     unsigned char _pad_0[0x8];
-    unsigned char unk08[0x8];  // 08  src: SHAPE (embedded object: address only)
+    unsigned char refCount[0x8];  // 08  src: SHAPE (embedded object: address only); name src: GUESS (medium)
 };
 static_assert(sizeof(Struct_1414ba260_cached_2) == 0x10, "Struct_1414ba260_cached_2 layout");
 }
@@ -115,7 +115,7 @@ namespace {
 // Struct_1414bae50_resumeFrame: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_1414bae50_resumeFrame {
     unsigned char _pad_0[0x28];
-    unsigned long long unk28;  // 28
+    unsigned long long self;  // 28  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_1414bae50_resumeFrame) == 0x30, "Struct_1414bae50_resumeFrame layout");
 }
@@ -179,7 +179,7 @@ static_assert(sizeof(Struct_1414be790_tableMem) == 0x18, "Struct_1414be790_table
 namespace {
 // Struct_1414bc9d0_unk00_el: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_1414bc9d0_unk00_el {
-    unsigned char unk00[0x8];  // 00  src: SHAPE (embedded object: address only)
+    unsigned char stack[0x8];  // 00  src: SHAPE (embedded object: address only); name src: GUESS (medium)
     unsigned char _pad_8[0x8];
 };
 static_assert(sizeof(Struct_1414bc9d0_unk00_el) == 0x10, "Struct_1414bc9d0_unk00_el layout");
@@ -201,7 +201,7 @@ namespace {
 // Struct_1414ba260_holder: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_1414ba260_holder {
     unsigned char _pad_0[0x88];
-    Struct_1414ba260_cached* unk88;  // 88
+    Struct_1414ba260_cached* tasklet;  // 88  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_1414ba260_holder) == 0x90, "Struct_1414ba260_holder layout");
 }
@@ -210,7 +210,7 @@ namespace {
 // Struct_1414ba260_cached: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_1414ba260_cached {
     unsigned char _pad_0[0x28];
-    int unk28;  // 28
+    int resumeReason;  // 28  src: GUESS (low) (field of BSScript__Internal__CodeTasklet)
 };
 static_assert(sizeof(Struct_1414ba260_cached) == 0x2C, "Struct_1414ba260_cached layout");
 }
@@ -248,9 +248,9 @@ namespace {
 // Struct_1414bae50_parentFrame: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_1414bae50_parentFrame {
     unsigned char _pad_0[0x8];
-    char* unk08;  // 08
+    char* previousFrame;  // 08  src: GUESS (medium)
     unsigned char _pad_10[0x18];
-    unsigned char unk28[0x8];  // 28  src: SHAPE (embedded object: address only)
+    unsigned char self[0x8];  // 28  src: SHAPE (embedded object: address only); name src: GUESS (medium)
 };
 static_assert(sizeof(Struct_1414bae50_parentFrame) == 0x30, "Struct_1414bae50_parentFrame layout");
 }
@@ -349,10 +349,10 @@ static_assert(sizeof(Struct_1414b9750_cur) == 0x18, "Struct_1414b9750_cur layout
 namespace {
 // Struct_1414b9ee0_runningStack: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_1414b9ee0_runningStack {
-    long unk00;  // 00
+    long refCount;  // 00  src: GUESS (low)
     unsigned char _pad_4[0x5C];
-    char* unk60;                        // 60
-    int unk68;                          // 68
+    char* topFrame;                        // 60  src: GUESS (medium)
+    int state;                          // 68  src: GUESS (medium)
     unsigned char _pad_6C[0x4];
 };
 static_assert(sizeof(Struct_1414b9ee0_runningStack) == 0x70, "Struct_1414b9ee0_runningStack layout");
@@ -361,7 +361,7 @@ static_assert(sizeof(Struct_1414b9ee0_runningStack) == 0x70, "Struct_1414b9ee0_r
 namespace {
 // Struct_1414bb8b0_pp: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_1414bb8b0_pp {
-    void* unk00;  // 00
+    void* scriptObject;  // 00  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_1414bb8b0_pp) == 0x8, "Struct_1414bb8b0_pp layout");
 }
@@ -1651,7 +1651,7 @@ void BSScript__Internal__VirtualMachine::SetStackWaitingOnLatent(int stackId /* 
     StackPtr stack;
     if ((unsigned char)BSTHashMap_GetAt_c9f60((char*)&this->allRunningStacks, &stackId, &stack.p)) {
         volatile Struct_1414b9ee0_runningStack* runningStack = (Struct_1414b9ee0_runningStack*)stack.p;  // src: GUESS (medium)
-        if (*(int*)&runningStack->unk68 == 0) {
+        if (*(int*)&runningStack->state == 0) {
             StackPtr existing;
             if ((unsigned char)BSTHashMap_GetAt_c9f60((char*)&this->waitingLatentReturns, &stackId, &existing.p)) {
                 TagScope tag(0x14);
@@ -1664,13 +1664,13 @@ void BSScript__Internal__VirtualMachine::SetStackWaitingOnLatent(int stackId /* 
                     0x400);
                 ((BSScript__ErrorLogger*)this->errorLogger)->RecordError(msgBuf, 2);
             } else {
-                runningStack->unk68 = 3;
+                runningStack->state = 3;
                 char dummy;
                 BSTHashMap_Insert_c5120((char*)SCATTER_BODY(&this->waitingLatentReturns), &stackId, &stack.p, &dummy);
-                char* frame = *(char**)BSScript_Variable_AsObjectReference((unsigned*)(*(char**)&runningStack->unk60 + 0x28));
+                char* frame = *(char**)BSScript_Variable_AsObjectReference((unsigned*)(*(char**)&runningStack->topFrame + 0x28));
                 FramePtr fp(frame);
                 if (frame) {
-                    BSScript_Object_UnlockForRunning((long long)frame, &runningStack->unk00);
+                    BSScript_Object_UnlockForRunning((long long)frame, &runningStack->refCount);
                 }
             }
         } else {
@@ -1705,13 +1705,13 @@ char BSScript__Internal__VirtualMachine::GetOrCreateTasklet(char* holder /* src:
     unsigned int tlsIndex = g_tls_index;  // src: GUESS (medium) TLS slot index
     int* tagSlot = (int*)(*(char**)(__readgsqword(0x58) + (unsigned long long)tlsIndex * 8) + 0x768);  // src: GUESS (medium) per-thread tag slot
     TagScope_1414ba260 tag(tagSlot);  // src: GUESS (low) RAII guard for tagSlot
-    Struct_1414ba260_cached* cached = ((Struct_1414ba260_holder*)holder)->unk88;  // src: GUESS (medium) cached object on holder
+    Struct_1414ba260_cached* cached = ((Struct_1414ba260_holder*)holder)->tasklet;  // src: GUESS (medium) cached object on holder
     volatile BSScript__Internal__CodeTasklet* result = (BSScript__Internal__CodeTasklet*)cached;  // src: GUESS (medium) object returned to caller
     volatile long* owned = (volatile long*)cached;  // src: GUESS (medium) reference to release at end
     if (cached) {
-        _InterlockedIncrement((volatile long*)((Struct_1414ba260_cached_2*)cached)->unk08);
+        _InterlockedIncrement((volatile long*)((Struct_1414ba260_cached_2*)cached)->refCount);
         result = (BSScript__Internal__CodeTasklet*)cached;
-        cached->unk28 = 5;
+        cached->resumeReason = 5;
     } else {
         if ((*(int*)&MemoryManager_Instance_uiinitFence) != 2)
             MemoryManager_Instance_cbuffer.OneTimeInit(&(*(int*)&MemoryManager_Instance_uiinitFence));
@@ -1975,7 +1975,7 @@ bool BSScript__Internal__VirtualMachine::ResumeStackFrame(Struct_14149c7d0* fram
     SKD_FN(1414bae50);
     TagScope_1414bae50 tag(0x14);
     Struct_1414bae50_parentFrame* parentFrame = (Struct_1414bae50_parentFrame*)(useParent ? (char*)frame->topFrame : 0);  // src: GUESS (medium)
-    long long* taskSrc = parentFrame ? (long long*)&parentFrame->unk28 : (long long*)BSScript_GetNoneVariable();  // src: GUESS (low)
+    long long* taskSrc = parentFrame ? (long long*)&parentFrame->self : (long long*)BSScript_GetNoneVariable();  // src: GUESS (low)
     Handle taskHandle;  // src: GUESS (medium)
     BSScript_Variable_Assign((unsigned long long*)&taskHandle, (unsigned long long*)taskSrc);
     s64* taskSlot = (s64*)BSScript_Variable_AsObjectReference((unsigned*)&taskHandle);  // src: GUESS (medium)
@@ -1987,10 +1987,10 @@ bool BSScript__Internal__VirtualMachine::ResumeStackFrame(Struct_14149c7d0* fram
             _InterlockedIncrement((volatile long*)refObj);
         }
     }
-    Struct_1414bae50_resumeFrame* resumeFrame = (Struct_1414bae50_resumeFrame*)(useParent ? parentFrame->unk08 : *(char**)&frame->topFrame);  // src: GUESS (low)
+    Struct_1414bae50_resumeFrame* resumeFrame = (Struct_1414bae50_resumeFrame*)(useParent ? parentFrame->previousFrame : *(char**)&frame->topFrame);  // src: GUESS (low)
     Handle resumeHandle;  // src: GUESS (medium)
     if (resumeFrame)
-        BSScript_Variable_Assign((unsigned long long*)&resumeHandle, &resumeFrame->unk28);
+        BSScript_Variable_Assign((unsigned long long*)&resumeHandle, &resumeFrame->self);
     s64* resumeSlot = (s64*)BSScript_Variable_AsObjectReference((unsigned*)&resumeHandle);  // src: GUESS (medium)
     int* resumeObj = (int*)(*resumeSlot);  // src: GUESS (medium)
     bool result;
@@ -2149,8 +2149,8 @@ void BSScript__Internal__VirtualMachine::UpdateStacks(float budgetScale /* src: 
                 unsigned saved = core1_tlsAllocTag;
                 core1_tlsAllocTag = 0x15;
                 bool thaw = true;
-                if (pp->unk00)
-                    thaw = BSScript_Object_TryLockForRunning((char*)pp->unk00, (long long)cur) != 0;
+                if (pp->scriptObject)
+                    thaw = BSScript_Object_TryLockForRunning((char*)pp->scriptObject, (long long)cur) != 0;
                 if (thaw) {
                     BSScript__Internal__CodeTasklet* tasklet = (BSScript__Internal__CodeTasklet*)cur->owningTasklet;
                     if (tasklet) {
@@ -2495,9 +2495,9 @@ bool BSScript__Internal__VirtualMachine::PopPendingEvent(char* out /* src: GUESS
                 BSScript_Stack_CopyAssign(out, (char*)list->stackEntries);
                 BSTArray_RemoveRange_ccb40((char*)this->stacksToResumeOverflow, 0, 1);
             } else {
-                BSScript_Stack_CopyAssign(out, (char*)((Struct_1414bc9d0_unk00_el*)list->stackEntries)[count - 1].unk00);
+                BSScript_Stack_CopyAssign(out, (char*)((Struct_1414bc9d0_unk00_el*)list->stackEntries)[count - 1].stack);
                 Struct_1414bc7c0* list2 = (Struct_1414bc7c0*)*(char**)&this->stacksToResumeOverflow;  // src: GUESS (medium) same list, re-read
-                BSScript_Internal_SuspendedStack_dtor((char*)((Struct_1414bc9d0_unk00_el*)list2->stackEntries)[list2->stackEntryCount - 1].unk00);
+                BSScript_Internal_SuspendedStack_dtor((char*)((Struct_1414bc9d0_unk00_el*)list2->stackEntries)[list2->stackEntryCount - 1].stack);
                 --list2->stackEntryCount;
             }
             Struct_1414bc7c0* list3 = (Struct_1414bc7c0*)*(char**)&this->stacksToResumeOverflow;  // src: GUESS (medium) same list, re-read
@@ -2865,10 +2865,10 @@ bool BSScript__Internal__VirtualMachine::GetObjectByName(void* key /* src: GUESS
         if (curObj != oldObj) {
             if (curObj)
                 curObj->IncRef();
-            outRef->unk00 = curObj;
+            outRef->scriptObject = curObj;
             oldObj->ReleaseAndFree();
         }
-        result = outRef->unk00 != 0;
+        result = outRef->scriptObject != 0;
         BSScript_Object_ReleaseHeld(&newObj);
         BSFixedString_Release((clib::BSFixedString*)&pairVal);
         BSFixedString_Release((clib::BSFixedString*)&nameStr);

@@ -6,8 +6,8 @@ namespace {
 // Struct_141139710_a1: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_141139710_a1 {
     unsigned char _pad_0[0x8];
-    unsigned char unk08[0xC];           // 08  src: SHAPE (embedded object: address only)
-    unsigned int unk14;                 // 14
+    unsigned char entries[0xC];           // 08  src: SHAPE (embedded object: address only); name src: GUESS (medium)
+    unsigned int capacityAndFlags;                 // 14  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_141139710_a1) == 0x18, "Struct_141139710_a1 layout");
 }
@@ -30,9 +30,9 @@ extern "C" char DAT_1420bce08[];
 extern "C" const float DAT_141b5be28;
 
 extern "C" float sub_141139710(Struct_141139710_a1* self /* src: GUESS (medium) */, Struct_141139710_a2* item /* src: GUESS (medium) */) {
-    ArrData* d = (ArrData*)&self->unk08;
+    ArrData* d = (ArrData*)&self->entries;
     void* v = item->unk20;
-    if ((unsigned)d->size == (self->unk14 & 0x3fffffffu))
+    if ((unsigned)d->size == (self->capacityAndFlags & 0x3fffffffu))
         hkArrayUtil_reserveMore((void***)hkContainerHeapAllocator_s_alloc, d, 8);
     d->data[d->size] = v;
     float r = kFloat_1_copy10;

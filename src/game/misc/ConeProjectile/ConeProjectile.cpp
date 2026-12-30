@@ -100,9 +100,9 @@ namespace {
 // Struct_1407e27e0_base: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_1407e27e0_base {
     unsigned char _pad_0[0x80];
-    unsigned char unk80;  // 80
+    unsigned char flags;  // 80  src: GUESS (medium)
     unsigned char _pad_81[0x3];
-    float unk84;  // 84
+    float gravity;  // 84  src: GUESS (low)
     unsigned char _pad_88[0x60];
     float ang;                        // E8  src: GUESS (low)
     unsigned int collisionSphereRadius;                 // EC  src: GUESS (medium)
@@ -836,12 +836,12 @@ void ConeProjectile::Handle3DLoaded() {
     if ((int)((VATS*)VATS_pInstance)->mode == 4)
         b = false;
     else
-        b = (base->unk80 & 1) != 0;
+        b = (base->flags & 1) != 0;
     float g;  // src: GUESS (medium) speed multiplier taken from base or 1.0
-    if ((*(unsigned*)&base->unk80 >> 0x11) & 1)
+    if ((*(unsigned*)&base->flags >> 0x11) & 1)
         g = kFloat_1_copy10;
     else
-        g = base->unk84;
+        g = base->gravity;
     unsigned f = this->flags;  // src: GUESS (high) projectile flag word
     bool pos = g > 0.0f;  // src: GUESS (medium) multiplier is positive
     f = b ? (f | 1) : (f & 0xfffffffe);

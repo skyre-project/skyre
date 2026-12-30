@@ -9,9 +9,9 @@ namespace {
 // Struct_1406488f0_pathList: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_1406488f0_pathList {
     unsigned char _pad_0[0x8];
-    void* unk08;  // 08
+    void* paths;  // 08  src: GUESS (medium)
     unsigned char _pad_10[0x8];
-    unsigned int unk18;  // 18
+    unsigned int count;  // 18  src: GUESS (medium)
     unsigned char _pad_1C[0x4];
 };
 static_assert(sizeof(Struct_1406488f0_pathList) == 0x20, "Struct_1406488f0_pathList layout");
@@ -26,11 +26,11 @@ extern char DAT_141b58020[];
 extern "C" bool sub_1406488f0(Struct_1406488f0_pathList* pathList /* src: GUESS (medium) (path array header: list pointer at +8, count at +0x18) */) {
     int status = 0;  // src: GUESS (medium) (0 = ok, otherwise last failing load result)
     unsigned int i = 0;  // src: GUESS (high) (loop index over entries)
-    if (!pathList->unk18) return status == 0;
+    if (!pathList->count) return status == 0;
     for (;;) {
         bool ok = status == 0;  // src: GUESS (medium) (value returned when loop exits)
         if (status) return ok;
-        const char** entry = (const char**)(&((unsigned long long*)pathList->unk08)[i]);  // src: GUESS (medium) (array of path strings)
+        const char** entry = (const char**)(&((unsigned long long*)pathList->paths)[i]);  // src: GUESS (medium) (array of path strings)
         status = 0;
         if (g_pTESDataHandler) {
             const char* slash = strrchr(*entry, '/');  // src: GUESS (medium) (last path separator)
@@ -65,6 +65,6 @@ extern "C" bool sub_1406488f0(Struct_1406488f0_pathList* pathList /* src: GUESS 
             if (fmt.ptr) resolved = (Struct_14060a920*)fmt.ptr;
             status = BSResource_DeleteFile((const char*)resolved);
         }
-        if (++i >= pathList->unk18) return status == 0;
+        if (++i >= pathList->count) return status == 0;
     }
 }

@@ -154,7 +154,7 @@ struct Struct_14110a1b0_dst {
     unsigned char _pad_12[0x6];
     unsigned long long island;           // 18  src: GUESS (medium)
     unsigned long long taskHeader;           // 20  src: GUESS (low)
-    unsigned long long unk28;           // 28
+    unsigned long long threadStructure;           // 28  src: GUESS (medium)
     unsigned long long unk30;           // 30
     unsigned short totalBatches;               // 38  src: GUESS (low)
     unsigned short count;               // 3A  src: GUESS (low)
@@ -498,7 +498,7 @@ extern "C" unsigned int sub_14110a1b0(Struct_14110a1b0_a1* broadCtx /* src: GUES
                 dst->unk10 = jobIn->unk10;
                 dst->island = (uint64_t)jobIn->island;
                 dst->taskHeader = (uint64_t)jobIn->taskHeader;
-                dst->unk28 = (uint64_t)jobIn->threadStructure;
+                dst->threadStructure = (uint64_t)jobIn->threadStructure;
                 _mm_storeu_ps(&dst->unk50, _mm_load_ps((const float*)((Struct_14110a1b0_obj*)obj)->unk2B0));
                 dst->unk10 = jobIn->unk10;
                 dst->totalBatches = 0;

@@ -25,9 +25,9 @@ static_assert(sizeof(Struct_141245760_refCount) == 0xF0, "Struct_141245760_refCo
 namespace {
 // Struct_141245d60_ctrl: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_141245d60_ctrl {
-    long unk00;                         // 00
+    long refCount;                         // 00  src: GUESS (medium)
     unsigned char unk04[0xE4];          // 04  src: SHAPE (embedded object: address only)
-    unsigned char unkE8[0x8];           // E8  src: SHAPE (embedded object: address only)
+    unsigned char idleName[0x8];           // E8  src: SHAPE (embedded object: address only); name src: GUESS (low)
 };
 static_assert(sizeof(Struct_141245d60_ctrl) == 0xF0, "Struct_141245d60_ctrl layout");
 }
@@ -209,9 +209,9 @@ PathFollowerStatePlayIdle* PathFollowerStatePlayIdle::DeletingDtor(unsigned int 
     // unk08 holds a refcounted control block; the last release tears it down
     volatile Struct_141245d60_ctrl* ctrl = (Struct_141245d60_ctrl*)this->idleData;  // src: GUESS (medium)
     (*(void**)this) = PathFollowerStatePlayIdle_vftable;
-    if (ctrl && _InterlockedExchangeAdd(&ctrl->unk00, -1) == 1) {
+    if (ctrl && _InterlockedExchangeAdd(&ctrl->refCount, -1) == 1) {
         // last reference: release the fixed string at +0xE8, the sub-object at +4, then free the block
-        BSFixedString_Release((clib::BSFixedString*)&ctrl->unkE8);
+        BSFixedString_Release((clib::BSFixedString*)&ctrl->idleName);
         ((void (*)(void*))EmptyDtor)((char*)&ctrl->unk04);
         operator_delete_sized((void*)ctrl, 0xf8);
     }

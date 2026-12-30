@@ -7,10 +7,10 @@ namespace {
 // Struct_140a84130_v16: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_140a84130_v16 {
     unsigned char _pad_0[0x20];
-    void* unk20;                        // 20
-    unsigned int unk28;                 // 28
+    void* keyString;                        // 20  src: GUESS (medium)
+    unsigned int keyFlags;                 // 28  src: GUESS (medium)
     unsigned char _pad_2C[0x4];
-    unsigned char unk30[0x8];  // 30  src: SHAPE (embedded object: address only)
+    unsigned char jsonValue[0x8];  // 30  src: SHAPE (embedded object: address only); name src: GUESS (medium)
 };
 static_assert(sizeof(Struct_140a84130_v16) == 0x38, "Struct_140a84130_v16 layout");
 }
@@ -61,9 +61,9 @@ extern "C" void** sub_140a84130(long long* object /* src: GUESS (low) */, void**
                 char* ptr = j.ptr;
                 j.inc();
                 Struct_140a84130_v16* node = (Struct_140a84130_v16*)std_Tree_Json_Value_CZString_Json_Value_Extract(object, ptr);
-                Json_Value_dtor((char*)&node->unk30);
-                void* unk20 = node->unk20;
-                if (unk20 && (node->unk28 & 3) == 1)
+                Json_Value_dtor((char*)&node->jsonValue);
+                void* unk20 = node->keyString;
+                if (unk20 && (node->keyFlags & 3) == 1)
                     free(unk20);
                 operator_delete_sized(node, 0x58);
             } while (j.ptr != last);

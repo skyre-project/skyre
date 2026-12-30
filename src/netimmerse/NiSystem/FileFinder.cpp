@@ -81,7 +81,7 @@ namespace {
 // Struct_140ec3fb0_listHead: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
 struct Struct_140ec3fb0_listHead {
     void* path;                        // 00  src: GUESS (low)
-    void* unk08;                        // 08
+    void* next;                        // 08  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_140ec3fb0_listHead) == 0x10, "Struct_140ec3fb0_listHead layout");
 }
@@ -493,12 +493,12 @@ unsigned int FileFinder::PlatformBuildFileList(const char* searchPattern /* src:
                         Struct_140ec3fb0_listHead* node = (Struct_140ec3fb0_listHead*)((void* (*)(MemoryManager* memoryManager, unsigned long long size, unsigned int align, bool aligned))MemoryManager_Allocate_size_align_aligned)(&MemoryManager_Instance_cbuffer, 0x10, 0, 0);  // src: GUESS (medium)
                         if (node) {
                             node->path = listHead->path;
-                            node->unk08 = 0;
+                            node->next = 0;
                         } else {
                             node = nullptr;  // allocation failed; kept as compiled
                         }
-                        node->unk08 = listHead->unk08;
-                        listHead->unk08 = node;
+                        node->next = listHead->next;
+                        listHead->next = node;
                     }
                     listHead->path = path;
                 }

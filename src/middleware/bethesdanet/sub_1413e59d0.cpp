@@ -6,10 +6,10 @@ namespace {
 // Struct_1413e59d0_a1: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_1413e59d0_a1 {
     unsigned char _pad_0[0x20];
-    unsigned char unk20;  // 20
+    unsigned char inlineBuffer;  // 20  src: GUESS (medium)
     unsigned char _pad_21[0xF9F];
-    unsigned char unkFC0;               // FC0
-    unsigned char unkFC1;               // FC1
+    unsigned char hasParameters;               // FC0  src: GUESS (low)
+    unsigned char separator;               // FC1  src: GUESS (medium)
     unsigned char _pad_FC2[0x6];
 };
 static_assert(sizeof(Struct_1413e59d0_a1) == 0xFC8, "Struct_1413e59d0_a1 layout");
@@ -25,14 +25,14 @@ extern "C" void* sub_1413e59d0(Struct_1413e59d0_a1* self, void* text /* src: GUE
         p[1] = 0;
         p[2] = 0;
         p[3] = 0;
-        self->unk20 = 0;
+        self->inlineBuffer = 0;
         _ReadWriteBarrier();
         p[1] = p[0];
         FixedString_Append_e5bf0(self, text);
     } catch (...) {
         throw;
     }
-    self->unkFC0 = 0;
-    self->unkFC1 = a3;
+    self->hasParameters = 0;
+    self->separator = a3;
     return self;
 }

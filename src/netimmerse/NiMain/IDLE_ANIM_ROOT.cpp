@@ -11,9 +11,9 @@ namespace {
 // Struct_1403b82f0_this: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_1403b82f0_this {
     unsigned char _pad_0[0x20];
-    unsigned char unk20[0x1C];          // 20  src: SHAPE (embedded object: address only)
+    unsigned char rootArray[0x1C];          // 20  src: SHAPE (embedded object: address only); name src: GUESS (low)
     int unk3C;                          // 3C
-    void* unk40;                        // 40
+    void* name;                        // 40  src: GUESS (medium)
 };
 }
 extern "C" char DAT_14182ce30[];
@@ -32,13 +32,13 @@ NiFormArray* IDLE_ANIM_ROOT::Construct(void* src /* src: GUESS (medium) */) {
         self->_size = 0;
         self->_data = nullptr;
         *(void**)self = NiFormArray_vftable;
-        NiFormArray* second = (NiFormArray*)((Struct_1403b82f0_this*)self)->unk20;  // src: GUESS (high) second embedded NiFormArray at +0x20
+        NiFormArray* second = (NiFormArray*)((Struct_1403b82f0_this*)self)->rootArray;  // src: GUESS (high) second embedded NiFormArray at +0x20
         *(void**)&second->_capacity = 0;
         second->_growthSize = 1;
         second->_size = 0;
         second->_data = 0;
         *(void**)second = NiFormArray_vftable;
-        BSFixedString_ctor_b1040(&((Struct_1403b82f0_this*)self)->unk40, src);
+        BSFixedString_ctor_b1040(&((Struct_1403b82f0_this*)self)->name, src);
         NiTLargeArray_SetSize_4afc0(self, BGSAction_uiActionCount);
         self->_growthSize = 1;
         NiTLargeArray_SetSize_4afc0(second, 1u);

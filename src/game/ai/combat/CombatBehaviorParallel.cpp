@@ -36,7 +36,7 @@ namespace {
 // Struct_140870250_unk00: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_140870250_unk00 {
     unsigned char _pad_0[0x138];
-    Struct_140870250_combatData* unk138;  // 138
+    Struct_140870250_combatData* currentNode;  // 138  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_140870250_unk00) == 0x140, "Struct_140870250_unk00 layout");
 }
@@ -51,9 +51,9 @@ namespace {
 // Struct_140870250_combat: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
 struct Struct_140870250_combat {
     unsigned char _pad_0[0x150];
-    unsigned int unk150;  // 150
+    unsigned int flags;  // 150  src: GUESS (medium)
     unsigned char _pad_154[0x4];
-    void* unk158;  // 158
+    void* controller;  // 158  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_140870250_combat) == 0x160, "Struct_140870250_combat layout");
 }
@@ -129,7 +129,7 @@ __int64 CombatBehaviorParallel::Enter() {
     SKD_FN(140870250);
     clib::BSTArray<void>* array /* src: GUESS (medium) */ = (clib::BSTArray<void>*)this;
     Struct_140870250_tlsData* tlsData = (Struct_140870250_tlsData*)((char*)((char**)__readgsqword(0x58))[g_tls_index] + 0x6a0);  // src: GUESS (low)
-    Struct_140870250_combatData* combatData = ((Struct_140870250_unk00*)tlsData->combat)->unk138;  // src: GUESS (low)
+    Struct_140870250_combatData* combatData = ((Struct_140870250_unk00*)tlsData->combat)->currentNode;  // src: GUESS (low)
     int count = combatData->count;  // src: GUESS (medium)
     unsigned capacity = array->capacity;
     unsigned required = (unsigned)count + array->size;  // src: GUESS (medium)
@@ -167,7 +167,7 @@ __int64 CombatBehaviorParallel::Enter() {
         } while (i < (unsigned int)combatData->count);
     }
     combat = (Struct_140870250_combat*)tlsData->combat;
-    notifyResult = CombatBehaviorController_AddThreads(combat->unk158, array);  // src: GUESS (low)
-    combat->unk150 |= 1u;
+    notifyResult = CombatBehaviorController_AddThreads(combat->controller, array);  // src: GUESS (low)
+    combat->flags |= 1u;
     return notifyResult;  // src: GUESS (low)
 }

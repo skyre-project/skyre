@@ -7,7 +7,7 @@ namespace {
 // Struct_1413058c0_a1: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_1413058c0_a1 {
     unsigned char _pad_0[0x8];
-    char* unk08;  // 08
+    char* session;  // 08  src: GUESS (low)
 };
 static_assert(sizeof(Struct_1413058c0_a1) == 0x10, "Struct_1413058c0_a1 layout");
 }
@@ -16,8 +16,8 @@ namespace {
 // Struct_1413058c0_v1: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_1413058c0_v1 {
     unsigned char _pad_0[0x8];
-    unsigned char unk08[0x144];         // 08  src: SHAPE (embedded object: address only)
-    unsigned int unk14C;                // 14C
+    unsigned char lock[0x144];         // 08  src: SHAPE (embedded object: address only); name src: GUESS (medium)
+    unsigned int language;                // 14C  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_1413058c0_v1) == 0x150, "Struct_1413058c0_v1 layout");
 }
@@ -38,13 +38,13 @@ struct SRWGuard {
 
 // locals: src: GUESS (confidence: medium) (named from their use)
 extern "C" unsigned int sub_1413058c0(Struct_1413058c0_a1* self /* src: GUESS (medium) */) {
-    Struct_1413058c0_v1* unk08 = (Struct_1413058c0_v1*)self->unk08;
+    Struct_1413058c0_v1* unk08 = (Struct_1413058c0_v1*)self->session;
     if (!unk08)
         return 0x11;
-    char* lock = (char*)&unk08->unk08;
+    char* lock = (char*)&unk08->lock;
     if (lock)
         ((void (*)(void*))bnet_SharedMutex_lock_shared)(lock);
     SRWGuard g(lock);
-    unsigned int baseLanguage = bnet_GetBaseLanguage(unk08->unk14C);
+    unsigned int baseLanguage = bnet_GetBaseLanguage(unk08->language);
     return baseLanguage;
 }

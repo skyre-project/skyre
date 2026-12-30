@@ -42,7 +42,7 @@ namespace {
 // Struct_140a43380_oldHandle: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_140a43380_oldHandle {
     unsigned char _pad_0[0x8];
-    int unk08;  // 08
+    int refCount;  // 08  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_140a43380_oldHandle) == 0xC, "Struct_140a43380_oldHandle layout");
 }
@@ -51,7 +51,7 @@ namespace {
 // Struct_140a43380_stream: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_140a43380_stream {
     unsigned char _pad_0[0xC];
-    char unk0C;  // 0C
+    char isBigEndian;  // 0C  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_140a43380_stream) == 0xD, "Struct_140a43380_stream layout");
 }
@@ -139,17 +139,17 @@ unsigned int SkyrimScript___A0xa72c052e__SetAngleFunctor::Load(char* stream /* s
     if ((*(ReadFn*)(*(char**)stream + 0x20))(stream, 4, &locX))
         goto fail;
     this->angle.x = locX;
-    if (((Struct_140a43380_stream*)stream)->unk0C)
+    if (((Struct_140a43380_stream*)stream)->isBigEndian)
         *(unsigned int*)&this->angle.x = _byteswap_ulong((*(unsigned*)&this->angle.x));
     if ((*(ReadFn*)(*(char**)stream + 0x20))(stream, 4, &locY))
         goto fail;
     this->angle.y = locY;
-    if (((Struct_140a43380_stream*)stream)->unk0C)
+    if (((Struct_140a43380_stream*)stream)->isBigEndian)
         *(unsigned int*)&this->angle.y = _byteswap_ulong((*(unsigned*)&this->angle.y));
     if ((*(ReadFn*)(*(char**)stream + 0x20))(stream, 4, &locZ))
         goto fail;
     this->angle.z = locZ;
-    if (((Struct_140a43380_stream*)stream)->unk0C)
+    if (((Struct_140a43380_stream*)stream)->isBigEndian)
         *(unsigned int*)&this->angle.z = _byteswap_ulong((*(unsigned*)&this->angle.z));
     ok = true;
     goto done;
@@ -163,7 +163,7 @@ done: {
         if (newHandle)
             _InterlockedIncrement((volatile long*)&*(int*)&newHandle->_refCount);
         this->virtualMachine = newHandle;
-        if (oldHandle && _InterlockedExchangeAdd((volatile long*)&oldHandle->unk08, -1) == 1)
+        if (oldHandle && _InterlockedExchangeAdd((volatile long*)&oldHandle->refCount, -1) == 1)
             ((PolymorphicObject*)oldHandle)->DeletingDtor(1);
     }
 }

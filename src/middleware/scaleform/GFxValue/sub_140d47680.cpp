@@ -19,7 +19,7 @@ namespace {
 // Struct_140d47680_p: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_140d47680_p {
     unsigned char _pad_0[0xF0];
-    Struct_140d47680_unkF0* unkF0;  // F0
+    Struct_140d47680_unkF0* stringContext;  // F0  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_140d47680_p) == 0xF8, "Struct_140d47680_p layout");
 }
@@ -28,7 +28,7 @@ namespace {
 // Struct_140d47680_v5: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_140d47680_v5 {
     unsigned char _pad_0[0x10];
-    int unk10;  // 10
+    int refCount;  // 10  src: GUESS (medium)
     unsigned char _pad_14[0x4];
 };
 static_assert(sizeof(Struct_140d47680_v5) == 0x18, "Struct_140d47680_v5 layout");
@@ -38,7 +38,7 @@ namespace {
 // Struct_140d47680_v7: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_140d47680_v7 {
     unsigned char _pad_0[0x10];
-    int unk10;  // 10
+    int refCount;  // 10  src: GUESS (medium)
     unsigned char _pad_14[0x4];
 };
 static_assert(sizeof(Struct_140d47680_v7) == 0x18, "Struct_140d47680_v7 layout");
@@ -50,11 +50,11 @@ extern "C" void GASStringNode_ReleaseNode(Obj* o);  // 140d0a7e0
 // locals: src: GUESS (confidence: medium) (named from their use)
 extern "C" long long sub_140d47680(GFxPlaceObjectUnpacked* self, GFxSprite* obj) {
     Struct_140d47680_p* p = (Struct_140d47680_p*)((void* (*)(GFxSprite*))obj->vtbl->vf1C)(obj);
-    Struct_140d47680_v7* nameNode = (p->unkF0)->unk10;
-    ++nameNode->unk10;
+    Struct_140d47680_v7* nameNode = (p->stringContext)->unk10;
+    ++nameNode->refCount;
     long long result = GFxSprite_AddDisplayObject(obj, &self->Pos_Filters, (void**)&nameNode, 0, 0, -1, 4, 0, 0);
     Struct_140d47680_v5* releaseRef = (Struct_140d47680_v5*)nameNode;
-    if (--releaseRef->unk10 == 0)
+    if (--releaseRef->refCount == 0)
         GASStringNode_ReleaseNode((Obj*)releaseRef);
     return result;
 }

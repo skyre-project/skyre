@@ -19,9 +19,9 @@ struct Struct_140abc130_node;
 namespace {
 // Struct_140abc130_blk: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_140abc130_blk {
-    unsigned long long unk00;  // 00
+    unsigned long long next;  // 00  src: GUESS (medium)
     unsigned char _pad_8[0x10];
-    unsigned long long unk18;  // 18
+    unsigned long long freeCount;  // 18  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_140abc130_blk) == 0x20, "Struct_140abc130_blk layout");
 }
@@ -90,8 +90,8 @@ uint64_t hkFreeList::_calcNumFreeElements() {
 
     count += (*(uint64_t*)((uintptr_t)self + 0x48) - *(uint64_t*)((uintptr_t)self + 0x40)) / self->elementSize;
 
-    for (Struct_140abc130_blk* blk = (Struct_140abc130_blk*)self->unk20; blk; blk = (Struct_140abc130_blk*)blk->unk00) {
-        count += blk->unk18;
+    for (Struct_140abc130_blk* blk = (Struct_140abc130_blk*)self->unk20; blk; blk = (Struct_140abc130_blk*)blk->next) {
+        count += blk->freeCount;
     }
 
     return count;

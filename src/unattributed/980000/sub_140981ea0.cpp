@@ -8,7 +8,7 @@ namespace {
 struct Struct_140981ea0_hi {
     char* unk00;  // 00
     unsigned char _pad_8[0x18];
-    int unk20;  // 20
+    int refCount;  // 20  src: GUESS (medium)
     unsigned char _pad_24[0x4];
 };
 static_assert(sizeof(Struct_140981ea0_hi) == 0x28, "Struct_140981ea0_hi layout");
@@ -19,7 +19,7 @@ namespace {
 struct Struct_140981ea0_lo {
     char* unk00;  // 00
     unsigned char _pad_8[0x18];
-    int unk20;  // 20
+    int refCount;  // 20  src: GUESS (medium)
     unsigned char _pad_24[0x4];
 };
 static_assert(sizeof(Struct_140981ea0_lo) == 0x28, "Struct_140981ea0_lo layout");
@@ -29,8 +29,8 @@ namespace {
 // Struct_140981ea0_self: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
 struct Struct_140981ea0_self {
     unsigned char _pad_0[0x10];
-    void* unk10;                        // 10
-    void* unk18;                        // 18
+    void* firstRef;                        // 10  src: GUESS (low)
+    void* secondRef;                        // 18  src: GUESS (low)
 };
 static_assert(sizeof(Struct_140981ea0_self) == 0x20, "Struct_140981ea0_self layout");
 }
@@ -38,14 +38,14 @@ static_assert(sizeof(Struct_140981ea0_self) == 0x20, "Struct_140981ea0_self layo
 // Releases the refcounted objects at +0x18 and +0x10 (vtable slot 0 when count hits 1).
 extern "C" void sub_140981ea0(Struct_140981ea0_self* obj /* src: GUESS (medium) */) {
     Struct_140981ea0_self* self = obj;  // src: GUESS (medium)
-    Struct_140981ea0_hi* hi = (Struct_140981ea0_hi*)self->unk18;  // src: GUESS (low) holder at +0x18
+    Struct_140981ea0_hi* hi = (Struct_140981ea0_hi*)self->secondRef;  // src: GUESS (low) holder at +0x18
     if (hi) {
-        if (_InterlockedExchangeAdd((volatile long*)&hi->unk20, -1) == 1)
+        if (_InterlockedExchangeAdd((volatile long*)&hi->refCount, -1) == 1)
             ((PolymorphicObject*)hi)->DeletingDtor(1);
     }
-    Struct_140981ea0_lo* lo = (Struct_140981ea0_lo*)self->unk10;  // src: GUESS (low) holder at +0x10
+    Struct_140981ea0_lo* lo = (Struct_140981ea0_lo*)self->firstRef;  // src: GUESS (low) holder at +0x10
     if (lo) {
-        if (_InterlockedExchangeAdd((volatile long*)&lo->unk20, -1) == 1)
+        if (_InterlockedExchangeAdd((volatile long*)&lo->refCount, -1) == 1)
             ((PolymorphicObject*)lo)->DeletingDtor(1);
     }
 }

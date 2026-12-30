@@ -5,8 +5,8 @@ namespace {
 // Struct_1412bc350_a1: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_1412bc350_a1 {
     unsigned char _pad_0[0x8];
-    void* unk08;                        // 08
-    unsigned char unk10[0x8];           // 10  src: SHAPE (embedded object: address only)
+    void* resource;                        // 08  src: GUESS (medium)
+    unsigned char deleter[0x8];           // 10  src: SHAPE (embedded object: address only); name src: GUESS (medium)
 };
 static_assert(sizeof(Struct_1412bc350_a1) == 0x18, "Struct_1412bc350_a1 layout");
 }
@@ -15,10 +15,10 @@ extern "C" void operator_delete_sized();  // 1415a743c
 extern "C" void* sub_1412bc350(Struct_1412bc350_a1* self, char flags) {
     typedef void (*CbT)(void*);
     try {
-        CbT cb = *(CbT*)&self->unk10;
+        CbT cb = *(CbT*)&self->deleter;
         if (cb)
-            cb(self->unk08);
-        self->unk08 = 0;
+            cb(self->resource);
+        self->resource = 0;
         if (flags & 1)
             ((void (*)(void*, unsigned))&operator_delete_sized)(self, 0x4c8);
     } catch (...) {

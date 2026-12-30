@@ -126,7 +126,7 @@ namespace {
 // Struct_14082fc50_tlsBlock: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_14082fc50_tlsBlock {
     unsigned char _pad_0[0x2A08];
-    int unk2A08;  // 2A08
+    int initThreadEpoch;  // 2A08  src: GUESS (medium)
     unsigned char _pad_2A0C[0x4];
 };
 static_assert(sizeof(Struct_14082fc50_tlsBlock) == 0x2A10, "Struct_14082fc50_tlsBlock layout");
@@ -323,7 +323,7 @@ unsigned CombatInventoryItemShield::GetObjectType_14082fc50() {
     Opaque_14082fc50_tlsBase* tlsBase = (Opaque_14082fc50_tlsBase*)__readgsqword(0x58);  // src: GUESS (medium) (thread environment block TLS array)
     Struct_14082fc50_tlsBlock* tlsBlock = (Struct_14082fc50_tlsBlock*)((char**)tlsBase)[g_tls_index];  // src: GUESS (medium) (per-thread data block for this module)
     // Unlocked fast path: the cached value is valid once the stored generation is up to date.
-    if (CombatInventoryItemShield_GetObjectType_2fc50_guard <= tlsBlock->unk2A08)
+    if (CombatInventoryItemShield_GetObjectType_2fc50_guard <= tlsBlock->initThreadEpoch)
         return CombatInventoryItemShield_GetObjectType_2fc50_static_int;
     crt_Init_thread_header(&CombatInventoryItemShield_GetObjectType_2fc50_guard);
     if (CombatInventoryItemShield_GetObjectType_2fc50_guard != -1)

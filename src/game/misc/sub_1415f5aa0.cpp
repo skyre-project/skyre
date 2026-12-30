@@ -23,10 +23,11 @@ static_assert(sizeof(Struct_1415f5aa0_arg) == 0x10, "Struct_1415f5aa0_arg layout
 
 namespace {
 // Struct_1415f5aa0_self: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
+// field names: those of UI_image at the same offsets
 struct Struct_1415f5aa0_self {
     Struct_1415f5aa0_unk00* unk00;  // 00
     unsigned char _pad_8[0xA8];
-    void* unkB0;  // B0
+    void* picture;  // B0  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_1415f5aa0_self) == 0xB8, "Struct_1415f5aa0_self layout");
 }
@@ -38,7 +39,7 @@ struct Rec40 {
 extern "C" long long sub_1415f5aa0(Struct_1415f5aa0_self* self /* src: GUESS (high) */, UIImageTextureSlot* arg /* src: GUESS (low) */) {
     float x = 50.0f;  // src: GUESS (low)
     float y = 50.0f;  // src: GUESS (low)
-    self->unkB0 = arg;
+    self->picture = arg;
     if (arg) {
         // arg supplies the record's coordinates; 50.0f is the fallback when arg is null
         y = arg->height;

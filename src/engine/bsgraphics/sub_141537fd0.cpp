@@ -15,7 +15,7 @@ namespace {
 // Struct_141537fd0_g_pBSCullingProcess: the fields this code uses; src: SHAPE (1 accesses, class not known)
 struct Struct_141537fd0_g_pBSCullingProcess {
     unsigned char _pad_0[0x30190];
-    char* unk30190;  // 30190
+    char* portalGraphEntry;  // 30190  src: GUESS (low) (field of BSCullingProcess)
 };
 }
 
@@ -68,7 +68,7 @@ namespace {
 // Struct_141537fd0_ctx: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_141537fd0_ctx {
     unsigned char _pad_0[0x301A0];
-    char* unk301A0;  // 301A0
+    char* compoundFrustum;  // 301A0  src: GUESS (low) (field of BSCullingProcess)
 };
 static_assert(sizeof(Struct_141537fd0_ctx) == 0x301A8, "Struct_141537fd0_ctx layout");
 }
@@ -77,7 +77,7 @@ namespace {
 // Struct_141537fd0_firstCtx: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_141537fd0_firstCtx {
     unsigned char _pad_0[0x30190];
-    char* unk30190;  // 30190
+    char* portalGraphEntry;  // 30190  src: GUESS (low) (field of BSCullingProcess)
 };
 static_assert(sizeof(Struct_141537fd0_firstCtx) == 0x30198, "Struct_141537fd0_firstCtx layout");
 }
@@ -308,7 +308,7 @@ extern "C" void sub_141537fd0(volatile long* newRef /* src: GUESS (medium) */) {
         g_ShadowSceneNode_UpdateShadowCullingJobs_int_2 |= (1u << (g_ShadowSceneNode_UpdateShadowCullingJobs_data & 0x1F));
 
         Struct_141537fd0_firstCtx* firstCtx = (Struct_141537fd0_firstCtx*)g_pBSCullingProcess[0];  // src: GUESS (medium)
-        Struct_141537fd0_ctxData* ctxData = (Struct_141537fd0_ctxData*)firstCtx->unk30190;  // src: GUESS (low)
+        Struct_141537fd0_ctxData* ctxData = (Struct_141537fd0_ctxData*)firstCtx->portalGraphEntry;  // src: GUESS (low)
         Struct_141537fd0_ctxSub* ctxSub = (Struct_141537fd0_ctxSub*)ctxData->ctxSub;  // src: GUESS (low)
         BSShadowDirectionalLight_UpdateFullFrustumCulling(shadowLight, &g_BSCullingProcess_GatherRenderableRoots_BSTArrayHeapAllocator, &ctxSub->unk58);
     } else {
@@ -321,7 +321,7 @@ extern "C" void sub_141537fd0(volatile long* newRef /* src: GUESS (medium) */) {
     BSThreadStagesManager_SetThreadStage(5u);
     g_pMainShadowSceneNode->PreOnVisible((NiCullingProcess*)g_pBSCullingProcess[0]);
 
-    Struct_141537fd0_ctxData2* ctxData2 = (Struct_141537fd0_ctxData2*)((Struct_141537fd0_g_pBSCullingProcess*)g_pBSCullingProcess[0])->unk30190;  // src: GUESS (low)
+    Struct_141537fd0_ctxData2* ctxData2 = (Struct_141537fd0_ctxData2*)((Struct_141537fd0_g_pBSCullingProcess*)g_pBSCullingProcess[0])->portalGraphEntry;  // src: GUESS (low)
     char* ctxBlock = (char*)&ctxData2->compoundFrustum;  // src: GUESS (low)
     if (ctxBlock != 0) {
         BSCompoundFrustum_PrethreadOpList(ctxBlock);
@@ -337,7 +337,7 @@ extern "C" void sub_141537fd0(volatile long* newRef /* src: GUESS (medium) */) {
             uint64_t offset = (uint64_t)idx * 0xC8;
             BSCompoundFrustum_CopyMembers(ctxBlock, jobs1.alloc.data + offset);  // src: GUESS (low)
             Struct_141537fd0_ctx* ctx = (Struct_141537fd0_ctx*)g_pBSCullingProcess[idx];
-            ctx->unk301A0 = jobs1.alloc.data + offset;
+            ctx->compoundFrustum = jobs1.alloc.data + offset;
             ++idx;
             jobCount = g_BSCullingProcess_GatherRenderableRoots_index;
         } while (idx < jobCount);

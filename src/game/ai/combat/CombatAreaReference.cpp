@@ -100,16 +100,16 @@ namespace {
 // Struct_14080f690_self: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_14080f690_self {
     unsigned char _pad_0[0x24];
-    unsigned int unk24;  // 24
+    unsigned int updateInterval;  // 24  src: GUESS (low)
 };
 static_assert(sizeof(Struct_14080f690_self) == 0x28, "Struct_14080f690_self layout");
 }
 namespace {
 // Struct_14080f690_a3: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
 struct Struct_14080f690_a3 {
-    unsigned int unk00;                 // 00
-    unsigned int unk04;                 // 04
-    unsigned int unk08;                 // 08
+    unsigned int x;                 // 00  src: GUESS (medium)
+    unsigned int y;                 // 04  src: GUESS (medium)
+    unsigned int z;                 // 08  src: GUESS (medium)
     unsigned char _pad_C[0x4];
     unsigned long long locationSpace;  // 10  src: GUESS (medium)
 };
@@ -280,9 +280,9 @@ CombatAreaHoldPosition* CombatAreaReference::Construct_14080f690(CombatControlle
     self->updateTimer = 0;
     self->priority = 1;
     *(uint16_t*)&self->isEnabled = 0x101;
-    *(uint32_t*)&self->location.x = spec->unk00;
-    *(uint32_t*)&self->location.y = spec->unk04;
-    *(uint32_t*)&self->location.z = spec->unk08;
+    *(uint32_t*)&self->location.x = spec->x;
+    *(uint32_t*)&self->location.y = spec->y;
+    *(uint32_t*)&self->location.z = spec->z;
     self->locationSpace = spec->locationSpace;
     _ReadWriteBarrier();
 
@@ -294,7 +294,7 @@ CombatAreaHoldPosition* CombatAreaReference::Construct_14080f690(CombatControlle
 
     (*(void**)self) = vtbl_141944930;
     *(float*)&self->updateTimer = AITimer_fTimer;
-    ((Struct_14080f690_self*)self)->unk24 = 0x3e800000;
+    ((Struct_14080f690_self*)self)->updateInterval = 0x3e800000;
     self->priority = 3;
     return self;
 }

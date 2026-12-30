@@ -20,7 +20,7 @@ namespace {
 // Struct_1409cf2b0_oldRef: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_1409cf2b0_oldRef {
     char* unk00;                        // 00
-    int unk08;                          // 08
+    int refCount;                          // 08  src: GUESS (medium)
     unsigned char _pad_C[0x4];
 };
 static_assert(sizeof(Struct_1409cf2b0_oldRef) == 0x10, "Struct_1409cf2b0_oldRef layout");
@@ -46,7 +46,7 @@ extern "C" char sub_1409cf2b0(Struct_1409cf2b0_a1* holder /* src: GUESS (low) */
             _InterlockedIncrement((volatile long*)&*(int*)&newRef->_refCount);
         holder->ref = newRef;
         // Release the previous reference; destroy it when the count hits zero.
-        if (oldRef && _InterlockedExchangeAdd((volatile long*)&oldRef->unk08, -1) == 1)
+        if (oldRef && _InterlockedExchangeAdd((volatile long*)&oldRef->refCount, -1) == 1)
             ((PolymorphicObject*)oldRef)->DeletingDtor(1);
     }
     int value;  // src: GUESS (medium) dword read from stream

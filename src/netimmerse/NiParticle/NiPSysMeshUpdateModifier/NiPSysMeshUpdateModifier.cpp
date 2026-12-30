@@ -31,13 +31,13 @@ namespace {
 // Struct_140fa1eb0_owner: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_140fa1eb0_owner {
     unsigned char _pad_0[0x90];
-    char* unk90;  // 90
+    char* particleInfo;  // 90  src: GUESS (medium)
     unsigned char _pad_98[0x10];
-    void* unkA8;  // A8
+    void* particleMeshes;  // A8  src: GUESS (medium)
     unsigned char _pad_B0[0x10];
-    void* unkC0;  // C0
+    void* meshPools;  // C0  src: GUESS (medium)
     unsigned char _pad_C8[0x2];
-    unsigned short unkCA;  // CA
+    unsigned short meshPoolCount;  // CA  src: GUESS (medium)
     unsigned char _pad_CC[0x4];
 };
 static_assert(sizeof(Struct_140fa1eb0_owner) == 0xD0, "Struct_140fa1eb0_owner layout");
@@ -392,7 +392,7 @@ __int64 NiPSysMeshUpdateModifier::Initialize(char* owner /* src: GUESS (low) */,
     SKD_FN(140fa1eb0);
     uint32_t count = this->meshes.freeIdx;  // src: GUESS (medium)
     uint32_t idx = count - 1;  // src: GUESS (medium)
-    uint16_t pval = *(uint16_t*)(((Struct_140fa1eb0_owner*)owner)->unk90 + 0x20ULL * index + 0x18);  // src: GUESS (low)
+    uint16_t pval = *(uint16_t*)(((Struct_140fa1eb0_owner*)owner)->particleInfo + 0x20ULL * index + 0x18);  // src: GUESS (low)
     if (pval < count)
         idx = pval;
 
@@ -400,8 +400,8 @@ __int64 NiPSysMeshUpdateModifier::Initialize(char* owner /* src: GUESS (low) */,
     NiPtr held;  // src: GUESS (medium)
     held.p = nullptr;
 
-    if (idx < ((Struct_140fa1eb0_owner*)owner)->unkCA) {
-        Opaque_140fa1eb0_entry* entry = (Opaque_140fa1eb0_entry*)((char**)(((Struct_140fa1eb0_owner*)owner)->unkC0))[idx];  // src: GUESS (low)
+    if (idx < ((Struct_140fa1eb0_owner*)owner)->meshPoolCount) {
+        Opaque_140fa1eb0_entry* entry = (Opaque_140fa1eb0_entry*)((char**)(((Struct_140fa1eb0_owner*)owner)->meshPools))[idx];  // src: GUESS (low)
         if (entry) {
             volatile long* tmp = nullptr;  // src: GUESS (low)
             // PopRefStackSlot: returns a ref slot and a temporary ref through tmp
@@ -449,7 +449,7 @@ done_init:
     obj->unkF4 |= 1u;  // NiAVObject flags
     // UpdateControllersRecursive on the freshly looked-up/cloned mesh
     NiTimeController_StartAnimations_f8400(obj, 0.0f);
-    void* container = ((Struct_140fa1eb0_owner*)owner)->unkA8;  // src: GUESS (low)
+    void* container = ((Struct_140fa1eb0_owner*)owner)->particleMeshes;  // src: GUESS (low)
     return (*(__int64 (**)(void*, uint32_t, RefObj*))(*(char**)container + 0x1E0))(container, index, obj);
 }
 

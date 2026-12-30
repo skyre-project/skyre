@@ -7,7 +7,7 @@ namespace {
 // Struct_140bea380_recursiveLock: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_140bea380_recursiveLock {
     unsigned char _pad_0[0x4];
-    unsigned char unk04[0x4];  // 04  src: SHAPE (embedded object: address only)
+    unsigned char lockCount[0x4];  // 04  src: SHAPE (embedded object: address only); name src: GUESS (medium)
 };
 static_assert(sizeof(Struct_140bea380_recursiveLock) == 0x8, "Struct_140bea380_recursiveLock layout");
 }
@@ -17,7 +17,7 @@ namespace {
 struct Struct_140bea380_self {
     unsigned char _pad_0[0x58];
     void* recursiveLock;                        // 58  src: GUESS (low)
-    char unk60;                         // 60
+    char isLocked;                         // 60  src: GUESS (medium)
     unsigned char _pad_61[0x7];
 };
 static_assert(sizeof(Struct_140bea380_self) == 0x68, "Struct_140bea380_self layout");
@@ -26,17 +26,17 @@ static_assert(sizeof(Struct_140bea380_self) == 0x68, "Struct_140bea380_self layo
 extern "C" __declspec(dllimport) DWORD GetCurrentThreadId(void);
 
 extern "C" void sub_140bea380(Struct_140bea380_self* self /* src: GUESS (low) */) {
-    if (self->unk60) {
+    if (self->isLocked) {
         volatile Struct_140bea380_recursiveLock* recursiveLock = (Struct_140bea380_recursiveLock*)self->recursiveLock;  // src: GUESS (medium)
         if (recursiveLock) {
             _mm_lfence();
             if ((unsigned)*(volatile long*)recursiveLock == GetCurrentThreadId()) {
-                if (*(volatile long*)recursiveLock->unk04 == 1) {
+                if (*(volatile long*)recursiveLock->lockCount == 1) {
                     *(volatile long*)recursiveLock = 0;
                     _mm_mfence();
-                    _InterlockedCompareExchange((volatile long*)recursiveLock->unk04, 0, 1);
+                    _InterlockedCompareExchange((volatile long*)recursiveLock->lockCount, 0, 1);
                 } else {
-                    _InterlockedDecrement((volatile long*)recursiveLock->unk04);
+                    _InterlockedDecrement((volatile long*)recursiveLock->lockCount);
                 }
             }
         }

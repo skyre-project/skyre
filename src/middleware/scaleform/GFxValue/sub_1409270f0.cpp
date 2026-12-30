@@ -6,10 +6,10 @@
 namespace {
 // Struct_1409270f0_a2: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_1409270f0_a2 {
-    void* unk00;  // 00
+    void* inventoryEntry;  // 00  src: GUESS (medium)
     unsigned char _pad_8[0x18];
-    float unk20;                        // 20
-    float unk24;                        // 24
+    float currentHealth;                        // 20  src: GUESS (low)
+    float maxHealth;                        // 24  src: GUESS (low)
 };
 static_assert(sizeof(Struct_1409270f0_a2) == 0x28, "Struct_1409270f0_a2 layout");
 }
@@ -65,11 +65,11 @@ extern "C" void sub_1409270f0(GFxObj* itemMovie /* src: GUESS (medium) */, Struc
         GFxVal val(ItemChange_GetDisplayFullName(p));
         itemMovie->SetMember("text", val);
     } else {
-        GFxVal val(ItemChange_GetDisplayFullName((void**)entry->unk00));
+        GFxVal val(ItemChange_GetDisplayFullName((void**)entry->inventoryEntry));
         itemMovie->SetMember("text", val);
     }
 
-    bool enabled = (entry->unk24 - entry->unk20 >= 1.0f) && ((char*)entry)[0x28] && ((char*)entry)[0x29];
+    bool enabled = (entry->maxHealth - entry->currentHealth >= 1.0f) && ((char*)entry)[0x28] && ((char*)entry)[0x29];
     {
         GFxVal val(enabled);
         itemMovie->SetMember("enabled", val);

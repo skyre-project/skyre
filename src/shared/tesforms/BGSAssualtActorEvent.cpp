@@ -12,9 +12,9 @@ namespace {
 // Struct_14052fd80_outIds: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_14052fd80_outIds {
     unsigned int victimHandle;          // 00  // src: FO4_PDB (confidence: medium) (BGSAssualtActorEvent::hVictim)
-    unsigned int unk04;                 // 04
-    long long unk08;  // +08
-    unsigned char unk10;  // 10
+    unsigned int attackerHandle;                 // 04  src: GUESS (medium)
+    long long location;  // +08  src: GUESS (medium)
+    unsigned char isCrime;  // 10  src: GUESS (medium)
     unsigned char _pad_11[0x3];
 };
 static_assert(sizeof(Struct_14052fd80_outIds) == 0x18, "Struct_14052fd80_outIds layout");
@@ -25,7 +25,7 @@ struct BGSStoryEventManager;
 namespace {
 // Struct_14052fe10_DAT_1432040b8_el: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_14052fe10_DAT_1432040b8_el {
-    unsigned char unk00[0x8];  // 00  src: SHAPE (embedded object: address only)
+    unsigned char eventMember[0x8];  // 00  src: SHAPE (embedded object: address only); name src: GUESS (medium)
     unsigned char _pad_8[0x10];
 };
 static_assert(sizeof(Struct_14052fe10_DAT_1432040b8_el) == 0x18, "Struct_14052fe10_DAT_1432040b8_el layout");
@@ -93,9 +93,9 @@ long long* BGSAssualtActorEvent::Construct_14052fd80(TESObjectREFR* refA /* src:
         id = BSUntypedPointerHandle_16_10_hNull;
     else
         CreateRefHandle(&id, refB);
-    outIds->unk04 = id;
-    outIds->unk10 = flag;
-    outIds->unk08 = (long long)value;
+    outIds->attackerHandle = id;
+    outIds->isCrime = flag;
+    outIds->location = (long long)value;
     return (long long*)outIds;  // src: GUESS (low)
 }
 
@@ -114,28 +114,28 @@ void* BGSAssualtActorEvent::CreateMembers(void* outArg__p, void* recordArg__p, c
     unsigned slot = BSTArrayBase_AddUninitialized(g_BGSAssualtActorEvent_CreateMembers_BSTArrayBase, &f, g_BGSAssualtActorEvent_CreateMembers_int, 0x18);  // src: GUESS (medium)
     f.vt = BSTArrayBase_IAllocatorFunctor_vftable;
     if (slot != 0xFFFFFFFFu)
-        BGSStoryEventMember_ctor(((Struct_14052fe10_DAT_1432040b8_el*)BSTArray_BGSAssualtActorEvent_MemberArray)[(size_t)slot].unk00, 0, str_Victim, str_R1);
+        BGSStoryEventMember_ctor(((Struct_14052fe10_DAT_1432040b8_el*)BSTArray_BGSAssualtActorEvent_MemberArray)[(size_t)slot].eventMember, 0, str_Victim, str_R1);
 
     f.vt = BSTArrayAllocatorFunctor_BSTArrayHeapAllocator_vftable;
     f.p = &BSTArray_BGSAssualtActorEvent_MemberArray;
     slot = BSTArrayBase_AddUninitialized(g_BGSAssualtActorEvent_CreateMembers_BSTArrayBase, &f, g_BGSAssualtActorEvent_CreateMembers_int, 0x18);
     f.vt = BSTArrayBase_IAllocatorFunctor_vftable;
     if (slot != 0xFFFFFFFFu)
-        BGSStoryEventMember_ctor(((Struct_14052fe10_DAT_1432040b8_el*)BSTArray_BGSAssualtActorEvent_MemberArray)[(size_t)slot].unk00, 0, str_Attacker, str_R2);
+        BGSStoryEventMember_ctor(((Struct_14052fe10_DAT_1432040b8_el*)BSTArray_BGSAssualtActorEvent_MemberArray)[(size_t)slot].eventMember, 0, str_Attacker, str_R2);
 
     f.vt = BSTArrayAllocatorFunctor_BSTArrayHeapAllocator_vftable;
     f.p = &BSTArray_BGSAssualtActorEvent_MemberArray;
     slot = BSTArrayBase_AddUninitialized(g_BGSAssualtActorEvent_CreateMembers_BSTArrayBase, &f, g_BGSAssualtActorEvent_CreateMembers_int, 0x18);
     f.vt = BSTArrayBase_IAllocatorFunctor_vftable;
     if (slot != 0xFFFFFFFFu)
-        BGSStoryEventMember_ctor(((Struct_14052fe10_DAT_1432040b8_el*)BSTArray_BGSAssualtActorEvent_MemberArray)[(size_t)slot].unk00, 2, str_Location, str_L1);
+        BGSStoryEventMember_ctor(((Struct_14052fe10_DAT_1432040b8_el*)BSTArray_BGSAssualtActorEvent_MemberArray)[(size_t)slot].eventMember, 2, str_Location, str_L1);
 
     f.vt = BSTArrayAllocatorFunctor_BSTArrayHeapAllocator_vftable;
     f.p = &BSTArray_BGSAssualtActorEvent_MemberArray;
     slot = BSTArrayBase_AddUninitialized(g_BGSAssualtActorEvent_CreateMembers_BSTArrayBase, &f, g_BGSAssualtActorEvent_CreateMembers_int, 0x18);
     f.vt = BSTArrayBase_IAllocatorFunctor_vftable;
     if (slot != 0xFFFFFFFFu)
-        BGSStoryEventMember_ctor(((Struct_14052fe10_DAT_1432040b8_el*)BSTArray_BGSAssualtActorEvent_MemberArray)[(size_t)slot].unk00, 3, str_Crime, str_V1);
+        BGSStoryEventMember_ctor(((Struct_14052fe10_DAT_1432040b8_el*)BSTArray_BGSAssualtActorEvent_MemberArray)[(size_t)slot].eventMember, 3, str_Crime, str_V1);
 
     Opaque_14052fe10_eventMgr* eventMgr = (Opaque_14052fe10_eventMgr*)BGSStoryEventManager_func();  // src: GUESS (medium) (BGSStoryEventManager::func)
     BGSAssualtActorEvent_uiIndex = BGSStoryEventManager_RegisterEvent((BGSStoryEventManager*)eventMgr, recordArg, name, &BSTArray_BGSAssualtActorEvent_MemberArray, flags);

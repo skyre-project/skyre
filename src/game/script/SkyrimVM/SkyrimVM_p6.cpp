@@ -9,7 +9,7 @@ namespace {
 // Struct_1409e2080_spinLock: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_1409e2080_spinLock {
     unsigned char _pad_0[0x4];
-    unsigned char unk04[0x4];  // 04  src: SHAPE (embedded object: address only)
+    unsigned char lockCount[0x4];  // 04  src: SHAPE (embedded object: address only); name src: GUESS (medium)
 };
 static_assert(sizeof(Struct_1409e2080_spinLock) == 0x8, "Struct_1409e2080_spinLock layout");
 }
@@ -121,12 +121,12 @@ bool SkyrimVM::GetUpdateGameTimeInterval(void* key /* src: GUESS (medium) */, fl
     if (spinLock) {
         _mm_lfence();
         if (*(volatile LONG*)spinLock == (LONG)GetCurrentThreadId()) {
-            if (*(volatile LONG*)&spinLock->unk04 == 1) {
+            if (*(volatile LONG*)&spinLock->lockCount == 1) {
                 *(volatile LONG*)spinLock = 0;
                 _mm_mfence();
-                _InterlockedCompareExchange((volatile LONG*)&spinLock->unk04, 0, 1);
+                _InterlockedCompareExchange((volatile LONG*)&spinLock->lockCount, 0, 1);
             } else {
-                _InterlockedDecrement((volatile LONG*)&spinLock->unk04);
+                _InterlockedDecrement((volatile LONG*)&spinLock->lockCount);
             }
         }
     }

@@ -9,7 +9,7 @@ namespace {
 // Struct_1411aae80_png: the fields this code uses; src: SHAPE (3 accesses, class not known)
 struct Struct_1411aae80_png {
     unsigned char _pad_0[0x14C];
-    unsigned int unk14C;  // 14C
+    unsigned int mode;  // 14C  src: GUESS (medium)
 };
 }
 
@@ -19,7 +19,7 @@ struct Struct_1411aae80_rec {
     unsigned int comp;  // 00  src: GUESS (low)
     unsigned char _pad_4[0x4];
     char* text;                        // 08  src: GUESS (low)
-    char* unk10;                        // 10
+    char* textValue;                        // 10  src: GUESS (medium)
     unsigned long long newlen;           // 18  src: GUESS (low)
 };
 static_assert(sizeof(Struct_1411aae80_rec) == 0x20, "Struct_1411aae80_rec layout");
@@ -37,10 +37,10 @@ extern "C" int png_set_text_2(void*, void*, void*, int);  // 1411a3940
 
 extern "C" void sub_1411aae80(char* png, PngInfoStruct* info, unsigned len) {
     unsigned long long len64 = len;
-    if ((*(unsigned char*)&((Struct_1411aae80_png*)png)->unk14C & 1) == 0)
+    if ((*(unsigned char*)&((Struct_1411aae80_png*)png)->mode & 1) == 0)
         png_error(png, "Missing IHDR before zTXt");
-    if ((*(unsigned*)&((Struct_1411aae80_png*)png)->unk14C & 4) != 0)
-        *(unsigned*)&((Struct_1411aae80_png*)png)->unk14C |= 8;
+    if ((*(unsigned*)&((Struct_1411aae80_png*)png)->mode & 4) != 0)
+        *(unsigned*)&((Struct_1411aae80_png*)png)->mode |= 8;
     char* buf = (char*)png_malloc_warn(png, len + 1);
     if (buf == 0) {
         png_warning_a16f0(png, "Out of memory processing zTXt chunk.");
@@ -77,7 +77,7 @@ extern "C" void sub_1411aae80(char* png, PngInfoStruct* info, unsigned len) {
     } else {
         rec->comp = comp;
         rec->text = text;
-        rec->unk10 = text + prefix;
+        rec->textValue = text + prefix;
         rec->newlen = newlen;
         int r = png_set_text_2(png, info, rec, 1);
         png_free(png, rec);

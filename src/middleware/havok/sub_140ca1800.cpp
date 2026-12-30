@@ -8,8 +8,8 @@
 namespace {
 // Struct_140ca1800_a2: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
 struct Struct_140ca1800_a2 {
-    void* unk00;                        // 00
-    int unk08;                          // 08
+    void* entries;                        // 00  src: GUESS (medium)
+    int count;                          // 08  src: GUESS (medium)
     unsigned char _pad_C[0x4];
 };
 static_assert(sizeof(Struct_140ca1800_a2) == 0x10, "Struct_140ca1800_a2 layout");
@@ -34,18 +34,18 @@ extern "C" hkpArrayAction* sub_140ca1800(hkpArrayAction* action /* src: GUESS (m
     action->entities.size = 0;
     action->entities.capacityAndFlags = 0x80000000;
     int cap = action->entities.capacityAndFlags & 0x3fffffff;
-    if (cap < bodyList->unk08) {
+    if (cap < bodyList->count) {
         if (action->entities.capacityAndFlags >= 0) {
             ((hkMemoryAllocator*)hkContainerHeapAllocator_s_alloc)->bufFree(0, (unsigned)(8 * cap));
         }
-        int bytesNeeded = 8 * bodyList->unk08;
+        int bytesNeeded = 8 * bodyList->count;
         action->entities.data = ((hkMemoryAllocator*)hkContainerHeapAllocator_s_alloc)->bufAlloc(&bytesNeeded);
         action->entities.capacityAndFlags = bytesNeeded / 8;
     }
     long long* dst = (long long*)action->entities.data;
-    long long n = bodyList->unk08;
+    long long n = bodyList->count;
     action->entities.size = n;
-    long long* src = (long long*)bodyList->unk00;
+    long long* src = (long long*)bodyList->entries;
     if (n > 0) {
         do {
             *dst++ = *src++;

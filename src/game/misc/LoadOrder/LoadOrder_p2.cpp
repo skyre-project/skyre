@@ -147,7 +147,7 @@ namespace {
 struct Struct_1415f6e90_entry {
     void* unk00;  // 00
     unsigned char _pad_8[0x98];
-    Struct_1415f7c00_unkA0* unkA0;      // A0
+    Struct_1415f7c00_unkA0* content;      // A0  src: GUESS (medium)
     char unkA8;                         // A8
     unsigned char _pad_A9[0x7];
 };
@@ -242,7 +242,7 @@ void LoadOrder::HandleMenuOK() {
     unsigned long long okFlag = (*(unsigned long long (**)(void*))((Struct_1415f6e90_unk00*)entry->unk00)->unk78)(entry);  // src: GUESS (low) virtual OK check result
     if (!(unsigned char)okFlag)
         return;
-    char* target = (char*)entry->unkA0;  // src: GUESS (low) object to notify
+    char* target = (char*)entry->content;  // src: GUESS (low) object to notify
     char flag = target[0xd8];  // src: GUESS (low) state flag on target
     Argument_1415f6e90 argument;
     argument.enable = flag == 0;
@@ -328,7 +328,7 @@ long long LoadOrder::UpdateSelectedEntryInfo() {
     if (entry) {
         Vec32_1415f7c00 label;  // src: GUESS (medium)
         char* src;  // src: GUESS (low)
-        if (entry->unkA8 || (src = (char*)entry->unkA0) == 0) {
+        if (entry->unkA8 || (src = (char*)entry->content) == 0) {
             label.a = _mm_setzero_si128();
             label.b = 0;
         } else {
@@ -344,7 +344,7 @@ long long LoadOrder::UpdateSelectedEntryInfo() {
             ++len;
         while (entryText[len]);
         std_string_assign_0d1b0(textBuf, entryText, len);
-        this->descriptionBox->SetContent(textBuf, (char**)&label, true, entry->unkA0->unkD5);
+        this->descriptionBox->SetContent(textBuf, (char**)&label, true, entry->content->unkD5);
     }
     this->vf11();
     UI_bottomBar_HideButton((char*)this->bottomBar, (void*)4);

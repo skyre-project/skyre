@@ -97,14 +97,14 @@ namespace {
 // Struct_14024a2a0_entry: the fields this code uses; src: SHAPE (1 accesses, class not known)
 struct Struct_14024a2a0_entry {
     unsigned char _pad_0[0x10];
-    int unk10;  // 10
+    int count;  // 10  src: GUESS (medium)
 };
 }
 namespace {
 // Struct_14024a2a0_entry_b: the fields this code uses; src: SHAPE (1 accesses, class not known)
 struct Struct_14024a2a0_entry_b {
     unsigned char _pad_0[0x10];
-    int unk10;  // 10
+    int count;  // 10  src: GUESS (medium)
 };
 }
 namespace {
@@ -330,8 +330,8 @@ int MiscStatManager::Increment(long long* key /* src: GUESS (high) */, char noti
             do {
                 char* entry = (char*)((unsigned long long)index << 5);  // src: GUESS (medium) -- 32-byte entries
                 if (*(long long*)(entry + (unsigned long long)table) == *key) {
-                    ((Struct_14024a2a0_entry*)((char*)entry + (unsigned long long)table))->unk10 += 1;
-                    result = ((Struct_14024a2a0_entry_b*)((char*)entry + (unsigned long long)MiscStatsA))->unk10;
+                    ((Struct_14024a2a0_entry*)((char*)entry + (unsigned long long)table))->count += 1;
+                    result = ((Struct_14024a2a0_entry_b*)((char*)entry + (unsigned long long)MiscStatsA))->count;
                     table = (Opaque_14024a0f0_entries*)MiscStatsA;
                     count = g_MiscStatManager_KillSDM_BSTArrayBase;
                     index = count;  // forces the loop to exit after a hit

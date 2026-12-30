@@ -100,7 +100,7 @@ struct Struct_NiPSysEmitterCtlr_interpolator {
 namespace {
 // Struct_140ff53a0_arr_el: the fields this code uses; src: SHAPE (1 accesses, class not known)
 struct Struct_140ff53a0_arr_el {
-    void* unk00;                        // 00
+    void* interpolator;                        // 00  src: GUESS (medium)
     unsigned char _pad_8[0x18];         // 08
 };
 }
@@ -108,7 +108,7 @@ namespace {
 // Struct_140ff53a0_obj38: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_140ff53a0_obj38 {
     unsigned char _pad_0[0x18C];
-    float unk18C;  // 18C
+    float emitRemainder;  // 18C  src: GUESS (low)
 };
 static_assert(sizeof(Struct_140ff53a0_obj38) == 0x190, "Struct_140ff53a0_obj38 layout");
 }
@@ -124,7 +124,7 @@ namespace {
 // Struct_140ff53a0_mgr: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_140ff53a0_mgr {
     unsigned char _pad_0[0x160];
-    unsigned short unk160;  // 160
+    unsigned short activeEmitterObjCount;  // 160  src: GUESS (low) (field of BSMasterParticleSystem)
 };
 static_assert(sizeof(Struct_140ff53a0_mgr) == 0x162, "Struct_140ff53a0_mgr layout");
 }
@@ -361,7 +361,7 @@ void BSPSysMultiTargetEmitterCtlr::Update_140ff53a0(float* timePtr /* src: GUESS
     SKD_FN(140ff53a0);
     BSPSysMultiTargetEmitterCtlr* self /* src: GUESS (high) */ = (BSPSysMultiTargetEmitterCtlr*)this;
     Struct_140ff53a0_mgr* mgr = (*(Struct_140ff53a0_mgr**)&self->masterParticleSystem);  // src: GUESS (medium) master particle system at 0x90
-    if (mgr->unk160 == 0) {
+    if (mgr->activeEmitterObjCount == 0) {
         self->lastTime = *timePtr;
         return;
     }
@@ -441,7 +441,7 @@ void BSPSysMultiTargetEmitterCtlr::Update_140ff53a0(float* timePtr /* src: GUESS
                     evalObj = ((InterpolatorObject*)multi->unk28);
                 } else {
                     char* arr = multi->unk20;  // src: GUESS (low) target array
-                    evalObj = *(InterpolatorObject**)&((Struct_140ff53a0_arr_el*)arr)[(size_t)idx].unk00;
+                    evalObj = *(InterpolatorObject**)&((Struct_140ff53a0_arr_el*)arr)[(size_t)idx].interpolator;
                 }
             } else {
                 evalObj = nullptr;
@@ -455,7 +455,7 @@ void BSPSysMultiTargetEmitterCtlr::Update_140ff53a0(float* timePtr /* src: GUESS
     bool wrapped = false;  // src: GUESS (medium) time wrapped past hiKeyTime
     float curScaled = self->scaledTime;  // src: GUESS (medium) current scaled time
     float prevScaled = self->lastScaledTime;  // src: GUESS (medium) previous scaled time
-    float off18c = obj38->unk18C;  // src: GUESS (low) offset from target
+    float off18c = obj38->emitRemainder;  // src: GUESS (low) offset from target
     float diff;  // src: GUESS (medium) scaled time delta
     if (curScaled > prevScaled) {
         diff = curScaled - prevScaled;

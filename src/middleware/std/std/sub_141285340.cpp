@@ -7,7 +7,7 @@ namespace {
 // Struct_141285340_rdi: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_141285340_rdi {
     unsigned char _pad_0[0x38];
-    void* unk38;  // 38
+    void* callback;  // 38  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_141285340_rdi) == 0x40, "Struct_141285340_rdi layout");
 }
@@ -16,23 +16,23 @@ namespace {
 // Struct_141285340_a1: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
 struct Struct_141285340_a1 {
     unsigned char _pad_0[0x18];
-    void* unk18;  // 18
+    void* sharedState;  // 18  src: GUESS (medium)
     unsigned char _pad_20[0x10];
-    unsigned char unk30[0x38];          // 30  src: SHAPE (embedded object: address only)
-    void* unk68;                        // 68
+    unsigned char callbackStorage[0x38];          // 30  src: SHAPE (embedded object: address only); name src: GUESS (medium)
+    void* callback;                        // 68  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_141285340_a1) == 0x70, "Struct_141285340_a1 layout");
 }
 
 extern "C" __int64 sub_141285340(Struct_141285340_a1* self /* src: GUESS (medium) */, __int64 unusedArg /* src: GUESS (low) */) {
-    Struct_141285340_rdi* rdi = (Struct_141285340_rdi*)&self->unk30;
+    Struct_141285340_rdi* rdi = (Struct_141285340_rdi*)&self->callbackStorage;
     __int64 result = 0;
-    void* unk68 = self->unk68;
+    void* unk68 = self->callback;
     if (unk68) {
         result = (*(__int64 (**)(void*, bool))(*(char**)unk68 + 0x20))(unk68, unk68 != rdi);
-        rdi->unk38 = 0;
+        rdi->callback = 0;
     }
-    volatile char* unk18 = (volatile char*)self->unk18;
+    volatile char* unk18 = (volatile char*)self->sharedState;
     if (unk18) {
         result = _InterlockedExchangeAdd((volatile long*)(unk18 + 8), -1);
         if ((int)result == 1) {

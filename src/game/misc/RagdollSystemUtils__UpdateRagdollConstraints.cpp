@@ -12,7 +12,7 @@ static_assert(sizeof(Struct_140556140_obj) == 0x8, "Struct_140556140_obj layout"
 namespace {
 // Struct_140556140_pp: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_140556140_pp {
-    void** unk00;  // 00
+    void** graph;  // 00  src: GUESS (low)
 };
 static_assert(sizeof(Struct_140556140_pp) == 0x8, "Struct_140556140_pp layout");
 }
@@ -23,8 +23,8 @@ int RagdollSystemUtils__UpdateRagdollConstraints::sub_140556140(void* pp__p) {
     SKD_FN(140556140);
     unsigned char* out /* src: GUESS (medium) */ = (unsigned char*)this;
     Struct_140556140_pp* pp /* src: GUESS (medium) */ = (Struct_140556140_pp*)pp__p;
-    if (pp->unk00 != nullptr) {
-        Struct_140556140_obj* obj = (Struct_140556140_obj*)pp->unk00;  // src: GUESS (medium)
+    if (pp->graph != nullptr) {
+        Struct_140556140_obj* obj = (Struct_140556140_obj*)pp->graph;  // src: GUESS (medium)
         // Virtual call through vtable slot 0x48 (index 9) on the object held in *pp.
         ((void (*)(void*))((void**)obj->unk00)[0x48 / 8])(obj);
         *out = 1;

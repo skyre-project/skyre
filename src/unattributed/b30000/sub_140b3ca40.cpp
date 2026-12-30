@@ -25,14 +25,14 @@ struct Opaque_140b3ca40_p;
 namespace {
 // Struct_140b3ca40_objSlot: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_140b3ca40_objSlot {
-    void** unk00;  // 00
+    void** target;  // 00  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_140b3ca40_objSlot) == 0x8, "Struct_140b3ca40_objSlot layout");
 }
 typedef long long (*Fn_140b3ca40)(void* obj, float a, float b, void* p);
 
 extern "C" long long sub_140b3ca40(void* /*self*/, Struct_140b3ca40_objSlot* objSlot /* src: GUESS (medium) */, float x /* src: GUESS (low) */, float y /* src: GUESS (low) */, Opaque_140b3ca40_p* p /* src: GUESS (low) */) {
-    Struct_140b3ca40_obj* obj = (Struct_140b3ca40_obj*)objSlot->unk00;  // src: GUESS (high)
+    Struct_140b3ca40_obj* obj = (Struct_140b3ca40_obj*)objSlot->target;  // src: GUESS (high)
     Struct_140b3ca40_vt* vt = (Struct_140b3ca40_vt*)obj->unk00;  // src: GUESS (high)
     return (*(Fn_140b3ca40*)vt->unk50)(obj, x, y, p);
 }

@@ -9,8 +9,8 @@ namespace {
 // Struct_141476900_a2: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_141476900_a2 {
     unsigned char _pad_0[0x20];
-    unsigned char unk20[0x23];          // 20  src: SHAPE (embedded object: address only)
-    unsigned char unk43[0x5];           // 43  src: SHAPE (embedded object: address only)
+    unsigned char inlineBuffer[0x23];          // 20  src: SHAPE (embedded object: address only); name src: GUESS (medium)
+    unsigned char terminator[0x5];           // 43  src: SHAPE (embedded object: address only); name src: GUESS (low)
 };
 static_assert(sizeof(Struct_141476900_a2) == 0x48, "Struct_141476900_a2 layout");
 }
@@ -62,9 +62,9 @@ extern "C" void sub_141476900(long long ticks /* src: GUESS (medium) */, Struct_
     } else {
         unsigned long long cur_len = ((unsigned long long*)output)[3];
         if (cur_len < 0x23) {
-            memset((char*)&output->unk20 + cur_len, 0, 0x24 - cur_len);
+            memset((char*)&output->inlineBuffer + cur_len, 0, 0x24 - cur_len);
         } else {
-            *(char*)&output->unk43 = 0;
+            *(char*)&output->terminator = 0;
         }
     }
 
@@ -75,7 +75,7 @@ extern "C" void sub_141476900(long long ticks /* src: GUESS (medium) */, Struct_
     if (cap != 0) {
         maxsize = cap - 1;
     } else {
-        buf = (char*)&output->unk20;
+        buf = (char*)&output->inlineBuffer;
     }
 
     size_t written = strftime(buf, maxsize, "%Y-%m-%dT%H:%M:%S.", &tm_val);

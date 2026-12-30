@@ -6,7 +6,7 @@ namespace {
 // Struct_14133c4c0_a1: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_14133c4c0_a1 {
     unsigned char _pad_0[0x8];
-    unsigned char unk08[0x8];  // 08  src: SHAPE (embedded object: address only)
+    unsigned char callback[0x8];  // 08  src: SHAPE (embedded object: address only); name src: GUESS (medium)
 };
 static_assert(sizeof(Struct_14133c4c0_a1) == 0x10, "Struct_14133c4c0_a1 layout");
 }
@@ -15,7 +15,7 @@ namespace {
 // Struct_14133c4c0_a2: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_14133c4c0_a2 {
     unsigned char _pad_0[0x8];
-    unsigned char unk08[0x8];  // 08  src: SHAPE (embedded object: address only)
+    unsigned char callback[0x8];  // 08  src: SHAPE (embedded object: address only); name src: GUESS (medium)
 };
 static_assert(sizeof(Struct_14133c4c0_a2) == 0x10, "Struct_14133c4c0_a2 layout");
 }
@@ -42,8 +42,8 @@ extern "C" void std_function_ctor_34f70(void* dst, void* src);  // 141334f70
 
 // locals: src: GUESS (confidence: medium) (named from their use)
 extern "C" void** sub_14133c4c0(Struct_14133c4c0_a1* self /* src: GUESS (medium) */, Struct_14133c4c0_a2* dest /* src: GUESS (medium) */) {
-    Struct_14133c4c0_v2* unk08 = (Struct_14133c4c0_v2*)&dest->unk08;
-    Struct_14133c4c0_v4* innerSource = (Struct_14133c4c0_v4*)&self->unk08;
+    Struct_14133c4c0_v2* unk08 = (Struct_14133c4c0_v2*)&dest->callback;
+    Struct_14133c4c0_v4* innerSource = (Struct_14133c4c0_v4*)&self->callback;
     *(void**)dest = std_Func_impl_no_alloc_lambda_9a7616d9a37f73ea5291ed72e5e157d5_void_BSPlatform_BNetResult_unsigned_int64_BSTAr;
     std_function_ctor_34f70(unk08, innerSource);
     unk08->unk40 = innerSource->unk40;

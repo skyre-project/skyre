@@ -7,7 +7,7 @@ namespace {
 // Struct_1404e4400_self: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
 struct Struct_1404e4400_self {
     unsigned char _pad_0[0x10];
-    void* unk10;  // 10
+    void* writeCursor;  // 10  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_1404e4400_self) == 0x18, "Struct_1404e4400_self layout");
 }
@@ -20,16 +20,16 @@ extern "C" char sub_1404e4400(Struct_1404e4400_self* self /* src: GUESS (high) *
     // global flag selects big-endian output
     if (g_BinaryWriter_flag)
         bits = _byteswap_uint64(bits);
-    double* dest = (double*)self->unk10;  // src: GUESS (medium)
+    double* dest = (double*)self->writeCursor;  // src: GUESS (medium)
     if (dest) {
         *dest = *(double*)&bits;
-        *(unsigned long long*)&self->unk10 += 8;
+        *(unsigned long long*)&self->writeCursor += 8;
         return 1;
     } else {
         // null buffer: set EINVAL and raise invalid-parameter handler
         *_errno() = 0x16;
         _invalid_parameter_noinfo();
-        *(unsigned long long*)&self->unk10 += 8;
+        *(unsigned long long*)&self->writeCursor += 8;
         return 1;
     }
 }

@@ -379,7 +379,7 @@ namespace {
 struct Struct_1407d7d40_self {
     unsigned char _pad_0[0x8];
     unsigned char animObject[0x10];          // 08  src: SHAPE (embedded object: address only)
-    unsigned int unk18;                 // 18
+    unsigned int count;                 // 18  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_1407d7d40_self) == 0x1C, "Struct_1407d7d40_self layout");
 }
@@ -725,11 +725,11 @@ void AnimationObjects::Destruct_1407d7d40() {
     try {
         char* holder = (char*)&self->animObject;  // src: GUESS (medium) (holder at self+8, per the description comment)
         if (*(void**)holder) {
-            AnimationObjects_DestroyEntries(holder, 0, self->unk18);
+            AnimationObjects_DestroyEntries(holder, 0, self->count);
             BSTArrayHeapAllocator_Deallocate(holder);
-            self->unk18 = 0;
+            self->count = 0;
         }
-        BSTArrayBase_dtor_e0ca0(&self->unk18);
+        BSTArrayBase_dtor_e0ca0(&self->count);
         BSTArrayHeapAllocator_dtor(holder);
         AnimationObjects_pInstance = 0;
     } catch (...) {

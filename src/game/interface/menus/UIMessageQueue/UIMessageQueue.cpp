@@ -52,7 +52,7 @@ static_assert(sizeof(Struct_14116e030_entry) == 0x10, "Struct_14116e030_entry la
 namespace {
 // Struct_14116e1b0_objArray: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
 struct Struct_14116e1b0_objArray {
-    void* unk00;  // 00
+    void* objects;  // 00  src: GUESS (medium)
     unsigned char _pad_8[0x8];
     unsigned int count;  // 10  src: GUESS (low)
     unsigned char _pad_14[0x4];
@@ -63,7 +63,7 @@ static_assert(sizeof(Struct_14116e1b0_objArray) == 0x18, "Struct_14116e1b0_objAr
 namespace {
 // Struct_14116e1b0_bucket: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
 struct Struct_14116e1b0_bucket {
-    void* unk00;                        // 00
+    void* key;                        // 00  src: GUESS (medium)
     void* objArray;                        // 08  src: GUESS (low)
     void* next;                        // 10  src: GUESS (medium)
 };
@@ -339,7 +339,7 @@ HUDData* UIMessageQueue::CreateUIMessageData(void** key /* src: GUESS (medium) *
         if (bucket->next != 0) {
             void* keyValue = *key;  // src: GUESS (medium)
             do {
-                if (bucket->unk00 == keyValue) goto found;
+                if (bucket->key == keyValue) goto found;
                 bucket = (Struct_14116e1b0_bucket*)bucket->next;
             } while (bucket != this->messageDataPools.sentinel);
         }
@@ -349,10 +349,10 @@ found:
     objArray = (Struct_14116e1b0_objArray*)bucket->objArray;
     if (!objArray) return nullptr;
     // count of 0 means empty array: start cursor at null
-    cursor = (objArray->count == 0) ? 0 : (void**)objArray->unk00;
+    cursor = (objArray->count == 0) ? 0 : (void**)objArray->objects;
     while (claimed == 0) {
         unsigned count = objArray->count;  // src: GUESS (medium)
-        void** arrEnd = (count == 0) ? 0 : (void**)(&((unsigned long long*)objArray->unk00)[(unsigned long long)count]);  // src: GUESS (medium)
+        void** arrEnd = (count == 0) ? 0 : (void**)(&((unsigned long long*)objArray->objects)[(unsigned long long)count]);  // src: GUESS (medium)
         if (cursor == arrEnd) return claimed;
         HUDData* obj = (HUDData*)*cursor;  // src: GUESS (medium)
         if (*(char*)&obj->unk08 == 0) {

@@ -5,7 +5,7 @@ namespace {
 // Struct_140111990_p: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_140111990_p {
     unsigned char _pad_0[0x10];
-    unsigned int unk10;                 // 10
+    unsigned int count;                 // 10  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_140111990_p) == 0x14, "Struct_140111990_p layout");
 }
@@ -15,8 +15,8 @@ extern "C" void BSTArrayHeapAllocator_Deallocate(void* p);  // 140ce0ed0
 extern "C" void sub_140111990(Struct_140111990_p* p) {
   long long cur = ((long long*)p)[0];
   if (cur != 0) {
-    if (p->unk10 != 0) {
-      unsigned long long n = p->unk10;
+    if (p->count != 0) {
+      unsigned long long n = p->count;
       do {
         ReleaseBuffers_10390((void*)cur);
         cur += 0x28;
@@ -24,6 +24,6 @@ extern "C" void sub_140111990(Struct_140111990_p* p) {
       } while (n != 0);
     }
     BSTArrayHeapAllocator_Deallocate(p);
-    p->unk10 = 0;
+    p->count = 0;
   }
 }

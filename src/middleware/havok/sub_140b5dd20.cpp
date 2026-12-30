@@ -16,8 +16,8 @@ namespace {
 // Struct_140b5dd20_ent: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_140b5dd20_ent {
     unsigned char _pad_0[0x50];
-    unsigned char unk50[0x10];          // 50  src: SHAPE (embedded object: address only)
-    unsigned char unk60[0x8];           // 60  src: SHAPE (embedded object: address only)
+    unsigned char aabbMin[0x10];          // 50  src: SHAPE (embedded object: address only); name src: GUESS (medium)
+    unsigned char aabbMax[0x8];           // 60  src: SHAPE (embedded object: address only); name src: GUESS (medium)
 };
 static_assert(sizeof(Struct_140b5dd20_ent) == 0x68, "Struct_140b5dd20_ent layout");
 }
@@ -26,7 +26,7 @@ namespace {
 // Struct_140b5dd20_filt: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_140b5dd20_filt {
     unsigned char _pad_0[0x10];
-    unsigned char unk10[0x8];  // 10  src: SHAPE (embedded object: address only)
+    unsigned char collidableFilter[0x8];  // 10  src: SHAPE (embedded object: address only); name src: GUESS (medium)
 };
 static_assert(sizeof(Struct_140b5dd20_filt) == 0x18, "Struct_140b5dd20_filt layout");
 }
@@ -88,14 +88,14 @@ extern "C" void sub_140b5dd20(hkpWorld* self, hkpWorldObject* entity) {
     hkpEntityAabbUtil_entityBatchRecalcAabb(self->collisionInput, (void**)&ent, 1);
     hkpBroadPhase* bp = self->broadPhase;
     __m128 aabb[2];
-    aabb[0] = *(__m128*)ent->unk50;
-    aabb[1] = *(__m128*)ent->unk60;
+    aabb[0] = *(__m128*)ent->aabbMin;
+    aabb[1] = *(__m128*)ent->aabbMax;
     typedef void (*AddObjectFn)(void*, void*, __m128*, LocalArray*);
     (*(AddObjectFn*)(*(char**)bp + 0x30))(bp, &entity->collidable.broadPhaseHandle.id, aabb, &arr);
     int n = arr.size;
     if (n > 0) {
         hkpCollisionFilter* filt = self->collisionFilter;
-        hkpTypedBroadPhaseDispatcher_addPairs(self->broadPhaseDispatcher, arr.data, n, filt ? (char*)((Struct_140b5dd20_filt*)filt)->unk10 : 0);
+        hkpTypedBroadPhaseDispatcher_addPairs(self->broadPhaseDispatcher, arr.data, n, filt ? (char*)((Struct_140b5dd20_filt*)filt)->collidableFilter : 0);
         n = arr.size;
     }
     void* local = arr.localMemory;

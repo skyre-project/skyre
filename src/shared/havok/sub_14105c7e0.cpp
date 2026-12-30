@@ -7,8 +7,8 @@ namespace {
 // Struct_14105c7e0_arr: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_14105c7e0_arr {
     unsigned char _pad_0[0x18];
-    void* unk18;                        // 18
-    int unk20;                          // 20
+    void* buffer;                        // 18  src: GUESS (medium)
+    int count;                          // 20  src: GUESS (medium)
     int allocCount;                          // 24  src: GUESS (low)
 };
 static_assert(sizeof(Struct_14105c7e0_arr) == 0x28, "Struct_14105c7e0_arr layout");
@@ -17,15 +17,15 @@ extern "C" char DAT_1420bce08[];
 
 extern "C" void sub_14105c7e0(Struct_14105c7e0_arr* arr /* src: GUESS (medium) */) {
     try {
-        arr->unk20 = 0;
+        arr->count = 0;
         int allocCount = arr->allocCount;  // src: GUESS (low)
         if (allocCount >= 0) {
             allocCount &= 0x3fffffff;  // low 30 bits hold the element count
             hkContainerHeapAllocator__Allocator* manager = (hkContainerHeapAllocator__Allocator*)hkContainerHeapAllocator_s_alloc;  // src: GUESS (medium)
             ((void (*)(void*, void*, unsigned))(*(hkContainerHeapAllocator__Allocator_vtbl**)hkContainerHeapAllocator_s_alloc)->bufFree)(
-                manager, arr->unk18, 8 * allocCount);
+                manager, arr->buffer, 8 * allocCount);
         }
-        arr->unk18 = 0;
+        arr->buffer = 0;
         arr->allocCount = 0x80000000u;
     } catch (...) {
         throw;

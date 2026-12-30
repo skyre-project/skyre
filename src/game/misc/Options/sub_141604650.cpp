@@ -7,7 +7,7 @@ namespace {
 // Struct_141604650_found: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_141604650_found {
     unsigned char _pad_0[0x20];
-    unsigned long long unk20;  // 20
+    unsigned long long entries;  // 20  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_141604650_found) == 0x28, "Struct_141604650_found layout");
 }
@@ -16,7 +16,7 @@ namespace {
 // Struct_141604650_item: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_141604650_item {
     unsigned char _pad_0[0x50];
-    int unk50;  // 50
+    int typeId;  // 50  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_141604650_item) == 0x54, "Struct_141604650_item layout");
 }
@@ -25,7 +25,7 @@ namespace {
 // Struct_141604650_a1: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_141604650_a1 {
     unsigned char _pad_0[0x60];
-    void* unk60;  // 60
+    void* pageHistory;  // 60  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_141604650_a1) == 0x68, "Struct_141604650_a1 layout");
 }
@@ -77,7 +77,7 @@ extern "C" unsigned long long sub_141604650(Struct_141604650_a1* owner /* src: G
         Struct_141604650_found* found = 0;
         while (1) {
             Struct_141604650_item* item = (Struct_141604650_item*)arr[idx];
-            if (item->unk50 == 6) {
+            if (item->typeId == 6) {
                 found = (Struct_141604650_found*)item;
                 break;
             }
@@ -87,7 +87,7 @@ extern "C" unsigned long long sub_141604650(Struct_141604650_a1* owner /* src: G
             }
         }
         if (found) {
-            unsigned long long* vec = &found->unk20;
+            unsigned long long* vec = &found->entries;
             if (((long long)(vec[1] - vec[0]) >> 3) != 0) {
                 ScopedVec scopedVec(vec);  // src: GUESS (confidence: medium)
                 unsigned long long vectorBuffer[3];
@@ -97,7 +97,7 @@ extern "C" unsigned long long sub_141604650(Struct_141604650_a1* owner /* src: G
         }
     }
 done:
-    const void** s = (const void**)owner->unk60;
+    const void** s = (const void**)owner->pageHistory;
     int* base = (int*)s[0];
     unsigned long long n = ((char*)s[1] - (char*)base) >> 2;
     if (n > 1) {

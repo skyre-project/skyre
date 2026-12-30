@@ -8,7 +8,7 @@ namespace {
 // Struct_14159db80_threadBlock: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_14159db80_threadBlock {
     unsigned char _pad_0[0x2A08];
-    int unk2A08;  // 2A08
+    int initThreadEpoch;  // 2A08  src: GUESS (medium)
     unsigned char _pad_2A0C[0x4];
 };
 static_assert(sizeof(Struct_14159db80_threadBlock) == 0x2A10, "Struct_14159db80_threadBlock layout");
@@ -28,7 +28,7 @@ extern "C" void*** sub_14159db80(void) {
     ModuleTlsBlock** tlsArray = (ModuleTlsBlock**)__readgsqword(0x58);  // src: GUESS (medium)
     // per-thread block selected by this module's TLS index
     Struct_14159db80_threadBlock* threadBlock = (Struct_14159db80_threadBlock*)tlsArray[g_tls_index];  // src: GUESS (medium)
-    if (GetThreadLocalInitSlot_guard <= threadBlock->unk2A08)
+    if (GetThreadLocalInitSlot_guard <= threadBlock->initThreadEpoch)
         return (void***)g_BSSystemUtilitiesStrings;
     crt_Init_thread_header(&GetThreadLocalInitSlot_guard);
     if (GetThreadLocalInitSlot_guard != -1)

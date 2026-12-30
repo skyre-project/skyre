@@ -5,11 +5,11 @@
 namespace {
 // Struct_14140b920_text: the string object at +0x10 of the owner; src: SHAPE (fields as this function uses them, unk<offset>)
 struct Struct_14140b920_text {
-    char* unk00;                        // 00  buffer pointer, copied to unk08
-    char* unk08;                        // 08
+    char* bufferStart;                        // 00  buffer pointer, copied to unk08  src: GUESS (medium)
+    char* bufferEnd;                        // 08  src: GUESS (medium)
     unsigned char _pad_10[0x8];
-    unsigned long long unk18;           // 18  cleared
-    unsigned char unk20;                // 20  cleared
+    unsigned long long length;           // 18  cleared  src: GUESS (medium)
+    unsigned char inlineBuffer;                // 20  cleared  src: GUESS (medium)
     unsigned char _pad_21[0x7];
 };
 static_assert(sizeof(Struct_14140b920_text) == 0x28, "Struct_14140b920_text layout");
@@ -29,8 +29,8 @@ extern "C" void FixedString_Append_71510(void* self /* src: GUESS (high) */, con
 extern "C" void sub_14140b920(Struct_14140b920_owner* owner /* src: GUESS (high) */, const void* text /* src: GUESS (high) */,
                               unsigned long long length /* src: GUESS (high) */) {
     Struct_14140b920_text* str = &owner->text;
-    str->unk18 = 0;
-    str->unk20 = 0;
-    str->unk08 = str->unk00;
+    str->length = 0;
+    str->inlineBuffer = 0;
+    str->bufferEnd = str->bufferStart;
     FixedString_Append_71510(str, text, length);
 }

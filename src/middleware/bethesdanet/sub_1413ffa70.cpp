@@ -7,9 +7,9 @@ namespace {
 // Struct_1413ffa70_a2: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_1413ffa70_a2 {
     unsigned char _pad_0[0x48];
-    unsigned char unk48[0x8];           // 48  src: SHAPE (embedded object: address only)
-    unsigned char unk50[0x1];           // 50  src: SHAPE (embedded object: address only)
-    unsigned char unk51[0x7];           // 51  src: SHAPE (embedded object: address only)
+    unsigned char status[0x8];           // 48  src: SHAPE (embedded object: address only); name src: GUESS (medium)
+    unsigned char isMediaReady[0x1];           // 50  src: SHAPE (embedded object: address only); name src: GUESS (medium)
+    unsigned char isLocalizationReady[0x7];           // 51  src: SHAPE (embedded object: address only); name src: GUESS (medium)
 };
 static_assert(sizeof(Struct_1413ffa70_a2) == 0x58, "Struct_1413ffa70_a2 layout");
 }
@@ -39,11 +39,11 @@ extern "C" char sub_1413ffa70(const char* json /* src: GUESS (high) */, Struct_1
     enumContext[3] = (void*)request;
     char result = bnet_Json_ReadString_Required((unsigned long long*)stringContext, (unsigned long long)"content_id", (unsigned long long)object, 0, 0);
     if (result) {
-        result = ReadJsonEnum_ed4a0(enumContext, "status", (void*)bnet_Mods_ParseContentStatus, &object->unk48, 0);
+        result = ReadJsonEnum_ed4a0(enumContext, "status", (void*)bnet_Mods_ParseContentStatus, &object->status, 0);
         if (result) {
-            result = ReadJsonBool(readyContext, "media_ready", &object->unk50, 0, 0);
+            result = ReadJsonBool(readyContext, "media_ready", &object->isMediaReady, 0, 0);
             if (result)
-                return ReadJsonBool(readyContext, "localization_ready", &object->unk51, 0, 0);
+                return ReadJsonBool(readyContext, "localization_ready", &object->isLocalizationReady, 0, 0);
         }
     }
     return result;

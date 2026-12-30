@@ -16,7 +16,7 @@ namespace {
 // Struct_140464650_p: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_140464650_p {
     unsigned char _pad_0[0x40];
-    void* unk40;  // 40
+    void* baseObject;  // 40  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_140464650_p) == 0x48, "Struct_140464650_p layout");
 }
@@ -25,7 +25,7 @@ namespace {
 // Struct_140464650_entry: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_140464650_entry {
     unsigned char _pad_0[0x10];
-    void* unk10;  // 10
+    void* packageTarget;  // 10  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_140464650_entry) == 0x18, "Struct_140464650_entry layout");
 }
@@ -34,7 +34,7 @@ namespace {
 // Struct_140464650_flagEntry: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_140464650_flagEntry {
     unsigned char _pad_0[0x8];
-    unsigned char unk08;  // 08
+    unsigned char boolFlags;  // 08  src: GUESS (medium)
     unsigned char _pad_9[0x7];
 };
 static_assert(sizeof(Struct_140464650_flagEntry) == 0x10, "Struct_140464650_flagEntry layout");
@@ -126,7 +126,7 @@ void BGSProcedureEat::Process(char*** params /* src: GUESS (medium) */) {
     BGSProcedureEatExecState* data = (BGSProcedureEatExecState*)params[1];  // src: GUESS (medium) -- per-slot result block, +8 ref, +0x10 value
     if (!data->targetFoodObject && !(*(unsigned int*)&data->targetFoodType)) {
         Struct_140464650_entry* entry = (Struct_140464650_entry*)BGSProcedureBase_ParameterArray_GetParam((char*)&this->parameters, 0, (*params)[2]);  // src: GUESS (medium)
-        char* target = entry ? (char*)entry->unk10 : nullptr;  // src: GUESS (medium)
+        char* target = entry ? (char*)entry->packageTarget : nullptr;  // src: GUESS (medium)
         if (target) {
             switch (PackageTarget_GetTargType(target)) {
             case 0: {
@@ -135,7 +135,7 @@ void BGSProcedureEat::Process(char*** params /* src: GUESS (medium) */) {
                 RefGuard guard;  // src: GUESS (low)
                 BSPointerHandleManagerInterface_GetSmartPointer_7ed00(handle, &guard.p);  // src: GUESS (low)
                 if (guard.p)
-                    data->targetFoodObject = ((Struct_140464650_p*)guard.p)->unk40;
+                    data->targetFoodObject = ((Struct_140464650_p*)guard.p)->baseObject;
                 break;
             }
             case 1: {
@@ -162,7 +162,7 @@ void BGSProcedureEat::Process(char*** params /* src: GUESS (medium) */) {
                     RefGuard guard;  // src: GUESS (low)
                     BSPointerHandleManagerInterface_GetSmartPointer_7ed00(handle, &guard.p);  // src: GUESS (low)
                     if (guard.p)
-                        data->targetFoodObject = ((Struct_140464650_p*)guard.p)->unk40;
+                        data->targetFoodObject = ((Struct_140464650_p*)guard.p)->baseObject;
                 }
                 break;
             }
@@ -181,7 +181,7 @@ void BGSProcedureEat::Process(char*** params /* src: GUESS (medium) */) {
         }
     }
     Struct_140464650_flagEntry* flagEntry = (Struct_140464650_flagEntry*)BGSProcedureBase_ParameterArray_GetParam((char*)&this->parameters, 1, (*params)[2]);  // src: GUESS (medium)
-    bool flagSet = flagEntry ? ((flagEntry->unk08 >> 1) & 1) != 0 : true;  // src: GUESS (medium)
+    bool flagSet = flagEntry ? ((flagEntry->boolFlags >> 1) & 1) != 0 : true;  // src: GUESS (medium)
     data->createFakeFood = flagSet;
     int dispatch = Actor_GetProcessLevel_af250(**params);  // src: GUESS (medium)
     if (dispatch >= 0) {

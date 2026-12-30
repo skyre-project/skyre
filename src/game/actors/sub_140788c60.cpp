@@ -18,7 +18,7 @@ namespace {
 // Struct_140788c60_DAT_1431e0b70: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_140788c60_DAT_1431e0b70 {
     unsigned char _pad_0[0x4];
-    unsigned int unk04;  // 04
+    unsigned int focusHandle;  // 04  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_140788c60_DAT_1431e0b70) == 0x8, "Struct_140788c60_DAT_1431e0b70 layout");
 }
@@ -27,7 +27,7 @@ namespace {
 // Struct_140788c60_actor: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_140788c60_actor {
     unsigned char _pad_0[0xF8];
-    char* unkF8;  // F8
+    char* currentProcess;  // F8  src: GUESS (low) (field of Actor)
 };
 static_assert(sizeof(Struct_140788c60_actor) == 0x100, "Struct_140788c60_actor layout");
 }
@@ -36,7 +36,7 @@ namespace {
 // Struct_140788c60_focusRef: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_140788c60_focusRef {
     unsigned char _pad_0[0x1A];
-    unsigned char unk1A;  // 1A
+    unsigned char formType;  // 1A  src: GUESS (low) (field of TESObjectREFR)
 };
 static_assert(sizeof(Struct_140788c60_focusRef) == 0x1B, "Struct_140788c60_focusRef layout");
 }
@@ -107,7 +107,7 @@ extern "C" void sub_140788c60(unsigned int actionType /* src: GUESS (low) */, TE
     RefGuard playerTargetGuard;  // src: GUESS (low)
     BSPointerHandleManagerInterface_GetSmartPointer_676c0(&playerTargetHandle, &playerTargetGuard.p);  // src: GUESS (low)
 
-    unsigned int focusHandle = ((Struct_140788c60_DAT_1431e0b70*)ViewCaster_pInstance)->unk04;  // src: GUESS (low) handle from global context
+    unsigned int focusHandle = ((Struct_140788c60_DAT_1431e0b70*)ViewCaster_pInstance)->focusHandle;  // src: GUESS (low) handle from global context
     RefGuard focusGuard;  // src: GUESS (low)
     BSPointerHandleManagerInterface_GetSmartPointer_7ed00(&focusHandle, &focusGuard.p);  // src: GUESS (low)
 
@@ -115,7 +115,7 @@ extern "C" void sub_140788c60(unsigned int actionType /* src: GUESS (low) */, TE
     if (actionType == 8) {
         dialogueSubType = 0x63;
         if (focusRef) {
-            if (focusRef->unk1A == 0x3E)
+            if (focusRef->formType == 0x3E)
                 chosenActor = (Actor*)focusRef;
             if (chosenActor) {
                 if (((chosenActor->actorState1.lifeState & 0x3C000) == 0x1C000) ||
@@ -217,7 +217,7 @@ extern "C" void sub_140788c60(unsigned int actionType /* src: GUESS (low) */, TE
                                 Actor_RequestLOS(actor, g_pPlayer, 3)) {
                                 bool c = ((unsigned char (*)(char*))Actor_IsRunningRunOnce)(actor) != 0;
                                 if (!c && (!Actor_IsMoving(actor) || Actor_InitiateAvoidPackage(actor, g_pPlayer, fThreshold))) {
-                                    AIProcess* proc = (AIProcess*)((Struct_140788c60_actor*)actor)->unkF8;  // src: GUESS (medium) actor process
+                                    AIProcess* proc = (AIProcess*)((Struct_140788c60_actor*)actor)->currentProcess;  // src: GUESS (medium) actor process
                                     AIProcess_SetHigh_PlayerActionReaction((char*)proc, (char*)(uintptr_t)actionType);
                                     AIProcess_SetPickNewIdle(proc, true);
                                     proc->SetupSpecialIdle((Actor*)actor, 0x40, 0, 1, 0, 0);

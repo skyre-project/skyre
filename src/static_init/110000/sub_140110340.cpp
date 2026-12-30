@@ -7,7 +7,7 @@ namespace {
 // Struct_140110340_a1: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_140110340_a1 {
     unsigned char _pad_0[0x60];
-    char* unk60;                        // 60
+    char* text;                        // 60  src: GUESS (low)
 };
 static_assert(sizeof(Struct_140110340_a1) == 0x68, "Struct_140110340_a1 layout");
 }
@@ -15,7 +15,7 @@ static_assert(sizeof(Struct_140110340_a1) == 0x68, "Struct_140110340_a1 layout")
 namespace {
 // Struct_140110340_a2: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_140110340_a2 {
-    unsigned long long unk00;           // 00
+    unsigned long long text;           // 00  src: GUESS (medium)
     unsigned int unk08;                 // 08
     unsigned char _pad_C[0x4];
 };
@@ -26,9 +26,9 @@ extern "C" bool BSString_Set_0d710(BSStr* self, const char* src, unsigned reserv
 extern "C" char DAT_141b58020[];
 
 extern "C" void* sub_140110340(Struct_140110340_a1* a1, Struct_140110340_a2* out /* src: GUESS (medium) */) {
-    out->unk00 = 0;
+    out->text = 0;
     out->unk08 = 0;
-    const char* p = (const char*)a1->unk60;
+    const char* p = (const char*)a1->text;
     const char* text = p ? p : str_Empty_19;
     BSString_Set_0d710((BSStr*)out, text, 0);
     return out;

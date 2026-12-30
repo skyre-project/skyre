@@ -7,8 +7,8 @@
 namespace {
 // Struct_140b6f5c0_v2: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
 struct Struct_140b6f5c0_v2 {
-    long long unk00;                    // 00
-    int unk08;                          // 08
+    long long listeners;                    // 00  src: GUESS (medium)
+    int listenerCount;                          // 08  src: GUESS (medium)
     unsigned char _pad_C[0x4];
 };
 static_assert(sizeof(Struct_140b6f5c0_v2) == 0x10, "Struct_140b6f5c0_v2 layout");
@@ -24,9 +24,9 @@ long long hkpPhantom::addPhantomListener(long long listener /* src: GUESS (high)
     Struct_140b6f5c0_v2* phantomListeners = (Struct_140b6f5c0_v2*)&this->phantomListeners;
     if ((unsigned)this->phantomListeners.size == ((unsigned)this->phantomListeners.capacityAndFlags & 0x3FFFFFFF))
         hkArrayUtil_reserveMore((void***)hkContainerHeapAllocator_s_alloc, (ArrData*)phantomListeners, 8);
-    long long result = phantomListeners->unk00;
-    ((long long*)phantomListeners->unk00)[(long long)phantomListeners->unk08] = listener;
-    (phantomListeners->unk08)++;
+    long long result = phantomListeners->listeners;
+    ((long long*)phantomListeners->listeners)[(long long)phantomListeners->listenerCount] = listener;
+    (phantomListeners->listenerCount)++;
     return result;
 }
 

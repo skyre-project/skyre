@@ -6,9 +6,9 @@ namespace {
 // Struct_14010dad0_a1: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_14010dad0_a1 {
     unsigned char _pad_0[0x8];
-    unsigned int unk08;                 // 08
+    unsigned int capacity;                 // 08  src: GUESS (medium)
     unsigned char _pad_C[0x4];
-    unsigned char unk10[0x8];           // 10  src: SHAPE (embedded object: address only)
+    unsigned char count[0x8];           // 10  src: SHAPE (embedded object: address only); name src: GUESS (medium)
 };
 static_assert(sizeof(Struct_14010dad0_a1) == 0x18, "Struct_14010dad0_a1 layout");
 }
@@ -16,7 +16,7 @@ static_assert(sizeof(Struct_14010dad0_a1) == 0x18, "Struct_14010dad0_a1 layout")
 namespace {
 // Struct_14010dad0_e: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_14010dad0_e {
-    void* unk00;                        // 00
+    void* text;                        // 00  src: GUESS (medium)
     unsigned int unk08;                 // 08
     unsigned char _pad_C[0x4];
 };
@@ -42,12 +42,12 @@ extern "C" unsigned sub_14010dad0(Struct_14010dad0_a1* object /* src: GUESS (low
     AllocFunctor f;
     f.vt = BSTArrayAllocatorFunctor_BSTArrayHeapAllocator_vftable;
     f.self = (char*)object;
-    unsigned index = BSTArrayBase_AddUninitialized((unsigned*)&object->unk10, (IAllocatorFunctor*)&f,
-                                object->unk08, 0x10);
+    unsigned index = BSTArrayBase_AddUninitialized((unsigned*)&object->count, (IAllocatorFunctor*)&f,
+                                object->capacity, 0x10);
     f.vt = BSTArrayBase_IAllocatorFunctor_vftable;
     if (index != 0xFFFFFFFFu) {
         Struct_14010dad0_e* e = (Struct_14010dad0_e*)(*(char**)object + 0x10 * (unsigned long long)index);
-        e->unk00 = 0;
+        e->text = 0;
         e->unk08 = 0;
         const char* text = str_Empty_19;
         if (*source)

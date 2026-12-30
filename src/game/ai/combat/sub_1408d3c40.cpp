@@ -20,7 +20,7 @@ struct Struct_1408d3c40_base {
     unsigned char _pad_0[0x8];
     unsigned char unk08[0x8];           // 08  src: SHAPE (embedded object: address only)
     unsigned char unk10[0x8];           // 10  src: SHAPE (embedded object: address only)
-    float unk18;                        // 18
+    float timer;                        // 18  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_1408d3c40_base) == 0x1C, "Struct_1408d3c40_base layout");
 }
@@ -55,5 +55,5 @@ extern "C" void sub_1408d3c40(Struct_1408d3c40_base* base /* src: GUESS (medium)
     swapRef(((Struct_1408d3c40_base_2*)base)->unk00, ReadTaggedObject_55090(stream));
     swapRef(&base->unk08, ReadTaggedObject_55090(stream));
     swapRef(&base->unk10, ReadTaggedObject_55090(stream));
-    AITimer_LoadGame(&base->unk18, stream);
+    AITimer_LoadGame(&base->timer, stream);
 }

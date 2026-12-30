@@ -7,8 +7,8 @@ namespace {
 // Struct_140375330_entry: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_140375330_entry {
     unsigned char _pad_0[0x8];
-    void* unk08;                        // 08
-    unsigned long long unk10;           // 10
+    void* playerName;                        // 08  src: GUESS (medium)
+    unsigned long long next;           // 10  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_140375330_entry) == 0x18, "Struct_140375330_entry layout");
 }
@@ -41,7 +41,7 @@ extern "C" char sub_140375330() {
         do {
             if ((unsigned long long)entry >= tableEndAddr)
                 break;
-            if (entry->unk10)
+            if (entry->next)
                 foundPopulated = 1;
             else
                 ++entry;
@@ -52,10 +52,10 @@ extern "C" char sub_140375330() {
         modFlagText = "Not modded";
         if ((*(unsigned long long*)entry & 0x100000000ULL) != 0)
             modFlagText = "Modded";
-        ConsoleLog_PrintLine(g_pConsoleLog, "%08X - '%s' - %s", (unsigned int)*(unsigned long long*)entry, entry->unk08, (void*)modFlagText);
+        ConsoleLog_PrintLine(g_pConsoleLog, "%08X - '%s' - %s", (unsigned int)*(unsigned long long*)entry, entry->playerName, (void*)modFlagText);
         do
             ++entry;
-        while ((unsigned long long)entry < tableEndAddr && !entry->unk10);
+        while ((unsigned long long)entry < tableEndAddr && !entry->next);
     }
     return 1;
 }

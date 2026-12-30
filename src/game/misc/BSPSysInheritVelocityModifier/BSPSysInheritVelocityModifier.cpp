@@ -27,9 +27,9 @@ namespace {
 // Struct_140fbfa40_dst: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_140fbfa40_dst {
     unsigned char _pad_0[0x54];
-    unsigned int unk54;                 // 54
-    unsigned int unk58;                 // 58
-    unsigned int unk5C;                 // 5C
+    unsigned int chanceToInherit;                 // 54  src: GUESS (low) (field of BSPSysInheritVelocityModifier)
+    unsigned int velocityMultiplier;                 // 58  src: GUESS (low) (field of BSPSysInheritVelocityModifier)
+    unsigned int velocityVariation;                 // 5C  src: GUESS (low) (field of BSPSysInheritVelocityModifier)
 };
 static_assert(sizeof(Struct_140fbfa40_dst) == 0x60, "Struct_140fbfa40_dst layout");
 }
@@ -49,8 +49,8 @@ static_assert(sizeof(Struct_140fc0140_ownerA) == 0x38, "Struct_140fc0140_ownerA 
 namespace {
 // Struct_140fc0140_node: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
 struct Struct_140fc0140_node {
-    unsigned long long unk00;           // 00
-    unsigned long long unk08;           // 08
+    unsigned long long key;           // 00  src: GUESS (medium)
+    unsigned long long clone;           // 08  src: GUESS (medium)
     void* next;                        // 10  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_140fc0140_node) == 0x18, "Struct_140fc0140_node layout");
@@ -149,9 +149,9 @@ NiObject* BSPSysInheritVelocityModifier::CreateClone(void* aw3__p /* src: GUESS 
     Struct_140fbfa40_dst* dst = (Struct_140fbfa40_dst*)(new Obj60());  // src: GUESS (medium) new clone object
     this->CopyMembers((NiPSysModifier*)dst, cloningProcess);
     // trailing three members are copied as raw 32-bit values
-    dst->unk54 = *(uint32_t*)&this->chanceToInherit;
-    dst->unk58 = *(uint32_t*)&this->velocityMultiplier;
-    dst->unk5C = *(uint32_t*)&this->velocityVariation;
+    dst->chanceToInherit = *(uint32_t*)&this->chanceToInherit;
+    dst->velocityMultiplier = *(uint32_t*)&this->velocityMultiplier;
+    dst->velocityVariation = *(uint32_t*)&this->velocityVariation;
     return (NiObject*)(dst);
 }
 
@@ -325,12 +325,12 @@ void* BSPSysInheritVelocityModifier::ProcessClone(NiCloningProcess* arCloning /*
     if (table) {
         node = &((Struct_140fc0140_node*)table)[(bucketIndex & (unsigned)(self->cloneMap.capacity - 1))];
         if (node->next) {
-            while (node->unk00 != (unsigned long long)this) {
+            while (node->key != (unsigned long long)this) {
                 node = (Struct_140fc0140_node*)node->next;
                 if ((char*)node == (char*)self->cloneMap.sentinel)
                     goto LABEL_7;
             }
-            ownerA = (Struct_140fc0140_ownerA*)node->unk08;
+            ownerA = (Struct_140fc0140_ownerA*)node->clone;
         }
     }
 LABEL_7:
@@ -340,12 +340,12 @@ LABEL_7:
     if (table2) {
         result = &((Struct_140fc0140_node*)table2)[(bucketIndex & (unsigned)(self->cloneMap.capacity - 1))];
         if (result->next) {
-            while (result->unk00 != key2) {
+            while (result->key != key2) {
                 result = (Struct_140fc0140_node*)result->next;
                 if (result == self->cloneMap.sentinel)
                     goto LABEL_13;
             }
-            ownerB = result->unk08;
+            ownerB = result->clone;
         }
     }
 LABEL_13:

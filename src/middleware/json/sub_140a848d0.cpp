@@ -4,7 +4,7 @@ namespace {
 // Struct_140a848d0_err: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_140a848d0_err {
     unsigned char _pad_0[0x18];
-    char* unk18;  // 18
+    char* messageChars;  // 18  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_140a848d0_err) == 0x20, "Struct_140a848d0_err layout");
 }
@@ -13,8 +13,8 @@ namespace {
 // Struct_140a848d0_cont: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_140a848d0_cont {
     unsigned char _pad_0[0x8];
-    unsigned long long unk08;           // 08
-    unsigned long long unk10;           // 10
+    unsigned long long blocks;           // 08  src: GUESS (medium)
+    unsigned long long blockCount;           // 10  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_140a848d0_cont) == 0x18, "Struct_140a848d0_cont layout");
 }
@@ -26,7 +26,7 @@ struct Struct_140a848d0_a1 {
     void* proxy;  // 28  src: GUESS (low)
     unsigned char _pad_30[0x10];
     unsigned long long index;           // 40  src: GUESS (low)
-    unsigned long long unk48;           // 48
+    unsigned long long errorCount;           // 48  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_140a848d0_a1) == 0x50, "Struct_140a848d0_a1 layout");
 }
@@ -76,10 +76,10 @@ extern "C" u64* sub_140a848d0(Struct_140a848d0_a1* self /* src: GUESS (medium) *
     u64 idx = self->index;
     u64** proxy = (u64**)self->proxy;
     for (;;) {
-        if (idx == (u64)self->index + (u64)self->unk48) break;
+        if (idx == (u64)self->index + (u64)self->errorCount) break;
         Struct_140a848d0_cont* cont = 0;
         if (proxy) cont = (Struct_140a848d0_cont*)*proxy;
-        u64* err = *(u64**)((u64)cont->unk08 + 8 * (idx & ((u64)cont->unk10 - 1)));
+        u64* err = *(u64**)((u64)cont->blocks + 8 * (idx & ((u64)cont->blockCount - 1)));
         {
             JStr loc;
             Json_OurReader_getLocationLineAndColumn_85a70((char*)self, (long long*)&loc, err[1]);
@@ -89,7 +89,7 @@ extern "C" u64* sub_140a848d0(Struct_140a848d0_a1* self /* src: GUESS (medium) *
         }
         {
             const char* mp = (const char*)(err + 3);
-            if (err[6] >= 0x10) mp = ((Struct_140a848d0_err*)err)->unk18;
+            if (err[6] >= 0x10) mp = ((Struct_140a848d0_err*)err)->messageChars;
             std_string_append_14530(message, "  ", 2);
             std_string_append_14530(message, mp, err[5]);
             std_string_append_14530(message, "\n", 1);

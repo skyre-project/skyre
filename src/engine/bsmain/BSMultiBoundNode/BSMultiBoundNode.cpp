@@ -33,7 +33,7 @@ namespace {
 // Struct_140ff2db0_ctx_2: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_140ff2db0_ctx_2 {
     unsigned char _pad_0[0x30198];
-    int unk30198;  // 30198
+    int cullMode;  // 30198  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_140ff2db0_ctx_2) == 0x3019C, "Struct_140ff2db0_ctx_2 layout");
 }
@@ -250,7 +250,7 @@ void BSMultiBoundNode::OnVisible(NiCullingProcess* process, int32_t alphaGroupIn
     NiCullingProcess* ctx = process;  // src: GUESS (medium) byte view of the culling context
     if (this->children.size) {
         unsigned int childIdx = 0;  // src: GUESS (medium)
-        int visibilityState = (((Struct_140ff2db0_ctx_2*)ctx)->unk30198);  // src: GUESS (low)
+        int visibilityState = (((Struct_140ff2db0_ctx_2*)ctx)->cullMode);  // src: GUESS (low)
         if (!(this->flags & 0x800) && ((visibilityState - 1) & 0xFFFFFFFD)) {
             BSMultiBound* boundRef = this->multiBound;  // src: GUESS (medium)
             if (boundRef) {
@@ -276,7 +276,7 @@ void BSMultiBoundNode::OnVisible(NiCullingProcess* process, int32_t alphaGroupIn
             }
         }
         if ((int)this->cullingMode == 1 && visibilityState != 3)
-            (((Struct_140ff2db0_ctx_2*)ctx)->unk30198) = 1;
+            (((Struct_140ff2db0_ctx_2*)ctx)->cullMode) = 1;
         if (this->children.freeIdx) {
             do {
                 NiAVObject* child = (NiAVObject*)(((void**)this->children.data)[childIdx]);  // src: GUESS (medium)
@@ -285,7 +285,7 @@ void BSMultiBoundNode::OnVisible(NiCullingProcess* process, int32_t alphaGroupIn
                 childIdx = childIdx + 1;
             } while (childIdx < this->children.freeIdx);
         }
-        (((Struct_140ff2db0_ctx_2*)ctx)->unk30198) = visibilityState;
+        (((Struct_140ff2db0_ctx_2*)ctx)->cullMode) = visibilityState;
     }
 }
 

@@ -92,8 +92,8 @@ namespace {
 // Struct_140824bb0_actorRef: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_140824bb0_actorRef {
     unsigned char _pad_0[0x20];
-    char* unk20;                        // 20
-    unsigned char unk28[0x8];           // 28  src: SHAPE (embedded object: address only)
+    char* handleRefObject;                        // 20  src: GUESS (low)
+    unsigned char refCount[0x8];           // 28  src: SHAPE (embedded object: address only); name src: GUESS (medium)
 };
 static_assert(sizeof(Struct_140824bb0_actorRef) == 0x30, "Struct_140824bb0_actorRef layout");
 }
@@ -103,7 +103,7 @@ struct Struct_140824bb0_controller {
     unsigned char _pad_0[0x28];
     unsigned int actorHandle;  // 28  src: GUESS (low)
     unsigned char _pad_2C[0x9C];
-    int unkC8;  // C8
+    int cacheCount;  // C8  src: GUESS (low) (field of CombatController)
     unsigned char _pad_CC[0x4];
     void* actor;  // D0  src: GUESS (low)
 };
@@ -163,9 +163,9 @@ namespace {
 // Struct_140824f60_a1: the fields this code uses; src: SHAPE (2 accesses, class not known)
 struct Struct_140824f60_a1 {
     unsigned char _pad_0[0x8];
-    char** unk08;  // 08
+    char** items;  // 08  src: GUESS (medium)
     unsigned char _pad_10[0x8];
-    unsigned int unk18;  // 18
+    unsigned int itemCount;  // 18  src: GUESS (medium)
 };
 }
 // Opaque_140824f60_a1: an object the code only passes on; src: SHAPE (class not known)
@@ -181,7 +181,7 @@ static_assert(sizeof(Struct_140824f60_p_unk00) == 0x1C, "Struct_140824f60_p_unk0
 namespace {
 // Struct_140824f60_p: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_140824f60_p {
-    Struct_140824f60_p_unk00* unk00;  // 00
+    Struct_140824f60_p_unk00* item;  // 00  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_140824f60_p) == 0x8, "Struct_140824f60_p layout");
 }
@@ -563,7 +563,7 @@ CombatInventoryItem* CombatInventory::FindCurrentMaximumRangeItem(int listKind /
     Struct_140824bb0_controller* controller = (Struct_140824bb0_controller*)selector[0];  // src: GUESS (medium)
     unsigned actorHandle;  // src: GUESS (medium)
     char* actor;  // src: GUESS (medium)
-    if (controller->unkC8) {
+    if (controller->cacheCount) {
         actor = (char*)controller->actor;
         actorHandle = 0;
     } else {
@@ -610,8 +610,8 @@ CombatInventoryItem* CombatInventory::FindCurrentMaximumRangeItem(int listKind /
         budget.size18 = 0;
     }
     BSTArrayBase_dtor_e0ca0(&budget.size18);
-    if (actorRef && (_InterlockedDecrement((volatile long*)&actorRef->unk28) & 0x3ff) == 0)
-        ((NiRefObject*)&actorRef->unk20)->DeleteThis();
+    if (actorRef && (_InterlockedDecrement((volatile long*)&actorRef->refCount) & 0x3ff) == 0)
+        ((NiRefObject*)&actorRef->handleRefObject)->DeleteThis();
     if ((int)sorted.hdr < 0 || sorted.heap) {
         BSTSmallArrayHeapAllocatorCore_Deallocate(&sorted);
         sorted.size = 0;
@@ -627,9 +627,9 @@ float CombatInventory::GetMaximumScore(int index /* src: GUESS (high) */) {
     SKD_FN(140824f60);
     Opaque_140824f60_a1* self = (Opaque_140824f60_a1*)this;
     int64_t idx = (int64_t)index * 0x18;
-    if (((Struct_140824f60_a1*)((char*)self + idx))->unk18 != 0) {
-        Struct_140824f60_p* p = (Struct_140824f60_p*)((Struct_140824f60_a1*)((char*)self + idx))->unk08;
-        return p->unk00->unk18;
+    if (((Struct_140824f60_a1*)((char*)self + idx))->itemCount != 0) {
+        Struct_140824f60_p* p = (Struct_140824f60_p*)((Struct_140824f60_a1*)((char*)self + idx))->items;
+        return p->item->unk18;
     }
     return 0.0f;
 }

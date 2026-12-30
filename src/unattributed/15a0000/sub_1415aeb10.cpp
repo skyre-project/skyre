@@ -10,7 +10,7 @@ namespace {
 struct Struct_1415aeb10_dctx {
     unsigned char _pad_0[0x10];
     unsigned char unk10[0x14];          // 10  src: SHAPE (embedded object: address only)
-    unsigned int unk24;                 // 24
+    unsigned int decodeStage;                 // 24  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_1415aeb10_dctx) == 0x28, "Struct_1415aeb10_dctx layout");
 }
@@ -22,7 +22,7 @@ extern "C" unsigned long long sub_1415aeb10(Struct_1415aeb10_dctx* dctx, __m128i
     u64 dstSize = 0;  // src: GUESS (low) (scratch size passed to the decoder)
     unsigned long long hintSize;  // src: GUESS (low) (scratch size passed to the decoder)
 
-    if (dctx->unk24 > 1) {
+    if (dctx->decodeStage > 1) {
         *srcSizePtr = 0;
         hintSize = 0;
         frameInfo[0] = _mm_loadu_si128((const __m128i*)dctx);
@@ -30,7 +30,7 @@ extern "C" unsigned long long sub_1415aeb10(Struct_1415aeb10_dctx* dctx, __m128i
         return LZ4F_decompress(dctx, 0, &hintSize, 0, &dstSize, 0);
     }
     unsigned long long ret = LZ4F_decompress(dctx, 0, &dstSize, (const char*)srcBuffer, srcSizePtr, 0);  // src: GUESS (low) (decoder return code)
-    if (dctx->unk24 <= 1)
+    if (dctx->decodeStage <= 1)
         return -12;  // frame header still incomplete
     frameInfo[0] = _mm_loadu_si128((const __m128i*)dctx);
     frameInfo[1] = _mm_loadu_si128((const __m128i*)&dctx->unk10);

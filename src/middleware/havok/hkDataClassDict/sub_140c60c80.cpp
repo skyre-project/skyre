@@ -8,7 +8,7 @@ namespace {
 // Struct_140c60c80_v4: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_140c60c80_v4 {
     unsigned char _pad_0[0x78];
-    unsigned char unk78[0x8];  // 78  src: SHAPE (embedded object: address only)
+    unsigned char internedStrings[0x8];  // 78  src: SHAPE (embedded object: address only); name src: GUESS (medium)
 };
 static_assert(sizeof(Struct_140c60c80_v4) == 0x80, "Struct_140c60c80_v4 layout");
 }
@@ -36,10 +36,10 @@ extern "C" int sub_140c60c80(hkDataClassDict* self /* src: GUESS (medium) */, vo
     char* unk40;
     if (nameIn) {
         unk10 = (Struct_140c60c80_v4*)((Struct_140c60c80_v3_unk10*)self->world)->unk10;
-        internedName = hkCachedHashMap_getWithDefault(&unk10->unk78, nameIn, 0);
+        internedName = hkCachedHashMap_getWithDefault(&unk10->internedStrings, nameIn, 0);
         if (!internedName) {
             internedName = ((void* (*)(void*))hkString_strDup_a5e80)(nameIn);
-            hkCachedHashMap_insert_b5b10((Tab140ab5b10*)&unk10->unk78, (const char*)internedName, internedName);
+            hkCachedHashMap_insert_b5b10((Tab140ab5b10*)&unk10->internedStrings, (const char*)internedName, internedName);
         }
     } else {
         internedName = 0;

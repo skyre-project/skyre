@@ -12,7 +12,7 @@ namespace {
 // Struct_1410f4350_result: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_1410f4350_result {
     unsigned char _pad_0[0x170];
-    unsigned char unk170[0x8];  // 170  src: SHAPE (embedded object: address only)
+    unsigned char inertiaDiagonal[0x8];  // 170  src: SHAPE (embedded object: address only); name src: GUESS (medium)
 };
 static_assert(sizeof(Struct_1410f4350_result) == 0x178, "Struct_1410f4350_result layout");
 }
@@ -68,6 +68,6 @@ extern "C" char* sub_1410f4350(Struct_1410f4350_a1* self, __m128* inertiaSpace /
     inertiaSpace[2] = unk10[0x15];
     inertiaSpace[3] = unk10[0x16];
     Struct_1410f4350_result* result = (Struct_1410f4350_result*)self->data;
-    *inertiaDiagonal = *(__m128*)&result->unk170;
+    *inertiaDiagonal = *(__m128*)&result->inertiaDiagonal;
     return (char*)result;
 }

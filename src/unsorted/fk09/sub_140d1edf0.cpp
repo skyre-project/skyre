@@ -6,8 +6,8 @@ namespace {
 // Struct_140d1edf0_a1: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
 struct Struct_140d1edf0_a1 {
     unsigned char _pad_0[0x8];
-    unsigned short unk08;               // 08
-    char unk0A;                         // 0A
+    unsigned short keyCode;               // 08  src: GUESS (medium)
+    char charCode;                         // 0A  src: GUESS (medium)
     unsigned char _pad_B[0x5];
 };
 static_assert(sizeof(Struct_140d1edf0_a1) == 0x10, "Struct_140d1edf0_a1 layout");
@@ -15,7 +15,7 @@ static_assert(sizeof(Struct_140d1edf0_a1) == 0x10, "Struct_140d1edf0_a1 layout")
 
 extern "C" unsigned int sub_140d1edf0(const Struct_140d1edf0_a1* keyEvent /* src: GUESS (medium) */) {
     unsigned int unk0A = 0;
-    switch ((const int16_t)keyEvent->unk08) {
+    switch ((const int16_t)keyEvent->keyCode) {
     case 0x25:
         unk0A = 1;
         break;
@@ -59,8 +59,8 @@ extern "C" unsigned int sub_140d1edf0(const Struct_140d1edf0_a1* keyEvent /* src
         unk0A = 0x13;
         break;
     default:
-        if ((uint8_t)(const char)keyEvent->unk0A >= 0x20u)
-            unk0A = (uint8_t)(const char)keyEvent->unk0A;
+        if ((uint8_t)(const char)keyEvent->charCode >= 0x20u)
+            unk0A = (uint8_t)(const char)keyEvent->charCode;
         break;
     }
     return unk0A;

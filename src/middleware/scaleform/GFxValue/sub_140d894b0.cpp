@@ -15,7 +15,7 @@ namespace {
 // Struct_140d894b0_documentHolder: the fields this code uses; src: SHAPE (1 accesses, class not known)
 struct Struct_140d894b0_documentHolder {
     unsigned char _pad_0[0x10];
-    long long unk10;  // 10
+    long long document;  // 10  src: GUESS (medium)
 };
 }
 
@@ -23,7 +23,7 @@ namespace {
 // Struct_140d894b0_v4: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_140d894b0_v4 {
     unsigned char _pad_0[0x80];
-    unsigned char unk80[0x8];  // 80  src: SHAPE (embedded object: address only)
+    unsigned char documentHolder[0x8];  // 80  src: SHAPE (embedded object: address only); name src: GUESS (medium)
 };
 static_assert(sizeof(Struct_140d894b0_v4) == 0x88, "Struct_140d894b0_v4 layout");
 }
@@ -32,7 +32,7 @@ namespace {
 // Struct_140d894b0_v3: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_140d894b0_v3 {
     unsigned char _pad_0[0x10];
-    int unk10;  // 10
+    int refCount;  // 10  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_140d894b0_v3) == 0x14, "Struct_140d894b0_v3 layout");
 }
@@ -128,12 +128,12 @@ extern "C" void sub_140d894b0(GASFnCall* self /* src: GUESS (medium) */) {
     A.f3c = 0;
     A.b40 = 0;
     A.w42 = 0;
-    long long documentHolder = thisPtr ? (long long)&thisPtr->unk80 : 0x118;
+    long long documentHolder = thisPtr ? (long long)&thisPtr->documentHolder : 0x118;
     B.f0 = 1;
     B.q8 = 0;
     B.q10 = 0;
     B.f18 = 0;
-    TextDocument_GetTextAndParagraphFormat(((Struct_140d894b0_documentHolder*)(*(long long*)documentHolder))->unk10, &A, &B, rangeBegin, rangeEnd);
+    TextDocument_GetTextAndParagraphFormat(((Struct_140d894b0_documentHolder*)(*(long long*)documentHolder))->document, &A, &B, rangeBegin, rangeEnd);
     GMemoryHeap* heap2 = (GMemoryHeap*)(*(void**)&self->Env->StringContext_pContext->pHeap);
     char* formatMemory = (char*)heap2->vtbl->Alloc_A(heap2, 0xd0, 0);
     if (formatMemory)
@@ -142,9 +142,9 @@ extern "C" void sub_140d894b0(GASFnCall* self /* src: GUESS (medium) */) {
     GASTextFormatObject_SetParagraphFormat((char*)textFormatObject, (char*)&self->Env->StringContext_pContext, &B);
     GASValue_SetAsObject((unsigned char*)self->Result, (char*)textFormatObject);
     if (textFormatObject) {
-        int c = textFormatObject->unk10;
+        int c = textFormatObject->refCount;
         if (c & 0x3ffffff) {
-            textFormatObject->unk10 = c - 1;
+            textFormatObject->refCount = c - 1;
             GRefCountBaseGC_323_ReleaseInternal((char*)textFormatObject);
         }
     }

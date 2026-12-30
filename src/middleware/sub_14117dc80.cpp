@@ -15,14 +15,14 @@ namespace {
 // Struct_14117dc80_a1: a record only this function uses, as far as it is known; src: SHAPE (the class is GMemoryHeapPT, field names from there)
 struct Struct_14117dc80_a1 {
     unsigned char _pad_0[0x98];
-    unsigned char unk98[0x30];          // 98  src: SHAPE (embedded object: address only)
+    unsigned char lock[0x30];          // 98  src: SHAPE (embedded object: address only); name src: GUESS (medium)
     Struct_14117dc80_unkC8* pEngine;      // C8
 };
 static_assert(sizeof(Struct_14117dc80_a1) == 0xD0, "Struct_14117dc80_a1 layout");
 }
 
 extern "C" void sub_14117dc80(Struct_14117dc80_a1* heap /* src: GUESS (low) */, __int64 engineSetting /* src: GUESS (low) */) {
-    EnterCriticalSection((LPCRITICAL_SECTION)&heap->unk98);
+    EnterCriticalSection((LPCRITICAL_SECTION)&heap->lock);
     heap->pEngine->unk748 = engineSetting;
-    LeaveCriticalSection((LPCRITICAL_SECTION)&heap->unk98);
+    LeaveCriticalSection((LPCRITICAL_SECTION)&heap->lock);
 }

@@ -8,7 +8,7 @@ namespace {
 // Struct_1411df950_oldObj: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_1411df950_oldObj {
     unsigned char _pad_0[0x8];
-    unsigned char unk08[0x8];  // 08  src: SHAPE (embedded object: address only)
+    unsigned char refCount[0x8];  // 08  src: SHAPE (embedded object: address only); name src: GUESS (medium)
 };
 static_assert(sizeof(Struct_1411df950_oldObj) == 0x10, "Struct_1411df950_oldObj layout");
 }
@@ -16,7 +16,7 @@ static_assert(sizeof(Struct_1411df950_oldObj) == 0x10, "Struct_1411df950_oldObj 
 namespace {
 // Struct_1411df950_outPtr: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_1411df950_outPtr {
-    void* unk00;  // 00
+    void* navmesh;  // 00  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_1411df950_outPtr) == 0x8, "Struct_1411df950_outPtr layout");
 }
@@ -31,13 +31,13 @@ extern "C" unsigned char sub_1411df950(BSNavmesh* self /* src: GUESS (medium) */
     BSNavmesh* newObj = result;  // src: GUESS (medium) refcounted object returned by the call
     if (result)
         _InterlockedIncrement((volatile long*)&result->_refCount);  // refcount at +8
-    void* oldObj = outPtr->unk00;  // src: GUESS (medium) object previously held in *outPtr
+    void* oldObj = outPtr->navmesh;  // src: GUESS (medium) object previously held in *outPtr
     if (newObj != oldObj) {
         if (newObj)
             _InterlockedIncrement((volatile long*)&newObj->_refCount);  // refcount at +8
-        outPtr->unk00 = result;
+        outPtr->navmesh = result;
         if (oldObj) {
-            if (_InterlockedExchangeAdd((volatile long*)((Struct_1411df950_oldObj*)oldObj)->unk08, -1) == 1)
+            if (_InterlockedExchangeAdd((volatile long*)((Struct_1411df950_oldObj*)oldObj)->refCount, -1) == 1)
                 ((PolymorphicObject*)oldObj)->DeletingDtor(1);  // last ref: vtbl slot 0 (destroy)
         }
         newObj = result;

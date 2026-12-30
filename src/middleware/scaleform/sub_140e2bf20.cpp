@@ -7,9 +7,9 @@ namespace {
 // Struct_140e2bf20_self: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
 struct Struct_140e2bf20_self {
     unsigned char _pad_0[0x8];
-    unsigned long long unk08;           // 08
+    unsigned long long pageCount;           // 08  src: GUESS (medium)
     unsigned long long capacity;           // 10  src: GUESS (low)
-    void* unk18;                        // 18
+    void* pages;                        // 18  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_140e2bf20_self) == 0x20, "Struct_140e2bf20_self layout");
 }
@@ -19,7 +19,7 @@ extern "C" unsigned long long sub_140e2bf20(Struct_140e2bf20_self* a1, unsigned 
     Struct_140e2bf20_self* self = a1;
     unsigned long long cap = self->capacity;
     if (idx >= cap) {
-        void* ptr = self->unk18;
+        void* ptr = self->pages;
         void* nv;
         if (ptr) {
             nv = GMemory_pGlobalHeap->vtbl->Realloc(GMemory_pGlobalHeap, ptr, 8 * cap + 0x200);
@@ -27,12 +27,12 @@ extern "C" unsigned long long sub_140e2bf20(Struct_140e2bf20_self* a1, unsigned 
             int flag = 0x8a;
             nv = GMemory_pGlobalHeap->vtbl->AllocAutoHeap_E(GMemory_pGlobalHeap, a1, 0x200, &flag);
         }
-        self->unk18 = nv;
+        self->pages = nv;
         self->capacity += 0x40;
     }
     int flag = 0x8a;
     void* r = GMemory_pGlobalHeap->vtbl->AllocAutoHeap_E(GMemory_pGlobalHeap, a1, 0x800, &flag);
-    ((void**)self->unk18)[idx] = r;
-    ++self->unk08;
+    ((void**)self->pages)[idx] = r;
+    ++self->pageCount;
     return (unsigned long long)r;
 }

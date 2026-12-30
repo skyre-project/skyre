@@ -14,9 +14,9 @@ static_assert(sizeof(Struct_140d13570_unk00) == 0x30, "Struct_140d13570_unk00 la
 namespace {
 // Struct_140d13570_v: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
 struct Struct_140d13570_v {
-    Struct_140d13570_unk00* unk00;  // 00
+    Struct_140d13570_unk00* vtbl;  // 00  src: GUESS (medium)
     unsigned char _pad_8[0x28];
-    void* unk30;  // 30
+    void* prototype;  // 30  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_140d13570_v) == 0x38, "Struct_140d13570_v layout");
 }
@@ -25,12 +25,12 @@ extern "C" char sub_140d13570(GASObject* self, GASEnvironment* environment, GASO
     if (v) {
         do {
             if (inclInterfaces) {
-                if ((*(unsigned char (**)(void*, __int64, __int64))(v->unk00)->unk28)(v, (__int64)environment, (__int64)prototype))
+                if ((*(unsigned char (**)(void*, __int64, __int64))(v->vtbl)->unk28)(v, (__int64)environment, (__int64)prototype))
                     return 1;
             } else if ((__int64)v == (__int64)prototype) {
                 return 1;
             }
-            v = (Struct_140d13570_v*)v->unk30;
+            v = (Struct_140d13570_v*)v->prototype;
         } while (v);
     }
     return 0;

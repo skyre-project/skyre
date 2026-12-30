@@ -8,10 +8,10 @@ namespace {
 struct Struct_1414241f0_self {
     void* unk00;  // 00
     unsigned char _pad_8[0x21FB0];
-    unsigned char unk21FB8[0x1070];     // 21FB8  src: SHAPE (embedded object: address only)
-    unsigned long long unk23028;        // 23028
-    unsigned long long unk23030;        // 23030
-    unsigned long long unk23038;        // 23038
+    unsigned char jsonWriter[0x1070];     // 21FB8  src: SHAPE (embedded object: address only); name src: GUESS (medium)
+    unsigned long long callback;        // 23028  src: GUESS (medium)
+    unsigned long long callbackDeleter;        // 23030  src: GUESS (medium)
+    unsigned long long error;        // 23038  src: GUESS (low)
 };
 static_assert(sizeof(Struct_1414241f0_self) == 0x23040, "Struct_1414241f0_self layout");
 }
@@ -24,13 +24,13 @@ extern "C" void bnet_Request_AddHeader_49740(char* self, void* /*unused*/, void*
 extern "C" void* sub_1414241f0(Struct_1414241f0_self* self, unsigned int requestId /* src: GUESS (medium) */, void* argument /* src: GUESS (medium) */, int queue /* src: GUESS (medium) */, const wchar_t* urlText /* src: GUESS (medium) */, unsigned char a6, unsigned char a7) {
     bnet_Request_ctor_d39a0(self, requestId, argument, queue, a6, a7);
     self->unk00 = bnet_Legal_ListDocumentsRequest_Base_vftable;
-    JsonWriter_ctor_ffec0(&self->unk21FB8);
+    JsonWriter_ctor_ffec0(&self->jsonWriter);
     const wchar_t* copy = urlText;
-    self->unk23028 = *(unsigned long long*)copy;
-    self->unk23030 = *((unsigned long long*)copy + 1);
+    self->callback = *(unsigned long long*)copy;
+    self->callbackDeleter = *((unsigned long long*)copy + 1);
     *(unsigned long long*)copy = 0;
     *((unsigned long long*)copy + 1) = 0;
-    self->unk23038 = 0;
+    self->error = 0;
     bnet_Request_AddAgentHeader_24810(self);
     urlText = L"application/json";
     bnet_Request_AddHeader_49740((char*)self, L"Accept", (void**)&urlText);

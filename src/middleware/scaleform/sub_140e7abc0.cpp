@@ -28,7 +28,7 @@ namespace {
 // Struct_140e7abc0_v8: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_140e7abc0_v8 {
     unsigned char _pad_0[0x10];
-    unsigned char unk10[0x68];          // 10  src: SHAPE (embedded object: address only)
+    unsigned char compoundShape[0x68];          // 10  src: SHAPE (embedded object: address only); name src: GUESS (medium)
     unsigned char unk78;                // 78
 };
 static_assert(sizeof(Struct_140e7abc0_v8) == 0x79, "Struct_140e7abc0_v8 layout");
@@ -46,7 +46,7 @@ extern "C" void GFxMeshSet_SetImgAdjustMatrices(char* a, char* p);  // 140e68270
 
 extern "C" void sub_140e7abc0(GFxMorphCharacterDef* self, GFxMeshSet* meshSet, float tolerance, GFxDisplayContext* context, GFxScale9GridInfo* scale9GridInfo) {
     Struct_140e7abc0_v8* unk20 = (Struct_140e7abc0_v8*)context->pMeshCacheManager->pRenderGen;
-    char* pcompoundShape = (char*)&unk20->unk10;
+    char* pcompoundShape = (char*)&unk20->compoundShape;
     GCompoundShape_ctor(pcompoundShape);
     GCompoundShape_SetCurveTolerance(pcompoundShape, tolerance);
     unk20->unk78 = (self->Shape_Flags >> 3) & 1;

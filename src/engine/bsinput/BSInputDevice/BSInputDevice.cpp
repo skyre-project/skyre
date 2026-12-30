@@ -101,7 +101,7 @@ struct Opaque_140d6f0e0_uintTok;
 namespace {
 // Struct_140d6f0e0_outRec: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
 struct Struct_140d6f0e0_outRec {
-    void* unk00;                        // 00
+    void* name;                        // 00  src: GUESS (medium)
     void* unk08;                        // 08
 };
 static_assert(sizeof(Struct_140d6f0e0_outRec) == 0x10, "Struct_140d6f0e0_outRec layout");
@@ -354,7 +354,7 @@ void BSInputDevice::ParseRecord(const char* recordStr /* src: GUESS (high) */) {
         char** outSlot = (char**)outRec;  // src: GUESS (medium)
         char* ptrSlots[9];  // src: GUESS (low)
         if (outRec) {
-            outRec->unk00 = 0;
+            outRec->name = 0;
             outRec->unk08 = 0;
         } else {
             outRec = nullptr;

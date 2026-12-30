@@ -26,8 +26,8 @@ struct Opaque_14031a420_p;
 namespace {
 // Struct_14031a830_arr: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
 struct Struct_14031a830_arr {
-    void* unk00;                        // 00
-    unsigned int unk08;                 // 08
+    void* layers;                        // 00  src: GUESS (medium)
+    unsigned int capacity;                 // 08  src: GUESS (medium)
     unsigned char _pad_C[0x4];
     unsigned int count;  // 10  src: GUESS (low)
     unsigned char _pad_14[0x4];
@@ -307,7 +307,7 @@ void BGSCollisionLayer::InitItemImpl() {
 
     unsigned int count = arr->count;
     if (count) {
-        uint64_t* cur = (uint64_t*)arr->unk00;
+        uint64_t* cur = (uint64_t*)arr->layers;
         uint64_t* end = cur + count;
         while (cur != end) {
             unsigned int idx;
@@ -322,7 +322,7 @@ void BGSCollisionLayer::InitItemImpl() {
         }
     }
 
-    if (arr->unk00) {
+    if (arr->layers) {
         BSTArrayHeapAllocator_Deallocate((void**)arr);
         arr->count = 0;
     }
@@ -336,9 +336,9 @@ void BGSCollisionLayer::InitItemImpl() {
             unsigned int idx;
             {
                 FunctorGuard fg(&vtbl_1417e16e8, (char*)arr);
-                idx = BSTArrayBase_AddUninitialized(&arr->count, &fg.f, arr->unk08, 8);
+                idx = BSTArrayBase_AddUninitialized(&arr->count, &fg.f, arr->capacity, 8);
             }
-            ((char**)arr->unk00)[idx] = (char*)form;
+            ((char**)arr->layers)[idx] = (char*)form;
         }
     }
 

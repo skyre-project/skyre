@@ -9,8 +9,8 @@ namespace {
 // field names: those of GFxMovieRoot::FocusGroupDescr at the same offsets
 struct Struct_140d3f650_a1 {
     unsigned char _pad_0[0x8];
-    void* unk08;                        // 08
-    long long unk10;                    // 10
+    void* entries;                        // 08  src: GUESS (medium)
+    long long count;                    // 10  src: GUESS (medium)
     unsigned char _pad_18[0x10];
     void* LastFocused;                        // 28
     void* ModalClip;                        // 30
@@ -34,8 +34,8 @@ extern "C" __int64 sub_140d3f650(Struct_140d3f650_a1* self) {
         if ((*unk28)-- == 1)
             GMemory_pGlobalHeap->vtbl->Free(GMemory_pGlobalHeap, unk28);
     }
-    __int64 unk10 = self->unk10;
-    __int64* base = (long long*)self->unk08;
+    __int64 unk10 = self->count;
+    __int64* base = (long long*)self->entries;
     __int64* item = base + (unk10 - 1);
     if (unk10) {
         do {
@@ -45,6 +45,6 @@ extern "C" __int64 sub_140d3f650(Struct_140d3f650_a1* self) {
             --unk10;
         } while (unk10);
     }
-    void* unk08 = self->unk08;
+    void* unk08 = self->entries;
     return ((__int64 (*)(void*, void*))GMemory_pGlobalHeap->vtbl->Free)(GMemory_pGlobalHeap, unk08);
 }

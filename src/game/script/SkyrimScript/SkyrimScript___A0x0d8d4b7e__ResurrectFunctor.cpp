@@ -30,10 +30,10 @@ namespace {
 // Struct_1409ff5e0_handleOut: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_1409ff5e0_handleOut {
     unsigned char _pad_0[0x14];
-    unsigned int unk14;  // 14
+    unsigned int formID;  // 14  src: GUESS (medium)
     unsigned char _pad_18[0x8];
-    Struct_1409ff5e0_unk20* unk20;      // 20
-    unsigned char unk28[0x8];           // 28  src: SHAPE (embedded object: address only)
+    Struct_1409ff5e0_unk20* handleRefObject;      // 20  src: GUESS (medium)
+    unsigned char refCount[0x8];           // 28  src: SHAPE (embedded object: address only); name src: GUESS (medium)
 };
 static_assert(sizeof(Struct_1409ff5e0_handleOut) == 0x30, "Struct_1409ff5e0_handleOut layout");
 }
@@ -100,14 +100,14 @@ unsigned int SkyrimScript___A0x0d8d4b7e__ResurrectFunctor::Evaluate(SaveStorageW
     BSPointerHandleManagerInterface_GetSmartPointer_676c0(&owner->targetActorHandle, (char**)&handleOut);
     Struct_1409ff5e0_handleOut* ref = handleOut;  // src: GUESS (medium)
     if (handleOut)
-        value = handleOut->unk14;
+        value = handleOut->formID;
     bool ok = gate && GameScript_WriteFormIDToSave(ctx, value);  // src: GUESS (medium)
     if (ref) {
         // Release the reference; the object is destroyed when the count hits zero.
-        volatile long* refCount = (volatile long*)&ref->unk28;  // src: GUESS (medium)
+        volatile long* refCount = (volatile long*)&ref->refCount;  // src: GUESS (medium)
         long oldCount = _InterlockedExchangeAdd(refCount, -1);  // src: GUESS (medium)
         if ((((unsigned)oldCount - 1) & 0x3FF) == 0)
-            ((NiRefObject*)&ref->unk20)->DeleteThis();
+            ((NiRefObject*)&ref->handleRefObject)->DeleteThis();
     }
     return (unsigned int)(bool)(ok);
 }

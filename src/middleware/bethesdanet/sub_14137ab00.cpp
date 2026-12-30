@@ -13,7 +13,7 @@ namespace {
 // Struct_14137ab00_obj_2: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_14137ab00_obj_2 {
     unsigned char _pad_0[0x90];
-    long long unk90;  // 90
+    long long status;  // 90  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_14137ab00_obj_2) == 0x98, "Struct_14137ab00_obj_2 layout");
 }
@@ -22,9 +22,9 @@ namespace {
 // Struct_14137ab00_a1: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_14137ab00_a1 {
     unsigned char _pad_0[0x168];
-    void* unk168;  // 168
+    void* request;  // 168  src: GUESS (low)
     unsigned char _pad_170[0x38];
-    unsigned char unk1A8[0x8];  // 1A8  src: SHAPE (embedded object: address only)
+    unsigned char timings[0x8];  // 1A8  src: SHAPE (embedded object: address only); name src: GUESS (medium)
 };
 static_assert(sizeof(Struct_14137ab00_a1) == 0x1B0, "Struct_14137ab00_a1 layout");
 }
@@ -76,8 +76,8 @@ extern "C" long long* sub_14137ab00(Struct_14137ab00_a1* self /* src: GUESS (med
     Holder holder;
     holder.obj = (char*)out;
     unsigned char guard[24];
-    bnet_HttpTimings_ScopedTimer_ctor(guard, &self->unk1A8, 2);
-    bnet_HttpRequest_FinishWithAnswer_74c20(self->unk168, &holder, answer);
+    bnet_HttpTimings_ScopedTimer_ctor(guard, &self->timings, 2);
+    bnet_HttpRequest_FinishWithAnswer_74c20(self->request, &holder, answer);
 
     long long tmp[2];
     long long* sv = bnet_HttpResponse_GetErrorMessage((char*)msg, tmp);
@@ -153,7 +153,7 @@ extern "C" long long* sub_14137ab00(Struct_14137ab00_a1* self /* src: GUESS (med
 
     long long r = bnet_ResultFromHttpStatus_Thunk((unsigned long long)(unsigned int)msg->status, (unsigned long long)(unsigned int)msg->code, msg->context);
     if (r)
-        ((Struct_14137ab00_obj_2*)holder.obj)->unk90 = r;
+        ((Struct_14137ab00_obj_2*)holder.obj)->status = r;
 
     char* released = holder.obj;
     holder.obj = 0;

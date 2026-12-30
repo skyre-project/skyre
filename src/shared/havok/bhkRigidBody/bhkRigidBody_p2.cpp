@@ -183,8 +183,8 @@ namespace {
 // Struct_141058180_obj: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_141058180_obj {
     unsigned char _pad_0[0x20];
-    int unk20;                          // 20
-    int unk24;                          // 24
+    int count;                          // 20  src: GUESS (medium)
+    int capacityAndFlags;                          // 24  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_141058180_obj) == 0x28, "Struct_141058180_obj layout");
 }
@@ -609,15 +609,15 @@ void bhkRigidBody::KillCinfo(char releaseBuffer /* src: GUESS (medium) */) {
     if (releaseBuffer) {
         bhkSerializable* obj = this->serializable;  // src: GUESS (low)
         if (obj) {
-            ((Struct_141058180_obj*)obj)->unk20 = 0;
-            int packedSize = ((Struct_141058180_obj*)obj)->unk24;  // src: GUESS (low)
+            ((Struct_141058180_obj*)obj)->count = 0;
+            int packedSize = ((Struct_141058180_obj*)obj)->capacityAndFlags;  // src: GUESS (low)
             if (packedSize >= 0) {
                 // low 30 bits hold the element count; scale to bytes and free via allocator vtable
                 ((void (*)(void*, void*, unsigned))(*(hkContainerHeapAllocator__Allocator_vtbl**)hkContainerHeapAllocator_s_alloc)->bufFree)(
                     hkContainerHeapAllocator_s_alloc, obj->serializable, (packedSize & 0x3fffffff) * 8);
             }
             obj->serializable = nullptr;
-            ((Struct_141058180_obj*)obj)->unk24 = 0x80000000u;  // mark buffer as released
+            ((Struct_141058180_obj*)obj)->capacityAndFlags = 0x80000000u;  // mark buffer as released
             if ((*(volatile int*)&MemoryManager_Instance_uiinitFence) != 2)
                 MemoryManager_Instance_cbuffer.OneTimeInit(&(*(volatile int*)&MemoryManager_Instance_uiinitFence));
             ScrapHeap* heap = MemoryManager_GetThreadScrapHeap_dd7e0(&MemoryManager_Instance_cbuffer, nullptr);  // src: GUESS (medium)

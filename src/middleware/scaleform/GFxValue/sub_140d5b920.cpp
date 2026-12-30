@@ -8,11 +8,11 @@ namespace {
 // Struct_140d5b920_v6: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
 struct Struct_140d5b920_v6 {
     unsigned char _pad_0[0x8];
-    int unk08;  // 08
+    int actionType;  // 08  src: GUESS (medium)
     unsigned char _pad_C[0x4];
-    void* unk10;                        // 10
+    void* character;                        // 10  src: GUESS (medium)
     void* actionBuffer;                        // 18  src: GUESS (low)
-    int unk20;                          // 20
+    int eventId;                          // 20  src: GUESS (low)
     unsigned char _pad_24[0x4];
 };
 static_assert(sizeof(Struct_140d5b920_v6) == 0x28, "Struct_140d5b920_v6 layout");
@@ -29,12 +29,12 @@ extern "C" __int64 sub_140d5b920(GFxSprite* self, GASActionBuffer* actionBuffer,
     result = (char*)(GFxMovieRoot_ActionQueueType_InsertEntry(&self->pRoot->ActionQueue, prio));
     curResult = (Struct_140d5b920_v6*)result;
     if (result) {
-        curResult->unk08 = 1;
+        curResult->actionType = 1;
         ++self->RefCount;
-        unk10 = curResult->unk10;
+        unk10 = curResult->character;
         if (unk10)
             result = (char*)(GRefCountNTSImpl_Release(unk10));
-        curResult->unk10 = self;
+        curResult->character = self;
         if (actionBuffer) {
             result = (char*)((unsigned int)(actionBuffer->RefCount + 1));
             actionBuffer->RefCount = (int)result;
@@ -43,7 +43,7 @@ extern "C" __int64 sub_140d5b920(GFxSprite* self, GASActionBuffer* actionBuffer,
         if (unk18)
             result = (char*)(GRefCountNTSImpl_Release(unk18));
         curResult->actionBuffer = actionBuffer;
-        curResult->unk20 = 0;
+        curResult->eventId = 0;
     }
     return (__int64)result;
 }

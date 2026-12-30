@@ -6,12 +6,12 @@ namespace {
 // Struct_141308af0_a1: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_141308af0_a1 {
     unsigned char _pad_0[0x18];
-    unsigned char unk18[0x48];          // 18  src: SHAPE (embedded object: address only)
-    char* unk60;                        // 60
+    unsigned char lock[0x48];          // 18  src: SHAPE (embedded object: address only); name src: GUESS (medium)
+    char* bufferStart;                        // 60  src: GUESS (medium)
     unsigned char _pad_68[0x8];
-    char* unk70;  // 70
+    char* bufferEnd;  // 70  src: GUESS (medium)
     unsigned char _pad_78[0x8];
-    unsigned char unk80[0x8];  // 80  src: SHAPE (embedded object: address only)
+    unsigned char inlineBuffer[0x8];  // 80  src: SHAPE (embedded object: address only); name src: GUESS (medium)
 };
 static_assert(sizeof(Struct_141308af0_a1) == 0x88, "Struct_141308af0_a1 layout");
 }
@@ -32,9 +32,9 @@ struct ShLockGuard {
 }
 
 extern "C" char* sub_141308af0(Struct_141308af0_a1* self /* src: GUESS (medium) */) {
-    ShLockGuard g((char*)&self->unk18);
-    char* rdi = self->unk60;
-    if (self->unk70 == rdi)
-        rdi = (char*)&self->unk80;
+    ShLockGuard g((char*)&self->lock);
+    char* rdi = self->bufferStart;
+    if (self->bufferEnd == rdi)
+        rdi = (char*)&self->inlineBuffer;
     return rdi;
 }

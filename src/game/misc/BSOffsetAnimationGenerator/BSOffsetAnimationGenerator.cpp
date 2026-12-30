@@ -21,7 +21,7 @@ namespace {
 // Struct_140bb4d60_outData: the fields this code uses; src: SHAPE (1 accesses, class not known)
 struct Struct_140bb4d60_outData {
     unsigned char _pad_0[0x4E];
-    signed char unk4E;  // 4E
+    signed char updateType;  // 4E  src: GUESS (low)
 };
 static_assert(sizeof(Struct_140bb4d60_outData) == 0x4F, "Struct_140bb4d60_outData layout");
 }
@@ -51,10 +51,10 @@ static_assert(sizeof(Struct_140bb4b70_v14) == 0x18, "Struct_140bb4b70_v14 layout
 namespace {
 // Struct_140bb4c80_cursor: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_140bb4c80_cursor {
-    char* unk00;                        // 00
+    char* label;                        // 00  src: GUESS (medium)
     unsigned int stamp;                 // 08  src: GUESS (low)
     unsigned char _pad_C[0x4];
-    unsigned char unk10[0x8];  // 10  src: SHAPE (embedded object: address only)
+    unsigned char nextRecord[0x8];  // 10  src: SHAPE (embedded object: address only); name src: GUESS (low)
 };
 static_assert(sizeof(Struct_140bb4c80_cursor) == 0x18, "Struct_140bb4c80_cursor layout");
 }
@@ -62,10 +62,10 @@ static_assert(sizeof(Struct_140bb4c80_cursor) == 0x18, "Struct_140bb4c80_cursor 
 namespace {
 // Struct_140bb4c80_endCursor: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_140bb4c80_endCursor {
-    char* unk00;                        // 00
+    char* label;                        // 00  src: GUESS (medium)
     unsigned int endStamp;                 // 08  src: GUESS (low)
     unsigned char _pad_C[0x4];
-    unsigned char unk10[0x8];  // 10  src: SHAPE (embedded object: address only)
+    unsigned char nextRecord[0x8];  // 10  src: SHAPE (embedded object: address only); name src: GUESS (low)
 };
 static_assert(sizeof(Struct_140bb4c80_endCursor) == 0x18, "Struct_140bb4c80_endCursor layout");
 }
@@ -127,9 +127,9 @@ namespace {
 // Struct_140bb4d60_entry: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_140bb4d60_entry {
     unsigned char _pad_0[0x68];
-    int unk68;  // 68
+    int parentIndex;  // 68  src: GUESS (low)
     unsigned char _pad_6C[0x1D];
-    char unk89;  // 89
+    char isShared;  // 89  src: GUESS (low)
     unsigned char _pad_8A[0x6];
 };
 static_assert(sizeof(Struct_140bb4d60_entry) == 0x90, "Struct_140bb4d60_entry layout");
@@ -476,10 +476,10 @@ void* BSOffsetAnimationGenerator::generate(__int64 a2 /* src: GUESS (low) */, vo
     Struct_140bb4b70_result* tlsBuf = (Struct_140bb4b70_result*)TlsGetValue((hkMonitorStream_m_instance));  // src: GUESS (medium)
     Struct_140bb4c80_cursor* cursor = (Struct_140bb4c80_cursor*)tlsBuf->endCursor;  // src: GUESS (medium)
     if ((unsigned long long)cursor < tlsBuf->bufferEnd) {
-        cursor->unk00 = str_TtBSOffsetAnimationGeneratorGenerate;
+        cursor->label = str_TtBSOffsetAnimationGeneratorGenerate;
         unsigned long long stamp = __rdtsc();  // src: GUESS (medium)
         cursor->stamp = stamp;
-        tlsBuf->endCursor = (unsigned long long)&cursor->unk10;
+        tlsBuf->endCursor = (unsigned long long)&cursor->nextRecord;
     }
     __int64* prevObject = (long long*)(*scopeHandle);  // src: GUESS (medium)
     if (tagObject != prevObject && prevObject) {
@@ -492,11 +492,11 @@ void* BSOffsetAnimationGenerator::generate(__int64 a2 /* src: GUESS (low) */, vo
     Struct_140bb4c80_endCursor* endCursor = (Struct_140bb4c80_endCursor*)tlsBufEnd->endCursor;  // src: GUESS (medium)
     void* result = tlsBufEnd;
     if ((unsigned long long)endCursor < tlsBufEnd->bufferEnd) {
-        endCursor->unk00 = str_Et;
+        endCursor->label = str_Et;
         unsigned long long endStamp = __rdtsc();  // src: GUESS (medium)
         result = (void*)endStamp;
         endCursor->endStamp = endStamp;
-        endBuf->endCursor = (unsigned long long)&endCursor->unk10;
+        endBuf->endCursor = (unsigned long long)&endCursor->nextRecord;
     }
     return result;
 }
@@ -515,10 +515,10 @@ void* BSOffsetAnimationGenerator::updateSync(void** recordHandle /* src: GUESS (
     int index = hkMapBase_unsigned_long_long_unsigned_long_long_getWithDefault((char*)owner->activeNodeTemplateToIndexMap.unk00, node, 0);  // src: GUESS (low)
     char* table = *(char**)owner->activeNodes;  // src: GUESS (low)
     Struct_140bb4d60_entry* entry = &((Struct_140bb4d60_entry*)table)[index];  // src: GUESS (low)
-    if (entry->unk89)
-        entry = &((Struct_140bb4d60_entry*)table)[entry->unk68];
+    if (entry->isShared)
+        entry = &((Struct_140bb4d60_entry*)table)[entry->parentIndex];
     hkString_memCpy(outData, (char*)entry, (char*)0x50);
-    ((Struct_140bb4d60_outData*)outData)->unk4E = 0;
+    ((Struct_140bb4d60_outData*)outData)->updateType = 0;
 }
 
 // sub_140bb5360  name: BSOffsetAnimationGenerator::BSOffsetAnimationGenerator  // src: LE_MAP (??0BSOffsetAnimationGenerator@@AAE@ABV0@@Z, LE matcher vtref pair, its LE name = the FO4 name (exact key); FO4 side agrees: FO4 candidate rank 1)

@@ -9,7 +9,7 @@ namespace {
 // Struct_140b87e80_a1: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_140b87e80_a1 {
     unsigned char _pad_0[0x20];
-    unsigned char unk20[0x8];  // 20  src: SHAPE (embedded object: address only)
+    unsigned char atoms[0x8];  // 20  src: SHAPE (embedded object: address only); name src: GUESS (low) (field of hkpRagdollLimitsData)
 };
 static_assert(sizeof(Struct_140b87e80_a1) == 0x28, "Struct_140b87e80_a1 layout");
 }
@@ -18,7 +18,7 @@ namespace {
 // Struct_140b87e80_v5: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_140b87e80_v5 {
     unsigned char _pad_0[0x20];
-    unsigned char unk20[0x8];  // 20  src: SHAPE (embedded object: address only)
+    unsigned char atoms[0x8];  // 20  src: SHAPE (embedded object: address only); name src: GUESS (low) (field of hkpRagdollLimitsData)
 };
 static_assert(sizeof(Struct_140b87e80_v5) == 0x28, "Struct_140b87e80_v5 layout");
 }
@@ -27,7 +27,7 @@ namespace {
 // Struct_140b87e80_v3: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_140b87e80_v3 {
     unsigned char _pad_0[0x8];
-    unsigned short unk08;  // 08
+    unsigned short memSizeAndFlags;  // 08  src: GUESS (low) (field of hkpRagdollLimitsData)
 };
 static_assert(sizeof(Struct_140b87e80_v3) == 0xA, "Struct_140b87e80_v3 layout");
 }
@@ -41,8 +41,8 @@ extern "C" void* sub_140b87e80(Struct_140b87e80_a1* src /* src: GUESS (high) */)
     hkMemoryRouter* tls = (hkMemoryRouter*)TlsGetValue(hkMemoryRouter_s_memoryRouter);
     hkMemoryAllocator* obj = tls->heap;
     Struct_140b87e80_v3* limMem = (Struct_140b87e80_v3*)obj->blockAlloc(0xD0);
-    limMem->unk08 = 0xD0;
+    limMem->memSizeAndFlags = 0xD0;
     Struct_140b87e80_v5* limRec = (Struct_140b87e80_v5*)hkpRagdollLimitsData_ctor_775b0(limMem);
-    hkString_memCpy((char*)&limRec->unk20, (char*)&src->unk20, (char*)0xAC);
+    hkString_memCpy((char*)&limRec->atoms, (char*)&src->atoms, (char*)0xAC);
     return limRec;
 }

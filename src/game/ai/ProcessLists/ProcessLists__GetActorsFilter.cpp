@@ -20,8 +20,8 @@ namespace {
 // Struct_140768840_holder: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_140768840_holder {
     unsigned char _pad_0[0x20];
-    Struct_140768840_unk20* unk20;      // 20
-    unsigned char unk28[0x8];           // 28  src: SHAPE (embedded object: address only)
+    Struct_140768840_unk20* handleRefObject;      // 20  src: GUESS (low)
+    unsigned char refCount[0x8];           // 28  src: SHAPE (embedded object: address only); name src: GUESS (medium)
 };
 static_assert(sizeof(Struct_140768840_holder) == 0x30, "Struct_140768840_holder layout");
 }
@@ -33,10 +33,10 @@ void** ProcessLists__GetActorsFilter::Destruct_140768840() {
     try {
         Struct_140768840_holder* holder = (Struct_140768840_holder*)((void**)this)[1];  // src: GUESS (medium) (object at self+8, refcounted)
         if (holder) {
-            volatile long* refCount = (volatile long*)&holder->unk28;  // src: GUESS (medium) (interlocked count at +0x28)
+            volatile long* refCount = (volatile long*)&holder->refCount;  // src: GUESS (medium) (interlocked count at +0x28)
             long prevCount = _InterlockedExchangeAdd(refCount, -1);  // src: GUESS (medium) (value before decrement)
             if (((prevCount - 1) & 0x3ff) == 0) {
-                ((void (*)(void*))(*(const NiRefObject_vtbl**)&holder->unk20)->DeleteThis)(&holder->unk20);
+                ((void (*)(void*))(*(const NiRefObject_vtbl**)&holder->handleRefObject)->DeleteThis)(&holder->handleRefObject);
             }
         }
         ((void**)this)[0] = ProcessLists_GetActorsFilter_vftable;

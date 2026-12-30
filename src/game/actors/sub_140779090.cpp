@@ -14,7 +14,7 @@
 namespace {
 // Struct_140779090_unk20_el: the fields this code uses; src: SHAPE (1 accesses, class not known)
 struct Struct_140779090_unk20_el {
-    unsigned int unk00;                 // 00
+    unsigned int memberHandle;                 // 00  src: GUESS (medium)
     unsigned char _pad_4[0x8];          // 04
 };
 static_assert(sizeof(Struct_140779090_unk20_el) == 0xC, "Struct_140779090_unk20_el layout");
@@ -29,7 +29,7 @@ namespace {
 // Struct_140779090_DAT_1420a4530: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_140779090_DAT_1420a4530 {
     unsigned char _pad_0[0x8];
-    float unk08;  // 08
+    float attackRange;  // 08  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_140779090_DAT_1420a4530) == 0xC, "Struct_140779090_DAT_1420a4530 layout");
 }
@@ -41,7 +41,7 @@ struct Struct_140779090_entry {
     unsigned char _pad_0[0x20];
     void* memberArray;  // 20
     unsigned char _pad_28[0x8];
-    unsigned int unk30;  // 30
+    unsigned int memberCount;  // 30  src: GUESS (medium)
     unsigned char _pad_34[0xA4];
     unsigned int searchCount;  // D8
     unsigned char _pad_DC[0x4];
@@ -72,11 +72,11 @@ extern "C" void sub_140779090(clib::NiTArray<void>* table /* src: GUESS (medium)
         Struct_140779090_entry* entry = (Struct_140779090_entry*)entries[entryIdx];  // src: GUESS (medium)
         if (!entry) continue;
         if (!CombatGroup_IsTarget_18c50(entry, g_pPlayer)) continue;
-        counter[1] += entry->unk30;
+        counter[1] += entry->memberCount;
         if (entry->searchCount != 0) continue;
         unsigned handleIdx = 0;  // src: GUESS (medium)
-        for (handleIdx = 0; handleIdx < entry->unk30; ++handleIdx) {
-            unsigned handle = ARRAY_ELEMENT(Struct_140779090_unk20_el, entry->memberArray, handleIdx)->unk00;  // src: GUESS (medium)
+        for (handleIdx = 0; handleIdx < entry->memberCount; ++handleIdx) {
+            unsigned handle = ARRAY_ELEMENT(Struct_140779090_unk20_el, entry->memberArray, handleIdx)->memberHandle;  // src: GUESS (medium)
             Actor* handleOut = 0;  // src: GUESS (medium)
             BSPointerHandleManagerInterface_GetSmartPointer_676c0(&handle, &handleOut);
             Actor* refr = handleOut;  // src: GUESS (medium)
@@ -86,7 +86,7 @@ extern "C" void sub_140779090(clib::NiTArray<void>* table /* src: GUESS (medium)
                 CombatController* combatCtrl = refr->combatController;  // src: GUESS (low)
                 Struct_1406c6e80* q = (Struct_1406c6e80*)combatCtrl->state;  // src: GUESS (low)
                 if ((AITimer_fTimer - q->unk1C) < *(float*)fCombatActiveCombatantLastSeenTime &&
-                    CombatUtilities_IsInAttackRange(refr, g_pPlayer, ((Struct_140779090_DAT_1420a4530*)Setting_fCombatActiveCombatantAttackRangeDistance)->unk08)) {  // retail 0x1407791a4: xmm2 = [0x1420a4538]
+                    CombatUtilities_IsInAttackRange(refr, g_pPlayer, ((Struct_140779090_DAT_1420a4530*)Setting_fCombatActiveCombatantAttackRangeDistance)->attackRange)) {  // retail 0x1407791a4: xmm2 = [0x1420a4538]
                     ++*counter;
                 }
                 if ((int)g_pPlayer->RequestDetectionLevel(refr, 3) > 0) {

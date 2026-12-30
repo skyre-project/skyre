@@ -46,7 +46,7 @@ namespace {
 // Struct_14050b2b0_curNode2: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_14050b2b0_curNode2 {
     unsigned char _pad_0[0x128];
-    unsigned char unk128[0x8];  // 128  src: SHAPE (embedded object: address only)
+    unsigned char fadeNode[0x8];  // 128  src: SHAPE (embedded object: address only); name src: GUESS (medium)
 };
 static_assert(sizeof(Struct_14050b2b0_curNode2) == 0x130, "Struct_14050b2b0_curNode2 layout");
 }
@@ -64,7 +64,7 @@ namespace {
 // Struct_14050b2b0_manager: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_14050b2b0_manager {
     unsigned char _pad_0[0xCC];
-    char unkCC;  // CC
+    char isDirty;  // CC  src: GUESS (low)
 };
 static_assert(sizeof(Struct_14050b2b0_manager) == 0xCD, "Struct_14050b2b0_manager layout");
 }
@@ -73,7 +73,7 @@ namespace {
 // Struct_14050b2b0_lodInfo: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_14050b2b0_lodInfo {
     unsigned char _pad_0[0x20];
-    char* unk20;  // 20
+    char* modelName;  // 20  src: GUESS (low)
 };
 static_assert(sizeof(Struct_14050b2b0_lodInfo) == 0x28, "Struct_14050b2b0_lodInfo layout");
 }
@@ -119,7 +119,7 @@ struct Struct_14050b2b0_treeNode {
     unsigned char _pad_8[0x64];
     float worldX;                        // 6C  src: GUESS (low)
     float worldY;                        // 70  src: GUESS (low)
-    unsigned int unk74;                 // 74
+    unsigned int worldZ;                 // 74  src: GUESS (low)
 };
 static_assert(sizeof(Struct_14050b2b0_treeNode) == 0x78, "Struct_14050b2b0_treeNode layout");
 }
@@ -791,7 +791,7 @@ void BGSDistantTreeBlock::Attach() {
                 else
                     lodInfo = (Struct_14050b2b0_lodInfo*)BSTArray_BGSDistantTreeBlock_TreeTypes;
 
-                Obj1A0* lodNode = new Obj1A0(lodInfo->unk20, 0xE1);  // src: GUESS (medium) multi-index LOD node
+                Obj1A0* lodNode = new Obj1A0(lodInfo->modelName, 0xE1);  // src: GUESS (medium) multi-index LOD node
                 AssignRef((RefObj**)treeGroup, (RefObj*)lodNode);
 
                 BGSTerrainNode* terrainNode = this->node;  // src: GUESS (medium) cell whose grid coords are read
@@ -802,7 +802,7 @@ void BGSDistantTreeBlock::Attach() {
                 Struct_14050b2b0_treeNode* treeNode = (Struct_14050b2b0_treeNode*)treeGroup->treeNode;  // src: GUESS (low) scene node of the group
                 treeNode->worldX = worldX;
                 treeNode->worldY = worldY;
-                treeNode->unk74 = 0;
+                treeNode->worldZ = 0;
 
                 ObjB0* fadeNode = new ObjB0();  // src: GUESS (medium) fade node per the function summary
                 BSShaderProperty_SetFlags((char*)fadeNode, 0x24, 1);
@@ -812,7 +812,7 @@ void BGSDistantTreeBlock::Attach() {
                 if (fadeNode) {
                     ((NiAVObject*)fadeNode)->AttachProperty((NiAlphaProperty*)curNode2);
                 }
-                AssignRef((RefObj**)&curNode2->unk128, (RefObj*)fadeNode);
+                AssignRef((RefObj**)&curNode2->fadeNode, (RefObj*)fadeNode);
 
                 BSMultiStreamInstanceTriShape* curNode3 = (BSMultiStreamInstanceTriShape*)treeGroup->treeNode;  // src: GUESS (confidence: medium) (read off the code: curNode3 -> BSMultiStreamInstanceTriShape)
                 curNode3->AttachProperty((NiAlphaProperty*)NiPointer_NiAlphaProperty_BGSDistantTreeBlock_spSharedAlpha);
@@ -821,7 +821,7 @@ void BGSDistantTreeBlock::Attach() {
                 mgr->AttachChild((NiAVObject*)(treeGroup->treeNode), true);
 
                 BGSTerrainNode* cell2 = this->node;
-                ((Struct_14050b2b0_manager*)cell2->manager)->unkCC = 1;
+                ((Struct_14050b2b0_manager*)cell2->manager)->isDirty = 1;
 
                 ++i;
             } while (i < this->treeGroups.size);

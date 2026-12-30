@@ -16,7 +16,7 @@ namespace {
 // Struct_14101ccb0_entry_2: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_14101ccb0_entry_2 {
     unsigned char _pad_0[0x10];
-    unsigned char unk10[0x8];  // 10  src: SHAPE (embedded object: address only)
+    unsigned char cameraData[0x8];  // 10  src: SHAPE (embedded object: address only); name src: GUESS (medium)
 };
 static_assert(sizeof(Struct_14101ccb0_entry_2) == 0x18, "Struct_14101ccb0_entry_2 layout");
 }
@@ -50,7 +50,7 @@ extern "C" char* sub_14101ccb0(Struct_14101ccb0_self* self /* src: GUESS (medium
         char* entryEnd = (char*)((Struct_14101ccb0_entry_el*)entry)[(unsigned long long)count].unk00;  // src: GUESS (high)
         while ((char*)entry != entryEnd) {
             if (*(unsigned long long*)entry == ((unsigned long long)key) && entry->unk284 == flag)
-                return (char*)((Struct_14101ccb0_entry_2*)entry)->unk10;
+                return (char*)((Struct_14101ccb0_entry_2*)entry)->cameraData;
             ++entry;
         }
     }

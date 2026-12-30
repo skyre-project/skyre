@@ -9,7 +9,7 @@ namespace {
 // Struct_1405207b0_manager: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_1405207b0_manager {
     unsigned char _pad_0[0x2B0];
-    long long unk2B0;  // 2B0
+    long long streamLocation;  // 2B0  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_1405207b0_manager) == 0x2B8, "Struct_1405207b0_manager layout");
 }
@@ -17,7 +17,7 @@ static_assert(sizeof(Struct_1405207b0_manager) == 0x2B8, "Struct_1405207b0_manag
 namespace {
 // Struct_1405207b0_outResult: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_1405207b0_outResult {
-    unsigned int unk00;  // 00
+    unsigned int isClaimed;  // 00  src: GUESS (medium)
     unsigned char _pad_4[0x4];
 };
 static_assert(sizeof(Struct_1405207b0_outResult) == 0x8, "Struct_1405207b0_outResult layout");
@@ -75,7 +75,7 @@ extern "C" int sub_1405207b0(Struct_1405207b0_manager* manager /* src: GUESS (me
     slotState = slot->slotState;
     heldObj = 0;
     spinCount = 0;
-    outResult->unk00 = 0;
+    outResult->isClaimed = 0;
     for (;;) {
         while (1) {
             stateBits = slotState & 0x70000000;
@@ -102,16 +102,16 @@ extern "C" int sub_1405207b0(Struct_1405207b0_manager* manager /* src: GUESS (me
             LABEL_54:
                 slotState = prevSlotState;
                 if (swapOk) {
-                    outResult->unk00 = 1;
+                    outResult->isClaimed = 1;
                     status = 6;
                     goto LABEL_58;
                 }
             } else {
-                if (!manager->unk2B0)
+                if (!manager->streamLocation)
                     return 1;
                 slotState = _InterlockedCompareExchange((volatile long*)&slot->slotState, 0x10000001, 1);
                 if (slotState == 1) {
-                    outResult->unk00 = 1;
+                    outResult->isClaimed = 1;
                     return 6;
                 }
             }

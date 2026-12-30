@@ -8,9 +8,9 @@ namespace {
 // Struct_140aa04d0_unk00: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_140aa04d0_unk00 {
     unsigned char _pad_0[0x30];
-    int unk30;  // 30
+    int boneCount;  // 30  src: GUESS (medium)
     unsigned char _pad_34[0x2C];
-    int unk60;  // 60
+    int floatSlotCount;  // 60  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_140aa04d0_unk00) == 0x64, "Struct_140aa04d0_unk00 layout");
 }
@@ -30,7 +30,7 @@ extern "C" long long hkaPose_setPoseModelSpace(char* self, void** source);  // 1
 
 extern "C" void sub_140aa04d0(Struct_140a9f000* poseState /* src: GUESS (medium) */, int space /* name src: FO4_PDB */, long long skeleton /* name src: FO4_PDB */, void** pose /* name src: FO4_PDB */) {
     (void)skeleton;
-    int count = ((Struct_140aa04d0_unk00*)poseState->unk00)->unk30;
+    int count = ((Struct_140aa04d0_unk00*)poseState->unk00)->boneCount;
 
     ArrData* arr1 = (ArrData*)&poseState->modelPose;
     int cap1 = arr1->capAndFlags & 0x3FFFFFFF;
@@ -65,12 +65,12 @@ extern "C" void sub_140aa04d0(Struct_140a9f000* poseState /* src: GUESS (medium)
         hkaPose_setPoseModelSpace((char*)poseState, pose);
 
     ArrData* arr3 = (ArrData*)&poseState->floatSlots;
-    int count2_aligned = (((Struct_140aa04d0_unk00*)poseState->unk00)->unk60 + 3) & ~3;
+    int count2_aligned = (((Struct_140aa04d0_unk00*)poseState->unk00)->floatSlotCount + 3) & ~3;
     if ((arr3->capAndFlags & 0x3FFFFFFF) < count2_aligned) {
         hkArrayUtil_reserve((void***)&hkContainerHeapAllocator_s_alloc, arr3, count2_aligned, 4);
     }
 
-    int count2 = ((Struct_140aa04d0_unk00*)poseState->unk00)->unk60;
+    int count2 = ((Struct_140aa04d0_unk00*)poseState->unk00)->floatSlotCount;
     int cap3 = arr3->capAndFlags & 0x3FFFFFFF;
     if (cap3 < count2) {
         int doubleCap = cap3 * 2;

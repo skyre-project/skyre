@@ -182,7 +182,7 @@ struct Struct_1406372b0_node;
 namespace {
 // Struct_1406372b0_node: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_1406372b0_node {
-    Struct_1406372b0_node* unk00;  // 00
+    Struct_1406372b0_node* next;  // 00  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_1406372b0_node) == 0x8, "Struct_1406372b0_node layout");
 }
@@ -665,9 +665,9 @@ void NiTMapBase::RemoveAll_1406372b0() {
             while (*(void**)((char*)self->buckets + bucketIndex * 8)) {
                 char* buckets = (char*)self->buckets;  // src: GUESS (medium)
                 Struct_1406372b0_node* slot = (Struct_1406372b0_node*)(buckets + bucketIndex * 8);  // src: GUESS (medium)
-                Struct_1406372b0_node* node = slot->unk00;  // src: GUESS (medium)
+                Struct_1406372b0_node* node = slot->next;  // src: GUESS (medium)
                 // unlink the head node from this bucket before the callbacks run
-                slot->unk00 = node->unk00;
+                slot->next = node->next;
                 // vtable slots 4 and 6 (offsets 0x20, 0x30) are the per-node callbacks
                 (*(void (**)(void*, void*))(*(char**)self + 0x20))(self, node);
                 (*(void (**)(void*, void*))(*(char**)self + 0x30))(self, node);

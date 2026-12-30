@@ -228,9 +228,9 @@ namespace {
 // Struct_140913ac0_arr: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_140913ac0_arr {
     unsigned char _pad_0[0x8];
-    unsigned int unk08;  // 08
+    unsigned int capacity;  // 08  src: GUESS (medium)
     unsigned char _pad_C[0x4];
-    unsigned char unk10[0x8];  // 10  src: SHAPE (embedded object: address only)
+    unsigned char count[0x8];  // 10  src: SHAPE (embedded object: address only); name src: GUESS (medium)
 };
 static_assert(sizeof(Struct_140913ac0_arr) == 0x18, "Struct_140913ac0_arr layout");
 }
@@ -240,7 +240,7 @@ struct Opaque_140913ac0_self;
 namespace {
 // Struct_140913ac0_entryPtr: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_140913ac0_entryPtr {
-    void* unk00;  // 00
+    void* entryData;  // 00  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_140913ac0_entryPtr) == 0x8, "Struct_140913ac0_entryPtr layout");
 }
@@ -346,7 +346,7 @@ void ContainerMenu::CheckForMouseEquip() {
 void ContainerMenu::CheckPlayerPlacedItem(void* entryPtr__p) {
     SKD_FN(140913ac0);
     Struct_140913ac0_entryPtr* entryPtr /* src: GUESS (medium) */ = (Struct_140913ac0_entryPtr*)entryPtr__p;
-    long long entry = entryPtr ? (long long)entryPtr->unk00 : 0;  // src: GUESS (medium)
+    long long entry = entryPtr ? (long long)entryPtr->entryData : 0;  // src: GUESS (medium)
     if (entry) {
         long long handleOut = 0;  // src: GUESS (medium)
         BSPointerHandleManagerInterface_GetSmartPointer(ContainerMenu_hContainerRef, &handleOut);
@@ -359,7 +359,7 @@ void ContainerMenu::CheckPlayerPlacedItem(void* entryPtr__p) {
             void* allocCtx[3];  // src: GUESS (medium)
             allocCtx[0] = BSTArrayAllocatorFunctor_BSTArrayHeapAllocator_vftable;
             allocCtx[1] = arr;
-            unsigned idx = BSTArrayBase_AddUninitialized(&arr->unk10, allocCtx, arr->unk08, 8);  // src: GUESS (medium)
+            unsigned idx = BSTArrayBase_AddUninitialized(&arr->count, allocCtx, arr->capacity, 8);  // src: GUESS (medium)
             if (idx != 0xFFFFFFFF)
                 *(long long*)(*(long long*)arr + 8ULL * idx) = entry;
         }

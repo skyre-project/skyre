@@ -44,7 +44,7 @@ namespace {
 // Struct_14048bff0_record: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_14048bff0_record {
     unsigned char _pad_0[0x8];
-    char* unk08;  // 08
+    char* execState;  // 08  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_14048bff0_record) == 0x10, "Struct_14048bff0_record layout");
 }
@@ -53,7 +53,7 @@ struct Opaque_14048bff0_ctx;
 namespace {
 // Struct_14048bff0_nameSlot: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_14048bff0_nameSlot {
-    void* unk00;  // 00
+    void* typeName;  // 00  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_14048bff0_nameSlot) == 0x8, "Struct_14048bff0_nameSlot layout");
 }
@@ -110,14 +110,14 @@ void BGSProcedureTreeSimultaneousExecState__ChildInfo::SaveGame(BGSSaveGameBuffe
     Opaque_14048bff0_ctx* ctx /* src: GUESS (low) */ = (Opaque_14048bff0_ctx*)ctx__p;
     // Copy the 4-byte header from record into buf.
     buf->SaveDataEndian(record, 4);
-    char* target = record->unk08;  // src: GUESS (medium)
+    char* target = record->execState;  // src: GUESS (medium)
     if (!target) {
         // No target: emit the default name.
         buf->SaveString(str_Empty_19);
         return;
     }
     Struct_14048bff0_nameSlot* nameSlot = (Struct_14048bff0_nameSlot*)(*(char* (**)(char*))(*(char**)target + 0x28))(target);  // src: GUESS (low)
-    buf->SaveString((char*)nameSlot->unk00);
+    buf->SaveString((char*)nameSlot->typeName);
     // Tail-dispatch to the target's virtual handler at slot 0x30.
-    (*(void (**)(void*, char*, void*))(*(char**)(record->unk08) + 0x30))(record->unk08, (char*)buf, ctx);
+    (*(void (**)(void*, char*, void*))(*(char**)(record->execState) + 0x30))(record->execState, (char*)buf, ctx);
 }

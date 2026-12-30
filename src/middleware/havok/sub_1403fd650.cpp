@@ -11,7 +11,7 @@ namespace {
 // Struct_1403fd650_p: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_1403fd650_p {
     unsigned char _pad_0[0x8];
-    unsigned short unk08;  // 08
+    unsigned short memSize;  // 08  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_1403fd650_p) == 0xA, "Struct_1403fd650_p layout");
 }
@@ -20,7 +20,7 @@ namespace {
 // Struct_1403fd650_q: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_1403fd650_q {
     void* unk00;                        // 00
-    unsigned int unk08;                 // 08
+    unsigned int memSizeAndRefCount;                 // 08  src: GUESS (low)
     unsigned char _pad_C[0x4];
 };
 static_assert(sizeof(Struct_1403fd650_q) == 0x10, "Struct_1403fd650_q layout");
@@ -68,7 +68,7 @@ extern "C" void sub_1403fd650() {
 
     hkMemoryRouter* v = (hkMemoryRouter*)TlsGetValue(hkMemoryRouter_s_memoryRouter);
     Struct_1403fd650_p* p = (Struct_1403fd650_p*)v->heap->blockAlloc(0x138);
-    p->unk08 = 0x138;
+    p->memSize = 0x138;
     HavokError* s = (HavokError*)HavokError_ctor_fdfb0(p);
     if (hkSingleton_hkError_s_instance)
         RefCountedObject_Release(hkSingleton_hkError_s_instance);
@@ -76,7 +76,7 @@ extern "C" void sub_1403fd650() {
 
     hkMemoryRouter* router = (hkMemoryRouter*)TlsGetValue(hkMemoryRouter_s_memoryRouter);
     Struct_1403fd650_q* q = (Struct_1403fd650_q*)router->heap->blockAlloc(0x10);
-    q->unk08 = 0x1ffff;
+    q->memSizeAndRefCount = 0x1ffff;
     q->unk00 = HavokStreambufFactory_vftable;
     if (hkSingleton_hkFileSystem_s_instance)
         RefCountedObject_Release(hkSingleton_hkFileSystem_s_instance);

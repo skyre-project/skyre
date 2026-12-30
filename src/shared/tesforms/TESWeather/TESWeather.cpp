@@ -94,7 +94,7 @@ namespace {
 // Struct_140309420_pending: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_140309420_pending {
     unsigned char _pad_0[0x8];
-    unsigned char unk08[0x8];  // 08  src: SHAPE (embedded object: address only)
+    unsigned char next[0x8];  // 08  src: SHAPE (embedded object: address only); name src: GUESS (medium)
 };
 static_assert(sizeof(Struct_140309420_pending) == 0x10, "Struct_140309420_pending layout");
 }
@@ -960,7 +960,7 @@ void TESWeather::ClearData() {
     }
     Struct_140309420_pending* pending = (Struct_140309420_pending*)this->sounds.unk08;  // src: GUESS (medium) pending node pool head
     for (; pending; this->sounds.unk08 = pending) {
-        void** nextSlot = (void**)&pending->unk08;  // src: GUESS (medium) next link of pending node
+        void** nextSlot = (void**)&pending->next;  // src: GUESS (medium) next link of pending node
         pending = (Struct_140309420_pending*)*nextSlot;
         *nextSlot = 0;
         Opaque_140309420_pendingNode* pendingNode = (Opaque_140309420_pendingNode*)this->sounds.unk08;  // src: GUESS (medium) node being released

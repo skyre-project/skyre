@@ -5,8 +5,8 @@ namespace {
 // Struct_1405ae4b0_a1: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
 struct Struct_1405ae4b0_a1 {
     unsigned char _pad_0[0x40];
-    void* unk40;                        // 40
-    void* unk48;                        // 48
+    void* completionCallback;                        // 40  src: GUESS (medium)
+    void* remainingCount;                        // 48  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_1405ae4b0_a1) == 0x50, "Struct_1405ae4b0_a1 layout");
 }
@@ -24,12 +24,12 @@ extern "C" void sub_1405ae4b0(Struct_1405ae4b0_a1* self /* src: GUESS (medium) *
         MarketplaceContent_AddOrUpdate(scratchBlock);
         BSPlatform_BSUserContent_dtor_5d0f0(scratchBlock);
     }
-    int* result = (int*)self->unk48;
+    int* result = (int*)self->remainingCount;
     --*result;
-    int* unk48 = (int*)self->unk48;
+    int* unk48 = (int*)self->remainingCount;
     if (*unk48 == 0) {
         ((void (*)(void*, int))operator_delete_sized)(unk48, 4);
-        void* unk40 = self->unk40;
+        void* unk40 = self->completionCallback;
         if (!unk40) {
             std_Xbad_function_call();
         }

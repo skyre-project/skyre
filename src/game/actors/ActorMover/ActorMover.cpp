@@ -106,8 +106,8 @@ namespace {
 // Struct_14078fd60_node: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_14078fd60_node {
     unsigned char _pad_0[0x8];
-    unsigned char unk08[0xF8];          // 08  src: SHAPE (embedded object: address only)
-    int unk100;                         // 100
+    unsigned char refCount[0xF8];          // 08  src: SHAPE (embedded object: address only); name src: GUESS (medium)
+    int targetHandle;                         // 100  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_14078fd60_node) == 0x104, "Struct_14078fd60_node layout");
 }
@@ -360,7 +360,7 @@ namespace {
 // Struct_1407919f0_childIface: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_1407919f0_childIface {
     unsigned char _pad_0[0x8];
-    int unk08;  // 08
+    int refCount;  // 08  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_1407919f0_childIface) == 0xC, "Struct_1407919f0_childIface layout");
 }
@@ -368,7 +368,7 @@ namespace {
 // Struct_1407919f0_idRefObject: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_1407919f0_idRefObject {
     char* unk00;                        // 00
-    int unk08;                          // 08
+    int refCount;                          // 08  src: GUESS (medium)
     unsigned char _pad_C[0x4];
 };
 static_assert(sizeof(Struct_1407919f0_idRefObject) == 0x10, "Struct_1407919f0_idRefObject layout");
@@ -408,7 +408,7 @@ char ActorMover::SetGoal(long long recordA /* src: GUESS (low) */, TESObjectCELL
         if ((long long)node != slot.p) {
             long long prevNode = slot.p;  // src: GUESS (medium) old held node
             if (node)
-                _InterlockedIncrement((volatile long*)&node->unk08);
+                _InterlockedIncrement((volatile long*)&node->refCount);
             slot.p = (long long)node;
             SP rel;
             rel.p = prevNode;
@@ -422,11 +422,11 @@ char ActorMover::SetGoal(long long recordA /* src: GUESS (low) */, TESObjectCELL
         SP tmp;
         tmp.p = (long long)node;
         if (node)
-            _InterlockedIncrement((volatile long*)&node->unk08);
-        node->unk100 = *TESObjectREFR_GetHandle_f60c0((long long)this->actor, &rawNode);
+            _InterlockedIncrement((volatile long*)&node->refCount);
+        node->targetHandle = *TESObjectREFR_GetHandle_f60c0((long long)this->actor, &rawNode);
         long long prevNode = slot.p;  // src: GUESS (medium) old held node
         if (node)
-            _InterlockedIncrement((volatile long*)&node->unk08);
+            _InterlockedIncrement((volatile long*)&node->refCount);
         slot.p = (long long)node;
         SP rel;
         rel.p = prevNode;
@@ -815,7 +815,7 @@ bool ActorMover::IsRequestCompleteResend(s64* expectedId /* src: GUESS (low) */,
     Struct_1407919f0_childIface* childIface = (Struct_1407919f0_childIface*)*(char**)((char* (*)(Actor* a))Actor_QMovementControllerNPC)((Actor*)self->actor);  // src: GUESS (medium)
     char* heldChildIface = (char*)childIface;  // src: GUESS (medium)
     if (childIface) {
-        _InterlockedIncrement((volatile long*)&childIface->unk08);
+        _InterlockedIncrement((volatile long*)&childIface->refCount);
         childIface = (Struct_1407919f0_childIface*)heldChildIface;
     }
     if (childIface) {
@@ -836,7 +836,7 @@ bool ActorMover::IsRequestCompleteResend(s64* expectedId /* src: GUESS (low) */,
             }
             Struct_1407919f0_idRefObject* idRefObject = (Struct_1407919f0_idRefObject*)resolvedId;  // src: GUESS (low)
             if (resolvedId) {
-                if (_InterlockedExchangeAdd((volatile long*)&idRefObject->unk08, -1) == 1)
+                if (_InterlockedExchangeAdd((volatile long*)&idRefObject->refCount, -1) == 1)
                     ((PolymorphicObject*)((char*)idRefObject))->DeletingDtor(1);
                 childIface = (Struct_1407919f0_childIface*)heldChildIface;
             }
@@ -844,7 +844,7 @@ bool ActorMover::IsRequestCompleteResend(s64* expectedId /* src: GUESS (low) */,
     }
     if (outFlag)
         *outFlag = outFlagLocal;
-    if (childIface && _InterlockedExchangeAdd((volatile long*)&childIface->unk08, -1) == 1)
+    if (childIface && _InterlockedExchangeAdd((volatile long*)&childIface->refCount, -1) == 1)
         ((PolymorphicObject*)heldChildIface)->DeletingDtor(1);
     return matchResult;  // src: GUESS (low)
 }

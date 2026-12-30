@@ -10,7 +10,7 @@ namespace {
 // Struct_1409fff30_tbl_h: the fields this code uses; src: SHAPE (1 accesses, class not known)
 struct Struct_1409fff30_tbl_h {
     unsigned char _pad_0[0x8];
-    unsigned char unk08[0x8];  // 08
+    unsigned char actorValues[0x8];  // 08  src: GUESS (medium)
 };
 }
 struct BSScript__IVirtualMachine;
@@ -18,7 +18,7 @@ struct BSScript__IVirtualMachine;
 namespace {
 // Struct_1409fff30_actorValueName: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_1409fff30_actorValueName {
-    void* unk00;  // 00
+    void* name;  // 00  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_1409fff30_actorValueName) == 0x8, "Struct_1409fff30_actorValueName layout");
 }
@@ -43,15 +43,15 @@ extern "C" long long sub_1409fff30(BSScript__Internal__VirtualMachine* self /* s
                                    Actor* target /* src: GUESS (medium) */,
                                    Struct_1409fff30_actorValueName* actorValueName /* src: GUESS (medium) */,
                                    float value /* src: GUESS (medium) */) {
-    int id = ActorValueList_LookupActorValueByName(actorValueName->unk00);  // src: GUESS (medium) actor value id from name lookup
+    int id = ActorValueList_LookupActorValueByName(actorValueName->name);  // src: GUESS (medium) actor value id from name lookup
     if (id == 0xA4)
-        return SkyrimScript_LogAVError(actorValueName->unk00, "does not exist", self, extra);
+        return SkyrimScript_LogAVError(actorValueName->name, "does not exist", self, extra);
 
     char* tbl = (char*)g_ActorValueList_ctor_pTable;  // src: GUESS (low) actor value info table
-    Struct_1409fff30_ent* ent = (Struct_1409fff30_ent*)((char**)((Struct_1409fff30_tbl_h*)tbl)->unk08)[(long long)id];  // src: GUESS (low) actor value info entry
+    Struct_1409fff30_ent* ent = (Struct_1409fff30_ent*)((char**)((Struct_1409fff30_tbl_h*)tbl)->actorValues)[(long long)id];  // src: GUESS (low) actor value info entry
     unsigned flags = ent->flags;  // src: GUESS (low) flag word
     if ((unsigned char)(flags >> 14) & 1)
-        return SkyrimScript_LogAVError(actorValueName->unk00, "cannot be modified in scripts", self, extra);
+        return SkyrimScript_LogAVError(actorValueName->name, "cannot be modified in scripts", self, extra);
 
     float v = fabsf(value);  // src: GUESS (medium) magnitude of the change
     if (!((unsigned char)(flags >> 9) & 1))

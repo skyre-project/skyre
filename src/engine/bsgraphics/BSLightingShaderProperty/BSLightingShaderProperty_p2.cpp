@@ -114,9 +114,9 @@ struct TagScope_14151c0e0 {
 namespace {
 // Struct_14151c2c0_vec: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
 struct Struct_14151c2c0_vec {
-    float unk00;                        // 00
-    float unk04;                        // 04
-    float unk08;                        // 08
+    float red;                        // 00  src: GUESS (medium)
+    float green;                        // 04  src: GUESS (medium)
+    float blue;                        // 08  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_14151c2c0_vec) == 0xC, "Struct_14151c2c0_vec layout");
 }
@@ -393,8 +393,8 @@ unsigned long long BSLightingShaderProperty::AddToDebugTintTable(void* vec__p) {
     for (unsigned i = 0; i < g_CleanupStaticInitGlobals_BSTArrayBase; ++i) {  // src: GUESS (high)
         if (matchIndex != 0xffffffff) return matchIndex;
         char* entries = (char*)g_BSLightingShaderProperty_AddToDebugTintTable_BSTArrayHeapAllocator;  // src: GUESS (medium)
-        bool eq = vec->unk00 == *(float*)(entries + (unsigned long long)i * 0xc) && vec->unk04 == *(float*)(entries + 4 + (unsigned long long)i * 0xc) &&  // src: GUESS (medium)
-                  vec->unk08 == *(float*)(entries + 8 + (unsigned long long)i * 0xc);
+        bool eq = vec->red == *(float*)(entries + (unsigned long long)i * 0xc) && vec->green == *(float*)(entries + 4 + (unsigned long long)i * 0xc) &&  // src: GUESS (medium)
+                  vec->blue == *(float*)(entries + 8 + (unsigned long long)i * 0xc);
         matchIndex = eq ? i : 0xffffffff;
     }
     if (matchIndex == 0xffffffff) {
@@ -403,7 +403,7 @@ unsigned long long BSLightingShaderProperty::AddToDebugTintTable(void* vec__p) {
         matchIndex = newIndex;
         if (newIndex != 0xffffffff) {
             *(long long*)(base + (unsigned long long)newIndex * 0xc) = *(long long*)vec;
-            *(float*)(base + 8 + (unsigned long long)newIndex * 0xc) = vec->unk08;
+            *(float*)(base + 8 + (unsigned long long)newIndex * 0xc) = vec->blue;
         }
     }
     return matchIndex;  // src: GUESS (low)

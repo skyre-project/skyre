@@ -59,9 +59,9 @@ namespace {
 // Struct_140484e30_procMgr: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
 struct Struct_140484e30_procMgr {
     unsigned char _pad_0[0xC];
-    unsigned int unk0C;  // 0C
+    unsigned int capacity;  // 0C  src: GUESS (medium)
     unsigned char _pad_10[0x8];
-    void* unk18;  // 18
+    void* sentinel;  // 18  src: GUESS (medium)
     unsigned char _pad_20[0x180];
     void* bucketTable;  // 1A0  src: GUESS (low)
 };
@@ -239,11 +239,11 @@ void BGSProcedureShoutExecState::LoadGame(BGSLoadGameBuffer* stream /* src: GUES
         BSCRC32_CRC_8Bytes(&keyHash, editorKey.data);
         ScatterEntry* bucketTable = (ScatterEntry*)procMgr->bucketTable;  // src: GUESS (medium) scatter table base
         if (bucketTable) {
-            ScatterEntry* entry = bucketTable + (keyHash & (procMgr->unk0C - 1));  // src: GUESS (high) bucket slot
+            ScatterEntry* entry = bucketTable + (keyHash & (procMgr->capacity - 1));  // src: GUESS (high) bucket slot
             if (entry->next) {
                 while (entry->key != editorKey.data) {
                     entry = entry->next;
-                    if (entry == (ScatterEntry*)procMgr->unk18)
+                    if (entry == (ScatterEntry*)procMgr->sentinel)
                         goto found_done;
                 }
                 void* factory = entry->val;  // src: GUESS (medium) factory stored in the entry

@@ -178,7 +178,7 @@ namespace {
 // Struct_140751460_cursor_2: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_140751460_cursor_2 {
     unsigned char _pad_0[0x10];
-    unsigned char unk10[0x8];  // 10  src: SHAPE (embedded object: address only)
+    unsigned char next[0x8];  // 10  src: SHAPE (embedded object: address only); name src: GUESS (low)
 };
 static_assert(sizeof(Struct_140751460_cursor_2) == 0x18, "Struct_140751460_cursor_2 layout");
 }
@@ -252,7 +252,7 @@ struct Struct_140751460_cursor {
     unsigned char _pad_0[0x8];
     long long unk08;  // 08
     unsigned char _pad_10[0x18D];
-    unsigned char unk19D;  // 19D
+    unsigned char weaponType;  // 19D  src: GUESS (medium)
     unsigned char _pad_19E[0x2];
 };
 static_assert(sizeof(Struct_140751460_cursor) == 0x1A0, "Struct_140751460_cursor layout");
@@ -388,7 +388,7 @@ namespace {
 // Struct_140759b90_DAT_1420ad650: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_140759b90_DAT_1420ad650 {
     unsigned char _pad_0[0x8];
-    char* unk08;  // 08
+    char* message;  // 08  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_140759b90_DAT_1420ad650) == 0x10, "Struct_140759b90_DAT_1420ad650 layout");
 }
@@ -397,7 +397,7 @@ namespace {
 // Struct_14075aa50_baseForm: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_14075aa50_baseForm {
     unsigned char _pad_0[0x40];
-    unsigned char unk40;  // 40
+    unsigned char cellFlags;  // 40  src: GUESS (low) (field of TESObjectCELL)
 };
 static_assert(sizeof(Struct_14075aa50_baseForm) == 0x41, "Struct_14075aa50_baseForm layout");
 }
@@ -582,8 +582,8 @@ static_assert(sizeof(Struct_140752630_ent) == 0x20, "Struct_140752630_ent layout
 namespace {
 // Struct_140756f90_e: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_140756f90_e {
-    unsigned int unk00;                 // 00
-    unsigned char unk04[0x4];           // 04  src: SHAPE (embedded object: address only)
+    unsigned int timer;                 // 00  src: GUESS (low)
+    unsigned char targetHandle[0x4];           // 04  src: SHAPE (embedded object: address only); name src: GUESS (medium)
     int mostRecentAction;                          // 08  src: GUESS (medium)
     unsigned char _pad_C[0x4];
 };
@@ -604,8 +604,8 @@ namespace {
 // Struct_14075aa50_smartPtr: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_14075aa50_smartPtr {
     unsigned char _pad_0[0x20];
-    Struct_14075aa50_unk20* unk20;      // 20
-    unsigned char unk28[0x8];           // 28  src: SHAPE (embedded object: address only)
+    Struct_14075aa50_unk20* handleRefObject;      // 20  src: GUESS (low)
+    unsigned char refCount[0x8];           // 28  src: SHAPE (embedded object: address only); name src: GUESS (medium)
 };
 static_assert(sizeof(Struct_14075aa50_smartPtr) == 0x30, "Struct_14075aa50_smartPtr layout");
 }
@@ -1348,19 +1348,19 @@ struct Node {
 namespace {
 // Struct_140759540_node: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
 struct Struct_140759540_node {
-    unsigned long long unk00;  // 00
+    unsigned long long faction;  // 00  src: GUESS (medium)
     unsigned char _pad_8[0x8];
-    unsigned int unk10;  // 10
+    unsigned int crimeGold;  // 10  src: GUESS (medium)
     unsigned char _pad_14[0x4];
-    Struct_140759540_node* unk18;  // 18
+    Struct_140759540_node* next;  // 18  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_140759540_node) == 0x20, "Struct_140759540_node layout");
 }
 namespace {
 // Struct_1407597d0_entry: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
 struct Struct_1407597d0_entry {
-    unsigned long long unk00;           // 00
-    unsigned long long unk08;           // 08
+    unsigned long long key;           // 00  src: GUESS (low)
+    unsigned long long stolenValue;           // 08  src: GUESS (medium)
     Struct_1407597d0_entry* next;      // 10  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_1407597d0_entry) == 0x18, "Struct_1407597d0_entry layout");
@@ -2382,7 +2382,7 @@ void* PlayerCharacter::SetZeroTaggedSlotValues(float fillValue /* src: GUESS (me
     SKD_FN(140751460);
     Struct_140751460_cursor* cursor = (Struct_140751460_cursor*)this->GetCurrentWeapon(0);  // src: GUESS (low)
     if (cursor) {
-        if (cursor->unk19D == 7) {
+        if (cursor->weaponType == 7) {
             unsigned long long slotCount = this->bowDrawTimers.size;  // src: GUESS (medium)
             if ((unsigned int)slotCount) {
                 Struct_140751460_slots* slots = (Struct_140751460_slots*)&this->bowDrawTimers.data;  // src: GUESS (medium)
@@ -2392,7 +2392,7 @@ void* PlayerCharacter::SetZeroTaggedSlotValues(float fillValue /* src: GUESS (me
                     cursor = (Struct_140751460_cursor*)slots->next;
                     slots = slots->next;
                 }
-                for (char* slotsEnd = (char*)&((Struct_140751460_slots_el*)slots)[slotCount]; (char*)cursor != slotsEnd; cursor = (Struct_140751460_cursor*)((Struct_140751460_cursor_2*)cursor)->unk10) {  // src: GUESS (medium)
+                for (char* slotsEnd = (char*)&((Struct_140751460_slots_el*)slots)[slotCount]; (char*)cursor != slotsEnd; cursor = (Struct_140751460_cursor*)((Struct_140751460_cursor_2*)cursor)->next) {  // src: GUESS (medium)
                     // only slots whose second qword is zero get the fill value
                     if (!cursor->unk08)
                         *(float*)cursor = fillValue;
@@ -3308,7 +3308,7 @@ void PlayerCharacter::RemoveAllActionsForObject(TESObjectREFR* target /* src: GU
         Opaque_140756f90_obj* obj;  // src: GUESS (medium) ref-counted object resolved from the slot handle
         {
             RefGuard g;  // src: GUESS (medium) scoped ref holder for the resolved object
-            BSPointerHandleManagerInterface_GetSmartPointer((unsigned*)&e->unk04, (Struct_14017be10*)&g.p);
+            BSPointerHandleManagerInterface_GetSmartPointer((unsigned*)&e->targetHandle, (Struct_14017be10*)&g.p);
             obj = (Opaque_140756f90_obj*)g.p;
         }
         if (((void*)target) == obj) {
@@ -3317,7 +3317,7 @@ void PlayerCharacter::RemoveAllActionsForObject(TESObjectREFR* target /* src: GU
             else
                 F_(int, (char*)this, 0x7f4 + (long long)prev * 12) = e->mostRecentAction;
             i = e->mostRecentAction;
-            e->unk00 = 0xbf800000u;
+            e->timer = 0xbf800000u;
             e->mostRecentAction = 0x10;
         } else {
             prev = i;
@@ -3920,14 +3920,14 @@ unsigned int PlayerCharacter::GetNonViolentAccumulatedCrimeGoldValue(unsigned lo
         if (table) {
             unsigned long long idx = hash & (unsigned long long)(this->crimeGoldMap.capacity - 1);  // src: GUESS (low)
             Struct_140759540_node* node = (Struct_140759540_node*)(table + (idx << 5));  // src: GUESS (low)
-            if (node->unk18) {
-                while (node->unk00 != apFaction) {
-                    node = node->unk18;
+            if (node->next) {
+                while (node->faction != apFaction) {
+                    node = node->next;
                     // reached the map sentinel: key is not stored
                     if ((unsigned long long*)node == (unsigned long long*)this->crimeGoldMap.sentinel)
                         return 0;
                 }
-                return node->unk10;
+                return node->crimeGold;
             }
         }
     }
@@ -3958,12 +3958,12 @@ void PlayerCharacter::AddStolenItemValue(unsigned long long key /* src: GUESS (h
         if (bucketBase) {
             entry = (Struct_1407597d0_entry*)(bucketBase + 0x18ULL * ((unsigned)hashBuf & (this->stolenItemValueMap.capacity - 1)));
             if (entry->next) {
-                while (entry->unk00 != key) {
+                while (entry->key != key) {
                     entry = entry->next;
                     if ((unsigned long long*)entry == (unsigned long long*)this->stolenItemValueMap.sentinel)
                         goto LABEL_8;
                 }
-                hashBuf = entry->unk08;
+                hashBuf = entry->stolenValue;
                 existing = hashBuf;
             }
         }
@@ -3977,12 +3977,12 @@ void PlayerCharacter::AddStolenItemValue(unsigned long long key /* src: GUESS (h
         if (bucketBase2) {
             entry2 = (Struct_1407597d0_entry*)(bucketBase2 + 0x18ULL * ((unsigned)hashBuf & (this->stolenItemValueMap.capacity - 1)));
             if (entry2->next) {
-                while (entry2->unk00 != key) {
+                while (entry2->key != key) {
                     entry2 = entry2->next;
                     if ((unsigned long long*)entry2 == (unsigned long long*)this->stolenItemValueMap.sentinel)
                         goto LABEL_14;
                 }
-                outBuf = entry2->unk08;
+                outBuf = entry2->stolenValue;
             }
         }
     LABEL_14:
@@ -4115,7 +4115,7 @@ bool PlayerCharacter::AttemptPickpocket(TESObjectREFR* targetRef /* src: GUESS (
     } else {
         Actor_PickpocketAlarm(this, target, nullptr, 0);
     }
-    SendHUDMessage_ShowHUDMessage(((Struct_140759b90_DAT_1420ad650*)Setting_sPickpocketFail)->unk08, nullptr, true);
+    SendHUDMessage_ShowHUDMessage(((Struct_140759b90_DAT_1420ad650*)Setting_sPickpocketFail)->message, nullptr, true);
     return false;
 }
 
@@ -4145,15 +4145,15 @@ void PlayerCharacter::GoToOutsidePrisonMarker(char flag /* src: GUESS (low) */) 
                 this->queuedTargetLoc.resetWeather = 1;
                 this->queuedTargetLoc.world = DoorTeleportData_GetTeleportWorldSpace((unsigned*)refData);
                 Struct_14075aa50_baseForm* baseForm = (Struct_14075aa50_baseForm*)DoorTeleportData_GetTeleportCell((int*)refData);  // src: GUESS (low)
-                if (baseForm && (baseForm->unk40 & 1) != 0)
+                if (baseForm && (baseForm->cellFlags & 1) != 0)
                     *(char**)&this->queuedTargetLoc.interior = (char*)baseForm;
                 this->queuedTargetLoc.isValid = 1;
             }
             if (smartRef) {
-                volatile long* rc = (volatile long*)&smartRef->unk28;  // src: GUESS (medium)
+                volatile long* rc = (volatile long*)&smartRef->refCount;  // src: GUESS (medium)
                 long old = _InterlockedExchangeAdd(rc, -1);  // src: GUESS (low)
                 if (((old - 1) & 0x3ff) == 0)
-                    ((NiRefObject*)&smartRef->unk20)->DeleteThis();
+                    ((NiRefObject*)&smartRef->handleRefObject)->DeleteThis();
             }
             heldState = this->currentPrisonFaction;
         }

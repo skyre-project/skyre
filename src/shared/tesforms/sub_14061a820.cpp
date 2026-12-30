@@ -7,7 +7,7 @@ namespace {
 // Struct_14061a820_node: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
 struct Struct_14061a820_node {
     unsigned char _pad_0[0x40];
-    long long unk40;  // 40
+    long long freeHead;  // 40  src: GUESS (medium)
     unsigned char _pad_48[0x20];
     int childCount;  // 68  src: GUESS (low)
     unsigned char _pad_6C[0x4];
@@ -25,7 +25,7 @@ extern "C" __int64 sub_14061a820(Struct_14061a820* self /* src: GUESS (medium) *
     }
     int childCount = node->childCount;  // src: GUESS (medium)
     if (childCount) {
-        __int64* slot = &node->unk40;  // src: GUESS (medium)
+        __int64* slot = &node->freeHead;  // src: GUESS (medium)
         do {
             sub_14061a820(self, slot, context, freeNode);
             slot++;
@@ -38,7 +38,7 @@ extern "C" __int64 sub_14061a820(Struct_14061a820* self /* src: GUESS (medium) *
         *(int*)&self->unk0C -= 4;
     } else {
         // Not freeing: push node onto the pool's free list at +0x18.
-        node->unk40 = self->freeHead;
+        node->freeHead = self->freeHead;
         node->childCount = 0;
         self->freeHead = (__int64)node;
     }

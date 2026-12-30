@@ -26,7 +26,7 @@ namespace {
 // Struct_14047ccc0_p: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_14047ccc0_p {
     unsigned char _pad_0[0x28];
-    unsigned int unk28;  // 28
+    unsigned int handleRefCount;  // 28  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_14047ccc0_p) == 0x2C, "Struct_14047ccc0_p layout");
 }
@@ -38,7 +38,7 @@ namespace {
 // Struct_14047ccc0_flagNode: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_14047ccc0_flagNode {
     unsigned char _pad_0[0x8];
-    unsigned char unk08;  // 08
+    unsigned char boolFlags;  // 08  src: GUESS (medium)
     unsigned char _pad_9[0x7];
 };
 static_assert(sizeof(Struct_14047ccc0_flagNode) == 0x10, "Struct_14047ccc0_flagNode layout");
@@ -215,7 +215,7 @@ void BGSProcedurePursue::InitExecState(long long** cond /* src: GUESS (low) (con
                     ref.assign(obj);
                     uint32_t ef = entry->flags;  // src: GUESS (medium) (entry flag word)
                     if ((ef & 0x4000000) != 0 && (ef & 0x3F00000) == seq &&
-                        (((Struct_14047ccc0_p*)ref.p)->unk28 >> 11) == idx) {
+                        (((Struct_14047ccc0_p*)ref.p)->handleRefCount >> 11) == idx) {
                         goto found;
                     }
                     ref.reset();
@@ -233,7 +233,7 @@ void BGSProcedurePursue::InitExecState(long long** cond /* src: GUESS (low) (con
         this->AllocateLocation((Struct_1404696e0*)cond, 1u, (long long*)target + 4);
         this->AllocateLocation((Struct_1404696e0*)cond, 2u, (long long*)target + 3);
         Struct_14047ccc0_flagNode* flagNode = (Struct_14047ccc0_flagNode*)BGSProcedureBase_ParameterArray_GetParam((char*)&this->parameters, 3u, (Struct_14044bcd0*)(*cond)[2]);  // src: GUESS (medium) (node carrying flag bits)
-        bool hasFlag = flagNode ? (((flagNode->unk08) >> 1) & 1) != 0 : false;  // src: GUESS (medium) (bit 1 of node byte 8)
+        bool hasFlag = flagNode ? (((flagNode->boolFlags) >> 1) & 1) != 0 : false;  // src: GUESS (medium) (bit 1 of node byte 8)
         target->hasFlag = hasFlag;
         target->fFollowSlowdownZoneWidth = fFollowSlowdownZoneWidth;
         target->fFollowMatchSpeedZoneWidth = fFollowMatchSpeedZoneWidth;

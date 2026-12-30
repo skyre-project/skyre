@@ -8,7 +8,7 @@ namespace {
 // Struct_1415bce80_self: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_1415bce80_self {
     unsigned char _pad_0[0x140];
-    unsigned char unk140[0x8];  // 140  src: SHAPE (embedded object: address only)
+    unsigned char stringList[0x8];  // 140  src: SHAPE (embedded object: address only); name src: GUESS (low)
 };
 static_assert(sizeof(Struct_1415bce80_self) == 0x148, "Struct_1415bce80_self layout");
 }
@@ -17,9 +17,9 @@ namespace {
 // Struct_1415bce80_strArray: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_1415bce80_strArray {
     unsigned char _pad_0[0x8];
-    unsigned int unk08;  // 08
+    unsigned int capacity;  // 08  src: GUESS (medium)
     unsigned char _pad_C[0x4];
-    unsigned char unk10[0x8];  // 10  src: SHAPE (embedded object: address only)
+    unsigned char count[0x8];  // 10  src: SHAPE (embedded object: address only); name src: GUESS (medium)
 };
 static_assert(sizeof(Struct_1415bce80_strArray) == 0x18, "Struct_1415bce80_strArray layout");
 }
@@ -58,7 +58,7 @@ struct ScopedAllocFunctor {
 
 extern "C" void sub_1415bce80(Struct_1415bce80_self* self /* src: GUESS (medium) */, clib::BSTArray<void>* src /* src: GUESS (medium) */) {
     // self+0x140 holds the BSTArray<BSString> being rebuilt
-    Struct_1415bce80_strArray* strArray = (Struct_1415bce80_strArray*)&self->unk140;  // src: GUESS (medium)
+    Struct_1415bce80_strArray* strArray = (Struct_1415bce80_strArray*)&self->stringList;  // src: GUESS (medium)
     ClearRecordPool(strArray, true);
     unsigned int srcCount = src->size;  // src: GUESS (medium)
     if (srcCount) {
@@ -68,7 +68,7 @@ extern "C" void sub_1415bce80(Struct_1415bce80_self* self /* src: GUESS (medium)
             unsigned int slot;  // src: GUESS (medium)
             {
                 ScopedAllocFunctor allocator(((char*)strArray));  // src: GUESS (medium)
-                slot = BSTArrayBase_AddUninitialized(&strArray->unk10, &allocator.f, strArray->unk08, 0x10u);
+                slot = BSTArrayBase_AddUninitialized(&strArray->count, &allocator.f, strArray->capacity, 0x10u);
             }
             if (slot != 0xFFFFFFFFu) {
                 BSStr* dstStr = (BSStr*)(*(char**)strArray + ((unsigned long long)slot << 4));  // src: GUESS (medium)

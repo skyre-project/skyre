@@ -14,7 +14,7 @@ namespace {
 // Struct_14055d960_unk00: the fields this code uses; src: SHAPE (2 accesses, class not known)
 struct Struct_14055d960_unk00 {
     unsigned char _pad_0[0x98];
-    float unk98;  // 98
+    float actionValue;  // 98  src: GUESS (low)
 };
 }
 
@@ -22,7 +22,7 @@ namespace {
 // Struct_14055d960_unk158: the fields this code uses; src: SHAPE (1 accesses, class not known)
 struct Struct_14055d960_unk158 {
     unsigned char _pad_0[0x20];
-    char* unk20;  // 20
+    char* combatContext;  // 20  src: GUESS (medium)
 };
 }
 struct TESActionData;
@@ -31,7 +31,7 @@ namespace {
 // Struct_14055d960_ptr_tls6a0: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_14055d960_ptr_tls6a0 {
     unsigned char _pad_0[0x158];
-    char* unk158;  // 158
+    char* combatState;  // 158  src: GUESS (low)
 };
 static_assert(sizeof(Struct_14055d960_ptr_tls6a0) == 0x160, "Struct_14055d960_ptr_tls6a0 layout");
 }
@@ -158,10 +158,10 @@ extern "C" void sub_14055d960(Struct_14055d960* objPtr /* src: GUESS (medium) */
     actor->unk3C |= 0x100u;
 
     // only refresh the action value when it has decayed to ~zero
-    if (fabsf(((Struct_14055d960_unk00*)objPtr->aimController)->unk98) > 0.000099999997f)
+    if (fabsf(((Struct_14055d960_unk00*)objPtr->aimController)->actionValue) > 0.000099999997f)
         return;
 
-    CombatThreadContext* mgr = (CombatThreadContext*)((Struct_14055d960_unk158*)(((Struct_14055d960_ptr_tls6a0*)ptr_tls6a0)->unk158))->unk20;  // src: GUESS (low)
+    CombatThreadContext* mgr = (CombatThreadContext*)((Struct_14055d960_unk158*)(((Struct_14055d960_ptr_tls6a0*)ptr_tls6a0)->combatState))->combatContext;  // src: GUESS (low)
     char* refPtr;  // src: GUESS (medium)
     unsigned handle;  // src: GUESS (medium)
     if (mgr->useActorPointers != 0) {
@@ -198,7 +198,7 @@ extern "C" void sub_14055d960(Struct_14055d960* objPtr /* src: GUESS (medium) */
             }
         }
         if (sub_14080e1d0(&actionData, g_Actor_UpdateMovementActionValue_data, &val)) {
-            ((Struct_14055d960_unk00*)objPtr->aimController)->unk98 = val;
+            ((Struct_14055d960_unk00*)objPtr->aimController)->actionValue = val;
         }
     }
 }

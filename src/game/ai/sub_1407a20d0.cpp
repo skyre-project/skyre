@@ -26,7 +26,7 @@ namespace {
 // Struct_1407a20d0_elem: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_1407a20d0_elem {
     unsigned char _pad_0[0x8];
-    unsigned char unk08[0x8];  // +08
+    unsigned char secondString[0x8];  // +08  src: GUESS (medium)
     void* unk10;  // +10
     unsigned int unk18;  // 18
 };
@@ -58,7 +58,7 @@ extern "C" unsigned sub_1407a20d0(Struct_1407a20d0_array* array /* src: GUESS (m
     Struct_1407a20d0_newElem* newElem = (Struct_1407a20d0_newElem*)&((unsigned(*)[8])dataBase)[index];  // src: GUESS (medium)
     // Element layout: two pointer pairs, one pointer, one dword (32 bytes total).
     BSFixedString_ctor_b1040(newElem, (void*)elem);
-    BSFixedString_ctor_b1040((unsigned*)newElem + 2, (void*)&((Struct_1407a20d0_elem*)elem)->unk08[0]);
+    BSFixedString_ctor_b1040((unsigned*)newElem + 2, (void*)&((Struct_1407a20d0_elem*)elem)->secondString[0]);
     newElem->unk10 = ((Struct_1407a20d0_elem*)elem)->unk10;
     ((unsigned*)newElem)[6] = ((Struct_1407a20d0_elem*)elem)->unk18;
     return index;  // src: GUESS (low)

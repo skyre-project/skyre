@@ -23,13 +23,13 @@ static_assert(sizeof(Struct_14029cf30_entry) == 0xC, "Struct_14029cf30_entry lay
 namespace {
 // Struct_14029cf30_entryArray: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_14029cf30_entryArray {
-    Struct_14029cf30_unk00_el* unk00;  // 00
+    Struct_14029cf30_unk00_el* entries;  // 00  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_14029cf30_entryArray) == 0x8, "Struct_14029cf30_entryArray layout");
 }
 
 extern "C" char* sub_14029cf30(Struct_14029cf30_entryArray* entryArray /* src: GUESS (medium) */, uint32_t startIndex /* src: GUESS (medium) */, uint32_t count /* src: GUESS (high) */) {
-    Struct_14029cf30_entry* entry = (Struct_14029cf30_entry*)(entryArray->unk00)[startIndex].unk00;  // src: GUESS (medium)
+    Struct_14029cf30_entry* entry = (Struct_14029cf30_entry*)(entryArray->entries)[startIndex].unk00;  // src: GUESS (medium)
     if (count) {
         size_t remaining = count;  // src: GUESS (high)
         do {

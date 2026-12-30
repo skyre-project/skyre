@@ -36,10 +36,10 @@ static_assert(offsetof(Struct_1405aba40_record, unk18) == 0x18, "Struct_1405aba4
 struct Struct_1405aba40_entry {
     char* unk00;                        // 00  BSFixedString
     char* unk08;                        // 08  BSFixedString
-    Struct_1405aba40_record unk10;      // 10
+    Struct_1405aba40_record contentId;      // 10  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_1405aba40_entry) == 0x38, "Struct_1405aba40_entry layout");
-static_assert(offsetof(Struct_1405aba40_entry, unk10) == 0x10, "Struct_1405aba40_entry unk10");
+static_assert(offsetof(Struct_1405aba40_entry, contentId) == 0x10, "Struct_1405aba40_entry unk10");
 
 // BSTArray of entries (heap allocator + size); src: SHAPE (unk<offset>)
 struct Struct_1405aba40_array {
@@ -105,7 +105,7 @@ extern "C" void sub_1405aba40() {
 
     if (sub_140608210(g_pInstalledContent, &installed)) {
         for (std::uint32_t i = 0; i < installed.size; ++i) {
-            Struct_1405aba40_record record(installed.data[i].unk10);
+            Struct_1405aba40_record record(installed.data[i].contentId);
             bool needsRegister = true;  // src: GUESS (confidence: low)
             if (BSPlatform_ContentId_IsSet_AndRelease(record)) {
                 void* content = FindMarketplaceContent(&record);
@@ -144,7 +144,7 @@ extern "C" void sub_1405aba40() {
     if (installed.data) {
         Struct_1405aba40_entry* entry = installed.data;
         for (std::uint64_t n = installed.size; n != 0; --n, ++entry) {
-            BSPlatform_ContentId_dtor(&entry->unk10);
+            BSPlatform_ContentId_dtor(&entry->contentId);
             BSFixedString_Release(&entry->unk08);
             BSFixedString_Release(&entry->unk00);
         }

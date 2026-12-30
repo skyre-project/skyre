@@ -17,7 +17,7 @@ namespace {
 // Struct_14156b5e0_buf_2: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_14156b5e0_buf_2 {
     unsigned char _pad_0[0x1];
-    unsigned char unk01[0x7];  // 01  src: SHAPE (embedded object: address only)
+    unsigned char terminator[0x7];  // 01  src: SHAPE (embedded object: address only); name src: GUESS (low)
 };
 static_assert(sizeof(Struct_14156b5e0_buf_2) == 0x8, "Struct_14156b5e0_buf_2 layout");
 }
@@ -25,8 +25,8 @@ namespace {
 // Struct_14156b5e0_buf: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_14156b5e0_buf {
     unsigned char _pad_0[0x8];
-    long long unk08;                    // 08
-    long long unk10;                    // 10
+    long long refCount;                    // 08  src: GUESS (medium)
+    long long length;                    // 10  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_14156b5e0_buf) == 0x18, "Struct_14156b5e0_buf layout");
 }
@@ -320,12 +320,12 @@ long long* NiString::Construct_14156b5e0(char ch /* src: GUESS (medium) */) {
     s64* out /* src: GUESS (medium) */ = (s64*)this;
     Struct_14156b5e0_buf* buf = (Struct_14156b5e0_buf*)((void* (*)(long long)) & crt_NiMalloc)(0x20);  // src: GUESS (medium)
     *(long long*)buf = 0x20;
-    buf->unk08 = 1;
-    buf->unk10 = 0;
+    buf->refCount = 1;
+    buf->length = 0;
     ++buf;
     *out = (long long)buf;
     *(char*)buf = ch;
-    *((char*)((Struct_14156b5e0_buf_2*)buf)->unk01) = 0;
+    *((char*)((Struct_14156b5e0_buf_2*)buf)->terminator) = 0;
     char* str = (char*)(*out);  // src: GUESS (medium)
     if (str) {
         u64 len = 0xFFFFFFFFFFFFFFFFull;  // src: GUESS (medium)

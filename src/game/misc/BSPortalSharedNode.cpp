@@ -17,10 +17,10 @@ namespace {
 // Struct_140fe9e20_process: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_140fe9e20_process {
     unsigned char _pad_0[0x30190];
-    char* unk30190;                     // 30190
-    int unk30198;                       // 30198
+    char* portalGraphEntry;                     // 30190  src: GUESS (medium)
+    int cullMode;                       // 30198  src: GUESS (medium)
     unsigned char _pad_3019C[0x4];
-    long long unk301A0;  // 301A0
+    long long compoundFrustum;  // 301A0  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_140fe9e20_process) == 0x301A8, "Struct_140fe9e20_process layout");
 }
@@ -29,7 +29,7 @@ namespace {
 // Struct_140fe9d90_holder: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_140fe9d90_holder {
     unsigned char _pad_0[0x10];
-    unsigned int unk10;  // 10
+    unsigned int count;  // 10  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_140fe9d90_holder) == 0x14, "Struct_140fe9d90_holder layout");
 }
@@ -190,14 +190,14 @@ void BSPortalSharedNode::Destruct() {
     Struct_140fe9d90_holder* holder = (Struct_140fe9d90_holder*)&obj->lights;  // src: GUESS (medium) holder field at +0x128
     if (*(void**)holder) {
         BSTArrayHeapAllocator_Deallocate((void**)holder);
-        holder->unk10 = 0;
+        holder->count = 0;
     }
     obj->portal = 0;
     if (*(void**)holder) {
         BSTArrayHeapAllocator_Deallocate((void**)holder);
-        holder->unk10 = 0;
+        holder->count = 0;
     }
-    BSTArrayBase_dtor_e0ca0(&holder->unk10);
+    BSTArrayBase_dtor_e0ca0(&holder->count);
     BSTArrayHeapAllocator_dtor(holder);
     NiNode_dtor_e19d0(self);
 }
@@ -208,17 +208,17 @@ void BSPortalSharedNode::OnVisible(NiCullingProcess* process, int32_t alphaGroup
     SKD_FN(140fe9e20);
     if (this->children.size == 0)
         return;
-    BSPortalGraphEntry* lookupTable = (BSPortalGraphEntry*)((Struct_140fe9e20_process*)process)->unk30190;  // src: GUESS (low)
+    BSPortalGraphEntry* lookupTable = (BSPortalGraphEntry*)((Struct_140fe9e20_process*)process)->portalGraphEntry;  // src: GUESS (low)
     unsigned long long byteOffset = 0;  // src: GUESS (medium)
-    long long savedCurrent = ((Struct_140fe9e20_process*)process)->unk301A0;  // src: GUESS (medium)
+    long long savedCurrent = ((Struct_140fe9e20_process*)process)->compoundFrustum;  // src: GUESS (medium)
     long long resolved = 0;  // src: GUESS (medium)
     if (lookupTable)
         resolved = lookupTable->GetVisibilityFromMap(this);
     if (!resolved) {
-        if ((((unsigned int)((Struct_140fe9e20_process*)process)->unk30198) - 1) & 0xFFFFFFFDu)
+        if ((((unsigned int)((Struct_140fe9e20_process*)process)->cullMode) - 1) & 0xFFFFFFFDu)
             return;
     }
-    ((Struct_140fe9e20_process*)process)->unk301A0 = resolved;
+    ((Struct_140fe9e20_process*)process)->compoundFrustum = resolved;
     if (resolved)
         BSCompoundFrustum_PrethreadOpList((char*)resolved);
     unsigned short count = this->children.freeIdx;  // src: GUESS (medium)
@@ -233,7 +233,7 @@ void BSPortalSharedNode::OnVisible(NiCullingProcess* process, int32_t alphaGroup
         } while (remaining);
     }
     // Restore the slot saved on entry.
-    ((Struct_140fe9e20_process*)process)->unk301A0 = savedCurrent;
+    ((Struct_140fe9e20_process*)process)->compoundFrustum = savedCurrent;
 }
 
 // sub_140fea050  name: BSPortalSharedNode::~BSPortalSharedNode  // src: COMMONLIB (vtable slot 0x0: ~BSPortalSharedNode() override)

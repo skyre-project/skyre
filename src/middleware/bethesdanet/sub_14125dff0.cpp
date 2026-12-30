@@ -5,11 +5,11 @@ namespace {
 // Struct_14125dff0_a1: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_14125dff0_a1 {
     unsigned char _pad_0[0xD0];
-    unsigned char unkD0[0x44];          // D0  src: SHAPE (embedded object: address only)
+    unsigned char contentId[0x44];          // D0  src: SHAPE (embedded object: address only); name src: GUESS (medium)
     unsigned int unk114;                // 114
     unsigned char _pad_118[0xB0];
-    unsigned char unk1C8[0x60];         // 1C8  src: SHAPE (embedded object: address only)
-    unsigned char unk228[0x8];          // 228  src: SHAPE (embedded object: address only)
+    unsigned char platforms[0x60];         // 1C8  src: SHAPE (embedded object: address only); name src: GUESS (medium)
+    unsigned char contentVersions[0x8];          // 228  src: SHAPE (embedded object: address only); name src: GUESS (medium)
 };
 static_assert(sizeof(Struct_14125dff0_a1) == 0x230, "Struct_14125dff0_a1 layout");
 }
@@ -36,12 +36,12 @@ struct RetGuard {
 extern "C" unsigned long long* sub_14125dff0(Struct_14125dff0_a1* self /* src: GUESS (medium) */, unsigned long long* src /* src: GUESS (medium) */) {
     RetGuard guard(src);
     char temp[56];
-    char* s = BSPlatform_ContentId_GetText((char*)&self->unkD0);
+    char* s = BSPlatform_ContentId_GetText((char*)&self->contentId);
     void* obj = BSPlatform_ContentId_ContentId_FromPath(temp, s);
     BSPlatform_ContentVersion_Make_FromId(src, obj);
     guard.flag = 1;
     *(uint32_t*)(*(char**)src + 0x70) = self->unk114;
-    BSPlatform_ContentVersion_SetPlatforms(*(void**)src, &self->unk1C8);
-    BSTArray_BSTSmartPointer_push_back_Moved((char*)&self->unk228, src);
+    BSPlatform_ContentVersion_SetPlatforms(*(void**)src, &self->platforms);
+    BSTArray_BSTSmartPointer_push_back_Moved((char*)&self->contentVersions, src);
     return src;
 }

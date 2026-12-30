@@ -18,7 +18,7 @@ namespace {
 // Struct_140608d30_target_2: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_140608d30_target_2 {
     unsigned char _pad_0[0x10];
-    unsigned int unk10;  // 10
+    unsigned int entryCount;  // 10  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_140608d30_target_2) == 0x14, "Struct_140608d30_target_2 layout");
 }
@@ -48,7 +48,7 @@ namespace {
 // Struct_140608d30_target: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_140608d30_target {
     unsigned char _pad_0[0x8];
-    unsigned int unk08;  // 08
+    unsigned int capacity;  // 08  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_140608d30_target) == 0xC, "Struct_140608d30_target layout");
 }
@@ -211,8 +211,8 @@ namespace {
 // Struct_140609580_entry: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_140609580_entry {
     unsigned char _pad_0[0x8];
-    unsigned char unk08[0x8];           // 08  src: SHAPE (embedded object: address only)
-    unsigned char unk10[0x8];           // 10  src: SHAPE (embedded object: address only)
+    unsigned char directory[0x8];           // 08  src: SHAPE (embedded object: address only); name src: GUESS (medium)
+    unsigned char contentId[0x8];           // 10  src: SHAPE (embedded object: address only); name src: GUESS (medium)
 };
 static_assert(sizeof(Struct_140609580_entry) == 0x18, "Struct_140609580_entry layout");
 }
@@ -220,8 +220,8 @@ namespace {
 // Struct_140609580_entry2: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_140609580_entry2 {
     unsigned char _pad_0[0x8];
-    unsigned char unk08[0x8];           // 08  src: SHAPE (embedded object: address only)
-    unsigned char unk10[0x8];           // 10  src: SHAPE (embedded object: address only)
+    unsigned char directory[0x8];           // 08  src: SHAPE (embedded object: address only); name src: GUESS (medium)
+    unsigned char contentId[0x8];           // 10  src: SHAPE (embedded object: address only); name src: GUESS (medium)
 };
 static_assert(sizeof(Struct_140609580_entry2) == 0x18, "Struct_140609580_entry2 layout");
 }
@@ -430,14 +430,14 @@ unsigned int InstalledContent::AddEntry(void* inputs__p, void* srcRec__p, char* 
         if (isB) {
             Struct_140608d30_target* target = (Struct_140608d30_target*)&this->registeredPluginEntries;
             fn.alloc = target;
-            unsigned int pos = BSTArrayBase_AddUninitialized(&((Struct_140608d30_target_2*)target)->unk10, &fn, target->unk08, 8);
+            unsigned int pos = BSTArrayBase_AddUninitialized(&((Struct_140608d30_target_2*)target)->entryCount, &fn, target->capacity, 8);
             if (pos != 0xFFFFFFFF)
                 (*(Entry56***)target)[pos] = entry;
             sub_140a683f0(g_Main_Init_ptr, entry, 1, status == 8);
         } else {
             Struct_140608d30_target* target = (Struct_140608d30_target*)&this->pluginEntries;
             fn.alloc = target;
-            unsigned int pos = BSTArrayBase_AddUninitialized(&((Struct_140608d30_target_2*)target)->unk10, &fn, target->unk08, 8);
+            unsigned int pos = BSTArrayBase_AddUninitialized(&((Struct_140608d30_target_2*)target)->entryCount, &fn, target->capacity, 8);
             if (pos != 0xFFFFFFFF)
                 (*(Entry56***)target)[pos] = entry;
             sub_140a683f0(g_Main_Init_ptr, entry, 0, status == 8);
@@ -470,8 +470,8 @@ void InstalledContent::Reset() {
         char** entries = (char**)(*(void**)&this->pluginEntries);  // src: GUESS (medium)
         Struct_140609580_entry* entry = (Struct_140609580_entry*)entries[entryIndex];  // src: GUESS (low)
         if (entry) {
-            ((void (*)(void* self))BSPlatform_ContentId_dtor)(&entry->unk10);
-            ((void (*)(void* str))BSFixedString_Release)(&entry->unk08);
+            ((void (*)(void* self))BSPlatform_ContentId_dtor)(&entry->contentId);
+            ((void (*)(void* str))BSFixedString_Release)(&entry->directory);
             ((void (*)(void* str))BSFixedString_Release)(entry);
             ((void (*)(void* block, unsigned long long size))operator_delete_sized)(entry, 0x38);
         }
@@ -485,8 +485,8 @@ void InstalledContent::Reset() {
         char** entries2 = (char**)(*(void**)&this->registeredPluginEntries);  // src: GUESS (medium)
         Struct_140609580_entry2* entry2 = (Struct_140609580_entry2*)entries2[entryIndex2];  // src: GUESS (low)
         if (entry2) {
-            ((void (*)(void* self))BSPlatform_ContentId_dtor)(&entry2->unk10);
-            ((void (*)(void* str))BSFixedString_Release)(&entry2->unk08);
+            ((void (*)(void* self))BSPlatform_ContentId_dtor)(&entry2->contentId);
+            ((void (*)(void* str))BSFixedString_Release)(&entry2->directory);
             ((void (*)(void* str))BSFixedString_Release)(entry2);
             ((void (*)(void* block, unsigned long long size))operator_delete_sized)(entry2, 0x38);
         }

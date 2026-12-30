@@ -10,9 +10,9 @@ struct Struct_140a75d30_self {
     unsigned char _pad_0[0x48];
     unsigned int unk48;  // 48
     unsigned char _pad_4C[0x4];
-    unsigned long long unk50;  // 50
+    unsigned long long name;  // 50  src: GUESS (medium)
     unsigned char _pad_58[0x20];
-    unsigned char unk78[0x1];  // 78 only its address is used: extent unknown
+    unsigned char version[0x1];  // 78 only its address is used: extent unknown  src: GUESS (low)
 };
 static_assert(sizeof(Struct_140a75d30_self) == 0x80, "Struct_140a75d30_self layout");
 }
@@ -75,7 +75,7 @@ extern "C" bool sub_140a75d30(Struct_140a75d30_self* self /* src: GUESS (high) *
     const char* s1Data = nullptr;  // src: GUESS (medium) (set only when tmp.s1 is non-empty)
     TempRec48 tmp(other);  // src: GUESS (low) (temporary copy of other's name/key fields)
 
-    const char* selfName = (const char* const)self->unk50;  // src: GUESS (medium) (string at self+0x50)
+    const char* selfName = (const char* const)self->name;  // src: GUESS (medium) (string at self+0x50)
     if (!selfName)
         selfName = str_Empty_19;
 
@@ -87,7 +87,7 @@ extern "C" bool sub_140a75d30(Struct_140a75d30_self* self /* src: GUESS (high) *
 
     bool eq = selfName ? (_stricmp(tmpName, selfName) == 0) : (s1Data == nullptr);  // src: GUESS (medium) (case-insensitive name match)
     if (eq && tmp.f0 == (const uint32_t)self->unk48 &&
-        sub_140ce8290(&self->unk78, (char*)&TempRec78(other).r)) {
+        sub_140ce8290(&self->version, (char*)&TempRec78(other).r)) {
         return true;
     }
     return false;

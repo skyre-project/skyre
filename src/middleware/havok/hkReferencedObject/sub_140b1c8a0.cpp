@@ -20,7 +20,7 @@ static_assert(sizeof(Struct_140b1c8a0_ctxBase) == 0x68, "Struct_140b1c8a0_ctxBas
 
 // Struct_140b1c8a0_context: the context passed to activate; src: SHAPE (class not known)
 struct Struct_140b1c8a0_context {
-    Struct_140b1c8a0_ctxBase* unk00;  // 00
+    Struct_140b1c8a0_ctxBase* character;  // 00  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_140b1c8a0_context) == 0x8, "Struct_140b1c8a0_context layout");
 
@@ -42,7 +42,7 @@ extern "C" unsigned long long sub_140b1c8a0(hkbGeneratorTransitionEffect* effect
     *(unsigned char*)&effect->echoTransitionGenerator = hkbContext_IsNodeActive(context, *(void**)&effect->transitionGenerator);
     *(unsigned char*)&effect->echoToGenerator = hkbContext_IsNodeActive(context, effect->toGenerator);
 
-    *(unsigned char*)&effect->defaultEventMode = context->unk00->unk60->unk28;
+    *(unsigned char*)&effect->defaultEventMode = context->character->unk60->unk28;
     *(unsigned int*)&effect->effectiveBlendOutDuration = *(unsigned int*)&effect->blendOutDuration;
     effect->effectiveBlendInDuration = effect->blendInDuration;
 

@@ -31,7 +31,7 @@ namespace {
 // Struct_140b007a0_v11: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_140b007a0_v11 {
     unsigned int unk00;                 // 00
-    unsigned short unk04;               // 04
+    unsigned short variableType;               // 04  src: GUESS (low)
     unsigned char _pad_6[0x2];
 };
 static_assert(sizeof(Struct_140b007a0_v11) == 0x8, "Struct_140b007a0_v11 layout");
@@ -73,7 +73,7 @@ extern "C" unsigned int sub_140b007a0(Struct_140b007a0_a1* self, Opaque_140b007a
     Struct_140b007a0_v11* unk00 = (Struct_140b007a0_v11*)(B->data)[B->count].unk00;
     if (unk00) {
         unk00->unk00 = zero;
-        unk00->unk04 = unk04;
+        unk00->variableType = unk04;
     }
     ++B->count;
     ArrData* C = (ArrData*)&self->wordMinVariableValues;

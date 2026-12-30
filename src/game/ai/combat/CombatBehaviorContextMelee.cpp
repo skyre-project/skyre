@@ -66,7 +66,7 @@ namespace {
 // Struct_1408b89a0_unk158: the fields this code uses; src: SHAPE (2 accesses, class not known)
 struct Struct_1408b89a0_unk158 {
     unsigned char _pad_0[0x20];
-    char* unk20;                        // 20
+    char* threadContext;                        // 20  src: GUESS (medium)
 };
 }
 
@@ -303,7 +303,7 @@ namespace {
 // Struct_1408b89a0_ptr_tls6a0: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_1408b89a0_ptr_tls6a0 {
     unsigned char _pad_0[0x158];
-    char* unk158;                       // 158
+    char* controller;                       // 158  src: GUESS (low)
 };
 static_assert(sizeof(Struct_1408b89a0_ptr_tls6a0) == 0x160, "Struct_1408b89a0_ptr_tls6a0 layout");
 }
@@ -370,7 +370,7 @@ namespace {
 // Struct_1408b8d10_self: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_1408b8d10_self {
     unsigned char _pad_0[0x8];
-    float unk08;                        // 08
+    float attackTime;                        // 08  src: GUESS (low)
     unsigned char _pad_C[0x28];
     unsigned char unk34[0x4];           // 34  src: SHAPE (embedded object: address only)
 };
@@ -380,7 +380,7 @@ namespace {
 // Struct_1408b8d10_unk18: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_1408b8d10_unk18 {
     unsigned char _pad_0[0x28];
-    unsigned char unk28[0x8];           // 28  src: SHAPE (embedded object: address only)
+    unsigned char attackTimer[0x8];           // 28  src: SHAPE (embedded object: address only); name src: GUESS (low)
 };
 static_assert(sizeof(Struct_1408b8d10_unk18) == 0x30, "Struct_1408b8d10_unk18 layout");
 }
@@ -1146,7 +1146,7 @@ bool CombatBehaviorContextMelee::CheckAttack(void* query__p) {
 bool CombatBehaviorContextMelee::CheckAttackRange() {
     SKD_FN(1408b89a0);
     float* radius /* src: GUESS (medium) */ = (float*)this;
-    CombatThreadContext* ctx1 = (CombatThreadContext*)((Struct_1408b89a0_unk158*)(((Struct_1408b89a0_ptr_tls6a0*)ptr_tls6a0)->unk158))->unk20;  // src: GUESS (medium)
+    CombatThreadContext* ctx1 = (CombatThreadContext*)((Struct_1408b89a0_unk158*)(((Struct_1408b89a0_ptr_tls6a0*)ptr_tls6a0)->controller))->threadContext;  // src: GUESS (medium)
     HandleEntry attackerPair;  // src: GUESS (low)
     Actor* attackerActor;  // src: GUESS (low) [retyped attackerActor -> Actor: GUESS (confidence: medium), read off the code]
     unsigned attackerId;  // src: GUESS (medium)
@@ -1170,7 +1170,7 @@ bool CombatBehaviorContextMelee::CheckAttackRange() {
         attackerGuard.ptr = (char*)attackerActor;
     }
 
-    CombatThreadContext* ctx2 = (CombatThreadContext*)((Struct_1408b89a0_unk158*)(((Struct_1408b89a0_ptr_tls6a0*)ptr_tls6a0)->unk158))->unk20;  // src: GUESS (medium)
+    CombatThreadContext* ctx2 = (CombatThreadContext*)((Struct_1408b89a0_unk158*)(((Struct_1408b89a0_ptr_tls6a0*)ptr_tls6a0)->controller))->threadContext;  // src: GUESS (medium)
     HandleEntry targetPair;  // src: GUESS (low)
     char* targetActor;  // src: GUESS (low)
     unsigned targetId;  // src: GUESS (medium)
@@ -1260,7 +1260,7 @@ void CombatBehaviorContextMelee::LoadGame(BGSLoadGameBuffer* stream /* src: GUES
                 zeroRecord = 0;
                 record = (float*)&zeroRecord;
             } else {
-                record = (float*)((char*)((Struct_1408b8d10_unk18*)self->attackRecords.data)->unk28 + 0x30 * index);
+                record = (float*)((char*)((Struct_1408b8d10_unk18*)self->attackRecords.data)->attackTimer + 0x30 * index);
             }
             AITimer_LoadGame(record, stream);
             index = (unsigned int)(index + 1);

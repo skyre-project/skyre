@@ -9,7 +9,7 @@ namespace {
 // Struct_14141e800_cfg_2: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_14141e800_cfg_2 {
     unsigned char _pad_0[0x10];
-    unsigned char unk10[0x8];  // 10  src: SHAPE (embedded object: address only)
+    unsigned char hostEnd[0x8];  // 10  src: SHAPE (embedded object: address only); name src: GUESS (medium)
 };
 static_assert(sizeof(Struct_14141e800_cfg_2) == 0x18, "Struct_14141e800_cfg_2 layout");
 }
@@ -18,10 +18,10 @@ namespace {
 // Struct_14141e800_cfg: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_14141e800_cfg {
     unsigned char _pad_0[0x10];
-    unsigned char unk10[0x10];          // 10  src: SHAPE (embedded object: address only)
-    unsigned char unk20[0x420];         // 20  src: SHAPE (embedded object: address only)
-    unsigned char unk440[0x2];          // 440  src: SHAPE (embedded object: address only)
-    unsigned char unk442[0x6];          // 442  src: SHAPE (embedded object: address only)
+    unsigned char hostEnd[0x10];          // 10  src: SHAPE (embedded object: address only); name src: GUESS (medium)
+    unsigned char hostBuffer[0x420];         // 20  src: SHAPE (embedded object: address only); name src: GUESS (medium)
+    unsigned char port[0x2];          // 440  src: SHAPE (embedded object: address only); name src: GUESS (medium)
+    unsigned char isSecure[0x6];          // 442  src: SHAPE (embedded object: address only); name src: GUESS (medium)
 };
 static_assert(sizeof(Struct_14141e800_cfg) == 0x448, "Struct_14141e800_cfg layout");
 }
@@ -145,15 +145,15 @@ extern "C" __int64 sub_14141e800(__int64* socket /* src: GUESS (low) */, __int64
 
     Struct_14141e800_cfg* cfg = (Struct_14141e800_cfg*)(*(char* (**)(__int64, unsigned int))(*reinterpret_cast<__int64*>(settings) + 8))(settings, 0xC);
     const char* scheme = "ws://";
-    if (*(unsigned char*)&cfg->unk442 != 0) {
+    if (*(unsigned char*)&cfg->isSecure != 0) {
         scheme = "wss://";
     }
 
     WideFixedString1024 url(scheme);
 
     const unsigned short* host = *reinterpret_cast<const unsigned short**>(cfg);
-    if (((*reinterpret_cast<__int64*>((char*)((Struct_14141e800_cfg_2*)cfg)->unk10) - reinterpret_cast<__int64>(host)) >> 1) == 0) {
-        host = reinterpret_cast<const unsigned short*>((char*)&cfg->unk20);
+    if (((*reinterpret_cast<__int64*>((char*)((Struct_14141e800_cfg_2*)cfg)->hostEnd) - reinterpret_cast<__int64>(host)) >> 1) == 0) {
+        host = reinterpret_cast<const unsigned short*>((char*)&cfg->hostBuffer);
     }
 
     if (host) {
@@ -195,7 +195,7 @@ extern "C" __int64 sub_14141e800(__int64* socket /* src: GUESS (low) */, __int64
         socket,
         proxyOut,
         urlStr,
-        *(unsigned short*)&cfg->unk440,
+        *(unsigned short*)&cfg->port,
         L"/v1/connect",
         &view,
         queue,

@@ -27,7 +27,7 @@ namespace {
 // Struct_1402ce3a0_mgr: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_1402ce3a0_mgr {
     unsigned char _pad_0[0x8];
-    void* unk08;  // 08
+    void* rootNode;  // 08  src: GUESS (low)
 };
 static_assert(sizeof(Struct_1402ce3a0_mgr) == 0x10, "Struct_1402ce3a0_mgr layout");
 }
@@ -44,7 +44,7 @@ static_assert(sizeof(Struct_1402ce3a0_owner) == 0x138, "Struct_1402ce3a0_owner l
 namespace {
 // Struct_1402ce3a0_root: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_1402ce3a0_root {
-    Struct_1402ce3a0_owner* unk00;  // 00
+    Struct_1402ce3a0_owner* owner;  // 00  src: GUESS (low)
 };
 static_assert(sizeof(Struct_1402ce3a0_root) == 0x8, "Struct_1402ce3a0_root layout");
 }
@@ -106,10 +106,10 @@ extern "C" unsigned int sub_1402ce3a0(clib::BSTScatterTableBody* self /* src: GU
                     if (!typed) {
                         TESBoundObject* sub = ref->data.objectReference;  // src: GUESS (low)
                         if (((TESForm*)sub)->formType != 0x1D && ((ref->formFlags >> 6) & 1) != 0) {
-                            Struct_1402ce3a0_owner* owner = root->unk00;  // src: GUESS (low)
+                            Struct_1402ce3a0_owner* owner = root->owner;  // src: GUESS (low)
                             Struct_1402ce3a0_mgr* mgr = owner->mgr;  // src: GUESS (low)
-                            if (mgr && mgr->unk08) {
-                                bhkWorld_Activate((NiAVObject*)mgr->unk08, 1, 1, 1);
+                            if (mgr && mgr->rootNode) {
+                                bhkWorld_Activate((NiAVObject*)mgr->rootNode, 1, 1, 1);
                             }
                         }
                     }

@@ -68,8 +68,8 @@ namespace {
 // Struct_14018cd60_acquired: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_14018cd60_acquired {
     unsigned char _pad_0[0x20];
-    unsigned char unk20[0x8];           // 20  src: SHAPE (embedded object: address only)
-    int unk28;                          // 28
+    unsigned char handleRefObject[0x8];           // 20  src: SHAPE (embedded object: address only); name src: GUESS (medium)
+    int handleRefCount;                          // 28  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_14018cd60_acquired) == 0x2C, "Struct_14018cd60_acquired layout");
 }
@@ -77,7 +77,7 @@ namespace {
 // Struct_14018cd60_data: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_14018cd60_data {
     unsigned char _pad_0[0x4];
-    unsigned char unk04[0x4];  // 04  src: SHAPE (embedded object: address only)
+    unsigned char dependentFlags[0x4];  // 04  src: SHAPE (embedded object: address only); name src: GUESS (low)
 };
 static_assert(sizeof(Struct_14018cd60_data) == 0x8, "Struct_14018cd60_data layout");
 }
@@ -276,12 +276,12 @@ long long ExtraScriptedAnimDependence::SaveGame(BGSSaveGameBuffer* buffer /* src
         Struct_14018cd60_acquired* acquired = (Struct_14018cd60_acquired*)ref;  // src: GUESS (medium) looked-up object
         ((Fn3)BGSSaveGameBuffer_SaveFormID_39b00)((char*)buffer, (unsigned long long)acquired, 0);
         if (acquired) {
-            char* refCountOwner = (char*)&acquired->unk20;  // src: GUESS (medium) embedded smart-ptr block
+            char* refCountOwner = (char*)&acquired->handleRefObject;  // src: GUESS (medium) embedded smart-ptr block
             // Release: decrement refcount at +0x28 and destroy when it reaches zero.
-            if ((((unsigned)_InterlockedExchangeAdd((volatile long*)&acquired->unk28, -1) - 1) & 0x3FF) == 0)
+            if ((((unsigned)_InterlockedExchangeAdd((volatile long*)&acquired->handleRefCount, -1) - 1) & 0x3FF) == 0)
                 ((void (*)(char*))(*(const NiRefObject_vtbl**)refCountOwner)->DeleteThis)(refCountOwner);
         }
-        lastStatus = ((Fn5)BGSSaveGameBuffer_SaveDataEndian)((char*)buffer, (char*)((Struct_14018cd60_data*)this->dependentManagers.data)->unk04 + off, 4, 4, 0);
+        lastStatus = ((Fn5)BGSSaveGameBuffer_SaveDataEndian)((char*)buffer, (char*)((Struct_14018cd60_data*)this->dependentManagers.data)->dependentFlags + off, 4, 4, 0);
     }
     return lastStatus;  // src: GUESS (low)
 }

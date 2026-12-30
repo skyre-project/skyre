@@ -28,7 +28,7 @@ namespace {
 // Struct_140e82a50_a1: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_140e82a50_a1 {
     unsigned char _pad_0[0x4];
-    float unk04;  // 04
+    float halfWidth;  // 04  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_140e82a50_a1) == 0x8, "Struct_140e82a50_a1 layout");
 }
@@ -64,7 +64,7 @@ extern "C" long long sub_140e82a50(Struct_140e82a50_a1* self, char* dstShape /* 
     float vertexY = firstVertex[1];
     float squareX = 0.0f;
     float squareY = 0.0f;
-    float unk04 = self->unk04;
+    float unk04 = self->halfWidth;
     float offsetX = ((secondVertex[1] - vertexY) / length) * unk04;
     float offsetY = ((vertexX - secondVertex[0]) / length) * unk04;
     float lastX, lastY;
@@ -82,8 +82,8 @@ extern "C" long long sub_140e82a50(Struct_140e82a50_a1* self, char* dstShape /* 
             unsigned long long cnt = (unsigned)n;
             do {
                 double d = ang;
-                float x = (float)crt_cos(d) * self->unk04 + firstVertex[0];
-                float y = (float)crt_sin(d) * self->unk04 + firstVertex[1];
+                float x = (float)crt_cos(d) * self->halfWidth + firstVertex[0];
+                float y = (float)crt_sin(d) * self->halfWidth + firstVertex[1];
                 PushPt(dstShape, x, y);
                 ang = ang + step;
                 --cnt;

@@ -7,9 +7,9 @@
 namespace {
 // Struct_140545180_container: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
 struct Struct_140545180_container {
-    int unk00;  // 00
+    int allocFlags;  // 00  src: GUESS (medium)
     unsigned char _pad_4[0x4];
-    void* unk08;  // 08
+    void* entries;  // 08  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_140545180_container) == 0x10, "Struct_140545180_container layout");
 }
@@ -19,9 +19,9 @@ extern "C" void BSTArrayHeapAllocator_Deallocate(void* holder);  // 140ce0ed0
 extern "C" void BSTArrayHeapAllocator_dtor(void* self);  // 140ce0f30
 
 extern "C" __int64 sub_140545180(Struct_140545180_container* container /* src: GUESS (medium) */, unsigned int startIndex /* src: GUESS (medium) */, unsigned int count /* src: GUESS (medium) */) {
-    clib::BSTArray<void>* base = (clib::BSTArray<void>*)&container->unk08;  // src: GUESS (medium) (inline storage when unk00 < 0)
-    if (container->unk00 >= 0)
-        base = (clib::BSTArray<void>*)container->unk08;
+    clib::BSTArray<void>* base = (clib::BSTArray<void>*)&container->entries;  // src: GUESS (medium) (inline storage when unk00 < 0)
+    if (container->allocFlags >= 0)
+        base = (clib::BSTArray<void>*)container->entries;
     s64 lastResult = startIndex;  // src: GUESS (low)
     clib::BSTArray<void>* elem = base + startIndex;  // src: GUESS (medium) (elements are 0x18-byte BSTArrays: freed with the BSTArray helpers)
     if (count) {

@@ -17,7 +17,7 @@
 namespace {
 // Struct_1411f8750_outInside: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_1411f8750_outInside {
-    unsigned char unk00;  // 00
+    unsigned char isInSegment;  // 00  src: GUESS (medium)
     unsigned char _pad_1[0x7];
 };
 static_assert(sizeof(Struct_1411f8750_outInside) == 0x8, "Struct_1411f8750_outInside layout");
@@ -34,7 +34,7 @@ __forceinline float Cross2D(float px, float py, float qx, float qy) { return qy 
 namespace {
 // Struct_1411f9220_outFlag: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
 struct Struct_1411f9220_outFlag {
-    unsigned char unk00;  // 00
+    unsigned char isInSegment;  // 00  src: GUESS (medium)
     unsigned char _pad_1[0x7];
 };
 static_assert(sizeof(Struct_1411f9220_outFlag) == 0x8, "Struct_1411f9220_outFlag layout");
@@ -77,9 +77,9 @@ namespace {
 // Struct_1411fc6c0_state: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_1411fc6c0_state {
     unsigned char _pad_0[0x10];
-    float unk10;  // 10
+    float firstParameter;  // 10  src: GUESS (medium)
     unsigned char _pad_14[0xC];
-    float unk20;  // 20
+    float secondParameter;  // 20  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_1411fc6c0_state) == 0x24, "Struct_1411fc6c0_state layout");
 }
@@ -91,8 +91,8 @@ struct Struct_1411fc8b0_out {
     int signA;                          // 04  src: GUESS (low)
     float firstPointX;                        // 08  src: GUESS (medium)
     float firstPointY;                        // 0C  src: GUESS (medium)
-    int unk10;                          // 10
-    int unk14;                          // 14
+    int secondPointX;                          // 10  src: GUESS (low)
+    int secondPointY;                          // 14  src: GUESS (low)
 };
 static_assert(sizeof(Struct_1411fc8b0_out) == 0x18, "Struct_1411fc8b0_out layout");
 }
@@ -129,7 +129,7 @@ float BSNavmeshMath::DistanceFromSegment(float* aPoint /* name src: FO4_PDB */, 
     float diffZ;  // src: GUESS (medium)
     if (!(dot > 0.0f)) {
         // Projection falls before segStart: closest point is segStart.
-        if (apRetInSegment) apRetInSegment->unk00 = 0;
+        if (apRetInSegment) apRetInSegment->isInSegment = 0;
         if (apPointOnSegment) {
             apPointOnSegment[0] = aSegmentStart[0];
             apPointOnSegment[1] = aSegmentStart[1];
@@ -142,7 +142,7 @@ float BSNavmeshMath::DistanceFromSegment(float* aPoint /* name src: FO4_PDB */, 
         float segLenSq = (float)((float)(dy * dy) + (float)(dx * dx)) + (float)(dz * dz);  // src: GUESS (medium)
         if (!(segLenSq > dot)) {
             // Projection falls past segEnd: closest point is segEnd.
-            if (apRetInSegment) apRetInSegment->unk00 = 0;
+            if (apRetInSegment) apRetInSegment->isInSegment = 0;
             if (apPointOnSegment) {
                 apPointOnSegment[0] = aSegmentEnd[0];
                 apPointOnSegment[1] = aSegmentEnd[1];
@@ -157,7 +157,7 @@ float BSNavmeshMath::DistanceFromSegment(float* aPoint /* name src: FO4_PDB */, 
             float closestX = (float)(t * dx) + aSegmentStart[0];  // src: GUESS (medium)
             float closestY = (float)(t * dy) + startY;  // src: GUESS (medium)
             float closestZ = (float)(t * dz) + startZ;  // src: GUESS (medium)
-            if (apRetInSegment) apRetInSegment->unk00 = 1;
+            if (apRetInSegment) apRetInSegment->isInSegment = 1;
             if (apPointOnSegment) {
                 apPointOnSegment[0] = closestX;
                 apPointOnSegment[1] = closestY;
@@ -367,15 +367,15 @@ unsigned char* BSNavmeshMath::ProjectPointOntoLine(float* point /* src: GUESS (m
     float segDx = *segEnd - *segStart;  // src: GUESS (medium)
     float dz = point[2] - segStart[2];  // src: GUESS (medium)
     if (outFlag)
-        outFlag->unk00 = 1;
+        outFlag->isInSegment = 1;
     // Dot product of (point - start) with segment direction
     float dot = (float)((float)(dx * segDx) + (float)(dy * segDy)) + (float)(dz * segDz);  // src: GUESS (medium)
     if (dot <= 0.0f && outFlag)
-        outFlag->unk00 = 0;
+        outFlag->isInSegment = 0;
     // Squared length of segment
     float segLenSq = (float)((float)(segDx * segDx) + (float)(segDy * segDy)) + (float)(segDz * segDz);  // src: GUESS (medium)
     if (segLenSq <= dot && outFlag)
-        outFlag->unk00 = 0;
+        outFlag->isInSegment = 0;
     float t = dot / segLenSq;  // src: GUESS (medium)
     float outX = (float)(segDx * t) + *segStart;  // src: GUESS (medium)
     float outY = (float)(segDy * t) + segStart[1];  // src: GUESS (medium)
@@ -1006,7 +1006,7 @@ char BSNavmeshMath::CircleSegmentIntersection(float* segStart /* src: GUESS (med
         return ok;  // src: GUESS (low)
     float dx = segEnd[0] - segStart[0];  // src: GUESS (medium)
     float dy = segEnd[1] - segStart[1];  // src: GUESS (medium)
-    float t = state->unk10;  // src: GUESS (medium) parameter along segment
+    float t = state->firstParameter;  // src: GUESS (medium) parameter along segment
     if (((int*)state)[0] == 3) {
         if (t < -0.001f || t > 1.001f) {
             ((int*)state)[0] = 0;
@@ -1019,7 +1019,7 @@ char BSNavmeshMath::CircleSegmentIntersection(float* segStart /* src: GUESS (med
         return 1;
     }
     bool tInRange = t >= -0.001f && t <= 1.001f;  // src: GUESS (medium)
-    float tOther = state->unk20;  // src: GUESS (medium)
+    float tOther = state->secondParameter;  // src: GUESS (medium)
     bool otherInRange = tOther >= -0.001f && tOther <= 1.001f;  // src: GUESS (medium)
     char outcome;  // src: GUESS (low)
     if (!tInRange && !otherInRange) {
@@ -1033,14 +1033,14 @@ char BSNavmeshMath::CircleSegmentIntersection(float* segStart /* src: GUESS (med
         ((int*)state)[0] = 1;
         ((int*)state)[2] = ((int*)state)[6];
         ((int*)state)[3] = ((int*)state)[7];
-        state->unk10 = tOther;
+        state->firstParameter = tOther;
         int kind2 = (tOther < 0.001f) ? 2 : ((tOther <= 0.999f) ? 1 : 2);  // src: GUESS (low)
         ((int*)state)[1] = kind2;
         return 1;
     }
     if (!otherInRange) {
         ((int*)state)[0] = 2;
-        float t2 = state->unk10;  // src: GUESS (low)
+        float t2 = state->firstParameter;  // src: GUESS (low)
         ((int*)state)[1] = (t2 < 0.001f) ? 2 : ((t2 <= 0.999f) ? 1 : 2);
         return 1;
     }
@@ -1153,8 +1153,8 @@ L6:
             count = 1;
             out->firstPointX = outXA / centerDistSq;
             out->firstPointY = outYA / centerDistSq;
-            out->unk10 = *(int*)&out->firstPointX;
-            out->unk14 = *(int*)&out->firstPointY;
+            out->secondPointX = *(int*)&out->firstPointX;
+            out->secondPointY = *(int*)&out->firstPointY;
         }
         radiusSum = scaledRB + scaledRA;
         radiusSumSq = radiusSum * radiusSum;

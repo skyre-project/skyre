@@ -10,7 +10,7 @@ struct Struct_1414970c0_record {
     unsigned short type;               // 00  src: GUESS (low)
     unsigned short unk02;               // 02
     unsigned char _pad_4[0x4];
-    void* unk08;                        // 08
+    void* stringPayload;                        // 08  src: GUESS (low)
     void* unk10;                        // 10
 };
 static_assert(sizeof(Struct_1414970c0_record) == 0x18, "Struct_1414970c0_record layout");
@@ -23,11 +23,11 @@ extern "C" void* sub_1414970c0(Struct_1414970c0_record* record /* src: GUESS (me
     record->unk02 = 1;
     if (type == 2) {
         Opaque_1414970c0_src* src = (Opaque_1414970c0_src*)InputEvent_QUserEvent_7eed0();  // src: GUESS (medium)
-        BSFixedString_ctor_b1040(&record->unk08, src);  // src: GUESS (low)
+        BSFixedString_ctor_b1040(&record->stringPayload, src);  // src: GUESS (low)
         return record;  // src: GUESS (low)
     } else {
         record->unk10 = 0;
-        record->unk08 = 0;
+        record->stringPayload = 0;
         return record;  // src: GUESS (low)
     }
 }

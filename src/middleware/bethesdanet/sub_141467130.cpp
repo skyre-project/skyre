@@ -11,7 +11,7 @@ namespace {
 // Struct_141467130_v4: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_141467130_v4 {
     unsigned char _pad_0[0x10];
-    unsigned char unk10[0x8];  // 10  src: SHAPE (embedded object: address only)
+    unsigned char lock[0x8];  // 10  src: SHAPE (embedded object: address only); name src: GUESS (medium)
 };
 static_assert(sizeof(Struct_141467130_v4) == 0x18, "Struct_141467130_v4 layout");
 }
@@ -20,7 +20,7 @@ namespace {
 // Struct_141467130_v6: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_141467130_v6 {
     unsigned char _pad_0[0x10];
-    unsigned char unk10[0x8];  // 10  src: SHAPE (embedded object: address only)
+    unsigned char lock[0x8];  // 10  src: SHAPE (embedded object: address only); name src: GUESS (medium)
 };
 static_assert(sizeof(Struct_141467130_v6) == 0x18, "Struct_141467130_v6 layout");
 }
@@ -29,7 +29,7 @@ namespace {
 // Struct_141467130_v8: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_141467130_v8 {
     unsigned char _pad_0[0x10];
-    unsigned char unk10[0x8];  // 10  src: SHAPE (embedded object: address only)
+    unsigned char lock[0x8];  // 10  src: SHAPE (embedded object: address only); name src: GUESS (medium)
 };
 static_assert(sizeof(Struct_141467130_v8) == 0x18, "Struct_141467130_v8 layout");
 }
@@ -56,13 +56,13 @@ extern "C" void** sub_141467130(void** handle /* src: GUESS (medium) */, void** 
         return out;
     }
     Struct_141467130_v4* outerState = (Struct_141467130_v4*)handle[1];
-    CsHold outer((char*)&outerState->unk10);
+    CsHold outer((char*)&outerState->lock);
     Struct_141467130_v6* innerState = (Struct_141467130_v6*)handle[1];
     void* sharedObject = 0;
     if (innerState) {
-        cs_enter(&innerState->unk10);
+        cs_enter(&innerState->lock);
         sharedObject = handle[0];
-        cs_leave(&innerState->unk10);
+        cs_leave(&innerState->lock);
     }
     if (!sharedObject) {
         out[0] = 0;
@@ -73,6 +73,6 @@ extern "C" void** sub_141467130(void** handle /* src: GUESS (medium) */, void** 
     out[0] = handle[0];
     out[1] = objectState;
     if (objectState)
-        cs_enter(&objectState->unk10);
+        cs_enter(&objectState->lock);
     return out;
 }

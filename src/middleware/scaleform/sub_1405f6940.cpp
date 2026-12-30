@@ -7,8 +7,8 @@ namespace {
 // Struct_1405f6940_a1: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_1405f6940_a1 {
     unsigned char _pad_0[0x8];
-    unsigned char unk08[0x10];          // 08  src: SHAPE (embedded object: address only)
-    unsigned char unk18[0x8];           // 18  src: SHAPE (embedded object: address only)
+    unsigned char requestList[0x10];          // 08  src: SHAPE (embedded object: address only); name src: GUESS (medium)
+    unsigned char lock[0x8];           // 18  src: SHAPE (embedded object: address only); name src: GUESS (medium)
 };
 static_assert(sizeof(Struct_1405f6940_a1) == 0x20, "Struct_1405f6940_a1 layout");
 }
@@ -17,9 +17,9 @@ namespace {
 // Struct_1405f6940_sub: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_1405f6940_sub {
     unsigned char _pad_0[0x8];
-    long long unk08;  // 08
+    long long tail;  // 08  src: GUESS (low)
     unsigned char _pad_10[0x28];
-    int unk38;  // 38
+    int pendingCount;  // 38  src: GUESS (medium)
     unsigned char _pad_3C[0x4];
 };
 static_assert(sizeof(Struct_1405f6940_sub) == 0x40, "Struct_1405f6940_sub layout");
@@ -49,13 +49,13 @@ struct CsLock {
 }  // namespace
 
 extern "C" bool sub_1405f6940(Struct_1405f6940_a1* self /* src: GUESS (medium) */, int key /* src: GUESS (medium) */, const char* requestNameText /* src: GUESS (medium) */) {
-    Struct_1405f6940_sub* sub = (Struct_1405f6940_sub*)&self->unk08;
+    Struct_1405f6940_sub* sub = (Struct_1405f6940_sub*)&self->requestList;
     TempHolder tmp;
     bool res;
     {
-        CsLock lock((LPCRITICAL_SECTION)&self->unk18);
-        --sub->unk38;
-        res = BNETRequestList_CancelRequest(key, requestNameText, (long long*)sub, &tmp.tag, &sub->unk08) != 0;
+        CsLock lock((LPCRITICAL_SECTION)&self->lock);
+        --sub->pendingCount;
+        res = BNETRequestList_CancelRequest(key, requestNameText, (long long*)sub, &tmp.tag, &sub->tail) != 0;
     }
     return res;
 }

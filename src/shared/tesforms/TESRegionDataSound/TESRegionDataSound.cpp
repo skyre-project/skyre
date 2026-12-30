@@ -19,7 +19,7 @@ namespace {
 // Struct_140252c30_src: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_140252c30_src {
     unsigned char _pad_0[0x10];
-    void* unk10;  // 10
+    void* music;  // 10  src: GUESS (low) (field of TESRegionDataSound)
 };
 static_assert(sizeof(Struct_140252c30_src) == 0x18, "Struct_140252c30_src layout");
 }
@@ -31,8 +31,8 @@ namespace {
 // Struct_140253450_srcBytes: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
 struct Struct_140253450_srcBytes {
     unsigned char _pad_0[0x8];
-    char unk08;                         // 08
-    char unk09;                         // 09
+    char isActive;                         // 08  src: GUESS (low)
+    char isOverride;                         // 09  src: GUESS (medium)
     char rank;                         // 0A  src: GUESS (low)
     unsigned char _pad_B[0x5];
     long long music;  // 10  src: GUESS (low)
@@ -274,7 +274,7 @@ void* TESRegionDataSound::Construct_140252c30(char* src /* src: GUESS (high) */)
     __assume(this != nullptr);
     // placement-new over dst, then copy source's music pointer (+0x10)
     TESRegionDataSound_140252c30* copy = new ((void*)this) TESRegionDataSound_140252c30(src);  // src: GUESS (medium)
-    Opaque_140252c30_music* music = (Opaque_140252c30_music*)((Struct_140252c30_src*)src)->unk10;  // src: GUESS (medium)
+    Opaque_140252c30_music* music = (Opaque_140252c30_music*)((Struct_140252c30_src*)src)->music;  // src: GUESS (medium)
     if (music != copy->sounds.unk10)
         copy->sounds.unk10 = music;
     return copy;  // src: GUESS (low)
@@ -393,12 +393,12 @@ void TESRegionDataSound::BlendInto(TESRegionData* apRegionData /* name src: FO4_
         Struct_140253450_srcBytes* srcBytes = (Struct_140253450_srcBytes*)apRegionData;  // src: GUESS (medium) raw byte view of src
         unsigned char srcFlag8;  // src: GUESS (medium) src byte at +0x8
         if (((char*)this)[9]) {
-            ((char*)this)[8] = srcBytes->unk08;
+            ((char*)this)[8] = srcBytes->isActive;
             goto L11;
         }
-        if (srcBytes->unk09)
+        if (srcBytes->isOverride)
             return;
-        srcFlag8 = srcBytes->unk08;
+        srcFlag8 = srcBytes->isActive;
         if (((char*)this)[8]) {
             if (srcFlag8 && (unsigned char)srcBytes->rank > (unsigned char)((char*)this)[0xA])
                 goto L10;

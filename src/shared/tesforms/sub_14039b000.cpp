@@ -15,7 +15,7 @@ namespace {
 struct Struct_14039b000_self {
     unsigned char _pad_0[0x10];
     void* entryArray;                        // 10  src: GUESS (low)
-    unsigned int unk18;                 // 18
+    unsigned int entryCount;                 // 18  src: GUESS (medium)
     unsigned char _pad_1C[0x4];
 };
 static_assert(sizeof(Struct_14039b000_self) == 0x20, "Struct_14039b000_self layout");
@@ -30,7 +30,7 @@ extern "C" void sub_14039b000(Struct_14039b000_self* self /* src: GUESS (medium)
     Opaque_14039b000_entryArray* entryArray = (Opaque_14039b000_entryArray*)self->entryArray;  // src: GUESS (medium)
     if (entryArray) {
         unsigned index = 0;  // src: GUESS (medium)
-        if (index < self->unk18) {
+        if (index < self->entryCount) {
             do {
                 entryArray = (Opaque_14039b000_entryArray*)self->entryArray;
                 Opaque_14039b000_entry* entry = (Opaque_14039b000_entry*)((char**)entryArray)[index];  // src: GUESS (medium)
@@ -40,13 +40,13 @@ extern "C" void sub_14039b000(Struct_14039b000_self* self /* src: GUESS (medium)
                     entryArray = (Opaque_14039b000_entryArray*)self->entryArray;
                 }
                 index++;
-            } while (index < self->unk18);
+            } while (index < self->entryCount);
         }
         // Lazily initialise the memory manager's one-time slot before freeing.
         if (MemoryManager_Instance_uiinitFence != 2)
             MemoryManager_Instance_cbuffer.OneTimeInit(&MemoryManager_Instance_uiinitFence);
         MemoryManager_Instance_cbuffer.Deallocate(entryArray, false);
         self->entryArray = 0;
-        self->unk18 = 0;
+        self->entryCount = 0;
     }
 }

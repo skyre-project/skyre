@@ -10,9 +10,9 @@ namespace {
 // Struct_140cc3750_a1: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_140cc3750_a1 {
     unsigned char _pad_0[0x18];
-    unsigned char unk18[0x18];          // 18  src: SHAPE (embedded object: address only)
-    unsigned char unk30[0x10];          // 30  src: SHAPE (embedded object: address only)
-    unsigned char unk40[0x8];           // 40  src: SHAPE (embedded object: address only)
+    unsigned char gskCache[0x18];          // 18  src: SHAPE (embedded object: address only); name src: GUESS (medium)
+    unsigned char manifold[0x10];          // 30  src: SHAPE (embedded object: address only); name src: GUESS (low)
+    unsigned char separatingNormal[0x8];           // 40  src: SHAPE (embedded object: address only); name src: GUESS (low)
 };
 static_assert(sizeof(Struct_140cc3750_a1) == 0x48, "Struct_140cc3750_a1 layout");
 }
@@ -34,5 +34,5 @@ extern "C" __int64 sub_140cc3750(__m128* self, hkpCdBody* bodyA, hkpCdBody* body
     __int64 unk10 = (long long)bodyA->motion;
     __int64 transformB = (long long)bodyB->motion;
     hkTransform_setMulInverseMul_a4460((__m128*)buffer, (const __m128*)unk10, (const __m128*)transformB);
-    return hkGskAgentUtil_processCollisionNoTim(inputPack, &outPoint, &outNormal, ((Struct_140cc3750_a1*)self)->unk18, ((Struct_140cc3750_a1*)self)->unk40, ((Struct_140cc3750_a1*)self)->unk30, explicitlyAllowNewPoint, result);
+    return hkGskAgentUtil_processCollisionNoTim(inputPack, &outPoint, &outNormal, ((Struct_140cc3750_a1*)self)->gskCache, ((Struct_140cc3750_a1*)self)->separatingNormal, ((Struct_140cc3750_a1*)self)->manifold, explicitlyAllowNewPoint, result);
 }

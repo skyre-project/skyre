@@ -4,8 +4,8 @@ namespace {
 // Struct_140113e20_o: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_140113e20_o {
     unsigned char _pad_0[0x10];
-    unsigned long long unk10;           // 10
-    unsigned long long unk18;           // 18
+    unsigned long long length;           // 10  src: GUESS (medium)
+    unsigned long long capacity;           // 18  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_140113e20_o) == 0x20, "Struct_140113e20_o layout");
 }
@@ -13,10 +13,10 @@ static_assert(sizeof(Struct_140113e20_o) == 0x20, "Struct_140113e20_o layout");
 namespace {
 // Struct_140113e20_s: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_140113e20_s {
-    char* unk00;                        // 00
+    char* buffer;                        // 00  src: GUESS (medium)
     unsigned char _pad_8[0x8];
     unsigned long long size;           // 10  src: GUESS (low)
-    unsigned long long unk18;           // 18
+    unsigned long long capacity;           // 18  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_140113e20_s) == 0x20, "Struct_140113e20_s layout");
 }
@@ -27,8 +27,8 @@ extern "C" __declspec(noreturn) void std_String_base_Xran(void);
 extern "C" long long* sub_140113e20(void* self, void* out, size_t pos, size_t n) {
     Struct_140113e20_s* s = (Struct_140113e20_s*)self;
     Struct_140113e20_o* o = (Struct_140113e20_o*)out;
-    o->unk10 = 0;
-    o->unk18 = 0xF;
+    o->length = 0;
+    o->capacity = 0xF;
     *(char*)o = 0;
     unsigned long long size = s->size;
     if (size < pos)
@@ -37,8 +37,8 @@ extern "C" long long* sub_140113e20(void* self, void* out, size_t pos, size_t n)
     if (rem < n)
         n = rem;
     char* data = (char*)s;
-    if (s->unk18 >= 0x10)
-        data = s->unk00;
+    if (s->capacity >= 0x10)
+        data = s->buffer;
     std_string_assign_0d1b0((long long*)o, data + pos, n);
     return (long long*)o;
 }

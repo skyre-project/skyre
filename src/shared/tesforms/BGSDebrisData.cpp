@@ -24,10 +24,10 @@ extern "C" void operator_delete_sized(void* block, unsigned long long size);
 namespace {
 // Struct_14025eaf0_src: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_14025eaf0_src {
-    char unk00;                         // 00
-    unsigned char unk01;                // 01
+    char flags;                         // 00  src: GUESS (medium)
+    unsigned char extraFlags;                // 01  src: GUESS (medium)
     unsigned char _pad_2[0x6];
-    void* unk08;  // 08
+    void* fileName;  // 08  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_14025eaf0_src) == 0x10, "Struct_14025eaf0_src layout");
 }
@@ -96,10 +96,10 @@ unsigned long long BGSDebrisData::Copy(void* src__p) {
     char* dst /* src: GUESS (medium) */ = (char*)this;
     Struct_14025eaf0_src* src /* src: GUESS (medium) */ = (Struct_14025eaf0_src*)src__p;
     if (src) {
-        *dst = src->unk00;
+        *dst = src->flags;
         // link pointer at +0x8 is copied through the recursive helper
-        BGSDebrisData_SetFileName(dst, src->unk08);
-        unsigned char byte1 = src->unk01;  // src: GUESS (high)
+        BGSDebrisData_SetFileName(dst, src->fileName);
+        unsigned char byte1 = src->extraFlags;  // src: GUESS (high)
         dst[1] = (char)byte1;
         return byte1;  // src: GUESS (low)
     }

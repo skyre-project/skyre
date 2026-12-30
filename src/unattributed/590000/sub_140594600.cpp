@@ -9,7 +9,7 @@ struct Opaque_140594600_context;
 namespace {
 // Struct_140594600_handle: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
 struct Struct_140594600_handle {
-    void* unk00;                        // 00
+    void* record;                        // 00  src: GUESS (low)
     void* refPair;                        // 08  src: GUESS (low)
 };
 static_assert(sizeof(Struct_140594600_handle) == 0x10, "Struct_140594600_handle layout");
@@ -21,9 +21,9 @@ struct Struct_140594600_obj {
     unsigned char _pad_0[0x18];
     int type;  // 18  src: GUESS (low)
     unsigned char _pad_1C[0x8];
-    int unk24;  // 24
+    int payloadSize;  // 24  src: GUESS (low)
     unsigned char _pad_28[0x10];
-    unsigned char unk38[0x1];  // 38 only its address is used: extent unknown
+    unsigned char payload[0x1];  // 38 only its address is used: extent unknown  src: GUESS (low)
 };
 static_assert(sizeof(Struct_140594600_obj) == 0x3C, "Struct_140594600_obj layout");
 }
@@ -31,7 +31,7 @@ static_assert(sizeof(Struct_140594600_obj) == 0x3C, "Struct_140594600_obj layout
 extern "C" void sub_140587e10(unsigned int, void*, int);
 
 extern "C" bool sub_140594600(Opaque_140594600_context* context /* src: GUESS (low) */, unsigned int flags /* src: GUESS (low) */, Struct_140594600_handle* handle /* src: GUESS (medium) */) {
-    Struct_140594600_obj* obj = (Struct_140594600_obj*)handle->unk00;  // src: GUESS (medium)
+    Struct_140594600_obj* obj = (Struct_140594600_obj*)handle->record;  // src: GUESS (medium)
     int type = obj->type;  // src: GUESS (medium)
     bool isMatch;  // src: GUESS (medium)
     switch (type) {
@@ -56,7 +56,7 @@ extern "C" bool sub_140594600(Opaque_140594600_context* context /* src: GUESS (l
     }
     // type 0 objects need an extra callback before the release
     if (type == 0)
-        sub_140587e10(flags, &obj->unk38, obj->unk24);
+        sub_140587e10(flags, &obj->payload, obj->payloadSize);
     volatile long* refPair = (volatile long*)handle->refPair;  // src: GUESS (medium)
     // drop one reference; the last owner destroys the object and then its control block
     if (refPair) {

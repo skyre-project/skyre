@@ -46,7 +46,7 @@ namespace {
 // Struct_140b1c330_v2: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_140b1c330_v2 {
     unsigned char _pad_0[0x42];
-    unsigned char unk42;  // 42
+    unsigned char nodeType;  // 42  src: GUESS (low)
 };
 static_assert(sizeof(Struct_140b1c330_v2) == 0x43, "Struct_140b1c330_v2 layout");
 }
@@ -55,9 +55,9 @@ namespace {
 // Struct_140b1c330_v6: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_140b1c330_v6 {
     unsigned char _pad_0[0x68];
-    int unk68;  // 68
+    int sharedNodeIndex;  // 68  src: GUESS (low)
     unsigned char _pad_6C[0x1D];
-    char unk89;  // 89
+    char hasSharedNode;  // 89  src: GUESS (low)
     unsigned char _pad_8A[0x2];
 };
 static_assert(sizeof(Struct_140b1c330_v6) == 0x8C, "Struct_140b1c330_v6 layout");
@@ -344,13 +344,13 @@ unsigned int hkbBlendingTransitionEffect::isSyncable_1c200(hkbBehaviorGraph* beh
 char* hkbBlendingTransitionEffect::getFromGeneratorSyncInfo_1c330(hkbBehaviorGraph* behaviorGraph /* name src: FO4_PDB */) {
     SKD_FN(140b1c330);
     Struct_140b1c330_v2* fromRec = (Struct_140b1c330_v2*)this->fromGenerator;
-    if (fromRec->unk42 == 2)
+    if (fromRec->nodeType == 2)
         fromRec = (Struct_140b1c330_v2*)hkbBehaviorGraph_getNodeClone_ce660((char*)behaviorGraph, (char*)this->fromGenerator);
     int nodeIdx = ((int (*)(char* a, char* b, int c))hkMapBase_unsigned_long_long_unsigned_long_long_getWithDefault)((char*)behaviorGraph->activeNodeTemplateToIndexMap.unk00, (char*)fromRec, 0);
     char* activeTable = **(char***)&behaviorGraph->activeNodes;
     Struct_140b1c330_v6* nodeEntry = (Struct_140b1c330_v6*)&((Struct_140acbb50_unk00_el*)activeTable)[nodeIdx];
-    if (nodeEntry->unk89)
-        return (char*)&((Struct_140acbb50_unk00_el*)activeTable)[nodeEntry->unk68];
+    if (nodeEntry->hasSharedNode)
+        return (char*)&((Struct_140acbb50_unk00_el*)activeTable)[nodeEntry->sharedNodeIndex];
     return (char*)&((Struct_140acbb50_unk00_el*)activeTable)[nodeIdx];
 }
 

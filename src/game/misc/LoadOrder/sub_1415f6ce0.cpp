@@ -6,8 +6,8 @@
 namespace {
 // Struct_1415f6ce0_list: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
 struct Struct_1415f6ce0_list {
-    void* unk00;                        // 00
-    long long unk08;                    // 08
+    void* begin;                        // 00  src: GUESS (medium)
+    long long end;                    // 08  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_1415f6ce0_list) == 0x10, "Struct_1415f6ce0_list layout");
 }
@@ -18,9 +18,9 @@ extern "C" __int64 LoadOrderBox_RemoveEntryByName(LoadOrderBox* a, void* b);  //
 
 extern "C" __int64 sub_1415f6ce0(LoadOrder* self /* src: GUESS (high) */, Struct_1415f6ce0_list* list /* src: GUESS (low) */) {
     // list is a begin/end pair; count = (end - begin) / 8
-    __int64 result = (list->unk08 - (long long)list->unk00) >> 3;  // src: GUESS (medium)
+    __int64 result = (list->end - (long long)list->begin) >> 3;  // src: GUESS (medium)
     if (result) {
-        result = LoadOrderBox_RemoveEntryByName(self->loadOrderBox, *(void**)list->unk00);
+        result = LoadOrderBox_RemoveEntryByName(self->loadOrderBox, *(void**)list->begin);
         if ((char)result)
             return self->UpdateSelectedEntryInfo();
     }

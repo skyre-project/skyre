@@ -20,10 +20,10 @@ namespace {
 // Struct_141088ce0_refObj: the fields this code uses; src: SHAPE (4 accesses, class not known)
 struct Struct_141088ce0_refObj {
     unsigned char _pad_0[0x20];
-    float unk20;  // 20
+    float radius;  // 20  src: GUESS (medium)
     unsigned char _pad_24[0xC];
-    unsigned char unk30[0x10];          // 30
-    unsigned char unk40[0x8];           // 40
+    unsigned char endA[0x10];          // 30  src: GUESS (medium)
+    unsigned char endB[0x8];           // 40  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_141088ce0_refObj) == 0x48, "Struct_141088ce0_refObj layout");
 }
@@ -54,11 +54,11 @@ bool bhkCapsuleShape::PointCapsuleDistance(float* point /* src: GUESS (medium) *
     SKD_FN(141088ce0);
     bhkRefObject* self = (bhkRefObject*)this;
     Struct_141088ce0_refObj* refObj = (Struct_141088ce0_refObj*)((char*)self->referencedObject);  // src: GUESS (medium)
-    __m128 endB = Xform(_mm_loadu_ps((float*)refObj->unk40), matrix);  // src: GUESS (low)
-    __m128 endA = Xform(_mm_loadu_ps((float*)refObj->unk30), matrix);  // src: GUESS (low)
+    __m128 endB = Xform(_mm_loadu_ps((float*)refObj->endB), matrix);  // src: GUESS (low)
+    __m128 endA = Xform(_mm_loadu_ps((float*)refObj->endA), matrix);  // src: GUESS (low)
     __m128 res;
     hkLineSegmentUtil_ClosestPointLineSeg(point, &endA, &endB, &res);  // src: GUESS (low)
-    float radius = point[3] + refObj->unk20;  // src: GUESS (medium)
+    float radius = point[3] + refObj->radius;  // src: GUESS (medium)
     __m128 dvec = _mm_sub_ps(_mm_loadu_ps(point), res);
     __m128 dist2 = Dot3Splat(dvec);
     if (!(_mm_cvtss_f32(dist2) >= radius * radius)) {  // retail: only a distance that is not smaller misses, so NaN is a hit
@@ -92,7 +92,7 @@ bool bhkCapsuleShape::PointCapsuleDistance(float* point /* src: GUESS (medium) *
         __m128 u = _mm_unpackhi_ps(n, old);
         n = _mm_shuffle_ps(n, u, 0xc4);
         _mm_storeu_ps(outData + 4, n);
-        __m128 k = _mm_set1_ps(refObj->unk20 - segDist);
+        __m128 k = _mm_set1_ps(refObj->radius - segDist);
         _mm_storeu_ps(outData, _mm_add_ps(_mm_mul_ps(k, n), _mm_loadu_ps(point)));
         outData[7] = segDist - radius;
         return true;

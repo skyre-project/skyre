@@ -24,7 +24,7 @@ namespace {
 // Struct_140a14fd0_recHandle: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_140a14fd0_recHandle {
     unsigned char _pad_0[0x8];
-    void* unk08;  // 08
+    void* typeInfo;  // 08  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_140a14fd0_recHandle) == 0x10, "Struct_140a14fd0_recHandle layout");
 }
@@ -33,7 +33,7 @@ namespace {
 // Struct_140a14fd0_resolved: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_140a14fd0_resolved {
     unsigned char _pad_0[0x8];
-    unsigned long long unk08;  // 08
+    unsigned long long name;  // 08  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_140a14fd0_resolved) == 0x10, "Struct_140a14fd0_resolved layout");
 }
@@ -131,10 +131,10 @@ extern "C" uint64_t* sub_140a14fd0(uint64_t* result /* src: GUESS (medium) */, T
 
     BSScript__IObjectHandlePolicy* owner = (BSScript__IObjectHandlePolicy*)((BSScript__IVirtualMachine*)self)->GetObjectHandlePolicy1();  // src: GUESS (low)
     void* propDesc = (void*)owner->GetHandleForObject(0x4D, formId);  // src: GUESS (low)
-    bool found = ((BSScript__IVirtualMachine*)self)->FindBoundObject((uint64_t)propDesc, (const char*)resolved->unk08, &recHandle);
+    bool found = ((BSScript__IVirtualMachine*)self)->FindBoundObject((uint64_t)propDesc, (const char*)resolved->name, &recHandle);
 
     if (!found) {
-        bool foundViaAlt = ((BSScript__IVirtualMachine*)self)->CreateObject2((void*)&resolved->unk08, (void*)&recHandle);
+        bool foundViaAlt = ((BSScript__IVirtualMachine*)self)->CreateObject2((void*)&resolved->name, (void*)&recHandle);
         if (foundViaAlt) {
             if (!recHandle)
                 return result;
@@ -143,7 +143,7 @@ extern "C" uint64_t* sub_140a14fd0(uint64_t* result /* src: GUESS (medium) */, T
             uint32_t index = 0;  // src: GUESS (low) index out-param of 0x68 lookup
             {
                 RefObj ref2;
-                volatile long* rc = (volatile long*)recHandle->unk08;  // src: GUESS (low)
+                volatile long* rc = (volatile long*)recHandle->typeInfo;  // src: GUESS (low)
                 volatile long* rcBase = nullptr;  // src: GUESS (low)
                 if (rc) {
                     rcBase = rc;

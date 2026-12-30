@@ -32,7 +32,7 @@ namespace {
 // Struct_1404c2330_entry: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_1404c2330_entry {
     unsigned char _pad_0[0x28];
-    unsigned char unk28[0x8];  // 28  src: SHAPE (embedded object: address only)
+    unsigned char navMesh[0x8];  // 28  src: SHAPE (embedded object: address only); name src: GUESS (medium)
 };
 static_assert(sizeof(Struct_1404c2330_entry) == 0x30, "Struct_1404c2330_entry layout");
 }
@@ -40,7 +40,7 @@ namespace {
 // Struct_1404c2330_match: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_1404c2330_match {
     unsigned char _pad_0[0x30];
-    int unk30;  // 30
+    int refCount;  // 30  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_1404c2330_match) == 0x34, "Struct_1404c2330_match layout");
 }
@@ -49,7 +49,7 @@ namespace {
 struct Struct_1404c2330_prev {
     char* unk00;  // 00
     unsigned char _pad_8[0x28];
-    int unk30;  // 30
+    int refCount;  // 30  src: GUESS (medium)
     unsigned char _pad_34[0x4];
 };
 static_assert(sizeof(Struct_1404c2330_prev) == 0x38, "Struct_1404c2330_prev layout");
@@ -172,15 +172,15 @@ unsigned char NavMeshArray::FindNavmeshForPoint(void* key__p, void* outRef__p) {
     if (container->size) {
         for (;;) {
             Struct_1404c2330_entry* entry = (Struct_1404c2330_entry*)((char**)container->data)[index];  // src: GUESS (medium) candidate entry
-            if (BSNavmesh_IsPointInsideNavmesh_e3850((BSNavmesh*)&entry->unk28, key)) {
+            if (BSNavmesh_IsPointInsideNavmesh_e3850((BSNavmesh*)&entry->navMesh, key)) {
                 Struct_1404c2330_match* match = (Struct_1404c2330_match*)((char**)container->data)[index];  // src: GUESS (medium) entry that matched
                 Struct_1404c2330_prev* prev = (Struct_1404c2330_prev*)outRef->ptr;  // src: GUESS (medium) previously held reference
                 if ((char*)match != (char*)prev) {
                     // refcount swap: take a ref on the new entry, drop the old one
                     if (match)
-                        _InterlockedIncrement((volatile long*)&match->unk30);
+                        _InterlockedIncrement((volatile long*)&match->refCount);
                     outRef->ptr = match;
-                    if (prev && _InterlockedExchangeAdd((volatile long*)&prev->unk30, -1) == 1)
+                    if (prev && _InterlockedExchangeAdd((volatile long*)&prev->refCount, -1) == 1)
                         ((PolymorphicObject*)prev)->DeletingDtor(1);
                 }
                 found = 1;

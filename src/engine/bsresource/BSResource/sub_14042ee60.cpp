@@ -5,7 +5,7 @@
 namespace {
 // Struct_14042ee60_slotTail: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_14042ee60_slotTail {
-    void* unk00;  // 00
+    void* next;  // 00  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_14042ee60_slotTail) == 0x8, "Struct_14042ee60_slotTail layout");
 }
@@ -13,7 +13,7 @@ static_assert(sizeof(Struct_14042ee60_slotTail) == 0x8, "Struct_14042ee60_slotTa
 namespace {
 // Struct_14042ee60_spinLock: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_14042ee60_spinLock {
-    long unk00;  // 00
+    long lock;  // 00  src: GUESS (medium)
     unsigned char _pad_4[0xC];
     void* slotTail;  // 10  src: GUESS (low)
 };
@@ -25,14 +25,14 @@ extern "C" void sub_14042ee60(char* base /* src: GUESS (medium) */, char* entry 
     if (entry != 0) {
         // Each slot pair has its own spin lock; the low bit of slotSelector picks the slot.
         volatile Struct_14042ee60_spinLock* spinLock = &((Struct_14042ee60_spinLock*)base)[(unsigned long long)(slotSelector & 1)];  // src: GUESS (medium)
-        while (_InterlockedCompareExchange(&spinLock->unk00, 1, 0) != 0) {
+        while (_InterlockedCompareExchange(&spinLock->lock, 1, 0) != 0) {
             Sleep(0);
         }
         _mm_mfence();
         Struct_14042ee60_slotTail* slotTail = (Struct_14042ee60_slotTail*)spinLock->slotTail;  // src: GUESS (medium)
-        slotTail->unk00 = entry;
+        slotTail->next = entry;
         spinLock->slotTail = entry + 0x18;
-        spinLock->unk00 = 0;
+        spinLock->lock = 0;
         _mm_mfence();
     }
 }

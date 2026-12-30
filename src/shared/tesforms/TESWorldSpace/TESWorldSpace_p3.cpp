@@ -76,7 +76,7 @@ namespace {
 // Struct_140311270_ref: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_140311270_ref {
     unsigned char _pad_0[0x70];
-    unsigned char unk70[0x8];  // 70  src: SHAPE (embedded object: address only)
+    unsigned char extraList[0x8];  // 70  src: SHAPE (embedded object: address only); name src: GUESS (low) (field of TESObjectREFR)
 };
 static_assert(sizeof(Struct_140311270_ref) == 0x78, "Struct_140311270_ref layout");
 }
@@ -587,7 +587,7 @@ void TESWorldSpace::AddToSky(void** ref /* src: GUESS (medium) */) {
     TESObjectREFR* actorRef = (TESObjectREFR*)(((TESObjectREFR*)ref)->formType == '>' ? (char*)ref : 0);  // src: GUESS (medium)
     BGSLocation* oldCell = (BGSLocation*)(actorRef ? (char*)actorRef->GetCurrentLocation() : 0);  // src: GUESS (medium)
     TESObjectREFR_EnsureStartingPosition(ref);
-    if (!ExtraDataList_GetStartingWorldOrCell(((Struct_140311270_ref*)ref)->unk70)) ExtraDataList_SetStartingWorldOrCellForRef(((Struct_140311270_ref*)ref)->unk70, ref);
+    if (!ExtraDataList_GetStartingWorldOrCell(((Struct_140311270_ref*)ref)->extraList)) ExtraDataList_SetStartingWorldOrCellForRef(((Struct_140311270_ref*)ref)->extraList, ref);
     char isPersistent = TESObjectREFR_GetRefPersists(ref);  // src: GUESS (medium)
     TESWorldSpace* ownerCell;  // src: GUESS (medium)
     TESObjectCELL* ownerCandidate;  // src: GUESS (low)

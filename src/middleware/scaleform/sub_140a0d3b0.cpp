@@ -8,7 +8,7 @@ namespace {
 // Struct_140a0d3b0_v4: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_140a0d3b0_v4 {
     char* unk00;                        // 00
-    int unk08;                          // 08
+    int refCount;                          // 08  src: GUESS (medium)
     unsigned char _pad_C[0x4];
 };
 static_assert(sizeof(Struct_140a0d3b0_v4) == 0x10, "Struct_140a0d3b0_v4 layout");
@@ -29,7 +29,7 @@ extern "C" char DAT_141994ec0[];
 
 extern "C" void* sub_140a0d3b0(Struct_140a0d3b0_a1* self, char flags) {
     Struct_140a0d3b0_v4* unk18 = (Struct_140a0d3b0_v4*)self->unk18;
-    if (unk18 && _InterlockedExchangeAdd((volatile long*)&unk18->unk08, -1) == 1)
+    if (unk18 && _InterlockedExchangeAdd((volatile long*)&unk18->refCount, -1) == 1)
         (*(void (**)(void*, int))(unk18->unk00))(unk18, 1);
     self->unk00 = IGiftMenuScriptCallback_vftable;
     if (flags & 1)

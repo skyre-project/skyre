@@ -20,7 +20,7 @@ static_assert(sizeof(Struct_140854550_unk20_el) == 0xC, "Struct_140854550_unk20_
 namespace {
 // Struct_140854550_ctx: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_140854550_ctx {
-    void* unk00;  // 00
+    void* jobList;  // 00  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_140854550_ctx) == 0x8, "Struct_140854550_ctx layout");
 }
@@ -29,9 +29,9 @@ namespace {
 // Struct_140854550_slot: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_140854550_slot {
     unsigned char _pad_0[0x20];
-    Struct_140854550_unk20_el* unk20;  // 20
+    Struct_140854550_unk20_el* entries;  // 20  src: GUESS (medium)
     unsigned char _pad_28[0x8];
-    unsigned int unk30;  // 30
+    unsigned int count;  // 30  src: GUESS (medium)
     unsigned char _pad_34[0x4];
 };
 static_assert(sizeof(Struct_140854550_slot) == 0x38, "Struct_140854550_slot layout");
@@ -62,8 +62,8 @@ extern "C" void sub_140854550(clib::NiTArray<void>* owner /* src: GUESS (medium)
         Struct_140854550_slot* slot = (Struct_140854550_slot*)((char**)owner->data)[(uintptr_t)slotIndex];  // src: GUESS (medium) slot list entry
         if (slot) {
             unsigned entryIndex = 0;  // src: GUESS (high)
-            for (; entryIndex < slot->unk30; ++entryIndex) {
-                unsigned handleValue = slot->unk20[(uintptr_t)entryIndex].unk00;  // src: GUESS (medium) pointer handle
+            for (; entryIndex < slot->count; ++entryIndex) {
+                unsigned handleValue = slot->entries[(uintptr_t)entryIndex].unk00;  // src: GUESS (medium) pointer handle
                 TESObjectREFR* entryObj = 0;  // src: GUESS (medium) object resolved from handle [retyped entryObj -> TESObjectREFR: GUESS (confidence: medium), read off the code]
                 BSPointerHandleManagerInterface_GetSmartPointer_676c0(&handleValue, &entryObj);
                 RelGuard guard;  // src: GUESS (low)
@@ -71,7 +71,7 @@ extern "C" void sub_140854550(clib::NiTArray<void>* owner /* src: GUESS (medium)
                 if (entryObj) {
                     unsigned outVal = 0;  // src: GUESS (low)
                     unsigned* ptrOut = ((Actor*)entryObj)->GetActorHandle(&outVal);  // src: GUESS (low)
-                    BSJobs_JobList_AddJob((char**)ctx->unk00, (void*)CombatUpdateJob, (void*)(uintptr_t)*ptrOut);
+                    BSJobs_JobList_AddJob((char**)ctx->jobList, (void*)CombatUpdateJob, (void*)(uintptr_t)*ptrOut);
                 }
             }
         }

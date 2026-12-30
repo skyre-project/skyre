@@ -10,7 +10,7 @@ struct Struct_140c603a0_self {
     unsigned char _pad_0[0x8];
     unsigned int unk08;  // 08
     unsigned char _pad_C[0x4];
-    unsigned char unk10[0x10];          // 10  src: SHAPE (embedded object: address only)
+    unsigned char map[0x10];          // 10  src: SHAPE (embedded object: address only); name src: GUESS (medium)
     unsigned int unk20;                 // 20
     unsigned char _pad_24[0x4];
 };
@@ -20,7 +20,7 @@ extern "C" void* hkMapBase_unsigned_long_long_unsigned_long_long_clear(void* p);
 
 extern "C" void* sub_140c603a0(Struct_140c603a0_self* self /* src: GUESS (high) */) {
     self->unk08 = 0;
-    Opaque_140c603a0_result* result = (Opaque_140c603a0_result*)hkMapBase_unsigned_long_long_unsigned_long_long_clear(&self->unk10);  // src: GUESS (medium)
+    Opaque_140c603a0_result* result = (Opaque_140c603a0_result*)hkMapBase_unsigned_long_long_unsigned_long_long_clear(&self->map);  // src: GUESS (medium)
     self->unk20 = 0xFFFFFFFFu;
     return result;
 }

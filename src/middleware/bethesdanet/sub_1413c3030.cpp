@@ -37,9 +37,9 @@ static_assert(offsetof(Struct_1413c3030_result, error.detail) == 0x2B0, "detail"
 struct Struct_1413c3030_request {
     void** vtbl;  // 00
     unsigned char _pad_8[0x23020];
-    Struct_1413c3030_result* unk23028;  // 23028
+    Struct_1413c3030_result* callback;  // 23028  src: GUESS (medium)
 };
-static_assert(offsetof(Struct_1413c3030_request, unk23028) == 0x23028, "unk23028");
+static_assert(offsetof(Struct_1413c3030_request, callback) == 0x23028, "unk23028");
 
 // HttpResponse in sub_1413c3030: the class is the one whose methods it is passed to; src: GUESS (confidence: medium)
 
@@ -130,7 +130,7 @@ extern "C" void sub_1413c3030(Struct_1413c3030_request* self /* src: GUESS (high
     FixedString_Append_8baf0((char*)&error.message, text.data, text.length);
     ClearText(&error.detail);
 
-    Struct_1413c3030_error* stored = &self->unk23028->error;
+    Struct_1413c3030_error* stored = &self->callback->error;
     stored->code = error.code;
     stored->subCode = error.subCode;
     ClearText(&stored->message);

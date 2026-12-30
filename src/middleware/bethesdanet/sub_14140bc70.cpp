@@ -6,10 +6,10 @@
 namespace {
 // Struct_14140bc70_a1: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_14140bc70_a1 {
-    void* unk00;                        // 00
-    int unk08;                          // 08
+    void* timings;                        // 00  src: GUESS (medium)
+    int timingKind;                          // 08  src: GUESS (medium)
     unsigned char _pad_C[0x4];
-    void* unk10;  // 10
+    void* byteCount;  // 10  src: GUESS (low)
 };
 static_assert(sizeof(Struct_14140bc70_a1) == 0x18, "Struct_14140bc70_a1 layout");
 }
@@ -17,9 +17,9 @@ extern "C" long long crt_Query_perf_frequency();  // 1415a6eea
 extern "C" long long crt_Query_perf_counter();  // 1415a6ee4
 
 extern "C" void* sub_14140bc70(Struct_14140bc70_a1* self, long long* out /* src: GUESS (medium) */, int zero /* src: GUESS (medium) */, void* size /* src: GUESS (low) */) {
-    self->unk00 = out;
-    self->unk08 = zero;
-    self->unk10 = size;
+    self->timings = out;
+    self->timingKind = zero;
+    self->byteCount = size;
     if (zero) {
         int fromFirstKind = zero - 1;
         if (!fromFirstKind) {

@@ -9,7 +9,7 @@ namespace {
 // Struct_140d8b570_140d8b570: the fields this code uses; src: SHAPE (1 accesses, class not known)
 struct Struct_140d8b570_140d8b570 {
     unsigned char _pad_0[0x180];
-    char* unk180;  // 180
+    char* editorKit;  // 180  src: GUESS (medium)
 };
 }
 
@@ -17,7 +17,7 @@ namespace {
 // Struct_140d8b570_p: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_140d8b570_p {
     unsigned char _pad_0[0x80];
-    unsigned char unk80[0x8];  // 80  src: SHAPE (embedded object: address only)
+    unsigned char documentView[0x8];  // 80  src: SHAPE (embedded object: address only); name src: GUESS (medium)
 };
 static_assert(sizeof(Struct_140d8b570_p) == 0x88, "Struct_140d8b570_p layout");
 }
@@ -41,8 +41,8 @@ extern "C" void sub_140d8b570(GASFnCall* self) {
     char* a = (char*)(void*)self->ThisPtr;
     if (a && (*(unsigned (**)(void*))(*(char**)a + 0x10))(a) == 4) {
         Struct_140d8b570_p* p = (Struct_140d8b570_p*)(void*)self->ThisPtr;
-        char* q = p ? (char*)&p->unk80 : (char*)0x118;
-        GFxTextEditorKit* d = (GFxTextEditorKit*)((Struct_140d8b570_140d8b570*)(*(char**)q))->unk180;
+        char* q = p ? (char*)&p->documentView : (char*)0x118;
+        GFxTextEditorKit* d = (GFxTextEditorKit*)((Struct_140d8b570_140d8b570*)(*(char**)q))->editorKit;
         if (d) {
             Struct_140e51400* info = *(Struct_140e51400**)&d->pDocView;
             unsigned long long anchorIndex = info->unk38;

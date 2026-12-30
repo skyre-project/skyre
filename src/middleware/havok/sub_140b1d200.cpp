@@ -10,9 +10,9 @@
 namespace {
 // Struct_140b1d200_v: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
 struct Struct_140b1d200_v {
-    unsigned long long unk00;           // 00
-    unsigned int unk08;                 // 08
-    unsigned int unk0C;                 // 0C
+    unsigned long long entries;           // 00  src: GUESS (medium)
+    unsigned int count;                 // 08  src: GUESS (medium)
+    unsigned int capacityAndFlags;                 // 0C  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_140b1d200_v) == 0x10, "Struct_140b1d200_v layout");
 }
@@ -26,9 +26,9 @@ extern "C" char* sub_140b1d200(hkbMessageLog* self /* src: GUESS (high) */) {
     hkMemoryAllocator* obj = tls->heap;
     Struct_140b1d200_v* v = (Struct_140b1d200_v*)obj->blockAlloc(0x10);
     if (v) {
-        v->unk00 = 0;
-        v->unk08 = 0;
-        v->unk0C = 0x80000000;
+        v->entries = 0;
+        v->count = 0;
+        v->capacityAndFlags = 0x80000000;
         self->messages = v;
     } else {
         *(unsigned long long*)&self->messages = 0;

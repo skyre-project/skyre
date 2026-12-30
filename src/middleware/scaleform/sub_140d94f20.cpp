@@ -10,22 +10,22 @@ namespace {
 // Struct_140d94f20_result_h: the fields this code uses; src: SHAPE (1 accesses, class not known)
 struct Struct_140d94f20_result_h {
     unsigned char _pad_0[0x9C8];
-    unsigned char unk9C8[0x8];  // 9C8
+    unsigned char mouseStates[0x8];  // 9C8  src: GUESS (medium)
 };
 }
 
 namespace {
 // Struct_140d94f20_result_el: the fields this code uses; src: SHAPE (1 accesses, class not known)
 struct Struct_140d94f20_result_el {
-    unsigned char unk00[0x30];  // 00
+    unsigned char position[0x30];  // 00  src: GUESS (medium)
 };
 }
 
 namespace {
 // Struct_140d94f20_p: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_140d94f20_p {
-    float unk00;                        // 00
-    float unk04;                        // 04
+    float x;                        // 00  src: GUESS (medium)
+    float y;                        // 04  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_140d94f20_p) == 0x8, "Struct_140d94f20_p layout");
 }
@@ -50,9 +50,9 @@ extern "C" __int64 sub_140d94f20(GFxEditTextCharacter* self, unsigned mouseIndex
         if (idx >= 4)
             p = (Struct_140d94f20_p*)(uintptr_t)0x20;
         else
-            p = (Struct_140d94f20_p*)ARRAY_ELEMENT(Struct_140d94f20_result_el, ((Struct_140d94f20_result_h*)result)->unk9C8, idx);
-        rootPoint[0] = p->unk00;
-        rootPoint[1] = p->unk04;
+            p = (Struct_140d94f20_p*)ARRAY_ELEMENT(Struct_140d94f20_result_el, ((Struct_140d94f20_result_h*)result)->mouseStates, idx);
+        rootPoint[0] = p->x;
+        rootPoint[1] = p->y;
         GFxMatrix2D_SetIdentity(matrix);
         GFxCharacter_GetWorldMatrix_35960((char*)self, (unsigned*)matrix);
         GMatrix2D_TransformByInverse(matrix, localPoint, rootPoint);

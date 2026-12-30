@@ -96,7 +96,7 @@ namespace {
 // Struct_14021ca40_entry_el: the fields this code uses; src: SHAPE (1 accesses, class not known)
 struct Struct_14021ca40_entry_el {
     unsigned char _pad_0[0x10];
-    long long unk10;                    // 10
+    long long item;                    // 10  src: GUESS (medium)
     unsigned char _pad_18[0x60];        // 18
 };
 }
@@ -418,14 +418,14 @@ namespace {
 // Struct_14021ca40_manager: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_14021ca40_manager {
     unsigned char _pad_0[0x18];
-    unsigned int unk18;  // 18
+    unsigned int value;  // 18  src: GUESS (low) (field of BSXFlags)
 };
 }
 namespace {
 // Struct_14021ca40_entry: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_14021ca40_entry {
     unsigned char _pad_0[0x1A];
-    char unk1A;  // 1A
+    char formType;  // 1A  src: GUESS (medium)
 };
 }
 typedef long long* (*VFq)(void*);
@@ -445,9 +445,9 @@ namespace {
 // Struct_14021bab0_ent: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_14021bab0_ent {
     unsigned char _pad_0[0x20];
-    void* unk20;  // 20
+    void* model;  // 20  src: GUESS (medium)
     unsigned char _pad_28[0x10];
-    unsigned char unk38[0x8];  // 38  src: SHAPE (embedded object: address only)
+    unsigned char faceGenModel[0x8];  // 38  src: SHAPE (embedded object: address only); name src: GUESS (medium)
 };
 static_assert(sizeof(Struct_14021bab0_ent) == 0x40, "Struct_14021bab0_ent layout");
 }
@@ -1027,11 +1027,11 @@ void BipedAnim::AddAddonNodes(NiObjectNET* self_14021ca40, TESObjectREFR* refr /
             entry = (Struct_14021ca40_entry*)*dst;
             if (entry == 0) goto L;
         }
-        entry = (Struct_14021ca40_entry*)((Struct_14021ca40_entry_el*)entry)[(long long)index].unk10;
-        if (entry != 0 && entry->unk1A == 0x1f) TESObjectLIGH_GenDynamic(entry, src, refr, true, true, false);
+        entry = (Struct_14021ca40_entry*)((Struct_14021ca40_entry_el*)entry)[(long long)index].item;
+        if (entry != 0 && entry->formType == 0x1f) TESObjectLIGH_GenDynamic(entry, src, refr, true, true, false);
     }
 L:
-    if (((manager->unk18 >> 4) & 1) != 0) TESObjectREFR::AddAddonNodes((BSFadeNode*)refr);
+    if (((manager->value >> 4) & 1) != 0) TESObjectREFR::AddAddonNodes((BSFadeNode*)refr);
 }
 
 // sub_140217dd0  name: BipedAnim::RemoveClothingAndArmor  // src: FO4_PDB (order: between 140217be0 and 140217e30; bytes alike, no other candidate close, 1 direct neighbour paired; FO4 size 80, here 84)
@@ -1083,7 +1083,7 @@ void BipedAnim::LoadPartFaceGenModel(int idx, NiRefObject* ctx /* src: GUESS (lo
     char* self = (char*)this;
     LockGuard g;  // src: GUESS (medium) holds the global recursive lock for the scope
     Struct_14021bab0_ent* ent = (Struct_14021bab0_ent*)(self + (long long)idx * 0x78);  // src: GUESS (medium) entry in the table
-    Struct_14021bab0_obj* obj = (Struct_14021bab0_obj*)ent->unk20;  // src: GUESS (medium) object stored in the entry
+    Struct_14021bab0_obj* obj = (Struct_14021bab0_obj*)ent->model;  // src: GUESS (medium) object stored in the entry
     if (obj) {
         char path[272];  // src: GUESS (medium) 260-byte path buffer, 0x104 bytes
         strcpy_s(path, 0x104, "Meshes\\");
@@ -1095,7 +1095,7 @@ void BipedAnim::LoadPartFaceGenModel(int idx, NiRefObject* ctx /* src: GUESS (lo
         if (((int (*)(const char* path, void* out, const void* opts))BSModelDB_Demand_c8fe0)(path, &out, opts)) {
             toRelease = out;
         } else {
-            *(void**)((long long (*)(void* slot))BlockPool_AllocateSlot)(&ent->unk38) = out;
+            *(void**)((long long (*)(void* slot))BlockPool_AllocateSlot)(&ent->faceGenModel) = out;
             toRelease = nullptr;
             out = nullptr;
         }

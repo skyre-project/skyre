@@ -965,9 +965,9 @@ namespace {
 // Struct_140300810_child: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_140300810_child {
     unsigned char _pad_0[0x20];
-    char* unk20;                        // 20
-    unsigned char unk28[0x48];          // 28  src: SHAPE (embedded object: address only)
-    unsigned char unk70[0x8];           // 70  src: SHAPE (embedded object: address only)
+    char* handleRefObject;                        // 20  src: GUESS (medium)
+    unsigned char handleRefCount[0x48];          // 28  src: SHAPE (embedded object: address only); name src: GUESS (medium)
+    unsigned char extraList[0x8];           // 70  src: SHAPE (embedded object: address only); name src: GUESS (low) (field of TESObjectREFR)
 };
 static_assert(sizeof(Struct_140300810_child) == 0x78, "Struct_140300810_child layout");
 }
@@ -2433,14 +2433,14 @@ __int64 TESObjectREFR::SetGlobal(TESObjectCELL* extraPtr /* src: GUESS (medium) 
     retval = 0;
     child = (Struct_140300810_child*)resolvedRef;
     if (child) {
-        ExtraDataList_SetGlobal((char*)&child->unk70, 0);
+        ExtraDataList_SetGlobal((char*)&child->extraList, 0);
         (*(void (**)(char*, int))(*(char**)child + 0x50))((char*)child, 0x40);
     }
     if (child) {
-        unsigned refCountAfter = (unsigned)_InterlockedExchangeAdd((volatile long*)&child->unk28, -1) - 1;  // src: GUESS (medium)
+        unsigned refCountAfter = (unsigned)_InterlockedExchangeAdd((volatile long*)&child->handleRefCount, -1) - 1;  // src: GUESS (medium)
         retval = refCountAfter;
         if ((refCountAfter & 0x3ff) == 0)
-            ((NiRefObject*)&child->unk20)->DeleteThis();
+            ((NiRefObject*)&child->handleRefObject)->DeleteThis();
     }
     return retval;  // src: GUESS (low)
 }

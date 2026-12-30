@@ -14,10 +14,10 @@ namespace {
 // Struct_140c72950_m: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
 struct Struct_140c72950_m {
     unsigned char _pad_0[0x18];
-    void* unk18;                        // 18
-    unsigned int unk20;                 // 20
-    unsigned int unk24;                 // 24
-    unsigned char unk28;                // 28
+    void* entries;                        // 18  src: GUESS (medium)
+    unsigned int count;                 // 20  src: GUESS (medium)
+    unsigned int capacityAndFlags;                 // 24  src: GUESS (medium)
+    unsigned char classNameMap;                // 28  src: GUESS (low)
     unsigned char _pad_29[0x7];
 };
 static_assert(sizeof(Struct_140c72950_m) == 0x30, "Struct_140c72950_m layout");
@@ -44,10 +44,10 @@ extern "C" hkVersionPatchManager* sub_140c72950(hkVersionPatchManager* self) {
     }
     for (int i = 0; i < 8; ++i) ((void**)m)[i] = 0;
     hkCachedHashMap_ctor_b5560(m, 0);
-    m->unk18 = 0;
-    m->unk20 = 0;
-    m->unk24 = 0x80000000;
-    hkCachedHashMap_ctor_b5560(&m->unk28, 0);
+    m->entries = 0;
+    m->count = 0;
+    m->capacityAndFlags = 0x80000000;
+    hkCachedHashMap_ctor_b5560(&m->classNameMap, 0);
     self->uidFromClassVersion = m;
     return self;
 }

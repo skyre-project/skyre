@@ -46,7 +46,7 @@ namespace {
 // Struct_1410e2ea0_payload_b: the fields this code uses; src: SHAPE (1 accesses, class not known)
 struct Struct_1410e2ea0_payload_b {
     unsigned char _pad_0[0x28];
-    unsigned long long unk28;  // 28
+    unsigned long long prevBlock;  // 28  src: GUESS (medium)
 };
 }
 
@@ -78,7 +78,7 @@ namespace {
 // Struct_1410e4100_node: the fields this code uses; src: SHAPE (confidence: low, one object only because its slots are read by fixed numbers; 6 accesses, class not known)
 struct Struct_1410e4100_node {
     unsigned char _pad_0[0x8];
-    unsigned long long unk08;           // 08
+    unsigned long long prevBlock;           // 08  src: GUESS (medium)
     unsigned long long prev;           // 10  src: GUESS (low)
     unsigned long long next;           // 18  src: GUESS (low)
 };
@@ -88,7 +88,7 @@ namespace {
 // Struct_1410e4350_unk1FFFE0_b: the fields this code uses; src: SHAPE (2 accesses, class not known)
 struct Struct_1410e4350_unk1FFFE0_b {
     unsigned char _pad_0[0x1FFFE8];
-    char* unk1FFFE8;  // 1FFFE8
+    char* next;  // 1FFFE8  src: GUESS (medium)
 };
 }
 
@@ -104,7 +104,7 @@ namespace {
 // Struct_1410e4660_unk1FFFE0_b: the fields this code uses; src: SHAPE (1 accesses, class not known)
 struct Struct_1410e4660_unk1FFFE0_b {
     unsigned char _pad_0[0x1FFFE8];
-    char* unk1FFFE8;  // 1FFFE8
+    char* right;  // 1FFFE8  src: GUESS (medium)
 };
 }
 
@@ -155,7 +155,7 @@ namespace {
 // Struct_1410e4350_unk1FFFE0: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_1410e4350_unk1FFFE0 {
     unsigned char _pad_0[0x1FFFE8];
-    char* unk1FFFE8;  // 1FFFE8
+    char* next;  // 1FFFE8  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_1410e4350_unk1FFFE0) == 0x1FFFF0, "Struct_1410e4350_unk1FFFE0 layout");
 }
@@ -196,7 +196,7 @@ namespace {
 // Struct_1410e4100_prev: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_1410e4100_prev {
     unsigned char _pad_0[0x18];
-    unsigned long long unk18;  // 18
+    unsigned long long next;  // 18  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_1410e4100_prev) == 0x20, "Struct_1410e4100_prev layout");
 }
@@ -205,7 +205,7 @@ namespace {
 // Struct_1410e4100_next: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_1410e4100_next {
     unsigned char _pad_0[0x10];
-    unsigned long long unk10;  // 10
+    unsigned long long prev;  // 10  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_1410e4100_next) == 0x18, "Struct_1410e4100_next layout");
 }
@@ -217,7 +217,7 @@ namespace {
 // Struct_1410e4350_head: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_1410e4350_head {
     unsigned char _pad_0[0x1FFFE8];
-    Struct_1410e4350_node* unk1FFFE8;  // 1FFFE8
+    Struct_1410e4350_node* next;  // 1FFFE8  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_1410e4350_head) == 0x1FFFF0, "Struct_1410e4350_head layout");
 }
@@ -226,9 +226,9 @@ namespace {
 // Struct_1410e4350_node: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_1410e4350_node {
     unsigned char _pad_0[0x1FFFE8];
-    Struct_1410e4350_node* unk1FFFE8;  // 1FFFE8
+    Struct_1410e4350_node* next;  // 1FFFE8  src: GUESS (medium)
     unsigned char _pad_1FFFF0[0x8];
-    unsigned short unk1FFFF8;  // 1FFFF8
+    unsigned short freeCount;  // 1FFFF8  src: GUESS (medium)
     unsigned char _pad_1FFFFA[0x6];
 };
 static_assert(sizeof(Struct_1410e4350_node) == 0x200000, "Struct_1410e4350_node layout");
@@ -238,11 +238,11 @@ namespace {
 // Struct_1410e4350_page: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_1410e4350_page {
     unsigned char _pad_0[0x1FFFE0];
-    char* unk1FFFE0;  // 1FFFE0
-    char* unk1FFFE8;  // 1FFFE8
-    char* unk1FFFF0;  // 1FFFF0
-    unsigned short unk1FFFF8;  // 1FFFF8
-    unsigned short unk1FFFFA;  // 1FFFFA
+    char* prev;  // 1FFFE0  src: GUESS (medium)
+    char* next;  // 1FFFE8  src: GUESS (medium)
+    char* freeList;  // 1FFFF0  src: GUESS (medium)
+    unsigned short freeCount;  // 1FFFF8  src: GUESS (medium)
+    unsigned short nextSlotIndex;  // 1FFFFA  src: GUESS (medium)
     unsigned char unk1FFFFC;  // 1FFFFC
     unsigned char _pad_1FFFFD[0x3];
 };
@@ -274,7 +274,7 @@ struct Struct_1410e4660_megaPage {
     char* left;  // 1FFFE0  // src: FO4_PDB (confidence: medium) (bhkThreadMemorySource::MegaBlockPage::pLeft)
     char* right;  // 1FFFE8  // src: FO4_PDB (confidence: medium) (bhkThreadMemorySource::MegaBlockPage::pRight)
     char* freeBlockPages;  // 1FFFF0  // src: FO4_PDB (confidence: high) (bhkThreadMemorySource::MegaBlockPage::pFreeBlockPages)
-    unsigned short unk1FFFF8;  // 1FFFF8
+    unsigned short freePageCount;  // 1FFFF8  src: GUESS (medium)
     unsigned char _pad_1FFFFA[0x6];
 };
 static_assert(sizeof(Struct_1410e4660_megaPage) == 0x200000, "Struct_1410e4660_megaPage layout");
@@ -306,7 +306,7 @@ namespace {
 struct Struct_1410e3b80_next {
     unsigned char _pad_0[0x10];
     unsigned char unk10[0x8];           // 10  src: SHAPE (embedded object: address only)
-    void* unk18;                        // 18
+    void* successor;                        // 18  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_1410e3b80_next) == 0x20, "Struct_1410e3b80_next layout");
 }
@@ -450,7 +450,7 @@ namespace {
 struct Struct_1410e3b80_node {
     unsigned char _pad_0[0x10];
     unsigned long long next;           // 10  src: GUESS (low)
-    unsigned long long unk18;           // 18
+    unsigned long long successor;           // 18  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_1410e3b80_node) == 0x20, "Struct_1410e3b80_node layout");
 }
@@ -719,7 +719,7 @@ char bhkThreadMemorySource::TryUseBlockForAllocation(char* block /* src: GUESS (
     if ((uint64_t)block == (u64)this->lastBlock)
         *(u64*)&this->lastBlock = (u64)payload;
     else
-        *(u64*)&((Struct_1410e2ea0_payload_b*)((char*)payload + (newHeader & 0x1FFFFFFFFFFFFFFFULL)))->unk28 = (u64)payload;
+        *(u64*)&((Struct_1410e2ea0_payload_b*)((char*)payload + (newHeader & 0x1FFFFFFFFFFFFFFFULL)))->prevBlock = (u64)payload;
     this->AddFreeBlock(block + oldSize + 0x20, (long long)(tailSize - 0x20));
     ++this->totalBlocks;
     *(u64*)block &= 0xE000000000000000ULL;
@@ -1094,16 +1094,16 @@ char bhkThreadMemorySource::AddFreeBlock(void* block__p, size_t size /* src: GUE
     N* block /* src: GUESS (medium) */ = (N*)block__p;
     Struct_1410e3b80_node* node = (Struct_1410e3b80_node*)block;  // src: GUESS (medium)
     int32_t sizeClass = (int32_t)((size + 0xF) >> 4);  // src: GUESS (medium) (16-byte granules)
-    node->unk18 = 0;
+    node->successor = 0;
     node->next = 0;
     if (sizeClass < 0x29) {
         Struct_1410e3b80_head* head = (Struct_1410e3b80_head*)this->lists[sizeClass];  // src: GUESS (medium)
         if (head) {
-            node->unk18 = (unsigned long long)head;
+            node->successor = (unsigned long long)head;
             Struct_1410e3b80_next* next = head->next;  // src: GUESS (medium)
             node->next = (unsigned long long)next;
             if (next)
-                next->unk18 = block;
+                next->successor = block;
             *(N**)&head->next = block;
         }
         *(N**)&this->lists[sizeClass] = block;
@@ -1242,9 +1242,9 @@ void bhkThreadMemorySource::CleanEndBlocks() {
             u64 prev = cur->prev;  // src: GUESS (low)
             u64 next = cur->next;  // src: GUESS (low)
             if (prev)
-                ((Struct_1410e4100_prev*)prev)->unk18 = next;
+                ((Struct_1410e4100_prev*)prev)->next = next;
             if (next)
-                ((Struct_1410e4100_next*)next)->unk10 = prev;
+                ((Struct_1410e4100_next*)next)->prev = prev;
             cur->prev = 0;
             cur->next = 0;
         } else {
@@ -1253,7 +1253,7 @@ void bhkThreadMemorySource::CleanEndBlocks() {
         --this->totalFreeBlocks;
         allocEndPtr = node;
         --this->totalBlocks;
-        node = (u64*)((Struct_1410e4100_node*)node)->unk08;
+        node = (u64*)((Struct_1410e4100_node*)node)->prevBlock;
     }
     if (!node)
         this->firstBlock = 0;
@@ -1317,11 +1317,11 @@ char* bhkThreadMemorySource::AllocBlockPage(unsigned long long* outAddr /* src: 
         if (!page) {
             Struct_1410e4350_head* head = (Struct_1410e4350_head*)this->megaBlockPageList;  // src: GUESS (medium) -- sentinel head of the page ring
             page = (Struct_1410e4350_page*)head;
-            for (Struct_1410e4350_node* node = head->unk1FFFE8; (char*)node != (char*)head; node = node->unk1FFFE8) {  // src: GUESS (medium) -- walks the page ring
-                unsigned short freeCount = node->unk1FFFF8;  // src: GUESS (medium) -- free 8KB slots in node
+            for (Struct_1410e4350_node* node = head->next; (char*)node != (char*)head; node = node->next) {  // src: GUESS (medium) -- walks the page ring
+                unsigned short freeCount = node->freeCount;  // src: GUESS (medium) -- free 8KB slots in node
                 if (!freeCount)
                     break;
-                unsigned short pageFreeCount = page->unk1FFFF8;  // src: GUESS (medium) -- free slots in best page so far
+                unsigned short pageFreeCount = page->freeCount;  // src: GUESS (medium) -- free slots in best page so far
                 if (freeCount < pageFreeCount || (freeCount == pageFreeCount && (char*)node > (char*)page))
                     page = (Struct_1410e4350_page*)node;
             }
@@ -1337,47 +1337,47 @@ char* bhkThreadMemorySource::AllocBlockPage(unsigned long long* outAddr /* src: 
         char* oldHead = (char*)this->megaBlockPageList;  // src: GUESS (medium) -- previous ring head before insert
         this->blockPageCommit = (char*)page;
         if (oldHead) {
-            page->unk1FFFE8 = oldHead;
-            page->unk1FFFE0 = ((Struct_1410e4350_megaBlockPageList*)this->megaBlockPageList)->left;
-            ((Struct_1410e4350_unk1FFFE0_b*)(((Struct_1410e4350_megaBlockPageList*)this->megaBlockPageList)->left))->unk1FFFE8 = (char*)page;
+            page->next = oldHead;
+            page->prev = ((Struct_1410e4350_megaBlockPageList*)this->megaBlockPageList)->left;
+            ((Struct_1410e4350_unk1FFFE0_b*)(((Struct_1410e4350_megaBlockPageList*)this->megaBlockPageList)->left))->next = (char*)page;
             ((Struct_1410e4350_megaBlockPageList*)this->megaBlockPageList)->left = (char*)page;
         } else {
-            page->unk1FFFE0 = (char*)page;
-            page->unk1FFFE8 = (char*)page;
+            page->prev = (char*)page;
+            page->next = (char*)page;
             this->megaBlockPageList = page;
         }
-        page->unk1FFFF0 = 0;
-        *(unsigned*)&page->unk1FFFF8 = 0xff;
+        page->freeList = 0;
+        *(unsigned*)&page->freeCount = 0xff;
         page->unk1FFFFC = 0;
         *(unsigned*)&this->totalAllocated += 0x200000;
         *(unsigned*)&this->totalFreeBlockPages += 0xff;
         if (!page)
             return 0;
     }
-    char* slot = page->unk1FFFF0;  // src: GUESS (medium) -- head of the page's freed-slot list
+    char* slot = page->freeList;  // src: GUESS (medium) -- head of the page's freed-slot list
     if (slot) {
         *outAddr = (u64)page + ((((u64)slot - (u64)page - 0x1fe000) << 8) & ~(u64)0x1fff);
-        page->unk1FFFF0 = ((Struct_1410e4350_slot*)slot)->right;
+        page->freeList = ((Struct_1410e4350_slot*)slot)->right;
     } else {
-        *outAddr = (u64)page + ((u64)page->unk1FFFFA << 0xd);
-        unsigned short slotIndex = page->unk1FFFFA;  // src: GUESS (medium) -- next never-used slot index
+        *outAddr = (u64)page + ((u64)page->nextSlotIndex << 0xd);
+        unsigned short slotIndex = page->nextSlotIndex;  // src: GUESS (medium) -- next never-used slot index
         slot = (char*)((Struct_1410e4350_page_el*)page)[((u64)slotIndex + 0xff00)].descriptor;
-        page->unk1FFFFA = slotIndex + 1;
+        page->nextSlotIndex = slotIndex + 1;
     }
-    if (--page->unk1FFFF8 != 0) {
+    if (--page->freeCount != 0) {
         --*(unsigned*)&this->totalFreeBlockPages;
         this->currMegaBlockPageAlloc = page;
         return slot;  // src: GUESS (low)
     }
     char* listHead = (char*)this->megaBlockPageList;  // src: GUESS (medium) -- ring head used for unlink
     if (!listHead) {
-        page->unk1FFFE8 = (char*)page;
-        page->unk1FFFE0 = (char*)page;
+        page->next = (char*)page;
+        page->prev = (char*)page;
         --*(unsigned*)&this->totalFreeBlockPages;
         this->megaBlockPageList = page;
         return slot;  // src: GUESS (low)
     }
-    Struct_1410e4350_megaBlockPageList* neighbor = (Struct_1410e4350_megaBlockPageList*)page->unk1FFFE8;  // src: GUESS (medium) -- next page in ring
+    Struct_1410e4350_megaBlockPageList* neighbor = (Struct_1410e4350_megaBlockPageList*)page->next;  // src: GUESS (medium) -- next page in ring
     if ((char*)neighbor == (char*)page) {
         --*(unsigned*)&this->totalFreeBlockPages;
         this->currMegaBlockPageAlloc = nullptr;
@@ -1387,11 +1387,11 @@ char* bhkThreadMemorySource::AllocBlockPage(unsigned long long* outAddr /* src: 
         this->currMegaBlockPageAlloc = nullptr;
     if ((char*)page == listHead)
         this->megaBlockPageList = neighbor;
-    neighbor->left = page->unk1FFFE0;
-    ((Struct_1410e4350_unk1FFFE0*)page->unk1FFFE0)->unk1FFFE8 = (char*)neighbor;
-    page->unk1FFFE8 = (char*)this->megaBlockPageList;
-    page->unk1FFFE0 = ((Struct_1410e4350_megaBlockPageList*)this->megaBlockPageList)->left;
-    ((Struct_1410e4350_unk1FFFE0_b*)(((Struct_1410e4350_megaBlockPageList*)this->megaBlockPageList)->left))->unk1FFFE8 = (char*)page;
+    neighbor->left = page->prev;
+    ((Struct_1410e4350_unk1FFFE0*)page->prev)->next = (char*)neighbor;
+    page->next = (char*)this->megaBlockPageList;
+    page->prev = ((Struct_1410e4350_megaBlockPageList*)this->megaBlockPageList)->left;
+    ((Struct_1410e4350_unk1FFFE0_b*)(((Struct_1410e4350_megaBlockPageList*)this->megaBlockPageList)->left))->next = (char*)page;
     ((Struct_1410e4350_megaBlockPageList*)this->megaBlockPageList)->left = (char*)page;
     --*(unsigned*)&this->totalFreeBlockPages;
     return slot;  // src: GUESS (low)
@@ -1405,10 +1405,10 @@ void bhkThreadMemorySource::FreeBlockPage(char* block /* src: GUESS (medium) */,
     Struct_1410e4660_megaPage* page = (Struct_1410e4660_megaPage*)megaPage;
     // Push block onto the megaPage's intrusive list; bump its use count.
     ((Struct_1410e4350_slot*)block)->right = page->freeBlockPages;
-    ++page->unk1FFFF8;
+    ++page->freePageCount;
     page->freeBlockPages = block;
     ++this->totalFreeBlockPages;
-    unsigned short count = page->unk1FFFF8;
+    unsigned short count = page->freePageCount;
     if (count == 1) {
         // First live block in this page: link the page into the global page list.
         Struct_1410e4350_megaBlockPageList* prevPage = (Struct_1410e4350_megaBlockPageList*)page->right;  // src: GUESS (medium)
@@ -1418,7 +1418,7 @@ void bhkThreadMemorySource::FreeBlockPage(char* block /* src: GUESS (medium) */,
             ((Struct_1410e4660_unk1FFFE0*)page->left)->right = (char*)prevPage;
             page->right = (char*)this->megaBlockPageList;
             page->left = ((Struct_1410e4350_megaBlockPageList*)this->megaBlockPageList)->left;
-            ((Struct_1410e4660_unk1FFFE0_b*)((Struct_1410e4350_megaBlockPageList*)this->megaBlockPageList)->left)->unk1FFFE8 = megaPage;
+            ((Struct_1410e4660_unk1FFFE0_b*)((Struct_1410e4350_megaBlockPageList*)this->megaBlockPageList)->left)->right = megaPage;
             ((Struct_1410e4350_megaBlockPageList*)this->megaBlockPageList)->left = megaPage;
             this->megaBlockPageList = megaPage;
         }

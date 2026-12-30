@@ -5,7 +5,7 @@ namespace {
 // Struct_1413bdb80_owner: the object passed in; only the sub-object pointer at 0x23028 is used here; src: SHAPE (a view, class not known)
 struct Struct_1413bdb80_owner {
     unsigned char _pad_0[0x23028];
-    unsigned char* unk23028;  // 23028  // src: GUESS (confidence: medium) (optional sub-object holding the string)
+    unsigned char* callback;  // 23028  // src: GUESS (confidence: medium) (optional sub-object holding the string); name src: GUESS (medium)
 };
 static_assert(sizeof(Struct_1413bdb80_owner) == 0x23030, "Struct_1413bdb80_owner layout");
 }
@@ -14,7 +14,7 @@ extern "C" const char* bnet_Request_GetDefaultErrorMessage(void* self /* src: GU
 
 extern "C" const char* sub_1413bdb80(void* self /* src: GUESS (high) */) {
     Struct_1413bdb80_owner* owner = (Struct_1413bdb80_owner*)self;
-    unsigned char* section = owner->unk23028;
+    unsigned char* section = owner->callback;
     if (section)
         return (const char*)(section + 0x2C0);
     return bnet_Request_GetDefaultErrorMessage(self);

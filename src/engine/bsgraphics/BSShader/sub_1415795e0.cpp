@@ -9,7 +9,7 @@ namespace {
 // Struct_1415795e0_self: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_1415795e0_self {
     unsigned char _pad_0[0x4];
-    int unk04;  // 04
+    int capacity;  // 04  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_1415795e0_self) == 0x8, "Struct_1415795e0_self layout");
 }
@@ -23,11 +23,11 @@ extern "C" void sub_1415795e0(BSShader* self /* src: GUESS (high) */) {
     try {
         int** entries = *(int***)&self->shaderType;  // src: GUESS (medium) pooled pair list
         if (!entries) {
-            *(long long*)&((Struct_1415795e0_self*)self)->unk04 = 0;
+            *(long long*)&((Struct_1415795e0_self*)self)->capacity = 0;
             *(uint32_t*)&self->unk0C = 0;
             return;
         }
-        int remaining = ((Struct_1415795e0_self*)self)->unk04;  // src: GUESS (medium) element count
+        int remaining = ((Struct_1415795e0_self*)self)->capacity;  // src: GUESS (medium) element count
         if (remaining) {
             do {
                 --remaining;
@@ -44,7 +44,7 @@ extern "C" void sub_1415795e0(BSShader* self /* src: GUESS (high) */) {
         if (MemoryManager_Instance_uiinitFence != 2)
             MemoryManager_Instance_cbuffer.OneTimeInit(&MemoryManager_Instance_uiinitFence);
         MemoryManager_Instance_cbuffer.Deallocate(entries, false);
-        *(long long*)&((Struct_1415795e0_self*)self)->unk04 = 0;
+        *(long long*)&((Struct_1415795e0_self*)self)->capacity = 0;
         *(long long*)&self->shaderType = 0;
         *(uint32_t*)&self->unk0C = 0;
     } catch (...) {

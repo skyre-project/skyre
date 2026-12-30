@@ -27,7 +27,7 @@ namespace {
 // Struct_140e1b1d0_tp: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_140e1b1d0_tp {
     unsigned char _pad_0[0x2A08];
-    int unk2A08;  // 2A08
+    int initThreadEpoch;  // 2A08  src: GUESS (medium)
     unsigned char _pad_2A0C[0x4];
 };
 static_assert(sizeof(Struct_140e1b1d0_tp) == 0x2A10, "Struct_140e1b1d0_tp layout");
@@ -48,7 +48,7 @@ extern "C" void*** sub_140e1b1d0(Struct_140e1b1d0_a1* self, unsigned int glyphIn
         return (void***)(self->TextureGlyphs)[glyphIndex].unk00;
     unsigned long long idx = (unsigned int)g_tls_index;
     Struct_140e1b1d0_tp* tp = (Struct_140e1b1d0_tp*)*(char**)((char*)__readgsqword(0x58) + idx * 8);
-    if (GFxTextureGlyphData_GetTextureGlyph_guard <= tp->unk2A08)
+    if (GFxTextureGlyphData_GetTextureGlyph_guard <= tp->initThreadEpoch)
         return (void***)GFxTextureGlyphData_emptyGlyph;
     crt_Init_thread_header(&GFxTextureGlyphData_GetTextureGlyph_guard);
     if (GFxTextureGlyphData_GetTextureGlyph_guard != -1)

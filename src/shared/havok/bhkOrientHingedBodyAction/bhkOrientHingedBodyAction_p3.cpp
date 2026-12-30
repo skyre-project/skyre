@@ -12,7 +12,7 @@ namespace {
 // Struct_1410c0620_serialData: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_1410c0620_serialData {
     unsigned char _pad_0[0x8];
-    char* unk08;  // 08
+    char* entity;  // 08  src: GUESS (medium)
     unsigned char _pad_10[0x20];
     int unk30;                          // 30
     int unk34;                          // 34
@@ -57,7 +57,7 @@ long long bhkOrientHingedBodyAction::CreateFromSerialized(char* serialData /* sr
     char* raw = (char*)new HkObj;  // src: GUESS (medium)
     RefObj* obj = (RefObj*)hkOrientHingedBodyAction_ctor(  // src: GUESS (medium)
         raw,
-        ((Struct_1410c0620_serialData*)serialData)->unk08,
+        ((Struct_1410c0620_serialData*)serialData)->entity,
         serialData + 0x10,
         serialData + 0x20,
         ((Struct_1410c0620_serialData*)serialData)->unk30,

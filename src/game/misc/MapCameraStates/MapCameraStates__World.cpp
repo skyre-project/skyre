@@ -192,7 +192,7 @@ namespace {
 // Struct_1409976d0_hitObj: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_1409976d0_hitObj {
     unsigned char _pad_0[0x8];
-    unsigned char unk08[0xE8];          // 08  src: SHAPE (embedded object: address only)
+    unsigned char refCount[0xE8];          // 08  src: SHAPE (embedded object: address only); name src: GUESS (medium)
     int unkF0;                          // F0
 };
 }
@@ -206,7 +206,7 @@ struct Struct_1409976d0_hits_unk00 {
 namespace {
 // Struct_1409976d0_hits: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_1409976d0_hits {
-    Struct_1409976d0_hits_unk00* unk00;  // 00
+    Struct_1409976d0_hits_unk00* firstHit;  // 00  src: GUESS (medium)
 };
 }
 namespace {
@@ -728,7 +728,7 @@ unsigned char MapCameraStates__World::PickLand(TESWorldSpace* self, float x /* s
                 }
                 NiRefObject* prevObj = (NiRefObject*)buf.v21;  // src: GUESS (medium)
                 if ((volatile long*)prevObj != (volatile long*)hitObj) {
-                    _InterlockedIncrement((volatile long*)&hitObj->unk08);
+                    _InterlockedIncrement((volatile long*)&hitObj->refCount);
                     buf.v21 = (volatile long*)hitObj;
                     if (prevObj) {
                         if (_InterlockedExchangeAdd((volatile long*)&prevObj->_refCount, -1) == 1)
@@ -745,7 +745,7 @@ unsigned char MapCameraStates__World::PickLand(TESWorldSpace* self, float x /* s
                     // retail +0x143: mov rcx,[rbp-1] (= buf+0x28, the pick's result array); mov rdx,[rcx];
                     // subss xmm0,[rdx+0x20] -- the first hit's distance, NOT a1's vtable (was: *(char**)a1)
                     Struct_1409976d0_hits* hits = (Struct_1409976d0_hits*)*(char**)((char*)&buf + 0x28);  // src: GUESS (medium)
-                    *outDist = origin[2] - hits->unk00->unk20;
+                    *outDist = origin[2] - hits->firstHit->unk20;
                 }
             }
         }

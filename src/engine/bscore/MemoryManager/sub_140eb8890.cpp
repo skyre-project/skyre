@@ -11,7 +11,7 @@ namespace {
 // Struct_140eb8890_record: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_140eb8890_record {
     unsigned char _pad_0[0x8];
-    unsigned int unk08;                 // 08
+    unsigned int dataOffset;                 // 08  src: GUESS (medium)
     unsigned int sizeFlags;                 // 0C  src: GUESS (low)
 };
 static_assert(sizeof(Struct_140eb8890_record) == 0x10, "Struct_140eb8890_record layout");
@@ -46,13 +46,13 @@ extern "C" void* sub_140eb8890(Archive* archive /* src: GUESS (low) */, Struct_1
         int signBit = (unsigned)sizeFlags >> 31;  // src: GUESS (medium)
         int archiveBit = (archive->archiveFlags >> 3) & 1;  // src: GUESS (medium)
         if (signBit == archiveBit && (sizeFlags & 0x7fffffff) != 0) {
-            if (((((unsigned)(int)record->unk08) >> 0x1e) ^ (unsigned char)(((unsigned)(int)archive->flags.flag) >> 2)) & 1) {
+            if (((((unsigned)(int)record->dataOffset) >> 0x1e) ^ (unsigned char)(((unsigned)(int)archive->flags.flag) >> 2)) & 1) {
                 if (MemoryManager_Instance_uiinitFence != 2)
                     MemoryManager_Instance_cbuffer.OneTimeInit(&MemoryManager_Instance_uiinitFence);
                 CompressedArchiveFile* allocated = (CompressedArchiveFile*)MemoryManager_Allocate_size_align_aligned(&MemoryManager_Instance_cbuffer, 0x1b0, 0, 0);  // src: GUESS (medium)
                 if (allocated) {
                     unsigned size = record->sizeFlags & 0x7fffffff;  // src: GUESS (medium)
-                    unsigned offset = record->unk08 & 0x3fffffff;  // src: GUESS (medium)
+                    unsigned offset = record->dataOffset & 0x3fffffff;  // src: GUESS (medium)
                     return allocated->Construct(name, archive, (void*)(unsigned long long)size, offset, nameMode);
                 }
             } else {
@@ -61,7 +61,7 @@ extern "C" void* sub_140eb8890(Archive* archive /* src: GUESS (low) */, Struct_1
                 ArchiveFile* allocated = (ArchiveFile*)MemoryManager_Allocate_size_align_aligned(&MemoryManager_Instance_cbuffer, 0x190, 0, 0);  // src: GUESS (medium) [retyped allocated -> ArchiveFile: GUESS (confidence: medium), read off the code]
                 if (allocated) {
                     unsigned size = record->sizeFlags & 0x7fffffff;  // src: GUESS (medium)
-                    unsigned offset = record->unk08 & 0x3fffffff;  // src: GUESS (medium)
+                    unsigned offset = record->dataOffset & 0x3fffffff;  // src: GUESS (medium)
                     result = (Opaque_140eb8890_result*)allocated->Construct(name, archive, size, offset, nameMode);
                     return result;
                 }

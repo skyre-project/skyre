@@ -8,7 +8,7 @@ namespace {
 // Struct_140dad190_v15: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_140dad190_v15 {
     unsigned char _pad_0[0x10];
-    int unk10;  // 10
+    int refCount;  // 10  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_140dad190_v15) == 0x14, "Struct_140dad190_v15 layout");
 }
@@ -17,7 +17,7 @@ namespace {
 // Struct_140dad190_v11: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_140dad190_v11 {
     unsigned char _pad_0[0x10];
-    int unk10;  // 10
+    int refCount;  // 10  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_140dad190_v11) == 0x14, "Struct_140dad190_v11 layout");
 }
@@ -26,7 +26,7 @@ namespace {
 // Struct_140dad190_v8: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_140dad190_v8 {
     unsigned char _pad_0[0x10];
-    int unk10;  // 10
+    int refCount;  // 10  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_140dad190_v8) == 0x14, "Struct_140dad190_v8 layout");
 }
@@ -50,22 +50,22 @@ extern "C" void sub_140dad190(GASBitmapData* self, GASEnvironment* environment) 
     propertyFlags = 4;
     buffer[0] = 0xA;
     constStringNode = (Struct_140dad190_v15*)GASStringManager_CreateConstStringNode((char*)globalContext->unk4F8, "width", 5, 0);
-    ++constStringNode->unk10;
+    ++constStringNode->refCount;
     (*(void (**)(void*, void*, unsigned long long**, char*, char*))(*(char**)objectInterface + 0x50))(
         objectInterface, &environment->StringContext_pContext, (unsigned long long**)&constStringNode, buffer, &propertyFlags);
     Struct_140dad190_v8* widthNode = (Struct_140dad190_v8*)constStringNode;
-    if (--widthNode->unk10 == 0)
+    if (--widthNode->refCount == 0)
         GASStringNode_ReleaseNode((Obj*)widthNode);
     GASValue_dtor(buffer);
     Struct_140da29b0* globalCtx = (Struct_140da29b0*)(*(int64_t*)&environment->StringContext_pContext);
     propertyFlags = 4;
     buffer[0] = 0xA;
     constStringNode = (Struct_140dad190_v15*)GASStringManager_CreateConstStringNode((char*)globalCtx->unk4F8, "height", 6, 0);
-    ++constStringNode->unk10;
+    ++constStringNode->refCount;
     (*(void (**)(void*, void*, unsigned long long**, char*, char*))(*(char**)objectInterface + 0x50))(
         objectInterface, &environment->StringContext_pContext, (unsigned long long**)&constStringNode, buffer, &propertyFlags);
     Struct_140dad190_v11* heightNode = (Struct_140dad190_v11*)constStringNode;
-    if (--heightNode->unk10 == 0)
+    if (--heightNode->refCount == 0)
         GASStringNode_ReleaseNode((Obj*)heightNode);
     GASValue_dtor(buffer);
 }

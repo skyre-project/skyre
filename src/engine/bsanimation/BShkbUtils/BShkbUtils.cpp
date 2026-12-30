@@ -136,10 +136,10 @@ extern "C" void* BSFixedString_assign_b11e0(void* self, void* other);
 namespace {
 // Struct_140c40b40_buf: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
 struct Struct_140c40b40_buf {
-    char unk00;  // 00
+    char inlineBuffer;  // 00  src: GUESS (medium)
     unsigned char _pad_1[0x107];
-    void* unk108;                       // 108
-    unsigned short unk110;              // 110
+    void* buffer;                       // 108  src: GUESS (medium)
+    unsigned short length;              // 110  src: GUESS (medium)
     unsigned short capacity;              // 112  src: GUESS (low)
     unsigned char _pad_114[0x4];
 };
@@ -385,10 +385,10 @@ char* BShkbUtils::BuildNodePath(hkbBehaviorGraph* self, u64* srcTag /* src: GUES
     unsigned int bufSize;  // src: GUESS (medium)
     if (capacity) {
         bufSize = capacity;
-        bufData = (char*)buf->unk108;
+        bufData = (char*)buf->buffer;
     } else {
         // no capacity yet: fall back to the inline buffer at buf itself
-        buf->unk108 = buf;
+        buf->buffer = buf;
         bufData = (char*)buf;
         bufSize = 0x104;
         buf->capacity = 0x104;
@@ -396,10 +396,10 @@ char* BShkbUtils::BuildNodePath(hkbBehaviorGraph* self, u64* srcTag /* src: GUES
     if (bufData) {
         if (bufData != str_Empty_19) {
             crt_memcpy_s_0c240(bufData, (unsigned short)bufSize, str_Empty_19, 0);
-            bufData = (char*)buf->unk108;
+            bufData = (char*)buf->buffer;
         }
         *bufData = 0;
-        buf->unk110 = 0;
+        buf->length = 0;
     }
     if (self) {
         BSString_Append_bacf0(buf, (char*)((uintptr_t)self->name._data & ~(uintptr_t)1));

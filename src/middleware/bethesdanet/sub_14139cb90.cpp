@@ -10,7 +10,7 @@ namespace {
 // Struct_14139cb90_ctrl: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_14139cb90_ctrl {
     unsigned char _pad_0[0x8];
-    unsigned char unk08[0x8];  // 08  src: SHAPE (embedded object: address only)
+    unsigned char useCount[0x8];  // 08  src: SHAPE (embedded object: address only); name src: GUESS (medium)
 };
 static_assert(sizeof(Struct_14139cb90_ctrl) == 0x10, "Struct_14139cb90_ctrl layout");
 }
@@ -22,13 +22,13 @@ extern "C" void** sub_14139cb90(void** self, void** out) {
     out[1] = 0;
     if (!ctrl)
         goto fail;
-    long v = *(volatile long*)&ctrl->unk08;
+    long v = *(volatile long*)&ctrl->useCount;
     if (!v)
         goto fail;
     for (;;) {
-        if (_InterlockedCompareExchange((volatile long*)&ctrl->unk08, v + 1, v) == v)
+        if (_InterlockedCompareExchange((volatile long*)&ctrl->useCount, v + 1, v) == v)
             break;
-        v = *(volatile long*)&ctrl->unk08;
+        v = *(volatile long*)&ctrl->useCount;
         if (!v)
             goto fail;
     }

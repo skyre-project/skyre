@@ -35,8 +35,8 @@ namespace {
 // Struct_140ff7790_entryOffset: the fields this code uses; src: SHAPE (2 accesses, class not known)
 struct Struct_140ff7790_entryOffset {
     unsigned char _pad_0[0x4];
-    unsigned int unk04;                 // 04
-    unsigned int unk08;                 // 08
+    unsigned int nextIfTrue;                 // 04  src: GUESS (medium)
+    unsigned int nextIfFalse;                 // 08  src: GUESS (medium)
 };
 }
 
@@ -87,7 +87,7 @@ static_assert(sizeof(Struct_140ff74e0_unk18_el) == 0xC, "Struct_140ff74e0_unk18_
 namespace {
 // Struct_140ff7df0_functionOperators_data_el: the fields this code uses; src: SHAPE (6 accesses, class not known)
 struct Struct_140ff7df0_functionOperators_data_el {
-    int unk00;                          // 00
+    int operation;                          // 00  src: GUESS (medium)
     unsigned char _pad_4[0x8];          // 04
 };
 static_assert(sizeof(Struct_140ff7df0_functionOperators_data_el) == 0xC, "Struct_140ff7df0_functionOperators_data_el layout");
@@ -106,7 +106,7 @@ namespace {
 // Struct_140ff7790_stateEntry: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_140ff7790_stateEntry {
     unsigned char _pad_0[0x8];
-    unsigned char unk08[0x58];          // 08  src: SHAPE (embedded object: address only)
+    unsigned char planes[0x58];          // 08  src: SHAPE (embedded object: address only); name src: GUESS (medium)
     int activeMask;                          // 60  src: GUESS (low)
     unsigned char _pad_64[0x4];
 };
@@ -406,7 +406,7 @@ static_assert(sizeof(Struct_140ff7d30_self) == 0xC8, "Struct_140ff7d30_self layo
 namespace {
 // Struct_140ff7df0_data_el: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_140ff7df0_data_el {
-    unsigned char unk00[0x8];  // 00  src: SHAPE (embedded object: address only)
+    unsigned char planes[0x8];  // 00  src: SHAPE (embedded object: address only); name src: GUESS (low)
     unsigned char _pad_8[0x68];
 };
 static_assert(sizeof(Struct_140ff7df0_data_el) == 0x70, "Struct_140ff7df0_data_el layout");
@@ -504,16 +504,16 @@ namespace {
 // Struct_140ff9230_data: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_140ff9230_data {
     unsigned char _pad_0[0x60];
-    unsigned char unk60[0x8];  // 60  src: SHAPE (embedded object: address only)
+    unsigned char activePlanes[0x8];  // 60  src: SHAPE (embedded object: address only); name src: GUESS (medium)
 };
 static_assert(sizeof(Struct_140ff9230_data) == 0x68, "Struct_140ff9230_data layout");
 }
 namespace {
 // Struct_140ff9230_dst: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_140ff9230_dst {
-    unsigned int unk00;  // 00
+    unsigned int activePlanes;  // 00  src: GUESS (medium)
     unsigned char _pad_4[0x6C];
-    unsigned int unk70;  // 70
+    unsigned int nextActivePlanes;  // 70  src: GUESS (low)
 };
 static_assert(sizeof(Struct_140ff9230_dst) == 0x74, "Struct_140ff9230_dst layout");
 }
@@ -603,7 +603,7 @@ bool BSCompoundFrustum::Process(NiNode* aBound /* name src: FO4_PDB */) {
                 stateEntry = (Struct_140ff7790_stateEntry*)&((clib::NiFrustumPlanes*)(*(char**)this))[((unsigned int(*)[3])opData)[(unsigned int)(opIndex + 1)][0]];
                 if (!stateEntry->activeMask) goto LABEL_24;
                 planeIdx = 0;
-                planeParam = (float*)&stateEntry->unk08;
+                planeParam = (float*)&stateEntry->planes;
                 planeBit = 1;
                 for (;;) {
                     activeMask = stateEntry->activeMask;
@@ -628,7 +628,7 @@ bool BSCompoundFrustum::Process(NiNode* aBound /* name src: FO4_PDB */) {
             stateEntry = (Struct_140ff7790_stateEntry*)&((clib::NiFrustumPlanes*)(*(char**)this))[((unsigned int(*)[3])opData)[(unsigned int)(opIndex + 1)][0]];
             if (stateEntry->activeMask) {
                 planeIdx2 = 0;
-                planeParam2 = (float*)&stateEntry->unk08;
+                planeParam2 = (float*)&stateEntry->planes;
                 planeBit2 = 1;
                 do {
                     activeMask2 = stateEntry->activeMask;
@@ -645,7 +645,7 @@ bool BSCompoundFrustum::Process(NiNode* aBound /* name src: FO4_PDB */) {
             }
         LABEL_24:
             opTable = (char*)this->functionOperators.data;
-            opIndex = useBranchA ? ((Struct_140ff7790_entryOffset*)((char*)(opTable) + entryOffset))->unk04 : ((Struct_140ff7790_entryOffset*)((char*)(opTable) + entryOffset))->unk08;
+            opIndex = useBranchA ? ((Struct_140ff7790_entryOffset*)((char*)(opTable) + entryOffset))->nextIfTrue : ((Struct_140ff7790_entryOffset*)((char*)(opTable) + entryOffset))->nextIfFalse;
             opData = (char*)this->functionOperators.data;
             entryOffset = 12ULL * opIndex;
         } while (*(int*)(entryOffset + opTable) != 2);
@@ -956,12 +956,12 @@ long long BSCompoundFrustum::AddPortal(BSPortal* rec /* src: GUESS (medium) */) 
     BSOcclusionPlane_GetVertices(rec, &tmp[0][0]);
     // ComputePlaneFromThreePoints: derive plane from the three points in tmp
     NiPlane_ctor_f74f0(plane, tmp, (float*)tmp + 3, (float*)&tmp[1][0] + 2);
-    ARRAY_ELEMENT(Struct_140ff7df0_functionOperators_data_el, this->functionOperators.data, (unsigned)(this->freeOp))->unk00 = 7;
+    ARRAY_ELEMENT(Struct_140ff7df0_functionOperators_data_el, this->functionOperators.data, (unsigned)(this->freeOp))->operation = 7;
     ++this->freeOp;
-    ARRAY_ELEMENT(Struct_140ff7df0_functionOperators_data_el, this->functionOperators.data, (unsigned)(this->freeOp))->unk00 = this->freePlane;
+    ARRAY_ELEMENT(Struct_140ff7df0_functionOperators_data_el, this->functionOperators.data, (unsigned)(this->freeOp))->operation = this->freePlane;
     unsigned entryIdx = this->freePlane;  // src: GUESS (medium) index of the entry being appended
     ++this->freeOp;
-    rec->GetFrustumPlanes((Opaque_140fe8a60_eye__p*)&this->viewPosition, (unsigned*)((Struct_140ff7df0_data_el*)this->planes.data)[(size_t)entryIdx].unk00);
+    rec->GetFrustumPlanes((Opaque_140fe8a60_eye__p*)&this->viewPosition, (unsigned*)((Struct_140ff7df0_data_el*)this->planes.data)[(size_t)entryIdx].planes);
     int flag = 0x3F;  // src: GUESS (low) flag value, 0 when the plane test passes
     if (!(fabsf((float)((float)((float)(plane[1] * this->viewPosition.y) + (float)(plane[0] * this->viewPosition.x)) + (float)(plane[2] * this->viewPosition.z)) - plane[3]) > 5.0f))
         flag = 0;
@@ -1052,12 +1052,12 @@ unsigned char BSCompoundFrustum::AddOcclusionBox(BSOcclusionBox* seg /* src: GUE
             ((char (*)(void* arr, unsigned int newCap))BSTArray_SetSize_f99b0)(&this->functionOperators.data, cmdCap + 0xA);
             cmdIdx = self_->freeOp;
         }
-        ((Struct_140ff7df0_functionOperators_data_el*)self_->functionOperators.data)[cmdIdx].unk00 = 5;
-        ((Struct_140ff7df0_functionOperators_data_el*)self_->functionOperators.data)[(unsigned)++*(int*)&self_->freeOp].unk00 = 8;
-        ((Struct_140ff7df0_functionOperators_data_el*)self_->functionOperators.data)[(unsigned)++*(int*)&self_->freeOp].unk00 = self_->freePlane;
-        ((Struct_140ff7df0_functionOperators_data_el*)self_->functionOperators.data)[(unsigned)++*(int*)&self_->freeOp].unk00 = 8;
-        ((Struct_140ff7df0_functionOperators_data_el*)self_->functionOperators.data)[(unsigned)++*(int*)&self_->freeOp].unk00 = self_->freePlane + 1;
-        ((Struct_140ff7df0_functionOperators_data_el*)self_->functionOperators.data)[(unsigned)++*(int*)&self_->freeOp].unk00 = 6;
+        ((Struct_140ff7df0_functionOperators_data_el*)self_->functionOperators.data)[cmdIdx].operation = 5;
+        ((Struct_140ff7df0_functionOperators_data_el*)self_->functionOperators.data)[(unsigned)++*(int*)&self_->freeOp].operation = 8;
+        ((Struct_140ff7df0_functionOperators_data_el*)self_->functionOperators.data)[(unsigned)++*(int*)&self_->freeOp].operation = self_->freePlane;
+        ((Struct_140ff7df0_functionOperators_data_el*)self_->functionOperators.data)[(unsigned)++*(int*)&self_->freeOp].operation = 8;
+        ((Struct_140ff7df0_functionOperators_data_el*)self_->functionOperators.data)[(unsigned)++*(int*)&self_->freeOp].operation = self_->freePlane + 1;
+        ((Struct_140ff7df0_functionOperators_data_el*)self_->functionOperators.data)[(unsigned)++*(int*)&self_->freeOp].operation = 6;
         ++*(int*)&self_->freeOp;
         *(int*)&self_->freePlane += 2;
     }
@@ -1094,7 +1094,7 @@ void BSCompoundFrustum::AddCompoundFrustum(Struct_140ff79c0* other /* src: GUESS
         s64 cmdOff = 3LL * (unsigned)cmdIdx;  // src: GUESS (medium)
         long long dstIdx = (unsigned)(cmdIdx + this->freeOp);  // src: GUESS (medium)
         ++cmdIdx;
-        ((Struct_140ff7df0_functionOperators_data_el*)this->functionOperators.data)[dstIdx].unk00 = ((int*)other->operators)[cmdOff];
+        ((Struct_140ff7df0_functionOperators_data_el*)this->functionOperators.data)[dstIdx].operation = ((int*)other->operators)[cmdOff];
     }
     if ((*(int*)&other->freePlane) > 0) {
         do {
@@ -1142,10 +1142,10 @@ void BSCompoundFrustum::AddCompoundFrustum(Struct_140ff79c0* other /* src: GUESS
             long long dstIdx = (unsigned)(scanIdx + 1);  // src: GUESS (low)
             do {
                 long long cmdBase = (long long)this->functionOperators.data;  // src: GUESS (medium)
-                scratch = ((Struct_140ff7df0_functionOperators_data_el*)cmdBase)[(unsigned)scanIdx].unk00 - 7;
+                scratch = ((Struct_140ff7df0_functionOperators_data_el*)cmdBase)[(unsigned)scanIdx].operation - 7;
                 if ((unsigned)scratch <= 1) {  // opcodes 7 and 8 carry a vertex index to rebase
                     scratch = this->freePlane;
-                    ((Struct_140ff7df0_functionOperators_data_el*)cmdBase)[dstIdx].unk00 += scratch;
+                    ((Struct_140ff7df0_functionOperators_data_el*)cmdBase)[dstIdx].operation += scratch;
                     ++scanIdx;
                     dstIdx = (unsigned)(dstIdx + 1);
                 }
@@ -1370,12 +1370,12 @@ unsigned BSCompoundFrustum::SetActivePlaneState(unsigned* in /* src: GUESS (medi
     unsigned* srcEnd = in + count;  // src: GUESS (medium)
     unsigned* src = in;  // src: GUESS (medium)
     if (src != srcEnd) {
-        Struct_140ff9230_dst* dst = (Struct_140ff9230_dst*)((Struct_140ff9230_data*)this->planes.data)->unk60;  // src: GUESS (medium)
+        Struct_140ff9230_dst* dst = (Struct_140ff9230_dst*)((Struct_140ff9230_data*)this->planes.data)->activePlanes;  // src: GUESS (medium)
         do {
             value = src[1];
             ++src;
-            dst->unk00 = value;
-            dst = (Struct_140ff9230_dst*)&dst->unk70;  // per-record stride
+            dst->activePlanes = value;
+            dst = (Struct_140ff9230_dst*)&dst->nextActivePlanes;  // per-record stride
         } while (src != srcEnd);
     }
     return value;  // src: GUESS (low)

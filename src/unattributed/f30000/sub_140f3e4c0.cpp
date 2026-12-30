@@ -10,10 +10,10 @@ namespace {
 // Struct_140f3e4c0_record: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
 struct Struct_140f3e4c0_record {
     unsigned char _pad_0[0x8];
-    unsigned int unk08;                 // 08
-    unsigned int unk0C;                 // 0C
-    unsigned int unk10;                 // 10
-    float unk14;                        // 14
+    unsigned int centerX;                 // 08  src: GUESS (low)
+    unsigned int centerY;                 // 0C  src: GUESS (low)
+    unsigned int centerZ;                 // 10  src: GUESS (low)
+    float radius;                        // 14  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_140f3e4c0_record) == 0x18, "Struct_140f3e4c0_record layout");
 }
@@ -39,9 +39,9 @@ extern "C" char* sub_140f3e4c0(float value /* src: GUESS (medium) */, unsigned i
     } else {
         record = 0;
     }
-    record->unk14 = value;
-    record->unk08 = src[0];
-    record->unk0C = src[1];
-    record->unk10 = src[2];
+    record->radius = value;
+    record->centerX = src[0];
+    record->centerY = src[1];
+    record->centerZ = src[2];
     return (char*)record;  // src: GUESS (low)
 }

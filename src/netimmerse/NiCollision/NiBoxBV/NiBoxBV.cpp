@@ -82,7 +82,7 @@ namespace {
 // Struct_140f2e0b0_boxB: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_140f2e0b0_boxB {
     unsigned char _pad_0[0x8];
-    unsigned char unk08[0x8];  // 08  src: SHAPE (embedded object: address only)
+    unsigned char box[0x8];  // 08  src: SHAPE (embedded object: address only); name src: GUESS (medium)
 };
 static_assert(sizeof(Struct_140f2e0b0_boxB) == 0x10, "Struct_140f2e0b0_boxB layout");
 }
@@ -388,7 +388,7 @@ bool NiBoxBV::BoxSphereTestIntersect(float rayScale /* src: GUESS (low) */, floa
     float outVecB[4];  // src: GUESS (low)
     if (segDirX == NiPoint3_ZERO && segDirY == g_HighProcessData_ctor_float && segDirZ == g_HighProcessData_ctor_float_2) {
         // Degenerate (axis-aligned) segment: NiCollision::PointToBoxDistanceSq path.
-        NiSqrDistance_Compute_44340(((Struct_140f2e0b0_boxB*)boxB)->unk08, ((Struct_140f2e0b0_boxB*)boxA)->unk08, &outA, &outVecB, &outVecA);
+        NiSqrDistance_Compute_44340(((Struct_140f2e0b0_boxB*)boxB)->box, ((Struct_140f2e0b0_boxB*)boxA)->box, &outA, &outVecB, &outVecA);
     } else {
         kSeg[3] = segDirX * rayScale;
         kSeg[4] = segDirY * rayScale;
@@ -396,7 +396,7 @@ bool NiBoxBV::BoxSphereTestIntersect(float rayScale /* src: GUESS (low) */, floa
         kSeg[0] = boxBCenterX;
         kSeg[1] = boxBCenterY;
         kSeg[2] = boxBCenterZ;
-        segDirZ = NiSqrDistance_Compute_44490(kSeg, ((Struct_140f2e0b0_boxB*)boxA)->unk08, &outB, &outA, &outVecB, &outVecA);  // src: GUESS (low)
+        segDirZ = NiSqrDistance_Compute_44490(kSeg, ((Struct_140f2e0b0_boxB*)boxA)->box, &outB, &outA, &outVecB, &outVecA);  // src: GUESS (low)
     }
     return (boxB[5] * boxB[5]) >= segDirZ;
 }

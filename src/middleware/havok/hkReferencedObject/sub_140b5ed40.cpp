@@ -10,7 +10,7 @@ namespace {
 // Struct_140b5ed40_activeSimulationIslands_: the fields this code uses; src: SHAPE (1 accesses, class not known)
 struct Struct_140b5ed40_activeSimulationIslands_ {
     unsigned char _pad_0[0x2C];
-    unsigned short unk2C;  // 2C
+    unsigned short storageIndex;  // 2C  src: GUESS (medium)
 };
 }
 
@@ -18,8 +18,8 @@ namespace {
 // Struct_140b5ed40_e: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_140b5ed40_e {
     unsigned char _pad_0[0x150];
-    unsigned char unk150[0x20];         // 150  src: SHAPE (embedded object: address only)
-    unsigned char unk170[0x8];          // 170  src: SHAPE (embedded object: address only)
+    unsigned char motion[0x20];         // 150  src: SHAPE (embedded object: address only); name src: GUESS (medium)
+    unsigned char motionState[0x8];          // 170  src: SHAPE (embedded object: address only); name src: GUESS (medium)
 };
 static_assert(sizeof(Struct_140b5ed40_e) == 0x178, "Struct_140b5ed40_e layout");
 }
@@ -40,7 +40,7 @@ extern "C" void sub_140b5ed40(hkpWorld* s, hkpSimulationIsland* o) {
         self_->inactiveSimulationIslands.size += 1;
         ((long long*)self_->activeSimulationIslands.data)[(unsigned long long)o->storageIndex] =
             ((long long*)self_->activeSimulationIslands.data)[(long long)(self_->activeSimulationIslands.size - 1)];
-        ((Struct_140b5ed40_activeSimulationIslands_*)(((long long*)self_->activeSimulationIslands.data)[(unsigned long long)o->storageIndex]))->unk2C =
+        ((Struct_140b5ed40_activeSimulationIslands_*)(((long long*)self_->activeSimulationIslands.data)[(unsigned long long)o->storageIndex]))->storageIndex =
             o->storageIndex;
         self_->activeSimulationIslands.size -= 1;
         short sv = *(short*)&s->inactiveSimulationIslands.size;
@@ -51,9 +51,9 @@ extern "C" void sub_140b5ed40(hkpWorld* s, hkpSimulationIsland* o) {
             long long off = 0;
             do {
                 Struct_140b5ed40_e* e = (Struct_140b5ed40_e*)*(char**)(off + (long long)o->entities.unk00);
-                hkSweptTransformUtil_freezeMotionState_02dc0(*(float*)&o->timeOfDeactivation, &e->unk170);
-                ((hkpMotion*)&e->unk150)->setLinearVelocity(kVec4_Zero_copy2);
-                ((hkpMotion*)&e->unk150)->setAngularVelocity(kVec4_Zero_copy2);
+                hkSweptTransformUtil_freezeMotionState_02dc0(*(float*)&o->timeOfDeactivation, &e->motionState);
+                ((hkpMotion*)&e->motion)->setLinearVelocity(kVec4_Zero_copy2);
+                ((hkpMotion*)&e->motion)->setAngularVelocity(kVec4_Zero_copy2);
                 i++;
                 off += 8;
             } while (i < o->entities.unk08);

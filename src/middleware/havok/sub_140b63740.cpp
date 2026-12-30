@@ -9,11 +9,11 @@
 namespace {
 // Struct_140b63740_v7: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
 struct Struct_140b63740_v7 {
-    unsigned short unk00;  // 00
+    unsigned short atomType;  // 00  src: GUESS (medium)
     unsigned char _pad_2[0xE];
     unsigned short modBytes;  // 10  src: GUESS (low)
     unsigned char _pad_12[0x6];
-    void* unk18;  // 18
+    void* next;  // 18  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_140b63740_v7) == 0x20, "Struct_140b63740_v7 layout");
 }
@@ -40,15 +40,15 @@ extern "C" void** sub_140b63740(hkpConstraintInstance* inst /* src: GUESS (mediu
     if (entBref)
         hkReferencedObject_RemoveReference((RefObj*)entBref);
     Struct_140b63740_v7* modNode = (Struct_140b63740_v7*)*(char**)&self_->constraintModifiers;
-    if (modNode && modNode->unk00 >= 0x1a) {
+    if (modNode && modNode->atomType >= 0x1a) {
         do {
             Struct_140b63740_v7* modCur = modNode;
-            modNode = (Struct_140b63740_v7*)modNode->unk18;
+            modNode = (Struct_140b63740_v7*)modNode->next;
             unsigned modBytes = modCur->modBytes;
             hkMemoryRouter* tls = (hkMemoryRouter*)TlsGetValue(hkMemoryRouter_s_memoryRouter);
             hkMemoryAllocator* m = tls->heap;
             m->blockFree(modCur, modBytes);
-        } while (modNode->unk00 >= 0x1a);
+        } while (modNode->atomType >= 0x1a);
     }
     void* dataRef = self_->data;
     if (dataRef)

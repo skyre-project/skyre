@@ -13,7 +13,7 @@ namespace {
 struct Struct_140bb8240_self {
     void* unk00;  // 00
     unsigned char _pad_8[0x30];
-    unsigned char unk38[0x8];  // 38  src: SHAPE (embedded object: address only)
+    unsigned char name[0x8];  // 38  src: SHAPE (embedded object: address only); name src: GUESS (low) (field of BSInterpValueModifier)
 };
 static_assert(sizeof(Struct_140bb8240_self) == 0x40, "Struct_140bb8240_self layout");
 }
@@ -106,7 +106,7 @@ BSInterpValueModifier* BSInterpValueModifier::Construct_140bb8240() {
     this->areBindablesCached = 0;
     // base vtable is set first, then the member init runs before the derived vtable is installed
     self->unk00 = hkbNode_vftable;
-    hkStringPtr_ctor_a77c0(&self->unk38);  // src: GUESS (low)
+    hkStringPtr_ctor_a77c0(&self->name);  // src: GUESS (low)
     this->userData |= 2ULL;
     this->id = 0xFFFF;
     self->unk00 = BSInterpValueModifier_vftable;

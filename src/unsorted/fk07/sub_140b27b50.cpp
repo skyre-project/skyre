@@ -8,7 +8,7 @@ namespace {
 struct Struct_140b27b50_self {
     unsigned char _pad_0[0x58];
     void* unk58;                        // 58
-    void* unk60;                        // 60
+    void* payload;                        // 60  src: GUESS (low)
     void* unk68;                        // 68
     unsigned short unk70;               // 70
     unsigned char _pad_72[0x6];
@@ -18,7 +18,7 @@ static_assert(sizeof(Struct_140b27b50_self) == 0x78, "Struct_140b27b50_self layo
 
 extern "C" void sub_140b27b50(Struct_140b27b50_self* self, Opaque_140b27b50_arg2* payload /* src: GUESS (low) */) {
     self->unk58 = nullptr;
-    self->unk60 = payload;
+    self->payload = payload;
     self->unk68 = nullptr;
     self->unk70 = 0xFFFF;
 }

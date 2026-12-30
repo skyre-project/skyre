@@ -10,9 +10,9 @@ struct Struct_1412201b0_bucket;
 namespace {
 // Struct_1412201b0_bucket: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_1412201b0_bucket {
-    char unk00;  // 00
+    char key;  // 00  src: GUESS (medium)
     unsigned char _pad_1[0x7];
-    unsigned char unk08[0x8];           // 08  src: SHAPE (embedded object: address only)
+    unsigned char name[0x8];           // 08  src: SHAPE (embedded object: address only); name src: GUESS (medium)
     Struct_1412201b0_bucket* next;     // 10  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_1412201b0_bucket) == 0x18, "Struct_1412201b0_bucket layout");
@@ -22,9 +22,9 @@ namespace {
 // Struct_1412201b0_aiManager: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
 struct Struct_1412201b0_aiManager {
     unsigned char _pad_0[0xC];
-    unsigned int unk0C;  // 0C
+    unsigned int bucketCount;  // 0C  src: GUESS (medium)
     unsigned char _pad_10[0x8];
-    void* unk18;  // 18
+    void* sentinel;  // 18  src: GUESS (medium)
     unsigned char _pad_20[0x300];
     void* bucketTable;  // 320  src: GUESS (low)
 };
@@ -44,14 +44,14 @@ extern "C" unsigned char sub_1412201b0(char key /* src: GUESS (medium) */, Opaqu
     unsigned char result = 0;  // src: GUESS (medium)
     if (bucketTable) {
         // bucket index = hash & (bucketCount - 1); nodes chain via +0x10
-        Struct_1412201b0_bucket* bucket = (Struct_1412201b0_bucket*)(bucketTable + 0x18 * (size_t)((unsigned)keyHash & (unsigned)(aiManager->unk0C - 1)));  // src: GUESS (medium)
+        Struct_1412201b0_bucket* bucket = (Struct_1412201b0_bucket*)(bucketTable + 0x18 * (size_t)((unsigned)keyHash & (unsigned)(aiManager->bucketCount - 1)));  // src: GUESS (medium)
         if (bucket->next) {
-            while (bucket->unk00 != keyCopy) {
+            while (bucket->key != keyCopy) {
                 bucket = bucket->next;
-                if ((char*)bucket == (char*)aiManager->unk18)
+                if ((char*)bucket == (char*)aiManager->sentinel)
                     return 0;
             }
-            BSFixedString_assign_b11e0(outValue, &bucket->unk08);
+            BSFixedString_assign_b11e0(outValue, &bucket->name);
             return 1;
         }
     }

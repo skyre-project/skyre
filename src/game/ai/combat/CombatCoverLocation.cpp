@@ -94,7 +94,7 @@ namespace {
 // Struct_140816c80_threadBlock: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_140816c80_threadBlock {
     unsigned char _pad_0[0x2A08];
-    int unk2A08;  // 2A08
+    int initThreadEpoch;  // 2A08  src: GUESS (medium)
     unsigned char _pad_2A0C[0x4];
 };
 static_assert(sizeof(Struct_140816c80_threadBlock) == 0x2A10, "Struct_140816c80_threadBlock layout");
@@ -160,27 +160,27 @@ static_assert(sizeof(Struct_140814900_a1) == 0xA0, "Struct_140814900_a1 layout")
 namespace {
 // Struct_140814900_a2: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
 struct Struct_140814900_a2 {
-    unsigned int unk00;  // 00
+    unsigned int coverHeightSteps;  // 00  src: GUESS (medium)
     unsigned char _pad_4[0x4];
-    unsigned long long unk08;           // 08
-    unsigned short unk10;               // 10
+    unsigned long long coverEdgeEdgeHandle;           // 08  src: GUESS (medium)
+    unsigned short coverEdgeTriangle;               // 10  src: GUESS (medium)
     unsigned char _pad_12[0x6];
-    unsigned int unk18;  // 18
+    unsigned int coverEdgeEdgeIndex;  // 18  src: GUESS (medium)
     unsigned char _pad_1C[0x4];
     unsigned int unk20;                 // 20
-    unsigned int unk24;                 // 24
+    unsigned int coverEdgeVertexArray;                 // 24  src: GUESS (medium)
     unsigned int unk28;                 // 28
     unsigned int unk2C;                 // 2C
     unsigned int unk30;                 // 30
     unsigned int unk34;                 // 34
     unsigned int unk38;                 // 38
-    unsigned int unk3C;                 // 3C
+    unsigned int coverEdgeNormal;                 // 3C  src: GUESS (medium)
     unsigned int unk40;                 // 40
     unsigned int unk44;                 // 44
-    unsigned int unk48;                 // 48
+    unsigned int coverEdgeEdgeVector;                 // 48  src: GUESS (medium)
     unsigned int unk4C;                 // 4C
     unsigned int unk50;                 // 50
-    unsigned int unk54;                 // 54
+    unsigned int coverEdgeLength;                 // 54  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_140814900_a2) == 0x58, "Struct_140814900_a2 layout");
 }
@@ -299,7 +299,7 @@ unsigned CombatCoverLocation::GetObjectType_140816c80() {
         ModuleTlsBlock** tlsp = (ModuleTlsBlock**)__readgsqword(0x58);  // src: GUESS (medium) TEB->ThreadLocalStoragePointer
         Struct_140816c80_threadBlock* threadBlock = (Struct_140816c80_threadBlock*)tlsp[tlsSlot];  // src: GUESS (medium) per-thread data block
         // Fast path: the cached value is valid once the guard's generation is current.
-        if (CombatCoverLocation_GetObjectType_16c80_guard <= threadBlock->unk2A08)
+        if (CombatCoverLocation_GetObjectType_16c80_guard <= threadBlock->initThreadEpoch)
             return CombatCoverLocation_GetObjectType_16c80_static_int;
         crt_Init_thread_header(&CombatCoverLocation_GetObjectType_16c80_guard);
         if (CombatCoverLocation_GetObjectType_16c80_guard != -1)
@@ -324,24 +324,24 @@ CombatCoverLocation* CombatCoverLocation::Construct_140814900(void* a2__p, const
     _InterlockedIncrement(&NiRefObject_ms_uiObjects);
 
     *(void**)self = vtbl_1419452d8;
-    self->coverHeightSteps = edge->unk00;
-    self->coverEdgeEdgeHandle = edge->unk08;
-    self->coverEdgeTriangle = edge->unk10;
-    self->coverEdgeEdgeIndex = edge->unk18;
+    self->coverHeightSteps = edge->coverHeightSteps;
+    self->coverEdgeEdgeHandle = edge->coverEdgeEdgeHandle;
+    self->coverEdgeTriangle = edge->coverEdgeTriangle;
+    self->coverEdgeEdgeIndex = edge->coverEdgeEdgeIndex;
     self->coverEdgeCoverKey = edge->unk20;
-    self->coverEdgeVertexArray = edge->unk24;
+    self->coverEdgeVertexArray = edge->coverEdgeVertexArray;
     self->unk38 = edge->unk28;
     self->unk3C = edge->unk2C;
     self->unk40 = edge->unk30;
     self->unk44 = edge->unk34;
     self->unk48 = edge->unk38;
-    self->coverEdgeNormal = edge->unk3C;
+    self->coverEdgeNormal = edge->coverEdgeNormal;
     self->unk50 = edge->unk40;
     self->unk54 = edge->unk44;
-    self->coverEdgeEdgeVector = edge->unk48;
+    self->coverEdgeEdgeVector = edge->coverEdgeEdgeVector;
     self->unk5C = edge->unk4C;
     self->unk60 = edge->unk50;
-    self->coverEdgeLength = edge->unk54;
+    self->coverEdgeLength = edge->coverEdgeLength;
 
     self->actorHandle = 0;
 

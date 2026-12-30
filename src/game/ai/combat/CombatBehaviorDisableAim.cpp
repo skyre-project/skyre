@@ -10,14 +10,14 @@ namespace {
 struct Struct_1408bb860_oldObj {
     long unk00;  // 00
     unsigned char _pad_4[0x4];
-    int unk08;  // 08
+    int refCount;  // 08  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_1408bb860_oldObj) == 0xC, "Struct_1408bb860_oldObj layout");
 }
 namespace {
 // Struct_1408bb860_slot: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_1408bb860_slot {
-    void* unk00;  // 00
+    void* aimController;  // 00  src: GUESS (low)
 };
 static_assert(sizeof(Struct_1408bb860_slot) == 0x8, "Struct_1408bb860_slot layout");
 }
@@ -29,15 +29,15 @@ void* CombatBehaviorDisableAim::LoadGame(BGSLoadGameBuffer* stream /* src: GUESS
     SKD_FN(1408bb860);
     Struct_1408bb860_slot* slot /* src: GUESS (medium) */ = (Struct_1408bb860_slot*)this;
     CombatProjectileAimController* newObj = ReadTaggedObject_55090(stream);  // src: GUESS (medium)
-    volatile Struct_1408bb860_oldObj* oldObj = (Struct_1408bb860_oldObj*)slot->unk00;  // src: GUESS (medium)
+    volatile Struct_1408bb860_oldObj* oldObj = (Struct_1408bb860_oldObj*)slot->aimController;  // src: GUESS (medium)
     if (&oldObj->unk00 != (volatile long*)newObj) {
         if (newObj)
             _InterlockedIncrement((volatile long*)&newObj->_refCount);
-        slot->unk00 = newObj;
+        slot->aimController = newObj;
         if (oldObj) {
             // Release the old object; destroy it when the count drops to zero.
             // _InterlockedExchangeAdd returns the pre-decrement count, so 1 means last reference.
-            newObj = (CombatProjectileAimController*)(unsigned long long)(unsigned int)_InterlockedExchangeAdd((volatile long*)&oldObj->unk08, 0xFFFFFFFF);
+            newObj = (CombatProjectileAimController*)(unsigned long long)(unsigned int)_InterlockedExchangeAdd((volatile long*)&oldObj->refCount, 0xFFFFFFFF);
             if ((unsigned int)(unsigned long long)newObj == 1)
                 return ((void* (*)(void*))(*(const NiRefObject_vtbl**)oldObj)->DeleteThis)((void*)oldObj);
         }

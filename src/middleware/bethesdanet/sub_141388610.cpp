@@ -8,9 +8,9 @@ namespace {
 // Struct_141388610_self: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_141388610_self {
     unsigned char _pad_0[0x1];
-    unsigned char unk01[0x57];          // 01  src: SHAPE (embedded object: address only)
-    unsigned char unk58[0x10];          // 58  src: SHAPE (embedded object: address only)
-    long long unk68;                    // 68
+    unsigned char isStarted[0x57];          // 01  src: SHAPE (embedded object: address only); name src: GUESS (low)
+    unsigned char lock[0x10];          // 58  src: SHAPE (embedded object: address only); name src: GUESS (medium)
+    long long lastTickTime;                    // 68  src: GUESS (low)
 };
 static_assert(sizeof(Struct_141388610_self) == 0x70, "Struct_141388610_self layout");
 }
@@ -30,15 +30,15 @@ struct LockGuard {
 }
 
 extern "C" char sub_141388610(Struct_141388610_self* self) {
-    void* lk = &self->unk58;
+    void* lk = &self->lock;
     if (lk)
         ((void (*)(void*))bnet_SharedMutex_lock)(lk);
     LockGuard g{lk};
     if (!((char*)self)[0]) {
-        _InterlockedExchange8((char volatile*)&self->unk01, 1);
+        _InterlockedExchange8((char volatile*)&self->isStarted, 1);
         long long freq = crt_Query_perf_frequency();
         long long ctr = crt_Query_perf_counter();
-        self->unk68 =
+        self->lastTickTime =
             1000000000LL * (ctr / freq) - 1000000000LL +
             1000000000LL * (ctr % freq) / freq;
     }

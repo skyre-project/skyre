@@ -11,7 +11,7 @@ namespace {
 // Struct_140e2c190_v11: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_140e2c190_v11 {
     unsigned char _pad_0[0x18];
-    unsigned char unk18[0x8];  // 18  src: SHAPE (embedded object: address only)
+    unsigned char packParams[0x8];  // 18  src: SHAPE (embedded object: address only); name src: GUESS (medium)
 };
 static_assert(sizeof(Struct_140e2c190_v11) == 0x20, "Struct_140e2c190_v11 layout");
 }
@@ -66,7 +66,7 @@ extern "C" GVClass_141a3ebc8* sub_140e2c190(GVClass_141a3ebc8* self /* src: GUES
     self->unk220 = useFlag;
     Struct_140e2c190_v11* unk10 = (Struct_140e2c190_v11*)self->unk10;
     if (unk10)
-        _mm_storeu_si128((__m128i*)&self->unk18, _mm_loadu_si128((const __m128i*)&unk10->unk18));
+        _mm_storeu_si128((__m128i*)&self->unk18, _mm_loadu_si128((const __m128i*)&unk10->packParams));
     self->rectPacker = self->unk20;
     self->unk54 = self->unk24;
     return self;

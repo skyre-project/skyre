@@ -14,7 +14,7 @@ namespace {
 // Struct_140a0ad90_p: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_140a0ad90_p {
     unsigned char _pad_0[0x8];
-    void* unk08;  // 08
+    void* typeInfo;  // 08  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_140a0ad90_p) == 0x10, "Struct_140a0ad90_p layout");
 }
@@ -23,7 +23,7 @@ namespace {
 // Struct_140a0ad90_p_2: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_140a0ad90_p_2 {
     unsigned char _pad_0[0x8];
-    unsigned char unk08[0x8];  // 08  src: SHAPE (embedded object: address only)
+    unsigned char name[0x8];  // 08  src: SHAPE (embedded object: address only); name src: GUESS (medium)
 };
 static_assert(sizeof(Struct_140a0ad90_p_2) == 0x10, "Struct_140a0ad90_p_2 layout");
 }
@@ -32,7 +32,7 @@ namespace {
 // Struct_140a0ad90_handle: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_140a0ad90_handle {
     unsigned char _pad_0[0x8];
-    unsigned long long unk08;  // 08
+    unsigned long long name;  // 08  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_140a0ad90_handle) == 0x10, "Struct_140a0ad90_handle layout");
 }
@@ -132,18 +132,18 @@ extern "C" unsigned long long* sub_140a0ad90(unsigned long long* out /* src: GUE
     char* table = ((char* (*)(void*))(*(const BSScript__IVirtualMachine_vtbl**)vm)->GetObjectHandlePolicy1)(vm);  // src: GUESS (low); class: GUESS (confidence: medium) (read, not recorded)
     void* prop = (*(void* (**)(char*, unsigned int, const char*))(*(char**)table + 0x20))(table, 0x77, name);  // src: GUESS (low)
 
-    if (!vm->FindBoundObject((uint64_t)prop, (const char*)(handle->unk08), &objRef.p)) {
-        if (vm->CreateObject2(&handle->unk08, &objRef.p)) {
+    if (!vm->FindBoundObject((uint64_t)prop, (const char*)(handle->name), &objRef.p)) {
+        if (vm->CreateObject2(&handle->name, &objRef.p)) {
             if (objRef.p) {
                 char* table2 = ((char* (*)(void*))(*(const BSScript__IVirtualMachine_vtbl**)vm)->GetObjectHandlePolicy1)(vm);  // src: GUESS (low); class: GUESS (confidence: medium) (read, not recorded)
                 unsigned int typeId = 0;  // src: GUESS (low)
                 SmartPtr ref2;  // src: GUESS (low)
-                RefObj* refObj = (RefObj*)((Struct_140a0ad90_p*)objRef.p)->unk08;  // src: GUESS (low)
+                RefObj* refObj = (RefObj*)((Struct_140a0ad90_p*)objRef.p)->typeInfo;  // src: GUESS (low)
                 if (refObj) {
                     _InterlockedIncrement(&refObj->rc);
                     ref2.p = refObj;
                 }
-                if (vm->GetTypeIDForScriptObject(((Struct_140a0ad90_p_2*)ref2.p)->unk08, &typeId)) {
+                if (vm->GetTypeIDForScriptObject(((Struct_140a0ad90_p_2*)ref2.p)->name, &typeId)) {
                     void* target = (*(void* (**)(char*, unsigned int, const char*))(*(char**)table2 + 0x20))(table2, 0x77, name);  // src: GUESS (low)
                     if ((*(bool (**)(char*, unsigned int, void*))(*(char**)table2 + 0x8))(table2, typeId, target) ||
                         target == (*(void* (**)(char*))(*(char**)table2 + 0x18))(table2)) {

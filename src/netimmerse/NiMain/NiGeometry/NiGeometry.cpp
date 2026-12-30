@@ -37,7 +37,7 @@ namespace {
 // Struct_140f0b850_newModel: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_140f0b850_newModel {
     unsigned char _pad_0[0x8];
-    int unk08;  // 08
+    int _refCount;  // 08  src: GUESS (low) (field of NiSkinInstance)
 };
 static_assert(sizeof(Struct_140f0b850_newModel) == 0xC, "Struct_140f0b850_newModel layout");
 }
@@ -46,8 +46,8 @@ namespace {
 // Struct_140f0aec0_other: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_140f0aec0_other {
     unsigned char _pad_0[0x120];
-    char* unk120;                       // 120
-    char* unk128;                       // 128
+    char* modelData;                       // 120  src: GUESS (medium)
+    char* skinInstance;                       // 128  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_140f0aec0_other) == 0x130, "Struct_140f0aec0_other layout");
 }
@@ -95,7 +95,7 @@ struct Opaque_14101b640_tris;
 namespace {
 // Struct_140f0b850_nodeA: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
 struct Struct_140f0b850_nodeA {
-    void* unk00;                        // 00
+    void* key;                        // 00  src: GUESS (medium)
     void* clone;                        // 08  src: GUESS (low)
     void* next;                        // 10  src: GUESS (medium)
 };
@@ -105,8 +105,8 @@ static_assert(sizeof(Struct_140f0b850_nodeA) == 0x18, "Struct_140f0b850_nodeA la
 namespace {
 // Struct_140f0b850_nodeB: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
 struct Struct_140f0b850_nodeB {
-    void* unk00;                        // 00
-    long long unk08;                    // 08
+    void* key;                        // 00  src: GUESS (medium)
+    long long clone;                    // 08  src: GUESS (medium)
     void* next;                        // 10  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_140f0b850_nodeB) == 0x18, "Struct_140f0b850_nodeB layout");
@@ -500,12 +500,12 @@ bool NiGeometry::IsEqual(NiObject* other /* src: GUESS (high) */) {
     if (!NiAVObject_IsEqual(this, other))
         return 0;
     NiSkinInstance* skinInstance = this->spSkinInstance;  // src: GUESS (medium)
-    if ((skinInstance == 0) != (((Struct_140f0aec0_other*)other)->unk128 == 0))
+    if ((skinInstance == 0) != (((Struct_140f0aec0_other*)other)->skinInstance == 0))
         return 0;
-    if (skinInstance && !skinInstance->IsEqual((NiObject*)(((Struct_140f0aec0_other*)other)->unk128)))  // retail 0x140f0aee1: rdx = [(char*)&((Struct_140f0aec0_other*)other)->unk128]
+    if (skinInstance && !skinInstance->IsEqual((NiObject*)(((Struct_140f0aec0_other*)other)->skinInstance)))  // retail 0x140f0aee1: rdx = [(char*)&((Struct_140f0aec0_other*)other)->skinInstance]
         return 0;
     NiGeometryData* modelData = this->spModelData;  // src: GUESS (medium)
-    return (char)modelData->IsEqual((NiObject*)(((Struct_140f0aec0_other*)other)->unk120));
+    return (char)modelData->IsEqual((NiObject*)(((Struct_140f0aec0_other*)other)->modelData));
 }
 
 // sub_140f0af40  name: NiGeometry::~NiGeometry  // src: GUESS (confidence: medium) (resets vtable, releases +0x120/+0x128 refs, tail-calls base teardown)
@@ -729,7 +729,7 @@ long long NiGeometry::ProcessClone(NiCloningProcess* cloning /* src: GUESS (medi
         unsigned long long idx = keyHash & (cloning->cloneMap.capacity - 1);
         nodeA = (Struct_140f0b850_nodeA*)(bucketsA + idx * 3 * 8);
         if (nodeA->next) {
-            while ((char*)nodeA->unk00 != (char*)this) {
+            while ((char*)nodeA->key != (char*)this) {
                 nodeA = (Struct_140f0b850_nodeA*)nodeA->next;
                 if ((char*)nodeA == (char*)cloning->cloneMap.sentinel)
                     goto LABEL_7;
@@ -744,12 +744,12 @@ LABEL_7:
         bucketsB = (char*)cloning->cloneMap.entries;
         if (bucketsB && (nodeB = (Struct_140f0b850_nodeB*)(bucketsB + ((unsigned long long)(skinHash & (cloning->cloneMap.capacity - 1))) * 3 * 8),
                          *(char**)&nodeB->next)) {
-            while ((char*)nodeB->unk00 != skin) {
+            while ((char*)nodeB->key != skin) {
                 nodeB = (Struct_140f0b850_nodeB*)nodeB->next;
                 if ((char*)nodeB == (char*)cloning->cloneMap.sentinel)
                     goto LABEL_12;
             }
-            ret = nodeB->unk08;
+            ret = nodeB->clone;
             prevSkin = clone->spSkinInstance;
             if ((long long)prevSkin != ret) {
                 if (ret)
@@ -768,7 +768,7 @@ LABEL_7:
             oldSkin = clone->spSkinInstance;
             if ((char*)oldSkin != (char*)newSkin) {
                 if (newSkin)
-                    _InterlockedIncrement((volatile long*)&newSkin->unk08);
+                    _InterlockedIncrement((volatile long*)&newSkin->_refCount);
                 clone->spSkinInstance = (NiSkinInstance*)newSkin;
                 if (oldSkin) {
                     if (_InterlockedExchangeAdd((volatile long*)&*(volatile int*)&oldSkin->_refCount, -1) == 1)

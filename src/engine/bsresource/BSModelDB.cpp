@@ -37,7 +37,7 @@ namespace {
 // Struct_140fc9dd0_arHandle: the fields this code uses; src: SHAPE (2 accesses, class not known)
 struct Struct_140fc9dd0_arHandle {
     unsigned char _pad_0[0x10];
-    unsigned char unk10[0x8];  // 10
+    unsigned char loadState[0x8];  // 10  src: GUESS (medium)
 };
 }
 struct BSResource__IEntryDB;
@@ -115,7 +115,7 @@ namespace {
 // Struct_140fc8e80_manager: a record only this function uses (the resource manager at DAT_14219dee8; its loader is embedded at +0xD0); fields as it accesses them (unk<offset>), size is the known prefix; src: SHAPE (class not known)
 struct Struct_140fc8e80_manager {
     unsigned char _pad_0[0xD0];
-    unsigned char unkD0[0x8];  // D0  src: SHAPE (embedded object: address only)
+    unsigned char entryDatabase[0x8];  // D0  src: SHAPE (embedded object: address only); name src: GUESS (medium)
 };
 static_assert(sizeof(Struct_140fc8e80_manager) == 0xD8, "Struct_140fc8e80_manager layout");
 }
@@ -206,7 +206,7 @@ namespace {
 // Struct_140fc9dd0_obj: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_140fc9dd0_obj {
     unsigned char _pad_0[0x10];
-    int unk10;  // 10
+    int loadState;  // 10  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_140fc9dd0_obj) == 0x14, "Struct_140fc9dd0_obj layout");
 }
@@ -438,11 +438,11 @@ int BSModelDB::Request(const char* name /* src: GUESS (high) */, void** loadCtx 
     Struct_140fc8e80_manager* manager = (Struct_140fc8e80_manager*)(*(char**)&BSResource_EntryDB_BSModelDB_D_pInstance);  // src: GUESS (medium) (resource manager; +0xd0 is its loader)
     if (useNewPath == 0) {
         Opaque_140fc8e80_found* found = 0;  // src: GUESS (medium) (cache entry output)
-        if (!BSResource_EntryDB_GetOrCreateEntry_0bd20(manager->unkD0, key1, &found, 0)) goto skip;
-        status = MeshRequestQueue_QueueRequest(manager->unkD0, 0, found, loadCtx, loadFlags, loadOwner);  // src: GUESS (low)
+        if (!BSResource_EntryDB_GetOrCreateEntry_0bd20(manager->entryDatabase, key1, &found, 0)) goto skip;
+        status = MeshRequestQueue_QueueRequest(manager->entryDatabase, 0, found, loadCtx, loadFlags, loadOwner);  // src: GUESS (low)
     } else {
         Struct_140ec9c20* key2Val = (Struct_140ec9c20*)BSResource_ID_ctor(key2, path);  // src: GUESS (low) (second key value)
-        status = sub_140fcb6b0(manager->unkD0, (void*)path, key2Val, loadCtx, useNewPath, loadFlags, loadOwner);  // src: GUESS (low)
+        status = sub_140fcb6b0(manager->entryDatabase, (void*)path, key2Val, loadCtx, useNewPath, loadFlags, loadOwner);  // src: GUESS (low)
     }
     if (status == 6) BSResource_IEntryDB_QRequestQueuedCB_instance();
 skip:
@@ -586,17 +586,17 @@ void BSModelDB::Prepare(char** arHandle /* name src: FO4_PDB */, char* arArgs /*
     int state;  // src: GUESS (high)
     do {
         // state word at +0x10: 0 = unclaimed, 1 = loading, 2 = ready
-        state = ((Struct_140fc9dd0_obj*)obj)->unk10;
+        state = ((Struct_140fc9dd0_obj*)obj)->loadState;
     again:
         while (state == 0) {
             if (!VALID(*arHandle)) goto fin;
             // claim the load: 0 -> 1 atomically
-            state = _InterlockedCompareExchange((long*)&((Struct_140fc9dd0_arHandle*)(*arHandle))->unk10[0], 1, 0);
+            state = _InterlockedCompareExchange((long*)&((Struct_140fc9dd0_arHandle*)(*arHandle))->loadState[0], 1, 0);
             if (state == 0) {
             fin:
                 if (!VALID(*arHandle)) return;
                 // publish ready: 1 -> 2, then fence so other threads see the loaded data
-                _InterlockedCompareExchange((long*)&((Struct_140fc9dd0_arHandle*)(*arHandle))->unk10[0], 2, 1);
+                _InterlockedCompareExchange((long*)&((Struct_140fc9dd0_arHandle*)(*arHandle))->loadState[0], 2, 1);
                 _mm_mfence();
                 return;
             }

@@ -12,7 +12,7 @@ namespace {
 // Struct_1412affa0_a1: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_1412affa0_a1 {
     unsigned char _pad_0[0x8];
-    char* unk08;  // 08
+    char* requestOwner;  // 08  src: GUESS (low)
 };
 static_assert(sizeof(Struct_1412affa0_a1) == 0x10, "Struct_1412affa0_a1 layout");
 }
@@ -21,7 +21,7 @@ namespace {
 // Struct_1412affa0_v7: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_1412affa0_v7 {
     unsigned char _pad_0[0x80];
-    char* unk80;  // 80
+    char* callbackImpl;  // 80  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_1412affa0_v7) == 0x88, "Struct_1412affa0_v7 layout");
 }
@@ -58,15 +58,15 @@ extern "C" void* sub_1412affa0(Struct_1412affa0_a1* self /* src: GUESS (medium) 
             if (typedRequest) {
                 int status = BSPlatform_GetBNetResultFromError(key);
                 copy = 0;
-                BSPlatform_Mods_UpdateFirstPartyEntitlements(self->unk08, buffer);
-                char* unk80 = typedRequest->unk80;
+                BSPlatform_Mods_UpdateFirstPartyEntitlements(self->requestOwner, buffer);
+                char* unk80 = typedRequest->callbackImpl;
                 if (unk80) {
                     savedKey = (long long)requestId;
                     v14 = status;
                     (*(void (**)(void*, int*, long long*))(*(char**)unk80 + 0x10))(unk80, &v14, &savedKey);
                 }
             }
-            BSPlatform_BSAsyncRequestMap_Remove_Thunk(*(char**)self->unk08, requestId);
+            BSPlatform_BSAsyncRequestMap_Remove_Thunk(*(char**)self->requestOwner, requestId);
         }
         void* (*result)(void*) = (void* (*)(void*))callbackParams[2];
         if (result)

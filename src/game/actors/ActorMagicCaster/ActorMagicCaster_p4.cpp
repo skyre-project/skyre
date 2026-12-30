@@ -42,7 +42,7 @@ namespace {
 // Struct_1405c0cd0_ownerActor_h: the fields this code uses; src: SHAPE (1 accesses, class not known)
 struct Struct_1405c0cd0_ownerActor_h {
     unsigned char _pad_0[0x1C8];
-    unsigned char unk1C8[0x8];  // 1C8
+    unsigned char selectedSpells[0x8];  // 1C8  src: GUESS (low) (field of Actor)
 };
 }
 
@@ -105,7 +105,7 @@ namespace {
 // Struct_1405c0cd0_avEffectParent: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_1405c0cd0_avEffectParent {
     unsigned char _pad_0[0x28];
-    Struct_1405c0cd0_effectSource* unk28;  // 28
+    Struct_1405c0cd0_effectSource* effectShader;  // 28  src: GUESS (low)
 };
 static_assert(sizeof(Struct_1405c0cd0_avEffectParent) == 0x30, "Struct_1405c0cd0_avEffectParent layout");
 }
@@ -114,7 +114,7 @@ namespace {
 // Struct_1405c0cd0_effectSource: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_1405c0cd0_effectSource {
     unsigned char _pad_0[0x1B3];
-    unsigned char unk1B3;  // 1B3
+    unsigned char shaderFlags;  // 1B3  src: GUESS (low)
     unsigned char _pad_1B4[0x4];
 };
 static_assert(sizeof(Struct_1405c0cd0_effectSource) == 0x1B8, "Struct_1405c0cd0_effectSource layout");
@@ -171,7 +171,7 @@ namespace {
 struct Struct_1405c0ea0_owner {
     Struct_1405c0ea0_unk00* unk00;  // 00
     unsigned char _pad_8[0x28];
-    void* unk30;  // 30
+    void* controller;  // 30  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_1405c0ea0_owner) == 0x38, "Struct_1405c0ea0_owner layout");
 }
@@ -276,7 +276,7 @@ void ActorMagicCaster::AttachEnchantmentVisuals() {
     if (this->weaponEnchantmentController == nullptr) {
         long long slotIndex = *(int*)&this->castingSource;  // src: GUESS (medium)
         char* ownerActor = (char*)this->actor;  // src: GUESS (medium)
-        MagicItem* slotObj = (MagicItem*)((char**)((Struct_1405c0cd0_ownerActor_h*)ownerActor)->unk1C8)[slotIndex];  // src: GUESS (medium)
+        MagicItem* slotObj = (MagicItem*)((char**)((Struct_1405c0cd0_ownerActor_h*)ownerActor)->selectedSpells)[slotIndex];  // src: GUESS (medium)
         if (slotObj) {
             if (slotObj->GetSpellType() == 6) {
                 if (slotObj->GetCastingType()) {
@@ -294,10 +294,10 @@ void ActorMagicCaster::AttachEnchantmentVisuals() {
                         *(Helper**)&this->weaponEnchantmentController = helper;
                         EffectSetting* avEffect = (EffectSetting*)slotObj->GetAVEffect();  // src: GUESS (medium)
                         Struct_1405c0cd0_avEffectParent* avEffectParent = (Struct_1405c0cd0_avEffectParent*)*(char**)&(avEffect->data).enchantVisuals;  // src: GUESS (low)
-                        Struct_1405c0cd0_effectSource* effectSource = (Struct_1405c0cd0_effectSource*)(avEffectParent ? *(char**)&avEffectParent->unk28 : *(char**)&(avEffect->data).enchantShader);  // src: GUESS (low)
+                        Struct_1405c0cd0_effectSource* effectSource = (Struct_1405c0cd0_effectSource*)(avEffectParent ? *(char**)&avEffectParent->effectShader : *(char**)&(avEffect->data).enchantShader);  // src: GUESS (low)
                         if (effectSource) {
-                            Struct_1405c0cd0_effectSource* effectSource2 = (Struct_1405c0cd0_effectSource*)(avEffectParent ? *(char**)&avEffectParent->unk28 : *(char**)&(avEffect->data).enchantShader);  // src: GUESS (low)
-                            if (effectSource2->unk1B3 & 1) {
+                            Struct_1405c0cd0_effectSource* effectSource2 = (Struct_1405c0cd0_effectSource*)(avEffectParent ? *(char**)&avEffectParent->effectShader : *(char**)&(avEffect->data).enchantShader);  // src: GUESS (low)
+                            if (effectSource2->shaderFlags & 1) {
                                 Actor* actorRef = this->actor;  // src: GUESS (low)
                                 bool firstPerson;  // src: GUESS (medium)
                                 if (((char*)actorRef) != ((char*)TESObjectREFR_pPlayerRefr) || actorRef->Is3rdPersonVisible())
@@ -347,8 +347,8 @@ void ActorMagicCaster::DetachEnchantmentVisuals() {
                                 if (!node)
                                     goto LABEL_11;
                             }
-                            if (owner->unk30 == controller)
-                                owner->unk30 = nullptr;
+                            if (owner->controller == controller)
+                                owner->controller = nullptr;
                         }
                     }
                 LABEL_11:;

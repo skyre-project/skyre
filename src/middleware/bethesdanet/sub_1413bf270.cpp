@@ -20,7 +20,7 @@ static_assert(sizeof(Struct_1413bf270_messages) == 0x2C8, "Struct_1413bf270_mess
 // Struct_1413bf270_owner: the object holding the block; src: SHAPE (unk<offset>, class not known)
 struct Struct_1413bf270_owner {
     unsigned char _pad_0[0x23028];
-    Struct_1413bf270_messages* messages;  // 23028
+    Struct_1413bf270_messages* callback;  // 23028  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_1413bf270_owner) == 0x23030, "Struct_1413bf270_owner layout");
 }
@@ -35,7 +35,7 @@ static __forceinline void ClearText(Struct_1413bf270_text* text) {
 }
 
 extern "C" void sub_1413bf270(Struct_1413bf270_owner* owner /* src: GUESS (high) */, const char* text /* src: GUESS (high) */) {
-    Struct_1413bf270_messages* messages = owner->messages;
+    Struct_1413bf270_messages* messages = owner->callback;
     if (messages->text.unk8 == 0) {
         ClearText(&messages->text);
         FixedString_Append_28a50((char*)&messages->text, text);

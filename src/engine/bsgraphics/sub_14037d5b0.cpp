@@ -7,7 +7,7 @@ namespace {
 // Struct_14037d5b0_flagBlock: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
 struct Struct_14037d5b0_flagBlock {
     unsigned char _pad_0[0x8];
-    char unk08;  // 08
+    char isEnabled;  // 08  src: GUESS (medium)
     unsigned char _pad_9[0x7];
 };
 static_assert(sizeof(Struct_14037d5b0_flagBlock) == 0x10, "Struct_14037d5b0_flagBlock layout");
@@ -22,10 +22,10 @@ extern "C" char DAT_14184089c[];
 extern "C" char sub_14037d5b0() {
     const char* stateLabel = str_OFF;  // src: GUESS (medium)
     Struct_14037d5b0_flagBlock* flagBlock = (Struct_14037d5b0_flagBlock*)(*(char**)&ImageSpaceManager_pInstance->BSImagespaceShaderApplyReflections);  // src: GUESS (low)
-    flagBlock->unk08 = (flagBlock->unk08 == 0);
+    flagBlock->isEnabled = (flagBlock->isEnabled == 0);
     flagBlock = (Struct_14037d5b0_flagBlock*)(*(char**)&ImageSpaceManager_pInstance->BSImagespaceShaderApplyReflections);
     // Pick the ON label when the flag is now non-zero.
-    if (flagBlock->unk08 != 0)
+    if (flagBlock->isEnabled != 0)
         stateLabel = str_ON;
     ConsoleLog_PrintLine(g_pConsoleLog, str_ApplyReflectionsIsNowS, stateLabel);
     return 1;

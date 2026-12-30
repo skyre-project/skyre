@@ -8,8 +8,8 @@ struct Opaque_140d75850_a2;
 namespace {
 // Struct_140d75850_a1: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
 struct Struct_140d75850_a1 {
-    void* unk00;                        // 00
-    unsigned int unk08;                 // 08
+    void* waitables;                        // 00  src: GUESS (medium)
+    unsigned int count;                 // 08  src: GUESS (medium)
     unsigned char _pad_C[0x4];
 };
 static_assert(sizeof(Struct_140d75850_a1) == 0x10, "Struct_140d75850_a1 layout");
@@ -20,19 +20,19 @@ extern "C" void Scaleform_Waitable_RemoveWaitHandler(void* a, void* b, void* c);
 extern "C" char sub_140d75850(Struct_140d75850_a1* self /* src: GUESS (medium) */, Opaque_140d75850_a2* handler) {
     unsigned int i = 0;
     s64 position;
-    if (self->unk08 <= i)
+    if (self->count <= i)
         return 1;
     do {
         position = (unsigned long long)i * 8;
-        if (!GWaitable_AddWaitHandler(*(void**)((char*)self->unk00 + position), handler, self))
+        if (!GWaitable_AddWaitHandler(*(void**)((char*)self->waitables + position), handler, self))
             goto fail;
         i = i + 1;
-    } while (i < self->unk08);
+    } while (i < self->count);
     return 1;
 fail:
     while (i) {
         position -= 8;
-        Scaleform_Waitable_RemoveWaitHandler(*(void**)((char*)self->unk00 + position), handler, self);
+        Scaleform_Waitable_RemoveWaitHandler(*(void**)((char*)self->waitables + position), handler, self);
         i = i - 1;
     }
     return 0;

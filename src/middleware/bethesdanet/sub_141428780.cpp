@@ -9,8 +9,8 @@ struct Struct_141428780_a2 {
     void* otherFirst;                        // 00  src: GUESS (low)
     void* otherLast;                        // 08  src: GUESS (low)
     unsigned char _pad_10[0x8];
-    unsigned long long unk18;           // 18
-    unsigned char unk20[0x8];           // 20  src: SHAPE (embedded object: address only)
+    unsigned long long entryCount;           // 18  src: GUESS (medium)
+    unsigned char inlineEntries[0x8];           // 20  src: SHAPE (embedded object: address only); name src: GUESS (medium)
 };
 static_assert(sizeof(Struct_141428780_a2) == 0x28, "Struct_141428780_a2 layout");
 }
@@ -70,9 +70,9 @@ extern "C" __int64* sub_141428780(__int64* self /* src: GUESS (medium) */, Struc
 
     if ((long long)other->otherFirst == (long long)other->otherLast) {
         uint64_t idx = 0;
-        if (other->unk18 > 0) {
+        if (other->entryCount > 0) {
             int64_t diff = (char*)self - (char*)other;
-            uint64_t** srcPtr = (uint64_t**)&other->unk20;
+            uint64_t** srcPtr = (uint64_t**)&other->inlineEntries;
             do {
                 uint64_t* item = *srcPtr;
                 uint64_t* copy = (uint64_t*)g_bnet_ModDetails_dtor_pItem(0x10);
@@ -82,9 +82,9 @@ extern "C" __int64* sub_141428780(__int64* self /* src: GUESS (medium) */, Struc
                 copy[1] = item[1];
                 *(uint64_t**)((char*)srcPtr + diff - 0x10) = copy;
                 *(void (**)(char*))((char*)srcPtr + diff - 0x8) = &bnet_JsonValue_FreeCallback;
-            } while (idx < other->unk18);
+            } while (idx < other->entryCount);
         }
     }
-    self[3] = other->unk18;
+    self[3] = other->entryCount;
     return self;
 }

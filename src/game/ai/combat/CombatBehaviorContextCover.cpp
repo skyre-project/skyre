@@ -26,7 +26,7 @@ namespace {
 // Struct_1408d3180_tlsObj: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_1408d3180_tlsObj {
     unsigned char _pad_0[0x158];
-    Struct_1408d3180_unk158* unk158;  // 158
+    Struct_1408d3180_unk158* controller;  // 158  src: GUESS (low)
 };
 static_assert(sizeof(Struct_1408d3180_tlsObj) == 0x160, "Struct_1408d3180_tlsObj layout");
 }
@@ -101,7 +101,7 @@ unsigned int CombatBehaviorContextCover::CheckCoverLocation() {
     bool result = true;
     if ((*coverBase)) {
         Struct_1408d3180_tlsObj* tlsObj = (Struct_1408d3180_tlsObj*)tls_6a0;
-        Opaque_140875d90_mgr3* proc0 = (Opaque_140875d90_mgr3*)(tlsObj->unk158)->unk20;
+        Opaque_140875d90_mgr3* proc0 = (Opaque_140875d90_mgr3*)(tlsObj->controller)->unk20;
         HandleOrPtr firstSlotPair = GetSlot0((CombatController*)proc0);
 
         Opaque_1408d3180_ref0* ref0 = nullptr;
@@ -111,7 +111,7 @@ unsigned int CombatBehaviorContextCover::CheckCoverLocation() {
         ptr0 = (Opaque_1408d3180_ptr0*)firstSlotGuard.ptr;
 
         tlsObj = (Struct_1408d3180_tlsObj*)tls_6a0;
-        Opaque_140875d90_mgr3* proc1 = (Opaque_140875d90_mgr3*)(tlsObj->unk158)->unk20;
+        Opaque_140875d90_mgr3* proc1 = (Opaque_140875d90_mgr3*)(tlsObj->controller)->unk20;
         HandleOrPtr secondSlotPair = GetSlot1((CombatController*)proc1);
 
         RefPairGuard secondSlotGuard(secondSlotPair);

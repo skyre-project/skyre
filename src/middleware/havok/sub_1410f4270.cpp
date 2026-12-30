@@ -11,7 +11,7 @@ namespace {
 // Struct_1410f4270_unk10: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_1410f4270_unk10 {
     unsigned char _pad_0[0x1B4];
-    float unk1B4;  // 1B4
+    float volume;  // 1B4  src: GUESS (low)
 };
 static_assert(sizeof(Struct_1410f4270_unk10) == 0x1B8, "Struct_1410f4270_unk10 layout");
 }
@@ -21,10 +21,10 @@ namespace {
 // Struct_1410f4270_v1: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
 struct Struct_1410f4270_v1 {
     unsigned char _pad_0[0x1B4];
-    float unk1B4;  // 1B4
+    float volume;  // 1B4  src: GUESS (low)
     unsigned char _pad_1B8[0x8];
-    int unk1C0;                         // 1C0
-    char unk1C4;                        // 1C4
+    int hullId;                         // 1C0  src: GUESS (low)
+    char hasMassProperties;                        // 1C4  src: GUESS (medium)
     unsigned char _pad_1C5[0x3];
 };
 static_assert(sizeof(Struct_1410f4270_v1) == 0x1C8, "Struct_1410f4270_v1 layout");
@@ -41,17 +41,17 @@ extern "C" void* DAT_14325a898;
 
 extern "C" float sub_1410f4270(hkgpConvexHull* self) {
     Struct_1410f4270_v1* unk10 = (Struct_1410f4270_v1*)self->data;
-    if (unk10->unk1C4)
-        return unk10->unk1B4;
+    if (unk10->hasMassProperties)
+        return unk10->volume;
     void* errorStream[4];
     char buffer[520];
     hkErrStream_ctor(errorStream, buffer, 0x200);
     void* messageStream = hkOstream_write_char_const((char*)errorStream, str_NoMassPropertiesAvailable);
-    char* numberStream = hkOstream_write_unsigned_int((char*)messageStream, unk10->unk1C0);
+    char* numberStream = hkOstream_write_unsigned_int((char*)messageStream, unk10->hullId);
     hkOstream_write_char_const(numberStream, str_hkgpConvexHullBuildMassPropertiesNeedTo);
     int r = ((hkError*)hkSingleton_hkError_s_instance)->message(3, 0x79f9d887, buffer, str_PP4OtherDevRelClientsBethesdaTESV20102, 0x16f);
     if (r)
         __debugbreak();
     hkOstream_dtor_aeed0(errorStream);
-    return ((Struct_1410f4270_unk10*)self->data)->unk1B4;
+    return ((Struct_1410f4270_unk10*)self->data)->volume;
 }

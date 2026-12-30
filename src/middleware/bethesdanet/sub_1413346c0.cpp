@@ -16,7 +16,7 @@ namespace {
 // Struct_1413346c0_v2: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_1413346c0_v2 {
     void* unk00;                        // 00
-    unsigned char unk08[0x40];          // 08  src: SHAPE (embedded object: address only)
+    unsigned char callbackStorage[0x40];          // 08  src: SHAPE (embedded object: address only); name src: GUESS (medium)
     void* unk48;                        // 48
 };
 static_assert(sizeof(Struct_1413346c0_v2) == 0x50, "Struct_1413346c0_v2 layout");
@@ -34,7 +34,7 @@ extern "C" void* sub_1413346c0(Struct_1413346c0_a1* other /* src: GUESS (medium)
     Struct_1413346c0_v2* v2 = (Struct_1413346c0_v2*)MemoryManager_Allocate_size_align_aligned(MemoryManager_Instance_cbuffer, 0x50, 0, false);
     try {
         v2->unk00 = std_Func_impl_no_alloc_lambda_9a7616d9a37f73ea5291ed72e5e157d5_void_BSPlatform_BNetResult_unsigned_int64_BSTAr;
-        std_function_ctor_34f70((char*)&v2->unk08, (char*)other);
+        std_function_ctor_34f70((char*)&v2->callbackStorage, (char*)other);
         v2->unk48 = other->unk40;
     } catch (...) {
         MemoryManager_SizedDeallocate(v2, 0x50);

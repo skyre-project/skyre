@@ -4,9 +4,9 @@
 namespace {
 // Struct_140874420_self: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
 struct Struct_140874420_self {
-    void* unk00;  // 00
+    void* storage;  // 00  src: GUESS (medium)
     unsigned char _pad_8[0x8];
-    int unk10;  // 10
+    int count;  // 10  src: GUESS (medium)
     unsigned char _pad_14[0x4];
 };
 static_assert(sizeof(Struct_140874420_self) == 0x18, "Struct_140874420_self layout");
@@ -19,12 +19,12 @@ extern "C" long long sub_140874420(Struct_140874420_self* cleanupTarget /* src: 
     Struct_140874420_self* self = cleanupTarget;
     try {
         // Release the holder if one is set, clearing its slot; the +0x10 member is torn down on both paths.
-        if (self->unk00) {
+        if (self->storage) {
             BSTArrayHeapAllocator_Deallocate(self);
-            self->unk10 = 0;
-            BSTArrayBase_dtor_e0ca0(&self->unk10);
+            self->count = 0;
+            BSTArrayBase_dtor_e0ca0(&self->count);
         } else {
-            BSTArrayBase_dtor_e0ca0(&self->unk10);
+            BSTArrayBase_dtor_e0ca0(&self->count);
         }
         return ((long long (*)(void*))BSTArrayHeapAllocator_dtor)(self);
     } catch (...) {

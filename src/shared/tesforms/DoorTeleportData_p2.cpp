@@ -10,7 +10,7 @@ namespace {
 struct Struct_140191a00_handleRef {
     void* unk00;  // 00
     unsigned char _pad_8[0x58];
-    void* unk60;  // 60
+    void* parentCell;  // 60  src: GUESS (low) (field of TESObjectREFR)
 };
 static_assert(sizeof(Struct_140191a00_handleRef) == 0x68, "Struct_140191a00_handleRef layout");
 }
@@ -18,9 +18,9 @@ namespace {
 // Struct_140191a00_owner: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
 struct Struct_140191a00_owner {
     unsigned char _pad_0[0x40];
-    unsigned char unk40;  // 40
+    unsigned char cellFlags;  // 40  src: GUESS (low) (field of TESObjectCELL)
     unsigned char _pad_41[0xE7];
-    void* unk128;  // 128
+    void* worldSpace;  // 128  src: GUESS (low) (field of TESObjectCELL)
 };
 static_assert(sizeof(Struct_140191a00_owner) == 0x130, "Struct_140191a00_owner layout");
 }
@@ -39,12 +39,12 @@ TESWorldSpace* DoorTeleportData::GetTeleportWorldSpace() {
     g.p = handleRef;
     Struct_140191a00_handleRef* handleObj = handleRef;  // src: GUESS (medium)
     if (handleObj) {
-        Struct_140191a00_owner* owner = (Struct_140191a00_owner*)handleObj->unk60;  // src: GUESS (medium)
+        Struct_140191a00_owner* owner = (Struct_140191a00_owner*)handleObj->parentCell;  // src: GUESS (medium)
         // no direct owner: fall back to the virtual at slot 0x97
         if (!owner) owner = (Struct_140191a00_owner*)(char*)((TESObjectREFR*)handleObj)->GetSaveParentCell();
         if (owner) {
             // owner flag bit0 blocks the result
-            if (!(owner->unk40 & 1)) res = (TESWorldSpace*)owner->unk128;
+            if (!(owner->cellFlags & 1)) res = (TESWorldSpace*)owner->worldSpace;
         }
     }
     return res;

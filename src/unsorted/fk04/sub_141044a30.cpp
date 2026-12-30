@@ -6,8 +6,8 @@
 namespace {
 // Struct_141044a30_p: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_141044a30_p {
-    unsigned char unk00;                // 00
-    unsigned char unk01;                // 01
+    unsigned char lowByte;                // 00  src: GUESS (medium)
+    unsigned char highByte;                // 01  src: GUESS (medium)
     unsigned char _pad_2[0x6];
 };
 static_assert(sizeof(Struct_141044a30_p) == 0x8, "Struct_141044a30_p layout");
@@ -26,12 +26,12 @@ extern "C" uint8_t sub_141044a30(const uint8_t* buf, u64* bitPos, size_t numBits
     if (bitOff + numBits > 8) {
         uint64_t firstBits = 8 - bitOff;
         uint8_t mask = (uint8_t)(1 << ((uint8_t)numBits - (uint8_t)firstBits)) - 1;
-        uint8_t hi = (mask & (const uint8_t)p->unk01) << firstBits;
-        uint8_t lo = (const uint8_t)p->unk00 >> (uint8_t)bitOff;
+        uint8_t hi = (mask & (const uint8_t)p->highByte) << firstBits;
+        uint8_t lo = (const uint8_t)p->lowByte >> (uint8_t)bitOff;
         *bitPos = pos + numBits;
         result = hi | lo;
     } else {
-        uint8_t lo = (const uint8_t)p->unk00 >> (uint8_t)bitOff;
+        uint8_t lo = (const uint8_t)p->lowByte >> (uint8_t)bitOff;
         uint8_t mask = (uint8_t)(1 << numBits) - 1;
         *bitPos = pos + numBits;
         result = mask & lo;

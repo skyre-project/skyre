@@ -40,7 +40,7 @@ struct Struct_1408daf80_held {
     unsigned char _pad_0[0x100];
     unsigned int actor;  // 100  src: GUESS (medium)
     unsigned char _pad_104[0x24];
-    unsigned int unk128;  // 128
+    unsigned int orbitRadius;  // 128  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_1408daf80_held) == 0x12C, "Struct_1408daf80_held layout");
 }
@@ -86,7 +86,7 @@ void CombatPathRequestOrbit::SetupRequest(CombatPathT* other /* src: GUESS (medi
     Struct_1408daf80_held* held = (self->unk00)->unk118;  // src: GUESS (medium)
     if (held)
         _InterlockedIncrement((volatile long*)((Struct_1408daf80_held_2*)held)->refCount);
-    held->unk128 = self->orbitRadius;
+    held->orbitRadius = self->orbitRadius;
     held->actor = other->actor;
     // Drop the temporary reference; the last release runs the object's slot-0 virtual (destructor).
     if (_InterlockedExchangeAdd((volatile long*)((Struct_1408daf80_held_2*)held)->refCount, -1) == 1)

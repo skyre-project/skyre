@@ -39,8 +39,8 @@ namespace {
 // Struct_1406dd610_form: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_1406dd610_form {
     unsigned char _pad_0[0x90];
-    unsigned char unk90[0x120];         // 90  src: SHAPE (embedded object: address only)
-    unsigned char unk1B0[0x8];          // 1B0  src: SHAPE (embedded object: address only)
+    unsigned char equipType[0x120];         // 90  src: SHAPE (embedded object: address only); name src: GUESS (medium)
+    unsigned char bipedObjectForm[0x8];          // 1B0  src: SHAPE (embedded object: address only); name src: GUESS (medium)
 };
 static_assert(sizeof(Struct_1406dd610_form) == 0x1B8, "Struct_1406dd610_form layout");
 }
@@ -189,14 +189,14 @@ BGSEquipSlot* ActorEquipManager::GetDesiredEquipSlot(Actor* actor /* src: GUESS 
     switch (form->formType) {
     case 0x1a: {
         unsigned idx = TESObjectREFR_GetRaceShieldBipedObject(actor);  // src: GUESS (low)
-        if (BGSBipedObjectForm_FillsBipedSlot(((Struct_1406dd610_form*)form)->unk1B0, idx) == 0) return nullptr;
+        if (BGSBipedObjectForm_FillsBipedSlot(((Struct_1406dd610_form*)form)->bipedObjectForm, idx) == 0) return nullptr;
         return (BGSEquipSlot*)BGSEquipSlot_GetLeftHandSlot();
     }
     case 0x16:
         if (((int (*)(void*))(*(const MagicItem_vtbl**)form)->GetSpellType)(form) == 2 || ((int (*)(void*))(*(const MagicItem_vtbl**)form)->GetSpellType)(form) == 3) {  // class: GUESS (confidence: medium) (read, not recorded)
             result = (BGSEquipSlot*)BGSEquipSlot_GetVoiceSlot();
         } else {
-            result = (BGSEquipSlot*)((long long (*)(void*))(*(const BGSEquipType_vtbl**)(((Struct_1406dd610_form*)form)->unk90))->GetEquipSlot)(((Struct_1406dd610_form*)form)->unk90);  // class: GUESS (confidence: medium) (read, not recorded)
+            result = (BGSEquipSlot*)((long long (*)(void*))(*(const BGSEquipType_vtbl**)(((Struct_1406dd610_form*)form)->equipType))->GetEquipSlot)(((Struct_1406dd610_form*)form)->equipType);  // class: GUESS (confidence: medium) (read, not recorded)
             if (result != (BGSEquipSlot*)BGSEquipSlot_GetLeftHandSlot() && result != (BGSEquipSlot*)BGSEquipSlot_GetRightHandSlot()) goto L6cc;
         }
         if (result != 0) return result;

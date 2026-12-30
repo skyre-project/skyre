@@ -9,13 +9,13 @@ namespace {
 // Struct_1414e33d0_payload: a record only this function uses (the part of each slot after the 8-byte key); fields as it accesses them (unk<offset>), size is the known prefix; src: SHAPE (class not known)
 struct Struct_1414e33d0_payload {
     unsigned char _pad_0[0x40];
-    uint64_t unk40;  // 40  non-zero = slot in use
+    uint64_t next;  // 40  non-zero = slot in use  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_1414e33d0_payload) == 0x48, "Struct_1414e33d0_payload layout");
 // Struct_1414e33d0_slot: a record only this function uses (one 0x50-byte array slot); fields as it accesses them (unk<offset>), size is the known prefix; src: SHAPE (class not known)
 struct Struct_1414e33d0_slot {
-    unsigned char unk00[0x8];           // 00  src: SHAPE (embedded object: address only)
-    Struct_1414e33d0_payload unk08;     // 08
+    unsigned char key[0x8];           // 00  src: SHAPE (embedded object: address only); name src: GUESS (medium)
+    Struct_1414e33d0_payload propertyInfo;     // 08  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_1414e33d0_slot) == 0x50, "Struct_1414e33d0_slot layout");
 }
@@ -33,10 +33,10 @@ extern "C" void sub_1414e33d0(clib::BSTScatterTableBody* self /* src: GUESS (hig
             if (count) {
                 do {
                     --count;
-                    Struct_1414e33d0_payload* entry = &entries->unk08;  // src: GUESS (medium) the slot's payload, +0x8 into each 0x50 slot
-                    if (entry->unk40) {
+                    Struct_1414e33d0_payload* entry = &entries->propertyInfo;  // src: GUESS (medium) the slot's payload, +0x8 into each 0x50 slot
+                    if (entry->next) {
                         EmptyFunction_e4170(entries, entry);
-                        entry->unk40 = 0;
+                        entry->next = 0;
                         BSScript_PropertyTypeInfo_dtor(entry);
                         BSFixedString_Release(entries);
                     }

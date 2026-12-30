@@ -8,7 +8,7 @@ namespace {
 // Struct_141086d10_a1: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_141086d10_a1 {
     unsigned char _pad_0[0x98];
-    void* unk98;                        // 98
+    void* heldRef;                        // 98  src: GUESS (medium)
     unsigned char unkA0[0x10];          // A0  src: SHAPE (embedded object: address only)
     unsigned int unkB0;                 // B0
     unsigned char _pad_B4[0x4];
@@ -37,7 +37,7 @@ extern "C" void sub_141086d10(Struct_141086d10_a1* controller /* src: GUESS (med
     *(__m128*)((Struct_141086d10_a2*)heldRef)->unk20 = *(__m128*)controller->unkA0;
 
     RefObj* oldPtr = (RefObj*)heldRef->unk08;
-    RefObj* newPtr = (RefObj*)controller->unk98;
+    RefObj* newPtr = (RefObj*)controller->heldRef;
     if (oldPtr != newPtr) {
         if (newPtr) {
             _InterlockedIncrement(&newPtr->refCount);

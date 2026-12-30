@@ -93,7 +93,7 @@ namespace {
 // Struct_14151bcb0_material: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_14151bcb0_material {
     unsigned char _pad_0[0x80];
-    float unk80;  // 80
+    float alpha;  // 80  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_14151bcb0_material) == 0x84, "Struct_14151bcb0_material layout");
 }
@@ -102,7 +102,7 @@ namespace {
 // Struct_14151bcb0_r: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_14151bcb0_r {
     unsigned char _pad_0[0x1C];
-    char unk1C;  // 1C
+    char accumulationHint;  // 1C  src: GUESS (low) (field of BSRenderPass)
 };
 static_assert(sizeof(Struct_14151bcb0_r) == 0x1D, "Struct_14151bcb0_r layout");
 }
@@ -1481,7 +1481,7 @@ void* BSLightingShaderProperty::GetRenderPasses_LocalMap(BSGeometry* geometry, u
         NiAlphaProperty* alphaProp = geometry->alphaProperty;  // src: GUESS (medium) geometry alpha property
         BSFadeNode* fadeNode = this->fadeNode;
         BSShaderMaterial* material = this->material;  // src: GUESS (medium) material block
-        float fadeProduct = fadeNode->currentFade * ((Struct_14151bcb0_material*)material)->unk80;  // src: GUESS (medium) fade * material alpha
+        float fadeProduct = fadeNode->currentFade * ((Struct_14151bcb0_material*)material)->alpha;  // src: GUESS (medium) fade * material alpha
 
         if (g_BSShaderManager_SetRenderMode_int == 0x13) {
             int stateValue = renderMode << 8;  // src: GUESS (medium) packed render state
@@ -1492,7 +1492,7 @@ void* BSLightingShaderProperty::GetRenderPasses_LocalMap(BSGeometry* geometry, u
                 int passCode = (utilityDecl | 0x10000000) + 0x2B;  // src: GUESS (medium) pass code
                 BSShader* s = (BSShader*)sub_1414e9f60((char*)3);
                 Struct_14151bcb0_r* r = (Struct_14151bcb0_r*)BSShaderProperty_RenderPassArray_Add((long long*)&this->renderPassList, s, this, geometry, passCode, 0, 0, 0, 0, 0);
-                r->unk1C = 0;
+                r->accumulationHint = 0;
             }
             result = (long long)(&this->renderPassList);
         } else if ((*(unsigned int*)&this->flags & 0x8002u) == 0 &&
@@ -1510,7 +1510,7 @@ void* BSLightingShaderProperty::GetRenderPasses_LocalMap(BSGeometry* geometry, u
                 }
                 int passCode = (utilityDecl | 0x2000000) + 0x2B;  // src: GUESS (medium) pass code
                 Struct_14151bcb0_r* r = (Struct_14151bcb0_r*)BSShaderProperty_RenderPassArray_Add(passEntry, (BSShader*)BSUtilityShader_pInstance, this, geometry, passCode, 0, 0, 0, 0, 0);
-                r->unk1C = 0;
+                r->accumulationHint = 0;
             } else {
                 passEntry = (long long*)&this->renderPassList;
             }

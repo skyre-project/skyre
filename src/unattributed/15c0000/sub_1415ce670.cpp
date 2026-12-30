@@ -7,8 +7,8 @@ namespace {
 // Struct_1415ce670_self: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
 struct Struct_1415ce670_self {
     unsigned char _pad_0[0x8];
-    void* unk08;                        // 08
-    void* unk10;                        // 10
+    void* last;                        // 08  src: GUESS (medium)
+    void* capacityEnd;                        // 10  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_1415ce670_self) == 0x18, "Struct_1415ce670_self layout");
 }
@@ -22,15 +22,15 @@ extern "C" long long sub_1415ce670(Struct_1415ce670_self* container /* src: GUES
     for (index = 0; index < g_StaticInit_TeardownHolder_BSTArrayBase; index = index + 1) {
         Struct_1415ce670_self* self = container;
         // container+8 is the tail pointer, container+0x10 is the end-of-capacity pointer
-        long long* tail = (long long*)self->unk08;  // src: GUESS (medium)
+        long long* tail = (long long*)self->last;  // src: GUESS (medium)
         s64* entry = (s64*)(g_Marketplace_GetSideBarNodeForCommand_BSTArrayHeapAllocator + 8ULL * index);  // src: GUESS (medium)
-        if ((long long*)self->unk10 == tail) {
+        if ((long long*)self->capacityEnd == tail) {
             // no free slot left, grow the container first
             ret = std_vector_8b_Emplace_reallocate(container, tail, entry);  // src: GUESS (low)
         } else {
             ret = *entry;
             *tail = ret;
-            *(long long*)&self->unk08 += 8;
+            *(long long*)&self->last += 8;
         }
     }
     return ret;  // src: GUESS (low)

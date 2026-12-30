@@ -5,7 +5,7 @@
 namespace {
 // Struct_140e70440_unk00_el: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_140e70440_unk00_el {
-    unsigned char unk00[0x8];  // 00  src: SHAPE (embedded object: address only)
+    unsigned char entries[0x8];  // 00  src: SHAPE (embedded object: address only); name src: GUESS (low)
     unsigned char _pad_8[0x1C];
 };
 static_assert(sizeof(Struct_140e70440_unk00_el) == 0x24, "Struct_140e70440_unk00_el layout");
@@ -41,7 +41,7 @@ extern "C" void sub_140e70440(Struct_140e70300* self, unsigned long long n) {
 set_size:
     self->unk08 = n;
     if (n > size) {
-        Struct_140e70440_p* p = (Struct_140e70440_p*)((Struct_140e70440_unk00_el*)self->items)[size].unk00;
+        Struct_140e70440_p* p = (Struct_140e70440_p*)((Struct_140e70440_unk00_el*)self->items)[size].entries;
         unsigned long long cnt = n - size;
         if (cnt != 0) {
             do {

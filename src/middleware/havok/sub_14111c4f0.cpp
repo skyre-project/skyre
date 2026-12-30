@@ -8,8 +8,8 @@
 namespace {
 // Struct_14111c4f0_edges_el: the fields this code uses; src: SHAPE (3 accesses, class not known)
 struct Struct_14111c4f0_edges_el {
-    unsigned char unk00[0x2];           // 00
-    unsigned short unk02;               // 02
+    unsigned char vertex[0x2];           // 00  src: GUESS (medium)
+    unsigned short next;               // 02  src: GUESS (medium)
     unsigned char _pad_4[0x4];          // 04
 };
 }
@@ -17,7 +17,7 @@ struct Struct_14111c4f0_edges_el {
 namespace {
 // Struct_14111c4f0_a1_el: the fields this code uses; src: SHAPE (1 accesses, class not known)
 struct Struct_14111c4f0_a1_el {
-    unsigned char unk00[0x10];  // 00
+    unsigned char position[0x10];  // 00  src: GUESS (medium)
 };
 }
 
@@ -34,7 +34,7 @@ namespace {
 // Struct_14111c4f0_a5: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_14111c4f0_a5 {
     unsigned char _pad_0[0x2];
-    unsigned short unk02;  // 02
+    unsigned short nextEdge;  // 02  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_14111c4f0_a5) == 0x4, "Struct_14111c4f0_a5 layout");
 }
@@ -44,7 +44,7 @@ namespace {
 struct Struct_14111c4f0_a2 {
     long long verts;                    // 00  src: GUESS (low)
     long long edges;                    // 08  src: GUESS (low)
-    int unk10;                          // 10
+    int vertexCount;                          // 10  src: GUESS (low)
     unsigned char _pad_14[0x4];
 };
 static_assert(sizeof(Struct_14111c4f0_a2) == 0x18, "Struct_14111c4f0_a2 layout");
@@ -82,12 +82,12 @@ extern "C" void sub_14111c4f0(
     clib::hkVector4f* tangentStart /* src: GUESS (medium) */,
     clib::hkVector4f* tangentEnd /* src: GUESS (medium) */,
     ArrData* neighboursOut /* src: GUESS (medium) */) {
-    if (hullCtx->unk10 == 1)
+    if (hullCtx->vertexCount == 1)
         return;
 
     long long verts = hullCtx->verts;
     long long edges = hullCtx->edges;
-    uint16_t* startEdge = (uint16_t*)&((Struct_14111c4f0_edges_el*)edges)[edgeRec->unk02];
+    uint16_t* startEdge = (uint16_t*)&((Struct_14111c4f0_edges_el*)edges)[edgeRec->nextEdge];
     uint16_t* curEdge = startEdge;
     float defaultScore = kFloat_4;
 
@@ -114,7 +114,7 @@ extern "C" void sub_14111c4f0(
         entry->score = score;
 
         uint16_t twinIdx = curEdge[2];
-        uint16_t nextIdx = *(uint16_t*)&((Struct_14111c4f0_edges_el*)edges)[twinIdx].unk02;
+        uint16_t nextIdx = *(uint16_t*)&((Struct_14111c4f0_edges_el*)edges)[twinIdx].next;
         curEdge = (uint16_t*)&((Struct_14111c4f0_edges_el*)edges)[nextIdx];
     } while (curEdge != startEdge);
 

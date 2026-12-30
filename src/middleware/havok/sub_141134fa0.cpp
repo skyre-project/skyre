@@ -8,7 +8,7 @@ namespace {
 // Struct_141134fa0_a1: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_141134fa0_a1 {
     unsigned char _pad_0[0x20];
-    unsigned char unk20[0x8];  // 20  src: SHAPE (embedded object: address only)
+    unsigned char nodeManager[0x8];  // 20  src: SHAPE (embedded object: address only); name src: GUESS (medium)
 };
 static_assert(sizeof(Struct_141134fa0_a1) == 0x28, "Struct_141134fa0_a1 layout");
 }
@@ -17,10 +17,10 @@ namespace {
 // Struct_141134fa0_node: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
 struct Struct_141134fa0_node {
     unsigned char _pad_0[0x10];
-    unsigned short unk10;               // 10
-    unsigned short unk12;               // 12
+    unsigned short leftChild;               // 10  src: GUESS (medium)
+    unsigned short rightChild;               // 12  src: GUESS (medium)
     unsigned char _pad_14[0x4];
-    unsigned short unk18;  // 18
+    unsigned short flags;  // 18  src: GUESS (medium)
     unsigned char _pad_1A[0x6];
 };
 static_assert(sizeof(Struct_141134fa0_node) == 0x20, "Struct_141134fa0_node layout");
@@ -54,9 +54,9 @@ extern "C" long long sub_141134fa0(Struct_141134fa0_a1* self /* src: GUESS (medi
                 int idx = size--;
                 unsigned short innerIndex = arr.data[idx - 1];
                 arr.size = size;
-                Struct_141134fa0_node* node = (Struct_141134fa0_node*)hkAabbTreeNodeManager_getNode_Aabb16_35e30((char*)&self->unk20, (char*)(unsigned long long)innerIndex);
+                Struct_141134fa0_node* node = (Struct_141134fa0_node*)hkAabbTreeNodeManager_getNode_Aabb16_35e30((char*)&self->nodeManager, (char*)(unsigned long long)innerIndex);
                 result = (long long)node;
-                if (node->unk18 & 0x8000) {
+                if (node->flags & 0x8000) {
                     if (leavesOut) {
                         if (leavesOut->size == (int)(leavesOut->cap & 0x3fffffff)) grow_arr(leavesOut);
                         result = (long long)leavesOut->data;
@@ -64,12 +64,12 @@ extern "C" long long sub_141134fa0(Struct_141134fa0_a1* self /* src: GUESS (medi
                         size = arr.size;
                     }
                 } else {
-                    unsigned short unk10 = node->unk10;
+                    unsigned short unk10 = node->leftChild;
                     if (size == (int)(arr.cap & 0x3fffffff)) grow_arr(&arr);
                     arr.data[size] = unk10;
                     int newSize = arr.size + 1;
                     arr.size = newSize;
-                    unsigned short unk12 = node->unk12;
+                    unsigned short unk12 = node->rightChild;
                     if (newSize == (int)(arr.cap & 0x3fffffff)) grow_arr(&arr);
                     result = (long long)arr.data;
                     arr.data[arr.size] = unk12;

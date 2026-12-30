@@ -8,8 +8,8 @@
 namespace {
 // Struct_140e580b0_taggedArray: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
 struct Struct_140e580b0_taggedArray {
-    void* unk00;                        // 00
-    void* unk08;                        // 08
+    void* entries;                        // 00  src: GUESS (medium)
+    void* count;                        // 08  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_140e580b0_taggedArray) == 0x10, "Struct_140e580b0_taggedArray layout");
 }
@@ -17,8 +17,8 @@ static_assert(sizeof(Struct_140e580b0_taggedArray) == 0x10, "Struct_140e580b0_ta
 extern "C" GMemoryHeap* DAT_143275ae0;
 
 extern "C" long long sub_140e580b0(Struct_140e580b0_taggedArray* taggedArray /* src: GUESS (medium) */) {
-    long long remaining = (long long)taggedArray->unk08;  // src: GUESS (medium)
-    unsigned long long* cursor = (unsigned long long*)taggedArray->unk00 + (remaining - 1);  // src: GUESS (medium)
+    long long remaining = (long long)taggedArray->count;  // src: GUESS (medium)
+    unsigned long long* cursor = (unsigned long long*)taggedArray->entries + (remaining - 1);  // src: GUESS (medium)
     for (; remaining; --remaining) {
         // Strip tag bits to reach the object; refcount sits at +8.
         volatile long* refCount = (volatile long*)((*cursor & 0xFFFFFFFFFFFFFFFCULL) + 8);  // src: GUESS (high)
@@ -26,5 +26,5 @@ extern "C" long long sub_140e580b0(Struct_140e580b0_taggedArray* taggedArray /* 
             GMemory_pGlobalHeap->vtbl->Free(GMemory_pGlobalHeap, (void*)(*cursor & 0xFFFFFFFFFFFFFFFCULL));
         cursor--;
     }
-    return ((long long (*)(void*, void*))GMemory_pGlobalHeap->vtbl->Free)(GMemory_pGlobalHeap, taggedArray->unk00);
+    return ((long long (*)(void*, void*))GMemory_pGlobalHeap->vtbl->Free)(GMemory_pGlobalHeap, taggedArray->entries);
 }

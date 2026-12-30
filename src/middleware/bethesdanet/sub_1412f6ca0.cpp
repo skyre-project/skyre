@@ -7,8 +7,8 @@ namespace {
 // Struct_1412f6ca0_c: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_1412f6ca0_c {
     char* unk00;                        // 00
-    int unk08;                          // 08
-    int unk0C;                          // 0C
+    int useCount;                          // 08  src: GUESS (medium)
+    int weakCount;                          // 0C  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_1412f6ca0_c) == 0x10, "Struct_1412f6ca0_c layout");
 }
@@ -59,9 +59,9 @@ extern "C" long long sub_1412f6ca0(long long self /* src: GUESS (medium) */, lon
     }
     Struct_1412f6ca0_c* c = (Struct_1412f6ca0_c*)sp.ctrl;
     if (c) {
-        if (_InterlockedExchangeAdd((volatile long*)&c->unk08, -1) == 1) {
+        if (_InterlockedExchangeAdd((volatile long*)&c->useCount, -1) == 1) {
             (*(void (**)(void*))(c->unk00))(c);
-            if (_InterlockedExchangeAdd((volatile long*)&c->unk0C, -1) == 1)
+            if (_InterlockedExchangeAdd((volatile long*)&c->weakCount, -1) == 1)
                 (*(void (**)(void*))((c->unk00) + 8))(c);
         }
     }

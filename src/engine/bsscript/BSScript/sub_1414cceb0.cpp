@@ -5,7 +5,7 @@
 namespace {
 // Struct_1414cceb0_elemPtr: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_1414cceb0_elemPtr {
-    void* unk00;  // 00
+    void* element;  // 00  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_1414cceb0_elemPtr) == 0x8, "Struct_1414cceb0_elemPtr layout");
 }
@@ -14,11 +14,11 @@ extern "C" void BSTArray_RemoveRange_ccb40(void* self, unsigned int idx, unsigne
 
 extern "C" void** sub_1414cceb0(clib::BSTArray<void>* self, Struct_1414cceb0_elemPtr* out, Struct_1414cceb0_elemPtr* elemPtr /* src: GUESS (medium) */) {
     // element index: byte distance from the array base, divided by the 16-byte element size
-    long long index = ((long long)elemPtr->unk00 - (long long)self->data) >> 4;  // src: GUESS (medium)
+    long long index = ((long long)elemPtr->element - (long long)self->data) >> 4;  // src: GUESS (medium)
     BSTArray_RemoveRange_ccb40(self, index, 1);
     if (self->size)
-        out->unk00 = (char*)self->data + ((unsigned long long)(unsigned int)index << 4);
+        out->element = (char*)self->data + ((unsigned long long)(unsigned int)index << 4);
     else
-        out->unk00 = 0;
+        out->element = 0;
     return (void**)out;
 }

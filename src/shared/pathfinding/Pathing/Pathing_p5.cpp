@@ -414,7 +414,7 @@ namespace {
 // Struct_1404dab30_a3: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_1404dab30_a3 {
     unsigned char _pad_0[0x10];
-    Struct_1404dab30_v5* unk10;  // 10
+    Struct_1404dab30_v5* locationForm;  // 10  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_1404dab30_a3) == 0x18, "Struct_1404dab30_a3 layout");
 }
@@ -1230,7 +1230,7 @@ bool Pathing::CompareWrappedObjects(void* a2__p, void* a3__p) {
     if (!((bool (*)(char* a))BSPathingLocation_ResolveNavMeshInfo_b70b0)((char*)leftObject) || !((bool (*)(char* a))BSPathingLocation_ResolveNavMeshInfo_b70b0)((char*)rightObject))
         return false;
 
-    Struct_1404dab30_v6_2* unk10 = (Struct_1404dab30_v6_2*)rightObject->unk10;
+    Struct_1404dab30_v6_2* unk10 = (Struct_1404dab30_v6_2*)rightObject->locationForm;
     Struct_1404dab30_v6_2* locationForm = (Struct_1404dab30_v6_2*)leftObject->locationForm;
     bool containsFormIdRecursive = false;
     if (locationForm == unk10) {

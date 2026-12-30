@@ -75,7 +75,7 @@ namespace {
 // Struct_1409b9ff0_quest: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_1409b9ff0_quest {
     unsigned char _pad_0[0x14];
-    unsigned int unk14;  // 14
+    unsigned int formID;  // 14  src: GUESS (low) (field of TESForm)
 };
 static_assert(sizeof(Struct_1409b9ff0_quest) == 0x18, "Struct_1409b9ff0_quest layout");
 }
@@ -108,9 +108,9 @@ namespace {
 // Struct_1409b9ff0_v11: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_1409b9ff0_v11 {
     unsigned char _pad_0[0x10];
-    unsigned int unk10;  // 10
+    unsigned int formFlags;  // 10  src: GUESS (low) (field of TESTopic)
     unsigned char _pad_14[0x2C];
-    void* unk40;  // 40
+    void* ownerQuest;  // 40  src: GUESS (low) (field of TESTopic)
 };
 static_assert(sizeof(Struct_1409b9ff0_v11) == 0x48, "Struct_1409b9ff0_v11 layout");
 }
@@ -783,12 +783,12 @@ void SkyrimScript__HandlePolicy::HandleToDebugString(unsigned long long handle /
                 if (form) {
                     if (form->formType == 0x4C) {
                         Struct_1409b9ff0_v11* topicRecord = (Struct_1409b9ff0_v11*)(*(void**)&static_cast<TESTopicInfo*>(form)->parentTopic);
-                        Struct_1409b9ff0_quest* quest = (Struct_1409b9ff0_quest*)((topicRecord && ((topicRecord->unk10 >> 3) & 1)) ? topicRecord->unk40 : nullptr);
+                        Struct_1409b9ff0_quest* quest = (Struct_1409b9ff0_quest*)((topicRecord && ((topicRecord->formFlags >> 3) & 1)) ? topicRecord->ownerQuest : nullptr);
                         if (quest) {
                             const char* name = ((TESForm*)quest)->GetFormEditorID();
                             strncpy_s(nameBuf, 0x50u, name, 0x4Fu);
                             nameBuf[0x4F] = 0;
-                            crt_sprintf_s_18990(Destination, 0x104u, "topic info %08X on quest %s (%08X)", form->formID, nameBuf, quest->unk14);
+                            crt_sprintf_s_18990(Destination, 0x104u, "topic info %08X on quest %s (%08X)", form->formID, nameBuf, quest->formID);
                         } else {
                             crt_sprintf_s_18990(Destination, 0x104u, "topic info %08X on <nullptr quest>", form->formID);
                         }

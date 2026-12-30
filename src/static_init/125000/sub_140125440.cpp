@@ -6,8 +6,8 @@ namespace {
 struct Struct_140125440_p {
     char* buffer;                        // 00  src: GUESS (low)
     unsigned char _pad_8[0x8];
-    unsigned long long unk10;           // 10
-    unsigned long long unk18;           // 18
+    unsigned long long length;           // 10  src: GUESS (medium)
+    unsigned long long capacity;           // 18  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_140125440_p) == 0x20, "Struct_140125440_p layout");
 }
@@ -16,9 +16,9 @@ extern "C" void operator_delete_sized();  // 1415a743c
 
 extern "C" void* sub_140125440(void* self) {
     Struct_140125440_p* p = (Struct_140125440_p*)self;
-    if (p->unk18 >= 0x10) {
+    if (p->capacity >= 0x10) {
         char* buf = p->buffer;
-        if (p->unk18 + 1 >= 0x1000) {
+        if (p->capacity + 1 >= 0x1000) {
             unsigned long long base = *(unsigned long long*)(buf - 8);
             if ((unsigned long long)(buf - base - 8) > 0x1f)
                 _invalid_parameter_noinfo_noreturn();
@@ -26,8 +26,8 @@ extern "C" void* sub_140125440(void* self) {
         }
         ((void (*)(void*))operator_delete_sized)(buf);
     }
-    p->unk10 = 0;
-    p->unk18 = 0xf;
+    p->length = 0;
+    p->capacity = 0xf;
     *(unsigned char*)p = 0;
     return self;
 }

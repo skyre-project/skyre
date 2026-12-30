@@ -26,7 +26,7 @@ namespace {
 // Struct_1409194a0_a1: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_1409194a0_a1 {
     unsigned char _pad_0[0x10];
-    void* unk10;  // 10
+    void* eventSinkTable;  // 10  src: GUESS (low)
     unsigned char _pad_18[0x10C];
     unsigned char unk124[0x4];  // 124  src: SHAPE (embedded object: address only)
 };
@@ -37,7 +37,7 @@ namespace {
 // Struct_1409194a0_p: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_1409194a0_p {
     unsigned char _pad_0[0x14];
-    int unk14;  // 14
+    int formId;  // 14  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_1409194a0_p) == 0x18, "Struct_1409194a0_p layout");
 }
@@ -288,7 +288,7 @@ char* CraftingSubMenus__ConstructibleObjectMenu::ConstructibleObjectMenu(long lo
     }
 
     *(void**)menuBase = vtbl_141973a60;
-    ((Struct_1409194a0_a1*)menuBase)->unk10 = vtbl_141973aa8;
+    ((Struct_1409194a0_a1*)menuBase)->eventSinkTable = vtbl_141973aa8;
 
     void* entryStore = menuBase + 0x100;
     new (entryStore) Sub100();
@@ -334,7 +334,7 @@ char* CraftingSubMenus__ConstructibleObjectMenu::ConstructibleObjectMenu(long lo
         Struct_1409194a0_p* p = (Struct_1409194a0_p*)m[0x112];
         if (p) {
             v = 0xF;
-            k = p->unk14;
+            k = p->formId;
             InsertMap(menuBase + 0x120, &k, &v, &entryStore);
         }
     }
@@ -346,7 +346,7 @@ char* CraftingSubMenus__ConstructibleObjectMenu::ConstructibleObjectMenu(long lo
         uint64_t p = m[idx]; \
         if (p) { \
             v = val_const; \
-            k = ((Struct_1409194a0_p*)p)->unk14; \
+            k = ((Struct_1409194a0_p*)p)->formId; \
             InsertMap(menuBase + 0x120, &k, &v, &entryStore); \
         } \
     }

@@ -5,7 +5,7 @@ namespace {
 // Struct_1401314f0_a2: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_1401314f0_a2 {
     unsigned char _pad_0[0x38];
-    void* unk38;                        // 38
+    void* impl;                        // 38  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_1401314f0_a2) == 0x40, "Struct_1401314f0_a2 layout");
 }
@@ -14,7 +14,7 @@ namespace {
 // Struct_1401314f0_p: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_1401314f0_p {
     unsigned char _pad_0[0x38];
-    void* unk38;                        // 38
+    void* impl;                        // 38  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_1401314f0_p) == 0x40, "Struct_1401314f0_p layout");
 }
@@ -27,9 +27,9 @@ extern "C" void sub_1401314f0(Struct_140131480* self, Struct_1401314f0_a2* val /
         std_vector_function_Emplace_reallocate((void*)self, (char*)p, val);
         return;
     }
-    p->unk38 = 0;
-    void** unk38 = (void**)val->unk38;
+    p->impl = 0;
+    void** unk38 = (void**)val->impl;
     if (unk38)
-        p->unk38 = (*(void* (**)(void*, void*))(*(char**)unk38))(unk38, p);
+        p->impl = (*(void* (**)(void*, void*))(*(char**)unk38))(unk38, p);
     *(char**)&self->end += 0x40;
 }

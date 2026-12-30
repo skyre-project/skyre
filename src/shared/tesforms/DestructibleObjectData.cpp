@@ -9,7 +9,7 @@ namespace {
 // Struct_1401d25e0_ref: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_1401d25e0_ref {
     char* unk00;                        // 00
-    int unk08;                          // 08
+    int refCount;                          // 08  src: GUESS (medium)
     unsigned char _pad_C[0x4];
 };
 static_assert(sizeof(Struct_1401d25e0_ref) == 0x10, "Struct_1401d25e0_ref layout");
@@ -20,7 +20,7 @@ namespace {
 // Struct_1401d25e0_item: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_1401d25e0_item {
     unsigned char _pad_0[0x20];
-    void* unk20;  // 20
+    void* replacementModel;  // 20  src: GUESS (low)
 };
 static_assert(sizeof(Struct_1401d25e0_item) == 0x28, "Struct_1401d25e0_item layout");
 }
@@ -38,7 +38,7 @@ long long DestructibleObjectData::Destruct_1401d25e0() {
     while (index < (unsigned)(list->numStages)) {
         Struct_1401d25e0_item* item = (Struct_1401d25e0_item*)*(char**)((char*)list->stagesArray + index * 8);  // src: GUESS (medium)
         if (item) {
-            char* obj = (char*)item->unk20;  // src: GUESS (medium)
+            char* obj = (char*)item->replacementModel;  // src: GUESS (medium)
             if (obj)
                 ((PolymorphicObject*)obj)->DeletingDtor(1);
             operator_delete_sized(item, 0x28);
@@ -52,7 +52,7 @@ long long DestructibleObjectData::Destruct_1401d25e0() {
     Struct_1401d25e0_ref* ref = (Struct_1401d25e0_ref*)list->preloadedReplacementModels;  // src: GUESS (medium)
     long long remaining = 0;  // src: GUESS (low)
     if (ref) {
-        remaining = (unsigned)_InterlockedExchangeAdd((volatile long*)&ref->unk08, -1);
+        remaining = (unsigned)_InterlockedExchangeAdd((volatile long*)&ref->refCount, -1);
         if ((int)remaining == 1)
             return (*(long long (**)(void*, int))(ref->unk00))(ref, 1);
     }

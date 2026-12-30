@@ -11,8 +11,8 @@ namespace {
 // Struct_141017790_unkA8_el: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_141017790_unkA8_el {
     unsigned char _pad_0[0x10];
-    int unk10;                          // 10
-    unsigned short unk14;               // 14
+    int ringSize;                          // 10  src: GUESS (medium)
+    unsigned short startPoint;               // 14  src: GUESS (medium)
     unsigned char _pad_16[0x12];
 };
 static_assert(sizeof(Struct_141017790_unkA8_el) == 0x28, "Struct_141017790_unkA8_el layout");
@@ -22,7 +22,7 @@ namespace {
 // Struct_141017790_geom: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_141017790_geom {
     unsigned char _pad_0[0x158];
-    char* unk158;  // 158
+    char* particleData;  // 158  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_141017790_geom) == 0x160, "Struct_141017790_geom layout");
 }
@@ -41,7 +41,7 @@ extern "C" void* sub_140fbe280(void* data, unsigned short idx, unsigned short su
 extern "C" void* BSStripPSysData_GetPointColor(void* data, unsigned short idx, unsigned short sub);  // 140fbe1b0
 
 extern "C" int* sub_141017790(i64 geom, Opaque_141017790_vtxOut* vtxOut, Opaque_141017790_idxOut* idxOut, int* vtxCount, int* idxCount) {
-    RibbonParticleData* particleData = (RibbonParticleData*)((Struct_141017790_geom*)geom)->unk158;  // src: GUESS (medium)
+    RibbonParticleData* particleData = (RibbonParticleData*)((Struct_141017790_geom*)geom)->particleData;  // src: GUESS (medium)
     unsigned int* vtxWrite = (unsigned int*)vtxOut;  // src: GUESS (medium)
     unsigned short* idxWrite = (unsigned short*)idxOut;  // src: GUESS (medium)
     bool hasPrevStrip = false;  // src: GUESS (medium)
@@ -66,7 +66,7 @@ extern "C" int* sub_141017790(i64 geom, Opaque_141017790_vtxOut* vtxOut, Opaque_
         float uCoord = 0.0f;  // src: GUESS (medium)
         float uStep = BSStripPSysData_GetTexCoordDelta((BSStripPSysData*)particleData, idx);  // src: GUESS (medium)
         unsigned short secondBase = (unsigned short)(nextVertex + 2);  // src: GUESS (medium)
-        unsigned short subPoint = ((Struct_141017790_unkA8_el*)particleData->unkA8)[(i64)idx].unk14;  // src: GUESS (medium)
+        unsigned short subPoint = ((Struct_141017790_unkA8_el*)particleData->unkA8)[(i64)idx].startPoint;  // src: GUESS (medium)
         vertTotal += (int)subCount * 4;
         for (unsigned long long remaining = subCount; remaining; --remaining) {
             unsigned int* pos = (unsigned int*)sub_140fbe250(particleData, idx, subPoint);  // src: GUESS (medium)
@@ -130,7 +130,7 @@ extern "C" int* sub_141017790(i64 geom, Opaque_141017790_vtxOut* vtxOut, Opaque_
             nextVertex = (unsigned short)(nextVertex + 4);
             idxWrite += 2;
             // advance to next sub-point on the ring, wrapping at the ring size
-            int ringSize = ((Struct_141017790_unkA8_el*)particleData->unkA8)[(i64)idx].unk10;  // src: GUESS (medium)
+            int ringSize = ((Struct_141017790_unkA8_el*)particleData->unkA8)[(i64)idx].ringSize;  // src: GUESS (medium)
             int wrapped = (int)((unsigned int)subPoint + 1) % ringSize;  // src: GUESS (medium)
             subPoint = (unsigned short)(wrapped < 0 ? wrapped + ringSize : wrapped);
         }

@@ -5,7 +5,7 @@
 namespace {
 // Struct_1414cd2d0_outIter: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_1414cd2d0_outIter {
-    void* unk00;  // 00
+    void* element;  // 00  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_1414cd2d0_outIter) == 0x8, "Struct_1414cd2d0_outIter layout");
 }
@@ -15,7 +15,7 @@ extern "C" void BSTArrayBase_MoveItems(void* self, void* base, int dstIdx, int s
 
 extern "C" void** sub_1414cd2d0(clib::BSTArray<void>* self /* src: GUESS (medium) */, Struct_1414cd2d0_outIter* outIter /* src: GUESS (medium) */, Struct_1414cd2d0_outIter* pos /* src: GUESS (medium) */) {
     char* begin = (char*)self->data;
-    long long index = ((long long)pos->unk00 - (long long)begin) >> 4;  // src: GUESS (medium) element index from byte offset / 16
+    long long index = ((long long)pos->element - (long long)begin) >> 4;  // src: GUESS (medium) element index from byte offset / 16
     int remaining = (int)self->size - (int)index - 1;  // src: GUESS (low) elements after the erased one
     int moveCount = ((unsigned)remaining < 1u) ? remaining : 1;  // src: GUESS (low) clamped tail length
     unsigned long long byteOff = (unsigned long long)(unsigned)index << 4;  // src: GUESS (medium) byte offset of erased element
@@ -23,9 +23,9 @@ extern "C" void** sub_1414cd2d0(clib::BSTArray<void>* self /* src: GUESS (medium
     BSTArrayBase_MoveItems(&self->size, self->data, index, (int)self->size - moveCount, moveCount, 16);
     // Count is decremented; a non-empty container yields the iterator at the same slot.
     if (--*(int*)&self->size != 0) {
-        outIter->unk00 = (char*)self->data + byteOff;
+        outIter->element = (char*)self->data + byteOff;
     } else {
-        outIter->unk00 = 0;
+        outIter->element = 0;
     }
     return (void**)outIter;  // src: GUESS (low)
 }

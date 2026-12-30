@@ -9,7 +9,7 @@ namespace {
 // Struct_14098eb30_base: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_14098eb30_base {
     unsigned char _pad_0[0x2A08];
-    int unk2A08;  // 2A08
+    int initThreadEpoch;  // 2A08  src: GUESS (medium)
     unsigned char _pad_2A0C[0x4];
 };
 static_assert(sizeof(Struct_14098eb30_base) == 0x2A10, "Struct_14098eb30_base layout");
@@ -39,7 +39,7 @@ void* MessageDataFactoryManager::GetSingleton() {
     unsigned int idx = g_tls_index;  // src: GUESS (high)
     Struct_14098eb30_base* base = (Struct_14098eb30_base*)*(char**)(tls + (unsigned long long)idx * 8);  // src: GUESS (medium)
     // Fast path: already initialized for this thread's generation.
-    if (MenuManager_FindOrCreateMenuRecord_guard <= base->unk2A08)
+    if (MenuManager_FindOrCreateMenuRecord_guard <= base->initThreadEpoch)
         return g_MessageDataFactoryManager_GetSingleton_data;
     crt_Init_thread_header(&MenuManager_FindOrCreateMenuRecord_guard);
     // Another thread finished initialization while we waited on the guard.

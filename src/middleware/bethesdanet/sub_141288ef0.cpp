@@ -5,8 +5,8 @@
 namespace {
 // Struct_141288ef0_self: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_141288ef0_self {
-    unsigned long long unk00;           // 00
-    unsigned int unk08;                 // 08
+    unsigned long long text;           // 00  src: GUESS (medium)
+    unsigned int textLength;                 // 08  src: GUESS (low)
     unsigned char _pad_C[0x4];
     unsigned char unk10[0x18];          // 10  src: SHAPE (embedded object: address only)
     unsigned char unk28[0x8];           // 28  src: SHAPE (embedded object: address only)
@@ -19,8 +19,8 @@ extern "C" void std_vector_0x20_vector_Copy(void* self, void* src);  // 14128883
 extern "C" char DAT_141b58020[];
 
 extern "C" void* sub_141288ef0(Struct_141288ef0_self* self, void** args) {
-    self->unk00 = 0;
-    self->unk08 = 0;
+    self->text = 0;
+    self->textLength = 0;
     const char* v = args[0] ? (const char*)args[0] : str_Empty_19;
     try {
         BSString_Set_0d710((BSStr*)self, v, 0);

@@ -8,7 +8,7 @@ namespace {
 // Struct_140d1dfd0_p: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_140d1dfd0_p {
     unsigned char _pad_0[0x20];
-    char* unk20;  // 20
+    char* objectInterface;  // 20  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_140d1dfd0_p) == 0x28, "Struct_140d1dfd0_p layout");
 }
@@ -35,12 +35,12 @@ namespace {
 // Struct_140d1dfd0_v15: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
 struct Struct_140d1dfd0_v15 {
     unsigned char _pad_0[0x10];
-    void* unk10;                        // 10
-    unsigned long long unk18;           // 18
-    unsigned long long unk20;           // 20
-    void* unk28;                        // 28
+    void* stackTop;                        // 10  src: GUESS (medium)
+    unsigned long long stackPageStart;           // 18  src: GUESS (medium)
+    unsigned long long stackPageEnd;           // 20  src: GUESS (low)
+    void* prevPageTop;                        // 28  src: GUESS (medium)
     unsigned char _pad_30[0xC0];
-    long long unkF0;  // F0
+    long long stringContext;  // F0  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_140d1dfd0_v15) == 0xF8, "Struct_140d1dfd0_v15 layout");
 }
@@ -57,10 +57,10 @@ extern "C" long long GASValue_ToObjectInterface(char* v, long long ctx);  // 140
 // locals: src: GUESS (confidence: medium) (named from their use)
 extern "C" void sub_140d1dfd0(GASExecutionContext* self) {
     Struct_140d1dfd0_v15* environment = (Struct_140d1dfd0_v15*)self->environment;
-    unsigned long long unk10 = (unsigned long long)environment->unk10;
+    unsigned long long unk10 = (unsigned long long)environment->stackTop;
     char* unk28 = (char*)(unk10 - 0x20);
-    if (unk10 <= environment->unk18)
-        unk28 = (char*)environment->unk28;
+    if (unk10 <= environment->stackPageStart)
+        unk28 = (char*)environment->prevPageTop;
     char buffer[48];
     char scratch[32];
     struct Out {
@@ -78,7 +78,7 @@ extern "C" void sub_140d1dfd0(GASExecutionContext* self) {
             if (targetIface) {
                 GASEnvironment* unk00 = (GASEnvironment*)self->environment;
                 scratch[0] = 0;
-                if ((*(unsigned char (**)(void*, long long, long long, char*))(((Struct_140d1dfd0_p*)s.p)->unk20 + 0x58))(
+                if ((*(unsigned char (**)(void*, long long, long long, char*))(((Struct_140d1dfd0_p*)s.p)->objectInterface + 0x58))(
                         (char*)(s.p + 0x20), (long long)&*(long long*)&unk00->StringContext_pContext, (long long)(*(int64_t*)&unk00->StringContext_pContext) + 0x278, scratch)) {
                     long long targetObject = GASValue_ToObject(scratch, (long long*)self->environment);
                     if ((*(unsigned char (**)(void*, long long, long long, unsigned char))(*(char**)targetIface + 0x90))(

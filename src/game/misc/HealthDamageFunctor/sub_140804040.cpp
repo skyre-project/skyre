@@ -9,9 +9,9 @@ namespace {
 // Struct_140804040_obj: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_140804040_obj {
     unsigned char _pad_0[0x60];
-    unsigned long long unk60;  // 60
+    unsigned long long parentCell;  // 60  src: GUESS (low) (field of Projectile)
     unsigned char _pad_68[0x38];
-    unsigned long long unkA0;           // A0
+    unsigned long long impacts;           // A0  src: GUESS (low) (field of Projectile)
     unsigned long long unkA8;           // A8
     unsigned char _pad_B0[0x124];
     unsigned int flags;  // 1D4  src: GUESS (low)
@@ -72,10 +72,10 @@ extern "C" void sub_140804040(HandleArr* handleArray /* src: GUESS (medium) */, 
             RefGuard ref;
             Projectile_Manager_Find(it, &ref.p);
             Struct_140804040_obj* obj = (Struct_140804040_obj*)ref.p;
-            if (obj && obj->unk60 != 0) {
+            if (obj && obj->parentCell != 0) {
                 uint32_t flags = obj->flags;
                 if (!TestBit(flags, 25) ||
-                    ((obj->unkA8 != 0 || obj->unkA0 != 0) && !TestBit(flags, 22))) {
+                    ((obj->unkA8 != 0 || obj->impacts != 0) && !TestBit(flags, 22))) {
                     remove = false;
                 } else {
                     remove = true;

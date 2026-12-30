@@ -15,7 +15,7 @@ namespace {
 // Struct_1407636f0_fallbackRefPtr: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_1407636f0_fallbackRefPtr {
     unsigned char _pad_0[0xC8];
-    unsigned int unkC8;  // C8
+    unsigned int lifeState;  // C8  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_1407636f0_fallbackRefPtr) == 0xCC, "Struct_1407636f0_fallbackRefPtr layout");
 }
@@ -24,7 +24,7 @@ namespace {
 // Struct_1407636f0_packagePtr: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_1407636f0_packagePtr {
     unsigned char _pad_0[0x58];
-    unsigned char unk58[0xD0];          // 58  src: SHAPE (embedded object: address only)
+    unsigned char pathingLocation[0xD0];          // 58  src: SHAPE (embedded object: address only); name src: GUESS (medium)
     unsigned int doorHandle;                // 128  src: GUESS (low)
     float targetX;                       // 12C  src: GUESS (low)
     float targetY;                       // 130  src: GUESS (low)
@@ -37,7 +37,7 @@ namespace {
 // Struct_1407636f0_subRefPtr: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_1407636f0_subRefPtr {
     unsigned char _pad_0[0xC8];
-    unsigned int unkC8;  // C8
+    unsigned int lifeState;  // C8  src: GUESS (medium)
     unsigned char _pad_CC[0x4];
 };
 static_assert(sizeof(Struct_1407636f0_subRefPtr) == 0xD0, "Struct_1407636f0_subRefPtr layout");
@@ -171,7 +171,7 @@ extern "C" void sub_1407636f0(float deltaTime /* src: GUESS (medium) */) {
         BSPointerHandleManagerInterface_GetSmartPointer_676c0(&subHandle, &subRef.p);
         Struct_1407636f0_subRefPtr* subRefPtr = (Struct_1407636f0_subRefPtr*)subRef.p;  // src: GUESS (medium)
         if (subRefPtr) {
-            unsigned int subFlags = subRefPtr->unkC8 & 0x1C0000;  // src: GUESS (medium)
+            unsigned int subFlags = subRefPtr->lifeState & 0x1C0000;  // src: GUESS (medium)
             if (subFlags != 0 && subFlags != 0x140000) {
                 sub_140763610();
             }
@@ -224,7 +224,7 @@ extern "C" void sub_1407636f0(float deltaTime /* src: GUESS (medium) */) {
                 if (pkgType3 == PathingRequestFlyOrbit_GetClassType()) {
                     NiPoint3 pos;
                     sub_1404f76b0((char*)packagePtr, (char*)&pos);
-                    PathingCell* wsPtr = (PathingCell*)(*(char**)BSPathingLocation_GetCell((char*)&packagePtr->unk58));  // src: GUESS (medium)
+                    PathingCell* wsPtr = (PathingCell*)(*(char**)BSPathingLocation_GetCell((char*)&packagePtr->pathingLocation));  // src: GUESS (medium)
                     SimpleRefGuard wsGuard;
                     wsGuard.p = (char*)wsPtr;
                     if (wsPtr) {
@@ -278,7 +278,7 @@ extern "C" void sub_1407636f0(float deltaTime /* src: GUESS (medium) */) {
             if (fallbackRefPtr) {
                 void* worldSpace1 = ((TESObjectREFR*)g_pPlayer)->GetWorldSpace();  // src: GUESS (medium)
                 if (fallbackRefPtr->GetWorldSpace() == worldSpace1) {
-                    unsigned int fallbackFlags = ((Struct_1407636f0_fallbackRefPtr*)fallbackRefPtr)->unkC8 & 0x1C0000;  // src: GUESS (medium)
+                    unsigned int fallbackFlags = ((Struct_1407636f0_fallbackRefPtr*)fallbackRefPtr)->lifeState & 0x1C0000;  // src: GUESS (medium)
                     if (fallbackFlags == 0 || fallbackFlags == 0x140000) {
                         targetX = fallbackRefPtr->data.location.x;
                         targetY = fallbackRefPtr->data.location.y;

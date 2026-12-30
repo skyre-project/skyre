@@ -5,8 +5,8 @@ namespace {
 // Struct_1413928b0_v3: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_1413928b0_v3 {
     char* unk00;                        // 00
-    int unk08;                          // 08
-    int unk0C;                          // 0C
+    int useCount;                          // 08  src: GUESS (medium)
+    int weakCount;                          // 0C  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_1413928b0_v3) == 0x10, "Struct_1413928b0_v3 layout");
 }
@@ -25,9 +25,9 @@ extern "C" void operator_delete_sized();  // 1415a743c
 extern "C" void* sub_1413928b0(Struct_1413928b0_self* self, char flag) {
     Struct_1413928b0_v3* controlBlock = (Struct_1413928b0_v3*)self->controlBlock;
     if (controlBlock) {
-        if (_InterlockedExchangeAdd((volatile long*)&controlBlock->unk08, -1) == 1) {
+        if (_InterlockedExchangeAdd((volatile long*)&controlBlock->useCount, -1) == 1) {
             (*(void (**)(void*))(controlBlock->unk00))(controlBlock);
-            if (_InterlockedExchangeAdd((volatile long*)&controlBlock->unk0C, -1) == 1)
+            if (_InterlockedExchangeAdd((volatile long*)&controlBlock->weakCount, -1) == 1)
                 (*(void (**)(void*))((controlBlock->unk00) + 8))(controlBlock);
         }
     }

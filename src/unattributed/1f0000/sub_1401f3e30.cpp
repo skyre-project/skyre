@@ -4,7 +4,7 @@ namespace {
 // Struct_1401f3e30_obj: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_1401f3e30_obj {
     unsigned char _pad_0[0x28];
-    unsigned long long unk28;  // 28
+    unsigned long long key;  // 28  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_1401f3e30_obj) == 0x30, "Struct_1401f3e30_obj layout");
 }
@@ -12,9 +12,9 @@ static_assert(sizeof(Struct_1401f3e30_obj) == 0x30, "Struct_1401f3e30_obj layout
 namespace {
 // Struct_1401f3e30_self: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_1401f3e30_self {
-    unsigned int unk00;  // 00
+    unsigned int insertCount;  // 00  src: GUESS (medium)
     unsigned char _pad_4[0xC];
-    unsigned char unk10[0x8];  // 10  src: SHAPE (embedded object: address only)
+    unsigned char lookupMap[0x8];  // 10  src: SHAPE (embedded object: address only); name src: GUESS (medium)
 };
 static_assert(sizeof(Struct_1401f3e30_self) == 0x18, "Struct_1401f3e30_self layout");
 }
@@ -28,7 +28,7 @@ extern "C" bool sub_1401f3e30(Struct_1401f3e30_self* self /* src: GUESS (medium)
     // Callee is declared with 3 params but receives a 4th (flag) through this cast.
     vfuncResult = (*(unsigned long long (**)(char*))(*(char**)obj + 0x20))((char*)obj);
     bool ok = HashMap_Set(  // src: GUESS (low)
-        &self->unk10, &obj->unk28, &vfuncResult, &flag);  // src: GUESS (medium)
-    ++self->unk00;  // bump counter at offset 0
+        &self->lookupMap, &obj->key, &vfuncResult, &flag);  // src: GUESS (medium)
+    ++self->insertCount;  // bump counter at offset 0
     return ok;  // src: GUESS (low)
 }

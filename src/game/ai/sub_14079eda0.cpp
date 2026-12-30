@@ -13,9 +13,9 @@ namespace {
 // Struct_14079eda0_self: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_14079eda0_self {
     unsigned char _pad_0[0x108];
-    unsigned char unk108[0x418];  // +108
-    unsigned char unk520[0x100];        // 520  src: SHAPE (embedded object: address only)
-    unsigned char unk620[0x8];          // 620  src: SHAPE (embedded object: address only)
+    unsigned char agentSet[0x418];  // +108  src: GUESS (low)
+    unsigned char stringBuffer[0x100];        // 520  src: SHAPE (embedded object: address only); name src: GUESS (medium)
+    unsigned char smallBuffer[0x8];          // 620  src: SHAPE (embedded object: address only); name src: GUESS (low)
 };
 static_assert(sizeof(Struct_14079eda0_self) == 0x628, "Struct_14079eda0_self layout");
 }
@@ -138,12 +138,12 @@ __forceinline void reg2(unsigned* out44 /* src: GUESS (medium) */, TempSlot& t, 
 
 extern "C" unsigned* sub_14079eda0(unsigned* self /* src: GUESS (medium) */) {
     self[0] = 0x80000000u;
-    BSTArrayBase_ctor((char*)&((Struct_14079eda0_self*)self)->unk108[0]);  // src: GUESS (low)
+    BSTArrayBase_ctor((char*)&((Struct_14079eda0_self*)self)->agentSet[0]);  // src: GUESS (low)
     unsigned* block44 = self + 0x44;  // src: GUESS (low)
     block44[0] = 0x80000000u;
     BSTArrayBase_ctor((char*)(block44 + 0x102));
 
-    char* buf520 = (char*)((Struct_14079eda0_self*)self)->unk520;  // src: GUESS (low)
+    char* buf520 = (char*)((Struct_14079eda0_self*)self)->stringBuffer;  // src: GUESS (low)
     if (buf520)
         g_Main_Shutdown_ptr_6 = buf520 - 0x520;
     else
@@ -185,7 +185,7 @@ extern "C" unsigned* sub_14079eda0(unsigned* self /* src: GUESS (medium) */) {
         } while (--rem);
     }
 
-    char* buf620 = (char*)((Struct_14079eda0_self*)self)->unk620;  // src: GUESS (low)
+    char* buf620 = (char*)((Struct_14079eda0_self*)self)->smallBuffer;  // src: GUESS (low)
     stream.s0 = vtbl_14192fac8;
     stream.s1 = buf620;
     stream.ptr = buf620;

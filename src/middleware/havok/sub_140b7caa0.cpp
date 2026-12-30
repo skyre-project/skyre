@@ -10,7 +10,7 @@ namespace {
 struct Struct_140b7caa0_self {
     unsigned char _pad_0[0x10];
     char* unk10;                        // 10
-    unsigned char unk18[0x8];           // 18  src: SHAPE (embedded object: address only)
+    unsigned char overlapListener[0x8];           // 18  src: SHAPE (embedded object: address only); name src: GUESS (medium)
 };
 static_assert(sizeof(Struct_140b7caa0_self) == 0x20, "Struct_140b7caa0_self layout");
 }
@@ -28,7 +28,7 @@ extern "C" long long sub_140b7caa0(hkpBroadPhaseBorder* self) {
         long long remaining = 6;
         world->removePhantomBatch(phantomBatch, 6);
         do {
-            hkpPhantom_removePhantomOverlapListener((void*)*phantomBatch, ((Struct_140b7caa0_self*)self)->unk18);
+            hkpPhantom_removePhantomOverlapListener((void*)*phantomBatch, ((Struct_140b7caa0_self*)self)->overlapListener);
             hkReferencedObject_RemoveReference((RefObj*)*phantomBatch);
             *phantomBatch++ = 0;
             --remaining;

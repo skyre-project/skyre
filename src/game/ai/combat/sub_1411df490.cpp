@@ -7,7 +7,7 @@ namespace {
 // Struct_1411df490_self: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_1411df490_self {
     unsigned char _pad_0[0x58];
-    unsigned char unk58[0x8];  // 58  src: SHAPE (embedded object: address only)
+    unsigned char entries[0x8];  // 58  src: SHAPE (embedded object: address only); name src: GUESS (low)
 };
 static_assert(sizeof(Struct_1411df490_self) == 0x60, "Struct_1411df490_self layout");
 }
@@ -25,9 +25,9 @@ namespace {
 // Struct_1411df490_arr: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_1411df490_arr {
     unsigned char _pad_0[0x8];
-    unsigned int unk08;  // 08
+    unsigned int capacity;  // 08  src: GUESS (medium)
     unsigned char _pad_C[0x4];
-    unsigned char unk10[0x8];  // 10  src: SHAPE (embedded object: address only)
+    unsigned char count[0x8];  // 10  src: SHAPE (embedded object: address only); name src: GUESS (medium)
 };
 static_assert(sizeof(Struct_1411df490_arr) == 0x18, "Struct_1411df490_arr layout");
 }
@@ -75,11 +75,11 @@ struct Elem {
 
 extern "C" unsigned sub_1411df490(Struct_1411df490_self* self /* src: GUESS (medium) owner object */, const Elem* elem /* src: GUESS (medium) element being pushed */) {
     TagScope tag(0x4C);  // scoped TLS alloc tag for this push
-    Struct_1411df490_arr* arr = (Struct_1411df490_arr*)&self->unk58;  // src: GUESS (medium) BSTArray lives at +0x58
+    Struct_1411df490_arr* arr = (Struct_1411df490_arr*)&self->entries;  // src: GUESS (medium) BSTArray lives at +0x58
     unsigned idx;  // src: GUESS (medium) slot index returned by ReserveSlot
     {
         FunctorGuard fg(((char*)arr));  // src: GUESS (medium) allocator functor bound to the array
-        idx = BSTArrayBase_AddUninitialized(&arr->unk10, &fg.f, arr->unk08, 0x10);
+        idx = BSTArrayBase_AddUninitialized(&arr->count, &fg.f, arr->capacity, 0x10);
     }
     if (idx != 0xFFFFFFFFu) {
         Elem* dst = (Elem*)(*(char**)arr + ((uint64_t)idx << 4));  // src: GUESS (medium) destination slot in the array

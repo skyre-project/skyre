@@ -6,8 +6,8 @@ namespace {
 // Struct_140b3fe80_a1: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_140b3fe80_a1 {
     unsigned char _pad_0[0x28];
-    char* unk28;                        // 28
-    int unk30;                          // 30
+    char* childFilters;                        // 28  src: GUESS (medium)
+    int childCount;                          // 30  src: GUESS (medium)
     unsigned char _pad_34[0x4];
 };
 static_assert(sizeof(Struct_140b3fe80_a1) == 0x38, "Struct_140b3fe80_a1 layout");
@@ -24,7 +24,7 @@ static_assert(sizeof(Struct_140b3fe80_v14) == 0x28, "Struct_140b3fe80_v14 layout
 typedef unsigned char* (*sub_140b3fe80_fn)(void*, char*, void*, void*, void*, int);
 
 extern "C" unsigned char* sub_140b3fe80(Struct_140b3fe80_a1* self, unsigned char* out /* src: GUESS (medium) */, void* collectionBodyA /* src: GUESS (medium) */, void* a4, void* container, int key) {
-    int lastIndex = self->unk30 - 1;
+    int lastIndex = self->childCount - 1;
     long long remaining = lastIndex;
     if (lastIndex < 0) {
         *out = 1;
@@ -32,7 +32,7 @@ extern "C" unsigned char* sub_140b3fe80(Struct_140b3fe80_a1* self, unsigned char
     }
     char enabledStorage;
     while (1) {
-        Struct_140b3fe80_v14* childFilter = (Struct_140b3fe80_v14*)((char**)self->unk28)[remaining];
+        Struct_140b3fe80_v14* childFilter = (Struct_140b3fe80_v14*)((char**)self->childFilters)[remaining];
         unsigned char* r = (*(unsigned char* (**)(void*, char*, void*, void*, void*, int))(childFilter->unk20))(&childFilter->unk20, &enabledStorage, collectionBodyA, a4, container, key);
         if (!*r)
             break;

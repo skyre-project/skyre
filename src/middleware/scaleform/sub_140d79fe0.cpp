@@ -9,7 +9,7 @@ namespace {
 struct Struct_140d79fe0_a2 {
     unsigned char _pad_0[0x10];
     unsigned long long unk10;           // 10
-    void* unk18;                        // 18
+    void* params;                        // 18  src: GUESS (low)
 };
 static_assert(sizeof(Struct_140d79fe0_a2) == 0x20, "Struct_140d79fe0_a2 layout");
 }
@@ -19,7 +19,7 @@ namespace {
 struct Struct_140d79fe0_o {
     unsigned char _pad_0[0x10];
     unsigned long long unk10;           // 10
-    void* unk18;                        // 18
+    void* params;                        // 18  src: GUESS (low)
 };
 static_assert(sizeof(Struct_140d79fe0_o) == 0x20, "Struct_140d79fe0_o layout");
 }
@@ -34,8 +34,8 @@ extern "C" bool sub_140d79fe0(void* self, Struct_140d79fe0_a2* cacheRec /* src: 
     if (self != key->obj) return false;
     Struct_140d79fe0_o* o = (Struct_140d79fe0_o*)key->arg;
     if (cacheRec->unk10 != o->unk10) return false;
-    const unsigned long long* q = (const unsigned long long*)o->unk18;
-    const unsigned long long* p = (const unsigned long long*)cacheRec->unk18;
+    const unsigned long long* q = (const unsigned long long*)o->params;
+    const unsigned long long* p = (const unsigned long long*)cacheRec->params;
     for (int i = 2; i <= 10; ++i)  // byte offsets 0x10 .. 0x50
         if (p[i] != q[i]) return false;
     return true;

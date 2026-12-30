@@ -8,7 +8,7 @@ namespace {
 // Struct_1405f7ea0_refObj: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_1405f7ea0_refObj {
     unsigned char _pad_0[0x8];
-    unsigned char unk08[0x8];  // 08  src: SHAPE (embedded object: address only)
+    unsigned char refCount[0x8];  // 08  src: SHAPE (embedded object: address only); name src: GUESS (medium)
 };
 static_assert(sizeof(Struct_1405f7ea0_refObj) == 0x10, "Struct_1405f7ea0_refObj layout");
 }
@@ -17,7 +17,7 @@ namespace {
 // Struct_1405f7ea0_self: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_1405f7ea0_self {
     unsigned char _pad_0[0x8];
-    unsigned char unk08[0x8];  // 08  src: SHAPE (embedded object: address only)
+    unsigned char lock[0x8];  // 08  src: SHAPE (embedded object: address only); name src: GUESS (medium)
 };
 static_assert(sizeof(Struct_1405f7ea0_self) == 0x10, "Struct_1405f7ea0_self layout");
 }
@@ -28,7 +28,7 @@ struct Opaque_1405f7ea0_refObj;
 namespace {
 // Struct_1405f7ea0_pair: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
 struct Struct_1405f7ea0_pair {
-    void* unk00;                        // 00
+    void* response;                        // 00  src: GUESS (medium)
     void* refObjToRelease;                        // 08  src: GUESS (low)
 };
 static_assert(sizeof(Struct_1405f7ea0_pair) == 0x10, "Struct_1405f7ea0_pair layout");
@@ -38,7 +38,7 @@ static_assert(sizeof(Struct_1405f7ea0_pair) == 0x10, "Struct_1405f7ea0_pair layo
 extern "C" long long sub_1405fce10(void* srcShared, void* listHead);
 
 extern "C" void sub_1405f7ea0(Struct_1405f7ea0_self* self /* src: GUESS (low) */, Struct_1405f7ea0_pair* pair /* src: GUESS (medium) */) {
-    CRITICAL_SECTION* lock = (CRITICAL_SECTION*)&self->unk08;  // src: GUESS (medium) lock lives at +8
+    CRITICAL_SECTION* lock = (CRITICAL_SECTION*)&self->lock;  // src: GUESS (medium) lock lives at +8
     CRITICAL_SECTION* lockCopy = lock;  // src: GUESS (medium) kept for the leave call
     EnterCriticalSection(lockCopy);
     union {
@@ -48,11 +48,11 @@ extern "C" void sub_1405f7ea0(Struct_1405f7ea0_self* self /* src: GUESS (low) */
     pairCopy.x = _mm_setzero_si128();
     Opaque_1405f7ea0_refObj* refObj = (Opaque_1405f7ea0_refObj*)pair->refObjToRelease;  // src: GUESS (medium) refcounted object
     if (refObj) {
-        _InterlockedIncrement((volatile long*)((Struct_1405f7ea0_refObj*)refObj)->unk08);  // AddRef
+        _InterlockedIncrement((volatile long*)((Struct_1405f7ea0_refObj*)refObj)->refCount);  // AddRef
         refObj = (Opaque_1405f7ea0_refObj*)pair->refObjToRelease;
         lock = lockCopy;
     }
-    pairCopy.p[0] = pair->unk00;
+    pairCopy.p[0] = pair->response;
     pairCopy.p[1] = refObj;
     sub_1405fce10(&pairCopy, self);
     if (lock)

@@ -44,10 +44,10 @@ struct Struct_14143ef80_vtbl {
 struct Struct_14143ef80_self {
     Struct_14143ef80_vtbl* vtbl;  // 00
     unsigned char _pad_8[0x23028 - 0x8];
-    Struct_14143ef80_pending* unk23028;  // 23028  // src: GUESS (confidence: medium) (pending request, handed out at the end)
+    Struct_14143ef80_pending* callback;  // 23028  // src: GUESS (confidence: medium) (pending request, handed out at the end); name src: GUESS (medium)
 };
 static_assert(sizeof(Struct_14143ef80_self) == 0x23030, "Struct_14143ef80_self layout");
-static_assert(offsetof(Struct_14143ef80_self, unk23028) == 0x23028, "unk23028");
+static_assert(offsetof(Struct_14143ef80_self, callback) == 0x23028, "unk23028");
 
 // the returned owning pointer: object plus deleter; src: SHAPE
 struct Struct_14143ef80_result {
@@ -152,7 +152,7 @@ extern "C" Struct_14143ef80_result* sub_14143ef80(Struct_14143ef80_self* self /*
     }
 
     // Hand the list to the pending request, dropping what it held before.
-    Struct_14143ef80_pending* pending = self->unk23028;
+    Struct_14143ef80_pending* pending = self->callback;
     void (*oldDeleter)(void*) = pending->unk88;
     pending->unk88 = (void (*)(void*))Delete_FixedVector_3cb30;
     void* oldData = pending->list;
@@ -160,10 +160,10 @@ extern "C" Struct_14143ef80_result* sub_14143ef80(Struct_14143ef80_self* self /*
     if (oldDeleter)
         oldDeleter(oldData);
     pending->hasResult = 1;
-    self->unk23028->resultCode = status;
+    self->callback->resultCode = status;
 
-    Struct_14143ef80_pending* taken = self->unk23028;
-    self->unk23028 = nullptr;
+    Struct_14143ef80_pending* taken = self->callback;
+    self->callback = nullptr;
     result->operation = taken;
     result->operationDeleter = (void*)bnet_DeleteObject_09e30;
     // the emptied holder's destructor still runs the old deleter, on null

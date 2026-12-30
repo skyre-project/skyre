@@ -10,7 +10,7 @@ namespace {
 // Struct_1403e9050_heldRef: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_1403e9050_heldRef {
     unsigned char _pad_0[0x10];
-    unsigned char unk10[0x8];  // 10  src: SHAPE (embedded object: address only)
+    unsigned char clipData[0x8];  // 10  src: SHAPE (embedded object: address only); name src: GUESS (low)
 };
 static_assert(sizeof(Struct_1403e9050_heldRef) == 0x18, "Struct_1403e9050_heldRef layout");
 }
@@ -19,7 +19,7 @@ namespace {
 // Struct_1403e9050_self: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_1403e9050_self {
     unsigned char _pad_0[0x248];
-    unsigned long long unk248;  // 248
+    unsigned long long projectNames;  // 248  src: GUESS (low)
 };
 static_assert(sizeof(Struct_1403e9050_self) == 0x250, "Struct_1403e9050_self layout");
 }
@@ -27,7 +27,7 @@ static_assert(sizeof(Struct_1403e9050_self) == 0x250, "Struct_1403e9050_self lay
 namespace {
 // Struct_1403e9050_slot: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
 struct Struct_1403e9050_slot {
-    unsigned long long unk00;           // 00
+    unsigned long long key;           // 00  src: GUESS (medium)
     unsigned long long entryValue;           // 08  src: GUESS (low)
     unsigned long long next;           // 10  src: GUESS (medium)
 };
@@ -49,7 +49,7 @@ struct RefGuard {
 }  // namespace
 
 extern "C" void sub_1403e9050(Struct_1403e9050_self* self /* src: GUESS (high) (object whose +0x248 holds the key pair) */) {
-    unsigned long long* keys = &self->unk248;
+    unsigned long long* keys = &self->projectNames;
     s64 count = 2;
     do {
         AnimationClipDataSingleton* hashTable = (AnimationClipDataSingleton*)g_pAnimationClipDataSingleton;  // src: GUESS (medium) (global hash table, buckets at +0x38)
@@ -62,7 +62,7 @@ extern "C" void sub_1403e9050(Struct_1403e9050_self* self /* src: GUESS (high) (
             unsigned mask = hashTable->clipGeneratorData.capacity - 1;
             Struct_1403e9050_slot* slot = (Struct_1403e9050_slot*)(entries + 0x18ULL * (hash & mask));
             if (slot->next) {
-                while (slot->unk00 != *keys) {
+                while (slot->key != *keys) {
                     slot = (Struct_1403e9050_slot*)slot->next;
                     if ((unsigned long long*)slot == (unsigned long long*)hashTable->clipGeneratorData.sentinel)
                         goto next_iter;
@@ -75,7 +75,7 @@ extern "C" void sub_1403e9050(Struct_1403e9050_self* self /* src: GUESS (high) (
                     ReleaseAnimationProjectData(nullptr);
                 }
                 char dummy;
-                sub_1403ea820(&heldRef->unk10, &dummy);
+                sub_1403ea820(&heldRef->clipData, &dummy);
             }
         }
     next_iter:

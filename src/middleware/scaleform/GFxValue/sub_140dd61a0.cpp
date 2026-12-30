@@ -8,7 +8,7 @@ namespace {
 // Struct_140dd61a0_arr: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_140dd61a0_arr {
     unsigned char _pad_0[0x8];
-    unsigned long long unk08;  // 08
+    unsigned long long count;  // 08  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_140dd61a0_arr) == 0x10, "Struct_140dd61a0_arr layout");
 }
@@ -17,9 +17,9 @@ namespace {
 // Struct_140dd61a0_b: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_140dd61a0_b {
     unsigned char _pad_0[0x8];
-    char* unk08;                        // 08
-    unsigned char unk10[0x8];           // 10  src: SHAPE (embedded object: address only)
-    char* unk18;                        // 18
+    char* next;                        // 08  src: GUESS (medium)
+    unsigned char refCount[0x8];           // 10  src: SHAPE (embedded object: address only); name src: GUESS (medium)
+    char* prev;                        // 18  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_140dd61a0_b) == 0x20, "Struct_140dd61a0_b layout");
 }
@@ -35,13 +35,13 @@ extern "C" char sub_140dd61a0(Struct_140d84db0* objectBase /* src: GUESS (medium
     GASFunctionRefBase_ForEachChild_GC_159d0((char**)&objectBase->innerConstructor, (char*)collector);
     Struct_140dd61a0_arr* arr = (Struct_140dd61a0_arr*)objectBase->interfaces;
     if (!arr) return 0;
-    unsigned long long n = arr->unk08;
+    unsigned long long n = arr->count;
     if (!n) return 0;
     for (unsigned long long i = 0; i < n; ++i) {
         char* arr2 = objectBase->interfaces;
         Struct_140dd61a0_b* b = (Struct_140dd61a0_b*)((char**)(*(char**)arr2))[i];
         if (!b) continue;
-        unsigned* rc = (unsigned*)&b->unk10;
+        unsigned* rc = (unsigned*)&b->refCount;
         --*rc;
         if (*rc & 0x3ffffff) {
             GRefCountBaseGC_323_ReleaseInternal((char*)b);
@@ -51,8 +51,8 @@ extern "C" char sub_140dd61a0(Struct_140d84db0* objectBase /* src: GUESS (medium
             unsigned v = *rc;
             if (((v >> 0x1b) & 1) == 0) {
                 GRefCountBaseGC_323* head = collector->pLastPtr;
-                b->unk18 = (char*)head->pNext->pPrev;
-                b->unk08 = (char*)collector->pLastPtr->pNext;
+                b->prev = (char*)head->pNext->pPrev;
+                b->next = (char*)collector->pLastPtr->pNext;
                 *(char**)&((GRefCountBaseGC_323*)((char*)collector->pLastPtr->pNext))->pPrev = (char*)b;
                 *(char**)&collector->pLastPtr->pNext = (char*)b;
                 collector->pLastPtr = (GRefCountBaseGC_323*)b;

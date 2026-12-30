@@ -155,7 +155,7 @@ namespace {
 struct Struct_1408ce940_dstRc {
     char* unk00;  // 00
     unsigned char _pad_8[0x78];
-    int unk80;  // 80
+    int refCount;  // 80  src: GUESS (medium)
     unsigned char _pad_84[0x4];
 };
 static_assert(sizeof(Struct_1408ce940_dstRc) == 0x88, "Struct_1408ce940_dstRc layout");
@@ -164,7 +164,7 @@ namespace {
 // Struct_1408ce940_srcRc: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_1408ce940_srcRc {
     unsigned char _pad_0[0x80];
-    int unk80;  // 80
+    int refCount;  // 80  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_1408ce940_srcRc) == 0x84, "Struct_1408ce940_srcRc layout");
 }
@@ -174,7 +174,7 @@ namespace {
 // Struct_1408cfb00_tlsBlock: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_1408cfb00_tlsBlock {
     unsigned char _pad_0[0x2A08];
-    int unk2A08;  // 2A08
+    int initThreadEpoch;  // 2A08  src: GUESS (medium)
     unsigned char _pad_2A0C[0x4];
 };
 static_assert(sizeof(Struct_1408cfb00_tlsBlock) == 0x2A10, "Struct_1408cfb00_tlsBlock layout");
@@ -333,9 +333,9 @@ char* CombatPathingGoalPolicySearchWander::sub_1408ce940(void* src__p) {
     Struct_1408ce940_dstRc* dstRc = (Struct_1408ce940_dstRc*)dst->searchVolume;  // src: GUESS (medium)
     if ((char*)srcRc != (char*)dstRc) {
         if (srcRc)
-            _InterlockedIncrement((volatile long*)&srcRc->unk80);
+            _InterlockedIncrement((volatile long*)&srcRc->refCount);
         dst->searchVolume = srcRc;
-        if (dstRc && _InterlockedExchangeAdd((volatile long*)&dstRc->unk80, neg) == 1)
+        if (dstRc && _InterlockedExchangeAdd((volatile long*)&dstRc->refCount, neg) == 1)
             ((PolymorphicObject*)dstRc)->DeletingDtor(1);
     }
     dst->unk10 = src->unk10;
@@ -365,7 +365,7 @@ int CombatPathingGoalPolicySearchWander::GetClassType() {
         char* tlsSlots = (char*)__readgsqword(0x58);  // src: GUESS (high) (gs:0x58 is the TLS slot array)
         Struct_1408cfb00_tlsBlock* tlsBlock = (Struct_1408cfb00_tlsBlock*)*(char**)(tlsSlots + (unsigned long long)(unsigned)g_tls_index * 8);  // src: GUESS (medium) (per-thread block for this module)
         // Fast path: the per-thread generation already covers the guard.
-        if (CombatPathingGoalPolicySearchWander_GetClassType_guard <= tlsBlock->unk2A08)
+        if (CombatPathingGoalPolicySearchWander_GetClassType_guard <= tlsBlock->initThreadEpoch)
             return CombatPathingGoalPolicySearchWander_GetClassType_static_int;
         crt_Init_thread_header(&CombatPathingGoalPolicySearchWander_GetClassType_guard);
         if (CombatPathingGoalPolicySearchWander_GetClassType_guard != -1)

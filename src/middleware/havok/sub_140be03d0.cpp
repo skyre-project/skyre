@@ -14,7 +14,7 @@ namespace {
 // Struct_140be03d0_unk00: the fields this code uses; src: SHAPE (2 accesses, class not known)
 struct Struct_140be03d0_unk00 {
     unsigned char _pad_0[0x50];
-    void* unk50;  // 50
+    void* node;  // 50  src: GUESS (medium)
 };
 }
 
@@ -22,8 +22,8 @@ namespace {
 // Struct_140be03d0_k: the part of an object this function uses, size is the step of its loop; src: SHAPE (a view, class not known)
 struct Struct_140be03d0_k {
     unsigned char _pad_0[0x18];
-    char unk18;                         // 18
-    char unk19;                         // 19
+    char isRelativeToEnd;                         // 18  src: GUESS (medium)
+    char isAcyclic;                         // 19  src: GUESS (low)
     unsigned char _pad_1A[0x6];
 };
 static_assert(sizeof(Struct_140be03d0_k) == 0x20, "Struct_140be03d0_k layout");
@@ -44,12 +44,12 @@ extern "C" float sub_140be03d0(hkbBehaviorGraph* self) {
     if (0 < (int)((long long*)arr)[1]) {
         long long off = 0;
         do {
-            void* o = ((Struct_140be03d0_unk00*)((char*)arr->nodes + off))->unk50;
+            void* o = ((Struct_140be03d0_unk00*)((char*)arr->nodes + off))->node;
             long long t = 0;
             if (o != 0) t = ((long long (*)(void*))(*(void***)o)[1])(o);
             long long expect = GetHkbClipGeneratorClass();
             if (t == expect) {
-                hkbClipGenerator* d = (hkbClipGenerator*)hkbBehaviorGraph_getNodeClone_ce3b0(self, ((Struct_140be03d0_unk00*)((char*)arr->nodes + off))->unk50);
+                hkbClipGenerator* d = (hkbClipGenerator*)hkbBehaviorGraph_getNodeClone_ce3b0(self, ((Struct_140be03d0_unk00*)((char*)arr->nodes + off))->node);
                 if (d != 0 && d->triggers != nullptr && *(int*)&d->triggers->triggers.size != 0) {
                     float cur = d->playbackSpeed;
                     float len = hkbClipGenerator_getDurationLocalTime(d);
@@ -68,8 +68,8 @@ extern "C" float sub_140be03d0(hkbBehaviorGraph* self) {
                         Struct_140be03d0_k* k = (Struct_140be03d0_k*)tbl->triggers.data;
                         for (long long j = 0; j < n; j++, ++k) {
                             float v = *(float*)k;
-                            if (k->unk19 == 0) {
-                                if (k->unk18 != 0) v = v + len;
+                            if (k->isAcyclic == 0) {
+                                if (k->isRelativeToEnd != 0) v = v + len;
                                 v = mn(mx(v, 0.0f), len);
                             }
                             if (v < split) {

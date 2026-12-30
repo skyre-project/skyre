@@ -8,11 +8,11 @@ namespace {
 // Struct_140e00fc0_a2: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
 struct Struct_140e00fc0_a2 {
     unsigned char _pad_0[0x4];
-    unsigned int unk04;                 // 04
+    unsigned int eventType;                 // 04  src: GUESS (low)
     unsigned int message;                 // 08  src: GUESS (low)
     unsigned char _pad_C[0x4];
-    unsigned long long unk10;           // 10
-    unsigned long long unk18;           // 18
+    unsigned long long wParam;           // 10  src: GUESS (medium)
+    unsigned long long lParam;           // 18  src: GUESS (medium)
     unsigned long long hwnd;           // 20  src: GUESS (low)
 };
 static_assert(sizeof(Struct_140e00fc0_a2) == 0x28, "Struct_140e00fc0_a2 layout");
@@ -48,7 +48,7 @@ extern "C" unsigned int sub_140e00fc0(GFxMovieRoot* movieRoot /* src: GUESS (med
         return 0;
     }
 
-    if (imeEvent->unk04 == 1)
+    if (imeEvent->eventType == 1)
         return 0;
 
     uint64_t hwnd = imeEvent->hwnd;
@@ -111,8 +111,8 @@ extern "C" unsigned int sub_140e00fc0(GFxMovieRoot* movieRoot /* src: GUESS (med
             ++tf->refCount;
             tf = ch;
             if ((*reinterpret_cast<uint8_t (**)(RefObj*)>(reinterpret_cast<uintptr_t>(tf->vtable) + 0x328))(tf)) {
-                uint64_t lParam = imeEvent->unk18;
-                uint64_t wParam = imeEvent->unk10;
+                uint64_t lParam = imeEvent->lParam;
+                uint64_t wParam = imeEvent->wParam;
                 if ((lParam & 0x800) != 0) {
                     typedef uint64_t (*ImmGetContextFn)(uint64_t);
                     typedef int32_t (*ImmGetCompositionStringWFn)(uint64_t, uint32_t, wchar_t*, uint32_t);

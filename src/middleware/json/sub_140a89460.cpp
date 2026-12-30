@@ -6,8 +6,8 @@ namespace {
 // Struct_140a89460_a4: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_140a89460_a4 {
     unsigned char _pad_0[0x18];
-    unsigned long long unk18;           // 18
-    unsigned long long unk20;           // 20
+    unsigned long long offsetStart;           // 18  src: GUESS (medium)
+    unsigned long long offsetLimit;           // 20  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_140a89460_a4) == 0x28, "Struct_140a89460_a4 layout");
 }
@@ -28,8 +28,8 @@ namespace {
 // Struct_140a89460_a2: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
 struct Struct_140a89460_a2 {
     unsigned char _pad_0[0x18];
-    unsigned long long unk18;           // 18
-    unsigned long long unk20;           // 20
+    unsigned long long offsetStart;           // 18  src: GUESS (medium)
+    unsigned long long offsetLimit;           // 20  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_140a89460_a2) == 0x28, "Struct_140a89460_a2 layout");
 }
@@ -64,11 +64,11 @@ extern "C" void _invalid_parameter_noinfo_noreturn();
 extern "C" char sub_140a89460(Struct_140a89460_a1* self /* src: GUESS (medium) */, Struct_140a89460_a2* value /* src: GUESS (low) */, Str* object /* src: GUESS (low) */, Struct_140a89460_a4* extraValue /* src: GUESS (medium) */) {
     unsigned long long base = self->begin;
     unsigned long long avail = self->end - base;
-    unsigned long long unk18 = value->unk18;
+    unsigned long long unk18 = value->offsetStart;
     if (unk18 > avail)
         return 0;
-    unsigned long long unk20 = value->unk20;
-    if (unk20 > avail || extraValue->unk20 > avail)
+    unsigned long long unk20 = value->offsetLimit;
+    if (unk20 > avail || extraValue->offsetLimit > avail)
         return 0;
     Rng rng;
     rng.kind = 0xD;
@@ -86,7 +86,7 @@ extern "C" char sub_140a89460(Struct_140a89460_a1* self /* src: GUESS (medium) *
         std_string_assign_0d1b0((long long*)&blk.s, p, object->size);
         base = self->begin;
     }
-    blk.v18 = base + extraValue->unk18;
+    blk.v18 = base + extraValue->offsetStart;
     std_deque_Json_Reader_ErrorInfo_push_back((char*)&self->errors, &blk);
     if (blk.s.cap >= 0x10) {
         unsigned long long p = (unsigned long long)blk.s.ptr;

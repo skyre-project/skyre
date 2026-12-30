@@ -12,7 +12,7 @@ namespace {
 // Struct_1415d4b10_DAT_1420db6f0: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_1415d4b10_DAT_1420db6f0 {
     unsigned char _pad_0[0x8];
-    int unk08;  // 08
+    int offsetX;  // 08  src: GUESS (low)
 };
 static_assert(sizeof(Struct_1415d4b10_DAT_1420db6f0) == 0xC, "Struct_1415d4b10_DAT_1420db6f0 layout");
 }
@@ -23,7 +23,7 @@ struct Struct_1415d4b10_initParams {
     float widthF;                        // 18  src: GUESS (low)
     float heightI;                        // 1C  src: GUESS (low)
     unsigned char _pad_20[0x4];
-    unsigned int unk24;  // 24
+    unsigned int uiMode;  // 24  src: GUESS (low)
 };
 static_assert(sizeof(Struct_1415d4b10_initParams) == 0x28, "Struct_1415d4b10_initParams layout");
 }
@@ -84,7 +84,7 @@ extern "C" void* sub_1415d4b10(long long unusedCtx /* src: GUESS (low) */, Struc
         *(int*)g_MenuManager_UpdateViewportLayout_int = 0;
         if ((float)((int)widthF / heightI) >= 2.0f) {
             *(int*)g_MenuManager_UpdateViewportLayout_vector_2 = (int)(float)((float)heightI * 1.7777778f);
-            ((Struct_1415d4b10_DAT_1420db6f0*)g_MenuManager_UpdateViewportLayout_vector)->unk08 = 0;
+            ((Struct_1415d4b10_DAT_1420db6f0*)g_MenuManager_UpdateViewportLayout_vector)->offsetX = 0;
             __m128 shufD = _mm_shuffle_ps(shufC, shufC, 0xD2);  // src: GUESS (low)
             shufD.m128_f32[0] = (float)(*(int*)g_MenuManager_UpdateViewportLayout_vector_2) * 0.00026041668f;
             __m128 shufE = _mm_shuffle_ps(shufD, shufD, 0x27);  // src: GUESS (low)
@@ -102,11 +102,11 @@ extern "C" void* sub_1415d4b10(long long unusedCtx /* src: GUESS (low) */, Struc
             MemoryManager_Instance_cbuffer.OneTimeInit((volatile int*)MemoryManager_Instance_uiinitFence);
         void* allocObj = MemoryManager_Allocate_size_align_aligned(&MemoryManager_Instance_cbuffer, 0xE8u, 0, false);  // src: GUESS (medium) (0xE8 UI object from MM)
         if (allocObj) {
-            allocObj = UI_Manager_ctor(allocObj, initParams->unk24);  // src: GUESS (low)
+            allocObj = UI_Manager_ctor(allocObj, initParams->uiMode);  // src: GUESS (low)
             heapPtr = (long long)allocObj;
         }
         *(long long*)g_MemoryManager_Shutdown_bb9b0_pGlobalMgr = heapPtr;
-        if ((int)initParams->unk24 == 2)
+        if ((int)initParams->uiMode == 2)
             return (void*)UIManager_Refresh();
         return allocObj;  // src: GUESS (low)
     } catch (...) {

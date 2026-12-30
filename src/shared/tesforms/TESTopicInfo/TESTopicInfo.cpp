@@ -35,7 +35,7 @@ static_assert(sizeof(Struct_1403f22c0_node) == 0x10, "Struct_1403f22c0_node layo
 namespace {
 // Struct_1403f1b90_bucket: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
 struct Struct_1403f1b90_bucket {
-    void* unk00;                        // 00
+    void* key;                        // 00  src: GUESS (medium)
     unsigned long long ref;           // 08  src: GUESS (low)
     void* next;                        // 10  src: GUESS (medium)
 };
@@ -432,7 +432,7 @@ void TESTopicInfo::InitItemImpl() {
         if (g_TESTopicInfo_InitItemImpl_ptr_3) {
             Struct_1403f1b90_bucket* bucket = &((Struct_1403f1b90_bucket*)g_TESTopicInfo_InitItemImpl_ptr_3)[(hashKey & (g_TESTopicInfo_InitItemImpl_int - 1))];  // src: GUESS (low)
             if (bucket->next) {
-                while ((char*)bucket->unk00 != (char*)this) {
+                while ((char*)bucket->key != (char*)this) {
                     bucket = (Struct_1403f1b90_bucket*)bucket->next;
                     if ((char*)bucket == (char*)g_TESTopicInfo_InitItemImpl_ptr_2)
                         goto LABEL_9;
@@ -576,7 +576,7 @@ void TESTopicInfo::InitItemImpl() {
         if (g_pEntry_2) {
             Struct_1403f1b90_bucket* bucket2 = &((Struct_1403f1b90_bucket*)g_pEntry_2)[(hashKey2 & (g_TESTopicInfo_KillSDM_int - 1))];  // src: GUESS (low)
             if (bucket2->next) {
-                while ((char*)bucket2->unk00 != (char*)this) {
+                while ((char*)bucket2->key != (char*)this) {
                     bucket2 = (Struct_1403f1b90_bucket*)bucket2->next;
                     if ((char*)bucket2 == (char*)g_pEntry)
                         goto LABEL_64;
@@ -612,7 +612,7 @@ void TESTopicInfo::InitItemImpl() {
     if (g_TESTopicInfo_ptr) {
         Struct_1403f1b90_bucket* bucket3 = &((Struct_1403f1b90_bucket*)g_TESTopicInfo_ptr)[(hashKey3 & (g_TESTopicInfo_int - 1))];  // src: GUESS (low)
         if (bucket3->next) {
-            while ((char*)bucket3->unk00 != (char*)this) {
+            while ((char*)bucket3->key != (char*)this) {
                 bucket3 = (Struct_1403f1b90_bucket*)bucket3->next;
                 if ((char*)bucket3 == (char*)g_TESTopicInfo_InitItemImpl_ptr)
                     goto LABEL_83;

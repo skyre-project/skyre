@@ -72,7 +72,7 @@ namespace {
 // Struct_141529cb0_accumulator: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_141529cb0_accumulator {
     unsigned char _pad_0[0xB9];
-    bool unkB9;  // B9
+    bool ignoreFade;  // B9  src: GUESS (low)
 };
 static_assert(sizeof(Struct_141529cb0_accumulator) == 0xBA, "Struct_141529cb0_accumulator layout");
 }
@@ -81,7 +81,7 @@ namespace {
 // Struct_141529cb0_lightData: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_141529cb0_lightData {
     unsigned char _pad_0[0x20];
-    unsigned char unk20;  // 20
+    unsigned char lightState;  // 20  src: GUESS (low) (field of BSShaderLightData)
 };
 static_assert(sizeof(Struct_141529cb0_lightData) == 0x21, "Struct_141529cb0_lightData layout");
 }
@@ -100,7 +100,7 @@ namespace {
 // Struct_14152a7d0_geometryData: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_14152a7d0_geometryData {
     unsigned char _pad_0[0x30];
-    unsigned short unk30;  // 30
+    unsigned short vertexFlags;  // 30  src: GUESS (low)
 };
 static_assert(sizeof(Struct_14152a7d0_geometryData) == 0x32, "Struct_14152a7d0_geometryData layout");
 }
@@ -109,7 +109,7 @@ namespace {
 // Struct_14152a7d0_material: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_14152a7d0_material {
     unsigned char _pad_0[0x78];
-    char* unk78;  // 78
+    char* texturePath;  // 78  src: GUESS (low)
 };
 static_assert(sizeof(Struct_14152a7d0_material) == 0x80, "Struct_14152a7d0_material layout");
 }
@@ -592,7 +592,7 @@ void* BSEffectShaderProperty::GetRenderPasses(BSGeometry* geometry /* src: GUESS
         }
     }
     float alphaScale;  // src: GUESS (medium)
-    if (((Struct_141529cb0_accumulator*)accumulator)->unkB9) {
+    if (((Struct_141529cb0_accumulator*)accumulator)->ignoreFade) {
         alphaScale = this->QMaterialAlpha();
     } else {
         float currentFade = this->fadeNode->currentFade;
@@ -612,7 +612,7 @@ void* BSEffectShaderProperty::GetRenderPasses(BSGeometry* geometry /* src: GUESS
 
     NiAlphaProperty* alphaProp = (NiAlphaProperty*)(*(char**)&geometry->alphaProperty);  // src: GUESS (medium)
     unsigned renderFlags = BSEffectShaderProperty_DetermineTechniqueID(this, geometry, alphaProp);  // src: GUESS (low)
-    if (((Struct_141529cb0_accumulator*)accumulator)->unkB9)
+    if (((Struct_141529cb0_accumulator*)accumulator)->ignoreFade)
         renderFlags &= ~0x40000u;
     BSRenderPass* pass = (BSRenderPass*)BSShaderProperty_RenderPassArray_Add(passList, (long long)BSEffectShader_pInstance, this, geometry,  // src: GUESS (low)
                                                                              renderFlags + 0x4000002C, 0, 0, 0, 0, 0);  // src: GUESS (low)
@@ -648,7 +648,7 @@ void* BSEffectShaderProperty::GetRenderPasses(BSGeometry* geometry /* src: GUESS
             unsigned char lightCount = sub_141569550((char*)this->lightData, (void**)lights, 5, &v34,
                                               (char**)activeShadowSceneNode, (char*)this, shadowLighting, (char*)&shadowLighting, 0, 0);
             BSRenderPass_SetLights((char*)pass, lightCount, lights);  // src: GUESS (low)
-            ((Struct_141529cb0_lightData*)this->lightData)->unk20 = 0;
+            ((Struct_141529cb0_lightData*)this->lightData)->lightState = 0;
         }
     }
     if (((geometry->flags >> 27) & 1) != 0 && (this->fadeNode->fadeStateFlags & 0x70) != 0x20) {
@@ -737,7 +737,7 @@ short BSEffectShaderProperty::Unk_3B(void* param2 /* src: GUESS (low) */, void* 
     if (flagBits & 0x40000)
         ret = BSTHashMap_u32_u32_IncrementCount(target, flagBits & 0xFFFBFFFF);  // src: GUESS (low)
     if (renderState) {
-        if (!geometryData || (ret = ((Struct_14152a7d0_geometryData*)geometryData)->unk30 >> 9, (((Struct_14152a7d0_geometryData*)geometryData)->unk30 & 0x200) != 0)) {
+        if (!geometryData || (ret = ((Struct_14152a7d0_geometryData*)geometryData)->vertexFlags >> 9, (((Struct_14152a7d0_geometryData*)geometryData)->vertexFlags & 0x200) != 0)) {
             unsigned long long flagsCopy = this->flags;  // src: GUESS (medium)
             ret = 0;
             if (flagsCopy & 0x80000000ULL) {
@@ -745,10 +745,10 @@ short BSEffectShaderProperty::Unk_3B(void* param2 /* src: GUESS (low) */, void* 
                 if (flagsCopy & 0x100000000ULL) {
                     int flagValue = 0x20002000;  // src: GUESS (medium)
                     if (geometryData) {
-                        if (((Struct_14152a7d0_geometryData*)geometryData)->unk30 & 0x200) {
+                        if (((Struct_14152a7d0_geometryData*)geometryData)->vertexFlags & 0x200) {
                             flagValue = ((renderState[0x29] & 0x802000000000000ULL) != 0) + 0x20002082;
                             if (flagsCopy & 0x20) {
-                                if (BSFixedString_NotEqual((const char**)&((Struct_14152a7d0_material*)this->material)->unk78, nullptr))
+                                if (BSFixedString_NotEqual((const char**)&((Struct_14152a7d0_material*)this->material)->texturePath, nullptr))
                                     flagValue |= 0x8000;
                             }
                         }

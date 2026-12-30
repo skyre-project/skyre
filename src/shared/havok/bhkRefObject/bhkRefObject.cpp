@@ -39,7 +39,7 @@ namespace {
 // Struct_141048090_base_el: the fields this code uses; src: SHAPE (1 accesses, class not known)
 struct Struct_141048090_base_el {
     unsigned char _pad_0[0x8];
-    unsigned long long unk08;  // 08
+    unsigned long long propertyValue;  // 08  src: GUESS (medium)
 };
 }
 
@@ -199,8 +199,8 @@ namespace {
 // Struct_141048090_owner: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
 struct Struct_141048090_owner {
     unsigned char _pad_0[0xB8];
-    void* unkB8;                        // B8
-    int unkC0;                          // C0
+    void* properties;                        // B8  src: GUESS (medium)
+    int propertyCount;                          // C0  src: GUESS (medium)
     unsigned char _pad_C4[0x4];
 };
 static_assert(sizeof(Struct_141048090_owner) == 0xC8, "Struct_141048090_owner layout");
@@ -385,13 +385,13 @@ namespace {
 // Struct_140805070_child: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_140805070_child {
     unsigned char _pad_0[0xF0];
-    float unkF0;  // F0
+    float rotationColumnX;  // F0  src: GUESS (medium)
     unsigned char _pad_F4[0xC];
-    float unk100;  // 100
+    float rotationColumnY;  // 100  src: GUESS (medium)
     unsigned char _pad_104[0xC];
-    float unk110;  // 110
+    float rotationColumnZ;  // 110  src: GUESS (medium)
     unsigned char _pad_114[0xC];
-    float unk120;  // 120
+    float translation;  // 120  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_140805070_child) == 0x124, "Struct_140805070_child layout");
 }
@@ -577,12 +577,12 @@ unsigned long long bhkRefObject::GetAVObject(int key) {
     int k = key != 0 ? key : 1;  // src: GUESS (medium) key with 0 remapped to 1
     Struct_141048090_owner* owner = (Struct_141048090_owner*)this->referencedObject;  // src: GUESS (medium) object owning the entry array
     if (owner != 0) {
-        long long n = owner->unkC0;  // src: GUESS (medium) entry count
+        long long n = owner->propertyCount;  // src: GUESS (medium) entry count
         if (0 < n) {
-            const int* base = (const int*)owner->unkB8;  // src: GUESS (medium) entry array base
+            const int* base = (const int*)owner->properties;  // src: GUESS (medium) entry array base
             if (FindIdx(base, n, k) != -1) {
                 int idx = FindIdx(base, n, k);  // src: GUESS (medium) index of matching entry
-                if (idx != -1) result = ((Struct_141048090_base_el*)base)[(long long)idx].unk08;
+                if (idx != -1) result = ((Struct_141048090_base_el*)base)[(long long)idx].propertyValue;
             }
         }
     }
@@ -865,10 +865,10 @@ void bhkRefObject::ExportTransformToWorld(float* out /* src: GUESS (high) */) {
     Struct_140805070_child* child = (Struct_140805070_child*)this->referencedObject;  // src: GUESS (high)
     if (child) {
         // Load the 3 basis rows and the translation from the child's transform block.
-        row0 = _mm_loadu_ps(&child->unkF0);
-        row1 = _mm_loadu_ps(&child->unk100);
-        row2 = _mm_loadu_ps(&child->unk110);
-        trans = _mm_loadu_ps(&child->unk120);
+        row0 = _mm_loadu_ps(&child->rotationColumnX);
+        row1 = _mm_loadu_ps(&child->rotationColumnY);
+        row2 = _mm_loadu_ps(&child->rotationColumnZ);
+        trans = _mm_loadu_ps(&child->translation);
     }
     // Column-major rotation: each row's lanes are written as columns of out[0..8].
     out[0] = _mm_cvtss_f32(row0);

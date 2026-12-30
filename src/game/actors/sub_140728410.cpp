@@ -5,9 +5,9 @@
 namespace {
 // Struct_140728410_list_el: the fields this code uses; src: SHAPE (2 accesses, class not known)
 struct Struct_140728410_list_el {
-    void** unk00;  // 00
+    void** entries;  // 00  src: GUESS (medium)
     unsigned char _pad_8[0x8];
-    unsigned int unk10;                 // 10
+    unsigned int count;                 // 10  src: GUESS (medium)
     unsigned char _pad_14[0x4];         // 14
 };
 }
@@ -29,21 +29,21 @@ namespace {
 // Struct_140728410_self: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_140728410_self {
     unsigned char _pad_0[0x8];
-    Struct_140728410_owner* unk08;  // 08
+    Struct_140728410_owner* middleHigh;  // 08  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_140728410_self) == 0x10, "Struct_140728410_self layout");
 }
 
 // Walks a per-index array inside self->owner->+0x288 and calls visitor on each entry until it returns something other than 1.
 extern "C" void sub_140728410(Struct_140728410_self* self /* src: GUESS (high) */, unsigned char index /* src: GUESS (medium) */, char* visitor /* src: GUESS (medium) */) {
-    Struct_140728410_owner* owner = self->unk08;  // src: GUESS (medium)
+    Struct_140728410_owner* owner = self->middleHigh;  // src: GUESS (medium)
     if (owner) {
         char* list = (char*)owner->list;  // src: GUESS (medium)
         if (list) {
             if (index < 0x5C) {
-                unsigned long long count = ((Struct_140728410_list_el*)list)[(size_t)index].unk10;  // src: GUESS (low)
+                unsigned long long count = ((Struct_140728410_list_el*)list)[(size_t)index].count;  // src: GUESS (low)
                 if ((unsigned int)count) {
-                    void** cur = ((Struct_140728410_list_el*)list)[(size_t)index].unk00;  // src: GUESS (low)
+                    void** cur = ((Struct_140728410_list_el*)list)[(size_t)index].entries;  // src: GUESS (low)
                     void** end = cur + count;  // src: GUESS (low)
                     for (; cur != end; ++cur) {
                         if (((unsigned int (*)(void*, void*))(*(const PerkEntryVisitor_vtbl**)visitor)->Visit)(visitor, *cur) != 1)

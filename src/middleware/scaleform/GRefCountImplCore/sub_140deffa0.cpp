@@ -7,7 +7,7 @@ namespace {
 // Struct_140deffa0_a4: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_140deffa0_a4 {
     unsigned char _pad_0[0x8];
-    int unk08;  // 08
+    int refCount;  // 08  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_140deffa0_a4) == 0xC, "Struct_140deffa0_a4 layout");
 }
@@ -16,7 +16,7 @@ namespace {
 // Struct_140deffa0_v: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_140deffa0_v {
     char* unk00;                        // 00
-    int unk08;                          // 08
+    int refCount;                          // 08  src: GUESS (medium)
     unsigned char _pad_C[0x4];
 };
 static_assert(sizeof(Struct_140deffa0_v) == 0x10, "Struct_140deffa0_v layout");
@@ -29,9 +29,9 @@ extern "C" long long GFxDisplayContext_EndFilters(GFxDisplayContext*, char*, lon
 extern "C" long long sub_140deffa0(GFxDisplayContext* object /* src: GUESS (low) */, long long mask /* src: GUESS (medium) */, long long blendArg /* src: GUESS (low) */, Struct_140deffa0_a4* filterHandle /* src: GUESS (low) */, float* transform /* src: GUESS (medium) */, int widthArg /* src: GUESS (low) */, int heightArg /* src: GUESS (low) */, char* parentMatrix /* src: GUESS (medium) */, char* imageAdjust /* src: GUESS (medium) */) {
     *(void**)&object->pRealParentCxform = (void*)object->pParentCxform;
     if (filterHandle)
-        _InterlockedExchangeAdd((volatile long*)&filterHandle->unk08, 1);
+        _InterlockedExchangeAdd((volatile long*)&filterHandle->refCount, 1);
     Struct_140deffa0_v* v = (Struct_140deffa0_v*)object->pFilterRTT;
-    if (v && _InterlockedExchangeAdd((volatile long*)&v->unk08, -1) == 1)
+    if (v && _InterlockedExchangeAdd((volatile long*)&v->refCount, -1) == 1)
         (*(void (**)(void*, int))(v->unk00))(v, 1);
     object->pFilterRTT = filterHandle;
     float x3 = transform[3];

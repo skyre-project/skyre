@@ -15,7 +15,7 @@ namespace {
 // Struct_140da0630_v6: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
 struct Struct_140da0630_v6 {
     unsigned char _pad_0[0x10];
-    unsigned int unk10;  // 10
+    unsigned int refCount;  // 10  src: GUESS (medium)
     unsigned char _pad_14[0x54];
     void* proxy;  // 68  src: GUESS (low)
 };
@@ -44,7 +44,7 @@ extern "C" void sub_140da0630(GASFnCall* fnCall) {
         colorObject = (Struct_140da0630_v6*)(colorInterface - 0x20);
         if (!colorInterface) colorObject = 0;
         if (colorObject)
-            colorObject->unk10 = (colorObject->unk10 + 1) & 0x8fffffff;
+            colorObject->refCount = (colorObject->refCount + 1) & 0x8fffffff;
         if (target) {
             Struct_140d8e120* weakProxy = (Struct_140d8e120*)GRefCountWeakSupportImpl_CreateWeakProxy(target);
             unsigned* unk68 = (unsigned int*)colorObject->proxy;
@@ -76,9 +76,9 @@ extern "C" void sub_140da0630(GASFnCall* fnCall) {
     }
     GASValue_SetAsObject((char*)fnCall->Result, (char*)colorObject);
     if (colorObject) {
-        unsigned unk10 = colorObject->unk10;
+        unsigned unk10 = colorObject->refCount;
         if (unk10 & 0x3ffffff) {
-            colorObject->unk10 = unk10 - 1;
+            colorObject->refCount = unk10 - 1;
             GRefCountBaseGC_323_ReleaseInternal((char*)colorObject);
         }
     }

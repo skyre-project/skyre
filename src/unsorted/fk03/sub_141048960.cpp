@@ -15,17 +15,17 @@ namespace {
 // Struct_141048960_self: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
 struct Struct_141048960_self {
     unsigned char _pad_0[0xB0];
-    unsigned long long unkB0;           // B0
-    unsigned long long unkB8;           // B8
+    unsigned long long fallbackSource;           // B0  src: GUESS (low)
+    unsigned long long primarySource;           // B8  src: GUESS (low)
 };
 static_assert(sizeof(Struct_141048960_self) == 0xC0, "Struct_141048960_self layout");
 }
 
 extern "C" uint32_t sub_141048960(const Struct_141048960_self* self) {
-    const Struct_141048960_p* p = (Struct_141048960_p*)self->unkB8;
+    const Struct_141048960_p* p = (Struct_141048960_p*)self->primarySource;
     if (p)
         return p->unk18;
-    p = (Struct_141048960_p*)self->unkB0;
+    p = (Struct_141048960_p*)self->fallbackSource;
     if (p)
         return p->unk18;
     return 0;

@@ -12,7 +12,7 @@ namespace {
 struct Struct_140313650_it {
     unsigned char _pad_0[0x8];
     char* list;                        // 08  src: GUESS (low)
-    char* unk10;                        // 10
+    char* next;                        // 10  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_140313650_it) == 0x18, "Struct_140313650_it layout");
 }
@@ -28,7 +28,7 @@ static_assert(sizeof(Struct_140313650_ctx) == 0x8, "Struct_140313650_ctx layout"
 namespace {
 // Struct_140313650_list: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
 struct Struct_140313650_list {
-    void* unk00;  // 00
+    void* refs;  // 00  src: GUESS (medium)
     unsigned char _pad_8[0x8];
     unsigned int refCount;  // 10  src: GUESS (low)
     unsigned char _pad_14[0x4];
@@ -81,7 +81,7 @@ extern "C" unsigned int sub_140313650(Struct_140313650_table* table /* src: GUES
         it = (Struct_140313650_it*)table->entryBase;
         do {
             if ((char*)it >= end) break;
-            if (it->unk10)
+            if (it->next)
                 found = 1;
             else
                 ++it;
@@ -101,7 +101,7 @@ extern "C" unsigned int sub_140313650(Struct_140313650_table* table /* src: GUES
             if (refCount) {
                 unsigned long long byteOff = 0;  // src: GUESS (medium) byte offset into ref array
                 for (;;) {
-                    TESObjectREFR* ref = (TESObjectREFR*)*(char**)(byteOff + (char*)list->unk00);  // src: GUESS (medium) candidate ref [retyped ref -> TESObjectREFR: GUESS (confidence: medium), read off the code]
+                    TESObjectREFR* ref = (TESObjectREFR*)*(char**)(byteOff + (char*)list->refs);  // src: GUESS (medium) candidate ref [retyped ref -> TESObjectREFR: GUESS (confidence: medium), read off the code]
                     RefHold hold((char*)ref);  // src: GUESS (medium) releases ref on scope exit
                     if (ref) {
                         _InterlockedIncrement((volatile long*)&ref->_refCount);
@@ -120,7 +120,7 @@ extern "C" unsigned int sub_140313650(Struct_140313650_table* table /* src: GUES
         }
         do
             ++it;
-        while ((char*)it < end && !it->unk10);
+        while ((char*)it < end && !it->next);
     }
     return result;
 }

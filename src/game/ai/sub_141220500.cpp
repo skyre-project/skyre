@@ -9,7 +9,7 @@ struct Struct_141220500_DAT_143350b60 {
     unsigned char _pad_0[0xC];
     unsigned char unk0C[0x8];           // 0C  src: SHAPE (embedded object: address only)
     unsigned int unk14;                 // 14
-    void* unk18;                        // 18
+    void* sentinel;                        // 18  src: GUESS (low)
 };
 static_assert(sizeof(Struct_141220500_DAT_143350b60) == 0x20, "Struct_141220500_DAT_143350b60 layout");
 }
@@ -37,7 +37,7 @@ extern "C" void* sub_141220500() {
     crt_memset(GetAISingletonTable_static_data_2, 0, 0x320);
     *(unsigned long long*)((Struct_141220500_DAT_143350b60*)g_GetAISingletonTable_data)->unk0C = 0;
     ((Struct_141220500_DAT_143350b60*)g_GetAISingletonTable_data)->unk14 = 0;
-    ((Struct_141220500_DAT_143350b60*)g_GetAISingletonTable_data)->unk18 = GetAISingletonTable_static_data;
+    ((Struct_141220500_DAT_143350b60*)g_GetAISingletonTable_data)->sentinel = GetAISingletonTable_static_data;
     GetAISingletonTable_static_qword = 0;
     crt_atexit(sub_1417b71a0);
     crt_Init_thread_footer(&GetAISingletonTable_guard);

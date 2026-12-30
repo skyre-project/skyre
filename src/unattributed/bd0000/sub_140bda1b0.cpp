@@ -8,7 +8,7 @@ namespace {
 struct Struct_140bda1b0_dst {
     int unk00;  // 00
     unsigned char _pad_4[0x4];
-    float unk08;  // 08
+    float vector;  // 08  src: GUESS (low)
 };
 static_assert(sizeof(Struct_140bda1b0_dst) == 0xC, "Struct_140bda1b0_dst layout");
 }
@@ -18,8 +18,8 @@ namespace {
 struct Struct_140bda1b0_self {
     int capacity;  // 00  src: GUESS (low)
     unsigned char _pad_4[0x4];
-    unsigned char unk08[0x18];          // 08  src: SHAPE (embedded object: address only)
-    unsigned int unk20;                 // 20
+    unsigned char entries[0x18];          // 08  src: SHAPE (embedded object: address only); name src: GUESS (medium)
+    unsigned int count;                 // 20  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_140bda1b0_self) == 0x24, "Struct_140bda1b0_self layout");
 }
@@ -40,15 +40,15 @@ extern "C" bool sub_140bda1b0(Struct_140bda1b0_self* self /* src: GUESS (high) *
     SmallAllocFunctor allocator(((char*)self));  // src: GUESS (medium)
     int rawCap = self->capacity;  // src: GUESS (medium)
     unsigned cap = (unsigned)rawCap & 0x7FFFFFFFu;  // src: GUESS (medium)
-    char* dataSlot = (char*)&self->unk08;  // src: GUESS (medium)
+    char* dataSlot = (char*)&self->entries;  // src: GUESS (medium)
     char* dataPtr = (rawCap < 0) ? dataSlot : *(char**)dataSlot;  // src: GUESS (medium)
-    bool ok = BSTArrayBase_InsertUninitialized(&self->unk20, &allocator, dataPtr, cap, index, 0x18);  // src: GUESS (medium)
+    bool ok = BSTArrayBase_InsertUninitialized(&self->count, &allocator, dataPtr, cap, index, 0x18);  // src: GUESS (medium)
     if (ok) {
         // Re-read the data pointer: the call above may have reallocated the storage.
         char* dstBase = (self->capacity < 0) ? dataSlot : *(char**)dataSlot;  // src: GUESS (medium)
         Struct_140bda1b0_dst* dst = (Struct_140bda1b0_dst*)(dstBase + (uint64_t)index * 0x18);  // src: GUESS (medium)
         dst->unk00 = *(const int*)elem;
-        _mm_storeu_ps(&dst->unk08, _mm_loadu_ps((const float*)(elem + 0x8)));
+        _mm_storeu_ps(&dst->vector, _mm_loadu_ps((const float*)(elem + 0x8)));
     }
     return ok;
 }

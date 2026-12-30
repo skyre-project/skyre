@@ -8,7 +8,7 @@
 namespace {
 // Struct_141534060_outPtr: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_141534060_outPtr {
-    void* unk00;  // 00
+    void* indexBuffer;  // 00  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_141534060_outPtr) == 0x8, "Struct_141534060_outPtr layout");
 }
@@ -35,9 +35,9 @@ namespace {
 // Struct_141534060_self: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
 struct Struct_141534060_self {
     unsigned char _pad_0[0x138];
-    Struct_141534060_self_unk138* unk138;  // 138
+    Struct_141534060_self_unk138* geometryData;  // 138  src: GUESS (low)
     unsigned char _pad_140[0x18];
-    unsigned short unk158;  // 158
+    unsigned short triangleCount;  // 158  src: GUESS (medium)
     unsigned char _pad_15A[0x6];
 };
 static_assert(sizeof(Struct_141534060_self) == 0x160, "Struct_141534060_self layout");
@@ -64,10 +64,10 @@ extern "C" unsigned int sub_141534060(Struct_141534060_self* self /* src: GUESS 
     ModuleTlsBlock* tlsBlock = (ModuleTlsBlock*)((char**)__readgsqword(0x58))[g_tls_index];  // src: GUESS (medium)
     TagScope tagScope((int*)&tlsBlock->allocTag, 0x26);  // src: GUESS (medium)
     unsigned int result = 0;  // src: GUESS (medium)
-    Opaque_14100d7e0_context* lookupObj = (Opaque_14100d7e0_context*)self->unk138->unk28;  // src: GUESS (low)
+    Opaque_14100d7e0_context* lookupObj = (Opaque_14100d7e0_context*)self->geometryData->unk28;  // src: GUESS (low)
     if (lookupObj) {
-        result = 3 * self->unk158;
-        outPtr->unk00 = CreateIndexBuffer(BSGraphics_gRenderer, result, lookupObj, true);
+        result = 3 * self->triangleCount;
+        outPtr->indexBuffer = CreateIndexBuffer(BSGraphics_gRenderer, result, lookupObj, true);
     }
     return result;
 }

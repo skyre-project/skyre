@@ -18,14 +18,14 @@ namespace {
 // Struct_140dcdb40_env: the environment a stack's context points to; src: SHAPE (only the fields this function uses, unk<offset>)
 struct Struct_140dcdb40_env {
     unsigned char _pad_0[0x20];
-    unsigned char unk20[0x4D8];         // 20  lookup object; only its address is passed on
-    void* unk4F8;                       // 4F8  table that turns a name into a key object
+    unsigned char className[0x4D8];         // 20  lookup object; only its address is passed on  src: GUESS (medium)
+    void* stringManager;                       // 4F8  table that turns a name into a key object  src: GUESS (medium)
     unsigned char _pad_500[0x50];
-    void* unk550;  // 550  package argument of the object constructor
+    void* package;  // 550  package argument of the object constructor  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_140dcdb40_env) == 0x558, "Struct_140dcdb40_env layout");
-static_assert(offsetof(Struct_140dcdb40_env, unk4F8) == 0x4F8, "Struct_140dcdb40_env::unk4F8");
-static_assert(offsetof(Struct_140dcdb40_env, unk550) == 0x550, "Struct_140dcdb40_env::unk550");
+static_assert(offsetof(Struct_140dcdb40_env, stringManager) == 0x4F8, "Struct_140dcdb40_env::unk4F8");
+static_assert(offsetof(Struct_140dcdb40_env, package) == 0x550, "Struct_140dcdb40_env::unk550");
 
 // Struct_140dcdb40_context: the context pointer kept at offset 10 of the stack; src: SHAPE (unk<offset>)
 struct Struct_140dcdb40_context {
@@ -70,7 +70,7 @@ extern "C" unsigned char sub_140dcdb40(Struct_140dcdb40_stack* self /* src: GUES
                                        unsigned long long* nameValue /* src: GUESS (high) */) {
     void* top = self->items[self->count - 1];
     Struct_140dcdb40_env* env = self->context->env;
-    void* obj = GASEnvironment_OperatorNew_2c5e0(self->context, env->unk550, env->unk20, 0, -1);
+    void* obj = GASEnvironment_OperatorNew_2c5e0(self->context, env->package, env->className, 0, -1);
 
     unsigned char valueBuf[0x38];  // the GAS value built from obj; src: SHAPE (56 bytes)
     if (self->flag) {
@@ -79,7 +79,7 @@ extern "C" unsigned char sub_140dcdb40(Struct_140dcdb40_stack* self /* src: GUES
     } else {
         unsigned char created = 0;
         GString__DataDesc* name = (GString__DataDesc*)(*nameValue & ~3ULL);
-        void* key = GASStringManager_CreateStringNode_0a130(self->context->env->unk4F8, &name->Data[0], name->Size & 0x7FFFFFFFFFFFFFFFULL);
+        void* key = GASStringManager_CreateStringNode_0a130(self->context->env->stringManager, &name->Data[0], name->Size & 0x7FFFFFFFFFFFFFFFULL);
         ++((Struct_140dcdb40_refObject*)key)->refCount;
         unsigned char* subobject = (unsigned char*)top + 0x20;
         void** vtable = *(void***)subobject;

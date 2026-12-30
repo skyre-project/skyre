@@ -11,10 +11,10 @@ extern "C" void* sub_1413bd780(void* self, char flag) {
     try {
         Struct_14134b620* p = (Struct_14134b620*)self;
         p->unk00 = bnet_Account_QueryByEmailRequest_Base_vftable;
-        void (*fn)(void*) = *(void (**)(void*))(&p->releaseFunction);
+        void (*fn)(void*) = *(void (**)(void*))(&p->callbackDeleter);
         if (fn)
-            fn(p->ownedResource);
-        p->ownedResource = 0;
+            fn(p->callback);
+        p->callback = 0;
         bnet_TextBuffers_Clear((void**)&p->textBuffers);
         bnet_Request_dtor_283c0((char*)p);
         if (flag & 1)

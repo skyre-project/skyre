@@ -8,10 +8,10 @@ namespace {
 struct Struct_14143d090_self {
     void* unk00;  // 00
     unsigned char _pad_8[0x21FB0];
-    unsigned char unk21FB8[0x1070];     // 21FB8  src: SHAPE (embedded object: address only)
-    unsigned long long unk23028;        // 23028
-    unsigned long long unk23030;        // 23030
-    unsigned long long unk23038;        // 23038
+    unsigned char jsonWriter[0x1070];     // 21FB8  src: SHAPE (embedded object: address only); name src: GUESS (medium)
+    unsigned long long callback;        // 23028  src: GUESS (medium)
+    unsigned long long callbackDeleter;        // 23030  src: GUESS (medium)
+    unsigned long long error;        // 23038  src: GUESS (low)
 };
 static_assert(sizeof(Struct_14143d090_self) == 0x23040, "Struct_14143d090_self layout");
 }
@@ -26,12 +26,12 @@ extern "C" char str_141af2028[];
 extern "C" void* sub_14143d090(Struct_14143d090_self* self, unsigned int service /* src: GUESS (low) */, void* path /* src: GUESS (low) */, int hasBody /* src: GUESS (low) */, unsigned long long* v /* src: GUESS (medium) */, unsigned char cacheable /* src: GUESS (low) */, unsigned char a7) {
     bnet_Request_ctor_d39a0(self, service, path, hasBody, cacheable, a7);
     self->unk00 = bnet_Catalog_ListCategoryPathRequest_Base_vftable;
-    JsonWriter_ctor_ffec0(&self->unk21FB8);
-    self->unk23028 = v[0];
-    self->unk23030 = v[1];
+    JsonWriter_ctor_ffec0(&self->jsonWriter);
+    self->callback = v[0];
+    self->callbackDeleter = v[1];
     v[0] = 0;
     v[1] = 0;
-    self->unk23038 = 0;
+    self->error = 0;
     bnet_Request_AddAgentHeader_3dd60(self);
     void* ct = wstr_ApplicationJson;
     bnet_Request_AddHeader_49740((char*)self, wstr_Accept, &ct);

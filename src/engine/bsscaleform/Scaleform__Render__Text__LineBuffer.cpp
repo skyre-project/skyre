@@ -78,12 +78,12 @@ static_assert(sizeof(Struct_140e32e40_recordArray) == 0x90, "Struct_140e32e40_re
 namespace {
 // Struct_140e33470_item: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_140e33470_item {
-    unsigned int unk00;  // 00
+    unsigned int packedSize;  // 00  src: GUESS (low)
     unsigned char _pad_4[0xC];
     int itemBase;  // 10  src: GUESS (low)
     unsigned char _pad_14[0x2];
-    unsigned short unk16;               // 16
-    int unk18;                          // 18
+    unsigned short shortHeight;               // 16  src: GUESS (medium)
+    int height;                          // 18  src: GUESS (medium)
     unsigned char _pad_1C[0x4];
 };
 static_assert(sizeof(Struct_140e33470_item) == 0x20, "Struct_140e33470_item layout");
@@ -338,8 +338,8 @@ bool Scaleform__Render__Text__LineBuffer::IsLineVisible(unsigned int index /* sr
 
     if (index > currentIndex) {
         int itemBase = item->itemBase;  // src: GUESS (medium)
-        unsigned char useShortExtra = item->unk00 >> 31;  // src: GUESS (low)
-        int extraValue = useShortExtra ? (int)item->unk16 : item->unk18;  // src: GUESS (low)
+        unsigned char useShortExtra = item->packedSize >> 31;  // src: GUESS (low)
+        int extraValue = useShortExtra ? (int)item->shortHeight : item->height;  // src: GUESS (low)
         if ((self->unk38 - (self->unk30) + 20.0f) >= ((float)(itemBase + extraValue) + threshold)) {
             return true;
         }

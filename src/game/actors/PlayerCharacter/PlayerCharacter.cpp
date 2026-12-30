@@ -178,7 +178,7 @@ namespace {
 // Struct_140754110_i: the fields this code uses; src: SHAPE (1 accesses, class not known)
 struct Struct_140754110_i {
     unsigned char _pad_0[0x10];
-    long long unk10;  // 10
+    long long referencedObject;  // 10  src: GUESS (low) (field of bhkAction)
 };
 }
 
@@ -186,7 +186,7 @@ namespace {
 // Struct_140754110_p: the fields this code uses; src: SHAPE (1 accesses, class not known)
 struct Struct_140754110_p {
     unsigned char _pad_0[0x28];
-    unsigned char unk28[0x8];  // 28
+    unsigned char refCount[0x8];  // 28  src: GUESS (medium)
 };
 }
 
@@ -194,7 +194,7 @@ namespace {
 // Struct_140754bb0_Get3D1: the fields this code uses; src: SHAPE (1 accesses, class not known)
 struct Struct_140754bb0_Get3D1 {
     unsigned char _pad_0[0xF4];
-    unsigned char unkF4;  // F4
+    unsigned char flags;  // F4  src: GUESS (medium)
 };
 }
 
@@ -414,7 +414,7 @@ namespace {
 // Struct_140754110_this: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_140754110_this {
     unsigned char _pad_0[0x8B0];
-    long long unk8B0;  // 8B0
+    long long grabSprings;  // 8B0  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_140754110_this) == 0x8B8, "Struct_140754110_this layout");
 }
@@ -423,7 +423,7 @@ namespace {
 // Struct_140754bb0_p: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_140754bb0_p {
     unsigned char _pad_0[0x30];
-    long long unk30;  // 30
+    long long lightNode;  // 30  src: GUESS (low)
 };
 static_assert(sizeof(Struct_140754bb0_p) == 0x38, "Struct_140754bb0_p layout");
 }
@@ -450,7 +450,7 @@ namespace {
 // Struct_140759310_node_2: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_140759310_node_2 {
     unsigned char _pad_0[0x8];
-    unsigned char unk08[0x8];  // 08  src: SHAPE (embedded object: address only)
+    unsigned char crimeGold[0x8];  // 08  src: SHAPE (embedded object: address only); name src: GUESS (medium)
 };
 static_assert(sizeof(Struct_140759310_node_2) == 0x10, "Struct_140759310_node_2 layout");
 }
@@ -813,9 +813,9 @@ static_assert(sizeof(Struct_1407559f0_managerSlot) == 0x8, "Struct_1407559f0_man
 namespace {
 // Struct_140759270_entry: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_140759270_entry {
-    unsigned long long unk00;           // 00
-    unsigned char unk08[0x10];          // 08  src: SHAPE (embedded object: address only)
-    Struct_140759270_entry* unk18;      // 18
+    unsigned long long faction;           // 00  src: GUESS (medium)
+    unsigned char crimeGold[0x10];          // 08  src: SHAPE (embedded object: address only); name src: GUESS (medium)
+    Struct_140759270_entry* next;      // 18  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_140759270_entry) == 0x20, "Struct_140759270_entry layout");
 }
@@ -823,9 +823,9 @@ static_assert(sizeof(Struct_140759270_entry) == 0x20, "Struct_140759270_entry la
 namespace {
 // Struct_140759310_node: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_140759310_node {
-    unsigned long long unk00;  // 00
+    unsigned long long faction;  // 00  src: GUESS (medium)
     unsigned char _pad_8[0x10];
-    Struct_140759310_node* unk18;  // 18
+    Struct_140759310_node* next;  // 18  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_140759310_node) == 0x20, "Struct_140759310_node layout");
 }
@@ -858,9 +858,9 @@ namespace {
 // Struct_14075bff0_ret: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
 struct Struct_14075bff0_ret {
     unsigned char _pad_0[0xA0];
-    float unkA0;                        // A0
-    float unkA4;                        // A4
-    float unkA8;                        // A8
+    float worldX;                        // A0  src: GUESS (medium)
+    float worldY;                        // A4  src: GUESS (medium)
+    float worldZ;                        // A8  src: GUESS (medium)
     unsigned char _pad_AC[0x4];
 };
 static_assert(sizeof(Struct_14075bff0_ret) == 0xB0, "Struct_14075bff0_ret layout");
@@ -3586,14 +3586,14 @@ unsigned PlayerCharacter::DestroyMouseSprings() {
     Struct_140754110_lastOwner* lastOwner = 0;  // src: GUESS (low)
     unsigned i = 0;  // src: GUESS (medium)
     if (this->grabSpringsSize) {
-        long long* springArray = &((Struct_140754110_this*)this)->unk8B0;
+        long long* springArray = &((Struct_140754110_this*)this)->grabSprings;
         do {
             long long* slots = Elems(this, springArray);
             if (slots[i]) {
                 long long* actionSlots = Elems(this, springArray);
                 ((bhkAction*)actionSlots[i])->RemoveFromCurrentWorld();  // class: GUESS (confidence: medium) (read, not recorded)
                 long long* entrySlots = Elems(this, springArray);
-                Struct_140754110_v12* entryOwner = (Struct_140754110_v12*)((Struct_140754110_i*)entrySlots[i])->unk10;
+                Struct_140754110_v12* entryOwner = (Struct_140754110_v12*)((Struct_140754110_i*)entrySlots[i])->referencedObject;
                 hkpEntity* entity;
                 if (entryOwner)
                     entity = entryOwner->entity;
@@ -3640,7 +3640,7 @@ unsigned PlayerCharacter::DestroyMouseSprings() {
     if (holder.p) {
         if ((long long)((TESObjectREFR*)holder.p)->AsReference2()) {  // class: GUESS (confidence: medium) (read, not recorded)
             Struct_140754110_v19* eventSource = (Struct_140754110_v19*)ScriptEventSourceHolder::GetSingleton();
-            _InterlockedIncrement((volatile long*)&((Struct_140754110_p*)holder.p)->unk28[0]);
+            _InterlockedIncrement((volatile long*)&((Struct_140754110_p*)holder.p)->refCount[0]);
             Ref refHolder;  // src: GUESS (medium)
             refHolder.p = holder.p;
             refHolder.flag = 0;
@@ -3695,7 +3695,7 @@ void PlayerCharacter::PlayMagicFailureSound(unsigned kind /* src: GUESS (medium)
 void PlayerCharacter::EnableTorchLight() {
     SKD_FN(140754bb0);
     if (!(long long)this->firstPersonLight && !(long long)this->thirdPersonLight) return;
-    unsigned char isFirstPerson = ((Struct_140754bb0_Get3D1*)(this->Get3D1(0)))->unkF4 & 1;
+    unsigned char isFirstPerson = ((Struct_140754bb0_Get3D1*)(this->Get3D1(0)))->flags & 1;
     long long lightRef = 0;
     for (int i = 0; i < 2; ++i) {
         RefA ra;
@@ -3705,7 +3705,7 @@ void PlayerCharacter::EnableTorchLight() {
             RefB rb;
             rb.p = 0;
             BipedAnim_GetTorchObject((void*)ra.p, i == 0, &rb.p);
-            if (rb.p) sub_141510070((long long)g_pMainShadowSceneNode, ((Struct_140754bb0_p*)rb.p)->unk30, false, 0);
+            if (rb.p) sub_141510070((long long)g_pMainShadowSceneNode, ((Struct_140754bb0_p*)rb.p)->lightNode, false, 0);
         }
         volatile long* n = *(volatile long**)((long long* (*)(void*, unsigned int))(*(const PlayerCharacter_vtbl**)this)->GetBiped1)(this, !isFirstPerson);
         if (n != ra.p) {
@@ -3721,7 +3721,7 @@ void PlayerCharacter::EnableTorchLight() {
             RefB torchObject;
             torchObject.p = 0;
             BipedAnim_GetTorchObject((void*)ra.p, i == 0, &torchObject.p);
-            if (torchObject.p) sub_141510070((long long)g_pMainShadowSceneNode, ((Struct_140754bb0_p*)torchObject.p)->unk30, true, 0);
+            if (torchObject.p) sub_141510070((long long)g_pMainShadowSceneNode, ((Struct_140754bb0_p*)torchObject.p)->lightNode, true, 0);
         }
     }
     Struct_140754bb0_v14* lightObject = (Struct_140754bb0_v14*)(isFirstPerson ? *(long long*)&this->firstPersonLight : *(long long*)&this->thirdPersonLight);
@@ -4242,14 +4242,14 @@ unsigned int PlayerCharacter::GetViolentCrimeGoldValue(TESFaction* faction /* sr
         char* table = (char*)this->crimeGoldMap.entries;  // src: GUESS (medium) (hash table base)
         if (table) {
             Struct_140759270_entry* entry = &((Struct_140759270_entry*)table)[(hash & (this->crimeGoldMap.capacity - 1))];  // src: GUESS (medium) (bucket entry, 0x20 bytes each)
-            if (entry->unk18) {
-                while (entry->unk00 != (unsigned long long)faction) {
-                    entry = entry->unk18;
+            if (entry->next) {
+                while (entry->faction != (unsigned long long)faction) {
+                    entry = entry->next;
                     if ((char*)entry == (char*)this->crimeGoldMap.sentinel)
                         return 0;
                 }
                 unsigned char valueBytes[16];  // src: GUESS (low) (copied value payload)
-                memcpy(valueBytes, &entry->unk08, 16);
+                memcpy(valueBytes, &entry->crimeGold, 16);
                 return *(unsigned int*)valueBytes;
             }
         }
@@ -4271,14 +4271,14 @@ unsigned int PlayerCharacter::GetNonViolentCrimeGoldValue(TESFaction* faction /*
     if (buckets) {
         // bucket index from hash masked by table size - 1 (power of two)
         Struct_140759310_node* node = &((Struct_140759310_node*)buckets)[(hash & (unsigned)(this->crimeGoldMap.capacity - 1))];  // src: GUESS (low)
-        if (node->unk18) {
+        if (node->next) {
             // walk the chain until the key matches; value is at node+0x0C
-            while (node->unk00 != (unsigned long long)faction) {
-                node = node->unk18;
+            while (node->faction != (unsigned long long)faction) {
+                node = node->next;
                 if ((char*)node == (char*)this->crimeGoldMap.sentinel)
                     return *((unsigned*)&slot + 1);
             }
-            slot = *(__m128i*)((Struct_140759310_node_2*)node)->unk08;
+            slot = *(__m128i*)((Struct_140759310_node_2*)node)->crimeGold;
         }
     }
     return *((unsigned*)&slot + 1);
@@ -4603,7 +4603,7 @@ void* PlayerCharacter::AdjustLocationForFirstPerson(float* origin /* src: GUESS 
         ret = (Struct_14075bff0_ret*)this->Get3D1(true);
         if (ret) {
             // only offset origin when the node's float triple at 0xa0..0xa8 matches the expected constants
-            if (NiPoint3_ZERO == ret->unkA0 && g_HighProcessData_ctor_float == ret->unkA4 && g_HighProcessData_ctor_float_2 == ret->unkA8) {
+            if (NiPoint3_ZERO == ret->worldX && g_HighProcessData_ctor_float == ret->worldY && g_HighProcessData_ctor_float_2 == ret->worldZ) {
                 origin[0] = this->data.location.x + origin[0];
                 origin[1] = this->data.location.y + origin[1];
                 origin[2] = this->data.location.z + origin[2];
@@ -5201,7 +5201,7 @@ bool PlayerCharacter::ConstructAnimationGraph(void** outGraph /* src: GUESS (hig
         if (resolved)
             _InterlockedIncrement((volatile long*)&resolved->_refCount);
         *outGraph = resolved;
-        if (prev && _InterlockedExchangeAdd((volatile long*)((Struct_140759310_node_2*)prev)->unk08, -1) == 1)
+        if (prev && _InterlockedExchangeAdd((volatile long*)((Struct_140759310_node_2*)prev)->crimeGold, -1) == 1)
             ((PolymorphicObject*)prev)->DeletingDtor(1);
     }
     return *outGraph != 0;

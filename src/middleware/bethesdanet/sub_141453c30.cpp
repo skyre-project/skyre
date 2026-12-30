@@ -8,9 +8,9 @@ namespace {
 // Struct_141453c30_a1: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_141453c30_a1 {
     unsigned char _pad_0[0x18];
-    unsigned long long unk18;  // 18
+    unsigned long long entryCount;  // 18  src: GUESS (medium)
     unsigned char _pad_20[0x1C8];
-    unsigned char unk1E8[0x8];  // 1E8  src: SHAPE (embedded object: address only)
+    unsigned char entries[0x8];  // 1E8  src: SHAPE (embedded object: address only); name src: GUESS (low)
 };
 static_assert(sizeof(Struct_141453c30_a1) == 0x1F0, "Struct_141453c30_a1 layout");
 }
@@ -21,8 +21,8 @@ extern "C" void* DAT_143356370;
 
 extern "C" void sub_141453c30(Struct_141453c30_a1* self /* src: GUESS (medium) */) {
     unsigned long long i = 0;
-    if (self->unk18) {
-        unsigned long long* unk1E8 = (unsigned long long*)&self->unk1E8;
+    if (self->entryCount) {
+        unsigned long long* unk1E8 = (unsigned long long*)&self->entries;
         do {
             bnet_FixedVector_0x60_dtor(unk1E8 + 0x83);
             bnet_FixedVector_0x60_dtor(unk1E8 + 0x1F);
@@ -58,6 +58,6 @@ extern "C" void sub_141453c30(Struct_141453c30_a1* self /* src: GUESS (medium) *
             }
             ++i;
             unk1E8 += 0x120;
-        } while (i < self->unk18);
+        } while (i < self->entryCount);
     }
 }

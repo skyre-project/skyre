@@ -9,7 +9,7 @@ namespace {
 // Struct_140955990_entries_2: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_140955990_entries_2 {
     unsigned char _pad_0[0x8];
-    unsigned char unk08[0x8];  // 08  src: SHAPE (embedded object: address only)
+    unsigned char payload[0x8];  // 08  src: SHAPE (embedded object: address only); name src: GUESS (medium)
 };
 static_assert(sizeof(Struct_140955990_entries_2) == 0x10, "Struct_140955990_entries_2 layout");
 }
@@ -51,7 +51,7 @@ extern "C" void sub_140955990(Struct_140955990_self* self /* src: GUESS (medium)
                     --remaining;
                     // Release each entry's payload if one was allocated.
                     if (entries->unk18) {
-                        ((void (*)(void*, void*))EmptyFunction_56e50)(entries, ((Struct_140955990_entries_2*)entries)->unk08);
+                        ((void (*)(void*, void*))EmptyFunction_56e50)(entries, ((Struct_140955990_entries_2*)entries)->payload);
                         entries->unk18 = 0;
                     }
                     ++entries;

@@ -15,7 +15,7 @@ static_assert(sizeof(Struct_140b804c0_object) == 0x140, "Struct_140b804c0_object
 struct Struct_140b804c0_record {
     Struct_140b804c0_object* object;  // 00
     unsigned char _pad_08[0x8];
-    std::int32_t unk10;  // 10  // src: GUESS (confidence: low) (tie-break index)
+    std::int32_t index;  // 10  // src: GUESS (confidence: low) (tie-break index); name src: GUESS (medium)
 };
 static_assert(sizeof(Struct_140b804c0_record) == 0x18, "Struct_140b804c0_record layout");
 }
@@ -23,8 +23,8 @@ static_assert(sizeof(Struct_140b804c0_record) == 0x18, "Struct_140b804c0_record 
 extern "C" bool sub_140b804c0(const Struct_140b804c0_record* left /* src: GUESS (high) */, const Struct_140b804c0_record* right /* src: GUESS (high) */) {
     if (left->object == right->object) {
         // Same object: the larger index sorts first. The values are sign-extended and compared unsigned, as retail does.
-        return static_cast<std::uint64_t>(static_cast<std::int64_t>(left->unk10)) >
-               static_cast<std::uint64_t>(static_cast<std::int64_t>(right->unk10));
+        return static_cast<std::uint64_t>(static_cast<std::int64_t>(left->index)) >
+               static_cast<std::uint64_t>(static_cast<std::int64_t>(right->index));
     }
     return left->object->unk13C < right->object->unk13C;
 }

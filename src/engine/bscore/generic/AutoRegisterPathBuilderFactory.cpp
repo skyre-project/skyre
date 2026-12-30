@@ -51,8 +51,8 @@ static_assert(sizeof(Struct_1404f9d50_guarded) == 0x10, "Struct_1404f9d50_guarde
 namespace {
 // Struct_141204210_aHeld: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_141204210_aHeld {
-    char* unk00;                        // 00
-    int unk08;                          // 08
+    char* _refCount;                        // 00  src: GUESS (low) (field of BSPathingRequest)
+    int refCount;                          // 08  src: GUESS (medium)
     unsigned char _pad_C[0x4];
 };
 static_assert(sizeof(Struct_141204210_aHeld) == 0x10, "Struct_141204210_aHeld layout");
@@ -61,8 +61,8 @@ static_assert(sizeof(Struct_141204210_aHeld) == 0x10, "Struct_141204210_aHeld la
 namespace {
 // Struct_141204210_held: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_141204210_held {
-    char* unk00;                        // 00
-    int unk08;                          // 08
+    char* _refCount;                        // 00  src: GUESS (low) (field of BSPathingRequest)
+    int refCount;                          // 08  src: GUESS (medium)
     unsigned char _pad_C[0x4];
 };
 static_assert(sizeof(Struct_141204210_held) == 0x10, "Struct_141204210_held layout");
@@ -309,13 +309,13 @@ unsigned int AutoRegisterPathBuilderFactory::BuildPath_BSPathingRequest(char** o
         if (kind == BSPathingRequest_GetClassType()) {
             Struct_141204210_held* held = (Struct_141204210_held*)*objRef;  // src: GUESS (medium)
             if (held)
-                _InterlockedIncrement((volatile long*)&held->unk08);
+                _InterlockedIncrement((volatile long*)&held->refCount);
             PathCtx ctx;  // src: GUESS (medium)
             // ctx takes its own references on held and bVal; they are dropped after the builder call.
             ctx.vt = (void**)BSPathBuilder_vftable;
             ctx.a = (char*)held;
             if (held)
-                _InterlockedIncrement((volatile long*)&held->unk08);
+                _InterlockedIncrement((volatile long*)&held->refCount);
             volatile long* bVal = *bRef;  // src: GUESS (medium)
             ctx.b = bVal;
             if (bVal)
@@ -332,10 +332,10 @@ unsigned int AutoRegisterPathBuilderFactory::BuildPath_BSPathingRequest(char** o
                 operator_delete_sized((void*)bHeld, 0xb0);
             }
             Struct_141204210_aHeld* aHeld = (Struct_141204210_aHeld*)ctx.a;  // src: GUESS (medium)
-            if (aHeld && _InterlockedExchangeAdd((volatile long*)&aHeld->unk08, -1) == 1) {
+            if (aHeld && _InterlockedExchangeAdd((volatile long*)&aHeld->refCount, -1) == 1) {
                 ((PolymorphicObject*)aHeld)->DeletingDtor(1);
             }
-            if (held && _InterlockedExchangeAdd((volatile long*)&held->unk08, -1) == 1) {
+            if (held && _InterlockedExchangeAdd((volatile long*)&held->refCount, -1) == 1) {
                 ((PolymorphicObject*)held)->DeletingDtor(1);
             }
         } else {

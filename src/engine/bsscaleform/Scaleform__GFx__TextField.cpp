@@ -7,10 +7,10 @@ namespace {
 // Struct_140d9e080_self: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_140d9e080_self {
     unsigned char _pad_0[0x58];
-    float unk58;                        // 58
-    float unk5C;                        // 5C
-    float unk60;                        // 60
-    float unk64;                        // 64
+    float matrixScaleX;                        // 58  src: GUESS (medium)
+    float matrixShearX;                        // 5C  src: GUESS (medium)
+    float matrixTranslateX;                        // 60  src: GUESS (medium)
+    float matrixShearY;                        // 64  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_140d9e080_self) == 0x68, "Struct_140d9e080_self layout");
 }
@@ -29,8 +29,8 @@ int* Scaleform__GFx__TextField::UpdateAndGetGeomData(int* outPoint /* src: GUESS
         float* xform = (float*)GFxTextDocView_GetViewRect(self->textDocView);  // src: GUESS (medium)
         double px = xform[0];  // src: GUESS (medium)
         double py = xform[1];  // src: GUESS (medium)
-        double sx = (((Struct_140d9e080_self*)self)->unk5C) * py + (((Struct_140d9e080_self*)self)->unk58) * px + (((Struct_140d9e080_self*)self)->unk60);  // src: GUESS (medium)
-        double sy = (((Struct_140d9e080_self*)self)->unk64) * px + self->matrixScaleY * py + self->matrixTranslateY;  // src: GUESS (medium)
+        double sx = (((Struct_140d9e080_self*)self)->matrixShearX) * py + (((Struct_140d9e080_self*)self)->matrixScaleX) * px + (((Struct_140d9e080_self*)self)->matrixTranslateX);  // src: GUESS (medium)
+        double sy = (((Struct_140d9e080_self*)self)->matrixShearY) * px + self->matrixScaleY * py + self->matrixTranslateY;  // src: GUESS (medium)
         double rx;  // src: GUESS (medium)
         if (sx <= 0.0)
             rx = sx - 0.5;

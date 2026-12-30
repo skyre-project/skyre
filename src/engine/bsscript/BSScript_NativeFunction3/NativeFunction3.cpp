@@ -28,7 +28,7 @@ namespace {
 // Struct_140a124f0_stackFrame: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_140a124f0_stackFrame {
     unsigned char _pad_0[0x38];
-    unsigned int unk38;  // 38
+    unsigned int argCount;  // 38  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_140a124f0_stackFrame) == 0x3C, "Struct_140a124f0_stackFrame layout");
 }
@@ -203,13 +203,13 @@ NativeFunction3* NativeFunction3::DeletingDtor_Actor_BoolBoolBool(unsigned int f
 unsigned int NativeFunction3::CallFunction(unsigned* vm /* src: GUESS (low) */, void* baseValue /* src: GUESS (low) */, unsigned int stackID /* src: GUESS (low) */, unsigned long long* resultValue /* src: GUESS (medium) */, void** stackFrame /* src: GUESS (medium) */) {
     SKD_FN(140a124f0);
     unsigned int tag = BSScript_Stack_GetPageForFrame((Struct_14149c7d0*)*stackFrame, (unsigned long long)stackFrame);  // src: GUESS (low)
-    unsigned int count = ((Struct_140a124f0_stackFrame*)stackFrame)->unk38;  // src: GUESS (medium) (arg count)
+    unsigned int count = ((Struct_140a124f0_stackFrame*)stackFrame)->argCount;  // src: GUESS (medium) (arg count)
 
     bool isFirst;
     if (count > 0) {
         int* v = (int*)BSScript_Stack_GetStackFrameVariable((char*)*stackFrame, stackFrame, nullptr, tag);
         isFirst = GetBool(v);
-        count = ((Struct_140a124f0_stackFrame*)stackFrame)->unk38;
+        count = ((Struct_140a124f0_stackFrame*)stackFrame)->argCount;
     } else {
         isFirst = false;
     }
@@ -218,7 +218,7 @@ unsigned int NativeFunction3::CallFunction(unsigned* vm /* src: GUESS (low) */, 
     if (count > 1) {
         int* v = (int*)BSScript_Stack_GetStackFrameVariable((char*)*stackFrame, stackFrame, (void*)1, tag);
         isSecond = GetBool(v);
-        count = ((Struct_140a124f0_stackFrame*)stackFrame)->unk38;
+        count = ((Struct_140a124f0_stackFrame*)stackFrame)->argCount;
     } else {
         isSecond = false;
     }
@@ -278,13 +278,13 @@ bool NativeFunction3::MarshallAndDispatch_Global_FloatFloatFloat(void* arSelf /*
     SKD_FN(140a2cea0);
     (void)arSelf;
     unsigned int argBase = BSScript_Stack_GetPageForFrame((Struct_14149c7d0*)*arStackFrame, (unsigned long long)arStackFrame);  // src: GUESS (medium) (base index of the call's args)
-    unsigned int argCount = ((Struct_140a124f0_stackFrame*)arStackFrame)->unk38;  // src: GUESS (medium) (arg count at frame+0x38)
+    unsigned int argCount = ((Struct_140a124f0_stackFrame*)arStackFrame)->argCount;  // src: GUESS (medium) (arg count at frame+0x38)
 
     float first;  // src: GUESS (medium) (first float param)
     if (argCount > 0) {
         RawVar* arg0Var = (RawVar*)BSScript_Stack_GetStackFrameVariable(*arStackFrame, arStackFrame, nullptr, argBase);  // src: GUESS (medium) (raw variant for arg 0)
         first = arg0Var->GetFloat();
-        argCount = ((Struct_140a124f0_stackFrame*)arStackFrame)->unk38;
+        argCount = ((Struct_140a124f0_stackFrame*)arStackFrame)->argCount;
     } else {
         first = 0.0f;
     }
@@ -293,7 +293,7 @@ bool NativeFunction3::MarshallAndDispatch_Global_FloatFloatFloat(void* arSelf /*
     if (argCount > 1) {
         RawVar* arg1Var = (RawVar*)BSScript_Stack_GetStackFrameVariable(*arStackFrame, arStackFrame, (void*)1, argBase);  // src: GUESS (medium) (raw variant for arg 1)
         second = arg1Var->GetFloat();
-        argCount = ((Struct_140a124f0_stackFrame*)arStackFrame)->unk38;
+        argCount = ((Struct_140a124f0_stackFrame*)arStackFrame)->argCount;
     } else {
         second = 0.0f;
     }
@@ -334,12 +334,12 @@ bool NativeFunction3::MarshallAndDispatch_Global_BoolBoolBool(void* arSelf /* na
     SKD_FN(140a2d300);
     (void)arSelf;
     unsigned int base /* src: GUESS (medium) */ = BSScript_Stack_GetPageForFrame((Struct_14149c7d0*)*arStackFrame, (unsigned long long)arStackFrame);
-    unsigned int count /* src: GUESS (medium) */ = ((Struct_140a124f0_stackFrame*)arStackFrame)->unk38;
+    unsigned int count /* src: GUESS (medium) */ = ((Struct_140a124f0_stackFrame*)arStackFrame)->argCount;
 
     bool isFirst /* src: GUESS (medium) */;
     if (count != 0) {
         isFirst = UnpackBool(arStackFrame, 0, base);
-        count = ((Struct_140a124f0_stackFrame*)arStackFrame)->unk38;
+        count = ((Struct_140a124f0_stackFrame*)arStackFrame)->argCount;
     } else {
         isFirst = false;
     }
@@ -347,7 +347,7 @@ bool NativeFunction3::MarshallAndDispatch_Global_BoolBoolBool(void* arSelf /* na
     bool isSecond /* src: GUESS (medium) */;
     if (count > 1) {
         isSecond = UnpackBool(arStackFrame, 1, base);
-        count = ((Struct_140a124f0_stackFrame*)arStackFrame)->unk38;
+        count = ((Struct_140a124f0_stackFrame*)arStackFrame)->argCount;
     } else {
         isSecond = false;
     }

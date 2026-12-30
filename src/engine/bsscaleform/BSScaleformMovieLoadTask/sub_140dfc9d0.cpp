@@ -9,8 +9,8 @@ namespace {
 // Struct_140dfc9d0_table: the fields this code uses; src: SHAPE (confidence: low, one object only because its slots are read by fixed numbers; 3 accesses, class not known)
 struct Struct_140dfc9d0_table {
     unsigned char _pad_0[0x8];
-    unsigned long long unk08;           // 08
-    unsigned long long unk10;           // 10
+    unsigned long long naturalIndex;           // 08  src: GUESS (medium)
+    unsigned long long format;           // 10  src: GUESS (medium)
 };
 }
 
@@ -25,7 +25,7 @@ namespace {
 // Struct_140dfc9d0_slots: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_140dfc9d0_slots {
     unsigned char _pad_0[0x8];
-    unsigned long long unk08;  // 08
+    unsigned long long sizeMask;  // 08  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_140dfc9d0_slots) == 0x10, "Struct_140dfc9d0_slots layout");
 }
@@ -67,16 +67,16 @@ extern "C" void sub_140dfc9d0(u64** table /* src: GUESS (medium) */, Opaque_140d
         BSTScatterTable_Insert_fcd30(table, alloc2, pval, hash);
         return;
     }
-    u64 bucket = hash & (u64)slots->unk08;  // src: GUESS (medium)
+    u64 bucket = hash & (u64)slots->sizeMask;  // src: GUESS (medium)
     u64 index = bucket;  // src: GUESS (medium)
     u64 probe = bucket + 2 * (bucket + 1);  // src: GUESS (low)
     u64* node = &((unsigned long long*)slots)[probe];  // src: GUESS (medium)
-    if (*node == 0xFFFFFFFFFFFFFFFEull || ((Struct_140dfc9d0_table*)node)->unk08 != bucket) {
+    if (*node == 0xFFFFFFFFFFFFFFFEull || ((Struct_140dfc9d0_table*)node)->naturalIndex != bucket) {
         BSTScatterTable_Insert_fcd30(table, alloc2, pval, hash);
         return;
     }
     // Walk the probe chain until a node matches bucket and the equality callback.
-    while (((Struct_140dfc9d0_table*)node)->unk08 != bucket || !GFxTextFormat_equals((char*)((Struct_140dfc9d0_table*)node)->unk10, *pval)) {
+    while (((Struct_140dfc9d0_table*)node)->naturalIndex != bucket || !GFxTextFormat_equals((char*)((Struct_140dfc9d0_table*)node)->format, *pval)) {
         index = *node;
         if (index == 0xFFFFFFFFFFFFFFFFull) {
             BSTScatterTable_Insert_fcd30(table, alloc2, pval, hash);

@@ -37,14 +37,14 @@ namespace {
 // Struct_1409933a0_a1: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_1409933a0_a1 {
     unsigned char _pad_0[0x302A0];
-    unsigned char unk302A0;  // 302A0
+    unsigned char localMapCamera;  // 302A0  src: GUESS (medium)
     unsigned char _pad_302A1[0x117];
-    void* unk303B8;                     // 303B8
-    unsigned int unk303C0;              // 303C0
+    void* objectInterface;                     // 303B8  src: GUESS (medium)
+    unsigned int valueType;              // 303C0  src: GUESS (medium)
     unsigned char _pad_303C4[0x4];
-    char* unk303C8;  // 303C8
+    char* objectValue;  // 303C8  src: GUESS (medium)
     unsigned char _pad_303D0[0x2C];
-    unsigned char unk303FC;             // 303FC
+    unsigned char isEnabled;             // 303FC  src: GUESS (medium)
     unsigned char unk303FD;             // 303FD
     unsigned char unk303FE;             // 303FE
     unsigned char _pad_303FF[0x1];
@@ -66,11 +66,11 @@ void GFxValue_ObjectInterface_ObjectRelease(void* unused, char* t, int* p);
 }
 
 extern "C" void sub_1409933a0(Struct_1409933a0_a1* self /* src: GUESS (medium) */, char isEnabled /* src: GUESS (medium) */) {
-    if ((char)self->unk303FC != isEnabled) {
+    if ((char)self->isEnabled != isEnabled) {
         self->unk303FD = 0;
-        self->unk303FC = isEnabled;
+        self->isEnabled = isEnabled;
         self->unk303FE = isEnabled;
-        LocalMapCamera* unk302A0 = (LocalMapCamera*)&self->unk302A0;
+        LocalMapCamera* unk302A0 = (LocalMapCamera*)&self->localMapCamera;
         LocalMapCamera_Reset((char*)unk302A0);
         if (isEnabled) {
             LocalMapCamera_SetInitialPosition((char*)unk302A0, (char*)&((Struct_1409933a0_DAT_143230778*)g_pPlayer)->position[0]);
@@ -97,7 +97,7 @@ extern "C" void sub_1409933a0(Struct_1409933a0_a1* self /* src: GUESS (medium) *
                 }
             }
         }
-        char unk303FC = self->unk303FC;
+        char unk303FC = self->isEnabled;
         struct Rec {
             long long a;
             unsigned b;
@@ -106,8 +106,8 @@ extern "C" void sub_1409933a0(Struct_1409933a0_a1* self /* src: GUESS (medium) *
         r.a = 0;
         r.b = 2;
         *(char*)&r.c = unk303FC;
-        GFxValue_ObjectInterface_Invoke((void**)self->unk303B8, self->unk303C8, 0, "Show",
-                                        (char*)&r, 1, (self->unk303C0 & 0x8f) == 8);
+        GFxValue_ObjectInterface_Invoke((void**)self->objectInterface, self->objectValue, 0, "Show",
+                                        (char*)&r, 1, (self->valueType & 0x8f) == 8);
         LocalMapMenu_ResetMarkers((char*)self);
         if ((r.b >> 6) & 1)
             GFxValue_ObjectInterface_ObjectRelease((void*)r.a, (char*)&r, (int*)r.c);

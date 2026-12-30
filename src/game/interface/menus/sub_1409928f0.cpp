@@ -15,7 +15,7 @@ namespace {
 // Struct_1409928f0_holder: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_1409928f0_holder {
     unsigned char _pad_0[0x8];
-    unsigned char unk08[0x8];  // 08  src: SHAPE (embedded object: address only)
+    unsigned char refCount[0x8];  // 08  src: SHAPE (embedded object: address only); name src: GUESS (medium)
 };
 static_assert(sizeof(Struct_1409928f0_holder) == 0x10, "Struct_1409928f0_holder layout");
 }
@@ -24,7 +24,7 @@ namespace {
 // Struct_1409928f0_refA: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_1409928f0_refA {
     unsigned char _pad_0[0x28];
-    unsigned char unk28[0x8];  // 28  src: SHAPE (embedded object: address only)
+    unsigned char refCount[0x8];  // 28  src: SHAPE (embedded object: address only); name src: GUESS (medium)
 };
 static_assert(sizeof(Struct_1409928f0_refA) == 0x30, "Struct_1409928f0_refA layout");
 }
@@ -42,14 +42,14 @@ extern "C" UIMessageQueueNode* sub_1409928f0(Struct_140992a70* list /* src: GUES
         Struct_1409928f0* refA = cur->next;  // src: GUESS (medium)
         // Hold refA across the call so it cannot be freed while the command runs.
         if (refA)
-            _InterlockedIncrement((volatile long*)((Struct_1409928f0_refA*)refA)->unk28);
+            _InterlockedIncrement((volatile long*)((Struct_1409928f0_refA*)refA)->refCount);
         Script_CompileAndRun(cur->payload, cur->compiler, 1u, (TESForm*)refA);
-        if (refA && ((_InterlockedExchangeAdd((volatile long*)((Struct_1409928f0_refA*)refA)->unk28, -1) - 1) & 0x3FF) == 0)
+        if (refA && ((_InterlockedExchangeAdd((volatile long*)((Struct_1409928f0_refA*)refA)->refCount, -1) - 1) & 0x3FF) == 0)
             ((Script*)&refA->handleRefCounted)->InitializeDataComponent();  // src: GUESS (confidence: medium) (read off the code: vcall Script)
         Struct_1409928f0* refB = cur->next;  // src: GUESS (low)
         if (refB) {
             Struct_1409928f0_holder* holder = (Struct_1409928f0_holder*)&refB->handleRefCounted;  // src: GUESS (low)
-            if (((_InterlockedExchangeAdd((volatile long*)&holder->unk08, -1) - 1) & 0x3FF) == 0)
+            if (((_InterlockedExchangeAdd((volatile long*)&holder->refCount, -1) - 1) & 0x3FF) == 0)
                 ((NiRefObject*)holder)->DeleteThis();
         }
         if (cur->payload)

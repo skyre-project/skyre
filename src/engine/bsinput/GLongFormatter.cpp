@@ -14,8 +14,8 @@ struct Struct_140d6fdf0_a1 {
     void* unk18;                        // 18
     unsigned int formatFlags;                 // 20  src: GUESS (low)
     unsigned char unk24;                // 24
-    unsigned char unk25;                // 25
-    unsigned char unk26;                // 26
+    unsigned char separatorAndSign;                // 25  src: GUESS (low) (field of GLongFormatter)
+    unsigned char isUpperCase;                // 26  src: GUESS (low) (field of GLongFormatter)
     unsigned char _pad_27[0x1];
     void* buffer;                        // 28  src: GUESS (low)
     unsigned int stringFlags;                 // 30  src: GUESS (low)
@@ -41,11 +41,11 @@ void* GLongFormatter::Construct_140d6fdf0(Struct_140e37ca0* owner /* src: GUESS 
     self->IsConverted = 0;
     _ReadWriteBarrier();
 
-    uint8_t unk26 = self->unk26;
+    uint8_t unk26 = self->isUpperCase;
     self->formatFlags = (self->formatFlags & 0xFFFFFC21u) | 0x21u;
     self->unk24 = (self->unk24 & 0xA0u) | 0x20u;
-    self->unk26 = (unk26 & 0xF1u) | 0x01u;
-    self->unk25 = 0;
+    self->isUpperCase = (unk26 & 0xF1u) | 0x01u;
+    self->separatorAndSign = 0;
 
     self->buffer = 0;
     self->stringFlags = (self->stringFlags & 0xFFFFFFEAu) | 0x0Au;

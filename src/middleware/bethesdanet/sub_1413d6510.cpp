@@ -10,11 +10,11 @@ namespace {
 // Struct_1413d6510_v6: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_1413d6510_v6 {
     unsigned char _pad_0[0x220];
-    void* unk220;  // 220
+    void* nameStart;  // 220  src: GUESS (medium)
     unsigned char _pad_228[0x8];
-    void* unk230;  // 230
+    void* nameEnd;  // 230  src: GUESS (medium)
     unsigned char _pad_238[0x8];
-    unsigned char unk240[0x8];  // 240  src: SHAPE (embedded object: address only)
+    unsigned char nameBuffer[0x8];  // 240  src: SHAPE (embedded object: address only); name src: GUESS (medium)
 };
 static_assert(sizeof(Struct_1413d6510_v6) == 0x248, "Struct_1413d6510_v6 layout");
 }
@@ -71,9 +71,9 @@ struct FixedWString {
 extern "C" void* sub_1413d6510(FixedWString<1>* self /* src: GUESS (medium) */, void* world /* src: GUESS (low) */, unsigned int serverIndex /* src: GUESS (medium) */, const char* object /* src: GUESS (low) */) {
     if (world) {
         Struct_1413d6510_v6* server = (Struct_1413d6510_v6*)(*(uintptr_t (**)(void*, unsigned int))(*(uintptr_t*)world + 8))(world, serverIndex);
-        const uint16_t* unk220 = (const uint16_t*)server->unk220;
-        intptr_t nameLength = (const uint16_t*)server->unk230 - unk220;
-        const uint16_t* unk240 = (const uint16_t*)&server->unk240;
+        const uint16_t* unk220 = (const uint16_t*)server->nameStart;
+        intptr_t nameLength = (const uint16_t*)server->nameEnd - unk220;
+        const uint16_t* unk240 = (const uint16_t*)&server->nameBuffer;
         if (!nameLength)
             unk220 = unk240;
 

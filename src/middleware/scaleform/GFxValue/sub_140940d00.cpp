@@ -12,7 +12,7 @@ namespace {
 // Struct_140940d00_DAT_143230778: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_140940d00_DAT_143230778 {
     unsigned char _pad_0[0x730];
-    unsigned int unk730;  // 730
+    unsigned int jailSentence;  // 730  src: GUESS (low) (field of PlayerCharacter)
 };
 static_assert(sizeof(Struct_140940d00_DAT_143230778) == 0x734, "Struct_140940d00_DAT_143230778 layout");
 }
@@ -21,9 +21,9 @@ namespace {
 // Struct_140940d00_v5: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
 struct Struct_140940d00_v5 {
     unsigned char _pad_0[0xF8];
-    void* unkF8;  // F8
+    void* keywordForm;  // F8  src: GUESS (medium)
     unsigned char _pad_100[0x18];
-    char unk118;  // 118
+    char flags;  // 118  src: GUESS (medium)
     unsigned char _pad_119[0x7];
 };
 static_assert(sizeof(Struct_140940d00_v5) == 0x120, "Struct_140940d00_v5 layout");
@@ -44,7 +44,7 @@ extern "C" char sub_140940d00(InventoryEntryData* inventoryEntryData) {
     if (!r)
         return 0;
     TESBoundObject* object = inventoryEntryData->object;
-    if (((ItemChange*)inventoryEntryData)->IsQuestObject() && ((Struct_140940d00_DAT_143230778*)g_pPlayer)->unk730 > 0u)
+    if (((ItemChange*)inventoryEntryData)->IsQuestObject() && ((Struct_140940d00_DAT_143230778*)g_pPlayer)->jailSentence > 0u)
         return 0;
     if (isPlayable) {
         Struct_140940d00_v5* curObject = 0;
@@ -57,10 +57,10 @@ extern "C" char sub_140940d00(InventoryEntryData* inventoryEntryData) {
             if (!curObject) {
                 goto check_vt;
             }
-            if ((curObject->unk118 & 2) == 0) {
-                char* unkF8 = (char*)curObject->unkF8;
+            if ((curObject->flags & 2) == 0) {
+                char* unkF8 = (char*)curObject->keywordForm;
                 void* defaultObject = BGSDefaultObjectManager_GetDefaultObject(0x11c);
-                if (!(*(unsigned char (**)(void*, void*))(unkF8 + 0x20))(&curObject->unkF8, defaultObject))
+                if (!(*(unsigned char (**)(void*, void*))(unkF8 + 0x20))(&curObject->keywordForm, defaultObject))
                     goto check_vt;
             }
             return 0;

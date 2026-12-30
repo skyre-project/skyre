@@ -10,12 +10,12 @@
 namespace {
 // Struct_140210c60_newRoot: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_140210c60_newRoot {
-    long long unk00;  // 00
+    long long firstKey;  // 00  src: GUESS (medium)
     unsigned char _pad_8[0x1E8];
     long long auxVal;                   // 1F0  src: GUESS (low)
-    long long unk1F8;                   // 1F8
+    long long rightChild;                   // 1F8  src: GUESS (medium)
     unsigned char _pad_200[0x1FC];
-    unsigned int unk3FC;  // 3FC
+    unsigned int keyCount;  // 3FC  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_140210c60_newRoot) == 0x400, "Struct_140210c60_newRoot layout");
 }
@@ -49,10 +49,10 @@ extern "C" long long sub_140210c60(Struct_140210ea0* tree /* src: GUESS (medium)
         ret = *key;
         Struct_140210c60_newRoot* newRoot = (Struct_140210c60_newRoot*)tree->unk08;  // src: GUESS (medium) root node being filled in
         s64 auxVal = aux;  // src: GUESS (low) copy of allocated aux
-        newRoot->unk00 = *key;
+        newRoot->firstKey = *key;
         newRoot->auxVal = auxVal;
-        newRoot->unk1F8 = child;
-        newRoot->unk3FC = 1;  // single key in the new root
+        newRoot->rightChild = child;
+        newRoot->keyCount = 1;  // single key in the new root
         ++tree->unk1C;  // tree level count
     }
     return ret;

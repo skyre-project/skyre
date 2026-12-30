@@ -6,8 +6,8 @@ namespace {
 // Struct_141111ab0_a2: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_141111ab0_a2 {
     unsigned char _pad_0[0x10];
-    char* unk10;                        // 10
-    int unk18;                          // 18
+    char* triangles;                        // 10  src: GUESS (medium)
+    int triangleCount;                          // 18  src: GUESS (medium)
     unsigned char _pad_1C[0x4];
 };
 static_assert(sizeof(Struct_141111ab0_a2) == 0x20, "Struct_141111ab0_a2 layout");
@@ -19,10 +19,10 @@ struct Opaque_141111ab0_a1;  // src: SHAPE (opaque placeholder: the pointer is o
 // locals: src: GUESS (confidence: medium) (named from their use)
 extern "C" void sub_141111ab0(Opaque_141111ab0_a1* mesh /* src: GUESS (medium) */, Struct_141111ab0_a2* geometry /* src: GUESS (low) */) {
     int i = 0;
-    if (geometry->unk18 > 0) {
+    if (geometry->triangleCount > 0) {
         int64_t offset = 0;
         do {
-            int* rec = (int*)(geometry->unk10 + offset);
+            int* rec = (int*)(geometry->triangles + offset);
             int material = rec[3];
             int64_t coords[3];
             coords[0] = rec[0];
@@ -31,6 +31,6 @@ extern "C" void sub_141111ab0(Opaque_141111ab0_a1* mesh /* src: GUESS (medium) *
             hkgpIndexedMesh_addTriangle(mesh, coords, i, material, 0);
             ++i;
             offset += 0x10;
-        } while (i < geometry->unk18);
+        } while (i < geometry->triangleCount);
     }
 }

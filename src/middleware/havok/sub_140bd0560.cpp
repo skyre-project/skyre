@@ -13,8 +13,8 @@
 namespace {
 // Struct_140bd0560_v10: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
 struct Struct_140bd0560_v10 {
-    unsigned long long unk00;           // 00
-    int unk08;                          // 08
+    unsigned long long key;           // 00  src: GUESS (medium)
+    int variableIndex;                          // 08  src: GUESS (medium)
     unsigned char _pad_C[0x4];
     void* next;  // 10  src: GUESS (medium)
 };
@@ -40,13 +40,13 @@ extern "C" unsigned char sub_140bd0560(BShkbAnimationGraph* self_, char* nameOut
             Struct_140bd0560_v10* unk10 = &((Struct_140bd0560_v10*)unk98)[idx];
             if (unk10->next) {
                 unsigned long long key = g_striState;
-                while (unk10->unk00 != key) {
+                while (unk10->key != key) {
                     unk10 = (Struct_140bd0560_v10*)unk10->next;
                     if ((char*)unk10 == (char*)projectDBData->unk88)
                         break;
                 }
-                if (unk10->unk00 == key) {
-                    int unk08 = unk10->unk08;
+                if (unk10->key == key) {
+                    int unk08 = unk10->variableIndex;
                     if (unk08 >= 0 && unk08 < lazyVariableValueSet->count) {
                         unsigned stateId = ((unsigned*)lazyVariableValueSet->data)[(long long)unk08];
                         if ((int)stateId >= 0) {

@@ -11,7 +11,7 @@ namespace {
 // Struct_141198920_p1: the fields this code uses; src: SHAPE (1 accesses, class not known)
 struct Struct_141198920_p1 {
     unsigned char _pad_0[0x178];
-    char* unk178;  // 178
+    char* errorMessage;  // 178  src: GUESS (medium)
 };
 }
 
@@ -19,7 +19,7 @@ namespace {
 // Struct_141198920_unk200: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_141198920_unk200 {
     unsigned char _pad_0[0x1];
-    unsigned char unk01[0x7];  // 01  src: SHAPE (embedded object: address only)
+    unsigned char pixels[0x7];  // 01  src: SHAPE (embedded object: address only); name src: GUESS (medium)
 };
 static_assert(sizeof(Struct_141198920_unk200) == 0x8, "Struct_141198920_unk200 layout");
 }
@@ -157,7 +157,7 @@ extern "C" void sub_141198920(Struct_141198920* png /* src: GUESS (medium) */, c
             break;
         }
         if (iVar4 != 0) {
-            const char* zlibMessage = ((Struct_141198920_p1*)png)->unk178;  // z_stream::msg
+            const char* zlibMessage = ((Struct_141198920_p1*)png)->errorMessage;  // z_stream::msg
             png_error(png, zlibMessage ? zlibMessage : "Decompression error");
         }
     } while (png->outputBytesLeft != 0);
@@ -176,10 +176,10 @@ extern "C" void sub_141198920(Struct_141198920* png /* src: GUESS (medium) */, c
     png->unk22C = uVar5;
     char cVar2 = *(char*)png->rowBuffer;
     if (cVar2 != 0)
-        png_read_filter_row(png, &png->rowWidth, ((Struct_141198920_unk200*)png->rowBuffer)->unk01, ((Struct_141198920_unk200*)png->unk1F8)->unk01, (unsigned char)cVar2);
+        png_read_filter_row(png, &png->rowWidth, ((Struct_141198920_unk200*)png->rowBuffer)->pixels, ((Struct_141198920_unk200*)png->unk1F8)->pixels, (unsigned char)cVar2);
     png_crc_read_a7020(png, png->unk1F8, png->rowBuffer, png->unk1E4 + 1);
     if ((png->unk410 & 4) != 0 && png->unk418 == '@')
-        png_do_read_intrapixel(&png->rowWidth, ((Struct_141198920_unk200*)png->rowBuffer)->unk01);
+        png_do_read_intrapixel(&png->rowWidth, ((Struct_141198920_unk200*)png->rowBuffer)->pixels);
     if ((int)png->transformFlags != 0 || (png->streamFlags & 0x400000) != 0) png_do_read_transformations(png);
     unsigned int fillv;
     if (png->isInterlaced == 0 || (*(unsigned char*)&png->transformFlags & 2) == 0) {

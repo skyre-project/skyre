@@ -7,9 +7,9 @@ namespace {
 // Struct_1412d1cc0_self: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_1412d1cc0_self {
     unsigned char _pad_0[0x8];
-    void* unk08;                        // 08
-    void* unk10;                        // 10
-    void* unk18;                        // 18
+    void* entriesBegin;                        // 08  src: GUESS (medium)
+    void* entriesEnd;                        // 10  src: GUESS (medium)
+    void* capacityEnd;                        // 18  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_1412d1cc0_self) == 0x20, "Struct_1412d1cc0_self layout");
 }
@@ -19,15 +19,15 @@ extern "C" void* DAT_143356370;
 extern "C" __int64 sub_1412d1cc0(void* p) {
     try {
         Struct_1412d1cc0_self* self = (Struct_1412d1cc0_self*)p;
-        void* v = self->unk08;
+        void* v = self->entriesBegin;
         if (v) {
             if (g_bnet_ModDetails_dtor_pItem) {
                 if (g_bnet_ModDetails_dtor_ptr)
                     ((void (*)(void*))g_bnet_ModDetails_dtor_ptr)(v);
             }
-            self->unk08 = 0;
-            self->unk10 = 0;
-            self->unk18 = 0;
+            self->entriesBegin = 0;
+            self->entriesEnd = 0;
+            self->capacityEnd = 0;
         }
         return 0;
     } catch (...) {

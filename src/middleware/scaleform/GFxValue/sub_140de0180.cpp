@@ -8,9 +8,9 @@ namespace {
 // Struct_140de0180_v8: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_140de0180_v8 {
     unsigned char _pad_0[0x8];
-    char* unk08;                        // 08
-    unsigned char unk10[0x8];           // 10  src: SHAPE (embedded object: address only)
-    char* unk18;                        // 18
+    char* next;                        // 08  src: GUESS (medium)
+    unsigned char refCount[0x8];           // 10  src: SHAPE (embedded object: address only); name src: GUESS (medium)
+    char* prev;                        // 18  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_140de0180_v8) == 0x20, "Struct_140de0180_v8 layout");
 }
@@ -19,7 +19,7 @@ namespace {
 // Struct_140de0180_v5: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_140de0180_v5 {
     unsigned char _pad_0[0x8];
-    unsigned long long unk08;  // 08
+    unsigned long long count;  // 08  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_140de0180_v5) == 0x10, "Struct_140de0180_v5 layout");
 }
@@ -37,11 +37,11 @@ extern "C" void sub_140de0180(Struct_140ddd240* self, GRefCountCollector_323* po
     GASFunctionRefBase_ForEachChild_GC_159d0((char**)&self->unk128, (char*)pool);
     Struct_140de0180_v5* childArray = (Struct_140de0180_v5*)self->unk140;
     if (childArray) {
-        unsigned long long n = childArray->unk08;
+        unsigned long long n = childArray->count;
         for (unsigned long long i = 0; i < n; ++i) {
             Struct_140de0180_v8* childNode = (Struct_140de0180_v8*)((char**)(*(char**)(self->unk140)))[i];
             if (childNode) {
-                unsigned* rc = (unsigned*)&childNode->unk10;
+                unsigned* rc = (unsigned*)&childNode->refCount;
                 if ((--*rc & 0x3ffffff) != 0) {
                     GRefCountBaseGC_323_ReleaseInternal((char*)childNode);
                 } else {
@@ -49,8 +49,8 @@ extern "C" void sub_140de0180(Struct_140ddd240* self, GRefCountCollector_323* po
                     unsigned x = *rc | 0x4000000u;
                     *rc = x;
                     if (((x >> 0x1b) & 1) == 0) {
-                        childNode->unk18 = (char*)((GRefCountBaseGC_323*)((char*)pool->pLastPtr->pNext))->pPrev;
-                        childNode->unk08 = (char*)pool->pLastPtr->pNext;
+                        childNode->prev = (char*)((GRefCountBaseGC_323*)((char*)pool->pLastPtr->pNext))->pPrev;
+                        childNode->next = (char*)pool->pLastPtr->pNext;
                         *(char**)&((GRefCountBaseGC_323*)((char*)pool->pLastPtr->pNext))->pPrev = (char*)childNode;
                         *(char**)&pool->pLastPtr->pNext = (char*)childNode;
                         pool->pLastPtr = (GRefCountBaseGC_323*)childNode;

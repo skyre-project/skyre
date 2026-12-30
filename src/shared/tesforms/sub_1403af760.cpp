@@ -9,7 +9,7 @@ namespace {
 // Struct_1403af760_unk00: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_1403af760_unk00 {
     unsigned char _pad_0[0x2A08];
-    int unk2A08;  // 2A08
+    int initThreadEpoch;  // 2A08  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_1403af760_unk00) == 0x2A0C, "Struct_1403af760_unk00 layout");
 }
@@ -96,7 +96,7 @@ extern "C" long long sub_1403af760(char* table /* src: GUESS (medium) */, BSAnim
                 while (1) {
                     Struct_1403af760_record* record = (Struct_1403af760_record*)*cur;  // src: GUESS (medium) candidate record
                     if (record) {
-                        if (ImageSpaceEffectTemporalAA_Render_guard > tls->tlsBlock->unk2A08) {
+                        if (ImageSpaceEffectTemporalAA_Render_guard > tls->tlsBlock->initThreadEpoch) {
                             crt_Init_thread_header(&ImageSpaceEffectTemporalAA_Render_guard);
                             if (ImageSpaceEffectTemporalAA_Render_guard == -1) {
                                 MersenneTwister_ctor(g_MersenneTwister);

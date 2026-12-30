@@ -11,7 +11,7 @@ namespace {
 // Struct_1411ead60_obj: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_1411ead60_obj {
     unsigned char _pad_0[0x28];
-    void* unk28;  // 28
+    void* navmesh;  // 28  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_1411ead60_obj) == 0x30, "Struct_1411ead60_obj layout");
 }
@@ -19,9 +19,9 @@ namespace {
 // Struct_1411ead60_src: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_1411ead60_src {
     unsigned char _pad_0[0x8];
-    long long unk08;  // 08
+    long long infos;  // 08  src: GUESS (medium)
     unsigned char _pad_10[0x8];
-    unsigned int unk18;  // 18
+    unsigned int count;  // 18  src: GUESS (medium)
     unsigned char _pad_1C[0x4];
 };
 static_assert(sizeof(Struct_1411ead60_src) == 0x20, "Struct_1411ead60_src layout");
@@ -60,17 +60,17 @@ int* BSNavmeshArrayLock::Construct_1411ead60(void* src__p) {
     Struct_1411ead60_src* src /* src: GUESS (high) */ = (Struct_1411ead60_src*)src__p;
     *(int*)self = 0x80000000;
     BSTArrayBase_ctor((int*)self + 0x42);
-    unsigned n = src->unk18;  // src.count  // src: GUESS (high)
+    unsigned n = src->count;  // src.count  // src: GUESS (high)
     BSTArray_SetSize_eb3c0(self, n);
     if (n != 0) {
         long long off = 0;  // byte offset into src data / dest slots  // src: GUESS (medium)
         u64 cnt = n;  // src.count  // src: GUESS (high)
         do {
-            Struct_1411ead60_obj* obj = (Struct_1411ead60_obj*)*(char**)(off + src->unk08);  // src.data[i]  // src: GUESS (medium)
+            Struct_1411ead60_obj* obj = (Struct_1411ead60_obj*)*(char**)(off + src->infos);  // src.data[i]  // src: GUESS (medium)
             if (obj != 0) {
                 char* slots = (char*)&self->navmeshes;  // inline storage  // src: GUESS (medium)
                 if (-1 < *(int*)self) slots = self->navmeshes;  // heap storage when capacity sign bit clear
-                long long* np = (long long*)obj->unk28;  // refcounted pointer of source object  // src: GUESS (medium)
+                long long* np = (long long*)obj->navmesh;  // refcounted pointer of source object  // src: GUESS (medium)
                 if (np != 0) IncRef(np);
                 long long* old = *(long long**)(off + slots);  // existing slot value  // src: GUESS (medium)
                 if (np != old) {

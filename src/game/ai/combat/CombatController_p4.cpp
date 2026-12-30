@@ -18,7 +18,7 @@ namespace {
 // Struct_140562740_self: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_140562740_self {
     unsigned char _pad_0[0x43];
-    char unk43;  // 43
+    char isInactive;  // 43  src: GUESS (medium)
 };
 }
 extern "C" void BSPointerHandleManagerInterface_GetSmartPointer_676c0(void* it, void* out);  // 1402676c0
@@ -30,8 +30,8 @@ extern "C" void Actor_CombatStateActiveChange(void* p, bool b);  // 14068bfe0
 void CombatController::SetInactive(char newFlag /* src: GUESS (low) */) {
     SKD_FN(140562740);
     Actor* self = (Actor*)this;
-    if (((Struct_140562740_self*)self)->unk43 != newFlag) {
-        ((Struct_140562740_self*)self)->unk43 = newFlag;
+    if (((Struct_140562740_self*)self)->isInactive != newFlag) {
+        ((Struct_140562740_self*)self)->isInactive = newFlag;
         char* resolved = nullptr;  // src: GUESS (medium) out-param of BSPointerHandle::get
         struct {
             unsigned cnt;
@@ -48,7 +48,7 @@ void CombatController::SetInactive(char newFlag /* src: GUESS (low) */) {
         if (container.cnt != 0) {
             BSPointerHandleManagerInterface_GetSmartPointer_676c0(&container, &resolved);
             target = (Actor*)resolved;
-            newFlag = ((Struct_140562740_self*)self)->unk43;
+            newFlag = ((Struct_140562740_self*)self)->isInactive;
         } else {
             target = (Actor*)container.p2;
         }

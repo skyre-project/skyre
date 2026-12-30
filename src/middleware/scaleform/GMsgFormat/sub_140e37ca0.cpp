@@ -8,7 +8,7 @@ namespace {
 struct Struct_140e37ca0_pool {
     void* allocator;  // 00  src: GUESS (low)
     unsigned char _pad_8[0x208];
-    unsigned long long unk210;  // 210
+    unsigned long long bytesFree;  // 210  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_140e37ca0_pool) == 0x218, "Struct_140e37ca0_pool layout");
 }
@@ -23,7 +23,7 @@ extern "C" int sub_140e37ca0(Struct_140e37ca0* self, unsigned int* valuePtr /* s
         Struct_140e37ca0_pool* pool = (Struct_140e37ca0_pool*)&self->unk1E0;  // src: GUESS (medium) (sub-allocator state at self+0x1e0)
         do {
             char* record;  // src: GUESS (medium) (0x60-byte allocation result)
-            if (pool->unk210 < 0x60u) {
+            if (pool->bytesFree < 0x60u) {
                 void* allocator = pool->allocator;  // src: GUESS (medium) (vtable-allocator object)
                 if (!allocator)
                     allocator = GMemory_pGlobalHeap;
@@ -34,9 +34,9 @@ extern "C" int sub_140e37ca0(Struct_140e37ca0* self, unsigned int* valuePtr /* s
                 self->unk3E8 = alignedPtr + 8;
                 unsigned long long delta = alignedPtr - (unsigned long long)pool;  // src: GUESS (low)
                 if (delta >= 0x200)
-                    pool->unk210 = 0;
+                    pool->bytesFree = 0;
                 else
-                    pool->unk210 = 0x200 - delta;
+                    pool->bytesFree = 0x200 - delta;
             }
             char* entry;  // src: GUESS (medium) (initialised record passed to sub_140d70d40)
             if (record)

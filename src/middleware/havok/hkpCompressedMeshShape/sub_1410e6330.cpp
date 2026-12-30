@@ -8,14 +8,14 @@
 namespace {
 // Struct_1410e6330_x78_el: the fields this code uses; src: SHAPE (1 accesses, class not known)
 struct Struct_1410e6330_x78_el {
-    unsigned char unk00[0x30];  // 00
+    unsigned char transform[0x30];  // 00  src: GUESS (medium)
 };
 }
 
 namespace {
 // Struct_1410e6330_xA8_el: the fields this code uses; src: SHAPE (1 accesses, class not known)
 struct Struct_1410e6330_xA8_el {
-    unsigned char unk00[0x60];  // 00
+    unsigned char convexPiece[0x60];  // 00  src: GUESS (medium)
 };
 }
 
@@ -23,11 +23,11 @@ namespace {
 // Struct_1410e6330_a1: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_1410e6330_a1 {
     unsigned char _pad_0[0x78];
-    unsigned char unk78[0x30];          // 78  src: SHAPE (embedded object: address only)
-    unsigned char unkA8[0x20];          // A8  src: SHAPE (embedded object: address only)
-    float unkC8;                        // C8
+    unsigned char transforms[0x30];          // 78  src: SHAPE (embedded object: address only); name src: GUESS (medium)
+    unsigned char convexPieces[0x20];          // A8  src: SHAPE (embedded object: address only); name src: GUESS (medium)
+    float error;                        // C8  src: GUESS (medium)
     unsigned char _pad_CC[0x54];
-    unsigned char unk120[0x8];  // 120  src: SHAPE (embedded object: address only)
+    unsigned char scaling[0x8];  // 120  src: SHAPE (embedded object: address only); name src: GUESS (medium)
 };
 static_assert(sizeof(Struct_1410e6330_a1) == 0x128, "Struct_1410e6330_a1 layout");
 }
@@ -70,10 +70,10 @@ extern "C" void sub_1410e6330(Struct_1410e6330_a1* shape /* src: GUESS (medium) 
     xf.row1 = kVec4_0_0_0_1_copy2;
 
     if (tIdx != 0xFFFF) {
-        const __m128* src = (const __m128*)&((Struct_1410e6330_x78_el*)(*(uintptr_t*)&shape->unk78[0]))[(uint64_t)tIdx];
+        const __m128* src = (const __m128*)&((Struct_1410e6330_x78_el*)(*(uintptr_t*)&shape->transforms[0]))[(uint64_t)tIdx];
         xf.row0 = src[0];
         __m128 r1 = src[1];
-        __m128 r2 = *(__m128*)&shape->unk120[0];
+        __m128 r2 = *(__m128*)&shape->scaling[0];
         xf.row1 = r1;
         xf.row2 = r2;
     }
@@ -86,9 +86,9 @@ extern "C" void sub_1410e6330(Struct_1410e6330_a1* shape /* src: GUESS (medium) 
 
     void* part = (pIdx == 0xFFFF)
                      ? (void*)chunk
-                     : (void*)&((Struct_1410e6330_xA8_el*)(*(uintptr_t*)&shape->unkA8[0]))[(uint64_t)pIdx];
+                     : (void*)&((Struct_1410e6330_xA8_el*)(*(uintptr_t*)&shape->convexPieces[0]))[(uint64_t)pIdx];
 
-    UnpackQuantizedVertices(part, shape->unkC8, &xf, &arr);
+    UnpackQuantizedVertices(part, shape->error, &xf, &arr);
     ComputeAABBFromPoints(arr.data, arr.size, outAabb);
 
     int cap = arr.capacityAndFlags;

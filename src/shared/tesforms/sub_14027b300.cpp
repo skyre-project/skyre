@@ -9,7 +9,7 @@ namespace {
 // Struct_14027b300_next: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_14027b300_next {
     unsigned char _pad_0[0x10];
-    char* unk10;  // 10
+    char* next;  // 10  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_14027b300_next) == 0x18, "Struct_14027b300_next layout");
 }
@@ -17,7 +17,7 @@ static_assert(sizeof(Struct_14027b300_next) == 0x18, "Struct_14027b300_next layo
 namespace {
 // Struct_14027b300_node: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_14027b300_node {
-    unsigned int unk00;  // 00
+    unsigned int key;  // 00  src: GUESS (medium)
     unsigned char _pad_4[0x4];
     unsigned long long unk08;           // 08
     char* next;                        // 10  src: GUESS (medium)
@@ -29,7 +29,7 @@ namespace {
 // Struct_14027b300_prev: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_14027b300_prev {
     unsigned char _pad_0[0x10];
-    char* unk10;  // 10
+    char* next;  // 10  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_14027b300_prev) == 0x18, "Struct_14027b300_prev layout");
 }
@@ -51,20 +51,20 @@ extern "C" bool sub_14027b300(clib::BSTScatterTable* table /* src: GUESS (medium
             // the key is read once, after the hash call; the loop compares against this copy
             unsigned int searchKey = *key;
             do {
-                if (node->unk00 == searchKey) {
+                if (node->key == searchKey) {
                     *outValue = node->unk08;
                     found = true;
                     Struct_14027b300_next* next = (Struct_14027b300_next*)node->next;  // src: GUESS (medium)
                     char* end = (char*)table->sentinel;  // src: GUESS (medium)
                     if ((char*)next == end) {
                         if (prev)
-                            prev->unk10 = end;
+                            prev->next = end;
                         node->next = 0;
                     } else {
                         node->next = 0;
                         // memcpy_s copies the link into the slot; a missing link zeroes the slot and raises EINVAL (0x16)
                         memcpy_s(node, sizeof(*node), next, sizeof(*next));
-                        next->unk10 = 0;
+                        next->next = 0;
                     }
                     ++table->free;
                 } else {

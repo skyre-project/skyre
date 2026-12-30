@@ -7,7 +7,7 @@ namespace {
 // Struct_140148530_n2: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_140148530_n2 {
     unsigned char _pad_0[0x68];
-    unsigned int unk68;                 // 68
+    unsigned int flags;                 // 68  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_140148530_n2) == 0x6C, "Struct_140148530_n2 layout");
 }
@@ -41,7 +41,7 @@ extern "C" __int64 sub_140148530(Effect* self, __int64 srcEffect /* src: GUESS (
 
     Struct_140148530_n2* n2 = (Struct_140148530_n2*)src->effectSetting;
     float magnitude;
-    if ((n2->unk68 & 0x400) != 0)
+    if ((n2->flags & 0x400) != 0)
         magnitude = 0.0f;
     else
         magnitude = src->magnitude;
@@ -56,7 +56,7 @@ extern "C" __int64 sub_140148530(Effect* self, __int64 srcEffect /* src: GUESS (
 
     int durationTime = 0;
     int areaSize = 0;
-    if ((n2->unk68 & 0x800) == 0)
+    if ((n2->flags & 0x800) == 0)
         areaSize = src->areaSize;
     if (((*(clib::EffectSetting__EffectSettingData*)&n1->data).flags & 0x800) == 0 && areaSize >= 0) {
         *(int*)&dst->effectItem.area = areaSize;
@@ -65,7 +65,7 @@ extern "C" __int64 sub_140148530(Effect* self, __int64 srcEffect /* src: GUESS (
         n1 = self->baseEffect;
     }
 
-    if ((n2->unk68 & 0x200) == 0)
+    if ((n2->flags & 0x200) == 0)
         durationTime = src->durationTime;
     if (((*(clib::EffectSetting__EffectSettingData*)&n1->data).flags & 0x200) == 0 && durationTime >= 0) {
         *(int*)&dst->effectItem.duration = durationTime;

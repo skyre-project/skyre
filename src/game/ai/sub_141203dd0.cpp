@@ -16,7 +16,7 @@ static_assert(sizeof(Struct_141203dd0_aspActionAtNode_unk00) == 0xC, "Struct_141
 namespace {
 // Struct_141203dd0_aspActionAtNode: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_141203dd0_aspActionAtNode {
-    Struct_141203dd0_aspActionAtNode_unk00* unk00;  // 00
+    Struct_141203dd0_aspActionAtNode_unk00* actionAtNode;  // 00  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_141203dd0_aspActionAtNode) == 0x8, "Struct_141203dd0_aspActionAtNode layout");
 }
@@ -25,9 +25,9 @@ extern "C" void* BSPathingLocation_ctor_b6600(void* self, const void* a2);
 
 extern "C" Struct_1411b6600* sub_141203dd0(Struct_1411b6600* obj /* src: GUESS (high) */, Struct_1411b6f20* arLocation /* name src: FO4_PDB */, Struct_141203dd0_aspActionAtNode* aspActionAtNode /* name src: FO4_PDB */, unsigned int* arTangent /* name src: FO4_PDB */) {
     BSPathingLocation_ctor_b6600(obj, arLocation);  // src: GUESS (low)
-    obj->actionAtNode = (MovementMessageActivateDoor*)aspActionAtNode->unk00;
-    if (aspActionAtNode->unk00)
-        _InterlockedIncrement((volatile long*)&aspActionAtNode->unk00->unk08);
+    obj->actionAtNode = (MovementMessageActivateDoor*)aspActionAtNode->actionAtNode;
+    if (aspActionAtNode->actionAtNode)
+        _InterlockedIncrement((volatile long*)&aspActionAtNode->actionAtNode->unk08);
     obj->tangentX = arTangent[0];
     obj->tangentY = arTangent[1];
     obj->tangentZ = arTangent[2];

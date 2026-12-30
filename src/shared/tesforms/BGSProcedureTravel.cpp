@@ -22,7 +22,7 @@ namespace {
 // Struct_140487fb0_a1: the fields this code uses; src: SHAPE (1 accesses, class not known)
 struct Struct_140487fb0_a1 {
     unsigned char _pad_0[0x8];
-    void* unk08;  // 08
+    void* execState;  // 08  src: GUESS (medium)
 };
 }
 
@@ -30,7 +30,7 @@ namespace {
 // Struct_140487fb0_arContext: the fields this code uses; src: SHAPE (1 accesses, class not known)
 struct Struct_140487fb0_arContext {
     unsigned char _pad_0[0x10];
-    void* unk10;  // 10
+    void* packageData;  // 10  src: GUESS (low)
 };
 }
 
@@ -46,7 +46,7 @@ namespace {
 // Struct_140488210_unk00: the fields this code uses; src: SHAPE (1 accesses, class not known)
 struct Struct_140488210_unk00 {
     unsigned char _pad_0[0x10];
-    void* unk10;  // 10
+    void* packageData;  // 10  src: GUESS (low)
 };
 static_assert(sizeof(Struct_140488210_unk00) == 0x18, "Struct_140488210_unk00 layout");
 }
@@ -55,7 +55,7 @@ namespace {
 // Struct_140488210_unk08: the fields this code uses; src: SHAPE (1 accesses, class not known)
 struct Struct_140488210_unk08 {
     unsigned char _pad_0[0x8];
-    void* unk08;  // 08
+    void* destination;  // 08  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_140488210_unk08) == 0x10, "Struct_140488210_unk08 layout");
 }
@@ -73,7 +73,7 @@ namespace {
 // Struct_140487fb0_keyEntry: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_140487fb0_keyEntry {
     unsigned char _pad_0[0x8];
-    unsigned char unk08;  // 08
+    unsigned char boolFlags;  // 08  src: GUESS (medium)
     unsigned char _pad_9[0x7];
 };
 static_assert(sizeof(Struct_140487fb0_keyEntry) == 0x10, "Struct_140487fb0_keyEntry layout");
@@ -139,7 +139,7 @@ extern "C" char DAT_1418d0fb0[];
 // Dispatch on object kind (vfunc probes + flag lookup), then tail-call one of three handlers.
 long long BGSProcedureTravel::Process(void** arContext /* name src: FO4_PDB */) {
     SKD_FN(140487fb0);
-    BGSProcedureTravelExecState* auxData = (BGSProcedureTravelExecState*)((Struct_140487fb0_a1*)arContext)->unk08;  // src: GUESS (low) (args[1] holds a secondary record)
+    BGSProcedureTravelExecState* auxData = (BGSProcedureTravelExecState*)((Struct_140487fb0_a1*)arContext)->execState;  // src: GUESS (low) (args[1] holds a secondary record)
     IAIWorldLocation* candidate = auxData->destination;  // src: GUESS (low) (object with vtable tested by vfunc 0x90)
     long long returnValue;  // src: GUESS (medium) (returned by vfunc probe or fallback handler)
     bool flagBit;  // src: GUESS (medium) (bit 1 of lookup entry byte 8)
@@ -148,9 +148,9 @@ long long BGSProcedureTravel::Process(void** arContext /* name src: FO4_PDB */) 
     candidate = auxData->destination;
     if (candidate) {
         if (((bool (*)(void*))(*(IAIWorldLocation_vtbl**)candidate)->IsValid)(candidate)) {
-            Struct_140487fb0_keyEntry* keyEntry = (Struct_140487fb0_keyEntry*)BGSProcedureBase_ParameterArray_GetParam(&this->parameters, 1, (Struct_14044bcd0*)((Struct_140487fb0_arContext*)arContext[0])->unk10);  // src: GUESS (low)
+            Struct_140487fb0_keyEntry* keyEntry = (Struct_140487fb0_keyEntry*)BGSProcedureBase_ParameterArray_GetParam(&this->parameters, 1, (Struct_14044bcd0*)((Struct_140487fb0_arContext*)arContext[0])->packageData);  // src: GUESS (low)
             if (keyEntry)
-                flagBit = ((keyEntry->unk08 >> 1) & 1) != 0;
+                flagBit = ((keyEntry->boolFlags >> 1) & 1) != 0;
             else
                 flagBit = 0;
             returnValue = (long long)arContext[0];
@@ -223,13 +223,13 @@ void BGSProcedureTravel::InitActorLocation(Struct_140488150* arContext /* name s
 char BGSProcedureTravel::InitActorAnimPose(Struct_140488210* arContext /* name src: FO4_PDB */) {
     SKD_FN(140488210);
     // ctx[1][1] is a linked object; if it is missing or its check fails, take the vtable slot 9 path
-    IAIWorldLocation* link = (IAIWorldLocation*)((Struct_140488210_unk08*)arContext->unk08)->unk08;  // src: GUESS (low) [retyped link -> BGSAIWorldLocationInteriorCell: GUESS (confidence: medium), read off the code]
+    IAIWorldLocation* link = (IAIWorldLocation*)((Struct_140488210_unk08*)arContext->unk08)->destination;  // src: GUESS (low) [retyped link -> BGSAIWorldLocationInteriorCell: GUESS (confidence: medium), read off the code]
     if (!link || !link->IsValid())
         ((void (*)(void*, void**))(*(const BGSProcedureTravel_vtbl**)this)->InitExecState)(this, (void**)arContext);
-    Struct_140487fb0_keyEntry* lookup = (Struct_140487fb0_keyEntry*)BGSProcedureBase_ParameterArray_GetParam(&this->parameters, 1, (Struct_14044bcd0*)((Struct_140488210_unk00*)arContext->params)->unk10);  // src: GUESS (low)
+    Struct_140487fb0_keyEntry* lookup = (Struct_140487fb0_keyEntry*)BGSProcedureBase_ParameterArray_GetParam(&this->parameters, 1, (Struct_14044bcd0*)((Struct_140488210_unk00*)arContext->params)->packageData);  // src: GUESS (low)
     unsigned char result = 0;  // src: GUESS (medium)
     if (lookup) {
-        result = lookup->unk08 >> 1;
+        result = lookup->boolFlags >> 1;
         if (result & 1) {
             // bit 0 set: run both checks on the object at ctx[0]
             Actor* obj = (Actor*)(*(void**)arContext->params);  // src: GUESS (medium)

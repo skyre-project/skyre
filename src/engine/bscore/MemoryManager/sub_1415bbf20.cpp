@@ -15,7 +15,7 @@ namespace {
 // Struct_1415bbf20_mgr: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_1415bbf20_mgr {
     unsigned char _pad_0[0x10];
-    unsigned char unk10[0x8];  // 10  src: SHAPE (embedded object: address only)
+    unsigned char instance[0x8];  // 10  src: SHAPE (embedded object: address only); name src: GUESS (low)
 };
 static_assert(sizeof(Struct_1415bbf20_mgr) == 0x18, "Struct_1415bbf20_mgr layout");
 }
@@ -32,8 +32,8 @@ struct Opaque_1415bbf20_pb;
 namespace {
 // Struct_1415bbf20_el: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
 struct Struct_1415bbf20_el {
-    void* unk00;                        // 00
-    void* unk08;                        // 08
+    void* instance;                        // 00  src: GUESS (medium)
+    void* controlBlock;                        // 08  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_1415bbf20_el) == 0x10, "Struct_1415bbf20_el layout");
 }
@@ -43,7 +43,7 @@ namespace {
 struct Struct_1415bbf20_obj {
     unsigned char _pad_0[0x20];
     void* beg;                        // 20  src: GUESS (low)
-    void* unk28;                        // 28
+    void* end;                        // 28  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_1415bbf20_obj) == 0x30, "Struct_1415bbf20_obj layout");
 }
@@ -369,7 +369,7 @@ extern "C" void sub_1415bbf20(Cfg* cfg) {
         int two = 2;  // src: GUESS (low) mode argument
         int kind = 0x35;  // src: GUESS (medium) manager kind id
         Mgr* mgr = new Mgr(&kind, &f, &two);  // src: GUESS (medium) second manager object
-        void* pa = ((Struct_1415bbf20_mgr*)mgr)->unk10;  // src: GUESS (low) interface sub-object
+        void* pa = ((Struct_1415bbf20_mgr*)mgr)->instance;  // src: GUESS (low) interface sub-object
         Opaque_1415bbf20_pb* pb = (Opaque_1415bbf20_pb*)mgr;  // src: GUESS (low) owner pointer
         f.~Fn();
         struct {
@@ -378,8 +378,8 @@ extern "C" void sub_1415bbf20(Cfg* cfg) {
         } fun = {vtbl_1417e16e8, &g_ReleaseMenuEntryTable_BSTArrayHeapAllocator};  // src: GUESS (low) functor for table lookup
         unsigned idx = BSTArrayBase_AddUninitialized(g_ShutdownMenuGlobals_BSTArrayBase, &fun, g_Marketplace_Initialize_int, 0x10);  // src: GUESS (low) registry slot index
         Struct_1415bbf20_el* el = (Struct_1415bbf20_el*)((char*)g_ReleaseMenuEntryTable_BSTArrayHeapAllocator + ((unsigned long long)idx << 4));  // src: GUESS (medium) registry element
-        el->unk00 = pa;
-        el->unk08 = pb;
+        el->instance = pa;
+        el->controlBlock = pb;
     }
     SendMarketplaceEvent(0x3d);
 
@@ -402,7 +402,7 @@ extern "C" void sub_1415bbf20(Cfg* cfg) {
             for (size_t objIdx = 0; objIdx < cnt; ++objIdx) {
                 Struct_1415bbf20_obj* obj = (Struct_1415bbf20_obj*)((char**)base)[objIdx];  // src: GUESS (medium) registered object
                 UIManager_AddScrollingListWidget(0, obj);
-                for (size_t partIdx = 0; partIdx < (size_t)(((char*)obj->unk28 - (char*)obj->beg) >> 3); ++partIdx) {
+                for (size_t partIdx = 0; partIdx < (size_t)(((char*)obj->end - (char*)obj->beg) >> 3); ++partIdx) {
                     Opaque_1415bbf20_beg* beg = (Opaque_1415bbf20_beg*)obj->beg;
                     UIManager_DispatchMessageToTarget(beg, ((char**)beg)[partIdx], obj);
                 }

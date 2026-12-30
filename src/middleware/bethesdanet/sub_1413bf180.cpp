@@ -7,7 +7,7 @@ namespace {
 // Struct_1413bf180_context: the part of the service context this function reads; src: SHAPE (class not known)
 struct Struct_1413bf180_context {
     unsigned char _pad_0[0x23028];
-    char* unk23028;  // 23028  text block; the help text is at +0x2C0
+    char* callback;  // 23028  text block; the help text is at +0x2C0  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_1413bf180_context) == 0x23030, "Struct_1413bf180_context layout");
 }
@@ -35,7 +35,7 @@ extern "C" const char* sub_1413bf180(Struct_1413bf180_context* context /* src: G
     case 0x19C:
         return str_PossibleCausesErrorVerifyingExternal;
     }
-    char* text = context->unk23028;
+    char* text = context->callback;
     if (text)
         return text + 0x2C0;
     return bnet_Request_GetDefaultErrorMessage(context, errorCode);

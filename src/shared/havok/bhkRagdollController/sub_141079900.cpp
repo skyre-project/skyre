@@ -7,7 +7,7 @@
 namespace {
 // Struct_141079900_key: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_141079900_key {
-    void* unk00;  // 00
+    void* key;  // 00  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_141079900_key) == 0x8, "Struct_141079900_key layout");
 }
@@ -16,8 +16,8 @@ namespace {
 // Struct_141079900_table: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_141079900_table {
     unsigned char _pad_0[0x4];
-    int unk04;                          // 04
-    int unk08;                          // 08
+    int capacity;                          // 04  src: GUESS (medium)
+    int freeCount;                          // 08  src: GUESS (medium)
     unsigned char _pad_C[0x4];
     void* sentinel;  // 10  src: GUESS (low)
 };
@@ -40,10 +40,10 @@ extern "C" __int64 sub_141079900(Struct_141079900_table* table /* src: GUESS (me
     unsigned char found = 0;  // src: GUESS (high)
     if (buckets) {
         // bucket count is a power of two, so (count - 1) is a index mask
-        Node* node = buckets + (hash & (unsigned)(table->unk04 - 1));  // src: GUESS (medium)
+        Node* node = buckets + (hash & (unsigned)(table->capacity - 1));  // src: GUESS (medium)
         if (node->next) {
             Node* prev = nullptr;  // src: GUESS (medium)
-            while (node->key != key->unk00) {
+            while (node->key != key->key) {
                 prev = node;
                 node = node->next;
                 if (node == (Node*)table->sentinel)
@@ -87,7 +87,7 @@ extern "C" __int64 sub_141079900(Struct_141079900_table* table /* src: GUESS (me
                 }
                 nextNode->next = nullptr;
             }
-            ++table->unk08;
+            ++table->freeCount;
         }
     }
     return found;  // src: GUESS (low)

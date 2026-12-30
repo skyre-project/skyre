@@ -5,9 +5,9 @@
 namespace {
 // Struct_14029b0b0_node: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
 struct Struct_14029b0b0_node {
-    int unk00;                          // 00
-    int unk04;                          // 04
-    int unk08;                          // 08
+    int key;                          // 00  src: GUESS (medium)
+    int flags;                          // 04  src: GUESS (medium)
+    int cellID;                          // 08  src: GUESS (medium)
     unsigned char _pad_C[0x4];
     void* next;  // 10  src: GUESS (medium)
 };
@@ -39,9 +39,9 @@ extern "C" bool sub_14029b0b0(int id /* src: GUESS (high) lookup key */, int* ou
         Struct_14029b0b0_node* node = &((Struct_14029b0b0_node*)g_BGSLocation_ptr)[(unsigned long long)((g_BGSLocation_index - 1u) & hash)];  // src: GUESS (medium) bucket node
         if (node->next != nullptr) {
             do {
-                if (node->unk00 == id) {
-                    out[0] = node->unk04;
-                    out[1] = node->unk08;
+                if (node->key == id) {
+                    out[0] = node->flags;
+                    out[1] = node->cellID;
                     found = true;
                     break;
                 }

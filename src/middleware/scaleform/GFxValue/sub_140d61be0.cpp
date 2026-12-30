@@ -13,9 +13,9 @@ struct Struct_140d61be0_v3 {
     unsigned char _pad_8[0x18];
     void* objectInterfaceVtable;  // 20
     unsigned char _pad_28[0x40];
-    void* unk68;                        // 68
-    unsigned short unk70;               // 70
-    unsigned char unk72;                // 72
+    void* spriteProxy;                        // 68  src: GUESS (medium)
+    unsigned short buttonEventMask;               // 70  src: GUESS (medium)
+    unsigned char hasButtonHandlers;                // 72  src: GUESS (low)
     unsigned char _pad_73[0x5];
 };
 static_assert(sizeof(Struct_140d61be0_v3) == 0x78, "Struct_140d61be0_v3 layout");
@@ -25,7 +25,7 @@ namespace {
 // Struct_140d61be0_v6: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_140d61be0_v6 {
     unsigned char _pad_0[0xF0];
-    unsigned char unkF0[0x8];  // F0  src: SHAPE (embedded object: address only)
+    unsigned char stringContext[0x8];  // F0  src: SHAPE (embedded object: address only); name src: GUESS (medium)
 };
 static_assert(sizeof(Struct_140d61be0_v6) == 0xF8, "Struct_140d61be0_v6 layout");
 }
@@ -52,11 +52,11 @@ extern "C" void* sub_140d61be0(GFxSprite* self) {
         GASObject_ctor_10ed0(clipObject, gcContext);
         clipObject->__vftable = DAT_141a2bf30;
         clipObject->objectInterfaceVtable = DAT_141a2bf78;
-        clipObject->unk68 = GRefCountWeakSupportImpl_CreateWeakProxy((char*)self);
-        clipObject->unk70 = 0;
-        clipObject->unk72 = 0;
+        clipObject->spriteProxy = GRefCountWeakSupportImpl_CreateWeakProxy((char*)self);
+        clipObject->buttonEventMask = 0;
+        clipObject->hasButtonHandlers = 0;
         Struct_140d61be0_v6* ownEnvironment = (Struct_140d61be0_v6*)((void* (*)(void*))self->vtbl->vf1C)(self);
-        GASMovieClipObject_Set_proto(&clipObject->objectInterfaceVtable, &ownEnvironment->unkF0, self->pProto);
+        GASMovieClipObject_Set_proto(&clipObject->objectInterfaceVtable, &ownEnvironment->stringContext, self->pProto);
     } else {
         clipObject = 0;
     }

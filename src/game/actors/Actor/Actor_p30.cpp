@@ -19,7 +19,7 @@ namespace {
 // Struct_1407da9b0_tlsBlock: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_1407da9b0_tlsBlock {
     unsigned char _pad_0[0x2A08];
-    int unk2A08;  // 2A08
+    int initThreadEpoch;  // 2A08  src: GUESS (medium)
     unsigned char _pad_2A0C[0x4];
 };
 static_assert(sizeof(Struct_1407da9b0_tlsBlock) == 0x2A10, "Struct_1407da9b0_tlsBlock layout");
@@ -222,7 +222,7 @@ unsigned char Actor::SendAnimationEvent_1407da9b0(int* eventId /* src: GUESS (me
     unsigned char result = 0;  // src: GUESS (medium)
     Struct_1407da9b0_tlsBlock** tlsSlots = (Struct_1407da9b0_tlsBlock**)__readgsqword(0x58);  // src: GUESS (medium) the TLS slot array
     Struct_1407da9b0_tlsBlock* tlsBlock = tlsSlots[g_tls_index];  // src: GUESS (medium)
-    if (PathFollowerStatePlayIdle_LoadGame_guard > tlsBlock->unk2A08) {
+    if (PathFollowerStatePlayIdle_LoadGame_guard > tlsBlock->initThreadEpoch) {
         crt_Init_thread_header(&PathFollowerStatePlayIdle_LoadGame_guard);
         if (PathFollowerStatePlayIdle_LoadGame_guard == -1) {
             BSFixedString_ctor_b0f90((char**)&PathFollowerStatePlayIdle_LoadGame_static_BSFixedString, str_Empty_19);

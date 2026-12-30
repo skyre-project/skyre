@@ -17,7 +17,7 @@ struct Struct_140c66710_sourceKey {
 namespace {
 // Struct_140c66710_unk00_el: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_140c66710_unk00_el {
-    unsigned char unk00[0x8];  // 00  src: SHAPE (embedded object: address only)
+    unsigned char handle[0x8];  // 00  src: SHAPE (embedded object: address only); name src: GUESS (medium)
     unsigned char _pad_8[0x8];
 };
 static_assert(sizeof(Struct_140c66710_unk00_el) == 0x10, "Struct_140c66710_unk00_el layout");
@@ -26,7 +26,7 @@ static_assert(sizeof(Struct_140c66710_unk00_el) == 0x10, "Struct_140c66710_unk00
 namespace {
 // Struct_140c66710_v13: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_140c66710_v13 {
-    void* unk00;                        // 00
+    void* address;                        // 00  src: GUESS (low)
     unsigned int copyIndex;                 // 08  src: GUESS (low)
     unsigned char _pad_C[0x4];
 };
@@ -120,19 +120,19 @@ extern "C" __m128i* sub_140c66710(Struct_140c66710* self /* src: GUESS (medium) 
 
     while (true) {
         int prev = unk08 - 1;
-        __m128i pendingKey = _mm_loadu_si128((const __m128i*)((Struct_140c66710_unk00_el*)self->pendingObjects)[prev].unk00);
+        __m128i pendingKey = _mm_loadu_si128((const __m128i*)((Struct_140c66710_unk00_el*)self->pendingObjects)[prev].handle);
         sourceKey = pendingKey;
         if (_mm_cvtsi128_si64(pendingKey) != 0) {
             if (self->visitedCount == (self->unk54 & 0x3FFFFFFF)) {
                 hkArrayUtil_reserveMore((void***)&hkContainerHeapAllocator_s_alloc, (ArrData*)&self->visitedObjects, 0x10);
                 pendingKey = sourceKey;
             }
-            __m128i* unk00 = (__m128i*)((Struct_140c66710_unk00_el*)self->visitedObjects)[self->visitedCount].unk00;
+            __m128i* unk00 = (__m128i*)((Struct_140c66710_unk00_el*)self->visitedObjects)[self->visitedCount].handle;
             if (unk00) {
                 _mm_storeu_si128(unk00, pendingKey);
             }
             ++self->visitedCount;
-            _mm_storeu_si128((__m128i*)((Struct_140c66710_unk00_el*)self->pendingObjects)[self->pendingCount - 1].unk00, _mm_setzero_si128());
+            _mm_storeu_si128((__m128i*)((Struct_140c66710_unk00_el*)self->pendingObjects)[self->pendingCount - 1].handle, _mm_setzero_si128());
 
             (*(void(__fastcall**)(void*, Buf26*, __m128i*))(*(void***)sourceClassObject + 10))(sourceClassObject, &memberInfo, &sourceKey);
             hkDataObjectToNative_allocateObject(&nativeContext, &copiedObject, &memberInfo, &arrPair.a);
@@ -144,7 +144,7 @@ extern "C" __m128i* sub_140c66710(Struct_140c66710* self /* src: GUESS (medium) 
 
             unsigned int copyIndex = 0xFFFFFFFF;
             Struct_140c66710_v13* lastAllocation = &arrPair.b.data[arrPair.b.size - 1];
-            if (lastAllocation->unk00 == copiedPtr) {
+            if (lastAllocation->address == copiedPtr) {
                 copyIndex = lastAllocation->copyIndex;
             }
 

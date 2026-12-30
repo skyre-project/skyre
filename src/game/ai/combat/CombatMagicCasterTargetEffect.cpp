@@ -43,7 +43,7 @@ namespace {
 // Struct_140850e70_moduleTls: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_140850e70_moduleTls {
     unsigned char _pad_0[0x2A08];
-    int unk2A08;  // 2A08
+    int initThreadEpoch;  // 2A08  src: GUESS (medium)
     unsigned char _pad_2A0C[0x4];
 };
 static_assert(sizeof(Struct_140850e70_moduleTls) == 0x2A10, "Struct_140850e70_moduleTls layout");
@@ -172,7 +172,7 @@ unsigned CombatMagicCasterTargetEffect::GetObjectType_140850e70() {
         // per-thread block for this module, selected by the TLS slot index
         Struct_140850e70_moduleTls* moduleTls = (Struct_140850e70_moduleTls*)((char**)tlsArray)[g_tls_index];  // src: GUESS (medium)
         // Fast path: the cached value is valid once the per-thread generation is caught up
-        if (CombatMagicCasterTargetEffect_GetObjectType_50e70_guard <= moduleTls->unk2A08)
+        if (CombatMagicCasterTargetEffect_GetObjectType_50e70_guard <= moduleTls->initThreadEpoch)
             return CombatMagicCasterTargetEffect_GetObjectType_50e70_static_int;
         crt_Init_thread_header(&CombatMagicCasterTargetEffect_GetObjectType_50e70_guard);
         if (CombatMagicCasterTargetEffect_GetObjectType_50e70_guard != -1)

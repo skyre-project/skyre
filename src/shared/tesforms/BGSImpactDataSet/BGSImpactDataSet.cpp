@@ -33,7 +33,7 @@ namespace {
 // Struct_14031e300_p: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_14031e300_p {
     unsigned char _pad_0[0x10];
-    void* unk10;  // 10
+    void* next;  // 10  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_14031e300_p) == 0x18, "Struct_14031e300_p layout");
 }
@@ -213,9 +213,9 @@ void BGSImpactDataSet::ClearData() {
         if (n) {
             do {
                 --n;
-                if (p->unk10) {
+                if (p->next) {
                     ((void (*)(void*, void*))EmptyFunction_1f740)(p, ((Struct_14031e300_p_2*)p)->unk08);
-                    p->unk10 = 0;
+                    p->next = 0;
                 }
                 ++p;
             } while (n);

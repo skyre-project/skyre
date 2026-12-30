@@ -9,10 +9,10 @@
 namespace {
 // Struct_1415cfa00_entry: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
 struct Struct_1415cfa00_entry {
-    void* unk00;  // 00
+    void* name;  // 00  src: GUESS (medium)
     unsigned char _pad_8[0x8];
-    unsigned long long unk10;           // 10
-    unsigned long long unk18;           // 18
+    unsigned long long nameLength;           // 10  src: GUESS (medium)
+    unsigned long long nameCapacity;           // 18  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_1415cfa00_entry) == 0x20, "Struct_1415cfa00_entry layout");
 }
@@ -55,8 +55,8 @@ extern "C" void* sub_1415cfa00(const char* name /* src: GUESS (high) */) {
 
             char* srcData = (tmp.cap >= 0x10) ? tmp.p : (char*)&tmp;  // src: GUESS (medium)
             char* srcEnd = srcData + tmp.size;  // src: GUESS (medium)
-            char* entryData = (entry->unk18 >= 0x10) ? (char*)entry->unk00 : (char*)entry;  // src: GUESS (medium)
-            char* entryEnd = entryData + entry->unk10;  // src: GUESS (medium)
+            char* entryData = (entry->nameCapacity >= 0x10) ? (char*)entry->name : (char*)entry;  // src: GUESS (medium)
+            char* entryEnd = entryData + entry->nameLength;  // src: GUESS (medium)
             char* entryCur = entryData;  // src: GUESS (medium) walking pointer
             bool matched;  // src: GUESS (high)
             if ((unsigned long long)(entryEnd - entryCur) == (unsigned long long)(srcEnd - srcData)) {

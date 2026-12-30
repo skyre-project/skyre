@@ -8,10 +8,10 @@
 namespace {
 // Struct_1414ca1a0_oldVal: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_1414ca1a0_oldVal {
-    long unk00;  // 00
+    long refCount;  // 00  src: GUESS (medium)
     unsigned char _pad_4[0x4];
-    unsigned char unk08[0x8];           // 08  src: SHAPE (embedded object: address only)
-    unsigned char unk10[0x8];           // 10  src: SHAPE (embedded object: address only)
+    unsigned char name[0x8];           // 08  src: SHAPE (embedded object: address only); name src: GUESS (medium)
+    unsigned char elements[0x8];           // 10  src: SHAPE (embedded object: address only); name src: GUESS (medium)
 };
 static_assert(sizeof(Struct_1414ca1a0_oldVal) == 0x18, "Struct_1414ca1a0_oldVal layout");
 }
@@ -51,15 +51,15 @@ extern "C" bool sub_1414ca1a0(clib::BSTScatterTable* map /* src: GUESS (low) */,
 
     volatile long* newVal = node->val;  // src: GUESS (medium) (refcounted value found for key)
     volatile Struct_1414ca1a0_oldVal* oldVal = (Struct_1414ca1a0_oldVal*)*outVal;  // src: GUESS (medium) (previously held value)
-    if (newVal != &oldVal->unk00) {
+    if (newVal != &oldVal->refCount) {
         if (newVal)
             _InterlockedIncrement(newVal);
         *outVal = newVal;
         if (oldVal) {
             // Last reference dropped: tear down and free the object (size 0x28)
-            if (_InterlockedExchangeAdd(&oldVal->unk00, -1) == 1) {
-                BSTArray_dtor_c6d50((void**)&oldVal->unk10);
-                BSFixedString_Release((clib::BSFixedString*)&oldVal->unk08);
+            if (_InterlockedExchangeAdd(&oldVal->refCount, -1) == 1) {
+                BSTArray_dtor_c6d50((void**)&oldVal->elements);
+                BSFixedString_Release((clib::BSFixedString*)&oldVal->name);
                 operator_delete_sized((void*)oldVal, 0x28);
             }
         }

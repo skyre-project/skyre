@@ -264,7 +264,7 @@ namespace {
 // Struct_140303bf0_target: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_140303bf0_target {
     unsigned char _pad_0[0x128];
-    Struct_140303bf0_unk128* unk128;  // 128
+    Struct_140303bf0_unk128* shaderProperty;  // 128  src: GUESS (low)
 };
 static_assert(sizeof(Struct_140303bf0_target) == 0x130, "Struct_140303bf0_target layout");
 }
@@ -893,8 +893,8 @@ bool NiObject::FindEmittanceProperty() {
     if (this) {
         Struct_140303bf0_target* target = (Struct_140303bf0_target*)(char*)this->AsGeometry();  // src: GUESS (medium) (vcall 0x38 result)
         if (target) {
-            if (target->unk128 != nullptr) {
-                unsigned long long flags = target->unk128->unk38;  // src: GUESS (medium) (flag word at +0x38)
+            if (target->shaderProperty != nullptr) {
+                unsigned long long flags = target->shaderProperty->unk38;  // src: GUESS (medium) (flag word at +0x38)
                 if ((flags & 0x20000000ull) > 0) return true;
             }
         } else {

@@ -5,7 +5,7 @@ namespace {
 // Struct_14078b5a0_next: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_14078b5a0_next {
     unsigned char _pad_0[0x8];
-    unsigned char unk08[0x8];  // 08  src: SHAPE (embedded object: address only)
+    unsigned char next[0x8];  // 08  src: SHAPE (embedded object: address only); name src: GUESS (medium)
 };
 static_assert(sizeof(Struct_14078b5a0_next) == 0x10, "Struct_14078b5a0_next layout");
 }
@@ -21,7 +21,7 @@ namespace {
 // Struct_14078b5a0_child: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_14078b5a0_child {
     void* unk00;                        // 00
-    Struct_14078b5a0_child* unk08;      // 08
+    Struct_14078b5a0_child* next;      // 08  src: GUESS (low)
 };
 static_assert(sizeof(Struct_14078b5a0_child) == 0x10, "Struct_14078b5a0_child layout");
 }
@@ -42,7 +42,7 @@ extern "C" void sub_14078b5a0(Struct_14078b5a0_node* node /* src: GUESS (medium)
     Struct_14078b5a0_next* next = (Struct_14078b5a0_next*)node->next;  // src: GUESS (medium)
     if (next) {
         do {
-            void** nextLink = (void**)&next->unk08;  // src: GUESS (medium)
+            void** nextLink = (void**)&next->next;  // src: GUESS (medium)
             next = (Struct_14078b5a0_next*)*nextLink;
             *nextLink = 0;
             Struct_14078b5a0_child* child = (Struct_14078b5a0_child*)node->next;  // src: GUESS (medium)

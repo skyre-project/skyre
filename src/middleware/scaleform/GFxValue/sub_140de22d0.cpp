@@ -7,7 +7,7 @@ namespace {
 // Struct_140de22d0_a1: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
 struct Struct_140de22d0_a1 {
     unsigned char _pad_0[0x140];
-    void* unk140;  // 140
+    void* interfaces;  // 140  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_140de22d0_a1) == 0x148, "Struct_140de22d0_a1 layout");
 }
@@ -15,12 +15,12 @@ extern "C" GMemoryHeap* DAT_143275ae0;
 extern "C" long long GASObject_Finalize_GC(void* self);  // 140d125c0
 
 extern "C" long long sub_140de22d0(Struct_140de22d0_a1* objectBase /* src: GUESS (medium) */) {
-    if (objectBase->unk140) {
+    if (objectBase->interfaces) {
         GMemoryHeap* obj = GMemory_pGlobalHeap;
-        void* p = objectBase->unk140;
+        void* p = objectBase->interfaces;
         obj->vtbl->Free(obj, *(void**)p);
         obj = GMemory_pGlobalHeap;
-        obj->vtbl->Free(obj, objectBase->unk140);
+        obj->vtbl->Free(obj, objectBase->interfaces);
     }
     return GASObject_Finalize_GC(objectBase);
 }

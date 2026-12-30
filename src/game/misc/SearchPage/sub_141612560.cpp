@@ -69,6 +69,7 @@ static_assert(sizeof(Struct_141612560_widget) == 0xB8, "Struct_141612560_widget 
 
 namespace {
 // Struct_141612560_self: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
+// field names: those of SearchPage at the same offsets
 struct Struct_141612560_self {
     Struct_141612560_unk00* unk00;  // 00
     unsigned char _pad_8[0x4];
@@ -83,15 +84,15 @@ struct Struct_141612560_self {
     void* panel;                        // 58  src: GUESS (low)
     void* parent;                        // 60  src: GUESS (medium)
     unsigned char _pad_68[0x30];
-    unsigned int unk98;  // 98
+    unsigned int cursorPosition;  // 98  src: GUESS (medium)
     unsigned char _pad_9C[0x4];
     unsigned short unkA0;  // A0
     unsigned char _pad_A2[0x6];
     void* widget;  // A8  src: GUESS (low)
     unsigned char _pad_B0[0x28];
     void* contentBase;                        // D8  src: GUESS (low)
-    unsigned char unkE0;                // E0
-    unsigned char unkE1;                // E1
+    unsigned char hasMissingContent;                // E0  src: GUESS (medium)
+    unsigned char isMissingContentShown;                // E1  src: GUESS (medium)
     unsigned char _pad_E2[0x2];
     unsigned int unkE4;  // E4
 };
@@ -236,10 +237,10 @@ extern "C" void sub_141612560(Struct_141612560_self* self /* src: GUESS (medium)
         (*(void (**)(char*, unsigned))(contentBase->unk00)->unk28)((char*)contentBase, 0);
     }
 
-    self->unkE0 = (g_MemoryManager_Shutdown_bb9b0_int == 1);
-    self->unkE1 = 0;
+    self->hasMissingContent = (g_MemoryManager_Shutdown_bb9b0_int == 1);
+    self->isMissingContentShown = 0;
     self->unkA0 = 1;
-    self->unk98 = 0;
+    self->cursorPosition = 0;
 
     Struct_141612560_widget* widget = (Struct_141612560_widget*)new ObjB8(((char*)self));  // src: GUESS (medium)
     self->widget = widget;

@@ -16,7 +16,7 @@ namespace {
 // Struct_1406314b0_vec: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_1406314b0_vec {
     unsigned char _pad_0[0x8];
-    unsigned int unk08;  // 08
+    unsigned int capacity;  // 08  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_1406314b0_vec) == 0xC, "Struct_1406314b0_vec layout");
 }
@@ -28,9 +28,9 @@ struct Struct_1406314b0_entry;
 namespace {
 // Struct_1406314b0_entry: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_1406314b0_entry {
-    int unk00;  // 00
+    int key;  // 00  src: GUESS (medium)
     unsigned char _pad_4[0x4];
-    void* unk08;                        // 08
+    void* items;                        // 08  src: GUESS (medium)
     Struct_1406314b0_entry* next;      // 10  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_1406314b0_entry) == 0x18, "Struct_1406314b0_entry layout");
@@ -55,8 +55,8 @@ extern "C" void sub_1406314b0(clib::BSTScatterTable* self, int key /* src: GUESS
         Struct_1406314b0_entry* entry = &((Struct_1406314b0_entry*)self->entries)[(unsigned long long)((self->capacity - 1u) & hash)];  // src: GUESS (high) bucket node walk
         if (entry->next != nullptr) {
             do {
-                if (entry->unk00 == key) {
-                    vec = (Struct_1406314b0_vec*)entry->unk08;
+                if (entry->key == key) {
+                    vec = (Struct_1406314b0_vec*)entry->items;
                     goto found;
                 }
                 entry = entry->next;
@@ -81,6 +81,6 @@ found:
         void* vt;
         void* a;
     } cmpCtx = {vtbl_1417e16e8, (void**)vec};  // src: GUESS (low) comparator context for the search
-    unsigned idx = BSTArrayBase_AddUninitialized((void**)vec + 2, &cmpCtx, vec->unk08, 4);  // src: GUESS (medium) index of val in the array, or 0xFFFFFFFF
+    unsigned idx = BSTArrayBase_AddUninitialized((void**)vec + 2, &cmpCtx, vec->capacity, 4);  // src: GUESS (medium) index of val in the array, or 0xFFFFFFFF
     if (idx != 0xFFFFFFFFu) ((int*)*(void**)vec)[idx] = val;
 }

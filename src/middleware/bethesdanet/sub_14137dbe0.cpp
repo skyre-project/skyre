@@ -19,7 +19,7 @@ namespace {
 // Struct_14137dbe0_a1: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_14137dbe0_a1 {
     unsigned char _pad_0[0x23028];
-    char* unk23028;  // 23028
+    char* callback;  // 23028  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_14137dbe0_a1) == 0x23030, "Struct_14137dbe0_a1 layout");
 }
@@ -79,11 +79,11 @@ extern "C" void** sub_14137dbe0(Struct_14137dbe0_a1* self /* src: GUESS (medium)
     long long unk1E30 = bnet_ResultFromCoreError(object->httpStatus, object->errorCode, object->errorBody);
     if (object->httpStatus == 0x194 && object->errorCode == 0x1389) {
         ResponseGuard g(bnet_Messages_NewListResponse(), &bnet_Messages_DeleteMessageNode_7b9c0);
-        Struct_14137dbe0_p* p = (Struct_14137dbe0_p*)self->unk23028;
+        Struct_14137dbe0_p* p = (Struct_14137dbe0_p*)self->callback;
         p->error = 0;
-        bnet_Callback_SetAnswer_7bd10(self->unk23028, &g.ptr);
-        void* unk23028 = self->unk23028;
-        self->unk23028 = nullptr;
+        bnet_Callback_SetAnswer_7bd10(self->callback, &g.ptr);
+        void* unk23028 = self->callback;
+        self->callback = nullptr;
         out[0] = unk23028;
         out[1] = (void*)&bnet_DeleteObject_09e30;
     } else if (bnet_HttpResponse_HasError((char*)object)) {
@@ -119,11 +119,11 @@ extern "C" void** sub_14137dbe0(Struct_14137dbe0_a1* self /* src: GUESS (medium)
                 (*(void (**)(char*, char*))(*(char**)self + 0x30))((char*)self, err.msg);
                 (*(void (**)(char*, void**, long long))(*(char**)self + 0x20))((char*)self, out, errorCode);
             } else {
-                Struct_14137dbe0_p* p = (Struct_14137dbe0_p*)self->unk23028;
+                Struct_14137dbe0_p* p = (Struct_14137dbe0_p*)self->callback;
                 p->error = unk1E30;
-                bnet_Callback_SetAnswer_7bd10(self->unk23028, &g.ptr);
-                void* unk23028 = self->unk23028;
-                self->unk23028 = nullptr;
+                bnet_Callback_SetAnswer_7bd10(self->callback, &g.ptr);
+                void* unk23028 = self->callback;
+                self->callback = nullptr;
                 out[0] = unk23028;
                 out[1] = (void*)&bnet_DeleteObject_09e30;
             }

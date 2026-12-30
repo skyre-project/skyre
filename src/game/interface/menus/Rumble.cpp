@@ -25,9 +25,9 @@ namespace {
 // Struct_140cee0a0_DAT_143275768: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_140cee0a0_DAT_143275768 {
     unsigned char _pad_0[0x8];
-    unsigned int unk08;  // 08
+    unsigned int capacity;  // 08  src: GUESS (medium)
     unsigned char _pad_C[0x4];
-    unsigned char unk10[0x8];  // 10
+    unsigned char count[0x8];  // 10  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_140cee0a0_DAT_143275768) == 0x18, "Struct_140cee0a0_DAT_143275768 layout");
 }
@@ -240,13 +240,13 @@ unsigned Rumble::AddContinuousRumble(int kind /* src: GUESS (medium) */, float v
         Functor fn;  // src: GUESS (medium)
         fn.vt = vtbl_1417e16e8;
         fn.owner = g_CleanupStaticGlobals_17b1170_BSTArrayHeapAllocator;
-        unsigned idx = ((unsigned int (*)(void* arr, void* functor, unsigned int n, unsigned int a))BSTArrayBase_AddUninitialized)((char*)&((Struct_140cee0a0_DAT_143275768*)g_CleanupStaticGlobals_17b1170_BSTArrayHeapAllocator)->unk10[0], &fn, ((Struct_140cee0a0_DAT_143275768*)g_CleanupStaticGlobals_17b1170_BSTArrayHeapAllocator)->unk08, 8);  // src: GUESS (medium)
+        unsigned idx = ((unsigned int (*)(void* arr, void* functor, unsigned int n, unsigned int a))BSTArrayBase_AddUninitialized)((char*)&((Struct_140cee0a0_DAT_143275768*)g_CleanupStaticGlobals_17b1170_BSTArrayHeapAllocator)->count[0], &fn, ((Struct_140cee0a0_DAT_143275768*)g_CleanupStaticGlobals_17b1170_BSTArrayHeapAllocator)->capacity, 8);  // src: GUESS (medium)
         if (idx != 0xFFFFFFFFu) ((Rec*)(*(char**)g_CleanupStaticGlobals_17b1170_BSTArrayHeapAllocator))[idx] = rec;
     } else {
         Functor fn;  // src: GUESS (medium)
         fn.vt = vtbl_1417e16e8;
         fn.owner = g_InitGlobalHolders_BSTArrayHeapAllocator;
-        unsigned idx = ((unsigned int (*)(void* arr, void* functor, unsigned int n, unsigned int a))BSTArrayBase_AddUninitialized)((char*)&((Struct_140cee0a0_DAT_143275768*)g_InitGlobalHolders_BSTArrayHeapAllocator)->unk10[0], &fn, ((Struct_140cee0a0_DAT_143275768*)g_InitGlobalHolders_BSTArrayHeapAllocator)->unk08, 8);  // src: GUESS (medium)
+        unsigned idx = ((unsigned int (*)(void* arr, void* functor, unsigned int n, unsigned int a))BSTArrayBase_AddUninitialized)((char*)&((Struct_140cee0a0_DAT_143275768*)g_InitGlobalHolders_BSTArrayHeapAllocator)->count[0], &fn, ((Struct_140cee0a0_DAT_143275768*)g_InitGlobalHolders_BSTArrayHeapAllocator)->capacity, 8);  // src: GUESS (medium)
         if (idx != 0xFFFFFFFFu) ((Rec*)(*(char**)g_InitGlobalHolders_BSTArrayHeapAllocator))[idx] = rec;
     }
     ++uiCurrentContinuous;

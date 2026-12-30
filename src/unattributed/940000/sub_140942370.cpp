@@ -5,10 +5,10 @@
 namespace {
 // Struct_140942370_a1: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_140942370_a1 {
-    void* unk00;                        // 00
-    int unk08;                          // 08
+    void* objectInterface;                        // 00  src: GUESS (medium)
+    int valueType;                          // 08  src: GUESS (medium)
     unsigned char _pad_C[0x4];
-    void* unk10;  // 10
+    void* valueHandle;  // 10  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_140942370_a1) == 0x18, "Struct_140942370_a1 layout");
 }
@@ -40,8 +40,8 @@ extern "C" __declspec(safebuffers) bool sub_140942370(Struct_140942370_a1* objec
         r.flags = 3;
         r.d = category;
         bool succeeded;
-        GFxValue_ObjectInterface_Invoke(object->unk00, object->unk10, (long long)&o, "SelectCategory",
-                                        &r, 1, (object->unk08 & 0x8f) == 8);
+        GFxValue_ObjectInterface_Invoke(object->objectInterface, object->valueHandle, (long long)&o, "SelectCategory",
+                                        &r, 1, (object->valueType & 0x8f) == 8);
         succeeded = (o.flags & 0x8f) == 2 && (char)o.q;
         if ((o.flags & 0x40) != 0) {
             GFxValue_ObjectInterface_ObjectRelease((void*)o.p, &o.p, (int*)o.q);

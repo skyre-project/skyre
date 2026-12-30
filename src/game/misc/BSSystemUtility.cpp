@@ -97,7 +97,7 @@ namespace {
 // Struct_1415996a0_self: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_1415996a0_self {
     unsigned char _pad_0[0x11F];
-    unsigned char unk11F;  // 11F
+    unsigned char isNotified;  // 11F  src: GUESS (low)
 };
 static_assert(sizeof(Struct_1415996a0_self) == 0x120, "Struct_1415996a0_self layout");
 }
@@ -267,13 +267,13 @@ bool BSSystemUtility::TrySetTarget(void* value__p) {
 void BSSystemUtility::SetNotifiedFlag(unsigned char newFlag /* src: GUESS (medium) */) {
     SKD_FN(1415996a0);
     BSWin32SystemUtility* self = (BSWin32SystemUtility*)this;
-    if (newFlag != ((Struct_1415996a0_self*)self)->unk11F) {
+    if (newFlag != ((Struct_1415996a0_self*)self)->isNotified) {
         void (*notify)(unsigned int) = (void (*)(unsigned int))self->unk060[18];  // src: GUESS (medium)
-        ((Struct_1415996a0_self*)self)->unk11F = newFlag;
+        ((Struct_1415996a0_self*)self)->isNotified = newFlag;
         if (notify) {
             // notify with 5 when flag is cleared, 6 when set
             notify((newFlag ^ 1u) + 5);
-            newFlag = ((Struct_1415996a0_self*)self)->unk11F;
+            newFlag = ((Struct_1415996a0_self*)self)->isNotified;
         }
         if (newFlag)
             // virtual slot 0x98 (index 19) on the object's vtable

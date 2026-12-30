@@ -8,9 +8,9 @@ namespace {
 // Struct_140608340_self: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_140608340_self {
     unsigned char _pad_0[0x40];
-    void* unk40;  // 40
+    void* records;  // 40  src: GUESS (medium)
     unsigned char _pad_48[0x8];
-    unsigned int unk50;  // 50
+    unsigned int recordCount;  // 50  src: GUESS (medium)
     unsigned char _pad_54[0x4];
 };
 static_assert(sizeof(Struct_140608340_self) == 0x58, "Struct_140608340_self layout");
@@ -66,10 +66,10 @@ struct FunctorGuard {
 
 extern "C" unsigned sub_140608340(Struct_140608340_self* self /* src: GUESS (medium) */, clib::BSTArray<void>* arr /* src: GUESS (medium) */) {
     unsigned i = 0;  // src: GUESS (high) loop index over the pointer array
-    if (!self->unk50)
+    if (!self->recordCount)
         return arr->size;
     do {
-        char* srcRec = ((char**)self->unk40)[i];  // src: GUESS (medium) pointer-array element
+        char* srcRec = ((char**)self->records)[i];  // src: GUESS (medium) pointer-array element
         Entry38 temp(srcRec);  // src: GUESS (medium) staged copy of the record
         unsigned idx;  // src: GUESS (medium) slot index returned by the allocator
         {
@@ -81,6 +81,6 @@ extern "C" unsigned sub_140608340(Struct_140608340_self* self /* src: GUESS (med
             new (dst) Entry38((char*)&temp);
         }
         ++i;
-    } while (i < self->unk50);
+    } while (i < self->recordCount);
     return arr->size;
 }

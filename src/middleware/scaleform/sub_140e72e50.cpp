@@ -17,7 +17,7 @@ struct Struct_Pt_page_el {
 namespace {
 // Struct_140e72e50_i_el: the fields this code uses; src: SHAPE (1 accesses, class not known)
 struct Struct_140e72e50_i_el {
-    unsigned char unk00[0x20];  // 00
+    unsigned char path[0x20];  // 00  src: GUESS (medium)
 };
 }
 
@@ -34,7 +34,7 @@ namespace {
 // Struct_140e72e50_a2: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
 struct Struct_140e72e50_a2 {
     unsigned char _pad_0[0x28];
-    unsigned int unk28;  // 28
+    unsigned int pathCount;  // 28  src: GUESS (medium)
     unsigned char _pad_2C[0x14];
     void* recPages;  // 40  src: GUESS (low)
 };
@@ -44,9 +44,9 @@ static_assert(sizeof(Struct_140e72e50_a2) == 0x48, "Struct_140e72e50_a2 layout")
 namespace {
 // Struct_140e72e50_rec: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
 struct Struct_140e72e50_rec {
-    Struct_140e72e50_unk00* unk00;      // 00
+    Struct_140e72e50_unk00* vertexStorage;      // 00  src: GUESS (low)
     unsigned int count;                 // 08  src: GUESS (low)
-    unsigned int unk0C;                 // 0C
+    unsigned int startVertex;                 // 0C  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_140e72e50_rec) == 0x10, "Struct_140e72e50_rec layout");
 }
@@ -72,15 +72,15 @@ extern "C" char sub_140e72e50(char* a1, Struct_140e72e50_a2* shape /* src: GUESS
     float minX = big, minY = big, maxX = small, maxY = small;  // running box
     float bMinX = big, bMinY = big, bMaxX = small, bMaxY = small;  // winner's box
 
-    unsigned n = shape->unk28;
+    unsigned n = shape->pathCount;
     if (n != 0) {
         char** recPages = (char**)shape->recPages;
         for (unsigned long long i = 0; i < n; ++i) {
             Struct_140e72e50_rec* rec = (Struct_140e72e50_rec*)&((Struct_140e72e50_i_el*)(recPages[i >> 6]))[(i & 0x3f)];
             unsigned cnt = rec->count;
             if (cnt <= 2) continue;
-            unsigned first = rec->unk0C;
-            char* pages = rec->unk00->unk20;
+            unsigned first = rec->startVertex;
+            char* pages = rec->vertexStorage->unk20;
             float area = 0.0f;
             float* last = Pt(pages, cnt - 1 + first);
             float px = last[0];

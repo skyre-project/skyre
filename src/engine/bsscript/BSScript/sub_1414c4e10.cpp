@@ -7,7 +7,7 @@
 namespace {
 // Struct_1414c4e10_entry_b: the fields this code uses; src: SHAPE (1 accesses, class not known)
 struct Struct_1414c4e10_entry_b {
-    int unk00;                          // 00
+    int typeTag;                          // 00  src: GUESS (low)
     unsigned char _pad_4[0x4];          // 04
 };
 }
@@ -16,7 +16,7 @@ namespace {
 // Struct_1414c4e10_entry: the part of an object this function uses, size is the step of its loop; src: SHAPE (a view, class not known)
 struct Struct_1414c4e10_entry {
     unsigned char _pad_0[0x8];
-    long long unk08;  // 08
+    long long next;  // 08  src: GUESS (medium)
     unsigned char _pad_10[0x10];
 };
 static_assert(sizeof(Struct_1414c4e10_entry) == 0x20, "Struct_1414c4e10_entry layout");
@@ -26,7 +26,7 @@ namespace {
 // Struct_1414c4e10_self: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_1414c4e10_self {
     unsigned char _pad_0[0x4];
-    unsigned char unk04[0x4];  // 04  src: SHAPE (embedded object: address only)
+    unsigned char capacity[0x4];  // 04  src: SHAPE (embedded object: address only); name src: GUESS (low)
 };
 static_assert(sizeof(Struct_1414c4e10_self) == 0x8, "Struct_1414c4e10_self layout");
 }
@@ -50,11 +50,11 @@ extern "C" void sub_1414c4e10(clib::BSTScatterTableBody* self /* src: GUESS (med
             Struct_1414c4e10_entry* entry = (Struct_1414c4e10_entry*)(data + 0x10);  // src: GUESS (low) cursor into entry array
             do {
                 --count;
-                if (entry->unk08) {
+                if (entry->next) {
                     destroyFn(data, (char*)entry - 8);
-                    entry->unk08 = 0;
+                    entry->next = 0;
                     // refcount-style value: when the key is 1, release the stored pointer
-                    if (((Struct_1414c4e10_entry_b*)entry)[-1].unk00 == 1) {
+                    if (((Struct_1414c4e10_entry_b*)entry)[-1].typeTag == 1) {
                         *(unsigned long long*)entry &= ~1ULL;
                         BSScript_Object_ReleaseHeld(entry);
                     }
@@ -76,7 +76,7 @@ extern "C" void sub_1414c4e10(clib::BSTScatterTableBody* self /* src: GUESS (med
         self->free = count;
         self->good = count;
     } else {
-        *(long long*)((Struct_1414c4e10_self*)self)->unk04 = 0;
+        *(long long*)((Struct_1414c4e10_self*)self)->capacity = 0;
         self->good = 0;
     }
 }

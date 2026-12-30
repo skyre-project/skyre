@@ -7,8 +7,8 @@ namespace {
 // Struct_1411c1320_rec1: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_1411c1320_rec1 {
     unsigned char _pad_0[0x28];
-    float unk28;                        // 28
-    float unk2C;                        // 2C
+    float sortKey;                        // 28  src: GUESS (medium)
+    float priorityKey;                        // 2C  src: GUESS (low)
 };
 static_assert(sizeof(Struct_1411c1320_rec1) == 0x30, "Struct_1411c1320_rec1 layout");
 }
@@ -20,9 +20,9 @@ extern "C" char DAT_141b5bf44[];
 extern "C" int sub_1411c1320(Struct_1411c1320_rec1* rec1 /* src: GUESS (medium) */, Struct_1411c1320_rec1* rec2 /* src: GUESS (medium) */) {
     float lo = *(float*)kFloat_Neg64;  // src: GUESS (medium) range lower bound
     float hi = *(float*)kFloat_180;  // src: GUESS (medium) range upper bound
-    float key1 = rec1->unk2C;  // src: GUESS (medium) primary sort key
+    float key1 = rec1->priorityKey;  // src: GUESS (medium) primary sort key
     char inRangeA = (key1 > lo) && (key1 < hi);  // src: GUESS (medium) key inside range
-    float key2 = rec2->unk2C;  // src: GUESS (medium) primary sort key
+    float key2 = rec2->priorityKey;  // src: GUESS (medium) primary sort key
     char inRangeB = (key2 > lo) && (key2 < hi);  // src: GUESS (medium) key inside range
     if (inRangeA) {
         if (!inRangeB)
@@ -31,8 +31,8 @@ extern "C" int sub_1411c1320(Struct_1411c1320_rec1* rec1 /* src: GUESS (medium) 
         if (inRangeB)
             return 1;
     }
-    float sortKeyA = rec1->unk28;  // src: GUESS (medium) tie-break key
-    float sortKeyB = rec2->unk28;  // src: GUESS (medium) tie-break key
+    float sortKeyA = rec1->sortKey;  // src: GUESS (medium) tie-break key
+    float sortKeyB = rec2->sortKey;  // src: GUESS (medium) tie-break key
     if (!(sortKeyA >= sortKeyB))
         return -1;
     if (sortKeyA > sortKeyB)

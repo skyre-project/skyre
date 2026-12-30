@@ -45,7 +45,7 @@ namespace {
 // Struct_14026f610_retryInfo: the fields this code uses; src: SHAPE (1 accesses, class not known)
 struct Struct_14026f610_retryInfo {
     unsigned char _pad_0[0x10];
-    signed char unk10;  // 10
+    signed char markerFlags;  // 10  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_14026f610_retryInfo) == 0x11, "Struct_14026f610_retryInfo layout");
 }
@@ -79,7 +79,7 @@ namespace {
 // Struct_14026f610_typedNode: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_14026f610_typedNode {
     unsigned char _pad_0[0x28];
-    int unk28;  // 28
+    int markerCount;  // 28  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_14026f610_typedNode) == 0x2C, "Struct_14026f610_typedNode layout");
 }
@@ -137,7 +137,7 @@ namespace {
 // Struct_14026f610_nodeInfo: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_14026f610_nodeInfo {
     unsigned char _pad_0[0x10];
-    unsigned int unk10;  // 10
+    unsigned int markerFlags;  // 10  src: GUESS (medium)
     unsigned char _pad_14[0x4];
 };
 static_assert(sizeof(Struct_14026f610_nodeInfo) == 0x18, "Struct_14026f610_nodeInfo layout");
@@ -679,9 +679,9 @@ char TESFurniture::GetActivateText(TESObjectREFR* activator, void* dst /* src: C
     activatorNode = activator->Get3D2();
     if (activatorNode) {
         typedNode = (Struct_14026f610_typedNode*)activatorNode->GetExtraData((long long*)g_strFRN);
-        if (typedNode && typedNode->unk28) {
+        if (typedNode && typedNode->markerCount) {
             nodeInfo = (Struct_14026f610_nodeInfo*)BSFurnitureMarkerNode_GetMarker((char*)typedNode, 0);
-            if (nodeInfo && ((nodeInfo->unk10 >> 1) & 1)) {
+            if (nodeInfo && ((nodeInfo->markerFlags >> 1) & 1)) {
                 if (!activator->GetOwner() || activator->IsAnOwner((long long*)g_pPlayer, 1, 0)) {
                     messageLabel = (char*)sFurnitureSleep;
                     goto L20;
@@ -697,9 +697,9 @@ char TESFurniture::GetActivateText(TESObjectREFR* activator, void* dst /* src: C
     retryNode = activator->Get3D2();
     if (!retryNode) goto L19;
     retryTyped = (Struct_14026f610_typedNode*)retryNode->GetExtraData((long long*)g_strFRN);
-    if (!retryTyped || !retryTyped->unk28) goto L19;
+    if (!retryTyped || !retryTyped->markerCount) goto L19;
     retryInfo = (Struct_14026f610_retryInfo*)BSFurnitureMarkerNode_GetMarker((char*)retryTyped, 0);
-    if (!retryInfo || !(retryInfo->unk10 & 1)) goto L19;
+    if (!retryInfo || !(retryInfo->markerFlags & 1)) goto L19;
     if (((BGSKeywordForm*)(&(*(void**)&static_cast<BGSKeywordForm&>(*this))))->HasKeyword((BGSKeyword*)labelForm)) goto L19;
     messageLabel = (char*)sSit;
     goto L20;

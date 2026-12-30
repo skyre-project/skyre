@@ -9,10 +9,10 @@ struct Opaque_140428530_lookupB;
 namespace {
 // Struct_140428530_oldObj: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_140428530_oldObj {
-    long unk00;  // 00
+    long refCount;  // 00  src: GUESS (medium)
     unsigned char _pad_4[0x4];
-    unsigned char unk08[0x8];           // 08  src: SHAPE (embedded object: address only)
-    unsigned char unk10[0x8];           // 10  src: SHAPE (embedded object: address only)
+    unsigned char name[0x8];           // 08  src: SHAPE (embedded object: address only); name src: GUESS (medium)
+    unsigned char fileData[0x8];           // 10  src: SHAPE (embedded object: address only); name src: GUESS (medium)
 };
 static_assert(sizeof(Struct_140428530_oldObj) == 0x18, "Struct_140428530_oldObj layout");
 }
@@ -66,13 +66,13 @@ extern "C" unsigned int sub_140428530(Opaque_140428530_lookupA* lookupA /* src: 
         std_string_assign_0d1b0(&name, str_FRFG0001, 8);  // src: GUESS (low)
         volatile long* newObj = (volatile long*)LoadFaceGenNode(lookupA, (const char*)lookupB, &name);  // src: GUESS (low)
         volatile Struct_140428530_oldObj* oldObj = (Struct_140428530_oldObj*)*slot;  // src: GUESS (low)
-        if (newObj != &oldObj->unk00) {
+        if (newObj != &oldObj->refCount) {
             if (newObj)
                 _InterlockedIncrement(newObj);
             *slot = newObj;
-            if (oldObj && _InterlockedExchangeAdd(&oldObj->unk00, -1) == 1) {
-                FanFgFileDataS_dtor((char*)&oldObj->unk10);
-                BSFixedString_Release((clib::BSFixedString*)&oldObj->unk08);
+            if (oldObj && _InterlockedExchangeAdd(&oldObj->refCount, -1) == 1) {
+                FanFgFileDataS_dtor((char*)&oldObj->fileData);
+                BSFixedString_Release((clib::BSFixedString*)&oldObj->name);
                 ((void (*)(void*, unsigned int))operator_delete_sized)((void*)oldObj, 0xC8);
             }
         }

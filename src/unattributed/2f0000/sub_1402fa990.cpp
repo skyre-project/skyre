@@ -7,9 +7,9 @@ namespace {
 // Struct_1402fa990_self: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_1402fa990_self {
     unsigned char _pad_0[0x18];
-    unsigned char unk18[0x18];          // 18  src: SHAPE (embedded object: address only)
-    unsigned char unk30[0x18];          // 30  src: SHAPE (embedded object: address only)
-    unsigned char unk48[0x8];           // 48  src: SHAPE (embedded object: address only)
+    unsigned char pendingAdd[0x18];          // 18  src: SHAPE (embedded object: address only); name src: GUESS (medium)
+    unsigned char pendingRemove[0x18];          // 30  src: SHAPE (embedded object: address only); name src: GUESS (medium)
+    unsigned char lock[0x8];           // 48  src: SHAPE (embedded object: address only); name src: GUESS (medium)
     unsigned char was;                // 50  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_1402fa990_self) == 0x51, "Struct_1402fa990_self layout");
@@ -75,9 +75,9 @@ struct Lock {
 
 extern "C" void sub_1402fa990(Struct_1402fa990_self* self /* src: GUESS (medium) list object */, Opaque_1402fa990_ctx* ctx /* src: GUESS (low) visitor context */) {
     Arr* list = (Arr*)self;  // src: GUESS (medium) main entry queue
-    Arr* addq = (Arr*)&self->unk18;  // src: GUESS (medium) pending adds; data @+0x18, size @+0x28
-    Arr* remq = (Arr*)&self->unk30;  // src: GUESS (medium) pending removes; data @+0x30, size @+0x40
-    Lock lk((char*)&self->unk48);  // src: GUESS (medium) lock guarding the queues
+    Arr* addq = (Arr*)&self->pendingAdd;  // src: GUESS (medium) pending adds; data @+0x18, size @+0x28
+    Arr* remq = (Arr*)&self->pendingRemove;  // src: GUESS (medium) pending removes; data @+0x30, size @+0x40
+    Lock lk((char*)&self->lock);  // src: GUESS (medium) lock guarding the queues
     unsigned char was = self->was;  // src: GUESS (medium) previous dispatch-busy flag
     self->was = 1;  // mark dispatching so nested calls defer
     if (!was && addq->size) {

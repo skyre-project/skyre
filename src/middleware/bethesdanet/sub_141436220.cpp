@@ -10,10 +10,10 @@ namespace {
 struct Struct_141436220_self {
     void* unk00;  // 00
     unsigned char _pad_8[0x21FB0];
-    unsigned char unk21FB8[0x1070];     // 21FB8  src: SHAPE (embedded object: address only)
-    unsigned long long unk23028;        // 23028
-    unsigned long long unk23030;        // 23030
-    unsigned long long unk23038;        // 23038
+    unsigned char jsonWriter[0x1070];     // 21FB8  src: SHAPE (embedded object: address only); name src: GUESS (medium)
+    unsigned long long callback;        // 23028  src: GUESS (medium)
+    unsigned long long callbackDeleter;        // 23030  src: GUESS (medium)
+    unsigned long long error;        // 23038  src: GUESS (low)
 };
 static_assert(sizeof(Struct_141436220_self) == 0x23040, "Struct_141436220_self layout");
 }
@@ -67,12 +67,12 @@ extern "C" void* sub_141436220(void* a1, Struct_141436220_req* req /* src: GUESS
     void* jsonType;
     bnet_Request_ctor_d39a0(self, 1, str_accountsRetrieveExternalAccount, 1, 0, 1);
     self->unk00 = bnet_Account_RetrieveExternalAccountRequest_Base_vftable;
-    JsonWriter_ctor_ffec0(&self->unk21FB8);
-    self->unk23028 = src[0];
-    self->unk23030 = src[1];
+    JsonWriter_ctor_ffec0(&self->jsonWriter);
+    self->callback = src[0];
+    self->callbackDeleter = src[1];
     src[0] = 0;
     src[1] = 0;
-    self->unk23038 = 0;
+    self->error = 0;
     bnet_Request_AddAgentHeader_36640(self);
     jsonType = wstr_ApplicationJson;
     bnet_Request_AddHeader_49740((char*)self, wstr_Accept, &jsonType);
@@ -83,15 +83,15 @@ extern "C" void* sub_141436220(void* a1, Struct_141436220_req* req /* src: GUESS
         bnet_Request_AddIdentityHeaders(self, a3);
     bnet_Request_AddHeader_d4050(self, str_payload);
     bnet_Request_AddMaskedField_d4330((long long)self, str_ApplicationJson);
-    JsonWriter_BeginObject((char*)&self->unk21FB8);
+    JsonWriter_BeginObject((char*)&self->jsonWriter);
     void* platformName = GetPlatformName_18980(req->platform);
-    JsonWriter_WriteTextMember(&self->unk21FB8, str_scheme, platformName);
-    JsonWriter_BeginObject_Named(&self->unk21FB8, str_token);
+    JsonWriter_WriteTextMember(&self->jsonWriter, str_scheme, platformName);
+    JsonWriter_BeginObject_Named(&self->jsonWriter, str_token);
     void* unk10 = req->token;
     if (req->tokenOwner == unk10)
         unk10 = &req->inlineToken;
-    JsonWriter_WriteTextMember(&self->unk21FB8, str_token, unk10);
-    JsonWriter_EndObject((Q*)&self->unk21FB8);
-    JsonWriter_EndObject((Q*)&self->unk21FB8);
+    JsonWriter_WriteTextMember(&self->jsonWriter, str_token, unk10);
+    JsonWriter_EndObject((Q*)&self->jsonWriter);
+    JsonWriter_EndObject((Q*)&self->jsonWriter);
     return a1;
 }

@@ -6,10 +6,10 @@ namespace {
 // Struct_14139acf0_a1: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_14139acf0_a1 {
     unsigned char _pad_0[0x30];
-    void* unk30;  // 30
+    void* transport;  // 30  src: GUESS (low)
     unsigned char _pad_38[0x8];
-    unsigned char unk40[0x8];           // 40  src: SHAPE (embedded object: address only)
-    unsigned char unk48[0x8];           // 48  src: SHAPE (embedded object: address only)
+    unsigned char lock[0x8];           // 40  src: SHAPE (embedded object: address only); name src: GUESS (medium)
+    unsigned char isConnected[0x8];           // 48  src: SHAPE (embedded object: address only); name src: GUESS (medium)
 };
 static_assert(sizeof(Struct_14139acf0_a1) == 0x50, "Struct_14139acf0_a1 layout");
 }
@@ -40,11 +40,11 @@ struct alignas(16) V128 {
 
 // locals: src: GUESS (confidence: medium) (named from their use)
 extern "C" void* sub_14139acf0(Struct_14139acf0_a1* self /* src: GUESS (medium) */, void* proxyOut /* src: GUESS (medium) */, unsigned short localPort /* src: GUESS (medium) */, unsigned short remotePort /* src: GUESS (medium) */, long long sessionId /* src: GUESS (medium) */, V128* source /* src: GUESS (medium) */, void* payload /* src: GUESS (medium) */, long long payloadSize /* src: GUESS (medium) */) {
-    SharedLock g((char*)&self->unk40);
-    if (*(char*)&self->unk48) {
+    SharedLock g((char*)&self->lock);
+    if (*(char*)&self->isConnected) {
         bnet_Connection_Touch((char*)self);
         V128 vectorCopy = *source;
-        sub_141420850(self->unk30, proxyOut, localPort, remotePort, sessionId, &vectorCopy, payload, payloadSize);
+        sub_141420850(self->transport, proxyOut, localPort, remotePort, sessionId, &vectorCopy, payload, payloadSize);
     } else {
         bnet_Connection_ReportDisconnected((long long)self, (char**)payload, (char*)payloadSize);
         bnet_AsyncOperationProxy_AsyncOperationProxy_Empty(proxyOut);

@@ -114,7 +114,7 @@ namespace {
 // Struct_1411e6ed0_entry: the fields this code uses; src: SHAPE (1 accesses, class not known)
 struct Struct_1411e6ed0_entry {
     unsigned char _pad_0[0x8];
-    unsigned char unk08[0x8];  // 08
+    unsigned char refCount[0x8];  // 08  src: GUESS (medium)
 };
 }
 namespace {
@@ -142,8 +142,8 @@ struct Struct_1411e5450_triangles_data_el {
 namespace {
 // Struct_1411e6ed0_closedDoors_data_el: the fields this code uses; src: SHAPE (2 accesses, class not known)
 struct Struct_1411e6ed0_closedDoors_data_el {
-    unsigned char unk00[0x8];           // 00
-    unsigned short unk08;               // 08
+    unsigned char door[0x8];           // 00  src: GUESS (medium)
+    unsigned short triangleIndex;               // 08  src: GUESS (medium)
     unsigned char _pad_A[0x6];          // 0A
 };
 }
@@ -193,7 +193,7 @@ namespace {
 // Struct_1411e0480_r: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_1411e0480_r {
     char* unk00;                        // 00
-    int unk08;                          // 08
+    int refCount;                          // 08  src: GUESS (medium)
     unsigned char _pad_C[0x4];
 };
 static_assert(sizeof(Struct_1411e0480_r) == 0x10, "Struct_1411e0480_r layout");
@@ -230,7 +230,7 @@ static_assert(sizeof(Struct_1411dfdd0_unk40_el) == 0xC, "Struct_1411dfdd0_unk40_
 namespace {
 // Struct_1411e1af0_data_el: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_1411e1af0_data_el {
-    unsigned char unk00[0x8];  // 00  src: SHAPE (embedded object: address only)
+    unsigned char vertexIndices[0x8];  // 00  src: SHAPE (embedded object: address only); name src: GUESS (medium)
     unsigned char _pad_8[0x8];
 };
 static_assert(sizeof(Struct_1411e1af0_data_el) == 0x10, "Struct_1411e1af0_data_el layout");
@@ -320,7 +320,7 @@ namespace {
 // Struct_1411e6ed0_ref: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_1411e6ed0_ref {
     char* unk00;                        // 00
-    int unk08;                          // 08
+    int refCount;                          // 08  src: GUESS (medium)
     unsigned char _pad_C[0x4];
 };
 static_assert(sizeof(Struct_1411e6ed0_ref) == 0x10, "Struct_1411e6ed0_ref layout");
@@ -368,10 +368,10 @@ static_assert(sizeof(Struct_1411dfdd0_linkedMesh) == 0x58, "Struct_1411dfdd0_lin
 namespace {
 // Struct_1411e1af0_cell: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_1411e1af0_cell {
-    void* unk00;                        // 00
-    unsigned int unk08;                 // 08
+    void* triangleIndices;                        // 00  src: GUESS (medium)
+    unsigned int capacity;                 // 08  src: GUESS (medium)
     unsigned char _pad_C[0x4];
-    unsigned char unk10[0x8];  // 10  src: SHAPE (embedded object: address only)
+    unsigned char count[0x8];  // 10  src: SHAPE (embedded object: address only); name src: GUESS (medium)
 };
 static_assert(sizeof(Struct_1411e1af0_cell) == 0x18, "Struct_1411e1af0_cell layout");
 }
@@ -1195,7 +1195,7 @@ verts_read:
         if (e) {
             for (unsigned long long k = doors->size; k; --k, e += 2) {
                 Struct_1411e0480_r* r = (Struct_1411e0480_r*)*e;  // src: GUESS (medium) refcounted object
-                if (r && _InterlockedExchangeAdd((volatile long*)&r->unk08, -1) == 1)
+                if (r && _InterlockedExchangeAdd((volatile long*)&r->refCount, -1) == 1)
                     ((PolymorphicObject*)r)->DeletingDtor(1);
             }
         }
@@ -1236,7 +1236,7 @@ char BSNavmesh::AddTrianglesToGrid(unsigned short firstTri /* src: GUESS (medium
     unsigned tri = firstTri;  // src: GUESS (high)
     if (firstTri <= (unsigned)lastTri) {
         do {
-            unsigned short* t = (unsigned short*)((Struct_1411e1af0_data_el*)this->triangles.data)[(unsigned short)tri].unk00;  // src: GUESS (medium)
+            unsigned short* t = (unsigned short*)((Struct_1411e1af0_data_el*)this->triangles.data)[(unsigned short)tri].vertexIndices;  // src: GUESS (medium)
             float* vb = (float*)this->vertices.data;  // src: GUESS (medium)
             float* vertexA = vb + 3ull * t[0];  // src: GUESS (medium)
             float* vertexB = vb + 3ull * t[1];  // src: GUESS (medium)
@@ -1268,8 +1268,8 @@ char BSNavmesh::AddTrianglesToGrid(unsigned short firstTri /* src: GUESS (medium
                         HeapFunctor f;  // src: GUESS (medium)
                         f.vtbl = vtbl_1417e16e8;
                         f.arr = cell;
-                        unsigned idx = BSTArrayBase_AddUninitialized((unsigned*)&cell->unk10, &f, cell->unk08, 2);  // src: GUESS (medium)
-                        ((unsigned short*)cell->unk00)[idx] = tri;
+                        unsigned idx = BSTArrayBase_AddUninitialized((unsigned*)&cell->count, &f, cell->capacity, 2);  // src: GUESS (medium)
+                        ((unsigned short*)cell->triangleIndices)[idx] = tri;
                     }
                 }
             }
@@ -1291,7 +1291,7 @@ char BSNavmesh::RemoveTrianglesFromGrid(unsigned short firstTri /* src: GUESS (h
     if (firstTri <= lastTri) {
         unsigned short triIdx = firstTri;  // src: GUESS (high) loop counter over triangles
         do {
-            unsigned short* triVerts = (unsigned short*)((Struct_1411e1af0_data_el*)this->triangles.data)[triIdx].unk00;  // src: GUESS (medium) triangle index record
+            unsigned short* triVerts = (unsigned short*)((Struct_1411e1af0_data_el*)this->triangles.data)[triIdx].vertexIndices;  // src: GUESS (medium) triangle index record
             float* vertBase = (float*)this->vertices.data;  // src: GUESS (medium) vertex positions, 3 floats each
             float* vertexA = vertBase + 3ull * triVerts[0];  // src: GUESS (medium) vertex 0 of triangle
             float* vertexB = vertBase + 3ull * triVerts[1];  // src: GUESS (medium) vertex 1 of triangle
@@ -1354,7 +1354,7 @@ void* BSNavmesh::GetNormal(void* out__p, unsigned short tri) {
     SKD_FN(1411e2320);
     Pt* out = (Pt*)out__p;
     Pt* v = (Pt*)this->vertices.data;
-    unsigned short* t = (unsigned short*)((Struct_1411e1af0_data_el*)this->triangles.data)[(unsigned long long)tri].unk00;
+    unsigned short* t = (unsigned short*)((Struct_1411e1af0_data_el*)this->triangles.data)[(unsigned long long)tri].vertexIndices;
     const Pt& vertexA = v[t[0]];
     const Pt& vertexB = v[t[1]];
     const Pt& vertexC = v[t[2]];
@@ -2062,7 +2062,7 @@ unsigned char BSNavmesh::GetClosedDoorInfoForTriangle(unsigned short key /* src:
     SKD_FN(1411e6ed0);
     unsigned char matchFound = 0;  // src: GUESS (medium)
     for (unsigned i = 0; i < this->closedDoors.size; ++i) {  // src: GUESS (medium)
-        if (ARRAY_ELEMENT(Struct_1411e6ed0_closedDoors_data_el, this->closedDoors.data, i)->unk08 == key) {
+        if (ARRAY_ELEMENT(Struct_1411e6ed0_closedDoors_data_el, this->closedDoors.data, i)->triangleIndex == key) {
             if (!matchFound) {
                 // Release the old refs and reset the list before re-adding entries.
                 long long* refs = (long long*)list->data;  // src: GUESS (medium)
@@ -2073,7 +2073,7 @@ unsigned char BSNavmesh::GetClosedDoorInfoForTriangle(unsigned short key /* src:
                         unsigned long long remaining = *listSize;  // src: GUESS (low)
                         do {
                             Struct_1411e6ed0_ref* ref = (Struct_1411e6ed0_ref*)*refs;  // src: GUESS (low)
-                            if (ref && _InterlockedExchangeAdd((volatile long*)&ref->unk08, -1) == 1)
+                            if (ref && _InterlockedExchangeAdd((volatile long*)&ref->refCount, -1) == 1)
                                 ((PolymorphicObject*)ref)->DeletingDtor(1);
                             ++refs;
                             --remaining;
@@ -2122,7 +2122,7 @@ unsigned char BSNavmesh::GetClosedDoorInfoForTriangle(unsigned short key /* src:
                 if (slot != 0xFFFFFFFF) {
                     ((long long*)(list->data))[slot] = *entry;
                     if (*entry)
-                        _InterlockedIncrement((volatile long*)&((Struct_1411e6ed0_entry*)(*entry))->unk08[0]);
+                        _InterlockedIncrement((volatile long*)&((Struct_1411e6ed0_entry*)(*entry))->refCount[0]);
                 }
             }
         }

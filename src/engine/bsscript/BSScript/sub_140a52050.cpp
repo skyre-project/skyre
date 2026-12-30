@@ -25,7 +25,7 @@ namespace {
 // Struct_140a52050_p: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_140a52050_p {
     unsigned char _pad_0[0x8];
-    unsigned char unk08[0x8];  // 08  src: SHAPE (embedded object: address only)
+    unsigned char name[0x8];  // 08  src: SHAPE (embedded object: address only); name src: GUESS (medium)
 };
 static_assert(sizeof(Struct_140a52050_p) == 0x10, "Struct_140a52050_p layout");
 }
@@ -34,7 +34,7 @@ namespace {
 // Struct_140a52050_tagged: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_140a52050_tagged {
     unsigned char _pad_0[0x8];
-    unsigned long long unk08;  // 08
+    unsigned long long name;  // 08  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_140a52050_tagged) == 0x10, "Struct_140a52050_tagged layout");
 }
@@ -167,8 +167,8 @@ extern "C" uint64_t* sub_140a52050(uint64_t* out /* src: GUESS (medium) */, BGSL
 
     BSScript__IObjectHandlePolicy* helper = (BSScript__IObjectHandlePolicy*)((BSScript__IVirtualMachine*)provider)->GetObjectHandlePolicy1();  // src: GUESS (low)
     void* lookup = (void*)helper->GetHandleForObject(0x68, key);  // src: GUESS (low)
-    if (!((BSScript__IVirtualMachine*)provider)->FindBoundObject((uint64_t)lookup, (const char*)(tagged->unk08), &rec)) {
-        if (((BSScript__IVirtualMachine*)provider)->CreateObject2(&tagged->unk08, &rec)) {
+    if (!((BSScript__IVirtualMachine*)provider)->FindBoundObject((uint64_t)lookup, (const char*)(tagged->name), &rec)) {
+        if (((BSScript__IVirtualMachine*)provider)->CreateObject2(&tagged->name, &rec)) {
             if (!rec) {
                 return out;  // src: GUESS (low)
             }
@@ -181,7 +181,7 @@ extern "C" uint64_t* sub_140a52050(uint64_t* out /* src: GUESS (medium) */, BGSL
                     _InterlockedIncrement(&obj->rc);
                     objRef.p = obj;
                 }
-                if (((BSScript__IVirtualMachine*)provider)->GetTypeIDForScriptObject(((Struct_140a52050_p*)objRef.p)->unk08, &index)) {
+                if (((BSScript__IVirtualMachine*)provider)->GetTypeIDForScriptObject(((Struct_140a52050_p*)objRef.p)->name, &index)) {
                     void* found = (void*)((BSScript__IObjectHandlePolicy*)helper2)->GetHandleForObject(0x68, key);  // src: GUESS (low)
                     if (((BSScript__IObjectHandlePolicy*)helper2)->HandleIsType(index, (uint64_t)found) ||
                         found == (void*)((BSScript__IObjectHandlePolicy*)helper2)->EmptyHandle()) {  // class: GUESS (confidence: medium) (read, not recorded)

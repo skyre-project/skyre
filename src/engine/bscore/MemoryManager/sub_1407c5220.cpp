@@ -23,8 +23,8 @@ struct Struct_1407c5220_p {
     unsigned char _pad_0[0x20];
     void* unk20;  // 20
     unsigned char _pad_28[0x18];
-    unsigned int unk40;                 // 40
-    float unk44;                        // 44
+    unsigned int flags;                 // 40  src: GUESS (medium)
+    float dueTime;                        // 44  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_1407c5220_p) == 0x48, "Struct_1407c5220_p layout");
 }
@@ -33,7 +33,7 @@ namespace {
 // Struct_1407c5220_p_2: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_1407c5220_p_2 {
     unsigned char _pad_0[0x10];
-    unsigned int unk10;  // 10
+    unsigned int formFlags;  // 10  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_1407c5220_p_2) == 0x14, "Struct_1407c5220_p_2 layout");
 }
@@ -230,7 +230,7 @@ extern "C" long long sub_1407c5220(PathingRequestHeap* self /* src: GUESS (low) 
                     _InterlockedIncrement(&top->refCount);
                     itemGuard.p = top;
                 }
-                float diff = ((Struct_1407c5220_p*)itemGuard.p)->unk44 - AITimer_fTimer;
+                float diff = ((Struct_1407c5220_p*)itemGuard.p)->dueTime - AITimer_fTimer;
                 if (diff <= 0.0f || (float)(BSPrecisionTimer_GetTimer() - startTime) * BSPrecisionTimer_fFrequencyMSRecip <= (kFloat_0p5_copy3 - diff)) {
                     unsigned int curSize = self->count;
                     if (curSize != 0) {
@@ -301,7 +301,7 @@ extern "C" long long sub_1407c5220(PathingRequestHeap* self /* src: GUESS (low) 
                 BSPointerHandleManagerInterface_GetSmartPointer_676c0(&targetHandle, &targetRef.p);
 
                 Actor* obj2 = (Actor*)targetRef.p;
-                if (itemPtr->_refCount > 1u && ownerRef.p && obj2 && (((Struct_1407c5220_p_2*)ownerRef.p)->unk10 & 0x820) == 0) {
+                if (itemPtr->_refCount > 1u && ownerRef.p && obj2 && (((Struct_1407c5220_p_2*)ownerRef.p)->formFlags & 0x820) == 0) {
                     if ((obj2->formFlags & 0x820) != 0) {
                         flag = false;
                     } else {
@@ -321,7 +321,7 @@ extern "C" long long sub_1407c5220(PathingRequestHeap* self /* src: GUESS (low) 
                     }
                 } else {
                     flag = false;
-                    ((Struct_1407c5220_p*)itemGuard.p)->unk40 |= 1u;
+                    ((Struct_1407c5220_p*)itemGuard.p)->flags |= 1u;
                 }
 
                 RefObj* subObj = (RefObj*)((Struct_1407c5220_p*)itemGuard.p)->unk20;

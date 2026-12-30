@@ -133,7 +133,7 @@ namespace {
 // Struct_14021fea0_src: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_14021fea0_src {
     unsigned char _pad_0[0xB8];
-    long long unkB8;  // B8
+    long long refTarget;  // B8  src: GUESS (low)
 };
 static_assert(sizeof(Struct_14021fea0_src) == 0xC0, "Struct_14021fea0_src layout");
 }
@@ -532,7 +532,7 @@ __int64 BSAnimGroupSequence::CopyWithRefcountedPtr(Struct_14021fea0* dst /* src:
     NiControllerSequence* src /* src: GUESS (medium) */ = (NiControllerSequence*)this;
     src->CopyMembers((NiControllerSequence*)dst, cloningProcess);
     volatile long* oldRef = (volatile long*)dst->unkB8;  // src: GUESS (medium)
-    __int64 newRef = ((Struct_14021fea0_src*)src)->unkB8;  // src: GUESS (medium)
+    __int64 newRef = ((Struct_14021fea0_src*)src)->refTarget;  // src: GUESS (medium)
     if ((__int64)oldRef != newRef) {
         if (newRef)
             _InterlockedIncrement((volatile long*)(newRef + 8));

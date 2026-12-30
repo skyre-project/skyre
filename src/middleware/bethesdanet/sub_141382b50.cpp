@@ -5,16 +5,16 @@ namespace {
 // Struct_141382b50_a1: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_141382b50_a1 {
     unsigned char _pad_0[0x18];
-    unsigned long long unk18;           // 18
-    unsigned char unk20[0x8];           // 20  src: SHAPE (embedded object: address only)
+    unsigned long long entryCount;           // 18  src: GUESS (medium)
+    unsigned char entries[0x8];           // 20  src: SHAPE (embedded object: address only); name src: GUESS (medium)
 };
 static_assert(sizeof(Struct_141382b50_a1) == 0x28, "Struct_141382b50_a1 layout");
 }
 extern "C" void sub_141382b50(Struct_141382b50_a1* self /* src: GUESS (medium) */) {
     unsigned long long i = 0;
     try {
-        if (self->unk18) {
-            char* p = (char*)&self->unk20;
+        if (self->entryCount) {
+            char* p = (char*)&self->entries;
             do {
                 void (*f)(void*) = *(void (**)(void*))(p + 8);
                 if (f)
@@ -22,7 +22,7 @@ extern "C" void sub_141382b50(Struct_141382b50_a1* self /* src: GUESS (medium) *
                 *(void**)p = 0;
                 ++i;
                 p += 0x10;
-            } while (i < self->unk18);
+            } while (i < self->entryCount);
         }
     } catch (...) {
         throw;

@@ -13,9 +13,9 @@
 namespace {
 // Struct_140eb0d60_entry: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_140eb0d60_entry {
-    unsigned long long unk00;  // 00
+    unsigned long long next;  // 00  src: GUESS (medium)
     unsigned char _pad_8[0x10];
-    unsigned char unk18[0x8];  // 18  src: SHAPE (embedded object: address only)
+    unsigned char stringChars[0x8];  // 18  src: SHAPE (embedded object: address only); name src: GUESS (medium)
 };
 static_assert(sizeof(Struct_140eb0d60_entry) == 0x20, "Struct_140eb0d60_entry layout");
 }
@@ -141,7 +141,7 @@ struct GuardSlot {
 namespace {
 // Struct_140f1abe0_stringPtr: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_140f1abe0_stringPtr {
-    void* unk00;  // 00
+    void* chars;  // 00  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_140f1abe0_stringPtr) == 0x8, "Struct_140f1abe0_stringPtr layout");
 }
@@ -152,7 +152,7 @@ struct Struct_140f1abe0_slot {
     void* entries;  // 08  src: GUESS (low)
     unsigned char _pad_10[0x2];
     unsigned short count;               // 12  src: GUESS (low)
-    unsigned short unk14;               // 14
+    unsigned short usedCount;               // 14  src: GUESS (medium)
     unsigned char _pad_16[0x2];
 };
 static_assert(sizeof(Struct_140f1abe0_slot) == 0x18, "Struct_140f1abe0_slot layout");
@@ -217,8 +217,8 @@ void BSStringPool::Iterate(void* visitor__p) {
         SpinLock* stripe = (SpinLock*)&bucketTable[(bucketIndex & 0x1F) + 0x10000];  // src: GUESS (medium)
         {
             LockGuard guard(stripe, spinCount);  // src: GUESS (medium)
-            for (Struct_140eb0d60_entry* entry = (Struct_140eb0d60_entry*)bucketTable[bucketIndex]; entry != nullptr; entry = (Struct_140eb0d60_entry*)entry->unk00) {  // src: GUESS (medium)
-                void* entryData = &entry->unk18;  // src: GUESS (medium)
+            for (Struct_140eb0d60_entry* entry = (Struct_140eb0d60_entry*)bucketTable[bucketIndex]; entry != nullptr; entry = (Struct_140eb0d60_entry*)entry->next) {  // src: GUESS (medium)
+                void* entryData = &entry->stringChars;  // src: GUESS (medium)
                 void (**handlers)(void*, uint32_t, void*) = (void (**)(void*, uint32_t, void*))visitor->unk00;  // src: GUESS (medium)
                 // bit 15 of the entry flags selects handler slot 0
                 if (_bittest((const long*)entry + 2, 15))
@@ -337,7 +337,7 @@ unsigned long BSStringPool::FindOrInsertEntry(void* outEntry__p, const wchar_t* 
 void BSStringPool::RemoveUnreferencedString(char* stringTable /* src: GUESS (medium) */, void* stringPtr__p) {
     SKD_FN(140f1abe0);
     Struct_140f1abe0_stringPtr* stringPtr /* src: GUESS (medium) */ = (Struct_140f1abe0_stringPtr*)stringPtr__p;
-    char* str = (char*)stringPtr->unk00;  // src: GUESS (medium)
+    char* str = (char*)stringPtr->chars;  // src: GUESS (medium)
     u64 len = str ? (u64) * (uint32_t*)(str - 8) : 0;  // src: GUESS (medium) (length prefix sits 8 bytes before string data)
     unsigned bucket = ComputeStringHashMod513(stringTable, str, len);  // src: GUESS (medium)
     LPCRITICAL_SECTION cs = (LPCRITICAL_SECTION)(stringTable + 0x3080);  // src: GUESS (medium)
@@ -352,7 +352,7 @@ void BSStringPool::RemoveUnreferencedString(char* stringTable /* src: GUESS (med
             if (++idx >= count)
                 goto dec_and_leave;
         }
-        char* cur = (char*)stringPtr->unk00;  // src: GUESS (medium)
+        char* cur = (char*)stringPtr->chars;  // src: GUESS (medium)
         char* hdr = cur - 0x10;  // src: GUESS (medium)
         if (!cur || *(uint32_t*)hdr == 0) {
             crt_NiFree(hdr);
@@ -360,7 +360,7 @@ void BSStringPool::RemoveUnreferencedString(char* stringTable /* src: GUESS (med
             char** entries2 = (char**)slot->entries;  // src: GUESS (medium)
             if (idx < count2) {
                 if (entries2[idx] != nullptr)
-                    slot->unk14 += 0xFFFF;  // src: GUESS (low)
+                    slot->usedCount += 0xFFFF;  // src: GUESS (low)
             } else {
                 slot->count = idx + 1;
             }

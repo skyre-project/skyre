@@ -6,9 +6,9 @@ namespace {
 // Struct_1402165f0_threadData: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_1402165f0_threadData {
     unsigned char _pad_0[0x768];
-    int unk768;  // 768
+    int allocTag;  // 768  src: GUESS (medium)
     unsigned char _pad_76C[0x229C];
-    int unk2A08;  // 2A08
+    int initThreadEpoch;  // 2A08  src: GUESS (medium)
     unsigned char _pad_2A0C[0x4];
 };
 static_assert(sizeof(Struct_1402165f0_threadData) == 0x2A10, "Struct_1402165f0_threadData layout");
@@ -31,10 +31,10 @@ extern "C" void sub_1417424b0(void);
 
 extern "C" long long* sub_1402165f0() {
     Struct_1402165f0_threadData* threadData = (Struct_1402165f0_threadData*)((void**)__readgsqword(0x58))[g_tls_index];  // src: GUESS (high) (TLS block for current thread)
-    int* savedSlot = &threadData->unk768;  // src: GUESS (medium) (per-thread field, restored on exit)
-    int savedValue = threadData->unk768;  // src: GUESS (medium) (old value of the per-thread field)
-    threadData->unk768 = 0x59;
-    if (tesforms_guard > threadData->unk2A08) {
+    int* savedSlot = &threadData->allocTag;  // src: GUESS (medium) (per-thread field, restored on exit)
+    int savedValue = threadData->allocTag;  // src: GUESS (medium) (old value of the per-thread field)
+    threadData->allocTag = 0x59;
+    if (tesforms_guard > threadData->initThreadEpoch) {
         try {
             crt_Init_thread_header(&tesforms_guard);
             if (tesforms_guard == -1) {

@@ -26,7 +26,7 @@
 namespace {
 // Struct_140bb0e80_clipGenerator_el: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_140bb0e80_clipGenerator_el {
-    unsigned char unk00[0x8];  // 00  src: SHAPE (embedded object: address only)
+    unsigned char trackName[0x8];  // 00  src: SHAPE (embedded object: address only); name src: GUESS (medium)
     unsigned char _pad_8[0x10];
 };
 static_assert(sizeof(Struct_140bb0e80_clipGenerator_el) == 0x18, "Struct_140bb0e80_clipGenerator_el layout");
@@ -56,7 +56,7 @@ namespace {
 // Struct_140bb1150_retval: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_140bb1150_retval {
     unsigned char _pad_0[0x8];
-    int unk08;  // 08
+    int childCount;  // 08  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_140bb1150_retval) == 0xC, "Struct_140bb1150_retval layout");
 }
@@ -144,8 +144,8 @@ namespace {
 // Struct_140bb1150_arr: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
 struct Struct_140bb1150_arr {
     unsigned char _pad_0[0x8];
-    int unk08;                          // 08
-    unsigned int unk0C;                 // 0C
+    int childCount;                          // 08  src: GUESS (medium)
+    unsigned int capacityAndFlags;                 // 0C  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_140bb1150_arr) == 0x10, "Struct_140bb1150_arr layout");
 }
@@ -551,7 +551,7 @@ bool BSSynchronizedClipGenerator::isValid(void* errorString /* src: GUESS (mediu
                         return result;
                     hkStringBuf_ctor_ad370((char*)&prefix, (const char*)this->syncAnimPrefix);
                     hkStringBuf_ctor_ad430((char*)&name,
-                                           (unsigned long long*)((Struct_140bb0e80_clipGenerator_el*)binding->clipGenerator)[(long long)i].unk00);
+                                           (unsigned long long*)((Struct_140bb0e80_clipGenerator_el*)binding->clipGenerator)[(long long)i].trackName);
                     if (*hkString_beginsWith(&tmp.flag, name.data, prefix.data) != 0)
                         matched = true;
                     int cap = name.cap;  // src: GUESS (low)
@@ -598,13 +598,13 @@ __int64 BSSynchronizedClipGenerator::getChildren(char flags /* src: GUESS (low) 
     Struct_140bb1150_retval* retval;  // src: GUESS (medium)
     if (this->cloneState == 2 || (flags & 1) != 0) {
         retval = (Struct_140bb1150_retval*)*slotHolder;
-        retval->unk08 = 0;
+        retval->childCount = 0;
     } else {
         Struct_140bb1150_arr* arr = (Struct_140bb1150_arr*)*slotHolder;  // src: GUESS (low)
         // grow the array only when its element count is zero
-        if ((arr->unk0C & 0x3FFFFFFF) == 0)
+        if ((arr->capacityAndFlags & 0x3FFFFFFF) == 0)
             hkArrayUtil_reserve((void***)hkContainerHeapAllocator_s_alloc, (ArrData*)arr, 1, 0x10);
-        arr->unk08 = 1;
+        arr->childCount = 1;
         retval = (Struct_140bb1150_retval*)*(__int64*)&this->clipGenerator;
         s64* slot = (s64*)*(char**)*slotHolder;  // src: GUESS (low)
         *slot = (__int64)retval;

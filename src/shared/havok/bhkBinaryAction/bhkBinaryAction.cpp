@@ -17,7 +17,7 @@ namespace {
 // Struct_1410ed970_firstRef: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_1410ed970_firstRef {
     unsigned char _pad_0[0x30];
-    char* unk30;  // 30
+    char* entityA;  // 30  src: GUESS (low)
 };
 static_assert(sizeof(Struct_1410ed970_firstRef) == 0x38, "Struct_1410ed970_firstRef layout");
 }
@@ -26,7 +26,7 @@ namespace {
 // Struct_1410ed970_firstMid: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_1410ed970_firstMid {
     unsigned char _pad_0[0x18];
-    char* unk18;  // 18
+    char* linkTarget;  // 18  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_1410ed970_firstMid) == 0x20, "Struct_1410ed970_firstMid layout");
 }
@@ -35,7 +35,7 @@ namespace {
 // Struct_1410ed970_secondRef: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_1410ed970_secondRef {
     unsigned char _pad_0[0x38];
-    char* unk38;  // 38
+    char* entityB;  // 38  src: GUESS (low)
 };
 static_assert(sizeof(Struct_1410ed970_secondRef) == 0x40, "Struct_1410ed970_secondRef layout");
 }
@@ -92,7 +92,7 @@ namespace {
 // Struct_1410ed970_secondMid: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_1410ed970_secondMid {
     unsigned char _pad_0[0x18];
-    void* unk18;  // 18
+    void* linkTarget;  // 18  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_1410ed970_secondMid) == 0x20, "Struct_1410ed970_secondMid layout");
 }
@@ -270,16 +270,16 @@ void bhkBinaryAction::SaveBinary(NiStream* stream /* src: GUESS (high) */) {
     SKD_FN(1410ed970);
     // First link ID comes from referencedObject+0x30 -> +0x18.
     hkReferencedObject* firstRef = this->referencedObject;  // src: GUESS (low)
-    Struct_1410ed970_firstMid* firstMid = (Struct_1410ed970_firstMid*)(firstRef ? ((Struct_1410ed970_firstRef*)firstRef)->unk30 : 0);  // src: GUESS (low)
-    NiObject* firstTarget = (NiObject*)(firstMid ? firstMid->unk18 : 0);  // src: GUESS (low)
+    Struct_1410ed970_firstMid* firstMid = (Struct_1410ed970_firstMid*)(firstRef ? ((Struct_1410ed970_firstRef*)firstRef)->entityA : 0);  // src: GUESS (low)
+    NiObject* firstTarget = (NiObject*)(firstMid ? firstMid->linkTarget : 0);  // src: GUESS (low)
     stream->SaveLinkID(firstTarget);
 
     // Second link ID comes from referencedObject+0x38 -> +0x18.
     hkReferencedObject* secondRef = this->referencedObject;  // src: GUESS (low)
-    Struct_1410ed970_secondMid* secondMid = (Struct_1410ed970_secondMid*)(secondRef ? ((Struct_1410ed970_secondRef*)secondRef)->unk38 : 0);  // src: GUESS (low)
+    Struct_1410ed970_secondMid* secondMid = (Struct_1410ed970_secondMid*)(secondRef ? ((Struct_1410ed970_secondRef*)secondRef)->entityB : 0);  // src: GUESS (low)
     NiObject* secondTarget = 0;  // src: GUESS (low)
     if (secondMid)
-        secondTarget = (NiObject*)secondMid->unk18;
+        secondTarget = (NiObject*)secondMid->linkTarget;
     stream->SaveLinkID(secondTarget);
 
     return (void)(bhkSerializable_SaveBinary(this, stream));
@@ -396,7 +396,7 @@ unsigned int bhkBinaryAction::UpdateWorldMembership(bhkWorld* target /* src: GUE
             if (!innerObj) {
                 res = bhkAction_MoveToWorld(this, target);
             } else {
-                void* innerChild = innerObj->unk18;  // src: GUESS (medium) (child at +0x18)
+                void* innerChild = innerObj->linkTarget;  // src: GUESS (medium) (child at +0x18)
                 if (!innerChild || (*(bool (**)(void*))(*(char**)innerChild + 0x148))(innerChild)) {
                     res = bhkAction_MoveToWorld(this, target);
                 }

@@ -7,7 +7,7 @@
 namespace {
 // Struct_1405b1bf0_a1: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
 struct Struct_1405b1bf0_a1 {
-    void* unk00;  // 00
+    void* entries;  // 00  src: GUESS (medium)
     unsigned char _pad_8[0x8];
     unsigned int count;  // 10  src: GUESS (low)
     unsigned char _pad_14[0x4];
@@ -18,9 +18,9 @@ static_assert(sizeof(Struct_1405b1bf0_a1) == 0x18, "Struct_1405b1bf0_a1 layout")
 namespace {
 // Struct_1405b1bf0_a2: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
 struct Struct_1405b1bf0_a2 {
-    void* unk00;  // 00
+    void* objectInterface;  // 00  src: GUESS (medium)
     unsigned char _pad_8[0x8];
-    void* unk10;  // 10
+    void* objectData;  // 10  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_1405b1bf0_a2) == 0x18, "Struct_1405b1bf0_a2 layout");
 }
@@ -53,10 +53,10 @@ struct GFxVal {
 
 extern "C" void sub_1405b1bf0(Struct_1405b1bf0_a1* list /* src: GUESS (medium) */, Struct_1405b1bf0_a2* movieArray /* src: GUESS (medium) */) {
     unsigned int count = list->count;
-    char* cur = count ? (char*)list->unk00 : nullptr;
+    char* cur = count ? (char*)list->entries : nullptr;
     while (true) {
         unsigned int n = list->count;
-        char* end = n ? ((char*)list->unk00 + static_cast<uintptr_t>(n) * 0x2a8) : nullptr;
+        char* end = n ? ((char*)list->entries + static_cast<uintptr_t>(n) * 0x2a8) : nullptr;
         if (cur == end)
             break;
         ModManagerMenu_FillEntry(cur);
@@ -65,7 +65,7 @@ extern "C" void sub_1405b1bf0(Struct_1405b1bf0_a1* list /* src: GUESS (medium) *
         if (!name)
             name = str_Empty_19;
         if (ContentMenu_GetMovieMember(g_ContentMenu, name, reinterpret_cast<char*>(&val))) {
-            GFxValue_ObjectInterface_PushBack(reinterpret_cast<void**>(movieArray->unk00), static_cast<char*>(movieArray->unk10), &val);
+            GFxValue_ObjectInterface_PushBack(reinterpret_cast<void**>(movieArray->objectInterface), static_cast<char*>(movieArray->objectData), &val);
         }
         cur += 0x2a8;
     }

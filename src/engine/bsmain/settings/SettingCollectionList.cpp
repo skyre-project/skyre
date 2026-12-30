@@ -11,7 +11,7 @@ namespace {
 // Struct_140192240_item: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_140192240_item {
     unsigned char _pad_0[0x10];
-    char* unk10;  // 10
+    char* name;  // 10  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_140192240_item) == 0x18, "Struct_140192240_item layout");
 }
@@ -20,8 +20,8 @@ namespace {
 // Struct_140192360_this: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_140192360_this {
     unsigned char _pad_0[0x118];
-    unsigned char unk118[0x8];          // 118  src: SHAPE (embedded object: address only)
-    void* unk120;                       // 120
+    unsigned char headItem[0x8];          // 118  src: SHAPE (embedded object: address only); name src: GUESS (low)
+    void* headNext;                       // 120  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_140192360_this) == 0x128, "Struct_140192360_this layout");
 }
@@ -31,7 +31,7 @@ namespace {
 struct Struct_140192450_this {
     unsigned char _pad_0[0x110];
     unsigned long long unk110;          // 110
-    unsigned char unk118[0x8];          // 118  src: SHAPE (embedded object: address only)
+    unsigned char head[0x8];          // 118  src: SHAPE (embedded object: address only); name src: GUESS (medium)
 };
 static_assert(sizeof(Struct_140192450_this) == 0x120, "Struct_140192450_this layout");
 }
@@ -41,7 +41,7 @@ struct Opaque_14019e0f0_callbackArg;
 namespace {
 // Struct_140192450_node: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
 struct Struct_140192450_node {
-    unsigned long long unk00;           // 00
+    unsigned long long setting;           // 00  src: GUESS (medium)
     Struct_140192450_node* next;       // 08  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_140192450_node) == 0x10, "Struct_140192450_node layout");
@@ -111,8 +111,8 @@ void SettingCollectionList::InsertSetting(char* apSetting /* name src: FO4_PDB *
     Node* head = (Node*)&self->settings;  // src: GUESS (high) (list head at +0x118)
     if (head->next || head->item) {
         for (Node* n = head; n; n = n->next) {  // src: GUESS (high) (walk the list for a duplicate name)
-            if (!_stricmp(((Struct_140192240_item*)n->item)->unk10, ((Struct_140192240_item*)apSetting)->unk10)) {
-                sub_140fc22c0(str_DEFAULTSettingKeySAlreadyUsedInListSetting, (const char*)((Struct_140192240_item*)apSetting)->unk10);
+            if (!_stricmp(((Struct_140192240_item*)n->item)->name, ((Struct_140192240_item*)apSetting)->name)) {
+                sub_140fc22c0(str_DEFAULTSettingKeySAlreadyUsedInListSetting, (const char*)((Struct_140192240_item*)apSetting)->name);
                 return;
             }
         }
@@ -137,8 +137,8 @@ void SettingCollectionList::RemoveSetting(void* item /* src: GUESS (high) */) {
     SKD_FN(140192360);
     if (!item)
         return;
-    ListNode* head = (ListNode*)((Struct_140192360_this*)this)->unk118;  // src: GUESS (medium) sentinel node embedded in the list object
-    ListNode* first = (ListNode*)((Struct_140192360_this*)this)->unk120;  // src: GUESS (medium) first real node after the sentinel
+    ListNode* head = (ListNode*)((Struct_140192360_this*)this)->headItem;  // src: GUESS (medium) sentinel node embedded in the list object
+    ListNode* first = (ListNode*)((Struct_140192360_this*)this)->headNext;  // src: GUESS (medium) first real node after the sentinel
     if (!first && !head->item)
         return;
     ListNode* cur = head;  // src: GUESS (medium) walking pointer
@@ -157,7 +157,7 @@ void SettingCollectionList::RemoveSetting(void* item /* src: GUESS (high) */) {
             head->item = nullptr;
             return;
         }
-        ((Struct_140192360_this*)this)->unk120 = first->next;
+        ((Struct_140192360_this*)this)->headNext = first->next;
         head->item = first->item;
         delete first;
     } else {
@@ -177,9 +177,9 @@ unsigned int SettingCollectionList::WriteAllSettings() {
     if (((Struct_140192450_this*)this)->unk110 == 0) {
         return (unsigned int)(bool)(false);
     }
-    Struct_140192450_node* node = (Struct_140192450_node*)((Struct_140192450_this*)this)->unk118;  // src: GUESS (medium)
+    Struct_140192450_node* node = (Struct_140192450_node*)((Struct_140192450_this*)this)->head;  // src: GUESS (medium)
     while (node != nullptr) {
-        bool node_ok = ((bool (*)(void*, unsigned long long))((*(void***)this)[3]))(this, node->unk00);  // src: GUESS (medium)
+        bool node_ok = ((bool (*)(void*, unsigned long long))((*(void***)this)[3]))(this, node->setting);  // src: GUESS (medium)
         all_true = all_true & node_ok;
         node = node->next;
     }

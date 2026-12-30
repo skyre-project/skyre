@@ -91,9 +91,9 @@ namespace {
 struct Struct_1414981d0_table {
     unsigned char _pad_0[0x8];
     unsigned char type[0x8];            // 08  src: SHAPE (embedded object: address only)  // src: FO4_PDB (confidence: medium) (BSScript::BoundScript::sType)
-    unsigned int unk10;                 // 10
+    unsigned int propertyCount;                 // 10  src: GUESS (low) (field of BSScript__BoundScript)
     unsigned char _pad_14[0x4];
-    unsigned char unk18[0x8];  // 18  src: SHAPE (embedded object: address only)
+    unsigned char properties[0x8];  // 18  src: SHAPE (embedded object: address only); name src: GUESS (low) (field of BSScript__BoundScript)
 };
 static_assert(sizeof(Struct_1414981d0_table) == 0x20, "Struct_1414981d0_table layout");
 }
@@ -137,7 +137,7 @@ namespace {
 // Struct_1414983b0_slot: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_1414983b0_slot {
     unsigned char _pad_0[0x8];
-    unsigned char unk08[0x8];  // 08  src: SHAPE (embedded object: address only)
+    unsigned char simpleValue[0x8];  // 08  src: SHAPE (embedded object: address only); name src: GUESS (medium)
 };
 static_assert(sizeof(Struct_1414983b0_slot) == 0x10, "Struct_1414983b0_slot layout");
 }
@@ -149,10 +149,10 @@ namespace {
 // Struct_1414983b0_table: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_1414983b0_table {
     unsigned char _pad_0[0x8];
-    unsigned char unk08[0x8];           // 08  src: SHAPE (embedded object: address only)
+    unsigned char typeName[0x8];           // 08  src: SHAPE (embedded object: address only); name src: GUESS (medium)
     unsigned int flags;                 // 10  src: GUESS (low)
     unsigned char _pad_14[0xC];
-    unsigned char unk20[0x8];  // 20  src: SHAPE (embedded object: address only)
+    unsigned char entryValues[0x8];  // 20  src: SHAPE (embedded object: address only); name src: GUESS (medium)
 };
 static_assert(sizeof(Struct_1414983b0_table) == 0x28, "Struct_1414983b0_table layout");
 }
@@ -223,7 +223,7 @@ namespace {
 // Struct_141498960_entry: the part of an object this function uses, size is the step of its loop; src: SHAPE (a view, class not known)
 struct Struct_141498960_entry {
     unsigned char _pad_0[0x18];
-    void* unk18;  // 18
+    void* next;  // 18  src: GUESS (medium)
     unsigned char _pad_20[0x8];
 };
 static_assert(sizeof(Struct_141498960_entry) == 0x28, "Struct_141498960_entry layout");
@@ -389,7 +389,7 @@ void BSScript__BoundScript::Copy(volatile long** smartPtr /* src: GUESS (medium)
     Struct_1414981d0_table* table /* src: GUESS (medium) */ = (Struct_1414981d0_table*)table__p;
     TagScope tag(0x18);  // src: GUESS (low)
     // count = byte size at +0x10 / 8 (one 8-byte entry per item)
-    unsigned int count = table->unk10 >> 3;  // src: GUESS (medium)
+    unsigned int count = table->propertyCount >> 3;  // src: GUESS (medium)
     // one-time init guard for the memory manager
     if (MemoryManager_Instance_uiinitFence != 2)
         MemoryManager_Instance_cbuffer.OneTimeInit(&MemoryManager_Instance_uiinitFence);
@@ -397,9 +397,9 @@ void BSScript__BoundScript::Copy(volatile long** smartPtr /* src: GUESS (medium)
     Struct_141498a40* mem = (Struct_141498a40*)MemoryManager_Allocate_size_align_aligned(&MemoryManager_Instance_cbuffer, 0x20ULL * count + 0x18, 0, false);  // src: GUESS (medium)
     volatile long* obj = nullptr;  // src: GUESS (medium)
     if (mem) {
-        void* items = count ? (void*)&table->unk18 : nullptr;  // src: GUESS (low)
+        void* items = count ? (void*)&table->properties : nullptr;  // src: GUESS (low)
         // low 3 bits of the +0x10 field are the type tag
-        int type = (int)(table->unk10 << 29) >> 29;  // src: GUESS (low)
+        int type = (int)(table->propertyCount << 29) >> 29;  // src: GUESS (low)
         obj = (volatile long*)BSScript_BoundScript_ctor(mem, &table->type, type, count, items);
     }
     volatile long* prev = *smartPtr;  // src: GUESS (medium)
@@ -473,7 +473,7 @@ void BSScript__BoundScript::MakeDiff(volatile long** outRef /* src: GUESS (mediu
     unsigned int rawFlags = table->flags;
     unsigned int total /* src: GUESS (medium) */ = rawFlags >> 3;
     if (total) {
-        char* entry /* src: GUESS (medium) */ = (char*)&table->unk20;
+        char* entry /* src: GUESS (medium) */ = (char*)&table->entryValues;
         u64 remaining /* src: GUESS (medium) */ = total;
         do {
             if ((*(unsigned int*)entry & 0xFFFF0000u) != 0x20000u) {
@@ -485,7 +485,7 @@ void BSScript__BoundScript::MakeDiff(volatile long** outRef /* src: GUESS (mediu
                 if (slotIndex != 0xFFFFFFFFu) {
                     Struct_1414983b0_slot* slot /* src: GUESS (medium) */ = (Struct_1414983b0_slot*)&((Struct_1414983b0_data_el*)scrap.data)[(unsigned long long)slotIndex];
                     BSFixedString_ctor_b1040(slot, entry - 0x8);
-                    BSScript_BoundScript_SimpleValue_ctor(&slot->unk08, (VariantBufferDescriptor*)entry);
+                    BSScript_BoundScript_SimpleValue_ctor(&slot->simpleValue, (VariantBufferDescriptor*)entry);
                 }
             }
             entry += 0x20;
@@ -504,7 +504,7 @@ void BSScript__BoundScript::MakeDiff(volatile long** outRef /* src: GUESS (mediu
         volatile long* newTable /* src: GUESS (medium) */ = nullptr;
         if (memBlock) {
             Opaque_1414983b0_items* items /* src: GUESS (medium) */ = (Opaque_1414983b0_items*)(finalCount ? scrap.data : nullptr);
-            newTable = (volatile long*)BSScript_BoundScript_ctor(memBlock, &table->unk08, tableType, finalCount, items);
+            newTable = (volatile long*)BSScript_BoundScript_ctor(memBlock, &table->typeName, tableType, finalCount, items);
         }
         volatile long* oldTable /* src: GUESS (medium) */ = *outRef;
         if (newTable != oldTable) {
@@ -620,9 +620,9 @@ char BSScript__BoundScript::GetProperties(clib::BSTScatterTable* table /* src: G
                 Struct_141498960_entry* entry = (Struct_141498960_entry*)(entryBase + 8);  // src: GUESS (medium) per-entry record, 0x28 stride
                 do {
                     --count;
-                    if (entry->unk18) {
+                    if (entry->next) {
                         EmptyFunction_c1380(entryBase, entry);
-                        entry->unk18 = 0;
+                        entry->next = 0;
                         ((void (*)(char* p))BSScript_BoundScript_SimpleValue_DestructValue)((char*)entry);
                         BSFixedString_Release(entryBase);
                     }

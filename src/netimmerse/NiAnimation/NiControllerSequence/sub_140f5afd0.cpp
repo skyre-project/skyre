@@ -7,7 +7,7 @@ namespace {
 struct Struct_140f5afd0_refObj {
     int unk00;  // 00
     unsigned char _pad_4[0x4];
-    int unk08;  // 08
+    int refCount;  // 08  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_140f5afd0_refObj) == 0xC, "Struct_140f5afd0_refObj layout");
 }
@@ -18,7 +18,7 @@ extern "C" __int64 sub_140f5afd0(volatile signed __int32** slot /* src: GUESS (h
     try {
         refObj = (Struct_140f5afd0_refObj*)*slot;
         if (refObj) {
-            prevCount = (unsigned int)_InterlockedExchangeAdd((volatile long*)&refObj->unk08, 0xFFFFFFFF);
+            prevCount = (unsigned int)_InterlockedExchangeAdd((volatile long*)&refObj->refCount, 0xFFFFFFFF);
             // Previous count of 1 means this was the last reference, so destroy the object.
             if ((int)prevCount == 1)
                 return ((long long (*)(volatile int*))(*(const NiRefObject_vtbl**)&refObj->unk00)->DeleteThis)(&refObj->unk00);

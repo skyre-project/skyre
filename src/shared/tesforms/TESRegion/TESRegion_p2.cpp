@@ -15,9 +15,9 @@ namespace {
 // Struct_14025a2f0_this: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_14025a2f0_this {
     unsigned char _pad_0[0x1C];
-    float unk1C;  // 1C
+    float minX;  // 1C  src: GUESS (medium)
     unsigned char _pad_20[0x4];
-    float unk24;  // 24
+    float maxX;  // 24  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_14025a2f0_this) == 0x28, "Struct_14025a2f0_this layout");
 }
@@ -150,14 +150,14 @@ char TESRegion::AddPointAndUpdateBounds(Opaque_14025a2f0_target* target /* src: 
     float y = bounds[1];  // src: GUESS (high) (bounds[1] copied into slot[1])
     slot[1] = y;
     // Bounds live at 0x1C..0x28 in the region record (not in the header's typed members).
-    if (x < ((Struct_14025a2f0_this*)this)->unk1C) {
+    if (x < ((Struct_14025a2f0_this*)this)->minX) {
         *(float*)&this->pad1C = x;
         y = slot[1];
     }
     if (y < *(float*)&this->dataList)
         *(float*)&this->dataList = y;
-    if (slot[0] > ((Struct_14025a2f0_this*)this)->unk24)
-        ((Struct_14025a2f0_this*)this)->unk24 = slot[0];
+    if (slot[0] > ((Struct_14025a2f0_this*)this)->maxX)
+        ((Struct_14025a2f0_this*)this)->maxX = slot[0];
     y = slot[1];
     if (y > *(float*)&this->pointLists)
         *(float*)&this->pointLists = y;

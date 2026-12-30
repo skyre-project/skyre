@@ -12,7 +12,7 @@ namespace {
 // Struct_1402f81a0_this: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_1402f81a0_this {
     unsigned char _pad_0[0x10];
-    void* unk10;  // 10
+    void* refObject;  // 10  src: GUESS (low)
 };
 static_assert(sizeof(Struct_1402f81a0_this) == 0x18, "Struct_1402f81a0_this layout");
 }
@@ -35,18 +35,18 @@ BSExtraData* BSExtraData::DeletingDtor(unsigned int flags /* src: GUESS (medium)
 void** BSExtraData::Destruct_1402f81a0() {
     SKD_FN(1402f81a0);
     (*(void**)this) = HavokLink_vftable;
-    bhkRefObject* ref = (bhkRefObject*)*(char**)&((Struct_1402f81a0_this*)this)->unk10;  // src: GUESS (low)
+    bhkRefObject* ref = (bhkRefObject*)*(char**)&((Struct_1402f81a0_this*)this)->refObject;  // src: GUESS (low)
     if (ref) {
         bhkWorldObject_SetAVObject(ref, 0, 0);
-        NiRefObject* refCount = (NiRefObject*)*(volatile long**)&((Struct_1402f81a0_this*)this)->unk10;  // src: GUESS (medium)
+        NiRefObject* refCount = (NiRefObject*)*(volatile long**)&((Struct_1402f81a0_this*)this)->refObject;  // src: GUESS (medium)
         if (refCount) {
-            ((Struct_1402f81a0_this*)this)->unk10 = 0;
+            ((Struct_1402f81a0_this*)this)->refObject = 0;
             // Last reference: release through the object's vtable slot 1.
             if (_InterlockedExchangeAdd((volatile long*)&refCount->_refCount, -1) == 1)
                 refCount->DeleteThis();
         }
     }
-    NiRefObject* refCountAfter = (NiRefObject*)*(volatile long**)&((Struct_1402f81a0_this*)this)->unk10;  // src: GUESS (medium)
+    NiRefObject* refCountAfter = (NiRefObject*)*(volatile long**)&((Struct_1402f81a0_this*)this)->refObject;  // src: GUESS (medium)
     if (refCountAfter && _InterlockedExchangeAdd((volatile long*)&refCountAfter->_refCount, -1) == 1)
         refCountAfter->DeleteThis();
     (*(void**)this) = BSExtraData_vftable;

@@ -6,8 +6,8 @@
 namespace {
 // Struct_140fd5a50_entry: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_140fd5a50_entry {
-    long long unk00;                    // 00
-    unsigned int unk08;                 // 08
+    long long fileKey;                    // 00  src: GUESS (medium)
+    unsigned int directoryHash;                 // 08  src: GUESS (low)
     unsigned char _pad_C[0x4];
 };
 static_assert(sizeof(Struct_140fd5a50_entry) == 0x10, "Struct_140fd5a50_entry layout");
@@ -16,7 +16,7 @@ static_assert(sizeof(Struct_140fd5a50_entry) == 0x10, "Struct_140fd5a50_entry la
 namespace {
 // Struct_140fd5a50_table: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
 struct Struct_140fd5a50_table {
-    long long unk00;                    // 00
+    long long buckets;                    // 00  src: GUESS (medium)
     long long probesLeft;                    // 08  src: GUESS (low)
 };
 static_assert(sizeof(Struct_140fd5a50_table) == 0x10, "Struct_140fd5a50_table layout");
@@ -29,14 +29,14 @@ extern "C" long long sub_140fd5a50(Struct_140fd5a50_table* table /* src: GUESS (
     unsigned hash = *key;  // src: GUESS (low)
     do {
         hash = hash & mask;
-        Struct_140fd5a50_entry* entry = (Struct_140fd5a50_entry*)((long long**)table->unk00)[(u64)hash];  // src: GUESS (medium)
-        long long slot = table->unk00 + (u64)hash * 8;  // src: GUESS (medium)
+        Struct_140fd5a50_entry* entry = (Struct_140fd5a50_entry*)((long long**)table->buckets)[(u64)hash];  // src: GUESS (medium)
+        long long slot = table->buckets + (u64)hash * 8;  // src: GUESS (medium)
         if (entry == 0) {
             if (found != 0) slot = found;
             probesLeft = 1;  // stop after this probe
             found = slot;
         } else {
-            if (entry->unk08 == key[2] && (u64)entry->unk00 == ((((u64)key[1]) << 32) | key[0])) {
+            if (entry->directoryHash == key[2] && (u64)entry->fileKey == ((((u64)key[1]) << 32) | key[0])) {
                 probesLeft = 1;  // key match, stop after this probe
                 found = slot;
             } else if (found == 0 && (long long*)entry == hint) {

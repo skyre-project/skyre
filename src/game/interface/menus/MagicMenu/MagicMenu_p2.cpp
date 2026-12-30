@@ -26,7 +26,7 @@ namespace {
 // Struct_1409542f0_v3: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_1409542f0_v3 {
     unsigned char _pad_0[0xA8];
-    char* unkA8;  // A8
+    char* spellData;  // A8  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_1409542f0_v3) == 0xB0, "Struct_1409542f0_v3 layout");
 }
@@ -35,7 +35,7 @@ namespace {
 // Struct_1409542f0_DAT_143230778: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_1409542f0_DAT_143230778 {
     unsigned char _pad_0[0xA0];
-    unsigned char unkA0[0x8];  // A0  src: SHAPE (embedded object: address only)
+    unsigned char magicTarget[0x8];  // A0  src: SHAPE (embedded object: address only); name src: GUESS (medium)
 };
 static_assert(sizeof(Struct_1409542f0_DAT_143230778) == 0xA8, "Struct_1409542f0_DAT_143230778 layout");
 }
@@ -50,9 +50,9 @@ namespace {
 // Struct_1409542f0_v6: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
 struct Struct_1409542f0_v6 {
     unsigned char _pad_0[0x10];
-    void* unk10;  // 10
+    void* spells;  // 10  src: GUESS (medium)
     unsigned char _pad_18[0x8];
-    unsigned int unk20;  // 20
+    unsigned int spellCount;  // 20  src: GUESS (medium)
     unsigned char _pad_24[0x4];
 };
 static_assert(sizeof(Struct_1409542f0_v6) == 0x28, "Struct_1409542f0_v6 layout");
@@ -414,17 +414,17 @@ void MagicMenu::RebuildAddSpellList() {
 
     unsigned i = 0;
     for (;;) {
-        Struct_1409542f0_v6* unkA8 = (Struct_1409542f0_v6*)playerBase->unkA8;
-        if (!unkA8 || i >= unkA8->unk20)
+        Struct_1409542f0_v6* unkA8 = (Struct_1409542f0_v6*)playerBase->spellData;
+        if (!unkA8 || i >= unkA8->spellCount)
             break;
-        SpellItem* spellItem = (SpellItem*)((void**)unkA8->unk10)[(unsigned long long)i];
+        SpellItem* spellItem = (SpellItem*)((void**)unkA8->spells)[(unsigned long long)i];
         if (spellItem)
             MagicItemData_Create(this->itemList, spellItem, &playerHandle);
         i = i + 1;
     }
 
     MagicMenuAddActiveEffectVisitor_ctor(&o, this->itemList, this->itemCard);
-    MagicTarget_VisitEffects(((Struct_1409542f0_DAT_143230778*)g_pPlayer)->unkA0, &o);
+    MagicTarget_VisitEffects(((Struct_1409542f0_DAT_143230778*)g_pPlayer)->magicTarget, &o);
     sub_140957720(&o);
 
     MagicItemList* reloadedItemList = this->itemList;

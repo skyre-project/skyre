@@ -21,10 +21,10 @@ namespace {
 // Struct_14095d7f0_DAT_143258218: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_14095d7f0_DAT_143258218 {
     unsigned char _pad_0[0x20];
-    unsigned char unk20[0x18];  // +20
-    unsigned int unk38;  // 38
+    unsigned char buttonText[0x18];  // +20  src: GUESS (medium)
+    unsigned int warningContext;  // 38  src: GUESS (low)
     unsigned char _pad_3C[0xC];
-    unsigned int unk48;  // 48
+    unsigned int menuDepth;  // 48  src: GUESS (low)
 };
 static_assert(sizeof(Struct_14095d7f0_DAT_143258218) == 0x4C, "Struct_14095d7f0_DAT_143258218 layout");
 }
@@ -126,9 +126,9 @@ extern "C" void sub_14095d7f0() {
 
     BSStringSet(dlg, "$CreationsUnableToConnectChangeLoadOrder");
 
-    BSTArray_AppendStringSlot((long long*)&((Struct_14095d7f0_DAT_143258218*)g_pMessageBoxData)->unk20[0], sYes);
-    BSTArray_AppendStringSlot((long long*)&((Struct_14095d7f0_DAT_143258218*)g_pMessageBoxData)->unk20[0], sNo);
-    ((Struct_14095d7f0_DAT_143258218*)g_pMessageBoxData)->unk38 = 0x19;
+    BSTArray_AppendStringSlot((long long*)&((Struct_14095d7f0_DAT_143258218*)g_pMessageBoxData)->buttonText[0], sYes);
+    BSTArray_AppendStringSlot((long long*)&((Struct_14095d7f0_DAT_143258218*)g_pMessageBoxData)->buttonText[0], sNo);
+    ((Struct_14095d7f0_DAT_143258218*)g_pMessageBoxData)->warningContext = 0x19;
 
     CallbackObj* cb = new CallbackObj();
     Struct_14095d7f0* owner = (Struct_14095d7f0*)g_pMessageBoxData;
@@ -143,6 +143,6 @@ extern "C" void sub_14095d7f0() {
         }
     }
 
-    ((Struct_14095d7f0_DAT_143258218*)g_pMessageBoxData)->unk48 = 0xA;
+    ((Struct_14095d7f0_DAT_143258218*)g_pMessageBoxData)->menuDepth = 0xA;
     MessageBoxMenu_QueueMessage((long long)g_pMessageBoxData);
 }

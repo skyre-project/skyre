@@ -17,12 +17,12 @@ namespace {
 // Struct_141241500_self: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
 struct Struct_141241500_self {
     unsigned char _pad_0[0x20];
-    void* unk20;                        // 20
+    void* source;                        // 20  src: GUESS (low)
     void* unk28;                        // 28
     void* unk30;                        // 30
     float weight;                        // 38  src: GUESS (low)
     float scaled;                        // 3C  src: GUESS (low)
-    void* unk40;                        // 40
+    void* target;                        // 40  src: GUESS (low)
 };
 static_assert(sizeof(Struct_141241500_self) == 0x48, "Struct_141241500_self layout");
 }
@@ -32,11 +32,11 @@ extern "C" float DAT_1420d4bf8;
 extern "C" void* sub_141241500(Struct_141241500_self* self /* src: GUESS (high) */, Opaque_141241500_target* target /* src: GUESS (low) */, Opaque_141241500_source* source /* src: GUESS (low) */, Opaque_141241500_extra* extra /* src: GUESS (low) */, Opaque_141241500_last* last /* src: GUESS (low) */, float weight /* src: GUESS (low) */, float scale /* src: GUESS (low) */) {
     BSScrapArray_ctor_436f0(self, 0x20);  // src: GUESS (low)
     self->unk30 = last;
-    self->unk20 = source;
+    self->source = source;
     self->weight = weight;
     self->unk28 = extra;
     float scaled = fMaxDistanceFromNavmeshMult_Pathfinding * scale;  // src: GUESS (medium) scale times global constant
-    self->unk40 = target;
+    self->target = target;
     self->scaled = scaled;
     return self;  // src: GUESS (low)
 }

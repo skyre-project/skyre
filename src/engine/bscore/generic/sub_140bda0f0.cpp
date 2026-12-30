@@ -10,8 +10,8 @@ struct Struct_140bda0f0_node;
 namespace {
 // Struct_140bda0f0_node: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_140bda0f0_node {
-    void* unk00;                        // 00
-    unsigned int unk08;                 // 08
+    void* key;                        // 00  src: GUESS (medium)
+    unsigned int mappedIndex;                 // 08  src: GUESS (medium)
     unsigned char _pad_C[0x4];
     Struct_140bda0f0_node* next;  // 10  src: GUESS (medium)
 };
@@ -22,9 +22,9 @@ namespace {
 // Struct_140bda0f0_table: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_140bda0f0_table {
     unsigned char _pad_0[0xC];
-    unsigned int unk0C;  // 0C
+    unsigned int bucketCount;  // 0C  src: GUESS (medium)
     unsigned char _pad_10[0x8];
-    void* unk18;  // 18
+    void* sentinel;  // 18  src: GUESS (medium)
     unsigned char _pad_20[0x8];
     void* buckets;  // 28  src: GUESS (low)
 };
@@ -57,15 +57,15 @@ extern "C" unsigned int sub_140bda0f0(_A0xfa78e63f__BSHashMapEventFindFunctor* s
     BSCRC32_CRC_8Bytes(&hash, (unsigned long long)key.v);
     char* buckets = (char*)table->buckets;  // src: GUESS (medium) bucket array
     if (buckets) {
-        unsigned long long idx = hash & (table->unk0C - 1);  // src: GUESS (medium) bucket index, mask = count - 1
+        unsigned long long idx = hash & (table->bucketCount - 1);  // src: GUESS (medium) bucket index, mask = count - 1
         Struct_140bda0f0_node* node = (Struct_140bda0f0_node*)(buckets + idx * 0x18);  // src: GUESS (medium) bucket entry
         if (node->next) {
-            while ((char*)node->unk00 != key.v) {
+            while ((char*)node->key != key.v) {
                 node = node->next;
-                if ((char*)node == (char*)table->unk18)
+                if ((char*)node == (char*)table->sentinel)
                     goto done;
             }
-            result = node->unk08;
+            result = node->mappedIndex;
         }
     }
 done:

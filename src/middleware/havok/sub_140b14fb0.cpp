@@ -10,7 +10,7 @@ namespace {
 // Struct_140b14fb0_a3: the fields this code uses; src: SHAPE (2 accesses, class not known)
 struct Struct_140b14fb0_a3 {
     unsigned char _pad_0[0x14];
-    short unk14;  // 14
+    short worldFromModelOffset;  // 14  src: GUESS (medium)
 };
 }
 
@@ -18,7 +18,7 @@ namespace {
 // Struct_140b14fb0_v9: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_140b14fb0_v9 {
     unsigned char _pad_0[0x14];
-    short unk14;  // 14
+    short worldFromModelOffset;  // 14  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_140b14fb0_v9) == 0x16, "Struct_140b14fb0_v9 layout");
 }
@@ -67,13 +67,13 @@ extern "C" void sub_140b14fb0(hkbProxyModifier* self, Opaque_140b14fb0_a2* conte
         if (self->followWorldFromModel) {
             Struct_140b14fb0_v9* trackHeader = (Struct_140b14fb0_v9*)*poseRef;
             if (self->previousFrameFollowWorldFromModel) {
-                hkbProxyModifier_computeDesiredVelocity((char*)self, context, (char*)trackHeader + trackHeader->unk14, &vel);
+                hkbProxyModifier_computeDesiredVelocity((char*)self, context, (char*)trackHeader + trackHeader->worldFromModelOffset, &vel);
                 hkbProxyModifier_integrateProxy((char*)self, context, &vel);
-                hkbProxyModifier_applyVerticalDisplacement((char*)self, context, (char*)*poseRef + ((Struct_140b14fb0_a3*)(*poseRef))->unk14);
+                hkbProxyModifier_applyVerticalDisplacement((char*)self, context, (char*)*poseRef + ((Struct_140b14fb0_a3*)(*poseRef))->worldFromModelOffset);
                 if (!self->ignoreIncomingRotation)
-                    hkbProxyModifier_setProxyRotation(self, context, (char*)*poseRef + ((Struct_140b14fb0_a3*)(*poseRef))->unk14);
+                    hkbProxyModifier_setProxyRotation(self, context, (char*)*poseRef + ((Struct_140b14fb0_a3*)(*poseRef))->worldFromModelOffset);
             } else {
-                sub_140b9dda0((char*)self->characterProxy, (char*)trackHeader + trackHeader->unk14);
+                sub_140b9dda0((char*)self->characterProxy, (char*)trackHeader + trackHeader->worldFromModelOffset);
                 char* characterProxy = (char*)self->characterProxy;
                 vel = _mm_setzero_ps();
                 hkpCharacterProxy_setLinearVelocity(characterProxy, &vel);

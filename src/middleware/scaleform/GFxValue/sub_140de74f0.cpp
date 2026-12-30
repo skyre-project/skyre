@@ -10,9 +10,9 @@ namespace {
 // Struct_140de74f0_off: the fields this code uses; src: SHAPE (3 accesses, class not known)
 struct Struct_140de74f0_off {
     unsigned char _pad_0[0x10];
-    long long unk10;  // 10
+    long long nextInChain;  // 10  src: GUESS (medium)
     unsigned char _pad_18[0x8];
-    long long unk20;  // 20
+    long long name;  // 20  src: GUESS (low)
 };
 }
 
@@ -20,7 +20,7 @@ namespace {
 // Struct_140de74f0_result: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_140de74f0_result {
     unsigned char _pad_0[0x8];
-    long long unk08;  // 08
+    long long hashMask;  // 08  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_140de74f0_result) == 0x10, "Struct_140de74f0_result layout");
 }
@@ -31,16 +31,16 @@ extern "C" long long sub_140de74f0(long long* tableRef /* src: GUESS (medium) */
     Struct_140de74f0_result* result = (Struct_140de74f0_result*)*tableRef;
     if (result) {
         long long off = 0;
-        long long n = result->unk08 + 1;
+        long long n = result->hashMask + 1;
         do {
             long long base = *tableRef;
-            if (((Struct_140de74f0_off*)((char*)off + base))->unk10 != -0x2LL) {
-                volatile long* rc = &((GString__DataDesc*)(((Struct_140de74f0_off*)((char*)off + base))->unk20 & ~3LL))->RefCount;
+            if (((Struct_140de74f0_off*)((char*)off + base))->nextInChain != -0x2LL) {
+                volatile long* rc = &((GString__DataDesc*)(((Struct_140de74f0_off*)((char*)off + base))->name & ~3LL))->RefCount;
                 if (_InterlockedExchangeAdd(rc, -1) == 1) {
                     void* mm = GMemory_pGlobalHeap;
                     ((GMemoryHeap*)mm)->vtbl->Free((GMemoryHeap*)mm, (char*)rc - 8);
                 }
-                ((Struct_140de74f0_off*)((char*)off + base))->unk10 = -0x2LL;
+                ((Struct_140de74f0_off*)((char*)off + base))->nextInChain = -0x2LL;
             }
             off += 0x20;
             --n;

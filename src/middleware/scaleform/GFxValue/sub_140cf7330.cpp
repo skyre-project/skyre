@@ -19,10 +19,10 @@ static_assert(sizeof(Struct_140cf7330_unkD8) == 0x20, "Struct_140cf7330_unkD8 la
 }
 
 namespace {
-// Struct_140cf7330_v5: the part of an object this function uses; src: SHAPE (a view, class not known)
+// Struct_140cf7330_v5: the part of an object this function uses; src: SHAPE (a view, passed to methods of GFxCharacter, field names from there)
 struct Struct_140cf7330_v5 {
     unsigned char _pad_0[0x38];
-    unsigned char unk38[0x10];          // 38  src: SHAPE (embedded object: address only)
+    unsigned char ColorTransform[0x10];          // 38  src: SHAPE (embedded object: address only); name src: GUESS (medium)
     unsigned char colorTransform[0x10];          // 48  src: SHAPE (embedded object: address only); name src: GUESS (low)
     float matrixScaleX;                        // 58  src: GUESS (low)
     float matrixShearX;                        // 5C  src: GUESS (low)
@@ -212,9 +212,9 @@ extern "C" bool sub_140cf7330(void** self, void* pdata, Struct_140cf7330_a3* inf
         double unk28 = info->alpha;
         if (!is_nan_bits(unk28)) {
             Struct_140cf7330_vtbl* vtbl = (Struct_140cf7330_vtbl*)*(void**)character;
-            __m128 c1 = *(__m128*)character->unk38;
+            __m128 c1 = *(__m128*)character->ColorTransform;
             __m128 c2 = _mm_shuffle_ps(*(__m128*)character->colorTransform, *(__m128*)character->colorTransform, 0xD2);
-            *(__m128*)character->unk38 = c1;
+            *(__m128*)character->ColorTransform = c1;
             float a_val = unk28 / kDouble_100;
             c2 = _mm_move_ss(c2, _mm_set_ss(a_val));
             c2 = _mm_shuffle_ps(c2, c2, 0xC9);

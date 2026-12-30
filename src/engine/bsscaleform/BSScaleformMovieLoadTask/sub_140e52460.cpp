@@ -21,7 +21,7 @@ namespace {
 // Struct_140e52460_text: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_140e52460_text {
     unsigned char _pad_0[0x40];
-    unsigned char unk40;  // 40
+    unsigned char flags;  // 40  src: GUESS (low)
     unsigned char _pad_41[0x7];
 };
 static_assert(sizeof(Struct_140e52460_text) == 0x48, "Struct_140e52460_text layout");
@@ -256,7 +256,7 @@ extern "C" unsigned int sub_140e52460(Struct_140e52460* self, unsigned int key /
             fl &= 0xffbf;
             Struct_140e52460_text* text = (Struct_140e52460_text*)d->pDocument;  // src: GUESS (medium)
             if (selA == selB) {
-                *(uint16_t*)&buf.b = (text->unk40 & 2) ? 0xd : 0xa;  // {pos, ch}
+                *(uint16_t*)&buf.b = (text->flags & 2) ? 0xd : 0xa;  // {pos, ch}
                 buf.a = self->cursorPos;
                 Scaleform_Render_Text_DocView_EditCommand((Struct_140e51400*)d, 0, &buf);
                 ++pos;
@@ -265,7 +265,7 @@ extern "C" unsigned int sub_140e52460(Struct_140e52460* self, unsigned int key /
             }
             buf.a = selA;
             buf.b = selB;
-            buf.ch = (text->unk40 & 2) ? 0xd : 0xa;
+            buf.ch = (text->flags & 2) ? 0xd : 0xa;
             Scaleform_Render_Text_DocView_EditCommand((Struct_140e51400*)d, 5, &buf);
             pos = selA < selB ? selA : selB;
             ++pos;

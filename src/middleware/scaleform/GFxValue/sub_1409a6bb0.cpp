@@ -9,9 +9,9 @@ namespace {
 // Struct_1409a6bb0_item: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_1409a6bb0_item {
     unsigned char _pad_0[0x20];
-    void* unk20;  // 20
+    void* fullName;  // 20  src: GUESS (medium)
     unsigned char _pad_28[0x8];
-    unsigned char unk30[0x8];  // 30  src: SHAPE (embedded object: address only)
+    unsigned char description[0x8];  // 30  src: SHAPE (embedded object: address only); name src: GUESS (medium)
 };
 static_assert(sizeof(Struct_1409a6bb0_item) == 0x38, "Struct_1409a6bb0_item layout");
 }
@@ -130,10 +130,10 @@ extern "C" void sub_1409a6bb0(GFxParams* params) {
         GFxVal descVal;
 
         if (item) {
-            const char* title = (*(const char* (**)(char*))((void**)item->unk20 + 5))((char*)&item->unk20);
+            const char* title = (*(const char* (**)(char*))((void**)item->fullName + 5))((char*)&item->fullName);
             titleVal.SetString(title);
 
-            TESDescription_GetDescription((char*)&item->unk30, &descStr, nullptr, 0x43534544);
+            TESDescription_GetDescription((char*)&item->description, &descStr, nullptr, 0x43534544);
 
             uint32_t i = 0;
             uint16_t rawLen = descStr.len;

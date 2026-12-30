@@ -99,9 +99,9 @@ namespace {
 // Struct_140bd5770_owner: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
 struct Struct_140bd5770_owner {
     unsigned char _pad_0[0x7C];
-    unsigned int unk7C;  // 7C
+    unsigned int variableIndexMapCapacity;  // 7C  src: GUESS (low) (field of BShkbHkxDB__ProjectDBData)
     unsigned char _pad_80[0x8];
-    void* unk88;  // 88
+    void* sentinel;  // 88  src: GUESS (medium)
     unsigned char _pad_90[0x8];
     void* buckets;  // 98  src: GUESS (low)
 };
@@ -110,7 +110,7 @@ static_assert(sizeof(Struct_140bd5770_owner) == 0xA0, "Struct_140bd5770_owner la
 namespace {
 // Struct_140bd5770_node: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
 struct Struct_140bd5770_node {
-    unsigned long long unk00;           // 00
+    unsigned long long key;           // 00  src: GUESS (medium)
     int index;                          // 08  src: GUESS (low)
     unsigned char _pad_C[0x4];
     void* next;  // 10  src: GUESS (medium)
@@ -123,9 +123,9 @@ namespace {
 // Struct_140bd5830_owner: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
 struct Struct_140bd5830_owner {
     unsigned char _pad_0[0x7C];
-    unsigned int unk7C;  // 7C
+    unsigned int variableIndexMapCapacity;  // 7C  src: GUESS (low) (field of BShkbHkxDB__ProjectDBData)
     unsigned char _pad_80[0x8];
-    void* unk88;  // 88
+    void* sentinel;  // 88  src: GUESS (medium)
     unsigned char _pad_90[0x8];
     void* buckets;  // 98  src: GUESS (low)
 };
@@ -134,7 +134,7 @@ static_assert(sizeof(Struct_140bd5830_owner) == 0xA0, "Struct_140bd5830_owner la
 namespace {
 // Struct_140bd5830_node: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
 struct Struct_140bd5830_node {
-    unsigned long long unk00;           // 00
+    unsigned long long key;           // 00  src: GUESS (medium)
     int index;                          // 08  src: GUESS (low)
     unsigned char _pad_C[0x4];
     void* next;  // 10  src: GUESS (medium)
@@ -316,12 +316,12 @@ char BShkbAnimationGraph::GetVariableValue_140bd5770(u64* key_ptr /* src: GUESS 
     if (!buckets)
         return 0;
     // Bucket entries are 0x18 bytes; walk the collision chain from the masked hash slot.
-    Struct_140bd5770_node* node = (Struct_140bd5770_node*)(buckets + 0x18ULL * (hash & (unsigned)(owner->unk7C - 1)));  // src: GUESS (medium)
+    Struct_140bd5770_node* node = (Struct_140bd5770_node*)(buckets + 0x18ULL * (hash & (unsigned)(owner->variableIndexMapCapacity - 1)));  // src: GUESS (medium)
     if (!node->next)
         return 0;
-    while (node->unk00 != *key_ptr) {
+    while (node->key != *key_ptr) {
         node = (Struct_140bd5770_node*)node->next;
-        if ((char*)node == (char*)owner->unk88)
+        if ((char*)node == (char*)owner->sentinel)
             return 0;
     }
     int index = node->index;  // src: GUESS (medium)
@@ -345,13 +345,13 @@ char BShkbAnimationGraph::GetBoolVariable(u64* key /* src: GUESS (medium) */, bo
     char* buckets = (char*)owner->buckets;  // src: GUESS (medium)
     if (!buckets)
         return 0;
-    unsigned long long idx = (unsigned long long)(owner->unk7C - 1) & (unsigned long long)hash;  // src: GUESS (medium)
+    unsigned long long idx = (unsigned long long)(owner->variableIndexMapCapacity - 1) & (unsigned long long)hash;  // src: GUESS (medium)
     Struct_140bd5830_node* node = (Struct_140bd5830_node*)(buckets + idx * 0x18);  // src: GUESS (medium)
     if (!node->next)
         return 0;
-    while (node->unk00 != *key) {
+    while (node->key != *key) {
         node = (Struct_140bd5830_node*)node->next;
-        if ((char*)node == (char*)owner->unk88)
+        if ((char*)node == (char*)owner->sentinel)
             return 0;
     }
     int index = node->index;  // src: GUESS (medium)

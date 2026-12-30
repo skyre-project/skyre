@@ -15,7 +15,7 @@ namespace {
 // Struct_140d60f20_v2: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_140d60f20_v2 {
     unsigned char _pad_0[0xF0];
-    long long unkF0;  // F0
+    long long stringContext;  // F0  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_140d60f20_v2) == 0xF8, "Struct_140d60f20_v2 layout");
 }
@@ -36,7 +36,7 @@ extern "C" unsigned int sub_140d60f20(GFxSprite* self) {
     scriptBuffer = 0;
     long long environment = (long long)ownerEnv;
     bool ok = (*(bool (**)(void*, char*, long long, char*))((Struct_140d60f20_unk98*)self->unk98)->unk58)(
-        &self->unk98, (char*)&ownerEnv->unkF0, ownerEnv->unkF0 + 0x410, &scriptBuffer);
+        &self->unk98, (char*)&ownerEnv->stringContext, ownerEnv->stringContext + 0x410, &scriptBuffer);
     bool enabledFlag;
     if (!ok)
         enabledFlag = true;

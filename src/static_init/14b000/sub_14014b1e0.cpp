@@ -11,7 +11,7 @@ namespace {
 // Struct_14014b1e0_p: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_14014b1e0_p {
     unsigned char _pad_0[0x80];
-    short unk80;                        // 80
+    short effectCount;                        // 80  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_14014b1e0_p) == 0x82, "Struct_14014b1e0_p layout");
 }
@@ -35,7 +35,7 @@ extern "C" void sub_14014b1e0(EffectSetting* self, long long* chain /* src: GUES
             *(long long*)&self->counterEffects.next = node;
         }
         *(long long*)&self->counterEffects.item = 0;
-        p->unk80 = 0;
+        p->effectCount = 0;
 
         for (; chain != 0; chain = (long long*)chain[1]) {
             long long v = *chain;
@@ -52,7 +52,7 @@ extern "C" void sub_14014b1e0(EffectSetting* self, long long* chain /* src: GUES
                 *(long long**)&self->counterEffects.next = n;
             }
             *(long long*)&self->counterEffects.item = v;
-            p->unk80 = (short)(p->unk80 + 1);
+            p->effectCount = (short)(p->effectCount + 1);
         }
     } catch (...) {
         throw;

@@ -20,7 +20,7 @@ namespace {
 struct Struct_140b55a60_ent {
     void* unk00;  // 00
     unsigned char _pad_8[0x78];
-    Struct_140b55a60_ent_unk80* unk80;  // 80
+    Struct_140b55a60_ent_unk80* action;  // 80  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_140b55a60_ent) == 0x88, "Struct_140b55a60_ent layout");
 }
@@ -39,7 +39,7 @@ extern "C" bool* sub_140b55a60(ahkpWorld* self, bool* out, Struct_140b55a60_ent*
     }
     self->criticalOperationsLockCount = 1;
     int k = ((int (*)(void*))((void**)ent->unk00)[0x30 / 8])(ent);
-    if (k == 1 && ent->unk80->unk10 == (char*)self) hkpWorld_removeActionImmediately(self, ent->unk80);
+    if (k == 1 && ent->action->unk10 == (char*)self) hkpWorld_removeActionImmediately(self, ent->action);
     hkReferencedObject_AddReference(ent);
     hkpWorldOperationUtil_removeConstraintImmediately(self, ent, 1);
     hkpConstraintInstance_setFixedRigidBodyPointersToZero(ent, self);

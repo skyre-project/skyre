@@ -9,7 +9,7 @@ namespace {
 // Struct_140c7a280_a1: the fields this code uses; src: SHAPE (1 accesses, class not known)
 struct Struct_140c7a280_a1 {
     unsigned char _pad_0[0x3C];
-    float unk3C;  // 3C
+    float radius;  // 3C  src: GUESS (low)
 };
 }
 
@@ -17,7 +17,7 @@ namespace {
 // Struct_140c7a280_a2: the fields this code uses; src: SHAPE (1 accesses, class not known)
 struct Struct_140c7a280_a2 {
     unsigned char _pad_0[0x3C];
-    float unk3C;  // 3C
+    float radius;  // 3C  src: GUESS (low)
 };
 }
 
@@ -25,7 +25,7 @@ namespace {
 // Struct_140c7a280_self: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_140c7a280_self {
     unsigned char _pad_0[0x20];
-    unsigned char unk20[0x8];  // 20  src: SHAPE (embedded object: address only)
+    unsigned char manifold[0x8];  // 20  src: SHAPE (embedded object: address only); name src: GUESS (medium)
 };
 static_assert(sizeof(Struct_140c7a280_self) == 0x28, "Struct_140c7a280_self layout");
 }
@@ -47,7 +47,7 @@ extern "C" __declspec(dllimport) void* TlsGetValue(unsigned int);
 // locals: src: GUESS (confidence: medium) (named from their use)
 extern "C" void* sub_140c7a280(void* bodyA /* src: GUESS (medium) */, void* bodyB /* src: GUESS (medium) */, Struct_140c7a280_a3* input /* src: GUESS (medium) */, void* mgr /* src: GUESS (medium) */) {
     float tolerance = input->tolerance;
-    if (tolerance >= ((Struct_140c7a280_a1*)(*(char**)bodyA))->unk3C * 1.999f || tolerance >= ((Struct_140c7a280_a2*)(*(char**)bodyB))->unk3C * 1.999f) {
+    if (tolerance >= ((Struct_140c7a280_a1*)(*(char**)bodyA))->radius * 1.999f || tolerance >= ((Struct_140c7a280_a2*)(*(char**)bodyB))->radius * 1.999f) {
         return hkpGskfAgent_createGskfAgent(bodyA, bodyB, input, mgr);
     }
     hkMemoryRouter* value = (hkMemoryRouter*)TlsGetValue(hkMemoryRouter_s_memoryRouter);
@@ -56,6 +56,6 @@ extern "C" void* sub_140c7a280(void* bodyA /* src: GUESS (medium) */, void* body
     *(unsigned int*)&self->memSizeAndFlags = 0x1FFFF;
     *(void**)&self->contactMgr = mgr;
     *(void**)self = hkpBoxBoxAgent_vftable;
-    fk01_ctor(((Struct_140c7a280_self*)self)->unk20);
+    fk01_ctor(((Struct_140c7a280_self*)self)->manifold);
     return self;
 }

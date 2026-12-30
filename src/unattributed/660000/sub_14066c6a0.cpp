@@ -26,11 +26,11 @@ namespace {
 // Struct_14066c6a0_childInfo: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
 struct Struct_14066c6a0_childInfo {
     unsigned char _pad_0[0xF4];
-    unsigned int unkF4;  // F4
+    unsigned int flags;  // F4  src: GUESS (medium)
     unsigned char _pad_F8[0x11];
-    unsigned char unk109;  // 109
+    unsigned char fadeFlags;  // 109  src: GUESS (low)
     unsigned char _pad_10A[0x26];
-    float unk130;  // 130
+    float fadeTime;  // 130  src: GUESS (low)
     unsigned char _pad_134[0x4];
 };
 static_assert(sizeof(Struct_14066c6a0_childInfo) == 0x138, "Struct_14066c6a0_childInfo layout");
@@ -122,11 +122,11 @@ extern "C" uint64_t sub_14066c6a0(Table* table /* src: GUESS (medium) */, char**
                         if (child) {
                             Struct_14066c6a0_childInfo* childInfo = (Struct_14066c6a0_childInfo*)(char*)((NiObject*)child)->AsFadeNode();  // src: GUESS (medium); class: RECORDED (receiver seen in the original game)
                             if (!childInfo ||
-                                ((childInfo->unkF4 >> 15) & 1) == 0 &&
+                                ((childInfo->flags >> 15) & 1) == 0 &&
                                     BSFadeNode_bFadeEnabled != 0 &&
-                                    childInfo->unk130 <= 0.0f &&
-                                    (childInfo->unk109 & 4) != 0) {
-                                if (!childInfo || (childInfo->unk109 & 4) != 0) {
+                                    childInfo->fadeTime <= 0.0f &&
+                                    (childInfo->fadeFlags & 4) != 0) {
+                                if (!childInfo || (childInfo->fadeFlags & 4) != 0) {
                                     _InterlockedIncrement(refCountPtr);
                                     BSJobs_JobList_AddJob(queue, (void*)sub_14066c180, child, 0);
                                 }

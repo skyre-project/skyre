@@ -11,10 +11,10 @@ struct Opaque_1411ae9b0_chunkBuf;
 namespace {
 // Struct_1411ae9b0_profile: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
 struct Struct_1411ae9b0_profile {
-    unsigned char unk00;                // 00
-    unsigned char unk01;                // 01
-    unsigned char unk02;                // 02
-    unsigned char unk03;                // 03
+    unsigned char highByte;                // 00  src: GUESS (medium)
+    unsigned char midHighByte;                // 01  src: GUESS (medium)
+    unsigned char midLowByte;                // 02  src: GUESS (medium)
+    unsigned char lowByte;                // 03  src: GUESS (medium)
     unsigned char _pad_4[0x4];
 };
 static_assert(sizeof(Struct_1411ae9b0_profile) == 0x8, "Struct_1411ae9b0_profile layout");
@@ -62,7 +62,7 @@ extern "C" void sub_1411ae9b0(PngReadContext* Buf /* src: GUESS (medium) png wri
     if (profile) {
         profileSize = profileLen;
         if (profileLen > 3)
-            declaredLen = (const unsigned char)profile->unk03 | (((const unsigned char)profile->unk02 | (((const unsigned char)profile->unk01 | ((const unsigned char)profile->unk00 << 8)) << 8)) << 8);
+            declaredLen = (const unsigned char)profile->lowByte | (((const unsigned char)profile->midLowByte | (((const unsigned char)profile->midHighByte | ((const unsigned char)profile->highByte << 8)) << 8)) << 8);
         if (profileLen >= declaredLen) {
             if (profileLen > declaredLen) {
                 png_warning_a16f0(Buf, "Truncating profile to actual length in iCCP chunk");

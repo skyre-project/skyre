@@ -19,6 +19,7 @@ struct Array {  // BSTArray; src: SHAPE
     unsigned pad14;                     // 14
 };
 
+// field names: those of FavoritesMenu at the same offsets
 struct FavoritesMenu {  // names src: COMMONLIB (FavoritesMenu)
     char unk00[0x10];                   // 00
     void* uiMovie;                      // 10  (IMenu) GPtr<GFxMovieView>
@@ -26,7 +27,7 @@ struct FavoritesMenu {  // names src: COMMONLIB (FavoritesMenu)
     gfx::PlayerValue root;              // 40
     Array<void*> favorites;             // 58
     bool unk70;                         // 70
-    bool unk71;                         // 71
+    bool isRefreshPending;                         // 71  src: GUESS (medium)
     bool pcControlsReady;               // 72
     bool isVampire;                     // 73
 };
@@ -103,6 +104,6 @@ extern "C" bool sub_14092d920(FavoritesMenu* self) {
             }
         }
     }
-    self->unk71 = false;
+    self->isRefreshPending = false;
     return self->favorites.size != 0;
 }

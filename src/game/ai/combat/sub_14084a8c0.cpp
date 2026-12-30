@@ -7,12 +7,12 @@
 namespace {
 // Struct_14084a8c0_table: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
 struct Struct_14084a8c0_table {
-    void* unk00;                        // 00
-    void* unk08;                        // 08
-    void* unk10;                        // 10
-    void* unk18;                        // 18
-    void* unk20;                        // 20
-    void* unk28;                        // 28
+    void* registrationCaster;                        // 00  src: GUESS (medium) (holds the method table that registers this class)
+    void* registrationMagicItem;                        // 08  src: GUESS (medium) (holds the method table that registers this class)
+    void* registrationShoutItem;                        // 10  src: GUESS (medium) (holds the method table that registers this class)
+    void* registrationStaffItem;                        // 18  src: GUESS (medium) (holds the method table that registers this class)
+    void* registrationPotionItem;                        // 20  src: GUESS (medium) (holds the method table that registers this class)
+    void* registrationScrollItem;                        // 28  src: GUESS (medium) (holds the method table that registers this class)
 };
 static_assert(sizeof(Struct_14084a8c0_table) == 0x30, "Struct_14084a8c0_table layout");
 }
@@ -57,39 +57,39 @@ extern "C" void** sub_14084a8c0(Struct_14084a8c0_table* table /* src: GUESS (med
     unsigned long long slotPtr;  // src: GUESS (medium) (address of the table slot being registered)
     unsigned long long extraArg;  // src: GUESS (low) (unused out-parameter of RegSlot)
     hashKey = CombatMagicCasterArmor_GetObjectType_507f0(table);  // src: GUESS (low)
-    table->unk00 = AutoRegisterFactory_int_CombatObject_256_vftable_82;
-    slotPtr = (unsigned long long)&table->unk00;
+    table->registrationCaster = AutoRegisterFactory_int_CombatObject_256_vftable_82;
+    slotPtr = (unsigned long long)&table->registrationCaster;
     RegSlot(&hashKey, &slotPtr, &extraArg);
-    table->unk00 = AutoRegisterCombatObject_CombatMagicCasterArmor_vftable;
+    table->registrationCaster = AutoRegisterCombatObject_CombatMagicCasterArmor_vftable;
     hashKey = CombatInventoryItemMagicT_GetObjectType_4db40();
-    table->unk08 = AutoRegisterFactory_int_CombatObject_256_vftable_83;
-    slotPtr = (unsigned long long)&table->unk08;
+    table->registrationMagicItem = AutoRegisterFactory_int_CombatObject_256_vftable_83;
+    slotPtr = (unsigned long long)&table->registrationMagicItem;
     RegSlot(&hashKey, &slotPtr, &extraArg);
-    table->unk08 = AutoRegisterCombatObject_CombatInventoryItemMagicT_CombatInventoryItemMagic_CombatMagicCast_vftable_14;
+    table->registrationMagicItem = AutoRegisterCombatObject_CombatInventoryItemMagicT_CombatInventoryItemMagic_CombatMagicCast_vftable_14;
     hashKey = CombatInventoryItemMagicT_GetObjectType_4f490();
-    table->unk10 = AutoRegisterFactory_int_CombatObject_256_vftable_84;
-    slotPtr = (unsigned long long)&table->unk10;
+    table->registrationShoutItem = AutoRegisterFactory_int_CombatObject_256_vftable_84;
+    slotPtr = (unsigned long long)&table->registrationShoutItem;
     RegSlot(&hashKey, &slotPtr, &extraArg);
-    table->unk10 = AutoRegisterCombatObject_CombatInventoryItemMagicT_CombatInventoryItemShout_CombatMagicCast_vftable_15;
+    table->registrationShoutItem = AutoRegisterCombatObject_CombatInventoryItemMagicT_CombatInventoryItemShout_CombatMagicCast_vftable_15;
     hashKey = CombatInventoryItemMagicT_GetObjectType_4fd00();
-    table->unk18 = AutoRegisterFactory_int_CombatObject_256_vftable_85;
-    slotPtr = (unsigned long long)&table->unk18;
+    table->registrationStaffItem = AutoRegisterFactory_int_CombatObject_256_vftable_85;
+    slotPtr = (unsigned long long)&table->registrationStaffItem;
     RegSlot(&hashKey, &slotPtr, &extraArg);
-    table->unk18 = AutoRegisterCombatObject_CombatInventoryItemMagicT_CombatInventoryItemStaff_CombatMagicCast_vftable_15;
+    table->registrationStaffItem = AutoRegisterCombatObject_CombatInventoryItemMagicT_CombatInventoryItemStaff_CombatMagicCast_vftable_15;
     hashKey = CombatInventoryItemMagicT_GetObjectType_4e3b0();  // hash of "CombatInventoryItemMagicT", cached once
-    table->unk20 = AutoRegisterFactory_int_CombatObject_256_vftable_86;
-    slotPtr = (unsigned long long)&table->unk20;
+    table->registrationPotionItem = AutoRegisterFactory_int_CombatObject_256_vftable_86;
+    slotPtr = (unsigned long long)&table->registrationPotionItem;
     RegSlot(&hashKey, &slotPtr, &extraArg);
-    table->unk20 = AutoRegisterCombatObject_CombatInventoryItemMagicT_CombatInventoryItemPotion_CombatMagicCas_vftable_15;
+    table->registrationPotionItem = AutoRegisterCombatObject_CombatInventoryItemMagicT_CombatInventoryItemPotion_CombatMagicCas_vftable_15;
     hashKey = CombatInventoryItemMagicT_GetObjectType_4ec20();
-    table->unk28 = AutoRegisterFactory_int_CombatObject_256_vftable_87;
-    slotPtr = (unsigned long long)&table->unk28;
+    table->registrationScrollItem = AutoRegisterFactory_int_CombatObject_256_vftable_87;
+    slotPtr = (unsigned long long)&table->registrationScrollItem;
     RegSlot(&hashKey, &slotPtr, &extraArg);
-    table->unk00 = AutoRegisterCombatMagicCaster_CombatMagicCasterArmor_vftable;
-    table->unk08 = AutoRegisterCombatMagicCaster_CombatMagicCasterArmor_vftable_AutoRegisterCombatObject;
-    table->unk10 = AutoRegisterCombatMagicCaster_CombatMagicCasterArmor_vftable_AutoRegisterCombatObject_2;
-    table->unk18 = AutoRegisterCombatMagicCaster_CombatMagicCasterArmor_vftable_AutoRegisterCombatObject_3;
-    table->unk20 = AutoRegisterCombatMagicCaster_CombatMagicCasterArmor_vftable_AutoRegisterCombatObject_4;
-    table->unk28 = AutoRegisterCombatMagicCaster_CombatMagicCasterArmor_vftable_AutoRegisterCombatObject_5;
+    table->registrationCaster = AutoRegisterCombatMagicCaster_CombatMagicCasterArmor_vftable;
+    table->registrationMagicItem = AutoRegisterCombatMagicCaster_CombatMagicCasterArmor_vftable_AutoRegisterCombatObject;
+    table->registrationShoutItem = AutoRegisterCombatMagicCaster_CombatMagicCasterArmor_vftable_AutoRegisterCombatObject_2;
+    table->registrationStaffItem = AutoRegisterCombatMagicCaster_CombatMagicCasterArmor_vftable_AutoRegisterCombatObject_3;
+    table->registrationPotionItem = AutoRegisterCombatMagicCaster_CombatMagicCasterArmor_vftable_AutoRegisterCombatObject_4;
+    table->registrationScrollItem = AutoRegisterCombatMagicCaster_CombatMagicCasterArmor_vftable_AutoRegisterCombatObject_5;
     return (void**)table;  // src: GUESS (low)
 }

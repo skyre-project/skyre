@@ -6,7 +6,7 @@ namespace {
 // Struct_1412bbe10_self: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_1412bbe10_self {
     unsigned char _pad_0[0x38];
-    void* unk38;  // 38
+    void* callbackImpl;  // 38  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_1412bbe10_self) == 0x40, "Struct_1412bbe10_self layout");
 }
@@ -24,11 +24,11 @@ extern "C" void* sub_1412bbe10(void* dest, void* source);
 extern "C" void* sub_1412bbe10(void* dest /* src: GUESS (medium) */, void* source /* src: GUESS (medium) */) {
     Struct_1412bbe10_self* self = (Struct_1412bbe10_self*)dest;
     Struct_1412bbe10_src* src = (Struct_1412bbe10_src*)source;
-    self->unk38 = 0;
+    self->callbackImpl = 0;
     void* v = src->movedFn;
     if (v) {
         if (v == source) {
-            self->unk38 = (*(void* (**)(void*, void*))(*(char**)v + 8))(v, dest);
+            self->callbackImpl = (*(void* (**)(void*, void*))(*(char**)v + 8))(v, dest);
             void* movedFn = src->movedFn;
             if (movedFn) {
                 bool b = movedFn != source;
@@ -36,7 +36,7 @@ extern "C" void* sub_1412bbe10(void* dest /* src: GUESS (medium) */, void* sourc
                 src->movedFn = 0;
             }
         } else {
-            self->unk38 = v;
+            self->callbackImpl = v;
             src->movedFn = 0;
         }
     }

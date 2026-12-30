@@ -9,7 +9,7 @@ namespace {
 // Struct_140b7eff0_a: the fields this code uses; src: SHAPE (1 accesses, class not known)
 struct Struct_140b7eff0_a {
     unsigned char _pad_0[0x130];
-    char* unk130;  // 130
+    char* simulationIsland;  // 130  src: GUESS (medium)
 };
 }
 
@@ -26,15 +26,15 @@ namespace {
 // Struct_140b7eff0_b: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_140b7eff0_b {
     unsigned char _pad_0[0x20];
-    Struct_140b7eff0_unk20* unk20;  // 20
+    Struct_140b7eff0_unk20* world;  // 20  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_140b7eff0_b) == 0x28, "Struct_140b7eff0_b layout");
 }
 extern "C" void hkpWorldAgentUtil_removeAgent(hkpAgentNnEntry*);  // 140b7ef10
 extern "C" void sub_140b7eff0(hkpAgentNnEntry* self) {
     hkpLinkedCollidable* a = self->collidable[0];
-    Struct_140b7eff0_b* b = (Struct_140b7eff0_b*)((Struct_140b7eff0_a*)((char*)a + (long long)(signed char)(char)a->ownerOffset))->unk130;
-    void** d = (void**)b->unk20->unk10;
+    Struct_140b7eff0_b* b = (Struct_140b7eff0_b*)((Struct_140b7eff0_a*)((char*)a + (long long)(signed char)(char)a->ownerOffset))->simulationIsland;
+    void** d = (void**)b->world->unk10;
     ((hkpSimulation*)d)->removeCollisionInformationForAgent(self);
     hkpWorldAgentUtil_removeAgent(self);
 }

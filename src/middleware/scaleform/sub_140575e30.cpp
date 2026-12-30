@@ -25,9 +25,9 @@ static_assert(sizeof(Struct_140575e30_v5) == 0x40, "Struct_140575e30_v5 layout")
 namespace {
 // Struct_140575e30_p: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
 struct Struct_140575e30_p {
-    void* unk00;  // 00
+    void* entries;  // 00  src: GUESS (medium)
     unsigned char _pad_8[0x8];
-    unsigned int unk10;  // 10
+    unsigned int count;  // 10  src: GUESS (medium)
     unsigned char _pad_14[0x4];
 };
 static_assert(sizeof(Struct_140575e30_p) == 0x18, "Struct_140575e30_p layout");
@@ -40,9 +40,9 @@ extern "C" int DAT_14369ac98;
 // locals: src: GUESS (confidence: medium) (named from their use)
 extern "C" void sub_140575e30(Struct_140575e30_p* self, bool flag) {
     Struct_140575e30_p* p = self;
-    Struct_140575e30_base* base = (Struct_140575e30_base*)p->unk00;
+    Struct_140575e30_base* base = (Struct_140575e30_base*)p->entries;
     if (base) {
-        unsigned n = p->unk10;
+        unsigned n = p->count;
         if (n) {
             Struct_140575e30_v5* entryCursor = (Struct_140575e30_v5*)&base->unk28;
             unsigned i = n;
@@ -62,6 +62,6 @@ extern "C" void sub_140575e30(Struct_140575e30_p* self, bool flag) {
         }
         if (flag)
             BSTArrayHeapAllocator_Deallocate((void**)p);
-        p->unk10 = 0;
+        p->count = 0;
     }
 }

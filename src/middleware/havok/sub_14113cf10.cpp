@@ -8,9 +8,9 @@ namespace {
 // Struct_14113cf10_a1: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_14113cf10_a1 {
     unsigned char _pad_0[0x10];
-    void* unk10;  // 10
+    void* rootNode;  // 10  src: GUESS (medium)
     unsigned char _pad_18[0x8];
-    unsigned char unk20[0x8];  // 20  src: SHAPE (embedded object: address only)
+    unsigned char nodeManager[0x8];  // 20  src: SHAPE (embedded object: address only); name src: GUESS (medium)
 };
 static_assert(sizeof(Struct_14113cf10_a1) == 0x28, "Struct_14113cf10_a1 layout");
 }
@@ -19,7 +19,7 @@ namespace {
 // Struct_14113cf10_DAT_1420bce08: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_14113cf10_DAT_1420bce08 {
     unsigned char _pad_0[0x20];
-    unsigned char unk20[0x8];  // 20  src: SHAPE (embedded object: address only)
+    unsigned char bufFree[0x8];  // 20  src: SHAPE (embedded object: address only); name src: GUESS (medium)
 };
 static_assert(sizeof(Struct_14113cf10_DAT_1420bce08) == 0x28, "Struct_14113cf10_DAT_1420bce08 layout");
 }
@@ -60,7 +60,7 @@ __forceinline __m128 unpackPoint(uint16_t x, uint16_t y, uint16_t z, __m128 zero
 }  // namespace
 
 extern "C" void __fastcall sub_14113cf10(__m128* tree /* src: GUESS (medium) */, __m128* queryPt /* src: GUESS (medium) */, QueryCallback* visitor /* src: GUESS (medium) */) {
-    int* root = (int*)((Struct_14113cf10_a1*)tree)->unk10;
+    int* root = (int*)((Struct_14113cf10_a1*)tree)->rootNode;
     if (!root) {
         return;
     }
@@ -89,8 +89,8 @@ extern "C" void __fastcall sub_14113cf10(__m128* tree /* src: GUESS (medium) */,
                 }
                 count = stack.size;
             } else {
-                uint16_t* child0 = (uint16_t*)hkAabbTreeNodeManager_getNode_Aabb16_35e50((char*)((Struct_14113cf10_a1*)tree)->unk20, (char*)(uintptr_t)(uint32_t)node[4]);
-                uint16_t* child1 = (uint16_t*)hkAabbTreeNodeManager_getNode_Aabb16_35e50((char*)((Struct_14113cf10_a1*)tree)->unk20, (char*)(uintptr_t)(uint32_t)node[5]);
+                uint16_t* child0 = (uint16_t*)hkAabbTreeNodeManager_getNode_Aabb16_35e50((char*)((Struct_14113cf10_a1*)tree)->nodeManager, (char*)(uintptr_t)(uint32_t)node[4]);
+                uint16_t* child1 = (uint16_t*)hkAabbTreeNodeManager_getNode_Aabb16_35e50((char*)((Struct_14113cf10_a1*)tree)->nodeManager, (char*)(uintptr_t)(uint32_t)node[5]);
 
                 __m128 scale = tree[7];
                 __m128 offset = tree[4];
@@ -188,7 +188,7 @@ extern "C" void __fastcall sub_14113cf10(__m128* tree /* src: GUESS (medium) */,
 
     stack.size = 0;
     if (stack.capAndFlags >= 0) {
-        (*(void(__fastcall**)(void***, uint16_t**, unsigned int))((Struct_14113cf10_DAT_1420bce08*)hkContainerHeapAllocator_s_alloc)->unk20)(
+        (*(void(__fastcall**)(void***, uint16_t**, unsigned int))((Struct_14113cf10_DAT_1420bce08*)hkContainerHeapAllocator_s_alloc)->bufFree)(
             (void***)(&hkContainerHeapAllocator_s_alloc),
             stack.data,
             (stack.capAndFlags & 0x3FFFFFFF) << 3);

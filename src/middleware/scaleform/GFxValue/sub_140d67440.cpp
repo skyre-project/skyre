@@ -7,9 +7,9 @@
 namespace {
 // Struct_140d67440_p: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
 struct Struct_140d67440_p {
-    void* unk00;  // 00
+    void* chars;  // 00  src: GUESS (medium)
     unsigned char _pad_8[0x10];
-    unsigned int unk18;  // 18
+    unsigned int byteLength;  // 18  src: GUESS (medium)
     unsigned char _pad_1C[0x4];
 };
 static_assert(sizeof(Struct_140d67440_p) == 0x20, "Struct_140d67440_p layout");
@@ -18,8 +18,8 @@ static_assert(sizeof(Struct_140d67440_p) == 0x20, "Struct_140d67440_p layout");
 namespace {
 // Struct_140d67440_q: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
 struct Struct_140d67440_q {
-    char unk00;                         // 00
-    char unk01;                         // 01
+    char firstChar;                         // 00  src: GUESS (medium)
+    char secondChar;                         // 01  src: GUESS (medium)
     unsigned char _pad_2[0x6];
 };
 static_assert(sizeof(Struct_140d67440_q) == 0x8, "Struct_140d67440_q layout");
@@ -30,9 +30,9 @@ extern "C" unsigned short GASMovieClipObject_GetButtonEventNameMask(void* a2, vo
 extern "C" void sub_140d67440(GASMovieClipObject* self, GASStringContext* stringContext, char** name, char deleteFlag) {
     char buffer[40];
     Struct_140d67440_p* p = (Struct_140d67440_p*)*name;
-    if (p->unk18 > 2u) {
-        Struct_140d67440_q* q = (Struct_140d67440_q*)p->unk00;
-        if (q->unk00 == 0x6f && q->unk01 == 0x6e) {
+    if (p->byteLength > 2u) {
+        Struct_140d67440_q* q = (Struct_140d67440_q*)p->chars;
+        if (q->firstChar == 0x6f && q->secondChar == 0x6e) {
             buffer[0] = 0;
             unsigned char ok = (*(unsigned char (**)(void*, void*, void*, char*))((char*)self->objectInterface + 0x58))(
                 (char**)&self->objectInterface, stringContext, name, buffer);

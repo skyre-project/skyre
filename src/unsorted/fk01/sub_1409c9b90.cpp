@@ -8,9 +8,9 @@ namespace {
 // Struct_1409c9b90_val: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_1409c9b90_val {
     unsigned char _pad_0[0x10];
-    unsigned char unk10[0x4];           // 10  src: SHAPE (embedded object: address only)
-    unsigned int unk14;                 // 14
-    unsigned int unk18;                 // 18
+    unsigned char table[0x4];           // 10  src: SHAPE (embedded object: address only); name src: GUESS (medium)
+    unsigned int capacity;                 // 14  src: GUESS (medium)
+    unsigned int freeCount;                 // 18  src: GUESS (medium)
     unsigned char _pad_1C[0x4];
 };
 static_assert(sizeof(Struct_1409c9b90_val) == 0x20, "Struct_1409c9b90_val layout");
@@ -134,8 +134,8 @@ extern "C" unsigned int sub_1409c9b90(Table* entryTable /* src: GUESS (medium) *
                 Struct_1409c9b90_val* val = (Struct_1409c9b90_val*)cur->val;
                 if (val) {
                     Stream* s = serializer->stream;
-                    char* subTable = (char*)&val->unk10;
-                    uint32_t count = val->unk14 - val->unk18;
+                    char* subTable = (char*)&val->table;
+                    uint32_t count = val->capacity - val->freeCount;
                     bool wrote = WriteU32(s, countScratch, count);
                     if (wrote) {
                         SubVisitor sv;

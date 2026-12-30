@@ -9,8 +9,8 @@ namespace {
 // Struct_1413d41d0_self: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_1413d41d0_self {
     unsigned char _pad_0[0x219B8];
-    unsigned char unk219B8[0x28];       // 219B8  src: SHAPE (embedded object: address only)
-    unsigned long long unk219E0;        // 219E0
+    unsigned char maskedArrayKeys[0x28];       // 219B8  src: SHAPE (embedded object: address only); name src: GUESS (low)
+    unsigned long long maskedArrayKeyCount;        // 219E0  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_1413d41d0_self) == 0x219E8, "Struct_1413d41d0_self layout");
 }
@@ -70,13 +70,13 @@ extern "C" void sub_1413d41d0(Struct_1413d41d0_self* self, void* arg) {
     t.len = 0;
     t.sso[0] = 0;
     FixedString_Assign_OrWarn_d4bc0(&t, p);
-    unsigned long long slotIndex = self->unk219E0 + 1;
+    unsigned long long slotIndex = self->maskedArrayKeyCount + 1;
     if (slotIndex <= 0xA) {
-        Struct_1413d41d0_slot* slot = (Struct_1413d41d0_slot*)((char*)&self->unk219B8 + 0x30 * slotIndex);
+        Struct_1413d41d0_slot* slot = (Struct_1413d41d0_slot*)((char*)&self->maskedArrayKeys + 0x30 * slotIndex);
         slot->length = 0;
         slot->inlineText = 0;
         FixedString_Append_79590(slot, t.sso, t.len);
-        ++self->unk219E0;
+        ++self->maskedArrayKeyCount;
     }
     if (s.p && g_bnet_ModDetails_dtor_pItem) {
         if (g_bnet_ModDetails_dtor_ptr)

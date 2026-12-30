@@ -7,7 +7,7 @@ struct Struct_141458c70_a1 {
     unsigned char _pad_0[0x8];
     unsigned int unk08;  // 08
     unsigned char _pad_C[0x4];
-    unsigned char unk10[0x8];  // 10  src: SHAPE (embedded object: address only)
+    unsigned char entries[0x8];  // 10  src: SHAPE (embedded object: address only); name src: GUESS (medium)
 };
 static_assert(sizeof(Struct_141458c70_a1) == 0x18, "Struct_141458c70_a1 layout");
 }
@@ -18,7 +18,7 @@ struct Struct_141458c70_a2 {
     unsigned char _pad_0[0x8];
     unsigned int unk08;  // 08
     unsigned char _pad_C[0x4];
-    unsigned char unk10[0x8];  // 10  src: SHAPE (embedded object: address only)
+    unsigned char entries[0x8];  // 10  src: SHAPE (embedded object: address only); name src: GUESS (medium)
 };
 static_assert(sizeof(Struct_141458c70_a2) == 0x18, "Struct_141458c70_a2 layout");
 }
@@ -26,6 +26,6 @@ extern "C" void bnet_FixedVector_bnet_CustomData_Entry_assign(void*, void*);  //
 
 extern "C" void* sub_141458c70(Struct_141458c70_a1* dest /* src: GUESS (high) */, Struct_141458c70_a2* source /* src: GUESS (high) */) {
     dest->unk08 = source->unk08;
-    bnet_FixedVector_bnet_CustomData_Entry_assign(&dest->unk10, &source->unk10);
+    bnet_FixedVector_bnet_CustomData_Entry_assign(&dest->entries, &source->entries);
     return dest;
 }

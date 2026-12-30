@@ -9,7 +9,7 @@ namespace {
 // Struct_140891150_ref: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_140891150_ref {
     char* unk00;                        // 00
-    int unk08;                          // 08
+    int refCount;                          // 08  src: GUESS (medium)
     unsigned char _pad_C[0x4];
 };
 static_assert(sizeof(Struct_140891150_ref) == 0x10, "Struct_140891150_ref layout");
@@ -19,7 +19,7 @@ namespace {
 // Struct_140891150_refHolder: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_140891150_refHolder {
     unsigned char _pad_0[0x8];
-    int unk08;  // 08
+    int refCount;  // 08  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_140891150_refHolder) == 0xC, "Struct_140891150_refHolder layout");
 }
@@ -57,10 +57,10 @@ extern "C" CombatPathBuilderT* sub_140891150(Struct_140891150_refHolder* refHold
     if (builder) {
         releaseGuard.p = (char*)refHolder;
         if (refHolder)
-            _InterlockedIncrement((volatile long*)&refHolder->unk08);
+            _InterlockedIncrement((volatile long*)&refHolder->refCount);
         ref = (Struct_140891150_ref*)refHolder;
         if (refHolder)
-            _InterlockedIncrement((volatile long*)&refHolder->unk08);
+            _InterlockedIncrement((volatile long*)&refHolder->refCount);
         releaseRefFlags = 3;
         builder->Construct((void**)(&ref), (volatile long**)pathContext);
         *outPath = CombatPathBuilderT_CombatPathBuilderOpen_CombatPathingGoalPolicyFindAttackLocation_Co_vftable;  // set vtable
@@ -70,7 +70,7 @@ extern "C" CombatPathBuilderT* sub_140891150(Struct_140891150_refHolder* refHold
     if ((releaseRefFlags & 2) != 0) {
         releaseRefFlags &= ~2u;
         if (ref) {
-            if (_InterlockedExchangeAdd((volatile long*)&ref->unk08, -1) == 1)
+            if (_InterlockedExchangeAdd((volatile long*)&ref->refCount, -1) == 1)
                 ((PolymorphicObject*)ref)->DeletingDtor(1);
         }
     }

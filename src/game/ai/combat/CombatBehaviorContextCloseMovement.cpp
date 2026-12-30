@@ -150,7 +150,7 @@ namespace {
 struct Struct_140882a10_oldSecond {
     int unk00;  // 00
     unsigned char _pad_4[0x4];
-    int unk08;  // 08
+    int refCount;  // 08  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_140882a10_oldSecond) == 0xC, "Struct_140882a10_oldSecond layout");
 }
@@ -361,7 +361,7 @@ __int64 CombatBehaviorContextCloseMovement::LoadGame(BGSLoadGameBuffer* stream /
         slots[1] = (volatile signed __int32*)newSecond;
         if (oldSecond) {
             // Last reference: destroy through the vtable and return its result.
-            if (_InterlockedExchangeAdd((volatile long*)&oldSecond->unk08, 0xFFFFFFFF) == 1)
+            if (_InterlockedExchangeAdd((volatile long*)&oldSecond->refCount, 0xFFFFFFFF) == 1)
                 return ((long long (*)(volatile int*))(*(const NiRefObject_vtbl**)&oldSecond->unk00)->DeleteThis)(&oldSecond->unk00);
         }
     }

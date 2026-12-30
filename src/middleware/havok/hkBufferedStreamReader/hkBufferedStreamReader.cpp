@@ -12,7 +12,7 @@ namespace {
 // Struct_140aac5c0_a1: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
 struct Struct_140aac5c0_a1 {
     unsigned char _pad_0[0x10];
-    void* unk10;  // 10
+    void* stream;  // 10  src: GUESS (medium)
     unsigned char _pad_18[0x8];
     unsigned long long unk20;  // 20
     unsigned char _pad_28[0x4];
@@ -124,6 +124,6 @@ uint64_t hkBufferedStreamReader::seek_140aac5c0() {
     Struct_140aac5c0_a1* self = (Struct_140aac5c0_a1*)this;
     (*(uint64_t*)&self->unk2C) = ~0ULL;
     self->unk20 = 0;
-    void* sub = self->unk10;
+    void* sub = self->stream;
     return (*(uint64_t (**)(void*))(*(char**)sub + 0x50))(sub);
 }

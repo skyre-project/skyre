@@ -95,14 +95,14 @@ namespace {
 // Struct_14078d190_p: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_14078d190_p {
     unsigned char _pad_0[0x18];
-    unsigned char unk18[0x8];  // 18  src: SHAPE (embedded object: address only)
+    unsigned char isForced[0x8];  // 18  src: SHAPE (embedded object: address only); name src: GUESS (low)
 };
 static_assert(sizeof(Struct_14078d190_p) == 0x20, "Struct_14078d190_p layout");
 }
 namespace {
 // Struct_14078d190_entry: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
 struct Struct_14078d190_entry {
-    unsigned int unk00;  // 00
+    unsigned int key;  // 00  src: GUESS (medium)
     unsigned char _pad_4[0x4];
     void* factory;                        // 08  src: GUESS (low)
     void* next;                        // 10  src: GUESS (medium)
@@ -319,7 +319,7 @@ unsigned RefrInteraction::LoadGame(BGSLoadGameBuffer* stream /* src: GUESS (medi
     if (RefrInteraction_LoadGame_static_ptr_2) {
         Struct_14078d190_entry* entry = (Struct_14078d190_entry*)(RefrInteraction_LoadGame_static_ptr_2 + 0x18ULL * (hash & (unsigned)(RefrInteraction_LoadGame_static_qword - 1)));
         if (entry->next) {
-            while (entry->unk00 != key) {
+            while (entry->key != key) {
                 entry = (Struct_14078d190_entry*)entry->next;
                 if (entry == RefrInteraction_LoadGame_static_ptr)
                     goto done_lookup;
@@ -373,7 +373,7 @@ done_lookup: {
 
     if (obj.p) {
         if ((*(bool (**)(RefObj*, char*))(obj.p->vtbl)->unk58)(obj.p, (char*)stream) && actorHandle && refHandle) {
-            *((unsigned char*)((Struct_14078d190_p*)obj.p)->unk18) = flag;
+            *((unsigned char*)((Struct_14078d190_p*)obj.p)->isForced) = flag;
             *((unsigned*)obj.p + 5) = actorHandle;
             *((unsigned*)obj.p + 4) = refHandle;
 

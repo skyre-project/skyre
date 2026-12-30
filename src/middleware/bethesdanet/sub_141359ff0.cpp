@@ -8,7 +8,7 @@ namespace {
 // Struct_141359ff0_self: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_141359ff0_self {
     unsigned char _pad_0[0xC30];
-    unsigned char unkC30[0x68];         // C30  src: SHAPE (embedded object: address only)
+    unsigned char buffer[0x68];         // C30  src: SHAPE (embedded object: address only); name src: GUESS (low)
     unsigned char unkC98[0x18];         // C98  src: SHAPE (embedded object: address only)
     unsigned char unkCB0[0x18];         // CB0  src: SHAPE (embedded object: address only)
     unsigned char unkCC8[0x8];          // CC8  src: SHAPE (embedded object: address only)
@@ -43,7 +43,7 @@ extern "C" void sub_141359ff0(Struct_141359ff0_self* self) {
     std_vector_dtor_59cc0(&self->unkCC8);
     std_vector_dtor_59d70(&self->unkCB0);
     std_vector_dtor_59e90(&self->unkC98);
-    bnet_Buffer_Close_6dff0(&self->unkC30);
+    bnet_Buffer_Close_6dff0(&self->buffer);
     release_slot(target + 0x82);
     release_slot(target + 0x76);
     release_slot(target + 0x30);

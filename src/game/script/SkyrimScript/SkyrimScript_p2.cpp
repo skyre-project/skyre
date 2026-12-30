@@ -138,9 +138,9 @@ namespace {
 struct Struct_140a412e0_nativeFunc {
     void* unk00;  // 00
     unsigned char _pad_8[0x20];
-    long long unk28;  // 28
+    long long returnType;  // 28  src: GUESS (medium)
     unsigned char _pad_30[0x20];
-    void* unk50;  // 50
+    void* callback;  // 50  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_140a412e0_nativeFunc) == 0x58, "Struct_140a412e0_nativeFunc layout");
 }
@@ -161,8 +161,8 @@ struct TagScope {
 namespace {
 // Struct_140a5df70_DAT_14325a1e8_el: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_140a5df70_DAT_14325a1e8_el {
-    unsigned int unk00;                 // 00
-    unsigned int unk04;                 // 04
+    unsigned int key;                 // 00  src: GUESS (medium)
+    unsigned int mappedValue;                 // 04  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_140a5df70_DAT_14325a1e8_el) == 0x8, "Struct_140a5df70_DAT_14325a1e8_el layout");
 }
@@ -306,9 +306,9 @@ long long SkyrimScript::BindTESObjectLIGHToScript(void** vmRef /* src: GUESS (me
     if (nativeFunc) {
         ((void* (*)(void* self, const char* name, const char* cls, unsigned char isStatic, unsigned int np))BSScript_NF_util_NativeFunctionBase_ctor)(nativeFunc, str_GetWarmthRating, str_Light, 0, 0);
         nativeFunc->unk00 = BSScript_NativeFunction0_TESObjectLIGH_float_vftable;
-        nativeFunc->unk50 = (void*)&sub_140a412b0;
+        nativeFunc->callback = (void*)&sub_140a412b0;
         int savedTag = *tlsTag;  // src: GUESS (low)
-        nativeFunc->unk28 = 4;
+        nativeFunc->returnType = 4;
         *tlsTag = savedTag;
     } else {
         nativeFunc = 0;
@@ -356,9 +356,9 @@ void SkyrimScript::SetOrAddKeyValue(unsigned key /* src: GUESS (medium) */, unsi
         if (count) {
             // Search for an existing entry with the same key; update its value if found.
             while (!found) {
-                if (((Struct_140a5df70_DAT_14325a1e8_el*)g_pLookupPair)[(size_t)index].unk00 == key) {
+                if (((Struct_140a5df70_DAT_14325a1e8_el*)g_pLookupPair)[(size_t)index].key == key) {
                     found = 1;
-                    ((Struct_140a5df70_DAT_14325a1e8_el*)g_pLookupPair)[(size_t)index].unk04 = value;
+                    ((Struct_140a5df70_DAT_14325a1e8_el*)g_pLookupPair)[(size_t)index].mappedValue = value;
                     count = g_ClearLookupTable_BSTArrayBase;
                 }
                 if (++index >= count)
@@ -374,7 +374,7 @@ void SkyrimScript::SetOrAddKeyValue(unsigned key /* src: GUESS (medium) */, unsi
             allocator.vt = BSTArrayAllocatorFunctor_BSTArrayHeapAllocator_vftable;
             allocator.p = &g_pLookupPair;
             unsigned newIndex = BSTArrayBase_AddUninitialized(&g_ClearLookupTable_BSTArrayBase, &allocator, g_ExtraDataList_ForEachLinkedRefChildPair_lambda_815e26d7dbd21876815667845008abf0_int, 8);  // src: GUESS (medium)
-            *(unsigned long long*)&((Struct_140a5df70_DAT_14325a1e8_el*)g_pLookupPair)[(size_t)newIndex].unk00 = *(unsigned long long*)pair;
+            *(unsigned long long*)&((Struct_140a5df70_DAT_14325a1e8_el*)g_pLookupPair)[(size_t)newIndex].key = *(unsigned long long*)pair;
         }
 
         _mm_lfence();

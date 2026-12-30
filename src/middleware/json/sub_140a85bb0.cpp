@@ -15,10 +15,10 @@ static_assert(sizeof(Struct_140a85bb0_a1) == 0x80, "Struct_140a85bb0_a1 layout")
 namespace {
 // Struct_140a85bb0_a2: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
 struct Struct_140a85bb0_a2 {
-    char unk00;  // 00
+    char firstChar;  // 00  src: GUESS (medium)
     unsigned char _pad_1[0xF];
-    long long unk10;                    // 10
-    long long unk18;                    // 18
+    long long length;                    // 10  src: GUESS (medium)
+    long long capacity;                    // 18  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_140a85bb0_a2) == 0x20, "Struct_140a85bb0_a2 layout");
 }
@@ -56,9 +56,9 @@ extern "C" long long* sub_140a85bb0(Struct_140a85bb0_a1* self /* src: GUESS (med
     char Buffer[56];
     unsigned int col = (unsigned int)location - (unsigned int)(unsigned long long)lineStart + 1;
     crt_sprintf_s_95650(Buffer, 0x33, "Line %d, Column %d", line + 1, (int)col);
-    result->unk10 = 0;
-    result->unk18 = 0xF;
-    result->unk00 = 0;
+    result->length = 0;
+    result->capacity = 0xF;
+    result->firstChar = 0;
     unsigned long long n = 0xFFFFFFFFFFFFFFFFull;
     do
         ++n;

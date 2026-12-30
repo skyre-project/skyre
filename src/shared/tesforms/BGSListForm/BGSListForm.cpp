@@ -35,9 +35,9 @@ namespace {
 // Struct_140320860_temp: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_140320860_temp {
     unsigned char _pad_0[0x8];
-    unsigned int unk08;  // 08
+    unsigned int capacity;  // 08  src: GUESS (medium)
     unsigned char _pad_C[0x4];
-    unsigned char unk10[0x8];  // 10  src: SHAPE (embedded object: address only)
+    unsigned char count[0x8];  // 10  src: SHAPE (embedded object: address only); name src: GUESS (medium)
 };
 static_assert(sizeof(Struct_140320860_temp) == 0x18, "Struct_140320860_temp layout");
 }
@@ -446,7 +446,7 @@ void BGSListForm::LoadGame(BGSLoadFormBuffer* buf) {
                     temp = (Struct_140320860_temp*)MemoryManager_Allocate_size_align_aligned(&MemoryManager_Instance_cbuffer, 0x18, 0, 0);
                     if (temp) {
                         BSTArrayHeapAllocator_ctor((char*)temp);
-                        BSTArrayBase_ctor((char*)&temp->unk10);
+                        BSTArrayBase_ctor((char*)&temp->count);
                     } else {
                         temp = 0;
                     }
@@ -454,7 +454,7 @@ void BGSListForm::LoadGame(BGSLoadFormBuffer* buf) {
                 }
                 fn[0] = vtbl_1417e16e8;
                 fn[1] = temp;
-                unsigned idx = BSTArrayBase_AddUninitialized((unsigned*)&temp->unk10, fn, temp->unk08, 4);
+                unsigned idx = BSTArrayBase_AddUninitialized((unsigned*)&temp->count, fn, temp->capacity, 4);
                 fn[0] = vtbl_1417e1408;
                 if (idx != 0xFFFFFFFFu)
                     *(unsigned*)(*(char**)temp + 4ull * idx) = uiformID;

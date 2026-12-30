@@ -10,8 +10,8 @@ namespace {
 struct Struct_140aad370_self {
     void* string;                        // 00
     unsigned int need;                 // 08  src: GUESS (low)
-    unsigned int unk0C;                 // 0C
-    char unk10;                         // 10
+    unsigned int capacityAndFlags;                 // 0C  src: GUESS (medium)
+    char inlineStorage;                         // 10  src: GUESS (medium)
     unsigned char _pad_11[0x7];
 };
 static_assert(sizeof(Struct_140aad370_self) == 0x18, "Struct_140aad370_self layout");
@@ -22,11 +22,11 @@ extern "C" void hkString_memCpy(void*, const char*, int);  // 140aa5f70
 extern "C" char desc_1420bce00[];
 extern "C" void* sub_140aad370(Struct_140aad370_self* self, const char* src) {
     self->need = 0;
-    self->string = &self->unk10;
-    self->unk0C = 0x80000080;
+    self->string = &self->inlineStorage;
+    self->capacityAndFlags = 0x80000080;
     if (src != 0) {
         int n = hkString_strLen(src);
-        unsigned cap = self->unk0C & 0x3fffffff;
+        unsigned cap = self->capacityAndFlags & 0x3fffffff;
         int need = n + 1;
         if ((int)cap < need) {
             int dbl = cap * 2;
@@ -40,6 +40,6 @@ extern "C" void* sub_140aad370(Struct_140aad370_self* self, const char* src) {
         return self;
     }
     self->need = 1;
-    self->unk10 = 0;
+    self->inlineStorage = 0;
     return self;
 }

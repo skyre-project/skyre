@@ -10,8 +10,8 @@ namespace {
 struct Struct_140ab1350_name {
     unsigned char _pad_0[0x8];
     unsigned char class_[0x3];           // 08  src: SHAPE (embedded object: address only)
-    unsigned char unk0B[0x3];           // 0B  src: SHAPE (embedded object: address only)
-    unsigned char unk0E[0x2];           // 0E  src: SHAPE (embedded object: address only)
+    unsigned char relArrayArgument[0x3];           // 0B  src: SHAPE (embedded object: address only); name src: GUESS (low)
+    unsigned char simpleArrayArgument[0x2];           // 0E  src: SHAPE (embedded object: address only); name src: GUESS (low)
 };
 static_assert(sizeof(Struct_140ab1350_name) == 0x10, "Struct_140ab1350_name layout");
 }
@@ -49,15 +49,15 @@ extern "C" char* sub_140ab1350(Struct_140ab1350_name* name /* name src: FO4_PDB 
         return (char*)(size_t)elementType;
     }
     if (!((int (*)(char*, char*, unsigned int))hkString_strNcmp)((char*)name, "hkRelArray<", 0xBu)) {
-        int n = hkString_strLen((char*)&name->unk0B);
-        hkStringBuf_ctor_ad4d0(&s, (char*)&name->unk0B, n - 1);
+        int n = hkString_strLen((char*)&name->relArrayArgument);
+        hkStringBuf_ctor_ad4d0(&s, (char*)&name->relArrayArgument, n - 1);
         unsigned int elementType = hkClassMember_getTypeOf(s.data);
         release_buf(&s);
         return (char*)(size_t)elementType;
     }
     if (!((int (*)(char*, char*, unsigned int))hkString_strNcmp)((char*)name, "hkSimpleArray<", 0xEu)) {
-        int n = hkString_strLen((char*)&name->unk0E);
-        hkStringBuf_ctor_ad4d0(&s, (char*)&name->unk0E, n - 1);
+        int n = hkString_strLen((char*)&name->simpleArrayArgument);
+        hkStringBuf_ctor_ad4d0(&s, (char*)&name->simpleArrayArgument, n - 1);
         unsigned int elementType = hkClassMember_getTypeOf(s.data);
         release_buf(&s);
         return (char*)(size_t)elementType;

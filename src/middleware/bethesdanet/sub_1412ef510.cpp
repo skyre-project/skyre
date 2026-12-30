@@ -9,11 +9,11 @@ namespace {
 // Struct_1412ef510_a1: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_1412ef510_a1 {
     unsigned char _pad_0[0x48];
-    char* unk48;  // 48
+    char* bufferStart;  // 48  src: GUESS (medium)
     unsigned char _pad_50[0x8];
-    char* unk58;  // 58
+    char* bufferEnd;  // 58  src: GUESS (medium)
     unsigned char _pad_60[0x8];
-    unsigned char unk68[0x8];  // 68  src: SHAPE (embedded object: address only)
+    unsigned char inlineBuffer[0x8];  // 68  src: SHAPE (embedded object: address only); name src: GUESS (medium)
 };
 static_assert(sizeof(Struct_1412ef510_a1) == 0x70, "Struct_1412ef510_a1 layout");
 }
@@ -65,9 +65,9 @@ extern "C" void* sub_1412ef510(Struct_1412ef510_a1* self /* src: GUESS (medium) 
     headerVec.end = 0;
     headerVec.extra = 0;
     headerVec.count = 0;
-    char* src = self->unk48;
-    if (self->unk58 == src)
-        src = (char*)&self->unk68;
+    char* src = self->bufferStart;
+    if (self->bufferEnd == src)
+        src = (char*)&self->inlineBuffer;
     bnet_HttpRequest_HttpRequest_FromUrl(&out23, src, &headerVec, factory);
     char* b = headerVec.begin;
     char* e = headerVec.end;

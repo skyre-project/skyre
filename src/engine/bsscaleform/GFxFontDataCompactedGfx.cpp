@@ -7,12 +7,12 @@ namespace {
 // Struct_140e1afe0_self: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
 struct Struct_140e1afe0_self {
     unsigned char _pad_0[0x50];
-    void* unk50;  // 50
+    void* fontData;  // 50  src: GUESS (medium)
     unsigned char _pad_58[0x8];
-    int unk60;                          // 60
+    int kerningCount;                          // 60  src: GUESS (medium)
     unsigned int tableOff;                 // 64  src: GUESS (low)
     unsigned char _pad_68[0x1C];
-    unsigned int unk84;  // 84
+    unsigned int nominalSize;  // 84  src: GUESS (low)
 };
 static_assert(sizeof(Struct_140e1afe0_self) == 0x88, "Struct_140e1afe0_self layout");
 }
@@ -24,12 +24,12 @@ float GFxFontDataCompactedGfx::GetKerningAdjustment(unsigned int leftChar /* src
     SKD_FN(140e1afe0);
     Struct_140e1afe0_self* font = (Struct_140e1afe0_self*)this;
     Struct_140e1afe0_self* self = font;
-    int hi = self->unk60 - 1;
+    int hi = self->kerningCount - 1;
     int lo = 0;
     float val;
 
     if (hi >= 0) {
-        const uint8_t* base = *(const uint8_t**)self->unk50;
+        const uint8_t* base = *(const uint8_t**)self->fontData;
         unsigned int tableOff = self->tableOff;
         for (;;) {
             int mid = (lo + hi) / 2;
@@ -41,7 +41,7 @@ float GFxFontDataCompactedGfx::GetKerningAdjustment(unsigned int leftChar /* src
                 unsigned int off4 = off + 4;
                 int16_t raw = base[off4] | ((uint16_t)base[off4 + 1] << 8);
                 val = (float)(int)raw;
-                return (val * 1024.0f) / (float)self->unk84;
+                return (val * 1024.0f) / (float)self->nominalSize;
             }
             bool greater = (pairLeft == leftChar) ? (pairRight > rightChar) : (pairLeft > leftChar);
             if (greater)
@@ -53,5 +53,5 @@ float GFxFontDataCompactedGfx::GetKerningAdjustment(unsigned int leftChar /* src
         }
     }
     val = 0.0f;
-    return (val * 1024.0f) / (float)self->unk84;
+    return (val * 1024.0f) / (float)self->nominalSize;
 }

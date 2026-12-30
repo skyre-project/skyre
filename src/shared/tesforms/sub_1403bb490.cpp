@@ -10,7 +10,7 @@
 namespace {
 // Struct_1403bb490_end: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_1403bb490_end {
-    void* unk00;  // 00
+    void* position;  // 00  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_1403bb490_end) == 0x8, "Struct_1403bb490_end layout");
 }
@@ -19,12 +19,12 @@ extern "C" void BSTArrayBase_MoveItems(void* self, void* base, int dstIdx, int s
 
 extern "C" void** sub_1403bb490(clib::BSTArray<void>* self, Struct_1403bb490_end* out /* src: GUESS (medium) */, Struct_1403bb490_end* end /* src: GUESS (medium) */) {
     int count = self->size;  // src: GUESS (medium)
-    long long index = ((long long)end->unk00 - (long long)self->data) >> 3;  // src: GUESS (medium)
+    long long index = ((long long)end->position - (long long)self->data) >> 3;  // src: GUESS (medium)
     int needsShift = (count - (int)index != 1);  // src: GUESS (low)
     BSTArrayBase_MoveItems(&self->size, self->data, index, count - needsShift, needsShift, 8);
     if ((*(int*)&self->size)-- == 1)
-        out->unk00 = 0;
+        out->position = 0;
     else
-        out->unk00 = &((unsigned long long*)self->data)[(unsigned int)index];
+        out->position = &((unsigned long long*)self->data)[(unsigned int)index];
     return (void**)out;
 }

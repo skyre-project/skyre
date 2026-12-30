@@ -24,7 +24,7 @@ namespace {
 struct Struct_1402dc8c0_self {
     void* unk00;  // 00
     unsigned char _pad_8[0x8];
-    char* unk10;  // 10
+    char* buckets;  // 10  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_1402dc8c0_self) == 0x18, "Struct_1402dc8c0_self layout");
 }
@@ -66,7 +66,7 @@ NiTMap* NiTMap::DeletingDtor_NiAVObject(unsigned int flag /* src: GUESS (medium)
     CallNoexcept(NiTMapBase_RemoveAll_dcf20, self);
     self->unk00 = NiTMapBase_Ptr_QUEUED_ATTACH_vftable;
     CallNoexcept(NiTMapBase_RemoveAll_dcf20, self);
-    CallNoexcept(crt_NiFree, self->unk10);
+    CallNoexcept(crt_NiFree, self->buckets);
     // Scalar deleting dtor: free the 0x20-byte object when bit 0 of flag is set.
     if ((flag & 1) != 0)
         CallNoexcept(operator_delete_sized, self, 0x20);

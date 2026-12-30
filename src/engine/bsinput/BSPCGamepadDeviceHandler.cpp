@@ -13,7 +13,7 @@ namespace {
 struct Struct_140e12020_device {
     void* unk00;  // 00
     unsigned char _pad_8[0xC8];
-    void* unkD0;  // D0
+    void* handler;  // D0  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_140e12020_device) == 0xD8, "Struct_140e12020_device layout");
 }
@@ -121,7 +121,7 @@ void** BSPCGamepadDeviceHandler::InitializeDelegate() {
 LABEL_19:
     if (device) {
         this->currentPCGamePadDelegate = (BSPCGamepadDeviceDelegate*)device;
-        device->unkD0 = this;
+        device->handler = this;
         this->currentPCGamePadDelegate->userIndex = deviceIndex;
         this->currentPCGamePadDelegate->connected = 1;
         (*(BSPCGamepadDeviceDelegate_vtbl**)(this->currentPCGamePadDelegate))->Initialize(this->currentPCGamePadDelegate);

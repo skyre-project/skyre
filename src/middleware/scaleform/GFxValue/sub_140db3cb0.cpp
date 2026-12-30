@@ -6,7 +6,7 @@ namespace {
 // Struct_140db3cb0_a1: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_140db3cb0_a1 {
     unsigned char _pad_0[0x68];
-    unsigned char unk68[0x8];  // 68  src: SHAPE (embedded object: address only)
+    unsigned char text[0x8];  // 68  src: SHAPE (embedded object: address only); name src: GUESS (medium)
 };
 static_assert(sizeof(Struct_140db3cb0_a1) == 0x70, "Struct_140db3cb0_a1 layout");
 }
@@ -14,9 +14,9 @@ static_assert(sizeof(Struct_140db3cb0_a1) == 0x70, "Struct_140db3cb0_a1 layout")
 namespace {
 // Struct_140db3cb0_v7: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
 struct Struct_140db3cb0_v7 {
-    long long unk00;  // 00
+    long long chars;  // 00  src: GUESS (medium)
     unsigned char _pad_8[0x8];
-    int unk10;  // 10
+    int refCount;  // 10  src: GUESS (medium)
     unsigned char _pad_14[0x4];
 };
 static_assert(sizeof(Struct_140db3cb0_v7) == 0x18, "Struct_140db3cb0_v7 layout");
@@ -32,8 +32,8 @@ extern "C" long long sub_140db3cb0(Struct_140db3cb0_a1* self, long long environm
     Struct_140db3cb0_v7* stringNode;
     long long result;
     GASValue_ToStringImpl(object, (long long*)&stringNode, environment, -1, 0);
-    result = GASString_assign((char*)&self->unk68, stringNode->unk00);
-    if (--stringNode->unk10 == 0) {
+    result = GASString_assign((char*)&self->text, stringNode->chars);
+    if (--stringNode->refCount == 0) {
         GASStringNode_ReleaseNode((Obj*)stringNode);
     }
     return result;

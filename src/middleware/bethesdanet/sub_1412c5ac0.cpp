@@ -8,7 +8,7 @@ namespace {
 // Struct_1412c5ac0_a1: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_1412c5ac0_a1 {
     unsigned char _pad_0[0x8];
-    char* unk08;  // 08
+    char* platform;  // 08  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_1412c5ac0_a1) == 0x10, "Struct_1412c5ac0_a1 layout");
 }
@@ -17,7 +17,7 @@ namespace {
 // Struct_1412c5ac0_a3: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_1412c5ac0_a3 {
     unsigned char _pad_0[0x38];
-    char* unk38;  // 38
+    char* callbackImpl;  // 38  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_1412c5ac0_a3) == 0x40, "Struct_1412c5ac0_a3 layout");
 }
@@ -47,7 +47,7 @@ struct Obj15 {
 
 extern "C" long long sub_1412c5ac0(Struct_1412c5ac0_a1* self /* src: GUESS (medium) */, char* object /* src: GUESS (low) */, Struct_1412c5ac0_a3* src /* src: GUESS (medium) */) {
     long long result = -1;
-    if (BSPlatform_BSBethesdaPlatform_IsAvailable(self->unk08)) {
+    if (BSPlatform_BSBethesdaPlatform_IsAvailable(self->platform)) {
         Obj15 callbackHolder;
         long long buf[2];
         // splitlocal_fix: retail stack record rsp+0x68..0xf9 {v19 +0x0, v20 +0x90} as ONE object (were separate locals)
@@ -100,11 +100,11 @@ extern "C" long long sub_1412c5ac0(Struct_1412c5ac0_a1* self /* src: GUESS (medi
         }
     }
     BSPlatform_ContentId_dtor(object);
-    char* unk38 = src->unk38;
+    char* unk38 = src->callbackImpl;
     if (unk38) {
         bool nz = unk38 != (char*)src;
         (*(void (**)(char*, bool))(*(char**)unk38 + 0x20))(unk38, nz);
-        src->unk38 = nullptr;
+        src->callbackImpl = nullptr;
     }
     return result;
 }

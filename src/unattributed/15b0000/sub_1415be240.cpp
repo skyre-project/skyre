@@ -8,7 +8,7 @@
 namespace {
 // Struct_1415be240_ownedStr: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_1415be240_ownedStr {
-    void* unk00;  // 00
+    void* text;  // 00  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_1415be240_ownedStr) == 0x8, "Struct_1415be240_ownedStr layout");
 }
@@ -34,16 +34,16 @@ extern "C" __int64 sub_1415be240(Struct_1415be240_ownedStr* ownedStr /* src: GUE
     tmp.p = 0;
     tmp.n = 0;
     try {
-        char* text = ownedStr->unk00 ? (char*)ownedStr->unk00 : str_Empty_19;  // src: GUESS (medium)
+        char* text = ownedStr->text ? (char*)ownedStr->text : str_Empty_19;  // src: GUESS (medium)
         BSString_Set_0d710(&tmp, text, 0);
         __int64 result = FindMarketplaceCollection(&tmp);  // src: GUESS (low)
-        char* owned = (char*)ownedStr->unk00;  // src: GUESS (medium)
+        char* owned = (char*)ownedStr->text;  // src: GUESS (medium)
         if (owned) {
             // one-time init of the memory manager before freeing
             if (MemoryManager_Instance_uiinitFence != 2)
                 MemoryManager_Instance_cbuffer.OneTimeInit(&MemoryManager_Instance_uiinitFence);
             MemoryManager_Instance_cbuffer.Deallocate(owned, 0);
-            ownedStr->unk00 = 0;
+            ownedStr->text = 0;
             return result;
         }
         return result;

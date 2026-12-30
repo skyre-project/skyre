@@ -479,7 +479,7 @@ namespace {
 // Struct_140901360_unk28: the fields this code uses; src: SHAPE (1 accesses, class not known)
 struct Struct_140901360_unk28 {
     unsigned char _pad_0[0x10];
-    signed char unk10;  // 10
+    signed char isItemShown;  // 10  src: GUESS (low)
 };
 }
 struct Inventory3DManager;
@@ -489,7 +489,7 @@ namespace {
 // Struct_140901360_owner: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_140901360_owner {
     unsigned char _pad_0[0x30];
-    void* unk30;  // 30
+    void* itemList;  // 30  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_140901360_owner) == 0x38, "Struct_140901360_owner layout");
 }
@@ -497,7 +497,7 @@ namespace {
 // Struct_140901360_self: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
 struct Struct_140901360_self {
     unsigned char _pad_0[0x18];
-    void* unk18;  // 18
+    void* itemMenuData;  // 18  src: GUESS (low)
     unsigned char _pad_20[0x8];
     void* state;  // 28  src: GUESS (low)
 };
@@ -510,7 +510,7 @@ namespace {
 // Struct_140901840_args: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_140901840_args {
     unsigned char _pad_0[0x8];
-    unsigned int unk08;  // 08
+    unsigned int valueType;  // 08  src: GUESS (medium)
     unsigned char _pad_C[0x4];
 };
 static_assert(sizeof(Struct_140901840_args) == 0x10, "Struct_140901840_args layout");
@@ -519,7 +519,7 @@ namespace {
 // Struct_140901840_v3: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_140901840_v3 {
     unsigned char _pad_0[0x9C];
-    unsigned int unk9C;  // 9C
+    unsigned int vendorGold;  // 9C  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_140901840_v3) == 0xA0, "Struct_140901840_v3 layout");
 }
@@ -1199,11 +1199,11 @@ void BarterMenu::UpdateItem3D() {
     SKD_FN(140901360);
     Struct_140901360_self* obj /* src: GUESS (medium) */ = (Struct_140901360_self*)this;
     Struct_140901360_self* self = obj;  // src: GUESS (medium)
-    Struct_140901360_owner* owner = (Struct_140901360_owner*)self->unk18;  // src: GUESS (low)
+    Struct_140901360_owner* owner = (Struct_140901360_owner*)self->itemMenuData;  // src: GUESS (low)
     if (owner) {
         char* state = (char*)self->state;  // src: GUESS (low)
-        if (((Struct_140901360_unk28*)state)->unk10) {
-            Struct_140901360* item = (Struct_140901360*)ItemList_GetSelectedItem((ItemList*)owner->unk30);  // src: GUESS (low)
+        if (((Struct_140901360_unk28*)state)->isItemShown) {
+            Struct_140901360* item = (Struct_140901360*)ItemList_GetSelectedItem((ItemList*)owner->itemList);  // src: GUESS (low)
             if (item) {
                 if (item->inventoryEntry)
                     Inventory3DManager_LoadInventoryItem_3ddd0(g_pInventory3DManager, (InventoryEntryData*)item->inventoryEntry);  // retail rdx = item->+8
@@ -1226,7 +1226,7 @@ void BarterMenu::GetRawDealWarningString() {
     if (delegateArgs->_numArgs != 1)
         return;
     Struct_140901840_args* args = (Struct_140901840_args*)delegateArgs->_args;
-    if ((args->unk08 & 0x8F) != 3)
+    if ((args->valueType & 0x8F) != 3)
         return;
 
     BSString str;
@@ -1236,7 +1236,7 @@ void BarterMenu::GetRawDealWarningString() {
         &str,
         sNotEnoughVendorGold,
         (unsigned int)(int)delegateArgs->_args->unk10,
-        vendor->unk9C);
+        vendor->vendorGold);
 
     {
         const char* s = str.c_str();

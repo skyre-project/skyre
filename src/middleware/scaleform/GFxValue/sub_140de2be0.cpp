@@ -11,9 +11,9 @@ namespace {
 // Struct_140de2be0_a1: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
 struct Struct_140de2be0_a1 {
     unsigned char _pad_0[0x54];
-    float unk54;                        // 54
-    float unk58;                        // 58
-    int unk5C;                          // 5C
+    float blurX;                        // 54  src: GUESS (medium)
+    float blurY;                        // 58  src: GUESS (medium)
+    int quality;                          // 5C  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_140de2be0_a1) == 0x60, "Struct_140de2be0_a1 layout");
 }
@@ -30,17 +30,17 @@ extern "C" char sub_140de2be0(Struct_140de2be0_a1* self, GASEnvironment* environ
 
     if (strcmp(name, "blurX") == 0) {
         double v = GASValue_ToNumber((Val*)value, (char*)environment);
-        self->unk54 = v;
+        self->blurX = v;
         return 1;
     }
     if (strcmp(name, "blurY") == 0) {
         double v = GASValue_ToNumber((Val*)value, (char*)environment);
-        self->unk58 = v;
+        self->blurY = v;
         return 1;
     }
     if (strcmp(name, "quality") == 0) {
         double v = GASValue_ToNumber((Val*)value, (char*)environment);
-        self->unk5C = (int16_t)(int)v;
+        self->quality = (int16_t)(int)v;
         return 1;
     }
     return GASObject_SetMember((char*)self, (char*)environment, (long long*)string, (char*)value, (char*)flags);

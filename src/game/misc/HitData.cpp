@@ -310,7 +310,7 @@ struct Struct_1407efa20_self {
     unsigned long long targetedLimbDamage;           // 58  src: GUESS (low) (field of HitData)
     unsigned long long resistedPhysicalDamage;           // 60  src: GUESS (low) (field of HitData)
     unsigned int stagger;                 // 68  src: GUESS (low) (field of HitData)
-    unsigned int unk6C;                 // 6C
+    unsigned int skillLevel;                 // 6C  src: GUESS (low) (field of HitData)
     unsigned long long sneakAttackBonus;           // 70  src: GUESS (low) (field of HitData)
     unsigned int pushBack;                 // 78  src: GUESS (low) (field of HitData)
     unsigned char reflectedDamage[0x8];           // 7C  src: GUESS (low) (field of HitData)
@@ -368,7 +368,7 @@ struct Struct_1407f08a0_dst {
     unsigned int resistedPhysicalDamage;                 // 60  src: GUESS (low) (field of HitData)
     unsigned int resistedTypedDamage;                 // 64  src: GUESS (low) (field of HitData)
     unsigned int stagger;                 // 68  src: GUESS (low) (field of HitData)
-    unsigned int unk6C;                 // 6C
+    unsigned int skillLevel;                 // 6C  src: GUESS (low) (field of HitData)
     unsigned int sneakAttackBonus;                 // 70  src: GUESS (low) (field of HitData)
     unsigned int bonusHealthDamageMult;                 // 74  src: GUESS (low) (field of HitData)
     unsigned int pushBack;                 // 78  src: GUESS (low) (field of HitData)
@@ -1118,7 +1118,7 @@ void HitData::ClearData() {
     self->unk14 = g_HighProcessData_ctor_float_2;
     _ReadWriteBarrier();
     self->weapon = 0;
-    self->unk6C = 0x3F800000U;
+    self->skillLevel = 0x3F800000U;
     _ReadWriteBarrier();
     self->criticalEffect = 0;
     self->attackDataSpell = 0;
@@ -1205,7 +1205,7 @@ void HitData::Copy(unsigned int* src /* src: GUESS (high) */) {
     dst->unk10 = src[4];
     dst->unk14 = src[5];
     *(unsigned long long*)((unsigned int*)dst + 0xc) = (*(unsigned long long*)&((HitData*)src)->weapon);
-    dst->unk6C = src[0x1b];
+    dst->skillLevel = src[0x1b];
     *(unsigned long long*)((unsigned int*)dst + 0xe) = (*(unsigned long long*)&((HitData*)src)->criticalEffect);
     *(unsigned long long*)((unsigned int*)dst + 0x10) = (*(unsigned long long*)&((HitData*)src)->attackDataSpell);
     *(unsigned long long*)((unsigned int*)dst + 0x12) = (*(unsigned long long*)&((HitData*)src)->VATSCommand);

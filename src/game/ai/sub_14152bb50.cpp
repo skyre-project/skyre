@@ -9,9 +9,9 @@ struct Struct_14152bb50_self {
     unsigned char _pad_0[0x10];
     void* unk10;  // 10
     unsigned char _pad_18[0x18];
-    void* unk30;  // 30
+    void* cullingProcess;  // 30  src: GUESS (medium)
     unsigned char _pad_38[0x10];
-    void* unk48;  // 48
+    void* objects;  // 48  src: GUESS (low)
     unsigned char _pad_50[0x11];
     char unk61;  // 61
     unsigned char _pad_62[0x6];
@@ -44,8 +44,8 @@ __forceinline TagScope::~TagScope() {
 
 extern "C" void* sub_14152bb50(Struct_14152bb50_self* self /* src: GUESS (medium) */) throw(...) {
     TagScope tagScope(0x20);  // src: GUESS (high) scope tag 0x20 set for the callee's duration
-    void* result = BSCullingProcess_ProcessObjectArray(self->unk30,
-                                                       self->unk48,
+    void* result = BSCullingProcess_ProcessObjectArray(self->cullingProcess,
+                                                       self->objects,
                                                        self->unk10,
                                                        (unsigned char)self->unk61,
                                                        0);  // src: GUESS (medium) result is the callee's return value

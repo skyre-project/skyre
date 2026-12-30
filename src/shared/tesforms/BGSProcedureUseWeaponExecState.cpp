@@ -20,9 +20,9 @@ namespace {
 // Struct_140493c80_mgr: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_140493c80_mgr {
     unsigned char _pad_0[0xC];
-    unsigned int unk0C;  // 0C
+    unsigned int capacity;  // 0C  src: GUESS (medium)
     unsigned char _pad_10[0x8];
-    void* unk18;  // 18
+    void* sentinel;  // 18  src: GUESS (medium)
     unsigned char _pad_20[0x180];
     void* entries;  // 1A0  src: GUESS (low)
 };
@@ -303,11 +303,11 @@ void BGSProcedureUseWeaponExecState::LoadGame(BGSLoadGameBuffer* stream /* src: 
         BSCRC32_CRC_8Bytes(&hash, key.data);
         TableEntry* entries = (TableEntry*)mgr->entries;  // src: GUESS (medium)
         if (entries) {
-            TableEntry* e = &entries[hash & (mgr->unk0C - 1)];  // src: GUESS (medium)
+            TableEntry* e = &entries[hash & (mgr->capacity - 1)];  // src: GUESS (medium)
             if (e->next) {
                 while (e->key != key.data) {
                     e = e->next;
-                    if (e == (TableEntry*)mgr->unk18)
+                    if (e == (TableEntry*)mgr->sentinel)
                         goto load_first;
                 }
                 if (e->val)
@@ -330,11 +330,11 @@ void BGSProcedureUseWeaponExecState::LoadGame(BGSLoadGameBuffer* stream /* src: 
         BSCRC32_CRC_8Bytes(&hash, key.data);
         TableEntry* entries = (TableEntry*)mgr->entries;  // src: GUESS (medium)
         if (entries) {
-            TableEntry* e = &entries[hash & (mgr->unk0C - 1)];  // src: GUESS (medium)
+            TableEntry* e = &entries[hash & (mgr->capacity - 1)];  // src: GUESS (medium)
             if (e->next) {
                 while (e->key != key.data) {
                     e = e->next;
-                    if (e == (TableEntry*)mgr->unk18)
+                    if (e == (TableEntry*)mgr->sentinel)
                         goto load_second;
                 }
                 if (e->val)

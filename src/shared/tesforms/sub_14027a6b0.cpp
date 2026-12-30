@@ -17,7 +17,7 @@ namespace {
 // Struct_14027a6b0_slot: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_14027a6b0_slot {
     unsigned char _pad_0[0x10];
-    long long unk10;  // 10
+    long long next;  // 10  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_14027a6b0_slot) == 0x18, "Struct_14027a6b0_slot layout");
 }
@@ -50,9 +50,9 @@ extern "C" long long sub_14027a6b0(Opaque_14027a6b0_arg1* arg1 /* src: GUESS (lo
             do {
                 --remaining;
                 // release slot payload only if it is live (non-zero at +0x10)
-                if (slot->unk10) {
+                if (slot->next) {
                     EmptyFunction_7ade0(slot, ((Struct_14027a6b0_slot_2*)slot)->unk08);
-                    slot->unk10 = 0;
+                    slot->next = 0;
                 }
                 ++slot;
             } while (remaining);

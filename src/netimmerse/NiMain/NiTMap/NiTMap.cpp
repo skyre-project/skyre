@@ -21,7 +21,7 @@ namespace {
 struct Struct_1401d6720_self {
     char* unk00;  // 00
     unsigned char _pad_8[0x8];
-    char* unk10;  // 10
+    char* buckets;  // 10  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_1401d6720_self) == 0x18, "Struct_1401d6720_self layout");
 }
@@ -31,7 +31,7 @@ namespace {
 struct Struct_1401de390_obj {
     void* unk00;  // 00
     unsigned char _pad_8[0x8];
-    char* unk10;  // 10
+    char* buckets;  // 10  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_1401de390_obj) == 0x18, "Struct_1401de390_obj layout");
 }
@@ -41,7 +41,7 @@ namespace {
 struct Struct_1402161d0_self {
     void* unk00;  // 00
     unsigned char _pad_8[0x8];
-    char* unk10;  // 10
+    char* buckets;  // 10  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_1402161d0_self) == 0x18, "Struct_1402161d0_self layout");
 }
@@ -51,7 +51,7 @@ namespace {
 struct Struct_1402f8d10_self {
     void* unk00;  // 00
     unsigned char _pad_8[0x8];
-    char* unk10;  // 10
+    char* buckets;  // 10  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_1402f8d10_self) == 0x18, "Struct_1402f8d10_self layout");
 }
@@ -61,7 +61,7 @@ namespace {
 struct Struct_14038c3f0_self {
     void* unk00;  // 00
     unsigned char _pad_8[0x8];
-    char* unk10;  // 10
+    char* buckets;  // 10  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_14038c3f0_self) == 0x18, "Struct_14038c3f0_self layout");
 }
@@ -71,7 +71,7 @@ namespace {
 struct Struct_1407693c0_base {
     char* unk00;  // 00
     unsigned char _pad_8[0x8];
-    char* unk10;  // 10
+    char* buckets;  // 10  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_1407693c0_base) == 0x18, "Struct_1407693c0_base layout");
 }
@@ -204,7 +204,7 @@ NiTMap* NiTMap::DeletingDtor_BSPointerHandle(unsigned int flags /* src: GUESS (h
     NiTMapBase_RemoveAll_d6f00((void**)self);
     self->unk00 = NiTMapBase_20_6_int_vftable;
     NiTMapBase_RemoveAll_d6f00((void**)self);
-    crt_NiFree(self->unk10);
+    crt_NiFree(self->buckets);
     if (flags & 1) {
         // bit 0 set: also free the object itself (size 0x20)
         operator_delete_sized(self, 0x20);
@@ -235,7 +235,7 @@ void* NiTMap::DeletingDtor_TESForm(unsigned int flags /* src: GUESS (medium) */)
         NiTMapBase_DFALL_TESForm_ptr64_bool_RemoveAll((void**)obj);  // src: GUESS (low)
         obj->unk00 = NiTMapBase_DFALL_NiTMapItem_TESForm_Ptr_bool_TESForm_Ptr_bool_vftable;
         NiTMapBase_DFALL_TESForm_ptr64_bool_RemoveAll((void**)obj);  // src: GUESS (low)
-        crt_NiFree(obj->unk10);  // src: GUESS (low)
+        crt_NiFree(obj->buckets);  // src: GUESS (low)
         if ((flags & 1) != 0)
             operator_delete_sized(obj, 0x20);  // bit 0 requests the sized free
     } catch (...) {
@@ -282,7 +282,7 @@ NiTMap* NiTMap::DeletingDtor_NiTexture(unsigned int freeFlag /* src: GUESS (medi
     self->unk00 = NiTMapBase_DFALL_NiTMapItem_NiTexture_Ptr_bool_NiTexture_Ptr_bool_vftable;
     NiTMap_RemoveAll_168f0((char*)self);
     // free the bucket buffer at self+0x10
-    crt_NiFree(self->unk10);
+    crt_NiFree(self->buckets);
     // bit 0 of the flag requests delete(this) (size 0x20)
     if ((freeFlag & 1) != 0)
         operator_delete_sized(self, 0x20);
@@ -422,7 +422,7 @@ NiTMap* NiTMap::DeletingDtor_TESObjectREFR_TESObjectREFR(unsigned int flag /* sr
     NiTMap_RemoveAll_fbbf0((char*)self);
     self->unk00 = NiTMapBase_BSUntypedPointerHandle_20_6_vftable_3;
     NiTMap_RemoveAll_fbbf0((char*)self);
-    crt_NiFree(self->unk10);
+    crt_NiFree(self->buckets);
     // bit 0 of flag means the caller asked for the object to be freed
     if (flag & 1)
         operator_delete_sized(self, 0x20);
@@ -456,7 +456,7 @@ NiTMap* NiTMap::DeletingDtor_UChar(unsigned int flags /* src: GUESS (medium) */)
         self->unk00 = NiTMapBase_DFALL_NiTMapItem_char_bool_char_bool_vftable;
         NiTPointerMap_RemoveAll_8c780((char*)self);  // src: GUESS (low)
         // free the member at +0x10
-        crt_NiFree(self->unk10);  // src: GUESS (low)
+        crt_NiFree(self->buckets);  // src: GUESS (low)
         // bit0 of flags requests the deleting-destructor path
         if ((flags & 1) != 0)
             operator_delete_sized(self, 0x20);
@@ -546,7 +546,7 @@ NiTMap* NiTMap::DeletingDtor_UInt(unsigned int deleteFlags /* src: GUESS (medium
     base->unk00 = NiTMapBase_DFALL_NiTMapItem_int_char_int_char_vftable;
     NiTMapBase_DFALL_unsigned_int_unsigned_char_RemoveAll((char*)base);
     // release the +0x10 member
-    crt_NiFree(base->unk10);
+    crt_NiFree(base->buckets);
     // bit 0 requests freeing the object itself (sized delete of 0x20 bytes)
     if ((deleteFlags & 1) != 0)
         operator_delete_sized(base, 0x20);

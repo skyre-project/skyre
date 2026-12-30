@@ -42,7 +42,7 @@ namespace {
 // Struct_141493250_obj: the fields this code uses; src: SHAPE (1 accesses, class not known)
 struct Struct_141493250_obj {
     unsigned char _pad_0[0x8];
-    unsigned char unk08[0x8];  // 08
+    unsigned char refCount[0x8];  // 08  src: GUESS (medium)
 };
 }
 
@@ -73,7 +73,7 @@ namespace {
 // Struct_141493250_cursorG: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_141493250_cursorG {
     unsigned char _pad_0[0x8];
-    unsigned int unk08;  // 08
+    unsigned int countAndOffset;  // 08  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_141493250_cursorG) == 0xC, "Struct_141493250_cursorG layout");
 }
@@ -138,14 +138,14 @@ namespace {
 // Struct_141492470_newObj: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_141492470_newObj {
     unsigned char _pad_0[0x8];
-    unsigned char unk08[0x8];  // 08  src: SHAPE (embedded object: address only)
+    unsigned char refCount[0x8];  // 08  src: SHAPE (embedded object: address only); name src: GUESS (medium)
 };
 static_assert(sizeof(Struct_141492470_newObj) == 0x10, "Struct_141492470_newObj layout");
 }
 namespace {
 // Struct_141492470_handleKey: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_141492470_handleKey {
-    void* unk00;  // 00
+    void* name;  // 00  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_141492470_handleKey) == 0x8, "Struct_141492470_handleKey layout");
 }
@@ -418,7 +418,7 @@ unsigned long long BSScript__ObjectTypeInfo::ReleaseData(char keepLive /* src: G
                 do {
                     next = (U64*)*n;
                     U64 obj = n[1];
-                    if (obj && _InterlockedExchangeAdd((volatile long*)&((Struct_141493250_obj*)obj)->unk08[0], -1) == 1)
+                    if (obj && _InterlockedExchangeAdd((volatile long*)&((Struct_141493250_obj*)obj)->refCount[0], -1) == 1)
                         ((PolymorphicObject*)obj)->DeletingDtor(1);
                     operator_delete_sized(n, 0x10);
                     n = next;
@@ -504,8 +504,8 @@ unsigned long long BSScript__ObjectTypeInfo::ReleaseData(char keepLive /* src: G
         U64 endG = cursorG + 0x10 * (((U64)emptyCount >> 11) & 0x7F);  // src: GUESS (low) end of G groups
         if (cursorG < endG) {
             do {
-                U64* members = (U64*)(cursorG + ((U64)((Struct_141493250_cursorG*)cursorG)->unk08 >> 9));  // src: GUESS (low) group member refs
-                U64* e = &members[((Struct_141493250_cursorG*)cursorG)->unk08 & 0x1FF];  // src: GUESS (low)
+                U64* members = (U64*)(cursorG + ((U64)((Struct_141493250_cursorG*)cursorG)->countAndOffset >> 9));  // src: GUESS (low) group member refs
+                U64* e = &members[((Struct_141493250_cursorG*)cursorG)->countAndOffset & 0x1FF];  // src: GUESS (low)
                 for (; members < e; ++members) {
                     COLLECT(*members, collected)
                     ReleaseObj(*members);
@@ -588,7 +588,7 @@ char BSScript__ObjectTypeInfo::GetStaticFunction(void* handleKey__p, void** outR
     unsigned flags = self_->packedLinkState & 3;  // src: GUESS (medium)
     // Hash-table path: taken for flags 3, or flags 2 when not strict.
     if (flags == 3 || (!strict && flags == 2)) {
-        void** entry = (void**)BSScript_ObjectTypeInfo_FindLinkedStaticFunction(self_, (const char*)handleKey->unk00);  // src: GUESS (medium)
+        void** entry = (void**)BSScript_ObjectTypeInfo_FindLinkedStaticFunction(self_, (const char*)handleKey->name);  // src: GUESS (medium)
         if (!entry)
             return 0;
         Struct_141492470_newObj* newObj = (Struct_141492470_newObj*)*entry;  // src: GUESS (medium)
@@ -596,9 +596,9 @@ char BSScript__ObjectTypeInfo::GetStaticFunction(void* handleKey__p, void** outR
         if (newObj != *outRef) {
             // Refcount swap: take a ref on the new object, drop the old one.
             if (newObj)
-                _InterlockedIncrement((volatile long*)newObj->unk08);
+                _InterlockedIncrement((volatile long*)newObj->refCount);
             *outRef = newObj;
-            if (oldObj && _InterlockedExchangeAdd((volatile long*)oldObj->unk08, -1) == 1)
+            if (oldObj && _InterlockedExchangeAdd((volatile long*)oldObj->refCount, -1) == 1)
                 ((PolymorphicObject*)oldObj)->DeletingDtor(1);
         }
         return 1;
@@ -613,7 +613,7 @@ char BSScript__ObjectTypeInfo::GetStaticFunction(void* handleKey__p, void** outR
     while (!match) {
         BSScript__IFunction* candidate = node->value;  // src: GUESS (medium)
         void* candKey = candidate->GetName();  // src: GUESS (medium)
-        if (*(void**)candKey == handleKey->unk00 &&
+        if (*(void**)candKey == handleKey->name &&
             candidate->GetIsStatic()) {
             match = candidate;
         } else {

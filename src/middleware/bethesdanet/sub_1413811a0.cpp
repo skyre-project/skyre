@@ -10,10 +10,10 @@ namespace {
 struct Struct_1413811a0_a1 {
     void* unk00;  // 00
     unsigned char _pad_8[0x21FB0];
-    unsigned char unk21FB8[0x1070];     // 21FB8  src: SHAPE (embedded object: address only)
-    void* unk23028;                     // 23028
-    void* unk23030;                     // 23030
-    unsigned long long unk23038;        // 23038
+    unsigned char jsonWriter[0x1070];     // 21FB8  src: SHAPE (embedded object: address only); name src: GUESS (medium)
+    void* callback;                     // 23028  src: GUESS (medium)
+    void* callbackDeleter;                     // 23030  src: GUESS (medium)
+    unsigned long long error;        // 23038  src: GUESS (low)
 };
 static_assert(sizeof(Struct_1413811a0_a1) == 0x23040, "Struct_1413811a0_a1 layout");
 }
@@ -105,15 +105,15 @@ extern "C" void* sub_1413811a0(
     bnet_Request_ctor_d39a0(req, 6, g_pszTelemetryEventsPath, 1, 0, 1);
     req->unk00 = vtbl_141aed4d8;
 
-    char* writer = (char*)&req->unk21FB8;
+    char* writer = (char*)&req->jsonWriter;
     JsonWriter_ctor_ffec0(writer);
 
     void** src = source;
-    req->unk23028 = src[0];
-    req->unk23030 = src[1];
+    req->callback = src[0];
+    req->callbackDeleter = src[1];
     src[0] = nullptr;
     src[1] = nullptr;
-    req->unk23038 = 0;
+    req->error = 0;
 
     bnet_Request_AddAgentHeader_81ab0(req);
 
@@ -131,14 +131,14 @@ extern "C" void* sub_1413811a0(
     }
 
     if (!eventType) {
-        Struct_1413811a0_p* p = (Struct_1413811a0_p*)req->unk23028;
+        Struct_1413811a0_p* p = (Struct_1413811a0_p*)req->callback;
         if (p->errorMessageLength == 0) {
             p->errorMessageLength = 0;
             p->errorMessageChars = 0;
             unsigned long long len = bnet_StringLength(str_TelemetryEventEventTypeInvalid);
             FixedString_Append_8baf0((char*)&p->errorMessage, str_TelemetryEventEventTypeInvalid, len);
         }
-        req->unk23038 = 0x1000000000001ULL;
+        req->error = 0x1000000000001ULL;
     } else {
         JsonWriter_BeginObject(writer);
         JsonWriter_BeginArray_Named(writer, str_events);

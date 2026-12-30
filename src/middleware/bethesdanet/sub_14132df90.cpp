@@ -7,7 +7,7 @@ namespace {
 // Struct_14132df90_a1: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_14132df90_a1 {
     unsigned char _pad_0[0x8];
-    char* unk08;  // 08
+    char* platform;  // 08  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_14132df90_a1) == 0x10, "Struct_14132df90_a1 layout");
 }
@@ -15,9 +15,9 @@ static_assert(sizeof(Struct_14132df90_a1) == 0x10, "Struct_14132df90_a1 layout")
 namespace {
 // Struct_14132df90_a2: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_14132df90_a2 {
-    char* unk00;  // 00
+    char* entries;  // 00  src: GUESS (medium)
     unsigned char _pad_8[0x8];
-    unsigned int unk10;  // 10
+    unsigned int entryCount;  // 10  src: GUESS (medium)
     unsigned char _pad_14[0x4];
 };
 static_assert(sizeof(Struct_14132df90_a2) == 0x18, "Struct_14132df90_a2 layout");
@@ -37,10 +37,10 @@ struct FuncImplNoAlloc {
 
 // locals: src: GUESS (confidence: medium) (named from their use)
 extern "C" unsigned sub_14132df90(Struct_14132df90_a1* self /* src: GUESS (medium) */, Struct_14132df90_a2* object /* src: GUESS (low) */) {
-    char* unk00 = object->unk00;
+    char* unk00 = object->entries;
     unsigned result = 2;
     if (unk00) {
-        unsigned unk10 = object->unk10;
+        unsigned unk10 = object->entryCount;
         if (unk10) {
             unsigned long long remaining = unk10;
             do {
@@ -50,9 +50,9 @@ extern "C" unsigned sub_14132df90(Struct_14132df90_a1* self /* src: GUESS (mediu
             } while (remaining);
         }
         BSTArrayHeapAllocator_Deallocate((void**)object);
-        object->unk10 = 0;
+        object->entryCount = 0;
     }
-    if (!BSPlatform_BSBethesdaPlatform_IsAvailable(self->unk08))
+    if (!BSPlatform_BSBethesdaPlatform_IsAvailable(self->platform))
         return 5;
     alignas(8) unsigned char f_ff[0x40];  // frame_fix: retail frame object v11 (f), class 25
     typedef FuncImplNoAlloc f_ff_t;

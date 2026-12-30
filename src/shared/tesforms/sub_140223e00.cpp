@@ -9,7 +9,7 @@ struct Struct_140223e00_record {
     unsigned char unk08;  // 08
     unsigned char _pad_9[0x3];
     unsigned char unk0C[0x4];           // 0C  src: SHAPE (embedded object: address only)
-    int unk10;                          // 10
+    int result;                          // 10  src: GUESS (low)
 };
 static_assert(sizeof(Struct_140223e00_record) == 0x14, "Struct_140223e00_record layout");
 }
@@ -22,5 +22,5 @@ extern "C" int sub_140223e00(NiNode* target /* src: GUESS (low) */) {
     *(long long*)((Struct_140223e00_record*)record)->unk0C = 0x13;
     ((Struct_140223e00_record*)record)->unk08 = 1;
     bhkWorld_DoObjectRec(target, (long long)record + 0x08 - 0x08 + 0x08 - 0x08 + 0x00 + (long long)0, (VisitFn)sub_140225f10);
-    return ((Struct_140223e00_record*)record)->unk10;
+    return ((Struct_140223e00_record*)record)->result;
 }

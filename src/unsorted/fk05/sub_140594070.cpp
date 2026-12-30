@@ -18,7 +18,7 @@ namespace {
 // Struct_140594070_ptr: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_140594070_ptr {
     unsigned char _pad_0[0x24];
-    unsigned int unk24;  // 24
+    unsigned int requestId;  // 24  src: GUESS (low)
 };
 static_assert(sizeof(Struct_140594070_ptr) == 0x28, "Struct_140594070_ptr layout");
 }
@@ -30,7 +30,7 @@ namespace {
 // Struct_140594070_entry: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_140594070_entry {
     unsigned char _pad_0[0x38];
-    void* unk38;  // 38
+    void* author;  // 38  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_140594070_entry) == 0x40, "Struct_140594070_entry layout");
 }
@@ -41,7 +41,7 @@ struct Struct_140594070_v3 {
     unsigned char _pad_0[0x18];
     int code;  // 18  src: GUESS (low)
     unsigned char _pad_1C[0x1C];
-    Struct_140594070_unk38_el* unk38;  // 38
+    Struct_140594070_unk38_el* entries;  // 38  src: GUESS (medium)
     unsigned char _pad_40[0x8];
     unsigned int count;  // 48  src: GUESS (low)
     unsigned char _pad_4C[0x4];
@@ -171,8 +171,8 @@ extern "C" bool sub_140594070(Opaque_140594070_a1* a1, ArgHolder holder /* src: 
         LocalArray arr;
         unsigned int count = payload->count;
         for (unsigned int i = 0; i < count; ++i) {
-            Struct_140594070_entry* entry = (Struct_140594070_entry*)(payload->unk38)[(uint64_t)i].unk00;
-            const char* str = (const char*)entry->unk38;
+            Struct_140594070_entry* entry = (Struct_140594070_entry*)(payload->entries)[(uint64_t)i].unk00;
+            const char* str = (const char*)entry->author;
             const char* s = str_Empty_19;
             if (str)
                 s = str;
@@ -187,7 +187,7 @@ extern "C" bool sub_140594070(Opaque_140594070_a1* a1, ArgHolder holder /* src: 
                 }
             }
         }
-        BSPlatform_NotifyUserContentEvent(0x29, &arr.data, ((Struct_140594070_ptr*)holder.ptr)->unk24, true);
+        BSPlatform_NotifyUserContentEvent(0x29, &arr.data, ((Struct_140594070_ptr*)holder.ptr)->requestId, true);
     }
     return isHandled;
 }

@@ -4,11 +4,11 @@
 namespace {
 // Struct_140823650_container: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
 struct Struct_140823650_container {
-    void* unk00;  // 00
+    void* entries;  // 00  src: GUESS (medium)
     unsigned char _pad_8[0x8];
     int count;  // 10  src: GUESS (low)
     unsigned char _pad_14[0x4];
-    int unk18;  // 18
+    int typeMask;  // 18  src: GUESS (medium)
     unsigned char _pad_1C[0x4];
 };
 static_assert(sizeof(Struct_140823650_container) == 0x20, "Struct_140823650_container layout");
@@ -16,12 +16,12 @@ static_assert(sizeof(Struct_140823650_container) == 0x20, "Struct_140823650_cont
 extern "C" float sub_140823650(Struct_140823650_container* container /* src: GUESS (medium) */, int flagMask /* src: GUESS (medium) */, int formType /* src: GUESS (medium) */) {
     bool mismatch = false;  // set when an object's type differs from formType (src: GUESS (low))
     float total = 0.0f;  // src: GUESS (medium)
-    if ((flagMask & container->unk18) == 0)
+    if ((flagMask & container->typeMask) == 0)
         return total;  // src: GUESS (low)
-    void** it = container->count ? (void**)container->unk00 : nullptr;  // src: GUESS (medium)
+    void** it = container->count ? (void**)container->entries : nullptr;  // src: GUESS (medium)
     for (;;) {
         unsigned count = container->count;  // src: GUESS (medium)
-        void** last = count ? ((void**)container->unk00) + count : nullptr;  // src: GUESS (medium)
+        void** last = count ? ((void**)container->entries) + count : nullptr;  // src: GUESS (medium)
         if (it == last)
             break;
         if ((flagMask & *(int*)(*(char**)it + 0x28)) == 0) {

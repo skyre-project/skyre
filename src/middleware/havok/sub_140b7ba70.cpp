@@ -7,9 +7,9 @@ namespace {
 // Struct_140b7ba70_a1: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_140b7ba70_a1 {
     unsigned char _pad_0[0x70];
-    unsigned char unk70[0x20];          // 70  src: SHAPE (embedded object: address only)
-    unsigned char unk90[0x20];          // 90  src: SHAPE (embedded object: address only)
-    unsigned char unkB0[0x8];           // B0  src: SHAPE (embedded object: address only)
+    unsigned char entityStorage[0x20];          // 70  src: SHAPE (embedded object: address only); name src: GUESS (medium)
+    unsigned char midphaseStorage[0x20];          // 90  src: SHAPE (embedded object: address only); name src: GUESS (medium)
+    unsigned char narrowphaseStorage[0x8];           // B0  src: SHAPE (embedded object: address only); name src: GUESS (medium)
 };
 static_assert(sizeof(Struct_140b7ba70_a1) == 0xB8, "Struct_140b7ba70_a1 layout");
 }
@@ -30,15 +30,15 @@ extern "C" hkpSimulationIsland* sub_140b7ba70(hkpSimulationIsland* self /* src: 
     self->actions.size = 0;
     self->actions.capacityAndFlags = 0x80000000u;
     self->timeOfDeactivation = 0xc1200000u;
-    self->entities.unk00 = ((Struct_140b7ba70_a1*)self)->unk70;
+    self->entities.unk00 = ((Struct_140b7ba70_a1*)self)->entityStorage;
     self->entities.unk08 = 0;
     *(uint32_t*)&self->entities.unk0C = 0x80000001u;
-    self->midphaseAgentTrack.unk08 = ((Struct_140b7ba70_a1*)self)->unk90;
+    self->midphaseAgentTrack.unk08 = ((Struct_140b7ba70_a1*)self)->midphaseStorage;
     self->midphaseAgentTrack.unk10 = 0;
     self->midphaseAgentTrack.unk14 = 0x80000001u;
     self->midphaseAgentTrack.unk00 = 0x3c0;
     self->midphaseAgentTrack.unk02 = 1;
-    self->narrowphaseAgentTrack.unk08 = ((Struct_140b7ba70_a1*)self)->unkB0;
+    self->narrowphaseAgentTrack.unk08 = ((Struct_140b7ba70_a1*)self)->narrowphaseStorage;
     self->narrowphaseAgentTrack.unk10 = 0;
     self->narrowphaseAgentTrack.unk14 = 0x80000001u;
     self->narrowphaseAgentTrack.unk00 = 0x3c0;

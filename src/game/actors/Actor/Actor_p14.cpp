@@ -117,7 +117,7 @@ static_assert(sizeof(Struct_1406aff70_IsHeadTurnedAside_interpolator) == 0x4C, "
 namespace {
 // Struct_1406b13d0_entry: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_1406b13d0_entry {
-    void* unk00;  // 00
+    void* graph;  // 00  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_1406b13d0_entry) == 0x8, "Struct_1406b13d0_entry layout");
 }
@@ -384,9 +384,9 @@ namespace {
 struct Struct_1406b6cb0_pkgData {
     unsigned char _pad_0[0x128];
     int furnIndex;                         // 128  src: GUESS (low)
-    unsigned char unk12C[0x4];          // 12C  src: SHAPE (embedded object: address only)
-    unsigned char unk130[0x10];         // 130  src: SHAPE (embedded object: address only)
-    char* unk140;                       // 140
+    unsigned char targetHandle[0x4];          // 12C  src: SHAPE (embedded object: address only); name src: GUESS (medium)
+    unsigned char targetPosition[0x10];         // 130  src: SHAPE (embedded object: address only); name src: GUESS (medium)
+    char* eventSource;                       // 140  src: GUESS (low)
 };
 static_assert(sizeof(Struct_1406b6cb0_pkgData) == 0x148, "Struct_1406b6cb0_pkgData layout");
 }
@@ -750,7 +750,7 @@ namespace {
 // Struct_1406c7080_data: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_1406c7080_data {
     unsigned char _pad_0[0x208];
-    unsigned char unk208[0x8];  // 208  src: SHAPE (embedded object: address only)
+    unsigned char actorValueMap[0x8];  // 208  src: SHAPE (embedded object: address only); name src: GUESS (medium)
 };
 static_assert(sizeof(Struct_1406c7080_data) == 0x210, "Struct_1406c7080_data layout");
 }
@@ -758,7 +758,7 @@ namespace {
 // Struct_1406c7080_ctx: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_1406c7080_ctx {
     unsigned char _pad_0[0xC];
-    float unk0C;  // 0C
+    float amount;  // 0C  src: GUESS (low)
 };
 static_assert(sizeof(Struct_1406c7080_ctx) == 0x10, "Struct_1406c7080_ctx layout");
 }
@@ -770,7 +770,7 @@ namespace {
 // Struct_1406c7160_data: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_1406c7160_data {
     unsigned char _pad_0[0x208];
-    unsigned char unk208[0x8];  // 208  src: SHAPE (embedded object: address only)
+    unsigned char actorValueMap[0x8];  // 208  src: SHAPE (embedded object: address only); name src: GUESS (medium)
 };
 static_assert(sizeof(Struct_1406c7160_data) == 0x210, "Struct_1406c7160_data layout");
 }
@@ -778,7 +778,7 @@ namespace {
 // Struct_1406c7160_data_2: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_1406c7160_data_2 {
     unsigned char _pad_0[0xC];
-    float unk0C;  // 0C
+    float amount;  // 0C  src: GUESS (low)
 };
 static_assert(sizeof(Struct_1406c7160_data_2) == 0x10, "Struct_1406c7160_data_2 layout");
 }
@@ -898,14 +898,14 @@ bool Actor::CanPlayAnimationGraphAction() {
                     char* base = (*(int*)&obj->graphs.capacity) < 0 ? (char*)&obj->graphs.data : (char*)obj->graphs.data;
                     Struct_1406b13d0_entry* entry = ARRAY_ELEMENT(Struct_1406b13d0_entry, base, idx);
                     FixedStrings* syncVarName = FixedStrings_GetSingleton();
-                    BShkbAnimationGraph_GetGraphVariableBool((char*)entry->unk00, (unsigned long long*)(&syncVarName->bIsSynced), &variableFound, 0);
+                    BShkbAnimationGraph_GetGraphVariableBool((char*)entry->graph, (unsigned long long*)(&syncVarName->bIsSynced), &variableFound, 0);
                     // fall through to the next graph variable until one is found
                     if (!variableFound) {
                         FixedStrings* speedVarName = FixedStrings_GetSingleton();
-                        BShkbAnimationGraph_GetGraphVariableBool((char*)entry->unk00, (unsigned long long*)(&speedVarName->bSpeedSynced), &variableFound, 0);
+                        BShkbAnimationGraph_GetGraphVariableBool((char*)entry->graph, (unsigned long long*)(&speedVarName->bSpeedSynced), &variableFound, 0);
                         if (!variableFound) {
                             FixedStrings* interpVarName = FixedStrings_GetSingleton();
-                            BShkbAnimationGraph_GetGraphVariableBool((char*)entry->unk00, (unsigned long long*)(&interpVarName->bDisableInterp), &variableFound, 0);
+                            BShkbAnimationGraph_GetGraphVariableBool((char*)entry->graph, (unsigned long long*)(&interpVarName->bDisableInterp), &variableFound, 0);
                         }
                     }
                 }
@@ -1607,10 +1607,10 @@ void Actor::StartFlightActionEntry() {
             Opaque_1406b6cb0_actionTarget* actionTarget = (Opaque_1406b6cb0_actionTarget*)(((BGSDefaultObjectManager*)defaultObjMgr)->objectInit[furnIndex] ? ((BGSDefaultObjectManager*)defaultObjMgr)->objects[furnIndex] : nullptr);  // src: GUESS (low)
 
             TESActionDataWrap actionData(0, (char*)this, (void*)actionTarget);
-            BSFixedString_assign_b11e0(&actionData.str1.data, (char**)(pkgData->unk140 + 0x50));
+            BSFixedString_assign_b11e0(&actionData.str1.data, (char**)(pkgData->eventSource + 0x50));
 
             RefGuard_1406b6cb0 ref;
-            ((bool (*)(unsigned* handle, char** out))BSPointerHandleManagerInterface_GetSmartPointer_7ed00)((unsigned*)&pkgData->unk12C, &ref.p);
+            ((bool (*)(unsigned* handle, char** out))BSPointerHandleManagerInterface_GetSmartPointer_7ed00)((unsigned*)&pkgData->targetHandle, &ref.p);
             TESObjectREFR* target = (TESObjectREFR*)ref.p;  // src: GUESS (medium)
 
             float rot1[3];
@@ -1636,7 +1636,7 @@ void Actor::StartFlightActionEntry() {
                 float angle = BSPathingGoal_GetZAngle((float*)(pkg.p + 0x48), (float*)(pkg.p + 0x58));
                 *(unsigned long long*)&rot2[0] = 0;
                 rot2[2] = angle;
-                pos = &pkgData->unk130;
+                pos = &pkgData->targetPosition;
                 rot = rot2;
             }
 
@@ -2045,9 +2045,9 @@ void Actor::ApplyActorValueDelta_1406c7080(unsigned int kind /* src: GUESS (medi
     ActorValueOwner* subObj = &static_cast<ActorValueOwner&>(*this);  // src: GUESS (low)
     float baseDelta = (*(float (**)(void*))(*(char**)subObj + 8))(subObj);  // src: GUESS (low)
     float accum = 0.0f;  // src: GUESS (low)
-    ActorValueStorage_GetBaseValueAt(((Struct_1406c7080_data*)ctx->data)->unk208, ctx->capacity, &accum);
-    float adjusted = accum + ((Struct_1406c7080_ctx*)ctx)->unk0C;  // src: GUESS (low)
-    ActorValueMap_SetValue(((Struct_1406c7080_data*)ctx->data)->unk208, ctx->capacity, adjusted);
+    ActorValueStorage_GetBaseValueAt(((Struct_1406c7080_data*)ctx->data)->actorValueMap, ctx->capacity, &accum);
+    float adjusted = accum + ((Struct_1406c7080_ctx*)ctx)->amount;  // src: GUESS (low)
+    ActorValueMap_SetValue(((Struct_1406c7080_data*)ctx->data)->actorValueMap, ctx->capacity, adjusted);
     adjusted = adjusted - accum;
     this->UpdateActorValueDependents(kind);
     if (adjusted != 0.0f)
@@ -2063,9 +2063,9 @@ void Actor::ProcessValueChange(unsigned int kind /* src: GUESS (medium) */, clib
     float ownerValue = (*(float (**)(char*))(*(char**)&static_cast<ActorValueOwner&>(*this) + 8))((char*)&static_cast<ActorValueOwner&>(*this));  // src: GUESS (low)
     unsigned int count = data->capacity;  // src: GUESS (medium)
     float prevValue = 0.0f;  // src: GUESS (medium)
-    ActorValueStorage_GetBaseValueAt(((Struct_1406c7160_data*)data->data)->unk208, count, &prevValue);
-    ActorValueMap_SetValue(((Struct_1406c7160_data*)data->data)->unk208, data->capacity, ((Struct_1406c7160_data_2*)data)->unk0C);
-    float delta = ((Struct_1406c7160_data_2*)data)->unk0C - prevValue;  // src: GUESS (medium)
+    ActorValueStorage_GetBaseValueAt(((Struct_1406c7160_data*)data->data)->actorValueMap, count, &prevValue);
+    ActorValueMap_SetValue(((Struct_1406c7160_data*)data->data)->actorValueMap, data->capacity, ((Struct_1406c7160_data_2*)data)->amount);
+    float delta = ((Struct_1406c7160_data_2*)data)->amount - prevValue;  // src: GUESS (medium)
     this->UpdateActorValueDependents(kind);
     if (delta != 0.0f)
         this->OnActorValueModified(kind, ownerValue, delta, (Opaque_1406c54c0_extra*)extra);

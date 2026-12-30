@@ -20,7 +20,7 @@ namespace {
 // Struct_1402a2940_entry: the fields this code uses; src: SHAPE (2 accesses, class not known)
 struct Struct_1402a2940_entry {
     unsigned char _pad_0[0x8];
-    unsigned long long unk08;  // 08
+    unsigned long long next;  // 08  src: GUESS (medium)
 };
 }
 
@@ -136,7 +136,7 @@ struct Struct_1402a1950_node;
 namespace {
 // Struct_1402a1950_node: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_1402a1950_node {
-    unsigned int unk00;  // 00
+    unsigned int key;  // 00  src: GUESS (medium)
     unsigned char _pad_4[0xC];
     Struct_1402a1950_node* next;  // 10  src: GUESS (medium)
 };
@@ -146,9 +146,9 @@ namespace {
 // Struct_1402a1950_self: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
 struct Struct_1402a1950_self {
     unsigned char _pad_0[0x14];
-    int unk14;  // 14
+    int capacity;  // 14  src: GUESS (medium)
     unsigned char _pad_18[0x8];
-    void* unk20;  // 20
+    void* sentinel;  // 20  src: GUESS (medium)
     unsigned char _pad_28[0x8];
     void* bucketArray;  // 30  src: GUESS (low)
 };
@@ -220,8 +220,8 @@ namespace {
 // Struct_1402a2700_self: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_1402a2700_self {
     unsigned char _pad_0[0x14];
-    unsigned int unk14;                 // 14
-    unsigned int unk18;                 // 18
+    unsigned int finishedCount;                 // 14  src: GUESS (low)
+    unsigned int queuedCount;                 // 18  src: GUESS (low)
     unsigned char _pad_1C[0x4];
 };
 static_assert(sizeof(Struct_1402a2700_self) == 0x20, "Struct_1402a2700_self layout");
@@ -232,7 +232,7 @@ namespace {
 // Struct_1402a2940_obj: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_1402a2940_obj {
     void* unk00;                        // 00
-    int unk08;                          // 08
+    int refCount;                          // 08  src: GUESS (medium)
     unsigned char _pad_C[0x4];
 };
 static_assert(sizeof(Struct_1402a2940_obj) == 0x10, "Struct_1402a2940_obj layout");
@@ -471,9 +471,9 @@ __int64 ExteriorCellLoader::CellIsQueued(short keyHi /* src: GUESS (medium) */, 
     char* bucketArray = (char*)self->bucketArray;  // src: GUESS (medium)
     unsigned char found = 0;  // src: GUESS (high)
     if (bucketArray) {
-        Struct_1402a1950_node* node = (Struct_1402a1950_node*)(bucketArray + 0x18ULL * (bucket & (unsigned)(self->unk14 - 1)));  // src: GUESS (medium)
-        for (bool atEnd = node->next == nullptr; !atEnd; atEnd = (char*)node == (char*)self->unk20) {  // src: GUESS (medium)
-            if (node->unk00 == key) {
+        Struct_1402a1950_node* node = (Struct_1402a1950_node*)(bucketArray + 0x18ULL * (bucket & (unsigned)(self->capacity - 1)));  // src: GUESS (medium)
+        for (bool atEnd = node->next == nullptr; !atEnd; atEnd = (char*)node == (char*)self->sentinel) {  // src: GUESS (medium)
+            if (node->key == key) {
                 found = 1;
                 break;
             }
@@ -533,10 +533,10 @@ long long ExteriorCellLoader::FinishLoadingAllQueuedCells() {
     SKD_FN(1402a2700);
     Struct_1402a2700_self* self /* src: GUESS (medium) */ = (Struct_1402a2700_self*)this;
     // Poll the counter at +0x14 until it matches +0x18, pumping the IO queue each pass.
-    unsigned int cur = self->unk14;  // src: GUESS (low)
-    while (cur != self->unk18) {
+    unsigned int cur = self->finishedCount;  // src: GUESS (low)
+    while (cur != self->queuedCount) {
         pIOManager->LoadQueuedPriority(0);
-        cur = self->unk14;
+        cur = self->finishedCount;
     }
     return (long long)cur;
 }
@@ -581,13 +581,13 @@ void ExteriorCellLoader::ClearData() {
             unsigned long long* entry = entries + 1;  // src: GUESS (medium)
             do {
                 --count;
-                if (((Struct_1402a2940_entry*)entry)->unk08) {
+                if (((Struct_1402a2940_entry*)entry)->next) {
                     BSTaskManager_CancelTask((BSTaskManager*)pIOManager, (BSTask*)*entry, 0, 0);
-                    ((Struct_1402a2940_entry*)entry)->unk08 = 0;
+                    ((Struct_1402a2940_entry*)entry)->next = 0;
                     Struct_1402a2940_obj* obj = (Struct_1402a2940_obj*)*entry;  // src: GUESS (medium)
                     if (obj) {
                         // Drop one reference; free through the vtable when it was the last.
-                        if (_InterlockedExchangeAdd((volatile long*)&obj->unk08, -1) == 1) {
+                        if (_InterlockedExchangeAdd((volatile long*)&obj->refCount, -1) == 1) {
                             void** vtbl = (void**)obj->unk00;  // src: GUESS (medium)
                             ((PolymorphicObject*)obj)->DeletingDtor(1);
                         }

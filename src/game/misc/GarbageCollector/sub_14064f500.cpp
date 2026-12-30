@@ -12,8 +12,8 @@ namespace {
 // Struct_14064f500_self: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
 struct Struct_14064f500_self {
     unsigned char _pad_0[0x68];
-    unsigned char unk68[0x10];          // 68
-    unsigned int unk78;                 // 78
+    unsigned char bipedAnims[0x10];          // 68  src: GUESS (medium)
+    unsigned int bipedAnimCount;                 // 78  src: GUESS (medium)
     unsigned char _pad_7C[0x4];
 };
 static_assert(sizeof(Struct_14064f500_self) == 0x80, "Struct_14064f500_self layout");
@@ -42,9 +42,9 @@ struct AllocFunctor {
 }
 
 extern "C" unsigned sub_14064f500(Struct_14064f500_self* self) {
-    if (self->unk78 == 0) return 0;
-    unsigned last = self->unk78 - 1;  // src: GUESS (medium) (index of the last element)
-    PtrArray* arr = (PtrArray*)&self->unk68;  // src: GUESS (medium) (embedded BSTArray at +0x68)
+    if (self->bipedAnimCount == 0) return 0;
+    unsigned last = self->bipedAnimCount - 1;  // src: GUESS (medium) (index of the last element)
+    PtrArray* arr = (PtrArray*)&self->bipedAnims;  // src: GUESS (medium) (embedded BSTArray at +0x68)
     unsigned tail = arr->size - last - 1;  // src: GUESS (low) (elements after the popped slot)
     unsigned n = 1;  // src: GUESS (low) (number of slots removed)
     if (tail < n) n = tail;
@@ -55,7 +55,7 @@ extern "C" unsigned sub_14064f500(Struct_14064f500_self* self) {
     }
     BSTArrayBase_MoveItems(&arr->size, arr->data, last, arr->size - n, n, 8);
     --arr->size;
-    if (self->unk78 == 0) {
+    if (self->bipedAnimCount == 0) {
         // array became empty: shrink its storage
         try {
             AllocFunctor f;  // src: GUESS (high) (allocator functor passed to the shrink call)

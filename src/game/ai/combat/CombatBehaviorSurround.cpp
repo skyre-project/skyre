@@ -165,7 +165,7 @@ static_assert(sizeof(Struct_1408839f0_obj_unk00) == 0x18, "Struct_1408839f0_obj_
 namespace {
 // Struct_1408839f0_obj: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_1408839f0_obj {
-    Struct_1408839f0_obj_unk00* unk00;  // 00
+    Struct_1408839f0_obj_unk00* path;  // 00  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_1408839f0_obj) == 0x8, "Struct_1408839f0_obj layout");
 }
@@ -361,8 +361,8 @@ CombatBehaviorTreeNodeObject* CombatBehaviorSurround::Create() throw(...) {
 char CombatBehaviorSurround::Update() {
     SKD_FN(1408839f0);
     Struct_1408839f0_obj* obj /* src: GUESS (medium) */ = (Struct_1408839f0_obj*)this;
-    CombatPath_Update(obj->unk00);
-    int typeId = obj->unk00->unk14;  // src: GUESS (high) (type field at +0x14)
+    CombatPath_Update(obj->path);
+    int typeId = obj->path->unk14;  // src: GUESS (high) (type field at +0x14)
     if (typeId == 5) {
         Opaque_1408839f0_tlsObj* tlsObj = (Opaque_1408839f0_tlsObj*)TlsSlot6A0();  // src: GUESS (medium)
         ((void (*)(void* thread /* src: GUESS (low) */, void* flag /* src: GUESS (low) */))CombatBehaviorThread_SetStatus)(tlsObj, (char*)1);

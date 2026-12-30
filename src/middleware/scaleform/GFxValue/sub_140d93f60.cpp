@@ -13,9 +13,9 @@ struct Struct_140d93f60_record;
 
 struct Struct_140d93f60_owner {
     unsigned char _pad_0[0x118];
-    Struct_140d93f60_holder* unk118;  // 118
+    Struct_140d93f60_holder* documentView;  // 118  src: GUESS (medium)
 };
-static_assert(offsetof(Struct_140d93f60_owner, unk118) == 0x118, "Struct_140d93f60_owner.unk118");
+static_assert(offsetof(Struct_140d93f60_owner, documentView) == 0x118, "Struct_140d93f60_owner.unk118");
 
 struct Struct_140d93f60_holder {
     unsigned char _pad_0[0x180];
@@ -25,14 +25,14 @@ static_assert(offsetof(Struct_140d93f60_holder, unk180) == 0x180, "Struct_140d93
 
 struct Struct_140d93f60_record {
     unsigned char _pad_0[0x78];
-    unsigned int unk78;  // 78
+    unsigned int textColor;  // 78  src: GUESS (low)
 };
-static_assert(offsetof(Struct_140d93f60_record, unk78) == 0x78, "Struct_140d93f60_record.unk78");
+static_assert(offsetof(Struct_140d93f60_record, textColor) == 0x78, "Struct_140d93f60_record.unk78");
 }
 
 extern "C" unsigned long long sub_140d93f60(Struct_140d93f60_owner* self /* src: GUESS (high) */) {
-    Struct_140d93f60_record* record = self->unk118->unk180;
+    Struct_140d93f60_record* record = self->documentView->unk180;
     if (record)
-        return record->unk78;
+        return record->textColor;
     return 0xFF000000ULL;
 }

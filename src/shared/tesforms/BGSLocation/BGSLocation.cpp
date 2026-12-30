@@ -247,8 +247,8 @@ static_assert(sizeof(Struct_14029a6f0_cursor) == 0x10, "Struct_14029a6f0_cursor 
 namespace {
 // Struct_14029a870_e: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_14029a870_e {
-    void* unk00;                        // 00
-    unsigned int unk08;                 // 08
+    void* refType;                        // 00  src: GUESS (medium)
+    unsigned int refID;                 // 08  src: GUESS (medium)
     unsigned char _pad_C[0x4];
 };
 static_assert(sizeof(Struct_14029a870_e) == 0x10, "Struct_14029a870_e layout");
@@ -753,12 +753,12 @@ namespace {
 // Struct_14029b390_DAT_14207b690: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_14029b390_DAT_14207b690 {
     unsigned char _pad_0[0x4];
-    unsigned int unk04;                 // 04
-    unsigned int unk08;                 // 08
+    unsigned int capacity;                 // 04  src: GUESS (medium)
+    unsigned int freeCount;                 // 08  src: GUESS (medium)
     unsigned char _pad_C[0x4];
-    void* unk10;  // 10
+    void* sentinel;  // 10  src: GUESS (medium)
     unsigned char _pad_18[0x8];
-    void* unk20;  // 20
+    void* entries;  // 20  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_14029b390_DAT_14207b690) == 0x28, "Struct_14029b390_DAT_14207b690 layout");
 }
@@ -785,7 +785,7 @@ namespace {
 // Struct_14029b780_p: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_14029b780_p {
     unsigned char _pad_0[0x10];
-    void* unk10;  // 10
+    void* next;  // 10  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_14029b780_p) == 0x18, "Struct_14029b780_p layout");
 }
@@ -1395,9 +1395,9 @@ int BGSLocation::GetRefTypeFlagValueCount(void* key, int bit, unsigned char flag
         unsigned long off = 0;
         do {
             Struct_14029a870_e* e = (Struct_14029a870_e*)((char*)this->specialRefs.data + off);
-            if (e->unk00 == key && (checkSub6 == 0 || !BGSLocation_IsRefDisabled(e->unk08))) {
+            if (e->refType == key && (checkSub6 == 0 || !BGSLocation_IsRefDisabled(e->refID))) {
                 unsigned long long info = 0;
-                bool ok = BGSLocation_TryGetLocationPair(e->unk08, (int*)&info);
+                bool ok = BGSLocation_TryGetLocationPair(e->refID, (int*)&info);
                 bool b;
                 if (!ok) {
                     b = (flag4 == 0);
@@ -2016,11 +2016,11 @@ void BGSLocation::SetPluginLocData(unsigned* key /* src: GUESS (medium) */, int 
     } else {
         unsigned hash;  // src: GUESS (medium)
         BSCRC32_CRC_4Bytes(&hash, *key);
-        Entry* entries = (Entry*)((Struct_14029b390_DAT_14207b690*)g_BGSLocation_SetPluginLocData_data)->unk20;  // src: GUESS (medium)
+        Entry* entries = (Entry*)((Struct_14029b390_DAT_14207b690*)g_BGSLocation_SetPluginLocData_data)->entries;  // src: GUESS (medium)
         if (entries != 0) {
-            Entry* cur = entries + (hash & (((Struct_14029b390_DAT_14207b690*)g_BGSLocation_SetPluginLocData_data)->unk04 - 1));  // src: GUESS (medium)
+            Entry* cur = entries + (hash & (((Struct_14029b390_DAT_14207b690*)g_BGSLocation_SetPluginLocData_data)->capacity - 1));  // src: GUESS (medium)
             if (cur->next != 0) {
-                Entry* sentinel = (Entry*)((Struct_14029b390_DAT_14207b690*)g_BGSLocation_SetPluginLocData_data)->unk10;  // src: GUESS (medium)
+                Entry* sentinel = (Entry*)((Struct_14029b390_DAT_14207b690*)g_BGSLocation_SetPluginLocData_data)->sentinel;  // src: GUESS (medium)
                 Entry* prev = 0;  // src: GUESS (medium)
                 while (cur->key != *key) {
                     prev = cur;
@@ -2044,7 +2044,7 @@ void BGSLocation::SetPluginLocData(unsigned* key /* src: GUESS (medium) */, int 
                     }
                     succ->next = 0;
                 }
-                ++((Struct_14029b390_DAT_14207b690*)g_BGSLocation_SetPluginLocData_data)->unk08;  // free count
+                ++((Struct_14029b390_DAT_14207b690*)g_BGSLocation_SetPluginLocData_data)->freeCount;  // free count
             }
         }
     }
@@ -2068,9 +2068,9 @@ void BGSLocation::KillSDM() {
         if (cap) {
             do {
                 --count;
-                if (p->unk10) {
+                if (p->next) {
                     BSTScatterTableKernel_NoOpFunctor_9d040(p, ((Struct_14029b780_p_2*)p)->unk04);
-                    p->unk10 = 0;
+                    p->next = 0;
                 }
                 ++p;
             } while (count);

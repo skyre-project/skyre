@@ -8,7 +8,7 @@ namespace {
 struct Struct_14078f0d0_dst {
     unsigned char _pad_0[0xC];
     unsigned char unk0C[0xD4];          // 0C  src: SHAPE (embedded object: address only)
-    unsigned char unkE0[0x8];           // E0  src: SHAPE (embedded object: address only)
+    unsigned char recordFlags[0x8];           // E0  src: SHAPE (embedded object: address only); name src: GUESS (low)
 };
 static_assert(sizeof(Struct_14078f0d0_dst) == 0xE8, "Struct_14078f0d0_dst layout");
 }
@@ -38,14 +38,14 @@ extern "C" void* sub_14078f0d0(Struct_140399070* dst /* src: GUESS (medium) */, 
             versionResult = ((void* (*)(void*))(*(const BGSLoadGameBuffer_vtbl**)(loadBuffer))->GetVersion)(loadBuffer);
             // per-record flag is only read for version >= 0x4A
             if ((unsigned char)(unsigned long long)versionResult >= 0x4A)
-                loadBuffer->LoadDataEndian((char*)((Struct_14078f0d0_dst*)dst)->unkE0 + 4 * recordIndex, 4);
+                loadBuffer->LoadDataEndian((char*)((Struct_14078f0d0_dst*)dst)->recordFlags + 4 * recordIndex, 4);
             filledCount = recordCount;
             recordIndex = recordIndex + 1;
         } while (recordIndex < recordCount);
     }
     // pad the remaining slots up to 0x12 entries
     if (filledCount < 0x12) {
-        flagCursor = (char*)((Struct_14078f0d0_dst*)dst)->unkE0 + 4LL * filledCount;
+        flagCursor = (char*)((Struct_14078f0d0_dst*)dst)->recordFlags + 4LL * filledCount;
         recordCursor = (char*)&dst->unk10 + 0xCLL * filledCount;
         remaining = 0x12 - filledCount;
         do {

@@ -27,9 +27,9 @@ namespace {
 // Struct_1408222a0_entries: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
 struct Struct_1408222a0_entries {
     unsigned char _pad_0[0x8];
-    void* unk08;  // 08
+    void* entries;  // 08  src: GUESS (medium)
     unsigned char _pad_10[0x8];
-    unsigned int unk18;  // 18
+    unsigned int count;  // 18  src: GUESS (medium)
     unsigned char _pad_1C[0x4];
 };
 static_assert(sizeof(Struct_1408222a0_entries) == 0x20, "Struct_1408222a0_entries layout");
@@ -41,13 +41,13 @@ extern "C" void sub_1408222a0(Struct_1408222a0_entries* entries /* src: GUESS (m
     if (lo >= hi)
         return;
     do {
-        char* base = (char*)entries->unk08;  // src: GUESS (medium)
+        char* base = (char*)entries->entries;  // src: GUESS (medium)
         unsigned left = lo;  // src: GUESS (medium)
         unsigned right = hi;  // src: GUESS (medium)
         Struct_1408222a0_leftEntry* pivotEntry = (Struct_1408222a0_leftEntry*)&((Struct_140beb790_unk00_el*)base)[lo];  // src: GUESS (medium)
         if (lo < hi) {
             for (;;) {
-                base = (char*)entries->unk08;
+                base = (char*)entries->entries;
                 float pivotKey = pivotEntry->pivotKey;  // src: GUESS (medium)
                 Struct_1408222a0_leftEntry* rightEntry;  // src: GUESS (medium)
                 for (;;) {
@@ -74,7 +74,7 @@ extern "C" void sub_1408222a0(Struct_1408222a0_entries* entries /* src: GUESS (m
         MemSwapViaTemp((char*)&((Struct_140beb790_unk00_el*)base)[lo], (char*)&((Struct_140beb790_unk00_el*)base)[right], pivotTmp, 0x20);
         if (right)
             sub_1408222a0(entries, cmp, lo, right - 1);
-        if (right >= entries->unk18 - 1)
+        if (right >= entries->count - 1)
             return;
         lo = right + 1;
     } while (lo < hi);

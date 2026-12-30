@@ -15,7 +15,7 @@ namespace {
 // Struct_140cfd440_oldBlock: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_140cfd440_oldBlock {
     unsigned char _pad_0[0x8];
-    int unk08;  // 08
+    int refCount;  // 08  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_140cfd440_oldBlock) == 0xC, "Struct_140cfd440_oldBlock layout");
 }
@@ -24,8 +24,8 @@ namespace {
 // Struct_140cfd440_newBlock: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_140cfd440_newBlock {
     unsigned long long length;           // 00  src: GUESS (low)
-    int unk08;                          // 08
-    unsigned char unk0C[0x4];           // 0C  src: SHAPE (embedded object: address only)
+    int refCount;                          // 08  src: GUESS (medium)
+    unsigned char chars[0x4];           // 0C  src: SHAPE (embedded object: address only); name src: GUESS (medium)
 };
 static_assert(sizeof(Struct_140cfd440_newBlock) == 0x10, "Struct_140cfd440_newBlock layout");
 }
@@ -63,13 +63,13 @@ extern "C" void sub_140cfd440(Struct_140cfe3d0* self, const char* str) {
     } else {
         newBlock = (Struct_140cfd440_newBlock*)((void* (*)(void*, unsigned long long, int))(*(const GMemoryHeap_vtbl**)allocator)->Alloc_A)(allocator, len + 0x10, 0);
         ((char*)newBlock)[len + 0xc] = 0;
-        newBlock->unk08 = 1;
+        newBlock->refCount = 1;
         newBlock->length = len;
     }
-    memcpy(&newBlock->unk0C, str, len);
+    memcpy(&newBlock->chars, str, len);
     self->unk00 = (unsigned long long)((unsigned)self->unk00 & 3) | (unsigned long long)newBlock;
     Struct_140cfd440_oldBlock* oldBlock = (Struct_140cfd440_oldBlock*)(oldBits & ~3ull);  // src: GUESS (medium)
     // Drop the old block's reference; free it through the global allocator when it hits zero.
-    if (_InterlockedExchangeAdd((volatile long*)&oldBlock->unk08, minusOne) == 1)
+    if (_InterlockedExchangeAdd((volatile long*)&oldBlock->refCount, minusOne) == 1)
         ((GMemoryHeap*)GMemory_pGlobalHeap)->vtbl->Free((GMemoryHeap*)GMemory_pGlobalHeap, oldBlock);
 }

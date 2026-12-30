@@ -26,7 +26,7 @@ namespace {
 // Struct_1412e5210_mgr: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_1412e5210_mgr {
     unsigned char _pad_0[0x1A70];
-    char* unk1A70;  // 1A70
+    char* network;  // 1A70  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_1412e5210_mgr) == 0x1A78, "Struct_1412e5210_mgr layout");
 }
@@ -125,7 +125,7 @@ extern "C" char* sub_1412e5210(char* self /* src: GUESS (medium) */, unsigned lo
             void* task = BNetUGCModReportRequest_ctor(mem, &sp_arg2, reportInfo, &h);
             TaskHolder th(task, &bnet_DeleteObject_d7700);
             Struct_1412e5210_mgr* mgr = (Struct_1412e5210_mgr*)bnet_GetGlobalContext();
-            bnet_Network_StartRequest(mgr->unk1A70, self, &th);
+            bnet_Network_StartRequest(mgr->network, self, &th);
             if (th.del)
                 th.del(th.p);
             th.p = 0;

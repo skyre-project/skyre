@@ -23,8 +23,8 @@ struct Struct_140eedae0_revTable {
     unsigned char _pad_0[0x8];
     void* revIDs;  // 08  src: GUESS (low)
     unsigned char _pad_10[0x2];
-    unsigned short unk12;               // 12
-    unsigned short unk14;               // 14
+    unsigned short freeIndex;               // 12  src: GUESS (medium)
+    unsigned short filledCount;               // 14  src: GUESS (medium)
     unsigned char _pad_16[0x2];
 };
 static_assert(sizeof(Struct_140eedae0_revTable) == 0x18, "Struct_140eedae0_revTable layout");
@@ -181,9 +181,9 @@ namespace {
 // Struct_140eee080_p_2: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_140eee080_p_2 {
     unsigned char _pad_0[0x128];
-    unsigned char unk128;  // 128
+    unsigned char switchFlags;  // 128  src: GUESS (medium)
     unsigned char _pad_129[0x3];
-    int unk12C;  // 12C
+    int index;  // 12C  src: GUESS (low) (field of NiSwitchNode)
 };
 static_assert(sizeof(Struct_140eee080_p_2) == 0x130, "Struct_140eee080_p_2 layout");
 }
@@ -206,8 +206,8 @@ namespace {
 // Struct_140eee080_child: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_140eee080_child {
     unsigned char _pad_0[0xE4];
-    unsigned char unkE4[0xC];           // E4  src: SHAPE (embedded object: address only)
-    float unkF0;                        // F0
+    unsigned char boundCenter[0xC];           // E4  src: SHAPE (embedded object: address only); name src: GUESS (medium)
+    float boundRadius;                        // F0  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_140eee080_child) == 0xF4, "Struct_140eee080_child layout");
 }
@@ -459,11 +459,11 @@ void NiSwitchNode::SetAt1(unsigned idx /* src: COMMONLIB (a_idx) */, NiAVObject*
     if (idx >= this->childRevID.capacity)
         NiTArray_unsigned_int_NiTMallocInterface_unsigned_int_SetSize((clib::NiTArray<void>*)revTable, idx + this->childRevID.growthSize);
     uint32_t* revIDs = (uint32_t*)revTable->revIDs;  // src: GUESS (medium)
-    if (slot < revTable->unk12) {
+    if (slot < revTable->freeIndex) {
         if (revIDs[slot])
-            --revTable->unk14;
+            --revTable->filledCount;
     } else {
-        revTable->unk12 = slot + 1;
+        revTable->freeIndex = slot + 1;
     }
     revIDs[slot] = 0;
     NiNode_SetAt(this, slot, (Obj*)child, childOut);
@@ -711,12 +711,12 @@ void NiSwitchNode::UpdateWorldBound() {
     SKD_FN(140eee080);
     NiNode* self = (NiNode*)this;
     NiNode* p = self;
-    if (((((Struct_140eee080_p_2*)p)->unk128)) & 1) {
-        int idx = (((Struct_140eee080_p_2*)p)->unk12C);
+    if (((((Struct_140eee080_p_2*)p)->switchFlags)) & 1) {
+        int idx = (((Struct_140eee080_p_2*)p)->index);
         Struct_140eee080_child* child;
         if (idx >= 0 && (child = (Struct_140eee080_child*)((char**)(*(void**)&p->children.data))[(unsigned int)idx]) != nullptr) {
-            float r = child->unkF0;
-            *(NiBound*)(*(unsigned char(*)[12])(&p->worldBound.center.x)) = *(NiBound*)child->unkE4;
+            float r = child->boundRadius;
+            *(NiBound*)(*(unsigned char(*)[12])(&p->worldBound.center.x)) = *(NiBound*)child->boundCenter;
             p->worldBound.radius = r;
         } else {
             *(int*)&p->worldBound.radius = 0;

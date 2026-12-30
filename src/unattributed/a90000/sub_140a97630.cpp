@@ -5,7 +5,7 @@ namespace {
 // Struct_140a97630_state: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_140a97630_state {
     unsigned char _pad_0[0x40];
-    unsigned char unk40[0x8];  // 40  src: SHAPE (embedded object: address only)
+    unsigned char bitBuffer[0x8];  // 40  src: SHAPE (embedded object: address only); name src: GUESS (medium)
 };
 static_assert(sizeof(Struct_140a97630_state) == 0x48, "Struct_140a97630_state layout");
 }
@@ -35,21 +35,21 @@ extern "C" int sub_140a97630(ZStream* strm /* src: GUESS (high) (next_in/avail_i
         return -5;
     if (((unsigned int*)state)[0] != 0x1F) {
         unsigned int bitCount = ((unsigned int*)state)[0x11];  // src: GUESS (medium) (bit count field)
-        unsigned int bitBuf = *(unsigned int*)&state->unk40;  // src: GUESS (medium) (bit buffer field)
+        unsigned int bitBuf = *(unsigned int*)&state->bitBuffer;  // src: GUESS (medium) (bit buffer field)
         ((unsigned int*)state)[0] = 0x1F;
         bitBuf = bitBuf << (bitCount & 7);
         unsigned int bitsLeft = bitCount - (bitCount & 7);  // src: GUESS (medium) (bits remaining after byte alignment)
-        *(unsigned int*)&state->unk40 = bitBuf;
+        *(unsigned int*)&state->bitBuffer = bitBuf;
         unsigned int nBytes = 0;  // src: GUESS (medium) (count of bytes drained into tmp)
         ((unsigned int*)state)[0x11] = bitsLeft;
         if (bitsLeft >= 8) {
             unsigned char tmp[8];  // src: GUESS (low) (scratch buffer for bytes drained from the bit buffer)
             do {
-                unsigned char byteVal = *((unsigned char*)state->unk40);  // src: GUESS (medium) (byte from buffer at +0x40)
+                unsigned char byteVal = *((unsigned char*)state->bitBuffer);  // src: GUESS (medium) (byte from buffer at +0x40)
                 bitsLeft -= 8;
                 unsigned int idx = nBytes++;  // src: GUESS (low) (index into tmp)
                 bitBuf >>= 8;
-                *(unsigned int*)&state->unk40 = bitBuf;
+                *(unsigned int*)&state->bitBuffer = bitBuf;
                 tmp[idx] = byteVal;
             } while (bitsLeft >= 8);
             ((unsigned int*)state)[0x11] = bitsLeft;

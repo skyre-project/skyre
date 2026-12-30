@@ -9,7 +9,7 @@ namespace {
 // Struct_14026f870_entry: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_14026f870_entry {
     unsigned char _pad_0[0x10];
-    void* unk10;  // 10
+    void* name;  // 10  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_14026f870_entry) == 0x18, "Struct_14026f870_entry layout");
 }
@@ -18,9 +18,9 @@ namespace {
 // Struct_14026f870_container: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
 struct Struct_14026f870_container {
     unsigned char _pad_0[0x118];
-    void* unk118;  // 118
+    void* children;  // 118  src: GUESS (medium)
     unsigned char _pad_120[0x2];
-    unsigned short unk122;  // 122
+    unsigned short childCount;  // 122  src: GUESS (medium)
     unsigned char _pad_124[0x4];
 };
 static_assert(sizeof(Struct_14026f870_container) == 0x128, "Struct_14026f870_container layout");
@@ -41,13 +41,13 @@ extern "C" void sub_14026f870(NiObjectNET* owner /* src: GUESS (low) */) {
         return;
     }
     u64 index = 0;  // src: GUESS (high)
-    if (container->unk122 != 0) {
+    if (container->childCount != 0) {
         do {
-            Struct_14026f870_entry* entry = (Struct_14026f870_entry*)((void**)container->unk118)[index];  // src: GUESS (medium)
-            if (entry != nullptr && entry->unk10 == g_strFurnitureMarkerVis) {
+            Struct_14026f870_entry* entry = (Struct_14026f870_entry*)((void**)container->children)[index];  // src: GUESS (medium)
+            if (entry != nullptr && entry->name == g_strFurnitureMarkerVis) {
                 ((void (*)(void*, unsigned int))(*(void***)owner)[0x1d0 / 8])(owner, index);
             }
             index++;
-        } while (index < container->unk122);
+        } while (index < container->childCount);
     }
 }

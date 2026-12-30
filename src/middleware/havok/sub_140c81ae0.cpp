@@ -10,10 +10,10 @@ namespace {
 // Struct_140c81ae0_r: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
 struct Struct_140c81ae0_r {
     void* unk00;                        // 00
-    unsigned int unk08;                 // 08
+    unsigned int memSizeAndRefCount;                 // 08  src: GUESS (medium)
     unsigned char _pad_C[0x4];
     void* contactMgr;                        // 10  src: GUESS (low)
-    unsigned short unk18;               // 18
+    unsigned short contactPointId;               // 18  src: GUESS (medium)
     unsigned char _pad_1A[0x6];
 };
 static_assert(sizeof(Struct_140c81ae0_r) == 0x20, "Struct_140c81ae0_r layout");
@@ -26,9 +26,9 @@ extern "C" void* sub_140c81ae0(void* a1, void* a2, void* a3, hkpSimpleConstraint
     hkMemoryRouter* tls = (hkMemoryRouter*)TlsGetValue(hkMemoryRouter_s_memoryRouter);
     hkMemoryAllocator* alloc = tls->heap;
     Struct_140c81ae0_r* r = (Struct_140c81ae0_r*)alloc->blockAlloc(0x20);
-    r->unk08 = 0x1ffff;
+    r->memSizeAndRefCount = 0x1ffff;
     r->contactMgr = contactMgr;
     r->unk00 = hkpSphereSphereAgent_vftable;
-    r->unk18 = 0xffff;
+    r->contactPointId = 0xffff;
     return r;
 }

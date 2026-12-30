@@ -10,8 +10,8 @@ struct Struct_140be4c40_node;
 namespace {
 // Struct_140be4c40_node: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_140be4c40_node {
-    void* unk00;                        // 00
-    unsigned int unk08;                 // 08
+    void* key;                        // 00  src: GUESS (medium)
+    unsigned int mappedIndex;                 // 08  src: GUESS (medium)
     unsigned char _pad_C[0x4];
     Struct_140be4c40_node* next;  // 10  src: GUESS (medium)
 };
@@ -22,9 +22,9 @@ namespace {
 // Struct_140be4c40_table: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_140be4c40_table {
     unsigned char _pad_0[0xC];
-    unsigned int unk0C;  // 0C
+    unsigned int bucketCount;  // 0C  src: GUESS (medium)
     unsigned char _pad_10[0x8];
-    void* unk18;  // 18
+    void* sentinel;  // 18  src: GUESS (medium)
     unsigned char _pad_20[0x8];
     void* buckets;  // 28  src: GUESS (low)
 };
@@ -58,15 +58,15 @@ extern "C" unsigned sub_140be4c40(_A0x3d37f7d5__MapEventFindFunctor* self /* src
     BSCRC32_CRC_8Bytes(&keyHash, (unsigned long long)keyStr);
     char* buckets = (char*)table->buckets;  // src: GUESS (medium)
     if (buckets) {
-        size_t bucketIdx = keyHash & (table->unk0C - 1);  // src: GUESS (medium)
+        size_t bucketIdx = keyHash & (table->bucketCount - 1);  // src: GUESS (medium)
         Struct_140be4c40_node* node = (Struct_140be4c40_node*)(buckets + 0x18 * bucketIdx);  // src: GUESS (medium)
         if (node->next) {
-            while ((char*)node->unk00 != keyStr) {
+            while ((char*)node->key != keyStr) {
                 node = node->next;
-                if ((char*)node == (char*)table->unk18)
+                if ((char*)node == (char*)table->sentinel)
                     goto done;
             }
-            result = node->unk08;
+            result = node->mappedIndex;
         }
     }
 done:

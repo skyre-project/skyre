@@ -17,7 +17,7 @@ namespace {
 // Struct_140fa0d30_list: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_140fa0d30_list {
     unsigned char _pad_0[0x168];
-    char* unk168;  // 168
+    char* modifierListHead;  // 168  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_140fa0d30_list) == 0x170, "Struct_140fa0d30_list layout");
 }
@@ -52,7 +52,7 @@ namespace {
 struct Struct_140fa0d30_cur {
     Struct_140fa0d30_cur* next;  // 00  src: GUESS (medium)
     unsigned char _pad_8[0x8];
-    Struct_140fa0d30_entry* unk10;  // 10
+    Struct_140fa0d30_entry* modifier;  // 10  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_140fa0d30_cur) == 0x18, "Struct_140fa0d30_cur layout");
 }
@@ -61,7 +61,7 @@ namespace {
 // Struct_140fa0d30_entry: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_140fa0d30_entry {
     unsigned char _pad_0[0x10];
-    void* unk10;  // 10
+    void* name;  // 10  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_140fa0d30_entry) == 0x18, "Struct_140fa0d30_entry layout");
 }
@@ -69,8 +69,8 @@ static_assert(sizeof(Struct_140fa0d30_entry) == 0x18, "Struct_140fa0d30_entry la
 namespace {
 // Struct_140fa0b70_node: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
 struct Struct_140fa0b70_node {
-    unsigned long long unk00;           // 00
-    unsigned long long unk08;           // 08
+    unsigned long long key;           // 00  src: GUESS (medium)
+    unsigned long long clone;           // 08  src: GUESS (medium)
     unsigned long long next;           // 10  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_140fa0b70_node) == 0x18, "Struct_140fa0b70_node layout");
@@ -185,12 +185,12 @@ long long NiPSysModifierCtlr::ProcessClone(void* table /* src: GUESS (medium) */
         result = 3LL * (bucketHash & (unsigned)(self->cloneMap.capacity - 1));
         Struct_140fa0b70_node* node = &((Struct_140fa0b70_node*)bucketBase)[(bucketHash & (unsigned)(self->cloneMap.capacity - 1))];  // src: GUESS (medium)
         if (node->next) {
-            while (node->unk00 != (unsigned long long)this) {
+            while (node->key != (unsigned long long)this) {
                 node = (Struct_140fa0b70_node*)node->next;
                 if ((unsigned long long*)node == (unsigned long long*)self->cloneMap.sentinel)
                     goto LABEL_7;
             }
-            found = node->unk08;
+            found = node->clone;
         }
     }
 LABEL_7:
@@ -203,12 +203,12 @@ LABEL_7:
             result = 3LL * (bucketHash & (unsigned)(self->cloneMap.capacity - 1));
             Struct_140fa0b70_node* node2 = &((Struct_140fa0b70_node*)bucketBase2)[(bucketHash & (unsigned)(self->cloneMap.capacity - 1))];  // src: GUESS (medium)
             if (node2->next) {
-                while (node2->unk00 != modifier) {
+                while (node2->key != modifier) {
                     node2 = (Struct_140fa0b70_node*)node2->next;
                     if ((unsigned long long*)node2 == (unsigned long long*)self->cloneMap.sentinel)
                         goto LABEL_15;
                 }
-                found = node2->unk08;
+                found = node2->clone;
             }
         }
     LABEL_15:
@@ -269,14 +269,14 @@ char NiPSysModifierCtlr::InterpTargetIsCorrectType(char* list /* src: GUESS (low
         return 0;
     if (!this->target)
         return 0;
-    cur = (Struct_140fa0d30_cur*)((Struct_140fa0d30_list*)list)->unk168;
+    cur = (Struct_140fa0d30_cur*)((Struct_140fa0d30_list*)list)->modifierListHead;
     if (!cur)
         return 0;
     for (;;) {
-        entry = cur->unk10;
+        entry = cur->modifier;
         cur = cur->next;
         if (entry) {
-            if ((char*)entry->unk10 == (char*)(*(void**)&this->modifierName))
+            if ((char*)entry->name == (char*)(*(void**)&this->modifierName))
                 return 1;
         }
         if (!cur)

@@ -10,7 +10,7 @@ struct Struct_1415f49a0_self {
     unsigned char _pad_0[0xBA];
     char unkBA;  // BA
     unsigned char _pad_BB[0x1D];
-    void* unkD8;  // D8
+    void* cachedRef;  // D8  src: GUESS (low)
 };
 static_assert(sizeof(Struct_1415f49a0_self) == 0xE0, "Struct_1415f49a0_self layout");
 }
@@ -19,10 +19,10 @@ extern "C" void GRefCountNTSImpl_Release(void*);  // 140cf3270
 extern "C" void sub_1415f49a0(Struct_1415f49a0_self* self /* src: GUESS (high) */, char value /* src: GUESS (medium) */) {
     // Only release the owned pointer when the stored byte actually changes.
     if (self->unkBA != value) {
-        Opaque_1415f49a0_owned* owned = (Opaque_1415f49a0_owned*)self->unkD8;  // src: GUESS (low)
+        Opaque_1415f49a0_owned* owned = (Opaque_1415f49a0_owned*)self->cachedRef;  // src: GUESS (low)
         if (owned)
             GRefCountNTSImpl_Release(owned);
-        self->unkD8 = 0;
+        self->cachedRef = 0;
         self->unkBA = value;
     }
 }

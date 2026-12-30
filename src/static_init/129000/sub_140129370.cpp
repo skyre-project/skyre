@@ -7,7 +7,7 @@ struct Struct_140129370_p {
     unsigned char _pad_0[0x18];
     short unk18;                        // 18
     unsigned char _pad_1A[0x6];
-    long long unk20;                    // 20
+    long long key;                    // 20  src: GUESS (medium)
     long long unk28;                    // 28
 };
 static_assert(sizeof(Struct_140129370_p) == 0x30, "Struct_140129370_p layout");
@@ -18,7 +18,7 @@ extern "C" char* sub_140129370(void* a, void* b, long long** c) {
   Struct_140129370_p* p = (Struct_140129370_p*)sub_1401296c0(a, b);
   p->unk18 = 0;
   _ReadWriteBarrier();
-  p->unk20 = **c;
+  p->key = **c;
   p->unk28 = 0;
   return (char*)p;
 }

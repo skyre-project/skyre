@@ -10,7 +10,7 @@ namespace {
 // Struct_14053e530_self: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
 struct Struct_14053e530_self {
     unsigned char _pad_0[0x10];
-    void* unk10;  // 10
+    void* buffer;  // 10  src: GUESS (medium)
     unsigned char _pad_18[0x8];
     int unk20;                          // 20
     unsigned short unk24;               // 24
@@ -23,11 +23,11 @@ extern "C" MemoryManager DAT_14369a810;
 
 extern "C" void sub_14053e530(Struct_14053e530_self* self, Opaque_14053e530_newPtr* newPtr /* src: GUESS (medium) */, int newInt /* src: GUESS (low) */, unsigned short newWord /* src: GUESS (low) */) {
     try {
-        Opaque_14053e530_newPtr* oldPtr = (Opaque_14053e530_newPtr*)self->unk10;  // src: GUESS (medium) (old field value is released below)
+        Opaque_14053e530_newPtr* oldPtr = (Opaque_14053e530_newPtr*)self->buffer;  // src: GUESS (medium) (old field value is released below)
         if (MemoryManager_Instance_uiinitFence != 2)
             MemoryManager_Instance_cbuffer.OneTimeInit(&MemoryManager_Instance_uiinitFence);
         MemoryManager_Instance_cbuffer.Deallocate(oldPtr, false);  // MemoryManager::Deallocate
-        self->unk10 = newPtr;
+        self->buffer = newPtr;
         self->unk20 = newInt;
         self->unk24 = newWord;
     } catch (...) {

@@ -28,7 +28,7 @@ namespace {
 // Struct_1413515b0_a1: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_1413515b0_a1 {
     unsigned char _pad_0[0x23028];
-    char* unk23028;  // 23028
+    char* callback;  // 23028  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_1413515b0_a1) == 0x23030, "Struct_1413515b0_a1 layout");
 }
@@ -184,7 +184,7 @@ extern "C" void** sub_1413515b0(Struct_1413515b0_a1* client /* src: GUESS (mediu
                 DeleteReleaseNotes(answer);
                 uptr.deleter = nullptr;
             } else {
-                Struct_1413515b0_v9* targetState = (Struct_1413515b0_v9*)client->unk23028;
+                Struct_1413515b0_v9* targetState = (Struct_1413515b0_v9*)client->callback;
                 void* (*oldDel)(void*) = *(void* (**)(void*))((Struct_1413515b0_v9_2*)targetState)->answerDeleter;
                 *(void* (**)(void*))((Struct_1413515b0_v9_2*)targetState)->answerDeleter = DeleteReleaseNotes;
                 uptr.deleter = oldDel;
@@ -196,9 +196,9 @@ extern "C" void** sub_1413515b0(Struct_1413515b0_a1* client /* src: GUESS (mediu
                 }
                 uptr.ptr = nullptr;
                 targetState->hasAnswer = 1;
-                ((Struct_1413515b0_unk23028*)client->unk23028)->unk90 = 0;
-                void* resultObject = client->unk23028;
-                client->unk23028 = nullptr;
+                ((Struct_1413515b0_unk23028*)client->callback)->unk90 = 0;
+                void* resultObject = client->callback;
+                client->callback = nullptr;
                 out[0] = resultObject;
                 out[1] = (void*)bnet_DeleteObject_09e30;
             }

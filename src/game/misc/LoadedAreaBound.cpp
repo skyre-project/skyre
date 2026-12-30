@@ -37,7 +37,7 @@ struct Struct_140400e30_nb {
     unsigned char _pad_0[0x8];
     int _refCount;  // 08  src: GUESS (low) (field of bhkAabbPhantom)
     unsigned char _pad_C[0x1C];
-    unsigned char unk28[0x8];  // 28  src: SHAPE (embedded object: address only)
+    unsigned char phantomFlags[0x8];  // 28  src: SHAPE (embedded object: address only); name src: GUESS (low) (field of bhkAabbPhantom)
 };
 static_assert(sizeof(Struct_140400e30_nb) == 0x30, "Struct_140400e30_nb layout");
 }
@@ -215,7 +215,7 @@ namespace {
 // Struct_140400d80_record: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_140400d80_record {
     unsigned char _pad_0[0x10];
-    long long unk10;  // 10
+    long long next;  // 10  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_140400d80_record) == 0x18, "Struct_140400d80_record layout");
 }
@@ -308,8 +308,8 @@ static_assert(sizeof(Struct_140401b10_lockedWorld) == 0x438, "Struct_140401b10_l
 namespace {
 // Struct_140401b10_refList: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
 struct Struct_140401b10_refList {
-    long long unk00;                    // 00
-    int unk08;                          // 08
+    long long entries;                    // 00  src: GUESS (medium)
+    int entryCount;                          // 08  src: GUESS (medium)
     unsigned char _pad_C[0x4];
 };
 static_assert(sizeof(Struct_140401b10_refList) == 0x10, "Struct_140401b10_refList layout");
@@ -472,7 +472,7 @@ unsigned LoadedAreaBound::sub_140400e30(TESObjectCELL* refr /* src: GUESS (mediu
                 ((void**)nb)[0] = vtbl_141827460;
                 bhkAabbPhantom_Init((long long*)nb, (unsigned*)&info);
                 ++bhkAabbPhantom_iCount;
-                *(char*)&nb->unk28 = 0;
+                *(char*)&nb->phantomFlags = 0;
             }
             NiRefObject* old = (NiRefObject*)*faceSlot;
             if ((volatile long*)old != (volatile long*)nb) {
@@ -537,9 +537,9 @@ long long LoadedAreaBound::Clear() {
         if (count) {
             do {
                 --count;
-                if (record->unk10) {
+                if (record->next) {
                     lastResult = ((long long (*)(char*, char*))EmptyFunction_03550)((char*)record, (char*)((Struct_140400d80_record_2*)record)->unk08);
-                    record->unk10 = 0;
+                    record->next = 0;
                 }
                 ++record;
             } while (count);
@@ -696,11 +696,11 @@ long long LoadedAreaBound::ResetCharControllersInBounds(void* box__p, void* refL
     Struct_140401b10_refList* refList /* src: GUESS (medium) */ = (Struct_140401b10_refList*)refList__p;
     long long ret;  // src: GUESS (medium)
     int i = 0;  // src: GUESS (high)
-    if (refList->unk08 > 0) {
+    if (refList->entryCount > 0) {
         long long offset = 0;  // src: GUESS (medium)
         do {
-            ret = refList->unk00;
-            hkpWorldObject* obj = (hkpWorldObject*)*(char**)(offset + refList->unk00);  // src: GUESS (medium)
+            ret = refList->entries;
+            hkpWorldObject* obj = (hkpWorldObject*)*(char**)(offset + refList->entries);  // src: GUESS (medium)
             if (obj->collidable.shape) {
                 bhkSerializable* serializable = ahkpWorld_GetUserData((char*)world);  // src: GUESS (medium)
                 int worldLocked = 0;  // src: GUESS (medium)
@@ -765,7 +765,7 @@ long long LoadedAreaBound::ResetCharControllersInBounds(void* box__p, void* refL
             }
             ++i;
             offset += 8;
-        } while (i < refList->unk08);
+        } while (i < refList->entryCount);
     }
     return ret;  // src: GUESS (low)
 }

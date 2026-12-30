@@ -16,7 +16,7 @@ namespace {
 // Struct_140a68f30_self: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_140a68f30_self {
     unsigned char _pad_0[0x8];
-    void* unk08;  // 08
+    void* contentCatalog;  // 08  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_140a68f30_self) == 0x10, "Struct_140a68f30_self layout");
 }
@@ -47,7 +47,7 @@ extern "C" void* sub_140a68f30(Struct_140a68f30_self* self /* src: GUESS (medium
         result = lookup->unk70;
     } else {
         Opaque_140a68f30_fallbackKey* fallbackKey = (Opaque_140a68f30_fallbackKey*)BSPlatform_ContentId_ContentId_Copy(secondKey, rec);  // src: GUESS (medium)
-        result = sub_140a6d2f0(self->unk08, fallbackKey);
+        result = sub_140a6d2f0(self->contentCatalog, fallbackKey);
     }
     BSPlatform_ContentId_dtor(rec);  // releases rec
     return result;

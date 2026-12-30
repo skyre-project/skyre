@@ -10,9 +10,9 @@ namespace {
 // Struct_1413a0860_a1_3: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_1413a0860_a1_3 {
     unsigned char _pad_0[0x23028];
-    unsigned long long unk23028;        // 23028
-    unsigned long long unk23030;        // 23030
-    unsigned long long unk23038;        // 23038
+    unsigned long long callback;        // 23028  src: GUESS (medium)
+    unsigned long long callbackDeleter;        // 23030  src: GUESS (medium)
+    unsigned long long error;        // 23038  src: GUESS (low)
 };
 static_assert(sizeof(Struct_1413a0860_a1_3) == 0x23040, "Struct_1413a0860_a1_3 layout");
 }
@@ -22,9 +22,9 @@ namespace {
 // Struct_1413a0860_a1: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_1413a0860_a1 {
     unsigned char _pad_0[0x23028];
-    unsigned long long unk23028;        // 23028
-    unsigned long long unk23030;        // 23030
-    unsigned long long unk23038;        // 23038
+    unsigned long long callback;        // 23028  src: GUESS (medium)
+    unsigned long long callbackDeleter;        // 23030  src: GUESS (medium)
+    unsigned long long error;        // 23038  src: GUESS (low)
 };
 static_assert(sizeof(Struct_1413a0860_a1) == 0x23040, "Struct_1413a0860_a1 layout");
 }
@@ -143,11 +143,11 @@ void* MtxPurchaseRequest::Construct_1413a0860(void* a2__p, uint64_t* entry /* sr
     char* json = (char*)owner->jsonWriter;
     SubJson sub(json);
 
-    (((Struct_1413a0860_a1_3*)owner)->unk23028) = handler->handler;
-    (((Struct_1413a0860_a1_3*)owner)->unk23030) = handler->refBlock;
+    (((Struct_1413a0860_a1_3*)owner)->callback) = handler->handler;
+    (((Struct_1413a0860_a1_3*)owner)->callbackDeleter) = handler->refBlock;
     handler->handler = 0;
     handler->refBlock = 0;
-    (((Struct_1413a0860_a1_3*)owner)->unk23038) = 0;
+    (((Struct_1413a0860_a1_3*)owner)->error) = 0;
 
     bnet_Request_AddAgentHeader_73540((char*)owner);
 

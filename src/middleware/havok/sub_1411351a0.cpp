@@ -8,7 +8,7 @@ namespace {
 // Struct_1411351a0_a1: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_1411351a0_a1 {
     unsigned char _pad_0[0x20];
-    unsigned char unk20[0x8];  // 20  src: SHAPE (embedded object: address only)
+    unsigned char nodeManager[0x8];  // 20  src: SHAPE (embedded object: address only); name src: GUESS (medium)
 };
 static_assert(sizeof(Struct_1411351a0_a1) == 0x28, "Struct_1411351a0_a1 layout");
 }
@@ -17,9 +17,9 @@ namespace {
 // Struct_1411351a0_r: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
 struct Struct_1411351a0_r {
     unsigned char _pad_0[0x10];
-    int unk10;                          // 10
-    int unk14;                          // 14
-    int unk18;                          // 18
+    int leftChild;                          // 10  src: GUESS (medium)
+    int rightChild;                          // 14  src: GUESS (medium)
+    int flags;                          // 18  src: GUESS (medium)
     unsigned char _pad_1C[0x4];
 };
 static_assert(sizeof(Struct_1411351a0_r) == 0x20, "Struct_1411351a0_r layout");
@@ -43,15 +43,15 @@ extern "C" void sub_1411351a0(Struct_1411351a0_a1* self /* src: GUESS (medium) *
     s.data[s.size] = firstNode;
     int size = ++s.size;
     if (size != 0) {
-        char* base = (char*)&self->unk20;
+        char* base = (char*)&self->nodeManager;
         while (1) {
             int n = size - 1;
             unsigned innerIndex = s.data[n];
             size = n;
             s.size = n;
             Struct_1411351a0_r* r = (Struct_1411351a0_r*)hkAabbTreeNodeManager_getNode_Aabb16_35e50(base, (char*)(unsigned long long)innerIndex);
-            if (r->unk18 >= 0) {
-                int unk10 = r->unk10;
+            if (r->flags >= 0) {
+                int unk10 = r->leftChild;
                 if (size == (int)(s.cap & 0x3FFFFFFFu)) {
                     hkArrayUtil_reserveMore((void***)hkContainerHeapAllocator_s_alloc, &s, 4);
                     size = s.size;
@@ -59,7 +59,7 @@ extern "C" void sub_1411351a0(Struct_1411351a0_a1* self /* src: GUESS (medium) *
                 s.data[size] = unk10;
                 int reloadedSize = size + 1;
                 s.size = reloadedSize;
-                int unk14 = r->unk14;
+                int unk14 = r->rightChild;
                 if (reloadedSize == (int)(s.cap & 0x3FFFFFFFu)) {
                     hkArrayUtil_reserveMore((void***)hkContainerHeapAllocator_s_alloc, &s, 4);
                     reloadedSize = s.size;

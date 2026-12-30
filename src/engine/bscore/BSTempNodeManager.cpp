@@ -14,7 +14,7 @@ namespace {
 // Struct_140fd90b0_entry: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_140fd90b0_entry {
     unsigned char _pad_0[0x128];
-    float unk128;  // 128
+    float timeLeft;  // 128  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_140fd90b0_entry) == 0x12C, "Struct_140fd90b0_entry layout");
 }
@@ -125,11 +125,11 @@ long long BSTempNodeManager::UpdateTempNodeTimers_d90b0(float weight /* src: GUE
                 }
                 if (matched) {
                     result = (long long)entry;
-                    float newWeight = ((Struct_140fd90b0_entry*)entry)->unk128 - delta;  // src: GUESS (medium)
-                    ((Struct_140fd90b0_entry*)entry)->unk128 = newWeight;
+                    float newWeight = ((Struct_140fd90b0_entry*)entry)->timeLeft - delta;  // src: GUESS (medium)
+                    ((Struct_140fd90b0_entry*)entry)->timeLeft = newWeight;
                     bool shouldUpdate = false;  // src: GUESS (medium)
                     if (newWeight < 0.0f) {
-                        *(unsigned*)&((Struct_140fd90b0_entry*)entry)->unk128 = 0;
+                        *(unsigned*)&((Struct_140fd90b0_entry*)entry)->timeLeft = 0;
                         shouldUpdate = true;
                     } else if (newWeight == 0.0f) {
                         shouldUpdate = true;

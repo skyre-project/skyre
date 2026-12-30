@@ -5,9 +5,9 @@ namespace {
 // Struct_140544580_self: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_140544580_self {
     unsigned char _pad_0[0x8];
-    long long unk08;  // 08
+    long long entries;  // 08  src: GUESS (medium)
     unsigned char _pad_10[0x8];
-    unsigned int unk18;  // 18
+    unsigned int count;  // 18  src: GUESS (medium)
     unsigned char _pad_1C[0x4];
 };
 static_assert(sizeof(Struct_140544580_self) == 0x20, "Struct_140544580_self layout");
@@ -19,11 +19,11 @@ extern "C" void BSScrapArrayAllocator_Deallocate(void* arr /* src: GUESS (medium
 extern "C" void sub_140544580(Struct_140544580_self* self /* src: GUESS (medium) */) {
     try {
         // Only a non-null buffer at +8 needs clearing; the count at +0x18 is reset with it.
-        if (self->unk08) {
+        if (self->entries) {
             BSScrapArrayAllocator_Deallocate(self);
-            self->unk18 = 0;
+            self->count = 0;
         }
-        BSTArrayBase_dtor_e0ca0(&self->unk18);
+        BSTArrayBase_dtor_e0ca0(&self->count);
     } catch (...) {
         throw;
     }

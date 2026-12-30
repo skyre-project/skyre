@@ -11,7 +11,7 @@ namespace {
 // Struct_140ebfdf0_tls: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_140ebfdf0_tls {
     unsigned char _pad_0[0x2A08];
-    int unk2A08;  // 2A08
+    int initThreadEpoch;  // 2A08  src: GUESS (medium)
     unsigned char _pad_2A0C[0x4];
 };
 static_assert(sizeof(Struct_140ebfdf0_tls) == 0x2A10, "Struct_140ebfdf0_tls layout");
@@ -30,7 +30,7 @@ extern "C" void sub_1417b1ad0(void);
 extern "C" unsigned char sub_140ebfdf0(Opaque_140ebfdf0_context* context /* src: GUESS (low) */, unsigned int arg2 /* src: GUESS (low) */, unsigned int arg3 /* src: GUESS (low) */) {
     unsigned char result;  // src: GUESS (medium) hook return value or default
     Struct_140ebfdf0_tls* tls = (Struct_140ebfdf0_tls*)*(char**)((char*)__readgsqword(0x58) + (unsigned long long)g_tls_index * 8);  // src: GUESS (medium) per-thread data block from TLS slot
-    if (InvokeGuardedHook_guard > tls->unk2A08) {
+    if (InvokeGuardedHook_guard > tls->initThreadEpoch) {
         crt_Init_thread_header(&InvokeGuardedHook_guard);
         if (InvokeGuardedHook_guard == -1) {
             InitializeCriticalSection((LPCRITICAL_SECTION)InvokeGuardedHook_static_data);

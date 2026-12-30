@@ -21,7 +21,7 @@ namespace {
 // Struct_140506ee0_owner: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_140506ee0_owner {
     unsigned char _pad_0[0x20];
-    void* unk20;  // 20
+    void* heldRef;  // 20  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_140506ee0_owner) == 0x28, "Struct_140506ee0_owner layout");
 }
@@ -31,7 +31,7 @@ namespace {
 struct Struct_140506ee0_refObj {
     void* unk00;  // 00
     unsigned char _pad_8[0x8];
-    int unk10;  // 10
+    int refCount;  // 10  src: GUESS (medium)
     unsigned char _pad_14[0x4];
 };
 static_assert(sizeof(Struct_140506ee0_refObj) == 0x18, "Struct_140506ee0_refObj layout");
@@ -54,14 +54,14 @@ extern "C" void sub_140506ee0(clib::BSTScatterTable* self /* src: GUESS (medium)
                 if (entries[1]) {
                     Struct_140506ee0_owner* owner = (Struct_140506ee0_owner*)*entries;  // src: GUESS (medium)
                     if (owner) {
-                        Struct_140506ee0_refObj* refObj = (Struct_140506ee0_refObj*)owner->unk20;  // src: GUESS (medium)
+                        Struct_140506ee0_refObj* refObj = (Struct_140506ee0_refObj*)owner->heldRef;  // src: GUESS (medium)
                         if (refObj) {
-                            long observed = refObj->unk10;  // src: GUESS (medium)
+                            long observed = refObj->refCount;  // src: GUESS (medium)
                             long expected, desired;  // src: GUESS (medium)
                             do {
                                 expected = observed;
                                 desired = observed - 0x1000;
-                                observed = _InterlockedCompareExchange((volatile long*)&refObj->unk10, desired, expected);
+                                observed = _InterlockedCompareExchange((volatile long*)&refObj->refCount, desired, expected);
                             } while (observed != expected);
                             // Last reference released: run the object's destructor.
                             if (((unsigned)desired & 0xFFFFF000u) == 0)

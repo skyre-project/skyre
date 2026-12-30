@@ -9,7 +9,7 @@ namespace {
 // Struct_14135b3f0_rcx: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_14135b3f0_rcx {
     unsigned char _pad_0[0x8];
-    int unk08;  // 08
+    int useCount;  // 08  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_14135b3f0_rcx) == 0xC, "Struct_14135b3f0_rcx layout");
 }
@@ -18,7 +18,7 @@ namespace {
 // Struct_14135b3f0_v8: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_14135b3f0_v8 {
     unsigned char _pad_0[0x20];
-    unsigned char unk20[0x8];  // 20  src: SHAPE (embedded object: address only)
+    unsigned char inlineBuffer[0x8];  // 20  src: SHAPE (embedded object: address only); name src: GUESS (medium)
 };
 static_assert(sizeof(Struct_14135b3f0_v8) == 0x28, "Struct_14135b3f0_v8 layout");
 }
@@ -68,7 +68,7 @@ extern "C" void* sub_14135b3f0(void* self, long long* sharedSession /* src: GUES
         bnet_Url_AppendParameter(urlBuffer, str_draft, draftText);
     }
     if (((long long*)url)[2] == *(long long*)url)
-        s = (const char*)&url->unk20;
+        s = (const char*)&url->inlineBuffer;
     else
         s = (const char*)*(long long*)url;
     bnet_Mods_GetReleaseNotesRequest_Base_ctor(self, 10, s, 0, contentType, false, false);
@@ -85,7 +85,7 @@ extern "C" void* sub_14135b3f0(void* self, long long* sharedSession /* src: GUES
     languageSession.b = 0;
     rcx = (Struct_14135b3f0_rcx*)sharedSession[1];
     if (rcx) {
-        _InterlockedIncrement((volatile long*)&rcx->unk08);
+        _InterlockedIncrement((volatile long*)&rcx->useCount);
         rcx = (Struct_14135b3f0_rcx*)sharedSession[1];
     }
     languageSession.a = *sharedSession;
@@ -96,7 +96,7 @@ extern "C" void* sub_14135b3f0(void* self, long long* sharedSession /* src: GUES
         tokenSession.b = 0;
         rcx = (Struct_14135b3f0_rcx*)sharedSession[1];
         if (rcx) {
-            _InterlockedIncrement((volatile long*)&rcx->unk08);
+            _InterlockedIncrement((volatile long*)&rcx->useCount);
             rcx = (Struct_14135b3f0_rcx*)sharedSession[1];
         }
         tokenSession.a = *sharedSession;

@@ -6,8 +6,8 @@ namespace {
 // Struct_141308e30_a1: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_141308e30_a1 {
     unsigned char _pad_0[0x18];
-    unsigned char unk18[0x8];           // 18  src: SHAPE (embedded object: address only)
-    char* unk20;                        // 20
+    unsigned char lock[0x8];           // 18  src: SHAPE (embedded object: address only); name src: GUESS (medium)
+    char* session;                        // 20  src: GUESS (low)
 };
 static_assert(sizeof(Struct_141308e30_a1) == 0x28, "Struct_141308e30_a1 layout");
 }
@@ -35,11 +35,11 @@ struct ShGuard {
 
 // locals: src: GUESS (confidence: medium) (named from their use)
 extern "C" bool sub_141308e30(Struct_141308e30_a1* session /* src: GUESS (medium) */) {
-    char* lock = (char*)&session->unk18;
+    char* lock = (char*)&session->lock;
     if (lock)
         ((void (*)(void*))bnet_SharedMutex_lock_shared)(lock);
     ShGuard g{lock};
-    Struct_141308e30_ptr* ptr = (Struct_141308e30_ptr*)session->unk20;
+    Struct_141308e30_ptr* ptr = (Struct_141308e30_ptr*)session->session;
     bool r;
     if (ptr)
         r = ptr->unk18 != 0;

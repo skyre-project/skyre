@@ -25,7 +25,7 @@ namespace {
 // Struct_141579120_bucket: the fields this code uses; src: SHAPE (4 accesses, class not known)
 struct Struct_141579120_bucket {
     unsigned char _pad_0[0x8];
-    long long unk08;  // 08
+    long long next;  // 08  src: GUESS (medium)
 };
 }
 extern "C" char DAT_143331f40[];
@@ -98,14 +98,14 @@ bool BSShader::FindShaderPair(unsigned vertexId /* src: GUESS (medium) */, unsig
         long long* bucket = (long long*)((unsigned long long)(((int)this->vertexShaders.capacity - 1u) & vertexId) * 0x10 + vertexTable);  // src: GUESS (medium)
         vertexMatch = 0;
         unsigned* vertexPrev = nullEntry;  // src: GUESS (low)
-        if (((Struct_141579120_bucket*)bucket)->unk08 != 0) {
+        if (((Struct_141579120_bucket*)bucket)->next != 0) {
             do {
                 vertexMatch = vertexPrev;
                 if (*(unsigned*)bucket[0] == vertexId) {
                     vertexFound = true;
                     vertexMatch = (unsigned*)bucket[0];
                 } else {
-                    bucket = (long long*)((Struct_141579120_bucket*)bucket)->unk08;
+                    bucket = (long long*)((Struct_141579120_bucket*)bucket)->next;
                 }
             } while (!vertexFound && (vertexPrev = vertexMatch, bucket != (long long*)this->vertexShaders.sentinel));
         }
@@ -119,14 +119,14 @@ bool BSShader::FindShaderPair(unsigned vertexId /* src: GUESS (medium) */, unsig
         if (pixelTable != 0) {
             long long* bucket = (long long*)((unsigned long long)(((int)this->pixelShaders.capacity - 1u) & pixelId) * 0x10 + pixelTable);  // src: GUESS (medium)
             unsigned* pixelPrev = nullEntry;  // src: GUESS (low)
-            if (((Struct_141579120_bucket*)bucket)->unk08 != 0) {
+            if (((Struct_141579120_bucket*)bucket)->next != 0) {
                 do {
                     pixelMatch = pixelPrev;
                     if (*(unsigned*)bucket[0] == pixelId) {
                         pixelFound = true;
                         pixelMatch = (unsigned*)bucket[0];
                     } else {
-                        bucket = (long long*)((Struct_141579120_bucket*)bucket)->unk08;
+                        bucket = (long long*)((Struct_141579120_bucket*)bucket)->next;
                     }
                 } while (!pixelFound && (pixelPrev = pixelMatch, bucket != (long long*)this->pixelShaders.sentinel));
             }

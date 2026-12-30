@@ -15,9 +15,9 @@ struct Struct_140224530_node {
     unsigned char _pad_0[0xF0];
     int unkF0;  // F0
     unsigned char _pad_F4[0x24];
-    void* unk118;  // 118
+    void* children;  // 118  src: GUESS (medium)
     unsigned char _pad_120[0x2];
-    unsigned short unk122;  // 122
+    unsigned short childCount;  // 122  src: GUESS (medium)
     unsigned char _pad_124[0x4];
 };
 static_assert(sizeof(Struct_140224530_node) == 0x128, "Struct_140224530_node layout");
@@ -39,13 +39,13 @@ extern "C" void sub_140224530(char* self) {
         if (node) {
             if (node->unkF0) {
                 unsigned int i = 0;  // src: GUESS (high)
-                if (node->unk122) {
+                if (node->childCount) {
                     do {
-                        Opaque_140224530_child* child = (Opaque_140224530_child*)((char**)node->unk118)[(unsigned long long)i];  // src: GUESS (medium)
+                        Opaque_140224530_child* child = (Opaque_140224530_child*)((char**)node->children)[(unsigned long long)i];  // src: GUESS (medium)
                         if (child)
                             sub_140224530((char*)child);
                         ++i;
-                    } while (i < node->unk122);
+                    } while (i < node->childCount);
                 }
             }
         }

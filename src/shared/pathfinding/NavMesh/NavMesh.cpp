@@ -96,7 +96,7 @@ namespace {
 // Struct_1404b9640_entry: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_1404b9640_entry {
     unsigned char _pad_0[0x10];
-    int unk10;                          // 10
+    int navmeshFormID;                          // 10  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_1404b9640_entry) == 0x14, "Struct_1404b9640_entry layout");
 }
@@ -126,7 +126,7 @@ namespace {
 // Struct_1404b9640_ret: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_1404b9640_ret {
     unsigned char _pad_0[0xC];
-    unsigned int unk0C;                 // 0C
+    unsigned int flags;                 // 0C  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_1404b9640_ret) == 0x10, "Struct_1404b9640_ret layout");
 }
@@ -161,7 +161,7 @@ struct Opaque_1404c1690_owner;
 namespace {
 // Struct_1404b9640_doorEntry: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_1404b9640_doorEntry {
-    void* unk00;                        // 00
+    void* door;                        // 00  src: GUESS (medium)
     unsigned short triIndex;               // 08  src: GUESS (low)
     unsigned char _pad_A[0x6];
 };
@@ -868,9 +868,9 @@ namespace {
 // Struct_1404bfb90_self: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
 struct Struct_1404bfb90_self {
     unsigned char _pad_0[0x50];
-    void* unk50;                        // 50
+    void* triangles;                        // 50  src: GUESS (medium)
     unsigned char _pad_58[0x8];
-    unsigned int unk60;                 // 60
+    unsigned int triangleCount;                 // 60  src: GUESS (medium)
     unsigned char _pad_64[0x4];
 };
 static_assert(sizeof(Struct_1404bfb90_self) == 0x68, "Struct_1404bfb90_self layout");
@@ -931,10 +931,10 @@ char* NavMesh::RemoveDoorPortal(unsigned short key /* src: GUESS (medium) */) {
         if (idx < this->doorPortals.size) {
             unsigned short triIdx = 0xFFFF;  // src: GUESS (medium)
             Struct_1404b9640_doorEntry* doorEntry = (Struct_1404b9640_doorEntry*)((char*)this->doorPortals.data + ((unsigned long long)idx << 4));  // src: GUESS (medium)
-            if (doorEntry && doorEntry->unk00) {
+            if (doorEntry && doorEntry->door) {
                 triIdx = doorEntry->triIndex;
                 unsigned handleBuf[4];  // src: GUESS (low)
-                unsigned* handle = PathingDoor_QDoor((char*)doorEntry->unk00, handleBuf);  // src: GUESS (medium)
+                unsigned* handle = PathingDoor_QDoor((char*)doorEntry->door, handleBuf);  // src: GUESS (medium)
                 char* resolved = 0;  // src: GUESS (medium)
                 BSPointerHandleManagerInterface_GetSmartPointer_7ed00(handle, &resolved);
                 char* target = resolved;  // src: GUESS (medium)
@@ -945,7 +945,7 @@ char* NavMesh::RemoveDoorPortal(unsigned short key /* src: GUESS (medium) */) {
                     if (lock)
                         BSReadWriteLock_UnlockForRead(lock);
                     if (entry) {
-                        if (entry->unk10 == (int)this->formID) {
+                        if (entry->navmeshFormID == (int)this->formID) {
                             BSReadWriteLock_LockForWrite((volatile unsigned long*)lock);
                             BaseExtraList_Remove(target + 0x70, (BSExtraData*)entry, true);
                             if (lock)
@@ -968,7 +968,7 @@ char* NavMesh::RemoveDoorPortal(unsigned short key /* src: GUESS (medium) */) {
         idx = BSNavmesh_GetDoorPortalArrayIndex(container, curKey);
     }
     Struct_1404b9640_ret* ret = (Struct_1404b9640_ret*)((char*)this->triangles.data + ((unsigned long long)curKey << 4));  // src: GUESS (medium)
-    ret->unk0C &= ~0x400u;
+    ret->flags &= ~0x400u;
     return (char*)ret;  // src: GUESS (low)
 }
 
@@ -2207,22 +2207,22 @@ void NavMesh::FloodFillVisit(unsigned short triIndex /* src: GUESS (medium) */, 
     SKD_FN(1404bfb90);
     Struct_1404bfb90_self* self /* src: GUESS (medium) */ = (Struct_1404bfb90_self*)this;
     Opaque_1404bfb90_callbackCtx* callbackCtx /* src: GUESS (low) */ = (Opaque_1404bfb90_callbackCtx*)callbackCtx__p;
-    if ((uint32_t)triIndex <= self->unk60) {
-        char* base = (char*)self->unk50;
+    if ((uint32_t)triIndex <= self->triangleCount) {
+        char* base = (char*)self->triangles;
         size_t offset = (size_t)triIndex << 4;
         uint32_t flags = *(uint32_t*)(base + offset + 0xC);
         if (((flags >> 11) & 1) == 0) {
             // visit callback runs only on first visit of this triangle
             if (callbackCtx) {
                 BSTScrapArray_UInt16_PushBack((char*)callbackCtx, &triIndex);
-                base = (char*)self->unk50;
+                base = (char*)self->triangles;
             }
             *(uint32_t*)(base + offset + 0xC) |= 0x800u;
             size_t edge_off = offset + 6;
             uint32_t mask = 1;
             size_t count = 3;
             do {
-                char* cur_base = (char*)self->unk50;
+                char* cur_base = (char*)self->triangles;
                 uint16_t neighbor = *(uint16_t*)(cur_base + edge_off);
                 if (neighbor != 0xFFFF && (*(uint32_t*)(cur_base + offset + 0xC) & mask) == 0) {
                     NavMesh_FloodFillVisit(self, neighbor, callbackCtx);

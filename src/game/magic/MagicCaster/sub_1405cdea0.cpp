@@ -8,9 +8,9 @@ namespace {
 // Struct_1405cdea0_fallbackRef: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
 struct Struct_1405cdea0_fallbackRef {
     unsigned char _pad_0[0x54];
-    unsigned int unk54;                 // 54
-    unsigned int unk58;                 // 58
-    unsigned int unk5C;                 // 5C
+    unsigned int posX;                 // 54  src: GUESS (low)
+    unsigned int posY;                 // 58  src: GUESS (low)
+    unsigned int posZ;                 // 5C  src: GUESS (low)
 };
 static_assert(sizeof(Struct_1405cdea0_fallbackRef) == 0x60, "Struct_1405cdea0_fallbackRef layout");
 }
@@ -27,9 +27,9 @@ extern "C" void sub_1405cdea0(ActorMagicCaster* self /* src: GUESS (low) */, uns
         if (casterActor) casterActor->AdjustLocationForFirstPerson((float*)arResult);
     } else {
         if (apCasterREFR) {
-            arResult[0] = apCasterREFR->unk54;
-            arResult[1] = apCasterREFR->unk58;
-            arResult[2] = apCasterREFR->unk5C;
+            arResult[0] = apCasterREFR->posX;
+            arResult[1] = apCasterREFR->posY;
+            arResult[2] = apCasterREFR->posZ;
         }
     }
 }

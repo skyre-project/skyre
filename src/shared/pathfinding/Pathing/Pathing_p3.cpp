@@ -53,7 +53,7 @@ namespace {
 // Struct_1404d7ec0_ref: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_1404d7ec0_ref {
     unsigned char _pad_0[0x8];
-    int unk08;  // 08
+    int refCount;  // 08  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_1404d7ec0_ref) == 0xC, "Struct_1404d7ec0_ref layout");
 }
@@ -82,12 +82,12 @@ namespace {
 // Struct_1404d8700_raw: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_1404d8700_raw {
     unsigned char _pad_0[0x8C];
-    float unk8C;  // 8C
+    float goalRadius;  // 8C  src: GUESS (medium)
     unsigned char _pad_90[0x30];
-    float unkC0;  // C0
+    float startRadius;  // C0  src: GUESS (medium)
     unsigned char _pad_C4[0x6C];
-    float unk130;                       // 130
-    float unk134;                       // 134
+    float outerRadius;                       // 130  src: GUESS (low)
+    float innerRadius;                       // 134  src: GUESS (low)
 };
 static_assert(sizeof(Struct_1404d8700_raw) == 0x138, "Struct_1404d8700_raw layout");
 }
@@ -148,7 +148,7 @@ namespace {
 // Struct_1404d8200_mesh1: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_1404d8200_mesh1 {
     void* unk00;                        // 00
-    int unk08;                          // 08
+    int refCount;                          // 08  src: GUESS (medium)
     unsigned char _pad_C[0x4];
 };
 static_assert(sizeof(Struct_1404d8200_mesh1) == 0x10, "Struct_1404d8200_mesh1 layout");
@@ -158,7 +158,7 @@ namespace {
 // Struct_1404d8200_mesh2: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_1404d8200_mesh2 {
     void* unk00;                        // 00
-    int unk08;                          // 08
+    int refCount;                          // 08  src: GUESS (medium)
     unsigned char _pad_C[0x4];
 };
 static_assert(sizeof(Struct_1404d8200_mesh2) == 0x10, "Struct_1404d8200_mesh2 layout");
@@ -205,9 +205,9 @@ namespace {
 // Struct_1404d9fd0_stepNode: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_1404d9fd0_stepNode {
     unsigned char _pad_0[0x54];
-    float unk54;                        // 54
-    float unk58;                        // 58
-    float unk5C;                        // 5C
+    float positionX;                        // 54  src: GUESS (medium)
+    float positionY;                        // 58  src: GUESS (medium)
+    float positionZ;                        // 5C  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_1404d9fd0_stepNode) == 0x60, "Struct_1404d9fd0_stepNode layout");
 }
@@ -242,7 +242,7 @@ struct Struct_1404d7ec0_mesh {
     unsigned char _pad_0[0x10];
     void* verts;  // 10  src: GUESS (low)
     unsigned char _pad_18[0x10];
-    Struct_1404d7ec0_unk28_el* unk28;  // 28
+    Struct_1404d7ec0_unk28_el* triangles;  // 28  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_1404d7ec0_mesh) == 0x30, "Struct_1404d7ec0_mesh layout");
 }
@@ -303,8 +303,8 @@ namespace {
 // Struct_1404d8200_p: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
 struct Struct_1404d8200_p {
     unsigned char _pad_0[0x130];
-    float unk130;                       // 130
-    float unk134;                       // 134
+    float outerRadius;                       // 130  src: GUESS (low)
+    float innerRadius;                       // 134  src: GUESS (low)
 };
 static_assert(sizeof(Struct_1404d8200_p) == 0x138, "Struct_1404d8200_p layout");
 }
@@ -922,7 +922,7 @@ unsigned char Pathing::FindClosePointViaNavMesh(PathingQueryObject** managerHand
                     Struct_1404d7ec0_mesh* mesh = (Struct_1404d7ec0_mesh*)last->mesh;  // src: GUESS (medium) (navmesh of last triangle)
                     unsigned long long tri = last->tri;  // src: GUESS (medium) (triangle index)
                     float tv[9];  // src: GUESS (medium) (three triangle vertices)
-                    unsigned short* idx = (unsigned short*)(mesh->unk28)[tri].unk00;  // src: GUESS (medium) (triangle vertex indices)
+                    unsigned short* idx = (unsigned short*)(mesh->triangles)[tri].unk00;  // src: GUESS (medium) (triangle vertex indices)
                     const float* verts = (const float*)mesh->verts;  // src: GUESS (medium) (vertex array)
                     for (int v = 0; v < 3; ++v) {
                         const float* p = verts + 3ULL * idx[v];
@@ -942,7 +942,7 @@ unsigned char Pathing::FindClosePointViaNavMesh(PathingQueryObject** managerHand
         } else {
             result = 0;
         }
-        if (ref && _InterlockedExchangeAdd((volatile long*)&ref->unk08, -1) == 1)
+        if (ref && _InterlockedExchangeAdd((volatile long*)&ref->refCount, -1) == 1)
             ((PolymorphicObject*)ref)->DeletingDtor(1);
     } else {
         result = 0;
@@ -1070,8 +1070,8 @@ unsigned char Pathing::FindSafeStraightLinePathPoint(void** request /* src: GUES
                             BSPathingRequest_CopyTo((long long)(*request), (long long)&closeReq);
                             BSPathingLocation_assign(&closeReq.loc, (const Rec*)((char*)*request + 0x58));
                             Struct_1404d8200_p* p = (Struct_1404d8200_p*)(*request);
-                            closeReq.f130 = p->unk130;
-                            closeReq.f134 = p->unk134;
+                            closeReq.f130 = p->outerRadius;
+                            closeReq.f134 = p->innerRadius;
 
                             ClosePtTemp* closePtr = &closeReq;
                             _InterlockedIncrement(&closeReq.refCount);
@@ -1118,7 +1118,7 @@ unsigned char Pathing::FindSafeStraightLinePathPoint(void** request /* src: GUES
                 ReleasePathingReadLock(&ctx57);
             }
 
-            if (mesh2 && _InterlockedExchangeAdd((volatile long*)&mesh2->unk08, -1) == 1) {
+            if (mesh2 && _InterlockedExchangeAdd((volatile long*)&mesh2->refCount, -1) == 1) {
                 ((PolymorphicObject*)mesh2)->DeletingDtor(1);
             }
             goto done;
@@ -1127,7 +1127,7 @@ unsigned char Pathing::FindSafeStraightLinePathPoint(void** request /* src: GUES
 
     result = 0;
 done:
-    if (mesh1 && _InterlockedExchangeAdd((volatile long*)&mesh1->unk08, -1) == 1) {
+    if (mesh1 && _InterlockedExchangeAdd((volatile long*)&mesh1->refCount, -1) == 1) {
         ((PolymorphicObject*)mesh1)->DeletingDtor(1);
     }
     return result;
@@ -1162,7 +1162,7 @@ unsigned char Pathing::FindSafeStraightLinePathPoint(TESObjectREFR* startRef /* 
         float diff1 = maxss(max1.y - min1.y, max1.x - min1.x);
         float scale1 = startRef->GetScale();
         float startRadius = maxss(scale1 * diff1, kFloat_32) * kFloat_0p5_copy3;
-        ((Struct_1404d8700_raw*)req.raw)->unkC0 = startRadius;
+        ((Struct_1404d8700_raw*)req.raw)->startRadius = startRadius;
 
         Vec3_1404d8700 tmpMax, tmpMin;
         Vec3_1404d8700* pMax2 = (Vec3_1404d8700*)goalRef->GetBoundMax(&tmpMax);
@@ -1182,9 +1182,9 @@ unsigned char Pathing::FindSafeStraightLinePathPoint(TESObjectREFR* startRef /* 
         if (!(goalRadius > 0.0f)) {
             goalRadius = kFloat_Max;
         }
-        ((Struct_1404d8700_raw*)req.raw)->unk8C = goalRadius;
-        ((Struct_1404d8700_raw*)req.raw)->unk130 = (padding * str_Fff) + startRadius;
-        ((Struct_1404d8700_raw*)req.raw)->unk134 = startRadius + padding;
+        ((Struct_1404d8700_raw*)req.raw)->goalRadius = goalRadius;
+        ((Struct_1404d8700_raw*)req.raw)->outerRadius = (padding * str_Fff) + startRadius;
+        ((Struct_1404d8700_raw*)req.raw)->innerRadius = startRadius + padding;
 
         ReqSmartPtr sp(&req);
         result = Pathing_FindSafeStraightLinePathPoint_d8200(this, &sp.p, outPath, 0);
@@ -1297,9 +1297,9 @@ unsigned char Pathing::FindFirstDoorToGoal(unsigned* startPos /* src: GUESS (low
 
                     for (unsigned i = startIdx; i < hlRes.size; ++i) {
                         Struct_1404d9fd0_stepNode* stepNode = (Struct_1404d9fd0_stepNode*)hlRes.data[i * 3];
-                        float dx = stepNode->unk54 - curX;
-                        float dy = stepNode->unk58 - curY;
-                        float dz = stepNode->unk5C - curZ;
+                        float dx = stepNode->positionX - curX;
+                        float dy = stepNode->positionY - curY;
+                        float dz = stepNode->positionZ - curZ;
                         totalDist += FastSqrt(dx * dx + dy * dy + dz * dz);
 
                         float* nextPos = (float*)DoorTeleportData_GetTeleportPosition(CallGetNodeData((char*)stepNode));

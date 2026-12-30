@@ -14,7 +14,7 @@ static_assert(sizeof(Struct_140b15e50_unk00) == 0x18, "Struct_140b15e50_unk00 la
 namespace {
 // Struct_140b15e50_result: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
 struct Struct_140b15e50_result {
-    Struct_140b15e50_unk00* unk00;  // 00
+    Struct_140b15e50_unk00* firstBody;  // 00  src: GUESS (medium)
     unsigned char _pad_8[0x8];
     void* next;  // 10  src: GUESS (medium)
     unsigned char _pad_18[0x18];
@@ -33,8 +33,8 @@ extern "C" void* sub_140b15e50(hkbExtractRagdollPoseModifier* modifier /* src: G
         result = (Struct_140b15e50_result*)hkbRagdollDriver_getRagdoll((char*)driverRef);
         if (result) {
             result = (Struct_140b15e50_result*)result->next;
-            if (result->unk00) {
-                if (result->unk00->unk10) {
+            if (result->firstBody) {
+                if (result->firstBody->unk10) {
                     bool flag = (char)modifier->enableComputeWorldFromModel != 0;
                     return hkbRagdollDriver_mapRagdollPoseToHighRes_Default(driverRef, context, inOut, flag,
                                                                             (int)(short)modifier->poseMatchingBone0,

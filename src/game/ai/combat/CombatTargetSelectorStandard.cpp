@@ -87,7 +87,7 @@ namespace {
 // Struct_140863330_threadBase: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_140863330_threadBase {
     unsigned char _pad_0[0x2A08];
-    int unk2A08;  // 2A08
+    int initThreadEpoch;  // 2A08  src: GUESS (medium)
     unsigned char _pad_2A0C[0x4];
 };
 static_assert(sizeof(Struct_140863330_threadBase) == 0x2A10, "Struct_140863330_threadBase layout");
@@ -246,7 +246,7 @@ unsigned CombatTargetSelectorStandard::GetObjectType_140863330() {
         Opaque_140863330_tlsBlock* tlsBlock = (Opaque_140863330_tlsBlock*)__readgsqword(0x58);  // src: GUESS (medium) current thread's TLS array
         Struct_140863330_threadBase* threadBase = (Struct_140863330_threadBase*)((void**)tlsBlock)[tlsIndex];  // src: GUESS (medium) per-thread data block
         // Per-thread generation check: cached value is valid while guard >= thread's stored value.
-        if (CombatTargetSelectorStandard_GetObjectType_63330_guard <= threadBase->unk2A08)
+        if (CombatTargetSelectorStandard_GetObjectType_63330_guard <= threadBase->initThreadEpoch)
             return CombatTargetSelectorStandard_GetObjectType_63330_static_int;
         crt_Init_thread_header(&CombatTargetSelectorStandard_GetObjectType_63330_guard);
         if (CombatTargetSelectorStandard_GetObjectType_63330_guard != -1)

@@ -4,9 +4,9 @@
 namespace {
 // Struct_1411ddf30_arr: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
 struct Struct_1411ddf30_arr {
-    long long unk00;  // 00
+    long long entries;  // 00  src: GUESS (medium)
     unsigned char _pad_8[0x8];
-    unsigned int unk10;  // 10
+    unsigned int count;  // 10  src: GUESS (medium)
     unsigned char _pad_14[0x4];
 };
 static_assert(sizeof(Struct_1411ddf30_arr) == 0x18, "Struct_1411ddf30_arr layout");
@@ -19,15 +19,15 @@ extern "C" void sub_1411ddf30(Struct_1411ddf30_arr* arr /* src: GUESS (low) */, 
     if (lo < hi) {
         cursor = lo;
         do {
-            long long data = arr->unk00;  // src: GUESS (medium)
+            long long data = arr->entries;  // src: GUESS (medium)
             i = cursor;
             j = hi;
             long long byteOff = 2LL * cursor;  // src: GUESS (medium)
-            unsigned short* pivotPtr = (unsigned short*)(byteOff + arr->unk00);  // src: GUESS (medium)
+            unsigned short* pivotPtr = (unsigned short*)(byteOff + arr->entries);  // src: GUESS (medium)
             if (cursor < hi) {
                 // Partition scan: i and j close in on each other around the pivot value
                 for (;;) {
-                    data = arr->unk00;
+                    data = arr->entries;
                     unsigned short pivot = *pivotPtr;  // src: GUESS (medium)
                     while (*(unsigned short*)(data + 2LL * j) > pivot) {
                         if (i >= --j)
@@ -54,7 +54,7 @@ extern "C" void sub_1411ddf30(Struct_1411ddf30_arr* arr /* src: GUESS (low) */, 
         }
             if (j)
                 sub_1411ddf30(arr, ctx, cursor, j - 1);  // src: GUESS (low)
-            if (j >= arr->unk10 - 1)
+            if (j >= arr->count - 1)
                 break;
             cursor = j + 1;
         } while (j + 1 < hi);

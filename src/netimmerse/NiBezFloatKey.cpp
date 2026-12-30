@@ -17,8 +17,8 @@ struct MemoryManager;
 namespace {
 // Struct_140f8db20_block: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_140f8db20_block {
-    unsigned long long unk00;           // 00
-    unsigned char unk08[0x8];           // 08  src: SHAPE (embedded object: address only)
+    unsigned long long count;           // 00  src: GUESS (medium)
+    unsigned char keys[0x8];           // 08  src: SHAPE (embedded object: address only); name src: GUESS (medium)
 };
 static_assert(sizeof(Struct_140f8db20_block) == 0x10, "Struct_140f8db20_block layout");
 }
@@ -26,7 +26,7 @@ namespace {
 // Struct_140f8db20_elements: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_140f8db20_elements {
     unsigned char _pad_0[0xC];
-    unsigned char unk0C[0x4];  // 0C  src: SHAPE (embedded object: address only)
+    unsigned char outTangent[0x4];  // 0C  src: SHAPE (embedded object: address only); name src: GUESS (low)
 };
 static_assert(sizeof(Struct_140f8db20_elements) == 0x10, "Struct_140f8db20_elements layout");
 }
@@ -98,12 +98,12 @@ void* NiBezFloatKey::CreateFromStream(NiStream* self, unsigned int count /* src:
     Struct_140f8db20_block* block = (Struct_140f8db20_block*)MemoryManager_Allocate_size_align_aligned(&MemoryManager_Instance_cbuffer, allocSize, 0, 0);  // src: GUESS (medium) allocation result
     Struct_140f8db20_elements* elements = 0;  // src: GUESS (medium) first element, past the header
     if (block) {
-        block->unk00 = rsi;
-        elements = (Struct_140f8db20_elements*)&block->unk08;
+        block->count = rsi;
+        elements = (Struct_140f8db20_elements*)&block->keys;
         EHVectorConstructorIterator(elements, 0x10, rsi, sub_140f8e2e0, EmptyFunction_8e2f0);  // src: GUESS (low)
     }
     if (count) {
-        char* q = (char*)&elements->unk0C;  // src: GUESS (low) points at element field, offset by -0xc in calls
+        char* q = (char*)&elements->outTangent;  // src: GUESS (low) points at element field, offset by -0xc in calls
         do {
             NiFloatKey_LoadBinary(q - 0xc, self);
             NiBinaryStream* o = self->iStr;  // src: GUESS (low) stream object used for both writes

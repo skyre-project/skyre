@@ -78,7 +78,7 @@ struct Struct_1405c9810_hit {
     unsigned char _pad_0[0x50];
     void* formPtr;  // 50  src: GUESS (low)
     unsigned char _pad_58[0x38];
-    void* unk90;  // 90
+    void* light;  // 90  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_1405c9810_hit) == 0x98, "Struct_1405c9810_hit layout");
 }
@@ -279,7 +279,7 @@ void LightEffect::AttachBestLightEffect(MagicTarget* effect /* src: GUESS (mediu
         Opaque_1405c9810_formPtr* formPtr = (Opaque_1405c9810_formPtr*)hit->formPtr;  // src: GUESS (low)
         if (formPtr)
             target = MagicTarget_GetTargetAsActor((MagicTarget*)formPtr);
-        if (!hit->unk90) {
+        if (!hit->light) {
             if (target) {
                 if (!((long long (*)(char*))sub_1402e76f0)((char*)target) && LightEffect_iLightCount <= iMagicLightMaxCount) {
                     TESObjectLIGH* lightForm = (TESObjectLIGH*)*(char**)(((char*)ActiveEffect_QEffectSetting((ActiveEffect*)hit)) + 0x70);  // src: GUESS (medium)
@@ -290,8 +290,8 @@ void LightEffect::AttachBestLightEffect(MagicTarget* effect /* src: GUESS (mediu
                             NiNode* attachNode = (NiNode*)FindAttachNode((LightEffect*)hit, niNode);  // src: GUESS (low)
                             if (attachNode) {
                                 NiPointLight* lightObj = (NiPointLight*)lightForm->GenDynamic((long long*)target, (long long*)attachNode, 1, 1, 0);  // src: GUESS (medium)
-                                NiPointer_NiRefObject_assign_c9ab0(&hit->unk90, lightObj);
-                                target->SetSpellEffectLight((NiPointLight*)hit->unk90);
+                                NiPointer_NiRefObject_assign_c9ab0(&hit->light, lightObj);
+                                target->SetSpellEffectLight((NiPointLight*)hit->light);
                                 ++LightEffect_iLightCount;
                             }
                         }

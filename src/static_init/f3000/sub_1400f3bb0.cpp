@@ -7,7 +7,7 @@ namespace {
 // Struct_1400f3bb0_blk: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_1400f3bb0_blk {
     unsigned char _pad_0[0x2A08];
-    int unk2A08;                        // 2A08
+    int initThreadEpoch;                        // 2A08  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_1400f3bb0_blk) == 0x2A0C, "Struct_1400f3bb0_blk layout");
 }
@@ -42,7 +42,7 @@ extern "C" int sub_1400f3bb0() {
     DAT_143350f80 = (void*)AutoRegisterFactory_BSTDerivedCreator_MovementHandlerAgentTranslationController_MovementAgent_BSTCreateFactory;
     char* tls = (char*)__readgsqword(0x58);
     Struct_1400f3bb0_blk* blk = (Struct_1400f3bb0_blk*)*(char**)(tls + (unsigned long long)g_tls_index * 8);
-    if (MovementControllerAI_LoadSet_guard_2 > blk->unk2A08) {
+    if (MovementControllerAI_LoadSet_guard_2 > blk->initThreadEpoch) {
       crt_Init_thread_header(&MovementControllerAI_LoadSet_guard_2);
       if (MovementControllerAI_LoadSet_guard_2 == -1) {
         crt_memset(&MovementControllerAI_LoadSet_static_data_4[0], 0, 0x320);

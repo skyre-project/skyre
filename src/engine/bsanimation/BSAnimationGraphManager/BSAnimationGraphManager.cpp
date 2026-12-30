@@ -106,7 +106,7 @@ struct Struct_140547a50_elem {
     unsigned char _pad_C[0x4];
     float fieldY;  // 10  src: GUESS (low)
     unsigned char _pad_14[0x4];
-    signed char unk18;  // +18
+    signed char flagByte;  // +18  src: GUESS (low)
     unsigned char _pad_19[0x7];
 };
 static_assert(sizeof(Struct_140547a50_elem) == 0x20, "Struct_140547a50_elem layout");
@@ -170,7 +170,7 @@ namespace {
 // Struct_140bc1230_unk00: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_140bc1230_unk00 {
     unsigned char _pad_0[0x2A08];
-    int unk2A08;  // 2A08
+    int initThreadEpoch;  // 2A08  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_140bc1230_unk00) == 0x2A0C, "Struct_140bc1230_unk00 layout");
 }
@@ -365,13 +365,13 @@ namespace {
 // Struct_140bc1600_child: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
 struct Struct_140bc1600_child {
     unsigned char _pad_0[0x40];
-    int unk40;  // 40
+    int graphCapacity;  // 40  src: GUESS (medium)
     unsigned char _pad_44[0x4];
     void* list;                        // 48  src: GUESS (low)
-    unsigned int unk50;                 // 50
+    unsigned int graphCount;                 // 50  src: GUESS (medium)
     unsigned char _pad_54[0x4];
     unsigned char _pad_58[0x48];
-    unsigned long unkA0;  // A0
+    unsigned long dependentManagerLock;  // A0  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_140bc1600_child) == 0xA8, "Struct_140bc1600_child layout");
 }
@@ -389,8 +389,8 @@ static_assert(sizeof(Struct_14054bcd0_node) == 0x18, "Struct_14054bcd0_node layo
 namespace {
 // Struct_140bc1230_bucket: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
 struct Struct_140bc1230_bucket {
-    long long unk00;                    // 00
-    Struct_14054bcd0_slot* unk08;       // 08
+    long long key;                    // 00  src: GUESS (medium)
+    Struct_14054bcd0_slot* streamEntry;       // 08  src: GUESS (medium)
     Struct_140bc1230_bucket* next;     // 10  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_140bc1230_bucket) == 0x18, "Struct_140bc1230_bucket layout");
@@ -944,7 +944,7 @@ char BSAnimationGraphManager::GetClipInfoFromEvent(int flags /* src: GUESS (low)
                 if (ptr1) {
                     u64 ptr0 = pair[0];  // src: GUESS (medium) first resolved pointer
                     if (ptr0) {
-                        char flagByte = elem->unk18;  // src: GUESS (medium) trailing byte of entry
+                        char flagByte = elem->flagByte;  // src: GUESS (medium) trailing byte of entry
                         float fieldY = elem->fieldY;  // src: GUESS (medium) entry float at +0x10
                         float fieldX = elem->fieldX;  // src: GUESS (medium) entry float at +0x8
                         Functor g;  // src: GUESS (medium) functor for the append reserve call
@@ -1741,7 +1741,7 @@ unsigned char BSAnimationGraphManager::Load(AnimationStreamLoadGame* visitor /* 
                 else
                     allMatched = 0;
             } else {
-                if (BSAnimationGraphManager_Load_guard > ((Struct_140bc1230_unk00*)tlsSlot->graph)->unk2A08) {
+                if (BSAnimationGraphManager_Load_guard > ((Struct_140bc1230_unk00*)tlsSlot->graph)->initThreadEpoch) {
                     crt_Init_thread_header(&BSAnimationGraphManager_Load_guard);
                     if (BSAnimationGraphManager_Load_guard == -1) {
                         memset(BSAnimationGraphManager_Load_static_data, 0, 0xe0);
@@ -1758,12 +1758,12 @@ unsigned char BSAnimationGraphManager::Load(AnimationStreamLoadGame* visitor /* 
                 if (BSAnimationGraphManager_Load_static_qword_3) {
                     Struct_140bc1230_bucket* bucket = &((Struct_140bc1230_bucket*)BSAnimationGraphManager_Load_static_qword_3)[(hash & (unsigned)(BSAnimationGraphManager_Load_static_qword - 1))];  // src: GUESS (low)
                     if (bucket->next) {
-                        while (bucket->unk00 != handle.v) {
+                        while (bucket->key != handle.v) {
                             bucket = bucket->next;
                             if ((long long*)bucket == (long long*)BSAnimationGraphManager_Load_static_qword_2)
                                 goto L21;
                         }
-                        Struct_14054bcd0_slot* entry = bucket->unk08;  // src: GUESS (low)
+                        Struct_14054bcd0_slot* entry = bucket->streamEntry;  // src: GUESS (low)
                         if (entry)
                             ((VA)(*(const AnimationStreamEntry_vtbl**)entry)->AcceptStream)(entry, (char*)visitor);  // class: GUESS (confidence: low) (placeholder: class not known)
                     }
@@ -1817,10 +1817,10 @@ unsigned char BSAnimationGraphManager::SendEventToSubManagers(unsigned long long
             int matchCount = 0;  // src: GUESS (medium) (count of sub_140bcf690 matches)
             {
                 Guard_140bc1600 childLock;  // src: GUESS (medium) (scope guard for child lock)
-                BSAutoLock_BSSpinLock_ctor((void**)&childLock.p, (void*)((volatile unsigned long*)&child->unkA0));
-                for (unsigned int i = 0; i < child->unk50; ++i) {  // src: GUESS (high) (child entry index)
+                BSAutoLock_BSSpinLock_ctor((void**)&childLock.p, (void*)((volatile unsigned long*)&child->dependentManagerLock));
+                for (unsigned int i = 0; i < child->graphCount; ++i) {  // src: GUESS (high) (child entry index)
                     unsigned long long** list = (unsigned long long**)&child->list;  // src: GUESS (low) (inline or heap child array)
-                    if (child->unk40 >= 0)
+                    if (child->graphCapacity >= 0)
                         list = (unsigned long long**)child->list;
                     if (BShkbAnimationGraph_NotifyAnimationGraph((BShkbAnimationGraph*)list[i], visitCtx))
                         ++matchCount;

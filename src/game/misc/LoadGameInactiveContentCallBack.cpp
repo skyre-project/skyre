@@ -35,7 +35,7 @@ namespace {
 // Struct_14062c7e0_DAT_143230530: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_14062c7e0_DAT_143230530 {
     unsigned char _pad_0[0x11];
-    unsigned char unk11[0x7];  // 11  src: SHAPE (embedded object: address only)
+    unsigned char resetGame[0x7];  // 11  src: SHAPE (embedded object: address only); name src: GUESS (low) (field of Main)
 };
 static_assert(sizeof(Struct_14062c7e0_DAT_143230530) == 0x18, "Struct_14062c7e0_DAT_143230530 layout");
 }
@@ -310,7 +310,7 @@ void LoadGameInactiveContentCallBack::Run(uint8_t buttonIndex /* src: GUESS (med
             }
             if (sub_140a69280(g_Main_Init_ptr, (char*)&arr.data, 1)) {
                 ((Struct_14062c7e0_DAT_143223e60*)pSaveLoadManager)->unk2B1 = 1;
-                *(uint16_t*)((Struct_14062c7e0_DAT_143230530*)appMain)->unk11 = 0x101;
+                *(uint16_t*)((Struct_14062c7e0_DAT_143230530*)appMain)->resetGame = 0x101;
             }
         }
     } else {

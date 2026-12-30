@@ -6,8 +6,8 @@ namespace {
 // Struct_141453bb0_a1: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_141453bb0_a1 {
     unsigned char _pad_0[0x18];
-    unsigned long long unk18;           // 18
-    unsigned char unk20[0x8];           // 20  src: SHAPE (embedded object: address only)
+    unsigned long long entryCount;           // 18  src: GUESS (medium)
+    unsigned char inlineEntries[0x8];           // 20  src: SHAPE (embedded object: address only); name src: GUESS (medium)
 };
 static_assert(sizeof(Struct_141453bb0_a1) == 0x28, "Struct_141453bb0_a1 layout");
 }
@@ -18,8 +18,8 @@ extern "C" void* sub_141453bb0(Struct_141453bb0_a1* self /* src: GUESS (high) */
     unsigned long long i = 0;
     void* result = 0;
     try {
-        if (self->unk18) {
-            void** p = (void**)&self->unk20;
+        if (self->entryCount) {
+            void** p = (void**)&self->inlineEntries;
             do {
                 if (*p) {
                     if (g_bnet_ModDetails_dtor_pItem) {
@@ -33,7 +33,7 @@ extern "C" void* sub_141453bb0(Struct_141453bb0_a1* self /* src: GUESS (high) */
                 }
                 ++i;
                 p += 0xE;
-            } while (i < self->unk18);
+            } while (i < self->entryCount);
         }
     } catch (...) {
         throw;

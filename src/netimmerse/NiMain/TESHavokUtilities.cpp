@@ -106,7 +106,7 @@ namespace {
 // Struct_1404048e0_cfg: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_1404048e0_cfg {
     unsigned char _pad_0[0x20];
-    unsigned char unk20[0x8];  // 20  src: SHAPE (embedded object: address only)
+    unsigned char collisionFilter[0x8];  // 20  src: SHAPE (embedded object: address only); name src: GUESS (low)
 };
 static_assert(sizeof(Struct_1404048e0_cfg) == 0x28, "Struct_1404048e0_cfg layout");
 }
@@ -114,9 +114,9 @@ namespace {
 // Struct_1404048e0_obj: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_1404048e0_obj {
     unsigned char _pad_0[0x10];
-    unsigned long long unk10;  // 10
+    unsigned long long world;  // 10  src: GUESS (medium)
     unsigned char _pad_18[0x218];
-    unsigned char unk230[0x8];  // 230  src: SHAPE (embedded object: address only)
+    unsigned char linearVelocity[0x8];  // 230  src: SHAPE (embedded object: address only); name src: GUESS (medium)
 };
 static_assert(sizeof(Struct_1404048e0_obj) == 0x238, "Struct_1404048e0_obj layout");
 }
@@ -374,7 +374,7 @@ void TESHavokUtilities::AddExplosionImpulse(BSFadeNode* self /* src: GUESS (medi
         bhkRefObject* ctl = (bhkRefObject*)((char* (*)(void*))bhkCollisionObject_func)(holder);  // src: GUESS (medium) controller from holder
         if (ctl) {
             Struct_1404048e0_cfg* cfg = (Struct_1404048e0_cfg*)*(char**)&ctl->referencedObject;  // src: GUESS (low) config block
-            Struct_1404048e0_cfgData* cfgData = (Struct_1404048e0_cfgData*)&cfg->unk20;  // src: GUESS (low) data inside config block
+            Struct_1404048e0_cfgData* cfgData = (Struct_1404048e0_cfgData*)&cfg->collisionFilter;  // src: GUESS (low) data inside config block
             if (!cfg)
                 cfgData = 0;
             unsigned flags = 0;  // src: GUESS (low) packed flags word
@@ -404,8 +404,8 @@ void TESHavokUtilities::AddExplosionImpulse(BSFadeNode* self /* src: GUESS (medi
             Struct_1404048e0_obj* obj = (Struct_1404048e0_obj*)*(char**)&ctl->referencedObject;  // src: GUESS (low) object receiving impulse
             __m128 v = _mm_mul_ps(_mm_mul_ps(d, _mm_shuffle_ps(nz, nz, 0)),  // src: GUESS (medium) scaled impulse vector
                                   _mm_shuffle_ps(_mm_set_ss(factor), _mm_set_ss(factor), 0));
-            v = _mm_add_ps(v, *(__m128*)obj->unk230);
-            Guard g(obj->unk10);  // src: GUESS (medium) lock guard for the duration of the apply
+            v = _mm_add_ps(v, *(__m128*)obj->linearVelocity);
+            Guard g(obj->world);  // src: GUESS (medium) lock guard for the duration of the apply
             hkpEntity_Activate(obj);
             ((hkpMotion*)((Struct_1404048e0_obj_2*)obj)->motion)->setLinearVelocity(&v);
         }

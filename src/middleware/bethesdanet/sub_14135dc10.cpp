@@ -26,7 +26,7 @@ static_assert(sizeof(Struct_14135dc10_owner) == 0x2C8, "Struct_14135dc10_owner l
 // Struct_14135dc10_host: the object passed as the first argument; src: SHAPE (class not known)
 struct Struct_14135dc10_host {
     unsigned char _pad_0[0x23028];
-    Struct_14135dc10_owner* unk23028;  // 23028
+    Struct_14135dc10_owner* callback;  // 23028  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_14135dc10_host) == 0x23030, "Struct_14135dc10_host layout");
 
@@ -41,7 +41,7 @@ static __forceinline void ClearText(Struct_14135dc10_text* text) {
 extern "C" void FixedString_Append_28a50(char* self /* src: GUESS (high) */, const char* text /* src: GUESS (high) */);  // 141328a50
 
 extern "C" void sub_14135dc10(Struct_14135dc10_host* self /* src: GUESS (medium) */, const char* text /* src: GUESS (medium) */) {
-    Struct_14135dc10_owner* owner = self->unk23028;
+    Struct_14135dc10_owner* owner = self->callback;
     if (owner->text.unk8 != 0)
         return;
     Struct_14135dc10_text* slot = &owner->text;

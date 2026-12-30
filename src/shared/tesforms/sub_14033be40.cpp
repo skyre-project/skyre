@@ -13,9 +13,9 @@ namespace {
 // Struct_14033be40_threadData: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_14033be40_threadData {
     unsigned char _pad_0[0x600];
-    unsigned char unk600;  // 600
+    unsigned char isLogEnabled;  // 600  src: GUESS (medium)
     unsigned char _pad_601[0x1F];
-    void* unk620;  // 620
+    void* conditionQuest;  // 620  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_14033be40_threadData) == 0x628, "Struct_14033be40_threadData layout");
 }
@@ -30,14 +30,14 @@ extern "C" char sub_14033be40(TESObjectREFR* self /* src: GUESS (low) */, Opaque
     ModuleTlsBlock** tlsSlots = (ModuleTlsBlock**)__readgsqword(0x58);  // src: GUESS (medium) TLS array base
     *outValue = 0.0;
     Struct_14033be40_threadData* threadData = (Struct_14033be40_threadData*)tlsSlots[tlsIndex];  // src: GUESS (medium)
-    if (threadData->unk620) {
-        BGSLocation* loc = (BGSLocation*)((void* (*)(char*))TESQuest_GetAliasedLoc)((char*)threadData->unk620);  // src: GUESS (medium)
+    if (threadData->conditionQuest) {
+        BGSLocation* loc = (BGSLocation*)((void* (*)(char*))TESQuest_GetAliasedLoc)((char*)threadData->conditionQuest);  // src: GUESS (medium)
         if (loc) {
             if (key) {
                 float result = (float)(long long)(unsigned int)loc->GetRefTypeFlagValueCount(key, 0, 1, nullptr, 1, 0);  // src: GUESS (medium)
                 double asDouble = result;  // src: GUESS (medium)
                 *outValue = asDouble;
-                if (threadData->unk600)  // debug log flag
+                if (threadData->isLogEnabled)  // debug log flag
                     ConsoleLog_PrintLine(g_pConsoleLog, str_LocDeadCountF, asDouble);
             }
         }

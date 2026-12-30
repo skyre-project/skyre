@@ -25,8 +25,8 @@ namespace {
 struct Struct_141210640_self {
     unsigned char _pad_0[0x10];
     unsigned char unk10[0x18];          // 10  src: SHAPE (embedded object: address only)
-    unsigned char unk28[0x8];           // 28  src: SHAPE (embedded object: address only)
-    unsigned char unk30[0x8];           // 30  src: SHAPE (embedded object: address only)
+    unsigned char boxShape[0x8];           // 28  src: SHAPE (embedded object: address only); name src: GUESS (medium)
+    unsigned char shapePhantom[0x8];           // 30  src: SHAPE (embedded object: address only); name src: GUESS (medium)
 };
 static_assert(sizeof(Struct_141210640_self) == 0x38, "Struct_141210640_self layout");
 }
@@ -247,8 +247,8 @@ extern "C" void* sub_141210640(Struct_141210640_self* self /* src: GUESS (high) 
 
     Pair10* pair10 = new ((char*)&self->unk10) Pair10();  // src: GUESS (medium) (placement-new at +0x10)
     (void)pair10;
-    PtrField* boxHolder = new ((char*)&self->unk28) PtrField();  // src: GUESS (medium) (placement-new at +0x28)
-    PtrField* phantomHolder = new ((char*)&self->unk30) PtrField();  // src: GUESS (medium) (placement-new at +0x30)
+    PtrField* boxHolder = new ((char*)&self->boxShape) PtrField();  // src: GUESS (medium) (placement-new at +0x28)
+    PtrField* phantomHolder = new ((char*)&self->shapePhantom) PtrField();  // src: GUESS (medium) (placement-new at +0x30)
 
     unsigned* tlsSlot = &core1_tlsAllocTag;  // src: GUESS (medium) (TLS allocation tag slot)
     unsigned oldTag = *tlsSlot;  // src: GUESS (medium) (saved tag, restored below)

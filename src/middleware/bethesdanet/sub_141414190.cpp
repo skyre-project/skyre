@@ -7,7 +7,7 @@ namespace {
 struct Struct_141414190_a1 {
     void* unk00;  // 00
     unsigned char _pad_8[0x21FB0];
-    unsigned char unk21FB8[0x8];  // 21FB8  src: SHAPE (embedded object: address only)
+    unsigned char jsonWriter[0x8];  // 21FB8  src: SHAPE (embedded object: address only); name src: GUESS (medium)
 };
 static_assert(sizeof(Struct_141414190_a1) == 0x21FC0, "Struct_141414190_a1 layout");
 }
@@ -26,9 +26,9 @@ extern "C" void* sub_141414190(Struct_141414190_a1* self, void* token /* src: GU
         SessionTokenRequest_ctor(self, str_loginTokenLogin, 0, callback, 0x10);
         self->unk00 = DAT_141b11218;
         bnet_Request_AddMaskedField_d4330((long long)self, str_token);
-        JsonWriter_BeginObject((char*)&self->unk21FB8);
-        JsonWriter_WriteTextMember(&self->unk21FB8, str_token, token);
-        JsonWriter_EndObject((Q*)&self->unk21FB8);
+        JsonWriter_BeginObject((char*)&self->jsonWriter);
+        JsonWriter_WriteTextMember(&self->jsonWriter, str_token, token);
+        JsonWriter_EndObject((Q*)&self->jsonWriter);
     } catch (...) {
         throw;
     }

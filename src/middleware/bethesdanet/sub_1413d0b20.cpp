@@ -19,7 +19,7 @@ namespace {
 // Struct_1413d0b20_a1: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_1413d0b20_a1 {
     unsigned char _pad_0[0x21FB8];
-    unsigned char unk21FB8[0x8];  // 21FB8  src: SHAPE (embedded object: address only)
+    unsigned char jsonWriter[0x8];  // 21FB8  src: SHAPE (embedded object: address only); name src: GUESS (medium)
 };
 static_assert(sizeof(Struct_1413d0b20_a1) == 0x21FC0, "Struct_1413d0b20_a1 layout");
 }
@@ -126,7 +126,7 @@ extern "C" uint64_t* sub_1413d0b20(Struct_1413d0b20_a1* self, uint64_t* session 
     bnet_Request_ctor_d39a0(self, 5, unk20, 2, 0, 1);
 
     *(uint64_t*)self = (uint64_t)vtbl_141b0a968;
-    JsonWriter_ctor_ffec0(&self->unk21FB8);
+    JsonWriter_ctor_ffec0(&self->jsonWriter);
 
     ((uint64_t*)self)[0x4605] = callback[0];
     ((uint64_t*)self)[0x4606] = callback[1];
@@ -167,9 +167,9 @@ extern "C" uint64_t* sub_1413d0b20(Struct_1413d0b20_a1* self, uint64_t* session 
     bnet_Request_AddHeader_d4050(self, "application/json");
 
     if (reference && strnlen(reference, -1)) {
-        JsonWriter_BeginObject((char*)&self->unk21FB8);
-        JsonWriter_WriteTextMember(&self->unk21FB8, "consumptionSource", (void*)reference);
-        JsonWriter_EndObject((Q*)&self->unk21FB8);
+        JsonWriter_BeginObject((char*)&self->jsonWriter);
+        JsonWriter_WriteTextMember(&self->jsonWriter, "consumptionSource", (void*)reference);
+        JsonWriter_EndObject((Q*)&self->jsonWriter);
     }
 
     return (uint64_t*)self;

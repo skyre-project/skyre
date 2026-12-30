@@ -25,9 +25,9 @@ static_assert(offsetof(Struct_141371690_pending, done) == 0x4C0, "done");
 struct Struct_141371690_self {
     void** vtbl;  // 00
     unsigned char _pad_8[0x23020];
-    Struct_141371690_pending* pending;  // 23028  // src: GUESS (confidence: medium) (moved out into the result)
+    Struct_141371690_pending* callback;  // 23028  // src: GUESS (confidence: medium) (moved out into the result)
 };
-static_assert(offsetof(Struct_141371690_self, pending) == 0x23028, "pending");
+static_assert(offsetof(Struct_141371690_self, callback) == 0x23028, "pending");
 
 // the HTTP answer; src: SHAPE (unk<offset>)
 // field names: those of HttpResponse at the same offsets
@@ -138,12 +138,12 @@ extern "C" Struct_141371690_result* sub_141371690(Struct_141371690_self* self /*
     if (text.data && g_bnet_ModDetails_dtor_pItem && g_bnet_ModDetails_dtor_ptr)
         g_bnet_ModDetails_dtor_ptr(text.data);
 
-    Struct_141371690_pending* pending = self->pending;
+    Struct_141371690_pending* pending = self->callback;
     pending->verified = verified;
     pending->done = true;
-    self->pending->status = status;
-    pending = self->pending;
-    self->pending = nullptr;
+    self->callback->status = status;
+    pending = self->callback;
+    self->callback = nullptr;
     result->object = pending;
     result->callback = (void*)&bnet_DeleteObject_09e30;
     return result;

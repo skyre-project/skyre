@@ -10,9 +10,9 @@ struct Struct_1412209b0_entry;
 namespace {
 // Struct_1412209b0_entry: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_1412209b0_entry {
-    char unk00;  // 00
+    char key;  // 00  src: GUESS (medium)
     unsigned char _pad_1[0x7];
-    unsigned char unk08[0x8];           // 08  src: SHAPE (embedded object: address only)
+    unsigned char name[0x8];           // 08  src: SHAPE (embedded object: address only); name src: GUESS (medium)
     Struct_1412209b0_entry* next;      // 10  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_1412209b0_entry) == 0x18, "Struct_1412209b0_entry layout");
@@ -22,9 +22,9 @@ namespace {
 // Struct_1412209b0_table: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
 struct Struct_1412209b0_table {
     unsigned char _pad_0[0xC];
-    unsigned int unk0C;  // 0C
+    unsigned int bucketCount;  // 0C  src: GUESS (medium)
     unsigned char _pad_10[0x8];
-    void* unk18;  // 18
+    void* sentinel;  // 18  src: GUESS (medium)
     unsigned char _pad_20[0xC0];
     void* buckets;  // E0  src: GUESS (low)
 };
@@ -43,15 +43,15 @@ extern "C" unsigned char sub_1412209b0(char key /* src: GUESS (high) */, Opaque_
     char* buckets = (char*)table->buckets;  // src: GUESS (medium)
     unsigned char result = 0;  // src: GUESS (high)
     if (buckets) {
-        Struct_1412209b0_entry* entry = (Struct_1412209b0_entry*)(buckets + 0x18 * (hash & (unsigned)(table->unk0C - 1)));  // src: GUESS (medium)
+        Struct_1412209b0_entry* entry = (Struct_1412209b0_entry*)(buckets + 0x18 * (hash & (unsigned)(table->bucketCount - 1)));  // src: GUESS (medium)
         if (entry->next) {
             // bucket entries are 0x18 bytes: key at +0, value at +8, chain link at +0x10
-            while (entry->unk00 != keyByte) {
+            while (entry->key != keyByte) {
                 entry = entry->next;
-                if ((char*)entry == (char*)table->unk18)
+                if ((char*)entry == (char*)table->sentinel)
                     return 0;
             }
-            BSFixedString_assign_b11e0(outValue, &entry->unk08);
+            BSFixedString_assign_b11e0(outValue, &entry->name);
             return 1;
         }
     }

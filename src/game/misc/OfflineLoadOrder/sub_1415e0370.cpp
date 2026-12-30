@@ -7,8 +7,8 @@ struct OfflineLoadOrder;
 namespace {
 // Struct_1415e0370_argList: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
 struct Struct_1415e0370_argList {
-    void* unk00;                        // 00
-    long long unk08;                    // 08
+    void* begin;                        // 00  src: GUESS (medium)
+    long long end;                    // 08  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_1415e0370_argList) == 0x10, "Struct_1415e0370_argList layout");
 }
@@ -19,8 +19,8 @@ extern "C" void SendMarketplaceEvent(unsigned int code);  // 1415c1c10
 extern "C" void sub_1415e0370(OfflineLoadOrder* self /* src: GUESS (high) */, int kind /* src: GUESS (low) */, Struct_1415e0370_argList* argList /* src: GUESS (low) */, int flags /* src: GUESS (low) */) {
     if (!flags) {
         // argList is a begin/end pair; only proceed when it holds at least one element
-        if (kind == 7 && ((argList->unk08 - (long long)argList->unk00) >> 3) != 0) {
-            if (self->loadOrderBox->FindAndRemoveByName((void*)*(long long*)argList->unk00))
+        if (kind == 7 && ((argList->end - (long long)argList->begin) >> 3) != 0) {
+            if (self->loadOrderBox->FindAndRemoveByName((void*)*(long long*)argList->begin))
                 OfflineLoadOrder_ResetView(self);
         }
         SendMarketplaceEvent(0x3Du);

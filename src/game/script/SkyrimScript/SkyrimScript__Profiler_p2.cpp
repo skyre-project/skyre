@@ -26,7 +26,7 @@ namespace {
 // Struct_1409c5340_entry_2: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_1409c5340_entry_2 {
     unsigned char _pad_0[0x8];
-    unsigned char unk08[0x8];           // 08  src: SHAPE (embedded object: address only)
+    unsigned char log[0x8];           // 08  src: SHAPE (embedded object: address only); name src: GUESS (low)
 };
 static_assert(sizeof(Struct_1409c5340_entry_2) == 0x10, "Struct_1409c5340_entry_2 layout");
 }
@@ -35,7 +35,7 @@ namespace {
 // Struct_1409c3260_slots70: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_1409c3260_slots70 {
     unsigned char _pad_0[0x10];
-    unsigned char unk10[0x8];           // 10  src: SHAPE (embedded object: address only)
+    unsigned char next[0x8];           // 10  src: SHAPE (embedded object: address only); name src: GUESS (medium)
 };
 static_assert(sizeof(Struct_1409c3260_slots70) == 0x18, "Struct_1409c3260_slots70 layout");
 }
@@ -44,8 +44,8 @@ namespace {
 // Struct_1409c3260_slots40: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_1409c3260_slots40 {
     unsigned char _pad_0[0x8];
-    void* unk08;                        // 08
-    void* unk10;                        // 10
+    void* log;                        // 08  src: GUESS (medium)
+    void* next;                        // 10  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_1409c3260_slots40) == 0x18, "Struct_1409c3260_slots40 layout");
 }
@@ -72,7 +72,7 @@ namespace {
 // Struct_1409c5340_entry: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_1409c5340_entry {
     unsigned char _pad_0[0x10];
-    void* unk10;                        // 10
+    void* next;                        // 10  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_1409c5340_entry) == 0x18, "Struct_1409c5340_entry layout");
 }
@@ -92,8 +92,8 @@ namespace {
 // Struct_1409c5400_arr: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_1409c5400_arr {
     unsigned char _pad_0[0x8];
-    unsigned char unk08[0x8];           // 08  src: SHAPE (embedded object: address only)
-    long long unk10;                    // 10
+    unsigned char log[0x8];           // 08  src: SHAPE (embedded object: address only); name src: GUESS (low)
+    long long next;                    // 10  src: GUESS (medium)
     unsigned char unk18[0x8];           // 18  src: SHAPE (embedded object: address only)
 };
 static_assert(sizeof(Struct_1409c5400_arr) == 0x20, "Struct_1409c5400_arr layout");
@@ -333,7 +333,7 @@ namespace {
 // Struct_1409c3b60_vmSystem: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_1409c3b60_vmSystem {
     unsigned char _pad_0[0x8];
-    int unk08;                          // 08
+    int refCount;                          // 08  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_1409c3b60_vmSystem) == 0xC, "Struct_1409c3b60_vmSystem layout");
 }
@@ -341,8 +341,8 @@ struct SkyrimVM;
 namespace {
 // Struct_1409c3b60_node: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
 struct Struct_1409c3b60_node {
-    long long unk00;                    // 00
-    long long unk08;                    // 08
+    long long handle;                    // 00  src: GUESS (medium)
+    long long log;                    // 08  src: GUESS (medium)
     long long next;                    // 10  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_1409c3b60_node) == 0x18, "Struct_1409c3b60_node layout");
@@ -435,13 +435,13 @@ void SkyrimScript__Profiler::Clear() {
     if (remaining40) {
       do {
         --remaining40;
-        if (slots40->unk10) {
-          Struct_140ff9de0* item40 = (Struct_140ff9de0*)slots40->unk08;  // src: GUESS (medium)
+        if (slots40->next) {
+          Struct_140ff9de0* item40 = (Struct_140ff9de0*)slots40->log;  // src: GUESS (medium)
           if (item40) {
             SkyrimScript_Log_Close(item40);
             operator_delete_sized(item40, 0x58);
           }
-          slots40->unk10 = 0;
+          slots40->next = 0;
           BSFixedString_Release((clib::BSFixedString*)slots40);
         }
         ++slots40;
@@ -460,7 +460,7 @@ void SkyrimScript__Profiler::Clear() {
   if (slots70) {
     int remaining70 = this->objectLogs.capacity;  // src: GUESS (medium)
     if (remaining70) {
-      void** slot70 = (void**)&slots70->unk10;  // src: GUESS (medium)
+      void** slot70 = (void**)&slots70->next;  // src: GUESS (medium)
       do {
         --remaining70;
         if (*slot70) {
@@ -716,9 +716,9 @@ void SkyrimScript__Profiler::Clear_1409c5340() {
       if (remaining) {
         do {
           --remaining;
-          if (entry->unk10) {
-            ((void(*)(char*, char*))&EmptyFunction_c58a0)((char*)entry, (char*)((Struct_1409c5340_entry_2*)entry)->unk08);
-            entry->unk10 = 0;
+          if (entry->next) {
+            ((void(*)(char*, char*))&EmptyFunction_c58a0)((char*)entry, (char*)((Struct_1409c5340_entry_2*)entry)->log);
+            entry->next = 0;
             BSFixedString_Release((clib::BSFixedString*)entry);
           }
           ++entry;
@@ -754,9 +754,9 @@ void SkyrimScript__Profiler::ClearEntries_1409c5400() noexcept {
         if (n != 0) {
             do {
                 n = n - 1;
-                if (arr->unk10 != 0) {
-                    EmptyFunction_c58b0(arr, &arr->unk08);
-                    arr->unk10 = zero;
+                if (arr->next != 0) {
+                    EmptyFunction_c58b0(arr, &arr->log);
+                    arr->next = zero;
                 }
                 arr = (Struct_1409c5400_arr*)&arr->unk18;
             } while (n != 0);
@@ -983,7 +983,7 @@ void SkyrimScript__Profiler::RegisterObjectForProfile(long long handle /* src: G
   VmRef vm;
   Struct_1409c3b60_vmSystem* vmSystem = (Struct_1409c3b60_vmSystem*)GameVM_pInstance->impl; // src: GUESS (low)
   if (vmSystem)
-    _InterlockedIncrement((volatile long*)&vmSystem->unk08);
+    _InterlockedIncrement((volatile long*)&vmSystem->refCount);
   vm.p = (char*)vmSystem;
   long long vmgr = (*(long long (**)(char*))(*(char**)vmSystem + 0x168))((char*)vmSystem); // src: GUESS (low)
   if (handle == (*(long long (**)(long long))(*(long long*)vmgr + 0x18))(vmgr))
@@ -998,8 +998,8 @@ void SkyrimScript__Profiler::RegisterObjectForProfile(long long handle /* src: G
     Struct_1409c3b60_node* node = (Struct_1409c3b60_node*)(entries + 0x18LL * (hash & (((Struct_1409c33f0*)this)->unk7C - 1))); // src: GUESS (low)
     bool atEnd = node->next == 0; // src: GUESS (low)
     while (!atEnd) {
-      if (node->unk00 == handle) {
-        if (node->unk08)
+      if (node->handle == handle) {
+        if (node->log)
           return;
         break;
       }

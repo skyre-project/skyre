@@ -12,9 +12,9 @@ namespace {
 // Struct_1415f16e0_image3: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_1415f16e0_image3 {
     unsigned char _pad_0[0xA0];
-    int unkA0;                          // A0
-    int unkA4;                          // A4
-    int unkA8;                          // A8
+    int colorRed;                          // A0  src: GUESS (low)
+    int colorGreen;                          // A4  src: GUESS (low)
+    int colorBlue;                          // A8  src: GUESS (low)
 };
 static_assert(sizeof(Struct_1415f16e0_image3) == 0xAC, "Struct_1415f16e0_image3 layout");
 }
@@ -198,9 +198,9 @@ void UI_Button3::sub_1415f16e0(char enable /* src: GUESS (medium) */) {
         if (subA)
             UI_Text_SetColor((char*)subA, 0x61a0a0a0);
         if (this->image3) {
-            ((Struct_1415f16e0_image3*)this->image3)->unkA0 = 0x3dcccccd;
-            ((Struct_1415f16e0_image3*)this->image3)->unkA4 = 0x3dcccccd;
-            ((Struct_1415f16e0_image3*)this->image3)->unkA8 = 0x3dcccccd;
+            ((Struct_1415f16e0_image3*)this->image3)->colorRed = 0x3dcccccd;
+            ((Struct_1415f16e0_image3*)this->image3)->colorGreen = 0x3dcccccd;
+            ((Struct_1415f16e0_image3*)this->image3)->colorBlue = 0x3dcccccd;
         }
     }
 }

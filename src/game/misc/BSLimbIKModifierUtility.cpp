@@ -19,7 +19,7 @@ namespace {
 // Struct_1405527d0_actorHandle: the fields this code uses; src: SHAPE (1 accesses, class not known)
 struct Struct_1405527d0_actorHandle {
     unsigned char _pad_0[0x58];
-    char* unk58;  // 58
+    char* behaviorGraph;  // 58  src: GUESS (low)
 };
 }
 
@@ -27,7 +27,7 @@ namespace {
 // Struct_1405527d0_handleSlot: the fields this code uses; src: SHAPE (1 accesses, class not known)
 struct Struct_1405527d0_handleSlot {
     unsigned char _pad_0[0x2];
-    unsigned short unk02;  // 02
+    unsigned short systemGroup;  // 02  src: GUESS (medium)
 };
 }
 
@@ -35,7 +35,7 @@ namespace {
 // Struct_1405527d0_GetWorld1: the fields this code uses; src: SHAPE (1 accesses, class not known)
 struct Struct_1405527d0_GetWorld1 {
     unsigned char _pad_0[0x88];
-    void* unk88;  // 88
+    void* broadPhase;  // 88  src: GUESS (medium)
 };
 }
 
@@ -62,7 +62,7 @@ namespace {
 // Struct_1405527d0_ownerNode: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_1405527d0_ownerNode {
     unsigned char _pad_0[0x210];
-    void* unk210;  // 210
+    void* actor;  // 210  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_1405527d0_ownerNode) == 0x218, "Struct_1405527d0_ownerNode layout");
 }
@@ -132,18 +132,18 @@ bool* BSLimbIKModifierUtility::ConstructPickCacheImpl(bool* outSuccess /* src: G
     } else {
         handle = 0;
     }
-    Struct_1405527d0_owner* owner = (Struct_1405527d0_owner*)((Struct_1405527d0_actorHandle*)(*actorHandle))->unk58;  // src: GUESS (low)
+    Struct_1405527d0_owner* owner = (Struct_1405527d0_owner*)((Struct_1405527d0_actorHandle*)(*actorHandle))->behaviorGraph;  // src: GUESS (low)
     if (owner) {
         Struct_1405527d0_ownerNode* ownerNode = owner->ownerNode;  // src: GUESS (low)
         if (ownerNode) {
-            Actor* candidate = (Actor*)ownerNode->unk210;  // src: GUESS (low)
+            Actor* candidate = (Actor*)ownerNode->actor;  // src: GUESS (low)
             if (candidate) {
                 Actor* actor = 0;  // src: GUESS (medium)
                 if (candidate->formType == 0x3e)
                     actor = candidate;
                 if (actor) {
                     TESObjectCELL* cell = actor->parentCell;  // src: GUESS (medium)
-                    handle->group = ((Struct_1405527d0_handleSlot*)(actor->GetCollisionFilter((unsigned*)&handleSlot)))->unk02;
+                    handle->group = ((Struct_1405527d0_handleSlot*)(actor->GetCollisionFilter((unsigned*)&handleSlot)))->systemGroup;
                     if (cell) {
                         bhkSerializable* worldObj = cell->GetbhkWorld();  // src: GUESS (medium)
                         *(char**)&handle->world = (char*)worldObj;
@@ -156,7 +156,7 @@ bool* BSLimbIKModifierUtility::ConstructPickCacheImpl(bool* outSuccess /* src: G
                                     bhkWorld_LockForRead((char*)userData);
                             }
                             bhkSerializable* serializableRaw = (bhkSerializable*)handle->world;  // src: GUESS (medium)
-                            hkpBroadPhase* broadPhase = *(hkpBroadPhase**)&((Struct_1405527d0_GetWorld1*)(serializableRaw->GetWorld1()))->unk88;  // src: GUESS (medium)
+                            hkpBroadPhase* broadPhase = *(hkpBroadPhase**)&((Struct_1405527d0_GetWorld1*)(serializableRaw->GetWorld1()))->broadPhase;  // src: GUESS (medium)
                             int aabbCacheSize = broadPhase->getAabbCacheSize();  // src: GUESS (medium)
                             handle->aabbCacheSize = aabbCacheSize;
                             if (aabbCacheSize) {

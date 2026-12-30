@@ -32,9 +32,9 @@ namespace {
 // Struct_140201670_ref: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
 struct Struct_140201670_ref {
     Struct_140201670_unk00* unk00;      // 00
-    long unk08;                         // 08
+    long refCount;                         // 08  src: GUESS (medium)
     unsigned char _pad_C[0x48];
-    char unk54;  // 54
+    char isExcluded;  // 54  src: GUESS (low)
     unsigned char _pad_55[0x3];
 };
 static_assert(sizeof(Struct_140201670_ref) == 0x58, "Struct_140201670_ref layout");
@@ -46,7 +46,7 @@ namespace {
 // Struct_140201a10_newRef: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_140201a10_newRef {
     unsigned char _pad_0[0x8];
-    int unk08;  // 08
+    int refCount;  // 08  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_140201a10_newRef) == 0xC, "Struct_140201a10_newRef layout");
 }
@@ -54,7 +54,7 @@ namespace {
 // Struct_140201a10_entry: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_140201a10_entry {
     unsigned char _pad_0[0x24];
-    unsigned int unk24;                 // 24
+    unsigned int refHandle;                 // 24  src: GUESS (medium)
     char* ref;                        // 28  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_140201a10_entry) == 0x30, "Struct_140201a10_entry layout");
@@ -158,7 +158,7 @@ void BGSDecalGroup::SaveDecalGroup(BGSSaveGameBuffer* saveBuf /* src: GUESS (med
                     goto LABEL_11;
                 if ((char*)(*(void* (**)(void*))(ref->unk00)->unk10)(ref) == BSTempEffectSimpleDecal_ms_RTTI) {
                     heldRef = ref;
-                    if (!ref || ref->unk54)
+                    if (!ref || ref->isExcluded)
                         goto LABEL_11;
                     if (BSTempEffectSimpleDecal_SaveDecal(ref, saveBuf))
                         ++matchCount;
@@ -167,7 +167,7 @@ void BGSDecalGroup::SaveDecalGroup(BGSSaveGameBuffer* saveBuf /* src: GUESS (med
             heldRef = ref;
         LABEL_11:
             // release the reference taken on 'heldRef' if it is the last one
-            if (heldRef && _InterlockedExchangeAdd(&heldRef->unk08, -1) == 1)
+            if (heldRef && _InterlockedExchangeAdd(&heldRef->refCount, -1) == 1)
                 ((NiRefObject*)heldRef)->DeleteThis();
         }
     }
@@ -185,9 +185,9 @@ void BGSDecalGroup::FlushPendingDecals() {
         Struct_140201a10_entry* entry = (Struct_140201a10_entry*)((char**)self->pendingDecals)[i];  // src: GUESS (medium) entry from array at +0x20
         if (!entry)
             continue;
-        if (!entry->ref && entry->unk24 != BSUntypedPointerHandle_16_10_hNull) {
+        if (!entry->ref && entry->refHandle != BSUntypedPointerHandle_16_10_hNull) {
             resolved = 0;
-            BSPointerHandleManagerInterface_GetSmartPointer(&entry->unk24, &resolved);
+            BSPointerHandleManagerInterface_GetSmartPointer(&entry->refHandle, &resolved);
             TESObjectREFR* handle = resolved;  // src: GUESS (medium) resolved refcounted handle
             if (handle) {
                 if (handle->Get3D2()) {
@@ -195,7 +195,7 @@ void BGSDecalGroup::FlushPendingDecals() {
                     char* oldRef = entry->ref;  // src: GUESS (medium) previously held target
                     if (oldRef != (char*)newRef) {
                         if (newRef)
-                            _InterlockedIncrement((volatile long*)&newRef->unk08);
+                            _InterlockedIncrement((volatile long*)&newRef->refCount);
                         entry->ref = (char*)newRef;
                         if (oldRef) {
                             // drop the old target's refcount; free it when this was the last ref

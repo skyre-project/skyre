@@ -9,7 +9,7 @@ namespace {
 // Struct_14139f2e0_v10_2: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_14139f2e0_v10_2 {
     unsigned char _pad_0[0x20];
-    unsigned char unk20[0x50];          // 20  src: SHAPE (embedded object: address only)
+    unsigned char inlineBuffer[0x50];          // 20  src: SHAPE (embedded object: address only); name src: GUESS (medium)
     unsigned char unk70[0x8];           // 70  src: SHAPE (embedded object: address only)
 };
 static_assert(sizeof(Struct_14139f2e0_v10_2) == 0x78, "Struct_14139f2e0_v10_2 layout");
@@ -19,7 +19,7 @@ namespace {
 // Struct_14139f2e0_v10: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_14139f2e0_v10 {
     unsigned char _pad_0[0x10];
-    unsigned long long unk10;  // 10
+    unsigned long long bufferEnd;  // 10  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_14139f2e0_v10) == 0x18, "Struct_14139f2e0_v10 layout");
 }
@@ -28,7 +28,7 @@ namespace {
 // Struct_14139f2e0_v9: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_14139f2e0_v9 {
     unsigned char _pad_0[0x20];
-    unsigned char unk20[0x8];  // 20  src: SHAPE (embedded object: address only)
+    unsigned char inlineBuffer[0x8];  // 20  src: SHAPE (embedded object: address only); name src: GUESS (medium)
 };
 static_assert(sizeof(Struct_14139f2e0_v9) == 0x28, "Struct_14139f2e0_v9 layout");
 }
@@ -80,8 +80,8 @@ extern "C" unsigned long long* sub_14139f2e0(unsigned long long* self, unsigned 
     unsigned char* systemsEnd = vectorCopy.p + 0x70 * vectorCopy.n;
     if (vectorCopy.p != systemsEnd) {
         do {
-            void* unk20 = ((Struct_14139f2e0_v10_2*)unk70)->unk20;
-            if (unk70->unk10 != *(unsigned long long*)unk70)
+            void* unk20 = ((Struct_14139f2e0_v10_2*)unk70)->inlineBuffer;
+            if (unk70->bufferEnd != *(unsigned long long*)unk70)
                 unk20 = *(void**)unk70;
             bnet_Url_AppendParameter(urlBuffer, "currency_external_id", unk20);
             unk70 = (Struct_14139f2e0_v10*)((Struct_14139f2e0_v10_2*)unk70)->unk70;
@@ -96,7 +96,7 @@ extern "C" unsigned long long* sub_14139f2e0(unsigned long long* self, unsigned 
     hasFlag = 0;
     void* urlText = (void*)((unsigned long long*)urlWithFlags)[0];
     if (((unsigned long long*)urlWithFlags)[2] == ((unsigned long long*)urlWithFlags)[0])
-        urlText = &urlWithFlags->unk20;
+        urlText = &urlWithFlags->inlineBuffer;
     bnet_Wallet_ListWalletsRequest_Base_ctor(self, 0x13, urlText, 0, contentType, false, false);
     if (urlBuffer[0]) {
         if (g_bnet_ModDetails_dtor_pItem && g_bnet_ModDetails_dtor_ptr)

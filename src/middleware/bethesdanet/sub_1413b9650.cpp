@@ -9,10 +9,10 @@ extern "C" char DAT_141b063d0[];
 
 extern "C" void* sub_1413b9650(Struct_14134b620* self, char flag) {
     self->unk00 = bnet_Account_DeviceAuthRequest_Base_vftable;
-    void (*fn)(void*) = *(void (**)(void*))(&self->releaseFunction);
+    void (*fn)(void*) = *(void (**)(void*))(&self->callbackDeleter);
     if (fn)
-        fn(self->ownedResource);
-    self->ownedResource = 0;
+        fn(self->callback);
+    self->callback = 0;
     bnet_TextBuffers_Clear((void**)&self->textBuffers);
     bnet_Request_dtor_283c0((char*)self);
     if (flag & 1)

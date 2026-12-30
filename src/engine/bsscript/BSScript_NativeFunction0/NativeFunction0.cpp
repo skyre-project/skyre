@@ -133,7 +133,7 @@ namespace {
 // Struct_140a3b570_tlsBlock: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_140a3b570_tlsBlock {
     unsigned char _pad_0[0x2A08];
-    int unk2A08;  // 2A08
+    int initThreadEpoch;  // 2A08  src: GUESS (medium)
     unsigned char _pad_2A0C[0x4];
 };
 static_assert(sizeof(Struct_140a3b570_tlsBlock) == 0x2A10, "Struct_140a3b570_tlsBlock layout");
@@ -2446,7 +2446,7 @@ unsigned int NativeFunction0::MarshallAndDispatch_TESLevCharacter(int* arSelf /*
     // per-thread guard: refill the shared table once the thread-local counter is behind the global one
     unsigned tlsSlot = g_tls_index;  // src: GUESS (medium)
     Struct_140a3b570_tlsBlock* tlsBlock = (Struct_140a3b570_tlsBlock*)((char**)__readgsqword(0x58))[tlsSlot];  // src: GUESS (medium)
-    if (BSScript_LinkerProcessor_ConvertObjectVariables_guard > tlsBlock->unk2A08) {
+    if (BSScript_LinkerProcessor_ConvertObjectVariables_guard > tlsBlock->initThreadEpoch) {
         crt_Init_thread_header(&BSScript_LinkerProcessor_ConvertObjectVariables_guard);
         if (BSScript_LinkerProcessor_ConvertObjectVariables_guard == -1) {
             BSScript_LinkerProcessor_ConvertObjectVariables_static_pVariant = 0;

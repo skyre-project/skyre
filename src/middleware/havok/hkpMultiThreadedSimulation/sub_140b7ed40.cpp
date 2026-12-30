@@ -14,7 +14,7 @@ namespace {
 // Struct_140b7ed40_unk00_h: the fields this code uses; src: SHAPE (1 accesses, class not known)
 struct Struct_140b7ed40_unk00_h {
     unsigned char _pad_0[0x18];
-    unsigned char unk18[0x8];  // 18
+    unsigned char contactMgrFactories[0x8];  // 18  src: GUESS (medium)
 };
 }
 
@@ -22,7 +22,7 @@ namespace {
 // Struct_140b7ed40_collB: the fields this code uses; src: SHAPE (1 accesses, class not known)
 struct Struct_140b7ed40_collB {
     unsigned char _pad_0[0x18];
-    int unk18;  // 18
+    int shapeType;  // 18  src: GUESS (medium)
 };
 }
 
@@ -41,7 +41,7 @@ namespace {
 // Struct_140b7ed40_v9: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_140b7ed40_v9 {
     unsigned char _pad_0[0x18];
-    int unk18;  // 18
+    int shapeType;  // 18  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_140b7ed40_v9) == 0x1C, "Struct_140b7ed40_v9 layout");
 }
@@ -105,10 +105,10 @@ extern "C" hkpAgentNnEntry* sub_140b7ed40(hkpLinkedCollidable* collA, hkpLinkedC
     char shapeBufferB[0x300];
     int swapFlag;
     int agentType;
-    if (unk00->unk18 == 0xF) {
+    if (unk00->shapeType == 0xF) {
         procA = (char*)hkAgentMachine_processTransformedShapes(collA, transformA, shapeBufferA, 4, &transformFlag);
     }
-    if (((Struct_140b7ed40_collB*)(*(char**)collB))->unk18 == 0xF) {
+    if (((Struct_140b7ed40_collB*)(*(char**)collB))->shapeType == 0xF) {
         procB = (char*)hkAgentMachine_processTransformedShapes(collB, transformB, shapeBufferB, 4, &transformFlag);
     }
     sub_140c055d0(procA, procB, input, &agentType, &swapFlag);
@@ -121,7 +121,7 @@ extern "C" hkpAgentNnEntry* sub_140b7ed40(hkpLinkedCollidable* collA, hkpLinkedC
         procB = u;
     }
     long long idx = (signed char)entityB->material.responseType + 8LL * (signed char)entityA->material.responseType;
-    hkpContactMgrFactory* contactMgrFactory = ((hkpContactMgrFactory**)((Struct_140b7ed40_unk00_h*)(void*)input->dispatcher)->unk18)[idx];
+    hkpContactMgrFactory* contactMgrFactory = ((hkpContactMgrFactory**)((Struct_140b7ed40_unk00_h*)(void*)input->dispatcher)->contactMgrFactories)[idx];
     hkpContactMgr* contactMgr = contactMgrFactory->createContactMgr((hkpCollidable*)collAPtr, (hkpCollidable*)collBPtr, (hkpCollisionInput*)input);
     return (hkpAgentNnEntry*)hkAgentNnMachine_CreateAgent(&(*(unsigned char(*)[8])(&simulationIsland->narrowphaseAgentTrack.unk00)), collAPtr, procA, collBPtr, procB, transformFlag, agentType, input, (long long)contactMgr);
 }

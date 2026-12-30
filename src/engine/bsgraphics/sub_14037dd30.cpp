@@ -7,7 +7,7 @@ namespace {
 // Struct_14037dd30_underwaterMask: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
 struct Struct_14037dd30_underwaterMask {
     unsigned char _pad_0[0x8];
-    char unk08;  // 08
+    char isEnabled;  // 08  src: GUESS (medium)
     unsigned char _pad_9[0x7];
 };
 static_assert(sizeof(Struct_14037dd30_underwaterMask) == 0x10, "Struct_14037dd30_underwaterMask layout");
@@ -22,9 +22,9 @@ extern "C" char DAT_141840898[];
 // body: MUDCRAB (leaves/GlobalToggleHandler.cpp)
 extern "C" char sub_14037dd30() {
     Struct_14037dd30_underwaterMask* underwaterMask = (Struct_14037dd30_underwaterMask*)(*(char**)&ImageSpaceManager_pInstance->BSImagespaceShaderISUnderwaterMask);  // src: GUESS (medium)
-    underwaterMask->unk08 = (underwaterMask->unk08 == 0);
+    underwaterMask->isEnabled = (underwaterMask->isEnabled == 0);
     // reload the sub-object pointer; the flag was just written through it
     underwaterMask = (Struct_14037dd30_underwaterMask*)(*(char**)&ImageSpaceManager_pInstance->BSImagespaceShaderISUnderwaterMask);
-    ConsoleLog_PrintLine(g_pConsoleLog, str_UnderwaterMaskIsNowS, underwaterMask->unk08 ? str_ON : str_OFF);
+    ConsoleLog_PrintLine(g_pConsoleLog, str_UnderwaterMaskIsNowS, underwaterMask->isEnabled ? str_ON : str_OFF);
     return 1;
 }

@@ -22,7 +22,7 @@ namespace {
 // Struct_140f20f60_self: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_140f20f60_self {
     unsigned char _pad_0[0x118];
-    void* unk118;  // 118
+    void* children;  // 118  src: GUESS (medium)
     unsigned char _pad_120[0x2];
     unsigned short count;  // 122  src: GUESS (low)
     unsigned char _pad_124[0x4];
@@ -50,7 +50,7 @@ extern "C" int sub_140f20f60(Struct_140f20f60_self* self /* src: GUESS (medium) 
     if (!self->count)
         return 0;
     for (ptrdiff_t offset = 0;; offset += 8) {  // src: GUESS (high) (byte offset into the pointer table)
-        Opaque_140f20f60_entry* entry = (Opaque_140f20f60_entry*)*(void**)((char*)self->unk118 + offset);  // src: GUESS (high) (table entry)
+        Opaque_140f20f60_entry* entry = (Opaque_140f20f60_entry*)*(void**)((char*)self->children + offset);  // src: GUESS (high) (table entry)
         if (entry) {
             Frame frame;  // src: GUESS (medium) (per-entry call context)
             frame.p8 = ctx->unk08;

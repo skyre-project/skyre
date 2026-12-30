@@ -98,7 +98,7 @@ namespace {
 // Struct_141460ce0_a2: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_141460ce0_a2 {
     unsigned long long unk00;           // 00
-    unsigned int unk08;                 // 08
+    unsigned int pongIntervalSeconds;                 // 08  src: GUESS (medium)
     unsigned char _pad_C[0x4];
 };
 static_assert(sizeof(Struct_141460ce0_a2) == 0x10, "Struct_141460ce0_a2 layout");
@@ -267,7 +267,7 @@ extern "C" char* sub_141460ce0(Struct_141460ce0_a1* self, const Struct_141460ce0
     bnet_CriticalSection_ctor(&self->lock);
 
     self->unk1C8 = object->unk00;
-    self->pongIntervalSeconds = object->unk08;
+    self->pongIntervalSeconds = object->pongIntervalSeconds;
     self->receiveBegin = 0;
     self->receiveEnd = 0;
     self->receiveCapacity = 0;

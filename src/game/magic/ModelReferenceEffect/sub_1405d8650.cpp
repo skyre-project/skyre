@@ -9,8 +9,8 @@ namespace {
 struct Struct_1405d8650_node {
     void* unk00;  // 00
     unsigned char _pad_8[0xE8];
-    unsigned int unkF0;                 // F0
-    unsigned int unkF4;                 // F4
+    unsigned int fadeAmount;                 // F0  src: GUESS (low)
+    unsigned int flags;                 // F4  src: GUESS (low) (field of NiAVObject)
 };
 static_assert(sizeof(Struct_1405d8650_node) == 0xF8, "Struct_1405d8650_node layout");
 }
@@ -19,7 +19,7 @@ namespace {
 // Struct_1405d8650_container: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
 struct Struct_1405d8650_container {
     unsigned char _pad_0[0x118];
-    void* unk118;  // 118
+    void* children;  // 118  src: GUESS (medium)
     unsigned char _pad_120[0x2];
     unsigned short childCount;  // 122  src: GUESS (low)
     unsigned char _pad_124[0x4];
@@ -31,8 +31,8 @@ extern "C" int sub_1405d8650(Struct_1405d8650_node* node /* src: GUESS (medium) 
     if (!node)
         return 0;
     char* vt = (char*)node->unk00;  // src: GUESS (medium) vtable pointer of the node
-    node->unkF4 |= 0x800;
-    node->unkF0 = 0x3f800000;
+    node->flags |= 0x800;
+    node->fadeAmount = 0x3f800000;
     Struct_1405d8650_container* container = (Struct_1405d8650_container*)(char*)((NiObject*)node)->AsNode();  // src: GUESS (medium) child container from vslot 3; class: RECORDED (receiver seen in the original game)
     if (!container)
         return 0;
@@ -42,7 +42,7 @@ extern "C" int sub_1405d8650(Struct_1405d8650_node* node /* src: GUESS (medium) 
     unsigned i = 0;  // src: GUESS (high) loop index
     unsigned long long childOffset = 0;  // src: GUESS (high) byte offset into the child array (8 per entry)
     while (hit != 1) {
-        hit = sub_1405d8650((Struct_1405d8650_node*)(*(char**)((char*)container->unk118 + childOffset)), context);  // src: GUESS (low)
+        hit = sub_1405d8650((Struct_1405d8650_node*)(*(char**)((char*)container->children + childOffset)), context);  // src: GUESS (low)
         ++i;
         childOffset += 8;
         if (i >= childCount)

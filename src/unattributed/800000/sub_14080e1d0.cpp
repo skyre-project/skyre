@@ -7,10 +7,10 @@ namespace {
 // Struct_14080e1d0_self: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_14080e1d0_self {
     unsigned char _pad_0[0x8];
-    long long unk08;  // 08
+    long long actor;  // 08  src: GUESS (medium)
     unsigned char _pad_10[0x18];
-    unsigned char unk28[0x38];          // 28  src: SHAPE (embedded object: address only)
-    unsigned char unk60[0x20];          // 60  src: SHAPE (embedded object: address only)
+    unsigned char eventName[0x38];          // 28  src: SHAPE (embedded object: address only); name src: GUESS (low)
+    unsigned char clipInfo[0x20];          // 60  src: SHAPE (embedded object: address only); name src: GUESS (medium)
     int state;                          // 80  src: GUESS (medium)
     unsigned char _pad_84[0x4];
 };
@@ -24,11 +24,11 @@ extern "C" char sub_14080e1d0(Struct_14080e1d0_self* self /* src: GUESS (medium)
     int state = self->state;  // src: GUESS (medium)
     if (!state) {
         // sub_1405477a0 is MovementControllerNPC::DispatchToCurrentTarget (comment only)
-        state = 2 - ((unsigned char)AnimationSystemUtils_GetClipInfoFromEvent_477a0((Actor*)self->unk08, &self->unk28, &self->unk60) != 0);
+        state = 2 - ((unsigned char)AnimationSystemUtils_GetClipInfoFromEvent_477a0((Actor*)self->actor, &self->eventName, &self->clipInfo) != 0);
         self->state = state;
     }
     if (state == 2)
         return 0;
     // sub_1405481b0 is QueryEntriesMinWeightedValue (comment only)
-    return AnimationSystemUtils_GetEventTimeFromClipData((MovementWeightedPoseTrack*)&self->unk60, input, output);
+    return AnimationSystemUtils_GetEventTimeFromClipData((MovementWeightedPoseTrack*)&self->clipInfo, input, output);
 }

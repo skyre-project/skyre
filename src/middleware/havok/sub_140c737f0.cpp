@@ -12,9 +12,9 @@ namespace {
 // Struct_140c737f0_newObj: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_140c737f0_newObj {
     unsigned char _pad_0[0x20];
-    unsigned int unk20;                 // 20
-    unsigned int unk24;                 // 24
-    unsigned char unk28[0x8];           // 28  src: SHAPE (embedded object: address only)
+    unsigned int count;                 // 20  src: GUESS (medium)
+    unsigned int capacityAndFlags;                 // 24  src: GUESS (medium)
+    unsigned char classNameMap[0x8];           // 28  src: SHAPE (embedded object: address only); name src: GUESS (low)
 };
 static_assert(sizeof(Struct_140c737f0_newObj) == 0x30, "Struct_140c737f0_newObj layout");
 }
@@ -63,9 +63,9 @@ extern "C" void sub_140c737f0(hkVersionPatchManager* manager /* src: GUESS (medi
         ((uint64_t*)newObj)[7] = 0;
         hkCachedHashMap_ctor_b5560((void**)newObj);
         ((uint64_t*)newObj)[3] = 0;
-        newObj->unk20 = 0;
-        newObj->unk24 = 0x80000000u;
-        hkCachedHashMap_ctor_b5560((void**)&newObj->unk28);
+        newObj->count = 0;
+        newObj->capacityAndFlags = 0x80000000u;
+        hkCachedHashMap_ctor_b5560((void**)&newObj->classNameMap);
         manager->uidFromClassVersion = newObj;
     } else {
         manager->uidFromClassVersion = nullptr;

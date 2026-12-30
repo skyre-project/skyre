@@ -6,8 +6,8 @@ namespace {
 // Struct_1412568c0_a1: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_1412568c0_a1 {
     unsigned char _pad_0[0x9];
-    unsigned char unk09[0xBF];          // 09  src: SHAPE (embedded object: address only)
-    void* unkC8;                        // C8
+    unsigned char isInitialized[0xBF];          // 09  src: SHAPE (embedded object: address only); name src: GUESS (low)
+    void* userContentManager;                        // C8  src: GUESS (low)
 };
 static_assert(sizeof(Struct_1412568c0_a1) == 0xD0, "Struct_1412568c0_a1 layout");
 }
@@ -28,7 +28,7 @@ extern "C" long long sub_1412bfd60(void* obj, void* a, void* b);
 // locals: src: GUESS (confidence: medium) (named from their use)
 extern "C" long long sub_1412568c0(Struct_1412568c0_a1* self /* src: GUESS (medium) */, char* object /* src: GUESS (low) */, Struct_1412568c0_a3* callbackHolder /* src: GUESS (medium) */) {
     long long rdi = -1;
-    if (*(char*)&self->unk09 && self->unkC8) {
+    if (*(char*)&self->isInitialized && self->userContentManager) {
         char buffer[40];
         alignas(8) unsigned char v13_ff[0x40];  // frame_fix: retail frame object resultBuffer (resultBuffer,v14), class 25
         typedef char v13_ff_t[56];
@@ -40,7 +40,7 @@ extern "C" long long sub_1412568c0(Struct_1412568c0_a1* self /* src: GUESS (medi
         if (unk38)
             copy = (*(long long (**)(void*, char*))(*(char**)unk38))(unk38, resultBuffer);
         Rec* r = BSPlatform_ContentId_ContentId_Copy((Rec*)buffer, (const Rec*)object);
-        rdi = sub_1412bfd60(self->unkC8, r, resultBuffer);
+        rdi = sub_1412bfd60(self->userContentManager, r, resultBuffer);
     }
     BSPlatform_ContentId_dtor(object);
     char* function = (char*)callbackHolder->function;

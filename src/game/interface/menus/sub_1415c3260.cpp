@@ -18,9 +18,9 @@ static_assert(sizeof(Struct_1415c3260_src) == 0x10, "Struct_1415c3260_src layout
 struct Struct_1415c3260_dst {
     unsigned char _pad_0[0xC];
     unsigned int unkC;                  // 0C
-    float unk10;                        // 10
-    float unk14;                        // 14
-    float unk18;                        // 18
+    float x;                        // 10  src: GUESS (medium)
+    float y;                        // 14  src: GUESS (medium)
+    float z;                        // 18  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_1415c3260_dst) == 0x1C, "Struct_1415c3260_dst layout");
 }
@@ -33,7 +33,7 @@ extern "C" void sub_1415c3260(Struct_1415c3260_dst* dst /* src: GUESS (high) */,
     const float x = src->unk4;
     const unsigned int tag = src->unk0;
     dst->unkC = tag;
-    dst->unk10 = x;
-    dst->unk14 = y;
-    dst->unk18 = z;
+    dst->x = x;
+    dst->y = y;
+    dst->z = z;
 }

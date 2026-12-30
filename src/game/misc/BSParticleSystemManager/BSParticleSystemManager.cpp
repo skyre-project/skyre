@@ -354,11 +354,11 @@ struct NiAVObject;
 namespace {
 // Struct_140fef9d0_entry: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_140fef9d0_entry {
-    void* unk00;                        // 00
-    unsigned int unk08;                 // 08
+    void* objects;                        // 00  src: GUESS (medium)
+    unsigned int capacity;                 // 08  src: GUESS (medium)
     unsigned char _pad_C[0x4];
-    unsigned char unk10[0x1C];          // 10  src: SHAPE (embedded object: address only)
-    unsigned int unk2C;                 // 2C
+    unsigned char count[0x1C];          // 10  src: SHAPE (embedded object: address only); name src: GUESS (medium)
+    unsigned int emitterId;                 // 2C  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_140fef9d0_entry) == 0x30, "Struct_140fef9d0_entry layout");
 }
@@ -464,9 +464,9 @@ namespace {
 // Struct_140ff03c0_self: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_140ff03c0_self {
     unsigned char _pad_0[0x118];
-    void* unk118;  // 118
+    void* children;  // 118  src: GUESS (medium)
     unsigned char _pad_120[0x2];
-    unsigned short unk122;  // 122
+    unsigned short childCount;  // 122  src: GUESS (medium)
     unsigned char _pad_124[0x4];
 };
 static_assert(sizeof(Struct_140ff03c0_self) == 0x128, "Struct_140ff03c0_self layout");
@@ -572,9 +572,9 @@ namespace {
 // Struct_140ff0440_cur: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_140ff0440_cur {
     unsigned char _pad_0[0x40];
-    char* unk40;  // 40
+    char* next;  // 40  src: GUESS (medium)
     unsigned char _pad_48[0x48];
-    char* unk90;  // 90
+    char* emitter;  // 90  src: GUESS (low)
 };
 static_assert(sizeof(Struct_140ff0440_cur) == 0x98, "Struct_140ff0440_cur layout");
 }
@@ -582,7 +582,7 @@ namespace {
 // Struct_140ff0440_child_list_owner: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_140ff0440_child_list_owner {
     unsigned char _pad_0[0x118];
-    void* unk118;  // 118
+    void* children;  // 118  src: GUESS (medium)
     unsigned char _pad_120[0x2];
     unsigned short childCount;  // 122  src: GUESS (low)
     unsigned char _pad_124[0x4];
@@ -989,7 +989,7 @@ void BSParticleSystemManager::AddEmitter(unsigned int id /* src: GUESS (medium) 
             Struct_140fef9d0_entry* entry;  // src: GUESS (medium) queue entry matching id
             while (true) {
                 entry = (Struct_140fef9d0_entry*)list[i];
-                if (entry->unk2C == id)
+                if (entry->emitterId == id)
                     break;
                 if (++i >= count)
                     return;
@@ -997,10 +997,10 @@ void BSParticleSystemManager::AddEmitter(unsigned int id /* src: GUESS (medium) 
             unsigned int idx;  // src: GUESS (medium) slot index returned by allocator
             {
                 HeapAllocFunctor fn(((char*)entry));  // src: GUESS (medium) allocator functor bound to entry
-                idx = ((unsigned int (*)(void* size, void* alloc, unsigned int cap, unsigned int arg))BSTArrayBase_AddUninitialized)(&entry->unk10, &fn, entry->unk08, 8u);
+                idx = ((unsigned int (*)(void* size, void* alloc, unsigned int cap, unsigned int arg))BSTArrayBase_AddUninitialized)(&entry->count, &fn, entry->capacity, 8u);
             }
             if (idx != 0xFFFFFFFFu) {
-                (((char**)entry->unk00))[idx] = (char*)obj;
+                (((char**)entry->objects))[idx] = (char*)obj;
                 if (obj)
                     _InterlockedIncrement((volatile long*)&obj->_refCount);  // AddRef on BSValueNode refcount
             }
@@ -1147,11 +1147,11 @@ int BSParticleSystemManager::FindChildIndex(void* target__p) {
     Opaque_140ff03c0_target* target /* src: GUESS (medium) */ = (Opaque_140ff03c0_target*)target__p;
     LockGuard_140ff03c0 guard;  // src: GUESS (high)  // RAII: releases the global RW lock on every return
     unsigned idx = 0;  // src: GUESS (high)
-    if (self->unk122) {
+    if (self->childCount) {
         // Linear scan; the u16 count at +0x122 bounds the search.
-        while (*(void**)((char*)self->unk118 + 8 * idx) != target) {
+        while (*(void**)((char*)self->children + 8 * idx) != target) {
             idx = idx + 1;
-            if (idx >= self->unk122) {
+            if (idx >= self->childCount) {
                 idx = 0xFFFFFFFF;
                 break;
             }
@@ -1253,7 +1253,7 @@ char BSParticleSystemManager::ReplaceEmitterRecurse(NiParticleSystem* self /* sr
             return 1;
         // walk the child array; recurse into every non-null child
         for (size_t byteOff = 0;; byteOff += 8) {
-            NiParticleSystem* child = (NiParticleSystem*)*(char**)((char*)child_list_owner->unk118 + byteOff);  // src: GUESS (medium)
+            NiParticleSystem* child = (NiParticleSystem*)*(char**)((char*)child_list_owner->children + byteOff);  // src: GUESS (medium)
             if (child) {
                 if (!BSParticleSystemManager_ReplaceEmitterRecurse(child, value))
                     return 0;
@@ -1271,10 +1271,10 @@ char BSParticleSystemManager::ReplaceEmitterRecurse(NiParticleSystem* self /* sr
         return 0;
     // find the matching entry along the +0x40 link chain
     while ((char*)(*(char* (**)(char*))(*(char**)cur + 0x10))((char*)cur) != g_strBSPSysMultiTargetEmitterCtlr) {
-        cur = (Struct_140ff0440_cur*)cur->unk40;
+        cur = (Struct_140ff0440_cur*)cur->next;
         if (!cur)
             return 0;
     }
-    cur->unk90 = value;
+    cur->emitter = value;
     return 1;
 }

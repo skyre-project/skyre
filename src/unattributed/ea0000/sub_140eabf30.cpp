@@ -6,9 +6,9 @@ namespace {
 // Struct_140eabf30_table: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
 struct Struct_140eabf30_table {
     unsigned char _pad_0[0x8];
-    unsigned long long unk08;  // 08
+    unsigned long long count;  // 08  src: GUESS (medium)
     unsigned char _pad_10[0x10];
-    unsigned long long unk20;  // 20
+    unsigned long long pages;  // 20  src: GUESS (medium)
     unsigned char _pad_28[0x18];
     unsigned long long wordPages;  // 40  src: GUESS (low)
 };
@@ -16,12 +16,12 @@ static_assert(sizeof(Struct_140eabf30_table) == 0x48, "Struct_140eabf30_table la
 }
 extern "C" void sub_140eabf30(Struct_140eabf30_table* table /* src: GUESS (low) */) {
     unsigned entryIndex = 0;  // src: GUESS (medium)
-    if (table->unk08) {
+    if (table->count) {
         u64 slot = 0;  // src: GUESS (medium)
         do {
             u64 pageIndex = slot >> 4;  // src: GUESS (medium)
             u64 pageSlot = slot & 0xF;  // src: GUESS (medium)
-            unsigned long long page = *(unsigned long long*)(table->unk20 + 8 * pageIndex);  // src: GUESS (medium)
+            unsigned long long page = *(unsigned long long*)(table->pages + 8 * pageIndex);  // src: GUESS (medium)
             unsigned count = *(unsigned*)(page + 8 * pageSlot + 4);  // src: GUESS (medium)
             unsigned* entry = (unsigned*)(page + 8 * pageSlot);  // src: GUESS (medium)
             if (count > 2) {
@@ -35,6 +35,6 @@ extern "C" void sub_140eabf30(Struct_140eabf30_table* table /* src: GUESS (low) 
                     entry[1] = count - 1;
             }
             slot = ++entryIndex;
-        } while ((unsigned long long)entryIndex < table->unk08);
+        } while ((unsigned long long)entryIndex < table->count);
     }
 }

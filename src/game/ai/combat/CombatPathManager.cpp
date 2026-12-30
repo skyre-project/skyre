@@ -38,9 +38,9 @@ namespace {
 // Struct_1408dc9d0_node: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_1408dc9d0_node {
     unsigned char _pad_0[0x8];
-    int unk08;  // +08
+    int capacity;  // +08  src: GUESS (low)
     unsigned char _pad_C[0x1C];
-    long long unk28;  // 28
+    long long elements;  // 28  src: GUESS (low)
 };
 static_assert(sizeof(Struct_1408dc9d0_node) == 0x30, "Struct_1408dc9d0_node layout");
 }
@@ -48,7 +48,7 @@ namespace {
 // Struct_1408dc9d0_key: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_1408dc9d0_key {
     unsigned char _pad_0[0x8];
-    unsigned char unk08[0x8];  // 08  src: SHAPE (embedded object: address only)
+    unsigned char refCount[0x8];  // 08  src: SHAPE (embedded object: address only); name src: GUESS (medium)
 };
 static_assert(sizeof(Struct_1408dc9d0_key) == 0x10, "Struct_1408dc9d0_key layout");
 }
@@ -56,7 +56,7 @@ namespace {
 // Struct_1408dc9d0_keyObj: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_1408dc9d0_keyObj {
     unsigned char _pad_0[0x8];
-    int unk08;  // 08
+    int refCount;  // 08  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_1408dc9d0_keyObj) == 0xC, "Struct_1408dc9d0_keyObj layout");
 }
@@ -313,9 +313,9 @@ unsigned char CombatPathManager::QueueRequest(CombatPathT* payload /* src: GUESS
     int* nodeOut = (int*)node;  // src: GUESS (low) (passed by address to the insert helper)
     if (node) {
         ((int*)node)[0] = 0;
-        node->unk08 = 0x80000000;
+        node->capacity = 0x80000000;
         BSTArrayBase_ctor((int*)node + 8);
-        node->unk28 = 0;
+        node->elements = 0;
     } else {
         node = 0;
     }
@@ -342,7 +342,7 @@ unsigned char CombatPathManager::QueueRequest(CombatPathT* payload /* src: GUESS
         }
         Struct_1408dc9d0_keyObj* keyObj = (Struct_1408dc9d0_keyObj*)keyPtr->ptr;  // src: GUESS (medium) (object the key points to)
         if (keyObj) {
-            _InterlockedIncrement((volatile long*)&keyObj->unk08);
+            _InterlockedIncrement((volatile long*)&keyObj->refCount);
             h.key = (long long*)keyObj;
         }
         Req req;  // src: GUESS (medium) (record passed to the insert helper)
@@ -358,7 +358,7 @@ unsigned char CombatPathManager::QueueRequest(CombatPathT* payload /* src: GUESS
             BSPathingSolution_dtor((MovementControllerAI*)h.extra);
             operator_delete_sized((void*)h.extra, 0xb0);
         }
-        if (h.key && _InterlockedExchangeAdd((volatile long*)((Struct_1408dc9d0_key*)h.key)->unk08, -1) == 1)
+        if (h.key && _InterlockedExchangeAdd((volatile long*)((Struct_1408dc9d0_key*)h.key)->refCount, -1) == 1)
             ((PolymorphicObject*)h.key)->DeletingDtor(1);
         if (h.node && _InterlockedExchangeAdd((volatile long*)h.node, -1) == 1) {
             volatile int* nodeToFree = h.node;  // src: GUESS (low) (last ref dropped, free it)

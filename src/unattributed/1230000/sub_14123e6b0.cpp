@@ -7,8 +7,8 @@ namespace {
 // Struct_14123e6b0_head: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_14123e6b0_head {
     unsigned char _pad_0[0x88];
-    long long unk88;                    // 88
-    long long unk90;                    // 90
+    long long prevLink;                    // 88  src: GUESS (medium)
+    long long next;                    // 90  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_14123e6b0_head) == 0x98, "Struct_14123e6b0_head layout");
 }
@@ -17,7 +17,7 @@ namespace {
 // Struct_14123e6b0_nextNode: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_14123e6b0_nextNode {
     unsigned char _pad_0[0x88];
-    void* unk88;  // 88
+    void* prevLink;  // 88  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_14123e6b0_nextNode) == 0x90, "Struct_14123e6b0_nextNode layout");
 }
@@ -45,14 +45,14 @@ extern "C" long long sub_14123e6b0(BSPathSmootherPOVSearch* self /* src: GUESS (
     nextNode = (Struct_14123e6b0_nextNode*)*(long long*)(*slot + 0x90);
     head = (Struct_14123e6b0_head*)*slot;
     if (nextNode) {
-        nextNode->unk88 = slot;
+        nextNode->prevLink = slot;
         newSlotValue = *(long long*)(*slot + 0x90);
     } else {
         newSlotValue = 0;
     }
     *slot = newSlotValue;
-    head->unk88 = 0;
-    head->unk90 = 0;
+    head->prevLink = 0;
+    head->next = 0;
 LABEL_9:
     *(char**)&self->lastSearchedNode = (char*)head;
     pumpCounter = 0;

@@ -537,7 +537,7 @@ extern "C" void* DAT_1431e0290;
 namespace {
 // Struct_1403d0bb0_cursor: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
 struct Struct_1403d0bb0_cursor {
-    void* unk00;                        // 00
+    void* stage;                        // 00  src: GUESS (medium)
     void* next;                        // 08  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_1403d0bb0_cursor) == 0x10, "Struct_1403d0bb0_cursor layout");
@@ -546,7 +546,7 @@ namespace {
 // Struct_1403d0bb0_node: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
 struct Struct_1403d0bb0_node {
     unsigned short currentStage;               // 00  src: GUESS (medium)
-    char unk02;                         // 02
+    char stageFlags;                         // 02  src: GUESS (medium)
     unsigned char _pad_3[0x5];
 };
 static_assert(sizeof(Struct_1403d0bb0_node) == 0x8, "Struct_1403d0bb0_node layout");
@@ -557,7 +557,7 @@ namespace {
 // Struct_1403d2d10_entry_2: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_1403d2d10_entry_2 {
     unsigned char _pad_0[0x4];
-    unsigned char unk04[0x4];  // 04  src: SHAPE (embedded object: address only)
+    unsigned char reserveCount[0x4];  // 04  src: SHAPE (embedded object: address only); name src: GUESS (low)
 };
 static_assert(sizeof(Struct_1403d2d10_entry_2) == 0x8, "Struct_1403d2d10_entry_2 layout");
 }
@@ -565,7 +565,7 @@ namespace {
 // Struct_1403d2d10_entry: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_1403d2d10_entry {
     unsigned char _pad_0[0x8];
-    void* unk08;  // 08
+    void* next;  // 08  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_1403d2d10_entry) == 0x10, "Struct_1403d2d10_entry layout");
 }
@@ -1127,8 +1127,8 @@ static_assert(sizeof(Struct_1403d5810_threadState) == 0x5E0, "Struct_1403d5810_t
 namespace {
 // Struct_1403d5810_node: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
 struct Struct_1403d5810_node {
-    unsigned int unk00;                 // 00
-    unsigned int unk04;                 // 04
+    unsigned int formID;                 // 00  src: GUESS (medium)
+    unsigned int reserveCount;                 // 04  src: GUESS (low)
     void* next;                        // 08  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_1403d5810_node) == 0x10, "Struct_1403d5810_node layout");
@@ -1139,7 +1139,7 @@ namespace {
 // Struct_1403d58d0_entry_2: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_1403d58d0_entry_2 {
     unsigned char _pad_0[0x4];
-    unsigned char unk04[0x4];  // 04  src: SHAPE (embedded object: address only)
+    unsigned char reserveCount[0x4];  // 04  src: SHAPE (embedded object: address only); name src: GUESS (low)
 };
 static_assert(sizeof(Struct_1403d58d0_entry_2) == 0x8, "Struct_1403d58d0_entry_2 layout");
 }
@@ -1147,7 +1147,7 @@ namespace {
 // Struct_1403d58d0_entry: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_1403d58d0_entry {
     unsigned char _pad_0[0x8];
-    long long unk08;  // 08
+    long long next;  // 08  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_1403d58d0_entry) == 0x10, "Struct_1403d58d0_entry layout");
 }
@@ -1155,7 +1155,7 @@ namespace {
 // Struct_1403d8790_newObj: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_1403d8790_newObj {
     unsigned char _pad_0[0x28];
-    int unk28;  // 28
+    int refCount;  // 28  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_1403d8790_newObj) == 0x2C, "Struct_1403d8790_newObj layout");
 }
@@ -1164,7 +1164,7 @@ struct Opaque_1403d8790_unusedArg3;
 namespace {
 // Struct_1403d8790_outRef: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_1403d8790_outRef {
-    void* unk00;  // 00
+    void* refr;  // 00  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_1403d8790_outRef) == 0x8, "Struct_1403d8790_outRef layout");
 }
@@ -1186,7 +1186,7 @@ struct TagScope_1403d8790 {
 namespace {
 // Struct_1403dad50_tableOwner_el: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_1403dad50_tableOwner_el {
-    unsigned char unk00[0x8];  // 00  src: SHAPE (embedded object: address only)
+    unsigned char branchMap[0x8];  // 00  src: SHAPE (embedded object: address only); name src: GUESS (low)
     unsigned char _pad_8[0x28];
 };
 static_assert(sizeof(Struct_1403dad50_tableOwner_el) == 0x30, "Struct_1403dad50_tableOwner_el layout");
@@ -1195,8 +1195,8 @@ namespace {
 // Struct_1403dad50_table: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_1403dad50_table {
     unsigned char _pad_0[0x4];
-    unsigned int unk04;                 // 04
-    unsigned int unk08;                 // 08
+    unsigned int capacity;                 // 04  src: GUESS (medium)
+    unsigned int freeCount;                 // 08  src: GUESS (medium)
     unsigned char _pad_C[0x4];
     void* sentinel;  // 10  src: GUESS (low)
     unsigned char _pad_18[0x8];
@@ -2080,11 +2080,11 @@ void TESQuest::UpdateCurrentStage() {
     Struct_1403d0bb0_cursor* cursor = (Struct_1403d0bb0_cursor*)&quest->executedStages;  // src: GUESS (medium) (list head at +0xE8, i.e. executedStages)
     if (cursor != 0) {
         do {
-            if (!cursor->next && !cursor->unk00)
+            if (!cursor->next && !cursor->stage)
                 break;
-            Struct_1403d0bb0_node* node = (Struct_1403d0bb0_node*)cursor->unk00;  // src: GUESS (medium) (current list node)
+            Struct_1403d0bb0_node* node = (Struct_1403d0bb0_node*)cursor->stage;  // src: GUESS (medium) (current list node)
             cursor = (Struct_1403d0bb0_cursor*)cursor->next;
-            if ((node->unk02 & 4) != 0) {  // flag bit 0x4 in node byte 2
+            if ((node->stageFlags & 4) != 0) {  // flag bit 0x4 in node byte 2
                 TESQuestStage_SetDone(node, self, 0);
                 if (node->currentStage > quest->currentStage)
                     quest->currentStage = node->currentStage;
@@ -2157,9 +2157,9 @@ void TESQuest::ResetQuestSystem() {
         if (remaining) {
             do {
                 --remaining;
-                if (entry->unk08) {
-                    ((void (*)(void*, void*))BSTScatterTable_NoOpFunctor)(entry, ((Struct_1403d2d10_entry_2*)entry)->unk04);
-                    entry->unk08 = 0;
+                if (entry->next) {
+                    ((void (*)(void*, void*))BSTScatterTable_NoOpFunctor)(entry, ((Struct_1403d2d10_entry_2*)entry)->reserveCount);
+                    entry->next = 0;
                 }
                 ++entry;
             } while (remaining);
@@ -2934,12 +2934,12 @@ bool TESQuest::IsFormReserved(unsigned formId /* src: GUESS (medium) */) {
     if (!node->next)
         return 0;
     char* end = (*(char**)&g_TESQuest_pNode16);  // src: GUESS (medium) (chain sentinel)
-    while (node->unk00 != formId) {
+    while (node->formID != formId) {
         node = (Struct_1403d5810_node*)node->next;
         if ((char*)node == end)
             return 0;
     }
-    return node->unk04 != 0;
+    return node->reserveCount != 0;
 }
 
 // sub_1403d58d0  name: TESQuest::ReleaseAllReservedForms  // src: FO4_PDB (order: between 1403d5810 and 1403d7b90; position, no other candidate close, 2 direct neighbours paired; FO4 size 159, here 124)
@@ -2957,9 +2957,9 @@ void TESQuest::ReleaseAllReservedForms() {
             do {
                 --remaining;
                 // entry+8 is a non-zero flag: release the entry, then clear the flag
-                if (entry->unk08) {
-                    ((void (*)(void*, void*))BSTScatterTable_NoOpFunctor)(entry, ((Struct_1403d58d0_entry_2*)entry)->unk04);
-                    entry->unk08 = 0;
+                if (entry->next) {
+                    ((void (*)(void*, void*))BSTScatterTable_NoOpFunctor)(entry, ((Struct_1403d58d0_entry_2*)entry)->reserveCount);
+                    entry->next = 0;
                 }
                 ++entry;
             } while (remaining);
@@ -2996,7 +2996,7 @@ void** TESQuest::GetGoodLocationsTestCharacter(void* outRef__p) {
         if (curObj != (TESObjectREFR*)newObj) {
             TESObjectREFR* oldObj = (TESObjectREFR*)TESQuest_pLocationsTestCharacter;  // src: GUESS (medium)
             if (newObj)
-                _InterlockedIncrement((volatile long*)&newObj->unk28);  // refcount at +0x28
+                _InterlockedIncrement((volatile long*)&newObj->refCount);  // refcount at +0x28
             curObj = (TESObjectREFR*)newObj;
             TESQuest_pLocationsTestCharacter = (char*)newObj;
             if (oldObj) {
@@ -3009,10 +3009,10 @@ void** TESQuest::GetGoodLocationsTestCharacter(void* outRef__p) {
         ((TESObjectREFR*)TESQuest_pLocationsTestCharacter)->SetObjectReference((TESBoundObject*)(*(void**)&pXMarker));  // class: GUESS (confidence: medium) (read, not recorded)
         cachedObj = (TESObjectREFR*)TESQuest_pLocationsTestCharacter;
     }
-    outRef->unk00 = cachedObj;
+    outRef->refr = cachedObj;
     if (cachedObj)
         _InterlockedIncrement((volatile long*)&cachedObj->_refCount);  // AddRef for the caller
-    outRef->unk00 = cachedObj;
+    outRef->refr = cachedObj;
     return (void**)outRef;  // src: GUESS (low)
 }
 
@@ -3038,7 +3038,7 @@ void TESQuest::RemoveBranch(int tableIndex /* src: GUESS (medium) */, unsigned l
     if (!key)
         return;
 
-    Struct_1403dad50_table* table = (Struct_1403dad50_table*)((Struct_1403dad50_tableOwner_el*)this)[((__int64)tableIndex + 6)].unk00;  // src: GUESS (medium)
+    Struct_1403dad50_table* table = (Struct_1403dad50_table*)((Struct_1403dad50_tableOwner_el*)this)[((__int64)tableIndex + 6)].branchMap;  // src: GUESS (medium)
     unsigned hash;  // src: GUESS (medium)
     BSCRC32_CRC_8Bytes(&hash, key);
 
@@ -3046,7 +3046,7 @@ void TESQuest::RemoveBranch(int tableIndex /* src: GUESS (medium) */, unsigned l
     if (!entries)
         return;
 
-    EntryNode* cur = &entries[hash & (table->unk04 - 1)];  // src: GUESS (medium)
+    EntryNode* cur = &entries[hash & (table->capacity - 1)];  // src: GUESS (medium)
     if (!cur->next)
         return;
 
@@ -3079,7 +3079,7 @@ void TESQuest::RemoveBranch(int tableIndex /* src: GUESS (medium) */, unsigned l
         next->next = nullptr;
     }
 
-    ++table->unk08;  // src: GUESS (medium)
+    ++table->freeCount;  // src: GUESS (medium)
     delete val;
 }
 

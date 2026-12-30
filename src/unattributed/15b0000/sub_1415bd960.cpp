@@ -9,7 +9,7 @@ struct Struct_1415bd960_self {
     unsigned char _pad_0[0x90];
     unsigned int unk90;  // 90
     unsigned char _pad_94[0x4];
-    unsigned char unk98[0x8];  // 98  src: SHAPE (embedded object: address only)
+    unsigned char name[0x8];  // 98  src: SHAPE (embedded object: address only); name src: GUESS (medium)
 };
 static_assert(sizeof(Struct_1415bd960_self) == 0xA0, "Struct_1415bd960_self layout");
 }
@@ -33,7 +33,7 @@ extern "C" void sub_1415bd960(Struct_1415bd960_self* self /* src: GUESS (medium)
     char* srcName = (char*)source->name;  // src: GUESS (medium)
     const char* text = srcName ? srcName : str_Empty_19;  // src: GUESS (medium)
     try {
-        BSString_Set_0d710(&self->unk98, text, 0);
+        BSString_Set_0d710(&self->name, text, 0);
     } catch (...) {
         throw;
     }

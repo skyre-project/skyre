@@ -9,7 +9,7 @@ namespace {
 // Struct_140b38e70_a2: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_140b38e70_a2 {
     unsigned char _pad_0[0x30];
-    unsigned char unk30[0x8];  // 30  src: SHAPE (embedded object: address only)
+    unsigned char vertices[0x8];  // 30  src: SHAPE (embedded object: address only); name src: GUESS (medium)
 };
 static_assert(sizeof(Struct_140b38e70_a2) == 0x38, "Struct_140b38e70_a2 layout");
 }
@@ -27,9 +27,9 @@ namespace {
 // Struct_140b38e70_shape: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_140b38e70_shape {
     unsigned char _pad_0[0x18];
-    int unk18;  // 18
+    int shapeType;  // 18  src: GUESS (medium)
     unsigned char _pad_1C[0x14];
-    unsigned char unk30[0x8];  // 30  src: SHAPE (embedded object: address only)
+    unsigned char vertices[0x8];  // 30  src: SHAPE (embedded object: address only); name src: GUESS (medium)
 };
 static_assert(sizeof(Struct_140b38e70_shape) == 0x38, "Struct_140b38e70_shape layout");
 }
@@ -64,7 +64,7 @@ extern "C" int64_t sub_140b38e70(void* a1, Struct_140b38e70_a2* triRef /* src: G
     char buf[512];
     int edgeIdx[2];
 
-    __m128* tri0Verts = (__m128*)&triRef->unk30;
+    __m128* tri0Verts = (__m128*)&triRef->vertices;
     hits.m_size = 0;
     hits.m_data = hits.m_storage;
     hits.m_capacityAndFlags = 0x80000080u;
@@ -84,8 +84,8 @@ extern "C" int64_t sub_140b38e70(void* a1, Struct_140b38e70_a2* triRef /* src: G
             if (otherKey != selfKey) {
                 void* mesh = (*(void*(__fastcall**)(void*))(*(char**)a1 + 0x20))(a1);
                 Struct_140b38e70_shape* shape = (Struct_140b38e70_shape*)(*(char*(__fastcall**)(void*, unsigned int, char*))(*(char**)mesh + 0x28))(mesh, otherKey, buf);
-                if (shape->unk18 == 3 &&
-                    hkpMeshWeldingUtility_createSingularVertexArray(tri0Verts, (__m128*)&shape->unk30, edge, vertices, edgeIdx) == 4) {
+                if (shape->shapeType == 3 &&
+                    hkpMeshWeldingUtility_createSingularVertexArray(tri0Verts, (__m128*)&shape->vertices, edge, vertices, edgeIdx) == 4) {
                     if (checkFlag && edgeIdx[0] != (edgeIdx[1] + 1) % 3) {
                         if (ok) {
                             hkErrStream_ctor((void**)aabb, buf, 0x200);

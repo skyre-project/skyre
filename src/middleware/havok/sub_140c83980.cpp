@@ -6,16 +6,16 @@ namespace {
 struct Struct_140c83980_a1 {
     void* unk00;  // 00
     unsigned char _pad_8[0x8];
-    void* unk10;                        // 10
-    unsigned short unk18;               // 18
+    void* contactMgr;                        // 10  src: GUESS (medium)
+    unsigned short contactPointId;               // 18  src: GUESS (medium)
     unsigned char _pad_1A[0x6];
 };
 static_assert(sizeof(Struct_140c83980_a1) == 0x20, "Struct_140c83980_a1 layout");
 }
 extern "C" long long sub_140c83980(Struct_140c83980_a1* self, long long info) {
-    unsigned int w = self->unk18;
+    unsigned int w = self->contactPointId;
     if ((unsigned short)w != 0xFFFF) {
-        void* obj = self->unk10;
+        void* obj = self->contactMgr;
         (*(void (**)(void*, unsigned int, long long))(*(char**)obj + 0x28))(obj, w, info);
     }
     return (*(long long (**)(void*, int, long long))(self->unk00))(self, 1, info);

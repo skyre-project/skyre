@@ -46,8 +46,8 @@ namespace {
 // Struct_1403e19b0_linkHeader: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_1403e19b0_linkHeader {
     unsigned char _pad_0[0x2];
-    unsigned char unk02[0x6];           // 02  src: SHAPE (embedded object: address only)
-    unsigned char unk08[0x8];           // 08  src: SHAPE (embedded object: address only)
+    unsigned char stageFlags[0x6];           // 02  src: SHAPE (embedded object: address only); name src: GUESS (medium)
+    unsigned char itemList[0x8];           // 08  src: SHAPE (embedded object: address only); name src: GUESS (medium)
 };
 static_assert(sizeof(Struct_1403e19b0_linkHeader) == 0x10, "Struct_1403e19b0_linkHeader layout");
 }
@@ -55,7 +55,7 @@ struct BGSStoryTeller;
 namespace {
 // Struct_1403e19b0_cursor: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
 struct Struct_1403e19b0_cursor {
-    void* unk00;                        // 00
+    void* stageItem;                        // 00  src: GUESS (medium)
     void* next;                        // 08  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_1403e19b0_cursor) == 0x10, "Struct_1403e19b0_cursor layout");
@@ -101,18 +101,18 @@ bool TESQuestStage::HasJournalEntry() {
 unsigned char TESQuestStage::SetDone(TESForm* form /* src: GUESS (medium) */, unsigned char handlerArg /* src: GUESS (low) */) {
     SKD_FN(1403e19b0);
     Struct_1403e19b0_linkHeader* linkHeader /* src: GUESS (low) */ = (Struct_1403e19b0_linkHeader*)this;
-    unsigned char headerFlags = *((unsigned char*)linkHeader->unk02);  // src: GUESS (medium)
+    unsigned char headerFlags = *((unsigned char*)linkHeader->stageFlags);  // src: GUESS (medium)
     unsigned char anyHandled = 0;  // src: GUESS (medium)
     if ((headerFlags & 1) == 0 || (form && (*(&((TESQuest*)form)->data.flags) & 8) != 0)) {
         unsigned char newFlags = headerFlags | 1;  // src: GUESS (medium)
         unsigned char logMask = newFlags & 6;  // src: GUESS (low)
-        *((unsigned char*)linkHeader->unk02) = newFlags;
+        *((unsigned char*)linkHeader->stageFlags) = newFlags;
         if (newFlags & 8)
             TESQuest_SetEnabled_d0480((TESQuest*)form, 1);
-        Struct_1403e19b0_cursor* cursor = (Struct_1403e19b0_cursor*)linkHeader->unk08;  // src: GUESS (medium)
+        Struct_1403e19b0_cursor* cursor = (Struct_1403e19b0_cursor*)linkHeader->itemList;  // src: GUESS (medium)
         if (cursor) {
             do {
-                Struct_1403e1f60* node = (Struct_1403e1f60*)cursor->unk00;  // src: GUESS (medium)
+                Struct_1403e1f60* node = (Struct_1403e1f60*)cursor->stageItem;  // src: GUESS (medium)
                 cursor = (Struct_1403e19b0_cursor*)cursor->next;
                 if (node) {
                     if (logMask)

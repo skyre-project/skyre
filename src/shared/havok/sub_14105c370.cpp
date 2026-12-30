@@ -39,7 +39,7 @@ namespace {
 struct Struct_14105c370_self {
     Struct_14105c370_unk00* unk00;  // 00
     unsigned char _pad_8[0x38];
-    void* unk40;  // 40
+    void* collisionObject;  // 40  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_14105c370_self) == 0x48, "Struct_14105c370_self layout");
 }
@@ -48,7 +48,7 @@ namespace {
 // Struct_14105c370_childTree: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
 struct Struct_14105c370_childTree {
     unsigned char _pad_0[0x118];
-    void* unk118;  // 118
+    void* childArray;  // 118  src: GUESS (medium)
     unsigned char _pad_120[0x2];
     unsigned short childCount;  // 122  src: GUESS (low)
     unsigned char _pad_124[0x4];
@@ -75,7 +75,7 @@ extern "C" int sub_14105c370(Struct_14105c370_self* self, Struct_14105c370_blend
             int childResult;  // src: GUESS (low)
             do {
                 if (childHit == 1) return 1;
-                childResult = sub_14105c370((Struct_14105c370_self*)(*(char**)((char*)childTree->unk118 + byteOffset)), blend);
+                childResult = sub_14105c370((Struct_14105c370_self*)(*(char**)((char*)childTree->childArray + byteOffset)), blend);
                 index++;
                 byteOffset += 8;
                 childHit = childResult;
@@ -84,7 +84,7 @@ extern "C" int sub_14105c370(Struct_14105c370_self* self, Struct_14105c370_blend
         }
     }
     {
-        bhkCollisionObject* owner = (bhkCollisionObject*)self->unk40;  // src: GUESS (medium)
+        bhkCollisionObject* owner = (bhkCollisionObject*)self->collisionObject;  // src: GUESS (medium)
         bhkCollisionObject* chosen = 0;  // src: GUESS (medium)
         if (owner) {
             Struct_14105c370_listNode* listNode = (Struct_14105c370_listNode*)((char* (*)(char*))(*(bhkCollisionObject_vtbl**)owner)->GetRTTI)((char*)owner);  // src: GUESS (low)

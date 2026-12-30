@@ -6,8 +6,8 @@ namespace {
 // Struct_1412b1d50_p: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_1412b1d50_p {
     unsigned char _pad_0[0x38];
-    void* unk38;                        // 38
-    unsigned char unk40[0x8];           // 40  src: SHAPE (embedded object: address only)
+    void* requestName;                        // 38  src: GUESS (medium)
+    unsigned char requestNameCrc[0x8];           // 40  src: SHAPE (embedded object: address only); name src: GUESS (medium)
 };
 static_assert(sizeof(Struct_1412b1d50_p) == 0x48, "Struct_1412b1d50_p layout");
 }
@@ -30,8 +30,8 @@ extern "C" void sub_1412b1d50(void* a, const char* name, unsigned long long unus
         {
             TmpStr tmp;
             void* r = BSFixedString_ctor_b0f90(&tmp, name);
-            BSFixedString_MoveAssign(&p->unk38, r);
+            BSFixedString_MoveAssign(&p->requestName, r);
         }
-        BSCRC32_GenerateCRC_e2240(&p->unk40, p->unk38, 0);
+        BSCRC32_GenerateCRC_e2240(&p->requestNameCrc, p->requestName, 0);
     }
 }

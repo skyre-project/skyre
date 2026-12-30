@@ -329,7 +329,7 @@ namespace {
 // Struct_140166140_entry: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_140166140_entry {
     unsigned char _pad_0[0x10];
-    int unk10;  // 10
+    int refHandle;  // 10  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_140166140_entry) == 0x14, "Struct_140166140_entry layout");
 }
@@ -338,7 +338,7 @@ namespace {
 struct Struct_140166140_newEntry {
     unsigned char _pad_0[0x8];
     char* unk08;  // +08
-    int unk10;  // 10
+    int refHandle;  // 10  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_140166140_newEntry) == 0x18, "Struct_140166140_newEntry layout");
 }
@@ -832,7 +832,7 @@ void ExtraDataList::SetItemDropper(TESObjectREFR* refr /* src: GUESS (medium) */
             if (newEntry != 0) {
                 newEntry->unk08 = nullptr;
                 ((char**)newEntry)[0] = vtbl_1417ea0b8;
-                newEntry->unk10 = 0;
+                newEntry->refHandle = 0;
                 entry = (Struct_140166140_entry*)newEntry;
             } else {
                 entry = 0;
@@ -840,7 +840,7 @@ void ExtraDataList::SetItemDropper(TESObjectREFR* refr /* src: GUESS (medium) */
             ((void (*)(void*, void*))ExtraDataList_Add)(self, entry);
         }
         int* handle = (int*)refr->GetHandle((unsigned*)&newEntry);  // src: GUESS (medium)
-        entry->unk10 = *handle;
+        entry->refHandle = *handle;
     }
 }
 

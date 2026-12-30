@@ -10,7 +10,7 @@ struct Struct_140d6b220_p {
     unsigned char _pad_8[0x18];
     void* unk20;  // 20
     unsigned char _pad_28[0x70];
-    void* unk98;  // 98
+    void* prototypeBase;  // 98  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_140d6b220_p) == 0xA0, "Struct_140d6b220_p layout");
 }
@@ -27,8 +27,8 @@ extern "C" void* sub_140d6b220(void* self, unsigned char flags) {
     Struct_140d6b220_p* p = (Struct_140d6b220_p*)self;
     p->unk00 = GASPrototype_GASArrayObject_GASEnvironment_vftable;
     p->unk20 = GASPrototype_GASArrayObject_GASEnvironment_vftable_20;
-    p->unk98 = GASPrototype_GASArrayObject_GASEnvironment_vftable_98;
-    GASPrototypeBase_dtor((Rec*)&p->unk98);
+    p->prototypeBase = GASPrototype_GASArrayObject_GASEnvironment_vftable_98;
+    GASPrototypeBase_dtor((Rec*)&p->prototypeBase);
     GASArrayObject_dtor(self);
     if (flags & 1) {
         if (!(flags & 4)) {

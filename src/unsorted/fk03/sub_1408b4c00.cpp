@@ -16,7 +16,7 @@ namespace {
 // Struct_1408b4c00_a1: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_1408b4c00_a1 {
     unsigned char _pad_0[0x10];
-    void* unk10;  // 10
+    void* magicCaster;  // 10  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_1408b4c00_a1) == 0x18, "Struct_1408b4c00_a1 layout");
 }
@@ -25,7 +25,7 @@ namespace {
 // Struct_1408b4c00_p: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_1408b4c00_p {
     unsigned char _pad_0[0x20];
-    void* unk20;  // 20
+    void* target;  // 20  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_1408b4c00_p) == 0x28, "Struct_1408b4c00_p layout");
 }
@@ -34,8 +34,8 @@ extern "C" __declspec(thread) char* tls6a0_tls6a0;
 
 extern "C" float sub_1408b4c00(Struct_1408b4c00_a1* holder /* src: GUESS (low) */)  // retail tail-jumps to the vfunc; its callers read xmm0 (float)
 {
-    CombatMagicCaster* obj = (CombatMagicCaster*)holder->unk10;
+    CombatMagicCaster* obj = (CombatMagicCaster*)holder->magicCaster;
     Struct_1408b4c00_p* p = (Struct_1408b4c00_p*)((Struct_1408b4c00_tls6a0_tls6a0*)tls6a0_tls6a0)->unk158;
-    Actor* arg = (Actor*)p->unk20;
+    Actor* arg = (Actor*)p->target;
     return obj->CalcCastMagicChance(arg);
 }

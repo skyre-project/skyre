@@ -18,7 +18,7 @@ namespace {
 // Struct_140b91170_a6: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_140b91170_a6 {
     unsigned char _pad_0[0x8];
-    unsigned int unk08;  // 08
+    unsigned int hitFraction;  // 08  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_140b91170_a6) == 0xC, "Struct_140b91170_a6 layout");
 }
@@ -52,7 +52,7 @@ extern "C" __int64 sub_140b91170(
     *(uint8_t**)&rayCtx->hitCollector = (uint8_t*)cfgIn;
     *(uint64_t*)&rayCtx->shapeContainer = treeOut;
     *(uint64_t*)&rayCtx->rayOutput = 0;
-    *(uint32_t*)&rayCtx->hitFraction = cfgIn->unk08;
+    *(uint32_t*)&rayCtx->hitFraction = cfgIn->hitFraction;
     rayCtx->moppCode = blk;
 
     uint8_t* codeBase = (uint8_t*)blk[2].m128_u64[0];

@@ -15,8 +15,8 @@ namespace {
 namespace {
 // Struct_140e127c0_this_el: the fields this code uses; src: SHAPE (2 accesses, class not known)
 struct Struct_140e127c0_this_el {
-    unsigned int unk00;                 // 00
-    int unk04;                          // 04
+    unsigned int keyCode;                 // 00  src: GUESS (medium)
+    int keyState;                          // 04  src: GUESS (medium)
     unsigned char _pad_8[0x10];         // 08
 };
 }
@@ -34,9 +34,9 @@ namespace {
 // Struct_140e127c0_this: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_140e127c0_this {
     unsigned char _pad_0[0x292];
-    char unk292;  // 292
+    char leftShiftState;  // 292  src: GUESS (medium)
     unsigned char _pad_293[0xB];
-    char unk29E;  // 29E
+    char rightShiftState;  // 29E  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_140e127c0_this) == 0x29F, "Struct_140e127c0_this layout");
 }
@@ -126,8 +126,8 @@ void BSWin32KeyboardDevice::Poll(float timeDelta /* src: GUESS (high) */) {
     g_pBSDirectInputManager->GetDeviceData(this->dInputDevice, &eventCount, (Opaque_140cfaf60_query*)&this->diObjData);
     unsigned keyIdx = 0;  // src: GUESS (high) loop index for held-key pass
     for (unsigned i = 0; i < eventCount; ++i) {
-        unsigned long long keyCode = *(unsigned*)&((Struct_140e127c0_this_el*)this->diObjData)[i].unk00;  // src: GUESS (medium) virtual key code
-        int keyFlags = ((Struct_140e127c0_this_el*)this->diObjData)[i].unk04;  // src: GUESS (medium) event flags
+        unsigned long long keyCode = *(unsigned*)&((Struct_140e127c0_this_el*)this->diObjData)[i].keyCode;  // src: GUESS (medium) virtual key code
+        int keyFlags = ((Struct_140e127c0_this_el*)this->diObjData)[i].keyState;  // src: GUESS (medium) event flags
         unsigned scanCode = MapVirtualKeyA(keyCode, 1u);  // src: GUESS (high) MAPVK_VK_TO_VSC
         char prevDown = curState[keyCode];  // src: GUESS (high) previous state of this key
         this->prevState[keyCode] = prevDown;
@@ -158,8 +158,8 @@ void BSWin32KeyboardDevice::Poll(float timeDelta /* src: GUESS (high) */) {
             if (chr) {
                 BSInputEventQueue_EnqueueCharEvent(BSInputEventQueue_pInstance, chr);
             } else if (vscan) {
-                char leftShift = ((Struct_140e127c0_this*)this)->unk292;
-                char rightShift = ((Struct_140e127c0_this*)this)->unk29E;
+                char leftShift = ((Struct_140e127c0_this*)this)->leftShiftState;
+                char rightShift = ((Struct_140e127c0_this*)this)->rightShiftState;
                 int pwszBuff = 0;  // src: GUESS (medium) ToUnicode output buffer
                 if ((*(char*)&this->curState[58]) < 0 && (*(char*)&this->prevState[58]) >= 0)
                     *(char*)&this->capsLockOn = *(char*)&this->capsLockOn == 0;

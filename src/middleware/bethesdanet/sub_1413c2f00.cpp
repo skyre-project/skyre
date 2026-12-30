@@ -13,7 +13,7 @@ struct Struct_1413c2f00_block {
 
 struct Struct_1413c2f00_owner {
     unsigned char _pad_0[0x23028];
-    Struct_1413c2f00_block* unk23028;  // 23028  // src: GUESS (confidence: medium) (optional sub-object; null means the fallback)
+    Struct_1413c2f00_block* callback;  // 23028  // src: GUESS (confidence: medium) (optional sub-object; null means the fallback); name src: GUESS (medium)
 };
 static_assert(sizeof(Struct_1413c2f00_owner) == 0x23030, "Struct_1413c2f00_owner layout");
 static_assert(sizeof(Struct_1413c2f00_block) == 0x2C1, "Struct_1413c2f00_block layout");
@@ -22,7 +22,7 @@ static_assert(sizeof(Struct_1413c2f00_block) == 0x2C1, "Struct_1413c2f00_block l
 extern "C" const char* bnet_Request_GetDefaultErrorMessage(Struct_1413c2f00_owner* self /* src: GUESS (high) */);  // 1413d67b0
 
 extern "C" const char* sub_1413c2f00(Struct_1413c2f00_owner* self /* src: GUESS (high) */) {
-    Struct_1413c2f00_block* block = self->unk23028;
+    Struct_1413c2f00_block* block = self->callback;
     if (block)
         return &block->text;
     return bnet_Request_GetDefaultErrorMessage(self);

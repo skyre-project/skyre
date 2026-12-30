@@ -14,8 +14,8 @@ namespace {
 // Struct_14043db20_target: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_14043db20_target {
     unsigned char _pad_0[0xA0];
-    double unkA0;                       // A0
-    unsigned int unkA8;                 // A8
+    double colorXY;                       // A0  src: GUESS (low)
+    unsigned int colorZ;                 // A8  src: GUESS (low)
     unsigned char _pad_AC[0x4];
 };
 static_assert(sizeof(Struct_14043db20_target) == 0xB0, "Struct_14043db20_target layout");
@@ -29,7 +29,7 @@ namespace {
 // Struct_14043db20_src: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_14043db20_src {
     unsigned char _pad_0[0x8];
-    unsigned int unk08;  // 08
+    unsigned int colorZ;  // 08  src: GUESS (low)
     unsigned char _pad_C[0x4];
 };
 static_assert(sizeof(Struct_14043db20_src) == 0x10, "Struct_14043db20_src layout");
@@ -38,7 +38,7 @@ static_assert(sizeof(Struct_14043db20_src) == 0x10, "Struct_14043db20_src layout
 namespace {
 // Struct_14043db20_srcValue: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_14043db20_srcValue {
-    Struct_14043db20_src* unk00;  // 00
+    Struct_14043db20_src* sourceColor;  // 00  src: GUESS (low)
 };
 static_assert(sizeof(Struct_14043db20_srcValue) == 0x8, "Struct_14043db20_srcValue layout");
 }
@@ -59,9 +59,9 @@ extern "C" int sub_14043db20(NiObject* self, Struct_14043db20_srcValue* srcValue
                 BSShaderMaterial* target = child->material;  // src: GUESS (medium)
                 if (target) {
                     if ((unsigned)target->GetFeature() == 6) {
-                        Struct_14043db20_src* src = srcValue->unk00;  // src: GUESS (medium)
-                        _mm_store_sd(&((Struct_14043db20_target*)target)->unkA0, _mm_load_sd((double*)src));
-                        ((Struct_14043db20_target*)target)->unkA8 = src->unk08;
+                        Struct_14043db20_src* src = srcValue->sourceColor;  // src: GUESS (medium)
+                        _mm_store_sd(&((Struct_14043db20_target*)target)->colorXY, _mm_load_sd((double*)src));
+                        ((Struct_14043db20_target*)target)->colorZ = src->colorZ;
                     }
                 }
             }

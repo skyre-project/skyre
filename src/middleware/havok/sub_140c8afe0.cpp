@@ -6,11 +6,11 @@ namespace {
 // Struct_140c8afe0_a1: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
 // field names: those of hkpListAgent at the same offsets
 struct Struct_140c8afe0_a1 {
-    void* unk00;                        // 00
-    void* unk08;                        // 08
-    void* unk10;                        // 10
+    void* createFunc;                        // 00  src: GUESS (medium)
+    void* getPenetrationsFunc;                        // 08  src: GUESS (medium)
+    void* getClosestPointsFunc;                        // 10  src: GUESS (medium)
     void* dispatcher;                        // 18
-    unsigned short unk20;               // 20
+    unsigned short agentFlags;               // 20  src: GUESS (low)
     unsigned char _pad_22[0x6];
 };
 static_assert(sizeof(Struct_140c8afe0_a1) == 0x28, "Struct_140c8afe0_a1 layout");
@@ -22,10 +22,10 @@ extern "C" void hkpSymmetricAgentLinearCast_staticGetClosestPoints_8ba60();  // 
 extern "C" void hkpSymmetricAgent_staticLinearCast_8bae0();  // 140c8bae0
 
 extern "C" char* sub_140c8afe0(Struct_140c8afe0_a1* agent /* src: GUESS (medium) */) {
-    agent->unk00 = (void*)hkpListAgent_createListBAgent;
-    agent->unk08 = (void*)hkpSymmetricAgentLinearCast_staticGetPenetrations_8baa0;
-    agent->unk10 = (void*)hkpSymmetricAgentLinearCast_staticGetClosestPoints_8ba60;
+    agent->createFunc = (void*)hkpListAgent_createListBAgent;
+    agent->getPenetrationsFunc = (void*)hkpSymmetricAgentLinearCast_staticGetPenetrations_8baa0;
+    agent->getClosestPointsFunc = (void*)hkpSymmetricAgentLinearCast_staticGetClosestPoints_8ba60;
     agent->dispatcher = (void*)hkpSymmetricAgent_staticLinearCast_8bae0;
-    agent->unk20 = 0x100;
+    agent->agentFlags = 0x100;
     return (char*)hkpSymmetricAgent_staticLinearCast_8bae0;
 }

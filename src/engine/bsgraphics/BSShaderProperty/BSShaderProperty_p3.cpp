@@ -45,11 +45,11 @@ namespace {
 // Struct_141519810_state_a: the arrays this code reads in it (one element each, the length is not known); src: SHAPE (class not known)
 struct Struct_141519810_state_a {
     unsigned char _pad_0[0xA8];
-    void* unkA8[1];  // A8
+    void* landscapeDiffuseTexture[1];  // A8  src: GUESS (low) (field of BSLightingShaderMaterialLandscape)
     unsigned char _pad_B0[0x68];
-    float unk118[1];  // 118
+    float textureIsSnow[1];  // 118  src: GUESS (low) (field of BSLightingShaderMaterialLandscape)
     unsigned char _pad_11C[0x14];
-    float unk130[1];  // 130
+    float textureIsSpecPower[1];  // 130  src: GUESS (low) (field of BSLightingShaderMaterialLandscape)
 };
 }
 
@@ -83,8 +83,8 @@ void BSShaderProperty::SetTextureSlot(unsigned int slotIndex /* src: GUESS (medi
         slotRef0 = (volatile long**)((char*)state + slotOffset);
         slotRef1 = (volatile long**)((char*)state + slotOffset2);
         scanIndex = 0;
-        ((Struct_141519810_state_a*)state)->unk130[(size_t)slotIndex] = weight;
-        ((Struct_141519810_state_a*)state)->unk118[(size_t)slotIndex] = value;
+        ((Struct_141519810_state_a*)state)->textureIsSpecPower[(size_t)slotIndex] = weight;
+        ((Struct_141519810_state_a*)state)->textureIsSnow[(size_t)slotIndex] = value;
         if (source) {
             source->SetTexture(0, (NiSourceTexture*)slotRef0);
             source->SetTexture(1, (NiSourceTexture*)slotRef1);
@@ -128,7 +128,7 @@ void BSShaderProperty::SetTextureSlot(unsigned int slotIndex /* src: GUESS (medi
                     nextIndex = scanIndex + 1;
                     state->numLandscapeTextures = nextIndex;
                     ++scanIndex;
-                } while (((Struct_141519810_state_a*)state)->unkA8[(size_t)nextIndex]);
+                } while (((Struct_141519810_state_a*)state)->landscapeDiffuseTexture[(size_t)nextIndex]);
             }
         }
     }

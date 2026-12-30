@@ -23,8 +23,8 @@ namespace {
 // Struct_1414de1d0_table: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_1414de1d0_table {
     unsigned char _pad_0[0x8];
-    char* unk08;                        // 08
-    unsigned long long unk10;           // 10
+    char* heldState;                        // 08  src: GUESS (low)
+    unsigned long long next;           // 10  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_1414de1d0_table) == 0x18, "Struct_1414de1d0_table layout");
 }
@@ -54,13 +54,13 @@ void BSScript__Internal__LinkedType::Destruct_1414de1d0() {
         if (count) {
             do {
                 --count;
-                if (table->unk10) {
-                    Struct_1414de1d0_entry* entry = (Struct_1414de1d0_entry*)table->unk08;  // src: GUESS (medium) per-slot object
+                if (table->next) {
+                    Struct_1414de1d0_entry* entry = (Struct_1414de1d0_entry*)table->heldState;  // src: GUESS (medium) per-slot object
                     if (entry) {
                         BSScript_Array_Clear(&entry->unk08);
                         ScrapHeap_Deallocate((ScrapHeap*)*(char**)((char*)entry - 8), (char*)entry - 8);
                     }
-                    table->unk10 = 0;
+                    table->next = 0;
                     call_eb((char*)table);
                 }
                 ++table;

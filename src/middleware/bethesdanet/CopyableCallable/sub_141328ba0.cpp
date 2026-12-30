@@ -6,16 +6,16 @@ namespace {
 // Struct_141328ba0_self: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_141328ba0_self {
     unsigned char _pad_0[0x3B8];
-    char* unk3B8;  // 3B8
+    char* textBegin;  // 3B8  src: GUESS (medium)
     unsigned char _pad_3C0[0x8];
-    char* unk3C8;  // 3C8
+    char* textEnd;  // 3C8  src: GUESS (medium)
     unsigned char _pad_3D0[0x8];
-    unsigned char unk3D8[0x8];  // 3D8  src: SHAPE (embedded object: address only)
+    unsigned char emptyText[0x8];  // 3D8  src: SHAPE (embedded object: address only); name src: GUESS (low)
 };
 static_assert(sizeof(Struct_141328ba0_self) == 0x3E0, "Struct_141328ba0_self layout");
 }
 extern "C" char* sub_141328ba0(Struct_141328ba0_self* self) {
-    char* b = self->unk3B8;
-    long long n = (self->unk3C8 - b) >> 1;
-    return n ? b : (char*)&self->unk3D8;
+    char* b = self->textBegin;
+    long long n = (self->textEnd - b) >> 1;
+    return n ? b : (char*)&self->emptyText;
 }

@@ -7,11 +7,11 @@
 namespace {
 // Struct_140c6ed90_a2: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
 struct Struct_140c6ed90_a2 {
-    long long unk00;  // 00
+    long long name;  // 00  src: GUESS (medium)
     unsigned char _pad_8[0x8];
-    int unk10;  // 10
+    int type;  // 10  src: GUESS (low)
     unsigned char _pad_14[0x4];
-    void* unk18;                        // 18
+    void* className;                        // 18  src: GUESS (medium)
     int sizeVal;                          // 20  src: GUESS (low)
     unsigned char _pad_24[0x4];
 };
@@ -49,7 +49,7 @@ extern "C" void* hkXmlStreamParser_getBlockName(void* self, void* bounds);  // 1
 
 // locals: src: GUESS (confidence: medium) (named from their use)
 extern "C" __int64 sub_140c6ed90(Struct_140c6d970* self /* src: GUESS (medium) */, Struct_140c6ed90_a2* object /* src: GUESS (low) */, __int64* dataOut /* src: GUESS (medium) */) {
-    int unk10 = object->unk10;
+    int unk10 = object->type;
     __int64 memberArray;
     void* objectReference;
     char storage[16];
@@ -67,7 +67,7 @@ extern "C" __int64 sub_140c6ed90(Struct_140c6d970* self /* src: GUESS (medium) *
         if (*(int*)&sizeVal == object->sizeVal) {
         LABEL_5:
             hkRefPtr_ctor((char*)&objectReference, (char*)*dataOut);
-            char* memberSlot = (char*)hkDataObject_at_5ad50(&objectReference, (long long)storage, object->unk00);
+            char* memberSlot = (char*)hkDataObject_at_5ad50(&objectReference, (long long)storage, object->name);
             hkDataObject_Value_asArray(memberSlot, (char*)&memberArray);
             unsigned int result;
             if (self->currentToken == 1 && *hkSubString_equals_bb490(hkXmlStreamParser_getBlockName(self, storage), &v20, "tuple")) {
@@ -138,7 +138,7 @@ extern "C" __int64 sub_140c6ed90(Struct_140c6d970* self /* src: GUESS (medium) *
             return (unsigned int)Reader_ReadObjectReference_6dad0(self, (char*)dataOut);
         case 9: {
             sub_140c5a8d0((char*)&v20);
-            unsigned int result = Reader_parseAndCreateObject(self, (char*)object->unk18, (char*)&v20);
+            unsigned int result = Reader_parseAndCreateObject(self, (char*)object->className, (char*)&v20);
             if (result) {
                 hkRefPtr_Release(&v20);
                 return result;

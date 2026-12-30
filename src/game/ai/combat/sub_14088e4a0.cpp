@@ -16,7 +16,7 @@ static_assert(sizeof(Struct_14088e4a0_objPtr_unk00) == 0x18, "Struct_14088e4a0_o
 namespace {
 // Struct_14088e4a0_objPtr: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_14088e4a0_objPtr {
-    Struct_14088e4a0_objPtr_unk00* unk00;  // 00
+    Struct_14088e4a0_objPtr_unk00* path;  // 00  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_14088e4a0_objPtr) == 0x8, "Struct_14088e4a0_objPtr layout");
 }
@@ -31,8 +31,8 @@ extern "C" void CombatBehaviorThread_SetStatus(void* thread /* src: GUESS (low) 
 extern "C" void CombatPath_Update(void* object /* src: GUESS (low) */);  // 1408d8da0
 
 extern "C" void sub_14088e4a0(Struct_14088e4a0_objPtr* objPtr /* src: GUESS (medium) */) {
-    CombatPath_Update(objPtr->unk00);
-    unsigned int objType = objPtr->unk00->unk14;  // src: GUESS (high) type field at +0x14
+    CombatPath_Update(objPtr->path);
+    unsigned int objType = objPtr->path->unk14;  // src: GUESS (high) type field at +0x14
     if (objType == 5) {
         Opaque_14088e4a0_slotObj* slotObj = (Opaque_14088e4a0_slotObj*)*(char**)(((char**)__readgsqword(0x58))[g_tls_index] + 0x6a0);  // src: GUESS (low) per-thread slot
         CombatBehaviorThread_SetStatus(slotObj, (char*)1);

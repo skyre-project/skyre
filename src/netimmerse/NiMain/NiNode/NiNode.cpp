@@ -196,7 +196,7 @@ static_assert(sizeof(Struct_140ee2b70_sibling) == 0xF8, "Struct_140ee2b70_siblin
 namespace {
 // Struct_140ee2f60_e: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_140ee2f60_e {
-    void* unk00;  // 00
+    void* key;  // 00  src: GUESS (medium)
     unsigned char _pad_8[0x8];
     Struct_140ee2f60_e* next;  // 10  src: GUESS (medium)
 };
@@ -217,9 +217,9 @@ namespace {
 // Struct_140ee2f60_ctx: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
 struct Struct_140ee2f60_ctx {
     unsigned char _pad_0[0xC];
-    unsigned int unk0C;  // 0C
+    unsigned int tableCapacity;  // 0C  src: GUESS (medium)
     unsigned char _pad_10[0x8];
-    void* unk18;  // 18
+    void* sentinel;  // 18  src: GUESS (medium)
     unsigned char _pad_20[0x8];
     void* table;  // 28  src: GUESS (low)
 };
@@ -1081,14 +1081,14 @@ void NiNode::ProcessClone(long long ctx__p /* src: GUESS (medium) */) {
     BSCRC32_CRC_8Bytes(&hash, this);
     char* table = (char*)ctx->table;  // src: GUESS (medium) -- hash bucket array
     if (table) {
-        unsigned long long idx = (ctx->unk0C - 1) & hash;  // src: GUESS (medium) -- bucket index
+        unsigned long long idx = (ctx->tableCapacity - 1) & hash;  // src: GUESS (medium) -- bucket index
         Struct_140ee2f60_e* e = &((Struct_140ee2f60_e*)table)[idx];  // src: GUESS (medium) -- bucket entry being searched
         if (e->next) {
             do {
-                if ((char*)e->unk00 == (char*)this)
+                if ((char*)e->key == (char*)this)
                     break;
                 e = e->next;
-            } while ((char*)e != (char*)ctx->unk18);
+            } while ((char*)e != (char*)ctx->sentinel);
         }
     }
     unsigned i = 0;  // src: GUESS (high) -- child loop index

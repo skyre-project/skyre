@@ -614,8 +614,8 @@ namespace {
 // Struct_1408f9070_target: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
 struct Struct_1408f9070_target {
     unsigned char _pad_0[0xD4];
-    float unkD4;                        // D4
-    float unkD8;                        // D8
+    float freeRotationX;                        // D4  src: GUESS (medium)
+    float freeRotationY;                        // D8  src: GUESS (medium)
     unsigned char _pad_DC[0x4];
 };
 static_assert(sizeof(Struct_1408f9070_target) == 0xE0, "Struct_1408f9070_target layout");
@@ -637,12 +637,12 @@ namespace {
 // field names: those of PlayerCamera at the same offsets
 struct Struct_1408f9450_self {
     unsigned char _pad_0[0x28];
-    void* unk28;  // 28
+    void* currentState;  // 28  src: GUESS (low) (field of PlayerCamera)
     unsigned char _pad_30[0xC];
     unsigned int cameraTarget;                 // 3C
     unsigned tempReturnStates;                     // 40
     unsigned char _pad_44[0x94];
-    void* unkD8;  // D8
+    void* ironSightsState;  // D8  src: GUESS (medium)
     unsigned char _pad_E0[0x10];
     void* unkF0;  // F0
 };
@@ -1473,8 +1473,8 @@ long long PlayerCamera::ModFreeRotation(float* delta /* src: GUESS (medium) */) 
         if (isReady) {
             // re-read: the virtual call may have replaced the current state
             Struct_1408f9070_target* target = (Struct_1408f9070_target*)camera->currentState;  // src: GUESS (low) re-read of the same pointer
-            target->unkD4 = delta[0] + target->unkD4;
-            target->unkD8 = delta[1] + target->unkD8;
+            target->freeRotationX = delta[0] + target->freeRotationX;
+            target->freeRotationY = delta[1] + target->freeRotationY;
             result = (long long)target;
         }
     }
@@ -1534,15 +1534,15 @@ void PlayerCamera::StartIronSightsMode() {
     SKD_FN(1408f9450);
     Struct_1408f9450_self* self = (Struct_1408f9450_self*)this;
     if (self->cameraTarget == (*(unsigned int*)&hPlayer)) {
-        char* cur = (char*)self->unk28;  // src: GUESS (medium) current entry at +0x28
-        TESCameraState* target = (TESCameraState*)self->unkD8;  // src: GUESS (medium) target entry at +0xD8
+        char* cur = (char*)self->currentState;  // src: GUESS (medium) current entry at +0x28
+        TESCameraState* target = (TESCameraState*)self->ironSightsState;  // src: GUESS (medium) target entry at +0xD8
         if (cur != (char*)target) {
             unsigned* arr = &self->tempReturnStates;  // src: GUESS (medium) sub-container at +0x40
             if (cur == (char*)self->unkF0) {
                 // current entry equals the +0xF0 value: append/update via PushBack path
                 ((unsigned int (*)(void* arr /* src: GUESS (low) */, void* item /* src: GUESS (low) */))BSTArray_Add_fc200)(arr, target);
             } else {
-                ((unsigned int (*)(void* self /* src: GUESS (low) */, void* pp /* src: GUESS (low) */))PlayerCamera_AddCameraStateRef)(arr, &self->unk28);
+                ((unsigned int (*)(void* self /* src: GUESS (low) */, void* pp /* src: GUESS (low) */))PlayerCamera_AddCameraStateRef)(arr, &self->currentState);
                 ((void (*)(TESCamera* self /* src: GUESS (low) */, TESCameraState* p /* src: GUESS (low) */))TESCamera_SetState)((TESCamera*)self, target);
             }
         }

@@ -30,8 +30,8 @@ extern "C" void operator_delete_sized(void* block, unsigned long long size);  //
 namespace {
 // Struct_140666610_pos: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
 struct Struct_140666610_pos {
-    float unk00;                        // 00
-    float unk04;                        // 04
+    float x;                        // 00  src: GUESS (medium)
+    float y;                        // 04  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_140666610_pos) == 0x8, "Struct_140666610_pos layout");
 }
@@ -85,11 +85,11 @@ unsigned long long SeenData::ShiftCoordToSeenPos(void* pos__p) {
     Struct_140666610_pos* pos /* src: GUESS (medium) */ = (Struct_140666610_pos*)pos__p;
     const float one = *(float*)kFloat_1_copy10;  // src: GUESS (medium) unit step for floor fixup
     const float tile = *(float*)SeenData_fPosSize;  // src: GUESS (medium) tile size
-    float x = pos->unk00;  // src: GUESS (medium) x coordinate
+    float x = pos->x;  // src: GUESS (medium) x coordinate
     float floorX = (float)(int)x;  // src: GUESS (medium) truncated x
     if (x - floorX < 0.0f) floorX = floorX - one;
     int ix = floorX;  // src: GUESS (low) integer x
-    float y = pos->unk04;  // src: GUESS (medium) y coordinate
+    float y = pos->y;  // src: GUESS (medium) y coordinate
     float floorY = (float)(int)y;  // src: GUESS (medium) truncated y
     if (y - floorY < 0.0f) floorY = floorY - one;
     float inv = one / tile;  // src: GUESS (medium) reciprocal tile size
@@ -101,11 +101,11 @@ unsigned long long SeenData::ShiftCoordToSeenPos(void* pos__p) {
     int xInTile = x - fxT;  // src: GUESS (low) x offset in tile
     float xScaled = (float)xInTile * inv;  // src: GUESS (low) scaled x fraction
     int xSteps = xScaled;  // src: GUESS (low) truncated scaled x
-    pos->unk00 = (float)xSteps * tile + fxT;
+    pos->x = (float)xSteps * tile + fxT;
     float yScaled = (float)yInTile * inv;  // src: GUESS (low) scaled y fraction
     int yPart = yScaled;  // src: GUESS (medium) returned y-part
     *(int*)((float*)pos + 2) = 0;
-    pos->unk04 = (float)yPart * tile + ty;
+    pos->y = (float)yPart * tile + ty;
     return (unsigned long long)(unsigned)yPart;
 }
 

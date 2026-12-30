@@ -5,7 +5,7 @@ namespace {
 // Struct_140a87730_a1: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
 struct Struct_140a87730_a1 {
     double number;                       // 00  src: GUESS (low)
-    unsigned char unk08;                // 08
+    unsigned char valueType;                // 08  src: GUESS (medium)
     unsigned char _pad_9[0x7];
 };
 static_assert(sizeof(Struct_140a87730_a1) == 0x10, "Struct_140a87730_a1 layout");
@@ -15,11 +15,11 @@ extern "C" __declspec(dllimport) double modf(double, double*);
 
 // locals: src: GUESS (confidence: high) (named from their use)
 extern "C" char sub_140a87730(Struct_140a87730_a1* self /* src: GUESS (high) */) {
-    if (self->unk08 == 1)
+    if (self->valueType == 1)
         return *(long long*)self >= 0LL;
-    if (self->unk08 == 2)
+    if (self->valueType == 2)
         return 1;
-    if (self->unk08 != 3)
+    if (self->valueType != 3)
         return 0;
     double number = self->number;
     double Y;

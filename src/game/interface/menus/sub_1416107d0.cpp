@@ -7,7 +7,7 @@ namespace {
 // Struct_1416107d0_sub: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_1416107d0_sub {
     unsigned char _pad_0[0x10];
-    unsigned char unk10[0x8];  // 10  src: SHAPE (embedded object: address only)
+    unsigned char count[0x8];  // 10  src: SHAPE (embedded object: address only); name src: GUESS (low)
 };
 static_assert(sizeof(Struct_1416107d0_sub) == 0x18, "Struct_1416107d0_sub layout");
 }
@@ -16,7 +16,7 @@ namespace {
 // Struct_1416107d0_DAT_14369acb8: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_1416107d0_DAT_14369acb8 {
     unsigned char _pad_0[0x98];
-    char* unk98;  // 98
+    char* dialogsEnd;  // 98  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_1416107d0_DAT_14369acb8) == 0xA0, "Struct_1416107d0_DAT_14369acb8 layout");
 }
@@ -28,8 +28,8 @@ namespace {
 // Struct_1416107d0_vec: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_1416107d0_vec {
     unsigned char _pad_0[0x8];
-    long long unk08;                    // 08
-    void* unk10;                        // 10
+    long long end;                    // 08  src: GUESS (medium)
+    void* capacityEnd;                        // 10  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_1416107d0_vec) == 0x18, "Struct_1416107d0_vec layout");
 }
@@ -67,7 +67,7 @@ extern "C" UI_DialogDownloadCC* sub_1416107d0(float* outPos /* src: GUESS (low) 
         ((char*)dialog)[0xb8] = 0;
         Struct_1416107d0_sub* sub = (Struct_1416107d0_sub*)&dialog->downloads;  // src: GUESS (low)
         BSTArrayHeapAllocator_ctor(sub);
-        BSTArrayBase_ctor(&sub->unk10);
+        BSTArrayBase_ctor(&sub->count);
         (*(int*)&dialog->unk50) = 7;
         ((char*)dialog)[0xa0] = 0;
     } else {
@@ -78,12 +78,12 @@ extern "C" UI_DialogDownloadCC* sub_1416107d0(float* outPos /* src: GUESS (low) 
     UI_DialogDownloadCC* r = (UI_DialogDownloadCC*)g_UI_DialogDownloadCC_pUI_DialogDownloadCC;  // src: GUESS (medium) [retyped r -> UI_DialogDownloadCC: GUESS (confidence: low), read off the code]
     listItem = r;
     Struct_1416107d0_vec* vec = (Struct_1416107d0_vec*)(g_MemoryManager_Shutdown_bb9b0_pGlobalMgr + 0x90);  // src: GUESS (medium)
-    char* end = ((Struct_1416107d0_DAT_14369acb8*)g_MemoryManager_Shutdown_bb9b0_pGlobalMgr)->unk98;  // src: GUESS (medium)
-    if ((char*)vec->unk10 == end) {
+    char* end = ((Struct_1416107d0_DAT_14369acb8*)g_MemoryManager_Shutdown_bb9b0_pGlobalMgr)->dialogsEnd;  // src: GUESS (medium)
+    if ((char*)vec->capacityEnd == end) {
         std_vector_EmplaceReallocate_2f9c0(vec, end, &listItem);
         return (UI_DialogDownloadCC*)g_UI_DialogDownloadCC_pUI_DialogDownloadCC;
     }
     *(long long*)end = (long long)r;
-    vec->unk08 += 8;
+    vec->end += 8;
     return r;
 }

@@ -8,7 +8,7 @@
 namespace {
 // Struct_1406032c0_outArrayPtr: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_1406032c0_outArrayPtr {
-    void* unk00;  // 00
+    void* geometries;  // 00  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_1406032c0_outArrayPtr) == 0x8, "Struct_1406032c0_outArrayPtr layout");
 }
@@ -17,10 +17,10 @@ namespace {
 // Struct_1406032c0_arr: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
 struct Struct_1406032c0_arr {
     unsigned char _pad_0[0x8];
-    void* unk08;                        // 08
-    unsigned int unk10;                 // 10
+    void* entries;                        // 08  src: GUESS (medium)
+    unsigned int capacity;                 // 10  src: GUESS (medium)
     unsigned char _pad_14[0x4];
-    unsigned unk18;  // 18
+    unsigned count;  // 18  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_1406032c0_arr) == 0x20, "Struct_1406032c0_arr layout");
 }
@@ -41,13 +41,13 @@ extern "C" unsigned int sub_1406032c0(NiObject* self, Struct_1406032c0_outArrayP
     if (self) {
         BSGeometry* item = self->AsGeometry();
         if (item) {
-            Struct_1406032c0_arr* arr = (Struct_1406032c0_arr*)outArrayPtr->unk00;
+            Struct_1406032c0_arr* arr = (Struct_1406032c0_arr*)outArrayPtr->geometries;
             IAllocatorFunctor func;
             func.vftable = vtbl_1417efb40;
             func.allocator = arr;
-            unsigned int idx = BSTArrayBase_AddUninitialized(&arr->unk18, &func, arr->unk10, 8);
+            unsigned int idx = BSTArrayBase_AddUninitialized(&arr->count, &func, arr->capacity, 8);
             if (idx != 0xFFFFFFFF) {
-                *((void**)(arr->unk08) + idx) = item;
+                *((void**)(arr->entries) + idx) = item;
             }
         } else {
             NiNode* group = self->AsNode();

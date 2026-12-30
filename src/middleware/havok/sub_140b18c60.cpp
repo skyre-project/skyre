@@ -7,8 +7,8 @@ namespace {
 // Struct_140b18c60_a2: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_140b18c60_a2 {
     unsigned char _pad_0[0x10];
-    char* unk10;                        // 10
-    int unk18;                          // 18
+    char* entries;                        // 10  src: GUESS (medium)
+    int count;                          // 18  src: GUESS (medium)
     unsigned char _pad_1C[0x4];
 };
 static_assert(sizeof(Struct_140b18c60_a2) == 0x20, "Struct_140b18c60_a2 layout");
@@ -18,7 +18,7 @@ namespace {
 // Struct_140b18c60_v10: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_140b18c60_v10 {
     unsigned char _pad_0[0x4C];
-    unsigned int unk4C;  // 4C
+    unsigned int collisionFilterInfo;  // 4C  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_140b18c60_v10) == 0x50, "Struct_140b18c60_v10 layout");
 }
@@ -36,11 +36,11 @@ struct Opaque_140b18c60_a1;  // src: SHAPE (opaque placeholder: the pointer is o
 extern "C" void sub_140b18c60(Opaque_140b18c60_a1* object /* src: GUESS (low) */, Struct_140b18c60_a2* candidates /* src: GUESS (medium) */, unsigned infoA /* src: GUESS (medium) */, void* results /* src: GUESS (medium) */) {
     int i = 0;
     char collides;
-    if (candidates->unk18 > 0) {
+    if (candidates->count > 0) {
         size_t off = 0;
         do {
-            Struct_140b18c60_v10* candidate = (Struct_140b18c60_v10*)*(void**)(candidates->unk10 + off);
-            if (*hkpGroupFilter_isCollisionEnabled_3c490(object, &collides, infoA, candidate->unk4C)) {
+            Struct_140b18c60_v10* candidate = (Struct_140b18c60_v10*)*(void**)(candidates->entries + off);
+            if (*hkpGroupFilter_isCollisionEnabled_3c490(object, &collides, infoA, candidate->collisionFilterInfo)) {
                 ArrData* d = (ArrData*)results;
                 if (d->count == (int)(d->cap & 0x3FFFFFFF))
                     hkArrayUtil_reserveMore((void***)hkContainerHeapAllocator_s_alloc, d, 8);
@@ -48,6 +48,6 @@ extern "C" void sub_140b18c60(Opaque_140b18c60_a1* object /* src: GUESS (low) */
             }
             ++i;
             off += 8;
-        } while (i < candidates->unk18);
+        } while (i < candidates->count);
     }
 }

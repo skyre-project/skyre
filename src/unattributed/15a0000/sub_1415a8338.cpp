@@ -6,7 +6,7 @@
 namespace {
 // Struct_1415a8338_postInit: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_1415a8338_postInit {
-    void* unk00;  // 00
+    void* callback;  // 00  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_1415a8338_postInit) == 0x8, "Struct_1415a8338_postInit layout");
 }
@@ -60,13 +60,13 @@ extern "C" int sub_1415a8338() {
     crt_scrt_release_startup_lock(exitCode);  // src: GUESS (low)
     {
         Struct_1415a8338_postInit* preInit = (Struct_1415a8338_postInit*)GetGlobal_a9724();  // src: GUESS (low) pre-init callback table
-        if (preInit->unk00 && crt_scrt_is_nonwritable_in_current_image(preInit))
-            ((void (*)(unsigned int, int, void*))preInit->unk00)(0, 2, 0);
+        if (preInit->callback && crt_scrt_is_nonwritable_in_current_image(preInit))
+            ((void (*)(unsigned int, int, void*))preInit->callback)(0, 2, 0);
     }
     {
         Struct_1415a8338_postInit* postInit = (Struct_1415a8338_postInit*)GetGlobal_a972c();  // src: GUESS (low) post-init callback table
-        if (postInit->unk00 && crt_scrt_is_nonwritable_in_current_image(postInit))
-            crt_register_thread_local_exe_atexit_callback(postInit->unk00);
+        if (postInit->callback && crt_scrt_is_nonwritable_in_current_image(postInit))
+            crt_register_thread_local_exe_atexit_callback(postInit->callback);
     }
     unsigned int argc = GetStartupShowWindow();  // src: GUESS (medium) argument count
     char* argv = crt_get_narrow_winmain_command_line();  // src: GUESS (medium) command line buffer

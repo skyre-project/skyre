@@ -7,7 +7,7 @@
 namespace {
 // Struct_1402c99d0_bucket: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_1402c99d0_bucket {
-    unsigned int unk00;  // 00
+    unsigned int key;  // 00  src: GUESS (medium)
     unsigned char _pad_4[0x4];
     char* next;  // 08  src: GUESS (medium)
 };
@@ -18,7 +18,7 @@ namespace {
 // Struct_1402c99d0_next: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_1402c99d0_next {
     unsigned char _pad_0[0x8];
-    char* unk08;  // 08
+    char* next;  // 08  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_1402c99d0_next) == 0x10, "Struct_1402c99d0_next layout");
 }
@@ -27,7 +27,7 @@ namespace {
 // Struct_1402c99d0_prev: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_1402c99d0_prev {
     unsigned char _pad_0[0x8];
-    char* unk08;  // 08
+    char* next;  // 08  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_1402c99d0_prev) == 0x10, "Struct_1402c99d0_prev layout");
 }
@@ -58,7 +58,7 @@ extern "C" unsigned long sub_1402c99d0(unsigned* key /* src: GUESS (medium) */) 
         bucket = &((Struct_1402c99d0_bucket*)g_BSTHashMap_Remove_c99d0_ptr_2)[(size_t)(hash & (unsigned)(g_ClearFormCaches_int - 1))];
         if (bucket->next) {
             prev = 0;
-            while (bucket->unk00 != *key) {
+            while (bucket->key != *key) {
                 prev = (Struct_1402c99d0_prev*)bucket;
                 bucket = (Struct_1402c99d0_bucket*)bucket->next;
                 if ((char*)bucket == (char*)g_BSTHashMap_Remove_c99d0_ptr)
@@ -67,7 +67,7 @@ extern "C" unsigned long sub_1402c99d0(unsigned* key /* src: GUESS (medium) */) 
             next = (Struct_1402c99d0_next*)bucket->next;
             if ((char*)next == (char*)g_BSTHashMap_Remove_c99d0_ptr) {
                 if (prev)
-                    prev->unk08 = (char*)g_BSTHashMap_Remove_c99d0_ptr;
+                    prev->next = (char*)g_BSTHashMap_Remove_c99d0_ptr;
                 bucket->next = 0;
             } else {
                 bucket->next = 0;
@@ -79,7 +79,7 @@ extern "C" unsigned long sub_1402c99d0(unsigned* key /* src: GUESS (medium) */) 
                     *_errno() = 0x16;
                     _invalid_parameter_noinfo();
                 }
-                next->unk08 = 0;
+                next->next = 0;
             }
             g_BSTHashMap_Remove_c99d0_count++;
         }

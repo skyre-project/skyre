@@ -9,7 +9,7 @@ namespace {
 // Struct_140574b00_a1: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_140574b00_a1 {
     unsigned char _pad_0[0x160];
-    unsigned char unk160[0x8];  // 160  src: SHAPE (embedded object: address only)
+    unsigned char imageLoader[0x8];  // 160  src: SHAPE (embedded object: address only); name src: GUESS (medium)
 };
 static_assert(sizeof(Struct_140574b00_a1) == 0x168, "Struct_140574b00_a1 layout");
 }
@@ -18,11 +18,11 @@ namespace {
 // Struct_140574b00_v6: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_140574b00_v6 {
     unsigned char _pad_0[0x8];
-    void* unk08;  // 08
+    void* objectKey;  // 08  src: GUESS (medium)
     unsigned char _pad_10[0x8];
     unsigned int code;  // 18  src: GUESS (low)
     unsigned char _pad_1C[0xC];
-    void* unk28;  // 28
+    void* imageName;  // 28  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_140574b00_v6) == 0x30, "Struct_140574b00_v6 layout");
 }
@@ -82,17 +82,17 @@ extern "C" void sub_140574b00(Struct_140570af0* object /* src: GUESS (low) */, E
     unsigned int code = data->code;
     if (code == 0) {
         g_bContentMenuHandleNextImageFailure = 1;
-        const char* str = (const char*)data->unk28;
+        const char* str = (const char*)data->imageName;
         const char* name = &str_Empty_19;
         if (str) {
             name = str;
         }
-        ImageLoader_MoveEntryToRemoveList((char*)((Struct_140574b00_a1*)object)->unk160, name);
+        ImageLoader_MoveEntryToRemoveList((char*)((Struct_140574b00_a1*)object)->imageLoader, name);
     } else if (code == 2 || code == 0x17) {
         if (g_bContentMenuHandleNextImageFailure != 0) {
             g_bContentMenuHandleNextImageFailure = 0;
             GFxValue pval;
-            const char* str = (const char*)data->unk08;
+            const char* str = (const char*)data->objectKey;
             const char* key = &str_Empty_19;
             if (str) {
                 key = str;

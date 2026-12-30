@@ -18,7 +18,7 @@ namespace {
 // Struct_140955c50_spell: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_140955c50_spell {
     unsigned char _pad_0[0x30];
-    unsigned char unk30[0x8];  // 30  src: SHAPE (embedded object: address only)
+    unsigned char fullName[0x8];  // 30  src: SHAPE (embedded object: address only); name src: GUESS (medium)
 };
 static_assert(sizeof(Struct_140955c50_spell) == 0x38, "Struct_140955c50_spell layout");
 }
@@ -27,7 +27,7 @@ namespace {
 // Struct_140955c50_magicItem: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_140955c50_magicItem {
     unsigned char _pad_0[0xB0];
-    unsigned char unkB0[0x8];  // B0  src: SHAPE (embedded object: address only)
+    unsigned char description[0x8];  // B0  src: SHAPE (embedded object: address only); name src: GUESS (medium)
 };
 static_assert(sizeof(Struct_140955c50_magicItem) == 0xB8, "Struct_140955c50_magicItem layout");
 }
@@ -36,7 +36,7 @@ namespace {
 // Struct_140955c50_savedVal2: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_140955c50_savedVal2 {
     unsigned char _pad_0[0x58];
-    void* unk58;  // 58
+    void* source;  // 58  src: GUESS (low) (field of ActiveEffect)
 };
 static_assert(sizeof(Struct_140955c50_savedVal2) == 0x60, "Struct_140955c50_savedVal2 layout");
 }
@@ -232,7 +232,7 @@ after_lookup:
         cardVal.Clear();
         secondKey = "cardName";
     } else {
-        void* obj = ((Struct_140955c50_spell*)effectRef->spell)->unk30;
+        void* obj = ((Struct_140955c50_spell*)effectRef->spell)->fullName;
         const char* effectName = (*(const char* (**)(void*))(*(uint64_t*)obj + 0x28))(obj);
         cardVal.SetString(effectName);
         SetMember((char*)cardEntry, "cardName", &cardVal);
@@ -247,7 +247,7 @@ after_lookup:
 
     uint16_t strLen;
     if (magicItem->formType == 0x16) {
-        TESDescription_GetDescriptionFormatted(((Struct_140955c50_magicItem*)magicItem)->unkB0, &this->effectDescription, g_strFontFaceEverywhereMediumFontSize20Color_2, g_strFont_2, nullptr, 0x43534544);
+        TESDescription_GetDescriptionFormatted(((Struct_140955c50_magicItem*)magicItem)->description, &this->effectDescription, g_strFontFaceEverywhereMediumFontSize20Color_2, g_strFont_2, nullptr, 0x43534544);
         strLen = this->effectDescription.size;
         *(uint8_t*)&entryKey = (strLen != 0);
     } else {
@@ -277,7 +277,7 @@ after_lookup:
         SetMember((char*)foundVal1, "strEffects", &tmpVal);
     } else if (!*(uint8_t*)&entryKey &&
                ((char*)effectSetting) != (char*)foundVal1->baseForm &&
-               savedVal2->unk58 == (void*)effectRef->source) {
+               savedVal2->source == (void*)effectRef->source) {
         BSStr* dstStr;
         const char* srcPtr;
         if (BSString_GetLength_49ae0(&foundVal1->effectDesc.data)) {
@@ -319,7 +319,7 @@ after_lookup:
     cardVal.SetBool(isNeg);
     SetMember((char*)foundVal1, "negativeEffect", &cardVal);
 
-    if (!*(uint8_t*)&dummyOut || savedVal2->unk58 == (void*)effectRef->source) {
+    if (!*(uint8_t*)&dummyOut || savedVal2->source == (void*)effectRef->source) {
         entryKey = (char*)effectRef->spell;
         Pair newPair;
         newPair.first = foundVal1;

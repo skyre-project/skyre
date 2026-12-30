@@ -14,8 +14,8 @@ namespace {
 // Struct_14052fce0_self: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_14052fce0_self {
     unsigned int victimHandle;          // 00  // src: FO4_PDB (confidence: medium) (BGSKillActorEvent::hVictim)
-    unsigned int unk04;                 // 04
-    unsigned long long unk08;  // +08
+    unsigned int killerHandle;                 // 04  src: GUESS (medium)
+    unsigned long long location;  // +08  src: GUESS (medium)
     unsigned int unk10;                 // 10
     unsigned int unk14;                 // 14
 };
@@ -78,10 +78,10 @@ unsigned long long* BGSKillActorEvent::Construct_14052fce0(TESObjectREFR* firstR
         CreateRefHandle(&tmpId, secondRef);  // CreateRefHandle
         id = tmpId;
     }
-    self->unk04 = id;
+    self->killerHandle = id;
     self->unk10 = value1;
     self->unk14 = value2;
-    self->unk08 = (unsigned long long)extra;
+    self->location = (unsigned long long)extra;
     return (unsigned long long*)self;
 }
 

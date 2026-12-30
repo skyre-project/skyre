@@ -229,7 +229,7 @@ namespace {
 // Struct_140d52580_acquired: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_140d52580_acquired {
     unsigned char _pad_0[0x18];
-    void* unk18;  // 18
+    void* child;  // 18  src: GUESS (low)
 };
 static_assert(sizeof(Struct_140d52580_acquired) == 0x20, "Struct_140d52580_acquired layout");
 }
@@ -238,8 +238,8 @@ namespace {
 // Struct_140d41fc0_self: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
 struct Struct_140d41fc0_self {
     unsigned char _pad_0[0x2BC8];
-    void* unk2BC8;                      // 2BC8
-    unsigned int unk2BD0;               // 2BD0
+    void* head;                      // 2BC8  src: GUESS (medium)
+    unsigned int lastId;               // 2BD0  src: GUESS (medium)
     unsigned char _pad_2BD4[0x4];
 };
 static_assert(sizeof(Struct_140d41fc0_self) == 0x2BD8, "Struct_140d41fc0_self layout");
@@ -593,7 +593,7 @@ void GFxMovieRoot::SetPerspectiveFOV(float value /* src: GUESS (medium) */) {
         Struct_140d52580_acquired* acquired = (Struct_140d52580_acquired*)(*(void* (**)(void*, int))((Struct_140d52580_unk10*)this->unk10)->unk18)(&this->unk10, 1);  // src: GUESS (medium)
         Struct_140d52580_acquired* acquiredSaved = acquired;  // src: GUESS (medium)
         if (acquired) {
-            Opaque_140d52580_child* child = (Opaque_140d52580_child*)acquired->unk18;  // src: GUESS (medium)
+            Opaque_140d52580_child* child = (Opaque_140d52580_child*)acquired->child;  // src: GUESS (medium)
             if (child)
                 RefCountImpl_AddRef(child);
             RefCountImpl_Release(acquiredSaved);
@@ -603,7 +603,7 @@ void GFxMovieRoot::SetPerspectiveFOV(float value /* src: GUESS (medium) */) {
                 Struct_140d52580_acquired* acquired2Saved = acquired2;  // src: GUESS (medium)
                 char* target;  // src: GUESS (medium)
                 if (acquired2) {
-                    target = (char*)acquired2->unk18;
+                    target = (char*)acquired2->child;
                     if (target)
                         RefCountImpl_AddRef(target);
                     RefCountImpl_Release(acquired2Saved);
@@ -625,11 +625,11 @@ void GFxMovieRoot::GFxMovieRoot_AppendNodeWithNewId(void* node__p) {
     SKD_FN(140d41fc0);
     Struct_140d41fc0_self* self = (Struct_140d41fc0_self*)this;
     Node* node = (Node*)node__p;
-    ++self->unk2BD0;
-    node->id = self->unk2BD0;
-    Node* cur = (Node*)self->unk2BC8;
+    ++self->lastId;
+    node->id = self->lastId;
+    Node* cur = (Node*)self->head;
     if (!cur) {
-        self->unk2BC8 = node;
+        self->head = node;
     } else {
         for (Node* next = cur->next; next; next = next->next) {
             cur = next;

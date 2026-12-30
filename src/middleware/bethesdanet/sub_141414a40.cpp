@@ -7,7 +7,7 @@ namespace {
 // Struct_141414a40_owner: the part of the owning object this function reads; src: SHAPE (unk<offset>)
 struct Struct_141414a40_owner {
     unsigned char _pad_0[0x23028];
-    void* unk23028;  // 23028  // src: GUESS (confidence: medium) (pointer to a sub-object that carries a name)
+    void* callback;  // 23028  // src: GUESS (confidence: medium) (pointer to a sub-object that carries a name); name src: GUESS (medium)
 };
 static_assert(sizeof(Struct_141414a40_owner) == 0x23030, "Struct_141414a40_owner layout");
 
@@ -24,7 +24,7 @@ extern "C" const char* bnet_Request_GetDefaultErrorMessage(void* self /* src: GU
 
 extern "C" const char* sub_141414a40(void* self /* src: GUESS (high) */) {
     Struct_141414a40_owner* owner = (Struct_141414a40_owner*)self;
-    Struct_141414a40_named* named = (Struct_141414a40_named*)owner->unk23028;
+    Struct_141414a40_named* named = (Struct_141414a40_named*)owner->callback;
     if (named)
         return named->name;
     return bnet_Request_GetDefaultErrorMessage(self);

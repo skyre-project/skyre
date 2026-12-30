@@ -8,9 +8,9 @@ namespace {
 // Struct_1412cc830_a1: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_1412cc830_a1 {
     unsigned char _pad_0[0x8];
-    unsigned char unk08[0x8];           // 08  src: SHAPE (embedded object: address only)
-    unsigned char unk10[0x20];          // 10  src: SHAPE (embedded object: address only)
-    unsigned char unk30[0x8];           // 30  src: SHAPE (embedded object: address only)
+    unsigned char platform[0x8];           // 08  src: SHAPE (embedded object: address only); name src: GUESS (low)
+    unsigned char titleStorage[0x20];          // 10  src: SHAPE (embedded object: address only); name src: GUESS (medium)
+    unsigned char categories[0x8];           // 30  src: SHAPE (embedded object: address only); name src: GUESS (medium)
 };
 static_assert(sizeof(Struct_1412cc830_a1) == 0x38, "Struct_1412cc830_a1 layout");
 }
@@ -19,7 +19,7 @@ namespace {
 // Struct_1412cc830_result: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_1412cc830_result {
     unsigned char _pad_0[0xA];
-    unsigned char unk0A[0x6];  // 0A  src: SHAPE (embedded object: address only)
+    unsigned char isAvailable[0x6];  // 0A  src: SHAPE (embedded object: address only); name src: GUESS (medium)
 };
 static_assert(sizeof(Struct_1412cc830_result) == 0x10, "Struct_1412cc830_result layout");
 }
@@ -38,14 +38,14 @@ struct CbFunctor {
 }
 
 extern "C" long long sub_1412cc830(Struct_1412cc830_a1* self /* src: GUESS (medium) */) {
-    Struct_1412cc830_result* result = (Struct_1412cc830_result*)*((long long*)self->unk08);
-    if (result && *(char*)&result->unk0A) {
-        if (!*((long long*)self->unk30)) {
+    Struct_1412cc830_result* result = (Struct_1412cc830_result*)*((long long*)self->platform);
+    if (result && *(char*)&result->isAvailable) {
+        if (!*((long long*)self->categories)) {
             CbFunctor f;
             f.vt = std_Func_impl_no_alloc_lambda_5bf28152be4cdf3664be1ebf94acd6a9_void_BSPlatform_BNetResult_std_shared_ptr_unsig;
             f.a1 = (unsigned int*)self;
             *(void**)((char*)&f + 0x38) = &f;
-            bnet_TitleStorage_Get(*((void**)self->unk10), ((unsigned int*)self)[0], 0, 0, &f);
+            bnet_TitleStorage_Get(*((void**)self->titleStorage), ((unsigned int*)self)[0], 0, 0, &f);
         }
         result = (Struct_1412cc830_result*)BSPlatform_Mods_ListCategories(self);
         if ((char)(long long)result)

@@ -17,7 +17,7 @@ namespace {
 struct Struct_140b59700_a2 {
     Struct_140b59700_unk00* unk00;  // 00
     unsigned char _pad_8[0x8];
-    void* unk10;  // 10
+    void* world;  // 10  src: GUESS (low) (field of hkpWorldExtension)
 };
 static_assert(sizeof(Struct_140b59700_a2) == 0x18, "Struct_140b59700_a2 layout");
 }
@@ -40,7 +40,7 @@ extern "C" long long sub_140b59700(ahkpWorld* self, Struct_140b59700_a2* object 
     index = -1;
 L6:
     (*(void (**)(void*, void*, long long))(object->unk00)->unk20)(object, self, extension);
-    object->unk10 = 0;
+    object->world = 0;
     hkReferencedObject_RemoveReference((RefObj*)object);
     int cnt = --self->worldExtensions.size;
     long long result = cnt;

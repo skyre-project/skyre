@@ -12,7 +12,7 @@
 namespace {
 // Struct_1405547e0_unk98_el: the fields this code uses; src: SHAPE (1 accesses, class not known)
 struct Struct_1405547e0_unk98_el {
-    unsigned char unk00[0x118];  // 00
+    unsigned char filename[0x118];  // 00  src: GUESS (medium)
 };
 }
 
@@ -30,7 +30,7 @@ namespace {
 // Struct_1405547e0_entry: the part of an object this function uses, size is the step of its loop; src: SHAPE (a view, class not known)
 struct Struct_1405547e0_entry {
     unsigned char _pad_0[0x8];
-    unsigned short unk08;  // 08
+    unsigned short length;  // 08  src: GUESS (medium)
     unsigned char _pad_A[0x10E];
 };
 static_assert(sizeof(Struct_1405547e0_entry) == 0x118, "Struct_1405547e0_entry layout");
@@ -172,13 +172,13 @@ char IAnimationGraphManagerLoadingTask::Execute() {
         Struct_1405547e0_entry* entry = (Struct_1405547e0_entry*)this->projectNames;  // src: GUESS (medium)
         do {
             unsigned long long len;  // src: GUESS (medium)
-            if (entry->unk08 == 0xFFFF) {
+            if (entry->length == 0xFFFF) {
                 len = 0xFFFFFFFFFFFFFFFFull;
                 do {
                     ++len;
                 } while (*(char*)(*(char**)entry + len));
             } else {
-                len = entry->unk08;
+                len = entry->length;
             }
             if ((unsigned int)len != 0)
                 sub_140555e40((clib::BSScrapArray<void>*)&strArr, (char*)ARRAY_ELEMENT(Struct_1405547e0_unk98_el, (&this->projectFilenames[0]), i));
@@ -239,7 +239,7 @@ char IAnimationGraphManagerLoadingTask::AttemptForceProcess() {
     unsigned slot = 0;  // src: GUESS (medium)
     Struct_1405547e0_entry* nameSlot = (Struct_1405547e0_entry*)this->projectNames;  // src: GUESS (medium)
     do {
-        unsigned short lenField = nameSlot->unk08;  // src: GUESS (medium)
+        unsigned short lenField = nameSlot->length;  // src: GUESS (medium)
         u64 nameLen;  // src: GUESS (medium)
         if (lenField == 0xFFFF) {
             nameLen = 0xFFFFFFFFFFFFFFFFULL;
@@ -337,7 +337,7 @@ void IAnimationGraphManagerLoadingTask::DoRequestHandles(Opaque_140554f00_ctx* c
     do {
         if (done)
             break;
-        unsigned short nameLen = entry->unk08;  // src: GUESS (medium) 0xFFFF means NUL-terminated
+        unsigned short nameLen = entry->length;  // src: GUESS (medium) 0xFFFF means NUL-terminated
         u64 n;  // src: GUESS (medium) resolved name length
         if (nameLen == 0xFFFF) {
             n = 0xFFFFFFFFFFFFFFFFull;

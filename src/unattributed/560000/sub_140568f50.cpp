@@ -6,8 +6,8 @@ namespace {
 // Struct_140568f50_other: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_140568f50_other {
     unsigned char _pad_0[0x4];
-    unsigned char unk04[0xC];           // 04  src: SHAPE (embedded object: address only)
-    float unk10;                        // 10
+    unsigned char center[0xC];           // 04  src: SHAPE (embedded object: address only); name src: GUESS (medium)
+    float radius;                        // 10  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_140568f50_other) == 0x14, "Struct_140568f50_other layout");
 }
@@ -16,8 +16,8 @@ namespace {
 // Struct_140568f50_self: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_140568f50_self {
     unsigned char _pad_0[0x4];
-    unsigned char unk04[0x1C];          // 04  src: SHAPE (embedded object: address only)
-    float unk20;                        // 20
+    unsigned char ray[0x1C];          // 04  src: SHAPE (embedded object: address only); name src: GUESS (low)
+    float radius;                        // 20  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_140568f50_self) == 0x24, "Struct_140568f50_self layout");
 }
@@ -25,7 +25,7 @@ static_assert(sizeof(Struct_140568f50_self) == 0x24, "Struct_140568f50_self layo
 extern "C" __m128 GetSquaredDistancePointToRay(char* a, char* b);  // 1405655d0
 
 extern "C" bool sub_140568f50(Struct_140568f50_self* self /* src: GUESS (low) */, Struct_140568f50_other* other /* src: GUESS (low) */) {
-    float sum = self->unk20 + other->unk10;  // src: GUESS (medium)
+    float sum = self->radius + other->radius;  // src: GUESS (medium)
     // Hit test: combined radius squared versus the squared ray/point distance.
-    return (float)(sum * sum) > _mm_cvtss_f32(GetSquaredDistancePointToRay((char*)&self->unk04, (char*)&other->unk04));
+    return (float)(sum * sum) > _mm_cvtss_f32(GetSquaredDistancePointToRay((char*)&self->ray, (char*)&other->center));
 }

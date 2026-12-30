@@ -9,7 +9,7 @@ namespace {
 // Struct_14084f370_threadBlock: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_14084f370_threadBlock {
     unsigned char _pad_0[0x2A08];
-    int unk2A08;  // 2A08
+    int initThreadEpoch;  // 2A08  src: GUESS (medium)
     unsigned char _pad_2A0C[0x4];
 };
 static_assert(sizeof(Struct_14084f370_threadBlock) == 0x2A10, "Struct_14084f370_threadBlock layout");

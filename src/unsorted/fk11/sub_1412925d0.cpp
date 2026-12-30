@@ -16,14 +16,14 @@ namespace {
 struct Struct_1412925d0_a1 {
     void* rootPath;  // 00  src: GUESS (low)
     unsigned char _pad_8[0x8];
-    void* unk10;  // 10
+    void* rootPathMarker;  // 10  src: GUESS (low)
     unsigned char _pad_18[0x8];
-    unsigned char unk20[0x640];         // 20
+    unsigned char rootPathStorage[0x640];         // 20  src: GUESS (medium)
     void* extraText;                       // 660  src: GUESS (low)
     unsigned char _pad_668[0x8];
-    void* unk670;  // 670
+    void* extraTextMarker;  // 670  src: GUESS (low)
     unsigned char _pad_678[0x8];
-    unsigned char unk680[0x1];  // 680 only its address is used: extent unknown
+    unsigned char extraTextStorage[0x1];  // 680 only its address is used: extent unknown  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_1412925d0_a1) == 0x688, "Struct_1412925d0_a1 layout");
 }
@@ -165,8 +165,8 @@ extern "C" void sub_1412925d0(Struct_1412925d0_a1* source /* src: GUESS (low) */
     MarketplaceDownload dl;
 
     const char* rootPath = (const char*)source->rootPath;
-    if ((const char*)source->unk10 == rootPath) {
-        rootPath = (char*)&source->unk20;
+    if ((const char*)source->rootPathMarker == rootPath) {
+        rootPath = (char*)&source->rootPathStorage;
     }
 
     {
@@ -175,8 +175,8 @@ extern "C" void sub_1412925d0(Struct_1412925d0_a1* source /* src: GUESS (low) */
     }
 
     const char* extraText = (const char*)source->extraText;
-    if ((const char*)source->unk670 == extraText) {
-        extraText = (char*)&source->unk680;
+    if ((const char*)source->extraTextMarker == extraText) {
+        extraText = (char*)&source->extraTextStorage;
     }
 
     BSString_Set_0d710(&dl.s_70[0], extraText, 0);

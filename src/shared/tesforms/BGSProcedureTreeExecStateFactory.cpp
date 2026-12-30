@@ -11,9 +11,9 @@ namespace {
 // Struct_14045ab50_manager: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
 struct Struct_14045ab50_manager {
     unsigned char _pad_0[0xC];
-    unsigned int unk0C;  // 0C
+    unsigned int capacity;  // 0C  src: GUESS (medium)
     unsigned char _pad_10[0x8];
-    void* unk18;  // 18
+    void* sentinel;  // 18  src: GUESS (medium)
     unsigned char _pad_20[0x1800];
     void* bucketArray;  // 1820  src: GUESS (low)
 };
@@ -21,7 +21,7 @@ struct Struct_14045ab50_manager {
 namespace {
 // Struct_14045ab50_entry: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
 struct Struct_14045ab50_entry {
-    unsigned long long unk00;           // 00
+    unsigned long long key;           // 00  src: GUESS (medium)
     void* handler;                        // 08  src: GUESS (low)
     void* next;                        // 10  src: GUESS (medium)
 };
@@ -41,11 +41,11 @@ void BGSProcedureTreeExecStateFactory::DestroySafe(BGSTypedItem* self) {
     char* bucketArray = (char*)manager->bucketArray;  // src: GUESS (medium)
     if (bucketArray) {
         // Bucket index is hash masked by (bucket count - 1), so the count is a power of two.
-        Struct_14045ab50_entry* entry = ARRAY_ELEMENT(Struct_14045ab50_entry, bucketArray, (keyHash & (manager->unk0C - 1)));  // src: GUESS (medium)
+        Struct_14045ab50_entry* entry = ARRAY_ELEMENT(Struct_14045ab50_entry, bucketArray, (keyHash & (manager->capacity - 1)));  // src: GUESS (medium)
         if (entry->next) {
-            while (entry->unk00 != *key) {
+            while (entry->key != *key) {
                 entry = (Struct_14045ab50_entry*)entry->next;
-                if ((char*)entry == (char*)manager->unk18) return;  // reached the sentinel: key not present
+                if ((char*)entry == (char*)manager->sentinel) return;  // reached the sentinel: key not present
             }
             BSTDerivedCreator* handler = (BSTDerivedCreator*)entry->handler;  // src: GUESS (medium)
             if (handler)

@@ -15,7 +15,7 @@ struct Struct_1400a46f0_DAT_143244998 {
     unsigned char _pad_0[0x4];
     unsigned char unk04[0x8];           // 04  src: SHAPE (embedded object: address only)
     unsigned int unk0C;                 // 0C
-    void* unk10;                        // 10
+    void* entries;                        // 10  src: GUESS (medium)
     unsigned char _pad_18[0xC0];
     unsigned long long unkD8;           // D8
 };
@@ -51,7 +51,7 @@ extern "C" void sub_1400a46f0()
                 _ReadWriteBarrier();
                 *(unsigned long long*)((Struct_1400a46f0_DAT_143244998*)RefrInteraction_LoadGame_static_data_2)->unk04 = 0;
                 ((Struct_1400a46f0_DAT_143244998*)RefrInteraction_LoadGame_static_data_2)->unk0C = 0;
-                *(const void**)&((Struct_1400a46f0_DAT_143244998*)RefrInteraction_LoadGame_static_data_2)->unk10 = RefrInteraction_LoadGame_static_data;
+                *(const void**)&((Struct_1400a46f0_DAT_143244998*)RefrInteraction_LoadGame_static_data_2)->entries = RefrInteraction_LoadGame_static_data;
                 ((Struct_1400a46f0_DAT_143244998*)RefrInteraction_LoadGame_static_data_2)->unkD8 = 0;
                 atexit(dtor_14179ac20);
                 _Init_thread_footer(&RefrInteraction_LoadGame_guard);

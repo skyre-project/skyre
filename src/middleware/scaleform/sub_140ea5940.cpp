@@ -6,8 +6,8 @@ namespace {
 struct Struct_140ea5940_a2 {
     void* leftChars;  // 00  src: GUESS (low)
     unsigned char _pad_8[0x8];
-    unsigned long long unk10;           // 10
-    unsigned long long unk18;           // 18
+    unsigned long long length;           // 10  src: GUESS (medium)
+    unsigned long long capacity;           // 18  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_140ea5940_a2) == 0x20, "Struct_140ea5940_a2 layout");
 }
@@ -17,19 +17,19 @@ namespace {
 struct Struct_140ea5940_a3 {
     void* rightChars;  // 00  src: GUESS (low)
     unsigned char _pad_8[0x8];
-    unsigned long long unk10;           // 10
-    unsigned long long unk18;           // 18
+    unsigned long long length;           // 10  src: GUESS (medium)
+    unsigned long long capacity;           // 18  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_140ea5940_a3) == 0x20, "Struct_140ea5940_a3 layout");
 }
 // locals: src: GUESS (confidence: medium) (named from their use)
 extern "C" long long sub_140ea5940(long long map /* src: GUESS (low) */, Struct_140ea5940_a2* leftStr /* src: GUESS (medium) */, Struct_140ea5940_a3* rightStr /* src: GUESS (medium) */) {
     const unsigned short* rightChars = (const unsigned short*)rightStr;
-    if (rightStr->unk18 >= 8u) rightChars = (const unsigned short*)rightStr->rightChars;
+    if (rightStr->capacity >= 8u) rightChars = (const unsigned short*)rightStr->rightChars;
     const unsigned short* leftChars = (const unsigned short*)leftStr;
-    if (leftStr->unk18 >= 8u) leftChars = (const unsigned short*)leftStr->leftChars;
-    unsigned long long n3 = rightStr->unk10;
-    unsigned long long n2 = leftStr->unk10;
+    if (leftStr->capacity >= 8u) leftChars = (const unsigned short*)leftStr->leftChars;
+    unsigned long long n3 = rightStr->length;
+    unsigned long long n2 = leftStr->length;
     unsigned long long n = n2;
     if (n3 < n2) n = n3;
     while (n) {

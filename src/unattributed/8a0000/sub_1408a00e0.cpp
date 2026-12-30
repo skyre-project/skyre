@@ -14,7 +14,7 @@ static_assert(sizeof(Struct_1408a00e0_ctx_unk00) == 0x18, "Struct_1408a00e0_ctx_
 namespace {
 // Struct_1408a00e0_ctx: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_1408a00e0_ctx {
-    Struct_1408a00e0_ctx_unk00* unk00;  // 00
+    Struct_1408a00e0_ctx_unk00* combatPath;  // 00  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_1408a00e0_ctx) == 0x8, "Struct_1408a00e0_ctx layout");
 }
@@ -23,8 +23,8 @@ extern "C" void CombatBehaviorThread_Ascend(void* a);  // 140872fa0
 extern "C" void CombatBehaviorThread_SetStatus(void* a, void* b);  // 1408732d0
 extern "C" void CombatPath_Update(void* s);  // 1408d8da0
 extern "C" unsigned long long sub_1408a00e0(Struct_1408a00e0_ctx* ctx /* src: GUESS (low) */) {
-    CombatPath_Update(ctx->unk00);
-    unsigned state = ctx->unk00->unk14;  // src: GUESS (medium) state field at +0x14
+    CombatPath_Update(ctx->combatPath);
+    unsigned state = ctx->combatPath->unk14;  // src: GUESS (medium) state field at +0x14
     if (state == 5) {
         char* tls = (char*)__readgsqword(0x58);  // src: GUESS (medium) TLS block for current thread
         char* combatThread = *(char**)(*(char**)(tls + (unsigned long long)g_tls_index * 8) + 0x6A0);  // src: GUESS (medium) per-thread slot 0x6A0

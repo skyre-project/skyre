@@ -14,7 +14,7 @@ namespace {
 // Struct_140dad2b0_v11: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_140dad2b0_v11 {
     unsigned char _pad_0[0x420];
-    unsigned char unk420[0x8];  // 420  src: SHAPE (embedded object: address only)
+    unsigned char yMemberName[0x8];  // 420  src: SHAPE (embedded object: address only); name src: GUESS (medium)
 };
 static_assert(sizeof(Struct_140dad2b0_v11) == 0x428, "Struct_140dad2b0_v11 layout");
 }
@@ -32,7 +32,7 @@ namespace {
 // Struct_140dad2b0_unkF0: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_140dad2b0_unkF0 {
     unsigned char _pad_0[0x418];
-    unsigned char unk418[0x8];  // 418  src: SHAPE (embedded object: address only)
+    unsigned char xMemberName[0x8];  // 418  src: SHAPE (embedded object: address only); name src: GUESS (medium)
 };
 static_assert(sizeof(Struct_140dad2b0_unkF0) == 0x420, "Struct_140dad2b0_unkF0 layout");
 }
@@ -105,12 +105,12 @@ extern "C" void sub_140dad2b0(GASFnCall* fnCall) {
         unkF0 = 0;
         propertyFlags = 0;
         (*(void (**)(char*, char*, char*, char*, char*))((Struct_140dad2b0_unk20*)pointObject->objectInterface)->unk50)(
-            (char*)&pointObject->objectInterface, (char*)&(Struct_140d67a50*)reloadedEnvironment->StringContext_pContext, (char*)((Struct_140dad2b0_unkF0*)(Struct_140d67a50*)reloadedEnvironment->StringContext_pContext)->unk418, g_StaticInit_CachedDoublePair_byte, &propertyFlags);
+            (char*)&pointObject->objectInterface, (char*)&(Struct_140d67a50*)reloadedEnvironment->StringContext_pContext, (char*)((Struct_140dad2b0_unkF0*)(Struct_140d67a50*)reloadedEnvironment->StringContext_pContext)->xMemberName, g_StaticInit_CachedDoublePair_byte, &propertyFlags);
         unkF0 = (Struct_140dad2b0_v11*)(Struct_140d67a50*)reloadedEnvironment->StringContext_pContext;
         unk20 = (Struct_140dad2b0*)pointObject->objectInterface;
         propertyFlags = 0;
         (((void (*)(char*, char*, char*, char*, char*))unk20->unk50))(
-            (char*)&pointObject->objectInterface, (char*)&(Struct_140d67a50*)reloadedEnvironment->StringContext_pContext, (char*)&unkF0->unk420, g_StaticInit_CachedDoublePair_byte_2, &propertyFlags);
+            (char*)&pointObject->objectInterface, (char*)&(Struct_140d67a50*)reloadedEnvironment->StringContext_pContext, (char*)&unkF0->yMemberName, g_StaticInit_CachedDoublePair_byte_2, &propertyFlags);
     }
     GASValue_SetAsObject((char*)fnCall->Result, (char*)pointObject);
 

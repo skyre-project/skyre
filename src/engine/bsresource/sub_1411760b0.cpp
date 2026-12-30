@@ -16,7 +16,7 @@ namespace {
 // Struct_1411760b0_lo_h: the fields this code uses; src: SHAPE (1 accesses, class not known)
 struct Struct_1411760b0_lo_h {
     unsigned char _pad_0[0x400];
-    unsigned char unk400[0x8];  // 400
+    unsigned char freeSlots[0x8];  // 400  src: GUESS (medium)
 };
 }
 
@@ -25,8 +25,8 @@ namespace {
 struct Struct_1411760b0_mgr {
     unsigned char _pad_0[0x160];
     long long unk160;                   // 160
-    unsigned char unk168[0x600];        // 168  src: SHAPE (embedded object: address only)
-    unsigned char unk768[0x8];          // 768  src: SHAPE (embedded object: address only)
+    unsigned char pool[0x600];        // 168  src: SHAPE (embedded object: address only); name src: GUESS (medium)
+    unsigned char writeIndex[0x8];          // 768  src: SHAPE (embedded object: address only); name src: GUESS (medium)
 };
 static_assert(sizeof(Struct_1411760b0_mgr) == 0x770, "Struct_1411760b0_mgr layout");
 }
@@ -138,13 +138,13 @@ extern "C" unsigned long long sub_1411760b0(Struct_1411760b0_mgr* mgr /* src: GU
         unsigned long long oldPayload = entry->unk10;  // src: GUESS (medium)
         if (oldPayload) {
             entry->unk10 = 0;
-            unsigned long long lo = (unsigned long long)&mgr->unk168;
+            unsigned long long lo = (unsigned long long)&mgr->pool;
             if (oldPayload >= lo && oldPayload < lo + 0x400) {
                 BSFixedString_Release((void*)(oldPayload + 8));
                 BSFixedString_Release((void*)oldPayload);
                 unsigned spinCount = 0;
-                unsigned idx = _InterlockedExchangeAdd((volatile long*)&mgr->unk768, 1);
-                volatile long long* slot = &((volatile long long*)((Struct_1411760b0_lo_h*)lo)->unk400)[idx];
+                unsigned idx = _InterlockedExchangeAdd((volatile long*)&mgr->writeIndex, 1);
+                volatile long long* slot = &((volatile long long*)((Struct_1411760b0_lo_h*)lo)->freeSlots)[idx];
                 while (_InterlockedCompareExchange64(slot, oldPayload, 0)) {
                     Sleep(SleepStep(spinCount));
                 }

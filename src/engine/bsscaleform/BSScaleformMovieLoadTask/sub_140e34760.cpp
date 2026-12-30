@@ -11,7 +11,7 @@ namespace {
 // Struct_140e34760_item: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_140e34760_item {
     unsigned char _pad_0[0x48];
-    unsigned char unk48[0x8];  // 48  src: SHAPE (embedded object: address only)
+    unsigned char paragraphFormat[0x8];  // 48  src: SHAPE (embedded object: address only); name src: GUESS (medium)
 };
 static_assert(sizeof(Struct_140e34760_item) == 0x50, "Struct_140e34760_item layout");
 }
@@ -20,7 +20,7 @@ namespace {
 // Struct_140e34760_head: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_140e34760_head {
     unsigned char _pad_0[0x8];
-    long long unk08;  // 08
+    long long sizeMask;  // 08  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_140e34760_head) == 0x10, "Struct_140e34760_head layout");
 }
@@ -48,17 +48,17 @@ extern "C" long long sub_140e34760(Struct_140e34760* table /* src: GUESS (medium
     }
     while (cursor) {
         Struct_140e34760_head* head = (Struct_140e34760_head*)*cursor;  // src: GUESS (medium)
-        if (!*cursor || (long long)index > head->unk08)
+        if (!*cursor || (long long)index > head->sizeMask)
             break;
         Struct_140d403b0* item = (Struct_140d403b0*)*(char**)((long long)head + 0x28 * index + 0x30);  // src: GUESS (medium)
         if (item) {
             // ReleaseMovieHandle, then per-item teardown and virtual release via the global manager
-            GFxTextParagraphFormat_FreeTabStops(((Struct_140e34760_item*)item)->unk48);
+            GFxTextParagraphFormat_FreeTabStops(((Struct_140e34760_item*)item)->paragraphFormat);
             GFxTextFormat_dtor(item);
             GMemory_pGlobalHeap->vtbl->Free(GMemory_pGlobalHeap, item);
             head = (Struct_140e34760_head*)*cursor;
         }
-        unsigned long long count2 = head->unk08;  // src: GUESS (medium)
+        unsigned long long count2 = head->sizeMask;  // src: GUESS (medium)
         if ((long long)index <= (long long)count2 && ++index <= count2) {
             unsigned long long* slot2 = (unsigned long long*)((long long)head + 0x28 * index + 0x10);  // src: GUESS (medium)
             do {

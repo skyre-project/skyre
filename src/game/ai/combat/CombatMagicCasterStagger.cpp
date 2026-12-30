@@ -13,7 +13,7 @@ namespace {
 // Struct_140835c90_target: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_140835c90_target {
     unsigned char _pad_0[0xCC];
-    unsigned int unkCC;  // CC
+    unsigned int flags;  // CC  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_140835c90_target) == 0xD0, "Struct_140835c90_target layout");
 }
@@ -31,9 +31,9 @@ static_assert(sizeof(Struct_140835ac0_handleSrc) == 0x10, "Struct_140835ac0_hand
 namespace {
 // Struct_140835c90_handleRef: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
 struct Struct_140835c90_handleRef {
-    int unk00;  // 00
+    int handle;  // 00  src: GUESS (medium)
     unsigned char _pad_4[0x4];
-    long long unk08;  // 08
+    long long target;  // 08  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_140835c90_handleRef) == 0x10, "Struct_140835c90_handleRef layout");
 }
@@ -165,15 +165,15 @@ unsigned int CombatMagicCasterStagger::CheckStopCast_140835c90(CombatController*
     Struct_140835c90_handleRef* handleRef = (Struct_140835c90_handleRef*)((char* (*)(void*, void*, void*))(*(const CombatMagicCasterStagger_vtbl**)(this))->GetMagicTarget)(this, buf, apCombatController);  // src: GUESS (medium)
     long long holder = 0;  // src: GUESS (medium)
     Struct_140835c90_target* target;  // src: GUESS (medium)
-    if (handleRef->unk00) {
+    if (handleRef->handle) {
         BSPointerHandleManagerInterface_GetSmartPointer_676c0((unsigned*)handleRef, (char**)&holder);
         target = (Struct_140835c90_target*)holder;
     } else {
-        target = (Struct_140835c90_target*)handleRef->unk08;
+        target = (Struct_140835c90_target*)handleRef->target;
     }
     RefHold hold;  // src: GUESS (medium)
     hold.p = holder;
-    if (!target || (target->unkCC & 0x2000) != 0)
+    if (!target || (target->flags & 0x2000) != 0)
         result = 1;
     return (unsigned int)(unsigned char)(result);
 }

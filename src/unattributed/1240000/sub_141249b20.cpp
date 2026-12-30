@@ -8,7 +8,7 @@
 namespace {
 // Struct_141249b20_data_el: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_141249b20_data_el {
-    unsigned char unk00[0x8];  // 00  src: SHAPE (embedded object: address only)
+    unsigned char obstacle[0x8];  // 00  src: SHAPE (embedded object: address only); name src: GUESS (low)
     unsigned char _pad_8[0xA0];
 };
 static_assert(sizeof(Struct_141249b20_data_el) == 0xA8, "Struct_141249b20_data_el layout");
@@ -17,7 +17,7 @@ static_assert(sizeof(Struct_141249b20_data_el) == 0xA8, "Struct_141249b20_data_e
 namespace {
 // Struct_141249b20_data_el_2: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_141249b20_data_el_2 {
-    unsigned char unk00[0x8];  // 00  src: SHAPE (embedded object: address only)
+    unsigned char point[0x8];  // 00  src: SHAPE (embedded object: address only); name src: GUESS (medium)
     unsigned char _pad_8[0x4];
 };
 static_assert(sizeof(Struct_141249b20_data_el_2) == 0xC, "Struct_141249b20_data_el_2 layout");
@@ -26,9 +26,9 @@ static_assert(sizeof(Struct_141249b20_data_el_2) == 0xC, "Struct_141249b20_data_
 namespace {
 // Struct_141249b20_pSub: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_141249b20_pSub {
-    unsigned int unk00;  // 00
+    unsigned int capacityFlags;  // 00  src: GUESS (low)
     unsigned char _pad_4[0x7C];
-    unsigned char unk80[0x8];  // 80  src: SHAPE (embedded object: address only)
+    unsigned char count[0x8];  // 80  src: SHAPE (embedded object: address only); name src: GUESS (medium)
 };
 static_assert(sizeof(Struct_141249b20_pSub) == 0x88, "Struct_141249b20_pSub layout");
 }
@@ -214,7 +214,7 @@ extern "C" bool sub_141249b20(const float* pos /* src: GUESS (medium) */,
                     idx = BSTArrayBase_AddUninitialized(&outArr->size, &fn.f, outArr->cap, 0xA8u);
                 }
                 if (idx != 0xFFFFFFFFu) {
-                    OutEntry* entry = (OutEntry*)((Struct_141249b20_data_el*)outArr->data)[(uint64_t)idx].unk00;
+                    OutEntry* entry = (OutEntry*)((Struct_141249b20_data_el*)outArr->data)[(uint64_t)idx].obstacle;
                     entry->minX = 0x7F7FFFFFu;
                     entry->minY = 0x7F7FFFFFu;
                     entry->minZ = 0x7F7FFFFFu;
@@ -222,8 +222,8 @@ extern "C" bool sub_141249b20(const float* pos /* src: GUESS (medium) */,
                     entry->maxY = 0xFF7FFFFFu;
                     entry->maxZ = 0xFF7FFFFFu;
                     Struct_141249b20_pSub* pSub = (Struct_141249b20_pSub*)&entry->field18;
-                    pSub->unk00 = 0x80000000u;
-                    BSTArrayBase_ctor((char*)&pSub->unk80);
+                    pSub->capacityFlags = 0x80000000u;
+                    BSTArrayBase_ctor((char*)&pSub->count);
                     entry->fieldA0 = 1;
                 }
                 unsigned int j = 0;
@@ -231,7 +231,7 @@ extern "C" bool sub_141249b20(const float* pos /* src: GUESS (medium) */,
                     uint64_t offset = (uint64_t)idx * 0xA8;
                     do {
                         char* base = (char*)outArr->data;
-                        float* pt = (float*)((Struct_141249b20_data_el_2*)pts.s.data)[(uint64_t)j].unk00;
+                        float* pt = (float*)((Struct_141249b20_data_el_2*)pts.s.data)[(uint64_t)j].point;
                         float* bbox = (float*)(base + offset);
 
                         __m128 vx = _mm_load_ss(&pt[0]);

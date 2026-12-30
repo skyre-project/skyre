@@ -8,8 +8,8 @@ namespace {
 // Struct_14053ff70_DAT_14331c458: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_14053ff70_DAT_14331c458 {
     unsigned char _pad_0[0x4];
-    float unk04;                        // 04
-    float unk08;                        // 08
+    float y;                        // 04  src: GUESS (low) (field of NiPoint3)
+    float z;                        // 08  src: GUESS (low) (field of NiPoint3)
 };
 static_assert(sizeof(Struct_14053ff70_DAT_14331c458) == 0xC, "Struct_14053ff70_DAT_14331c458 layout");
 }
@@ -18,7 +18,7 @@ namespace {
 // Struct_14053ff70_self: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_14053ff70_self {
     unsigned char _pad_0[0x8];
-    unsigned int unk08;  // 08
+    unsigned int keyCount;  // 08  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_14053ff70_self) == 0xC, "Struct_14053ff70_self layout");
 }
@@ -28,10 +28,10 @@ extern "C" unsigned long long EvaluateVector3KeyTable(char* self, float t, float
 extern "C" unsigned long long sub_14053ff70(Struct_14053ff70_self* self, float t /* src: GUESS (high) */, float* out /* src: GUESS (high) */) {
     char scratch;  // src: GUESS (low)
     unsigned threshold = (unsigned)(~(unsigned)*(unsigned char*)self) & 1;  // src: GUESS (medium)
-    if (self->unk08 > threshold)
+    if (self->keyCount > threshold)
         return EvaluateVector3KeyTable((char*)self, t, out, &scratch);
     out[0] = *(float*)(NiPoint3_ZERO);
-    out[1] = ((Struct_14053ff70_DAT_14331c458*)NiPoint3_ZERO)->unk04;
-    out[2] = ((Struct_14053ff70_DAT_14331c458*)NiPoint3_ZERO)->unk08;
+    out[1] = ((Struct_14053ff70_DAT_14331c458*)NiPoint3_ZERO)->y;
+    out[2] = ((Struct_14053ff70_DAT_14331c458*)NiPoint3_ZERO)->z;
     return threshold;  // src: GUESS (low)
 }

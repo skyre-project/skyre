@@ -12,10 +12,10 @@ namespace {
 // Struct_140956da0_a1: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_140956da0_a1 {
     unsigned char _pad_0[0x20];
-    void* unk20;                        // 20
-    unsigned int unk28;                 // 28
+    void* objectInterface;                        // 20  src: GUESS (medium)
+    unsigned int valueType;                 // 28  src: GUESS (medium)
     unsigned char _pad_2C[0x4];
-    void* unk30;  // 30
+    void* objectData;  // 30  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_140956da0_a1) == 0x38, "Struct_140956da0_a1 layout");
 }
@@ -48,11 +48,11 @@ extern "C" void* sub_140956da0(Struct_140956da0_a1* self /* src: GUESS (medium) 
     L.v3 = 0;
     L.v4 = 0;
     Cleanup c{&L};
-    GFxValue_ObjectInterface_GetMember((void**)self->unk20,
-                                       (VObj*)self->unk30,
+    GFxValue_ObjectInterface_GetMember((void**)self->objectInterface,
+                                       (VObj*)self->objectData,
                                        str_text,
                                        (char*)&L.v3,
-                                       (self->unk28 & 0x8f) == 8);
+                                       (self->valueType & 0x8f) == 8);
     if ((L.v4 & 0x8f) == 4) {
         if (L.v4 & 0x40)
             name = *(void**)L.v5;

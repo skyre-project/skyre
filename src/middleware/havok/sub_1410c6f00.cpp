@@ -10,10 +10,10 @@ namespace {
 // Struct_1410c6f00_a1: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_1410c6f00_a1 {
     unsigned char _pad_0[0x10];
-    unsigned char unk10[0x10];          // 10  src: SHAPE (embedded object: address only)
-    unsigned char unk20[0x10];          // 20  src: SHAPE (embedded object: address only)
-    unsigned char unk30[0x10];          // 30  src: SHAPE (embedded object: address only)
-    void* unk40;                        // 40
+    unsigned char rigidBodies[0x10];          // 10  src: SHAPE (embedded object: address only); name src: GUESS (medium)
+    unsigned char constraints[0x10];          // 20  src: SHAPE (embedded object: address only); name src: GUESS (medium)
+    unsigned char boneMap[0x10];          // 30  src: SHAPE (embedded object: address only); name src: GUESS (low)
+    void* skeleton;                        // 40  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_1410c6f00_a1) == 0x48, "Struct_1410c6f00_a1 layout");
 }
@@ -26,5 +26,5 @@ extern "C" hkaRagdollInstance* sub_1410c6f00(Struct_1410c6f00_a1* ragdollSetup /
     hkMemoryAllocator* mm = tls->heap;
     hkaRagdollInstance* obj = (hkaRagdollInstance*)mm->blockAlloc(0x48);
     obj->memSizeAndFlags = 0x48;
-    return hkaRagdollInstance_ctor_f35c0(obj, &ragdollSetup->unk10, &ragdollSetup->unk20, ragdollSetup->unk40, (long long*)&ragdollSetup->unk30);
+    return hkaRagdollInstance_ctor_f35c0(obj, &ragdollSetup->rigidBodies, &ragdollSetup->constraints, ragdollSetup->skeleton, (long long*)&ragdollSetup->boneMap);
 }

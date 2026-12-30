@@ -128,7 +128,7 @@ namespace {
 // Struct_140f99510_resetData: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_140f99510_resetData {
     unsigned char _pad_0[0xA0];
-    unsigned int unkA0;  // A0
+    unsigned int addedParticleCount;  // A0  src: GUESS (low) (field of NiPSysData)
 };
 static_assert(sizeof(Struct_140f99510_resetData) == 0xA4, "Struct_140f99510_resetData layout");
 }
@@ -136,7 +136,7 @@ namespace {
 // Struct_140f99510_item: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_140f99510_item {
     unsigned char _pad_0[0x28];
-    unsigned char unk28;  // 28
+    unsigned char active;  // 28  src: GUESS (low) (field of NiPSysModifier)
 };
 static_assert(sizeof(Struct_140f99510_item) == 0x29, "Struct_140f99510_item layout");
 }
@@ -144,7 +144,7 @@ namespace {
 // Struct_140f99510_i: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_140f99510_i {
     unsigned char _pad_0[0x40];
-    char* unk40;  // 40
+    char* next;  // 40  src: GUESS (low) (field of NiTimeController)
 };
 static_assert(sizeof(Struct_140f99510_i) == 0x48, "Struct_140f99510_i layout");
 }
@@ -579,7 +579,7 @@ void NiParticleSystem::Do_UpdateSystem(float time /* src: GUESS (high) */) {
     if (this->resetSystem != false || *lastUpdate > time) {
         NiParticlesData* resetData = this->particleData;  // src: GUESS (low) (particle data used for reset)
         resetData->SetActiveVertexCount(0);
-        ((Struct_140f99510_resetData*)resetData)->unkA0 = 0;
+        ((Struct_140f99510_resetData*)resetData)->addedParticleCount = 0;
         *(uint32_t*)lastUpdate = 0xFF7FFFFFu;
         this->modelBound.center.x = NiPoint3_ZERO;
         this->modelBound.center.y = g_HighProcessData_ctor_float;
@@ -592,7 +592,7 @@ void NiParticleSystem::Do_UpdateSystem(float time /* src: GUESS (high) */) {
             ((NiPSysModifier*)item)->HandleReset();
         }
 
-        for (Struct_140f99510_i* i = (Struct_140f99510_i*)this->controllers; i; i = (Struct_140f99510_i*)i->unk40) {
+        for (Struct_140f99510_i* i = (Struct_140f99510_i*)this->controllers; i; i = (Struct_140f99510_i*)i->next) {
             Struct_140f99510_rtti* rtti = (Struct_140f99510_rtti*)((NiObject*)i)->GetRTTI();
             bool match = false;
             while (rtti) {
@@ -627,7 +627,7 @@ void NiParticleSystem::Do_UpdateSystem(float time /* src: GUESS (high) */) {
     while (n && ok) {
         Struct_140f99510_item* item = (Struct_140f99510_item*)n->item;
         n = n->next;
-        if (item->unk28 != 0) {
+        if (item->active != 0) {
             ok = ((NiPSysModifier*)item)->Update(time, (NiPSysData*)particleData, (void*)positions, nullptr, (void*)color);
         } else {
             ok = true;

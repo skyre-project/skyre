@@ -8,16 +8,16 @@
 namespace {
 // Struct_140e9bcb0_vertexPage_el: the fields this code uses; src: SHAPE (1 accesses, class not known)
 struct Struct_140e9bcb0_vertexPage_el {
-    unsigned char unk00[0xC];  // 00
+    unsigned char vertex[0xC];  // 00  src: GUESS (medium)
 };
 }
 
 namespace {
 // Struct_140e9bcb0_e: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_140e9bcb0_e {
-    float unk00;                        // 00
-    float unk04;                        // 04
-    unsigned int unk08;                 // 08
+    float x;                        // 00  src: GUESS (medium)
+    float y;                        // 04  src: GUESS (medium)
+    unsigned int idAndFlags;                 // 08  src: GUESS (medium)
     unsigned char _pad_C[0x4];
 };
 static_assert(sizeof(Struct_140e9bcb0_e) == 0x10, "Struct_140e9bcb0_e layout");
@@ -33,7 +33,7 @@ extern "C" int sub_140e9bcb0(unsigned int* self, int id /* src: GUESS (medium) *
         char* vertexPage = ((char**)(*((char**)self + 3)))[(size_t)(result >> 8)];
         unsigned char lo = result;
         Struct_140e9bcb0_e* e = (Struct_140e9bcb0_e*)&((Struct_140e9bcb0_vertexPage_el*)vertexPage)[(size_t)lo];
-        if ((e->unk08 & 0xFFFFFFu) == (unsigned int)id && e->unk00 == x && e->unk04 == y) {
+        if ((e->idAndFlags & 0xFFFFFFu) == (unsigned int)id && e->x == x && e->y == y) {
             return result;
         }
         copy = result;

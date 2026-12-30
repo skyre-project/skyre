@@ -8,9 +8,9 @@
 namespace {
 // Struct_14129fdb0_a1: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_14129fdb0_a1 {
-    void* unk00;  // 00
+    void* requestOwner;  // 00  src: GUESS (low)
     unsigned char _pad_8[0x38];
-    void* unk40;  // 40
+    void* callbackImpl;  // 40  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_14129fdb0_a1) == 0x48, "Struct_14129fdb0_a1 layout");
 }
@@ -56,7 +56,7 @@ struct BigObj {
 
 extern "C" void sub_14129fdb0(Struct_14129fdb0_a1* self /* src: GUESS (medium) */, long long* record /* src: GUESS (medium) */) {
     ((void (*)(long long, long long, long long*))BSPlatform_LogOperationResult_Stripped)(record[0], record[3], record + 4);
-    BSPlatform_BSAsyncRequestMap_Remove_Thunk(*(char**)self->unk00, (char*)record[0]);
+    BSPlatform_BSAsyncRequestMap_Remove_Thunk(*(char**)self->requestOwner, (char*)record[0]);
     int status = BSPlatform_GetBNetResultFromError(record[3]);
     if (status) {
         BigObj bigObj;
@@ -72,7 +72,7 @@ extern "C" void sub_14129fdb0(Struct_14129fdb0_a1* self /* src: GUESS (medium) *
             void* modDetails = BSPlatform_Vccs_BundlePreviewInfo_ctor(guard.buf, &bigObj);
             long long operationId = record[0];
             int noError = status;
-            void* unk40 = self->unk40;
+            void* unk40 = self->callbackImpl;
             if (!unk40)
                 std_Xbad_function_call();
             (*(void (**)(void*, int*, long long*, void*))(*(char**)unk40 + 0x10))(unk40, &noError, &operationId, modDetails);
@@ -82,7 +82,7 @@ extern "C" void sub_14129fdb0(Struct_14129fdb0_a1* self /* src: GUESS (medium) *
         void* modDetails = BSPlatform_Vccs_BundlePreviewInfo_ctor(guard.buf, (void*)record[1]);
         long long operationId = record[0];
         int noError = 0;
-        void* unk40 = self->unk40;
+        void* unk40 = self->callbackImpl;
         if (!unk40)
             std_Xbad_function_call();
         (*(void (**)(void*, int*, long long*, void*))(*(char**)unk40 + 0x10))(unk40, &noError, &operationId, modDetails);

@@ -6,11 +6,11 @@ namespace {
 // Struct_1415aea90_obj: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
 struct Struct_1415aea90_obj {
     unsigned char _pad_0[0x24];
-    unsigned int unk24;  // 24
+    unsigned int result;  // 24  src: GUESS (low)
     unsigned char _pad_28[0x20];
-    void* unk48;  // 48
+    void* firstBuffer;  // 48  src: GUESS (low)
     unsigned char _pad_50[0x10];
-    void* unk60;  // 60
+    void* secondBuffer;  // 60  src: GUESS (low)
 };
 static_assert(sizeof(Struct_1415aea90_obj) == 0x68, "Struct_1415aea90_obj layout");
 }
@@ -19,9 +19,9 @@ extern "C" __declspec(dllimport) void free(void* p);
 extern "C" unsigned int sub_1415aea90(Struct_1415aea90_obj* obj /* src: GUESS (low) */) {
     if (obj == 0)
         return 0;
-    unsigned int value = obj->unk24;  // src: GUESS (medium)
-    free(obj->unk48);
-    free(obj->unk60);
+    unsigned int value = obj->result;  // src: GUESS (medium)
+    free(obj->firstBuffer);
+    free(obj->secondBuffer);
     free(obj);
     return value;  // src: GUESS (low)
 }

@@ -9,8 +9,8 @@ namespace {
 struct Struct_14012d290_self {
     void* unk00;                        // 00
     unsigned char _pad_8[0xC0];
-    unsigned char unkC8[0x40];          // C8  src: SHAPE (embedded object: address only)
-    unsigned char unk108[0x8];          // 108  src: SHAPE (embedded object: address only)
+    unsigned char yesStorage[0x40];          // C8  src: SHAPE (embedded object: address only); name src: GUESS (medium)
+    unsigned char noStorage[0x8];          // 108  src: SHAPE (embedded object: address only); name src: GUESS (medium)
 };
 static_assert(sizeof(Struct_14012d290_self) == 0x110, "Struct_14012d290_self layout");
 }
@@ -21,7 +21,7 @@ extern "C" void operator_delete_sized(void* block, unsigned int size);  // 1415a
 extern "C" void* sub_14012d290(UI_DialogYesNo* uiDialogYesNo, unsigned int flags) {
     Struct_14012d290_self* self = (Struct_14012d290_self*)uiDialogYesNo;
     self->unk00 = (void*)UI_DialogYesNo_vftable;
-    char* d = (char*)&self->unk108;
+    char* d = (char*)&self->noStorage;
     void* unk140 = uiDialogYesNo->noHandler;
     if (unk140) {
         (*(void (**)(void*, bool))(*(char**)unk140 + 0x20))(unk140, unk140 != (void*)d);
@@ -29,7 +29,7 @@ extern "C" void* sub_14012d290(UI_DialogYesNo* uiDialogYesNo, unsigned int flags
     }
     void* unk100 = uiDialogYesNo->yesHandler;
     if (unk100) {
-        (*(void (**)(void*, bool))(*(char**)unk100 + 0x20))(unk100, unk100 != (void*)&self->unkC8);
+        (*(void (**)(void*, bool))(*(char**)unk100 + 0x20))(unk100, unk100 != (void*)&self->yesStorage);
         uiDialogYesNo->yesHandler = 0;
     }
     UI_Dialog_dtor(self);

@@ -38,7 +38,7 @@ namespace {
 // Struct_1409a5d20_DAT_143204b30: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_1409a5d20_DAT_143204b30 {
     unsigned char _pad_0[0x98];
-    unsigned char unk98[0x8];  // 98  src: SHAPE (embedded object: address only)
+    unsigned char gamepadEventSource[0x8];  // 98  src: SHAPE (embedded object: address only); name src: GUESS (medium)
 };
 static_assert(sizeof(Struct_1409a5d20_DAT_143204b30) == 0xA0, "Struct_1409a5d20_DAT_143204b30 layout");
 }
@@ -240,7 +240,7 @@ Journal_SystemTab* Journal_SystemTab::Construct() {
     BSGamerProfile* service = (BSGamerProfile*)BSWin32GamerProfile_GetSingleton();  // src: GUESS (low) subsystem singleton, role unknown
     BSTEventSource_BSGamerProfileEvent_RegisterSink(&service->profileEventSource, &static_cast<BSTEventSinkT<BSGamerProfileEvent>&>(*this));
     BSTEventSource_BGSSaveLoadManagerEvent_RegisterSink(&pSaveLoadManager->sinks, &static_cast<BSTEventSinkT<BGSSaveLoadManagerEvent>&>(*this));
-    sub_14093c990(((Struct_1409a5d20_DAT_143204b30*)g_Main_ctor_ptr)->unk98, &static_cast<BSTEventSinkT<BSRemoteGamepadEvent>&>(*this));
+    sub_14093c990(((Struct_1409a5d20_DAT_143204b30*)g_Main_ctor_ptr)->gamepadEventSource, &static_cast<BSTEventSinkT<BSRemoteGamepadEvent>&>(*this));
     return this;  // src: GUESS (low)
 }
 
@@ -341,7 +341,7 @@ Journal_SystemTab* Journal_SystemTab::DeletingDtor(unsigned int flags /* src: GU
     (*(void**)&static_cast<BSTEventSinkT<BSGamerProfileEvent>&>(*this)) = Journal_SystemTab_vftable_BSTEventSink_2;
     (*(void**)&static_cast<BSTEventSinkT<BGSSaveLoadManagerEvent>&>(*this)) = Journal_SystemTab_vftable_BSTEventSink_3;
     (*(void**)&static_cast<BSTEventSinkT<BSRemoteGamepadEvent>&>(*this)) = Journal_SystemTab_vftable_BSTEventSink_4;
-    ::BSTEventSource_BSRemoteGamepadEvent_UnregisterSink(((Struct_1409a5d20_DAT_143204b30*)g_Main_ctor_ptr)->unk98, &(*(void**)&static_cast<BSTEventSinkT<BSRemoteGamepadEvent>&>(*this)));  // src: GUESS (low)
+    ::BSTEventSource_BSRemoteGamepadEvent_UnregisterSink(((Struct_1409a5d20_DAT_143204b30*)g_Main_ctor_ptr)->gamepadEventSource, &(*(void**)&static_cast<BSTEventSinkT<BSRemoteGamepadEvent>&>(*this)));  // src: GUESS (low)
     ::BSTEventSource_UnregisterSink_b9a40(&pSaveLoadManager->sinks, &(*(void**)&static_cast<BSTEventSinkT<BGSSaveLoadManagerEvent>&>(*this)));  // src: GUESS (low)
     BSGamerProfile* sinkHost = (BSGamerProfile*)BSWin32GamerProfile_GetSingleton();  // src: GUESS (low)
     ::BSTEventSource_BSGamerProfileEvent_UnregisterSink(&sinkHost->profileEventSource, &(*(void**)&static_cast<BSTEventSinkT<BSGamerProfileEvent>&>(*this)));  // src: GUESS (low)

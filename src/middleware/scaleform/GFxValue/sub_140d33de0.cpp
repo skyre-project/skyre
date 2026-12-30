@@ -16,7 +16,7 @@ namespace {
 // Struct_140d33de0_p: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
 struct Struct_140d33de0_p {
     unsigned char _pad_0[0x10];
-    Struct_140d33de0_unk10* unk10;  // 10
+    Struct_140d33de0_unk10* stateBag;  // 10  src: GUESS (low)
     unsigned char _pad_18[0x130];
     void* log;  // 148  src: GUESS (low)
     unsigned char _pad_150[0x2490];
@@ -33,7 +33,7 @@ extern "C" GFxLog* sub_140d33de0(GFxMovieRoot* self) {
     unsigned flags = p->flags;
     if ((unsigned char)(flags >> 1) & 1)
         return (GFxLog*)p->log;
-    void* log = (*(void* (**)(void*, int))(p->unk10)->unk18)(&p->unk10, 4);
+    void* log = (*(void* (**)(void*, int))(p->stateBag)->unk18)(&p->stateBag, 4);
     if (log)
         RefCountImpl_AddRef(log);
     void* unk148 = p->log;

@@ -10,7 +10,7 @@ namespace {
 // Struct_140d9e690_xFFFFFFFFFFFFFFFCull: the fields this code uses; src: SHAPE (1 accesses, class not known)
 struct Struct_140d9e690_xFFFFFFFFFFFFFFFCull {
     unsigned char _pad_0[0x8];
-    unsigned char unk08[0x8];  // 08
+    unsigned char refCount[0x8];  // 08  src: GUESS (medium)
 };
 }
 
@@ -18,7 +18,7 @@ namespace {
 // Struct_140d9e690_state_2: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_140d9e690_state_2 {
     unsigned char _pad_0[0x18];
-    int unk18;  // 18
+    int length;  // 18  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_140d9e690_state_2) == 0x1C, "Struct_140d9e690_state_2 layout");
 }
@@ -36,9 +36,9 @@ namespace {
 // Struct_140d9e690_state: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
 struct Struct_140d9e690_state {
     unsigned char _pad_0[0x18];
-    int unk18;  // 18
+    int length;  // 18  src: GUESS (low)
     unsigned char _pad_1C[0xD4];
-    Struct_140d9e690_state_unkF0* unkF0;  // F0
+    Struct_140d9e690_state_unkF0* stringContext;  // F0  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_140d9e690_state) == 0xF8, "Struct_140d9e690_state layout");
 }
@@ -54,7 +54,7 @@ extern "C" GMemoryHeap* DAT_143275ae0;
 extern "C" int sub_140d9e690(GFxEditTextCharacter* self /* src: GUESS (high) */) {
     Struct_140d9e690_state_2* state = (Struct_140d9e690_state_2*)self->variableName;  // src: GUESS (low)
     unsigned long long savedHandle;  // src: GUESS (low)
-    if (state->unk18) {
+    if (state->length) {
         // Resolve the target through the vtable; a null result skips the refresh.
         state = (Struct_140d9e690_state_2*)((unsigned long long (*)(GFxEditTextCharacter*))(*(const GFxEditTextCharacter_vtbl**)self)->GetASEnvironment_1C)(self);
         Struct_140d9e690_state* target = (Struct_140d9e690_state*)state;  // src: GUESS (low)
@@ -63,7 +63,7 @@ extern "C" int sub_140d9e690(GFxEditTextCharacter* self /* src: GUESS (high) */)
             // Low two bits of the slot value are tag bits, masked off before use.
             unsigned long long entry = (unsigned long long)slotPtr->taggedText & 0xFFFFFFFFFFFFFFFCull;  // src: GUESS (low)
             GASStringNode* newHandle = (GASStringNode*)GASStringManager_CreateStringNode_0a130(  // src: GUESS (low)
-                target->unkF0->StringManager,
+                target->stringContext->StringManager,
                 (char*)(entry + 0xC),
                 *(unsigned long long*)entry & 0x7FFFFFFFFFFFFFFFull);
             ++newHandle->RefCount;
@@ -77,7 +77,7 @@ extern "C" int sub_140d9e690(GFxEditTextCharacter* self /* src: GUESS (high) */)
             if (!refCount)
                 GASStringNode_ReleaseNode((Obj*)newHandle);  // src: GUESS (low)
             // Drop the reference on the saved handle; free it when this was the last one.
-            if (_InterlockedExchangeAdd((volatile long*)&((Struct_140d9e690_xFFFFFFFFFFFFFFFCull*)(savedHandle & 0xFFFFFFFFFFFFFFFCull))->unk08[0], -1) == 1)
+            if (_InterlockedExchangeAdd((volatile long*)&((Struct_140d9e690_xFFFFFFFFFFFFFFFCull*)(savedHandle & 0xFFFFFFFFFFFFFFFCull))->refCount[0], -1) == 1)
                 GMemory_pGlobalHeap->vtbl->Free(GMemory_pGlobalHeap, (void*)(savedHandle & 0xFFFFFFFFFFFFFFFCull));
             return GASEnvironment_SetVariable(target, (const char***)&self->variableName, (unsigned char*)&self->variableValue, 0, true);
         }

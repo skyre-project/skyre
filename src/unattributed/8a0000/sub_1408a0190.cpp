@@ -7,7 +7,7 @@
 namespace {
 // Struct_1408a0190_slot: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_1408a0190_slot {
-    void* unk00;  // 00
+    void* heldRef;  // 00  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_1408a0190_slot) == 0x8, "Struct_1408a0190_slot layout");
 }
@@ -16,12 +16,12 @@ extern "C" CombatProjectileAimController* ReadTaggedObject_55090(BGSLoadGameBuff
 
 extern "C" long long sub_1408a0190(Struct_1408a0190_slot* slot /* src: GUESS (medium) */, BGSLoadGameBuffer* source /* src: GUESS (low) */) {
     long long newObj = (long long)ReadTaggedObject_55090(source);  // src: GUESS (medium)
-    CombatProjectileAimController* oldObj = (CombatProjectileAimController*)slot->unk00;  // src: GUESS (medium)
-    if (slot->unk00 != (void*)newObj) {
+    CombatProjectileAimController* oldObj = (CombatProjectileAimController*)slot->heldRef;  // src: GUESS (medium)
+    if (slot->heldRef != (void*)newObj) {
         // Take a reference on the new object before releasing the old one.
         if (newObj)
             _InterlockedIncrement((volatile long*)(newObj + 8));
-        slot->unk00 = (void*)newObj;
+        slot->heldRef = (void*)newObj;
         if (oldObj) {
             newObj = (long long)(unsigned int)_InterlockedExchangeAdd((volatile long*)&oldObj->_refCount, -1);
             // Last reference dropped: call the object's release virtual (slot 1).

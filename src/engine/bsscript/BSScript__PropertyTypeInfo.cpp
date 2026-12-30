@@ -25,14 +25,14 @@ namespace {
 // Struct_1414d6740_unk00: the fields this code uses; src: SHAPE (2 accesses, class not known)
 struct Struct_1414d6740_unk00 {
     unsigned char _pad_0[0x8];
-    unsigned char unk08[0x8];  // 08
+    unsigned char refCount[0x8];  // 08  src: GUESS (medium)
 };
 }
 namespace {
 // Struct_140383dd0_hiRef: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_140383dd0_hiRef {
     char* unk00;                        // 00
-    int unk08;                          // 08
+    int refCount;                          // 08  src: GUESS (medium)
     unsigned char _pad_C[0x4];
 };
 static_assert(sizeof(Struct_140383dd0_hiRef) == 0x10, "Struct_140383dd0_hiRef layout");
@@ -41,7 +41,7 @@ namespace {
 // Struct_140383dd0_loRef: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_140383dd0_loRef {
     char* unk00;                        // 00
-    int unk08;                          // 08
+    int refCount;                          // 08  src: GUESS (medium)
     unsigned char _pad_C[0x4];
 };
 static_assert(sizeof(Struct_140383dd0_loRef) == 0x10, "Struct_140383dd0_loRef layout");
@@ -113,10 +113,10 @@ void BSScript__PropertyTypeInfo::Destruct_140383dd0() {
     BSFixedString_Release(((Struct_140383dd0_self*)self)->unk38);
     Struct_140383dd0_hiRef* hiRef = (Struct_140383dd0_hiRef*)*(char**)&self->setFunction;  // src: GUESS (low) refcounted member at +0x28
     // Last reference drops: release through the object's vtable slot 0.
-    if (hiRef && _InterlockedExchangeAdd((volatile long*)&hiRef->unk08, -1) == 1)
+    if (hiRef && _InterlockedExchangeAdd((volatile long*)&hiRef->refCount, -1) == 1)
         ((PolymorphicObject*)hiRef)->DeletingDtor(1);
     Struct_140383dd0_loRef* loRef = (Struct_140383dd0_loRef*)*(char**)&self->getFunction;  // src: GUESS (low) refcounted member at +0x20
-    if (loRef && _InterlockedExchangeAdd((volatile long*)&loRef->unk08, -1) == 1)
+    if (loRef && _InterlockedExchangeAdd((volatile long*)&loRef->refCount, -1) == 1)
         ((PolymorphicObject*)loRef)->DeletingDtor(1);
     BSFixedString_Release(&self->propName[0]);
     return BSFixedString_Release(self);
@@ -136,7 +136,7 @@ long long BSScript__PropertyTypeInfo::GetGetFunction(void* handle_slot__p) {
             *(long long*)&handle_slot->ptr = current;
             if (prev_handle) {
                 // Release the previous handle; free it when the count hits zero.
-                current = (unsigned)_InterlockedExchangeAdd((volatile long*)&((Struct_1414d6740_unk00*)prev_handle)->unk08[0], -1);
+                current = (unsigned)_InterlockedExchangeAdd((volatile long*)&((Struct_1414d6740_unk00*)prev_handle)->refCount[0], -1);
                 if ((int)current == 1)
                     return (long long)((PolymorphicObject*)prev_handle)->DeletingDtor(1);
             }
@@ -167,7 +167,7 @@ long long BSScript__PropertyTypeInfo::GetGetFunction(void* handle_slot__p) {
             if (node)
                 _InterlockedIncrement((volatile long*)&node->_refCount);
             handle_slot->ptr = node;
-            if (old_node && _InterlockedExchangeAdd((volatile long*)&((Struct_1414d6740_unk00*)old_node)->unk08[0], -1) == 1)
+            if (old_node && _InterlockedExchangeAdd((volatile long*)&((Struct_1414d6740_unk00*)old_node)->refCount[0], -1) == 1)
                 ((PolymorphicObject*)old_node)->DeletingDtor(1);
         }
         return tag_scope.old;

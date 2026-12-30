@@ -129,9 +129,9 @@ namespace {
 // Struct_140ebe820_self: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_140ebe820_self {
     unsigned char _pad_0[0x38];
-    long long unk38;  // 38
+    long long file;  // 38  src: GUESS (low) (field of BSFile)
     unsigned char _pad_40[0x24];
-    unsigned char unk64[0x4];  // 64  src: SHAPE (embedded object: address only)
+    unsigned char fileName[0x4];  // 64  src: SHAPE (embedded object: address only); name src: GUESS (low) (field of BSFile)
 };
 static_assert(sizeof(Struct_140ebe820_self) == 0x68, "Struct_140ebe820_self layout");
 }
@@ -489,7 +489,7 @@ long long BSFile::GetLastWriteLocalTime(void* outLocalTime__p) {
     SKD_FN(140ebe820);
     Struct_140ebe820_self* self /* src: GUESS (medium) */ = (Struct_140ebe820_self*)this;
     Struct_140ebe820_outLocalTime* outLocalTime /* src: GUESS (medium) */ = (Struct_140ebe820_outLocalTime*)outLocalTime__p;
-    if (self->unk38 == 0) {
+    if (self->file == 0) {
         outLocalTime->unk00 = 0;
         outLocalTime->unk08 = 0;
         return (long long)outLocalTime;  // src: GUESS (low)
@@ -498,7 +498,7 @@ long long BSFile::GetLastWriteLocalTime(void* outLocalTime__p) {
     SYSTEMTIME st;  // src: GUESS (medium)
     FILETIME ft;  // src: GUESS (medium)
     // Path string sits at +0x64; an invalid handle leaves ft uninitialised, as in the original.
-    HANDLE h = FindFirstFileA((LPCSTR)&self->unk64, &fd);  // src: GUESS (medium)
+    HANDLE h = FindFirstFileA((LPCSTR)&self->fileName, &fd);  // src: GUESS (medium)
     ft = (h != INVALID_HANDLE_VALUE) ? fd.ftLastWriteTime : ft;
     FindClose(h);
     FileTimeToSystemTime(&ft, &st);

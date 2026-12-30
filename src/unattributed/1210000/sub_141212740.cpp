@@ -7,8 +7,8 @@ namespace {
 // Struct_141212740_self: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_141212740_self {
     unsigned char _pad_0[0x10];
-    unsigned char unk10[0x10];          // 10  src: SHAPE (embedded object: address only)
-    unsigned char unk20[0x8];           // 20  src: SHAPE (embedded object: address only)
+    unsigned char boundsArray[0x10];          // 10  src: SHAPE (embedded object: address only); name src: GUESS (medium)
+    unsigned char boundsCount[0x8];           // 20  src: SHAPE (embedded object: address only); name src: GUESS (medium)
 };
 static_assert(sizeof(Struct_141212740_self) == 0x28, "Struct_141212740_self layout");
 }
@@ -20,9 +20,9 @@ extern "C" void* DAT_1432309e8;
 
 extern "C" void sub_141212740(Struct_141212740_self* self /* src: GUESS (high) */) {
     try {
-        BSTArray_Clear_12d30(&self->unk10, true);
-        BSTArrayBase_dtor_e0ca0(&self->unk20);
-        BSTArrayHeapAllocator_dtor(&self->unk10);
+        BSTArray_Clear_12d30(&self->boundsArray, true);
+        BSTArrayBase_dtor_e0ca0(&self->boundsCount);
+        BSTArrayHeapAllocator_dtor(&self->boundsArray);
         MovementNavmeshBoundsManager_pInstance = 0;
     } catch (...) {
         throw;

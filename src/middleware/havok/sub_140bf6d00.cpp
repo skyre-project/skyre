@@ -6,9 +6,9 @@
 namespace {
 // Struct_140bf6d00_p: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
 struct Struct_140bf6d00_p {
-    void* unk00;                        // 00
-    int unk08;                          // 08
-    int unk0C;                          // 0C
+    void* elements;                        // 00  src: GUESS (medium)
+    int elementCount;                          // 08  src: GUESS (medium)
+    int capacityAndFlags;                          // 0C  src: GUESS (medium)
     unsigned int numRows;                 // 10  src: GUESS (low)
     unsigned int numCols;                 // 14  src: GUESS (low)
 };
@@ -24,7 +24,7 @@ struct Opaque_140bf6d00_a4;  // src: SHAPE (opaque placeholder: the pointer is o
 extern "C" void sub_140bf6d00(Struct_140bf6d00_p* self, unsigned int numRows, unsigned int numCols, Opaque_140bf6d00_a4* packed /* src: GUESS (medium) */) {
     Struct_140bf6d00_p* p = self;
     if (numCols != p->numCols || numRows != p->numRows) {
-        int capacity = p->unk0C & 0x3FFFFFFF;
+        int capacity = p->capacityAndFlags & 0x3FFFFFFF;
         int unk08 = (int)numCols * (((int)(numRows + 3)) >> 2);
         if (capacity < unk08) {
             int doubledCapacity = 2 * capacity;
@@ -33,9 +33,9 @@ extern "C" void sub_140bf6d00(Struct_140bf6d00_p* self, unsigned int numRows, un
                 newCapacity = doubledCapacity;
             hkArrayUtil_reserve((void***)hkContainerHeapAllocator_s_alloc, (ArrData*)self, newCapacity, 0x10);
         }
-        p->unk08 = unk08;
+        p->elementCount = unk08;
         p->numRows = numRows;
         p->numCols = numCols;
     }
-    hkMatrixNm_setElements(numRows, numCols, packed, self->unk00);
+    hkMatrixNm_setElements(numRows, numCols, packed, self->elements);
 }

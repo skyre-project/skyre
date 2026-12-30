@@ -11,7 +11,7 @@ namespace {
 // Struct_14098fb90_result: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_14098fb90_result {
     unsigned char _pad_0[0x10];
-    unsigned int unk10;  // 10
+    unsigned int saveCount;  // 10  src: GUESS (medium)
     unsigned char _pad_14[0x4];
 };
 static_assert(sizeof(Struct_14098fb90_result) == 0x18, "Struct_14098fb90_result layout");
@@ -21,7 +21,7 @@ namespace {
 // Struct_14098fb90_v6: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_14098fb90_v6 {
     unsigned char _pad_0[0x10];
-    unsigned int unk10;  // 10
+    unsigned int saveCount;  // 10  src: GUESS (medium)
     unsigned char _pad_14[0x4];
 };
 static_assert(sizeof(Struct_14098fb90_v6) == 0x18, "Struct_14098fb90_v6 layout");
@@ -47,7 +47,7 @@ extern "C" long long sub_14098fb90(UISaveLoadManager* self, Struct_14098f170* mo
         GFxValue_ObjectInterface_RemoveElements(self->entryList.objectInterface, (char*)self->entryList.value, 0u, -1);
         unsigned index = 0;
         Struct_14098fb90_result* result = (Struct_14098fb90_result*)BGSSaveLoadManager_GetSaveFileList(pSaveLoadManager);
-        if (result->unk10) {
+        if (result->saveCount) {
             do {
                 Out8 s;
                 s.a = 0;
@@ -58,12 +58,12 @@ extern "C" long long sub_14098fb90(UISaveLoadManager* self, Struct_14098f170* mo
                     GFxValue_ObjectInterface_ObjectRelease((void*)s.a, (char*)&s, (int*)s.c);
                 ++index;
                 result = (Struct_14098fb90_result*)BGSSaveLoadManager_GetSaveFileList(pSaveLoadManager);
-            } while (index < result->unk10);
+            } while (index < result->saveCount);
         }
         *(unsigned char*)&self->loadingSaves = 1;
         return (long long)result;
     } else {
         Struct_14098fb90_v6* saveLoadData = (Struct_14098fb90_v6*)BGSSaveLoadManager_GetSaveFileList(pSaveLoadManager);
-        return SendSaveLoadBatchCompleteEvent(movieObject, true, *(unsigned int*)&self->nextSaveIndex, saveLoadData->unk10);
+        return SendSaveLoadBatchCompleteEvent(movieObject, true, *(unsigned int*)&self->nextSaveIndex, saveLoadData->saveCount);
     }
 }

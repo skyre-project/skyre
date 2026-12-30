@@ -13,7 +13,7 @@ static_assert(sizeof(Struct_1415e21f0_found) == 0xE0, "Struct_1415e21f0_found la
 namespace {
 // Struct_1415e21f0_nameRef: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_1415e21f0_nameRef {
-    void* unk00;  // 00
+    void* name;  // 00  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_1415e21f0_nameRef) == 0x8, "Struct_1415e21f0_nameRef layout");
 }
@@ -23,7 +23,7 @@ struct Opaque_1415e21f0_ctx;
 extern "C" unsigned long long FindMarketplaceItem(const void* name);  // 1415e2970
 
 extern "C" unsigned long long sub_1415e21f0(Opaque_1415e21f0_ctx* ctx /* src: GUESS (low) */, Struct_1415e21f0_nameRef* nameRef /* src: GUESS (medium) */, int clearWord /* src: GUESS (medium) */) {
-    Struct_1415e21f0_found* found = (Struct_1415e21f0_found*)FindMarketplaceItem(*(const char***)nameRef->unk00);  // src: GUESS (medium)
+    Struct_1415e21f0_found* found = (Struct_1415e21f0_found*)FindMarketplaceItem(*(const char***)nameRef->name);  // src: GUESS (medium)
     if (found) {
         // flag at +0xde: word cleared when clearWord is set, otherwise byte set to 1
         if (clearWord)

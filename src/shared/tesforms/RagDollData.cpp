@@ -141,9 +141,9 @@ namespace {
 // Struct_14024b4e0_rec: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
 struct Struct_14024b4e0_rec {
     unsigned char _pad_0[0x118];
-    void* unk118;  // 118
+    void* children;  // 118  src: GUESS (medium)
     unsigned char _pad_120[0x2];
-    short unk122;  // 122
+    short childCount;  // 122  src: GUESS (medium)
     unsigned char _pad_124[0x4];
 };
 static_assert(sizeof(Struct_14024b4e0_rec) == 0x128, "Struct_14024b4e0_rec layout");
@@ -467,7 +467,7 @@ struct Tmp {
 namespace {
 // Struct_14024c2d0_holder: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_14024c2d0_holder {
-    void* unk00;  // 00
+    void* firstChild;  // 00  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_14024c2d0_holder) == 0x8, "Struct_14024c2d0_holder layout");
 }
@@ -475,9 +475,9 @@ namespace {
 // Struct_14024c2d0_base: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
 struct Struct_14024c2d0_base {
     unsigned char _pad_0[0x118];
-    void* unk118;  // 118
+    void* children;  // 118  src: GUESS (medium)
     unsigned char _pad_120[0x2];
-    unsigned short unk122;  // 122
+    unsigned short childCount;  // 122  src: GUESS (medium)
     unsigned char _pad_124[0x4];
 };
 static_assert(sizeof(Struct_14024c2d0_base) == 0x128, "Struct_14024c2d0_base layout");
@@ -629,9 +629,9 @@ bool RagDollData::UpdateDataFromReference(Character* refObj /* src: GUESS (mediu
                 chainObj = (void**)((void* (*)(void*))(*(const Character_vtbl**)refObj)->Get3D2)(refObj);  // class: GUESS (confidence: medium) (read, not recorded)
                 if (chainObj != nullptr) {
                     Struct_14024b4e0_rec* rec = (Struct_14024b4e0_rec*)((void* (*)(void*))(*(void***)chainObj)[0x18 / 8])(chainObj);
-                    if (rec != nullptr && rec->unk122 != 0 &&
-                        *(void**)(rec->unk118) != nullptr) {
-                        NiMatrix3_ToEulerAnglesXYZ(*(char**)(rec->unk118) + 0x48, &state->bip01Rot, &state->bip01RotY,
+                    if (rec != nullptr && rec->childCount != 0 &&
+                        *(void**)(rec->children) != nullptr) {
+                        NiMatrix3_ToEulerAnglesXYZ(*(char**)(rec->children) + 0x48, &state->bip01Rot, &state->bip01RotY,
                                                    &state->bip01RotZ);
                     }
                 }
@@ -968,10 +968,10 @@ void RagDollData::UpdateRagDollDataFromBip01Node(TESObjectREFR* apRef /* name sr
     Struct_14024c2d0_base* base = (Struct_14024c2d0_base*)node->AsNode();  // src: GUESS (low)
     if (!base)
         return;
-    if (base->unk122 == 0)
+    if (base->childCount == 0)
         return;
-    Struct_14024c2d0_holder* holder = (Struct_14024c2d0_holder*)base->unk118;  // src: GUESS (low)
-    char* target = (char*)holder->unk00;  // src: GUESS (low)
+    Struct_14024c2d0_holder* holder = (Struct_14024c2d0_holder*)base->children;  // src: GUESS (low)
+    char* target = (char*)holder->firstChild;  // src: GUESS (low)
     if (!target)
         return;
     // sub_140eddc30 is MatrixToEulerAngles (per known-name list)

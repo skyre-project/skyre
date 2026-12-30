@@ -31,7 +31,7 @@ namespace {
 // Struct_141551f10_data: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_141551f10_data {
     unsigned char _pad_0[0x8];
-    void* unk08;  // 08
+    void* secondParam;  // 08  src: GUESS (low)
 };
 static_assert(sizeof(Struct_141551f10_data) == 0x10, "Struct_141551f10_data layout");
 }
@@ -120,12 +120,12 @@ ImageSpaceEffectDepthOfField* ImageSpaceEffectDepthOfField::DeletingDtor(unsigne
     if (slot8) {
         ((PolymorphicObject*)slot8)->DeletingDtor(1);
         if (this->effectParams.freeIdx > 1) {
-            if (((Struct_141551f10_data*)this->effectParams.data)->unk08)
+            if (((Struct_141551f10_data*)this->effectParams.data)->secondParam)
                 this->effectParams.size += 0xffff;
         } else {
             this->effectParams.freeIdx = 2;
         }
-        ((Struct_141551f10_data*)this->effectParams.data)->unk08 = 0;
+        ((Struct_141551f10_data*)this->effectParams.data)->secondParam = 0;
         owner = (Struct_14153d860*)this->effectParams.data;
     }
     if (owner->unk00) {

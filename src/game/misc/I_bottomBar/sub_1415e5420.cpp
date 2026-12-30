@@ -15,7 +15,7 @@ namespace {
 // Struct_1415e5420_form: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
 struct Struct_1415e5420_form {
     unsigned char _pad_0[0x50];
-    int unk50;  // 50
+    int entryType;  // 50  src: GUESS (low)
     unsigned char _pad_54[0x14];
     void* nameHolder;  // 68  src: GUESS (low)
 };
@@ -28,7 +28,7 @@ struct Struct_1415e5420_nameHolder {
     unsigned char _pad_0[0x58];
     void* formName;  // 58  src: GUESS (low)
     unsigned char _pad_60[0x10];
-    unsigned long long unk70;  // 70
+    unsigned long long nameCapacity;  // 70  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_1415e5420_nameHolder) == 0x78, "Struct_1415e5420_nameHolder layout");
 }
@@ -39,7 +39,7 @@ struct Struct_1415e5420_self {
     unsigned char _pad_0[0x78];
     void* entryLists;  // 78  src: GUESS (low)
     unsigned char _pad_80[0x8];
-    unsigned int unk88;  // 88
+    unsigned int listCount;  // 88  src: GUESS (medium)
     unsigned char _pad_8C[0x4];
 };
 static_assert(sizeof(Struct_1415e5420_self) == 0x90, "Struct_1415e5420_self layout");
@@ -50,7 +50,7 @@ extern "C" char DAT_141b58020[];
 extern "C" char sub_1415e5420(Struct_1415e5420_self* self, const char* name /* src: GUESS (high) */) {
     unsigned int listIndex = 0;  // src: GUESS (medium)
     unsigned int entryIndex = 0;  // src: GUESS (medium)
-    if (!self->unk88) return 0;
+    if (!self->listCount) return 0;
     for (;;) {
         char** entryLists = (char**)self->entryLists;  // src: GUESS (medium)
         entryIndex = 0;
@@ -60,12 +60,12 @@ extern "C" char sub_1415e5420(Struct_1415e5420_self* self, const char* name /* s
                 Struct_1415e5420_formSlot* formSlot = (Struct_1415e5420_formSlot*)(*(void* (**)(void*, unsigned int))(*(char**)entry + 0xe0))(entry, entryIndex);  // src: GUESS (medium)
                 if (formSlot) {
                     Struct_1415e5420_form* form = (Struct_1415e5420_form*)formSlot->form;  // src: GUESS (medium)
-                    if (form && form->unk50 == 1) {
+                    if (form && form->entryType == 1) {
                         Struct_1415e5420_nameHolder* nameHolder = (Struct_1415e5420_nameHolder*)form->nameHolder;  // src: GUESS (medium)
                         const char* formName;  // src: GUESS (medium)
                         if (nameHolder) {
                             formName = (char*)&nameHolder->formName;
-                            if (nameHolder->unk70 >= 0x10)
+                            if (nameHolder->nameCapacity >= 0x10)
                                 formName = (const char*)nameHolder->formName;
                         } else {
                             formName = str_Empty_19;
@@ -77,7 +77,7 @@ extern "C" char sub_1415e5420(Struct_1415e5420_self* self, const char* name /* s
                 if (++entryIndex >= (unsigned int)((*(long long*)(entryLists[listIndex] + 0x60) - *(long long*)(entryLists[listIndex] + 0x58)) >> 3)) break;
             }
         }
-        if (++listIndex >= self->unk88) return 0;
+        if (++listIndex >= self->listCount) return 0;
     }
 found: {
     char* target = (((char**)self->entryLists))[listIndex];  // src: GUESS (medium)

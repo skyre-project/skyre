@@ -7,9 +7,9 @@
 namespace {
 // Struct_1406b57f0_self: the fields this code uses; src: SHAPE (3 accesses, class not known)
 struct Struct_1406b57f0_self {
-    float unk00;                        // 00
-    int unk04;                          // 04
-    int unk08;                          // 08
+    float x;                        // 00  src: GUESS (medium)
+    int y;                          // 04  src: GUESS (medium)
+    int z;                          // 08  src: GUESS (medium)
     unsigned char _pad_C[0x6C];         // 0C
 };
 }
@@ -18,17 +18,17 @@ namespace {
 // Struct_1406b57f0_outVec: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_1406b57f0_outVec {
     unsigned char _pad_0[0x4];
-    int unk04;                          // 04
+    int y;                          // 04  src: GUESS (medium)
     int thirdWord;                          // 08  src: GUESS (low)
 };
 static_assert(sizeof(Struct_1406b57f0_outVec) == 0xC, "Struct_1406b57f0_outVec layout");
 }
 extern "C" float DAT_1417ed6a8;
 extern "C" int sub_1406b57f0(ActorState* self /* src: GUESS (low) */, Struct_1406b57f0_outVec* outVec /* src: GUESS (medium) */) {
-    float firstFloat = ((Struct_1406b57f0_self*)self)[-1].unk00;  // src: GUESS (medium)
+    float firstFloat = ((Struct_1406b57f0_self*)self)[-1].x;  // src: GUESS (medium)
     ((float*)outVec)[0] = firstFloat;
-    outVec->unk04 = ((Struct_1406b57f0_self*)self)[-1].unk04;
-    int thirdWord = ((Struct_1406b57f0_self*)self)[-1].unk08;  // src: GUESS (medium)  // raw bits, copied unchanged
+    outVec->y = ((Struct_1406b57f0_self*)self)[-1].y;
+    int thirdWord = ((Struct_1406b57f0_self*)self)[-1].z;  // src: GUESS (medium)  // raw bits, copied unchanged
     outVec->thirdWord = thirdWord;
     if (!(firstFloat != kFloat_Max)) *(int*)outVec = 0;  // FLT_MAX sentinel -> clear
     return thirdWord;  // src: GUESS (low)

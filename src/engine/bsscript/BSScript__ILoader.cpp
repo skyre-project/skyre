@@ -9,7 +9,7 @@ namespace {
 // Struct_1409eceb0_refCounted: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_1409eceb0_refCounted {
     char* unk00;                        // 00
-    int unk08;                          // 08
+    int refCount;                          // 08  src: GUESS (medium)
     unsigned char _pad_C[0x4];
 };
 static_assert(sizeof(Struct_1409eceb0_refCounted) == 0x10, "Struct_1409eceb0_refCounted layout");
@@ -19,8 +19,8 @@ namespace {
 // Struct_1409eceb0_this: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_1409eceb0_this {
     unsigned char _pad_0[0x10];
-    char* unk10;                        // 10
-    unsigned char unk18[0x8];           // 18  src: SHAPE (embedded object: address only)
+    char* heldRef;                        // 10  src: GUESS (medium)
+    unsigned char stringTable[0x8];           // 18  src: SHAPE (embedded object: address only); name src: GUESS (medium)
 };
 static_assert(sizeof(Struct_1409eceb0_this) == 0x20, "Struct_1409eceb0_this layout");
 }
@@ -33,10 +33,10 @@ extern "C" void operator_delete_sized(void* block, unsigned long long size);  //
 // sub_1409eceb0: ILoader-style dtor: member dtor at +0x18, release refcounted +0x10, set vptr, return vptr.
 void* BSScript__ILoader::Destruct_1409eceb0() {
     SKD_FN(1409eceb0);
-    CompiledScriptLoader_StringTable_dtor(((Struct_1409eceb0_this*)this)->unk18);
-    Struct_1409eceb0_refCounted* refCounted = (Struct_1409eceb0_refCounted*)((Struct_1409eceb0_this*)this)->unk10;  // src: GUESS (medium) (refcounted member at +0x10)
+    CompiledScriptLoader_StringTable_dtor(((Struct_1409eceb0_this*)this)->stringTable);
+    Struct_1409eceb0_refCounted* refCounted = (Struct_1409eceb0_refCounted*)((Struct_1409eceb0_this*)this)->heldRef;  // src: GUESS (medium) (refcounted member at +0x10)
     // Drop one reference; the last owner calls vtable slot 0 (destructor).
-    if (refCounted && _InterlockedExchangeAdd((volatile long*)&refCounted->unk08, -1) == 1)
+    if (refCounted && _InterlockedExchangeAdd((volatile long*)&refCounted->refCount, -1) == 1)
         ((PolymorphicObject*)refCounted)->DeletingDtor(1);
     *(void**)this = BSScript_ILoader_vftable;
     return BSScript_ILoader_vftable;

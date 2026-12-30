@@ -15,7 +15,7 @@ namespace {
 // Struct_1410e0580_cp: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_1410e0580_cp {
     unsigned char _pad_0[0x10];
-    unsigned char unk10[0x8];  // 10  src: SHAPE (embedded object: address only)
+    unsigned char normal[0x8];  // 10  src: SHAPE (embedded object: address only); name src: GUESS (medium)
 };
 static_assert(sizeof(Struct_1410e0580_cp) == 0x18, "Struct_1410e0580_cp layout");
 }
@@ -24,8 +24,8 @@ namespace {
 // Struct_1410e0580_ev: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
 struct Struct_1410e0580_ev {
     unsigned char _pad_0[0x18];
-    void* unk18;                        // 18
-    void* unk20;                        // 20
+    void* collidableA;                        // 18  src: GUESS (medium)
+    void* collidableB;                        // 20  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_1410e0580_ev) == 0x28, "Struct_1410e0580_ev layout");
 }
@@ -58,8 +58,8 @@ __forceinline char* bodyOf(char* c) {
 
 extern "C" void sub_1410e0580(void* a1, ahkpWorld* a2, hkpCharacterRigidBody* charBody /* src: GUESS (medium) */, char** entryRef /* src: GUESS (medium) */, void** contactMgr /* src: GUESS (medium) */, U16Array* pointIds /* src: GUESS (medium) */) {
     Struct_1410e0580_ev* ev = (Struct_1410e0580_ev*)*entryRef;
-    char* cA = (char*)ev->unk18;
-    char* cB = (char*)ev->unk20;
+    char* cA = (char*)ev->collidableA;
+    char* cB = (char*)ev->collidableB;
     char* bodyA = cA[0x28] == 1 ? cA + (signed char)cA[0x20] : 0;
     hkpRigidBody* self = charBody->character;
     __m128 scale;
@@ -79,7 +79,7 @@ extern "C" void sub_1410e0580(void* a1, ahkpWorld* a2, hkpCharacterRigidBody* ch
         long long n = pointIds->size;
         for (long long i = 0; i < n; ++i) {
             Struct_1410e0580_cp* cp = (Struct_1410e0580_cp*)(*(char* (**)(void*, unsigned int))(*(char**)contactMgr + 0x58))(contactMgr, pointIds->data[i]);
-            sum = _mm_add_ps(sum, *(__m128*)&cp->unk10);
+            sum = _mm_add_ps(sum, *(__m128*)&cp->normal);
         }
         sum = _mm_mul_ps(sum, scale);
         float s = bhkRigidBody_GetInverseMass((char*)&charBody->character->motion);

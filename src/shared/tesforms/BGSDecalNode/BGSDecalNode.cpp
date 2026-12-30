@@ -39,9 +39,9 @@ namespace {
 struct Struct_1402039d0_decal {
     Struct_1402039d0_unk00* unk00;  // 00
     unsigned char _pad_8[0x20];
-    unsigned int unk28;  // 28
+    unsigned int decalKey;  // 28  src: GUESS (low)
     unsigned char _pad_2C[0x144];
-    void* unk170;  // 170
+    void* parentNode;  // 170  src: GUESS (low)
 };
 static_assert(sizeof(Struct_1402039d0_decal) == 0x178, "Struct_1402039d0_decal layout");
 }
@@ -247,11 +247,11 @@ BGSDecalNode* BGSDecalNode::DeletingDtor(unsigned int freeSelf /* src: GUESS (me
                 bool isExpectedType = (*(void* (**)(void*))(decal->unk00)->unk10)(decal) == (void*)BSTempEffectSimpleDecal_ms_RTTI;  // src: GUESS (low)
                 decal = (Struct_1402039d0_decal*)*cur;
                 if (isExpectedType) {
-                    decal->unk170 = 0;
+                    decal->parentNode = 0;
                     decal = (Struct_1402039d0_decal*)*cur;
                 }
             }
-            BSTempEffect_RemoveDecal((long long**)&handle, decal->unk28);
+            BSTempEffect_RemoveDecal((long long**)&handle, decal->decalKey);
             ++cur;
             NiRefObject* ref = handle;  // src: GUESS (medium)
             if (ref && _InterlockedExchangeAdd((volatile long*)&ref->_refCount, -1) == 1)

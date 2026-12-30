@@ -6,7 +6,7 @@ namespace {
 // Struct_140b883d0_v: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_140b883d0_v {
     unsigned char _pad_0[0x30];
-    char* unk30;  // 30
+    char* wrappedData;  // 30  src: GUESS (medium)
     unsigned char _pad_38[0x8];
     unsigned char unk40[0x60];          // 40  src: SHAPE (embedded object: address only)
     unsigned char unkA0[0x8];           // A0  src: SHAPE (embedded object: address only)
@@ -33,7 +33,7 @@ extern "C" char* sub_140b883d0(char* self /* src: GUESS (high) */) {
         case 14:
             return (char*)&v->unkA0;
         case 12:
-            v = (Struct_140b883d0_v*)v->unk30;
+            v = (Struct_140b883d0_v*)v->wrappedData;
             break;
         case 13:
             v = (Struct_140b883d0_v*)hkpMalleableConstraintData_GetConstraintData((char*)v);

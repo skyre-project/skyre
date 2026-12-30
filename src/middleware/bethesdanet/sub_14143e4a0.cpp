@@ -22,7 +22,7 @@ static_assert(sizeof(Struct_14143e4a0_state) == 0x2C8, "Struct_14143e4a0_state l
 // Struct_14143e4a0_owner: the part of the owner this function reads; src: SHAPE (unk<offset>)
 struct Struct_14143e4a0_owner {
     unsigned char _pad_0[0x23028];
-    Struct_14143e4a0_state* state;  // 23028
+    Struct_14143e4a0_state* callback;  // 23028  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_14143e4a0_owner) == 0x23030, "Struct_14143e4a0_owner layout");
 }
@@ -32,7 +32,7 @@ static_assert(sizeof(Struct_14143e4a0_owner) == 0x23030, "Struct_14143e4a0_owner
 extern "C" void FixedString_Append_28a50(Struct_14143e4a0_text* self, const char* text);  // 141328a50
 
 extern "C" void sub_14143e4a0(Struct_14143e4a0_owner* owner /* src: GUESS (high) */, const char* text /* src: GUESS (high) */) {
-    Struct_14143e4a0_state* state = owner->state;
+    Struct_14143e4a0_state* state = owner->callback;
     if (state->text.length != 0)
         return;
     Struct_14143e4a0_text* target = &state->text;

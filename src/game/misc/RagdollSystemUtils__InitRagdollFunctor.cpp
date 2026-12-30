@@ -12,7 +12,7 @@ static_assert(sizeof(Struct_1405560b0_obj) == 0x8, "Struct_1405560b0_obj layout"
 namespace {
 // Struct_1405560b0_pp: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_1405560b0_pp {
-    void** unk00;  // 00
+    void** graph;  // 00  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_1405560b0_pp) == 0x8, "Struct_1405560b0_pp layout");
 }
@@ -23,8 +23,8 @@ int RagdollSystemUtils__InitRagdollFunctor::sub_1405560b0(void* aspGraph__p) {
     SKD_FN(1405560b0);
     unsigned char* done_flag /* src: GUESS (low) */ = (unsigned char*)this;
     Struct_1405560b0_pp* aspGraph /* name src: FO4_PDB */ = (Struct_1405560b0_pp*)aspGraph__p;
-    if (aspGraph->unk00 != nullptr) {
-        Struct_1405560b0_obj* obj = (Struct_1405560b0_obj*)aspGraph->unk00;  // src: GUESS (medium)
+    if (aspGraph->graph != nullptr) {
+        Struct_1405560b0_obj* obj = (Struct_1405560b0_obj*)aspGraph->graph;  // src: GUESS (medium)
         // Slot 0x38 / 8 = 7 of the object's vtable; no header shown for the class.
         ((void (*)(void*))((void**)obj->unk00)[0x38 / 8])(obj);
         *done_flag = 1;

@@ -6,10 +6,10 @@
 namespace {
 // Struct_140a91700_v3: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
 struct Struct_140a91700_v3 {
-    void* unk00;  // 00
+    void* chars;  // 00  src: GUESS (medium)
     unsigned char _pad_8[0x8];
-    unsigned long long unk10;           // 10
-    unsigned long long unk18;           // 18
+    unsigned long long length;           // 10  src: GUESS (medium)
+    unsigned long long capacity;           // 18  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_140a91700_v3) == 0x20, "Struct_140a91700_v3 layout");
 }
@@ -32,15 +32,15 @@ extern "C" unsigned long long* sub_140a91700(Json__StyledWriter* self /* src: GU
     Json_StyledWriter_writeCommentBeforeValue(self, valueRef);
     Json_StyledWriter_writeValue(self, valueRef);
     Json_StyledWriter_writeCommentAfterValueOnSameLine(self, valueRef);
-    unsigned long long unk18 = unk20->unk18;
-    unsigned long long unk10 = unk20->unk10;
+    unsigned long long unk18 = unk20->capacity;
+    unsigned long long unk10 = unk20->length;
     if (unk18 == unk10) {
         std_string_Reallocate_grow_by_append(unk20, 1u, 0, Table_Scaleform_Render_Text_StyledText_ParseHtmlImpl_wchar_t, 1);
     } else {
-        unk20->unk10 = unk10 + 1;
+        unk20->length = unk10 + 1;
         char* unk00 = (char*)unk20;
         if (unk18 >= 0x10)
-            unk00 = (char*)unk20->unk00;
+            unk00 = (char*)unk20->chars;
         char* insertPos = unk00 + unk10;
         crt_memmove(insertPos, Table_Scaleform_Render_Text_StyledText_ParseHtmlImpl_wchar_t, 1);
         insertPos[1] = 0;

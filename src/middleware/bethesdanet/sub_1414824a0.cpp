@@ -8,8 +8,8 @@ namespace {
 struct Struct_1414824a0_self {
     void* unk00;  // 00
     unsigned char _pad_8[0x20];
-    void* unk28;                        // 28
-    unsigned char unk30[0x8];           // 30  src: SHAPE (embedded object: address only)
+    void* resource;                        // 28  src: GUESS (medium)
+    unsigned char deleter[0x8];           // 30  src: SHAPE (embedded object: address only); name src: GUESS (medium)
 };
 static_assert(sizeof(Struct_1414824a0_self) == 0x38, "Struct_1414824a0_self layout");
 }
@@ -20,10 +20,10 @@ extern "C" void operator_delete_sized();  // 1415a743c
 
 extern "C" void* sub_1414824a0(Struct_1414824a0_self* self, char flags /* src: GUESS (medium) */) {
     *(void**)self = bnet_BaseCallbackJob_SecureSocket_vftable;
-    void (*fn)(void*) = *(void (**)(void*))(&self->unk30);
+    void (*fn)(void*) = *(void (**)(void*))(&self->deleter);
     if (fn)
-        fn(self->unk28);
-    self->unk28 = nullptr;
+        fn(self->resource);
+    self->resource = nullptr;
     *(void**)self = bnet_Job_vftable;
     if ((flags & 1) != 0)
         ((void (*)(void*, unsigned int))operator_delete_sized)(self, 0x40);

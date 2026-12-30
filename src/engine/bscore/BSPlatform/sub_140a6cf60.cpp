@@ -8,9 +8,9 @@ namespace {
 // Struct_140a6cf60_record: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_140a6cf60_record {
     unsigned char _pad_0[0x50];
-    void* unk50;  // 50
+    void* files;  // 50  src: GUESS (medium)
     unsigned char _pad_58[0x8];
-    unsigned int unk60;  // 60
+    unsigned int fileCount;  // 60  src: GUESS (medium)
     unsigned char _pad_64[0x4];
 };
 static_assert(sizeof(Struct_140a6cf60_record) == 0x68, "Struct_140a6cf60_record layout");
@@ -26,16 +26,16 @@ extern "C" void sub_140a6cf60(Struct_140a6eb30* self /* src: GUESS (medium) */, 
         do {
             unsigned int nameIndex = 0;  // src: GUESS (medium)
             Struct_140a6cf60_record* record = (Struct_140a6cf60_record*)((char*)self->entries + ((uint64_t)recordIndex << 7));  // src: GUESS (medium)
-            if (record->unk60) {
+            if (record->fileCount) {
                 do {
                     // first name in the record's list that matches wins; stop scanning this record
-                    if (!_stricmp(((const char**)record->unk50)[nameIndex], name)) {
+                    if (!_stricmp(((const char**)record->files)[nameIndex], name)) {
                         BSTArray_RemoveRange_74b70(&self->entries, recordIndex, 1);
                         ++matchCount;
                         break;
                     }
                     nameIndex = nameIndex + 1;
-                } while (nameIndex < record->unk60);
+                } while (nameIndex < record->fileCount);
             }
             ++recordIndex;
         } while (recordIndex < self->entryCount);

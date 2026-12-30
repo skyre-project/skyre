@@ -11,7 +11,7 @@ namespace {
 // Struct_1409b16c0_oldValue: the fields this code uses; src: SHAPE (1 accesses, class not known)
 struct Struct_1409b16c0_oldValue {
     unsigned char _pad_0[0x8];
-    unsigned char unk08[0x8];  // 08
+    unsigned char refCount[0x8];  // 08  src: GUESS (medium)
 };
 }
 
@@ -19,7 +19,7 @@ namespace {
 // Struct_1409b16c0_newValue: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_1409b16c0_newValue {
     unsigned char _pad_0[0x8];
-    int unk08;  // 08
+    int refCount;  // 08  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_1409b16c0_newValue) == 0xC, "Struct_1409b16c0_newValue layout");
 }
@@ -31,8 +31,8 @@ struct Struct_1409b16c0_entry;
 namespace {
 // Struct_1409b16c0_entry: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_1409b16c0_entry {
-    unsigned long long unk00;           // 00
-    void* unk08;                        // 08
+    unsigned long long key;           // 00  src: GUESS (medium)
+    void* mappedValue;                        // 08  src: GUESS (medium)
     Struct_1409b16c0_entry* next;      // 10  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_1409b16c0_entry) == 0x18, "Struct_1409b16c0_entry layout");
@@ -51,16 +51,16 @@ extern "C" bool sub_1409b16c0(clib::BSTScatterTable* self /* src: GUESS (medium)
         Struct_1409b16c0_entry* entry = &((Struct_1409b16c0_entry*)buckets)[idx];  // src: GUESS (medium)
         if (entry->next) {
             for (;;) {
-                if (entry->unk00 == (unsigned long long)key->tag.data) {
-                    Struct_1409b16c0_newValue* newValue = (Struct_1409b16c0_newValue*)entry->unk08;  // src: GUESS (medium)
+                if (entry->key == (unsigned long long)key->tag.data) {
+                    Struct_1409b16c0_newValue* newValue = (Struct_1409b16c0_newValue*)entry->mappedValue;  // src: GUESS (medium)
                     long long oldValue = *outValue;  // src: GUESS (medium)
                     if ((long long)newValue != oldValue) {
                         // take a reference on the new value, release the old one
                         if (newValue)
-                            _InterlockedIncrement((volatile long*)&newValue->unk08);
+                            _InterlockedIncrement((volatile long*)&newValue->refCount);
                         *outValue = (long long)newValue;
                         if (oldValue) {
-                            if (!_InterlockedDecrement((volatile long*)&((Struct_1409b16c0_oldValue*)oldValue)->unk08[0]))
+                            if (!_InterlockedDecrement((volatile long*)&((Struct_1409b16c0_oldValue*)oldValue)->refCount[0]))
                                 ((PolymorphicObject*)oldValue)->DeletingDtor(1);
                         }
                     }

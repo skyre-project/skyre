@@ -8,9 +8,9 @@ namespace {
 // Struct_1413ff420_a2: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_1413ff420_a2 {
     unsigned char _pad_0[0x48];
-    unsigned char unk48[0x48];          // 48  src: SHAPE (embedded object: address only)
-    unsigned char unk90[0x8];           // 90  src: SHAPE (embedded object: address only)
-    unsigned char unk98[0x8];           // 98  src: SHAPE (embedded object: address only)
+    unsigned char noteIdClient[0x48];          // 48  src: SHAPE (embedded object: address only); name src: GUESS (medium)
+    unsigned char loadOrder[0x8];           // 90  src: SHAPE (embedded object: address only); name src: GUESS (medium)
+    unsigned char contentId[0x8];           // 98  src: SHAPE (embedded object: address only); name src: GUESS (medium)
 };
 static_assert(sizeof(Struct_1413ff420_a2) == 0xA0, "Struct_1413ff420_a2 layout");
 }
@@ -51,8 +51,8 @@ extern "C" void sub_1413ff420(void* object /* src: GUESS (low) */, Struct_1413ff
     versionContext[2] = error;
     versionContext[3] = request;
     if (bnet_Json_ReadString_Required((unsigned long long*)&v6, (unsigned long long)str_ContentId,
-                                      (unsigned long long)&version->unk98, 0, 0) &&
-        ReadJsonUInt64(versionContext, str_loadOrder, &version->unk90, 0, 0)) {
+                                      (unsigned long long)&version->contentId, 0, 0) &&
+        ReadJsonUInt64(versionContext, str_loadOrder, &version->loadOrder, 0, 0)) {
         v6 = nullptr;
         curObject = 0;
         if (!((unsigned (*)(void*, void*, unsigned long long*))bnet_JsonNode_ReadStringView)(object, str_noteIdServer, (unsigned long long*)&v6))
@@ -60,6 +60,6 @@ extern "C" void sub_1413ff420(void* object /* src: GUESS (low) */, Struct_1413ff
         v6 = nullptr;
         curObject = 0;
         if (!((unsigned (*)(void*, void*, unsigned long long*))bnet_JsonNode_ReadStringView)(object, str_noteIdClient, (unsigned long long*)&v6))
-            UnescapeJsonText_bf730(&v6, &version->unk48);
+            UnescapeJsonText_bf730(&v6, &version->noteIdClient);
     }
 }

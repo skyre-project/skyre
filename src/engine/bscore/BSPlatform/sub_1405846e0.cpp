@@ -5,7 +5,7 @@ namespace {
 // Struct_1405846e0_next: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_1405846e0_next {
     unsigned char _pad_0[0x40];
-    long long unk40;  // 40
+    long long next;  // 40  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_1405846e0_next) == 0x48, "Struct_1405846e0_next layout");
 }
@@ -33,7 +33,7 @@ extern "C" long long sub_1405846e0(Struct_1405846e0_node* node /* src: GUESS (me
     if (*head) {
         while (next != (long long)node) {
             prev = (Struct_1405846e0_node*)next;
-            next = ((Struct_1405846e0_next*)next)->unk40;
+            next = ((Struct_1405846e0_next*)next)->next;
             if (!next)
                 return next;  // src: GUESS (low)
         }

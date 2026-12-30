@@ -102,9 +102,9 @@ namespace {
 // Struct_1405bd510_targetRef: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
 struct Struct_1405bd510_targetRef {
     unsigned char _pad_0[0x54];
-    float unk54;                        // 54
-    float unk58;                        // 58
-    float unk5C;                        // 5C
+    float posX;                        // 54  src: GUESS (medium)
+    float posY;                        // 58  src: GUESS (medium)
+    float posZ;                        // 5C  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_1405bd510_targetRef) == 0x60, "Struct_1405bd510_targetRef layout");
 }
@@ -858,7 +858,7 @@ void ActiveEffect::StartSound() {
                 handle.c = 0;
                 BSAudio* audioMgr = (BSAudio*)BSAudioManager_GetSingleton_ca610();  // src: GUESS (high)
                 BSAudioManager_GetSoundHandleByNumericID(audioMgr, &handle, levelTmp, (unsigned)flagBit12 << 0xb | 0x11);  // src: GUESS (low)
-                BSSoundHandle_SetPosition_c99c0(&handle, targetRef->unk54, targetRef->unk58, targetRef->unk5C);
+                BSSoundHandle_SetPosition_c99c0(&handle, targetRef->posX, targetRef->posY, targetRef->posZ);
                 BSSoundHandle_Play(&handle);
             }
         } else {

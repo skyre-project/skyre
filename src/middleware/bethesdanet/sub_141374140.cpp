@@ -10,10 +10,10 @@ extern "C" void operator_delete_sized();  // 1415a743c
 // Cleanup for object at a1: set vptr, release +0x23028 via vfunc +0x23030, run member cleanups, optional free(size 0x23040).
 extern "C" char* sub_141374140(Struct_14134b620* self, char flags) {
     self->unk00 = bnet_HttpRequest_void_t_vftable;
-    void (*function)(void*) = *(void (**)(void*))(&self->releaseFunction);
+    void (*function)(void*) = *(void (**)(void*))(&self->callbackDeleter);
     if (function)
-        function(self->ownedResource);
-    self->ownedResource = 0;
+        function(self->callback);
+    self->callback = 0;
     bnet_TextBuffers_Clear((void**)&self->textBuffers);
     bnet_Request_dtor_283c0((char*)self);
     if ((flags & 1) != 0)

@@ -10,7 +10,7 @@ namespace {
 // Struct_141498b60_tlsBase: the fields this code uses; src: SHAPE (1 accesses, class not known)
 struct Struct_141498b60_tlsBase {
     unsigned char _pad_0[0x2A08];
-    int unk2A08;  // 2A08
+    int initThreadEpoch;  // 2A08  src: GUESS (medium)
 };
 }
 
@@ -18,7 +18,7 @@ namespace {
 // Struct_141498b60_cached: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_141498b60_cached {
     unsigned char _pad_0[0x8];
-    unsigned char unk08[0x8];  // 08  src: SHAPE (embedded object: address only)
+    unsigned char userEvent[0x8];  // 08  src: SHAPE (embedded object: address only); name src: GUESS (low)
 };
 static_assert(sizeof(Struct_141498b60_cached) == 0x10, "Struct_141498b60_cached layout");
 }
@@ -41,15 +41,15 @@ extern "C" void** sub_141498b60(Struct_1409bd620* slot /* src: GUESS (low) */) {
     // Fast path: the slot already caches an instance (or a second cached one).
     Struct_141498b60_cached* cached = (Struct_141498b60_cached*)slot->primaryScript;  // src: GUESS (medium)
     if (cached)
-        return (void**)&cached->unk08;
+        return (void**)&cached->userEvent;
     cached = (Struct_141498b60_cached*)slot->fallbackScript;
     if (cached)
-        return (void**)&cached->unk08;
+        return (void**)&cached->userEvent;
     try {
         // Per-thread slot lookup: TLS index -> thread-local block -> init generation.
         unsigned int tlsIndex = g_tls_index;  // src: GUESS (medium)
         char* tlsBase = (char*)__readgsqword(0x58);  // src: GUESS (medium)
-        int threadGeneration = ((Struct_141498b60_tlsBase*)(*ARRAY_ELEMENT(char*, tlsBase, tlsIndex)))->unk2A08;  // src: GUESS (low)
+        int threadGeneration = ((Struct_141498b60_tlsBase*)(*ARRAY_ELEMENT(char*, tlsBase, tlsIndex)))->initThreadEpoch;  // src: GUESS (low)
         if (BSFixedString_QEmptyString_guard <= threadGeneration)
             return &BSFixedString_QEmptyString_empty;
         crt_Init_thread_header(&BSFixedString_QEmptyString_guard);

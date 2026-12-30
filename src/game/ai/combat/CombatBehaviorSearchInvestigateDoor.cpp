@@ -220,7 +220,7 @@ namespace {
 // Struct_1408c8860_unk158: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_1408c8860_unk158 {
     unsigned char _pad_0[0x20];
-    char* unk20;  // 20
+    char* threadContext;  // 20  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_1408c8860_unk158) == 0x28, "Struct_1408c8860_unk158 layout");
 }
@@ -236,7 +236,7 @@ namespace {
 // Struct_1408c8860_tlsBlock: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_1408c8860_tlsBlock {
     unsigned char _pad_0[0x6A0];
-    Struct_1408c8860_unk6A0* unk6A0;  // 6A0
+    Struct_1408c8860_unk6A0* currentThread;  // 6A0  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_1408c8860_tlsBlock) == 0x6A8, "Struct_1408c8860_tlsBlock layout");
 }
@@ -246,7 +246,7 @@ struct Struct_1408c8860_aiState {
     unsigned char _pad_0[0x28];
     unsigned int refHandle;  // 28  src: GUESS (medium)
     unsigned char _pad_2C[0x9C];
-    unsigned int unkC8;  // C8
+    unsigned int useActorPointers;  // C8  src: GUESS (low) (field of CombatThreadContext)
     unsigned char _pad_CC[0x4];
     void* handleObj;  // D0  src: GUESS (low)
 };
@@ -259,7 +259,7 @@ namespace {
 // Struct_1408c8990_self: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_1408c8990_self {
     unsigned char _pad_0[0xC];
-    float unk0C;  // 0C
+    float fadeTimer;  // 0C  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_1408c8990_self) == 0x10, "Struct_1408c8990_self layout");
 }
@@ -275,8 +275,8 @@ namespace {
 // Struct_1408c8990_obj: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_1408c8990_obj {
     unsigned char _pad_0[0x20];
-    Struct_1408c8990_unk20* unk20;      // 20
-    unsigned char unk28[0x8];           // 28  src: SHAPE (embedded object: address only)
+    Struct_1408c8990_unk20* handleRefObject;      // 20  src: GUESS (low)
+    unsigned char refCount[0x8];           // 28  src: SHAPE (embedded object: address only); name src: GUESS (medium)
 };
 static_assert(sizeof(Struct_1408c8990_obj) == 0x30, "Struct_1408c8990_obj layout");
 }
@@ -453,7 +453,7 @@ void CombatBehaviorSearchInvestigateDoor::Exit() {
     if (self->fadeTimer.targetTime != 0.0f) {
         char** tlsArr = *(char***)((char*)NtCurrentTeb() + 0x58);  // src: GUESS (high) TLS slot array
         Struct_1408c8860_tlsBlock* tlsBlock = (Struct_1408c8860_tlsBlock*)tlsArr[g_tls_index];  // src: GUESS (medium) per-thread block
-        Struct_1408c8860_aiState* aiState = (Struct_1408c8860_aiState*)((Struct_1408c8860_unk158*)tlsBlock->unk6A0->unk158)->unk20;  // src: GUESS (medium) nested state object
+        Struct_1408c8860_aiState* aiState = (Struct_1408c8860_aiState*)((Struct_1408c8860_unk158*)tlsBlock->currentThread->unk158)->threadContext;  // src: GUESS (medium) nested state object
         char* handleObj;  // src: GUESS (medium) object the handle refers to
         struct {
             unsigned refHandle;
@@ -461,7 +461,7 @@ void CombatBehaviorSearchInvestigateDoor::Exit() {
             long long ptrValue;
         } handleKey;  // src: GUESS (low) handle key for lookup
         char* handleOut[2];  // src: GUESS (medium) out-params of handle lookup
-        if (aiState->unkC8) {
+        if (aiState->useActorPointers) {
             handleObj = (char*)aiState->handleObj;
             handleKey.refHandle = 0;
         } else {
@@ -498,7 +498,7 @@ void CombatBehaviorSearchInvestigateDoor::SaveGame(BGSSaveGameBuffer* stream /* 
     SKD_FN(1408c8990);
     clib::BSTArray<void>* self /* src: GUESS (high) */ = (clib::BSTArray<void>*)this;
     CombatObject_Save(stream, self->data);
-    AITimer_SaveGame(&((Struct_1408c8990_self*)self)->unk0C, stream);
+    AITimer_SaveGame(&((Struct_1408c8990_self*)self)->fadeTimer, stream);
     unsigned handle = self->capacity;  // src: GUESS (medium)
     Struct_1408c8990_obj* resolvedObj = 0;  // src: GUESS (medium)
     ((bool (*)(void* handle, void* out))BSPointerHandleManagerInterface_GetSmartPointer)(&handle, &resolvedObj);
@@ -506,8 +506,8 @@ void CombatBehaviorSearchInvestigateDoor::SaveGame(BGSSaveGameBuffer* stream /* 
     stream->WriteTag3((unsigned long long)resolvedObj);
     if (obj) {
         // Release: drop refcount; slot 1 runs when it crosses a 0x400 boundary.
-        unsigned refCount = (unsigned)_InterlockedExchangeAdd((volatile long*)&obj->unk28, -1) - 1;  // src: GUESS (medium)
+        unsigned refCount = (unsigned)_InterlockedExchangeAdd((volatile long*)&obj->refCount, -1) - 1;  // src: GUESS (medium)
         if ((refCount & 0x3FF) == 0)
-            ((NiRefObject*)&obj->unk20)->DeleteThis();
+            ((NiRefObject*)&obj->handleRefObject)->DeleteThis();
     }
 }

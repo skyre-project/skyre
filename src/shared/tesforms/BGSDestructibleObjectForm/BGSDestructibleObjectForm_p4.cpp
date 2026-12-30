@@ -129,9 +129,9 @@ namespace {
 // Struct_1401d4880_childNode: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
 struct Struct_1401d4880_childNode {
     unsigned char _pad_0[0x118];
-    void* unk118;  // 118
+    void* childArray;  // 118  src: GUESS (medium)
     unsigned char _pad_120[0x2];
-    unsigned short unk122;  // 122
+    unsigned short childCount;  // 122  src: GUESS (medium)
     unsigned char _pad_124[0x4];
 };
 }
@@ -142,16 +142,16 @@ namespace {
 // Struct_1401d4ae0_p_1401d4ae0: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_1401d4ae0_p_1401d4ae0 {
     unsigned char _pad_0[0x8];
-    Struct_1401d4ae0_p_1401d4ae0* unk08;  // 08
+    Struct_1401d4ae0_p_1401d4ae0* next;  // 08  src: GUESS (medium)
 };
 }
 namespace {
 // Struct_1401d4ae0_l: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
 struct Struct_1401d4ae0_l {
     unsigned char _pad_0[0x118];
-    void* unk118;  // 118
+    void* childArray;  // 118  src: GUESS (medium)
     unsigned char _pad_120[0x2];
-    unsigned short unk122;  // 122
+    unsigned short childCount;  // 122  src: GUESS (medium)
     unsigned char _pad_124[0x4];
 };
 }
@@ -161,7 +161,7 @@ namespace {
 // Struct_1401d4dd0_cand: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_1401d4dd0_cand {
     unsigned char pick;                // 00  src: GUESS (low)
-    unsigned char unk01;                // 01
+    unsigned char healthPercent;                // 01  src: GUESS (medium)
     unsigned char _pad_2[0x6];
 };
 }
@@ -178,9 +178,9 @@ namespace {
 // Struct_1401d4dd0_entry: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
 struct Struct_1401d4dd0_entry {
     unsigned char _pad_0[0x1];
-    unsigned char unk01;  // 01
+    unsigned char healthPercent;  // 01  src: GUESS (medium)
     unsigned char _pad_2[0x2];
-    unsigned int unk04;  // 04
+    unsigned int selfDamage;  // 04  src: GUESS (medium)
     unsigned char _pad_8[0x18];
     long long link;  // 20  src: GUESS (low)
 };
@@ -275,9 +275,9 @@ namespace {
 // Struct_1401d6010_entry: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_1401d6010_entry {
     unsigned char _pad_0[0x1];
-    unsigned char unk01;  // 01
+    unsigned char healthPercent;  // 01  src: GUESS (medium)
     unsigned char _pad_2[0x2];
-    unsigned int unk04;  // 04
+    unsigned int selfDamage;  // 04  src: GUESS (medium)
 };
 }
 namespace {
@@ -286,7 +286,7 @@ struct Struct_1401d6010_fileArray {
     unsigned char _pad_0[0x4];
     unsigned char entryCount;  // 04  src: GUESS (low)
     unsigned char _pad_5[0x3];
-    void* unk08;  // 08
+    void* stages;  // 08  src: GUESS (medium)
 };
 }
 extern "C" unsigned long long BGSDestructibleObjectForm_GetMaxHealth(TESForm* self, char* obj);  // 1401d3690
@@ -383,12 +383,12 @@ int BGSDestructibleObjectForm::SpawnDebrisAtDebrisNodes(BSRangeNode* obj /* src:
     }
 next:
     Struct_1401d4880_childNode* childNode = (Struct_1401d4880_childNode*)(char*)obj->AsNode();  // src: GUESS (medium)
-    if (childNode && childNode->unk122) {
+    if (childNode && childNode->childCount) {
         // recurse over each child; child count is the u16 at +0x122
         do {
-            hits += BGSDestructibleObjectForm_SpawnDebrisAtDebrisNodes(self, (BSRangeNode*)(((char**)childNode->unk118)[childIdx]), sink, flag, ref, param);
+            hits += BGSDestructibleObjectForm_SpawnDebrisAtDebrisNodes(self, (BSRangeNode*)(((char**)childNode->childArray)[childIdx]), sink, flag, ref, param);
             childIdx = (unsigned)(childIdx + 1);
-        } while ((unsigned)childIdx < childNode->unk122);
+        } while ((unsigned)childIdx < childNode->childCount);
     }
     return hits;
 }
@@ -399,20 +399,20 @@ void BGSDestructibleObjectForm::UpdateDamageStageNodes(TESObjectREFR* self, unsi
     SKD_FN(1401d4ae0);
     if (self != 0) {
         Struct_1401d4ae0_p_1401d4ae0* p = (Struct_1401d4ae0_p_1401d4ae0*)((void* (*)(void*))(*(const TESObjectREFR_vtbl**)self)->ClearDataComponent)(self);  // src: GUESS (medium) list head from vslot 0x10
-        for (; p != 0; p = p->unk08) {
+        for (; p != 0; p = p->next) {
             if ((void*)p == (void*)BSDamageStage_ms_RTTI) {
                 ((void (*)(void*, unsigned char))BSRangeNode_SetCurrent)(self, flag & 0xff);
                 break;
             }
         }
         Struct_1401d4ae0_l* l = (Struct_1401d4ae0_l*)((void* (*)(void*))(*(const NiObject_vtbl**)self)->AsNode)(self);  // src: GUESS (medium) child-list owner from vslot 0x18; class: GUESS (confidence: medium) (read, not recorded)
-        if (l != 0 && l->unk122 != 0) {
+        if (l != 0 && l->childCount != 0) {
             unsigned int i = 0;  // src: GUESS (high) loop index over child count
             do {
-                TESObjectREFR* child = (TESObjectREFR*)(((void**)l->unk118)[i]);  // src: GUESS (medium) child array entry
+                TESObjectREFR* child = (TESObjectREFR*)(((void**)l->childArray)[i]);  // src: GUESS (medium) child array entry
                 BGSDestructibleObjectForm::UpdateDamageStageNodes(child, flag);
                 i = i + 1;
-            } while (i < l->unk122);
+            } while (i < l->childCount);
         }
     }
 }
@@ -442,7 +442,7 @@ void BGSDestructibleObjectForm::ApplyTerminalDamage(TESObjectREFR* ref /* src: G
             char* entries = (char*)stageTable->entries;  // src: GUESS (medium)
             do {
                 Struct_1401d4dd0_entry* entry = (Struct_1401d4dd0_entry*)*(char**)(entries + idx * 8);  // src: GUESS (medium)
-                unsigned char pct8 = entry->unk01;  // src: GUESS (medium)
+                unsigned char pct8 = entry->healthPercent;  // src: GUESS (medium)
                 if (pct8 < cutoff) {
                     if (!prevVal)
                         break;
@@ -450,7 +450,7 @@ void BGSDestructibleObjectForm::ApplyTerminalDamage(TESObjectREFR* ref /* src: G
                     if (link)
                         fallbackPtr = link;
                 }
-                prevVal = entry->unk04;
+                prevVal = entry->selfDamage;
                 idx++;
                 prevPct = pct8;
             } while (idx < entryCount);
@@ -483,7 +483,7 @@ void BGSDestructibleObjectForm::ApplyTerminalDamage(TESObjectREFR* ref /* src: G
                                 cand = (Struct_1401d4dd0_cand*)*(char**)((char*)entries2->entries + 8 * idx2);
                             else
                                 cand = 0;
-                            if (cand->unk01 < cutoff2)
+                            if (cand->healthPercent < cutoff2)
                                 break;
                             pick = cand->pick;
                             idx2++;
@@ -614,10 +614,10 @@ unsigned int BGSDestructibleObjectForm::GetSelfDamage(TESObjectREFR* self, float
     unsigned int entryCount = fileArray->entryCount;  // src: GUESS (medium)
     unsigned char threshold = (unsigned char)(int)truncated;  // src: GUESS (medium)
     for (unsigned int idx = 0; idx < entryCount; ++idx) {  // src: GUESS (high)
-        Struct_1401d6010_entry* entry = (Struct_1401d6010_entry*)*(char**)((char*)fileArray->unk08 + 8 * idx);  // src: GUESS (medium)
-        if (entry->unk01 < threshold)
+        Struct_1401d6010_entry* entry = (Struct_1401d6010_entry*)*(char**)((char*)fileArray->stages + 8 * idx);  // src: GUESS (medium)
+        if (entry->healthPercent < threshold)
             break;
-        result = entry->unk04;
+        result = entry->selfDamage;
     }
     return result;
 }

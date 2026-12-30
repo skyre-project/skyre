@@ -5,10 +5,10 @@
 namespace {
 // Struct_14012c290_a1: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_14012c290_a1 {
-    void* unk00;                        // 00
-    unsigned int unk08;                 // 08
+    void* entries;                        // 00  src: GUESS (medium)
+    unsigned int capacity;                 // 08  src: GUESS (medium)
     unsigned char _pad_C[0x4];
-    unsigned char unk10[0x8];           // 10  src: SHAPE (embedded object: address only)
+    unsigned char count[0x8];           // 10  src: SHAPE (embedded object: address only); name src: GUESS (medium)
 };
 static_assert(sizeof(Struct_14012c290_a1) == 0x18, "Struct_14012c290_a1 layout");
 }
@@ -28,7 +28,7 @@ extern "C" unsigned sub_14012c290(Struct_14012c290_a1* object /* src: GUESS (low
     AllocFunctor f;
     f.vt = (void*)BSTArrayAllocatorFunctor_BSTArrayHeapAllocator_vftable;
     f.self = object;
-    unsigned idx = BSTArrayBase_AddUninitialized((unsigned*)&object->unk10, &f, object->unk08, 8);
-    ((void**)object->unk00)[idx] = *element;
+    unsigned idx = BSTArrayBase_AddUninitialized((unsigned*)&object->count, &f, object->capacity, 8);
+    ((void**)object->entries)[idx] = *element;
     return idx;
 }

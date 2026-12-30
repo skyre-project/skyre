@@ -14,9 +14,9 @@ namespace {
 // Struct_14033a640_threadData: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_14033a640_threadData {
     unsigned char _pad_0[0x600];
-    char unk600;  // 600
+    char isLogEnabled;  // 600  src: GUESS (medium)
     unsigned char _pad_601[0x1F];
-    void* unk620;  // 620
+    void* conditionQuest;  // 620  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_14033a640_threadData) == 0x628, "Struct_14033a640_threadData layout");
 }
@@ -31,15 +31,15 @@ extern "C" char sub_14033a640(TESObjectREFR* self /* src: GUESS (low) */, int ke
     ModuleTlsBlock** tls = (ModuleTlsBlock**)__readgsqword(0x58);
     *((unsigned long long*)result) = 0;
     Struct_14033a640_threadData* threadData = (Struct_14033a640_threadData*)tls[g_tls_index];  // src: GUESS (low) per-thread data block
-    if (threadData->unk620) {
-        BGSLocation* location = TESQuest_GetAliasedLoc((TESQuest*)threadData->unk620, key);  // src: GUESS (medium) return type
+    if (threadData->conditionQuest) {
+        BGSLocation* location = TESQuest_GetAliasedLoc((TESQuest*)threadData->conditionQuest, key);  // src: GUESS (medium) return type
         if (self) {
             // only flag success when the lookup hit and the check passes
             if (location && location->IsRefAtLocation(self, 0))
                 *((unsigned long long*)result) = 0x3FF0000000000000ULL;
         }
     }
-    if (threadData->unk600) {
+    if (threadData->isLogEnabled) {
         double d = *(double*)result;
         ConsoleLog_PrintLine(g_pConsoleLog, str_GetInCurrentLocAliasConditionFunctionF, d);
     }

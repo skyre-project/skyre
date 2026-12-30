@@ -7,8 +7,8 @@ namespace {
 // Struct_1405e59f0_owner: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_1405e59f0_owner {
     unsigned char _pad_0[0x20];
-    void* unk20;                        // 20
-    unsigned char unk28[0x8];           // 28  src: SHAPE (embedded object: address only)
+    void* handleRefObject;                        // 20  src: GUESS (low)
+    unsigned char refCount[0x8];           // 28  src: SHAPE (embedded object: address only); name src: GUESS (medium)
 };
 static_assert(sizeof(Struct_1405e59f0_owner) == 0x30, "Struct_1405e59f0_owner layout");
 }
@@ -18,13 +18,13 @@ extern "C" __int64 sub_1405e59f0(s64* objectSlot /* src: GUESS (medium) */) {
     try {
         Struct_1405e59f0_owner* owner = (Struct_1405e59f0_owner*)(*objectSlot);  // src: GUESS (medium)
         if (owner) {
-            volatile long* refCount = (volatile long*)&owner->unk28;  // src: GUESS (high)
+            volatile long* refCount = (volatile long*)&owner->refCount;  // src: GUESS (high)
             unsigned newCount = (unsigned)_InterlockedExchangeAdd(refCount, -1) - 1;  // src: GUESS (high)
             result = newCount;
             // Release tick: only act when the low 10 bits of the new count are zero.
             if ((newCount & 0x3FF) == 0) {
-                void** subobjVtbl = (void**)owner->unk20;  // src: GUESS (medium)
-                ((void (*)(void*))(*(const NiRefObject_vtbl**)&owner->unk20)->DeleteThis)(&owner->unk20);
+                void** subobjVtbl = (void**)owner->handleRefObject;  // src: GUESS (medium)
+                ((void (*)(void*))(*(const NiRefObject_vtbl**)&owner->handleRefObject)->DeleteThis)(&owner->handleRefObject);
             }
         }
         return result;

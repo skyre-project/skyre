@@ -38,7 +38,7 @@ namespace {
 // Struct_1411ea0e0_nw: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_1411ea0e0_nw {
     unsigned char _pad_0[0x8];
-    unsigned char unk08[0x8];  // 08  src: SHAPE (embedded object: address only)
+    unsigned char refCount[0x8];  // 08  src: SHAPE (embedded object: address only); name src: GUESS (medium)
 };
 static_assert(sizeof(Struct_1411ea0e0_nw) == 0x10, "Struct_1411ea0e0_nw layout");
 }
@@ -46,7 +46,7 @@ namespace {
 // Struct_1411ea0e0_o: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_1411ea0e0_o {
     unsigned char _pad_0[0x8];
-    int unk08;  // 08
+    int refCount;  // 08  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_1411ea0e0_o) == 0xC, "Struct_1411ea0e0_o layout");
 }
@@ -81,10 +81,10 @@ namespace {
 // Struct_1411ea4e0_rec: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
 // field names: those of BSNavmeshInfo at the same offsets
 struct Struct_1411ea4e0_rec {
-    unsigned int unk00;                 // 00
-    float unk04;                        // 04
-    float unk08;                        // 08
-    float unk0C;                        // 0C
+    unsigned int formID;                 // 00  src: GUESS (medium)
+    float approxLocationX;                        // 04  src: GUESS (medium)
+    float approxLocationY;                        // 08  src: GUESS (medium)
+    float approxLocationZ;                        // 0C  src: GUESS (medium)
     void* connectedDoors;                        // 10
     void* adjacentMeshes;                        // 18
     unsigned short connectedDoorCount;               // 20
@@ -416,9 +416,9 @@ void BSNavmeshInfo::Read(PathingStreamMasterFileRead* arc /* src: GUESS (medium)
             Opaque_1411ea0e0_nw* nw = (Opaque_1411ea0e0_nw*)((void**)doorArray[1])[i];
             if (nw != old) {
                 if (nw)
-                    _InterlockedIncrement((volatile long*)((Struct_1411ea0e0_nw*)nw)->unk08);
+                    _InterlockedIncrement((volatile long*)((Struct_1411ea0e0_nw*)nw)->refCount);
                 dst[i] = nw;
-                if (old && _InterlockedExchangeAdd((volatile long*)((Struct_1411ea0e0_nw*)old)->unk08, -1) == 1)
+                if (old && _InterlockedExchangeAdd((volatile long*)((Struct_1411ea0e0_nw*)old)->refCount, -1) == 1)
                     ((PolymorphicObject*)old)->DeletingDtor(1);
             }
         }
@@ -448,7 +448,7 @@ void BSNavmeshInfo::Read(PathingStreamMasterFileRead* arc /* src: GUESS (medium)
             unsigned int n = doorCount;
             do {
                 Struct_1411ea0e0_o* o = (Struct_1411ea0e0_o*)*doorCursor;
-                if (o && _InterlockedExchangeAdd((volatile long*)&o->unk08, -1) == 1)
+                if (o && _InterlockedExchangeAdd((volatile long*)&o->refCount, -1) == 1)
                     ((PolymorphicObject*)o)->DeletingDtor(1);
                 ++doorCursor;
                 --n;
@@ -472,11 +472,11 @@ void BSNavmeshInfo::Read(PathingStreamMasterFileRead* arc /* src: GUESS (medium)
 void BSNavmeshInfo::Write(void* writer /* src: GUESS (medium) */) {
     SKD_FN(1411ea4e0);
     Struct_1411ea4e0_rec* rec /* src: GUESS (medium) */ = (Struct_1411ea4e0_rec*)this;
-    (*(void (**)(void*, unsigned int))(*(char**)writer + 0x58))(writer, rec->unk00);
+    (*(void (**)(void*, unsigned int))(*(char**)writer + 0x58))(writer, rec->formID);
     (*(void (**)(void*, unsigned int))(*(char**)writer + 0x20))(writer, rec->flags);
-    (*(void (**)(void*, float))(*(char**)writer + 0x08))(writer, rec->unk04);
-    (*(void (**)(void*, float))(*(char**)writer + 0x08))(writer, rec->unk08);
-    (*(void (**)(void*, float))(*(char**)writer + 0x08))(writer, rec->unk0C);
+    (*(void (**)(void*, float))(*(char**)writer + 0x08))(writer, rec->approxLocationX);
+    (*(void (**)(void*, float))(*(char**)writer + 0x08))(writer, rec->approxLocationY);
+    (*(void (**)(void*, float))(*(char**)writer + 0x08))(writer, rec->approxLocationZ);
     (*(void (**)(void*, float))(*(char**)writer + 0x08))(writer, rec->preferredPercent);
 
     unsigned int totalIndices = rec->adjacentMeshCount;

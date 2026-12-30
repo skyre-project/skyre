@@ -7,10 +7,10 @@ namespace {
 struct Struct_141368430_self {
     void* unk00;  // 00
     unsigned char _pad_8[0x21FB0];
-    unsigned char unk21FB8[0x1070];     // 21FB8  src: SHAPE (embedded object: address only)
-    unsigned long long unk23028;        // 23028
-    unsigned long long unk23030;        // 23030
-    unsigned long long unk23038;        // 23038
+    unsigned char jsonWriter[0x1070];     // 21FB8  src: SHAPE (embedded object: address only); name src: GUESS (medium)
+    unsigned long long callback;        // 23028  src: GUESS (medium)
+    unsigned long long callbackDeleter;        // 23030  src: GUESS (medium)
+    unsigned long long error;        // 23038  src: GUESS (low)
 };
 static_assert(sizeof(Struct_141368430_self) == 0x23040, "Struct_141368430_self layout");
 }
@@ -25,12 +25,12 @@ extern "C" char str_141b0d650[];
 extern "C" void* sub_141368430(Struct_141368430_self* self, int requestId /* src: GUESS (medium) */, void* a3, int a4, void* callbackRef /* src: GUESS (medium) */, unsigned char a6, unsigned char a7) {
     bnet_Request_ctor_d39a0(self, requestId, a3, a4, a6, a7);
     self->unk00 = bnet_Mods_ListCollectionRequest_Base_vftable;
-    JsonWriter_ctor_ffec0(&self->unk21FB8);
-    self->unk23028 = *(unsigned long long*)callbackRef;
-    self->unk23030 = *((unsigned long long*)callbackRef + 1);
+    JsonWriter_ctor_ffec0(&self->jsonWriter);
+    self->callback = *(unsigned long long*)callbackRef;
+    self->callbackDeleter = *((unsigned long long*)callbackRef + 1);
     *(unsigned long long*)callbackRef = 0;
     *((unsigned long long*)callbackRef + 1) = 0;
-    self->unk23038 = 0;
+    self->error = 0;
     bnet_Request_AddAgentHeader_5d7f0(self);
     callbackRef = wstr_ApplicationJson;
     bnet_Request_AddHeader_49740((char*)self, wstr_Accept, &callbackRef);

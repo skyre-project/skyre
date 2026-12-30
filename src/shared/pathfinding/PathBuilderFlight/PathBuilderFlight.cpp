@@ -141,7 +141,7 @@ static_assert(sizeof(Struct_140501900_holder_unk00) == 0x18, "Struct_140501900_h
 namespace {
 // Struct_140501900_holder: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_140501900_holder {
-    Struct_140501900_holder_unk00* unk00;  // 00
+    Struct_140501900_holder_unk00* request;  // 00  src: GUESS (low)
 };
 static_assert(sizeof(Struct_140501900_holder) == 0x8, "Struct_140501900_holder layout");
 }
@@ -434,7 +434,7 @@ bool PathBuilderFlight::GetMaximumHeightAtLocation(void* holder__p, Struct_14050
     SKD_FN(140501900);
     Struct_140501900_holder* holder /* src: GUESS (low) */ = (Struct_140501900_holder*)holder__p;
     Opaque_140501900_ctx* ctx /* src: GUESS (low) */ = (Opaque_140501900_ctx*)ctx__p;
-    Obj1* raw = *(Obj1**)BSPathingLocation_GetCell((char*)&holder->unk00->unk10);  // src: GUESS (low)
+    Obj1* raw = *(Obj1**)BSPathingLocation_GetCell((char*)&holder->request->unk10);  // src: GUESS (low)
     Guard1 g1(raw);  // src: GUESS (medium)
     Guard2 innerGuard;  // src: GUESS (medium)
     (*(void (**)(Obj1*, Obj2**))((Struct_140501900_vtbl*)raw->vtbl)->unk28)(raw, &innerGuard.p);

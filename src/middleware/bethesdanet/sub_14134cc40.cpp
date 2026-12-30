@@ -6,9 +6,9 @@ namespace {
 // Struct_14134cc40_self: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_14134cc40_self {
     unsigned char _pad_0[0x5A8];
-    void* unk5A8;                       // 5A8
-    void* unk5B0;                       // 5B0
-    void* unk5B8;                       // 5B8
+    void* entriesBegin;                       // 5A8  src: GUESS (medium)
+    void* entriesEnd;                       // 5B0  src: GUESS (medium)
+    void* capacityEnd;                       // 5B8  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_14134cc40_self) == 0x5C0, "Struct_14134cc40_self layout");
 }
@@ -18,13 +18,13 @@ extern "C" void (*DAT_143356370)(void*);
 
 extern "C" void sub_14134cc40(Struct_14134cc40_self* self) {
     try {
-        void* v = self->unk5A8;
+        void* v = self->entriesBegin;
         if (v) {
             if (g_bnet_ModDetails_dtor_pItem && g_bnet_ModDetails_dtor_ptr)
                 g_bnet_ModDetails_dtor_ptr(v);
-            self->unk5A8 = 0;
-            self->unk5B0 = 0;
-            self->unk5B8 = 0;
+            self->entriesBegin = 0;
+            self->entriesEnd = 0;
+            self->capacityEnd = 0;
         }
     } catch (...) {
         throw;

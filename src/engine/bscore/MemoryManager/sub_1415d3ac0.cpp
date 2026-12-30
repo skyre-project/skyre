@@ -36,7 +36,7 @@ struct Struct_1415d3ac0_src {
     int unk1C;                          // 1C
     int unk20;                          // 20
     int unk24;                          // 24
-    float unk28;                        // 28
+    float widthScale;                        // 28  src: GUESS (medium)
     float unk2C;                        // 2C
     int flags;                          // 30  src: GUESS (low)
 };
@@ -70,7 +70,7 @@ extern "C" long long sub_1415d3ac0(long long ctx /* src: GUESS (low) */, Struct_
     dst->unk24 = src->unk24;
     int srcFlags = src->flags;  // src: GUESS (low)
     dst->flags = srcFlags;
-    dst->widthScale = src->unk28;
+    dst->widthScale = src->widthScale;
     dst->unk2C = src->unk2C;
     float srcHeight = src->height;  // src: GUESS (low)
     // aspect >= 2: clamp the width to 16:9 of the height and centre it

@@ -33,7 +33,7 @@ namespace {
 // Struct_14038bf90_owner: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_14038bf90_owner {
     unsigned char _pad_0[0x130];
-    void* unk130;  // 130
+    void* skinInstance;  // 130  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_14038bf90_owner) == 0x138, "Struct_14038bf90_owner layout");
 }
@@ -257,7 +257,7 @@ namespace {
 // Struct_14038bf90_hold: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
 struct Struct_14038bf90_hold {
     unsigned char _pad_0[0x118];
-    void* unk118;  // 118
+    void* childArray;  // 118  src: GUESS (medium)
     unsigned char _pad_120[0x2];
     unsigned short count;  // 122  src: GUESS (low)
     unsigned char _pad_124[0x4];
@@ -523,11 +523,11 @@ unsigned char BGSBodyPartData::UpdateDismemberPartitionValues(NiNode* target /* 
                             if (cnt) {
                                 do {
                                     if (cnt > idx) {
-                                        Struct_14038bf90_obj* obj = (Struct_14038bf90_obj*)((void**)hold->unk118)[idx];  // src: GUESS (medium)
+                                        Struct_14038bf90_obj* obj = (Struct_14038bf90_obj*)((void**)hold->childArray)[idx];  // src: GUESS (medium)
                                         if (obj) {
                                             Struct_14038bf90_owner* owner = (Struct_14038bf90_owner*)((char* (*)(void*))((void**)obj->unk00)[7])(obj);  // src: GUESS (low)
                                             if (owner) {
-                                                void* subObj = owner->unk130;  // src: GUESS (low)
+                                                void* subObj = owner->skinInstance;  // src: GUESS (low)
                                                 if (subObj) {
                                                     BSDismemberSkinInstance* ctx = (BSDismemberSkinInstance*)KindOf(subObj);  // src: GUESS (low) [retyped ctx -> BSDismemberSkinInstance: GUESS (confidence: medium), read off the code]
                                                     if (ctx) {
@@ -557,7 +557,7 @@ unsigned char BGSBodyPartData::UpdateDismemberPartitionValues(NiNode* target /* 
                         } else {
                             Struct_14038bf90_owner* owner = (Struct_14038bf90_owner*)(char*)holder->AsGeometry();  // src: GUESS (low)
                             if (owner) {
-                                void* subObj = owner->unk130;  // src: GUESS (low)
+                                void* subObj = owner->skinInstance;  // src: GUESS (low)
                                 if (subObj) {
                                     BSDismemberSkinInstance* ctx = (BSDismemberSkinInstance*)KindOf(subObj);  // src: GUESS (low)
                                     if (ctx) BSDismemberSkinInstance_UpdateDismemberPartion(ctx, slot, val);

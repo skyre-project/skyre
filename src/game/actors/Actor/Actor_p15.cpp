@@ -557,7 +557,7 @@ namespace {
 // Struct_1406d4260_obj: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_1406d4260_obj {
     unsigned char _pad_0[0xA0];
-    unsigned char unkA0[0x8];  // A0  src: SHAPE (embedded object: address only)
+    unsigned char spellList[0x8];  // A0  src: SHAPE (embedded object: address only); name src: GUESS (medium)
 };
 static_assert(sizeof(Struct_1406d4260_obj) == 0xA8, "Struct_1406d4260_obj layout");
 }
@@ -565,8 +565,8 @@ namespace {
 // Struct_1406d4260_smartPtr: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_1406d4260_smartPtr {
     unsigned char _pad_0[0x20];
-    unsigned char unk20[0x8];           // 20  src: SHAPE (embedded object: address only)
-    int unk28;                          // 28
+    unsigned char handleRefObject[0x8];           // 20  src: SHAPE (embedded object: address only); name src: GUESS (low)
+    int refCount;                          // 28  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_1406d4260_smartPtr) == 0x2C, "Struct_1406d4260_smartPtr layout");
 }
@@ -574,7 +574,7 @@ namespace {
 // Struct_1406d4260_objectReference: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_1406d4260_objectReference {
     unsigned char _pad_0[0xA0];
-    unsigned char unkA0[0x8];  // A0  src: SHAPE (embedded object: address only)
+    unsigned char spellList[0x8];  // A0  src: SHAPE (embedded object: address only); name src: GUESS (medium)
 };
 static_assert(sizeof(Struct_1406d4260_objectReference) == 0xA8, "Struct_1406d4260_objectReference layout");
 }
@@ -1395,9 +1395,9 @@ void Actor::HandleFailedInteractionPackage() {
 char Actor::RemoveShout(void* form /* src: GUESS (low) */) {
     SKD_FN(1406d4260);
     Struct_1406d4260_obj* obj = (Struct_1406d4260_obj*)this->data.objectReference;  // src: GUESS (low)
-    if (!BGSKeywordForm_HasKeyword_f20e0((char*)&obj->unkA0, form))
+    if (!BGSKeywordForm_HasKeyword_f20e0((char*)&obj->spellList, form))
         return 0;
-    TESSpellList_RemoveSpell_f1d10((char*)((Struct_1406d4260_objectReference*)this->data.objectReference)->unkA0, form, 0);
+    TESSpellList_RemoveSpell_f1d10((char*)((Struct_1406d4260_objectReference*)this->data.objectReference)->spellList, form, 0);
     obj = (Struct_1406d4260_obj*)this->data.objectReference;
     (*(void (**)(void*, int))(*(char**)obj + 0x50))(obj, 0x10);
     TESForm* equipped = this->selectedPower;  // src: GUESS (low)
@@ -1415,8 +1415,8 @@ char Actor::RemoveShout(void* form /* src: GUESS (low) */) {
             ScriptEventSourceHolder_SendEquipEvent((char*)scriptHolder, (char**)&smartPtr, formId, 0, 0, 0);
             if (smartPtr) {
                 // release one reference; the vtable slot at +8 runs when the count hits zero
-                NiRefObject* iface = (NiRefObject*)&smartPtr->unk20;  // src: GUESS (low)
-                long oldCount = _InterlockedExchangeAdd((volatile long*)&smartPtr->unk28, -1);  // src: GUESS (low)
+                NiRefObject* iface = (NiRefObject*)&smartPtr->handleRefObject;  // src: GUESS (low)
+                long oldCount = _InterlockedExchangeAdd((volatile long*)&smartPtr->refCount, -1);  // src: GUESS (low)
                 if (((oldCount - 1) & 0x3ff) == 0)
                     iface->DeleteThis();
             }

@@ -16,7 +16,7 @@ static_assert(sizeof(Struct_1404df1f0_item_unk00) == 0x10, "Struct_1404df1f0_ite
 namespace {
 // Struct_1404df1f0_item: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_1404df1f0_item {
-    Struct_1404df1f0_item_unk00* unk00;  // 00
+    Struct_1404df1f0_item_unk00* element;  // 00  src: GUESS (low)
 };
 static_assert(sizeof(Struct_1404df1f0_item) == 0x8, "Struct_1404df1f0_item layout");
 }
@@ -38,10 +38,10 @@ extern "C" unsigned sub_1404df1f0(clib::BSTArray<void>* self, Struct_1404df1f0_i
     allocator.owner = self;
     unsigned index = BSTArrayBase_AddUninitialized(&self->size, &allocator, self->capacity, 8);  // src: GUESS (medium) slot index, 0xFFFFFFFF = failed
     if (index != 0xFFFFFFFFu) {
-        ((void**)self->data)[index] = item->unk00;
+        ((void**)self->data)[index] = item->element;
         // AddRef the stored object (refcount at +8)
-        if (item->unk00)
-            _InterlockedIncrement((volatile long*)&item->unk00->unk08);
+        if (item->element)
+            _InterlockedIncrement((volatile long*)&item->element->unk08);
     }
     return index;  // src: GUESS (low)
 }

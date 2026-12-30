@@ -15,7 +15,7 @@ namespace {
 // Struct_1409948a0_localMapMenu: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_1409948a0_localMapMenu {
     unsigned char _pad_0[0x303FD];
-    char unk303FD;  // 303FD
+    char isDragging;  // 303FD  src: GUESS (low)
 };
 static_assert(sizeof(Struct_1409948a0_localMapMenu) == 0x303FE, "Struct_1409948a0_localMapMenu layout");
 }
@@ -34,7 +34,7 @@ namespace {
 // Struct_140994a30_localMapMenu: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_140994a30_localMapMenu {
     unsigned char _pad_0[0x302A0];
-    unsigned char unk302A0[0x8];  // 302A0  src: SHAPE (embedded object: address only)
+    unsigned char camera[0x8];  // 302A0  src: SHAPE (embedded object: address only); name src: GUESS (medium)
 };
 static_assert(sizeof(Struct_140994a30_localMapMenu) == 0x302A8, "Struct_140994a30_localMapMenu layout");
 }
@@ -43,9 +43,9 @@ namespace {
 // Struct_1409948a0_menu: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_1409948a0_menu {
     unsigned char _pad_0[0x303FC];
-    char unk303FC;  // 303FC
+    char isEnabled;  // 303FC  src: GUESS (low)
     unsigned char _pad_303FD[0x1];
-    char unk303FE;  // 303FE
+    char isShowing;  // 303FE  src: GUESS (low)
 };
 static_assert(sizeof(Struct_1409948a0_menu) == 0x303FF, "Struct_1409948a0_menu layout");
 }
@@ -59,7 +59,7 @@ struct Struct_140994a30_localMap {
     float maxX;                        // 38  src: GUESS (medium)
     float maxY;                        // 3C  src: GUESS (medium)
     unsigned char _pad_40[0x303BD];
-    unsigned char unk303FD[0x3];  // 303FD  src: SHAPE (embedded object: address only)
+    unsigned char isDragging[0x3];  // 303FD  src: SHAPE (embedded object: address only); name src: GUESS (medium)
 };
 static_assert(sizeof(Struct_140994a30_localMap) == 0x30400, "Struct_140994a30_localMap layout");
 }
@@ -67,7 +67,7 @@ static_assert(sizeof(Struct_140994a30_localMap) == 0x30400, "Struct_140994a30_lo
 namespace {
 // Struct_1409948a0_obj: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_1409948a0_obj {
-    void* unk00;  // 00
+    void* eventName;  // 00  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_1409948a0_obj) == 0x8, "Struct_1409948a0_obj layout");
 }
@@ -99,15 +99,15 @@ __forceinline float SquaredKeepingSign(float value) { return fabsf(value) * valu
 unsigned int LocalMapMenu__InputHandler::IsEventTargetValid(int* target /* src: GUESS (low) event target object */) {
     SKD_FN(1409948a0);
     Struct_1409948a0_menu* menu = (Struct_1409948a0_menu*)this->localMapMenu;  // src: GUESS (low)
-    if (!menu->unk303FC || !menu->unk303FE)
+    if (!menu->isEnabled || !menu->isShowing)
         return 0;
     UserEvents* globals = g_pUserEvents;  // src: GUESS (low) global singleton block
     Struct_1409948a0_obj* obj = (Struct_1409948a0_obj*)((InputEvent*)target)->QUserEvent();  // src: GUESS (low) object from target's vtable slot 2
-    bool matched = obj->unk00 == (void*)globals->localMapMoveMode.data;  // src: GUESS (medium) type/class match result
+    bool matched = obj->eventName == (void*)globals->localMapMoveMode.data;  // src: GUESS (medium) type/class match result
     if ((*(void**)((InputEvent*)target)->QUserEvent()) == ((void*)g_pUserEvents->look.data) && target[3] == 3) {
         matched = 1;
     }
-    if (((Struct_1409948a0_localMapMenu*)this->localMapMenu)->unk303FD && target[3] == 1)
+    if (((Struct_1409948a0_localMapMenu*)this->localMapMenu)->isDragging && target[3] == 1)
         matched = 1;
     UserEvents* globals2 = g_pUserEvents;  // src: GUESS (low) global singleton block
     if (((*(void**)((InputEvent*)target)->QUserEvent()) == (void*)globals2->zoomIn.data || ((*(void**)((InputEvent*)target)->QUserEvent()) == ((void*)g_pUserEvents->zoomOut.data))) && (!target[3] || target[2] == 1)) {
@@ -137,16 +137,16 @@ char LocalMapMenu__InputHandler::ProcessInputEvent(ButtonEvent* event__p /* src:
                     float mouseY = ((Struct_140994a30_DAT_143210e38*)g_UIManager_ctor_pMenuCursorState)->cursorY;  // src: GUESS (medium) cursor Y
                     if (mouseY >= localMap->minY && mouseY <= localMap->maxY) {
                         if (event->value == 0.0f || event->heldDownSecs < 0.0f) {
-                            *(char*)&localMap->unk303FD = 0;
+                            *(char*)&localMap->isDragging = 0;
                             return 1;
                         } else {
-                            *(char*)&localMap->unk303FD = 1;
+                            *(char*)&localMap->isDragging = 1;
                             return 1;
                         }
                     }
                 }
                 if (event->value == 0.0f && event->heldDownSecs >= 0.0f)
-                    *(char*)&localMap->unk303FD = 0;
+                    *(char*)&localMap->isDragging = 0;
             }
             return 0;
         }
@@ -162,7 +162,7 @@ char LocalMapMenu__InputHandler::ProcessInputEvent(ButtonEvent* event__p /* src:
     UserEvents* scrollEvents = g_pUserEvents;  // src: GUESS (medium) global UI singleton
     if ((*(void**)(event->QUserEvent())) == (void*)scrollEvents->zoomOut.data)
         speed = -speed;
-    TESCamera_AddZoomInput((char*)((Struct_140994a30_localMapMenu*)this->localMapMenu)->unk302A0, speed);
+    TESCamera_AddZoomInput((char*)((Struct_140994a30_localMapMenu*)this->localMapMenu)->camera, speed);
     return 1;
 }
 
@@ -172,7 +172,7 @@ char LocalMapMenu__InputHandler::HandleMapDrag(Struct_140994bd0* inputDelta /* s
     SKD_FN(140994bd0);
     int neg = -inputDelta->unk28;  // src: GUESS (medium) (negated first component)
     int pos = inputDelta->unk2C;  // src: GUESS (medium) (second component)
-    TESCamera_AddTranslationInput((char*)((Struct_140994a30_localMapMenu*)this->localMapMenu)->unk302A0, (float)neg * fMapLocalMousePanSpeed_MapMenu, (float)pos * fMapLocalMousePanSpeed_MapMenu, 0.0f);
+    TESCamera_AddTranslationInput((char*)((Struct_140994a30_localMapMenu*)this->localMapMenu)->camera, (float)neg * fMapLocalMousePanSpeed_MapMenu, (float)pos * fMapLocalMousePanSpeed_MapMenu, 0.0f);
     return 1;
 }
 

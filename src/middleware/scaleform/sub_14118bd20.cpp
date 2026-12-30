@@ -11,10 +11,10 @@ namespace {
 // Struct_14118bd20_a1: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_14118bd20_a1 {
     unsigned char _pad_0[0x44];
-    int unk44;  // 44
+    int arraySize;  // 44  src: GUESS (medium)
     unsigned char _pad_48[0x4];
-    unsigned char unk4C[0x8];           // 4C  src: SHAPE (embedded object: address only)
-    int unk54;                          // 54
+    unsigned char sampleDesc[0x8];           // 4C  src: SHAPE (embedded object: address only); name src: GUESS (medium)
+    int usage;                          // 54  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_14118bd20_a1) == 0x58, "Struct_14118bd20_a1 layout");
 }
@@ -44,11 +44,11 @@ extern "C" char sub_14118bd20(GVClass_141ab7618* self /* src: GUESS (medium) */,
     }
     int isWritable = usageFlags & 0x20;
     *(int*)&self->mipLevels = mipCount + 1;
-    ((Struct_14118bd20_a1*)self)->unk44 = 1;
+    ((Struct_14118bd20_a1*)self)->arraySize = 1;
     self->width = texWidth;
     self->unk3C = texHeight;
     self->bindFlags = 8;
-    ((Struct_14118bd20_a1*)self)->unk54 = isWritable != 0 ? 2 : 0;
+    ((Struct_14118bd20_a1*)self)->usage = isWritable != 0 ? 2 : 0;
     self->unk5C = isWritable != 0 ? 0x10000 : 0;
     if ((usageFlags & 0x40) != 0) {
         if (format == 0x12e)
@@ -57,7 +57,7 @@ extern "C" char sub_14118bd20(GVClass_141ab7618* self /* src: GUESS (medium) */,
             self->bindFlags |= 0x20;
     }
     int unk38 = self->width;
-    *(long long*)((Struct_14118bd20_a1*)self)->unk4C = 1;
+    *(long long*)((Struct_14118bd20_a1*)self)->sampleDesc = 1;
     GMemoryHeap* mm = GMemory_pGlobalHeap;
     void* texMemory = ((void* (*)(void*, unsigned int, int))mm->vtbl->Alloc_A)(
         mm, unk38 * texHeight * bytesPerPixel, 0);

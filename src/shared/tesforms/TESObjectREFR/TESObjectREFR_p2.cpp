@@ -90,7 +90,7 @@ namespace {
 // Struct_14086aca0_form_h: the fields this code uses; src: SHAPE (1 accesses, class not known)
 struct Struct_14086aca0_form_h {
     unsigned char _pad_0[0x68];
-    unsigned char unk68[0x8];  // 68
+    unsigned char variations[0x8];  // 68  src: GUESS (medium)
 };
 }
 
@@ -106,7 +106,7 @@ namespace {
 // Struct_1406c7e50_bipedData_el: the fields this code uses; src: SHAPE (1 accesses, class not known)
 struct Struct_1406c7e50_bipedData_el {
     unsigned char _pad_0[0x30];
-    char* unk30;                        // 30
+    char* partNode;                        // 30  src: GUESS (medium)
     unsigned char _pad_38[0x40];        // 38
 };
 }
@@ -114,7 +114,7 @@ struct Struct_1406c7e50_bipedData_el {
 namespace {
 // Struct_14086aca0_form_el: the fields this code uses; src: SHAPE (1 accesses, class not known)
 struct Struct_14086aca0_form_el {
-    char* unk00;                        // 00
+    char* spell;                        // 00  src: GUESS (medium)
     unsigned char _pad_8[0x10];         // 08
 };
 }
@@ -197,9 +197,9 @@ namespace {
 // Struct_1402e02d0_DAT_1431df408: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_1402e02d0_DAT_1431df408 {
     unsigned char _pad_0[0x38];
-    void* unk38;  // 38
+    void* lastSelectedDialogue;  // 38  src: GUESS (low) (field of MenuTopicManager)
     unsigned char _pad_40[0x28];
-    int unk68;  // 68
+    int speaker;  // 68  src: GUESS (low) (field of MenuTopicManager)
     unsigned char _pad_6C[0x4];
 };
 static_assert(sizeof(Struct_1402e02d0_DAT_1431df408) == 0x70, "Struct_1402e02d0_DAT_1431df408 layout");
@@ -284,9 +284,9 @@ namespace {
 // Struct_14086aca0_form: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_14086aca0_form {
     unsigned char _pad_0[0x90];
-    char* unk90;  // 90
+    char* childForm;  // 90  src: GUESS (medium)
     unsigned char _pad_98[0xD8];
-    float unk170;  // 170
+    float speedFactor;  // 170  src: GUESS (low)
     unsigned char _pad_174[0x4];
 };
 static_assert(sizeof(Struct_14086aca0_form) == 0x178, "Struct_14086aca0_form layout");
@@ -328,8 +328,8 @@ namespace {
 // Struct_1406c7e50_helper: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_1406c7e50_helper {
     unsigned char _pad_0[0x8];
-    unsigned char unk08[0x20];          // 08  src: SHAPE (embedded object: address only)
-    int unk28;                          // 28
+    unsigned char _refCount[0x20];          // 08  src: SHAPE (embedded object: address only); name src: GUESS (low) (field of bhkAttachmentCollisionObject)
+    int heirGain;                          // 28  src: GUESS (low) (field of bhkAttachmentCollisionObject)
 };
 static_assert(sizeof(Struct_1406c7e50_helper) == 0x2C, "Struct_1406c7e50_helper layout");
 }
@@ -471,7 +471,7 @@ namespace {
 // Struct_1408f1ef0_tlsBase: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_1408f1ef0_tlsBase {
     unsigned char _pad_0[0x2A08];
-    unsigned int unk2A08;  // 2A08
+    unsigned int initThreadEpoch;  // 2A08  src: GUESS (medium)
     unsigned char _pad_2A0C[0x4];
 };
 static_assert(sizeof(Struct_1408f1ef0_tlsBase) == 0x2A10, "Struct_1408f1ef0_tlsBase layout");
@@ -481,10 +481,10 @@ namespace {
 // Struct_1402f1b80_marker: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
 struct Struct_1402f1b80_marker {
     unsigned char _pad_0[0x18];
-    float unk18;                        // 18
-    float unk1C;                        // 1C
-    float unk20;                        // 20
-    unsigned short unk24;               // 24
+    float offsetX;                        // 18  src: GUESS (medium)
+    float offsetY;                        // 1C  src: GUESS (medium)
+    float offsetZ;                        // 20  src: GUESS (medium)
+    unsigned short heading;               // 24  src: GUESS (medium)
     unsigned char _pad_26[0x2];
 };
 static_assert(sizeof(Struct_1402f1b80_marker) == 0x28, "Struct_1402f1b80_marker layout");
@@ -1339,7 +1339,7 @@ void TESObjectREFR::UpdateSoundCallBack() {
             CreateRefHandle((unsigned*)&id, this);
             speakerHandle = id;
         }
-        if (MenuTopicManager_pInstance[0xb1] && ((Struct_1402e02d0_DAT_1431df408*)MenuTopicManager_pInstance)->unk68 == speakerHandle) {
+        if (MenuTopicManager_pInstance[0xb1] && ((Struct_1402e02d0_DAT_1431df408*)MenuTopicManager_pInstance)->speaker == speakerHandle) {
             if (!MenuTopicManager_pInstance[0xb9]) {
                 MenuTopicManager_pInstance[0xb5] = 1;
                 MenuTopicManager_AdvanceCurrentResponse(MenuTopicManager_pInstance, 0);
@@ -1380,7 +1380,7 @@ void TESObjectREFR::UpdateSoundCallBack() {
         this->SetSayToTopic(0);
         ExtraDataList_RemoveSayToInfoExtra(&this->extraList);
         SubtitleManager_HideSubtitle(SubtitleManager_pInstance, this);
-        if (!MenuTopicManager_pInstance[0xb1] && ((Struct_1402e02d0_DAT_1431df408*)MenuTopicManager_pInstance)->unk68 == speakerHandle)
+        if (!MenuTopicManager_pInstance[0xb1] && ((Struct_1402e02d0_DAT_1431df408*)MenuTopicManager_pInstance)->speaker == speakerHandle)
             MenuTopicManager_SetLastSpeaker(MenuTopicManager_pInstance, 0);
         return;
     }
@@ -1402,8 +1402,8 @@ void TESObjectREFR::UpdateSoundCallBack() {
             return;
     }
 
-    if (((Struct_1402e02d0_DAT_1431df408*)MenuTopicManager_pInstance)->unk38) {
-        DialogueSoundQueueNode* soundNode = (DialogueSoundQueueNode*)MenuTopic_GetCurrentResponse(((Struct_1402e02d0_DAT_1431df408*)MenuTopicManager_pInstance)->unk38);
+    if (((Struct_1402e02d0_DAT_1431df408*)MenuTopicManager_pInstance)->lastSelectedDialogue) {
+        DialogueSoundQueueNode* soundNode = (DialogueSoundQueueNode*)MenuTopic_GetCurrentResponse(((Struct_1402e02d0_DAT_1431df408*)MenuTopicManager_pInstance)->lastSelectedDialogue);
         if (soundNode) {
             const char* name = str_Empty_19;
             if (soundNode->response)
@@ -1669,9 +1669,9 @@ bool TESObjectREFR::PlayObjectInteraction(TESForm* actor /* src: GUESS (medium) 
     float mat[9];  // src: GUESS (medium)
     NiMatrix3_FromEulerAnglesXYZ(mat, x_rot, y_rot, z_rot);
 
-    float py = marker->unk1C;  // src: GUESS (medium)
-    float px = marker->unk18;  // src: GUESS (medium)
-    float pz = marker->unk20;  // src: GUESS (medium)
+    float py = marker->offsetY;  // src: GUESS (medium)
+    float px = marker->offsetX;  // src: GUESS (medium)
+    float pz = marker->offsetZ;  // src: GUESS (medium)
 
     float tz = (px * mat[6]) + (py * mat[7]) + (pz * mat[8]);  // src: GUESS (low)
     float ty = (px * mat[3]) + (py * mat[4]) + (pz * mat[5]);  // src: GUESS (low)
@@ -1686,7 +1686,7 @@ bool TESObjectREFR::PlayObjectInteraction(TESForm* actor /* src: GUESS (medium) 
 
     TESActionData data1(0, actorChar, (void*)act, (char*)this);  // src: GUESS (medium)
     if (TESActionData_Process(&data1)) {
-        float angle = ((float)marker->unk24 * kFloat_0p001) + this->data.angle.z;  // src: GUESS (medium)
+        float angle = ((float)marker->heading * kFloat_0p001) + this->data.angle.z;  // src: GUESS (medium)
         if (TaskQueueInterface_ShouldUseTaskQueue()) {
             TaskQueueInterface_QueueActorSetPosition(TaskQueueInterface_pInstance, actorChar, pos, angle, 0);
         } else {
@@ -2199,7 +2199,7 @@ long long TESObjectREFR::RefreshBipedSlotCollision(bool flag /* src: GUESS (medi
             bipedData = (unsigned long long**)this->GetBiped2();
         if (node) {
             if (*bipedData) {
-                NiNode* slotRecord = (NiNode*)((Struct_1406c7e50_bipedData_el*)(*bipedData))[slot].unk30;  // src: GUESS (medium) stride 0x78 record
+                NiNode* slotRecord = (NiNode*)((Struct_1406c7e50_bipedData_el*)(*bipedData))[slot].partNode;  // src: GUESS (medium) stride 0x78 record
                 if (slotRecord) {
                     bhkNiCollisionObject* collision = (bhkNiCollisionObject*)slotRecord->FindCollisionObject();  // src: GUESS (medium) collision object
                     if (collision) {
@@ -2211,7 +2211,7 @@ long long TESObjectREFR::RefreshBipedSlotCollision(bool flag /* src: GUESS (medi
                             NiAVObject* sceneObj = collision->sceneObject;  // src: GUESS (medium) owner object
                             NiCollisionObject* oldHelper = sceneObj->collisionObject;  // src: GUESS (medium) previous helper
                             if ((char*)oldHelper != (char*)helper) {
-                                if (helper) _InterlockedIncrement((long*)&helper->unk08);
+                                if (helper) _InterlockedIncrement((long*)&helper->_refCount);
                                 *(char**)&sceneObj->collisionObject = (char*)helper;
                                 if (oldHelper) {
                                     if (_InterlockedExchangeAdd((long*)&oldHelper->_refCount, -1) == 1) ((void (*)(void*))(*(NiCollisionObject_vtbl**)oldHelper)->DeleteThis)(oldHelper);
@@ -2220,7 +2220,7 @@ long long TESObjectREFR::RefreshBipedSlotCollision(bool flag /* src: GUESS (medi
                             NiCollisionObject* curHelper = sceneObj->collisionObject;  // src: GUESS (medium) helper after swap
                             if (curHelper && (char*)curHelper->sceneObject != (char*)sceneObj) ((void (*)(void*, void*))(*(NiCollisionObject_vtbl**)curHelper)->SetSceneGraphObject)(curHelper, sceneObj);
                             ((bhkNiCollisionObject*)helper)->SetBody((bhkSimpleShapePhantom*)bodyRef.p);
-                            helper->unk28 = 0x3f800000;
+                            helper->heirGain = 0x3f800000;
                         }
                     }
                 }
@@ -2491,7 +2491,7 @@ void TESObjectREFR::CalculateItemRanges(char* form /* src: GUESS (medium) */, fl
             }
             if (((k - 7) & 0xFD) != 0) {
                 if ((char)k == 8) {
-                    char* child = ((Struct_14086aca0_form*)form)->unk90;
+                    char* child = ((Struct_14086aca0_form*)form)->childForm;
                     if (child)
                         ::CombatUtilities_CalculateItemRanges(self, child, outFloor, outClamp, 0);
                 }
@@ -2506,7 +2506,7 @@ void TESObjectREFR::CalculateItemRanges(char* form /* src: GUESS (medium) */, fl
             if ((char)target->formType != 0x2A)
                 break;
             proj = (Struct_14086aca0_proj*)target->data_110.projectile;
-            projSpeed = sub_14041fba0(((Struct_14086aca0_form*)form)->unk170) * proj->projSpeed;
+            projSpeed = sub_14041fba0(((Struct_14086aca0_form*)form)->speedFactor) * proj->projSpeed;
         have_proj:
             if (!proj)
                 break;
@@ -2550,7 +2550,7 @@ void TESObjectREFR::CalculateItemRanges(char* form /* src: GUESS (medium) */, fl
         }
         case 0x77: {
             int slot = TESShout_GetHighestVariation(form);
-            char* child = ((Struct_14086aca0_form_el*)((Struct_14086aca0_form_h*)form)->unk68)[slot].unk00;
+            char* child = ((Struct_14086aca0_form_el*)((Struct_14086aca0_form_h*)form)->variations)[slot].spell;
             ::CombatUtilities_CalculateItemRanges(self, child, outFloor, outClamp, 0);
             break;
         }

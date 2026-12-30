@@ -5,9 +5,9 @@ namespace {
 // Struct_1412b1710_a1: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_1412b1710_a1 {
     unsigned char _pad_0[0x8];
-    void* unk08;                        // 08
-    void* unk10;                        // 10
-    void* unk18;                        // 18
+    void* errorCode;                        // 08  src: GUESS (medium)
+    void* primaryText;                        // 10  src: GUESS (medium)
+    void* valueText;                        // 18  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_1412b1710_a1) == 0x20, "Struct_1412b1710_a1 layout");
 }
@@ -20,10 +20,10 @@ extern "C" void sub_1412b1710(Struct_1412b1710_a1* self /* src: GUESS (medium) *
     int errorCode = *keyId;
     char* primaryText = *firstText;
     char* valueText = *secondText;
-    int* unk08 = (int*)self->unk08;
+    int* unk08 = (int*)self->errorCode;
     *unk08 = errorCode;
     if (!errorCode) {
-        BSString_Set_0d710((BSStr*)self->unk10, primaryText, 0);
-        BSString_Set_0d710((BSStr*)self->unk18, valueText, 0);
+        BSString_Set_0d710((BSStr*)self->primaryText, primaryText, 0);
+        BSString_Set_0d710((BSStr*)self->valueText, valueText, 0);
     }
 }

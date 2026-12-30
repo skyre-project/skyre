@@ -12,7 +12,7 @@ namespace {
 // Struct_1415d8a50_reader: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_1415d8a50_reader {
     unsigned char _pad_0[0x8];
-    unsigned long long unk08;  // 08
+    unsigned long long inputEnd;  // 08  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_1415d8a50_reader) == 0x10, "Struct_1415d8a50_reader layout");
 }
@@ -30,7 +30,7 @@ extern "C" long long sub_1415d8a50(clib::BSTScatterTable* reader /* src: GUESS (
     if (alignBits != 0) {
         bitBuf = reader->good;
         if (bitCount < alignBits) {
-            unsigned long long inEnd = ((Struct_1415d8a50_reader*)reader)->unk08;  // src: GUESS (medium)
+            unsigned long long inEnd = ((Struct_1415d8a50_reader*)reader)->inputEnd;  // src: GUESS (medium)
             do {
                 char* inPtr = (char*)reader->pad00;  // src: GUESS (medium)
                 unsigned char byteIn;  // src: GUESS (medium)
@@ -67,7 +67,7 @@ extern "C" long long sub_1415d8a50(clib::BSTScatterTable* reader /* src: GUESS (
     }
     s64 idx = bufBytes;  // src: GUESS (medium)
     if (bufBytes < 4) {
-        unsigned long long inEnd2 = ((Struct_1415d8a50_reader*)reader)->unk08;  // src: GUESS (medium)
+        unsigned long long inEnd2 = ((Struct_1415d8a50_reader*)reader)->inputEnd;  // src: GUESS (medium)
         do {
             char* inPtr2 = (char*)reader->pad00;  // src: GUESS (medium)
             unsigned char byteIn2;  // src: GUESS (medium)
@@ -84,7 +84,7 @@ extern "C" long long sub_1415d8a50(clib::BSTScatterTable* reader /* src: GUESS (
     if ((unsigned int)hdr[2] + ((unsigned int)hdr[3] << 8) != (len ^ 0xFFFFu))
         return 0;
     size_t copyLen = len;  // src: GUESS (medium)
-    if ((unsigned long long)len + reader->pad00 > ((Struct_1415d8a50_reader*)reader)->unk08)
+    if ((unsigned long long)len + reader->pad00 > ((Struct_1415d8a50_reader*)reader)->inputEnd)
         return 0;
     unsigned long long outPos = (unsigned long long)reader->sentinel;  // src: GUESS (medium)
     // sub_1415d92f0 = BSMemStorage::SetWritePosition; called only when the output window is short

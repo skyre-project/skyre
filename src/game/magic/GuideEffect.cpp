@@ -23,7 +23,7 @@ namespace {
 // Struct_1405c7e80_player: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_1405c7e80_player {
     unsigned char _pad_0[0x5B0];
-    unsigned char unk5B0[0x8];  // 5B0  src: SHAPE (embedded object: address only)
+    unsigned char questTargets[0x8];  // 5B0  src: SHAPE (embedded object: address only); name src: GUESS (medium)
 };
 static_assert(sizeof(Struct_1405c7e80_player) == 0x5B8, "Struct_1405c7e80_player layout");
 }
@@ -46,9 +46,9 @@ namespace {
 // Struct_1405c7e80_target1: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
 struct Struct_1405c7e80_target1 {
     unsigned char _pad_0[0x54];
-    float unk54;                        // 54
-    float unk58;                        // 58
-    float unk5C;                        // 5C
+    float posX;                        // 54  src: GUESS (medium)
+    float posY;                        // 58  src: GUESS (medium)
+    float posZ;                        // 5C  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_1405c7e80_target1) == 0x60, "Struct_1405c7e80_target1 layout");
 }
@@ -351,7 +351,7 @@ void GuideEffect::Start() {
     {
         PlayerCharacter* player = g_pPlayer;
         LockGuard guard((SpinLock*)&player->questTargetsLock);
-        FindClosestTrackedRefToPlayer((char*)((Struct_1405c7e80_player*)player)->unk5B0, &searchData);
+        FindClosestTrackedRefToPlayer((char*)((Struct_1405c7e80_player*)player)->questTargets, &searchData);
     }
 
     this->quest = (TESQuest*)searchData.unk0;
@@ -379,11 +379,11 @@ void GuideEffect::Start() {
             } else {
                 PlayerCharacter* playerRef = g_pPlayer;  // src: GUESS (medium)
                 float pz = playerRef->data.location.z;
-                float firstDeltaZ = pz - target1->unk5C;
+                float firstDeltaZ = pz - target1->posZ;
                 float py = playerRef->data.location.y;
-                float firstDeltaY = py - target1->unk58;
+                float firstDeltaY = py - target1->posY;
                 float px = playerRef->data.location.x;
-                float firstDeltaX = px - target1->unk54;
+                float firstDeltaX = px - target1->posX;
 
                 float secondDeltaZ = pz - target2->data.location.z;
                 float secondDeltaY = py - target2->data.location.y;

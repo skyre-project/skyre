@@ -37,7 +37,7 @@ namespace {
 // Struct_1405b7c80_self_2: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_1405b7c80_self_2 {
     unsigned char _pad_0[0x30];
-    unsigned char unk30[0x8];  // 30  src: SHAPE (embedded object: address only)
+    unsigned char menuEventHandler[0x8];  // 30  src: SHAPE (embedded object: address only); name src: GUESS (medium)
 };
 static_assert(sizeof(Struct_1405b7c80_self_2) == 0x38, "Struct_1405b7c80_self_2 layout");
 }
@@ -829,7 +829,7 @@ ModManagerMenu* ModManagerMenu::DeletingDtor(unsigned int flags /* src: GUESS (m
     SKD_FN(1405b7c80);
     ModManagerMenu* self /* src: GUESS (high) */ = this;
     ((void**)self)[0] = ModManagerMenu_vftable;
-    *(void**)&(*(unsigned char(*)[8])((Struct_1405b7c80_self_2*)self)->unk30) = ModManagerMenu_vftable_MenuEventHandler;
+    *(void**)&(*(unsigned char(*)[8])((Struct_1405b7c80_self_2*)self)->menuEventHandler) = ModManagerMenu_vftable_MenuEventHandler;
     ((void**)self)[8] = ModManagerMenu_vftable_GFxFunctionHandler;
     void* gfxMovie = self->uiMovie;  // src: GUESS (medium) (GFx movie, checked for _root.CodeObj)
     if (gfxMovie && (*(unsigned char (**)(void*, const char*))(*(char**)gfxMovie + 0x50))(gfxMovie, "_root.CodeObj"))
@@ -838,7 +838,7 @@ ModManagerMenu* ModManagerMenu::DeletingDtor(unsigned int flags /* src: GUESS (m
         (*(void (**)(void*))(*(char**)(*(void**)&g_pMovieView) + 0x228))(g_pMovieView);
     g_pMovieView = nullptr;
     ControlMap_SetTextEntryMode(ControlMap_pInstance, 0);
-    g_pMenuControls->UnregisterHandler((MenuEventHandler*)&(*(unsigned char(*)[8])((Struct_1405b7c80_self_2*)self)->unk30));
+    g_pMenuControls->UnregisterHandler((MenuEventHandler*)&(*(unsigned char(*)[8])((Struct_1405b7c80_self_2*)self)->menuEventHandler));
     if (ContentMenu_TestFlags(g_ContentMenu, (char*)16)) {
         ModManagerMenu_Close();
         ModManager_ClearStateFlags(g_ContentMenu, (char*)16);
@@ -851,7 +851,7 @@ ModManagerMenu* ModManagerMenu::DeletingDtor(unsigned int flags /* src: GUESS (m
     UIMessageQueue_AddScaleformEvent(&g_pInterfaceStrings->topMenu, viewport);
     ((void**)self)[8] = GFxFunctionHandler_vftable;
     GRefCountImplCore_dtor_f3100((void**)self + 8);
-    *(void**)&(*(unsigned char(*)[8])((Struct_1405b7c80_self_2*)self)->unk30) = MenuEventHandler_vftable;
+    *(void**)&(*(unsigned char(*)[8])((Struct_1405b7c80_self_2*)self)->menuEventHandler) = MenuEventHandler_vftable;
     self->Destruct();
     // Bit 0 requests release; bit 2 picks the delete path.
     if (flags & 1) {

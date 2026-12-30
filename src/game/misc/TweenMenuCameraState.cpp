@@ -16,7 +16,7 @@ namespace {
 // Struct_1408ff3a0_camera: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_1408ff3a0_camera {
     unsigned char _pad_0[0x13C];
-    float unk13C;  // 13C
+    float worldFOV;  // 13C  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_1408ff3a0_camera) == 0x140, "Struct_1408ff3a0_camera layout");
 }
@@ -25,9 +25,9 @@ namespace {
 // Struct_1408ff3a0_refObj: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_1408ff3a0_refObj {
     unsigned char _pad_0[0x48];
-    unsigned char unk48[0x10];          // 48  src: SHAPE (embedded object: address only)
-    unsigned char unk58[0x10];          // 58  src: SHAPE (embedded object: address only)
-    int unk68;                          // 68
+    unsigned char local[0x10];          // 48  src: SHAPE (embedded object: address only); name src: GUESS (low) (field of NiNode)
+    unsigned char localRotationRowY[0x10];          // 58  src: SHAPE (embedded object: address only); name src: GUESS (medium)
+    int localRotationLast;                          // 68  src: GUESS (low)
 };
 static_assert(sizeof(Struct_1408ff3a0_refObj) == 0x6C, "Struct_1408ff3a0_refObj layout");
 }
@@ -124,16 +124,16 @@ void TweenMenuCameraState::Update() {
             fov = targetFov;
         }
     }
-    ((Struct_1408ff3a0_camera*)this->camera)->unk13C = fov + this->initialFOV;
+    ((Struct_1408ff3a0_camera*)this->camera)->worldFOV = fov + this->initialFOV;
     this->GetRotation(rotOut);  // src: GUESS (confidence: medium) (read off the code: vcall TweenMenuCameraState)
     RefHolder camRef;  // src: GUESS (medium) refcounted camera-side object
     // sub_140558e10 is TESCamera::GetCameraRoot: fetches the camera root ref into camRef
     if (this->camera->GetCameraRoot((NiNode**)&camRef.p)) {
         NiQuaternion_ToRotation(rotOut, xformOut);
         Struct_1408ff3a0_refObj* refObj = camRef.p;  // src: GUESS (medium) same object as camRef
-        _mm_storeu_ps((float*)&refObj->unk48, _mm_loadu_ps(&xformOut[0]));
-        _mm_storeu_ps((float*)&refObj->unk58, _mm_loadu_ps(&xformOut[4]));
-        refObj->unk68 = *(int*)&xformOut[8];
+        _mm_storeu_ps((float*)&refObj->local, _mm_loadu_ps(&xformOut[0]));
+        _mm_storeu_ps((float*)&refObj->localRotationRowY, _mm_loadu_ps(&xformOut[4]));
+        refObj->localRotationLast = *(int*)&xformOut[8];
         ZeroPair zeroArg;  // src: GUESS (low) zeroed argument for update call
         zeroArg.f = 0.0f;
         zeroArg.i = 0;

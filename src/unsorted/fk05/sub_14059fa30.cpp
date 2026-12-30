@@ -5,9 +5,9 @@
 namespace {
 // Struct_14059fa30_p: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_14059fa30_p {
-    unsigned char unk00;                // 00
-    unsigned char unk01;                // 01
-    unsigned char unk02;                // 02
+    unsigned char red;                // 00  src: GUESS (medium)
+    unsigned char green;                // 01  src: GUESS (medium)
+    unsigned char blue;                // 02  src: GUESS (medium)
     unsigned char _pad_3[0x5];
 };
 static_assert(sizeof(Struct_14059fa30_p) == 0x8, "Struct_14059fa30_p layout");
@@ -44,9 +44,9 @@ extern "C" void sub_14059fa30(ImageBuffer* dst, const ImageBuffer* src) {
                     sy = h - 1;
 
                 const Struct_14059fa30_p* p = (Struct_14059fa30_p*)(src->data + 4 * (sy * w + x));
-                r += (const uint8_t)p->unk00;
-                g += (const uint8_t)p->unk01;
-                b += (const uint8_t)p->unk02;
+                r += (const uint8_t)p->red;
+                g += (const uint8_t)p->green;
+                b += (const uint8_t)p->blue;
             }
 
             dst->data[4 * (y * dst->width + x) + 0] = r / 25;

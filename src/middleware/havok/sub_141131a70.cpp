@@ -8,7 +8,7 @@ namespace {
 // Struct_141131a70_a1: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_141131a70_a1 {
     unsigned char _pad_0[0x20];
-    unsigned char unk20[0x8];  // 20  src: SHAPE (embedded object: address only)
+    unsigned char nodeManager[0x8];  // 20  src: SHAPE (embedded object: address only); name src: GUESS (medium)
 };
 static_assert(sizeof(Struct_141131a70_a1) == 0x28, "Struct_141131a70_a1 layout");
 }
@@ -17,8 +17,8 @@ namespace {
 // Struct_141131a70_v9: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
 struct Struct_141131a70_v9 {
     unsigned char _pad_0[0x28];
-    unsigned short unk28;               // 28
-    unsigned short unk2A;               // 2A
+    unsigned short flags;               // 28  src: GUESS (medium)
+    unsigned short parentIndex;               // 2A  src: GUESS (medium)
     unsigned char _pad_2C[0x4];
 };
 static_assert(sizeof(Struct_141131a70_v9) == 0x30, "Struct_141131a70_v9 layout");
@@ -45,12 +45,12 @@ extern "C" unsigned short sub_141131a70(Struct_141131a70* self, __m128i* aabb /*
     blk.x = aabb[0];
     blk.z = userData;
     blk.w = 0x8000;
-    unsigned short unk18 = hkAabbTreeNodeManager_pushBack_36360((char*)((Struct_141131a70_a1*)self)->unk20, (char*)&self->rootNode, (char*)&self->rootIndex, &blk);
-    char* unk20 = (char*)((Struct_141131a70_a1*)self)->unk20;
+    unsigned short unk18 = hkAabbTreeNodeManager_pushBack_36360((char*)((Struct_141131a70_a1*)self)->nodeManager, (char*)&self->rootNode, (char*)&self->rootIndex, &blk);
+    char* unk20 = (char*)((Struct_141131a70_a1*)self)->nodeManager;
     if (self->rootIndex == 0x7FFF) {
         Struct_141131a70_v9* unk10 = (Struct_141131a70_v9*)sub_141135e60(unk20, (char*)(unsigned long long)unk18);
-        unk10->unk28 |= 0x7FFF;
-        unk10->unk2A = 0x7FFF;
+        unk10->flags |= 0x7FFF;
+        unk10->parentIndex = 0x7FFF;
         self->rootNode = unk10;
         self->rootIndex = unk18;
     } else {

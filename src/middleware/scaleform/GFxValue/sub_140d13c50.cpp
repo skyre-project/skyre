@@ -10,7 +10,7 @@ namespace {
 // Struct_140d13c50_v11: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_140d13c50_v11 {
     unsigned char _pad_0[0x10];
-    int unk10;  // 10
+    int refCount;  // 10  src: GUESS (medium)
     unsigned char _pad_14[0x4];
 };
 static_assert(sizeof(Struct_140d13c50_v11) == 0x18, "Struct_140d13c50_v11 layout");
@@ -20,7 +20,7 @@ namespace {
 // Struct_140d13c50_v9: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_140d13c50_v9 {
     unsigned char _pad_0[0x10];
-    int unk10;  // 10
+    int refCount;  // 10  src: GUESS (medium)
     unsigned char _pad_14[0x4];
 };
 static_assert(sizeof(Struct_140d13c50_v9) == 0x18, "Struct_140d13c50_v9 layout");
@@ -47,9 +47,9 @@ extern "C" char sub_140d13c50(GASPrototypeBase* self, GASObject* pthis, GASStrin
     if ((refFlags & 2) == 0) {
         Struct_140d13c50_v9* object = (Struct_140d13c50_v9*)out.p;
         if (object) {
-            int unk10 = object->unk10;
+            int unk10 = object->refCount;
             if ((unk10 & 0x3ffffff) != 0) {
-                object->unk10 = unk10 - 1;
+                object->refCount = unk10 - 1;
                 GRefCountBaseGC_323_ReleaseInternal((char*)object);
                 refFlags = out.f;
             }
@@ -59,9 +59,9 @@ extern "C" char sub_140d13c50(GASPrototypeBase* self, GASObject* pthis, GASStrin
     if ((refFlags & 1) == 0) {
         Struct_140d13c50_v11* object = (Struct_140d13c50_v11*)out.q;
         if (object) {
-            int unk10 = object->unk10;
+            int unk10 = object->refCount;
             if ((unk10 & 0x3ffffff) != 0) {
-                object->unk10 = unk10 - 1;
+                object->refCount = unk10 - 1;
                 GRefCountBaseGC_323_ReleaseInternal((char*)object);
             }
         }

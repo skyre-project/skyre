@@ -64,7 +64,7 @@ namespace {
 // Struct_140bb3360_w: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_140bb3360_w {
     unsigned char _pad_0[0x30];
-    void* unk30;  // 30
+    void* boneWeights;  // 30  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_140bb3360_w) == 0x38, "Struct_140bb3360_w layout");
 }
@@ -92,8 +92,8 @@ namespace {
 // Struct_140bb3360_child: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
 struct Struct_140bb3360_child {
     unsigned char _pad_0[0x30];
-    void* unk30;                        // 30
-    void* unk38;                        // 38
+    void* generator;                        // 30  src: GUESS (low)
+    void* boneWeightArray;                        // 38  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_140bb3360_child) == 0x40, "Struct_140bb3360_child layout");
 }
@@ -225,7 +225,7 @@ bool BSBoneSwitchGenerator::isValid(Opaque_140bb3360_report* report /* src: GUES
                 break;
             Struct_140bb3360_child* child = (Struct_140bb3360_child*)*(char**)(childOffset + (char*)this->childrenAData);
             Struct_140bb3360_childData* childData;  // src: GUESS (low) child's bone-weight owner
-            if (child && child->unk30 && (childData = (Struct_140bb3360_childData*)child->unk38) != 0) {
+            if (child && child->generator && (childData = (Struct_140bb3360_childData*)child->boneWeightArray) != 0) {
                 if (!arr.count) {
                     int boneCount = childData->boneCount;  // src: GUESS (medium) number of bones
                     int cap = arr.cap & 0x3fffffff;
@@ -247,7 +247,7 @@ bool BSBoneSwitchGenerator::isValid(Opaque_140bb3360_report* report /* src: GUES
                             if (hkStringPtr_getLength((char*)report))
                                 break;
                             Struct_140bb3360_w* w = (Struct_140bb3360_w*)*(char**)(*(char**)(childOffset + (char*)this->childrenAData) + 0x38);
-                            if (((float*)w->unk30)[weightOffset] > 0.0f) {
+                            if (((float*)w->boneWeights)[weightOffset] > 0.0f) {
                                 if (arr.data[weightOffset])
                                     hkStringPtr_ctor_a77f0(report, "Two sets of bone weights overlap");
                                 else

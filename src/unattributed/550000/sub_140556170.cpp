@@ -5,7 +5,7 @@
 namespace {
 // Struct_140556170_objRef: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_140556170_objRef {
-    void* unk00;  // 00
+    void* ragdollDriver;  // 00  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_140556170_objRef) == 0x8, "Struct_140556170_objRef layout");
 }
@@ -13,18 +13,18 @@ static_assert(sizeof(Struct_140556170_objRef) == 0x8, "Struct_140556170_objRef l
 namespace {
 // Struct_140556170_self: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_140556170_self {
-    float unk00;                        // 00
-    char unk04;                         // 04
+    float easeDuration;                        // 00  src: GUESS (low)
+    char isHandled;                         // 04  src: GUESS (medium)
     unsigned char _pad_5[0x3];
 };
 static_assert(sizeof(Struct_140556170_self) == 0x8, "Struct_140556170_self layout");
 }
 extern "C" int sub_140556170(Struct_140556170_self* self /* src: GUESS (medium) */, Struct_140556170_objRef* objRef /* src: GUESS (medium) */) {
-    BSIRagdollDriver* obj = (BSIRagdollDriver*)objRef->unk00;  // src: GUESS (medium)
+    BSIRagdollDriver* obj = (BSIRagdollDriver*)objRef->ragdollDriver;  // src: GUESS (medium)
     if (obj) {
         // Push the float value to the target object's slot 0x58, then mark self as dirty.
-        obj->EaseInConstraintsImpl(self->unk00);
-        self->unk04 = 1;
+        obj->EaseInConstraintsImpl(self->easeDuration);
+        self->isHandled = 1;
     }
     return 1;
 }

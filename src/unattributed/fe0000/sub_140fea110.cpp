@@ -16,7 +16,7 @@ namespace {
 // Struct_140fea110_p: the fields this code uses; src: SHAPE (1 accesses, class not known)
 struct Struct_140fea110_p {
     unsigned char _pad_0[0x8];
-    unsigned char unk08[0x8];  // 08
+    unsigned char refCount[0x8];  // 08  src: GUESS (medium)
 };
 }
 struct NiAVObject;
@@ -34,7 +34,7 @@ static_assert(sizeof(Struct_140fea110_old) == 0x10, "Struct_140fea110_old layout
 namespace {
 // Struct_140fea110_out: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_140fea110_out {
-    void* unk00;  // 00
+    void* heldRef;  // 00  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_140fea110_out) == 0x8, "Struct_140fea110_out layout");
 }
@@ -60,10 +60,10 @@ extern "C" bool sub_140fea110(NiNode* self /* src: GUESS (medium) */, NiNode* ct
     SP8 sp((char*)self->Clone());  // ref-counted acquire, released at scope exit
     char tmp[8];  // src: GUESS (low) -- scratch output for 140feada0
     ApplyMorphOffsetsToTreePair((NiNode*)sp.p, ctx, weight, (NiNode*)tmp);
-    NiRefObject* old = (NiRefObject*)out->unk00;  // src: GUESS (medium) -- previously published object
+    NiRefObject* old = (NiRefObject*)out->heldRef;  // src: GUESS (medium) -- previously published object
     if ((char*)old != sp.p) {
-        if (sp.p) _InterlockedIncrement((long*)&((Struct_140fea110_p*)sp.p)->unk08[0]);
-        out->unk00 = sp.p;
+        if (sp.p) _InterlockedIncrement((long*)&((Struct_140fea110_p*)sp.p)->refCount[0]);
+        out->heldRef = sp.p;
         if (old) {
             if (_InterlockedDecrement((long*)&(*(unsigned char(*)[8])(&old->_refCount))) == 0)
                 old->DeleteThis();

@@ -6,9 +6,9 @@ namespace {
 // Struct_140dd60e0_result: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_140dd60e0_result {
     unsigned char _pad_0[0x8];
-    long long unk08;                    // 08
-    unsigned char unk10[0x8];           // 10  src: SHAPE (embedded object: address only)
-    long long unk18;                    // 18
+    long long next;                    // 08  src: GUESS (medium)
+    unsigned char refCount[0x8];           // 10  src: SHAPE (embedded object: address only); name src: GUESS (medium)
+    long long prev;                    // 18  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_140dd60e0_result) == 0x20, "Struct_140dd60e0_result layout");
 }
@@ -47,11 +47,11 @@ extern "C" long long sub_140dd60e0(long long objectBase /* src: GUESS (medium) *
         for (unsigned long long i = 0; i < childCount; ++i) {
             result = (Struct_140dd60e0_result*)((long long*)(*(long long*)(self->childArray)))[i];
             if (result) {
-                unsigned* rc = (unsigned*)&result->unk10;
+                unsigned* rc = (unsigned*)&result->refCount;
                 --*rc;
                 if ((((*rc) >> 27) & 1) == 0) {
-                    result->unk18 = (long long)((GRefCountBaseGC_323*)(*(long long*)&b->pLastPtr->pRCC))->pPrev;
-                    result->unk08 = (long long)b->pLastPtr->pNext;
+                    result->prev = (long long)((GRefCountBaseGC_323*)(*(long long*)&b->pLastPtr->pRCC))->pPrev;
+                    result->next = (long long)b->pLastPtr->pNext;
                     *(long long*)&((GRefCountBaseGC_323*)(*(long long*)&b->pLastPtr->pRCC))->pPrev = (long long)result;
                     *(long long*)&b->pLastPtr->pNext = (long long)result;
                     b->pLastPtr = (GRefCountBaseGC_323*)result;

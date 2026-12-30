@@ -10,8 +10,8 @@ namespace {
 struct Struct_140210a40_newNode {
     unsigned char _pad_0[0x1F0];
     long long rightChild;                   // 1F0  src: GUESS (low)
-    unsigned char unk1F8[0x204];        // 1F8  src: SHAPE (embedded object: address only)
-    unsigned int unk3FC;                // 3FC
+    unsigned char children[0x204];        // 1F8  src: SHAPE (embedded object: address only); name src: GUESS (medium)
+    unsigned int keyCount;                // 3FC  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_140210a40_newNode) == 0x400, "Struct_140210a40_newNode layout");
 }
@@ -24,7 +24,7 @@ namespace {
 // Struct_140210a40_node_a: the arrays this code reads in it (one element each, the length is not known); src: SHAPE (class not known)
 struct Struct_140210a40_node_a {
     unsigned char _pad_0[0x1F0];
-    long long unk1F0[1];  // 1F0
+    long long children[1];  // 1F0  src: GUESS (medium)
 };
 }
 
@@ -38,11 +38,11 @@ extern "C" long long sub_140210a40(Struct_140210a40_newNode* newNode /* src: GUE
         *pendingKey = node->middleKey;
         newRightChild = node->middleChild;
         crt_memcpy_s_0c240(newNode, 0xf8, &node->upperKeys, 0xf8);
-        crt_memcpy_s_0c240(&newNode->unk1F8, 0xf8, &node->upperChildren, 0xf8);
+        crt_memcpy_s_0c240(&newNode->children, 0xf8, &node->upperChildren, 0xf8);
         ShiftSlotRunUpByOne((char*)node, insertPos, 0x1e);
         ret = insertPos + 1;  // src: GUESS (low)
         ((long long*)node)[insertPos] = midKey;
-        ((Struct_140210a40_node_a*)node)->unk1F0[ret] = rightChild;
+        ((Struct_140210a40_node_a*)node)->children[ret] = rightChild;
     } else {
         unsigned copyStart = 0;  // src: GUESS (low)
         unsigned rightIdx = insertPos - 0x1f;  // src: GUESS (low)
@@ -59,7 +59,7 @@ extern "C" long long sub_140210a40(Struct_140210a40_newNode* newNode /* src: GUE
         }
         if (needTail) BTreeNode_CopyKeysAndChildren((char*)newNode, copyStart, (char*)node, copyStart + 0x1f, 0x1f - copyStart);
     }
-    newNode->unk3FC = 0x1f;
+    newNode->keyCount = 0x1f;
     node->entryCount = 0x1f;
     newNode->rightChild = newRightChild;
     return ret;  // src: GUESS (low)

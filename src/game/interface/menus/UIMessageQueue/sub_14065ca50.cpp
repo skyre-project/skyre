@@ -11,10 +11,10 @@ namespace {
 // Struct_14065ca50_entry: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_14065ca50_entry {
     unsigned char _pad_0[0x30];
-    unsigned char unk30[0x8];           // 30  src: SHAPE (embedded object: address only)
-    unsigned int unk38;                 // 38
+    unsigned char soundCategory[0x8];           // 30  src: SHAPE (embedded object: address only); name src: GUESS (medium)
+    unsigned int flags;                 // 38  src: GUESS (medium)
     unsigned char _pad_3C[0x12];
-    unsigned short unk4E;  // 4E
+    unsigned short defaultVolume;  // 4E  src: GUESS (low)
 };
 static_assert(sizeof(Struct_14065ca50_entry) == 0x50, "Struct_14065ca50_entry layout");
 }
@@ -23,7 +23,7 @@ namespace {
 // Struct_14065ca50_settings: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_14065ca50_settings {
     unsigned char _pad_0[0x8];
-    float unk08;  // 08
+    float masterVolume;  // 08  src: GUESS (medium)
     unsigned char _pad_C[0x4];
 };
 static_assert(sizeof(Struct_14065ca50_settings) == 0x10, "Struct_14065ca50_settings layout");
@@ -151,7 +151,7 @@ extern "C" void sub_14065ca50() {
     BSAudioManager_RefreshAllSounds(audioMgr);
 
     Struct_14065ca50_settings* settings = (Struct_14065ca50_settings*)TESAudio_QMasterAudioVolumeSetting();  // src: GUESS (low) (object with float at +0x8)
-    settings->unk08 = kFloat_1_copy8;
+    settings->masterVolume = kFloat_1_copy8;
 
     TESDataHandler* manager = g_pTESDataHandler;  // src: GUESS (low) (array at +0xc40 with count at +0xc50)
     char** it = manager->formArrays[130].size ? (char**)manager->formArrays[130].data : nullptr;
@@ -161,10 +161,10 @@ extern "C" void sub_14065ca50() {
         if (it == end)
             break;
         Struct_14065ca50_entry* entry = (Struct_14065ca50_entry*)*it;  // src: GUESS (low) (element with flags at +0x38)
-        if ((uint8_t)(entry->unk38 >> 1) & 1) {
+        if ((uint8_t)(entry->flags >> 1) & 1) {
             long long tmp;
-            InitPointerHolder((char*)&tmp, (char*)&entry->unk30);
-            UIMessageQueue_ReleaseMenuSound(&tmp, (float)(entry->unk4E) * kFloat_1p525902em5);
+            InitPointerHolder((char*)&tmp, (char*)&entry->soundCategory);
+            UIMessageQueue_ReleaseMenuSound(&tmp, (float)(entry->defaultVolume) * kFloat_1p525902em5);
         }
         ++it;
     }

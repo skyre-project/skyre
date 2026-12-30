@@ -9,9 +9,9 @@ namespace {
 // Struct_140d3f3c0_tbl: the fields this code uses; src: SHAPE (3 accesses, class not known)
 struct Struct_140d3f3c0_tbl {
     unsigned char _pad_0[0x10];
-    long long unk10;  // 10
+    long long nextInChain;  // 10  src: GUESS (medium)
     unsigned char _pad_18[0x8];
-    int* unk20;  // 20
+    int* textFormat;  // 20  src: GUESS (medium)
 };
 }
 
@@ -19,7 +19,7 @@ namespace {
 // Struct_140d3f3c0_hdr: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_140d3f3c0_hdr {
     unsigned char _pad_0[0x8];
-    unsigned long long unk08;  // 08
+    unsigned long long hashMask;  // 08  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_140d3f3c0_hdr) == 0x10, "Struct_140d3f3c0_hdr layout");
 }
@@ -36,12 +36,12 @@ inline void mm_free(void* p) {
 extern "C" void sub_140d3f3c0(void** self) {
     if (*self == 0) return;
     Struct_140d3f3c0_hdr* hdr = (Struct_140d3f3c0_hdr*)*self;
-    unsigned long long cnt = hdr->unk08 + 1;
+    unsigned long long cnt = hdr->hashMask + 1;
     unsigned long long off = 0;
     do {
         char* tbl = (char*)*self;
-        if (((Struct_140d3f3c0_tbl*)((char*)tbl + off))->unk10 != -2) {
-            int* rc = ((Struct_140d3f3c0_tbl*)((char*)tbl + off))->unk20;
+        if (((Struct_140d3f3c0_tbl*)((char*)tbl + off))->nextInChain != -2) {
+            int* rc = ((Struct_140d3f3c0_tbl*)((char*)tbl + off))->textFormat;
             if (rc != 0) {
                 *rc = *rc - 1;
                 if (*rc == 0) {
@@ -49,7 +49,7 @@ extern "C" void sub_140d3f3c0(void** self) {
                     mm_free(rc);
                 }
             }
-            ((Struct_140d3f3c0_tbl*)((char*)tbl + off))->unk10 = -2;
+            ((Struct_140d3f3c0_tbl*)((char*)tbl + off))->nextInChain = -2;
         }
         off += 0x18;
         --cnt;

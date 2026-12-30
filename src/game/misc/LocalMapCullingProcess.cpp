@@ -13,9 +13,9 @@ namespace {
 struct Struct_140248530_self {
     unsigned char _pad_0[0x301F8];
     unsigned char unk301F8[0x68];       // 301F8  src: SHAPE (embedded object: address only)
-    unsigned char unk30260[0x68];       // 30260  src: SHAPE (embedded object: address only; LocalMapCamera per the name)
+    unsigned char localMapCamera[0x68];       // 30260  src: SHAPE (embedded object: address only; LocalMapCamera per the name); name src: GUESS (low)
     NiRefObject* unk302C8;              // 302C8  refcounted member
-    unsigned char unk302D0[0x88];       // 302D0  src: SHAPE (embedded object: address only)
+    unsigned char shaderParam[0x88];       // 302D0  src: SHAPE (embedded object: address only); name src: GUESS (medium)
     NiRefObject* unk30358;              // 30358  refcounted member
 };
 static_assert(sizeof(Struct_140248530_self) == 0x30360, "Struct_140248530_self layout");
@@ -37,14 +37,14 @@ void LocalMapCullingProcess::Destruct_140248530() {
         if (rc && _InterlockedExchangeAdd((volatile long*)&rc->_refCount, -1) == 1)
             rc->DeleteThis();
 
-        ImageSpaceShaderParam_dtor_2aeb0((ImageSpaceShaderParam*)self->unk302D0);
+        ImageSpaceShaderParam_dtor_2aeb0((ImageSpaceShaderParam*)self->shaderParam);
 
         // Same release pattern for the refcounted object at +0x302c8.
         rc = self->unk302C8;
         if (rc && _InterlockedExchangeAdd((volatile long*)&rc->_refCount, -1) == 1)
             rc->DeleteThis();
 
-        LocalMapCamera_dtor_48060((LocalMapCamera*)self->unk30260);
+        LocalMapCamera_dtor_48060((LocalMapCamera*)self->localMapCamera);
         LocalMapCamera_dtor_495e0(self->unk301F8);
     } catch (...) {
         throw;

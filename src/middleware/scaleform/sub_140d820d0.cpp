@@ -5,7 +5,7 @@
 namespace {
 // Struct_140d820d0_unk00_el: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_140d820d0_unk00_el {
-    unsigned char unk00[0x8];  // 00  src: SHAPE (embedded object: address only)
+    unsigned char entries[0x8];  // 00  src: SHAPE (embedded object: address only); name src: GUESS (low)
     unsigned char _pad_8[0x8];
 };
 static_assert(sizeof(Struct_140d820d0_unk00_el) == 0x10, "Struct_140d820d0_unk00_el layout");
@@ -42,7 +42,7 @@ extern "C" void sub_140d820d0(Struct_140d81e50* p, unsigned long long n) {
         GArrayDataBase_Reserve_81e50(p, p, nc);
     p->unk08 = n;
     if (n > oldSize) {
-        Struct_140d820d0_d* d = (Struct_140d820d0_d*)((Struct_140d820d0_unk00_el*)p->items)[oldSize].unk00;
+        Struct_140d820d0_d* d = (Struct_140d820d0_d*)((Struct_140d820d0_unk00_el*)p->items)[oldSize].entries;
         unsigned long long k = n - oldSize;
         if (k) {
             do {

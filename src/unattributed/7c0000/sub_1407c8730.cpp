@@ -10,9 +10,9 @@ namespace {
 // Struct_1407c8730_self: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_1407c8730_self {
     unsigned char _pad_0[0x18];
-    unsigned char unk18[0x8];           // 18  src: SHAPE (embedded object: address only)
-    unsigned char unk20[0x28];          // 20  src: SHAPE (embedded object: address only)
-    unsigned char unk48[0x8];           // 48  src: SHAPE (embedded object: address only)
+    unsigned char tableMap[0x8];           // 18  src: SHAPE (embedded object: address only); name src: GUESS (low)
+    unsigned char tableStorage[0x28];          // 20  src: SHAPE (embedded object: address only); name src: GUESS (low)
+    unsigned char lock[0x8];           // 48  src: SHAPE (embedded object: address only); name src: GUESS (medium)
 };
 static_assert(sizeof(Struct_1407c8730_self) == 0x50, "Struct_1407c8730_self layout");
 }
@@ -51,10 +51,10 @@ extern "C" bool sub_1407c8730(BSTObjectDictionary* self, void** request /* src: 
     bool result = true;  // src: GUESS (high) return value
     LockGuard guard;  // src: GUESS (medium) scope guard for the owner lock
     Opaque_1407c8730_outParam* outParam;  // src: GUESS (low) out-pointer filled by sub_1406b8910
-    BSAutoLock_BSSpinLock_ctor(&guard.v, ((Struct_1407c8730_self*)self)->unk48);
-    if (!HashMapLookup(((Struct_1407c8730_self*)self)->unk18, request /* src: GUESS (low) */, context /* src: GUESS (low) */)) {
+    BSAutoLock_BSSpinLock_ctor(&guard.v, ((Struct_1407c8730_self*)self)->lock);
+    if (!HashMapLookup(((Struct_1407c8730_self*)self)->tableMap, request /* src: GUESS (low) */, context /* src: GUESS (low) */)) {
         if (BSResponse_LoadTable(request, g_RequestDispatcher_TryProcessRequest_data, context))  // src: GUESS (low)
-            BSTHashMap_Insert_b8910(((Struct_1407c8730_self*)self)->unk20, request, context, &outParam);  // src: GUESS (low)
+            BSTHashMap_Insert_b8910(((Struct_1407c8730_self*)self)->tableStorage, request, context, &outParam);  // src: GUESS (low)
         else
             result = false;
     }

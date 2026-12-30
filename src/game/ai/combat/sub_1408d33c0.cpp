@@ -8,7 +8,7 @@ namespace {
 // Struct_1408d33c0_oldObj: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_1408d33c0_oldObj {
     unsigned char _pad_0[0x8];
-    unsigned char unk08[0x8];  // 08  src: SHAPE (embedded object: address only)
+    unsigned char refCount[0x8];  // 08  src: SHAPE (embedded object: address only); name src: GUESS (medium)
 };
 static_assert(sizeof(Struct_1408d33c0_oldObj) == 0x10, "Struct_1408d33c0_oldObj layout");
 }
@@ -16,7 +16,7 @@ static_assert(sizeof(Struct_1408d33c0_oldObj) == 0x10, "Struct_1408d33c0_oldObj 
 namespace {
 // Struct_1408d33c0_slot: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_1408d33c0_slot {
-    void* unk00;  // 00
+    void* refTarget;  // 00  src: GUESS (low)
 };
 static_assert(sizeof(Struct_1408d33c0_slot) == 0x8, "Struct_1408d33c0_slot layout");
 }
@@ -25,15 +25,15 @@ extern "C" CombatProjectileAimController* ReadTaggedObject_55090(BGSLoadGameBuff
 
 extern "C" long long sub_1408d33c0(Struct_1408d33c0_slot* slot /* src: GUESS (medium) */, BGSLoadGameBuffer* stream /* src: GUESS (medium) */) {
     long long newObj = (long long)ReadTaggedObject_55090(stream);  // src: GUESS (medium)
-    Struct_1408d33c0_oldObj* oldObj = (Struct_1408d33c0_oldObj*)slot->unk00;  // src: GUESS (medium)
+    Struct_1408d33c0_oldObj* oldObj = (Struct_1408d33c0_oldObj*)slot->refTarget;  // src: GUESS (medium)
     if ((char*)oldObj != (char*)newObj) {
         // +8 holds the refcount: take a reference on the new object
         if (newObj)
             _InterlockedIncrement((volatile long*)(newObj + 8));
-        slot->unk00 = (void*)newObj;
+        slot->refTarget = (void*)newObj;
         if (oldObj) {
             // drop the reference on the old object; free it via vtable slot 1 when it hits zero
-            newObj = (unsigned int)_InterlockedExchangeAdd((volatile long*)&oldObj->unk08, -1);
+            newObj = (unsigned int)_InterlockedExchangeAdd((volatile long*)&oldObj->refCount, -1);
             if ((int)newObj == 1)
                 return ((long long (*)(void*))(*(const NiRefObject_vtbl**)oldObj)->DeleteThis)(oldObj);
         }

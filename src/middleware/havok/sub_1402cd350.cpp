@@ -18,10 +18,10 @@ namespace {
 // Struct_1402cd350_ret: the fields this code uses; src: SHAPE (3 accesses, class not known)
 struct Struct_1402cd350_ret {
     unsigned char _pad_0[0x20];
-    unsigned char unk20[0xA8];          // 20
+    unsigned char gravity[0xA8];          // 20  src: GUESS (medium)
     char* unkC8;                        // C8
     unsigned char _pad_D0[0x8];
-    char* unkD8;  // D8
+    char* havokWorld;  // D8  src: GUESS (medium)
 };
 }
 
@@ -88,7 +88,7 @@ extern "C" void sub_1402cd350(char flag /* src: GUESS (low) */, char* player /* 
         Blob b;
         float* worldExtents = pk.fd8;
         if (!getv(player)) return;
-        char* world = ((Struct_1402cd350_ret*)(getv(player)))->unkD8;
+        char* world = ((Struct_1402cd350_ret*)(getv(player)))->havokWorld;
         if (!world) return;
         hkpWorldCinfo_ctor_d0920((Cinfo*)&pk, (const Cinfo*)(player + 0xc5e0));
         pk.vt = bhkWorldCinfo_vftable;
@@ -99,7 +99,7 @@ extern "C" void sub_1402cd350(char flag /* src: GUESS (low) */, char* player /* 
             worldExtents[3] = value;
         else
             worldExtents[3] = kFloat_20;
-        __m128 m = _mm_loadu_ps((float*)&((Struct_1402cd350_ret*)(getv(player)))->unk20[0]);
+        __m128 m = _mm_loadu_ps((float*)&((Struct_1402cd350_ret*)(getv(player)))->gravity[0]);
         __m128 squared = _mm_mul_ps(m, m);
         float partialSum = _mm_shuffle_ps(squared, squared, 0x55).m128_f32[0] + squared.m128_f32[0];
         __m128 lengthSquared = _mm_shuffle_ps(squared, squared, 0xAA);

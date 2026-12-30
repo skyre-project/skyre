@@ -12,7 +12,7 @@ namespace {
 // Struct_1408d6100_refHeld: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_1408d6100_refHeld {
     char* unk00;                        // 00
-    int unk08;                          // 08
+    int refCount;                          // 08  src: GUESS (medium)
     unsigned char _pad_C[0x4];
 };
 static_assert(sizeof(Struct_1408d6100_refHeld) == 0x10, "Struct_1408d6100_refHeld layout");
@@ -22,7 +22,7 @@ namespace {
 // Struct_1408d6100_refObj: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_1408d6100_refObj {
     unsigned char _pad_0[0x8];
-    int unk08;  // 08
+    int refCount;  // 08  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_1408d6100_refObj) == 0xC, "Struct_1408d6100_refObj layout");
 }
@@ -62,11 +62,11 @@ extern "C" CombatPathBuilderT* sub_1408d6100(Struct_1408d6100_refObj* refObj /* 
     result = builder;
     if (builder) {
         if (refObj)
-            _InterlockedIncrement((volatile long*)&refObj->unk08);
+            _InterlockedIncrement((volatile long*)&refObj->refCount);
         refGuard.on = true;
         refHeld = (Struct_1408d6100_refHeld*)refObj;
         if (refObj)
-            _InterlockedIncrement((volatile long*)&refObj->unk08);
+            _InterlockedIncrement((volatile long*)&refObj->refCount);
         flags = 3;
         ((CombatPathBuilderStandard*)builder)->Construct(&refHeld, (volatile long**)ctorData);
         *(void**)result = CombatPathBuilderT_CombatPathBuilderStandard_CombatPathingGoalPolicyStandard_CombatPa_vftable;
@@ -76,7 +76,7 @@ extern "C" CombatPathBuilderT* sub_1408d6100(Struct_1408d6100_refObj* refObj /* 
     if ((flags & 2) != 0) {
         flags = flags & ~2u;
         if (refHeld) {
-            if (_InterlockedExchangeAdd((volatile long*)&refHeld->unk08, -1) == 1)
+            if (_InterlockedExchangeAdd((volatile long*)&refHeld->refCount, -1) == 1)
                 ((PolymorphicObject*)refHeld)->DeletingDtor(1);
         }
     }

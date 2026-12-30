@@ -212,11 +212,11 @@ struct Struct_140873530_self {
     unsigned char _pad_0[0x148];
     unsigned int status;  // 148  // src: FO4_PDB (confidence: medium) (CombatBehaviorThread::eStatus)
     unsigned char _pad_14C[0x1C];
-    unsigned int unk168;  // 168
+    unsigned int childCapacity;  // 168  src: GUESS (medium)
     unsigned char _pad_16C[0x4];
     long long children;  // 170  src: GUESS (low)
     unsigned char _pad_178[0x18];
-    unsigned int unk190;  // 190
+    unsigned int childCount;  // 190  src: GUESS (medium)
     unsigned char _pad_194[0x4];
 };
 static_assert(sizeof(Struct_140873530_self) == 0x198, "Struct_140873530_self layout");
@@ -547,15 +547,15 @@ void CombatBehaviorThread::SetAborted() {
     Struct_140873530_self* self /* src: GUESS (medium) */ = (Struct_140873530_self*)this;
     unsigned int i = 0;  // src: GUESS (high) loop index over children
     self->status = 2;
-    if (self->unk190 == 0)
+    if (self->childCount == 0)
         return;
     do {
         Struct_140873530_self** children = (Struct_140873530_self**)&self->children;  // src: GUESS (medium) inline child array
-        if ((int)self->unk168 >= 0)
+        if ((int)self->childCapacity >= 0)
             children = (Struct_140873530_self**)self->children;  // child array is behind a pointer
         CombatBehaviorThread_SetAborted(children[i]);
         ++i;
-    } while (i < self->unk190);
+    } while (i < self->childCount);
 }
 
 // sub_1408735a0  name: CombatBehaviorThread::SaveGame  // src: LE_MAP (?SaveGame@CombatBehaviorThread@@IAEXPAVBGSSaveFormBuffer@@@Z, matched within its source file (tools: small pool), confidence: high: second source: the FO4 pair found the same way)

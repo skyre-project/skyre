@@ -7,7 +7,7 @@ namespace {
 // Struct_141285500_a1: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_141285500_a1 {
     unsigned char _pad_0[0x8];
-    void* unk08;  // 08
+    void* titleStorage;  // 08  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_141285500_a1) == 0x10, "Struct_141285500_a1 layout");
 }
@@ -15,7 +15,7 @@ static_assert(sizeof(Struct_141285500_a1) == 0x10, "Struct_141285500_a1 layout")
 namespace {
 // Struct_141285500_a3: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
 struct Struct_141285500_a3 {
-    void* unk00;                        // 00
+    void* users;                        // 00  src: GUESS (low)
     void* callback;                        // 08  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_141285500_a3) == 0x10, "Struct_141285500_a3 layout");
@@ -38,9 +38,9 @@ struct CtrlRelease {
 
 extern "C" void sub_141285500(Struct_141285500_a1* self /* src: GUESS (medium) */, int* keyId /* src: GUESS (low) */, Struct_141285500_a3* object /* src: GUESS (low) */) {
     CtrlRelease g;
-    void* unk00 = object->unk00;
+    void* unk00 = object->users;
     g.cb = (volatile long*)object->callback;
-    object->unk00 = 0;
+    object->users = 0;
     object->callback = 0;
-    BSPlatform_BSTitleStorage_ParseUsers(self->unk08, *keyId, unk00);
+    BSPlatform_BSTitleStorage_ParseUsers(self->titleStorage, *keyId, unk00);
 }

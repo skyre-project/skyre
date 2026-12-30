@@ -10,7 +10,7 @@ namespace {
 // Struct_141151b70_a2: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_141151b70_a2 {
     unsigned char _pad_0[0x20];
-    void* unk20;  // 20
+    void* triangle;  // 20  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_141151b70_a2) == 0x28, "Struct_141151b70_a2 layout");
 }
@@ -18,9 +18,9 @@ static_assert(sizeof(Struct_141151b70_a2) == 0x28, "Struct_141151b70_a2 layout")
 namespace {
 // Struct_141151b70_v12: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
 struct Struct_141151b70_v12 {
-    void* unk00;                        // 00
+    void* entries;                        // 00  src: GUESS (medium)
     int index;                          // 08  src: GUESS (low)
-    int unk0C;                          // 0C
+    int capacityAndFlags;                          // 0C  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_141151b70_v12) == 0x10, "Struct_141151b70_v12 layout");
 }
@@ -36,7 +36,7 @@ extern "C" char DAT_1420bce08[];
 
 // locals: src: GUESS (confidence: medium) (named from their use)
 extern "C" float sub_141151b70(hkgpMesh__CollideShapeTriangle* self /* src: GUESS (medium) */, Struct_141151b70_a2* query /* src: GUESS (medium) */) {
-    __m128* unk20 = (__m128*)query->unk20;
+    __m128* unk20 = (__m128*)query->triangle;
     __m128 planeNormal = unk20[4];
     __m128 negatedNormal = _mm_xor_ps(unk20[4], *(__m128*)kMask_AllS);
     __m128 negatedDist = _mm_xor_ps(_mm_load_ss(&self->unk08), *(__m128*)kMask_AllS_copy3);
@@ -76,10 +76,10 @@ extern "C" float sub_141151b70(hkgpMesh__CollideShapeTriangle* self /* src: GUES
     self->unk28 = 1;
     Struct_141151b70_v12* object = (Struct_141151b70_v12*)self->unk20;
     if (object) {
-        if (object->index == (object->unk0C & 0x3FFFFFFF))
+        if (object->index == (object->capacityAndFlags & 0x3FFFFFFF))
             hkArrayUtil_reserveMore((void***)hkContainerHeapAllocator_s_alloc, (ArrData*)object, 8);
         int idx = object->index;
-        void** arr = (void**)object->unk00;
+        void** arr = (void**)object->entries;
         arr[idx] = unk20;
         (object->index)++;
         return 1.0f;

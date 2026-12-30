@@ -12,9 +12,9 @@ struct Actor;
 namespace {
 // Struct_1407811d0_handleArray: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
 struct Struct_1407811d0_handleArray {
-    void* unk00;  // 00
+    void* handles;  // 00  src: GUESS (medium)
     unsigned char _pad_8[0x8];
-    unsigned int unk10;  // 10
+    unsigned int handleCount;  // 10  src: GUESS (medium)
     unsigned char _pad_14[0x4];
 };
 static_assert(sizeof(Struct_1407811d0_handleArray) == 0x18, "Struct_1407811d0_handleArray layout");
@@ -35,12 +35,12 @@ bool ProcessLists::GetAlarmRunningOnPlayer() {
     s64 remaining = 4;  // src: GUESS (high)
     do {
         Struct_1407811d0_handleArray* handleArray = *handleArrays;  // src: GUESS (medium)
-        if (handleArray != 0 && handleArray->unk10 != 0) {
+        if (handleArray != 0 && handleArray->handleCount != 0) {
             unsigned idx = 0;  // src: GUESS (medium)
             do {
                 Actor* obj = 0;  // src: GUESS (medium) (actor resolved from the handle)
                 // resolve the handle at this slot to a live object (BSPointerHandle::get)
-                BSPointerHandleManagerInterface_GetSmartPointer_676c0(&((unsigned int*)handleArray->unk00)[(unsigned long long)idx], &obj);
+                BSPointerHandleManagerInterface_GetSmartPointer_676c0(&((unsigned int*)handleArray->handles)[(unsigned long long)idx], &obj);
                 RefP28 guard((char*)obj);  // src: GUESS (low)
                 // flag bit 30 gates the predicate; a hit means an active witness exists
                 if (obj && ((obj->boolBits >> 0x1e) & 1) && Actor_IsAlarmed(obj) != 0) {
@@ -48,7 +48,7 @@ bool ProcessLists::GetAlarmRunningOnPlayer() {
                     break;
                 }
                 idx++;
-            } while (idx < handleArray->unk10);
+            } while (idx < handleArray->handleCount);
         }
         handleArrays++;
         remaining--;

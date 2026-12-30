@@ -23,7 +23,7 @@ namespace {
 // Struct_140cf4ee0_node: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_140cf4ee0_node {
     unsigned char _pad_0[0x10];
-    int unk10;  // 10
+    int refCount;  // 10  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_140cf4ee0_node) == 0x14, "Struct_140cf4ee0_node layout");
 }
@@ -32,7 +32,7 @@ namespace {
 // Struct_140cf4ee0_v10: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_140cf4ee0_v10 {
     unsigned char _pad_0[0x10];
-    int unk10;  // 10
+    int refCount;  // 10  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_140cf4ee0_v10) == 0x14, "Struct_140cf4ee0_v10 layout");
 }
@@ -57,8 +57,8 @@ static __forceinline void StoreStringNode(unsigned char* a3, char* node) {
         GASValue_DropRefs(a3);
     *a3 = 5;
     ((Struct_StoreStringNode_a0*)a3)->unk08 = node;
-    int rc = *(volatile int*)&((Struct_140cf4ee0_node*)node)->unk10;
-    *(volatile int*)&((Struct_140cf4ee0_node*)node)->unk10 = rc;
+    int rc = *(volatile int*)&((Struct_140cf4ee0_node*)node)->refCount;
+    *(volatile int*)&((Struct_140cf4ee0_node*)node)->refCount = rc;
     if (!rc)
         GASStringNode_ReleaseNode(node);
 }
@@ -93,7 +93,7 @@ extern "C" void sub_140cf4ee0(GFxMovieRoot* root /* src: GUESS (medium) */, GFxV
     case 4: {
         Struct_140cf4ee0_v10* stringData = (Struct_140cf4ee0_v10*)(*(char**)&source->Value);
         if ((unsigned char)(flags >> 6) & 1) {
-            ++stringData->unk10;
+            ++stringData->refCount;
             StoreStringNode((unsigned char*)scratch, (char*)stringData);
             break;
         }
@@ -145,14 +145,14 @@ extern "C" void sub_140cf4ee0(GFxMovieRoot* root /* src: GUESS (medium) */, GFxV
                 s2 = *(const char**)s2;
             mbstowcs_s_a997e(&conv, wbuf, n, s2, 0xFFFFFFFFFFFFFFFFull);
             Struct_140cf4ee0_node* node = (Struct_140cf4ee0_node*)GASStringManager_CreateStringNode_0a300(StrMgr((char*)root), wbuf);
-            ++node->unk10;
+            ++node->refCount;
             StoreStringNode((unsigned char*)scratch, (char*)node);
             MemoryManager_Free_0bac0(wbuf);
         } else {
             if ((unsigned char)(source->Type >> 6) & 1)
                 src = *(char**)src;
             Struct_140cf4ee0_node* node = (Struct_140cf4ee0_node*)GASStringManager_CreateStringNode_09c80(StrMgr((char*)root), src);
-            ++node->unk10;
+            ++node->refCount;
             StoreStringNode((unsigned char*)scratch, (char*)node);
         }
         break;
@@ -164,7 +164,7 @@ extern "C" void sub_140cf4ee0(GFxMovieRoot* root /* src: GUESS (medium) */, GFxV
             node = (Struct_140cf4ee0_node*)*(char**)(p - 8);
         else
             node = (Struct_140cf4ee0_node*)GASStringManager_CreateStringNode_0a300(StrMgr((char*)root), (const wchar_t*)p);
-        ++node->unk10;
+        ++node->refCount;
         StoreStringNode((unsigned char*)scratch, (char*)node);
         break;
     }

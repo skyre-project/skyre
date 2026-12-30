@@ -12,9 +12,9 @@ namespace {
 // Struct_1414e8c40_pDest: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_1414e8c40_pDest {
     unsigned char _pad_0[0x170];
-    unsigned int unk170;                // 170
-    unsigned int unk174;                // 174
-    unsigned int unk178;                // 178
+    unsigned int distanceBetweenLODTrees;                // 170  src: GUESS (low) (field of BSTreeNode)
+    unsigned int branchAnimationRangeStart;                // 174  src: GUESS (low) (field of BSTreeNode)
+    unsigned int numBranchesToAnimate;                // 178  src: GUESS (low) (field of BSTreeNode)
 };
 static_assert(sizeof(Struct_1414e8c40_pDest) == 0x17C, "Struct_1414e8c40_pDest layout");
 }
@@ -47,10 +47,10 @@ unsigned int BSTreeNode::CopyMembers(char* pDest /* name src: FO4_PDB */, long l
     ((void (*)(char*, char*, long long))sub_1414e8810)((char*)this, pDest, arCloneData);
     BSTArray_BSTreeBone_Assign(&this->trunkBones, pDest + 0x188);
     BSTArray_BSTreeBone_Assign(&this->branchBones, pDest + 0x1a0);
-    ((Struct_1414e8c40_pDest*)pDest)->unk170 = this->distanceBetweenLODTrees;
-    ((Struct_1414e8c40_pDest*)pDest)->unk174 = this->branchAnimationRangeStart;
+    ((Struct_1414e8c40_pDest*)pDest)->distanceBetweenLODTrees = this->distanceBetweenLODTrees;
+    ((Struct_1414e8c40_pDest*)pDest)->branchAnimationRangeStart = this->branchAnimationRangeStart;
     unsigned int fieldValue = this->numBranchesToAnimate;  // src: GUESS (low)
-    ((Struct_1414e8c40_pDest*)pDest)->unk178 = fieldValue;
+    ((Struct_1414e8c40_pDest*)pDest)->numBranchesToAnimate = fieldValue;
     return fieldValue;  // src: GUESS (low)
 }
 

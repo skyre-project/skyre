@@ -14,7 +14,7 @@ namespace {
 // Struct_14098e280_record_2: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_14098e280_record_2 {
     unsigned char _pad_0[0x18];
-    char* unk18;  // 18
+    char* type;  // 18  src: GUESS (low)
 };
 static_assert(sizeof(Struct_14098e280_record_2) == 0x20, "Struct_14098e280_record_2 layout");
 }
@@ -22,15 +22,15 @@ namespace {
 // Struct_14098e280_record: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_14098e280_record {
     unsigned char _pad_0[0x10];
-    char* unk10;  // 10
+    char* text;  // 10  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_14098e280_record) == 0x18, "Struct_14098e280_record layout");
 }
 namespace {
 // Struct_14098e280_entry: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
 struct Struct_14098e280_entry {
-    unsigned long long unk00;           // 00
-    unsigned int unk08;                 // 08
+    unsigned long long string;           // 00  src: GUESS (medium)
+    unsigned int stringLength;                 // 08  src: GUESS (low)
     unsigned char _pad_C[0x4];
 };
 static_assert(sizeof(Struct_14098e280_entry) == 0x10, "Struct_14098e280_entry layout");
@@ -75,14 +75,14 @@ unsigned long long DialogueMenuUtils::ShowDialogueText(DialogueSoundQueueNode* n
             MemoryManager_Instance_cbuffer.OneTimeInit(&MemoryManager_Instance_uiinitFence);
         Struct_14098e280_entry* entry = (Struct_14098e280_entry*)MemoryManager_Allocate_size_align_aligned(&MemoryManager_Instance_cbuffer, 0x10, 0, false);  // src: GUESS (medium)
         if (entry) {
-            entry->unk00 = 0;
-            entry->unk08 = 0;
+            entry->string = 0;
+            entry->stringLength = 0;
             BSString_Set_0d710(entry, (char*)name, 0);
         } else {
             entry = 0;
         }
-        record->unk10 = (char*)entry;
-        BSFixedString_assign_b11e0(&((Struct_14098e280_record_2*)record)->unk18, &g_pInterfaceStrings->showText);
+        record->text = (char*)entry;
+        BSFixedString_assign_b11e0(&((Struct_14098e280_record_2*)record)->type, &g_pInterfaceStrings->showText);
         g_pUIMessageQueue->AddMessage(&g_pInterfaceStrings->dialogueMenu, 0, (IUIMessageData*)record);
     }
     return ready;  // src: GUESS (low)

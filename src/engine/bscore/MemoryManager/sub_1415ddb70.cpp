@@ -10,10 +10,10 @@ namespace {
 // Struct_1415ddb70_table: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_1415ddb70_table {
     unsigned char _pad_0[0x200];
-    unsigned short unk200;  // 200
+    unsigned short codes;  // 200  src: GUESS (medium)
     unsigned char _pad_202[0x2FE];
-    unsigned char unk500[0x108];        // 500  src: SHAPE (embedded object: address only)
-    int unk608;                         // 608
+    unsigned char codeLengths[0x108];        // 500  src: SHAPE (embedded object: address only); name src: GUESS (medium)
+    int maxCodes;                         // 608  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_1415ddb70_table) == 0x60C, "Struct_1415ddb70_table layout");
 }
@@ -32,12 +32,12 @@ extern "C" int sub_1415ddb70(Struct_1415ddb70_table* table /* src: GUESS (medium
         ++bitLength;
         ++codeLengthCounts;
     } while (bitLength < 0x10);
-    unsigned char* lengths = (unsigned char*)&table->unk500;  // src: GUESS (high) -- symbol length list
+    unsigned char* lengths = (unsigned char*)&table->codeLengths;  // src: GUESS (high) -- symbol length list
     int codeLen = 1;  // src: GUESS (medium) -- current code length being processed
-    int* limitPtr = &table->unk608;  // src: GUESS (medium) -- per-length limit array
+    int* limitPtr = &table->maxCodes;  // src: GUESS (medium) -- per-length limit array
     int codeCount = 0;  // src: GUESS (medium) -- number of codes assigned so far
     s64 codeIndex = 0;  // src: GUESS (medium)
-    unsigned char* cursor = (unsigned char*)&table->unk500;  // src: GUESS (medium)
+    unsigned char* cursor = (unsigned char*)&table->codeLengths;  // src: GUESS (medium)
     ((unsigned char*)table)[totalSymbols + 0x500] = 0;  // sentinel after the last symbol
     int nextCode = 0;  // src: GUESS (medium) -- next canonical code value
     for (int shift = 15; shift >= 0; --shift) {
@@ -62,7 +62,7 @@ extern "C" int sub_1415ddb70(Struct_1415ddb70_table* table /* src: GUESS (medium
     *(int*)((unsigned char*)table + 4 * (long long)codeLen + 0x604) = -1;
     memset(table, 0xff, 0x200);
     if (codeCount > 0) {
-        unsigned short* codeArr = &table->unk200;  // src: GUESS (medium)
+        unsigned short* codeArr = &table->codes;  // src: GUESS (medium)
         do {
             unsigned len = *lengths;  // src: GUESS (medium)
             if (len <= 9) {

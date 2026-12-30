@@ -8,7 +8,7 @@ namespace {
 // Struct_140611b80_self: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_140611b80_self {
     unsigned char _pad_0[0x8];
-    unsigned char unk08[0x8];  // 08  src: SHAPE (embedded object: address only)
+    unsigned char functorStorage[0x8];  // 08  src: SHAPE (embedded object: address only); name src: GUESS (medium)
 };
 static_assert(sizeof(Struct_140611b80_self) == 0x10, "Struct_140611b80_self layout");
 }
@@ -17,24 +17,24 @@ namespace {
 // Struct_140611b80_inner: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_140611b80_inner {
     unsigned char _pad_0[0x38];
-    void* unk38;  // 38
+    void* impl;  // 38  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_140611b80_inner) == 0x40, "Struct_140611b80_inner layout");
 }
 extern "C" void* DAT_143223e10;
 extern "C" __int64 sub_140611b80(Struct_140611b80_self* self) {
-    Struct_140611b80_inner* inner = (Struct_140611b80_inner*)&self->unk08;  // src: GUESS (medium) sub-object at self+8, compared against as the release-skip sentinel
+    Struct_140611b80_inner* inner = (Struct_140611b80_inner*)&self->functorStorage;  // src: GUESS (medium) sub-object at self+8, compared against as the release-skip sentinel
     char* volatile zero = 0;  // src: GUESS (low) volatile so the second read is not folded into the first
     __int64 result = 0;  // src: GUESS (medium) return value of the last release call
-    char* first = (char*)inner->unk38;  // src: GUESS (medium) pointer held at inner+0x38
+    char* first = (char*)inner->impl;  // src: GUESS (medium) pointer held at inner+0x38
     if (first) {
         result = ((long long (*)(void*, bool))(*(StdFunctionImpl_vtbl**)first)->DeleteThis)(first, first != (char*)inner);
     }
     char* second = zero;  // src: GUESS (low) reloaded through volatile slot
-    inner->unk38 = 0;
+    inner->impl = 0;
     if (second) {
         result = ((long long (*)(void*, bool))(*(StdFunctionImpl_vtbl**)second)->DeleteThis)(second, second != (char*)inner);
-        inner->unk38 = 0;
+        inner->impl = 0;
     }
     g_ReleaseHeldObjectAndClearGlobal_pMainMenu = 0;
     return result;

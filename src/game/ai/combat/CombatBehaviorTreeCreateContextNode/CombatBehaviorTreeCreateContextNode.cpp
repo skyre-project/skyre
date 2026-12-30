@@ -48,7 +48,7 @@ namespace {
 // Struct_1408a7070_slotA: the fields this code uses; src: SHAPE (1 accesses, class not known)
 struct Struct_1408a7070_slotA {
     unsigned char _pad_0[0x8];
-    unsigned int unk08;  // 08
+    unsigned int offset;  // 08  src: GUESS (medium)
 };
 }
 
@@ -126,7 +126,7 @@ namespace {
 // Struct_1408a7070_self: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_1408a7070_self {
     unsigned char _pad_0[0x128];
-    unsigned char unk128[0x8];  // 128  src: SHAPE (embedded object: address only)
+    unsigned char currentNodeRef[0x8];  // 128  src: SHAPE (embedded object: address only); name src: GUESS (low)
 };
 static_assert(sizeof(Struct_1408a7070_self) == 0x130, "Struct_1408a7070_self layout");
 }
@@ -658,8 +658,8 @@ void CombatBehaviorTreeCreateContextNode::Enter_CombatBehaviorContextFlee(void* 
     unsigned char outBuf[24];  // src: GUESS (low)
 
     ByteBuffer_ReserveAdvance((void**)apThread, (void**)&slotA, 8);
-    *(uint64_t*)((char*)self->buffer + ((Struct_1408a7070_slotA*)(&slotA))->unk08) = 0;
-    slotSaved = *(__m128i*)((Struct_1408a7070_self*)self)->unk128;
+    *(uint64_t*)((char*)self->buffer + ((Struct_1408a7070_slotA*)(&slotA))->offset) = 0;
+    slotSaved = *(__m128i*)((Struct_1408a7070_self*)self)->currentNodeRef;
 
     Struct_14055f110* resultSlot = (Struct_14055f110*)ByteBuffer_ReserveAdvance((void**)apThread, (void**)outBuf, 16);  // src: GUESS (medium)
     char* dst = 0;  // src: GUESS (medium)
@@ -671,7 +671,7 @@ void CombatBehaviorTreeCreateContextNode::Enter_CombatBehaviorContextFlee(void* 
     *(__m128i*)dst = slotSaved;
     Opaque_1408a7070_oldField* oldField = (Opaque_1408a7070_oldField*)self->unk138;  // src: GUESS (medium)
     Struct_1408a7070_tlsBlock* tlsBlock = (Struct_1408a7070_tlsBlock*)tebTls[tlsIndex];  // src: GUESS (low)
-    *(__m128i*)((Struct_1408a7070_self*)self)->unk128 = slotA;
+    *(__m128i*)((Struct_1408a7070_self*)self)->currentNodeRef = slotA;
     Struct_1408a7070_mgr* mgr = tlsBlock->mgr;  // src: GUESS (low)
     Struct_140889210_ctxObj* ctxObj = mgr->ctxObj;  // src: GUESS (low)
     CombatController* rbNode = (CombatController*)ctxObj->context;  // src: GUESS (low)
@@ -693,14 +693,14 @@ void CombatBehaviorTreeCreateContextNode::Enter_CombatBehaviorContextHide(char* 
     ByteBuffer_ReserveAdvance((void**)apThread, (void**)&keyPair, 8);
     // zero the 8-byte slot reserved at keyPair.hi
     *(unsigned long long*)(*(char**)apThread + (unsigned)keyPair.hi) = 0;
-    savedTail = *(OW*)((Struct_1408a7070_self*)apThread)->unk128;
+    savedTail = *(OW*)((Struct_1408a7070_self*)apThread)->currentNodeRef;
     Struct_14055f110* slot = (Struct_14055f110*)ByteBuffer_ReserveAdvance((void**)apThread, (void**)buf, 0x10);  // src: GUESS (low)
     char* dst = 0;  // src: GUESS (low)
     if (*((void**)slot))
         dst = *(char**)*((void**)slot) + slot->offset;
     // store the saved tail at dst, then install the new key pair at self+0x128
     *(OW*)dst = savedTail;
-    *(OW*)((Struct_1408a7070_self*)apThread)->unk128 = keyPair;
+    *(OW*)((Struct_1408a7070_self*)apThread)->currentNodeRef = keyPair;
     return CombatBehaviorThread_Descend(apThread, 0);
 }
 

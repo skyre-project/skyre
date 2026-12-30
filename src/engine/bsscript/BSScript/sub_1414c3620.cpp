@@ -7,7 +7,7 @@ namespace {
 // Struct_1414c3620_ptr: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_1414c3620_ptr {
     unsigned char _pad_0[0x8];
-    char* unk08;  // 08
+    char* name;  // 08  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_1414c3620_ptr) == 0x10, "Struct_1414c3620_ptr layout");
 }
@@ -18,7 +18,7 @@ struct Opaque_1414c3620_repo;
 namespace {
 // Struct_1414c3620_table: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
 struct Struct_1414c3620_table {
-    void* unk00;  // 00
+    void* elements;  // 00  src: GUESS (medium)
     unsigned char _pad_8[0x8];
     unsigned int count;  // 10  src: GUESS (low)
     unsigned char _pad_14[0x4];
@@ -29,7 +29,7 @@ static_assert(sizeof(Struct_1414c3620_table) == 0x18, "Struct_1414c3620_table la
 namespace {
 // Struct_1414c3620_ctx: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
 struct Struct_1414c3620_ctx {
-    void* unk00;                        // 00
+    void* stream;                        // 00  src: GUESS (medium)
     void* policy;                        // 08  src: GUESS (low)
     void* logger;                        // 10  src: GUESS (low)
     bool cont;                         // 18  src: GUESS (low)
@@ -95,7 +95,7 @@ extern "C" int sub_1414c3620(Struct_1414c3620_table* table /* src: GUESS (medium
     if (!count)
         return true;
 
-    char** begin = (char**)table->unk00;  // src: GUESS (medium)
+    char** begin = (char**)table->elements;  // src: GUESS (medium)
     char** end = begin + count;  // src: GUESS (medium)
     if (begin == end)
         return true;
@@ -109,17 +109,17 @@ extern "C" int sub_1414c3620(Struct_1414c3620_table* table /* src: GUESS (medium
             handle = (*(uint64_t (**)(void*, void*))(*(char**)policy + 0x40))(policy, *begin);  // retail rdx = [r14] (*begin), tested before the call
             TypeInfoPtr ti(*(volatile long**)(*begin + 0x8));  // src: GUESS (medium)
             if (ti.ptr) {
-                BSFixedString_assign_b11e0(&name.data, &((Struct_1414c3620_ptr*)ti.ptr)->unk08);
+                BSFixedString_assign_b11e0(&name.data, &((Struct_1414c3620_ptr*)ti.ptr)->name);
             }
         }
 
         bool ok = false;  // src: GUESS (medium)
         if (ctx->cont) {
-            if (BSStorage_Write_unsigned_int64(ctx->unk00, handle) == 0) {
+            if (BSStorage_Write_unsigned_int64(ctx->stream, handle) == 0) {
                 ctx->cont = true;
                 void* policy = ctx->policy;  // src: GUESS (medium)
                 Opaque_1414c3620_repo* repo = (Opaque_1414c3620_repo*)(*(void* (**)(void*))(*(char**)policy + 0x80))(policy);  // src: GUESS (medium)
-                if (BSScript_Internal_WritableStringTable_WriteStringCI(repo, ctx->unk00, &name.data)) {
+                if (BSScript_Internal_WritableStringTable_WriteStringCI(repo, ctx->stream, &name.data)) {
                     ok = true;
                 }
             }

@@ -771,7 +771,7 @@ namespace {
 // Struct_1402e5fe0_entry: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_1402e5fe0_entry {
     unsigned char _pad_0[0x38];
-    int unk38;  // 38
+    int nodeIndex;  // 38  src: GUESS (low)
     unsigned char _pad_3C[0x4];
 };
 }
@@ -785,7 +785,7 @@ struct Struct_1402e5fe0_node {
 namespace {
 // Struct_1402e5fe0_slot: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_1402e5fe0_slot {
-    void* unk00;  // 00
+    void* child;  // 00  src: GUESS (medium)
 };
 }
 extern "C" char TESObjectREFR_RemoveAddonNodes(void* a1);  // 1402e5fe0
@@ -2142,7 +2142,7 @@ char TESObjectREFR::RemoveAddonNodes(BSFadeNode* self) {
                 do {
                     Struct_1402e5fe0_entry* entry = (Struct_1402e5fe0_entry*)((void**)self->children.data)[entryIdx];  // src: GUESS (medium)
                     if (entry)
-                        entry->unk38 = -1;
+                        entry->nodeIndex = -1;
                     ++entryIdx;
                 } while (entryIdx < self->children.freeIdx);
             }
@@ -2150,9 +2150,9 @@ char TESObjectREFR::RemoveAddonNodes(BSFadeNode* self) {
             if (self->children.freeIdx) {
                 do {
                     Struct_1402e5fe0_slot* slot = &((Struct_1402e5fe0_slot*)self->children.data)[slotIdx];  // src: GUESS (medium)
-                    NiRefObject* obj = (NiRefObject*)slot->unk00;  // src: GUESS (medium)
+                    NiRefObject* obj = (NiRefObject*)slot->child;  // src: GUESS (medium)
                     if (obj) {
-                        slot->unk00 = 0;
+                        slot->child = 0;
                         if (_InterlockedExchangeAdd((volatile long*)&obj->_refCount, -1) == 1)
                             obj->DeleteThis();
                     }

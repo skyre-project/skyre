@@ -56,7 +56,7 @@ namespace {
 // Struct_1404d5a30_unk10: the fields this code uses; src: SHAPE (2 accesses, class not known)
 struct Struct_1404d5a30_unk10 {
     unsigned char _pad_0[0x10];
-    int unk10;  // 10
+    int formID;  // 10  src: GUESS (medium)
 };
 }
 
@@ -595,8 +595,8 @@ int ObstacleTaskData::SortOperationsFunction(void* lhs__p, void* rhs__p) {
         switch (rhs->state) {
         case 0x10:
         case 0x11:
-            order = ((Struct_1404d5a30_unk10*)lhs->obj->unk10)->unk10 -
-                    ((Struct_1404d5a30_unk10*)rhs->obj->unk10)->unk10;
+            order = ((Struct_1404d5a30_unk10*)lhs->obj->unk10)->formID -
+                    ((Struct_1404d5a30_unk10*)rhs->obj->unk10)->formID;
             break;
         case 0x20:
         case 0x21:

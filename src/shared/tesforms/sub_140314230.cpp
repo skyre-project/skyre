@@ -4,9 +4,9 @@ namespace {
 // Struct_140314230_scrap: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_140314230_scrap {
     unsigned char _pad_0[0x8];
-    long long unk08;  // 08
+    long long buffer;  // 08  src: GUESS (medium)
     unsigned char _pad_10[0x8];
-    unsigned char unk18[0x8];  // 18  src: SHAPE (embedded object: address only)
+    unsigned char count[0x8];  // 18  src: SHAPE (embedded object: address only); name src: GUESS (medium)
 };
 static_assert(sizeof(Struct_140314230_scrap) == 0x20, "Struct_140314230_scrap layout");
 }
@@ -17,12 +17,12 @@ extern "C" void BSScrapArrayAllocator_Deallocate(void* arr);  // 140ce11f0
 extern "C" void sub_140314230(ScrapArray* scrap /* src: GUESS (medium) */) {
     try {
         void* tailArg;  // src: GUESS (medium) pointer to the +0x18 field passed to the tail routine
-        if (((Struct_140314230_scrap*)scrap)->unk08) {
+        if (((Struct_140314230_scrap*)scrap)->buffer) {
             BSScrapArrayAllocator_Deallocate(scrap);
-            tailArg = ((Struct_140314230_scrap*)scrap)->unk18;
+            tailArg = ((Struct_140314230_scrap*)scrap)->count;
             *(int*)tailArg = 0;
         } else {
-            tailArg = ((Struct_140314230_scrap*)scrap)->unk18;
+            tailArg = ((Struct_140314230_scrap*)scrap)->count;
         }
         (BSTArrayBase_dtor_e0ca0)(tailArg);
     } catch (...) {

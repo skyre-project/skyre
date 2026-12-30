@@ -23,7 +23,7 @@ namespace {
 // Struct_1409084b0_DAT_143255c40: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_1409084b0_DAT_143255c40 {
     unsigned char _pad_0[0x120];
-    char* unk120;  // 120
+    char* bookData;  // 120  src: GUESS (low)
 };
 static_assert(sizeof(Struct_1409084b0_DAT_143255c40) == 0x128, "Struct_1409084b0_DAT_143255c40 layout");
 }
@@ -612,8 +612,8 @@ void BookMenu::LoadBook() {
     NiPtrGuard spModel;  // src: GUESS (medium)
 
     const char* path;  // src: GUESS (medium)
-    if (BookMenu_pBookObject && ((Struct_1409084b0_DAT_143255c40*)BookMenu_pBookObject)->unk120) {
-        TESModelTextureSwap* setting = (TESModelTextureSwap*)(((Struct_1409084b0_DAT_143255c40*)BookMenu_pBookObject)->unk120 + 0x30);  // src: GUESS (low)
+    if (BookMenu_pBookObject && ((Struct_1409084b0_DAT_143255c40*)BookMenu_pBookObject)->bookData) {
+        TESModelTextureSwap* setting = (TESModelTextureSwap*)(((Struct_1409084b0_DAT_143255c40*)BookMenu_pBookObject)->bookData + 0x30);  // src: GUESS (low)
         path = setting->GetModel();
     } else {
         path = "Clutter/Books/Book01/Character Assets/Book01.nif";

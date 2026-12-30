@@ -203,7 +203,7 @@ namespace {
 // Struct_14096cf10_subTable_el: the fields this code uses; src: SHAPE (1 accesses, class not known)
 struct Struct_14096cf10_subTable_el {
     unsigned char _pad_0[0x8];
-    char* unk08;                        // 08
+    char* sliders;                        // 08  src: GUESS (medium)
     unsigned char _pad_10[0x18];        // 10
 };
 static_assert(sizeof(Struct_14096cf10_subTable_el) == 0x28, "Struct_14096cf10_subTable_el layout");
@@ -1367,7 +1367,7 @@ static_assert(sizeof(Struct_14096cf10_this_a_e140) == 0x18, "Struct_14096cf10_th
 // Struct_14096cf10_this_a: the arrays this code reads in it (one element each, the length is not known); src: SHAPE (class not known)
 struct Struct_14096cf10_this_a {
     unsigned char _pad_0[0x140];
-    Struct_14096cf10_this_a_e140 unk140[1];  // 140
+    Struct_14096cf10_this_a_e140 racesBySex[1];  // 140  src: GUESS (low) (field of RaceSexMenu)
 };
 }
 
@@ -1384,9 +1384,9 @@ void RaceSexMenu::SetSliderValue_14096cf10(float value /* src: GUESS (medium) */
     TESNPC* helperResult = (TESNPC*)Actor_GetActorBase((char*)g_pPlayer);  // src: GUESS (low)
     helperResult->SetHeadRelatedData_1403bf760(raceResult);
     unsigned int subCount = this->sex;  // src: GUESS (low)
-    char* subTable = *(char**)&((Struct_14096cf10_this_a*)this)->unk140[subCount].unk00;  // src: GUESS (low)
+    char* subTable = *(char**)&((Struct_14096cf10_this_a*)this)->racesBySex[subCount].unk00;  // src: GUESS (low)
     unsigned int entryIndex = *(unsigned int*)&this->raceIndex;  // src: GUESS (low)
-    char* entry = ((Struct_14096cf10_subTable_el*)subTable)[entryIndex].unk08;  // src: GUESS (low)
+    char* entry = ((Struct_14096cf10_subTable_el*)subTable)[entryIndex].sliders;  // src: GUESS (low)
     ((Struct_14096ca90_entryData_el*)entry)[slot].sliderValue = value;
     ::RaceSexMenu_OnFaceDetailsChanged((char*)this, raceResult);
 }

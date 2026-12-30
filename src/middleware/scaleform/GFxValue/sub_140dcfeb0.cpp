@@ -8,8 +8,8 @@ namespace {
 // Struct_140dcfeb0_a1: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_140dcfeb0_a1 {
     unsigned char _pad_0[0x68];
-    unsigned char unk68[0x28];          // 68  src: SHAPE (embedded object: address only)
-    unsigned char unk90[0x8];           // 90  src: SHAPE (embedded object: address only)
+    unsigned char charRefs[0x28];          // 68  src: SHAPE (embedded object: address only); name src: GUESS (medium)
+    unsigned char prototypeBase[0x8];           // 90  src: SHAPE (embedded object: address only); name src: GUESS (medium)
 };
 static_assert(sizeof(Struct_140dcfeb0_a1) == 0x98, "Struct_140dcfeb0_a1 layout");
 }
@@ -36,12 +36,12 @@ extern "C" void GArray_GFxStaticTextSnapshotData_CharRef_dtor(char* r);  // 140d
 extern "C" GVClass_141a37e20* sub_140dcfeb0(GVClass_141a37e20* self, char flags) {
     *(void**)self = GASPrototype_GASTextSnapshotObject_GASEnvironment_vftable;
     self->unk20 = GASPrototype_GASTextSnapshotObject_GASEnvironment_vftable_20;
-    Struct_140dcfeb0_v4* unk90 = (Struct_140dcfeb0_v4*)((Struct_140dcfeb0_a1*)self)->unk90;
+    Struct_140dcfeb0_v4* unk90 = (Struct_140dcfeb0_v4*)((Struct_140dcfeb0_a1*)self)->prototypeBase;
     unk90->unk00 = GASPrototype_GASTextSnapshotObject_GASEnvironment_vftable_90;
     GASPrototypeBase_dtor((Rec*)unk90);
     *(void**)self = GASTextSnapshotObject_vftable;
     self->unk20 = GASTextSnapshotObject_vftable_GASObjectInterface;
-    GArray_GFxStaticTextSnapshotData_CharRef_dtor((char*)((Struct_140dcfeb0_a1*)self)->unk68);
+    GArray_GFxStaticTextSnapshotData_CharRef_dtor((char*)((Struct_140dcfeb0_a1*)self)->charRefs);
     GASObject_dtor((char*)self);
     if ((flags & 1) != 0) {
         if ((flags & 4) == 0) {

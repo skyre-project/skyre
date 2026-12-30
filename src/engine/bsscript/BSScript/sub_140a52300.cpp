@@ -14,7 +14,7 @@ namespace {
 // Struct_140a52300_p: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_140a52300_p {
     unsigned char _pad_0[0x8];
-    void* unk08;  // 08
+    void* typeInfo;  // 08  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_140a52300_p) == 0x10, "Struct_140a52300_p layout");
 }
@@ -23,7 +23,7 @@ namespace {
 // Struct_140a52300_valueBits: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_140a52300_valueBits {
     unsigned char _pad_0[0x8];
-    unsigned long long unk08;  // 08
+    unsigned long long name;  // 08  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_140a52300_valueBits) == 0x10, "Struct_140a52300_valueBits layout");
 }
@@ -124,8 +124,8 @@ extern "C" uint64_t* sub_140a52300(uint64_t* out /* src: GUESS (medium) */,
     void* policy = (*(void* (**)(void*))((char*)*vm + 0x168))(vm);  // src: GUESS (low)
     void* objHandle = (*(void* (**)(void*, uint32_t, void*))(*(char**)policy + 0x20))(policy, 0x7A, handle);  // src: GUESS (low)
 
-    if (!((BSScript__IVirtualMachine*)vm)->FindBoundObject((uint64_t)objHandle, (const char*)(valueBits->unk08), &guard.p) &&
-        (*(bool (**)(void*, uint64_t, char**))((char*)*vm + 0xA8))(vm, (uint64_t)&valueBits->unk08, &guard.p)) {
+    if (!((BSScript__IVirtualMachine*)vm)->FindBoundObject((uint64_t)objHandle, (const char*)(valueBits->name), &guard.p) &&
+        (*(bool (**)(void*, uint64_t, char**))((char*)*vm + 0xA8))(vm, (uint64_t)&valueBits->name, &guard.p)) {
         if (!guard.p)
             return out;  // src: GUESS (low)
 
@@ -133,7 +133,7 @@ extern "C" uint64_t* sub_140a52300(uint64_t* out /* src: GUESS (medium) */,
         uint32_t typeId = 0;  // src: GUESS (low)
         RefObj* boundObj = nullptr;  // src: GUESS (medium)
         RefObj* boundObjOwned = nullptr;  // src: GUESS (medium)
-        RefObj* innerObj = (RefObj*)((Struct_140a52300_p*)guard.p)->unk08;  // src: GUESS (medium)
+        RefObj* innerObj = (RefObj*)((Struct_140a52300_p*)guard.p)->typeInfo;  // src: GUESS (medium)
         if (innerObj) {
             boundObj = innerObj;
             _InterlockedIncrement(&innerObj->rc);

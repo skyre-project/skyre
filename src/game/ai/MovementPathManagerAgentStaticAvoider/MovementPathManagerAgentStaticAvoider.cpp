@@ -37,14 +37,14 @@ namespace {
 // Struct_14121c810_newRef: the fields this code uses; src: SHAPE (1 accesses, class not known)
 struct Struct_14121c810_newRef {
     unsigned char _pad_0[0x8];
-    unsigned char unk08[0x8];  // 08
+    unsigned char refCount[0x8];  // 08  src: GUESS (medium)
 };
 }
 
 namespace {
 // Struct_14121c810_self_b: the fields this code uses; src: SHAPE (3 accesses, class not known)
 struct Struct_14121c810_self_b {
-    char* unk00;  // 00
+    char* movementState;  // 00  src: GUESS (medium)
 };
 }
 
@@ -269,7 +269,7 @@ namespace {
 // Struct_14121cff0_self: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_14121cff0_self {
     unsigned char _pad_0[0x90];
-    void* unk90;  // 90
+    void* currentPath;  // 90  src: GUESS (low) (field of MovementPathManagerAgentStaticAvoider)
 };
 static_assert(sizeof(Struct_14121cff0_self) == 0x98, "Struct_14121cff0_self layout");
 }
@@ -277,7 +277,7 @@ namespace {
 // Struct_14121cff0_refObj: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_14121cff0_refObj {
     unsigned char _pad_0[0x8];
-    int unk08;  // 08
+    int refCount;  // 08  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_14121cff0_refObj) == 0xC, "Struct_14121cff0_refObj layout");
 }
@@ -295,7 +295,7 @@ namespace {
 // Struct_14121c660_tlsBlock: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_14121c660_tlsBlock {
     unsigned char _pad_0[0x2A08];
-    int unk2A08;  // 2A08
+    int initThreadEpoch;  // 2A08  src: GUESS (medium)
     unsigned char _pad_2A0C[0x4];
 };
 static_assert(sizeof(Struct_14121c660_tlsBlock) == 0x2A10, "Struct_14121c660_tlsBlock layout");
@@ -381,12 +381,12 @@ long long MovementPathManagerAgentStaticAvoider::SetNewPath(long long* newRef /*
     long long newRefVal = *newRef;  // src: GUESS (medium)
     if (newRefVal != oldRef) {
         if (newRefVal)
-            _InterlockedIncrement((volatile long*)&((Struct_14121c810_newRef*)newRefVal)->unk08[0]);
+            _InterlockedIncrement((volatile long*)&((Struct_14121c810_newRef*)newRefVal)->refCount[0]);
         self->currentPath = newRefVal;
         if (oldRef && _InterlockedExchangeAdd((volatile long*)&((BSPathingRequest*)oldRef)->_refCount, -1) == 1)
             ((PolymorphicObject*)oldRef)->DeletingDtor(1);
     }
-    IMovementState* owner = (IMovementState*)((Struct_14121c810_self_b*)self)[-1].unk00;  // src: GUESS (medium)
+    IMovementState* owner = (IMovementState*)((Struct_14121c810_self_b*)self)[-1].movementState;  // src: GUESS (medium)
     float ownerValue = ((float (*)(void*))(*(IMovementState_vtbl**)owner)->DoGetMovementRadius)(owner);  // src: GUESS (medium)
     BSPathingRequest* curRef = (BSPathingRequest*)self->currentPath;  // src: GUESS (medium)
     float scaledLimit = *(float*)fTotalDisplacementThresholdRadiusMult_Pathfinding * ownerValue;  // src: GUESS (low)
@@ -403,7 +403,7 @@ long long MovementPathManagerAgentStaticAvoider::SetNewPath(long long* newRef /*
         --count;
     } while (count);
     sample.tail = 0;
-    owner = (IMovementState*)((Struct_14121c810_self_b*)self)[-1].unk00;
+    owner = (IMovementState*)((Struct_14121c810_self_b*)self)[-1].movementState;
     owner->DoGetCurrentMaxSpeeds(&sample);
     float sampleA = ((IMovementParameters*)curTarget)->GetMaxSpeed();  // src: GUESS (low)
     float midBase = EvaluatePiecewiseLinear(sampleA, (char*)&sample);  // src: GUESS (low)
@@ -417,7 +417,7 @@ long long MovementPathManagerAgentStaticAvoider::SetNewPath(long long* newRef /*
         self->timeThreshold = *(unsigned*)fTotalTimeThreshold_Pathfinding;
     } else {
         float* pairY = (float*)&self->timeThreshold;  // src: GUESS (low)
-        owner = (IMovementState*)((Struct_14121c810_self_b*)self)[-1].unk00;
+        owner = (IMovementState*)((Struct_14121c810_self_b*)self)[-1].movementState;
         float ownerParam = owner->DoGetMovementSpeed();  // src: GUESS (low)
         MovementUtils_EstimateTransitionDistance(ownerParam, midBase, extentA, extentCopy, &self->displacementThreshold, (float*)&self->timeThreshold);
         if (scaledLimit > self->displacementThreshold)
@@ -812,11 +812,11 @@ long long MovementPathManagerAgentStaticAvoider::Destruct_14121c510() {
 void MovementPathManagerAgentStaticAvoider::ClearPath() {
     SKD_FN(14121cff0);
     IMovementPathManagerAgent* self /* src: GUESS (high) */ = (IMovementPathManagerAgent*)this;
-    Struct_14121cff0_refObj* refObj = (Struct_14121cff0_refObj*)((Struct_14121cff0_self*)self)->unk90;  // src: GUESS (medium)
+    Struct_14121cff0_refObj* refObj = (Struct_14121cff0_refObj*)((Struct_14121cff0_self*)self)->currentPath;  // src: GUESS (medium)
     if (refObj) {
-        ((Struct_14121cff0_self*)self)->unk90 = 0;
+        ((Struct_14121cff0_self*)self)->currentPath = 0;
         // Last reference drops here; the object's slot 0 destructor is called with flag 1.
-        if (_InterlockedExchangeAdd((volatile long*)&refObj->unk08, -1) == 1) {
+        if (_InterlockedExchangeAdd((volatile long*)&refObj->refCount, -1) == 1) {
             ((PolymorphicObject*)refObj)->DeletingDtor(1);
         }
     }
@@ -848,7 +848,7 @@ char** MovementPathManagerAgentStaticAvoider::GetStaticAvoiderString() {
     try {
         ModuleTlsBlock** tlsBlocks = (ModuleTlsBlock**)__readgsqword(0x58);  // src: GUESS (medium) (TLS block array from gs:[0x58])
         Struct_14121c660_tlsBlock* tlsBlock = (Struct_14121c660_tlsBlock*)tlsBlocks[g_tls_index];  // src: GUESS (medium) (per-thread block for this module's TLS slot)
-        if (MovementPathManagerAgentStaticAvoider_GetStaticAvoiderString_guard <= tlsBlock->unk2A08)
+        if (MovementPathManagerAgentStaticAvoider_GetStaticAvoiderString_guard <= tlsBlock->initThreadEpoch)
             return (char**)MovementPathManagerAgentStaticAvoider_GetStaticAvoiderString_static_data;
         crt_Init_thread_header(&MovementPathManagerAgentStaticAvoider_GetStaticAvoiderString_guard);
         if (MovementPathManagerAgentStaticAvoider_GetStaticAvoiderString_guard != -1)

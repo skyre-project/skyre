@@ -7,7 +7,7 @@
 namespace {
 // Struct_140e3b880_entryBase_el: the fields this code uses; src: SHAPE (1 accesses, class not known)
 struct Struct_140e3b880_entryBase_el {
-    unsigned long long unk00;           // 00
+    unsigned long long startIndex;           // 00  src: GUESS (medium)
     unsigned char _pad_8[0x10];         // 08
 };
 }
@@ -16,7 +16,7 @@ namespace {
 // Struct_140e3b880_entry: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_140e3b880_entry {
     unsigned char _pad_0[0x10];
-    void* unk10;  // 10
+    void* textFormat;  // 10  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_140e3b880_entry) == 0x18, "Struct_140e3b880_entry layout");
 }
@@ -47,11 +47,11 @@ extern "C" unsigned long long* sub_140e3b880(GFxTextParagraph__CharactersIterato
         long long entryBase, entry;  // src: GUESS (medium) entry base pointer and selected 24-byte record
         // keep the bound entry's handle only while it still covers the index
         if ((long long)slot >= 0 && ((unsigned long long*)iter->FormatIterator)[1] > slot &&
-            (entryBase = *(long long*)iter->FormatIterator, entry = entryBase + slot * 0x18, index >= ((Struct_140e3b880_entryBase_el*)entryBase)[slot].unk00)) {
-            unsigned* handle = (unsigned int*)((Struct_140e3b880_entry*)entry)->unk10;  // src: GUESS (medium) refcounted handle
+            (entryBase = *(long long*)iter->FormatIterator, entry = entryBase + slot * 0x18, index >= ((Struct_140e3b880_entryBase_el*)entryBase)[slot].startIndex)) {
+            unsigned* handle = (unsigned int*)((Struct_140e3b880_entry*)entry)->textFormat;  // src: GUESS (medium) refcounted handle
             if (handle) *handle = *handle + 1;
             Rel((unsigned*)iter->PlaceHolder);
-            result = (unsigned long long)((Struct_140e3b880_entry*)entry)->unk10;
+            result = (unsigned long long)((Struct_140e3b880_entry*)entry)->textFormat;
         } else {
             Rel((unsigned*)iter->PlaceHolder);
             result = 0;

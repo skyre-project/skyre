@@ -422,7 +422,7 @@ namespace {
 // Struct_140741370_refObj_2: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_140741370_refObj_2 {
     unsigned char _pad_0[0x40];
-    void* unk40;  // 40
+    void* baseForm;  // 40  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_140741370_refObj_2) == 0x48, "Struct_140741370_refObj_2 layout");
 }
@@ -436,7 +436,7 @@ namespace {
 // Struct_140741370_parent: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_140741370_parent {
     unsigned char _pad_0[0xE8];
-    void* unkE8;  // E8
+    void* associatedSpell;  // E8  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_140741370_parent) == 0xF0, "Struct_140741370_parent layout");
 }
@@ -444,7 +444,7 @@ namespace {
 // Struct_140741370_refObj: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_140741370_refObj {
     unsigned char _pad_0[0x40];
-    Struct_140741370_parent* unk40;  // 40
+    Struct_140741370_parent* baseForm;  // 40  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_140741370_refObj) == 0x48, "Struct_140741370_refObj layout");
 }
@@ -1319,7 +1319,7 @@ namespace {
 // Struct_1407543b0_container_3: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_1407543b0_container_3 {
     unsigned char _pad_0[0xA0];
-    unsigned char unkA0[0x8];  // A0  src: SHAPE (embedded object: address only)
+    unsigned char spellList[0x8];  // A0  src: SHAPE (embedded object: address only); name src: GUESS (medium)
 };
 static_assert(sizeof(Struct_1407543b0_container_3) == 0xA8, "Struct_1407543b0_container_3 layout");
 }
@@ -1338,16 +1338,16 @@ namespace {
 // Struct_1407543b0_self: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_1407543b0_self {
     unsigned char _pad_0[0x40];
-    Struct_1407543b0_container* unk40;  // 40
+    Struct_1407543b0_container* baseForm;  // 40  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_1407543b0_self) == 0x48, "Struct_1407543b0_self layout");
 }
 namespace {
 // Struct_1407543b0_list: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
 struct Struct_1407543b0_list {
-    void* unk00;  // 00
+    void* spells;  // 00  src: GUESS (medium)
     unsigned char _pad_8[0x10];
-    unsigned int unk18;  // 18
+    unsigned int spellCount;  // 18  src: GUESS (medium)
     unsigned char _pad_1C[0x4];
 };
 static_assert(sizeof(Struct_1407543b0_list) == 0x20, "Struct_1407543b0_list layout");
@@ -1902,9 +1902,9 @@ void PlayerCharacter::Sleep_140741370(int hour /* src: GUESS (medium) */) {
     Struct_140741370_refObj_2* refObj = (Struct_140741370_refObj_2*)smartPtr;  // src: GUESS (low)
     relGuard.p = (char*)refObj;
     if (refObj) {
-        Struct_140741370_parent* parent = (Struct_140741370_parent*)refObj->unk40;  // src: GUESS (low)
+        Struct_140741370_parent* parent = (Struct_140741370_parent*)refObj->baseForm;  // src: GUESS (low)
         if (parent) {
-            Opaque_140741370_child* child = (Opaque_140741370_child*)parent->unkE8;  // src: GUESS (low)
+            Opaque_140741370_child* child = (Opaque_140741370_child*)parent->associatedSpell;  // src: GUESS (low)
             if (child)
                 ((void (*)(void*, void*, void*, void*))Actor_ApplySpell)(this, child, this, parent);
         }
@@ -3672,17 +3672,17 @@ unsigned int PlayerCharacter::LoadGame_14074e600(BGSLoadGameBuffer* loadBuffer /
 void PlayerCharacter::SetPlayerStartSpells() {
     SKD_FN(1407543b0);
     Struct_1407543b0_self* self /* src: GUESS (medium) */ = (Struct_1407543b0_self*)this;
-    Struct_1407543b0_container_2* container = (Struct_1407543b0_container_2*)self->unk40;  // src: GUESS (medium) (object at self+0x40)
+    Struct_1407543b0_container_2* container = (Struct_1407543b0_container_2*)self->baseForm;  // src: GUESS (medium) (object at self+0x40)
     if (container) {
         EffectSettingCollection_ClearKnownEffects();  // ClearAllPlayerKnownForms
         unsigned index = 0;  // src: GUESS (high) (loop counter into entry list)
         while (1) {
             Struct_1407543b0_list* list = (Struct_1407543b0_list*)container->list;  // src: GUESS (medium) (entry array holder)
-            if (!list || index >= list->unk18)
+            if (!list || index >= list->spellCount)
                 break;
-            char* entry = ((char**)list->unk00)[(size_t)index];  // src: GUESS (medium) (entry pointer)
+            char* entry = ((char**)list->spells)[(size_t)index];  // src: GUESS (medium) (entry pointer)
             if ((*(unsigned*)((*(char* (**)(char*))(*(char**)entry + 0x360))(entry) + 4) & 0x20000) != 0)
-                TESSpellList_RemoveSpell_f1bb0((TESSpellList*)((Struct_1407543b0_container_3*)container)->unkA0, entry, 0);  // TESFormList::RemoveForm
+                TESSpellList_RemoveSpell_f1bb0((TESSpellList*)((Struct_1407543b0_container_3*)container)->spellList, entry, 0);  // TESFormList::RemoveForm
             else
                 index = index + 1;
         }

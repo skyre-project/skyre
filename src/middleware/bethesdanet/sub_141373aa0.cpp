@@ -26,17 +26,17 @@ static_assert(offsetof(Struct_141373aa0_buffer, text) == 0x2B0, "Struct_141373aa
 // Struct_141373aa0_holder: the object the function is given; src: SHAPE (unk<offset>, only this field is used)
 struct Struct_141373aa0_holder {
     unsigned char _pad_0[0x23028];
-    Struct_141373aa0_buffer* buffer;  // 23028
+    Struct_141373aa0_buffer* callback;  // 23028  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_141373aa0_holder) == 0x23030, "Struct_141373aa0_holder layout");
-static_assert(offsetof(Struct_141373aa0_holder, buffer) == 0x23028, "Struct_141373aa0_holder buffer");
+static_assert(offsetof(Struct_141373aa0_holder, callback) == 0x23028, "Struct_141373aa0_holder buffer");
 }
 
 // FixedString::Append: appends the text up to its zero terminator; src: GUESS (confidence: high) (the messages name the class FixedString)
 extern "C" void FixedString_Append_28a50(char* self /* src: GUESS (high) */, const char* text /* src: GUESS (high) */);  // 141328a50
 
 extern "C" void sub_141373aa0(Struct_141373aa0_holder* holder /* src: GUESS (high) */, const char* text /* src: GUESS (high) */) {
-    Struct_141373aa0_text* target = &holder->buffer->text;
+    Struct_141373aa0_text* target = &holder->callback->text;
     if (target->length != 0)
         return;
     target->length = 0;

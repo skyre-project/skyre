@@ -12,10 +12,10 @@ namespace {
 // Struct_1414d8750_ent: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
 struct Struct_1414d8750_ent {
     unsigned char _pad_0[0x8];
-    void* unk08;                        // 08
+    void* name;                        // 08  src: GUESS (medium)
     void* sig;                        // 10  src: GUESS (low)
     char emaj;                         // 18  src: GUESS (low)
-    char unk19;                         // 19
+    char minorVersion;                         // 19  src: GUESS (medium)
     unsigned char _pad_1A[0x6];
 };
 static_assert(sizeof(Struct_1414d8750_ent) == 0x20, "Struct_1414d8750_ent layout");
@@ -122,7 +122,7 @@ extern "C" bool sub_1414d8750(BSScript__UnlinkedTypes__InstructionStream* stream
             {
                 Struct_1414d8750_ent* ent = &((Struct_1414d8750_ent*)BSScript_ByteCode_kInstructionDefsC)[(unsigned long long)op];
                 unsigned char emaj = ent->emaj;
-                if (major < emaj || (major == emaj && minor < (unsigned char)ent->unk19)) {
+                if (major < emaj || (major == emaj && minor < (unsigned char)ent->minorVersion)) {
                     crt_sprintf_s_18990(dest, 0x400, "Opcode too new for file version: 0x%Xh", op);
                     BSScript_ErrorLogger_PostError_99f20(logger, name, dest, 2);
                     ok = false;
@@ -171,7 +171,7 @@ extern "C" bool sub_1414d8750(BSScript__UnlinkedTypes__InstructionStream* stream
                             break;
                         }
                         if (!BSScript_ByteCode_Argument_ReadFromStorage(&v, strtab, store)) {
-                            crt_sprintf_s_18990(dest, 0x400, "Failed to read argument %u on instruction %u (%s)", arg, idx, (const char*)ent->unk08);
+                            crt_sprintf_s_18990(dest, 0x400, "Failed to read argument %u on instruction %u (%s)", arg, idx, (const char*)ent->name);
                             BSScript_ErrorLogger_PostError_99f20(logger, name, dest, 2);
                             cur.active = 0;
                             ok = false;
@@ -258,7 +258,7 @@ extern "C" bool sub_1414d8750(BSScript__UnlinkedTypes__InstructionStream* stream
                             if (good) {
                                 if (!isCount) InstructionStream_AppendArg(&cur, &v);
                             } else {
-                                crt_sprintf_s_18990(buf, 0x400, "Argument %u on instruction %s must be %s", arg, (const char*)ent->unk08, dest);
+                                crt_sprintf_s_18990(buf, 0x400, "Argument %u on instruction %s must be %s", arg, (const char*)ent->name, dest);
                             reportBuf:
                                 BSScript_ErrorLogger_PostError_99f20(logger, name, buf, 2);
                                 cur.active = 0;

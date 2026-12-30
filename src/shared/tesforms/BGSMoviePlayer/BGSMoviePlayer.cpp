@@ -55,11 +55,11 @@ namespace {
 struct Struct_1406449d0_node {
     Struct_1406449d0_unk00* unk00;  // 00
     unsigned char _pad_8[0x4];
-    int unk0C;                          // 0C
-    void* unk10;                        // 10
+    int eventType;                          // 0C  src: GUESS (low) (field of InputEvent)
+    void* next;                        // 10  src: GUESS (low) (field of InputEvent)
     unsigned char _pad_18[0x10];
-    float unk28;                        // 28
-    float unk2C;                        // 2C
+    float pressValue;                        // 28  src: GUESS (medium)
+    float heldDuration;                        // 2C  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_1406449d0_node) == 0x30, "Struct_1406449d0_node layout");
 }
@@ -263,11 +263,11 @@ BSEventNotifyControl BGSMoviePlayer::ProcessEvent(void** head /* src: GUESS (med
     BGSMoviePlayer* self = this;
     Struct_1406449d0_node* node;  // src: GUESS (medium) current list entry
     *((char*)&whole->isActivatePressed) = 0;  // flag cleared before scanning the list
-    for (node = (Struct_1406449d0_node*)*head; node; node = (Struct_1406449d0_node*)node->unk10) {
-        if (node->unk0C == 0) {
+    for (node = (Struct_1406449d0_node*)*head; node; node = (Struct_1406449d0_node*)node->next) {
+        if (node->eventType == 0) {
             UserEvents* globalData = g_pUserEvents;  // src: GUESS (low) global whose +0x38 is compared
             if (*(long long*)((char*)((InputEvent*)node)->QUserEvent()) == (long long)globalData->activate.data  // class: RECORDED (receiver seen in the original game)
-                && node->unk28 != 0.0f && node->unk2C == 0.0f) {
+                && node->pressValue != 0.0f && node->heldDuration == 0.0f) {
                 *((char*)&whole->isActivatePressed) = 1;
             }
         }

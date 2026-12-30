@@ -5,7 +5,7 @@ namespace {
 // Struct_140d09a50_v5: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_140d09a50_v5 {
     unsigned char _pad_0[0x10];
-    unsigned int unk10;  // 10
+    unsigned int refCount;  // 10  src: GUESS (medium)
     unsigned char _pad_14[0x4];
 };
 static_assert(sizeof(Struct_140d09a50_v5) == 0x18, "Struct_140d09a50_v5 layout");
@@ -14,9 +14,9 @@ static_assert(sizeof(Struct_140d09a50_v5) == 0x18, "Struct_140d09a50_v5 layout")
 namespace {
 // Struct_140d09a50_p: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
 struct Struct_140d09a50_p {
-    void* unk00;  // 00
+    void* chars;  // 00  src: GUESS (medium)
     unsigned char _pad_8[0x10];
-    unsigned int unk18;  // 18
+    unsigned int byteLength;  // 18  src: GUESS (medium)
     unsigned char _pad_1C[0x4];
 };
 static_assert(sizeof(Struct_140d09a50_p) == 0x20, "Struct_140d09a50_p layout");
@@ -31,9 +31,9 @@ extern "C" void** sub_140d09a50(void** self, void** out /* src: GUESS (medium) *
     unsigned char pbuffer[8];
     GUTF8Util_EncodeChar(pbuffer, &poffset, ch);
     Struct_140d09a50_p* p = (Struct_140d09a50_p*)*self;
-    Struct_140d09a50_v5* stringNode = (Struct_140d09a50_v5*)GASStringManager_CreateStringNode_09ef0(*(void**)((unsigned long long)p & ~0x7FFull), p->unk00,
-                                                                                                    p->unk18, pbuffer, poffset);
+    Struct_140d09a50_v5* stringNode = (Struct_140d09a50_v5*)GASStringManager_CreateStringNode_09ef0(*(void**)((unsigned long long)p & ~0x7FFull), p->chars,
+                                                                                                    p->byteLength, pbuffer, poffset);
     *out = stringNode;
-    ++stringNode->unk10;
+    ++stringNode->refCount;
     return out;
 }

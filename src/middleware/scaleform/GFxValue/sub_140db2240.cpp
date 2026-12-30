@@ -12,7 +12,7 @@ namespace {
 // Struct_140db2240_result: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_140db2240_result {
     unsigned char _pad_0[0x10];
-    int unk10;  // 10
+    int refCount;  // 10  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_140db2240_result) == 0x14, "Struct_140db2240_result layout");
 }
@@ -21,7 +21,7 @@ namespace {
 // Struct_140db2240_v18: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_140db2240_v18 {
     unsigned char _pad_0[0x10];
-    int unk10;  // 10
+    int refCount;  // 10  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_140db2240_v18) == 0x14, "Struct_140db2240_v18 layout");
 }
@@ -69,7 +69,7 @@ extern "C" long long sub_140db2240(GASFnCall* fnCall) {
             emptyResult->T = 5;
             Struct_140db2240_result* result = (Struct_140db2240_result*)*(int64_t*)&unkF0->Builtins;
             emptyResult->payload = result;
-            ++result->unk10;
+            ++result->refCount;
             return (long long)result;
         }
         endIndex = endOffset - sum;
@@ -83,9 +83,9 @@ extern "C" long long sub_140db2240(GASFnCall* fnCall) {
     resultValue->T = 5;
     Struct_140db2240_result* result = (Struct_140db2240_result*)substring->stringNode;
     resultValue->payload = substring->stringNode;
-    ++result->unk10;
+    ++result->refCount;
     Struct_140db2240_v18* v18 = (Struct_140db2240_v18*)substringHolder;
-    if ((v18->unk10)-- == 1)
+    if ((v18->refCount)-- == 1)
         return ((long long (*)(Obj*))GASStringNode_ReleaseNode)((Obj*)v18);
     return (long long)result;
 }

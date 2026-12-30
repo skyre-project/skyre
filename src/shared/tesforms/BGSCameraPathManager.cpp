@@ -48,7 +48,7 @@ namespace {
 // Struct_1403181f0_self: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_1403181f0_self {
     unsigned char _pad_0[0x32];
-    unsigned short unk32;  // 32
+    unsigned short entryCount;  // 32  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_1403181f0_self) == 0x34, "Struct_1403181f0_self layout");
 }
@@ -66,7 +66,7 @@ namespace {
 // Struct_140318300_stepData: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
 struct Struct_140318300_stepData {
     unsigned char _pad_0[0x74];
-    float unk74;                        // 74
+    float duration;                        // 74  src: GUESS (low)
     float unk78;                        // 78
     unsigned char _pad_7C[0x4];
 };
@@ -215,7 +215,7 @@ __int64 BGSCameraPathManager::DestroyRootPathArrayForms() {
         if (handler)
             ((void (*)(void*, int))(*(BGSCameraPath_vtbl**)handler)->__vecDelDtor)(handler, 1);
     }
-    __int64 tableCount = ((Struct_1403181f0_self*)self)->unk32;  // src: GUESS (low) count of slot table
+    __int64 tableCount = ((Struct_1403181f0_self*)self)->entryCount;  // src: GUESS (low) count of slot table
     if ((unsigned short)tableCount) {
         unsigned long long slotOffset = 0;  // src: GUESS (medium) byte offset into slot table
         u64 remaining = (unsigned short)tableCount;  // src: GUESS (medium) slots left
@@ -226,7 +226,7 @@ __int64 BGSCameraPathManager::DestroyRootPathArrayForms() {
             slotOffset += 8;
             --remaining;
         } while (remaining);
-        tableCount = ((Struct_1403181f0_self*)self)->unk32;
+        tableCount = ((Struct_1403181f0_self*)self)->entryCount;
     }
     unsigned short k = 0;  // src: GUESS (low) slot clear index
     if ((unsigned short)tableCount) {
@@ -234,9 +234,9 @@ __int64 BGSCameraPathManager::DestroyRootPathArrayForms() {
             tableCount = *(long long*)&self->data.loopMin;
             unsigned long long slot = k++;  // src: GUESS (medium) slot index
             ((unsigned long long*)tableCount)[slot] = 0;
-        } while (k < ((Struct_1403181f0_self*)self)->unk32);
+        } while (k < ((Struct_1403181f0_self*)self)->entryCount);
     }
-    *(unsigned int*)&((Struct_1403181f0_self*)self)->unk32 = 0;
+    *(unsigned int*)&((Struct_1403181f0_self*)self)->entryCount = 0;
     unsigned int j = 0;  // src: GUESS (low) second clear index
     (*(unsigned long long*)&BGSCameraPathManager_pDefaultPath) = 0;
     while (j < self->formID) {
@@ -287,8 +287,8 @@ TESIdleForm* BGSCameraPathManager::GetCameraPathToPlay(TESObjectREFR* key /* src
                     if ((!step->next && !step->stepData) || !chainOk) break;
                     Struct_140318300_stepData* stepData = (Struct_140318300_stepData*)step->stepData;  // src: GUESS (medium) (current step record)
                     if (stepData) {
-                        if (stepData->unk78 != 0.0f || stepData->unk74 != 0.0f) {
-                            *out = stepData->unk74 + *out;
+                        if (stepData->unk78 != 0.0f || stepData->duration != 0.0f) {
+                            *out = stepData->duration + *out;
                             step = (Struct_140318300_step*)step->next;
                             continue;
                         }

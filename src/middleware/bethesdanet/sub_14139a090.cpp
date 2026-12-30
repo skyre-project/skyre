@@ -6,7 +6,7 @@ namespace {
 // Struct_14139a090_v13: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_14139a090_v13 {
     unsigned char _pad_0[0x8];
-    int unk08;  // 08
+    int useCount;  // 08  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_14139a090_v13) == 0xC, "Struct_14139a090_v13 layout");
 }
@@ -15,8 +15,8 @@ namespace {
 // Struct_14139a090_a1: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_14139a090_a1 {
     unsigned char _pad_0[0x20];
-    void* unk20;                        // 20
-    char* unk28;                        // 28
+    void* connection;                        // 20  src: GUESS (medium)
+    char* controlBlock;                        // 28  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_14139a090_a1) == 0x30, "Struct_14139a090_a1 layout");
 }
@@ -45,12 +45,12 @@ struct Hold {
 
 extern "C" void* sub_14139a090(Struct_14139a090_a1* self /* src: GUESS (medium) */, void* proxyOut /* src: GUESS (medium) */, unsigned short system /* src: GUESS (medium) */, unsigned short message /* src: GUESS (medium) */, void* payload /* src: GUESS (medium) */, void* callback /* src: GUESS (medium) */) {
     crt_Lock_shared_ptr_spin_lock(self, proxyOut);
-    Struct_14139a090_v13* unk28 = (Struct_14139a090_v13*)self->unk28;
+    Struct_14139a090_v13* unk28 = (Struct_14139a090_v13*)self->controlBlock;
     if (unk28) {
-        _InterlockedIncrement((volatile long*)&unk28->unk08);
-        unk28 = (Struct_14139a090_v13*)self->unk28;
+        _InterlockedIncrement((volatile long*)&unk28->useCount);
+        unk28 = (Struct_14139a090_v13*)self->controlBlock;
     }
-    void* unk20 = self->unk20;
+    void* unk20 = self->connection;
     {
         Hold g(unk20, (char*)unk28);
         crt_Unlock_shared_ptr_spin_lock();

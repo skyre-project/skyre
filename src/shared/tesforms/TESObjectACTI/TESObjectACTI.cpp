@@ -40,7 +40,7 @@ namespace {
 // Struct_14027a320_xowner: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_14027a320_xowner {
     unsigned char _pad_0[0x70];
-    unsigned char unk70[0x8];  // 70  src: SHAPE (embedded object: address only)
+    unsigned char extraList[0x8];  // 70  src: SHAPE (embedded object: address only); name src: GUESS (low) (field of TESObjectREFR)
 };
 static_assert(sizeof(Struct_14027a320_xowner) == 0x78, "Struct_14027a320_xowner layout");
 }
@@ -73,9 +73,9 @@ struct Struct_14027a320_entry;
 namespace {
 // Struct_14027a320_entry: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_14027a320_entry {
-    unsigned int unk00;  // 00
+    unsigned int formID;  // 00  src: GUESS (medium)
     unsigned char _pad_4[0x4];
-    unsigned char unk08[0x8];           // 08  src: SHAPE (embedded object: address only)
+    unsigned char activationText[0x8];           // 08  src: SHAPE (embedded object: address only); name src: GUESS (medium)
     Struct_14027a320_entry* next;      // 10  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_14027a320_entry) == 0x18, "Struct_14027a320_entry layout");
@@ -534,12 +534,12 @@ char TESObjectACTI::GetActivateText(TESObjectREFR* activator, void* dst /* src: 
         Struct_14027a320_entry* entry = &((Struct_14027a320_entry*)table)[(hash & ((g_TESObjectACTI_int)-1))];  // src: GUESS (medium)
         if (entry->next) {
             char* sentinel = ((char*)g_TESObjectACTI_ptr);  // src: GUESS (medium)
-            while (entry->unk00 != formID) {
+            while (entry->formID != formID) {
                 entry = entry->next;
                 if ((char*)entry == sentinel)
                     goto after_lookup;
             }
-            BSFixedString_assign_b11e0(&str.data, (char**)&entry->unk08);
+            BSFixedString_assign_b11e0(&str.data, (char**)&entry->activationText);
             flag = true;
         }
     }
@@ -556,7 +556,7 @@ after_lookup:
             RefrPtr firstDroppedRef;  // src: GUESS (low)
             Struct_14027a320_xowner* xowner = (Struct_14027a320_xowner*)((ref.p[0x1A] == 0x3E) ? ref.p : nullptr);  // src: GUESS (medium)
             if (xowner) {
-                BaseExtraList* xlist = (BaseExtraList*)&xowner->unk70;  // src: GUESS (medium)
+                BaseExtraList* xlist = (BaseExtraList*)&xowner->extraList;  // src: GUESS (medium)
                 xlist->GetDroppedItemRef(&droppedRef);
                 xlist->GetFirstValidDroppedItem(&firstDroppedRef);
                 if (droppedRef.p || firstDroppedRef.p)

@@ -8,7 +8,7 @@ namespace {
 // Struct_1404df180_obj: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_1404df180_obj {
     unsigned char _pad_0[0x8];
-    unsigned char unk08[0x8];  // 08  src: SHAPE (embedded object: address only)
+    unsigned char refCount[0x8];  // 08  src: SHAPE (embedded object: address only); name src: GUESS (medium)
 };
 static_assert(sizeof(Struct_1404df180_obj) == 0x10, "Struct_1404df180_obj layout");
 }
@@ -16,7 +16,7 @@ static_assert(sizeof(Struct_1404df180_obj) == 0x10, "Struct_1404df180_obj layout
 namespace {
 // Struct_1404df180_src: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_1404df180_src {
-    void* unk00;  // 00
+    void* element;  // 00  src: GUESS (low)
 };
 static_assert(sizeof(Struct_1404df180_src) == 0x8, "Struct_1404df180_src layout");
 }
@@ -42,10 +42,10 @@ extern "C" unsigned sub_1404df180(clib::BSScrapArray<void>* self /* src: GUESS (
         unsigned slot = BSTArrayBase_AddUninitialized(&self->size, &functor, self->capacity, 8);  // src: GUESS (medium)
         // 0xFFFFFFFF means the slot allocation failed; nothing is stored in that case.
         if (slot != 0xFFFFFFFFu) {
-            ((void**)self->data)[(size_t)slot] = src->unk00;
-            Opaque_1404df180_obj* obj = (Opaque_1404df180_obj*)src->unk00;  // src: GUESS (medium)
+            ((void**)self->data)[(size_t)slot] = src->element;
+            Opaque_1404df180_obj* obj = (Opaque_1404df180_obj*)src->element;  // src: GUESS (medium)
             if (obj)
-                _InterlockedIncrement((volatile long*)((Struct_1404df180_obj*)obj)->unk08);
+                _InterlockedIncrement((volatile long*)((Struct_1404df180_obj*)obj)->refCount);
         }
         return slot;  // src: GUESS (low)
     } catch (...) {

@@ -6,11 +6,11 @@ namespace {
 // Struct_141375da0_a1: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_141375da0_a1 {
     unsigned char _pad_0[0x168];
-    char* unk168;  // 168
+    char* file;  // 168  src: GUESS (low)
     unsigned char _pad_170[0x28];
-    long long unk198;  // 198
+    long long fileSize;  // 198  src: GUESS (low)
     unsigned char _pad_1A0[0x78];
-    void* unk218;  // 218
+    void* requestHandle;  // 218  src: GUESS (medium)
     unsigned char _pad_220[0x4];
     unsigned int err;  // 224  src: GUESS (low)
 };
@@ -29,23 +29,23 @@ extern "C" void bnet_ReportLog_bdk_network_74e70(void*, const wchar_t*, void*); 
 extern "C" void bnet_WinHttpFileTransport_CloseRequestHandle(char* a);  // 141375120
 
 extern "C" void sub_141375da0(Struct_141375da0_a1* self /* src: GUESS (medium) */) {
-    if (self->unk198 == 0) {
+    if (self->fileSize == 0) {
         (*(void (**)(char*, long long))(*(char**)self + 0x28))((char*)self, 0x2000000000016LL);
         return;
     }
     if (!bnet_Logger_IsMuted(g_bnet_WebSocketJob_CheckReceiveFrame_index, 0)) {
         if (bnet_Logger_IsStarted() && (int)bnet_Logger_GetCategoryLevel((char*)(size_t)g_bnet_WebSocketJob_CheckReceiveFrame_index) <= 0) {
-            char* obj = self->unk168;
+            char* obj = self->file;
             void* v = (*(void* (**)(void*))(*(char**)obj + 0x70))(obj);
             bnet_Log_BDK_Network_74e30(nullptr, (const wchar_t*)wstr_ReadingFile, v);
         }
         if (bnet_Logger_GoesToReport(0, g_bnet_WebSocketJob_CheckReceiveFrame_index)) {
-            char* obj = self->unk168;
+            char* obj = self->file;
             void* v = (*(void* (**)(void*))(*(char**)obj + 0x70))(obj);
             bnet_ReportLog_bdk_network_74e70(nullptr, (const wchar_t*)wstr_ReadingFile, v);
         }
     }
-    if (!WinHttpQueryDataAvailable(self->unk218, nullptr)) {
+    if (!WinHttpQueryDataAvailable(self->requestHandle, nullptr)) {
         unsigned long err = GetLastError();
         if (self->err == 0) {
             if (err) {

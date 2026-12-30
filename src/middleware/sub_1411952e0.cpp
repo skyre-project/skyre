@@ -9,7 +9,7 @@ namespace {
 // Struct_1411952e0_unk00: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_1411952e0_unk00 {
     unsigned char _pad_0[0x8];
-    unsigned long long unk08;  // 08
+    unsigned long long prev;  // 08  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_1411952e0_unk00) == 0x10, "Struct_1411952e0_unk00 layout");
 }
@@ -40,7 +40,7 @@ extern "C" long long sub_1411952e0(Struct_141193720* self, Struct_141193f40* seg
         (*(void (**)(void*, unsigned long long, unsigned long long, unsigned long long))(*(char**)unk08 + 0x28))(
             unk08, (unsigned long long)seg->baseAddress, unk30, curR11);
     }
-    ((Struct_1411952e0_unk00*)seg->unk00)->unk08 = (unsigned long long)seg->unk08;
+    ((Struct_1411952e0_unk00*)seg->unk00)->prev = (unsigned long long)seg->unk08;
     *(unsigned long long*)seg->unk08 = (unsigned long long)seg->unk00;
     return GHeapBookkeeper_Free(self->unk10, seg, seg->unk10);
 }

@@ -197,7 +197,7 @@ namespace {
 // Struct_1409078c0_p: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_1409078c0_p {
     unsigned char _pad_0[0x20];
-    char* unk20;  // 20
+    char* name;  // 20  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_1409078c0_p) == 0x28, "Struct_1409078c0_p layout");
 }
@@ -205,9 +205,9 @@ namespace {
 // Struct_1409078c0_textures: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_1409078c0_textures {
     unsigned char _pad_0[0x8];
-    unsigned int unk08;  // 08
+    unsigned int capacity;  // 08  src: GUESS (medium)
     unsigned char _pad_C[0x4];
-    unsigned char unk10[0x8];  // 10  src: SHAPE (embedded object: address only)
+    unsigned char count[0x8];  // 10  src: SHAPE (embedded object: address only); name src: GUESS (medium)
 };
 static_assert(sizeof(Struct_1409078c0_textures) == 0x18, "Struct_1409078c0_textures layout");
 }
@@ -716,7 +716,7 @@ void BookMenu::PrepareBookText(char* text /* src: GUESS (high) */, unsigned int 
                     unsigned int newIdx;  // src: GUESS (medium)
                     {
                         AllocFunctorScope func(((char*)textures));  // src: GUESS (medium)
-                        newIdx = BSTArrayBase_AddUninitialized(&textures->unk10, &func.f, textures->unk08, 0x18);
+                        newIdx = BSTArrayBase_AddUninitialized(&textures->count, &func.f, textures->capacity, 0x18);
                     }
                     if (newIdx != 0xFFFFFFFF) {
                         sub_14116f410(*(char**)textures + 0x18ULL * newIdx);
@@ -727,8 +727,8 @@ void BookMenu::PrepareBookText(char* text /* src: GUESS (high) */, unsigned int 
                         BSScaleformExternalTexture_LoadPNG((BSScaleformExternalTexture*)(*(char**)textures + 0x18ULL * newIdx), &pathStr.p);
                     } else {
                         if (BSTextureDB_Demand(imgPath, &texRef.p, 1, 0, 3, 0, 0) == 0 && texRef.p) {
-                            if ((unsigned int)((long long (*)(void* self))BSFixedString_length)(&((Struct_1409078c0_p*)texRef.p)->unk20) == 0) {
-                                BSFixedString_assign_b11e0(&((Struct_1409078c0_p*)texRef.p)->unk20, &pathStr.p);
+                            if ((unsigned int)((long long (*)(void* self))BSFixedString_length)(&((Struct_1409078c0_p*)texRef.p)->name) == 0) {
+                                BSFixedString_assign_b11e0(&((Struct_1409078c0_p*)texRef.p)->name, &pathStr.p);
                             }
                             BSScaleformExternalTexture_SetTexture((BSScaleformExternalTexture*)(*(char**)textures + 0x18ULL * newIdx), (NiTexture*)texRef.p);
                         }

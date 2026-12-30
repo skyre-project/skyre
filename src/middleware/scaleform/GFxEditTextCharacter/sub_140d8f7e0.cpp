@@ -7,7 +7,7 @@ namespace {
 struct Struct_140d8f7e0_self {
     char* unk00;  // 00
     unsigned char _pad_8[0x8E];
-    char unk96;  // 96
+    char Flags;  // 96  src: GUESS (low) (field of GFxEditTextCharacter)
     unsigned char _pad_97[0x1];
 };
 static_assert(sizeof(Struct_140d8f7e0_self) == 0x98, "Struct_140d8f7e0_self layout");
@@ -17,7 +17,7 @@ namespace {
 // Struct_140d8f7e0_unk138: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_140d8f7e0_unk138 {
     unsigned char _pad_0[0x18];
-    int unk18;  // 18
+    int length;  // 18  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_140d8f7e0_unk138) == 0x1C, "Struct_140d8f7e0_unk138 layout");
 }
@@ -26,7 +26,7 @@ namespace {
 // Struct_140d8f7e0_unk118: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_140d8f7e0_unk118 {
     unsigned char _pad_0[0x180];
-    char* unk180;  // 180
+    char* editorKit;  // 180  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_140d8f7e0_unk118) == 0x188, "Struct_140d8f7e0_unk118 layout");
 }
@@ -36,12 +36,12 @@ extern "C" int sub_140d8f7e0(GFxEditTextCharacter* self /* src: GUESS (low) */, 
     if ((*(char*)&self->stateFlags & 0xc) == 0 && ((*(char*)&self->Flags) & 0x40) == 0) {
         if ((self->textFieldFlags & 0x4000) != 0)
             goto L8a7;
-        if (((Struct_140d8f7e0_unk138*)self->variableName)->unk18 != 0)
+        if (((Struct_140d8f7e0_unk138*)self->variableName)->length != 0)
             goto L8a7;
         {
             char* target = (char*)(*(long long (**)(void*))((((Struct_140d8f7e0_self*)self)->unk00) + 0xa8))(self);  // src: GUESS (low)
             if ((*(char*)&self->stateFlags & 1) != 0) {
-                char* subObj = ((Struct_140d8f7e0_unk118*)self->textDocView)->unk180;  // src: GUESS (low)
+                char* subObj = ((Struct_140d8f7e0_unk118*)self->textDocView)->editorKit;  // src: GUESS (low)
                 if (subObj != 0) {
                     unsigned char subFlags = subObj[0x88];  // src: GUESS (low)
                     if (((subFlags & 1) == 0 && GFxMovieRoot_IsFocused(target, self)) || (subFlags & 0x20) != 0)

@@ -9,8 +9,8 @@ namespace {
 // Struct_1413a06d0_buf: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_1413a06d0_buf {
     unsigned char _pad_0[0x8];
-    long long unk08;                    // 08
-    unsigned char unk10[0x8];           // 10  src: SHAPE (embedded object: address only)
+    long long length;                    // 08  src: GUESS (medium)
+    unsigned char text[0x8];           // 10  src: SHAPE (embedded object: address only); name src: GUESS (medium)
 };
 static_assert(sizeof(Struct_1413a06d0_buf) == 0x18, "Struct_1413a06d0_buf layout");
 }
@@ -23,12 +23,12 @@ extern "C" char* sub_1413a06d0(Struct_1413a06d0_buf* buf, const char* fmt, ...) 
     va_start(ap, fmt);
     int n = bnet_FormatText_Thunk(0, 0, f, ap);
     if (n >= 0) {
-        n = bnet_FormatText_Thunk((char*)&buf->unk10, 0x200, f, ap);
+        n = bnet_FormatText_Thunk((char*)&buf->text, 0x200, f, ap);
         if (n >= 0 && (unsigned long long)(long long)n <= 0x1ff) {
-            buf->unk08 = n;
+            buf->length = n;
             return (char*)buf;
         }
-        buf->unk08 = 0x1ff;
+        buf->length = 0x1ff;
     }
     return (char*)buf;
 }

@@ -133,9 +133,9 @@ namespace {
 struct Struct_14075eb40_obj_b {
     void* unk00;  // 00
     unsigned char _pad_8[0xC4];
-    unsigned int unkCC;  // CC
+    unsigned int actorStateFlags;  // CC  src: GUESS (low)
     unsigned char _pad_D0[0x28];
-    char* unkF8;                        // F8
+    char* currentProcess;                        // F8  src: GUESS (low) (field of PlayerCharacter)
     unsigned char _pad_100[0x1B8];      // 100
 };
 }
@@ -3053,7 +3053,7 @@ L10:
         return 0;
     }
     if (stateForm == (char*)formTable->loadingMenu.data) {
-        sub_140700d80(((Struct_14075eb40_obj_b*)obj)[-1].unkF8, /* retail: mov rcx,[rdi-0x1c0] */ (char*)(long long)(state->opening == 0));
+        sub_140700d80(((Struct_14075eb40_obj_b*)obj)[-1].currentProcess, /* retail: mov rcx,[rdi-0x1c0] */ (char*)(long long)(state->opening == 0));
         return 0;
     }
     if (((*(unsigned char*)&obj->sitHeadingDelta) & 0x20) == 0 || state->opening ||
@@ -3064,7 +3064,7 @@ L10:
         }
         return 0;
     }
-    ((void (*)(void*, char*))(*(const PlayerCharacter_vtbl**)&((Struct_14075eb40_obj_b*)obj)[-1].unk00)->OnItemEquipped)((char*)obj - 0x2b8, (char*)(long long)((*(unsigned*)&((Struct_14075eb40_obj_b*)obj)[-1].unkCC & 0xe0u) >= 0x60));
+    ((void (*)(void*, char*))(*(const PlayerCharacter_vtbl**)&((Struct_14075eb40_obj_b*)obj)[-1].unk00)->OnItemEquipped)((char*)obj - 0x2b8, (char*)(long long)((*(unsigned*)&((Struct_14075eb40_obj_b*)obj)[-1].actorStateFlags & 0xe0u) >= 0x60));
     (*(unsigned char*)&obj->sitHeadingDelta) &= 0xdf;
     return 0;
 }

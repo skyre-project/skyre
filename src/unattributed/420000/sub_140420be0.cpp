@@ -8,7 +8,7 @@ namespace {
 // Struct_140420be0_DAT_1420a8c58: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_140420be0_DAT_1420a8c58 {
     unsigned char _pad_0[0x8];
-    float unk08;  // 08
+    float settingValue;  // 08  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_140420be0_DAT_1420a8c58) == 0xC, "Struct_140420be0_DAT_1420a8c58 layout");
 }
@@ -21,12 +21,12 @@ extern "C" float DAT_141b5bdd0;
 extern "C" float DAT_141b5be28;
 
 extern "C" void sub_140420be0(float skill /* src: GUESS (medium) */, float* buyMult /* src: GUESS (low) */, float* sellMult /* src: GUESS (low) */) {
-    float lo = ((Struct_140420be0_DAT_1420a8c58*)Setting_fBarterMax)->unk08;
-    float m = skill * kFloat_0p01_copy3 * (((Struct_140420be0_DAT_1420a8c58*)Setting_fBarterMin)->unk08 - lo) + lo;
+    float lo = ((Struct_140420be0_DAT_1420a8c58*)Setting_fBarterMax)->settingValue;
+    float m = skill * kFloat_0p01_copy3 * (((Struct_140420be0_DAT_1420a8c58*)Setting_fBarterMin)->settingValue - lo) + lo;
     *buyMult = m;
-    m = _mm_cvtss_f32(_mm_max_ss(_mm_set_ss(m), _mm_set_ss(((Struct_140420be0_DAT_1420a8c58*)Setting_fBarterBuyMin)->unk08)));
+    m = _mm_cvtss_f32(_mm_max_ss(_mm_set_ss(m), _mm_set_ss(((Struct_140420be0_DAT_1420a8c58*)Setting_fBarterBuyMin)->settingValue)));
     float inv = kFloat_1_copy10 / m;
     *buyMult = m;
     *sellMult = inv;
-    *sellMult = _mm_cvtss_f32(_mm_min_ss(_mm_set_ss(inv), _mm_set_ss(((Struct_140420be0_DAT_1420a8c58*)Setting_fBarterSellMax)->unk08)));
+    *sellMult = _mm_cvtss_f32(_mm_min_ss(_mm_set_ss(inv), _mm_set_ss(((Struct_140420be0_DAT_1420a8c58*)Setting_fBarterSellMax)->settingValue)));
 }

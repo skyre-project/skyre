@@ -4,9 +4,9 @@ namespace {
 // Struct_140860600_fieldBase: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
 struct Struct_140860600_fieldBase {
     unsigned char _pad_0[0x8];
-    void* unk08;  // 08
+    void* storage;  // 08  src: GUESS (medium)
     unsigned char _pad_10[0x8];
-    int unk18;  // 18
+    int count;  // 18  src: GUESS (medium)
     unsigned char _pad_1C[0x4];
 };
 static_assert(sizeof(Struct_140860600_fieldBase) == 0x20, "Struct_140860600_fieldBase layout");
@@ -19,11 +19,11 @@ extern "C" void sub_140860600(Struct_140860600_fieldBase* self /* src: GUESS (me
     try {
         Struct_140860600_fieldBase* fieldBase = self;  // src: GUESS (medium)
         // Reset the slot at +0x18 only when the pointer at +0x8 is set.
-        if (fieldBase->unk08) {
+        if (fieldBase->storage) {
             BSScrapArrayAllocator_Deallocate(self);
-            fieldBase->unk18 = 0;
+            fieldBase->count = 0;
         }
-        BSTArrayBase_dtor_e0ca0(&fieldBase->unk18);
+        BSTArrayBase_dtor_e0ca0(&fieldBase->count);
     } catch (...) {
         throw;
     }

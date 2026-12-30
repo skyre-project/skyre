@@ -15,7 +15,7 @@ struct BGSStoryEventManager;
 namespace {
 // Struct_1405313c0_DAT_1432042e0_el: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_1405313c0_DAT_1432042e0_el {
-    unsigned char unk00[0x8];  // 00  src: SHAPE (embedded object: address only)
+    unsigned char eventMember[0x8];  // 00  src: SHAPE (embedded object: address only); name src: GUESS (medium)
     unsigned char _pad_8[0x10];
 };
 static_assert(sizeof(Struct_1405313c0_DAT_1432042e0_el) == 0x18, "Struct_1405313c0_DAT_1432042e0_el layout");
@@ -96,28 +96,28 @@ long long BGSJailEvent::CreateMembers(s64 ret /* src: GUESS (low) */, void* reco
     slot = BSTArrayBase_AddUninitialized(g_BGSJailEvent_CreateMembers_BSTArrayBase, &allocFunctor, g_BGSJailEvent_CreateMembers_int, 0x18);
     allocFunctor.vt = BSTArrayBase_IAllocatorFunctor_vftable;
     if (slot != 0xFFFFFFFF)
-        BGSStoryEventMember_ctor(((Struct_1405313c0_DAT_1432042e0_el*)BSTArray_BGSStoryEventMember_BSTArrayHeapAllocator_BGSJailEvent_MemberArray)[(unsigned)slot].unk00, 0, str_hGuard, str_R1);
+        BGSStoryEventMember_ctor(((Struct_1405313c0_DAT_1432042e0_el*)BSTArray_BGSStoryEventMember_BSTArrayHeapAllocator_BGSJailEvent_MemberArray)[(unsigned)slot].eventMember, 0, str_hGuard, str_R1);
 
     allocFunctor.vt = BSTArrayAllocatorFunctor_BSTArrayHeapAllocator_vftable;
     allocFunctor.p = &BSTArray_BGSStoryEventMember_BSTArrayHeapAllocator_BGSJailEvent_MemberArray;
     slot = BSTArrayBase_AddUninitialized(g_BGSJailEvent_CreateMembers_BSTArrayBase, &allocFunctor, g_BGSJailEvent_CreateMembers_int, 0x18);
     allocFunctor.vt = BSTArrayBase_IAllocatorFunctor_vftable;
     if (slot != 0xFFFFFFFF)
-        BGSStoryEventMember_ctor(((Struct_1405313c0_DAT_1432042e0_el*)BSTArray_BGSStoryEventMember_BSTArrayHeapAllocator_BGSJailEvent_MemberArray)[(unsigned)slot].unk00, 1, str_pCrimeGroup, str_F1);
+        BGSStoryEventMember_ctor(((Struct_1405313c0_DAT_1432042e0_el*)BSTArray_BGSStoryEventMember_BSTArrayHeapAllocator_BGSJailEvent_MemberArray)[(unsigned)slot].eventMember, 1, str_pCrimeGroup, str_F1);
 
     allocFunctor.vt = BSTArrayAllocatorFunctor_BSTArrayHeapAllocator_vftable;
     allocFunctor.p = &BSTArray_BGSStoryEventMember_BSTArrayHeapAllocator_BGSJailEvent_MemberArray;
     slot = BSTArrayBase_AddUninitialized(g_BGSJailEvent_CreateMembers_BSTArrayBase, &allocFunctor, g_BGSJailEvent_CreateMembers_int, 0x18);
     allocFunctor.vt = BSTArrayBase_IAllocatorFunctor_vftable;
     if (slot != 0xFFFFFFFF)
-        BGSStoryEventMember_ctor(((Struct_1405313c0_DAT_1432042e0_el*)BSTArray_BGSStoryEventMember_BSTArrayHeapAllocator_BGSJailEvent_MemberArray)[(unsigned)slot].unk00, 2, str_Location, str_L1);
+        BGSStoryEventMember_ctor(((Struct_1405313c0_DAT_1432042e0_el*)BSTArray_BGSStoryEventMember_BSTArrayHeapAllocator_BGSJailEvent_MemberArray)[(unsigned)slot].eventMember, 2, str_Location, str_L1);
 
     allocFunctor.vt = BSTArrayAllocatorFunctor_BSTArrayHeapAllocator_vftable;
     allocFunctor.p = &BSTArray_BGSStoryEventMember_BSTArrayHeapAllocator_BGSJailEvent_MemberArray;
     slot = BSTArrayBase_AddUninitialized(g_BGSJailEvent_CreateMembers_BSTArrayBase, &allocFunctor, g_BGSJailEvent_CreateMembers_int, 0x18);
     allocFunctor.vt = BSTArrayBase_IAllocatorFunctor_vftable;
     if (slot != 0xFFFFFFFF)
-        BGSStoryEventMember_ctor(((Struct_1405313c0_DAT_1432042e0_el*)BSTArray_BGSStoryEventMember_BSTArrayHeapAllocator_BGSJailEvent_MemberArray)[(unsigned)slot].unk00, 3, str_CrimeGold, str_V1);
+        BGSStoryEventMember_ctor(((Struct_1405313c0_DAT_1432042e0_el*)BSTArray_BGSStoryEventMember_BSTArrayHeapAllocator_BGSJailEvent_MemberArray)[(unsigned)slot].eventMember, 3, str_CrimeGold, str_V1);
 
     Opaque_1405313c0_storyMgr* storyMgr = (Opaque_1405313c0_storyMgr*)BGSStoryEventManager_func();  // full 64-bit pointer (mov rcx, rax) // src: GUESS (medium) BGSStoryEventManager
     BGSJailEvent_uiIndex = BGSStoryEventManager_RegisterEvent((BGSStoryEventManager*)storyMgr, recordData, tagName, &BSTArray_BGSStoryEventMember_BSTArrayHeapAllocator_BGSJailEvent_MemberArray, flag);

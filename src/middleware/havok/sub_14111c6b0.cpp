@@ -11,14 +11,14 @@ namespace {
 // Struct_14111c6b0_data_b: the fields this code uses; src: SHAPE (1 accesses, class not known)
 struct Struct_14111c6b0_data_b {
     unsigned char _pad_0[0x8];
-    float unk08;  // 08
+    float angle;  // 08  src: GUESS (medium)
 };
 }
 
 namespace {
 // Struct_14111c6b0_data_el: the fields this code uses; src: SHAPE (1 accesses, class not known)
 struct Struct_14111c6b0_data_el {
-    unsigned char unk00[0x10];  // 00
+    unsigned char neighbour[0x10];  // 00  src: GUESS (medium)
 };
 }
 
@@ -26,9 +26,9 @@ namespace {
 // Struct_14111c6b0_data: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_14111c6b0_data {
     unsigned char _pad_0[0x8];
-    float unk08;  // 08
+    float angle;  // 08  src: GUESS (medium)
     unsigned char _pad_C[0xC];
-    float unk18;  // 18
+    float nextAngle;  // 18  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_14111c6b0_data) == 0x1C, "Struct_14111c6b0_data layout");
 }
@@ -53,8 +53,8 @@ extern "C" void sub_14111c6b0(Struct_14111b210* tolerances, long long* hull, cli
     long long vertices = *hull;
     float unk0C = tolerances->unk0C;
     if (neighboursOut->count > 1) {
-        float unk08 = ((Struct_14111c6b0_data*)neighboursOut->data)->unk08;
-        if ((((Struct_14111c6b0_data*)neighboursOut->data)->unk18 - unk08) < unk0C) {
+        float unk08 = ((Struct_14111c6b0_data*)neighboursOut->data)->angle;
+        if ((((Struct_14111c6b0_data*)neighboursOut->data)->nextAngle - unk08) < unk0C) {
             ArrData tmp;
             char buf[0x400];
             int count = 0;
@@ -65,7 +65,7 @@ extern "C" void sub_14111c6b0(Struct_14111b210* tolerances, long long* hull, cli
             long long offset = 0;
             do {
                 char* data = neighboursOut->data;
-                if ((((Struct_14111c6b0_data_b*)((char*)data + offset))->unk08 - unk08) > unk0C)
+                if ((((Struct_14111c6b0_data_b*)((char*)data + offset))->angle - unk08) > unk0C)
                     break;
                 if (count == (int)(tmp.cap & 0x3fffffff)) {
                     hkArrayUtil_reserveMore((void***)hkContainerHeapAllocator_s_alloc, &tmp, 0x10);
@@ -83,7 +83,7 @@ extern "C" void sub_14111c6b0(Struct_14111b210* tolerances, long long* hull, cli
             } while (index < neighboursOut->count);
             sub_14111c8a0(vertices, tolerances, unk08, (long long)tangentPlaneEquation, (long long)startPoint, (long long)tangentStart, (long long)tangentEnd, &tmp);
             *(Oword*)neighboursOut->data = *(Oword*)tmp.data;
-            ((Struct_14111c6b0_data*)neighboursOut->data)->unk08 = unk08;
+            ((Struct_14111c6b0_data*)neighboursOut->data)->angle = unk08;
             if ((neighboursOut->cap & 0x3fffffff) < 1) {
                 int nc = (neighboursOut->cap & 0x3fffffff) * 2;
                 int r = 1;

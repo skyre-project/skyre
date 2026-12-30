@@ -26,10 +26,10 @@ namespace {
 // Struct_1407a8b90_heldObj: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_1407a8b90_heldObj {
     unsigned char _pad_0[0x14];
-    unsigned int unk14;  // 14
+    unsigned int formID;  // 14  src: GUESS (low) (field of TESObjectREFR)
     unsigned char _pad_18[0x8];
-    void* unk20;                        // 20
-    int unk28;                          // 28
+    void* handleRefObject;                        // 20  src: GUESS (low)
+    int refCount;                          // 28  src: GUESS (medium)
     unsigned char _pad_2C[0x4];
 };
 static_assert(sizeof(Struct_1407a8b90_heldObj) == 0x30, "Struct_1407a8b90_heldObj layout");
@@ -41,8 +41,8 @@ struct Struct_1407a8b90_refObj {
     unsigned char _pad_0[0x14];
     unsigned int count;  // 14  src: GUESS (low)
     unsigned char _pad_18[0x8];
-    Struct_1407a8b90_unk20* unk20;      // 20
-    long unk28;                         // 28
+    Struct_1407a8b90_unk20* handleRefObject;      // 20  src: GUESS (low)
+    long refCount;                         // 28  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_1407a8b90_refObj) == 0x30, "Struct_1407a8b90_refObj layout");
 }
@@ -154,9 +154,9 @@ long long MovementPlannerAgentKeepOffset::SaveGame(PathingStreamSaveGame* target
     long long result = ((long long (*)(void*, float))(*(PathingStreamSaveGame_vtbl**)(target))->DoWrite_1)(target, this->followRadius);
     if (refObj) {
         // release the held ref; destroy when the low bits of the count reach zero
-        result = (unsigned)_InterlockedDecrement(&refObj->unk28);
+        result = (unsigned)_InterlockedDecrement(&refObj->refCount);
         if ((result & 0x3FF) == 0)
-            return ((long long (*)(void*))(*(const NiRefObject_vtbl**)&refObj->unk20)->DeleteThis)(&refObj->unk20);
+            return ((long long (*)(void*))(*(const NiRefObject_vtbl**)&refObj->handleRefObject)->DeleteThis)(&refObj->handleRefObject);
     }
     return result;
 }

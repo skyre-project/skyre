@@ -14,8 +14,8 @@ struct Opaque_140fc0f20_value;
 namespace {
 // Struct_140fc11c0_chainNode: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
 struct Struct_140fc11c0_chainNode {
-    unsigned long long unk00;           // 00
-    unsigned long long unk08;           // 08
+    unsigned long long key;           // 00  src: GUESS (medium)
+    unsigned long long clone;           // 08  src: GUESS (medium)
     unsigned long long next;           // 10  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_140fc11c0_chainNode) == 0x18, "Struct_140fc11c0_chainNode layout");
@@ -178,12 +178,12 @@ long long NiPSysFieldModifier::ProcessClone(NiCloningProcess* table /* src: GUES
         unsigned long long bucketIndex = hash & (table->cloneMap.capacity - 1);  // src: GUESS (medium)
         node = (Struct_140fc11c0_chainNode*)(bucketTable + 0x18 * bucketIndex);
         if (node->next) {
-            while (node->unk00 != (unsigned long long)this) {
+            while (node->key != (unsigned long long)this) {
                 node = (Struct_140fc11c0_chainNode*)node->next;
                 if ((unsigned long long*)node == (unsigned long long*)table->cloneMap.sentinel)
                     goto LABEL_7;
             }
-            firstValue = (NiPSysFieldModifier*)node->unk08;
+            firstValue = (NiPSysFieldModifier*)node->clone;
         }
     }
 LABEL_7:
@@ -192,12 +192,12 @@ LABEL_7:
         BSCRC32_CRC_8Bytes(&hash, secondKey);
         bucketTable = (unsigned long long)table->cloneMap.entries;
         if (bucketTable && (chainNode = (Struct_140fc11c0_chainNode*)(bucketTable + 0x18 * (unsigned long long)(hash & (table->cloneMap.capacity - 1))), chainNode->next)) {
-            while (chainNode->unk00 != secondKey) {
+            while (chainNode->key != secondKey) {
                 chainNode = (Struct_140fc11c0_chainNode*)chainNode->next;
                 if ((unsigned long long*)chainNode == (unsigned long long*)table->cloneMap.sentinel)
                     goto LABEL_12;
             }
-            secondValue = chainNode->unk08;
+            secondValue = chainNode->clone;
         } else {
         LABEL_12:
             secondValue = (long long)this->fieldObj;

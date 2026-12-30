@@ -21,7 +21,7 @@ struct Struct_140e16400_arena {
     void* heap;  // 00  src: GUESS (low)
     unsigned char _pad_8[0x200];
     unsigned long long next;          // 208  src: GUESS (low)
-    unsigned long long unk210;          // 210
+    unsigned long long bytesFree;          // 210  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_140e16400_arena) == 0x218, "Struct_140e16400_arena layout");
 }
@@ -37,15 +37,15 @@ extern "C" unsigned int sub_140e16400(Struct_140e16400_self* self, uint16_t* v /
         Struct_140e16400_arena* arena = (Struct_140e16400_arena*)&self->MemPool;
         do {
             void* mem;
-            if (arena->unk210 >= 0x60) {
+            if (arena->bytesFree >= 0x60) {
                 uintptr_t p = arena->next;
                 uintptr_t next = ((p + 0x5F) & ~(uintptr_t)7) + 8;
                 arena->next = next;
                 uintptr_t used = next - (uintptr_t)arena - 8;
                 if (used < 0x200)
-                    arena->unk210 = 0x200 - used;
+                    arena->bytesFree = 0x200 - used;
                 else
-                    arena->unk210 = 0;
+                    arena->bytesFree = 0;
                 mem = (void*)p;
             } else {
                 void* heap = arena->heap;

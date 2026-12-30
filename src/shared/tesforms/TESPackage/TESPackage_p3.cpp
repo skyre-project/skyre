@@ -70,7 +70,7 @@ namespace {
 // Struct_140499f50_p: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_140499f50_p {
     unsigned char _pad_0[0x60];
-    long long unk60;  // 60
+    long long parentCell;  // 60  src: GUESS (low) (field of TESObjectREFR)
 };
 static_assert(sizeof(Struct_140499f50_p) == 0x68, "Struct_140499f50_p layout");
 }
@@ -90,10 +90,10 @@ namespace {
 // Struct_140499cf0_locRef: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_140499cf0_locRef {
     unsigned char _pad_0[0x28];
-    unsigned char unk28[0x18];          // 28  src: SHAPE (embedded object: address only)
-    unsigned char unk40;                // 40
+    unsigned char handleRefCount[0x18];          // 28  src: SHAPE (embedded object: address only); name src: GUESS (medium)
+    unsigned char cellFlags;                // 40  src: GUESS (medium)
     unsigned char _pad_41[0xE7];
-    long long unk128;  // 128
+    long long worldSpace;  // 128  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_140499cf0_locRef) == 0x130, "Struct_140499cf0_locRef layout");
 }
@@ -102,8 +102,8 @@ namespace {
 // Struct_140499f50_locPtr: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_140499f50_locPtr {
     unsigned char _pad_0[0x28];
-    unsigned char unk28[0x38];          // 28  src: SHAPE (embedded object: address only)
-    long long unk60;                    // 60
+    unsigned char handleRefCount[0x38];          // 28  src: SHAPE (embedded object: address only); name src: GUESS (medium)
+    long long parentCell;                    // 60  src: GUESS (low) (field of TESObjectREFR)
 };
 static_assert(sizeof(Struct_140499f50_locPtr) == 0x68, "Struct_140499f50_locPtr layout");
 }
@@ -620,8 +620,8 @@ TESWorldSpace* TESPackage::GetLocationWorld(Actor* target /* src: GUESS (medium)
     case 1: {
         long long hasRef = PackageLocation_GetCell((long long)locRef);  // src: GUESS (low)
         fallback = 0;
-        if (hasRef != 0 && (locRef = (Struct_140499cf0_locRef*)PackageLocation_GetCell((long long)locRef), (locRef->unk40 & 1) == 0))
-            return (TESWorldSpace*)(locRef->unk128);
+        if (hasRef != 0 && (locRef = (Struct_140499cf0_locRef*)PackageLocation_GetCell((long long)locRef), (locRef->cellFlags & 1) == 0))
+            return (TESWorldSpace*)(locRef->worldSpace);
         break;
     }
     case 3:
@@ -656,7 +656,7 @@ TESWorldSpace* TESPackage::GetLocationWorld(Actor* target /* src: GUESS (medium)
         Ref scopedRef;  // src: GUESS (medium) RAII addref holder
         scopedRef.p = (long long)locRef;
         if (locRef != 0) {
-            _InterlockedExchangeAdd((long*)&locRef->unk28, 1);
+            _InterlockedExchangeAdd((long*)&locRef->handleRefCount, 1);
             tgt = (TESObjectREFR*)locRef;
         }
         return tgt->GetWorldSpace();
@@ -712,14 +712,14 @@ TESObjectCELL* TESPackage::GetLocationCell(Actor* target /* src: GUESS (medium) 
             BSPointerHandleManagerInterface_GetSmartPointer_7ed00((unsigned*)resolvedNode, &scopedRef.p);
             if (scopedRef.p == 0)
                 return (TESObjectCELL*)(*(long long*)&target->parentCell);
-            return (TESObjectCELL*)(((Struct_140499f50_p*)scopedRef.p)->unk60);
+            return (TESObjectCELL*)(((Struct_140499f50_p*)scopedRef.p)->parentCell);
         }
         break;
     case 6:
         result = 0;
         if (target != nullptr && (locPtr = (Struct_140499f50_locPtr*)TESObjectREFR_GetLinkedRef((long long)target, 0), locPtr != 0)) {
             locPtr = (Struct_140499f50_locPtr*)TESObjectREFR_GetLinkedRef((long long)target, 0);
-            return (TESObjectCELL*)(locPtr->unk60);
+            return (TESObjectCELL*)(locPtr->parentCell);
         }
         break;
     case 8:
@@ -730,8 +730,8 @@ TESObjectCELL* TESPackage::GetLocationCell(Actor* target /* src: GUESS (medium) 
         {
             Ref_140499f50 scopedRef;  // src: GUESS (medium)
             scopedRef.p = (long long)locPtr;
-            _InterlockedExchangeAdd((long*)&locPtr->unk28, 1);
-            result = (TESObjectCELL*)locPtr->unk60;
+            _InterlockedExchangeAdd((long*)&locPtr->handleRefCount, 1);
+            result = (TESObjectCELL*)locPtr->parentCell;
         }
         return result;
     }

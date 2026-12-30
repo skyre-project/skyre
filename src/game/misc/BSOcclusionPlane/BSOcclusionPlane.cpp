@@ -264,9 +264,9 @@ namespace {
 // Struct_140fe84d0_dst: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_140fe84d0_dst {
     unsigned char _pad_0[0x44];
-    unsigned char unk44;  // 44
+    unsigned char updateFacesOrVertices;  // 44  src: GUESS (low) (field of BSOcclusionPlane)
     unsigned char _pad_45[0x3];
-    double unk48;  // 48
+    double size;  // 48  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_140fe84d0_dst) == 0x50, "Struct_140fe84d0_dst layout");
 }
@@ -274,7 +274,7 @@ namespace {
 // Struct_140fe84d0_src: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_140fe84d0_src {
     unsigned char _pad_0[0x48];
-    double unk48;  // 48
+    double size;  // 48  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_140fe84d0_src) == 0x50, "Struct_140fe84d0_src layout");
 }
@@ -803,7 +803,7 @@ unsigned int BSOcclusionPlane::CopyMembers(void* dst__p) {
     Struct_140fe84d0_dst* dst /* src: GUESS (low) */ = (Struct_140fe84d0_dst*)dst__p;
     unsigned int result = ((unsigned int (*)(void* a, void* b))sub_140fdb610)(src, dst);  // src: GUESS (medium)
     // Copy the double at +0x48 from src into dst, then flag dst at +0x44.
-    dst->unk48 = src->unk48;
-    dst->unk44 = 1;
+    dst->size = src->size;
+    dst->updateFacesOrVertices = 1;
     return result;
 }

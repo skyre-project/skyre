@@ -44,8 +44,8 @@ namespace {
 // Struct_1405e7c60_heldObj: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_1405e7c60_heldObj {
     unsigned char _pad_0[0x20];
-    Struct_1405e7c60_unk20* unk20;      // 20
-    unsigned char unk28[0x8];           // 28  src: SHAPE (embedded object: address only)
+    Struct_1405e7c60_unk20* handleRefObject;      // 20  src: GUESS (low)
+    unsigned char refCount[0x8];           // 28  src: SHAPE (embedded object: address only); name src: GUESS (medium)
 };
 static_assert(sizeof(Struct_1405e7c60_heldObj) == 0x30, "Struct_1405e7c60_heldObj layout");
 }
@@ -113,10 +113,10 @@ int WerewolfEffect::Finish_1405e7c60() {
     }
     if (heldObj) {
         // Drop one reference; release the object when the count reaches a 0x400 boundary.
-        long oldRefCount = _InterlockedExchangeAdd((volatile long*)&heldObj->unk28, -1);  // src: GUESS (medium) (atomic refcount at +0x28)
+        long oldRefCount = _InterlockedExchangeAdd((volatile long*)&heldObj->refCount, -1);  // src: GUESS (medium) (atomic refcount at +0x28)
         status = oldRefCount - 1;
         if (((oldRefCount - 1) & 0x3ff) == 0) {
-            status = ((char (*)(char*))(*(const NiRefObject_vtbl**)((char*)&heldObj->unk20))->DeleteThis)((char*)&heldObj->unk20);
+            status = ((char (*)(char*))(*(const NiRefObject_vtbl**)((char*)&heldObj->handleRefObject))->DeleteThis)((char*)&heldObj->handleRefObject);
         }
     }
     return status;  // src: GUESS (low)

@@ -8,7 +8,7 @@ namespace {
 // Struct_14050d940_releaseMgr: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_14050d940_releaseMgr {
     unsigned char _pad_0[0x1F8];
-    unsigned char unk1F8[0x8];  // 1F8  src: SHAPE (embedded object: address only)
+    unsigned char releaseQueue[0x8];  // 1F8  src: SHAPE (embedded object: address only); name src: GUESS (medium)
 };
 static_assert(sizeof(Struct_14050d940_releaseMgr) == 0x200, "Struct_14050d940_releaseMgr layout");
 }
@@ -17,7 +17,7 @@ namespace {
 // Struct_14050d940_oldNode: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_14050d940_oldNode {
     unsigned char _pad_0[0xC];
-    unsigned char unk0C[0x4];  // 0C  src: SHAPE (embedded object: address only)
+    unsigned char refState[0x4];  // 0C  src: SHAPE (embedded object: address only); name src: GUESS (medium)
 };
 static_assert(sizeof(Struct_14050d940_oldNode) == 0x10, "Struct_14050d940_oldNode layout");
 }
@@ -40,7 +40,7 @@ extern "C" void** sub_14050d940(void** slot /* src: GUESS (medium) */, void* new
         *slot = newNode;
         if (oldNode) {
             Struct_14050d940_releaseMgr* releaseMgr = (Struct_14050d940_releaseMgr*)BSResource_EntryDB_BGSBttDB_DB_pInstance;  // src: GUESS (low)
-            volatile long* refState = (volatile long*)oldNode->unk0C;  // src: GUESS (medium)
+            volatile long* refState = (volatile long*)oldNode->refState;  // src: GUESS (medium)
             long curState = *refState;  // src: GUESS (medium)
             for (;;) {
                 long expectedState = curState;  // src: GUESS (medium)
@@ -48,7 +48,7 @@ extern "C" void** sub_14050d940(void** slot /* src: GUESS (medium) */, void* new
                     // state 0x30000001 is claimed for release, then the node is queued
                     curState = _InterlockedCompareExchange(refState, 0x40000000, 0x30000001);
                     if (curState == 0x30000001) {
-                        Struct_14050d940_releaseQueue* releaseQueue = (Struct_14050d940_releaseQueue*)&releaseMgr->unk1F8;  // src: GUESS (low)
+                        Struct_14050d940_releaseQueue* releaseQueue = (Struct_14050d940_releaseQueue*)&releaseMgr->releaseQueue;  // src: GUESS (low)
                         BSResource_PushDeferredRelease(releaseQueue, oldNode, releaseQueue->unk30 + 1);
                         return slot;  // src: GUESS (low)
                     }

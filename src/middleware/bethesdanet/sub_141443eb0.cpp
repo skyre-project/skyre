@@ -5,7 +5,7 @@ namespace {
 // Struct_141443eb0_owner: the part of the object this function reads (unk<offset>); src: SHAPE (class not known)
 struct Struct_141443eb0_owner {
     unsigned char _pad_0[0x23028];
-    char* unk23028;  // 23028  holds the record with the name string at +0x2C0
+    char* callback;  // 23028  holds the record with the name string at +0x2C0  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_141443eb0_owner) == 0x23030, "Struct_141443eb0_owner layout");
 }
@@ -14,7 +14,7 @@ static_assert(sizeof(Struct_141443eb0_owner) == 0x23030, "Struct_141443eb0_owner
 extern "C" const char* bnet_Request_GetDefaultErrorMessage(Struct_141443eb0_owner* owner /* src: GUESS (high) */);  // 1413d67b0
 
 extern "C" const char* sub_141443eb0(Struct_141443eb0_owner* owner /* src: GUESS (high) */) {
-    char* record = owner->unk23028;
+    char* record = owner->callback;
     if (!record)
         return bnet_Request_GetDefaultErrorMessage(owner);
     return record + 0x2C0;

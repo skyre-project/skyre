@@ -9,7 +9,7 @@ namespace {
 // Struct_140570fa0_a1: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_140570fa0_a1 {
     unsigned char _pad_0[0xE0];
-    unsigned char unkE0[0x8];  // E0  src: SHAPE (embedded object: address only)
+    unsigned char images[0x8];  // E0  src: SHAPE (embedded object: address only); name src: GUESS (medium)
 };
 static_assert(sizeof(Struct_140570fa0_a1) == 0xE8, "Struct_140570fa0_a1 layout");
 }
@@ -17,10 +17,10 @@ static_assert(sizeof(Struct_140570fa0_a1) == 0xE8, "Struct_140570fa0_a1 layout")
 namespace {
 // Struct_140570fa0_a4: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_140570fa0_a4 {
-    void* unk00;                        // 00
-    unsigned int unk08;                 // 08
+    void* objectInterface;                        // 00  src: GUESS (medium)
+    unsigned int valueType;                 // 08  src: GUESS (medium)
     unsigned char _pad_C[0x4];
-    char* unk10;  // 10
+    char* objectData;  // 10  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_140570fa0_a4) == 0x18, "Struct_140570fa0_a4 layout");
 }
@@ -49,7 +49,7 @@ extern "C" __int64 sub_140570fa0(Struct_140570fa0_a1* menu /* src: GUESS (medium
     Guard g;
     Frame f;
     void* image = BSPlatform_BSUserContent_GetImage((char*)userContent, (unsigned long long*)&f.v10, idx);
-    int imageIndex = BSTArray_BSTSmartPointer_Add((char*)&menu->unkE0, image);
+    int imageIndex = BSTArray_BSTSmartPointer_Add((char*)&menu->images, image);
     volatile long* controlBlock = f.v11;
     if (controlBlock) {
         if (_InterlockedExchangeAdd(controlBlock + 2, -1) == 1) {
@@ -64,8 +64,8 @@ extern "C" __int64 sub_140570fa0(Struct_140570fa0_a1* menu /* src: GUESS (medium
     f.v12 = 0;
     f.v13 = 3;
     f.v14 = imageIndex;
-    GFxValue_ObjectInterface_SetMember((void**)movieObject->unk00, movieObject->unk10, str_imageIndex, &f.v12,
-                                       ((unsigned char)(movieObject->unk08) & 0x8f) == 8);
+    GFxValue_ObjectInterface_SetMember((void**)movieObject->objectInterface, movieObject->objectData, str_imageIndex, &f.v12,
+                                       ((unsigned char)(movieObject->valueType) & 0x8f) == 8);
     __int64 result = f.v13 >> 6;
     if (f.v13 & 0x40) {
         GFxValue_ObjectInterface_ObjectRelease((void*)f.v12, (char*)&f.v12, (int*)*(__int64*)&f.v14);

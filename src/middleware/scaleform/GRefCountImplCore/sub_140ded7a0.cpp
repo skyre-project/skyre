@@ -11,9 +11,9 @@ namespace {
 // Struct_140ded7a0_a1: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_140ded7a0_a1 {
     unsigned char _pad_0[0x10];
-    unsigned char unk10[0x68];          // 10  src: SHAPE (embedded object: address only)
-    unsigned char unk78[0x18];          // 78  src: SHAPE (embedded object: address only)
-    unsigned char unk90[0x8];           // 90  src: SHAPE (embedded object: address only)
+    unsigned char scaleGrid[0x68];          // 10  src: SHAPE (embedded object: address only); name src: GUESS (medium)
+    unsigned char baseMatrix[0x18];          // 78  src: SHAPE (embedded object: address only); name src: GUESS (low)
+    unsigned char sliceMatrices[0x8];           // 90  src: SHAPE (embedded object: address only); name src: GUESS (medium)
 };
 static_assert(sizeof(Struct_140ded7a0_a1) == 0x98, "Struct_140ded7a0_a1 layout");
 }
@@ -32,7 +32,7 @@ extern "C" GFxScale9GridInfo* sub_140ded7a0(GFxScale9GridInfo* self, const void*
     *(unsigned long long*)&self->Bounds_Right = 0;
     self->ResultingGrid = 0;
     self->ResultingGrid_Right = 0;
-    GFxMatrix2D_SetIdentity((unsigned long long*)((Struct_140ded7a0_a1*)self)->unk78);
+    GFxMatrix2D_SetIdentity((unsigned long long*)((Struct_140ded7a0_a1*)self)->baseMatrix);
     char* unk90 = (char*)&self->unk90;
     unsigned long long remaining = 9;
     do {
@@ -44,7 +44,7 @@ extern "C" GFxScale9GridInfo* sub_140ded7a0(GFxScale9GridInfo* self, const void*
     self->imgAdjustmentCount = 0;
     self->unk178 = 0;
     __m128i v = _mm_loadu_si128((const __m128i*)scale9Grid);
-    _mm_storeu_si128((__m128i*)((Struct_140ded7a0_a1*)self)->unk10, v);
+    _mm_storeu_si128((__m128i*)((Struct_140ded7a0_a1*)self)->scaleGrid, v);
     self->S9gMatrix_M_ = s9gMtx[0];
     self->unk24 = s9gMtx[1];
     self->unk28 = s9gMtx[2];

@@ -8,9 +8,9 @@ namespace {
 // Struct_1409630f0_a1: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
 struct Struct_1409630f0_a1 {
     unsigned char _pad_0[0x10];
-    void* unk10;  // 10
+    void* messageText;  // 10  src: GUESS (medium)
     unsigned char _pad_18[0x35];
-    char unk4D;  // 4D
+    char isHtml;  // 4D  src: GUESS (low)
     unsigned char _pad_4E[0x2];
 };
 static_assert(sizeof(Struct_1409630f0_a1) == 0x50, "Struct_1409630f0_a1 layout");
@@ -75,10 +75,10 @@ extern "C" char sub_1409630f0(Struct_1409630f0_a1* messageBox /* src: GUESS (med
         reinterpret_cast<void(__cdecl*)(void*)>(&GFxValue_Release));
     resp.index = 1;
 
-    BSString_Set_0d710(reinterpret_cast<BSStr*>((char*)&messageBox->unk10), src, 0);
+    BSString_Set_0d710(reinterpret_cast<BSStr*>((char*)&messageBox->messageText), src, 0);
     const char* str = str_Empty_19;
-    if (messageBox->unk10)
-        str = (const char*)messageBox->unk10;
+    if (messageBox->messageText)
+        str = (const char*)messageBox->messageText;
 
     GFxValue tmp;
     tmp.pObjectInterface = nullptr;
@@ -106,7 +106,7 @@ extern "C" char sub_1409630f0(Struct_1409630f0_a1* messageBox /* src: GUESS (med
         GFxValue_ObjectInterface_ObjectRelease(tmp.pObjectInterface, reinterpret_cast<char*>(&tmp), reinterpret_cast<int*>(const_cast<char*>(tmp.value)));
     }
 
-    char flag = messageBox->unk4D;
+    char flag = messageBox->isHtml;
     tmp.pObjectInterface = nullptr;
     tmp.type = 2;
     *reinterpret_cast<char*>(&tmp.value) = flag;

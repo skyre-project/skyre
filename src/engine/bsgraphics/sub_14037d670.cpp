@@ -7,7 +7,7 @@ namespace {
 // Struct_14037d670_flagOwner: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
 struct Struct_14037d670_flagOwner {
     unsigned char _pad_0[0x8];
-    char unk08;  // 08
+    char isEnabled;  // 08  src: GUESS (medium)
     unsigned char _pad_9[0x7];
 };
 static_assert(sizeof(Struct_14037d670_flagOwner) == 0x10, "Struct_14037d670_flagOwner layout");
@@ -18,9 +18,9 @@ extern "C" void* DAT_1431dfb70;
 
 extern "C" char sub_14037d670() {
     Struct_14037d670_flagOwner* flagOwner = (Struct_14037d670_flagOwner*)(*(char**)&ImageSpaceManager_pInstance->BSImagespaceShaderISBasicCopy);  // src: GUESS (low)
-    flagOwner->unk08 = (flagOwner->unk08 == 0);
+    flagOwner->isEnabled = (flagOwner->isEnabled == 0);
     flagOwner = (Struct_14037d670_flagOwner*)(*(char**)&ImageSpaceManager_pInstance->BSImagespaceShaderISBasicCopy);
-    const char* stateText = flagOwner->unk08 ? "ON" : "OFF";  // src: GUESS (medium)
+    const char* stateText = flagOwner->isEnabled ? "ON" : "OFF";  // src: GUESS (medium)
     ConsoleLog_PrintLine(g_pConsoleLog, " BasicCopy is now %s", stateText);
     return 1;
 }

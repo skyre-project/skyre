@@ -13,7 +13,7 @@ namespace {
 // Struct_140997330_refObj: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_140997330_refObj {
     char* unk00;                        // 00
-    int unk08;                          // 08
+    int refCount;                          // 08  src: GUESS (medium)
     unsigned char _pad_C[0x4];
 };
 static_assert(sizeof(Struct_140997330_refObj) == 0x10, "Struct_140997330_refObj layout");
@@ -57,7 +57,7 @@ MapCameraStates__Transition* MapCameraStates__Transition::Destruct_140997330(cha
     Struct_140997330_self* self = (Struct_140997330_self*)this;  // src: GUESS (high)
     Struct_140997330_refObj* refObj = (Struct_140997330_refObj*)self->unk70;  // src: GUESS (medium) refcounted member at +0x70
     // Drop one reference; when it was the last, call the object's slot-0 destructor.
-    if (refObj && _InterlockedExchangeAdd((volatile long*)&refObj->unk08, -1) == 1)
+    if (refObj && _InterlockedExchangeAdd((volatile long*)&refObj->refCount, -1) == 1)
         ((PolymorphicObject*)refObj)->DeletingDtor(1);
     self->unk00 = TESCameraState_vftable;  // reset vptr to this class's vtable
     if ((freeFlag & 1) != 0)  // scalar-deleting flag: free the 0x88-byte object

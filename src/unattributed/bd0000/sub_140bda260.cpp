@@ -5,11 +5,11 @@
 namespace {
 // Struct_140bda260_array: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_140bda260_array {
-    int unk00;  // 00
+    int capacity;  // 00  src: GUESS (medium)
     unsigned char _pad_4[0x4];
-    void* unk08;  // 08
+    void* entries;  // 08  src: GUESS (medium)
     unsigned char _pad_10[0x10];
-    unsigned int unk20;  // 20
+    unsigned int count;  // 20  src: GUESS (medium)
     unsigned char _pad_24[0x4];
 };
 static_assert(sizeof(Struct_140bda260_array) == 0x28, "Struct_140bda260_array layout");
@@ -29,8 +29,8 @@ struct SmallAllocFunctor {
 
 extern "C" bool sub_140bda260(Struct_140bda260_array* array /* src: GUESS (medium) BSTSmallArray at this pointer */, unsigned int index /* src: GUESS (medium) element index to remove */) {
     SmallAllocFunctor fn(((char*)array));  // src: GUESS (medium) allocator wrapper over the array's allocator
-    int cap_raw = array->unk00;  // src: GUESS (medium) high bit flags heap vs inline storage
+    int cap_raw = array->capacity;  // src: GUESS (medium) high bit flags heap vs inline storage
     unsigned int cap = (unsigned int)cap_raw & 0x7FFFFFFFu;  // src: GUESS (medium) capacity with flag bit masked off
-    char* data = (cap_raw < 0) ? (char*)&array->unk08 : (char*)array->unk08;  // src: GUESS (medium) inline or heap buffer
-    return BSTArrayBase_InsertUninitialized(&array->unk20, &fn.vftbl, data, cap, index, 0x18);
+    char* data = (cap_raw < 0) ? (char*)&array->entries : (char*)array->entries;  // src: GUESS (medium) inline or heap buffer
+    return BSTArrayBase_InsertUninitialized(&array->count, &fn.vftbl, data, cap, index, 0x18);
 }

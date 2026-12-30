@@ -55,7 +55,7 @@ namespace {
 // Struct_1404c5810_obj: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_1404c5810_obj {
     unsigned char _pad_0[0x30];
-    int unk30;  // 30
+    int refCount;  // 30  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_1404c5810_obj) == 0x34, "Struct_1404c5810_obj layout");
 }
@@ -130,7 +130,7 @@ namespace {
 // Struct_1404c5810_entry: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_1404c5810_entry {
     unsigned char _pad_0[0x28];
-    void* unk28;  // 28
+    void* formBase;  // 28  src: GUESS (low)
     unsigned char _pad_30[0x8];
     void* unk38;  // 38
 };
@@ -367,14 +367,14 @@ void NavMeshInfoMap::Remove(unsigned int key /* src: GUESS (medium) */) {
 
                     bool flag = false;  // src: GUESS (low) set when the removed entry was altered
                     RefGuard ref;  // src: GUESS (low) keeps obj alive until scope exit
-                    char* sub = (char*)entry->unk28;  // src: GUESS (low) form pointer at entry+0x28
+                    char* sub = (char*)entry->formBase;  // src: GUESS (low) form pointer at entry+0x28
                     Struct_1404c5810_obj* obj = (Struct_1404c5810_obj*)(sub ? (sub - 0x28) : nullptr);  // src: GUESS (medium) object owning sub
                     TESForm* held = nullptr;  // src: GUESS (low) reference kept alive during lookup
                     if (obj) {
-                        _InterlockedIncrement((volatile long*)&obj->unk30);
+                        _InterlockedIncrement((volatile long*)&obj->refCount);
                         held = (TESForm*)obj;
                         ref.p = (char*)obj;
-                        sub = (char*)entry->unk28;
+                        sub = (char*)entry->formBase;
                     }
                     if (sub) {
                         TESFile* res = TESForm_GetFile((char*)held, 0);  // src: GUESS (low) lookup result

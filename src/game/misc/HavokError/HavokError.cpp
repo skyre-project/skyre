@@ -36,9 +36,9 @@ static_assert(sizeof(Struct_1403fe3e0_tls) == 0x60, "Struct_1403fe3e0_tls layout
 namespace {
 // Struct_1403fdfb0_suppressSet: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
 struct Struct_1403fdfb0_suppressSet {
-    long long unk00;                    // 00
-    int unk08;                          // 08
-    int unk0C;                          // 0C
+    long long entries;                    // 00  src: GUESS (low)
+    int entryCount;                          // 08  src: GUESS (low)
+    int hashModulus;                          // 0C  src: GUESS (low)
 };
 static_assert(sizeof(Struct_1403fdfb0_suppressSet) == 0x10, "Struct_1403fdfb0_suppressSet layout");
 }
@@ -155,9 +155,9 @@ HavokError* HavokError::Construct_1403fdfb0() {
     this->disabledReportCapacity = 0x80000000;
     // suppressed-id set lives inline at offset 0x20 (no header layout yet)
     Struct_1403fdfb0_suppressSet* suppressSet = (Struct_1403fdfb0_suppressSet*)&this->disabledAssertIds;  // src: GUESS (medium)
-    suppressSet->unk00 = 0;
-    suppressSet->unk08 = 0;
-    suppressSet->unk0C = -1;
+    suppressSet->entries = 0;
+    suppressSet->entryCount = 0;
+    suppressSet->hashModulus = -1;
     if (g_pAnimationFileManagerSingleton) {
         hkMapBase_insert_a6a60(suppressSet, hkContainerHeapAllocator_s_alloc, -0x587e4761LL, 1);
         hkMapBase_insert_a6a60(suppressSet, hkContainerHeapAllocator_s_alloc, 0x490ad614LL, 1);

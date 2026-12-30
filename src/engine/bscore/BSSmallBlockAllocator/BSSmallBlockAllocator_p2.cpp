@@ -9,7 +9,7 @@ namespace {
 // Struct_140ceacc0_megaBlockPageList_b: the fields this code uses; src: SHAPE (2 accesses, class not known)
 struct Struct_140ceacc0_megaBlockPageList_b {
     unsigned char _pad_0[0x1FFFE0];
-    unsigned long long unk1FFFE0;  // 1FFFE0
+    unsigned long long prev;  // 1FFFE0  src: GUESS (medium)
 };
 }
 
@@ -25,7 +25,7 @@ namespace {
 // Struct_140ceacc0_x1FFFE0: the fields this code uses; src: SHAPE (2 accesses, class not known)
 struct Struct_140ceacc0_x1FFFE0 {
     unsigned char _pad_0[0x1FFFE8];
-    unsigned long long unk1FFFE8;  // 1FFFE8
+    unsigned long long next;  // 1FFFE8  src: GUESS (medium)
 };
 }
 
@@ -55,9 +55,9 @@ namespace {
 // Struct_140ceacc0_chunk_v: the fields this code uses; src: SHAPE (14 accesses, class not known)
 struct Struct_140ceacc0_chunk_v {
     unsigned char _pad_0[0x1FFFE0];
-    unsigned long long unk1FFFE0;  // 1FFFE0
-    unsigned long long unk1FFFE8;  // 1FFFE8
-    unsigned long long unk1FFFF0;  // 1FFFF0
+    unsigned long long prev;  // 1FFFE0  src: GUESS (medium)
+    unsigned long long next;  // 1FFFE8  src: GUESS (medium)
+    unsigned long long freeHead;  // 1FFFF0  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_140ceacc0_chunk_v) == 0x1FFFF8, "Struct_140ceacc0_chunk_v layout");
 }
@@ -66,7 +66,7 @@ namespace {
 // Struct_140ceacc0_listHead: the fields this code uses; src: SHAPE (2 accesses, class not known)
 struct Struct_140ceacc0_listHead {
     unsigned char _pad_0[0x1FFFE8];
-    unsigned long long unk1FFFE8;  // 1FFFE8
+    unsigned long long next;  // 1FFFE8  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_140ceacc0_listHead) == 0x1FFFF0, "Struct_140ceacc0_listHead layout");
 }
@@ -75,7 +75,7 @@ namespace {
 // Struct_140ceacc0_nextChunk: the fields this code uses; src: SHAPE (1 accesses, class not known)
 struct Struct_140ceacc0_nextChunk {
     unsigned char _pad_0[0x1FFFE0];
-    unsigned long long unk1FFFE0;  // 1FFFE0
+    unsigned long long prev;  // 1FFFE0  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_140ceacc0_nextChunk) == 0x1FFFE8, "Struct_140ceacc0_nextChunk layout");
 }
@@ -84,7 +84,7 @@ namespace {
 // Struct_140ceacc0_scan: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_140ceacc0_scan {
     unsigned char _pad_0[0x1FFFF8];
-    unsigned short unk1FFFF8;  // 1FFFF8
+    unsigned short freePageCount;  // 1FFFF8  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_140ceacc0_scan) == 0x1FFFFA, "Struct_140ceacc0_scan layout");
 }
@@ -93,8 +93,8 @@ namespace {
 // Struct_140ceacc0_chunk: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_140ceacc0_chunk {
     unsigned char _pad_0[0x1FFFF8];
-    unsigned short unk1FFFF8;  // 1FFFF8
-    unsigned short unk1FFFFA;  // 1FFFFA
+    unsigned short freePageCount;  // 1FFFF8  src: GUESS (medium)
+    unsigned short nextUnusedIndex;  // 1FFFFA  src: GUESS (medium)
     char unk1FFFFC;  // 1FFFFC
     unsigned char _pad_1FFFFD[0x1];
 };
@@ -142,10 +142,10 @@ unsigned long long BSSmallBlockAllocator::AllocBlockPage(unsigned long long* out
         if (chunk) goto L19;
         listHead = (Struct_140ceacc0_listHead*)(char*)this->megaBlockPageList;
         chunk = (Struct_140ceacc0_chunk_v*)(char*)listHead;
-        for (scan = (Struct_140ceacc0_listHead*)(char*)listHead->unk1FFFE8; (char*)scan != (char*)listHead; scan = (Struct_140ceacc0_listHead*)(char*)scan->unk1FFFE8) {
-            scanFree = ((Struct_140ceacc0_scan*)scan)->unk1FFFF8;
+        for (scan = (Struct_140ceacc0_listHead*)(char*)listHead->next; (char*)scan != (char*)listHead; scan = (Struct_140ceacc0_listHead*)(char*)scan->next) {
+            scanFree = ((Struct_140ceacc0_scan*)scan)->freePageCount;
             if (!scanFree) break;
-            chunkFree = ((Struct_140ceacc0_chunk*)chunk)->unk1FFFF8;
+            chunkFree = ((Struct_140ceacc0_chunk*)chunk)->freePageCount;
             if (scanFree < chunkFree || (scanFree == chunkFree && (char*)scan < (char*)chunk)) chunk = (Struct_140ceacc0_chunk_v*)(char*)scan;
         }
     } else {
@@ -159,37 +159,37 @@ unsigned long long BSSmallBlockAllocator::AllocBlockPage(unsigned long long* out
         chunk = (Struct_140ceacc0_chunk_v*)this->blockPageCommit;
         this->blockPageCommit = newCursor;
         if (prevHead) {
-            chunk->unk1FFFE8 = (u64)prevHead;
-            chunk->unk1FFFE0 = *(u64*)&((Struct_140ceacc0_megaBlockPageList*)this->megaBlockPageList)->left;
-            *(u64*)&((Struct_140ceacc0_x1FFFE0*)(*(u64*)&((Struct_140ceacc0_megaBlockPageList_b*)this->megaBlockPageList)->unk1FFFE0))->unk1FFFE8 = (u64)chunk;
+            chunk->next = (u64)prevHead;
+            chunk->prev = *(u64*)&((Struct_140ceacc0_megaBlockPageList*)this->megaBlockPageList)->left;
+            *(u64*)&((Struct_140ceacc0_x1FFFE0*)(*(u64*)&((Struct_140ceacc0_megaBlockPageList_b*)this->megaBlockPageList)->prev))->next = (u64)chunk;
             *(u64*)&((Struct_140ceacc0_megaBlockPageList*)this->megaBlockPageList)->left = (u64)chunk;
         } else {
-            chunk->unk1FFFE0 = (u64)chunk;
-            chunk->unk1FFFE8 = (u64)chunk;
+            chunk->prev = (u64)chunk;
+            chunk->next = (u64)chunk;
         }
         this->megaBlockPageList = chunk;
-        *(unsigned int*)&((Struct_140ceacc0_chunk*)chunk)->unk1FFFF8 = 0xFF;
-        chunk->unk1FFFF0 = 0;
+        *(unsigned int*)&((Struct_140ceacc0_chunk*)chunk)->freePageCount = 0xFF;
+        chunk->freeHead = 0;
         ((Struct_140ceacc0_chunk*)chunk)->unk1FFFFC = 0;
         *(int*)&this->totalFreeBlockPages += 0xFF;
     }
     if (!chunk) return 0;
 L19:
-    desc = chunk->unk1FFFF0;
+    desc = chunk->freeHead;
     if (desc) {
-        chunk->unk1FFFF0 = ((Struct_140ceacc0_desc*)desc)->nextFree;
+        chunk->freeHead = ((Struct_140ceacc0_desc*)desc)->nextFree;
         *out = (unsigned long long)ARRAY_ELEMENT(Struct_BSSmallBlockAllocator_blockPageCommit_el, chunk, ((long long)(desc - (u64)chunk - 0x1FE000) >> 5));
     } else {
-        nextIdx = ((Struct_140ceacc0_chunk*)chunk)->unk1FFFFA;
+        nextIdx = ((Struct_140ceacc0_chunk*)chunk)->nextUnusedIndex;
         *out = (unsigned long long)ARRAY_ELEMENT(Struct_BSSmallBlockAllocator_blockPageCommit_el, chunk, nextIdx);
         desc = (unsigned long long)ARRAY_ELEMENT(Struct_140ceacc0_chunk_el, chunk, (nextIdx + 0xFF00));
-        ++((Struct_140ceacc0_chunk*)chunk)->unk1FFFFA;
+        ++((Struct_140ceacc0_chunk*)chunk)->nextUnusedIndex;
         ((Struct_140ceacc0_desc*)desc)->marker = 0xFEED;
     }
-    if ((((Struct_140ceacc0_chunk*)chunk)->unk1FFFF8)-- == 1) {
+    if ((((Struct_140ceacc0_chunk*)chunk)->freePageCount)-- == 1) {
         headNow = (char*)this->megaBlockPageList;
         if (headNow) {
-            nextChunk = (Struct_140ceacc0_nextChunk*)(char*)chunk->unk1FFFE8;
+            nextChunk = (Struct_140ceacc0_nextChunk*)(char*)chunk->next;
             if ((char*)nextChunk == (char*)chunk) {
                 --*(int*)&this->totalFreeBlockPages;
                 this->megaBlockCurrAlloc = nullptr;
@@ -197,17 +197,17 @@ L19:
             }
             if ((char*)chunk == (char*)this->megaBlockCurrAlloc) this->megaBlockCurrAlloc = nullptr;
             if ((char*)chunk == headNow) this->megaBlockPageList = (char*)nextChunk;
-            nextChunk->unk1FFFE0 = chunk->unk1FFFE0;
-            *(u64*)&((Struct_140ceacc0_unk1FFFE0*)chunk->unk1FFFE0)->right = (u64)nextChunk;
-            chunk->unk1FFFE8 = (u64)this->megaBlockPageList;
-            chunk->unk1FFFE0 = *(u64*)&((Struct_140ceacc0_megaBlockPageList*)this->megaBlockPageList)->left;
-            *(u64*)&((Struct_140ceacc0_x1FFFE0*)(*(u64*)&((Struct_140ceacc0_megaBlockPageList_b*)this->megaBlockPageList)->unk1FFFE0))->unk1FFFE8 = (u64)chunk;
+            nextChunk->prev = chunk->prev;
+            *(u64*)&((Struct_140ceacc0_unk1FFFE0*)chunk->prev)->right = (u64)nextChunk;
+            chunk->next = (u64)this->megaBlockPageList;
+            chunk->prev = *(u64*)&((Struct_140ceacc0_megaBlockPageList*)this->megaBlockPageList)->left;
+            *(u64*)&((Struct_140ceacc0_x1FFFE0*)(*(u64*)&((Struct_140ceacc0_megaBlockPageList_b*)this->megaBlockPageList)->prev))->next = (u64)chunk;
             *(u64*)&((Struct_140ceacc0_megaBlockPageList*)this->megaBlockPageList)->left = (u64)chunk;
             --*(int*)&this->totalFreeBlockPages;
             return desc;  // src: GUESS (low)
         }
-        chunk->unk1FFFE8 = (u64)chunk;
-        chunk->unk1FFFE0 = (u64)chunk;
+        chunk->next = (u64)chunk;
+        chunk->prev = (u64)chunk;
         --*(int*)&this->totalFreeBlockPages;
         this->megaBlockPageList = chunk;
         return desc;  // src: GUESS (low)

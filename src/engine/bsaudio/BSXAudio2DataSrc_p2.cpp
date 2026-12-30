@@ -21,14 +21,14 @@ namespace {
 // Struct_140cdbb60_BSAudioManager_GetSingleton_ca610: the fields this code uses; src: SHAPE (1 accesses, class not known)
 struct Struct_140cdbb60_BSAudioManager_GetSingleton_ca610 {
     unsigned char _pad_0[0x12C];
-    unsigned int unk12C;  // 12C
+    unsigned int bufferSizeThreshold;  // 12C  src: GUESS (medium)
 };
 }
 namespace {
 // Struct_140cdbb60_begin: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_140cdbb60_begin {
     unsigned char _pad_0[0x4];
-    unsigned int unk04;  // 04
+    unsigned int extension;  // 04  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_140cdbb60_begin) == 0x8, "Struct_140cdbb60_begin layout");
 }
@@ -102,7 +102,7 @@ bool BSXAudio2DataSrc::DoStartAsyncOpen(unsigned* arFileID /* name src: FO4_PDB 
         end = (char*)&((Struct_140cdbb60_base_el*)base)[(unsigned)g_InitGuardedStaticGlobal_BSTArrayBase];
     }
     if ((char*)begin == end) goto LABEL_27;
-    it = &begin->unk04;
+    it = &begin->extension;
     do {
         prevIt = (Struct_140cdbb60_prevIt*)it;
         unsigned keyExtra = arFileID[2];  // src: GUESS (low) (third word of input key)
@@ -129,7 +129,7 @@ LABEL_11: {
     if (((int (*)(char*))(*(BSResource__AsyncStream_vtbl**)cell)->DoOpen)((char*)cell)) goto LABEL_27;
 
     unsigned size = this->stream->totalSize;  // src: GUESS (medium) (byte size, clamped below)
-    if ((int)bucketIndex == g_BSXAudio2DataSrc_int_2 && size > ((Struct_140cdbb60_BSAudioManager_GetSingleton_ca610*)(BSAudioManager_GetSingleton_ca610()))->unk12C && (int)bucketIndex != g_BSXAudio2DataSrc_int && size / 0x9C4 + 0x20080 < size) {
+    if ((int)bucketIndex == g_BSXAudio2DataSrc_int_2 && size > ((Struct_140cdbb60_BSAudioManager_GetSingleton_ca610*)(BSAudioManager_GetSingleton_ca610()))->bufferSizeThreshold && (int)bucketIndex != g_BSXAudio2DataSrc_int && size / 0x9C4 + 0x20080 < size) {
         size = size / 0x9C4 + 0x20080;
     }
     unsigned divisor = this->stream->minPacketSize;  // src: GUESS (low) (alignment divisor)

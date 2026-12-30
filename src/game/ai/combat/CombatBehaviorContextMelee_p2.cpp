@@ -30,7 +30,7 @@ namespace {
 // Struct_1408b8b40_self: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_1408b8b40_self {
     unsigned char _pad_0[0x8];
-    float unk08;  // 08
+    float lastAttackTime;  // 08  src: GUESS (medium)
     unsigned char _pad_C[0x4];
 };
 static_assert(sizeof(Struct_1408b8b40_self) == 0x10, "Struct_1408b8b40_self layout");
@@ -47,7 +47,7 @@ namespace {
 // Struct_1408b8b40_tlsObj: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_1408b8b40_tlsObj {
     unsigned char _pad_0[0x6A0];
-    Struct_1408b8b40_subObj* unk6A0;  // 6A0
+    Struct_1408b8b40_subObj* currentThread;  // 6A0  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_1408b8b40_tlsObj) == 0x6A8, "Struct_1408b8b40_tlsObj layout");
 }
@@ -57,9 +57,9 @@ struct Struct_1408b8b40_stateObj {
     unsigned char _pad_0[0x28];
     unsigned int handleId;  // 28  src: GUESS (low)
     unsigned char _pad_2C[0x9C];
-    unsigned int unkC8;  // C8
+    unsigned int useActorPointers;  // C8  src: GUESS (low) (field of CombatThreadContext)
     unsigned char _pad_CC[0x4];
-    void* unkD0;  // D0
+    void* actor;  // D0  src: GUESS (low) (field of CombatThreadContext)
 };
 static_assert(sizeof(Struct_1408b8b40_stateObj) == 0xD8, "Struct_1408b8b40_stateObj layout");
 }
@@ -90,7 +90,7 @@ void CombatBehaviorContextMelee::FinishedAttack_b8b40() {
     g.p = 0;
     char* tlsBase = (char*)__readgsqword(0x58);  // src: GUESS (low)
     Struct_1408b8b40_tlsObj* tlsObj = (Struct_1408b8b40_tlsObj*)((char**)tlsBase)[(unsigned long long)g_tls_index];  // src: GUESS (low)
-    Struct_1408b8b40_subObj* subObj = tlsObj->unk6A0;  // src: GUESS (low)
+    Struct_1408b8b40_subObj* subObj = tlsObj->currentThread;  // src: GUESS (low)
     Struct_1408b8b40_innerObj* innerObj = subObj->innerObj;  // src: GUESS (low)
     Struct_1408b8b40_stateObj* stateObj = (Struct_1408b8b40_stateObj*)innerObj->stateObj;  // src: GUESS (low)
     char* tempRef = 0;  // src: GUESS (medium) (released by RelGuard)
@@ -112,8 +112,8 @@ void CombatBehaviorContextMelee::FinishedAttack_b8b40() {
     using slf_v8_t1 = char*;  // src: GUESS (low)
     slf_v8_t1& resolved = *reinterpret_cast<slf_v8_t1*>(slf_v8 + 0x8 + 0x8);  // src: GUESS (low)
     static_assert(sizeof(slf_v8_t1) <= 0x8, "splitlocal_fix: v9 overruns its retail slot");
-    if (stateObj->unkC8) {
-        target = (Actor*)stateObj->unkD0;
+    if (stateObj->useActorPointers) {
+        target = (Actor*)stateObj->actor;
         handleId = 0;
     } else {
         handleId = stateObj->handleId;
@@ -136,6 +136,6 @@ void CombatBehaviorContextMelee::FinishedAttack_b8b40() {
         f = AITimer_fTimer;
     else
         f = kFloat_NegMax;
-    self->unk08 = f;
+    self->lastAttackTime = f;
     g.p = tempRef;
 }

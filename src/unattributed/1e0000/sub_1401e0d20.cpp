@@ -8,7 +8,7 @@ namespace {
 // Struct_1401e0d20_entry: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_1401e0d20_entry {
     unsigned char _pad_0[0x8];
-    void* unk08;  // 08
+    void* boundObject;  // 08  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_1401e0d20_entry) == 0x10, "Struct_1401e0d20_entry layout");
 }
@@ -17,8 +17,8 @@ namespace {
 // Struct_1401e0d20_self: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_1401e0d20_self {
     unsigned char _pad_0[0x8];
-    void* unk08;                        // 08
-    unsigned int unk10;                 // 10
+    void* entries;                        // 08  src: GUESS (medium)
+    unsigned int count;                 // 10  src: GUESS (medium)
     unsigned char _pad_14[0x4];
 };
 static_assert(sizeof(Struct_1401e0d20_self) == 0x18, "Struct_1401e0d20_self layout");
@@ -33,10 +33,10 @@ extern "C" TESBoundObject* sub_1401e0d20(Struct_1401e0d20_self* self /* src: GUE
     float bestScore = *(float*)&bits;  // src: GUESS (high)
     unsigned index = 0;  // src: GUESS (high)
     TESBoundObject* best = 0;  // src: GUESS (medium)
-    for (; index < self->unk10; ++index) {
-        Struct_1401e0d20_entry* entry = (Struct_1401e0d20_entry*)((void**)self->unk08)[index];  // src: GUESS (medium)
+    for (; index < self->count; ++index) {
+        Struct_1401e0d20_entry* entry = (Struct_1401e0d20_entry*)((void**)self->entries)[index];  // src: GUESS (medium)
         if (entry) {
-            TESAmmo* cast = (TESAmmo*)RTDynamicCast_a97da(entry->unk08, 0, TESBoundObject_TypeDescriptor, TESAmmo_TypeDescriptor, 0);  // src: GUESS (low)
+            TESAmmo* cast = (TESAmmo*)RTDynamicCast_a97da(entry->boundObject, 0, TESBoundObject_TypeDescriptor, TESAmmo_TypeDescriptor, 0);  // src: GUESS (low)
             TESBoundObject* candidate = cast;  // src: GUESS (medium)
             if (cast) {
                 float score = TESActorBase_GetDesirability(target, cast);  // src: GUESS (medium)

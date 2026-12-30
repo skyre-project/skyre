@@ -17,7 +17,7 @@ struct Struct_140ac13e0_hkContainerHeapAllocator_s_alloc {
 namespace {
 // Struct_140ac13e0_result_el: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_140ac13e0_result_el {
-    int unk00;  // 00
+    int mappedIndex;  // 00  src: GUESS (low)
     unsigned char _pad_4[0x4];
 };
 static_assert(sizeof(Struct_140ac13e0_result_el) == 0x8, "Struct_140ac13e0_result_el layout");
@@ -26,9 +26,9 @@ static_assert(sizeof(Struct_140ac13e0_result_el) == 0x8, "Struct_140ac13e0_resul
 namespace {
 // Struct_140ac13e0_a4: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
 struct Struct_140ac13e0_a4 {
-    void* unk00;  // 00
+    void* entries;  // 00  src: GUESS (medium)
     unsigned char _pad_8[0x4];
-    int unk0C;  // 0C
+    int hashMask;  // 0C  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_140ac13e0_a4) == 0x10, "Struct_140ac13e0_a4 layout");
 }
@@ -68,12 +68,12 @@ extern "C" void* sub_140ac13e0(hkMemoryTracker* memoryTracker, void** clsDef, hk
         char* key = ((FnAbe)hkTrackerTypeTreeCache_getNamedNode)((char*)typeCache, (char*)parentDef);
         if (key) {
             int index = hkMapBase_findKey(typeIndexMap, key);
-            if (index <= typeIndexMap->unk0C) {
+            if (index <= typeIndexMap->hashMask) {
                 long long entryOffset = 2 * (long long)index;
                 int innerIndex = 0;
-                result = (Struct_140ac13e0_result_el*)typeIndexMap->unk00;
+                result = (Struct_140ac13e0_result_el*)typeIndexMap->entries;
                 if (d.count > 0) {
-                    long long unk00 = result[entryOffset + 1].unk00;
+                    long long unk00 = result[entryOffset + 1].mappedIndex;
                     long long searchIndex = 0;
                     do {
                         result = (Struct_140ac13e0_result_el*)hkMapBase_insert_a6a60((Map*)typeIndexMap, hkContainerHeapAllocator_s_alloc,

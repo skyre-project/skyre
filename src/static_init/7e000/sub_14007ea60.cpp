@@ -16,7 +16,7 @@ struct Struct_14007ea60_DAT_1431e0de8 {
     unsigned char _pad_0[0x4];
     unsigned char unk04[0x8];           // 04  src: SHAPE (embedded object: address only)
     unsigned int unk0C;                 // 0C
-    void* unk10;                        // 10
+    void* entries;                        // 10  src: GUESS (medium)
     unsigned char _pad_18[0x300];
     unsigned long long unk318;          // 318
 };
@@ -56,7 +56,7 @@ extern "C" void sub_14007ea60()
             memset(CreateFactoryInstanceFromRecord_static_data_2, 0, sizeof(CreateFactoryInstanceFromRecord_static_data_2));
             *(unsigned long long*)((Struct_14007ea60_DAT_1431e0de8*)CreateFactoryInstanceFromRecord_static_data_2)->unk04 = 0;
             ((Struct_14007ea60_DAT_1431e0de8*)CreateFactoryInstanceFromRecord_static_data_2)->unk0C = 0;
-            *(const void**)&((Struct_14007ea60_DAT_1431e0de8*)CreateFactoryInstanceFromRecord_static_data_2)->unk10 = CreateFactoryInstanceFromRecord_static_data;
+            *(const void**)&((Struct_14007ea60_DAT_1431e0de8*)CreateFactoryInstanceFromRecord_static_data_2)->entries = CreateFactoryInstanceFromRecord_static_data;
             ((Struct_14007ea60_DAT_1431e0de8*)CreateFactoryInstanceFromRecord_static_data_2)->unk318 = 0;
             atexit(dtor_141789060);
             _Init_thread_footer(&CreateFactoryInstanceFromRecord_guard);

@@ -24,11 +24,11 @@ namespace {
 // Struct_140d2bd90_v2: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
 struct Struct_140d2bd90_v2 {
     unsigned char _pad_0[0x8];
-    void* unk08;  // 08
+    void* log;  // 08  src: GUESS (medium)
     unsigned char _pad_10[0x2];
-    char unk12;  // 12
+    char hasPrefix;  // 12  src: GUESS (low)
     unsigned char _pad_13[0x5];
-    unsigned char unk18[0x8];  // 18  src: SHAPE (embedded object: address only)
+    unsigned char prefix[0x8];  // 18  src: SHAPE (embedded object: address only); name src: GUESS (low)
 };
 static_assert(sizeof(Struct_140d2bd90_v2) == 0x20, "Struct_140d2bd90_v2 layout");
 }
@@ -55,9 +55,9 @@ extern "C" void sub_140d2bd90(Struct_140d2bd90_a1* self, const char* pfmt /* src
 
     Struct_140d2bd90_v2* unk140 = (Struct_140d2bd90_v2*)self->pASLogger;
     if (unk140) {
-        void* unk08 = unk140->unk08;
+        void* unk08 = unk140->log;
         if (unk08) {
-            if (unk140->unk12) {
+            if (unk140->hasPrefix) {
                 unsigned long long position = ~0ULL;
                 do
                     ++position;
@@ -71,8 +71,8 @@ extern "C" void sub_140d2bd90(Struct_140d2bd90_a1* self, const char* pfmt /* src
                 formatContext = 2;
                 formatArgs[1] = curPosition;
                 bufferSize = 0x100;
-                G_Format(&formatContext, str_01, formatArgs, &unk140->unk18);
-                void* o = unk140->unk08;
+                G_Format(&formatContext, str_01, formatArgs, &unk140->prefix);
+                void* o = unk140->log;
                 (*(void (**)(void*, int, const void*, void*))(*(char**)o + 8))(o, 0x21, messageBuffer, va);
             } else {
                 (*(void (**)(void*, int, const void*, void*))(*(char**)unk08 + 8))(unk08, 0x21, pfmt, va);

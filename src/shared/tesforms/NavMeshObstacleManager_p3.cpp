@@ -504,9 +504,9 @@ namespace {
 // Struct_1404d10d0_entry: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
 struct Struct_1404d10d0_entry {
     unsigned char _pad_0[0x10];
-    int unk10;  // 10
+    int type;  // 10  src: GUESS (low)
     unsigned char _pad_14[0x4];
-    void* unk18;  // 18
+    void* refObject;  // 18  src: GUESS (low)
 };
 static_assert(sizeof(Struct_1404d10d0_entry) == 0x20, "Struct_1404d10d0_entry layout");
 }
@@ -514,9 +514,9 @@ namespace {
 // Struct_1404d10d0_list: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
 struct Struct_1404d10d0_list {
     unsigned char _pad_0[0xF8];
-    void* unkF8;  // F8
+    void* entries;  // F8  src: GUESS (medium)
     unsigned char _pad_100[0x8];
-    unsigned int unk108;  // 108
+    unsigned int entryCount;  // 108  src: GUESS (medium)
     unsigned char _pad_10C[0x4];
 };
 static_assert(sizeof(Struct_1404d10d0_list) == 0x110, "Struct_1404d10d0_list layout");
@@ -1191,10 +1191,10 @@ void NavMeshObstacleManager::CheckNavMeshesVersusObstacle(void* listHandle__p) {
     Struct_1404d10d0_listHandle* listHandle /* src: GUESS (medium) */ = (Struct_1404d10d0_listHandle*)listHandle__p;
     unsigned index = 0;  // src: GUESS (medium)
     Struct_1404d10d0_list* list = (Struct_1404d10d0_list*)listHandle->list;  // src: GUESS (medium)
-    while (index < list->unk108) {
-        Struct_1404d10d0_entry* entry = (Struct_1404d10d0_entry*)((char**)list->unkF8)[(size_t)index];  // src: GUESS (medium)
-        if (entry->unk10 == 1) {
-            char* refObj = (char*)entry->unk18;  // src: GUESS (medium)
+    while (index < list->entryCount) {
+        Struct_1404d10d0_entry* entry = (Struct_1404d10d0_entry*)((char**)list->entries)[(size_t)index];  // src: GUESS (medium)
+        if (entry->type == 1) {
+            char* refObj = (char*)entry->refObject;  // src: GUESS (medium)
             if (refObj) {
                 RefHold hold(refObj);  // src: GUESS (medium)
             }

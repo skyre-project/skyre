@@ -13,7 +13,7 @@ namespace {
 // Struct_1405e5fc0_g_2: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_1405e5fc0_g_2 {
     unsigned char _pad_0[0x8B0];
-    void* unk8B0;  // 8B0
+    void* grabSprings;  // 8B0  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_1405e5fc0_g_2) == 0x8B8, "Struct_1405e5fc0_g_2 layout");
 }
@@ -77,10 +77,10 @@ void TelekinesisEffect::Finish() {
     PlayerCharacter* g = g_pPlayer;  // src: GUESS (low) global list object
     unsigned int count = g->grabSpringsSize;  // src: GUESS (medium) element count
     if (count) {
-        void** arrBase = &(((Struct_1405e5fc0_g_2*)g)->unk8B0);  // src: GUESS (medium) inline array base
-        void** it = &(((Struct_1405e5fc0_g_2*)g)->unk8B0);  // src: GUESS (medium) iterator
+        void** arrBase = &(((Struct_1405e5fc0_g_2*)g)->grabSprings);  // src: GUESS (medium) inline array base
+        void** it = &(((Struct_1405e5fc0_g_2*)g)->grabSprings);  // src: GUESS (medium) iterator
         if ((*(int*)&g->grabSpring) >= 0) {  // flag selects heap array pointer
-            it = (void**)(((Struct_1405e5fc0_g_2*)g)->unk8B0);
+            it = (void**)(((Struct_1405e5fc0_g_2*)g)->grabSprings);
             arrBase = it;
         }
         void** end = arrBase + count;  // src: GUESS (medium) one past last element

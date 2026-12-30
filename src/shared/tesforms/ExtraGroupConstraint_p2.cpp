@@ -27,7 +27,7 @@ namespace {
 // Struct_14018c870_extra: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_14018c870_extra {
     unsigned char _pad_0[0x4C];
-    unsigned int unk4C;  // 4C
+    unsigned int collisionGroup;  // 4C  src: GUESS (low)
 };
 static_assert(sizeof(Struct_14018c870_extra) == 0x50, "Struct_14018c870_extra layout");
 }
@@ -37,7 +37,7 @@ namespace {
 // Struct_14018c870_it: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_14018c870_it {
     unsigned char _pad_0[0x8];
-    long long unk08;  // 08
+    long long baseType;  // 08  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_14018c870_it) == 0x10, "Struct_14018c870_it layout");
 }
@@ -45,8 +45,8 @@ namespace {
 // Struct_14018c870_node: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_14018c870_node {
     unsigned char _pad_0[0x10];
-    long long unk10;                    // 10
-    long long unk18;                    // 18
+    long long worldObject;                    // 10  src: GUESS (low)
+    long long shapePhantom;                    // 18  src: GUESS (low)
 };
 static_assert(sizeof(Struct_14018c870_node) == 0x20, "Struct_14018c870_node layout");
 }
@@ -156,7 +156,7 @@ void ExtraGroupConstraint::ConfigureConstraint(TESObjectREFR* rec /* src: GUESS 
                 if (groupOwner != 0) {
                     bool found = false;
                     for (Struct_14018c870_it* it = (Struct_14018c870_it*)(*(long long (**)(long long*))(*groupOwner + 0x10))(groupOwner);
-                         it != 0; it = (Struct_14018c870_it*)it->unk08) {
+                         it != 0; it = (Struct_14018c870_it*)it->baseType) {
                         if ((char*)it == bhkRigidBody_ms_RTTI) {
                             found = true;
                             break;
@@ -183,10 +183,10 @@ void ExtraGroupConstraint::ConfigureConstraint(TESObjectREFR* rec /* src: GUESS 
             actor = (long long*)heldRef;
         if (actor != 0 && (actor = Actor_GetCharController(actor)) != 0 /* the actor (retail rcx) */) {
             Struct_14018c870_node* node = (Struct_14018c870_node*)(*(long long (**)(long long*))(*actor + 0x80))(actor);  // src: GUESS (low)
-            if (node != 0 && (node = (Struct_14018c870_node*)node->unk18) != 0) {
-                long long extra = node->unk10;  // src: GUESS (low)
+            if (node != 0 && (node = (Struct_14018c870_node*)node->shapePhantom) != 0) {
+                long long extra = node->worldObject;  // src: GUESS (low)
                 if (extra != 0 && extra != -0x20)
-                    ownGroup = ((Struct_14018c870_extra*)extra)->unk4C;
+                    ownGroup = ((Struct_14018c870_extra*)extra)->collisionGroup;
                 HavokCollidableRecord* hkObj = (HavokCollidableRecord*)bhkWorldObject_GetCollidable((long long)node);  // src: GUESS (low)
                 if (hkObj != 0)
                     hkObj->collisionFilterInfo = groupId << 0x10 | (ownGroup & 0xffff);

@@ -5,8 +5,8 @@
 namespace {
 // Struct_140cc0e60_s: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
 struct Struct_140cc0e60_s {
-    void* unk00;                        // 00
-    void* unk08;                        // 08
+    void* start;                        // 00  src: GUESS (medium)
+    void* end;                        // 08  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_140cc0e60_s) == 0x10, "Struct_140cc0e60_s layout");
 }
@@ -22,13 +22,13 @@ extern "C" int sub_140cc0e60(Opaque_140cc0e60_a1* parser /* src: GUESS (high) */
     Struct_140cc0e60_s* s = (Struct_140cc0e60_s*)&v;
     if (hkXmlStreamParser_getValue(parser, key, &v))
         return 1;
-    char* b = (char*)s->unk00;
+    char* b = (char*)s->start;
     if (*b != 0x22)
         return 1;
-    char* e = (char*)s->unk08 - 1;
+    char* e = (char*)s->end - 1;
     if (*e != 0x22)
         return 1;
-    s->unk08 = e;
-    s->unk00 = b + 1;
+    s->end = e;
+    s->start = b + 1;
     return ParseFloatFromStringSpan(&v, floatOut);
 }

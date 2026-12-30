@@ -9,7 +9,7 @@ namespace {
 // Struct_140db28a0_p: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_140db28a0_p {
     unsigned char _pad_0[0x48];
-    unsigned char unk48[0x8];  // 48  src: SHAPE (embedded object: address only)
+    unsigned char stringNode[0x8];  // 48  src: SHAPE (embedded object: address only); name src: GUESS (medium)
 };
 static_assert(sizeof(Struct_140db28a0_p) == 0x50, "Struct_140db28a0_p layout");
 }
@@ -18,7 +18,7 @@ namespace {
 // Struct_140db28a0_result: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_140db28a0_result {
     unsigned char _pad_0[0x10];
-    int unk10;  // 10
+    int refCount;  // 10  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_140db28a0_result) == 0x14, "Struct_140db28a0_result layout");
 }
@@ -27,7 +27,7 @@ namespace {
 // Struct_140db28a0_v8: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_140db28a0_v8 {
     unsigned char _pad_0[0x10];
-    int unk10;  // 10
+    int refCount;  // 10  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_140db28a0_v8) == 0x14, "Struct_140db28a0_v8 layout");
 }
@@ -46,7 +46,7 @@ extern "C" char DAT_14183dd78[];
 extern "C" long long sub_140db28a0(GASFnCall* fnCall) {
     if (GASFnCall_CheckThisPtr(fnCall, 8)) {
         Struct_140db28a0_p* p = (Struct_140db28a0_p*)fnCall->ThisPtr;
-        char* stringBase = p ? (char*)&p->unk48 : (char*)0x68;
+        char* stringBase = p ? (char*)&p->stringNode : (char*)0x68;
         long long upperStorage;
         long long* upperText = GASString_ToUpper((char***)stringBase, &upperStorage);
         GASValue* rb = fnCall->Result;
@@ -55,9 +55,9 @@ extern "C" long long sub_140db28a0(GASFnCall* fnCall) {
         rb->T = 5;
         Struct_140db28a0_result* result = (Struct_140db28a0_result*)*upperText;
         rb->payload = result;
-        ++result->unk10;
+        ++result->refCount;
         Struct_140db28a0_v8* upperHolder = (Struct_140db28a0_v8*)upperStorage;
-        if ((upperHolder->unk10)-- == 1)
+        if ((upperHolder->refCount)-- == 1)
             GASStringNode_ReleaseNode((Obj*)upperHolder);
         return (long long)result;
     } else {

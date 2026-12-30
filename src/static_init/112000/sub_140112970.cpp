@@ -7,7 +7,7 @@ struct Struct_140112970_obj {
     unsigned char _pad_0[0x18];
     unsigned short unk18;               // 18
     unsigned char _pad_1A[0x6];
-    unsigned char unk20[0x20];          // 20  src: SHAPE (embedded object: address only)
+    unsigned char key[0x20];          // 20  src: SHAPE (embedded object: address only); name src: GUESS (medium)
     unsigned long long unk40;           // 40
 };
 static_assert(sizeof(Struct_140112970_obj) == 0x48, "Struct_140112970_obj layout");
@@ -22,7 +22,7 @@ extern "C" __int64 sub_140112970(__int64 heapOwner /* src: GUESS (medium) */, __
   try {
     obj->unk18 = 0;
     uint64_t v = (uint64_t)*keySource;
-    std_string_ctor_0cbc0((uint64_t*)&obj->unk20, (uint64_t*)v);
+    std_string_ctor_0cbc0((uint64_t*)&obj->key, (uint64_t*)v);
     obj->unk40 = 0;
     return (__int64)obj;
   } catch (...) {

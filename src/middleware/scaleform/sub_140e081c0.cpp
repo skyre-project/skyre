@@ -12,8 +12,8 @@ namespace {
 // Struct_140e081c0_v2: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_140e081c0_v2 {
     unsigned char _pad_0[0x98];
-    unsigned char unk98[0x38];          // 98  src: SHAPE (embedded object: address only)
-    unsigned char unkD0[0x8];           // D0  src: SHAPE (embedded object: address only)
+    unsigned char fillStyle[0x38];          // 98  src: SHAPE (embedded object: address only); name src: GUESS (medium)
+    unsigned char lineStyle[0x8];           // D0  src: SHAPE (embedded object: address only); name src: GUESS (medium)
 };
 static_assert(sizeof(Struct_140e081c0_v2) == 0xD8, "Struct_140e081c0_v2 layout");
 }
@@ -22,7 +22,7 @@ namespace {
 // Struct_140e081c0_self: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_140e081c0_self {
     unsigned char _pad_0[0xA0];
-    unsigned char unkA0[0x110];         // A0  src: SHAPE (embedded object: address only)
+    unsigned char textLineBuffer[0x110];         // A0  src: SHAPE (embedded object: address only); name src: GUESS (medium)
     unsigned char unk1B0[0x8];          // 1B0  src: SHAPE (embedded object: address only)
 };
 static_assert(sizeof(Struct_140e081c0_self) == 0x1B8, "Struct_140e081c0_self layout");
@@ -47,8 +47,8 @@ extern "C" GFxStaticTextCharacter* sub_140e081c0(GFxStaticTextCharacter* self, c
     self->logInterface = GFxStaticTextCharacter_vftable_GFxLogBase;
     if (object) {
         object->unk38 = GFxDrawingContext_vftable;
-        GFxLineStyle_dtor(((Struct_140e081c0_v2*)object)->unkD0);
-        GFxFillStyle_dtor(((Struct_140e081c0_v2*)object)->unk98);
+        GFxLineStyle_dtor(((Struct_140e081c0_v2*)object)->lineStyle);
+        GFxFillStyle_dtor(((Struct_140e081c0_v2*)object)->fillStyle);
         GMemory_pGlobalHeap->vtbl->Free(GMemory_pGlobalHeap, object->unk70);
         void* c = object->geometry;
         if (c)
@@ -58,7 +58,7 @@ extern "C" GFxStaticTextCharacter* sub_140e081c0(GFxStaticTextCharacter* self, c
         GMemory_pGlobalHeap->vtbl->Free(GMemory_pGlobalHeap, object);
     }
     GRefCountImplCore_dtor_f3100((void**)&self->Filter);
-    GFxTextLineBuffer_dtor(((Struct_140e081c0_self*)self)->unkA0);
+    GFxTextLineBuffer_dtor(((Struct_140e081c0_self*)self)->textLineBuffer);
     GFxCharacter_dtor(self);
     if ((flags & 1) != 0) {
         if ((flags & 4) == 0) {

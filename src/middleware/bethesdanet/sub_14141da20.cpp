@@ -5,8 +5,8 @@ namespace {
 // Struct_14141da20_self: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_14141da20_self {
     unsigned char _pad_0[0x10];
-    void* unk10;                        // 10
-    unsigned char unk18[0x8];           // 18  src: SHAPE (embedded object: address only)
+    void* resource;                        // 10  src: GUESS (medium)
+    unsigned char deleter[0x8];           // 18  src: SHAPE (embedded object: address only); name src: GUESS (medium)
 };
 static_assert(sizeof(Struct_14141da20_self) == 0x20, "Struct_14141da20_self layout");
 }
@@ -14,10 +14,10 @@ extern "C" void operator_delete_sized();  // 1415a743c
 
 extern "C" void* sub_14141da20(Struct_14141da20_self* self, char flags) {
     try {
-        void (*f)(void*) = *(void (**)(void*))self->unk18;
+        void (*f)(void*) = *(void (**)(void*))self->deleter;
         if (f)
-            f(self->unk10);
-        self->unk10 = 0;
+            f(self->resource);
+        self->resource = 0;
         if (flags & 1)
             ((void (*)(void*, int))operator_delete_sized)(self, 0x20);
     } catch (...) {

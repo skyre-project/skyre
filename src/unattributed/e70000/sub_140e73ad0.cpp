@@ -10,7 +10,7 @@ struct Struct_140e73ad0_key {
     unsigned long long unk10;           // 10
     unsigned long long unk18;           // 18
     unsigned long long unk20;           // 20
-    unsigned long long unk28;           // 28
+    unsigned long long fileInfo;           // 28  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_140e73ad0_key) == 0x30, "Struct_140e73ad0_key layout");
 }
@@ -22,7 +22,7 @@ extern "C" uint64_t sub_140e73ad0(void* ctx /* src: GUESS (low) */, Struct_140e7
     uint64_t key0 = key->unk10;  // src: GUESS (medium)
     uint64_t key1 = key->unk18;  // src: GUESS (medium)
     uint64_t key2 = key->unk20;  // src: GUESS (medium)
-    uint64_t tailHash = GFxResourceFileInfo_GetHashCode(reinterpret_cast<char*>(key->unk28));  // src: GUESS (low)
+    uint64_t tailHash = GFxResourceFileInfo_GetHashCode(reinterpret_cast<char*>(key->fileInfo));  // src: GUESS (low)
     u64 mixed = key0 ^ key1 ^ key2;  // src: GUESS (medium)
     return tailHash ^ (mixed >> 7) ^ key0 ^ key1 ^ key2;
 }

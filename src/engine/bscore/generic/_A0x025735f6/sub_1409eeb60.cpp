@@ -9,7 +9,7 @@ namespace {
 // Struct_1409eeb60_dst: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
 struct Struct_1409eeb60_dst {
     unsigned char _pad_0[0x8];
-    void* unk08;  // 08
+    void* elements;  // 08  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_1409eeb60_dst) == 0x10, "Struct_1409eeb60_dst layout");
 }
@@ -33,23 +33,23 @@ extern "C" char sub_1409eeb60(_A0x025735f6__PerkFragmentArguments* self /* src: 
     BSTArray_T_SetSize(dst, 2);
     unsigned long long tmp[4];  // src: GUESS (medium) scratch value
     BSScript_Internal_VirtualMachine_FindBoundObject_e9e50(tmp, (void*)*(long long*)&self->targetRef, (void*)*(long long*)&self->virtualMachine);
-    BSScript_Variable_Assign(dst->unk08, tmp);
+    BSScript_Variable_Assign(dst->elements, tmp);
     BSScript_Variable_Cleanup(tmp);
     TESForm* obj = (TESForm*)(*(long long*)&self->perkOwner);  // src: GUESS (low) optional second source
     if (!obj) {
         void* emptyVal = BSScript_GetNoneVariable();  // src: GUESS (low) default value
-        BSScript_Variable_Assign((unsigned long long*)((long long)dst->unk08 + 0x10), emptyVal);
+        BSScript_Variable_Assign((unsigned long long*)((long long)dst->elements + 0x10), emptyVal);
     } else {
         TESForm* candidate = 0;  // src: GUESS (low) validated obj [retyped candidate -> TESForm: GUESS (confidence: low), read off the code]
         if (obj->formType == 0x3e)
             candidate = (TESForm*)*(long long*)&self->perkOwner;
         if (candidate) {
             BSScript_Internal_VirtualMachine_GetPropertyValue_e88d0(tmp, obj, self->virtualMachine);
-            BSScript_Variable_Assign((unsigned long long*)((long long)dst->unk08 + 0x10), tmp);
+            BSScript_Variable_Assign((unsigned long long*)((long long)dst->elements + 0x10), tmp);
             BSScript_Variable_Cleanup(tmp);
         } else {
             void* emptyVal = BSScript_GetNoneVariable();  // src: GUESS (low) default value
-            BSScript_Variable_Assign((unsigned long long*)((long long)dst->unk08 + 0x10), emptyVal);
+            BSScript_Variable_Assign((unsigned long long*)((long long)dst->elements + 0x10), emptyVal);
         }
     }
     *tlsTag = savedTag;  // restore previous TLS tag

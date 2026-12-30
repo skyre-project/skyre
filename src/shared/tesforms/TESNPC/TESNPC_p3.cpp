@@ -286,8 +286,8 @@ static_assert(sizeof(Struct_1403c39c0_subTable) == 0xC8, "Struct_1403c39c0_subTa
 namespace {
 // Struct_1403c8700_layer: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_1403c8700_layer {
-    unsigned int unk00;                 // 00
-    unsigned short unk04;               // 04
+    unsigned int tintColor;                 // 00  src: GUESS (low)
+    unsigned short tintIndex;               // 04  src: GUESS (medium)
     unsigned char _pad_6[0x2];
 };
 static_assert(sizeof(Struct_1403c8700_layer) == 0x8, "Struct_1403c8700_layer layout");
@@ -297,7 +297,7 @@ namespace {
 // Struct_1403c8700_layerData: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_1403c8700_layerData {
     unsigned char _pad_0[0x30];
-    unsigned int unk30;  // 30
+    unsigned int tintColor;  // 30  src: GUESS (low)
     unsigned char _pad_34[0x4];
 };
 static_assert(sizeof(Struct_1403c8700_layerData) == 0x38, "Struct_1403c8700_layerData layout");
@@ -505,9 +505,9 @@ namespace {
 // Struct_1403c3cb0_o: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
 struct Struct_1403c3cb0_o {
     unsigned char _pad_0[0x6C];
-    float unk6C;                        // 6C
-    float unk70;                        // 70
-    float unk74;                        // 74
+    float positionX;                        // 6C  src: GUESS (medium)
+    float positionY;                        // 70  src: GUESS (medium)
+    float positionZ;                        // 74  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_1403c3cb0_o) == 0x78, "Struct_1403c3cb0_o layout");
 }
@@ -1619,9 +1619,9 @@ void TESNPC::AttachHead(Actor* ref, void** slot) {
             ((BSFaceGenNiNode*)(*slot))->flags_160 |= 4;
             ((BSFaceGenNiNode*)(*slot))->flags_160 |= 0x10;
             Struct_1403c3cb0_o* o = (Struct_1403c3cb0_o*)(*slot);  // src: GUESS (medium) (the new 3D object being attached)
-            o->unk6C = NiPoint3_ZERO;
-            o->unk70 = g_HighProcessData_ctor_float;
-            o->unk74 = g_HighProcessData_ctor_float_2;
+            o->positionX = NiPoint3_ZERO;
+            o->positionY = g_HighProcessData_ctor_float;
+            o->positionZ = g_HighProcessData_ctor_float_2;
             node3d->AttachChild((NiAVObject*)o, 1);
             RecurseAndAddObjectsToPalette(*slot, 0);
             ((void (*)(char*, char*, char))(*(const BSFaceGenNiNode_vtbl**)(*slot))->FixSkinInstances)((char*)*slot, (char*)node3d, 1);
@@ -2029,8 +2029,8 @@ unsigned int TESNPC::GetTintLayerValue(unsigned short tintKey /* src: GUESS (low
         unsigned int index = 0;  // src: GUESS (low)
         while (index < tintLayers->size) {
             Struct_1403c8700_layer* layer = (Struct_1403c8700_layer*)((char**)tintLayers->data)[(unsigned long long)index];  // src: GUESS (low)
-            if (layer->unk04 == tintKey) {
-                result = layer->unk00;
+            if (layer->tintIndex == tintKey) {
+                result = layer->tintColor;
                 found = 1;
             }
             index = index + 1;
@@ -2045,7 +2045,7 @@ unsigned int TESNPC::GetTintLayerValue(unsigned short tintKey /* src: GUESS (low
         if (raceLayer) {
             Struct_1403c8700_layerData* layerData = (Struct_1403c8700_layerData*)raceLayer->unk18;  // src: GUESS (low)
             if (layerData)
-                return layerData->unk30;
+                return layerData->tintColor;
         }
     }
     return result;

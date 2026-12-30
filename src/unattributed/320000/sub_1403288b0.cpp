@@ -5,7 +5,7 @@
 namespace {
 // Struct_1403288b0_self: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
 struct Struct_1403288b0_self {
-    long long unk00;  // 00
+    long long entries;  // 00  src: GUESS (medium)
     unsigned char _pad_8[0x8];
     int count;  // 10  src: GUESS (low)
     unsigned char _pad_14[0x4];
@@ -15,9 +15,9 @@ static_assert(sizeof(Struct_1403288b0_self) == 0x18, "Struct_1403288b0_self layo
 extern "C" void BSTArrayBase_MoveItems(void* self, void* base, int dstIdx, int srcIdx, int count, int elemSize);  // 140ce0980
 
 extern "C" long long* sub_1403288b0(Struct_1403288b0_self* self, s64* outSlot /* src: GUESS (medium) (receives the element pointer or null) */, s64* inSlot /* src: GUESS (medium) (pointer to the element being removed) */) {
-    long long data = self->unk00;  // src: GUESS (medium) (base pointer of the slot array)
+    long long data = self->entries;  // src: GUESS (medium) (base pointer of the slot array)
     int count = self->count;  // src: GUESS (medium) (element count at +0x10)
-    long long index = (*inSlot - self->unk00) >> 2;  // src: GUESS (medium) (4-byte element index of *inSlot)
+    long long index = (*inSlot - self->entries) >> 2;  // src: GUESS (medium) (4-byte element index of *inSlot)
     if (count == 1) {
         if (data) {
             self->count = 0;
@@ -28,7 +28,7 @@ extern "C" long long* sub_1403288b0(Struct_1403288b0_self* self, s64* outSlot /*
         count = --self->count;
     }
     if (count)
-        *outSlot = self->unk00 + 4LL * (unsigned int)index;
+        *outSlot = self->entries + 4LL * (unsigned int)index;
     else
         *outSlot = 0;
     return outSlot;  // src: GUESS (low)

@@ -24,7 +24,7 @@ namespace {
 // Struct_1415386a0_p12: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_1415386a0_p12 {
     unsigned char _pad_0[0x30190];
-    Struct_1415386a0_state* unk30190;  // 30190
+    Struct_1415386a0_state* portalGraphEntry;  // 30190  src: GUESS (low) (field of BSCullingProcess)
 };
 static_assert(sizeof(Struct_1415386a0_p12) == 0x30198, "Struct_1415386a0_p12 layout");
 }
@@ -103,7 +103,7 @@ extern "C" void sub_1415386a0(Struct_14152bad0* self /* src: GUESS (medium) */) 
         release_ref(oldRef);
     }
     loc.p12 = *(long long*)g_pBSCullingProcess;
-    Struct_1415386a0_state* state = ((Struct_1415386a0_p12*)loc.p12)->unk30190;  // src: GUESS (medium)
+    Struct_1415386a0_state* state = ((Struct_1415386a0_p12*)loc.p12)->portalGraphEntry;  // src: GUESS (medium)
     if (state->unk131) {
         loc.p16 = 1;
         loc.p14 = &state->unk10->unk58;

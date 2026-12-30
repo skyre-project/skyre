@@ -17,11 +17,11 @@ namespace {
 // Struct_14071abb0_owner: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_14071abb0_owner {
     unsigned char _pad_0[0x10];
-    unsigned char unk10;  // 10
+    unsigned char isReported;  // 10  src: GUESS (low)
     unsigned char _pad_11[0x3B];
-    unsigned char unk4C;  // 4C
+    unsigned char hasGuardResponse;  // 4C  src: GUESS (low)
     unsigned char _pad_4D[0x13];
-    void* unk60;  // 60
+    void* crimeFaction;  // 60  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_14071abb0_owner) == 0x68, "Struct_14071abb0_owner layout");
 }
@@ -107,7 +107,7 @@ extern "C" void sub_14071abb0(ProcessLists* self /* src: GUESS (medium) */, Sear
                 continue;
 
             if (!ctx->visited) {
-                ((Struct_14071abb0_owner*)ctx->owner)->unk10 = 1;
+                ((Struct_14071abb0_owner*)ctx->owner)->isReported = 1;
                 ctx->visited = 1;
             }
 
@@ -160,9 +160,9 @@ extern "C" void sub_14071abb0(ProcessLists* self /* src: GUESS (medium) */, Sear
                 continue;
 
             bool hasBit30 = ((obj->boolBits >> 30) & 1) != 0;  // src: GUESS (medium)
-            if ((hasBit30 && !((Struct_14071abb0_owner*)ctx->owner)->unk4C) ||
+            if ((hasBit30 && !((Struct_14071abb0_owner*)ctx->owner)->hasGuardResponse) ||
                 (!hasBit30 && obj->IsHostileToActorWithThreshold((Actor*)ctx->refObj, 0xFF))) {
-                if (obj->HasFactionThatCaresAboutCrime((TESForm*)((Struct_14071abb0_owner*)ctx->owner)->unk60) &&
+                if (obj->HasFactionThatCaresAboutCrime((TESForm*)((Struct_14071abb0_owner*)ctx->owner)->crimeFaction) &&
                     !Actor_IsAlarmed((char*)obj) &&
                     (obj->actorState1.lifeState & 0x3C000) != 0x1C000) {
                     bool inCombat = obj->IsInCombat();  // src: GUESS (medium)
@@ -181,7 +181,7 @@ extern "C" void sub_14071abb0(ProcessLists* self /* src: GUESS (medium) */, Sear
                                 float timeNow = Calendar_GetHour(Calendar_pInstance);  // src: GUESS (low)
                                 crimeProcess->hourLastProcessed = timeNow - kFloat_1_copy10;
                                 if (TestBit(obj->boolBits, 30)) {
-                                    ((Struct_14071abb0_owner*)ctx->owner)->unk4C = 1;
+                                    ((Struct_14071abb0_owner*)ctx->owner)->hasGuardResponse = 1;
                                 }
                             }
                         }

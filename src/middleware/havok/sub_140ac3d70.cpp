@@ -23,9 +23,9 @@ namespace {
 // Struct_140ac3d70_rec: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_140ac3d70_rec {
     unsigned char _pad_0[0x18];
-    char* unk18;  // 18
+    char* members;  // 18  src: GUESS (medium)
     unsigned char _pad_20[0x8];
-    unsigned short unk28;  // 28
+    unsigned short memberCount;  // 28  src: GUESS (medium)
     unsigned char _pad_2A[0x6];
 };
 static_assert(sizeof(Struct_140ac3d70_rec) == 0x30, "Struct_140ac3d70_rec layout");
@@ -37,7 +37,7 @@ struct Struct_140ac3d70_e {
     unsigned char _pad_0[0x2];
     unsigned short offset;  // 02  src: GUESS (low)
     unsigned char _pad_4[0x4];
-    long long unk08;  // 08
+    long long typeName;  // 08  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_140ac3d70_e) == 0x10, "Struct_140ac3d70_e layout");
 }
@@ -72,12 +72,12 @@ extern "C" unsigned long long sub_140ac3d70(Struct_140ac3d70_a1* calc /* src: GU
         Struct_140ac3d70_rec* rec = (Struct_140ac3d70_rec*)((char**)loc.data)[i];
         if (((char*)rec)[0x13] != 1)
             continue;
-        if (rec->unk28 == 0)
+        if (rec->memberCount == 0)
             continue;
         int found = 0;
-        for (int k = 0; k < (int)rec->unk28; ++k) {
-            Struct_140ac3d70_e* e = (Struct_140ac3d70_e*)&((Struct_140ac3d70_unk18_el*)rec->unk18)[k];
-            if (type == hkTrackerTypeTreeParser_parseType_b9aa0(e->unk08, calc->typeCache)) {
+        for (int k = 0; k < (int)rec->memberCount; ++k) {
+            Struct_140ac3d70_e* e = (Struct_140ac3d70_e*)&((Struct_140ac3d70_unk18_el*)rec->members)[k];
+            if (type == hkTrackerTypeTreeParser_parseType_b9aa0(e->typeName, calc->typeCache)) {
                 offset = e->offset;
                 found = 1;
                 break;

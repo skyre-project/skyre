@@ -7,8 +7,8 @@ namespace {
 // Struct_14105c840_buffer: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_14105c840_buffer {
     unsigned char _pad_0[0x18];
-    void* unk18;                        // 18
-    unsigned int unk20;                 // 20
+    void* entries;                        // 18  src: GUESS (medium)
+    unsigned int count;                 // 20  src: GUESS (medium)
     int sizeAndFlags;                          // 24  src: GUESS (low)
 };
 static_assert(sizeof(Struct_14105c840_buffer) == 0x28, "Struct_14105c840_buffer layout");
@@ -17,14 +17,14 @@ extern "C" char DAT_1420bce08[];
 
 extern "C" void sub_14105c840(Struct_14105c840_buffer* buffer /* src: GUESS (medium) */) {
     try {
-        buffer->unk20 = 0;
+        buffer->count = 0;
         int sizeAndFlags = buffer->sizeAndFlags;  // src: GUESS (medium) high bit is a flag, low 30 bits are the count
         if (sizeAndFlags >= 0) {
             unsigned capacity = (unsigned)sizeAndFlags & 0x3fffffffu;  // src: GUESS (medium) element count, masked
             ((void* (*)(void*, void*, unsigned))(*(hkContainerHeapAllocator__Allocator_vtbl**)hkContainerHeapAllocator_s_alloc)->bufFree)(
-                hkContainerHeapAllocator_s_alloc, buffer->unk18, capacity * 8);
+                hkContainerHeapAllocator_s_alloc, buffer->entries, capacity * 8);
         }
-        buffer->unk18 = 0;
+        buffer->entries = 0;
         buffer->sizeAndFlags = 0x80000000u;  // reset to empty, flag bit set
     } catch (...) {
         throw;

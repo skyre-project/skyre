@@ -77,8 +77,8 @@ static_assert(sizeof(Struct_140fbad70_slotObj) == 0x48, "Struct_140fbad70_slotOb
 namespace {
 // Struct_140fbad70_node: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
 struct Struct_140fbad70_node {
-    unsigned long long unk00;           // 00
-    unsigned long long unk08;           // 08
+    unsigned long long key;           // 00  src: GUESS (medium)
+    unsigned long long clone;           // 08  src: GUESS (medium)
     Struct_140fbad70_node* next;       // 10  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_140fbad70_node) == 0x18, "Struct_140fbad70_node layout");
@@ -466,12 +466,12 @@ unsigned long long NiPSysSphericalCollider::ProcessClone(char* kCloning /* name 
         unsigned bucketMask = table->capacity - 1;  // src: GUESS (medium) (bucket count - 1)
         Struct_140fbad70_node* node = &((Struct_140fbad70_node*)buckets)[hash & bucketMask];  // src: GUESS (medium) (hash chain node)
         if (node->next) {
-            while (node->unk00 != (unsigned long long)this) {
+            while (node->key != (unsigned long long)this) {
                 node = node->next;
                 if ((unsigned long long*)node == (unsigned long long*)table->sentinel)
                     goto LABEL_7;
             }
-            slotObj = (NiPSysSphericalCollider*)node->unk08;
+            slotObj = (NiPSysSphericalCollider*)node->clone;
         }
     }
 LABEL_7:
@@ -485,12 +485,12 @@ LABEL_7:
             node2 = &((Struct_140fbad70_node*)buckets2)[hash & bucketMask];
         }
         if (node2 && node2->next) {
-            while (node2->unk00 != key2) {
+            while (node2->key != key2) {
                 node2 = node2->next;
                 if ((unsigned long long*)node2 == (unsigned long long*)table->sentinel)
                     goto LABEL_12;
             }
-            resolved = node2->unk08;
+            resolved = node2->clone;
         } else {
         LABEL_12:
             resolved = (unsigned long long)this->colliderObj;

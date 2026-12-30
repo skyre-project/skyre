@@ -17,7 +17,7 @@ namespace {
 // Struct_140af4f70_i: the fields this code uses; src: SHAPE (1 accesses, class not known)
 struct Struct_140af4f70_i {
     unsigned char _pad_0[0x50];
-    char* unk50;  // 50
+    char* transitions;  // 50  src: GUESS (medium)
 };
 }
 
@@ -25,7 +25,7 @@ namespace {
 // Struct_140af4f70_b: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_140af4f70_b {
     unsigned char _pad_0[0x8];
-    int unk08;  // 08
+    int transitionIndex;  // 08  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_140af4f70_b) == 0xC, "Struct_140af4f70_b layout");
 }
@@ -34,7 +34,7 @@ namespace {
 // Struct_140af4f70_q: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_140af4f70_q {
     unsigned char _pad_0[0x18];
-    int unk18;  // 18
+    int transitionCount;  // 18  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_140af4f70_q) == 0x1C, "Struct_140af4f70_q layout");
 }
@@ -50,7 +50,7 @@ static __forceinline void Reserve(char* arr, int n) {
     }
 }
 extern "C" void sub_140af4f70(hkbStateMachine* self, hkbStateMachine__TransitionInfoArray* a, Struct_140af4f70_b* b) {
-    if (a && a->transitions.size != 0 && a->transitions.size > b->unk08) {
+    if (a && a->transitions.size != 0 && a->transitions.size > b->transitionIndex) {
         if (self->wildcardTransitions != nullptr) {
             int n = self->wildcardTransitions->transitions.size;
             Reserve((char*)&self->wildcardTransitionFlags, n);
@@ -61,8 +61,8 @@ extern "C" void sub_140af4f70(hkbStateMachine* self, hkbStateMachine__Transition
         if (0 < cnt) {
             char** arr = (char**)self->states.data;
             for (long long i = 0; i < cnt; ++i) {
-                Struct_140af4f70_q* q = (Struct_140af4f70_q*)((Struct_140af4f70_i*)arr[i])->unk50;
-                int c = q ? q->unk18 : 0;
+                Struct_140af4f70_q* q = (Struct_140af4f70_q*)((Struct_140af4f70_i*)arr[i])->transitions;
+                int c = q ? q->transitionCount : 0;
                 if (c < mx) c = mx;
                 mx = c;
             }

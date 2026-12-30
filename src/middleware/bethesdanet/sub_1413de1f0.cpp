@@ -42,12 +42,12 @@ struct Struct_1413de1f0_a1 {
     unsigned char _pad_1388[0x8];
     unsigned long long headerCount;         // 1390  src: GUESS (medium)
     unsigned char inlineHeaders[0x20400];     // 1398  src: SHAPE (embedded object: address only); name src: GUESS (medium)
-    unsigned char unk21798;             // 21798
+    unsigned char hasInfiniteTimeout;             // 21798  src: GUESS (medium)
     unsigned char _pad_21799[0x7];
-    unsigned long long unk217A0;        // 217A0
-    unsigned char unk217A8;             // 217A8
+    unsigned long long timeoutMs;        // 217A0  src: GUESS (medium)
+    unsigned char hasTimeout;             // 217A8  src: GUESS (medium)
     unsigned char _pad_217A9[0x7EF];
-    unsigned char unk21F98;  // 21F98
+    unsigned char skipsClientCert;  // 21F98  src: GUESS (medium)
     unsigned char _pad_21F99[0x7];
 };
 static_assert(sizeof(Struct_1413de1f0_a1) == 0x21FA0, "Struct_1413de1f0_a1 layout");
@@ -181,7 +181,7 @@ extern "C" long long sub_1413de1f0(
         return err;
     }
 
-    if (connection->isSecure && !self->unk21F98) {
+    if (connection->isSecure && !self->skipsClientCert) {
         char* librarySettings = (char*)bnet_GetLibrarySettings();
         if (sub_1412fe130(librarySettings)) {
             long long certErr = 0;
@@ -208,7 +208,7 @@ extern "C" long long sub_1413de1f0(
         }
     }
 
-    if (self->unk21798) {
+    if (self->hasInfiniteTimeout) {
         if (!WinHttpSetTimeouts(*requestHandle, -1, -1, -1, -1)) {
             long long err = bnet_ErrorFromLastWindowsError();
             if (*requestHandle) {
@@ -217,8 +217,8 @@ extern "C" long long sub_1413de1f0(
             *requestHandle = nullptr;
             return err;
         }
-    } else if (self->unk217A8) {
-        int timeout = self->unk217A0;
+    } else if (self->hasTimeout) {
+        int timeout = self->timeoutMs;
         if (!WinHttpSetTimeouts(*requestHandle, -1, timeout, timeout, timeout)) {
             long long err = bnet_ErrorFromLastWindowsError();
             if (*requestHandle) {

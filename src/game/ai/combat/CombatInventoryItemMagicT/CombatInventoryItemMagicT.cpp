@@ -142,11 +142,11 @@ namespace {
 struct Struct_14083ca40_obj {
     void* unk00;  // 00
     unsigned char _pad_8[0x28];
-    unsigned int unk30;                 // 30
-    unsigned int unk34;                 // 34
-    unsigned int unk38;                 // 38
-    unsigned int unk3C;                 // 3C
-    unsigned int unk40;                 // 40
+    unsigned int minRange;                 // 30  src: GUESS (medium)
+    unsigned int maxRange;                 // 34  src: GUESS (medium)
+    unsigned int tacticalDuration;                 // 38  src: GUESS (medium)
+    unsigned int power;                 // 3C  src: GUESS (medium)
+    unsigned int currentAV;                 // 40  src: GUESS (medium)
     unsigned char _pad_44[0x4];
     unsigned long long effect;  // 48  src: GUESS (medium)
 };
@@ -1055,11 +1055,11 @@ void* CombatInventoryItemMagicT::Clone_CombatInventoryItemShout_CombatMagicCaste
     ((CombatInventoryItem*)clone)->Construct_14082cc90(this);  // src: GUESS (low)
     // Vtable is written twice; the second write (DAT_14194b360) is the final one.
     clone->unk00 = CombatInventoryItemMagic_vftable;
-    clone->unk30 = *(unsigned int*)&this->minRange;
-    clone->unk34 = *(unsigned int*)&this->maxRange;
-    clone->unk38 = *(unsigned int*)&this->tacticalDuration;
-    clone->unk3C = *(unsigned int*)&this->power;
-    clone->unk40 = *(unsigned int*)&this->currentAV;
+    clone->minRange = *(unsigned int*)&this->minRange;
+    clone->maxRange = *(unsigned int*)&this->maxRange;
+    clone->tacticalDuration = *(unsigned int*)&this->tacticalDuration;
+    clone->power = *(unsigned int*)&this->power;
+    clone->currentAV = *(unsigned int*)&this->currentAV;
     clone->effect = (unsigned long long)this->effect;
     clone->unk00 = CombatInventoryItemMagicT_CombatInventoryItemShout_CombatMagicCasterReanimate_vftable;
     return clone;  // src: GUESS (low)
@@ -1306,11 +1306,11 @@ void* CombatInventoryItemMagicT::Clone_CombatInventoryItemStaff_CombatMagicCaste
             return 0;
         ((CombatInventoryItem*)item)->Construct_14082cc90(this);  // this: GUESS (low)
         item->unk00 = CombatInventoryItemMagic_vftable;
-        item->unk30 = *(const unsigned int*)((const char*)this + 0x30);
-        item->unk34 = *(const unsigned int*)((const char*)this + 0x34);
-        item->unk38 = *(const unsigned int*)((const char*)this + 0x38);
-        item->unk3C = *(const unsigned int*)((const char*)this + 0x3C);
-        item->unk40 = *(const unsigned int*)((const char*)this + 0x40);
+        item->minRange = *(const unsigned int*)((const char*)this + 0x30);
+        item->maxRange = *(const unsigned int*)((const char*)this + 0x34);
+        item->tacticalDuration = *(const unsigned int*)((const char*)this + 0x38);
+        item->power = *(const unsigned int*)((const char*)this + 0x3C);
+        item->currentAV = *(const unsigned int*)((const char*)this + 0x40);
         item->effect = *(const unsigned long long*)((const char*)this + 0x48);
         item->unk00 = CombatInventoryItemMagicT_CombatInventoryItemStaff_CombatMagicCasterTargetEffect_vftable;  // final vtable set, overrides the base one
         return item;  // this: GUESS (low)
@@ -1551,11 +1551,11 @@ void* CombatInventoryItemMagicT::Clone_CombatInventoryItemStaff_CombatMagicCaste
             return 0;
         ((CombatInventoryItem*)clone)->Construct_14082cc90(this);  // this: GUESS (low)
         clone->unk00 = CombatInventoryItemMagic_vftable;
-        clone->unk30 = *(const unsigned*)((const char*)this + 0x30);
-        clone->unk34 = *(const unsigned*)((const char*)this + 0x34);
-        clone->unk38 = *(const unsigned*)((const char*)this + 0x38);
-        clone->unk3C = *(const unsigned*)((const char*)this + 0x3C);
-        clone->unk40 = *(const unsigned*)((const char*)this + 0x40);
+        clone->minRange = *(const unsigned*)((const char*)this + 0x30);
+        clone->maxRange = *(const unsigned*)((const char*)this + 0x34);
+        clone->tacticalDuration = *(const unsigned*)((const char*)this + 0x38);
+        clone->power = *(const unsigned*)((const char*)this + 0x3C);
+        clone->currentAV = *(const unsigned*)((const char*)this + 0x40);
         clone->effect = *(const unsigned long long*)((const char*)this + 0x48);
         clone->unk00 = CombatInventoryItemMagicT_CombatInventoryItemStaff_CombatMagicCasterArmor_vftable;
         return clone;  // this: GUESS (low)
@@ -1603,11 +1603,11 @@ void* CombatInventoryItemMagicT::Clone_CombatInventoryItemShout_CombatMagicCaste
         // Base CombatInventoryItem copy-construct; then overwrite the vtable and copy the derived fields.
         ((CombatInventoryItem*)clone)->Construct_14082cc90((void*)src);  // src: GUESS (low)
         clone->unk00 = CombatInventoryItemMagic_vftable;
-        clone->unk30 = *(const unsigned int*)((const char*)src + 0x30);
-        clone->unk34 = *(const unsigned int*)((const char*)src + 0x34);
-        clone->unk38 = *(const unsigned int*)((const char*)src + 0x38);
-        clone->unk3C = *(const unsigned int*)((const char*)src + 0x3c);
-        clone->unk40 = *(const unsigned int*)((const char*)src + 0x40);
+        clone->minRange = *(const unsigned int*)((const char*)src + 0x30);
+        clone->maxRange = *(const unsigned int*)((const char*)src + 0x34);
+        clone->tacticalDuration = *(const unsigned int*)((const char*)src + 0x38);
+        clone->power = *(const unsigned int*)((const char*)src + 0x3c);
+        clone->currentAV = *(const unsigned int*)((const char*)src + 0x40);
         clone->effect = *(const unsigned long long*)((const char*)src + 0x48);
         clone->unk00 = CombatInventoryItemMagicT_CombatInventoryItemShout_CombatMagicCasterArmor_vftable;  // final vtable for CombatInventoryItemMagicT
         return clone;  // src: GUESS (low)
@@ -1720,11 +1720,11 @@ void* CombatInventoryItemMagicT::Clone_CombatInventoryItemScroll_CombatMagicCast
         return 0;
     ((CombatInventoryItem*)obj)->Construct_14082cc90(this);  // base constructor (this: GUESS (low))
     obj->unk00 = CombatInventoryItemMagic_vftable;  // base vtable, replaced by final vtable below
-    obj->unk30 = *(unsigned*)(&this->minRange);
-    obj->unk34 = *(unsigned*)(&this->maxRange);
-    obj->unk38 = *(unsigned*)(&this->tacticalDuration);
-    obj->unk3C = *(unsigned*)(&this->power);
-    obj->unk40 = *(unsigned*)(&this->currentAV);
+    obj->minRange = *(unsigned*)(&this->minRange);
+    obj->maxRange = *(unsigned*)(&this->maxRange);
+    obj->tacticalDuration = *(unsigned*)(&this->tacticalDuration);
+    obj->power = *(unsigned*)(&this->power);
+    obj->currentAV = *(unsigned*)(&this->currentAV);
     obj->effect = (unsigned long long)this->effect;
     obj->unk00 = CombatInventoryItemMagicT_CombatInventoryItemScroll_CombatMagicCasterBoundItem_vftable;  // final vtable
     return obj;  // this: GUESS (low)
@@ -1840,11 +1840,11 @@ void* CombatInventoryItemMagicT::Clone_CombatInventoryItemStaff_CombatMagicCaste
     ((CombatInventoryItem*)copy)->Construct_14082cc90(this);  // this: GUESS (low)
     copy->unk00 = CombatInventoryItemMagic_vftable;
     // Copy the five range/score floats as raw 32-bit words (no float conversion).
-    copy->unk30 = *(uint32_t*)&this->minRange;
-    copy->unk34 = *(uint32_t*)&this->maxRange;
-    copy->unk38 = *(uint32_t*)&this->tacticalDuration;
-    copy->unk3C = *(uint32_t*)&this->power;
-    copy->unk40 = *(uint32_t*)&this->currentAV;
+    copy->minRange = *(uint32_t*)&this->minRange;
+    copy->maxRange = *(uint32_t*)&this->maxRange;
+    copy->tacticalDuration = *(uint32_t*)&this->tacticalDuration;
+    copy->power = *(uint32_t*)&this->power;
+    copy->currentAV = *(uint32_t*)&this->currentAV;
     copy->effect = (unsigned long long)this->effect;
     copy->unk00 = CombatInventoryItemMagicT_CombatInventoryItemStaff_CombatMagicCasterBoundItem_vftable;
     return copy;  // this: GUESS (low)
@@ -1894,11 +1894,11 @@ char* CombatInventoryItemMagicT::Clone_CombatInventoryItemShout_CombatMagicCaste
         return 0;
     ((CombatInventoryItem*)clone)->Construct_14082cc90(this);  // this: GUESS (low)
     clone->unk00 = CombatInventoryItemMagic_vftable;
-    clone->unk30 = *(const unsigned*)((const char*)this + 0x30);
-    clone->unk34 = *(const unsigned*)((const char*)this + 0x34);
-    clone->unk38 = *(const unsigned*)((const char*)this + 0x38);
-    clone->unk3C = *(const unsigned*)((const char*)this + 0x3C);
-    clone->unk40 = *(const unsigned*)((const char*)this + 0x40);
+    clone->minRange = *(const unsigned*)((const char*)this + 0x30);
+    clone->maxRange = *(const unsigned*)((const char*)this + 0x34);
+    clone->tacticalDuration = *(const unsigned*)((const char*)this + 0x38);
+    clone->power = *(const unsigned*)((const char*)this + 0x3C);
+    clone->currentAV = *(const unsigned*)((const char*)this + 0x40);
     clone->effect = *(const unsigned long long*)((const char*)this + 0x48);
     clone->unk00 = CombatInventoryItemMagicT_CombatInventoryItemShout_CombatMagicCasterBoundItem_vftable;
     return (char*)clone;  // this: GUESS (low)
@@ -1953,11 +1953,11 @@ void* CombatInventoryItemMagicT::Clone_CombatInventoryItemMagic_CombatMagicCaste
         ((CombatInventoryItem*)clone)->Construct_14082cc90(this);  // this: GUESS (low)
         clone->unk00 = CombatInventoryItemMagic_vftable;
         // copy the 0x30..0x50 tail field-by-field (untyped integer moves)
-        clone->unk30 = *(const unsigned*)((const char*)this + 0x30);
-        clone->unk34 = *(const unsigned*)((const char*)this + 0x34);
-        clone->unk38 = *(const unsigned*)((const char*)this + 0x38);
-        clone->unk3C = *(const unsigned*)((const char*)this + 0x3C);
-        clone->unk40 = *(const unsigned*)((const char*)this + 0x40);
+        clone->minRange = *(const unsigned*)((const char*)this + 0x30);
+        clone->maxRange = *(const unsigned*)((const char*)this + 0x34);
+        clone->tacticalDuration = *(const unsigned*)((const char*)this + 0x38);
+        clone->power = *(const unsigned*)((const char*)this + 0x3C);
+        clone->currentAV = *(const unsigned*)((const char*)this + 0x40);
         clone->effect = *(const unsigned long long*)((const char*)this + 0x48);
         clone->unk00 = CombatInventoryItemMagicT_CombatInventoryItemMagic_CombatMagicCasterBoundItem_vftable;
         return clone;  // this: GUESS (low)
@@ -2002,11 +2002,11 @@ void* CombatInventoryItemMagicT::Clone_CombatInventoryItemScroll_CombatMagicCast
             return 0;
         ((CombatInventoryItem*)obj)->Construct_14082cc90(this);  // this: GUESS (low)
         obj->unk00 = CombatInventoryItemMagic_vftable;
-        obj->unk30 = *(unsigned*)(&this->minRange);
-        obj->unk34 = *(unsigned*)(&this->maxRange);
-        obj->unk38 = *(unsigned*)(&this->tacticalDuration);
-        obj->unk3C = *(unsigned*)(&this->power);
-        obj->unk40 = *(unsigned*)(&this->currentAV);
+        obj->minRange = *(unsigned*)(&this->minRange);
+        obj->maxRange = *(unsigned*)(&this->maxRange);
+        obj->tacticalDuration = *(unsigned*)(&this->tacticalDuration);
+        obj->power = *(unsigned*)(&this->power);
+        obj->currentAV = *(unsigned*)(&this->currentAV);
         obj->effect = (unsigned long long)this->effect;
         obj->unk00 = CombatInventoryItemMagicT_CombatInventoryItemMagicT_CombatInventoryItemScroll_CombatMagicCas_vftable_2;
         return obj;  // this: GUESS (low)
@@ -2125,11 +2125,11 @@ void* CombatInventoryItemMagicT::Clone_CombatInventoryItemStaff_CombatMagicCaste
     // Vtable is written twice; the final value (DAT_14194cbb0) is the one that sticks.
     clone->unk00 = CombatInventoryItemMagic_vftable;
     // Copy range/duration/power/AV floats (0x30-0x40) and effect pointer (0x48) verbatim.
-    clone->unk30 = srcBytes->minRange;
-    clone->unk34 = srcBytes->maxRange;
-    clone->unk38 = srcBytes->tacticalDuration;
-    clone->unk3C = srcBytes->power;
-    clone->unk40 = srcBytes->currentAV;
+    clone->minRange = srcBytes->minRange;
+    clone->maxRange = srcBytes->maxRange;
+    clone->tacticalDuration = srcBytes->tacticalDuration;
+    clone->power = srcBytes->power;
+    clone->currentAV = srcBytes->currentAV;
     clone->effect = srcBytes->effect;
     clone->unk00 = CombatInventoryItemMagicT_CombatInventoryItemStaff_CombatMagicCasterInvisibility_vftable;
     return clone;  // src: GUESS (low)
@@ -2295,11 +2295,11 @@ void* CombatInventoryItemMagicT::Clone_CombatInventoryItemScroll_CombatMagicCast
         return 0;
     ((CombatInventoryItem*)item)->Construct_14082cc90(src);
     item->unk00 = CombatInventoryItemMagic_vftable;
-    item->unk30 = (*(unsigned int*)&((CombatInventoryItemMagicT*)src)->minRange);
-    item->unk34 = (*(unsigned int*)&((CombatInventoryItemMagicT*)src)->maxRange);
-    item->unk38 = (*(unsigned int*)&((CombatInventoryItemMagicT*)src)->tacticalDuration);
-    item->unk3C = (*(unsigned int*)&((CombatInventoryItemMagicT*)src)->power);
-    item->unk40 = (*(unsigned int*)&((CombatInventoryItemMagicT*)src)->currentAV);
+    item->minRange = (*(unsigned int*)&((CombatInventoryItemMagicT*)src)->minRange);
+    item->maxRange = (*(unsigned int*)&((CombatInventoryItemMagicT*)src)->maxRange);
+    item->tacticalDuration = (*(unsigned int*)&((CombatInventoryItemMagicT*)src)->tacticalDuration);
+    item->power = (*(unsigned int*)&((CombatInventoryItemMagicT*)src)->power);
+    item->currentAV = (*(unsigned int*)&((CombatInventoryItemMagicT*)src)->currentAV);
     item->effect = (*(unsigned long long*)&((CombatInventoryItemMagicT*)src)->effect);
     item->unk00 = CombatInventoryItemMagicT_CombatInventoryItemScroll_CombatMagicCasterLight_vftable;  // final vtable after base copy
     return result;
@@ -2357,11 +2357,11 @@ struct NewPotionLightItem {
         ((CombatInventoryItem*)&item)->Construct_14082cc90(source);
         // Vtable is set before the trailing fields are copied.
         item.unk00 = CombatInventoryItemMagic_vftable;
-        item.unk30 = *(unsigned*)(&source->minRange);
-        item.unk34 = *(unsigned*)(&source->maxRange);
-        item.unk38 = *(unsigned*)(&source->tacticalDuration);
-        item.unk3C = *(unsigned*)(&source->power);
-        item.unk40 = *(unsigned*)(&source->currentAV);
+        item.minRange = *(unsigned*)(&source->minRange);
+        item.maxRange = *(unsigned*)(&source->maxRange);
+        item.tacticalDuration = *(unsigned*)(&source->tacticalDuration);
+        item.power = *(unsigned*)(&source->power);
+        item.currentAV = *(unsigned*)(&source->currentAV);
         item.effect = (unsigned long long)source->effect;
         item.unk00 = CombatInventoryItemMagicT_CombatInventoryItemPotion_CombatMagicCasterLight_vftable;
     }

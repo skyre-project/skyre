@@ -10,7 +10,7 @@ namespace {
 // Struct_1404ca9a0_self: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_1404ca9a0_self {
     unsigned char _pad_0[0xA0];
-    unsigned char unkA0[0x8];  // A0  src: SHAPE (embedded object: address only)
+    unsigned char items[0x8];  // A0  src: SHAPE (embedded object: address only); name src: GUESS (low)
 };
 static_assert(sizeof(Struct_1404ca9a0_self) == 0xA8, "Struct_1404ca9a0_self layout");
 }
@@ -18,10 +18,10 @@ static_assert(sizeof(Struct_1404ca9a0_self) == 0xA8, "Struct_1404ca9a0_self layo
 namespace {
 // Struct_1404ca9a0_arr: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_1404ca9a0_arr {
-    void* unk00;                        // 00
-    unsigned int unk08;                 // 08
+    void* entries;                        // 00  src: GUESS (medium)
+    unsigned int capacity;                 // 08  src: GUESS (medium)
     unsigned char _pad_C[0x4];
-    unsigned char unk10[0x8];  // 10  src: SHAPE (embedded object: address only)
+    unsigned char count[0x8];  // 10  src: SHAPE (embedded object: address only); name src: GUESS (medium)
 };
 static_assert(sizeof(Struct_1404ca9a0_arr) == 0x18, "Struct_1404ca9a0_arr layout");
 }
@@ -79,13 +79,13 @@ extern "C" void sub_1404ca9a0(Struct_1404ca9a0_self* self /* src: GUESS (high) *
     TagScope tag(0x4F);  // src: GUESS (low) tag scope value
     SpinLockGuard lock(&g_TESForm_AppendToArray_lock);  // src: GUESS (low) guards the array append
 
-    Struct_1404ca9a0_arr* arr = (Struct_1404ca9a0_arr*)&self->unkA0;  // src: GUESS (medium) BSTArray embedded at +0xA0
+    Struct_1404ca9a0_arr* arr = (Struct_1404ca9a0_arr*)&self->items;  // src: GUESS (medium) BSTArray embedded at +0xA0
     unsigned idx;  // src: GUESS (medium) index returned by the array grow/insert helper
     {
         IAllocatorFunctor func(((char*)arr));  // src: GUESS (low) allocator functor over the array
-        idx = BSTArrayBase_AddUninitialized(&arr->unk10, &func, arr->unk08, 8);
+        idx = BSTArrayBase_AddUninitialized(&arr->count, &func, arr->capacity, 8);
     }
     if (idx != 0xFFFFFFFF) {
-        ((uint64_t*)arr->unk00)[idx] = value;
+        ((uint64_t*)arr->entries)[idx] = value;
     }
 }

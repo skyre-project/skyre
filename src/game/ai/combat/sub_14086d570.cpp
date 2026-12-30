@@ -8,9 +8,9 @@ namespace {
 // Struct_14086d570_item: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_14086d570_item {
     unsigned char _pad_0[0x1A];
-    unsigned char unk1A;  // 1A
+    unsigned char formType;  // 1A  src: GUESS (medium)
     unsigned char _pad_1B[0x182];
-    unsigned char unk19D;  // 19D
+    unsigned char weaponType;  // 19D  src: GUESS (low)
 };
 static_assert(sizeof(Struct_14086d570_item) == 0x19E, "Struct_14086d570_item layout");
 }
@@ -18,7 +18,7 @@ static_assert(sizeof(Struct_14086d570_item) == 0x19E, "Struct_14086d570_item lay
 namespace {
 // Struct_14086d570_entries: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
 struct Struct_14086d570_entries {
-    void* unk00;  // 00
+    void* entries;  // 00  src: GUESS (medium)
     unsigned char _pad_8[0x8];
     unsigned int count;  // 10  src: GUESS (low)
     unsigned char _pad_14[0x4];
@@ -34,14 +34,14 @@ extern "C" void sub_14086d570(AIProcess* self /* src: GUESS (medium) */, unsigne
     if (!entries) return;
     unsigned int count = entries->count;  // entry count (src: GUESS (low))
     if (!count) return;
-    char** cur = (char**)entries->unk00;  // src: GUESS (medium)
+    char** cur = (char**)entries->entries;  // src: GUESS (medium)
     char** end = cur + 2ULL * count;  // one past last entry (src: GUESS (medium))
     if (cur == end) return;
     do {
         if (*cur && CombatUtilities_IsOffensiveItem((TESForm*)*cur)) {
             Struct_14086d570_item* item = (Struct_14086d570_item*)*cur;  // src: GUESS (medium)
             // item type byte selects which flag bit decides bit 30
-            switch (item->unk1A) {
+            switch (item->formType) {
             case 0x16:
                 if (*flags & 1)
                     *flags |= 0x40000000u;
@@ -58,7 +58,7 @@ extern "C" void sub_14086d570(AIProcess* self /* src: GUESS (medium) */, unsigne
             }
             case 0x29: {
                 unsigned int flagWord = *flags;  // src: GUESS (low)
-                if (((flagWord >> 2) & 1) && item->unk19D == 8)
+                if (((flagWord >> 2) & 1) && item->weaponType == 8)
                     *flags = flagWord | 0x40000000u;
                 else
                     *flags = flagWord & 0xBFFFFFFFu;

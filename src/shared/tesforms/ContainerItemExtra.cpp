@@ -16,10 +16,10 @@
 namespace {
 // Struct_140155d30_out: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
 struct Struct_140155d30_out {
-    unsigned long long unk00;           // 00
-    unsigned int unk08;                 // 08
+    unsigned long long owner;           // 00  src: GUESS (medium)
+    unsigned int conditionValue;                 // 08  src: GUESS (low)
     unsigned char _pad_C[0x4];
-    float unk10;  // 10
+    float healthMultiplier;  // 10  src: GUESS (low)
     unsigned char _pad_14[0x4];
 };
 static_assert(sizeof(Struct_140155d30_out) == 0x18, "Struct_140155d30_out layout");
@@ -30,7 +30,7 @@ namespace {
 // Struct_140155dd0_refs: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_140155dd0_refs {
     unsigned char _pad_0[0x8];
-    unsigned int unk08;  // 08
+    unsigned int globalVariable;  // 08  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_140155dd0_refs) == 0xC, "Struct_140155dd0_refs layout");
 }
@@ -70,9 +70,9 @@ bool ContainerItemExtra::Load(TESFile* file /* src: GUESS (medium) */) {
         fields[1] = _byteswap_ulong(fields[1]);
         fields[2] = _byteswap_ulong(fields[2]);
     }
-    out->unk00 = fields[0];  // retail: mov eax,[rsp+0x20]; mov [rdi],rax (zero-extended)
-    out->unk08 = fields[1];
-    out->unk10 = *(float*)&fields[2];
+    out->owner = fields[0];  // retail: mov eax,[rsp+0x20]; mov [rdi],rax (zero-extended)
+    out->conditionValue = fields[1];
+    out->healthMultiplier = *(float*)&fields[2];
     return true;
 }
 
@@ -90,20 +90,20 @@ TESGlobal* ContainerItemExtra::InitItem(TESObjectCONT* name /* src: GUESS (low) 
         *refs = form;
         if (form) {
             if (((TESForm*)form)->formType == 0x2b) {
-                form = *(long long*)&((Struct_140155dd0_refs*)refs)->unk08;
+                form = *(long long*)&((Struct_140155dd0_refs*)refs)->globalVariable;
                 if (form) {
-                    itempint = *(long long*)&((Struct_140155dd0_refs*)refs)->unk08;
+                    itempint = *(long long*)&((Struct_140155dd0_refs*)refs)->globalVariable;
                     TESFile* mod2 = TESForm_GetFile(name, -1);  // src: GUESS (low)
                     TESForm_AddCompileIndex((TESForm*)&itempint, mod2);
                     TESForm* refForm = TESForm_GetFormByNumericID(itempint);  // src: GUESS (low)
                     form = (long long)RTDynamicCast_a97da(refForm, 0, TESForm_TypeDescriptor, TESGlobal_TypeDescriptor, 0);
-                    *(long long*)&((Struct_140155dd0_refs*)refs)->unk08 = form;
+                    *(long long*)&((Struct_140155dd0_refs*)refs)->globalVariable = form;
                 }
             }
             return (TESGlobal*)form;
         }
     }
-    ((Struct_140155dd0_refs*)refs)->unk08 = 0;
+    ((Struct_140155dd0_refs*)refs)->globalVariable = 0;
     return (TESGlobal*)form;
 }
 

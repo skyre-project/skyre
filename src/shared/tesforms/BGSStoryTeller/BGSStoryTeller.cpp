@@ -47,7 +47,7 @@ namespace {
 // Struct_14053c260_obj: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_14053c260_obj {
     unsigned char _pad_0[0xDC];
-    unsigned short unkDC;  // DC
+    unsigned short questFlags;  // DC  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_14053c260_obj) == 0xDE, "Struct_14053c260_obj layout");
 }
@@ -56,9 +56,9 @@ namespace {
 // Struct_14053c260_array: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
 struct Struct_14053c260_array {
     void* items;                        // 00  src: GUESS (low)
-    unsigned int unk08;                 // 08
+    unsigned int capacity;                 // 08  src: GUESS (medium)
     unsigned char _pad_C[0x4];
-    unsigned unk10;  // 10
+    unsigned count;  // 10  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_14053c260_array) == 0x18, "Struct_14053c260_array layout");
 }
@@ -1027,13 +1027,13 @@ void* BGSStoryTeller::ShutDownQuestHelper(void* obj /* src: GUESS (medium) */) {
     SKD_FN(14053c260);
     try {
         // flag 0x80 on the object's 16-bit flags word
-        ((Struct_14053c260_obj*)obj)->unkDC |= 0x80;
+        ((Struct_14053c260_obj*)obj)->questFlags |= 0x80;
         TESQuest_RunShutDownStage((TESForm*)obj);
         Struct_14053c260_array* array = (Struct_14053c260_array*)&this->helloTopicQuests;  // src: GUESS (medium) (BSTArray embedded at this+0x70)
         AllocFunctor allocator;  // src: GUESS (medium) (functor passed to the append helper)
         allocator.vt = BSTArrayAllocatorFunctor_BSTArrayHeapAllocator_vftable;
         allocator.arr = array;
-        unsigned index = BSTArrayBase_AddUninitialized(&array->unk10, &allocator, array->unk08, 8);  // src: GUESS (medium) (index of the appended slot)
+        unsigned index = BSTArrayBase_AddUninitialized(&array->count, &allocator, array->capacity, 8);  // src: GUESS (medium) (index of the appended slot)
         void** items = (void**)array->items;  // src: GUESS (medium) (array data pointer)
         items[index] = obj;
         return items;  // src: GUESS (low)

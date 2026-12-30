@@ -7,7 +7,7 @@ namespace {
 // Struct_1412aed70_v4: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_1412aed70_v4 {
     unsigned char _pad_0[0x18];
-    unsigned char unk18[0x98];          // 18  src: SHAPE (embedded object: address only)
+    unsigned char callableBuffer[0x98];          // 18  src: SHAPE (embedded object: address only); name src: GUESS (medium)
     unsigned char unkB0[0x210];         // B0  src: SHAPE (embedded object: address only)
     unsigned char unk2C0[0x208];        // 2C0  src: SHAPE (embedded object: address only)
     unsigned char unk4C8[0x8];          // 4C8  src: SHAPE (embedded object: address only)
@@ -34,7 +34,7 @@ extern "C" long long* sub_1412aed70(long long* source /* src: GUESS (medium) */,
     long long* callable = (long long*)source[1];
     if (callable) {
         typedef long long* (*Fn)(void*, void*, void*, unsigned int, unsigned int);
-        movedPair = (*(Fn*)(*(char**)callable + 0x10))(callable, &t2, &newCallback->unk18, 0x60, 0);
+        movedPair = (*(Fn*)(*(char**)callable + 0x10))(callable, &t2, &newCallback->callableBuffer, 0x60, 0);
         cleanupFlags = 4;
         saved = *movedPair;
     } else {

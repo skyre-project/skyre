@@ -14,7 +14,7 @@ namespace {
 // Struct_140986d40_a1: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_140986d40_a1 {
     unsigned char _pad_0[0x30];
-    unsigned char unk30[0x8];  // 30  src: SHAPE (embedded object: address only)
+    unsigned char root[0x8];  // 30  src: SHAPE (embedded object: address only); name src: GUESS (low)
 };
 static_assert(sizeof(Struct_140986d40_a1) == 0x38, "Struct_140986d40_a1 layout");
 }
@@ -23,7 +23,7 @@ namespace {
 // Struct_140986d40_msgData: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_140986d40_msgData {
     unsigned char _pad_0[0x18];
-    void* unk18;  // 18
+    void* userEvent;  // 18  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_140986d40_msgData) == 0x20, "Struct_140986d40_msgData layout");
 }
@@ -32,7 +32,7 @@ namespace {
 // Struct_140986d40_item: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_140986d40_item {
     unsigned char _pad_0[0x20];
-    unsigned char unk20[0x8];  // 20  src: SHAPE (embedded object: address only)
+    unsigned char fullName[0x8];  // 20  src: SHAPE (embedded object: address only); name src: GUESS (medium)
 };
 static_assert(sizeof(Struct_140986d40_item) == 0x28, "Struct_140986d40_item layout");
 }
@@ -127,7 +127,7 @@ extern "C" unsigned int sub_140986d40(IMenu* menuObject /* src: GUESS (medium) *
     int msgType = menuEvent->type;
     if (msgType == 1) {
         if (menuEvent->data) {
-            GFxVal* root = (GFxVal*)((Struct_140986d40_a1*)menuObject)->unk30;
+            GFxVal* root = (GFxVal*)((Struct_140986d40_a1*)menuObject)->root;
             if (root->IsDisplayObject()) {
                 GFxVal helpTitle;
                 GFxVal helpText;
@@ -136,10 +136,10 @@ extern "C" unsigned int sub_140986d40(IMenu* menuObject /* src: GUESS (medium) *
                     BSStr titleStr;
                     BSStr descStr;
                     if (item) {
-                        TESFullName* fullName = (TESFullName*)&item->unk20;  // src: GUESS (confidence: low) (read off the code: fullName -> TESFullName)
+                        TESFullName* fullName = (TESFullName*)&item->fullName;  // src: GUESS (confidence: low) (read off the code: fullName -> TESFullName)
                         const char* name = fullName->GetFullName();
                         BSString_Set_0d710(&titleStr, name, 0);
-                        TESDescription_GetDescription((char*)((Struct_140986d40_a1*)item)->unk30, &descStr, 0, 0x43534544);
+                        TESDescription_GetDescription((char*)((Struct_140986d40_a1*)item)->root, &descStr, 0, 0x43534544);
                         for (unsigned int i = 0; i < descStr.Length(); ++i) {
                             char c = descStr.data ? descStr.data[i] : descStr.data[0];
                             if (c == '\r') {
@@ -169,7 +169,7 @@ extern "C" unsigned int sub_140986d40(IMenu* menuObject /* src: GUESS (medium) *
     }
     if (msgType == 7) {
         Struct_140986d40_msgData* msgData = (Struct_140986d40_msgData*)*(char**)&menuEvent->data;
-        if (msgData && msgData->unk18 == ((void*)g_pUserEvents->cancel.data)) {
+        if (msgData && msgData->userEvent == ((void*)g_pUserEvents->cancel.data)) {
             g_pUIMessageQueue->AddMessage(&g_pInterfaceStrings->tutorialMenu, 3, 0);
             return 0;
         }

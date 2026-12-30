@@ -5,7 +5,7 @@ namespace {
 // Struct_140ba63a0_i: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_140ba63a0_i {
     unsigned char _pad_0[0x18];
-    char* unk18;  // 18
+    char* parent;  // 18  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_140ba63a0_i) == 0x20, "Struct_140ba63a0_i layout");
 }
@@ -14,9 +14,9 @@ namespace {
 // Struct_140ba63a0_a4: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
 struct Struct_140ba63a0_a4 {
     unsigned char _pad_0[0x18];
-    void* unk18;  // 18
+    void* parent;  // 18  src: GUESS (medium)
     unsigned char _pad_20[0xC];
-    unsigned int unk2C;  // 2C
+    unsigned int collisionFilterInfo;  // 2C  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_140ba63a0_a4) == 0x30, "Struct_140ba63a0_a4 layout");
 }
@@ -25,11 +25,11 @@ extern "C" void hkpGroupCollisionFilter_isCollisionEnabled_a60c0(char* self, boo
 // locals: src: GUESS (confidence: medium) (named from their use)
 extern "C" bool* sub_140ba63a0(char* self, bool* outOk /* src: GUESS (medium) */, void* unusedArg2 /* src: GUESS (low) */, Struct_140ba63a0_a4* object /* src: GUESS (low) */, int unusedArg4 /* src: GUESS (low) */, char* filterCtx /* src: GUESS (medium) */, unsigned int infoKey /* src: GUESS (medium) */) {
     int infoB = (*(int (**)(void*, unsigned int))(*(char**)filterCtx + 0x20))(filterCtx, infoKey);
-    Struct_140ba63a0_i* i = (Struct_140ba63a0_i*)object->unk18;
+    Struct_140ba63a0_i* i = (Struct_140ba63a0_i*)object->parent;
     while (i) {
         object = (Struct_140ba63a0_a4*)i;
-        i = (Struct_140ba63a0_i*)i->unk18;
+        i = (Struct_140ba63a0_i*)i->parent;
     }
-    hkpGroupCollisionFilter_isCollisionEnabled_a60c0(self - 0x18, outOk, object->unk2C, infoB);
+    hkpGroupCollisionFilter_isCollisionEnabled_a60c0(self - 0x18, outOk, object->collisionFilterInfo, infoB);
     return outOk;
 }

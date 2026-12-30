@@ -7,7 +7,7 @@ namespace {
 // Struct_140600210_f1: the fields this code uses; src: SHAPE (1 accesses, class not known)
 struct Struct_140600210_f1 {
     unsigned char _pad_0[0x38];
-    void* unk38;  // 38
+    void* callable;  // 38  src: GUESS (medium)
 };
 }
 
@@ -15,7 +15,7 @@ namespace {
 // Struct_140600210_f2: the fields this code uses; src: SHAPE (1 accesses, class not known)
 struct Struct_140600210_f2 {
     unsigned char _pad_0[0x38];
-    void* unk38;  // 38
+    void* callable;  // 38  src: GUESS (medium)
 };
 }
 
@@ -23,7 +23,7 @@ namespace {
 // Struct_140600210_f3: the fields this code uses; src: SHAPE (1 accesses, class not known)
 struct Struct_140600210_f3 {
     unsigned char _pad_0[0x38];
-    void* unk38;  // 38
+    void* callable;  // 38  src: GUESS (medium)
 };
 }
 
@@ -65,11 +65,11 @@ extern "C" long long sub_140600210(unsigned int flags /* src: GUESS (low) */) {
         BSPlatform_BSBethesdaPlatform_Initialize(g_pBSPlatform_BSBethesdaPlatform, flags);
         f1.vt = std_Func_impl_no_alloc_void_cdecl_BSTArray_BSPlatform_BSContentId_BSTArrayHeapAllocator_const_ptr64_void_BSTAr;
         f1.fn = (void*)InstalledContent_ReportChanges;
-        ((Struct_140600210_f1*)(&f1))->unk38 = &f1;
+        ((Struct_140600210_f1*)(&f1))->callable = &f1;
         BSPlatform_BSBethesdaPlatform_RegisterContentListCallback(g_pBSPlatform_BSBethesdaPlatform, &f1);
         f2.vt = std_Func_impl_no_alloc_void_cdecl_BSPlatform_BNetUGCServicesStatus_void_BSPlatform_BNetUGCServicesStatus_vftab;
         f2.fn = (void*)sub_140600a20;
-        ((Struct_140600210_f2*)(&f2))->unk38 = &f2;
+        ((Struct_140600210_f2*)(&f2))->callable = &f2;
         BSPlatform_BSBethesdaPlatform_RegisterUGCServicesStatusCallback(g_pBSPlatform_BSBethesdaPlatform, &f2);
         BSPlatform_UpdateUserContent(g_Main_Init_ptr);
     } else {
@@ -79,6 +79,6 @@ extern "C" long long sub_140600210(unsigned int flags /* src: GUESS (low) */) {
     }
     f3.vt = std_Func_impl_no_alloc_void_cdecl_BSPlatform_BNetResult_unsigned_int64_char_const_ptr64_void_BSPlatform_BNetRe;
     f3.fn = (void*)sub_140600970;
-    ((Struct_140600210_f3*)(&f3))->unk38 = &f3;
+    ((Struct_140600210_f3*)(&f3))->callable = &f3;
     return BSPlatform_BSBethesdaPlatform_RequestMessageOfTheDay(g_pBSPlatform_BSBethesdaPlatform, &f3);
 }

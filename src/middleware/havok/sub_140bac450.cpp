@@ -8,8 +8,8 @@ namespace {
 // Struct_140bac450_obj: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
 struct Struct_140bac450_obj {
     unsigned char _pad_0[0x28];
-    long long unk28;                    // 28
-    long long unk30;                    // 30
+    long long entityA;                    // 28  src: GUESS (medium)
+    long long entityB;                    // 30  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_140bac450_obj) == 0x38, "Struct_140bac450_obj layout");
 }
@@ -29,9 +29,9 @@ extern "C" void sub_140bac450(ArrData* object /* src: GUESS (low) */, long long 
         long long off = 0;
         do {
             Struct_140bac450_obj* obj = (Struct_140bac450_obj*)*(char**)((char*)object->data + off);
-            long long f28 = obj->unk28;
-            if (f28 == entityKey || obj->unk30 == entityKey) {
-                long long otherEntity = entityKey ^ f28 ^ obj->unk30;
+            long long f28 = obj->entityA;
+            if (f28 == entityKey || obj->entityB == entityKey) {
+                long long otherEntity = entityKey ^ f28 ^ obj->entityB;
                 if (outEntities->count == (outEntities->cap & 0x3fffffff))
                     hkArrayUtil_reserveMore((void***)hkContainerHeapAllocator_s_alloc, outEntities, 8);
                 ((void**)outEntities->data)[outEntities->count++] = (void*)otherEntity;

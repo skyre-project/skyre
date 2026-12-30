@@ -544,9 +544,9 @@ namespace {
 // Struct_1415bc7b0_self: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_1415bc7b0_self {
     unsigned char _pad_0[0x158];
-    void* unk158;  // 158
+    void* names;  // 158  src: GUESS (medium)
     unsigned char _pad_160[0x8];
-    unsigned int unk168;  // 168
+    unsigned int nameCount;  // 168  src: GUESS (medium)
     unsigned char _pad_16C[0x4];
 };
 static_assert(sizeof(Struct_1415bc7b0_self) == 0x170, "Struct_1415bc7b0_self layout");
@@ -652,7 +652,7 @@ struct Struct_1415bde20_self {
     long long thirdLength;                    // 50  src: GUESS (medium)
     long long thirdCapacity;                    // 58  src: GUESS (medium)
     unsigned char _pad_60[0x10];
-    long long unk70;                    // 70
+    long long totalSize;                    // 70  src: GUESS (low) (field of MarketplaceContent)
     long long unk78;                    // 78
     long long unk80;                    // 80
     unsigned int unk88;                 // 88
@@ -1241,11 +1241,11 @@ void* MarketplaceContent::Construct_1405865d0(char* source /* src: GUESS (low) *
 void MarketplaceContent::PopulateScrapArray(clib::BSScrapArray<void>* scrapArray /* src: GUESS (medium) */) {
     SKD_FN(1415bc7b0);
     // count of entries in the string array at this+0x158
-    unsigned int count = ((Struct_1415bc7b0_self*)this)->unk168;  // src: GUESS (medium)
+    unsigned int count = ((Struct_1415bc7b0_self*)this)->nameCount;  // src: GUESS (medium)
     if (!count)
         return;
 
-    BSStr_1415bc7b0* it = (BSStr_1415bc7b0*)((Struct_1415bc7b0_self*)this)->unk158;  // src: GUESS (medium)
+    BSStr_1415bc7b0* it = (BSStr_1415bc7b0*)((Struct_1415bc7b0_self*)this)->names;  // src: GUESS (medium)
     BSStr_1415bc7b0* end = it + count;  // src: GUESS (medium)
     for (; it != end; ++it) {
         BSStr_1415bc7b0 s;  // src: GUESS (medium)
@@ -1334,7 +1334,7 @@ void* MarketplaceContent::Construct_1415bde20(s64* pooled /* src: GUESS (medium)
     self->thirdLength = 0;
     self->thirdCapacity = 0xf;
     ((char*)self)[0x40] = 0;
-    self->unk70 = 0;
+    self->totalSize = 0;
     self->unk78 = 0xf;
     ((char*)self)[0x60] = 0;
     self->unk80 = 0;

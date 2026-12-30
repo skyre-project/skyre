@@ -28,7 +28,7 @@ static_assert(sizeof(Struct_14147b8a0_queue) == 0x8, "Struct_14147b8a0_queue lay
 // Struct_14147b8a0_task: the 0x98-byte operation object sub_141478bb0 builds; src: SHAPE (class not known)
 struct Struct_14147b8a0_task {
     unsigned char _pad_0[0x18];
-    unsigned char unk18[0x80];  // 18  the operation; its address is handed to the proxy
+    unsigned char asyncOperation[0x80];  // 18  the operation; its address is handed to the proxy  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_14147b8a0_task) == 0x98, "Struct_14147b8a0_task layout");
 
@@ -98,7 +98,7 @@ extern "C" bnet::AsyncOperationProxy* sub_14147b8a0(Struct_14147b8a0_socketRef* 
     Struct_14147b8a0_callback pending;
     pending.task = task;
     pending.destroy = bnet_DeleteObject_78fa0;
-    bnet_AsyncOperationProxy_ctor_ed4b0(result, task ? task->unk18 : nullptr);
+    bnet_AsyncOperationProxy_ctor_ed4b0(result, task ? task->asyncOperation : nullptr);
 
     Struct_14147b8a0_callback queued = pending;
     pending.task = nullptr;

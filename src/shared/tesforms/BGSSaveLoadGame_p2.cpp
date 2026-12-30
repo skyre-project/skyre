@@ -273,9 +273,9 @@ namespace {
 // Struct_140618000_self: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
 struct Struct_140618000_self {
     unsigned char _pad_0[0x164];
-    unsigned int unk164;  // 164
+    unsigned int capacity;  // 164  src: GUESS (medium)
     unsigned char _pad_168[0x8];
-    void* unk170;  // 170
+    void* sentinel;  // 170  src: GUESS (medium)
     unsigned char _pad_178[0x8];
     void* bucketArray;  // 180  src: GUESS (low)
 };
@@ -284,8 +284,8 @@ static_assert(sizeof(Struct_140618000_self) == 0x188, "Struct_140618000_self lay
 namespace {
 // Struct_140618000_entry: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
 struct Struct_140618000_entry {
-    int unk00;                          // 00
-    int unk04;                          // 04
+    int oldFormID;                          // 00  src: GUESS (medium)
+    int newFormID;                          // 04  src: GUESS (medium)
     void* next;                        // 08  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_140618000_entry) == 0x10, "Struct_140618000_entry layout");
@@ -848,17 +848,17 @@ bool BGSSaveLoadGame::AddChangedFormID(unsigned int oldFormId /* src: GUESS (med
     Struct_140618000_self* self = (Struct_140618000_self*)formMap;  // src: GUESS (medium) FORMS map object
     char* bucketArray = (char*)self->bucketArray;  // src: GUESS (medium) bucket array base
     if (bucketArray) {
-        Struct_140618000_entry* entry = (Struct_140618000_entry*)(bucketArray + 0x10ULL * (bucketHash & (unsigned int)(self->unk164 - 1)));  // src: GUESS (medium) first entry in bucket chain
+        Struct_140618000_entry* entry = (Struct_140618000_entry*)(bucketArray + 0x10ULL * (bucketHash & (unsigned int)(self->capacity - 1)));  // src: GUESS (medium) first entry in bucket chain
         if (entry->next) {
-            while (entry->unk00 != oldIdSigned) {
+            while (entry->oldFormID != oldIdSigned) {
                 entry = (Struct_140618000_entry*)entry->next;
                 // Reached chain end without a match: insert as a new entry.
-                if ((char*)entry == (char*)self->unk170)
+                if ((char*)entry == (char*)self->sentinel)
                     return ((bool (*)(long long param_1, int* param_2, unsigned* param_3, unsigned* param_4))BSTScatterTable_int_int_InsertOrAssign)(formMap + 0x160, &oldFormIdCopy, &newFormIdCopy, &bucketHash);
             }
             // Old ID already maps to a value: warn before inserting.
             SaveGameWarning("FORMS: Trying to set new form ID %08X for old form ID %08X, but already in map with value %08X",
-                            newFormId, oldIdSigned, entry->unk04);
+                            newFormId, oldIdSigned, entry->newFormID);
         }
     }
     return ((bool (*)(long long param_1, int* param_2, unsigned* param_3, unsigned* param_4))BSTScatterTable_int_int_InsertOrAssign)(formMap + 0x160, &oldFormIdCopy, &newFormIdCopy, &bucketHash);

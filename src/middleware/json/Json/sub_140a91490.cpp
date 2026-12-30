@@ -6,10 +6,10 @@
 namespace {
 // Struct_140a91490_rdi: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
 struct Struct_140a91490_rdi {
-    void* unk00;  // 00
+    void* chars;  // 00  src: GUESS (medium)
     unsigned char _pad_8[0x8];
-    unsigned long long unk10;           // 10
-    unsigned long long unk18;           // 18
+    unsigned long long length;           // 10  src: GUESS (medium)
+    unsigned long long capacity;           // 18  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_140a91490_rdi) == 0x20, "Struct_140a91490_rdi layout");
 }
@@ -32,10 +32,10 @@ extern "C" long long sub_140a91490(Json__BuiltStyledStreamWriter* self, long lon
     unsigned char stateFlags = (unsigned char)(char)self->stateFlags;
     if ((stateFlags & 2) == 0 && self->indentationSize) {
         void* soutRef = std_write_78a60(self->sout, 0xa);
-        unsigned long long r8 = rdi->unk10;
+        unsigned long long r8 = rdi->length;
         char* p = (char*)rdi;
-        if (rdi->unk18 >= 0x10)
-            p = (char*)rdi->unk00;
+        if (rdi->capacity >= 0x10)
+            p = (char*)rdi->chars;
         std_Insert_string(soutRef, p, r8);
         stateFlags = (unsigned char)(char)self->stateFlags;
     }

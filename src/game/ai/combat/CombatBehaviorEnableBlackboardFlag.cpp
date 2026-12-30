@@ -6,7 +6,7 @@ namespace {
 // Struct_1408bb8d0_unk00: the fields this code uses; src: SHAPE (1 accesses, class not known)
 struct Struct_1408bb8d0_unk00 {
     unsigned char _pad_0[0x8];
-    unsigned int unk08;  // 08
+    unsigned int flagMask;  // 08  src: GUESS (medium)
 };
 }
 namespace {
@@ -18,7 +18,7 @@ struct Struct_1408bb8d0_p3;
 namespace {
 // Struct_1408bb8d0_a1: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_1408bb8d0_a1 {
-    void* unk00;  // 00
+    void* flagNode;  // 00  src: GUESS (low)
 };
 static_assert(sizeof(Struct_1408bb8d0_a1) == 0x8, "Struct_1408bb8d0_a1 layout");
 }
@@ -50,7 +50,7 @@ namespace {
 // Struct_1408bb8d0_p3: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_1408bb8d0_p3 {
     unsigned char _pad_0[0x40];
-    unsigned int unk40;  // 40
+    unsigned int flags;  // 40  src: GUESS (medium)
     unsigned char _pad_44[0x4];
 };
 static_assert(sizeof(Struct_1408bb8d0_p3) == 0x48, "Struct_1408bb8d0_p3 layout");
@@ -80,7 +80,7 @@ static_assert(sizeof(Struct_1408bb920_a1_unk00) == 0xC, "Struct_1408bb920_a1_unk
 namespace {
 // Struct_1408bb920_a1: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_1408bb920_a1 {
-    Struct_1408bb920_a1_unk00* unk00;  // 00
+    Struct_1408bb920_a1_unk00* flagNode;  // 00  src: GUESS (low)
 };
 static_assert(sizeof(Struct_1408bb920_a1) == 0x8, "Struct_1408bb920_a1 layout");
 }
@@ -104,7 +104,7 @@ namespace {
 // Struct_1408bb920_p3: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_1408bb920_p3 {
     unsigned char _pad_0[0x40];
-    unsigned int unk40;  // 40
+    unsigned int flags;  // 40  src: GUESS (medium)
     unsigned char _pad_44[0x4];
 };
 static_assert(sizeof(Struct_1408bb920_p3) == 0x48, "Struct_1408bb920_p3 layout");
@@ -129,7 +129,7 @@ void CombatBehaviorEnableBlackboardFlag::Enter() {
     Struct_1408bb8d0_p1* tlsContext = ctx->tlsContext;
     Struct_1408bb8d0_p2* procState = tlsContext->procState;
     Struct_1408bb8d0_p3* flagBlock = procState->flagBlock;
-    flagBlock->unk40 |= ((Struct_1408bb8d0_unk00*)flagNode->unk00)->unk08;
+    flagBlock->flags |= ((Struct_1408bb8d0_unk00*)flagNode->flagNode)->flagMask;
     CombatBehaviorThread_Descend(slot->context, nullptr);
 }
 
@@ -143,5 +143,5 @@ void CombatBehaviorEnableBlackboardFlag::Exit() {
     Struct_1408bb920_p1* tlsContext = t->tlsContext;
     Struct_1408bb920_p2* procState = tlsContext->procState;
     Struct_1408bb920_p3* flagBlock = procState->flagBlock;
-    flagBlock->unk40 &= ~flagNode->unk00->unk08;
+    flagBlock->flags &= ~flagNode->flagNode->unk08;
 }

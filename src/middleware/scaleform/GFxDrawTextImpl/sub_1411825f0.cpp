@@ -18,7 +18,7 @@ static_assert(sizeof(Struct_1411825f0_src) == 0x38, "Struct_1411825f0_src layout
 
 // Struct_1411825f0_dst: the destination fields this function writes; src: SHAPE (class not known)
 struct Struct_1411825f0_dst {
-    unsigned int unk00;                 // 00  // src: SHAPE
+    unsigned int matrix;                 // 00  // src: SHAPE; name src: GUESS (medium)
     unsigned int unk04;                 // 04  // src: SHAPE
     float unk08;                        // 08  // src: SHAPE
     unsigned int unk0C;                 // 0C  // src: SHAPE
@@ -31,7 +31,7 @@ static_assert(sizeof(Struct_1411825f0_dst) == 0x18, "Struct_1411825f0_dst layout
 extern "C" float DAT_141b5be8c;  // divisor of the two scaled fields (20.0); src: GUESS (confidence: medium) (the divss operand)
 
 extern "C" void* sub_1411825f0(const GFxDrawTextImpl* src /* src: GUESS (high) */, Struct_1411825f0_dst* dst /* src: GUESS (high) */) {
-    dst->unk00 = src->matrix;
+    dst->matrix = src->matrix;
     dst->unk04 = src->unk24;
     dst->unk08 = src->unk28 / kFloat_20;
     dst->unk0C = src->unk2C;

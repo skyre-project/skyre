@@ -54,9 +54,9 @@ namespace {
 // Struct_1401fef30_src: the fields this code uses; src: SHAPE (3 accesses, class not known)
 struct Struct_1401fef30_src {
     unsigned char _pad_0[0x28];
-    char* unk28;  // 28
+    char* owner;  // 28  src: GUESS (medium)
     unsigned char _pad_30[0x8B];
-    signed char unkBB;  // BB
+    signed char isAlwaysShown;  // BB  src: GUESS (low)
     unsigned char _pad_BC[0x4];
     unsigned int unkC0;  // C0
 };
@@ -286,13 +286,13 @@ void BGSDecalManager::AddDecal(float* src /* src: GUESS (high) */, bool force /*
     TagScope tag(0x23);  // src: GUESS (low)
     self->unk14 = 1;
     if (bDecals_Decals) {
-        char* owner = ((Struct_1401fef30_src*)src)->unk28;  // src: GUESS (medium)
+        char* owner = ((Struct_1401fef30_src*)src)->owner;  // src: GUESS (medium)
         if (owner) {
             float dz = src[2] - ((PlayerCharacter*)g_pPlayer)->data.location.z;  // src: GUESS (low)
             float dy = src[1] - ((PlayerCharacter*)g_pPlayer)->data.location.y;  // src: GUESS (low)
             float dx = src[0] - ((PlayerCharacter*)g_pPlayer)->data.location.x;  // src: GUESS (low)
             float dist = sqrtf(dx * dx + dy * dy + dz * dz);  // src: GUESS (medium)
-            if (dist <= fDecalLOD0_Display || ((Struct_1401fef30_src*)src)->unkBB || force) {
+            if (dist <= fDecalLOD0_Display || ((Struct_1401fef30_src*)src)->isAlwaysShown || force) {
                 NiNode* target = (NiNode*)(((void* (*)(char*))(*(const NiObject_vtbl**)owner)->AsNode)(owner));  // src: GUESS (medium); class: GUESS (confidence: medium) (read, not recorded)
                 if (target) {
                     u32 c = self->unk08, b = self->skinnedDecalCount, a = self->simpleDecalCount;  // src: GUESS (low)

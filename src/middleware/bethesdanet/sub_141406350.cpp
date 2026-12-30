@@ -7,7 +7,7 @@ namespace {
 struct Struct_141406350_a1 {
     unsigned char _pad_0[0x218];
     void* unk218;                       // 218
-    unsigned char unk220[0x8];          // 220  src: SHAPE (embedded object: address only)
+    unsigned char isFirstEntry[0x8];          // 220  src: SHAPE (embedded object: address only); name src: GUESS (medium)
 };
 static_assert(sizeof(Struct_141406350_a1) == 0x228, "Struct_141406350_a1 layout");
 }
@@ -17,9 +17,9 @@ extern "C" void AppendEscaped_06110(void* text, void* self);  // 141406110
 
 extern "C" void sub_141406350(Struct_141406350_a1* target /* src: GUESS (medium) */, void* text /* src: GUESS (medium) */) {
     if (target->unk218 && text) {
-        if (!*(char*)&target->unk220)
+        if (!*(char*)&target->isFirstEntry)
             bnet_impl_detail_FixedString_Append(target, ",", 1u);
-        *(char*)&target->unk220 = 0;
+        *(char*)&target->isFirstEntry = 0;
         AppendEscaped_06110(text, target);
     }
 }

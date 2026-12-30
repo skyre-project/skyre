@@ -5,11 +5,11 @@
 namespace {
 // Struct_140bdcbe0_a1: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_140bdcbe0_a1 {
-    void* unk00;  // 00
+    void* sourcePath;  // 00  src: GUESS (medium)
     unsigned char _pad_8[0xC];
-    unsigned char unk14[0x20];          // 14  src: SHAPE (embedded object: address only)
-    unsigned char unk34[0x20];          // 34  src: SHAPE (embedded object: address only)
-    unsigned char unk54[0x4];           // 54  src: SHAPE (embedded object: address only)
+    unsigned char prefix[0x20];          // 14  src: SHAPE (embedded object: address only); name src: GUESS (medium)
+    unsigned char suffix[0x20];          // 34  src: SHAPE (embedded object: address only); name src: GUESS (medium)
+    unsigned char middlePart[0x4];           // 54  src: SHAPE (embedded object: address only); name src: GUESS (low)
 };
 static_assert(sizeof(Struct_140bdcbe0_a1) == 0x58, "Struct_140bdcbe0_a1 layout");
 }
@@ -17,11 +17,11 @@ static_assert(sizeof(Struct_140bdcbe0_a1) == 0x58, "Struct_140bdcbe0_a1 layout")
 extern "C" char CopyTrimmed(char* Destination, char* Source, unsigned int MaxCount, int toBytes);  // 140bdcce0
 
 extern "C" char sub_140bdcbe0(Struct_140bdcbe0_a1* pathSplit /* src: GUESS (medium) */) {
-    uint64_t* ptr = (uint64_t*)pathSplit->unk00;
-    char* buf54 = (char*)&pathSplit->unk54;
-    char* buf34 = (char*)&pathSplit->unk34;
+    uint64_t* ptr = (uint64_t*)pathSplit->sourcePath;
+    char* buf54 = (char*)&pathSplit->middlePart;
+    char* buf34 = (char*)&pathSplit->suffix;
     *buf54 = 0;
-    char* buf14 = (char*)&pathSplit->unk14;
+    char* buf14 = (char*)&pathSplit->prefix;
     *buf34 = 0;
     *buf14 = 0;
 

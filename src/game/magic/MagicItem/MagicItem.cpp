@@ -408,12 +408,12 @@ namespace {
 // Struct_140151630_baseEffect: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_140151630_baseEffect {
     unsigned char _pad_0[0x6B];
-    unsigned char unk6B;  // 6B
+    unsigned char flags;  // 6B  src: GUESS (low)
     unsigned char _pad_6C[0x54];
-    unsigned int unkC0;                 // C0
-    int unkC4;                          // C4
+    unsigned int effectType;                 // C0  src: GUESS (medium)
+    int primaryActorValue;                          // C4  src: GUESS (low)
     unsigned char _pad_C8[0x18];
-    int unkE0;  // E0
+    int secondaryActorValue;  // E0  src: GUESS (low)
 };
 static_assert(sizeof(Struct_140151630_baseEffect) == 0xE4, "Struct_140151630_baseEffect layout");
 }
@@ -499,7 +499,7 @@ namespace {
 // Struct_140151370_target: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_140151370_target {
     unsigned char _pad_0[0x10];
-    Struct_140151370_target_unk10* unk10;  // 10
+    Struct_140151370_target_unk10* baseEffect;  // 10  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_140151370_target) == 0x18, "Struct_140151370_target layout");
 }
@@ -1142,7 +1142,7 @@ char MagicItem::HasMatchingEffect(int formID /* src: GUESS (medium) compared aga
         Effect* effect = *(Effect**)((char*)this->effects.data + index * 8);  // src: GUESS (medium) array element
         if (effect) {
             Struct_140151630_baseEffect* baseEffect = (Struct_140151630_baseEffect*)*(char**)&effect->baseEffect;  // src: GUESS (medium) setting pointer at +0x10
-            if ((*(unsigned*)(g_EffectSetting_InitItemImpl_data + (size_t)baseEffect->unkC0 * 24) & 2) != 0 && (baseEffect->unk6B & 1) == 0 && (baseEffect->unkC4 == formID || baseEffect->unkE0 == formID))
+            if ((*(unsigned*)(g_EffectSetting_InitItemImpl_data + (size_t)baseEffect->effectType * 24) & 2) != 0 && (baseEffect->flags & 1) == 0 && (baseEffect->primaryActorValue == formID || baseEffect->secondaryActorValue == formID))
                 break;
         }
         index = index + 1;
@@ -1252,7 +1252,7 @@ bool MagicItem::IsDisabled() {
 bool MagicItem::HasEffect(void* target__p) {
     SKD_FN(140151370);
     Struct_140151370_target* target /* src: GUESS (low) */ = (Struct_140151370_target*)target__p;
-    if ((*(unsigned char*)&target->unk10->unk6B & 1) != 0)
+    if ((*(unsigned char*)&target->baseEffect->unk6B & 1) != 0)
         return false;
     try {
         FindEqualsFunctor_140151370 equalsFunctor;  // src: GUESS (medium) (FindEquals functor state)

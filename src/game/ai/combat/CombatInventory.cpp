@@ -97,7 +97,7 @@ struct Struct_Rel_p {
 namespace {
 // Struct_140824f90_self_el: the fields this code uses; src: SHAPE (1 accesses, class not known)
 struct Struct_140824f90_self_el {
-    void* unk00;                        // 00
+    void* spell;                        // 00  src: GUESS (medium)
     unsigned char _pad_8[0x10];         // 08
 };
 }
@@ -308,7 +308,7 @@ struct Struct_140823ef0_list {
     unsigned char _pad_0[0x10];
     void* listData;  // 10  src: GUESS (low)
     unsigned char _pad_18[0x8];
-    unsigned int unk20;  // 20
+    unsigned int formCount;  // 20  src: GUESS (medium)
     unsigned char _pad_24[0x4];
 };
 static_assert(sizeof(Struct_140823ef0_list) == 0x28, "Struct_140823ef0_list layout");
@@ -329,7 +329,7 @@ namespace {
 // Struct_140823ef0_actor: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_140823ef0_actor {
     unsigned char _pad_0[0x1F8];
-    unsigned char unk1F8[0x8];  // 1F8  src: SHAPE (embedded object: address only)
+    unsigned char race[0x8];  // 1F8  src: SHAPE (embedded object: address only); name src: GUESS (low) (field of Actor)
 };
 static_assert(sizeof(Struct_140823ef0_actor) == 0x200, "Struct_140823ef0_actor layout");
 }
@@ -337,7 +337,7 @@ namespace {
 // Struct_140823ef0_actorCopy: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_140823ef0_actorCopy {
     unsigned char _pad_0[0x1F8];
-    void* unk1F8;  // 1F8
+    void* race;  // 1F8  src: GUESS (low) (field of Actor)
 };
 static_assert(sizeof(Struct_140823ef0_actorCopy) == 0x200, "Struct_140823ef0_actorCopy layout");
 }
@@ -706,7 +706,7 @@ struct Struct_140825900_self {
     unsigned char maximumOffensiveRange[0x4];             // 1B8  src: SHAPE (embedded object: address only)
     unsigned char maximumOptimalOffensiveRange[0x4];             // 1BC  src: SHAPE (embedded object: address only)
     unsigned char minimumRange[0x4];             // 1C0  src: SHAPE (embedded object: address only)
-    unsigned char unk1C4[0x4];             // 1C4  src: SHAPE (embedded object: address only)
+    unsigned char isUpdateNeeded[0x4];             // 1C4  src: SHAPE (embedded object: address only); name src: GUESS (low) (field of CombatInventory)
 };
 static_assert(sizeof(Struct_140825900_self) == 0x1C8, "Struct_140825900_self layout");
 }
@@ -1612,7 +1612,7 @@ void CombatInventory::Init() {
     }
     char* actorLocal = (char*)actor;
 
-    *(uintptr_t*)&self->equipSlotArray = *(uintptr_t*)&actor->unk1F8 + 0x410;
+    *(uintptr_t*)&self->equipSlotArray = *(uintptr_t*)&actor->race + 0x410;
     ((void (*)(char* a1))CombatEquipment_Clear)((char*)(uint64_t*)&self->desiredEquipment.itemArray.data);
     ((void (*)(char* a1))CombatEquipment_Clear)((char*)(uint64_t*)&self->currentEquipment.itemArray.data);
 
@@ -1681,7 +1681,7 @@ void CombatInventory::Init() {
     Struct_140823ef0_subObj* subObj = (Struct_140823ef0_subObj*)*(char**)&act->data.objectReference;
     while (true) {
         Struct_140823ef0_list* list = subObj->list;
-        if (!list || idx >= list->unk20)
+        if (!list || idx >= list->formCount)
             break;
         void** listData = (void**)list->listData;
         CombatInventory_AddItem_26ba0(self, listData[idx]);
@@ -1689,7 +1689,7 @@ void CombatInventory::Init() {
     }
 
     CombatInventory_AddItem_26ba0(self, pUnarmed);
-    if (TESRace_QCanUseMeleeWeapons(actorCopy->unk1F8)) {
+    if (TESRace_QCanUseMeleeWeapons(actorCopy->race)) {
         AllocObj* created = new AllocObj(pUnarmed, kFloat_1_copy10, 0.0f);
         BGSEquipSlot* extra = (BGSEquipSlot*)BGSEquipSlot_GetLeftHandSlot();
         CombatInventory_AddItem_269a0((char*)self, (volatile int*)created, extra);
@@ -1910,7 +1910,7 @@ float CombatInventory::CalculateItemScore(TESObjectWEAP* self /* src: GUESS (hig
         return CombatInventoryItemMagic_CalculateScore_2e9f0((CombatController*)ctxPtr->combatController, (MagicItem*)self, 7);
     case FormType::kShout: {
         int idx = TESShout_GetHighestVariation((TESShout*)self);  // src: GUESS (medium)
-        CombatInventoryItemMagic_CalculateScore_2e9f0((CombatController*)ctxPtr->combatController, (MagicItem*)(((Struct_140824f90_self_el*)((Struct_140824f90_self_h*)self)->variations)[(intptr_t)idx].unk00), 5);
+        CombatInventoryItemMagic_CalculateScore_2e9f0((CombatController*)ctxPtr->combatController, (MagicItem*)(((Struct_140824f90_self_el*)((Struct_140824f90_self_h*)self)->variations)[(intptr_t)idx].spell), 5);
         return CombatInventoryItemMagic_CalculateScore_2e9f0((CombatController*)ctxPtr->combatController, (MagicItem*)self, 8);
     }
     default:
@@ -2155,7 +2155,7 @@ void CombatInventory::LoadGame(BGSLoadGameBuffer* apLoadGameBuffer /* name src: 
     apLoadGameBuffer->LoadDataEndian(&((Struct_140825900_self*)this)->maximumOffensiveRange, 4);
     apLoadGameBuffer->LoadDataEndian(&((Struct_140825900_self*)this)->maximumOptimalOffensiveRange, 4);
     apLoadGameBuffer->LoadDataEndian(&((Struct_140825900_self*)this)->minimumRange, 4);
-    apLoadGameBuffer->LoadDataEndian(&((Struct_140825900_self*)this)->unk1C4, 1);
+    apLoadGameBuffer->LoadDataEndian(&((Struct_140825900_self*)this)->isUpdateNeeded, 1);
     apLoadGameBuffer->LoadDataEndian(&((Struct_140825900_self*)this)->itemRestrictions, 4);
     AITimer_LoadGame((float*)&((Struct_140825900_self*)this)->updateTimer, apLoadGameBuffer);
 

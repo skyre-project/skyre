@@ -23,9 +23,9 @@ namespace {
 // Struct_140a45570_req: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
 struct Struct_140a45570_req {
     void* unk00;                        // 00
-    unsigned int unk08;                 // 08
+    unsigned int refCount;                 // 08  src: GUESS (medium)
     unsigned int dropFlags;                 // 0C  src: GUESS (low)
-    unsigned int unk10;                 // 10
+    unsigned int sourceHandle;                 // 10  src: GUESS (medium)
     unsigned int formId;                 // 14  src: GUESS (low)
     int count;                          // 18  src: GUESS (low)
     unsigned char _pad_1C[0x4];
@@ -81,10 +81,10 @@ extern "C" char sub_140a45570(BSScript__Internal__VirtualMachine* ctx /* src: GU
         if (req) {
             unsigned formId /* src: GUESS (medium) */ = item->formID;
             unsigned* srcVal /* src: GUESS (low) */ = srcData->GetHandle(&srcHandle);
-            req->unk08 = 0;
+            req->refCount = 0;
             req->dropFlags = dropFlags;
             req->unk00 = SkyrimScript_DropObjectFunctor_vftable;
-            req->unk10 = *srcVal;
+            req->sourceHandle = *srcVal;
             req->formId = formId;
             req->count = count;
             req->context = ctx;
@@ -95,7 +95,7 @@ extern "C" char sub_140a45570(BSScript__Internal__VirtualMachine* ctx /* src: GU
         }
         guard.p = (char*)req;
         if (req)
-            _InterlockedIncrement((volatile long*)&req->unk08);
+            _InterlockedIncrement((volatile long*)&req->refCount);
         bool queued = GameVM_pInstance->QueuePostRenderCall((void**)&guard.p);  // src: GUESS (low)
         dispatched = queued;
         return dispatched;  // src: GUESS (low)

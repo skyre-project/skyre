@@ -78,11 +78,11 @@ static_assert(sizeof(Struct_1413c2940_out) == 0x10, "Struct_1413c2940_out layout
 struct Struct_1413c2940_request {
     void** vtbl;  // 00
     unsigned char _pad_8[0x23028 - 0x8];
-    Struct_1413c2940_result* unk23028;  // 23028 result object
-    void* unk23030;                     // 23030 its control block
+    Struct_1413c2940_result* callback;  // 23028 result object  src: GUESS (medium)
+    void* callbackDeleter;                     // 23030 its control block  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_1413c2940_request) == 0x23038, "Struct_1413c2940_request layout");
-static_assert(offsetof(Struct_1413c2940_request, unk23028) == 0x23028, "unk23028");
+static_assert(offsetof(Struct_1413c2940_request, callback) == 0x23028, "unk23028");
 
 // the comparator the sort takes by value (empty); src: SHAPE
 struct Struct_1413c2940_less {
@@ -217,7 +217,7 @@ extern "C" Struct_1413c2940_out* sub_1413c2940(Struct_1413c2940_request* self /*
     std_Sort_unchecked_Account_Less(first, last, last - first, Struct_1413c2940_less());
 
     // hand the list to the result object; the list it held before is deleted
-    Struct_1413c2940_result* pending = self->unk23028;
+    Struct_1413c2940_result* pending = self->callback;
     Fn_1413c2940_deleter oldDeleter = pending->deleter;
     pending->deleter = Delete_FixedVector_bfd80;
     void* oldList = pending->list;
@@ -225,12 +225,12 @@ extern "C" Struct_1413c2940_out* sub_1413c2940(Struct_1413c2940_request* self /*
     if (oldDeleter)
         oldDeleter(oldList);
     pending->isDone = 1;
-    self->unk23028->resultCode = result;
+    self->callback->resultCode = result;
 
-    out->result = self->unk23028;
-    out->controlBlock = self->unk23030;
-    self->unk23028 = nullptr;
-    self->unk23030 = nullptr;
+    out->result = self->callback;
+    out->controlBlock = self->callbackDeleter;
+    self->callback = nullptr;
+    self->callbackDeleter = nullptr;
     if (oldDeleter)
         oldDeleter(nullptr);
 

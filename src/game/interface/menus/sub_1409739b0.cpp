@@ -13,9 +13,9 @@ namespace {
 // Struct_1409739b0_node2: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_1409739b0_node2 {
     unsigned char _pad_0[0x7C];
-    unsigned char unk7C[0x10];          // 7C  src: SHAPE (embedded object: address only)
-    unsigned char unk8C[0x10];          // 8C  src: SHAPE (embedded object: address only)
-    float unk9C;                        // 9C
+    unsigned char world[0x10];          // 7C  src: SHAPE (embedded object: address only); name src: GUESS (low) (field of NiAVObject)
+    unsigned char rotationSecondRow[0x10];          // 8C  src: SHAPE (embedded object: address only); name src: GUESS (low)
+    float rotationLastEntry;                        // 9C  src: GUESS (low)
 };
 static_assert(sizeof(Struct_1409739b0_node2) == 0xA0, "Struct_1409739b0_node2 layout");
 }
@@ -214,9 +214,9 @@ extern "C" void sub_1409739b0(float* out /* src: GUESS (high) */,
     invMat.m[8] = 1.0f;
 
     Mat3 nodeMat;
-    _mm_storeu_ps(&nodeMat.m[0], _mm_loadu_ps((const float*)&node2->unk7C));
-    _mm_storeu_ps(&nodeMat.m[4], _mm_loadu_ps((const float*)&node2->unk8C));
-    nodeMat.m[8] = node2->unk9C;
+    _mm_storeu_ps(&nodeMat.m[0], _mm_loadu_ps((const float*)&node2->world));
+    _mm_storeu_ps(&nodeMat.m[4], _mm_loadu_ps((const float*)&node2->rotationSecondRow));
+    nodeMat.m[8] = node2->rotationLastEntry;
 
     _mm_storeu_ps(&invMat.m[0], V128(kVec4_Neg4p371139em8_Neg1_0_1));
     _mm_storeu_ps(&invMat.m[4], V128(kVec4_Neg4p371139em8_0_0_0));

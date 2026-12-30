@@ -38,8 +38,8 @@ struct Opaque_140f81530_targetData;
 namespace {
 // Struct_140f81680_otherTarget: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
 struct Struct_140f81680_otherTarget {
-    long long unk00;                    // 00
-    long long unk08;                    // 08
+    long long vertices;                    // 00  src: GUESS (medium)
+    long long frameName;                    // 08  src: GUESS (low)
 };
 static_assert(sizeof(Struct_140f81680_otherTarget) == 0x10, "Struct_140f81680_otherTarget layout");
 }
@@ -309,8 +309,8 @@ bool NiMorphData::IsEqual(NiObject* other__p /* src: GUESS (medium) */) {
         Struct_140f81680_otherTarget* selfTarget = (Struct_140f81680_otherTarget*)(targetIdx >= targetCount ? (__int64*)0 : (__int64*)(byteOffset + (long long)this->morphTargets));  // src: GUESS (medium)
         unsigned int vertIdx = 0;  // src: GUESS (medium)
         if (vertsPerTarget) {
-            __int64 otherVerts = otherTarget->unk00;  // src: GUESS (medium)
-            __int64 selfVerts = selfTarget->unk00;  // src: GUESS (medium)
+            __int64 otherVerts = otherTarget->vertices;  // src: GUESS (medium)
+            __int64 selfVerts = selfTarget->vertices;  // src: GUESS (medium)
             do {
                 if (*(float*)(otherVerts + 0xC * (__int64)vertIdx) != *(float*)(selfVerts + 0xC * (__int64)vertIdx))
                     return 0;
@@ -321,7 +321,7 @@ bool NiMorphData::IsEqual(NiObject* other__p /* src: GUESS (medium) */) {
                 vertIdx++;
             } while (vertIdx < vertsPerTarget);
         }
-        if (selfTarget->unk08 != otherTarget->unk08)
+        if (selfTarget->frameName != otherTarget->frameName)
             return 0;
         if (++targetIdx >= targetCount)
             return 1;

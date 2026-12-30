@@ -15,10 +15,10 @@ namespace {
 struct Struct_140e1d530_a1 {
     unsigned char _pad_0[0x8];
     unsigned int position;                 // 08  src: GUESS (low)
-    unsigned short unk0C;               // 0C
-    unsigned short unk0E;               // 0E
-    unsigned short unk10;               // 10
-    unsigned short unk12;               // 12
+    unsigned short minX;               // 0C  src: GUESS (medium)
+    unsigned short minY;               // 0E  src: GUESS (medium)
+    unsigned short maxX;               // 10  src: GUESS (medium)
+    unsigned short maxY;               // 12  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_140e1d530_a1) == 0x14, "Struct_140e1d530_a1 layout");
 }
@@ -42,7 +42,7 @@ extern "C" unsigned int sub_140e1d530(Struct_140e1d530_a1* self /* src: GUESS (m
         adv = 2;
     }
     pos = pos + adv;
-    self->unk0C = w;
+    self->minX = w;
     self->position = pos;
 
     v = rdByte((char*)self, pos);
@@ -53,7 +53,7 @@ extern "C" unsigned int sub_140e1d530(Struct_140e1d530_a1* self /* src: GUESS (m
         adv = 2;
     }
     pos = pos + adv;
-    self->unk0E = w;
+    self->minY = w;
     self->position = pos;
 
     v = rdByte((char*)self, pos);
@@ -64,7 +64,7 @@ extern "C" unsigned int sub_140e1d530(Struct_140e1d530_a1* self /* src: GUESS (m
         adv = 2;
     }
     pos = pos + adv;
-    self->unk10 = w;
+    self->maxX = w;
     self->position = pos;
 
     v = rdByte((char*)self, pos);
@@ -76,6 +76,6 @@ extern "C" unsigned int sub_140e1d530(Struct_140e1d530_a1* self /* src: GUESS (m
     }
     unsigned int result = pos + adv;
     self->position = result;
-    self->unk12 = w;
+    self->maxY = w;
     return result;
 }

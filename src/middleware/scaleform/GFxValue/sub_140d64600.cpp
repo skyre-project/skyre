@@ -15,7 +15,7 @@ namespace {
 // Struct_140d64600_v7: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_140d64600_v7 {
     unsigned char _pad_0[0x96];
-    unsigned char unk96;  // 96
+    unsigned char flags;  // 96  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_140d64600_v7) == 0x97, "Struct_140d64600_v7 layout");
 }
@@ -25,7 +25,7 @@ namespace {
 struct Struct_140d64600_v6 {
     Struct_140d64600_unk00* unk00;  // 00
     unsigned char _pad_8[0x8E];
-    unsigned char unk96;  // 96
+    unsigned char flags;  // 96  src: GUESS (medium)
     unsigned char _pad_97[0x57];
     unsigned short maskBits;  // EE  src: GUESS (low)
 };
@@ -40,7 +40,7 @@ extern "C" __int64 sub_140d64600(GFxSprite* sprite /* src: GUESS (low) */, unsig
         do {
             Struct_140d64600_v6* eligibleChild = 0;
             Struct_140d64600_v7* childEntry = (Struct_140d64600_v7*)((char**)sprite->DisplayList_DisplayObjectArray)[i];
-            unsigned char b = childEntry->unk96;
+            unsigned char b = childEntry->flags;
             unsigned char s = b >> 7;
             result = s;
             eligibleChild = (Struct_140d64600_v6*)((s & 1) ? (char*)childEntry : 0);

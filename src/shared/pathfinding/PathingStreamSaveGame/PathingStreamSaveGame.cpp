@@ -75,8 +75,8 @@ struct Struct_1407ac8a0_handle {
 static_assert(sizeof(Struct_1407ac8a0_handle) == 0x8, "Struct_1407ac8a0_handle layout");
 // Struct_1407ac8a0_entry: a record only this function uses (one 0x10-byte key-table entry: key, handle object); fields as it accesses them (unk<offset>), size is the known prefix; src: SHAPE (class not known)
 struct Struct_1407ac8a0_entry {
-    IMovementPlayIdleResult* unk00;     // 00  key
-    Struct_1407ac8a0_handle* unk08;     // 08  handle object
+    IMovementPlayIdleResult* key;     // 00  key  src: GUESS (medium)
+    Struct_1407ac8a0_handle* handle;     // 08  handle object  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_1407ac8a0_entry) == 0x10, "Struct_1407ac8a0_entry layout");
 }
@@ -84,7 +84,7 @@ namespace {
 // Struct_1407ac8a0_pathCtx: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
 struct Struct_1407ac8a0_pathCtx {
     unsigned char _pad_0[0x40];
-    unsigned char unk40[0x8];           // 40
+    unsigned char idleResultCache[0x8];           // 40  src: GUESS (medium)
     Struct_1407ac8a0_entry* entryTable;      // 48  src: GUESS (low)
     unsigned char _pad_50[0x8];
     unsigned int count;  // 58  src: GUESS (low)
@@ -396,7 +396,7 @@ char PathingStreamSaveGame::DoWritePlayIdleResult(long long* keyPtr /* src: GUES
         if (count) {
             // linear search of the key table for a matching entry
             while (foundIdx == 0xFFFFFFFF) {
-                if (key == ((Struct_1407ac8a0_entry*)((char*)pathCtx->entryTable + 0x10 * (unsigned int)i))->unk00)
+                if (key == ((Struct_1407ac8a0_entry*)((char*)pathCtx->entryTable + 0x10 * (unsigned int)i))->key)
                     foundIdx = i;
                 i = (unsigned int)(i + 1);
                 if ((unsigned int)i >= count) {
@@ -408,7 +408,7 @@ char PathingStreamSaveGame::DoWritePlayIdleResult(long long* keyPtr /* src: GUES
             {
                 Struct_1407ac8a0_entry* entryTable = pathCtx->entryTable;  // src: GUESS (medium)
                 u64 entryOff = 0x10ULL * foundIdx;  // src: GUESS (medium) (byte offset kept: indexing the entry array directly schedules differently)
-                Struct_1407ac8a0_handle* handle = ((Struct_1407ac8a0_entry*)((char*)entryTable + entryOff))->unk08;  // src: GUESS (medium)
+                Struct_1407ac8a0_handle* handle = ((Struct_1407ac8a0_entry*)((char*)entryTable + entryOff))->handle;  // src: GUESS (medium)
                 if (handle) {
                     g.p = (char*)handle;
                     handle->unk00->unk10(handle, handle, i);
@@ -417,7 +417,7 @@ char PathingStreamSaveGame::DoWritePlayIdleResult(long long* keyPtr /* src: GUES
         } else {
         LABEL_10:
             // key not present: insert via the table helper
-            PathingCache_GetOrAddEntry((char*)&pathCtx->unk40, (long long*)&keyCopy, keyPtr);
+            PathingCache_GetOrAddEntry((char*)&pathCtx->idleResultCache, (long long*)&keyCopy, keyPtr);
         }
     }
     return 1;

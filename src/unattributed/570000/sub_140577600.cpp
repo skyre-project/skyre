@@ -7,7 +7,7 @@ namespace {
 // Struct_140577600_innerSlot: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_140577600_innerSlot {
     unsigned char _pad_0[0x38];
-    void* unk38;  // 38
+    void* impl;  // 38  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_140577600_innerSlot) == 0x40, "Struct_140577600_innerSlot layout");
 }
@@ -16,10 +16,10 @@ namespace {
 // Struct_140577600_self: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_140577600_self {
     unsigned char _pad_0[0x10];
-    unsigned char unk10[0x18];          // 10  src: SHAPE (embedded object: address only)
-    char* unk28;                        // 28
+    unsigned char ownedBlock[0x18];          // 10  src: SHAPE (embedded object: address only); name src: GUESS (low)
+    char* heldRef;                        // 28  src: GUESS (medium)
     unsigned char _pad_30[0x8];
-    unsigned char unk38[0x38];          // 38  src: SHAPE (embedded object: address only)
+    unsigned char functorStorage[0x38];          // 38  src: SHAPE (embedded object: address only); name src: GUESS (medium)
     void* ownedObj;                        // 70  src: GUESS (low)
 };
 static_assert(sizeof(Struct_140577600_self) == 0x78, "Struct_140577600_self layout");
@@ -28,14 +28,14 @@ static_assert(sizeof(Struct_140577600_self) == 0x78, "Struct_140577600_self layo
 extern "C" void FreeBlockAndNull(void* pp);  // 14010d6a0
 
 extern "C" void sub_140577600(Struct_140577600_self* self /* src: GUESS (medium) */) {
-    Struct_140577600_innerSlot* innerSlot = (Struct_140577600_innerSlot*)&self->unk38;  // src: GUESS (low) (address used as a sentinel for the +0x70 pointer)
+    Struct_140577600_innerSlot* innerSlot = (Struct_140577600_innerSlot*)&self->functorStorage;  // src: GUESS (low) (address used as a sentinel for the +0x70 pointer)
     void* ownedObj = self->ownedObj;  // src: GUESS (low)
     if (ownedObj) {
         bool notInner = ownedObj != (void*)innerSlot;  // src: GUESS (medium) (compares against the inner slot)
         (*(void (**)(void*, bool))(*(char**)ownedObj + 0x20))(ownedObj, notInner);
-        innerSlot->unk38 = 0;
+        innerSlot->impl = 0;
     }
-    NiRefObject* refObj = (NiRefObject*)self->unk28;  // src: GUESS (medium) (refcounted object: +8 strong, +0xc weak)
+    NiRefObject* refObj = (NiRefObject*)self->heldRef;  // src: GUESS (medium) (refcounted object: +8 strong, +0xc weak)
     if (refObj) {
         if (_InterlockedExchangeAdd((volatile long*)&refObj->_refCount, -1) == 1) {
             ((void (*)(void*))(*(NiRefObject_vtbl**)refObj)->__vecDelDtor)(refObj);
@@ -43,6 +43,6 @@ extern "C" void sub_140577600(Struct_140577600_self* self /* src: GUESS (medium)
                 refObj->DeleteThis();
         }
     }
-    FreeBlockAndNull(&self->unk10);
+    FreeBlockAndNull(&self->ownedBlock);
     FreeBlockAndNull(self);
 }

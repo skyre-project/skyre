@@ -292,18 +292,18 @@ extern "C" void IMovementInterface_dtor_15fa0(void** a) throw(...);  // 141215fa
 namespace {
 // Struct_1407a9150_ref_a: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_1407a9150_ref_a {
-    long unk00;  // 00
+    long refCount;  // 00  src: GUESS (medium)
     unsigned char _pad_4[0x4];
-    int unk08;  // 08
+    int elements;  // 08  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_1407a9150_ref_a) == 0xC, "Struct_1407a9150_ref_a layout");
 }
 namespace {
 // Struct_1407a9150_ref_b: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_1407a9150_ref_b {
-    long unk00;  // 00
+    long refCount;  // 00  src: GUESS (medium)
     unsigned char _pad_4[0x4];
-    int unk08;  // 08
+    int elements;  // 08  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_1407a9150_ref_b) == 0xC, "Struct_1407a9150_ref_b layout");
 }
@@ -991,14 +991,14 @@ void* MovementPlannerAgentWarp::Destruct_1407a9150() {
     // refcount release of the object at unkA0
     volatile Struct_1407a9150_ref_a* ref_a = (Struct_1407a9150_ref_a*)*(volatile long**)&self->forwardPathQueue;  // src: GUESS (medium)
     int minusOne = -1;  // src: GUESS (high)
-    if (ref_a && _InterlockedExchangeAdd(&ref_a->unk00, minusOne) == 1) {
-        ((void (*)(void* self))ReleaseRefCountedArrayElements)((int*)&ref_a->unk08);
+    if (ref_a && _InterlockedExchangeAdd(&ref_a->refCount, minusOne) == 1) {
+        ((void (*)(void* self))ReleaseRefCountedArrayElements)((int*)&ref_a->elements);
         operator_delete_sized((void*)ref_a, (int)(minusOne + 0x31));
     }
     // refcount release of the object at unk98
     volatile Struct_1407a9150_ref_b* ref_b = (Struct_1407a9150_ref_b*)*(volatile long**)&self->backwardPathQueue;  // src: GUESS (medium)
-    if (ref_b && _InterlockedExchangeAdd(&ref_b->unk00, minusOne) == 1) {
-        ((void (*)(void* self))ReleaseRefCountedArrayElements)((int*)&ref_b->unk08);
+    if (ref_b && _InterlockedExchangeAdd(&ref_b->refCount, minusOne) == 1) {
+        ((void (*)(void* self))ReleaseRefCountedArrayElements)((int*)&ref_b->elements);
         operator_delete_sized((void*)ref_b, (int)(minusOne + 0x2f));
     }
     BSPathingLocation_dtor_b6ab0(&self->warpLocation[0]);

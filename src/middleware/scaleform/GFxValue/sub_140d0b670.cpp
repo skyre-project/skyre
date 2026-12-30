@@ -7,7 +7,7 @@ namespace {
 // Struct_140d0b670_a1: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_140d0b670_a1 {
     unsigned char _pad_0[0x8];
-    void* unk08;  // 08
+    void* payload;  // 08  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_140d0b670_a1) == 0x10, "Struct_140d0b670_a1 layout");
 }
@@ -41,17 +41,17 @@ __forceinline bool TestBit27(uint32_t v) {
 extern "C" void sub_140d0b670(Struct_140d0b670_a1* entry /* src: GUESS (high) */, GCContext* collector /* src: GUESS (low) */) {
     uint8_t t = *(uint8_t*)entry;
     if (t == 8) {
-        GASFunctionRefBase_ForEachChild_GC_15c20(&entry->unk08, collector);
+        GASFunctionRefBase_ForEachChild_GC_15c20(&entry->payload, collector);
         return;
     }
     GCNode* node;
     if (t == 6) {
-        node = (GCNode*)entry->unk08;
+        node = (GCNode*)entry->payload;
         if (!node) {
             return;
         }
     } else if (t == 9) {
-        node = (GCNode*)entry->unk08;
+        node = (GCNode*)entry->payload;
     } else {
         return;
     }

@@ -223,9 +223,9 @@ namespace {
 // Struct_141588c80_data: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_141588c80_data {
     unsigned char _pad_0[0x54];
-    unsigned int unk54;  // 54
+    unsigned int shadowmapIndex;  // 54  src: GUESS (medium)
     unsigned char _pad_58[0xEC];
-    unsigned int unk144;  // 144
+    unsigned int backShadowmapIndex;  // 144  src: GUESS (low)
 };
 static_assert(sizeof(Struct_141588c80_data) == 0x148, "Struct_141588c80_data layout");
 }
@@ -739,7 +739,7 @@ void BSShadowParabolicLight::Render(void* index /* src: GUESS (medium) */) {
     SKD_FN(141588c80);
     for (unsigned i = 0; i < this->shadowMapCount;) {  // src: GUESS (medium) (loop over shadow map entries)
         if (i == 1) {
-            ((Struct_141588c80_data*)this->shadowMapDataList.data)->unk144 = ((Struct_141588c80_data*)this->shadowMapDataList.data)->unk54;
+            ((Struct_141588c80_data*)this->shadowMapDataList.data)->backShadowmapIndex = ((Struct_141588c80_data*)this->shadowMapDataList.data)->shadowmapIndex;
             BSShadowParabolicLight_fCurrentDir = kFloat_Neg1;
         } else {
             BSShadowParabolicLight_fCurrentDir = kFloat_1_copy10;

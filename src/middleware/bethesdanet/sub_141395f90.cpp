@@ -16,9 +16,9 @@ namespace {
 // Struct_141395f90_v4: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_141395f90_v4 {
     unsigned char _pad_0[0x20];
-    long long unk20;                    // 20
-    unsigned char unk28[0x50];          // 28  src: SHAPE (embedded object: address only)
-    unsigned char unk78[0x8];           // 78  src: SHAPE (embedded object: address only)
+    long long lastFailureTime;                    // 20  src: GUESS (medium)
+    unsigned char sessionRef[0x50];          // 28  src: SHAPE (embedded object: address only); name src: GUESS (low)
+    unsigned char isResumed[0x8];           // 78  src: SHAPE (embedded object: address only); name src: GUESS (medium)
 };
 static_assert(sizeof(Struct_141395f90_v4) == 0x80, "Struct_141395f90_v4 layout");
 }
@@ -59,7 +59,7 @@ extern "C" void sub_141395f90(Struct_141395f90_a1* self /* src: GUESS (medium) *
     Struct_141395f90_v4* userObject = (Struct_141395f90_v4*)self->userObject;
     if (local.f10 == 0) {
         SharedPtr sp;
-        char* p = *std_shared_ptr_shared_ptr_FromAt18(&userObject->unk28, &sp);
+        char* p = *std_shared_ptr_shared_ptr_FromAt18(&userObject->sessionRef, &sp);
         unsigned long long notifications = bnet_Session_GetNotifications(p);
         volatile long* ctrl = sp.ctrl;
         if (ctrl) {
@@ -71,13 +71,13 @@ extern "C" void sub_141395f90(Struct_141395f90_a1* self /* src: GUESS (medium) *
             }
         }
         bnet_NotificationUser_OnResumed(notifications);
-        _InterlockedExchange8((volatile char*)&userObject->unk78, 1);
+        _InterlockedExchange8((volatile char*)&userObject->isResumed, 1);
     } else {
         long long freq = crt_Query_perf_frequency();
         long long counter = crt_Query_perf_counter();
         long long sec = (counter / freq) * 1000000000LL;
         long long nsec = (counter % freq) * 1000000000LL / freq;
-        userObject->unk20 = sec + nsec;
+        userObject->lastFailureTime = sec + nsec;
     }
 
     if (local.buf[0] && g_bnet_ModDetails_dtor_pItem && g_bnet_ModDetails_dtor_ptr) {

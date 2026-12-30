@@ -44,14 +44,14 @@ struct Struct_141234370_self_b {
 namespace {
 // Struct_141234530_self_b: the fields this code uses; src: SHAPE (2 accesses, class not known)
 struct Struct_141234530_self_b {
-    char* unk00;  // 00
+    char* owner;  // 00  src: GUESS (medium)
 };
 }
 
 namespace {
 // Struct_141234700_self_b: the fields this code uses; src: SHAPE (2 accesses, class not known)
 struct Struct_141234700_self_b {
-    char* unk00;  // 00
+    char* actorState;  // 00  src: GUESS (medium)
 };
 }
 
@@ -126,7 +126,7 @@ namespace {
 // Struct_141234530_self: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_141234530_self {
     unsigned char _pad_0[0x8];
-    void* unk08;  // 08
+    void* registerInterface;  // 08  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_141234530_self) == 0x10, "Struct_141234530_self layout");
 }
@@ -135,7 +135,7 @@ namespace {
 // Struct_141234700_self: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_141234700_self {
     unsigned char _pad_0[0x8];
-    char* unk08;  // 08
+    char* registerInterface;  // 08  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_141234700_self) == 0x10, "Struct_141234700_self layout");
 }
@@ -353,14 +353,14 @@ float MovementStateFollowPath::GetDistanceToPathTarget() {
     SKD_FN(141234530);
     Struct_141234530_self* self /* src: GUESS (medium) */ = (Struct_141234530_self*)this;
     // Sub-object at self+8 is queried first; its result gates the whole path.
-    IMovementControllerRegisterInterface* child = (IMovementControllerRegisterInterface*)self->unk08;  // src: GUESS (medium)
+    IMovementControllerRegisterInterface* child = (IMovementControllerRegisterInterface*)self->registerInterface;  // src: GUESS (medium)
     char* query;  // src: GUESS (low)
     if (child)
         query = (char*)child->GetInterface_3(IMovementQueryTweener_TypeString);
     else
         query = 0;
     // Owner sits at self-8; its virtual calls supply the offset and the scale.
-    IMovementState* owner = (IMovementState*)((Struct_141234530_self_b*)self)[-1].unk00;  // src: GUESS (medium)
+    IMovementState* owner = (IMovementState*)((Struct_141234530_self_b*)self)[-1].owner;  // src: GUESS (medium)
     if (query) {
         V3f offset;  // src: GUESS (medium)
         *(unsigned long long*)&offset = 0;
@@ -374,7 +374,7 @@ float MovementStateFollowPath::GetDistanceToPathTarget() {
         target.z = g_HighProcessData_ctor_float_2;
         int outCount = 0;  // src: GUESS (low)
         ((IMovementQueryTweener*)query)->GetSpeeds(&target, (float*)&outCount);
-        IMovementState* p = *(IMovementState**)&((Struct_141234530_self_b*)self)[-1].unk00;  // src: GUESS (low)
+        IMovementState* p = *(IMovementState**)&((Struct_141234530_self_b*)self)[-1].owner;  // src: GUESS (low)
         float scale = p->DoGetMovementSpeed();  // src: GUESS (medium)
         float unitY = NiPoint3_UNIT_Y;
         float c2 = g_BSCubeMapCamera_SetFace_float_4;
@@ -406,7 +406,7 @@ float MovementStateFollowPath::GetTargetHeightOffset() {
     SKD_FN(141234700);
     Struct_141234700_self* self /* src: GUESS (low) */ = (Struct_141234700_self*)this;
     // self+8 holds a child query object; self-8 holds the target whose height is read
-    char* child = self->unk08;  // src: GUESS (medium)
+    char* child = self->registerInterface;  // src: GUESS (medium)
     char* iface = child ? (char*)Query_141234700(child) : nullptr;
     if (iface) {
         float pos[3];  // src: GUESS (low)
@@ -417,10 +417,10 @@ float MovementStateFollowPath::GetTargetHeightOffset() {
         outOffset = 0.0f;
         // the child's interface fills outOffset; it is subtracted from the target height below
         ((void (*)(void*, float*, float*))(*(IMovementControllerRegisterInterface_vtbl**)iface)->GetInterface)(iface, pos, &outOffset);
-        ActorState* target = (ActorState*)((Struct_141234700_self_b*)self)[-1].unk00;  // src: GUESS (medium) [retyped target -> ActorState: GUESS (confidence: medium), read off the code]
+        ActorState* target = (ActorState*)((Struct_141234700_self_b*)self)[-1].actorState;  // src: GUESS (medium) [retyped target -> ActorState: GUESS (confidence: medium), read off the code]
         return target->DoGetRotationSpeed() - outOffset;
     }
-    ActorState* target = (ActorState*)((Struct_141234700_self_b*)self)[-1].unk00;  // src: GUESS (medium)
+    ActorState* target = (ActorState*)((Struct_141234700_self_b*)self)[-1].actorState;  // src: GUESS (medium)
     return target->DoGetRotationSpeed();
 }
 

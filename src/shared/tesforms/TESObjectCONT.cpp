@@ -27,7 +27,7 @@ namespace {
 // Struct_140281c10_lockData: the fields this code uses; src: SHAPE (confidence: low, one object only because its slots are read by fixed numbers; 2 accesses, class not known)
 struct Struct_140281c10_lockData {
     unsigned char _pad_0[0x10];
-    long long unk10;  // 10
+    long long lock;  // 10  src: GUESS (medium)
 };
 }
 
@@ -75,7 +75,7 @@ namespace {
 struct Struct_140281c10_lock {
     unsigned char _pad_0[0x8];
     Struct_140281c10_lock_unk08* keyForm;  // 08  src: GUESS (low)
-    char unk10;                          // 10
+    char lockFlags;                          // 10  src: GUESS (medium)
     unsigned char _pad_11[0x7];
 };
 static_assert(sizeof(Struct_140281c10_lock) == 0x18, "Struct_140281c10_lock layout");
@@ -386,14 +386,14 @@ bool TESObjectCONT::Activate(TESObjectREFR* targetRef /* src: COMMONLIB (high) *
     }
 
     Struct_140281c10_lock* lock = (Struct_140281c10_lock*)targetRef->GetLock();  // src: GUESS (high) -- GetLock
-    if (lock && (lock->unk10 & 1) != 0 && !isOwner) {
+    if (lock && (lock->lockFlags & 1) != 0 && !isOwner) {
         TESKey* keyForm = (TESKey*)lock->keyForm;  // src: GUESS (low) -- lock key form
         if (keyForm && Actor_HasObjects(actor, keyForm, 0, 1, 0, &outCount)) {
             if (!g_TESObjectCONT_Activate_ptr && actor == TESObjectREFR_pPlayerRefr) {
                 g_TESObjectCONT_Activate_ptr = (char*)targetRef;
                 long long* lockData = targetRef->GetExtraLock();  // src: GUESS (low)
                 if (lockData) {
-                    REFR_LOCK_SetLocked((char*)((Struct_140281c10_lockData*)lockData)->unk10, 0);
+                    REFR_LOCK_SetLocked((char*)((Struct_140281c10_lockData*)lockData)->lock, 0);
                     targetRef->AddLockChange();
                 }
                 const char* fmt = sOpenWithKey;  // src: GUESS (medium) -- HUD message format
@@ -412,7 +412,7 @@ bool TESObjectCONT::Activate(TESObjectREFR* targetRef /* src: COMMONLIB (high) *
             } else {
                 long long* lockData = targetRef->GetExtraLock();  // src: GUESS (low)
                 if (lockData) {
-                    REFR_LOCK_SetLocked((char*)((Struct_140281c10_lockData*)lockData)->unk10, 0);
+                    REFR_LOCK_SetLocked((char*)((Struct_140281c10_lockData*)lockData)->lock, 0);
                     targetRef->AddLockChange();
                 }
             }

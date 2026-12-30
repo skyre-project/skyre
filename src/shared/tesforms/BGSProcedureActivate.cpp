@@ -16,7 +16,7 @@ namespace {
 struct Struct_14045ef20_keyBase {
     unsigned char _pad_0[0x8];
     long long unk08;                    // 08
-    long long unk10;                    // 10
+    long long packageData;                    // 10  src: GUESS (low)
 };
 }
 
@@ -24,7 +24,7 @@ namespace {
 // Struct_14045ef20_keyBase2: the fields this code uses; src: SHAPE (confidence: low, one object only because its slots are read by fixed numbers; 1 accesses, class not known)
 struct Struct_14045ef20_keyBase2 {
     unsigned char _pad_0[0x10];
-    long long unk10;  // 10
+    long long packageData;  // 10  src: GUESS (low)
 };
 }
 
@@ -41,7 +41,7 @@ namespace {
 // Struct_14045ef20_callResult: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_14045ef20_callResult {
     unsigned char _pad_0[0x10];
-    int unk10;  // 10
+    int count;  // 10  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_14045ef20_callResult) == 0x14, "Struct_14045ef20_callResult layout");
 }
@@ -93,7 +93,7 @@ __int64 BGSProcedureActivate::InitExecState(void* arContext /* name src: FO4_PDB
     keyPair[1] = ((Struct_14045ef20_keyBase*)keyBase)->unk08;
     cachedObj = (long long)cacheEntry->activateItem;
     if (!cachedObj) {
-        callResult = BGSProcedureBase_ParameterArray_GetParam(&this->parameters, 0, (void*)((Struct_14045ef20_keyBase*)keyBase)->unk10);  // src: GUESS (low)
+        callResult = BGSProcedureBase_ParameterArray_GetParam(&this->parameters, 0, (void*)((Struct_14045ef20_keyBase*)keyBase)->packageData);  // src: GUESS (low)
         if (callResult)
             cachedObj = callResult - 8;
         else
@@ -114,9 +114,9 @@ __int64 BGSProcedureActivate::InitExecState(void* arContext /* name src: FO4_PDB
     if (cacheEntry->numToActivate < 0) {
         __int64* keyBase2 = *(__int64**)arContext;  // src: GUESS (medium)
         int flagValue = 1;  // src: GUESS (medium)
-        callResult = BGSProcedureBase_ParameterArray_GetParam(&this->parameters, 1u, (void*)((Struct_14045ef20_keyBase2*)keyBase2)->unk10);  // src: GUESS (low)
+        callResult = BGSProcedureBase_ParameterArray_GetParam(&this->parameters, 1u, (void*)((Struct_14045ef20_keyBase2*)keyBase2)->packageData);  // src: GUESS (low)
         if (callResult)
-            flagValue = ((Struct_14045ef20_callResult*)callResult)->unk10;
+            flagValue = ((Struct_14045ef20_callResult*)callResult)->count;
         cacheEntry->numToActivate = flagValue;
     }
     return callResult;  // src: GUESS (low)

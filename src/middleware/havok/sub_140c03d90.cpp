@@ -12,8 +12,8 @@
 namespace {
 // Struct_140c03d90_elems_el: the fields this code uses; src: SHAPE (2 accesses, class not known)
 struct Struct_140c03d90_elems_el {
-    unsigned char unk00[0x8];           // 00
-    long long unk08;                    // 08
+    unsigned char key[0x8];           // 00  src: GUESS (medium)
+    long long indexAndCount;                    // 08  src: GUESS (medium)
 };
 }
 
@@ -21,7 +21,7 @@ namespace {
 // Struct_140c03d90_e: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_140c03d90_e {
     unsigned char _pad_0[0x8];
-    unsigned long long unk08;  // 08
+    unsigned long long indexAndCount;  // 08  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_140c03d90_e) == 0x10, "Struct_140c03d90_e layout");
 }
@@ -116,7 +116,7 @@ extern "C" void sub_140c03d90(PairArr* added, PairArr* removed) {
         if (it > map.hashMod) {
             hkMapBase_insert_a6a60(&map, &hkContainerHeapAllocator_s_alloc, k, ((long long)(i << 8)) | 1);
         } else {
-            ++((Struct_140c03d90_elems_el*)map.elems)[(long long)it].unk08;
+            ++((Struct_140c03d90_elems_el*)map.elems)[(long long)it].indexAndCount;
             added->data[i].a = 0;
         }
     }
@@ -128,12 +128,12 @@ extern "C" void sub_140c03d90(PairArr* added, PairArr* removed) {
             removed->data[kept - 1] = removed->data[j];
         } else {
             Struct_140c03d90_e* e = (Struct_140c03d90_e*)&((Struct_140c03d90_elems_el*)map.elems)[(long long)it];
-            unsigned long long v = e->unk08;
+            unsigned long long v = e->indexAndCount;
             if ((unsigned char)v == 1 || (unsigned char)v == 0) {
                 hkMapBase_unsigned_long_long_unsigned_long_long_remove(&map, it);
                 added->data[(v >> 8) & 0xffffff].a = 0;
             } else {
-                e->unk08 = v - 1;
+                e->indexAndCount = v - 1;
             }
         }
     }

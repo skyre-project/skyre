@@ -11,8 +11,8 @@ struct Opaque_141562af0_payload;
 namespace {
 // Struct_141562af0_node: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
 struct Struct_141562af0_node {
-    void* unk00;                        // 00
-    void* unk08;                        // 08
+    void* next;                        // 00  src: GUESS (medium)
+    void* payload;                        // 08  src: GUESS (medium)
     int nodeValue;                          // 10  src: GUESS (low)
     unsigned char _pad_14[0x4];
 };
@@ -46,8 +46,8 @@ extern "C" unsigned int sub_141562af0(Struct_141562af0* list /* src: GUESS (low)
     Struct_141562af0_node* node = (Struct_141562af0_node*)MemoryManager_Allocate_size_align_aligned(&MemoryManager_Instance_cbuffer, 0x18ULL, 0u, false);
     Struct_141562af0_node* newNode;  // src: GUESS (high) node or null
     if (node) {
-        node->unk00 = 0;
-        node->unk08 = payload;
+        node->next = 0;
+        node->payload = payload;
         node->nodeValue = nodeValue;
         newNode = node;
     } else {
@@ -59,7 +59,7 @@ extern "C" unsigned int sub_141562af0(Struct_141562af0* list /* src: GUESS (low)
         Sleep(0);
     _mm_mfence();
     Struct_141562af0_node* tail = (Struct_141562af0_node*)list->requestTail;  // src: GUESS (medium)
-    tail->unk00 = newNode;
+    tail->next = newNode;
     list->requestTail = newNode;
     *lk = 0;
     _mm_mfence();

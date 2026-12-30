@@ -9,8 +9,8 @@ namespace {
 // Struct_140cd8c90_newPos: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_140cd8c90_newPos {
     unsigned char _pad_0[0x4];
-    unsigned int unk04;                 // 04
-    unsigned int unk08;                 // 08
+    unsigned int y;                 // 04  src: GUESS (medium)
+    unsigned int z;                 // 08  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_140cd8c90_newPos) == 0xC, "Struct_140cd8c90_newPos layout");
 }
@@ -19,7 +19,7 @@ namespace {
 // Struct_140cd8c90_this: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_140cd8c90_this {
     unsigned char _pad_0[0x5C];
-    unsigned int unk5C;  // 5C
+    unsigned int audioPositionY;  // 5C  src: GUESS (low)
 };
 static_assert(sizeof(Struct_140cd8c90_this) == 0x60, "Struct_140cd8c90_this layout");
 }
@@ -66,11 +66,11 @@ __int64 BSXAudio2AudioListener::SetPosition(float* newPos /* src: GUESS (high) *
     float invElapsed = 1.0f / (float)elapsedMs;  // src: GUESS (medium)
     this->velocity = distance * invElapsed;
     *(unsigned*)&this->listenerPosition.x = *(unsigned*)newPos;
-    *(unsigned*)&this->listenerPosition.y = ((Struct_140cd8c90_newPos*)newPos)->unk04;
-    *(unsigned*)&this->listenerPosition.z = ((Struct_140cd8c90_newPos*)newPos)->unk08;
+    *(unsigned*)&this->listenerPosition.y = ((Struct_140cd8c90_newPos*)newPos)->y;
+    *(unsigned*)&this->listenerPosition.z = ((Struct_140cd8c90_newPos*)newPos)->z;
     this->lastPositionTick = tick;
     *(unsigned int*)&this->x3DListenerPositionX = *(unsigned*)newPos;
-    ((Struct_140cd8c90_this*)this)->unk5C = ((Struct_140cd8c90_newPos*)newPos)->unk08;
+    ((Struct_140cd8c90_this*)this)->audioPositionY = ((Struct_140cd8c90_newPos*)newPos)->z;
     unsigned yBits = *((unsigned*)newPos + 1);  // src: GUESS (medium) raw bits of newPos[1]
     *(unsigned int*)&this->x3dPositionZ = yBits;
     return yBits;  // src: GUESS (low)

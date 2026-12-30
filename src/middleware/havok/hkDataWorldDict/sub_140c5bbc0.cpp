@@ -8,11 +8,11 @@
 namespace {
 // Struct_140c5bbc0_a3: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
 struct Struct_140c5bbc0_a3 {
-    void* unk00;  // 00
+    void* memberName;  // 00  src: GUESS (medium)
     unsigned char _pad_8[0x8];
-    unsigned int unk10;  // 10
+    unsigned int typeFlags;  // 10  src: GUESS (medium)
     unsigned char _pad_14[0x4];
-    void* unk18;                        // 18
+    void* dataClass;                        // 18  src: GUESS (low)
     int tupleSize;                          // 20  src: GUESS (low)
     unsigned char _pad_24[0x4];
 };
@@ -22,7 +22,7 @@ extern "C" void* hkDataArrayDict_create(void*, unsigned int, void*, int, int);  
 
 // locals: src: GUESS (confidence: medium) (named from their use)
 extern "C" hkDataArrayImpl* /* src: LE_MAP */ sub_140c5bbc0(hkDataWorldDict* self, void** object, Struct_140c5bbc0_a3* minfo) {
-    unsigned int unk10 = minfo->unk10;
+    unsigned int unk10 = minfo->typeFlags;
     unsigned int arrayFlags;
     int unk20;
     unsigned int tupleSize;
@@ -35,8 +35,8 @@ extern "C" hkDataArrayImpl* /* src: LE_MAP */ sub_140c5bbc0(hkDataWorldDict* sel
         arrayFlags = unk10 & 0xFFFFFFDFu;
         unk20 = 0;
     }
-    void* result = hkDataArrayDict_create(self->allocator, arrayFlags, minfo->unk18, unk20, 0);
+    void* result = hkDataArrayDict_create(self->allocator, arrayFlags, minfo->dataClass, unk20, 0);
     ((hkDataArrayImpl*)result)->setSize(tupleSize);
-    ((hkDataObjectImpl*)(*object))->assign_16((const char*)minfo->unk00, (hkDataArrayImpl*)result);
+    ((hkDataObjectImpl*)(*object))->assign_16((const char*)minfo->memberName, (hkDataArrayImpl*)result);
     return (hkDataArrayImpl*)result;
 }

@@ -229,7 +229,7 @@ namespace {
 // Struct_1404ee600_item: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_1404ee600_item {
     char* unk00;                        // 00
-    int unk08;                          // 08
+    int refCount;                          // 08  src: GUESS (medium)
     unsigned char _pad_C[0x4];
 };
 static_assert(sizeof(Struct_1404ee600_item) == 0x10, "Struct_1404ee600_item layout");
@@ -238,7 +238,7 @@ namespace {
 // Struct_1404ee600_self: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_1404ee600_self {
     unsigned char _pad_0[0x18];
-    char* unk18;  // 18
+    char* lockMeshArray;  // 18  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_1404ee600_self) == 0x20, "Struct_1404ee600_self layout");
 }
@@ -472,8 +472,8 @@ void BSNavmeshSearchFilters::Destruct_1404ee600() {
         if (refCounted && _InterlockedExchangeAdd((volatile long*)&refCounted->_refCount, 0xFFFFFFFF) == 1)
             ((PolymorphicObject*)refCounted)->DeletingDtor(1);
         int capField = (*(int*)&this->highLevelSolutionFilterLockMeshes);  // src: GUESS (low) (signed; sign bit selects storage)
-        char** arrData = &((Struct_1404ee600_self*)this)->unk18;  // src: GUESS (low) (pointer slot of array)
-        char* arrBase = (char*)&((Struct_1404ee600_self*)this)->unk18;  // src: GUESS (low) (array base, inline or heap)
+        char** arrData = &((Struct_1404ee600_self*)this)->lockMeshArray;  // src: GUESS (low) (pointer slot of array)
+        char* arrBase = (char*)&((Struct_1404ee600_self*)this)->lockMeshArray;  // src: GUESS (low) (array base, inline or heap)
         if (capField >= 0)
             arrBase = *arrData;
         unsigned int* arrCount = (unsigned int*)&this->unk118;  // src: GUESS (medium) (element count of array)
@@ -485,7 +485,7 @@ void BSNavmeshSearchFilters::Destruct_1404ee600() {
                 size_t remaining = count;  // src: GUESS (medium) (loop counter)
                 do {
                     Struct_1404ee600_item* item = (Struct_1404ee600_item*)*arrData;  // src: GUESS (low) (ref-counted element)
-                    if (item && _InterlockedExchangeAdd((volatile long*)&item->unk08, 0xFFFFFFFF) == 1)
+                    if (item && _InterlockedExchangeAdd((volatile long*)&item->refCount, 0xFFFFFFFF) == 1)
                         ((PolymorphicObject*)item)->DeletingDtor(1);
                     arrData++;
                     remaining--;

@@ -5,18 +5,18 @@ namespace {
 // Struct_140d48510_record: the fields this function reads of its record (unk<offset>); src: SHAPE (class not known)
 struct Struct_140d48510_record {
     unsigned char _pad_0[0x8];
-    signed char unk08;                  // 08  sign selects which byte is read below
-    unsigned char unk09;                // 09  flag byte used when unk08 is not negative
+    signed char flags;                  // 08  sign selects which byte is read below  src: GUESS (low)
+    unsigned char narrowFlags;                // 09  flag byte used when unk08 is not negative  src: GUESS (low)
     unsigned char _pad_A[0x7];
-    unsigned char unk11;  // 11  flag byte used when unk08 is negative
+    unsigned char wideFlags;  // 11  flag byte used when unk08 is negative  src: GUESS (low)
 };
 static_assert(sizeof(Struct_140d48510_record) == 0x12, "Struct_140d48510_record layout");
 }
 
 extern "C" unsigned char* sub_140d48510(Struct_140d48510_record* record /* src: GUESS (high) */, unsigned char* out /* src: GUESS (high) */) {
-    const signed char first = record->unk08;
+    const signed char first = record->flags;
     const unsigned char lowBits = (unsigned char)(first & 0x5F);
-    const unsigned char second = (first < 0) ? record->unk11 : record->unk09;
+    const unsigned char second = (first < 0) ? record->wideFlags : record->narrowFlags;
 
     unsigned char packed = (unsigned char)((second & 0xFE) * 2);
     packed = (unsigned char)(packed | (second & 1));

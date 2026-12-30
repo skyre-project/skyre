@@ -7,7 +7,7 @@ namespace {
 // Struct_1405adf10_a1: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_1405adf10_a1 {
     unsigned char _pad_0[0x8];
-    unsigned char unk08[0x8];  // 08  src: SHAPE (embedded object: address only)
+    unsigned char contentId[0x8];  // 08  src: SHAPE (embedded object: address only); name src: GUESS (medium)
 };
 static_assert(sizeof(Struct_1405adf10_a1) == 0x10, "Struct_1405adf10_a1 layout");
 }
@@ -16,7 +16,7 @@ namespace {
 // Struct_1405adf10_v2: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_1405adf10_v2 {
     void* unk00;                        // 00
-    unsigned char unk08[0x8];           // 08  src: SHAPE (embedded object: address only)
+    unsigned char contentId[0x8];           // 08  src: SHAPE (embedded object: address only); name src: GUESS (medium)
 };
 static_assert(sizeof(Struct_1405adf10_v2) == 0x10, "Struct_1405adf10_v2 layout");
 }
@@ -33,6 +33,6 @@ extern "C" void* sub_1405adf10(Struct_1405adf10_a1* source /* src: GUESS (low) *
         ((MemoryManager*)MemoryManager_Instance_cbuffer)->OneTimeInit(&MemoryManager_Instance_uiinitFence);
     Struct_1405adf10_v2* closure = (Struct_1405adf10_v2*)MemoryManager_Allocate_size_align_aligned(MemoryManager_Instance_cbuffer, 0x30, 0, false);
     closure->unk00 = std_Func_impl_no_alloc_lambda_d2c774bcda7859add07b8ed7e6680145_void_BSPlatform_BNetResult_unsigned_int64_vftab;
-    BSPlatform_ContentId_ContentId_Copy((Rec*)&closure->unk08, (const Rec*)&source->unk08);
+    BSPlatform_ContentId_ContentId_Copy((Rec*)&closure->contentId, (const Rec*)&source->contentId);
     return closure;
 }

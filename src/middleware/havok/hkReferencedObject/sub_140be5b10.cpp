@@ -9,7 +9,7 @@ namespace {
 // Struct_140be5b10_v8: the fields this code uses; src: SHAPE (1 accesses, class not known)
 struct Struct_140be5b10_v8 {
     unsigned char _pad_0[0x80];
-    long long unk80;  // 80
+    long long rootGenerator;  // 80  src: GUESS (medium)
 };
 }
 
@@ -17,8 +17,8 @@ namespace {
 // Struct_140be5b10_a4: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
 struct Struct_140be5b10_a4 {
     unsigned char _pad_0[0x8];
-    void* unk08;                        // 08
-    unsigned int unk10;                 // 10
+    void* entries;                        // 08  src: GUESS (medium)
+    unsigned int capacity;                 // 10  src: GUESS (medium)
     unsigned char _pad_14[0x4];
     unsigned int count;  // 18  src: GUESS (low)
     unsigned char _pad_1C[0x4];
@@ -53,7 +53,7 @@ extern "C" long long sub_140be5b10(void* projectRoot /* src: GUESS (medium) */, 
     unsigned cnt = loadedGraphs->count;
     if (cnt) {
         for (unsigned i = 0; idx == 0xFFFFFFFFu;) {
-            if (((long long*)loadedGraphs->unk08)[i] == graph) idx = i;
+            if (((long long*)loadedGraphs->entries)[i] == graph) idx = i;
             ++i;
             if (i >= cnt) break;
         }
@@ -65,11 +65,11 @@ extern "C" long long sub_140be5b10(void* projectRoot /* src: GUESS (medium) */, 
         } fn;
         fn.vt = vtbl_1417efb40;
         fn.arr = loadedGraphs;
-        unsigned k = BSTArrayBase_AddUninitialized(&loadedGraphs->count, &fn, loadedGraphs->unk10, 8);
-        if (k != 0xFFFFFFFFu) ((long long*)loadedGraphs->unk08)[k] = graph;
+        unsigned k = BSTArrayBase_AddUninitialized(&loadedGraphs->count, &fn, loadedGraphs->capacity, 8);
+        if (k != 0xFFFFFFFFu) ((long long*)loadedGraphs->entries)[k] = graph;
     }
     Iter it;
-    GraphTraverser_ctor(it.b, 6, ((Struct_140be5b10_v8*)graph)->unk80);
+    GraphTraverser_ctor(it.b, 6, ((Struct_140be5b10_v8*)graph)->rootGenerator);
     for (;;) {
         char* n = (char*)GraphTraverser_Next(it.b);
         if (!n) break;

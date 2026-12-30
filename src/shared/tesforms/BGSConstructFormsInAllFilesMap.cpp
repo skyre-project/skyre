@@ -68,7 +68,7 @@ namespace {
 // Struct_1401fb670_slot: the part of an object this function uses, size is the step of its loop; src: SHAPE (a view, class not known)
 struct Struct_1401fb670_slot {
     unsigned char _pad_0[0x10];
-    int unk10;  // 10
+    int count;  // 10  src: GUESS (medium)
     unsigned char _pad_14[0x4];
 };
 static_assert(sizeof(Struct_1401fb670_slot) == 0x18, "Struct_1401fb670_slot layout");
@@ -77,7 +77,7 @@ namespace {
 // Struct_1401fb670_self: a record only this function uses, as far as it is known; src: SHAPE (used as BGSConstructFormsInAllFilesMap by the code it comes from or goes to, field names from there)
 struct Struct_1401fb670_self {
     unsigned char _pad_0[0x8];
-    unsigned char unk08[0x28];          // 08  src: SHAPE (embedded object: address only)
+    unsigned char formMap[0x28];          // 08  src: SHAPE (embedded object: address only); name src: GUESS (low)
     unsigned char constructedForms[0x48];          // 30  src: SHAPE (embedded object: address only)
     int count;                          // 78
 };
@@ -281,14 +281,14 @@ long long BGSConstructFormsInAllFilesMap::Destruct_1401fb670() {
     char extraSlot;  // src: GUESS (low)
     Struct_1401fb670_slot* slot;  // src: GUESS (medium)
     int remaining;  // src: GUESS (high)
-    ((void (*)(char*, void*, bool))BSTScatterTableBase_ClearEachImpl_fc8b0)((char*)&self->unk08, &extraSlot, false);
+    ((void (*)(char*, void*, bool))BSTScatterTableBase_ClearEachImpl_fc8b0)((char*)&self->formMap, &extraSlot, false);
     slot = (Struct_1401fb670_slot*)&self->constructedForms;
     remaining = 3;
     do {
         // dtor each entry that is still allocated, then zero its count
         if (*(void**)slot) {
             BSTArrayHeapAllocator_Deallocate(slot);
-            slot->unk10 = 0;
+            slot->count = 0;
         }
         ++slot;
         --remaining;
@@ -296,7 +296,7 @@ long long BGSConstructFormsInAllFilesMap::Destruct_1401fb670() {
     self->count = 0;
     ((void (*)(void*, unsigned long long, unsigned long long, void (*)(void*), unsigned long long))CRT_EHVectorDestructorIterator)(
         &self->constructedForms, 0x18, 3, BGSConstructedForms_dtor, -2);
-    return ClearEntryArray_fd8b0(&self->unk08);
+    return ClearEntryArray_fd8b0(&self->formMap);
 }
 
 // sub_1401fb720  name: BGSConstructFormsInAllFilesMap::Clear  // src: LE_MAP (?Clear@BGSConstructFormsInAllFilesMap@@QAEXXZ, matched within its source file (tools: small pool), confidence: high: second source: the FO4 pair found the same way)

@@ -11,8 +11,8 @@ struct Struct_140c00900_base_el {
 namespace {
 // Struct_140c00900_a2: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
 struct Struct_140c00900_a2 {
-    void* unk00;                        // 00
-    int unk08;                          // 08
+    void* entries;                        // 00  src: GUESS (medium)
+    int count;                          // 08  src: GUESS (medium)
     unsigned char _pad_C[0x4];
 };
 static_assert(sizeof(Struct_140c00900_a2) == 0x10, "Struct_140c00900_a2 layout");
@@ -25,8 +25,8 @@ struct Opaque_140c00900_a1;  // src: SHAPE (opaque placeholder: the pointer is o
 extern "C" unsigned long long sub_140c00900(Opaque_140c00900_a1* builder /* src: GUESS (medium) */, Struct_140c00900_a2* elements /* src: GUESS (low) */) {
     unsigned long long result = hkaQuantizedAnimationBuilder_align_005d0(builder, 2);
     int i;
-    for (i = 0; i < elements->unk08; ++i) {
-        char* base = (char*)elements->unk00;
+    for (i = 0; i < elements->count; ++i) {
+        char* base = (char*)elements->entries;
         long long idx = i;
         hkaQuantizedAnimationBuilder_appendData_00700(builder, (char*)&((Struct_140c00900_base_el*)base)[idx].unk0A[0]);
     }

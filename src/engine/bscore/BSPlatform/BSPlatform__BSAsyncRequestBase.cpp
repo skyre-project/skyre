@@ -9,9 +9,9 @@ namespace {
 // Struct_1412b2020_src: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_1412b2020_src {
     unsigned char _pad_0[0x8];
-    unsigned char unk08[0x28];          // 08  src: SHAPE (embedded object: address only)
+    unsigned char operationProxy[0x28];          // 08  src: SHAPE (embedded object: address only); name src: GUESS (medium)
     long long creationTimeMs;                    // 30  src: GUESS (medium)
-    unsigned char unk38[0x8];           // 38  src: SHAPE (embedded object: address only)
+    unsigned char name[0x8];           // 38  src: SHAPE (embedded object: address only); name src: GUESS (medium)
     int unk40;                          // 40
     unsigned char _pad_44[0x4];
 };
@@ -59,10 +59,10 @@ BSPlatform__BSAsyncRequestBase* BSPlatform__BSAsyncRequestBase::BSAsyncFileReque
     *(void**)self = BSPlatform_BSAsyncRequestBase_vftable;  // set vtable
     {
         // base sub-object copy at +8
-        BaseInit b((char*)&self->operationProxy[0], (char*)&src->unk08);
+        BaseInit b((char*)&self->operationProxy[0], (char*)&src->operationProxy);
     }
     self->creationTimeMs = src->creationTimeMs;
-    BSFixedString_ctor_b1090((long long*)&self->name, (long long*)&src->unk38);
+    BSFixedString_ctor_b1090((long long*)&self->name, (long long*)&src->name);
     self->unk40 = src->unk40;
     return dst;
 }

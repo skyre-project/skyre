@@ -17,7 +17,7 @@ static_assert(sizeof(Struct_140736d80_obj) == 0x1C0, "Struct_140736d80_obj layou
 namespace {
 // Struct_140736d80_ctx: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_140736d80_ctx {
-    void* unk00;  // 00
+    void* armor;  // 00  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_140736d80_ctx) == 0x8, "Struct_140736d80_ctx layout");
 }
@@ -26,15 +26,15 @@ namespace {
 // Struct_140736d80_self: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_140736d80_self {
     unsigned char _pad_0[0x8];
-    unsigned char unk08;  // 08
+    unsigned char armorMatches;  // 08  src: GUESS (low)
     unsigned char _pad_9[0x7];
 };
 static_assert(sizeof(Struct_140736d80_self) == 0x10, "Struct_140736d80_self layout");
 }
 extern "C" unsigned int sub_140736d80(Struct_140736d80_self* self /* src: GUESS (high) */, Struct_140736d80_ctx* ctx /* src: GUESS (low) */) {
-    char* obj = (char*)ctx->unk00;  // src: GUESS (medium)
+    char* obj = (char*)ctx->armor;  // src: GUESS (medium)
     // flag byte at self+8 is refreshed only when obj is type 0x1a
     if (obj && ((TESObjectARMO*)obj)->formType == 0x1a)
-        self->unk08 = (((TESObjectARMO*)obj)->bipedModelData.armorType) == 1;
-    return (unsigned int)(bool)(self->unk08 == 0);
+        self->armorMatches = (((TESObjectARMO*)obj)->bipedModelData.armorType) == 1;
+    return (unsigned int)(bool)(self->armorMatches == 0);
 }

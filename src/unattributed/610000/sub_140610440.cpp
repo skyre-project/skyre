@@ -13,8 +13,8 @@ struct Opaque_140610440_dstSlot;
 namespace {
 // Struct_140610440_arr: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
 struct Struct_140610440_arr {
-    void* unk00;                        // 00
-    unsigned int unk08;                 // 08
+    void* entries;                        // 00  src: GUESS (medium)
+    unsigned int capacity;                 // 08  src: GUESS (medium)
     unsigned char _pad_C[0x4];
     unsigned int count;  // 10  src: GUESS (low)
     unsigned char _pad_14[0x4];
@@ -40,7 +40,7 @@ extern "C" long long sub_140610440(Struct_140610230* self /* src: GUESS (low) */
     long long ret;  // src: GUESS (medium) return value
     ClearPendingEntitlement(self);
     Struct_140610440_arr* arr = (Struct_140610440_arr*)(&self->ownedContentNames);  // src: GUESS (medium) BSTArray member at +8
-    void** entry = (void**)arr->unk00;  // src: GUESS (high) first element
+    void** entry = (void**)arr->entries;  // src: GUESS (high) first element
     if (entry) {
         unsigned count = arr->count;  // src: GUESS (medium) element count
         if (count) {
@@ -65,11 +65,11 @@ extern "C" long long sub_140610440(Struct_140610230* self /* src: GUESS (low) */
             for (; it != endIt; it += 1) {
                 allocCtx[0] = BSTArrayAllocatorFunctor_BSTArrayHeapAllocator_vftable;
                 allocCtx[1] = arr;
-                unsigned index = BSTArrayBase_AddUninitialized(&arr->count, allocCtx, arr->unk08, 8);  // src: GUESS (medium) insert slot index
+                unsigned index = BSTArrayBase_AddUninitialized(&arr->count, allocCtx, arr->capacity, 8);  // src: GUESS (medium) insert slot index
                 allocCtx[0] = BSTArrayBase_IAllocatorFunctor_vftable;
                 ret = index;
                 if (index != 0xFFFFFFFFu) {
-                    Opaque_140610440_dstSlot* dstSlot = (Opaque_140610440_dstSlot*)((void**)arr->unk00 + index);  // src: GUESS (medium) destination slot
+                    Opaque_140610440_dstSlot* dstSlot = (Opaque_140610440_dstSlot*)((void**)arr->entries + index);  // src: GUESS (medium) destination slot
                     ret = (long long)BSFixedString_ctor_b1040(dstSlot, it);  // src: GUESS (low)
                 }
             }

@@ -8,7 +8,7 @@ namespace {
 struct Struct_1413f14f0_tbl {
     unsigned char _pad_0[0x30];
     unsigned long long count;           // 30  src: GUESS (low)
-    long long unk38;                    // 38
+    long long entries;                    // 38  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_1413f14f0_tbl) == 0x40, "Struct_1413f14f0_tbl layout");
 }
@@ -36,7 +36,7 @@ extern "C" unsigned sub_1413f14f0(char* root /* src: GUESS (medium) */, char* pa
         return status;
 
     unsigned long long base = members[0];
-    long long cur = tbl->unk38;
+    long long cur = tbl->entries;
     unsigned long long count = tbl->count;
     unsigned long long have = (base == members[1]) ? 8 : (members[2] - base) >> 3;
     if (count > have && count > (members[2] - base) >> 3) {
@@ -45,7 +45,7 @@ extern "C" unsigned sub_1413f14f0(char* root /* src: GUESS (medium) */, char* pa
         std_vector_Reallocate_a0260((long long*)members, count);
         count = tbl->count;
     }
-    long long end = tbl->unk38 + 0x48 * (long long)count;
+    long long end = tbl->entries + 0x48 * (long long)count;
     if (cur == end)
         return status;
     do {
@@ -112,6 +112,6 @@ extern "C" unsigned sub_1413f14f0(char* root /* src: GUESS (medium) */, char* pa
         }
     next:
         cur += 0x48;
-    } while (cur != tbl->unk38 + 0x48 * (long long)tbl->count);
+    } while (cur != tbl->entries + 0x48 * (long long)tbl->count);
     return status;
 }

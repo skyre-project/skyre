@@ -12,8 +12,8 @@
 namespace {
 // Struct_140ac6290_e: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
 struct Struct_140ac6290_e {
-    void* unk00;                        // 00
-    int unk08;                          // 08
+    void* typeNode;                        // 00  src: GUESS (medium)
+    int byteSize;                          // 08  src: GUESS (medium)
     unsigned char _pad_C[0x4];
     void* ptrIn;                        // 10  src: GUESS (low)
     long long unk18;                    // 18
@@ -52,8 +52,8 @@ extern "C" void sub_140ac6290(hkTrackerStringPtrLayoutHandler* self, hkTrackerTy
                 long long textEnd = (long long)(int)hkStringPtr_getLength((char*)data) + (*data & ~1LL);
                 e->ptrIn = ptrIn;
                 long long unk08 = textEnd - (long long)ptrIn + 1;
-                e->unk08 = unk08;
-                e->unk00 = typeCache->builtInTypes[4];
+                e->byteSize = unk08;
+                e->typeNode = typeCache->builtInTypes[4];
                 e->unk18 = unk08;
             }
         }

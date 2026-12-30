@@ -15,9 +15,9 @@ struct Opaque_140972170_ctx;
 namespace {
 // Struct_140972170_arr: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_140972170_arr {
-    void* unk00;  // 00
+    void* elements;  // 00  src: GUESS (medium)
     unsigned char _pad_8[0x8];
-    unsigned int unk10;  // 10
+    unsigned int count;  // 10  src: GUESS (medium)
     unsigned char _pad_14[0x4];
 };
 static_assert(sizeof(Struct_140972170_arr) == 0x18, "Struct_140972170_arr layout");
@@ -26,7 +26,7 @@ static_assert(sizeof(Struct_140972170_arr) == 0x18, "Struct_140972170_arr layout
 namespace {
 // Struct_140972170_pivSlot: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_140972170_pivSlot {
-    void* unk00;  // 00
+    void* pivot;  // 00  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_140972170_pivSlot) == 0x8, "Struct_140972170_pivSlot layout");
 }
@@ -59,14 +59,14 @@ extern "C" void sub_140972170(Struct_140972170_arr* arr /* src: GUESS (medium) *
         for (;;) {
         top:
             Opaque_140972170_cand* cand = (Opaque_140972170_cand*)(*arrp)[j];  // src: GUESS (medium)
-            if (cmpKey(pivSlot->unk00, cand) > 0) {
+            if (cmpKey(pivSlot->pivot, cand) > 0) {
                 --j;
                 if (i < j) continue;
                 break;
             }
             for (;;) {
                 Opaque_140972170_ci* ci = (Opaque_140972170_ci*)(*arrp)[i];  // src: GUESS (medium)
-                if (cmpKey(pivSlot->unk00, ci) > 0) {
+                if (cmpKey(pivSlot->pivot, ci) > 0) {
                     void* t = (*arrp)[i];  // src: GUESS (low)
                     (*arrp)[i] = (*arrp)[j];
                     (*arrp)[j] = t;
@@ -83,7 +83,7 @@ extern "C" void sub_140972170(Struct_140972170_arr* arr /* src: GUESS (medium) *
         (*arrp)[j] = t;
     }
         if (j) sub_140972170(arr, ctx, lo, j - 1);
-        if (j >= arr->unk10 - 1) return;
+        if (j >= arr->count - 1) return;
         lo = j + 1;
         if (!(lo < hi)) return;
     }

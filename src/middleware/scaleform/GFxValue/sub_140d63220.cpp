@@ -9,7 +9,7 @@ namespace {
 // Struct_140d63220_unk258: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_140d63220_unk258 {
     unsigned char _pad_0[0x4F8];
-    char* unk4F8;  // 4F8
+    char* stringManager;  // 4F8  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_140d63220_unk258) == 0x500, "Struct_140d63220_unk258 layout");
 }
@@ -27,7 +27,7 @@ namespace {
 // Struct_140d63220_v11: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_140d63220_v11 {
     unsigned char _pad_0[0x10];
-    int unk10;  // 10
+    int refCount;  // 10  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_140d63220_v11) == 0x14, "Struct_140d63220_v11 layout");
 }
@@ -49,10 +49,10 @@ extern "C" char sub_140d63220(GFxSprite* self) {
     if (proto) {
         char buffer[40];
         buffer[0] = tabFlags;
-        Struct_140d63220_v11* constStringNode = (Struct_140d63220_v11*)GASStringManager_CreateConstStringNode(((Struct_140d63220_unk258*)self->ASEnvironment_StringContext_pContext)->unk4F8, "tabEnabled", 10, 0);
-        ++constStringNode->unk10;
+        Struct_140d63220_v11* constStringNode = (Struct_140d63220_v11*)GASStringManager_CreateConstStringNode(((Struct_140d63220_unk258*)self->ASEnvironment_StringContext_pContext)->stringManager, "tabEnabled", 10, 0);
+        ++constStringNode->refCount;
         char memberFound = (*(char (**)(char*, char*, unsigned long long**, char*))((Struct_140d63220_unk20*)proto->objectInterface)->unk58)((char*)&proto->objectInterface, (char*)&self->ASEnvironment_StringContext_pContext, (unsigned long long**)&constStringNode, buffer);
-        if (--constStringNode->unk10 == 0)
+        if (--constStringNode->refCount == 0)
             GASStringNode_ReleaseNode((Obj*)constStringNode);
         if (memberFound && buffer[0] && buffer[0] != 0xA) {
             bool isEnabled = GASValue_ToBool(buffer, (long long)&self->ASEnvironment);

@@ -8,7 +8,7 @@ namespace {
 // Struct_14057a9b0_inflater: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_14057a9b0_inflater {
     unsigned char _pad_0[0x8];
-    unsigned long long unk08;  // 08
+    unsigned long long inputEnd;  // 08  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_14057a9b0_inflater) == 0x10, "Struct_14057a9b0_inflater layout");
 }
@@ -27,7 +27,7 @@ extern "C" long long sub_14057a9b0(clib::BSTScatterTable* inflater /* src: GUESS
     if (align != 0) {
         bitBuf = inflater->good;
         if (bitCount < align) {
-            unsigned long long inEnd = ((Struct_14057a9b0_inflater*)inflater)->unk08;  // src: GUESS (medium)
+            unsigned long long inEnd = ((Struct_14057a9b0_inflater*)inflater)->inputEnd;  // src: GUESS (medium)
             do {
                 char* inPtr = (char*)inflater->pad00;  // src: GUESS (medium)
                 unsigned char byte;  // src: GUESS (medium)
@@ -65,7 +65,7 @@ extern "C" long long sub_14057a9b0(clib::BSTScatterTable* inflater /* src: GUESS
     }
     s64 idx = nBuffered;  // src: GUESS (medium)
     if (nBuffered < 4) {
-        unsigned long long inEnd2 = ((Struct_14057a9b0_inflater*)inflater)->unk08;  // src: GUESS (medium)
+        unsigned long long inEnd2 = ((Struct_14057a9b0_inflater*)inflater)->inputEnd;  // src: GUESS (medium)
         do {
             char* inPtr2 = (char*)inflater->pad00;  // src: GUESS (medium)
             unsigned char byte2;  // src: GUESS (medium)
@@ -84,7 +84,7 @@ extern "C" long long sub_14057a9b0(clib::BSTScatterTable* inflater /* src: GUESS
         return 0;
     }
     u64 copyLen = (unsigned)len;  // src: GUESS (medium)
-    if (copyLen + inflater->pad00 > ((Struct_14057a9b0_inflater*)inflater)->unk08) {
+    if (copyLen + inflater->pad00 > ((Struct_14057a9b0_inflater*)inflater)->inputEnd) {
         g_ModManager_LoadPNGIntoScaleformTexture_ptr = (long long)"read past buffer";
         return 0;
     }

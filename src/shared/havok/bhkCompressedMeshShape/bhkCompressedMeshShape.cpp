@@ -66,7 +66,7 @@ namespace {
 // Struct_1410a9ca0_ctx: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_1410a9ca0_ctx {
     unsigned char _pad_0[0x68];
-    float unk68;  // 68
+    float scale;  // 68  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_1410a9ca0_ctx) == 0x6C, "Struct_1410a9ca0_ctx layout");
 }
@@ -109,7 +109,7 @@ namespace {
 // Struct_1410a9ca0_vec: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_1410a9ca0_vec {
     unsigned char _pad_0[0x20];
-    unsigned char unk20[0x8];  // 20  src: SHAPE (embedded object: address only)
+    unsigned char scaling[0x8];  // 20  src: SHAPE (embedded object: address only); name src: GUESS (medium)
 };
 static_assert(sizeof(Struct_1410a9ca0_vec) == 0x28, "Struct_1410a9ca0_vec layout");
 }
@@ -416,9 +416,9 @@ unsigned int bhkCompressedMeshShape::CopyMembers(bhkShape* dst__p /* src: GUESS 
     bhkCompressedMeshShape* dst = (bhkCompressedMeshShape*)dst__p;
     char buf[16];  // src: GUESS (high) scratch for the vtbl call's out-vector
     Struct_1410a9ca0_vec* vec = (Struct_1410a9ca0_vec*)this->CreateCinfo((bool*)buf);  // src: GUESS (medium) out-vector from slot 0x2F
-    __m128 scale = _mm_load_ss(&((Struct_1410a9ca0_ctx*)ctx)->unk68);  // src: GUESS (medium) float at +0x68 broadcast to all lanes
+    __m128 scale = _mm_load_ss(&((Struct_1410a9ca0_ctx*)ctx)->scale);  // src: GUESS (medium) float at +0x68 broadcast to all lanes
     scale = _mm_shuffle_ps(scale, scale, 0);
-    _mm_storeu_ps((float*)&vec->unk20, _mm_mul_ps(scale, *(__m128*)&vec->unk20));
+    _mm_storeu_ps((float*)&vec->scaling, _mm_mul_ps(scale, *(__m128*)&vec->scaling));
     // swap in this's data pointer with a refcount handoff
     bhkCompressedMeshShapeData* oldData = dst->data;  // src: GUESS (medium) previous data on destination
     bhkCompressedMeshShapeData* newData = this->data;  // src: GUESS (medium) data taken from this

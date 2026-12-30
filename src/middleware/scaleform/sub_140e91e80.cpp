@@ -9,30 +9,30 @@
 namespace {
 // Struct_140e91e80_v9_el: the fields this code uses; src: SHAPE (1 accesses, class not known)
 struct Struct_140e91e80_v9_el {
-    unsigned char unk00[0x10];  // 00
+    unsigned char path[0x10];  // 00  src: GUESS (medium)
 };
 }
 
 namespace {
 // Struct_140e91e80_v16_el: the fields this code uses; src: SHAPE (2 accesses, class not known)
 struct Struct_140e91e80_v16_el {
-    float unk00;                        // 00
-    float unk04;                        // 04
+    float x;                        // 00  src: GUESS (medium)
+    float y;                        // 04  src: GUESS (medium)
 };
 }
 
 namespace {
 // Struct_140e91e80_v17_el: the fields this code uses; src: SHAPE (2 accesses, class not known)
 struct Struct_140e91e80_v17_el {
-    float unk00;                        // 00
-    float unk04;                        // 04
+    float x;                        // 00  src: GUESS (medium)
+    float y;                        // 04  src: GUESS (medium)
 };
 }
 
 namespace {
 // Struct_140e91e80_v41_el: the fields this code uses; src: SHAPE (1 accesses, class not known)
 struct Struct_140e91e80_v41_el {
-    unsigned char unk00[0x8];  // 00
+    unsigned char vertex[0x8];  // 00  src: GUESS (medium)
 };
 }
 
@@ -68,8 +68,8 @@ extern "C" void sub_140e91e80(Struct_140e8db10* tessellator /* src: GUESS (mediu
                 char* curPage = vp[(unsigned)i >> 10];
 
                 float base = tessellator->minX;
-                unsigned a = (unsigned)(long long)((((Struct_140e91e80_v16_el*)prevPage)[prevSlot].unk00 - base) * scaleX + 0.5f);
-                unsigned b = (unsigned)(long long)((((Struct_140e91e80_v17_el*)curPage)[curSlot].unk00 - base) * scaleX + 0.5f);
+                unsigned a = (unsigned)(long long)((((Struct_140e91e80_v16_el*)prevPage)[prevSlot].x - base) * scaleX + 0.5f);
+                unsigned b = (unsigned)(long long)((((Struct_140e91e80_v17_el*)curPage)[curSlot].x - base) * scaleX + 0.5f);
                 unsigned lo = a, hi = a;
                 if (a <= b) {
                     hi = b;
@@ -81,8 +81,8 @@ extern "C" void sub_140e91e80(Struct_140e8db10* tessellator /* src: GUESS (mediu
                 for (; lo < hi; ++lo) ++((unsigned*)tessellator->crossingsAlongX)[lo];
 
                 float base2 = tessellator->minY;
-                unsigned c = (unsigned)(long long)((((Struct_140e91e80_v16_el*)prevPage)[prevSlot].unk04 - base2) * scaleY + 0.5f);
-                unsigned d = (unsigned)(long long)((((Struct_140e91e80_v17_el*)curPage)[curSlot].unk04 - base2) * scaleY + 0.5f);
+                unsigned c = (unsigned)(long long)((((Struct_140e91e80_v16_el*)prevPage)[prevSlot].y - base2) * scaleY + 0.5f);
+                unsigned d = (unsigned)(long long)((((Struct_140e91e80_v17_el*)curPage)[curSlot].y - base2) * scaleY + 0.5f);
                 unsigned lo2, hi2;
                 if (c <= d) {
                     hi2 = d;

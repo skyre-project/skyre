@@ -5,7 +5,7 @@ namespace {
 // Struct_141254700_a3: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_141254700_a3 {
     unsigned char _pad_0[0x38];
-    char* unk38;  // 38
+    char* callbackImpl;  // 38  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_141254700_a3) == 0x40, "Struct_141254700_a3 layout");
 }
@@ -21,17 +21,17 @@ extern "C" long long sub_141254700(char* self /* src: GUESS (medium) */, long lo
         typedef volatile long long v10_ff_t;
         v10_ff_t& callbackResult = *reinterpret_cast<v10_ff_t*>(v9_ff + 0x38);
         callbackResult = 0;
-        char* obj = callbackHolder->unk38;
+        char* obj = callbackHolder->callbackImpl;
         if (obj) {
             callbackResult = (*(long long (**)(void*, void*))(*(char**)obj))(obj, resultBuffer);
         }
         status = BSPlatform_Mods_DeleteReleaseNote(releaseId, resultBuffer);
     }
-    char* o = callbackHolder->unk38;
+    char* o = callbackHolder->callbackImpl;
     if (o) {
         void** vt = *(void***)o;
         ((void (*)(void*, bool))vt[4])(o, o != (char*)callbackHolder);
-        callbackHolder->unk38 = 0;
+        callbackHolder->callbackImpl = 0;
     }
     return status;
 }

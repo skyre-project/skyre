@@ -25,13 +25,13 @@ namespace {
 struct Struct_140acaec0_self {
     void* unk00;  // 00
     unsigned char _pad_8[0x38];
-    void* unk40;  // 40
+    void* cachedResult;  // 40  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_140acaec0_self) == 0x48, "Struct_140acaec0_self layout");
 }
 
 extern "C" void* sub_140acaec0(Struct_140acaec0_self* self) {
-    Struct_140acaec0_result* result = (Struct_140acaec0_result*)self->unk40;
+    Struct_140acaec0_result* result = (Struct_140acaec0_result*)self->cachedResult;
     if (!result) {
         Struct_140acaec0_base* base = (Struct_140acaec0_base*)self->unk00;
         result = (Struct_140acaec0_result*)base->unk78;

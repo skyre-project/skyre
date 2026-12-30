@@ -7,9 +7,9 @@ namespace {
 // Struct_140447bb0_owner: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
 struct Struct_140447bb0_owner {
     unsigned char _pad_0[0xC];
-    unsigned int unk0C;  // 0C
+    unsigned int capacity;  // 0C  src: GUESS (medium)
     unsigned char _pad_10[0x8];
-    void* unk18;  // 18
+    void* sentinel;  // 18  src: GUESS (medium)
     unsigned char _pad_20[0x180];
     void* bucketTable;  // 1A0  src: GUESS (low)
 };
@@ -19,8 +19,8 @@ static_assert(sizeof(Struct_140447bb0_owner) == 0x1A8, "Struct_140447bb0_owner l
 namespace {
 // Struct_140447bb0_node: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
 struct Struct_140447bb0_node {
-    unsigned long long unk00;           // 00
-    unsigned long long unk08;           // 08
+    unsigned long long key;           // 00  src: GUESS (medium)
+    unsigned long long factory;           // 08  src: GUESS (medium)
     unsigned long long next;           // 10  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_140447bb0_node) == 0x18, "Struct_140447bb0_node layout");
@@ -46,15 +46,15 @@ extern "C" IAIWorldLocation* /* src: FO4_PDB */ sub_140447bb0(BGSLoadGameBuffer*
         BSCRC32_CRC_8Bytes(&hashLow, keyGuard.v);
         char* bucketTable = (char*)owner->bucketTable;  // src: GUESS (medium) bucket array base
         if (bucketTable) {
-            unsigned long long bucketIdx = (owner->unk0C - 1u) & hashLow;  // src: GUESS (medium) masked bucket index
+            unsigned long long bucketIdx = (owner->capacity - 1u) & hashLow;  // src: GUESS (medium) masked bucket index
             Struct_140447bb0_node* node = (Struct_140447bb0_node*)(bucketTable + bucketIdx * 24);  // src: GUESS (medium) current bucket node
             if (node->next) {
-                while (node->unk00 != keyGuard.v) {
+                while (node->key != keyGuard.v) {
                     node = (Struct_140447bb0_node*)node->next;
-                    if ((unsigned long long*)node == (unsigned long long*)owner->unk18)
+                    if ((unsigned long long*)node == (unsigned long long*)owner->sentinel)
                         goto done;
                 }
-                char* entry = (char*)node->unk08;  // src: GUESS (medium) matching entry
+                char* entry = (char*)node->factory;  // src: GUESS (medium) matching entry
                 if (entry)
                     result = (IAIWorldLocation*)(*(char* (**)(char*))(*(char**)entry + 8))(entry);
             }

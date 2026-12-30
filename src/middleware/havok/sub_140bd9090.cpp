@@ -8,8 +8,8 @@
 namespace {
 // Struct_140bd9090_a1: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
 struct Struct_140bd9090_a1 {
-    unsigned long long unk00;           // 00
-    char unk08;                         // 08
+    unsigned long long allocation;           // 00  src: GUESS (medium)
+    char isBorrowed;                         // 08  src: GUESS (low)
     unsigned char _pad_9[0x7];
 };
 static_assert(sizeof(Struct_140bd9090_a1) == 0x10, "Struct_140bd9090_a1 layout");
@@ -22,15 +22,15 @@ extern "C" int DAT_14369ac98;
 
 extern "C" void sub_140bd9090(Struct_140bd9090_a1* self /* src: GUESS (high) */) {
     try {
-        if (self->unk08) {
-            self->unk00 = 0;
+        if (self->isBorrowed) {
+            self->allocation = 0;
             return;
         }
         if (MemoryManager_Instance_uiinitFence != 2)
             ((MemoryManager*)MemoryManager_Instance_cbuffer)->OneTimeInit(&MemoryManager_Instance_uiinitFence);
         ScrapHeap* v2 = (ScrapHeap*)MemoryManager_GetThreadScrapHeap_dd7e0(MemoryManager_Instance_cbuffer, nullptr);
-        v2->Deallocate(self->unk00);
-        self->unk00 = 0;
+        v2->Deallocate(self->allocation);
+        self->allocation = 0;
     } catch (...) {
         throw;
     }

@@ -28,8 +28,8 @@ namespace {
 // Struct_1405c4fb0_held: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_1405c4fb0_held {
     unsigned char _pad_0[0x20];
-    Struct_1405c4fb0_unk20* unk20;      // 20
-    unsigned char unk28[0x8];           // 28  src: SHAPE (embedded object: address only)
+    Struct_1405c4fb0_unk20* handleRefObject;      // 20  src: GUESS (low)
+    unsigned char refCount[0x8];           // 28  src: SHAPE (embedded object: address only); name src: GUESS (medium)
 };
 static_assert(sizeof(Struct_1405c4fb0_held) == 0x30, "Struct_1405c4fb0_held layout");
 }
@@ -80,9 +80,9 @@ void CommandSummonedEffect::Start() {
         ret = Actor_TransferCommandedActor(target, refObj);  // src: GUESS (low)
         if (held) {
             // Release the refcounted object returned by the handle lookup.
-            ret = (unsigned)_InterlockedDecrement((volatile long*)&held->unk28);
+            ret = (unsigned)_InterlockedDecrement((volatile long*)&held->refCount);
             if ((ret & 0x3FF) == 0)
-                return (void)(((long long (*)(void*))(*(const NiRefObject_vtbl**)&held->unk20)->DeleteThis)(&held->unk20));
+                return (void)(((long long (*)(void*))(*(const NiRefObject_vtbl**)&held->handleRefObject)->DeleteThis)(&held->handleRefObject));
         }
     } catch (...) {
         throw;

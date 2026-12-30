@@ -18,7 +18,7 @@ static_assert(sizeof(Struct_140fd5c30_ctx) == 0x8, "Struct_140fd5c30_ctx layout"
 namespace {
 // Struct_140fd5c30_outRef: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_140fd5c30_outRef {
-    void* unk00;  // 00
+    void* texture;  // 00  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_140fd5c30_outRef) == 0x8, "Struct_140fd5c30_outRef layout");
 }
@@ -47,10 +47,10 @@ extern "C" void sub_140fd5c30(void** holder /* src: GUESS (low) */, long long ha
         BSFixedString_Release(&resolved);
     }
     NiSourceTexture* result = NiSourceTexture_Create_f3980(holder, handle, g_NiSourceTexture_Create_f3b40_double, 1, *((char*)ctx->unk06));  // src: GUESS (medium)
-    long long* old = (long long*)outRef->unk00;  // src: GUESS (medium)
+    long long* old = (long long*)outRef->texture;  // src: GUESS (medium)
     if (old != (long long*)result) {
         if (result != 0) _InterlockedIncrement((volatile long*)&result->_refCount);
-        outRef->unk00 = result;
+        outRef->texture = result;
         ReleaseV1((char*)old);
     }
 }

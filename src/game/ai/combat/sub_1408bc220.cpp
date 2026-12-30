@@ -13,7 +13,7 @@ static_assert(sizeof(Struct_1408bc220_owner_unk00) == 0x18, "Struct_1408bc220_ow
 namespace {
 // Struct_1408bc220_owner: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_1408bc220_owner {
-    Struct_1408bc220_owner_unk00* unk00;  // 00
+    Struct_1408bc220_owner_unk00* path;  // 00  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_1408bc220_owner) == 0x8, "Struct_1408bc220_owner layout");
 }
@@ -30,8 +30,8 @@ extern "C" __declspec(thread) void* combat_tls6a0;  // the CombatBehaviorThread 
 
 // body: MUDCRAB (unmapped/support/FreeFunction_8bc220.cpp)
 extern "C" void sub_1408bc220(Struct_1408bc220_owner* owner /* src: GUESS (low) */) {
-    CombatPath_Update(owner->unk00);
-    int objType = owner->unk00->unk14;  // src: GUESS (medium)
+    CombatPath_Update(owner->path);
+    int objType = owner->path->unk14;  // src: GUESS (medium)
     if (objType == 5) {
         // Thread-local slot holds the combat behaviour thread at +0x6a0.
         Opaque_1408bc220_thread* thread = (Opaque_1408bc220_thread*)(char*)combat_tls6a0;  // src: GUESS (medium)

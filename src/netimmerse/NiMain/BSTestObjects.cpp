@@ -38,7 +38,7 @@ namespace {
 // Struct_140ff1ba0_oldProp: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_140ff1ba0_oldProp {
     void* unk00;                        // 00
-    unsigned char unk08[0x8];           // 08  src: SHAPE (embedded object: address only)
+    unsigned char refCount[0x8];           // 08  src: SHAPE (embedded object: address only); name src: GUESS (medium)
 };
 static_assert(sizeof(Struct_140ff1ba0_oldProp) == 0x10, "Struct_140ff1ba0_oldProp layout");
 }
@@ -236,11 +236,11 @@ void* BSTestObjects::CreateBox(const float* scale /* src: GUESS (medium) */, voi
     Struct_140ff1ba0_oldProp* oldProp = geom->prop;
     if (oldProp != prop) {
         if (prop) {
-            _InterlockedIncrement((volatile long*)&prop->unk08);
+            _InterlockedIncrement((volatile long*)&prop->refCount);
         }
         geom->prop = prop;
         if (oldProp) {
-            if (_InterlockedExchangeAdd((volatile long*)&oldProp->unk08, -1) == 1) {
+            if (_InterlockedExchangeAdd((volatile long*)&oldProp->refCount, -1) == 1) {
                 typedef void(__fastcall * DeleteThisFn)(void*);
                 ((DeleteThisFn)(*(const NiRefObject_vtbl**)oldProp)->DeleteThis)(oldProp);
             }

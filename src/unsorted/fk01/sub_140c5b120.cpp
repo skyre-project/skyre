@@ -6,7 +6,7 @@
 namespace {
 // Struct_140c5b120_a1: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_140c5b120_a1 {
-    void* unk00;  // 00
+    void* heldRef;  // 00  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_140c5b120_a1) == 0x8, "Struct_140c5b120_a1 layout");
 }
@@ -16,17 +16,17 @@ namespace {
 struct Struct_140c5b120_p {
     unsigned long long unk00;  // 00
     unsigned char _pad_8[0x2];
-    unsigned short unk0A;               // 0A
-    unsigned int unk0C;                 // 0C
+    unsigned short useCount;               // 0A  src: GUESS (low)
+    unsigned int refCount;                 // 0C  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_140c5b120_p) == 0x10, "Struct_140c5b120_p layout");
 }
 
 extern "C" void sub_140c5b120(Struct_140c5b120_a1* owner /* src: GUESS (medium) */) {
-    Struct_140c5b120_p* p = (Struct_140c5b120_p*)owner->unk00;
+    Struct_140c5b120_p* p = (Struct_140c5b120_p*)owner->heldRef;
     if (p) {
-        --p->unk0A;
-        if (--p->unk0C == 0) {
+        --p->useCount;
+        if (--p->refCount == 0) {
             ((PolymorphicObject*)p)->DeletingDtor(1);
         }
     }

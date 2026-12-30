@@ -5,8 +5,8 @@ namespace {
 // Struct_141418510_old: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_141418510_old {
     char* unk00;                        // 00
-    unsigned char unk08[0x4];           // 08  src: SHAPE (embedded object: address only)
-    int unk0C;                          // 0C
+    unsigned char useCount[0x4];           // 08  src: SHAPE (embedded object: address only); name src: GUESS (medium)
+    int weakCount;                          // 0C  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_141418510_old) == 0x10, "Struct_141418510_old layout");
 }
@@ -21,11 +21,11 @@ extern "C" __int64 sub_141418510(__int64* self /* src: GUESS (high) */, unsigned
     self[1] = v[1];
     result = v[1];
     if (old) {
-        long r = _InterlockedExchangeAdd((volatile long*)&old->unk08, -1);
+        long r = _InterlockedExchangeAdd((volatile long*)&old->useCount, -1);
         result = (unsigned int)r;
         if (r == 1) {
             result = (*(__int64 (**)(void*))(old->unk00))(old);
-            if (_InterlockedExchangeAdd((volatile long*)&old->unk0C, -1) == 1)
+            if (_InterlockedExchangeAdd((volatile long*)&old->weakCount, -1) == 1)
                 return (*(__int64 (**)(void*))(old->unk00 + 8))(old);
         }
     }

@@ -18,8 +18,8 @@ struct Struct_140ab19d0_p {
     unsigned char _pad_0[0x8];
     Struct_140ab19d0_p* next;  // 08  src: GUESS (medium)
     unsigned char _pad_10[0x18];
-    Struct_140ab19d0_unk28_el* unk28;   // 28
-    int unk30;                          // 30
+    Struct_140ab19d0_unk28_el* declaredMembers;   // 28  src: GUESS (medium)
+    int memberCount;                          // 30  src: GUESS (medium)
     unsigned char _pad_34[0x4];
 };
 static_assert(sizeof(Struct_140ab19d0_p) == 0x38, "Struct_140ab19d0_p layout");
@@ -30,10 +30,10 @@ extern "C" void* sub_140ab19d0(Struct_140ab19d0_p* self, int idx) {
     Struct_140ab19d0_p* p = self;
     if (p) {
         do {
-            idx += p->unk30;
-            if (idx >= 0) return (p->unk28)[(long long)idx].unk00;
+            idx += p->memberCount;
+            if (idx >= 0) return (p->declaredMembers)[(long long)idx].unk00;
             p = p->next;
         } while (p);
     }
-    return self->unk28;
+    return self->declaredMembers;
 }

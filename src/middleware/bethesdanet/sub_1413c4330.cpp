@@ -9,10 +9,10 @@ extern "C" void bnet_Request_dtor_283c0(char* self);  // 1413283c0
 extern "C" void sub_1413c4330(Struct_14134b620* self) {
     self->unk00 = bnet_Account_UpgradeAnonymousRequest_Base_vftable;
     try {
-        void (*f)(void*) = *(void (**)(void*))(&self->releaseFunction);
+        void (*f)(void*) = *(void (**)(void*))(&self->callbackDeleter);
         if (f)
-            f(self->ownedResource);
-        self->ownedResource = 0;
+            f(self->callback);
+        self->callback = 0;
         bnet_TextBuffers_Clear((void**)&self->textBuffers);
     } catch (...) {
         throw;

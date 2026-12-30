@@ -18,7 +18,7 @@ namespace {
 // Struct_141143b80_v3: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_141143b80_v3 {
     unsigned char _pad_0[0x8];
-    unsigned short unk08;  // 08
+    unsigned short memSize;  // 08  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_141143b80_v3) == 0xA, "Struct_141143b80_v3 layout");
 }
@@ -27,7 +27,7 @@ namespace {
 // Struct_141143b80_a1: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
 struct Struct_141143b80_a1 {
     unsigned char _pad_0[0x20];
-    int unk20;  // 20
+    int vertexCount;  // 20  src: GUESS (medium)
     unsigned char _pad_24[0xDC];
     void* hull;  // 100  src: GUESS (low)
 };
@@ -60,7 +60,7 @@ extern "C" char sub_141143b80(Struct_141143b80_a1* mesh /* src: GUESS (medium) *
     unsigned char config[16];
 
     hkgpMesh_invalidateConvexHull((char*)mesh);
-    if (mesh->unk20 <= 3)
+    if (mesh->vertexCount <= 3)
         return 1;
 
     hkgpConvexHull_BuildConfig_ctor(config);
@@ -69,7 +69,7 @@ extern "C" char sub_141143b80(Struct_141143b80_a1* mesh /* src: GUESS (medium) *
     hkMemoryRouter* tv = (hkMemoryRouter*)TlsGetValue(hkMemoryRouter_s_memoryRouter);
     hkMemoryAllocator* obj = tv->heap;
     Struct_141143b80_v3* hullObj = (Struct_141143b80_v3*)obj->blockAlloc(0x28);
-    hullObj->unk08 = 0x28;
+    hullObj->memSize = 0x28;
     mesh->hull = hkgpConvexHull_ctor(hullObj);
 
     posData = 0;

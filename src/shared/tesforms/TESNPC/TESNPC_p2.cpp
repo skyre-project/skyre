@@ -119,7 +119,7 @@ namespace {
 // Struct_1403c7b10_faceData: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_1403c7b10_faceData {
     unsigned char _pad_0[0x4C];
-    unsigned char unk4C[0x4];  // 4C  src: SHAPE (embedded object: address only)
+    unsigned char presets[0x4];  // 4C  src: SHAPE (embedded object: address only); name src: GUESS (medium)
 };
 static_assert(sizeof(Struct_1403c7b10_faceData) == 0x50, "Struct_1403c7b10_faceData layout");
 }
@@ -128,9 +128,9 @@ namespace {
 // Struct_1403c7b10_newRace: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_1403c7b10_newRace {
     unsigned char _pad_0[0x90];
-    void* unk90;  // 90
+    void* attackDataMap;  // 90  src: GUESS (medium)
     unsigned char _pad_98[0x70];
-    unsigned int unk108;  // 108
+    unsigned int raceFlags;  // 108  src: GUESS (medium)
     unsigned char _pad_10C[0x4];
 };
 static_assert(sizeof(Struct_1403c7b10_newRace) == 0x110, "Struct_1403c7b10_newRace layout");
@@ -512,7 +512,7 @@ namespace {
 // Struct_1403c36c0_owner: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_1403c36c0_owner {
     unsigned char _pad_0[0xB8];
-    unsigned char unkB8[0x8];  // B8  src: SHAPE (embedded object: address only)
+    unsigned char morphModel[0x8];  // B8  src: SHAPE (embedded object: address only); name src: GUESS (medium)
 };
 static_assert(sizeof(Struct_1403c36c0_owner) == 0xC0, "Struct_1403c36c0_owner layout");
 }
@@ -520,7 +520,7 @@ namespace {
 // Struct_1403c36c0_unk18: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_1403c36c0_unk18 {
     unsigned char _pad_0[0x28];
-    char* unk28;  // 28
+    char* geometryData;  // 28  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_1403c36c0_unk18) == 0x30, "Struct_1403c36c0_unk18 layout");
 }
@@ -528,7 +528,7 @@ namespace {
 // Struct_1403c36c0_geomData: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_1403c36c0_geomData {
     unsigned char _pad_0[0x58];
-    void* unk58;  // 58
+    void* morphData;  // 58  src: GUESS (low)
 };
 static_assert(sizeof(Struct_1403c36c0_geomData) == 0x60, "Struct_1403c36c0_geomData layout");
 }
@@ -954,7 +954,7 @@ namespace {
 // Struct_1403c6bd0_comp: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_1403c6bd0_comp {
     unsigned char _pad_0[0x14];
-    unsigned char unk14[0x4];  // 14  src: SHAPE (embedded object: address only)
+    unsigned char formID[0x4];  // 14  src: SHAPE (embedded object: address only); name src: GUESS (medium)
 };
 static_assert(sizeof(Struct_1403c6bd0_comp) == 0x18, "Struct_1403c6bd0_comp layout");
 }
@@ -962,7 +962,7 @@ namespace {
 // Struct_1403c6bd0_race: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_1403c6bd0_race {
     unsigned char _pad_0[0x14];
-    unsigned char unk14[0x4];  // 14  src: SHAPE (embedded object: address only)
+    unsigned char formID[0x4];  // 14  src: SHAPE (embedded object: address only); name src: GUESS (low) (field of TESRace)
 };
 static_assert(sizeof(Struct_1403c6bd0_race) == 0x18, "Struct_1403c6bd0_race layout");
 }
@@ -979,9 +979,9 @@ namespace {
 // Struct_1403c6bd0_part: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
 struct Struct_1403c6bd0_part {
     unsigned char _pad_0[0x14];
-    unsigned int unk14;  // 14
+    unsigned int formID;  // 14  src: GUESS (low) (field of BGSHeadPart)
     unsigned char _pad_18[0x50];
-    unsigned char unk68;  // 68
+    unsigned char flags;  // 68  src: GUESS (low) (field of BGSHeadPart)
     unsigned char _pad_69[0x7];
 };
 static_assert(sizeof(Struct_1403c6bd0_part) == 0x70, "Struct_1403c6bd0_part layout");
@@ -1747,7 +1747,7 @@ void TESNPC::LoadGame(BGSLoadFormBuffer* buf /* src: GUESS (high) */) {
             }
             buf->LoadDataEndian(&nInts, 4);
             for (unsigned int k = 0; k < nInts; ++k) {
-                buf->LoadDataEndian((char*)((Struct_1403c7b10_faceData*)this->faceData)->unk4C + 4ULL * k, 4);
+                buf->LoadDataEndian((char*)((Struct_1403c7b10_faceData*)this->faceData)->presets + 4ULL * k, 4);
             }
         }
     }
@@ -1763,12 +1763,12 @@ void TESNPC::LoadGame(BGSLoadFormBuffer* buf /* src: GUESS (high) */) {
     }
 
     if (newRace) {
-        if (newRace->unk108 & 0xc000000) {
+        if (newRace->raceFlags & 0xc000000) {
             TESNPC_SwitchRace(this, newRace);
         } else {
             TESRace* oldRace = this->race;
             if (oldRace && oldRace->attackDataMap == this->attackDataMap) {
-                BGSAttackDataForm_SetAttackDataMap(&(*(void**)&static_cast<BGSAttackDataForm&>(*this)), newRace->unk90);
+                BGSAttackDataForm_SetAttackDataMap(&(*(void**)&static_cast<BGSAttackDataForm&>(*this)), newRace->attackDataMap);
             }
             *(char**)&this->race = (char*)newRace;
         }
@@ -1821,7 +1821,7 @@ void TESNPC::PrepareHeadGeometry(NiObject* object /* src: GUESS (medium) */, BGS
     }
 
     if (((self->actorData.actorBaseFlags >> 20) & 1) == 0) {
-        char* ownerSub = (char*)((Struct_1403c36c0_owner*)owner)->unkB8;  // src: GUESS (low)
+        char* ownerSub = (char*)((Struct_1403c36c0_owner*)owner)->morphModel;  // src: GUESS (low)
         if (ownerSub) {
             const char* name = ((TESModel*)ownerSub)->GetModel();  // src: GUESS (medium)
             BSFaceGenUtils_LoadFaceGenMorphData(morphData, name, flag);
@@ -1829,11 +1829,11 @@ void TESNPC::PrepareHeadGeometry(NiObject* object /* src: GUESS (medium) */, BGS
         Struct_1403c36c0* geomSlot = morphData->tri;  // src: GUESS (low)
         if (geomSlot) {
             if ((((geomSlot->unk0C & 0x70000000u) + 0xD0000000u) & 0xEFFFFFFFu) == 0) {
-                Struct_1403c36c0_geomData* geomData = (Struct_1403c36c0_geomData*)((Struct_1403c36c0_unk18*)morphData->tri)->unk28;  // src: GUESS (low)
-                if (geomData && geomData->unk58) {
+                Struct_1403c36c0_geomData* geomData = (Struct_1403c36c0_geomData*)((Struct_1403c36c0_unk18*)morphData->tri)->geometryData;  // src: GUESS (low)
+                if (geomData && geomData->morphData) {
                     BSFaceGenBaseMorphExtraData* mem3 = (BSFaceGenBaseMorphExtraData*)MMAlloc_1403c36c0(0x28);
                     BSFaceGenBaseMorphExtraData* cloned = mem3  // src: GUESS (low)
-                                                              ? mem3->Construct((BSDynamicTriShape*)morphData->model, ((Struct_1403c36c0_unk18*)morphData->tri)->unk28 + 0x10)
+                                                              ? mem3->Construct((BSDynamicTriShape*)morphData->model, ((Struct_1403c36c0_unk18*)morphData->tri)->geometryData + 0x10)
                                                               : nullptr;
                     if (cloned)
                         NiObjectNET_AddExtraData_ead40((long long)object, (long long*)cloned);
@@ -2301,7 +2301,7 @@ void TESNPC::ExportChargenData(const char* filePath /* src: GUESS (medium) */) {
 
     Struct_1403c6bd0_race* race = (Struct_1403c6bd0_race*)*reinterpret_cast<char**>((char*)&playerNpc->race);
     unsigned int idx = 0;
-    unsigned int raceId = race ? *(unsigned int*)&race->unk14 : 0;
+    unsigned int raceId = race ? *(unsigned int*)&race->formID : 0;
     crt_sprintf_s_18990(Buffer, 0x100u, "Race:%08X\r\n", raceId);
     BSFile_WriteF((char*)fp, Buffer, strlen(Buffer));
 
@@ -2351,7 +2351,7 @@ void TESNPC::ExportChargenData(const char* filePath /* src: GUESS (medium) */) {
     BSFile_WriteF((char*)fp, Buffer, strlen(Buffer));
 
     Struct_1403c6bd0_comp* comp = (Struct_1403c6bd0_comp*)*reinterpret_cast<char**>((char*)&g_pPlayer->complexion);
-    unsigned int compId = comp ? *(unsigned int*)&comp->unk14 : 0;
+    unsigned int compId = comp ? *(unsigned int*)&comp->formID : 0;
     crt_sprintf_s_18990(Buffer, 0x100u, "Complexion:%08X\r\n", compId);
     BSFile_WriteF((char*)fp, Buffer, strlen(Buffer));
 
@@ -2399,8 +2399,8 @@ after_lookup:
         char hpBuf[256];
         do {
             Struct_1403c6bd0_part* part = (Struct_1403c6bd0_part*)*headParts;
-            if (part && ((static_cast<int>((int8_t)part->unk68) >> 3) & 1) == 0) {
-                crt_sprintf_s_18990(hpBuf, 0x100u, "HeadPart:%08X\r\n", part->unk14);
+            if (part && ((static_cast<int>((int8_t)part->flags) >> 3) & 1) == 0) {
+                crt_sprintf_s_18990(hpBuf, 0x100u, "HeadPart:%08X\r\n", part->formID);
                 unsigned int len = strlen(hpBuf);
                 (*reinterpret_cast<void (**)(void*, char*, unsigned int)>(*reinterpret_cast<char**>(&file) + 0x90))(&file, hpBuf, len);
             }

@@ -37,7 +37,7 @@ namespace {
 // Struct_140488980_p: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_140488980_p {
     unsigned char _pad_0[0x10];
-    unsigned int unk10;  // 10
+    unsigned int formFlags;  // 10  src: GUESS (low) (field of TESObjectREFR)
 };
 static_assert(sizeof(Struct_140488980_p) == 0x14, "Struct_140488980_p layout");
 }
@@ -46,7 +46,7 @@ namespace {
 // Struct_140488980_p_2: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_140488980_p_2 {
     unsigned char _pad_0[0x1A];
-    unsigned char unk1A;  // 1A
+    unsigned char formType;  // 1A  src: GUESS (low) (field of TESObjectREFR)
 };
 static_assert(sizeof(Struct_140488980_p_2) == 0x1B, "Struct_140488980_p_2 layout");
 }
@@ -74,7 +74,7 @@ namespace {
 // Struct_140488980_pkgRef: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_140488980_pkgRef {
     unsigned char _pad_0[0x24];
-    unsigned int unk24;  // 24
+    unsigned int packFlags;  // 24  src: GUESS (low)
 };
 static_assert(sizeof(Struct_140488980_pkgRef) == 0x28, "Struct_140488980_pkgRef layout");
 }
@@ -533,7 +533,7 @@ void BGSProcedureTravelExecState::ProcessHigh(long long** actorCtx /* src: GUESS
             AIProcess_SetHigh_EvaluatePackageTimer((char*)aiProcess, 0.0f);
 
         Struct_140488980_pkgRef* pkgRef = (Struct_140488980_pkgRef*)(aiProcess->currentPackage.package ? ((char*)&aiProcess->currentPackage) : nullptr);  // src: GUESS (medium)
-        if (!this->doneClothesChange && pkgRef && (pkgRef->unk24 & 0x200000) != 0) {
+        if (!this->doneClothesChange && pkgRef && (pkgRef->packFlags & 0x200000) != 0) {
             this->doneClothesChange = 1;
             InventoryEntryData* mainWeapon = aiProcess->GetCurrentWeapon(false);
             if (mainWeapon) {
@@ -573,7 +573,7 @@ void BGSProcedureTravelExecState::ProcessHigh(long long** actorCtx /* src: GUESS
                 HandlePtr fallbackRef;
                 BSPointerHandleManagerInterface_GetSmartPointer(&targetHandleValue, &fallbackRef.p);
                 if (fallbackRef.p) {
-                    if ((((Struct_140488980_p*)fallbackRef.p)->unk10 & 0x2000) == 0) {
+                    if ((((Struct_140488980_p*)fallbackRef.p)->formFlags & 0x2000) == 0) {
                         if ((actor->actorState1.lifeState & 0x1C0000) == 0x80000)
                             actor->InitiateLandingPackage((TESObjectREFR*)fallbackRef.p, false, false);
                         else
@@ -666,7 +666,7 @@ void BGSProcedureTravelExecState::ProcessHigh(long long** actorCtx /* src: GUESS
                     BSPointerHandleManagerInterface_GetSmartPointer_7ed00(h, &lastSeenRef.p);
                     bool isTargetActor = false;
                     if (lastSeenRef.p) {
-                        Opaque_140488980_v52* targetCharacter = (Opaque_140488980_v52*)((((Struct_140488980_p_2*)lastSeenRef.p)->unk1A == 0x3E) ? lastSeenRef.p : nullptr);
+                        Opaque_140488980_v52* targetCharacter = (Opaque_140488980_v52*)((((Struct_140488980_p_2*)lastSeenRef.p)->formType == 0x3E) ? lastSeenRef.p : nullptr);
                         if (targetCharacter)
                             isTargetActor = true;
                     }

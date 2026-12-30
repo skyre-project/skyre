@@ -632,9 +632,9 @@ namespace {
 // Struct_1405cccf0_obj: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_1405cccf0_obj {
     unsigned char _pad_0[0x150];
-    void* unk150;  // 150
+    void* motion;  // 150  src: GUESS (low)
     unsigned char _pad_158[0x68];
-    unsigned char unk1C0[0x8];  // 1C0  src: SHAPE (embedded object: address only)
+    unsigned char position[0x8];  // 1C0  src: SHAPE (embedded object: address only); name src: GUESS (medium)
 };
 static_assert(sizeof(Struct_1405cccf0_obj) == 0x1C8, "Struct_1405cccf0_obj layout");
 }
@@ -653,7 +653,7 @@ namespace {
 // Struct_1405ccf00_iter: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
 struct Struct_1405ccf00_iter {
     void* effect;                        // 00  src: GUESS (low)
-    void* unk08;                        // 08
+    void* next;                        // 08  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_1405ccf00_iter) == 0x10, "Struct_1405ccf00_iter layout");
 }
@@ -1761,7 +1761,7 @@ void MagicCaster::ApplyKnockbackImpulse(void* obj__p, float* pt, Effect* effect 
     SKD_FN(1405cccf0);
     Struct_1405cccf0_obj* obj = (Struct_1405cccf0_obj*)obj__p;
     float scale = (fMagicUnitsPerFoot);
-    __m128 pos = _mm_loadu_ps((float*)&obj->unk1C0);
+    __m128 pos = _mm_loadu_ps((float*)&obj->position);
     float dy = _mm_cvtss_f32(_mm_shuffle_ps(pos, pos, 0x55)) * 69.99125f - pt[1];
     float dx = _mm_cvtss_f32(pos) * 69.99125f - pt[0];
     float dz = _mm_cvtss_f32(_mm_shuffle_ps(pos, pos, 0xaa)) * 69.99125f - pt[2];
@@ -1788,12 +1788,12 @@ void MagicCaster::ApplyKnockbackImpulse(void* obj__p, float* pt, Effect* effect 
         out[2] = (dz + 0.5f) * cap * 0.0142875f;
         out[0] = cap * dx * 0.0142875f;
         out[1] = cap * dy * 0.0142875f;
-        float s = bhkRigidBody_GetInverseMass(&obj->unk150);
+        float s = bhkRigidBody_GetInverseMass(&obj->motion);
         _mm_store_ps(out, _mm_mul_ps(_mm_load_ps(out), _mm_set1_ps(s)));
         // hkpEntity::Activate, called twice before the impulse is applied
         hkpEntity_Activate(obj);
         hkpEntity_Activate(obj);
-        ((void (*)(void*, void*))(((void**)obj->unk150))[0x98 / 8])(&obj->unk150, out);
+        ((void (*)(void*, void*))(((void**)obj->motion))[0x98 / 8])(&obj->motion, out);
     }
 }
 
@@ -1814,7 +1814,7 @@ bool MagicCaster::CheckWillKill(Actor* node, SpellItem* other) {
                 iter = (Struct_1405ccf00_iter*)((void** (*)(void*))((void**)listOwner->unk00)[0x38 / 8])(listOwner);
             }
             float totalMagnitude = 0.0f;  // src: GUESS (high) -- accumulates matching effect magnitudes
-            for (; iter && (iter->unk08 != 0 || iter->effect != 0); iter = (Struct_1405ccf00_iter*)iter->unk08) {
+            for (; iter && (iter->next != 0 || iter->effect != 0); iter = (Struct_1405ccf00_iter*)iter->next) {
                 ActiveEffect* effect = (ActiveEffect*)iter->effect;  // src: GUESS (medium) -- list entry
                 if (effect && (char*)effect->spell == (char*)other &&
                     *(int*)(ActiveEffect_QEffectSetting(effect) + 0xc4) == 0x18 &&

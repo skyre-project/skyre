@@ -10,7 +10,7 @@ namespace {
 // Struct_14041def0_container: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_14041def0_container {
     unsigned char _pad_0[0x8];
-    void* unk08;  // 08
+    void* entries;  // 08  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_14041def0_container) == 0x10, "Struct_14041def0_container layout");
 }
@@ -19,7 +19,7 @@ namespace {
 // Struct_14041def0_pivot: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_14041def0_pivot {
     unsigned char _pad_0[0x8];
-    float unk08;                        // 08
+    float secondaryKey;                        // 08  src: GUESS (medium)
     float pivotKey;                        // 0C  src: GUESS (low)
 };
 static_assert(sizeof(Struct_14041def0_pivot) == 0x10, "Struct_14041def0_pivot layout");
@@ -30,18 +30,18 @@ extern "C" void MemSwapViaTemp(void* a, void* b, void* c, unsigned int n);  // 1
 extern "C" unsigned sub_14041def0(Struct_14041def0_container* container /* src: GUESS (medium) */, Opaque_14041def0_unused* unused /* src: GUESS (low) */, unsigned lo /* src: GUESS (medium) */, unsigned hi /* src: GUESS (medium) */) {
     unsigned i = lo;  // src: GUESS (medium)
     unsigned j = hi;  // src: GUESS (medium)
-    char* base = (char*)container->unk08;  // src: GUESS (medium)
+    char* base = (char*)container->entries;  // src: GUESS (medium)
     size_t iTimes3 = 3 * (size_t)i;  // src: GUESS (medium) i*3, scaled by 8 later for 24-byte stride
     char tmp[56];  // src: GUESS (medium) swap scratch
     if (i < hi) {
         Struct_14041def0_pivot* pivot = (Struct_14041def0_pivot*)(base + 0x18 * (size_t)i);  // src: GUESS (medium)
         for (;;) {
-            base = (char*)container->unk08;
+            base = (char*)container->entries;
             float pivotKey = pivot->pivotKey;  // src: GUESS (medium)
             for (;;) {
                 float jKey = *(float*)(base + 0x18 * (size_t)j + 0xC);  // src: GUESS (low)
                 float* jRec = (float*)(base + 0x18 * (size_t)j);  // src: GUESS (low)
-                if (!(jKey == pivotKey ? pivot->unk08 < jRec[2] : jKey > pivotKey))
+                if (!(jKey == pivotKey ? pivot->secondaryKey < jRec[2] : jKey > pivotKey))
                     break;
                 if (i >= --j)
                     goto LABEL_9;
@@ -49,7 +49,7 @@ extern "C" unsigned sub_14041def0(Struct_14041def0_container* container /* src: 
             for (;;) {
                 float iKey = *(float*)(base + 0x18 * (size_t)i + 0xC);  // src: GUESS (low)
                 float* iRec = (float*)(base + 0x18 * (size_t)i);  // src: GUESS (low)
-                if (iKey == pivotKey ? pivot->unk08 < iRec[2] : iKey > pivotKey)
+                if (iKey == pivotKey ? pivot->secondaryKey < iRec[2] : iKey > pivotKey)
                     break;
                 i = i + 1;
                 if (i >= j)

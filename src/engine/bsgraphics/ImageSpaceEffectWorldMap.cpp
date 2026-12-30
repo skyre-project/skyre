@@ -15,7 +15,7 @@ namespace {
 // Struct_14156a510_BSGraphics_gRenderTargetManager: the fields this code uses; src: SHAPE (1 accesses, class not known)
 struct Struct_14156a510_BSGraphics_gRenderTargetManager {
     unsigned char _pad_0[0x4];
-    int unk04;  // 04
+    int height;  // 04  src: GUESS (medium)
 };
 }
 
@@ -23,8 +23,8 @@ namespace {
 // Struct_14156a510_data: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_14156a510_data {
     unsigned char _pad_0[0x8];
-    char* unk08;                        // 08
-    char* unk10;                        // 10
+    char* sourceTexture;                        // 08  src: GUESS (low)
+    char* depthTexture;                        // 10  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_14156a510_data) == 0x18, "Struct_14156a510_data layout");
 }
@@ -232,11 +232,11 @@ long long ImageSpaceEffectWorldMap::Setup(char* srcObj__p /* src: GUESS (low) */
 // Reconstructed sub_14156a510: initialises per-node sub-state via engine calls and returns true.
 char ImageSpaceEffectWorldMap::UpdateParams() {
     SKD_FN(14156a510);
-    char* textureSlot = ((Struct_14156a510_data*)this->effectTextures.data)->unk10;  // src: GUESS (low)
+    char* textureSlot = ((Struct_14156a510_data*)this->effectTextures.data)->depthTexture;  // src: GUESS (low)
     int handle = ((int (*)(char*))GetDepthStencilTarget_MAIN)(BSGraphics_gRenderTargetManager);  // src: GUESS (low)
     // Release the old texture handle before rebinding the new one.
     ImageSpaceTexture_SetTextureDepthBuffer(textureSlot, handle);
-    sub_141555120(((Struct_14156a510_data*)this->effectTextures.data)->unk08, 1);
+    sub_141555120(((Struct_14156a510_data*)this->effectTextures.data)->sourceTexture, 1);
     ImageSpaceShaderParam* params = (ImageSpaceShaderParam*)(*(char**)this->effectParams.data);  // src: GUESS (medium)
     NiCamera* camera = g_pNiCamera;  // src: GUESS (medium)
     // Frustum near/far feed the parameter block below.
@@ -248,7 +248,7 @@ char ImageSpaceEffectWorldMap::UpdateParams() {
     float half = *(float*)kFloat_0p5_copy3;  // src: GUESS (low)
     long long entryOffset = (long long)index * 0x1c;  // src: GUESS (medium)
     int dim0 = *(int*)(BSGraphics_gRenderTargetManager + entryOffset);  // src: GUESS (low)
-    int dim1 = ((Struct_14156a510_BSGraphics_gRenderTargetManager*)((char*)BSGraphics_gRenderTargetManager + entryOffset))->unk04;  // src: GUESS (low)
+    int dim1 = ((Struct_14156a510_BSGraphics_gRenderTargetManager*)((char*)BSGraphics_gRenderTargetManager + entryOffset))->height;  // src: GUESS (low)
     float scale1 = half / (float)(unsigned int)dim1;  // src: GUESS (low)
     float scale0 = half / (float)(unsigned int)dim0;  // src: GUESS (low)
     params->SetPixelConstant(2, scale0, scale1, 0.0f, 0.0f);

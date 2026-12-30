@@ -290,14 +290,14 @@ namespace {
 // Struct_1403b4970_found: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_1403b4970_found {
     unsigned char _pad_0[0x18];
-    unsigned char unk18[0x8];  // 18  src: SHAPE (embedded object: address only)
+    unsigned char insignia[0x8];  // 18  src: SHAPE (embedded object: address only); name src: GUESS (medium)
 };
 static_assert(sizeof(Struct_1403b4970_found) == 0x20, "Struct_1403b4970_found layout");
 }
 namespace {
 // Struct_1403b4970_node: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
 struct Struct_1403b4970_node {
-    long long unk00;                    // 00
+    long long rank;                    // 00  src: GUESS (medium)
     long long next;                    // 08  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_1403b4970_node) == 0x10, "Struct_1403b4970_node layout");
@@ -879,19 +879,19 @@ long long TESFaction::GetRankInsignia(int aiRank /* name src: FO4_PDB */) {
         return 0;
     do {
         next = node->next;
-        if (!next && !node->unk00)
+        if (!next && !node->rank)
             break;
         if (found)
             goto LABEL_9;
         if (i == aiRank)
-            found = (Struct_1403b4970_found*)node->unk00;
+            found = (Struct_1403b4970_found*)node->rank;
         ++i;
         node = (Struct_1403b4970_node*)node->next;
     } while (next);
     if (!found)
         return 0;
 LABEL_9: {
-    char* entry = (char*)&found->unk18;  // src: GUESS (low)
+    char* entry = (char*)&found->insignia;  // src: GUESS (low)
     if (!(unsigned int)BSFixedString_length(entry))
         return 0;
     return *(long long*)entry;

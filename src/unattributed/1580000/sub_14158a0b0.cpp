@@ -30,7 +30,7 @@ namespace {
 // Struct_14158a0b0_nullPtr: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_14158a0b0_nullPtr {
     unsigned char _pad_0[0x10];
-    Struct_14158a0b0_nullPtr* unk10;  // 10
+    Struct_14158a0b0_nullPtr* next;  // 10  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_14158a0b0_nullPtr) == 0x18, "Struct_14158a0b0_nullPtr layout");
 }

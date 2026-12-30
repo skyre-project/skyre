@@ -34,7 +34,7 @@ namespace {
 // Struct_1411d4e50_handle: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_1411d4e50_handle {
     char* unk00;                        // 00
-    int unk08;                          // 08
+    int refCount;                          // 08  src: GUESS (medium)
     unsigned char _pad_C[0x4];
 };
 static_assert(sizeof(Struct_1411d4e50_handle) == 0x10, "Struct_1411d4e50_handle layout");
@@ -44,7 +44,7 @@ namespace {
 // Struct_1411d4e50_handleRef: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_1411d4e50_handleRef {
     unsigned char _pad_0[0x8];
-    int unk08;  // 08
+    int refCount;  // 08  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_1411d4e50_handleRef) == 0xC, "Struct_1411d4e50_handleRef layout");
 }
@@ -231,16 +231,16 @@ void MovementPathManagerArbiter::SetStaticPathState(unsigned char key /* src: GU
         Opaque_1411d4e50_node* node = (Opaque_1411d4e50_node*)MemoryManager_Allocate_size_align_aligned(&MemoryManager_Instance_cbuffer, 0x18, 0, 0);  // src: GUESS (medium) (0x18-byte refcounted block)
         Struct_1411d4e50_handle* handle = (Struct_1411d4e50_handle*)(node ? MovementMessageSetStaticPath_ctor((char*)node, (char*)(uintptr_t)key) : 0);  // src: GUESS (medium)
         if (handle)
-            _InterlockedIncrement((volatile long*)&handle->unk08);
+            _InterlockedIncrement((volatile long*)&handle->refCount);
         Struct_1411d4e50_handleRef* handleRef = (Struct_1411d4e50_handleRef*)handle;  // src: GUESS (medium)
         if (handle)
-            _InterlockedIncrement((volatile long*)&handle->unk08);
+            _InterlockedIncrement((volatile long*)&handle->refCount);
         service->PostMessage(&handleRef);
         char* releasedRef = (char*)handleRef;  // src: GUESS (medium)
-        if (handleRef && _InterlockedExchangeAdd((volatile long*)&handleRef->unk08, -1) == 1)
+        if (handleRef && _InterlockedExchangeAdd((volatile long*)&handleRef->refCount, -1) == 1)
             ((PolymorphicObject*)releasedRef)->DeletingDtor(1);
         if (handle) {
-            if (_InterlockedExchangeAdd((volatile long*)&handle->unk08, -1) == 1)
+            if (_InterlockedExchangeAdd((volatile long*)&handle->refCount, -1) == 1)
                 ((PolymorphicObject*)handle)->DeletingDtor(1);
         }
     } catch (...) {

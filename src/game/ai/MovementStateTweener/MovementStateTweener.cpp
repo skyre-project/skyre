@@ -19,7 +19,7 @@
 namespace {
 // Struct_141233870_self_b: the fields this code uses; src: SHAPE (2 accesses, class not known)
 struct Struct_141233870_self_b {
-    char* unk00;  // 00
+    char* owner;  // 00  src: GUESS (medium)
 };
 }
 
@@ -93,7 +93,7 @@ namespace {
 // Struct_141233870_self: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_141233870_self {
     unsigned char _pad_0[0x8];
-    void* unk08;  // 08
+    void* registerInterface;  // 08  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_141233870_self) == 0x10, "Struct_141233870_self layout");
 }
@@ -302,13 +302,13 @@ void MovementStateTweener::DoGetEulerAngles(float* out /* src: GUESS (medium) */
 float MovementStateTweener::GetTweenDistance() {
     SKD_FN(141233870);
     Struct_141233870_self* self /* src: GUESS (medium) */ = (Struct_141233870_self*)this;
-    IMovementControllerRegisterInterface* child = (IMovementControllerRegisterInterface*)self->unk08;  // src: GUESS (low)
+    IMovementControllerRegisterInterface* child = (IMovementControllerRegisterInterface*)self->registerInterface;  // src: GUESS (low)
     char* lookup;  // src: GUESS (low)
     if (child)
         lookup = (char*)child->GetInterface_3(IMovementQueryTweener_TypeString);
     else
         lookup = 0;
-    IMovementState* owner = (IMovementState*)((Struct_141233870_self_b*)self)[-1].unk00;  // src: GUESS (low)
+    IMovementState* owner = (IMovementState*)((Struct_141233870_self_b*)self)[-1].owner;  // src: GUESS (low)
     if (lookup) {
         V3f pos;  // src: GUESS (medium)
         *(unsigned long long*)&pos = 0;
@@ -322,7 +322,7 @@ float MovementStateTweener::GetTweenDistance() {
         offset.z = g_HighProcessData_ctor_float_2;
         int outCount = 0;  // src: GUESS (low)
         ((IMovementQueryTweener*)lookup)->GetSpeeds(&offset, (float*)&outCount);
-        IMovementState* ownerRef = *(IMovementState**)&((Struct_141233870_self_b*)self)[-1].unk00;  // src: GUESS (low)
+        IMovementState* ownerRef = *(IMovementState**)&((Struct_141233870_self_b*)self)[-1].owner;  // src: GUESS (low)
         float scale = ownerRef->DoGetMovementSpeed();  // src: GUESS (medium)
         float dirX = NiPoint3_UNIT_Y;  // src: GUESS (low)
         float dirY = g_BSCubeMapCamera_SetFace_float_4;  // src: GUESS (low)

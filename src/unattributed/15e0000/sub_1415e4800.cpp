@@ -4,12 +4,12 @@
 namespace {
 // Struct_1415e4800_entry: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
 struct Struct_1415e4800_entry {
-    unsigned int unk00;  // 00
+    unsigned int key;  // 00  src: GUESS (medium)
     unsigned char _pad_4[0x4];
-    unsigned char unk08[0x38];          // 08
+    unsigned char functorStorage[0x38];          // 08  src: GUESS (medium)
     void* ownedObj;                        // 40  src: GUESS (low)
     unsigned char _pad_48[0x8];
-    void* unk50;                        // 50
+    void* ownerSlot;                        // 50  src: GUESS (low)
     void* nextEntry;                        // 58  src: GUESS (low)
 };
 static_assert(sizeof(Struct_1415e4800_entry) == 0x60, "Struct_1415e4800_entry layout");
@@ -27,12 +27,12 @@ extern "C" __int64 sub_1415e4800(unsigned* id /* src: GUESS (low) */) {
         char** table = (char**)g_pEntry_3;  // src: GUESS (medium) (array of entry pointers)
         for (;;) {
             entry = (Struct_1415e4800_entry*)table[tableIdx];
-            if (*id == entry->unk00) break;
+            if (*id == entry->key) break;
             tableIdx++;
             if (tableIdx >= count) return count;
         }
         Struct_1415e4800_entry* prevEntry = 0;  // src: GUESS (medium) (predecessor in chain)
-        while ((unsigned int*)entry->unk50 != id) {
+        while ((unsigned int*)entry->ownerSlot != id) {
             prevEntry = entry;
             entry = (Struct_1415e4800_entry*)entry->nextEntry;
             if (!entry) return count;
@@ -54,7 +54,7 @@ extern "C" __int64 sub_1415e4800(unsigned* id /* src: GUESS (low) */) {
         entry->nextEntry = 0;
         char* ownedObj = (char*)entry->ownedObj;  // src: GUESS (low) (owned sub-object)
         if (ownedObj) {
-            bool freeFlag = ownedObj != (char*)&entry->unk08;  // src: GUESS (low) (whether object is embedded in entry)
+            bool freeFlag = ownedObj != (char*)&entry->functorStorage;  // src: GUESS (low) (whether object is embedded in entry)
             (*(void (**)(void*, bool))(*(char**)ownedObj + 0x20))(ownedObj, freeFlag);
             entry->ownedObj = 0;
         }

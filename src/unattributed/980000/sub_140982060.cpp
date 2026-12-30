@@ -7,7 +7,7 @@ namespace {
 // Struct_140982060_newPtr: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_140982060_newPtr {
     unsigned char _pad_0[0x8];
-    unsigned char unk08[0x8];  // 08  src: SHAPE (embedded object: address only)
+    unsigned char refCount[0x8];  // 08  src: SHAPE (embedded object: address only); name src: GUESS (medium)
 };
 static_assert(sizeof(Struct_140982060_newPtr) == 0x10, "Struct_140982060_newPtr layout");
 }
@@ -17,7 +17,7 @@ namespace {
 struct Struct_140982060_oldPtr {
     int unk00;  // 00
     unsigned char _pad_4[0x4];
-    int unk08;  // 08
+    int refCount;  // 08  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_140982060_oldPtr) == 0xC, "Struct_140982060_oldPtr layout");
 }
@@ -26,9 +26,9 @@ extern "C" volatile signed __int32** sub_140982060(volatile signed __int32** slo
     volatile Struct_140982060_oldPtr* oldPtr = (Struct_140982060_oldPtr*)*slot;  // src: GUESS (medium)
     if (&oldPtr->unk00 != newPtr) {
         if (newPtr)
-            _InterlockedIncrement((volatile long*)((Struct_140982060_newPtr*)newPtr)->unk08);
+            _InterlockedIncrement((volatile long*)((Struct_140982060_newPtr*)newPtr)->refCount);
         *slot = newPtr;
-        if (oldPtr && _InterlockedExchangeAdd((volatile long*)&oldPtr->unk08, -1) == 1)
+        if (oldPtr && _InterlockedExchangeAdd((volatile long*)&oldPtr->refCount, -1) == 1)
             ((NiRefObject*)oldPtr)->DeleteThis();
     }
     return slot;  // src: GUESS (low)

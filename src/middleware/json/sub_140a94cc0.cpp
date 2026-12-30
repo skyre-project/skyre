@@ -10,8 +10,8 @@
 namespace {
 // Struct_140a94cc0_a2: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_140a94cc0_a2 {
-    char* unk00;                        // 00
-    unsigned int unk08;                 // 08
+    char* stringChars;                        // 00  src: GUESS (medium)
+    unsigned int typeFlags;                 // 08  src: GUESS (medium)
     unsigned char _pad_C[0x4];
 };
 static_assert(sizeof(Struct_140a94cc0_a2) == 0x10, "Struct_140a94cc0_a2 layout");
@@ -143,7 +143,7 @@ __forceinline void writeWithIndent(char* writer, StdStr& s) {
 }  // namespace
 
 extern "C" void sub_140a94cc0(Json__StyledWriter* self /* src: GUESS (medium) */, Struct_140a94cc0_a2* node /* src: GUESS (high) */) {
-    int type = (signed char)*(char*)&node->unk08;
+    int type = (signed char)*(char*)&node->typeFlags;
     switch (type) {
     case 0: {
         StdStr s;
@@ -174,9 +174,9 @@ extern "C" void sub_140a94cc0(Json__StyledWriter* self /* src: GUESS (medium) */
     }
     case 4: {
         const char* cstr;
-        if ((char)type == 4 && (cstr = node->unk00) != nullptr) {
+        if ((char)type == 4 && (cstr = node->stringChars) != nullptr) {
             u64 len;
-            if ((node->unk08 >> 8) & 1) {
+            if ((node->typeFlags >> 8) & 1) {
                 unsigned int l = *(const unsigned int*)cstr;
                 cstr += 4;
                 len = (unsigned int)((cstr + l) - cstr);

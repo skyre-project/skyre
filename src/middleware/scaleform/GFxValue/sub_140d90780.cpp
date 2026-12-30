@@ -7,9 +7,9 @@
 namespace {
 // Struct_140d90780_r: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
 struct Struct_140d90780_r {
-    long long unk00;                    // 00
-    long long unk08;                    // 08
-    long long unk10;                    // 10
+    long long entries;                    // 00  src: GUESS (medium)
+    long long count;                    // 08  src: GUESS (low)
+    long long capacity;                    // 10  src: GUESS (low)
 };
 static_assert(sizeof(Struct_140d90780_r) == 0x18, "Struct_140d90780_r layout");
 }
@@ -21,9 +21,9 @@ extern "C" void* sub_140d90780(GFxTextDocView* self) {
         GMemoryHeap* obj = GMemory_pGlobalHeap;
         r = (Struct_140d90780_r*)obj->vtbl->Alloc_A(obj, 0x18, 0);
         if (r) {
-            r->unk00 = 0;
-            r->unk08 = 0;
-            r->unk10 = 0;
+            r->entries = 0;
+            r->count = 0;
+            r->capacity = 0;
             *(void**)&self->pImageSubstitutor = r;
         } else {
             self->pImageSubstitutor = 0;

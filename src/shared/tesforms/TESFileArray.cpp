@@ -103,7 +103,7 @@ namespace {
 // Struct_1401e26c0_inArray: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_1401e26c0_inArray {
     unsigned char _pad_0[0x8];
-    unsigned int unk08;  // 08
+    unsigned int count;  // 08  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_1401e26c0_inArray) == 0xC, "Struct_1401e26c0_inArray layout");
 }
@@ -320,14 +320,14 @@ long long* TESFileArray::Construct_1401e26c0(void* inArray__p, long long appendV
     u64 elemIndex = 0;  // src: GUESS (high) loop index over elements
     outArray->data = 0;
     outArray->count = 0;
-    int srcCount = *(long long*)&inArray->unk08;  // src: GUESS (medium) source element count
+    int srcCount = *(long long*)&inArray->count;  // src: GUESS (medium) source element count
     int sizeDelta = -1;  // src: GUESS (medium) size delta: +1 when appending
     if (appendValue != 0) sizeDelta = 1;
     unsigned newCount = sizeDelta + srcCount;  // src: GUESS (medium) new element count
     if (newCount != 0) {
         outArray->count = newCount;
         BSStaticArray_TESFile_AllocateElements(outArray);  // src: GUESS (low)
-        srcCount = *(long long*)&inArray->unk08;
+        srcCount = *(long long*)&inArray->count;
     }
     if (srcCount != 0) {
         unsigned nextIndex;  // src: GUESS (low) next index temp
@@ -336,7 +336,7 @@ long long* TESFileArray::Construct_1401e26c0(void* inArray__p, long long appendV
             ((long long*)outArray->data)[elemIndex] = ((long long*)*(long long*)inArray)[elemIndex];
             nextIndex = (unsigned)elemIndex + 1;
             elemIndex = nextIndex;
-        } while (nextIndex < inArray->unk08);
+        } while (nextIndex < inArray->count);
     }
     if (appendValue != 0) ((long long*)outArray->data)[elemIndex] = appendValue;
     return (long long*)outArray;  // src: GUESS (low)

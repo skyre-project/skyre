@@ -51,11 +51,11 @@ namespace {
 // Struct_1410322d0_dstBuffer: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_1410322d0_dstBuffer {
     unsigned char _pad_0[0x18];
-    unsigned int unk18;  // 18
+    unsigned int stride;  // 18  src: GUESS (medium)
     unsigned char _pad_1C[0x4];
-    unsigned int unk20;  // 20
+    unsigned int bufferSize;  // 20  src: GUESS (medium)
     unsigned char _pad_24[0x4];
-    void* unk28;  // 28
+    void* pixels;  // 28  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_1410322d0_dstBuffer) == 0x30, "Struct_1410322d0_dstBuffer layout");
 }
@@ -422,9 +422,9 @@ int DirectX::_ResizeSeparateColorAndAlpha(void* factory /* src: GUESS (medium) *
                     hr = (*(int (**)(void*, void*, unsigned int, unsigned int, void*))(*(char**)finalConv.p + 0x38))(
                         finalConv.p,
                         0,
-                        dstBuffer->unk18,
-                        dstBuffer->unk20,
-                        dstBuffer->unk28);
+                        dstBuffer->stride,
+                        dstBuffer->bufferSize,
+                        dstBuffer->pixels);
                 }
             }
         }

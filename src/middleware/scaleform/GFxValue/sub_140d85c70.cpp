@@ -10,7 +10,7 @@ namespace {
 // Struct_140d85c70_v5: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_140d85c70_v5 {
     unsigned char _pad_0[0x8];
-    unsigned int unk08;  // 08
+    unsigned int payload;  // 08  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_140d85c70_v5) == 0xC, "Struct_140d85c70_v5 layout");
 }
@@ -19,7 +19,7 @@ namespace {
 // Struct_140d85c70_v18: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_140d85c70_v18 {
     unsigned char _pad_0[0x10];
-    unsigned int unk10;  // 10
+    unsigned int refCount;  // 10  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_140d85c70_v18) == 0x14, "Struct_140d85c70_v18 layout");
 }
@@ -46,7 +46,7 @@ extern "C" unsigned long long sub_140d85c70(GASMovieClipLoader* self, GASEnviron
         stack = (unsigned long long)environment->Stack;
     }
     *(unsigned char*)stack = 4;
-    ((Struct_140d85c70_v5*)stack)->unk08 = successCode;
+    ((Struct_140d85c70_v5*)stack)->payload = successCode;
     *(unsigned long long*)&environment->Stack += 0x20;
     reloadedStack = (unsigned long long)environment->Stack;
     if (reloadedStack >= environment->Stack_pPageEnd) {
@@ -56,10 +56,10 @@ extern "C" unsigned long long sub_140d85c70(GASMovieClipLoader* self, GASEnviron
     GASValue_ctor_0bc90((char*)reloadedStack, (long long)asCharacter);
     firstArgBottomIndex = (int)(((long long)environment->Stack - (long long)environment->Stack_pPageStart) >> 5) + 0x20 * environment->Stack_Pages_Size - 0x20;
     constStringNode = (Struct_140d85c70_v18*)GASStringManager_CreateConstStringNode((char*)environment->StringContext_pContext->StringManager, "onLoadComplete", 0xE, 0);
-    ++constStringNode->unk10;
+    ++constStringNode->refCount;
     remaining = 2;
     GASAsBroadcaster_BroadcastMessage((char*)environment, self ? (char*)((long long)self + 0x20) : (char*)0, (unsigned long long**)&constStringNode, 2, firstArgBottomIndex);
-    if ((constStringNode->unk10)-- == 1)
+    if ((constStringNode->refCount)-- == 1)
         GASStringNode_ReleaseNode((Obj*)constStringNode);
     stackTop = (char*)environment->Stack;
     if ((unsigned long long)(stackTop - 0x40) >= (unsigned long long)environment->Stack_pPageStart) {

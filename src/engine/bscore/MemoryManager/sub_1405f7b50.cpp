@@ -6,11 +6,11 @@
 namespace {
 // Struct_1405f7b50_node: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_1405f7b50_node {
-    unsigned int unk00;  // 00
+    unsigned int requestId;  // 00  src: GUESS (medium)
     unsigned char _pad_4[0x2C];
-    long long unk30;  // 30
+    long long key;  // 30  src: GUESS (medium)
     unsigned char _pad_38[0x10];
-    long long unk48;  // 48
+    long long next;  // 48  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_1405f7b50_node) == 0x50, "Struct_1405f7b50_node layout");
 }
@@ -21,12 +21,12 @@ extern "C" unsigned int sub_1405f7b50(long long* list /* src: GUESS (medium) */,
     Struct_1405f7b50_node* node = (Struct_1405f7b50_node*)*list;  // src: GUESS (medium) list head
     unsigned int result;  // src: GUESS (high) return value
     if (node) {
-        while (node->unk30 != key) {
-            node = (Struct_1405f7b50_node*)node->unk48;  // src: GUESS (medium) next pointer
+        while (node->key != key) {
+            node = (Struct_1405f7b50_node*)node->next;  // src: GUESS (medium) next pointer
             if (!node)
                 goto LABEL_4;
         }
-        result = node->unk00;
+        result = node->requestId;
     } else {
     LABEL_4:
         result = 0xFFFFFFFF;

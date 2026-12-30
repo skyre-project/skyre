@@ -9,7 +9,7 @@ namespace {
 // Struct_1412761d0_a1: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_1412761d0_a1 {
     unsigned char _pad_0[0x138];
-    void* unk138;  // 138
+    void* contentEntries;  // 138  src: GUESS (medium)
     unsigned char _pad_140[0x8];
     unsigned int count;  // 148  src: GUESS (low)
     unsigned char _pad_14C[0x4];
@@ -21,9 +21,9 @@ namespace {
 // Struct_1412761d0_a2: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_1412761d0_a2 {
     unsigned char _pad_0[0x8];
-    unsigned int unk08;  // 08
+    unsigned int capacity;  // 08  src: GUESS (medium)
     unsigned char _pad_C[0x4];
-    unsigned char unk10[0x8];  // 10  src: SHAPE (embedded object: address only)
+    unsigned char entryCount[0x8];  // 10  src: SHAPE (embedded object: address only); name src: GUESS (medium)
 };
 static_assert(sizeof(Struct_1412761d0_a2) == 0x18, "Struct_1412761d0_a2 layout");
 }
@@ -68,18 +68,18 @@ struct FunctorScope : IAllocatorFunctor {
 extern "C" Rec* sub_1412761d0(Struct_1412761d0_a1* source /* src: GUESS (medium) */, Struct_1412761d0_a2* dest /* src: GUESS (medium) */) {
     Rec* cur = nullptr;
     if (source->count != 0)
-        cur = (Rec*)source->unk138;
+        cur = (Rec*)source->contentEntries;
 
     while (true) {
         uint32_t count = source->count;
-        Rec* end = count ? ((Rec*)source->unk138 + count) : nullptr;
+        Rec* end = count ? ((Rec*)source->contentEntries + count) : nullptr;
         if (cur == end)
             return end;
 
         unsigned idx;
         {
             FunctorScope func(((char*)dest));
-            idx = BSTArrayBase_AddUninitialized((unsigned*)&dest->unk10, &func, dest->unk08, 0x40u);
+            idx = BSTArrayBase_AddUninitialized((unsigned*)&dest->entryCount, &func, dest->capacity, 0x40u);
         }
         if (idx != 0xFFFFFFFFu) {
             Rec* dst = *(Rec**)dest + (uint64_t)idx;

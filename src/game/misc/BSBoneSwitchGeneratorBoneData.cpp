@@ -14,7 +14,7 @@ namespace {
 // Struct_140bb3880_dst: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_140bb3880_dst {
     void* unk00;                        // 00
-    unsigned int unk08;                 // 08
+    unsigned int memSizeAndFlags;                 // 08  src: GUESS (low) (field of BSBoneSwitchGeneratorBoneData)
     unsigned char _pad_C[0x4];
 };
 static_assert(sizeof(Struct_140bb3880_dst) == 0x10, "Struct_140bb3880_dst layout");
@@ -59,7 +59,7 @@ BSBoneSwitchGeneratorBoneData* BSBoneSwitchGeneratorBoneData::Construct(BSBoneSw
     BSBoneSwitchGeneratorBoneData* src = src__p;
     SKD_FN(140bb3880);
     Struct_140bb3880_dst* dst /* src: GUESS (medium) */ = (Struct_140bb3880_dst*)this;
-    dst->unk08 = 0x1ffff;
+    dst->memSizeAndFlags = 0x1ffff;
     dst->unk00 = hkbBindable_vftable;
     hkbVariableBindingSet* prevRef = src->variableBindingSet;  // src: GUESS (medium)
     if (prevRef)

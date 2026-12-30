@@ -5,8 +5,8 @@ namespace {
 // Struct_141379350_self: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_141379350_self {
     unsigned char _pad_0[0x21FE0];
-    void* unk21FE0;                     // 21FE0
-    unsigned char unk21FE8[0x8];        // 21FE8  src: SHAPE (embedded object: address only)
+    void* result;                     // 21FE0  src: GUESS (medium)
+    unsigned char deleter[0x8];        // 21FE8  src: SHAPE (embedded object: address only); name src: GUESS (medium)
 };
 static_assert(sizeof(Struct_141379350_self) == 0x21FF0, "Struct_141379350_self layout");
 }
@@ -15,10 +15,10 @@ extern "C" void operator_delete_sized();  // 1415a743c
 
 extern "C" void* sub_141379350(Struct_141379350_self* self, char flags) {
     try {
-        void (*fn)(void*) = *(void (**)(void*))self->unk21FE8;
+        void (*fn)(void*) = *(void (**)(void*))self->deleter;
         if (fn)
-            fn(self->unk21FE0);
-        self->unk21FE0 = 0;
+            fn(self->result);
+        self->result = 0;
         bnet_SimpleDownloadRequest_dtor_78a40(self);
         if (flags & 1)
             ((void (*)(void*, unsigned))operator_delete_sized)(self, 0x21ff0);

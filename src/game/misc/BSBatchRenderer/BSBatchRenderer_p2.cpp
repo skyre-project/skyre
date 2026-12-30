@@ -17,7 +17,7 @@ namespace {
 // Struct_14155ee00_entry: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_14155ee00_entry {
     unsigned char _pad_0[0x8];
-    void* unk08;  // 08
+    void* next;  // 08  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_14155ee00_entry) == 0x10, "Struct_14155ee00_entry layout");
 }
@@ -36,7 +36,7 @@ struct TagScope {
 namespace {
 // Struct_14155efa0_data_el: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_14155efa0_data_el {
-    unsigned char unk00[0x8];  // 00  src: SHAPE (embedded object: address only)
+    unsigned char group[0x8];  // 00  src: SHAPE (embedded object: address only); name src: GUESS (low)
     unsigned char _pad_8[0x28];
 };
 static_assert(sizeof(Struct_14155efa0_data_el) == 0x30, "Struct_14155efa0_data_el layout");
@@ -45,7 +45,7 @@ namespace {
 // Struct_14155efa0_group: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_14155efa0_group {
     unsigned char _pad_0[0x28];
-    unsigned int unk28;  // 28
+    unsigned int validMask;  // 28  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_14155efa0_group) == 0x2C, "Struct_14155efa0_group layout");
 }
@@ -53,7 +53,7 @@ namespace {
 // Struct_14155efa0_renderPass: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_14155efa0_renderPass {
     unsigned char _pad_0[0x30];
-    char* unk30;  // 30
+    char* next;  // 30  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_14155efa0_renderPass) == 0x38, "Struct_14155efa0_renderPass layout");
 }
@@ -81,9 +81,9 @@ void BSBatchRenderer::ClearGroupEntries() {
         if (count) {
             do {
                 --count;
-                if (entry->unk08) {
+                if (entry->next) {
                     EmptyFunction_62020(entry, ((Struct_14155ee00_entry_2*)entry)->unk04);
-                    entry->unk08 = 0;
+                    entry->next = 0;
                 }
                 ++entry;
             } while (count);
@@ -112,10 +112,10 @@ void BSBatchRenderer::RegisterPassUnsorted_14155efa0(void* renderPass__p, unsign
     this->RegisterPassCommon(&bucketIndex, &groupIndex, (char*)renderPass, techniqueID);
 
     // Group record is 0x30 bytes; bucket heads are 8-byte slots at +8, bitmask at +0x28
-    Struct_14155efa0_group* group = (Struct_14155efa0_group*)((Struct_14155efa0_data_el*)this->renderPass.data)[(unsigned int)groupIndex].unk00;  // src: GUESS (medium)
+    Struct_14155efa0_group* group = (Struct_14155efa0_group*)((Struct_14155efa0_data_el*)this->renderPass.data)[(unsigned int)groupIndex].group;  // src: GUESS (medium)
     int64_t bucketIdx = (int)bucketIndex;  // src: GUESS (low)
     char** bucketHead = (char**)(&((unsigned long long*)group)[bucketIdx]);  // src: GUESS (medium)
-    renderPass->unk30 = *bucketHead;
+    renderPass->next = *bucketHead;
     *bucketHead = (char*)renderPass;
-    group->unk28 |= (1u << (unsigned char)bucketIdx);
+    group->validMask |= (1u << (unsigned char)bucketIdx);
 }

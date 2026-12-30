@@ -25,7 +25,7 @@ namespace {
 // Struct_140967950_handle: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_140967950_handle {
     unsigned char _pad_0[0xD8];
-    Struct_140967950_unkD8* unkD8;  // D8
+    Struct_140967950_unkD8* fullName;  // D8  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_140967950_handle) == 0xE0, "Struct_140967950_handle layout");
 }
@@ -103,7 +103,7 @@ RaceSexMenu* RaceSexMenu::Construct() {
     this->sex = ((int (*)(char*))Actor_GetSex)((char*)g_pPlayer);
     handle = (Struct_140967950_handle*)Actor_GetActorBase((char*)g_pPlayer);
     expectedStr = sPrisoner;
-    actualStr = (*(char* (**)(char*))(handle->unkD8)->unk28)((char*)&handle->unkD8);
+    actualStr = (*(char* (**)(char*))(handle->fullName)->unk28)((char*)&handle->fullName);
     strDelta = expectedStr - actualStr;
     // string compare: flag set when the two strings differ
     do {

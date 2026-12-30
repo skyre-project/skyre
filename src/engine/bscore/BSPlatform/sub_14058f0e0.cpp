@@ -7,8 +7,8 @@
 namespace {
 // Struct_14058f0e0_entry: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
 struct Struct_14058f0e0_entry {
-    unsigned int unk00;                 // 00
-    unsigned int unk04;                 // 04
+    unsigned int contentKind;                 // 00  src: GUESS (medium)
+    unsigned int hasInnerFolder;                 // 04  src: GUESS (medium)
     void* unk08;                        // 08
     unsigned int unk10;                 // 10
     unsigned char _pad_14[0x4];
@@ -53,8 +53,8 @@ extern "C" unsigned sub_14058f0e0(clib::BSTArray<void>* self, Struct_1405869a0* 
     f.vt = BSTArrayBase_IAllocatorFunctor_vftable;
     if (index != 0xFFFFFFFFu) {
         Struct_14058f0e0_entry* entry = &((Struct_14058f0e0_entry*)(*(char**)self))[(size_t)index];  // src: GUESS (medium) (new 0x28-byte slot)
-        entry->unk00 = rec->contentKind;
-        entry->unk04 = rec->hasInnerFolder;
+        entry->contentKind = rec->contentKind;
+        entry->hasInnerFolder = rec->hasInnerFolder;
         entry->unk08 = 0;
         entry->unk10 = 0;
         char* defaultStr = str_Empty_19;  // src: GUESS (low) (fallback string when field is null)

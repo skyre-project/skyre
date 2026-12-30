@@ -11,7 +11,7 @@ namespace {
 // Struct_140245e00_base_2: the fields this code uses; src: SHAPE (1 accesses, class not known)
 struct Struct_140245e00_base_2 {
     unsigned char _pad_0[0x600];
-    unsigned char unk600[0x8];  // 600
+    unsigned char freeTail[0x8];  // 600  src: GUESS (low)
 };
 }
 
@@ -19,7 +19,7 @@ namespace {
 // Struct_140245e00_base: the fields this code uses; src: SHAPE (1 accesses, class not known)
 struct Struct_140245e00_base {
     unsigned char _pad_0[0x400];
-    unsigned char unk400[0x8];  // 400
+    unsigned char freeSlots[0x8];  // 400  src: GUESS (low)
 };
 }
 struct BSIStream;
@@ -29,7 +29,7 @@ namespace {
 // Struct_140245e00_slot: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_140245e00_slot {
     unsigned char _pad_0[0x8];
-    unsigned char unk08[0x8];  // 08  src: SHAPE (embedded object: address only)
+    unsigned char name[0x8];  // 08  src: SHAPE (embedded object: address only); name src: GUESS (medium)
 };
 static_assert(sizeof(Struct_140245e00_slot) == 0x10, "Struct_140245e00_slot layout");
 }
@@ -145,10 +145,10 @@ extern "C" unsigned sub_140245e00(Struct_140245e00* mgr /* src: GUESS (medium) *
             job->slot = 0;
             unsigned long long base = (unsigned long long)mgr + 0x168;  // src: GUESS (medium)
             if ((unsigned long long)slot >= base && (unsigned long long)slot < base + 0x400) {
-                BSFixedString_Release(&slot->unk08);
+                BSFixedString_Release(&slot->name);
                 unsigned n = 0;  // src: GUESS (low)
-                unsigned long long ent = base + 8ull * (unsigned)_InterlockedExchangeAdd((volatile long*)&((Struct_140245e00_base_2*)base)->unk600[0], 1);  // src: GUESS (low)
-                while (_InterlockedCompareExchange64((volatile long long*)&((Struct_140245e00_base*)ent)->unk400[0], (long long)slot, 0)) {
+                unsigned long long ent = base + 8ull * (unsigned)_InterlockedExchangeAdd((volatile long*)&((Struct_140245e00_base_2*)base)->freeTail[0], 1);  // src: GUESS (low)
+                while (_InterlockedCompareExchange64((volatile long long*)&((Struct_140245e00_base*)ent)->freeSlots[0], (long long)slot, 0)) {
                     unsigned w;  // src: GUESS (low)
                     if (n >= 0x2710)
                         w = 1;

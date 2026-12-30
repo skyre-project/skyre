@@ -11,8 +11,8 @@ namespace {
 // Struct_140a82b60_a2: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_140a82b60_a2 {
     unsigned char _pad_0[0x8];
-    unsigned long long unk08;           // 08
-    unsigned long long unk10;           // 10
+    unsigned long long start;           // 08  src: GUESS (medium)
+    unsigned long long end;           // 10  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_140a82b60_a2) == 0x18, "Struct_140a82b60_a2 layout");
 }
@@ -68,9 +68,9 @@ __forceinline void push(u64* a3, char c) {
 }
 
 extern "C" char sub_140a82b60(long long self /* src: GUESS (high) */, Struct_140a82b60_a2* tok /* src: GUESS (medium) */, u64* decoded /* src: GUESS (medium) */) {
-    std_string_Reallocate((char*)decoded, (u64)tok->unk10 - (u64)tok->unk08 - 2);
-    const char* cur = (const char*)((u64)tok->unk08 + 1);
-    const char* end = (const char*)((u64)tok->unk10 - 1);
+    std_string_Reallocate((char*)decoded, (u64)tok->end - (u64)tok->start - 2);
+    const char* cur = (const char*)((u64)tok->start + 1);
+    const char* end = (const char*)((u64)tok->end - 1);
     if (cur == end) return 1;
     for (;;) {
         char c = *cur++;

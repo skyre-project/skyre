@@ -12,7 +12,7 @@ namespace {
 // Struct_140b1ade0_arr: the fields this code uses; src: SHAPE (1 accesses, class not known)
 struct Struct_140b1ade0_arr {
     unsigned char _pad_0[0x18];
-    float unk18;  // 18
+    float time;  // 18  src: GUESS (medium)
 };
 }
 
@@ -20,9 +20,9 @@ namespace {
 // Struct_140b1ade0_src: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_140b1ade0_src {
     unsigned char _pad_0[0x10];
-    char* unk10;  // 10
+    char* idRemap;  // 10  src: GUESS (medium)
     unsigned char _pad_18[0x8];
-    unsigned char unk20[0x8];  // 20  src: SHAPE (embedded object: address only)
+    unsigned char idMap[0x8];  // 20  src: SHAPE (embedded object: address only); name src: GUESS (medium)
 };
 static_assert(sizeof(Struct_140b1ade0_src) == 0x28, "Struct_140b1ade0_src layout");
 }
@@ -53,7 +53,7 @@ extern "C" void sub_140b1ade0(hkbEventSequencedData* self, void* payload /* src:
         do {
             char* arr = (char*)self->events.data;
             long long off = (long long)*cursor << 5;
-            if (value < ((Struct_140b1ade0_arr*)((char*)arr + off))->unk18)
+            if (value < ((Struct_140b1ade0_arr*)((char*)arr + off))->time)
                 break;
             Rec rec;
             rec.z = 0;
@@ -63,9 +63,9 @@ extern "C" void sub_140b1ade0(hkbEventSequencedData* self, void* payload /* src:
             if (src) {
                 if (object->flag) {
                     if (innerIndex >= 0)
-                        innerIndex = ((int*)(src->unk10))[innerIndex];
+                        innerIndex = ((int*)(src->idRemap))[innerIndex];
                 } else if (innerIndex >= 0) {
-                    innerIndex = hkMapBase_unsigned_long_long_unsigned_long_long_getWithDefault(&src->unk20, innerIndex + 1, -1);
+                    innerIndex = hkMapBase_unsigned_long_long_unsigned_long_long_getWithDefault(&src->idMap, innerIndex + 1, -1);
                 }
             }
             rec.idx = innerIndex;

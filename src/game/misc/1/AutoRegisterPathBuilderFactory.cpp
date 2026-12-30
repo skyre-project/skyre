@@ -10,7 +10,7 @@ namespace {
 // Struct_1404f2790_this: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_1404f2790_this {
     unsigned char _pad_0[0x8];
-    unsigned char unk08[0x8];  // 08  src: SHAPE (embedded object: address only)
+    unsigned char pathBuilder[0x8];  // 08  src: SHAPE (embedded object: address only); name src: GUESS (medium)
 };
 static_assert(sizeof(Struct_1404f2790_this) == 0x10, "Struct_1404f2790_this layout");
 }
@@ -18,8 +18,8 @@ static_assert(sizeof(Struct_1404f2790_this) == 0x10, "Struct_1404f2790_this layo
 namespace {
 // Struct_1404f2790_ref: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_1404f2790_ref {
-    char* unk00;                        // 00
-    int unk08;                          // 08
+    char* _refCount;                        // 00  src: GUESS (low) (field of BSPathingRequest)
+    int refCount;                          // 08  src: GUESS (medium)
     unsigned char _pad_C[0x4];
 };
 static_assert(sizeof(Struct_1404f2790_ref) == 0x10, "Struct_1404f2790_ref layout");
@@ -48,9 +48,9 @@ unsigned int AutoRegisterPathBuilderFactory::BuildPath_PathingRequestClosestGoal
             Struct_1404f2790_ref* ref = (Struct_1404f2790_ref*)*pp;  // src: GUESS (medium)
             void* refCopy = ref;  // src: GUESS (medium)
             if (ref)
-                InterlockedIncrement((volatile long*)&ref->unk08);
-            selectResult = PathingRequestClosestGoal_PathBuilder_BuildPath(((Struct_1404f2790_this*)this)->unk08, &refCopy, pr);
-            if (ref && InterlockedExchangeAdd((volatile long*)&ref->unk08, -1) == 1)
+                InterlockedIncrement((volatile long*)&ref->refCount);
+            selectResult = PathingRequestClosestGoal_PathBuilder_BuildPath(((Struct_1404f2790_this*)this)->pathBuilder, &refCopy, pr);
+            if (ref && InterlockedExchangeAdd((volatile long*)&ref->refCount, -1) == 1)
                 ((PolymorphicObject*)ref)->DeletingDtor(1);
         }
     }

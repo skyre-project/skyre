@@ -28,7 +28,7 @@ namespace {
 // Struct_1409e9ba0_typeKey: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_1409e9ba0_typeKey {
     unsigned char _pad_0[0x8];
-    long long unk08;  // 08
+    long long name;  // 08  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_1409e9ba0_typeKey) == 0x10, "Struct_1409e9ba0_typeKey layout");
 }
@@ -84,8 +84,8 @@ extern "C" long long* sub_1409e9ba0(long long* out /* src: GUESS (medium) */, TE
     ScriptBoundObjectRef* boundObj = 0;  // src: GUESS (medium)
     long long typeTable = vcall<long long>((long long)vm, SlotOf(BSScript__Internal__VirtualMachine, GetObjectHandlePolicy1));  // src: GUESS (low)
     long long handleKey = vcall<long long>(typeTable, SlotOf(BSScript__IObjectHandlePolicy, GetHandleForObject), 0LL, (long long)handle);  // src: GUESS (low); class: GUESS (confidence: medium) (read, not recorded)
-    bool skipBind = vcall<char>((long long)vm, SlotOf(BSScript__IVirtualMachine, FindBoundObject), handleKey, typeKey->unk08, (long long*)&boundObj, 1) != 0 ||  // src: GUESS (low); class: GUESS (confidence: medium) (read, not recorded)
-                    vcall<char>((long long)vm, SlotOf(BSScript__Internal__VirtualMachine, CreateObject2), (long long)&typeKey->unk08, (long long*)&boundObj) == 0;
+    bool skipBind = vcall<char>((long long)vm, SlotOf(BSScript__IVirtualMachine, FindBoundObject), handleKey, typeKey->name, (long long*)&boundObj, 1) != 0 ||  // src: GUESS (low); class: GUESS (confidence: medium) (read, not recorded)
+                    vcall<char>((long long)vm, SlotOf(BSScript__Internal__VirtualMachine, CreateObject2), (long long)&typeKey->name, (long long*)&boundObj) == 0;
     if (!skipBind && boundObj) {
         long long registry = vcall<long long>((long long)vm, SlotOf(BSScript__Internal__VirtualMachine, GetObjectHandlePolicy1));  // src: GUESS (medium)
         unsigned propId = 0;  // src: GUESS (low)

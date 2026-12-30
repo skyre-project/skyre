@@ -10,7 +10,7 @@ namespace {
 // Struct_14136cec0_v9_2: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_14136cec0_v9_2 {
     unsigned char _pad_0[0x88];
-    unsigned char unk88[0x8];  // 88  src: SHAPE (embedded object: address only)
+    unsigned char deleter[0x8];  // 88  src: SHAPE (embedded object: address only); name src: GUESS (medium)
 };
 static_assert(sizeof(Struct_14136cec0_v9_2) == 0x90, "Struct_14136cec0_v9_2 layout");
 }
@@ -21,7 +21,7 @@ struct Struct_14136cec0_v9 {
     unsigned char _pad_0[0x80];
     char* collectionRecord;  // 80  src: GUESS (low)
     unsigned char _pad_88[0x440];
-    char unk4C8;  // 4C8
+    char hasData;  // 4C8  src: GUESS (medium)
     unsigned char _pad_4C9[0x7];
 };
 static_assert(sizeof(Struct_14136cec0_v9) == 0x4D0, "Struct_14136cec0_v9 layout");
@@ -149,8 +149,8 @@ extern "C" uint64_t* sub_14136cec0(unsigned long long* self /* src: GUESS (mediu
                 up.del = nullptr;
             } else {
                 Struct_14136cec0_v9* targetState = (Struct_14136cec0_v9*)self[0x4605];
-                void* (*oldDel)(char*) = *(void* (**)(char*))((Struct_14136cec0_v9_2*)targetState)->unk88;
-                *(void* (**)(char*))((Struct_14136cec0_v9_2*)targetState)->unk88 = bnet_Mods_DeleteCollectionResponse;
+                void* (*oldDel)(char*) = *(void* (**)(char*))((Struct_14136cec0_v9_2*)targetState)->deleter;
+                *(void* (**)(char*))((Struct_14136cec0_v9_2*)targetState)->deleter = bnet_Mods_DeleteCollectionResponse;
                 up.del = oldDel;
                 char* oldPtr = targetState->collectionRecord;
                 targetState->collectionRecord = collectionRecord;
@@ -158,7 +158,7 @@ extern "C" uint64_t* sub_14136cec0(unsigned long long* self /* src: GUESS (mediu
                 if (oldDel) {
                     oldDel(oldPtr);
                 }
-                targetState->unk4C8 = 1;
+                targetState->hasData = 1;
                 *(long long*)(self[0x4605] + 0x90) = mappedError;
                 unsigned long long resultObject = self[0x4605];
                 self[0x4605] = 0;

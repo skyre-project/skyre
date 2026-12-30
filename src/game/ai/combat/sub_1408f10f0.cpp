@@ -21,7 +21,7 @@ static_assert(sizeof(Struct_1408f10f0_unk00) == 0x120, "Struct_1408f10f0_unk00 l
 namespace {
 // Struct_1408f10f0_owner: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_1408f10f0_owner {
-    Struct_1408f10f0_unk00* unk00;  // 00
+    Struct_1408f10f0_unk00* request;  // 00  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_1408f10f0_owner) == 0x8, "Struct_1408f10f0_owner layout");
 }
@@ -60,8 +60,8 @@ extern "C" unsigned int sub_1408f10f0(Struct_1408f10f0_owner* owner /* src: GUES
     hg.p = nullptr;
     BSPointerHandleManagerInterface_GetSmartPointer_676c0(&handle, &hg.p);
 
-    Counted obj(owner->unk00->unk118);  // src: GUESS (medium)
-    BSPathingRequest_CopyTo((BSPathingRequest*)owner->unk00, (BSPathingRequest*)obj.p);
+    Counted obj(owner->request->unk118);  // src: GUESS (medium)
+    BSPathingRequest_CopyTo((BSPathingRequest*)owner->request, (BSPathingRequest*)obj.p);
 
     bool result = false;  // src: GUESS (high)
     if (hg.p) {

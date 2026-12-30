@@ -297,10 +297,10 @@ namespace {
 // Struct_140909f90_e: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_140909f90_e {
     unsigned char _pad_0[0x58];
-    void* unk58;  // 58
+    void* owner;  // 58  src: GUESS (medium)
     unsigned char _pad_60[0x20];
-    unsigned char unk80[0x58];          // 80  src: SHAPE (embedded object: address only)
-    void* unkD8;                        // D8
+    unsigned char foreachScript[0x58];          // 80  src: SHAPE (embedded object: address only); name src: GUESS (medium)
+    void* foreachOwner;                        // D8  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_140909f90_e) == 0xE0, "Struct_140909f90_e layout");
 }
@@ -362,7 +362,7 @@ namespace {
 // Struct_14090a2d0_cmd_2: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_14090a2d0_cmd_2 {
     unsigned char _pad_0[0x80];
-    unsigned char unk80[0x8];  // 80  src: SHAPE (embedded object: address only)
+    unsigned char foreachScript[0x8];  // 80  src: SHAPE (embedded object: address only); name src: GUESS (medium)
 };
 static_assert(sizeof(Struct_14090a2d0_cmd_2) == 0x88, "Struct_14090a2d0_cmd_2 layout");
 }
@@ -370,7 +370,7 @@ namespace {
 // Struct_14090a2d0_cmd: the part of an object this function uses, size is the step of its loop; src: SHAPE (a view, class not known)
 struct Struct_14090a2d0_cmd {
     unsigned char _pad_0[0x38];
-    char* unk38;  // 38
+    char* scriptText;  // 38  src: GUESS (medium)
     unsigned char _pad_40[0x78];
     char* foreachStr;  // B8  src: GUESS (low)
     unsigned char _pad_C0[0x40];
@@ -1132,11 +1132,11 @@ void Console::ExecuteCommand_140909f90(const char* line /* src: GUESS (high) */,
                 if (idx != 0xffffffff) {
                     Struct_140909f90_e* e = (Struct_140909f90_e*)(g_Console_ExecuteCommand_09f90_BSTArrayHeapAllocator + ((unsigned long long)idx << 8));  // src: GUESS (medium)
                     Script_ctor_42a40(e);
-                    Script_ctor_42a40(&e->unk80);
+                    Script_ctor_42a40(&e->foreachScript);
                     TESForm_SetTemporary((char*)e);
-                    TESForm_SetTemporary((char*)&e->unk80);
-                    e->unk58 = g_Console_ptr_2;
-                    e->unkD8 = g_Console_ptr_2;
+                    TESForm_SetTemporary((char*)&e->foreachScript);
+                    e->owner = g_Console_ptr_2;
+                    e->foreachOwner = g_Console_ptr_2;
                 }
                 char* s = it->data ? it->data : str_Empty_19;  // src: GUESS (medium)
                 char* first = parts.data->data ? parts.data->data : str_Empty_19;  // src: GUESS (medium)
@@ -1201,7 +1201,7 @@ void Console::ExecuteQueuedCommand() {
                 Script_CompileAndRun((char*)cmd, (*(char**)&g_Console_ptr), 1u, ref.p);
             } else {
                 char cmdText[0x400];  // src: GUESS (medium)
-                strcpy_s(cmdText, 0x400, cmd->unk38);
+                strcpy_s(cmdText, 0x400, cmd->scriptText);
                 unsigned int idx = 0;  // src: GUESS (high)
                 // Console input uses ';' as the statement separator, so newlines are folded.
                 if (strlen(cmdText) != 0) {
@@ -1215,10 +1215,10 @@ void Console::ExecuteQueuedCommand() {
                 }
 
                 const char* s = cmd->foreachStr;  // src: GUESS (medium)
-                if (s && (unsigned int)strlen(s) != 0 && !Script_CompilePartialScript(((Struct_14090a2d0_cmd_2*)cmd)->unk80, (*(char**)&g_Console_ptr), 0, nullptr)) {
+                if (s && (unsigned int)strlen(s) != 0 && !Script_CompilePartialScript(((Struct_14090a2d0_cmd_2*)cmd)->foreachScript, (*(char**)&g_Console_ptr), 0, nullptr)) {
                     ((float (*)(void* a, const char* b, ...))ConsoleLog_PrintLine)(g_pConsoleLog, "Invalid ForEach command");
                 } else {
-                    NodeGuard node(Script_CloneLocals((char*)((Struct_14090a2d0_cmd_2*)cmd)->unk80));
+                    NodeGuard node(Script_CloneLocals((char*)((Struct_14090a2d0_cmd_2*)cmd)->foreachScript));
                     const char* cmdCtx[3];  // src: GUESS (medium)
                     cmdCtx[0] = (char*)cmd;
                     cmdCtx[1] = (const char*)&node.p;

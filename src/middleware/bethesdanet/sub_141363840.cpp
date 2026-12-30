@@ -7,9 +7,9 @@ namespace {
 struct Struct_141363840_self {
     void* unk00;  // 00
     unsigned char _pad_8[0x21FB0];
-    unsigned char unk21FB8[0x1070];     // 21FB8  src: SHAPE (embedded object: address only)
-    void* unk23028;                     // 23028
-    void* unk23030;                     // 23030
+    unsigned char jsonWriter[0x1070];     // 21FB8  src: SHAPE (embedded object: address only); name src: GUESS (medium)
+    void* callback;                     // 23028  src: GUESS (medium)
+    void* callbackDeleter;                     // 23030  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_141363840_self) == 0x23038, "Struct_141363840_self layout");
 }
@@ -21,11 +21,11 @@ extern "C" void operator_delete_sized();  // 1415a743c
 // locals: src: GUESS (confidence: medium) (named from their use)
 extern "C" void* sub_141363840(Struct_141363840_self* self, char flags) {
     self->unk00 = bnet_Mods_MediaUploadInitiateRequest_Base_vftable;
-    void (*releaseFn)(void*) = (void (*)(void*))self->unk23030;
+    void (*releaseFn)(void*) = (void (*)(void*))self->callbackDeleter;
     if (releaseFn)
-        releaseFn(self->unk23028);
-    self->unk23028 = 0;
-    bnet_TextBuffers_Clear((void**)&self->unk21FB8);
+        releaseFn(self->callback);
+    self->callback = 0;
+    bnet_TextBuffers_Clear((void**)&self->jsonWriter);
     bnet_Request_dtor_283c0((char*)self);
     if ((flags & 1) != 0)
         ((void (*)(void*, unsigned))operator_delete_sized)(self, 0x23040);

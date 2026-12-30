@@ -6,9 +6,9 @@
 namespace {
 // Struct_1405fe6a0_e: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
 struct Struct_1405fe6a0_e {
-    void* unk00;  // 00
+    void* requestHandle;  // 00  src: GUESS (medium)
     unsigned char _pad_8[0x48];
-    void* unk50;  // 50
+    void* callable;  // 50  src: GUESS (medium)
     unsigned char _pad_58[0x18];
     unsigned char unk70[0x8];  // 70  src: SHAPE (embedded object: address only)
 };
@@ -30,9 +30,9 @@ extern "C" bool sub_1405fe6a0(void* requestHandle /* src: GUESS (medium) */) {
         Struct_1405fe6a0_e* e;
         do {
             e = (Struct_1405fe6a0_e*)arr[i];
-            if (e->unk00 == requestHandle) {
+            if (e->requestHandle == requestHandle) {
                 BSPlatform_BSBethesdaPlatform_CancelRequest_Thunk((char*)g_pBSPlatform_BSBethesdaPlatform, (char*)requestHandle);
-                char* f = (char*)e->unk50;
+                char* f = (char*)e->callable;
                 void* arg = requestHandle;
                 int tag = 0x33;
                 if (!f) {

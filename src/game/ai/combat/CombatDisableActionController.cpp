@@ -52,8 +52,8 @@ namespace {
 // Struct_1408bcc40_refObj: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_1408bcc40_refObj {
     unsigned char _pad_0[0x20];
-    Struct_1408bcc40_unk20* unk20;      // 20
-    unsigned char unk28[0x8];           // 28  src: SHAPE (embedded object: address only)
+    Struct_1408bcc40_unk20* handleRefObject;      // 20  src: GUESS (low)
+    unsigned char refCount[0x8];           // 28  src: SHAPE (embedded object: address only); name src: GUESS (medium)
 };
 static_assert(sizeof(Struct_1408bcc40_refObj) == 0x30, "Struct_1408bcc40_refObj layout");
 }
@@ -137,9 +137,9 @@ __int64 CombatDisableActionController::GetTarget(BGSSaveGameBuffer* dest /* src:
     dest->WriteTag3((unsigned long long)refObj);
     if (refObj) {
         // Drop one reference; when the count hits a multiple of 0x400, release via the object's vtable slot.
-        unsigned remaining = (unsigned)_InterlockedExchangeAdd((volatile long*)&refObj->unk28, -1) - 1;  // src: GUESS (medium)
+        unsigned remaining = (unsigned)_InterlockedExchangeAdd((volatile long*)&refObj->refCount, -1) - 1;  // src: GUESS (medium)
         if ((remaining & 0x3FF) == 0)
-            return ((long long (*)(void*))(*(const NiRefObject_vtbl**)&refObj->unk20)->DeleteThis)(&refObj->unk20);
+            return ((long long (*)(void*))(*(const NiRefObject_vtbl**)&refObj->handleRefObject)->DeleteThis)(&refObj->handleRefObject);
         return remaining;  // src: GUESS (low)
     }
     return 0;

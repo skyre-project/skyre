@@ -9,7 +9,7 @@ namespace {
 // Struct_1409c91e0_entries: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_1409c91e0_entries {
     unsigned char _pad_0[0x10];
-    unsigned char unk10[0x8];  // 10  src: SHAPE (embedded object: address only)
+    unsigned char callback[0x8];  // 10  src: SHAPE (embedded object: address only); name src: GUESS (medium)
 };
 static_assert(sizeof(Struct_1409c91e0_entries) == 0x18, "Struct_1409c91e0_entries layout");
 }
@@ -18,7 +18,7 @@ namespace {
 // Struct_1409c91e0_obj: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_1409c91e0_obj {
     unsigned char _pad_0[0x8];
-    unsigned char unk08[0x8];  // 08  src: SHAPE (embedded object: address only)
+    unsigned char refCount[0x8];  // 08  src: SHAPE (embedded object: address only); name src: GUESS (medium)
 };
 static_assert(sizeof(Struct_1409c91e0_obj) == 0x10, "Struct_1409c91e0_obj layout");
 }
@@ -29,7 +29,7 @@ struct Struct_1409c91e0_self {
     unsigned char _pad_0[0x8];
     void* listeners;  // 08  src: GUESS (low)
     unsigned char _pad_10[0x8];
-    unsigned int unk18;  // 18
+    unsigned int listenerCount;  // 18  src: GUESS (medium)
     unsigned char _pad_1C[0x4];
 };
 static_assert(sizeof(Struct_1409c91e0_self) == 0x20, "Struct_1409c91e0_self layout");
@@ -80,7 +80,7 @@ struct Elem {
 
 extern "C" void sub_1409c91e0(Struct_1409c91e0_self* self /* src: GUESS (medium) */, bool flag /* src: GUESS (medium) */) {
     // notify each listener with a fresh bool payload
-    for (unsigned idx = 0; idx < self->unk18; ++idx) {  // src: GUESS (medium)
+    for (unsigned idx = 0; idx < self->listenerCount; ++idx) {  // src: GUESS (medium)
         Elem* listeners = (Elem*)self->listeners;  // src: GUESS (medium)
         void* listener = listeners[idx].obj;  // src: GUESS (medium)
         Variant payload(flag);  // src: GUESS (medium)
@@ -92,13 +92,13 @@ extern "C" void sub_1409c91e0(Struct_1409c91e0_self* self /* src: GUESS (medium)
     if (entries) {
         unsigned entryCount = listenerArr->entryCount;  // src: GUESS (medium)
         if (entryCount) {
-            void** entryPtr = (void**)&entries->unk10;  // src: GUESS (medium)
+            void** entryPtr = (void**)&entries->callback;  // src: GUESS (medium)
             u64 remaining = entryCount;  // src: GUESS (low)
             do {
                 Struct_1409c91e0_obj* obj = (Struct_1409c91e0_obj*)*entryPtr;  // src: GUESS (medium)
                 if (obj) {
                     // refcount release; the last reference runs the object's destructor slot
-                    if (_InterlockedExchangeAdd((volatile long*)obj->unk08, -1) == 1)
+                    if (_InterlockedExchangeAdd((volatile long*)obj->refCount, -1) == 1)
                         ((PolymorphicObject*)obj)->DeletingDtor(1);
                 }
                 entryPtr += 3;

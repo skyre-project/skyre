@@ -62,7 +62,7 @@ struct Struct_1415f44e0_self {
     float right;                        // 14  src: GUESS (low) (field of UI_Text)
     float bottom;                        // 18  src: GUESS (low) (field of UI_Text)
     unsigned char _pad_1C[0x4];
-    unsigned long long unk20;           // 20
+    unsigned long long viewport;           // 20  src: GUESS (medium)
     unsigned int unk28;                 // 28
     unsigned char _pad_2C[0x4];
     unsigned long long parent;           // 30  src: GUESS (medium)
@@ -72,12 +72,12 @@ struct Struct_1415f44e0_self {
     unsigned int unk50;                 // 50
     unsigned char _pad_54[0x4];
     unsigned char text[0x20];          // 58  src: GUESS (medium)
-    unsigned char unk78[0x20];          // 78
+    unsigned char upperText[0x20];          // 78  src: GUESS (low) (field of UI_Text)
     unsigned char textFormat[0x38];          // 98  src: GUESS (medium)
-    unsigned int unkD0;                 // D0
+    unsigned int drawColor;                 // D0  src: GUESS (medium)
     unsigned char _pad_D4[0x4];
     void* debugText;                        // D8  src: GUESS (low) (field of UI_Text)
-    char unkE0;                         // E0
+    char isUpperCase;                         // E0  src: GUESS (medium)
     unsigned char _pad_E1[0x7];
 };
 static_assert(sizeof(Struct_1415f44e0_self) == 0xE8, "Struct_1415f44e0_self layout");
@@ -245,7 +245,7 @@ void* UI_Text::sub_1415f44e0(UI_Text* src /* src: GUESS (high) */) {
     Fn clearFn = (Fn)((void**)self->unk00)[1];  // src: GUESS (medium) -- vfunc[1] = Clear
     if (clearFn == sub_1415f4cd0) {
         // Inlined UI_Text::Clear defaults
-        self->unk20 = 0;
+        self->viewport = 0;
         self->parent = 0;
         self->unk50 = 0x10;
         self->unk28 = 0;
@@ -262,11 +262,11 @@ void* UI_Text::sub_1415f44e0(UI_Text* src /* src: GUESS (high) */) {
     if (self->debugText) GRefCountNTSImpl_Release(self->debugText);
     self->debugText = 0;
     StrAssign((char*)&self->text, (char*)&(*(unsigned char(*)[32])(&src->plainText)));
-    StrAssign((char*)&self->unk78, (char*)&(*(unsigned char(*)[32])(&src->upperText)));
-    self->unkE0 = src->isUpperCase;
+    StrAssign((char*)&self->upperText, (char*)&(*(unsigned char(*)[32])(&src->upperText)));
+    self->isUpperCase = src->isUpperCase;
     UI_TextFormat_ctor(&self->textFormat, &(*(unsigned char(*)[56])(&src->textColor)));
-    self->unkD0 = src->drawColor;
-    self->unk20 = src->viewport;
+    self->drawColor = src->drawColor;
+    self->viewport = src->viewport;
     self->unk50 = src->unk50;
     self->parent = (unsigned long long)src->button3;
     self->enabled = src->enabled;

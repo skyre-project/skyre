@@ -9,7 +9,7 @@ namespace {
 struct Struct_1408e4470_a1 {
     void* combatPathingRequest;  // 00  src: GUESS (low)
     unsigned char _pad_8[0x1];
-    bool unk09;                         // 09
+    bool isLargeActor;                         // 09  src: GUESS (medium)
     unsigned char unk0A;                // 0A
     unsigned char unk0B;                // 0B
     unsigned char _pad_C[0x4];
@@ -21,7 +21,7 @@ extern "C" float DAT_1420d40c0;
 
 extern "C" void sub_1408e4470(Struct_1408e4470_a1* object /* src: GUESS (low) */, const CombatPathingRequest* combatPathingRequest) {  // src: GUESS (confidence: low) (read off the code: a2 -> CombatPathingRequest)
     *(const char**)&object->combatPathingRequest = (const char*)combatPathingRequest;
-    object->unk09 = combatPathingRequest->actorAttributes.radius > fPathingLargeActorRadius_Pathfinding;
+    object->isLargeActor = combatPathingRequest->actorAttributes.radius > fPathingLargeActorRadius_Pathfinding;
     object->unk0A = (uint8_t)(*(const volatile uint32_t*)&combatPathingRequest->actorAttributes.data >> 4) & 1;
     object->unk0B = (uint8_t)(*(const volatile uint32_t*)&combatPathingRequest->actorAttributes.data >> 5) & 1;
 }

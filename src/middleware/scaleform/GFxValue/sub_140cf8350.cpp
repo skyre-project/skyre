@@ -22,7 +22,7 @@ namespace {
 // Struct_140cf8350_ctx: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_140cf8350_ctx {
     unsigned char _pad_0[0xF0];
-    Struct_140cf8350_unkF0* unkF0;  // F0
+    Struct_140cf8350_unkF0* context;  // F0  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_140cf8350_ctx) == 0xF8, "Struct_140cf8350_ctx layout");
 }
@@ -31,7 +31,7 @@ namespace {
 // Struct_140cf8350_owner: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_140cf8350_owner {
     unsigned char _pad_0[0x98];
-    unsigned char unk98[0x8];  // 98  src: SHAPE (embedded object: address only)
+    unsigned char objectInterface[0x8];  // 98  src: SHAPE (embedded object: address only); name src: GUESS (medium)
 };
 static_assert(sizeof(Struct_140cf8350_owner) == 0xA0, "Struct_140cf8350_owner layout");
 }
@@ -56,7 +56,7 @@ extern "C" bool sub_140cf8350(Struct_140cf5a40* self, Struct_1401bb0c0* slot2, v
     void** target = (void**)slot2;
     if (resolve) {
         Struct_140cf8350_owner* owner = (Struct_140cf8350_owner*)GFxCharacterHandle_ResolveCharacter(target, self->movieRoot);
-        if (!owner || !(target = (void**)&owner->unk98)) return false;
+        if (!owner || !(target = (void**)&owner->objectInterface)) return false;
     }
     Struct_140cf8350_obj* obj = (Struct_140cf8350_obj*)self->movieRoot;
     void** srv = (void**)obj->srv;
@@ -65,7 +65,7 @@ extern "C" bool sub_140cf8350(Struct_140cf5a40* self, Struct_1401bb0c0* slot2, v
     scratch[0] = 0;
     GFxMovieRoot_GFxValue2ASValue(self->movieRoot, arg, scratch);
     resolve = 0;
-    slot2 = (Struct_1401bb0c0*)GASStringManager_CreateStringNode_09c80(ctx->unkF0->unk4F8, key);
+    slot2 = (Struct_1401bb0c0*)GASStringManager_CreateStringNode_09c80(ctx->context->unk4F8, key);
     ++slot2->refCount;
     bool r = ((bool (*)(void*, void*, void*, void*, void*))(*(void***)target)[3])(target, ctx, &slot2, scratch, &resolve);
     if (--slot2->refCount == 0) GASStringNode_ReleaseNode(slot2);

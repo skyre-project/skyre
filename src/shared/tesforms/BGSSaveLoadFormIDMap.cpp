@@ -96,8 +96,8 @@ struct TESDataHandler;
 namespace {
 // Struct_140614e70_node: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
 struct Struct_140614e70_node {
-    unsigned int unk00;                 // 00
-    unsigned int unk04;                 // 04
+    unsigned int key;                 // 00  src: GUESS (medium)
+    unsigned int formID;                 // 04  src: GUESS (medium)
     void* next;                        // 08  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_140614e70_node) == 0x10, "Struct_140614e70_node layout");
@@ -107,9 +107,9 @@ namespace {
 // field names: those of BGSSaveLoadFormIDMap at the same offsets
 struct Struct_140614e70_self {
     unsigned char _pad_0[0x3C];
-    unsigned int unk3C;  // 3C
+    unsigned int capacity;  // 3C  src: GUESS (medium)
     unsigned char _pad_40[0x8];
-    void* unk48;  // 48
+    void* sentinel;  // 48  src: GUESS (medium)
     unsigned char _pad_50[0x8];
     unsigned long long buckets;           // 58  src: GUESS (low)
     int nextIndex;                          // 60
@@ -233,14 +233,14 @@ long long BGSSaveLoadFormIDMap::Save(NiBinaryStream* out /* src: GUESS (low) */)
             BSCRC32_CRC_4Bytes(&hash, index);
             unsigned long long buckets = self->buckets;  // src: GUESS (medium) bucket array base
             Struct_140614e70_node* node;  // src: GUESS (medium) current entry in bucket chain
-            if (buckets && (node = (Struct_140614e70_node*)(buckets + 0x10 * (hash & (unsigned)(self->unk3C - 1))),
+            if (buckets && (node = (Struct_140614e70_node*)(buckets + 0x10 * (hash & (unsigned)(self->capacity - 1))),
                             *(unsigned long long*)&node->next)) {
-                while (node->unk00 != index) {
+                while (node->key != index) {
                     node = (Struct_140614e70_node*)node->next;
-                    if ((char*)node == (char*)self->unk48)
+                    if ((char*)node == (char*)self->sentinel)
                         goto LABEL_8;
                 }
-                value = node->unk04;
+                value = node->formID;
             } else {
             LABEL_8:
                 value = 0;  // not found in table

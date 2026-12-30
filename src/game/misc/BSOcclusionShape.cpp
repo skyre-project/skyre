@@ -29,7 +29,7 @@ extern "C" void operator_delete_sized(void* block, unsigned long long size);  //
 namespace {
 // Struct_140fdb980_volume_el: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_140fdb980_volume_el {
-    unsigned char unk00[0x8];  // 00  src: SHAPE (embedded object: address only)
+    unsigned char plane[0x8];  // 00  src: SHAPE (embedded object: address only); name src: GUESS (medium)
     unsigned char _pad_8[0x8];
 };
 static_assert(sizeof(Struct_140fdb980_volume_el) == 0x10, "Struct_140fdb980_volume_el layout");
@@ -303,8 +303,8 @@ unsigned char BSOcclusionShape::TestQuadVisible(Struct_140fdb980* volume /* src:
     do {
         if (r)
             break;
-        if (BSOcclusionShape_TestLineSegmentAllPlanes(quad, quad + 6, (float*)((Struct_140fdb980_volume_el*)volume)[p].unk00, volume) ||
-            BSOcclusionShape_TestLineSegmentAllPlanes(quad + 3, quad + 9, (float*)((Struct_140fdb980_volume_el*)volume)[p].unk00, volume))
+        if (BSOcclusionShape_TestLineSegmentAllPlanes(quad, quad + 6, (float*)((Struct_140fdb980_volume_el*)volume)[p].plane, volume) ||
+            BSOcclusionShape_TestLineSegmentAllPlanes(quad + 3, quad + 9, (float*)((Struct_140fdb980_volume_el*)volume)[p].plane, volume))
             r = 1;
         ++p;
     } while ((int)p < 6);

@@ -17,7 +17,7 @@ struct Struct_14008a130_DAT_1431ee5e8 {
     unsigned char _pad_0[0x4];
     unsigned char unk04[0x8];           // 04  src: SHAPE (embedded object: address only)
     unsigned int unk0C;                 // 0C
-    void* unk10;                        // 10
+    void* entries;                        // 10  src: GUESS (medium)
     unsigned char _pad_18[0x300];
     unsigned long long unk318;          // 318
 };
@@ -53,7 +53,7 @@ extern "C" void sub_14008a130()
                 memset(BSPathing_BuildPath_static_data_2, 0, sizeof(BSPathing_BuildPath_static_data_2));
                 *(unsigned long long*)((Struct_14008a130_DAT_1431ee5e8*)BSPathing_BuildPath_static_data_2)->unk04 = 0;
                 ((Struct_14008a130_DAT_1431ee5e8*)BSPathing_BuildPath_static_data_2)->unk0C = 0;
-                *(const void**)&((Struct_14008a130_DAT_1431ee5e8*)BSPathing_BuildPath_static_data_2)->unk10 = BSPathing_BuildPath_static_data;
+                *(const void**)&((Struct_14008a130_DAT_1431ee5e8*)BSPathing_BuildPath_static_data_2)->entries = BSPathing_BuildPath_static_data;
                 ((Struct_14008a130_DAT_1431ee5e8*)BSPathing_BuildPath_static_data_2)->unk318 = 0;
                 atexit(dtor_14178ddd0);
                 _Init_thread_footer(&BSPathing_BuildPath_guard);

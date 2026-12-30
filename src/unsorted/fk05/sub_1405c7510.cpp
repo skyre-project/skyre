@@ -35,7 +35,7 @@ namespace {
 // Struct_1405c7510_castSub: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_1405c7510_castSub {
     unsigned char _pad_0[0x10];
-    Struct_1405c7510_data* unk10;  // 10
+    Struct_1405c7510_data* body;  // 10  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_1405c7510_castSub) == 0x18, "Struct_1405c7510_castSub layout");
 }
@@ -44,7 +44,7 @@ namespace {
 // Struct_1405c7510_data: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_1405c7510_data {
     unsigned char _pad_0[0x282];
-    unsigned short unk282;  // 282
+    unsigned short weight;  // 282  src: GUESS (low)
     unsigned char _pad_284[0x4];
 };
 static_assert(sizeof(Struct_1405c7510_data) == 0x288, "Struct_1405c7510_data layout");
@@ -123,8 +123,8 @@ extern "C" unsigned int sub_1405c7510(Struct_1405c7510_a1* object /* src: GUESS 
                 } else {
                     val = isTarget ? 0x4000 : 0;
                 }
-                Struct_1405c7510_data* data = castSub->unk10;
-                data->unk282 = val;
+                Struct_1405c7510_data* data = castSub->body;
+                data->weight = val;
             }
         }
     }

@@ -7,7 +7,7 @@ namespace {
 // Struct_14112c2d0_unk20: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_14112c2d0_unk20 {
     unsigned char _pad_0[0x14];
-    int unk14;  // 14
+    int codeSize;  // 14  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_14112c2d0_unk20) == 0x18, "Struct_14112c2d0_unk20 layout");
 }
@@ -24,12 +24,12 @@ extern "C" unsigned __int64 sub_14112c2d0(hkpMoppDefaultAssembler* self, hkpMopp
     Struct_14112c260* q = (Struct_14112c260*)node;
     int unk14;
     hkpMoppDefaultAssembler_fixScale(0, node);
-    unk14 = ((Struct_14112c2d0_unk20*)p->codeGenerator)->unk14;
+    unk14 = ((Struct_14112c2d0_unk20*)p->codeGenerator)->codeSize;
     ++p->assembledNodeCount;
     hkpMoppDefaultAssembler_addTerminals(self, node, rightNode, leftNode);
     hkpMoppDefaultAssembler_addCut(self, node, leftNode);
-    q->unk60 = ((Struct_14112c2d0_unk20*)p->codeGenerator)->unk14;
-    unsigned __int64 result = (unsigned)(((Struct_14112c2d0_unk20*)p->codeGenerator)->unk14 - unk14);
+    q->unk60 = ((Struct_14112c2d0_unk20*)p->codeGenerator)->codeSize;
+    unsigned __int64 result = (unsigned)(((Struct_14112c2d0_unk20*)p->codeGenerator)->codeSize - unk14);
     q->unk3C = 1;
     return result;
 }

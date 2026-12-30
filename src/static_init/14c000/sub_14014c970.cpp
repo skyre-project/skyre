@@ -7,7 +7,7 @@ namespace {
 // Struct_14014c970_a0: the fields this code uses; src: SHAPE (confidence: low, one object only because its slots are read by fixed numbers; 4 accesses, class not known)
 struct Struct_14014c970_a0 {
     unsigned char _pad_0[0x8];
-    long long unk08;                    // 08
+    long long next;                    // 08  src: GUESS (medium)
 };
 }
 
@@ -27,18 +27,18 @@ struct ChainNode {
 }  // namespace
 
 extern "C" void sub_14014c970(long long* self, CallbackFn cb, void* arg) throw(...) {
-  long long n = ((Struct_14014c970_a0*)self)->unk08;
+  long long n = ((Struct_14014c970_a0*)self)->next;
   if (n != 0) {
     do {
       long long* link = (long long*)(n + 8);
       n = *link;
       *link = 0;
       if (cb != 0) {
-        cb((void*)((Struct_14014c970_a0*)self)->unk08, arg);
+        cb((void*)((Struct_14014c970_a0*)self)->next, arg);
       } else {
-        delete (ChainNode*)((Struct_14014c970_a0*)self)->unk08;
+        delete (ChainNode*)((Struct_14014c970_a0*)self)->next;
       }
-      ((Struct_14014c970_a0*)self)->unk08 = n;
+      ((Struct_14014c970_a0*)self)->next = n;
     } while (n != 0);
     *self = 0;
   } else {

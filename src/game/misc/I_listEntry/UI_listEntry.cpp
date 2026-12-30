@@ -38,7 +38,7 @@ namespace {
 // Struct_141624510_bar: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_141624510_bar {
     unsigned char _pad_0[0x70];
-    float unk70;                        // 70
+    float fullPrice;                        // 70  src: GUESS (medium)
     float secondaryVal;                        // 74  src: GUESS (low)
 };
 static_assert(sizeof(Struct_141624510_bar) == 0x78, "Struct_141624510_bar layout");
@@ -511,7 +511,7 @@ void UI_listEntry::UpdateEntryText() {
             Struct_141624510* data3 = this->itemInfo;  // src: GUESS (medium) list entry data block
             int secondaryVal = data3->usesAlternatePrice ? data3->alternatePrice : data3->salePrice;  // src: GUESS (low) secondary value
             Struct_141624510_bar* bar = (Struct_141624510_bar*)this->saleBadge;  // src: GUESS (medium) bar/gauge object
-            bar->unk70 = data3->fullPrice;
+            bar->fullPrice = data3->fullPrice;
             bar->secondaryVal = secondaryVal;
             CreationsMenuItem_SetupSaleBadge(this->saleBadge);
             char* barVt = (char*)this->saleBadge;  // src: GUESS (medium) bar/gauge object

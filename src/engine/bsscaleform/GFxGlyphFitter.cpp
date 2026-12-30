@@ -11,8 +11,8 @@
 namespace {
 // Struct_140eab240_value_el: the fields this code uses; src: SHAPE (2 accesses, class not known)
 struct Struct_140eab240_value_el {
-    short unk00;                        // 00
-    short unk02;                        // 02
+    short x;                        // 00  src: GUESS (medium)
+    short y;                        // 02  src: GUESS (medium)
 };
 }
 
@@ -20,7 +20,7 @@ namespace {
 // Struct_140eab240_value_el_2: the fields this code uses; src: SHAPE (1 accesses, class not known)
 struct Struct_140eab240_value_el_2 {
     unsigned char _pad_0[0x4];
-    unsigned int unk04;  // 04
+    unsigned int vertexCount;  // 04  src: GUESS (medium)
 };
 }
 extern "C" void sub_140eaaea0(void*);
@@ -84,7 +84,7 @@ unsigned long long GFxGlyphFitter::LineTo(short packedLo /* src: GUESS (medium) 
     unsigned long long slot = last & 0x3F;  // src: GUESS (medium)
     // Current tail chunk pointer; the record is reused as the return value.
     unsigned long long value = ((unsigned long long*)chunks)[(last >> 6)];  // src: GUESS (medium)
-    if (packedLo != ((Struct_140eab240_value_el*)value)[slot].unk00 || packedHi != ((Struct_140eab240_value_el*)value)[slot].unk02) {
+    if (packedLo != ((Struct_140eab240_value_el*)value)[slot].x || packedHi != ((Struct_140eab240_value_el*)value)[slot].y) {
         unsigned long long chunkIdx = count >> 6;  // src: GUESS (medium)
         if (chunkIdx >= this->Vertices_NumPages) {
             GArrayPagedBase_GFxGlyphFitter_VertexType_allocatePage((char*)&this->Vertices, chunkIdx);
@@ -96,7 +96,7 @@ unsigned long long GFxGlyphFitter::LineTo(short packedLo /* src: GUESS (medium) 
         // Bump the refcount of the record for the newest entry (16 records per chunk).
         unsigned long long refIdx = this->Contours - 1;  // src: GUESS (medium)
         value = ((unsigned long long*)this->Contours_Pages)[(refIdx >> 4)];
-        ++*(unsigned*)&((Struct_140eab240_value_el_2*)value)[(refIdx & 0xF)].unk04;
+        ++*(unsigned*)&((Struct_140eab240_value_el_2*)value)[(refIdx & 0xF)].vertexCount;
     }
     return value;  // src: GUESS (low)
 }

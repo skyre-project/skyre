@@ -10,7 +10,7 @@ namespace {
 // Struct_CachedScale_ret: the fields this code uses; src: SHAPE (1 accesses, class not known)
 struct Struct_CachedScale_ret {
     unsigned char _pad_0[0x2A08];
-    int unk2A08;  // 2A08
+    int initThreadEpoch;  // 2A08  src: GUESS (medium)
 };
 }
 
@@ -35,7 +35,7 @@ __forceinline char* ThreadLocalBlock() {
 
 // Returns the scale 1/k that the packed components are multiplied by; computed once, guarded like a static local.
 __forceinline float CachedScale() {
-    if (UnpackSmallestThreeQuaternion24_guard > ((Struct_CachedScale_ret*)(ThreadLocalBlock()))->unk2A08) {
+    if (UnpackSmallestThreeQuaternion24_guard > ((Struct_CachedScale_ret*)(ThreadLocalBlock()))->initThreadEpoch) {
         crt_Init_thread_header(&UnpackSmallestThreeQuaternion24_guard);
         if (UnpackSmallestThreeQuaternion24_guard == -1) {
             DAT_143272f7c = DAT_141a162d8;

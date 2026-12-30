@@ -44,7 +44,7 @@ namespace {
 // Struct_141200410_base: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_141200410_base {
     unsigned char _pad_0[0x10];
-    unsigned char unk10[0x8];           // 10  src: SHAPE (embedded object: address only)
+    unsigned char next[0x8];           // 10  src: SHAPE (embedded object: address only); name src: GUESS (medium)
 };
 static_assert(sizeof(Struct_141200410_base) == 0x18, "Struct_141200410_base layout");
 }
@@ -53,8 +53,8 @@ namespace {
 // Struct_141200410_cur: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_141200410_cur {
     unsigned char _pad_0[0x8];
-    char* unk08;                        // 08
-    void* unk10;                        // 10
+    char* grid;                        // 08  src: GUESS (medium)
+    void* next;                        // 10  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_141200410_cur) == 0x18, "Struct_141200410_cur layout");
 }
@@ -254,7 +254,7 @@ void BSPathingLOSGridMap::Clear() {
         do {
             if ((char*)cur >= end)
                 break;
-            if (cur->unk10)
+            if (cur->next)
                 found = 1;
             else
                 ++cur;
@@ -272,19 +272,19 @@ void BSPathingLOSGridMap::Clear() {
         if ((char*)cur == limit)
             break;
         if (cur) {
-            char* obj = cur->unk08;  // src: GUESS (medium) owned object at entry+8
+            char* obj = cur->grid;  // src: GUESS (medium) owned object at entry+8
             if (obj)
                 ((PolymorphicObject*)obj)->DeletingDtor(1);
         }
         do
             ++cur;
-        while ((char*)cur < end && !cur->unk10);
+        while ((char*)cur < end && !cur->next);
     }
     unsigned int count;  // src: GUESS (medium) live entry count
     if (base) {
         count = this->navMeshToLOSGridMap.capacity;
         if (count) {
-            char* slot = (char*)&base->unk10;  // src: GUESS (medium) per-entry flag slot
+            char* slot = (char*)&base->next;  // src: GUESS (medium) per-entry flag slot
             do {
                 --count;
                 if (*(void**)slot) {
@@ -332,7 +332,7 @@ char BSPathingLOSGridMap::SetLOSMapFromSeenTriangles(void** losMapOut /* src: GU
         do {
             if ((char*)it >= end)
                 break;
-            if (it->unk10)
+            if (it->next)
                 found = 1;
             else
                 ++it;
@@ -341,7 +341,7 @@ char BSPathingLOSGridMap::SetLOSMapFromSeenTriangles(void** losMapOut /* src: GU
     while ((char*)it != bucketEnd((char*)this)) {
         Struct_141200650_obj* obj = 0;  // src: GUESS (medium) entry object
         if (it)
-            obj = (Struct_141200650_obj*)it->unk08;
+            obj = (Struct_141200650_obj*)it->grid;
         Struct_141200650_ref* ref = 0;  // src: GUESS (medium) ref to release after the step
         Struct_141200650_got* got = 0;  // src: GUESS (medium) acquired ref
         if (obj->navMeshInfo) {
@@ -362,7 +362,7 @@ char BSPathingLOSGridMap::SetLOSMapFromSeenTriangles(void** losMapOut /* src: GU
         }
         do
             ++it;
-        while ((char*)it < end && !it->unk10);
+        while ((char*)it < end && !it->next);
         if (ref) {
             if (_InterlockedExchangeAdd((volatile long*)&ref->refCount, -1) == 1)
                 EH(((void (*)(void*, int))(*(const PolymorphicObject_vtbl**)ref)->DeletingDtor)(ref, 1));
@@ -381,7 +381,7 @@ char BSPathingLOSGridMap::SetLOSMapFromSeenTriangles(void** losMapOut /* src: GU
         do {
             if ((char*)it >= end)
                 break;
-            if (it->unk10)
+            if (it->next)
                 found = 1;
             else
                 ++it;
@@ -390,14 +390,14 @@ char BSPathingLOSGridMap::SetLOSMapFromSeenTriangles(void** losMapOut /* src: GU
     while ((char*)it != bucketEnd((char*)this)) {
         Struct_141200650_obj* obj = 0;  // src: GUESS (medium) entry object
         if (it)
-            obj = (Struct_141200650_obj*)it->unk08;
+            obj = (Struct_141200650_obj*)it->grid;
         Struct_141200650_got* got = 0;  // src: GUESS (medium) acquired ref
         Opaque_141200650_inner* inner = (Opaque_141200650_inner*)obj->navMeshInfo;  // src: GUESS (medium) inner ref of the entry
         if (inner && BSNavmeshInfo_GetNavMesh((char*)inner, (void**)&got))
             EH(BSPathingLOSGrid_SetLOSMapFromSeenTriangles(obj, out));
         do
             ++it;
-        while ((char*)it < end && !it->unk10);
+        while ((char*)it < end && !it->next);
         if (got && _InterlockedExchangeAdd((volatile long*)got->refCount, -1) == 1)
             EH(((void (*)(void*, int))(*(const PolymorphicObject_vtbl**)got)->DeletingDtor)(got, 1));
     }

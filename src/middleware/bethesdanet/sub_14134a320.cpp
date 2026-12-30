@@ -8,8 +8,8 @@ namespace {
 struct Struct_14134a320_self {
     unsigned char _pad_0[0x21FB8];
     unsigned char unk21FB8[0x1070];     // 21FB8  src: SHAPE (embedded object: address only)
-    void* unk23028;                     // 23028
-    unsigned char unk23030[0x8];        // 23030  src: SHAPE (embedded object: address only)
+    void* callback;                     // 23028  src: GUESS (medium)
+    unsigned char callbackDeleter[0x8];        // 23030  src: SHAPE (embedded object: address only); name src: GUESS (medium)
 };
 static_assert(sizeof(Struct_14134a320_self) == 0x23038, "Struct_14134a320_self layout");
 }
@@ -28,10 +28,10 @@ struct MemberGuard {
 extern "C" void sub_14134a320(Struct_14134a320_self* self) {
     void (*fn)(void*);
     *(void**)self = bnet_HttpRequest_void_t_vftable;
-    fn = *(void (**)(void*))self->unk23030;
+    fn = *(void (**)(void*))self->callbackDeleter;
     if (fn)
-        fn(self->unk23028);
-    self->unk23028 = 0;
+        fn(self->callback);
+    self->callback = 0;
     {
         MemberGuard g = {(void**)self->unk21FB8};
     }

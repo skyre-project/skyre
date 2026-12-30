@@ -13,9 +13,9 @@ namespace {
 // Struct_14112f1e0_a2: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_14112f1e0_a2 {
     unsigned char _pad_0[0x1];
-    char unk01;  // 01
+    char useUnitCube;  // 01  src: GUESS (medium)
     unsigned char _pad_2[0x12];
-    float unk14;  // 14
+    float tolerance;  // 14  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_14112f1e0_a2) == 0x18, "Struct_14112f1e0_a2 layout");
 }
@@ -37,7 +37,7 @@ extern "C" bool* sub_14112f6b0(bool* result, void* points, void* a3, void* usedV
 
 // locals: src: GUESS (confidence: low) (named from their use)
 extern "C" bool* sub_14112f1e0(bool* validOut /* src: GUESS (low) */, Struct_14112f1e0_a2* object /* src: GUESS (low) */, __m128* pointsIn /* src: GUESS (low) */, int pointTotal /* src: GUESS (low) */, long long hull /* src: GUESS (medium) */, long long usedVerts /* src: GUESS (low) */) {
-    float unk14 = object->unk14;
+    float unk14 = object->tolerance;
     char planarFlag = 0;
     ArrData arrData;
     arrData.p = 0;
@@ -71,7 +71,7 @@ extern "C" bool* sub_14112f1e0(bool* validOut /* src: GUESS (low) */, Struct_141
         }
     }
     void* usedVertex = (void*)usedVerts;
-    if (object->unk01) {
+    if (object->useUnitCube) {
         convertToUnitCube((void*)usedVerts, &cubeScaleA, &cubeMinA);
         convertToUnitCube(&arrData, &cubeScaleB, &cubeMinB);
     }
@@ -81,7 +81,7 @@ extern "C" bool* sub_14112f1e0(bool* validOut /* src: GUESS (low) */, Struct_141
         *validOut = *hkGeomConvexHullTester_isValidPlanarHull((bool*)planeBuf, &arrData, (void*)hull, usedVertex, &planeArr, &triArr, unk14);
     else
         *validOut = *sub_14112f6b0((bool*)planeBuf, &arrData, (void*)hull, usedVertex, &planeArr, &triArr, unk14);
-    if (object->unk01) {
+    if (object->useUnitCube) {
         ScaleAndOffsetVertices((void*)usedVerts, &cubeScaleA, &cubeMinA);
         ScaleAndOffsetVertices(&arrData, &cubeScaleB, &cubeMinB);
     }

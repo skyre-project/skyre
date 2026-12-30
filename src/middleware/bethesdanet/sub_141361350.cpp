@@ -7,12 +7,12 @@ namespace {
 struct Struct_141361350_self {
     void* unk00;  // 00
     unsigned char _pad_8[0x21FB0];
-    unsigned char unk21FB8[0x1070];     // 21FB8  src: SHAPE (embedded object: address only)
-    void* unk23028;                     // 23028
-    unsigned char unk23030[0x10];       // 23030  src: SHAPE (embedded object: address only)
-    void* unk23040;                     // 23040
-    void* unk23048;                     // 23048
-    void* unk23050;                     // 23050
+    unsigned char jsonWriter[0x1070];     // 21FB8  src: SHAPE (embedded object: address only); name src: GUESS (medium)
+    void* callback;                     // 23028  src: GUESS (medium)
+    unsigned char callbackDeleter[0x10];       // 23030  src: SHAPE (embedded object: address only); name src: GUESS (medium)
+    void* begin;                     // 23040  src: GUESS (low)
+    void* end;                     // 23048  src: GUESS (low)
+    void* capacityEnd;                     // 23050  src: GUESS (low)
 };
 static_assert(sizeof(Struct_141361350_self) == 0x23058, "Struct_141361350_self layout");
 }
@@ -24,20 +24,20 @@ extern "C" void* DAT_143356370;
 extern "C" char DAT_141af6960[];
 
 extern "C" char* sub_141361350(Struct_141361350_self* self, char flags) {
-    void* unk23040 = self->unk23040;
+    void* unk23040 = self->begin;
     if (unk23040) {
         if (g_bnet_ModDetails_dtor_pItem && g_bnet_ModDetails_dtor_ptr)
             ((void (*)(void*))g_bnet_ModDetails_dtor_ptr)(unk23040);
-        self->unk23040 = 0;
-        self->unk23048 = 0;
-        self->unk23050 = 0;
+        self->begin = 0;
+        self->end = 0;
+        self->capacityEnd = 0;
     }
     self->unk00 = bnet_Mods_DownloadCollectionRequest_Base_vftable;
-    void (*f)(void*) = *(void (**)(void*))(&self->unk23030);
+    void (*f)(void*) = *(void (**)(void*))(&self->callbackDeleter);
     if (f)
-        f(self->unk23028);
-    self->unk23028 = 0;
-    bnet_TextBuffers_Clear((void**)&self->unk21FB8);
+        f(self->callback);
+    self->callback = 0;
+    bnet_TextBuffers_Clear((void**)&self->jsonWriter);
     bnet_Request_dtor_283c0((char*)self);
     if (flags & 1)
         ((void (*)(char*, unsigned))operator_delete_sized)((char*)self, 0x23088);

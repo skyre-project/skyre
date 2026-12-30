@@ -5,7 +5,7 @@ namespace {
 // Struct_140137220_a1: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_140137220_a1 {
     unsigned char _pad_0[0x10];
-    unsigned int unk10;                 // 10
+    unsigned int count;                 // 10  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_140137220_a1) == 0x14, "Struct_140137220_a1 layout");
 }
@@ -17,10 +17,10 @@ extern "C" long long sub_140137220(Struct_140137220_a1* arrayStorage /* src: GUE
   try {
     if (*(void**)arrayStorage) {
       BSTArrayHeapAllocator_Deallocate((void**)arrayStorage);
-      arrayStorage->unk10 = 0;
-      BSTArrayBase_dtor_e0ca0((char*)&arrayStorage->unk10);
+      arrayStorage->count = 0;
+      BSTArrayBase_dtor_e0ca0((char*)&arrayStorage->count);
     } else {
-      BSTArrayBase_dtor_e0ca0((char*)&arrayStorage->unk10);
+      BSTArrayBase_dtor_e0ca0((char*)&arrayStorage->count);
     }
     return ((long long(*)(void*))BSTArrayHeapAllocator_dtor)(arrayStorage);
   } catch (...) {

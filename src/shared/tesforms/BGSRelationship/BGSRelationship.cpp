@@ -210,7 +210,7 @@ namespace {
 // Struct_1403a4e80_DAT_14209a620: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_1403a4e80_DAT_14209a620 {
     unsigned char _pad_0[0x8];
-    int unk08;  // 08
+    int favorPoints;  // 08  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_1403a4e80_DAT_14209a620) == 0xC, "Struct_1403a4e80_DAT_14209a620 layout");
 }
@@ -218,7 +218,7 @@ namespace {
 // Struct_1403a4e80_rel: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_1403a4e80_rel {
     unsigned char _pad_0[0x38];
-    unsigned int unk38;  // 38
+    unsigned int level;  // 38  src: GUESS (low) (field of BGSRelationship)
 };
 static_assert(sizeof(Struct_1403a4e80_rel) == 0x3C, "Struct_1403a4e80_rel layout");
 }
@@ -226,7 +226,7 @@ namespace {
 // Struct_1403a4e80_levelEntry: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_1403a4e80_levelEntry {
     unsigned char _pad_0[0x8];
-    int unk08;  // 08
+    int favorPoints;  // 08  src: GUESS (medium)
     unsigned char _pad_C[0x4];
 };
 static_assert(sizeof(Struct_1403a4e80_levelEntry) == 0x10, "Struct_1403a4e80_levelEntry layout");
@@ -778,14 +778,14 @@ int BGSRelationship::GetRelationshipFavorPointsValue(TESNPC* apNPC1 /* name src:
     int result = 0;  // src: GUESS (medium) returned value, updated only on the relationship path
     int defaultValue;  // src: GUESS (low) value taken from the global when no relationship is found
     if (g_BGSRelationship_GetRelationshipFavorPointsValue_ptr != nullptr)
-        defaultValue = ((Struct_1403a4e80_DAT_14209a620*)g_BGSRelationship_GetRelationshipFavorPointsValue_ptr)->unk08;
+        defaultValue = ((Struct_1403a4e80_DAT_14209a620*)g_BGSRelationship_GetRelationshipFavorPointsValue_ptr)->favorPoints;
     else
         defaultValue = result;
     Struct_1403a4e80_rel* rel = (Struct_1403a4e80_rel*)BGSRelationship_GetRelationship(apNPC1, apNPC2);  // src: GUESS (medium) relationship from GetRelationship
     if (rel != nullptr) {
         // reads 4 bytes at the uint8 level field (0x38) and masks to a table index
-        Struct_1403a4e80_levelEntry* levelEntry = (Struct_1403a4e80_levelEntry*)FavorPointsValue[rel->unk38 & 0x7fffffffu];  // src: GUESS (low) table entry for the level
-        if (levelEntry != nullptr) result = levelEntry->unk08;
+        Struct_1403a4e80_levelEntry* levelEntry = (Struct_1403a4e80_levelEntry*)FavorPointsValue[rel->level & 0x7fffffffu];  // src: GUESS (low) table entry for the level
+        if (levelEntry != nullptr) result = levelEntry->favorPoints;
         return result;
     }
     return defaultValue;  // src: GUESS (low)

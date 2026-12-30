@@ -10,7 +10,7 @@ namespace {
 // Struct_1413684e0_v8: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_1413684e0_v8 {
     unsigned char _pad_0[0x20];
-    unsigned char unk20[0x8];  // 20  src: SHAPE (embedded object: address only)
+    unsigned char inlineBuffer[0x8];  // 20  src: SHAPE (embedded object: address only); name src: GUESS (medium)
 };
 static_assert(sizeof(Struct_1413684e0_v8) == 0x28, "Struct_1413684e0_v8 layout");
 }
@@ -19,7 +19,7 @@ namespace {
 // Struct_1413684e0_a3: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_1413684e0_a3 {
     unsigned char _pad_0[0x158];
-    unsigned char unk158[0x8];  // 158  src: SHAPE (embedded object: address only)
+    unsigned char hasLanguage[0x8];  // 158  src: SHAPE (embedded object: address only); name src: GUESS (low)
 };
 static_assert(sizeof(Struct_1413684e0_a3) == 0x160, "Struct_1413684e0_a3 layout");
 }
@@ -28,7 +28,7 @@ namespace {
 // Struct_1413684e0_c: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_1413684e0_c {
     unsigned char _pad_0[0x8];
-    int unk08;  // 08
+    int useCount;  // 08  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_1413684e0_c) == 0xC, "Struct_1413684e0_c layout");
 }
@@ -37,7 +37,7 @@ namespace {
 // Struct_1413684e0_c2: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_1413684e0_c2 {
     unsigned char _pad_0[0x8];
-    int unk08;  // 08
+    int useCount;  // 08  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_1413684e0_c2) == 0xC, "Struct_1413684e0_c2 layout");
 }
@@ -64,7 +64,7 @@ extern "C" void* sub_1413684e0(void* self, long long* pair /* src: GUESS (low) *
     Struct_1413684e0_v8* searchCollectionUrl = (Struct_1413684e0_v8*)bnet_Mods_BuildSearchCollectionUrl(buf, query);
     void* unk20 = (void*)((long long*)searchCollectionUrl)[0];
     if (((long long*)searchCollectionUrl)[2] == ((long long*)searchCollectionUrl)[0])
-        unk20 = &searchCollectionUrl->unk20;
+        unk20 = &searchCollectionUrl->inlineBuffer;
     bnet_Mods_ListCollectionRequest_Base_ctor(self, 10, unk20, 0, contentType, 0, 0);
     if (buf[0]) {
         if (g_bnet_ModDetails_dtor_pItem && g_bnet_ModDetails_dtor_ptr)
@@ -78,19 +78,19 @@ extern "C" void* sub_1413684e0(void* self, long long* pair /* src: GUESS (low) *
     sessionToken.c = 0;
     Struct_1413684e0_c* c = (Struct_1413684e0_c*)pair[1];
     if (c) {
-        _InterlockedIncrement((volatile long*)&c->unk08);
+        _InterlockedIncrement((volatile long*)&c->useCount);
         c = (Struct_1413684e0_c*)pair[1];
     }
     sessionToken.p = (void*)pair[0];
     sessionToken.c = (volatile long*)c;
     bnet_Request_AddSessionToken((Client*)self, sessionToken, true);
-    if (*(char*)&query->unk158) {
+    if (*(char*)&query->hasLanguage) {
         SP copy;
         copy.p = 0;
         copy.c = 0;
         Struct_1413684e0_c2* c2 = (Struct_1413684e0_c2*)pair[1];
         if (c2) {
-            _InterlockedIncrement((volatile long*)&c2->unk08);
+            _InterlockedIncrement((volatile long*)&c2->useCount);
             c2 = (Struct_1413684e0_c2*)pair[1];
         }
         copy.p = (void*)pair[0];

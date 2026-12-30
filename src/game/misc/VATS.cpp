@@ -343,13 +343,13 @@ struct TESObjectWEAP;
 namespace {
 // Struct_140809290_request: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_140809290_request {
-    unsigned int unk00;  // 00
+    unsigned int commandType;  // 00  src: GUESS (low)
     unsigned char _pad_4[0x1];
     unsigned char unk05;  // 05
     unsigned char _pad_6[0x2];
-    unsigned char unk08;  // 08
+    unsigned char isActive;  // 08  src: GUESS (low)
     unsigned char _pad_9[0x3];
-    unsigned char unk0C[0x4];  // 0C  src: SHAPE (embedded object: address only)
+    unsigned char targetHandle[0x4];  // 0C  src: SHAPE (embedded object: address only); name src: GUESS (medium)
 };
 static_assert(sizeof(Struct_140809290_request) == 0x10, "Struct_140809290_request layout");
 }
@@ -892,15 +892,15 @@ void VATS::UpdateMeleeAttack(void* request__p) {
     SKD_FN(140809290);
     VATS* self /* src: GUESS (medium) */ = this;
     Struct_140809290_request* request /* src: GUESS (medium) */ = (Struct_140809290_request*)request__p;
-    if (request->unk08) {
+    if (request->isActive) {
         char* handleObj = 0;  // src: GUESS (medium)
-        BSPointerHandleManagerInterface_GetSmartPointer(&request->unk0C, &handleObj);
+        BSPointerHandleManagerInterface_GetSmartPointer(&request->targetHandle, &handleObj);
         HandleRef handleGuard;  // src: GUESS (high) RAII release of handleObj
         handleGuard.p = handleObj;
         Actor* objA = (Actor*)self->attacker;  // src: GUESS (medium)
         char* objB = (char*)self->stranger;  // src: GUESS (medium)
         char* handle = handleObj;  // src: GUESS (medium)
-        if ((((char*)objA) == objB || request->unk00 <= 2u) && handle) {
+        if ((((char*)objA) == objB || request->commandType <= 2u) && handle) {
             if (request->unk05) {
                 float value = Actor_GetAlphaMult((Actor*)objB);  // src: GUESS (low)
                 if (value != 1.0f) {

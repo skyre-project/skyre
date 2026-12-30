@@ -129,7 +129,7 @@ namespace {
 // Struct_140984530_ref: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_140984530_ref {
     unsigned char _pad_0[0x70];
-    unsigned char unk70[0x8];  // 70  src: SHAPE (embedded object: address only)
+    unsigned char extraList[0x8];  // 70  src: SHAPE (embedded object: address only); name src: GUESS (medium)
 };
 static_assert(sizeof(Struct_140984530_ref) == 0x78, "Struct_140984530_ref layout");
 }
@@ -148,8 +148,8 @@ struct Struct_140984530_entry {
     unsigned char _pad_4[0x4];
     void* text;  // 08  src: GUESS (low)
     unsigned char _pad_10[0x8];
-    float unk18;                        // 18
-    unsigned char unk1C;                // 1C
+    float distanceSquared;                        // 18  src: GUESS (medium)
+    unsigned char isForced;                // 1C  src: GUESS (low)
     unsigned char _pad_1D[0x3];
 };
 static_assert(sizeof(Struct_140984530_entry) == 0x20, "Struct_140984530_entry layout");
@@ -497,7 +497,7 @@ bool SubtitleManager::DisplayNextSubtitle() {
         ((bool (*)(unsigned* handle, char** out))BSPointerHandleManagerInterface_GetSmartPointer)((unsigned int*)entry, &refGuard.p);
         TESForm* ref = (TESForm*)(refGuard.p);  // src: GUESS (medium)
 
-        if (!ref || (entry->unk1C == 0 && (fMaxSubtitleDistance_Interface * fMaxSubtitleDistance_Interface) < entry->unk18)) {
+        if (!ref || (entry->isForced == 0 && (fMaxSubtitleDistance_Interface * fMaxSubtitleDistance_Interface) < entry->distanceSquared)) {
             unsigned int fallbackId = BSUntypedPointerHandle_16_10_hNull;  // src: GUESS (low)
             res = false;
             notifier->currentSpeakerHandle = fallbackId;
@@ -511,7 +511,7 @@ bool SubtitleManager::DisplayNextSubtitle() {
                 if (bShowSubtitleSpeakerName_Interface != 0) {
                     const char* speakerName = nullptr;  // src: GUESS (medium)
                     TESForm* asChar = (TESForm*)((ref->formType == FormType::kActorCharacter) ? ((char*)ref) : nullptr);  // src: GUESS (low)
-                    if (!asChar || ExtraDataList_GetTextData(((Struct_140984530_ref*)ref)->unk70) != nullptr) {
+                    if (!asChar || ExtraDataList_GetTextData(((Struct_140984530_ref*)ref)->extraList) != nullptr) {
                         speakerName = (const char*)TESObjectREFR_GetDisplayFullName((long long)ref);
                     } else {
                         Struct_140984530_asChar2* asChar2 = (Struct_140984530_asChar2*)((ref->formType == FormType::kActorCharacter) ? ((char*)ref) : nullptr);  // src: GUESS (low)

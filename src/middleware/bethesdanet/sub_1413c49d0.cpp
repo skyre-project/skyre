@@ -7,7 +7,7 @@ namespace {
 struct Struct_1413c49d0_text {
     unsigned char _pad_0[0x8];
     volatile unsigned long long unk8;   // 08  length; zero = empty (volatile: retail stores the zero again after testing it)
-    unsigned char unk10;                // 10  first character of the inline buffer
+    unsigned char inlineBuffer;                // 10  first character of the inline buffer  src: GUESS (medium)
     unsigned char _pad_11[0x7];
 };
 static_assert(sizeof(Struct_1413c49d0_text) == 0x18, "Struct_1413c49d0_text layout");
@@ -15,14 +15,14 @@ static_assert(sizeof(Struct_1413c49d0_text) == 0x18, "Struct_1413c49d0_text layo
 // Struct_1413c49d0_state: the state record the owner points to at +0x23028; src: SHAPE (a view, class not known)
 struct Struct_1413c49d0_state {
     unsigned char _pad_0[0x2B0];
-    Struct_1413c49d0_text unk2B0;  // 2B0
+    Struct_1413c49d0_text errorText;  // 2B0  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_1413c49d0_state) == 0x2C8, "Struct_1413c49d0_state layout");
 
 // Struct_1413c49d0_owner: the part of the owner this function reads; src: SHAPE (a view, class not known)
 struct Struct_1413c49d0_owner {
     unsigned char _pad_0[0x23028];
-    Struct_1413c49d0_state* unk23028;  // 23028
+    Struct_1413c49d0_state* callback;  // 23028  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_1413c49d0_owner) == 0x23030, "Struct_1413c49d0_owner layout");
 }
@@ -31,11 +31,11 @@ static_assert(sizeof(Struct_1413c49d0_owner) == 0x23030, "Struct_1413c49d0_owner
 extern "C" void FixedString_Append_28a50(char* self /* src: GUESS (high) */, const char* text /* src: GUESS (high) */);  // 141328a50
 
 extern "C" void sub_1413c49d0(Struct_1413c49d0_owner* owner /* src: GUESS (high) */, const char* text /* src: GUESS (high) */) {
-    Struct_1413c49d0_state* state = owner->unk23028;
-    if (state->unk2B0.unk8 != 0)
+    Struct_1413c49d0_state* state = owner->callback;
+    if (state->errorText.unk8 != 0)
         return;
-    Struct_1413c49d0_text* message = &state->unk2B0;
+    Struct_1413c49d0_text* message = &state->errorText;
     message->unk8 = 0;
-    message->unk10 = 0;
+    message->inlineBuffer = 0;
     FixedString_Append_28a50((char*)message, text);
 }

@@ -8,9 +8,9 @@ namespace {
 // Struct_1412ce3f0_n: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_1412ce3f0_n {
     unsigned char _pad_0[0x10];
-    char* unk10;  // 10
+    char* name;  // 10  src: GUESS (medium)
     unsigned char _pad_18[0x8];
-    char* unk20;  // 20
+    char* next;  // 20  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_1412ce3f0_n) == 0x28, "Struct_1412ce3f0_n layout");
 }
@@ -38,19 +38,19 @@ extern "C" __int64 sub_1412ce3f0(char* src /* src: GUESS (medium) */, __int64 li
         const char* keyText = str_Empty_19;
         if (data) keyText = data;
         const char* unk10 = str_Empty_19;
-        if (n->unk10) unk10 = n->unk10;
+        if (n->name) unk10 = n->name;
         int order;
         if (keyText)
             order = _stricmp(unk10, keyText);
         else
-            order = n->unk10 != 0;
+            order = n->name != 0;
         if (data) {
             if (MemoryManager_Instance_uiinitFence != 2) ((MemoryManager*)MemoryManager_Instance_cbuffer)->OneTimeInit(&MemoryManager_Instance_uiinitFence);
             ((MemoryManager*)MemoryManager_Instance_cbuffer)->Deallocate(data, 0);
             s.data = 0;
         }
         if (!order) break;
-        n = (Struct_1412ce3f0_n*)n->unk20;
+        n = (Struct_1412ce3f0_n*)n->next;
         if (!n) return 0;
     }
     return (__int64)n;

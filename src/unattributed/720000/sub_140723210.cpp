@@ -8,7 +8,7 @@ namespace {
 // Struct_140723210_ctx: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_140723210_ctx {
     unsigned char _pad_0[0xB8];
-    unsigned char unkB8[0x8];  // B8  src: SHAPE (embedded object: address only)
+    unsigned char notifyTarget[0x8];  // B8  src: SHAPE (embedded object: address only); name src: GUESS (low)
 };
 static_assert(sizeof(Struct_140723210_ctx) == 0xC0, "Struct_140723210_ctx layout");
 }
@@ -39,7 +39,7 @@ namespace {
 // Struct_140723210_self: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_140723210_self {
     unsigned char _pad_0[0x8];
-    Struct_140723210_parent* unk08;  // 08
+    Struct_140723210_parent* parent;  // 08  src: GUESS (low)
 };
 static_assert(sizeof(Struct_140723210_self) == 0x10, "Struct_140723210_self layout");
 }
@@ -49,7 +49,7 @@ extern "C" float DAT_141b5bde4;
 extern "C" unsigned int sub_14028baf0(void* p);
 
 extern "C" int sub_140723210(Struct_140723210_self* self /* src: GUESS (medium) */, Struct_140723210_ctx* ctx /* src: GUESS (low) */) {
-    Struct_140723210_parent* parent = self->unk08;  // src: GUESS (medium)
+    Struct_140723210_parent* parent = self->parent;  // src: GUESS (medium)
     if (!parent)
         return 0;
     Struct_140723210_handle* handle = parent->unk260;  // src: GUESS (low)
@@ -59,7 +59,7 @@ extern "C" int sub_140723210(Struct_140723210_self* self /* src: GUESS (medium) 
     float baseScale = kFloat_100;  // src: GUESS (low)
     if (firstEntry && (firstEntry->unk19E & 0x20) && ctx) {
         // Notify the context's vtable (slot 1) when the first entry has flag 0x20 set.
-        char* notifyTarget = (char*)&ctx->unkB8;  // src: GUESS (low)
+        char* notifyTarget = (char*)&ctx->notifyTarget;  // src: GUESS (low)
         char* notifyVtbl = *(char**)notifyTarget;  // src: GUESS (low)
         unsigned int code = sub_14028baf0(firstEntry);  // src: GUESS (low)
         (*(void (**)(void*, unsigned int))(notifyVtbl + 8))(notifyTarget, code);

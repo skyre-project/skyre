@@ -6,24 +6,24 @@ namespace {
 // Struct_1410e1210_self: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_1410e1210_self {
     unsigned char _pad_0[0x30];
-    unsigned char unk30[0xF0];          // 30  src: SHAPE (embedded object: address only)
-    int unk120;                         // 120
+    unsigned char rowFreeCounts[0xF0];          // 30  src: SHAPE (embedded object: address only); name src: GUESS (low)
+    int lastRowFreeCount;                         // 120  src: GUESS (low)
     unsigned char _pad_124[0x8];
-    unsigned char unk12C[0x3C];         // 12C  src: SHAPE (embedded object: address only)
-    int unk168;                         // 168
+    unsigned char rowBlockSizes[0x3C];         // 12C  src: SHAPE (embedded object: address only); name src: GUESS (medium)
+    int lastRowBlockSize;                         // 168  src: GUESS (low)
 };
 static_assert(sizeof(Struct_1410e1210_self) == 0x16C, "Struct_1410e1210_self layout");
 }
 extern "C" long long sub_1410e1210(Struct_1410e1210_self* self) {
     int a = 0;
     int b = 0;
-    const int* sz = (const int*)&self->unk12C;
-    const char* fl = (char*)&self->unk30;
+    const int* sz = (const int*)&self->rowBlockSizes;
+    const char* fl = (char*)&self->rowFreeCounts;
     for (long long k = 8; k; --k) {
         a += sz[-1] * *(const int*)(fl - 0x10);
         b += sz[0] * *(const int*)fl;
         sz += 2;
         fl += 0x20;
     }
-    return b + a + self->unk168 * self->unk120;
+    return b + a + self->lastRowBlockSize * self->lastRowFreeCount;
 }

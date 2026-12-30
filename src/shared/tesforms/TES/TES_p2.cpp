@@ -28,9 +28,9 @@ namespace {
 // Struct_1401a28a0_cell: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_1401a28a0_cell {
     unsigned char _pad_0[0x10];
-    unsigned int unk10;  // 10
+    unsigned int formFlags;  // 10  src: GUESS (low) (field of TESObjectCELL)
     unsigned char _pad_14[0x30];
-    unsigned char unk44;  // 44
+    unsigned char cellState;  // 44  src: GUESS (low) (field of TESObjectCELL)
     unsigned char _pad_45[0x3];
 };
 static_assert(sizeof(Struct_1401a28a0_cell) == 0x48, "Struct_1401a28a0_cell layout");
@@ -158,8 +158,8 @@ void TES::LoadInterior(TESObjectCELL* newCell__p /* src: GUESS (medium) */, floa
             for (unsigned int i = 0; i < count; ++i) {
                 Struct_1401a28a0_cell* cell = (Struct_1401a28a0_cell*)((char**)this->exteriorBuffer)[i];
                 if (cell) {
-                    u8 st = cell->unk44;
-                    if ((st < 6 || st > 7) && ((cell->unk10 >> 21) & 1) == 0) {
+                    u8 st = cell->cellState;
+                    if ((st < 6 || st > 7) && ((cell->formFlags >> 21) & 1) == 0) {
                         if (!TESObjectCELL_IsReferenceListLocked((char*)cell)) {
                             TESDataHandler_UnloadCell_bbc80((undefined8)g_pTESDataHandler, (TESObjectCELL*)((char**)this->exteriorBuffer)[i], 0, 0);
                             ++removedCount;
@@ -185,8 +185,8 @@ void TES::LoadInterior(TESObjectCELL* newCell__p /* src: GUESS (medium) */, floa
             for (unsigned int i = 0; i < count; ++i) {
                 Struct_1401a28a0_cell* cell = (Struct_1401a28a0_cell*)((char**)this->exteriorBuffer)[i];
                 if (cell) {
-                    u8 st = cell->unk44;
-                    if ((st < 6 || st > 7) && ((cell->unk10 >> 21) & 1) == 0) {
+                    u8 st = cell->cellState;
+                    if ((st < 6 || st > 7) && ((cell->formFlags >> 21) & 1) == 0) {
                         if (!TESObjectCELL_IsReferenceListLocked((char*)cell)) {
                             TESDataHandler_UnloadCell_bbc80((undefined8)g_pTESDataHandler, (TESObjectCELL*)((char**)this->exteriorBuffer)[i], 0, 0);
                             ++removedCount;

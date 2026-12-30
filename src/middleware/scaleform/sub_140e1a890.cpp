@@ -11,7 +11,7 @@ namespace {
 // Struct_140e1a890_object: the fields this code uses; src: SHAPE (1 accesses, class not known)
 struct Struct_140e1a890_object {
     unsigned char _pad_0[0x18];
-    char** unk18;  // 18
+    char** pages;  // 18  src: GUESS (medium)
 };
 }
 
@@ -28,9 +28,9 @@ namespace {
 // Struct_140e1a890_a1: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
 struct Struct_140e1a890_a1 {
     unsigned char _pad_0[0x10];
-    Struct_140e1a890_a1_unk10* unk10;  // 10
+    Struct_140e1a890_a1_unk10* glyphBytes;  // 10  src: GUESS (medium)
     unsigned char _pad_18[0x4];
-    unsigned int unk1C;  // 1C
+    unsigned int glyphTableOffset;  // 1C  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_140e1a890_a1) == 0x20, "Struct_140e1a890_a1 layout");
 }
@@ -45,15 +45,15 @@ __forceinline unsigned char rb(char** t, unsigned int a) {
 }
 
 extern "C" __int64 sub_140e1a890(Struct_140e1a890_a1* self /* src: GUESS (medium) */, int glyphIndex /* src: GUESS (medium) */, unsigned int* object /* src: GUESS (low) */) {
-    unsigned int tablePosition = 4 + (unsigned int)(glyphIndex * 8) + self->unk1C;
-    char** t = (char**)self->unk10->unk18;
+    unsigned int tablePosition = 4 + (unsigned int)(glyphIndex * 8) + self->glyphTableOffset;
+    char** t = (char**)self->glyphBytes->unk18;
     unsigned int v = rb(t, tablePosition + 3);
     v = (v << 8) | rb(t, tablePosition + 2);
     v = (v << 8) | rb(t, tablePosition + 1);
     v = (v << 8) | rb(t, tablePosition);
     GFxGlyphPathIterator_GArrayPagedLH_POD_ReadBounds(object, v);
 
-    char** t2 = ((Struct_140e1a890_object*)(*(void**)object))->unk18;
+    char** t2 = ((Struct_140e1a890_object*)(*(void**)object))->pages;
     unsigned int addr = object[2];
     unsigned int firstByte = rb(t2, addr);
     unsigned int numPaths = firstByte >> 1;

@@ -53,8 +53,8 @@ namespace {
 struct Struct_1406147a0_self {
     void* fileName;  // 00
     unsigned char _pad_8[0x48];
-    int unk50;                          // 50
-    int unk54;                          // 54
+    int fileTimeLow;                          // 50  src: GUESS (medium)
+    int fileTimeHigh;                          // 54  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_1406147a0_self) == 0x58, "Struct_1406147a0_self layout");
 }
@@ -207,7 +207,7 @@ char BGSSaveLoadFileEntry::SaveGame() {
 void BGSSaveLoadFileEntry::CalculateFileTime() {
     SKD_FN(1406147a0);
     Struct_1406147a0_self* self /* src: GUESS (medium) (cache record at +0x50) */ = (Struct_1406147a0_self*)this;
-    if (self->unk54 == 0 && self->unk50 == 0) {
+    if (self->fileTimeHigh == 0 && self->fileTimeLow == 0) {
         Res res;  // src: GUESS (medium) (scoped result holder, released by dtor)
         unsigned long long out[5];  // src: GUESS (medium) retail rsp+0x48..0x70: sub_140ec08f0 writes up to +0x18 (was o[2]: 0x10 bytes past it)
         char buf[0x110];  // src: GUESS (low) (query response buffer)
@@ -220,7 +220,7 @@ void BGSSaveLoadFileEntry::CalculateFileTime() {
             int status = BSSystemFile_DoGetInfo(res.v, out);  // src: GUESS (medium) (nonzero on failure)
             res.v[0] = (unsigned)status | (res.v[0] & 0xA0000000u);
             if (!status)
-                *(unsigned long long*)&self->unk50 = out[1];
+                *(unsigned long long*)&self->fileTimeLow = out[1];
         }
     }
 }

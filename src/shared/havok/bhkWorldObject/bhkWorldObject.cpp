@@ -230,7 +230,7 @@ namespace {
 // Struct_141047be0_other: the fields this code uses; src: SHAPE (1 accesses, class not known)
 struct Struct_141047be0_other {
     unsigned char _pad_0[0x10];
-    void* unk10;  // 10
+    void* referencedObject;  // 10  src: GUESS (low)
 };
 }
 // Opaque_141047be0_slot: an object the code only passes on; src: SHAPE (class not known)
@@ -239,7 +239,7 @@ namespace {
 // Struct_141047be0_link: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_141047be0_link {
     unsigned char _pad_0[0x10];
-    void* unk10;  // 10
+    void* shape;  // 10  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_141047be0_link) == 0x18, "Struct_141047be0_link layout");
 }
@@ -288,7 +288,7 @@ namespace {
 // Struct_141048380_self: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_141048380_self {
     unsigned char _pad_0[0x22];
-    unsigned short unk22;  // 22
+    unsigned short underwaterCount;  // 22  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_141048380_self) == 0x24, "Struct_141048380_self layout");
 }
@@ -617,10 +617,10 @@ __int64 bhkWorldObject::CopyMembers_47be0(bhkSerializable* context /* src: GUESS
     state->unk20 = 0;
     Struct_141047be0_link* link /* src: GUESS (low) */ = (Struct_141047be0_link*)state->link;
     if (link) {
-        bhkShape* target /* src: GUESS (low) */ = (bhkShape*)link->unk10;
+        bhkShape* target /* src: GUESS (low) */ = (bhkShape*)link->shape;
         if (target) {
             if (!((unsigned char (*)(void*, void*))(*(bhkShape_vtbl**)target)->CanShare)(target, other))
-                state->link = ((Struct_141047be0_other*)(target->CreateClone(other)))->unk10;
+                state->link = ((Struct_141047be0_other*)(target->CreateClone(other)))->referencedObject;
         }
     }
     state->unk02 = 0;
@@ -643,11 +643,11 @@ long long bhkWorldObject::SetCollisionGroup(int highBits /* src: GUESS (low) */)
 // Increment or decrement the u16 counter at +0x22; decrement is skipped when it is already zero.
 void bhkWorldObject::SetUnderwater(bool increment /* src: GUESS (high) */) {
     SKD_FN(141048380);
-    if (increment || ((Struct_141048380_self*)this)->unk22) {
-        unsigned short counter = ((Struct_141048380_self*)this)->unk22;  // src: GUESS (medium)
+    if (increment || ((Struct_141048380_self*)this)->underwaterCount) {
+        unsigned short counter = ((Struct_141048380_self*)this)->underwaterCount;  // src: GUESS (medium)
         if (increment)
-            ((Struct_141048380_self*)this)->unk22 = counter + 1;
+            ((Struct_141048380_self*)this)->underwaterCount = counter + 1;
         else
-            ((Struct_141048380_self*)this)->unk22 = counter - 1;
+            ((Struct_141048380_self*)this)->underwaterCount = counter - 1;
     }
 }

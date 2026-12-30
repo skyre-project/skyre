@@ -7,9 +7,9 @@
 namespace {
 // Struct_140ec2310_record: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_140ec2310_record {
-    char* unk00;  // 00
+    char* entries;  // 00  src: GUESS (medium)
     unsigned char _pad_8[0x8];
-    unsigned int unk10;  // 10
+    unsigned int count;  // 10  src: GUESS (medium)
     unsigned char _pad_14[0x4];
 };
 static_assert(sizeof(Struct_140ec2310_record) == 0x18, "Struct_140ec2310_record layout");
@@ -22,7 +22,7 @@ extern "C" int Stream_WriteU16(void* s, unsigned short n);  // 1409bb300
 extern "C" int WriteFileStreamEntry(void* s, void* rec);  // 140ec2f70
 
 extern "C" int sub_140ec2310(BSStorage* self /* src: GUESS (medium) */, Struct_140ec2310_record* record /* src: GUESS (medium) */) {
-    unsigned int count = record->unk10;  // src: GUESS (medium)
+    unsigned int count = record->count;  // src: GUESS (medium)
     int overflow = count > 0xFFFF;  // src: GUESS (medium)
     if (count > 0xFFFF)
         return overflow;  // src: GUESS (low)
@@ -41,12 +41,12 @@ extern "C" int sub_140ec2310(BSStorage* self /* src: GUESS (medium) */, Struct_1
     *(unsigned int*)writeCursor->head = tag;
     *(unsigned long long*)&writeCursor->head += 4;
 LABEL_8:
-    if (Stream_WriteU16(self, 1) || Stream_WriteU16(self, *(unsigned short*)&record->unk10))
+    if (Stream_WriteU16(self, 1) || Stream_WriteU16(self, *(unsigned short*)&record->count))
         return 6;
-    unsigned int entryCount = record->unk10;  // src: GUESS (medium)
+    unsigned int entryCount = record->count;  // src: GUESS (medium)
     if (!entryCount)
         return overflow;  // src: GUESS (low)
-    char* entry = record->unk00;  // src: GUESS (medium)
+    char* entry = record->entries;  // src: GUESS (medium)
     char* entryEnd = entry + 0x10ULL * entryCount;  // src: GUESS (medium)
     if (entry == entryEnd)
         return overflow;  // src: GUESS (low)

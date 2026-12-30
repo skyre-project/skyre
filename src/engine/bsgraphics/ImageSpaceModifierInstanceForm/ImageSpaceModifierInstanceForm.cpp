@@ -149,7 +149,7 @@ namespace {
 // Struct_1402a4100_curNode: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_1402a4100_curNode {
     unsigned char _pad_0[0x8];
-    int unk08;  // 08
+    int refCount;  // 08  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_1402a4100_curNode) == 0xC, "Struct_1402a4100_curNode layout");
 }
@@ -157,7 +157,7 @@ namespace {
 // Struct_1402a4100_DAT_1431a57c8: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_1402a4100_DAT_1431a57c8 {
     unsigned char _pad_0[0x24];
-    unsigned int unk24;  // 24
+    unsigned int flags;  // 24  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_1402a4100_DAT_1431a57c8) == 0x28, "Struct_1402a4100_DAT_1431a57c8 layout");
 }
@@ -165,7 +165,7 @@ namespace {
 // Struct_1402a4100_newNode: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_1402a4100_newNode {
     unsigned char _pad_0[0x24];
-    unsigned int unk24;  // 24
+    unsigned int flags;  // 24  src: GUESS (low) (field of ImageSpaceModifierInstanceForm)
 };
 static_assert(sizeof(Struct_1402a4100_newNode) == 0x28, "Struct_1402a4100_newNode layout");
 }
@@ -539,7 +539,7 @@ ImageSpaceModifierInstanceForm* ImageSpaceModifierInstanceForm::TriggerCrossFade
         curNode = (Struct_1402a4100_curNode*)ImageSpaceModifierInstanceForm_pPreviousCrossFadeInstance;
         if (!curNode)
             goto L19;
-        _InterlockedIncrement((volatile long*)&curNode->unk08);
+        _InterlockedIncrement((volatile long*)&curNode->refCount);
         g.p = (char*)curNode;
         activeListHead = (char**)&((TES*)g_tes)->activeImageSpaceModifiers;
         firstEntry = (Struct_1402a4100_firstEntry*)*(char***)&g_tes->activeImageSpaceModifiers.next;
@@ -577,14 +577,14 @@ ImageSpaceModifierInstanceForm* ImageSpaceModifierInstanceForm::TriggerCrossFade
 L19:
     if (ImageSpaceModifierInstanceForm_pCurrentCrossFadeInstance) {
         ImageSpaceModifierInstanceForm_pPreviousCrossFadeInstance = ImageSpaceModifierInstanceForm_pCurrentCrossFadeInstance;
-        ((Struct_1402a4100_DAT_1431a57c8*)ImageSpaceModifierInstanceForm_pCurrentCrossFadeInstance)->unk24 &= ~2u;
-        ((Struct_1402a4100_DAT_1431a57c8*)ImageSpaceModifierInstanceForm_pPreviousCrossFadeInstance)->unk24 |= 4u;
+        ((Struct_1402a4100_DAT_1431a57c8*)ImageSpaceModifierInstanceForm_pCurrentCrossFadeInstance)->flags &= ~2u;
+        ((Struct_1402a4100_DAT_1431a57c8*)ImageSpaceModifierInstanceForm_pPreviousCrossFadeInstance)->flags |= 4u;
     } else {
         ImageSpaceModifierInstanceForm_pPreviousCrossFadeInstance = nullptr;
     }
     newNode = (Struct_1402a4100_newNode*)self->Trigger(0.0f, 0);
     ImageSpaceModifierInstanceForm_pCurrentCrossFadeInstance = newNode;
-    newNode->unk24 |= 2u;
+    newNode->flags |= 2u;
     ImageSpaceModifierInstanceForm_fCrossFadeDuration = strength;
     g_BGSSaveLoadGlobalData_float = 0;
     return (ImageSpaceModifierInstanceForm*)newNode;

@@ -4,9 +4,9 @@
 namespace {
 // Struct_1408ba240_self: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
 struct Struct_1408ba240_self {
-    void* unk00;  // 00
+    void* entries;  // 00  src: GUESS (medium)
     unsigned char _pad_8[0x8];
-    int unk10;  // 10
+    int count;  // 10  src: GUESS (medium)
     unsigned char _pad_14[0x4];
 };
 static_assert(sizeof(Struct_1408ba240_self) == 0x18, "Struct_1408ba240_self layout");
@@ -19,12 +19,12 @@ extern "C" __int64 sub_1408ba240(Struct_1408ba240_self* selfAddr /* src: GUESS (
     Struct_1408ba240_self* self = selfAddr;  // src: GUESS (medium)
     try {
         // Release the holder at +0 only when it is non-null, then clear its +0x10 slot.
-        if (self->unk00) {
+        if (self->entries) {
             BSTArrayHeapAllocator_Deallocate(self);
-            self->unk10 = 0;
-            BSTArrayBase_dtor_e0ca0(&self->unk10);
+            self->count = 0;
+            BSTArrayBase_dtor_e0ca0(&self->count);
         } else {
-            BSTArrayBase_dtor_e0ca0(&self->unk10);
+            BSTArrayBase_dtor_e0ca0(&self->count);
         }
         return ((__int64 (*)(void*))BSTArrayHeapAllocator_dtor)(self);
     } catch (...) {

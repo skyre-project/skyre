@@ -27,8 +27,8 @@ namespace {
 // Struct_1403398d0_outPtr: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_1403398d0_outPtr {
     unsigned char _pad_0[0x20];
-    Struct_1403398d0_unk20* unk20;      // 20
-    unsigned char unk28[0x8];           // 28  src: SHAPE (embedded object: address only)
+    Struct_1403398d0_unk20* refBase;      // 20  src: GUESS (medium)
+    unsigned char refCount[0x8];           // 28  src: SHAPE (embedded object: address only); name src: GUESS (medium)
 };
 static_assert(sizeof(Struct_1403398d0_outPtr) == 0x30, "Struct_1403398d0_outPtr layout");
 }
@@ -37,8 +37,8 @@ namespace {
 // Struct_1403398d0_target: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
 struct Struct_1403398d0_target {
     unsigned char _pad_0[0xF8];
-    void* unkF8;                        // F8
-    unsigned int unk100;                // 100
+    void* aiProcess;                        // F8  src: GUESS (medium)
+    unsigned int greetHandle;                // 100  src: GUESS (medium)
     unsigned char _pad_104[0x4];
 };
 static_assert(sizeof(Struct_1403398d0_target) == 0x108, "Struct_1403398d0_target layout");
@@ -67,10 +67,10 @@ extern "C" char sub_1403398d0(TESObjectREFR* self /* src: GUESS (medium) */, Opa
         if (((char*)self)[0x1a] == 0x3e)
             target = (Struct_1403398d0_target*)self;
         if (target) {
-            subObj = (Opaque_1403398d0_subObj*)target->unkF8;
+            subObj = (Opaque_1403398d0_subObj*)target->aiProcess;
             if (subObj) {
                 if (AIProcess_GetGreetingFlag((AIProcess*)subObj)) {
-                    handle = target->unk100;
+                    handle = target->greetHandle;
                     outPtr = 0;
                     BSPointerHandleManagerInterface_GetSmartPointer_7ed00(&handle, &outPtr);
                     handleResolved = 1;
@@ -86,8 +86,8 @@ extern "C" char sub_1403398d0(TESObjectREFR* self /* src: GUESS (medium) */, Opa
             L11:
                 // release the smart pointer reference if one was acquired
                 if ((handleResolved & 1) != 0 && smartTarget &&
-                    ((_InterlockedExchangeAdd((volatile long*)&smartTarget->unk28, -1) - 1) & 0x3ff) == 0)
-                    ((NiRefObject*)&smartTarget->unk20)->DeleteThis();
+                    ((_InterlockedExchangeAdd((volatile long*)&smartTarget->refCount, -1) - 1) & 0x3ff) == 0)
+                    ((NiRefObject*)&smartTarget->refBase)->DeleteThis();
                 if (isMatch)
                     *outValue = 1.0;
             }

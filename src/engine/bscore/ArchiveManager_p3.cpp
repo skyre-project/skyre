@@ -9,10 +9,10 @@
 namespace {
 // Struct_140eb4ba0_list: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
 struct Struct_140eb4ba0_list {
-    void* unk00;                        // 00
-    unsigned int unk08;                 // 08
+    void* archives;                        // 00  src: GUESS (medium)
+    unsigned int capacity;                 // 08  src: GUESS (medium)
     unsigned char _pad_C[0x4];
-    unsigned char unk10[0x1];  // 10 only its address is used: extent unknown
+    unsigned char count[0x1];  // 10 only its address is used: extent unknown  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_140eb4ba0_list) == 0x18, "Struct_140eb4ba0_list layout");
 }
@@ -81,9 +81,9 @@ Archive* ArchiveManager::OpenArchive(const char* Source, short flags /* src: GUE
             functor[0] = vtbl_1417e16e8;
             functor[1] = list;
             // Reserve a slot in the list; returns the index, or 0xFFFFFFFF on failure.
-            unsigned int index = BSTArrayBase_AddUninitialized(&list->unk10, functor, list->unk08, 8);  // src: GUESS (medium)
+            unsigned int index = BSTArrayBase_AddUninitialized(&list->count, functor, list->capacity, 8);  // src: GUESS (medium)
             if (index != 0xFFFFFFFFu) {
-                ((void**)list->unk00)[index] = archive;
+                ((void**)list->archives)[index] = archive;
                 // 0x188: refcount, bumped when the archive is registered in the list.
                 _InterlockedIncrement((volatile long*)&archive->_refCount);
             }

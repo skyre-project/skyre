@@ -516,12 +516,12 @@ namespace {
 // Struct_1402ffe90_self: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
 struct Struct_1402ffe90_self {
     unsigned char _pad_0[0x10];
-    unsigned int unk10;  // 10
+    unsigned int formFlags;  // 10  src: GUESS (low) (field of TESObjectREFR)
     unsigned char _pad_14[0x2C];
-    void* unk40;  // 40
+    void* baseObject;  // 40  src: GUESS (medium)
     unsigned char _pad_48[0x20];
-    long long unk68;                    // 68
-    unsigned char unk70[0x1];           // 70 only its address is used: extent unknown
+    long long loadedData;                    // 68  src: GUESS (low) (field of TESObjectREFR)
+    unsigned char extraList[0x1];           // 70 only its address is used: extent unknown  src: GUESS (low) (field of TESObjectREFR)
 };
 static_assert(sizeof(Struct_1402ffe90_self) == 0x78, "Struct_1402ffe90_self layout");
 }
@@ -536,9 +536,9 @@ namespace {
 // Struct_140300330_form: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_140300330_form {
     unsigned char _pad_0[0x1A];
-    unsigned char unk1A;  // 1A
+    unsigned char formType;  // 1A  src: GUESS (medium)
     unsigned char _pad_1B[0xC5];
-    int unkE0;  // E0
+    int duration;  // E0  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_140300330_form) == 0xE4, "Struct_140300330_form layout");
 }
@@ -548,7 +548,7 @@ struct Struct_140300330_self {
     unsigned char _pad_0[0x40];
     char* form;  // 40  src: GUESS (low)
     unsigned char _pad_48[0x28];
-    unsigned char unk70[0x8];  // 70  src: SHAPE (embedded object: address only)
+    unsigned char extraList[0x8];  // 70  src: SHAPE (embedded object: address only); name src: GUESS (low) (field of TESObjectREFR)
 };
 static_assert(sizeof(Struct_140300330_self) == 0x78, "Struct_140300330_self layout");
 }
@@ -1279,10 +1279,10 @@ __int64 TESObjectREFR::SetRadius(float value /* src: GUESS (medium) */) {
     SKD_FN(1402ffe90);
     Struct_1402ffe90_self* self /* src: GUESS (high) */ = (Struct_1402ffe90_self*)this;
     float stateValue = 0.0f;  // src: GUESS (medium)
-    unsigned int flags = self->unk10 >> 13;  // src: GUESS (medium)
+    unsigned int flags = self->formFlags >> 13;  // src: GUESS (medium)
     if ((unsigned char)flags & 1)
         stateValue = value;
-    Struct_1402ffe90_owner* owner = (Struct_1402ffe90_owner*)self->unk40;  // src: GUESS (medium)
+    Struct_1402ffe90_owner* owner = (Struct_1402ffe90_owner*)self->baseObject;  // src: GUESS (medium)
     char ownerType = owner->ownerType;  // src: GUESS (medium)
     if (ownerType == 0x1f) {
         float ownerValue = ((TESObjectLIGH*)owner)->data_E0.radius;  // src: GUESS (medium)
@@ -1305,8 +1305,8 @@ __int64 TESObjectREFR::SetRadius(float value /* src: GUESS (medium) */) {
         if (inRange)
             stateValue = 0.0f;
     }
-    ExtraDataList_SetRadius(&self->unk70, stateValue);
-    Struct_1402ffe90_target* target = (Struct_1402ffe90_target*)self->unk68;  // src: GUESS (medium)
+    ExtraDataList_SetRadius(&self->extraList, stateValue);
+    Struct_1402ffe90_target* target = (Struct_1402ffe90_target*)self->loadedData;  // src: GUESS (medium)
     if (target)
         target->stateValue = stateValue;
     return (__int64)target;  // src: GUESS (low)
@@ -1319,14 +1319,14 @@ float TESObjectREFR::GetTimeLeft() {
     SKD_FN(140300330);
     Struct_140300330_self* self /* src: GUESS (low) */ = (Struct_140300330_self*)this;
     Struct_140300330_form* form = (Struct_140300330_form*)self->form;  // src: GUESS (low) object at +0x40, type byte at +0x1a
-    if (form->unk1A != 0x1f)
+    if (form->formType != 0x1f)
         form = 0;
     if (!form)
         return -1.0f;
-    float* cachedFloat = (float*)((BSExtraData_140300330 * (*)(void* param_1, unsigned long long param_2)) BaseExtraList_GetExtraByType)(&self->unk70, 0x27);  // src: GUESS (low) helper result
+    float* cachedFloat = (float*)((BSExtraData_140300330 * (*)(void* param_1, unsigned long long param_2)) BaseExtraList_GetExtraByType)(&self->extraList, 0x27);  // src: GUESS (low) helper result
     if (cachedFloat)
         return cachedFloat[4];  // src: GUESS (low)
-    return form->unkE0;
+    return form->duration;
 }
 
 // sub_140301030  name: TESObjectREFR::RemoveTeleport  // src: FO4_PDB (?RemoveTeleport@TESObjectREFR@@QEAAXXZ, matched within its source file (tools: small pool), confidence: medium: score 10.0, gap 6.5)

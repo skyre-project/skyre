@@ -9,10 +9,10 @@ extern "C" void operator_delete_sized();  // 1415a743c
 
 extern "C" void* sub_1413547e0(Struct_14134b620* p, char flags) {
     p->unk00 = bnet_Mods_BundleRequest_Base_vftable;
-    void (*fn)(void*) = *(void (**)(void*))(&p->releaseFunction);
+    void (*fn)(void*) = *(void (**)(void*))(&p->callbackDeleter);
     if (fn)
-        fn(p->ownedResource);
-    p->ownedResource = 0;
+        fn(p->callback);
+    p->callback = 0;
     bnet_TextBuffers_Clear((void**)&p->textBuffers);
     bnet_Request_dtor_283c0((char*)p);
     if (flags & 1)

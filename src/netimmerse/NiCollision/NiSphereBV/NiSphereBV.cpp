@@ -23,10 +23,10 @@ namespace {
 // Struct_140f3c1c0_sphere: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_140f3c1c0_sphere {
     unsigned char _pad_0[0x8];
-    unsigned char unk08[0x4];           // 08  src: SHAPE (embedded object: address only)
-    unsigned char unk0C[0x4];           // 0C  src: SHAPE (embedded object: address only)
-    unsigned char unk10[0x4];           // 10  src: SHAPE (embedded object: address only)
-    unsigned char unk14[0x4];           // 14  src: SHAPE (embedded object: address only)
+    unsigned char sphereCenterX[0x4];           // 08  src: SHAPE (embedded object: address only); name src: GUESS (low) (field of NiSphereBV)
+    unsigned char sphereCenterY[0x4];           // 0C  src: SHAPE (embedded object: address only); name src: GUESS (low) (field of NiSphereBV)
+    unsigned char sphereCenterZ[0x4];           // 10  src: SHAPE (embedded object: address only); name src: GUESS (low) (field of NiSphereBV)
+    unsigned char sphereRadius[0x4];           // 14  src: SHAPE (embedded object: address only); name src: GUESS (low) (field of NiSphereBV)
 };
 static_assert(sizeof(Struct_140f3c1c0_sphere) == 0x18, "Struct_140f3c1c0_sphere layout");
 }
@@ -109,10 +109,10 @@ NiSphereBV* NiSphereBV::Clone_140f3c1c0() {
     if (sphere) {
         // vtable at +0x00 (NiSphereBV), then default center/radius floats, then a zero flag at +0x14
         *(void**)sphere = NiSphereBV_vftable;
-        *(volatile float*)((Struct_140f3c1c0_sphere*)sphere)->unk08 = NiPoint3_ZERO;
-        *(volatile float*)((Struct_140f3c1c0_sphere*)sphere)->unk0C = g_HighProcessData_ctor_float;
-        *(volatile float*)((Struct_140f3c1c0_sphere*)sphere)->unk10 = g_HighProcessData_ctor_float_2;
-        *(volatile int*)((Struct_140f3c1c0_sphere*)sphere)->unk14 = 0;
+        *(volatile float*)((Struct_140f3c1c0_sphere*)sphere)->sphereCenterX = NiPoint3_ZERO;
+        *(volatile float*)((Struct_140f3c1c0_sphere*)sphere)->sphereCenterY = g_HighProcessData_ctor_float;
+        *(volatile float*)((Struct_140f3c1c0_sphere*)sphere)->sphereCenterZ = g_HighProcessData_ctor_float_2;
+        *(volatile int*)((Struct_140f3c1c0_sphere*)sphere)->sphereRadius = 0;
         // overwrite center/radius with the source sphere's dwords
         ((unsigned int*)sphere)[2] = ((unsigned int*)src)[2];
         ((unsigned int*)sphere)[3] = ((unsigned int*)src)[3];

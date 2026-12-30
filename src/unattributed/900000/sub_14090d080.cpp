@@ -7,7 +7,7 @@
 namespace {
 // Struct_14090d080_name: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_14090d080_name {
-    void* unk00;  // 00
+    void* text;  // 00  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_14090d080_name) == 0x8, "Struct_14090d080_name layout");
 }
@@ -15,7 +15,7 @@ static_assert(sizeof(Struct_14090d080_name) == 0x8, "Struct_14090d080_name layou
 namespace {
 // Struct_14090d080_elem: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_14090d080_elem {
-    void* unk00;                        // 00
+    void* text;                        // 00  src: GUESS (medium)
     unsigned int unk08;                 // 08
     unsigned char _pad_C[0x4];
 };
@@ -46,9 +46,9 @@ extern "C" unsigned sub_14090d080(clib::BSScrapArray<void>* self /* src: GUESS (
                                                    self->capacity, 0x10);
     g.vt = BSTArrayBase_IAllocatorFunctor_vftable;
     Struct_14090d080_elem* elem = (Struct_14090d080_elem*)((char*)self->data + ((unsigned long long)index << 4));  // src: GUESS (medium)
-    elem->unk00 = 0;
+    elem->text = 0;
     elem->unk08 = 0;
-    const char* str = name->unk00 ? (char*)name->unk00 : str_Empty_19;  // src: GUESS (low)
+    const char* str = name->text ? (char*)name->text : str_Empty_19;  // src: GUESS (low)
     BSString_Set_0d710(elem, str, 0);
     return index;
 }

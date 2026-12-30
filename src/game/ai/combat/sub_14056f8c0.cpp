@@ -6,9 +6,9 @@ namespace {
 // Struct_14056f8c0_src: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
 struct Struct_14056f8c0_src {
     unsigned char _pad_0[0x4];
-    float unk04;                        // 04
-    float unk08;                        // 08
-    float unk0C;                        // 0C
+    float x;                        // 04  src: GUESS (low)
+    float y;                        // 08  src: GUESS (low)
+    float z;                        // 0C  src: GUESS (low)
 };
 static_assert(sizeof(Struct_14056f8c0_src) == 0x10, "Struct_14056f8c0_src layout");
 }
@@ -38,9 +38,9 @@ extern "C" unsigned int sub_14056f8c0(Struct_14056f8c0_src* src /* src: GUESS (m
     float ny = -dir[7];  // src: GUESS (medium)
     float nz = -dir[8];  // src: GUESS (medium)
     rec.tag = g_InitCollisionPairDispatchTable_index_2;
-    rec.a = src->unk04;
-    rec.b = src->unk08;
-    rec.c = src->unk0C;
+    rec.a = src->x;
+    rec.b = src->y;
+    rec.c = src->z;
     rec.nx = nx;
     rec.ny = ny;
     rec.nz = nz;

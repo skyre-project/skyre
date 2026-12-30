@@ -8,7 +8,7 @@ namespace {
 // Struct_140614cf0_node: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_140614cf0_node {
     unsigned char _pad_0[0x8];
-    void* unk08;  // 08
+    void* next;  // 08  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_140614cf0_node) == 0x10, "Struct_140614cf0_node layout");
 }
@@ -17,8 +17,8 @@ namespace {
 // Struct_140614cf0_self_2: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_140614cf0_self_2 {
     unsigned char _pad_0[0x8];
-    unsigned char unk08[0x30];          // 08  src: SHAPE (embedded object: address only)
-    unsigned char unk38[0x8];           // 38  src: SHAPE (embedded object: address only)
+    unsigned char formIDToIndex[0x30];          // 08  src: SHAPE (embedded object: address only); name src: GUESS (medium)
+    unsigned char indexToFormID[0x8];           // 38  src: SHAPE (embedded object: address only); name src: GUESS (medium)
 };
 static_assert(sizeof(Struct_140614cf0_self_2) == 0x40, "Struct_140614cf0_self_2 layout");
 }
@@ -54,18 +54,18 @@ extern "C" int sub_140614cf0(FormIdNumericIndex* self, int key /* src: GUESS (hi
         if (buckets != 0) {
             // probe start: (bucket count - 1) & hash, buckets are 16 bytes each
             Struct_140614cf0_node* node = &((Struct_140614cf0_node*)buckets)[(unsigned long long)(((unsigned int)self->formIDToIndexCapacity - 1u) & hash[0])];  // src: GUESS (medium) probe start in bucket
-            if (node->unk08 != 0) {
+            if (node->next != 0) {
                 do {
                     if (*(int*)node == key) return ((int*)node)[1];
-                    node = (Struct_140614cf0_node*)*(int**)&node->unk08;
+                    node = (Struct_140614cf0_node*)*(int**)&node->next;
                 } while ((void*)node != self->formIDToIndexSentinel);
             }
         }
         // not found: allocate the next id and insert both directions
         id_l = self->nextIndex;
         self->nextIndex = id_l + 1;
-        BSTScatterTable_int_int_InsertOrAssign(((Struct_140614cf0_self_2*)self)->unk08, &key_l, &id_l, hash);
-        BSTScatterTable_int_int_InsertOrAssign(((Struct_140614cf0_self_2*)self)->unk38, &id_l, &key_l, hash);
+        BSTScatterTable_int_int_InsertOrAssign(((Struct_140614cf0_self_2*)self)->formIDToIndex, &key_l, &id_l, hash);
+        BSTScatterTable_int_int_InsertOrAssign(((Struct_140614cf0_self_2*)self)->indexToFormID, &id_l, &key_l, hash);
         return id_l;
     }
     return key;

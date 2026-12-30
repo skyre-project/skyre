@@ -5,9 +5,9 @@ namespace {
 // Struct_1405f3120_self: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_1405f3120_self {
     unsigned char _pad_0[0x8];
-    unsigned char unk08[0x20];          // 08  src: SHAPE (embedded object: address only)
-    unsigned char unk28[0x10];          // 28  src: SHAPE (embedded object: address only)
-    unsigned char unk38[0x8];           // 38  src: SHAPE (embedded object: address only)
+    unsigned char firstBuffer[0x20];          // 08  src: SHAPE (embedded object: address only); name src: GUESS (low)
+    unsigned char secondBuffer[0x10];          // 28  src: SHAPE (embedded object: address only); name src: GUESS (low)
+    unsigned char strings[0x8];           // 38  src: SHAPE (embedded object: address only); name src: GUESS (medium)
 };
 static_assert(sizeof(Struct_1405f3120_self) == 0x40, "Struct_1405f3120_self layout");
 }
@@ -15,8 +15,8 @@ extern "C" void FreeBlockAndNull(void* pp);  // 14010d6a0
 extern "C" void BSTArray_BSString_dtor(void* self);  // 140144690
 
 extern "C" void sub_1405f3120(Struct_1405f3120_self* self) {
-    BSTArray_BSString_dtor(&self->unk38);
-    FreeBlockAndNull(&self->unk28);
+    BSTArray_BSString_dtor(&self->strings);
+    FreeBlockAndNull(&self->secondBuffer);
     // last release is a tail call, so no further work follows it
-    FreeBlockAndNull(&self->unk08);
+    FreeBlockAndNull(&self->firstBuffer);
 }

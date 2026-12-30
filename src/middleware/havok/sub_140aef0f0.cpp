@@ -16,7 +16,7 @@ namespace {
 struct Struct_140aef0f0_obj {
     Struct_140aef0f0_unk00* unk00;  // 00
     unsigned char _pad_8[0x40];
-    char unk48;  // 48
+    char isEnabled;  // 48  src: GUESS (medium)
     unsigned char _pad_49[0x7];
 };
 static_assert(sizeof(Struct_140aef0f0_obj) == 0x50, "Struct_140aef0f0_obj layout");
@@ -30,7 +30,7 @@ struct Rec {
 };
 struct Opaque_140aef0f0_d;  // src: SHAPE (opaque placeholder: the pointer is only passed on)
 extern "C" void sub_140aef0f0(void* a, Struct_140aef0f0_obj* obj, Rec* r, Opaque_140aef0f0_d* d) {
-    if (obj->unk48 != 0) {
+    if (obj->isEnabled != 0) {
         hkbModifierUtils_activateIfNeeded(a, (void**)obj, d);
         Rec l;
         l.a = r->a;

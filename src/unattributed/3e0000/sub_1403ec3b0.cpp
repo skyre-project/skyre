@@ -9,11 +9,11 @@ namespace {
 // Struct_1403ec3b0_self: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_1403ec3b0_self {
     unsigned char _pad_0[0x10];
-    unsigned char unk10[0x28];          // 10  src: SHAPE (embedded object: address only)
+    unsigned char entryList[0x28];          // 10  src: SHAPE (embedded object: address only); name src: GUESS (low)
     void* entries;                        // 38  src: GUESS (low)
     unsigned char _pad_40[0x8];
-    unsigned char unk48[0x8];           // 48  src: SHAPE (embedded object: address only)
-    unsigned char unk50[0x8];           // 50  src: SHAPE (embedded object: address only)
+    unsigned char entryCount[0x8];           // 48  src: SHAPE (embedded object: address only); name src: GUESS (medium)
+    unsigned char strings[0x8];           // 50  src: SHAPE (embedded object: address only); name src: GUESS (medium)
 };
 static_assert(sizeof(Struct_1403ec3b0_self) == 0x58, "Struct_1403ec3b0_self layout");
 }
@@ -31,9 +31,9 @@ extern "C" int DAT_14369ac98;
 extern "C" void sub_1403ec3b0(Struct_1403ec3b0_self* self /* src: GUESS (high) */) {
     // Refcount dropped to zero: release owned entries, then free the object.
     if (self && _InterlockedExchangeAdd((volatile long*)self, -1) == 1) {
-        BSTArray_BSFixedString_dtor(&self->unk50);  // BSTArray::~BSTArray
+        BSTArray_BSFixedString_dtor(&self->strings);  // BSTArray::~BSTArray
         uint64_t* entries = (uint64_t*)self->entries;  // src: GUESS (medium)
-        unsigned* entryCount = (unsigned*)&self->unk48;  // src: GUESS (medium)
+        unsigned* entryCount = (unsigned*)&self->entryCount;  // src: GUESS (medium)
         if (entries) {
             if (*entryCount) {
                 unsigned remaining = *entryCount;  // src: GUESS (medium)
@@ -54,9 +54,9 @@ extern "C" void sub_1403ec3b0(Struct_1403ec3b0_self* self /* src: GUESS (high) *
             BSTArrayHeapAllocator_Deallocate(&self->entries);  // BSTArrayBase::FreeBuffer
             *entryCount = 0;
         }
-        BSTArrayBase_dtor_e0ca0(&self->unk48);
+        BSTArrayBase_dtor_e0ca0(&self->entryCount);
         BSTArrayHeapAllocator_dtor(&self->entries);
-        BSTArrayBase_Destroy_eb420(&self->unk10);  // BSTArrayBase::Destroy
+        BSTArrayBase_Destroy_eb420(&self->entryList);  // BSTArrayBase::Destroy
         operator_delete_sized(self, 0x68);
     }
 }

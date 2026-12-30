@@ -24,7 +24,7 @@ namespace {
 // Struct_14043a4e0_DAT_14219e5e0: the fields this code uses; src: SHAPE (1 accesses, class not known)
 struct Struct_14043a4e0_DAT_14219e5e0 {
     unsigned char _pad_0[0x4];
-    unsigned int unk04;  // 04
+    unsigned int maxActorCount;  // 04  src: GUESS (low)
 };
 }
 
@@ -32,7 +32,7 @@ namespace {
 // Struct_14043a4e0_animationData: the fields this code uses; src: SHAPE (3 accesses, used as BSFaceGenAnimationData by the code it comes from or goes to, field names from there)
 struct Struct_14043a4e0_animationData {
     unsigned char _pad_0[0x215];
-    signed char unk215;  // 215
+    signed char isInitialized;  // 215  src: GUESS (low)
     unsigned char _pad_216[0x4];
     signed char dead;  // 21A
 };
@@ -160,7 +160,7 @@ void BSFaceGenNiNode::UpdateFaceGenAnimation(char* updateRecord /* src: GUESS (h
     BSPointerHandleManagerInterface_GetSmartPointer_8ff80(&this->refHandle, (char**)&actor);
     bool isPlayer = actor ? ((char*)actor == *(char**)TESObjectREFR_pPlayerRefr) : false;  // src: GUESS (medium) (compares to player ref)
     bool hasHeadtrackTarget = false;  // src: GUESS (medium) (headtrack target resolved)
-    if (((Struct_14043a4e0_animationData*)this->animationData)->unk215 && !bDisableHeadTracking_HeadTracking[0]) {
+    if (((Struct_14043a4e0_animationData*)this->animationData)->isInitialized && !bDisableHeadTracking_HeadTracking[0]) {
         if (actor) {
             AIProcess* headtrackOwner = actor->currentProcess;  // src: GUESS (low) (passed to headtrack lookup)
             if (headtrackOwner) {
@@ -201,7 +201,7 @@ void BSFaceGenNiNode::UpdateFaceGenAnimation(char* updateRecord /* src: GUESS (h
         if (root && ((((root->flags >> 0xf) & 1) || !BSFadeNode_bFadeEnabled[0] || !(0.0f >= root->currentFade)) && ((this->flags >> 1) & 1)))
             hasRoot = true;
         if (hasRoot) {
-            if (forceFlag || ((Struct_14043a4e0_animationData*)this->animationData)->dead || ProcessLists_ContainsNearbyActor((long long)ProcessLists_pInstance, (long long)actor, ((Struct_14043a4e0_DAT_14219e5e0*)(*(char**)BSFaceGenManager_pInstance))->unk04, kFloat_Max, IsFaceGenVisible))
+            if (forceFlag || ((Struct_14043a4e0_animationData*)this->animationData)->dead || ProcessLists_ContainsNearbyActor((long long)ProcessLists_pInstance, (long long)actor, ((Struct_14043a4e0_DAT_14219e5e0*)(*(char**)BSFaceGenManager_pInstance))->maxActorCount, kFloat_Max, IsFaceGenVisible))
                 doLock = true;
             else if (!actor)
                 doLock = false;
@@ -253,7 +253,7 @@ void BSFaceGenNiNode::UpdateFaceGenAnimation(char* updateRecord /* src: GUESS (h
         _mm_mfence();
     }
 
-    ((Struct_14043a4e0_animationData*)this->animationData)->unk215 = 1;
+    ((Struct_14043a4e0_animationData*)this->animationData)->isInitialized = 1;
     if (actor) {
         if ((_InterlockedDecrement((volatile long*)&actor->_refCount) & 0x3ff) == 0)
             static_cast<BSHandleRefObject&>(*actor).DeleteThis();

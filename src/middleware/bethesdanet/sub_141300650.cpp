@@ -5,11 +5,11 @@
 namespace {
 // Struct_141300650_a3: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_141300650_a3 {
-    void* unk00;  // 00
+    void* bufferStart;  // 00  src: GUESS (medium)
     unsigned char _pad_8[0x8];
-    void* unk10;  // 10
+    void* bufferEnd;  // 10  src: GUESS (medium)
     unsigned char _pad_18[0x8];
-    unsigned char unk20[0x8];  // 20  src: SHAPE (embedded object: address only)
+    unsigned char inlineBuffer[0x8];  // 20  src: SHAPE (embedded object: address only); name src: GUESS (medium)
 };
 static_assert(sizeof(Struct_141300650_a3) == 0x28, "Struct_141300650_a3 layout");
 }
@@ -23,7 +23,7 @@ extern "C" void* sub_141300650(char* self, void* text /* src: GUESS (medium) */,
     bnet_FixedString_Append_00740(self, str_DoubleQuote);
     bnet_FixedString_Append_00740(self, text);
     bnet_FixedString_Append_00740(self, str_JsonKeyEnd);
-    void* p = json->unk00;
-    void* q = (json->unk10 == p) ? (void*)&json->unk20 : p;
+    void* p = json->bufferStart;
+    void* q = (json->bufferEnd == p) ? (void*)&json->inlineBuffer : p;
     return bnet_FixedString_Append_00740(self, q);
 }

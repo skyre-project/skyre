@@ -9,7 +9,7 @@ namespace {
 // Struct_1407c83c0_newVal: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_1407c83c0_newVal {
     unsigned char _pad_0[0x8];
-    int unk08;  // 08
+    int refCount;  // 08  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_1407c83c0_newVal) == 0xC, "Struct_1407c83c0_newVal layout");
 }
@@ -18,7 +18,7 @@ namespace {
 // Struct_1407c83c0_oldVal: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_1407c83c0_oldVal {
     char* unk00;                        // 00
-    int unk08;                          // 08
+    int refCount;                          // 08  src: GUESS (medium)
     unsigned char _pad_C[0x4];
 };
 static_assert(sizeof(Struct_1407c83c0_oldVal) == 0x10, "Struct_1407c83c0_oldVal layout");
@@ -27,7 +27,7 @@ static_assert(sizeof(Struct_1407c83c0_oldVal) == 0x10, "Struct_1407c83c0_oldVal 
 namespace {
 // Struct_1407c83c0_out: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_1407c83c0_out {
-    void* unk00;  // 00
+    void* heldRef;  // 00  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_1407c83c0_out) == 0x8, "Struct_1407c83c0_out layout");
 }
@@ -56,14 +56,14 @@ extern "C" bool sub_1407c83c0(clib::BSTScatterTable* self /* src: GUESS (medium)
                     return false;
             }
             Struct_1407c83c0_newVal* newVal = (Struct_1407c83c0_newVal*)node->val;  // src: GUESS (medium)
-            Struct_1407c83c0_oldVal* oldVal = (Struct_1407c83c0_oldVal*)out->unk00;  // src: GUESS (medium)
+            Struct_1407c83c0_oldVal* oldVal = (Struct_1407c83c0_oldVal*)out->heldRef;  // src: GUESS (medium)
             if ((char*)newVal != (char*)oldVal) {
                 if (newVal)
-                    _InterlockedIncrement((volatile long*)&newVal->unk08);
-                out->unk00 = newVal;
+                    _InterlockedIncrement((volatile long*)&newVal->refCount);
+                out->heldRef = newVal;
                 if (oldVal) {
                     // refcount at +8; last reference releases through vtable slot 0
-                    if (!_InterlockedDecrement((volatile long*)&oldVal->unk08))
+                    if (!_InterlockedDecrement((volatile long*)&oldVal->refCount))
                         ((PolymorphicObject*)oldVal)->DeletingDtor(1);
                 }
             }

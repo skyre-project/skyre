@@ -7,8 +7,8 @@ namespace {
 // Struct_140b70700_atom: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_140b70700_atom {
     unsigned char _pad_0[0x30];
-    unsigned char unk30[0x10];          // 30  src: SHAPE (embedded object: address only)
-    unsigned char unk40[0x8];           // 40  src: SHAPE (embedded object: address only)
+    unsigned char pivotInA[0x10];          // 30  src: SHAPE (embedded object: address only); name src: GUESS (medium)
+    unsigned char pivotInB[0x8];           // 40  src: SHAPE (embedded object: address only); name src: GUESS (medium)
 };
 static_assert(sizeof(Struct_140b70700_atom) == 0x48, "Struct_140b70700_atom layout");
 }
@@ -17,20 +17,20 @@ namespace {
 // Struct_140b70700_a3: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_140b70700_a3 {
     unsigned char _pad_0[0x50];
-    void* unk50;  // 50
+    void* rotation;  // 50  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_140b70700_a3) == 0x58, "Struct_140b70700_a3 layout");
 }
 
 extern "C" void sub_140b70700(Struct_140b70700_atom* atom, void* a2, __m128* posA /* src: GUESS (medium) */, __m128* rotA /* src: GUESS (medium) */, __m128* posB /* src: GUESS (medium) */, __m128* rotB /* src: GUESS (medium) */) {
-    __m128 va = *(__m128*)atom->unk30;
-    __m128* ma = (__m128*)((Struct_140b70700_a3*)posA)->unk50;
+    __m128 va = *(__m128*)atom->pivotInA;
+    __m128* ma = (__m128*)((Struct_140b70700_a3*)posA)->rotation;
     __m128 ax = _mm_mul_ps(_mm_shuffle_ps(va, va, 0x00), ma[0]);
     __m128 ay = _mm_mul_ps(_mm_shuffle_ps(va, va, 0x55), ma[1]);
     __m128 az = _mm_mul_ps(_mm_shuffle_ps(va, va, 0xAA), ma[2]);
-    __m128* mb = (__m128*)((Struct_140b70700_a3*)posB)->unk50;
+    __m128* mb = (__m128*)((Struct_140b70700_a3*)posB)->rotation;
     __m128 ra = _mm_add_ps(_mm_add_ps(ay, ax), az);
-    __m128 vb = *(__m128*)atom->unk40;
+    __m128 vb = *(__m128*)atom->pivotInB;
     __m128 bx = _mm_mul_ps(_mm_shuffle_ps(vb, vb, 0x00), mb[0]);
     __m128 by = _mm_mul_ps(_mm_shuffle_ps(vb, vb, 0x55), mb[1]);
     __m128 bz = _mm_mul_ps(_mm_shuffle_ps(vb, vb, 0xAA), mb[2]);

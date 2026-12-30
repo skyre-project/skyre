@@ -6,7 +6,7 @@ namespace {
 // Struct_140d50df0_unk00_el: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_140d50df0_unk00_el {
     unsigned char _pad_0[0x8];
-    unsigned char unk08[0x8];  // 08  src: SHAPE (embedded object: address only)
+    unsigned char sprite[0x8];  // 08  src: SHAPE (embedded object: address only); name src: GUESS (medium)
 };
 static_assert(sizeof(Struct_140d50df0_unk00_el) == 0x10, "Struct_140d50df0_unk00_el layout");
 }
@@ -35,7 +35,7 @@ extern "C" void sub_140d50df0(Struct_140d502e0* self, unsigned long long n) {
     if (n > oldSize) {
         unsigned long long c = n - oldSize;
         if (c) {
-            unsigned long long* z = (unsigned long long*)((Struct_140d50df0_unk00_el*)self->items)[oldSize].unk08;
+            unsigned long long* z = (unsigned long long*)((Struct_140d50df0_unk00_el*)self->items)[oldSize].sprite;
             do {
                 *z = 0;
                 z += 2;

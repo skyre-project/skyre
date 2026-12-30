@@ -12,20 +12,20 @@ struct Opaque_140905c70_unused;
 namespace {
 // Struct_140905c70_arr: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_140905c70_arr {
-    long long unk00;  // 00
+    long long entries;  // 00  src: GUESS (medium)
     unsigned char _pad_8[0x8];
     long long capacity;  // 10  src: GUESS (low)
 };
 static_assert(sizeof(Struct_140905c70_arr) == 0x18, "Struct_140905c70_arr layout");
 }
 extern "C" void sub_140905c70(Struct_140905c70_arr* arr /* src: GUESS (medium) */, Opaque_140905c70_unused* unused /* src: GUESS (low) */, ptrdiff_t count /* src: GUESS (medium) */) {
-    long long data = arr->unk00;  // src: GUESS (medium)
+    long long data = arr->entries;  // src: GUESS (medium)
     unsigned long long capacity;  // src: GUESS (medium)
     if (count == 0) {
         capacity = 0;
         if (data != 0) {
             ((GMemoryHeap*)GMemory_pGlobalHeap)->vtbl->Free((GMemoryHeap*)GMemory_pGlobalHeap, (void*)data);
-            arr->unk00 = 0;
+            arr->entries = 0;
             arr->capacity = 0;
             return;
         }
@@ -33,13 +33,13 @@ extern "C" void sub_140905c70(Struct_140905c70_arr* arr /* src: GUESS (medium) *
         capacity = (count + 3) & ~3ULL;  // round element count up to a multiple of 4
         if (data != 0) {
             data = ((long long (*)(void*, long long, unsigned long long))(*(const GMemoryHeap_vtbl**)GMemory_pGlobalHeap)->Realloc)(GMemory_pGlobalHeap, data, capacity * 0x18);  // class: GUESS (confidence: medium) (read, not recorded)
-            arr->unk00 = data;
+            arr->entries = data;
             arr->capacity = capacity;
             return;
         }
         int tag = 2;  // allocator flag passed by address  // src: GUESS (low)
         data = ((long long (*)(void*, unsigned long long, void*))(*(const GMemoryHeap_vtbl**)GMemory_pGlobalHeap)->Alloc_A)(GMemory_pGlobalHeap, capacity * 0x18, &tag);  // class: GUESS (confidence: medium) (read, not recorded)
-        arr->unk00 = data;
+        arr->entries = data;
     }
     arr->capacity = capacity;
 }

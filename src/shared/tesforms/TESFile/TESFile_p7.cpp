@@ -120,8 +120,8 @@ struct Struct_1401ccb40_node;
 namespace {
 // Struct_1401ccb40_chainLink: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_1401ccb40_chainLink {
-    Struct_1401ccb40_node* unk00;       // 00
-    void* unk08;                        // 08
+    Struct_1401ccb40_node* group;       // 00  src: GUESS (medium)
+    void* next;                        // 08  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_1401ccb40_chainLink) == 0x10, "Struct_1401ccb40_chainLink layout");
 }
@@ -315,7 +315,7 @@ void* TESFile::OpenGroup(void* payload__p) {
                     chainLink = nullptr;
                 }
                 current = list->grouplistNext;
-                chainLink->unk08 = current;
+                chainLink->next = current;
                 list->grouplistNext = chainLink;
             }
             list->grouplist = node;

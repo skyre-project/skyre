@@ -21,7 +21,7 @@ static_assert(sizeof(Struct_14135ab60_record) == 0x2C8, "Struct_14135ab60_record
 // Struct_14135ab60_owner: the object this function gets the sub-record from; src: SHAPE (a view of the one field used)
 struct Struct_14135ab60_owner {
     unsigned char _pad_0[0x23028];
-    Struct_14135ab60_record* record;  // 23028
+    Struct_14135ab60_record* callback;  // 23028  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_14135ab60_owner) == 0x23030, "Struct_14135ab60_owner layout");
 }
@@ -29,7 +29,7 @@ static_assert(sizeof(Struct_14135ab60_owner) == 0x23030, "Struct_14135ab60_owner
 extern "C" void FixedString_Append_28a50(char* self, const char* text);  // 141328a50
 
 extern "C" void sub_14135ab60(Struct_14135ab60_owner* self /* src: GUESS (high) */, const char* text /* src: GUESS (high) */) {
-    Struct_14135ab60_record* record = self->record;
+    Struct_14135ab60_record* record = self->callback;
     if (record->text.unk8 != 0)
         return;
     record->text.unk8 = 0;

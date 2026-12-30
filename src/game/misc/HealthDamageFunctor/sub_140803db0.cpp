@@ -11,7 +11,7 @@ struct Opaque_140ebb070_first;
 namespace {
 // Struct_140803db0_entry: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
 struct Struct_140803db0_entry {
-    unsigned int unk00;  // 00
+    unsigned int damage;  // 00  src: GUESS (medium)
     unsigned char _pad_4[0x4];
     unsigned long long unk08;  // 08
 };
@@ -21,7 +21,7 @@ static_assert(sizeof(Struct_140803db0_entry) == 0x10, "Struct_140803db0_entry la
 namespace {
 // Struct_140803db0_entryData: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
 struct Struct_140803db0_entryData {
-    float unk00;  // 00
+    float damage;  // 00  src: GUESS (medium)
     unsigned char _pad_4[0x4];
     long long unk08;  // 08
 };
@@ -52,11 +52,11 @@ extern "C" void sub_140803db0(float value /* src: GUESS (medium) */, s64 payload
         // 0xFFFFFFFF signals allocation failure; only a valid slot gets its header zeroed
         if (slot != 0xFFFFFFFFu) {
             Struct_140803db0_entry* entry = (Struct_140803db0_entry*)(g_HealthDamageFunctor_QueueDamageEntry_data + ((unsigned long long)slot << 4));  // src: GUESS (medium) freshly allocated entry
-            entry->unk00 = 0;
+            entry->damage = 0;
             entry->unk08 = 0;
         }
         Struct_140803db0_entryData* entryData = (Struct_140803db0_entryData*)(g_HealthDamageFunctor_QueueDamageEntry_data + (slotIndex << 4));  // src: GUESS (medium) entry to fill
-        entryData->unk00 = value;
+        entryData->damage = value;
         entryData->unk08 = payload;
         ((void (*)(char**, void*, void*, unsigned))BSJobs_JobList_AddJob)((char**)g_Projectile_Manager_ctor_ptr, (void*)Projectile_ProcessUpdateJob, (void*)slotIndex, 0u);
     } catch (...) {

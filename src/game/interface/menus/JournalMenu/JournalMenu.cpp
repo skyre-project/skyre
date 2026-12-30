@@ -31,7 +31,7 @@ namespace {
 // Struct_1409acd90_menu: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_1409acd90_menu {
     unsigned char _pad_0[0xA0];
-    unsigned long long unkA0;  // A0
+    unsigned long long lastRepeatTime;  // A0  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_1409acd90_menu) == 0xA8, "Struct_1409acd90_menu layout");
 }
@@ -304,10 +304,10 @@ char JournalMenu::ProcessThumbstick(ButtonEvent* event) {
         return 1;
     }
     if (event->value == 0.0f && event->heldDownSecs == 0.0f) {
-        menu->unkA0 = 0;
+        menu->lastRepeatTime = 0;
         return 1;
     }
-    if ((unsigned long long)GetTickCount() - menu->unkA0 <= (unsigned long long)iRightStickRepeatRate_MapMenu) {
+    if ((unsigned long long)GetTickCount() - menu->lastRepeatTime <= (unsigned long long)iRightStickRepeatRate_MapMenu) {
         return 1;
     }
 
@@ -322,7 +322,7 @@ char JournalMenu::ProcessThumbstick(ButtonEvent* event) {
         args.Add(stickY);
     }
     FxValue_AssignAndInvokeCall(*(void**)((char*)menu - 0x20), (int*)"onRightStickInput", (Provider*)&args);
-    menu->unkA0 = (unsigned int)GetTickCount();
+    menu->lastRepeatTime = (unsigned int)GetTickCount();
     return 1;
 }
 

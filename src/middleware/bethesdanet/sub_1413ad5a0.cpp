@@ -7,7 +7,7 @@ namespace {
 // Struct_1413ad5a0_client: the part of the Bethesda.net client this function reads; src: SHAPE (unk<offset>)
 struct Struct_1413ad5a0_client {
     unsigned char _pad_0[0x23028];
-    char* unk23028;  // 23028  // src: GUESS (confidence: medium) (pointer to a message block; text lives at +0x2C0)
+    char* callback;  // 23028  // src: GUESS (confidence: medium) (pointer to a message block; text lives at +0x2C0); name src: GUESS (medium)
 };
 static_assert(sizeof(Struct_1413ad5a0_client) == 0x23030, "Struct_1413ad5a0_client layout");
 }
@@ -31,7 +31,7 @@ extern "C" const char* sub_1413ad5a0(void* client /* src: GUESS (high) */, int c
         return &str_PossibleCausesErrorVerifyingExternal;
     }
 
-    char* message = ((Struct_1413ad5a0_client*)client)->unk23028;
+    char* message = ((Struct_1413ad5a0_client*)client)->callback;
     if (message)
         return message + 0x2C0;
     return bnet_Request_GetDefaultErrorMessage(client, code);

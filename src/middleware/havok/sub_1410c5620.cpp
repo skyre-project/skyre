@@ -27,7 +27,7 @@ namespace {
 // Struct_1410c5620_min: the fields this code uses; src: SHAPE (1 accesses, class not known)
 struct Struct_1410c5620_min {
     unsigned char _pad_0[0x2];
-    short unk02;  // 02
+    short childBone;  // 02  src: GUESS (medium)
 };
 }
 
@@ -44,7 +44,7 @@ namespace {
 // Struct_1410c5620_DAT_1420bce08: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_1410c5620_DAT_1420bce08 {
     unsigned char _pad_0[0x20];
-    unsigned char unk20[0x8];  // 20  src: SHAPE (embedded object: address only)
+    unsigned char bufFree[0x8];  // 20  src: SHAPE (embedded object: address only); name src: GUESS (medium)
 };
 static_assert(sizeof(Struct_1410c5620_DAT_1420bce08) == 0x28, "Struct_1410c5620_DAT_1420bce08 layout");
 }
@@ -134,7 +134,7 @@ extern "C" unsigned char* sub_1410c5620(hkaDetectRagdollPenetration* ragdollDete
                         int cap = boneList->capAndFlags & 0x3FFFFFFF;
                         __m128 hitPosB = out2;
                         *(short*)((char*)&aabb.min + 0) = parent;
-                        ((Struct_1410c5620_min*)(&aabb.min))->unk02 = j;
+                        ((Struct_1410c5620_min*)(&aabb.min))->childBone = j;
                         if (boneList->size == cap)
                             hkArrayUtil_reserveMore(&hkContainerHeapAllocator_s_alloc, boneList, 0x30);
                         OutEntry* dst = (OutEntry*)(boneList->data)[boneList->size].unk00;
@@ -193,7 +193,7 @@ extern "C" unsigned char* sub_1410c5620(hkaDetectRagdollPenetration* ragdollDete
                 int capFlags = children.capAndFlags;
                 children.size = 0;
                 if (capFlags >= 0) {
-                    (*(void(__fastcall**)(void**, void*, unsigned int))((Struct_1410c5620_DAT_1420bce08*)hkContainerHeapAllocator_s_alloc)->unk20)(
+                    (*(void(__fastcall**)(void**, void*, unsigned int))((Struct_1410c5620_DAT_1420bce08*)hkContainerHeapAllocator_s_alloc)->bufFree)(
                         (void**)(&hkContainerHeapAllocator_s_alloc), children.data, (capFlags & 0x3FFFFFFF) * 2);
                 }
                 ++m;

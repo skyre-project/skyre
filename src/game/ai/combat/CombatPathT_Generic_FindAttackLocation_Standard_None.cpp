@@ -23,7 +23,7 @@ namespace {
 // Struct_140890610_holder: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_140890610_holder {
     unsigned char _pad_0[0x8];
-    unsigned char unk08[0x8];  // 08  src: SHAPE (embedded object: address only)
+    unsigned char refCount[0x8];  // 08  src: SHAPE (embedded object: address only); name src: GUESS (medium)
 };
 static_assert(sizeof(Struct_140890610_holder) == 0x10, "Struct_140890610_holder layout");
 }
@@ -32,7 +32,7 @@ namespace {
 // Struct_140890610_this: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_140890610_this {
     unsigned char _pad_0[0x88];
-    unsigned char unk88[0x8];  // 88  src: SHAPE (embedded object: address only)
+    unsigned char searchPolicy[0x8];  // 88  src: SHAPE (embedded object: address only); name src: GUESS (medium)
 };
 static_assert(sizeof(Struct_140890610_this) == 0x90, "Struct_140890610_this layout");
 }
@@ -182,17 +182,17 @@ long long CombatPathT_Generic_FindAttackLocation_Standard_None::SaveGame_1408906
     PathingStreamSaveGame_ctor((char*)subObj, (char*)saveBuf);
     holder = (Struct_140890610_holder*)this->request;
     if (holder)
-        _InterlockedIncrement((volatile long*)holder->unk08);
+        _InterlockedIncrement((volatile long*)holder->refCount);
     // Virtual slot 0x60 on the sub-object; it receives the holder pointer.
     (*(void (**)(void*, void**))((char*)subObj[0] + 0x60))(subObj, (void**)&holder);
     // Drop our reference; the last owner releases through the vtable.
-    if (holder && _InterlockedExchangeAdd((volatile long*)holder->unk08, -1) == 1)
+    if (holder && _InterlockedExchangeAdd((volatile long*)holder->refCount, -1) == 1)
         ((PolymorphicObject*)holder)->DeletingDtor(1);
     PathingStreamSaveGame_dtor(subObj);
     CombatObject_Save(saveBuf, *(VObj**)&this->unk40);
     saveBuf->SaveDataEndian(&this->unk48, 12);
     saveBuf->SaveDataEndian(&this->unk54, 4);
-    return CombatPathingSearchPolicyStandard_SaveGame((char*)((Struct_140890610_this*)this)->unk88, saveBuf);
+    return CombatPathingSearchPolicyStandard_SaveGame((char*)((Struct_140890610_this*)this)->searchPolicy, saveBuf);
 }
 // sub_1408906f0  name: CombatPathT<CombatPathRequestGeneric<CombatPathingGoalPolicyFindAttackLocation,CombatPathingSearchPolicyStandard>,CombatPathDestinationNone>::LoadGame  // src: LE_MAP (?LoadGame@?$CombatPathT@V?$CombatPathRequestGeneric@VCombatPathingGoalPolicyFindAttackLocation@@VCombatPathingSearchPolicyStandard@@@@VCombatPathDestinationNone@@@@UAEXPAVBGSLoadGameBuffer@@@Z, matched by vtable slot 0x4 of ?$CombatPathT@V?$CombatPathRequestGeneric@VCombatPathingGoalPolicyFindAttackLocation@@VCombatPathingSearchPolicyStandard@@@@VCombatPathDestinationNone@@)
 // sub_1408906f0: swap ref-counted handle at a1+0x38 from query result, then init subobjects and finalize if state==6
@@ -220,7 +220,7 @@ long long CombatPathT_Generic_FindAttackLocation_Standard_None::LoadGame_1408906
             ((PolymorphicObject*)queryResult)->DeletingDtor(1);
     }
     sub_14088f140(&this->unk40, ref);
-    long long status = ((long long (*)(void* a, BGSLoadGameBuffer* b))CombatPathingSearchPolicyStandard_LoadGame)(((Struct_140890610_this*)this)->unk88, ref);  // src: GUESS (low)
+    long long status = ((long long (*)(void* a, BGSLoadGameBuffer* b))CombatPathingSearchPolicyStandard_LoadGame)(((Struct_140890610_this*)this)->searchPolicy, ref);  // src: GUESS (low)
     if ((int)this->state == 6)
         CombatPath_Queue((CombatPath*)this);
     return status;  // src: GUESS (low)
@@ -304,7 +304,7 @@ void* CombatPathT_Generic_FindAttackLocation_Standard_None::UpdatePathingRequest
         request->searchCenterZ = this->searchCenterZ;
         request->unk12C = this->unk54;
         CopyScatterTable(&request->visitedCells, &this->visitedCells);  // src: GUESS (low)
-        _mm_storeu_si128((__m128i*)&request->searchPolicy, _mm_loadu_si128((__m128i*)((Struct_140890610_this*)this)->unk88));
+        _mm_storeu_si128((__m128i*)&request->searchPolicy, _mm_loadu_si128((__m128i*)((Struct_140890610_this*)this)->searchPolicy));
     } else {
         request = 0;
     }
@@ -345,7 +345,7 @@ void* CombatPathT_Generic_FindAttackLocation_Standard_None::CloneRequest() {
             *(void**)subPtr = src->unk118;
             Opaque_140890ac0_subReq* subReq = (Opaque_140890ac0_subReq*)src->unk118;  // src: GUESS (low)
             if (subReq)
-                _InterlockedIncrement((volatile long*)((Struct_140890610_holder*)subReq)->unk08);
+                _InterlockedIncrement((volatile long*)((Struct_140890610_holder*)subReq)->refCount);
             *(void**)subPtr = subReq;
             subPtr->unk08 = src->unk120;
             subPtr->unk0C = src->unk124;

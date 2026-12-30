@@ -18,7 +18,7 @@ namespace {
 // Struct_141517dc0_prop: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_141517dc0_prop {
     unsigned char _pad_0[0x11C];
-    unsigned char unk11C[0x4];  // 11C  src: SHAPE (embedded object: address only)
+    unsigned char color[0x4];  // 11C  src: SHAPE (embedded object: address only); name src: GUESS (low)
 };
 static_assert(sizeof(Struct_141517dc0_prop) == 0x120, "Struct_141517dc0_prop layout");
 }
@@ -62,7 +62,7 @@ extern "C" int sub_141517dc0(Obj* object /* src: GUESS (medium) */, Vec4** vecto
             typedef void* (*GetRTTIFn)(Obj*);
             if (((GetRTTIFn)prop->vtbl[2])(prop) == (void*)BSLightingShaderProperty_ms_RTTI ||
                 ((GetRTTIFn)prop->vtbl[2])(prop) == (void*)BSGrassShaderProperty_ms_RTTI) {
-                *(Vec4*)((Struct_141517dc0_prop*)prop)->unk11C = **vector;
+                *(Vec4*)((Struct_141517dc0_prop*)prop)->color = **vector;
             }
         }
         return 0;

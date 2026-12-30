@@ -10,9 +10,9 @@ namespace {
 // Struct_140e34980_entryBase: the fields this code uses; src: SHAPE (3 accesses, class not known)
 struct Struct_140e34980_entryBase {
     unsigned char _pad_0[0x10];
-    long long unk10;  // 10
+    long long nextInChain;  // 10  src: GUESS (medium)
     unsigned char _pad_18[0x8];
-    long long unk20;  // 20
+    long long keyString;  // 20  src: GUESS (medium)
 };
 }
 
@@ -20,7 +20,7 @@ namespace {
 // Struct_140e34980_entries: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_140e34980_entries {
     unsigned char _pad_0[0x8];
-    long long unk08;  // 08
+    long long hashMask;  // 08  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_140e34980_entries) == 0x10, "Struct_140e34980_entries layout");
 }
@@ -31,14 +31,14 @@ extern "C" long long sub_140e34980(Struct_140e34760* table /* src: GUESS (medium
     Struct_140e34980_entries* entries = (Struct_140e34980_entries*)table->table;  // src: GUESS (medium)
     if (entries) {
         long long offset = 0;  // src: GUESS (medium)
-        long long count = entries->unk08 + 1;  // src: GUESS (medium)
+        long long count = entries->hashMask + 1;  // src: GUESS (medium)
         do {
             char* entryBase = (char*)table->table;  // src: GUESS (medium)
-            if (((Struct_140e34980_entryBase*)((char*)entryBase + offset))->unk10 != -2) {
-                long* refCount = (long*)&((GString__DataDesc*)(((Struct_140e34980_entryBase*)((char*)entryBase + offset))->unk20 & ~3LL))->RefCount;  // src: GUESS (medium)
+            if (((Struct_140e34980_entryBase*)((char*)entryBase + offset))->nextInChain != -2) {
+                long* refCount = (long*)&((GString__DataDesc*)(((Struct_140e34980_entryBase*)((char*)entryBase + offset))->keyString & ~3LL))->RefCount;  // src: GUESS (medium)
                 if (_InterlockedExchangeAdd(refCount, -1) == 1)
                     GMemory_pGlobalHeap->vtbl->Free(GMemory_pGlobalHeap, (char*)refCount - 8);
-                ((Struct_140e34980_entryBase*)((char*)entryBase + offset))->unk10 = -2;
+                ((Struct_140e34980_entryBase*)((char*)entryBase + offset))->nextInChain = -2;
             }
             offset += 0x28;
             --count;

@@ -8,8 +8,8 @@ namespace {
 struct Struct_141378160_a1 {
     void* unk00;  // 00
     unsigned char _pad_8[0x21FB0];
-    unsigned char unk21FB8[0x1088];     // 21FB8  src: SHAPE (embedded object: address only)
-    unsigned char unk23040[0x8];        // 23040  src: SHAPE (embedded object: address only)
+    unsigned char jsonWriter[0x1088];     // 21FB8  src: SHAPE (embedded object: address only); name src: GUESS (medium)
+    unsigned char writer[0x8];        // 23040  src: SHAPE (embedded object: address only); name src: GUESS (low)
 };
 static_assert(sizeof(Struct_141378160_a1) == 0x23048, "Struct_141378160_a1 layout");
 }
@@ -44,13 +44,13 @@ extern "C" void* sub_141378160(Struct_141378160_a1* self, long long download /* 
     self->unk00 = DAT_141afb920;
     if (object->unk08 == 0 && object->itemCount) {
         long long jsonWriter = JsonWriter_ctor_07e40(writerStorage, object);
-        JsonWriter_assign(&self->unk21FB8, jsonWriter);
+        JsonWriter_assign(&self->jsonWriter, jsonWriter);
         bnet_TextBuffers_Clear(writerStorage);
     }
     if (out.fn)
         out.fn(out.arg);
     out.arg = 0;
     self->unk00 = DAT_141afb9a8;
-    (*(void (**)(void*, void*))(*(char**)fileWriter + 0x10))(fileWriter, &self->unk23040);
+    (*(void (**)(void*, void*))(*(char**)fileWriter + 0x10))(fileWriter, &self->writer);
     return self;
 }

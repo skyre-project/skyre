@@ -10,7 +10,7 @@ namespace {
 // Struct_140f45b20_first: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_140f45b20_first {
     unsigned char _pad_0[0x3C];
-    float unk3C;  // 3C
+    float capsuleRadius;  // 3C  src: GUESS (low) (field of NiCapsuleBV)
 };
 static_assert(sizeof(Struct_140f45b20_first) == 0x40, "Struct_140f45b20_first layout");
 }
@@ -49,7 +49,7 @@ NiCapsuleCapsuleIntersector* NiCapsuleCapsuleIntersector::Construct(void* first 
     this->capsule0 = (NiCapsuleBV*)first;
     this->capsule1 = (NiCapsuleBV*)second;
     // float at +0x3C of both referenced objects, summed
-    float sumExtents = ((Struct_140f45b20_first*)first)->unk3C + ((Struct_140f45b20_first*)second)->unk3C;  // src: GUESS (medium)
+    float sumExtents = ((Struct_140f45b20_first*)first)->capsuleRadius + ((Struct_140f45b20_first*)second)->capsuleRadius;  // src: GUESS (medium)
     // sentinel max-float values in the two trailing slots
     *(unsigned int*)&this->parameter0 = 0x7F7FFFFF;
     ((Struct_140f45b20_this*)this)->unk58 = 0x7F7FFFFF;

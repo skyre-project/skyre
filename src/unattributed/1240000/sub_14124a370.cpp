@@ -5,9 +5,9 @@ namespace {
 // Struct_14124a370_p: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_14124a370_p {
     unsigned char _pad_0[0x8];
-    void* unk08;  // 08
+    void* entries;  // 08  src: GUESS (medium)
     unsigned char _pad_10[0x8];
-    unsigned int unk18;  // 18
+    unsigned int count;  // 18  src: GUESS (medium)
     unsigned char _pad_1C[0x4];
 };
 static_assert(sizeof(Struct_14124a370_p) == 0x20, "Struct_14124a370_p layout");
@@ -19,11 +19,11 @@ extern "C" void BSScrapArrayAllocator_Deallocate(void* arr);  // 140ce11f0
 extern "C" void sub_14124a370(ScrapArray* arr /* src: GUESS (medium) */) {
     try {
         Struct_14124a370_p* p = (Struct_14124a370_p*)arr;  // src: GUESS (medium) byte view for field offsets
-        if (p->unk08) {
+        if (p->entries) {
             BSScrapArrayAllocator_Deallocate(arr);
-            p->unk18 = 0;
+            p->count = 0;
         }
-        BSTArrayBase_dtor_e0ca0(&p->unk18);
+        BSTArrayBase_dtor_e0ca0(&p->count);
     } catch (...) {
         throw;
     }

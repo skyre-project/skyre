@@ -200,10 +200,10 @@ namespace {
 // Struct_140b01cd0_c: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
 struct Struct_140b01cd0_c {
     unsigned char _pad_0[0x30];
-    long long unk30;  // 30
+    long long generator;  // 30  src: GUESS (medium)
     unsigned char _pad_38[0x8];
-    float unk40;                        // 40
-    float unk44;                        // 44
+    float weight;                        // 40  src: GUESS (medium)
+    float motionWeight;                        // 44  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_140b01cd0_c) == 0x48, "Struct_140b01cd0_c layout");
 }
@@ -457,17 +457,17 @@ char hkbBlenderGenerator::isValid_01cd0(void* error /* src: GUESS (high) */) {
     void** p = (void**)this->children.data;
     for (;;) {
         Struct_140b01cd0_c* c = (Struct_140b01cd0_c*)*p;
-        if (!c || c->unk30 == 0) {
+        if (!c || c->generator == 0) {
             hkStringPtr_ctor_a77f0(error, (void*)"One of the children is unspecified");
             return 0;
         }
-        float w = c->unk44;
+        float w = c->motionWeight;
         if (w < 0.0f || w > 1.0f) {
             hkStringPtr_ctor_a77f0(error, (void*)"Motion weight needs to be between 0 and 1.0");
             return 0;
         }
         if ((*(unsigned char*)&this->flags & 0x10) == 0) {
-            float v = c->unk40;
+            float v = c->weight;
             if (v < 0.0f || v > 1.0f) {
                 hkStringPtr_ctor_a77f0(error, (void*)"Non parametric blend children should have weight between 0.0 and 1.0");
                 return 0;

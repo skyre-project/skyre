@@ -8,9 +8,9 @@
 namespace {
 // Struct_1404d2d60_self: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
 struct Struct_1404d2d60_self {
-    void* unk00;  // 00
+    void* entries;  // 00  src: GUESS (medium)
     unsigned char _pad_8[0x8];
-    unsigned int unk10;  // 10
+    unsigned int count;  // 10  src: GUESS (medium)
     unsigned char _pad_14[0x4];
 };
 static_assert(sizeof(Struct_1404d2d60_self) == 0x18, "Struct_1404d2d60_self layout");
@@ -24,7 +24,7 @@ extern "C" __int64 sub_1404d2d60(clib::BSTArray<void>* holder /* src: GUESS (med
     Struct_1404d2d60_self* self = (Struct_1404d2d60_self*)holder;  // src: GUESS (medium)
     void** arr = (void**)holder->data;  // src: GUESS (medium) entry array
     if (arr) {
-        unsigned n = self->unk10;  // src: GUESS (medium) entry count
+        unsigned n = self->count;  // src: GUESS (medium) entry count
         if (n) {
             unsigned i = n;  // src: GUESS (high) loop counter
             do {
@@ -37,8 +37,8 @@ extern "C" __int64 sub_1404d2d60(clib::BSTArray<void>* holder /* src: GUESS (med
             } while (i);
         }
         BSTArrayHeapAllocator_Deallocate(holder);
-        self->unk10 = 0;
+        self->count = 0;
     }
-    BSTArrayBase_dtor_e0ca0(&self->unk10);
+    BSTArrayBase_dtor_e0ca0(&self->count);
     return ((__int64 (*)(void*))BSTArrayHeapAllocator_dtor)(holder);
 }

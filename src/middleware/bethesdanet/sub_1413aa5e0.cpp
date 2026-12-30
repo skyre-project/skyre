@@ -7,8 +7,8 @@ namespace {
 // Struct_1413aa5e0_v2: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_1413aa5e0_v2 {
     unsigned char _pad_0[0x8];
-    int unk08;                          // 08
-    int unk0C;                          // 0C
+    int useCount;                          // 08  src: GUESS (medium)
+    int weakCount;                          // 0C  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_1413aa5e0_v2) == 0x10, "Struct_1413aa5e0_v2 layout");
 }
@@ -17,7 +17,7 @@ namespace {
 // Struct_1413aa5e0_a1: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_1413aa5e0_a1 {
     unsigned char _pad_0[0x158];
-    unsigned char unk158[0x8];  // 158  src: SHAPE (embedded object: address only)
+    unsigned char sessionRef[0x8];  // 158  src: SHAPE (embedded object: address only); name src: GUESS (low)
 };
 static_assert(sizeof(Struct_1413aa5e0_a1) == 0x160, "Struct_1413aa5e0_a1 layout");
 }
@@ -33,14 +33,14 @@ extern "C" void* bnet_unknown_GetShared(void* self, void* out);  // 141305a60
 
 extern "C" unsigned int sub_1413aa5e0(Struct_1413aa5e0_a1* self /* src: GUESS (medium) */) {
     SP sp;
-    void* shared = bnet_unknown_GetShared(&self->unk158, &sp);
+    void* shared = bnet_unknown_GetShared(&self->sessionRef, &sp);
     volatile Struct_1413aa5e0_v2* controlBlock = (Struct_1413aa5e0_v2*)sp.cb;
     bool result = *(long long*)shared != 0;
     if (!controlBlock)
         return (bool)(result);
-    if (_InterlockedDecrement((volatile long*)&controlBlock->unk08) == 0) {
+    if (_InterlockedDecrement((volatile long*)&controlBlock->useCount) == 0) {
         (*(void (**)(void*))(*(char**)controlBlock))((void*)controlBlock);
-        if (_InterlockedExchangeAdd((volatile long*)&controlBlock->unk0C, -1) == 1)
+        if (_InterlockedExchangeAdd((volatile long*)&controlBlock->weakCount, -1) == 1)
             (*(void (**)(void*))(*(char**)controlBlock + 8))((void*)controlBlock);
     }
     return (bool)(result);

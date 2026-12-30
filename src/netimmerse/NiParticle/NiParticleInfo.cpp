@@ -11,9 +11,9 @@ struct Struct_140fc1330_dst {
     float velocityX;                        // 00  src: GUESS (low)
     float velocityY;                        // 04  src: GUESS (low)
     float velocityZ;                        // 08  src: GUESS (low)
-    unsigned char unk0C[0x4];           // 0C
+    unsigned char age[0x4];           // 0C  src: GUESS (low) (field of NiParticleInfo)
     unsigned char _pad_10[0x4];
-    unsigned char unk14[0x8];  // 14
+    unsigned char birthTime[0x8];  // 14  src: GUESS (low) (field of NiParticleInfo)
 };
 static_assert(sizeof(Struct_140fc1330_dst) == 0x1C, "Struct_140fc1330_dst layout");
 }
@@ -47,8 +47,8 @@ void* NiParticleInfo::Construct_140fc1330() {
     dst->velocityX = NiPoint3_ZERO;
     dst->velocityY = g_HighProcessData_ctor_float;
     dst->velocityZ = g_HighProcessData_ctor_float_2;
-    *(uint64_t*)&dst->unk0C = 0;
-    (*(uint64_t*)&dst->unk14) = 0;
+    *(uint64_t*)&dst->age = 0;
+    (*(uint64_t*)&dst->birthTime) = 0;
     return self;
 }
 

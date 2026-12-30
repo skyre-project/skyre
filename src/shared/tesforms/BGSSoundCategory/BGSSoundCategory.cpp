@@ -16,7 +16,7 @@ namespace {
 // Struct_140329870_owner: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_140329870_owner {
     unsigned char _pad_0[0x30];
-    unsigned char unk30[0x8];  // 30  src: SHAPE (embedded object: address only)
+    unsigned char soundCategory[0x8];  // 30  src: SHAPE (embedded object: address only); name src: GUESS (medium)
 };
 static_assert(sizeof(Struct_140329870_owner) == 0x38, "Struct_140329870_owner layout");
 }
@@ -25,7 +25,7 @@ namespace {
 // Struct_140329920_child: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_140329920_child {
     unsigned char _pad_0[0x30];
-    unsigned char unk30[0x8];  // 30  src: SHAPE (embedded object: address only)
+    unsigned char soundCategory[0x8];  // 30  src: SHAPE (embedded object: address only); name src: GUESS (medium)
 };
 static_assert(sizeof(Struct_140329920_child) == 0x38, "Struct_140329920_child layout");
 }
@@ -86,11 +86,11 @@ namespace {
 // Struct_140329870_obj: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
 struct Struct_140329870_obj {
     unsigned char _pad_0[0x10];
-    Struct_140329870_owner* unk10;  // 10
+    Struct_140329870_owner* formFlags;  // 10  src: GUESS (low) (field of BGSSoundCategory)
     unsigned char _pad_18[0x4];
-    unsigned short unk1C;  // 1C
+    unsigned short volumeMultiplier;  // 1C  src: GUESS (medium)
     unsigned char _pad_1E[0x2];
-    float unk20;  // 20
+    float volume;  // 20  src: GUESS (low)
     unsigned char _pad_24[0x4];
 };
 static_assert(sizeof(Struct_140329870_obj) == 0x28, "Struct_140329870_obj layout");
@@ -100,9 +100,9 @@ namespace {
 // Struct_140329920_self: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
 struct Struct_140329920_self {
     unsigned char _pad_0[0x10];
-    Struct_140329920_child* unk10;  // 10
+    Struct_140329920_child* formFlags;  // 10  src: GUESS (low) (field of BGSSoundCategory)
     unsigned char _pad_18[0xC];
-    float unk24;  // 24
+    float frequencyMultiplier;  // 24  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_140329920_self) == 0x28, "Struct_140329920_self layout");
 }
@@ -420,14 +420,14 @@ float BGSSoundCategory::GetCategoryVolume_140329870() {
     Struct_140329870_obj* obj = (Struct_140329870_obj*)self;  // src: GUESS (medium)
     float categoryVolume;  // src: GUESS (medium)
     // Owner, when present, supplies the volume through its embedded interface at +0x30.
-    Struct_140329870_owner* owner = obj->unk10;  // src: GUESS (low)
+    Struct_140329870_owner* owner = obj->formFlags;  // src: GUESS (low)
     if (owner) {
-        float ownerVolume = ((BSISoundCategory*)&owner->unk30)->GetCategoryVolume();  // src: GUESS (low)
+        float ownerVolume = ((BSISoundCategory*)&owner->soundCategory)->GetCategoryVolume();  // src: GUESS (low)
         categoryVolume = ownerVolume;
     } else {
         categoryVolume = kFloat_1_copy10;
     }
-    return ((float)obj->unk1C * kFloat_1p525902em5) * obj->unk20 * categoryVolume;
+    return ((float)obj->volumeMultiplier * kFloat_1p525902em5) * obj->volume * categoryVolume;
 }
 
 // sub_140329920  name: BGSSoundCategory::GetCategoryFrequency  // src: COMMONLIB (vtable slot 0x4: [[nodiscard]] virtual float GetCategoryFrequency() const = 0)
@@ -436,10 +436,10 @@ float BGSSoundCategory::GetCategoryVolume_140329870() {
 float BGSSoundCategory::GetCategoryFrequency_140329920() {
     SKD_FN(140329920);
     Struct_140329920_self* self = (Struct_140329920_self*)this;
-    Struct_140329920_child* child = self->unk10;  // src: GUESS (medium) pointer at +0x10, null-checked before use
+    Struct_140329920_child* child = self->formFlags;  // src: GUESS (medium) pointer at +0x10, null-checked before use
     if (!child)
-        return kFloat_1_copy10 * self->unk24;
-    return ((BSISoundCategory*)&child->unk30)->GetCategoryFrequency() * self->unk24;
+        return kFloat_1_copy10 * self->frequencyMultiplier;
+    return ((BSISoundCategory*)&child->soundCategory)->GetCategoryFrequency() * self->frequencyMultiplier;
 }
 
 // sub_140329980  name: BGSSoundCategory::GetCategoryAttenuation  // src: COMMONLIB (vtable slot 0x6: [[nodiscard]] virtual std::uint16_t GetCategoryAttenuation() const = 0)

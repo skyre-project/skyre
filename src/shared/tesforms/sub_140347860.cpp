@@ -5,7 +5,7 @@
 namespace {
 // Struct_140347860_listHead: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
 struct Struct_140347860_listHead {
-    long long unk00;                    // 00
+    long long entry;                    // 00  src: GUESS (low)
     long long next;                    // 08  src: GUESS (low)
 };
 static_assert(sizeof(Struct_140347860_listHead) == 0x10, "Struct_140347860_listHead layout");
@@ -21,7 +21,7 @@ extern "C" void sub_140347860(long long base /* src: GUESS (medium) owner object
     if (listHead == 0)
         return;
     while (!sub_140346ba0(listHead)) {
-        long long node = listHead->unk00;  // src: GUESS (medium) current head node
+        long long node = listHead->entry;  // src: GUESS (medium) current head node
         if (node) {
             FreeBlockAndNull((void**)(node + 0x18));
             operator_delete_sized((void*)node, 0x28);
@@ -30,12 +30,12 @@ extern "C" void sub_140347860(long long base /* src: GUESS (medium) owner object
         Struct_140347860_listHead* next = (Struct_140347860_listHead*)listHead->next;  // src: GUESS (medium) node after the head
         if (next) {
             listHead->next = next->next;
-            listHead->unk00 = next->unk00;
+            listHead->entry = next->entry;
             next->next = 0;
             ClearLinkedList_46dd0(next, nullptr, 0);
             operator_delete_sized(next, 0x10);
         } else {
-            listHead->unk00 = 0;
+            listHead->entry = 0;
         }
     }
 }

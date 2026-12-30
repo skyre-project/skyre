@@ -24,7 +24,7 @@ namespace {
 // Struct_140388bc0_self: the part of an object this function uses; src: SHAPE (a view, used as TESWordOfPower by the code it comes from or goes to, field names from there)
 struct Struct_140388bc0_self {
     unsigned char _pad_0[0x20];
-    unsigned char unk20[0x10];          // 20  src: SHAPE (embedded object: address only)
+    unsigned char fullName[0x10];          // 20  src: SHAPE (embedded object: address only); name src: GUESS (medium)
     char* translation;                        // 30
 };
 static_assert(sizeof(Struct_140388bc0_self) == 0x38, "Struct_140388bc0_self layout");
@@ -33,7 +33,7 @@ static_assert(sizeof(Struct_140388bc0_self) == 0x38, "Struct_140388bc0_self layo
 namespace {
 // Struct_140388bc0_tlsSlot: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_140388bc0_tlsSlot {
-    Struct_140388bc0_unk00* unk00;  // 00
+    Struct_140388bc0_unk00* tlsBlock;  // 00  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_140388bc0_tlsSlot) == 0x8, "Struct_140388bc0_tlsSlot layout");
 }
@@ -89,7 +89,7 @@ bool TESWordOfPower::Load(TESFile* mod /* src: GUESS (high) */) {
             if (subType == 0x44414D56) {
                 ((TESForm*)self)->LoadVMData(mod);
             } else if (subType == 0x44494445) {
-                int* flagPtr = &tlsSlot->unk00->unk768;  // src: GUESS (medium) (thread state flag)
+                int* flagPtr = &tlsSlot->tlsBlock->unk768;  // src: GUESS (medium) (thread state flag)
                 int savedFlag = *flagPtr;  // src: GUESS (medium) (saved so it can be restored)
                 *flagPtr = 0x65;
                 {
@@ -103,7 +103,7 @@ bool TESWordOfPower::Load(TESFile* mod /* src: GUESS (high) */) {
             } else if (subType == 0x444E424F) {
                 ((TESForm*)self)->LoadObjectBound(mod);
             } else if (subType == 0x4C4C5546) {
-                TESFullName_LoadFullNameChunk((TESFullName*)(self ? (char*)((Struct_140388bc0_self*)self)->unk20 : 0), mod);
+                TESFullName_LoadFullNameChunk((TESFullName*)(self ? (char*)((Struct_140388bc0_self*)self)->fullName : 0), mod);
             } else if (subType == 0x4D414E54) {
                 BGSLocalizedString_LoadChunk(&self->translation.data, mod);
             }

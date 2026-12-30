@@ -26,7 +26,7 @@ namespace {
 struct Struct_1402c31f0_lock {
     unsigned char _pad_0[0x1];
     unsigned char unk01[0x3];           // 01  src: SHAPE (embedded object: address only)
-    unsigned char unk04[0x4];           // 04  src: SHAPE (embedded object: address only)
+    unsigned char lockCount[0x4];           // 04  src: SHAPE (embedded object: address only); name src: GUESS (medium)
 };
 static_assert(sizeof(Struct_1402c31f0_lock) == 0x8, "Struct_1402c31f0_lock layout");
 }
@@ -326,12 +326,12 @@ __int64 TESObjectCELL::ForEachRefInRadius(__int64 argA /* src: GUESS (low) */, f
     _mm_lfence();
     // Release the recursive lock only if this thread owns it.
     if (*(volatile long*)lock == (long)GetCurrentThreadId()) {
-        if (*(volatile long*)&lock->unk04 == 1) {
+        if (*(volatile long*)&lock->lockCount == 1) {
             *(volatile long*)lock = 0;
             _mm_mfence();
-            _InterlockedCompareExchange((volatile long*)&lock->unk04, 0, 1);
+            _InterlockedCompareExchange((volatile long*)&lock->lockCount, 0, 1);
         } else {
-            _InterlockedDecrement((volatile long*)&lock->unk04);
+            _InterlockedDecrement((volatile long*)&lock->lockCount);
         }
     }
     return ctx->unk18;

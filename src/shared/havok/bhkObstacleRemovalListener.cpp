@@ -22,7 +22,7 @@ namespace {
 // Struct_1404d1360_val: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_1404d1360_val {
     unsigned char _pad_0[0x8];
-    int unk08;  // 08
+    int refCount;  // 08  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_1404d1360_val) == 0xC, "Struct_1404d1360_val layout");
 }
@@ -35,7 +35,7 @@ namespace {
 // Struct_1404d1360_held: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_1404d1360_held {
     unsigned char _pad_0[0x10];
-    Struct_1404d1360_inner* unk10;  // 10
+    Struct_1404d1360_inner* obstacle;  // 10  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_1404d1360_held) == 0x18, "Struct_1404d1360_held layout");
 }
@@ -44,7 +44,7 @@ namespace {
 // Struct_1404d1360_inner: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_1404d1360_inner {
     unsigned char _pad_0[0x10];
-    unsigned int unk10;  // 10
+    unsigned int formId;  // 10  src: GUESS (medium)
     unsigned char _pad_14[0x4];
 };
 static_assert(sizeof(Struct_1404d1360_inner) == 0x18, "Struct_1404d1360_inner layout");
@@ -138,11 +138,11 @@ void bhkObstacleRemovalListener::entityRemovedCallback(char* keyHolder__p /* src
                     Struct_1404d1360_val* val = (Struct_1404d1360_val*)b->val;  // src: GUESS (medium)
                     if (val) {
                         held = (Struct_1404d1360_held*)val;
-                        _InterlockedIncrement((volatile long*)&val->unk08);
+                        _InterlockedIncrement((volatile long*)&val->refCount);
                         ref.target = (char*)val;
                     }
-                    Struct_1404d1360_inner* inner = held->unk10;  // src: GUESS (low)
-                    unsigned id = inner->unk10;  // src: GUESS (low)
+                    Struct_1404d1360_inner* inner = held->obstacle;  // src: GUESS (low)
+                    unsigned id = inner->formId;  // src: GUESS (low)
                     TESObjectREFR* res = (TESObjectREFR*)Pathing_GetFormByNumericID(Pathing_pInstance, (char*)(uintptr_t)id);  // src: GUESS (low)
                     if (res) {
                         NavMeshObstacleManager_RemoveObstacleForReference(mgr, res);

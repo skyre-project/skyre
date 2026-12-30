@@ -80,7 +80,7 @@ static_assert(sizeof(Struct_1402556f0_unk00) == 0x28, "Struct_1402556f0_unk00 la
 namespace {
 // Struct_1402556f0_node: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
 struct Struct_1402556f0_node {
-    Struct_1402556f0_unk00* unk00;      // 00
+    Struct_1402556f0_unk00* region;      // 00  src: GUESS (medium)
     Struct_1402556f0_node* next;       // 08  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_1402556f0_node) == 0x10, "Struct_1402556f0_node layout");
@@ -358,8 +358,8 @@ char TESRegionList::HasData(int key /* src: GUESS (low) */, char checkFlag /* sr
     if (!self)
         node = 0;
     if (node) {
-        while (node->unk00) {
-            TESRegionData* match = TESRegionDataList_Find((TESRegionDataList*)node->unk00->unk20, key);  // src: GUESS (low)
+        while (node->region) {
+            TESRegionData* match = TESRegionDataList_Find((TESRegionDataList*)node->region->unk20, key);  // src: GUESS (low)
             if (match && (!checkFlag || match->IsLoaded()))
                 return 1;
             node = node->next;

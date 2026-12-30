@@ -78,7 +78,7 @@ namespace {
 // Struct_1401d4cb0_entry: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_1401d4cb0_entry {
     unsigned char stage;                // 00  src: GUESS (low)
-    unsigned char unk01;                // 01
+    unsigned char healthPercent;                // 01  src: GUESS (medium)
     unsigned char _pad_2[0x6];
 };
 static_assert(sizeof(Struct_1401d4cb0_entry) == 0x8, "Struct_1401d4cb0_entry layout");
@@ -114,10 +114,10 @@ static_assert(sizeof(Struct_1401d2af0_srcStage) == 0x28, "Struct_1401d2af0_srcSt
 namespace {
 // Struct_1401d4cb0_stageHeader: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
 struct Struct_1401d4cb0_stageHeader {
-    unsigned int unk00;                 // 00
+    unsigned int maxHealth;                 // 00  src: GUESS (medium)
     unsigned char stageCount;                // 04  src: GUESS (low)
     unsigned char _pad_5[0x3];
-    void* unk08;  // 08
+    void* stages;  // 08  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_1401d4cb0_stageHeader) == 0x10, "Struct_1401d4cb0_stageHeader layout");
 }
@@ -497,7 +497,7 @@ char BGSDestructibleObjectForm::UpdateCurrentDamageStage(TESObjectREFR* ref /* s
         if (!fallback) return 0;
     } else {
         Struct_1401d4cb0_stageHeader* stageHeader = (Struct_1401d4cb0_stageHeader*)*(char**)&self->sourceFiles.array;  // src: GUESS (medium)
-        float pct = (health * 100.0f) / (float)stageHeader->unk00;  // src: GUESS (high)
+        float pct = (health * 100.0f) / (float)stageHeader->maxHealth;  // src: GUESS (high)
         float roundedPct = (float)(int)pct;  // src: GUESS (medium)
         if (roundedPct - pct < 0.0f) roundedPct = roundedPct + 1.0f;
         unsigned int stageCount = stageHeader->stageCount;  // src: GUESS (medium)
@@ -507,10 +507,10 @@ char BGSDestructibleObjectForm::UpdateCurrentDamageStage(TESObjectREFR* ref /* s
                 unsigned int prevStage = stage;  // src: GUESS (medium)
                 Struct_1401d4cb0_entry* entry;  // src: GUESS (high)
                 if (stageHeader && i < stageCount)
-                    entry = (Struct_1401d4cb0_entry*)*ARRAY_ELEMENT(unsigned char*, stageHeader->unk08, i);
+                    entry = (Struct_1401d4cb0_entry*)*ARRAY_ELEMENT(unsigned char*, stageHeader->stages, i);
                 else
                     entry = 0;
-                if (entry->unk01 < (unsigned char)(int)roundedPct) break;
+                if (entry->healthPercent < (unsigned char)(int)roundedPct) break;
                 stage = entry->stage;
                 i++;
                 if (!(unsigned char)stage) stage = prevStage;

@@ -7,7 +7,7 @@ namespace {
 // Struct_140bbe990_a1: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_140bbe990_a1 {
     unsigned char _pad_0[0x8];
-    float unk08;  // 08
+    float z;  // 08  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_140bbe990_a1) == 0xC, "Struct_140bbe990_a1 layout");
 }
@@ -15,9 +15,9 @@ static_assert(sizeof(Struct_140bbe990_a1) == 0xC, "Struct_140bbe990_a1 layout");
 namespace {
 // Struct_140bbe990_a2: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_140bbe990_a2 {
-    float unk00;                        // 00
-    float unk04;                        // 04
-    float unk08;                        // 08
+    float x;                        // 00  src: GUESS (medium)
+    float y;                        // 04  src: GUESS (medium)
+    float z;                        // 08  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_140bbe990_a2) == 0xC, "Struct_140bbe990_a2 layout");
 }
@@ -30,11 +30,11 @@ extern "C" float DAT_141814590;
 
 // Wraps angle difference of referenceVec/targetDir z-components relative to the 2D length of targetDir.
 extern "C" float sub_140bbe990(Struct_140bbe990_a1* referenceVec /* src: GUESS (medium) */, Struct_140bbe990_a2* targetDir /* src: GUESS (medium) */) {
-    float x = targetDir->unk00;
-    float y = targetDir->unk04;
+    float x = targetDir->x;
+    float y = targetDir->y;
     float r = _mm_cvtss_f32(_mm_sqrt_ss(_mm_set_ss(x * x + y * y)));
-    float v = hkMath_Atan2Approximation(targetDir->unk08, r);
-    v = v - hkMath_Atan2Approximation(referenceVec->unk08, r);
+    float v = hkMath_Atan2Approximation(targetDir->z, r);
+    v = v - hkMath_Atan2Approximation(referenceVec->z, r);
     if (v < kFloat_Neg3p141593) {
         v = v + kFloat_6p283185;
         if (v > kFloat_3p141593) {

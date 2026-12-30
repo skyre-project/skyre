@@ -21,7 +21,7 @@
 namespace {
 // Struct_1411d9670_points_el: the fields this code uses; src: SHAPE (5 accesses, class not known)
 struct Struct_1411d9670_points_el {
-    unsigned char unk00[0x48];  // 00
+    unsigned char position[0x48];  // 00  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_1411d9670_points_el) == 0x48, "Struct_1411d9670_points_el layout");
 }
@@ -30,21 +30,21 @@ namespace {
 // Struct_1411d9670_curPt: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_1411d9670_curPt {
     unsigned char _pad_0[0x38];
-    unsigned char unk38[0x8];  // 38  src: SHAPE (embedded object: address only)
+    unsigned char tangent[0x8];  // 38  src: SHAPE (embedded object: address only); name src: GUESS (medium)
 };
 }
 namespace {
 // Struct_1411d9670_nextPt: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_1411d9670_nextPt {
     unsigned char _pad_0[0x38];
-    unsigned char unk38[0x8];  // 38  src: SHAPE (embedded object: address only)
+    unsigned char tangent[0x8];  // 38  src: SHAPE (embedded object: address only); name src: GUESS (medium)
 };
 }
 namespace {
 // Struct_1411d9670_prevPt: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_1411d9670_prevPt {
     unsigned char _pad_0[0x38];
-    unsigned char unk38[0x8];  // 38  src: SHAPE (embedded object: address only)
+    unsigned char tangent[0x8];  // 38  src: SHAPE (embedded object: address only); name src: GUESS (medium)
 };
 }
 struct Seg {
@@ -365,12 +365,12 @@ namespace {
 // Struct_1411d9f40_dst: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
 struct Struct_1411d9f40_dst {
     unsigned char _pad_0[0x8];
-    unsigned char unk08[0x80];          // 08
+    unsigned char virtualNodeCapacity[0x80];          // 08  src: GUESS (low) (field of BSPathingSolution)
     unsigned int firstLoadedVirtualNodeIndex;                 // 88  src: GUESS (medium)
     unsigned int lastLoadedVirtualNodeIndex;                 // 8C  src: GUESS (medium)
-    unsigned char unk90[0x18];          // 90
+    unsigned char currentPathingNodes[0x18];          // 90  src: GUESS (low) (field of BSPathingSolution)
     unsigned char incompletePath;                // A8  src: GUESS (medium)
-    unsigned char unkA9;                // A9
+    unsigned char requestGoalUnused;                // A9  src: GUESS (low) (field of BSPathingSolution)
     unsigned char _pad_AA[0x6];
 };
 static_assert(sizeof(Struct_1411d9f40_dst) == 0xB0, "Struct_1411d9f40_dst layout");
@@ -416,7 +416,7 @@ unsigned BSPathingSolution::ComputeApproxLocationForDistance(float afCurrentPara
     }
     seg.maxf = kFloat_Max;
     float frac = afCurrentParameter - (float)segIdx;  // src: GUESS (medium)
-    BSPathingSpline_SetKeys(&seg, curPt, &curPt->unk38, nextPt, &nextPt->unk38);
+    BSPathingSpline_SetKeys(&seg, curPt, &curPt->tangent, nextPt, &nextPt->tangent);
     float segLen = PathCurve_GetSegmentLength(&seg, frac, kFloat_1_copy10, 2);  // src: GUESS (medium)
     int cnt = self->unkA0;  // src: GUESS (medium)
     while (segIdx < cnt - 2) {
@@ -427,7 +427,7 @@ unsigned BSPathingSolution::ComputeApproxLocationForDistance(float afCurrentPara
         ++ptIdx;
         ++segIdx;
         nextPt = (Struct_1411d9670_nextPt*)&((Struct_1411d9670_points_el*)self->pathNodes)[ptIdx];
-        BSPathingSpline_SetKeys(&seg, prevPt, &prevPt->unk38, nextPt, &nextPt->unk38);
+        BSPathingSpline_SetKeys(&seg, prevPt, &prevPt->tangent, nextPt, &nextPt->tangent);
         frac = 0.0f;
         segLen = PathCurve_GetSegmentLength(&seg, 0.0f, kFloat_1_copy10, 2);
         cnt = self->unkA0;
@@ -726,7 +726,7 @@ long long BSPathingSolution::CopyTo(void* dst__p) {
     dst->firstLoadedVirtualNodeIndex = src->firstLoadedVirtualNodeIndex;
     dst->lastLoadedVirtualNodeIndex = src->lastLoadedVirtualNodeIndex;
     dst->incompletePath = src->incompletePath;
-    dst->unkA9 = src->requestGoalUnused;
-    BSTSmallArray_PathFollowerRecord_Assign(&src->virtualNodeCapacity, &dst->unk08);
-    return MovementAgentPathFollowerStandard_CopyRecArray(&src->currentPathingNodes, &dst->unk90);
+    dst->requestGoalUnused = src->requestGoalUnused;
+    BSTSmallArray_PathFollowerRecord_Assign(&src->virtualNodeCapacity, &dst->virtualNodeCapacity);
+    return MovementAgentPathFollowerStandard_CopyRecArray(&src->currentPathingNodes, &dst->currentPathingNodes);
 }

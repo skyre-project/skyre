@@ -7,7 +7,7 @@ struct Struct_1405fd990_p {
     unsigned char _pad_0[0x18];
     unsigned char unk18[0x20];          // 18  src: SHAPE (embedded object: address only)
     unsigned char unk38[0x10];          // 38  src: SHAPE (embedded object: address only)
-    unsigned char unk48[0x8];           // 48  src: SHAPE (embedded object: address only)
+    unsigned char modDetails[0x8];           // 48  src: SHAPE (embedded object: address only); name src: GUESS (medium)
 };
 static_assert(sizeof(Struct_1405fd990_p) == 0x50, "Struct_1405fd990_p layout");
 }
@@ -15,7 +15,7 @@ extern "C" void BSPlatform_ModDetails_dtor(void* p);  // 1405fc5c0
 extern "C" void FreeBlockAndNull(void** pp);  // 14010d6a0
 
 extern "C" void sub_1405fd990(Struct_1405fd990_p* p) {
-    BSPlatform_ModDetails_dtor(&p->unk48);
+    BSPlatform_ModDetails_dtor(&p->modDetails);
     FreeBlockAndNull((void**)&p->unk38);
     FreeBlockAndNull((void**)&p->unk18);
 }

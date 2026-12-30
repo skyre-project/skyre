@@ -64,7 +64,7 @@ namespace {
 // Struct_140525740_obj: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_140525740_obj {
     unsigned char _pad_0[0x20];
-    unsigned int unk20;  // 20
+    unsigned int refHandle;  // 20  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_140525740_obj) == 0x24, "Struct_140525740_obj layout");
 }
@@ -135,7 +135,7 @@ namespace {
 // Struct_140527440_prim: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_140527440_prim {
     unsigned char _pad_0[0x18];
-    Struct_140527440_node* unk18;  // 18
+    Struct_140527440_node* world;  // 18  src: GUESS (low)
 };
 static_assert(sizeof(Struct_140527440_prim) == 0x20, "Struct_140527440_prim layout");
 }
@@ -216,7 +216,7 @@ namespace {
 // Struct_140525740_resolved: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_140525740_resolved {
     unsigned char _pad_0[0x68];
-    Struct_140524ee0_inner* unk68;  // 68
+    Struct_140524ee0_inner* loadedData;  // 68  src: GUESS (low) (field of TESObjectREFR)
 };
 static_assert(sizeof(Struct_140525740_resolved) == 0x70, "Struct_140525740_resolved layout");
 }
@@ -721,14 +721,14 @@ void BGSWaterCollisionManager__BGSWaterUpdateI::ResetPendingWaterUpdates_1405257
     for (i = 0; i < this->collisionEntries.size; ++i) {
         Struct_140525740_obj* obj = (Struct_140525740_obj*)((char**)(*(void**)&this->collisionEntries))[(size_t)i];  // src: GUESS (medium) (array element pointer)
         Struct_140525740_resolved* resolved = 0;  // src: GUESS (medium) (out param of sub_14017ed00, the smart-pointer target)
-        BSPointerHandleManagerInterface_GetSmartPointer_7ed00(&obj->unk20, (char**)&resolved);
+        BSPointerHandleManagerInterface_GetSmartPointer_7ed00(&obj->refHandle, (char**)&resolved);
         RefGuard g;  // src: GUESS (medium) (scope guard releasing resolved)
         g.p = (char*)resolved;
         if (resolved) {
-            Struct_140524ee0_inner* refObj = resolved->unk68;  // src: GUESS (low) (sub-object at +0x68)
+            Struct_140524ee0_inner* refObj = resolved->loadedData;  // src: GUESS (low) (sub-object at +0x68)
             if (refObj) {
                 refObj->waterHeight = 0xFF7FFFFFu;  // clears a float field to -FLT_MAX
-                resolved->unk68->waterType = 0;
+                resolved->loadedData->waterType = 0;
             }
         }
     }
@@ -1022,7 +1022,7 @@ unsigned int BGSWaterCollisionManager__BGSWaterUpdateI::IsActive() {
     Struct_140527440_prim* prim = (Struct_140527440_prim*)((char*)this - 0x130);  // src: GUESS (medium) (primary object owning this secondary base)
     if (!prim)
         return (unsigned int)(bool)(false);
-    Struct_140527440_node* node = prim->unk18;  // src: GUESS (low) (first link in the pointer chain)
+    Struct_140527440_node* node = prim->world;  // src: GUESS (low) (first link in the pointer chain)
     if (!node)
         return (unsigned int)(bool)(false);
     Struct_140527440_inner* inner = node->unk10;  // src: GUESS (low) (second link in the pointer chain)

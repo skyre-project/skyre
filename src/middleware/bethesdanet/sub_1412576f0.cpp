@@ -6,8 +6,8 @@ namespace {
 // Struct_1412576f0_a1: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_1412576f0_a1 {
     unsigned char _pad_0[0x9];
-    unsigned char unk09[0x2F];          // 09  src: SHAPE (embedded object: address only)
-    void* unk38;                        // 38
+    unsigned char isInitialized[0x2F];          // 09  src: SHAPE (embedded object: address only); name src: GUESS (low)
+    void* accountService;                        // 38  src: GUESS (low)
 };
 static_assert(sizeof(Struct_1412576f0_a1) == 0x40, "Struct_1412576f0_a1 layout");
 }
@@ -31,14 +31,14 @@ extern "C" long long sub_1412576f0(Struct_1412576f0_a1* self /* src: GUESS (medi
     v10_ff_t& copy = *reinterpret_cast<v10_ff_t*>(v9_ff + 0x38);
     long long result = -1;
     copy = 0;
-    if (*(char*)&self->unk09) {
-        void* unk38 = self->unk38;
+    if (*(char*)&self->isInitialized) {
+        void* unk38 = self->accountService;
         if (unk38) {
             copy = 0;
             void* obj = object->pendingCallback;
             if (obj) {
                 copy = (*(long long (**)(void*, void*))(*(char**)obj + 0))(obj, buffer);
-                unk38 = self->unk38;
+                unk38 = self->accountService;
             }
             result = BSPlatform_Mods_UpdateFirstPartyEntitlements(unk38, buffer);
         }

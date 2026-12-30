@@ -212,7 +212,7 @@ namespace {
 // Struct_140490310_owner: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_140490310_owner {
     unsigned char _pad_0[0xF8];
-    unsigned long long unkF8;  // F8
+    unsigned long long currentProcess;  // F8  src: GUESS (low) (field of Actor)
 };
 static_assert(sizeof(Struct_140490310_owner) == 0x100, "Struct_140490310_owner layout");
 }
@@ -222,7 +222,7 @@ struct Struct_140490310_holder {
     unsigned char _pad_0[0x20];
     void* handler;  // 20  src: GUESS (low)
     unsigned char _pad_28[0x8];
-    unsigned long long unk30;  // 30
+    unsigned long long travelExecState;  // 30  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_140490310_holder) == 0x38, "Struct_140490310_holder layout");
 }
@@ -743,7 +743,7 @@ u64 BGSProcedureUseMagic::ProcessLow(u64* arContext /* name src: FO4_PDB */) {
     char* self /* src: GUESS (medium) */ = (char*)this;
     u64 lookupResult = arContext[0];  // src: GUESS (medium)
     Struct_140490310_owner* owner = (Struct_140490310_owner*)*(char**)(*arContext);  // src: GUESS (medium)
-    if (owner->unkF8) {
+    if (owner->currentProcess) {
         Struct_140490310_holder* holder = (Struct_140490310_holder*)arContext[1];  // src: GUESS (medium)
         void** handler = (void**)holder->handler;  // src: GUESS (medium)
         // Handler missing or not ready: ask self to (re)initialise it, then reload.
@@ -755,7 +755,7 @@ u64 BGSProcedureUseMagic::ProcessLow(u64* arContext /* name src: FO4_PDB */) {
             lookupResult = (*(u64(**)(void*, void*))((char*)*handler + 0x18))(handler, owner);
             if (!(unsigned char)lookupResult) {
                 // Reuse the cached object if present; otherwise create and cache one.
-                u64 cached = holder->unk30;  // src: GUESS (medium)
+                u64 cached = holder->travelExecState;  // src: GUESS (medium)
                 if (cached)
                     return ((u64(*)(void* a, void* b, int c))BGSProcedureTravelExecState_Process)((void*)cached, arContext, 0);
                 u64 created = 0;  // src: GUESS (medium)
@@ -763,9 +763,9 @@ u64 BGSProcedureUseMagic::ProcessLow(u64* arContext /* name src: FO4_PDB */) {
                 u64 obj = ((u64(*)(char* self, u64* keyPtr))BSTScatterTable_Lookup_5d070)((char*)mgr, (u64*)BGSTypedItem_BGSProcedureTravelExecState_IProcedureTreeExecState_TypeName);  // src: GUESS (low)
                 if (obj)
                     created = (*(u64(**)(void*))(*(char**)obj + 8))((void*)obj);
-                holder->unk30 = created;
+                holder->travelExecState = created;
                 lookupResult = ((u64(*)(void* a, void* b))BGSProcedureTravelExecState_Init)((void*)created, handler);  // src: GUESS (low)
-                cached = holder->unk30;
+                cached = holder->travelExecState;
                 if (cached)
                     return ((u64(*)(void* a, void* b, int c))BGSProcedureTravelExecState_Process)((void*)cached, arContext, 0);
             }

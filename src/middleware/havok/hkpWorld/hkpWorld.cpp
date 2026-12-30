@@ -14,7 +14,7 @@ namespace {
 // Struct_140b56780_c: the fields this code uses; src: SHAPE (1 accesses, class not known)
 struct Struct_140b56780_c {
     unsigned char _pad_0[0x10];
-    unsigned short unk10;  // 10
+    unsigned short phantomCount;  // 10  src: GUESS (medium)
 };
 }
 
@@ -36,9 +36,9 @@ namespace {
 // Struct_140b56780_ent: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_140b56780_ent {
     unsigned char _pad_0[0x8];
-    short unk08;  // 08
+    short memSize;  // 08  src: GUESS (medium)
     unsigned char _pad_A[0x6];
-    long long unk10;  // 10
+    long long world;  // 10  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_140b56780_ent) == 0x18, "Struct_140b56780_ent layout");
 }
@@ -354,7 +354,7 @@ void hkpWorld::removePhantomBatch(long long* ents, unsigned n) {
             Cmd c;
             c.type = 0x11;
             c.arg = ents;
-            ((Struct_140b56780_c*)(&c))->unk10 = n;
+            ((Struct_140b56780_c*)(&c))->phantomCount = n;
             hkpWorld_queueOperation(this, &c);
             return;
         }
@@ -386,7 +386,7 @@ void hkpWorld::removePhantomBatch(long long* ents, unsigned n) {
         if (0 < (int)n) {
             do {
                 Struct_140b56780_ent* ent = (Struct_140b56780_ent*)*ents;
-                ent->unk10 = 0;
+                ent->world = 0;
                 int idx;
                 unsigned long long ii;
                 if (0 < this->phantoms.size) {
@@ -409,7 +409,7 @@ void hkpWorld::removePhantomBatch(long long* ents, unsigned n) {
                     ((long long*)this->phantoms.data)[ii] =
                         ((long long*)this->phantoms.data)[(long long)this->phantoms.size];
                 }
-                if (ent->unk08 == 0) ((void (*)(void*))(*(void***)ent)[0x70 / 8])(ent);
+                if (ent->memSize == 0) ((void (*)(void*))(*(void***)ent)[0x70 / 8])(ent);
                 hkReferencedObject_RemoveReference(ent);
                 ents = ents + 1;
                 cnt = cnt - 1;

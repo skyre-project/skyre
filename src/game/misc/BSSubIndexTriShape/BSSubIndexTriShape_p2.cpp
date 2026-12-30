@@ -9,7 +9,7 @@ namespace {
 // Struct_140ff6780_segmentData_el: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_140ff6780_segmentData_el {
     unsigned char _pad_0[0x10];
-    char unk10;  // 10
+    char isEnabled;  // 10  src: GUESS (low)
     unsigned char _pad_11[0x3];
 };
 static_assert(sizeof(Struct_140ff6780_segmentData_el) == 0x14, "Struct_140ff6780_segmentData_el layout");
@@ -28,8 +28,8 @@ namespace {
 // Struct_140ff6780_segmentData: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_140ff6780_segmentData {
     unsigned char _pad_0[0xC];
-    unsigned int unk0C;                 // 0C
-    char unk10;                         // 10
+    unsigned int triangleCount;                 // 0C  src: GUESS (medium)
+    char isEnabled;                         // 10  src: GUESS (low)
     unsigned char _pad_11[0x3];
 };
 static_assert(sizeof(Struct_140ff6780_segmentData) == 0x14, "Struct_140ff6780_segmentData layout");
@@ -63,10 +63,10 @@ struct Rec {
 // its +4 dword is non-zero. Then +0x16c = count and +0x170 = 0. Returns the count.
 unsigned BSSubIndexTriShape::ResetSegmentTable() {
     SKD_FN(140ff6780);
-    ((Struct_140ff6780_segmentData*)this->segmentData)->unk10 = 1;  // entry 0 is the head segment, always marked
-    ((Struct_140ff6780_segmentData*)this->segmentData)->unk0C = this->triangleCount;
+    ((Struct_140ff6780_segmentData*)this->segmentData)->isEnabled = 1;  // entry 0 is the head segment, always marked
+    ((Struct_140ff6780_segmentData*)this->segmentData)->triangleCount = this->triangleCount;
     for (unsigned i = 1; i < this->numSegments; ++i) {  // src: GUESS (medium) (segment index)
-        ((Struct_140ff6780_segmentData_el*)this->segmentData)[i].unk10 = 0;
+        ((Struct_140ff6780_segmentData_el*)this->segmentData)[i].isEnabled = 0;
         char* tbl = (char*)this->segmentData;  // src: GUESS (medium) (segment table base)
         if (*(unsigned*)&((Struct_BSSubIndexTriShape_segmentData_el*)tbl)[i].unk04)
             *(char*)&((Struct_BSSubIndexTriShape_segmentData_el*)tbl)[i].unk08 = 1;

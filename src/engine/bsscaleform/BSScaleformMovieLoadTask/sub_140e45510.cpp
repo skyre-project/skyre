@@ -9,7 +9,7 @@ namespace {
 // Struct_140e45510_idx: the fields this code uses; src: SHAPE (1 accesses, class not known)
 struct Struct_140e45510_idx {
     unsigned char _pad_0[0x38];
-    unsigned long long unk38;  // 38
+    unsigned long long startIndex;  // 38  src: GUESS (medium)
 };
 }
 struct StyledTextBuffer;
@@ -21,8 +21,8 @@ namespace {
 // Struct_140e45510_self: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
 struct Struct_140e45510_self {
     unsigned char _pad_0[0x10];
-    void* unk10;                        // 10
-    unsigned char unk18[0x8];           // 18  src: SHAPE (embedded object: address only)
+    void* allocator;                        // 10  src: GUESS (low)
+    unsigned char paragraphs[0x8];           // 18  src: SHAPE (embedded object: address only); name src: GUESS (medium)
     long long count;                    // 20  src: GUESS (low)
 };
 static_assert(sizeof(Struct_140e45510_self) == 0x28, "Struct_140e45510_self layout");
@@ -33,7 +33,7 @@ extern "C" void sub_140e45510(
     Opaque_140e45510_visitCtx* visitCtx /* src: GUESS (low) */,
     u64 pos /* src: GUESS (medium) */,
     s64 end /* src: GUESS (medium) */) {
-    long long** tbl = (long long**)&self->unk18;  // src: GUESS (medium) chunk pointer table
+    long long** tbl = (long long**)&self->paragraphs;  // src: GUESS (medium) chunk pointer table
     unsigned long long lo = 0;  // src: GUESS (medium) binary search low bound
     long long idx = -1;  // src: GUESS (medium) chunk index, -1 = none
     long long off;  // src: GUESS (medium) offset of pos inside its chunk
@@ -56,7 +56,7 @@ extern "C" void sub_140e45510(
         unsigned long long base = (unsigned long long)c->startIndex;  // src: GUESS (medium) candidate chunk start
         if (((base <= pos) && (pos < c->length + base)) || (int)base == (int)pos) {
             idx = (long long)(int)lo;
-            off = pos - ((Struct_140e45510_idx*)((*tbl)[idx]))->unk38;
+            off = pos - ((Struct_140e45510_idx*)((*tbl)[idx]))->startIndex;
             goto go;
         }
     }
@@ -67,7 +67,7 @@ go:
         long long i = idx;  // src: GUESS (medium) current chunk index
         if (tbl == 0 || i < 0 || (int)tbl[1] <= i) return;
         long long* c = (long long*)(*tbl)[i];  // src: GUESS (medium) current chunk
-        if (off == 0) GFxTextParagraph_SetFormat_45450((StyledTextBuffer*)c, self->unk10, visitCtx);
+        if (off == 0) GFxTextParagraph_SetFormat_45450((StyledTextBuffer*)c, self->allocator, visitCtx);
         if (rem == 0) break;
         unsigned long long len = ((StyledTextBuffer*)c)->length;  // src: GUESS (medium) chunk length
         if (len != 0) {

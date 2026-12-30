@@ -19,7 +19,7 @@ static_assert(sizeof(Struct_1408a0c40_handle_unk00) == 0x18, "Struct_1408a0c40_h
 namespace {
 // Struct_1408a0c40_handle: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_1408a0c40_handle {
-    Struct_1408a0c40_handle_unk00* unk00;  // 00
+    Struct_1408a0c40_handle_unk00* path;  // 00  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_1408a0c40_handle) == 0x8, "Struct_1408a0c40_handle layout");
 }
@@ -28,8 +28,8 @@ static_assert(sizeof(Struct_1408a0c40_handle) == 0x8, "Struct_1408a0c40_handle l
 struct Opaque_1408a0c40_combatThread;
 
 extern "C" long long sub_1408a0c40(Struct_1408a0c40_handle* handle /* src: GUESS (low) */) {
-    CombatPath_Update(handle->unk00);
-    unsigned int typeCode = handle->unk00->unk14;  // src: GUESS (high)
+    CombatPath_Update(handle->path);
+    unsigned int typeCode = handle->path->unk14;  // src: GUESS (high)
     if (typeCode == 5) {
         // Code 5: refresh the thread's state, then ascend.
         Opaque_1408a0c40_combatThread* combatThread = (Opaque_1408a0c40_combatThread*)*(char**)(((char**)__readgsqword(0x58))[g_tls_index] + 0x6A0);  // src: GUESS (medium)

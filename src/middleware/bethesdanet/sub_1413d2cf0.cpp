@@ -6,9 +6,9 @@ namespace {
 // Struct_1413d2cf0_self: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_1413d2cf0_self {
     unsigned char _pad_0[0x18];
-    void* unk18;                        // 18
-    long long unk20;                    // 20
-    long long unk28;                    // 28
+    void* entriesBegin;                        // 18  src: GUESS (medium)
+    long long entriesEnd;                    // 20  src: GUESS (medium)
+    long long capacityEnd;                    // 28  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_1413d2cf0_self) == 0x30, "Struct_1413d2cf0_self layout");
 }
@@ -21,15 +21,15 @@ extern "C" long long sub_1413d2cf0(void* object /* src: GUESS (low) */) {
     try {
         result = HttpConnection_Close(object);
         Struct_1413d2cf0_self* self = (Struct_1413d2cf0_self*)object;
-        void* unk18 = self->unk18;
+        void* unk18 = self->entriesBegin;
         if (unk18) {
             if (g_bnet_ModDetails_dtor_pItem) {
                 if (g_bnet_ModDetails_dtor_ptr)
                     ((void (*)(void*))g_bnet_ModDetails_dtor_ptr)(unk18);
             }
-            self->unk18 = 0;
-            self->unk20 = 0;
-            self->unk28 = 0;
+            self->entriesBegin = 0;
+            self->entriesEnd = 0;
+            self->capacityEnd = 0;
             return 0;
         }
         return result;

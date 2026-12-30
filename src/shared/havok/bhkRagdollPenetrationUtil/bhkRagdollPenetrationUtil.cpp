@@ -11,9 +11,9 @@
 namespace {
 // Struct_14105e7b0_holder10: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_14105e7b0_holder10 {
-    void* unk00;  // 00
+    void* buffer;  // 00  src: GUESS (medium)
     unsigned char _pad_8[0x8];
-    unsigned int unk10;  // 10
+    unsigned int count;  // 10  src: GUESS (medium)
     unsigned char _pad_14[0x4];
 };
 static_assert(sizeof(Struct_14105e7b0_holder10) == 0x18, "Struct_14105e7b0_holder10 layout");
@@ -125,16 +125,16 @@ bhkRagdollPenetrationUtil* bhkRagdollPenetrationUtil::Construct() {
     *(char**)this = vtbl_141a7ebe8;
     Struct_14105e7b0_holder10* holder10 = (Struct_14105e7b0_holder10*)&this->activeSystems;  // src: GUESS (medium) first holder, at +0x10
     BSTArrayHeapAllocator_ctor((char*)holder10);
-    BSTArrayBase_ctor((char*)&holder10->unk10);
+    BSTArrayBase_ctor((char*)&holder10->count);
     this->detectionTimerStartTime = 0;
     this->detectionTimerTargetTime = 0;
     this->initAttempts = 0;
     this->attemptToInitializeNextUpdate = 0;
     unsigned savedTag = core1_tlsAllocTag;  // src: GUESS (medium) alloc tag saved across the free
     core1_tlsAllocTag = 0x36;
-    if (holder10->unk00) {
+    if (holder10->buffer) {
         BSTArrayHeapAllocator_Deallocate((void**)holder10);
-        holder10->unk10 = 0;
+        holder10->count = 0;
     }
     this->detectionTimerTargetTime = 0;
     core1_tlsAllocTag = savedTag;

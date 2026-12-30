@@ -394,9 +394,9 @@ extern "C" void* DAT_143203ff8;
 namespace {
 // Struct_140527270_self: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_140527270_self {
-    int unk00;  // 00
+    int capacityFlags;  // 00  src: GUESS (medium)
     unsigned char _pad_4[0x4];
-    void* unk08;  // 08
+    void* entries;  // 08  src: GUESS (medium)
     unsigned char _pad_10[0x8];
     unsigned int count;  // 18  src: GUESS (low)
     unsigned char _pad_1C[0x4];
@@ -499,7 +499,7 @@ bool BGSWaterCollisionManager::FindByBodyId(void* self__p, uint64_t key /* src: 
     unsigned i = 0;  // src: GUESS (high) loop index
     while (i < count) {
         if (found != 0xFFFFFFFFu) break;
-        char* base = (self->unk00 < 0) ? (char*)&self->unk08 : (char*)self->unk08;  // src: GUESS (medium) inline vs. heap storage
+        char* base = (self->capacityFlags < 0) ? (char*)&self->entries : (char*)self->entries;  // src: GUESS (medium) inline vs. heap storage
         found = i;
         u64 off = 2ull * i++;  // src: GUESS (low) index*2, scaled by 8 below to a 16-byte element stride
         if (((uint64_t*)base)[off] != key) found = 0xFFFFFFFFu;

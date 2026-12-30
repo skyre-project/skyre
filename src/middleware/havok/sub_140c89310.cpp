@@ -7,7 +7,7 @@ namespace {
 // Struct_140c89310_bodyA: the fields this code uses; src: SHAPE (2 accesses, class not known)
 struct Struct_140c89310_bodyA {
     unsigned char _pad_0[0x28];
-    int unk28;  // 28
+    int numRays;  // 28  src: GUESS (medium)
 };
 }
 
@@ -15,7 +15,7 @@ namespace {
 // Struct_140c89310_a1: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_140c89310_a1 {
     unsigned char _pad_0[0x28];
-    unsigned char unk28[0x8];  // 28  src: SHAPE (embedded object: address only)
+    unsigned char inplaceContacts[0x8];  // 28  src: SHAPE (embedded object: address only); name src: GUESS (medium)
 };
 static_assert(sizeof(Struct_140c89310_a1) == 0x30, "Struct_140c89310_a1 layout");
 }
@@ -31,13 +31,13 @@ extern "C" hkpMultiRayConvexAgent* sub_140c89310(hkpMultiRayConvexAgent* self, v
     *(int*)&self->memSizeAndFlags = 0x1FFFF;
     *(void**)self = hkpMultiRayConvexAgent_vftable;
     self->contactInfo.size = 0;
-    *(char**)&self->contactInfo = (char*)((Struct_140c89310_a1*)self)->unk28;
+    *(char**)&self->contactInfo = (char*)((Struct_140c89310_a1*)self)->inplaceContacts;
     self->contactInfo.capacityAndFlags = 0x80000004;
-    int numRays = ((Struct_140c89310_bodyA*)(*(char**)bodyA))->unk28;
+    int numRays = ((Struct_140c89310_bodyA*)(*(char**)bodyA))->numRays;
     int capacity = self->contactInfo.capacityAndFlags & 0x3FFFFFFF;
     if (capacity < numRays) {
         int doubledCapacity = 2 * capacity;
-        int newCap = ((Struct_140c89310_bodyA*)(*(char**)bodyA))->unk28;
+        int newCap = ((Struct_140c89310_bodyA*)(*(char**)bodyA))->numRays;
         if (numRays < doubledCapacity)
             newCap = doubledCapacity;
         hkArrayUtil_reserve((void***)hkContainerHeapAllocator_s_alloc, (ArrData*)&self->contactInfo, newCap, 2);

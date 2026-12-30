@@ -35,11 +35,11 @@ namespace {
 // Struct_14099d000_self: the fields this code uses; src: SHAPE (6 accesses, class not known)
 struct Struct_14099d000_self {
     unsigned char _pad_0[0x3042C];
-    signed char unk3042C;  // 3042C
+    signed char isLocalMapShown;  // 3042C  src: GUESS (low)
     unsigned char _pad_3042D[0x1];
-    signed char unk3042E;  // 3042E
+    signed char isJournalClosed;  // 3042E  src: GUESS (low)
     unsigned char _pad_3042F[0x12D];
-    signed char unk3055C;  // 3055C
+    signed char isCursorRequested;  // 3055C  src: GUESS (low)
 };
 static_assert(sizeof(Struct_14099d000_self) == 0x3055D, "Struct_14099d000_self layout");
 }
@@ -175,11 +175,11 @@ struct Struct_14099b4e0_mapMenu {
     char* zoomHandler;                        // 50  src: GUESS (low) (field of MapMenu)
     unsigned int mapMarker;                 // 58  src: GUESS (low) (field of MapMenu)
     unsigned char _pad_5C[0x30414];
-    char* unk30470;  // 30470
+    char* markers;  // 30470  src: GUESS (medium)
     unsigned char _pad_30478[0x8];
-    unsigned int unk30480;  // 30480
+    unsigned int markerCount;  // 30480  src: GUESS (medium)
     unsigned char _pad_30484[0x108];
-    unsigned char unk3058C;  // 3058C
+    unsigned char controlsReady;  // 3058C  src: GUESS (low) (field of MapMenu)
     unsigned char _pad_3058D[0x3];
 };
 static_assert(sizeof(Struct_14099b4e0_mapMenu) == 0x30590, "Struct_14099b4e0_mapMenu layout");
@@ -413,11 +413,11 @@ BSEventNotifyControl MapMenu::ProcessEvent(const MenuOpenCloseEvent* a_event_ /*
         FxValue_AssignAndInvokeCall(((Struct_14099d000_self_b*)self)[-1].movie, str_ShowJournal, (Provider*)&rec, unusedCtx);
         unsigned char eventFlag2 = a_event->opening;  // src: GUESS (low)
         unsigned int showKind = 4;  // src: GUESS (low)
-        if (eventFlag2 || !self->unk3042C) showKind = 7;
+        if (eventFlag2 || !self->isLocalMapShown) showKind = 7;
         MapMenu_RegisterHandlers((char*)self - 0x30, eventFlag2 == 0, showKind);
-        bool hideFlag = !a_event->opening && !self->unk3042C;  // src: GUESS (low)
-        self->unk3055C = hideFlag;
-        self->unk3042E = (a_event->opening == 0);
+        bool hideFlag = !a_event->opening && !self->isLocalMapShown;  // src: GUESS (low)
+        self->isCursorRequested = hideFlag;
+        self->isJournalClosed = (a_event->opening == 0);
         if (!a_event->opening) {
             // TLS-held per-thread slot; value is saved and restored around the call
             int* threadState = (int*)(*(char**)(__readgsqword(0x58) + (unsigned long long)g_tls_index * 8) + 0x768);  // src: GUESS (medium)
@@ -428,7 +428,7 @@ BSEventNotifyControl MapMenu::ProcessEvent(const MenuOpenCloseEvent* a_event_ /*
             ((GFxMovieView*)vmObj)->vtbl->SetMouseCursorCount((GFxMovieView*)vmObj, 1);  // class: GUESS (confidence: medium) (read, not recorded)
             UIMessageQueue_AddMessage(g_pUIMessageQueue, &g_pInterfaceStrings->cursorMenu, 1, 0);
             *threadState = savedState;
-            self->unk3055C = (self->unk3042C == 0);
+            self->isCursorRequested = (self->isLocalMapShown == 0);
         }
     }
     return BSEventNotifyControl::kContinue;
@@ -515,7 +515,7 @@ void MapMenu::MarkerClick(FxDelegateArgs* self /* src: GUESS (low) */) {
         return;
 
     uint32_t markerIndex = (uint32_t)(int64_t)*(double*)((char*)self->_args + 0x10);  // src: GUESS (medium)
-    Struct_14099b4e0_marker* marker = (Struct_14099b4e0_marker*)(mapMenu->unk30470 + 0x38ULL * markerIndex);  // src: GUESS (medium)
+    Struct_14099b4e0_marker* marker = (Struct_14099b4e0_marker*)(mapMenu->markers + 0x38ULL * markerIndex);  // src: GUESS (medium)
     mapMenu->mapMarker = BSUntypedPointerHandle_16_10_hNull;
     uint32_t target = 0;  // src: GUESS (medium)
 
@@ -525,10 +525,10 @@ void MapMenu::MarkerClick(FxDelegateArgs* self /* src: GUESS (low) */) {
     if (markerKind == 0) {
         target = marker->refHandle;
     } else if (markerKind == 1) {
-        for (uint32_t i = 0; i < mapMenu->unk30480; ++i) {
+        for (uint32_t i = 0; i < mapMenu->markerCount; ++i) {
             if (mapMenu->mapMarker != BSUntypedPointerHandle_16_10_hNull)
                 break;
-            Struct_14099b4e0_candidate* candidate = (Struct_14099b4e0_candidate*)(mapMenu->unk30470 + 0x38ULL * i);  // src: GUESS (medium)
+            Struct_14099b4e0_candidate* candidate = (Struct_14099b4e0_candidate*)(mapMenu->markers + 0x38ULL * i);  // src: GUESS (medium)
             if (candidate->markerKind == 0 && candidate->refHandle == marker->refHandle) {
                 target = marker->refHandle;
                 marker = (Struct_14099b4e0_marker*)candidate;
@@ -578,7 +578,7 @@ void MapMenu::MarkerClick(FxDelegateArgs* self /* src: GUESS (low) */) {
                 mask = _rotl(mask, 1);
             }
             ((Struct_14099b4e0_unk48*)mapMenu->lookHandler)->isEnabled = 0;
-            mapMenu->unk3058C = 0;
+            mapMenu->controlsReady = 0;
         }
     } else {
         MsgBoxData* msgBox = new MsgBoxData();  // src: GUESS (medium)
@@ -612,6 +612,6 @@ void MapMenu::MarkerClick(FxDelegateArgs* self /* src: GUESS (low) */) {
             mask = _rotl(mask, 1);
         }
         ((Struct_14099b4e0_unk48*)mapMenu->lookHandler)->isEnabled = 0;
-        mapMenu->unk3058C = 0;
+        mapMenu->controlsReady = 0;
     }
 }

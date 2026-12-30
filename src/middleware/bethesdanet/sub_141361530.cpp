@@ -28,19 +28,19 @@ static_assert(offsetof(Struct_141361530_holder, isDone) == 0x4C8, "unk4C8");
 struct Struct_141361530_self {
     void** vtbl;  // 00
     unsigned char _pad_8[0x23028 - 0x8];
-    Struct_141361530_holder* unk23028;  // 23028
+    Struct_141361530_holder* callback;  // 23028  src: GUESS (medium)
     unsigned char _pad_23030[0x10];
-    char* unk23040;  // 23040 text begin  // src: GUESS (confidence: low)
+    char* textBegin;  // 23040 text begin  // src: GUESS (confidence: low); name src: GUESS (medium)
     unsigned char _pad_23048[0x8];
-    char* unk23050;  // 23050 text end  // src: GUESS (confidence: low)
+    char* textEnd;  // 23050 text end  // src: GUESS (confidence: low); name src: GUESS (medium)
     unsigned char _pad_23058[0x8];
-    char unk23060[8];  // 23060 fallback text
+    char textInline[8];  // 23060 fallback text  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_141361530_self) == 0x23068, "Struct_141361530_self layout");
-static_assert(offsetof(Struct_141361530_self, unk23028) == 0x23028, "unk23028");
-static_assert(offsetof(Struct_141361530_self, unk23040) == 0x23040, "unk23040");
-static_assert(offsetof(Struct_141361530_self, unk23050) == 0x23050, "unk23050");
-static_assert(offsetof(Struct_141361530_self, unk23060) == 0x23060, "unk23060");
+static_assert(offsetof(Struct_141361530_self, callback) == 0x23028, "unk23028");
+static_assert(offsetof(Struct_141361530_self, textBegin) == 0x23040, "unk23040");
+static_assert(offsetof(Struct_141361530_self, textEnd) == 0x23050, "unk23050");
+static_assert(offsetof(Struct_141361530_self, textInline) == 0x23060, "unk23060");
 
 // Struct_141361530_response: the HTTP answer; src: SHAPE (unk<offset>)
 struct Struct_141361530_response {
@@ -122,9 +122,9 @@ extern "C" Struct_141361530_out* sub_141361530(Struct_141361530_self* self /* sr
         return out;
     }
 
-    char* text = self->unk23040;
-    if (self->unk23050 == text)
-        text = self->unk23060;
+    char* text = self->textBegin;
+    if (self->textEnd == text)
+        text = self->textInline;
     Struct_141361530_list* list = (Struct_141361530_list*)g_bnet_ModDetails_dtor_pItem(0x88);
     FixedString_ctor_60a70(list, text);
     list->unk48 = nullptr;
@@ -163,7 +163,7 @@ extern "C" Struct_141361530_out* sub_141361530(Struct_141361530_self* self /* sr
     }
 
     // Hand the list to the pending result, deleting what it held before.
-    Struct_141361530_holder* holder = self->unk23028;
+    Struct_141361530_holder* holder = self->callback;
     DeleteFn oldDelete = holder->listDeleter;
     holder->listDeleter = bnet_Mods_DeleteDownloadsResponse;
     void* oldList = holder->list;
@@ -171,9 +171,9 @@ extern "C" Struct_141361530_out* sub_141361530(Struct_141361530_self* self /* sr
     if (oldDelete)
         oldDelete(oldList);
     holder->isDone = 1;
-    self->unk23028->status = status;
-    out->unk0 = self->unk23028;
-    self->unk23028 = nullptr;
+    self->callback->status = status;
+    out->unk0 = self->callback;
+    self->callback = nullptr;
     out->unk8 = (void*)&bnet_DeleteObject_09e30;
     if (oldDelete)
         oldDelete(nullptr);

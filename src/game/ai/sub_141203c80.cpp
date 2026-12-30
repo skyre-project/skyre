@@ -20,9 +20,9 @@ namespace {
 struct Struct_141203c80_srcBytes {
     unsigned char _pad_0[0x30];
     void* heldRef;                        // 30  src: GUESS (medium)
-    unsigned int unk38;                 // 38
-    unsigned int unk3C;                 // 3C
-    unsigned int unk40;                 // 40
+    unsigned int tangentX;                 // 38  src: GUESS (medium)
+    unsigned int tangentY;                 // 3C  src: GUESS (medium)
+    unsigned int tangentZ;                 // 40  src: GUESS (medium)
     unsigned char _pad_44[0x4];
 };
 static_assert(sizeof(Struct_141203c80_srcBytes) == 0x48, "Struct_141203c80_srcBytes layout");
@@ -38,8 +38,8 @@ extern "C" Struct_1411b6600* sub_141203c80(Struct_1411b6600* dst /* src: GUESS (
     // +0x30 is a shared pointer; bump its refcount at +8.
     if (refPtr)
         _InterlockedIncrement((volatile long*)((Struct_141203c80_refPtr*)refPtr)->refCount);
-    dst->tangentX = srcBytes->unk38;
-    dst->tangentY = srcBytes->unk3C;
-    dst->tangentZ = srcBytes->unk40;
+    dst->tangentX = srcBytes->tangentX;
+    dst->tangentY = srcBytes->tangentY;
+    dst->tangentZ = srcBytes->tangentZ;
     return dst;  // src: GUESS (low)
 }

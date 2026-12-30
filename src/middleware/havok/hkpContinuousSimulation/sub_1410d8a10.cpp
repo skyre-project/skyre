@@ -5,14 +5,14 @@ namespace {
 // Struct_1410d8a10_tbl_h: the fields this code uses; src: SHAPE (1 accesses, class not known)
 struct Struct_1410d8a10_tbl_h {
     unsigned char _pad_0[0x2784];
-    unsigned char unk2784[0x8];  // 2784
+    unsigned char qualityInfos[0x8];  // 2784  src: GUESS (medium)
 };
 }
 
 namespace {
 // Struct_1410d8a10_tbl_el: the fields this code uses; src: SHAPE (1 accesses, class not known)
 struct Struct_1410d8a10_tbl_el {
-    float unk00;                        // 00
+    float baseThreshold;                        // 00  src: GUESS (low)
     unsigned char _pad_4[0x3C];         // 04
 };
 }
@@ -22,7 +22,7 @@ namespace {
 struct Struct_1410d8a10_a2 {
     void* body;  // 00  src: GUESS (low)
     unsigned char _pad_8[0x8];
-    float unk10;  // 10
+    float thresholdFactor;  // 10  src: GUESS (low)
     unsigned char _pad_14[0x4];
 };
 static_assert(sizeof(Struct_1410d8a10_a2) == 0x18, "Struct_1410d8a10_a2 layout");
@@ -31,7 +31,7 @@ static_assert(sizeof(Struct_1410d8a10_a2) == 0x18, "Struct_1410d8a10_a2 layout")
 extern "C" int sub_1410d8a10(float scale, Struct_1410d8a10_a2* bodyInfo /* src: GUESS (medium) */, const float* velocities /* src: GUESS (medium) */, int count, char*** tableRef /* src: GUESS (medium) */) {
     char* body = (char*)bodyInfo->body;
     char* tbl = **tableRef;
-    float best = ((Struct_1410d8a10_tbl_el*)((Struct_1410d8a10_tbl_h*)tbl)->unk2784)[(long long)(signed char)body[0x38]].unk00 * bodyInfo->unk10;
+    float best = ((Struct_1410d8a10_tbl_el*)((Struct_1410d8a10_tbl_h*)tbl)->qualityInfos)[(long long)(signed char)body[0x38]].baseThreshold * bodyInfo->thresholdFactor;
     int idx = -1;
     for (int i = 0; i < count; ++i) {
         float v = fabsf(velocities[i]) * scale;

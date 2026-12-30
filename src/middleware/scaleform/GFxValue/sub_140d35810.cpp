@@ -7,7 +7,7 @@
 namespace {
 // Struct_140d35810_out_2: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_140d35810_out_2 {
-    float unk00;  // 00
+    float xAxis;  // 00  src: GUESS (low)
 };
 static_assert(sizeof(Struct_140d35810_out_2) == 0x4, "Struct_140d35810_out_2 layout");
 }
@@ -29,11 +29,11 @@ namespace {
 // Struct_140d35810_v9: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_140d35810_v9 {
     unsigned char _pad_0[0x10];
-    float unk10;  // 10
+    float yAxis;  // 10  src: GUESS (low)
     unsigned char _pad_14[0xC];
-    float unk20;  // 20
+    float zAxis;  // 20  src: GUESS (low)
     unsigned char _pad_24[0xC];
-    float unk30;  // 30
+    float translation;  // 30  src: GUESS (low)
 };
 static_assert(sizeof(Struct_140d35810_v9) == 0x34, "Struct_140d35810_v9 layout");
 }
@@ -73,9 +73,9 @@ extern "C" void sub_140d35810(GFxCharacter* node /* src: GUESS (low) */, GMatrix
     } else {
         char buf[64];
         Struct_140d35810_v9* localView = (Struct_140d35810_v9*)GFxCharacter_GetLocalMatrix3D(node, buf);
-        _mm_storeu_ps(&out->M_[0][0], _mm_loadu_ps(&((Struct_140d35810_out_2*)localView)->unk00));
-        _mm_storeu_ps(&out->M_[1][0], _mm_loadu_ps(&localView->unk10));
-        _mm_storeu_ps(&out->M_[2][0], _mm_loadu_ps(&localView->unk20));
-        _mm_storeu_ps(&out->M_[3][0], _mm_loadu_ps(&localView->unk30));
+        _mm_storeu_ps(&out->M_[0][0], _mm_loadu_ps(&((Struct_140d35810_out_2*)localView)->xAxis));
+        _mm_storeu_ps(&out->M_[1][0], _mm_loadu_ps(&localView->yAxis));
+        _mm_storeu_ps(&out->M_[2][0], _mm_loadu_ps(&localView->zAxis));
+        _mm_storeu_ps(&out->M_[3][0], _mm_loadu_ps(&localView->translation));
     }
 }

@@ -17,9 +17,9 @@ namespace {
 // Struct_140e76d50_elem: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_140e76d50_elem {
     unsigned char _pad_0[0x28];
-    int unk28;  // 28
+    int key;  // 28  src: GUESS (medium)
     unsigned char _pad_2C[0x14];
-    unsigned char unk40[0x8];  // 40  src: SHAPE (embedded object: address only)
+    unsigned char nextEntry[0x8];  // 40  src: SHAPE (embedded object: address only); name src: GUESS (medium)
 };
 static_assert(sizeof(Struct_140e76d50_elem) == 0x48, "Struct_140e76d50_elem layout");
 }
@@ -63,7 +63,7 @@ extern "C" bool sub_140e76d50(BSScaleformLoadedMovieRecord* entries /* src: GUES
     }
 
     Struct_140e76d50_elem* elem = (Struct_140e76d50_elem*)&((Struct_BSScaleformLoadedMovieRecord_handle_el*)entries->handle)[low];  // src: GUESS (medium)
-    if (elem->unk28 != key) {
+    if (elem->key != key) {
         return false;
     }
 
@@ -74,7 +74,7 @@ extern "C" bool sub_140e76d50(BSScaleformLoadedMovieRecord* entries /* src: GUES
         return true;
     }
 
-    memmove(elem, &elem->unk40, ((entryCount - low) << 6) - 0x40);
+    memmove(elem, &elem->nextEntry, ((entryCount - low) << 6) - 0x40);
     --*(long long*)&entries->data;
     entries->flags = 0;
     return true;

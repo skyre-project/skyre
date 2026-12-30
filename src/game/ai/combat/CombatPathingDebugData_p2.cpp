@@ -15,7 +15,7 @@ namespace {
 // Struct_1408e61a0_ptr_2: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_1408e61a0_ptr_2 {
     unsigned char _pad_0[0x40];
-    unsigned char unk40[0x8];  // 40  src: SHAPE (embedded object: address only)
+    unsigned char nextElement[0x8];  // 40  src: SHAPE (embedded object: address only); name src: GUESS (low)
 };
 static_assert(sizeof(Struct_1408e61a0_ptr_2) == 0x48, "Struct_1408e61a0_ptr_2 layout");
 }
@@ -241,7 +241,7 @@ void CombatPathingDebugData::LoadGame(BGSLoadGameBuffer* loadBuffer /* src: GUES
                         *(uint32_t*)(ptr) = 0;
                         ptr->unk18 = 0;
                         ptr->unk20 = 0;
-                        ptr = (Struct_1408e61a0_ptr*)((Struct_1408e61a0_ptr_2*)ptr)->unk40;
+                        ptr = (Struct_1408e61a0_ptr*)((Struct_1408e61a0_ptr_2*)ptr)->nextElement;
                         --diff;
                     } while (diff);
                 }

@@ -15,9 +15,9 @@ struct Struct_140c681d0_p {
     unsigned char _pad_0[0x50];
     unsigned int unk50;  // 50
     unsigned char _pad_54[0xC];
-    unsigned int unk60;  // 60
+    unsigned int memoryBlockCount;  // 60  src: GUESS (low) (field of hkPackfileData)
     unsigned char _pad_64[0xC];
-    unsigned int unk70;  // 70
+    unsigned int chunkCount;  // 70  src: GUESS (low) (field of hkPackfileData)
 };
 static_assert(sizeof(Struct_140c681d0_p) == 0x74, "Struct_140c681d0_p layout");
 }
@@ -60,8 +60,8 @@ extern "C" hkObjectResource* sub_140c681d0(Struct_140c67780* self /* src: GUESS 
         hkObjectResource_setTypeInfoRegistry(resultObj, typeReg);
         Struct_140c681d0_p* p = (Struct_140c681d0_p*)self->trackedData;
         p->unk50 = 0;
-        p->unk60 = 0;
-        p->unk70 = 0;
+        p->memoryBlockCount = 0;
+        p->chunkCount = 0;
         void* trackedOld = self->trackedData;
         if (trackedOld)
             hkReferencedObject_RemoveReference((RefObj*)trackedOld);

@@ -465,7 +465,7 @@ struct Struct_140208f60_self {
     unsigned char _pad_0[0x60];
     float scale;  // 60  src: GUESS (low)
     unsigned char _pad_64[0x4];
-    void* unk68;  // 68
+    void* rootNode;  // 68  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_140208f60_self) == 0x70, "Struct_140208f60_self layout");
 }
@@ -473,11 +473,11 @@ namespace {
 // Struct_140208f60_cur: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
 struct Struct_140208f60_cur {
     unsigned char _pad_0[0x118];
-    unsigned long long unk118;  // 118
+    unsigned long long childArray;  // 118  src: GUESS (medium)
     unsigned char _pad_120[0x4];
     unsigned short count;  // 124  src: GUESS (low)
     unsigned char _pad_126[0x2A];
-    unsigned char unk150;  // 150
+    unsigned char type;  // 150  src: GUESS (medium)
     unsigned char _pad_151[0x2F];
     float scaledX;  // 180  src: GUESS (low)
     unsigned char _pad_184[0x4];
@@ -1333,19 +1333,19 @@ long long BGSGrassManager::UpdateGrassScale(void* ctx__p, void* extra__p) {
     float scaledX = scale * g_BGSGrassManager_UpdateGrassScale_float;  // src: GUESS (low)
     float clamped = _mm_cvtss_f32(_mm_min_ss(_mm_set_ss(scale), _mm_set_ss(fGrassStartFadeDistance_Grass)));  // src: GUESS (medium)
     sub_14151dca0(0.0f, 0.0f, clamped * g_BGSGrassManager_UpdateGrassScale_float, scaledX);
-    Struct_140208f60_cur* cur = (Struct_140208f60_cur*)self->unk68;  // src: GUESS (medium)
+    Struct_140208f60_cur* cur = (Struct_140208f60_cur*)self->rootNode;  // src: GUESS (medium)
     unsigned long long offset = 0;  // src: GUESS (medium)
     unsigned short count = cur->count;  // src: GUESS (medium)
     if (count) {
         u64 remaining = count;  // src: GUESS (high)
         do {
-            cur = (Struct_140208f60_cur*)self->unk68;
-            char* entry = *(char**)(offset + cur->unk118);  // src: GUESS (medium)
+            cur = (Struct_140208f60_cur*)self->rootNode;
+            char* entry = *(char**)(offset + cur->childArray);  // src: GUESS (medium)
             if (entry) {
                 cur = (Struct_140208f60_cur*)(*(void* (**)(void*))(*(char**)entry + 0x38))(entry);
                 if (cur) {
                     // only entries of type 0xA get the updated value
-                    if (cur->unk150 == 0xA)
+                    if (cur->type == 0xA)
                         cur->scaledX = scaledX;
                 }
             }

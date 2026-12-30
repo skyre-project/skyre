@@ -58,7 +58,7 @@ namespace {
 // Struct_14049b3e0_furnitureRef: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_14049b3e0_furnitureRef {
     unsigned char _pad_0[0xC8];
-    unsigned int unkC8;  // C8
+    unsigned int actorState;  // C8  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_14049b3e0_furnitureRef) == 0xCC, "Struct_14049b3e0_furnitureRef layout");
 }
@@ -103,7 +103,7 @@ namespace {
 // Struct_14049b3e0_parentCellRaw: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_14049b3e0_parentCellRaw {
     unsigned char _pad_0[0x40];
-    unsigned char unk40;  // 40
+    unsigned char cellFlags;  // 40  src: GUESS (low) (field of TESObjectCELL)
 };
 static_assert(sizeof(Struct_14049b3e0_parentCellRaw) == 0x41, "Struct_14049b3e0_parentCellRaw layout");
 }
@@ -112,7 +112,7 @@ namespace {
 // Struct_14049b3e0_targetRef: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_14049b3e0_targetRef {
     unsigned char _pad_0[0x40];
-    unsigned char unk40;  // 40
+    unsigned char cellFlags;  // 40  src: GUESS (low) (field of TESObjectCELL)
 };
 static_assert(sizeof(Struct_14049b3e0_targetRef) == 0x41, "Struct_14049b3e0_targetRef layout");
 }
@@ -839,13 +839,13 @@ unsigned int TESPackage::IsActorAtLocation(Actor* actor /* src: GUESS (high) */,
 
     long long refA = TESPackage_GetLocationWorld(this, actor);  // src: GUESS (low)
     Struct_14049b3e0_targetRef* targetRef = (Struct_14049b3e0_targetRef*)TESPackage_GetLocationCell(this, actor);  // src: GUESS (medium)
-    if (targetRef && (targetRef->unk40 & 1) == 0) {
+    if (targetRef && (targetRef->cellFlags & 1) == 0) {
         targetRef = 0;
     }
 
     TESWorldSpace* worldOrCell = actor->GetWorldSpace();  // src: GUESS (low)
     Struct_14049b3e0_parentCellRaw* parentCellRaw = (Struct_14049b3e0_parentCellRaw*)*(long long*)&actor->parentCell;  // src: GUESS (medium)
-    if (parentCellRaw && (parentCellRaw->unk40 & 1) != 0) {
+    if (parentCellRaw && (parentCellRaw->cellFlags & 1) != 0) {
         if ((long long)parentCellRaw != (long long)targetRef) {
             return (unsigned int)(bool)(false);
         }
@@ -905,7 +905,7 @@ unsigned int TESPackage::IsActorAtLocation(Actor* actor /* src: GUESS (high) */,
                     } else {
                         Struct_14049b3e0_furnitureRef* furnitureRef = (Struct_14049b3e0_furnitureRef*)((targetObj->formType == 0x3E) ? (char*)targetObj : nullptr);  // src: GUESS (low)
                         if (furnitureRef) {
-                            if ((furnitureRef->unkC8 & 0x3C000) == 0x1C000) {
+                            if ((furnitureRef->actorState & 0x3C000) == 0x1C000) {
                                 threshold = 90;
                                 forceArrival = true;
                             } else {

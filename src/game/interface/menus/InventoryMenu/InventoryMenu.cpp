@@ -720,8 +720,8 @@ namespace {
 // Struct_140943d80_holder: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
 struct Struct_140943d80_holder {
     unsigned char _pad_0[0x48];
-    void* unk48;                        // 48
-    void* unk50;                        // 50
+    void* itemList;                        // 48  src: GUESS (low) (field of InventoryMenu)
+    void* itemCard;                        // 50  src: GUESS (low) (field of InventoryMenu)
 };
 static_assert(sizeof(Struct_140943d80_holder) == 0x58, "Struct_140943d80_holder layout");
 }
@@ -1672,14 +1672,14 @@ void InventoryMenu::RequestItemCardInfo() {
         f.vt = (void**)FxResponseArgs_1_vftable;
         ArrGuard_140943d80 g(&f);  // src: GUESS (medium) (RAII cleanup of arr on scope exit)
         f.v7 = 1;
-        InventoryEntryData* child = ItemList_GetSelectedEntry((ItemList*)holder->unk48);  // src: GUESS (medium)
+        InventoryEntryData* child = ItemList_GetSelectedEntry((ItemList*)holder->itemList);  // src: GUESS (medium)
         if (child) {
-            ItemCard_SetItem(holder->unk50, child, 0);
+            ItemCard_SetItem(holder->itemCard, child, 0);
             if (f.v7 <= 1) {
                 unsigned int i = f.v7;  // src: GUESS (medium) (current arg index before increment)
                 Opaque_140943d80_slot* slot = (Opaque_140943d80_slot*)&f.arr[3 * i];  // src: GUESS (low)
                 f.v7 = i + 1;
-                ((long long* (*)(void* a, void* b))GFxValue_assign)(slot, holder->unk50);
+                ((long long* (*)(void* a, void* b))GFxValue_assign)(slot, holder->itemCard);
             }
             FxDelegateArgs_Respond(self, &f);
         }

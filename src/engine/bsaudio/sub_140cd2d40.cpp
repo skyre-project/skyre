@@ -5,7 +5,7 @@
 namespace {
 // Struct_140cd2d40_data: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_140cd2d40_data {
-    void* unk00;  // 00
+    void* payload;  // 00  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_140cd2d40_data) == 0x8, "Struct_140cd2d40_data layout");
 }
@@ -13,9 +13,9 @@ static_assert(sizeof(Struct_140cd2d40_data) == 0x8, "Struct_140cd2d40_data layou
 namespace {
 // Struct_140cd2d40_node: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
 struct Struct_140cd2d40_node {
-    void* unk00;                        // 00
-    void* unk08;                        // 08
-    void* unk10;                        // 10
+    void* next;                        // 00  src: GUESS (medium)
+    void* prev;                        // 08  src: GUESS (medium)
+    void* payload;                        // 10  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_140cd2d40_node) == 0x18, "Struct_140cd2d40_node layout");
 }
@@ -38,8 +38,8 @@ Struct_140cd2d40_node* NewNode_140cd2d40() {
 bool MakeSentinel_140cd2d40(void*** listHead) {
     *listHead = (void**)NewNode_140cd2d40();
     if (*listHead) {
-        ((Struct_140cd2d40_node*)*listHead)->unk00 = *listHead;
-        ((Struct_140cd2d40_node*)*listHead)->unk08 = *listHead;
+        ((Struct_140cd2d40_node*)*listHead)->next = *listHead;
+        ((Struct_140cd2d40_node*)*listHead)->prev = *listHead;
     }
     return *listHead != nullptr;
 }
@@ -52,9 +52,9 @@ extern "C" bool sub_140cd2d40(void*** listHead /* src: GUESS (medium) */, Struct
         Struct_140cd2d40_node* node = NewNode_140cd2d40();
         if (node) {
             // node layout: [0] next, [1] prev, [2] payload
-            node->unk10 = data->unk00;
-            node->unk08 = *listHead;
-            node->unk00 = (*listHead)[0];
+            node->payload = data->payload;
+            node->prev = *listHead;
+            node->next = (*listHead)[0];
             ((void**)((*listHead)[0]))[1] = node;
             (*listHead)[0] = node;
             inserted = true;

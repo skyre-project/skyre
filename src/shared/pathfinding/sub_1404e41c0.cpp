@@ -6,7 +6,7 @@ namespace {
 // Struct_1404e41c0_stream: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
 struct Struct_1404e41c0_stream {
     unsigned char _pad_0[0x10];
-    void* unk10;  // 10
+    void* writeCursor;  // 10  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_1404e41c0_stream) == 0x18, "Struct_1404e41c0_stream layout");
 }
@@ -15,15 +15,15 @@ extern "C" __declspec(dllimport) int* __cdecl _errno(void);
 extern "C" __declspec(dllimport) void __cdecl _invalid_parameter_noinfo(void);
 
 extern "C" char sub_1404e41c0(Struct_1404e41c0_stream* stream /* src: GUESS (low) */, char value /* src: GUESS (low) */) {
-    char* cursor = (char*)stream->unk10;  // src: GUESS (medium) write cursor at +0x10
+    char* cursor = (char*)stream->writeCursor;  // src: GUESS (medium) write cursor at +0x10
     if (cursor) {
         *cursor = value;
-        ++*(unsigned long long*)&stream->unk10;
+        ++*(unsigned long long*)&stream->writeCursor;
         return 1;
     } else {
         *_errno() = 0x16;
         _invalid_parameter_noinfo();
-        ++*(unsigned long long*)&stream->unk10;
+        ++*(unsigned long long*)&stream->writeCursor;
         return 1;
     }
 }

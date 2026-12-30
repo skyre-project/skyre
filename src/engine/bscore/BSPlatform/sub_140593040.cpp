@@ -7,9 +7,9 @@ namespace {
 // Struct_140593040_node: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_140593040_node {
     unsigned char _pad_0[0x18];
-    int unk18;  // 18
+    int kind;  // 18  src: GUESS (medium)
     unsigned char _pad_1C[0x1C];
-    unsigned char unk38[0x8];  // 38  src: SHAPE (embedded object: address only)
+    unsigned char contentRecord[0x8];  // 38  src: SHAPE (embedded object: address only); name src: GUESS (medium)
 };
 static_assert(sizeof(Struct_140593040_node) == 0x40, "Struct_140593040_node layout");
 }
@@ -20,8 +20,8 @@ struct Opaque_140593040_ctx;
 namespace {
 // Struct_140593040_nodeHandle: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
 struct Struct_140593040_nodeHandle {
-    void* unk00;                        // 00
-    void* unk08;                        // 08
+    void* node;                        // 00  src: GUESS (medium)
+    void* keepAlive;                        // 08  src: GUESS (low)
 };
 static_assert(sizeof(Struct_140593040_nodeHandle) == 0x10, "Struct_140593040_nodeHandle layout");
 }
@@ -29,8 +29,8 @@ static_assert(sizeof(Struct_140593040_nodeHandle) == 0x10, "Struct_140593040_nod
 extern "C" long long MarketplaceContent_AddOrUpdate(MarketplaceContentRecord* p);  // 140586cf0
 
 extern "C" unsigned char sub_140593040(Opaque_140593040_ctx* ctx /* src: GUESS (low) */, Struct_140593040_nodeHandle* nodeHandle /* src: GUESS (low) */) {
-    Struct_140593040_node* node = (Struct_140593040_node*)nodeHandle->unk00;  // src: GUESS (medium)
-    int kind = node->unk18;  // src: GUESS (medium)
+    Struct_140593040_node* node = (Struct_140593040_node*)nodeHandle->node;  // src: GUESS (medium)
+    int kind = node->kind;  // src: GUESS (medium)
     unsigned char result;  // src: GUESS (medium)
     switch (kind) {
     case 0:
@@ -53,10 +53,10 @@ extern "C" unsigned char sub_140593040(Opaque_140593040_ctx* ctx /* src: GUESS (
         break;
     }
     if (kind == 0)
-        MarketplaceContent_AddOrUpdate((MarketplaceContentRecord*)&node->unk38);
+        MarketplaceContent_AddOrUpdate((MarketplaceContentRecord*)&node->contentRecord);
     {
         // refcounted release: free when the strong count hits zero, then the weak count
-        NiRefObject* refPtr = (NiRefObject*)nodeHandle->unk08;  // src: GUESS (medium)
+        NiRefObject* refPtr = (NiRefObject*)nodeHandle->keepAlive;  // src: GUESS (medium)
         if (refPtr) {
             if (_InterlockedDecrement((volatile long*)&refPtr->_refCount) == 0) {
                 ((void (*)(void*))(*(const NiRefObject_vtbl**)refPtr)->__vecDelDtor)(refPtr);

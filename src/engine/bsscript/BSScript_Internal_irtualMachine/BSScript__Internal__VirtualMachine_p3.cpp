@@ -22,7 +22,7 @@ namespace {
 // Struct_1414b5a10_base: the fields this code uses; src: SHAPE (2 accesses, class not known)
 struct Struct_1414b5a10_base {
     unsigned char _pad_0[0x8];
-    unsigned int unk08;  // 08
+    unsigned int refCount;  // 08  src: GUESS (medium)
 };
 }
 
@@ -47,8 +47,8 @@ static_assert(sizeof(Struct_1414b6850_stacksToSuspendOverflow) == 0x14, "Struct_
 namespace {
 // Struct_1414b5a10_arr: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_1414b5a10_arr {
-    void* unk00;                        // 00
-    unsigned int unk08;                 // 08
+    void* elements;                        // 00  src: GUESS (medium)
+    unsigned int capacity;                 // 08  src: GUESS (medium)
     unsigned char _pad_C[0x4];
     unsigned int arrSize;  // 10  src: GUESS (low)
     unsigned char _pad_14[0x4];
@@ -459,8 +459,8 @@ void BSScript__Internal__VirtualMachine::ReleaseObjectReference(char** objRef /*
             char* entryPtr = *(char**)(base + off);
             found = (entryPtr == *objRef);
             if (entryPtr == *objRef) {
-                unsigned newRefs = ((Struct_1414b5a10_base*)((char*)base + off))->unk08 - 1;
-                ((Struct_1414b5a10_base*)((char*)base + off))->unk08 = newRefs;
+                unsigned newRefs = ((Struct_1414b5a10_base*)((char*)base + off))->refCount - 1;
+                ((Struct_1414b5a10_base*)((char*)base + off))->refCount = newRefs;
                 shouldCleanup = (newRefs == 0);
                 if (newRefs == 0) {
                     char* arrBase = *(char**)&this->arrayTable.entries;
@@ -516,7 +516,7 @@ void BSScript__Internal__VirtualMachine::ReleaseObjectReference(char** objRef /*
                 unsigned newIdx;
                 {
                     AllocFunctorScope func(((char*)arr));
-                    newIdx = BSTArrayBase_AddUninitialized(&arr->arrSize, &func, arr->unk08, 8u);
+                    newIdx = BSTArrayBase_AddUninitialized(&arr->arrSize, &func, arr->capacity, 8u);
                 }
                 if (newIdx != 0xFFFFFFFF) {
                     ((volatile long**)(*(void**)arr))[newIdx] = held;

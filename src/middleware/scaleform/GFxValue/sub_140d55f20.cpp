@@ -30,7 +30,7 @@ namespace {
 // Struct_140d55f20_v2: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_140d55f20_v2 {
     unsigned char _pad_0[0x40];
-    Struct_140d55f20_unk40* unk40;  // 40
+    Struct_140d55f20_unk40* header;  // 40  src: GUESS (low)
 };
 static_assert(sizeof(Struct_140d55f20_v2) == 0x48, "Struct_140d55f20_v2 layout");
 }
@@ -39,7 +39,7 @@ namespace {
 // Struct_140d55f20_v3: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_140d55f20_v3 {
     unsigned char _pad_0[0x38];
-    Struct_140d55f20_unk38* unk38;  // 38
+    Struct_140d55f20_unk38* movieDef;  // 38  src: GUESS (low)
 };
 static_assert(sizeof(Struct_140d55f20_v3) == 0x40, "Struct_140d55f20_v3 layout");
 }
@@ -52,8 +52,8 @@ extern "C" char sub_140d55f20(GASFnCall* fnCall) {
     if (unk18) {
         Struct_140d55f20_v3* resourceDef = (Struct_140d55f20_v3*)(*(long long (**)(void*))(*(char**)unk18 + 0xB8))(unk18);
         GASValue* resultValue = fnCall->Result;
-        unk18 = (resourceDef->unk38)->unk18;
-        int unk50 = unk18->unk40->unk50;
+        unk18 = (resourceDef->movieDef)->unk18;
+        int unk50 = unk18->header->unk50;
         if (resultValue->T >= 5)
             GASValue_DropRefs((unsigned char*)resultValue);
         *(int*)&resultValue->payload = unk50;

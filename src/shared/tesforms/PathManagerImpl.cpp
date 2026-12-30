@@ -165,7 +165,7 @@ namespace {
 // Struct_1411f59b0_DAT_143350a08: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_1411f59b0_DAT_143350a08 {
     unsigned char _pad_0[0x8];
-    char* unk08;  // 08
+    char* sceneNode;  // 08  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_1411f59b0_DAT_143350a08) == 0x10, "Struct_1411f59b0_DAT_143350a08 layout");
 }
@@ -270,11 +270,11 @@ namespace {
 // Struct_1411f5e60_self_3: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_1411f5e60_self_3 {
     unsigned char _pad_0[0x10A4];
-    unsigned int unk10A4;  // 10A4
+    unsigned int mapCapacity;  // 10A4  src: GUESS (medium)
     unsigned char _pad_10A8[0x8];
-    void* unk10B0;  // 10B0
+    void* mapSentinel;  // 10B0  src: GUESS (medium)
     unsigned char _pad_10B8[0x8];
-    void* unk10C0;  // 10C0
+    void* mapEntries;  // 10C0  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_1411f5e60_self_3) == 0x10C8, "Struct_1411f5e60_self_3 layout");
 }
@@ -487,7 +487,7 @@ namespace {
 // Struct_1411f6550_lockState: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_1411f6550_lockState {
     unsigned char _pad_0[0x4];
-    unsigned char unk04[0x4];  // 04  src: SHAPE (embedded object: address only)
+    unsigned char lockCount[0x4];  // 04  src: SHAPE (embedded object: address only); name src: GUESS (medium)
 };
 static_assert(sizeof(Struct_1411f6550_lockState) == 0x8, "Struct_1411f6550_lockState layout");
 }
@@ -628,17 +628,17 @@ void PathManagerImpl::Update(void* pool__p) {
     ItemPtr item = {0};
     while (Pop((char*)&self->unk870, &item)) {
         anyPopped = true;
-        char* renderer = ((Struct_1411f59b0_DAT_143350a08*)g_PathManagerImpl_Update_ptr)->unk08;  // src: GUESS (medium) (renderer object from global)
+        char* renderer = ((Struct_1411f59b0_DAT_143350a08*)g_PathManagerImpl_Update_ptr)->sceneNode;  // src: GUESS (medium) (renderer object from global)
         ((NiNode*)renderer)->DetachChild2((NiAVObject*)item.p);  // class: GUESS (confidence: medium) (read, not recorded)
     }
     while (Pop((char*)&self->unk50, &item)) {
         anyPopped = true;
-        char* renderer = ((Struct_1411f59b0_DAT_143350a08*)g_PathManagerImpl_Update_ptr)->unk08;  // src: GUESS (medium) (renderer object from global)
+        char* renderer = ((Struct_1411f59b0_DAT_143350a08*)g_PathManagerImpl_Update_ptr)->sceneNode;  // src: GUESS (medium) (renderer object from global)
         ((NiNode*)renderer)->AttachChild((NiAVObject*)item.p, true);  // class: GUESS (confidence: medium) (read, not recorded)
     }
     if (anyPopped) {
         Payload payload = {0.0f, 0};  // src: GUESS (low) (zeroed float/int argument block)
-        NiAVObject_Update((NiAVObject*)((Struct_1411f59b0_DAT_143350a08*)g_PathManagerImpl_Update_ptr)->unk08, (NiUpdateData*)&payload);
+        NiAVObject_Update((NiAVObject*)((Struct_1411f59b0_DAT_143350a08*)g_PathManagerImpl_Update_ptr)->sceneNode, (NiUpdateData*)&payload);
     }
 }
 
@@ -656,11 +656,11 @@ unsigned PathManagerImpl::GetRayCastPath(u64* keyPtr /* src: GUESS (medium) */, 
         uint64_t key = *keyPtr;  // src: GUESS (medium)
         unsigned hash;  // src: GUESS (medium)
         BSCRC32_CRC_8Bytes(&hash, key);
-        Node* table = (Node*)(((Struct_1411f5e60_self_3*)self)->unk10C0);  // src: GUESS (medium)
+        Node* table = (Node*)(((Struct_1411f5e60_self_3*)self)->mapEntries);  // src: GUESS (medium)
         if (table) {
-            unsigned mask = (((Struct_1411f5e60_self_3*)self)->unk10A4) - 1;  // src: GUESS (medium)
+            unsigned mask = (((Struct_1411f5e60_self_3*)self)->mapCapacity) - 1;  // src: GUESS (medium)
             Node* node = &table[hash & mask];  // src: GUESS (medium)
-            Node* sentinel = (Node*)(((Struct_1411f5e60_self_3*)self)->unk10B0);  // src: GUESS (medium)
+            Node* sentinel = (Node*)(((Struct_1411f5e60_self_3*)self)->mapSentinel);  // src: GUESS (medium)
             for (bool empty = (node->next == nullptr); !empty; empty = (node == sentinel)) {  // src: GUESS (low)
                 if (node->key == key) {
                     RefObj* found = node->val;  // src: GUESS (medium)
@@ -1112,12 +1112,12 @@ int PathManagerImpl::DetachFromOwner() {
         _mm_lfence();
         result = GetCurrentThreadId();
         if (*(volatile int*)lockState == (int)result) {
-            if (*(volatile int*)&lockState->unk04 == 1) {
+            if (*(volatile int*)&lockState->lockCount == 1) {
                 *(volatile int*)lockState = 0;
                 _mm_mfence();
-                result = _InterlockedCompareExchange((volatile long*)&lockState->unk04, 0, 1);
+                result = _InterlockedCompareExchange((volatile long*)&lockState->lockCount, 0, 1);
             } else {
-                _InterlockedDecrement((volatile long*)&lockState->unk04);
+                _InterlockedDecrement((volatile long*)&lockState->lockCount);
             }
         }
     }

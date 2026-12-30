@@ -12,7 +12,7 @@ namespace {
 // Struct_140cc69a0_v8: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_140cc69a0_v8 {
     unsigned char _pad_0[0x10];
-    char* unk10;  // 10
+    char* stringValue;  // 10  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_140cc69a0_v8) == 0x18, "Struct_140cc69a0_v8 layout");
 }
@@ -21,9 +21,9 @@ namespace {
 // Struct_140cc69a0_v10: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
 struct Struct_140cc69a0_v10 {
     unsigned char _pad_0[0x10];
-    void* unk10;  // 10
+    void* enumValue;  // 10  src: GUESS (medium)
     unsigned char _pad_18[0x18];
-    void* unk30;  // 30
+    void* enumType;  // 30  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_140cc69a0_v10) == 0x38, "Struct_140cc69a0_v10 layout");
 }
@@ -47,13 +47,13 @@ typedef void* (*PtrFnRet2)(char*, char*);
 extern "C" int sub_140cc69a0(hkxAttributeGroup* self, char* name, bool warnIfNotFound, unsigned long long* stringOut) {
     Struct_140cc69a0_v8* stringAttribute = (Struct_140cc69a0_v8*)((PtrFnRet2)sub_140cc6f70)((char*)self, name);
     if (stringAttribute) {
-        *stringOut = *(unsigned long long*)(stringAttribute->unk10) & 0xFFFFFFFFFFFFFFFEull;
+        *stringOut = *(unsigned long long*)(stringAttribute->stringValue) & 0xFFFFFFFFFFFFFFFEull;
         return 0;
     }
     Struct_140cc69a0_v10* enumAttribute = (Struct_140cc69a0_v10*)((PtrFnRet2)sub_140cc6f50)((char*)self, name);
     if (enumAttribute) {
-        FindEntryValueByKey((char*)enumAttribute->unk30,
-                            *(unsigned int*)enumAttribute->unk10, stringOut);
+        FindEntryValueByKey((char*)enumAttribute->enumType,
+                            *(unsigned int*)enumAttribute->enumValue, stringOut);
         return 0;
     }
     if (warnIfNotFound) {

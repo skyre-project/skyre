@@ -8,7 +8,7 @@ namespace {
 // Struct_140e9be70_self_2: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_140e9be70_self_2 {
     unsigned char _pad_0[0x8];
-    int unk08;  // 08
+    int refCount;  // 08  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_140e9be70_self_2) == 0xC, "Struct_140e9be70_self_2 layout");
 }
@@ -30,7 +30,7 @@ namespace {
 // Struct_140e9be70_v2: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
 struct Struct_140e9be70_v2 {
     void* unk00;                        // 00
-    int unk08;                          // 08
+    int refCount;                          // 08  src: GUESS (medium)
     unsigned char _pad_C[0x4];
 };
 static_assert(sizeof(Struct_140e9be70_v2) == 0x10, "Struct_140e9be70_v2 layout");
@@ -44,7 +44,7 @@ extern "C" void RefCountImpl_Release(void* p);  // 140cf3250
 extern "C" void* sub_140e9be70(GSysFile* sysFile) {
     GSysFile* self = sysFile;
     (*(void**)self) = GRefCountImplCore_vftable;
-    (((Struct_140e9be70_self_2*)self)->unk08) = 1;
+    (((Struct_140e9be70_self_2*)self)->refCount) = 1;
     self->pFile = 0;
     (*(void**)self) = DAT_141a40770;
 
@@ -53,7 +53,7 @@ extern "C" void* sub_140e9be70(GSysFile* sysFile) {
     Struct_140e9be70_v2* newFile = memory;
     if (memory) {
         memory->unk00 = GRefCountImplCore_vftable;
-        memory->unk08 = 1;
+        memory->refCount = 1;
         memory->unk00 = GUnopenedFile_vftable;
     } else {
         newFile = 0;

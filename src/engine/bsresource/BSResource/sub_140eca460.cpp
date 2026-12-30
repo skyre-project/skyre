@@ -9,7 +9,7 @@ namespace {
 struct Struct_140eca460_oldPtr {
     void* unk00;  // 00
     unsigned char _pad_8[0x8];
-    unsigned int unk10;  // 10
+    unsigned int refCount;  // 10  src: GUESS (medium)
     unsigned char _pad_14[0x4];
 };
 static_assert(sizeof(Struct_140eca460_oldPtr) == 0x18, "Struct_140eca460_oldPtr layout");
@@ -19,11 +19,11 @@ extern "C" long long* sub_140eca460(void** self, Struct_140eca460_oldPtr* newPtr
     if (newPtr != oldPtr) {
         if (newPtr != 0) {
             // Take a strong reference on the new object before publishing it.
-            int c = newPtr->unk10;  // src: GUESS (medium)
+            int c = newPtr->refCount;  // src: GUESS (medium)
             int d;  // src: GUESS (low)
             bool again;  // src: GUESS (low)
             do {
-                d = _InterlockedCompareExchange((long*)&newPtr->unk10, c + 0x1000, c);
+                d = _InterlockedCompareExchange((long*)&newPtr->refCount, c + 0x1000, c);
                 again = d != c;
                 c = d;
             } while (again);
@@ -31,13 +31,13 @@ extern "C" long long* sub_140eca460(void** self, Struct_140eca460_oldPtr* newPtr
         *(long long*)self = (long long)newPtr;
         if (oldPtr != 0) {
             // Drop the strong reference held on the old object.
-            unsigned c = oldPtr->unk10;  // src: GUESS (medium)
+            unsigned c = oldPtr->refCount;  // src: GUESS (medium)
             unsigned n;  // src: GUESS (low)
             unsigned d;  // src: GUESS (low)
             bool again;  // src: GUESS (low)
             do {
                 n = c - 0x1000;
-                d = _InterlockedCompareExchange((long*)&oldPtr->unk10, n, c);
+                d = _InterlockedCompareExchange((long*)&oldPtr->refCount, n, c);
                 again = d != c;
                 c = d;
             } while (again);

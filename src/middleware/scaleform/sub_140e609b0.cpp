@@ -8,7 +8,7 @@ namespace {
 // Struct_140e609b0_a1: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_140e609b0_a1 {
     unsigned char _pad_0[0x38];
-    unsigned long long unk38;  // 38
+    unsigned long long childCount;  // 38  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_140e609b0_a1) == 0x40, "Struct_140e609b0_a1 layout");
 }
@@ -72,15 +72,15 @@ extern "C" void sub_140e609b0(GFxAmpMemItem* item /* src: GUESS (medium) */, cha
         s->Write(&tmp, 4);
     }
 
-    tmp = *(uint32_t*)&((Struct_140e609b0_a1*)item)->unk38;
+    tmp = *(uint32_t*)&((Struct_140e609b0_a1*)item)->childCount;
     s->Write(&tmp, 4);
 
     uint64_t i = 0;
-    if (((Struct_140e609b0_a1*)item)->unk38 != 0) {
+    if (((Struct_140e609b0_a1*)item)->childCount != 0) {
         do {
             char* child = ((char**)(*(uintptr_t*)&item->Children))[i];
             sub_140e609b0((GFxAmpMemItem*)child, stream, version);
             ++i;
-        } while (i < ((Struct_140e609b0_a1*)item)->unk38);
+        } while (i < ((Struct_140e609b0_a1*)item)->childCount);
     }
 }

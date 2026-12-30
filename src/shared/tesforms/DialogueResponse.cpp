@@ -63,7 +63,7 @@ namespace {
 // Struct_1405ed270_obj_2: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_1405ed270_obj_2 {
     unsigned char _pad_0[0x39];
-    unsigned char unk39[0x7];  // 39  src: SHAPE (embedded object: address only)
+    unsigned char soundLip[0x7];  // 39  src: SHAPE (embedded object: address only); name src: GUESS (low) (field of DialogueResponse)
 };
 static_assert(sizeof(Struct_1405ed270_obj_2) == 0x40, "Struct_1405ed270_obj_2 layout");
 }
@@ -76,12 +76,12 @@ struct Struct_1405ed270_obj {
     unsigned short capacity;               // 0A  src: GUESS (low)
     unsigned char _pad_C[0x4];
     unsigned char animFaceArchType[0x4];           // 10  src: SHAPE (embedded object: address only)
-    unsigned char unk14[0x4];           // 14  src: SHAPE (embedded object: address only)
-    unsigned long long unk18;           // 18
+    unsigned char percent[0x4];           // 14  src: SHAPE (embedded object: address only); name src: GUESS (low) (field of DialogueResponse)
+    unsigned long long voiceFile;           // 18  src: GUESS (low)
     void* speakerIdle;                        // 20
     void* listenIdle;                        // 28
     void* voiceSound;                        // 30
-    unsigned char unk38[0x8];           // 38  src: SHAPE (embedded object: address only)
+    unsigned char useEmotion[0x8];           // 38  src: SHAPE (embedded object: address only); name src: GUESS (low) (field of DialogueResponse)
 };
 static_assert(sizeof(Struct_1405ed270_obj) == 0x40, "Struct_1405ed270_obj layout");
 }
@@ -242,10 +242,10 @@ void DialogueResponse::LoadGame(BGSLoadGameBuffer* stream /* src: GUESS (medium)
 
     // second text read: the fixed string at +0x18
     stream->ReadString(text);
-    BSFixedString_write(&obj->unk18, text);
+    BSFixedString_write(&obj->voiceFile, text);
     stream->LoadDataEndian(&obj->animFaceArchType, 4);
-    stream->LoadDataEndian(&obj->unk14, 4);
-    stream->LoadDataEndian(&obj->unk38, 1);
+    stream->LoadDataEndian(&obj->percent, 4);
+    stream->LoadDataEndian(&obj->useEmotion, 1);
 
     // three form IDs, each resolved to a form and then RTD-cast
     int formId = 0;  // src: GUESS (medium)
@@ -263,5 +263,5 @@ void DialogueResponse::LoadGame(BGSLoadGameBuffer* stream /* src: GUESS (medium)
     TESForm* thirdForm = TESForm_GetFormByNumericID(formId);  // src: GUESS (medium)
     obj->voiceSound = RTDynamicCast_a97da(thirdForm, 0, desc_1420db9f8, desc_1420e7c70, 0);
 
-    stream->LoadDataEndian(((Struct_1405ed270_obj_2*)obj)->unk39, 1);
+    stream->LoadDataEndian(((Struct_1405ed270_obj_2*)obj)->soundLip, 1);
 }

@@ -8,7 +8,7 @@ namespace {
 // Struct_1412716a0_a1: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_1412716a0_a1 {
     unsigned char _pad_0[0x20];
-    unsigned char unk20[0x8];  // 20  src: SHAPE (embedded object: address only)
+    unsigned char inlineBuffer[0x8];  // 20  src: SHAPE (embedded object: address only); name src: GUESS (medium)
 };
 static_assert(sizeof(Struct_1412716a0_a1) == 0x28, "Struct_1412716a0_a1 layout");
 }
@@ -37,9 +37,9 @@ extern "C" void sub_1412716a0(Struct_1412716a0_a1* target /* src: GUESS (medium)
                 size_t avail = cap - ((unsigned long long*)target)[3];
                 if (size < avail)
                     avail = size;
-                crt_memcpy_s_74d70((char*)&target->unk20 + ((unsigned long long*)target)[3], avail, from, avail);
+                crt_memcpy_s_74d70((char*)&target->inlineBuffer + ((unsigned long long*)target)[3], avail, from, avail);
                 ((unsigned long long*)target)[3] += avail;
-                *((char*)&target->unk20 + ((unsigned long long*)target)[3]) = 0;
+                *((char*)&target->inlineBuffer + ((unsigned long long*)target)[3]) = 0;
             } else {
                 FixedString_resize_68070((unsigned long long*)target, newLen + 1);
                 if (!dynCap) {
@@ -57,8 +57,8 @@ extern "C" void sub_1412716a0(Struct_1412716a0_a1* target /* src: GUESS (medium)
                                 "FixedString size exceeded original capacity, memory will be allocated");
                         }
                     }
-                    crt_memcpy_s_74d70((void*)((unsigned long long*)target)[0], ((unsigned long long*)target)[2] - ((unsigned long long*)target)[0], &target->unk20, len);
-                    *(char*)&target->unk20 = 0;
+                    crt_memcpy_s_74d70((void*)((unsigned long long*)target)[0], ((unsigned long long*)target)[2] - ((unsigned long long*)target)[0], &target->inlineBuffer, len);
+                    *(char*)&target->inlineBuffer = 0;
                 }
                 crt_memcpy_s_74d70((char*)((unsigned long long*)target)[0] + len, ((unsigned long long*)target)[2] - ((unsigned long long*)target)[0] - len, from, size);
                 *((char*)((unsigned long long*)target)[0] + newLen) = 0;

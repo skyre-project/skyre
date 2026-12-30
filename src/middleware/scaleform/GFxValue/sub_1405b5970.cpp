@@ -8,8 +8,8 @@
 namespace {
 // Struct_1405b5970_v2: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
 struct Struct_1405b5970_v2 {
-    unsigned long long unk00;           // 00
-    unsigned long long unk08;           // 08
+    unsigned long long master;           // 00  src: GUESS (medium)
+    unsigned long long next;           // 08  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_1405b5970_v2) == 0x10, "Struct_1405b5970_v2 layout");
 }
@@ -24,10 +24,10 @@ extern "C" char sub_1405b5970(TESFile* object /* src: GUESS (low) */) {
     if (!unk440)
         return 1;
     for (;;) {
-        unsigned long long* unk08 = &unk440->unk08;
-        if (!unk440->unk08 && !unk440->unk00)
+        unsigned long long* unk08 = &unk440->next;
+        if (!unk440->next && !unk440->master)
             break;
-        if (sub_141256c80(g_pBSPlatform_BSBethesdaPlatform, unk440->unk00))
+        if (sub_141256c80(g_pBSPlatform_BSBethesdaPlatform, unk440->master))
             return 0;
         unk440 = (Struct_1405b5970_v2*)*unk08;
         if (!*unk08)

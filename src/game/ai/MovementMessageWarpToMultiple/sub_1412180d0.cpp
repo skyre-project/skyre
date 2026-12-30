@@ -9,10 +9,10 @@ namespace {
 // Struct_1412180d0_a1: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_1412180d0_a1 {
     unsigned char _pad_0[0x10];
-    unsigned char unk10[0x8];           // 10  src: SHAPE (embedded object: address only)
-    unsigned int unk18;                 // 18
+    unsigned char entries[0x8];           // 10  src: SHAPE (embedded object: address only); name src: GUESS (medium)
+    unsigned int capacity;                 // 18  src: GUESS (medium)
     unsigned char _pad_1C[0x4];
-    unsigned char unk20[0x8];  // 20  src: SHAPE (embedded object: address only)
+    unsigned char count[0x8];  // 20  src: SHAPE (embedded object: address only); name src: GUESS (medium)
 };
 static_assert(sizeof(Struct_1412180d0_a1) == 0x28, "Struct_1412180d0_a1 layout");
 }
@@ -32,11 +32,11 @@ struct AllocFunctor {
 }
 
 extern "C" void* sub_1412180d0(Struct_1412180d0_a1* object /* src: GUESS (low) */, Struct_1411b6f20* location /* src: GUESS (low) */, int* target /* src: GUESS (medium) */) {
-    char* unk10 = (char*)&object->unk10;
+    char* unk10 = (char*)&object->entries;
     unsigned r;
     {
         AllocFunctor f(unk10);
-        r = BSTArrayBase_AddUninitialized(&object->unk20, &f, object->unk18, 0x50);
+        r = BSTArrayBase_AddUninitialized(&object->count, &f, object->capacity, 0x50);
     }
     if (r != 0xFFFFFFFFu)
         return MovementMessageWarpToLocation_ctor_17c00((MovementMessageWarpToLocation*)(*(char**)unk10 + 0x50ULL * r), location, target);

@@ -5,9 +5,9 @@ struct UI_Text;
 namespace {
 // Struct_1415f5f20_self: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
 struct Struct_1415f5f20_self {
-    void* unk00;                        // 00
+    void* label;                        // 00  src: GUESS (medium)
     int loadOrderIndex;                          // 08  src: GUESS (low)
-    int unk0C;                          // 0C
+    int enabledCount;                          // 0C  src: GUESS (low)
 };
 static_assert(sizeof(Struct_1415f5f20_self) == 0x10, "Struct_1415f5f20_self layout");
 }
@@ -20,8 +20,8 @@ extern "C" long long sub_1415f5f20(Struct_1415f5f20_self* self /* src: GUESS (me
     const char* formatStr = (const char*)StringInternMap_GetOrInsert("LoadOrderEnabledIndicator");  // src: GUESS (high) interned format key
     int loadOrderIndex = self->loadOrderIndex;  // src: GUESS (low) first int field
     // Format the indicator from the two int fields, then hand the text to the helper.
-    crt_sprintf_s_18990(indicatorText, 0x80, formatStr, self->unk0C, loadOrderIndex);
-    UIComponent_SetLabelText((UI_Text*)self->unk00, indicatorText);
-    void* target = self->unk00;  // src: GUESS (low) object whose vtable is called
+    crt_sprintf_s_18990(indicatorText, 0x80, formatStr, self->enabledCount, loadOrderIndex);
+    UIComponent_SetLabelText((UI_Text*)self->label, indicatorText);
+    void* target = self->label;  // src: GUESS (low) object whose vtable is called
     return (*(long long (**)(void*))(*(char**)target + 0x10))(target);
 }

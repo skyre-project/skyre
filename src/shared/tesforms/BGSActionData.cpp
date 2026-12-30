@@ -12,10 +12,10 @@ namespace {
 // Struct_14055ec90_this: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_14055ec90_this {
     unsigned char _pad_0[0x60];
-    unsigned char unk60[0x8];           // 60  src: SHAPE (embedded object: address only)
-    char* unk68;                        // 68
+    unsigned char clipArray[0x8];           // 60  src: SHAPE (embedded object: address only); name src: GUESS (medium)
+    char* clips;                        // 68  src: GUESS (medium)
     unsigned char _pad_70[0x8];
-    unsigned int unk78;  // 78
+    unsigned int clipCount;  // 78  src: GUESS (medium)
     unsigned char _pad_7C[0x4];
 };
 static_assert(sizeof(Struct_14055ec90_this) == 0x80, "Struct_14055ec90_this layout");
@@ -188,8 +188,8 @@ void* BGSActionData::Clone() {
 void BGSActionData::Destruct_14055ec90() {
     SKD_FN(14055ec90);
     DtorGuard g{((char*)this)};  // src: GUESS (medium) scope guard that runs on exit
-    char* elems = ((Struct_14055ec90_this*)this)->unk68;  // src: GUESS (medium) element array at +0x68
-    unsigned* elemCount = &((Struct_14055ec90_this*)this)->unk78;  // src: GUESS (medium) count at +0x78
+    char* elems = ((Struct_14055ec90_this*)this)->clips;  // src: GUESS (medium) element array at +0x68
+    unsigned* elemCount = &((Struct_14055ec90_this*)this)->clipCount;  // src: GUESS (medium) count at +0x78
     if (elems) {
         if (*elemCount) {
             unsigned remaining = *elemCount;  // src: GUESS (low)
@@ -200,7 +200,7 @@ void BGSActionData::Destruct_14055ec90() {
                 --remaining;
             } while (remaining);
         }
-        BSScrapArrayAllocator_Deallocate(((Struct_14055ec90_this*)this)->unk60);
+        BSScrapArrayAllocator_Deallocate(((Struct_14055ec90_this*)this)->clipArray);
         *elemCount = 0;
     }
     BSTArrayBase_dtor_e0ca0(elemCount);

@@ -18,7 +18,7 @@ namespace {
 // Struct_1414dd270_unk00: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_1414dd270_unk00 {
     unsigned char _pad_0[0x2A08];
-    int unk2A08;  // 2A08
+    int initThreadEpoch;  // 2A08  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_1414dd270_unk00) == 0x2A0C, "Struct_1414dd270_unk00 layout");
 }
@@ -108,7 +108,7 @@ char* BSScript__Internal__StackIndexMap::StackIndexMap(void* src__p) {
                 do {
                     char** keyRef;  // src: GUESS (medium) pointer to entry key
                     if (entryIdx >= count) {
-                        if (BSScript_Internal_StackIndexMap_GetIndex_guard > tls->tlsBlock->unk2A08) {
+                        if (BSScript_Internal_StackIndexMap_GetIndex_guard > tls->tlsBlock->initThreadEpoch) {
                             crt_Init_thread_header((int*)&BSScript_Internal_StackIndexMap_GetIndex_guard);
                             if (BSScript_Internal_StackIndexMap_GetIndex_guard == -1) {
                                 Opaque_1414dd270_initObj* initObj = (Opaque_1414dd270_initObj*)InputEvent_QUserEvent_7eed0();  // src: GUESS (low)

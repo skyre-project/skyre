@@ -6,8 +6,8 @@
 namespace {
 // Struct_140002a78_wfx: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
 struct Struct_140002a78_wfx {
-    short unk00;                        // 00
-    short unk02;                        // 02
+    short formatTag;                        // 00  src: GUESS (medium)
+    short channels;                        // 02  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_140002a78_wfx) == 0x4, "Struct_140002a78_wfx layout");
 }
@@ -26,8 +26,8 @@ extern "C" int sub_140002a78(const Struct_140002a78_wfx* pFormat /* name src: FO
 {
     char szFormat[64] /* name src: FO4_PDB */;
     unsigned char ok = 1;
-    if ((const short)pFormat->unk00 != 0x165)
-        ok = (unsigned char)(-(*(const int*)((const short*)pFormat + 2) != 0) & -((const short)pFormat->unk02 != 0) & 1u);
+    if ((const short)pFormat->formatTag != 0x165)
+        ok = (unsigned char)(-(*(const int*)((const short*)pFormat + 2) != 0) & -((const short)pFormat->channels != 0) & 1u);
     unsigned short tag = XAPOBaseWaveHlpNameSpace_TagFromWaveFormat(pFormat);
     if (tag == 1) {
         ok = (unsigned char)(ok & -(sub_1400016e4(pFormat) != 0));
@@ -47,9 +47,9 @@ extern "C" int sub_140002a78(const Struct_140002a78_wfx* pFormat /* name src: FO
         if (r == 0) ok = 0;
     }
 done:
-    if ((const short)pFormat->unk00 == -2)
+    if ((const short)pFormat->formatTag == -2)
         ok = (unsigned char)(ok & -(ValidateBitCountHeader(pFormat) != 0));
-    if (ok == 0 && (const short)pFormat->unk00 != 0x165)
+    if (ok == 0 && (const short)pFormat->formatTag != 0x165)
         XAPOBaseWaveHlpNameSpace_PrintWaveFormatDetails(pFormat, szFormat, 0x40);
     return ok;
 }

@@ -8,9 +8,9 @@
 namespace {
 // Struct_14135b2b0_a2: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_14135b2b0_a2 {
-    char* unk00;                        // 00
-    unsigned char unk08;                // 08
-    unsigned char unk09;                // 09
+    char* contentId;                        // 00  src: GUESS (medium)
+    unsigned char isDraft;                // 08  src: GUESS (medium)
+    unsigned char hasDraft;                // 09  src: GUESS (medium)
     unsigned char _pad_A[0x6];
 };
 static_assert(sizeof(Struct_14135b2b0_a2) == 0x10, "Struct_14135b2b0_a2 layout");
@@ -20,7 +20,7 @@ namespace {
 // Struct_14135b2b0_v6: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_14135b2b0_v6 {
     unsigned char _pad_0[0x20];
-    unsigned char unk20[0x8];  // 20  src: SHAPE (embedded object: address only)
+    unsigned char inlineBuffer[0x8];  // 20  src: SHAPE (embedded object: address only); name src: GUESS (medium)
 };
 static_assert(sizeof(Struct_14135b2b0_v6) == 0x28, "Struct_14135b2b0_v6 layout");
 }
@@ -51,17 +51,17 @@ extern "C" char* sub_14135b2b0(char* self, Struct_14135b2b0_a2* object /* src: G
 
     url = (Struct_14135b2b0_v6*)((char* (*)(char*, const char*))bnet_Url_ctor)((char*)urlStorage, str_ugcmodsV2Content_4);
     st = 1;
-    bnet_Url_AppendPath((char*)urlStorage, object->unk00);
+    bnet_Url_AppendPath((char*)urlStorage, object->contentId);
     bnet_Url_AppendPath((char*)urlStorage, str_releaseNotes);
-    if (object->unk09) {
+    if (object->hasDraft) {
         draftText = str_false;
-        if (object->unk08)
+        if (object->isDraft)
             draftText = str_true;
         bnet_Url_AppendParameter(urlStorage, str_draft, (void*)draftText);
     }
     unk20 = *(long long*)url;
     if (((long long*)url)[2] == *(long long*)url)
-        unk20 = (long long)&url->unk20;
+        unk20 = (long long)&url->inlineBuffer;
     bnet_Mods_GetReleaseNotesRequest_Base_ctor(self, 0xA, (void*)unk20, 0, contentType, false, false);
     if (urlStorage[0]) {
         if (g_bnet_ModDetails_dtor_pItem && g_bnet_ModDetails_dtor_ptr)

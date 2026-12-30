@@ -5,19 +5,19 @@ namespace {
 // Struct_1412a2600_a1: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_1412a2600_a1 {
     unsigned char _pad_0[0x10];
-    unsigned char unk10[0x38];          // 10  src: SHAPE (embedded object: address only)
-    void* unk48;                        // 48
+    unsigned char callbackStorage[0x38];          // 10  src: SHAPE (embedded object: address only); name src: GUESS (medium)
+    void* callbackImpl;                        // 48  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_1412a2600_a1) == 0x50, "Struct_1412a2600_a1 layout");
 }
 extern "C" void operator_delete_sized();  // 1415a743c
 
 extern "C" void* sub_1412a2600(Struct_1412a2600_a1* self, char flags) {
-    char* unk10 = (char*)&self->unk10;
-    void* unk48 = self->unk48;
+    char* unk10 = (char*)&self->callbackStorage;
+    void* unk48 = self->callbackImpl;
     if (unk48) {
         (*(void (**)(void*, bool))(*(char**)unk48 + 0x20))(unk48, (char*)unk48 != unk10);
-        self->unk48 = 0;
+        self->callbackImpl = 0;
     }
     if (flags & 1)
         ((void (*)(void*, unsigned))operator_delete_sized)(self, 0x50);

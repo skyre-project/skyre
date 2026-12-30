@@ -9,9 +9,9 @@ namespace {
 // Struct_140b7cb40_a1: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_140b7cb40_a1 {
     unsigned char _pad_0[0x50];
-    unsigned char unk50[0x8];           // 50  src: SHAPE (embedded object: address only)
-    int unk58;                          // 58
-    int unk5C;                          // 5C
+    unsigned char pendingBodies[0x8];           // 50  src: SHAPE (embedded object: address only); name src: GUESS (medium)
+    int pendingCount;                          // 58  src: GUESS (medium)
+    int capacityAndFlags;                          // 5C  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_140b7cb40_a1) == 0x60, "Struct_140b7cb40_a1 layout");
 }
@@ -29,8 +29,8 @@ extern "C" void sub_140b7cb40(Struct_140b7cb40_a1* self, hkpCollidableAddedEvent
         char* owner = (char*)collidable + (signed char)(char)collidable->ownerOffset;
         if (owner) {
             if (((char*)self)[0x4c]) {
-                ArrData* d = (ArrData*)&self->unk50;
-                if (self->unk58 == (self->unk5C & 0x3fffffff))
+                ArrData* d = (ArrData*)&self->pendingBodies;
+                if (self->pendingCount == (self->capacityAndFlags & 0x3fffffff))
                     hkArrayUtil_reserveMore((void***)hkContainerHeapAllocator_s_alloc, d, 8);
                 d->data[d->count++] = owner;
                 hkReferencedObject_AddReference(owner);

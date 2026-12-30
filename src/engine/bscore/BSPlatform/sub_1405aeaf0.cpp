@@ -18,7 +18,7 @@ namespace {
 // Struct_1405aeaf0_source: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_1405aeaf0_source {
     unsigned char _pad_0[0x38];
-    void* unk38;  // 38
+    void* impl;  // 38  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_1405aeaf0_source) == 0x40, "Struct_1405aeaf0_source layout");
 }
@@ -96,7 +96,7 @@ extern "C" unsigned int* sub_1405aeaf0(clib::BSTArray<void>* container /* src: G
             array = 0;
         for (idx = 0; idx < container->size; ++idx) {
             cloned = 0;
-            functor = (char*)source->unk38;
+            functor = (char*)source->impl;
             if (functor)
                 cloned = (char*)(*(void* (**)(void*, void*))(*(char**)functor + 0))(functor, cloneBuf);
             if (MemoryManager_Instance_uiinitFence != 2)
@@ -125,7 +125,7 @@ extern "C" unsigned int* sub_1405aeaf0(clib::BSTArray<void>* container /* src: G
             result = (unsigned int*)BSPlatform_BSBethesdaPlatform_RequestContentDetails(g_pBSPlatform_BSBethesdaPlatform, &rec, outBuf);
         }
     } else {
-        fallback = (char*)source->unk38;
+        fallback = (char*)source->impl;
         if (!fallback)
             std_Xbad_function_call();
         result = (unsigned int*)(*(void* (**)(void*))(*(char**)fallback + 0x10))(fallback);

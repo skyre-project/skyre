@@ -155,14 +155,14 @@ namespace {
 // Struct_14081f240_record: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_14081f240_record {
     unsigned char _pad_0[0x4];
-    unsigned char unk04[0x4];  // 04  src: SHAPE (embedded object: address only)
+    unsigned char secondDoorHandle[0x4];  // 04  src: SHAPE (embedded object: address only); name src: GUESS (medium)
 };
 static_assert(sizeof(Struct_14081f240_record) == 0x8, "Struct_14081f240_record layout");
 }
 namespace {
 // Struct_14081f240_unk138_el: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_14081f240_unk138_el {
-    unsigned char unk00[0x8];  // 00  src: SHAPE (embedded object: address only)
+    unsigned char doorHandles[0x8];  // 00  src: SHAPE (embedded object: address only); name src: GUESS (low)
     unsigned char _pad_8[0x4];
 };
 static_assert(sizeof(Struct_14081f240_unk138_el) == 0xC, "Struct_14081f240_unk138_el layout");
@@ -174,7 +174,7 @@ struct Struct_14081f240_self {
     unsigned char _pad_0[0x138];
     Struct_14081f240_unk138_el* searchTeleportDoors;  // 138
     unsigned char _pad_140[0x8];
-    unsigned int unk148;  // 148
+    unsigned int doorCount;  // 148  src: GUESS (medium)
     unsigned char _pad_14C[0x4];
 };
 static_assert(sizeof(Struct_14081f240_self) == 0x150, "Struct_14081f240_self layout");
@@ -417,11 +417,11 @@ struct HandleGuard_14081f240 {
 Struct_14081f450* CombatGroup::GetCombatSearchDoor(TESObjectREFR* ref /* src: GUESS (high) */) {
     SKD_FN(14081f240);
     Struct_14081f240_self* self = (Struct_14081f240_self*)this;
-    for (u32 idx = 0; idx < (u32)self->unk148; ++idx) {  // src: GUESS (medium)
+    for (u32 idx = 0; idx < (u32)self->doorCount; ++idx) {  // src: GUESS (medium)
         Struct_14081f240_unk138_el* entries = self->searchTeleportDoors;
-        Struct_14081f240_record* record = (Struct_14081f240_record*)entries[idx].unk00;  // src: GUESS (medium)
+        Struct_14081f240_record* record = (Struct_14081f240_record*)entries[idx].doorHandles;  // src: GUESS (medium)
         HandleGuard_14081f240 handleA(record);  // src: GUESS (medium)
-        HandleGuard_14081f240 handleB(&record->unk04);  // src: GUESS (medium)
+        HandleGuard_14081f240 handleB(&record->secondDoorHandle);  // src: GUESS (medium)
         if (handleA.ref.p == ((char*)ref) || handleB.ref.p == (char*)ref) return (Struct_14081f450*)record;
     }
     return nullptr;

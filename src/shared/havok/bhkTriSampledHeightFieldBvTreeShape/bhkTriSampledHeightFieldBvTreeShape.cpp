@@ -71,11 +71,11 @@ namespace {
 // Struct_1410937f0_srcBytes: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
 struct Struct_1410937f0_srcBytes {
     unsigned char _pad_0[0x10];
-    unsigned char unk10[0x30];          // 10
+    unsigned char shapeInfo[0x30];          // 10  src: GUESS (low)
     unsigned long long unk40;           // 40
     float unk48;                        // 48
     unsigned char _pad_4C[0x4];
-    char unk50;  // 50
+    char isWeldingEnabled;  // 50  src: GUESS (medium)
     unsigned char _pad_51[0x7];
 };
 static_assert(sizeof(Struct_1410937f0_srcBytes) == 0x58, "Struct_1410937f0_srcBytes layout");
@@ -355,7 +355,7 @@ void** bhkTriSampledHeightFieldBvTreeShape::Init(void* src /* src: GUESS (medium
     unsigned int savedState = tls->allocTag;  // src: GUESS (low)
     tls->allocTag = 0x35;
     ShapeBuf buf;  // src: GUESS (medium)
-    hkpSampledHeightFieldShape_ctor(&buf, &srcBytes->unk10, 2);
+    hkpSampledHeightFieldShape_ctor(&buf, &srcBytes->shapeInfo, 2);
     buf.vt = hkBSHeightFieldShape_vftable;
     buf.v19 = srcBytes->unk40;
     buf.v20 = (float)buf.v18 - kFloat_1_copy10;
@@ -379,7 +379,7 @@ void** bhkTriSampledHeightFieldBvTreeShape::Init(void* src /* src: GUESS (medium
     bvTreeBlock->memSizeAndFlags = 0x50;
     hkReferencedObject* shapeC = (hkReferencedObject*)hkpTriSampledHeightFieldBvTreeShape_ctor(bvTreeBlock, (char*)shapeB, 0);  // src: GUESS (low)
 
-    if (srcBytes->unk50)
+    if (srcBytes->isWeldingEnabled)
         hkpMeshWeldingUtility_computeWeldingInfo(shapeB, shapeC, 0, 1, 0);
 
     this->SetReferencedObject(shapeC);

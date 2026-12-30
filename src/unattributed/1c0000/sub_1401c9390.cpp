@@ -15,7 +15,7 @@ namespace {
 // Struct_1401c9390_dst: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_1401c9390_dst {
     unsigned char _pad_0[0x108];
-    Struct_1401c9390_dst* unk108;       // 108
+    Struct_1401c9390_dst* buffer;       // 108  src: GUESS (medium)
     unsigned short newlen;              // 110  src: GUESS (low)
     unsigned short capacity;              // 112  src: GUESS (medium)
     unsigned char _pad_114[0x4];
@@ -45,12 +45,12 @@ extern "C" int sub_1401c9390(Struct_1401c9390_dst* self0 /* src: GUESS (low) */,
     if (cap < need) {
         // Not enough room: fall back to the inline buffer and truncate.
         cap = 0x104;
-        self->unk108 = self;
+        self->buffer = self;
         self->capacity = cap;
         dst = (char*)self;
         need = need > 0x104 ? 0x104 : need;
     } else {
-        dst = (char*)self->unk108;
+        dst = (char*)self->buffer;
     }
     u64 cnt = (unsigned)len < need ? (len & 0xffffffff) : (unsigned)(need - 1);  // src: GUESS (medium) copied length
     if (dst) {
@@ -63,7 +63,7 @@ extern "C" int sub_1401c9390(Struct_1401c9390_dst* self0 /* src: GUESS (low) */,
                 crt_memmove_s_0c1d0(dst, cap, buf, (unsigned)cnt);
             else if (dst != buf)
                 crt_memcpy_s_0c240(dst, cap, buf, (unsigned)cnt);
-            *(char*)((unsigned long long)cnt + (unsigned long long)self->unk108) = 0;
+            *(char*)((unsigned long long)cnt + (unsigned long long)self->buffer) = 0;
             newlen = 0xffff;
             if ((unsigned)cnt < 0x10000) newlen = cnt;
         }

@@ -10,7 +10,7 @@ namespace {
 // Struct_140be0cf0_v15: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_140be0cf0_v15 {
     unsigned char _pad_0[0x88];
-    unsigned long long unk88;  // 88
+    unsigned long long graphData;  // 88  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_140be0cf0_v15) == 0x90, "Struct_140be0cf0_v15 layout");
 }
@@ -19,7 +19,7 @@ namespace {
 // Struct_140be0cf0_v16: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_140be0cf0_v16 {
     unsigned char _pad_0[0x78];
-    unsigned long long unk78;  // 78
+    unsigned long long stringData;  // 78  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_140be0cf0_v16) == 0x80, "Struct_140be0cf0_v16 layout");
 }
@@ -28,8 +28,8 @@ namespace {
 // Struct_140be0cf0_v17: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
 struct Struct_140be0cf0_v17 {
     unsigned char _pad_0[0x10];
-    void* unk10;                        // 10
-    int unk18;                          // 18
+    void* eventNames;                        // 10  src: GUESS (low)
+    int eventNameCount;                          // 18  src: GUESS (low)
     unsigned char _pad_1C[0x4];
 };
 static_assert(sizeof(Struct_140be0cf0_v17) == 0x20, "Struct_140be0cf0_v17 layout");
@@ -139,13 +139,13 @@ extern "C" bool sub_140be0cf0(long long path /* src: GUESS (medium) */, long lon
         for (uint32_t index = 0; index < i; ++index) {
             Struct_140be0cf0_v15* loadedResource = (Struct_140be0cf0_v15*)scrap.arr.data[index];
             if (loadedResource) {
-                Struct_140be0cf0_v16* unk88 = (Struct_140be0cf0_v16*)loadedResource->unk88;
+                Struct_140be0cf0_v16* unk88 = (Struct_140be0cf0_v16*)loadedResource->graphData;
                 if (unk88) {
-                    Struct_140be0cf0_v17* unk78 = (Struct_140be0cf0_v17*)unk88->unk78;
+                    Struct_140be0cf0_v17* unk78 = (Struct_140be0cf0_v17*)unk88->stringData;
                     if (unk78) {
                         uint64_t dummy = 0;
                         (void)dummy;
-                        char* linked = hkbSymbolLinker_link(linker, (unsigned long long*)unk78->unk10, unk78->unk18);
+                        char* linked = hkbSymbolLinker_link(linker, (unsigned long long*)unk78->eventNames, unk78->eventNameCount);
                         if (linked) {
                             hkReferencedObject_RemoveReference((RefObj*)linked);
                         }

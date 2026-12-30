@@ -18,7 +18,7 @@ namespace {
 // Struct_141422f40_d: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_141422f40_d {
     unsigned char _pad_0[0x4B8];
-    unsigned long long unk4B8;  // 4B8
+    unsigned long long userKey;  // 4B8  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_141422f40_d) == 0x4C0, "Struct_141422f40_d layout");
 }
@@ -27,7 +27,7 @@ namespace {
 // Struct_141422f40_v12: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_141422f40_v12 {
     unsigned char _pad_0[0x1A70];
-    unsigned long long unk1A70;  // 1A70
+    unsigned long long client;  // 1A70  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_141422f40_v12) == 0x1A78, "Struct_141422f40_v12 layout");
 }
@@ -81,7 +81,7 @@ extern "C" char* sub_141422f40(char* object /* src: GUESS (low) */, unsigned lon
     } else {
         Fn16 callbackCopy;
         (*(void (**)(void*, void*))vt->unk18)(callback, &callbackCopy);
-        ((Struct_141422f40_d*)callbackCopy.d)->unk4B8 = key;
+        ((Struct_141422f40_d*)callbackCopy.d)->userKey = key;
         Sp registryEntry;
         bnet_UserRegistry_Find((Out*)&registryEntry, key);
         if (DAT_14335a1c0 == registryEntry.lo) {
@@ -104,7 +104,7 @@ extern "C" char* sub_141422f40(char* object /* src: GUESS (low) */, unsigned lon
             h.f = bnet_DeleteObject_22b50;
             bnet_Operation_dtor_03f90((void**)requestHolder);
             Struct_141422f40_v12* globalContext = (Struct_141422f40_v12*)bnet_GetGlobalContext();
-            bnet_Client_QueueTask_22c30(globalContext->unk1A70, object, &h.d);
+            bnet_Client_QueueTask_22c30(globalContext->client, object, &h.d);
             if (h.f)
                 h.f(h.d);
             release_ctl(registryEntry.hi);

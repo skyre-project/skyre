@@ -175,7 +175,7 @@ namespace {
 // Struct_140339730_pkg: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_140339730_pkg {
     unsigned char _pad_0[0xF8];
-    void* unkF8;  // F8
+    void* currentProcess;  // F8  src: GUESS (low) (field of Actor)
 };
 static_assert(sizeof(Struct_140339730_pkg) == 0x100, "Struct_140339730_pkg layout");
 }
@@ -1237,8 +1237,8 @@ char Script::GetAggroRadiusViolatedConditionFunction(TESObjectREFR* package /* s
             pkg = (TESPackage*)package;
         if (pkg) {
             // 0xF8 is past the end of the flattened TESPackage layout, so raw offsets are kept
-            if (((Struct_140339730_pkg*)pkg)->unkF8 && AIProcess_GetRunOncePackage(((Struct_140339730_pkg*)pkg)->unkF8) &&
-                *((char*)AIProcess_GetRunOncePackage(((Struct_140339730_pkg*)pkg)->unkF8) + 0x24) == 0xe) {
+            if (((Struct_140339730_pkg*)pkg)->currentProcess && AIProcess_GetRunOncePackage(((Struct_140339730_pkg*)pkg)->currentProcess) &&
+                *((char*)AIProcess_GetRunOncePackage(((Struct_140339730_pkg*)pkg)->currentProcess) + 0x24) == 0xe) {
                 *outValue = 1.0;
             }
             // TLS-gated debug logging

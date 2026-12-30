@@ -7,9 +7,9 @@ namespace {
 // Struct_1407a1b80_rec: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_1407a1b80_rec {
     unsigned char _pad_0[0x8];
-    void* unk08;  // 08
+    void* entries;  // 08  src: GUESS (medium)
     unsigned char _pad_10[0x30];
-    unsigned int unk40;  // 40
+    unsigned int count;  // 40  src: GUESS (medium)
     unsigned char _pad_44[0x4];
 };
 static_assert(sizeof(Struct_1407a1b80_rec) == 0x48, "Struct_1407a1b80_rec layout");
@@ -20,12 +20,12 @@ extern "C" void BSFixedString_Release(void* str);  // 140eb1100
 extern "C" void sub_1407a1b80(Struct_1407a1b80_rec* rec /* src: GUESS (medium) */) {
     try {
         int flags = *(int*)rec;  // src: GUESS (medium) sign bit selects inline vs heap storage
-        void** inlineBuf = &rec->unk08;  // src: GUESS (medium) storage slot at +0x8
+        void** inlineBuf = &rec->entries;  // src: GUESS (medium) storage slot at +0x8
         void** elems = inlineBuf;  // src: GUESS (medium) element base pointer
         void* dataPtr = inlineBuf;  // src: GUESS (medium) current data pointer
         if (flags >= 0)
             dataPtr = *inlineBuf;
-        unsigned* count = &rec->unk40;  // src: GUESS (medium) element count at +0x40
+        unsigned* count = &rec->count;  // src: GUESS (medium) element count at +0x40
         if (dataPtr) {
             if (flags >= 0)
                 elems = (void**)*inlineBuf;
@@ -44,5 +44,5 @@ extern "C" void sub_1407a1b80(Struct_1407a1b80_rec* rec /* src: GUESS (medium) *
     } catch (...) {
         throw;
     }
-    BSTArrayBase_dtor_e0ca0(&rec->unk40);
+    BSTArrayBase_dtor_e0ca0(&rec->count);
 }

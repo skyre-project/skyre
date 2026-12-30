@@ -8,32 +8,32 @@ namespace {
 // Struct_141370860_text: the object the owner points to at 0x23028; src: SHAPE (class not known)
 struct Struct_141370860_text {
     unsigned char _pad_0[0xAC0];
-    char unkAC0[0x8];                   // AC0  text record, only its address is passed on here
-    unsigned long long unkAC8;          // AC8  zero until the text is set
-    unsigned char unkAD0;               // AD0  flag, cleared on the first set
+    char text[0x8];                   // AC0  text record, only its address is passed on here  src: GUESS (medium)
+    unsigned long long textLength;          // AC8  zero until the text is set  src: GUESS (medium)
+    unsigned char firstChar;               // AD0  flag, cleared on the first set  src: GUESS (low)
     unsigned char _pad_AD1[0x7];
 };
 static_assert(sizeof(Struct_141370860_text) == 0xAD8, "Struct_141370860_text layout");
-static_assert(offsetof(Struct_141370860_text, unkAC0) == 0xAC0, "unkAC0");
-static_assert(offsetof(Struct_141370860_text, unkAC8) == 0xAC8, "unkAC8");
-static_assert(offsetof(Struct_141370860_text, unkAD0) == 0xAD0, "unkAD0");
+static_assert(offsetof(Struct_141370860_text, text) == 0xAC0, "unkAC0");
+static_assert(offsetof(Struct_141370860_text, textLength) == 0xAC8, "unkAC8");
+static_assert(offsetof(Struct_141370860_text, firstChar) == 0xAD0, "unkAD0");
 
 // Struct_141370860_owner: the object this function is given; only the record pointer is used; src: SHAPE (class not known)
 struct Struct_141370860_owner {
     unsigned char _pad_0[0x23028];
-    Struct_141370860_text* record;  // 23028  // src: GUESS (confidence: medium) (the object holding the text)
+    Struct_141370860_text* callback;  // 23028  // src: GUESS (confidence: medium) (the object holding the text)
 };
 static_assert(sizeof(Struct_141370860_owner) == 0x23030, "Struct_141370860_owner layout");
-static_assert(offsetof(Struct_141370860_owner, record) == 0x23028, "record");
+static_assert(offsetof(Struct_141370860_owner, callback) == 0x23028, "record");
 }
 
 extern "C" void FixedString_Append_28a50(char* self, const char* text);  // 141328a50
 
 extern "C" void sub_141370860(Struct_141370860_owner* self /* src: GUESS (high) */, const char* text /* src: GUESS (high) */) {
-    Struct_141370860_text* record = self->record;
-    if (record->unkAC8 != 0)
+    Struct_141370860_text* record = self->callback;
+    if (record->textLength != 0)
         return;
-    record->unkAC8 = 0;
-    record->unkAD0 = 0;
-    FixedString_Append_28a50(record->unkAC0, text);
+    record->textLength = 0;
+    record->firstChar = 0;
+    FixedString_Append_28a50(record->text, text);
 }

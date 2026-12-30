@@ -15,12 +15,12 @@ struct Opaque_140210d70_dst;
 namespace {
 // Struct_140210d70_root: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
 struct Struct_140210d70_root {
-    long long unk00;  // 00
+    long long firstKey;  // 00  src: GUESS (medium)
     unsigned char _pad_8[0x1E8];
     long long auxValue;                   // 1F0  src: GUESS (low)
-    long long unk1F8;                   // 1F8
+    long long rightChild;                   // 1F8  src: GUESS (medium)
     unsigned char _pad_200[0x1FC];
-    unsigned int unk3FC;  // 3FC
+    unsigned int keyCount;  // 3FC  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_140210d70_root) == 0x400, "Struct_140210d70_root layout");
 }
@@ -52,10 +52,10 @@ extern "C" long long sub_140210d70(DirTreeNode* tree /* src: GUESS (medium) */,
         returnValue = *key;
         Struct_140210d70_root* root = (Struct_140210d70_root*)tree->data;  // src: GUESS (medium) -- new root node
         s64 auxValue = aux;  // src: GUESS (medium) -- second child pointer copied out of the allocator slot
-        root->unk00 = *key;
+        root->firstKey = *key;
         root->auxValue = auxValue;
-        root->unk1F8 = child;
-        root->unk3FC = 1;  // one separator, leaf bit clear
+        root->rightChild = child;
+        root->keyCount = 1;  // one separator, leaf bit clear
         ++tree->count;  // tree level count
     }
     return returnValue;  // src: GUESS (low)

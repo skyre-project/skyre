@@ -88,7 +88,7 @@ struct Struct_140894dc0_request {
     unsigned char _pad_134[0x4];
     void* targetLocationSearch;                       // 138  src: GUESS (medium)
     void* unk140;                       // 140
-    void* unk148;                       // 148
+    void* flankingData;                       // 148  src: GUESS (medium)
     unsigned char searchPolicy[0x8];          // 150  src: SHAPE (embedded object: address only); name src: GUESS (medium)
 };
 static_assert(sizeof(Struct_140894dc0_request) == 0x158, "Struct_140894dc0_request layout");
@@ -329,11 +329,11 @@ long long CombatPathT_Generic_Flank_Flank_Ref::CreateCombatPathingRequest_140894
             _InterlockedIncrement((volatile long*)&ref60->refCount);
         request->targetLocationSearch = ref60;
         request->unk140 = (void*)this->unk68;
-        request->unk148 = (void*)this->flankingData;
+        request->flankingData = (void*)this->flankingData;
         ref70 = (Struct_140894dc0_ref70*)*(char**)&this->flankingData;
         if (ref70)
             _InterlockedIncrement((volatile long*)&ref70->refCount);
-        request->unk148 = ref70;
+        request->flankingData = ref70;
         CombatPathingSearchPolicyFlank_ctor(&request->searchPolicy, &this->searchPolicy);
     } else {
         request = 0;

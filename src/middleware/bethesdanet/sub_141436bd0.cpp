@@ -22,7 +22,7 @@ static_assert(sizeof(Struct_141436bd0_owner) == 0x2C8, "Struct_141436bd0_owner l
 // Struct_141436bd0_context: the object the function is called on; src: SHAPE (fields as this function uses them; unk<offset>)
 struct Struct_141436bd0_context {
     unsigned char _pad_0[0x23028];
-    Struct_141436bd0_owner* owner;  // 23028
+    Struct_141436bd0_owner* callback;  // 23028  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_141436bd0_context) == 0x23030, "Struct_141436bd0_context layout");
 
@@ -36,7 +36,7 @@ __forceinline void ClearText(Struct_141436bd0_text* text) {
 extern "C" void FixedString_Append_28a50(char* self, const char* text);  // 141328a50
 
 extern "C" void sub_141436bd0(Struct_141436bd0_context* self /* src: GUESS (high) */, const char* text /* src: GUESS (high) */) {
-    Struct_141436bd0_owner* owner = self->owner;
+    Struct_141436bd0_owner* owner = self->callback;
     if (owner->text.length != 0)
         return;
     ClearText(&owner->text);

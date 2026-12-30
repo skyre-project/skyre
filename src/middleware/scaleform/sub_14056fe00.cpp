@@ -7,8 +7,8 @@ namespace {
 // Struct_14056fe00_a1: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_14056fe00_a1 {
     unsigned char _pad_0[0x50];
-    unsigned char unk50[0x30];          // 50  src: SHAPE (embedded object: address only)
-    unsigned char unk80[0x7E];          // 80  src: SHAPE (embedded object: address only)
+    unsigned char titleValue[0x30];          // 50  src: SHAPE (embedded object: address only); name src: GUESS (medium)
+    unsigned char footerValue[0x7E];          // 80  src: SHAPE (embedded object: address only); name src: GUESS (medium)
     char unkFE;                         // FE
 };
 static_assert(sizeof(Struct_14056fe00_a1) == 0xFF, "Struct_14056fe00_a1 layout");
@@ -28,9 +28,9 @@ extern "C" long long sub_14056fe00(Struct_14056ffd0* object /* src: GUESS (low) 
     if (unk48)
         (*(void (**)(void*))(*(char**)unk48 + 0x228))(unk48);
     object->movieView = (void*)*moviePtr;
-    GFxValue_assign((long long*)((Struct_14056fe00_a1*)object)->unk50, titleArg);
+    GFxValue_assign((long long*)((Struct_14056fe00_a1*)object)->titleValue, titleArg);
     GFxValue_assign((long long*)&object->menuObjectInterface, bodyArg);
-    GFxValue_assign((long long*)((Struct_14056fe00_a1*)object)->unk80, footerArg);
+    GFxValue_assign((long long*)((Struct_14056fe00_a1*)object)->footerValue, footerArg);
     (((Struct_14056fe00_a1*)object)->unkFE) = 0;
     object->unk158 = 0;
     long long result = ContentMenu_ShowSpinner(object, "$Initializing...");

@@ -42,9 +42,9 @@ namespace {
 // Struct_14044dc70_record: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_14044dc70_record {
     unsigned char _pad_0[0x20];
-    unsigned char unk20[0x8];           // 20  src: SHAPE (embedded object: address only)
-    unsigned char unk28[0x18];          // 28  src: SHAPE (embedded object: address only)
-    long long unk40;                    // 40
+    unsigned char refBase[0x8];           // 20  src: SHAPE (embedded object: address only); name src: GUESS (low)
+    unsigned char refCount[0x18];          // 28  src: SHAPE (embedded object: address only); name src: GUESS (medium)
+    long long baseObject;                    // 40  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_14044dc70_record) == 0x48, "Struct_14044dc70_record layout");
 }
@@ -187,9 +187,9 @@ __int64 BGSPackageDataRefOLD::GetAcquireType() {
         throw;
     }
     if (record) {
-        payload = record->unk40;
-        char* refSubobj = (char*)&record->unk20;  // src: GUESS (low)
-        long old = _InterlockedExchangeAdd((volatile long*)&record->unk28, -1);
+        payload = record->baseObject;
+        char* refSubobj = (char*)&record->refBase;  // src: GUESS (low)
+        long old = _InterlockedExchangeAdd((volatile long*)&record->refCount, -1);
         unsigned prevCount = old - 1;  // src: GUESS (medium)
         // Low 10 bits zero: the refcount is released on this pass.
         if ((prevCount & 0x3ff) == 0)

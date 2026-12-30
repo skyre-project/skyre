@@ -15,7 +15,7 @@ namespace {
 // Struct_14035f190_npcBase: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_14035f190_npcBase {
     unsigned char _pad_0[0x30];
-    unsigned char unk30[0x8];  // 30  src: SHAPE (embedded object: address only)
+    unsigned char actorBaseData[0x8];  // 30  src: SHAPE (embedded object: address only); name src: GUESS (medium)
 };
 static_assert(sizeof(Struct_14035f190_npcBase) == 0x38, "Struct_14035f190_npcBase layout");
 }
@@ -24,7 +24,7 @@ namespace {
 // Struct_14035f190_otherData: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_14035f190_otherData {
     unsigned char _pad_0[0x30];
-    unsigned char unk30[0x8];  // 30  src: SHAPE (embedded object: address only)
+    unsigned char actorBaseData[0x8];  // 30  src: SHAPE (embedded object: address only); name src: GUESS (medium)
 };
 static_assert(sizeof(Struct_14035f190_otherData) == 0x38, "Struct_14035f190_otherData layout");
 }
@@ -33,7 +33,7 @@ namespace {
 // Struct_14035f190_otherBase: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_14035f190_otherBase {
     unsigned char _pad_0[0x1C0];
-    char* unk1C0;  // 1C0
+    char* npcClass;  // 1C0  src: GUESS (low) (field of TESNPC)
 };
 static_assert(sizeof(Struct_14035f190_otherBase) == 0x1C8, "Struct_14035f190_otherBase layout");
 }
@@ -42,7 +42,7 @@ namespace {
 // Struct_14035f190_parsedRef: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_14035f190_parsedRef {
     unsigned char _pad_0[0x40];
-    void* unk40;  // 40
+    void* baseObject;  // 40  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_14035f190_parsedRef) == 0x48, "Struct_14035f190_parsedRef layout");
 }
@@ -75,13 +75,13 @@ extern "C" char sub_14035f190(SCRIPT_PARAMETER* self /* src: GUESS (medium) */, 
             if (npc) {
                 if (parsedRef) {
                     Struct_14035f190_npcBase* npcBase = (Struct_14035f190_npcBase*)RTDynamicCast_a97da(npc->data.objectReference, 0, TESBoundObject_TypeDescriptor, TESNPC_TypeDescriptor, 0);  // src: GUESS (medium) cast of +0x40 base
-                    Struct_14035f190_otherBase* otherBase = (Struct_14035f190_otherBase*)RTDynamicCast_a97da(parsedRef->unk40, 0, TESBoundObject_TypeDescriptor, TESNPC_TypeDescriptor, 0);  // src: GUESS (medium) same cast on parsed ref
+                    Struct_14035f190_otherBase* otherBase = (Struct_14035f190_otherBase*)RTDynamicCast_a97da(parsedRef->baseObject, 0, TESBoundObject_TypeDescriptor, TESNPC_TypeDescriptor, 0);  // src: GUESS (medium) same cast on parsed ref
                     Struct_14035f190_otherData* otherData = (Struct_14035f190_otherData*)otherBase;  // src: GUESS (low)
                     if (npcBase) {
                         if (otherBase) {
-                            sub_1403bf560(npcBase, otherBase->unk1C0);
-                            short value = TESActorBaseData_func((TESActorBaseData*)&otherData->unk30);  // src: GUESS (low) returned short
-                            TESActorBaseData_SetLevel((TESActorBaseData*)&npcBase->unk30, (char*)(unsigned long long)(unsigned short)value);
+                            sub_1403bf560(npcBase, otherBase->npcClass);
+                            short value = TESActorBaseData_func((TESActorBaseData*)&otherData->actorBaseData);  // src: GUESS (low) returned short
+                            TESActorBaseData_SetLevel((TESActorBaseData*)&npcBase->actorBaseData, (char*)(unsigned long long)(unsigned short)value);
                             ((Actor*)npc)->InitValues();
                         }
                     }

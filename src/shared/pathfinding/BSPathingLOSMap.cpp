@@ -177,7 +177,7 @@ namespace {
 // Struct_141202f50_oldRef: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_141202f50_oldRef {
     unsigned char _pad_0[0x8];
-    unsigned char unk08[0x8];           // 08  src: SHAPE (embedded object: address only)
+    unsigned char refCount[0x8];           // 08  src: SHAPE (embedded object: address only); name src: GUESS (medium)
 };
 static_assert(sizeof(Struct_141202f50_oldRef) == 0x10, "Struct_141202f50_oldRef layout");
 }
@@ -185,7 +185,7 @@ namespace {
 // Struct_141202f50_newRef: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_141202f50_newRef {
     unsigned char _pad_0[0x8];
-    int unk08;                          // 08
+    int refCount;                          // 08  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_141202f50_newRef) == 0xC, "Struct_141202f50_newRef layout");
 }
@@ -199,7 +199,7 @@ static_assert(sizeof(Struct_141202f50_outRef) == 0x8, "Struct_141202f50_outRef l
 namespace {
 // Struct_141202f50_e: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
 struct Struct_141202f50_e {
-    unsigned int unk00;                 // 00
+    unsigned int key;                 // 00  src: GUESS (medium)
     unsigned int matchOffset;                 // 04  src: GUESS (low)
     void* next;                        // 08  src: GUESS (medium)
 };
@@ -388,7 +388,7 @@ char BSPathingLOSMap::GetUnseenNavMeshAndTriangle(void* outRef__p, unsigned shor
           Struct_141202f50_e* e = (Struct_141202f50_e*)(tbl + bucket * 0x10);  // src: GUESS (medium)
           if (!e->next) break;
           // Walk the collision chain (next pointer at +8) until the key matches or the chain ends.
-          while (e->unk00 != key) {
+          while (e->key != key) {
             e = (Struct_141202f50_e*)e->next;
             if ((char*)e == (char*)self->navMeshToOffsetMap.sentinel) goto next;
           }
@@ -402,10 +402,10 @@ char BSPathingLOSMap::GetUnseenNavMeshAndTriangle(void* outRef__p, unsigned shor
           void* oldRef = outRef->ptr;  // src: GUESS (medium)
           if (newRef != oldRef) {
             // Take a ref on the new object before releasing the old one.
-            if (newRef) _InterlockedIncrement((volatile long*)&newRef->unk08);
+            if (newRef) _InterlockedIncrement((volatile long*)&newRef->refCount);
             outRef->ptr = newRef;
             if (oldRef) {
-              if (_InterlockedExchangeAdd((volatile long*)((Struct_141202f50_oldRef*)oldRef)->unk08, -1) == 1)
+              if (_InterlockedExchangeAdd((volatile long*)((Struct_141202f50_oldRef*)oldRef)->refCount, -1) == 1)
                 ((PolymorphicObject*)oldRef)->DeletingDtor(1);
             }
           }

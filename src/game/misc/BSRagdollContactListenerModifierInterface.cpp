@@ -17,9 +17,9 @@ namespace {
 // Struct_1407dc990_base: the fields this code uses; src: SHAPE (3 accesses, class not known)
 struct Struct_1407dc990_base {
     unsigned char _pad_0[0x50];
-    void* unk50;  // 50
+    void* modifier;  // 50  src: GUESS (medium)
     unsigned char _pad_58[0x8];
-    signed char unk60;  // 60
+    signed char isAttach;  // 60  src: GUESS (medium)
 };
 }
 struct BSIRagdollContactListenerModifierSingleton;
@@ -162,10 +162,10 @@ void BSRagdollContactListenerModifierInterface::ProcessQueue() {
             cur.mode = 2;
         }
         char* base = tableBase();  // src: GUESS (medium)
-        if (((Struct_1407dc990_base*)((char*)base + entryOff))->unk60) {
-            BSRagdollContactListenerModifier_attachListener(((Struct_1407dc990_base*)((char*)base + entryOff))->unk50, base + entryOff);
+        if (((Struct_1407dc990_base*)((char*)base + entryOff))->isAttach) {
+            BSRagdollContactListenerModifier_attachListener(((Struct_1407dc990_base*)((char*)base + entryOff))->modifier, base + entryOff);
         } else {
-            BSRagdollContactListenerModifier_detachListener((BSRagdollContactListenerModifier*)((Struct_1407dc990_base*)((char*)base + entryOff))->unk50);
+            BSRagdollContactListenerModifier_detachListener((BSRagdollContactListenerModifier*)((Struct_1407dc990_base*)((char*)base + entryOff))->modifier);
         }
     }
     sub_1407dcff0(&g_BSRagdollContactListenerModifierInterface_data, true);

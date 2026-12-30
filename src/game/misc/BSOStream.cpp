@@ -39,7 +39,7 @@ namespace {
 // Struct_140fe4af0_obj: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_140fe4af0_obj {
     unsigned char _pad_0[0x10];
-    unsigned char unk10[0x8];  // 10  src: SHAPE (embedded object: address only)
+    unsigned char refCount[0x8];  // 10  src: SHAPE (embedded object: address only); name src: GUESS (medium)
 };
 static_assert(sizeof(Struct_140fe4af0_obj) == 0x18, "Struct_140fe4af0_obj layout");
 }
@@ -48,7 +48,7 @@ namespace {
 // Struct_140fe4e90_refObj: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_140fe4e90_refObj {
     unsigned char _pad_0[0x10];
-    unsigned char unk10[0x8];  // 10  src: SHAPE (embedded object: address only)
+    unsigned char refCount[0x8];  // 10  src: SHAPE (embedded object: address only); name src: GUESS (medium)
 };
 static_assert(sizeof(Struct_140fe4e90_refObj) == 0x18, "Struct_140fe4e90_refObj layout");
 }
@@ -197,12 +197,12 @@ long long BSOStream::Destruct() {
     (*(void**)this) = BSOStream_vftable;
     Struct_140fe4af0_obj* obj = (Struct_140fe4af0_obj*)this->stream;  // src: GUESS (medium) owned object at +8
     if (obj) {
-        _m_prefetchw(&obj->unk10);
+        _m_prefetchw(&obj->refCount);
         long observed;  // src: GUESS (medium) CAS loop value
         // Lock-free clear of bits 1-3 of the refcount-like field at +0x10.
         do {
-            observed = *(volatile long*)&obj->unk10;
-        } while (observed != _InterlockedCompareExchange((volatile long*)&obj->unk10, observed & 0xFFFFFFF1, observed));
+            observed = *(volatile long*)&obj->refCount;
+        } while (observed != _InterlockedCompareExchange((volatile long*)&obj->refCount, observed & 0xFFFFFFF1, observed));
         (*(void (**)(void*))(*(char**)obj + 0x10))(obj);
     }
     return BSTIOStream_TOStream_BSIOStreamTraits_dtor(this);
@@ -214,12 +214,12 @@ BSOStream* BSOStream::DeletingDtor(unsigned int flags /* src: GUESS (medium) */)
     (*(void**)this) = BSOStream_vftable;
     Struct_140fe4e90_refObj* refObj = (Struct_140fe4e90_refObj*)this->stream;  // src: GUESS (medium) refcounted member at +0x8
     if (refObj) {
-        _m_prefetchw(&refObj->unk10);
+        _m_prefetchw(&refObj->refCount);
         long refCount;  // src: GUESS (medium) refcount field at +0x10 of refObj
         // Atomically clear low bits of the refcount field before releasing.
         do {
-            refCount = *(volatile long*)&refObj->unk10;
-        } while (refCount != _InterlockedCompareExchange((volatile long*)&refObj->unk10, refCount & 0xFFFFFFF1, refCount));
+            refCount = *(volatile long*)&refObj->refCount;
+        } while (refCount != _InterlockedCompareExchange((volatile long*)&refObj->refCount, refCount & 0xFFFFFFF1, refCount));
         (*(void (**)(void*))(*(char**)refObj + 0x10))(refObj);
     }
     BSTIOStream_TOStream_BSIOStreamTraits_dtor(this);

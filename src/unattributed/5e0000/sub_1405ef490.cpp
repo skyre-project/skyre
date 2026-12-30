@@ -15,14 +15,14 @@ namespace {
 // Struct_1405ef490_dialogueA: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_1405ef490_dialogueA {
     unsigned char _pad_0[0x50];
-    Struct_1405ef490_dialogueA_unk50* unk50;  // 50
+    Struct_1405ef490_dialogueA_unk50* priorityOwner;  // 50  src: GUESS (low)
 };
 static_assert(sizeof(Struct_1405ef490_dialogueA) == 0x58, "Struct_1405ef490_dialogueA layout");
 }
 
 extern "C" int sub_1405ef490(Struct_1405ef490_dialogueA* dialogueA /* src: GUESS (high) */, Struct_1405ef490_dialogueA* dialogueB /* src: GUESS (high) */) {
-    unsigned char priorityA = dialogueA->unk50->unk37;  // src: GUESS (medium)
-    unsigned char priorityB = dialogueB->unk50->unk37;  // src: GUESS (medium)
+    unsigned char priorityA = dialogueA->priorityOwner->unk37;  // src: GUESS (medium)
+    unsigned char priorityB = dialogueB->priorityOwner->unk37;  // src: GUESS (medium)
     if (priorityA > priorityB)
         return -1;
     return priorityA < priorityB;

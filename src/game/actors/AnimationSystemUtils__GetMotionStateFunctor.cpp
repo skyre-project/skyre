@@ -5,7 +5,7 @@
 namespace {
 // Struct_140549320_handle: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_140549320_handle {
-    void* unk00;  // 00
+    void* graph;  // 00  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_140549320_handle) == 0x8, "Struct_140549320_handle layout");
 }
@@ -19,6 +19,6 @@ void AnimationSystemUtils__GetMotionStateFunctor::sub_140549320(void* aspGraph__
     SKD_FN(140549320);
     AnimationSystemUtils__GetMotionStateFunctor* self /* src: GUESS (medium) */ = this;
     Struct_140549320_handle* aspGraph /* name src: FO4_PDB */ = (Struct_140549320_handle*)aspGraph__p;
-    if (aspGraph->unk00)
-        self->successful = sub_140bd0560(aspGraph->unk00, self->unk00);  // result stored at +8
+    if (aspGraph->graph)
+        self->successful = sub_140bd0560(aspGraph->graph, self->unk00);  // result stored at +8
 }

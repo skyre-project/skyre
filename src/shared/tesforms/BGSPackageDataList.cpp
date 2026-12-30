@@ -27,21 +27,21 @@ namespace {
 // Struct_14044b5a0_unk00: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_14044b5a0_unk00 {
     unsigned char _pad_0[0x2A08];
-    int unk2A08;  // 2A08
+    int initThreadEpoch;  // 2A08  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_14044b5a0_unk00) == 0x2A0C, "Struct_14044b5a0_unk00 layout");
 }
 namespace {
 // Struct_14044b5a0_tlsPtr: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_14044b5a0_tlsPtr {
-    Struct_14044b5a0_unk00* unk00;  // 00
+    Struct_14044b5a0_unk00* tlsBlock;  // 00  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_14044b5a0_tlsPtr) == 0x8, "Struct_14044b5a0_tlsPtr layout");
 }
 namespace {
 // Struct_14044b5a0_entry: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
 struct Struct_14044b5a0_entry {
-    unsigned long long unk00;           // 00
+    unsigned long long key;           // 00  src: GUESS (medium)
     unsigned long long fac;           // 08  src: GUESS (low)
     Struct_14044b5a0_entry* next;      // 10  src: GUESS (medium)
 };
@@ -315,7 +315,7 @@ void BGSPackageDataList::Load(TESFile* file /* src: GUESS (medium) */, unsigned 
 
                 FixedStringScope fs((const char*)vec1.arr.data);
 
-                if (BSTSingletonImplicit_BSTFactoryManager_BSFixedString_IBSTCreator_IPackageData_25_guard > tlsPtr->unk00->unk2A08) {
+                if (BSTSingletonImplicit_BSTFactoryManager_BSFixedString_IBSTCreator_IPackageData_25_guard > tlsPtr->tlsBlock->initThreadEpoch) {
                     crt_Init_thread_header(&BSTSingletonImplicit_BSTFactoryManager_BSFixedString_IBSTCreator_IPackageData_25_guard);
                     if (BSTSingletonImplicit_BSTFactoryManager_BSFixedString_IBSTCreator_IPackageData_25_guard == -1) {
                         memset(BSTSingletonImplicit_BSTFactoryManager_BSFixedString_IBSTCreator_IPackageData_25_static_data_2, 0, 0x1820);
@@ -333,7 +333,7 @@ void BGSPackageDataList::Load(TESFile* file /* src: GUESS (medium) */, unsigned 
                 if (BSTSingletonImplicit_BSTFactoryManager_BSFixedString_IBSTCreator_IPackageData_25_static_ptr) {
                     Struct_14044b5a0_entry* entry = &((Struct_14044b5a0_entry*)BSTSingletonImplicit_BSTFactoryManager_BSFixedString_IBSTCreator_IPackageData_25_static_ptr)[(hash & ((unsigned int)BSTSingletonImplicit_BSTFactoryManager_BSFixedString_IBSTCreator_IPackageData_25_static_qword - 1))];
                     if (entry->next) {
-                        while ((char*)entry->unk00 != fs.str) {
+                        while ((char*)entry->key != fs.str) {
                             entry = entry->next;
                             if ((uint64_t*)entry == (uint64_t*)BSTSingletonImplicit_BSTFactoryManager_BSFixedString_IBSTCreator_IPackageData_25_static_pScatterEntry)
                                 goto next_iter;

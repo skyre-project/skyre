@@ -61,7 +61,7 @@ struct Struct_141083b50_listener {
     unsigned char _pad_0[0x430];
     long long unk430;  // 430
     unsigned char _pad_438[0xC190];
-    void* unkC5C8;  // C5C8
+    void* callbackShape;  // C5C8  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_141083b50_listener) == 0xC5D0, "Struct_141083b50_listener layout");
 }
@@ -128,7 +128,7 @@ __int64 bhkAcousticSpacePhantomCallbackShape::phantomLeaveEvent(__int64 recordAr
     if (listener)
         listener = (Struct_141083b50_listener*)listener->unk430;
     if (listener) {
-        bhkAcousticSpacePhantomCallbackShape* target = (bhkAcousticSpacePhantomCallbackShape*)listener->unkC5C8;  // src: GUESS (medium)
+        bhkAcousticSpacePhantomCallbackShape* target = (bhkAcousticSpacePhantomCallbackShape*)listener->callbackShape;  // src: GUESS (medium)
         return ((__int64 (*)(void*, void*))(*(const bhkAcousticSpacePhantomCallbackShape_vtbl**)(target))->vf8)(target, record);
     }
     return byteOffset;  // src: GUESS (low)

@@ -10,7 +10,7 @@ namespace {
 struct Struct_1416005e0_a3 {
     void* loadOrderEntry;  // 00  src: GUESS (low)
     unsigned char _pad_8[0xC];
-    int unk14;  // 14
+    int hitKind;  // 14  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_1416005e0_a3) == 0x18, "Struct_1416005e0_a3 layout");
 }
@@ -26,7 +26,7 @@ extern "C" unsigned int sub_1416005e0(LoadOrderEntry* loadOrderEntry, const floa
     if (x <= loadOrderEntry->right && x >= loadOrderEntry->left &&
         y <= loadOrderEntry->bottom && y >= loadOrderEntry->top) {
         out->loadOrderEntry = loadOrderEntry;
-        out->unk14 = loadOrderEntry->hitKind;
+        out->hitKind = loadOrderEntry->hitKind;
         return (unsigned int)(bool)(true);
     }
     return (unsigned int)(bool)(false);

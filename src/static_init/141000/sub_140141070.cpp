@@ -4,10 +4,10 @@
 namespace {
 // Struct_140141070_p: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_140141070_p {
-    void* unk00;                        // 00
+    void* buffer;                        // 00  src: GUESS (medium)
     unsigned char _pad_8[0x8];
-    unsigned long long unk10;           // 10
-    unsigned long long unk18;           // 18
+    unsigned long long length;           // 10  src: GUESS (medium)
+    unsigned long long capacity;           // 18  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_140141070_p) == 0x20, "Struct_140141070_p layout");
 }
@@ -20,8 +20,8 @@ extern "C" bool sub_140141070(void* Buf1, const char* rhs /* src: GUESS (medium)
     } while (rhs[index]);
     Struct_140141070_p* p = (Struct_140141070_p*)Buf1;
     void* unk00 = Buf1;
-    if (p->unk18 >= 0x10u)
-        unk00 = p->unk00;
-    unsigned long long unk10 = p->unk10;
+    if (p->capacity >= 0x10u)
+        unk00 = p->buffer;
+    unsigned long long unk10 = p->length;
     return unk10 == index && crt_memcmp(unk00, rhs, unk10) == 0;
 }

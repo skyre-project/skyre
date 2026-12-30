@@ -9,10 +9,10 @@
 namespace {
 // Struct_140abff50_v12: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_140abff50_v12 {
-    unsigned long long unk00;  // 00
+    unsigned long long typeNode;  // 00  src: GUESS (medium)
     unsigned char _pad_8[0x14];
-    int unk1C;                          // 1C
-    int unk20;                          // 20
+    int linkStart;                          // 1C  src: GUESS (medium)
+    int linkCount;                          // 20  src: GUESS (medium)
     unsigned char _pad_24[0x4];
 };
 static_assert(sizeof(Struct_140abff50_v12) == 0x28, "Struct_140abff50_v12 layout");
@@ -26,7 +26,7 @@ struct Struct_140abff50_v8 {
     unsigned char _pad_0[0x40];
     long long snapshotBase;  // 40  src: GUESS (low)
     unsigned char _pad_48[0x98];
-    long long unkE0;  // E0
+    long long layoutCalculator;  // E0  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_140abff50_v8) == 0xE8, "Struct_140abff50_v8 layout");
 }
@@ -65,7 +65,7 @@ extern "C" void sub_140abff50(Struct_140abff50_v8* scanSnapshot, unsigned long l
 
     hkArrayUtil_reserveMore(&hkContainerHeapAllocator_s_alloc, &stack, 8);
     stack.data[stack.size] = rootBlock;
-    long long unkE0 = curScanSnapshot->unkE0;
+    long long unkE0 = curScanSnapshot->layoutCalculator;
     stack.size = stack.size + 1;
 
     for (long long i = unkE0; stack.size > 0; unkE0 = i) {
@@ -74,13 +74,13 @@ extern "C" void sub_140abff50(Struct_140abff50_v8* scanSnapshot, unsigned long l
         stack.size = nextIdx;
         if (block) {
             hkTrackerTypeLayout* typeLayout = 0;
-            unsigned long long deref12 = block->unk00;
+            unsigned long long deref12 = block->typeNode;
             if (deref12) {
                 typeLayout = hkTrackerLayoutCalculator_getLayout(unkE0, deref12);
             }
             __int64 snapshotBase = curScanSnapshot->snapshotBase;
-            int slotIndex = block->unk20 - 1;
-            unsigned long long* base = &((unsigned long long*)snapshotBase)[block->unk1C];
+            int slotIndex = block->linkCount - 1;
+            unsigned long long* base = &((unsigned long long*)snapshotBase)[block->linkStart];
             if (slotIndex >= 0) {
                 unsigned long long* slot = base + slotIndex;
                 do {

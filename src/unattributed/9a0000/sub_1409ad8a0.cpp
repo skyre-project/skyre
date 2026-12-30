@@ -9,10 +9,10 @@ namespace {
 // Struct_1409ad8a0_self: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_1409ad8a0_self {
     unsigned char _pad_0[0x4];
-    unsigned int unk04;                 // 04
-    unsigned int unk08;                 // 08
+    unsigned int firstId;                 // 04  src: GUESS (low)
+    unsigned int secondId;                 // 08  src: GUESS (low)
     unsigned char _pad_C[0x4];
-    void* unk10;  // 10
+    void* heldRef;  // 10  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_1409ad8a0_self) == 0x18, "Struct_1409ad8a0_self layout");
 }
@@ -43,7 +43,7 @@ extern "C" bool sub_1409ad8a0(Struct_1409ad8a0_self* self /* src: GUESS (high) *
     typedef unsigned (*Fn)(char*, unsigned);
     RefGuard guard;  // src: GUESS (low)
     // Both fields must pass the sub_1409b0ce0 check, and self's +0x10 must match the held ref.
-    bool result = (char*)self->unk10 == guard.ref  // src: GUESS (medium) compare
-                  && !((Fn)BSStream_WriteUInt32)(other, self->unk04) && !((Fn)BSStream_WriteUInt32)(other, self->unk08);
+    bool result = (char*)self->heldRef == guard.ref  // src: GUESS (medium) compare
+                  && !((Fn)BSStream_WriteUInt32)(other, self->firstId) && !((Fn)BSStream_WriteUInt32)(other, self->secondId);
     return result;
 }

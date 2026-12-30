@@ -206,16 +206,16 @@ struct Opaque_14043a220_obj;
 namespace {
 // Struct_14043a110_args: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_14043a110_args {
-    void* unk00;  // 00
+    void* triShape;  // 00  src: GUESS (medium)
     unsigned char _pad_8[0x18];
-    void* unk20;  // 20
+    void* morphData;  // 20  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_14043a110_args) == 0x28, "Struct_14043a110_args layout");
 }
 namespace {
 // Struct_14043a110_value: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_14043a110_value {
-    float unk00;  // 00
+    float weight;  // 00  src: GUESS (medium)
     unsigned char _pad_4[0x4];
 };
 static_assert(sizeof(Struct_14043a110_value) == 0x8, "Struct_14043a110_value layout");
@@ -716,9 +716,9 @@ __int64 BSFaceGenNiNode::ApplyAnimationWeight(void* args__p) {
     BSFaceGenAnimationData* anim = this->animationData;  // src: GUESS (medium) animation data, layout not in headers
     if (anim->custom3.count) {
         Struct_14043a110_value* value = (Struct_14043a110_value*)*(char**)&anim->custom3.values;  // src: GUESS (low) pointer to a float
-        float f = value->unk00;  // src: GUESS (medium) weight read from value
+        float f = value->weight;  // src: GUESS (medium) weight read from value
         if (f > 0.0f && f <= 1.0f) {
-            ((void (*)(BSFaceGenMorphDataHead* self, int kind, unsigned int idx, void* p, float f))BSFaceGenMorphDataHead_ApplyMorph_38370)((BSFaceGenMorphDataHead*)args->unk20, 3, 0, args->unk00, f);
+            ((void (*)(BSFaceGenMorphDataHead* self, int kind, unsigned int idx, void* p, float f))BSFaceGenMorphDataHead_ApplyMorph_38370)((BSFaceGenMorphDataHead*)args->morphData, 3, 0, args->triShape, f);
         }
         return (__int64)value;
     }

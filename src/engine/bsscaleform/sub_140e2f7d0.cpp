@@ -19,7 +19,7 @@ static_assert(sizeof(Struct_140e2f7d0_out) == 0x68, "Struct_140e2f7d0_out layout
 namespace {
 // Struct_140e2f7d0_copied: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
 struct Struct_140e2f7d0_copied {
-    unsigned long long unk00;           // 00
+    unsigned long long highlightIterator;           // 00  src: GUESS (medium)
     unsigned long long unk08;           // 08
     unsigned long long unk10;           // 10
     unsigned long long unk18;           // 18
@@ -84,7 +84,7 @@ extern "C" Struct_140e2f7d0* sub_140e2f7d0(Struct_140e087c0* self /* src: GUESS 
         out->unk90 = 0;
         // copy the source snapshot into a local buffer first, then into the record
         Struct_140e2f7d0_copied* copied = (Struct_140e2f7d0_copied*)GFxTextHighlighter_GetPosIterator(data, buf, count, 0xFFFFFFFFFFFFFFFFull);  // src: GUESS (low)
-        out->highlightIterator = copied->unk00;
+        out->highlightIterator = copied->highlightIterator;
         out->unk20 = copied->unk08;
         out->unk28 = copied->unk10;
         out->unk30 = copied->unk18;

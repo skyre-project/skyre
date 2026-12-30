@@ -15,7 +15,7 @@ namespace {
 // Struct_1403659e0_entry_3: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_1403659e0_entry_3 {
     unsigned char _pad_0[0x30];
-    unsigned char unk30[0x8];  // 30  src: SHAPE (embedded object: address only)
+    unsigned char actorBaseData[0x8];  // 30  src: SHAPE (embedded object: address only); name src: GUESS (medium)
 };
 static_assert(sizeof(Struct_1403659e0_entry_3) == 0x38, "Struct_1403659e0_entry_3 layout");
 }
@@ -24,7 +24,7 @@ namespace {
 // Struct_1403659e0_childList: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_1403659e0_childList {
     unsigned char _pad_0[0x70];
-    unsigned char unk70[0x8];  // 70  src: SHAPE (embedded object: address only)
+    unsigned char factions[0x8];  // 70  src: SHAPE (embedded object: address only); name src: GUESS (medium)
 };
 static_assert(sizeof(Struct_1403659e0_childList) == 0x78, "Struct_1403659e0_childList layout");
 }
@@ -33,7 +33,7 @@ namespace {
 // Struct_1403659e0_entry_2: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_1403659e0_entry_2 {
     unsigned char _pad_0[0x38];
-    unsigned int unk38;  // 38
+    unsigned int actorBaseFlags;  // 38  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_1403659e0_entry_2) == 0x3C, "Struct_1403659e0_entry_2 layout");
 }
@@ -42,7 +42,7 @@ namespace {
 // Struct_1403659e0_entry: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_1403659e0_entry {
     unsigned char _pad_0[0x38];
-    unsigned int unk38;  // 38
+    unsigned int actorBaseFlags;  // 38  src: GUESS (medium)
     unsigned char _pad_3C[0x4];
 };
 static_assert(sizeof(Struct_1403659e0_entry) == 0x40, "Struct_1403659e0_entry layout");
@@ -75,7 +75,7 @@ extern "C" char sub_1403659e0(long long a1, long long a2, char* obj /* src: GUES
             ref->AddChange(0x80000000u);
             Struct_1403659e0_entry* handle = (Struct_1403659e0_entry*)Actor_GetActorBase(ref);  // src: GUESS (low)
             Struct_1403659e0_entry_2* entry = (Struct_1403659e0_entry_2*)handle;  // src: GUESS (low)
-            if (handle && ((unsigned char)(entry->unk38 >> 5) & 1)) {
+            if (handle && ((unsigned char)(entry->actorBaseFlags >> 5) & 1)) {
                 Struct_1403659e0_childList* childList = (Struct_1403659e0_childList*)ref->data.objectReference;  // src: GUESS (low)
                 // ONE 0x410 small array (retail rsp0-0x418): header arrHeader, inline storage inlineStorage (+0x8), size block g
                 // (+0x408, rsp0-0x10); sub_1401dc3e0 writes it to +0x40c
@@ -89,7 +89,7 @@ extern "C" char sub_1403659e0(long long a1, long long a2, char* obj /* src: GUES
                 int& arrHeader = arr.v15;
                 arrHeader = 0x80000000;
                 Guard17& g = arr.g;
-                FactionUtil_CopyFactionArray(&arr, &childList->unk70);
+                FactionUtil_CopyFactionArray(&arr, &childList->factions);
                 unsigned long long* storageStart = (unsigned long long*)*(unsigned long long*)&g;
                 unsigned long long(&inlineStorage)[128] = arr.v16;
                 storageStart = (unsigned long long*)inlineStorage[0];
@@ -115,7 +115,7 @@ extern "C" char sub_1403659e0(long long a1, long long a2, char* obj /* src: GUES
                     }
                     if (iterEnd == iterStart)
                         break;
-                    TESActorBaseData_SetFactionRank((TESActorBaseData*)((Struct_1403659e0_entry_3*)entry)->unk30, (TESFaction*)*iterStart++, 0xFF);
+                    TESActorBaseData_SetFactionRank((TESActorBaseData*)((Struct_1403659e0_entry_3*)entry)->actorBaseData, (TESFaction*)*iterStart++, 0xFF);
                     remaining = g.v;
                     storageStart = (unsigned long long*)inlineStorage[0];
                     headerCopy = arrHeader;

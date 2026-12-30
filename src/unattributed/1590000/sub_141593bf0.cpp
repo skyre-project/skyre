@@ -4,9 +4,9 @@ namespace {
 // Struct_141593bf0_self: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_141593bf0_self {
     unsigned char _pad_0[0x10];
-    unsigned int unk10;  // 10
+    unsigned int capacity;  // 10  src: GUESS (medium)
     unsigned char _pad_14[0x4];
-    unsigned int unk18;  // 18
+    unsigned int count;  // 18  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_141593bf0_self) == 0x1C, "Struct_141593bf0_self layout");
 }
@@ -19,12 +19,12 @@ extern "C" char sub_141593bf0(ScrapArr* self /* src: GUESS (high) */, unsigned i
     char ok = 1;  // src: GUESS (medium)
     if (!newCount)
         goto LABEL_9;
-    unsigned curCount = ((Struct_141593bf0_self*)self)->unk18;  // src: GUESS (medium)
+    unsigned curCount = ((Struct_141593bf0_self*)self)->count;  // src: GUESS (medium)
     if (newCount == curCount) {
-        ((Struct_141593bf0_self*)self)->unk18 = newCount;
+        ((Struct_141593bf0_self*)self)->count = newCount;
         return ok;  // src: GUESS (low)
     }
-    unsigned curCap = ((Struct_141593bf0_self*)self)->unk10;  // src: GUESS (medium)
+    unsigned curCap = ((Struct_141593bf0_self*)self)->capacity;  // src: GUESS (medium)
     if (newCount <= curCap)
         goto LABEL_9;
     // grow: BSScrapArray::Grow when already allocated, otherwise initial allocation
@@ -35,6 +35,6 @@ extern "C" char sub_141593bf0(ScrapArr* self /* src: GUESS (high) */, unsigned i
     if (!ok)
         return ok;  // src: GUESS (low)
 LABEL_9:
-    ((Struct_141593bf0_self*)self)->unk18 = newCount;
+    ((Struct_141593bf0_self*)self)->count = newCount;
     return ok;  // src: GUESS (low)
 }

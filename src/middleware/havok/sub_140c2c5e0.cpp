@@ -13,7 +13,7 @@ namespace {
 // Struct_140c2c5e0_details: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_140c2c5e0_details {
     unsigned char _pad_0[0x8];
-    unsigned long long unk08;  // 08
+    unsigned long long contentsVersion;  // 08  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_140c2c5e0_details) == 0x10, "Struct_140c2c5e0_details layout");
 }
@@ -22,7 +22,7 @@ namespace {
 // Struct_140c2c5e0_strm: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_140c2c5e0_strm {
     unsigned char _pad_0[0x10];
-    void* unk10;  // 10
+    void* streamReader;  // 10  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_140c2c5e0_strm) == 0x18, "Struct_140c2c5e0_strm layout");
 }
@@ -31,7 +31,7 @@ namespace {
 // Struct_140c2c5e0_data: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_140c2c5e0_data {
     unsigned char _pad_0[0x14];
-    int unk14;  // 14
+    int numSections;  // 14  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_140c2c5e0_data) == 0x18, "Struct_140c2c5e0_data layout");
 }
@@ -89,7 +89,7 @@ extern "C" hkResource* /* src: FO4_PDB */ sub_140c2c5e0(void** streamIn /* name 
     }
     {
         const char* factoryName = GetGlobal_34220();
-        unsigned long long p = details->unk08 & ~1ULL;
+        unsigned long long p = details->contentsVersion & ~1ULL;
         int nameCmp;
         if (p) {
             if (!factoryName)
@@ -104,7 +104,7 @@ extern "C" hkResource* /* src: FO4_PDB */ sub_140c2c5e0(void** streamIn /* name 
                 char strm[0x20];
                 hkIstream_ctor(strm, arr.data, arr.size);
                 loaded = (*(void* (**)(void*, void*, int*, int*))(*(char**)hkSingleton_hkSerializeDeprecated_s_instance + 0x28))(
-                    hkSingleton_hkSerializeDeprecated_s_instance, ((Struct_140c2c5e0_strm*)strm)->unk10, (int*)details, errorOut);
+                    hkSingleton_hkSerializeDeprecated_s_instance, ((Struct_140c2c5e0_strm*)strm)->streamReader, (int*)details, errorOut);
                 hkIstream_dtor(strm);
                 goto L45;
             }
@@ -120,7 +120,7 @@ extern "C" hkResource* /* src: FO4_PDB */ sub_140c2c5e0(void** streamIn /* name 
         (*(void (**)(void**, char*, int))((char*)*streamIn + 0x20))(streamIn, arr.data, 0x40);
     }
     // section headers
-    long long nsec = ((Struct_140c2c5e0_data*)arr.data)->unk14;
+    long long nsec = ((Struct_140c2c5e0_data*)arr.data)->numSections;
     unsigned sectionHdrBytes = 0x30 * (int)nsec;
     growDoubling(arr, arr.size + (int)sectionHdrBytes);
     char* secs = arr.data + 0x40;

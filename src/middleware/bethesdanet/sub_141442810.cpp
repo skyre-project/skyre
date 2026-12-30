@@ -8,7 +8,7 @@ namespace {
 // Struct_141442810_owner: the part of the owning object this function uses, unk<offset>; src: SHAPE (a view, class not known)
 struct Struct_141442810_owner {
     unsigned char _pad_0[0x23028];
-    void* unk23028;  // 23028  // src: SHAPE (sub-object pointer)
+    void* callback;  // 23028  // src: SHAPE (sub-object pointer); name src: GUESS (medium)
 };
 static_assert(sizeof(Struct_141442810_owner) == 0x23030, "Struct_141442810_owner layout");
 
@@ -29,7 +29,7 @@ static_assert(offsetof(Struct_141442810_holder, textInline) == 0x2C0, "textInlin
 extern "C" void FixedString_Append_28a50(char* self, const char* text);  // 141328a50
 
 extern "C" void sub_141442810(Struct_141442810_owner* owner /* src: GUESS (high) */, const char* text /* src: GUESS (high) */) {
-    Struct_141442810_holder* holder = (Struct_141442810_holder*)owner->unk23028;
+    Struct_141442810_holder* holder = (Struct_141442810_holder*)owner->callback;
     if (holder->textLength != 0)
         return;
     // retail stores the zero length again although it was just tested

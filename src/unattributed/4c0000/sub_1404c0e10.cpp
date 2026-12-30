@@ -8,7 +8,7 @@
 namespace {
 // Struct_1404c0e10_data_el: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_1404c0e10_data_el {
-    unsigned char unk00[0x8];  // 00  src: SHAPE (embedded object: address only)
+    unsigned char edgeLink[0x8];  // 00  src: SHAPE (embedded object: address only); name src: GUESS (medium)
     unsigned char _pad_8[0x4];
 };
 static_assert(sizeof(Struct_1404c0e10_data_el) == 0xC, "Struct_1404c0e10_data_el layout");
@@ -19,7 +19,7 @@ namespace {
 struct Struct_1404c0e10_elem {
     unsigned char _pad_0[0x4];
     unsigned int unk04;                 // 04
-    unsigned short unk08;               // 08
+    unsigned short edgeIndex;               // 08  src: GUESS (low)
     unsigned char _pad_A[0x2];
 };
 static_assert(sizeof(Struct_1404c0e10_elem) == 0xC, "Struct_1404c0e10_elem layout");
@@ -35,10 +35,10 @@ extern "C" bool sub_1404c0e10(clib::BSTArray<void>* arr /* src: GUESS (medium) *
         if (newSize <= capacity) {
             if (newSize >= curSize) {
                 // Initialise the newly exposed tail entries.
-                Struct_1404c0e10_elem* elem = (Struct_1404c0e10_elem*)((Struct_1404c0e10_data_el*)arr->data)[curSize].unk00;  // src: GUESS (medium)
+                Struct_1404c0e10_elem* elem = (Struct_1404c0e10_elem*)((Struct_1404c0e10_data_el*)arr->data)[curSize].edgeLink;  // src: GUESS (medium)
                 for (u64 remaining = newSize - curSize; remaining; --remaining, ++elem) {  // src: GUESS (medium)
                     elem->unk04 = 0;
-                    elem->unk08 = 0xffff;
+                    elem->edgeIndex = 0xffff;
                     *(unsigned*)elem = 0xffffffff;
                 }
             }

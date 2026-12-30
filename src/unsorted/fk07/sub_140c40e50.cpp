@@ -5,7 +5,7 @@ namespace {
 // Struct_140c40e50_a1_3: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_140c40e50_a1_3 {
     unsigned char _pad_0[0x40];
-    float unk40;                        // 40
+    float easeAmount;                        // 40  src: GUESS (medium)
     int unk44;                          // 44
 };
 static_assert(sizeof(Struct_140c40e50_a1_3) == 0x48, "Struct_140c40e50_a1_3 layout");
@@ -16,7 +16,7 @@ namespace {
 struct Struct_140c40e50_a1_2 {
     unsigned char _pad_0[0x48];
     unsigned char originalConstraints[0x10];          // 48  src: SHAPE (embedded object: address only)
-    long long unk58;                    // 58
+    long long originalLimits;                    // 58  src: GUESS (low)
 };
 static_assert(sizeof(Struct_140c40e50_a1_2) == 0x60, "Struct_140c40e50_a1_2 layout");
 }
@@ -33,9 +33,9 @@ static_assert(sizeof(Struct_140c40e50_a1) == 0x48, "Struct_140c40e50_a1 layout")
 extern "C" void hkpEaseConstraintsAction_restoreLimits(void* pairs, void* indexBuf);  // 140c41140
 
 extern "C" void sub_140c40e50(Struct_140c40e50_a1_2* actionObj /* src: GUESS (low) */, float easeValue /* src: GUESS (low) */) {
-    (((Struct_140c40e50_a1_3*)actionObj)->unk40) = easeValue;
+    (((Struct_140c40e50_a1_3*)actionObj)->easeAmount) = easeValue;
     (((Struct_140c40e50_a1_3*)actionObj)->unk44) = 0;
     if (easeValue == 0.0f) {
-        hkpEaseConstraintsAction_restoreLimits(actionObj->originalConstraints, &actionObj->unk58);
+        hkpEaseConstraintsAction_restoreLimits(actionObj->originalConstraints, &actionObj->originalLimits);
     }
 }

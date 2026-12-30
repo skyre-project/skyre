@@ -21,7 +21,7 @@ namespace {
 // Struct_141555a10_pools_c: the fields this code uses; src: SHAPE (1 accesses, class not known)
 struct Struct_141555a10_pools_c {
     unsigned char _pad_0[0x47FF98];
-    void* unk47FF98;  // 47FF98
+    void* lastNext;  // 47FF98  src: GUESS (medium)
 };
 }
 
@@ -96,7 +96,7 @@ extern "C" void* sub_141555a10() {
             entryOff += 0x48;
             --remaining;
         } while (remaining);
-        ((Struct_141555a10_pools_c*)(*pools))->unk47FF98 = 0;
+        ((Struct_141555a10_pools_c*)(*pools))->lastNext = 0;
         ((Struct_g_BSRenderPass_DrainPendingRenderPtrs_data*)pools)->unk10 = *pools;
         ((Struct_g_BSRenderPass_DrainPendingRenderPtrs_data*)pools)->unk18 = (char*)*pools + 0x47ff70;
         unsigned idx = 0;  // src: GUESS (medium)

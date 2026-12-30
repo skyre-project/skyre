@@ -17,9 +17,9 @@ namespace {
 struct Struct_140993570_a1 {
     unsigned char _pad_0[0x18];
     unsigned char markerData[0x303A0];       // 18  src: SHAPE (embedded object: address only); name src: GUESS (medium)
-    unsigned char unk303B8[0x18];       // 303B8  src: SHAPE (embedded object: address only)
-    unsigned char unk303D0[0x18];       // 303D0  src: SHAPE (embedded object: address only)
-    unsigned char unk303E8[0x8];        // 303E8  src: SHAPE (embedded object: address only)
+    unsigned char menuObject[0x18];       // 303B8  src: SHAPE (embedded object: address only); name src: GUESS (medium)
+    unsigned char iconDisplay[0x18];       // 303D0  src: SHAPE (embedded object: address only); name src: GUESS (medium)
+    unsigned char movieView[0x8];        // 303E8  src: SHAPE (embedded object: address only); name src: GUESS (medium)
 };
 static_assert(sizeof(Struct_140993570_a1) == 0x303F0, "Struct_140993570_a1 layout");
 }
@@ -111,24 +111,24 @@ extern "C" void sub_140993570(Struct_140993570_a1* mapState /* src: GUESS (low) 
         RefCountImpl_AddRef((char*)viewHolder->movieView);
     }
 
-    char* oldView = *(char**)&mapState->unk303E8;
+    char* oldView = *(char**)&mapState->movieView;
     if (oldView) {
         (*reinterpret_cast<void (**)(char*)>(*reinterpret_cast<uintptr_t*>(oldView) + 0x228))(oldView);
     }
 
     char* newView = (char*)viewHolder->movieView;
-    *(char**)&mapState->unk303E8 = newView;
+    *(char**)&mapState->movieView = newView;
     if (!newView) {
         return;
     }
 
-    GFxVal* menu = reinterpret_cast<GFxVal*>((char*)&mapState->unk303B8);
+    GFxVal* menu = reinterpret_cast<GFxVal*>((char*)&mapState->menuObject);
     (*reinterpret_cast<void (**)(char*, GFxVal*, const char*)>(*reinterpret_cast<uintptr_t*>(newView) + 0x88))(
         newView, menu, "WorldMap.LocalMapMenu");
 
     unsigned int viewWidth = g_BSGraphics_Renderer_Init_07b70_int_33;  // src: GUESS (medium) (read from DAT_1433363c4, used as SWF width)
     unsigned int viewHeight = g_BSGraphics_Renderer_Init_07b70_int_34;  // src: GUESS (medium) (read from DAT_1433363c8, used as SWF height)
-    char* view = *(char**)&mapState->unk303E8;
+    char* view = *(char**)&mapState->movieView;
 
     BufUnion u;
     u.vp.w0 = viewWidth;
@@ -149,10 +149,10 @@ extern "C" void sub_140993570(Struct_140993570_a1* mapState /* src: GUESS (low) 
         return;
     }
 
-    GFxValue_ObjectInterface_GetMember(menu->ctx, menu->val, "IconDisplay", (char*)&mapState->unk303D0, menuKind == 8);
+    GFxValue_ObjectInterface_GetMember(menu->ctx, menu->val, "IconDisplay", (char*)&mapState->iconDisplay, menuKind == 8);
     GFxValue_ObjectInterface_Invoke(menu->ctx, reinterpret_cast<char*>(menu->val), 0, "InitMap", nullptr, 0, (menu->type & 0x8f) == 8);
 
-    char* view2 = *(char**)&mapState->unk303E8;
+    char* view2 = *(char**)&mapState->movieView;
     (*reinterpret_cast<void (**)(char*, char*)>(*reinterpret_cast<uintptr_t*>(view2) + 0x70))(view2, (char*)&mapState->markerData);
 
     GFxVal iconDisplay;

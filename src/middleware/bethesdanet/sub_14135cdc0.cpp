@@ -24,9 +24,9 @@ static_assert(offsetof(Struct_14135cdc0_holder, text) == 0x2B0, "Struct_14135cdc
 // Struct_14135cdc0_owner: the argument; its holder pointer is at +0x23028; src: SHAPE (unk<offset>, size is the known prefix)
 struct Struct_14135cdc0_owner {
     unsigned char _pad_0[0x23028];
-    Struct_14135cdc0_holder* unk23028;  // 23028
+    Struct_14135cdc0_holder* callback;  // 23028  src: GUESS (medium)
 };
-static_assert(offsetof(Struct_14135cdc0_owner, unk23028) == 0x23028, "Struct_14135cdc0_owner holder offset");
+static_assert(offsetof(Struct_14135cdc0_owner, callback) == 0x23028, "Struct_14135cdc0_owner holder offset");
 
 // Empties the string; retail always writes the length even though it was just seen to be zero
 __forceinline void Clear(Struct_14135cdc0_string* string) {
@@ -39,7 +39,7 @@ __forceinline void Clear(Struct_14135cdc0_string* string) {
 extern "C" void FixedString_Append_28a50(Struct_14135cdc0_string* self /* src: GUESS (high) */, const char* text /* src: GUESS (high) */);  // 141328a50
 
 extern "C" void sub_14135cdc0(Struct_14135cdc0_owner* owner /* src: GUESS (high) */, const char* text /* src: GUESS (high) */) {
-    Struct_14135cdc0_holder* holder = owner->unk23028;
+    Struct_14135cdc0_holder* holder = owner->callback;
     if (holder->text.length != 0)
         return;
     Clear(&holder->text);

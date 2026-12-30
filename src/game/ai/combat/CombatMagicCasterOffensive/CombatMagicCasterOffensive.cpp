@@ -89,12 +89,12 @@ extern "C" void crt_Init_thread_header(int* guard);  // 1415a7d0c
 namespace {
 // Struct_14084b4c0_self: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
 struct Struct_14084b4c0_self {
-    void* unk00;                        // 00
-    void* _refCount;                        // 08  src: GUESS (low) (field of CombatMagicCasterOffensive)
-    void* inventoryItem;                        // 10  src: GUESS (low) (field of CombatMagicCasterOffensive)
-    void* magicItem;                        // 18  src: GUESS (low) (field of CombatMagicCasterOffensive)
-    void* startCastTimer;                        // 20  src: GUESS (low) (field of CombatMagicCasterOffensive)
-    void* stopCastTimer;                        // 28  src: GUESS (low) (field of CombatMagicCasterOffensive)
+    void* registrationCaster;                        // 00  src: GUESS (medium) (holds the method table that registers this class)
+    void* registrationMagicItem;                        // 08  src: GUESS (medium) (holds the method table that registers this class)
+    void* registrationShoutItem;                        // 10  src: GUESS (medium) (holds the method table that registers this class)
+    void* registrationStaffItem;                        // 18  src: GUESS (medium) (holds the method table that registers this class)
+    void* registrationPotionItem;                        // 20  src: GUESS (medium) (holds the method table that registers this class)
+    void* registrationScrollItem;                        // 28  src: GUESS (medium) (holds the method table that registers this class)
 };
 static_assert(sizeof(Struct_14084b4c0_self) == 0x30, "Struct_14084b4c0_self layout");
 }
@@ -331,47 +331,47 @@ void** CombatMagicCasterOffensive::Construct_14084b4c0() {
     try {
         // Each slot is registered in the global map under a key, then filled with its vtable pointer.
         key = CombatMagicCasterOffensive_GetObjectType_50af0(self);  // src: GUESS (low)
-        self->unk00 = AutoRegisterFactory_int_CombatObject_256_vftable_16;
+        self->registrationCaster = AutoRegisterFactory_int_CombatObject_256_vftable_16;
         val = (u64)self;
         BSScatterTable_Insert_0d6f0((Map*)((char*)BSTSingletonImplicit_QInstance_0dc90() + 8), &key, &val);
-        self->unk00 = AutoRegisterCombatObject_CombatMagicCasterOffensive_vftable;
+        self->registrationCaster = AutoRegisterCombatObject_CombatMagicCasterOffensive_vftable;
 
         key = CombatInventoryItemMagicT_GetObjectType_4dea0();
-        self->_refCount = AutoRegisterFactory_int_CombatObject_256_vftable_18;
-        val = (u64)&self->_refCount;
+        self->registrationMagicItem = AutoRegisterFactory_int_CombatObject_256_vftable_18;
+        val = (u64)&self->registrationMagicItem;
         BSScatterTable_Insert_0d6f0((Map*)((char*)BSTSingletonImplicit_QInstance_0dc90() + 8), &key, &val);
-        self->_refCount = AutoRegisterCombatObject_CombatInventoryItemMagicT_CombatInventoryItemMagic_CombatMagicCast_vftable_3;
+        self->registrationMagicItem = AutoRegisterCombatObject_CombatInventoryItemMagicT_CombatInventoryItemMagic_CombatMagicCast_vftable_3;
 
         key = CombatInventoryItemMagicT_GetObjectType_4f7f0();
-        self->inventoryItem = AutoRegisterFactory_int_CombatObject_256_vftable_20;
-        val = (u64)&self->inventoryItem;
+        self->registrationShoutItem = AutoRegisterFactory_int_CombatObject_256_vftable_20;
+        val = (u64)&self->registrationShoutItem;
         BSScatterTable_Insert_0d6f0((Map*)((char*)BSTSingletonImplicit_QInstance_0dc90() + 8), &key, &val);
-        self->inventoryItem = AutoRegisterCombatObject_CombatInventoryItemMagicT_CombatInventoryItemShout_CombatMagicCast_vftable_4;
+        self->registrationShoutItem = AutoRegisterCombatObject_CombatInventoryItemMagicT_CombatInventoryItemShout_CombatMagicCast_vftable_4;
 
         key = CombatInventoryItemMagicT_GetObjectType_50060();
-        self->magicItem = AutoRegisterFactory_int_CombatObject_256_vftable_22;
-        val = (u64)&self->magicItem;
+        self->registrationStaffItem = AutoRegisterFactory_int_CombatObject_256_vftable_22;
+        val = (u64)&self->registrationStaffItem;
         BSScatterTable_Insert_0d6f0((Map*)((char*)BSTSingletonImplicit_QInstance_0dc90() + 8), &key, &val);
-        self->magicItem = AutoRegisterCombatObject_CombatInventoryItemMagicT_CombatInventoryItemStaff_CombatMagicCast_vftable_4;
+        self->registrationStaffItem = AutoRegisterCombatObject_CombatInventoryItemMagicT_CombatInventoryItemStaff_CombatMagicCast_vftable_4;
 
         key = CombatInventoryItemMagicT_GetObjectType_4e710();
-        self->startCastTimer = AutoRegisterFactory_int_CombatObject_256_vftable_24;
-        val = (u64)&self->startCastTimer;
+        self->registrationPotionItem = AutoRegisterFactory_int_CombatObject_256_vftable_24;
+        val = (u64)&self->registrationPotionItem;
         BSScatterTable_Insert_0d6f0((Map*)((char*)BSTSingletonImplicit_QInstance_0dc90() + 8), &key, &val);
-        self->startCastTimer = AutoRegisterCombatObject_CombatInventoryItemMagicT_CombatInventoryItemPotion_CombatMagicCas_vftable_4;
+        self->registrationPotionItem = AutoRegisterCombatObject_CombatInventoryItemMagicT_CombatInventoryItemPotion_CombatMagicCas_vftable_4;
 
         key = CombatInventoryItemMagicT_GetObjectType_4ef80();
-        self->stopCastTimer = AutoRegisterFactory_int_CombatObject_256_vftable_26;
-        val = (u64)&self->stopCastTimer;
+        self->registrationScrollItem = AutoRegisterFactory_int_CombatObject_256_vftable_26;
+        val = (u64)&self->registrationScrollItem;
         BSScatterTable_Insert_0d6f0((Map*)((char*)BSTSingletonImplicit_QInstance_0dc90() + 8), &key, &val);
 
         // Final pass: write the remaining vtable pointers for all six slots.
-        self->unk00 = AutoRegisterCombatMagicCaster_CombatMagicCasterOffensive_vftable;
-        self->_refCount = AutoRegisterCombatMagicCaster_CombatMagicCasterOffensive_vftable_AutoRegisterCombatObject;
-        self->inventoryItem = AutoRegisterCombatMagicCaster_CombatMagicCasterOffensive_vftable_AutoRegisterCombatObject_2;
-        self->magicItem = AutoRegisterCombatMagicCaster_CombatMagicCasterOffensive_vftable_AutoRegisterCombatObject_3;
-        self->startCastTimer = AutoRegisterCombatMagicCaster_CombatMagicCasterOffensive_vftable_AutoRegisterCombatObject_4;
-        self->stopCastTimer = AutoRegisterCombatMagicCaster_CombatMagicCasterOffensive_vftable_AutoRegisterCombatObject_5;
+        self->registrationCaster = AutoRegisterCombatMagicCaster_CombatMagicCasterOffensive_vftable;
+        self->registrationMagicItem = AutoRegisterCombatMagicCaster_CombatMagicCasterOffensive_vftable_AutoRegisterCombatObject;
+        self->registrationShoutItem = AutoRegisterCombatMagicCaster_CombatMagicCasterOffensive_vftable_AutoRegisterCombatObject_2;
+        self->registrationStaffItem = AutoRegisterCombatMagicCaster_CombatMagicCasterOffensive_vftable_AutoRegisterCombatObject_3;
+        self->registrationPotionItem = AutoRegisterCombatMagicCaster_CombatMagicCasterOffensive_vftable_AutoRegisterCombatObject_4;
+        self->registrationScrollItem = AutoRegisterCombatMagicCaster_CombatMagicCasterOffensive_vftable_AutoRegisterCombatObject_5;
     } catch (...) {
         throw;
     }

@@ -11,12 +11,12 @@ namespace {
 // Struct_140127e90_a1: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
 struct Struct_140127e90_a1 {
     unsigned char _pad_0[0xC];
-    unsigned char unk0C;  // 0C
+    unsigned char isInitialized;  // 0C  src: GUESS (low)
     unsigned char _pad_D[0x3];
-    void* unk10;                        // 10
-    unsigned int unk18;                 // 18
+    void* handler;                        // 10  src: GUESS (low)
+    unsigned int state;                 // 18  src: GUESS (medium)
     unsigned char _pad_1C[0x4];
-    unsigned long long unk20;  // 20
+    unsigned long long sequenceId;  // 20  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_140127e90_a1) == 0x28, "Struct_140127e90_a1 layout");
 }
@@ -47,12 +47,12 @@ extern "C" void sub_140127e90(Struct_140127e90_a1* record /* src: GUESS (low) */
     not_found:
         val = nullptr;
     }
-    record->unk10 = val;
-    record->unk0C = 1;
+    record->handler = val;
+    record->isInitialized = 1;
     if (val) {
         u64 id = g_InitStaticBuffer200_ptr;
-        record->unk20 = id;
+        record->sequenceId = id;
         g_InitStaticBuffer200_ptr = id + 1;
-        record->unk18 = 2;
+        record->state = 2;
     }
 }

@@ -24,7 +24,7 @@ namespace {
 // Struct_140a291d0_p: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_140a291d0_p {
     unsigned char _pad_0[0x8];
-    void* unk08;  // 08
+    void* typeInfo;  // 08  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_140a291d0_p) == 0x10, "Struct_140a291d0_p layout");
 }
@@ -33,7 +33,7 @@ namespace {
 // Struct_140a291d0_p_2: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_140a291d0_p_2 {
     unsigned char _pad_0[0x8];
-    unsigned char unk08[0x8];  // 08  src: SHAPE (embedded object: address only)
+    unsigned char name[0x8];  // 08  src: SHAPE (embedded object: address only); name src: GUESS (medium)
 };
 static_assert(sizeof(Struct_140a291d0_p_2) == 0x10, "Struct_140a291d0_p_2 layout");
 }
@@ -42,7 +42,7 @@ namespace {
 // Struct_140a291d0_owner: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_140a291d0_owner {
     unsigned char _pad_0[0x8];
-    unsigned char unk08[0x8];  // 08  src: SHAPE (embedded object: address only)
+    unsigned char name[0x8];  // 08  src: SHAPE (embedded object: address only); name src: GUESS (medium)
 };
 static_assert(sizeof(Struct_140a291d0_owner) == 0x10, "Struct_140a291d0_owner layout");
 }
@@ -166,18 +166,18 @@ extern "C" unsigned long long* sub_140a291d0(unsigned long long* result /* src: 
     RecGuard rec;
     BSScript__IObjectHandlePolicy* container = (BSScript__IObjectHandlePolicy*)obj->GetObjectHandlePolicy1();  // src: GUESS (low)
     void* lookupKey = (void*)container->GetHandleForObject(0, key);  // src: GUESS (low)
-    if (!obj->FindBoundObject((uint64_t)lookupKey, (const char*)(*(uintptr_t*)&owner->unk08), &rec.p) &&
-        obj->CreateObject2(&owner->unk08, &rec.p)) {
+    if (!obj->FindBoundObject((uint64_t)lookupKey, (const char*)(*(uintptr_t*)&owner->name), &rec.p) &&
+        obj->CreateObject2(&owner->name, &rec.p)) {
         if (rec.p) {
             unsigned long long* container2 = (unsigned long long*)obj->GetObjectHandlePolicy1();  // src: GUESS (low)
             unsigned int slot = 0;  // src: GUESS (low)
             RefPtr recordHolder;
-            RefObj* data = (RefObj*)((Struct_140a291d0_p*)rec.p)->unk08;  // src: GUESS (low)
+            RefObj* data = (RefObj*)((Struct_140a291d0_p*)rec.p)->typeInfo;  // src: GUESS (low)
             if (data) {
                 _InterlockedIncrement(&data->rc);
                 recordHolder.p = data;
             }
-            if (obj->GetTypeIDForScriptObject(((Struct_140a291d0_p_2*)recordHolder.p)->unk08, &slot)) {
+            if (obj->GetTypeIDForScriptObject(((Struct_140a291d0_p_2*)recordHolder.p)->name, &slot)) {
                 void* key2 = (void*)((BSScript__IObjectHandlePolicy*)container2)->GetHandleForObject(0, (void*)key);  // src: GUESS (low)
                 if (((BSScript__IObjectHandlePolicy*)container2)->HandleIsType(slot, (uint64_t)key2) ||
                     key2 == (void*)((BSScript__IObjectHandlePolicy*)container2)->EmptyHandle()) {  // class: GUESS (confidence: medium) (read, not recorded)

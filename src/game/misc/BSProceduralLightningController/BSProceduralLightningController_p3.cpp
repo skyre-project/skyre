@@ -11,7 +11,7 @@ namespace {
 // Struct_140ffe000_inner: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_140ffe000_inner {
     unsigned char _pad_0[0x10];
-    unsigned char unk10[0x8];  // 10  src: SHAPE (embedded object: address only)
+    unsigned char count[0x8];  // 10  src: SHAPE (embedded object: address only); name src: GUESS (low)
 };
 static_assert(sizeof(Struct_140ffe000_inner) == 0x18, "Struct_140ffe000_inner layout");
 }
@@ -102,11 +102,11 @@ BSProceduralLightningController* BSProceduralLightningController::Init() {
     *(unsigned int*)&this->target = 0;
     Struct_140ffe000_inner* inner = (Struct_140ffe000_inner*)&this->next;  // src: GUESS (medium) -- sub-object at +0x40
     BSTArrayHeapAllocator_ctor((char*)inner);
-    BSTArrayBase_ctor((char*)&inner->unk10);
+    BSTArrayBase_ctor((char*)&inner->count);
     void** args[2];  // src: GUESS (low) -- (vtable-like ptr, owner) pair for the array ctor
     args[0] = (void**)BSTArrayAllocatorFunctor_BSTArrayHeapAllocator_vftable;
     args[1] = (void**)inner;
-    BSTArrayBase_InitialReserve(&inner->unk10, args, 0x20, 0xc);
+    BSTArrayBase_InitialReserve(&inner->count, args, 0x20, 0xc);
     return this;  // src: GUESS (low)
 }
 

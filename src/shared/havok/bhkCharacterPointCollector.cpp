@@ -56,7 +56,7 @@ namespace {
 // Struct_1410dd8a0_entry: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_1410dd8a0_entry {
     unsigned char _pad_0[0x10];
-    unsigned char unk10[0x8];  // 10  src: SHAPE (embedded object: address only)
+    unsigned char contactPoint[0x8];  // 10  src: SHAPE (embedded object: address only); name src: GUESS (medium)
 };
 static_assert(sizeof(Struct_1410dd8a0_entry) == 0x18, "Struct_1410dd8a0_entry layout");
 }
@@ -102,7 +102,7 @@ namespace {
 // Struct_1410dd8a0_refr: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_1410dd8a0_refr {
     unsigned char _pad_0[0x20];
-    signed char unk20;  // 20
+    signed char ownerOffset;  // 20  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_1410dd8a0_refr) == 0x21, "Struct_1410dd8a0_refr layout");
 }
@@ -314,7 +314,7 @@ long long bhkCharacterPointCollector::ProcessContactEvents() {
             Struct_1410dd460_cur* entry = (Struct_1410dd460_cur*)entries;  // src: GUESS (medium)
             do {
                 Struct_1410dd8a0_refr* refr = (Struct_1410dd8a0_refr*)entry->refr;  // src: GUESS (medium)
-                hkpWorldObject* holder = (hkpWorldObject*)((char*)refr + refr->unk20);  // src: GUESS (medium)
+                hkpWorldObject* holder = (hkpWorldObject*)((char*)refr + refr->ownerOffset);  // src: GUESS (medium)
                 ahkpWorld* cell = 0;  // src: GUESS (medium)
                 if (holder)
                     cell = (ahkpWorld*)holder->world;
@@ -327,9 +327,9 @@ long long bhkCharacterPointCollector::ProcessContactEvents() {
                         if (handler) {
                             int kind = *(int*)entry;  // src: GUESS (medium)
                             if (kind == 0) {
-                                handler->ContactPointAddedCallback(((Struct_1410dd8a0_entry*)entry)->unk10);
+                                handler->ContactPointAddedCallback(((Struct_1410dd8a0_entry*)entry)->contactPoint);
                             } else if (kind == 1) {
-                                handler->ContactPointRemovedCallback(((Struct_1410dd8a0_entry*)entry)->unk10);
+                                handler->ContactPointRemovedCallback(((Struct_1410dd8a0_entry*)entry)->contactPoint);
                             }
                         }
                     }
@@ -352,7 +352,7 @@ long long bhkCharacterPointCollector::ProcessContactEvents() {
             break;
         if (*(int*)cursor == 1) {
             Struct_1410dd8a0_refr* refr = (Struct_1410dd8a0_refr*)cursor->refr;  // src: GUESS (medium)
-            hkReferencedObject_RemoveReference((char*)refr + refr->unk20);
+            hkReferencedObject_RemoveReference((char*)refr + refr->ownerOffset);
             char* base = *(char**)&this->collisions;  // src: GUESS (medium)
             long long index = ((char*)cursor - base) / 0x50;  // src: GUESS (medium)
             unsigned int* countPtr = &this->collisions.size;  // src: GUESS (medium)

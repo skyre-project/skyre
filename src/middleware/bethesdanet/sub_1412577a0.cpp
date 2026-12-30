@@ -5,8 +5,8 @@ namespace {
 // Struct_1412577a0_a1: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_1412577a0_a1 {
     unsigned char _pad_0[0x9];
-    unsigned char unk09[0xBF];          // 09  src: SHAPE (embedded object: address only)
-    void* unkC8;                        // C8
+    unsigned char isInitialized[0xBF];          // 09  src: SHAPE (embedded object: address only); name src: GUESS (low)
+    void* userContentManager;                        // C8  src: GUESS (low)
 };
 static_assert(sizeof(Struct_1412577a0_a1) == 0xD0, "Struct_1412577a0_a1 layout");
 }
@@ -24,8 +24,8 @@ extern "C" long long sub_1412bea20(void* obj, void* buf);
 // locals: src: GUESS (confidence: medium) (named from their use)
 extern "C" long long sub_1412577a0(Struct_1412577a0_a1* mgr /* src: GUESS (low) */, Struct_1412577a0_a2* func /* src: GUESS (low) */) {
     long long status = -1;
-    if (*(char*)&mgr->unk09) {
-        void* c = mgr->unkC8;
+    if (*(char*)&mgr->isInitialized) {
+        void* c = mgr->userContentManager;
         if (c) {
             // splitlocal_fix: retail stack record rsp+0x28..0x68 {buf (retail v9) +0x0, callbackResult +0x38} as ONE object (were separate locals)
             alignas(16) unsigned char slf_buf[0x8 + 0x40];
@@ -39,7 +39,7 @@ extern "C" long long sub_1412577a0(Struct_1412577a0_a1* mgr /* src: GUESS (low) 
             void* o = func->pendingCallback;
             if (o) {
                 callbackResult = (*(long long (**)(void*, void*))(*(char**)o + 0))(o, buf);
-                c = mgr->unkC8;
+                c = mgr->userContentManager;
             }
             status = sub_1412bea20(c, buf);
         }

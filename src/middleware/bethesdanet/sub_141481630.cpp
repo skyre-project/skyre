@@ -7,8 +7,8 @@ namespace {
 struct Struct_141481630_a1 {
     void* unk00;  // 00
     unsigned char _pad_8[0x20];
-    void* unk28;                        // 28
-    unsigned char unk30[0x8];           // 30  src: SHAPE (embedded object: address only)
+    void* resource;                        // 28  src: GUESS (medium)
+    unsigned char deleter[0x8];           // 30  src: SHAPE (embedded object: address only); name src: GUESS (medium)
 };
 static_assert(sizeof(Struct_141481630_a1) == 0x38, "Struct_141481630_a1 layout");
 }
@@ -18,10 +18,10 @@ extern "C" char DAT_141afd3e0[];
 extern "C" void* sub_141481630(Struct_141481630_a1* self /* src: GUESS (high) */) {
     try {
         *(void**)self = bnet_BaseCallbackJob_SecureSocket_vftable;
-        void (*fn)(void*) = *(void (**)(void*))(&self->unk30);
+        void (*fn)(void*) = *(void (**)(void*))(&self->deleter);
         if (fn)
-            fn(self->unk28);
-        self->unk28 = nullptr;
+            fn(self->resource);
+        self->resource = nullptr;
         *(void**)self = bnet_Job_vftable;
         return bnet_Job_vftable;
     } catch (...) {

@@ -9,7 +9,7 @@ namespace {
 // Struct_1408a1c70_ctx: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_1408a1c70_ctx {
     unsigned char _pad_0[0x10];
-    Struct_1408a1c70_owner* unk10;  // 10
+    Struct_1408a1c70_owner* actor;  // 10  src: GUESS (low)
 };
 static_assert(sizeof(Struct_1408a1c70_ctx) == 0x18, "Struct_1408a1c70_ctx layout");
 }
@@ -36,7 +36,7 @@ namespace {
 // Struct_1408a1c70_owner: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_1408a1c70_owner {
     unsigned char _pad_0[0x168];
-    Struct_1408a1c70_owner_unk168* unk168;  // 168
+    Struct_1408a1c70_owner_unk168* actorData;  // 168  src: GUESS (low)
 };
 static_assert(sizeof(Struct_1408a1c70_owner) == 0x170, "Struct_1408a1c70_owner layout");
 }
@@ -51,8 +51,8 @@ extern "C" bool sub_1408a1c70(Struct_1408a1c70_ctx* ctx /* src: GUESS (low) */, 
         usable = true;
         // bit 9 set: also require bit 4 clear in the owner's flags
         if (entryFlags & 0x200) {
-            Struct_1408a1c70_owner* owner = ctx->unk10;  // src: GUESS (low)
-            unsigned ownerFlags = owner->unk168->unkD0;  // src: GUESS (low)
+            Struct_1408a1c70_owner* owner = ctx->actor;  // src: GUESS (low)
+            unsigned ownerFlags = owner->actorData->unkD0;  // src: GUESS (low)
             usable = (ownerFlags & 0x10) == 0;
         }
     }

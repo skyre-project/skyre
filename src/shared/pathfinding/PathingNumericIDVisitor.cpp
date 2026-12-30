@@ -7,9 +7,9 @@ namespace {
 // Struct_1404e2fd0_table: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
 struct Struct_1404e2fd0_table {
     unsigned char _pad_0[0xC];
-    unsigned int unk0C;  // 0C
+    unsigned int capacity;  // 0C  src: GUESS (medium)
     unsigned char _pad_10[0x8];
-    void* unk18;  // 18
+    void* sentinel;  // 18  src: GUESS (medium)
     unsigned char _pad_20[0x8];
     void* buckets;  // 28  src: GUESS (low)
 };
@@ -19,8 +19,8 @@ static_assert(sizeof(Struct_1404e2fd0_table) == 0x30, "Struct_1404e2fd0_table la
 namespace {
 // Struct_1404e2fd0_node: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
 struct Struct_1404e2fd0_node {
-    unsigned int unk00;                 // 00
-    unsigned int unk04;                 // 04
+    unsigned int key;                 // 00  src: GUESS (medium)
+    unsigned int mappedID;                 // 04  src: GUESS (medium)
     void* next;                        // 08  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_1404e2fd0_node) == 0x10, "Struct_1404e2fd0_node layout");
@@ -40,17 +40,17 @@ void PathingNumericIDVisitor::LookupMappedID(unsigned int* arInOutID /* name src
     BSCRC32_CRC_4Bytes(&hash, newID);
     char* buckets = (char*)table->buckets;  // src: GUESS (low)
     if (buckets) {
-        const Struct_1404e2fd0_node* node = &((const Struct_1404e2fd0_node*)buckets)[hash & (table->unk0C - 1)];  // src: GUESS (medium)
+        const Struct_1404e2fd0_node* node = &((const Struct_1404e2fd0_node*)buckets)[hash & (table->capacity - 1)];  // src: GUESS (medium)
         if (node->next) {
             bool found = false;
             do {
-                if (node->unk00 == *arInOutID) {
-                    newID = node->unk04;
+                if (node->key == *arInOutID) {
+                    newID = node->mappedID;
                     found = true;
                 } else {
                     node = (const Struct_1404e2fd0_node*)node->next;
                 }
-            } while (!found && (const char*)node != (const char*)table->unk18);
+            } while (!found && (const char*)node != (const char*)table->sentinel);
         }
     }
     *arInOutID = newID;

@@ -6,7 +6,7 @@ namespace {
 // Struct_140f84650_self: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_140f84650_self {
     unsigned char _pad_0[0x2A0];
-    char* unk2A0;  // 2A0
+    char* outputStream;  // 2A0  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_140f84650_self) == 0x2A8, "Struct_140f84650_self layout");
 }
@@ -18,18 +18,18 @@ namespace {
 // Struct_140f84650_child: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
 struct Struct_140f84650_child {
     unsigned char _pad_0[0x8];
-    int unk08;  // 08
+    int position;  // 08  src: GUESS (medium)
     unsigned char _pad_C[0xC];
-    void* unk18;  // 18
+    void* writeFn;  // 18  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_140f84650_child) == 0x20, "Struct_140f84650_child layout");
 }
 
 extern "C" int sub_140f84650(NiPathController* self /* src: GUESS (low) */, Opaque_140f84650_arg* arg /* src: GUESS (low) */) {
     // The child at self+0x2a0 is past the known NiPathController prefix, so it stays a raw char*.
-    Struct_140f84650_child* child = (Struct_140f84650_child*)((Struct_140f84650_self*)self)->unk2A0;  // src: GUESS (medium) object at self+0x2a0, layout unknown
+    Struct_140f84650_child* child = (Struct_140f84650_child*)((Struct_140f84650_self*)self)->outputStream;  // src: GUESS (medium) object at self+0x2a0, layout unknown
     int count = 4;  // src: GUESS (low) passed by pointer as the 4th call argument
-    int result = ((int (*)(void*, void*, int, int*, int))child->unk18)(child, arg, 4, &count, 1);  // src: GUESS (medium)
-    child->unk08 += result;
+    int result = ((int (*)(void*, void*, int, int*, int))child->writeFn)(child, arg, 4, &count, 1);  // src: GUESS (medium)
+    child->position += result;
     return result;
 }

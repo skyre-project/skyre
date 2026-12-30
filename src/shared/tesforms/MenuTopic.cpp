@@ -117,14 +117,14 @@ namespace {
 // Struct_1405edcd0_cursor: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_1405edcd0_cursor {
     unsigned char _pad_0[0x8];
-    Struct_1405edcd0_cursor* unk08;  // 08
+    Struct_1405edcd0_cursor* next;  // 08  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_1405edcd0_cursor) == 0x10, "Struct_1405edcd0_cursor layout");
 }
 namespace {
 // Struct_1405edcd0_chainNode: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
 struct Struct_1405edcd0_chainNode {
-    void* unk00;                        // 00
+    void* response;                        // 00  src: GUESS (medium)
     void* chainNode;                        // 08  src: GUESS (low)
 };
 static_assert(sizeof(Struct_1405edcd0_chainNode) == 0x10, "Struct_1405edcd0_chainNode layout");
@@ -275,21 +275,21 @@ void MenuTopic::FillResponseList(TESTopic* ctx /* src: GUESS (low) */, TESTopicI
                     newRecord = 0;
                 if (newRecord) {
                     Struct_1405edcd0_chainNode* tail = (Struct_1405edcd0_chainNode*)&self->responses;  // src: GUESS (medium) (chain tail slot)
-                    for (Struct_1405edcd0_cursor* cursor = (Struct_1405edcd0_cursor*)self->nextResponseNode; cursor; cursor = cursor->unk08)  // src: GUESS (medium)
+                    for (Struct_1405edcd0_cursor* cursor = (Struct_1405edcd0_cursor*)self->nextResponseNode; cursor; cursor = cursor->next)  // src: GUESS (medium)
                         tail = (Struct_1405edcd0_chainNode*)cursor;
-                    if (tail->unk00) {
+                    if (tail->response) {
                         if (MemoryManager_Instance_uiinitFence != 2)
                             MemoryManager_Instance_cbuffer.OneTimeInit(&MemoryManager_Instance_uiinitFence);
                         Struct_1405edcd0_chainNode* chainNode = (Struct_1405edcd0_chainNode*)((void* (*)(MemoryManager* memoryManager, unsigned long long size, unsigned int align, bool aligned))MemoryManager_Allocate_size_align_aligned)(&MemoryManager_Instance_cbuffer, 0x10, 0, false);  // src: GUESS (medium)
                         if (chainNode) {
-                            chainNode->unk00 = newRecord;
+                            chainNode->response = newRecord;
                             chainNode->chainNode = 0;
                             tail->chainNode = chainNode;
                         } else {
                             tail->chainNode = 0;
                         }
                     } else {
-                        tail->unk00 = newRecord;
+                        tail->response = newRecord;
                     }
                 }
                 ++appended;

@@ -6,7 +6,7 @@ namespace {
 // Struct_141483e60_self: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_141483e60_self {
     unsigned char _pad_0[0xE0];
-    unsigned char unkE0[0x1160];        // E0  src: SHAPE (embedded object: address only)
+    unsigned char lock[0x1160];        // E0  src: SHAPE (embedded object: address only); name src: GUESS (medium)
     void* unk1240;                      // 1240
     unsigned char _pad_1248[0x10];
     void* unk1258;  // 1258
@@ -35,7 +35,7 @@ extern "C" bool sub_141483e60(void* task /* src: GUESS (medium) */) {
     Struct_141483e60_self* self = (Struct_141483e60_self*)task;
     bool r;
     {
-        ShGuard g((char*)&self->unkE0);
+        ShGuard g((char*)&self->lock);
         bool isFinished = bnet_Task_IsFinished(task);
         r = isFinished && self->unk1258 == 0 && self->unk1240 == 0;
     }

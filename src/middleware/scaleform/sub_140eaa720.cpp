@@ -8,9 +8,9 @@ namespace {
 // Struct_140eaa720_result: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
 struct Struct_140eaa720_result {
     void* unk00;                        // 00
-    unsigned int unk08;                 // 08
+    unsigned int refCount;                 // 08  src: GUESS (medium)
     unsigned char _pad_C[0x4];
-    unsigned long long unk10;  // 10
+    unsigned long long filePath;  // 10  src: GUESS (medium)
     unsigned char _pad_18[0x10];
     int openMode;  // 28  src: GUESS (low)
     unsigned char _pad_2C[0x4];
@@ -30,9 +30,9 @@ extern "C" GFile* sub_140eaa720(void* path /* src: GUESS (medium) */, int openMo
     Struct_140eaa720_result* fileRef = result;
     if (result) {
         result->unk00 = GRefCountImplCore_vftable;
-        result->unk08 = 1;
+        result->refCount = 1;
         result->unk00 = GFILEFile_vftable;
-        GString_ctor_fc640(&result->unk10, (unsigned long long*)path);
+        GString_ctor_fc640(&result->filePath, (unsigned long long*)path);
         fileRef->openMode = openMode;
         GFILEFile_init(fileRef);
         return (GFile*)fileRef;

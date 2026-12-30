@@ -13,7 +13,7 @@ namespace {
 // Struct_14111cb00_p: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_14111cb00_p {
     unsigned char _pad_0[0x8];
-    float unk08;  // 08
+    float angle;  // 08  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_14111cb00_p) == 0xC, "Struct_14111cb00_p layout");
 }
@@ -22,7 +22,7 @@ namespace {
 // Struct_14111cb00_pa: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_14111cb00_pa {
     unsigned char _pad_0[0x8];
-    float unk08;  // 08
+    float angle;  // 08  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_14111cb00_pa) == 0xC, "Struct_14111cb00_pa layout");
 }
@@ -40,7 +40,7 @@ namespace {
 // Struct_14111cb00_v11: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_14111cb00_v11 {
     unsigned char _pad_0[0x8];
-    void* unk08;  // 08
+    void* edge;  // 08  src: GUESS (low)
 };
 static_assert(sizeof(Struct_14111cb00_v11) == 0x10, "Struct_14111cb00_v11 layout");
 }
@@ -68,12 +68,12 @@ extern "C" void sub_14111cb00(Struct_14111b210* tolerances /* src: GUESS (medium
         Pair5* pr = (Pair5*)pairPtr;
         unsigned short* key = pr->lo;
         Struct_14111cb00_v11* refRec = pr->ref;
-        if (refRec && refVert != (short)0xFFFF && *(unsigned short*)refRec->unk08 == refVert)
+        if (refRec && refVert != (short)0xFFFF && *(unsigned short*)refRec->edge == refVert)
             key = pr->hi;
         Struct_14111cb00_pa* pa = (Struct_14111cb00_pa*)slotA->p;
         Struct_14111cb00_pb* pb = (Struct_14111cb00_pb*)slotB->p;
         float angle = pb->angle;
-        if (fabsf(pa->unk08 - angle) < tolerances->unk0C) {
+        if (fabsf(pa->angle - angle) < tolerances->unk0C) {
             struct Vec {
                 void* data;
                 int size;
@@ -91,9 +91,9 @@ extern "C" void sub_14111cb00(Struct_14111b210* tolerances /* src: GUESS (medium
             _mm_storeu_ps(v.inl + 4, x1);
             sub_14111c8a0(vertices, tolerances, angle, referenceNormal, key, segmentEnd, segmentStart, &v);
             if (*(void**)v.data == *(void**)slotA->p)
-                ((Struct_14111cb00_p*)slotA->p)->unk08 *= 0.5f;
+                ((Struct_14111cb00_p*)slotA->p)->angle *= 0.5f;
             else
-                ((Struct_14111cb00_p*)slotB->p)->unk08 *= 0.5f;
+                ((Struct_14111cb00_p*)slotB->p)->angle *= 0.5f;
             int cap = v.cap;
             v.size = 0;
             if (cap >= 0)

@@ -43,7 +43,7 @@ namespace {
 // Struct_140fe4d30_holder: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_140fe4d30_holder {
     unsigned char _pad_0[0x10];
-    unsigned char unk10[0x8];  // 10  src: SHAPE (embedded object: address only)
+    unsigned char name[0x8];  // 10  src: SHAPE (embedded object: address only); name src: GUESS (low)
 };
 static_assert(sizeof(Struct_140fe4d30_holder) == 0x18, "Struct_140fe4d30_holder layout");
 }
@@ -52,7 +52,7 @@ namespace {
 struct Struct_140fe4d30_object {
     char* unk00;  // 00
     unsigned char _pad_8[0x8];
-    unsigned char unk10[0x8];  // 10  src: SHAPE (embedded object: address only)
+    unsigned char refCount[0x8];  // 10  src: SHAPE (embedded object: address only); name src: GUESS (medium)
 };
 static_assert(sizeof(Struct_140fe4d30_object) == 0x18, "Struct_140fe4d30_object layout");
 }
@@ -125,16 +125,16 @@ long long BSIOStreamTraits::Destruct_140fe4d30() {
     int oldValue;  // src: GUESS (medium)
     int newValue;  // src: GUESS (medium)
     // Lock the holder's embedded lock (at +0x10) before touching the count.
-    BSFixedString_Release(((Struct_140fe4d30_holder*)holder)->unk10);
+    BSFixedString_Release(((Struct_140fe4d30_holder*)holder)->name);
     object = (Struct_140fe4d30_object*)*holder;
     observed = 0;
     if (object) {
-        observed = *(volatile unsigned int*)&object->unk10;
+        observed = *(volatile unsigned int*)&object->refCount;
         // Atomically subtract 0x1000 from the count at +0x10, retrying on contention.
         do {
             oldValue = observed;
             newValue = (int)observed - 0x1000;
-            observed = _InterlockedCompareExchange((volatile long*)&object->unk10, newValue, observed);
+            observed = _InterlockedCompareExchange((volatile long*)&object->refCount, newValue, observed);
         } while (observed != (unsigned int)oldValue);
         // When the masked high bits reach zero, call the object's first vtable slot.
         if (((unsigned int)newValue & 0xFFFFF000u) == 0)

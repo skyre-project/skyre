@@ -17,8 +17,8 @@ struct Opaque_140d70550_a2;
 namespace {
 // Struct_140d70550_a3: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
 struct Struct_140d70550_a3 {
-    unsigned long long unk00;           // 00
-    unsigned long long unk08;           // 08
+    unsigned long long text;           // 00  src: GUESS (medium)
+    unsigned long long length;           // 08  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_140d70550_a3) == 0x10, "Struct_140d70550_a3 layout");
 }
@@ -29,7 +29,7 @@ extern "C" GStrFormatter* sub_140d70550(GStrFormatter* self, Opaque_140d70550_a2
     self->pParentFmt = parent;
     (((Struct_140d70550_self*)self)->unk00) = vtbl_141a2cfe0;
     self->IsConverted = 0;
-    *(unsigned long long*)&self->Value_pStr = text->unk00;
-    self->Value_Size = text->unk08;
+    *(unsigned long long*)&self->Value_pStr = text->text;
+    self->Value_Size = text->length;
     return self;
 }

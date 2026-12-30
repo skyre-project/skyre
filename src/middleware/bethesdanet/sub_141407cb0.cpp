@@ -7,11 +7,11 @@
 namespace {
 // Struct_141407cb0_a1: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_141407cb0_a1 {
-    unsigned long long unk00;           // 00
-    unsigned long long unk08;           // 08
+    unsigned long long bufferStart;           // 00  src: GUESS (medium)
+    unsigned long long bufferEnd;           // 08  src: GUESS (medium)
     unsigned char _pad_10[0x8];
-    unsigned long long unk18;           // 18
-    unsigned char unk20[0x8];           // 20  src: SHAPE (embedded object: address only)
+    unsigned long long length;           // 18  src: GUESS (medium)
+    unsigned char inlineBuffer[0x8];           // 20  src: SHAPE (embedded object: address only); name src: GUESS (medium)
 };
 static_assert(sizeof(Struct_141407cb0_a1) == 0x28, "Struct_141407cb0_a1 layout");
 }
@@ -32,9 +32,9 @@ extern "C" char sub_141407cb0(Struct_141407cb0_a1* self /* src: GUESS (medium) *
     unsigned long long numberChars = numberText[0];
     if (numberText[2] == numberText[0])
         numberChars = (unsigned long long)(numberText + 4);
-    self->unk18 = 0;
-    *(char*)&self->unk20 = 0;
-    self->unk08 = self->unk00;
+    self->length = 0;
+    *(char*)&self->inlineBuffer = 0;
+    self->bufferEnd = self->bufferStart;
     result = bnet_FixedString_Append_00740(self, (void*)numberChars);
     if (textStorage[0] && g_bnet_ModDetails_dtor_pItem) {
         void* fp = g_bnet_ModDetails_dtor_ptr;

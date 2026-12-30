@@ -14,8 +14,8 @@ namespace {
 // Struct_1401db720_cast: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_1401db720_cast {
     unsigned char _pad_0[0x8];
-    long long unk08;                    // 08
-    long long unk10;                    // 10
+    long long pickupSound;                    // 08  src: GUESS (low) (field of BGSPickupPutdownSounds)
+    long long putdownSound;                    // 10  src: GUESS (low) (field of BGSPickupPutdownSounds)
 };
 static_assert(sizeof(Struct_1401db720_cast) == 0x18, "Struct_1401db720_cast layout");
 }
@@ -38,9 +38,9 @@ void BGSPickupPutdownSounds::CopyComponent(BaseFormComponent* apCopyFC /* name s
     // RTDynamicCast of rhs; the copy only runs when the cast succeeds
     Struct_1401db720_cast* cast = (Struct_1401db720_cast*)RTDynamicCast_a97da(apCopyFC, 0, BaseFormComponent_TypeDescriptor, BGSPickupPutdownSounds_TypeDescriptor, 0);  // src: GUESS (medium) (RTDynamicCast result)
     if (cast) {
-        self->unk08 = cast->unk08;
-        cast = (Struct_1401db720_cast*)cast->unk10;
-        self->unk10 = (long long)cast;
+        self->pickupSound = cast->pickupSound;
+        cast = (Struct_1401db720_cast*)cast->putdownSound;
+        self->putdownSound = (long long)cast;
     }
     return;  // src: GUESS (low)
 }

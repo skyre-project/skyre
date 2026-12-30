@@ -6,10 +6,10 @@
 namespace {
 // Struct_141415940_c: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_141415940_c {
-    void* unk00;                        // 00
-    void* unk08;                        // 08
+    void* entriesBegin;                        // 00  src: GUESS (medium)
+    void* entriesEnd;                        // 08  src: GUESS (medium)
     unsigned char _pad_10[0x8];
-    long long unk18;  // 18
+    long long entryCount;  // 18  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_141415940_c) == 0x20, "Struct_141415940_c layout");
 }
@@ -25,11 +25,11 @@ extern "C" void* sub_141415940(void* p) {
     void* result;
     try {
         Struct_141415940_c* c = (Struct_141415940_c*)p;
-        if (c->unk00 == c->unk08)
+        if (c->entriesBegin == c->entriesEnd)
             bnet_FixedVector_bnet_TransferEntry_Destroy_Inline(p);
         else
             std_vector_bnet_TransferEntry_clear(p);
-        c->unk18 = 0;
+        c->entryCount = 0;
         result = std_vector_dtor_f9c40(p);
         if (g_bnet_ModDetails_dtor_pItem) {
             result = g_bnet_ModDetails_dtor_ptr;

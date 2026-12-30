@@ -12,7 +12,7 @@
 namespace {
 // Struct_14122d010_self_b: the fields this code uses; src: SHAPE (1 accesses, class not known)
 struct Struct_14122d010_self_b {
-    void* unk00;  // 00
+    void* owner;  // 00  src: GUESS (medium)
 };
 }
 
@@ -20,7 +20,7 @@ namespace {
 // Struct_14122d010_data: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_14122d010_data {
     unsigned char _pad_0[0x40];
-    unsigned char unk40[0xC];           // 40  src: SHAPE (embedded object: address only)
+    unsigned char angles[0xC];           // 40  src: SHAPE (embedded object: address only); name src: GUESS (medium)
     float scale;                        // 4C  src: GUESS (low)
     unsigned char unk50[0x8];           // 50  src: SHAPE (embedded object: address only)
 };
@@ -104,14 +104,14 @@ void MovementHandlerAgentLargeDeltaIdle::UpdateSmallDelta(void** srcRef /* src: 
         offset.z = g_HighProcessData_ctor_float_2;
     } else {
         // scale set: take the forward vector (GetForwardVector) and scale it
-        MovementUtils_ComputeDirectionFromEulerAngles(&data->unk40, &offset);
+        MovementUtils_ComputeDirectionFromEulerAngles(&data->angles, &offset);
         float scale = data->scale;  // src: GUESS (medium) scale factor
         data = (Struct_14122d010_data*)*srcRef;  // refresh after call
         offset.x = offset.x * scale;
         offset.y = offset.y * scale;
         offset.z = offset.z * scale;
     }
-    Opaque_14122d010_owner* owner = (Opaque_14122d010_owner*)((Struct_14122d010_self_b*)self)[-1].unk00;  // src: GUESS (low) owner object at self-8
+    Opaque_14122d010_owner* owner = (Opaque_14122d010_owner*)((Struct_14122d010_self_b*)self)[-1].owner;  // src: GUESS (low) owner object at self-8
     // EvaluateIdleFallback decides whether the follow offset is valid; on success set the result flag
     if (sub_141235090(owner, query, &data->unk50, &offset))
         *(int*)&self->movementState = 1;  // set result flag

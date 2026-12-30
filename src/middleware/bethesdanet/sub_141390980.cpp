@@ -6,7 +6,7 @@ namespace {
 // Struct_141390980_a1_2: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_141390980_a1_2 {
     unsigned char _pad_0[0x10];
-    unsigned char unk10[0x8];  // 10  src: SHAPE (embedded object: address only)
+    unsigned char deleter[0x8];  // 10  src: SHAPE (embedded object: address only); name src: GUESS (medium)
 };
 static_assert(sizeof(Struct_141390980_a1_2) == 0x18, "Struct_141390980_a1_2 layout");
 }
@@ -15,9 +15,9 @@ namespace {
 // Struct_141390980_a1: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_141390980_a1 {
     unsigned char _pad_0[0x8];
-    void* unk08;  // 08
+    void* resource;  // 08  src: GUESS (medium)
     unsigned char _pad_10[0x68];
-    unsigned char unk78[0x8];  // 78  src: SHAPE (embedded object: address only)
+    unsigned char response[0x8];  // 78  src: SHAPE (embedded object: address only); name src: GUESS (low)
 };
 static_assert(sizeof(Struct_141390980_a1) == 0x80, "Struct_141390980_a1 layout");
 }
@@ -32,12 +32,12 @@ struct SubGuard {
 extern "C" void* sub_141390980(Struct_141390980_a1* self /* src: GUESS (medium) */) {
     void* (*fn)(void*) = 0;
     {
-        SubGuard g((char*)&self->unk78);
+        SubGuard g((char*)&self->response);
     }
-    fn = *(void* (**)(void*))((Struct_141390980_a1_2*)self)->unk10;
+    fn = *(void* (**)(void*))((Struct_141390980_a1_2*)self)->deleter;
     void* result = 0;
     if (fn)
-        result = fn(self->unk08);
-    self->unk08 = 0;
+        result = fn(self->resource);
+    self->resource = 0;
     return result;
 }

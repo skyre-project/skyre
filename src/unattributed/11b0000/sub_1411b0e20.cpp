@@ -7,7 +7,7 @@ namespace {
 // Struct_1411b0e20_node_h: the fields this code uses; src: SHAPE (1 accesses, class not known)
 struct Struct_1411b0e20_node_h {
     unsigned char _pad_0[0x30];
-    unsigned char unk30[0x8];  // 30
+    unsigned char children[0x8];  // 30  src: GUESS (medium)
 };
 }
 
@@ -15,7 +15,7 @@ namespace {
 // Struct_1411b0e20_node: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_1411b0e20_node {
     unsigned char _pad_0[0x30];
-    unsigned long long unk30;  // 30
+    unsigned long long leftChild;  // 30  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_1411b0e20_node) == 0x38, "Struct_1411b0e20_node layout");
 }
@@ -24,7 +24,7 @@ namespace {
 // Struct_1411b0e20_candidate: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_1411b0e20_candidate {
     unsigned char _pad_0[0x38];
-    unsigned long long unk38;  // 38
+    unsigned long long rightChild;  // 38  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_1411b0e20_candidate) == 0x40, "Struct_1411b0e20_candidate layout");
 }
@@ -48,8 +48,8 @@ extern "C" BSFreeBlockTreeNode* sub_1411b0e20(unsigned long long* root /* src: G
                     return (BSFreeBlockTreeNode*)node;  // src: GUESS (low)
             }
             // descend into the child selected by the top bit of keyBits
-            child0 = ((Struct_1411b0e20_node*)node)->unk30;
-            node = ((unsigned long long*)((Struct_1411b0e20_node_h*)node)->unk30)[(keyBits >> 0x3F)];
+            child0 = ((Struct_1411b0e20_node*)node)->leftChild;
+            node = ((unsigned long long*)((Struct_1411b0e20_node_h*)node)->children)[(keyBits >> 0x3F)];
             if (child0 && child0 != node)
                 candidate = child0;
             if (!node)
@@ -62,7 +62,7 @@ extern "C" BSFreeBlockTreeNode* sub_1411b0e20(unsigned long long* root /* src: G
                 nearest = (BSFreeBlockTreeNode*)candidate;
             }
             childOff = 0x30;
-            if (((Struct_1411b0e20_candidate*)candidate)->unk38)
+            if (((Struct_1411b0e20_candidate*)candidate)->rightChild)
                 childOff = 0x38;
         }
     }

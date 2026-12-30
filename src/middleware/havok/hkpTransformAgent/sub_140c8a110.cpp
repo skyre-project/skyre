@@ -6,14 +6,14 @@ namespace {
 // Struct_140c8a110_bodyB: the fields this code uses; src: SHAPE (1 accesses, class not known)
 struct Struct_140c8a110_bodyB {
     unsigned char _pad_0[0x18];
-    int unk18;  // 18
+    int shapeType;  // 18  src: GUESS (medium)
 };
 }
 
 namespace {
 // Struct_140c8a110_dispatcher_el: the fields this code uses; src: SHAPE (1 accesses, class not known)
 struct Struct_140c8a110_dispatcher_el {
-    unsigned char unk00[0x28];  // 00
+    unsigned char agentFunction[0x28];  // 00  src: GUESS (low)
 };
 }
 
@@ -21,7 +21,7 @@ namespace {
 // Struct_140c8a110_v5: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_140c8a110_v5 {
     unsigned char _pad_0[0x28];
-    unsigned long long unk28;  // 28
+    unsigned long long childShape;  // 28  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_140c8a110_v5) == 0x30, "Struct_140c8a110_v5 layout");
 }
@@ -30,7 +30,7 @@ namespace {
 // Struct_140c8a110_v12: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_140c8a110_v12 {
     unsigned char _pad_0[0x18];
-    int unk18;  // 18
+    int shapeType;  // 18  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_140c8a110_v12) == 0x1C, "Struct_140c8a110_v12 layout");
 }
@@ -55,13 +55,13 @@ extern "C" __int64 sub_140c8a110(__m128** bodyA /* src: GUESS (medium) */, __int
     __int64 dispatcher = *input;
     f.v14 = f.v16;
     f.v15 = bodyA;
-    f.v12 = ((Struct_140c8a110_v5*)transformShape)->unk28;
+    f.v12 = ((Struct_140c8a110_v5*)transformShape)->childShape;
     f.v13 = 0;
-    int idx = ((Struct_140c8a110_bodyB*)(*(char**)bodyB))->unk18;
-    int j = ((Struct_140c8a110_v12*)f.v12)->unk18;
+    int idx = ((Struct_140c8a110_bodyB*)(*(char**)bodyB))->shapeType;
+    int j = ((Struct_140c8a110_v12*)f.v12)->shapeType;
     unsigned char b = *(unsigned char*)(dispatcher + 0x20 * j + idx + 0x2B0);
     __int64 k = (__int64)b + 0x45;
     typedef __int64 (*Fn)(void*, __int64*, __int64*, __int64, __int64);
-    Fn fn = *(Fn*)&((Struct_140c8a110_dispatcher_el*)dispatcher)[k].unk00[0];
+    Fn fn = *(Fn*)&((Struct_140c8a110_dispatcher_el*)dispatcher)[k].agentFunction[0];
     return fn(&f, bodyB, input, collector, startCollector);
 }

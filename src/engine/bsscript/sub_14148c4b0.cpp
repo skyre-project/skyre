@@ -30,9 +30,9 @@ namespace {
 // Struct_14148c4b0_entries: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_14148c4b0_entries {
     unsigned char _pad_0[0x10];
-    unsigned int unk10;  // 10
+    unsigned int byteSize;  // 10  src: GUESS (low)
     unsigned char _pad_14[0xC];
-    unsigned char unk20[0x8];  // 20  src: SHAPE (embedded object: address only)
+    unsigned char entries[0x8];  // 20  src: SHAPE (embedded object: address only); name src: GUESS (medium)
 };
 static_assert(sizeof(Struct_14148c4b0_entries) == 0x28, "Struct_14148c4b0_entries layout");
 }
@@ -151,9 +151,9 @@ __forceinline void WriteDword(Stream** streamPtr, unsigned int val) {
 }  // namespace
 
 extern "C" char sub_14148c4b0(Struct_14148c4b0_entries* entries /* src: GUESS (medium) */, Stream** streamPtr /* src: GUESS (medium) */) {
-    unsigned int count = entries->unk10 >> 3;  // src: GUESS (medium)
+    unsigned int count = entries->byteSize >> 3;  // src: GUESS (medium)
     if (count) {
-        Struct_14148c4b0_cur* cur = (Struct_14148c4b0_cur*)&entries->unk20;  // src: GUESS (medium)
+        Struct_14148c4b0_cur* cur = (Struct_14148c4b0_cur*)&entries->entries;  // src: GUESS (medium)
         u64 rem = count;  // src: GUESS (medium)
         do {
             {

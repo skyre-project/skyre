@@ -21,7 +21,7 @@ static_assert(sizeof(Struct_1413a3250_owner) == 0x2C8, "Struct_1413a3250_owner l
 // Struct_1413a3250_root: the object this function receives; only the pointer at 0x23028 is used; src: SHAPE (a view, class not known)
 struct Struct_1413a3250_root {
     unsigned char _pad_0[0x23028];
-    Struct_1413a3250_owner* unk23028;  // 23028
+    Struct_1413a3250_owner* callback;  // 23028  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_1413a3250_root) == 0x23030, "Struct_1413a3250_root layout");
 }
@@ -29,7 +29,7 @@ static_assert(sizeof(Struct_1413a3250_root) == 0x23030, "Struct_1413a3250_root l
 extern "C" void FixedString_Append_28a50(Struct_1413a3250_text* self, const char* text);  // 141328a50
 
 extern "C" void sub_1413a3250(Struct_1413a3250_root* root /* src: GUESS (high) */, const char* text /* src: GUESS (high) */) {
-    Struct_1413a3250_text* owned = &root->unk23028->unk2B0;
+    Struct_1413a3250_text* owned = &root->callback->unk2B0;
     if (owned->length != 0)
         return;
     owned->length = 0;

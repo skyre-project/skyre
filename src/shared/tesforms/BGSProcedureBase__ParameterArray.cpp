@@ -17,9 +17,9 @@ extern "C" char BGSPackageDataList_GetUIDForData(void*, void*);  // 14044c140
 namespace {
 // Struct_14045c5b0_self: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
 struct Struct_14045c5b0_self {
-    long long unk00;  // 00
+    long long entries;  // 00  src: GUESS (medium)
     unsigned char _pad_8[0x8];
-    unsigned int unk10;  // 10
+    unsigned int count;  // 10  src: GUESS (medium)
     unsigned char _pad_14[0x4];
 };
 static_assert(sizeof(Struct_14045c5b0_self) == 0x18, "Struct_14045c5b0_self layout");
@@ -156,10 +156,10 @@ long long BGSProcedureBase__ParameterArray::SetParam(unsigned int index /* src: 
     SKD_FN(14045c5b0);
     Struct_14045c5b0_self* self /* src: GUESS (medium) */ = (Struct_14045c5b0_self*)this;
     // dword at +0x10 is the element count; grow when index is not below it
-    if (self->unk10 <= index)
+    if (self->count <= index)
         BSTArray_SetSize(self, index + 1);
-    long long data = self->unk00;  // src: GUESS (medium)
-    ((long long*)self->unk00)[index] = value;
+    long long data = self->entries;  // src: GUESS (medium)
+    ((long long*)self->entries)[index] = value;
     return data;  // src: GUESS (low)
 }
 

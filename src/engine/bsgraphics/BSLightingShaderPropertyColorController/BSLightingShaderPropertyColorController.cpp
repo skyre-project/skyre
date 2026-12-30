@@ -16,7 +16,7 @@ namespace {
 // Struct_14157b890_slotBase: the fields this code uses; src: SHAPE (1 accesses, class not known)
 struct Struct_14157b890_slotBase {
     unsigned char _pad_0[0x8];
-    int unk08;  // 08
+    int blue;  // 08  src: GUESS (medium)
 };
 }
 
@@ -27,9 +27,9 @@ namespace {
 // Struct_14157b890_target: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_14157b890_target {
     unsigned char _pad_0[0x78];
-    char* unk78;  // 78
+    char* material;  // 78  src: GUESS (medium)
     unsigned char _pad_80[0x70];
-    Struct_14157b890_slotPtr* unkF0;  // F0
+    Struct_14157b890_slotPtr* emissiveColor;  // F0  src: GUESS (low)
 };
 static_assert(sizeof(Struct_14157b890_target) == 0xF8, "Struct_14157b890_target layout");
 }
@@ -54,7 +54,7 @@ namespace {
 // Struct_14157b890_slotPtr: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
 struct Struct_14157b890_slotPtr {
     double packed;                       // 00  src: GUESS (low)
-    int unk08;                          // 08
+    int blue;                          // 08  src: GUESS (medium)
     unsigned char _pad_C[0x4];
 };
 static_assert(sizeof(Struct_14157b890_slotPtr) == 0x10, "Struct_14157b890_slotPtr layout");
@@ -224,16 +224,16 @@ LABEL_13:
             packed = *(double*)&out.v;
             slotIndex = this->type;
             if (slotIndex == 1) {
-                slotPtr = ((Struct_14157b890_target*)this->target)->unkF0;
+                slotPtr = ((Struct_14157b890_target*)this->target)->emissiveColor;
                 slotPtr->packed = packed;
                 result = out.k;
-                slotPtr->unk08 = out.k;
+                slotPtr->blue = out.k;
             } else {
                 slotOffset = BSLightingShaderPropertyColorController_uiOffsetTableA[slotIndex];
-                slotBase = ((Struct_14157b890_target*)this->target)->unk78;
+                slotBase = ((Struct_14157b890_target*)this->target)->material;
                 *(double*)(slotBase + slotOffset) = packed;
                 result = out.k;
-                ((Struct_14157b890_slotBase*)((char*)slotBase + slotOffset))->unk08 = out.k;
+                ((Struct_14157b890_slotBase*)((char*)slotBase + slotOffset))->blue = out.k;
             }
         }
     }

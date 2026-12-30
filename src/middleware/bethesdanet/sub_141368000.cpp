@@ -1,5 +1,5 @@
 // name: AppendMessageOnce  // src: GUESS (confidence: low) (sub_141368000 is a 42-byte wrapper that resets a text slot and appends to it once)
-// sub_141368000: if the text slot at owner->inner+0x2B0 is still empty (its length is zero), clears it and appends the given text to it.
+// sub_141368000: if the text slot at owner->callback+0x2B0 is still empty (its length is zero), clears it and appends the given text to it.
 #include <cstddef>
 
 namespace {
@@ -25,16 +25,16 @@ static_assert(offsetof(Struct_141368000_inner, text) == 0x2B0, "text offset");
 // Struct_141368000_owner: the object passed in, with the inner block pointer at 23028; src: SHAPE (class not known)
 struct Struct_141368000_owner {
     unsigned char _pad_0[0x23028];
-    Struct_141368000_inner* inner;  // 23028  // src: GUESS (confidence: low)
+    Struct_141368000_inner* callback;  // 23028  // src: GUESS (confidence: low)
 };
-static_assert(offsetof(Struct_141368000_owner, inner) == 0x23028, "inner offset");
+static_assert(offsetof(Struct_141368000_owner, callback) == 0x23028, "inner offset");
 }
 
 // sub_141328a50: FixedString::Append, appends a text up to its zero terminator; src: GUESS (confidence: high) (the messages name the class FixedString)
 extern "C" void FixedString_Append_28a50(Struct_141368000_fixedString* self, const char* text);  // 141328a50
 
 extern "C" void sub_141368000(Struct_141368000_owner* owner /* src: GUESS (high) */, const char* text /* src: GUESS (high) */) {
-    Struct_141368000_inner* inner = owner->inner;
+    Struct_141368000_inner* inner = owner->callback;
     if (inner->text.length != 0)
         return;
     inner->text.length = 0;

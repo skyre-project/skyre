@@ -11,12 +11,12 @@ namespace {
 // Struct_1410f4bb0_v10: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
 struct Struct_1410f4bb0_v10 {
     unsigned char _pad_0[0x60];
-    void* unk60;                        // 60
-    int unk68;                          // 68
+    void* planes;                        // 60  src: GUESS (medium)
+    int numPlanes;                          // 68  src: GUESS (medium)
     unsigned char _pad_6C[0x154];
-    int unk1C0;  // 1C0
+    int hullId;  // 1C0  src: GUESS (low)
     unsigned char _pad_1C4[0x2];
-    unsigned char unk1C6;  // 1C6
+    unsigned char hasIndices;  // 1C6  src: GUESS (medium)
     unsigned char _pad_1C7[0x1];
 };
 static_assert(sizeof(Struct_1410f4bb0_v10) == 0x1C8, "Struct_1410f4bb0_v10 layout");
@@ -38,12 +38,12 @@ extern "C" void* DAT_14325a898;
 extern "C" uint8_t* sub_1410f4bb0(hkgpConvexHull* self, uint8_t* out /* src: GUESS (medium) */, const __m128* origin, const __m128* direction, float* minFractionInOut, int* planeOut) {
     if (hkgpConvexHull_getDimensions((char*)self) == 3) {
         Struct_1410f4bb0_v10* data = (Struct_1410f4bb0_v10*)self->data;
-        if (!data->unk1C6) {
+        if (!data->hasIndices) {
             void* errorStream[3];
             char buffer[592];
             hkErrStream_ctor(errorStream, buffer, 0x200);
             void* afterPrefix = hkOstream_write_char_const((char*)errorStream, "No index available (");
-            char* afterMargin = hkOstream_write_unsigned_int((char*)afterPrefix, data->unk1C0);
+            char* afterMargin = hkOstream_write_unsigned_int((char*)afterPrefix, data->hullId);
             hkOstream_write_char_const(afterMargin, ") hkgpConvexHull::buildIndices need to be called before this operation.");
             void* errObj = hkSingleton_hkError_s_instance;
             if (((hkError*)errObj)->message(3, 0x79F9D886u, buffer, "P:\\P4\\Other\\DevRel\\Clients\\Bethesda\\TESV\\2010_2_Release_NewRSYS\\Source\\Common/Internal/GeometryProcessing/ConvexHull/hkgpConvexHullInternals.h", 0x167)) {
@@ -56,8 +56,8 @@ extern "C" uint8_t* sub_1410f4bb0(hkgpConvexHull* self, uint8_t* out /* src: GUE
         int hitPlane = -1;
         float enterFraction = kFloat_Neg3p40282e38;
         float leaveFraction = kFloat_3p40282e38;
-        int64_t unk68 = hullData->unk68;
-        const __m128* unk60 = (const __m128*)hullData->unk60;
+        int64_t unk68 = hullData->numPlanes;
+        const __m128* unk60 = (const __m128*)hullData->planes;
         int planeIndex = 0;
 
         if (unk68 > 0) {

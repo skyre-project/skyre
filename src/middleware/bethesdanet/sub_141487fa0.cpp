@@ -6,7 +6,7 @@ namespace {
 // Struct_141487fa0_self: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_141487fa0_self {
     unsigned char _pad_0[0x21FB8];
-    unsigned char unk21FB8[0x8];  // 21FB8  src: SHAPE (embedded object: address only)
+    unsigned char jsonWriter[0x8];  // 21FB8  src: SHAPE (embedded object: address only); name src: GUESS (medium)
 };
 static_assert(sizeof(Struct_141487fa0_self) == 0x21FC0, "Struct_141487fa0_self layout");
 }
@@ -44,7 +44,7 @@ extern "C" void sub_141487fa0(Struct_141487fa0_self* self, char* token /* src: G
     char* unk10 = object->first;
     if (object->end == unk10)
         unk10 = (char*)&object->inlineText;
-    JsonWriter_BeginObject((char*)&self->unk21FB8);
-    JsonWriter_WriteTextMember(&self->unk21FB8, str_token, unk10);
-    JsonWriter_EndObject((Q*)&self->unk21FB8);
+    JsonWriter_BeginObject((char*)&self->jsonWriter);
+    JsonWriter_WriteTextMember(&self->jsonWriter, str_token, unk10);
+    JsonWriter_EndObject((Q*)&self->jsonWriter);
 }

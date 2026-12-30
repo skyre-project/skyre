@@ -79,7 +79,7 @@ namespace {
 // Struct_140850870_moduleTls: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_140850870_moduleTls {
     unsigned char _pad_0[0x2A08];
-    int unk2A08;  // 2A08
+    int initThreadEpoch;  // 2A08  src: GUESS (medium)
     unsigned char _pad_2A0C[0x4];
 };
 static_assert(sizeof(Struct_140850870_moduleTls) == 0x2A10, "Struct_140850870_moduleTls layout");
@@ -238,7 +238,7 @@ unsigned CombatMagicCasterBoundItem::GetObjectType_140850870() {
     char* threadTls = (char*)__readgsqword(0x58);  // src: GUESS (high) thread TLS array from gs:[0x58]
     Struct_140850870_moduleTls* moduleTls = (Struct_140850870_moduleTls*)*(char**)(threadTls + (size_t)tlsSlot * 8);  // src: GUESS (medium) per-module TLS block
     // Fast path: init generation already reached, return cached id.
-    if (CombatMagicCasterBoundItem_GetObjectType_50870_guard <= moduleTls->unk2A08) {
+    if (CombatMagicCasterBoundItem_GetObjectType_50870_guard <= moduleTls->initThreadEpoch) {
         return CombatMagicCasterBoundItem_GetObjectType_50870_static_int;
     }
     try {

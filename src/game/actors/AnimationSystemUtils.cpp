@@ -126,7 +126,7 @@ namespace {
 // Struct_1405483d0_cur: the part of an object this function uses, size is the step of its loop; src: SHAPE (a view, class not known)
 struct Struct_1405483d0_cur {
     unsigned char _pad_0[0x8];
-    float unk08;  // 08
+    float playbackSpeed;  // 08  src: GUESS (low)
     unsigned char _pad_C[0x14];
 };
 static_assert(sizeof(Struct_1405483d0_cur) == 0x20, "Struct_1405483d0_cur layout");
@@ -561,7 +561,7 @@ float AnimationSystemUtils::GetAnimationMaxDuration(void* object) {
                 long long out[2] = {0, 0};  // src: GUESS (medium) lookup result pair
                 if ((unsigned char)AnimationClipDataSingleton_GetClipInformation(g_pAnimationClipDataSingleton, &name.data, cur, out) && out[1]) {
                     float v = *(float*)(out[1] + 0x20);  // src: GUESS (low) item value
-                    float d = cur->unk08;  // src: GUESS (low) item duration
+                    float d = cur->playbackSpeed;  // src: GUESS (low) item duration
                     if (d > threshold)
                         v = v / d;
                     __m128 v_ss = _mm_set_ss(v);  // src: GUESS (low) scalar lane for max

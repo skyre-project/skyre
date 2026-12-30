@@ -229,7 +229,7 @@ namespace {
 // Struct_1401dd010_form: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_1401dd010_form {
     unsigned char _pad_0[0x60];
-    char* unk60;  // 60
+    char* templateForm;  // 60  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_1401dd010_form) == 0x68, "Struct_1401dd010_form layout");
 }
@@ -237,7 +237,7 @@ namespace {
 // Struct_1401dd010_parent: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_1401dd010_parent {
     unsigned char _pad_0[0x1A];
-    unsigned char unk1A;  // 1A
+    unsigned char formType;  // 1A  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_1401dd010_parent) == 0x1B, "Struct_1401dd010_parent layout");
 }
@@ -813,8 +813,8 @@ char TESActorBaseData::HasCircularTemplateHierarchy(void* form__p) {
         }
     }
 
-    Struct_1401dd010_parent* parent = (Struct_1401dd010_parent*)form->unk60;  // src: GUESS (medium)
-    if (!parent || parent->unk1A != 0x2B)
+    Struct_1401dd010_parent* parent = (Struct_1401dd010_parent*)form->templateForm;  // src: GUESS (medium)
+    if (!parent || parent->formType != 0x2B)
         return 0;
 
     DepthGuard guard;  // src: GUESS (medium)
@@ -841,7 +841,7 @@ char TESActorBaseData::HasCircularTemplateHierarchy(void* form__p) {
     }
 
     // Second lookup walks the parent's bucket to decide the result, recursing up the chain on a miss.
-    char* parent2 = form->unk60;  // src: GUESS (low)
+    char* parent2 = form->templateForm;  // src: GUESS (low)
     unsigned int bucket2 = ((unsigned int (*)(void*, char*))(*(void***)g_NiTMapBase_DFALL_NiTMapItem_TESForm_Ptr_bool_TESForm_Ptr_bool)[1])(g_NiTMapBase_DFALL_NiTMapItem_TESForm_Ptr_bool_TESForm_Ptr_bool, parent2);  // src: GUESS (low)
     Node* found = ((Node**)TESActorBaseData_HasCircularTemplateHierarchy_static_pNode)[bucket2];  // src: GUESS (low)
     if (!found)
@@ -855,7 +855,7 @@ char TESActorBaseData::HasCircularTemplateHierarchy(void* form__p) {
         result = 1;
     else
     LABEL_11:
-        result = TESActorBaseData_HasCircularTemplateHierarchy((Struct_1401dd010_form*)(form->unk60));
+        result = TESActorBaseData_HasCircularTemplateHierarchy((Struct_1401dd010_form*)(form->templateForm));
 
     return result;
 }

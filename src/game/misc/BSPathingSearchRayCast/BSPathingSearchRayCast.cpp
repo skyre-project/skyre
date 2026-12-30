@@ -126,7 +126,7 @@ namespace {
 // Struct_141241130_prev: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_141241130_prev {
     unsigned char _pad_0[0x8];
-    unsigned char unk08[0x8];           // 08  src: SHAPE (embedded object: address only)
+    unsigned char refCount[0x8];           // 08  src: SHAPE (embedded object: address only); name src: GUESS (medium)
 };
 static_assert(sizeof(Struct_141241130_prev) == 0x10, "Struct_141241130_prev layout");
 }
@@ -134,8 +134,8 @@ namespace {
 // Struct_141241130_oldSingleton: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_141241130_oldSingleton {
     unsigned char _pad_0[0x8];
-    unsigned char unk08[0x28];          // 08  src: SHAPE (embedded object: address only)
-    char* unk30;                        // 30
+    unsigned char _refCount[0x28];          // 08  src: SHAPE (embedded object: address only); name src: GUESS (low) (field of NiAVObject)
+    char* parent;                        // 30  src: GUESS (low) (field of NiAVObject)
 };
 static_assert(sizeof(Struct_141241130_oldSingleton) == 0x38, "Struct_141241130_oldSingleton layout");
 }
@@ -540,7 +540,7 @@ void* BSPathingSearchRayCast::CreateDebugGeometryRoot() {
   NiNode* newObj = 0;  // src: GUESS (medium) constructed object returned to caller [retyped newObj -> NiNode: GUESS (confidence: medium), read off the code]
   Struct_141241130_oldSingleton* oldSingleton = (Struct_141241130_oldSingleton*)g_BSPathingSearchRayCast_pNiAVObject;  // src: GUESS (medium) current global singleton
   if (oldSingleton) {
-    char* inner = oldSingleton->unk30;  // src: GUESS (low) sub-object released before swap
+    char* inner = oldSingleton->parent;  // src: GUESS (low) sub-object released before swap
     if (inner) {
       // Vtable slot 0x1C0 detaches the old singleton from its sub-object before the swap.
       (*(void (**)(void*, void*))(*(char**)inner + 0x1c0))(inner, oldSingleton);
@@ -549,7 +549,7 @@ void* BSPathingSearchRayCast::CreateDebugGeometryRoot() {
     if (oldSingleton) {
       g_BSPathingSearchRayCast_pNiAVObject = 0;
       // Drop the global's reference (+8 is the intrusive refcount); destroy when it was the last one.
-      if (_InterlockedExchangeAdd((volatile long*)&oldSingleton->unk08, -1) == 1)
+      if (_InterlockedExchangeAdd((volatile long*)&oldSingleton->_refCount, -1) == 1)
         ((NiRefObject*)oldSingleton)->DeleteThis();
     }
   }
@@ -565,7 +565,7 @@ void* BSPathingSearchRayCast::CreateDebugGeometryRoot() {
       _InterlockedIncrement((volatile long*)&newObj->_refCount);
     g_BSPathingSearchRayCast_pNiAVObject = newObj;
     if (prev) {
-      if (_InterlockedExchangeAdd((volatile long*)&prev->unk08, -1) == 1)
+      if (_InterlockedExchangeAdd((volatile long*)&prev->refCount, -1) == 1)
         return ((void * (*)(void *))(*(const NiRefObject_vtbl**)prev)->DeleteThis)(prev);
     }
   }

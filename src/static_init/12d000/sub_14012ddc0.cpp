@@ -22,7 +22,7 @@ struct Struct_14012ddc0_src {
     unsigned char top[0x4];           // 10  src: SHAPE (embedded object: address only); name src: GUESS (medium)
     unsigned char right[0x4];           // 14  src: SHAPE (embedded object: address only); name src: GUESS (medium)
     unsigned char bottom[0x8];           // 18  src: SHAPE (embedded object: address only); name src: GUESS (medium)
-    unsigned long long unk20;           // 20
+    unsigned long long viewport;           // 20  src: GUESS (medium)
     unsigned int unk28;                 // 28
     unsigned char _pad_2C[0x4];
     unsigned long long unk30;           // 30
@@ -48,7 +48,7 @@ extern "C" void* sub_14012ddc0(UI_element* self, const Struct_14012ddc0_src* src
   _mm_store_ss((float*)&self->right, b);
   _mm_store_ss((float*)&self->bottom, c);
   *(unsigned*)&self->left = w;  // src: GUESS (confidence: low) (read off the code: member none)
-  *(unsigned long long*)&self->viewport = (const unsigned long long)src->unk20;
+  *(unsigned long long*)&self->viewport = (const unsigned long long)src->viewport;
   self->unk28 = (const unsigned int)src->unk28;
   *(unsigned long long*)&self->button3 = (const unsigned long long)src->unk30;
   std_vector_T_ctor_2c5c0((char*)&self->childrenBegin, (const char*)&src->children);

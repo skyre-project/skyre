@@ -8,9 +8,9 @@ namespace {
 // Struct_141082ee0_other: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_141082ee0_other {
     unsigned char _pad_0[0x68];
-    float unk68;                        // 68
-    float unk6C;                        // 6C
-    float unk70;                        // 70
+    float scaleX;                        // 68  src: GUESS (low)
+    float scaleY;                        // 6C  src: GUESS (low)
+    float scaleZ;                        // 70  src: GUESS (low)
 };
 static_assert(sizeof(Struct_141082ee0_other) == 0x74, "Struct_141082ee0_other layout");
 }
@@ -22,5 +22,5 @@ extern "C" char DAT_1420ced80[];
 // sub_141082ee0: true when the 3 floats at a2+0x68 equal the constants at DAT_1420ced78/7c/80.
 bool bhkShape::CanShare(char* other /* src: GUESS (low) */) {
     SKD_FN(141082ee0);
-    return *(float*)g_Explosion_TestExplosionUnderWater_float == ((Struct_141082ee0_other*)other)->unk68 && *(float*)g_Explosion_TestExplosionUnderWater_float_2 == ((Struct_141082ee0_other*)other)->unk6C && *(float*)g_Explosion_TestExplosionUnderWater_float_3 == ((Struct_141082ee0_other*)other)->unk70;
+    return *(float*)g_Explosion_TestExplosionUnderWater_float == ((Struct_141082ee0_other*)other)->scaleX && *(float*)g_Explosion_TestExplosionUnderWater_float_2 == ((Struct_141082ee0_other*)other)->scaleY && *(float*)g_Explosion_TestExplosionUnderWater_float_3 == ((Struct_141082ee0_other*)other)->scaleZ;
 }

@@ -9,12 +9,12 @@ struct Opaque_14100d660_block;
 namespace {
 // Struct_14100d660_refObj: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
 struct Struct_14100d660_refObj {
-    void* unk00;                        // 00
-    void* unk08;                        // 08
+    void* extraResource;                        // 00  src: GUESS (low)
+    void* gpuResource;                        // 08  src: GUESS (low)
     unsigned char _pad_10[0x10];
-    long unk20;  // 20
+    long refCount;  // 20  src: GUESS (medium)
     unsigned char _pad_24[0xC];
-    void* unk30;  // 30
+    void* memoryBlock;  // 30  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_14100d660_refObj) == 0x38, "Struct_14100d660_refObj layout");
 }
@@ -27,16 +27,16 @@ extern "C" int DAT_14369ac98;
 extern "C" long long sub_14100d660(void* ctx /* src: GUESS (low) */, Struct_14100d660_refObj* refObj /* src: GUESS (medium) */) {
     (void)ctx;
     try {
-        unsigned prevRefCount = _InterlockedExchangeAdd(&refObj->unk20, -1);  // src: GUESS (high)
+        unsigned prevRefCount = _InterlockedExchangeAdd(&refObj->refCount, -1);  // src: GUESS (high)
         if (prevRefCount != 1)
             return prevRefCount;
         // last reference dropped: release the child object first
-        char* child = (char*)refObj->unk08;  // src: GUESS (medium)
+        char* child = (char*)refObj->gpuResource;  // src: GUESS (medium)
         (*(void (**)(void*))(*(char**)child + 0x10))(child);
-        char* owner = (char*)refObj->unk00;  // src: GUESS (low)
+        char* owner = (char*)refObj->extraResource;  // src: GUESS (low)
         if (owner)
             (*(void (**)(void*))(*(char**)owner + 0x10))(owner);
-        Opaque_14100d660_block* block = (Opaque_14100d660_block*)refObj->unk30;  // src: GUESS (medium)
+        Opaque_14100d660_block* block = (Opaque_14100d660_block*)refObj->memoryBlock;  // src: GUESS (medium)
         // lazy one-time init of the memory manager state before freeing
         if (MemoryManager_Instance_uiinitFence != 2)
             MemoryManager_Instance_cbuffer.OneTimeInit(&MemoryManager_Instance_uiinitFence);

@@ -301,10 +301,10 @@ static_assert(sizeof(Struct_140798d30_v9) == 0x8, "Struct_140798d30_v9 layout");
 namespace {
 // Struct_140798e20_v4: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_140798e20_v4 {
-    void* unk00;                        // 00
-    unsigned int unk08;                 // 08
+    void* entries;                        // 00  src: GUESS (medium)
+    unsigned int capacity;                 // 08  src: GUESS (medium)
     unsigned char _pad_C[0x4];
-    unsigned char unk10[0x8];  // 10  src: SHAPE (embedded object: address only)
+    unsigned char count[0x8];  // 10  src: SHAPE (embedded object: address only); name src: GUESS (medium)
 };
 static_assert(sizeof(Struct_140798e20_v4) == 0x18, "Struct_140798e20_v4 layout");
 }
@@ -2240,10 +2240,10 @@ int MovementControllerNPC::PostMessageA(unsigned long long* aspMessage /* name s
     IAllocatorFunctor_140798e20 f;
     f.vt = BSTArrayAllocatorFunctor_BSTArrayHeapAllocator_vftable;
     f.p = messageList;
-    unsigned idx = BSTArrayBase_AddUninitialized((unsigned*)&messageList->unk10, (IAllocatorFunctor_140795350*)&f, messageList->unk08, 8);
+    unsigned idx = BSTArrayBase_AddUninitialized((unsigned*)&messageList->count, (IAllocatorFunctor_140795350*)&f, messageList->capacity, 8);
     int r = idx;
     if (idx != 0xFFFFFFFFu) {
-        unsigned long long* arr = (unsigned long long*)messageList->unk00;
+        unsigned long long* arr = (unsigned long long*)messageList->entries;
         arr[idx] = *aspMessage;
         Opaque_140798e20_v* v = (Opaque_140798e20_v*)*aspMessage;
         if (v)

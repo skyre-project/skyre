@@ -55,13 +55,13 @@ struct Struct_140e20220_edges {
     std::int32_t moveX;                 // 10  // src: GUESS (confidence: high)
     std::int32_t moveY;                 // 14  // src: GUESS (confidence: high)
     std::uint8_t _pad_18[0x8];
-    std::uint8_t* unk20;                // 20  path end in this page
-    std::uint8_t* unk28;                // 28  path end otherwise
+    std::uint8_t* pageEnd;                // 20  path end in this page  src: GUESS (medium)
+    std::uint8_t* pathEnd;                // 28  path end otherwise  src: GUESS (medium)
     float scale;                        // 30  // src: GUESS (confidence: high)
     std::uint8_t _pad_34[0x4];
 };
 static_assert(offsetof(Struct_140e20220_edges, moveX) == 0x10, "moveX");
-static_assert(offsetof(Struct_140e20220_edges, unk20) == 0x20, "unk20");
+static_assert(offsetof(Struct_140e20220_edges, pageEnd) == 0x20, "unk20");
 static_assert(offsetof(Struct_140e20220_edges, scale) == 0x30, "scale");
 static_assert(sizeof(Struct_140e20220_edges) == 0x38, "Struct_140e20220_edges layout");
 
@@ -187,7 +187,7 @@ extern "C" void sub_140e20220(Struct_140e20220_shape* shape /* src: GUESS (mediu
                 bound->right = right;
                 bound->bottom = bottom;
             }
-            cur = edges.unk20 ? edges.unk20 : edges.unk28;
+            cur = edges.pageEnd ? edges.pageEnd : edges.pathEnd;
         } else {
             if (index >= count)
                 return;

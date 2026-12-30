@@ -41,7 +41,7 @@ namespace {
 struct Struct_140ed7f90_oldDrive {
     char* unk00;  // 00
     unsigned char _pad_8[0x48];
-    int unk50;  // 50
+    int refCount;  // 50  src: GUESS (medium)
     unsigned char _pad_54[0x4];
 };
 static_assert(sizeof(Struct_140ed7f90_oldDrive) == 0x58, "Struct_140ed7f90_oldDrive layout");
@@ -58,7 +58,7 @@ namespace {
 // Struct_140ed7f90_drive: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_140ed7f90_drive {
     unsigned char _pad_0[0x68];
-    char* unk68;  // 68
+    char* task;  // 68  src: GUESS (low)
     unsigned char _pad_70[0x4];
     unsigned int pending;                 // 74  src: GUESS (low)
     unsigned char unk78[0x8];           // 78  src: SHAPE (embedded object: address only)
@@ -334,14 +334,14 @@ unsigned long long BSResource__CacheDrive::RegisterTask(void* source__p, int mod
             if (newDrive)
                 _InterlockedIncrement((volatile long*)&*(int*)&newDrive->refCount);
             owner->impl = newDrive;
-            if (oldDrive && _InterlockedDecrement((volatile long*)&oldDrive->unk50) == 0)
+            if (oldDrive && _InterlockedDecrement((volatile long*)&oldDrive->refCount) == 0)
                 ((PolymorphicObject*)oldDrive)->DeletingDtor(1);
         }
         Struct_140ed7f90_drive* drive = (Struct_140ed7f90_drive*)owner->impl;  // src: GUESS (medium)
         BSThread_Initialize((BSThread*)drive, 0x4000);
         unsigned int pending = drive->pending;  // src: GUESS (low)
         if (pending != 0xFFFFFFFF) {
-            char* obj = drive->unk68;  // src: GUESS (low)
+            char* obj = drive->task;  // src: GUESS (low)
             (*(void (**)(char*, unsigned int, char*))(*(char**)obj + 8))(obj, pending, (char*)&drive->unk78);
         }
     }

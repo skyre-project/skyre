@@ -15,8 +15,8 @@ namespace {
 // Struct_1401c68a0_list: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
 struct Struct_1401c68a0_list {
     void* next;                        // 00  src: GUESS (low)
-    void* unk08;                        // 08
-    unsigned int unk10;                 // 10
+    void* tail;                        // 08  src: GUESS (low)
+    unsigned int count;                 // 10  src: GUESS (medium)
     unsigned char _pad_14[0x4];
 };
 static_assert(sizeof(Struct_1401c68a0_list) == 0x18, "Struct_1401c68a0_list layout");
@@ -33,7 +33,7 @@ extern "C" void sub_1401c68a0(Struct_1401c68a0_list* list /* src: GUESS (medium)
             operator_delete_sized(node, 0x18);
         } while (next);
     }
-    list->unk10 = 0;  // list count/size field reset
+    list->count = 0;  // list count/size field reset
     list->next = 0;
-    list->unk08 = 0;
+    list->tail = 0;
 }

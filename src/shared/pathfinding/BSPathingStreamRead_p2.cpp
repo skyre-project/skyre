@@ -14,7 +14,7 @@ namespace {
 // Struct_1411eb040_result: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_1411eb040_result {
     unsigned char _pad_0[0x8];
-    int unk08;  // 08
+    int refCount;  // 08  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_1411eb040_result) == 0xC, "Struct_1411eb040_result layout");
 }
@@ -22,9 +22,9 @@ static_assert(sizeof(Struct_1411eb040_result) == 0xC, "Struct_1411eb040_result l
 namespace {
 // Struct_1411eb040_entry: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
 struct Struct_1411eb040_entry {
-    unsigned int unk00;  // 00
+    unsigned int typeKey;  // 00  src: GUESS (medium)
     unsigned char _pad_4[0x4];
-    void* unk08;                        // 08
+    void* factory;                        // 08  src: GUESS (medium)
     void* next;                        // 10  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_1411eb040_entry) == 0x18, "Struct_1411eb040_entry layout");
@@ -81,12 +81,12 @@ char BSPathingStreamRead::sub_1411eb040(void** outPtr /* src: GUESS (medium) */)
             entry = &((Struct_1411eb040_entry*)tbl)[(unsigned long long)idx];
             if (entry->next) {
                 // Walk the bucket chain; stop at the sentinel node.
-                while (entry->unk00 != key) {
+                while (entry->typeKey != key) {
                     entry = (Struct_1411eb040_entry*)entry->next;
                     if ((char*)entry == *(char**)ResolveKeyedHandler_static_ptr_2)
                         goto LABEL_10;
                 }
-                obj = (IBSTCreator*)entry->unk08;
+                obj = (IBSTCreator*)entry->factory;
                 if (obj)
                     result = (Struct_1411eb040_result*)((void* (*)(void*, void*))(*(const IBSTCreator_vtbl**)obj)->CreateImpl)(obj, *(void**)ResolveKeyedHandler_static_ptr_2);
             }
@@ -96,7 +96,7 @@ char BSPathingStreamRead::sub_1411eb040(void** outPtr /* src: GUESS (medium) */)
         if ((char*)result != (char*)oldPtr) {
             // Take a reference on the new holder before releasing the old one.
             if (result)
-                _InterlockedIncrement((volatile long*)&result->unk08);
+                _InterlockedIncrement((volatile long*)&result->refCount);
             *outPtr = result;
             if (oldPtr) {
                 // Release the old holder; destroy it when the count drops to zero.

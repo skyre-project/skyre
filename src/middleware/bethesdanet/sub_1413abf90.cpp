@@ -17,18 +17,18 @@ static_assert(offsetof(Struct_1413abf90_text, flag) == 0x10, "flag offset");
 // Struct_1413abf90_owner: the sub-object holding the text slot; src: SHAPE (unk<offset>)
 struct Struct_1413abf90_owner {
     unsigned char _pad_0[0xA90];
-    Struct_1413abf90_text unkA90;  // A90  // src: GUESS (confidence: medium) (the text slot)
+    Struct_1413abf90_text errorText;  // A90  // src: GUESS (confidence: medium) (the text slot); name src: GUESS (medium)
 };
 static_assert(sizeof(Struct_1413abf90_owner) == 0xAA8, "Struct_1413abf90_owner layout");
-static_assert(offsetof(Struct_1413abf90_owner, unkA90) == 0xA90, "unkA90 offset");
+static_assert(offsetof(Struct_1413abf90_owner, errorText) == 0xA90, "unkA90 offset");
 
 // Struct_1413abf90_self: the part of the object this function uses; src: SHAPE (unk<offset>)
 struct Struct_1413abf90_self {
     unsigned char _pad_0[0x23028];
-    Struct_1413abf90_owner* unk23028;  // 23028  // src: GUESS (confidence: medium) (sub-object that holds the text slot)
+    Struct_1413abf90_owner* callback;  // 23028  // src: GUESS (confidence: medium) (sub-object that holds the text slot); name src: GUESS (medium)
 };
 static_assert(sizeof(Struct_1413abf90_self) == 0x23030, "Struct_1413abf90_self layout");
-static_assert(offsetof(Struct_1413abf90_self, unk23028) == 0x23028, "unk23028 offset");
+static_assert(offsetof(Struct_1413abf90_self, callback) == 0x23028, "unk23028 offset");
 
 // empties the slot; retail writes the length even though it was just seen to be zero
 static __forceinline void ClearText(Struct_1413abf90_text* text) {
@@ -41,10 +41,10 @@ static __forceinline void ClearText(Struct_1413abf90_text* text) {
 extern "C" void FixedString_Append_28a50(Struct_1413abf90_text* self /* src: GUESS (high) */, const char* text /* src: GUESS (high) */);  // 141328a50
 
 extern "C" void sub_1413abf90(Struct_1413abf90_self* self /* src: GUESS (high) */, const char* text /* src: GUESS (high) */) {
-    Struct_1413abf90_owner* owner = self->unk23028;
-    if (owner->unkA90.length != 0)
+    Struct_1413abf90_owner* owner = self->callback;
+    if (owner->errorText.length != 0)
         return;
-    Struct_1413abf90_text* slot = &owner->unkA90;
+    Struct_1413abf90_text* slot = &owner->errorText;
     ClearText(slot);
     FixedString_Append_28a50(slot, text);
 }

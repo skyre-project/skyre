@@ -8,8 +8,8 @@
 namespace {
 // Struct_141177850_entry: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_141177850_entry {
-    unsigned long long unk00;           // 00
-    unsigned int unk08;                 // 08
+    unsigned long long fileKey;           // 00  src: GUESS (medium)
+    unsigned int directoryHash;                 // 08  src: GUESS (low)
     unsigned char _pad_C[0x4];
 };
 static_assert(sizeof(Struct_141177850_entry) == 0x10, "Struct_141177850_entry layout");
@@ -34,8 +34,8 @@ extern "C" long long sub_141177850(Struct_1411758a0* table /* src: GUESS (medium
             if (prevResult)
                 result = prevResult;
             count = 1;
-        } else if (entry->unk08 == query[2] &&
-                   entry->unk00 == (highKey | lowKey)) {
+        } else if (entry->directoryHash == query[2] &&
+                   entry->fileKey == (highKey | lowKey)) {
             // Key and id match: this is the slot we want.
             result = (long long)&entries[slot];
             count = 1;

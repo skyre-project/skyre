@@ -6,8 +6,8 @@ namespace {
 // Struct_141007b20_self: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_141007b20_self {
     unsigned char _pad_0[0x10];
-    unsigned char unk10[0x27C8];        // 10  src: SHAPE (embedded object: address only)
-    unsigned long long unk27D8;         // 27D8
+    unsigned char rendererData[0x27C8];        // 10  src: SHAPE (embedded object: address only); name src: GUESS (medium)
+    unsigned long long clearColor;         // 27D8  src: GUESS (medium)
     unsigned long long unk27E0;         // 27E0
 };
 static_assert(sizeof(Struct_141007b20_self) == 0x27E8, "Struct_141007b20_self layout");
@@ -16,10 +16,10 @@ extern "C" char* BSGraphics_RendererData_ctor(void* p);  // 141013cf0
 extern "C" void* DAT_143330188;
 
 extern "C" char* sub_141007b20(Struct_141007b20_self* self /* src: GUESS (high) */) {
-    char* subobject = (char*)&self->unk10;  // src: GUESS (medium) (embedded object at +0x10)
+    char* subobject = (char*)&self->rendererData;  // src: GUESS (medium) (embedded object at +0x10)
     BSGraphics_RendererData_ctor(subobject);
     BSGraphics_pData = subobject;
-    self->unk27D8 = 0;
+    self->clearColor = 0;
     self->unk27E0 = 0;
     return (char*)self;  // src: GUESS (low)
 }

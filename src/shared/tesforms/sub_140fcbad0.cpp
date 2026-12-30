@@ -13,8 +13,8 @@ namespace {
 // Struct_140fcbad0_entry: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_140fcbad0_entry {
     unsigned char _pad_0[0x10];
-    unsigned char unk10[0x1C];          // 10  src: SHAPE (embedded object: address only)
-    int unk2C;                          // 2C
+    unsigned char endPoint[0x1C];          // 10  src: SHAPE (embedded object: address only); name src: GUESS (medium)
+    int shapeType;                          // 2C  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_140fcbad0_entry) == 0x30, "Struct_140fcbad0_entry layout");
 }
@@ -38,14 +38,14 @@ extern "C" bool sub_140fcbad0(const Struct_140fcbad0_entry* entry /* src: GUESS 
                               void* ctx /* src: GUESS (low) */,
                               float* acc /* src: GUESS (medium) */) {
     __m128 tmp;  // src: GUESS (medium) evaluator output vector
-    int mode = entry->unk2C;  // src: GUESS (high) mode selector
+    int mode = entry->shapeType;  // src: GUESS (high) mode selector
     bool ok;  // src: GUESS (high) evaluator success flag
     switch (mode) {
     case 1: ok = sub_140fcbe20(entry, ctx, &tmp); break;
     case 2: ok = FindCapsulePush(entry, ctx, &tmp); break;
     case 3: ok = BSCurrent_Action_PlaneVsPoint(entry, ctx, &tmp); break;
     default: {
-        __m128 endPoint = _mm_loadu_ps((const float*)&entry->unk10);  // src: GUESS (medium) second entry vector
+        __m128 endPoint = _mm_loadu_ps((const float*)&entry->endPoint);  // src: GUESS (medium) second entry vector
         __m128 sumStart = _mm_add_ps(_mm_loadu_ps(acc), _mm_loadu_ps((const float*)entry));  // src: GUESS (low) sum for acc[0]
         __m128 sumEnd = _mm_add_ps(endPoint, _mm_loadu_ps(acc + 4));  // src: GUESS (low) sum for acc[1]
         _mm_storeu_ps(acc, sumStart);
@@ -58,7 +58,7 @@ extern "C" bool sub_140fcbad0(const Struct_140fcbad0_entry* entry /* src: GUESS 
         __m128 xy = _mm_and_ps(maskXY_140fcbad0(), v);  // (x, y, 0, 0)
         __m128 yx = _mm_shuffle_ps(xy, xy, _MM_SHUFFLE(3, 2, 0, 1));  // (y, x, 0, 0)
         __m128 startPoint = _mm_loadu_ps((const float*)entry);  // src: GUESS (medium) first entry vector
-        __m128 endPoint = _mm_loadu_ps((const float*)&entry->unk10);  // src: GUESS (medium) second entry vector
+        __m128 endPoint = _mm_loadu_ps((const float*)&entry->endPoint);  // src: GUESS (medium) second entry vector
         __m128 e1w = _mm_shuffle_ps(endPoint, endPoint, 0xff);  // src: GUESS (medium) broadcast of endPoint.w
         __m128 one = ones_140fcbad0();  // src: GUESS (medium) splat 1.0
         __m128 mask = _mm_or_ps(maskZ_140fcbad0(),

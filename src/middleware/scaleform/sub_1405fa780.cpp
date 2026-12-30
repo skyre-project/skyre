@@ -7,7 +7,7 @@ namespace {
 // Struct_1405fa780_DAT_1432049c0: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_1405fa780_DAT_1432049c0 {
     void* unk00;                        // 00
-    unsigned char unk08[0x8];           // 08
+    unsigned char requestList[0x8];           // 08  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_1405fa780_DAT_1432049c0) == 0x10, "Struct_1405fa780_DAT_1432049c0 layout");
 }
@@ -39,7 +39,7 @@ extern "C" void sub_1405fa780(int requestKind /* src: GUESS (medium) */, void* k
     } rec7;
     int& recordTag = rec7.v7;
     BSStringRecord_InitEmpty(&recordTag);
-    if (BNETRequestList_Take(((Struct_1405fa780_DAT_1432049c0*)g_pRequester)->unk00 == 0 ? (void*)&((Struct_1405fa780_DAT_1432049c0*)g_pRequester)->unk08[0] : (void*)&((Struct_1405fa780_DAT_1432049c0*)g_pRequester)->unk08[0], key, &recordTag)) {
+    if (BNETRequestList_Take(((Struct_1405fa780_DAT_1432049c0*)g_pRequester)->unk00 == 0 ? (void*)&((Struct_1405fa780_DAT_1432049c0*)g_pRequester)->requestList[0] : (void*)&((Struct_1405fa780_DAT_1432049c0*)g_pRequester)->requestList[0], key, &recordTag)) {
         sub_1405f95e0(*(void**)g_pRequester, requestKind, &recordTag, responseCtx);
     }
 }

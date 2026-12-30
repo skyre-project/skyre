@@ -7,9 +7,9 @@ namespace {
 // Struct_140ef6ca0_target: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_140ef6ca0_target {
     unsigned char _pad_0[0x8];
-    int unk08;  // 08
+    int position;  // 08  src: GUESS (medium)
     unsigned char _pad_C[0x4];
-    void* unk10;  // 10
+    void* readFunc;  // 10  src: GUESS (low)
 };
 static_assert(sizeof(Struct_140ef6ca0_target) == 0x18, "Struct_140ef6ca0_target layout");
 }
@@ -21,14 +21,14 @@ namespace {
 // Struct_140ef6ca0_self: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_140ef6ca0_self {
     unsigned char _pad_0[0x298];
-    void* unk298;  // 298
+    void* stream;  // 298  src: GUESS (low)
 };
 static_assert(sizeof(Struct_140ef6ca0_self) == 0x2A0, "Struct_140ef6ca0_self layout");
 }
 
 extern "C" int sub_140ef6ca0(Struct_140ef6ca0_self* self /* src: GUESS (medium) */, Opaque_140ef6ca0_arg2* arg2 /* src: GUESS (low) */, int scale /* src: GUESS (medium) */, int* values /* src: GUESS (medium) */, unsigned int count /* src: GUESS (medium) */) {
     int evenSum = 0;  // src: GUESS (medium)
-    Struct_140ef6ca0_target* target = (Struct_140ef6ca0_target*)self->unk298;  // src: GUESS (low)
+    Struct_140ef6ca0_target* target = (Struct_140ef6ca0_target*)self->stream;  // src: GUESS (low)
     int vecSum = 0;  // src: GUESS (medium)
     unsigned int idx = 0;  // src: GUESS (medium)
     if (count >= 8) {
@@ -68,7 +68,7 @@ extern "C" int sub_140ef6ca0(Struct_140ef6ca0_self* self /* src: GUESS (medium) 
         vecSum += oddSum + evenSum;
     }
     // target+0x10 is a callback taking (target, arg2, scaled sum); its result is added to target+8
-    int result = (((int (*)(char*, void*, unsigned int))target->unk10))((char*)target, arg2, scale * vecSum);  // src: GUESS (medium)
-    target->unk08 += result;
+    int result = (((int (*)(char*, void*, unsigned int))target->readFunc))((char*)target, arg2, scale * vecSum);  // src: GUESS (medium)
+    target->position += result;
     return result;
 }

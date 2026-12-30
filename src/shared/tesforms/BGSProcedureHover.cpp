@@ -101,8 +101,8 @@ namespace {
 struct Struct_140474c00_DAT_1431eae18 {
     unsigned char _pad_0[0x4];
     unsigned char unk04[0x8];           // 04  src: SHAPE (embedded object: address only)
-    int unk0C;                          // 0C
-    char* unk10;                        // 10
+    int freeCount;                          // 0C  src: GUESS (low)
+    char* sentinel;                        // 10  src: GUESS (low)
 };
 static_assert(sizeof(Struct_140474c00_DAT_1431eae18) == 0x18, "Struct_140474c00_DAT_1431eae18 layout");
 }
@@ -507,8 +507,8 @@ int BGSProcedureHover::InitSDM() {
                     // Zero the 0x1820-byte creator object, then set its fields.
                     crt_memset(BGSProcedurePatrol_InitSDM_static_data_2, 0, 0x1820);
                     *(long long*)((Struct_140474c00_DAT_1431eae18*)BGSProcedurePatrol_InitSDM_static_data_2)->unk04 = 0;
-                    ((Struct_140474c00_DAT_1431eae18*)BGSProcedurePatrol_InitSDM_static_data_2)->unk0C = 0;
-                    ((Struct_140474c00_DAT_1431eae18*)BGSProcedurePatrol_InitSDM_static_data_2)->unk10 = BGSProcedurePatrol_InitSDM_static_data;
+                    ((Struct_140474c00_DAT_1431eae18*)BGSProcedurePatrol_InitSDM_static_data_2)->freeCount = 0;
+                    ((Struct_140474c00_DAT_1431eae18*)BGSProcedurePatrol_InitSDM_static_data_2)->sentinel = BGSProcedurePatrol_InitSDM_static_data;
                     BGSProcedurePatrol_InitSDM_static_qword_2 = 0;
                     crt_atexit(AtExit_ProcedureFactoryList);
                     crt_Init_thread_footer(&BGSProcedurePatrol_InitSDM_guard);

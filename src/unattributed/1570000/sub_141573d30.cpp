@@ -5,9 +5,9 @@ namespace {
 // Struct_141573d30_base: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_141573d30_base {
     unsigned char _pad_0[0x8];
-    void* unk08;  // 08
+    void* entries;  // 08  src: GUESS (medium)
     unsigned char _pad_10[0x8];
-    int unk18;  // 18
+    int count;  // 18  src: GUESS (medium)
     unsigned char _pad_1C[0x4];
 };
 static_assert(sizeof(Struct_141573d30_base) == 0x20, "Struct_141573d30_base layout");
@@ -20,11 +20,11 @@ extern "C" void sub_141573d30(ScrapArray* arr /* src: GUESS (medium) */) {
     try {
         Struct_141573d30_base* base = (Struct_141573d30_base*)arr;  // src: GUESS (low) byte view of arr for raw offsets
         // Release the buffer at +0x8 only when one is allocated.
-        if (base->unk08) {
+        if (base->entries) {
             BSScrapArrayAllocator_Deallocate(arr);
-            base->unk18 = 0;
+            base->count = 0;
         }
-        BSTArrayBase_dtor_e0ca0(&base->unk18);
+        BSTArrayBase_dtor_e0ca0(&base->count);
     } catch (...) {
         throw;
     }

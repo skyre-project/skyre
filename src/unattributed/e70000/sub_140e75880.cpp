@@ -7,9 +7,9 @@
 namespace {
 // Struct_140e75880_outRGB: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_140e75880_outRGB {
-    unsigned char unk00;                // 00
-    unsigned char unk01;                // 01
-    unsigned char unk02;                // 02
+    unsigned char blue;                // 00  src: GUESS (medium)
+    unsigned char green;                // 01  src: GUESS (medium)
+    unsigned char red;                // 02  src: GUESS (medium)
     unsigned char _pad_3[0x5];
 };
 static_assert(sizeof(Struct_140e75880_outRGB) == 0x8, "Struct_140e75880_outRGB layout");
@@ -49,7 +49,7 @@ extern "C" void sub_140e75880(Struct_140e75880_outRGB* outRGB, float hue, float 
     float bf = (float)b;
 
     // outRGB is stored in reverse channel order (B, G, R at [0], [1], [2] of the pointer's view)
-    outRGB->unk02 = (uint8_t)(int)(rf * 255.0f);
-    outRGB->unk01 = (uint8_t)(int)(gf * 255.0f);
-    outRGB->unk00 = (uint8_t)(int)(bf * 255.0f);
+    outRGB->red = (uint8_t)(int)(rf * 255.0f);
+    outRGB->green = (uint8_t)(int)(gf * 255.0f);
+    outRGB->blue = (uint8_t)(int)(bf * 255.0f);
 }

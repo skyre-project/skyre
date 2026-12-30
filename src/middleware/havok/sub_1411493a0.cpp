@@ -9,7 +9,7 @@ namespace {
 // Struct_1411493a0_DAT_1420bce08: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_1411493a0_DAT_1420bce08 {
     unsigned char _pad_0[0x20];
-    unsigned char unk20[0x8];  // 20  src: SHAPE (embedded object: address only)
+    unsigned char bufFree[0x8];  // 20  src: SHAPE (embedded object: address only); name src: GUESS (medium)
 };
 static_assert(sizeof(Struct_1411493a0_DAT_1420bce08) == 0x28, "Struct_1411493a0_DAT_1420bce08 layout");
 }
@@ -81,7 +81,7 @@ extern "C" void** sub_1411493a0(hkgpMesh* mesh /* src: GUESS (medium) */, int de
 
     if (hullVertCount == 3) {
         if (cap50 >= 0) {
-            (*(void (**)(void***, void*, unsigned int))((Struct_1411493a0_DAT_1420bce08*)hkContainerHeapAllocator_s_alloc)->unk20)(
+            (*(void (**)(void***, void*, unsigned int))((Struct_1411493a0_DAT_1420bce08*)hkContainerHeapAllocator_s_alloc)->bufFree)(
                 &hkContainerHeapAllocator_s_alloc, u50.arr.data, (cap50 & 0x3FFFFFFF) << 4);
         }
 
@@ -221,14 +221,14 @@ extern "C" void** sub_1411493a0(hkgpMesh* mesh /* src: GUESS (medium) */, int de
         int cap38 = stackArr.capacityAndFlags;
         stackArr.size = 0;
         if (cap38 >= 0) {
-            (*(void (**)(void***, void*, unsigned int))((Struct_1411493a0_DAT_1420bce08*)hkContainerHeapAllocator_s_alloc)->unk20)(
+            (*(void (**)(void***, void*, unsigned int))((Struct_1411493a0_DAT_1420bce08*)hkContainerHeapAllocator_s_alloc)->bufFree)(
                 &hkContainerHeapAllocator_s_alloc, stackArr.data, (cap38 & 0x3FFFFFFF) << 5);
         }
         stackArr.data = nullptr;
         stackArr.capacityAndFlags = 0x80000000;
     } else {
         if (cap50 >= 0) {
-            (*(void (**)(void***, void*, unsigned int))((Struct_1411493a0_DAT_1420bce08*)hkContainerHeapAllocator_s_alloc)->unk20)(
+            (*(void (**)(void***, void*, unsigned int))((Struct_1411493a0_DAT_1420bce08*)hkContainerHeapAllocator_s_alloc)->bufFree)(
                 &hkContainerHeapAllocator_s_alloc, u50.arr.data, (cap50 & 0x3FFFFFFF) << 4);
         }
     }

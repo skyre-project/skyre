@@ -10,7 +10,7 @@ namespace {
 // Struct_140c7f8b0_a3: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_140c7f8b0_a3 {
     unsigned char _pad_0[0x20];
-    void* unk20;  // 20
+    void* filter;  // 20  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_140c7f8b0_a3) == 0x28, "Struct_140c7f8b0_a3 layout");
 }
@@ -19,7 +19,7 @@ namespace {
 // Struct_140c7f8b0_q: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_140c7f8b0_q {
     unsigned char _pad_0[0x8];
-    unsigned short unk08;  // 08
+    unsigned short memSize;  // 08  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_140c7f8b0_q) == 0xA, "Struct_140c7f8b0_q layout");
 }
@@ -28,7 +28,7 @@ namespace {
 // Struct_140c7f8b0_v: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
 struct Struct_140c7f8b0_v {
     void* unk00;                        // 00
-    unsigned short unk08;               // 08
+    unsigned short memSize;               // 08  src: GUESS (medium)
     unsigned char _pad_A[0x6];
 };
 static_assert(sizeof(Struct_140c7f8b0_v) == 0x10, "Struct_140c7f8b0_v layout");
@@ -40,7 +40,7 @@ extern "C" char DAT_141a19f98[];
 
 extern "C" void* sub_140c7f8b0(void* bodyA /* src: GUESS (medium) */, void* bodyB /* src: GUESS (medium) */, Struct_140c7f8b0_a3* input /* src: GUESS (medium) */, void* collector /* src: GUESS (medium) */) {
     if (collector) {
-        void* obj = input->unk20;
+        void* obj = input->filter;
         int r = (*(int (**)(void*, void*, void*, void*))(*(char**)obj + 0x18))(obj, bodyA, bodyB, input);
         if (r) {
             if (r == 1) {
@@ -56,13 +56,13 @@ extern "C" void* sub_140c7f8b0(void* bodyA /* src: GUESS (medium) */, void* body
         hkMemoryRouter* tls2 = (hkMemoryRouter*)TlsGetValue(hkMemoryRouter_s_memoryRouter);
         hkMemoryAllocator* mgr2 = tls2->heap;
         Struct_140c7f8b0_q* q = (Struct_140c7f8b0_q*)mgr2->blockAlloc(0x50);
-        q->unk08 = 0x50;
+        q->memSize = 0x50;
         return hkpBvTreeStreamAgent_ctor(q, bodyA, bodyB, input, collector);
     } else {
         hkMemoryRouter* tls3 = (hkMemoryRouter*)TlsGetValue(hkMemoryRouter_s_memoryRouter);
         hkMemoryAllocator* mgr3 = tls3->heap;
         Struct_140c7f8b0_v* v = (Struct_140c7f8b0_v*)mgr3->blockAlloc(0x50);
-        v->unk08 = 0x50;
+        v->memSize = 0x50;
         hkpBvTreeStreamAgent_ctor(v, bodyB, bodyA, input, 0);
         v->unk00 = hkpSymmetricAgent_hkpBvTreeStreamAgent_vftable;
         return v;

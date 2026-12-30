@@ -29,14 +29,14 @@ namespace {
 // Struct_140f53d80_src: the fields this code uses; src: SHAPE (1 accesses, class not known)
 struct Struct_140f53d80_src {
     unsigned char _pad_0[0x8];
-    unsigned char unk08[0x8];  // 08
+    unsigned char _refCount[0x8];  // 08  src: GUESS (low) (field of NiControllerSequence)
 };
 }
 
 namespace {
 // Struct_140f53d80_oldArr: the fields this code uses; src: SHAPE (2 accesses, class not known)
 struct Struct_140f53d80_oldArr {
-    unsigned long long unk00;  // 00
+    unsigned long long elementCount;  // 00  src: GUESS (medium)
 };
 }
 
@@ -769,7 +769,7 @@ void NiTObjectArray::SetSize(unsigned int newCount /* src: GUESS (high) */) {
                     char* src = *(char**)((char*)oldArr + offset);  // src: GUESS (medium)
                     if (dst != src) {
                         if (src)
-                            _InterlockedIncrement((volatile long*)&((Struct_140f53d80_src*)src)->unk08[0]);
+                            _InterlockedIncrement((volatile long*)&((Struct_140f53d80_src*)src)->_refCount[0]);
                         newArr[i] = src;
                         if (dst)
                             RcRelease(dst);
@@ -792,8 +792,8 @@ void NiTObjectArray::SetSize(unsigned int newCount /* src: GUESS (high) */) {
         }
         // Old block carries its capacity in the 8 bytes before the data pointer.
         if (oldArr) {
-            CRT_EHVectorDestructorIterator(oldArr, 8, ((Struct_140f53d80_oldArr*)oldArr)[-1].unk00, NiPointer_Release_20e30);
-            operator_delete_array_sized(oldArr - 8, 8ULL * ((Struct_140f53d80_oldArr*)oldArr)[-1].unk00 + 8);
+            CRT_EHVectorDestructorIterator(oldArr, 8, ((Struct_140f53d80_oldArr*)oldArr)[-1].elementCount, NiPointer_Release_20e30);
+            operator_delete_array_sized(oldArr - 8, 8ULL * ((Struct_140f53d80_oldArr*)oldArr)[-1].elementCount + 8);
         }
     } catch (...) { throw; }
 }

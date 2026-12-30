@@ -9,7 +9,7 @@ namespace {
 struct Struct_1411b0850_self {
     unsigned long long shift;           // 00  src: GUESS (low)
     unsigned long long size;           // 08  src: GUESS (low)
-    unsigned long long unk10;           // 10
+    unsigned long long mask;           // 10  src: GUESS (medium)
     unsigned long long unk18;           // 18
     unsigned long long unk20;           // 20
     unsigned long long unk28;           // 28
@@ -44,7 +44,7 @@ extern "C" unsigned long long* sub_1411b0850(Struct_1411b0850_self* self, u64 n)
     s64 shift = s;
     s64 size = 1ull << s;
     self->size = size;
-    self->unk10 = size - 1;
+    self->mask = size - 1;
     self->shift = shift;
     self->unk18 = 0;
     self->unk20 = 0;

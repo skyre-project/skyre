@@ -5,10 +5,10 @@
 namespace {
 // Struct_1409b7330_obj: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_1409b7330_obj {
-    long unk00;  // 00
+    long refCount;  // 00  src: GUESS (medium)
     unsigned char _pad_4[0x4];
-    unsigned char unk08[0x8];           // 08  src: SHAPE (embedded object: address only)
-    unsigned char unk10[0x8];           // 10  src: SHAPE (embedded object: address only)
+    unsigned char firstName[0x8];           // 08  src: SHAPE (embedded object: address only); name src: GUESS (low)
+    unsigned char secondName[0x8];           // 10  src: SHAPE (embedded object: address only); name src: GUESS (low)
 };
 static_assert(sizeof(Struct_1409b7330_obj) == 0x18, "Struct_1409b7330_obj layout");
 }
@@ -19,9 +19,9 @@ extern "C" void sub_1409b7330(volatile long** holderSlot /* src: GUESS (medium) 
     volatile Struct_1409b7330_obj* obj = (Struct_1409b7330_obj*)*holderSlot;  // src: GUESS (medium) refcount is the first field of the object
     if (obj) {
         // Last reference dropped: release the two members, then free the 0x18-byte block.
-        if (_InterlockedExchangeAdd(&obj->unk00, -1) == 1) {
-            BSFixedString_Release((char*)&obj->unk10);
-            BSFixedString_Release((char*)&obj->unk08);
+        if (_InterlockedExchangeAdd(&obj->refCount, -1) == 1) {
+            BSFixedString_Release((char*)&obj->secondName);
+            BSFixedString_Release((char*)&obj->firstName);
             operator_delete_sized((void*)obj, 0x18);
         }
     }

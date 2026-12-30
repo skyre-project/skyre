@@ -11,9 +11,9 @@ namespace {
 // Struct_14023e550_item: the fields this code uses; src: SHAPE (4 accesses, class not known)
 struct Struct_14023e550_item {
     unsigned char _pad_0[0x1A];
-    unsigned char unk1A;  // 1A
+    unsigned char formType;  // 1A  src: GUESS (medium)
     unsigned char _pad_1B[0x183];
-    unsigned char unk19E;  // 19E
+    unsigned char flags;  // 19E  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_14023e550_item) == 0x19F, "Struct_14023e550_item layout");
 }
@@ -125,7 +125,7 @@ extern "C" unsigned int sub_14023e550(
                 continue;
             item = bi->item;
             // skip type 0x29 items whose flag bit 0x20 is set
-            if (((Struct_14023e550_item*)item)->unk1A == 0x29 && (((Struct_14023e550_item*)item)->unk19E & 0x20) != 0)
+            if (((Struct_14023e550_item*)item)->formType == 0x29 && (((Struct_14023e550_item*)item)->flags & 0x20) != 0)
                 continue;
         }
 
@@ -165,7 +165,7 @@ extern "C" unsigned int sub_14023e550(
             bool playable = ((TESBoundObject*)item)->GetPlayable();
             if (!playable)
                 continue;
-            if (((Struct_14023e550_item*)item)->unk1A == 0x29 && (((Struct_14023e550_item*)item)->unk19E & 0x20) != 0)
+            if (((Struct_14023e550_item*)item)->formType == 0x29 && (((Struct_14023e550_item*)item)->flags & 0x20) != 0)
                 continue;
         }
 

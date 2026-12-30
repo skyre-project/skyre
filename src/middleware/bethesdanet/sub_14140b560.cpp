@@ -7,7 +7,7 @@ namespace {
 // Struct_14140b560_a1: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_14140b560_a1 {
     unsigned char _pad_0[0x8];
-    unsigned int unk08;  // 08
+    unsigned int valueType;  // 08  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_14140b560_a1) == 0xC, "Struct_14140b560_a1 layout");
 }
@@ -16,7 +16,7 @@ namespace {
 // Struct_14140b560_v: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_14140b560_v {
     void* unk00;                        // 00
-    unsigned int unk08;                 // 08
+    unsigned int valueType;                 // 08  src: GUESS (medium)
     unsigned char _pad_C[0x4];
 };
 static_assert(sizeof(Struct_14140b560_v) == 0x10, "Struct_14140b560_v layout");
@@ -31,7 +31,7 @@ extern "C" void** sub_14140b560(Struct_14140b560_a1* self /* src: GUESS (medium)
     try {
         Struct_14140b560_v* v = (Struct_14140b560_v*)g_bnet_ModDetails_dtor_pItem(0x18);
         v->unk00 = bnet_CustomData_Value_vftable;
-        v->unk08 = self->unk08;
+        v->valueType = self->valueType;
         v->unk00 = bnet_CustomData_BoolValue_vftable;
         ((char*)v)[0x10] = ((char*)self)[0x10];
         *out = v;

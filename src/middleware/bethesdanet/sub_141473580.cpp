@@ -8,7 +8,7 @@ namespace {
 // Struct_141473580_obj: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_141473580_obj {
     unsigned char _pad_0[0x4B8];
-    unsigned long long unk4B8;  // 4B8
+    unsigned long long userKey;  // 4B8  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_141473580_obj) == 0x4C0, "Struct_141473580_obj layout");
 }
@@ -17,7 +17,7 @@ namespace {
 // Struct_141473580_root: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_141473580_root {
     unsigned char _pad_0[0x1A70];
-    char* unk1A70;  // 1A70
+    char* client;  // 1A70  src: GUESS (low)
 };
 static_assert(sizeof(Struct_141473580_root) == 0x1A78, "Struct_141473580_root layout");
 }
@@ -84,7 +84,7 @@ extern "C" char* sub_141473580(char* result /* src: GUESS (medium) */, unsigned 
     } else {
         Holder h17;
         ((void (*)(void**, Holder*))&factoryState->unk18)(factory, &h17);
-        ((Struct_141473580_obj*)h17.obj)->unk4B8 = key;
+        ((Struct_141473580_obj*)h17.obj)->userKey = key;
         Out out;
         bnet_UserRegistry_Find(&out, key);
         if (DAT_1433d36a8 == out.lock) {
@@ -101,7 +101,7 @@ extern "C" char* sub_141473580(char* result /* src: GUESS (medium) */, unsigned 
             h19.dtor = (void (*)(void*))bnet_DeleteObject_729e0;
             volatile unsigned long long pad[2] = {0, 0};
             Struct_141473580_root* root = (Struct_141473580_root*)bnet_GetGlobalContext();
-            bnet_Network_StartRequest(root->unk1A70, result, &h19);
+            bnet_Network_StartRequest(root->client, result, &h19);
             if (h19.dtor)
                 h19.dtor(h19.obj);
             h19.obj = 0;

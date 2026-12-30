@@ -87,10 +87,10 @@ struct Struct_1413ae3c0_vtbl {
 struct Struct_1413ae3c0_self {
     Struct_1413ae3c0_vtbl* vtbl;  // 00
     unsigned char _pad_8[0x23020];
-    Struct_1413ae3c0_pending* unk23028;  // 23028
-    void* unk23030;                      // 23030
+    Struct_1413ae3c0_pending* callback;  // 23028  src: GUESS (medium)
+    void* callbackDeleter;                      // 23030  src: GUESS (medium)
 };
-static_assert(offsetof(Struct_1413ae3c0_self, unk23028) == 0x23028, "Struct_1413ae3c0_self layout");
+static_assert(offsetof(Struct_1413ae3c0_self, callback) == 0x23028, "Struct_1413ae3c0_self layout");
 
 // Struct_1413ae3c0_response: the HTTP answer; src: SHAPE
 // field names: those of HttpResponse at the same offsets
@@ -201,8 +201,8 @@ extern "C" Struct_1413ae3c0_out* sub_1413ae3c0(Struct_1413ae3c0_self* self /* sr
         return out;
     }
 
-    self->unk23028->resultCode = resultCode;
-    Struct_1413ae3c0_pending* pending = self->unk23028;
+    self->callback->resultCode = resultCode;
+    Struct_1413ae3c0_pending* pending = self->callback;
     ResultDeleter oldDeleter = pending->deleter;
     pending->deleter = bnet_Account_DeleteAccountInfoResponse_adba0;
     void* oldResult = pending->result;
@@ -211,10 +211,10 @@ extern "C" Struct_1413ae3c0_out* sub_1413ae3c0(Struct_1413ae3c0_self* self /* sr
         oldDeleter(oldResult);
     pending->hasResult = 1;
 
-    out->operation = self->unk23028;
-    out->operationDeleter = self->unk23030;
-    self->unk23028 = nullptr;
-    self->unk23030 = nullptr;
+    out->operation = self->callback;
+    out->operationDeleter = self->callbackDeleter;
+    self->callback = nullptr;
+    self->callbackDeleter = nullptr;
     if (oldDeleter)
         oldDeleter(nullptr);
     return out;

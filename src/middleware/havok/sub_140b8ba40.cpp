@@ -7,9 +7,9 @@ namespace {
 // Struct_140b8ba40_self: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_140b8ba40_self {
     unsigned char _pad_0[0x8];
-    void* unk08;  // 08
+    void* scheme;  // 08  src: GUESS (low)
     unsigned char _pad_10[0x11];
-    char unk21;  // 21
+    char isPivotBSet;  // 21  src: GUESS (medium)
     unsigned char _pad_22[0x6];
 };
 static_assert(sizeof(Struct_140b8ba40_self) == 0x28, "Struct_140b8ba40_self layout");
@@ -25,11 +25,11 @@ struct Rec {
 };
 }
 extern "C" unsigned sub_140b8ba40(Struct_140b8ba40_self* self, Vec4* v) {
-    Rec* o = (Rec*)self->unk08;
+    Rec* o = (Rec*)self->scheme;
     o->kinds.push(2);
-    o = (Rec*)self->unk08;
+    o = (Rec*)self->scheme;
     unsigned r = o->vecs.size;
     o->vecs.push(*v);
-    self->unk21 = 1;
+    self->isPivotBSet = 1;
     return r;
 }

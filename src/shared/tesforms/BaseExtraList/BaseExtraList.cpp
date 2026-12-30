@@ -108,10 +108,10 @@ namespace {
 // Struct_140156960_tlsCtx: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
 struct Struct_140156960_tlsCtx {
     unsigned char _pad_0[0x10];
-    unsigned int unk10;  // 10
+    unsigned int changeCount;  // 10  src: GUESS (low)
     unsigned char _pad_14[0x4];
-    void* unk18;                        // 18
-    unsigned char unk20[0x1];           // 20 only its address is used: extent unknown
+    void* cachedList;                        // 18  src: GUESS (medium)
+    unsigned char extraCache[0x1];           // 20 only its address is used: extent unknown  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_140156960_tlsCtx) == 0x28, "Struct_140156960_tlsCtx layout");
 }
@@ -133,11 +133,11 @@ namespace {
 // Struct_140167c20_extraEntry: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
 struct Struct_140167c20_extraEntry {
     unsigned char _pad_0[0x10];
-    int unk10;  // 10
+    int capacityFlags;  // 10  src: GUESS (medium)
     unsigned char _pad_14[0x4];
-    long long unk18;  // 18
+    long long entries;  // 18  src: GUESS (medium)
     unsigned char _pad_20[0x8];
-    unsigned int unk28;  // 28
+    unsigned int count;  // 28  src: GUESS (medium)
     unsigned char _pad_2C[0x4];
 };
 static_assert(sizeof(Struct_140167c20_extraEntry) == 0x30, "Struct_140167c20_extraEntry layout");
@@ -254,12 +254,12 @@ void BaseExtraList::Destruct() {
     TagScope_140156960 scope(0x61);
 
     ++GlobalStateCounter;
-    ++tlsCtx->unk10;
+    ++tlsCtx->changeCount;
     // Clear the per-thread cache if this object is the one it currently holds.
-    if ((void*)this == tlsCtx->unk18) {
-        memset(&tlsCtx->unk20, 0, 0x5b0);
+    if ((void*)this == tlsCtx->cachedList) {
+        memset(&tlsCtx->extraCache, 0, 0x5b0);
         _ReadWriteBarrier();
-        tlsCtx->unk18 = 0;
+        tlsCtx->cachedList = 0;
     }
 
     // Walk and release the extra-data entry list.
@@ -425,11 +425,11 @@ void BaseExtraList::PropagateLinkedRefChild(TESObjectREFR* src /* src: GUESS (lo
 void BaseExtraList::VisitExtraHandleRefs(void** visitor /* src: GUESS (medium) visitor object called per pair */) {
     SKD_FN(140167c20);
     Struct_140167c20_extraEntry* extraEntry = (Struct_140167c20_extraEntry*)this->GetExtraByType(0x51);  // src: GUESS (medium) extra-data entry of type 0x51
-    if (extraEntry != 0 && extraEntry->unk28 != 0) {
+    if (extraEntry != 0 && extraEntry->count != 0) {
         // Flag sign bit selects inline storage vs. a heap pointer to the pair array.
-        long long* pair = &extraEntry->unk18;  // src: GUESS (medium) current {key, handle} pair
-        if (-1 < extraEntry->unk10) pair = (long long*)*pair;
-        long long* pairEnd = pair + (unsigned long long)extraEntry->unk28 * 2;  // src: GUESS (medium) one past last pair
+        long long* pair = &extraEntry->entries;  // src: GUESS (medium) current {key, handle} pair
+        if (-1 < extraEntry->capacityFlags) pair = (long long*)*pair;
+        long long* pairEnd = pair + (unsigned long long)extraEntry->count * 2;  // src: GUESS (medium) one past last pair
         for (; pair != pairEnd; pair = pair + 2) {
             RefPtr handleRef;  // src: GUESS (medium) holds the resolved smart pointer
             BSPointerHandleManagerInterface_GetSmartPointer_7ed00(pair + 1, &handleRef.p);

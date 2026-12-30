@@ -7,10 +7,10 @@ namespace {
 // Struct_1402dcf20_self: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_1402dcf20_self {
     unsigned char _pad_0[0x8];
-    unsigned int unk08;  // 08
+    unsigned int bucketCount;  // 08  src: GUESS (medium)
     unsigned char _pad_C[0x4];
     void* buckets;                        // 10  src: GUESS (low)
-    int unk18;                          // 18
+    int itemCount;                          // 18  src: GUESS (low)
     unsigned char _pad_1C[0x4];
 };
 static_assert(sizeof(Struct_1402dcf20_self) == 0x20, "Struct_1402dcf20_self layout");
@@ -19,26 +19,26 @@ static_assert(sizeof(Struct_1402dcf20_self) == 0x20, "Struct_1402dcf20_self layo
 namespace {
 // Struct_1402dcf20_entry: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_1402dcf20_entry {
-    void* unk00;  // 00
+    void* next;  // 00  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_1402dcf20_entry) == 0x8, "Struct_1402dcf20_entry layout");
 }
 
 extern "C" void sub_1402dcf20(Struct_1402dcf20_self* self) {
-    if (self->unk08 != 0) {
+    if (self->bucketCount != 0) {
         unsigned int bucketIndex = 0;  // src: GUESS (medium) loop index over bucket count
         do {
             while (((void**)self->buckets)[bucketIndex] != nullptr) {
                 void** buckets = (void**)self->buckets;  // src: GUESS (medium) bucket head array at +0x10
                 Struct_1402dcf20_entry* entry = (Struct_1402dcf20_entry*)buckets[bucketIndex];  // src: GUESS (medium) head entry popped from the bucket
-                buckets[bucketIndex] = entry->unk00;  // pop: head becomes entry's next link
+                buckets[bucketIndex] = entry->next;  // pop: head becomes entry's next link
                 void** vtbl = *(void***)self;  // src: GUESS (medium) vtable of self
                 ((void (*)(void*, void*))((const NiTMapBase_vtbl*)vtbl)->ClearValue)(self, entry);  // virtual slot 4 (/* 020 */); class: GUESS (confidence: medium) (read, not recorded)
                 vtbl = *(void***)self;
                 ((void (*)(void*, void*))((const NiTMapBase_vtbl*)vtbl)->DeleteItem)(self, entry);  // virtual slot 6 (/* 030 */); class: GUESS (confidence: medium) (read, not recorded)
             }
             bucketIndex++;
-        } while (bucketIndex < self->unk08);
+        } while (bucketIndex < self->bucketCount);
     }
-    self->unk18 = 0;  // clear the flag once all buckets are drained
+    self->itemCount = 0;  // clear the flag once all buckets are drained
 }

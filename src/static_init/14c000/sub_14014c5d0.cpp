@@ -4,9 +4,9 @@
 namespace {
 // Struct_14014c5d0_a1: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_14014c5d0_a1 {
-    void* unk00;                        // 00
+    void* entries;                        // 00  src: GUESS (medium)
     unsigned char _pad_8[0x8];
-    int unk10;                          // 10
+    int count;                          // 10  src: GUESS (medium)
     unsigned char _pad_14[0x4];
 };
 static_assert(sizeof(Struct_14014c5d0_a1) == 0x18, "Struct_14014c5d0_a1 layout");
@@ -18,12 +18,12 @@ extern "C" void BSTArrayHeapAllocator_dtor();  // 140ce0f30
 extern "C" void sub_14014c5d0(Struct_14014c5d0_a1* arrayStorage /* src: GUESS (medium) */) {
     typedef void (*fn1)(void*);
     try {
-        if (arrayStorage->unk00) {
+        if (arrayStorage->entries) {
             BSTArrayHeapAllocator_Deallocate((void**)arrayStorage);
-            arrayStorage->unk10 = 0;
-            ((fn1)BSTArrayBase_dtor_e0ca0)((char*)&arrayStorage->unk10);
+            arrayStorage->count = 0;
+            ((fn1)BSTArrayBase_dtor_e0ca0)((char*)&arrayStorage->count);
         } else {
-            ((fn1)BSTArrayBase_dtor_e0ca0)((char*)&arrayStorage->unk10);
+            ((fn1)BSTArrayBase_dtor_e0ca0)((char*)&arrayStorage->count);
         }
         return ((fn1)BSTArrayHeapAllocator_dtor)(arrayStorage);
     } catch (...) {

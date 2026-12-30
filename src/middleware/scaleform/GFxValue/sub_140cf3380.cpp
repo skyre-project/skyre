@@ -7,7 +7,7 @@ namespace {
 // Struct_140cf3380_p: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_140cf3380_p {
     unsigned char _pad_0[0x10];
-    unsigned int unk10;  // 10
+    unsigned int refCount;  // 10  src: GUESS (medium)
     unsigned char _pad_14[0x4];
 };
 static_assert(sizeof(Struct_140cf3380_p) == 0x18, "Struct_140cf3380_p layout");
@@ -17,7 +17,7 @@ namespace {
 // Struct_140cf3380_q: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_140cf3380_q {
     unsigned char _pad_0[0x10];
-    unsigned int unk10;  // 10
+    unsigned int refCount;  // 10  src: GUESS (medium)
     unsigned char _pad_14[0x4];
 };
 static_assert(sizeof(Struct_140cf3380_q) == 0x18, "Struct_140cf3380_q layout");
@@ -31,9 +31,9 @@ extern "C" void* sub_140cf3380(GASFnCall* self) {
     if (((unsigned char)self->ThisFunctionRef_Flags & 2) == 0) {
         Struct_140cf3380_p* p = (Struct_140cf3380_p*)self->ThisFunctionRef_Function;
         if (p) {
-            unsigned r = p->unk10;
+            unsigned r = p->refCount;
             if (r & 0x3ffffff) {
-                p->unk10 = r - 1;
+                p->refCount = r - 1;
                 GRefCountBaseGC_323_ReleaseInternal((char*)p);
             }
         }
@@ -42,9 +42,9 @@ extern "C" void* sub_140cf3380(GASFnCall* self) {
     if (((unsigned char)self->ThisFunctionRef_Flags & 1) == 0) {
         Struct_140cf3380_q* q = (Struct_140cf3380_q*)self->ThisFunctionRef_LocalFrame;
         if (q) {
-            unsigned r = q->unk10;
+            unsigned r = q->refCount;
             if (r & 0x3ffffff) {
-                q->unk10 = r - 1;
+                q->refCount = r - 1;
                 GRefCountBaseGC_323_ReleaseInternal((char*)q);
             }
         }

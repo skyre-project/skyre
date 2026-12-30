@@ -5,9 +5,9 @@ namespace {
 // Struct_140c34880_a: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
 struct Struct_140c34880_a {
     unsigned char _pad_0[0x58];
-    void* unk58;                        // 58
-    void* unk60;                        // 60
-    void* unk68;                        // 68
+    void* processFunc;                        // 58  src: GUESS (medium)
+    void* processMidphaseFunc;                        // 60  src: GUESS (medium)
+    void* processPostMidphaseFunc;                        // 68  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_140c34880_a) == 0x70, "Struct_140c34880_a layout");
 }
@@ -17,7 +17,7 @@ extern "C" void hkpCollectionAgent3_process_midphase();  // 140c34100
 extern "C" void hkpCollectionAgent3_process_postMidphase();  // 140c34350
 extern "C" void sub_140c34880(Struct_140c34880_a* a) {
     hkListAgent3_initAgentFunc(a);
-    a->unk58 = (void*)hkpCollectionAgent3_process;
-    a->unk60 = (void*)hkpCollectionAgent3_process_midphase;
-    a->unk68 = (void*)hkpCollectionAgent3_process_postMidphase;
+    a->processFunc = (void*)hkpCollectionAgent3_process;
+    a->processMidphaseFunc = (void*)hkpCollectionAgent3_process_midphase;
+    a->processPostMidphaseFunc = (void*)hkpCollectionAgent3_process_postMidphase;
 }

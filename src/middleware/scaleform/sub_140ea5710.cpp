@@ -8,7 +8,7 @@ namespace {
 struct Struct_140ea5710_a1 {
     void* bufferStart;  // 00  src: GUESS (low)
     unsigned char _pad_8[0x8];
-    unsigned long long unk10;           // 10
+    unsigned long long length;           // 10  src: GUESS (medium)
     unsigned long long capacity;           // 18  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_140ea5710_a1) == 0x20, "Struct_140ea5710_a1 layout");
@@ -24,7 +24,7 @@ extern "C" __declspec(dllimport) void free(void*);
 // locals: src: GUESS (confidence: medium) (named from their use)
 extern "C" char* sub_140ea5710(Struct_140ea5710_a1* target /* src: GUESS (medium) */, unsigned short* Src) {
     target->capacity = 7;
-    target->unk10 = 0;
+    target->length = 0;
     *(unsigned short*)target = 0;
     unsigned long long n = 0xFFFFFFFFFFFFFFFFULL;
     do
@@ -36,7 +36,7 @@ extern "C" char* sub_140ea5710(Struct_140ea5710_a1* target /* src: GUESS (medium
         char* bufferStart = (char*)target;
         if (cap >= 8)
             bufferStart = (char*)target->bufferStart;
-        target->unk10 = n;
+        target->length = n;
         unsigned long long bytes = 2 * n;
         crt_memmove(bufferStart, Src, bytes);
         *(unsigned short*)(bufferStart + bytes) = 0;
@@ -59,7 +59,7 @@ extern "C" char* sub_140ea5710(Struct_140ea5710_a1* target /* src: GUESS (medium
         buf = (char*)((void* (*)(unsigned long long))g_scePad_Shutdown_ptr)(sz);
     else
         buf = (char*)malloc(sz);
-    target->unk10 = n;
+    target->length = n;
     target->capacity = newCapacity;
     unsigned long long bytes = 2 * n;
     char* nb = buf;

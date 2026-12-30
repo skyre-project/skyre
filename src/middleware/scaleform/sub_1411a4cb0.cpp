@@ -7,7 +7,7 @@
 namespace {
 // Struct_1411a4cb0_a1: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
 struct Struct_1411a4cb0_a1 {
-    long long unk00;  // 00
+    long long entries;  // 00  src: GUESS (medium)
     unsigned char _pad_8[0x8];
     long long capacity;  // 10  src: GUESS (low)
 };
@@ -20,14 +20,14 @@ typedef void* (*MMRealloc)(void*, void*, unsigned long long);
 typedef void (*MMFree)(void*, void*);
 
 extern "C" void sub_1411a4cb0(Struct_1411a4cb0_a1* self, long long pheapAddr /* src: GUESS (medium) */, unsigned long long newCapacity /* src: GUESS (medium) */) {
-    char* unk00 = (char*)self->unk00;
+    char* unk00 = (char*)self->entries;
     unsigned long long cap;
     if (!newCapacity) {
         cap = 0;
         if (unk00) {
             void* mm = GMemory_pGlobalHeap;
             ((GMemoryHeap*)mm)->vtbl->Free((GMemoryHeap*)mm, unk00);
-            self->unk00 = 0;
+            self->entries = 0;
             self->capacity = 0;
             return;
         }
@@ -35,12 +35,12 @@ extern "C" void sub_1411a4cb0(Struct_1411a4cb0_a1* self, long long pheapAddr /* 
         void* mm = GMemory_pGlobalHeap;
         cap = (newCapacity + 3) & 0xFFFFFFFFFFFFFFFCull;
         if (unk00) {
-            self->unk00 = (long long)((GMemoryHeap*)mm)->vtbl->Realloc((GMemoryHeap*)mm, unk00, cap * 8);
+            self->entries = (long long)((GMemoryHeap*)mm)->vtbl->Realloc((GMemoryHeap*)mm, unk00, cap * 8);
             self->capacity = cap;
             return;
         }
         int flags = 2;
-        self->unk00 = (long long)((GMemoryHeap*)mm)->vtbl->Alloc_A((GMemoryHeap*)mm, cap * 8, &flags);
+        self->entries = (long long)((GMemoryHeap*)mm)->vtbl->Alloc_A((GMemoryHeap*)mm, cap * 8, &flags);
     }
     self->capacity = cap;
 }

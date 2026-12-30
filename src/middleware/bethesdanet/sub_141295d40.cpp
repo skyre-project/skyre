@@ -9,7 +9,7 @@ namespace {
 // Struct_141295d40_a3: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_141295d40_a3 {
     unsigned char _pad_0[0x10];
-    char* unk10;  // 10
+    char* recordText;  // 10  src: GUESS (low)
 };
 static_assert(sizeof(Struct_141295d40_a3) == 0x18, "Struct_141295d40_a3 layout");
 }
@@ -18,7 +18,7 @@ namespace {
 // Struct_141295d40_cbReq: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_141295d40_cbReq {
     unsigned char _pad_0[0x80];
-    void* unk80;  // 80
+    void* callbackImpl;  // 80  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_141295d40_cbReq) == 0x88, "Struct_141295d40_cbReq layout");
 }
@@ -131,19 +131,19 @@ extern "C" void sub_141295d40(unsigned long long key /* src: GUESS (medium) */, 
         streamReq->unk88 = 0;
     }
 
-    const char* rawStr = record->unk10;
+    const char* rawStr = record->recordText;
     const char* s = str_Empty_19;
     if (rawStr)
         s = rawStr;
 
     LocalString localStr(s);
 
-    FreeBlockAndNull((void**)&record->unk10);
+    FreeBlockAndNull((void**)&record->recordText);
     operator_delete_sized(record, 0x28);
 
     Struct_141295d40_cbReq* cbReq = (Struct_141295d40_cbReq*)RTDynamicCast_a97da(req, 0, desc_14217baf8, desc_14217e090, 0);
     if (cbReq) {
-        void* fn = cbReq->unk80;
+        void* fn = cbReq->callbackImpl;
         if (fn) {
             int eventExtra = extraCode;
             int eventCode = failCode;

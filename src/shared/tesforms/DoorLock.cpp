@@ -52,7 +52,7 @@ struct Opaque_140267920_outPtr;
 namespace {
 // Struct_140267920_lockData: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
 struct Struct_140267920_lockData {
-    unsigned char unk00;  // 00
+    unsigned char lockDataLevel;  // 00  src: GUESS (medium)
     unsigned char _pad_1[0x7];
     void* lockDataKey;                        // 08  src: GUESS (medium)
     unsigned char lockDataFlags;                // 10  src: GUESS (medium)
@@ -198,7 +198,7 @@ void* DoorLock::SetFromDoorRef(TESObjectREFR* ref /* src: GUESS (medium) */) {
     Struct_140267920_lockData* lockData = (Struct_140267920_lockData*)ref->GetLock();  // GetLock; src: GUESS (medium)
     if (lockData) {
         out->lockDataKey = lockData->lockDataKey;
-        out->lockDataLevel = lockData->unk00;
+        out->lockDataLevel = lockData->lockDataLevel;
         out->lockDataFlags = lockData->lockDataFlags;
     } else {
         *(void**)out = 0;

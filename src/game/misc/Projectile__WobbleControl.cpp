@@ -20,7 +20,7 @@ namespace {
 // Struct_1407f72c0_record: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_1407f72c0_record {
     unsigned char _pad_0[0x48];
-    unsigned char unk48[0x10];          // 48  src: SHAPE (embedded object: address only)
+    unsigned char local[0x10];          // 48  src: SHAPE (embedded object: address only); name src: GUESS (low) (field of NiAVObject)
     unsigned char unk58[0x10];          // 58  src: SHAPE (embedded object: address only)
     unsigned int unk68;                 // 68
 };
@@ -109,7 +109,7 @@ char* Projectile__WobbleControl::WobbleControl(unsigned* key /* src: GUESS (medi
     if (refHolder) {
         Struct_1407f72c0_record* record = (Struct_1407f72c0_record*)((TESObjectREFR*)refHolder)->Get3D2();  // src: GUESS (medium) virtual result record
         if (record) {
-            *(__m128i*)out = *(__m128i*)record->unk48;
+            *(__m128i*)out = *(__m128i*)record->local;
             (*(__m128i*)&out->unk10) = *(__m128i*)record->unk58;
             out->unk20 = record->unk68;
         }

@@ -24,7 +24,7 @@ namespace {
 // Struct_140541e60_v37: the part of an object this function uses, size is the step of its loop; src: SHAPE (a view, class not known)
 struct Struct_140541e60_v37 {
     unsigned char _pad_0[0x8];
-    unsigned int unk08;  // 08
+    unsigned int clipData;  // 08  src: GUESS (medium)
     unsigned char _pad_C[0x4];
 };
 static_assert(sizeof(Struct_140541e60_v37) == 0x10, "Struct_140541e60_v37 layout");
@@ -40,7 +40,7 @@ struct Struct_140f012f0_plVar6 {
     long long unk18;  // +18
     unsigned int bufferSize;  // 20  src: GUESS (low)
     unsigned char _pad_24[0x4];
-    long long unk28;  // +28
+    long long bufferStart;  // +28  src: GUESS (medium)
     unsigned int unk30;  // 30
 };
 static_assert(sizeof(Struct_140f012f0_plVar6) == 0x38, "Struct_140f012f0_plVar6 layout");
@@ -57,8 +57,8 @@ namespace {
 struct Struct_140541e60_rec {
     float weight;                        // 00  src: GUESS (low)
     unsigned short boneId;               // 04  src: GUESS (low)
-    unsigned short unk06;               // 06
-    unsigned char unk08[0x1];           // 08 only its address is used: extent unknown
+    unsigned short entryCount;               // 06  src: GUESS (medium)
+    unsigned char entries[0x1];           // 08 only its address is used: extent unknown  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_140541e60_rec) == 0xC, "Struct_140541e60_rec layout");
 }
@@ -373,8 +373,8 @@ bool BSResourceNiBinaryStream::ReadClipGeneratorData(clib::BSTArray<void>* recor
                     recordHandle = (u64)rec;
                     rec->weight = weight;
                     rec->boneId = boneId;
-                    rec->unk06 = bucketCount - freeSlots;
-                    Struct_140541e60_v37* fixedCursor = (Struct_140541e60_v37*)&rec->unk08;
+                    rec->entryCount = bucketCount - freeSlots;
+                    Struct_140541e60_v37* fixedCursor = (Struct_140541e60_v37*)&rec->entries;
                     ScatterEntry* scanEntry = nullptr;
                     ScatterEntry* scanEnd = nullptr;
                     ScatterEntry* scanLimit = nullptr;
@@ -398,7 +398,7 @@ bool BSResourceNiBinaryStream::ReadClipGeneratorData(clib::BSTArray<void>* recor
                         BSFixedString_ctor_b1040((void**)fixedCursor, (void* const*)keySource);
                         if (scanEntry) {
                             BSFixedString_assign_b11e0((char**)fixedCursor, (char**)scanEntry);
-                            fixedCursor->unk08 = scanEntry->val;
+                            fixedCursor->clipData = scanEntry->val;
                         }
                         do {
                             ++scanEntry;
@@ -509,7 +509,7 @@ long long* BSResourceNiBinaryStream::Construct_140f012f0(Struct_1404271e0* strea
             *(long long*)&bufferBlock->currentMode = 0;
             bufferBlock->unk18 = 0;
             bufferBlock->bufferSize = bufferSize;
-            bufferBlock->unk28 = (long long)((long long*)bufferBlock + 7);
+            bufferBlock->bufferStart = (long long)((long long*)bufferBlock + 7);
             bufferBlock->unk30 = (uVar2b & 1) * 2;
         }
     }

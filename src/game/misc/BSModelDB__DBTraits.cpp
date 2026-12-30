@@ -26,7 +26,7 @@ namespace {
 // Struct_140fc86e0_oldOut: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_140fc86e0_oldOut {
     unsigned char _pad_0[0x8];
-    unsigned char unk08[0x8];  // 08  src: SHAPE (embedded object: address only)
+    unsigned char _refCount[0x8];  // 08  src: SHAPE (embedded object: address only); name src: GUESS (low) (field of NiNode)
 };
 static_assert(sizeof(Struct_140fc86e0_oldOut) == 0x10, "Struct_140fc86e0_oldOut layout");
 }
@@ -34,14 +34,14 @@ namespace {
 // Struct_140fc86e0_node: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_140fc86e0_node {
     unsigned char _pad_0[0x8];
-    int unk08;  // 08
+    int _refCount;  // 08  src: GUESS (low) (field of NiNode)
 };
 static_assert(sizeof(Struct_140fc86e0_node) == 0xC, "Struct_140fc86e0_node layout");
 }
 namespace {
 // Struct_140fc86e0_outNode: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_140fc86e0_outNode {
-    void* unk00;  // 00
+    void* node;  // 00  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_140fc86e0_outNode) == 0x8, "Struct_140fc86e0_outNode layout");
 }
@@ -175,7 +175,7 @@ namespace {
 // Struct_140fc8ac0_tlsBlock: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_140fc8ac0_tlsBlock {
     unsigned char _pad_0[0x9E4];
-    char unk9E4;  // 9E4
+    char isReleaseForced;  // 9E4  src: GUESS (low)
 };
 static_assert(sizeof(Struct_140fc8ac0_tlsBlock) == 0x9E5, "Struct_140fc8ac0_tlsBlock layout");
 }
@@ -186,7 +186,7 @@ namespace {
 // Struct_140fc8ac0_refObj: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_140fc8ac0_refObj {
     unsigned char _pad_0[0x8];
-    int unk08;  // 08
+    int refCount;  // 08  src: GUESS (medium)
     unsigned char _pad_C[0x4];
 };
 static_assert(sizeof(Struct_140fc8ac0_refObj) == 0x10, "Struct_140fc8ac0_refObj layout");
@@ -194,7 +194,7 @@ static_assert(sizeof(Struct_140fc8ac0_refObj) == 0x10, "Struct_140fc8ac0_refObj 
 namespace {
 // Struct_140fc8ac0_slot: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_140fc8ac0_slot {
-    Struct_140fc8ac0_refObj* unk00;  // 00
+    Struct_140fc8ac0_refObj* model;  // 00  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_140fc8ac0_slot) == 0x8, "Struct_140fc8ac0_slot layout");
 }
@@ -269,12 +269,12 @@ void BSModelDB__DBTraits::Create(long long* streamSrc /* src: GUESS (medium) */,
         }
 
         if (node) {
-            void* oldOut = outNode->unk00;  // src: GUESS (medium)
+            void* oldOut = outNode->node;  // src: GUESS (medium)
             if (oldOut != node) {
-                _InterlockedIncrement((volatile long*)&node->unk08);
-                outNode->unk00 = node;
+                _InterlockedIncrement((volatile long*)&node->_refCount);
+                outNode->node = node;
                 if (oldOut) {
-                    if (_InterlockedExchangeAdd((volatile long*)((Struct_140fc86e0_oldOut*)oldOut)->unk08, -1) == 1) {
+                    if (_InterlockedExchangeAdd((volatile long*)((Struct_140fc86e0_oldOut*)oldOut)->_refCount, -1) == 1) {
                         ((NiRefObject*)oldOut)->DeleteThis();
                     }
                 }
@@ -316,10 +316,10 @@ bool BSModelDB__DBTraits::IsReleasable(long long, void* slot__p) {
     Struct_140fc8ac0_slot* slot /* src: GUESS (medium) (object slot argument) */ = (Struct_140fc8ac0_slot*)slot__p;
     unsigned long idx = (*(long*)&_tls_index);  // src: GUESS (medium) (TLS slot index)
     Struct_140fc8ac0_tlsBlock* tlsBlock = (Struct_140fc8ac0_tlsBlock*)*(char**)(__readgsqword(0x58) + (unsigned long long)idx * 8);  // src: GUESS (medium) (per-thread TLS block)
-    if (tlsBlock->unk9E4)  // per-thread flag byte
+    if (tlsBlock->isReleaseForced)  // per-thread flag byte
         return true;
-    Struct_140fc8ac0_refObj* refObj = slot->unk00;  // src: GUESS (medium) (object held by slot)
+    Struct_140fc8ac0_refObj* refObj = slot->model;  // src: GUESS (medium) (object held by slot)
     if (!refObj)
         return true;
-    return refObj->unk08 == 1;  // refcount == 1
+    return refObj->refCount == 1;  // refcount == 1
 }

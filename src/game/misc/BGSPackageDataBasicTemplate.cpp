@@ -33,7 +33,7 @@ namespace {
 // Struct_14044e700_this: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_14044e700_this {
     unsigned char _pad_0[0x10];
-    float unk10;  // 10
+    float floatValue;  // 10  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_14044e700_this) == 0x14, "Struct_14044e700_this layout");
 }
@@ -72,7 +72,7 @@ namespace {
 struct Struct_14044f040_self {
     void* unk00;  // 00
     unsigned char _pad_8[0x8];
-    unsigned long long unk10;  // 10
+    unsigned long long name;  // 10  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_14044f040_self) == 0x18, "Struct_14044f040_self layout");
 }
@@ -81,7 +81,7 @@ namespace {
 // Struct_14044e700_typeCastA: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_14044e700_typeCastA {
     unsigned char _pad_0[0x8];
-    unsigned long long unk08;  // 08
+    unsigned long long nameAndFlags;  // 08  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_14044e700_typeCastA) == 0x10, "Struct_14044e700_typeCastA layout");
 }
@@ -90,7 +90,7 @@ namespace {
 // Struct_14044e700_typeCastB: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_14044e700_typeCastB {
     unsigned char _pad_0[0x10];
-    float unk10;  // 10
+    float floatValue;  // 10  src: GUESS (medium)
     unsigned char _pad_14[0x4];
 };
 static_assert(sizeof(Struct_14044e700_typeCastB) == 0x18, "Struct_14044e700_typeCastB layout");
@@ -162,10 +162,10 @@ bool BGSPackageDataBasicTemplate::IsNotEqual(BGSPackageDataFloat* other /* src: 
     SKD_FN(14044e700);
     Struct_14044e700_typeCastA* typeCastA = (Struct_14044e700_typeCastA*)RTDynamicCast_a97da(other, 0, IPackageData_TypeDescriptor, TypeDescriptor_BGSNamedPackageData_IPackageData, 0);  // src: GUESS (medium)
     if (typeCastA) {
-        if (((typeCastA->unk08 ^ (unsigned long long)this->nameAndFlags) & 0xFFFFFFFFFFFFFFFCull) == 0) {
+        if (((typeCastA->nameAndFlags ^ (unsigned long long)this->nameAndFlags) & 0xFFFFFFFFFFFFFFFCull) == 0) {
             Struct_14044e700_typeCastB* typeCastB = (Struct_14044e700_typeCastB*)RTDynamicCast_a97da(other, 0, IPackageData_TypeDescriptor, TypeDescriptor_BGSPackageDataBasicTemplate_float_RefkPackageDataFloatTypeName_ReffPackageDataFloatDefault, 0);  // src: GUESS (medium)
             if (typeCastB) {
-                if (typeCastB->unk10 == ((Struct_14044e700_this*)this)->unk10)
+                if (typeCastB->floatValue == ((Struct_14044e700_this*)this)->floatValue)
                     return false;
             }
         }
@@ -212,7 +212,7 @@ bool BGSPackageDataBasicTemplate::IsNotEqual(BGSPackageDataInt* obj /* src: GUES
     // Cast obj to the first RTTI class; compare the masked 64-bit header word with lhs.
     Struct_14044e700_typeCastA* castToClassA = (Struct_14044e700_typeCastA*)RTDynamicCast_a97da(obj, 0, IPackageData_TypeDescriptor, TypeDescriptor_BGSNamedPackageData_IPackageData, 0);  // src: GUESS (medium)
     if (castToClassA) {
-        if (((this->nameAndFlags) ^ (castToClassA->unk08)) & 0xFFFFFFFFFFFFFFFCull) {
+        if (((this->nameAndFlags) ^ (castToClassA->nameAndFlags)) & 0xFFFFFFFFFFFFFFFCull) {
         } else {
             // Same header: cast obj to the second class and compare the int at 0x10.
             Struct_14044e9e0_castToClassB* castToClassB = (Struct_14044e9e0_castToClassB*)RTDynamicCast_a97da(obj, 0, IPackageData_TypeDescriptor, TypeDescriptor_BGSPackageDataBasicTemplate_int_RefkPackageDataIntTypeName_RefiPackageDataIntDefault, 0);  // src: GUESS (medium)
@@ -325,11 +325,11 @@ BGSPackageDataBasicTemplate* BGSPackageDataBasicTemplate::DeletingDtor_IAITarget
     SKD_FN(14044f040);
     Struct_14044f040_self* self = (Struct_14044f040_self*)this;  // src: GUESS (high)
     // clear the low tag bits of the field at +0x10 before the base vtables are installed
-    self->unk10 &= ~3ULL;
+    self->name &= ~3ULL;
     self->unk00 = BGSNamedPackageData_IAITarget_vftable;
     *(void**)&this->nameAndFlags = BGSNamedPackageData_IAITarget_vftable_IPackageData;
     // +0x10 holds a BSFixedString, released via sub_140eb1100 (BSFixedString::Release)
-    BSFixedString_Release((clib::BSFixedString*)&self->unk10);
+    BSFixedString_Release((clib::BSFixedString*)&self->name);
     // final vtables for the most-derived type
     *(void**)&this->nameAndFlags = IPackageData_vftable;
     self->unk00 = IAIWorldLocationHandle_vftable;

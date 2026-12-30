@@ -5,7 +5,7 @@
 namespace {
 // Struct_140873bc0_base_el: the fields this code uses; src: SHAPE (1 accesses, class not known)
 struct Struct_140873bc0_base_el {
-    long long unk00;                    // 00
+    long long item;                    // 00  src: GUESS (low)
     unsigned char _pad_8[0x8];          // 08
 };
 }
@@ -14,7 +14,7 @@ namespace {
 // Struct_140873bc0_self: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_140873bc0_self {
     unsigned char _pad_0[0x8];
-    void* unk08;  // 08
+    void* entries;  // 08  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_140873bc0_self) == 0x10, "Struct_140873bc0_self layout");
 }
@@ -36,10 +36,10 @@ extern "C" unsigned int sub_140873bc0(Struct_140873bc0_self* self /* src: GUESS 
     if (idx != 0xffffffffu) {
         unsigned int* base;  // src: GUESS (medium)
         if ((int)*(unsigned int*)self < 0)
-            base = (unsigned int*)&self->unk08;
+            base = (unsigned int*)&self->entries;
         else
-            base = (unsigned int*)self->unk08;
-        ((Struct_140873bc0_base_el*)base)[(unsigned long long)idx].unk00 = item;
+            base = (unsigned int*)self->entries;
+        ((Struct_140873bc0_base_el*)base)[(unsigned long long)idx].item = item;
         base[(unsigned long long)idx * 4 + 2] = v;
     }
     return idx;

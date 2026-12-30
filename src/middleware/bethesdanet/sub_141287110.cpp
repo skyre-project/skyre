@@ -7,8 +7,8 @@ namespace {
 // Struct_141287110_tmp: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_141287110_tmp {
     unsigned char _pad_0[0xF8];
-    long long unkF8;                    // F8
-    long long unk100;                   // 100
+    long long entriesBegin;                    // F8  src: GUESS (medium)
+    long long entriesEnd;                   // 100  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_141287110_tmp) == 0x108, "Struct_141287110_tmp layout");
 }
@@ -134,7 +134,7 @@ extern "C" long long* sub_141287110(long long* dest /* src: GUESS (low) */, unsi
     uint64_t end = cursor + capacity * 0x1598;
     while (cursor != end) {
         BSPlatform_CatalogItem_ctor_f1c60(tmp, cursor);
-        int64_t diff = ((Struct_141287110_tmp*)tmp)->unk100 - ((Struct_141287110_tmp*)tmp)->unkF8;
+        int64_t diff = ((Struct_141287110_tmp*)tmp)->entriesEnd - ((Struct_141287110_tmp*)tmp)->entriesBegin;
         if (diff / 0x78 != 0) {
             long long cur = dest[5];
             if (dest[6] == cur) {
@@ -164,7 +164,7 @@ extern "C" long long* sub_141287110(long long* dest /* src: GUESS (low) */, unsi
     if (bundleBegin != bundleEnd) {
         do {
             sub_141286db0(tmp, catalogKey, (void*)bundleBegin, span);
-            int64_t diff = ((Struct_141287110_tmp*)tmp)->unk100 - ((Struct_141287110_tmp*)tmp)->unkF8;
+            int64_t diff = ((Struct_141287110_tmp*)tmp)->entriesEnd - ((Struct_141287110_tmp*)tmp)->entriesBegin;
             if (diff / 0x78 != 0) {
                 uint64_t cur = bundleVec[1];
                 if (bundleVec[2] == cur) {

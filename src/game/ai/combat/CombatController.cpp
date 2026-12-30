@@ -306,11 +306,11 @@ namespace {
 // Struct_140561970_self: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
 struct Struct_140561970_self {
     unsigned char _pad_0[0xA0];
-    void* unkA0;  // A0
+    void* targetSelectors;  // A0  src: GUESS (medium)
     unsigned char _pad_A8[0x8];
     unsigned int elemCount;  // B0  src: GUESS (low)
     unsigned char _pad_B4[0xC];
-    long long unkC0;  // C0
+    long long currentSelector;  // C0  src: GUESS (low)
 };
 static_assert(sizeof(Struct_140561970_self) == 0xC8, "Struct_140561970_self layout");
 }
@@ -404,10 +404,10 @@ namespace {
 // Struct_140563ef0_self: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
 struct Struct_140563ef0_self {
     unsigned char _pad_0[0x80];
-    void* unk80;                        // 80
-    unsigned int unk88;                 // 88
+    void* areas;                        // 80  src: GUESS (medium)
+    unsigned int areaCapacity;                 // 88  src: GUESS (medium)
     unsigned char _pad_8C[0x4];
-    unsigned char unk90[0x1];  // 90 only its address is used: extent unknown
+    unsigned char currentArea[0x1];  // 90 only its address is used: extent unknown  src: GUESS (low) (field of CombatController)
 };
 static_assert(sizeof(Struct_140563ef0_self) == 0x98, "Struct_140563ef0_self layout");
 }
@@ -676,17 +676,17 @@ long long CombatController::RemoveTargetSelector_61970(long long target /* src: 
             if (matchIndex != 0xFFFFFFFFu)
                 break;
             unsigned k = scanPos++;  // src: GUESS (low)
-            matchIndex = (((long long*)self->unkA0)[k] == target) ? cur : 0xFFFFFFFFu;
+            matchIndex = (((long long*)self->targetSelectors)[k] == target) ? cur : 0xFFFFFFFFu;
         } while (scanPos < elemCount);
         if (matchIndex != 0xFFFFFFFFu) {
             unsigned rest = elemCount - matchIndex - 1;  // src: GUESS (medium) elements after the match
             unsigned shiftCount = rest < 1u ? rest : 1u;  // src: GUESS (medium) elements to shift
-            BSTArrayBase_MoveItems(&self->elemCount, (char*)self->unkA0, matchIndex, elemCount - shiftCount, shiftCount, 8);
+            BSTArrayBase_MoveItems(&self->elemCount, (char*)self->targetSelectors, matchIndex, elemCount - shiftCount, shiftCount, 8);
             --self->elemCount;
         }
     }
-    if (target == self->unkC0)  // clear cached pointer if it was the removed entry
-        self->unkC0 = 0;
+    if (target == self->currentSelector)  // clear cached pointer if it was the removed entry
+        self->currentSelector = 0;
     return scanPos;  // src: GUESS (low)
 }
 
@@ -781,14 +781,14 @@ void CombatController::AddCombatArea(CombatAreaStandard* obj) {
     struct {
         void* vt;
         void* a;
-    } fn = {vtbl_1417e16e8, (char*)&self->unk80};
+    } fn = {vtbl_1417e16e8, (char*)&self->areas};
     unsigned i;
     try {
-        i = BSTArrayBase_AddUninitialized(&self->unk90, &fn, self->unk88, 8);
+        i = BSTArrayBase_AddUninitialized(&self->currentArea, &fn, self->areaCapacity, 8);
     } catch (...) { throw; }
     // 0xFFFFFFFF means the grow/append call failed; nothing is stored or ref-counted then
     if (i != 0xFFFFFFFFu) {
-        (((char**)self->unk80))[i] = (char*)obj;
+        (((char**)self->areas))[i] = (char*)obj;
         if (obj) _InterlockedIncrement((long*)&obj->_refCount);
     }
 }

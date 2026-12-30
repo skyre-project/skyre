@@ -7,9 +7,9 @@ namespace {
 // Struct_140d339d0_a1: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
 struct Struct_140d339d0_a1 {
     unsigned char _pad_0[0x30];
-    void* unk30;  // 30
+    void* parent;  // 30  src: GUESS (medium)
     unsigned char _pad_38[0xB6];
-    unsigned short unkEE;  // EE
+    unsigned short focusGroupMask;  // EE  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_140d339d0_a1) == 0xF0, "Struct_140d339d0_a1 layout");
 }
@@ -20,14 +20,14 @@ extern "C" unsigned short sub_140d339d0(GFxASCharacter* self) {
     if (r)
         return r;
     Struct_140d339d0_a1* parent = (Struct_140d339d0_a1*)self->pParent;
-    r = parent->unkEE;
+    r = parent->focusGroupMask;
     if (r)
         return r;
-    Opaque_140d339d0_v3* unk30 = (Opaque_140d339d0_v3*)parent->unk30;
+    Opaque_140d339d0_v3* unk30 = (Opaque_140d339d0_v3*)parent->parent;
     r = 0;
     if (unk30) {
         r = GFxASCharacter_GetFocusGroupMask_33990(unk30);
-        parent->unkEE = r;
+        parent->focusGroupMask = r;
     }
     return r;
 }

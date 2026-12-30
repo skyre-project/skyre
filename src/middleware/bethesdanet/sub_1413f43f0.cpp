@@ -16,8 +16,8 @@ namespace {
 // Struct_1413f43f0_v3: the part of an object this function uses, size is the step of its loop; src: SHAPE (a view, class not known)
 struct Struct_1413f43f0_v3 {
     unsigned char _pad_0[0x8];
-    void* unk08;                        // 08
-    void* unk10;                        // 10
+    void* entriesEnd;                        // 08  src: GUESS (medium)
+    void* capacityEnd;                        // 10  src: GUESS (medium)
     unsigned char _pad_18[0x48];
 };
 static_assert(sizeof(Struct_1413f43f0_v3) == 0x60, "Struct_1413f43f0_v3 layout");
@@ -38,8 +38,8 @@ extern "C" void sub_1413f43f0(void* a1, void* last /* src: GUESS (high) */) {
                         ((void (*)(void*))g_bnet_ModDetails_dtor_ptr)(*(void**)cursor);
                 }
                 *(void**)cursor = 0;
-                cursor->unk08 = 0;
-                cursor->unk10 = 0;
+                cursor->entriesEnd = 0;
+                cursor->capacityEnd = 0;
             }
         }
         ++cursor;

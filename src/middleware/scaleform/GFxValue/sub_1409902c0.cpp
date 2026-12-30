@@ -7,7 +7,7 @@ namespace {
 // Struct_1409902c0_pSaveLoadManager: the fields this code uses; src: SHAPE (1 accesses, class not known)
 struct Struct_1409902c0_pSaveLoadManager {
     unsigned char _pad_0[0x10];
-    unsigned int unk10;  // 10
+    unsigned int saveCount;  // 10  src: GUESS (medium)
 };
 }
 
@@ -15,7 +15,7 @@ namespace {
 // Struct_1409902c0_a1: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_1409902c0_a1 {
     unsigned char _pad_0[0x50];
-    unsigned int unk50;  // 50
+    unsigned int entryCount;  // 50  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_1409902c0_a1) == 0x54, "Struct_1409902c0_a1 layout");
 }
@@ -24,7 +24,7 @@ namespace {
 // Struct_1409902c0_result: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_1409902c0_result {
     unsigned char _pad_0[0x10];
-    unsigned int unk10;  // 10
+    unsigned int saveCount;  // 10  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_1409902c0_result) == 0x14, "Struct_1409902c0_result layout");
 }
@@ -34,14 +34,14 @@ extern "C" char* DAT_143223e60;
 
 extern "C" long long sub_1409902c0(Struct_1409902c0_a1* self /* src: GUESS (medium) */, unsigned int listIndex /* src: GUESS (medium) */) {
     Struct_1409902c0_result* result = (Struct_1409902c0_result*)BGSSaveLoadManager_GetSaveFileList(pSaveLoadManager);
-    if (listIndex < result->unk10) {
-        unsigned int saveCount = ((Struct_1409902c0_pSaveLoadManager*)(BGSSaveLoadManager_GetSaveFileList(pSaveLoadManager)))->unk10;
+    if (listIndex < result->saveCount) {
+        unsigned int saveCount = ((Struct_1409902c0_pSaveLoadManager*)(BGSSaveLoadManager_GetSaveFileList(pSaveLoadManager)))->saveCount;
         result = (Struct_1409902c0_result*)(*(long long*)BGSSaveLoadManager_GetSaveFileList(pSaveLoadManager));
         char* saveEntry = (char*)((long long*)result)[(unsigned long long)(saveCount - listIndex - 1)];
         if (saveEntry) {
             result = (Struct_1409902c0_result*)(BGSSaveLoadFileEntry_DeleteGame(saveEntry));
             if (((char*)self)[0x61])
-                --self->unk50;
+                --self->entryCount;
         }
     }
     return (long long)result;

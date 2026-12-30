@@ -23,13 +23,13 @@ static_assert(sizeof(Struct_140c4d200_Spline) == 0xA8, "Struct_140c4d200_Spline 
 // Struct_140c4d200_DataChunk: the chunk this function fills in; src: SHAPE (hkaAnimation::DataChunk-like record, class not known)
 struct Struct_140c4d200_DataChunk {
     void* owner;                        // 00  // src: GUESS (confidence: medium) (the animation the chunk belongs to)
-    unsigned int unk08;                 // 08  // src: SHAPE (always 0xB0)
+    unsigned int ownerSizeBytes;                 // 08  // src: SHAPE (always 0xB0); name src: GUESS (low)
     unsigned char _pad_0C[0x4];
     unsigned char* data;                // 10  // src: GUESS (confidence: medium) (block bytes)
     unsigned int dataSize;              // 18  // src: GUESS (confidence: medium) (block size rounded up to 16)
     unsigned char _pad_1C[0x4];
-    void* unk20;                        // 20  // src: SHAPE (copy of the animation's +0x68 pointer)
-    unsigned int unk28;                 // 28  // src: SHAPE (always 4)
+    void* floatBlockOffsets;                        // 20  // src: SHAPE (copy of the animation's +0x68 pointer); name src: GUESS (medium)
+    unsigned int offsetStride;                 // 28  // src: SHAPE (always 4); name src: GUESS (low)
     unsigned char _pad_2C[0x4];
 };
 static_assert(sizeof(Struct_140c4d200_DataChunk) == 0x30, "Struct_140c4d200_DataChunk layout");
@@ -41,7 +41,7 @@ extern "C" void* sub_140c4d200(
     float unused /* src: GUESS (low) (the caller's float argument is never read) */,
     Struct_140c4d200_DataChunk* chunk /* src: GUESS (high) */) {
     chunk->owner = self;
-    chunk->unk08 = 0xB0;
+    chunk->ownerSizeBytes = 0xB0;
 
     // Which block holds the frame: frame / (frameCount - 1), clamped to the valid blocks.
     unsigned int divisor = (unsigned int)(self->maxFramesPerBlock - 1);
@@ -58,7 +58,7 @@ extern "C" void* sub_140c4d200(
 
     chunk->data = (unsigned char*)self->data.data + start;
     chunk->dataSize = (end - start + 0xF) & 0xFFFFFFF0u;
-    chunk->unk20 = self->floatBlockOffsets.data;
-    chunk->unk28 = 4;
+    chunk->floatBlockOffsets = self->floatBlockOffsets.data;
+    chunk->offsetStride = 4;
     return self->floatBlockOffsets.data;
 }

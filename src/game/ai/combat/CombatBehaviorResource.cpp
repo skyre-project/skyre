@@ -168,7 +168,7 @@ namespace {
 // Struct_140871b50_elem: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_140871b50_elem {
     unsigned char _pad_0[0x154];
-    unsigned int unk154;  // 154
+    unsigned int threadID;  // 154  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_140871b50_elem) == 0x158, "Struct_140871b50_elem layout");
 }
@@ -176,7 +176,7 @@ namespace {
 // Struct_140871b50_pair: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_140871b50_pair {
     unsigned char _pad_0[0x8];
-    void* unk08;  // 08
+    void* thread;  // 08  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_140871b50_pair) == 0x10, "Struct_140871b50_pair layout");
 }
@@ -414,7 +414,7 @@ void CombatBehaviorResource::SaveGame(BGSSaveGameBuffer* stream /* src: GUESS (m
         size_t n = count1;
         do {
             Struct_140871b50_elem* elem = (Struct_140871b50_elem*)*(char**)(*(char**)list1 + off);  // src: GUESS (medium)
-            unsigned int val = elem->unk154;  // src: GUESS (medium)
+            unsigned int val = elem->threadID;  // src: GUESS (medium)
             stream->SaveDataEndian(&val, 4);
             off += 8;
             --n;
@@ -430,8 +430,8 @@ void CombatBehaviorResource::SaveGame(BGSSaveGameBuffer* stream /* src: GUESS (m
         do {
             Struct_140871b50_pair* pair = (Struct_140871b50_pair*)(*(char**)list2 + off);  // src: GUESS (medium)
             stream->SaveDataEndian(pair, 4);
-            Struct_140871b50_elem* elem = (Struct_140871b50_elem*)pair->unk08;  // src: GUESS (medium)
-            unsigned int val = elem->unk154;  // src: GUESS (medium)
+            Struct_140871b50_elem* elem = (Struct_140871b50_elem*)pair->thread;  // src: GUESS (medium)
+            unsigned int val = elem->threadID;  // src: GUESS (medium)
             stream->SaveDataEndian(&val, 4);
             off += 0x10;
             --n;

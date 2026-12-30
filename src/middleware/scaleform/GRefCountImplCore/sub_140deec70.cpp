@@ -11,7 +11,7 @@ namespace {
 // Struct_140deec70_140deec70_el: the fields this code uses; src: SHAPE (1 accesses, class not known)
 struct Struct_140deec70_140deec70_el {
     unsigned char _pad_0[0x14];
-    float unk14;                        // 14
+    float startU;                        // 14  src: GUESS (low)
     unsigned char _pad_18[0xC];         // 18
 };
 }
@@ -20,7 +20,7 @@ namespace {
 // Struct_140deec70_unk68: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_140deec70_unk68 {
     unsigned char _pad_0[0x18];
-    char* unk18;  // 18
+    char* renderer;  // 18  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_140deec70_unk68) == 0x20, "Struct_140deec70_unk68 layout");
 }
@@ -29,7 +29,7 @@ namespace {
 // Struct_140deec70_s: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_140deec70_s {
     unsigned char _pad_0[0x4];
-    unsigned char unk04[0x4];  // 04  src: SHAPE (embedded object: address only)
+    unsigned char slices[0x4];  // 04  src: SHAPE (embedded object: address only); name src: GUESS (medium)
 };
 static_assert(sizeof(Struct_140deec70_s) == 0x8, "Struct_140deec70_s layout");
 }
@@ -40,7 +40,7 @@ extern "C" void sub_140deec70(Struct_140deec70* s, GFxDisplayContext* context /*
     if (s->sliceCount) {
         GImageInfoBase* imageInfo = GFxFillStyle_GetImageInfo(style, context);
         if (imageInfo) {
-            void* textureHandle = imageInfo->vtbl->GetTexture(imageInfo, *(void**)(((Struct_140deec70_unk68*)(void*)context->pRenderConfig)->unk18));
+            void* textureHandle = imageInfo->vtbl->GetTexture(imageInfo, *(void**)(((Struct_140deec70_unk68*)(void*)context->pRenderConfig)->renderer));
             int r[4];
             ((void (*)(GImageInfoBase*, int*))imageInfo->vtbl->GetRect)(imageInfo, r);
             if ((r[2] - r[0]) * (r[3] - r[1]) && s->unk150 != textureHandle) {
@@ -59,7 +59,7 @@ extern "C" void sub_140deec70(Struct_140deec70* s, GFxDisplayContext* context /*
                 float lastV;
                 while (idx < s->sliceCount) {
                     unsigned sliceOffset = 9 * idx;
-                    float scaledLeftU = scaleU * ARRAY_ELEMENT(Struct_140deec70_140deec70_el, s, idx)->unk14;
+                    float scaledLeftU = scaleU * ARRAY_ELEMENT(Struct_140deec70_140deec70_el, s, idx)->startU;
                     idx = idx + 1;
                     float firstV = (float)(scaleV * *(float*)((char*)s + 4 * sliceOffset + 0x18)) + i;
                     *(float*)((char*)s + 4 * sliceOffset + 0x14) = scaledLeftU + offsetU;
@@ -71,9 +71,9 @@ extern "C" void sub_140deec70(Struct_140deec70* s, GFxDisplayContext* context /*
                 }
                 s->unk150 = textureHandle;
             }
-            char* X = ((Struct_140deec70_unk68*)(void*)context->pRenderConfig)->unk18;
+            char* X = ((Struct_140deec70_unk68*)(void*)context->pRenderConfig)->renderer;
             (*(void (**)(void*, void*, unsigned, unsigned, unsigned, void*, void*, long long))(*(char**)X + 0x130))(
-                X, ((Struct_140deec70_s*)s)->unk04, s->sliceCount, 0u, s->sliceCount, textureHandle, mtx, 0LL);
+                X, ((Struct_140deec70_s*)s)->slices, s->sliceCount, 0u, s->sliceCount, textureHandle, mtx, 0LL);
         }
     }
 }

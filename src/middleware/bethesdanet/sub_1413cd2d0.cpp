@@ -21,7 +21,7 @@ static_assert(sizeof(Struct_1413cd2d0_state) == 0x2C8, "Struct_1413cd2d0_state l
 // Struct_1413cd2d0_owner: the object this function is given; src: SHAPE (a view, class not known)
 struct Struct_1413cd2d0_owner {
     unsigned char _pad_0[0x23028];
-    Struct_1413cd2d0_state* state;  // 23028
+    Struct_1413cd2d0_state* callback;  // 23028  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_1413cd2d0_owner) == 0x23030, "Struct_1413cd2d0_owner layout");
 
@@ -36,7 +36,7 @@ static __forceinline void ClearText(Struct_1413cd2d0_text* text) {
 extern "C" void FixedString_Append_28a50(Struct_1413cd2d0_text* self /* src: GUESS (high) */, const char* text /* src: GUESS (high) */);  // 141328a50
 
 extern "C" void sub_1413cd2d0(Struct_1413cd2d0_owner* self /* src: GUESS (high) */, const char* message /* src: GUESS (high) */) {
-    Struct_1413cd2d0_state* state = self->state;
+    Struct_1413cd2d0_state* state = self->callback;
     if (state->text.unk08 != 0)
         return;
     ClearText(&state->text);

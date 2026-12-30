@@ -21,7 +21,7 @@ static_assert(sizeof(Struct_141355c10_state) == 0x2C8, "Struct_141355c10_state l
 // Struct_141355c10_owner: the object whose state pointer sits at +0x23028; src: SHAPE (class not known)
 struct Struct_141355c10_owner {
     unsigned char _pad_0[0x23028];
-    Struct_141355c10_state* state;  // 23028
+    Struct_141355c10_state* callback;  // 23028  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_141355c10_owner) == 0x23030, "Struct_141355c10_owner layout");
 }
@@ -29,7 +29,7 @@ static_assert(sizeof(Struct_141355c10_owner) == 0x23030, "Struct_141355c10_owner
 extern "C" void FixedString_Append_28a50(char* self, const char* text);  // 141328a50
 
 extern "C" void sub_141355c10(Struct_141355c10_owner* owner /* src: GUESS (high) */, const char* message /* src: GUESS (high) */) {
-    Struct_141355c10_text* text = &owner->state->text;
+    Struct_141355c10_text* text = &owner->callback->text;
     if (text->length != 0)
         return;
     // retail stores the zero length again even though it just read it as zero

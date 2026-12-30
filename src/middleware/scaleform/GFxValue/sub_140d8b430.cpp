@@ -11,7 +11,7 @@ namespace {
 // Struct_140d8b430_v10: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_140d8b430_v10 {
     unsigned char _pad_0[0x25E0];
-    unsigned int unk25E0;  // 25E0
+    unsigned int flags;  // 25E0  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_140d8b430_v10) == 0x25E4, "Struct_140d8b430_v10 layout");
 }
@@ -19,9 +19,9 @@ static_assert(sizeof(Struct_140d8b430_v10) == 0x25E4, "Struct_140d8b430_v10 layo
 namespace {
 // Struct_140d8b430_v17: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
 struct Struct_140d8b430_v17 {
-    long long unk00;  // 00
+    long long chars;  // 00  src: GUESS (medium)
     unsigned char _pad_8[0x8];
-    int unk10;  // 10
+    int refCount;  // 10  src: GUESS (medium)
     unsigned char _pad_14[0x4];
 };
 static_assert(sizeof(Struct_140d8b430_v17) == 0x18, "Struct_140d8b430_v17 layout");
@@ -54,14 +54,14 @@ extern "C" void sub_140d8b430(GASFnCall* self /* src: GUESS (medium) */) {
             pimgInfoArr[0] = 0;
             pimgInfoArr[1] = 0;
             pimgInfoArr[2] = 0;
-            GFxTextDocView_AppendHtml_48610(unk118, object->unk00, -1, 0, pimgInfoArr);
+            GFxTextDocView_AppendHtml_48610(unk118, object->chars, -1, 0, pimgInfoArr);
             if (pimgInfoArr[1])
                 GFxEditTextCharacter_ProcessImageTags(editTextCharacter, pimgInfoArr);
             Struct_140d8b430_v10* movieRoot = (Struct_140d8b430_v10*)((void* (*)(GFxEditTextCharacter*))(*(const GFxEditTextCharacter_vtbl**)editTextCharacter)->GetMovieRoot)(editTextCharacter);
             if (movieRoot)
-                movieRoot->unk25E0 |= 0x400u;
+                movieRoot->flags |= 0x400u;
             GArray_GFxStyledText_HTMLImageTagInfo_dtor(pimgInfoArr);
-            if (--object->unk10 == 0)
+            if (--object->refCount == 0)
                 GASStringNode_ReleaseNode((Obj*)object);
         }
     }

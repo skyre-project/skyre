@@ -16,7 +16,7 @@ namespace {
 // Struct_1409af230_inner: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_1409af230_inner {
     char* unk00;                        // 00
-    int unk08;                          // 08
+    int refCount;                          // 08  src: GUESS (medium)
     unsigned char _pad_C[0x4];
 };
 static_assert(sizeof(Struct_1409af230_inner) == 0x10, "Struct_1409af230_inner layout");
@@ -32,11 +32,11 @@ static_assert(sizeof(Struct_1409af230_tmp) == 0xC, "Struct_1409af230_tmp layout"
 namespace {
 // Struct_1409af230_block: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
 struct Struct_1409af230_block {
-    int unk00;                          // 00
+    int refCount;                          // 00  src: GUESS (medium)
     unsigned int entryCount;                 // 04  src: GUESS (low)
     unsigned int flags;                 // 08  src: GUESS (low)
     unsigned char _pad_C[0x4];
-    void* unk10;  // 10
+    void* virtualMachine;  // 10  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_1409af230_block) == 0x18, "Struct_1409af230_block layout");
 }
@@ -79,10 +79,10 @@ bool SkyrimScript__AnimCallbackMgr::AddLatent(clib::BSTArray<void>* entries /* s
     outSlots[0] = block;
     if (block) {
         unsigned entryCount = entries->size;  // src: GUESS (medium)
-        block->unk00 = 0;
+        block->refCount = 0;
         block->entryCount = entryCount;
         block->flags = flags;
-        block->unk10 = owner;
+        block->virtualMachine = owner;
         if (owner) {
             // take a reference on owner, held by the block
             _InterlockedIncrement((long*)&owner->_refCount);
@@ -117,8 +117,8 @@ bool SkyrimScript__AnimCallbackMgr::AddLatent(clib::BSTArray<void>* entries /* s
     if (block) {
         // drop the block reference; on last release, drop owner ref and free
         if (_InterlockedExchangeAdd((long*)block, -1) == 1) {
-            Struct_1409af230_inner* inner = (Struct_1409af230_inner*)block->unk10;  // src: GUESS (low)
-            if (inner && _InterlockedExchangeAdd((long*)&inner->unk08, -1) == 1)
+            Struct_1409af230_inner* inner = (Struct_1409af230_inner*)block->virtualMachine;  // src: GUESS (low)
+            if (inner && _InterlockedExchangeAdd((long*)&inner->refCount, -1) == 1)
                 ((PolymorphicObject*)inner)->DeletingDtor(1);
             operator_delete_sized(block, 0x18);
         }

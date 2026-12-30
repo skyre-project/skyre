@@ -78,9 +78,9 @@ namespace {
 // Struct_141074bc0_this: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_141074bc0_this {
     unsigned char _pad_0[0x324];
-    int unk324;                         // 324
+    int lastRootPositionY;                         // 324  src: GUESS (low)
     unsigned char _pad_328[0x4D];
-    unsigned char unk375;               // 375
+    unsigned char isConstraintsDirty;               // 375  src: GUESS (low)
     unsigned char _pad_376[0x2];
 };
 static_assert(sizeof(Struct_141074bc0_this) == 0x378, "Struct_141074bc0_this layout");
@@ -222,7 +222,7 @@ namespace {
 struct Struct_141074bc0_src {
     unsigned char _pad_0[0xA0];
     int lastRootPositionX;                          // A0  src: GUESS (medium)
-    int unkA4;                          // A4
+    int lastRootPositionY;                          // A4  src: GUESS (low)
     int lastRootPositionZ;                          // A8  src: GUESS (medium)
     unsigned char _pad_AC[0x4];
 };
@@ -841,8 +841,8 @@ namespace {
 // Struct_141072b50_list: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
 struct Struct_141072b50_list {
     unsigned char _pad_0[0x20];
-    void* unk20;                        // 20
-    int unk28;                          // 28
+    void* constraints;                        // 20  src: GUESS (medium)
+    int constraintCount;                          // 28  src: GUESS (medium)
     unsigned char _pad_2C[0x4];
 };
 static_assert(sizeof(Struct_141072b50_list) == 0x30, "Struct_141072b50_list layout");
@@ -1243,12 +1243,12 @@ void bhkRagdollController::SetFullyDynamic(unsigned char mode /* src: GUESS (med
     if (*(unsigned char*)&this->isFullyDynamic) {
         Struct_141074bc0_src* src = (Struct_141074bc0_src*)*(char**)&this->rootNode;  // src: GUESS (medium) (source transform for copied values)
         *(int*)&this->lastRootPositionX = src->lastRootPositionX;
-        ((Struct_141074bc0_this*)this)->unk324 = src->unkA4;
+        ((Struct_141074bc0_this*)this)->lastRootPositionY = src->lastRootPositionY;
         this->lastRootPositionZ = src->lastRootPositionZ;
         this->UpdateConstraintsWorld(*(unsigned char*)&this->isFullyDynamic);
         return;
     } else {
-        ((Struct_141074bc0_this*)this)->unk375 = 1;
+        ((Struct_141074bc0_this*)this)->isConstraintsDirty = 1;
         this->UpdateConstraintsWorld(0);
         return;
     }
@@ -2125,12 +2125,12 @@ bool bhkRagdollController::IsPoweredRagdoll() {
     bool ok = true;  // src: GUESS (medium) (cleared when any entry fails)
     if (list) {
         int index = 0;  // src: GUESS (high) (counts entries up to +0x28)
-        if (list->unk28 > 0) {
+        if (list->constraintCount > 0) {
             for (long long offset = 0;; offset += 8) {
                 if (!ok)
                     return false;
                 unsigned long long* entry =  // src: GUESS (medium) (entry pointer loaded from list array)
-                    *(unsigned long long**)(*(char**)((char*)list->unk20 + offset) + 0x18);
+                    *(unsigned long long**)(*(char**)((char*)list->constraints + offset) + 0x18);
                 if ((*(unsigned int (**)(void*))(*(char**)entry + 0x58))(entry) == 0xD ||
                     (*(unsigned int (**)(void*))(*(char**)entry + 0x58))(entry) == 0xC) {
                     goto LABEL_12;
@@ -2148,7 +2148,7 @@ LABEL_12:
                     ok = false;
                 }
 LABEL_13:
-                if (++index >= list->unk28) {
+                if (++index >= list->constraintCount) {
                     if (!ok)
                         return false;
                     return self->ragdollInstance != nullptr;

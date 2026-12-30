@@ -10,9 +10,9 @@
 namespace {
 // Struct_1403402a0_refObj: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_1403402a0_refObj {
-    long unk00;  // 00
+    long _refCount;  // 00  src: GUESS (low) (field of BSScript__ObjectTypeInfo)
     unsigned char _pad_4[0x4];
-    unsigned char unk08[0x8];  // 08  src: SHAPE (embedded object: address only)
+    unsigned char name[0x8];  // 08  src: SHAPE (embedded object: address only); name src: GUESS (low) (field of BSScript__ObjectTypeInfo)
 };
 static_assert(sizeof(Struct_1403402a0_refObj) == 0x10, "Struct_1403402a0_refObj layout");
 }
@@ -21,7 +21,7 @@ namespace {
 // Struct_1403402a0_src: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_1403402a0_src {
     unsigned char _pad_0[0x8];
-    void* unk08;  // 08
+    void* typeInfo;  // 08  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_1403402a0_src) == 0x10, "Struct_1403402a0_src layout");
 }
@@ -51,7 +51,7 @@ extern "C" unsigned int sub_1403402a0(_A0x865af130__GetVMConditionalVariableValu
         refObj = 0;
         refHeld = 0;
         {
-            volatile long* refPtr = (volatile long*)src->unk08;  // src: GUESS (low)
+            volatile long* refPtr = (volatile long*)src->typeInfo;  // src: GUESS (low)
             if (refPtr) {
                 refObj = (Struct_1403402a0_refObj*)refPtr;
                 _InterlockedIncrement(refPtr);
@@ -66,7 +66,7 @@ extern "C" unsigned int sub_1403402a0(_A0x865af130__GetVMConditionalVariableValu
                 {
                     char* obj = (char*)self->unk08;  // src: GUESS (medium) object whose vtable provides the getter
                     char* vtbl = *(char**)obj;  // src: GUESS (medium) vtable pointer of obj
-                    if (((BSScript__IVirtualMachine*)obj)->GetVariableValue2((uint64_t)self->handle, (char*)&refObj->unk08, index, &tv)) {
+                    if (((BSScript__IVirtualMachine*)obj)->GetVariableValue2((uint64_t)self->handle, (char*)&refObj->name, index, &tv)) {
                         int tagAdj = 1;  // src: GUESS (low) normalises the variant tag
                         int tagVal = (int)(unsigned int)tv.lo;  // src: GUESS (low)
                         unsigned int tagNorm;  // src: GUESS (low)
@@ -113,7 +113,7 @@ extern "C" unsigned int sub_1403402a0(_A0x865af130__GetVMConditionalVariableValu
                 }
             }
         }
-        if (refObj && _InterlockedExchangeAdd(&refObj->unk00, -1) == 1) {
+        if (refObj && _InterlockedExchangeAdd(&refObj->_refCount, -1) == 1) {
             refHeld->Destruct_141491e00();
             operator_delete_sized(refHeld, 0x38u);
         }

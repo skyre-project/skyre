@@ -7,7 +7,7 @@ namespace {
 // Struct_1415de9f0_ctrl: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_1415de9f0_ctrl {
     char* unk00;                        // 00
-    int unk08;                          // 08
+    int refCount;                          // 08  src: GUESS (medium)
     unsigned char _pad_C[0x4];
 };
 static_assert(sizeof(Struct_1415de9f0_ctrl) == 0x10, "Struct_1415de9f0_ctrl layout");
@@ -17,7 +17,7 @@ namespace {
 // Struct_1415de9f0_ctrl2: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_1415de9f0_ctrl2 {
     char* unk00;                        // 00
-    int unk08;                          // 08
+    int refCount;                          // 08  src: GUESS (medium)
     unsigned char _pad_C[0x4];
 };
 static_assert(sizeof(Struct_1415de9f0_ctrl2) == 0x10, "Struct_1415de9f0_ctrl2 layout");
@@ -31,7 +31,7 @@ struct Struct_1415de9f0_entry {
     unsigned char _pad_10[0x10];
     char* buffer;  // 20  src: GUESS (low)
     unsigned char _pad_28[0x8];
-    unsigned long long unk30;           // 30
+    unsigned long long length;           // 30  src: GUESS (medium)
     unsigned long long capacity;           // 38  src: GUESS (low)
 };
 static_assert(sizeof(Struct_1415de9f0_entry) == 0x40, "Struct_1415de9f0_entry layout");
@@ -54,7 +54,7 @@ extern "C" unsigned __int64 sub_1415de9f0() {
             if (entry) {
                 // release the refcounted control block held at entry+0
                 Struct_1415de9f0_ctrl* ctrl = (Struct_1415de9f0_ctrl*)entry->ctrl;  // src: GUESS (medium) shared control block
-                if (ctrl && _InterlockedExchangeAdd((volatile long*)&ctrl->unk08, -1) == 1 && ctrl)
+                if (ctrl && _InterlockedExchangeAdd((volatile long*)&ctrl->refCount, -1) == 1 && ctrl)
                     ((PolymorphicObject*)ctrl)->DeletingDtor(1);
                 entry->ctrl = 0;
                 entry->unk08 = 0;
@@ -70,11 +70,11 @@ extern "C" unsigned __int64 sub_1415de9f0() {
                     }
                     ((void (*)(void*))operator_delete_sized)(buf);
                 }
-                entry->unk30 = 0;
+                entry->length = 0;
                 entry->capacity = 0xF;
                 *((char*)&entry->buffer) = 0;
                 Struct_1415de9f0_ctrl2* ctrl2 = (Struct_1415de9f0_ctrl2*)entry->ctrl;  // src: GUESS (medium) second control block
-                if (ctrl2 && _InterlockedExchangeAdd((volatile long*)&ctrl2->unk08, -1) == 1 && ctrl2)
+                if (ctrl2 && _InterlockedExchangeAdd((volatile long*)&ctrl2->refCount, -1) == 1 && ctrl2)
                     ((PolymorphicObject*)ctrl2)->DeletingDtor(1);
                 operator_delete_sized(entry, 0x48);
                 end = (__int64)g_EraseElementShiftTail8_vector;

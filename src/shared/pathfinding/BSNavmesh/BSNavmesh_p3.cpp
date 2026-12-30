@@ -120,7 +120,7 @@ namespace {
 // Struct_1411e4c50_row: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_1411e4c50_row {
     unsigned char _pad_0[0xC];
-    unsigned int unk0C;  // 0C
+    unsigned int presenceMask;  // 0C  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_1411e4c50_row) == 0x10, "Struct_1411e4c50_row layout");
 }
@@ -456,7 +456,7 @@ CombatNavmeshEdge* BSNavmesh::FindOrCreateEntry(unsigned short id /* src: GUESS 
             *(unsigned short*)(entries + 4 * entryOff + 8) = 0xFFFF;
         }
         Struct_1411e4c50_row* row = &((Struct_1411e4c50_row*)this->triangles.data)[idx];  // src: GUESS (medium) index row for this id
-        row->unk0C |= 1u << (unsigned)kind;  // mark kind present
+        row->presenceMask |= 1u << (unsigned)kind;  // mark kind present
         *(unsigned short*)((char*)row + 2 * kind + 6) = allocResult;  // link slot id
         e = (Struct_1411e4c50_e*)lookup((char*)this, idx, kind);
     }

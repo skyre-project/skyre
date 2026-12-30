@@ -39,7 +39,7 @@ namespace {
 // Struct_1414c9d60_q: the fields this code uses; src: SHAPE (3 accesses, class not known)
 struct Struct_1414c9d60_q {
     unsigned char _pad_0[0x8];
-    unsigned char unk08[0x8];  // 08
+    unsigned char refCount[0x8];  // 08  src: GUESS (medium)
 };
 }
 
@@ -327,7 +327,7 @@ char BSTCommonLLMessageQueue::PushInternal(int* srcIn /* src: GUESS (medium) */)
         _InterlockedIncrement(local.p);
     local.q = src->q;
     if (local.q)
-        _InterlockedIncrement((volatile long*)&((Struct_1414c9d60_q*)local.q)->unk08[0]);
+        _InterlockedIncrement((volatile long*)&((Struct_1414c9d60_q*)local.q)->refCount[0]);
     BSTStaticFreeList* pool = this->freeList;  // src: GUESS (medium) spinlock-guarded pool object
     while (_InterlockedCompareExchange((volatile long*)&pool->lock, 1, 0));
     _mm_mfence();
@@ -352,7 +352,7 @@ char BSTCommonLLMessageQueue::PushInternal(int* srcIn /* src: GUESS (medium) */)
             _InterlockedIncrement(local.p);
         copy.q = local.q;
         if (local.q)
-            _InterlockedIncrement((volatile long*)&((Struct_1414c9d60_q*)local.q)->unk08[0]);
+            _InterlockedIncrement((volatile long*)&((Struct_1414c9d60_q*)local.q)->refCount[0]);
         Rec* nodeRec = (Rec*)node;  // src: GUESS (medium) popped node viewed as record
         nodeRec->id = local.id;
         nodeRec->p = local.p;
@@ -360,7 +360,7 @@ char BSTCommonLLMessageQueue::PushInternal(int* srcIn /* src: GUESS (medium) */)
             _InterlockedIncrement(local.p);
         nodeRec->q = local.q;
         if (local.q)
-            _InterlockedIncrement((volatile long*)&((Struct_1414c9d60_q*)local.q)->unk08[0]);
+            _InterlockedIncrement((volatile long*)&((Struct_1414c9d60_q*)local.q)->refCount[0]);
         BSScript_Internal_FunctionMessage_dtor(&copy);
         copied = 1;
     } else {

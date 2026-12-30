@@ -17,7 +17,7 @@ namespace {
 struct Struct_140638ef0_self {
     unsigned char _pad_0[0x14];
     unsigned int unk14;                 // 14
-    void* unk18;                        // 18
+    void* sentinel;                        // 18  src: GUESS (low)
     unsigned char _pad_20[0x8];
     unsigned long long unk28;  // 28
 };
@@ -26,7 +26,7 @@ static_assert(sizeof(Struct_140638ef0_self) == 0x30, "Struct_140638ef0_self layo
 extern "C" char DAT_1420b56a8[];
 
 extern "C" char* sub_140638ef0(Struct_140638ef0_self* self) {
-    self->unk18 = g_BSScatterTable_Entry_ctor_data;
+    self->sentinel = g_BSScatterTable_Entry_ctor_data;
     *(unsigned long long*)((Struct_140638ef0_self_2*)self)->unk0C = 0;
     self->unk14 = 0;
     self->unk28 = 0;

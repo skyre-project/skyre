@@ -5,8 +5,8 @@ namespace {
 // Struct_140ba2680_a1: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
 struct Struct_140ba2680_a1 {
     unsigned char _pad_0[0x10];
-    void* unk10;                        // 10
-    int unk18;                          // 18
+    void* rigidBodies;                        // 10  src: GUESS (medium)
+    int rigidBodyCount;                          // 18  src: GUESS (medium)
     unsigned char _pad_1C[0x4];
 };
 static_assert(sizeof(Struct_140ba2680_a1) == 0x20, "Struct_140ba2680_a1 layout");
@@ -18,7 +18,7 @@ namespace {
 struct Struct_140ba2680_a2 {
     unsigned char _pad_0[0x10];
     void* rigidBodies;                        // 10
-    int unk18;                          // 18
+    int rigidBodyCount;                          // 18  src: GUESS (medium)
     unsigned char _pad_1C[0x44];
     char active;  // 60
     unsigned char _pad_61[0x7];
@@ -33,11 +33,11 @@ extern "C" void hkpPhysicsSystem_removeRigidBody(void* sys, int idx);  // 140b7a
 extern "C" void sub_140ba2680(Struct_140ba2680_a1* srcSys /* src: GUESS (medium) */, Struct_140ba2680_a2* dstSys /* src: GUESS (medium) */, void* body /* src: GUESS (medium) */) {
     char buf;
     int srcIdx = 0;
-    int n1 = srcSys->unk18;
+    int n1 = srcSys->rigidBodyCount;
     if (n1 <= 0) {
         srcIdx = -1;
     } else {
-        void** p = (void**)srcSys->unk10;
+        void** p = (void**)srcSys->rigidBodies;
         int i = 0;
         while (*p != body) {
             ++srcIdx;
@@ -50,7 +50,7 @@ extern "C" void sub_140ba2680(Struct_140ba2680_a1* srcSys /* src: GUESS (medium)
         }
     }
     int idx2 = -1;
-    int n2 = dstSys->unk18;
+    int n2 = dstSys->rigidBodyCount;
     if (n2 > 0) {
         void** q = (void**)dstSys->rigidBodies;
         int j = 0;

@@ -17,7 +17,7 @@ namespace {
 // Struct_14051e230_entry: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_14051e230_entry {
     unsigned char _pad_0[0x20];
-    void* unk20;  // 20
+    void* heldRef;  // 20  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_14051e230_entry) == 0x28, "Struct_14051e230_entry layout");
 }
@@ -27,7 +27,7 @@ namespace {
 struct Struct_14051e230_refObj {
     void* unk00;  // 00
     unsigned char _pad_8[0x8];
-    int unk10;  // 10
+    int refCount;  // 10  src: GUESS (medium)
     unsigned char _pad_14[0x4];
 };
 static_assert(sizeof(Struct_14051e230_refObj) == 0x18, "Struct_14051e230_refObj layout");
@@ -49,16 +49,16 @@ extern "C" void sub_14051e230(clib::BSTScatterTable* self /* src: GUESS (medium)
             if (pairs[1]) {
                 Struct_14051e230_entry* entry = (Struct_14051e230_entry*)pairs[0];  // src: GUESS (medium)
                 if (entry) {
-                    Struct_14051e230_refObj* refObj = (Struct_14051e230_refObj*)entry->unk20;  // src: GUESS (low)
+                    Struct_14051e230_refObj* refObj = (Struct_14051e230_refObj*)entry->heldRef;  // src: GUESS (low)
                     if (refObj) {
                         // Refcount sits in the upper bits (step 0x1000); decrement it atomically.
-                        long cur = refObj->unk10;  // src: GUESS (low)
+                        long cur = refObj->refCount;  // src: GUESS (low)
                         long oldVal;  // src: GUESS (low)
                         long newVal;  // src: GUESS (low)
                         do {
                             oldVal = cur;
                             newVal = cur - 0x1000;
-                            cur = _InterlockedCompareExchange((volatile long*)&refObj->unk10, newVal, cur);
+                            cur = _InterlockedCompareExchange((volatile long*)&refObj->refCount, newVal, cur);
                         } while (cur != oldVal);
                         // Last reference dropped: destroy the object.
                         if ((newVal & 0xFFFFF000) == 0)

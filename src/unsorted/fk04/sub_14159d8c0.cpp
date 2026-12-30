@@ -7,10 +7,10 @@ namespace {
 // Struct_14159d8c0_self: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_14159d8c0_self {
     unsigned char _pad_0[0x170];
-    unsigned int unk170;                // 170
-    unsigned int unk174;                // 174
+    unsigned int mirrorPosition;                // 170  src: GUESS (medium)
+    unsigned int size;                // 174  src: GUESS (medium)
     unsigned char _pad_178[0xA68];
-    unsigned int unkBE0;  // BE0
+    unsigned int position;  // BE0  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_14159d8c0_self) == 0xBE4, "Struct_14159d8c0_self layout");
 }
@@ -20,9 +20,9 @@ extern "C" int32_t DAT_141a41404;
 extern "C" int32_t DAT_141a41408;
 
 extern "C" uint64_t sub_14159d8c0(Struct_14159d8c0_self* self, int32_t offset, int32_t origin) {
-    uint32_t* pos = &self->unkBE0;
-    uint32_t* mirror = &self->unk170;
-    uint32_t* size = &self->unk174;
+    uint32_t* pos = &self->position;
+    uint32_t* mirror = &self->mirrorPosition;
+    uint32_t* size = &self->size;
 
     if (origin == kInt32_0) {
         *pos = offset;

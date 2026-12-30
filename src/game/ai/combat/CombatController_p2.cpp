@@ -646,7 +646,7 @@ namespace {
 // Struct_140563b50_curEntry3: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_140563b50_curEntry3 {
     unsigned char _pad_0[0x18];
-    unsigned char unk18[0x8];  // 18  src: SHAPE (embedded object: address only)
+    unsigned char aimLocation[0x8];  // 18  src: SHAPE (embedded object: address only); name src: GUESS (medium)
 };
 static_assert(sizeof(Struct_140563b50_curEntry3) == 0x20, "Struct_140563b50_curEntry3 layout");
 }
@@ -654,7 +654,7 @@ namespace {
 // Struct_140563b50_curTarget: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_140563b50_curTarget {
     unsigned char _pad_0[0x40];
-    float unk40;  // 40
+    float updateTime;  // 40  src: GUESS (low)
 };
 static_assert(sizeof(Struct_140563b50_curTarget) == 0x44, "Struct_140563b50_curTarget layout");
 }
@@ -662,7 +662,7 @@ namespace {
 // Struct_140563b50_target: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_140563b50_target {
     unsigned char _pad_0[0x1F8];
-    char* unk1F8;  // 1F8
+    char* race;  // 1F8  src: GUESS (low) (field of Actor)
 };
 static_assert(sizeof(Struct_140563b50_target) == 0x200, "Struct_140563b50_target layout");
 }
@@ -670,7 +670,7 @@ namespace {
 // Struct_140563b50_subObj: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_140563b50_subObj {
     unsigned char _pad_0[0x154];
-    float unk154;  // 154
+    float aimAngleTolerance;  // 154  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_140563b50_subObj) == 0x158, "Struct_140563b50_subObj layout");
 }
@@ -740,7 +740,7 @@ namespace {
 // Struct_14055fee0_newB8: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_14055fee0_newB8 {
     unsigned char _pad_0[0x8];
-    int unk08;  // 08
+    int refCount;  // 08  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_14055fee0_newB8) == 0xC, "Struct_14055fee0_newB8 layout");
 }
@@ -748,7 +748,7 @@ namespace {
 // Struct_14055fee0_a2Sub18: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_14055fee0_a2Sub18 {
     unsigned char _pad_0[0x24];
-    unsigned int unk24;  // 24
+    unsigned int packageFlags;  // 24  src: GUESS (low)
 };
 static_assert(sizeof(Struct_14055fee0_a2Sub18) == 0x28, "Struct_14055fee0_a2Sub18 layout");
 }
@@ -756,7 +756,7 @@ namespace {
 // Struct_14055fee0_resolvedPtr: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_14055fee0_resolvedPtr {
     unsigned char _pad_0[0xF8];
-    char* unkF8;  // F8
+    char* currentProcess;  // F8  src: GUESS (low) (field of Actor)
 };
 static_assert(sizeof(Struct_14055fee0_resolvedPtr) == 0x100, "Struct_14055fee0_resolvedPtr layout");
 }
@@ -764,7 +764,7 @@ namespace {
 // Struct_14055fee0_sub18: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_14055fee0_sub18 {
     unsigned char _pad_0[0x24];
-    unsigned int unk24;  // 24
+    unsigned int packageFlags;  // 24  src: GUESS (low)
 };
 static_assert(sizeof(Struct_14055fee0_sub18) == 0x28, "Struct_14055fee0_sub18 layout");
 }
@@ -2129,7 +2129,7 @@ void CombatController::UpdateAimLocation() {
     }
 
     Struct_140563b50_curTarget* curTarget = (Struct_140563b50_curTarget*)this->areas.data;  // src: GUESS (medium)
-    if (prevTarget != (char*)curTarget || (curTarget && curTarget->unk40 == AITimer_fTimer)) {
+    if (prevTarget != (char*)curTarget || (curTarget && curTarget->updateTime == AITimer_fTimer)) {
         HandlePair handlePair;  // src: GUESS (low)
         Struct_140563b50_target* target;  // src: GUESS (medium)
         unsigned int handle;  // src: GUESS (medium)
@@ -2159,8 +2159,8 @@ void CombatController::UpdateAimLocation() {
             if (!curEntry || (curFlags = curEntry->ownerID, test_bit(curFlags, 4))) {
                 Actor_ClearLookAtTarget((Actor*)target);
             } else {
-                Struct_140563b50_subObj* subObj = (Struct_140563b50_subObj*)target->unk1F8;  // src: GUESS (medium)
-                float threshold = _mm_cvtss_f32(_mm_max_ss(_mm_set_ss(subObj->unk154), _mm_set_ss(fCombatAngleTolerance))) * kFloat_0p01745329;  // src: GUESS (low)
+                Struct_140563b50_subObj* subObj = (Struct_140563b50_subObj*)target->race;  // src: GUESS (medium)
+                float threshold = _mm_cvtss_f32(_mm_max_ss(_mm_set_ss(subObj->aimAngleTolerance), _mm_set_ss(fCombatAngleTolerance))) * kFloat_0p01745329;  // src: GUESS (low)
                 if (test_bit(curFlags, 7)) {
                     float altValue = Actor_GetMaximumAimHeadingAngle((char*)target);  // src: GUESS (low)
                     if (threshold <= altValue) {
@@ -2171,7 +2171,7 @@ void CombatController::UpdateAimLocation() {
                 float scale7 = fCombatPathingNormalizedRotationSpeed;  // src: GUESS (low)
                 Struct_140563b50_curEntry3* curEntry3 = (Struct_140563b50_curEntry3*)this->areas.data;  // src: GUESS (medium)
                 float effect = Actor_GetNormalizedAngleAcceleration(target) * scale6;  // src: GUESS (low)
-                Actor_SetLookAtTarget_a6b20(target, &curEntry3->unk18, threshold, scale7, effect);
+                Actor_SetLookAtTarget_a6b20(target, &curEntry3->aimLocation, threshold, scale7, effect);
             }
         }
     }
@@ -2262,16 +2262,16 @@ CombatController* CombatController::Construct_14055fee0(Actor* actor /* src: GUE
             }
             guard.p2 = (char*)resolvedPtr;
 
-            AIProcess* subF8 = (AIProcess*)resolvedPtr->unkF8;
+            AIProcess* subF8 = (AIProcess*)resolvedPtr->currentProcess;
             Struct_14055fee0_sub18* sub18 = (Struct_14055fee0_sub18*)((subF8->currentPackage.package != nullptr) ? (char*)&subF8->currentPackage : nullptr);
-            if (!sub18 || ((~(sub18->unk24 >> 27)) & 1) != 0) {
+            if (!sub18 || ((~(sub18->packageFlags >> 27)) & 1) != 0) {
                 CombatController_SetInactive((char*)this, 0);
             }
         }
 
         AIProcess* a2F8 = actor->currentProcess;
         Struct_14055fee0_a2Sub18* a2Sub18 = (Struct_14055fee0_a2Sub18*)((a2F8->currentPackage.package != nullptr) ? (char*)&a2F8->currentPackage : nullptr);
-        if (a2Sub18 && ((~(a2Sub18->unk24 >> 27)) & 1) == 0) {
+        if (a2Sub18 && ((~(a2Sub18->packageFlags >> 27)) & 1) == 0) {
             if (CombatGroup_GetMaxTargetDetectionLevel((char*)*(void**)&this->combatGroup) <= 0) {
                 CombatController_SetInactive((char*)this, 1);
             }
@@ -2282,7 +2282,7 @@ CombatController* CombatController::Construct_14055fee0(Actor* actor /* src: GUE
         NiRefObject* oldB8 = (NiRefObject*)*(void**)&this->previousTargetSelector;
         if (((char*)oldB8) != (char*)newB8) {
             if (newB8) {
-                _InterlockedIncrement((volatile long*)&newB8->unk08);
+                _InterlockedIncrement((volatile long*)&newB8->refCount);
             }
             *(void**)&this->previousTargetSelector = newB8;
             if (oldB8 && _InterlockedExchangeAdd((volatile long*)&oldB8->_refCount, -1) == 1) {

@@ -9,9 +9,9 @@ namespace {
 // Struct_14053c650_entry: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_14053c650_entry {
     unsigned char _pad_0[0x20];
-    unsigned int unk20;  // 20
+    unsigned int flags;  // 20  src: GUESS (medium)
     unsigned char _pad_24[0x14];
-    unsigned int unk38;  // 38
+    unsigned int matchKey;  // 38  src: GUESS (low)
 };
 static_assert(sizeof(Struct_14053c650_entry) == 0x3C, "Struct_14053c650_entry layout");
 }
@@ -19,7 +19,7 @@ static_assert(sizeof(Struct_14053c650_entry) == 0x3C, "Struct_14053c650_entry la
 namespace {
 // Struct_14053c650_ctx: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
 struct Struct_14053c650_ctx {
-    unsigned int unk00;  // 00
+    unsigned int matchKey;  // 00  src: GUESS (low)
     unsigned char _pad_4[0x4];
     char* ctxParent;  // 08  src: GUESS (low)
 };
@@ -42,13 +42,13 @@ struct AllocFunctorT {
 extern "C" int sub_14053c650(Struct_14053c650_ctx* ctx /* src: GUESS (low) */, Struct_14053c650_entry* entry /* src: GUESS (low) */) {
     try {
         if (entry) {
-            if (entry->unk38 == ctx->unk00) {
+            if (entry->matchKey == ctx->matchKey) {
                 char* ctxParent = ctx->ctxParent;  // src: GUESS (low)
                 if (!ctxParent || ctxParent == (char*)entry) {
                     char* listBase;  // src: GUESS (medium)
                     unsigned slot;  // src: GUESS (medium)
                     AllocFunctorT allocator;  // src: GUESS (medium)
-                    if (*(char*)&entry->unk20 & 1) {
+                    if (*(char*)&entry->flags & 1) {
                         // topLevelBranches lives at +0x98 of the manager
                         listBase = (char*)&MenuTopicManager_pInstance->topLevelBranches;
                         allocator.vt = BSTArrayAllocatorFunctor_BSTArrayHeapAllocator_vftable;
@@ -57,7 +57,7 @@ extern "C" int sub_14053c650(Struct_14053c650_ctx* ctx /* src: GUESS (low) */, S
                                                              &allocator,
                                                              MenuTopicManager_pInstance->topLevelBranches.capacity, 8);
                     } else {
-                        if ((entry->unk20 & 2) == 0)
+                        if ((entry->flags & 2) == 0)
                             return 1;
                         // blockingBranches lives at +0x80 of the manager
                         listBase = (char*)&MenuTopicManager_pInstance->blockingBranches;

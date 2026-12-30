@@ -12,9 +12,9 @@ namespace {
 // Struct_141488420_scrap: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_141488420_scrap {
     unsigned char _pad_0[0x8];
-    void* unk08;  // 08
+    void* elements;  // 08  src: GUESS (medium)
     unsigned char _pad_10[0x8];
-    unsigned int unk18;  // 18
+    unsigned int count;  // 18  src: GUESS (medium)
     unsigned char _pad_1C[0x4];
 };
 static_assert(sizeof(Struct_141488420_scrap) == 0x20, "Struct_141488420_scrap layout");
@@ -53,9 +53,9 @@ extern "C" unsigned int sub_141488420(BSScript__ObjectBindPolicy* self /* src: G
     Opaque_141488420_lockGuard* lockGuard;  // src: GUESS (low)
     long long callOut[10];  // src: GUESS (low)
 
-    volatile long** scriptHandles = *(volatile long***)&((Struct_141488420_scrap*)scrap)->unk08;  // src: GUESS (medium)
+    volatile long** scriptHandles = *(volatile long***)&((Struct_141488420_scrap*)scrap)->elements;  // src: GUESS (medium)
     if (scriptHandles) {
-        unsigned count = ((Struct_141488420_scrap*)scrap)->unk18;  // src: GUESS (medium)
+        unsigned count = ((Struct_141488420_scrap*)scrap)->count;  // src: GUESS (medium)
         if (count) {
             s64 remaining = count;  // src: GUESS (medium)
             do {
@@ -64,7 +64,7 @@ extern "C" unsigned int sub_141488420(BSScript__ObjectBindPolicy* self /* src: G
             } while (remaining);
         }
         BSScrapArrayAllocator_Deallocate(scrap);
-        ((Struct_141488420_scrap*)scrap)->unk18 = 0;
+        ((Struct_141488420_scrap*)scrap)->count = 0;
     }
 
     BSScript__IVirtualMachine* vmInterface = self->vm;  // src: GUESS (medium)

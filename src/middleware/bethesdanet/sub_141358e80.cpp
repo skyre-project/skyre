@@ -5,7 +5,7 @@ namespace {
 // Struct_141358e80_a1: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_141358e80_a1 {
     unsigned char _pad_0[0x59A8];
-    unsigned char unk59A8[0x5A8];       // 59A8  src: SHAPE (embedded object: address only)
+    unsigned char accountRecord[0x5A8];       // 59A8  src: SHAPE (embedded object: address only); name src: GUESS (medium)
     unsigned char unk5F50[0x4400];      // 5F50  src: SHAPE (embedded object: address only)
     unsigned char unkA350[0x8];         // A350  src: SHAPE (embedded object: address only)
 };
@@ -20,7 +20,7 @@ extern "C" void sub_141358e80(Struct_141358e80_a1* details /* src: GUESS (medium
     if (details) {
         bnet_FixedVector_dtor_6dfc0((char*)&details->unkA350);
         bnet_FixedVector_dtor_6df90((char*)&details->unk5F50);
-        bnet_AccountRecord_dtor((char*)&details->unk59A8);
+        bnet_AccountRecord_dtor((char*)&details->accountRecord);
         bnet_Mods_BundleInfo_dtor((char*)details);
     }
 }

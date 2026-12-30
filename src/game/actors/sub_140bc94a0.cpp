@@ -8,7 +8,7 @@ namespace {
 // Struct_140bc94a0_self: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_140bc94a0_self {
     unsigned char _pad_0[0xD0];
-    unsigned char unkD0[0x8];  // D0  src: SHAPE (embedded object: address only)
+    unsigned char queuedResources[0x8];  // D0  src: SHAPE (embedded object: address only); name src: GUESS (medium)
 };
 static_assert(sizeof(Struct_140bc94a0_self) == 0xD8, "Struct_140bc94a0_self layout");
 }
@@ -25,7 +25,7 @@ static_assert(sizeof(Struct_140bc94a0_unk00) == 0x890, "Struct_140bc94a0_unk00 l
 namespace {
 // Struct_140bc94a0_slot: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_140bc94a0_slot {
-    Struct_140bc94a0_unk00* unk00;  // 00
+    Struct_140bc94a0_unk00* threadData;  // 00  src: GUESS (low)
 };
 static_assert(sizeof(Struct_140bc94a0_slot) == 0x8, "Struct_140bc94a0_slot layout");
 }
@@ -46,9 +46,9 @@ extern "C" int sub_140bc94a0(Struct_140bc94a0_self* self, Struct_140bc6940** for
         if (((state + 0xD0000000u) & 0xEFFFFFFFu) == 0) return 0;
         if (state == 0x50000000) return 1;
         if (budget == 0) {
-            BSQueuedResourceCollection_FinishJob(&self->unkD0, *formHandle);
+            BSQueuedResourceCollection_FinishJob(&self->queuedResources, *formHandle);
         } else if (!skipPump && BSResource_IEntryDB_bPrimaryLoadingThreadActive) {
-            if (!((char (*)())(slot->unk00)->unk888)()) {
+            if (!((char (*)())(slot->threadData)->unk888)()) {
                 // back off: spin briefly, then sleep longer
                 if (spins < 10000) {
                     ++spins;

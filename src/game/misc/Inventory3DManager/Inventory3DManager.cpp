@@ -75,7 +75,7 @@ namespace {
 // Struct_14093f730_refCountedObj: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_14093f730_refCountedObj {
     char* unk00;                        // 00
-    int unk08;                          // 08
+    int refCount;                          // 08  src: GUESS (medium)
     unsigned char _pad_C[0x4];
 };
 static_assert(sizeof(Struct_14093f730_refCountedObj) == 0x10, "Struct_14093f730_refCountedObj layout");
@@ -716,7 +716,7 @@ Inventory3DManager* Inventory3DManager::DeletingDtor(unsigned int deleteFlag /* 
     *(void**)self = Inventory3DManager_vftable;
     // Refcounted member at +0x158; the last release runs its virtual deleter (slot 0).
     Struct_14093f730_refCountedObj* refCountedObj = (Struct_14093f730_refCountedObj*)this->loadTask;  // src: GUESS (medium)
-    if (refCountedObj && _InterlockedExchangeAdd((volatile long*)&refCountedObj->unk08, -1) == 1)
+    if (refCountedObj && _InterlockedExchangeAdd((volatile long*)&refCountedObj->refCount, -1) == 1)
         ((PolymorphicObject*)refCountedObj)->DeletingDtor(1);
     // Inline buffer at +0x68 is used when the flag at +0x60 is non-negative, otherwise the heap pointer at +0x68.
     char* entryBuffer = (char*)&self->loadedModels.unk08;  // src: GUESS (medium)

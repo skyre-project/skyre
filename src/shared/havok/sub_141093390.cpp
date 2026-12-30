@@ -8,17 +8,17 @@ struct Struct_141093390_self {
     unsigned char _pad_0[0x10];
     int width;                          // 10  src: GUESS (low)
     int innerCount;                          // 14  src: GUESS (low)
-    float unk18;                        // 18
-    float unk1C;                        // 1C
+    float minHeight;                        // 18  src: GUESS (low)
+    float maxHeight;                        // 1C  src: GUESS (low)
     unsigned char _pad_20[0x10];
-    void* unk30;                        // 30
-    float unk38;                        // 38
+    void* samples;                        // 30  src: GUESS (medium)
+    float heightOffset;                        // 38  src: GUESS (low)
     unsigned char _pad_3C[0x4];
 };
 static_assert(sizeof(Struct_141093390_self) == 0x40, "Struct_141093390_self layout");
 }
 extern "C" float* sub_141093390(Struct_141093390_self* self /* src: GUESS (medium) */) {
-    float* cursor = (float*)self->unk30;  // src: GUESS (medium) grid data pointer, advanced while scanning
+    float* cursor = (float*)self->samples;  // src: GUESS (medium) grid data pointer, advanced while scanning
     if (cursor) {
         int width = self->width;  // src: GUESS (low) outer loop count
         float minValue = *cursor;  // src: GUESS (medium) running minimum
@@ -38,9 +38,9 @@ extern "C" float* sub_141093390(Struct_141093390_self* self /* src: GUESS (mediu
                 --outerCount;
             } while (outerCount);
         }
-        float base = self->unk38;  // src: GUESS (medium) offset added to min/max
-        self->unk18 = base + minValue;
-        self->unk1C = base + maxValue;
+        float base = self->heightOffset;  // src: GUESS (medium) offset added to min/max
+        self->minHeight = base + minValue;
+        self->maxHeight = base + maxValue;
     }
     return cursor;  // src: GUESS (low)
 }

@@ -41,7 +41,7 @@ namespace {
 struct Struct_140f659c0_newRef {
     long unk00;  // 00
     unsigned char _pad_4[0x4];
-    int unk08;  // 08
+    int refCount;  // 08  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_140f659c0_newRef) == 0xC, "Struct_140f659c0_newRef layout");
 }
@@ -551,7 +551,7 @@ BSGeometry* NiPathInterpolator::GetSequenceInterpolator(float startTime /* src: 
     NiNode* oldRef = interpBytes->parent;  // src: GUESS (medium)
     if ((volatile long*)oldRef != &newRef->unk00) {
         if (newRef)
-            _InterlockedIncrement((volatile long*)&newRef->unk08);
+            _InterlockedIncrement((volatile long*)&newRef->refCount);
         *(volatile long**)&interpBytes->parent = newRefCopy;
         if (oldRef && _InterlockedExchangeAdd((volatile long*)&oldRef->_refCount, -1) == 1)
             ((NiRefObject*)oldRef)->DeleteThis();

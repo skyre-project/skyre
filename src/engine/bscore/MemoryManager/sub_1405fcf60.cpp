@@ -7,7 +7,7 @@
 namespace {
 // Struct_1405fcf60_head: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_1405fcf60_head {
-    Struct_1405f7250* unk00;  // 00
+    Struct_1405f7250* head;  // 00  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_1405fcf60_head) == 0x8, "Struct_1405fcf60_head layout");
 }
@@ -51,7 +51,7 @@ extern "C" Struct_1405f7250* sub_1405fcf60(int id /* src: GUESS (medium) */, con
         node = 0;
     }
     // Append to the tail of the list at *head (link field at +0x48).
-    Struct_1405f7250* cur = head->unk00;  // src: GUESS (high)
+    Struct_1405f7250* cur = head->head;  // src: GUESS (high)
     if (cur) {
         Struct_1405f7250* nxt = cur->next;  // src: GUESS (high)
         while (nxt) {
@@ -60,7 +60,7 @@ extern "C" Struct_1405f7250* sub_1405fcf60(int id /* src: GUESS (medium) */, con
         }
         cur->next = node;
     } else {
-        head->unk00 = node;
+        head->head = node;
     }
     return node;
 }

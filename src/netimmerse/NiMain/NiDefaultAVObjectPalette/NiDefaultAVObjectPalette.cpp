@@ -46,8 +46,8 @@ namespace {
 // Struct_140effcf0_entry: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_140effcf0_entry {
     unsigned char _pad_0[0x8];
-    long long unk08;                    // 08
-    long long unk10;                    // 10
+    long long avObject;                    // 08  src: GUESS (medium)
+    long long nextInChain;                    // 10  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_140effcf0_entry) == 0x18, "Struct_140effcf0_entry layout");
 }
@@ -56,7 +56,7 @@ namespace {
 // Struct_140f002d0_entry: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_140f002d0_entry {
     unsigned char _pad_0[0x10];
-    void* unk10;  // 10
+    void* next;  // 10  src: GUESS (low)
 };
 static_assert(sizeof(Struct_140f002d0_entry) == 0x18, "Struct_140f002d0_entry layout");
 }
@@ -242,7 +242,7 @@ long long NiDefaultAVObjectPalette::SaveBinary(long long* stream__p /* src: GUES
             do {
                 if ((unsigned long long)entry >= entryEnd)
                     break;
-                if (entry->unk10)
+                if (entry->nextInChain)
                     found = 1;
                 else
                     ++entry;
@@ -256,14 +256,14 @@ long long NiDefaultAVObjectPalette::SaveBinary(long long* stream__p /* src: GUES
             NiObject* value = 0;  // src: GUESS (low)
             if (entry) {
                 BSFixedString_assign_b11e0((char**)&key, (char**)entry);
-                value = (NiObject*)entry->unk08;
+                value = (NiObject*)entry->avObject;
                 owner = key;
             }
             stream->SaveCString((const char*)owner);
             stream->SaveLinkID(value);
             do
                 ++entry;
-            while ((unsigned long long)entry < entryEnd && !entry->unk10);
+            while ((unsigned long long)entry < entryEnd && !entry->nextInChain);
         }
     }
     return written;  // src: GUESS (low)
@@ -336,9 +336,9 @@ void NiDefaultAVObjectPalette::ResetAndFillFromScenegraph() {
                 do {
                     --remaining;
                     // Entries with a live pointer at +0x10 are torn down and cleared.
-                    if (entry->unk10) {
+                    if (entry->next) {
                         ((void (*)(void*, void*))EmptyFunction_00b30)(entry, ((Struct_140f002d0_entry_2*)entry)->unk08);
-                        entry->unk10 = 0;
+                        entry->next = 0;
                         BSFixedString_Release((clib::BSFixedString*)entry);
                     }
                     ++entry;

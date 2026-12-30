@@ -27,7 +27,7 @@ struct Struct_14017c8c0_base {
     unsigned char _pad_0[0x10];
     void* factionChanges;  // 10
     unsigned char _pad_18[0x8];
-    unsigned int unk20;  // 20
+    unsigned int factionCount;  // 20  src: GUESS (medium)
     unsigned char _pad_24[0x4];
 };
 static_assert(sizeof(Struct_14017c8c0_base) == 0x28, "Struct_14017c8c0_base layout");
@@ -240,10 +240,10 @@ void* ExtraFactionChanges::DeletingDtor(unsigned int freeFlag /* src: GUESS (med
     if (base->factionChanges) {
         // holder at +0x10 is a BSTArray buffer (sub_140ce0ed0 = BSTArrayBase::FreeBuffer)
         CallNoexcept(BSTArrayHeapAllocator_Deallocate, &base->factionChanges);
-        innerData = &base->unk20;
-        base->unk20 = 0;
+        innerData = &base->factionCount;
+        base->factionCount = 0;
     } else {
-        innerData = &base->unk20;
+        innerData = &base->factionCount;
     }
     CallNoexcept(BSTArrayBase_dtor_e0ca0, innerData);
     CallNoexcept(BSTArrayHeapAllocator_dtor, &base->factionChanges);

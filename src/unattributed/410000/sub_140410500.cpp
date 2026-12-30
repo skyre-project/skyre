@@ -12,10 +12,10 @@ namespace {
 // Struct_140410500_ret: the fields this code uses; src: SHAPE (3 accesses, class not known)
 struct Struct_140410500_ret {
     unsigned char _pad_0[0x18C];
-    float unk18C;                       // 18C
+    float windInfluence;                       // 18C  src: GUESS (low)
     float unk190;                       // 190
     unsigned char _pad_194[0x48];
-    unsigned int unk1DC;  // 1DC
+    unsigned int flags;  // 1DC  src: GUESS (medium)
 };
 }
 struct BSGeometry;
@@ -36,8 +36,8 @@ extern "C" void sub_140410500(NiAVObject* self, float elapsed /* src: GUESS (low
             float thresholdB = -1.0f;  // src: GUESS (low)
             // clear bit 0 while the object is being driven by the update
             self->flags = oldFlags & 0xFFFFFFFEu;
-            if ((((Struct_140410500_ret*)(getp()))->unk1DC & 0x100000) != 0) {
-                thresholdA = fPrecipWindMult * ((Struct_140410500_ret*)(getp()))->unk18C;
+            if ((((Struct_140410500_ret*)(getp()))->flags & 0x100000) != 0) {
+                thresholdA = fPrecipWindMult * ((Struct_140410500_ret*)(getp()))->windInfluence;
                 thresholdB = ((Struct_140410500_ret*)(getp()))->unk190;
             }
             BGSShaderParticleGeometryData_UpdateShaderGeometry((BSGeometry*)self, Main_spWorldRoot->camera, particleStepA, particleStepB, elapsed, thresholdA, thresholdB);

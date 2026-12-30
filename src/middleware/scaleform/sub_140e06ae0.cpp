@@ -9,8 +9,8 @@ namespace {
 // Struct_140e06ae0_v4: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_140e06ae0_v4 {
     unsigned char _pad_0[0x40];
-    unsigned char unk40[0x18];          // 40  src: SHAPE (embedded object: address only)
-    unsigned char unk58[0x8];           // 58  src: SHAPE (embedded object: address only)
+    unsigned char pathAllocator[0x18];          // 40  src: SHAPE (embedded object: address only); name src: GUESS (low)
+    unsigned char paths[0x8];           // 58  src: SHAPE (embedded object: address only); name src: GUESS (low)
 };
 static_assert(sizeof(Struct_140e06ae0_v4) == 0x60, "Struct_140e06ae0_v4 layout");
 }
@@ -19,8 +19,8 @@ namespace {
 // Struct_140e06ae0_v5: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_140e06ae0_v5 {
     unsigned char _pad_0[0x40];
-    unsigned char unk40[0x18];          // 40  src: SHAPE (embedded object: address only)
-    unsigned char unk58[0x8];           // 58  src: SHAPE (embedded object: address only)
+    unsigned char pathAllocator[0x18];          // 40  src: SHAPE (embedded object: address only); name src: GUESS (low)
+    unsigned char paths[0x8];           // 58  src: SHAPE (embedded object: address only); name src: GUESS (low)
 };
 static_assert(sizeof(Struct_140e06ae0_v5) == 0x60, "Struct_140e06ae0_v5 layout");
 }
@@ -53,12 +53,12 @@ extern "C" char sub_140e06ae0(GFxDrawingContext* self, char newShapeFlag) {
         static_assert(sizeof(slf_v7_t2) <= 0x1, "splitlocal_fix: v9 overruns its retail slot");
         sub_140e247a0(path);
         hasPath = 1;
-        GFxPathPacker_Pack(path, &shapes->unk40, &shapes->unk58);
+        GFxPathPacker_Pack(path, &shapes->pathAllocator, &shapes->paths);
         GMemory_pGlobalHeap->vtbl->Free(GMemory_pGlobalHeap, pathBuffer);
     }
     Struct_140e06ae0_v5* currentShapes = (Struct_140e06ae0_v5*)(*(char**)&self->Shapes);
     if (self->PathPacker_EdgesIndex) {
-        GFxPathPacker_Pack(&self->PathPacker_Fill0, &currentShapes->unk40, &currentShapes->unk58);
+        GFxPathPacker_Pack(&self->PathPacker_Fill0, &currentShapes->pathAllocator, &currentShapes->paths);
         currentShapes = (Struct_140e06ae0_v5*)(*(char**)&self->Shapes);
     }
     GFxShapeBase_ResetCache(currentShapes);

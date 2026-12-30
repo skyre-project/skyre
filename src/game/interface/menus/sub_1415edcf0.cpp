@@ -40,7 +40,7 @@ struct Struct_1415edcf0_subObj {
     Struct_1415edcf0_subObj_unk58* bottomBar;  // 58  src: GUESS (medium)
     unsigned char _pad_60[0x8];
     void* loadOrderBox;                        // 68  src: GUESS (low) (field of OfflineLoadOrder)
-    int unk70;                          // 70
+    int focusedPart;                          // 70  src: GUESS (low) (field of OfflineLoadOrder)
     unsigned char _pad_74[0x4];
 };
 static_assert(sizeof(Struct_1415edcf0_subObj) == 0x78, "Struct_1415edcf0_subObj layout");
@@ -54,7 +54,7 @@ extern "C" long long sub_1415edcf0(Struct_1415edcf0_self* self /* src: GUESS (me
     MenuList_ShowNoContentPlaceholder((OfflineLoadOrder*)self->offlineLoadOrder);  // MenuList::ShowNoContentPlaceholder
     Struct_1415edcf0_subObj* subObj = self->offlineLoadOrder;  // src: GUESS (medium) sub-object at +0x48
     LoadOrderBox* payload = (LoadOrderBox*)subObj->loadOrderBox;  // src: GUESS (low) value passed to sub_141603c60
-    subObj->unk70 = 0;
+    subObj->focusedPart = 0;
     LoadOrderBox_ResetSelection(payload);
     (*(void (**)(void*))(subObj->unk00)->unk88)(subObj);
     UI_bottomBar_HideButton(subObj->bottomBar, (void*)2);

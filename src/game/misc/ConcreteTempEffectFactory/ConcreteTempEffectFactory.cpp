@@ -45,10 +45,10 @@ namespace {
 // Struct_1404b4ae0_effect: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_1404b4ae0_effect {
     unsigned char _pad_0[0x30];
-    unsigned long long unk30;           // 30
+    unsigned long long data;           // 30  src: GUESS (low) (field of BSTempEffectSPG)
     unsigned long long unk38;           // 38
-    unsigned long long unk40;           // 40
-    unsigned char unk48;                // 48
+    unsigned long long totalFadeTime;           // 40  src: GUESS (low) (field of BSTempEffectSPG)
+    unsigned char fadeIn;                // 48  src: GUESS (low) (field of BSTempEffectSPG)
     unsigned char _pad_49[0x7];
 };
 static_assert(sizeof(Struct_1404b4ae0_effect) == 0x50, "Struct_1404b4ae0_effect layout");
@@ -365,10 +365,10 @@ BSTempEffect* ConcreteTempEffectFactory::Create_BSTempEffectSPG() {
         if (effect) {
             effect->Construct_1404a9860(0, 0.0f);  // src: GUESS (low)
             (*(void**)effect) = BSTempEffectSPG_vftable;
-            ((Struct_1404b4ae0_effect*)effect)->unk30 = 0;
+            ((Struct_1404b4ae0_effect*)effect)->data = 0;
             ((Struct_1404b4ae0_effect*)effect)->unk38 = 0;
-            ((Struct_1404b4ae0_effect*)effect)->unk40 = 0;
-            ((Struct_1404b4ae0_effect*)effect)->unk48 = 0;
+            ((Struct_1404b4ae0_effect*)effect)->totalFadeTime = 0;
+            ((Struct_1404b4ae0_effect*)effect)->fadeIn = 0;
             return effect;  // src: GUESS (low)
         }
         return effect;  // src: GUESS (low)

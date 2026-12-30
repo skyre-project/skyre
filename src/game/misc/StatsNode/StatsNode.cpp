@@ -30,7 +30,7 @@ struct Struct_140983ba0_perk {
     unsigned char _pad_0[0x51];
     signed char reqLevel;  // 51  src: GUESS (low)
     unsigned char _pad_52[0x6];
-    unsigned char unk58[0x8];  // 58  src: SHAPE (embedded object: address only)
+    unsigned char perkConditions[0x8];  // 58  src: SHAPE (embedded object: address only); name src: GUESS (low) (field of BGSPerk)
 };
 static_assert(sizeof(Struct_140983ba0_perk) == 0x60, "Struct_140983ba0_perk layout");
 }
@@ -39,7 +39,7 @@ namespace {
 // Struct_140983ba0_child: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_140983ba0_child {
     unsigned char _pad_0[0x40];
-    void* unk40;  // 40
+    void* perk;  // 40  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_140983ba0_child) == 0x48, "Struct_140983ba0_child layout");
 }
@@ -50,7 +50,7 @@ struct Struct_140983ba0_node {
     unsigned char _pad_0[0x10];
     void* children;  // 10  src: GUESS (low)
     unsigned char _pad_18[0x8];
-    unsigned int unk20;  // 20
+    unsigned int childCount;  // 20  src: GUESS (medium)
     unsigned char _pad_24[0x1C];
     void* perk;  // 40  src: GUESS (low)
 };
@@ -265,15 +265,15 @@ unsigned int StatsNode::GetPerkNodeStatus_83ba0(unsigned int childIndex /* src: 
                 } else {
                     int reqLevel = perk->reqLevel;  // src: GUESS (medium)
                     if (reqLevel < (int)Actor_GetLevel(g_pPlayer) &&  // Actor::GetLevel
-                        TESCondition_IsTrue_a6e20(&perk->unk58, g_pPlayer, nullptr)) {  // TESCondition::IsTrue
+                        TESCondition_IsTrue_a6e20(&perk->perkConditions, g_pPlayer, nullptr)) {  // TESCondition::IsTrue
                         status = 1;
                     }
                 }
-            } else if (hasPerk && childIndex < node->unk20) {
+            } else if (hasPerk && childIndex < node->childCount) {
                 char** children = (char**)node->children;  // src: GUESS (low)
                 Struct_140983ba0_child* child = (Struct_140983ba0_child*)children[childIndex];  // src: GUESS (low)
                 if (child) {
-                    if (Actor_HasPerk(g_pPlayer, (char*)child->unk40)) {
+                    if (Actor_HasPerk(g_pPlayer, (char*)child->perk)) {
                         status = 1;
                     }
                 }

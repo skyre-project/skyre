@@ -7,8 +7,8 @@ namespace {
 // Struct_1415b8ba0_p: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_1415b8ba0_p {
     unsigned char _pad_0[0x1];
-    unsigned char unk01[0x3];           // 01  src: SHAPE (embedded object: address only)
-    unsigned char unk04[0x4];           // 04  src: SHAPE (embedded object: address only)
+    unsigned char nextByte[0x3];           // 01  src: SHAPE (embedded object: address only); name src: GUESS (low)
+    unsigned char nextWord[0x4];           // 04  src: SHAPE (embedded object: address only); name src: GUESS (low)
 };
 static_assert(sizeof(Struct_1415b8ba0_p) == 0x8, "Struct_1415b8ba0_p layout");
 }
@@ -45,9 +45,9 @@ extern "C" unsigned long long sub_1415b8ba0(unsigned long long* input /* src: GU
         p = (Struct_1415b8ba0_p*)next++;
     }
     // consume a trailing 4-byte word
-    if ((unsigned long long)&p->unk04 <= end) {
+    if ((unsigned long long)&p->nextWord <= end) {
         unsigned long long word32 = *(unsigned int*)p;  // src: GUESS (medium)
-        p = (Struct_1415b8ba0_p*)p->unk04;
+        p = (Struct_1415b8ba0_p*)p->nextWord;
         h = 0xC2B2AE3D27D4EB4FULL * _rotl64((0x9E3779B185EBCA87ULL * word32) ^ h, 23) + 0x165667B19E3779F9ULL;
     }
     u64 tailIdx = 0;  // src: GUESS (medium)
@@ -58,7 +58,7 @@ extern "C" unsigned long long sub_1415b8ba0(unsigned long long* input /* src: GU
     if (tailLen) {
         do {
             unsigned long long byte = *(unsigned char*)p;  // src: GUESS (medium)
-            p = (Struct_1415b8ba0_p*)p->unk01;
+            p = (Struct_1415b8ba0_p*)p->nextByte;
             ++tailIdx;
             h = 0x9E3779B185EBCA87ULL * _rotl64((0x27D4EB2F165667C5ULL * byte) ^ h, 11);
         } while (tailIdx < tailLen);

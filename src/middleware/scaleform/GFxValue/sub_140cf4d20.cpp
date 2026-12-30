@@ -19,7 +19,7 @@ namespace {
 // Struct_140cf4d20_v10: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_140cf4d20_v10 {
     unsigned char _pad_0[0x8];
-    char* unk08;  // 08
+    char* stringNode;  // 08  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_140cf4d20_v10) == 0x10, "Struct_140cf4d20_v10 layout");
 }
@@ -28,7 +28,7 @@ namespace {
 // Struct_140cf4d20_v6: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_140cf4d20_v6 {
     unsigned char _pad_0[0xF0];
-    Struct_140cf4d20_unkF0* unkF0;  // F0
+    Struct_140cf4d20_unkF0* context;  // F0  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_140cf4d20_v6) == 0xF8, "Struct_140cf4d20_v6 layout");
 }
@@ -44,7 +44,7 @@ extern "C" void GASValue_dtor(char* a);  // 140d0be30
 extern "C" void sub_140cf4d20(GFxMovieRoot* self, GFxValue* pvalue, void* pstring) {
     GFxSprite* obj = self->pLevel0Movie;
     Struct_140cf4d20_v6* environment = (Struct_140cf4d20_v6*)((void* (*)(void*))obj->vtbl->vf1C)(obj);
-    GASStringNode* stringNode = GASStringManager_CreateStringNode_0a300(environment->unkF0->unk4F8, pstring);
+    GASStringNode* stringNode = GASStringManager_CreateStringNode_0a300(environment->context->unk4F8, pstring);
     ++stringNode->RefCount;
     if ((pvalue->Type & 0x40) != 0)
         GFxValue_ReleaseManagedValue(pvalue);
@@ -53,7 +53,7 @@ extern "C" void sub_140cf4d20(GFxMovieRoot* self, GFxValue* pvalue, void* pstrin
     typedef char v10_ff_t[16];
     v10_ff_t& stringValue = *reinterpret_cast<v10_ff_t*>(v10_ff + 0x0);
     stringValue[0] = 5;
-    ((Struct_140cf4d20_v10*)stringValue)->unk08 = (char*)stringNode;
+    ((Struct_140cf4d20_v10*)stringValue)->stringNode = (char*)stringNode;
     ++stringNode->RefCount;
     GFxMovieRoot_ASValue2GFxValue(self, environment, stringValue, pvalue);
     GASValue_dtor(stringValue);

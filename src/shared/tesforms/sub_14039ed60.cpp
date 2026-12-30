@@ -7,7 +7,7 @@ namespace {
 // Struct_14039ed60_elem_2: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_14039ed60_elem_2 {
     unsigned char _pad_0[0x6];
-    unsigned char unk06[0x2];  // 06  src: SHAPE (embedded object: address only)
+    unsigned char nextEntry[0x2];  // 06  src: SHAPE (embedded object: address only); name src: GUESS (low)
 };
 static_assert(sizeof(Struct_14039ed60_elem_2) == 0x8, "Struct_14039ed60_elem_2 layout");
 }
@@ -69,7 +69,7 @@ extern "C" bool sub_14039ed60(clib::BSTArray<void>* self, unsigned int want /* s
                 // fill new 6-byte entries with the empty-slot pattern
                 elem->unk00 = 0xFFFFFFFF;
                 elem->unk04 = 0xFFFF;
-                elem = (Struct_14039ed60_elem*)((Struct_14039ed60_elem_2*)elem)->unk06;
+                elem = (Struct_14039ed60_elem*)((Struct_14039ed60_elem_2*)elem)->nextEntry;
                 --remaining;
             } while (remaining);
         }

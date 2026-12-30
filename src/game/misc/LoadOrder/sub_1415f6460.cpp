@@ -18,9 +18,9 @@ struct Struct_1415f6460_list {
     unsigned char _pad_0[0x58];
     unsigned int index;  // 58  current index  src: GUESS (low)
     unsigned char _pad_5C[0x24];
-    Struct_1415f6460_entry** unk80;  // 80  array of entry pointers, indexed by the current index
+    Struct_1415f6460_entry** entries;  // 80  array of entry pointers, indexed by the current index  src: GUESS (medium)
     unsigned char _pad_88[0x8];
-    int unk90;                          // 90  number of entries
+    int entryCount;                          // 90  number of entries  src: GUESS (medium)
     unsigned char _pad_94[0x4];         // 94  alignment padding
 };
 static_assert(sizeof(Struct_1415f6460_list) == 0x98, "Struct_1415f6460_list layout");
@@ -28,7 +28,7 @@ static_assert(sizeof(Struct_1415f6460_list) == 0x98, "Struct_1415f6460_list layo
 // Struct_1415f6460_entry: one entry; src: SHAPE (class not known)
 struct Struct_1415f6460_entry {
     unsigned char _pad_0[0xA0];
-    char* unkA0;                        // A0  name or payload pointer
+    char* content;                        // A0  name or payload pointer  src: GUESS (medium)
     unsigned char unkA8;                // A8  flag: nonzero sends event 0x10
     unsigned char _pad_A9[0x7];
 };
@@ -44,9 +44,9 @@ extern "C" unsigned long long sub_1415f6460(Struct_1415f6460_owner* self /* src:
     Struct_1415f6460_list* list = self->list;
     unsigned int index = list->index;
     unsigned long long result = index;
-    if ((int)index < list->unk90 && index != 0) {
-        Struct_1415f6460_entry* entry = list->unk80[index];
-        char* ev = entry->unkA0;
+    if ((int)index < list->entryCount && index != 0) {
+        Struct_1415f6460_entry* entry = list->entries[index];
+        char* ev = entry->content;
         if (entry->unkA8)
             return SendMarketplaceEvent_c1cc0(0x10, ev, extraR8, extraR9);
         result = (unsigned long long)ev;

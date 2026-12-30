@@ -9,7 +9,7 @@ namespace {
 // Struct_1403361e0_a1: the fields this code uses; src: SHAPE (1 accesses, class not known)
 struct Struct_1403361e0_a1 {
     unsigned char _pad_0[0x1A];
-    signed char unk1A;  // 1A
+    signed char formType;  // 1A  src: GUESS (medium)
 };
 }
 
@@ -17,7 +17,7 @@ namespace {
 // Struct_1403361e0_GetCustomPackageData: the fields this code uses; src: SHAPE (1 accesses, class not known)
 struct Struct_1403361e0_GetCustomPackageData {
     unsigned char _pad_0[0x30];
-    char* unk30;  // 30
+    char* package;  // 30  src: GUESS (low)
 };
 }
 
@@ -25,7 +25,7 @@ namespace {
 // Struct_1403361e0_tls: the fields this code uses; src: SHAPE (1 accesses, class not known)
 struct Struct_1403361e0_tls {
     unsigned char _pad_0[0x600];
-    signed char unk600;  // 600
+    signed char isConsoleOutput;  // 600  src: GUESS (medium)
 };
 }
 struct Actor;
@@ -49,7 +49,7 @@ extern "C" char sub_1403361e0(TESObjectREFR* pkgArg /* src: GUESS (medium) */, c
     *(long long*)outValue = 0;
     if (pkgArg && (pkgArg->formType) == 0x3E)
         pkg = (TESPackage*)pkgArg;
-    if (targetArg && ((Struct_1403361e0_a1*)targetArg)->unk1A == 0x4F)
+    if (targetArg && ((Struct_1403361e0_a1*)targetArg)->formType == 0x4F)
         target = targetArg;
     if (pkg) {
         if (target) {
@@ -59,14 +59,14 @@ extern "C" char sub_1403361e0(TESObjectREFR* pkgArg /* src: GUESS (medium) */, c
                 // prefer the package's owner-quest-linked package when one resolves
                 if (TESPackage_GetIsCreated(found) && ExtraDataList_GetPackageExtra(&pkg->ownerQuest))
                     match = ExtraDataList_GetPackageExtra(&pkg->ownerQuest);
-                if (match && ((char*)match == target || (match->GetCustomPackageData() && ((Struct_1403361e0_GetCustomPackageData*)(match->GetCustomPackageData()))->unk30 == target)))
+                if (match && ((char*)match == target || (match->GetCustomPackageData() && ((Struct_1403361e0_GetCustomPackageData*)(match->GetCustomPackageData()))->package == target)))
                     *(long long*)outValue = 0x3FF0000000000000LL;
             }
         }
     }
     char* tls = (char*)__readgsqword(0x58);
     char* blk = ((char**)tls)[(unsigned long long)g_tls_index];
-    if (((Struct_1403361e0_tls*)blk)->unk600) {
+    if (((Struct_1403361e0_tls*)blk)->isConsoleOutput) {
         ConsoleLog_PrintLine(g_pConsoleLog, str_GetIsCurrentPackageF, *outValue);
     }
     return 1;

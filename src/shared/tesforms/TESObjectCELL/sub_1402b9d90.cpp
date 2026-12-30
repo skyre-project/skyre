@@ -8,8 +8,8 @@ namespace {
 // Struct_1402b9d90_refObj: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_1402b9d90_refObj {
     unsigned char _pad_0[0x20];
-    unsigned char unk20[0x8];           // 20  src: SHAPE (embedded object: address only)
-    int unk28;                          // 28
+    unsigned char handleRefObject[0x8];           // 20  src: SHAPE (embedded object: address only); name src: GUESS (medium)
+    int handleRefCount;                          // 28  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_1402b9d90_refObj) == 0x2C, "Struct_1402b9d90_refObj layout");
 }
@@ -18,7 +18,7 @@ namespace {
 // Struct_1402b9d90_table: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_1402b9d90_table {
     unsigned char _pad_0[0x8];
-    unsigned char unk08[0x8];  // 08  src: SHAPE (embedded object: address only)
+    unsigned char reference[0x8];  // 08  src: SHAPE (embedded object: address only); name src: GUESS (medium)
 };
 static_assert(sizeof(Struct_1402b9d90_table) == 0x10, "Struct_1402b9d90_table layout");
 }
@@ -32,13 +32,13 @@ extern "C" void sub_1402b9d90() {
         if (table) {
             unsigned int remaining = g_TESObjectCELL_ReleaseGlobalRefTable_BSTArrayBase;  // src: GUESS (medium) entry count
             if (remaining) {
-                char* entry = (char*)&table->unk08;  // src: GUESS (medium) first entry's object slot (16-byte stride)
+                char* entry = (char*)&table->reference;  // src: GUESS (medium) first entry's object slot (16-byte stride)
                 do {
                     Struct_1402b9d90_refObj* refObj = (Struct_1402b9d90_refObj*)*(char**)entry;  // src: GUESS (low) refcounted object pointer
                     if (refObj) {
-                        NiRefObject* innerObj = (NiRefObject*)&refObj->unk20;  // src: GUESS (low) inner object owned by refObj
+                        NiRefObject* innerObj = (NiRefObject*)&refObj->handleRefObject;  // src: GUESS (low) inner object owned by refObj
                         // Last reference (refcount drops to zero) releases the inner object.
-                        if (((_InterlockedExchangeAdd((volatile long*)&refObj->unk28, -1) - 1) & 0x3ff) == 0)
+                        if (((_InterlockedExchangeAdd((volatile long*)&refObj->handleRefCount, -1) - 1) & 0x3ff) == 0)
                             innerObj->DeleteThis();
                     }
                     entry += 0x10;

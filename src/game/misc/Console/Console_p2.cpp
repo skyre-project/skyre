@@ -31,8 +31,8 @@ namespace {
 // Struct_14090bb40_DAT_1431dfb70: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_14090bb40_DAT_1431dfb70 {
     unsigned char _pad_0[0x408];
-    char* unk408;                       // 408
-    unsigned short unk410;              // 410
+    char* text;                       // 408  src: GUESS (medium)
+    unsigned short textLength;              // 410  src: GUESS (medium)
     unsigned char _pad_412[0x6];
 };
 static_assert(sizeof(Struct_14090bb40_DAT_1431dfb70) == 0x418, "Struct_14090bb40_DAT_1431dfb70 layout");
@@ -380,8 +380,8 @@ __int64 Console::ProcessConsoleLog() {
         const char* ptr;  // src: GUESS (medium)
     };
     __int64 ret = (__int64)g_pConsoleLog;  // src: GUESS (low)
-    if (((Struct_14090bb40_DAT_1431dfb70*)g_pConsoleLog)->unk410) {
-        const char* text = ((Struct_14090bb40_DAT_1431dfb70*)g_pConsoleLog)->unk408;  // src: GUESS (medium)
+    if (((Struct_14090bb40_DAT_1431dfb70*)g_pConsoleLog)->textLength) {
+        const char* text = ((Struct_14090bb40_DAT_1431dfb70*)g_pConsoleLog)->text;  // src: GUESS (medium)
         const char* fallback = str_Empty_19;  // src: GUESS (medium)
         if (g_Script_SetConsoleOutputFileFunction_data) {
             // echo to the log before the UI gets it
@@ -389,8 +389,8 @@ __int64 Console::ProcessConsoleLog() {
             fflush(g_Script_SetConsoleOutputFileFunction_data);
         }
         const char* historyText;  // src: GUESS (medium)
-        if (((Struct_14090bb40_DAT_1431dfb70*)g_pConsoleLog)->unk410) {
-            const char* histPtr = ((Struct_14090bb40_DAT_1431dfb70*)g_pConsoleLog)->unk408;  // src: GUESS (low)
+        if (((Struct_14090bb40_DAT_1431dfb70*)g_pConsoleLog)->textLength) {
+            const char* histPtr = ((Struct_14090bb40_DAT_1431dfb70*)g_pConsoleLog)->text;  // src: GUESS (low)
             historyText = histPtr ? histPtr : fallback;
         } else {
             historyText = 0;

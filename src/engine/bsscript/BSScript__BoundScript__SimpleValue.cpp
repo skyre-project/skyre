@@ -37,7 +37,7 @@ namespace {
 // Struct_141497440_entryOffset: the fields this code uses; src: SHAPE (1 accesses, class not known)
 struct Struct_141497440_entryOffset {
     unsigned char _pad_0[0x8];
-    long long unk08;  // 08
+    long long payload;  // 08  src: GUESS (low)
 };
 }
 
@@ -45,7 +45,7 @@ namespace {
 // Struct_141497440_entryOffset_b: the fields this code uses; src: SHAPE (1 accesses, class not known)
 struct Struct_141497440_entryOffset_b {
     unsigned char _pad_0[0x8];
-    unsigned int unk08;  // 08
+    unsigned int payload;  // 08  src: GUESS (low)
 };
 }
 
@@ -53,7 +53,7 @@ namespace {
 // Struct_141497440_entryOffset_c: the fields this code uses; src: SHAPE (1 accesses, class not known)
 struct Struct_141497440_entryOffset_c {
     unsigned char _pad_0[0x8];
-    unsigned int unk08;  // 08
+    unsigned int payload;  // 08  src: GUESS (low)
 };
 }
 
@@ -61,7 +61,7 @@ namespace {
 // Struct_141497440_entryOffset_d: the fields this code uses; src: SHAPE (1 accesses, class not known)
 struct Struct_141497440_entryOffset_d {
     unsigned char _pad_0[0x8];
-    unsigned char unk08;  // 08
+    unsigned char isTrue;  // 08  src: GUESS (medium)
 };
 }
 struct MemoryManager;
@@ -381,7 +381,7 @@ long long BSScript__BoundScript__SimpleValue::FromArray(VariantBufferDescriptor*
                 if (descTag == 1) {
                     entriesTag1 = desc->value;
                     if (*(unsigned short*)(entryOffset + entriesTag1) == 1)
-                        value = ((Struct_141497440_entryOffset*)((char*)entryOffset + entriesTag1))->unk08;
+                        value = ((Struct_141497440_entryOffset*)((char*)entryOffset + entriesTag1))->payload;
                     else
                         value = 0;
                     goto LABEL_16;
@@ -403,7 +403,7 @@ long long BSScript__BoundScript__SimpleValue::FromArray(VariantBufferDescriptor*
                     entriesTag3 = desc->value;
                     result = (long long)header->allowOtherContextAllocs;
                     if (*(unsigned short*)(entryOffset + entriesTag3) == 3)
-                        *(unsigned int*)(dwordOffset + result) = ((Struct_141497440_entryOffset_b*)((char*)entryOffset + entriesTag3))->unk08;
+                        *(unsigned int*)(dwordOffset + result) = ((Struct_141497440_entryOffset_b*)((char*)entryOffset + entriesTag3))->payload;
                     else
                         *(unsigned int*)(dwordOffset + result) = 0;
                     goto LABEL_17;
@@ -411,7 +411,7 @@ long long BSScript__BoundScript__SimpleValue::FromArray(VariantBufferDescriptor*
                     entriesTag4 = desc->value;
                     result = (long long)header->allowOtherContextAllocs;
                     if (*(unsigned short*)(entryOffset + entriesTag4) == 4)
-                        *(unsigned int*)(dwordOffset + result) = ((Struct_141497440_entryOffset_c*)((char*)entryOffset + entriesTag4))->unk08;
+                        *(unsigned int*)(dwordOffset + result) = ((Struct_141497440_entryOffset_c*)((char*)entryOffset + entriesTag4))->payload;
                     else
                         *(unsigned int*)(dwordOffset + result) = 0;
                     goto LABEL_17;
@@ -421,7 +421,7 @@ long long BSScript__BoundScript__SimpleValue::FromArray(VariantBufferDescriptor*
                     value = 0;
                     goto LABEL_16;
                 }
-                isNonZero = ((Struct_141497440_entryOffset_d*)((char*)entryOffset + tagWord))->unk08 == 0;
+                isNonZero = ((Struct_141497440_entryOffset_d*)((char*)entryOffset + tagWord))->isTrue == 0;
                 value = 1;
                 if (isNonZero)
                     value = 0;

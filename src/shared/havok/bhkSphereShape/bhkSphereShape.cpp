@@ -22,7 +22,7 @@ namespace {
 // Struct_141089b20_a3: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_141089b20_a3 {
     unsigned char _pad_0[0x68];
-    float unk68;  // 68
+    float scale;  // 68  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_141089b20_a3) == 0x6C, "Struct_141089b20_a3 layout");
 }
@@ -40,7 +40,7 @@ namespace {
 // Struct_141089b20_boundsPtr: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_141089b20_boundsPtr {
     unsigned char _pad_0[0x4];
-    float unk04;  // 04
+    float radius;  // 04  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_141089b20_boundsPtr) == 0x8, "Struct_141089b20_boundsPtr layout");
 }
@@ -200,7 +200,7 @@ void bhkSphereShape::GetScaledBounds(bhkSphereShape* destShape /* src: GUESS (lo
     // vfunc at +0x178 fills outBuf and returns a pointer into it
     Struct_141089b20_boundsPtr* boundsPtr = (Struct_141089b20_boundsPtr*)this->CreateCinfo((bool*)outBuf);  // src: GUESS (medium) pointer into outBuf returned by the vfunc
     // scale the float at +4 of the returned block by copyParams's scale factor
-    boundsPtr->unk04 = ((Struct_141089b20_a3*)copyParams)->unk68 * boundsPtr->unk04;
+    boundsPtr->radius = ((Struct_141089b20_a3*)copyParams)->scale * boundsPtr->radius;
     this->bhkShape::CopyMembers(destShape, copyParams);
 }
 

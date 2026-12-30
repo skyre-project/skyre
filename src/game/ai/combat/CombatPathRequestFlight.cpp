@@ -20,7 +20,7 @@ namespace {
 // Struct_1408daef0_ref_2: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_1408daef0_ref_2 {
     unsigned char _pad_0[0x8];
-    unsigned char unk08[0x8];  // 08  src: SHAPE (embedded object: address only)
+    unsigned char refCount[0x8];  // 08  src: SHAPE (embedded object: address only); name src: GUESS (medium)
 };
 static_assert(sizeof(Struct_1408daef0_ref_2) == 0x10, "Struct_1408daef0_ref_2 layout");
 }
@@ -35,7 +35,7 @@ static_assert(sizeof(Struct_1408daef0_ref) == 0x104, "Struct_1408daef0_ref layou
 namespace {
 // Struct_1408daef0_self: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_1408daef0_self {
-    Struct_1408daef0_unk00* unk00;  // 00
+    Struct_1408daef0_unk00* destination;  // 00  src: GUESS (low)
 };
 static_assert(sizeof(Struct_1408daef0_self) == 0x8, "Struct_1408daef0_self layout");
 }
@@ -46,11 +46,11 @@ static_assert(sizeof(Struct_1408daef0_self) == 0x8, "Struct_1408daef0_self layou
 void CombatPathRequestFlight::SetupRequest(CombatPathT* source /* src: GUESS (low) */) {
     SKD_FN(1408daef0);
     Struct_1408daef0_self* self /* src: GUESS (medium) */ = (Struct_1408daef0_self*)this;
-    Struct_1408daef0_ref* ref = (self->unk00)->unk118;  // src: GUESS (medium) held object, temporary reference
+    Struct_1408daef0_ref* ref = (self->destination)->unk118;  // src: GUESS (medium) held object, temporary reference
     if (ref)
-        _InterlockedIncrement((volatile long*)((Struct_1408daef0_ref_2*)ref)->unk08);
+        _InterlockedIncrement((volatile long*)((Struct_1408daef0_ref_2*)ref)->refCount);
     ref->actor = source->actor;
     // Last reference dropped: release through the vtable slot 0.
-    if (_InterlockedExchangeAdd((volatile long*)((Struct_1408daef0_ref_2*)ref)->unk08, -1) == 1)
+    if (_InterlockedExchangeAdd((volatile long*)((Struct_1408daef0_ref_2*)ref)->refCount, -1) == 1)
         ((PolymorphicObject*)((char*)ref))->DeletingDtor(1);
 }

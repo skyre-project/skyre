@@ -83,10 +83,10 @@ namespace {
 // Struct_140198150_handleObj: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
 struct Struct_140198150_handleObj {
     unsigned char _pad_0[0x20];
-    Struct_140198150_unk20* unk20;      // 20
-    long unk28;                         // 28
+    Struct_140198150_unk20* handleRefObject;      // 20  src: GUESS (medium)
+    long refCount;                         // 28  src: GUESS (medium)
     unsigned char _pad_2C[0x14];
-    void* unk40;  // 40
+    void* npc;  // 40  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_140198150_handleObj) == 0x48, "Struct_140198150_handleObj layout");
 }
@@ -213,7 +213,7 @@ int QueuedHead::QueueMe() {
     Struct_140198150_handleObj* handleObj = found;  // src: GUESS (medium)
     TESNPC* target;  // src: GUESS (medium) (object at handleObj+0x40)
     if (handleObj)
-        target = (TESNPC*)handleObj->unk40;
+        target = (TESNPC*)handleObj->npc;
     else
         target = 0;
     char result = lookupOk;  // src: GUESS (medium)
@@ -232,10 +232,10 @@ int QueuedHead::QueueMe() {
     }
     if (handleObj) {
         // Drop the reference taken by the lookup; release the object when the count hits a 0x400 boundary.
-        long newRefCount = _InterlockedExchangeAdd(&handleObj->unk28, -1) - 1;  // src: GUESS (medium)
+        long newRefCount = _InterlockedExchangeAdd(&handleObj->refCount, -1) - 1;  // src: GUESS (medium)
         result = newRefCount;
         if ((newRefCount & 0x3ff) == 0)
-            result = ((int (*)(void*))(*(const NiRefObject_vtbl**)&handleObj->unk20)->DeleteThis)(&handleObj->unk20);
+            result = ((int (*)(void*))(*(const NiRefObject_vtbl**)&handleObj->handleRefObject)->DeleteThis)(&handleObj->handleRefObject);
     }
     return result;
 }

@@ -6,7 +6,7 @@ namespace {
 // Struct_14161f100_self: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
 struct Struct_14161f100_self {
     unsigned char _pad_0[0x58];
-    void* unk58;  // 58
+    void* targetPage;  // 58  src: GUESS (low)
 };
 static_assert(sizeof(Struct_14161f100_self) == 0x60, "Struct_14161f100_self layout");
 }
@@ -15,12 +15,12 @@ extern "C" unsigned long long UIPageManager_NavigateToPage_ee420(const void* p /
 
 extern "C" unsigned long long sub_14161f100(Struct_14161f100_self* self /* src: GUESS (medium) */) {
     u64 retval;  // src: GUESS (low) (uninitialised fallthrough return)
-    if (self->unk58) {
+    if (self->targetPage) {
         SendMarketplaceEvent(0x17u);
         // reload after the call: the callee may have changed self+0x58
-        void** obj = (void**)self->unk58;  // src: GUESS (medium) (object at self+0x58)
+        void** obj = (void**)self->targetPage;  // src: GUESS (medium) (object at self+0x58)
         obj[1] = *obj;
-        return UIPageManager_NavigateToPage_ee420(self->unk58, 0, 0, 0);
+        return UIPageManager_NavigateToPage_ee420(self->targetPage, 0, 0, 0);
     }
     return retval;  // src: GUESS (low)
 }

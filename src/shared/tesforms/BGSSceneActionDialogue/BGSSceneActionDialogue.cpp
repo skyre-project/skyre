@@ -24,8 +24,8 @@ namespace {
 // Struct_1403ab8b0_resolved_2: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_1403ab8b0_resolved_2 {
     unsigned char _pad_0[0x28];
-    unsigned char unk28[0x48];          // 28  src: SHAPE (embedded object: address only)
-    unsigned char unk70[0x8];           // 70  src: SHAPE (embedded object: address only)
+    unsigned char refCount[0x48];          // 28  src: SHAPE (embedded object: address only); name src: GUESS (medium)
+    unsigned char extraList[0x8];           // 70  src: SHAPE (embedded object: address only); name src: GUESS (low) (field of TESObjectREFR)
 };
 static_assert(sizeof(Struct_1403ab8b0_resolved_2) == 0x78, "Struct_1403ab8b0_resolved_2 layout");
 }
@@ -34,7 +34,7 @@ namespace {
 // Struct_1403ab990_sceneActorRef_2: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_1403ab990_sceneActorRef_2 {
     unsigned char _pad_0[0x28];
-    unsigned char unk28[0x8];  // 28  src: SHAPE (embedded object: address only)
+    unsigned char refCount[0x8];  // 28  src: SHAPE (embedded object: address only); name src: GUESS (medium)
 };
 static_assert(sizeof(Struct_1403ab990_sceneActorRef_2) == 0x30, "Struct_1403ab990_sceneActorRef_2 layout");
 }
@@ -43,7 +43,7 @@ namespace {
 // Struct_1403ab8b0_resolved: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_1403ab8b0_resolved {
     unsigned char _pad_0[0x20];
-    char* unk20;  // 20
+    char* handleRefObject;  // 20  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_1403ab8b0_resolved) == 0x28, "Struct_1403ab8b0_resolved layout");
 }
@@ -52,7 +52,7 @@ namespace {
 // Struct_1403ab990_sceneActorRef: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_1403ab990_sceneActorRef {
     unsigned char _pad_0[0x20];
-    void* unk20;  // 20
+    void* handleRefObject;  // 20  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_1403ab990_sceneActorRef) == 0x28, "Struct_1403ab990_sceneActorRef layout");
 }
@@ -337,7 +337,7 @@ char BGSSceneActionDialogue::EndAction(BGSScene* scene /* src: GUESS (medium) */
         if (((TESForm*)resolved)->formType == 0x3E)
             target = (char*)resolved;
         if (!target && (this->runStateFlags & 2) != 0) {
-            Struct_1402e6e50* notify = (Struct_1402e6e50*)ExtraDataList_GetExtraDataByType((char*)((Struct_1403ab8b0_resolved_2*)resolved)->unk70);  // src: GUESS (low)
+            Struct_1402e6e50* notify = (Struct_1402e6e50*)ExtraDataList_GetExtraDataByType((char*)((Struct_1403ab8b0_resolved_2*)resolved)->extraList);  // src: GUESS (low)
             if (notify) {
                 notify->isVoicePaused = 1;
                 ((TESObjectREFR*)resolved)->UpdateSoundCallBack();  // class: GUESS (confidence: medium) (read, not recorded)
@@ -350,9 +350,9 @@ char BGSSceneActionDialogue::EndAction(BGSScene* scene /* src: GUESS (medium) */
     this->runStateFlags = state;
     this->flags &= ~0x4000u;
     if (resolved) {
-        long refs = _InterlockedDecrement((volatile long*)((Struct_1403ab8b0_resolved_2*)resolved)->unk28);  // src: GUESS (low)
+        long refs = _InterlockedDecrement((volatile long*)((Struct_1403ab8b0_resolved_2*)resolved)->refCount);  // src: GUESS (low)
         if ((refs & 0x3FF) == 0)
-            return ((char (*)(void*))(*(const NiRefObject_vtbl**)&resolved->unk20)->DeleteThis)(&resolved->unk20);
+            return ((char (*)(void*))(*(const NiRefObject_vtbl**)&resolved->handleRefObject)->DeleteThis)(&resolved->handleRefObject);
         return refs;
     }
     return state;  // src: GUESS (low)
@@ -428,8 +428,8 @@ char BGSSceneActionDialogue::UpdateAction(BGSScene* apParentScene /* name src: F
         if (!actor || !(result = Actor_IsTalking(actor)))
             result = ((char (*)(void*, void*))(*(const BGSSceneActionDialogue_vtbl**)this)->StartAction)(this, apParentScene);  // class: GUESS (confidence: medium) (read, not recorded)
     }
-    if ((_InterlockedDecrement((volatile long*)((Struct_1403ab990_sceneActorRef_2*)sceneActorRef)->unk28) & 0x3FF) == 0)
-        return ((char (*)(void*))(*(const NiRefObject_vtbl**)&sceneActorRef->unk20)->DeleteThis)(&sceneActorRef->unk20);
+    if ((_InterlockedDecrement((volatile long*)((Struct_1403ab990_sceneActorRef_2*)sceneActorRef)->refCount) & 0x3FF) == 0)
+        return ((char (*)(void*))(*(const NiRefObject_vtbl**)&sceneActorRef->handleRefObject)->DeleteThis)(&sceneActorRef->handleRefObject);
     return result;
 }
 

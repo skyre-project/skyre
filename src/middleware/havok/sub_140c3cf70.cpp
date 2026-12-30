@@ -6,10 +6,10 @@
 namespace {
 // Struct_140c3cf70_packfileData: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_140c3cf70_packfileData {
-    unsigned int unk00;                 // 00
-    unsigned int unk04;                 // 04
+    unsigned int magic;                 // 00  src: GUESS (medium)
+    unsigned int magicCheck;                 // 04  src: GUESS (low)
     unsigned char _pad_8[0x20];
-    unsigned char unk28[0x8];  // 28  src: SHAPE (embedded object: address only)
+    unsigned char contentsVersion[0x8];  // 28  src: SHAPE (embedded object: address only); name src: GUESS (medium)
 };
 static_assert(sizeof(Struct_140c3cf70_packfileData) == 0x30, "Struct_140c3cf70_packfileData layout");
 }
@@ -29,12 +29,12 @@ extern "C" int sub_140c3cf70(Struct_140c3cf70_packfileData* packfileData /* name
     } buf;
     if (packfileData) {
         hkString_memSet((char*)&buf, (char*)(uintptr_t)0xFFFFFFFFu, (char*)(uintptr_t)0x40u);
-        bool magicOk = packfileData->unk00 == 0x57E0E057u;
+        bool magicOk = packfileData->magic == 0x57E0E057u;
         buf.a[0] = 0x57E0E057u;
         buf.a[1] = 0x10C0C010u;
         buf.b = 0;
         buf.c = 0;
-        if (magicOk && packfileData->unk04 == 0x10C0C010u) {
+        if (magicOk && packfileData->magicCheck == 0x10C0C010u) {
             if ((unsigned char)((char*)packfileData)[0x10] == (unsigned char)hkStructureLayout_HostLayoutRules[0]) {
                 if ((unsigned char)((char*)packfileData)[0x11] == (unsigned char)hkStructureLayout_HostLayoutRules[1]) {
                     if ((unsigned char)((char*)packfileData)[0x12] == (unsigned char)hkStructureLayout_HostLayoutRules[2]) {
@@ -44,14 +44,14 @@ extern "C" int sub_140c3cf70(Struct_140c3cf70_packfileData* packfileData /* name
                                     *errOut = "Packfile data source needs to be 4 byte aligned";
                                     return 1;
                                 }
-                            } else if ((unsigned char)*(char*)&packfileData->unk28 == 0xFF) {
+                            } else if ((unsigned char)*(char*)&packfileData->contentsVersion == 0xFF) {
                                 if (errOut) {
                                     *errOut = "Packfile file format is too old";
                                     return 1;
                                 }
                             } else {
                                 void* factoryName = GetGlobal_34220();
-                                if (!hkString_strCmp((char*)&packfileData->unk28, factoryName))
+                                if (!hkString_strCmp((char*)&packfileData->contentsVersion, factoryName))
                                     return 0;
                                 if (errOut) {
                                     *errOut = "Packfile contents are not up to date";

@@ -12,7 +12,7 @@ namespace {
 // Struct_140a6cb50_mgr: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_140a6cb50_mgr {
     unsigned char _pad_0[0x118];
-    unsigned char unk118[0x8];  // 118  src: SHAPE (embedded object: address only)
+    unsigned char catalogEntries[0x8];  // 118  src: SHAPE (embedded object: address only); name src: GUESS (medium)
 };
 static_assert(sizeof(Struct_140a6cb50_mgr) == 0x120, "Struct_140a6cb50_mgr layout");
 }
@@ -21,9 +21,9 @@ namespace {
 // Struct_140a6cb50_arrBase: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_140a6cb50_arrBase {
     unsigned char _pad_0[0x8];
-    unsigned int unk08;  // 08
+    unsigned int capacity;  // 08  src: GUESS (medium)
     unsigned char _pad_C[0x4];
-    unsigned char unk10[0x8];  // 10  src: SHAPE (embedded object: address only)
+    unsigned char count[0x8];  // 10  src: SHAPE (embedded object: address only); name src: GUESS (medium)
 };
 static_assert(sizeof(Struct_140a6cb50_arrBase) == 0x18, "Struct_140a6cb50_arrBase layout");
 }
@@ -208,11 +208,11 @@ extern "C" void sub_140a6cb50(
         found->filesSize = entry.f68;
         found->unk70 = entry.f70;
     } else {
-        Struct_140a6cb50_arrBase* arrBase = (Struct_140a6cb50_arrBase*)&mgr->unk118;
+        Struct_140a6cb50_arrBase* arrBase = (Struct_140a6cb50_arrBase*)&mgr->catalogEntries;
         IAllocatorFunctor func2;
         func2.vftable = vtbl_1417e16e8;
         func2.target = arrBase;
-        unsigned slot = BSTArrayBase_AddUninitialized(&arrBase->unk10, &func2, arrBase->unk08, 0x80);  // src: GUESS (low)
+        unsigned slot = BSTArrayBase_AddUninitialized(&arrBase->count, &func2, arrBase->capacity, 0x80);  // src: GUESS (low)
         if (slot != 0xFFFFFFFFu) {
             sub_140a70130(arrBase, slot, 1, &entry);  // src: GUESS (low)
         }

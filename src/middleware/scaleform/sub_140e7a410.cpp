@@ -13,7 +13,7 @@ namespace {
 // Struct_140e7a410_a2: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_140e7a410_a2 {
     unsigned char _pad_0[0x48];
-    unsigned char unk48[0x8];  // 48  src: SHAPE (embedded object: address only)
+    unsigned char stream[0x8];  // 48  src: SHAPE (embedded object: address only); name src: GUESS (medium)
 };
 static_assert(sizeof(Struct_140e7a410_a2) == 0x50, "Struct_140e7a410_a2 layout");
 }
@@ -22,8 +22,8 @@ namespace {
 // Struct_140e7a410_unk08: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_140e7a410_unk08 {
     unsigned char _pad_0[0x18];
-    char* unk18;                        // 18
-    float unk20;                        // 20
+    char* pRecords;                        // 18  src: GUESS (low) (field of GFxGradientData)
+    float FocalRatio;                        // 20  src: GUESS (low) (field of GFxGradientData)
     unsigned char _pad_24[0x4];
 };
 static_assert(sizeof(Struct_140e7a410_unk08) == 0x28, "Struct_140e7a410_unk08 layout");
@@ -96,7 +96,7 @@ extern "C" void sub_140e7a410(GFxMorphCharacterDef* a1, GFxLoadProcess* process 
     (void)(void*)a1;
     char* s = (char*)process->pAltStream;
     if (!s)
-        s = (char*)((Struct_140e7a410_a2*)process)->unk48;
+        s = (char*)((Struct_140e7a410_a2*)process)->stream;
 
     GFxFillStyle* dst2 = endStyle;
     unsigned char type = ReadU8(s);
@@ -145,7 +145,7 @@ extern "C" void sub_140e7a410(GFxMorphCharacterDef* a1, GFxLoadProcess* process 
                 uintptr_t n = count;
                 do {
                     GFxGradientRecord_Read(*(char**)&((GFxGradientData*)startStyle->RawColor)->pRecords + off, (char*)process, tagType);
-                    GFxGradientRecord_Read(((Struct_140e7a410_unk08*)dst2->RawColor)->unk18 + off, (char*)process, tagType);
+                    GFxGradientRecord_Read(((Struct_140e7a410_unk08*)dst2->RawColor)->pRecords + off, (char*)process, tagType);
                     off += 8;
                     --n;
                 } while (n);
@@ -155,7 +155,7 @@ extern "C" void sub_140e7a410(GFxMorphCharacterDef* a1, GFxLoadProcess* process 
                 short f1 = ReadS16(s);
                 ((GFxGradientData*)startStyle->RawColor)->FocalRatio = (float)f1 * 0.00390625f;
                 short f2 = ReadS16(s);
-                ((Struct_140e7a410_unk08*)dst2->RawColor)->unk20 = (float)f2 * 0.00390625f;
+                ((Struct_140e7a410_unk08*)dst2->RawColor)->FocalRatio = (float)f2 * 0.00390625f;
             }
         } else {
             *(unsigned char*)startStyle = 0;

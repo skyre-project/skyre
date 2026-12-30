@@ -30,7 +30,7 @@ extern "C" TESObjectCELL* TESForm_LookupFormByID(TESWorldSpace* self, int hi, un
 namespace {
 // Struct_140620450_inPtr: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_140620450_inPtr {
-    void* unk00;  // 00
+    void* form;  // 00  src: GUESS (low)
 };
 static_assert(sizeof(Struct_140620450_inPtr) == 0x8, "Struct_140620450_inPtr layout");
 }
@@ -82,7 +82,7 @@ unsigned char ReferenceInitialData::GetOriginalLocationCellAndWorld(void* arpCel
     Struct_140620450_inPtr* arpWorld /* name src: FO4_PDB */ = (Struct_140620450_inPtr*)arpWorld__p;
     TESForm* form = TESForm_GetFormByNumericID(self->originalLocationID);  // src: GUESS (medium) key lookup result
     unsigned char result = GetLocationCellOrWorld(form, arpCell, arpWorld);  // src: GUESS (medium) status returned by callee
-    if (arpWorld->unk00)
-        arpCell->unk00 = TESForm_LookupFormByID((TESWorldSpace*)arpWorld->unk00, self->originalCellX, self->unk10);
+    if (arpWorld->form)
+        arpCell->form = TESForm_LookupFormByID((TESWorldSpace*)arpWorld->form, self->originalCellX, self->unk10);
     return result;
 }

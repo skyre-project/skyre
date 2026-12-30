@@ -8,9 +8,9 @@ namespace {
 // Struct_140763460_mount: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_140763460_mount {
     unsigned char _pad_0[0xC8];
-    unsigned int unkC8;  // C8
+    unsigned int lifeState;  // C8  src: GUESS (medium)
     unsigned char _pad_CC[0x138];
-    unsigned int unk204;  // 204
+    unsigned int boolFlags;  // 204  src: GUESS (low) (field of Actor)
 };
 static_assert(sizeof(Struct_140763460_mount) == 0x208, "Struct_140763460_mount layout");
 }
@@ -50,9 +50,9 @@ extern "C" void sub_140763460(long long loadedActor /* src: GUESS (low) */) {
         {
             RefGuard g;
             Actor_GetMount((Actor*)g_pPlayer, &g.mount);
-            if (g.mount && (((Struct_140763460_mount*)g.mount)->unkC8 & 0x1c0000) != 0 &&
-                (((Struct_140763460_mount*)g.mount)->unkC8 & 0x1c0000) != 0x140000) {
-                if ((((Struct_140763460_mount*)g.mount)->unk204 >> 2) & 1)
+            if (g.mount && (((Struct_140763460_mount*)g.mount)->lifeState & 0x1c0000) != 0 &&
+                (((Struct_140763460_mount*)g.mount)->lifeState & 0x1c0000) != 0x140000) {
+                if ((((Struct_140763460_mount*)g.mount)->boolFlags >> 2) & 1)
                     Actor_InitiateDismountPackage((Actor*)g_pPlayer);
                 else
                     Actor_InitiateClearMountPosition((Actor*)g.mount);

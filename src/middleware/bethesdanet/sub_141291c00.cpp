@@ -8,7 +8,7 @@ namespace {
 // Struct_141291c00_a1: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_141291c00_a1 {
     unsigned char _pad_0[0x28];
-    char* unk28;                        // 28
+    char* buffer;                        // 28  src: GUESS (medium)
     unsigned short finalLength;               // 30  src: GUESS (low)
     unsigned short capacity;               // 32  src: GUESS (low)
     unsigned char _pad_34[0x4];
@@ -43,10 +43,10 @@ extern "C" int sub_141291c00(Struct_141291c00_a1* dest /* src: GUESS (medium) */
     uint32_t req = (uint32_t)len + 1;
     char* dst;
     if (req <= cap) {
-        dst = dest->unk28;
+        dst = dest->buffer;
     } else {
         cap = 0x28;
-        dest->unk28 = (char*)dest;
+        dest->buffer = (char*)dest;
         dest->capacity = 0x28;
         dst = (char*)dest;
         if (req > 0x28) {
@@ -68,7 +68,7 @@ extern "C" int sub_141291c00(Struct_141291c00_a1* dest /* src: GUESS (medium) */
             } else {
                 crt_memmove_s_0c1d0(dst, cap, buffer, copyLen);
             }
-            (dest->unk28)[copyLen] = 0;
+            (dest->buffer)[copyLen] = 0;
             uint16_t finalLen = 0xFFFF;
             if (copyLen <= 0xFFFF) {
                 finalLen = copyLen;

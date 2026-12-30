@@ -5,7 +5,7 @@ namespace {
 // Struct_14134aa20_owner: the part of the middleware object this function reads; src: SHAPE (unk<offset>)
 struct Struct_14134aa20_owner {
     unsigned char _pad_0[0x23028];
-    void* unk23028;  // 23028  // src: GUESS (high) (sub-object that holds the name string)
+    void* callback;  // 23028  // src: GUESS (high) (sub-object that holds the name string); name src: GUESS (medium)
 };
 static_assert(sizeof(Struct_14134aa20_owner) == 0x23030, "Struct_14134aa20_owner layout");
 }
@@ -14,7 +14,7 @@ extern "C" const char* bnet_Request_GetDefaultErrorMessage(void* owner);  // 141
 
 extern "C" const char* sub_14134aa20(void* owner /* src: GUESS (high) */) {
     Struct_14134aa20_owner* self = (Struct_14134aa20_owner*)owner;
-    char* sub = (char*)self->unk23028;
+    char* sub = (char*)self->callback;
     if (sub)
         return sub + 0x2B8;
     return bnet_Request_GetDefaultErrorMessage(owner);

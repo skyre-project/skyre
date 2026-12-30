@@ -15,9 +15,9 @@ namespace {
 // Struct_141447230_tr: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_141447230_tr {
     unsigned char _pad_0[0x21BC8];
-    unsigned long long unk21BC8;  // 21BC8
+    unsigned long long logTextMembers;  // 21BC8  src: GUESS (medium)
     unsigned char _pad_21BD0[0x1E0];
-    unsigned long long unk21DB0;  // 21DB0
+    unsigned long long logListMembers;  // 21DB0  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_141447230_tr) == 0x21DB8, "Struct_141447230_tr layout");
 }
@@ -135,7 +135,7 @@ extern "C" void sub_141447230(Struct_141447230_a1* self /* src: GUESS (medium) *
         long long transport = (*(long long (**)(char*))(*(char**)obj18 + 0x10))(obj18);
         HttpResponse_ctor(O.raw, transport, unk78, unk1038, unk1050, &networkHandle);
         tr = self->request;
-        bnet_HttpResponse_Log(O.raw, &tr->unk21BC8, &tr->unk21DB0);
+        bnet_HttpResponse_Log(O.raw, &tr->logTextMembers, &tr->logListMembers);
         if (sub_1413e2380(O.raw))
             bnet_LogNetworkError(O.raw, self->request);
         tr = self->request;

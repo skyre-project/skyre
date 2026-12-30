@@ -21,12 +21,12 @@ namespace {
 struct Struct_140df2150_obj {
     Struct_140df2150_unk00* unk00;  // 00
     unsigned char _pad_8[0x58];
-    void* unk60;  // 60
+    void* usedSize;  // 60  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_140df2150_obj) == 0x68, "Struct_140df2150_obj layout");
 }
 extern "C" void sub_140df2150(GFxMeshCacheLimit* self, Struct_140df2150_obj* obj, unsigned long long amount /* src: GUESS (medium) */) {
-    unsigned long long v = (unsigned long long)obj->unk60;
+    unsigned long long v = (unsigned long long)obj->usedSize;
     if (v <= amount)
         return;
     GFxMeshCache* owner = self->CachePtr;

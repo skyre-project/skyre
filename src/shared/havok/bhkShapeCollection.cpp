@@ -10,7 +10,7 @@ namespace {
 // Struct_1410c9b90_holder: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_1410c9b90_holder {
     unsigned char _pad_0[0x20];
-    unsigned char unk20[0x8];  // 20  src: SHAPE (embedded object: address only)
+    unsigned char shapeContainer[0x8];  // 20  src: SHAPE (embedded object: address only); name src: GUESS (medium)
 };
 static_assert(sizeof(Struct_1410c9b90_holder) == 0x28, "Struct_1410c9b90_holder layout");
 }
@@ -19,7 +19,7 @@ namespace {
 // Struct_1410c9b90_referencedObject: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_1410c9b90_referencedObject {
     unsigned char _pad_0[0x20];
-    unsigned char unk20[0x8];  // 20  src: SHAPE (embedded object: address only)
+    unsigned char shapeContainer[0x8];  // 20  src: SHAPE (embedded object: address only); name src: GUESS (medium)
 };
 static_assert(sizeof(Struct_1410c9b90_referencedObject) == 0x28, "Struct_1410c9b90_referencedObject layout");
 }
@@ -73,7 +73,7 @@ __int64 bhkShapeCollection::CanShare(float* query /* src: GUESS (low) */) {
     if (!found) return 0;
     unsigned itemIndex;  // src: GUESS (medium) container iteration index
     {
-        char* items = (char*)((Struct_1410c9b90_referencedObject*)this->referencedObject)->unk20;  // src: GUESS (low) item container at +0x10 +0x20
+        char* items = (char*)((Struct_1410c9b90_referencedObject*)this->referencedObject)->shapeContainer;  // src: GUESS (low) item container at +0x10 +0x20
         itemIndex = (*(unsigned (**)(void*))(*(char**)items + 0x10))(items);
     }
     while (itemIndex != 0xFFFFFFFFu) {
@@ -81,7 +81,7 @@ __int64 bhkShapeCollection::CanShare(float* query /* src: GUESS (low) */) {
         char scratch[512];  // src: GUESS (low) scratch buffer for the item lookup
         Struct_1410c9b90_holder* holder = (Struct_1410c9b90_holder*)this->referencedObject;  // src: GUESS (low) owner of the item container
         if (holder) {
-            char* items = (char*)&holder->unk20;  // src: GUESS (low) item container of holder
+            char* items = (char*)&holder->shapeContainer;  // src: GUESS (low) item container of holder
             Struct_1410c9b90_entry* entry = (Struct_1410c9b90_entry*)(*(void* (**)(void*, unsigned, void*))(*(char**)items + 0x28))(items, itemIndex, scratch);  // src: GUESS (low) item for current index
             if (entry) {
                 char* shape = (char*)entry->shape;  // src: GUESS (low) shape held by entry
@@ -89,7 +89,7 @@ __int64 bhkShapeCollection::CanShare(float* query /* src: GUESS (low) */) {
                     found = (*(unsigned char (**)(void*, float*))(*(char**)shape + 0x1A8))(shape, query);
             }
         }
-        char* items = (char*)((Struct_1410c9b90_referencedObject*)this->referencedObject)->unk20;  // src: GUESS (low) item container for next index
+        char* items = (char*)((Struct_1410c9b90_referencedObject*)this->referencedObject)->shapeContainer;  // src: GUESS (low) item container for next index
         itemIndex = (*(unsigned (**)(void*, unsigned))(*(char**)items + 0x18))(items, itemIndex);
     }
     return found;  // src: GUESS (low) combined query result

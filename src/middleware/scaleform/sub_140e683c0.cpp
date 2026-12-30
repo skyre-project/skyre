@@ -11,8 +11,8 @@ namespace {
 struct Struct_140e683c0_a1 {
     unsigned char _pad_0[0x98];
     char unk98;                         // 98
-    unsigned char unk99;                // 99
-    unsigned char unk9A[0x6];           // 9A  src: SHAPE (embedded object: address only)
+    unsigned char keyLength;                // 99  src: GUESS (medium)
+    unsigned char inlineKey[0x6];           // 9A  src: SHAPE (embedded object: address only); name src: GUESS (medium)
 };
 static_assert(sizeof(Struct_140e683c0_a1) == 0xA0, "Struct_140e683c0_a1 layout");
 }
@@ -22,7 +22,7 @@ extern "C" void* crt_memcpy(void*, const void*, size_t);  // 1415a97ec
 // locals: src: GUESS (confidence: medium) (named from their use)
 extern "C" void* sub_140e683c0(GFxMeshSet* self, char keyCat, const void* keyData, unsigned int length, GFxCharacter* inst) {
     self->pInstance = inst;
-    int unk99 = ((Struct_140e683c0_a1*)self)->unk99;
+    int unk99 = ((Struct_140e683c0_a1*)self)->keyLength;
     unsigned int size = length;
     *(char*)&self->keyCategory = keyCat;
     if (length != (unsigned int)unk99) {
@@ -30,9 +30,9 @@ extern "C" void* sub_140e683c0(GFxMeshSet* self, char keyCat, const void* keyDat
             GMemory_pGlobalHeap->vtbl->Free(GMemory_pGlobalHeap, self->keyStorage);
         if (size > 0xE)
             self->keyStorage = GMemory_pGlobalHeap->vtbl->AllocAutoHeap_E(GMemory_pGlobalHeap, (char*)self, size, nullptr);
-        ((Struct_140e683c0_a1*)self)->unk99 = (char)size;
+        ((Struct_140e683c0_a1*)self)->keyLength = (char)size;
     }
-    void* unk9A = ((Struct_140e683c0_a1*)self)->unk9A;
+    void* unk9A = ((Struct_140e683c0_a1*)self)->inlineKey;
     if (size > 0xE)
         unk9A = self->keyStorage;
     return crt_memcpy(unk9A, keyData, size);

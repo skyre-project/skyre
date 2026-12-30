@@ -7,9 +7,9 @@ namespace {
 // Struct_140da3e50_v3: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_140da3e50_v3 {
     unsigned char _pad_0[0x20];
-    char* unk20;  // 20
+    char* objectInterface;  // 20  src: GUESS (medium)
     unsigned char _pad_28[0x40];
-    unsigned char unk68[0x8];  // 68  src: SHAPE (embedded object: address only)
+    unsigned char colorTransform[0x8];  // 68  src: SHAPE (embedded object: address only); name src: GUESS (medium)
 };
 static_assert(sizeof(Struct_140da3e50_v3) == 0x70, "Struct_140da3e50_v3 layout");
 }
@@ -34,9 +34,9 @@ extern "C" void sub_140da3e50(GASFnCall* fnCall) {
             if (GASFnCall_CheckThisPtr((void**)fnCall, 0x12)) {
                 long long thisPtr = (long long)fnCall->ThisPtr;
                 char* transformBase = (char*)(thisPtr + 0x48);
-                if (((*(int (**)(char*))(otherObject->unk20 + 0x10))((char*)&otherObject->unk20)) == 0x12) {
+                if (((*(int (**)(char*))(otherObject->objectInterface + 0x10))((char*)&otherObject->objectInterface)) == 0x12) {
                     if (!thisPtr) transformBase = (char*)(0x68);
-                    GRenderer_Cxform_Concatenate((float*)transformBase, (float*)&otherObject->unk68);
+                    GRenderer_Cxform_Concatenate((float*)transformBase, (float*)&otherObject->colorTransform);
                 } else {
                     char vals[8][32];  // retail: ONE array rsp+0x40 .. rbp+0x40 (sub_140da5050 fills all eight)
                     float fv[8];

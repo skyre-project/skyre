@@ -15,8 +15,8 @@ namespace {
 // Struct_140ec8b10_DAT_14331b4c0: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_140ec8b10_DAT_14331b4c0 {
     unsigned char _pad_0[0x10];
-    unsigned char unk10[0x1C];  // +10
-    unsigned int unk2C;  // 2C
+    unsigned char tree[0x1C];  // +10  src: GUESS (medium)
+    unsigned int treeDepth;  // 2C  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_140ec8b10_DAT_14331b4c0) == 0x30, "Struct_140ec8b10_DAT_14331b4c0 layout");
 }
@@ -25,7 +25,7 @@ namespace {
 // Struct_140ec8b10_leaf: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_140ec8b10_leaf {
     unsigned char _pad_0[0x3FC];
-    unsigned int unk3FC;  // 3FC
+    unsigned int entryCount;  // 3FC  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_140ec8b10_leaf) == 0x400, "Struct_140ec8b10_leaf layout");
 }
@@ -65,11 +65,11 @@ extern "C" unsigned int sub_140ec8b10(Struct_140ec9c20* id /* src: GUESS (medium
     BSResource_EntryDB_ctor(&c);
     c.db = db;
     unsigned char found = 0;  // src: GUESS (high)
-    if (BSResource_BPlusTree_FindWithCursor((char*)&((Struct_140ec8b10_DAT_14331b4c0*)g_BSResource_InitEntryDB_ptr)->unk10[0], (BPlusTreeCursorState*)&c, id) && c.depth == ((Struct_140ec8b10_DAT_14331b4c0*)g_BSResource_InitEntryDB_ptr)->unk2C) {
-        unsigned d = ((Struct_140ec8b10_DAT_14331b4c0*)g_BSResource_InitEntryDB_ptr)->unk2C - 1;  // src: GUESS (high)
+    if (BSResource_BPlusTree_FindWithCursor((char*)&((Struct_140ec8b10_DAT_14331b4c0*)g_BSResource_InitEntryDB_ptr)->tree[0], (BPlusTreeCursorState*)&c, id) && c.depth == ((Struct_140ec8b10_DAT_14331b4c0*)g_BSResource_InitEntryDB_ptr)->treeDepth) {
+        unsigned d = ((Struct_140ec8b10_DAT_14331b4c0*)g_BSResource_InitEntryDB_ptr)->treeDepth - 1;  // src: GUESS (high)
         Struct_140ec8b10_leaf* leaf = (Struct_140ec8b10_leaf*)c.lv[d].node;  // src: GUESS (high)
         unsigned i = c.idx[d];  // src: GUESS (high)
-        if (i < (leaf->unk3FC & 0x7fffffffu)) {
+        if (i < (leaf->entryCount & 0x7fffffffu)) {
             c.cur = ((long long*)leaf)[i];
             int tmp;  // src: GUESS (medium)
             BSResource_CreateEntryStream((BPlusTreeCursorState*)&c, (void*)c.cur, out, &tmp);

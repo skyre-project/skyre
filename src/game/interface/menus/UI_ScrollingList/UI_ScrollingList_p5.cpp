@@ -49,7 +49,7 @@ namespace {
 // Struct_14161af90_child1: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
 struct Struct_14161af90_child1 {
     void* unk00;                        // 00
-    char unk08;                         // 08
+    char isVisible;                         // 08  src: GUESS (low)
     unsigned char _pad_9[0x7];
 };
 static_assert(sizeof(Struct_14161af90_child1) == 0x10, "Struct_14161af90_child1 layout");
@@ -359,7 +359,7 @@ unsigned long long UI_ScrollingList::SetFlagPropagate(unsigned char flag /* src:
         Struct_14161af90_child1* child2 = (Struct_14161af90_child1*)this->leftArrow;  // src: GUESS (medium)
         count = (unsigned long long)child2->unk00;
         if ((void**)child2->unk00 == (void**)ArrowScroller_vftable)
-            child2->unk08 = flag;
+            child2->isVisible = flag;
         else
             return (*(unsigned long long (**)(char*, unsigned int))(count + 0x28))((char*)child2, flag);
     }

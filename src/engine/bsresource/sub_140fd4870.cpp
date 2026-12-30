@@ -19,7 +19,7 @@ namespace {
 // Struct_140fd4870_poolBase_2: the fields this code uses; src: SHAPE (1 accesses, class not known)
 struct Struct_140fd4870_poolBase_2 {
     unsigned char _pad_0[0x6000];
-    unsigned char unk6000[0x8];  // 6000
+    unsigned char writeIndex[0x8];  // 6000  src: GUESS (medium)
 };
 }
 
@@ -27,7 +27,7 @@ namespace {
 // Struct_140fd4870_poolBase: the fields this code uses; src: SHAPE (1 accesses, class not known)
 struct Struct_140fd4870_poolBase {
     unsigned char _pad_0[0x4000];
-    unsigned char unk4000[0x8];  // 4000
+    unsigned char freeSlots[0x8];  // 4000  src: GUESS (medium)
 };
 }
 
@@ -35,7 +35,7 @@ namespace {
 // Struct_140fd4870_newResolver: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_140fd4870_newResolver {
     unsigned char _pad_0[0x10];
-    int unk10;  // 10
+    int refCount;  // 10  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_140fd4870_newResolver) == 0x14, "Struct_140fd4870_newResolver layout");
 }
@@ -48,7 +48,7 @@ struct Struct_140fd4870_entry {
     unsigned long long pendingNode;           // 10  src: GUESS (low)
     unsigned char _pad_18[0x8];
     void* resolver;                        // 20  src: GUESS (medium)
-    unsigned char unk28[0x1];           // 28 only its address is used: extent unknown
+    unsigned char texture[0x1];           // 28 only its address is used: extent unknown  src: GUESS (low)
 };
 static_assert(sizeof(Struct_140fd4870_entry) == 0x30, "Struct_140fd4870_entry layout");
 }
@@ -114,7 +114,7 @@ extern "C" unsigned sub_140fd4870(BSResourceLoaderContext* table /* src: GUESS (
             Struct_140fd4870_newResolver* newResolver = (Struct_140fd4870_newResolver*)resolver;  // src: GUESS (low)
             if (newResolver != oldResolver) {
                 if (newResolver) {
-                    volatile long* rc = (volatile long*)&newResolver->unk10;  // src: GUESS (low)
+                    volatile long* rc = (volatile long*)&newResolver->refCount;  // src: GUESS (low)
                     long rcCur = *rc, rcPrev;  // src: GUESS (low)
                     do {
                         rcPrev = rcCur;
@@ -152,8 +152,8 @@ extern "C" unsigned sub_140fd4870(BSResourceLoaderContext* table /* src: GUESS (
             if (pendingNode >= poolBase && pendingNode < poolBase + 0x4000) {
                 BSFixedString_Release((void*)(pendingNode + 8));
                 unsigned retries = 0;  // src: GUESS (low)
-                unsigned long long slot = poolBase + 8ull * (unsigned)_InterlockedExchangeAdd((volatile long*)&((Struct_140fd4870_poolBase_2*)poolBase)->unk6000[0], 1);
-                while (_InterlockedCompareExchange64((volatile long long*)&((Struct_140fd4870_poolBase*)slot)->unk4000[0], pendingNode, 0)) {
+                unsigned long long slot = poolBase + 8ull * (unsigned)_InterlockedExchangeAdd((volatile long*)&((Struct_140fd4870_poolBase_2*)poolBase)->writeIndex[0], 1);
+                while (_InterlockedCompareExchange64((volatile long long*)&((Struct_140fd4870_poolBase*)slot)->freeSlots[0], pendingNode, 0)) {
                     unsigned sleepMs;  // src: GUESS (low)
                     if (retries >= 0x2710) {
                         sleepMs = 1;
@@ -169,7 +169,7 @@ extern "C" unsigned sub_140fd4870(BSResourceLoaderContext* table /* src: GUESS (
     }
     if (!key && resolver->DoGetName(resolvedOut))
         key = resolvedOut[0];
-    BSTextureDB_DBTraits_Create((void**)&resolver, key, outCtx, &entry->unk28);  // src: GUESS (low)
+    BSTextureDB_DBTraits_Create((void**)&resolver, key, outCtx, &entry->texture);  // src: GUESS (low)
     {
         // Publish the new state bits; the state depends on which path was taken.
         unsigned newBits = 0x38000000u;  // src: GUESS (low)

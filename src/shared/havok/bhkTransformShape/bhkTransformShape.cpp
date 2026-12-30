@@ -31,7 +31,7 @@ namespace {
 // Struct_1410b3fa0_scaleSource_b: the fields this code uses; src: SHAPE (1 accesses, class not known)
 struct Struct_1410b3fa0_scaleSource_b {
     unsigned char _pad_0[0x10];
-    char* unk10;  // 10
+    char* referencedObject;  // 10  src: GUESS (low)
 };
 }
 
@@ -93,7 +93,7 @@ namespace {
 // Struct_1410b3fa0_xform: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_1410b3fa0_xform {
     unsigned char _pad_0[0x8];
-    char* unk08;  // 08
+    char* childShape;  // 08  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_1410b3fa0_xform) == 0x10, "Struct_1410b3fa0_xform layout");
 }
@@ -102,7 +102,7 @@ namespace {
 // Struct_1410b3fa0_scaleSource: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_1410b3fa0_scaleSource {
     unsigned char _pad_0[0x68];
-    float unk68;  // 68
+    float scale;  // 68  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_1410b3fa0_scaleSource) == 0x6C, "Struct_1410b3fa0_scaleSource layout");
 }
@@ -724,10 +724,10 @@ long long bhkTransformShape::CopyMembers(bhkTransformShape* extra /* src: GUESS 
     SKD_FN(1410b3fa0);
     char shapeData;  // src: GUESS (low)  out-param of Unk_2F, address taken
     __m128* xform = (__m128*)this->CreateCinfo((bool*)&shapeData);  // src: GUESS (medium)
-    Struct_1410b3fa0_childShape* childShape = (Struct_1410b3fa0_childShape*)((Struct_1410b3fa0_xform*)xform)->unk08;  // src: GUESS (medium)
+    Struct_1410b3fa0_childShape* childShape = (Struct_1410b3fa0_childShape*)((Struct_1410b3fa0_xform*)xform)->childShape;  // src: GUESS (medium)
     if (childShape)
         childShape = (Struct_1410b3fa0_childShape*)childShape->next;
-    float scale = ((Struct_1410b3fa0_scaleSource*)scaleSource)->unk68;  // src: GUESS (medium)
+    float scale = ((Struct_1410b3fa0_scaleSource*)scaleSource)->scale;  // src: GUESS (medium)
     __m128 scaleVec = _mm_set_ss(scale);  // src: GUESS (medium)
     __m128 scaleBroadcast = _mm_shuffle_ps(scaleVec, scaleVec, 0);  // src: GUESS (medium)
     if (scale != 1.0f) {
@@ -739,8 +739,8 @@ long long bhkTransformShape::CopyMembers(bhkTransformShape* extra /* src: GUESS 
     return bhkShape_CopyMembers(this, extra, scaleSource);
 LABEL_7:
     // Replace the cached child with the one returned by vslot 0xB8.
-    ((Struct_1410b3fa0_xform*)xform)->unk08 =
-        ((Struct_1410b3fa0_scaleSource_b*)(((NiObject*)childShape)->CreateClone(scaleSource)))->unk10;
+    ((Struct_1410b3fa0_xform*)xform)->childShape =
+        ((Struct_1410b3fa0_scaleSource_b*)(((NiObject*)childShape)->CreateClone(scaleSource)))->referencedObject;
     return bhkShape_CopyMembers(this, extra, scaleSource);
 }
 

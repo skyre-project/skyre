@@ -6,7 +6,7 @@ namespace {
 // Struct_14020af60_entries: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_14020af60_entries {
     unsigned char _pad_0[0x10];
-    long long unk10;  // 10
+    long long handle;  // 10  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_14020af60_entries) == 0x18, "Struct_14020af60_entries layout");
 }
@@ -36,9 +36,9 @@ extern "C" void sub_14020af60(Struct_14020af60_self* self /* src: GUESS (medium)
                 do {
                     --count;
                     // Each entry is 0x18 bytes; release the 8-byte handle at +0x10 if set.
-                    if (entries->unk10) {
+                    if (entries->handle) {
                         EmptyFunction_0c300();
-                        entries->unk10 = 0;
+                        entries->handle = 0;
                     }
                     ++entries;
                 } while (count);

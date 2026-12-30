@@ -13,7 +13,7 @@ namespace {
 // Struct_1411cc740_unk38: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_1411cc740_unk38 {
     unsigned char _pad_0[0x4];
-    float unk04;  // 04
+    float y;  // 04  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_1411cc740_unk38) == 0x8, "Struct_1411cc740_unk38 layout");
 }
@@ -21,9 +21,9 @@ static_assert(sizeof(Struct_1411cc740_unk38) == 0x8, "Struct_1411cc740_unk38 lay
 namespace {
 // Struct_1411cc740_center: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
 struct Struct_1411cc740_center {
-    float unk00;                        // 00
-    float unk04;                        // 04
-    int unk08;                          // 08
+    float x;                        // 00  src: GUESS (medium)
+    float y;                        // 04  src: GUESS (medium)
+    int z;                          // 08  src: GUESS (medium)
     unsigned char _pad_C[0x4];
 };
 static_assert(sizeof(Struct_1411cc740_center) == 0x10, "Struct_1411cc740_center layout");
@@ -58,12 +58,12 @@ bool CheckParameterReachedFunctor::IsEndReached(Struct_1411cc740* ctx /* src: GU
         Struct_1411cc740_center* center = (Struct_1411cc740_center*)ctx->unk38;  // src: GUESS (low)
         MovementAgentPathFollowerStandard* handle = (MovementAgentPathFollowerStandard*)ctx->path;  // src: GUESS (low)
         float probe[3];  // src: GUESS (medium)
-        probe[0] = center->unk00;
-        probe[1] = center->unk04;
-        *(int*)&probe[2] = center->unk08;
+        probe[0] = center->x;
+        probe[1] = center->y;
+        *(int*)&probe[2] = center->z;
         // SampleAtParam (MovementAgentPathFollowerStandard): samples the probe at the current parameter
         BSPathingSolution_ComputeLocationFromParameter(handle, this->parameter, probe);  // retail: movss xmm1,[rsi+8] (rsi = (char*)this)
-        float dy = probe[1] - ((Struct_1411cc740_unk38*)ctx->unk38)->unk04;  // src: GUESS (medium)
+        float dy = probe[1] - ((Struct_1411cc740_unk38*)ctx->unk38)->y;  // src: GUESS (medium)
         float dx = probe[0] - *(float*)ctx->unk38;  // src: GUESS (medium)
         return !((dy * dy + dx * dx) >= 1.0f);
     }

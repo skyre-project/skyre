@@ -6,7 +6,7 @@ namespace {
 // Struct_141425da0_owner: the part of the owner object this function reads; src: SHAPE (unk<offset>)
 struct Struct_141425da0_owner {
     unsigned char _pad_0[0x23028];
-    char* unk23028;  // 23028  // src: GUESS (confidence: medium) (text block of the owner; the text is at +0x2B8)
+    char* callback;  // 23028  // src: GUESS (confidence: medium) (text block of the owner; the text is at +0x2B8); name src: GUESS (medium)
 };
 static_assert(sizeof(Struct_141425da0_owner) == 0x23030, "Struct_141425da0_owner layout");
 }
@@ -20,7 +20,7 @@ extern "C" const char* sub_141425da0(Struct_141425da0_owner* owner /* src: GUESS
         return str_PossibleCausesMissingRequestParameters;
     if (code == 0x191)
         return str_PossibleCausesAccountIsDisabledPassword;
-    char* text = owner->unk23028;
+    char* text = owner->callback;
     if (text)
         return text + 0x2B8;
     return bnet_Request_GetDefaultErrorMessage(owner, code);

@@ -9,9 +9,9 @@
 namespace {
 // Struct_140cfda50_buf: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_140cfda50_buf {
-    unsigned long long unk00;           // 00
-    int unk08;                          // 08
-    unsigned char unk0C[0x4];           // 0C  src: SHAPE (embedded object: address only)
+    unsigned long long sizeAndFlags;           // 00  src: GUESS (medium)
+    int refCount;                          // 08  src: GUESS (medium)
+    unsigned char chars[0x4];           // 0C  src: SHAPE (embedded object: address only); name src: GUESS (medium)
 };
 static_assert(sizeof(Struct_140cfda50_buf) == 0x10, "Struct_140cfda50_buf layout");
 }
@@ -27,9 +27,9 @@ extern "C" char* sub_140cfda50(Struct_140cfe3d0* unused, GMemoryHeap* alloc, u64
     } else {
         buf = (Struct_140cfda50_buf*)(char*)alloc->vtbl->Alloc_A(alloc, len + 0x10, 0);
         ((char*)buf)[len + 0xc] = 0;
-        buf->unk08 = 1;
-        buf->unk00 = len | flags;
+        buf->refCount = 1;
+        buf->sizeAndFlags = len | flags;
     }
-    crt_memcpy(&buf->unk0C, src, n);  // src: GUESS (low)
+    crt_memcpy(&buf->chars, src, n);  // src: GUESS (low)
     return (char*)buf;  // src: GUESS (low)
 }

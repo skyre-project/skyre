@@ -9,7 +9,7 @@ namespace {
 // Struct_140e58b70_t110: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_140e58b70_t110 {
     unsigned char _pad_0[0x38];
-    unsigned long long unk38;  // 38
+    unsigned long long childCount;  // 38  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_140e58b70_t110) == 0x40, "Struct_140e58b70_t110 layout");
 }
@@ -18,9 +18,9 @@ namespace {
 // Struct_140e58b70_self_2: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_140e58b70_self_2 {
     unsigned char _pad_0[0xC8];
-    void* unkC8;  // C8
+    void* swdStats;  // C8  src: GUESS (low)
     unsigned char _pad_D0[0x38];
-    void* unk108;  // 108
+    void* memoryRoot;  // 108  src: GUESS (low)
 };
 static_assert(sizeof(Struct_140e58b70_self_2) == 0x110, "Struct_140e58b70_self_2 layout");
 }
@@ -205,13 +205,13 @@ extern "C" void* sub_140e58b70(GFxAmpProfileFrame* self /* src: GUESS (high) */,
         }
     }
 
-    SubItem60* sC8 = (SubItem60*)(((Struct_140e58b70_self_2*)self)->unkC8);  // src: GUESS (low)
+    SubItem60* sC8 = (SubItem60*)(((Struct_140e58b70_self_2*)self)->swdStats);  // src: GUESS (low)
     for (uint64_t i = 0; i < sC8->count; ++i) {
         sC8->data[i].val32 *= scale;
         sC8->data[i].val64 *= scale;
     }
 
-    SubTree* t108 = (SubTree*)(((Struct_140e58b70_self_2*)self)->unk108);  // src: GUESS (low)
+    SubTree* t108 = (SubTree*)(((Struct_140e58b70_self_2*)self)->memoryRoot);  // src: GUESS (low)
     t108->val18 *= scale;
     for (uint64_t i = 0; i < t108->count; ++i) {
         GFxAmpMemItem_multiply(t108->items[i], scale);
@@ -219,13 +219,13 @@ extern "C" void* sub_140e58b70(GFxAmpProfileFrame* self /* src: GUESS (high) */,
 
     GFxAmpMemItem* t110 = self->MemoryByStatId;  // src: GUESS (low)
     t110->Value *= scale;
-    for (uint64_t i = 0; i < (((Struct_140e58b70_t110*)t110)->unk38); ++i) {
+    for (uint64_t i = 0; i < (((Struct_140e58b70_t110*)t110)->childCount); ++i) {
         GFxAmpMemItem_multiply((*(void***)&t110->Children)[i], scale);
     }
 
     GFxAmpMemItem* t118 = self->Images;  // src: GUESS (low)
     t118->Value *= scale;
-    for (uint64_t i = 0; i < (((Struct_140e58b70_t110*)t118)->unk38); ++i) {
+    for (uint64_t i = 0; i < (((Struct_140e58b70_t110*)t118)->childCount); ++i) {
         GFxAmpMemItem_multiply((*(void***)&t118->Children)[i], scale);
     }
 

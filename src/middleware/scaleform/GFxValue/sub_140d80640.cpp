@@ -8,7 +8,7 @@ namespace {
 // Struct_140d80640_p: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_140d80640_p {
     unsigned char _pad_0[0x178];
-    unsigned char unk178[0x8];  // 178  src: SHAPE (embedded object: address only)
+    unsigned char lock[0x8];  // 178  src: SHAPE (embedded object: address only); name src: GUESS (medium)
 };
 static_assert(sizeof(Struct_140d80640_p) == 0x180, "Struct_140d80640_p layout");
 }
@@ -37,14 +37,14 @@ extern "C" __declspec(dllimport) void LeaveCriticalSection(void*);
 
 extern "C" char sub_140d80640(GVClass_141a2ddb8* self, GFxTimelineDef__Frame* out, int idx) {
     Struct_140d80640* p = (Struct_140d80640*)self->loadTaskData;
-    EnterCriticalSection(((Struct_140d80640_p*)p)->unk178);
+    EnterCriticalSection(((Struct_140d80640_p*)p)->lock);
     if ((unsigned long long)(unsigned int)idx < p->unk1C0) {
         Struct_140d80640_e* e = &((Struct_140d80640_e*)p->unk1B8)[(long long)idx];
         *(unsigned long long*)&out->pTagPtrList = e->pTagPtrList;
         out->TagCount = e->tagCount;
-        LeaveCriticalSection(((Struct_140d80640_p*)p)->unk178);
+        LeaveCriticalSection(((Struct_140d80640_p*)p)->lock);
         return 1;
     }
-    LeaveCriticalSection(((Struct_140d80640_p*)p)->unk178);
+    LeaveCriticalSection(((Struct_140d80640_p*)p)->lock);
     return 0;
 }

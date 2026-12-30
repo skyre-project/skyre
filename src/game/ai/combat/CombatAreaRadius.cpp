@@ -82,7 +82,7 @@ namespace {
 // Struct_1408100b0_threadLocal: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_1408100b0_threadLocal {
     unsigned char _pad_0[0x2A08];
-    int unk2A08;  // 2A08
+    int initThreadEpoch;  // 2A08  src: GUESS (medium)
     unsigned char _pad_2A0C[0x4];
 };
 static_assert(sizeof(Struct_1408100b0_threadLocal) == 0x2A10, "Struct_1408100b0_threadLocal layout");
@@ -260,7 +260,7 @@ unsigned CombatAreaRadius::GetObjectType_1408100b0() {
     char* teb = (char*)__readgsqword(0x58);  // src: GUESS (medium) (gs:0x58 is the TLS slot array)
     Struct_1408100b0_threadLocal* threadLocal = (Struct_1408100b0_threadLocal*)*(char**)(teb + (unsigned long long)g_tls_index * 8);  // src: GUESS (medium) (per-thread block indexed by TLS slot)
     // Fast path: this thread's generation already covers the cached value.
-    if (CombatAreaRadius_GetObjectType_100b0_guard <= threadLocal->unk2A08)
+    if (CombatAreaRadius_GetObjectType_100b0_guard <= threadLocal->initThreadEpoch)
         return CombatAreaRadius_GetObjectType_100b0_static_int;
     try {
         crt_Init_thread_header(&CombatAreaRadius_GetObjectType_100b0_guard);

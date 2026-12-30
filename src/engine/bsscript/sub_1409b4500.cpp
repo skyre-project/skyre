@@ -9,7 +9,7 @@ namespace {
 // Struct_1409b4500_innerRec: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_1409b4500_innerRec {
     unsigned char _pad_0[0x8];
-    unsigned char unk08[0x8];  // 08  src: SHAPE (embedded object: address only)
+    unsigned char primaryName[0x8];  // 08  src: SHAPE (embedded object: address only); name src: GUESS (low)
 };
 static_assert(sizeof(Struct_1409b4500_innerRec) == 0x10, "Struct_1409b4500_innerRec layout");
 }
@@ -33,11 +33,11 @@ namespace {
 // Struct_1409b4500_record1: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_1409b4500_record1 {
     unsigned char _pad_0[0x54];
-    unsigned int unk54;  // 54
+    unsigned int capacity;  // 54  src: GUESS (medium)
     unsigned char _pad_58[0x8];
-    void* unk60;  // 60
+    void* sentinel;  // 60  src: GUESS (medium)
     unsigned char _pad_68[0x8];
-    void* unk70;  // 70
+    void* entries;  // 70  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_1409b4500_record1) == 0x78, "Struct_1409b4500_record1 layout");
 }
@@ -129,10 +129,10 @@ after_first:
         unsigned hash2;  // src: GUESS (medium)
         BSCRC32_CRC_4Bytes(&hash2, key2);
         Struct_1409b4500_record1* record1 = (Struct_1409b4500_record1*)ref1.p;  // src: GUESS (medium)
-        Entry* table2 = (Entry*)record1->unk70;  // src: GUESS (medium)
+        Entry* table2 = (Entry*)record1->entries;  // src: GUESS (medium)
         if (table2) {
-            Entry* node = table2 + (hash2 & (record1->unk54 - 1));  // src: GUESS (medium)
-            for (bool atEnd = (node->next == nullptr); !atEnd; atEnd = (node == (Entry*)record1->unk60)) {  // src: GUESS (medium)
+            Entry* node = table2 + (hash2 & (record1->capacity - 1));  // src: GUESS (medium)
+            for (bool atEnd = (node->next == nullptr); !atEnd; atEnd = (node == (Entry*)record1->sentinel)) {  // src: GUESS (medium)
                 if (node->key == key2) {
                     Struct_1409b4500_value* value = (Struct_1409b4500_value*)node->val;  // src: GUESS (medium)
                     if (value) {
@@ -142,7 +142,7 @@ after_first:
                         Struct_1409b4500_innerRec* innerRec = (Struct_1409b4500_innerRec*)value->innerRec;  // src: GUESS (medium)
                         if (innerRec) {
                             ok = 1;
-                            src1 = (char**)&innerRec->unk08;
+                            src1 = (char**)&innerRec->primaryName;
                             goto do_copy;
                         }
                     }

@@ -8,7 +8,7 @@ namespace {
 // Struct_14019b2d0_entry: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_14019b2d0_entry {
     unsigned char _pad_0[0x18];
-    int unk18;  // 18
+    int pendingCount;  // 18  src: GUESS (medium)
     unsigned char _pad_1C[0x4];
 };
 static_assert(sizeof(Struct_14019b2d0_entry) == 0x20, "Struct_14019b2d0_entry layout");
@@ -17,8 +17,8 @@ static_assert(sizeof(Struct_14019b2d0_entry) == 0x20, "Struct_14019b2d0_entry la
 namespace {
 // Struct_14019b2d0_table: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
 struct Struct_14019b2d0_table {
-    unsigned int unk00;                 // 00
-    unsigned int unk04;                 // 04
+    unsigned int count;                 // 00  src: GUESS (medium)
+    unsigned int tlsIndex;                 // 04  src: GUESS (medium)
     void* entryArray;                        // 08  src: GUESS (low)
 };
 static_assert(sizeof(Struct_14019b2d0_table) == 0x10, "Struct_14019b2d0_table layout");
@@ -33,10 +33,10 @@ extern "C" BOOL sub_14019b2d0(Struct_14019b2d0_table* table /* src: GUESS (mediu
     unsigned i;  // src: GUESS (high)
     Struct_14019b2d0_entry* entry;  // src: GUESS (medium)
     long long entryArray;  // src: GUESS (medium)
-    for (i = 0; i < table->unk00; ++i) {
+    for (i = 0; i < table->count; ++i) {
         entry = (Struct_14019b2d0_entry*)*(long long*)((char*)table->entryArray + 0x10 * i + 8);
         if (entry) {
-            while (entry->unk18)
+            while (entry->pendingCount)
                 PrunePendingNodeList((long long*)entry);
             operator_delete_sized(entry, 0x28);  // retail frees (p, size); this was sub_1415a743c() with no arguments
         }
@@ -46,5 +46,5 @@ extern "C" BOOL sub_14019b2d0(Struct_14019b2d0_table* table /* src: GUESS (mediu
     if (MemoryManager_Instance_uiinitFence != 2)
         MemoryManager_Instance_cbuffer.OneTimeInit(&MemoryManager_Instance_uiinitFence);
     MemoryManager_Instance_cbuffer.Deallocate((void*)entryArray, false);
-    return TlsFree(table->unk04);
+    return TlsFree(table->tlsIndex);
 }

@@ -6,7 +6,7 @@
 namespace {
 // Struct_14148c050_srcVec: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
 struct Struct_14148c050_srcVec {
-    unsigned int unk00;  // 00
+    unsigned int count;  // 00  src: GUESS (medium)
     unsigned char _pad_4[0x4];
     char* items;  // 08  src: GUESS (low)
 };
@@ -28,7 +28,7 @@ extern "C" long long sub_14148c050(Struct_14148c050_srcVec* srcVec /* src: GUESS
     volatile int** dstSlot;  // src: GUESS (medium)
     volatile int* oldPtr;  // src: GUESS (medium)
 
-    srcCount = srcVec->unk00;
+    srcCount = srcVec->count;
     idx = 0;
     // Source is empty: release every destination entry, then clear the size.
     if (!srcCount) {
@@ -77,7 +77,7 @@ L17:
 L19:
     dstVec->count = srcCount;
 L20:
-    retVal = srcVec->unk00;
+    retVal = srcVec->count;
     // Inline storage holds one element; larger arrays store a data pointer at +8.
     if ((unsigned int)retVal <= 1)
         srcItems = (char*)&srcVec->items;
@@ -96,7 +96,7 @@ L20:
                 BSScript_BoundScript_DecRef((int*)oldPtr);
             }
             idx = (unsigned int)(idx + 1);
-        } while ((unsigned int)idx < srcVec->unk00);
+        } while ((unsigned int)idx < srcVec->count);
     }
     return retVal;
 }

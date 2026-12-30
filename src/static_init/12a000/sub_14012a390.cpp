@@ -6,11 +6,11 @@
 namespace {
 // Struct_14012a390_e: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_14012a390_e {
-    int unk00;                          // 00
+    int eventID;                          // 00  src: GUESS (medium)
     unsigned char _pad_4[0x3C];
-    void* unk40;                        // 40
+    void* handler;                        // 40  src: GUESS (medium)
     unsigned char _pad_48[0x10];
-    void* unk58;                        // 58
+    void* next;                        // 58  src: GUESS (low)
 };
 static_assert(sizeof(Struct_14012a390_e) == 0x60, "Struct_14012a390_e layout");
 }
@@ -48,13 +48,13 @@ extern "C" unsigned char sub_14012a390(int id, void* arg, int flags) {
     if (g_TESFileContainer_KillAll_BSTArrayBase) {
         do {
             Struct_14012a390_e* e = (Struct_14012a390_e*)((char**)g_pEntry_3)[i];
-            if (id == e->unk00) {
-                void** o = (void**)e->unk40;
+            if (id == e->eventID) {
+                void** o = (void**)e->handler;
                 if (o) {
                     int tmp = flags;
                     ((void (*)(void*, int*, void*, int*))((*(void***)o)[2]))(o, &id, arg, &tmp);
                 }
-                if (e->unk58) BSPlatform_DispatchEventToHandlers(e->unk58, id, arg, flags);
+                if (e->next) BSPlatform_DispatchEventToHandlers(e->next, id, arg, flags);
                 hit = 1;
             }
             ++i;

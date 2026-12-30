@@ -97,10 +97,10 @@ struct Struct_14135c940_vtbl {
 struct Struct_14135c940_self {
     Struct_14135c940_vtbl* vtbl;  // 00
     unsigned char _pad_8[0x23020];
-    Struct_14135c940_pending* pending;  // 23028  // src: GUESS (confidence: medium)
+    Struct_14135c940_pending* callback;  // 23028  // src: GUESS (confidence: medium)
 };
 static_assert(sizeof(Struct_14135c940_self) == 0x23030, "Struct_14135c940_self layout");
-static_assert(offsetof(Struct_14135c940_self, pending) == 0x23028, "pending");
+static_assert(offsetof(Struct_14135c940_self, callback) == 0x23028, "pending");
 }  // namespace
 
 extern "C" long long JSONParser_ProcessStringToken_5ce50(Struct_14135c940_self* self, Struct_14135c940_response* response);  // 14135ce50
@@ -195,7 +195,7 @@ extern "C" Struct_14135c940_out* sub_14135c940(Struct_14135c940_self* self /* sr
     }
 
     // Give the status to the pending request, freeing what it held before.
-    Struct_14135c940_pending* pending = self->pending;
+    Struct_14135c940_pending* pending = self->callback;
     void* (*oldDeleter)(void*) = pending->deleter;
     pending->deleter = bnet_Mods_DeleteUploadStatusResponse_5c0a0;
     void* oldData = pending->data;
@@ -203,9 +203,9 @@ extern "C" Struct_14135c940_out* sub_14135c940(Struct_14135c940_self* self /* sr
     if (oldDeleter)
         oldDeleter(oldData);
     pending->unk4C8 = true;
-    self->pending->unk90 = code;
-    Struct_14135c940_pending* handedOut = self->pending;
-    self->pending = nullptr;
+    self->callback->unk90 = code;
+    Struct_14135c940_pending* handedOut = self->callback;
+    self->callback = nullptr;
     out->pending = handedOut;
     out->release = bnet_DeleteObject_09e30;
     if (oldDeleter)

@@ -9,7 +9,7 @@ namespace {
 struct Struct_141437200_a1 {
     void* unk00;  // 00
     unsigned char _pad_8[0x21FB0];
-    unsigned char unk21FB8[0x8];  // 21FB8  src: SHAPE (embedded object: address only)
+    unsigned char jsonWriter[0x8];  // 21FB8  src: SHAPE (embedded object: address only); name src: GUESS (medium)
 };
 static_assert(sizeof(Struct_141437200_a1) == 0x21FC0, "Struct_141437200_a1 layout");
 }
@@ -49,10 +49,10 @@ extern "C" char* sub_141437200(Struct_141437200_a1* self, void** session /* src:
     sub_1413d70d0((char*)self, t1);
     ((char*)self)[0x23040] = 1;
     bnet_Request_AddHeader_d4890((char*)self, options);
-    JsonWriter_BeginObject((char*)&self->unk21FB8);
+    JsonWriter_BeginObject((char*)&self->jsonWriter);
     void* v = bnet_User_GetText_Locked_05590(*gameSession);
-    JsonWriter_WriteTextMember(&self->unk21FB8, str_targetSessionToken, v);
-    JsonWriter_EndObject((Q*)&self->unk21FB8);
+    JsonWriter_WriteTextMember(&self->jsonWriter, str_targetSessionToken, v);
+    JsonWriter_EndObject((Q*)&self->jsonWriter);
 
     CtrlBlk* c = (CtrlBlk*)session[1];
     if (c) {

@@ -39,14 +39,14 @@ namespace {
 // Struct_140f92c10_mem: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_140f92c10_mem {
     unsigned long long count;           // 00  src: GUESS (low)
-    unsigned char unk08[0x8];           // 08  src: SHAPE (embedded object: address only)
+    unsigned char keys[0x8];           // 08  src: SHAPE (embedded object: address only); name src: GUESS (medium)
 };
 static_assert(sizeof(Struct_140f92c10_mem) == 0x10, "Struct_140f92c10_mem layout");
 }
 namespace {
 // Struct_140f92c10_vec: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_140f92c10_vec {
-    void* unk00;  // 00
+    void* keys;  // 00  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_140f92c10_vec) == 0x8, "Struct_140f92c10_vec layout");
 }
@@ -118,7 +118,7 @@ unsigned long long* NiStepFloatKey::CreateArray(unsigned int count /* src: GUESS
 char NiStepFloatKey::Insert(float value /* src: GUESS (medium) */, void* vec__p, unsigned int* count /* src: GUESS (medium) */) {
     SKD_FN(140f92c10);
     Struct_140f92c10_vec* vec /* src: GUESS (medium) */ = (Struct_140f92c10_vec*)vec__p;
-    char* data = (char*)vec->unk00;  // src: GUESS (medium)
+    char* data = (char*)vec->keys;  // src: GUESS (medium)
     char* newData = nullptr;  // src: GUESS (medium)
     unsigned int index = 0;  // src: GUESS (medium)
     // binary-search the sorted position; bail out if the pair is rejected
@@ -137,7 +137,7 @@ char NiStepFloatKey::Insert(float value /* src: GUESS (medium) */, void* vec__p,
     Struct_140f92c10_mem* mem = (Struct_140f92c10_mem*)MemoryManager_Allocate_size_align_aligned(&MemoryManager_Instance_cbuffer, allocSize, 0, false);  // src: GUESS (medium)
     if (mem) {
         mem->count = newCount;
-        newData = (char*)&mem->unk08;
+        newData = (char*)&mem->keys;
         EHVectorConstructorIterator(newData, 8, newCount, sub_140f92e10, EmptyFunction_92e20);
     }
     // copy the elements before the insertion point
@@ -158,6 +158,6 @@ char NiStepFloatKey::Insert(float value /* src: GUESS (medium) */, void* vec__p,
         operator_delete_array_sized(
             data - 8, 8ULL * *(unsigned long long*)(data - 8) + 8);
     }
-    vec->unk00 = newData;
+    vec->keys = newData;
     return 1;
 }

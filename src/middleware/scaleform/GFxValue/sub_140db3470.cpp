@@ -7,7 +7,7 @@ namespace {
 // Struct_140db3470_o: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_140db3470_o {
     unsigned char _pad_0[0x10];
-    int unk10;  // 10
+    int refCount;  // 10  src: GUESS (medium)
     unsigned char _pad_14[0x4];
 };
 static_assert(sizeof(Struct_140db3470_o) == 0x18, "Struct_140db3470_o layout");
@@ -17,7 +17,7 @@ namespace {
 // Struct_140db3470_self: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
 struct Struct_140db3470_self {
     unsigned char _pad_0[0x68];
-    void* unk68;  // 68
+    void* stringNode;  // 68  src: GUESS (medium)
     unsigned char _pad_70[0x38];
     void* unkA8;  // A8
 };
@@ -36,8 +36,8 @@ extern "C" void sub_140db3470(Struct_140db3470_self* finalizedObject /* src: GUE
         s = GMemory_pGlobalHeap;
         s->vtbl->Free(s, self->unkA8);
     }
-    Struct_140db3470_o* o = (Struct_140db3470_o*)self->unk68;
-    if (--o->unk10 == 0)
+    Struct_140db3470_o* o = (Struct_140db3470_o*)self->stringNode;
+    if (--o->refCount == 0)
         GASStringNode_ReleaseNode(o);
     GASObject_Finalize_GC(self);
 }

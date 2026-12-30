@@ -12,10 +12,10 @@ extern "C" char* sub_1413ccb10(Struct_14134b620* self, char flags) {
     typedef void (*Fn1)(void*);
     typedef void (*Fn2)(void*, unsigned int);
     self->unk00 = bnet_Entitlements_ListRequest_Base_vftable;
-    Fn1 destroyFn = *(Fn1*)&self->releaseFunction;
+    Fn1 destroyFn = *(Fn1*)&self->callbackDeleter;
     if (destroyFn)
-        destroyFn(self->ownedResource);
-    self->ownedResource = 0;
+        destroyFn(self->callback);
+    self->callback = 0;
     bnet_TextBuffers_Clear((void**)&self->textBuffers);
     bnet_Request_dtor_283c0((char*)self);
     if (flags & 1)

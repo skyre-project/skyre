@@ -7,7 +7,7 @@ namespace {
 // Struct_1403b6080_entries_2: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_1403b6080_entries_2 {
     unsigned char _pad_0[0x8];
-    unsigned char unk08[0x8];  // 08  src: SHAPE (embedded object: address only)
+    unsigned char payload[0x8];  // 08  src: SHAPE (embedded object: address only); name src: GUESS (low)
 };
 static_assert(sizeof(Struct_1403b6080_entries_2) == 0x10, "Struct_1403b6080_entries_2 layout");
 }
@@ -16,7 +16,7 @@ namespace {
 // Struct_1403b6080_entries: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_1403b6080_entries {
     unsigned char _pad_0[0x10];
-    long long unk10;  // 10
+    long long next;  // 10  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_1403b6080_entries) == 0x18, "Struct_1403b6080_entries layout");
 }
@@ -46,9 +46,9 @@ extern "C" void sub_1403b6080(Struct_1403b6080_self* self) {
             do {
                 remaining = remaining - 1;
                 // +0x10 nonzero marks a live entry that owns a sub-object to destroy
-                if (entries->unk10 != 0) {
-                    EmptyFunction_b6410(entries, ((Struct_1403b6080_entries_2*)entries)->unk08);
-                    entries->unk10 = 0;
+                if (entries->next != 0) {
+                    EmptyFunction_b6410(entries, ((Struct_1403b6080_entries_2*)entries)->payload);
+                    entries->next = 0;
                 }
                 ++entries;
             } while (remaining != 0);

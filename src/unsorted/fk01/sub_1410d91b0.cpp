@@ -6,7 +6,7 @@ namespace {
 // Struct_1410d91b0_data_ptr: the fields this code uses; src: SHAPE (1 accesses, class not known)
 struct Struct_1410d91b0_data_ptr {
     unsigned char _pad_0[0x60];
-    char* unk60;  // 60
+    char* shapePair;  // 60  src: GUESS (medium)
 };
 }
 
@@ -14,7 +14,7 @@ namespace {
 // Struct_1410d91b0_c1: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_1410d91b0_c1 {
     unsigned char _pad_0[0xFC];
-    unsigned short unkFC;  // FC
+    unsigned short layerIndex;  // FC  src: GUESS (low)
     unsigned char _pad_FE[0x2];
 };
 static_assert(sizeof(Struct_1410d91b0_c1) == 0x100, "Struct_1410d91b0_c1 layout");
@@ -52,11 +52,11 @@ struct FlagTable {
 extern "C" void sub_1410d91b0(Array24* entryList /* src: GUESS (medium) */, int32_t* startIdx /* src: GUESS (medium) */, const FlagTable* flagInfo /* src: GUESS (medium) */) {
     for (int32_t i = *startIdx; i < entryList->size; ++i) {
         const uint8_t* flags = flagInfo->flags;
-        Struct_1410d91b0_p* p = (Struct_1410d91b0_p*)((Struct_1410d91b0_data_ptr*)entryList->data[i].ptr)->unk60;
+        Struct_1410d91b0_p* p = (Struct_1410d91b0_p*)((Struct_1410d91b0_data_ptr*)entryList->data[i].ptr)->shapePair;
         Struct_1410d91b0_c1* shapeA = (Struct_1410d91b0_c1*)p->shapeA;
-        if (flags[shapeA->unkFC] == 0x10) {
+        if (flags[shapeA->layerIndex] == 0x10) {
             Struct_1410d91b0_c1* shapeB = (Struct_1410d91b0_c1*)p->shapeB;
-            if (flags[shapeB->unkFC] == 0x10) {
+            if (flags[shapeB->layerIndex] == 0x10) {
                 int32_t idx = (*startIdx)++;
                 Elem24* base = entryList->data;
                 Elem24 tmp = base[idx];

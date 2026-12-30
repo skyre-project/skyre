@@ -33,7 +33,7 @@ namespace {
 // Struct_1401f0510_record: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_1401f0510_record {
     unsigned char _pad_0[0xC];
-    unsigned char unk0C[0x4];  // 0C  src: SHAPE (embedded object: address only)
+    unsigned char combatReaction[0x4];  // 0C  src: SHAPE (embedded object: address only); name src: GUESS (low)
 };
 static_assert(sizeof(Struct_1401f0510_record) == 0x10, "Struct_1401f0510_record layout");
 }
@@ -96,8 +96,8 @@ extern "C" void* MemoryManager_Allocate_size_align_aligned(MemoryManager* memory
 namespace {
 // Struct_1401f0510_node: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
 struct Struct_1401f0510_node {
-    void* unk00;                        // 00
-    void* unk08;                        // 08
+    void* reaction;                        // 00  src: GUESS (medium)
+    void* next;                        // 08  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_1401f0510_node) == 0x10, "Struct_1401f0510_node layout");
 }
@@ -275,12 +275,12 @@ void TESReactionForm::SaveGame(char* apSaveGameBuffer /* name src: FO4_PDB */) {
         int recordCount = 0;  // src: GUESS (medium)
         unsigned int flags = BGSSaveGameBuffer_StartVariableSizedValue(apSaveGameBuffer);  // src: GUESS (low)
         Struct_1401f0510_node* node = (Struct_1401f0510_node*)&this->reactions;  // src: GUESS (medium)
-        for (; node != 0; node = (Struct_1401f0510_node*)node->unk08) {
-            Struct_1401f0510_record* record = (Struct_1401f0510_record*)node->unk00;  // src: GUESS (medium)
+        for (; node != 0; node = (Struct_1401f0510_node*)node->next) {
+            Struct_1401f0510_record* record = (Struct_1401f0510_record*)node->reaction;  // src: GUESS (medium)
             if (record != 0) {
                 BGSSaveGameBuffer_SaveFormID_39b00(apSaveGameBuffer, ((unsigned long long*)record)[0], 0);
                 BGSSaveGameBuffer_SaveDataEndian(apSaveGameBuffer, (unsigned long long*)record + 1, 4, 4, 0);
-                BGSSaveGameBuffer_SaveDataEndian(apSaveGameBuffer, &record->unk0C, 4, 4, 0);
+                BGSSaveGameBuffer_SaveDataEndian(apSaveGameBuffer, &record->combatReaction, 4, 4, 0);
                 recordCount++;
             }
         }

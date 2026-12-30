@@ -10,7 +10,7 @@ namespace {
 struct Struct_140bae690_c {
     unsigned char _pad_0[0x28];
     char* entA;                        // 28  src: GUESS (low)
-    char* unk30;                        // 30
+    char* entityB;                        // 30  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_140bae690_c) == 0x38, "Struct_140bae690_c layout");
 }
@@ -19,7 +19,7 @@ namespace {
 // Struct_140bae690_entity: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_140bae690_entity {
     unsigned char _pad_0[0x160];
-    unsigned char unk160;  // 160
+    unsigned char motionType;  // 160  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_140bae690_entity) == 0x161, "Struct_140bae690_entity layout");
 }
@@ -61,9 +61,9 @@ extern "C" float sub_140bae690(ArrData* constraints, char* entity, float maxScal
         char* entA = c->entA;
         char* other;
         if (entA == entity) {
-            other = c->unk30;
+            other = c->entityB;
         } else {
-            if (c->unk30 != entity)
+            if (c->entityB != entity)
                 continue;
             other = entA;
         }
@@ -87,14 +87,14 @@ extern "C" float sub_140bae690(ArrData* constraints, char* entity, float maxScal
         Struct_140bae690_c* c = (Struct_140bae690_c*)localArr.data[j];
         char* other = c->entA;
         if (other == entity) {
-            other = c->unk30;
+            other = c->entityB;
         }
         float childVal = sub_140bae690(constraints, other, maxScale);
         sumChild += childVal;
         maxChild = maxss(childVal, maxChild);
     }
 
-    uint8_t motionType = ((Struct_140bae690_entity*)entity)->unk160;
+    uint8_t motionType = ((Struct_140bae690_entity*)entity)->motionType;
     if ((uint8_t)(motionType - 4) > 1u) {
         float inertia[12];
         char* motion = entity + 0x150;

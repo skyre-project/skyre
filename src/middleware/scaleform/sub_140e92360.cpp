@@ -11,14 +11,14 @@ namespace {
 // Struct_140e92360_vertexPage_el: the fields this code uses; src: SHAPE (1 accesses, class not known)
 struct Struct_140e92360_vertexPage_el {
     unsigned char _pad_0[0x4];
-    unsigned char unk04[0x4];  // 04
+    unsigned char y[0x4];  // 04  src: GUESS (medium)
 };
 }
 
 namespace {
 // Struct_140e92360_curIndex_el: the fields this code uses; src: SHAPE (1 accesses, class not known)
 struct Struct_140e92360_curIndex_el {
-    unsigned char unk00[0x40];  // 00
+    unsigned char chain[0x40];  // 00  src: GUESS (medium)
 };
 }
 
@@ -26,15 +26,15 @@ namespace {
 // Struct_140e92360_vi_el: the fields this code uses; src: SHAPE (1 accesses, class not known)
 struct Struct_140e92360_vi_el {
     unsigned char _pad_0[0x4];
-    unsigned int unk04;  // 04
+    unsigned int y;  // 04  src: GUESS (medium)
 };
 }
 
 namespace {
 // Struct_140e92360_rec: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_140e92360_rec {
-    void* unk00;                        // 00
-    unsigned int unk08;                 // 08
+    void* vertexIndices;                        // 00  src: GUESS (medium)
+    unsigned int startY;                 // 08  src: GUESS (low)
     unsigned char _pad_C[0x4];
 };
 static_assert(sizeof(Struct_140e92360_rec) == 0x10, "Struct_140e92360_rec layout");
@@ -70,7 +70,7 @@ extern "C" void sub_140e92360(Struct_140e8db10* self) {
             unsigned vertexIndex = ((unsigned*)((char**)unk108)[(wideReadIndex >> 10)])[wideReadIndex & 0x3FF];
             unsigned long long pageOffset = vertexIndex & 0x3FF;
             char* vertexPage = ((char**)self->vertexPages)[(unsigned long long)(vertexIndex >> 10)];
-            float* py = (float*)&((Struct_140e92360_vertexPage_el*)vertexPage)[pageOffset].unk04[0];
+            float* py = (float*)&((Struct_140e92360_vertexPage_el*)vertexPage)[pageOffset].y[0];
             if (!(*py - previousY > self->unk1C4)) {
                 *py = previousY;
             } else {
@@ -102,10 +102,10 @@ extern "C" void sub_140e92360(Struct_140e8db10* self) {
         do {
             ++index;
             Struct_140e92360_rec* rec = (Struct_140e92360_rec*)&((Struct_140e92360_curIndex_el*)(((char**)self->unkD0)[curIndex >> 6]))[(curIndex & 0x3F)];
-            unsigned* first = (unsigned int*)rec->unk00;
+            unsigned* first = (unsigned int*)rec->vertexIndices;
             unsigned vi = *first;
-            rec->unk08 =
-                *(unsigned*)&((Struct_140e92360_vi_el*)(((char**)self->vertexPages)[(unsigned long long)(vi >> 10)]))[(vi & 0x3FF)].unk04;
+            rec->startY =
+                *(unsigned*)&((Struct_140e92360_vi_el*)(((char**)self->vertexPages)[(unsigned long long)(vi >> 10)]))[(vi & 0x3FF)].y;
             ((char**)self->sortedChains)[curIndex] = (char*)rec;
             curIndex = index;
         } while ((unsigned long long)index < self->chainCount);

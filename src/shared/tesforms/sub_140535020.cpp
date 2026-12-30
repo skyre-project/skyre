@@ -8,7 +8,7 @@ namespace {
 // Struct_140535020_entryArray: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_140535020_entryArray {
     unsigned char _pad_0[0x8];
-    void* unk08;  // 08
+    void* next;  // 08  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_140535020_entryArray) == 0x10, "Struct_140535020_entryArray layout");
 }
@@ -19,7 +19,7 @@ struct Struct_140535020_self {
     unsigned char _pad_0[0x4];
     int entriesLeft;  // 04  src: GUESS (low)
     unsigned char _pad_8[0x4];
-    unsigned int unk0C;  // 0C
+    unsigned int goodIndex;  // 0C  src: GUESS (low)
     unsigned char _pad_10[0x10];
     void* entryArray;  // 20  src: GUESS (low)
 };
@@ -37,9 +37,9 @@ extern "C" void sub_140535020(Struct_140535020_self* self /* src: GUESS (medium)
             do {
                 --entriesLeft;
                 // Release each entry's payload if it was allocated.
-                if (entryArray->unk08) {
+                if (entryArray->next) {
                     EmptyFunction_353c0(entryArray, entryArray);
-                    entryArray->unk08 = 0;
+                    entryArray->next = 0;
                 }
                 ++entryArray;
             } while (entriesLeft);
@@ -51,9 +51,9 @@ extern "C" void sub_140535020(Struct_140535020_self* self /* src: GUESS (medium)
         MemoryManager_Instance_cbuffer.Deallocate(entryArray, false);
         *(unsigned long long*)&self->entriesLeft = 0;
         self->entryArray = 0;
-        self->unk0C = 0;
+        self->goodIndex = 0;
     } else {
         *(unsigned long long*)&self->entriesLeft = 0;
-        self->unk0C = 0;
+        self->goodIndex = 0;
     }
 }

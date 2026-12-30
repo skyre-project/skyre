@@ -9,7 +9,7 @@ namespace {
 // Struct_140ba7830_a4: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_140ba7830_a4 {
     unsigned char _pad_0[0x1A0];
-    unsigned char unk1A0[0x8];  // 1A0  src: SHAPE (embedded object: address only)
+    unsigned char position[0x8];  // 1A0  src: SHAPE (embedded object: address only); name src: GUESS (medium)
 };
 static_assert(sizeof(Struct_140ba7830_a4) == 0x1A8, "Struct_140ba7830_a4 layout");
 }
@@ -18,7 +18,7 @@ namespace {
 // Struct_140ba7830_a5: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_140ba7830_a5 {
     unsigned char _pad_0[0x30];
-    unsigned char unk30[0x8];  // 30  src: SHAPE (embedded object: address only)
+    unsigned char translation[0x8];  // 30  src: SHAPE (embedded object: address only); name src: GUESS (medium)
 };
 static_assert(sizeof(Struct_140ba7830_a5) == 0x38, "Struct_140ba7830_a5 layout");
 }
@@ -30,7 +30,7 @@ struct Opaque_140ba7830_a3;  // src: SHAPE (opaque placeholder: the pointer is o
 extern "C" long long sub_140ba7830(hkpGravityGun* self, float timeStep, Opaque_140ba7830_a3* world, Struct_140ba7830_a4* body, Struct_140ba7830_a5* viewTransform, char fire, char fireRmb) {
     if (fire) {
         self->gravityGunPush(viewTransform, body, world);
-        __m128 bodyPosition = *(__m128*)&body->unk1A0;
+        __m128 bodyPosition = *(__m128*)&body->position;
         int i = 0;
         if (self->listeners.size > 0) {
             size_t off = 0;
@@ -44,7 +44,7 @@ extern "C" long long sub_140ba7830(hkpGravityGun* self, float timeStep, Opaque_1
     } else if (fireRmb) {
         if (self->grabbedBodies.size == self->maxNumObjectsPicked) {
             sub_140ba8240((char*)self);
-            __m128 secondVector = *(__m128*)&body->unk1A0;
+            __m128 secondVector = *(__m128*)&body->position;
             int i = 0;
             if (self->listeners.size > 0) {
                 size_t off = 0;
@@ -58,8 +58,8 @@ extern "C" long long sub_140ba7830(hkpGravityGun* self, float timeStep, Opaque_1
         } else {
             self->gravityGunPull(viewTransform, body, world);
             int i = 0;
-            __m128 bodyPosition = *(__m128*)&body->unk1A0;
-            __m128 secondVector = *(__m128*)&viewTransform->unk30;
+            __m128 bodyPosition = *(__m128*)&body->position;
+            __m128 secondVector = *(__m128*)&viewTransform->translation;
             if (self->listeners.size > 0) {
                 size_t off = 0;
                 do {

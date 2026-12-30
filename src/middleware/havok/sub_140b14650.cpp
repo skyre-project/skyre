@@ -6,7 +6,7 @@ namespace {
 // Struct_140b14650_context: the fields this code uses; src: SHAPE (2 accesses, class not known)
 struct Struct_140b14650_context {
     unsigned char _pad_0[0x50];
-    void** unk50;  // 50
+    void** characterSetup;  // 50  src: GUESS (medium)
     unsigned char _pad_58[0x30];
     void* unk88;  // 88
 };
@@ -35,7 +35,7 @@ extern "C" __int64 hkbMirrorModifierUtils_modifyInternal(void* a1, __int64 r, vo
 struct Opaque_140b14650_a3;  // src: SHAPE (opaque placeholder: the pointer is only passed on)
 // locals: src: GUESS (confidence: high) (named from their use)
 extern "C" __int64 sub_140b14650(hkbMirrorModifier* modifier /* src: GUESS (high) */, void** context /* name src: FO4_PDB */, Opaque_140b14650_a3* inOut /* name src: FO4_PDB */) {
-    Struct_140b14650_v6* charSetup = (Struct_140b14650_v6*)((Struct_140b14650_context*)(*context))->unk50;
+    Struct_140b14650_v6* charSetup = (Struct_140b14650_v6*)((Struct_140b14650_context*)(*context))->characterSetup;
     __int64 result = hkbCharacterSetup_getMirroredSkeleton(charSetup);
     if (result)
         return hkbMirrorModifierUtils_modifyInternal(modifier, result, charSetup->animationSkeleton->unk38,

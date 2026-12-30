@@ -8,7 +8,7 @@ struct Struct_1404fa1b0_DAT_1431ee5e0 {
     unsigned char _pad_0[0xC];
     unsigned char unk0C[0x8];           // 0C  src: SHAPE (embedded object: address only)
     unsigned int unk14;                 // 14
-    unsigned long long unk18;           // 18
+    unsigned long long allocator;           // 18  src: GUESS (low)
     unsigned char _pad_20[0x300];
     unsigned long long unk320;  // 320
 };
@@ -36,7 +36,7 @@ extern "C" void* sub_1404fa1b0(void) {
     crt_memset(g_BSTSingletonImplicit_BSTFactoryManager_unsigned_int_IPathBuilderFactoryBase_32_B_data + 0x8, 0, 0x320);
     *(unsigned long long*)((Struct_1404fa1b0_DAT_1431ee5e0*)g_BSTSingletonImplicit_BSTFactoryManager_unsigned_int_IPathBuilderFactoryBase_32_B_data)->unk0C = 0;
     ((Struct_1404fa1b0_DAT_1431ee5e0*)g_BSTSingletonImplicit_BSTFactoryManager_unsigned_int_IPathBuilderFactoryBase_32_B_data)->unk14 = 0;
-    ((Struct_1404fa1b0_DAT_1431ee5e0*)g_BSTSingletonImplicit_BSTFactoryManager_unsigned_int_IPathBuilderFactoryBase_32_B_data)->unk18 = (unsigned long long)BSPathing_BuildPath_static_data;
+    ((Struct_1404fa1b0_DAT_1431ee5e0*)g_BSTSingletonImplicit_BSTFactoryManager_unsigned_int_IPathBuilderFactoryBase_32_B_data)->allocator = (unsigned long long)BSPathing_BuildPath_static_data;
     ((Struct_1404fa1b0_DAT_1431ee5e0*)g_BSTSingletonImplicit_BSTFactoryManager_unsigned_int_IPathBuilderFactoryBase_32_B_data)->unk320 = 0;
     crt_atexit(sub_14178ddd0);
     crt_Init_thread_footer(&BSPathing_BuildPath_guard);

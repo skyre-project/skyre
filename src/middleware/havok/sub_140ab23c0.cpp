@@ -19,10 +19,10 @@ struct Struct_140ab23c0_v6 {
     unsigned char _pad_0[0x8];
     void* next;  // 08  src: GUESS (medium)
     unsigned char _pad_10[0x18];
-    Struct_140ab23c0_unk28_el* unk28;   // 28
-    int unk30;                          // 30
+    Struct_140ab23c0_unk28_el* declaredMembers;   // 28  src: GUESS (medium)
+    int memberCount;                          // 30  src: GUESS (medium)
     unsigned char _pad_34[0x4];
-    void* unk38;  // 38
+    void* defaults;  // 38  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_140ab23c0_v6) == 0x40, "Struct_140ab23c0_v6 layout");
 }
@@ -36,14 +36,14 @@ extern "C" int sub_140ab23c0(Struct_140ab23c0_v6* self, int memberIndex, void** 
     if (!unk08)
         return 1;
     for (;;) {
-        sum += unk08->unk30;
+        sum += unk08->memberCount;
         if (sum >= 0)
             break;
         unk08 = (Struct_140ab23c0_v6*)unk08->next;
         if (!unk08)
             return 1;
     }
-    char* unk38 = (char*)unk08->unk38;
+    char* unk38 = (char*)unk08->defaults;
     if (!unk38)
         return 1;
     long long idx = sum;
@@ -57,6 +57,6 @@ extern "C" int sub_140ab23c0(Struct_140ab23c0_v6* self, int memberIndex, void** 
         defaultAddress = str_Empty_12;
     }
     *defaultOut = defaultAddress;
-    *memberOut = (unk08->unk28)[idx].unk00;
+    *memberOut = (unk08->declaredMembers)[idx].unk00;
     return 0;
 }

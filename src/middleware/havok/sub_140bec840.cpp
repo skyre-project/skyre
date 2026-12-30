@@ -5,9 +5,9 @@ namespace {
 // Struct_140bec840_a: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_140bec840_a {
     unsigned char _pad_0[0x8];
-    int unk08;                          // 08
-    unsigned int unk0C;                 // 0C
-    int unk10;                          // 10
+    int wordCount;                          // 08  src: GUESS (medium)
+    unsigned int capacityAndFlags;                 // 0C  src: GUESS (medium)
+    int bitCount;                          // 10  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_140bec840_a) == 0x14, "Struct_140bec840_a layout");
 }
@@ -17,7 +17,7 @@ extern "C" char ptr_1420bce08[];
 extern "C" void sub_140bec840(Struct_140bec840_a* a, int n, int fill) {
     if ((int)((long long*)a)[2] > 0 && (int)((long long*)a)[2] < n) hkBitField_setUnusedBits(a, fill);
     int words = (n + 0x1f) >> 5;
-    unsigned cap = a->unk0C & 0x3fffffff;
+    unsigned cap = a->capacityAndFlags & 0x3fffffff;
     if ((int)cap < words) {
         int dbl = (int)cap * 2;
         int want = words;
@@ -32,6 +32,6 @@ extern "C" void sub_140bec840(Struct_140bec840_a* a, int n, int fill) {
             ++p;
         }
     }
-    a->unk08 = words;
-    a->unk10 = n;
+    a->wordCount = words;
+    a->bitCount = n;
 }

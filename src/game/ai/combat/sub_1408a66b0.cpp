@@ -7,7 +7,7 @@ namespace {
 // Struct_1408a66b0_first: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_1408a66b0_first {
     char* unk00;                        // 00
-    int unk08;                          // 08
+    int refCount;                          // 08  src: GUESS (medium)
     unsigned char _pad_C[0x4];
 };
 static_assert(sizeof(Struct_1408a66b0_first) == 0x10, "Struct_1408a66b0_first layout");
@@ -31,7 +31,7 @@ extern "C" void sub_1408a66b0(Struct_1408a66b0_self* self) {
         }
         Struct_1408a66b0_first* first = (Struct_1408a66b0_first*)self->unk00;  // src: GUESS (medium)
         if (first) {
-            if (_InterlockedExchangeAdd((volatile long*)&first->unk08, -1) == 1)
+            if (_InterlockedExchangeAdd((volatile long*)&first->refCount, -1) == 1)
                 ((PolymorphicObject*)first)->DeletingDtor(1);
         }
     } catch (...) {

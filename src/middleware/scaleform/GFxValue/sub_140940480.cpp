@@ -6,10 +6,10 @@
 namespace {
 // Struct_140940480_a1: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_140940480_a1 {
-    void* unk00;                        // 00
-    void* unk08;                        // 08
-    int unk10;                          // 10
-    int unk14;                          // 14
+    void* targetObject;                        // 00  src: GUESS (medium)
+    void* targetExtraList;                        // 08  src: GUESS (medium)
+    int targetFilterFlag;                          // 10  src: GUESS (medium)
+    int index;                          // 14  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_140940480_a1) == 0x18, "Struct_140940480_a1 layout");
 }
@@ -26,16 +26,16 @@ extern "C" int ItemList_Item_GetFilterFlag(ContainerMenuItemEntry* p);  // 14091
 extern "C" long long sub_140940480(Struct_140940480_a1* visitor /* src: GUESS (medium) */, ContainerMenuItemEntry* containerMenuItemEntry) {
     ContainerItemEntry* unk08 = containerMenuItemEntry->inventoryEntry;
     Struct_140940480_v4* extraList;
-    if (unk08->boundObject != visitor->unk00)
+    if (unk08->boundObject != visitor->targetObject)
         goto L7;
     extraList = (Struct_140940480_v4*)unk08->extraList;
     if (extraList)
         extraList = (Struct_140940480_v4*)extraList->next;
-    if (extraList == visitor->unk08 && ItemList_Item_GetFilterFlag(containerMenuItemEntry) == visitor->unk10) {
+    if (extraList == visitor->targetExtraList && ItemList_Item_GetFilterFlag(containerMenuItemEntry) == visitor->targetFilterFlag) {
         ((char*)visitor)[0x18] = 1;
         return 0;
     }
 L7:
-    ++visitor->unk14;
+    ++visitor->index;
     return 1;
 }

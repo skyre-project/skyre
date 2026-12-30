@@ -13,7 +13,7 @@ namespace {
 // Struct_1404387f0_self: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_1404387f0_self {
     unsigned char _pad_0[0x10];
-    void* unk10;                        // 10
+    void* morphData;                        // 10  src: GUESS (medium)
     unsigned int unk18;                 // 18
     unsigned char _pad_1C[0x4];
 };
@@ -23,7 +23,7 @@ namespace {
 // Struct_1404387f0_morphData: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_1404387f0_morphData {
     unsigned char _pad_0[0x10];
-    unsigned int unk10;  // 10
+    unsigned int morphCount;  // 10  src: GUESS (low)
     unsigned char _pad_14[0x4];
 };
 static_assert(sizeof(Struct_1404387f0_morphData) == 0x18, "Struct_1404387f0_morphData layout");
@@ -57,10 +57,10 @@ BSFaceGenMorphDataHair* BSFaceGenMorphDataHair::Construct_1404387f0(void* morphD
     *(void**)this = vtbl_1417fffb8;
     this->_refCount = 0;
     _InterlockedIncrement(&NiRefObject_ms_uiObjects);
-    ((Struct_1404387f0_self*)this)->unk10 = morphData;
+    ((Struct_1404387f0_self*)this)->morphData = morphData;
     *(void**)this = vtbl_1418c01e0;
     unsigned int val = 0xFF;
-    if (morphData->unk10 > 0)
+    if (morphData->morphCount > 0)
         val = 0;
     ((Struct_1404387f0_self*)this)->unk18 = val;
     return this;

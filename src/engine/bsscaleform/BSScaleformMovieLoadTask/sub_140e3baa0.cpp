@@ -40,7 +40,7 @@ struct Struct_140e3baa0_holder {
     long long unk08;                    // 08
     unsigned short unk10;               // 10
     unsigned char _pad_12[0x6];
-    long long unk18;                    // 18
+    long long rangeLo;                    // 18  src: GUESS (low)
     long long ranges;                    // 20  src: GUESS (low)
     long long rangeHi;                    // 28  src: GUESS (low)
     void* paragraph;                        // 30  src: GUESS (low)
@@ -94,7 +94,7 @@ extern "C" long long sub_140e3baa0(Struct_140e3baa0_self* self /* src: GUESS (me
                     holder->textFormat = 0;
                     holder->unk08 = 0;
                     holder->unk10 = 0;
-                    holder->unk18 = rangeLo;
+                    holder->rangeLo = rangeLo;
                     holder->paragraph = entry;
                     holder->position = 0;
                     holder->ranges = rangeLo;

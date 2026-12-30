@@ -13,7 +13,7 @@ namespace {
 // Struct_140dab070_v7: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_140dab070_v7 {
     unsigned char _pad_0[0x10];
-    unsigned int unk10;  // 10
+    unsigned int refCount;  // 10  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_140dab070_v7) == 0x14, "Struct_140dab070_v7 layout");
 }
@@ -39,7 +39,7 @@ extern "C" void sub_140dab070(GASFnCall* fnCall) {
                 transformObject = (Struct_140dab070_v7*)(transformInterface - 0x20);
                 if (!transformInterface) transformObject = 0;
                 if (transformObject)
-                    transformObject->unk10 = (transformObject->unk10 + 1) & 0x8FFFFFFF;
+                    transformObject->refCount = (transformObject->refCount + 1) & 0x8FFFFFFF;
             } else {
                 GMemoryHeap* contextHeap = (GMemoryHeap*)(*(char**)&fnCall->Env->StringContext_pContext->pHeap);
                 char* transformMemory = (char*)contextHeap->vtbl->Alloc_A(contextHeap, 0x90, 0);
@@ -51,9 +51,9 @@ extern "C" void sub_140dab070(GASFnCall* fnCall) {
             GASTransformObject_SetTarget((char*)transformObject, target);
             GASValue_SetAsObject((char*)fnCall->Result, (char*)transformObject);
             if (transformObject) {
-                unsigned unk10 = transformObject->unk10;
+                unsigned unk10 = transformObject->refCount;
                 if ((unk10 & 0x3FFFFFF) != 0) {
-                    transformObject->unk10 = unk10 - 1;
+                    transformObject->refCount = unk10 - 1;
                     GRefCountBaseGC_323_ReleaseInternal((char*)transformObject);
                 }
             }

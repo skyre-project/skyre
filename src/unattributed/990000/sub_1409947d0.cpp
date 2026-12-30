@@ -7,12 +7,12 @@ namespace {
 // Struct_1409947d0_self: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_1409947d0_self {
     unsigned char _pad_0[0x303B8];
-    void* unk303B8;                     // 303B8
-    int unk303C0;                       // 303C0
+    void* objectInterface;                     // 303B8  src: GUESS (medium)
+    int valueType;                       // 303C0  src: GUESS (medium)
     unsigned char _pad_303C4[0x4];
-    char* unk303C8;  // 303C8
+    char* valueHandle;  // 303C8  src: GUESS (medium)
     unsigned char _pad_303D0[0x18];
-    void* unk303E8;  // 303E8
+    void* initSink;  // 303E8  src: GUESS (low)
 };
 static_assert(sizeof(Struct_1409947d0_self) == 0x303F0, "Struct_1409947d0_self layout");
 }
@@ -36,7 +36,7 @@ extern "C" unsigned int DAT_1433363c8;
 extern "C" char DAT_141985c00[];
 }  // namespace
 extern "C" void sub_1409947d0(Struct_1409947d0_self* self /* src: GUESS (medium) */) {
-    void** initSink = (void**)self->unk303E8;  // src: GUESS (medium)
+    void** initSink = (void**)self->initSink;  // src: GUESS (medium)
     if (initSink) {
         InitBlk rec;  // src: GUESS (medium)
         unsigned int fillA = g_BSGraphics_Renderer_Init_07b70_int_33;  // src: GUESS (low)
@@ -53,9 +53,9 @@ extern "C" void sub_1409947d0(Struct_1409947d0_self* self /* src: GUESS (medium)
         // submit the init record through the sink's vtable slot 0xC8
         (*(void (**)(void*, void*))(*(char**)initSink + 0xC8))(initSink, &rec);
     }
-    int flags = self->unk303C0 & 0x8F;  // src: GUESS (medium)
+    int flags = self->valueType & 0x8F;  // src: GUESS (medium)
     // flags 6..8 gate the InitMap call; flag value 8 requests resolve
     if ((unsigned int)(flags - 6) <= 2) {
-        GFxValue_ObjectInterface_Invoke(self->unk303B8, self->unk303C8, 0, str_InitMap, 0, 0, flags == 8);
+        GFxValue_ObjectInterface_Invoke(self->objectInterface, self->valueHandle, 0, str_InitMap, 0, 0, flags == 8);
     }
 }

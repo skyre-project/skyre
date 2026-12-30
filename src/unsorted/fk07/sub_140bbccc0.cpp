@@ -52,7 +52,7 @@ namespace {
 // Struct_140bbccc0_base2: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_140bbccc0_base2 {
     unsigned char _pad_0[0x38];
-    void* unk38;                        // 38
+    void* entries;                        // 38  src: GUESS (medium)
     int count;                          // 40  src: GUESS (low)
     unsigned char _pad_44[0x4];
 };
@@ -66,7 +66,7 @@ struct Struct_140bbccc0_dstObj {
     int unk04;  // 04
     unsigned char _pad_8[0x2A];
     unsigned short count;               // 32  src: GUESS (low)
-    unsigned short unk34;               // 34
+    unsigned short dataOffset;               // 34  src: GUESS (medium)
     unsigned char _pad_36[0x2];
 };
 static_assert(sizeof(Struct_140bbccc0_dstObj) == 0x38, "Struct_140bbccc0_dstObj layout");
@@ -102,9 +102,9 @@ extern "C" void sub_140bbccc0(BSSynchronizedClipGenerator* synchClip /* src: GUE
                         Struct_140bbccc0_base0* base0 = poseIn->rootA;
                         Struct_140bbccc0_base1* base1 = base0->rootB;
                         Struct_140bbccc0_base2* base2 = base1->rootC;
-                        const Elem48* src = (const Elem48*)base2->unk38;
+                        const Elem48* src = (const Elem48*)base2->entries;
                         Struct_140bbccc0_dstObj* dBase = (Struct_140bbccc0_dstObj*)poseOut->dBase;  // src: GUESS (confidence: low) (read off the code: dBase -> Struct_140bbccc0_dstObj)
-                        Elem48* dst = (Elem48*)((char*)dBase + (int16_t)dBase->unk34);
+                        Elem48* dst = (Elem48*)((char*)dBase + (int16_t)dBase->dataOffset);
                         dst[i] = src[i];
                     }
                 }

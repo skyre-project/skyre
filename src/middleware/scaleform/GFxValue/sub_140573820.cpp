@@ -6,10 +6,10 @@ namespace {
 // Struct_140573820_a1: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_140573820_a1 {
     unsigned char _pad_0[0x68];
-    void* unk68;                        // 68
-    int unk70;                          // 70
+    void* objectInterface;                        // 68  src: GUESS (medium)
+    int valueType;                          // 70  src: GUESS (medium)
     unsigned char _pad_74[0x4];
-    void* unk78;  // 78
+    void* objectData;  // 78  src: GUESS (medium)
     unsigned char _pad_80[0xA0];
     int errorCode;  // 120  src: GUESS (low)
     unsigned char _pad_124[0x4];
@@ -42,9 +42,9 @@ extern "C" bool sub_140573820(Struct_140573820_a1* menu /* src: GUESS (medium) *
     menu->errorCode = errorCode;
     bool result = errorCode == 0;
     if (errorCode) {
-        GFxValue_ObjectInterface_Invoke((void**)menu->unk68, (char*)menu->unk78, 0,
+        GFxValue_ObjectInterface_Invoke((void**)menu->objectInterface, (char*)menu->objectData, 0,
                                         "ShowLoginScreen_AfterFailure", (char*)&g.rec, 1,
-                                        (menu->unk70 & 0x8F) == 8);
+                                        (menu->valueType & 0x8F) == 8);
         result = menu->errorCode == 0;
     }
     return result;

@@ -48,7 +48,7 @@ namespace {
 // Struct_14067ea40_baseRef: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_14067ea40_baseRef {
     unsigned char _pad_0[0x230];
-    void* unk230;  // 230
+    void* crimeFaction;  // 230  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_14067ea40_baseRef) == 0x238, "Struct_14067ea40_baseRef layout");
 }
@@ -56,8 +56,8 @@ namespace {
 // Struct_14067ea40_extraData: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
 struct Struct_14067ea40_extraData {
     unsigned char _pad_0[0x28];
-    void* unk28;                        // 28
-    char unk30;                         // 30
+    void* faction;                        // 28  src: GUESS (medium)
+    char hasOverride;                         // 30  src: GUESS (low)
     unsigned char _pad_31[0x7];
 };
 static_assert(sizeof(Struct_14067ea40_extraData) == 0x38, "Struct_14067ea40_extraData layout");
@@ -71,8 +71,8 @@ namespace {
 // Struct_14067f090_found: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_14067f090_found {
     unsigned char _pad_0[0x20];
-    unsigned char unk20[0x8];           // 20  src: SHAPE (embedded object: address only)
-    int unk28;                          // 28
+    unsigned char handleRefObject[0x8];           // 20  src: SHAPE (embedded object: address only); name src: GUESS (low)
+    int refCount;                          // 28  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_14067f090_found) == 0x2C, "Struct_14067f090_found layout");
 }
@@ -83,9 +83,9 @@ namespace {
 // Struct_14067f090_defaults: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
 struct Struct_14067f090_defaults {
     unsigned char _pad_0[0x4F8];
-    long long unk4F8;  // 4F8
+    long long keyword;  // 4F8  src: GUESS (medium)
     unsigned char _pad_500[0x75B];
-    char unkC5B;  // C5B
+    char hasKeyword;  // C5B  src: GUESS (medium)
     unsigned char _pad_C5C[0x4];
 };
 static_assert(sizeof(Struct_14067f090_defaults) == 0xC60, "Struct_14067f090_defaults layout");
@@ -292,9 +292,9 @@ namespace {
 // Struct_14068bf00_handleList: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
 struct Struct_14068bf00_handleList {
     unsigned char _pad_0[0x10];
-    void* unk10;  // 10
+    void* elements;  // 10  src: GUESS (medium)
     unsigned char _pad_18[0x8];
-    unsigned int unk20;  // 20
+    unsigned int count;  // 20  src: GUESS (medium)
     unsigned char _pad_24[0x4];
 };
 static_assert(sizeof(Struct_14068bf00_handleList) == 0x28, "Struct_14068bf00_handleList layout");
@@ -396,10 +396,10 @@ TESFaction* Actor::GetCrimeTrackingFaction() {
     TESFaction* faction = 0;  // src: GUESS (medium) result of the lookup
     if (!(((char*)&((Actor*)self)->boolFlags)[2] & 1)) {
         Struct_14067ea40_extraData* extraData = (Struct_14067ea40_extraData*)ExtraDataList_GetFactionChangesExtra(&self->extraList);  // src: GUESS (low) extra-data record from extraList
-        if (!extraData || ((faction = (TESFaction*)extraData->unk28) == 0 && extraData->unk30 == 0)) {
+        if (!extraData || ((faction = (TESFaction*)extraData->faction) == 0 && extraData->hasOverride == 0)) {
             // no usable entry: fall back to the base reference's owner faction
             Struct_14067ea40_baseRef* baseRef = (Struct_14067ea40_baseRef*)self->data.objectReference;  // src: GUESS (medium) base reference
-            if (baseRef) return (TESFaction*)(baseRef->unk230);
+            if (baseRef) return (TESFaction*)(baseRef->crimeFaction);
         }
     }
     return faction;  // src: GUESS (low)
@@ -466,8 +466,8 @@ __int64 Actor::FindClosestLandingZones(unsigned* outId /* src: GUESS (low) */, v
     retval = (__int64)found;
     if (found) {
         // release the extra reference taken by the lookup
-        refObj = (NiRefObject*)&found->unk20;
-        if (((_InterlockedExchangeAdd((volatile long*)&found->unk28, -1) - 1) & 0x3ff) == 0)
+        refObj = (NiRefObject*)&found->handleRefObject;
+        if (((_InterlockedExchangeAdd((volatile long*)&found->refCount, -1) - 1) & 0x3ff) == 0)
             refObj->DeleteThis();
         retval = (__int64)found;
     }
@@ -486,8 +486,8 @@ __int64 Actor::FindClosestLandingZones(unsigned* outId /* src: GUESS (low) */, v
         if ((char)retval) {
             defaults = (Struct_14067f090_defaults*)(BGSDefaultObjectManager_func() ? (char*)BGSDefaultObjectManager_func() : (char*)0);
             flag = 0;
-            if (defaults->unkC5B)
-                flag = (BGSKeyword*)defaults->unk4F8;
+            if (defaults->hasKeyword)
+                flag = (BGSKeyword*)defaults->keyword;
             retval = ((__int64 (*)(void*, __int64))(*(const TESObjectREFR_vtbl**)(self))->HasKeywordHelper)(self, (__int64)flag);
             if (!(char)retval)
                 *outRefB = 0;
@@ -854,17 +854,17 @@ void Actor::AlertAccompanyToPackageChange(void*, void*, void*) {
     Struct_14068bf00_handleList* handleList = (Struct_14068bf00_handleList*)ExtraDataList_GetFollowerExtra(&this->extraList);  // src: GUESS (medium)
     if (handleList) {
         unsigned index = 0;  // src: GUESS (high)
-        if (handleList->unk20 != 0) {
+        if (handleList->count != 0) {
             do {
                 Actor* handle = 0;  // src: GUESS (medium)
-                BSPointerHandleManagerInterface_GetSmartPointer_676c0(&((unsigned long long*)handleList->unk10)[(unsigned long long)index], &handle);
+                BSPointerHandleManagerInterface_GetSmartPointer_676c0(&((unsigned long long*)handleList->elements)[(unsigned long long)index], &handle);
                 Ref handleRef((char*)handle);  // releases the resolved handle at scope exit (src: GUESS (low))
                 if (handle && handle->currentProcess) {
                     TESPackage* typeObj = handle->currentProcess->GetPackageThatIsRunning();  // src: GUESS (low)
                     if (typeObj && (char)typeObj->packData.packType == 7) handle->currentProcess->SetProcedureIndexRunning(0);
                 }
                 ++index;
-            } while (index < handleList->unk20);
+            } while (index < handleList->count);
         }
     }
 }

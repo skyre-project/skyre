@@ -57,9 +57,9 @@ namespace {
 // Struct_1410ecc50_chain: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_1410ecc50_chain {
     unsigned char _pad_0[0x28];
-    void* unk28;                        // 28
+    void* entities;                        // 28  src: GUESS (medium)
     int linkCount;                          // 30  src: GUESS (low)
-    int unk34;                          // 34
+    int capacityAndFlags;                          // 34  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_1410ecc50_chain) == 0x38, "Struct_1410ecc50_chain layout");
 }
@@ -88,7 +88,7 @@ static_assert(sizeof(Struct_1410ed450_item) == 0x50, "Struct_1410ed450_item layo
 namespace {
 // Struct_1410ecf30_srcOrDefault: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_1410ecf30_srcOrDefault {
-    void* unk00;  // 00
+    void* entity;  // 00  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_1410ecf30_srcOrDefault) == 0x8, "Struct_1410ecf30_srcOrDefault layout");
 }
@@ -100,7 +100,7 @@ namespace {
 // Struct_1410ecf30_block: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_1410ecf30_block {
     unsigned char _pad_0[0x8];
-    unsigned short unk08;  // 08
+    unsigned short memSize;  // 08  src: GUESS (medium)
     unsigned char _pad_A[0x6];
 };
 static_assert(sizeof(Struct_1410ecf30_block) == 0x10, "Struct_1410ecf30_block layout");
@@ -110,7 +110,7 @@ namespace {
 // Struct_1410ecf30_subObj: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_1410ecf30_subObj {
     unsigned char _pad_0[0x20];
-    void* unk20;  // 20
+    void* actionClass;  // 20  src: GUESS (low)
 };
 static_assert(sizeof(Struct_1410ecf30_subObj) == 0x28, "Struct_1410ecf30_subObj layout");
 }
@@ -281,20 +281,20 @@ void bhkConstraintChain::LinkObject(NiStream* stream /* src: GUESS (high) */) {
     char* chainRef = ((char* (*)(char*, char*))(*(const bhkConstraintChain_vtbl**)((char*)this))->CreateCinfo)((char*)this, scratch);  // src: GUESS (medium) slot 0x2f result; class: GUESS (confidence: medium) (read, not recorded)
     unsigned linkIndex = 0;  // src: GUESS (high) loop counter over link ids
     Struct_1410ecc50_chain* chain = (Struct_1410ecc50_chain*)(chainRef ? chainRef - 8 : (char*)0);  // src: GUESS (medium) Havok chain base
-    int capacity = chain->unk34 & 0x3fffffff;  // src: GUESS (medium) hkArray capacity, low 30 bits
+    int capacity = chain->capacityAndFlags & 0x3fffffff;  // src: GUESS (medium) hkArray capacity, low 30 bits
     if (capacity < linkCount) {
         capacity += capacity;
         int newCap = linkCount;  // src: GUESS (medium) grow to at least linkCount
         if (linkCount < capacity)
             newCap = capacity;
-        hkArrayUtil_reserve((void***)hkContainerHeapAllocator_s_alloc, &chain->unk28, newCap, 8);
+        hkArrayUtil_reserve((void***)hkContainerHeapAllocator_s_alloc, &chain->entities, newCap, 8);
     }
     chain->linkCount = linkCount;
     if (linkCount != 0) {
         do {
             NiExtraData* link = (NiExtraData*)NiStream_GetObjectFromLinkID((char*)stream);  // src: GUESS (medium) link object read from stream
             void* target = link->name.data;  // src: GUESS (medium) object referenced by the link
-            ((void**)chain->unk28)[(int)linkIndex] = target;
+            ((void**)chain->entities)[(int)linkIndex] = target;
             ++linkIndex;
         } while (linkIndex < (unsigned)linkCount);
     }
@@ -392,12 +392,12 @@ __int64 bhkConstraintChain::BuildInstanceFromData(char* src /* src: GUESS (low) 
     TagScope ts(0x32);  // src: GUESS (medium) scoped TLS allocation tag
 
     Struct_1410ecf30_srcOrDefault* srcOrDefault = (Struct_1410ecf30_srcOrDefault*)(src ? src : (char*)8);  // null src falls back to a fixed dummy address (src: GUESS (low))
-    Opaque_1410ecf30_srcData* srcData = (Opaque_1410ecf30_srcData*)srcOrDefault->unk00;  // src: GUESS (low)
+    Opaque_1410ecf30_srcData* srcData = (Opaque_1410ecf30_srcData*)srcOrDefault->entity;  // src: GUESS (low)
 
     hkMemoryRouter* tlsVal = (hkMemoryRouter*)TlsGetValue(hkMemoryRouter_s_memoryRouter);  // src: GUESS (medium) per-thread Havok state
     hkThreadMemory* alloc = (hkThreadMemory*)tlsVal->heap;  // src: GUESS (medium) Havok TLS allocator [retyped alloc -> hkThreadMemory: GUESS (confidence: medium), read off the code]
     Struct_1410ecf30_block* block = (Struct_1410ecf30_block*)alloc->blockAlloc(0x88);  // src: GUESS (medium)
-    block->unk08 = 0x88;
+    block->memSize = 0x88;
 
     hkpConstraintChainInstance* clone = (hkpConstraintChainInstance*)hkpConstraintChainInstance_ctor((char*)block, (char*)srcData);  // src: GUESS (medium)
 
@@ -415,7 +415,7 @@ __int64 bhkConstraintChain::BuildInstanceFromData(char* src /* src: GUESS (low) 
 
     Struct_1410ecf30_subObj* subObj = (Struct_1410ecf30_subObj*)clone->action;  // src: GUESS (medium)
     if (subObj)
-        subObj->unk20 = hkpConstraintChainInstanceActionClass;
+        subObj->actionClass = hkpConstraintChainInstanceActionClass;
 
     this->SetReferencedObject((hkReferencedObject*)clone);
     hkReferencedObject_RemoveReference((RefObj*)clone);

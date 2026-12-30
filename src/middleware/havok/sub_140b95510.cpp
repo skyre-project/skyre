@@ -7,7 +7,7 @@ namespace {
 // Struct_140b95510_a3: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_140b95510_a3 {
     unsigned char _pad_0[0x20];
-    long long unk20;  // 20
+    long long codeData;  // 20  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_140b95510_a3) == 0x28, "Struct_140b95510_a3 layout");
 }
@@ -16,7 +16,7 @@ namespace {
 // Struct_140b95510_a1: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
 struct Struct_140b95510_a1 {
     unsigned char _pad_0[0x50];
-    char unk50;  // 50
+    char isHit;  // 50  src: GUESS (medium)
     unsigned char _pad_51[0x7];
     long long code;  // 58  src: GUESS (low)
 };
@@ -39,12 +39,12 @@ extern "C" char* sub_140b95510(Struct_140b95510_a1* self, char* out /* src: GUES
     static_assert(sizeof(slf_v12_t1) <= 0x4, "splitlocal_fix: v13 overruns its retail slot");
     if (DAT_1432654f9 || (hkpProcessFlyingColors(&DAT_1432654f9, 0, 0, (long long)bvToWorld), DAT_1432654f9)) {
         self->code = (long long)code;
-        long long unk20 = code->unk20;
+        long long unk20 = code->codeData;
         hkpMoppObbVirtualMachine_initQuery((char*)self, extent, (long long)bvToWorld, radius, obbBuf);
         hitCount = 0;
-        self->unk50 = 0;
+        self->isHit = 0;
         hkpMoppEarlyExitObbVirtualMachine_queryObbOnTree((char*)self, obbBuf, unk20);
-        *out = self->unk50;
+        *out = self->isHit;
     } else {
         *out = 0;
     }

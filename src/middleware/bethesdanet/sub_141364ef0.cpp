@@ -22,7 +22,7 @@ static_assert(offsetof(Struct_141364ef0_state, text) == 0xBE0, "Struct_141364ef0
 // Struct_141364ef0_owner: the part of the owner this function uses; src: SHAPE (unk<offset>)
 struct Struct_141364ef0_owner {
     unsigned char _pad_0[0x23028];
-    Struct_141364ef0_state* unk23028;  // 23028  // src: GUESS (high) (state object pointer)
+    Struct_141364ef0_state* callback;  // 23028  // src: GUESS (high) (state object pointer); name src: GUESS (medium)
 };
 static_assert(sizeof(Struct_141364ef0_owner) == 0x23030, "Struct_141364ef0_owner layout");
 }
@@ -30,7 +30,7 @@ static_assert(sizeof(Struct_141364ef0_owner) == 0x23030, "Struct_141364ef0_owner
 extern "C" void FixedString_Append_28a50(char* self, const char* text);  // 141328a50
 
 extern "C" void sub_141364ef0(Struct_141364ef0_owner* owner /* src: GUESS (high) */, const char* text /* src: GUESS (high) */) {
-    Struct_141364ef0_state* state = owner->unk23028;
+    Struct_141364ef0_state* state = owner->callback;
     if (state->text.unk8 != 0)
         return;
     // clear the buffer (retail stores the zero length again), then append

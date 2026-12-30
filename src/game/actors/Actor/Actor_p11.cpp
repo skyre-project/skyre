@@ -429,9 +429,9 @@ namespace {
 // Struct_140694720_formObj: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_140694720_formObj {
     unsigned char _pad_0[0x24];
-    char unk24;  // 24
+    char packageType;  // 24  src: GUESS (medium)
     unsigned char _pad_25[0xCB];
-    int unkF0;  // F0
+    int avoidedRefCount;  // F0  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_140694720_formObj) == 0xF4, "Struct_140694720_formObj layout");
 }
@@ -941,7 +941,7 @@ namespace {
 // Struct_14069d1f0_refBase: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_14069d1f0_refBase {
     unsigned char _pad_0[0x70];
-    unsigned char unk70[0x8];  // 70  src: SHAPE (embedded object: address only)
+    unsigned char factions[0x8];  // 70  src: SHAPE (embedded object: address only); name src: GUESS (medium)
 };
 static_assert(sizeof(Struct_14069d1f0_refBase) == 0x78, "Struct_14069d1f0_refBase layout");
 }
@@ -949,7 +949,7 @@ namespace {
 // Struct_14069d1f0_entry: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_14069d1f0_entry {
     unsigned char _pad_0[0x58];
-    unsigned int unk58;  // 58
+    unsigned int factionFlags;  // 58  src: GUESS (medium)
     unsigned char _pad_5C[0x4];
 };
 static_assert(sizeof(Struct_14069d1f0_entry) == 0x60, "Struct_14069d1f0_entry layout");
@@ -1015,7 +1015,7 @@ namespace {
 // Struct_14069f7b0_entry_2: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_14069f7b0_entry_2 {
     unsigned char _pad_0[0x8];
-    unsigned char unk08[0x8];  // 08  src: SHAPE (embedded object: address only)
+    unsigned char impactData[0x8];  // 08  src: SHAPE (embedded object: address only); name src: GUESS (low)
 };
 static_assert(sizeof(Struct_14069f7b0_entry_2) == 0x10, "Struct_14069f7b0_entry_2 layout");
 }
@@ -1023,7 +1023,7 @@ namespace {
 // Struct_14069f7b0_entry: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_14069f7b0_entry {
     unsigned char _pad_0[0x38];
-    long long unk38;  // 38
+    long long next;  // 38  src: GUESS (low)
 };
 static_assert(sizeof(Struct_14069f7b0_entry) == 0x40, "Struct_14069f7b0_entry layout");
 }
@@ -1262,8 +1262,8 @@ namespace {
 // Struct_1406a1470_target: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_1406a1470_target {
     unsigned char _pad_0[0x1E0];
-    unsigned char unk1E0[0x18];         // 1E0  src: SHAPE (embedded object: address only)
-    char* unk1F8;                       // 1F8
+    unsigned char context[0x18];         // 1E0  src: SHAPE (embedded object: address only); name src: GUESS (low) (field of bhkCharacterController)
+    char* stateManager;                       // 1F8  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_1406a1470_target) == 0x200, "Struct_1406a1470_target layout");
 }
@@ -1797,15 +1797,15 @@ void Actor::RemoveFleeTarget(TESObjectREFR* apRef /* name src: FO4_PDB */) {
     SKD_FN(140694720);
     Struct_140694720_formObj* formObj;  // src: GUESS (low) (object returned by sub_1406e9a80, used as integer base)
     unsigned handle[2];  // src: GUESS (medium) (ref handle filled by sub_14017e640 or default)
-    if (((long long*)this)[0x1f] != 0 && (formObj = (Struct_140694720_formObj*)((long long (*)(long long))AIProcess_GetPackageThatIsRunning)(((long long*)this)[0x1f])) != 0 && formObj->unk24 == 0x16 &&
-        (((long long*)this)[0x1f] != 0 && (formObj = (Struct_140694720_formObj*)((long long (*)(long long))AIProcess_GetPackageThatIsRunning)(((long long*)this)[0x1f])) != 0) && formObj->unkF0 != 0) {
+    if (((long long*)this)[0x1f] != 0 && (formObj = (Struct_140694720_formObj*)((long long (*)(long long))AIProcess_GetPackageThatIsRunning)(((long long*)this)[0x1f])) != 0 && formObj->packageType == 0x16 &&
+        (((long long*)this)[0x1f] != 0 && (formObj = (Struct_140694720_formObj*)((long long (*)(long long))AIProcess_GetPackageThatIsRunning)(((long long*)this)[0x1f])) != 0) && formObj->avoidedRefCount != 0) {
         // a null ref or one with low flag bits clear uses the default handle
         if (apRef == nullptr || (apRef->_refCount & 0x3ff) != 0)
             CreateRefHandle(handle, apRef);
         else
             handle[0] = BSUntypedPointerHandle_16_10_hNull;
         FleePackage_RemoveAvoidedRef((long long)formObj, handle);
-        if (formObj->unkF0 == 0) {
+        if (formObj->avoidedRefCount == 0) {
             if (((long long*)this)[0x2c] != 0) {
                 this->StopCombat();
                 return;
@@ -2830,16 +2830,16 @@ void Actor::AddRemoveRelationsonOwnershipFactionsToPlayer(bool useFirstSink /* s
     char* extraEntry = call_140171100(reinterpret_cast<char*>(this) + 0x70);  // src: GUESS (medium)
     if (extraEntry) {
         ((void (*)(unsigned* param_1, long long* param_2, long long* param_3))FactionUtil_IntegrateFactionArrays)(reinterpret_cast<unsigned*>(&handles.cap),  // src: GUESS (low)
-                                                                                                                  reinterpret_cast<long long*>((char*)&refBase->unk70),
+                                                                                                                  reinterpret_cast<long long*>((char*)&refBase->factions),
                                                                                                                   reinterpret_cast<long long*>(extraEntry + 0x10));
     } else {
-        ((void (*)(unsigned* self, char* src))FactionUtil_CopyFactionArray)(reinterpret_cast<unsigned*>(&handles.cap), (char*)&refBase->unk70);  // src: GUESS (low)
+        ((void (*)(unsigned* self, char* src))FactionUtil_CopyFactionArray)(reinterpret_cast<unsigned*>(&handles.cap), (char*)&refBase->factions);  // src: GUESS (low)
     }
 
     for (unsigned int i = 0; i < handles.alloc.size; ++i) {
         Struct_14069d1f0_entry* entry = (Struct_14069d1f0_entry*)handles.data()[i];  // src: GUESS (medium)
         // Bit 15 of the flags word at +0x58 selects which entries get forwarded.
-        if ((entry->unk58 >> 15) & 1) {
+        if ((entry->factionFlags >> 15) & 1) {
             if (useFirstSink) {
                 sub_14075aec0(g_pPlayer, (TESFaction*)handles.data()[i], relationRank);  // src: GUESS (low)
             } else {
@@ -2933,7 +2933,7 @@ void Actor::ProcessDamageImpacts() {
         do {
             if ((uintptr_t)entry >= (uintptr_t)scanEnd)
                 break;
-            if (entry->unk38)
+            if (entry->next)
                 found = 1;
             else
                 ++entry;
@@ -2943,10 +2943,10 @@ void Actor::ProcessDamageImpacts() {
     while ((char*)entry != entryEnd) {
         if (keepGoing != 1)
             break;
-        keepGoing = ProcessDamageImpactsVisitor_call(&ctx, *(void**)entry, ((Struct_14069f7b0_entry_2*)entry)->unk08, entryBegin);
+        keepGoing = ProcessDamageImpactsVisitor_call(&ctx, *(void**)entry, ((Struct_14069f7b0_entry_2*)entry)->impactData, entryBegin);
         do {
             ++entry;
-        } while ((uintptr_t)entry < (uintptr_t)scanEnd && !entry->unk38);
+        } while ((uintptr_t)entry < (uintptr_t)scanEnd && !entry->next);
     }
 }
 
@@ -3168,12 +3168,12 @@ bool Actor::IsInAir() {
     Struct_1406a1470_target* target = (Struct_1406a1470_target*)((char* (*)(AIProcess* a))AIProcess_GetCharController)(process);  // src: GUESS (medium) (result used as a base object)
     if (!target)
         return 0;
-    Opaque_1406a1470_objA* objA = (Opaque_1406a1470_objA*)target->unk1F8;  // src: GUESS (low) (object stored at +0x1F8)
-    unsigned int lookupKeyA = hkpCharacterContext_getState((char*)&target->unk1E0);  // src: GUESS (low) (value from +0x1E0 sub-object)
+    Opaque_1406a1470_objA* objA = (Opaque_1406a1470_objA*)target->stateManager;  // src: GUESS (low) (object stored at +0x1F8)
+    unsigned int lookupKeyA = hkpCharacterContext_getState((char*)&target->context);  // src: GUESS (low) (value from +0x1E0 sub-object)
     if (!hkpCharacterStateManager_getState((char*)objA, (char*)(size_t)lookupKeyA))
         return 0;
-    Opaque_1406a1470_objA* objB = (Opaque_1406a1470_objA*)target->unk1F8;  // src: GUESS (low) (object stored at +0x1F8)
-    unsigned int lookupKeyB = hkpCharacterContext_getState((char*)&target->unk1E0);  // src: GUESS (low) (value from +0x1E0 sub-object)
+    Opaque_1406a1470_objA* objB = (Opaque_1406a1470_objA*)target->stateManager;  // src: GUESS (low) (object stored at +0x1F8)
+    unsigned int lookupKeyB = hkpCharacterContext_getState((char*)&target->context);  // src: GUESS (low) (value from +0x1E0 sub-object)
     char* obj = hkpCharacterStateManager_getState((char*)objB, (char*)(size_t)lookupKeyB);  // src: GUESS (low) (lookup result)
     return ((unsigned int (*)(char*))(*(const hkpCharacterState_vtbl**)obj)->GetType)(obj) == 2;
 }

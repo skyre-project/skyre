@@ -28,7 +28,7 @@ namespace {
 // Struct_141415500_a1: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_141415500_a1 {
     unsigned char _pad_0[0x23028];
-    char* unk23028;  // 23028
+    char* callback;  // 23028  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_141415500_a1) == 0x23030, "Struct_141415500_a1 layout");
 }
@@ -173,7 +173,7 @@ extern "C" __int64 sub_141415500(Struct_141415500_a1* client /* src: GUESS (medi
 
     {
         TempRecord tmp(reply->status, reply->code, accum);
-        Struct_141415500_dst_2* dst = (Struct_141415500_dst_2*)client->unk23028;
+        Struct_141415500_dst_2* dst = (Struct_141415500_dst_2*)client->callback;
         (((Struct_141415500_dst_3*)dst)->status) = tmp.f0;
         (((Struct_141415500_dst_3*)dst)->code) = tmp.f4;
 

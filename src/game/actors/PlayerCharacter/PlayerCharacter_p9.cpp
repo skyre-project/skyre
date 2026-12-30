@@ -114,7 +114,7 @@ namespace {
 // Struct_14074c380_holder: the fields this code uses; src: SHAPE (1 accesses, class not known)
 struct Struct_14074c380_holder {
     unsigned char _pad_0[0xE0];
-    signed char unkE0;  // E0
+    signed char preventsForceGreet;  // E0  src: GUESS (low)
 };
 static_assert(sizeof(Struct_14074c380_holder) == 0xE1, "Struct_14074c380_holder layout");
 }
@@ -605,9 +605,9 @@ namespace {
 // Struct_14074c380_smartObject: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_14074c380_smartObject {
     unsigned char _pad_0[0x20];
-    unsigned char unk20[0x8];           // 20  src: SHAPE (embedded object: address only)
-    unsigned char unk28[0x18];          // 28  src: SHAPE (embedded object: address only)
-    char* unk40;                        // 40
+    unsigned char handleRefObject[0x8];           // 20  src: SHAPE (embedded object: address only); name src: GUESS (low)
+    unsigned char refCount[0x18];          // 28  src: SHAPE (embedded object: address only); name src: GUESS (medium)
+    char* baseForm;                        // 40  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_14074c380_smartObject) == 0x48, "Struct_14074c380_smartObject layout");
 }
@@ -628,9 +628,9 @@ static_assert(sizeof(Struct_14074cbb0_classData) == 0x30, "Struct_14074cbb0_clas
 namespace {
 // Struct_14074cd90_v3: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_14074cd90_v3 {
-    int unk00;  // 00
+    int flags;  // 00  src: GUESS (medium)
     unsigned char _pad_4[0x4];
-    char* unk08;  // 08
+    char* handleRefObject;  // 08  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_14074cd90_v3) == 0x10, "Struct_14074cd90_v3 layout");
 }
@@ -673,7 +673,7 @@ namespace {
 // Struct_1407557c0_bucketTable: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_1407557c0_bucketTable {
     unsigned char _pad_0[0x10];
-    char* unk10;  // 10
+    char* buckets;  // 10  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_1407557c0_bucketTable) == 0x18, "Struct_1407557c0_bucketTable layout");
 }
@@ -681,8 +681,8 @@ namespace {
 // Struct_1407557c0_node: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
 struct Struct_1407557c0_node {
     void* next;                        // 00  src: GUESS (medium)
-    unsigned int unk08;                 // 08
-    char unk0C;                         // 0C
+    unsigned int formId;                 // 08  src: GUESS (medium)
+    char lastSpace;                         // 0C  src: GUESS (medium)
     unsigned char _pad_D[0x3];
 };
 static_assert(sizeof(Struct_1407557c0_node) == 0x10, "Struct_1407557c0_node layout");
@@ -691,14 +691,14 @@ namespace {
 // Struct_140755860_self: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_140755860_self {
     unsigned char _pad_0[0x630];
-    unsigned int unk630;  // 630
+    unsigned int entryCount;  // 630  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_140755860_self) == 0x634, "Struct_140755860_self layout");
 }
 namespace {
 // Struct_140755860_newNode: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_140755860_newNode {
-    void* unk00;  // 00
+    void* next;  // 00  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_140755860_newNode) == 0x8, "Struct_140755860_newNode layout");
 }
@@ -706,8 +706,8 @@ namespace {
 // Struct_140755860_node: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
 struct Struct_140755860_node {
     void* next;                        // 00  src: GUESS (medium)
-    unsigned int unk08;                 // 08
-    unsigned char unk0C;                // 0C
+    unsigned int formId;                 // 08  src: GUESS (medium)
+    unsigned char lastSpace;                // 0C  src: GUESS (medium)
     unsigned char _pad_D[0x3];
 };
 static_assert(sizeof(Struct_140755860_node) == 0x10, "Struct_140755860_node layout");
@@ -1158,7 +1158,7 @@ namespace {
 // Struct_14075af80_key_2: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_14075af80_key_2 {
     unsigned char _pad_0[0x58];
-    unsigned int unk58;  // 58
+    unsigned int flags;  // 58  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_14075af80_key_2) == 0x5C, "Struct_14075af80_key_2 layout");
 }
@@ -1166,7 +1166,7 @@ namespace {
 // Struct_14075af80_key: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_14075af80_key {
     unsigned char _pad_0[0x58];
-    unsigned int unk58;  // 58
+    unsigned int flags;  // 58  src: GUESS (medium)
     unsigned char _pad_5C[0x4];
 };
 static_assert(sizeof(Struct_14075af80_key) == 0x60, "Struct_14075af80_key layout");
@@ -1174,8 +1174,8 @@ static_assert(sizeof(Struct_14075af80_key) == 0x60, "Struct_14075af80_key layout
 namespace {
 // Struct_14075af80_bucket: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
 struct Struct_14075af80_bucket {
-    unsigned long long unk00;           // 00
-    unsigned long long unk08;           // 08
+    unsigned long long faction;           // 00  src: GUESS (low)
+    unsigned long long friendCounts;           // 08  src: GUESS (medium)
     unsigned long long next;           // 10  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_14075af80_bucket) == 0x18, "Struct_14075af80_bucket layout");
@@ -1184,7 +1184,7 @@ namespace {
 // Struct_14075b630_p: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_14075b630_p {
     unsigned char _pad_0[0x19C];
-    float unk19C;  // 19C
+    float livingTime;  // 19C  src: GUESS (low) (field of Projectile)
 };
 static_assert(sizeof(Struct_14075b630_p) == 0x1A0, "Struct_14075b630_p layout");
 }
@@ -1192,9 +1192,9 @@ namespace {
 // Struct_14075b630_slotArr: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_14075b630_slotArr {
     unsigned char _pad_0[0x8];
-    unsigned int unk08;  // 08
+    unsigned int capacity;  // 08  src: GUESS (medium)
     unsigned char _pad_C[0x4];
-    unsigned char unk10[0x8];  // 10  src: SHAPE (embedded object: address only)
+    unsigned char count[0x8];  // 10  src: SHAPE (embedded object: address only); name src: GUESS (medium)
 };
 static_assert(sizeof(Struct_14075b630_slotArr) == 0x18, "Struct_14075b630_slotArr layout");
 }
@@ -2604,15 +2604,15 @@ bool PlayerCharacter::GetCanForceGreet() {
     BSPointerHandleManagerInterface_GetSmartPointer_7ed00((unsigned*)handle, (char**)&smartObject);
     bool allowed = true;  // src: GUESS (low)
     if (smartObject) {
-        Struct_14074c380_holder* holder = (Struct_14074c380_holder*)smartObject->unk40;  // src: GUESS (low)
+        Struct_14074c380_holder* holder = (Struct_14074c380_holder*)smartObject->baseForm;  // src: GUESS (low)
         if (holder) {
-            if (holder->unkE0)
+            if (holder->preventsForceGreet)
                 allowed = false;
         }
     }
     if (smartObject) {
-        NiRefObject* refHolder = (NiRefObject*)&smartObject->unk20;  // src: GUESS (low)
-        if ((_InterlockedDecrement((volatile long*)&smartObject->unk28) & 0x3FF) == 0)
+        NiRefObject* refHolder = (NiRefObject*)&smartObject->handleRefObject;  // src: GUESS (low)
+        if ((_InterlockedDecrement((volatile long*)&smartObject->refCount) & 0x3FF) == 0)
             ((NiRefObject*)refHolder)->DeleteThis();
     }
     return allowed;  // src: GUESS (low)
@@ -2646,11 +2646,11 @@ void PlayerCharacter::RemovePlayerMapMarker() {
     unsigned int markerHandle = self_->playerMapMarker;  // src: GUESS (confidence: high)
     unsigned int idx = markerHandle & 0xFFFFF;
     Struct_14074cd90_v3* handleEntry = ARRAY_ELEMENT(Struct_14074cd90_v3, BSPointerHandleManager_5_HandleEntries, idx);  // src: GUESS (confidence: medium)
-    if (((unsigned int)handleEntry->unk00 & 0x4000000) != 0 && (((unsigned int)handleEntry->unk00 ^ markerHandle) & 0x3F00000) == 0
+    if (((unsigned int)handleEntry->flags & 0x4000000) != 0 && (((unsigned int)handleEntry->flags ^ markerHandle) & 0x3F00000) == 0
         // FIX. The handle table entry is 16 bytes {u32 flags; pad; ptr +8}.
         // Retail 0x14074cdcf: mov rax,[rdx+8]; mov ecx,[rax+8]; shr ecx,0xb. The old code read (handleEntry + 4) on an
         // unsigned*, i.e. +0x10 = the NEXT entry's flags as a pointer (play-test crash 2, fault at +0x43).
-        && (((BSHandleRefObject*)handleEntry->unk08)->_refCount >> 11) == idx) {  // the handle index lives in refcount bits 11+
+        && (((BSHandleRefObject*)handleEntry->handleRefObject)->_refCount >> 11) == idx) {  // the handle index lives in refcount bits 11+
         BSPointerHandleManagerInterface_Destroy(&this->playerMapMarker);
     }
     self_->playerMapMarker = (BSUntypedPointerHandle_16_10_hNull);
@@ -2738,16 +2738,16 @@ char PlayerCharacter::GetLastSpaceForDoor(TESObjectDOOR* key /* src: GUESS (medi
     unsigned hash = key->formID;  // src: GUESS (medium)
     Struct_1407557c0_bucketTable* bucketTable = (Struct_1407557c0_bucketTable*)&this->randomDoorSpaceMap;  // src: GUESS (medium)
     unsigned bucketIndex = (*(unsigned (**)(char*, unsigned))(*(char**)bucketTable + 8))((char*)bucketTable, hash);  // src: GUESS (medium)
-    Struct_1407557c0_node* node = (Struct_1407557c0_node*)((char**)bucketTable->unk10)[bucketIndex];  // src: GUESS (medium)
+    Struct_1407557c0_node* node = (Struct_1407557c0_node*)((char**)bucketTable->buckets)[bucketIndex];  // src: GUESS (medium)
     if (!node) return 0xFF;
     for (;;) {
         // vfunc +0x10 compares the stored key at node+8 against our hash
-        if ((*(unsigned char (**)(char*, unsigned, unsigned))(*(char**)bucketTable + 0x10))((char*)bucketTable, hash, node->unk08))
+        if ((*(unsigned char (**)(char*, unsigned, unsigned))(*(char**)bucketTable + 0x10))((char*)bucketTable, hash, node->formId))
             break;
         node = (Struct_1407557c0_node*)node->next;  // next node in chain
         if (!node) return 0xFF;
     }
-    return node->unk0C;
+    return node->lastSpace;
 }
 
 // sub_140755860  name: PlayerCharacter::Actor_InsertOrSetFlagInHashTable  // src: GUESS (confidence: low) (hashes item+0x14 into bucket table, sets flag byte on match, else allocates and pushes a node)
@@ -2761,20 +2761,20 @@ void PlayerCharacter::Actor_InsertOrSetFlagInHashTable(TESObjectDOOR* item /* sr
     Struct_140755860_node* node = (Struct_140755860_node*)*(void***)((char*)this->randomDoorSpaceMap.unk10 + bucketOffset);  // src: GUESS (medium)
     if (node) {
         // walk the bucket chain looking for a matching key
-        while (!(*(bool (**)(void*, unsigned int, unsigned int))(*(char**)table + 0x10))(table, hash, node->unk08)) {
+        while (!(*(bool (**)(void*, unsigned int, unsigned int))(*(char**)table + 0x10))(table, hash, node->formId)) {
             node = (Struct_140755860_node*)node->next;
             if (!node)
                 goto LABEL_5;
         }
-        node->unk0C = flag;
+        node->lastSpace = flag;
     } else {
     LABEL_5:
         // key not present: allocate a new node and push it onto the bucket
         Struct_140755860_newNode* newNode = (Struct_140755860_newNode*)(*(void* (**)(void*))(*(char**)table + 0x28))(table);  // src: GUESS (medium)
         (*(void (**)(void*, void*, unsigned int, unsigned int))(*(char**)table + 0x18))(table, newNode, hash, flag);
-        newNode->unk00 = *(void**)((char*)this->randomDoorSpaceMap.unk10 + bucketOffset);
+        newNode->next = *(void**)((char*)this->randomDoorSpaceMap.unk10 + bucketOffset);
         *(void**)((char*)this->randomDoorSpaceMap.unk10 + bucketOffset) = newNode;
-        ++((Struct_140755860_self*)this)->unk630;  // src: GUESS (medium)
+        ++((Struct_140755860_self*)this)->entryCount;  // src: GUESS (medium)
     }
 }
 
@@ -3137,19 +3137,19 @@ void PlayerCharacter::DecrementFormCount(void* key__p, int slot /* src: GUESS (l
     if (!key) return;
     keyCopy = (Struct_14075af80_key*)key;
     s64 slotIndex = slot;  // src: GUESS (low)
-    if ((key->unk58) & 0x8000) {
+    if ((key->flags) & 0x8000) {
         counts[0] = 0;
         BSCRC32_CRC_8Bytes(&hash, (unsigned long long)key);
         unsigned long long table = (unsigned long long)this->factionOwnerFriendsMap.entries;  // src: GUESS (medium)
         if (table) {
             Struct_14075af80_bucket* bucket = (Struct_14075af80_bucket*)(table + 0x18ULL * (hash & (unsigned)(this->factionOwnerFriendsMap.capacity - 1)));  // src: GUESS (medium)
             if (bucket->next) {
-                while (bucket->unk00 != (unsigned long long)key) {
+                while (bucket->faction != (unsigned long long)key) {
                     bucket = (Struct_14075af80_bucket*)bucket->next;
                     if ((unsigned long long*)bucket == (unsigned long long*)this->factionOwnerFriendsMap.sentinel)
                         goto LABEL_9;
                 }
-                counts[0] = bucket->unk08;
+                counts[0] = bucket->friendCounts;
             }
         }
     LABEL_9:
@@ -3194,8 +3194,8 @@ void PlayerCharacter::TrackRune(TESObjectREFR* ref /* src: GUESS (medium) */) {
         slotArr = (Struct_14075b630_slotArr*)&this->runesCast;
         allocCtx[0] = (long long)BSTArrayAllocatorFunctor_BSTArrayHeapAllocator_vftable;
         allocCtx[1] = (long long)slotArr;
-        newIdx = BSTArrayBase_AddUninitialized((unsigned*)&slotArr->unk10, allocCtx,
-                                               slotArr->unk08, 4);
+        newIdx = BSTArrayBase_AddUninitialized((unsigned*)&slotArr->count, allocCtx,
+                                               slotArr->capacity, 4);
         if (newIdx != 0xFFFFFFFF)
             *(unsigned int*)(*(char**)slotArr + 4LL * newIdx) = key;
         return;
@@ -3214,9 +3214,9 @@ void PlayerCharacter::TrackRune(TESObjectREFR* ref /* src: GUESS (medium) */) {
                 // empty slot: use it immediately
                 hasEntry = 0;
                 bestSlot = i;
-            } else if (((Struct_14075b630_p*)g.p)->unk19C > bestScore) {
+            } else if (((Struct_14075b630_p*)g.p)->livingTime > bestScore) {
                 // track the entry with the highest score as the eviction candidate
-                bestScore = ((Struct_14075b630_p*)g.p)->unk19C;
+                bestScore = ((Struct_14075b630_p*)g.p)->livingTime;
                 bestSlot = i;
             }
         }

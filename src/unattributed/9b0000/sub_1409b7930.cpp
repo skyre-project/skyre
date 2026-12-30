@@ -7,9 +7,9 @@
 namespace {
 // Struct_1409b7930_oldRef: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_1409b7930_oldRef {
-    int unk00;  // 00
+    int refCount;  // 00  src: GUESS (medium)
     unsigned char _pad_4[0xC];
-    unsigned char unk10[0x8];  // 10  src: SHAPE (embedded object: address only)
+    unsigned char entries[0x8];  // 10  src: SHAPE (embedded object: address only); name src: GUESS (medium)
 };
 static_assert(sizeof(Struct_1409b7930_oldRef) == 0x18, "Struct_1409b7930_oldRef layout");
 }
@@ -21,7 +21,7 @@ struct Struct_1409b7930_node;
 namespace {
 // Struct_1409b7930_node: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_1409b7930_node {
-    unsigned int unk00;  // 00
+    unsigned int key;  // 00  src: GUESS (medium)
     unsigned char _pad_4[0x4];
     void* ref;                        // 08  src: GUESS (low)
     Struct_1409b7930_node* next;       // 10  src: GUESS (medium)
@@ -43,7 +43,7 @@ extern "C" unsigned char sub_1409b7930(clib::BSTScatterTable* map /* src: GUESS 
         unsigned long long idx = (unsigned long long)(unsigned)hash & (unsigned long long)mask;  // src: GUESS (medium)
         Struct_1409b7930_node* node = &((Struct_1409b7930_node*)buckets)[idx];  // src: GUESS (medium)
         if (node->next != nullptr) {
-            while (node->unk00 != *key) {
+            while (node->key != *key) {
                 node = node->next;
                 // Walked off the end of the chain: key not present.
                 if ((char*)node == (char*)map->sentinel)
@@ -51,7 +51,7 @@ extern "C" unsigned char sub_1409b7930(clib::BSTScatterTable* map /* src: GUESS 
             }
             volatile signed __int32* newRef = (volatile int*)node->ref;  // src: GUESS (medium)
             volatile Struct_1409b7930_oldRef* oldRef = (Struct_1409b7930_oldRef*)*outRef;  // src: GUESS (medium)
-            if (newRef != &oldRef->unk00) {
+            if (newRef != &oldRef->refCount) {
                 if (newRef)
                     _InterlockedIncrement((volatile long*)newRef);
                 *outRef = newRef;
@@ -59,7 +59,7 @@ extern "C" unsigned char sub_1409b7930(clib::BSTScatterTable* map /* src: GUESS 
                 if (oldRef) {
                     if (_InterlockedExchangeAdd((volatile long*)oldRef, -1) == 1) {
                         // sub_1409b7100 is ClearSharedEntryArray (clears the object's shared array).
-                        ClearSharedEntryArray((char*)&oldRef->unk10);
+                        ClearSharedEntryArray((char*)&oldRef->entries);
                         operator_delete_sized((void*)oldRef, 0x38);
                     }
                 }

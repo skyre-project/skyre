@@ -9,7 +9,7 @@ namespace {
 // Struct_140e67740_v8_b: the fields this code uses; src: SHAPE (1 accesses, class not known)
 struct Struct_140e67740_v8_b {
     unsigned char _pad_0[0x8];
-    unsigned long long unk08;  // 08
+    unsigned long long indices;  // 08  src: GUESS (medium)
 };
 }
 
@@ -17,8 +17,8 @@ namespace {
 // Struct_140e67740_v8: the fields this code uses; src: SHAPE (2 accesses, class not known)
 struct Struct_140e67740_v8 {
     unsigned char _pad_0[0x8];
-    unsigned long long unk08;           // 08
-    unsigned long long unk10;           // 10
+    unsigned long long indices;           // 08  src: GUESS (medium)
+    unsigned long long indexCount;           // 10  src: GUESS (medium)
 };
 }
 
@@ -64,11 +64,11 @@ extern "C" __int64 sub_140e67740(GFxMeshSet* self, char** out) {
             strokes = (unsigned long long)self->Strokes;
             v.u = *(unsigned*)(strokeOffset + strokes);
             Wr(out, &v, 4);
-            r14 = ((Struct_140e67740_v8*)((char*)strokeOffset + strokes))->unk10;
+            r14 = ((Struct_140e67740_v8*)((char*)strokeOffset + strokes))->indexCount;
             v.u = r14;
             Wr(out, &v, 4);
             for (i = 0; i < r14; ++i) {
-                v.w = ((unsigned short*)(((Struct_140e67740_v8_b*)((char*)strokeOffset + strokes))->unk08))[i];
+                v.w = ((unsigned short*)(((Struct_140e67740_v8_b*)((char*)strokeOffset + strokes))->indices))[i];
                 Wr(out, &v, 2);
             }
             strokeOffset += 0x98;

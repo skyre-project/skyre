@@ -346,8 +346,8 @@ static_assert(sizeof(Struct_1404af6e0_parent) == 0x20, "Struct_1404af6e0_parent 
 namespace {
 // Struct_1404af6e0_bucket: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
 struct Struct_1404af6e0_bucket {
-    unsigned long long unk00;           // 00
-    unsigned long long unk08;           // 08
+    unsigned long long key;           // 00  src: GUESS (medium)
+    unsigned long long sequence;           // 08  src: GUESS (medium)
     unsigned long long next;           // 10  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_1404af6e0_bucket) == 0x18, "Struct_1404af6e0_bucket layout");
@@ -357,9 +357,9 @@ namespace {
 struct Struct_1404af6e0_target {
     void* unk00;  // 00
     unsigned char _pad_8[0x74];
-    unsigned int unk7C;  // 7C
+    unsigned int bucketCount;  // 7C  src: GUESS (medium)
     unsigned char _pad_80[0x8];
-    void* unk88;  // 88
+    void* sentinel;  // 88  src: GUESS (medium)
     unsigned char _pad_90[0x8];
     void* buckets;  // 98  src: GUESS (low)
 };
@@ -989,13 +989,13 @@ void BSTempEffectParticle::ActivateSequenceByName(const char* name /* src: GUESS
         BSCRC32_CRC_8Bytes(&hash, (unsigned long long)key);
         char* buckets = (char*)target->buckets;  // src: GUESS (medium) (hash bucket array)
         if (buckets) {
-            Struct_1404af6e0_bucket* bucket = (Struct_1404af6e0_bucket*)(buckets + 0x18 * ((unsigned long long)(target->unk7C - 1) & hash));  // src: GUESS (medium)
+            Struct_1404af6e0_bucket* bucket = (Struct_1404af6e0_bucket*)(buckets + 0x18 * ((unsigned long long)(target->bucketCount - 1) & hash));  // src: GUESS (medium)
             if (bucket->next) {
-                while (bucket->unk00 != (unsigned long long)key) {
+                while (bucket->key != (unsigned long long)key) {
                     bucket = (Struct_1404af6e0_bucket*)bucket->next;
-                    if ((unsigned long long*)bucket == (unsigned long long*)target->unk88) goto l17;
+                    if ((unsigned long long*)bucket == (unsigned long long*)target->sentinel) goto l17;
                 }
-                entry = (NiControllerSequence*)bucket->unk08;
+                entry = (NiControllerSequence*)bucket->sequence;
             }
         }
     l17:

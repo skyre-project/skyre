@@ -84,7 +84,7 @@ extern "C" void* sub_14136eb50(Struct_14134b2f0* self, unsigned long long* sessi
     self->unk00 = bnet_HttpRequest_void_t_vftable;
     JsonWriter_ctor_ffec0(&self->jsonWriter);
     self->callback = callback[0];
-    self->callbackControl = callback[1];
+    self->callbackDeleter = callback[1];
     callback[0] = 0;
     callback[1] = 0;
     self->unk23038 = 0;

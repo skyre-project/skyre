@@ -16,7 +16,7 @@ namespace {
 // Struct_14038d630_target: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_14038d630_target {
     unsigned char _pad_0[0x1A];
-    unsigned char unk1A;  // 1A
+    unsigned char formType;  // 1A  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_14038d630_target) == 0x1B, "Struct_14038d630_target layout");
 }
@@ -25,7 +25,7 @@ namespace {
 // Struct_14038d630_entry: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
 struct Struct_14038d630_entry {
     Struct_14038d630_unk00* unk00;      // 00
-    float unk08;                        // 08
+    float actorValueId;                        // 08  src: GUESS (medium)
     float scale;                        // 0C  src: GUESS (low)
 };
 static_assert(sizeof(Struct_14038d630_entry) == 0x10, "Struct_14038d630_entry layout");
@@ -50,13 +50,13 @@ extern "C" void sub_14038d630(Struct_14038d630_target* target /* src: GUESS (low
 
     float* out = *values;  // src: GUESS (medium)
     // only actor forms (type byte 0x3E) can receive the AV change
-    if (target && target->unk1A == 0x3E)
+    if (target && target->formType == 0x3E)
         actorRef = (char*)target;
 
     float scale = entry->scale;  // src: GUESS (medium)
     if (actorRef) {
         char* avo = actorRef + 0xB8;  // src: GUESS (medium)
-        int64_t av = entry->unk08;  // src: GUESS (low)
+        int64_t av = entry->actorValueId;  // src: GUESS (low)
         float val = (*(float (**)(char*, int64_t))(*(char**)avo + 8))(avo, av);
         *out = val * scale;
     }

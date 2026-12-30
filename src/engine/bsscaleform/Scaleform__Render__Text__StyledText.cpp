@@ -22,10 +22,10 @@ struct Opaque_140e3c150_createdRec;
 namespace {
 // Struct_140e3c150_topRecord: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
 struct Struct_140e3c150_topRecord {
-    long long unk00;                    // 00
+    long long chars;                    // 00  src: GUESS (medium)
     long long recLength;                    // 08  src: GUESS (low)
     unsigned char _pad_10[0x28];
-    long long unk38;  // 38
+    long long startIndex;  // 38  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_140e3c150_topRecord) == 0x40, "Struct_140e3c150_topRecord layout");
 }
@@ -139,10 +139,10 @@ ScaleformStyledTextRecord* Scaleform__Render__Text__StyledText::AppendNewParagra
         unsigned long long recLen = topRecord->recLength;  // src: GUESS (medium)
         if (recLen != 0) {
             unsigned long long trimmedLen = recLen - 1;  // src: GUESS (medium)
-            if (topRecord->unk00 != 0 && trimmedLen < recLen) prevEnd = &((short*)topRecord->unk00)[trimmedLen];
+            if (topRecord->chars != 0 && trimmedLen < recLen) prevEnd = &((short*)topRecord->chars)[trimmedLen];
             if (*prevEnd == 0) recLen = trimmedLen;
         }
-        prevEnd = (short*)(recLen + topRecord->unk38);
+        prevEnd = (short*)(recLen + topRecord->startIndex);
     }
     Opaque_140e3c150_createdRec* createdRec = (Opaque_140e3c150_createdRec*)GFxTextAllocator_AllocateParagraph_3bf70(GFxStyledText_GetAllocator(self));  // src: GUESS (medium)
     GArrayDataBase_ResizeNoConstruct(&*(long long*)&self->Paragraphs, &*(long long*)&self->Paragraphs, (long long)self->Paragraphs_Size + 1);

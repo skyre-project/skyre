@@ -9,7 +9,7 @@ namespace {
 // Struct_140e551b0_v5: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_140e551b0_v5 {
     unsigned char _pad_0[0x20];
-    unsigned char unk20[0x8];  // 20  src: SHAPE (embedded object: address only)
+    unsigned char objectInterface[0x8];  // 20  src: SHAPE (embedded object: address only); name src: GUESS (medium)
 };
 static_assert(sizeof(Struct_140e551b0_v5) == 0x28, "Struct_140e551b0_v5 layout");
 }
@@ -18,7 +18,7 @@ namespace {
 // Struct_140e551b0_ctx: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_140e551b0_ctx {
     unsigned char _pad_0[0xF0];
-    char* unkF0;  // F0
+    char* stringContext;  // F0  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_140e551b0_ctx) == 0xF8, "Struct_140e551b0_ctx layout");
 }
@@ -27,8 +27,8 @@ namespace {
 // Struct_140e551b0_r8_base: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_140e551b0_r8_base {
     unsigned char _pad_0[0x110];
-    unsigned char unk110[0x440];        // 110  src: SHAPE (embedded object: address only)
-    char* unk550;                       // 550
+    unsigned char className[0x440];        // 110  src: SHAPE (embedded object: address only); name src: GUESS (medium)
+    char* package;                       // 550  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_140e551b0_r8_base) == 0x558, "Struct_140e551b0_r8_base layout");
 }
@@ -68,11 +68,11 @@ extern "C" void sub_140e551b0(GASFnCall* fnCall /* src: GUESS (medium) */) {
         Struct_140e551b0_v5* childObject = (Struct_140e551b0_v5*)GASValue_ToObject(argValue, (char*)fnCall->Env);
         if (childObject) {
             Struct_140e551b0_ctx* ctx = (Struct_140e551b0_ctx*)fnCall->Env;
-            Struct_140e551b0_r8_base* r8_base = (Struct_140e551b0_r8_base*)ctx->unkF0;
+            Struct_140e551b0_r8_base* r8_base = (Struct_140e551b0_r8_base*)ctx->stringContext;
             GASObject* newObject = GASEnvironment_OperatorNew_2c5e0(
                 ctx,
-                r8_base->unk550,
-                &r8_base->unk110,
+                r8_base->package,
+                &r8_base->className,
                 0,
                 0xFFFFFFFF);
 
@@ -81,7 +81,7 @@ extern "C" void sub_140e551b0(GASFnCall* fnCall /* src: GUESS (medium) */) {
             so.obj = (char*)newObject;
             so.vtbl = &off_141A3FA08;
 
-            char* target = (char*)&childObject->unk20;
+            char* target = (char*)&childObject->objectInterface;
             (*(void (**)(char*, char*, StackObj*, uint64_t, uint64_t))(*(uint64_t*)target + 0x40))(
                 target,
                 so.ctx + 0xF0,

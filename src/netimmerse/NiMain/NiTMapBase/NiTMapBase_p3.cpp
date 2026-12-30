@@ -10,9 +10,9 @@ namespace {
 // Struct_1402d6430_dst: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_1402d6430_dst {
     unsigned char _pad_0[0x8];
-    unsigned int unk08;  // 08
+    unsigned int key;  // 08  src: GUESS (medium)
     unsigned char _pad_C[0x4];
-    void* unk10;  // 10
+    void* multiBoundNode;  // 10  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_1402d6430_dst) == 0x18, "Struct_1402d6430_dst layout");
 }
@@ -73,14 +73,14 @@ NiTMapBase* NiTMapBase::DeletingDtor_TESObjectREFR_BSMultiBoundNode(unsigned int
 // sub_1402d6430  name: NiTMapBase<DFALL<NiTMapItem<BSPointerHandle<TESObjectREFR,BSUntypedPointerHandle<20,6> >,NiPointer<BSMultiBoundNode> > >,BSPointerHandle<TESObjectREFR,BSUntypedPointerHandle<20,6> >,NiPointer<BSMultiBoundNode> >::SetValue  // src: LE_MAP (by vtable slot, confidence: high: slot 0x3 of NiTMapBase<DFALL<NiTMapItem<BSPointerHandle<TESObjectREFR,BSUntypedPointerHandle<20,6> >,NiPointer<BSMultiBoundNode> > >,BSPointerHandle<TESObjectREFR,BSUntypedPointerHandle<20,6> >,NiPointer<BSMultiBoundNode> >; the LE vtables of the classes with this slot have it there)
 __int64 NiTMapBase::SetValue(char* dst /* src: GUESS (medium) */, unsigned int* srcValue /* src: GUESS (medium) */, __int64* srcPtr /* src: GUESS (medium) */) {
     SKD_FN(1402d6430);
-    ((Struct_1402d6430_dst*)dst)->unk08 = *srcValue;
-    volatile long* oldObj = *(volatile long**)&((Struct_1402d6430_dst*)dst)->unk10;  // src: GUESS (medium)
+    ((Struct_1402d6430_dst*)dst)->key = *srcValue;
+    volatile long* oldObj = *(volatile long**)&((Struct_1402d6430_dst*)dst)->multiBoundNode;  // src: GUESS (medium)
     __int64 ret = *srcPtr;  // src: GUESS (medium)
     if ((__int64)oldObj != ret) {
         // Take a reference on the new object before storing it.
         if (ret)
             _InterlockedIncrement((volatile long*)(ret + 8));
-        *(__int64*)&((Struct_1402d6430_dst*)dst)->unk10 = ret;
+        *(__int64*)&((Struct_1402d6430_dst*)dst)->multiBoundNode = ret;
         // Drop the reference on the old object; free it when the count reaches zero.
         if (oldObj) {
             ret = (unsigned int)_InterlockedExchangeAdd(oldObj + 2, -1);

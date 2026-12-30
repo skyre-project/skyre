@@ -5,9 +5,9 @@ namespace {
 // Struct_14160fe60_self: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_14160fe60_self {
     unsigned char _pad_0[0x58];
-    unsigned char unk58;  // 58
+    unsigned char isClosing;  // 58  src: GUESS (low)
     unsigned char _pad_59[0x5F];
-    unsigned char unkB8;  // B8
+    unsigned char isAllDownloaded;  // B8  src: GUESS (low)
     unsigned char _pad_B9[0x7];
 };
 static_assert(sizeof(Struct_14160fe60_self) == 0xC0, "Struct_14160fe60_self layout");
@@ -15,10 +15,10 @@ static_assert(sizeof(Struct_14160fe60_self) == 0xC0, "Struct_14160fe60_self layo
 extern "C" void SendMarketplaceEvent(unsigned code /* src: GUESS (medium) */);  // 1415c1c10
 
 extern "C" void sub_14160fe60(Struct_14160fe60_self* self /* src: GUESS (high) */) {
-    if (self->unkB8) {
-        self->unk58 = 1;
+    if (self->isAllDownloaded) {
+        self->isClosing = 1;
     } else {
         SendMarketplaceEvent(0x1Cu);
-        self->unk58 = 1;
+        self->isClosing = 1;
     }
 }

@@ -8,7 +8,7 @@ namespace {
 // Struct_140dc0fd0_v10: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_140dc0fd0_v10 {
     unsigned char _pad_0[0x10];
-    int unk10;  // 10
+    int refCount;  // 10  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_140dc0fd0_v10) == 0x14, "Struct_140dc0fd0_v10 layout");
 }
@@ -17,7 +17,7 @@ namespace {
 // Struct_140dc0fd0_a5: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_140dc0fd0_a5 {
     unsigned char _pad_0[0x10];
-    int unk10;  // 10
+    int refCount;  // 10  src: GUESS (medium)
     unsigned char _pad_14[0xBC];
     long long characterHandle;  // D0  src: GUESS (low)
 };
@@ -28,7 +28,7 @@ namespace {
 // Struct_140dc0fd0_v9: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_140dc0fd0_v9 {
     unsigned char _pad_0[0x18];
-    long long unk18;  // 18
+    long long namePath;  // 18  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_140dc0fd0_v9) == 0x20, "Struct_140dc0fd0_v9 layout");
 }
@@ -54,12 +54,12 @@ extern "C" char sub_140dc0fd0(long long rootBase /* src: GUESS (medium) */, GASE
         Struct_140dc0fd0_v9* characterHandle = (Struct_140dc0fd0_v9*)ptarget->characterHandle;
         if (!characterHandle)
             characterHandle = (Struct_140dc0fd0_v9*)GFxASCharacter_CreateCharacterHandle((long long*)ptarget);
-        Struct_140dc0fd0_v10* unk18 = (Struct_140dc0fd0_v10*)characterHandle->unk18;
+        Struct_140dc0fd0_v10* unk18 = (Struct_140dc0fd0_v10*)characterHandle->namePath;
         Ctx c;
         c.vt = GASMouseCtorFunction_LocalInvokeCallback_vftable;
         ptarget = (Struct_140dc0fd0_a5*)unk18;
         c.ref = (long long*)&ptarget;
-        ++unk18->unk10;
+        ++unk18->refCount;
         long long t = rootBase - 0x70;
         long long* pthis = t ? (long long*)(t + 0x20) : nullptr;
         long long eventName = (long long)(*(int64_t*)&environment->StringContext_pContext) + 0x350;
@@ -69,7 +69,7 @@ extern "C" char sub_140dc0fd0(long long rootBase /* src: GUESS (medium) */, GASE
         c.fc = 0x68;
         c.f18 = button;
         char result = GASAsBroadcaster_BroadcastMessageWithCallback(environment, pthis, eventName, &c);
-        if (--ptarget->unk10 == 0)
+        if (--ptarget->refCount == 0)
             GASStringNode_ReleaseNode((Obj*)ptarget);
         return result;
     } else {

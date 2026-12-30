@@ -73,7 +73,7 @@ extern "C" char* sub_14134c8b0(Struct_14134b2f0* self, unsigned long long* pair 
     self->unk00 = bnet_Mods_ContentMediaRequest_Base_vftable;
     JsonWriter_ctor_ffec0(&self->jsonWriter);
     self->callback = callbackRef[0];
-    self->callbackControl = callbackRef[1];
+    self->callbackDeleter = callbackRef[1];
     callbackRef[0] = 0;
     callbackRef[1] = 0;
     self->unk23038 = 0;

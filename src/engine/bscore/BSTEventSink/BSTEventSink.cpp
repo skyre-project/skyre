@@ -168,7 +168,7 @@ struct Struct_1407b59e0_this {
     unsigned char _pad_0[0x8];
     void* unk08;  // 08
     unsigned char _pad_10[0x10];
-    unsigned char unk20[0x8];  // 20  src: SHAPE (embedded object: address only)
+    unsigned char avoidNodes[0x8];  // 20  src: SHAPE (embedded object: address only); name src: GUESS (medium)
 };
 static_assert(sizeof(Struct_1407b59e0_this) == 0x28, "Struct_1407b59e0_this layout");
 }
@@ -1842,7 +1842,7 @@ char* BSTEventSink::Construct_1407b59e0() {
     // base vtable first, then the subobject at +0x20 is constructed
     (*(void**)this) = StaticAvoidNodeManager_vftable;
     ((Struct_1407b59e0_this*)this)->unk08 = StaticAvoidNodeManager_vftable_BSTSingletonExplicit;
-    BSTArrayBase_ClearAndFree_b66b0((char*)((Struct_1407b59e0_this*)this)->unk20);
+    BSTArrayBase_ClearAndFree_b66b0((char*)((Struct_1407b59e0_this*)this)->avoidNodes);
     StaticAvoidNodeManager_pInstance = 0;
     // final vtable is installed after the base work above
     ((Struct_1407b59e0_this*)this)->unk08 = BSTEventSink_CellAttachDetachEvent_vftable;

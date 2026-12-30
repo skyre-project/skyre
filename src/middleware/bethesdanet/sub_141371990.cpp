@@ -21,7 +21,7 @@ static_assert(sizeof(Struct_141371990_inner) == 0x2C0, "Struct_141371990_inner l
 // Struct_141371990_owner: the object passed in; holds the inner object at +0x23028; src: SHAPE (unk<offset>, class not known)
 struct Struct_141371990_owner {
     unsigned char _pad_0[0x23028];
-    Struct_141371990_inner* inner;  // 23028
+    Struct_141371990_inner* callback;  // 23028  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_141371990_owner) == 0x23030, "Struct_141371990_owner layout");
 }
@@ -30,7 +30,7 @@ static_assert(sizeof(Struct_141371990_owner) == 0x23030, "Struct_141371990_owner
 extern "C" void FixedString_Append_28a50(Struct_141371990_message* self, const char* text);  // 141328a50
 
 extern "C" void sub_141371990(Struct_141371990_owner* self /* src: GUESS (high) */, const char* text /* src: GUESS (high) */) {
-    Struct_141371990_inner* inner = self->inner;
+    Struct_141371990_inner* inner = self->callback;
     if (inner->message.unk08 != 0)
         return;
     inner->message.unk08 = 0;

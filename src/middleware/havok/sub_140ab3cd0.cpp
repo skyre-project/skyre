@@ -8,7 +8,7 @@ namespace {
 // Struct_140ab3cd0_v4: the fields this code uses; src: SHAPE (2 accesses, class not known)
 struct Struct_140ab3cd0_v4 {
     unsigned char _pad_0[0x18];
-    char* unk18;  // 18
+    char* instanceSlot;  // 18  src: GUESS (medium)
 };
 }
 
@@ -16,7 +16,7 @@ namespace {
 // Struct_140ab3cd0_v0: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_140ab3cd0_v0 {
     unsigned char _pad_0[0x10];
-    char* unk10;  // 10
+    char* next;  // 10  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_140ab3cd0_v0) == 0x18, "Struct_140ab3cd0_v0 layout");
 }
@@ -43,7 +43,7 @@ extern "C" void* sub_140ab3cd0() {
     a.data = (void**)a.inl;
     a.count = 0;
     a.cap = 0x80000080;
-    for (; node; node = (Struct_140ab3cd0_v0*)node->unk10) {
+    for (; node; node = (Struct_140ab3cd0_v0*)node->next) {
         if (a.count == (int)(a.cap & 0x3fffffff)) {
             hkArrayUtil_reserveMore((void***)hkContainerHeapAllocator_s_alloc, &a, 8);
         }
@@ -54,11 +54,11 @@ extern "C" void* sub_140ab3cd0() {
     long long index = a.count - 1;
     if (index >= 0) {
         do {
-            void** p = (void**)((Struct_140ab3cd0_v4*)a.data[index])->unk18;
+            void** p = (void**)((Struct_140ab3cd0_v4*)a.data[index])->instanceSlot;
             result = p;
             if (*p) {
                 RefCountedObject_Release(*p);
-                p = (void**)((Struct_140ab3cd0_v4*)a.data[index])->unk18;
+                p = (void**)((Struct_140ab3cd0_v4*)a.data[index])->instanceSlot;
                 result = p;
                 *p = 0;
             }

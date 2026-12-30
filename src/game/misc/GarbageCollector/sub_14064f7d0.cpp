@@ -12,8 +12,8 @@ namespace {
 // Struct_14064f7d0_self: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_14064f7d0_self {
     unsigned char _pad_0[0x38];
-    unsigned char unk38[0x10];          // 38  src: SHAPE (embedded object: address only)
-    unsigned int unk48;                 // 48
+    unsigned char handles[0x10];          // 38  src: SHAPE (embedded object: address only); name src: GUESS (medium)
+    unsigned int handleCount;                 // 48  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_14064f7d0_self) == 0x4C, "Struct_14064f7d0_self layout");
 }
@@ -22,7 +22,7 @@ namespace {
 // Struct_14064f7d0_r: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_14064f7d0_r {
     unsigned char _pad_0[0x28];
-    unsigned int unk28;  // 28
+    unsigned int refCount;  // 28  src: GUESS (medium)
     unsigned char _pad_2C[0x4];
 };
 static_assert(sizeof(Struct_14064f7d0_r) == 0x30, "Struct_14064f7d0_r layout");
@@ -110,17 +110,17 @@ __forceinline void ReleaseHandle(unsigned h) {
 
 extern "C" unsigned long long sub_14064f7d0(Struct_14064f7d0_self* self) {
     unsigned handle = 0;
-    unsigned* sizeField = &self->unk48;  // src: GUESS (medium) array size at +0x48
+    unsigned* sizeField = &self->handleCount;  // src: GUESS (medium) array size at +0x48
     if (*sizeField) {
         bool done = false;
-        Arr* handles = (Arr*)&self->unk38;  // src: GUESS (medium) RefHandle array at +0x38
+        Arr* handles = (Arr*)&self->handles;  // src: GUESS (medium) RefHandle array at +0x38
         unsigned* cur = handles->size ? handles->data : 0;  // src: GUESS (medium) walk cursor
         while (cur != (handles->size ? handles->data + handles->size : 0) && !done) {
             handle = *cur;
             RefPtr ref;
             BSPointerHandleManagerInterface_GetSmartPointer(&handle, &ref);
             Struct_14064f7d0_r* r = (Struct_14064f7d0_r*)ref.p;
-            if (r && (r->unk28 & 0x3FF) > 2 && !TESObjectREFR_GetRefPersists((TESObjectREFR*)r)) {
+            if (r && (r->refCount & 0x3FF) > 2 && !TESObjectREFR_GetRefPersists((TESObjectREFR*)r)) {
                 ++cur;
             } else {
                 // Release the handle unless the reference is still kept alive elsewhere.

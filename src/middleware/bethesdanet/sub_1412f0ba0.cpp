@@ -8,7 +8,7 @@ namespace {
 // Struct_1412f0ba0_a2: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_1412f0ba0_a2 {
     unsigned char _pad_0[0x20];
-    unsigned char unk20[0x8];  // 20  src: SHAPE (embedded object: address only)
+    unsigned char path[0x8];  // 20  src: SHAPE (embedded object: address only); name src: GUESS (medium)
 };
 static_assert(sizeof(Struct_1412f0ba0_a2) == 0x28, "Struct_1412f0ba0_a2 layout");
 }
@@ -17,7 +17,7 @@ namespace {
 // Struct_1412f0ba0_b2: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_1412f0ba0_b2 {
     unsigned char _pad_0[0x1A70];
-    void* unk1A70;  // 1A70
+    void* network;  // 1A70  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_1412f0ba0_b2) == 0x1A78, "Struct_1412f0ba0_b2 layout");
 }
@@ -35,7 +35,7 @@ namespace {
 // Struct_1412f0ba0_base: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_1412f0ba0_base {
     unsigned char _pad_0[0x1A70];
-    Struct_1412f0ba0_base_unk1A70* unk1A70;  // 1A70
+    Struct_1412f0ba0_base_unk1A70* network;  // 1A70  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_1412f0ba0_base) == 0x1A78, "Struct_1412f0ba0_base layout");
 }
@@ -67,9 +67,9 @@ extern "C" void* sub_1412f0ba0(void* object /* src: GUESS (low) */, Struct_1412f
     Fn transportHolder;
     if (bnet_Library_IsRunning(object)) {
         Fn function;
-        bnet_UploadChunkRequest_ctor_42b60(&function, ((void**)uploadInfo)[0], ((void**)uploadInfo)[1], &uploadInfo->unk20, factory, true, true);
+        bnet_UploadChunkRequest_ctor_42b60(&function, ((void**)uploadInfo)[0], ((void**)uploadInfo)[1], &uploadInfo->path, factory, true, true);
         Struct_1412f0ba0_base* base = (Struct_1412f0ba0_base*)bnet_GetGlobalContext();
-        void* unk6B0 = &base->unk1A70->unk6B0;
+        void* unk6B0 = &base->network->unk6B0;
         void* p = g_bnet_ModDetails_dtor_pItem(0x31a8);
         char* transportObj = (char*)bnet_WinHttpTransport_Create(p, (long long)(&function), (long long)((void**)uploadInfo)[2], (long long)((void**)uploadInfo)[3], &unk6B0);
         transportHolder.obj = transportObj;
@@ -78,7 +78,7 @@ extern "C" void* sub_1412f0ba0(void* object /* src: GUESS (low) */, Struct_1412f
         if (sub_1412fe140((char*)c))
             transportObj[0x200] = 1;
         Struct_1412f0ba0_b2* b2 = (Struct_1412f0ba0_b2*)bnet_GetGlobalContext();
-        bnet_Client_QueueTask_ee740(b2->unk1A70, object, &transportHolder);
+        bnet_Client_QueueTask_ee740(b2->network, object, &transportHolder);
     } else {
         void* r6 = (*(void* (**)(void*, Fn*))(*(char**)factory + 0x18))(factory, &transportHolder);
         bnet_MakeOperation_AndQueueCallback_db100(object, 0x1000000000006ULL, r6);

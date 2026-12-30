@@ -11,10 +11,10 @@ namespace {
 // Struct_140764e00_dstArr: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_140764e00_dstArr {
     unsigned char _pad_0[0x8];
-    void* unk08;                        // 08
+    void* entries;                        // 08  src: GUESS (medium)
     unsigned int capacity;                 // 10  src: GUESS (low)
     unsigned char _pad_14[0x4];
-    unsigned char unk18[0x8];  // 18  src: SHAPE (embedded object: address only)
+    unsigned char count[0x8];  // 18  src: SHAPE (embedded object: address only); name src: GUESS (medium)
 };
 static_assert(sizeof(Struct_140764e00_dstArr) == 0x20, "Struct_140764e00_dstArr layout");
 }
@@ -25,7 +25,7 @@ extern "C" unsigned int BSTArrayBase_AddUninitialized(void* size, void* functor,
 extern "C" char vtbl_1417efb40[];
 
 extern "C" char sub_140764e00(clib::BSTArray<void>* srcArr /* src: GUESS (medium) */, Struct_140764e00_dstArr* dstArr /* src: GUESS (medium) */) {
-    unsigned* dstSizePtr = (unsigned*)&dstArr->unk18;  // src: GUESS (medium)
+    unsigned* dstSizePtr = (unsigned*)&dstArr->count;  // src: GUESS (medium)
     unsigned srcCount = srcArr->size;  // src: GUESS (medium)
     if (*dstSizePtr >= srcCount) {
         unsigned* src = 0;  // src: GUESS (medium)
@@ -38,7 +38,7 @@ extern "C" char sub_140764e00(clib::BSTArray<void>* srcArr /* src: GUESS (medium
         if (src > end) cnt = 0;
         unsigned di = 0;  // src: GUESS (medium)
         for (u64 k = 0; k != cnt; ++k)  // src: GUESS (low)
-            (((unsigned int*)dstArr->unk08))[di++] = *src++;
+            (((unsigned int*)dstArr->entries))[di++] = *src++;
         srcCount = srcArr->size;
         if (srcCount) {
             unsigned dstSize = *dstSizePtr;  // src: GUESS (medium)
@@ -64,7 +64,7 @@ extern "C" char sub_140764e00(clib::BSTArray<void>* srcArr /* src: GUESS (medium
                     cntz = srcCount - (unsigned)from;
                 }
                 if (nz) {
-                    unsigned* z = (unsigned int*)dstArr->unk08 + from;  // src: GUESS (medium)
+                    unsigned* z = (unsigned int*)dstArr->entries + from;  // src: GUESS (medium)
                     for (u64 i = cntz; i; --i) *z++ = 0;  // src: GUESS (low)
                 }
             }
@@ -103,7 +103,7 @@ extern "C" char sub_140764e00(clib::BSTArray<void>* srcArr /* src: GUESS (medium
         } else {
             idx = si++;
         }
-        (((unsigned int*)dstArr->unk08))[idx] = *p;
+        (((unsigned int*)dstArr->entries))[idx] = *p;
         ++p;
     } while (p != pe);
     return 1;

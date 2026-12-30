@@ -20,7 +20,7 @@
 namespace {
 // Struct_140f9dd10_unk90_el: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_140f9dd10_unk90_el {
-    unsigned char unk00[0x8];  // 00  src: SHAPE (embedded object: address only)
+    unsigned char record[0x8];  // 00  src: SHAPE (embedded object: address only); name src: GUESS (low)
     unsigned char _pad_8[0x18];
 };
 static_assert(sizeof(Struct_140f9dd10_unk90_el) == 0x20, "Struct_140f9dd10_unk90_el layout");
@@ -30,7 +30,7 @@ namespace {
 // Struct_140f9dd10_unkA8: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_140f9dd10_unkA8 {
     unsigned char _pad_0[0x118];
-    char* unk118;  // 118
+    char* children;  // 118  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_140f9dd10_unkA8) == 0x120, "Struct_140f9dd10_unkA8 layout");
 }
@@ -54,9 +54,9 @@ namespace {
 // Struct_140f9dd10_record: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_140f9dd10_record {
     unsigned char _pad_0[0xC];
-    float unk0C;  // 0C
+    float age;  // 0C  src: GUESS (low)
     unsigned char _pad_10[0x4];
-    float unk14;  // 14
+    float lastUpdateTime;  // 14  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_140f9dd10_record) == 0x18, "Struct_140f9dd10_record layout");
 }
@@ -276,13 +276,13 @@ char BSPSysHavokUpdateModifier::Update(float value /* src: GUESS (low) */, Struc
     void* object;  // src: GUESS (medium) element of the object array at +0x118
     (void)((void*)this);
     for (i = 0; i < data->unk7C; ++i) {
-        record = (Struct_140f9dd10_record*)((Struct_140f9dd10_unk90_el*)data->unk90)[i].unk00;
-        object = ((void**)((Struct_140f9dd10_unkA8*)data->unkA8)->unk118)[i];
+        record = (Struct_140f9dd10_record*)((Struct_140f9dd10_unk90_el*)data->unk90)[i].record;
+        object = ((void**)((Struct_140f9dd10_unkA8*)data->unkA8)->children)[i];
         Pair160 pair;  // src: GUESS (medium) {value, 1} argument for the vfunc call
-        pair.f = record->unk0C;
+        pair.f = record->age;
         pair.i = 1;
         (*(void (**)(void*, Pair160*, void*))(*(char**)object + 0x160))(object, &pair, 0);
-        record->unk14 = value;
+        record->lastUpdateTime = value;
     }
     return 1;
 }
@@ -293,7 +293,7 @@ __int64 BSPSysHavokUpdateModifier::Initialize(Struct_140fa1eb0* ctx /* src: GUES
     __int64 idx = index;  // src: GUESS (low)
     this->NiPSysMeshUpdateModifier::Initialize((char*)ctx, index);
     // Per-particle transform record: three dwords from data, then constant blocks at +0x48, +0x58, +0x68.
-    Opaque_140f9ddc0_table* table = (Opaque_140f9ddc0_table*)((Struct_140f9dd10_unkA8*)ctx->unkA8)->unk118;  // src: GUESS (low)
+    Opaque_140f9ddc0_table* table = (Opaque_140f9ddc0_table*)((Struct_140f9dd10_unkA8*)ctx->unkA8)->children;  // src: GUESS (low)
     Struct_140f9ddc0_dst* dst = (Struct_140f9ddc0_dst*)((char**)table)[idx];  // src: GUESS (low)
     char* ptsBase = (char*)ctx->unk90;  // src: GUESS (low)
     unsigned int* srcVec = (unsigned int*)data + idx * 3;  // src: GUESS (low)

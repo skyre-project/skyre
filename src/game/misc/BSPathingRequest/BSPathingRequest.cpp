@@ -84,7 +84,7 @@ namespace {
 // Struct_1411cbb10_dstPtr: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_1411cbb10_dstPtr {
     void* unk00;                        // 00
-    int unk08;                          // 08
+    int refCount;                          // 08  src: GUESS (medium)
     unsigned char _pad_C[0x4];
 };
 static_assert(sizeof(Struct_1411cbb10_dstPtr) == 0x10, "Struct_1411cbb10_dstPtr layout");
@@ -94,7 +94,7 @@ namespace {
 // Struct_1411cbb10_srcPtr: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_1411cbb10_srcPtr {
     unsigned char _pad_0[0x8];
-    int unk08;  // 08
+    int refCount;  // 08  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_1411cbb10_srcPtr) == 0xC, "Struct_1411cbb10_srcPtr layout");
 }
@@ -216,8 +216,8 @@ namespace {
 // Struct_14071f990_self: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_14071f990_self {
     unsigned char _pad_0[0x58];
-    unsigned char unk58[0x2B];          // 58  src: SHAPE (embedded object: address only)
-    unsigned char unk83[0x5];           // 83  src: SHAPE (embedded object: address only)
+    unsigned char destination[0x2B];          // 58  src: SHAPE (embedded object: address only); name src: GUESS (medium)
+    unsigned char locationFlags[0x5];           // 83  src: SHAPE (embedded object: address only); name src: GUESS (low)
 };
 static_assert(sizeof(Struct_14071f990_self) == 0x88, "Struct_14071f990_self layout");
 }
@@ -360,10 +360,10 @@ void BSPathingRequest::CopyTo(BSPathingRequest* dst) {
     Struct_1411cbb10_dstPtr* dstPtr = (Struct_1411cbb10_dstPtr*)*(long long**)&dst->actorAttributes.lockData;  // src: GUESS (low) (smart-pointer object of destination)
     if ((long long*)srcPtr != (long long*)dstPtr) {
         if (srcPtr != 0)
-            _InterlockedIncrement((volatile long*)&srcPtr->unk08);
+            _InterlockedIncrement((volatile long*)&srcPtr->refCount);
         *(long long**)&dst->actorAttributes.lockData = (long long*)srcPtr;
         if (dstPtr != 0) {
-            long prevCount = _InterlockedExchangeAdd((volatile long*)&dstPtr->unk08, -1);  // src: GUESS (medium) (refcount before release)
+            long prevCount = _InterlockedExchangeAdd((volatile long*)&dstPtr->refCount, -1);  // src: GUESS (medium) (refcount before release)
             if (prevCount == 1) {
                 typedef void (*DelFn)(void*, int);
                 ((PolymorphicObject*)dstPtr)->DeletingDtor(1);
@@ -376,10 +376,10 @@ void BSPathingRequest::CopyTo(BSPathingRequest* dst) {
     dstPtr = (Struct_1411cbb10_dstPtr*)*(long long**)&dst->defaultParameters;
     if ((long long*)srcPtr != (long long*)dstPtr) {
         if (srcPtr != 0)
-            _InterlockedIncrement((volatile long*)&srcPtr->unk08);
+            _InterlockedIncrement((volatile long*)&srcPtr->refCount);
         *(long long**)&dst->defaultParameters = (long long*)srcPtr;
         if (dstPtr != 0) {
-            long prevCount = _InterlockedExchangeAdd((volatile long*)&dstPtr->unk08, -1);  // src: GUESS (medium) (refcount before release)
+            long prevCount = _InterlockedExchangeAdd((volatile long*)&dstPtr->refCount, -1);  // src: GUESS (medium) (refcount before release)
             if (prevCount == 1) {
                 typedef void (*DelFn)(void*, int);
                 ((PolymorphicObject*)dstPtr)->DeletingDtor(1);
@@ -544,9 +544,9 @@ void* BSPathingRequest::SetDestination(void* aDestination__p) {
     Rec* self = (Rec*)this;
     const Rec* aDestination /* name src: FO4_PDB */ = (const Rec*)aDestination__p;
     // Byte at +0x83 is preserved across the forwarded call.
-    unsigned char savedByte = *((unsigned char*)((Struct_14071f990_self*)self)->unk83);  // src: GUESS (medium)
-    Rec* result = (Rec*)((void* (*)(void* self, const void* src))BSPathingLocation_assign)(((Struct_14071f990_self*)self)->unk58, aDestination);  // src: GUESS (medium)
-    *((unsigned char*)((Struct_14071f990_self*)self)->unk83) = savedByte;
+    unsigned char savedByte = *((unsigned char*)((Struct_14071f990_self*)self)->locationFlags);  // src: GUESS (medium)
+    Rec* result = (Rec*)((void* (*)(void* self, const void* src))BSPathingLocation_assign)(((Struct_14071f990_self*)self)->destination, aDestination);  // src: GUESS (medium)
+    *((unsigned char*)((Struct_14071f990_self*)self)->locationFlags) = savedByte;
     return result;
 }
 

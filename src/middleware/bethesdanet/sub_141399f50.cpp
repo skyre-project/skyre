@@ -9,7 +9,7 @@ namespace {
 struct Struct_141399f50_cb {
     long unk00;  // 00
     unsigned char _pad_4[0x4];
-    int unk08;  // 08
+    int useCount;  // 08  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_141399f50_cb) == 0xC, "Struct_141399f50_cb layout");
 }
@@ -18,7 +18,7 @@ namespace {
 // Struct_141399f50_a1: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_141399f50_a1 {
     unsigned char _pad_0[0x20];
-    void* unk20;                        // 20
+    void* connection;                        // 20  src: GUESS (medium)
     void* callback;                        // 28  src: GUESS (low)
 };
 static_assert(sizeof(Struct_141399f50_a1) == 0x30, "Struct_141399f50_a1 layout");
@@ -55,10 +55,10 @@ extern "C" void** sub_141399f50(Struct_141399f50_a1* self /* src: GUESS (medium)
     crt_Lock_shared_ptr_spin_lock();
     volatile Struct_141399f50_cb* cb = (Struct_141399f50_cb*)self->callback;
     if (cb) {
-        _InterlockedIncrement((volatile long*)&cb->unk08);
+        _InterlockedIncrement((volatile long*)&cb->useCount);
         cb = (Struct_141399f50_cb*)self->callback;
     }
-    void* obj = self->unk20;
+    void* obj = self->connection;
     RelGuard g = {&cb->unk00};
     crt_Unlock_shared_ptr_spin_lock();
     if (obj) {

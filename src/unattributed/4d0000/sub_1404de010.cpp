@@ -11,8 +11,8 @@ namespace {
 // Struct_1404de010_obj: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_1404de010_obj {
     unsigned char _pad_0[0x28];
-    unsigned char unk28[0x8];           // 28  src: SHAPE (embedded object: address only)
-    int unk30;                          // 30
+    unsigned char refBase[0x8];           // 28  src: SHAPE (embedded object: address only); name src: GUESS (medium)
+    int refCount;                          // 30  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_1404de010_obj) == 0x34, "Struct_1404de010_obj layout");
 }
@@ -32,7 +32,7 @@ static_assert(sizeof(Struct_1404de010_ctx_unk00) == 0x10, "Struct_1404de010_ctx_
 namespace {
 // Struct_1404de010_ctx: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_1404de010_ctx {
-    Struct_1404de010_ctx_unk00* unk00;  // 00
+    Struct_1404de010_ctx_unk00* insertTarget;  // 00  src: GUESS (low)
 };
 static_assert(sizeof(Struct_1404de010_ctx) == 0x8, "Struct_1404de010_ctx layout");
 }
@@ -81,16 +81,16 @@ extern "C" void sub_1404de010(clib::BSTArray<void>* container /* src: GUESS (low
         for (; cur != end; ++cur) {
             Struct_1404de010_obj* obj = (Struct_1404de010_obj*)*cur;  // src: GUESS (medium) current entry object
             if (((((TESForm*)obj)->formFlags >> 5) & 1) == 0) {  // skip entries with flag bit 5 set
-                RefSubObj* sub = obj ? (RefSubObj*)&obj->unk28 : nullptr;  // src: GUESS (medium) embedded ref-counted sub-object
+                RefSubObj* sub = obj ? (RefSubObj*)&obj->refBase : nullptr;  // src: GUESS (medium) embedded ref-counted sub-object
                 Opaque_1404de010_subSlot* subSlot = (Opaque_1404de010_subSlot*)sub;  // src: GUESS (medium) copy of sub whose address is passed on
                 if (obj) {
-                    _InterlockedIncrement((volatile long*)&obj->unk30);
+                    _InterlockedIncrement((volatile long*)&obj->refCount);
                 }
                 PtrGuard pg{sub};
                 RefSubObj* callObj = (RefSubObj*)subSlot;  // src: GUESS (medium) same sub-object, typed for the virtual call
                 unsigned int key = ((BSNavmesh*)callObj)->QNavmeshID();  // src: GUESS (low) key from vtable slot 1
                 char dummy;  // src: GUESS (low) unused out-parameter
-                ((InsertFn)BSTScatterTable_Insert_de100)((char*)&ctx->unk00->unk08, &key, (void**)&subSlot, &dummy);
+                ((InsertFn)BSTScatterTable_Insert_de100)((char*)&ctx->insertTarget->unk08, &key, (void**)&subSlot, &dummy);
             }
         }
     }

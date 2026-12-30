@@ -14,7 +14,7 @@ namespace {
 // Struct_1409ea100_p: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_1409ea100_p {
     unsigned char _pad_0[0x8];
-    void* unk08;  // 08
+    void* typeInfo;  // 08  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_1409ea100_p) == 0x10, "Struct_1409ea100_p layout");
 }
@@ -23,7 +23,7 @@ namespace {
 // Struct_1409ea100_boundRef: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_1409ea100_boundRef {
     unsigned char _pad_0[0x8];
-    unsigned long long unk08;  // 08
+    unsigned long long name;  // 08  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_1409ea100_boundRef) == 0x10, "Struct_1409ea100_boundRef layout");
 }
@@ -131,12 +131,12 @@ extern "C" Variant* sub_1409ea100(Variant* out /* src: GUESS (medium) */, TESFor
     RecGuard resultRef;
     void* policy = handler->GetObjectHandlePolicy1();  // src: GUESS (medium) policy object from handler
     void* ownerHandle = (*(void* (**)(void*, unsigned, void*))(*(char**)policy + 0x20))(policy, 0x29, obj);
-    if (!handler->FindBoundObject((uint64_t)ownerHandle, (const char*)(boundRef->unk08), &resultRef.p)) {
-        if (handler->CreateObject2(&boundRef->unk08, &resultRef.p)) {
+    if (!handler->FindBoundObject((uint64_t)ownerHandle, (const char*)(boundRef->name), &resultRef.p)) {
+        if (handler->CreateObject2(&boundRef->name, &resultRef.p)) {
             if (resultRef.p) {
                 void** resolver = (void**)handler->GetObjectHandlePolicy1();  // src: GUESS (low) resolver
                 unsigned flags = 0;  // src: GUESS (low) out flags for lookup
-                RefObj* raw = (RefObj*)((Struct_1409ea100_p*)resultRef.p)->unk08;
+                RefObj* raw = (RefObj*)((Struct_1409ea100_p*)resultRef.p)->typeInfo;
                 RefPtr sp2(raw);
                 if (handler->GetTypeIDForScriptObject(&raw->val, &flags)) {
                     void* target = (*(void* (**)(void*, unsigned, void*))((char*)*resolver + 0x20))(resolver, 0x29, obj);  // src: GUESS (low) target object

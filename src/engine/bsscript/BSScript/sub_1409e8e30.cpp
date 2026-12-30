@@ -21,7 +21,7 @@ namespace {
 // Struct_1409e8e30_rec_p: the fields this code uses; src: SHAPE (1 accesses, class not known)
 struct Struct_1409e8e30_rec_p {
     unsigned char _pad_0[0x8];
-    void* unk08;  // 08
+    void* typeInfo;  // 08  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_1409e8e30_rec_p) == 0x10, "Struct_1409e8e30_rec_p layout");
 }
@@ -30,7 +30,7 @@ namespace {
 // Struct_1409e8e30_target: the fields this code uses; src: SHAPE (2 accesses, class not known)
 struct Struct_1409e8e30_target {
     unsigned char _pad_0[0x8];
-    unsigned long long unk08;  // 08
+    unsigned long long name;  // 08  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_1409e8e30_target) == 0x10, "Struct_1409e8e30_target layout");
 }
@@ -147,14 +147,14 @@ extern "C" unsigned long long* sub_1409e8e30(unsigned long long* out /* src: GUE
     void* lookupKey = ((void* (*)(char*, unsigned int, void*))((const BSScript__IObjectHandlePolicy_vtbl*)(*reinterpret_cast<char**>(store)))->GetHandleForObject)(  // src: GUESS (low)
         store, 0x32, key);  // src: GUESS (low)
 
-    if (!owner->FindBoundObject((uint64_t)lookupKey, (const char*)(target->unk08), (void*)&rec.p) &&
-        owner->CreateObject2((void*)&target->unk08, (void*)&rec.p)) {
+    if (!owner->FindBoundObject((uint64_t)lookupKey, (const char*)(target->name), (void*)&rec.p) &&
+        owner->CreateObject2((void*)&target->name, (void*)&rec.p)) {
         if (rec.p) {
             char* storeAlt = (char*)owner->GetObjectHandlePolicy1();  // src: GUESS (low)
             unsigned int flags = 0;  // src: GUESS (low)
             {
                 RefObjPtr refGuard;  // src: GUESS (medium)
-                RefObj* refObj = (RefObj*)((Struct_1409e8e30_rec_p*)rec.p)->unk08;  // src: GUESS (low)
+                RefObj* refObj = (RefObj*)((Struct_1409e8e30_rec_p*)rec.p)->typeInfo;  // src: GUESS (low)
                 RefObj* refCopy = nullptr;  // src: GUESS (low)
                 if (refObj) {
                     refCopy = refObj;

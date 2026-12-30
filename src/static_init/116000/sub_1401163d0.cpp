@@ -6,9 +6,9 @@ namespace {
 // Struct_1401163d0_s: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_1401163d0_s {
     unsigned char _pad_0[0x28];
-    void* unk28;                        // 28
+    void* text;                        // 28  src: GUESS (medium)
     unsigned char _pad_30[0x8];
-    unsigned long long unk38;           // 38
+    unsigned long long length;           // 38  src: GUESS (medium)
     unsigned long long capacity;           // 40  src: GUESS (low)
 };
 static_assert(sizeof(Struct_1401163d0_s) == 0x48, "Struct_1401163d0_s layout");
@@ -26,7 +26,7 @@ static __forceinline void AdjustAligned(void*& p, unsigned long long& bytes) {
 extern "C" void sub_1401163d0(void* unused, Struct_1401163d0_s* s) {
   unsigned long long cap = s->capacity;
   if (cap >= 0x10) {
-    void* p = s->unk28;
+    void* p = s->text;
     unsigned long long sz = cap + 1;
     if (sz >= 0x1000) {
       sz = cap;
@@ -34,8 +34,8 @@ extern "C" void sub_1401163d0(void* unused, Struct_1401163d0_s* s) {
     }
     operator_delete_sized(p, sz);
   }
-  s->unk38 = 0;
+  s->length = 0;
   s->capacity = 0xf;
-  *(char*)&s->unk28 = 0;
+  *(char*)&s->text = 0;
   operator_delete_sized(s, 0x48);
 }

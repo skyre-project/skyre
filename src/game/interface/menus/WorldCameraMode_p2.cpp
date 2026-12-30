@@ -44,7 +44,7 @@ namespace {
 // Struct_1409a00a0_cameraObj: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_1409a00a0_cameraObj {
     unsigned char _pad_0[0xA0];
-    float unkA0;  // A0
+    float position;  // A0  src: GUESS (low)
 };
 static_assert(sizeof(Struct_1409a00a0_cameraObj) == 0xA4, "Struct_1409a00a0_cameraObj layout");
 }
@@ -52,7 +52,7 @@ namespace {
 // Struct_1409a00a0_target_2: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_1409a00a0_target_2 {
     unsigned char _pad_0[0x6C];
-    unsigned char unk6C[0x4];  // 6C  src: SHAPE (embedded object: address only)
+    unsigned char translation[0x4];  // 6C  src: SHAPE (embedded object: address only); name src: GUESS (medium)
 };
 static_assert(sizeof(Struct_1409a00a0_target_2) == 0x70, "Struct_1409a00a0_target_2 layout");
 }
@@ -60,7 +60,7 @@ namespace {
 // Struct_1409a00a0_target: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_1409a00a0_target {
     unsigned char _pad_0[0x74];
-    unsigned int unk74;  // 74
+    unsigned int translationZ;  // 74  src: GUESS (low)
 };
 static_assert(sizeof(Struct_1409a00a0_target) == 0x78, "Struct_1409a00a0_target layout");
 }
@@ -155,8 +155,8 @@ void WorldCameraMode::DoImmediateTransition() {
 
     TimeArg arg;
     if (target) {
-        *(uint64_t*)((Struct_1409a00a0_target_2*)target)->unk6C = 0;
-        target->unk74 = 0;
+        *(uint64_t*)((Struct_1409a00a0_target_2*)target)->translation = 0;
+        target->translationZ = 0;
         BGSTerrainManager_spLODRoot->AttachChild((NiAVObject*)g_pBSFadeNode, true);
         arg.flag = 0;
         arg.val = 0.0f;
@@ -176,7 +176,7 @@ void WorldCameraMode::DoImmediateTransition() {
         *(int*)&arg.val = 1;
         Struct_1409a00a0_cameraObj* cameraObj = (Struct_1409a00a0_cameraObj*)*(char**)&Main_spWorldRoot->camera;  // src: GUESS (medium) (camera of the menu scene graph)
         BGSTerrainManager* cameraState = TESWorldSpace_GetTerrainManager((TESWorldSpace*)selectedRef);  // src: GUESS (low) (state object for the camera update)
-        cameraState->Update(&cameraObj->unkA0, (unsigned int*)&arg.val);
+        cameraState->Update(&cameraObj->position, (unsigned int*)&arg.val);
     }
 
     g_WorldCameraMode_ReturnAllToNormal_flag = 1;

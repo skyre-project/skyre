@@ -7,7 +7,7 @@ namespace {
 // Struct_141271ac0_a1: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_141271ac0_a1 {
     unsigned char _pad_0[0x8];
-    unsigned long long unk08;  // 08
+    unsigned long long length;  // 08  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_141271ac0_a1) == 0x10, "Struct_141271ac0_a1 layout");
 }
@@ -33,13 +33,13 @@ extern "C" void sub_141271ac0(Struct_141271ac0_a1* self /* src: GUESS (medium) *
         unsigned long long n = bnet_StringLength(object);
         if (n) {
             FixedString_WarnUnless_5a520(self, true, str_SourceIsBiggerThanAvailableSpaceOnBuffer);
-            unsigned long long unk08 = self->unk08;
+            unsigned long long unk08 = self->length;
             unsigned long long freeSpace = 0xC7 - unk08;
             if (n < freeSpace)
                 freeSpace = n;
             crt_memcpy_s_74d70((char*)self + unk08 + 0x10, freeSpace, object, freeSpace);
-            self->unk08 += freeSpace;
-            *(char*)((char*)self + self->unk08 + 0x10) = 0;
+            self->length += freeSpace;
+            *(char*)((char*)self + self->length + 0x10) = 0;
         }
     } else {
         if (!bnet_Logger_IsMuted(g_bnet_LogCategory_BdkMemory, 3)) {

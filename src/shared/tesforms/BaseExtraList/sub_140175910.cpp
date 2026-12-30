@@ -34,7 +34,7 @@ namespace {
 // Struct_140175910_ent: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_140175910_ent {
     unsigned char _pad_0[0x10];
-    unsigned char unk10[0x8];  // 10  src: SHAPE (embedded object: address only)
+    unsigned char count[0x8];  // 10  src: SHAPE (embedded object: address only); name src: GUESS (low)
 };
 static_assert(sizeof(Struct_140175910_ent) == 0x18, "Struct_140175910_ent layout");
 }
@@ -44,7 +44,7 @@ namespace {
 struct Struct_140175910_made {
     Struct_140175910_unk00* unk00;  // 00
     unsigned char _pad_8[0x28];
-    unsigned char unk30[0x8];  // 30  src: SHAPE (embedded object: address only)
+    unsigned char actorData[0x8];  // 30  src: SHAPE (embedded object: address only); name src: GUESS (medium)
 };
 static_assert(sizeof(Struct_140175910_made) == 0x38, "Struct_140175910_made layout");
 }
@@ -803,7 +803,7 @@ extern "C" void sub_140175910(char* list, BGSLoadGameBuffer* buf) {
                 FLD<unsigned>(buf, 0x44) = 0;
                 FLD<unsigned short>(buf, 0x48) = savedBits & 0xfff7;
                 (*(void (**)(void*, void*))(made->unk00)->unk78)(made, buf);
-                TESActorBaseData_AddChangeFlags(&made->unk30, flags);
+                TESActorBaseData_AddChangeFlags(&made->actorData, flags);
                 FLD<int>(buf, 0x40) = savedLo;
                 FLD<unsigned>(buf, 0x44) = savedHi;
                 if (((unsigned char)savedBits >> 3 & 1) == 0)
@@ -1220,7 +1220,7 @@ extern "C" void sub_140175910(char* list, BGSLoadGameBuffer* buf) {
                         char* e = 0;
                         if (ent != 0) {
                             BSTArrayHeapAllocator_ctor(ent);
-                            BSTArrayBase_ctor(&ent->unk10);
+                            BSTArrayBase_ctor(&ent->count);
                             FLD<unsigned>(ent, 0x18) = 0;
                             e = (char*)ent;
                         }

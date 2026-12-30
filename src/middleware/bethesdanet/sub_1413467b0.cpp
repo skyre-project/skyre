@@ -9,8 +9,8 @@ namespace {
 struct Struct_1413467b0_a1 {
     void* unk00;  // 00
     unsigned char _pad_8[0x8];
-    unsigned char unk10[0x88];          // 10  src: SHAPE (embedded object: address only)
-    unsigned char unk98[0x8];           // 98  src: SHAPE (embedded object: address only)
+    unsigned char jobShards[0x88];          // 10  src: SHAPE (embedded object: address only); name src: GUESS (medium)
+    unsigned char criticalSection[0x8];           // 98  src: SHAPE (embedded object: address only); name src: GUESS (medium)
 };
 static_assert(sizeof(Struct_1413467b0_a1) == 0xA0, "Struct_1413467b0_a1 layout");
 }
@@ -22,8 +22,8 @@ extern "C" char DAT_141ae63e8[];
 
 extern "C" void* sub_1413467b0(Struct_1413467b0_a1* self /* src: GUESS (medium) */) {
     try {
-        ((void (*)(char*))bnet_CriticalSection_dtor)((char*)&self->unk98);
-        CRT_EHVectorDestructorIterator(&self->unk10, 0x40, 2, bnet_JobShard_dtor_f9f20);
+        ((void (*)(char*))bnet_CriticalSection_dtor)((char*)&self->criticalSection);
+        CRT_EHVectorDestructorIterator(&self->jobShards, 0x40, 2, bnet_JobShard_dtor_f9f20);
         self->unk00 = bnet_IProducerConsumerQueue_Job_vftable;
         return bnet_IProducerConsumerQueue_Job_vftable;
     } catch (...) {

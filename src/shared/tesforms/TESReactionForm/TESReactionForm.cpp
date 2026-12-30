@@ -209,15 +209,15 @@ struct Link {
 namespace {
 // Struct_1401efd70_cursor: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
 struct Struct_1401efd70_cursor {
-    long long unk00;                    // 00
-    long long unk08;                    // 08
+    long long reaction;                    // 00  src: GUESS (medium)
+    long long next;                    // 08  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_1401efd70_cursor) == 0x10, "Struct_1401efd70_cursor layout");
 }
 namespace {
 // Struct_1401efd70_node: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
 struct Struct_1401efd70_node {
-    unsigned long long unk00;           // 00
+    unsigned long long targetForm;           // 00  src: GUESS (medium)
     int bestKey;                          // 08  src: GUESS (low)
     unsigned char _pad_C[0x4];
 };
@@ -574,16 +574,16 @@ long long TESReactionForm::GetLowestReaction(u64* outValue /* src: GUESS (medium
     bestKey = 0x7FFFFFFF;
     if (head != -8) {
         do {
-            node = (Struct_1401efd70_node*)cursor->unk00;
+            node = (Struct_1401efd70_node*)cursor->reaction;
             if (!node)
                 break;
             // a null predicate accepts every entry; otherwise the callback decides
-            if ((!predicate || predicate(node->unk00, predicateArg)) && node->bestKey < bestKey) {
+            if ((!predicate || predicate(node->targetForm, predicateArg)) && node->bestKey < bestKey) {
                 bestKey = node->bestKey;
                 if (outValue)
-                    *outValue = node->unk00;
+                    *outValue = node->targetForm;
             }
-            cursor = (Struct_1401efd70_cursor*)cursor->unk08;
+            cursor = (Struct_1401efd70_cursor*)cursor->next;
         } while (cursor);
     }
     result = 0;

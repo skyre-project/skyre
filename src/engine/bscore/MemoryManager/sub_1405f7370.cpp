@@ -9,9 +9,9 @@ struct Struct_1405f7370_node {
     unsigned char _pad_0[0x18];
     int unk18;  // 18
     unsigned char _pad_1C[0x14];
-    long long unk30;  // 30
+    long long key;  // 30  src: GUESS (medium)
     unsigned char _pad_38[0x10];
-    long long unk48;  // 48
+    long long next;  // 48  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_1405f7370_node) == 0x50, "Struct_1405f7370_node layout");
 }
@@ -23,8 +23,8 @@ extern "C" void sub_1405f7370(long long* list /* src: GUESS (medium) */,
     EnterCriticalSection(cs);
     Struct_1405f7370_node* node = (Struct_1405f7370_node*)*list;  // src: GUESS (medium)
     if (node) {
-        while (node->unk30 != key) {
-            node = (Struct_1405f7370_node*)node->unk48;
+        while (node->key != key) {
+            node = (Struct_1405f7370_node*)node->next;
             if (!node)
                 goto done;
         }

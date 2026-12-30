@@ -75,7 +75,7 @@ namespace {
 // Struct_1410b4730_refObj: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_1410b4730_refObj {
     unsigned char _pad_0[0x38];
-    unsigned int unk38;  // 38
+    unsigned int childCount;  // 38  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_1410b4730_refObj) == 0x3C, "Struct_1410b4730_refObj layout");
 }
@@ -84,7 +84,7 @@ namespace {
 // Struct_1410b4730_table: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_1410b4730_table {
     unsigned char _pad_0[0x30];
-    char* unk30;  // 30
+    char* children;  // 30  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_1410b4730_table) == 0x38, "Struct_1410b4730_table layout");
 }
@@ -171,7 +171,7 @@ namespace {
 // Struct_1410b4730_entry: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_1410b4730_entry {
     unsigned char _pad_0[0x10];
-    void* unk10;  // 10
+    void* wrapper;  // 10  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_1410b4730_entry) == 0x18, "Struct_1410b4730_entry layout");
 }
@@ -222,7 +222,7 @@ struct Struct_1410b47c0_rec {
     void* buffer;                        // 08  src: GUESS (low)
     int elemCount;                          // 10  src: GUESS (low)
     int capB;                          // 14  src: GUESS (low)
-    long long unk18;                    // 18
+    long long filterInfos;                    // 18  src: GUESS (low)
     int countA;                          // 20  src: GUESS (low)
     int capA;                          // 24  src: GUESS (low)
 };
@@ -525,16 +525,16 @@ long long bhkListShape::RegisterStreamables_1410b4730(NiStream* stream /* src: G
     unsigned entryCount;  // src: GUESS (medium) count stored at refObj+0x38
     hkReferencedObject* refObj = this->referencedObject;  // src: GUESS (medium) hkReferencedObject payload
     if (refObj)
-        entryCount = ((Struct_1410b4730_refObj*)refObj)->unk38;
+        entryCount = ((Struct_1410b4730_refObj*)refObj)->childCount;
     else
         entryCount = 0;
     if (entryCount) {
         do {
             hkReferencedObject* table = this->referencedObject;  // src: GUESS (medium) re-read each pass
             if (table) {
-                Struct_1410b4730_entry* entry = (Struct_1410b4730_entry*)*(char**)(((Struct_1410b4730_table*)table)->unk30 + (long long)(int)loopIndex * 0x20);  // src: GUESS (medium) 0x20-byte entries
+                Struct_1410b4730_entry* entry = (Struct_1410b4730_entry*)*(char**)(((Struct_1410b4730_table*)table)->children + (long long)(int)loopIndex * 0x20);  // src: GUESS (medium) 0x20-byte entries
                 if (entry) {
-                    char* child = (char*)entry->unk10;  // src: GUESS (medium) child object
+                    char* child = (char*)entry->wrapper;  // src: GUESS (medium) child object
                     if (child)
                         // vtable slot 0xD0 (index 0x1A) is RegisterStreamables
                         (*(void (**)(void*, void*))(*(char**)child + 0xD0))(child, stream);
@@ -591,8 +591,8 @@ long long bhkListShape::SaveBinary_1410b47c0(NiStream* stream) {
         slf_v16_t5& savedCapCopy = *reinterpret_cast<slf_v16_t5*>(slf_v16 + 0x8 + 0x1c);
         static_assert(sizeof(slf_v16_t5) <= 0x4, "slf_extend: savedCapCopy overruns its retail slot");
         savedCapCopy = savedCapB;
-        long long savedDataPtr = rec->unk18;
-        rec->unk18 = savedPtrA;
+        long long savedDataPtr = rec->filterInfos;
+        rec->filterInfos = savedPtrA;
         savedPtrA = savedDataPtr;
         int t = rec->countA;
         rec->countA = savedCountA;
@@ -602,7 +602,7 @@ long long bhkListShape::SaveBinary_1410b47c0(NiStream* stream) {
         savedCapA = t;
         if (stream->saveLittleEndian != 1) {
             int swapCount = ((int (*)(char*))(*(const bhkListShape_vtbl**)this)->QCinfoSize)((char*)this);
-            ByteSwapDWordArray((long long)rec, swapCount, (__m128i*)&rec->unk18);
+            ByteSwapDWordArray((long long)rec, swapCount, (__m128i*)&rec->filterInfos);
             ByteSwapDWordArray((long long)rec, swapCount, (__m128i*)&rec->buffer);
         }
         unsigned writeCount = elemCount;
@@ -622,7 +622,7 @@ long long bhkListShape::SaveBinary_1410b47c0(NiStream* stream) {
         long long result = SaveHkArrayUInt32(stream, &savedPtrA);
         if (stream->saveLittleEndian != 1) {
             int swapCountB = ((int (*)(char*))(*(const bhkListShape_vtbl**)this)->QCinfoSize)((char*)this);
-            ByteSwapDWordArray((long long)rec, swapCountB, (__m128i*)&rec->unk18);
+            ByteSwapDWordArray((long long)rec, swapCountB, (__m128i*)&rec->filterInfos);
             ByteSwapDWordArray((long long)rec, swapCountB, (__m128i*)&rec->buffer);
         }
         savedCountA = 0;
@@ -817,7 +817,7 @@ void bhkListShape::CopyMembers(bhkListShape* otherList /* src: GUESS (low) */, v
         do {
             Struct_1410b4730_entry* entry = (Struct_1410b4730_entry*)*(void**)(byteOffset + container->children);  // src: GUESS (medium)
             if (entry) {
-                bhkShape* child = (bhkShape*)entry->unk10;  // src: GUESS (medium)
+                bhkShape* child = (bhkShape*)entry->wrapper;  // src: GUESS (medium)
                 if (child) {
                     // replace the child with its substitute unless the vfunc +0x1a8 check accepts it
                     if (!((unsigned char (*)(void*, void*))(*(bhkShape_vtbl**)child)->CanShare)(child, cloneContext))
@@ -925,7 +925,7 @@ void bhkListShape::AdjustRefCount(char increment__p /* src: GUESS (high) */) {
                 offset -= 0x20;
                 Struct_1410b4730_table* cur = (Struct_1410b4730_table*)this->referencedObject;  // src: GUESS (medium)
                 if (cur) {
-                    Struct_1410b55f0_entry* entry = (Struct_1410b55f0_entry*)*(char**)(offset + cur->unk30);  // src: GUESS (medium)
+                    Struct_1410b55f0_entry* entry = (Struct_1410b55f0_entry*)*(char**)(offset + cur->children);  // src: GUESS (medium)
                     if (entry) {
                         char* rc = entry->unk10;  // src: GUESS (medium)
                         if (rc) {

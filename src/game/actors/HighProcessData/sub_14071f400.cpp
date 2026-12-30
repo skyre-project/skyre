@@ -16,7 +16,7 @@ static_assert(sizeof(Struct_14071f400_data) == 0x10, "Struct_14071f400_data layo
 namespace {
 // Struct_14071f400_elemRef: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_14071f400_elemRef {
-    void* unk00;  // 00
+    void* current;  // 00  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_14071f400_elemRef) == 0x8, "Struct_14071f400_elemRef layout");
 }
@@ -38,7 +38,7 @@ struct Vec {
 extern "C" void* sub_14071f400(Vec* vec /* src: GUESS (medium) */, Struct_14071f400_elemRef* outPtr /* src: GUESS (medium) */, Struct_14071f400_elemRef* elemRef /* src: GUESS (low) */) {
     try {
         Struct_14071f400_data* data = (Struct_14071f400_data*)vec->data;  // src: GUESS (high)
-        unsigned int index = ((long long)elemRef->unk00 - (long long)data) >> 4;  // src: GUESS (medium) element index from pointer
+        unsigned int index = ((long long)elemRef->current - (long long)data) >> 4;  // src: GUESS (medium) element index from pointer
         unsigned long long resultIndex;  // src: GUESS (medium)
         int remaining;  // src: GUESS (medium) new count / 0 when emptied
         if (vec->count == 1) {
@@ -61,9 +61,9 @@ extern "C" void* sub_14071f400(Vec* vec /* src: GUESS (medium) */, Struct_14071f
             remaining = --vec->count;
         }
         if (remaining == 0)
-            outPtr->unk00 = 0;
+            outPtr->current = 0;
         else
-            outPtr->unk00 = vec->data + 16 * resultIndex;
+            outPtr->current = vec->data + 16 * resultIndex;
     } catch (...) {
         throw;
     }

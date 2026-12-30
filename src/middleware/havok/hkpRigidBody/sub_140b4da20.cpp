@@ -6,8 +6,8 @@ namespace {
 // Struct_140b4da20_shape: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_140b4da20_shape {
     unsigned char _pad_0[0x18];
-    unsigned char unk18[0x8];           // 18  src: SHAPE (embedded object: address only)
-    unsigned char unk20[0x8];           // 20  src: SHAPE (embedded object: address only)
+    unsigned char shapeType[0x8];           // 18  src: SHAPE (embedded object: address only); name src: GUESS (medium)
+    unsigned char childContainer[0x8];           // 20  src: SHAPE (embedded object: address only); name src: GUESS (medium)
 };
 static_assert(sizeof(Struct_140b4da20_shape) == 0x28, "Struct_140b4da20_shape layout");
 }
@@ -41,7 +41,7 @@ extern "C" bool* sub_140b4da20(Struct_140b4da20_a1* self /* src: GUESS (medium) 
     }
 
     bool res = true;
-    int type = *(int*)&shape->unk18;
+    int type = *(int*)&shape->shapeType;
     uint8_t motionType = self->motionType;
 
     if (static_cast<uint8_t>(motionType - 4) > 1u && ((type - 8) & ~2) == 0) {
@@ -58,7 +58,7 @@ extern "C" bool* sub_140b4da20(Struct_140b4da20_a1* self /* src: GUESS (medium) 
     } else if (type == 0xF) {
         res = false;
     } else if (type == 9) {
-        char* target = (char*)&shape->unk20;
+        char* target = (char*)&shape->childContainer;
         int count = (*reinterpret_cast<int (**)(char*)>(*reinterpret_cast<char**>(target) + 0x8))(target);
         if (count > 100)
             res = false;

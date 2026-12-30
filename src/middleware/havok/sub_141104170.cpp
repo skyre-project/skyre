@@ -10,9 +10,9 @@
 namespace {
 // Struct_141104170_v4: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
 struct Struct_141104170_v4 {
-    unsigned long long unk00;           // 00
-    unsigned int unk08;                 // 08
-    unsigned int unk0C;                 // 0C
+    unsigned long long entries;           // 00  src: GUESS (medium)
+    unsigned int count;                 // 08  src: GUESS (medium)
+    unsigned int hashMask;                 // 0C  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_141104170_v4) == 0x10, "Struct_141104170_v4 layout");
 }
@@ -65,9 +65,9 @@ extern "C" hkbClientCharacterState* sub_141104170(hkbClientCharacterState* self 
     hkMemoryAllocator* obj = value->heap;
     Struct_141104170_v4* nodeMapRec = (Struct_141104170_v4*)obj->blockAlloc(0x10);
     if (nodeMapRec) {
-        nodeMapRec->unk00 = 0;
-        nodeMapRec->unk08 = 0;
-        nodeMapRec->unk0C = 0xFFFFFFFF;
+        nodeMapRec->entries = 0;
+        nodeMapRec->count = 0;
+        nodeMapRec->hashMask = 0xFFFFFFFF;
     } else {
         nodeMapRec = 0;
     }

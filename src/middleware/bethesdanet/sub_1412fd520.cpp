@@ -7,7 +7,7 @@ namespace {
 // Struct_1412fd520_v2: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_1412fd520_v2 {
     unsigned char _pad_0[0x10];
-    unsigned char unk10[0x8];  // 10  src: SHAPE (embedded object: address only)
+    unsigned char isStarted[0x8];  // 10  src: SHAPE (embedded object: address only); name src: GUESS (low)
 };
 static_assert(sizeof(Struct_1412fd520_v2) == 0x18, "Struct_1412fd520_v2 layout");
 }
@@ -18,7 +18,7 @@ struct Struct_1412fd520_a1 {
     unsigned char _pad_0[0xB7B8];
     int timeoutMs;  // B7B8  src: GUESS (low)
     unsigned char _pad_B7BC[0x206C];
-    unsigned char unkD828[0x8];  // D828  src: SHAPE (embedded object: address only)
+    unsigned char waiter[0x8];  // D828  src: SHAPE (embedded object: address only); name src: GUESS (medium)
 };
 static_assert(sizeof(Struct_1412fd520_a1) == 0xD830, "Struct_1412fd520_a1 layout");
 }
@@ -39,12 +39,12 @@ extern "C" unsigned long long __security_cookie;
 // locals: src: GUESS (confidence: medium) (named from their use)
 extern "C" bool sub_1412fd520(Struct_1412fd520_a1* self /* src: GUESS (medium) */) {
     unsigned long long cookie = __security_cookie ^ (unsigned long long)_AddressOfReturnAddress();
-    Struct_1412fd520_v2* waiter = (Struct_1412fd520_v2*)&self->unkD828;
+    Struct_1412fd520_v2* waiter = (Struct_1412fd520_v2*)&self->waiter;
     while (true) {
         if (!(*(bool (**)(void*))(*(char**)waiter + 0x30))(waiter)) {
-            if (!*(volatile char*)&waiter->unk10) {
+            if (!*(volatile char*)&waiter->isStarted) {
                 (*(void (**)(void*))(*(char**)waiter + 0x10))(waiter);
-                _InterlockedExchange8((volatile char*)&waiter->unk10, 1);
+                _InterlockedExchange8((volatile char*)&waiter->isStarted, 1);
             }
             (*(void (**)(void*))(*(char**)waiter + 0x18))(waiter);
         }

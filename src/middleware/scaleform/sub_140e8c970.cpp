@@ -6,8 +6,8 @@
 namespace {
 // Struct_140e8c970_p: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
 struct Struct_140e8c970_p {
-    void* unk00;                        // 00
-    void* unk08;                        // 08
+    void* current;                        // 00  src: GUESS (low)
+    void* next;                        // 08  src: GUESS (low)
 };
 static_assert(sizeof(Struct_140e8c970_p) == 0x10, "Struct_140e8c970_p layout");
 }
@@ -96,9 +96,9 @@ extern "C" void sub_140e8c970(long long* arrayRef /* src: GUESS (medium) */, lon
                 if (cmp(arr[cur + 1], arr[cur])) {
                     for (;;) {
                         Struct_140e8c970_p* p = (Struct_140e8c970_p*)(*(void***)arrayRef + cur);
-                        void* t = p->unk08;
-                        p->unk08 = p->unk00;
-                        p->unk00 = t;
+                        void* t = p->next;
+                        p->next = p->current;
+                        p->current = t;
                         if (cur == lo) break;
                         --cur;
                         arr = *(void***)arrayRef;

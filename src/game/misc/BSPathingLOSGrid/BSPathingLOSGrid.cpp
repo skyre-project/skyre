@@ -85,8 +85,8 @@ struct Struct_1412014f0_entry {
     unsigned char _pad_18[0x8];
     unsigned int count;  // 20  src: GUESS (low)
     unsigned char _pad_24[0x4];
-    void* unk28;                        // 28
-    unsigned int unk30;                 // 30
+    void* navMeshInfo;                        // 28  src: GUESS (medium)
+    unsigned int gridCellIndex;                 // 30  src: GUESS (medium)
     unsigned char _pad_34[0x4];
 };
 static_assert(sizeof(Struct_1412014f0_entry) == 0x38, "Struct_1412014f0_entry layout");
@@ -341,12 +341,12 @@ char BSPathingLOSGrid::SetLOSMapFromSeenTriangles(void** keyHolder /* src: GUESS
     unsigned int i = 0;  // src: GUESS (high)
     for (; i < this->LOSGridCells.size; ++i) {
         Struct_1412014f0_entry* entry = (Struct_1412014f0_entry*)((char**)(*(void**)&this->LOSGridCells))[(unsigned long long)i];  // src: GUESS (medium)
-        long long lookup = BSPathingLOSMap_GetArrayForNavMesh((Struct_141203070*)*keyHolder, *(unsigned int*)entry->unk28);  // src: GUESS (medium)
+        long long lookup = BSPathingLOSMap_GetArrayForNavMesh((Struct_141203070*)*keyHolder, *(unsigned int*)entry->navMeshInfo);  // src: GUESS (medium)
         if (lookup) {
             RefGuard g;
             g.p = 0;
-            if (BSNavmeshInfo_GetNavMesh((char*)entry->unk28, &g.p)) {
-                Struct_1412014f0* table = BSNavmesh_GetTrianglesForGridCell((BSNavmesh*)g.p, entry->unk30);  // src: GUESS (medium)
+            if (BSNavmeshInfo_GetNavMesh((char*)entry->navMeshInfo, &g.p)) {
+                Struct_1412014f0* table = BSNavmesh_GetTrianglesForGridCell((BSNavmesh*)g.p, entry->gridCellIndex);  // src: GUESS (medium)
                 if (table) {
                     unsigned int count = entry->count;  // src: GUESS (medium)
                     if (count) {
@@ -393,12 +393,12 @@ char BSPathingLOSGrid::SetSeenTrianglesFromLOSMap(void** ctx /* src: GUESS (low)
     unsigned recordIndex = 0;  // src: GUESS (medium)
     for (; recordIndex < this->LOSGridCells.size; ++recordIndex) {
         Struct_1412014f0_entry* record = (Struct_1412014f0_entry*)((char**)(*(void**)&this->LOSGridCells))[(unsigned long long)recordIndex];  // src: GUESS (medium)
-        char* sourceBytes = (char*)BSPathingLOSMap_GetArrayForNavMesh((Struct_141203070*)*ctx, *(unsigned*)record->unk28);  // src: GUESS (medium)
+        char* sourceBytes = (char*)BSPathingLOSMap_GetArrayForNavMesh((Struct_141203070*)*ctx, *(unsigned*)record->navMeshInfo);  // src: GUESS (medium)
         if (sourceBytes) {
             TempRef ref;  // src: GUESS (medium)
             ref.p = 0;
-            if (BSNavmeshInfo_GetNavMesh((char*)record->unk28, &ref.p)) {
-                Struct_1412014f0* indexTable = BSNavmesh_GetTrianglesForGridCell((BSNavmesh*)ref.p, record->unk30);  // src: GUESS (medium)
+            if (BSNavmeshInfo_GetNavMesh((char*)record->navMeshInfo, &ref.p)) {
+                Struct_1412014f0* indexTable = BSNavmesh_GetTrianglesForGridCell((BSNavmesh*)ref.p, record->gridCellIndex);  // src: GUESS (medium)
                 if (indexTable) {
                     if (record->buffer)
                         record->count = 0;

@@ -22,11 +22,11 @@ namespace {
 // Struct_1401bcf40_cell: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_1401bcf40_cell {
     unsigned char _pad_0[0x10];
-    unsigned int unk10;  // 10
+    unsigned int formFlags;  // 10  src: GUESS (low) (field of TESObjectCELL)
     unsigned char _pad_14[0x2C];
-    unsigned char unk40;  // 40
+    unsigned char cellFlags;  // 40  src: GUESS (low) (field of TESObjectCELL)
     unsigned char _pad_41[0xE7];
-    char* unk128;  // 128
+    char* worldSpace;  // 128  src: GUESS (low) (field of TESObjectCELL)
 };
 static_assert(sizeof(Struct_1401bcf40_cell) == 0x130, "Struct_1401bcf40_cell layout");
 }
@@ -54,7 +54,7 @@ namespace {
 struct Struct_1401baca0_cell {
     void* unk00;  // 00
     unsigned char _pad_8[0x38];
-    unsigned short unk40;  // 40
+    unsigned short cellFlags;  // 40  src: GUESS (low) (field of TESObjectCELL)
     unsigned char _pad_42[0x6];
 };
 static_assert(sizeof(Struct_1401baca0_cell) == 0x48, "Struct_1401baca0_cell layout");
@@ -219,8 +219,8 @@ __forceinline long long* LookupCell(TESDataHandler* self /* src: GUESS (medium) 
 namespace {
 // Struct_1401bd730_node: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
 struct Struct_1401bd730_node {
-    void* unk00;                        // 00
-    void* unk08;                        // 08
+    void* file;                        // 00  src: GUESS (medium)
+    void* next;                        // 08  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_1401bd730_node) == 0x10, "Struct_1401bd730_node layout");
 }
@@ -261,7 +261,7 @@ long long* TESDataHandler::NewCell(Opaque_1401baca0_form* form /* src: GUESS (me
     Struct_1401baca0_cell* cell = (Struct_1401baca0_cell*)(new Cell_1401baca0());  // src: GUESS (medium)
     ((void (*)(void*, void*))((void**)cell->unk00)[0x198 / 8])(cell, form);
     TESObjectCELL_SetInterior(cell, 1);
-    cell->unk40 = (ushort)cell->unk40 & 0xfffd;  // clear temporary flag
+    cell->cellFlags = (ushort)cell->cellFlags & 0xfffd;  // clear temporary flag
     ((TESObjectCELL*)cell)->CreateCellData();
     ushort idx = this->interiorCells.freeIdx;  // idx src: GUESS (medium)
     if ((uint)(ushort)this->interiorCells.capacity <= (uint)idx)
@@ -456,13 +456,13 @@ bool TESDataHandler::PlaceReferenceInCell(TESObjectREFR* ref /* src: GUESS (medi
 
     float refPosX = ref->data.location.x;  // src: GUESS (low) re-read position
     float refPosY = ref->data.location.y;  // src: GUESS (low) re-read position
-    Opaque_1401bcf40_cellWorld* cellWorld = (Opaque_1401bcf40_cellWorld*)((cell->unk40 & 1) ? nullptr : cell->unk128);  // src: GUESS (medium) parent worldspace
+    Opaque_1401bcf40_cellWorld* cellWorld = (Opaque_1401bcf40_cellWorld*)((cell->cellFlags & 1) ? nullptr : cell->worldSpace);  // src: GUESS (medium) parent worldspace
 
     long long* checkCell = LookupCell(this, refPosX, refPosY, (char*)cellWorld);  // src: GUESS (medium)
     if ((long long*)cell != checkCell)
         return false;
 
-    bool flag = ((cell->unk10 >> 1) & 1) != 0;  // src: GUESS (low) cell flag bit 1
+    bool flag = ((cell->formFlags >> 1) & 1) != 0;  // src: GUESS (low) cell flag bit 1
     ((TESObjectCELL*)cell)->AddReference(ref, 0);
 
     TESBoundObject* baseObj = ref->data.objectReference;  // src: GUESS (medium) reference base form
@@ -480,8 +480,8 @@ TESFile* TESDataHandler::GetListFile(const char* pname /* name src: FO4_PDB */) 
     SKD_FN(1401bd730);
     Struct_1401bd730_node* node = (Struct_1401bd730_node*)&this->files;  // src: GUESS (medium) list head at D60, same address as this+0xd60
     if (pname) {
-        for (; node && node->unk00; node = (Struct_1401bd730_node*)node->unk08) {
-            TESFile* item = (TESFile*)node->unk00;  // src: GUESS (medium) list item, fileName is at 0x58
+        for (; node && node->file; node = (Struct_1401bd730_node*)node->next) {
+            TESFile* item = (TESFile*)node->file;  // src: GUESS (medium) list item, fileName is at 0x58
             if (_stricmp(pname, item->fileName) == 0) return item;
         }
     }

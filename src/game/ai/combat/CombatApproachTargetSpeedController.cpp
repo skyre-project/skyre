@@ -19,7 +19,7 @@ namespace {
 // Struct_1408edf60_actor: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_1408edf60_actor {
     unsigned char _pad_0[0xC0];
-    unsigned char unkC0[0x8];  // C0  src: SHAPE (embedded object: address only)
+    unsigned char movementState[0x8];  // C0  src: SHAPE (embedded object: address only); name src: GUESS (medium)
 };
 static_assert(sizeof(Struct_1408edf60_actor) == 0xC8, "Struct_1408edf60_actor layout");
 }
@@ -27,7 +27,7 @@ static_assert(sizeof(Struct_1408edf60_actor) == 0xC8, "Struct_1408edf60_actor la
 namespace {
 // Struct_1408edf60_unkWrapper: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_1408edf60_unkWrapper {
-    void* unk00;  // 00
+    void* movementController;  // 00  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_1408edf60_unkWrapper) == 0x8, "Struct_1408edf60_unkWrapper layout");
 }
@@ -113,7 +113,7 @@ namespace {
 // Struct_1408f07b0_tls: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_1408f07b0_tls {
     unsigned char _pad_0[0x2A08];
-    int unk2A08;  // 2A08
+    int initThreadEpoch;  // 2A08  src: GUESS (medium)
     unsigned char _pad_2A0C[0x4];
 };
 static_assert(sizeof(Struct_1408f07b0_tls) == 0x2A10, "Struct_1408f07b0_tls layout");
@@ -155,7 +155,7 @@ void CombatApproachTargetSpeedController::Update(int* moveData /* src: GUESS (lo
     TESObjectREFR* actor = (TESObjectREFR*)(actorRef.p);  // src: GUESS (medium)
     if (actor && target) {
         Struct_1408edf60_unkWrapper* unkWrapper = (Struct_1408edf60_unkWrapper*)Actor_QMovementControllerNPC((char*)actor);  // src: GUESS (low)
-        IMovementControllerRegisterInterface* unkObj = (IMovementControllerRegisterInterface*)unkWrapper->unk00;  // src: GUESS (low)
+        IMovementControllerRegisterInterface* unkObj = (IMovementControllerRegisterInterface*)unkWrapper->movementController;  // src: GUESS (low)
         char* subObj = (char*)unkObj->GetInterface_3(IMovementQueryPathFollowing_TypeString);  // src: GUESS (low)
         if (subObj && moveData[5] != 1) {
             ((void (*)(char*, char*))(*(const IMovementQueryPathFollowing_vtbl**)subObj)->GetDistanceToCurrentGoal)(subObj, (char*)&this->distanceToGoal);
@@ -240,7 +240,7 @@ void CombatApproachTargetSpeedController::Update(int* moveData /* src: GUESS (lo
             }
         }
 
-        float normSpeed = IMovementState_NormalizeSpeed(((Struct_1408edf60_actor*)actor)->unkC0, _mm_cvtsd_f64(_mm_castps_pd(_mm_set_ss(speed))));  // src: GUESS (medium)
+        float normSpeed = IMovementState_NormalizeSpeed(((Struct_1408edf60_actor*)actor)->movementState, _mm_cvtsd_f64(_mm_castps_pd(_mm_set_ss(speed))));  // src: GUESS (medium)
         CombatPath_SetNormalizedSpeed(moveData, normSpeed);
 
         bool flag = false;  // src: GUESS (medium)
@@ -252,7 +252,7 @@ void CombatApproachTargetSpeedController::Update(int* moveData /* src: GUESS (lo
         }
 
         Struct_1408edf60_unkWrapper* unkWrapper2 = (Struct_1408edf60_unkWrapper*)Actor_QMovementControllerNPC((char*)actor);  // src: GUESS (low)
-        MovementControllerNPC* unkObj2 = (MovementControllerNPC*)unkWrapper2->unk00;  // src: GUESS (low)
+        MovementControllerNPC* unkObj2 = (MovementControllerNPC*)unkWrapper2->movementController;  // src: GUESS (low)
         unkObj2->SetSprinting(flag);
 
         unsigned char curBit = *(unsigned char*)&this->isSlowingDown & 1;  // src: GUESS (medium)
@@ -333,7 +333,7 @@ unsigned CombatApproachTargetSpeedController::GetObjectType_1408f07b0() {
     try {
         // Per-thread TLS block for this module; +0x2a08 holds the thread's init epoch.
         Struct_1408f07b0_tls* tls = (Struct_1408f07b0_tls*)*(char**)((char*)__readgsqword(0x58) + (unsigned long long)g_tls_index * 8);  // src: GUESS (low)
-        if (CombatApproachTargetSpeedController_GetObjectType_f07b0_guard <= tls->unk2A08)
+        if (CombatApproachTargetSpeedController_GetObjectType_f07b0_guard <= tls->initThreadEpoch)
             return CombatApproachTargetSpeedController_GetObjectType_f07b0_static_int;
         crt_Init_thread_header(&CombatApproachTargetSpeedController_GetObjectType_f07b0_guard);
         if (CombatApproachTargetSpeedController_GetObjectType_f07b0_guard != -1)

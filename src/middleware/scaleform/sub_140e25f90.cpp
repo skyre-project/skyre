@@ -9,8 +9,8 @@
 namespace {
 // Struct_140e25f90_vertexPage_el: the fields this code uses; src: SHAPE (2 accesses, class not known)
 struct Struct_140e25f90_vertexPage_el {
-    float unk00;                        // 00
-    float unk04;                        // 04
+    float x;                        // 00  src: GUESS (medium)
+    float y;                        // 04  src: GUESS (medium)
 };
 }
 
@@ -18,7 +18,7 @@ namespace {
 // Struct_140e25f90_self: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_140e25f90_self {
     unsigned char _pad_0[0x34];
-    unsigned char unk34;  // 34
+    unsigned char edgeRecord;  // 34  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_140e25f90_self) == 0x35, "Struct_140e25f90_self layout");
 }
@@ -63,7 +63,7 @@ extern "C" long long sub_140e25f90(GFxSwfPathData__PathsIterator* self, GCompoun
     long long result;
     for (;;) {
         result = (long long)ctx.self;
-        unsigned char c = ((Struct_140e25f90_self*)ctx.self)->unk34;
+        unsigned char c = ((Struct_140e25f90_self*)ctx.self)->edgeRecord;
         if (c == 1 || (signed char)c >= 0)
             break;
         GFxSwfPathData_PathsIterator_EdgesIterator_GetEdge(&ctx, &out, 0);
@@ -79,8 +79,8 @@ extern "C" long long sub_140e25f90(GFxSwfPathData__PathsIterator* self, GCompoun
             float pointY = out.w;
             unsigned long long savedVertices = (unsigned char)vertices;
             char* vertexPage = (char*)((unsigned long long*)compoundShape->Vertices_Pages)[pageIndex];
-            ((Struct_140e25f90_vertexPage_el*)vertexPage)[savedVertices].unk00 = out.v[2];
-            ((Struct_140e25f90_vertexPage_el*)vertexPage)[savedVertices].unk04 = pointY;
+            ((Struct_140e25f90_vertexPage_el*)vertexPage)[savedVertices].x = out.v[2];
+            ((Struct_140e25f90_vertexPage_el*)vertexPage)[savedVertices].y = pointY;
             ++compoundShape->Vertices;
             ++*(int*)&compoundShape->CurrPath->NumVertices;
         }

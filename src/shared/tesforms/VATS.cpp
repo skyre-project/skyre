@@ -86,7 +86,7 @@ namespace {
 // Struct_140806b40_entry: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_140806b40_entry {
     unsigned char _pad_0[0x18];
-    unsigned char unk18[0x8];  // 18  src: SHAPE (embedded object: address only)
+    unsigned char hitData[0x8];  // 18  src: SHAPE (embedded object: address only); name src: GUESS (medium)
 };
 static_assert(sizeof(Struct_140806b40_entry) == 0x20, "Struct_140806b40_entry layout");
 }
@@ -930,7 +930,7 @@ void VATS::QuitVATSPlayback(bool forceUpdate /* src: GUESS (medium) */, bool com
                     char* list = (char*)this->commandList.data;  // src: GUESS (medium)
                     Struct_140806b40_entry* entry = (Struct_140806b40_entry*)*ARRAY_ELEMENT(char*, list, i);  // src: GUESS (medium)
                     if (entry) {
-                        HitData_ctor_ef9e0((char*)&entry->unk18);
+                        HitData_ctor_ef9e0((char*)&entry->hitData);
                         operator_delete_sized(entry, 0xb8);
                         list = (char*)this->commandList.data;
                     }

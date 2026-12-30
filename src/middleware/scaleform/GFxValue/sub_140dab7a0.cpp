@@ -7,7 +7,7 @@ namespace {
 // Struct_140dab7a0_v10: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_140dab7a0_v10 {
     unsigned char _pad_0[0x10];
-    int unk10;  // 10
+    int refCount;  // 10  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_140dab7a0_v10) == 0x14, "Struct_140dab7a0_v10 layout");
 }
@@ -16,7 +16,7 @@ namespace {
 // Struct_140dab7a0_v6: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_140dab7a0_v6 {
     unsigned char _pad_0[0x10];
-    int unk10;  // 10
+    int refCount;  // 10  src: GUESS (medium)
     unsigned char _pad_14[0x4];
 };
 static_assert(sizeof(Struct_140dab7a0_v6) == 0x18, "Struct_140dab7a0_v6 layout");
@@ -44,13 +44,13 @@ extern "C" char sub_140dab7a0(GASFnCall* self /* src: GUESS (medium) */) {
         Struct_140dab7a0_v6* bitmap = (Struct_140dab7a0_v6*)GASBitmapData_LoadBitmap((char*)self->Env, (long long*)&linkageId);
         if (bitmap) {
             GASValue_SetAsObject((char*)self->Result, (char*)bitmap);
-            int e = bitmap->unk10;
+            int e = bitmap->refCount;
             if (e & 0x3ffffff) {
-                bitmap->unk10 = e - 1;
+                bitmap->refCount = e - 1;
                 GRefCountBaseGC_323_ReleaseInternal((char*)bitmap);
             }
         }
-        if (--linkageId->unk10 == 0)
+        if (--linkageId->refCount == 0)
             GASStringNode_ReleaseNode((Obj*)linkageId);
     }
     return 0;

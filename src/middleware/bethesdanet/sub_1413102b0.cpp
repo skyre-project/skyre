@@ -6,8 +6,8 @@
 namespace {
 // Struct_1413102b0_a1: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_1413102b0_a1 {
-    long long unk00;                    // 00
-    long long unk08;                    // 08
+    long long session;                    // 00  src: GUESS (low)
+    long long controlBlock;                    // 08  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_1413102b0_a1) == 0x10, "Struct_1413102b0_a1 layout");
 }
@@ -26,14 +26,14 @@ extern "C" __int64 sub_1413102b0(Struct_1413102b0_a1* self /* src: GUESS (medium
     __int64 copy[2];
     copy[0] = 0;
     copy[1] = 0;
-    __int64 p = self->unk08;
+    __int64 p = self->controlBlock;
     if (p) {
         _InterlockedIncrement((volatile long*)(p + 8));
-        p = self->unk08;
+        p = self->controlBlock;
     }
     __int64 r9v = *amountRef;
     __int64 r8v = *walletRef;
-    copy[0] = self->unk00;
+    copy[0] = self->session;
     copy[1] = p;
     return bnet_Wallet_ServerlessCreditRequest_ctor_a2730(obj, copy, r8v, r9v, flagCopy, source);
 }

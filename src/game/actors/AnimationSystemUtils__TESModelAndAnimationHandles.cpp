@@ -36,7 +36,7 @@ namespace {
 // Struct_140546b00_entry: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_140546b00_entry {
     unsigned char _pad_0[0xC];
-    unsigned int unk0C;  // 0C
+    unsigned int stateFlags;  // 0C  src: GUESS (low)
 };
 static_assert(sizeof(Struct_140546b00_entry) == 0x10, "Struct_140546b00_entry layout");
 }
@@ -45,7 +45,7 @@ namespace {
 // Struct_140546b00_entry2: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_140546b00_entry2 {
     unsigned char _pad_0[0x28];
-    void* unk28;  // 28
+    void* loadedModel;  // 28  src: GUESS (low)
 };
 static_assert(sizeof(Struct_140546b00_entry2) == 0x30, "Struct_140546b00_entry2 layout");
 }
@@ -139,18 +139,18 @@ long long AnimationSystemUtils__TESModelAndAnimationHandles::ProcessQueuedHandle
                 tableBase = (char*)this->entryData;
             Struct_140546b00_entry* entry = (Struct_140546b00_entry*)((Struct_AnimationSystemUtils__TESModelAndAnimationHandles_unk60_el*)tableBase)[(size_t)index].unk00;  // src: GUESS (medium) (table entry)
             lastEntry = (long long)entry;
-            if (entry && (((entry->unk0C & 0x70000000u) + 0xd0000000u) & 0xefffffffu) == 0) {
+            if (entry && (((entry->stateFlags & 0x70000000u) + 0xd0000000u) & 0xefffffffu) == 0) {
                 lastEntry = (uint32_t)this->entryCapacity;
                 tableBase = (char*)&this->entryData;
                 if ((int)lastEntry >= 0)
                     tableBase = (char*)this->entryData;
                 Struct_140546b00_entry2* entry2 = (Struct_140546b00_entry2*)((Struct_AnimationSystemUtils__TESModelAndAnimationHandles_unk60_el*)tableBase)[(size_t)index].unk00;  // src: GUESS (low) (second entry fetch)
-                if (entry2->unk28) {
+                if (entry2->loadedModel) {
                     tableBase = (char*)&this->entryData;
                     if ((int)lastEntry >= 0)
                         tableBase = (char*)this->entryData;
                     Struct_140546b00_entry2* entry3 = (Struct_140546b00_entry2*)((Struct_AnimationSystemUtils__TESModelAndAnimationHandles_unk60_el*)tableBase)[(size_t)index].unk00;  // src: GUESS (low) (third entry fetch)
-                    if (AnimationSystemUtils_RetrieveBehaviorGraphDataFrom3D(entry3->unk28, 0, &resultA) && (AnimationSystemUtils_QueueAnimationsForProject_466d0((void*)resultA, &coll, &resultB) || dispatch))
+                    if (AnimationSystemUtils_RetrieveBehaviorGraphDataFrom3D(entry3->loadedModel, 0, &resultA) && (AnimationSystemUtils_QueueAnimationsForProject_466d0((void*)resultA, &coll, &resultB) || dispatch))
                         dispatch = 1;
                 }
             }

@@ -397,8 +397,8 @@ namespace {
 // Struct_140965400_self: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_140965400_self {
     unsigned char _pad_0[0xF2];
-    unsigned char unkF2;                // F2
-    unsigned char unkF3;                // F3
+    unsigned char isLeftHeld;                // F2  src: GUESS (medium)
+    unsigned char isRightHeld;                // F3  src: GUESS (medium)
     unsigned char _pad_F4[0x4];
 };
 static_assert(sizeof(Struct_140965400_self) == 0xF8, "Struct_140965400_self layout");
@@ -1088,15 +1088,15 @@ bool MistMenu::ProcessButton(ButtonEvent* buttonEvent /* src: GUESS (medium) */)
     float value = buttonEvent->value;  // src: GUESS (medium) (ButtonEvent value field, press/release)
     if (value == 0.0f && buttonEvent->heldDownSecs >= 0.0f) {
         switch ((int)buttonEvent->idCode) {
-        case 0: self->unkF2 = 0; break;
-        case 1: self->unkF3 = 0; break;
+        case 0: self->isLeftHeld = 0; break;
+        case 1: self->isRightHeld = 0; break;
         }
         return true;
     }
     if (value != 0.0f && buttonEvent->heldDownSecs == 0.0f) {
         switch ((int)buttonEvent->idCode) {
-        case 0: self->unkF2 = 1; break;
-        case 1: self->unkF3 = 1; break;
+        case 0: self->isLeftHeld = 1; break;
+        case 1: self->isRightHeld = 1; break;
         case 2: g_MistMenu_flag = 1; break;
         }
         return true;

@@ -11,7 +11,7 @@ namespace {
 // Struct_141323400_mgr_2: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_141323400_mgr_2 {
     unsigned char _pad_0[0x10];
-    unsigned char unk10[0x8];  // 10  src: SHAPE (embedded object: address only)
+    unsigned char taskQueue[0x8];  // 10  src: SHAPE (embedded object: address only); name src: GUESS (low)
 };
 static_assert(sizeof(Struct_141323400_mgr_2) == 0x18, "Struct_141323400_mgr_2 layout");
 }
@@ -20,7 +20,7 @@ namespace {
 // Struct_141323400_mgr: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_141323400_mgr {
     unsigned char _pad_0[0x10];
-    unsigned char unk10[0x8];  // 10  src: SHAPE (embedded object: address only)
+    unsigned char taskQueue[0x8];  // 10  src: SHAPE (embedded object: address only); name src: GUESS (low)
 };
 static_assert(sizeof(Struct_141323400_mgr) == 0x18, "Struct_141323400_mgr layout");
 }
@@ -29,7 +29,7 @@ namespace {
 // Struct_141323400_v22: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_141323400_v22 {
     unsigned char _pad_0[0x120];
-    unsigned char unk120[0x8];  // 120  src: SHAPE (embedded object: address only)
+    unsigned char operation[0x8];  // 120  src: SHAPE (embedded object: address only); name src: GUESS (low)
 };
 static_assert(sizeof(Struct_141323400_v22) == 0x128, "Struct_141323400_v22 layout");
 }
@@ -38,7 +38,7 @@ namespace {
 // Struct_141323400_p: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_141323400_p {
     unsigned char _pad_0[0x4B8];
-    unsigned long long unk4B8;  // 4B8
+    unsigned long long userId;  // 4B8  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_141323400_p) == 0x4C0, "Struct_141323400_p layout");
 }
@@ -89,7 +89,7 @@ extern "C" void** sub_141323400(void** object /* src: GUESS (low) */, unsigned l
     } else {
         FnPair callbackPair;
         (*(void* (**)(void*, void*))(*(char**)callback + 0x18))(callback, &callbackPair);
-        ((Struct_141323400_p*)callbackPair.p)->unk4B8 = a2;
+        ((Struct_141323400_p*)callbackPair.p)->userId = a2;
         KeyRef keyRef;
         bnet_UserRegistry_Find(&keyRef, a2);
         if (g_bnet_Account_NoSession == keyRef.key) {
@@ -115,12 +115,12 @@ extern "C" void** sub_141323400(void** object /* src: GUESS (low) */, unsigned l
             operationSlots[0] = bnet_Operation_CounterBase_vftable;
             _InterlockedExchangeAdd64(&g_bnet_OperationCount, -1);
             Struct_141323400_mgr* mgr = (Struct_141323400_mgr*)*(unsigned long long*)(bnet_GetGlobalContext() + 0x1a70);
-            void* arg = sessionOperation ? (void*)&sessionOperation->unk120 : 0;
+            void* arg = sessionOperation ? (void*)&sessionOperation->operation : 0;
             bnet_AsyncOperationProxy_ctor_ed4b0(object, arg);
             FnPair operationHolder;
             operationHolder.p = sessionOperation;
             operationHolder.fn = (void (*)(void*))bnet_DeleteTask_1d770;
-            (**(void (***)(void*, void*))((Struct_141323400_mgr_2*)mgr)->unk10)(&mgr->unk10, &operationHolder);
+            (**(void (***)(void*, void*))((Struct_141323400_mgr_2*)mgr)->taskQueue)(&mgr->taskQueue, &operationHolder);
             relCtrl(keyRef.ctrl);
             if (callbackPair.fn)
                 callbackPair.fn(callbackPair.p);

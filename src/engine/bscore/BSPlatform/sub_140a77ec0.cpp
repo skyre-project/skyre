@@ -5,9 +5,9 @@
 namespace {
 // Struct_140a77ec0_entry: a record only this function uses (one 0x38-byte entry: two fixed strings, then a record at +0x10); fields as it accesses them (unk<offset>), size is the known prefix; src: SHAPE (class not known)
 struct Struct_140a77ec0_entry {
-    unsigned char unk00[0x8];           // 00  src: SHAPE (embedded object: address only; name string)
+    unsigned char name[0x8];           // 00  src: SHAPE (embedded object: address only; name string); name src: GUESS (medium)
     unsigned char unk08[0x8];           // 08  src: SHAPE (embedded object: address only)
-    unsigned char unk10[0x28];          // 10  src: SHAPE (embedded object: address only)
+    unsigned char contentId[0x28];          // 10  src: SHAPE (embedded object: address only); name src: GUESS (medium)
 };
 static_assert(sizeof(Struct_140a77ec0_entry) == 0x38, "Struct_140a77ec0_entry layout");
 // Struct_140a77ec0_self: a record only this function uses, as far as it is known; src: SHAPE (class not known)
@@ -36,7 +36,7 @@ extern "C" void sub_140a77ec0(Struct_140a77ec0_self* list /* src: GUESS (medium)
     if (self->count) {
         for (;;) {
             Struct_140a77ec0_entry** entries = self->entries;  // src: GUESS (medium) entry pointer array
-            if (!_stricmp(*(const char**)entries[index]->unk00, name))
+            if (!_stricmp(*(const char**)entries[index]->name, name))
                 break;
             index = index + 1;
             if (index >= (unsigned int)self->count)
@@ -44,7 +44,7 @@ extern "C" void sub_140a77ec0(Struct_140a77ec0_self* list /* src: GUESS (medium)
         }
         Struct_140a77ec0_entry* entry = self->entries[index];  // src: GUESS (medium) matched entry
         if (entry) {
-            BSPlatform_ContentId_dtor(entry->unk10);
+            BSPlatform_ContentId_dtor(entry->contentId);
             BSFixedString_Release(entry->unk08);
             BSFixedString_Release(entry);
             operator_delete_sized(entry, 0x38);

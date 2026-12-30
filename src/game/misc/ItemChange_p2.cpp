@@ -133,7 +133,7 @@ namespace {
 // Struct_140228b40_obj_2: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_140228b40_obj_2 {
     unsigned char _pad_0[0x1A];
-    unsigned char unk1A[0x6];  // 1A  src: SHAPE (embedded object: address only)
+    unsigned char formType[0x6];  // 1A  src: SHAPE (embedded object: address only); name src: GUESS (medium)
 };
 static_assert(sizeof(Struct_140228b40_obj_2) == 0x20, "Struct_140228b40_obj_2 layout");
 }
@@ -141,14 +141,14 @@ namespace {
 // Struct_140228b40_obj: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_140228b40_obj {
     unsigned char _pad_0[0x108];
-    unsigned char unk108;  // 108
+    unsigned char soulLevel;  // 108  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_140228b40_obj) == 0x109, "Struct_140228b40_obj layout");
 }
 namespace {
 // Struct_140228b40_inner: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_140228b40_inner {
-    void* unk00;  // 00
+    void* extraList;  // 00  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_140228b40_inner) == 0x8, "Struct_140228b40_inner layout");
 }
@@ -492,7 +492,7 @@ unsigned int ItemChange::GetSoulLevel() {
     unsigned int result = 0;  // src: GUESS (medium) default return when no branch matches
     Struct_140228b40_inner* inner = (Struct_140228b40_inner*)pair->unk08;  // src: GUESS (medium) second slot of the pair
     if (inner) {
-        BaseExtraList* target = (BaseExtraList*)(inner->unk00);  // src: GUESS (medium) object passed to sub_140164980
+        BaseExtraList* target = (BaseExtraList*)(inner->extraList);  // src: GUESS (medium) object passed to sub_140164980
         if (target) {
             if (((ExtraDataList*)target)->GetSoul())
                 return ((ExtraDataList*)target)->GetSoul();
@@ -500,8 +500,8 @@ unsigned int ItemChange::GetSoulLevel() {
     }
     Struct_140228b40_obj* obj = (Struct_140228b40_obj*)pair->unk00;  // src: GUESS (medium) first slot of the pair
     if (obj) {
-        if (*((char*)((Struct_140228b40_obj_2*)obj)->unk1A) == 0x34)
-            return obj->unk108;
+        if (*((char*)((Struct_140228b40_obj_2*)obj)->formType) == 0x34)
+            return obj->soulLevel;
     }
     return result;
 }

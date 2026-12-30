@@ -10,9 +10,9 @@ namespace {
 // Struct_140bd56b0_chainOwner: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
 struct Struct_140bd56b0_chainOwner {
     unsigned char _pad_0[0x7C];
-    unsigned int unk7C;  // 7C
+    unsigned int variableIndexMapCapacity;  // 7C  src: GUESS (low) (field of BShkbHkxDB__ProjectDBData)
     unsigned char _pad_80[0x8];
-    void* unk88;  // 88
+    void* sentinel;  // 88  src: GUESS (medium)
     unsigned char _pad_90[0x8];
     void* buckets;  // 98  src: GUESS (low)
 };
@@ -33,7 +33,7 @@ static_assert(sizeof(Struct_140bd56b0_self) == 0x210, "Struct_140bd56b0_self lay
 namespace {
 // Struct_140bd56b0_node: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
 struct Struct_140bd56b0_node {
-    unsigned long long unk00;           // 00
+    unsigned long long key;           // 00  src: GUESS (medium)
     int entryIndex;                          // 08  src: GUESS (low)
     unsigned char _pad_C[0x4];
     void* next;  // 10  src: GUESS (medium)
@@ -54,13 +54,13 @@ extern "C" char sub_140bd56b0(Struct_140bd56b0_self* self /* src: GUESS (medium)
     if (!buckets)
         return 0;
     // bucket count is a power of two, so masking the hash selects the bucket
-    unsigned long long bucketIdx = hash & (unsigned long long)(chainOwner->unk7C - 1);  // src: GUESS (medium)
+    unsigned long long bucketIdx = hash & (unsigned long long)(chainOwner->variableIndexMapCapacity - 1);  // src: GUESS (medium)
     Struct_140bd56b0_node* node = (Struct_140bd56b0_node*)(buckets + 0x18 * bucketIdx);  // src: GUESS (medium)
     if (!node->next)
         return 0;
-    while (node->unk00 != *key) {
+    while (node->key != *key) {
         node = (Struct_140bd56b0_node*)node->next;
-        if ((char*)node == (char*)chainOwner->unk88)
+        if ((char*)node == (char*)chainOwner->sentinel)
             return 0;
     }
     int entryIndex = node->entryIndex;  // src: GUESS (medium)

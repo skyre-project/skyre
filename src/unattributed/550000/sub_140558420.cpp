@@ -10,8 +10,8 @@ namespace {
 // Struct_140558420_node: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
 struct Struct_140558420_node {
     unsigned char _pad_0[0x8];
-    void* unk08;                        // 08
-    void* unk10;                        // 10
+    void* modelEntry;                        // 08  src: GUESS (medium)
+    void* heldRef;                        // 10  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_140558420_node) == 0x18, "Struct_140558420_node layout");
 }
@@ -22,18 +22,18 @@ extern "C" char* DAT_143204868;
 extern "C" void sub_140558420(void) {
     Struct_140558420_node* node = (Struct_140558420_node*)g_ShakeData_ctor_ptr;  // src: GUESS (medium) global shared node
     if (node) {
-        Struct_140152b50* child = (Struct_140152b50*)node->unk08;  // src: GUESS (medium) child pointer at +0x8
+        Struct_140152b50* child = (Struct_140152b50*)node->modelEntry;  // src: GUESS (medium) child pointer at +0x8
         if (child) {
-            node->unk08 = 0;
+            node->modelEntry = 0;
             BSModelDB_ReleaseEntry(child);
         }
-        NiRefObject* refObj = (NiRefObject*)node->unk10;  // src: GUESS (medium) refcounted object at +0x10
+        NiRefObject* refObj = (NiRefObject*)node->heldRef;  // src: GUESS (medium) refcounted object at +0x10
         if (refObj) {
             // refcount at +8; free via vtable slot 1 when it drops to zero
             if (_InterlockedExchangeAdd((volatile long*)&refObj->_refCount, -1) == 1)
                 refObj->DeleteThis();
         }
-        BSModelDB_ReleaseEntry(node->unk08);
+        BSModelDB_ReleaseEntry(node->modelEntry);
         g_ShakeData_ctor_ptr = 0;
     }
 }

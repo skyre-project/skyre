@@ -49,7 +49,7 @@ static_assert(sizeof(Struct_140a7b240_a1) == 0xD0, "Struct_140a7b240_a1 layout")
 namespace {
 // Struct_140a7b240_a2: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
 struct Struct_140a7b240_a2 {
-    double unk00;                       // 00
+    double features;                       // 00  src: GUESS (medium)
     unsigned int unk08;                 // 08
     unsigned char _pad_C[0x4];
 };
@@ -90,7 +90,7 @@ extern "C" void* sub_140a7b240(Struct_140a7b240_a1* jsonDoc /* src: GUESS (mediu
     json->unkA8 = 0;
     json->unkB0 = 0xF;
     json->unk98 = 0;
-    *(double*)((Struct_140a7b240_a1_2*)json)->features = features->unk00;
+    *(double*)((Struct_140a7b240_a1_2*)json)->features = features->features;
     json->unkC4 = features->unk08;
     json->unkC8 = 0;
     return json;

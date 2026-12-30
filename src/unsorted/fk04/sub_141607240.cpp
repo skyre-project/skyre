@@ -9,11 +9,11 @@ namespace {
 // Struct_141607240_a2: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_141607240_a2 {
     unsigned char _pad_0[0x38];
-    unsigned char unk38;  // 38
+    unsigned char upPressed;  // 38  src: GUESS (medium)
     unsigned char _pad_39[0x13];
     unsigned char down;  // 4C  src: GUESS (low)
     unsigned char _pad_4D[0x12B];
-    unsigned char unk178;  // 178
+    unsigned char backPressed;  // 178  src: GUESS (medium)
     unsigned char _pad_179[0x13];
     unsigned char enter;  // 18C  src: GUESS (low)
     unsigned char _pad_18D[0x3];
@@ -42,8 +42,8 @@ extern "C" void sub_141607240(UI_Dialog* dialog /* src: GUESS (medium) */, Struc
         return;
     }
 
-    uint8_t up = input->unk38;
-    input->unk38 = 0;
+    uint8_t up = input->upPressed;
+    input->upPressed = 0;
     if (up) {
         int prev = dialog->selectedIndex - 1;
         int target = 0;
@@ -68,8 +68,8 @@ extern "C" void sub_141607240(UI_Dialog* dialog /* src: GUESS (medium) */, Struc
         return;
     }
 
-    uint8_t back = input->unk178;
-    input->unk178 = 0;
+    uint8_t back = input->backPressed;
+    input->backPressed = 0;
     if (back) {
         if (dialog->unkA0 != 0) {
             dialog->unk58 = 1;

@@ -20,7 +20,7 @@ static_assert(sizeof(Struct_14139db30_state) == 0x2C8, "Struct_14139db30_state l
 // Struct_14139db30_owner: the object this function is called on; src: SHAPE (only the field it reads, unk<offset>)
 struct Struct_14139db30_owner {
     unsigned char _pad_0[0x23028];
-    Struct_14139db30_state* state;  // 23028  // src: GUESS (confidence: low)
+    Struct_14139db30_state* callback;  // 23028  // src: GUESS (confidence: low)
 };
 static_assert(sizeof(Struct_14139db30_owner) == 0x23030, "Struct_14139db30_owner layout");
 
@@ -34,7 +34,7 @@ static __forceinline void Clear(Struct_14139db30_text* text) {
 extern "C" void FixedString_Append_28a50(void* self, const char* text);  // 141328a50
 
 extern "C" void sub_14139db30(Struct_14139db30_owner* self /* src: GUESS (high) */, const char* text /* src: GUESS (high) */) {
-    Struct_14139db30_state* state = self->state;
+    Struct_14139db30_state* state = self->callback;
     if (state->text.length != 0)
         return;
     Struct_14139db30_text* member = &state->text;

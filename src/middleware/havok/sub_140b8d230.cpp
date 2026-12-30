@@ -11,7 +11,7 @@ namespace {
 // Struct_140b8d230_self: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_140b8d230_self {
     unsigned char _pad_0[0x28];
-    unsigned char unk28[0x8];  // 28  src: SHAPE (embedded object: address only)
+    unsigned char inlineStorage[0x8];  // 28  src: SHAPE (embedded object: address only); name src: GUESS (medium)
 };
 static_assert(sizeof(Struct_140b8d230_self) == 0x30, "Struct_140b8d230_self layout");
 }
@@ -34,7 +34,7 @@ extern "C" void* sub_140b8d230(hkBaseObject* constrMem /* src: GUESS (medium) */
     *(void**)self = hkpSimpleContactConstraintData_vftable;
     self->referenceCount = 1;
     *(void**)&self->userData = 0;
-    *(void**)&self->idMgrA = ((Struct_140b8d230_self*)self)->unk28;
+    *(void**)&self->idMgrA = ((Struct_140b8d230_self*)self)->inlineStorage;
     self->idMgrA.values.size = 0;
     self->idMgrA.values.capacityAndFlags = 0x80000008;
     *(void**)&self->constraint = constr;

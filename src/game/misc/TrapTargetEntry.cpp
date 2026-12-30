@@ -83,9 +83,9 @@ namespace {
 // Struct_1404060e0_owner: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_1404060e0_owner {
     unsigned char _pad_0[0x20];
-    signed char unk20;  // 20
+    signed char ownerOffset;  // 20  src: GUESS (low) (field of hkpCollidable)
     unsigned char _pad_21[0x7];
-    char unk28;  // 28
+    char broadPhaseType;  // 28  src: GUESS (medium)
     unsigned char _pad_29[0x7];
 };
 static_assert(sizeof(Struct_1404060e0_owner) == 0x30, "Struct_1404060e0_owner layout");
@@ -261,7 +261,7 @@ void TrapTargetEntry::DataSetupFinished(char* apZone /* name src: FO4_PDB */, ch
 
     if (refA.p) {
         Struct_1404060e0_owner* owner /* src: GUESS (medium) */ = (Struct_1404060e0_owner*)((Struct_140405eb0_other*)apZone)->collidable;
-        Struct_140405eb0_otherBase* ownerChild /* src: GUESS (low) */ = (Struct_140405eb0_otherBase*)((owner->unk28 == 1) ? ((char*)owner + (intptr_t)(owner->unk20)) : nullptr);
+        Struct_140405eb0_otherBase* ownerChild /* src: GUESS (low) */ = (Struct_140405eb0_otherBase*)((owner->broadPhaseType == 1) ? ((char*)owner + (intptr_t)(owner->ownerOffset)) : nullptr);
 
         __m128 vec1;  // src: GUESS (low) (out vector from sub_1404062b0)
         __m128 vec2;  // src: GUESS (low) (out vector from sub_1404062b0)

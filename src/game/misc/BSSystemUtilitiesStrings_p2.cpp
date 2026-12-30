@@ -7,7 +7,7 @@ namespace {
 // Struct_14159dcc0_slot: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
 struct Struct_14159dcc0_slot {
     unsigned char _pad_0[0x8];
-    void* unk08;  // 08
+    void* text;  // 08  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_14159dcc0_slot) == 0x10, "Struct_14159dcc0_slot layout");
 }
@@ -26,12 +26,12 @@ void BSSystemUtilitiesStrings::SetString(int slotIndex /* src: GUESS (medium) */
     SKD_FN(14159dcc0);
     try {
         Struct_14159dcc0_slot* slot = (Struct_14159dcc0_slot*)(&((unsigned long long*)this)[(long long)slotIndex]);  // src: GUESS (medium)  // 8-byte slot stride; string pointer at slot+8
-        void* oldStr = slot->unk08;  // src: GUESS (medium)
+        void* oldStr = slot->text;  // src: GUESS (medium)
         if (oldStr) {
             if (MemoryManager_Instance_uiinitFence != 2)
                 MemoryManager_Instance_cbuffer.OneTimeInit(&MemoryManager_Instance_uiinitFence);
             MemoryManager_Instance_cbuffer.Deallocate(oldStr, false);
-            slot->unk08 = 0;
+            slot->text = 0;
         }
         if (src) {
             u64 len = 0xFFFFFFFFFFFFFFFFull;  // src: GUESS (medium)
@@ -42,9 +42,9 @@ void BSSystemUtilitiesStrings::SetString(int slotIndex /* src: GUESS (medium) */
             if (MemoryManager_Instance_uiinitFence != 2)
                 MemoryManager_Instance_cbuffer.OneTimeInit(&MemoryManager_Instance_uiinitFence);
             void* newStr = MemoryManager_Allocate_size_align_aligned(&MemoryManager_Instance_cbuffer, size, 0, false);  // src: GUESS (medium)
-            slot->unk08 = newStr;
+            slot->text = newStr;
             crt_memset(newStr, 0, size);
-            strcpy_s((char*)slot->unk08, size, src);
+            strcpy_s((char*)slot->text, size, src);
         }
     } catch (...) {
         throw;

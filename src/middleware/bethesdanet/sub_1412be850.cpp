@@ -5,10 +5,10 @@
 namespace {
 // Struct_1412be850_a1: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_1412be850_a1 {
-    void* unk00;                        // 00
-    void* unk08;                        // 08
+    void* platform;                        // 00  src: GUESS (low)
+    void* providers;                        // 08  src: GUESS (medium)
     unsigned char _pad_10[0x8];
-    int unk18;  // 18
+    int providerCount;  // 18  src: GUESS (medium)
     unsigned char _pad_1C[0x4];
 };
 static_assert(sizeof(Struct_1412be850_a1) == 0x20, "Struct_1412be850_a1 layout");
@@ -31,8 +31,8 @@ extern "C" long long sub_1412be850(Struct_1412be850_a1* self /* src: GUESS (medi
     };
     long long result = -1;
     try {
-        if (self->unk00 && ((char*)self->unk00)[0xA] && self->unk18) {
-            long long platform = *(long long*)self->unk08;
+        if (self->platform && ((char*)self->platform)[0xA] && self->providerCount) {
+            long long platform = *(long long*)self->providers;
             if (platform) {
                 Frame f;
                 f.r = 0;

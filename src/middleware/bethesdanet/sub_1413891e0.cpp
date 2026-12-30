@@ -9,7 +9,7 @@ namespace {
 // Struct_1413891e0_mgr_2: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_1413891e0_mgr_2 {
     unsigned char _pad_0[0x10];
-    unsigned char unk10[0x8];  // 10  src: SHAPE (embedded object: address only)
+    unsigned char jobQueue[0x8];  // 10  src: SHAPE (embedded object: address only); name src: GUESS (medium)
 };
 static_assert(sizeof(Struct_1413891e0_mgr_2) == 0x18, "Struct_1413891e0_mgr_2 layout");
 }
@@ -18,7 +18,7 @@ namespace {
 // Struct_1413891e0_mgr: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_1413891e0_mgr {
     unsigned char _pad_0[0x10];
-    unsigned char unk10[0x8];  // 10  src: SHAPE (embedded object: address only)
+    unsigned char jobQueue[0x8];  // 10  src: SHAPE (embedded object: address only); name src: GUESS (medium)
 };
 static_assert(sizeof(Struct_1413891e0_mgr) == 0x18, "Struct_1413891e0_mgr layout");
 }
@@ -27,7 +27,7 @@ namespace {
 // Struct_1413891e0_req: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_1413891e0_req {
     unsigned char _pad_0[0x120];
-    unsigned char unk120[0x8];  // 120  src: SHAPE (embedded object: address only)
+    unsigned char asyncOperation[0x8];  // 120  src: SHAPE (embedded object: address only); name src: GUESS (medium)
 };
 static_assert(sizeof(Struct_1413891e0_req) == 0x128, "Struct_1413891e0_req layout");
 }
@@ -62,12 +62,12 @@ extern "C" void* sub_1413891e0(void** out /* src: GUESS (medium) */, void* opera
         cbp.fn(cbp.p);
     cbp.p = 0;
     Struct_1413891e0_mgr* mgr = (Struct_1413891e0_mgr*)*(unsigned long long*)(bnet_GetGlobalContext() + 0x1a70);
-    bnet_AsyncOperationProxy_ctor_ed4b0(out, req ? (void*)&req->unk120 : (void*)0);
+    bnet_AsyncOperationProxy_ctor_ed4b0(out, req ? (void*)&req->asyncOperation : (void*)0);
     Task t;
     t.p = req;
     t.fn = (void*)&bnet_DeleteTask_1d770;
     t.z0 = 0;
     t.z1 = 0;
-    (**(void (***)(void*, void*))((Struct_1413891e0_mgr_2*)mgr)->unk10)(&mgr->unk10, &t);
+    (**(void (***)(void*, void*))((Struct_1413891e0_mgr_2*)mgr)->jobQueue)(&mgr->jobQueue, &t);
     return out;
 }

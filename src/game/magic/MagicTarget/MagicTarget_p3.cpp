@@ -21,7 +21,7 @@ namespace {
 // Struct_1405d2490_candidate: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_1405d2490_candidate {
     unsigned char _pad_0[0xF8];
-    long long unkF8;  // F8
+    long long currentProcess;  // F8  src: GUESS (low) (field of Actor)
 };
 static_assert(sizeof(Struct_1405d2490_candidate) == 0x100, "Struct_1405d2490_candidate layout");
 }
@@ -48,7 +48,7 @@ namespace {
 // Struct_1405d2490_DAT_14219e5c0: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_1405d2490_DAT_14219e5c0 {
     unsigned char _pad_0[0x160];
-    int unk160;  // 160
+    int numPausesGame;  // 160  src: GUESS (low) (field of UI)
 };
 static_assert(sizeof(Struct_1405d2490_DAT_14219e5c0) == 0x164, "Struct_1405d2490_DAT_14219e5c0 layout");
 }
@@ -69,8 +69,8 @@ struct Struct_1405d2490_effectList;
 namespace {
 // Struct_1405d2490_effectList: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_1405d2490_effectList {
-    void* unk00;                         // 00
-    Struct_1405d2490_effectList* unk08;  // 08
+    void* effect;                         // 00  src: GUESS (medium)
+    Struct_1405d2490_effectList* next;  // 08  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_1405d2490_effectList) == 0x10, "Struct_1405d2490_effectList layout");
 }
@@ -132,9 +132,9 @@ namespace {
 struct Struct_1405d2b80_entry {
     Struct_1405d2b80_unk00* unk00;  // 00
     unsigned char _pad_8[0x38];
-    long long unk40;  // 40
+    long long spell;  // 40  src: GUESS (low) (field of ActiveEffect)
     unsigned char _pad_48[0x20];
-    long long unk68;  // 68
+    long long displacementSpell;  // 68  src: GUESS (low) (field of ActiveEffect)
 };
 static_assert(sizeof(Struct_1405d2b80_entry) == 0x70, "Struct_1405d2b80_entry layout");
 }
@@ -142,11 +142,11 @@ namespace {
 // Struct_1405d2bf0_entry: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
 struct Struct_1405d2bf0_entry {
     unsigned char _pad_0[0x40];
-    void* unk40;  // 40
+    void* spell;  // 40  src: GUESS (low) (field of ActiveEffect)
     unsigned char _pad_48[0x20];
-    void* unk68;  // 68
+    void* displacementSpell;  // 68  src: GUESS (low) (field of ActiveEffect)
     unsigned char _pad_70[0xC];
-    unsigned int unk7C;  // 7C
+    unsigned int flags;  // 7C  src: GUESS (low) (field of ActiveEffect)
 };
 static_assert(sizeof(Struct_1405d2bf0_entry) == 0x80, "Struct_1405d2bf0_entry layout");
 }
@@ -521,7 +521,7 @@ long long MagicTarget::StartSpell(long long visitorArg /* src: GUESS (low) */) {
     if (magicItem) {
         Struct_1405d2490_candidate* candidate = 0;  // src: GUESS (low)
         if ((char)magicItem->formType == 0x3E) candidate = (Struct_1405d2490_candidate*)magicItem;
-        if (candidate && !candidate->unkF8) return 0;
+        if (candidate && !candidate->currentProcess) return 0;
     }
     long long status = (long long)magicItem->Get3D2();  // src: GUESS (low)
     if (!status) return status;
@@ -535,13 +535,13 @@ long long MagicTarget::StartSpell(long long visitorArg /* src: GUESS (low) */) {
         gather.a2 = visitorArg;
         Struct_1405d2490_effectList* effectList = (Struct_1405d2490_effectList*)this->GetActiveEffectList();  // src: GUESS (medium)
         int visitStateAlt = 1;  // src: GUESS (low)
-        int visitState = (effectList && effectList->unk00) ? 1 : 0;  // src: GUESS (low)
+        int visitState = (effectList && effectList->effect) ? 1 : 0;  // src: GUESS (low)
         for (Struct_1405d1230_node* node = (Struct_1405d1230_node*)effectList; node; node = node->next) {  // src: GUESS (low)
             if (visitState != 1) break;
             visitState = ((MagicTarget__ForEachActiveEffectVisitor*)&gather)->Accept((ActiveEffect*)node->activeEffect);
         }
         for (unsigned idx = 0; idx < gather.size; ++idx) ActiveEffect_UpdateEffect(((long long*)gather.data)[idx], 0.0f);  // src: GUESS (low)
-        if ((long long)magicItem == TESObjectREFR_pPlayerRefr && ((Struct_1405d2490_DAT_14219e5c0*)UI_pInstance)->unk160) {
+        if ((long long)magicItem == TESObjectREFR_pPlayerRefr && ((Struct_1405d2490_DAT_14219e5c0*)UI_pInstance)->numPausesGame) {
             Gather doneGather;  // src: GUESS (medium)
             doneGather.vt = vtbl_1418f8e40;
             Struct_1405d1230_node* doneList = (Struct_1405d1230_node*)this->GetActiveEffectList();  // src: GUESS (medium)
@@ -578,8 +578,8 @@ long long MagicTarget::SetDisplacementSpell(long long value /* src: GUESS (mediu
             node = node->next;
             if (entry) {
                 // Nodes whose key matches get the value stored and are notified.
-                if (entry->unk40 == key) {
-                    entry->unk68 = value;
+                if (entry->spell == key) {
+                    entry->displacementSpell = value;
                     result = (*(long long (**)(void*, float, bool))(entry->unk00)->unk28)(entry, 0.0f, true);  // ActiveEffect::EvaluateConditions
                 }
             }
@@ -599,9 +599,9 @@ int MagicTarget::HasActiveEffectOfArchetype(void* target /* src: GUESS (low) */,
         if (matched)
             break;
         Struct_1405d2bf0_entry* entry = (Struct_1405d2bf0_entry*)node->activeEffect;  // src: GUESS (low)
-        char* effect = entry ? (char*)entry->unk40 : 0;  // src: GUESS (low)
+        char* effect = entry ? (char*)entry->spell : 0;  // src: GUESS (low)
         // Match an entry whose effect reports archetype 0xA, optionally filtered by target and flag 0x8000.
-        if (effect && (*(int (**)(void*))(*(char**)effect + 0x298))(effect) == 0xA && (!target || entry->unk68 == target) && (allowFlagged || (entry->unk7C & 0x8000) == 0)) {
+        if (effect && (*(int (**)(void*))(*(char**)effect + 0x298))(effect) == 0xA && (!target || entry->displacementSpell == target) && (allowFlagged || (entry->flags & 0x8000) == 0)) {
             matched = 1;
         }
         node = node->next;

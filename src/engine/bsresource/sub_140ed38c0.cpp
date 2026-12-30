@@ -9,10 +9,10 @@ namespace {
 // Struct_140ed38c0_a0: the fields this code uses; src: SHAPE (1 accesses, class not known)
 struct Struct_140ed38c0_a0 {
     unsigned char _pad_0[0x18];
-    unsigned char unk18[0x18];  // +18
-    unsigned char unk30[0x18];  // +30
-    unsigned char unk48[0x8];  // +48
-    signed char unk50;  // 50
+    unsigned char pendingAdds[0x18];  // +18  src: GUESS (medium)
+    unsigned char pendingRemoves[0x18];  // +30  src: GUESS (medium)
+    unsigned char lock[0x8];  // +48  src: GUESS (medium)
+    signed char isNotifying;  // 50  src: GUESS (medium)
 };
 }
 
@@ -21,15 +21,15 @@ extern "C" void BSTArray_void_Erase_d3670(void* self, unsigned int idx, unsigned
 extern "C" void sub_140ed38c0(char* self, u64 obj) {
     if (!obj) return;
     u64 objSlot = obj;  // src: GUESS (medium) copy whose address is passed to sub_140ed0e30
-    LockGuard g((char*)&((Struct_140ed38c0_a0*)self)->unk48[0]);
-    if (((Struct_140ed38c0_a0*)self)->unk50) {
-        PArr* queue = (PArr*)&((Struct_140ed38c0_a0*)self)->unk30[0];  // src: GUESS (medium) array used in mode
+    LockGuard g((char*)&((Struct_140ed38c0_a0*)self)->lock[0]);
+    if (((Struct_140ed38c0_a0*)self)->isNotifying) {
+        PArr* queue = (PArr*)&((Struct_140ed38c0_a0*)self)->pendingRemoves[0];  // src: GUESS (medium) array used in mode
         if (PArrFind(queue, obj) == 0xFFFFFFFFu) BSTArray_void_Push_d0e30(queue, &objSlot);
     } else {
         unsigned idx = PArrFind((PArr*)self, obj);
         if (idx != 0xFFFFFFFFu) BSTArray_void_Erase_d3670(self, idx, 1);
     }
-    PArr* pending = (PArr*)&((Struct_140ed38c0_a0*)self)->unk18[0];  // src: GUESS (low) array dropped from on every call
+    PArr* pending = (PArr*)&((Struct_140ed38c0_a0*)self)->pendingAdds[0];  // src: GUESS (low) array dropped from on every call
     unsigned idx = PArrFind(pending, obj);
     if (idx != 0xFFFFFFFFu) PArrRemoveAt(pending, idx);
 }

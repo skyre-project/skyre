@@ -5,8 +5,8 @@
 namespace {
 // Struct_1412f4900_a1: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_1412f4900_a1 {
-    long long unk00;                    // 00
-    long long unk08;                    // 08
+    long long entriesBegin;                    // 00  src: GUESS (medium)
+    long long entriesEnd;                    // 08  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_1412f4900_a1) == 0x10, "Struct_1412f4900_a1 layout");
 }
@@ -18,11 +18,11 @@ extern "C" long long std_vector_Change_array_f45d0(void* v, void* nb, long long 
 
 // locals: src: GUESS (confidence: medium) (named from their use)
 extern "C" long long sub_1412f4900(Struct_1412f4900_a1* self /* src: GUESS (medium) */, unsigned long long capacity /* src: GUESS (low) */) {
-    long long size = (self->unk08 - self->unk00) / 56;
+    long long size = (self->entriesEnd - self->entriesBegin) / 56;
     unsigned long long n = capacity > 0x492492492492492ULL ? ~0ULL : 56 * capacity;
     unsigned long long block = MemoryManager_AllocAligned_0ec50(n);
     try {
-        std_uninitialized_copy_f3e80((void*)self->unk00, (void*)self->unk08, (void*)block, (char*)self);
+        std_uninitialized_copy_f3e80((void*)self->entriesBegin, (void*)self->entriesEnd, (void*)block, (char*)self);
     } catch (...) {
         char* allocator = ReturnArgument_f4790((char*)self);
         std_allocator_0x38_deallocate(allocator, (void*)block, capacity);

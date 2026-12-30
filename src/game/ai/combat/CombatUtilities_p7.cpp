@@ -103,11 +103,11 @@ namespace {
 // Struct_140867c20_a1: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_140867c20_a1 {
     unsigned char _pad_0[0x80];
-    unsigned char unk80;  // 80
+    unsigned char flags;  // 80  src: GUESS (medium)
     unsigned char _pad_81[0x3];
     float decel;                        // 84  src: GUESS (low)
     float launchSpeed;                        // 88  src: GUESS (low)
-    float unk8C;                        // 8C
+    float maxRange;                        // 8C  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_140867c20_a1) == 0x90, "Struct_140867c20_a1 layout");
 }
@@ -658,8 +658,8 @@ float CombatUtilities::FindAngleOfProjectile_1408677c0(TESObjectREFR* self, floa
 float CombatUtilities::GetProjectileMaximumRange(void* a1__p, float launchSpeed /* src: GUESS (medium) */) {
     SKD_FN(140867c20);
     const Struct_140867c20_a1* projectileData = (const Struct_140867c20_a1*)a1__p;
-    if (((const uint8_t)projectileData->unk80 & 1) == 0) {
-        uint32_t flags = *(const uint32_t*)&projectileData->unk80;
+    if (((const uint8_t)projectileData->flags & 1) == 0) {
+        uint32_t flags = *(const uint32_t*)&projectileData->flags;
         if ((flags & 0x7F0000) != 0x80000) {
             float decel;
             if ((uint8_t)(flags >> 17) & 1) {
@@ -667,7 +667,7 @@ float CombatUtilities::GetProjectileMaximumRange(void* a1__p, float launchSpeed 
             } else {
                 decel = projectileData->decel;
                 if (decel <= 0.0f)
-                    return projectileData->unk8C;
+                    return projectileData->maxRange;
             }
             float denom = CombatUtilities_fWorldGravity * decel;
             if (launchSpeed == 0.0f)
@@ -675,7 +675,7 @@ float CombatUtilities::GetProjectileMaximumRange(void* a1__p, float launchSpeed 
             return (launchSpeed * launchSpeed) / denom;
         }
     }
-    return projectileData->unk8C;
+    return projectileData->maxRange;
 }
 
 // sub_140868f20  name: CombatUtilities::CanActorExistInTargetSpace  // src: FO4_PDB (CombatUtilities::CanActorExistInTargetSpace, Diaphora partial match (Local affinity, ratio 0.846), agrees with candidate rank 1)

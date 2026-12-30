@@ -12,7 +12,7 @@ namespace {
 // Struct_ThreadInitEpoch_g_tls_index: the fields this code uses; src: SHAPE (1 accesses, class not known)
 struct Struct_ThreadInitEpoch_g_tls_index {
     unsigned char _pad_0[0x2A08];
-    int unk2A08;  // 2A08
+    int initThreadEpoch;  // 2A08  src: GUESS (medium)
 };
 }
 
@@ -129,7 +129,7 @@ extern "C" unsigned int DAT_14369a278;  // _tls_index
 namespace {
 __forceinline int ThreadInitEpoch() {
     char** tls = (char**)__readgsqword(0x58);
-    return ((Struct_ThreadInitEpoch_g_tls_index*)tls[g_tls_index])->unk2A08;
+    return ((Struct_ThreadInitEpoch_g_tls_index*)tls[g_tls_index])->initThreadEpoch;
 }
 
 // the function-local static null edge, initialised on first use

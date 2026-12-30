@@ -19,8 +19,8 @@ namespace {
 struct Struct_1416264e0_item {
     void* unk00;  // 00
     unsigned char _pad_8[0x50];
-    void* unk58;                        // 58
-    void* unk60;                        // 60
+    void* label;                        // 58  src: GUESS (medium)
+    void* icon;                        // 60  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_1416264e0_item) == 0x68, "Struct_1416264e0_item layout");
 }
@@ -284,8 +284,8 @@ void UI_bannerEntry::Render() {
     for (size_t i = 0; i < count; ++i) {  // src: GUESS (medium) loop index
         Struct_1416264e0_item* item = (Struct_1416264e0_item*)begin[i];  // src: GUESS (medium)
         if ((char*)item->unk00 == vtbl_141b5b998) {
-            CallVFunc10(item->unk58);
-            CallVFunc10(item->unk60);
+            CallVFunc10(item->label);
+            CallVFunc10(item->icon);
         } else {
             CallVFunc10(item);
         }

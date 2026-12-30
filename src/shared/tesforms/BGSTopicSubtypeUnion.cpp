@@ -31,9 +31,9 @@ struct TESForm;
 namespace {
 // Struct_1403ae6c0_slot: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
 struct Struct_1403ae6c0_slot {
-    int unk00;  // 00
+    int mode;  // 00  src: GUESS (low) (field of BGSTopicSubtypeUnion)
     unsigned char _pad_4[0x4];
-    void* unk08;  // 08
+    void* specificTopicID;  // 08  src: GUESS (low) (field of BGSTopicSubtypeUnion)
 };
 static_assert(sizeof(Struct_1403ae6c0_slot) == 0x10, "Struct_1403ae6c0_slot layout");
 }
@@ -99,17 +99,17 @@ TESTopicInfo* BGSTopicSubtypeUnion::GetTopicInfo(Actor* firstKey /* src: GUESS (
 void BGSTopicSubtypeUnion::InitItem(TESForm* ctx /* src: GUESS (low) */) {
     SKD_FN(1403ae6c0);
     Struct_1403ae6c0_slot* slot /* src: GUESS (low) */ = (Struct_1403ae6c0_slot*)this;
-    if (slot->unk00 == 0) {
-        u64 slotValue = (u64)slot->unk08;  // src: GUESS (low) ptr-sized value at +8 [retyped slotValue -> u64: GUESS (confidence: low), read off the code]
+    if (slot->mode == 0) {
+        u64 slotValue = (u64)slot->specificTopicID;  // src: GUESS (low) ptr-sized value at +8 [retyped slotValue -> u64: GUESS (confidence: low), read off the code]
         if (slotValue) {
             unsigned formKey = slotValue;  // src: GUESS (medium) low 32 bits used as lookup key
             TESFile* file = TESForm_GetFile(ctx, -1);  // src: GUESS (medium) passed to AddCompileIndex as context
             TESForm_AddCompileIndex((TESForm*)&formKey, file);
             TESForm* form = TESForm_GetFormByNumericID(formKey);  // src: GUESS (medium) lookup result; formType is the form-type byte at +0x1A
             if (form && form->formType == 0x4b)
-                slot->unk08 = form;
+                slot->specificTopicID = form;
             else
-                slot->unk08 = 0;
+                slot->specificTopicID = 0;
         }
     }
 }

@@ -8,9 +8,9 @@ namespace {
 // Struct_14136d690_self_3: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_14136d690_self_3 {
     unsigned char _pad_0[0x23028];
-    void* unk23028;                     // 23028
-    void* unk23030;                     // 23030
-    void* unk23038;                     // 23038
+    void* callback;                     // 23028  src: GUESS (medium)
+    void* callbackDeleter;                     // 23030  src: GUESS (medium)
+    void* error;                     // 23038  src: GUESS (low)
 };
 static_assert(sizeof(Struct_14136d690_self_3) == 0x23040, "Struct_14136d690_self_3 layout");
 }
@@ -47,9 +47,9 @@ namespace {
 // Struct_14136d690_self: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_14136d690_self {
     unsigned char _pad_0[0x23028];
-    void* unk23028;                     // 23028
-    void* unk23030;                     // 23030
-    void* unk23038;                     // 23038
+    void* callback;                     // 23028  src: GUESS (medium)
+    void* callbackDeleter;                     // 23030  src: GUESS (medium)
+    void* error;                     // 23038  src: GUESS (low)
 };
 static_assert(sizeof(Struct_14136d690_self) == 0x23040, "Struct_14136d690_self layout");
 }
@@ -151,11 +151,11 @@ void* UGCModContentUpdateRequest::Construct_14136d690(void* a2__p, void* a3__p, 
     char* jsonWriter = (char*)self->jsonWriter;
     JsonWriter_ctor_ffec0(jsonWriter);
 
-    (((Struct_14136d690_self_3*)self)->unk23028) = handler->instance;
-    (((Struct_14136d690_self_3*)self)->unk23030) = handler->controlBlock;
+    (((Struct_14136d690_self_3*)self)->callback) = handler->instance;
+    (((Struct_14136d690_self_3*)self)->callbackDeleter) = handler->controlBlock;
     handler->instance = nullptr;
     handler->controlBlock = nullptr;
-    (((Struct_14136d690_self_3*)self)->unk23038) = nullptr;
+    (((Struct_14136d690_self_3*)self)->error) = nullptr;
 
     bnet_Request_AddAgentHeader_4a520(self);
 

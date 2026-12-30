@@ -21,7 +21,7 @@ namespace {
 // Struct_1407c08a0_arr: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_1407c08a0_arr {
     unsigned char _pad_0[0x10];
-    unsigned char unk10[0x8];  // 10  src: SHAPE (embedded object: address only)
+    unsigned char count[0x8];  // 10  src: SHAPE (embedded object: address only); name src: GUESS (low)
 };
 static_assert(sizeof(Struct_1407c08a0_arr) == 0x18, "Struct_1407c08a0_arr layout");
 }
@@ -91,8 +91,8 @@ namespace {
 // Struct_1407c1890_refA: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_1407c1890_refA {
     unsigned char _pad_0[0x20];
-    Struct_1407c1890_unk20* unk20;      // 20
-    unsigned char unk28[0x8];           // 28  src: SHAPE (embedded object: address only)
+    Struct_1407c1890_unk20* handleRefObject;      // 20  src: GUESS (low)
+    unsigned char refCount[0x8];           // 28  src: SHAPE (embedded object: address only); name src: GUESS (medium)
 };
 static_assert(sizeof(Struct_1407c1890_refA) == 0x30, "Struct_1407c1890_refA layout");
 }
@@ -156,15 +156,15 @@ SpectatorPackage* SpectatorPackage::Construct() {
         *(float*)&((SpectatorPackage*)((void**)this))->eventCenterZ = g_HighProcessData_ctor_float_2;
         Struct_1407c08a0_arr* arr = (Struct_1407c08a0_arr*)&this->threatInfoList;  // src: GUESS (medium)
         BSTArrayHeapAllocator_ctor(arr);
-        BSTArrayBase_ctor(&arr->unk10);
-        *(unsigned int*)&arr->unk10 = 0;
+        BSTArrayBase_ctor(&arr->count);
+        *(unsigned int*)&arr->count = 0;
         struct Functor {
             void* vtbl;
             void* owner;
         } f;  // src: GUESS (medium)
         f.vtbl = vtbl_1417e16e8;
         f.owner = arr;
-        BSTArrayBase_InitialReserve(&arr->unk10, &f, 0x20, 0x40);
+        BSTArrayBase_InitialReserve(&arr->count, &f, 0x20, 0x40);
         this->debugGeometry = 0;
         this->SetPackType(0x18);
         this->lastPathRequestTime = 0;
@@ -295,13 +295,13 @@ void SpectatorPackage::RemoveActorAsThreatSourceOrTarget(char* target /* src: GU
                 --index;
             }
             if (refBPtr) {
-                if (((_InterlockedExchangeAdd((volatile long*)&refBPtr->unk28, -1) - 1) & 0x3FF) == 0)
-                    ((NiRefObject*)&refBPtr->unk20)->DeleteThis();
+                if (((_InterlockedExchangeAdd((volatile long*)&refBPtr->refCount, -1) - 1) & 0x3FF) == 0)
+                    ((NiRefObject*)&refBPtr->handleRefObject)->DeleteThis();
                 refAPtr = (Struct_1407c1890_refA*)refA;
             }
             if (refAPtr) {
-                if (((_InterlockedExchangeAdd((volatile long*)&refAPtr->unk28, -1) - 1) & 0x3FF) == 0)
-                    ((NiRefObject*)&refAPtr->unk20)->DeleteThis();
+                if (((_InterlockedExchangeAdd((volatile long*)&refAPtr->refCount, -1) - 1) & 0x3FF) == 0)
+                    ((NiRefObject*)&refAPtr->handleRefObject)->DeleteThis();
             }
             ++index;
         } while ((int)index < count);

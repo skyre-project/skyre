@@ -7,8 +7,8 @@ namespace {
 // Struct_14129a080_d: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_14129a080_d {
     unsigned char _pad_0[0x8];
-    void* unk08;                        // 08
-    unsigned char unk10[0x8];           // 10  src: SHAPE (embedded object: address only)
+    void* handle;                        // 08  src: GUESS (medium)
+    unsigned char listNode[0x8];           // 10  src: SHAPE (embedded object: address only); name src: GUESS (medium)
 };
 static_assert(sizeof(Struct_14129a080_d) == 0x18, "Struct_14129a080_d layout");
 }
@@ -17,7 +17,7 @@ namespace {
 // Struct_14129a080_v5: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_14129a080_v5 {
     unsigned char _pad_0[0x10];
-    unsigned char unk10[0x8];  // 10  src: SHAPE (embedded object: address only)
+    unsigned char lock[0x8];  // 10  src: SHAPE (embedded object: address only); name src: GUESS (medium)
 };
 static_assert(sizeof(Struct_14129a080_v5) == 0x18, "Struct_14129a080_v5 layout");
 }
@@ -38,16 +38,16 @@ struct CsLeave {
 // locals: src: GUESS (confidence: medium) (named from their use)
 extern "C" void* sub_14129a080(void* dest /* src: GUESS (medium) */, void** s) {
     Struct_14129a080_d* d = (Struct_14129a080_d*)dest;
-    d->unk08 = s[1];
+    d->handle = s[1];
     s[1] = (void*)-1;
-    void** unk10 = (void**)&d->unk10;
+    void** unk10 = (void**)&d->listNode;
     std_shared_ptr_dtor_84e80(unk10);
     CsLeave g = {0};
     Struct_14129a080_v5* lockedList = (Struct_14129a080_v5*)s[3];
     void* listOwner = lockedList;
     void* lockHandle;
     if (lockedList) {
-        lockHandle = &lockedList->unk10;
+        lockHandle = &lockedList->lock;
         ((void (*)(void*))bnet_CriticalSection_Lock)(lockHandle);
         g.cs = lockHandle;
         listOwner = s[3];

@@ -6,8 +6,8 @@ namespace {
 // Struct_1402d0e70_entry: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_1402d0e70_entry {
     unsigned char _pad_0[0x20];
-    unsigned char unk20[0x8];           // 20  src: SHAPE (embedded object: address only)
-    int unk28;                          // 28
+    unsigned char refBase[0x8];           // 20  src: SHAPE (embedded object: address only); name src: GUESS (medium)
+    int refCount;                          // 28  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_1402d0e70_entry) == 0x2C, "Struct_1402d0e70_entry layout");
 }
@@ -18,7 +18,7 @@ struct Struct_1402d0e70_self {
     unsigned char _pad_0[0x8];
     char* entries;  // 08  src: GUESS (low)
     unsigned char _pad_10[0x8];
-    unsigned char unk18[0x8];  // 18  src: SHAPE (embedded object: address only)
+    unsigned char count[0x8];  // 18  src: SHAPE (embedded object: address only); name src: GUESS (medium)
 };
 static_assert(sizeof(Struct_1402d0e70_self) == 0x20, "Struct_1402d0e70_self layout");
 }
@@ -30,15 +30,15 @@ extern "C" void BSScrapArrayAllocator_Deallocate(void* arr);  // 140ce11f0
 extern "C" void sub_1402d0e70(Struct_1402d0e70_self* self /* src: GUESS (high) */) {
     try {
         char* entries = self->entries;  // src: GUESS (medium)
-        unsigned* count = (unsigned*)&self->unk18;  // src: GUESS (medium)
+        unsigned* count = (unsigned*)&self->count;  // src: GUESS (medium)
         if (entries) {
             if (*count) {
                 unsigned remaining = *count;  // src: GUESS (medium)
                 do {
                     Struct_1402d0e70_entry* entry = (Struct_1402d0e70_entry*)*(char**)entries;  // src: GUESS (medium)
                     if (entry) {
-                        char* entryObj = (char*)&entry->unk20;  // src: GUESS (medium)
-                        long refsLeft = _InterlockedExchangeAdd((volatile long*)&entry->unk28, -1) - 1;  // src: GUESS (medium)
+                        char* entryObj = (char*)&entry->refBase;  // src: GUESS (medium)
+                        long refsLeft = _InterlockedExchangeAdd((volatile long*)&entry->refCount, -1) - 1;  // src: GUESS (medium)
                         // Release the object only when the count hits a 0x400 boundary.
                         if ((refsLeft & 0x3FF) == 0)
                             ((NiRefObject*)entryObj)->DeleteThis();

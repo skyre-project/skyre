@@ -20,7 +20,7 @@
 namespace {
 // Struct_141230e70_base: the fields this code uses; src: SHAPE (1 accesses, class not known)
 struct Struct_141230e70_base {
-    char* unk00;  // 00
+    char* owner;  // 00  src: GUESS (low)
 };
 }
 
@@ -54,7 +54,7 @@ namespace {
 // Struct_141230990_subobj160: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_141230990_subobj160 {
     unsigned char _pad_0[0x10];
-    unsigned char unk10[0x8];  // 10  src: SHAPE (embedded object: address only)
+    unsigned char count[0x8];  // 10  src: SHAPE (embedded object: address only); name src: GUESS (medium)
 };
 static_assert(sizeof(Struct_141230990_subobj160) == 0x18, "Struct_141230990_subobj160 layout");
 }
@@ -158,7 +158,7 @@ namespace {
 // Struct_141230e70_elem: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_141230e70_elem {
     unsigned char _pad_0[0x38];
-    void* unk38;  // 38
+    void* agent;  // 38  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_141230e70_elem) == 0x40, "Struct_141230e70_elem layout");
 }
@@ -309,7 +309,7 @@ MovementTweenerArbiter* MovementTweenerArbiter::Construct() {
 
     Struct_141230990_subobj160* subobj160 = (Struct_141230990_subobj160*)&this->agentsA;  // src: GUESS (medium) embedded sub-object at +0x160
     BSTArrayHeapAllocator_ctor((char*)subobj160);
-    BSTArrayBase_ctor((char*)&subobj160->unk10);
+    BSTArrayBase_ctor((char*)&subobj160->count);
     this->registerInterface = nullptr;
 
     // one-time guarded init of the static slot, registered with atexit
@@ -390,7 +390,7 @@ __int64 MovementTweenerArbiter::ClearTweenerData() {
     };
     Frame frame;  // src: GUESS (medium)
     sub_141218ca0((char*)&outer->movementCorrection[0]);
-    MovementTweenerArbiter* owner = (MovementTweenerArbiter*)((Struct_141230e70_base*)base)[-1].unk00;  // src: GUESS (low)
+    MovementTweenerArbiter* owner = (MovementTweenerArbiter*)((Struct_141230e70_base*)base)[-1].owner;  // src: GUESS (low)
     *(unsigned long long*)frame.c = 0;
     ((Struct_141230e70_c*)frame.c)->unk08 = 0;
     IMovementState_GetTransform(owner, (char*)&frame);
@@ -407,7 +407,7 @@ __int64 MovementTweenerArbiter::ClearTweenerData() {
     for (i = 0; i < outer->agentsA.size; ++i) {
         // retail: r8 = the 0x40-byte element itself (the callee, e.g. sub_1412329c0, copies the 0x34-byte state into it)
         Struct_141230e70_elem* elem = &((Struct_141230e70_elem*)outer->agentsA.data)[(unsigned long long)i];
-        IMovementTweenerAgent* target = (IMovementTweenerAgent*)elem->unk38;  // src: GUESS (low) [retyped target -> IMovementTweenerAgent: GUESS (confidence: medium), read off the code]
+        IMovementTweenerAgent* target = (IMovementTweenerAgent*)elem->agent;  // src: GUESS (low) [retyped target -> IMovementTweenerAgent: GUESS (confidence: medium), read off the code]
         result = ((long long (*)(void*, void*, void*))(*(const IMovementTweenerAgent_vtbl**)target)->GetInitialXForm)(target, &frame, elem);
     }
     return result;
@@ -463,7 +463,7 @@ long long MovementTweenerArbiter::InitTweeningCorrection() {
     for (int i = 0; i < 4; ++i) ((unsigned*)(((Struct_141230f20_base_2*)base)->initialPosition))[i] = A.f[9 + i];  // src: GUESS (low)
     for (unsigned idx = 0; idx < base->agentCount; ++idx) {  // src: GUESS (medium)
         Struct_141230e70_elem* ent = &((Struct_141230e70_elem*)base->agents)[(unsigned long long)idx];  // src: GUESS (medium)
-        void* obj = ent->unk38;  // src: GUESS (medium)
+        void* obj = ent->agent;  // src: GUESS (medium)
         // retail +0x120..0x139: r8 = the 0x40-byte element (mov r8d,edi; shl r8,6; add r8,[rbx+0x148]) -- the channel
         // vfunc +0x10 is (obj, in, out element) and writes the 0x34-byte state through r8
         ((long long (*)(void*, void*, void*))(*(const IMovementTweenerAgent_vtbl**)obj)->GetInitialXForm)(obj, &A, ent);

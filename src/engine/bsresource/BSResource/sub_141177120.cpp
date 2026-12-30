@@ -7,7 +7,7 @@
 namespace {
 // Struct_141177120_tail: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_141177120_tail {
-    void* unk00;  // 00
+    void* next;  // 00  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_141177120_tail) == 0x8, "Struct_141177120_tail layout");
 }
@@ -15,9 +15,9 @@ static_assert(sizeof(Struct_141177120_tail) == 0x8, "Struct_141177120_tail layou
 namespace {
 // Struct_141177120_bucket: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
 struct Struct_141177120_bucket {
-    int unk00;  // 00
+    int lock;  // 00  src: GUESS (medium)
     unsigned char _pad_4[0xC];
-    void* unk10;  // 10
+    void* tail;  // 10  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_141177120_bucket) == 0x18, "Struct_141177120_bucket layout");
 }
@@ -36,10 +36,10 @@ extern "C" void sub_141177120(char* base /* src: GUESS (medium) */, Struct_14117
         Struct_141177120_bucket* bucket = ARRAY_ELEMENT(Struct_141177120_bucket, base, (idx & 1));  // src: GUESS (medium) two buckets of 0x18 bytes each
         BucketLock((volatile long*)bucket);
         _mm_mfence();
-        Struct_141177120_tail* tail = (Struct_141177120_tail*)*(void***)&bucket->unk10;  // src: GUESS (medium) list tail slot at +0x10
-        tail->unk00 = node;
-        bucket->unk10 = &node->unk18;
-        *(volatile long*)&bucket->unk00 = 0;  // release the lock
+        Struct_141177120_tail* tail = (Struct_141177120_tail*)*(void***)&bucket->tail;  // src: GUESS (medium) list tail slot at +0x10
+        tail->next = node;
+        bucket->tail = &node->unk18;
+        *(volatile long*)&bucket->lock = 0;  // release the lock
         _mm_mfence();
     }
 }

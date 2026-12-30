@@ -23,7 +23,7 @@ namespace {
 // Struct_1408e2460_data_el: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_1408e2460_data_el {
     unsigned char _pad_0[0x10];
-    unsigned char unk10[0x8];  // 10  src: SHAPE (embedded object: address only)
+    unsigned char location[0x8];  // 10  src: SHAPE (embedded object: address only); name src: GUESS (low)
     unsigned char _pad_18[0x8];
 };
 }
@@ -74,14 +74,14 @@ unsigned char CombatPathBuilderUtilities::SmoothPath(char* searchCtx__p /* src: 
         Guard1 g(buf80, (char*)&searchCtx->nodeArray, scratch);
         result = BSPathing_PiecewiseSmoothPath(BSPathing_pInstance, self->request, self->solution, buf80,
                                                ((Struct_1408ded50_comp*)list->data)->unk10,
-                                               ((Struct_1408e2460_data_el*)list->data)[(size_t)(unsigned)(list->size - 1)].unk10,
+                                               ((Struct_1408e2460_data_el*)list->data)[(size_t)(unsigned)(list->size - 1)].location,
                                                (void*)searchCtx->unk1D8, list, extra);
     } else {
         char buf24[24];  // src: GUESS (low)
         Guard2 g(buf24, (int*)&scratch);
         result = BSPathing_PiecewiseSmoothPath(BSPathing_pInstance, self->request, self->solution, buf24,
                                                ((Struct_1408ded50_comp*)list->data)->unk10,
-                                               ((Struct_1408e2460_data_el*)list->data)[(size_t)(unsigned)(list->size - 1)].unk10,
+                                               ((Struct_1408e2460_data_el*)list->data)[(size_t)(unsigned)(list->size - 1)].location,
                                                (void*)searchCtx->unk1D8, list, extra);
     }
     return result;

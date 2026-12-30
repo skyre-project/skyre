@@ -40,7 +40,7 @@ namespace {
 // Struct_140fa43c0_owner: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_140fa43c0_owner {
     unsigned char _pad_0[0x168];
-    Struct_140fa43c0_candidate* unk168;  // 168
+    Struct_140fa43c0_candidate* modifierListHead;  // 168  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_140fa43c0_owner) == 0x170, "Struct_140fa43c0_owner layout");
 }
@@ -150,7 +150,7 @@ bool NiPSysAirFieldAirFrictionCtlr::InterpTargetIsCorrectType(NiObjectNET* owner
     Struct_140fa43c0_owner* owner = (Struct_140fa43c0_owner*)owner__p;
     if (!((NiPSysModifierCtlr*)this)->InterpTargetIsCorrectType((char*)owner))
         return 0;
-    Struct_140fa43c0_candidate* cursor = owner->unk168;  // list head at owner+0x168 (src: GUESS (low))
+    Struct_140fa43c0_candidate* cursor = owner->modifierListHead;  // list head at owner+0x168 (src: GUESS (low))
     if (!cursor)
         return 0;
     Struct_140fa43c0_candidate* candidate;  // src: GUESS (low)

@@ -8,9 +8,9 @@ struct Struct_140b5d6d0_e;
 namespace {
 // Struct_140b5d6d0_arr: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
 struct Struct_140b5d6d0_arr {
-    Struct_140b5d6d0_e* unk00;          // 00
+    Struct_140b5d6d0_e* entries;          // 00  src: GUESS (medium)
     int index;                          // 08  src: GUESS (low)
-    unsigned int unk0C;                 // 0C
+    unsigned int capacityAndFlags;                 // 0C  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_140b5d6d0_arr) == 0x10, "Struct_140b5d6d0_arr layout");
 }
@@ -18,9 +18,9 @@ static_assert(sizeof(Struct_140b5d6d0_arr) == 0x10, "Struct_140b5d6d0_arr layout
 namespace {
 // Struct_140b5d6d0_e: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
 struct Struct_140b5d6d0_e {
-    int unk00;  // 00
+    int key;  // 00  src: GUESS (medium)
     unsigned char _pad_4[0x4];
-    void* unk08;  // 08
+    void* propertyValue;  // 08  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_140b5d6d0_e) == 0x10, "Struct_140b5d6d0_e layout");
 }
@@ -39,10 +39,10 @@ extern "C" void sub_140b5d6d0(hkpWorldObject* self, int key, void* val) {
         } while (i < n);
     }
     Struct_140b5d6d0_arr* arr = (Struct_140b5d6d0_arr*)&self->properties;
-    if ((unsigned int)arr->index == (arr->unk0C & 0x3FFFFFFFu)) hkArrayUtil_reserveMore(vtbl_1420bce08, arr, 0x10);
+    if ((unsigned int)arr->index == (arr->capacityAndFlags & 0x3FFFFFFFu)) hkArrayUtil_reserveMore(vtbl_1420bce08, arr, 0x10);
     long long idx = arr->index;
-    Struct_140b5d6d0_e* e = &arr->unk00[idx];
+    Struct_140b5d6d0_e* e = &arr->entries[idx];
     arr->index = (int)idx + 1;
-    e->unk08 = val;
-    e->unk00 = key;
+    e->propertyValue = val;
+    e->key = key;
 }

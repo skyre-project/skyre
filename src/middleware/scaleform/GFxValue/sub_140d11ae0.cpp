@@ -8,7 +8,7 @@ namespace {
 // Struct_140d11ae0_v7: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_140d11ae0_v7 {
     unsigned char _pad_0[0x1];
-    unsigned char unk01;  // 01
+    unsigned char propertyFlags;  // 01  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_140d11ae0_v7) == 0x2, "Struct_140d11ae0_v7 layout");
 }
@@ -17,8 +17,8 @@ namespace {
 // Struct_140d11ae0_a1: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
 struct Struct_140d11ae0_a1 {
     void* name;                        // 00  src: GUESS (low)
-    unsigned char unk08[0x1];           // 08  src: SHAPE (embedded object: address only)
-    unsigned char unk09;                // 09
+    unsigned char memberValue[0x1];           // 08  src: SHAPE (embedded object: address only); name src: GUESS (medium)
+    unsigned char propertyFlags;                // 09  src: GUESS (medium)
     unsigned char _pad_A[0x6];
 };
 static_assert(sizeof(Struct_140d11ae0_a1) == 0x10, "Struct_140d11ae0_a1 layout");
@@ -36,8 +36,8 @@ extern "C" long long sub_140d11ae0(Struct_140d11ae0_a1* self /* src: GUESS (medi
         GASStringNode_ReleaseNode((Obj*)oldName);
     self->name = unk00;
     Struct_140d11ae0_v7* unk08 = (Struct_140d11ae0_v7*)object->memberValue;
-    GASValue_assign((unsigned char*)&self->unk08, (unsigned char*)unk08);
-    unsigned char r = unk08->unk01;
-    self->unk09 = r;
+    GASValue_assign((unsigned char*)&self->memberValue, (unsigned char*)unk08);
+    unsigned char r = unk08->propertyFlags;
+    self->propertyFlags = r;
     return r;
 }

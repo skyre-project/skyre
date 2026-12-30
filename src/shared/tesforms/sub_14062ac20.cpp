@@ -49,9 +49,9 @@ namespace {
 // Struct_14062ac20_owner: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
 struct Struct_14062ac20_owner {
     unsigned char _pad_0[0x7C];
-    unsigned int unk7C;  // 7C
+    unsigned int capacity;  // 7C  src: GUESS (medium)
     unsigned char _pad_80[0x8];
-    void* unk88;  // 88
+    void* sentinel;  // 88  src: GUESS (medium)
     unsigned char _pad_90[0x8];
     void* buckets;  // 98  src: GUESS (low)
 };
@@ -127,11 +127,11 @@ extern "C" long long sub_14062ac20(Opaque_14062ac20_form* form /* src: GUESS (lo
                 BSCRC32_CRC_8Bytes(&hash, key.q);
                 char* buckets = (char*)owner->buckets;  // src: GUESS (medium)
                 Struct_14062ac20_node* node = 0;  // src: GUESS (medium)
-                unsigned long long idx = (unsigned long long)((owner->unk7C) - 1) & hash;
+                unsigned long long idx = (unsigned long long)((owner->capacity) - 1) & hash;
                 if (buckets && (node = (Struct_14062ac20_node*)(buckets + 0x18 * idx), *(char**)&node->next)) {
                     while (!SaveCharacterID_Equal((char*)node, (char*)&key)) {
                         node = node->next;
-                        if ((char*)node == (char*)owner->unk88)
+                        if ((char*)node == (char*)owner->sentinel)
                             goto L12;
                     }
                 } else {

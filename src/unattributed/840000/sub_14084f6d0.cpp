@@ -8,7 +8,7 @@ namespace {
 // Struct_14084f6d0_threadBase: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_14084f6d0_threadBase {
     unsigned char _pad_0[0x2A08];
-    int unk2A08;  // 2A08
+    int initThreadEpoch;  // 2A08  src: GUESS (medium)
     unsigned char _pad_2A0C[0x4];
 };
 static_assert(sizeof(Struct_14084f6d0_threadBase) == 0x2A10, "Struct_14084f6d0_threadBase layout");
@@ -29,7 +29,7 @@ extern "C" unsigned sub_14084f6d0(void) {
         unsigned tlsSlot = g_tls_index;  // src: GUESS (medium) TLS index for this module
         ModuleTlsBlock** tlsBlocks = (ModuleTlsBlock**)__readgsqword(0x58);  // src: GUESS (medium) TLS block array from TEB
         Struct_14084f6d0_threadBase* threadBase = (Struct_14084f6d0_threadBase*)tlsBlocks[tlsSlot];  // src: GUESS (medium) this thread's data block
-        if (CombatInventoryItemMagicT_GetObjectType_4f6d0_guard <= threadBase->unk2A08) {
+        if (CombatInventoryItemMagicT_GetObjectType_4f6d0_guard <= threadBase->initThreadEpoch) {
             return CombatInventoryItemMagicT_GetObjectType_4f6d0_static_int;
         }
         crt_Init_thread_header(&CombatInventoryItemMagicT_GetObjectType_4f6d0_guard);

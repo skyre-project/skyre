@@ -10,8 +10,8 @@ namespace {
 // Struct_1412f5e40_rep: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_1412f5e40_rep {
     unsigned char _pad_0[0x8];
-    unsigned char unk08[0x4];           // 08  src: SHAPE (embedded object: address only)
-    unsigned char unk0C[0x4];           // 0C  src: SHAPE (embedded object: address only)
+    unsigned char useCount[0x4];           // 08  src: SHAPE (embedded object: address only); name src: GUESS (medium)
+    unsigned char weakCount[0x4];           // 0C  src: SHAPE (embedded object: address only); name src: GUESS (medium)
 };
 static_assert(sizeof(Struct_1412f5e40_rep) == 0x10, "Struct_1412f5e40_rep layout");
 }
@@ -22,9 +22,9 @@ struct Struct_1412f5e40_a4 {
     unsigned char _pad_0[0x10];
     char* body;  // 10  src: GUESS (low)
     unsigned char _pad_18[0x8];
-    char* unk20;  // 20
+    char* bodyEnd;  // 20  src: GUESS (medium)
     unsigned char _pad_28[0x8];
-    unsigned char unk30[0x8];  // 30  src: SHAPE (embedded object: address only)
+    unsigned char inlineBody[0x8];  // 30  src: SHAPE (embedded object: address only); name src: GUESS (medium)
 };
 static_assert(sizeof(Struct_1412f5e40_a4) == 0x38, "Struct_1412f5e40_a4 layout");
 }
@@ -80,7 +80,7 @@ extern "C" void* sub_1412f5e40(void* self /* src: GUESS (medium) */, long long e
     char* body;
     if (event == 3) {
         body = payload->body;
-        if (payload->unk20 == body) body = (char*)&payload->unk30;
+        if (payload->bodyEnd == body) body = (char*)&payload->inlineBody;
     } else {
         if (sp.obj && bnet_Session_HasText18_Locked(sp.obj)) sessionText = bnet_Session_GetText_Locked_08c10(sp.obj);
         body = (char*)bnet_User_GetText_Locked_051c0(session);
@@ -134,9 +134,9 @@ extern "C" void* sub_1412f5e40(void* self /* src: GUESS (medium) */, long long e
     if (cbObj[1]) ((void (*)(void*))cbObj[1])(cbObj[0]);
     cbObj[0] = 0;
     if (sp.rep) {
-        if (_InterlockedExchangeAdd((volatile long*)((Struct_1412f5e40_rep*)sp.rep)->unk08, -1) == 1) {
+        if (_InterlockedExchangeAdd((volatile long*)((Struct_1412f5e40_rep*)sp.rep)->useCount, -1) == 1) {
             (**(void (***)(void*))sp.rep)(sp.rep);
-            if (_InterlockedExchangeAdd((volatile long*)((Struct_1412f5e40_rep*)sp.rep)->unk0C, -1) == 1)
+            if (_InterlockedExchangeAdd((volatile long*)((Struct_1412f5e40_rep*)sp.rep)->weakCount, -1) == 1)
                 (*(void (**)(void*))(*(char**)sp.rep + 8))(sp.rep);
         }
     }

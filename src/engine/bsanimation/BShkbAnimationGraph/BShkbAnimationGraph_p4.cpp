@@ -11,7 +11,7 @@
 namespace {
 // Struct_140bd6860_unk20_el: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_140bd6860_unk20_el {
-    unsigned char unk00[0x8];  // 00  src: SHAPE (embedded object: address only)
+    unsigned char quad[0x8];  // 00  src: SHAPE (embedded object: address only); name src: GUESS (medium)
     unsigned char _pad_8[0x8];
 };
 static_assert(sizeof(Struct_140bd6860_unk20_el) == 0x10, "Struct_140bd6860_unk20_el layout");
@@ -19,8 +19,8 @@ static_assert(sizeof(Struct_140bd6860_unk20_el) == 0x10, "Struct_140bd6860_unk20
 namespace {
 // Struct_140bd6860_entry: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
 struct Struct_140bd6860_entry {
-    unsigned long long unk00;           // 00
-    int unk08;                          // 08
+    unsigned long long key;           // 00  src: GUESS (medium)
+    int variableIndex;                          // 08  src: GUESS (medium)
     unsigned char _pad_C[0x4];
     void* next;  // 10  src: GUESS (medium)
 };
@@ -47,12 +47,12 @@ char BShkbAnimationGraph::SetLazyVariableValue(unsigned long long* key /* src: G
     Struct_140bd6860_entry* entry = (Struct_140bd6860_entry*)(buckets + 0x18ULL * bucketIndex);  // src: GUESS (medium)
     if (!entry->next)
         return 0;
-    while (entry->unk00 != *key) {
+    while (entry->key != *key) {
         entry = (Struct_140bd6860_entry*)entry->next;
         if ((char*)entry == (char*)projectDB->entries)
             return 0;
     }
-    long long slot = ((int*)graphState->data)[entry->unk08];  // src: GUESS (low)
-    _mm_storeu_ps((float*)((Struct_140bd6860_unk20_el*)graphState->quadValues)[slot].unk00, _mm_loadu_ps((float*)value));
+    long long slot = ((int*)graphState->data)[entry->variableIndex];  // src: GUESS (low)
+    _mm_storeu_ps((float*)((Struct_140bd6860_unk20_el*)graphState->quadValues)[slot].quad, _mm_loadu_ps((float*)value));
     return 1;
 }

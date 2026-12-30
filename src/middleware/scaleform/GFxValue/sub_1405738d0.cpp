@@ -7,12 +7,12 @@ namespace {
 // Struct_1405738d0_a1: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
 struct Struct_1405738d0_a1 {
     unsigned char _pad_0[0x40];
-    void* unk40;  // 40
+    void* loginCallback;  // 40  src: GUESS (low)
     unsigned char _pad_48[0x8];
-    void* unk50;                        // 50
-    unsigned int unk58;                 // 58
+    void* objectInterface;                        // 50  src: GUESS (medium)
+    unsigned int valueType;                 // 58  src: GUESS (medium)
     unsigned char _pad_5C[0x4];
-    void* unk60;  // 60
+    void* objectData;  // 60  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_1405738d0_a1) == 0x68, "Struct_1405738d0_a1 layout");
 }
@@ -23,9 +23,9 @@ extern "C" char DAT_1418eed70[];
 
 extern "C" long long sub_1405738d0(Struct_1405738d0_a1* object /* src: GUESS (low) */) {
     ContentMenu_ShowSpinner(object, str_WaitingForData);
-    long long result = GFxValue_ObjectInterface_Invoke((void**)object->unk50, (char*)object->unk60, 0, str_OnLoginSuccess, 0, 0,
-                                                       (unsigned char)(object->unk58 & 0x8f) == 8);
-    char* unk40 = (char*)object->unk40;
+    long long result = GFxValue_ObjectInterface_Invoke((void**)object->objectInterface, (char*)object->objectData, 0, str_OnLoginSuccess, 0, 0,
+                                                       (unsigned char)(object->valueType & 0x8f) == 8);
+    char* unk40 = (char*)object->loginCallback;
     if (unk40) {
         int error = 0;
         return (*(long long (**)(void*, int*))(*(char**)unk40 + 0x10))(unk40, &error);

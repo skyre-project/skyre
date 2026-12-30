@@ -22,7 +22,7 @@ namespace {
 // Struct_140286e20_tlsBlock: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_140286e20_tlsBlock {
     unsigned char _pad_0[0x2A08];
-    int unk2A08;  // 2A08
+    int initThreadEpoch;  // 2A08  src: GUESS (medium)
     unsigned char _pad_2A0C[0x4];
 };
 static_assert(sizeof(Struct_140286e20_tlsBlock) == 0x2A10, "Struct_140286e20_tlsBlock layout");
@@ -242,7 +242,7 @@ long long TESObjectMISC::GetDefaultKeyword_140286e20() {
     u64 tlsSlot = g_tls_index;  // src: GUESS (medium) [retyped tlsSlot -> u64: GUESS (confidence: low), read off the code]
     Struct_140286e20_tlsBlock* tlsBlock = (Struct_140286e20_tlsBlock*)*(char**)((char*)__readgsqword(0x58) + tlsSlot * 8);  // src: GUESS (medium)
     // Epoch check: re-run the one-time init when this thread's epoch is stale
-    if (Papyrus_ObjectReference_Say_guard > tlsBlock->unk2A08) {
+    if (Papyrus_ObjectReference_Say_guard > tlsBlock->initThreadEpoch) {
         try {
             crt_Init_thread_header(&Papyrus_ObjectReference_Say_guard);
             if (Papyrus_ObjectReference_Say_guard == -1) {

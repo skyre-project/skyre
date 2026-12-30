@@ -16,9 +16,9 @@ namespace {
 // Struct_1407a67b0_arUpdateData: the fields this code uses; src: SHAPE (2 accesses, class not known)
 struct Struct_1407a67b0_arUpdateData {
     unsigned char _pad_0[0x4C];
-    float unk4C;  // 4C
+    float speed;  // 4C  src: GUESS (medium)
     unsigned char _pad_50[0x14];
-    float unk64;  // 64
+    float minSpeed;  // 64  src: GUESS (low)
 };
 }
 struct TESForm;
@@ -30,7 +30,7 @@ namespace {
 // Struct_1407a67b0_resolved: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_1407a67b0_resolved {
     unsigned char _pad_0[0x304];
-    unsigned int unk304;  // 304
+    unsigned int surfaceMaterial;  // 304  src: GUESS (low) (field of bhkCharacterController)
 };
 static_assert(sizeof(Struct_1407a67b0_resolved) == 0x308, "Struct_1407a67b0_resolved layout");
 }
@@ -58,7 +58,7 @@ namespace {
 // Struct_1407a6680_block: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_1407a6680_block {
     unsigned char _pad_0[0x2A08];
-    int unk2A08;  // 2A08
+    int initThreadEpoch;  // 2A08  src: GUESS (medium)
     unsigned char _pad_2A0C[0x4];
 };
 static_assert(sizeof(Struct_1407a6680_block) == 0x2A10, "Struct_1407a6680_block layout");
@@ -106,7 +106,7 @@ void MovementHandlerAgentStairsHelper::UpdateSmallDelta(void** arUpdateData /* n
     if (owner) {
         Struct_1407a67b0_resolved* resolved = (Struct_1407a67b0_resolved*)Actor_GetCharController((char*)owner);  // src: GUESS (medium) object resolved from owner
         if (resolved) {
-            if (((unsigned char (*)(unsigned int))&bhkUtilFunctions_GetMaterialIsStairs)(resolved->unk304))  // src: GUESS (low) flag at +0x304 gates activity
+            if (((unsigned char (*)(unsigned int))&bhkUtilFunctions_GetMaterialIsStairs)(resolved->surfaceMaterial))  // src: GUESS (low) flag at +0x304 gates activity
                 isActive = true;
         }
     }
@@ -118,7 +118,7 @@ void MovementHandlerAgentStairsHelper::UpdateSmallDelta(void** arUpdateData /* n
     }
     if (isActive) {
         float clampMax = *(float*)fMinStairSpeed_Pathfinding;  // src: GUESS (low) upper bound of the clamp
-        float targetValue = ((Struct_1407a67b0_arUpdateData*)(*arUpdateData))->unk4C;  // src: GUESS (medium) float field at +0x4c
+        float targetValue = ((Struct_1407a67b0_arUpdateData*)(*arUpdateData))->speed;  // src: GUESS (medium) float field at +0x4c
         if (targetValue >= *(float*)kFloat_5_copy2 && targetValue < *(float*)fMinStairSpeed_Pathfinding)  // src: GUESS (low) lower bound at DAT_141b5be6c
             *(float*)((char*)*arUpdateData + 0x4c) = *(float*)fMinStairSpeed_Pathfinding;
         IMovementControllerRegisterInterface* comp2 = (IMovementControllerRegisterInterface*)self->movementState;  // src: GUESS (medium) same component, re-read
@@ -126,7 +126,7 @@ void MovementHandlerAgentStairsHelper::UpdateSmallDelta(void** arUpdateData /* n
             char* child2 = (char*)comp2->GetInterface_3(IMovementQueryStaticAvoider_TypeString);  // src: GUESS (low) second child looked up by key DAT_143350b18
             if (child2) {
                 if (((unsigned char (*)(char*))(*(const IMovementQueryStaticAvoider_vtbl**)child2)->GetIsBlocked)(child2)) {  // src: GUESS (low) child query returns a bool
-                    if (clampMax > ((Struct_1407a67b0_arUpdateData*)(*arUpdateData))->unk64)  // src: GUESS (low) float field at +0x64 raised to clampMax
+                    if (clampMax > ((Struct_1407a67b0_arUpdateData*)(*arUpdateData))->minSpeed)  // src: GUESS (low) float field at +0x64 raised to clampMax
                         *(float*)((char*)*arUpdateData + 0x64) = clampMax;
                 }
             }
@@ -154,7 +154,7 @@ void* MovementHandlerAgentStairsHelper::GetAgentType_1407a6680() {
     try {
         ModuleTlsBlock** tls = (ModuleTlsBlock**)__readgsqword(0x58);  // src: GUESS (medium) (thread-local storage array pointer from gs:[0x58])
         Struct_1407a6680_block* block = (Struct_1407a6680_block*)tls[g_tls_index];  // src: GUESS (medium) (per-thread data block indexed by the TLS slot)
-        if (MovementHandlerAgentStairsHelper_GetAgentType_a6680_guard <= block->unk2A08)
+        if (MovementHandlerAgentStairsHelper_GetAgentType_a6680_guard <= block->initThreadEpoch)
             return MovementHandlerAgentStairsHelper_GetAgentType_a6680_static_data;
         crt_Init_thread_header(&MovementHandlerAgentStairsHelper_GetAgentType_a6680_guard);
         if (MovementHandlerAgentStairsHelper_GetAgentType_a6680_guard != -1)

@@ -28,7 +28,7 @@ namespace {
 // Struct_140607ce0_subObj: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_140607ce0_subObj {
     unsigned char _pad_0[0x10];
-    unsigned char unk10[0x8];  // 10  src: SHAPE (embedded object: address only)
+    unsigned char arrayBase[0x8];  // 10  src: SHAPE (embedded object: address only); name src: GUESS (medium)
 };
 static_assert(sizeof(Struct_140607ce0_subObj) == 0x18, "Struct_140607ce0_subObj layout");
 }
@@ -221,10 +221,10 @@ InstalledContent* InstalledContent::ScriptEventSource() {
     *(void**)self = InstalledContent_vftable;
     Struct_140607ce0_subObj* subObj = (Struct_140607ce0_subObj*)&self->pluginEntries;  // src: GUESS (medium)
     BSTArrayHeapAllocator_ctor(subObj);
-    BSTArrayBase_ctor(&subObj->unk10);
+    BSTArrayBase_ctor(&subObj->arrayBase);
     subObj = (Struct_140607ce0_subObj*)&self->registeredPluginEntries;
     BSTArrayHeapAllocator_ctor(subObj);
-    BSTArrayBase_ctor(&subObj->unk10);
+    BSTArrayBase_ctor(&subObj->arrayBase);
     this->unk10 = 0;
     // one-time init guard for the allocator
     if (MemoryManager_Instance_uiinitFence != 2)

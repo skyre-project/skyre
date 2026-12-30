@@ -14,7 +14,7 @@ namespace {
 // Struct_14089d8a0_tlsBlock: the fields this code uses; src: SHAPE (1 accesses, class not known)
 struct Struct_14089d8a0_tlsBlock {
     unsigned char _pad_0[0x2A08];
-    int unk2A08;  // 2A08
+    int initThreadEpoch;  // 2A08  src: GUESS (medium)
 };
 }
 struct BGSLoadGameBuffer;
@@ -26,7 +26,7 @@ namespace {
 struct Struct_14089c9f0_newPtr {
     long unk00;  // 00
     unsigned char _pad_4[0x4];
-    int unk08;  // 08
+    int refCount;  // 08  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_14089c9f0_newPtr) == 0xC, "Struct_14089c9f0_newPtr layout");
 }
@@ -76,7 +76,7 @@ char* CombatPathingGoalPolicyFlank::sub_14089c9f0(Struct_140860ba0* other /* src
     if ((volatile long*)oldPtr != &newPtr->unk00) {
         // Take a reference on the new target before dropping the old one.
         if (newPtr)
-            _InterlockedIncrement((volatile long*)&newPtr->unk08);
+            _InterlockedIncrement((volatile long*)&newPtr->refCount);
         *(volatile long**)&self->flankingData = &newPtr->unk00;
         if (oldPtr && _InterlockedExchangeAdd((volatile long*)&oldPtr->_refCount, -1) == 1)
             oldPtr->DeleteThis();
@@ -93,7 +93,7 @@ int CombatPathingGoalPolicyFlank::GetClassType() {
         unsigned int tlsSlotIndex = g_tls_index;  // src: GUESS (medium)
         char* tlsBlock = (char*)__readgsqword(0x58);  // src: GUESS (medium)
         // Fast path: the per-thread epoch slot is already at or past the global guard.
-        if (CombatPathingGoalPolicyFlank_GetClassType_guard <= ((Struct_14089d8a0_tlsBlock*)(((char**)tlsBlock)[(unsigned long long)tlsSlotIndex]))->unk2A08)
+        if (CombatPathingGoalPolicyFlank_GetClassType_guard <= ((Struct_14089d8a0_tlsBlock*)(((char**)tlsBlock)[(unsigned long long)tlsSlotIndex]))->initThreadEpoch)
             return CombatPathingGoalPolicyFlank_GetClassType_static_int;
         crt_Init_thread_header(&CombatPathingGoalPolicyFlank_GetClassType_guard);
         if (CombatPathingGoalPolicyFlank_GetClassType_guard != -1)

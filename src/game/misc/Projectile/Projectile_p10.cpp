@@ -34,7 +34,7 @@ namespace {
 // Struct_140801a50_p: the fields this code uses; src: SHAPE (1 accesses, class not known)
 struct Struct_140801a50_p {
     unsigned char _pad_0[0x28];
-    unsigned char unk28[0x8];  // 28
+    unsigned char refCount[0x8];  // 28  src: GUESS (medium)
 };
 }
 
@@ -42,7 +42,7 @@ namespace {
 // Struct_140801a50_p_b: the fields this code uses; src: SHAPE (1 accesses, class not known)
 struct Struct_140801a50_p_b {
     unsigned char _pad_0[0x28];
-    unsigned char unk28[0x8];  // 28
+    unsigned char refCount[0x8];  // 28  src: GUESS (medium)
 };
 }
 
@@ -94,7 +94,7 @@ namespace {
 // Struct_140801a50_r1: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_140801a50_r1 {
     unsigned char _pad_0[0xF8];
-    void* unkF8;  // F8
+    void* currentProcess;  // F8  src: GUESS (low) (field of Actor)
 };
 static_assert(sizeof(Struct_140801a50_r1) == 0x100, "Struct_140801a50_r1 layout");
 }
@@ -234,9 +234,9 @@ namespace {
 // Struct_140803940_subobj: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_140803940_subobj {
     unsigned char _pad_0[0x80];
-    unsigned int unk80;  // 80
+    unsigned int flags;  // 80  src: GUESS (medium)
     unsigned char _pad_84[0x8C];
-    unsigned char unk110[0x8];  // 110  src: SHAPE (embedded object: address only)
+    unsigned char muzzleFlashModel[0x8];  // 110  src: SHAPE (embedded object: address only); name src: GUESS (medium)
 };
 static_assert(sizeof(Struct_140803940_subobj) == 0x118, "Struct_140803940_subobj layout");
 }
@@ -244,7 +244,7 @@ namespace {
 // Struct_140803940_holder: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
 struct Struct_140803940_holder {
     unsigned char _pad_0[0xC];
-    unsigned int unk0C;  // 0C
+    unsigned int loadStateFlags;  // 0C  src: GUESS (low)
     unsigned char _pad_10[0x18];
     void* data;  // 28  // src: FO4_PDB (confidence: medium) (BSResource::Entry<NiPointer<NiNode>,BSResource::EntryDBTraits<BSModelDB::DBTraits,BSResource::EntryDB<BSModelDB::DBTraits> >::CArgs>::Data)
 };
@@ -254,7 +254,7 @@ namespace {
 // Struct_140803940_self: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
 struct Struct_140803940_self {
     unsigned char _pad_0[0x40];
-    void* unk40;  // 40
+    void* baseObject;  // 40  src: GUESS (medium)
     unsigned char _pad_48[0x138];
     void* muzzleFlashDBHandle;          // 180  // src: FO4_PDB (confidence: high) (Projectile::hMuzzleFlashDBHandle)
     void* muzzleFlashArt;               // 188  // src: FO4_PDB (confidence: high) (Projectile::spMuzzleFlashArt)
@@ -280,7 +280,7 @@ namespace {
 // Struct_140803a10_base: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_140803a10_base {
     unsigned char _pad_0[0x40];
-    unsigned char unk40[0x8];  // 40  src: SHAPE (embedded object: address only)
+    unsigned char model[0x8];  // 40  src: SHAPE (embedded object: address only); name src: GUESS (medium)
 };
 static_assert(sizeof(Struct_140803a10_base) == 0x48, "Struct_140803a10_base layout");
 }
@@ -295,8 +295,8 @@ namespace {
 // Struct_140803a10_job: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
 struct Struct_140803a10_job {
     unsigned char _pad_0[0x88];
-    void* unk88;                        // 88
-    void* unk90;                        // 90
+    void* owner;                        // 88  src: GUESS (medium)
+    void* completionCallback;                        // 90  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_140803a10_job) == 0x98, "Struct_140803a10_job layout");
 }
@@ -413,7 +413,7 @@ void Projectile::SpawnCollisionEffects(TESObjectREFR* hitRef /* src: GUESS (medi
             BSPointerHandleManagerInterface_GetSmartPointer_676c0(&h, &ref1.p);
             Struct_140801a50_r1* causeRef = (Struct_140801a50_r1*)ref1.p;
             if (causeRef) {
-                savedF8 = (Self*)causeRef->unkF8;
+                savedF8 = (Self*)causeRef->currentProcess;
                 if (savedF8) {
                     unsigned kind = BGSImpactData_GetSoundLevelValue((char*)impactData);
                     AIProcess_SetActorsDetectionEvent(savedF8, causeRef, (const unsigned*)hitPoint, kind, nullptr);
@@ -491,13 +491,13 @@ void Projectile::SpawnCollisionEffects(TESObjectREFR* hitRef /* src: GUESS (medi
             EventData ev;
             ev.g1.p = ref4.p;
             if (ref4.p) {
-                _InterlockedIncrement((volatile long*)&((Struct_140801a50_p*)ref4.p)->unk28[0]);
+                _InterlockedIncrement((volatile long*)&((Struct_140801a50_p*)ref4.p)->refCount[0]);
             }
             ev.g1.p = ref4.p;
 
             ev.g2.p = ref3.p;
             if (ref3.p) {
-                _InterlockedIncrement((volatile long*)&((Struct_140801a50_p_b*)ref3.p)->unk28[0]);
+                _InterlockedIncrement((volatile long*)&((Struct_140801a50_p_b*)ref3.p)->refCount[0]);
             }
             ev.g2.p = ref3.p;
 
@@ -694,16 +694,16 @@ bool Projectile::GetProjectileArtReady() {
 char Projectile::GetMuzzleFlashReady() {
     SKD_FN(140803940);
     Struct_140803940_self* self /* src: GUESS (medium) */ = (Struct_140803940_self*)this;
-    Struct_140803940_subobj* subobj = (Struct_140803940_subobj*)self->unk40;  // src: GUESS (medium)
+    Struct_140803940_subobj* subobj = (Struct_140803940_subobj*)self->baseObject;  // src: GUESS (medium)
     // flag bit 3 at +0x80 must be set before the cloning path is considered
-    if ((subobj->unk80 & 8) == 0)
+    if ((subobj->flags & 8) == 0)
         return 1;
-    if (!BSFixedString_length(&subobj->unk110))
+    if (!BSFixedString_length(&subobj->muzzleFlashModel))
         return 1;
     Struct_140803940_holder* holder = (Struct_140803940_holder*)self->muzzleFlashDBHandle;  // src: GUESS (medium)
     if (!holder)
         return 1;
-    if (!self->muzzleFlashArt && ((((holder->unk0C) & 0x70000000u) + 0xd0000000u) & 0xefffffffu) == 0) {
+    if (!self->muzzleFlashArt && ((((holder->loadStateFlags) & 0x70000000u) + 0xd0000000u) & 0xefffffffu) == 0) {
         // clone the object referenced by holder and swap it into the slot at self[0x31]
         NiObject* newRef = NiObject_Clone_dc850((NiObject*)holder->data);  // src: GUESS (medium)
         NiRefObject* oldRef = (NiRefObject*)self->muzzleFlashArt;  // src: GUESS (medium)
@@ -746,11 +746,11 @@ void Projectile::RequestArt() {
     }
     Collection coll(((void*)this->projectileDBFiles));
     Struct_140803a10_job* job = (Struct_140803a10_job*)*BSAutoQueuedResourceCollection_arrow_52160(&coll);
-    job->unk88 = this;
-    job->unk90 = (void*)sub_140803c30;
+    job->owner = this;
+    job->completionCallback = (void*)sub_140803c30;
     Struct_140803a10_base* base = (Struct_140803a10_base*)(*(char**)&this->data.objectReference);
     Request modelRequest = {0, 3, 0x1010001};
-    TESModelDB_TESQueuedHandles_AddRequest((TESModelDB__TESQueuedHandles*)*BSAutoQueuedResourceCollection_arrow_52160(&coll), (TESModel*)(base ? (char*)&base->unk40 : 0), &modelRequest);
+    TESModelDB_TESQueuedHandles_AddRequest((TESModelDB__TESQueuedHandles*)*BSAutoQueuedResourceCollection_arrow_52160(&coll), (TESModel*)(base ? (char*)&base->model : 0), &modelRequest);
     if (((unsigned char)(((Struct_Projectile_data_objectReference*)(*(char**)&this->data.objectReference))->unk80 >> 3) & 1) && BSFixedString_length(((char*)this->data.objectReference) + 0x110)) {
         Struct_140803a10_g* g = (Struct_140803a10_g*)(((char*)this->data.objectReference) + 0x108);
         Request behaviorRequest = {0, 3, 0x1010001};

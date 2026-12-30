@@ -46,10 +46,10 @@ namespace {
 // Struct_140c58580_v7: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_140c58580_v7 {
     unsigned char _pad_0[0x28];
-    char* unk28;                        // 28
-    int unk30;                          // 30
+    char* childShapes;                        // 28  src: GUESS (medium)
+    int childShapeCount;                          // 30  src: GUESS (medium)
     unsigned char _pad_34[0x28];
-    unsigned int unk5C;  // 5C
+    unsigned int typeFlags;  // 5C  src: GUESS (low)
 };
 static_assert(sizeof(Struct_140c58580_v7) == 0x60, "Struct_140c58580_v7 layout");
 }
@@ -238,12 +238,12 @@ int hkpExtendedMeshShape::calcSizeForSpu_140c58580(void* sizeInput /* src: GUESS
     for (;;) {
         int childIdx = 0;
         Struct_140c58580_v7* subpartRec = (Struct_140c58580_v7*)((char*)self->shapesSubparts.data + i);
-        if (subpartRec->unk30 > 0) {
+        if (subpartRec->childShapeCount > 0) {
             long long byteOff = 0;
             for (;;) {
-                char* obj = *(char**)(subpartRec->unk28 + byteOff);
+                char* obj = *(char**)(subpartRec->childShapes + byteOff);
                 int r = (*(int (**)(void*, void*, int))(*(char**)obj + 0x30))(obj, sizeInput, 0x100);
-                unsigned m = subpartRec->unk5C & 0xc0ffffffu;
+                unsigned m = subpartRec->typeFlags & 0xc0ffffffu;
                 int lim;
                 if (m != 0) {
                     lim = 0x180;
@@ -256,7 +256,7 @@ int hkpExtendedMeshShape::calcSizeForSpu_140c58580(void* sizeInput /* src: GUESS
                     return -1;
                 ++childIdx;
                 byteOff += 8;
-                if (childIdx >= subpartRec->unk30)
+                if (childIdx >= subpartRec->childShapeCount)
                     break;
             }
         }

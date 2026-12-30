@@ -15,9 +15,9 @@ namespace {
 // Struct_14121be20_DAT_1420d4398: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_14121be20_DAT_1420d4398 {
     unsigned char _pad_0[0x40];
-    float unk40;                        // 40
-    float unk44;                        // 44
-    float unk48;                        // 48
+    float x;                        // 40  src: GUESS (low)
+    float y;                        // 44  src: GUESS (low)
+    float z;                        // 48  src: GUESS (low)
 };
 static_assert(sizeof(Struct_14121be20_DAT_1420d4398) == 0x4C, "Struct_14121be20_DAT_1420d4398 layout");
 }
@@ -210,7 +210,7 @@ void MovementPostUpdateArbiter::GetPredictedLocation(float* dst /* src: GUESS (l
     MovementUtils_ComputeRotationFromEulerAngles(*(float*)&src->movementState, *(float*)&src->_refCount, ((float*)src)[3], &B);
     float scaleA = ((float*)&src->movementState)[1];  // src: GUESS (medium) scale applied to both outputs
     float scaleB = src->stateLastLocationX;  // src: GUESS (medium) second scale applied to both outputs
-    float weight = ((Struct_14121be20_DAT_1420d4398*)fTweeningMaxPercentSpeedDelta_Pathfinding)->unk40, c1 = ((Struct_14121be20_DAT_1420d4398*)fTweeningMaxPercentSpeedDelta_Pathfinding)->unk44, c2 = ((Struct_14121be20_DAT_1420d4398*)fTweeningMaxPercentSpeedDelta_Pathfinding)->unk48;  // src: GUESS (medium) constant (0,1,0) components
+    float weight = ((Struct_14121be20_DAT_1420d4398*)fTweeningMaxPercentSpeedDelta_Pathfinding)->x, c1 = ((Struct_14121be20_DAT_1420d4398*)fTweeningMaxPercentSpeedDelta_Pathfinding)->y, c2 = ((Struct_14121be20_DAT_1420d4398*)fTweeningMaxPercentSpeedDelta_Pathfinding)->z;  // src: GUESS (medium) constant (0,1,0) components
     const float* matA = A.m;  // src: GUESS (medium) rotation matrix A
     const float* matB = B.m;  // src: GUESS (medium) rotation matrix B
     float termX = (((((matB[1] * matA[0] + matB[4] * matA[1]) + matB[7] * matA[2]) * c1 + ((matB[0] * matA[0] + matB[3] * matA[1]) + matB[6] * matA[2]) * weight) +  // src: GUESS (low)

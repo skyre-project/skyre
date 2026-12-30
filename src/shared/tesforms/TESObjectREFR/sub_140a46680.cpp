@@ -18,10 +18,10 @@ namespace {
 // Struct_140a46680_marker: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
 struct Struct_140a46680_marker {
     unsigned char _pad_0[0x18];
-    float unk18;                        // 18
-    float unk1C;                        // 1C
-    float unk20;                        // 20
-    unsigned short unk24;               // 24
+    float offsetX;                        // 18  src: GUESS (medium)
+    float offsetY;                        // 1C  src: GUESS (medium)
+    float offsetZ;                        // 20  src: GUESS (medium)
+    unsigned short heading;               // 24  src: GUESS (medium)
     unsigned char _pad_26[0x2];
 };
 static_assert(sizeof(Struct_140a46680_marker) == 0x28, "Struct_140a46680_marker layout");
@@ -160,14 +160,14 @@ extern "C" bool sub_140a46680(VObj* vm /* src: GUESS (medium) */, unsigned int s
                     char transformBuf[112];
                     float* mat = (float*)targetRef->GetOrientation((Struct_1402da3d0*)transformBuf);  // src: GUESS (medium)
 
-                    float mx = marker->unk18;  // src: GUESS (low)
-                    float my = marker->unk1C;  // src: GUESS (low)
-                    float mz = marker->unk20;  // src: GUESS (low)
+                    float mx = marker->offsetX;  // src: GUESS (low)
+                    float my = marker->offsetY;  // src: GUESS (low)
+                    float mz = marker->offsetZ;  // src: GUESS (low)
 
                     float z = (mx * mat[6] + my * mat[7]) + mz * mat[8];  // src: GUESS (low)
                     float y = (mx * mat[3] + my * mat[4]) + mz * mat[5];  // src: GUESS (low)
                     float x = (my * mat[1] + mx * mat[0]) + mz * mat[2];  // src: GUESS (low)
-                    float rotZ = (float)(marker->unk24) * kFloat_0p001;  // src: GUESS (medium)
+                    float rotZ = (float)(marker->heading) * kFloat_0p001;  // src: GUESS (medium)
 
                     unsigned int outSourceSlot;  // src: GUESS (medium)
                     MoveToFunctor* fn = new MoveToFunctor(

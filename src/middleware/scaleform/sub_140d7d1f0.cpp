@@ -10,7 +10,7 @@ namespace {
 // Struct_140d7d1f0_p: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
 struct Struct_140d7d1f0_p {
     unsigned char _pad_0[0x10];
-    unsigned long long unk10;           // 10
+    unsigned long long text;           // 10  src: GUESS (low)
     void* unk18;                        // 18
     unsigned char _pad_20[0x8];
     void* unk28;                        // 28
@@ -35,7 +35,7 @@ extern "C" void** sub_140d7d1f0(void** self /* src: GUESS (medium) */, char flag
     v = p->unk18;
     if (v)
         RefCountImpl_Release(v);
-    volatile long* rc = (volatile long*)(((uintptr_t)p->unk10 & ~(uintptr_t)3) + 8);
+    volatile long* rc = (volatile long*)(((uintptr_t)p->text & ~(uintptr_t)3) + 8);
     if (_InterlockedExchangeAdd(rc, -1) == 1)
         GMemory_pGlobalHeap->vtbl->Free(GMemory_pGlobalHeap, (char*)rc - 8);
     GRefCountImplCore_dtor_f3100(self);

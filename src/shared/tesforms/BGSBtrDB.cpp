@@ -36,7 +36,7 @@ namespace {
 // Struct_1405108c0_mgr: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_1405108c0_mgr {
     unsigned char _pad_0[0xD0];
-    unsigned char unkD0[0x8];  // D0  src: SHAPE (embedded object: address only)
+    unsigned char entryDatabase[0x8];  // D0  src: SHAPE (embedded object: address only); name src: GUESS (medium)
 };
 static_assert(sizeof(Struct_1405108c0_mgr) == 0xD8, "Struct_1405108c0_mgr layout");
 }
@@ -44,7 +44,7 @@ namespace {
 // Struct_1405108c0_unk00: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_1405108c0_unk00 {
     unsigned char _pad_0[0x8];
-    void* unk08;  // 08
+    void* worldSpace;  // 08  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_1405108c0_unk00) == 0x10, "Struct_1405108c0_unk00 layout");
 }
@@ -105,7 +105,7 @@ unsigned int BGSBtrDB::Request(Struct_1405108c0* outRef /* src: GUESS (medium) *
     long long lookupOut;  // src: GUESS (medium)
     unsigned int result;  // src: GUESS (high)
 
-    TESForm* node = (TESForm*)((Struct_1405108c0_unk00*)srcRef->terrainManager)->unk08;  // src: GUESS (low)
+    TESForm* node = (TESForm*)((Struct_1405108c0_unk00*)srcRef->terrainManager)->worldSpace;  // src: GUESS (low)
     void* resolved = (void*)node->GetFormEditorID();  // src: GUESS (medium)
     BGSTerrainUtils_BuildMeshFileName(frame.scratch, 0x104, (const char*)resolved, kind, extra, ctx);
     void* resolveCtx = BGSBtrDB_DBTraits_ArgsType_ctor(frame.outBuf, (BGSTerrainNode*)srcRef, ctx, kind, extra);  // src: GUESS (low)
@@ -113,8 +113,8 @@ unsigned int BGSBtrDB::Request(Struct_1405108c0* outRef /* src: GUESS (medium) *
     Struct_140ec9c20* key = (Struct_140ec9c20*)BSResource_ID_ctor(frame.tmpRef, frame.path);  // src: GUESS (medium)
     result = 1;
     lookupOut = 0;
-    if (BSResource_EntryDB_GetEntry(&mgr->unkD0, key, &lookupOut, 0)) {
-        result = sub_1405152e0(&mgr->unkD0, frame.path, (void*)lookupOut, outRef, 0, resolveCtx);
+    if (BSResource_EntryDB_GetEntry(&mgr->entryDatabase, key, &lookupOut, 0)) {
+        result = sub_1405152e0(&mgr->entryDatabase, frame.path, (void*)lookupOut, outRef, 0, resolveCtx);
         if (result == 6)
             ((void (*)())BSResource_IEntryDB_QRequestQueuedCB_instance)();
     }

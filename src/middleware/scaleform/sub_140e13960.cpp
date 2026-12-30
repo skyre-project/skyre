@@ -8,9 +8,9 @@ namespace {
 // Struct_140e13960_p: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
 struct Struct_140e13960_p {
     unsigned char _pad_0[0x28];
-    long long unk28;                    // 28
-    long long unk30;                    // 30
-    long long unk38;                    // 38
+    long long freeList;                    // 28  src: GUESS (medium)
+    long long queueHead;                    // 30  src: GUESS (medium)
+    long long queueTail;                    // 38  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_140e13960_p) == 0x40, "Struct_140e13960_p layout");
 }
@@ -20,9 +20,9 @@ extern "C" GWaitCondition* sub_140e13960(GWaitCondition* out /* src: SCALEFORM_S
     Struct_140e13960_p* p = (Struct_140e13960_p*)GAlloc(0x40);
     if (p != 0) {
         GLock_ctor(p, 0);
-        p->unk28 = 0;
-        p->unk38 = 0;
-        p->unk30 = 0;
+        p->freeList = 0;
+        p->queueTail = 0;
+        p->queueHead = 0;
         out->pImpl = (GWaitConditionImpl*)p;
         return out;
     }

@@ -111,9 +111,9 @@ extern "C" char DAT_141932798[];
 namespace {
 // Struct_1407acbf0_entry: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
 struct Struct_1407acbf0_entry {
-    unsigned int unk00;  // 00
+    unsigned int key;  // 00  src: GUESS (medium)
     unsigned char _pad_4[0x4];
-    void* unk08;                        // 08
+    void* factory;                        // 08  src: GUESS (medium)
     void* next;                        // 10  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_1407acbf0_entry) == 0x18, "Struct_1407acbf0_entry layout");
@@ -552,12 +552,12 @@ char PathingStreamLoadGame::LookupPathingRef(NiRefObject** outPtr /* src: GUESS 
         if (AutoRegisterCombatPathingRequestGeneric_ctor_ee790_static_pScatterEntry_2) {
             Struct_1407acbf0_entry* entry = (Struct_1407acbf0_entry*)((char*)AutoRegisterCombatPathingRequestGeneric_ctor_ee790_static_pScatterEntry_2 + 0x18 * (bucketHash & (unsigned)((int)AutoRegisterCombatPathingRequestGeneric_ctor_ee790_static_qword - 1)));  // src: GUESS (medium)
             if (entry->next) {
-                while (entry->unk00 != key) {
+                while (entry->key != key) {
                     entry = (Struct_1407acbf0_entry*)entry->next;
                     if ((char*)entry == (char*)AutoRegisterCombatPathingRequestGeneric_ctor_ee790_static_pScatterEntry)
                         goto LABEL_10;
                 }
-                void* obj = entry->unk08;  // src: GUESS (medium)
+                void* obj = entry->factory;  // src: GUESS (medium)
                 if (obj)
                     result = (NiRefObject*)(*(const Struct_1407acbf0_factoryVtbl**)obj)->unk08(obj, AutoRegisterCombatPathingRequestGeneric_ctor_ee790_static_pScatterEntry);
             }

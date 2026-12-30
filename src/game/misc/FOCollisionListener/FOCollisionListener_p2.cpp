@@ -120,8 +120,8 @@ namespace {
 struct Struct_1403fbb80_self {
     void* unk00;  // 00
     unsigned char _pad_8[0x8];
-    unsigned char unk10[0x10];          // 10  src: SHAPE (embedded object: address only)
-    unsigned char unk20[0x8];           // 20  src: SHAPE (embedded object: address only)
+    unsigned char damageImpacts[0x10];          // 10  src: SHAPE (embedded object: address only); name src: GUESS (low) (field of FOCollisionListener)
+    unsigned char arrayBase[0x8];           // 20  src: SHAPE (embedded object: address only); name src: GUESS (medium)
 };
 }
 extern "C" char* BSTArrayBase_ctor(void* obj /* src: GUESS (medium) */);  // 140ce0970
@@ -320,8 +320,8 @@ bhkBackfaceContactListener* FOCollisionListener::Construct() {
         else
             g_pFOCollisionListener = self;
         self->unk00 = FOCollisionListener_vftable;
-        BSTArrayHeapAllocator_ctor(&self->unk10);  // src: GUESS (low)
-        BSTArrayBase_ctor(&self->unk20);  // src: GUESS (low)
+        BSTArrayHeapAllocator_ctor(&self->damageImpacts);  // src: GUESS (low)
+        BSTArrayBase_ctor(&self->arrayBase);  // src: GUESS (low)
         return (bhkBackfaceContactListener*)self;  // src: GUESS (low)
     } catch (...) {
         throw;

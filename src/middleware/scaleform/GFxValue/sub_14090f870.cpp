@@ -12,10 +12,10 @@
 namespace {
 // Struct_14090f870_a1: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_14090f870_a1 {
-    float unk00;                        // 00
+    float chargedWeight;                        // 00  src: GUESS (low)
     float unk04;                        // 04
-    float unk08;                        // 08
-    float unk0C;                        // 0C
+    float currentWeight;                        // 08  src: GUESS (medium)
+    float maxWeight;                        // 0C  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_14090f870_a1) == 0x10, "Struct_14090f870_a1 layout");
 }
@@ -56,11 +56,11 @@ extern "C" long long sub_14090f870(Struct_14090f870_a1* object /* src: GUESS (lo
     fr.v14 = 0;
     float unk00, unk04;
     if (hasChargeLimit) {
-        unk00 = object->unk00;
+        unk00 = object->chargedWeight;
         unk04 = object->unk04;
     } else {
-        unk00 = object->unk08;
-        unk04 = object->unk0C;
+        unk00 = object->currentWeight;
+        unk04 = object->maxWeight;
     }
     float r = TESWeightForm_GetFormWeight(*(char**)containerMenuItemEntry->inventoryEntry);
     float price = _mm_cvtss_f32(_mm_max_ss(_mm_set_ss(r), _mm_setzero_ps()));

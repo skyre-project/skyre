@@ -21,7 +21,7 @@ namespace {
 // Struct_1403969d0_entryBytes: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
 struct Struct_1403969d0_entryBytes {
     unsigned char _pad_0[0x8];
-    Struct_1403969d0_entryBytes_unk08* unk08;  // 08
+    Struct_1403969d0_entryBytes_unk08* refObject;  // 08  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_1403969d0_entryBytes) == 0x10, "Struct_1403969d0_entryBytes layout");
 }
@@ -59,10 +59,10 @@ extern "C" void sub_1403969d0() {
             if ((entryWord & 0x4000000) && (entryWord & 0x3F00000) == slotKey) {
                 // Entry is in use and matches the key: clear its in-use bit, then drop its handle.
                 *entry = entryWord & 0xFBFFFFFF;
-                entryBytes->unk08->unk08 &= 0x3ffu;
-                NiRefObject* handle = (NiRefObject*)entryBytes->unk08;  // src: GUESS (medium)
+                entryBytes->refObject->unk08 &= 0x3ffu;
+                NiRefObject* handle = (NiRefObject*)entryBytes->refObject;  // src: GUESS (medium)
                 if (handle) {
-                    entryBytes->unk08 = 0;
+                    entryBytes->refObject = 0;
                     if (((_InterlockedExchangeAdd((volatile long*)&handle->_refCount, -1) - 1) & 0x3ff) == 0)
                         handle->DeleteThis();
                 }

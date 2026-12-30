@@ -5,7 +5,7 @@ namespace {
 // Struct_140bdf060_map: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_140bdf060_map {
     unsigned char _pad_0[0x8];
-    unsigned char unk08[0x8];  // 08  src: SHAPE (embedded object: address only)
+    unsigned char indexMap[0x8];  // 08  src: SHAPE (embedded object: address only); name src: GUESS (medium)
 };
 static_assert(sizeof(Struct_140bdf060_map) == 0x10, "Struct_140bdf060_map layout");
 }
@@ -14,7 +14,7 @@ namespace {
 // Struct_140bdf060_arr: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_140bdf060_arr {
     unsigned char _pad_0[0x8];
-    int unk08;  // 08
+    int count;  // 08  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_140bdf060_arr) == 0xC, "Struct_140bdf060_arr layout");
 }
@@ -32,15 +32,15 @@ struct Key {
 }
 extern "C" void sub_140bdf060(Struct_140bdf060_arr* arr, Struct_140bdf060_map* map) {
     int i = 0;
-    if (arr->unk08 > 0) {
+    if (arr->count > 0) {
         do {
             int cur = i;
             unsigned long long p = ((unsigned long long*)((long long*)arr)[0])[cur] & ~1ULL;
             Key k(p);
             if (p == 0) BSFixedString_assign_b11e0(&k, InputEvent_QUserEvent_7eed0());
             long long out;
-            BSTScrapHashMap_BSFixedString_int_Insert((char*)&map->unk08, &k, &i, &out);
+            BSTScrapHashMap_BSFixedString_int_Insert((char*)&map->indexMap, &k, &i, &out);
             i = cur + 1;
-        } while (i < arr->unk08);
+        } while (i < arr->count);
     }
 }

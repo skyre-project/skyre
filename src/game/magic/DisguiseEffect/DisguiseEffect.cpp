@@ -22,8 +22,8 @@ namespace {
 // Struct_1405c5d70_obj: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_1405c5d70_obj {
     unsigned char _pad_0[0x20];
-    unsigned char unk20[0x8];           // 20  src: SHAPE (embedded object: address only)
-    int unk28;                          // 28
+    unsigned char handleRefObject[0x8];           // 20  src: SHAPE (embedded object: address only); name src: GUESS (low)
+    int refCount;                          // 28  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_1405c5d70_obj) == 0x2C, "Struct_1405c5d70_obj layout");
 }
@@ -32,7 +32,7 @@ namespace {
 // Struct_1405c5d70_result: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_1405c5d70_result {
     unsigned char _pad_0[0xA0];
-    unsigned char unkA0[0x8];  // A0  src: SHAPE (embedded object: address only)
+    unsigned char magicTarget[0x8];  // A0  src: SHAPE (embedded object: address only); name src: GUESS (medium)
 };
 static_assert(sizeof(Struct_1405c5d70_result) == 0xA8, "Struct_1405c5d70_result layout");
 }
@@ -187,8 +187,8 @@ long long DisguiseEffect::InitiateDetectionCheck() {
         if (obj && !((TESObjectREFR*)obj)->IsDead(0))
             Actor_AddDetectionListener((char*)obj, g_pPlayer, rec, 3);
         if (obj) {
-            if (((_InterlockedExchangeAdd((volatile long*)&obj->unk28, -1) - 1) & 0x3FF) == 0) {
-                BSHandleRefObject* subObj = (BSHandleRefObject*)&obj->unk20;  // src: GUESS (low)
+            if (((_InterlockedExchangeAdd((volatile long*)&obj->refCount, -1) - 1) & 0x3FF) == 0) {
+                BSHandleRefObject* subObj = (BSHandleRefObject*)&obj->handleRefObject;  // src: GUESS (low)
                 ((void (*)(void*))(*(const BSHandleRefObject_vtbl**)subObj)->DeleteThis)(subObj);
             }
         }
@@ -197,7 +197,7 @@ long long DisguiseEffect::InitiateDetectionCheck() {
     rec->disguiseEffect = 0;
     Struct_1405c5d70_result* result = (Struct_1405c5d70_result*)g_pPlayer->GetAssumedIdentity();  // src: GUESS (low)
     if (result)
-        result = (Struct_1405c5d70_result*)MagicTarget_Dispel_d0ff0((char*)&result->unkA0, (char*)this->effect, (char*)this->spell, (char*)g_pPlayer, false);
+        result = (Struct_1405c5d70_result*)MagicTarget_Dispel_d0ff0((char*)&result->magicTarget, (char*)this->effect, (char*)this->spell, (char*)g_pPlayer, false);
     if (!(*(unsigned*)&this->state))
         *(unsigned*)&this->state = 1;
     return (long long)result;

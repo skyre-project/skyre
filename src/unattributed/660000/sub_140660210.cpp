@@ -4,9 +4,9 @@
 namespace {
 // Struct_140660210_holder: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
 struct Struct_140660210_holder {
-    void* unk00;  // 00
+    void* entries;  // 00  src: GUESS (medium)
     unsigned char _pad_8[0x8];
-    unsigned int unk10;  // 10
+    unsigned int count;  // 10  src: GUESS (medium)
     unsigned char _pad_14[0x4];
 };
 static_assert(sizeof(Struct_140660210_holder) == 0x18, "Struct_140660210_holder layout");
@@ -19,12 +19,12 @@ extern "C" void sub_140660210(Struct_140660210_holder* self /* src: GUESS (mediu
     try {
         Struct_140660210_holder* holder = self;  // src: GUESS (medium) first field is the held pointer
         // Release the held handle only if it is set; the +0x10 field is cleared on that path.
-        if (holder->unk00) {
+        if (holder->entries) {
             BSTArrayHeapAllocator_Deallocate(holder);
-            self->unk10 = 0;
-            BSTArrayBase_dtor_e0ca0(&self->unk10);
+            self->count = 0;
+            BSTArrayBase_dtor_e0ca0(&self->count);
         } else {
-            BSTArrayBase_dtor_e0ca0(&self->unk10);
+            BSTArrayBase_dtor_e0ca0(&self->count);
         }
         BSTArrayHeapAllocator_dtor(self);
     } catch (...) {

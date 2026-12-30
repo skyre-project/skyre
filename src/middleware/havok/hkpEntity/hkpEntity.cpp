@@ -93,7 +93,7 @@ namespace {
 struct Struct_140b4bac0_ext {
     char* unk00;  // 00
     unsigned char _pad_8[0x8];
-    unsigned char unk10[0x8];  // 10  src: SHAPE (embedded object: address only)
+    unsigned char listener[0x8];  // 10  src: SHAPE (embedded object: address only); name src: GUESS (medium)
 };
 static_assert(sizeof(Struct_140b4bac0_ext) == 0x18, "Struct_140b4bac0_ext layout");
 }
@@ -102,7 +102,7 @@ namespace {
 // Struct_140b4bac0_lst: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_140b4bac0_lst {
     unsigned char _pad_0[0x10];
-    unsigned char unk10[0x8];  // 10  src: SHAPE (embedded object: address only)
+    unsigned char listeners[0x8];  // 10  src: SHAPE (embedded object: address only); name src: GUESS (medium)
 };
 static_assert(sizeof(Struct_140b4bac0_lst) == 0x18, "Struct_140b4bac0_lst layout");
 }
@@ -366,7 +366,7 @@ void hkpEntity::deallocateInternalArrays() {
     SKD_FN(140b4bac0);
     Struct_140b4bac0_ext* ext = (Struct_140b4bac0_ext*)((unsigned long long)this->limitContactImpulseUtilAndFlag & ~1ull);
     if (ext) {
-        this->RemoveContactListener((long long)(char*)&ext->unk10);
+        this->RemoveContactListener((long long)(char*)&ext->listener);
         (*(void (**)(char*, int))(ext->unk00))((char*)ext, 1);
         this->limitContactImpulseUtilAndFlag = nullptr;
     }
@@ -389,10 +389,10 @@ void hkpEntity::deallocateInternalArrays() {
     bool busy1 = false;
     lst = (Struct_140b4bac0_lst*)this->extendedListeners;
     if (lst) {
-        if (HasNonNull((char*)&lst->unk10))
+        if (HasNonNull((char*)&lst->listeners))
             busy1 = true;
         else
-            ReleaseSmall((char*)&lst->unk10, 3);
+            ReleaseSmall((char*)&lst->listeners, 3);
     }
     if (!busy0 && !busy1) {
         lst = (Struct_140b4bac0_lst*)this->extendedListeners;

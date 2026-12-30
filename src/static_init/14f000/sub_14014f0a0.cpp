@@ -6,7 +6,7 @@ namespace {
 // Struct_14014f0a0_a1: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_14014f0a0_a1 {
     unsigned char _pad_0[0x14];
-    unsigned int unk14;                 // 14
+    unsigned int formID;                 // 14  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_14014f0a0_a1) == 0x18, "Struct_14014f0a0_a1 layout");
 }
@@ -15,7 +15,7 @@ namespace {
 // Struct_14014f0a0_a2: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_14014f0a0_a2 {
     unsigned char _pad_0[0x14];
-    unsigned int unk14;                 // 14
+    unsigned int formID;                 // 14  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_14014f0a0_a2) == 0x18, "Struct_14014f0a0_a2 layout");
 }
@@ -23,7 +23,7 @@ static_assert(sizeof(Struct_14014f0a0_a2) == 0x18, "Struct_14014f0a0_a2 layout")
 namespace {
 // Struct_14014f0a0_e: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_14014f0a0_e {
-    unsigned long long unk00;           // 00
+    unsigned long long key;           // 00  src: GUESS (medium)
     unsigned long long next;           // 08  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_14014f0a0_e) == 0x10, "Struct_14014f0a0_e layout");
@@ -35,8 +35,8 @@ extern "C" void* DAT_1420766d8;
 extern "C" void* DAT_1420766e8;
 
 extern "C" bool sub_14014f0a0(Struct_14014f0a0_a1* formA /* src: GUESS (medium) */, Struct_14014f0a0_a2* formB /* src: GUESS (medium) */) {
-    unsigned a = formA->unk14;
-    unsigned b = formB->unk14;
+    unsigned a = formA->formID;
+    unsigned b = formB->formID;
     unsigned long long key = ((unsigned long long)(a >= b ? a : b) << 32) | (a >= b ? b : a);
     unsigned out;
     BSCRC32_CRC_8Bytes(&out, key);
@@ -47,7 +47,7 @@ extern "C" bool sub_14014f0a0(Struct_14014f0a0_a1* formA /* src: GUESS (medium) 
         Struct_14014f0a0_e* e = (Struct_14014f0a0_e*)(tbl + (size_t)idx * 16);
         if (e->next) {
             for (;;) {
-                if (e->unk00 == key) { r = true; break; }
+                if (e->key == key) { r = true; break; }
                 e = (Struct_14014f0a0_e*)(char*)e->next;
                 if ((void*)e == DAT_1420766d8) break;
             }

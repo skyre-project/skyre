@@ -10,9 +10,9 @@ namespace {
 struct Struct_141366280_request {
     void** vtbl;  // 00
     unsigned char _pad_8[0x23020];
-    struct Struct_141366280_holder* unk23028;  // 23028  // result holder handed out to the caller
+    struct Struct_141366280_holder* callback;  // 23028  // result holder handed out to the caller  src: GUESS (medium)
 };
-static_assert(offsetof(Struct_141366280_request, unk23028) == 0x23028, "request layout");
+static_assert(offsetof(Struct_141366280_request, callback) == 0x23028, "request layout");
 static_assert(sizeof(Struct_141366280_request) == 0x23030, "request layout");
 
 // Struct_141366280_holder: what the request hands to the caller; src: SHAPE (unk<offset>)
@@ -181,7 +181,7 @@ extern "C" Struct_141366280_result* sub_141366280(Struct_141366280_request* self
     }
 
     // Swap the new content into the holder; the old one is deleted with its own deleter.
-    Struct_141366280_holder* holder = self->unk23028;
+    Struct_141366280_holder* holder = self->callback;
     void (*oldDeleter)(void*) = holder->unk88;
     holder->unk88 = bnet_Mods_DeleteContentResponse;
     void* oldContent = holder->unk80;
@@ -189,9 +189,9 @@ extern "C" Struct_141366280_result* sub_141366280(Struct_141366280_request* self
     if (oldDeleter)
         oldDeleter(oldContent);
     holder->isDone = 1;
-    self->unk23028->status = status;
-    Struct_141366280_holder* handed = self->unk23028;
-    self->unk23028 = nullptr;
+    self->callback->status = status;
+    Struct_141366280_holder* handed = self->callback;
+    self->callback = nullptr;
     out->unk0 = handed;
     out->unk8 = bnet_DeleteObject_09e30;
     if (oldDeleter)

@@ -20,9 +20,9 @@ namespace {
 // Struct_14017d1c0_data: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
 struct Struct_14017d1c0_data {
     unsigned char _pad_0[0x10];
-    void* unk10;  // 10
+    void* refIDArray;  // 10  src: GUESS (medium)
     unsigned char _pad_18[0x8];
-    unsigned int unk20;  // 20
+    unsigned int refIDCount;  // 20  src: GUESS (medium)
     unsigned char _pad_24[0x4];
 };
 static_assert(sizeof(Struct_14017d1c0_data) == 0x28, "Struct_14017d1c0_data layout");
@@ -56,10 +56,10 @@ BSExtraData* ExtraMissingLinkedRefIDs::DeletingDtor(unsigned int deleteFlag /* s
     BSExtraData* self /* src: GUESS (high) */ = this;
     Struct_14017d1c0_data* data = (Struct_14017d1c0_data*)self;  // src: GUESS (medium)
     // Buffer is only owned when the count exceeds the inline capacity of 1.
-    if (data->unk20 > 1u)
-        operator_delete_sized(data->unk10, 0x10u);
-    data->unk10 = 0;
-    data->unk20 = 0;
+    if (data->refIDCount > 1u)
+        operator_delete_sized(data->refIDArray, 0x10u);
+    data->refIDArray = 0;
+    data->refIDCount = 0;
     // Installs this class's vtable (offset 0, same store as __vftable).
     (*(void**)self) = BSExtraData_vftable;
     // Bit 0 set means the object itself is heap-allocated and must be freed.

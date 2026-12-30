@@ -21,7 +21,7 @@ namespace {
 // Struct_1410bf990_refObj: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_1410bf990_refObj {
     unsigned char _pad_0[0x40];
-    float unk40;  // 40
+    float axis;  // 40  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_1410bf990_refObj) == 0x44, "Struct_1410bf990_refObj layout");
 }
@@ -30,7 +30,7 @@ namespace {
 // Struct_1410bf990_refObjB: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_1410bf990_refObjB {
     unsigned char _pad_0[0x54];
-    float unk54;  // 54
+    float gain;  // 54  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_1410bf990_refObjB) == 0x58, "Struct_1410bf990_refObjB layout");
 }
@@ -39,7 +39,7 @@ namespace {
 // Struct_1410bf990_refObjC: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_1410bf990_refObjC {
     unsigned char _pad_0[0x50];
-    float unk50;  // 50
+    float spinRate;  // 50  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_1410bf990_refObjC) == 0x54, "Struct_1410bf990_refObjC layout");
 }
@@ -48,10 +48,10 @@ namespace {
 // Struct_1410bfbb0_src: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_1410bfbb0_src {
     unsigned char _pad_0[0x8];
-    void* unk08;  // 08
+    void* entity;  // 08  src: GUESS (medium)
     unsigned char _pad_10[0x10];
-    float unk20;                        // 20
-    int unk24;                          // 24
+    float spinRate;                        // 20  src: GUESS (medium)
+    int gain;                          // 24  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_1410bfbb0_src) == 0x28, "Struct_1410bfbb0_src layout");
 }
@@ -60,7 +60,7 @@ namespace {
 // Struct_1410bfbb0_block: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_1410bfbb0_block {
     unsigned char _pad_0[0x8];
-    unsigned short unk08;  // 08
+    unsigned short memSize;  // 08  src: GUESS (medium)
     unsigned char _pad_A[0x6];
 };
 static_assert(sizeof(Struct_1410bfbb0_block) == 0x10, "Struct_1410bfbb0_block layout");
@@ -248,7 +248,7 @@ bhkSerializable* bhkMotorAction::GetOrCreateSerializable(bool* createdOut /* src
             bhkUnaryAction_CopyCinfo(this, b);
             b->f28 = 1;
             Struct_1410bf990_refObj* refObj = (Struct_1410bf990_refObj*)this->referencedObject;  // src: GUESS (medium)
-            const float* src = refObj ? (const float*)&refObj->unk40 : kVec4_Zero_copy2;  // src: GUESS (low)
+            const float* src = refObj ? (const float*)&refObj->axis : kVec4_Zero_copy2;  // src: GUESS (low)
             b->f10 = src[0];
             b->f14 = src[1];
             b->f18 = src[2];
@@ -256,10 +256,10 @@ bhkSerializable* bhkMotorAction::GetOrCreateSerializable(bool* createdOut /* src
 
             // reloaded per field; the referenced object is re-read for each float
             Struct_1410bf990_refObjB* refObjB = (Struct_1410bf990_refObjB*)this->referencedObject;  // src: GUESS (medium)
-            b->f24 = refObjB ? refObjB->unk54 : 0.0f;
+            b->f24 = refObjB ? refObjB->gain : 0.0f;
 
             Struct_1410bf990_refObjC* refObjC = (Struct_1410bf990_refObjC*)this->referencedObject;  // src: GUESS (medium)
-            b->f20 = refObjC ? refObjC->unk50 : 0.0f;
+            b->f20 = refObjC ? refObjC->spinRate : 0.0f;
         }
     }
     return this->serializable;
@@ -292,7 +292,7 @@ uint64_t bhkMotorAction::InitFromBlock(char* src /* src: GUESS (low) */) {
     hkMemoryRouter* tlsBlock = (hkMemoryRouter*)TlsGetValue(hkMemoryRouter_s_memoryRouter);  // src: GUESS (medium)
     hkMemoryAllocator* allocator = tlsBlock->heap;  // src: GUESS (medium)
     Struct_1410bfbb0_block* block = (Struct_1410bfbb0_block*)allocator->blockAlloc(0x60);  // src: GUESS (medium)
-    block->unk08 = 0x60;
+    block->memSize = 0x60;
 
     // Source block floats at +0x10..+0x1c are packed into one vector.
     __m128 comp3 = _mm_load_ss((const float*)(src + 0x1c));  // src: GUESS (low)
@@ -303,10 +303,10 @@ uint64_t bhkMotorAction::InitFromBlock(char* src /* src: GUESS (low) */) {
 
     RefObj* refObj = (RefObj*)hkpMotorAction_ctor(  // src: GUESS (low)
         block,
-        ((Struct_1410bfbb0_src*)src)->unk08,
+        ((Struct_1410bfbb0_src*)src)->entity,
         &vec,
-        ((Struct_1410bfbb0_src*)src)->unk20,
-        ((Struct_1410bfbb0_src*)src)->unk24);  // src: GUESS (low)
+        ((Struct_1410bfbb0_src*)src)->spinRate,
+        ((Struct_1410bfbb0_src*)src)->gain);  // src: GUESS (low)
 
     this->SetReferencedObject((hkReferencedObject*)refObj);
     hkReferencedObject_RemoveReference(refObj);  // src: GUESS (low)

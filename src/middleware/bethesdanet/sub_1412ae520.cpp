@@ -9,7 +9,7 @@ namespace {
 // Struct_1412ae520_v4: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_1412ae520_v4 {
     unsigned char _pad_0[0x18];
-    unsigned char unk18[0x98];          // 18  src: SHAPE (embedded object: address only)
+    unsigned char callableBuffer[0x98];          // 18  src: SHAPE (embedded object: address only); name src: GUESS (medium)
     unsigned char unkB0[0x210];         // B0  src: SHAPE (embedded object: address only)
     unsigned char unk2C0[0x208];        // 2C0  src: SHAPE (embedded object: address only)
     unsigned char unk4C8[0x8];          // 4C8  src: SHAPE (embedded object: address only)
@@ -42,7 +42,7 @@ extern "C" __int64* sub_1412ae520(__int64* source /* src: GUESS (medium) */, __i
     __int64 callable = source[1];
     if (callable) {
         slot = (Slot*)(*(void* (**)(void*, void*, void*, unsigned, int, unsigned long long))(*(char**)callable + 0x10))(
-            (void*)callable, &s2, &newCallback->unk18, 0x60, 0, 0xFFFFFFFFFFFFFFFEull);
+            (void*)callable, &s2, &newCallback->callableBuffer, 0x60, 0, 0xFFFFFFFFFFFFFFFEull);
         cleanupFlags = 4;
         value = slot->val;
     } else {

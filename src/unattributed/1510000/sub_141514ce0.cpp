@@ -20,7 +20,7 @@ namespace {
 struct Struct_141514ce0_entry {
     char* next;  // 00  src: GUESS (medium)
     unsigned char _pad_8[0x8];
-    unsigned char unk10[0x8];  // 10  src: SHAPE (embedded object: address only)
+    unsigned char shape[0x8];  // 10  src: SHAPE (embedded object: address only); name src: GUESS (medium)
 };
 static_assert(sizeof(Struct_141514ce0_entry) == 0x18, "Struct_141514ce0_entry layout");
 }
@@ -29,7 +29,7 @@ namespace {
 // Struct_141514ce0_obj: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_141514ce0_obj {
     unsigned char _pad_0[0x54];
-    unsigned char unk54[0x70];          // 54  src: SHAPE (embedded object: address only)
+    unsigned char frustumPlanes[0x70];          // 54  src: SHAPE (embedded object: address only); name src: GUESS (low)
     unsigned char unkC4[0x4];           // C4  src: SHAPE (embedded object: address only)
 };
 static_assert(sizeof(Struct_141514ce0_obj) == 0xC8, "Struct_141514ce0_obj layout");
@@ -64,7 +64,7 @@ extern "C" unsigned char sub_141514ce0(float* eye /* src: GUESS (medium) */, NiC
     do {
         if (!allPassed)
             break;
-        char** objSlot = (char**)&entry->unk10;  // src: GUESS (medium)
+        char** objSlot = (char**)&entry->shape;  // src: GUESS (medium)
         entry = (Struct_141514ce0_entry*)entry->next;
         BSOcclusionShape* obj = (BSOcclusionShape*)*objSlot;  // src: GUESS (medium)
         if (obj) {
@@ -91,7 +91,7 @@ extern "C" unsigned char sub_141514ce0(float* eye /* src: GUESS (medium) */, NiC
                         pass = BSOcclusionBox_UpdateFrustumPlanes(obj, cullProc->camera);
                     *(int*)&obj->cullResult = (pass ^ 1) + 1;
                 }
-                if (pass && vcall150((char*)boundData, (char*)((Struct_141514ce0_obj*)obj)->unk54) && vcall150((char*)boundData, (char*)((Struct_141514ce0_obj*)obj)->unkC4))
+                if (pass && vcall150((char*)boundData, (char*)((Struct_141514ce0_obj*)obj)->frustumPlanes) && vcall150((char*)boundData, (char*)((Struct_141514ce0_obj*)obj)->unkC4))
                     allPassed = 0;
             }
         }

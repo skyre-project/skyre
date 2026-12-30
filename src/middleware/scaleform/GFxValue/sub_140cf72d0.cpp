@@ -7,7 +7,7 @@ namespace {
 // Struct_140cf72d0_a3: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_140cf72d0_a3 {
     unsigned char _pad_0[0x10];
-    float unk10;  // 10
+    float addColor;  // 10  src: GUESS (low)
 };
 static_assert(sizeof(Struct_140cf72d0_a3) == 0x14, "Struct_140cf72d0_a3 layout");
 }
@@ -16,9 +16,9 @@ namespace {
 // Struct_140cf72d0_v4: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_140cf72d0_v4 {
     unsigned char _pad_0[0x38];
-    float unk38;  // 38
+    float multiplyColor;  // 38  src: GUESS (low)
     unsigned char _pad_3C[0xC];
-    float unk48;  // 48
+    float addColor;  // 48  src: GUESS (low)
 };
 static_assert(sizeof(Struct_140cf72d0_v4) == 0x4C, "Struct_140cf72d0_v4 layout");
 }
@@ -29,8 +29,8 @@ extern "C" char sub_140cf72d0(void** self, void* pdata, Struct_140cf72d0_a3* col
     Struct_140cf72d0_v4* character = (Struct_140cf72d0_v4*)GFxCharacterHandle_ResolveCharacter(pdata, *self);
     char* savedCharacter = (char*)character;
     if (character) {
-        _mm_storeu_ps(&character->unk38, _mm_loadu_ps((const float*)colorTransform));
-        _mm_storeu_ps(&character->unk48, _mm_loadu_ps(&colorTransform->unk10));
+        _mm_storeu_ps(&character->multiplyColor, _mm_loadu_ps((const float*)colorTransform));
+        _mm_storeu_ps(&character->addColor, _mm_loadu_ps(&colorTransform->addColor));
         (*(void (**)(void*))(*(char**)character + 0x8))(character);
         (*(void (**)(void*, int))(*(char**)savedCharacter + 0x40))(savedCharacter, 0);
         return 1;

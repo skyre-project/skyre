@@ -8,7 +8,7 @@ namespace {
 struct Struct_140fd2940_obj {
     long unk00;  // 00
     unsigned char _pad_4[0x4];
-    int unk08;  // 08
+    int refCount;  // 08  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_140fd2940_obj) == 0xC, "Struct_140fd2940_obj layout");
 }
@@ -20,7 +20,7 @@ extern "C" __int64 sub_140fd2940(volatile long** holder /* src: GUESS (medium) p
         obj = (Struct_140fd2940_obj*)*holder;
         if (obj) {
             // refcount lives at +8; the last release runs the deleting destructor through vtbl[1]
-            retval = (unsigned int)_InterlockedExchangeAdd((volatile long*)&obj->unk08, -1);
+            retval = (unsigned int)_InterlockedExchangeAdd((volatile long*)&obj->refCount, -1);
             if ((int)retval == 1)
                 return ((long long (*)(volatile long*))(*(const NiRefObject_vtbl**)&obj->unk00)->DeleteThis)(&obj->unk00);
         }

@@ -10,8 +10,8 @@ namespace {
 // Struct_1412ccd50_a1: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_1412ccd50_a1 {
     unsigned char _pad_0[0x30];
-    void* unk30;                        // 30
-    unsigned char unk38[0x8];           // 38  src: SHAPE (embedded object: address only)
+    void* categories;                        // 30  src: GUESS (medium)
+    unsigned char isLoaded[0x8];           // 38  src: SHAPE (embedded object: address only); name src: GUESS (medium)
 };
 static_assert(sizeof(Struct_1412ccd50_a1) == 0x40, "Struct_1412ccd50_a1 layout");
 }
@@ -109,7 +109,7 @@ extern "C" unsigned char sub_1412ccd50(Struct_1412ccd50_a1* self /* src: GUESS (
 
     if (wasParsed) {
         LoadTranslations(rootValue.d, "translations");
-        categories = ReadCategories(rootValue.d, (char**)&self->unk30);
+        categories = ReadCategories(rootValue.d, (char**)&self->categories);
         if (categories == 1) {
             void* mappingNode = Json_Value_at_7d8b0(rootValue.d, "mapping");
             Json_Value_ctor_7bad0((unsigned long long*)local.raw, (unsigned long long*)mappingNode);
@@ -119,10 +119,10 @@ extern "C" unsigned char sub_1412ccd50(Struct_1412ccd50_a1* self /* src: GUESS (
                 Json_Value_assign(local.raw, (char*)value);
             }
             if (!Json_Value_isNull(local.raw))
-                categories = sub_1412ce990(local.raw, (unsigned long long*)self->unk30);
+                categories = sub_1412ce990(local.raw, (unsigned long long*)self->categories);
             Json_Value_dtor(local.raw);
         }
     }
-    *(char*)&self->unk38 = 1;
+    *(char*)&self->isLoaded = 1;
     return categories;
 }

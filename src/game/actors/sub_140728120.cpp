@@ -19,8 +19,8 @@ struct Opaque_140728120_mem;
 namespace {
 // Struct_140728120_bucket: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_140728120_bucket {
-    void* unk00;                        // 00
-    unsigned int unk08;                 // 08
+    void* entries;                        // 00  src: GUESS (medium)
+    unsigned int capacity;                 // 08  src: GUESS (medium)
     unsigned char _pad_C[0x4];
     int count;  // 10  src: GUESS (low)
     unsigned char _pad_14[0x4];
@@ -106,7 +106,7 @@ extern "C" void sub_140728120(AIProcess* mgr /* src: GUESS (low) */, BGSPerkEntr
             // Binary search over the bucket's sorted elements; idx stays -1 until a match or insertion point is found
             while (idx == 0xFFFFFFFFu) {
                 int mid = lo + ((hi - lo) >> 1);  // src: GUESS (high) midpoint
-                Opaque_140728120_elem* elem = (Opaque_140728120_elem*)((char**)(bucket->unk00))[mid];  // src: GUESS (medium) probed element
+                Opaque_140728120_elem* elem = (Opaque_140728120_elem*)((char**)(bucket->entries))[mid];  // src: GUESS (medium) probed element
                 int cmp = BGSPerk_PerkEntryPrioritySortFunction(entry, (BGSPerkEntry*)elem);  // src: GUESS (medium) comparison result
                 if (cmp > 0) {
                     lo = mid + 1;
@@ -129,9 +129,9 @@ extern "C" void sub_140728120(AIProcess* mgr /* src: GUESS (low) */, BGSPerkEntr
     bool ok;  // src: GUESS (medium) insert success flag
     {
         Functor func(((char*)bucket));  // src: GUESS (low) allocator adaptor for insert
-        ok = BSTArrayBase_InsertUninitialized(&bucket->count, &func, bucket->unk00, bucket->unk08, idx, 8);
+        ok = BSTArrayBase_InsertUninitialized(&bucket->count, &func, bucket->entries, bucket->capacity, idx, 8);
     }
     if (ok) {
-        ((char**)(bucket->unk00))[idx] = (char*)entry;
+        ((char**)(bucket->entries))[idx] = (char*)entry;
     }
 }

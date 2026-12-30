@@ -15,7 +15,7 @@ namespace {
 // Struct_140a66680_argFrame: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_140a66680_argFrame {
     unsigned char _pad_0[0x38];
-    unsigned int unk38;  // 38
+    unsigned int argCount;  // 38  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_140a66680_argFrame) == 0x3C, "Struct_140a66680_argFrame layout");
 }
@@ -54,7 +54,7 @@ namespace {
 struct Struct_140a66680_elem {
     unsigned int elemType;  // 00  src: GUESS (low)
     unsigned char _pad_4[0x4];
-    unsigned long long unk08;  // 08
+    unsigned long long boolValue;  // 08  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_140a66680_elem) == 0x10, "Struct_140a66680_elem layout");
 }
@@ -469,7 +469,7 @@ bool NativeFunction2::MarshallAndDispatch_140a66680(void* unusedArg /* src: GUES
     (void)unusedArg;
     unsigned int idx = BSScript_Stack_GetPageForFrame((Struct_14149c7d0*)*argFrame, (unsigned long long)argFrame);  // src: GUESS (low)
     void* defaultVal;  // src: GUESS (low)
-    if (((Struct_140a66680_argFrame*)argFrame)->unk38 > 0) {
+    if (((Struct_140a66680_argFrame*)argFrame)->argCount > 0) {
         Variant_140a66680* entry = (Variant_140a66680*)BSScript_Stack_GetStackFrameVariable(*argFrame, argFrame, 0, idx);  // src: GUESS (low)
         defaultVal = BSScript_Variable_AsStringReference((Variant*)entry);
     } else {
@@ -477,7 +477,7 @@ bool NativeFunction2::MarshallAndDispatch_140a66680(void* unusedArg /* src: GUES
     }
 
     bool hasValue;  // src: GUESS (low)
-    if (((Struct_140a66680_argFrame*)argFrame)->unk38 > 1) {
+    if (((Struct_140a66680_argFrame*)argFrame)->argCount > 1) {
         Struct_140a66680_elem* elem = (Struct_140a66680_elem*)BSScript_Stack_GetStackFrameVariable(*argFrame, argFrame, (void*)1, idx);  // src: GUESS (low)
         unsigned int elemType = elem->elemType;  // src: GUESS (low)
         if (elemType >= 0x10) {
@@ -485,7 +485,7 @@ bool NativeFunction2::MarshallAndDispatch_140a66680(void* unusedArg /* src: GUES
             elemType = numericLike ? 0xB : 1;
         }
         if (elemType == 5) {
-            hasValue = elem->unk08 != 0;
+            hasValue = elem->boolValue != 0;
         } else {
             hasValue = false;
         }

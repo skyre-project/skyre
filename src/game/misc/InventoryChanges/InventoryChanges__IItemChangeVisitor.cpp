@@ -10,10 +10,10 @@ namespace {
 // Struct_1405d5df0_this: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_1405d5df0_this {
     unsigned char _pad_0[0x18];
-    unsigned char unk18[0x8];           // 18  src: SHAPE (embedded object: address only)
-    void* unk20;                        // 20
+    unsigned char allocator[0x8];           // 18  src: SHAPE (embedded object: address only); name src: GUESS (medium)
+    void* entries;                        // 20  src: GUESS (medium)
     unsigned char _pad_28[0x8];
-    unsigned int unk30;  // 30
+    unsigned int entryCount;  // 30  src: GUESS (medium)
     unsigned char _pad_34[0x4];
 };
 static_assert(sizeof(Struct_1405d5df0_this) == 0x38, "Struct_1405d5df0_this layout");
@@ -23,10 +23,10 @@ namespace {
 // Struct_14073aa20_this: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_14073aa20_this {
     unsigned char _pad_0[0x20];
-    unsigned char unk20[0x8];           // 20  src: SHAPE (embedded object: address only)
-    long long unk28;                    // 28
+    unsigned char allocator[0x8];           // 20  src: SHAPE (embedded object: address only); name src: GUESS (medium)
+    long long entries;                    // 28  src: GUESS (medium)
     unsigned char _pad_30[0x8];
-    unsigned int unk38;  // 38
+    unsigned int entryCount;  // 38  src: GUESS (medium)
     unsigned char _pad_3C[0x4];
 };
 static_assert(sizeof(Struct_14073aa20_this) == 0x40, "Struct_14073aa20_this layout");
@@ -94,9 +94,9 @@ void** InventoryChanges__IItemChangeVisitor::Destruct_1405d5df0() {
     SKD_FN(1405d5df0);
     try {
         // +0x20 is a pointer; when set, tear down the scrap array at +0x18 and clear the dword at +0x30
-        if (((Struct_1405d5df0_this*)this)->unk20) {
-            BSScrapArrayAllocator_Deallocate(((Struct_1405d5df0_this*)this)->unk18);
-            ((Struct_1405d5df0_this*)this)->unk30 = 0;
+        if (((Struct_1405d5df0_this*)this)->entries) {
+            BSScrapArrayAllocator_Deallocate(((Struct_1405d5df0_this*)this)->allocator);
+            ((Struct_1405d5df0_this*)this)->entryCount = 0;
         }
         BSTArrayBase_dtor_e0ca0();
         *(void**)this = InventoryChanges_IItemChangeVisitor_vftable;
@@ -112,11 +112,11 @@ void** InventoryChanges__IItemChangeVisitor::Reset() {
     SKD_FN(14073aa20);
     try {
         // Tear down the scrap array only if its list head is set.
-        if (((Struct_14073aa20_this*)this)->unk28) {
-            BSScrapArrayAllocator_Deallocate(((Struct_14073aa20_this*)this)->unk20);
-            ((Struct_14073aa20_this*)this)->unk38 = 0;
+        if (((Struct_14073aa20_this*)this)->entries) {
+            BSScrapArrayAllocator_Deallocate(((Struct_14073aa20_this*)this)->allocator);
+            ((Struct_14073aa20_this*)this)->entryCount = 0;
         }
-        ((void (*)(void*))BSTArrayBase_dtor_e0ca0)(&((Struct_14073aa20_this*)this)->unk38);
+        ((void (*)(void*))BSTArrayBase_dtor_e0ca0)(&((Struct_14073aa20_this*)this)->entryCount);
         *(void**)this = InventoryChanges_IItemChangeVisitor_vftable;
         return (void**)InventoryChanges_IItemChangeVisitor_vftable;
     } catch (...) {

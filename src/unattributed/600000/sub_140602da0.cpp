@@ -22,7 +22,7 @@ static_assert(sizeof(Struct_140602da0_unk00_el) == 0x1C, "Struct_140602da0_unk00
 namespace {
 // Struct_140602da0_particles: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_140602da0_particles {
-    void* unk00;  // 00
+    void* vertices;  // 00  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_140602da0_particles) == 0x8, "Struct_140602da0_particles layout");
 }
@@ -36,9 +36,9 @@ struct Opaque_140602da0_p;
 namespace {
 // Struct_140602da0_pins: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_140602da0_pins {
-    Struct_140602da0_unk00_el* unk00;  // 00
+    Struct_140602da0_unk00_el* entries;  // 00  src: GUESS (medium)
     unsigned char _pad_8[0x8];
-    unsigned int unk10;  // 10
+    unsigned int count;  // 10  src: GUESS (medium)
     unsigned char _pad_14[0x4];
 };
 static_assert(sizeof(Struct_140602da0_pins) == 0x18, "Struct_140602da0_pins layout");
@@ -79,7 +79,7 @@ extern "C" void sub_140602da0(Struct_140602da0_particles* particles /* src: GUES
 
             unsigned i = 0;  // src: GUESS (high)
             if (g->vertexCount != 0) {
-                char* src = (char*)particles->unk00;  // src: GUESS (medium)
+                char* src = (char*)particles->vertices;  // src: GUESS (medium)
                 do {
                     Opaque_140602da0_p* p = (Opaque_140602da0_p*)(src + (unsigned long long)i * 0x18);  // src: GUESS (medium)
                     float y = F((char*)p, 4);  // src: GUESS (low)
@@ -96,8 +96,8 @@ extern "C" void sub_140602da0(Struct_140602da0_particles* particles /* src: GUES
                 } while (i < g->vertexCount);
             }
 
-            for (unsigned j = 0; j < pins->unk10; ++j) {  // src: GUESS (high)
-                unsigned* rec = (unsigned*)(pins->unk00)[(unsigned long long)j].unk00;  // src: GUESS (medium)
+            for (unsigned j = 0; j < pins->count; ++j) {  // src: GUESS (high)
+                unsigned* rec = (unsigned*)(pins->entries)[(unsigned long long)j].unk00;  // src: GUESS (medium)
                 unsigned* o = (unsigned*)(out + (unsigned long long)rec[0] * 3);  // src: GUESS (medium)
                 o[0] = rec[4];
                 o[1] = rec[5];

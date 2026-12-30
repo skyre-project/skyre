@@ -7,8 +7,8 @@ namespace {
 // Struct_1405af0a0_DAT_143210e38: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_1405af0a0_DAT_143210e38 {
     unsigned char _pad_0[0x4];
-    float unk04;                        // 04
-    float unk08;                        // 08
+    float cursorX;                        // 04  src: GUESS (medium)
+    float cursorY;                        // 08  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_1405af0a0_DAT_143210e38) == 0xC, "Struct_1405af0a0_DAT_143210e38 layout");
 }
@@ -17,7 +17,7 @@ namespace {
 // Struct_1405af0a0_DAT_1421a05c8: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_1405af0a0_DAT_1421a05c8 {
     unsigned char _pad_0[0xD0];
-    unsigned char unkD0[0x8];  // D0  src: SHAPE (embedded object: address only)
+    unsigned char topMenu[0x8];  // D0  src: SHAPE (embedded object: address only); name src: GUESS (low) (field of InterfaceStrings)
 };
 static_assert(sizeof(Struct_1405af0a0_DAT_1421a05c8) == 0xD8, "Struct_1405af0a0_DAT_1421a05c8 layout");
 }
@@ -68,10 +68,10 @@ extern "C" void sub_1405af0a0(void** self) {
     }
     ((void (*)(void*))sub_1405f3ce0)(g_pRequester);
     void* uiCursorEvent = BSInputEventPool_AddMouseEvent(g_BSInputDeviceManager_ctor_ptr, 3, 0,
-                             ((Struct_1405af0a0_DAT_143210e38*)g_UIManager_ctor_pMenuCursorState)->unk04,
-                             ((Struct_1405af0a0_DAT_143210e38*)g_UIManager_ctor_pMenuCursorState)->unk08,
+                             ((Struct_1405af0a0_DAT_143210e38*)g_UIManager_ctor_pMenuCursorState)->cursorX,
+                             ((Struct_1405af0a0_DAT_143210e38*)g_UIManager_ctor_pMenuCursorState)->cursorY,
                              0.0f, 0);
-    UIMessageQueue_AddScaleformEvent(((Struct_1405af0a0_DAT_1421a05c8*)g_pInterfaceStrings)->unkD0, uiCursorEvent);
+    UIMessageQueue_AddScaleformEvent(((Struct_1405af0a0_DAT_1421a05c8*)g_pInterfaceStrings)->topMenu, uiCursorEvent);
     self[8] = vtbl_1418ef260;
     GRefCountImplCore_dtor_f3100(self + 8);
     self[6] = vtbl_1418f02e0;

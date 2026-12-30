@@ -21,7 +21,7 @@ namespace {
 // Struct_140399d40_form: the fields this code uses; src: SHAPE (1 accesses, class not known)
 struct Struct_140399d40_form {
     unsigned char _pad_0[0x30];
-    signed char unk30;  // 30
+    signed char type;  // 30  src: GUESS (low) (field of TESGlobal)
 };
 static_assert(sizeof(Struct_140399d40_form) == 0x31, "Struct_140399d40_form layout");
 }
@@ -30,7 +30,7 @@ namespace {
 // Struct_140399d40_entry: the part of an object this function uses, size is the step of its loop; src: SHAPE (a view, class not known)
 struct Struct_140399d40_entry {
     unsigned char _pad_0[0x8];
-    float unk08;  // 08
+    float globalValue;  // 08  src: GUESS (medium)
     unsigned char _pad_C[0x4];
 };
 static_assert(sizeof(Struct_140399d40_entry) == 0x10, "Struct_140399d40_entry layout");
@@ -207,7 +207,7 @@ extern "C" void sub_140399d40(BSStr* bstr /* src: GUESS (medium) */, Struct_1403
                                     char* entryEnd = (char*)&((Struct_14039a790_unk20_el*)entry)[(uint64_t)count];  // src: GUESS (medium)
                                     for (; (char*)entry != entryEnd; ++entry) {
                                         if (*(void**)entry == (char*)form) {
-                                            float val = entry->unk08;
+                                            float val = entry->globalValue;
                                             BSStr* fmtStr;
                                             if (dot) {
                                                 FixedStr dotStr(dot);
@@ -215,7 +215,7 @@ extern "C" void sub_140399d40(BSStr* bstr /* src: GUESS (medium) */, Struct_1403
                                                 Calendar_GetTimeDateStringForValue(&dotStr, val, fmtStr);
                                             } else {
                                                 fmtStr = (BSStr*)&ctx->resultText;
-                                                const char* fmt = (((Struct_140399d40_form*)form)->unk30 == 'f') ? "%.02f" : "%.0f";
+                                                const char* fmt = (((Struct_140399d40_form*)form)->type == 'f') ? "%.02f" : "%.0f";
                                                 FormatString_27190(fmtStr, fmt, (double)val);
                                             }
                                             repl = fmtStr->data ? fmtStr->data : str_Empty_19;

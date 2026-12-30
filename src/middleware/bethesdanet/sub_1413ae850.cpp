@@ -25,17 +25,17 @@ static_assert(offsetof(Struct_1413ae850_inner, text) == 0x2B0, "Struct_1413ae850
 // Struct_1413ae850_owner: the object whose inner state is at +0x23028; src: SHAPE (class not known)
 struct Struct_1413ae850_owner {
     unsigned char _pad_0[0x23028];
-    Struct_1413ae850_inner* inner;  // 23028
+    Struct_1413ae850_inner* callback;  // 23028  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_1413ae850_owner) == 0x23030, "Struct_1413ae850_owner layout");
-static_assert(offsetof(Struct_1413ae850_owner, inner) == 0x23028, "Struct_1413ae850_owner::inner offset");
+static_assert(offsetof(Struct_1413ae850_owner, callback) == 0x23028, "Struct_1413ae850_owner::inner offset");
 }
 
 // FixedString::Append: appends the text up to its zero terminator; src: GUESS (confidence: high) (named by the messages of the FixedString class)
 extern "C" void FixedString_Append_28a50(void* self /* src: GUESS (high) */, const char* text /* src: GUESS (high) */);  // 141328a50
 
 extern "C" void sub_1413ae850(Struct_1413ae850_owner* owner /* src: GUESS (high) */, const char* message /* src: GUESS (high) */) {
-    Struct_1413ae850_inner* inner = owner->inner;
+    Struct_1413ae850_inner* inner = owner->callback;
     if (inner->text.unk8 != 0)
         return;
     inner->text.unk8 = 0;

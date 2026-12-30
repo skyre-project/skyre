@@ -45,9 +45,9 @@ namespace {
 // Struct_140d9f4a0_v6: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_140d9f4a0_v6 {
     unsigned char _pad_0[0x8];
-    int unk08;  // 08
+    int refCount;  // 08  src: GUESS (medium)
     unsigned char _pad_C[0x2C];
-    unsigned char unk38[0x8];  // 38  src: SHAPE (embedded object: address only)
+    unsigned char colorTransform[0x8];  // 38  src: SHAPE (embedded object: address only); name src: GUESS (medium)
 };
 static_assert(sizeof(Struct_140d9f4a0_v6) == 0x40, "Struct_140d9f4a0_v6 layout");
 }
@@ -55,7 +55,7 @@ static_assert(sizeof(Struct_140d9f4a0_v6) == 0x40, "Struct_140d9f4a0_v6 layout")
 namespace {
 // Struct_140d9f4a0_v5: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
 struct Struct_140d9f4a0_v5 {
-    int unk00;  // 00
+    int refCount;  // 00  src: GUESS (medium)
     unsigned char _pad_4[0x4];
     void* colorTarget;  // 08  src: GUESS (low)
 };
@@ -131,7 +131,7 @@ extern "C" void sub_140d9f4a0(void** fnCall /* src: GUESS (medium) */) {
 
     Struct_140d9f4a0_v6* colorTarget = (Struct_140d9f4a0_v6*)transformSlot->colorTarget;
     if (!colorTarget) {
-        if (--transformSlot->unk00 == 0) {
+        if (--transformSlot->refCount == 0) {
             GMemoryHeap* alloc = GMemory_pGlobalHeap;
             alloc->vtbl->Free(alloc, transformSlot);
         }
@@ -139,11 +139,11 @@ extern "C" void sub_140d9f4a0(void** fnCall /* src: GUESS (medium) */) {
         return;
     }
 
-    ++colorTarget->unk08;
-    ++colorTarget->unk08;
+    ++colorTarget->refCount;
+    ++colorTarget->refCount;
     GRefCountNTSImpl_Release(colorTarget);
 
-    Cxform cx = *(Cxform*)&colorTarget->unk38;
+    Cxform cx = *(Cxform*)&colorTarget->colorTransform;
 
     GASEnvironment* env = (GASEnvironment*)fnCall[6];
     Struct_140d12200* sc = (Struct_140d12200*)(*(int64_t*)&env->StringContext_pContext);

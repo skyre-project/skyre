@@ -10,10 +10,10 @@ namespace {
 struct Struct_141435630_self {
     char* unk00;  // 00
     unsigned char _pad_8[0x21FB0];
-    unsigned char unk21FB8[0x1070];     // 21FB8  src: SHAPE (embedded object: address only)
-    unsigned long long unk23028;        // 23028
-    unsigned long long unk23030;        // 23030
-    unsigned long long unk23038;        // 23038
+    unsigned char jsonWriter[0x1070];     // 21FB8  src: SHAPE (embedded object: address only); name src: GUESS (medium)
+    unsigned long long callback;        // 23028  src: GUESS (medium)
+    unsigned long long callbackDeleter;        // 23030  src: GUESS (medium)
+    unsigned long long error;        // 23038  src: GUESS (low)
 };
 static_assert(sizeof(Struct_141435630_self) == 0x23040, "Struct_141435630_self layout");
 }
@@ -76,12 +76,12 @@ extern "C" void* sub_141435630(void* object /* src: GUESS (low) */, void* out /*
 
     bnet_Request_ctor_d39a0(object, 0x10, str_logout, 1, 0, 1);
     self->unk00 = bnet_HttpRequest_void_t_vftable;
-    JsonWriter_ctor_ffec0((char*)&self->unk21FB8);
-    self->unk23028 = pay[0];
-    self->unk23030 = pay[1];
+    JsonWriter_ctor_ffec0((char*)&self->jsonWriter);
+    self->callback = pay[0];
+    self->callbackDeleter = pay[1];
     pay[0] = 0;
     pay[1] = 0;
-    self->unk23038 = 0;
+    self->error = 0;
     bnet_Request_AddAgentHeader_4a520(self);
     bnet_Request_AddHeader_49740((char*)self, L"Accept", (void**)&jsonType);
     self->unk00 = DAT_141b16378;
@@ -93,12 +93,12 @@ extern "C" void* sub_141435630(void* object /* src: GUESS (low) */, void* out /*
     bnet_Request_AddStandardHeaders(self);
     sub_1413d4070();
     bnet_Request_AddHeader_d4050(self, str_ApplicationJson);
-    JsonWriter_BeginObject((char*)&self->unk21FB8);
+    JsonWriter_BeginObject((char*)&self->jsonWriter);
     void** session = std_shared_ptr_shared_ptr_FromAt18(src, &r2);
     const char* text = bnet_Session_GetText_Locked_08c10((char*)*session);
-    JsonWriter_WriteTextMember(&self->unk21FB8, str_sessionToken, (void*)text);
+    JsonWriter_WriteTextMember(&self->jsonWriter, str_sessionToken, (void*)text);
     ReleaseCB(r2.rc);
-    JsonWriter_EndObject((Q*)&self->unk21FB8);
+    JsonWriter_EndObject((Q*)&self->jsonWriter);
     ReleaseCB(src[4]);
     ReleaseCB(src[2]);
     *(char**)out = bnet_Operation_CounterBase_vftable;

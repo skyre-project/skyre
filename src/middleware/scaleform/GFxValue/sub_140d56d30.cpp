@@ -8,7 +8,7 @@ namespace {
 // Struct_140d56d30_sprite: the fields this code uses; src: SHAPE (1 accesses, class not known)
 struct Struct_140d56d30_sprite {
     unsigned char _pad_0[0xF0];
-    long long unkF0;  // F0
+    long long stringContext;  // F0  src: GUESS (low)
 };
 }
 
@@ -16,7 +16,7 @@ namespace {
 // Struct_140d56d30_v2: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_140d56d30_v2 {
     unsigned char _pad_0[0x18];
-    unsigned char unk18[0x8];  // 18  src: SHAPE (embedded object: address only)
+    unsigned char logBase[0x8];  // 18  src: SHAPE (embedded object: address only); name src: GUESS (medium)
 };
 static_assert(sizeof(Struct_140d56d30_v2) == 0x20, "Struct_140d56d30_v2 layout");
 }
@@ -36,7 +36,7 @@ namespace {
 // Struct_140d56d30_v3: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_140d56d30_v3 {
     unsigned char _pad_0[0x10];
-    void* unk10;  // 10
+    void* namePath;  // 10  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_140d56d30_v3) == 0x18, "Struct_140d56d30_v3 layout");
 }
@@ -58,11 +58,11 @@ extern "C" void sub_140d56d30(char* fnCall /* src: GUESS (high) */) {
             if (!characterHandle) {
                 characterHandle = (Struct_140d56d30_v3*)(GFxASCharacter_CreateCharacterHandle((long long*)sprite));
                 if (!characterHandle)
-                    characterHandle = (Struct_140d56d30_v3*)(((Struct_140d56d30_sprite*)((*(long long (**)(char*))(*(char**)sprite + 0xd8))((char*)sprite)))->unkF0);
+                    characterHandle = (Struct_140d56d30_v3*)(((Struct_140d56d30_sprite*)((*(long long (**)(char*))(*(char**)sprite + 0xd8))((char*)sprite)))->stringContext);
             }
-            char* p = (char*)characterHandle->unk10;
+            char* p = (char*)characterHandle->namePath;
             const char* s = *(const char**)p;
-            GFxLogBase_GFxCharacter_LogScriptWarning(&sprite->unk18, str_removeMovieClipFailedDepthMustBe0, s);
+            GFxLogBase_GFxCharacter_LogScriptWarning(&sprite->logBase, str_removeMovieClipFailedDepthMustBe0, s);
         }
     }
 }

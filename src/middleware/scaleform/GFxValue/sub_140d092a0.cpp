@@ -15,9 +15,9 @@ namespace {
 // Struct_140d092a0_a1: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_140d092a0_a1 {
     unsigned char _pad_0[0x18];
-    void* unk18;                        // 18
+    void* heap;                        // 18  src: GUESS (medium)
     long long unk20;  // +20
-    char* unk28;                        // 28
+    char* pages;                        // 28  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_140d092a0_a1) == 0x30, "Struct_140d092a0_a1 layout");
 }
@@ -26,7 +26,7 @@ namespace {
 // Struct_140d092a0_blk: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_140d092a0_blk {
     unsigned char _pad_0[0x8];
-    char* unk08;                        // 08
+    char* next;                        // 08  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_140d092a0_blk) == 0x10, "Struct_140d092a0_blk layout");
 }
@@ -34,15 +34,15 @@ static_assert(sizeof(Struct_140d092a0_blk) == 0x10, "Struct_140d092a0_blk layout
 
 // locals: src: GUESS (confidence: medium) (named from their use)
 extern "C" long long sub_140d092a0(char* a1) {
-    void* alloc = ((Struct_140d092a0_a1*)a1)->unk18;
+    void* alloc = ((Struct_140d092a0_a1*)a1)->heap;
     char* blk = ((char* (*)(void*, long long, long long, long long))
                      (*(void**)(*(char**)alloc + 0x48)))(alloc, 0x7F0, 0x800, 0);
     long long result = (long long)blk;
     if (blk) {
         unsigned groupEnd = 2;
-        ((Struct_140d092a0_blk*)blk)->unk08 = ((Struct_140d092a0_a1*)a1)->unk28;
+        ((Struct_140d092a0_blk*)blk)->next = ((Struct_140d092a0_a1*)a1)->pages;
         *(char**)blk = a1;
-        ((Struct_140d092a0_a1*)a1)->unk28 = blk;
+        ((Struct_140d092a0_a1*)a1)->pages = blk;
         do {
             unsigned base = groupEnd - 2;
         NODE(0)

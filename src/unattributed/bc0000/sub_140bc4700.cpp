@@ -18,12 +18,12 @@ namespace {
 struct Struct_140bc4700_self {
     Struct_140bc4700_unk00* unk00;  // 00
     unsigned char _pad_8[0x18];
-    void* unk20;  // 20
+    void* cachedResult;  // 20  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_140bc4700_self) == 0x28, "Struct_140bc4700_self layout");
 }
 extern "C" void* sub_140bc4700(Struct_140bc4700_self* self) {
     Opaque_140bc4700_result* result = (Opaque_140bc4700_result*)(*(void* (**)(void*))(self->unk00)->unk48)(self);  // src: GUESS (medium)
-    self->unk20 = result;
+    self->cachedResult = result;
     return result;
 }

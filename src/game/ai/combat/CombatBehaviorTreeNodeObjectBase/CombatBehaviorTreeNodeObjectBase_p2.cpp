@@ -18,7 +18,7 @@ static_assert(sizeof(Struct_1408d0970_entry_unk00) == 0x18, "Struct_1408d0970_en
 namespace {
 // Struct_1408d0970_entry: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_1408d0970_entry {
-    Struct_1408d0970_entry_unk00* unk00;  // 00
+    Struct_1408d0970_entry_unk00* path;  // 00  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_1408d0970_entry) == 0x8, "Struct_1408d0970_entry layout");
 }
@@ -36,8 +36,8 @@ extern "C" __declspec(thread) Opaque_1408d0970_threadSlot* combat_tls6a0;  // TL
 void CombatBehaviorTreeNodeObjectBase::Update_CombatBehaviorSearchWander(CombatBehaviorThread* owner /* src: GUESS (medium) */) {
     SKD_FN(1408d0970);
     Struct_1408d0970_entry* entry = (Struct_1408d0970_entry*)(*(char**)owner + owner->stackPos);  // src: GUESS (medium)
-    CombatPath_Update(entry->unk00);
-    unsigned int typeId = entry->unk00->unk14;  // src: GUESS (high)
+    CombatPath_Update(entry->path);
+    unsigned int typeId = entry->path->unk14;  // src: GUESS (high)
     if (typeId == 5) {
         Opaque_1408d0970_threadSlot* threadSlot = combat_tls6a0;
         CombatBehaviorThread_SetStatus(threadSlot, true);

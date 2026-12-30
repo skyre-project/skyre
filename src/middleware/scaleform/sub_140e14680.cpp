@@ -5,7 +5,7 @@ namespace {
 // Struct_140e14680_next: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_140e14680_next {
     unsigned char _pad_0[0x10];
-    void* unk10;  // 10
+    void* prev;  // 10  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_140e14680_next) == 0x18, "Struct_140e14680_next layout");
 }
@@ -13,9 +13,9 @@ static_assert(sizeof(Struct_140e14680_next) == 0x18, "Struct_140e14680_next layo
 namespace {
 // Struct_140e14680_node: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
 struct Struct_140e14680_node {
-    void* unk00;                        // 00
+    void* event;                        // 00  src: GUESS (medium)
     void* next;                        // 08  src: GUESS (low)
-    void* unk10;                        // 10
+    void* prev;                        // 10  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_140e14680_node) == 0x18, "Struct_140e14680_node layout");
 }
@@ -25,7 +25,7 @@ namespace {
 struct Struct_140e14680_rbx {
     unsigned char _pad_0[0x30];
     void* next;                        // 30  src: GUESS (low)
-    void* unk38;                        // 38
+    void* queueTail;                        // 38  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_140e14680_rbx) == 0x40, "Struct_140e14680_rbx layout");
 }
@@ -41,12 +41,12 @@ extern "C" void sub_140e14680(void** condition /* src: GUESS (low) */) {
         Struct_140e14680_next* next = (Struct_140e14680_next*)node->next;
         if (next) {
             rbx->next = next;
-            next->unk10 = 0;
+            next->prev = 0;
         } else {
             rbx->next = 0;
-            rbx->unk38 = 0;
+            rbx->queueTail = 0;
         }
-        SetEvent(node->unk00);
+        SetEvent(node->event);
     }
     LeaveCriticalSection(rbx);
 }

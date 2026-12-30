@@ -15,7 +15,7 @@ namespace {
 // Struct_140a09810_p: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_140a09810_p {
     unsigned char _pad_0[0x8];
-    void* unk08;  // 08
+    void* typeInfo;  // 08  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_140a09810_p) == 0x10, "Struct_140a09810_p layout");
 }
@@ -24,7 +24,7 @@ namespace {
 // Struct_140a09810_entryHandle: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_140a09810_entryHandle {
     unsigned char _pad_0[0x8];
-    unsigned long long unk08;  // 08
+    unsigned long long name;  // 08  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_140a09810_entryHandle) == 0x10, "Struct_140a09810_entryHandle layout");
 }
@@ -154,8 +154,8 @@ extern "C" unsigned long long* sub_140a09810(unsigned long long* result /* src: 
         void* lookupTable = (*(void* (**)(void*))((char*)*source + 0x168))(source);  // src: GUESS (low)
         void* entryKey = (void*)((BSScript__IObjectHandlePolicy*)lookupTable)->GetHandleForObject(0x16, key);  // src: GUESS (low)
 
-        if (!((BSScript__IVirtualMachine*)source)->FindBoundObject((uint64_t)entryKey, (const char*)(entryHandle->unk08), &rec.p)) {
-            if (!((BSScript__IVirtualMachine*)source)->CreateObject2((void*)&entryHandle->unk08, (void*)&rec.p)) {
+        if (!((BSScript__IVirtualMachine*)source)->FindBoundObject((uint64_t)entryKey, (const char*)(entryHandle->name), &rec.p)) {
+            if (!((BSScript__IVirtualMachine*)source)->CreateObject2((void*)&entryHandle->name, (void*)&rec.p)) {
                 goto finish_rec;
             }
             if (!rec.p) {
@@ -166,7 +166,7 @@ extern "C" unsigned long long* sub_140a09810(unsigned long long* result /* src: 
             unsigned int typeIndex = 0;  // src: GUESS (low)
             {
                 RefPtr refHolder;
-                RefObj* r = (RefObj*)((Struct_140a09810_p*)rec.p)->unk08;
+                RefObj* r = (RefObj*)((Struct_140a09810_p*)rec.p)->typeInfo;
                 if (r) {
                     _InterlockedIncrement(&r->rc);
                     refHolder.p = r;

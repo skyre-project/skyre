@@ -44,7 +44,7 @@ static_assert(sizeof(Struct_1407b7fa0_newNode) == 0x10, "Struct_1407b7fa0_newNod
 namespace {
 // Struct_1407b7fa0_node: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
 struct Struct_1407b7fa0_node {
-    long long unk00;                    // 00
+    long long crime;                    // 00  src: GUESS (medium)
     long long next;                    // 08  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_1407b7fa0_node) == 0x10, "Struct_1407b7fa0_node layout");
@@ -208,9 +208,9 @@ long long AlarmPackage::Copy(void* other /* src: GUESS (medium) */) {
     AlarmPackage* castResult = (AlarmPackage*)RTDynamicCast_a97da(other, 0, TESForm_TypeDescriptor, AlarmPackage_TypeDescriptor, 0);  // src: GUESS (medium)
     if (castResult) {
         Struct_1407b7fa0_node* node = (Struct_1407b7fa0_node*)&castResult->crimes;  // src: GUESS (medium)
-        if (node && node->unk00) {
+        if (node && node->crime) {
             do {
-                result = node->unk00;
+                result = node->crime;
                 if (!result)
                     break;
                 if (this->crimes) {
@@ -226,7 +226,7 @@ long long AlarmPackage::Copy(void* other /* src: GUESS (medium) */) {
                     }
                     newNode->crimesNext = (unsigned long long)this->crimesNext;
                     *(void**)&this->crimesNext = newNode;
-                    result = node->unk00;
+                    result = node->crime;
                 }
                 this->crimes = result;
                 node = (Struct_1407b7fa0_node*)node->next;

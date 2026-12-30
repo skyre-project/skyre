@@ -6,8 +6,8 @@ namespace {
 // Struct_141283e30_a1: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_141283e30_a1 {
     unsigned char _pad_0[0x8];
-    void* unk08;                        // 08
-    void* unk10;                        // 10
+    void* target;                        // 08  src: GUESS (medium)
+    void* controlBlock;                        // 10  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_141283e30_a1) == 0x18, "Struct_141283e30_a1 layout");
 }
@@ -35,15 +35,15 @@ struct Tmp {
 }
 
 extern "C" void** sub_141283e30(Struct_141283e30_a1* self /* src: GUESS (medium) */, void** out /* src: GUESS (medium) */, void* buffer /* src: GUESS (medium) */, unsigned long long room /* src: GUESS (medium) */) {
-    Ctrl* c = (Ctrl*)self->unk10;
+    Ctrl* c = (Ctrl*)self->controlBlock;
     if (c) {
         _InterlockedIncrement(&c->use);
-        c = (Ctrl*)self->unk10;
+        c = (Ctrl*)self->controlBlock;
     }
     // retail re-reads the control block from the by-value pair on the stack ([rsp+0x30]) AFTER the call:
     // sub_14127f480 takes the pair by value and may move it out (null it), so releasing the local copy taken
     // before the call double-released the control block.
-    Pair src = {self->unk08, c};
+    Pair src = {self->target, c};
     {
         Tmp t;
         void** copyableCallable = (void**)bnet_std_detail_FunctionImpl_Copyable_CopyableCallable_ctor(&t, &src, buffer, room);

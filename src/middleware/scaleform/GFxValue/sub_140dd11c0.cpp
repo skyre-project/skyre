@@ -9,9 +9,9 @@
 namespace {
 // Struct_140dd11c0_obj: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
 struct Struct_140dd11c0_obj {
-    long long unk00;  // 00
+    long long chars;  // 00  src: GUESS (medium)
     unsigned char _pad_8[0x8];
-    int unk10;  // 10
+    int refCount;  // 10  src: GUESS (medium)
     unsigned char _pad_14[0x4];
 };
 static_assert(sizeof(Struct_140dd11c0_obj) == 0x18, "Struct_140dd11c0_obj layout");
@@ -37,8 +37,8 @@ extern "C" void sub_140dd11c0(GASFnCall* fnCall) {
             long long compositionText;
             GASValue_ToStringImpl(argumentSlot, &compositionText, reloadedEnvironment, -1, managerResult);
             Struct_140dd11c0_obj* obj = (Struct_140dd11c0_obj*)compositionText;
-            managerResult = (*(unsigned char (**)(void*, long long))(*(char**)manager + 0x78))(manager, obj->unk00);
-            if (--obj->unk10 == 0)
+            managerResult = (*(unsigned char (**)(void*, long long))(*(char**)manager + 0x78))(manager, obj->chars);
+            if (--obj->refCount == 0)
                 GASStringNode_ReleaseNode((Obj*)obj);
         }
         GASValue* result = fnCall->Result;

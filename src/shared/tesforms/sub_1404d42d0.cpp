@@ -25,8 +25,8 @@ namespace {
 // Struct_1404d42d0_childRef: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_1404d42d0_childRef {
     unsigned char _pad_0[0x28];
-    unsigned char unk28[0x8];           // 28  src: SHAPE (embedded object: address only)
-    int unk30;                          // 30
+    unsigned char navmesh[0x8];           // 28  src: SHAPE (embedded object: address only); name src: GUESS (medium)
+    int refCount;                          // 30  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_1404d42d0_childRef) == 0x34, "Struct_1404d42d0_childRef layout");
 }
@@ -39,7 +39,7 @@ namespace {
 // Struct_1404d42d0_navList: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_1404d42d0_navList {
     unsigned char _pad_0[0x10];
-    unsigned int unk10;  // 10
+    unsigned int count;  // 10  src: GUESS (medium)
     unsigned char _pad_14[0x4];
 };
 static_assert(sizeof(Struct_1404d42d0_navList) == 0x18, "Struct_1404d42d0_navList layout");
@@ -94,14 +94,14 @@ extern "C" char sub_1404d42d0(Struct_1404cdfb0* actorHandle /* src: GUESS (mediu
             do {
                 Struct_1404d42d0_navList* navList = (Struct_1404d42d0_navList*)TESObjectCELL_GetNavMeshArray((TESObjectCELL*)*navIt);  // src: GUESS (medium)
                 if (navList) {
-                    for (unsigned i = 0; i < navList->unk10; ++i) {  // src: GUESS (high)
+                    for (unsigned i = 0; i < navList->count; ++i) {  // src: GUESS (high)
                         Opaque_1404d42d0_tmpRef* tmpRef;  // src: GUESS (medium)
                         Struct_1404d42d0_childRef* childRef = (Struct_1404d42d0_childRef*)*NavMeshArray_GetNavMeshByIndex((char*)navList, (void**)&tmpRef, i);  // src: GUESS (medium)
                         if (childRef)
-                            _InterlockedIncrement((volatile long*)&childRef->unk30);
+                            _InterlockedIncrement((volatile long*)&childRef->refCount);
                         if (tmpRef)
                             relObj((char*)tmpRef);
-                        if (BSNavmesh_GetBounds((BSNavmesh*)&childRef->unk28, boxMin, boxMax)) {
+                        if (BSNavmesh_GetBounds((BSNavmesh*)&childRef->navmesh, boxMin, boxMax)) {
                             if (!((((TESForm*)childRef)->formFlags >> 5) & 1)) {
                                 boxMax[2] = boxMax[2] + 128.0f;
                                 Struct_1404d3fc0* actor = (Struct_1404d3fc0*)actorHandle->obstacle;  // src: GUESS (medium)
@@ -114,7 +114,7 @@ extern "C" char sub_1404d42d0(Struct_1404cdfb0* actorHandle /* src: GUESS (mediu
                                     allocFunc.vtbl = vtbl_1417e1408;
                                     if (slot != 0xFFFFFFFFu) {
                                         ((char**)scrap->data)[slot] = (char*)childRef;
-                                        _InterlockedIncrement((volatile long*)&childRef->unk30);
+                                        _InterlockedIncrement((volatile long*)&childRef->refCount);
                                     }
                                 }
                             }

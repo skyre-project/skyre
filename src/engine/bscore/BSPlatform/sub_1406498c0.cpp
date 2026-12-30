@@ -18,7 +18,7 @@ namespace {
 // Struct_1406498c0_recordBegin: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_1406498c0_recordBegin {
     unsigned char _pad_0[0x105];
-    unsigned char unk105[0x3];  // 105  src: SHAPE (embedded object: address only)
+    unsigned char isEnabled[0x3];  // 105  src: SHAPE (embedded object: address only); name src: GUESS (low)
 };
 static_assert(sizeof(Struct_1406498c0_recordBegin) == 0x108, "Struct_1406498c0_recordBegin layout");
 }
@@ -84,7 +84,7 @@ extern "C" void sub_1406498c0(Struct_140648d70* self /* src: GUESS (medium) */, 
         Struct_1406498c0_recordBegin* recordBegin = (Struct_1406498c0_recordBegin*)list->recordBegin;  // src: GUESS (medium)
         char* recordEnd = (char*)((Struct_1406498c0_recordBegin_el*)recordBegin)[recordCount].unk00;  // src: GUESS (medium)
         if ((char*)recordBegin != recordEnd) {
-            Struct_1406498c0_rec* rec = (Struct_1406498c0_rec*)&recordBegin->unk105;  // src: GUESS (medium)
+            Struct_1406498c0_rec* rec = (Struct_1406498c0_rec*)&recordBegin->isEnabled;  // src: GUESS (medium)
             while (true) {
                 unsigned char isEnabled = (*(uint64_t*)rec->unk193 > 0) ? *(unsigned char*)rec : *(unsigned char*)((char*)rec - 1);  // src: GUESS (low)
                 if (isEnabled) {

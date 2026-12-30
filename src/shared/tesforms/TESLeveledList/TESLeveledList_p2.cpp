@@ -72,9 +72,9 @@ namespace {
 // Struct_1401e8d20_item: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_1401e8d20_item {
     unsigned char _pad_0[0x1A];
-    char unk1A;  // 1A
+    char formType;  // 1A  src: GUESS (medium)
     unsigned char _pad_1B[0x15];
-    unsigned char unk30[0x8];  // 30  src: SHAPE (embedded object: address only)
+    unsigned char leveledList[0x8];  // 30  src: SHAPE (embedded object: address only); name src: GUESS (medium)
 };
 static_assert(sizeof(Struct_1401e8d20_item) == 0x38, "Struct_1401e8d20_item layout");
 }
@@ -560,9 +560,9 @@ void TESLeveledList::CalculateCurrentForm(unsigned short level, long long* out_i
                 short entryCount = ((Struct_TESLeveledList_entries_unk00_el*)tbl)[pickIndex].unk08;
                 long long aux = ((Struct_TESLeveledList_entries_unk00_el*)tbl)[pickIndex].unk10;
                 unsigned char bt;
-                if (item != 0 && (bt = item->unk1A - 0x2c, bt < 0x27) &&
-                    ((0x4000000201ULL >> ((unsigned long long)bt & 0x3f) & 1) != 0) && ((&item->unk30) != nullptr && recurse != 0)) {
-                    TESLeveledList* sub = (TESLeveledList*)&item->unk30;
+                if (item != 0 && (bt = item->formType - 0x2c, bt < 0x27) &&
+                    ((0x4000000201ULL >> ((unsigned long long)bt & 0x3f) & 1) != 0) && ((&item->leveledList) != nullptr && recurse != 0)) {
+                    TESLeveledList* sub = (TESLeveledList*)&item->leveledList;
                     item = 0;
                     short nestedCount = 0;
                     long long aux2 = 0;

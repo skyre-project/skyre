@@ -8,10 +8,10 @@ namespace {
 // Struct_140aece40_v2: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
 struct Struct_140aece40_v2 {
     unsigned char _pad_0[0x4];
-    int unk04;  // 04
+    int trackCount;  // 04  src: GUESS (medium)
     unsigned char _pad_8[0x2A];
-    short unk32;                        // 32
-    short unk34;                        // 34
+    short transformCount;                        // 32  src: GUESS (medium)
+    short dataOffset;                        // 34  src: GUESS (medium)
     unsigned char _pad_36[0x2];
 };
 static_assert(sizeof(Struct_140aece40_v2) == 0x38, "Struct_140aece40_v2 layout");
@@ -32,11 +32,11 @@ struct Span {
 extern "C" __int64 sub_140aece40(__int64* output /* src: GUESS (medium) */, __int64 referencePose /* src: GUESS (medium) */) {
     Struct_140aece40_v2* track = (Struct_140aece40_v2*)*output;
     int unk32;
-    if (track->unk04 > 2)
-        unk32 = track->unk32;
+    if (track->trackCount > 2)
+        unk32 = track->transformCount;
     else
         unk32 = 0;
-    __int64 transforms = (__int64)track + track->unk34;
+    __int64 transforms = (__int64)track + track->dataOffset;
     Span s;
     s.v14 = unk32 + 1;
     int numWords = (s.v14 + 0x1f) >> 5;

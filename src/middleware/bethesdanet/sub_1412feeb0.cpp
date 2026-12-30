@@ -6,9 +6,9 @@ namespace {
 // Struct_1412feeb0_a1: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_1412feeb0_a1 {
     unsigned char _pad_0[0xB7C0];
-    char* unkB7C0;  // B7C0
+    char* waiter;  // B7C0  src: GUESS (medium)
     unsigned char _pad_B7C8[0x198];
-    unsigned int unkB960;  // B960
+    unsigned int state;  // B960  src: GUESS (medium)
     unsigned char _pad_B964[0x4];
 };
 static_assert(sizeof(Struct_1412feeb0_a1) == 0xB968, "Struct_1412feeb0_a1 layout");
@@ -30,8 +30,8 @@ extern "C" long long sub_1412feeb0(Struct_1412feeb0_a1* self /* src: GUESS (medi
             bnet_ReportLog_bdk_engine_state(0, "BDK Terminating User Processors");
     }
     bnet_Network_Update((char*)self);
-    long long result = (*(long long (**)(char*))(self->unkB7C0 + 0x30))((char*)&self->unkB7C0);
+    long long result = (*(long long (**)(char*))(self->waiter + 0x30))((char*)&self->waiter);
     if ((char)result)
-        self->unkB960 = 3;
+        self->state = 3;
     return result;
 }

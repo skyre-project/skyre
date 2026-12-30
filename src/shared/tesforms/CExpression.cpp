@@ -25,15 +25,15 @@ namespace {
 // Struct_14032e580_src: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_14032e580_src {
     unsigned char _pad_0[0x1];
-    unsigned char unk01[0x2];           // 01  src: SHAPE (embedded object: address only)
-    unsigned char unk03[0x5];           // 03  src: SHAPE (embedded object: address only)
+    unsigned char opcodeWord[0x2];           // 01  src: SHAPE (embedded object: address only); name src: GUESS (low)
+    unsigned char payloadLength[0x5];           // 03  src: SHAPE (embedded object: address only); name src: GUESS (low)
 };
 static_assert(sizeof(Struct_14032e580_src) == 0x8, "Struct_14032e580_src layout");
 }
 namespace {
 // Struct_14032e580_cursor: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_14032e580_cursor {
-    void* unk00;  // 00
+    void* currentPosition;  // 00  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_14032e580_cursor) == 0x8, "Struct_14032e580_cursor layout");
 }
@@ -216,7 +216,7 @@ __int64 CExpression::GetNextToken(void* cursor__p, char* outBuf /* src: GUESS (m
     char* prev;  // src: GUESS (low)
     char q;  // src: GUESS (low)
 
-    src = (char*)cursor->unk00;
+    src = (char*)cursor->currentPosition;
     *outCount = 0x10;
     outStart = (unsigned)(uintptr_t)outBuf;
     out = outBuf;
@@ -237,11 +237,11 @@ __int64 CExpression::GetNextToken(void* cursor__p, char* outBuf /* src: GUESS (m
     if (!c)
         goto done;
     for (;;) {
-        next16 = *(unsigned short*)((Struct_14032e580_src*)src)->unk01;
+        next16 = *(unsigned short*)((Struct_14032e580_src*)src)->opcodeWord;
         nextPtr = src + 1;
         if (c == 0x58) {
             if ((unsigned short)(next16 - 0x1000) <= 0x2e0u || (unsigned short)(next16 - 0x100) <= 0x1c0u) {
-                len = (short)(*(unsigned short*)((Struct_14032e580_src*)src)->unk03 + 5);
+                len = (short)(*(unsigned short*)((Struct_14032e580_src*)src)->payloadLength + 5);
                 crt_memcpy(out, src, len);
                 out += len;
                 src += len;
@@ -367,7 +367,7 @@ __int64 CExpression::GetNextToken(void* cursor__p, char* outBuf /* src: GUESS (m
     ++src;
 done:
     *out = 0;
-    cursor->unk00 = src;
+    cursor->currentPosition = src;
     return (unsigned)(uintptr_t)out - outStart;
 }
 

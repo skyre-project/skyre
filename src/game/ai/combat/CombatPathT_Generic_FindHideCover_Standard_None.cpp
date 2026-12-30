@@ -23,7 +23,7 @@ namespace {
 // Struct_1408a4f60_srcRequest_2: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_1408a4f60_srcRequest_2 {
     unsigned char _pad_0[0x120];
-    unsigned char unk120[0x8];  // 120  src: SHAPE (embedded object: address only)
+    unsigned char searchPolicy[0x8];  // 120  src: SHAPE (embedded object: address only); name src: GUESS (medium)
 };
 static_assert(sizeof(Struct_1408a4f60_srcRequest_2) == 0x128, "Struct_1408a4f60_srcRequest_2 layout");
 }
@@ -58,10 +58,10 @@ static_assert(sizeof(Struct_1408a4f60_srcRequest) == 0x120, "Struct_1408a4f60_sr
 namespace {
 // Struct_1408a4e60_generic: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_1408a4e60_generic {
-    void* unk00;                        // 00
-    unsigned char unk08[0x110];         // 08  src: SHAPE (embedded object: address only)
+    void* _refCount;                        // 00  src: GUESS (low) (field of CombatPathingRequestGeneric)
+    unsigned char refCount[0x110];         // 08  src: SHAPE (embedded object: address only); name src: GUESS (medium)
     void* ref;                       // 118  src: GUESS (low)
-    unsigned char unk120[0x8];          // 120  src: SHAPE (embedded object: address only)
+    unsigned char searchPolicy[0x8];          // 120  src: SHAPE (embedded object: address only); name src: GUESS (medium)
 };
 static_assert(sizeof(Struct_1408a4e60_generic) == 0x128, "Struct_1408a4e60_generic layout");
 }
@@ -69,10 +69,10 @@ static_assert(sizeof(Struct_1408a4e60_generic) == 0x128, "Struct_1408a4e60_gener
 namespace {
 // Struct_1408a4f60_clone: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_1408a4f60_clone {
-    void* unk00;                        // 00
-    unsigned char unk08[0x110];         // 08  src: SHAPE (embedded object: address only)
+    void* _refCount;                        // 00  src: GUESS (low) (field of CombatPathingRequestGeneric)
+    unsigned char refCount[0x110];         // 08  src: SHAPE (embedded object: address only); name src: GUESS (medium)
     void* ref;                       // 118  src: GUESS (low)
-    unsigned char unk120[0x8];          // 120  src: SHAPE (embedded object: address only)
+    unsigned char searchPolicy[0x8];          // 120  src: SHAPE (embedded object: address only); name src: GUESS (medium)
 };
 static_assert(sizeof(Struct_1408a4f60_clone) == 0x128, "Struct_1408a4f60_clone layout");
 }
@@ -247,13 +247,13 @@ void* CombatPathT_Generic_FindHideCover_Standard_None::CreateFindHideCoverReques
     generic = (Struct_1408a4e60_generic*)MemoryManager_Allocate_size_align_aligned(&MemoryManager_Instance_cbuffer, 0x130, 0, 0);  // src: GUESS (low)
     if (generic) {
         CombatPathingRequest_ctor_e4d90((void**)generic);  // src: GUESS (low)
-        generic->unk00 = CombatPathingRequestGeneric_CombatPathingRequestGeneric_CombatPathingGoalPolicyFindHideCover_C_vftable;
+        generic->_refCount = CombatPathingRequestGeneric_CombatPathingRequestGeneric_CombatPathingGoalPolicyFindHideCover_C_vftable;
         generic->ref = *(void**)&this->unk40;
         NiRefObject* ref = (NiRefObject*)*(void**)&this->unk40;  // src: GUESS (low)
         if (ref)
             _InterlockedIncrement((volatile long*)&ref->_refCount);
         generic->ref = ref;
-        _mm_storeu_si128((__m128i*)&generic->unk120, _mm_loadu_si128((__m128i*)((Struct_1408a4ae0_this*)this)->unk48));
+        _mm_storeu_si128((__m128i*)&generic->searchPolicy, _mm_loadu_si128((__m128i*)((Struct_1408a4ae0_this*)this)->unk48));
     } else {
         generic = 0;
     }
@@ -263,7 +263,7 @@ void* CombatPathT_Generic_FindHideCover_Standard_None::CreateFindHideCoverReques
         if ((char*)generic == old)
             return this->request;
         if (generic)
-            _InterlockedIncrement((volatile long*)&generic->unk08);
+            _InterlockedIncrement((volatile long*)&generic->refCount);
         this->request = generic;
         if (!old)
             return generic;  // src: GUESS (low)
@@ -285,13 +285,13 @@ void* CombatPathT_Generic_FindHideCover_Standard_None::CloneCombatPathingRequest
         Struct_1408a4f60_srcRequest* srcRequest = (Struct_1408a4f60_srcRequest*)this->request;  // src: GUESS (medium)
         newRequest->Construct_140887c50((CombatPathingRequest*)srcRequest);
         // Install the clone's vtable, then copy the shared-ref pointer and bump its refcount.
-        clone->unk00 = CombatPathingRequestGeneric_CombatPathingRequestGeneric_CombatPathingGoalPolicyFindHideCover_C_vftable;
+        clone->_refCount = CombatPathingRequestGeneric_CombatPathingRequestGeneric_CombatPathingGoalPolicyFindHideCover_C_vftable;
         clone->ref = srcRequest->ref;
         char* srcRef = (char*)srcRequest->ref;  // src: GUESS (low)
         if (srcRef)
             _InterlockedIncrement((volatile long*)(srcRef + 8));
         clone->ref = srcRef;
-        _mm_storeu_si128((__m128i*)&clone->unk120, _mm_loadu_si128((__m128i*)((Struct_1408a4f60_srcRequest_2*)srcRequest)->unk120));
+        _mm_storeu_si128((__m128i*)&clone->searchPolicy, _mm_loadu_si128((__m128i*)((Struct_1408a4f60_srcRequest_2*)srcRequest)->searchPolicy));
     } else {
         clone = 0;
     }
@@ -300,7 +300,7 @@ void* CombatPathT_Generic_FindHideCover_Standard_None::CloneCombatPathingRequest
         return this->request;
     // The slot takes its own reference to the new request.
     if (clone)
-        _InterlockedIncrement((volatile long*)&clone->unk08);
+        _InterlockedIncrement((volatile long*)&clone->refCount);
     this->request = clone;
     if (!oldRequest)
         return clone;  // src: GUESS (low)

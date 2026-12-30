@@ -666,7 +666,7 @@ namespace {
 // Struct_14078aad0_obj_2: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_14078aad0_obj_2 {
     unsigned char _pad_0[0x28];
-    unsigned char unk28[0x8];  // 28  src: SHAPE (embedded object: address only)
+    unsigned char handleRefCount[0x8];  // 28  src: SHAPE (embedded object: address only); name src: GUESS (medium)
 };
 static_assert(sizeof(Struct_14078aad0_obj_2) == 0x30, "Struct_14078aad0_obj_2 layout");
 }
@@ -674,9 +674,9 @@ namespace {
 // Struct_14078aad0_obj: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_14078aad0_obj {
     unsigned char _pad_0[0x54];
-    float unk54;                        // 54
-    float unk58;                        // 58
-    float unk5C;                        // 5C
+    float positionX;                        // 54  src: GUESS (medium)
+    float positionY;                        // 58  src: GUESS (medium)
+    float positionZ;                        // 5C  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_14078aad0_obj) == 0x60, "Struct_14078aad0_obj layout");
 }
@@ -2051,9 +2051,9 @@ void TESObjectREFR::CollectNearbyRefs(float* pos /* src: GUESS (medium) */, floa
         BSPointerHandleManagerInterface_GetSmartPointer_676c0(&handles[i], &ref.p);
         Struct_14078aad0_obj* obj = (Struct_14078aad0_obj*)ref.p;  // src: GUESS (high)
         if (obj) {
-            float dz = obj->unk5C - pos[2];  // src: GUESS (medium)
-            float dy = obj->unk58 - pos[1];  // src: GUESS (medium)
-            float dx = obj->unk54 - pos[0];  // src: GUESS (medium)
+            float dz = obj->positionZ - pos[2];  // src: GUESS (medium)
+            float dy = obj->positionY - pos[1];  // src: GUESS (medium)
+            float dx = obj->positionX - pos[0];  // src: GUESS (medium)
             float distSq = dx * dx + dy * dy;  // src: GUESS (medium)
             if (!ignoreZ)
                 distSq += dz * dz;
@@ -2064,7 +2064,7 @@ void TESObjectREFR::CollectNearbyRefs(float* pos /* src: GUESS (medium) */, floa
                 if (idx != 0xFFFFFFFF) {
                     char** data = arr->data;  // src: GUESS (high)
                     data[idx] = (char*)obj;
-                    _InterlockedIncrement((volatile long*)((Struct_14078aad0_obj_2*)obj)->unk28);
+                    _InterlockedIncrement((volatile long*)((Struct_14078aad0_obj_2*)obj)->handleRefCount);
                     obj = (Struct_14078aad0_obj*)ref.p;
                     data[idx] = (char*)obj;
                 }

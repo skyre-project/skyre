@@ -14,9 +14,9 @@ static_assert(offsetof(Struct_14143fe80_object, unk2C0) == 0x2C0, "Struct_14143f
 // Struct_14143fe80_owner: the part of the owner this function reads; src: SHAPE (unk<offset>)
 struct Struct_14143fe80_owner {
     unsigned char _pad_0[0x23028];
-    Struct_14143fe80_object* unk23028;  // 23028  held object, may be null
+    Struct_14143fe80_object* callback;  // 23028  held object, may be null  src: GUESS (medium)
 };
-static_assert(offsetof(Struct_14143fe80_owner, unk23028) == 0x23028, "Struct_14143fe80_owner object offset");
+static_assert(offsetof(Struct_14143fe80_owner, callback) == 0x23028, "Struct_14143fe80_owner object offset");
 static_assert(sizeof(Struct_14143fe80_owner) == 0x23030, "Struct_14143fe80_owner layout");
 }
 
@@ -24,7 +24,7 @@ static_assert(sizeof(Struct_14143fe80_owner) == 0x23030, "Struct_14143fe80_owner
 extern "C" const char* bnet_Request_GetDefaultErrorMessage(Struct_14143fe80_owner* self);  // 1413d67b0
 
 extern "C" const char* sub_14143fe80(Struct_14143fe80_owner* self /* src: GUESS (high) */) {
-    Struct_14143fe80_object* object = self->unk23028;
+    Struct_14143fe80_object* object = self->callback;
     if (object)
         return &object->unk2C0;
     return bnet_Request_GetDefaultErrorMessage(self);

@@ -14,10 +14,10 @@
 namespace {
 // Struct_141244d20_request: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
 struct Struct_141244d20_request {
-    int unk00;  // 00
+    int capacity;  // 00  src: GUESS (medium)
     unsigned char _pad_4[0x4];
-    void* unk08;                        // 08
-    int unk10;                          // 10
+    void* entries;                        // 08  src: GUESS (medium)
+    int count;                          // 10  src: GUESS (medium)
     unsigned char _pad_14[0x4];
 };
 static_assert(sizeof(Struct_141244d20_request) == 0x18, "Struct_141244d20_request layout");
@@ -45,9 +45,9 @@ namespace {
 // Struct_1412450e0_list: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
 // field names: those of MovementActorAvoidanceParameters at the same offsets
 struct Struct_1412450e0_list {
-    int unk00;  // 00
+    int capacity;  // 00  src: GUESS (medium)
     unsigned char _pad_4[0x4];
-    void* unk08;                        // 08
+    void* entries;                        // 08  src: GUESS (medium)
     unsigned int count;                 // 10  src: GUESS (low)
     unsigned char _pad_14[0x4];
     unsigned int flags;  // 18
@@ -73,13 +73,13 @@ unsigned* MovementActorAvoidanceParameters::Construct_141244cf0() {
 void MovementActorAvoidanceParameters::Destruct_141244d20() {
     SKD_FN(141244d20);
     Struct_141244d20_request* request /* src: GUESS (medium) */ = (Struct_141244d20_request*)this;
-    char* record = (char*)&request->unk08;  // src: GUESS (medium)
-    if (request->unk00 >= 0)  // sign of first dword selects inline vs. pointed-to record
-        record = (char*)request->unk08;
+    char* record = (char*)&request->entries;  // src: GUESS (medium)
+    if (request->capacity >= 0)  // sign of first dword selects inline vs. pointed-to record
+        record = (char*)request->entries;
     try {
         if (record) {
             BSTSmallArrayHeapAllocatorCore_Deallocate(request);
-            request->unk10 = 0;
+            request->count = 0;
         }
         ((void (*)())BSTArrayBase_dtor_e0ca0)();
     } catch (...) {
@@ -183,9 +183,9 @@ __int64 MovementActorAvoidanceParameters::WriteUInt32Array(PathingStreamSaveGame
         u64 remaining = count;  // src: GUESS (medium)
         unsigned long long offset = 0;  // src: GUESS (medium)
         do {
-            char* data = (char*)&list->unk08;  // src: GUESS (medium)
-            if (list->unk00 >= 0)
-                data = (char*)list->unk08;
+            char* data = (char*)&list->entries;  // src: GUESS (medium)
+            if (list->capacity >= 0)
+                data = (char*)list->entries;
             ((void (*)(void*, unsigned int))(*(PathingStreamSaveGame_vtbl**)(target))->DoWriteNumericID)(target, *(unsigned int*)(data + offset));
             offset += 4;
             remaining--;

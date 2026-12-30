@@ -12,7 +12,7 @@ namespace {
 // Struct_140a52dc0_p: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_140a52dc0_p {
     unsigned char _pad_0[0x8];
-    void* unk08;  // 08
+    void* typeInfo;  // 08  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_140a52dc0_p) == 0x10, "Struct_140a52dc0_p layout");
 }
@@ -21,7 +21,7 @@ namespace {
 // Struct_140a52dc0_p_2: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_140a52dc0_p_2 {
     unsigned char _pad_0[0x8];
-    unsigned char unk08[0x8];  // 08  src: SHAPE (embedded object: address only)
+    unsigned char name[0x8];  // 08  src: SHAPE (embedded object: address only); name src: GUESS (medium)
 };
 static_assert(sizeof(Struct_140a52dc0_p_2) == 0x10, "Struct_140a52dc0_p_2 layout");
 }
@@ -30,7 +30,7 @@ namespace {
 // Struct_140a52dc0_bindTarget: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_140a52dc0_bindTarget {
     unsigned char _pad_0[0x8];
-    unsigned long long unk08;  // 08
+    unsigned long long name;  // 08  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_140a52dc0_bindTarget) == 0x10, "Struct_140a52dc0_bindTarget layout");
 }
@@ -146,15 +146,15 @@ extern "C" OutVal* sub_140a52dc0(OutVal* out /* src: GUESS (high) */,
     char* handleMgr = (*(char* (**)(char*))(*(uint64_t*)vm + 0x168))(vm);  // src: GUESS (medium)
     uint64_t hnd = (*(uint64_t (**)(char*, uint32_t, void*))(*(uint64_t*)handleMgr + 0x20))(handleMgr, 0x2D, objHandle);  // src: GUESS (medium)
     bool found = (*(bool (**)(char*, uint64_t, uint64_t, Rec**))(*(uint64_t*)vm + 0xE0))(
-        vm, hnd, bindTarget->unk08, &boundRec.p);
+        vm, hnd, bindTarget->name, &boundRec.p);
 
-    if (found || (*(bool (**)(char*, uint64_t, Rec**))(*(uint64_t*)vm + 0xA8))(vm, (uint64_t)&bindTarget->unk08, &boundRec.p)) {
+    if (found || (*(bool (**)(char*, uint64_t, Rec**))(*(uint64_t*)vm + 0xA8))(vm, (uint64_t)&bindTarget->name, &boundRec.p)) {
         if (!found && boundRec.p) {
             char* innerMgr = (*(char* (**)(char*))(*(uint64_t*)vm + 0x168))(vm);  // src: GUESS (medium)
             uint32_t tmpId = 0;  // src: GUESS (low)
-            RefObj38* refObj = (RefObj38*)((Struct_140a52dc0_p*)boundRec.p)->unk08;  // src: GUESS (medium)
+            RefObj38* refObj = (RefObj38*)((Struct_140a52dc0_p*)boundRec.p)->typeInfo;  // src: GUESS (medium)
             Ptr36 refHold(refObj);  // src: GUESS (medium)
-            if ((*(bool (**)(char*, char*, uint32_t*))(*(uint64_t*)vm + 0x68))(vm, (char*)((Struct_140a52dc0_p_2*)refHold.p)->unk08, &tmpId)) {
+            if ((*(bool (**)(char*, char*, uint32_t*))(*(uint64_t*)vm + 0x68))(vm, (char*)((Struct_140a52dc0_p_2*)refHold.p)->name, &tmpId)) {
                 void* ownerObj = (*(void* (**)(char*, uint32_t, void*))(*(uint64_t*)innerMgr + 0x20))(innerMgr, 0x2D, objHandle);  // src: GUESS (medium)
                 if ((*(bool (**)(char*, uint32_t, void*))(*(uint64_t*)innerMgr + 8))(innerMgr, tmpId, ownerObj) ||
                     ownerObj == (*(void* (**)(char*))(*(uint64_t*)innerMgr + 0x18))(innerMgr)) {

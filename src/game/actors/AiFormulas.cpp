@@ -233,7 +233,7 @@ struct Struct_14041d570_arr_data_a_e0 {
 static_assert(sizeof(Struct_14041d570_arr_data_a_e0) == 0x18, "Struct_14041d570_arr_data_a_e0 layout");
 // Struct_14041d570_arr_data_a: the arrays this code reads in it (one element each, the length is not known); src: SHAPE (class not known)
 struct Struct_14041d570_arr_data_a {
-    Struct_14041d570_arr_data_a_e0 unk00[1];  // 00
+    Struct_14041d570_arr_data_a_e0 records[1];  // 00  src: GUESS (medium)
 };
 }
 
@@ -265,7 +265,7 @@ float AiFormulas::GetFollowRadiusFudgeForMultipleFollowers(Actor* self, float* r
                     BSPointerHandleManagerInterface_GetSmartPointer_676c0(entry, &handle);
                     TESObjectREFR* ref = (TESObjectREFR*)(handle.p);  // src: GUESS (medium)
                     if (ref) {
-                        Struct_14041d570_rec* rec = (Struct_14041d570_rec*)ARRAY_ELEMENT(Struct_14041d570_arr_data_a_e0, ((Struct_14041d570_arr_data_a*)arr.data)->unk00, filled)->unk00;  // src: GUESS (medium)
+                        Struct_14041d570_rec* rec = (Struct_14041d570_rec*)ARRAY_ELEMENT(Struct_14041d570_arr_data_a_e0, ((Struct_14041d570_arr_data_a*)arr.data)->records, filled)->unk00;  // src: GUESS (medium)
                         rec->follower = ref;
                         float dx = refr[0x15] - ref->data.location.x;
                         float dy = refr[0x16] - ref->data.location.y;
@@ -300,7 +300,7 @@ float AiFormulas::GetFollowRadiusFudgeForMultipleFollowers(Actor* self, float* r
                     float* cur = (float*)(arr.data + 0xC);  // src: GUESS (medium)
                     while (1) {
                         if (i)
-                            running = running + ((ARRAY_ELEMENT(Struct_14041d570_arr_data_a_e0, ((Struct_14041d570_arr_data_a*)arr.data)->unk00, (i - 1))->radius + cur[1]) + fFollowSpaceBetweenFollowers);
+                            running = running + ((ARRAY_ELEMENT(Struct_14041d570_arr_data_a_e0, ((Struct_14041d570_arr_data_a*)arr.data)->records, (i - 1))->radius + cur[1]) + fFollowSpaceBetweenFollowers);
                         float runMax = (*cur > running) ? *cur : running;  // src: GUESS (medium)
                         running = runMax;
                         if (*(void**)(cur - 3) == (void*)self) {

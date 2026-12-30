@@ -10,11 +10,11 @@
 namespace {
 // Struct_140d74cf0_v9: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_140d74cf0_v9 {
-    long unk00;  // 00
+    long refCount;  // 00  src: GUESS (medium)
     unsigned char _pad_4[0x4];
-    void* unk08;  // 08
+    void* handlers;  // 08  src: GUESS (medium)
     unsigned char _pad_10[0x10];
-    unsigned char unk20[0x8];  // 20  src: SHAPE (embedded object: address only)
+    unsigned char lock[0x8];  // 20  src: SHAPE (embedded object: address only); name src: GUESS (medium)
 };
 static_assert(sizeof(Struct_140d74cf0_v9) == 0x28, "Struct_140d74cf0_v9 layout");
 }
@@ -52,11 +52,11 @@ extern "C" unsigned int sub_140d74cf0(GSemaphore* self, int n) {
     if (copy)
         GWaitable_HandlerArray_CallWaitHandlers(unk10);
     unk24 = self->acquiredCount;
-    if (object && _InterlockedExchangeAdd(&object->unk00, -1) == 1) {
-        ((void (*)(void*))GLock_dtor)((char*)&object->unk20);
+    if (object && _InterlockedExchangeAdd(&object->refCount, -1) == 1) {
+        ((void (*)(void*))GLock_dtor)((char*)&object->lock);
         {
             char* g = (char*)GMemory_pGlobalHeap;
-            ((GMemoryHeap*)g)->vtbl->Free((GMemoryHeap*)g, object->unk08);
+            ((GMemoryHeap*)g)->vtbl->Free((GMemoryHeap*)g, object->handlers);
         }
         {
             char* g = (char*)GMemory_pGlobalHeap;

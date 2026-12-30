@@ -9,7 +9,7 @@ namespace {
 // Struct_14045ae70_DAT_1431eaac0: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_14045ae70_DAT_1431eaac0 {
     unsigned char _pad_0[0x8];
-    unsigned char unk08[0x4];  // +08
+    unsigned char factories[0x4];  // +08  src: GUESS (medium)
     unsigned char unk0C[0x8];           // 0C  src: SHAPE (embedded object: address only)
     int unk14;                          // 14
     void* unk18;                        // 18
@@ -37,7 +37,7 @@ extern "C" void* sub_14045ae70(void) {
     crt_Init_thread_header(&BSTCreateFactoryManager_Create_guard);
     if (BSTCreateFactoryManager_Create_guard != -1)
         return g_AIProcedureFactoryRegistry_GetSingleton_data;
-    crt_memset((char*)&((Struct_14045ae70_DAT_1431eaac0*)g_AIProcedureFactoryRegistry_GetSingleton_data)->unk08[0], 0, 0x320);
+    crt_memset((char*)&((Struct_14045ae70_DAT_1431eaac0*)g_AIProcedureFactoryRegistry_GetSingleton_data)->factories[0], 0, 0x320);
     *(long long*)((Struct_14045ae70_DAT_1431eaac0*)g_AIProcedureFactoryRegistry_GetSingleton_data)->unk0C = 0;
     ((Struct_14045ae70_DAT_1431eaac0*)g_AIProcedureFactoryRegistry_GetSingleton_data)->unk14 = 0;
     ((Struct_14045ae70_DAT_1431eaac0*)g_AIProcedureFactoryRegistry_GetSingleton_data)->unk18 = BSTCreateFactoryManager_Create_static_data;

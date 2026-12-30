@@ -7,7 +7,7 @@
 namespace {
 // Struct_141159550_data_el: the fields this code uses; src: SHAPE (2 accesses, class not known)
 struct Struct_141159550_data_el {
-    unsigned char unk00[0x8];  // 00
+    unsigned char fixup[0x8];  // 00  src: GUESS (medium)
 };
 }
 
@@ -15,7 +15,7 @@ namespace {
 // Struct_141159550_elem: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_141159550_elem {
     unsigned char _pad_0[0x4];
-    unsigned char unk04[0x4];  // 04  src: SHAPE (embedded object: address only)
+    unsigned char dstOffset[0x4];  // 04  src: SHAPE (embedded object: address only); name src: GUESS (medium)
 };
 static_assert(sizeof(Struct_141159550_elem) == 0x8, "Struct_141159550_elem layout");
 }
@@ -92,7 +92,7 @@ extern "C" __int64 sub_141159550(Stream* stream /* src: GUESS (medium) */, void*
             while (1) {
                 Struct_141159550_elem* elem = (Struct_141159550_elem*)&((Struct_141159550_data_el*)localArr.data)[i];
                 stream->vtbl->read(stream, elem, 4);
-                stream->vtbl->read(stream, &elem->unk04, 4);
+                stream->vtbl->read(stream, &elem->dstOffset, 4);
                 if (!*stream->vtbl->isOk(stream, &okBuf))
                     break;
                 if (++i >= static_cast<unsigned int>(count1))

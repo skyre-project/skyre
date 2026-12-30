@@ -385,7 +385,7 @@ namespace {
 // Struct_141009f70_DAT_143330198: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_141009f70_DAT_143330198 {
     unsigned char _pad_0[0x18];
-    char* unk18;  // 18
+    char* swapChain;  // 18  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_141009f70_DAT_143330198) == 0x20, "Struct_141009f70_DAT_143330198 layout");
 }
@@ -393,7 +393,7 @@ namespace {
 // Struct_141009f70_DAT_143330188: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_141009f70_DAT_143330188 {
     unsigned char _pad_0[0x30];
-    unsigned int unk30;  // 30
+    unsigned int syncInterval;  // 30  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_141009f70_DAT_143330188) == 0x34, "Struct_141009f70_DAT_143330188 layout");
 }
@@ -1374,7 +1374,7 @@ long long BSGraphics__Renderer::End() {
             } while ((float)(long long)(BSPrecisionTimer_GetTimer() - g_BSGraphics_Renderer_End_qword) * tickScaleLoop < 16.393442f);
         }
     }
-    ((void (*)(void*, unsigned int, void*))(*(const IDXGISwapChain_vtbl**)(((Struct_141009f70_DAT_143330198*)BSGraphics_pCurrentRenderWindow)->unk18))->Present)(((Struct_141009f70_DAT_143330198*)BSGraphics_pCurrentRenderWindow)->unk18, ((Struct_141009f70_DAT_143330188*)(*(void**)&BSGraphics_pData))->unk30, 0);  // class: GUESS (confidence: medium) (read, not recorded)
+    ((void (*)(void*, unsigned int, void*))(*(const IDXGISwapChain_vtbl**)(((Struct_141009f70_DAT_143330198*)BSGraphics_pCurrentRenderWindow)->swapChain))->Present)(((Struct_141009f70_DAT_143330198*)BSGraphics_pCurrentRenderWindow)->swapChain, ((Struct_141009f70_DAT_143330188*)(*(void**)&BSGraphics_pData))->syncInterval, 0);  // class: GUESS (confidence: medium) (read, not recorded)
     if (bLockFramerate_Display)
         g_BSGraphics_Renderer_End_qword = BSPrecisionTimer_GetTimer();
     ++g_BSGraphics_Renderer_End_count;

@@ -8,9 +8,9 @@ namespace {
 // Struct_140ecfde0_array: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
 struct Struct_140ecfde0_array {
     void* storage;                        // 00  src: GUESS (low)
-    unsigned int unk08;                 // 08
+    unsigned int capacity;                 // 08  src: GUESS (medium)
     unsigned char _pad_C[0x4];
-    int unk10;  // 10
+    int count;  // 10  src: GUESS (medium)
     unsigned char _pad_14[0x4];
 };
 static_assert(sizeof(Struct_140ecfde0_array) == 0x18, "Struct_140ecfde0_array layout");
@@ -31,7 +31,7 @@ extern "C" void* BSFixedString_ctor_b1040(void* dst, void* src);  // 140eb1040
 
 extern "C" void sub_140ecfde0(Struct_140ecfde0_array* array /* src: GUESS (medium) */, clib::BSFixedString* elem /* src: GUESS (medium) */) {
     unsigned index = 0xFFFFFFFFu;  // src: GUESS (medium) result slot, 0xFFFFFFFF = not found
-    int hi = array->unk10;  // src: GUESS (medium) element count minus one during search
+    int hi = array->count;  // src: GUESS (medium) element count minus one during search
     int lo = 0;  // src: GUESS (medium) lower bound of search range
     if (hi == 0) {
         index = 0;
@@ -63,7 +63,7 @@ insert: {
     AllocF allocator;  // src: GUESS (medium) allocator passed to the insert helper
     allocator.vt = BSTArrayAllocatorFunctor_BSTArrayHeapAllocator_vftable;
     allocator.owner = (char*)array;
-    if (BSTArrayBase_InsertUninitialized(&array->unk10, &allocator, array->storage, array->unk08, index, 8)) {
+    if (BSTArrayBase_InsertUninitialized(&array->count, &allocator, array->storage, array->capacity, index, 8)) {
         void** data = (void**)array->storage;  // src: GUESS (medium) storage after possible reallocation
         BSFixedString_ctor_b1040(&data[index], elem);
     }

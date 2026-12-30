@@ -23,7 +23,7 @@ namespace {
 // Struct_140a16fc0_p: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_140a16fc0_p {
     unsigned char _pad_0[0x8];
-    void* unk08;  // 08
+    void* typeInfo;  // 08  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_140a16fc0_p) == 0x10, "Struct_140a16fc0_p layout");
 }
@@ -32,7 +32,7 @@ namespace {
 // Struct_140a16fc0_key: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_140a16fc0_key {
     unsigned char _pad_0[0x8];
-    unsigned long long unk08;  // 08
+    unsigned long long name;  // 08  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_140a16fc0_key) == 0x10, "Struct_140a16fc0_key layout");
 }
@@ -158,9 +158,9 @@ extern "C" unsigned long long* sub_140a16fc0(unsigned long long* out /* src: GUE
     void* hashKey = ((void*(__fastcall*)(void*, uint32_t, void*))(*(const BSScript__IObjectHandlePolicy_vtbl**)mgr)->GetHandleForObject)(mgr, 0x68, name);  // src: GUESS (low) name hash; class: GUESS (confidence: medium) (read, not recorded)
 
     bool found = ((bool(__fastcall*)(void*, void*, uint64_t, long long*))((const BSScript__IVirtualMachine_vtbl*)(*obj))->FindBoundObject)(  // class: GUESS (confidence: medium) (read, not recorded)
-        obj, hashKey, key->unk08, &rec.p);
+        obj, hashKey, key->name, &rec.p);
 
-    if (found || ((bool(__fastcall*)(void*, uint64_t, long long*))((const BSScript__IVirtualMachine_vtbl*)(*obj))->CreateObject2)(obj, (uint64_t)&key->unk08, &rec.p)) {  // class: GUESS (confidence: medium) (read, not recorded)
+    if (found || ((bool(__fastcall*)(void*, uint64_t, long long*))((const BSScript__IVirtualMachine_vtbl*)(*obj))->CreateObject2)(obj, (uint64_t)&key->name, &rec.p)) {  // class: GUESS (confidence: medium) (read, not recorded)
         if (!found) {
             if (!rec.p) {
                 return out;
@@ -169,7 +169,7 @@ extern "C" unsigned long long* sub_140a16fc0(unsigned long long* out /* src: GUE
             uint32_t slotIndex = 0;  // src: GUESS (low) out index from lookup
             {
                 RefPtr refHolder;
-                RefNode* raw = (RefNode*)((Struct_140a16fc0_p*)rec.p)->unk08;
+                RefNode* raw = (RefNode*)((Struct_140a16fc0_p*)rec.p)->typeInfo;
                 if (raw) {
                     _InterlockedIncrement(&raw->refCount);
                     refHolder.p = raw;

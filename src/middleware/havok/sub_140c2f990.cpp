@@ -8,9 +8,9 @@ namespace {
 // Struct_140c2f990_a2: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
 struct Struct_140c2f990_a2 {
     unsigned char _pad_0[0xC];
-    unsigned char unk0C;                // 0C
-    unsigned char unk0D;                // 0D
-    unsigned char unk0E;                // 0E
+    unsigned char vertexCountA;                // 0C  src: GUESS (low)
+    unsigned char vertexCountB;                // 0D  src: GUESS (low)
+    unsigned char contactCount;                // 0E  src: GUESS (low)
     unsigned char _pad_F[0x1];
 };
 static_assert(sizeof(Struct_140c2f990_a2) == 0x10, "Struct_140c2f990_a2 layout");
@@ -18,8 +18,8 @@ static_assert(sizeof(Struct_140c2f990_a2) == 0x10, "Struct_140c2f990_a2 layout")
 extern "C" void* hkGskManifold_cleanup(void* a, void* b, void* c);  // 140c9a310
 
 extern "C" unsigned char* sub_140c2f990(char* a1, Struct_140c2f990_a2* object /* src: GUESS (low) */, hkpSimpleConstraintContactMgr* simpleConstraintContactMgr, hkpSimulationIsland* simulationIsland) {
-    hkGskManifold_cleanup(&object->unk0C, simpleConstraintContactMgr, simulationIsland);
-    int halfSize = object->unk0C + object->unk0D + 4 * object->unk0E;
+    hkGskManifold_cleanup(&object->vertexCountA, simpleConstraintContactMgr, simulationIsland);
+    int halfSize = object->vertexCountA + object->vertexCountB + 4 * object->contactCount;
     a1[2] = 0;
     int t = 2 * halfSize + 4;
     long long off = (long long)t + 0x1BLL;

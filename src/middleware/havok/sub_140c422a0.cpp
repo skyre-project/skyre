@@ -11,7 +11,7 @@ namespace {
 // Struct_140c422a0_v10: the fields this code uses; src: SHAPE (1 accesses, class not known)
 struct Struct_140c422a0_v10 {
     unsigned char _pad_0[0x8];
-    void* unk08;  // 08
+    void* contactMgr;  // 08  src: GUESS (medium)
 };
 }
 
@@ -19,7 +19,7 @@ namespace {
 // Struct_140c422a0_elem: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_140c422a0_elem {
     unsigned char _pad_0[0x1C];
-    float unk1C;  // 1C
+    float distance;  // 1C  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_140c422a0_elem) == 0x20, "Struct_140c422a0_elem layout");
 }
@@ -50,7 +50,7 @@ extern "C" void sub_140c422a0(hkpEasePenetrationAction* action /* src: GUESS (me
         if (entityRef->collidable.collisionEntries.size > 0) {
             int64_t entryOffset = 0;
             do {
-                hkpDynamicsContactMgr* contactMgr = *(hkpDynamicsContactMgr**)&((Struct_140c422a0_v10*)(*(char**)((char*)entityRef->collidable.collisionEntries.data + entryOffset)))->unk08;
+                hkpDynamicsContactMgr* contactMgr = *(hkpDynamicsContactMgr**)&((Struct_140c422a0_v10*)(*(char**)((char*)entityRef->collidable.collisionEntries.data + entryOffset)))->contactMgr;
                 int32_t isDis = ((int32_t (*)(void*))(*(hkpDynamicsContactMgr_vtbl**)contactMgr)->getType)(contactMgr);
                 if (!isDis) {
                     HkArrayU16 arr;
@@ -60,9 +60,9 @@ extern "C" void sub_140c422a0(hkpEasePenetrationAction* action /* src: GUESS (me
                     contactMgr->getAllContactPointIds(&arr);
                     for (int32_t i = 0; i < arr.size; ++i) {
                         Struct_140c422a0_elem* elem = (Struct_140c422a0_elem*)((char* (*)(void*, uint32_t))(*(hkpDynamicsContactMgr_vtbl**)contactMgr)->getContactPoint)(contactMgr, arr.data[i]);
-                        float w = elem->unk1C;
+                        float w = elem->distance;
                         if (!(w >= 0.0f)) {  // FIX: comiss w,0 / jnc skip -- NaN multiplies, as retail
-                            elem->unk1C = w * contactScale;
+                            elem->distance = w * contactScale;
                         }
                     }
                     arr.size = 0;

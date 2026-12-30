@@ -8,7 +8,7 @@ namespace {
 struct Struct_141408db0_p {
     unsigned char _pad_0[0x30];
     unsigned long long count;           // 30  src: GUESS (low)
-    unsigned long long unk38;           // 38
+    unsigned long long entries;           // 38  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_141408db0_p) == 0x40, "Struct_141408db0_p layout");
 }
@@ -39,7 +39,7 @@ extern "C" int sub_141408db0(char* root /* src: GUESS (medium) */, char* path /*
     if (!res) {
         Struct_141408db0_p* p = (Struct_141408db0_p*)lookup;
         long long begin = members[0];
-        unsigned long long cur = p->unk38;
+        unsigned long long cur = p->entries;
         unsigned long long count = p->count;
         unsigned long long cap;
         if (begin == members[1])
@@ -54,7 +54,7 @@ extern "C" int sub_141408db0(char* root /* src: GUESS (medium) */, char* path /*
             p = (Struct_141408db0_p*)lookup;
         }
 
-        if (cur != p->unk38 + 0x48ULL * p->count) {
+        if (cur != p->entries + 0x48ULL * p->count) {
             do {
                 unsigned long long* end = (unsigned long long*)members[1];
                 item = cur;
@@ -124,7 +124,7 @@ extern "C" int sub_141408db0(char* root /* src: GUESS (medium) */, char* path /*
             next_iter:
                 p = (Struct_141408db0_p*)lookup;
                 cur += 0x48;
-            } while (cur != p->unk38 + 0x48ULL * p->count);
+            } while (cur != p->entries + 0x48ULL * p->count);
         }
     }
     return res;

@@ -7,7 +7,7 @@
 namespace {
 // Struct_14119a520_unk108_el: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_14119a520_unk108_el {
-    unsigned char unk00[0x8];  // 00  src: SHAPE (embedded object: address only)
+    unsigned char suggestedPalette[0x8];  // 00  src: SHAPE (embedded object: address only); name src: GUESS (medium)
     unsigned char _pad_8[0x18];
 };
 static_assert(sizeof(Struct_14119a520_unk108_el) == 0x20, "Struct_14119a520_unk108_el layout");
@@ -17,9 +17,9 @@ namespace {
 // Struct_14119a520_a2: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_14119a520_a2 {
     unsigned char _pad_0[0x48];
-    unsigned char unk48[0x18];          // 48  src: SHAPE (embedded object: address only)
-    unsigned char unk60[0xA];           // 60  src: SHAPE (embedded object: address only)
-    unsigned char unk6A[0x6];           // 6A  src: SHAPE (embedded object: address only)
+    unsigned char modTime[0x18];          // 48  src: SHAPE (embedded object: address only); name src: GUESS (medium)
+    unsigned char transColor[0xA];           // 60  src: SHAPE (embedded object: address only); name src: GUESS (medium)
+    unsigned char background[0x6];           // 6A  src: SHAPE (embedded object: address only); name src: GUESS (medium)
 };
 static_assert(sizeof(Struct_14119a520_a2) == 0x70, "Struct_14119a520_a2 layout");
 }
@@ -87,13 +87,13 @@ extern "C" void sub_14119a520(Struct_141196a30* readContext /* src: GUESS (mediu
         png_write_tRNS(
             (char*)readContext,
             (unsigned char*)info->unk58,
-            ((Struct_14119a520_a2*)info)->unk60,
+            ((Struct_14119a520_a2*)info)->transColor,
             info->transparencyCount,
             info->colorType);
     }
 
     if ((info->validChunks & 0x20) != 0)
-        png_write_bKGD((char*)readContext, ((Struct_14119a520_a2*)info)->unk6A, info->colorType);
+        png_write_bKGD((char*)readContext, ((Struct_14119a520_a2*)info)->background, info->colorType);
 
     if ((info->validChunks & 0x40) != 0)
         png_write_hIST((char*)readContext, (const unsigned short*)info->unk90, info->unk18);
@@ -112,13 +112,13 @@ extern "C" void sub_14119a520(Struct_141196a30* readContext /* src: GUESS (mediu
         png_write_pHYs((char*)readContext, info->unk80, info->unk84, info->unk88);
 
     if ((info->validChunks & 0x200) != 0) {
-        png_write_tIME(readContext, ((Struct_14119a520_a2*)info)->unk48);
+        png_write_tIME(readContext, ((Struct_14119a520_a2*)info)->modTime);
         readContext->flags |= 0x200u;
     }
 
     if ((info->validChunks & 0x2000) != 0) {
         for (int i = 0; i < info->unk110; ++i)
-            png_write_sPLT((char*)readContext, ((Struct_14119a520_unk108_el*)info->unk108)[i].unk00);
+            png_write_sPLT((char*)readContext, ((Struct_14119a520_unk108_el*)info->unk108)[i].suggestedPalette);
     }
 
     for (int i = 0; i < info->textCount; ++i) {

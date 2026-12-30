@@ -17,7 +17,7 @@ static_assert(sizeof(Struct_140ae7110_a3) == 0x10, "Struct_140ae7110_a3 layout")
 namespace {
 // Struct_140ae7110_rcx: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
 struct Struct_140ae7110_rcx {
-    void* unk00;  // 00
+    void* behavior;  // 00  src: GUESS (medium)
     unsigned char _pad_8[0x2];
     char unk0A;  // 0A
     unsigned char _pad_B[0x5];
@@ -28,9 +28,9 @@ static_assert(sizeof(Struct_140ae7110_rcx) == 0x10, "Struct_140ae7110_rcx layout
 namespace {
 // Struct_140ae7110_v6: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
 struct Struct_140ae7110_v6 {
-    void* unk00;                        // 00
-    int unk08;                          // 08
-    int unk0C;                          // 0C
+    void* entries;                        // 00  src: GUESS (medium)
+    int count;                          // 08  src: GUESS (medium)
+    int capacityAndFlags;                          // 0C  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_140ae7110_v6) == 0x10, "Struct_140ae7110_v6 layout");
 }
@@ -42,12 +42,12 @@ extern "C" void hkArrayUtil_reserve(void*** alloc, ArrData* d, int count, int el
 extern "C" void sub_140ae7110(hkbBehaviorReferenceGenerator* generator /* src: GUESS (medium) */, int flags /* src: GUESS (medium) */, Struct_140ae7110_a3* outCtx /* src: GUESS (medium) */) {
     if (generator->behavior && (flags & 4) == 0) {
         Struct_140ae7110_v6* arrHeader = (Struct_140ae7110_v6*)outCtx->arrHeader;
-        int e = arrHeader->unk0C & 0x3fffffff;
+        int e = arrHeader->capacityAndFlags & 0x3fffffff;
         if (e < 1) {
             int n = e + e;
             hkArrayUtil_reserve((void***)hkContainerHeapAllocator_s_alloc, (ArrData*)arrHeader, n > 1 ? n : 1, 0x10);
         }
-        arrHeader->unk08 = 1;
+        arrHeader->count = 1;
         void** rax = (void**)outCtx->arrHeader;
         void* rcx = *rax;
         *(void**)rcx = generator->behavior;

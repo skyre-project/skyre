@@ -25,7 +25,7 @@ namespace {
 // Struct_140a52b10_propSlot: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_140a52b10_propSlot {
     unsigned char _pad_0[0x8];
-    unsigned long long unk08;  // 08
+    unsigned long long name;  // 08  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_140a52b10_propSlot) == 0x10, "Struct_140a52b10_propSlot layout");
 }
@@ -141,8 +141,8 @@ extern "C" unsigned long long* sub_140a52b10(unsigned long long* out /* src: GUE
 
     BSScript__IObjectHandlePolicy* ownerIface = (BSScript__IObjectHandlePolicy*)((BSScript__IVirtualMachine*)obj)->GetObjectHandlePolicy1();  // src: GUESS (low)
     void* handle = (void*)ownerIface->GetHandleForObject(0, key);  // src: GUESS (low)
-    if (((BSScript__IVirtualMachine*)obj)->FindBoundObject((uint64_t)handle, (const char*)(propSlot->unk08), &value) ||
-        !((BSScript__IVirtualMachine*)obj)->CreateObject2(&propSlot->unk08, &value)) {
+    if (((BSScript__IVirtualMachine*)obj)->FindBoundObject((uint64_t)handle, (const char*)(propSlot->name), &value) ||
+        !((BSScript__IVirtualMachine*)obj)->CreateObject2(&propSlot->name, &value)) {
         if (value) {
             {
                 Variant tmpVariant;  // src: GUESS (medium)

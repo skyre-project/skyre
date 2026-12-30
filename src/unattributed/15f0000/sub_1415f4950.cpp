@@ -10,7 +10,7 @@ struct Struct_1415f4950_self {
     unsigned char _pad_0[0xA0];
     int unkA0;  // A0
     unsigned char _pad_A4[0x34];
-    void* unkD8;  // D8
+    void* cachedRef;  // D8  src: GUESS (low)
 };
 static_assert(sizeof(Struct_1415f4950_self) == 0xE0, "Struct_1415f4950_self layout");
 }
@@ -18,10 +18,10 @@ extern "C" void GRefCountNTSImpl_Release(void* p);  // 140cf3270
 
 extern "C" void sub_1415f4950(Struct_1415f4950_self* self /* src: GUESS (medium) */, int newValue /* src: GUESS (medium) */) {
     if (self->unkA0 != newValue) {
-        Opaque_1415f4950_oldPtr* oldPtr = (Opaque_1415f4950_oldPtr*)self->unkD8;  // src: GUESS (medium)
+        Opaque_1415f4950_oldPtr* oldPtr = (Opaque_1415f4950_oldPtr*)self->cachedRef;  // src: GUESS (medium)
         if (oldPtr)
             GRefCountNTSImpl_Release(oldPtr);
-        self->unkD8 = 0;
+        self->cachedRef = 0;
         self->unkA0 = newValue;
     }
 }

@@ -6,7 +6,7 @@ namespace {
 // Struct_140db33a0_v8: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_140db33a0_v8 {
     unsigned char _pad_0[0x10];
-    int unk10;  // 10
+    int refCount;  // 10  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_140db33a0_v8) == 0x14, "Struct_140db33a0_v8 layout");
 }
@@ -15,9 +15,9 @@ namespace {
 // Struct_140db33a0_v7: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
 struct Struct_140db33a0_v7 {
     unsigned char _pad_0[0x10];
-    long long unk10;  // 10
+    long long emptyStringNode;  // 10  src: GUESS (medium)
     unsigned char _pad_18[0x4E0];
-    long long unk4F8;  // 4F8
+    long long stringManager;  // 4F8  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_140db33a0_v7) == 0x500, "Struct_140db33a0_v7 layout");
 }
@@ -38,11 +38,11 @@ extern "C" long long* sub_140db33a0(long long* outString /* src: GUESS (high) */
     Struct_140db33a0_v7* globalContext = (Struct_140db33a0_v7*)*contextPtr;
     Struct_140db33a0_v8* unk10;
     if (c <= 0) {
-        unk10 = (Struct_140db33a0_v8*)globalContext->unk10;
+        unk10 = (Struct_140db33a0_v8*)globalContext->emptyStringNode;
     } else {
-        unk10 = (Struct_140db33a0_v8*)GASStringManager_CreateStringNode_0a130(globalContext->unk4F8, (char*)str, (unsigned long long)(long long)c);
+        unk10 = (Struct_140db33a0_v8*)GASStringManager_CreateStringNode_0a130(globalContext->stringManager, (char*)str, (unsigned long long)(long long)c);
     }
     *outString = (long long)unk10;
-    ++unk10->unk10;
+    ++unk10->refCount;
     return outString;
 }

@@ -23,7 +23,7 @@ namespace {
 struct Struct_1403148c0_self {
     void* unk00;  // 00
     unsigned char _pad_8[0x8];
-    char* unk10;  // 10
+    char* buckets;  // 10  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_1403148c0_self) == 0x18, "Struct_1403148c0_self layout");
 }
@@ -73,7 +73,7 @@ namespace {
 struct Struct_140fecf90_self {
     char* unk00;  // 00
     unsigned char _pad_8[0x8];
-    char* unk10;  // 10
+    char* buckets;  // 10  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_140fecf90_self) == 0x18, "Struct_140fecf90_self layout");
 }
@@ -141,7 +141,7 @@ namespace {
 struct Struct_14052edb0_self {
     void* unk00;  // 00
     unsigned char _pad_8[0x8];
-    char* unk10;  // 10
+    char* buckets;  // 10  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_14052edb0_self) == 0x18, "Struct_14052edb0_self layout");
 }
@@ -183,7 +183,7 @@ NiTPointerMap* NiTPointerMap::DeletingDtor_UInt_TESObjectREFR(unsigned int freeO
         NiTMapBase_RemoveAll_15600((char*)self);  // src: GUESS (low)
         self->unk00 = NiTMapBase_NiTPointerAllocator_int64_int_BSSimpleList_TESObjectREFR_Ptr_Ptr_vftable;
         NiTMapBase_RemoveAll_15600((char*)self);  // src: GUESS (low)
-        crt_NiFree(self->unk10);  // src: GUESS (low)
+        crt_NiFree(self->buckets);  // src: GUESS (low)
         if (freeObject & 1)
             operator_delete_sized(self, 0x20);
     } catch (...) {
@@ -454,7 +454,7 @@ NiTPointerMap* NiTPointerMap::DeletingDtor_UInt(unsigned int deleteFlags /* src:
         NiTMapBase_RemoveAll_ed360((char*)self);  // src: GUESS (low)
         self->unk00 = NiTMapBase_NiTPointerAllocator_int64_int_bool_vftable;
         NiTMapBase_RemoveAll_ed360((char*)self);  // src: GUESS (low)
-        crt_NiFree(self->unk10);  // src: GUESS (low)
+        crt_NiFree(self->buckets);  // src: GUESS (low)
         // bit 0 of the flags selects whether the object memory is freed (size 0x20)
         if ((deleteFlags & 1) != 0)
             operator_delete_sized(self, 0x20);
@@ -550,7 +550,7 @@ void NiTPointerMap::Destruct_14052edb0() {
         self->unk00 = NiTMapBase_6_WadingWaterData_Ptr_vftable;
         ((long long (*)(void* map /* src: GUESS (medium) */))NiTPointerMap_RemoveAll_2f8d0)(self);
         // bucket array pointer at +0x10 is freed last
-        ((void (*)(const char* buckets /* src: GUESS (medium) */))crt_NiFree)(self->unk10);
+        ((void (*)(const char* buckets /* src: GUESS (medium) */))crt_NiFree)(self->buckets);
     } catch (...) {
         throw;
     }

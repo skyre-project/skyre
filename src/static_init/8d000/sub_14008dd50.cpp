@@ -6,7 +6,7 @@
 namespace {
 // Struct_14008dd50_DAT_143204180_el: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_14008dd50_DAT_143204180_el {
-    unsigned char unk00[0x8];           // 00  src: SHAPE (embedded object: address only)
+    unsigned char eventMember[0x8];           // 00  src: SHAPE (embedded object: address only); name src: GUESS (medium)
     unsigned char _pad_8[0x10];
 };
 static_assert(sizeof(Struct_14008dd50_DAT_143204180_el) == 0x18, "Struct_14008dd50_DAT_143204180_el layout");
@@ -23,10 +23,10 @@ extern "C" void sub_14008dd50(void)
     TagScope scope(0x59);
     unsigned idx;
     { AllocFunctor f(&DAT_143204180); idx = BSTArrayBase_AddUninitialized(DAT_143204190, &f, DAT_143204188, 0x18); }
-    if (idx != 0xffffffff) BGSStoryEventMember_ctor((char*)((Struct_14008dd50_DAT_143204180_el*)DAT_143204180)[(unsigned long long)idx].unk00, 0, "Workbench", str_R1);
+    if (idx != 0xffffffff) BGSStoryEventMember_ctor((char*)((Struct_14008dd50_DAT_143204180_el*)DAT_143204180)[(unsigned long long)idx].eventMember, 0, "Workbench", str_R1);
     { AllocFunctor f(&DAT_143204180); idx = BSTArrayBase_AddUninitialized(DAT_143204190, &f, DAT_143204188, 0x18); }
-    if (idx != 0xffffffff) BGSStoryEventMember_ctor((char*)((Struct_14008dd50_DAT_143204180_el*)DAT_143204180)[(unsigned long long)idx].unk00, 2, "BenchLocation", str_L1);
+    if (idx != 0xffffffff) BGSStoryEventMember_ctor((char*)((Struct_14008dd50_DAT_143204180_el*)DAT_143204180)[(unsigned long long)idx].eventMember, 2, "BenchLocation", str_L1);
     { AllocFunctor f(&DAT_143204180); idx = BSTArrayBase_AddUninitialized(DAT_143204190, &f, DAT_143204188, 0x18); }
-    if (idx != 0xffffffff) BGSStoryEventMember_ctor((char*)((Struct_14008dd50_DAT_143204180_el*)DAT_143204180)[(unsigned long long)idx].unk00, 1, "CreatedObject", str_O1);
+    if (idx != 0xffffffff) BGSStoryEventMember_ctor((char*)((Struct_14008dd50_DAT_143204180_el*)DAT_143204180)[(unsigned long long)idx].eventMember, 1, "CreatedObject", str_O1);
     BGSCraftItemEvent_uiIndex = BGSStoryEventManager_RegisterEvent(BGSStoryEventManager_func(), "Craft Item", str_CRFT, &DAT_143204180, 0);
 }

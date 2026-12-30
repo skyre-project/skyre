@@ -32,7 +32,7 @@ namespace {
 // Struct_1403235f0_fullName: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_1403235f0_fullName {
     void* unk00;                        // 00
-    unsigned char unk08[0x8];           // 08  src: SHAPE (embedded object: address only)
+    unsigned char fullName[0x8];           // 08  src: SHAPE (embedded object: address only); name src: GUESS (medium)
 };
 static_assert(sizeof(Struct_1403235f0_fullName) == 0x10, "Struct_1403235f0_fullName layout");
 }
@@ -72,7 +72,7 @@ static_assert(sizeof(Struct_140323b80_blk) == 0x778, "Struct_140323b80_blk layou
 namespace {
 // Struct_140323b80_v7: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
 struct Struct_140323b80_v7 {
-    long long unk00;                    // 00
+    long long button;                    // 00  src: GUESS (medium)
     long long next;                    // 08  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_140323b80_v7) == 0x10, "Struct_140323b80_v7 layout");
@@ -287,7 +287,7 @@ BGSMessage* BGSMessage::Construct() {
         // +0x20 is the TESFullName sub-object
         Struct_1403235f0_fullName* fullName = (Struct_1403235f0_fullName*)&static_cast<TESFullName&>(*this);  // src: GUESS (medium)
         fullName->unk00 = vtbl_1417e1430;
-        BGSLocalizedString_ctor(&fullName->unk08);
+        BGSLocalizedString_ctor(&fullName->fullName);
         TESDescription_ctor((char*)&static_cast<TESDescription&>(*this));
         *(void**)this = vtbl_141833328;
         fullName->unk00 = vtbl_141833508;
@@ -457,7 +457,7 @@ long long BGSMessage::InitItemImpl_140323b80() {
     if (menuButtons) {
         Struct_140323b80_tlsp* tlsp = (Struct_140323b80_tlsp*)((char*)__readgsqword(0x58) + (unsigned long long)g_tls_index * 8);
         do {
-            long long unk00 = menuButtons->unk00;
+            long long unk00 = menuButtons->button;
             if (!menuButtons->next && !unk00)
                 break;
             menuButtons = (Struct_140323b80_v7*)menuButtons->next;

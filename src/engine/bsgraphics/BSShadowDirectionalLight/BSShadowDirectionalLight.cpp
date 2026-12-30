@@ -112,7 +112,7 @@ namespace {
 // Struct_14157ed80_ctxIndex: the fields this code uses; src: SHAPE (1 accesses, class not known)
 struct Struct_14157ed80_ctxIndex {
     unsigned char _pad_0[0x30198];
-    unsigned int unk30198;  // 30198
+    unsigned int cullMode;  // 30198  src: GUESS (medium)
 };
 }
 
@@ -120,7 +120,7 @@ namespace {
 // Struct_14157ed80_unkE0: the fields this code uses; src: SHAPE (1 accesses, class not known)
 struct Struct_14157ed80_unkE0 {
     unsigned char _pad_0[0x30190];
-    char* unk30190;  // 30190
+    char* portalData;  // 30190  src: GUESS (low)
 };
 }
 
@@ -617,9 +617,9 @@ void BSShadowDirectionalLight::UpdateFullFrustumCulling(char** contextTable /* s
     while (ctxIndex < (g_BSCullingProcess_GatherRenderableRoots_index)) {
         char** ctxSlots = (char**)self->fullFrustumCullingProcessArray.data;  // src: GUESS (medium)
         ((BSCullingProcess*)ctxSlots[ctxIndex])->Reset();
-        ((Struct_14157ed80_ctxIndex*)ctxSlots[ctxIndex])->unk30198 = (unsigned int)(this->portalStrict != 0) + 3;
+        ((Struct_14157ed80_ctxIndex*)ctxSlots[ctxIndex])->cullMode = (unsigned int)(this->portalStrict != 0) + 3;
         ((char*)self->fullFrustumCullingProcessArray.items[ctxIndex])[0x11c] = 0;
-        char* sharedPtr = ((Struct_14157ed80_unkE0*)(((Struct_14157ed80_data*)self->shadowMapDataList.data)->sourceProcess))->unk30190;  // src: GUESS (low)
+        char* sharedPtr = ((Struct_14157ed80_unkE0*)(((Struct_14157ed80_data*)self->shadowMapDataList.data)->sourceProcess))->portalData;  // src: GUESS (low)
         ((Struct_BSShadowDirectionalLight_fullFrustumCullingProcessArray_items*)self->fullFrustumCullingProcessArray.items[ctxIndex])->unk30190 = sharedPtr;
         ((Struct_BSShadowDirectionalLight_fullFrustumCullingProcessArray_items*)self->fullFrustumCullingProcessArray.items[ctxIndex])->unk18 = (char*)self->fullFrustumCamera;
         unsigned long long recordOff = (unsigned long long)ctxIndex * 0x68;  // src: GUESS (medium)

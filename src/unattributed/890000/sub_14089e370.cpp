@@ -8,7 +8,7 @@ namespace {
 // Struct_14089e370_threadBlock: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_14089e370_threadBlock {
     unsigned char _pad_0[0x2A08];
-    int unk2A08;  // 2A08
+    int initThreadEpoch;  // 2A08  src: GUESS (medium)
     unsigned char _pad_2A0C[0x4];
 };
 static_assert(sizeof(Struct_14089e370_threadBlock) == 0x2A10, "Struct_14089e370_threadBlock layout");
@@ -35,7 +35,7 @@ extern "C" void* sub_14089e370() {
     ModuleTlsBlock** tlsTable = (ModuleTlsBlock**)__readgsqword(0x58);  // src: GUESS (medium)
     Struct_14089e370_threadBlock* threadBlock = (Struct_14089e370_threadBlock*)tlsTable[g_tls_index];  // src: GUESS (medium)
     // Fast path: this thread's block already has the init generation.
-    if (AutoRegisterCombatPathingRequestGeneric_ctor_ee790_guard <= threadBlock->unk2A08)
+    if (AutoRegisterCombatPathingRequestGeneric_ctor_ee790_guard <= threadBlock->initThreadEpoch)
         return g_BSTSingletonImplicit_BSTFactoryManager_unsigned_int_IBSTCreator_BSPathingRequest_data;
     crt_Init_thread_header(&AutoRegisterCombatPathingRequestGeneric_ctor_ee790_guard);
     // Re-check under the lock; another thread may have finished init.

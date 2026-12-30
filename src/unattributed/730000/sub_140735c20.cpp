@@ -21,7 +21,7 @@ namespace {
 // Struct_140735c20_shape: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_140735c20_shape {
     unsigned char _pad_0[0x20];
-    unsigned char unk20[0x8];  // 20  src: SHAPE (embedded object: address only)
+    unsigned char collidable[0x8];  // 20  src: SHAPE (embedded object: address only); name src: GUESS (medium)
 };
 static_assert(sizeof(Struct_140735c20_shape) == 0x28, "Struct_140735c20_shape layout");
 }
@@ -33,7 +33,7 @@ namespace {
 // Struct_140735c20_body: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_140735c20_body {
     unsigned char _pad_0[0x2C];
-    unsigned int unk2C;  // 2C
+    unsigned int filterInfo;  // 2C  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_140735c20_body) == 0x30, "Struct_140735c20_body layout");
 }
@@ -42,9 +42,9 @@ namespace {
 // Struct_140735c20_mgr: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
 struct Struct_140735c20_mgr {
     unsigned char _pad_0[0x380];
-    void* unk380;  // 380
+    void* getUpAction;  // 380  src: GUESS (low)
     unsigned char _pad_388[0x8A4];
-    char unkC2C;  // C2C
+    char hasGetUpAction;  // C2C  src: GUESS (low)
     unsigned char _pad_C2D[0x3];
 };
 static_assert(sizeof(Struct_140735c20_mgr) == 0xC30, "Struct_140735c20_mgr layout");
@@ -241,7 +241,7 @@ extern "C" void sub_140735c20(Actor* actor /* src: GUESS (high) */, bool doActio
                         char* worldObj = ((char* (*)(char*))(*(bhkWorld_vtbl**)cell)->GetWorld2)((char*)cell);
                         WorldLockGuard lockGuard(worldObj);
                         hkpWorld* world2 = (hkpWorld*)((long long (*)(char*))(*(bhkWorld_vtbl**)cell)->GetWorld1)((char*)cell);  // src: GUESS (confidence: low) (read off the code: world2 -> hkpWorld)
-                        hkpWorld_LinearCast(world2, &shape->unk20, queryParams, &collector, &collector);
+                        hkpWorld_LinearCast(world2, &shape->collidable, queryParams, &collector, &collector);
                     }
 
                     bool found = false;
@@ -259,7 +259,7 @@ extern "C" void sub_140735c20(Actor* actor /* src: GUESS (high) */, bool doActio
                                     break;
                                 Struct_140735c20_body* body = (Struct_140735c20_body*)*(char**)((char*)collector.data + offset + 0x30);
                                 if (body) {
-                                    unsigned int layer = body->unk2C & 0x7f;
+                                    unsigned int layer = body->filterInfo & 0x7f;
                                     FilterArg filterArg;
                                     filterArg.flags = 0x1010000;
                                     filterArg.byte4 = 0;
@@ -290,7 +290,7 @@ extern "C" void sub_140735c20(Actor* actor /* src: GUESS (high) */, bool doActio
         FixedStrings* animData = FixedStrings_GetSingleton();
         IAnimationGraphManagerHolder_SetGraphVariableInt(&static_cast<IAnimationGraphManagerHolder&>(*actor), &animData->iGetUpType, landingState);
         Struct_140735c20_mgr* mgr = (Struct_140735c20_mgr*)BGSDefaultObjectManager_func();  // src: GUESS (medium) BGSDefaultObjectManager
-        Opaque_140735c20_target* target = (Opaque_140735c20_target*)((mgr->unkC2C != 0) ? mgr->unk380 : nullptr);
+        Opaque_140735c20_target* target = (Opaque_140735c20_target*)((mgr->hasGetUpAction != 0) ? mgr->getUpAction : nullptr);
 
         TESActionData actionData((char*)actor, (void*)target);
         TESActionData_Process((char*)&actionData);

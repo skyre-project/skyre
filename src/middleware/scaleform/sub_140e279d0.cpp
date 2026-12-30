@@ -11,7 +11,7 @@
 namespace {
 // Struct_140e279d0_unk00_el_2: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_140e279d0_unk00_el_2 {
-    unsigned char unk00[0x8];  // 00  src: SHAPE (embedded object: address only)
+    unsigned char lineStyle[0x8];  // 00  src: SHAPE (embedded object: address only); name src: GUESS (medium)
     unsigned char _pad_8[0x18];
 };
 static_assert(sizeof(Struct_140e279d0_unk00_el_2) == 0x20, "Struct_140e279d0_unk00_el_2 layout");
@@ -20,7 +20,7 @@ static_assert(sizeof(Struct_140e279d0_unk00_el_2) == 0x20, "Struct_140e279d0_unk
 namespace {
 // Struct_140e279d0_unk00_el: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_140e279d0_unk00_el {
-    unsigned char unk00[0x8];  // 00  src: SHAPE (embedded object: address only)
+    unsigned char lineStyle[0x8];  // 00  src: SHAPE (embedded object: address only); name src: GUESS (medium)
     unsigned char _pad_8[0x18];
 };
 static_assert(sizeof(Struct_140e279d0_unk00_el) == 0x20, "Struct_140e279d0_unk00_el layout");
@@ -126,7 +126,7 @@ extern "C" unsigned int sub_140e279d0(Struct_140e279d0* object /* src: GUESS (lo
         }
         object->lineStyleCount = n;
         if (n > unk08) {
-            char* unk00 = (char*)((Struct_140e279d0_unk00_el*)object->lineStyles)[unk08].unk00;
+            char* unk00 = (char*)((Struct_140e279d0_unk00_el*)object->lineStyles)[unk08].lineStyle;
             for (unsigned long long i = n - unk08; i; --i) {
                 sub_140e03a20(unk00);
                 unk00 += 0x20;
@@ -136,7 +136,7 @@ extern "C" unsigned int sub_140e279d0(Struct_140e279d0* object /* src: GUESS (lo
             Struct_140e279d0_v20* styleStream = (Struct_140e279d0_v20*)process->overrideStream;
             if (!styleStream) styleStream = (Struct_140e279d0_v20*)((Struct_140e279d0_a2*)process)->stream;
             styleStream->unusedBits = 0;
-            GFxLineStyle_Read((char*)((Struct_140e279d0_unk00_el_2*)object->lineStyles)[j + oldCount].unk00, process, tagType);
+            GFxLineStyle_Read((char*)((Struct_140e279d0_unk00_el_2*)object->lineStyles)[j + oldCount].lineStyle, process, tagType);
         }
         return result;
     } else {

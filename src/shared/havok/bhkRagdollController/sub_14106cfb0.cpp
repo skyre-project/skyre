@@ -33,7 +33,7 @@ static_assert(sizeof(Struct_14106cfb0_sceneRoot) == 0x438, "Struct_14106cfb0_sce
 namespace {
 // Struct_14106cfb0_container: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_14106cfb0_container {
-    Struct_14106cfb0_unk00* unk00;  // 00
+    Struct_14106cfb0_unk00* rigidBody;  // 00  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_14106cfb0_container) == 0x8, "Struct_14106cfb0_container layout");
 }
@@ -81,8 +81,8 @@ extern "C" void sub_14106cfb0(Struct_14106cfb0* self /* src: GUESS (high) */, ch
                 else
                     refObject = 0;
                 Struct_14106cfb0_container* container = (Struct_14106cfb0_container*)ragdollData->unk10;  // src: GUESS (low)
-                if (container->unk00) {
-                    Struct_14106cfb0_sceneRoot* sceneRoot = (container->unk00)->unk10;  // src: GUESS (low)
+                if (container->rigidBody) {
+                    Struct_14106cfb0_sceneRoot* sceneRoot = (container->rigidBody)->unk10;  // src: GUESS (low)
                     if (sceneRoot) {
                         if (!refObject) {
                             bhkWorld* physicsSystem = (bhkWorld*)sceneRoot->physicsSystem;  // src: GUESS (low)

@@ -22,7 +22,7 @@ namespace {
 // Struct_140a0a830_guard_p: the fields this code uses; src: SHAPE (1 accesses, class not known)
 struct Struct_140a0a830_guard_p {
     unsigned char _pad_0[0x8];
-    void* unk08;  // 08
+    void* typeInfo;  // 08  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_140a0a830_guard_p) == 0x10, "Struct_140a0a830_guard_p layout");
 }
@@ -31,7 +31,7 @@ namespace {
 // Struct_140a0a830_tag: the fields this code uses; src: SHAPE (2 accesses, class not known)
 struct Struct_140a0a830_tag {
     unsigned char _pad_0[0x8];
-    unsigned long long unk08;  // 08
+    unsigned long long name;  // 08  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_140a0a830_tag) == 0x10, "Struct_140a0a830_tag layout");
 }
@@ -143,9 +143,9 @@ extern "C" uint64_t* sub_140a0a830(uint64_t* result /* src: GUESS (medium) */, T
     void* id = ((void* (*)(void*, unsigned int, void*))(*(const BSScript__IObjectHandlePolicy_vtbl**)sub)->GetHandleForObject)(sub, 0x4F, key);  // src: GUESS (low)
 
     if (!((bool (*)(void*, void*, unsigned long long, char**))(*(const BSScript__IVirtualMachine_vtbl**)host)->FindBoundObject)(
-            host, id, tag->unk08, &guard.p)) {
+            host, id, tag->name, &guard.p)) {
         if (!((bool (*)(void*, unsigned long long*, char**))(*(const BSScript__IVirtualMachine_vtbl**)host)->CreateObject2)(
-                host, (uint64_t*)&tag->unk08, &guard.p)) {
+                host, (uint64_t*)&tag->name, &guard.p)) {
             goto LABEL_26;
         }
         if (!guard.p) {
@@ -157,7 +157,7 @@ extern "C" uint64_t* sub_140a0a830(uint64_t* result /* src: GUESS (medium) */, T
         {
             InnerGuard innerGuard;  // src: GUESS (low)
             RefObj* ref = nullptr;  // src: GUESS (low)
-            RefObj* inner = (RefObj*)((Struct_140a0a830_guard_p*)guard.p)->unk08;  // src: GUESS (low)
+            RefObj* inner = (RefObj*)((Struct_140a0a830_guard_p*)guard.p)->typeInfo;  // src: GUESS (low)
             if (inner) {
                 ref = inner;
                 _InterlockedIncrement(&inner->rc);

@@ -8,8 +8,8 @@ namespace {
 struct Struct_141441b30_self {
     void* unk00;  // 00
     unsigned char _pad_8[0x23020];
-    void* unk23028;                     // 23028
-    unsigned char unk23030[0x8];        // 23030  src: SHAPE (embedded object: address only)
+    void* callback;                     // 23028  src: GUESS (medium)
+    unsigned char callbackDeleter[0x8];        // 23030  src: SHAPE (embedded object: address only); name src: GUESS (medium)
 };
 static_assert(sizeof(Struct_141441b30_self) == 0x23038, "Struct_141441b30_self layout");
 }
@@ -26,10 +26,10 @@ extern "C" void sub_141441b30(Struct_141441b30_self* self) {
     *(void**)self = bnet_Catalog_ListContentsRequest_Base_vftable;
     {
         MemberGuard g{(char*)self};
-        void (*fn)(void*) = *(void (**)(void*))(&self->unk23030);
+        void (*fn)(void*) = *(void (**)(void*))(&self->callbackDeleter);
         if (fn)
-            fn(self->unk23028);
-        self->unk23028 = nullptr;
+            fn(self->callback);
+        self->callback = nullptr;
     }
     bnet_Request_dtor_283c0((char*)self);
 }

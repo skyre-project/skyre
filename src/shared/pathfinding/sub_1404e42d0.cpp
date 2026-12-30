@@ -6,7 +6,7 @@ namespace {
 // Struct_1404e42d0_self: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_1404e42d0_self {
     unsigned char _pad_0[0x10];
-    void* unk10;  // 10
+    void* writeCursor;  // 10  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_1404e42d0_self) == 0x18, "Struct_1404e42d0_self layout");
 }
@@ -17,15 +17,15 @@ extern "C" char sub_1404e42d0(Struct_1404e42d0_self* self /* src: GUESS (medium)
     // global flag selects big-endian output
     if (g_BinaryWriter_flag)
         value = (value >> 8) | (value << 8);
-    unsigned short* cursor = (unsigned short*)self->unk10;  // src: GUESS (high)
+    unsigned short* cursor = (unsigned short*)self->writeCursor;  // src: GUESS (high)
     if (cursor) {
         *cursor = value;
-        *(long long*)&self->unk10 += 2;
+        *(long long*)&self->writeCursor += 2;
         return 1;
     }
     // null cursor: set errno to EINVAL and report invalid parameter
     *_errno() = 0x16;
     _invalid_parameter_noinfo();
-    *(long long*)&self->unk10 += 2;
+    *(long long*)&self->writeCursor += 2;
     return 1;
 }

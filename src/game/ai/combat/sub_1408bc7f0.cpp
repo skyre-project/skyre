@@ -12,7 +12,7 @@ namespace {
 // Struct_1408bc7f0_resObj: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_1408bc7f0_resObj {
     unsigned char _pad_0[0xD0];
-    unsigned int unkD0;  // D0
+    unsigned int flags;  // D0  src: GUESS (medium)
     unsigned char _pad_D4[0x4];
 };
 static_assert(sizeof(Struct_1408bc7f0_resObj) == 0xD8, "Struct_1408bc7f0_resObj layout");
@@ -51,9 +51,9 @@ struct Struct_1408bc7f0_handleSrc {
     unsigned char _pad_0[0x28];
     unsigned int handleId;  // 28  src: GUESS (low)
     unsigned char _pad_2C[0x9C];
-    unsigned int unkC8;  // C8
+    unsigned int cacheCount;  // C8  src: GUESS (low) (field of CombatController)
     unsigned char _pad_CC[0x4];
-    void* unkD0;  // D0
+    void* cachedAttacker;  // D0  src: GUESS (low) (field of CombatController)
 };
 static_assert(sizeof(Struct_1408bc7f0_handleSrc) == 0xD8, "Struct_1408bc7f0_handleSrc layout");
 }
@@ -212,8 +212,8 @@ extern "C" void sub_1408bc7f0(RefObj** outRef /* src: GUESS (medium) */) {
 
     char* refPtr;  // src: GUESS (medium)
     unsigned int handleId;  // src: GUESS (medium)
-    if (handleSrc->unkC8 != 0) {
-        refPtr = (char*)handleSrc->unkD0;
+    if (handleSrc->cacheCount != 0) {
+        refPtr = (char*)handleSrc->cachedAttacker;
         handleId = 0;
     } else {
         handleId = handleSrc->handleId;
@@ -260,6 +260,6 @@ extern "C" void sub_1408bc7f0(RefObj** outRef /* src: GUESS (medium) */) {
 
     RefObj* curRef = *outRef;  // src: GUESS (medium)
     Struct_1408bc7f0_resObj* resObj = (Struct_1408bc7f0_resObj*)(*(char* (**)(void*))((uintptr_t)curRef->vtbl + 0x28))(curRef);  // src: GUESS (low)
-    resObj->unkD0 |= 0x20u;
+    resObj->flags |= 0x20u;
     CombatPath_Start((long long*)*outRef);  // CombatPath::Start
 }

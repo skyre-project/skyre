@@ -9,7 +9,7 @@
 namespace {
 // Struct_1402729b0_arr_el: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_1402729b0_arr_el {
-    unsigned char unk00[0x8];  // 00  src: SHAPE (embedded object: address only)
+    unsigned char entry[0x8];  // 00  src: SHAPE (embedded object: address only); name src: GUESS (medium)
     unsigned char _pad_8[0x10];
 };
 static_assert(sizeof(Struct_1402729b0_arr_el) == 0x18, "Struct_1402729b0_arr_el layout");
@@ -27,7 +27,7 @@ struct Opaque_1402729b0_tmp;
 namespace {
 // Struct_1402729b0_e: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_1402729b0_e {
-    void* unk00;  // 00
+    void* form;  // 00  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_1402729b0_e) == 0x8, "Struct_1402729b0_e layout");
 }
@@ -111,11 +111,11 @@ void* TESLevSpell::GetLeveledSpells(unsigned formID /* src: GUESS (medium) */, u
     if (this->numEntries != 0) {
         unsigned char k;  // src: GUESS (medium) next index, truncated to byte
         do {
-            Struct_1402729b0_e* e = (Struct_1402729b0_e*)((Struct_1402729b0_arr_el*)arr)[i].unk00;  // src: GUESS (medium) current entry
+            Struct_1402729b0_e* e = (Struct_1402729b0_e*)((Struct_1402729b0_arr_el*)arr)[i].entry;  // src: GUESS (medium) current entry
             if (head == 0) head = mk0();
-            SpellItem* sp = (SpellItem*)RTDynamicCast_a97da(e->unk00, 0, desc_1420db9f8, desc_1420dba18, 0);  // src: GUESS (medium) SpellItem cast
+            SpellItem* sp = (SpellItem*)RTDynamicCast_a97da(e->form, 0, desc_1420db9f8, desc_1420dba18, 0);  // src: GUESS (medium) SpellItem cast
             if (sp == 0) {
-                TESLevSpell* lv = (TESLevSpell*)RTDynamicCast_a97da(e->unk00, 0, desc_1420db9f8, desc_1420e0570, 0);  // src: GUESS (medium) leveled-spell cast
+                TESLevSpell* lv = (TESLevSpell*)RTDynamicCast_a97da(e->form, 0, desc_1420db9f8, desc_1420e0570, 0);  // src: GUESS (medium) leveled-spell cast
                 if (lv == 0) goto next;
                 sp = (SpellItem*)::TESLevSpell_GetLeveledSpell(lv, formID, cc);
                 if (sp == 0) goto next;

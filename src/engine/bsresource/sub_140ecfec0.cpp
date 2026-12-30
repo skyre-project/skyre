@@ -5,8 +5,8 @@
 namespace {
 // Struct_140ecfec0_pair: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
 struct Struct_140ecfec0_pair {
-    void* unk00;                        // 00
-    void* unk08;                        // 08
+    void* userData;                        // 00  src: GUESS (low)
+    void* callback;                        // 08  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_140ecfec0_pair) == 0x10, "Struct_140ecfec0_pair layout");
 }
@@ -33,7 +33,7 @@ extern "C" void sub_140ecfec0(const char* list /* src: GUESS (high) comma-separa
         case 1:
             if (!ch) {
                 *cursor = 0;
-                BSResource_RegisterArchive(itemBuf, pair->unk00, pair->unk08);
+                BSResource_RegisterArchive(itemBuf, pair->userData, pair->callback);
                 return;
             }
             if (ch != ',') {
@@ -41,7 +41,7 @@ extern "C" void sub_140ecfec0(const char* list /* src: GUESS (high) comma-separa
                 ch = *list++;
             } else {
                 *cursor = 0;
-                BSResource_RegisterArchive(itemBuf, pair->unk00, pair->unk08);
+                BSResource_RegisterArchive(itemBuf, pair->userData, pair->callback);
                 state = 0;
             }
             break;

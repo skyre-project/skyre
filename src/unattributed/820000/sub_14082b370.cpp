@@ -4,20 +4,20 @@
 namespace {
 // Struct_14082b370_self: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
 struct Struct_14082b370_self {
-    unsigned long long unk00;           // 00
-    unsigned long long unk08;           // 08
-    unsigned int unk10;                 // 10
+    unsigned long long allocator;           // 00  src: GUESS (low)
+    unsigned long long entries;           // 08  src: GUESS (medium)
+    unsigned int capacity;                 // 10  src: GUESS (medium)
     unsigned char _pad_14[0x4];
-    unsigned char unk18[0x1];  // 18 only its address is used: extent unknown
+    unsigned char count[0x1];  // 18 only its address is used: extent unknown  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_14082b370_self) == 0x20, "Struct_14082b370_self layout");
 }
 extern "C" char* BSTArrayBase_ctor(void* a);  // 140ce0970
 
 extern "C" char* sub_14082b370(Struct_14082b370_self* self /* src: GUESS (medium) object whose header fields are zeroed */) {
-    self->unk00 = 0;
-    self->unk08 = 0;
-    self->unk10 = 0;
-    BSTArrayBase_ctor(&self->unk18);  // src: GUESS (low)
+    self->allocator = 0;
+    self->entries = 0;
+    self->capacity = 0;
+    BSTArrayBase_ctor(&self->count);  // src: GUESS (low)
     return (char*)self;  // src: GUESS (low)
 }

@@ -8,9 +8,9 @@
 namespace {
 // Struct_140ab6960_v2: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_140ab6960_v2 {
-    void* unk00;                        // 00
-    unsigned int unk08;                 // 08
-    int unk0C;                          // 0C
+    void* storage;                        // 00  src: GUESS (medium)
+    unsigned int count;                 // 08  src: GUESS (medium)
+    int capacityAndFlags;                          // 0C  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_140ab6960_v2) == 0x10, "Struct_140ab6960_v2 layout");
 }
@@ -20,10 +20,10 @@ extern "C" unsigned hkStatisticsCollector_getAllocatedSize(void* p, unsigned v);
 extern "C" void sub_140ab6960(hkArrayStreamWriter* self, hkStatisticsCollector* collector) {
     Struct_140ab6960_v2* array = (Struct_140ab6960_v2*)self->arr;
     if (array) {
-        int unk0C = array->unk0C;
+        int unk0C = array->capacityAndFlags;
         if (unk0C >= 0 || collector->includeUnmanagedArrayMemory) {
-            unsigned allocatedSize = hkStatisticsCollector_getAllocatedSize(array->unk00, unk0C & 0x3fffffff);
-            collector->addChunk(3, str_array, array->unk00, array->unk08, allocatedSize);
+            unsigned allocatedSize = hkStatisticsCollector_getAllocatedSize(array->storage, unk0C & 0x3fffffff);
+            collector->addChunk(3, str_array, array->storage, array->count, allocatedSize);
         }
     }
 }

@@ -12,7 +12,7 @@ namespace {
 // Struct_140995be0_object: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_140995be0_object {
     unsigned char _pad_0[0x20];
-    unsigned char unk20[0x8];  // 20  src: SHAPE (embedded object: address only)
+    unsigned char refBase[0x8];  // 20  src: SHAPE (embedded object: address only); name src: GUESS (medium)
 };
 static_assert(sizeof(Struct_140995be0_object) == 0x28, "Struct_140995be0_object layout");
 }
@@ -21,7 +21,7 @@ namespace {
 // Struct_140995be0_head_2: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_140995be0_head_2 {
     unsigned char _pad_0[0x8];
-    char* unk08;  // 08
+    char* prev;  // 08  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_140995be0_head_2) == 0x10, "Struct_140995be0_head_2 layout");
 }
@@ -31,7 +31,7 @@ namespace {
 struct Struct_140995be0_entry {
     char* nextEntry;  // 00  src: GUESS (low)
     unsigned char _pad_8[0x8];
-    char* unk10;  // 10
+    char* heldRef;  // 10  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_140995be0_entry) == 0x18, "Struct_140995be0_entry layout");
 }
@@ -77,9 +77,9 @@ extern "C" void sub_140995be0(Struct_140995be0_slot* slot /* src: GUESS (medium)
             char* nextEntry;  // src: GUESS (medium) saved next before freeing
             do {
                 nextEntry = entry->nextEntry;
-                Struct_140995be0_object* object = (Struct_140995be0_object*)entry->unk10;  // src: GUESS (medium) refcounted object
+                Struct_140995be0_object* object = (Struct_140995be0_object*)entry->heldRef;  // src: GUESS (medium) refcounted object
                 if (object) {
-                    NiRefObject* refBlock = (NiRefObject*)&object->unk20;  // src: GUESS (low) embedded refcount block
+                    NiRefObject* refBlock = (NiRefObject*)&object->refBase;  // src: GUESS (low) embedded refcount block
                     // atomic release; free the payload when the count drops to zero
                     long prevRefCount = _InterlockedExchangeAdd((volatile long*)&refBlock->_refCount, -1);  // src: GUESS (medium) atomic release
                     if (((prevRefCount - 1) & 0x3ff) == 0)
@@ -93,7 +93,7 @@ extern "C" void sub_140995be0(Struct_140995be0_slot* slot /* src: GUESS (medium)
                 head = (Struct_140995be0_head_2*)slot->leftover;
             } while (nextEntry != (char*)slot->leftover);
         }
-        head->unk08 = (char*)head;
+        head->prev = (char*)head;
         *(char**)slot->leftover = (char*)slot->leftover;
         Struct_140995be0_head* leftover = slot->leftover;  // src: GUESS (medium) head still allocated
         if (leftover) {

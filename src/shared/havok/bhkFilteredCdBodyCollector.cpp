@@ -9,7 +9,7 @@ namespace {
 // Struct_14109f090_base: the fields this code uses; src: SHAPE (1 accesses, class not known)
 struct Struct_14109f090_base {
     unsigned char _pad_0[0x10];
-    char* unk10;  // 10
+    char* rootCollidable;  // 10  src: GUESS (medium)
 };
 }
 
@@ -17,7 +17,7 @@ namespace {
 // Struct_14109f090_rootNode: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_14109f090_rootNode {
     unsigned char _pad_0[0x18];
-    char* unk18;  // 18
+    char* parent;  // 18  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_14109f090_rootNode) == 0x20, "Struct_14109f090_rootNode layout");
 }
@@ -26,7 +26,7 @@ namespace {
 // Struct_14109f090_p: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_14109f090_p {
     unsigned char _pad_0[0x18];
-    char* unk18;  // 18
+    char* parent;  // 18  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_14109f090_p) == 0x20, "Struct_14109f090_p layout");
 }
@@ -80,10 +80,10 @@ void bhkFilteredCdBodyCollector::addCdBodyPair(char* ctx /* src: GUESS (low) */,
                 return;
             char* root = rootNode;  // src: GUESS (medium)
             // climb to the top of the rootNode parent chain
-            for (Struct_14109f090_p* p = (Struct_14109f090_p*)((Struct_14109f090_rootNode*)rootNode)->unk18; p != nullptr; p = (Struct_14109f090_p*)p->unk18)  // src: GUESS (medium)
+            for (Struct_14109f090_p* p = (Struct_14109f090_p*)((Struct_14109f090_rootNode*)rootNode)->parent; p != nullptr; p = (Struct_14109f090_p*)p->parent)  // src: GUESS (medium)
                 root = (char*)p;
             char* base = (char*)this->hits;  // src: GUESS (medium)
-            if (root == ((Struct_14109f090_base*)((char*)base + offset))->unk10)
+            if (root == ((Struct_14109f090_base*)((char*)base + offset))->rootCollidable)
                 found = true;
             ++i;
             offset += 0x20;

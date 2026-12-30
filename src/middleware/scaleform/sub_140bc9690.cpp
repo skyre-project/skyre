@@ -8,8 +8,8 @@ namespace {
 struct Struct_140bc9690_self {
     void* unk00;  // 00
     unsigned char _pad_8[0x10];
-    unsigned char unk18[0xF0];          // 18  src: SHAPE (embedded object: address only)
-    unsigned char unk108[0x8];          // 108  src: SHAPE (embedded object: address only)
+    unsigned char smartPointers[0xF0];          // 18  src: SHAPE (embedded object: address only); name src: GUESS (low)
+    unsigned char pointerArray[0x8];          // 108  src: SHAPE (embedded object: address only); name src: GUESS (low)
 };
 static_assert(sizeof(Struct_140bc9690_self) == 0x110, "Struct_140bc9690_self layout");
 }
@@ -20,8 +20,8 @@ extern "C" void NiPointer_Release_55d00(void* p);  // 140555d00
 extern "C" char DAT_141a06300[];
 
 extern "C" void* sub_140bc9690(Struct_140bc9690_self* self /* src: GUESS (medium) */, char flags) {
-    BSTArray_NiPointer_dtor_d7de0(&self->unk108);
-    CRT_EHVectorDestructorIterator(&self->unk18, 8, 0x1E, NiPointer_Release_55d00);
+    BSTArray_NiPointer_dtor_d7de0(&self->pointerArray);
+    CRT_EHVectorDestructorIterator(&self->smartPointers, 8, 0x1E, NiPointer_Release_55d00);
     self->unk00 = bhkIWorldStepListener_vftable;
     if (flags & 1)
         ((void (*)(void*, unsigned int))operator_delete_sized)(self, 0x128);

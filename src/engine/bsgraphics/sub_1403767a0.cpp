@@ -10,10 +10,10 @@ namespace {
 // Struct_1403767a0_color: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_1403767a0_color {
     unsigned char _pad_0[0x30];
-    float unk30;                        // 30
-    float unk34;                        // 34
-    float unk38;                        // 38
-    float unk3C;                        // 3C
+    float alpha;                        // 30  src: GUESS (medium)
+    float red;                        // 34  src: GUESS (medium)
+    float green;                        // 38  src: GUESS (medium)
+    float blue;                        // 3C  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_1403767a0_color) == 0x40, "Struct_1403767a0_color layout");
 }
@@ -31,10 +31,10 @@ extern "C" char sub_1403767a0(Script* apParameters /* name src: FO4_PDB */, SCRI
     int comp3 = 0;  // src: GUESS (low)
     if (Script_ParseParameters((char*)apParameters, (char*)apCompiledParams, (unsigned*)auiOffset, parseCtx3, (long long)apContainer, apScript, (long long)apScriptLocals, &comp0, &comp1, &comp2, &comp3)) {
         Struct_1403767a0_color* color = (Struct_1403767a0_color*)ImageSpaceManager_GetConsoleBaseData(ImageSpaceManager_pInstance);  // src: GUESS (medium)
-        color->unk34 = *(float*)&comp0;
-        color->unk38 = *(float*)&comp1;
-        color->unk3C = *(float*)&comp2;
-        color->unk30 = *(float*)&comp3;
+        color->red = *(float*)&comp0;
+        color->green = *(float*)&comp1;
+        color->blue = *(float*)&comp2;
+        color->alpha = *(float*)&comp3;
         return 1;
     } else {
         ConsoleLog_PrintLine(g_pConsoleLog, "params: R G B A");

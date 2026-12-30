@@ -6,8 +6,8 @@ namespace {
 // Struct_141255fc0_a1: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_141255fc0_a1 {
     unsigned char _pad_0[0x9];
-    unsigned char unk09[0xBF];          // 09  src: SHAPE (embedded object: address only)
-    void* unkC8;                        // C8
+    unsigned char isInitialized[0xBF];          // 09  src: SHAPE (embedded object: address only); name src: GUESS (low)
+    void* userContentManager;                        // C8  src: GUESS (low)
 };
 static_assert(sizeof(Struct_141255fc0_a1) == 0xD0, "Struct_141255fc0_a1 layout");
 }
@@ -27,14 +27,14 @@ extern "C" long long sub_141255fc0(Struct_141255fc0_a1* self /* src: GUESS (medi
     alignas(16) unsigned char local[0x40];
     long long& copy = *reinterpret_cast<long long*>(local + 0x38);
     long long result = -1;
-    if (*(char*)&self->unk09) {
-        void* unkC8 = self->unkC8;
+    if (*(char*)&self->isInitialized) {
+        void* unkC8 = self->userContentManager;
         if (unkC8) {
             copy = 0;
             void* unk38 = object->function;
             if (unk38) {
                 copy = (*(long long (**)(void*, void*))(*(char**)unk38 + 0))(unk38, local);
-                unkC8 = self->unkC8;
+                unkC8 = self->userContentManager;
             }
             result = sub_1412bf900(unkC8, searchText, local);
         }

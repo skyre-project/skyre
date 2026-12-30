@@ -26,7 +26,7 @@ namespace {
 struct Struct_141603220_subobj {
     Struct_141603220_unk00* unk00;  // 00
     unsigned char _pad_8[0x98];
-    Struct_141603220_ret* unkA0;  // A0
+    Struct_141603220_ret* content;  // A0  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_141603220_subobj) == 0xA8, "Struct_141603220_subobj layout");
 }
@@ -43,7 +43,7 @@ extern "C" __int64 sub_141603220(LoadOrderBox* self, char flag /* src: GUESS (lo
         ApplyFn propagate = *(ApplyFn*)(subobj->unk00)->unk30;  // src: GUESS (medium)
         if ((void*)propagate == (void*)sub_141600750) {
             // default handler: store the flag straight into the subobject's state byte
-            ret = subobj->unkA0;
+            ret = subobj->content;
             ret->unkE1 = flag;
         } else {
             ret = (Struct_141603220_ret*)propagate(subobj, (unsigned char)flag);

@@ -8,11 +8,11 @@ namespace {
 // Struct_1409cd2c0_self: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_1409cd2c0_self {
     unsigned char _pad_0[0x24];
-    unsigned char unk24[0x8];           // 24  src: SHAPE (embedded object: address only)
-    unsigned int unk2C;                 // 2C
-    void* unk30;                        // 30
+    unsigned char tableCapacity[0x8];           // 24  src: SHAPE (embedded object: address only); name src: GUESS (low)
+    unsigned int freeIndex;                 // 2C  src: GUESS (low)
+    void* sentinel;                        // 30  src: GUESS (medium)
     unsigned char _pad_38[0x8];
-    unsigned long long unk40;  // 40
+    unsigned long long entries;  // 40  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_1409cd2c0_self) == 0x48, "Struct_1409cd2c0_self layout");
 }
@@ -28,9 +28,9 @@ SkyrimScript__SoundCallbackMgr* SkyrimScript__SoundCallbackMgr::SoundCallbackMgr
     GameScript_SoundCallbackMgr_pInstance = singletonRef ? singletonRef - 8 : nullptr;
     *(void**)this = vtbl_14198cd18;
     *(uint64_t*)&this->unk0C = 0;
-    ((Struct_1409cd2c0_self*)this)->unk30 = g_SkyrimScript_SoundCallbackMgr_ctor_data;
-    *(uint64_t*)((Struct_1409cd2c0_self*)this)->unk24 = 0;
-    ((Struct_1409cd2c0_self*)this)->unk2C = 0;
-    ((Struct_1409cd2c0_self*)this)->unk40 = 0;
+    ((Struct_1409cd2c0_self*)this)->sentinel = g_SkyrimScript_SoundCallbackMgr_ctor_data;
+    *(uint64_t*)((Struct_1409cd2c0_self*)this)->tableCapacity = 0;
+    ((Struct_1409cd2c0_self*)this)->freeIndex = 0;
+    ((Struct_1409cd2c0_self*)this)->entries = 0;
     return this;  // src: GUESS (low)
 }

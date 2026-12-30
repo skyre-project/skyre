@@ -10,7 +10,7 @@ namespace {
 // Struct_140364970_obj: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_140364970_obj {
     unsigned char _pad_0[0x32];
-    unsigned char unk32[0x6];  // 32  src: SHAPE (embedded object: address only)
+    unsigned char flags[0x6];  // 32  src: SHAPE (embedded object: address only); name src: GUESS (medium)
 };
 static_assert(sizeof(Struct_140364970_obj) == 0x38, "Struct_140364970_obj layout");
 }
@@ -24,9 +24,9 @@ extern "C" char sub_140364970(SCRIPT_PARAMETER* self /* src: GUESS (medium) */, 
         if (obj) {
             // Flag set clears bit0 of obj+0x32; flag clear sets it.
             if (flagValue)
-                *(char*)&obj->unk32 = *(char*)&obj->unk32 & 0xfe;
+                *(char*)&obj->flags = *(char*)&obj->flags & 0xfe;
             else
-                *(char*)&obj->unk32 = *(char*)&obj->unk32 | 1;
+                *(char*)&obj->flags = *(char*)&obj->flags | 1;
             (*(void (**)(void*, int))(*(char**)obj + 0x50))(obj, 2);
         }
         return 1;

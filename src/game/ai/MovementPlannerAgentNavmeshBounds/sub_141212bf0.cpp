@@ -6,8 +6,8 @@ namespace {
 // Struct_141212bf0_self: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_141212bf0_self {
     unsigned char _pad_0[0x8];
-    unsigned char unk08[0x2A0];         // 08  src: SHAPE (embedded object: address only)
-    int unk2A8;                         // 2A8
+    unsigned char polygons[0x2A0];         // 08  src: SHAPE (embedded object: address only); name src: GUESS (medium)
+    int polygonCount;                         // 2A8  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_141212bf0_self) == 0x2AC, "Struct_141212bf0_self layout");
 }
@@ -16,7 +16,7 @@ namespace {
 // Struct_141212bf0_elemsInline: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_141212bf0_elemsInline {
     unsigned char _pad_0[0xA8];
-    unsigned char unkA8[0x8];  // A8  src: SHAPE (embedded object: address only)
+    unsigned char next[0x8];  // A8  src: SHAPE (embedded object: address only); name src: GUESS (low)
 };
 static_assert(sizeof(Struct_141212bf0_elemsInline) == 0xB0, "Struct_141212bf0_elemsInline layout");
 }
@@ -27,11 +27,11 @@ extern "C" void BSTArrayBase_dtor_e0ca0();  // 140ce0ca0
 
 extern "C" void sub_141212bf0(Struct_141212bf0_self* self /* src: GUESS (medium) */) {
     int headFlags = ((int*)self)[0];  // src: GUESS (medium) sign bit selects inline vs heap storage
-    Struct_141212bf0_elemsInline* elemsInline = (Struct_141212bf0_elemsInline*)self->unk08;  // src: GUESS (medium) inline array slot at +8
+    Struct_141212bf0_elemsInline* elemsInline = (Struct_141212bf0_elemsInline*)self->polygons;  // src: GUESS (medium) inline array slot at +8
     void** elems = (void**)elemsInline;  // src: GUESS (medium) element base pointer
     if (headFlags >= 0)
         elems = (void**)*(void**)elemsInline;
-    int* elemCount = &self->unk2A8;  // src: GUESS (medium) element count
+    int* elemCount = &self->polygonCount;  // src: GUESS (medium) element count
     if (elems) {
         if (headFlags >= 0)
             elemsInline = (Struct_141212bf0_elemsInline*)*(void**)elemsInline;
@@ -41,7 +41,7 @@ extern "C" void sub_141212bf0(Struct_141212bf0_self* self /* src: GUESS (medium)
                 try {
                     VelocityObstacle_ObstaclePolygon_dtor(elemsInline);
                 } catch (...) { throw; }
-                elemsInline = (Struct_141212bf0_elemsInline*)&elemsInline->unkA8;
+                elemsInline = (Struct_141212bf0_elemsInline*)&elemsInline->next;
                 --remaining;
             } while (remaining);
         }

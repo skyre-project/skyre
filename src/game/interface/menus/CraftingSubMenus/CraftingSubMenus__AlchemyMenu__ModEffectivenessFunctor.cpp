@@ -10,8 +10,8 @@ namespace {
 // Struct_14091cf10_DAT_143230778: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_14091cf10_DAT_143230778 {
     unsigned char _pad_0[0xB8];
-    unsigned char unkB8[0xAE8];         // B8  src: SHAPE (embedded object: address only)
-    void* unkBA0;                       // BA0
+    unsigned char actorValueOwner[0xAE8];         // B8  src: SHAPE (embedded object: address only); name src: GUESS (medium)
+    void* currentAlchemyEffect;                       // BA0  src: GUESS (low) (field of PlayerCharacter)
 };
 static_assert(sizeof(Struct_14091cf10_DAT_143230778) == 0xBA8, "Struct_14091cf10_DAT_143230778 layout");
 
@@ -44,19 +44,19 @@ unsigned int CraftingSubMenus__AlchemyMenu__ModEffectivenessFunctor::ApplyEffect
     SKD_FN(14091cf10);
     float magnitude = EffectItem_GetMagnitude(effect);  // src: GUESS (medium)
     int duration = EffectItem_GetDuration((Effect*)effect);  // src: GUESS (medium)
-    ((Struct_14091cf10_DAT_143230778*)g_pPlayer)->unkBA0 = effect[2];
+    ((Struct_14091cf10_DAT_143230778*)g_pPlayer)->currentAlchemyEffect = effect[2];
     if (TestBit_14091cf10(((Struct_14033ed80*)effect[2])->unk68, 21)) {
         BGSEntryPoint_HandleEntryPoint(0x42, (Obj*)g_pPlayer, &magnitude);
-        float skill = ((ActorValueOwner*)((Struct_14091cf10_DAT_143230778*)g_pPlayer)->unkB8)->GetActorValue(0x10);  // src: GUESS (low)
+        float skill = ((ActorValueOwner*)((Struct_14091cf10_DAT_143230778*)g_pPlayer)->actorValueOwner)->GetActorValue(0x10);  // src: GUESS (low)
         magnitude = RoundFloat_14091cf10(GamePlayFormulas_CalculateAlchemyPower(skill) * magnitude);
     }
     if (TestBit_14091cf10(((Struct_14033ed80*)effect[2])->unk68, 22)) {
         float durationF = (float)duration;  // src: GUESS (medium)
         BGSEntryPoint_HandleEntryPoint(0x42, (Obj*)g_pPlayer, &durationF);
-        float skill2 = ((ActorValueOwner*)((Struct_14091cf10_DAT_143230778*)g_pPlayer)->unkB8)->GetActorValue(0x10);  // src: GUESS (low)
+        float skill2 = ((ActorValueOwner*)((Struct_14091cf10_DAT_143230778*)g_pPlayer)->actorValueOwner)->GetActorValue(0x10);  // src: GUESS (low)
         duration = (int)RoundFloat_14091cf10(GamePlayFormulas_CalculateAlchemyPower(skill2) * durationF);
     }
-    ((Struct_14091cf10_DAT_143230778*)g_pPlayer)->unkBA0 = nullptr;
+    ((Struct_14091cf10_DAT_143230778*)g_pPlayer)->currentAlchemyEffect = nullptr;
     Effect_SetMagnitude(effect, magnitude);  // Effect::SetMagnitude
     Effect_SetDuration(effect, duration);  // Effect::SetDuration
     return 1;

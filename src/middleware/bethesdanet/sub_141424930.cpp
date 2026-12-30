@@ -8,7 +8,7 @@ namespace {
 // Struct_141424930_a1: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_141424930_a1 {
     unsigned char _pad_0[0x23028];
-    char* unk23028;  // 23028
+    char* callback;  // 23028  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_141424930_a1) == 0x23030, "Struct_141424930_a1 layout");
 }
@@ -126,13 +126,13 @@ extern "C" void** sub_141424930(Struct_141424930_a1* self /* src: GUESS (medium)
                 return out;
             }
         }
-        Struct_141424930_obj* obj = (Struct_141424930_obj*)self->unk23028;
+        Struct_141424930_obj* obj = (Struct_141424930_obj*)self->callback;
         obj->resultCode = resultCode;
-        Struct_141424930_v12* unk23028 = (Struct_141424930_v12*)self->unk23028;
+        Struct_141424930_v12* unk23028 = (Struct_141424930_v12*)self->callback;
         bnet_OwnedPointer_assign_246a0((long long*)&unk23028->legalDocs, &uniquePair.ptr);
         unk23028->hasResult = 1;
-        void* operation = self->unk23028;
-        self->unk23028 = nullptr;
+        void* operation = self->callback;
+        self->callback = nullptr;
         out[0] = operation;
         out[1] = (void*)bnet_DeleteObject_09e30;
     }

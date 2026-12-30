@@ -341,7 +341,7 @@ namespace {
 // Struct_140920fd0_self: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_140920fd0_self {
     unsigned char _pad_0[0x120];
-    char* unk120;  // 120
+    char* selectedIndexes;  // 120  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_140920fd0_self) == 0x128, "Struct_140920fd0_self layout");
 }
@@ -349,7 +349,7 @@ namespace {
 // Struct_140920fd0_vtbl: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_140920fd0_vtbl {
     unsigned char _pad_0[0x1A];
-    unsigned char unk1A;  // 1A
+    unsigned char formType;  // 1A  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_140920fd0_vtbl) == 0x1B, "Struct_140920fd0_vtbl layout");
 }
@@ -608,9 +608,9 @@ void CraftingSubMenus__AlchemyMenu::CreateItemList() {
         arr->size = 0;
     }
 
-    char* strPtr = (char*)&((Struct_140920fd0_self*)this)->unk120;  // src: GUESS (low)
+    char* strPtr = (char*)&((Struct_140920fd0_self*)this)->selectedIndexes;  // src: GUESS (low)
     if ((*(int*)&this->selectedIndexes) >= 0) {
-        strPtr = ((Struct_140920fd0_self*)this)->unk120;
+        strPtr = ((Struct_140920fd0_self*)this)->selectedIndexes;
     }
     if (strPtr) {
         this->selectedIndexCount = 0;
@@ -628,7 +628,7 @@ void CraftingSubMenus__AlchemyMenu::CreateItemList() {
             itemGuard.p = raw;
             if (raw) {
                 Struct_140920fd0_vtbl* vtbl = (Struct_140920fd0_vtbl*)*(char**)raw;  // src: GUESS (medium)
-                if (vtbl->unk1A == 0x1E && !ItemChange_IsQuestObject((char*)raw)) {
+                if (vtbl->formType == 0x1E && !ItemChange_IsQuestObject((char*)raw)) {
                     Entry entry;  // src: GUESS (medium)
                     entry.p = raw;
                     itemGuard.p = nullptr;

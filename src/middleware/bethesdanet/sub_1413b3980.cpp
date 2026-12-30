@@ -5,25 +5,25 @@ namespace {
 // Struct_1413b3980_p: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_1413b3980_p {
     unsigned char _pad_0[0x8];
-    void* unk08;                        // 08
-    unsigned char unk10[0x8];           // 10  src: SHAPE (embedded object: address only)
+    void* resource;                        // 08  src: GUESS (medium)
+    unsigned char deleter[0x8];           // 10  src: SHAPE (embedded object: address only); name src: GUESS (medium)
 };
 static_assert(sizeof(Struct_1413b3980_p) == 0x18, "Struct_1413b3980_p layout");
 }
 typedef void* (*sub_1413b3980_fn)(void*);
 
 extern "C" void* sub_1413b3980(Struct_1413b3980_p* p) {
-    sub_1413b3980_fn f = *(sub_1413b3980_fn*)&p->unk10;
+    sub_1413b3980_fn f = *(sub_1413b3980_fn*)&p->deleter;
     if (f) {
         void* r;
         try {
-            r = f(p->unk08);
+            r = f(p->resource);
         } catch (...) {
             throw;
         }
-        p->unk08 = 0;
+        p->resource = 0;
         return r;
     }
-    p->unk08 = 0;
+    p->resource = 0;
     return f;
 }

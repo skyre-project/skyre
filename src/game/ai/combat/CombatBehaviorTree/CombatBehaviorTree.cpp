@@ -54,9 +54,9 @@ struct Struct_140873f20_DAT_143204950 {
     unsigned char _pad_0[0xC];
     unsigned char unk0C[0x8];           // 0C  src: SHAPE (embedded object: address only)
     unsigned int unk14;                 // 14
-    void* unk18;                        // 18
+    void* emptyEntry;                        // 18  src: GUESS (low)
     unsigned char _pad_20[0x8];
-    unsigned long long unk28;  // 28
+    unsigned long long entries;  // 28  src: GUESS (low)
 };
 static_assert(sizeof(Struct_140873f20_DAT_143204950) == 0x30, "Struct_140873f20_DAT_143204950 layout");
 }
@@ -105,9 +105,9 @@ namespace {
 struct Struct_1408810e0_node {
     void* unk00;  // 00
     unsigned char _pad_8[0x20];
-    unsigned char unk28[0x10];          // 28  src: SHAPE (embedded object: address only)
-    unsigned long long unk38;           // 38
-    unsigned char unk40;                // 40
+    unsigned char condition[0x10];          // 28  src: SHAPE (embedded object: address only); name src: GUESS (medium)
+    unsigned long long conditionTail;           // 38  src: GUESS (low)
+    unsigned char isInterruptible;                // 40  src: GUESS (low)
     unsigned char _pad_41[0x7];
 };
 static_assert(sizeof(Struct_1408810e0_node) == 0x48, "Struct_1408810e0_node layout");
@@ -317,8 +317,8 @@ CombatBehaviorTree* CombatBehaviorTree::Construct(Opaque_140873f20_name* name /*
             try {
                 *(unsigned long long*)((Struct_140873f20_DAT_143204950*)g_CombatBehaviorTreeManager_func_data)->unk0C = 0;
                 ((Struct_140873f20_DAT_143204950*)g_CombatBehaviorTreeManager_func_data)->unk14 = 0;
-                ((Struct_140873f20_DAT_143204950*)g_CombatBehaviorTreeManager_func_data)->unk18 = CombatBehaviorTree_ctor_static_data;
-                ((Struct_140873f20_DAT_143204950*)g_CombatBehaviorTreeManager_func_data)->unk28 = 0;
+                ((Struct_140873f20_DAT_143204950*)g_CombatBehaviorTreeManager_func_data)->emptyEntry = CombatBehaviorTree_ctor_static_data;
+                ((Struct_140873f20_DAT_143204950*)g_CombatBehaviorTreeManager_func_data)->entries = 0;
                 atexit(dtor_141790dc0);
             } catch (...) {
                 _Init_thread_abort(&CombatBehaviorTree_ctor_guard);
@@ -444,9 +444,9 @@ CombatBehaviorTree* CombatBehaviorTree::AddRandomNode(const char* nodeId /* src:
     if (node) {
         ((char* (*)(char* a))CombatBehaviorTreeNode_ctor)((char*)node);
         node->unk00 = CombatBehaviorTreeConditionalNode_CombatBehaviorAttacker_CombatBehaviorTree_CombatBehaviorTarget_vftable;
-        _mm_storeu_si128((__m128i*)&node->unk28, _mm_loadu_si128((const __m128i*)callbackBlock));
-        node->unk38 = ((Struct_140880fb0_condData*)callbackBlock)->sourceTail;
-        node->unk40 = 1;
+        _mm_storeu_si128((__m128i*)&node->condition, _mm_loadu_si128((const __m128i*)callbackBlock));
+        node->conditionTail = ((Struct_140880fb0_condData*)callbackBlock)->sourceTail;
+        node->isInterruptible = 1;
     } else {
         node = 0;
     }

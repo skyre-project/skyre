@@ -34,6 +34,7 @@ struct Struct_140584ba0_list {
 
 // Struct_140584ba0_content: BSPlatform::BSUserContent; src: SHAPE
 // field names: those of BSPlatform::BSUserContent at the same offsets
+// field names: those of BSPlatform::BSUserContent at the same offsets
 struct Struct_140584ba0_content {
     const void* vtbl;                   // 000
     BSStringRaw strings[9];               // 008  src: GUESS (medium)
@@ -51,7 +52,7 @@ struct Struct_140584ba0_content {
     BSStringRaw unk120;                 // 120
     unsigned int unk130;                // 130
     unsigned int _pad_134;
-    unsigned long long unk138;                       // 138
+    unsigned long long fileSize;                       // 138  src: GUESS (medium)
     unsigned long long unk140;                       // 140
     unsigned long long unk148;                       // 148
     unsigned int unk150;                             // 150
@@ -150,7 +151,7 @@ extern "C" Struct_140584ba0_content* sub_140584ba0(Struct_140584ba0_content* sel
     self->unk118 = other->unk118;
     CopyString(&self->unk120, other->unk120);
     self->unk130 = other->unk130;
-    self->unk138 = other->unk138;
+    self->fileSize = other->fileSize;
     self->unk140 = other->unk140;
     self->unk148 = other->unk148;
     self->unk150 = other->unk150;

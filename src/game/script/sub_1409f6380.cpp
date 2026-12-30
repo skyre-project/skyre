@@ -6,7 +6,7 @@
 namespace {
 // Struct_1409f6380_buckets_el: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_1409f6380_buckets_el {
-    unsigned char unk00[0x8];  // 00  src: SHAPE (embedded object: address only)
+    unsigned char key[0x8];  // 00  src: SHAPE (embedded object: address only); name src: GUESS (medium)
     unsigned char _pad_8[0x8];
 };
 static_assert(sizeof(Struct_1409f6380_buckets_el) == 0x10, "Struct_1409f6380_buckets_el layout");
@@ -18,8 +18,8 @@ struct Opaque_1409f6380_buckets;
 namespace {
 // Struct_1409f6380_prev: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_1409f6380_prev {
-    unsigned long long unk00;           // 00
-    unsigned long long unk08;           // 08
+    unsigned long long key;           // 00  src: GUESS (medium)
+    unsigned long long next;           // 08  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_1409f6380_prev) == 0x10, "Struct_1409f6380_prev layout");
 }
@@ -28,7 +28,7 @@ namespace {
 // Struct_1409f6380_successor: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_1409f6380_successor {
     unsigned char _pad_0[0x8];
-    unsigned long long unk08;  // 08
+    unsigned long long next;  // 08  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_1409f6380_successor) == 0x10, "Struct_1409f6380_successor layout");
 }
@@ -44,7 +44,7 @@ extern "C" unsigned char sub_1409f6380(clib::BSTScatterTable* self, u64* keyPtr 
     Opaque_1409f6380_buckets* buckets = (Opaque_1409f6380_buckets*)*(unsigned long long**)&self->entries;  // src: GUESS (medium) (bucket array base)
     unsigned char erased = 0;  // src: GUESS (medium) (return value: key found and removed)
     if (buckets) {
-        unsigned long long* node = (unsigned long long*)((Struct_1409f6380_buckets_el*)buckets)[(hash & (unsigned)(self->capacity - 1))].unk00;  // src: GUESS (medium) (bucket entry for hash)
+        unsigned long long* node = (unsigned long long*)((Struct_1409f6380_buckets_el*)buckets)[(hash & (unsigned)(self->capacity - 1))].key;  // src: GUESS (medium) (bucket entry for hash)
         if (node[1]) {
             Struct_1409f6380_prev* prev = 0;  // src: GUESS (medium) (node before the match)
             unsigned long long** link;  // src: GUESS (medium) (slot holding pointer to the match)
@@ -63,7 +63,7 @@ extern "C" unsigned char sub_1409f6380(clib::BSTScatterTable* self, u64* keyPtr 
             if (*link == tail) {
                 // Match is the last node in the chain: relink the previous node to the sentinel.
                 if (prev)
-                    prev->unk08 = (unsigned long long)tail;
+                    prev->next = (unsigned long long)tail;
                 *link = 0;
             } else {
                 *link = 0;
@@ -77,7 +77,7 @@ extern "C" unsigned char sub_1409f6380(clib::BSTScatterTable* self, u64* keyPtr 
                     *_errno() = 0x16;
                     _invalid_parameter_noinfo();
                 }
-                successor->unk08 = 0;
+                successor->next = 0;
             }
             ++self->free;
         }

@@ -7,7 +7,7 @@ namespace {
 // Struct_140e3b590_ctx: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_140e3b590_ctx {
     unsigned char _pad_0[0x28];
-    unsigned int unk28;  // 28
+    unsigned int nextId;  // 28  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_140e3b590_ctx) == 0x2C, "Struct_140e3b590_ctx layout");
 }
@@ -19,11 +19,11 @@ namespace {
 // Struct_140e3ce20_self: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
 struct Struct_140e3ce20_self {
     unsigned char _pad_0[0x8];
-    long long unk08;  // 08
+    long long length;  // 08  src: GUESS (medium)
     unsigned char _pad_10[0x10];
-    void* unk20;  // 20
+    void* formatRuns;  // 20  src: GUESS (medium)
     unsigned char _pad_28[0x1C];
-    unsigned short unk44;  // 44
+    unsigned short modCount;  // 44  src: GUESS (medium)
     unsigned char _pad_46[0x2];
 };
 static_assert(sizeof(Struct_140e3ce20_self) == 0x48, "Struct_140e3ce20_self layout");
@@ -70,8 +70,8 @@ void* GParagraph::Construct_140e3b590(void* ctx__p) {
     self->startIndex = 0;
     self->unk44 = 0;
     _ReadWriteBarrier();
-    uint32_t id = ctx->unk28;
-    ctx->unk28 = id + 1;
+    uint32_t id = ctx->nextId;
+    ctx->nextId = id + 1;
     self->uniqueID = id;
     return self;
 }
@@ -81,9 +81,9 @@ void* GParagraph::Construct_140e3b590(void* ctx__p) {
 void GParagraph::Clear() {
     SKD_FN(140e3ce20);
     Struct_140e3ce20_self* self = (Struct_140e3ce20_self*)this;
-    self->unk08 = 0;
-    BSTArray_Resize_44ee0((IntervalRangeArray*)&(self->unk20), (IntervalRangeArray*)&(self->unk20), 0);
-    ++self->unk44;
+    self->length = 0;
+    BSTArray_Resize_44ee0((IntervalRangeArray*)&(self->formatRuns), (IntervalRangeArray*)&(self->formatRuns), 0);
+    ++self->modCount;
 }
 
 // sub_140e405b0  name: GParagraph::GetIterator  // src: FO4_PDB (order: Scaleform::Render::Text::Paragraph::GetIterator; same size, bytes alike, no other candidate close; FO4 size 46, here 46)

@@ -9,7 +9,7 @@ namespace {
 // Struct_140d584c0_v22_2: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_140d584c0_v22_2 {
     unsigned char _pad_0[0x10];
-    int unk10;  // 10
+    int refCount;  // 10  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_140d584c0_v22_2) == 0x14, "Struct_140d584c0_v22_2 layout");
 }
@@ -18,7 +18,7 @@ namespace {
 // Struct_140d584c0_v7: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_140d584c0_v7 {
     unsigned char _pad_0[0x10];
-    int unk10;  // 10
+    int refCount;  // 10  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_140d584c0_v7) == 0x14, "Struct_140d584c0_v7 layout");
 }
@@ -26,9 +26,9 @@ static_assert(sizeof(Struct_140d584c0_v7) == 0x14, "Struct_140d584c0_v7 layout")
 namespace {
 // Struct_140d584c0_v19: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
 struct Struct_140d584c0_v19 {
-    void* unk00;  // 00
+    void* chars;  // 00  src: GUESS (medium)
     unsigned char _pad_8[0x8];
-    int unk10;  // 10
+    int refCount;  // 10  src: GUESS (medium)
     unsigned char _pad_14[0x4];
 };
 static_assert(sizeof(Struct_140d584c0_v19) == 0x18, "Struct_140d584c0_v19 layout");
@@ -37,9 +37,9 @@ static_assert(sizeof(Struct_140d584c0_v19) == 0x18, "Struct_140d584c0_v19 layout
 namespace {
 // Struct_140d584c0_v22: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
 struct Struct_140d584c0_v22 {
-    void* unk00;  // 00
+    void* chars;  // 00  src: GUESS (medium)
     unsigned char _pad_8[0x8];
-    int unk10;  // 10
+    int refCount;  // 10  src: GUESS (medium)
     unsigned char _pad_14[0x4];
 };
 static_assert(sizeof(Struct_140d584c0_v22) == 0x18, "Struct_140d584c0_v22 layout");
@@ -70,11 +70,11 @@ extern "C" void sub_140d584c0(GASFnCall* object /* src: GUESS (low) */) {
                 GASValue_ToStringImpl(methodArgument, &methodText, unk30, -1, 0);
                 GASString_ToLower(&methodText, (long long*)&lowerCaseText);
                 Struct_140d584c0_v7* rawMethodNode = (Struct_140d584c0_v7*)methodText;
-                if (--rawMethodNode->unk10 == 0)
+                if (--rawMethodNode->refCount == 0)
                     GASStringNode_ReleaseNode((struct Obj*)rawMethodNode);
                 Struct_140d584c0_v22* methodNode = (Struct_140d584c0_v22*)lowerCaseText;
                 long long index = 0;
-                char* unk00 = (char*)methodNode->unk00;
+                char* unk00 = (char*)methodNode->chars;
                 bool ok = true;
                 while (1) {
                     char ch = unk00[index++];
@@ -101,7 +101,7 @@ extern "C" void sub_140d584c0(GASFnCall* object /* src: GUESS (low) */) {
                 if (ok)
                     method = 2;
             LABEL_16:
-                if (--lowerCaseText->unk10 == 0)
+                if (--lowerCaseText->refCount == 0)
                     GASStringNode_ReleaseNode((struct Obj*)methodNode);
             }
             long long environment = (long long)object->Env;
@@ -112,7 +112,7 @@ extern "C" void sub_140d584c0(GASFnCall* object /* src: GUESS (low) */) {
             long long movieRoot = (*(long long (**)(long long))(*(char**)ptarget + 0xa8))(ptarget);
             GFxMovieRoot_AddLoadQueueEntry((void*)movieRoot, (void*)ptarget, urlChars, method, 0);
             Struct_140d584c0_v19* urlNode = (Struct_140d584c0_v19*)urlText;
-            if (--urlNode->unk10 == 0)
+            if (--urlNode->refCount == 0)
                 GASStringNode_ReleaseNode((struct Obj*)urlNode);
         }
     }

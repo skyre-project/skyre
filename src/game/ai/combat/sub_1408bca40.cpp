@@ -27,7 +27,7 @@ static_assert(sizeof(Struct_1408bca40_objRef_unk00) == 0x18, "Struct_1408bca40_o
 namespace {
 // Struct_1408bca40_objRef: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_1408bca40_objRef {
-    Struct_1408bca40_objRef_unk00* unk00;  // 00
+    Struct_1408bca40_objRef_unk00* path;  // 00  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_1408bca40_objRef) == 0x8, "Struct_1408bca40_objRef layout");
 }
@@ -36,8 +36,8 @@ static_assert(sizeof(Struct_1408bca40_objRef) == 0x8, "Struct_1408bca40_objRef l
 struct Opaque_1408bca40_thread;
 // Dispatches on object type tag at +0x14 and tail-calls per-thread handlers.
 extern "C" __int64 sub_1408bca40(Struct_1408bca40_objRef* objRef /* src: GUESS (medium) */) {
-    CombatPath_Update(objRef->unk00);
-    int typeTag = objRef->unk00->unk14;  // src: GUESS (high)
+    CombatPath_Update(objRef->path);
+    int typeTag = objRef->path->unk14;  // src: GUESS (high)
     if (typeTag == 5) {
         unsigned int threadIdx = g_tls_index;  // src: GUESS (medium)
         Struct_1408bca40_threadBlock* threadBlock = (Struct_1408bca40_threadBlock*)((char**)__readgsqword(0x58))[threadIdx];  // src: GUESS (medium)

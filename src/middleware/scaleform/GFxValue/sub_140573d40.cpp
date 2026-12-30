@@ -8,7 +8,7 @@ namespace {
 // Struct_140573d40_a1: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_140573d40_a1 {
     unsigned char _pad_0[0x148];
-    void* unk148;  // 148
+    void* defaultEmail;  // 148  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_140573d40_a1) == 0x150, "Struct_140573d40_a1 layout");
 }
@@ -47,7 +47,7 @@ extern "C" long long sub_140573d40(Struct_14056ffd0* object /* src: GUESS (low) 
             data = str_Empty_19;
             oldBuffer = nullptr;
         }
-        BSString_Set_0d710((BSStr*)&(((Struct_140573d40_a1*)object)->unk148), data, 0);
+        BSString_Set_0d710((BSStr*)&(((Struct_140573d40_a1*)object)->defaultEmail), data, 0);
         if (oldBuffer) {
             if (MemoryManager_Instance_uiinitFence != 2)
                 ((MemoryManager*)MemoryManager_Instance_cbuffer)->OneTimeInit(&MemoryManager_Instance_uiinitFence);
@@ -56,8 +56,8 @@ extern "C" long long sub_140573d40(Struct_14056ffd0* object /* src: GUESS (low) 
         Tmp t;
         t.p = nullptr;
         t.flags = 0;
-        if (((Struct_140573d40_a1*)object)->unk148)
-            unk148 = (const char*)(((Struct_140573d40_a1*)object)->unk148);
+        if (((Struct_140573d40_a1*)object)->defaultEmail)
+            unk148 = (const char*)(((Struct_140573d40_a1*)object)->defaultEmail);
         GFxMovieView_CreateString(object->movieView, &t, unk148);
         GFxValue_ObjectInterface_SetMember((void**)object->menuObjectInterface, (char*)object->menuObjectData, str_DefaultEmail, &t,
                                            (object->menuObjectType & 0x8f) == 8);

@@ -7,8 +7,8 @@
 namespace {
 // Struct_14066d2f0_pair: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_14066d2f0_pair {
-    long long unk00;                    // 00
-    long long unk08;                    // 08
+    long long actor;                    // 00  src: GUESS (medium)
+    long long target;                    // 08  src: GUESS (low)
 };
 static_assert(sizeof(Struct_14066d2f0_pair) == 0x10, "Struct_14066d2f0_pair layout");
 }
@@ -23,7 +23,7 @@ BSEventNotifyControl PickpocketToMiscStatHandler::ProcessEvent(void* pair__p) {
     _A0x76ca921f__PickpocketToMiscStatHandler* self /* src: GUESS (high) */ = (_A0x76ca921f__PickpocketToMiscStatHandler*)this;
     Struct_14066d2f0_pair* pair /* src: GUESS (medium) */ = (Struct_14066d2f0_pair*)pair__p;
     // pair[0] is a key compared against the global; pair[1] acts as a presence flag
-    if (pair->unk08 && pair->unk00 && pair->unk00 == TESObjectREFR_pPlayerRefr)
+    if (pair->target && pair->actor && pair->actor == TESObjectREFR_pPlayerRefr)
         MiscStatManager_Increment(TESTrackedEvents_strPocketsPicked, 1);
     return BSEventNotifyControl::kContinue;
 }

@@ -27,10 +27,10 @@ static_assert(offsetof(Struct_141443f50_holder, text) == 0x2B0, "text offset");
 // Struct_141443f50_owner: the object the function is given; its holder pointer is at 23028; src: SHAPE (view, no class identity)
 struct Struct_141443f50_owner {
     unsigned char _pad_0[0x23028];
-    Struct_141443f50_holder* holder;  // 23028
+    Struct_141443f50_holder* callback;  // 23028  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_141443f50_owner) == 0x23030, "Struct_141443f50_owner layout");
-static_assert(offsetof(Struct_141443f50_owner, holder) == 0x23028, "holder offset");
+static_assert(offsetof(Struct_141443f50_owner, callback) == 0x23028, "holder offset");
 
 // Clear: empties the buffer (length and first character); src: GUESS (confidence: medium) (both writes always come together before the append)
 static __forceinline void Clear(Struct_141443f50_text* buffer) {
@@ -43,7 +43,7 @@ static __forceinline void Clear(Struct_141443f50_text* buffer) {
 extern "C" void FixedString_Append_28a50(Struct_141443f50_text* self /* src: GUESS (high) */, const char* text /* src: GUESS (high) */);  // 141328a50
 
 extern "C" void sub_141443f50(Struct_141443f50_owner* owner /* src: GUESS (high) */, const char* text /* src: GUESS (high) */) {
-    Struct_141443f50_holder* holder = owner->holder;
+    Struct_141443f50_holder* holder = owner->callback;
     if (holder->text.unk08 != 0)
         return;
     Struct_141443f50_text* buffer = &holder->text;

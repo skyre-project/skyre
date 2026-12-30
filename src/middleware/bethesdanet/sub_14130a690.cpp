@@ -7,7 +7,7 @@ namespace {
 struct Struct_14130a690_self {
     void* unk00;  // 00
     unsigned char _pad_8[0x8];
-    unsigned char unk10[0x8];  // 10  src: SHAPE (embedded object: address only)
+    unsigned char criticalSection[0x8];  // 10  src: SHAPE (embedded object: address only); name src: GUESS (medium)
 };
 static_assert(sizeof(Struct_14130a690_self) == 0x18, "Struct_14130a690_self layout");
 }
@@ -18,7 +18,7 @@ extern "C" char DAT_141ae87c0[];
 
 extern "C" void* sub_14130a690(Struct_14130a690_self* self, char flags) {
     self->unk00 = bnet_impl_SharedMutex_vftable;
-    ((void (*)(void*))bnet_CriticalSection_dtor)(&self->unk10);
+    ((void (*)(void*))bnet_CriticalSection_dtor)(&self->criticalSection);
     self->unk00 = bnet_impl_RefCount_vftable;
     if ((flags & 1) != 0)
         ((void (*)(void*, int))operator_delete_sized)(self, 0x38);

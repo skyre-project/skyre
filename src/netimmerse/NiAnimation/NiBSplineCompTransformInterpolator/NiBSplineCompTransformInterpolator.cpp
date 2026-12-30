@@ -29,10 +29,10 @@ static_assert(sizeof(Struct_140f79dc0_out) == 0x20, "Struct_140f79dc0_out layout
 namespace {
 // Struct_140f79d30_srcBytes: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
 struct Struct_140f79d30_srcBytes {
-    float unk00;                        // 00
-    float unk04;                        // 04
-    float unk08;                        // 08
-    float unk0C;                        // 0C
+    float translateX;                        // 00  src: GUESS (medium)
+    float translateY;                        // 04  src: GUESS (medium)
+    float translateZ;                        // 08  src: GUESS (medium)
+    float rotateW;                        // 0C  src: GUESS (medium)
     unsigned char _pad_10[0xC];
     float scale;  // 1C  src: GUESS (low)
 };
@@ -212,10 +212,10 @@ NiBSplineCompTransformInterpolator* NiBSplineCompTransformInterpolator::Construc
     float(&pos)[3] = blk.pos;  // src: GUESS (medium)
     __m128 quat;  // src: GUESS (medium)
     float scale;  // src: GUESS (medium)
-    pos[0] = srcBytes->unk00;
-    pos[1] = srcBytes->unk04;
-    pos[2] = srcBytes->unk08;
-    quat = _mm_loadu_ps(&srcBytes->unk0C);
+    pos[0] = srcBytes->translateX;
+    pos[1] = srcBytes->translateY;
+    pos[2] = srcBytes->translateZ;
+    quat = _mm_loadu_ps(&srcBytes->rotateW);
     scale = srcBytes->scale;
     _mm_storeu_ps(blk.quat, quat);
     blk.scale = scale;

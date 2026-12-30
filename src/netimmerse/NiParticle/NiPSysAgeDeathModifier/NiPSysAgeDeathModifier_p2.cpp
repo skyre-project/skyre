@@ -14,9 +14,9 @@ namespace {
 struct Struct_140fa6a70_v {
     void* unk00;  // 00
     unsigned char _pad_8[0x28];
-    signed char unk30;  // +30
+    signed char spawnOnDeath;  // +30  src: GUESS (low) (field of NiPSysAgeDeathModifier)
     unsigned char _pad_31[0x7];
-    long long unk38;  // 38
+    long long pkSpawnModifier;  // 38  src: GUESS (low) (field of NiPSysAgeDeathModifier)
 };
 static_assert(sizeof(Struct_140fa6a70_v) == 0x40, "Struct_140fa6a70_v layout");
 }
@@ -46,8 +46,8 @@ NiPSysAgeDeathModifier* NiPSysAgeDeathModifier::Create() {
     if (v) {
         NiPSysModifier_ctor_a12b0((NiPSysModifier*)v);
         v->unk00 = NiPSysAgeDeathModifier_vftable;
-        v->unk30 = 0;
-        v->unk38 = 0;
+        v->spawnOnDeath = 0;
+        v->pkSpawnModifier = 0;
         return (NiPSysAgeDeathModifier*)v;
     }
     return nullptr;

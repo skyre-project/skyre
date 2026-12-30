@@ -21,7 +21,7 @@ static_assert(sizeof(Struct_14134c030_holder) == 0x8A8, "Struct_14134c030_holder
 // Struct_14134c030_owner: the fields this function uses of the first argument; src: SHAPE (a view, class not known)
 struct Struct_14134c030_owner {
     unsigned char _pad_0[0x23028];
-    Struct_14134c030_holder* unk23028;  // 23028
+    Struct_14134c030_holder* callback;  // 23028  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_14134c030_owner) == 0x23030, "Struct_14134c030_owner layout");
 }
@@ -30,7 +30,7 @@ static_assert(sizeof(Struct_14134c030_owner) == 0x23030, "Struct_14134c030_owner
 extern "C" void FixedString_Append_28a50(Struct_14134c030_string* self, const char* text);  // 141328a50
 
 extern "C" void sub_14134c030(Struct_14134c030_owner* owner /* src: GUESS (medium) */, const char* text /* src: GUESS (high) */) {
-    Struct_14134c030_string* string = &owner->unk23028->unk890;
+    Struct_14134c030_string* string = &owner->callback->unk890;
     if (string->length != 0)
         return;
     string->length = 0;

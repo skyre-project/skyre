@@ -8,10 +8,10 @@ namespace {
 // Struct_14158f1e0_req: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_14158f1e0_req {
     unsigned char _pad_0[0x8];
-    void* unk08;                        // 08
-    void* unk10;                        // 10
-    void* unk18;                        // 18
-    char* unk20;                        // 20
+    void* positions;                        // 08  src: GUESS (medium)
+    void* colors;                        // 10  src: GUESS (medium)
+    void* indices;                        // 18  src: GUESS (medium)
+    char* targetGeometry;                        // 20  src: GUESS (low)
 };
 static_assert(sizeof(Struct_14158f1e0_req) == 0x28, "Struct_14158f1e0_req layout");
 }
@@ -40,12 +40,12 @@ extern "C" u64 sub_14158f1e0(Struct_14158f1e0_req* req /* src: GUESS (low) */) {
     Opaque_14158f1e0_entries* entries = (Opaque_14158f1e0_entries*)heap->Allocate(((unsigned int*)req)[0] * 12u, 8);  // src: GUESS (medium)
     Opaque_14158f1e0_pairs* pairs = (Opaque_14158f1e0_pairs*)heap->Allocate((u64)((unsigned int*)req)[0] * 16u, 8);  // src: GUESS (medium)
     Opaque_14158f1e0_indices* indices = (Opaque_14158f1e0_indices*)heap->Allocate((u64)((unsigned int*)req)[1] * 2u, 8);  // src: GUESS (medium)
-    crt_memcpy(entries, req->unk08, (u64)((unsigned int*)req)[0] * 12u);
-    crt_memcpy(pairs, req->unk10, (u64)((unsigned int*)req)[0] * 16u);
-    crt_memcpy(indices, req->unk18, (u64)((unsigned int*)req)[1] * 2u);
+    crt_memcpy(entries, req->positions, (u64)((unsigned int*)req)[0] * 12u);
+    crt_memcpy(pairs, req->colors, (u64)((unsigned int*)req)[0] * 16u);
+    crt_memcpy(indices, req->indices, (u64)((unsigned int*)req)[1] * 2u);
     u64 dispatchResult = (*(u64(**)(char*, unsigned, unsigned, void*, u64, void*, void*))(*(char**)IRendererResourceManager_pInstance + 8))(  // src: GUESS (low)
         IRendererResourceManager_pInstance, ((unsigned int*)req)[1] / 3, ((unsigned int*)req)[0], entries, 0, pairs, indices);  // src: GUESS (medium)
-    char* obj = req->unk20;  // src: GUESS (medium)
+    char* obj = req->targetGeometry;  // src: GUESS (medium)
     (*(void (**)(void*, u64, bool))(*(char**)obj + 0x1a8))(obj, dispatchResult, true);
     *(u64*)req = 0;
     heap->Deallocate((u64)indices);

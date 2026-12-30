@@ -8,10 +8,10 @@ namespace {
 // Struct_1407749c0_self: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_1407749c0_self {
     unsigned char _pad_0[0x18];
-    unsigned char unk18[0x18];          // 18  src: SHAPE (embedded object: address only)
-    unsigned char unk30[0x18];          // 30  src: SHAPE (embedded object: address only)
-    unsigned char unk48[0x8];           // 48  src: SHAPE (embedded object: address only)
-    bool unk50;                         // 50
+    unsigned char pendingAdd[0x18];          // 18  src: SHAPE (embedded object: address only); name src: GUESS (medium)
+    unsigned char pendingRemove[0x18];          // 30  src: SHAPE (embedded object: address only); name src: GUESS (medium)
+    unsigned char lock[0x8];           // 48  src: SHAPE (embedded object: address only); name src: GUESS (medium)
+    bool isNotifying;                         // 50  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_1407749c0_self) == 0x51, "Struct_1407749c0_self layout");
 }
@@ -78,11 +78,11 @@ extern "C" void sub_1407749c0(Struct_1407749c0_self* self /* src: GUESS (medium)
     if (!key)
         return;
 
-    SpinLockGuard guard((volatile unsigned long*)&self->unk48);  // src: GUESS (medium)
+    SpinLockGuard guard((volatile unsigned long*)&self->lock);  // src: GUESS (medium)
 
     // Flag at +0x50 selects between the queue (+0x30) and the primary array (+0x00).
-    if (self->unk50) {
-        Arr* queueArr = (Arr*)&self->unk30;  // src: GUESS (low)
+    if (self->isNotifying) {
+        Arr* queueArr = (Arr*)&self->pendingRemove;  // src: GUESS (low)
         if (FindIndex(queueArr, (unsigned long long*)&key) == 0xFFFFFFFF) {
             BSTArray_PushBack_4a730(queueArr, &key);
         }
@@ -95,7 +95,7 @@ extern "C" void sub_1407749c0(Struct_1407749c0_self* self /* src: GUESS (medium)
     }
 
     // Secondary array at +0x18: remove the key and shift the tail down.
-    Arr* secondaryArr = (Arr*)&self->unk18;  // src: GUESS (low)
+    Arr* secondaryArr = (Arr*)&self->pendingAdd;  // src: GUESS (low)
     unsigned int idx2 = FindIndex(secondaryArr, (unsigned long long*)&key);  // src: GUESS (medium)
     if (idx2 != 0xFFFFFFFF) {
         unsigned int n = secondaryArr->size;  // src: GUESS (medium)

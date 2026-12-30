@@ -11,7 +11,7 @@ namespace {
 // Struct_1408d5ff0_refCounted: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_1408d5ff0_refCounted {
     unsigned char _pad_0[0x8];
-    int unk08;  // 08
+    int refCount;  // 08  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_1408d5ff0_refCounted) == 0xC, "Struct_1408d5ff0_refCounted layout");
 }
@@ -20,7 +20,7 @@ namespace {
 // Struct_1408d5ff0_refTmp: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_1408d5ff0_refTmp {
     char* unk00;                        // 00
-    int unk08;                          // 08
+    int refCount;                          // 08  src: GUESS (medium)
     unsigned char _pad_C[0x4];
 };
 static_assert(sizeof(Struct_1408d5ff0_refTmp) == 0x10, "Struct_1408d5ff0_refTmp layout");
@@ -60,11 +60,11 @@ extern "C" CombatPathBuilderT* sub_1408d5ff0(Struct_1408d5ff0_refCounted* refCou
     CombatPathBuilderT* created = (CombatPathBuilderT*)behavior;  // src: GUESS (medium)
     if (behavior) {
         if (refCounted)
-            _InterlockedIncrement((volatile long*)&refCounted->unk08);
+            _InterlockedIncrement((volatile long*)&refCounted->refCount);
         guard.p = (char*)refCounted;
         refTmp = (Struct_1408d5ff0_refTmp*)refCounted;
         if (refCounted)
-            _InterlockedIncrement((volatile long*)&refCounted->unk08);
+            _InterlockedIncrement((volatile long*)&refCounted->refCount);
         pendingRelease = 3;  // bits: 1 = guard owns ref, 2 = refTmp needs release
         behavior->Construct((void**)(&refTmp), (volatile long**)ctorArg);
         *(void**)created = CombatPathBuilderT_CombatPathBuilderOpen_CombatPathingGoalPolicyFindCover_CombatPathi_vftable;
@@ -74,7 +74,7 @@ extern "C" CombatPathBuilderT* sub_1408d5ff0(Struct_1408d5ff0_refCounted* refCou
     if (pendingRelease & 2) {
         pendingRelease &= ~2;
         if (refTmp) {
-            if (_InterlockedExchangeAdd((volatile long*)&refTmp->unk08, -1) == 1)
+            if (_InterlockedExchangeAdd((volatile long*)&refTmp->refCount, -1) == 1)
                 ((PolymorphicObject*)refTmp)->DeletingDtor(1);
         }
     }

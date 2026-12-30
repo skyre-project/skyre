@@ -6,11 +6,11 @@ namespace {
 // Struct_141387dd0_a1: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_141387dd0_a1 {
     unsigned char _pad_0[0x28];
-    unsigned char unk28[0x10];          // 28  src: SHAPE (embedded object: address only)
+    unsigned char weakOwner[0x10];          // 28  src: SHAPE (embedded object: address only); name src: GUESS (medium)
     unsigned char unk38;                // 38
     unsigned char unk39;                // 39
     unsigned char _pad_3A[0x56];
-    unsigned char unk90[0x8];  // 90  src: SHAPE (embedded object: address only)
+    unsigned char lock[0x8];  // 90  src: SHAPE (embedded object: address only); name src: GUESS (medium)
 };
 static_assert(sizeof(Struct_141387dd0_a1) == 0x98, "Struct_141387dd0_a1 layout");
 }
@@ -40,10 +40,10 @@ struct Ref {
 // virtual: its callers may test eax). The value in al is unchanged.
 extern "C" unsigned int sub_141387dd0(Struct_141387dd0_a1* self /* src: GUESS (medium) */) {
     Ref r;
-    WeakPtr_Lock_132d0(&self->unk28, &r);
+    WeakPtr_Lock_132d0(&self->weakOwner, &r);
     bool result;
     if (r.v6) {
-        char* unk90 = (char*)&self->unk90;
+        char* unk90 = (char*)&self->lock;
         if (unk90)
             ((void (*)(void*))bnet_SharedMutex_lock)(unk90);
         result = self->unk38 || self->unk39;

@@ -8,10 +8,10 @@ struct Opaque_140e33220_result;
 namespace {
 // Struct_140e33220_a1: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_140e33220_a1 {
-    void* unk00;                        // 00
-    unsigned long long unk08;           // 08
+    void* entries;                        // 00  src: GUESS (medium)
+    unsigned long long count;           // 08  src: GUESS (medium)
     unsigned char _pad_10[0x78];
-    unsigned char unk88;  // 88
+    unsigned char flags;  // 88  src: GUESS (medium)
     unsigned char _pad_89[0x7];
 };
 static_assert(sizeof(Struct_140e33220_a1) == 0x90, "Struct_140e33220_a1 layout");
@@ -19,9 +19,9 @@ static_assert(sizeof(Struct_140e33220_a1) == 0x90, "Struct_140e33220_a1 layout")
 
 extern "C" void* sub_140e33220(Struct_140e33220_a1* table /* src: GUESS (low) */, uint32_t index /* src: GUESS (low) */) {
     size_t idx = index;
-    if (idx >= table->unk08)
+    if (idx >= table->count)
         return nullptr;
-    Opaque_140e33220_result* result = (Opaque_140e33220_result*)((void**)table->unk00)[idx];
-    table->unk88 |= 1;
+    Opaque_140e33220_result* result = (Opaque_140e33220_result*)((void**)table->entries)[idx];
+    table->flags |= 1;
     return result;
 }

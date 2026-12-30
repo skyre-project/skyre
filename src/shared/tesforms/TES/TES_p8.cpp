@@ -48,7 +48,7 @@ namespace {
 // Struct_1401a5d30_ret: the fields this code uses; src: SHAPE (1 accesses, class not known)
 struct Struct_1401a5d30_ret {
     unsigned char _pad_0[0x30];
-    char* unk30;  // 30
+    char* parentNode;  // 30  src: GUESS (medium)
 };
 }
 
@@ -77,9 +77,9 @@ namespace {
 // Struct_1401a5c50_target: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_1401a5c50_target {
     unsigned char _pad_0[0x68];
-    void* unk68;  // 68
+    void* loadedData;  // 68  src: GUESS (medium)
     unsigned char _pad_70[0x88];
-    void* unkF8;  // F8
+    void* currentProcess;  // F8  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_1401a5c50_target) == 0x100, "Struct_1401a5c50_target layout");
 }
@@ -90,7 +90,7 @@ namespace {
 // Struct_1401a5d30_typed: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_1401a5d30_typed {
     unsigned char _pad_0[0xF8];
-    void* unkF8;  // F8
+    void* currentProcess;  // F8  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_1401a5d30_typed) == 0x100, "Struct_1401a5d30_typed layout");
 }
@@ -98,7 +98,7 @@ namespace {
 // Struct_1401a5d30_ref_2: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_1401a5d30_ref_2 {
     unsigned char _pad_0[0x13];
-    unsigned char unk13;  // 13
+    unsigned char formFlagsByte;  // 13  src: GUESS (low)
 };
 static_assert(sizeof(Struct_1401a5d30_ref_2) == 0x14, "Struct_1401a5d30_ref_2 layout");
 }
@@ -516,8 +516,8 @@ bool TES::CanAttach3D(TESForm* form /* src: GUESS (medium) */) {
     if (form->formType == '>') {
         target = form;
     }
-    if (target != nullptr && ((Struct_1401a5c50_target*)target)->unk68 != nullptr && ((Struct_1401a5c50_target*)target)->unkF8 != nullptr) {
-        char busy = AIProcess_Test3DUpdateFlags(((Struct_1401a5c50_target*)target)->unkF8, 0x20);  // src: GUESS (low) (result of a status query)
+    if (target != nullptr && ((Struct_1401a5c50_target*)target)->loadedData != nullptr && ((Struct_1401a5c50_target*)target)->currentProcess != nullptr) {
+        char busy = AIProcess_Test3DUpdateFlags(((Struct_1401a5c50_target*)target)->currentProcess, 0x20);  // src: GUESS (low) (result of a status query)
         return busy == 0;  // src: GUESS (low)
     }
     return true;
@@ -562,7 +562,7 @@ void TES::AttachModel(TESObjectREFR* ref /* src: GUESS (medium) */, TESObjectCEL
     if (!ref)
         return;
     if (TESObjectREFR_GetVisibleDistant((char*)ref) && vf380((char*)ref) && TESObjectREFR_HasTemp3D((char*)ref)) {
-        Struct_1401a5d30_subNode* subNode = (Struct_1401a5d30_subNode*)((Struct_1401a5d30_ret*)(vf380((char*)ref)))->unk30;  // src: GUESS (medium)
+        Struct_1401a5d30_subNode* subNode = (Struct_1401a5d30_subNode*)((Struct_1401a5d30_ret*)(vf380((char*)ref)))->parentNode;  // src: GUESS (medium)
         if (subNode) {
             void (**subVtbl)(char*, char*) = (void (**)(char*, char*))subNode->unk00;  // src: GUESS (medium)
             Opaque_1401a5d30_ref380* ref380 = (Opaque_1401a5d30_ref380*)vf380((char*)ref);  // src: GUESS (medium)
@@ -576,7 +576,7 @@ void TES::AttachModel(TESObjectREFR* ref /* src: GUESS (medium) */, TESObjectCEL
         return;
     TESObjectREFR* typed = (TESObjectREFR*)((ref->formType == 0x3E) ? (char*)ref : 0);  // src: GUESS (medium)
     if (typed && typed->loadedData != nullptr) {
-        Opaque_1401a5d30_attached* attached = (Opaque_1401a5d30_attached*)(((Struct_1401a5d30_typed*)typed)->unkF8);  // src: GUESS (medium)
+        Opaque_1401a5d30_attached* attached = (Opaque_1401a5d30_attached*)(((Struct_1401a5d30_typed*)typed)->currentProcess);  // src: GUESS (medium)
         if (attached && ((unsigned char (*)(void* a, unsigned b))AIProcess_Test3DUpdateFlags)(attached, 0x20))
             return;
     }
@@ -612,7 +612,7 @@ void TES::AttachModel(TESObjectREFR* ref /* src: GUESS (medium) */, TESObjectCEL
                 TESObjectCELL_AttachReference3D(ctx, ref, 0);
                 TESObjectREFR_UpdateReference3D((char*)ref);
             }
-            if ((((Struct_1401a5d30_ref_2*)ref)->unk13 & 1) && (unsigned char)sub_1402f5930((char*)ref)) {
+            if ((((Struct_1401a5d30_ref_2*)ref)->formFlagsByte & 1) && (unsigned char)sub_1402f5930((char*)ref)) {
                 TESObjectREFR_RemoveMasterParticleAddonNodes((char*)node3d);
             } else {
                 LOADED_REF_DATA* dataBlock = ref->loadedData;  // src: GUESS (low)

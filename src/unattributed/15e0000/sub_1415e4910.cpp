@@ -7,7 +7,7 @@ namespace {
 // Struct_1415e4910_obj: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
 struct Struct_1415e4910_obj {
     unsigned char _pad_0[0x38];
-    long long unk38;  // 38
+    long long functorImpl;  // 38  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_1415e4910_obj) == 0x40, "Struct_1415e4910_obj layout");
 }
@@ -16,17 +16,17 @@ extern "C" char DAT_14369aca2;
 extern "C" void sub_1415e4910(unsigned a /* src: GUESS (low) */, Struct_1415e4910_obj* obj /* src: GUESS (low) */, unsigned b /* src: GUESS (low) */, long long c /* src: GUESS (low) */) {
     long long* h;  // src: GUESS (medium) (handle read from obj+0x38, released at the end)
     if (g_InitGlobalTables_flag == 0) {
-        h = (long long*)obj->unk38;
+        h = (long long*)obj->functorImpl;
     } else {
         char buf[0x40];  // src: GUESS (medium) (0x40-byte callable wrapper; the callee moves the +0x38 pointer too)
         long long impl = 0;  // src: GUESS (low) (result of the wrapper's vtbl[0] call)
-        long long* p = (long long*)obj->unk38;  // src: GUESS (medium) (object at obj+0x38)
+        long long* p = (long long*)obj->functorImpl;  // src: GUESS (medium) (object at obj+0x38)
         if (p != 0) impl = (*(long long (**)(void*, void*)) * (long long*)p)(p, buf);
         RegisterEventCallback(a, buf, b, c);
-        h = (long long*)obj->unk38;
+        h = (long long*)obj->functorImpl;
     }
     if (h != 0) {
         (*(void (**)(void*, bool))(*(long long*)h + 0x20))(h, h != (long long*)obj);
-        obj->unk38 = 0;
+        obj->functorImpl = 0;
     }
 }

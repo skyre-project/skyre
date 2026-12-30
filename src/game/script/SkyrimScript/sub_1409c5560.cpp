@@ -7,7 +7,7 @@ namespace {
 // Struct_1409c5560_self: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_1409c5560_self {
     unsigned char _pad_0[0x8];
-    unsigned char unk08[0x10];          // 08  src: SHAPE (embedded object: address only)
+    unsigned char scriptVariable[0x10];          // 08  src: SHAPE (embedded object: address only); name src: GUESS (medium)
     unsigned char unk18[0x8];           // 18  src: SHAPE (embedded object: address only)
     unsigned char unk20[0x8];           // 20  src: SHAPE (embedded object: address only)
     unsigned char unk28[0x8];           // 28  src: SHAPE (embedded object: address only)
@@ -23,7 +23,7 @@ extern "C" long long sub_1409c5560(Struct_1409c5560_self* self /* src: GUESS (me
         BSFixedString_Release(&self->unk28);
         BSFixedString_Release(&self->unk20);
         BSFixedString_Release(&self->unk18);
-        return ((long long (*)(char*))BSScript_Variable_Cleanup)((char*)&self->unk08);
+        return ((long long (*)(char*))BSScript_Variable_Cleanup)((char*)&self->scriptVariable);
     } catch (...) {
         throw;
     }

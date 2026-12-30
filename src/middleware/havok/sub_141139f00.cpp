@@ -8,9 +8,9 @@ namespace {
 // Struct_141139f00_a1: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_141139f00_a1 {
     unsigned char _pad_0[0x10];
-    void* unk10;  // 10
+    void* rootNode;  // 10  src: GUESS (medium)
     unsigned char _pad_18[0x8];
-    unsigned char unk20[0x8];  // 20  src: SHAPE (embedded object: address only)
+    unsigned char nodeManager[0x8];  // 20  src: SHAPE (embedded object: address only); name src: GUESS (medium)
 };
 static_assert(sizeof(Struct_141139f00_a1) == 0x28, "Struct_141139f00_a1 layout");
 }
@@ -48,7 +48,7 @@ extern "C" int sub_141139f00(
     if (!tree)
         return 0;
 
-    BvhNode* node = (BvhNode*)tree->unk10;
+    BvhNode* node = (BvhNode*)tree->rootNode;
     if (!node)
         return 0;
 
@@ -78,7 +78,7 @@ extern "C" int sub_141139f00(
         if (skipIdx == 0x7FFF) {
             skipNode = nullptr;
         } else {
-            skipNode = (BvhNode*)hkAabbTreeNodeManager_getNode_Size48((char*)&tree->unk20, (char*)(uintptr_t)skipIdx);
+            skipNode = (BvhNode*)hkAabbTreeNodeManager_getNode_Size48((char*)&tree->nodeManager, (char*)(uintptr_t)skipIdx);
         }
 
         __m128 t0 = _mm_mul_ps(_mm_sub_ps(bmin, rayOrig), invDir);
@@ -99,7 +99,7 @@ extern "C" int sub_141139f00(
 
         if ((_mm_movemask_ps(_mm_cmplt_ps(tmin, tmax)) & 1) != 0) {
             if ((node->flags & 0x8000) == 0) {
-                node = (BvhNode*)hkAabbTreeNodeManager_getNode_Size48((char*)&tree->unk20, (char*)(uintptr_t)node->childIdx);
+                node = (BvhNode*)hkAabbTreeNodeManager_getNode_Size48((char*)&tree->nodeManager, (char*)(uintptr_t)node->childIdx);
                 continue;
             }
             if (hitCallback) {

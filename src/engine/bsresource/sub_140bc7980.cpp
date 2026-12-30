@@ -11,7 +11,7 @@ namespace {
 // Struct_140bc7980_unk168: the fields this code uses; src: SHAPE (1 accesses, class not known)
 struct Struct_140bc7980_unk168 {
     unsigned char _pad_0[0x8000];
-    unsigned char unk8000[0x8];  // 8000
+    unsigned char writeIndex[0x8];  // 8000  src: GUESS (medium)
 };
 }
 
@@ -19,7 +19,7 @@ namespace {
 // Struct_140bc7980_poolBase: the fields this code uses; src: SHAPE (1 accesses, class not known)
 struct Struct_140bc7980_poolBase {
     unsigned char _pad_0[0x6000];
-    unsigned char unk6000[0x8];  // 6000
+    unsigned char freeSlots[0x8];  // 6000  src: GUESS (medium)
 };
 }
 
@@ -27,7 +27,7 @@ namespace {
 // Struct_140bc7980_mgr_2: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_140bc7980_mgr_2 {
     unsigned char _pad_0[0x168];
-    unsigned char unk168[0x8];  // 168  src: SHAPE (embedded object: address only)
+    unsigned char pool[0x8];  // 168  src: SHAPE (embedded object: address only); name src: GUESS (medium)
 };
 static_assert(sizeof(Struct_140bc7980_mgr_2) == 0x170, "Struct_140bc7980_mgr_2 layout");
 }
@@ -153,12 +153,12 @@ extern "C" unsigned sub_140bc7980(Struct_140bc7980_mgr* mgr /* src: GUESS (mediu
         u64 prevHandle = (u64)slot->poolSlot;  // src: GUESS (medium) (handle previously held by slot)
         if (prevHandle) {
             slot->poolSlot = 0;
-            u64 poolBase = (u64)((Struct_140bc7980_mgr_2*)mgr)->unk168;  // src: GUESS (medium) (handle table base)
+            u64 poolBase = (u64)((Struct_140bc7980_mgr_2*)mgr)->pool;  // src: GUESS (medium) (handle table base)
             if (prevHandle >= poolBase && prevHandle < poolBase + 0x6000) {
                 BSFixedString_Release((void*)&((Struct_140546ee0*)prevHandle)->name);
                 unsigned releaseSpins = 0;
-                u64 poolSlotAddr = poolBase + 8ull * (unsigned)_InterlockedExchangeAdd((volatile long*)&((Struct_140bc7980_unk168*)poolBase)->unk8000[0], 1);
-                while (_InterlockedCompareExchange64((volatile long long*)&((Struct_140bc7980_poolBase*)poolSlotAddr)->unk6000[0], prevHandle, 0)) {
+                u64 poolSlotAddr = poolBase + 8ull * (unsigned)_InterlockedExchangeAdd((volatile long*)&((Struct_140bc7980_unk168*)poolBase)->writeIndex[0], 1);
+                while (_InterlockedCompareExchange64((volatile long long*)&((Struct_140bc7980_poolBase*)poolSlotAddr)->freeSlots[0], prevHandle, 0)) {
                     unsigned long s;
                     if (releaseSpins >= 0x2710)
                         s = 1;

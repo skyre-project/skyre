@@ -8,7 +8,7 @@ namespace {
 // Struct_140991430_list: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_140991430_list {
     unsigned char _pad_0[0x10];
-    unsigned int unk10;  // 10
+    unsigned int count;  // 10  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_140991430_list) == 0x14, "Struct_140991430_list layout");
 }
@@ -29,7 +29,7 @@ namespace {
 // Struct_140991430_entry: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_140991430_entry {
     unsigned char _pad_0[0x28];
-    Struct_140991430_entry_unk28* unk28;  // 28
+    Struct_140991430_entry_unk28* argument;  // 28  src: GUESS (low)
 };
 static_assert(sizeof(Struct_140991430_entry) == 0x30, "Struct_140991430_entry layout");
 }
@@ -38,13 +38,13 @@ extern "C" char* BGSSaveLoadManager_GetSaveFileList(void* a);  // 1406239f0
 extern "C" char BGSSaveLoadFileEntry_SaveGame(void* a);
 
 extern "C" char sub_140991430(Opaque_140991430_ctx* ctx /* src: GUESS (low) */, Struct_140991430_entry* entry /* src: GUESS (medium) */) {
-    double indexValue = entry->unk28->unk10;  // src: GUESS (medium)
+    double indexValue = entry->argument->unk10;  // src: GUESS (medium)
     if (indexValue == 0.0) {
         return ((BGSSaveLoadManager*)pSaveLoadManager)->Save_Impl(2u, 0, 0);
     }
     unsigned int zeroBasedIndex = indexValue - 1.0;  // src: GUESS (medium)
     Struct_140991430_list* list = (Struct_140991430_list*)BGSSaveLoadManager_GetSaveFileList(pSaveLoadManager);  // src: GUESS (low)
-    if (zeroBasedIndex < list->unk10) {
+    if (zeroBasedIndex < list->count) {
         int entryCount = *(int*)(BGSSaveLoadManager_GetSaveFileList(pSaveLoadManager) + 0x10);  // src: GUESS (medium)
         list = (Struct_140991430_list*)*(char**)BGSSaveLoadManager_GetSaveFileList(pSaveLoadManager);
         Struct_1406145c0* element = (Struct_1406145c0*)(*(char**)((char*)list + 8 * (entryCount - (int)zeroBasedIndex - 1)));  // src: GUESS (medium)

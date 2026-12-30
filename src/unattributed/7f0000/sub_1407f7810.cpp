@@ -12,7 +12,7 @@
 namespace {
 // Struct_1407f7810_globalRef: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_1407f7810_globalRef {
-    void* unk00;  // 00
+    void* heldRef;  // 00  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_1407f7810_globalRef) == 0x8, "Struct_1407f7810_globalRef layout");
 }
@@ -64,11 +64,11 @@ extern "C" void sub_1407f7810(Struct_1407f7810* self /* src: GUESS (medium) */) 
 
     // Tag 0x35 is active only while the global chain is cleared.
     Struct_1407f7810_globalRef* globalRef = (Struct_1407f7810_globalRef*)g_Projectile_ShutdownSharedReferences_ptr_3;  // src: GUESS (medium)
-    void* cur = globalRef->unk00;  // src: GUESS (medium)
+    void* cur = globalRef->heldRef;  // src: GUESS (medium)
     if (cur) {
-        globalRef->unk00 = 0;
+        globalRef->heldRef = 0;
         ReleaseRef(cur);
-        cur = globalRef->unk00;
+        cur = globalRef->heldRef;
     }
     AssignRef((void**)g_Projectile_ShutdownSharedReferences_pNiRefObject, (NiRefObject*)cur);
     cur = *(void**)g_Projectile_ShutdownSharedReferences_pNiRefObject;

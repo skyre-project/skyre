@@ -6,7 +6,7 @@ namespace {
 // Struct_1408fc730_pp: the fields this code uses; src: SHAPE (1 accesses, class not known)
 struct Struct_1408fc730_pp {
     unsigned char _pad_0[0x8];
-    unsigned char unk08[0x8];           // 08
+    unsigned char refCount[0x8];           // 08  src: GUESS (medium)
 };
 }
 
@@ -14,9 +14,9 @@ namespace {
 // Struct_1408fc730_self: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_1408fc730_self {
     unsigned char _pad_0[0x8];
-    char* unk08;                        // 08
+    char* elements;                        // 08  src: GUESS (medium)
     unsigned char _pad_10[0x60];
-    unsigned char unk70[0x8];           // 70  src: SHAPE (embedded object: address only)
+    unsigned char count[0x8];           // 70  src: SHAPE (embedded object: address only); name src: GUESS (medium)
 };
 static_assert(sizeof(Struct_1408fc730_self) == 0x78, "Struct_1408fc730_self layout");
 }
@@ -34,13 +34,13 @@ extern "C" unsigned sub_1408fc730(unsigned* self /* src: GUESS (low) */, s64* pp
   functor.vt = vtbl_14196dc48;
   functor.owner = self;
   unsigned slot;  // src: GUESS (medium)
-  EH(slot = BSTArrayBase_AddUninitialized((char*)((Struct_1408fc730_self*)self)->unk70, &functor, *self & 0x7FFFFFFFu, 8));  // src: GUESS (low)
+  EH(slot = BSTArrayBase_AddUninitialized((char*)((Struct_1408fc730_self*)self)->count, &functor, *self & 0x7FFFFFFFu, 8));  // src: GUESS (low)
   if (slot != 0xFFFFFFFFu) {
     char* elems;  // src: GUESS (medium)
-    if ((int)*self < 0) elems = (char*)&((Struct_1408fc730_self*)self)->unk08;
-    else elems = ((Struct_1408fc730_self*)self)->unk08;  // src: GUESS (low)
+    if ((int)*self < 0) elems = (char*)&((Struct_1408fc730_self*)self)->elements;
+    else elems = ((Struct_1408fc730_self*)self)->elements;  // src: GUESS (low)
     ((long long*)elems)[(unsigned long long)slot] = *pp;
-    if (*pp != 0) _InterlockedIncrement((volatile long*)&((Struct_1408fc730_pp*)(*pp))->unk08[0]);
+    if (*pp != 0) _InterlockedIncrement((volatile long*)&((Struct_1408fc730_pp*)(*pp))->refCount[0]);
   }
   return slot;  // src: GUESS (low)
 }

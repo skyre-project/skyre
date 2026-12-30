@@ -28,7 +28,7 @@ namespace {
 // Struct_1401d18c0_candidate: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_1401d18c0_candidate {
     unsigned char _pad_0[0xC0];
-    char* unkC0;  // C0
+    char* objectPalette;  // C0  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_1401d18c0_candidate) == 0xC8, "Struct_1401d18c0_candidate layout");
 }
@@ -45,7 +45,7 @@ static_assert(sizeof(Struct_1401d18c0_chainHead) == 0x10, "Struct_1401d18c0_chai
 namespace {
 // Struct_1401d18c0_slotField: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_1401d18c0_slotField {
-    void* unk00;  // 00
+    void* name;  // 00  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_1401d18c0_slotField) == 0x8, "Struct_1401d18c0_slotField layout");
 }
@@ -93,10 +93,10 @@ long long TESModelDB___A0x42b16df0__TESProcessor::Update3DNode(unsigned int* ctx
             Struct_1401d18c0_candidate* candidate = 0;  // src: GUESS (medium)
             if (inChain) candidate = (Struct_1401d18c0_candidate*)owner;
             if (candidate) {
-                char* subObj = candidate->unkC0;  // src: GUESS (medium)
+                char* subObj = candidate->objectPalette;  // src: GUESS (medium)
                 if (subObj) {
                     Struct_1401d18c0_slotField* slotField = (Struct_1401d18c0_slotField*)&((NiObjectNET*)(*pNode))->name.data;  // src: GUESS (medium)
-                    if (slotField->unk00)
+                    if (slotField->name)
                         ((NiAVObjectPalette*)subObj)->SetAVObject(slotField, nullptr);
                 }
             }

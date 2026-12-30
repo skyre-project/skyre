@@ -16,7 +16,7 @@ static_assert(sizeof(Struct_14088e030_owner_unk00) == 0x18, "Struct_14088e030_ow
 namespace {
 // Struct_14088e030_owner: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_14088e030_owner {
-    Struct_14088e030_owner_unk00* unk00;  // 00
+    Struct_14088e030_owner_unk00* path;  // 00  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_14088e030_owner) == 0x8, "Struct_14088e030_owner layout");
 }
@@ -31,8 +31,8 @@ extern "C" void CombatBehaviorThread_SetStatus(void* thread /* src: GUESS (low) 
 extern "C" void CombatPath_Update(void* owner /* src: GUESS (low) */);  // 1408d8da0
 
 extern "C" void sub_14088e030(Struct_14088e030_owner* owner /* src: GUESS (medium) */) {
-    CombatPath_Update(owner->unk00);
-    int state = owner->unk00->unk14;  // src: GUESS (medium)
+    CombatPath_Update(owner->path);
+    int state = owner->path->unk14;  // src: GUESS (medium)
     if (state == 5) {
         // TLS slot lookup: per-thread combat context at +0x6a0
         Opaque_14088e030_thread* thread = (Opaque_14088e030_thread*)*(char**)(((char**)__readgsqword(0x58))[g_tls_index] + 0x6a0);  // src: GUESS (medium)

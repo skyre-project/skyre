@@ -18,9 +18,9 @@ namespace {
 // Struct_140e13af0_v1: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
 struct Struct_140e13af0_v1 {
     unsigned char _pad_0[0x28];
-    void* unk28;                        // 28
-    long long unk30;                    // 30
-    long long unk38;                    // 38
+    void* freeList;                        // 28  src: GUESS (medium)
+    long long queueHead;                    // 30  src: GUESS (medium)
+    long long queueTail;                    // 38  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_140e13af0_v1) == 0x40, "Struct_140e13af0_v1 layout");
 }
@@ -32,7 +32,7 @@ extern "C" long long sub_140e13af0(char** self) {
     Struct_140e13af0_v1* object = (Struct_140e13af0_v1*)*self;
     long long result;
     if (object) {
-        Struct_140e13af0_v2* unk28 = (Struct_140e13af0_v2*)object->unk28;
+        Struct_140e13af0_v2* unk28 = (Struct_140e13af0_v2*)object->freeList;
         while (unk28) {
             char* waitImpl = (char*)unk28;
             unk28 = (Struct_140e13af0_v2*)unk28->next;
@@ -40,9 +40,9 @@ extern "C" long long sub_140e13af0(char** self) {
             GMemoryHeap* mm = GMemory_pGlobalHeap;
             mm->vtbl->Free(mm, waitImpl);
         }
-        object->unk28 = 0;
-        object->unk38 = 0;
-        object->unk30 = 0;
+        object->freeList = 0;
+        object->queueTail = 0;
+        object->queueHead = 0;
         ((void (*)(void*))GLock_dtor)(object);
         GMemoryHeap* mm2 = GMemory_pGlobalHeap;
         return ((long long (*)(void*, void*))mm2->vtbl->Free)(mm2, object);

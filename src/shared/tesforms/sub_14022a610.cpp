@@ -18,7 +18,7 @@ namespace {
 // Struct_14022a610_item: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_14022a610_item {
     unsigned char _pad_0[0x18];
-    unsigned int unk18;  // 18
+    unsigned int lock;  // 18  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_14022a610_item) == 0x1C, "Struct_14022a610_item layout");
 }
@@ -27,9 +27,9 @@ namespace {
 // Struct_14022a610_ref: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_14022a610_ref {
     unsigned char _pad_0[0x40];
-    void* unk40;  // 40
+    void* baseObject;  // 40  src: GUESS (medium)
     unsigned char _pad_48[0x28];
-    unsigned char unk70[0x8];  // 70  src: SHAPE (embedded object: address only)
+    unsigned char extraList[0x8];  // 70  src: SHAPE (embedded object: address only); name src: GUESS (low) (field of TESObjectREFR)
 };
 static_assert(sizeof(Struct_14022a610_ref) == 0x78, "Struct_14022a610_ref layout");
 }
@@ -157,7 +157,7 @@ extern "C" void sub_14022a610(TargetEntry* entry /* src: GUESS (medium) */, BGSL
 
                 bool hasRef;
                 {
-                    ReadLockGuard guard((unsigned*)&((Struct_14022a610_item*)item)->unk18);
+                    ReadLockGuard guard((unsigned*)&((Struct_14022a610_item*)item)->lock);
                     hasRef = BaseExtraList_HasExtra((char*)item, 0x1Cu);
                 }
 
@@ -167,7 +167,7 @@ extern "C" void sub_14022a610(TargetEntry* entry /* src: GUESS (medium) */, BGSL
                     RefPtrGuard refGuard;
                     BSPointerHandleManagerInterface_GetSmartPointer_7ed00(hPtr, &refGuard.ptr);
                     Struct_14022a610_ref* ref = (Struct_14022a610_ref*)refGuard.ptr;
-                    if (!ref || !entry->form || (ref->unk40 != entry->form && !ExtraDataList_GetLeveledItemBase(&ref->unk70))) {
+                    if (!ref || !entry->form || (ref->baseObject != entry->form && !ExtraDataList_GetLeveledItemBase(&ref->extraList))) {
                         RefHandle nullHandle;
                         nullHandle.handle = BSUntypedPointerHandle_16_10_hNull;
                         ExtraDataList_SetReferenceHandle((char*)item, &nullHandle);

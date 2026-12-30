@@ -7,7 +7,7 @@ struct Struct_140a783a0_self {
     unsigned char _pad_0[0x18];
     void* entries;  // 18  src: GUESS (low)
     unsigned char _pad_20[0x8];
-    unsigned int unk28;  // 28
+    unsigned int count;  // 28  src: GUESS (medium)
     unsigned char _pad_2C[0x4];
 };
 static_assert(sizeof(Struct_140a783a0_self) == 0x30, "Struct_140a783a0_self layout");
@@ -19,8 +19,8 @@ namespace {
 // Struct_140a783a0_entry: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_140a783a0_entry {
     unsigned char _pad_0[0x8];
-    unsigned char unk08[0x8];           // 08  src: SHAPE (embedded object: address only)
-    unsigned char unk10[0x8];           // 10  src: SHAPE (embedded object: address only)
+    unsigned char name[0x8];           // 08  src: SHAPE (embedded object: address only); name src: GUESS (low)
+    unsigned char contentId[0x8];           // 10  src: SHAPE (embedded object: address only); name src: GUESS (medium)
 };
 static_assert(sizeof(Struct_140a783a0_entry) == 0x18, "Struct_140a783a0_entry layout");
 }
@@ -31,12 +31,12 @@ extern "C" void operator_delete_sized(void* block, unsigned long long size);  //
 
 extern "C" void sub_140a783a0(Struct_140a783a0_self* self /* src: GUESS (medium) */) {
     unsigned int entryIndex = 0;  // src: GUESS (high)
-    for (; entryIndex < self->unk28; entryIndex = entryIndex + 1) {
+    for (; entryIndex < self->count; entryIndex = entryIndex + 1) {
         char** entries = (char**)self->entries;  // src: GUESS (medium)
         Struct_140a783a0_entry* entry = (Struct_140a783a0_entry*)entries[entryIndex];  // src: GUESS (medium)
         if (entry) {
-            BSPlatform_ContentId_dtor(&entry->unk10);
-            BSFixedString_Release(&entry->unk08);
+            BSPlatform_ContentId_dtor(&entry->contentId);
+            BSFixedString_Release(&entry->name);
             BSFixedString_Release(entry);
             // entry block is 0x38 bytes; size is passed to the free routine
             operator_delete_sized(entry, 0x38);
@@ -44,6 +44,6 @@ extern "C" void sub_140a783a0(Struct_140a783a0_self* self /* src: GUESS (medium)
     }
     if (self->entries) {
         BSTArrayHeapAllocator_Deallocate(&self->entries);
-        self->unk28 = 0;
+        self->count = 0;
     }
 }

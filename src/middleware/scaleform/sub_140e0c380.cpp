@@ -9,7 +9,7 @@ namespace {
 // Struct_140e0c380_rec: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_140e0c380_rec {
     void* unk00;                        // 00
-    unsigned short unk08;               // 08
+    unsigned short depth;               // 08  src: GUESS (medium)
     unsigned char _pad_A[0x6];
     unsigned char unk10[0x8];  // 10  src: SHAPE (embedded object: address only)
 };
@@ -37,6 +37,6 @@ extern "C" long long sub_140e0c380(GFxLoadProcess* self /* src: GUESS (medium) *
     }
     rec->unk00 = DAT_141a3cd58;
     sub_140d4f8b0(rec, self);
-    GFxLogBase_LogParse_2b8b0(&(self->unk20), str_RemoveObject2, rec->unk08);
+    GFxLogBase_LogParse_2b8b0(&(self->unk20), str_RemoveObject2, rec->depth);
     return BSScaleform_AppendArrayElement(self, rec);
 }

@@ -28,11 +28,11 @@ namespace {
 // Struct_140fd5e10_sub_140fd8670: the fields this code uses; src: SHAPE (3 accesses, class not known)
 struct Struct_140fd5e10_sub_140fd8670 {
     unsigned char _pad_0[0x4];
-    unsigned int unk04;  // 04
+    unsigned int firstExtensionId;  // 04  src: GUESS (medium)
     unsigned char _pad_8[0x8];
-    unsigned int unk10;  // 10
+    unsigned int secondExtensionId;  // 10  src: GUESS (medium)
     unsigned char _pad_14[0x8];
-    unsigned int unk1C;  // 1C
+    unsigned int thirdExtensionId;  // 1C  src: GUESS (medium)
 };
 }
 struct BSResourceLoaderContext;
@@ -119,9 +119,9 @@ namespace {
 // Struct_140fd4010_cache: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
 struct Struct_140fd4010_cache {
     unsigned char _pad_0[0x14];
-    int unk14;  // 14
+    int hitCount;  // 14  src: GUESS (medium)
     unsigned char _pad_18[0x4];
-    int unk1C;  // 1C
+    int lock;  // 1C  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_140fd4010_cache) == 0x20, "Struct_140fd4010_cache layout");
 }
@@ -640,10 +640,10 @@ bool BSTextureDB::GetCached(char* base_dir /* src: GUESS (low) */, s64* out_hand
     Struct_140ec9c20* key_ptr = (Struct_140ec9c20*)BSResource_ID_ctor(key_buf, texture_path);  // src: GUESS (medium)
     unsigned spin_count = 0;  // src: GUESS (medium) (backoff counter for spin lock)
     long long handle = 0;  // src: GUESS (medium) (result handle, null if not found)
-    long lock_state = cache->unk1C;  // src: GUESS (low) (spin lock word)
+    long lock_state = cache->lock;  // src: GUESS (low) (spin lock word)
     // spin until the lock word is acquired; back off with Sleep(1) after 10000 tries
     for (;;) {
-        long prev = _InterlockedCompareExchange((volatile long*)&cache->unk1C, (lock_state & 0x7FFFFFFF) + 1, lock_state & 0x7FFFFFFF);  // src: GUESS (medium)
+        long prev = _InterlockedCompareExchange((volatile long*)&cache->lock, (lock_state & 0x7FFFFFFF) + 1, lock_state & 0x7FFFFFFF);  // src: GUESS (medium)
         bool swapped = (lock_state & 0x7FFFFFFF) == prev;  // src: GUESS (medium)
         lock_state = prev;
         if (swapped)
@@ -662,13 +662,13 @@ bool BSTextureDB::GetCached(char* base_dir /* src: GUESS (low) */, s64* out_hand
             // match on key, skip sentinel, and require refcount/flag bits clear
             if ((char*)node != BSResource_QTombstone_deadbeef && (int)node->unk08 == (int)key_ptr->directoryHash && (long long)node->unk00 == *(long long*)key_ptr && ((((node->refCount) & 0x70000000u) + 0xD0000000u) & 0xEFFFFFFFu) == 0) {
                 _InterlockedIncrement((volatile long*)&node->refCount);
-                ++cache->unk14;
+                ++cache->hitCount;
                 handle = (long long)node;
             }
         }
     }
     _mm_mfence();
-    _InterlockedDecrement((volatile long*)&cache->unk1C);
+    _InterlockedDecrement((volatile long*)&cache->lock);
     NiRefObject* old_handle = (NiRefObject*)(*out_handle);  // src: GUESS (medium)
     if (handle != *out_handle) {
         *out_handle = handle;
@@ -920,11 +920,11 @@ void BSTextureDB::Initialize() {
         }
     }
     void* db = (*(void**)&g_BSTSingletonSDMBase_QInstancePtr_pinstanceS);
-    BSResource_RegisterDBForExtension(((Struct_140fd5e10_sub_140fd8670*)(BSTextureDB_GetExtensionIDs()))->unk04, db);
+    BSResource_RegisterDBForExtension(((Struct_140fd5e10_sub_140fd8670*)(BSTextureDB_GetExtensionIDs()))->firstExtensionId, db);
     db = (*(void**)&g_BSTSingletonSDMBase_QInstancePtr_pinstanceS);
-    BSResource_RegisterDBForExtension(((Struct_140fd5e10_sub_140fd8670*)(BSTextureDB_GetExtensionIDs()))->unk10, db);
+    BSResource_RegisterDBForExtension(((Struct_140fd5e10_sub_140fd8670*)(BSTextureDB_GetExtensionIDs()))->secondExtensionId, db);
     db = (*(void**)&g_BSTSingletonSDMBase_QInstancePtr_pinstanceS);
-    BSResource_RegisterDBForExtension(((Struct_140fd5e10_sub_140fd8670*)(BSTextureDB_GetExtensionIDs()))->unk1C, db);
+    BSResource_RegisterDBForExtension(((Struct_140fd5e10_sub_140fd8670*)(BSTextureDB_GetExtensionIDs()))->thirdExtensionId, db);
     if (!g_pITextureDB) {
         void* f = new Forwarder();
         g_BSTextureDB_Initialize_ptr = f;

@@ -12,9 +12,9 @@ struct Struct_140ac5000_base_el {
 namespace {
 // Struct_140ac5000_a1: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
 struct Struct_140ac5000_a1 {
-    void* unk00;  // 00
+    void* entries;  // 00  src: GUESS (medium)
     unsigned char _pad_8[0x4];
-    int unk0C;  // 0C
+    int hashMask;  // 0C  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_140ac5000_a1) == 0x10, "Struct_140ac5000_a1 layout");
 }
@@ -22,9 +22,9 @@ extern "C" int hkMapBase_void_const_findKey(void* self, unsigned long long key);
 
 extern "C" int sub_140ac5000(Struct_140ac5000_a1* self /* src: GUESS (medium) */, unsigned long long key /* src: GUESS (medium) */, void** out /* src: GUESS (medium) */) {
     int idx = hkMapBase_void_const_findKey(self, key);
-    if (idx > self->unk0C)
+    if (idx > self->hashMask)
         return 1;
-    char* base = (char*)self->unk00;
+    char* base = (char*)self->entries;
     void* v = ((Struct_140ac5000_base_el*)base)[(long long)idx].unk08;
     *out = v;
     return 0;

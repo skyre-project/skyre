@@ -13,7 +13,7 @@ namespace {
 // Struct_1409e9640_rec: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_1409e9640_rec {
     unsigned char _pad_0[0x8];
-    void* unk08;  // 08
+    void* typeInfo;  // 08  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_1409e9640_rec) == 0x10, "Struct_1409e9640_rec layout");
 }
@@ -22,7 +22,7 @@ namespace {
 // Struct_1409e9640_resKey: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_1409e9640_resKey {
     unsigned char _pad_0[0x8];
-    unsigned long long unk08;  // 08
+    unsigned long long name;  // 08  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_1409e9640_resKey) == 0x10, "Struct_1409e9640_resKey layout");
 }
@@ -126,10 +126,10 @@ extern "C" unsigned long long* sub_1409e9640(unsigned long long* out /* src: GUE
     void* lookupKey = (*(void* (**)(void*, unsigned int, void*))(*(char**)streamMgr + 0x20))(streamMgr, 0x16, key);  // src: GUESS (low)
 
     bool cached = (*(bool (**)(void*, void*, unsigned long long, long long*))(*(char**)mgr + 0xE0))(  // src: GUESS (low)
-        mgr, lookupKey, resKey->unk08, (long long*)&rec);  // src: GUESS (low)
+        mgr, lookupKey, resKey->name, (long long*)&rec);  // src: GUESS (low)
 
     if (!cached) {
-        if (!(*(bool (**)(void*, unsigned long long, long long*))(*(char**)mgr + 0xA8))(mgr, (unsigned long long)&resKey->unk08, (long long*)&rec))
+        if (!(*(bool (**)(void*, unsigned long long, long long*))(*(char**)mgr + 0xA8))(mgr, (unsigned long long)&resKey->name, (long long*)&rec))
             return out;  // src: GUESS (low)
         if (!rec)
             return out;  // src: GUESS (low)
@@ -137,7 +137,7 @@ extern "C" unsigned long long* sub_1409e9640(unsigned long long* out /* src: GUE
         void** mgr2 = (void**)(*(void* (**)(void*))(*(char**)mgr + 0x168))(mgr);  // src: GUESS (low)
         unsigned int flags = 0;  // src: GUESS (low)
         {
-            RefObj* raw = (RefObj*)rec->unk08;
+            RefObj* raw = (RefObj*)rec->typeInfo;
             RefObj* refObj = nullptr;  // src: GUESS (low)
             RefPtr rawHolder;
             if (raw) {

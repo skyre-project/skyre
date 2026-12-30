@@ -6,9 +6,9 @@
 namespace {
 // Struct_141377230_a1: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_141377230_a1 {
-    unsigned long long unk00;  // 00
+    unsigned long long entryCount;  // 00  src: GUESS (medium)
     unsigned char _pad_8[0x10];
-    unsigned char unk18[0x8];  // 18  src: SHAPE (embedded object: address only)
+    unsigned char entries[0x8];  // 18  src: SHAPE (embedded object: address only); name src: GUESS (low)
 };
 static_assert(sizeof(Struct_141377230_a1) == 0x20, "Struct_141377230_a1 layout");
 }
@@ -16,10 +16,10 @@ static_assert(sizeof(Struct_141377230_a1) == 0x20, "Struct_141377230_a1 layout")
 extern "C" void FixedString_Append_79590(void* a, void* b, unsigned long long c);  // 141379590
 
 extern "C" char* sub_141377230(Struct_141377230_a1* self, char* source /* src: GUESS (medium) */) {
-    self->unk00 = 0;
+    self->entryCount = 0;
     unsigned long long i = 0;
     if (*(unsigned long long*)source) {
-        char* unk18 = (char*)&self->unk18;
+        char* unk18 = (char*)&self->entries;
         ptrdiff_t sourceOffset = source - (char*)self;
         do {
             *(unsigned long long*)(unk18 - 8) = 0;
@@ -28,9 +28,9 @@ extern "C" char* sub_141377230(Struct_141377230_a1* self, char* source /* src: G
             unk18 += 0x30;
             ++i;
         } while (i < *(unsigned long long*)source);
-        self->unk00 = *(unsigned long long*)source;
+        self->entryCount = *(unsigned long long*)source;
         return (char*)self;
     }
-    self->unk00 = 0;
+    self->entryCount = 0;
     return (char*)self;
 }

@@ -31,7 +31,7 @@ static_assert(sizeof(Struct_140477590_refHandle_unk00) == 0x18, "Struct_14047759
 namespace {
 // Struct_140477590_refHandle: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_140477590_refHandle {
-    Struct_140477590_refHandle_unk00* unk00;  // 00
+    Struct_140477590_refHandle_unk00* knowledge;  // 00  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_140477590_refHandle) == 0x8, "Struct_140477590_refHandle layout");
 }
@@ -39,7 +39,7 @@ namespace {
 // Struct_140477590_owner: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
 struct Struct_140477590_owner {
     Struct_140477590_unk00* actor;      // 00  // src: FO4_PDB (confidence: medium) (LockUtils::FindActorToWarn::pActor)
-    void* unk08;                        // 08
+    void* actorToWarn;                        // 08  src: GUESS (medium)
     char needToRepeat;                  // 10  // src: FO4_PDB (confidence: medium) (LockUtils::FindActorToWarn::bNeedToRepeat)
     unsigned char _pad_11[0x7];
 };
@@ -73,7 +73,7 @@ long long LockUtils__FindActorToWarn::sub_140477590(long long unusedArg /* src: 
     Rel guard;  // src: GUESS (high) -- RAII refcount release
     guard.p = 0;
     unsigned int result = 1;  // src: GUESS (medium) -- 1 = not recorded
-    unsigned int handleValue = refHandle->unk00->unk14;  // src: GUESS (medium)
+    unsigned int handleValue = refHandle->knowledge->unk14;  // src: GUESS (medium)
     Character* resolvedRef = 0;  // src: GUESS (medium)
     // BSPointerHandle::get
     BSPointerHandleManagerInterface_GetSmartPointer_676c0(&handleValue, &resolvedRef);
@@ -86,7 +86,7 @@ long long LockUtils__FindActorToWarn::sub_140477590(long long unusedArg /* src: 
                 // TESObjectCELL::IsActorCellOwner
                 && !cachedCell->IsActorCellOwner(target)) {
                 // ActorKnowledge::GetValidDetectionTarget
-                DetectionState* data = ActorKnowledge_RequestDetectionState((ActorKnowledge*)refHandle->unk00, 3);  // src: GUESS (low)
+                DetectionState* data = ActorKnowledge_RequestDetectionState((ActorKnowledge*)refHandle->knowledge, 3);  // src: GUESS (low)
                 if (!data) {
                     owner->needToRepeat = 1;
                     result = 0;
@@ -94,7 +94,7 @@ long long LockUtils__FindActorToWarn::sub_140477590(long long unusedArg /* src: 
                     typedef unsigned char (*Fn14068c110)(char*, void*, unsigned char);
                     // Actor::IsHostileToActorWithThreshold
                     if (((Fn14068c110)Actor_IsHostileToActorWithThreshold)((char*)owner->actor, target, 1)) {
-                        owner->unk08 = target;
+                        owner->actorToWarn = target;
                         result = 0;
                     }
                 }

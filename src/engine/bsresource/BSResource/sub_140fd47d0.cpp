@@ -8,7 +8,7 @@ namespace {
 // Struct_140fd47d0_a0: the fields this code uses; src: SHAPE (1 accesses, class not known)
 struct Struct_140fd47d0_a0 {
     unsigned char _pad_0[0x6000];
-    unsigned char unk6000[0x8];  // 6000
+    unsigned char writeIndex[0x8];  // 6000  src: GUESS (medium)
 };
 }
 
@@ -16,7 +16,7 @@ namespace {
 // Struct_140fd47d0_base: the fields this code uses; src: SHAPE (2 accesses, class not known)
 struct Struct_140fd47d0_base {
     unsigned char _pad_0[0x4000];
-    unsigned char unk4000[0x8];  // 4000
+    unsigned char freeSlots[0x8];  // 4000  src: GUESS (medium)
 };
 }
 extern "C" __declspec(dllimport) void __stdcall Sleep(unsigned long);
@@ -25,9 +25,9 @@ extern "C" void sub_140fd47d0(unsigned long long base /* src: GUESS (high) */, u
     if (item != 0 && item >= base && item < base + 0x4000) {
         BSFixedString_Release((void*)&((Struct_140428120*)item)->name);
         unsigned tries = 0;  // src: GUESS (high)
-        unsigned ticket = _InterlockedExchangeAdd((long*)&((Struct_140fd47d0_a0*)base)->unk6000[0], 1);  // src: GUESS (high)
+        unsigned ticket = _InterlockedExchangeAdd((long*)&((Struct_140fd47d0_a0*)base)->writeIndex[0], 1);  // src: GUESS (high)
         unsigned long long slot = base + (unsigned long long)ticket * 8;  // src: GUESS (high)
-        bool ok = _InterlockedCompareExchange64((long long*)&((Struct_140fd47d0_base*)slot)->unk4000[0], item, 0) == 0;  // src: GUESS (medium)
+        bool ok = _InterlockedCompareExchange64((long long*)&((Struct_140fd47d0_base*)slot)->freeSlots[0], item, 0) == 0;  // src: GUESS (medium)
         // retry the CAS on the claimed slot; yield briefly, then sleep longer after 10000 failed tries
         while (!ok) {
             if (tries < 10000) {
@@ -36,7 +36,7 @@ extern "C" void sub_140fd47d0(unsigned long long base /* src: GUESS (high) */, u
             } else {
                 Sleep(1);
             }
-            ok = _InterlockedCompareExchange64((long long*)&((Struct_140fd47d0_base*)slot)->unk4000[0], item, 0) == 0;
+            ok = _InterlockedCompareExchange64((long long*)&((Struct_140fd47d0_base*)slot)->freeSlots[0], item, 0) == 0;
         }
         _mm_mfence();
     }

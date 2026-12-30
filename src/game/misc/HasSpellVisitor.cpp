@@ -9,8 +9,8 @@ namespace {
 // Struct_1406da950_self: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_1406da950_self {
     unsigned char _pad_0[0x8];
-    long long unk08;                    // 08
-    char unk10;                         // 10
+    long long spell;                    // 08  src: GUESS (medium)
+    char hasSpell;                         // 10  src: GUESS (medium)
     unsigned char _pad_11[0x7];
 };
 static_assert(sizeof(Struct_1406da950_self) == 0x18, "Struct_1406da950_self layout");
@@ -34,6 +34,6 @@ HasSpellVisitor* HasSpellVisitor::DeletingDtor(unsigned int deleteFlags /* src: 
 unsigned int HasSpellVisitor::Visit_1406da950(SpellItem* value /* src: GUESS (medium) */) {
     SKD_FN(1406da950);
     Struct_1406da950_self* self /* src: GUESS (high) */ = (Struct_1406da950_self*)this;
-    self->unk10 = ((long long)value) == self->unk08;
-    return (unsigned int)(bool)(((long long)value) != self->unk08);
+    self->hasSpell = ((long long)value) == self->spell;
+    return (unsigned int)(bool)(((long long)value) != self->spell);
 }

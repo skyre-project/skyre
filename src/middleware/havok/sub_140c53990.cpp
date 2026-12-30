@@ -9,7 +9,7 @@ namespace {
 // Struct_InitUnpackScale_tlsBlock: the fields this code uses; src: SHAPE (1 accesses, class not known)
 struct Struct_InitUnpackScale_tlsBlock {
     unsigned char _pad_0[0x2A08];
-    int unk2A08;  // 2A08
+    int initThreadEpoch;  // 2A08  src: GUESS (medium)
 };
 }
 
@@ -33,7 +33,7 @@ static_assert(sizeof(PackedQuat) == 0x6, "PackedQuat layout");
 __forceinline void InitUnpackScale() {
     unsigned char** tlsArray = (unsigned char**)__readgsqword(0x58);
     unsigned char* tlsBlock = tlsArray[g_tls_index];
-    if (hkQuaternion_UnpackSmallestThree48_guard > ((Struct_InitUnpackScale_tlsBlock*)tlsBlock)->unk2A08) {
+    if (hkQuaternion_UnpackSmallestThree48_guard > ((Struct_InitUnpackScale_tlsBlock*)tlsBlock)->initThreadEpoch) {
         crt_Init_thread_header(&hkQuaternion_UnpackSmallestThree48_guard);
         if (hkQuaternion_UnpackSmallestThree48_guard == -1) {
             DAT_143272f8c = DAT_141a162c0;

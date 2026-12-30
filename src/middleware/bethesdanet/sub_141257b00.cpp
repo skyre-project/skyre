@@ -6,7 +6,7 @@ namespace {
 // Struct_141257b00_a3: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_141257b00_a3 {
     unsigned char _pad_0[0x38];
-    char* unk38;  // 38
+    char* callbackImpl;  // 38  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_141257b00_a3) == 0x40, "Struct_141257b00_a3 layout");
 }
@@ -20,15 +20,15 @@ extern "C" long long sub_141257b00(char* self /* src: GUESS (medium) */, char* f
     try {
         if (self[9] && fileRequest) {
             copy = 0;
-            char* obj = object->unk38;
+            char* obj = object->callbackImpl;
             if (obj)
                 copy = (*(long long (**)(void*, void*))(*(char**)obj))(obj, buffer);
             result = (*(long long (**)(void*, void*))(*(char**)fileRequest + 0x10))(fileRequest, buffer);
         }
-        char* obj2 = object->unk38;
+        char* obj2 = object->callbackImpl;
         if (obj2) {
             (*(void (**)(void*, bool))(*(char**)obj2 + 0x20))(obj2, obj2 != (char*)object);
-            object->unk38 = 0;
+            object->callbackImpl = 0;
         }
     } catch (...) {
         throw;

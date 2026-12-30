@@ -7,9 +7,9 @@ namespace {
 struct Struct_140ed0750_obj {
     char* unk00;  // 00
     unsigned char _pad_8[0x8];
-    unsigned char unk10[0x58];          // 10  src: SHAPE (embedded object: address only)
-    unsigned char unk68[0x58];          // 68  src: SHAPE (embedded object: address only)
-    unsigned char unkC0[0x8];           // C0  src: SHAPE (embedded object: address only)
+    unsigned char eventSource[0x58];          // 10  src: SHAPE (embedded object: address only); name src: GUESS (medium)
+    unsigned char nameFoundSource[0x58];          // 68  src: SHAPE (embedded object: address only); name src: GUESS (medium)
+    unsigned char holders[0x8];           // C0  src: SHAPE (embedded object: address only); name src: GUESS (low)
 };
 static_assert(sizeof(Struct_140ed0750_obj) == 0xC8, "Struct_140ed0750_obj layout");
 }
@@ -22,8 +22,8 @@ extern "C" void BSTEventSource_dtor_d05b0(void* p);  // 140ed05b0
 extern "C" void sub_140ed0750(Struct_140ed0750_obj* obj /* src: GUESS (medium) byte view of self for field offsets */) {
     // Install the vtable first, then destroy the embedded subobjects.
     obj->unk00 = BSResource_EventSources_vftable;
-    sub_140ed04f0(&obj->unkC0);  // BSResource_ReleaseHolders
-    BSTEventSource_BSResource_NameFoundEvent_dtor(&obj->unk68);  // BSResource::ReleaseThreeSlots
-    BSTEventSource_dtor_d05b0(&obj->unk10);  // BSResource::ResetThreeHandleSlots
+    sub_140ed04f0(&obj->holders);  // BSResource_ReleaseHolders
+    BSTEventSource_BSResource_NameFoundEvent_dtor(&obj->nameFoundSource);  // BSResource::ReleaseThreeSlots
+    BSTEventSource_dtor_d05b0(&obj->eventSource);  // BSResource::ResetThreeHandleSlots
     g_BSResource_pPolymorphicObject = 0;
 }

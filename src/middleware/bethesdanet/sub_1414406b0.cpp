@@ -8,10 +8,10 @@ extern "C" void bnet_Request_dtor_283c0(char* self);  // 1413283c0
 
 extern "C" void sub_1414406b0(Struct_14134b620* self /* src: GUESS (high) */) {
     self->unk00 = bnet_Catalog_ListBundlesRequest_Base_vftable;
-    void (*fn)(void*) = *(void (**)(void*))(&self->releaseFunction);
+    void (*fn)(void*) = *(void (**)(void*))(&self->callbackDeleter);
     if (fn)
-        fn(self->ownedResource);
-    self->ownedResource = 0;
+        fn(self->callback);
+    self->callback = 0;
     bnet_TextBuffers_Clear((void**)&self->textBuffers);
     bnet_Request_dtor_283c0((char*)self);
 }

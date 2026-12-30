@@ -8,10 +8,10 @@ struct Struct_140cc0d30_a1 {
     unsigned char _pad_0[0x68];
     int lex_buffer_bufferStart;  // 68
     unsigned char _pad_6C[0xC];
-    unsigned long long unk78;  // 78
+    unsigned long long bufferData;  // 78  src: GUESS (medium)
     unsigned char _pad_80[0x20];
-    unsigned long long unkA0;           // A0
-    int unkA8;                          // A8
+    unsigned long long tokenOffsets;           // A0  src: GUESS (medium)
+    int tokenCount;                          // A8  src: GUESS (medium)
     unsigned char _pad_AC[0x4];
 };
 static_assert(sizeof(Struct_140cc0d30_a1) == 0xB0, "Struct_140cc0d30_a1 layout");
@@ -23,9 +23,9 @@ static_assert(sizeof(Struct_140cc0d30_a1) == 0xB0, "Struct_140cc0d30_a1 layout")
 int64_t* hkXmlStreamParser::getBlockName(int64_t* bounds /* src: GUESS (high) */) {
     SKD_FN(140cc0d30);
     const Struct_140cc0d30_a1* self = (const Struct_140cc0d30_a1*)this;
-    if ((const int32_t)self->unkA8 > 0) {
-        const int32_t* offsets = (const int32_t* const)self->unkA0;
-        int64_t base = (const int32_t)self->lex_buffer_bufferStart + (const int64_t)self->unk78;
+    if ((const int32_t)self->tokenCount > 0) {
+        const int32_t* offsets = (const int32_t* const)self->tokenOffsets;
+        int64_t base = (const int32_t)self->lex_buffer_bufferStart + (const int64_t)self->bufferData;
         bounds[0] = base + offsets[0];
         bounds[1] = base + offsets[1];
         return bounds;

@@ -14,9 +14,9 @@ static_assert(sizeof(Struct_140940270_w) == 0x8, "Struct_140940270_w layout");
 namespace {
 // Struct_140940270_a1: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
 struct Struct_140940270_a1 {
-    void* unk00;                        // 00
-    void* unk08;                        // 08
-    unsigned int unk10;                 // 10
+    void* baseForm;                        // 00  src: GUESS (medium)
+    void* extraList;                        // 08  src: GUESS (medium)
+    unsigned int filterFlag;                 // 10  src: GUESS (medium)
     unsigned char _pad_14[0x4];
 };
 static_assert(sizeof(Struct_140940270_a1) == 0x18, "Struct_140940270_a1 layout");
@@ -25,11 +25,11 @@ extern "C" unsigned int ItemList_Item_GetFilterFlag(ContainerMenuItemEntry* p); 
 
 extern "C" void sub_140940270(Struct_140940270_a1* object /* src: GUESS (low) */, ContainerMenuItemEntry* containerMenuItemEntry) {
     if (containerMenuItemEntry) {
-        object->unk00 = *(void**)(containerMenuItemEntry->inventoryEntry);
+        object->baseForm = *(void**)(containerMenuItemEntry->inventoryEntry);
         Struct_140940270_w* w = (Struct_140940270_w*)*(void**)&containerMenuItemEntry->inventoryEntry->extraList;
         if (w)
             w = (Struct_140940270_w*)w->next;
-        object->unk08 = w;
-        object->unk10 = ItemList_Item_GetFilterFlag(containerMenuItemEntry);
+        object->extraList = w;
+        object->filterFlag = ItemList_Item_GetFilterFlag(containerMenuItemEntry);
     }
 }

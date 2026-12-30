@@ -6,8 +6,8 @@
 namespace {
 // Struct_1409926e0_owner: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_1409926e0_owner {
-    void* unk00;                        // 00
-    void* unk08;                        // 08
+    void* owned;                        // 00  src: GUESS (low)
+    void* subRef;                        // 08  src: GUESS (low)
 };
 static_assert(sizeof(Struct_1409926e0_owner) == 0x10, "Struct_1409926e0_owner layout");
 }
@@ -30,9 +30,9 @@ struct RefRelease {
 extern "C" long long sub_1409926e0(Struct_1409926e0_owner* owner /* src: GUESS (low) array of two object pointers */) {
     {
         // Scope ends before the virtual call so the sub-object release happens first.
-        RefRelease subRef{(char*)owner->unk08};  // src: GUESS (medium) guard that drops the owner[1] reference
+        RefRelease subRef{(char*)owner->subRef};  // src: GUESS (medium) guard that drops the owner[1] reference
     }
-    if (owner->unk00)
-        return (*(long long (**)(void*, long long))(*(char**)owner->unk00))(owner->unk00, 1);
+    if (owner->owned)
+        return (*(long long (**)(void*, long long))(*(char**)owner->owned))(owner->owned, 1);
     return 0;
 }

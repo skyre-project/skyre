@@ -5,9 +5,9 @@ namespace {
 // Struct_1405f2ec0_base: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_1405f2ec0_base {
     unsigned char _pad_0[0x8];
-    unsigned char unk08[0x20];          // 08  src: SHAPE (embedded object: address only)
-    unsigned char unk28[0x10];          // 28  src: SHAPE (embedded object: address only)
-    unsigned char unk38[0x10];          // 38  src: SHAPE (embedded object: address only)
+    unsigned char firstBuffer[0x20];          // 08  src: SHAPE (embedded object: address only); name src: GUESS (low)
+    unsigned char secondBuffer[0x10];          // 28  src: SHAPE (embedded object: address only); name src: GUESS (low)
+    unsigned char thirdBuffer[0x10];          // 38  src: SHAPE (embedded object: address only); name src: GUESS (low)
     unsigned char unk48[0x8];           // 48  src: SHAPE (embedded object: address only)
 };
 static_assert(sizeof(Struct_1405f2ec0_base) == 0x50, "Struct_1405f2ec0_base layout");
@@ -19,7 +19,7 @@ extern "C" void FreeBlockAndNull(void* pp);  // 14010d6a0
 
 extern "C" void sub_1405f2ec0(Struct_1405f2ec0_base* base /* src: GUESS (low) byte view for offset-based slot access */) {
     FreeBlockAndNull(&base->unk48);
-    FreeBlockAndNull(&base->unk38);
-    FreeBlockAndNull(&base->unk28);
-    FreeBlockAndNull(&base->unk08);
+    FreeBlockAndNull(&base->thirdBuffer);
+    FreeBlockAndNull(&base->secondBuffer);
+    FreeBlockAndNull(&base->firstBuffer);
 }

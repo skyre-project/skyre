@@ -6,7 +6,7 @@ namespace {
 // Struct_14132bd70_a1: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_14132bd70_a1 {
     unsigned char _pad_0[0x8];
-    char* unk08;  // 08
+    char* platform;  // 08  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_14132bd70_a1) == 0x10, "Struct_14132bd70_a1 layout");
 }
@@ -14,9 +14,9 @@ static_assert(sizeof(Struct_14132bd70_a1) == 0x10, "Struct_14132bd70_a1 layout")
 namespace {
 // Struct_14132bd70_a3: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_14132bd70_a3 {
-    char* unk00;  // 00
+    char* entries;  // 00  src: GUESS (medium)
     unsigned char _pad_8[0x8];
-    unsigned int unk10;  // 10
+    unsigned int entryCount;  // 10  src: GUESS (medium)
     unsigned char _pad_14[0x4];
 };
 static_assert(sizeof(Struct_14132bd70_a3) == 0x18, "Struct_14132bd70_a3 layout");
@@ -36,9 +36,9 @@ struct LambdaObj {
 
 extern "C" unsigned sub_14132bd70(Struct_14132bd70_a1* self /* src: GUESS (medium) */, unsigned long long contentId /* src: GUESS (medium) */, Struct_14132bd70_a3* object /* src: GUESS (low) */) {
     unsigned result = 2;
-    char* unk00 = object->unk00;
+    char* unk00 = object->entries;
     if (unk00) {
-        unsigned unk10 = object->unk10;
+        unsigned unk10 = object->entryCount;
         if (unk10) {
             unsigned long long n = unk10;
             do {
@@ -48,9 +48,9 @@ extern "C" unsigned sub_14132bd70(Struct_14132bd70_a1* self /* src: GUESS (mediu
             } while (n);
         }
         BSTArrayHeapAllocator_Deallocate((void**)object);
-        object->unk10 = 0;
+        object->entryCount = 0;
     }
-    if (!BSPlatform_BSBethesdaPlatform_IsAvailable(self->unk08))
+    if (!BSPlatform_BSBethesdaPlatform_IsAvailable(self->platform))
         return 5;
     alignas(8) unsigned char obj_ff[0x40];  // frame_fix: retail frame object v13 (obj), class 25
     typedef LambdaObj obj_ff_t;

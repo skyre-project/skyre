@@ -8,11 +8,11 @@ namespace {
 // Struct_1413b9480_a2: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_1413b9480_a2 {
     unsigned char _pad_0[0x10];
-    void* unk10;  // 10
+    void* bufferStart;  // 10  src: GUESS (medium)
     unsigned char _pad_18[0x8];
-    void* unk20;  // 20
+    void* bufferEnd;  // 20  src: GUESS (low)
     unsigned char _pad_28[0x8];
-    unsigned char unk30[0x8];  // 30  src: SHAPE (embedded object: address only)
+    unsigned char inlineBuffer[0x8];  // 30  src: SHAPE (embedded object: address only); name src: GUESS (medium)
 };
 static_assert(sizeof(Struct_1413b9480_a2) == 0x38, "Struct_1413b9480_a2 layout");
 }
@@ -59,9 +59,9 @@ extern "C" void* sub_1413b9480(Struct_14134dc00* self, Struct_1413b9480_a2* obje
         bnet_Request_AddHeader_d4050(self, str_ApplicationJson);
         bnet_Request_AddMaskedField_d4330((long long)self, str_token);
         JsonWriter_BeginObject((char*)&self->jsonWriter);
-        void* unk10 = object->unk10;
-        if (object->unk20 == unk10)
-            unk10 = &object->unk30;
+        void* unk10 = object->bufferStart;
+        if (object->bufferEnd == unk10)
+            unk10 = &object->inlineBuffer;
         JsonWriter_WriteTextMember(&self->jsonWriter, str_token, unk10);
         JsonWriter_EndObject((Q*)&self->jsonWriter);
         return self;

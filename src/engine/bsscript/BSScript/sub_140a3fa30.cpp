@@ -14,7 +14,7 @@ namespace {
 // Struct_140a3fa30_p: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_140a3fa30_p {
     unsigned char _pad_0[0x8];
-    void* unk08;  // 08
+    void* typeInfo;  // 08  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_140a3fa30_p) == 0x10, "Struct_140a3fa30_p layout");
 }
@@ -23,7 +23,7 @@ namespace {
 // Struct_140a3fa30_packed: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_140a3fa30_packed {
     unsigned char _pad_0[0x8];
-    unsigned long long unk08;  // 08
+    unsigned long long name;  // 08  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_140a3fa30_packed) == 0x10, "Struct_140a3fa30_packed layout");
 }
@@ -151,13 +151,13 @@ extern "C" Variant* sub_140a3fa30(Variant* out /* src: GUESS (medium) */,
     void* handleMgr = (*(void* (**)(void*))((char*)*vm + 0x168))(vm);  // src: GUESS (medium)
     void* typeHandle = (*(void* (**)(void*, unsigned, void*))(*(char**)handleMgr + 0x20))(handleMgr, 0x2B, ref);  // src: GUESS (low)
 
-    if (!((BSScript__IVirtualMachine*)vm)->FindBoundObject((uint64_t)typeHandle, (const char*)(packed->unk08), &resolved.p) &&
-        (*(bool (**)(void*, unsigned long long, long long*))((char*)*vm + 0xA8))(vm, (unsigned long long)&packed->unk08, &resolved.p)) {
+    if (!((BSScript__IVirtualMachine*)vm)->FindBoundObject((uint64_t)typeHandle, (const char*)(packed->name), &resolved.p) &&
+        (*(bool (**)(void*, unsigned long long, long long*))((char*)*vm + 0xA8))(vm, (unsigned long long)&packed->name, &resolved.p)) {
         if (resolved.p) {
             void** handleMgr2 = (void**)(*(void* (**)(void*))((char*)*vm + 0x168))(vm);  // src: GUESS (medium)
             unsigned slot = 0;  // src: GUESS (low)
             Ptr38 innerRef;  // src: GUESS (low)
-            Obj38* innerObj = (Obj38*)((Struct_140a3fa30_p*)resolved.p)->unk08;  // src: GUESS (low)
+            Obj38* innerObj = (Obj38*)((Struct_140a3fa30_p*)resolved.p)->typeInfo;  // src: GUESS (low)
             if (innerObj) {
                 _InterlockedIncrement(&innerObj->refCount);
                 innerRef.p = innerObj;

@@ -10,9 +10,9 @@ namespace {
 // Struct_14082b780_base: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_14082b780_base {
     unsigned char _pad_0[0x8];
-    void* unk08;  // 08
+    void* entries;  // 08  src: GUESS (medium)
     unsigned char _pad_10[0x8];
-    int unk18;  // 18
+    int entryCount;  // 18  src: GUESS (medium)
     unsigned char _pad_1C[0x4];
 };
 static_assert(sizeof(Struct_14082b780_base) == 0x20, "Struct_14082b780_base layout");
@@ -47,9 +47,9 @@ namespace {
 // Struct_141226870_arr: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_141226870_arr {
     unsigned char _pad_0[0x8];
-    char* unk08;  // 08
+    char* entries;  // 08  src: GUESS (medium)
     unsigned char _pad_10[0x8];
-    unsigned int unk18;  // 18
+    unsigned int entryCount;  // 18  src: GUESS (medium)
     unsigned char _pad_1C[0x4];
 };
 static_assert(sizeof(Struct_141226870_arr) == 0x20, "Struct_141226870_arr layout");
@@ -58,7 +58,7 @@ namespace {
 // Struct_141226870_obj: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_141226870_obj {
     char* unk00;                        // 00
-    int unk08;                          // 08
+    int refCount;                          // 08  src: GUESS (medium)
     unsigned char _pad_C[0x4];
 };
 static_assert(sizeof(Struct_141226870_obj) == 0x10, "Struct_141226870_obj layout");
@@ -70,11 +70,11 @@ void ScrapArray::Clear() {
     SKD_FN(14082b780);
     Struct_14082b780_base* base = (Struct_14082b780_base*)this;  // src: GUESS (high)
     try {
-        if (base->unk08) {
+        if (base->entries) {
             BSScrapArrayAllocator_Deallocate(this);
-            base->unk18 = 0;
+            base->entryCount = 0;
         }
-        BSTArrayBase_dtor_e0ca0(&base->unk18);
+        BSTArrayBase_dtor_e0ca0(&base->entryCount);
     } catch (...) {
         throw;
     }
@@ -139,8 +139,8 @@ void ScrapArray::Clear_14116c380() {
 // sub_141226870: release refcounted entries of scrap array (stride 0x58), reset via sub_140ce11f0, zero count, tail-call sub_140ce0ca0(&a1->count).
 void ScrapArray::Clear_141226870() {
     SKD_FN(141226870);
-    char* entryBuffer = ((Struct_141226870_arr*)this)->unk08;  // src: GUESS (medium)
-    unsigned* countPtr = &((Struct_141226870_arr*)this)->unk18;  // src: GUESS (medium)
+    char* entryBuffer = ((Struct_141226870_arr*)this)->entries;  // src: GUESS (medium)
+    unsigned* countPtr = &((Struct_141226870_arr*)this)->entryCount;  // src: GUESS (medium)
     if (entryBuffer) {
         if (*countPtr) {
             char* entry = entryBuffer + 0x30;  // src: GUESS (medium)  first refcounted pointer in each 0x58 entry
@@ -148,7 +148,7 @@ void ScrapArray::Clear_141226870() {
             do {
                 Struct_141226870_obj* obj = (Struct_141226870_obj*)*(void**)entry;  // src: GUESS (medium)
                 // refcount at +0x8; release calls vtable slot 0 with delete flag
-                if (obj && _InterlockedExchangeAdd((volatile long*)&obj->unk08, -1) == 1)
+                if (obj && _InterlockedExchangeAdd((volatile long*)&obj->refCount, -1) == 1)
                     ((PolymorphicObject*)obj)->DeletingDtor(1);
                 entry += 0x58;
                 remaining--;

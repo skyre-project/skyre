@@ -8,7 +8,7 @@
 namespace {
 // Struct_140a827c0_v5: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_140a827c0_v5 {
-    char* unk00;                        // 00
+    char* payload;                        // 00  src: GUESS (low)
     char flags;                         // 08  src: GUESS (medium)
     unsigned char _pad_9[0x7];
 };
@@ -19,8 +19,8 @@ namespace {
 // Struct_140a827c0_a2: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
 struct Struct_140a827c0_a2 {
     unsigned char _pad_0[0x8];
-    long long unk08;                    // 08
-    long long unk10;                    // 10
+    long long start;                    // 08  src: GUESS (medium)
+    long long end;                    // 10  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_140a827c0_a2) == 0x18, "Struct_140a827c0_a2 layout");
 }
@@ -55,16 +55,16 @@ extern "C" bool sub_140a827c0(Struct_140a88ca0* self /* src: GUESS (medium) */, 
         char unk08 = lastSegmentedElement->flags;
         lastSegmentedElement->flags = f.flags;
         int negative = f.flags ^ (unsigned char)(unk08 ^ f.flags);
-        char* unk00 = lastSegmentedElement->unk00;
-        lastSegmentedElement->unk00 = f.p;
+        char* unk00 = lastSegmentedElement->payload;
+        lastSegmentedElement->payload = f.p;
         f.p = unk00;
         unsigned old = *(unsigned*)&lastSegmentedElement->flags;
         unsigned t = ((unsigned)negative ^ old) & 0x100;
         *(unsigned*)&lastSegmentedElement->flags = old ^ t;
         f.flags = negative ^ (int)t;
-        long long startOffset = object->unk08 - (long long)self->documentBegin;
+        long long startOffset = object->start - (long long)self->documentBegin;
         *(long long*)(GetLastSegmentedElement(self) + 0x18) = startOffset;
-        long long endOffset = object->unk10 - (long long)self->documentBegin;
+        long long endOffset = object->end - (long long)self->documentBegin;
         *(long long*)(GetLastSegmentedElement(self) + 0x20) = endOffset;
         result = true;
     }

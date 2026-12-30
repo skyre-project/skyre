@@ -7,8 +7,8 @@ namespace {
 // Struct_140b58e40_entityListeners: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_140b58e40_entityListeners {
     unsigned char _pad_0[0x8];
-    int unk08;                          // 08
-    int unk0C;                          // 0C
+    int count;                          // 08  src: GUESS (medium)
+    int capacityAndFlags;                          // 0C  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_140b58e40_entityListeners) == 0x10, "Struct_140b58e40_entityListeners layout");
 }
@@ -20,7 +20,7 @@ void ahkpWorld::hkArray_pushBack(long long value /* src: GUESS (low) */) {
     SKD_FN(140b58e40);
     Struct_140b58e40_entityListeners* entityListeners = (Struct_140b58e40_entityListeners*)&this->entityListeners;  // hkArray at 0x1B8 (entityListeners)
     // grow when count reaches capacity (low 30 bits of the capacity field)
-    if (entityListeners->unk08 == (entityListeners->unk0C & 0x3fffffff)) hkArrayUtil_reserveMore(hkContainerHeapAllocator_s_alloc, entityListeners, 8);
-    ((long long*)(*(long long*)entityListeners))[(long long)entityListeners->unk08] = value;
-    entityListeners->unk08 += 1;
+    if (entityListeners->count == (entityListeners->capacityAndFlags & 0x3fffffff)) hkArrayUtil_reserveMore(hkContainerHeapAllocator_s_alloc, entityListeners, 8);
+    ((long long*)(*(long long*)entityListeners))[(long long)entityListeners->count] = value;
+    entityListeners->count += 1;
 }

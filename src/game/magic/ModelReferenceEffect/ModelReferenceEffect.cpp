@@ -62,7 +62,7 @@ namespace {
 // Struct_1405d8150_obj_2: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_1405d8150_obj_2 {
     unsigned char _pad_0[0x28];
-    unsigned char unk28[0x8];  // 28  src: SHAPE (embedded object: address only)
+    unsigned char refCount[0x8];  // 28  src: SHAPE (embedded object: address only); name src: GUESS (medium)
 };
 static_assert(sizeof(Struct_1405d8150_obj_2) == 0x30, "Struct_1405d8150_obj_2 layout");
 }
@@ -71,9 +71,9 @@ namespace {
 // Struct_1405d8150_obj: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_1405d8150_obj {
     unsigned char _pad_0[0x1A];
-    unsigned char unk1A;  // 1A
+    unsigned char formType;  // 1A  src: GUESS (medium)
     unsigned char _pad_1B[0x5];
-    char* unk20;  // 20
+    char* handleRefObject;  // 20  src: GUESS (low)
 };
 static_assert(sizeof(Struct_1405d8150_obj) == 0x28, "Struct_1405d8150_obj layout");
 }
@@ -82,7 +82,7 @@ namespace {
 // Struct_1405d8150_channel: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_1405d8150_channel {
     unsigned char _pad_0[0x20];
-    void* unk20;  // 20
+    void* actor;  // 20  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_1405d8150_channel) == 0x28, "Struct_1405d8150_channel layout");
 }
@@ -657,7 +657,7 @@ unsigned int ModelReferenceEffect::CreateAnimationChannels(char* animGraphChanne
     Struct_1405d8150_obj* obj = (Struct_1405d8150_obj*)resolved;  // src: GUESS (medium) object found by handle
     if (obj) {
         char* target = 0;  // src: GUESS (medium) obj if its type is 0x3e
-        if (obj->unk1A == 0x3e)
+        if (obj->formType == 0x3e)
             target = (char*)obj;
         if (target) {
             if (MemoryManager_Instance_uiinitFence != 2)
@@ -669,7 +669,7 @@ unsigned int ModelReferenceEffect::CreateAnimationChannels(char* animGraphChanne
                 (*(void**)channel) = vtbl_141802f70;
                 BSFixedString_ctor_b1040((void**)&channel->channelName, (void* const*)(&fixedStrings->fCastStrength));
                 (*(void**)channel) = vtbl_1418f6330;
-                (((Struct_1405d8150_channel*)channel)->unk20) = target;
+                (((Struct_1405d8150_channel*)channel)->actor) = target;
                 channel->value = 0;
             } else {
                 channel = 0;
@@ -688,9 +688,9 @@ unsigned int ModelReferenceEffect::CreateAnimationChannels(char* animGraphChanne
         }
     }
     if (obj) {
-        long prevCount = _InterlockedExchangeAdd((volatile long*)((Struct_1405d8150_obj_2*)obj)->unk28, -1);  // src: GUESS (medium) release of temp ref
+        long prevCount = _InterlockedExchangeAdd((volatile long*)((Struct_1405d8150_obj_2*)obj)->refCount, -1);  // src: GUESS (medium) release of temp ref
         if (((prevCount - 1) & 0x3ff) == 0)
-            ((NiRefObject*)&obj->unk20)->DeleteThis();
+            ((NiRefObject*)&obj->handleRefObject)->DeleteThis();
     }
     return 1;
 }

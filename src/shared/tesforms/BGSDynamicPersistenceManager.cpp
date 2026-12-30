@@ -138,8 +138,8 @@ namespace {
 // Struct_140205510_entry: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_140205510_entry {
     void* unk00;                        // 00
-    unsigned char unk08[0x4];           // 08  src: SHAPE (embedded object: address only)
-    int unk0C;                          // 0C
+    unsigned char refCount[0x4];           // 08  src: SHAPE (embedded object: address only); name src: GUESS (medium)
+    int taskState;                          // 0C  src: GUESS (low)
 };
 static_assert(sizeof(Struct_140205510_entry) == 0x10, "Struct_140205510_entry layout");
 }
@@ -410,8 +410,8 @@ namespace {
 // Struct_140205410_entry: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_140205410_entry {
     char* unk00;                        // 00
-    unsigned char unk08[0x4];           // 08  src: SHAPE (embedded object: address only)
-    unsigned int unk0C;                 // 0C
+    unsigned char refCount[0x4];           // 08  src: SHAPE (embedded object: address only); name src: GUESS (medium)
+    unsigned int taskState;                 // 0C  src: GUESS (low)
 };
 static_assert(sizeof(Struct_140205410_entry) == 0x10, "Struct_140205410_entry layout");
 }
@@ -621,10 +621,10 @@ unsigned long BGSDynamicPersistenceManager::QueuePausedTasks() {
     for (; entryIndex < this->taskArray.size; ++entryIndex) {
         Struct_140205510_entry* entry = (Struct_140205510_entry*)*ARRAY_ELEMENT(char*, this->taskArray.data, entryIndex);  // src: GUESS (medium)
         if (entry)
-            _InterlockedIncrement((volatile long*)&entry->unk08);
-        if (!entry->unk0C)
+            _InterlockedIncrement((volatile long*)&entry->refCount);
+        if (!entry->taskState)
             pIOManager->AddTask(entry);
-        if (_InterlockedExchangeAdd((volatile long*)&entry->unk08, -1) == 1)
+        if (_InterlockedExchangeAdd((volatile long*)&entry->refCount, -1) == 1)
             ((PolymorphicObject*)entry)->DeletingDtor(1);
     }
     _mm_lfence();
@@ -1018,10 +1018,10 @@ unsigned BGSDynamicPersistenceManager::Release() {
         for (; i < self->taskCount; ++i) {
             // Hold a temporary reference on each entry while it is processed.
             Struct_140205410_entry* entry = (Struct_140205410_entry*)*ARRAY_ELEMENT(char*, self->unk00, i);  // src: GUESS (medium)
-            volatile long* entryRefCount = (volatile long*)&entry->unk08;  // src: GUESS (medium)
+            volatile long* entryRefCount = (volatile long*)&entry->refCount;  // src: GUESS (medium)
             if (entry)
                 _InterlockedIncrement(entryRefCount);
-            if (!entry->unk0C) {
+            if (!entry->taskState) {
                 IOManager* mgr = pIOManager;  // src: GUESS (low)
                 mgr->AddTask(entry);  // src: GUESS (confidence: low) (read off the code: vcall IOManager)
             }

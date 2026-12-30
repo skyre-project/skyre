@@ -195,7 +195,7 @@ namespace {
 // Struct_1411706d0_self: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
 struct Struct_1411706d0_self {
     unsigned char _pad_0[0x108];
-    void* unk108;  // 108
+    void* buffer;  // 108  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_1411706d0_self) == 0x110, "Struct_1411706d0_self layout");
 }
@@ -216,7 +216,7 @@ namespace {
 // Struct_141170800_provider: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_141170800_provider {
     unsigned char _pad_0[0x10];
-    unsigned char unk10[0x8];  // 10  src: SHAPE (embedded object: address only)
+    unsigned char stateBag[0x8];  // 10  src: SHAPE (embedded object: address only); name src: GUESS (medium)
 };
 static_assert(sizeof(Struct_141170800_provider) == 0x18, "Struct_141170800_provider layout");
 }
@@ -841,14 +841,14 @@ bool BSScaleformManager::GetMovieFilename(const char* name /* src: GUESS (medium
     ((int (*)(char* self0, const char* fmt, ...))BSString_Format_c9390)((char*)self, "Interface/%s.swf", name);
     const char* fallbackPath = str_Empty_19;  // src: GUESS (medium) default path when self+0x108 is empty
     const char* path = str_Empty_19;  // src: GUESS (medium) candidate path to probe
-    if (self->unk108)
-        path = (char*)self->unk108;
+    if (self->buffer)
+        path = (char*)self->buffer;
     bool found = BSScaleformManager_FileExists(path);  // src: GUESS (medium) probe result
     if (!found) {
         // Swf probe failed: retry with the exported .gfx name.
         ((int (*)(char* self0, const char* fmt, ...))BSString_Format_c9390)((char*)self, "Interface/Exported/%s.gfx", name);
-        if (self->unk108)
-            fallbackPath = (char*)self->unk108;
+        if (self->buffer)
+            fallbackPath = (char*)self->buffer;
         return BSScaleformManager_FileExists(fallbackPath);
     }
     return found;  // src: GUESS (low)
@@ -967,7 +967,7 @@ void BSScaleformManager::ParseFontConfig() {
                         if (((Struct_14116f630*)this)->drawTextManager)
                             ((void (*)(void* p))GRefCountNTSImpl_Release)(((Struct_14116f630*)this)->drawTextManager);
                         ((Struct_14116f630*)this)->drawTextManager = provider;
-                        GFxStateBag* sub = (GFxStateBag*)&provider->unk10;  // src: GUESS (low)
+                        GFxStateBag* sub = (GFxStateBag*)&provider->stateBag;  // src: GUESS (low)
                         ((void (*)(void*, unsigned int, void*))(*(const GFxStateBag_vtbl**)sub)->SetState)(sub, 1, *(void**)((Struct_14116f630*)this)->unk10);
 
                         FontInfoGuard g;  // src: GUESS (medium)

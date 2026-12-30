@@ -7,10 +7,10 @@
 namespace {
 // Struct_140939b00_rectBuf: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_140939b00_rectBuf {
-    float unk00;                        // 00
-    float unk04;                        // 04
-    float unk08;                        // 08
-    float unk0C;                        // 0C
+    float left;                        // 00  src: GUESS (medium)
+    float top;                        // 04  src: GUESS (medium)
+    float right;                        // 08  src: GUESS (medium)
+    float bottom;                        // 0C  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_140939b00_rectBuf) == 0x10, "Struct_140939b00_rectBuf layout");
 }
@@ -165,10 +165,10 @@ after_resize:
         char rectBuf[16];
         void* view = marker->view;
         (*(void(__fastcall**)(void*, char*))(*(char**)view + 0xF8))(view, rectBuf);
-        marker->screenLeft = ((Struct_140939b00_rectBuf*)rectBuf)->unk00;
-        marker->screenTop = ((Struct_140939b00_rectBuf*)rectBuf)->unk04;
-        marker->screenRight = ((Struct_140939b00_rectBuf*)rectBuf)->unk08;
-        marker->screenBottom = ((Struct_140939b00_rectBuf*)rectBuf)->unk0C;
+        marker->screenLeft = ((Struct_140939b00_rectBuf*)rectBuf)->left;
+        marker->screenTop = ((Struct_140939b00_rectBuf*)rectBuf)->top;
+        marker->screenRight = ((Struct_140939b00_rectBuf*)rectBuf)->right;
+        marker->screenBottom = ((Struct_140939b00_rectBuf*)rectBuf)->bottom;
     } else {
         *(unsigned int*)&marker->markerMinX = 0x42C80000;
         *(unsigned int*)&*(float*)&marker->unk2C = 0x42C80000;

@@ -8,10 +8,10 @@
 namespace {
 // Struct_140d6ea60_out: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
 struct Struct_140d6ea60_out {
-    unsigned char unk00;                // 00
-    unsigned char unk01;                // 01
-    unsigned char unk02;                // 02
-    unsigned char unk03;                // 03
+    unsigned char blue;                // 00  src: GUESS (medium)
+    unsigned char green;                // 01  src: GUESS (medium)
+    unsigned char red;                // 02  src: GUESS (medium)
+    unsigned char alpha;                // 03  src: GUESS (medium)
     unsigned char _pad_4[0x4];
 };
 static_assert(sizeof(Struct_140d6ea60_out) == 0x8, "Struct_140d6ea60_out layout");
@@ -25,9 +25,9 @@ static __forceinline unsigned char channel(unsigned char in, float mul, float ad
 }
 
 extern "C" unsigned char* sub_140d6ea60(const float* cx, Struct_140d6ea60_out* out, const unsigned char* in) {
-    out->unk02 = channel(in[2], cx[0], cx[1]);
-    out->unk01 = channel(in[1], cx[2], cx[3]);
-    out->unk00 = channel(in[0], cx[4], cx[5]);
-    out->unk03 = channel(in[3], cx[6], cx[7]);
+    out->red = channel(in[2], cx[0], cx[1]);
+    out->green = channel(in[1], cx[2], cx[3]);
+    out->blue = channel(in[0], cx[4], cx[5]);
+    out->alpha = channel(in[3], cx[6], cx[7]);
     return (unsigned char*)out;
 }

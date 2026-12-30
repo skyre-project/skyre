@@ -22,7 +22,7 @@ static_assert(sizeof(Struct_141354d00_owner) == 0x2C8, "Struct_141354d00_owner l
 // Struct_141354d00_context: the first argument; src: SHAPE (only the pointer at +0x23028 is used)
 struct Struct_141354d00_context {
     unsigned char _pad_0[0x23028];
-    Struct_141354d00_owner* owner;  // 23028
+    Struct_141354d00_owner* callback;  // 23028  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_141354d00_context) == 0x23030, "Struct_141354d00_context layout");
 }
@@ -30,7 +30,7 @@ static_assert(sizeof(Struct_141354d00_context) == 0x23030, "Struct_141354d00_con
 extern "C" void FixedString_Append_28a50(Struct_141354d00_text* self /* src: GUESS (high) */, const char* text /* src: GUESS (high) */);  // 141328a50
 
 extern "C" void sub_141354d00(Struct_141354d00_context* context /* src: GUESS (high) */, const char* text /* src: GUESS (high) */) {
-    Struct_141354d00_owner* owner = context->owner;
+    Struct_141354d00_owner* owner = context->callback;
     if (owner->text.length != 0)
         return;
     owner->text.length = 0;

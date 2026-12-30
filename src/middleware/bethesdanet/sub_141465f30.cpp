@@ -5,7 +5,7 @@ namespace {
 // Struct_141465f30_a1: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_141465f30_a1 {
     unsigned char _pad_0[0xE0];
-    unsigned char unkE0[0x2168];        // E0  src: SHAPE (embedded object: address only)
+    unsigned char lock[0x2168];        // E0  src: SHAPE (embedded object: address only); name src: GUESS (medium)
     void* unk2248;                      // 2248
     unsigned char _pad_2250[0x10];
     void* unk2260;  // 2260
@@ -34,7 +34,7 @@ struct SharedLockGuard {
 extern "C" bool sub_141465f30(Struct_141465f30_a1* self /* src: GUESS (medium) */) {
     bool finished;
     {
-        SharedLockGuard g((char*)&self->unkE0);
+        SharedLockGuard g((char*)&self->lock);
         finished = bnet_Task_IsFinished(self);
     }
     return finished && self->unk2280 == 0 && self->unk2260 == 0 && self->unk2248 == 0;

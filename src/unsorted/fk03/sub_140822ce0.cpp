@@ -27,13 +27,13 @@ static_assert(sizeof(Struct_140822ce0_p) == 0xC, "Struct_140822ce0_p layout");
 namespace {
 // Struct_140822ce0_base: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_140822ce0_base {
-    Struct_140822ce0_unk00_el* unk00;  // 00
+    Struct_140822ce0_unk00_el* entries;  // 00  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_140822ce0_base) == 0x8, "Struct_140822ce0_base layout");
 }
 
 extern "C" char* sub_140822ce0(Struct_140822ce0_base* base, uint32_t index, uint32_t count) {
-    Struct_140822ce0_p* p = (Struct_140822ce0_p*)(base->unk00)[index].unk00;
+    Struct_140822ce0_p* p = (Struct_140822ce0_p*)(base->entries)[index].unk00;
     if (count) {
         size_t n = count;
         do {

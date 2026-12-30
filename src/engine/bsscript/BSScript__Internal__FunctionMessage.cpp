@@ -39,7 +39,7 @@ namespace {
 // Struct_1414af4d0_refObj: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_1414af4d0_refObj {
     unsigned long long unk00;           // 00
-    int unk08;                          // 08
+    int refCount;                          // 08  src: GUESS (medium)
     unsigned char _pad_C[0x4];
 };
 static_assert(sizeof(Struct_1414af4d0_refObj) == 0x10, "Struct_1414af4d0_refObj layout");
@@ -49,7 +49,7 @@ namespace {
 struct Struct_1414af4d0_record {
     unsigned int type;  // 00  src: GUESS (low)
     unsigned char _pad_4[0x4];
-    unsigned char unk08[0x8];           // 08
+    unsigned char stack[0x8];           // 08  src: GUESS (medium)
     void* funcQuery;                    // 10  // src: FO4_PDB (confidence: medium) (BSScript::Internal::FunctionMessage::pFuncQuery)
 };
 static_assert(sizeof(Struct_1414af4d0_record) == 0x18, "Struct_1414af4d0_record layout");
@@ -146,7 +146,7 @@ bool BSScript__Internal__FunctionMessage::ReadMessage(BSMemStorage* stream /* sr
         idOk = false;
     }
 
-    bool resolved = resolver->GetStackByID(recordId, &record->unk08);  // src: GUESS (medium) (resolver call result)
+    bool resolved = resolver->GetStackByID(recordId, &record->stack);  // src: GUESS (medium) (resolver call result)
     *flag = (resolved && *flag);
 
     bool result;  // src: GUESS (medium) (return value, true when all reads succeed)
@@ -167,7 +167,7 @@ bool BSScript__Internal__FunctionMessage::ReadMessage(BSMemStorage* stream /* sr
     if (refObj) {
         record->funcQuery = nullptr;
         // release the old reference; free it when this was the last owner
-        if (_InterlockedExchangeAdd((volatile long*)&refObj->unk08, -1) == 1) {
+        if (_InterlockedExchangeAdd((volatile long*)&refObj->refCount, -1) == 1) {
             (*(void(__fastcall**)(void*, uint32_t))(refObj->unk00))(refObj, 1);
         }
     }

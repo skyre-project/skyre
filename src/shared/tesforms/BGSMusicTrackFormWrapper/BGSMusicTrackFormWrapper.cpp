@@ -24,7 +24,7 @@ static_assert(sizeof(Struct_140327210_unk00) == 0x76C, "Struct_140327210_unk00 l
 namespace {
 // Struct_140327210_tlsSlot: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_140327210_tlsSlot {
-    Struct_140327210_unk00* unk00;  // 00
+    Struct_140327210_unk00* tlsBlock;  // 00  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_140327210_tlsSlot) == 0x8, "Struct_140327210_tlsSlot layout");
 }
@@ -32,7 +32,7 @@ static_assert(sizeof(Struct_140327210_tlsSlot) == 0x8, "Struct_140327210_tlsSlot
 namespace {
 // Struct_140327210_node: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
 struct Struct_140327210_node {
-    unsigned int unk00;  // 00
+    unsigned int key;  // 00  src: GUESS (medium)
     unsigned char _pad_4[0x4];
     void* handler;                        // 08  src: GUESS (low)
     void* next;                        // 10  src: GUESS (medium)
@@ -108,7 +108,7 @@ long long BGSMusicTrackFormWrapper::Load_140327210(TESFile* mod /* src: GUESS (h
                 this->LoadVMData(mod);  // TESForm::LoadVMData
                 break;
             case 0x44494445: {  // 'IDED'
-                unsigned* tlsFlags = &tlsSlot->unk00->unk768;  // src: GUESS (low) thread flag word
+                unsigned* tlsFlags = &tlsSlot->tlsBlock->unk768;  // src: GUESS (low) thread flag word
                 unsigned savedFlags = *tlsFlags;  // src: GUESS (low) saved flag value restored below
                 *tlsFlags = 0x65;
                 unsigned long long out = 0;
@@ -137,7 +137,7 @@ long long BGSMusicTrackFormWrapper::Load_140327210(TESFile* mod /* src: GUESS (h
                     unsigned long long idx = hashKey & (trackTable->listenerMapCapacity - 1);  // src: GUESS (low) bucket index
                     Struct_140327210_node* node = &((Struct_140327210_node*)buckets)[idx];  // src: GUESS (low) bucket chain node
                     if (node->next) {
-                        while (node->unk00 != lookupKey) {
+                        while (node->key != lookupKey) {
                             node = (Struct_140327210_node*)node->next;
                             if ((char*)node == (char*)trackTable->trackTable)
                                 goto LABEL_16;
@@ -199,7 +199,7 @@ void BGSMusicTrackFormWrapper::ClearData() {
             idx &= (unsigned long long)hash;
             Struct_140327210_node* entry = &((Struct_140327210_node*)table)[idx];  // src: GUESS (medium)
             if (entry->next) {
-                while (entry->unk00 != key) {
+                while (entry->key != key) {
                     entry = (Struct_140327210_node*)entry->next;
                     if ((char*)entry == (char*)mgr->trackTable)
                         goto LABEL_9;
@@ -232,7 +232,7 @@ BGSMusicTrackFormWrapper* BGSMusicTrackFormWrapper::DeletingDtor(unsigned int de
             Struct_140327210_node* node = &((Struct_140327210_node*)bucketArray)[((size_t)hashKey & (size_t)(musicMgr->listenerMapCapacity - 1))];  // src: GUESS (low) (bucket node chain walk)
             bool atEnd = node->next == 0;  // src: GUESS (low) (chain end test)
             for (; !atEnd; atEnd = (char*)node == (char*)musicMgr->trackTable) {
-                if (node->unk00 == trackType) {
+                if (node->key == trackType) {
                     void* handler = node->handler;  // src: GUESS (low) (registered callback object)
                     if (handler)
                         ((void (*)(void*, void*))(*(BSTDerivedCreator_vtbl**)handler)->Destroy)(handler, trackPtr);

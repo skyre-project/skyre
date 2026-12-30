@@ -10,7 +10,7 @@ namespace {
 // Struct_1412766f0_a1: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_1412766f0_a1 {
     unsigned char _pad_0[0x180];
-    void* unk180;  // 180
+    void* translationKeys;  // 180  src: GUESS (medium)
     unsigned char _pad_188[0x8];
     unsigned int count;  // 190  src: GUESS (low)
     unsigned char _pad_194[0x4];
@@ -22,9 +22,9 @@ namespace {
 // Struct_1412766f0_a2: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_1412766f0_a2 {
     unsigned char _pad_0[0x8];
-    unsigned int unk08;  // 08
+    unsigned int capacity;  // 08  src: GUESS (medium)
     unsigned char _pad_C[0x4];
-    unsigned char unk10[0x8];  // 10  src: SHAPE (embedded object: address only)
+    unsigned char entryCount[0x8];  // 10  src: SHAPE (embedded object: address only); name src: GUESS (medium)
 };
 static_assert(sizeof(Struct_1412766f0_a2) == 0x18, "Struct_1412766f0_a2 layout");
 }
@@ -87,11 +87,11 @@ struct HeapFunctor {  // retail BSTArrayAllocatorFunctor pair: {vtable, array} (
 extern "C" void sub_1412766f0(Struct_1412766f0_a1* source /* src: GUESS (medium) */, Struct_1412766f0_a2* dest /* src: GUESS (medium) */) {
     BSStr* it = nullptr;
     if (source->count)
-        it = (BSStr*)source->unk180;
+        it = (BSStr*)source->translationKeys;
 
     for (;;) {
         uint32_t count = source->count;
-        BSStr* end = count ? ((BSStr*)source->unk180 + count) : nullptr;
+        BSStr* end = count ? ((BSStr*)source->translationKeys + count) : nullptr;
         if (it == end)
             break;
 
@@ -104,7 +104,7 @@ extern "C" void sub_1412766f0(Struct_1412766f0_a1* source /* src: GUESS (medium)
         unsigned idx;
         {
             HeapFunctor func(((char*)dest));
-            idx = BSTArrayBase_AddUninitialized((unsigned*)&dest->unk10, (IAllocatorFunctor*)&func, dest->unk08, 0x20u);
+            idx = BSTArrayBase_AddUninitialized((unsigned*)&dest->entryCount, (IAllocatorFunctor*)&func, dest->capacity, 0x20u);
         }
 
         PairElem* dst = (PairElem*)(*(char**)dest + (size_t)idx * 0x20);

@@ -18,18 +18,18 @@ static_assert(offsetof(Struct_14139fe30_string, text) == 0x10, "text offset");
 // Struct_14139fe30_state: the state object reached through the owner at +0x23028; src: SHAPE (unk<offset>)
 struct Struct_14139fe30_state {
     unsigned char _pad_0[0x2B0];
-    Struct_14139fe30_string unk2B0;  // 2B0  // the pending-message string
+    Struct_14139fe30_string errorText;  // 2B0  // the pending-message string  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_14139fe30_state) == 0x2C8, "Struct_14139fe30_state layout");
-static_assert(offsetof(Struct_14139fe30_state, unk2B0) == 0x2B0, "unk2B0 offset");
+static_assert(offsetof(Struct_14139fe30_state, errorText) == 0x2B0, "unk2B0 offset");
 
 // Struct_14139fe30_owner: the object passed as the first argument; src: SHAPE (only the state pointer is used, unk<offset>)
 struct Struct_14139fe30_owner {
     unsigned char _pad_0[0x23028];
-    Struct_14139fe30_state* unk23028;  // 23028
+    Struct_14139fe30_state* callback;  // 23028  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_14139fe30_owner) == 0x23030, "Struct_14139fe30_owner layout");
-static_assert(offsetof(Struct_14139fe30_owner, unk23028) == 0x23028, "unk23028 offset");
+static_assert(offsetof(Struct_14139fe30_owner, callback) == 0x23028, "unk23028 offset");
 }
 
 // FixedString::Append: adds a text up to its terminator; src: GUESS (confidence: high) (the messages name the class FixedString)
@@ -44,10 +44,10 @@ static __forceinline void ClearString(Struct_14139fe30_string* str) {
 }
 
 extern "C" void sub_14139fe30(Struct_14139fe30_owner* owner /* src: GUESS (high) */, const char* text /* src: GUESS (high) */) {
-    Struct_14139fe30_state* state = owner->unk23028;
-    if (state->unk2B0.length != 0)
+    Struct_14139fe30_state* state = owner->callback;
+    if (state->errorText.length != 0)
         return;
-    Struct_14139fe30_string* str = &state->unk2B0;
+    Struct_14139fe30_string* str = &state->errorText;
     ClearString(str);
     FixedString_Append_28a50((char*)str, text);
 }

@@ -11,7 +11,7 @@ namespace {
 // Struct_140d9ed70_result: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_140d9ed70_result {
     unsigned char _pad_0[0x8];
-    long long unk08;  // 08
+    long long sizeMask;  // 08  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_140d9ed70_result) == 0x10, "Struct_140d9ed70_result layout");
 }
@@ -19,8 +19,8 @@ static_assert(sizeof(Struct_140d9ed70_result) == 0x10, "Struct_140d9ed70_result 
 namespace {
 // Struct_140d9ed70_newTable: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_140d9ed70_newTable {
-    long long unk00;                    // 00
-    long long unk08;                    // 08
+    long long entryCount;                    // 00  src: GUESS (medium)
+    long long sizeMask;                    // 08  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_140d9ed70_newTable) == 0x10, "Struct_140d9ed70_newTable layout");
 }
@@ -58,8 +58,8 @@ extern "C" __int64 sub_140d9ed70(s64* tablePtr /* src: GUESS (medium) */, __int6
         allocFlags = 2;
         newTable = (Struct_140d9ed70_newTable*)((__int64 (*)(void*, __int64, __int64, int*))GMemory_pGlobalHeap->vtbl->AllocAutoHeap_E)(
             GMemory_pGlobalHeap, ctx, 0x20 * slotCount + 0x10, &allocFlags);
-        newTable->unk00 = 0;
-        newTable->unk08 = slotCount - 1;
+        newTable->entryCount = 0;
+        newTable->sizeMask = slotCount - 1;
         if (slotCount) {
             s64 initIdx = 0;  // src: GUESS (medium)
             do {
@@ -101,7 +101,7 @@ extern "C" __int64 sub_140d9ed70(s64* tablePtr /* src: GUESS (medium) */, __int6
         result = (Struct_140d9ed70_result*)*tablePtr;
         if (result) {
             byteOffset = 0;
-            remaining = result->unk08 + 1;
+            remaining = result->sizeMask + 1;
             do {
                 oldTable = *tablePtr;
                 if (*(__int64*)(byteOffset + oldTable + 0x10) != -2) {

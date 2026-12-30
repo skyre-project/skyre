@@ -73,9 +73,9 @@ struct Struct_1404e8990_p {
     long long navmesh;                    // 00  src: GUESS (medium)
     unsigned short triangle;               // 08  src: GUESS (medium)
     unsigned char _pad_A[0x6];
-    unsigned int unk10;                 // 10
+    unsigned int positionX;                 // 10  src: GUESS (low)
     unsigned int positionY;                 // 14  src: GUESS (low)
-    unsigned int unk18;                 // 18
+    unsigned int positionZ;                 // 18  src: GUESS (low)
     unsigned char _pad_1C[0x4];
 };
 static_assert(sizeof(Struct_1404e8990_p) == 0x20, "Struct_1404e8990_p layout");
@@ -130,9 +130,9 @@ extern "C" void sub_1404e8990(NavMeshSearchClosePoint* self, NavMeshSearchNode* 
             Struct_1404e8990_p* p = (Struct_1404e8990_p*)&((Struct_NavmeshPathResult_unk08_el*)hitArray->nodes.data)[(unsigned long long)slot];
             p->navmesh = hitList->unk08;
             p->triangle = hitList->unk10;
-            p->unk10 = hitList->unk18;
+            p->positionX = hitList->unk18;
             p->positionY = hitList->unk1C;
-            p->unk18 = hitList->unk20;
+            p->positionZ = hitList->unk20;
         }
         contactFunctor[0] = vtbl_1417efb40;
         contactFunctor[1] = contactArray;

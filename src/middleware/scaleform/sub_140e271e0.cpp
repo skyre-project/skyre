@@ -24,7 +24,7 @@ namespace {
 // Struct_140e271e0_unkA8: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_140e271e0_unkA8 {
     unsigned char _pad_0[0x28];
-    GFxMeshCache* unk28;  // 28
+    GFxMeshCache* meshCache;  // 28  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_140e271e0_unkA8) == 0x30, "Struct_140e271e0_unkA8 layout");
 }
@@ -33,9 +33,9 @@ namespace {
 // Struct_140e271e0_unk00: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_140e271e0_unk00 {
     unsigned char _pad_0[0xC0];
-    float unkC0;  // C0
+    float PixelScale;  // C0  src: GUESS (low) (field of GFxDisplayContext)
     unsigned char _pad_C4[0x24];
-    int unkE8;  // E8
+    int MaskRenderCount;  // E8  src: GUESS (low) (field of GFxDisplayContext)
 };
 static_assert(sizeof(Struct_140e271e0_unk00) == 0xEC, "Struct_140e271e0_unk00 layout");
 }
@@ -63,7 +63,7 @@ inline unsigned int bitsOf(float f) {
 extern "C" void sub_140e271e0(GFxShapeBase* self, GFxDisplayParams* params, bool edgeAADisabled, GFxCharacter* inst) {
     GFxDisplayContext* parent = (GFxDisplayContext*)params->Context;
     Struct_140e654c0* unk68 = (Struct_140e654c0*)(void*)parent->pRenderConfig;
-    GFxMeshCache* unk28 = ((Struct_140e271e0_unkA8*)(void*)parent->pMeshCacheManager)->unk28;
+    GFxMeshCache* unk28 = ((Struct_140e271e0_unkA8*)(void*)parent->pMeshCacheManager)->meshCache;
     unsigned char useEdgeAA;
     if ((*(unsigned char*)&unk68->renderFlags & 0x10) && (unk68->rendererCaps & 0x100) &&
         ((unk68->rendererCaps & 0x200) || !(self->shapeFlags & 1)) && !edgeAADisabled &&
@@ -88,8 +88,8 @@ extern "C" void sub_140e271e0(GFxShapeBase* self, GFxDisplayParams* params, bool
     if (!(9.999999974752427e-07f > av)) {
         bool allowCxformAddAlpha = !(fabs(params->unk4C) < 1.0);
         if (!(0.0010000000474974513 > fabs(params->unk48)) || allowCxformAddAlpha ||
-            ((Struct_140e271e0_unk00*)params->Context)->unkE8) {
-            float scaledLength = maxXYLength * ((Struct_140e271e0_unk00*)params->Context)->unkC0;
+            ((Struct_140e271e0_unk00*)params->Context)->MaskRenderCount) {
+            float scaledLength = maxXYLength * ((Struct_140e271e0_unk00*)params->Context)->PixelScale;
             unsigned char cacheFlags =
                 useEdgeAA | (unsigned char)(2 * (unsigned char)((unsigned char)allowCxformAddAlpha |
                                                                 (unsigned char)(2 * ((unk68->renderFlags >> 5) & 1))));

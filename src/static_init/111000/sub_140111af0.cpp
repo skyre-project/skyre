@@ -7,10 +7,10 @@
 namespace {
 // Struct_140111af0_a1: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_140111af0_a1 {
-    void* unk00;                        // 00
-    unsigned int unk08;                 // 08
+    void* entries;                        // 00  src: GUESS (medium)
+    unsigned int capacity;                 // 08  src: GUESS (medium)
     unsigned char _pad_C[0x4];
-    unsigned char unk10[0x8];           // 10  src: SHAPE (embedded object: address only)
+    unsigned char count[0x8];           // 10  src: SHAPE (embedded object: address only); name src: GUESS (medium)
 };
 static_assert(sizeof(Struct_140111af0_a1) == 0x18, "Struct_140111af0_a1 layout");
 }
@@ -32,12 +32,12 @@ extern "C" unsigned sub_140111af0(Struct_140111af0_a1* pointerArray /* src: GUES
         AllocFunctorTmp f;
         f.vt = BSTArrayAllocatorFunctor_BSTArrayHeapAllocator_vftable;
         f.owner = (char*)pointerArray;
-        r = BSTArrayBase_AddUninitialized((unsigned*)&pointerArray->unk10, (IAllocatorFunctor*)&f, pointerArray->unk08, 8);
+        r = BSTArrayBase_AddUninitialized((unsigned*)&pointerArray->count, (IAllocatorFunctor*)&f, pointerArray->capacity, 8);
     } catch (...) {
         throw;
     }
     if (r != 0xFFFFFFFFu) {
-        void** data = (void**)pointerArray->unk00;
+        void** data = (void**)pointerArray->entries;
         data[r] = *source;
     }
     return r;

@@ -8,7 +8,7 @@ namespace {
 // Struct_140a980a0_unk00: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_140a980a0_unk00 {
     unsigned char _pad_0[0x18];
-    unsigned int unk18;  // 18
+    unsigned int availableOut;  // 18  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_140a980a0_unk00) == 0x1C, "Struct_140a980a0_unk00 layout");
 }
@@ -107,7 +107,7 @@ extern "C" int sub_140a980a0(Struct_140a97980* self, int flush /* src: GUESS (hi
                 crt_tr_flush_block(self, buf, (u32)self->stringStart - block_start, 0);
                 self->blockStart = self->stringStart;
                 zlib_flush_pending((char*)self->stream);
-                if (((Struct_140a980a0_unk00*)self->stream)->unk18 == 0) {
+                if (((Struct_140a980a0_unk00*)self->stream)->availableOut == 0) {
                     return 0;
                 }
             }
@@ -125,7 +125,7 @@ extern "C" int sub_140a980a0(Struct_140a97980* self, int flush /* src: GUESS (hi
             }
             ++(self->stringStart);
             --(self->lookahead);
-            if (((Struct_140a980a0_unk00*)self->stream)->unk18 == 0) {
+            if (((Struct_140a980a0_unk00*)self->stream)->availableOut == 0) {
                 return 0;
             }
         } else {
@@ -153,7 +153,7 @@ extern "C" int sub_140a980a0(Struct_140a97980* self, int flush /* src: GUESS (hi
         crt_tr_flush_block(self, buf, strstart - block_start, 1);
         self->blockStart = self->stringStart;
         zlib_flush_pending((char*)self->stream);
-        return (((Struct_140a980a0_unk00*)self->stream)->unk18 != 0) + 2;
+        return (((Struct_140a980a0_unk00*)self->stream)->availableOut != 0) + 2;
     }
 
     if ((u32)self->literalCount != 0) {
@@ -162,7 +162,7 @@ extern "C" int sub_140a980a0(Struct_140a97980* self, int flush /* src: GUESS (hi
         crt_tr_flush_block(self, buf, strstart - block_start, 0);
         self->blockStart = self->stringStart;
         zlib_flush_pending((char*)self->stream);
-        if (((Struct_140a980a0_unk00*)self->stream)->unk18 == 0) {
+        if (((Struct_140a980a0_unk00*)self->stream)->availableOut == 0) {
             return 0;
         }
     }

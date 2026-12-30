@@ -32,7 +32,7 @@ namespace {
 // Struct_1415336e0_entries: the fields this code uses; src: SHAPE (1 accesses, class not known)
 struct Struct_1415336e0_entries {
     unsigned char _pad_0[0x1A];
-    unsigned short unk1A;               // 1A
+    unsigned short triangleCount;               // 1A  src: GUESS (medium)
 };
 }
 
@@ -40,7 +40,7 @@ namespace {
 // Struct_1415336e0_pairedCount: the fields this code uses; src: SHAPE (1 accesses, class not known)
 struct Struct_1415336e0_pairedCount {
     unsigned char _pad_0[0x1A];
-    unsigned short unk1A;               // 1A
+    unsigned short triangleCount;               // 1A  src: GUESS (medium)
 };
 }
 
@@ -80,7 +80,7 @@ namespace {
 // Struct_1415336e0_entryA: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_1415336e0_entryA {
     unsigned char _pad_0[0x1A];
-    unsigned short unk1A;               // 1A
+    unsigned short triangleCount;               // 1A  src: GUESS (medium)
     unsigned char _pad_1C[0x4];
 };
 static_assert(sizeof(Struct_1415336e0_entryA) == 0x20, "Struct_1415336e0_entryA layout");
@@ -218,7 +218,7 @@ namespace {
 // Struct_1414e8390_map: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_1414e8390_map {
     unsigned char _pad_0[0x8];
-    unsigned char unk08[0x8];           // 08  src: SHAPE (embedded object: address only)
+    unsigned char counts[0x8];           // 08  src: SHAPE (embedded object: address only); name src: GUESS (medium)
 };
 static_assert(sizeof(Struct_1414e8390_map) == 0x10, "Struct_1414e8390_map layout");
 }
@@ -226,8 +226,8 @@ namespace { struct Struct_1414e8390_entry; }
 namespace {
 // Struct_1414e8390_entry: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_1414e8390_entry {
-    unsigned int unk00;                 // 00
-    unsigned int unk04;                 // 04
+    unsigned int key;                 // 00  src: GUESS (medium)
+    unsigned int count;                 // 04  src: GUESS (medium)
     Struct_1414e8390_entry* next;      // 08  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_1414e8390_entry) == 0x10, "Struct_1414e8390_entry layout");
@@ -496,14 +496,14 @@ unsigned int BSShaderProperty::sub_1415336e0() {
     do {
       Struct_1415336e0_entryA* entryA = (Struct_1415336e0_entryA*)*entries;  // src: GUESS (low)
       entries += 2;
-      sumEven += entryA->unk1A;
-      sumOdd += ((Struct_1415336e0_entries*)(entries[-1]))->unk1A;
+      sumEven += entryA->triangleCount;
+      sumOdd += ((Struct_1415336e0_entries*)(entries[-1]))->triangleCount;
       --remaining;
     } while (remaining);
   }
   if (pairedCount < count) {
     char** entries = ((char**)static_cast<BSParticleShaderProperty*>(this)->particleEmitters.data);  // src: GUESS (low)
-    sumTail = ((Struct_1415336e0_pairedCount*)entries[pairedCount])->unk1A;
+    sumTail = ((Struct_1415336e0_pairedCount*)entries[pairedCount])->triangleCount;
   }
   return sumTail + sumOdd + sumEven;
 }
@@ -728,8 +728,8 @@ long long BSShaderProperty::IncrementCount(unsigned id /* src: GUESS (medium) */
         Struct_1414e8390_entry* entry = (Struct_1414e8390_entry*)(buckets + 0x10 * (unsigned long long)(hash & (map->capacity - 1)));  // src: GUESS (medium)
         if (entry->next) {
             for (;;) {
-                if (entry->unk00 == id) {
-                    cur = entry->unk04;
+                if (entry->key == id) {
+                    cur = entry->count;
                     break;
                 }
                 entry = entry->next;
@@ -739,7 +739,7 @@ long long BSShaderProperty::IncrementCount(unsigned id /* src: GUESS (medium) */
         }
     }
     unsigned newValue = cur + 1;      // src: GUESS (high)
-    return BSTScatterTable_int_int_InsertOrAssign(((Struct_1414e8390_map*)map)->unk08, &key, &newValue, &hash);
+    return BSTScatterTable_int_int_InsertOrAssign(((Struct_1414e8390_map*)map)->counts, &key, &newValue, &hash);
 }
 
 // sub_141519cc0  name: BSShaderProperty::BuildPackedShaderFlags  // src: GUESS (confidence: low) (packs flag bits into a word plus category byte from self->flags; sole caller is a lighting shader pr)

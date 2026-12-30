@@ -7,7 +7,7 @@ namespace {
 // Struct_14115cbb0_p: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_14115cbb0_p {
     unsigned char _pad_0[0x20];
-    unsigned char unk20[0x8];  // 20  src: SHAPE (embedded object: address only)
+    unsigned char rayFilter[0x8];  // 20  src: SHAPE (embedded object: address only); name src: GUESS (medium)
 };
 static_assert(sizeof(Struct_14115cbb0_p) == 0x28, "Struct_14115cbb0_p layout");
 }
@@ -36,9 +36,9 @@ namespace {
 // Struct_14115cbb0_a2: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
 struct Struct_14115cbb0_a2 {
     unsigned char _pad_0[0x20];
-    unsigned char unk20;  // 20
+    unsigned char hasFilter;  // 20  src: GUESS (medium)
     unsigned char _pad_21[0x3];
-    unsigned int unk24;  // 24
+    unsigned int filterInfo;  // 24  src: GUESS (medium)
     unsigned char _pad_28[0x8];
     void* nextFreeResult;  // 30  src: GUESS (medium)
 };
@@ -52,12 +52,12 @@ extern "C" void sub_14115cbb0(Struct_14115cbb0_a1* object /* src: GUESS (low) */
     _ReadWriteBarrier();
     object->nextFreeResult = sourceState->nextFreeResult;
     object->originalInput = sourceState;
-    object->workInput_filterInfo = sourceState->unk24;
+    object->workInput_filterInfo = sourceState->filterInfo;
     object->command = sourceState;
 
-    Struct_14115cbb0_p* p = (Struct_14115cbb0_p*)(sourceState->unk20 ? childBase : nullptr);
+    Struct_14115cbb0_p* p = (Struct_14115cbb0_p*)(sourceState->hasFilter ? childBase : nullptr);
     if (p)
-        object->workInput_rayShapeCollectionFilter = &p->unk20;
+        object->workInput_rayShapeCollectionFilter = &p->rayFilter;
     else
         object->workInput_rayShapeCollectionFilter = nullptr;
 }

@@ -10,8 +10,8 @@ namespace {
 // Struct_14064f3d0_self: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
 struct Struct_14064f3d0_self {
     unsigned char _pad_0[0x8];
-    unsigned char unk08[0x10];          // 08
-    unsigned int unk18;                 // 18
+    unsigned char items[0x10];          // 08  src: GUESS (medium)
+    unsigned int itemCount;                 // 18  src: GUESS (medium)
     unsigned char _pad_1C[0x4];
 };
 static_assert(sizeof(Struct_14064f3d0_self) == 0x20, "Struct_14064f3d0_self layout");
@@ -46,10 +46,10 @@ struct Functor {
 }
 
 extern "C" unsigned long long sub_14064f3d0(Struct_14064f3d0_self* self) {
-    if (self->unk18) {
+    if (self->itemCount) {
         TagScope allocTag(0x3a);  // src: GUESS (high) (alloc-tag 0x3a set for the scope)
-        unsigned lastIdx = self->unk18 - 1;  // src: GUESS (high) (index of last element)
-        Arr* arr = (Arr*)&self->unk08;  // src: GUESS (high) (BSTArray at self+8)
+        unsigned lastIdx = self->itemCount - 1;  // src: GUESS (high) (index of last element)
+        Arr* arr = (Arr*)&self->items;  // src: GUESS (high) (BSTArray at self+8)
         unsigned count = 1;  // src: GUESS (medium) (number of elements to move)
         unsigned tail = arr->size - lastIdx - 1;  // src: GUESS (medium) (elements after the popped one)
         if (tail < count)
@@ -59,7 +59,7 @@ extern "C" unsigned long long sub_14064f3d0(Struct_14064f3d0_self* self) {
             ((PolymorphicObject*)obj)->DeletingDtor(1);
         BSTArrayBase_MoveItems(&arr->size, arr->data, lastIdx, arr->size - count, count, 8);
         --arr->size;
-        if (!self->unk18) {
+        if (!self->itemCount) {
             // Array is empty: shrink its storage through the heap functor.
             Functor shrinkFunctor(arr);  // src: GUESS (medium) (heap-allocator functor)
             BSTArrayBase_SetAllocSize(&arr->size, &shrinkFunctor, arr->cap, 0x32, 8);

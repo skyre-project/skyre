@@ -10,7 +10,7 @@ namespace {
 // Struct_140b110a0_data: the fields this code uses; src: SHAPE (2 accesses, class not known)
 struct Struct_140b110a0_data {
     unsigned char _pad_0[0x60];
-    int unk60;  // 60
+    int handIndex;  // 60  src: GUESS (medium)
 };
 }
 
@@ -79,14 +79,14 @@ extern "C" char sub_140b110a0(hkbHandIkControlsModifier* self, Opaque_140b110a0_
     } else {
         long long offset = 0;
         for (;;) {
-            long long handIndex = ((Struct_140b110a0_data*)((char*)self->hands.data + offset))->unk60;
+            long long handIndex = ((Struct_140b110a0_data*)((char*)self->hands.data + offset))->handIndex;
             if (((char*)current)[handIndex]) {
                 hkStringPtr_ctor_a77f0(character, str_EachHandMustHaveAUniqueIndex);
                 result = 0;
                 goto L13;
             }
             ((char*)current)[handIndex] = 1;
-            if (((Struct_140b110a0_data*)((char*)self->hands.data + offset))->unk60 >= 4) {
+            if (((Struct_140b110a0_data*)((char*)self->hands.data + offset))->handIndex >= 4) {
                 hkStringPtr_ctor_a77f0(character, str_InvalidHandIndex);
                 result = 0;
                 goto L13;

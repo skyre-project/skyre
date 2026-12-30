@@ -6,7 +6,7 @@
 namespace {
 // Struct_14008dba0_DAT_1432040d0_el: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_14008dba0_DAT_1432040d0_el {
-    unsigned char unk00[0x8];           // 00  src: SHAPE (embedded object: address only)
+    unsigned char eventMember[0x8];           // 00  src: SHAPE (embedded object: address only); name src: GUESS (medium)
     unsigned char _pad_8[0x10];
 };
 static_assert(sizeof(Struct_14008dba0_DAT_1432040d0_el) == 0x18, "Struct_14008dba0_DAT_1432040d0_el layout");
@@ -23,10 +23,10 @@ extern "C" void sub_14008dba0(void)
     TagScope scope(0x59);
     unsigned idx;
     { AllocFunctor f(&DAT_1432040d0); idx = BSTArrayBase_AddUninitialized(DAT_1432040e0, &f, DAT_1432040d8, 0x18); }
-    if (idx != 0xffffffff) BGSStoryEventMember_ctor((char*)((Struct_14008dba0_DAT_1432040d0_el*)DAT_1432040d0)[(unsigned long long)idx].unk00, 0, "Actor", str_R1);
+    if (idx != 0xffffffff) BGSStoryEventMember_ctor((char*)((Struct_14008dba0_DAT_1432040d0_el*)DAT_1432040d0)[(unsigned long long)idx].eventMember, 0, "Actor", str_R1);
     { AllocFunctor f(&DAT_1432040d0); idx = BSTArrayBase_AddUninitialized(DAT_1432040e0, &f, DAT_1432040d8, 0x18); }
-    if (idx != 0xffffffff) BGSStoryEventMember_ctor((char*)((Struct_14008dba0_DAT_1432040d0_el*)DAT_1432040d0)[(unsigned long long)idx].unk00, 2, "Old Location", str_L1);
+    if (idx != 0xffffffff) BGSStoryEventMember_ctor((char*)((Struct_14008dba0_DAT_1432040d0_el*)DAT_1432040d0)[(unsigned long long)idx].eventMember, 2, "Old Location", str_L1);
     { AllocFunctor f(&DAT_1432040d0); idx = BSTArrayBase_AddUninitialized(DAT_1432040e0, &f, DAT_1432040d8, 0x18); }
-    if (idx != 0xffffffff) BGSStoryEventMember_ctor((char*)((Struct_14008dba0_DAT_1432040d0_el*)DAT_1432040d0)[(unsigned long long)idx].unk00, 2, "New Location", str_L2);
+    if (idx != 0xffffffff) BGSStoryEventMember_ctor((char*)((Struct_14008dba0_DAT_1432040d0_el*)DAT_1432040d0)[(unsigned long long)idx].eventMember, 2, "New Location", str_L2);
     BGSChangeLocationEvent_uiIndex = BGSStoryEventManager_RegisterEvent(BGSStoryEventManager_func(), "Change Location Event", str_CLOC, &DAT_1432040d0, 0);
 }

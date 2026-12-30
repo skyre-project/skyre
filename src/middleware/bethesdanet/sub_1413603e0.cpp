@@ -34,7 +34,7 @@ namespace {
 struct Struct_1413603e0_a1 {
     char* unk00;  // 00
     unsigned char _pad_8[0x23020];
-    char* unk23028;  // 23028
+    char* callback;  // 23028  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_1413603e0_a1) == 0x23030, "Struct_1413603e0_a1 layout");
 }
@@ -117,7 +117,7 @@ extern "C" long long sub_1413603e0(Struct_1413603e0_a1* self /* src: GUESS (medi
     FixedString_Append_8baf0((char*)&s1, acc.data, acc.len);
     fs_init(&s2);
 
-    Struct_1413603e0_dst* dst = (Struct_1413603e0_dst*)self->unk23028;
+    Struct_1413603e0_dst* dst = (Struct_1413603e0_dst*)self->callback;
     dst->status = f0;
     *(int*)((char*)&dst->status + 4) = f4;
     *(unsigned long long*)((char*)&dst->errorMessage + 8) = 0;

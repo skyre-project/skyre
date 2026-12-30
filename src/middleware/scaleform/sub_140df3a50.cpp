@@ -10,7 +10,7 @@ namespace {
 // Struct_140df3a50_unk28: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_140df3a50_unk28 {
     unsigned char _pad_0[0x10];
-    unsigned char unk10[0x8];  // 10  src: SHAPE (embedded object: address only)
+    unsigned char stateBag[0x8];  // 10  src: SHAPE (embedded object: address only); name src: GUESS (medium)
 };
 static_assert(sizeof(Struct_140df3a50_unk28) == 0x18, "Struct_140df3a50_unk28 layout");
 }
@@ -37,7 +37,7 @@ extern "C" void sub_140df3a50(GFxLoaderImpl* self) {
     *(void**)self = GFxLoaderImpl_vftable;
     self->unk10 = GFxLoaderImpl_vftable_GFxStateBag;
     self->unk20 = GFxLoaderImpl_vftable_GFxLogBase;
-    char* o = (char*)((Struct_140df3a50_unk28*)(*(void**)&self->pStateBag))->unk10;
+    char* o = (char*)((Struct_140df3a50_unk28*)(*(void**)&self->pStateBag))->stateBag;
     void* taskManager = (*(void* (**)(void*, int))(*(char**)o + 0x18))(o, 0x17);
     if (taskManager) {
         EnterCriticalSection((LPCRITICAL_SECTION)&self->LoadProcessesLock_cs);

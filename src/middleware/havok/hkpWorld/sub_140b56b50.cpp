@@ -12,7 +12,7 @@ namespace {
 // Struct_140b56b50_data: the fields this code uses; src: SHAPE (1 accesses, class not known)
 struct Struct_140b56b50_data {
     unsigned char _pad_0[0x8];
-    char* unk08;  // 08
+    char* broadPhaseHandle;  // 08  src: GUESS (medium)
 };
 }
 
@@ -20,7 +20,7 @@ namespace {
 // Struct_140b56b50_coll: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_140b56b50_coll {
     unsigned char _pad_0[0x5];
-    unsigned char unk05[0x3];  // 05  src: SHAPE (embedded object: address only)
+    unsigned char ownerOffset[0x3];  // 05  src: SHAPE (embedded object: address only); name src: GUESS (medium)
 };
 static_assert(sizeof(Struct_140b56b50_coll) == 0x8, "Struct_140b56b50_coll layout");
 }
@@ -29,8 +29,8 @@ namespace {
 // Struct_140b56b50_owner: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_140b56b50_owner {
     unsigned char _pad_0[0x20];
-    unsigned char unk20[0x8];           // 20  src: SHAPE (embedded object: address only)
-    unsigned char unk28[0x8];           // 28  src: SHAPE (embedded object: address only)
+    unsigned char bodyOffset[0x8];           // 20  src: SHAPE (embedded object: address only); name src: GUESS (medium)
+    unsigned char ownerType[0x8];           // 28  src: SHAPE (embedded object: address only); name src: GUESS (medium)
 };
 static_assert(sizeof(Struct_140b56b50_owner) == 0x30, "Struct_140b56b50_owner layout");
 }
@@ -93,10 +93,10 @@ extern "C" void sub_140b56b50(hkpWorld* world /* src: GUESS (medium) */, hkAabb*
         if (count > 0) {
             intptr_t offset = 0;
             do {
-                Struct_140b56b50_coll* coll = (Struct_140b56b50_coll*)((Struct_140b56b50_data*)((char*)arr.data + offset))->unk08;
-                Struct_140b56b50_owner* owner = (Struct_140b56b50_owner*)((char*)coll + *(int8_t*)&coll->unk05);
-                if (*(uint8_t*)&owner->unk28 == 1) {
-                    char* body = (char*)owner + *(int8_t*)&owner->unk20;
+                Struct_140b56b50_coll* coll = (Struct_140b56b50_coll*)((Struct_140b56b50_data*)((char*)arr.data + offset))->broadPhaseHandle;
+                Struct_140b56b50_owner* owner = (Struct_140b56b50_owner*)((char*)coll + *(int8_t*)&coll->ownerOffset);
+                if (*(uint8_t*)&owner->ownerType == 1) {
+                    char* body = (char*)owner + *(int8_t*)&owner->bodyOffset;
                     if (body != nullptr) {
                         hkpEntity_Activate(body);
                         count = arr.size;

@@ -9,7 +9,7 @@ namespace {
 // Struct_14051faa0_a2_3: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_14051faa0_a2_3 {
     unsigned char _pad_0[0x20];
-    void* unk20;  // 20
+    void* resource;  // 20  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_14051faa0_a2_3) == 0x28, "Struct_14051faa0_a2_3 layout");
 }
@@ -27,7 +27,7 @@ namespace {
 // Struct_14051faa0_a2_2: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_14051faa0_a2_2 {
     unsigned char _pad_0[0x28];
-    void* unk28;  // 28
+    void* bitArray;  // 28  src: GUESS (low)
 };
 static_assert(sizeof(Struct_14051faa0_a2_2) == 0x30, "Struct_14051faa0_a2_2 layout");
 }
@@ -103,7 +103,7 @@ extern "C" uint32_t sub_14051faa0(BSResourceManager* manager /* src: GUESS (low)
     if (loadKind == 0x10000000) {
         res = BSResource_AcquireCachedResource(manager, cacheSlot, (void*)resourcePath, manager->location, &cachedRef.p);
     } else {
-        RefObj* raw = (RefObj*)(((Struct_14051faa0_a2_3*)cacheSlot)->unk20);
+        RefObj* raw = (RefObj*)(((Struct_14051faa0_a2_3*)cacheSlot)->resource);
         RefObj* previousRef = raw;
         if (raw) {
             long v = raw->refCount;
@@ -139,7 +139,7 @@ extern "C" uint32_t sub_14051faa0(BSResourceManager* manager /* src: GUESS (low)
                 resourcePath = (uint64_t)str.data;
             }
         }
-        ReadBitArrayFromStream(&cachedRef.p, resourcePath, bitCount, &cacheSlot->unk28);
+        ReadBitArrayFromStream(&cachedRef.p, resourcePath, bitCount, &cacheSlot->bitArray);
         res = 0;
     }
 

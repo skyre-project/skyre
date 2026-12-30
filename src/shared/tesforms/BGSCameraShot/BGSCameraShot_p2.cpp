@@ -43,7 +43,7 @@ namespace {
 // Struct_140318f20_v8: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_140318f20_v8 {
     unsigned char _pad_0[0x8];
-    int unk08;  // 08
+    int _refCount;  // 08  src: GUESS (low) (field of NiNode)
 };
 static_assert(sizeof(Struct_140318f20_v8) == 0xC, "Struct_140318f20_v8 layout");
 }
@@ -61,7 +61,7 @@ namespace {
 // Struct_140318f20_entry: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_140318f20_entry {
     unsigned char _pad_0[0x28];
-    Struct_140318f20_v8* unk28;  // 28
+    Struct_140318f20_v8* modelNode;  // 28  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_140318f20_entry) == 0x30, "Struct_140318f20_entry layout");
 }
@@ -70,7 +70,7 @@ namespace {
 // Struct_140318f20_result: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_140318f20_result {
     unsigned char _pad_0[0x98];
-    unsigned char unk98;  // 98
+    unsigned char flags;  // 98  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_140318f20_result) == 0x99, "Struct_140318f20_result layout");
 }
@@ -109,7 +109,7 @@ namespace {
 // Struct_140318f20_v23: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_140318f20_v23 {
     unsigned char _pad_0[0x10];
-    unsigned short unk10;  // 10
+    unsigned short keyCount;  // 10  src: GUESS (low)
     unsigned char _pad_12[0x6];
 };
 static_assert(sizeof(Struct_140318f20_v23) == 0x18, "Struct_140318f20_v23 layout");
@@ -362,9 +362,9 @@ long long BGSCameraShot::InitCamera(TESObjectREFR* targetRef /* src: GUESS (medi
         modelName = (char*)static_cast<TESModel&>(*this).GetModel();
         if (!BSModelDB_Demand_c8fe0(modelName, (long long)&this->cameraHandle, (long long)&modelLoadParams)) {
             cameraNodeNew = self_->cameraNode;
-            cameraNodeSource = ((Struct_140318f20_entry*)this->cameraHandle.entry)->unk28;
+            cameraNodeSource = ((Struct_140318f20_entry*)this->cameraHandle.entry)->modelNode;
             if ((char*)cameraNodeNew != (char*)cameraNodeSource) {
-                if (cameraNodeSource) _InterlockedIncrement((volatile long*)&cameraNodeSource->unk08);
+                if (cameraNodeSource) _InterlockedIncrement((volatile long*)&cameraNodeSource->_refCount);
                 *(char**)&self_->cameraNode = (char*)cameraNodeSource;
                 if (cameraNodeNew && _InterlockedExchangeAdd((volatile long*)&cameraNodeNew->_refCount, -1) == 1)
                     ((NiRefObject*)cameraNodeNew)->DeleteThis();
@@ -425,7 +425,7 @@ long long BGSCameraShot::InitCamera(TESObjectREFR* targetRef /* src: GUESS (medi
                 if (transformInterp) {
                     interpDataRef = transformInterp->interpDataRef;
                     if (!interpDataRef) goto L42;
-                    interpolatorMissing = (interpDataRef->unk10 == 0);
+                    interpolatorMissing = (interpDataRef->keyCount == 0);
                 } else {
                 L39:
                     interpolatorMissing = (NiDynamicCast(NiPathInterpolator_ms_RTTI, interpolatorObject) == 0);
@@ -482,7 +482,7 @@ L58:
     result = (Struct_140318f20_result*)VATS_GetFirstQueuedCommand(((long long)VATS_pInstance));
     if (result) {
         if (!bPlayCameraZoomSounds) {
-            if ((result->unk98 & 0x38) != 0 && (int)this->data.cameraAction == 2) {
+            if ((result->flags & 0x38) != 0 && (int)this->data.cameraAction == 2) {
                 bPlayCameraZoomSounds = 1;
                 soundHandleIdIn = 0xFFFFFFFF;
                 soundHandleFlagIn = 0;

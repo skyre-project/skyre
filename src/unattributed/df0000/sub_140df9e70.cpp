@@ -11,9 +11,9 @@ namespace {
 // Struct_140df9e70_tableBase: the fields this code uses; src: SHAPE (3 accesses, class not known)
 struct Struct_140df9e70_tableBase {
     unsigned char _pad_0[0x10];
-    long long unk10;  // 10
+    long long nextInChain;  // 10  src: GUESS (medium)
     unsigned char _pad_18[0x8];
-    unsigned long long unk20;  // 20
+    unsigned long long stringRef;  // 20  src: GUESS (medium)
 };
 }
 
@@ -43,10 +43,10 @@ extern "C" void sub_140df9e70(Struct_140df9e70_slotTable* slotTable /* src: GUES
         s64 remaining /* src: GUESS (medium) */ = slotTable->tableBase->unk08 + 1;
         do {
             char* tableBase /* src: GUESS (medium) */ = (char*)slotTable->tableBase;
-            if (((Struct_140df9e70_tableBase*)((char*)tableBase + slotOffset))->unk10 != -2) {
+            if (((Struct_140df9e70_tableBase*)((char*)tableBase + slotOffset))->nextInChain != -2) {
                 // Low two bits of the stored pointer are flags, not part of the address.
                 unsigned long long objAddr /* src: GUESS (medium) */ =
-                    ((Struct_140df9e70_tableBase*)((char*)tableBase + slotOffset))->unk20 & ~3ULL;
+                    ((Struct_140df9e70_tableBase*)((char*)tableBase + slotOffset))->stringRef & ~3ULL;
                 // Object refcount sits at +8.
                 long volatile* refCount /* src: GUESS (high) */ = (long volatile*)(objAddr + 8);
                 long oldRefCount /* src: GUESS (high) */ = _InterlockedExchangeAdd(refCount, -1);
@@ -54,7 +54,7 @@ extern "C" void sub_140df9e70(Struct_140df9e70_slotTable* slotTable /* src: GUES
                     void** memMgr /* src: GUESS (medium) */ = (void**)GMemory_pGlobalHeap;
                     ((void (*)(void*, void*))(*(const GMemoryHeap_vtbl**)memMgr)->Free)(memMgr, (void*)objAddr);  // class: GUESS (confidence: medium) (read, not recorded)
                 }
-                ((Struct_140df9e70_tableBase*)((char*)tableBase + slotOffset))->unk10 = -2;
+                ((Struct_140df9e70_tableBase*)((char*)tableBase + slotOffset))->nextInChain = -2;
             }
             slotOffset += 0x18;
             --remaining;

@@ -181,7 +181,7 @@ namespace {
 // Struct_1411ba150_navCache: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_1411ba150_navCache {
     unsigned char _pad_0[0x18];
-    unsigned char unk18[0x8];  // 18  src: SHAPE (embedded object: address only)
+    unsigned char refCount[0x8];  // 18  src: SHAPE (embedded object: address only); name src: GUESS (medium)
 };
 static_assert(sizeof(Struct_1411ba150_navCache) == 0x20, "Struct_1411ba150_navCache layout");
 }
@@ -189,7 +189,7 @@ namespace {
 // Struct_1411ba150_reqObj: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_1411ba150_reqObj {
     unsigned char _pad_0[0x98];
-    char* unk98;  // 98
+    char* navCache;  // 98  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_1411ba150_reqObj) == 0xA0, "Struct_1411ba150_reqObj layout");
 }
@@ -779,19 +779,19 @@ bool BSPathing::ComputeApproximatePathingDistance(float* startPos /* src: GUESS 
         _InterlockedIncrement(&reqObj->refCount);
     }
     if (navCache) {
-        _InterlockedIncrement((volatile long*)((Struct_1411ba150_navCache*)navCache)->unk18);
+        _InterlockedIncrement((volatile long*)((Struct_1411ba150_navCache*)navCache)->refCount);
     }
 
-    char** slot98 = &((Struct_1411ba150_reqObj*)reqObj)->unk98;
+    char** slot98 = &((Struct_1411ba150_reqObj*)reqObj)->navCache;
     Struct_14046cf60* old98 = (Struct_14046cf60*)(*slot98);
     if (((char*)old98) != (char*)navCache) {
         if (navCache) {
-            _InterlockedIncrement((volatile long*)((Struct_1411ba150_navCache*)navCache)->unk18);
+            _InterlockedIncrement((volatile long*)((Struct_1411ba150_navCache*)navCache)->refCount);
         }
         *slot98 = (char*)navCache;
         sub_1404ee980(slot98, old98);
     }
-    if (navCache && _InterlockedExchangeAdd((volatile long*)((Struct_1411ba150_navCache*)navCache)->unk18, -1) == 1) {
+    if (navCache && _InterlockedExchangeAdd((volatile long*)((Struct_1411ba150_navCache*)navCache)->refCount, -1) == 1) {
         void* p0 = navCache->data;
         uint32_t* p10 = &navCache->size;
         if (p0) {

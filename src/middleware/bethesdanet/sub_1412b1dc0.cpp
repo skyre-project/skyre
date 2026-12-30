@@ -6,11 +6,11 @@
 namespace {
 // Struct_1412b1dc0_a1: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_1412b1dc0_a1 {
-    int unk00;  // 00
+    int errorCategory;  // 00  src: GUESS (medium)
     unsigned char _pad_4[0x4];
-    void* unk08;  // 08
+    void* errorCode;  // 08  src: GUESS (medium)
     unsigned char _pad_10[0x10];
-    unsigned char unk20[0x8];  // 20  src: SHAPE (embedded object: address only)
+    unsigned char errorContext[0x8];  // 20  src: SHAPE (embedded object: address only); name src: GUESS (low)
 };
 static_assert(sizeof(Struct_1412b1dc0_a1) == 0x28, "Struct_1412b1dc0_a1 layout");
 }
@@ -32,8 +32,8 @@ extern "C" char DAT_141ad26f8[];
 // locals: src: GUESS (confidence: medium) (named from their use)
 extern "C" void sub_1412b1dc0(Struct_1412b1dc0_a1* info /* src: GUESS (medium) */) {
     const char* s;
-    unsigned int bNetResultFromError = BSPlatform_GetBNetResultFromError(info->unk08);
-    switch (info->unk00) {
+    unsigned int bNetResultFromError = BSPlatform_GetBNetResultFromError(info->errorCode);
+    switch (info->errorCategory) {
     case 0: s = str_Unknown_copy3; break;
     case 1: s = str_Initialization; break;
     case 2: s = str_Configuration; break;
@@ -43,7 +43,7 @@ extern "C" void sub_1412b1dc0(Struct_1412b1dc0_a1* info /* src: GUESS (medium) *
     case 6: s = str_Telemetry; break;
     default: s = str_null_4; break;
     }
-    void* r = BNetErrorCodeToString(info->unk08);
+    void* r = BNetErrorCodeToString(info->errorCode);
     void* r9 = BSPlatform_GetErrorName(bNetResultFromError);
-    bnet_DebugPrint_Stripped(str_BDKInternalErrorResult, s, &info->unk20, r9, r);
+    bnet_DebugPrint_Stripped(str_BDKInternalErrorResult, s, &info->errorContext, r9, r);
 }

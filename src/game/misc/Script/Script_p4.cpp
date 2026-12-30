@@ -246,7 +246,7 @@ namespace {
 struct Struct_140335fe0_container {
     Struct_140335fe0_unk00* unk00;  // 00
     unsigned char _pad_8[0x10];
-    unsigned int unk18;  // 18
+    unsigned int value;  // 18  src: GUESS (low) (field of BSXFlags)
     unsigned char _pad_1C[0x4];
 };
 static_assert(sizeof(Struct_140335fe0_container) == 0x20, "Struct_140335fe0_container layout");
@@ -330,7 +330,7 @@ namespace {
 struct Struct_14036efb0_cur {
     unsigned char _pad_0[0x8];
     char* form;                        // 08  src: GUESS (low)
-    void* unk10;                        // 10
+    void* next;                        // 10  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_14036efb0_cur) == 0x18, "Struct_14036efb0_cur layout");
 }
@@ -346,7 +346,7 @@ namespace {
 // Struct_14036efb0_glob: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_14036efb0_glob {
     unsigned char _pad_0[0x34];
-    float unk34;  // 34
+    float value;  // 34  src: GUESS (low) (field of TESGlobal)
 };
 static_assert(sizeof(Struct_14036efb0_glob) == 0x38, "Struct_14036efb0_glob layout");
 }
@@ -1117,7 +1117,7 @@ char Script::CanHaveFlamesConditionFunction(TESObjectREFR* self /* src: GUESS (h
                 match = container;
             double flagValue;  // src: GUESS (medium)
             // bit 4 of the flags word at +0x18 decides whether flames are allowed
-            if (((match->unk18) >> 4) & 1)
+            if (((match->value) >> 4) & 1)
                 flagValue = 1.0;
             else
                 flagValue = 0.0;
@@ -1645,7 +1645,7 @@ bool Script::HelpFunction(SCRIPT_PARAMETER* apParameters /* name src: FO4_PDB */
                 Opaque_14036efb0_id* id = (Opaque_14036efb0_id*)(*(char* (**)(void*))(*(char**)glob + 0x190))(glob);
                 if (BSstristr((char*)id, helpSearchString)) {
                     ConsoleLog* con = (ConsoleLog*)g_pConsoleLog;
-                    double val = glob->unk34;
+                    double val = glob->value;
                     Opaque_14036efb0_id2* globalName = (Opaque_14036efb0_id2*)(*(char* (**)(void*))(*(char**)glob + 0x190))(glob);
                     ((float (*)(void* a, void* b, ...))ConsoleLog_PrintLine)(con, "%s = %0.2f", (char*)globalName, val);
                 }
@@ -1665,7 +1665,7 @@ bool Script::HelpFunction(SCRIPT_PARAMETER* apParameters /* name src: FO4_PDB */
                 cur = (Struct_14036efb0_cur*)entries;
                 do {
                     if ((char*)cur >= endEntry) break;
-                    if (cur->unk10 != nullptr)
+                    if (cur->next != nullptr)
                         found = true;
                     else
                         ++cur;
@@ -1688,7 +1688,7 @@ bool Script::HelpFunction(SCRIPT_PARAMETER* apParameters /* name src: FO4_PDB */
                 }
                 do {
                     ++cur;
-                } while ((char*)cur < endEntry && cur->unk10 == nullptr);
+                } while ((char*)cur < endEntry && cur->next == nullptr);
 
                 if (form) {
                     unsigned char ftype = form->ftype;

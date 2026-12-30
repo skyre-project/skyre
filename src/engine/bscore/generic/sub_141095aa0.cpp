@@ -8,7 +8,7 @@ namespace {
 // Struct_141095aa0_entry: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_141095aa0_entry {
     unsigned char _pad_0[0x8];
-    void* unk08;                        // 08
+    void* thread;                        // 08  src: GUESS (medium)
     void* unk10;                        // 10
 };
 static_assert(sizeof(Struct_141095aa0_entry) == 0x18, "Struct_141095aa0_entry layout");
@@ -51,9 +51,9 @@ extern "C" _A0xd74036dd__HavokThreadMemorySink* sub_141095aa0(_A0xd74036dd__Havo
             while (left) {
                 --left;
                 if (entry->unk10) {
-                    EmptyFunction_95d50(entry, &entry->unk08);
+                    EmptyFunction_95d50(entry, &entry->thread);
                     entry->unk10 = 0;
-                    volatile long* refCount = *(volatile long**)&entry->unk08;  // src: GUESS (medium) (intrusive refcount)
+                    volatile long* refCount = *(volatile long**)&entry->thread;  // src: GUESS (medium) (intrusive refcount)
                     if (refCount) {
                         if (_InterlockedExchangeAdd(refCount, -1) == 1) {
                             HavokThread_dtor((char*)refCount);

@@ -219,8 +219,8 @@ struct RefGuard {
 namespace {
 // Struct_140be8f30_v7: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
 struct Struct_140be8f30_v7 {
-    void* unk00;                        // 00
-    unsigned int unk08;                 // 08
+    void* entries;                        // 00  src: GUESS (medium)
+    unsigned int capacity;                 // 08  src: GUESS (medium)
     unsigned char _pad_C[0x4];
     unsigned int queueCount;  // 10  src: GUESS (low)
     unsigned char _pad_14[0x4];
@@ -664,7 +664,7 @@ unsigned AnimationFileManagerSingleton::FindOrAddEntry(int* keyTriple /* src: GU
             do {
                 if (matchIndex != 0xFFFFFFFF)
                     break;
-                Rec* arr = (Rec*)queueArray->unk00;
+                Rec* arr = (Rec*)queueArray->entries;
                 bool isMatch = arr[scanIndex].c == (unsigned)keyTriple[2] &&
                            ((((unsigned long long)arr[scanIndex].b) << 32) | arr[scanIndex].a) ==
                                ((((unsigned long long)(unsigned)keyTriple[1]) << 32) | (unsigned)keyTriple[0]);
@@ -674,7 +674,7 @@ unsigned AnimationFileManagerSingleton::FindOrAddEntry(int* keyTriple /* src: GU
                 ++scanIndex;
             } while (scanIndex < queueCount);
         }
-        if (matchIndex >= queueCount || (++((Rec*)queueArray->unk00)[matchIndex].flag, matchIndex >= queueArray->queueCount)) {
+        if (matchIndex >= queueCount || (++((Rec*)queueArray->entries)[matchIndex].flag, matchIndex >= queueArray->queueCount)) {
             unsigned keyFirst = keyTriple[0];
             int keySecond = keyTriple[1];
             int keyThird = keyTriple[2];
@@ -682,10 +682,10 @@ unsigned AnimationFileManagerSingleton::FindOrAddEntry(int* keyTriple /* src: GU
             f.vt = BSTArrayAllocatorFunctor_BSTArrayHeapAllocator_vftable;
             f.owner = queueArray;
             unsigned insertIndex = BSTArrayBase_AddUninitialized(&queueArray->queueCount, (IAllocatorFunctor*)&f,
-                                                         queueArray->unk08, 0x10);
+                                                         queueArray->capacity, 0x10);
             f.vt = BSTArrayBase_IAllocatorFunctor_vftable;
             if (insertIndex != 0xFFFFFFFF) {
-                Rec* r = ((Rec*)queueArray->unk00) + insertIndex;
+                Rec* r = ((Rec*)queueArray->entries) + insertIndex;
                 r->flag = 1;
                 r->a = keyFirst;
                 r->b = keySecond;

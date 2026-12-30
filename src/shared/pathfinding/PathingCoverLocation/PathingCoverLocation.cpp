@@ -28,7 +28,7 @@ namespace {
 // Struct_1404f4460_self: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_1404f4460_self {
     unsigned char _pad_0[0x8];
-    unsigned char unk08[0x8];  // 08  src: SHAPE (embedded object: address only)
+    unsigned char location[0x8];  // 08  src: SHAPE (embedded object: address only); name src: GUESS (medium)
 };
 static_assert(sizeof(Struct_1404f4460_self) == 0x10, "Struct_1404f4460_self layout");
 }
@@ -37,7 +37,7 @@ namespace {
 // Struct_1404f4460_tempRef: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_1404f4460_tempRef {
     char* unk00;                        // 00
-    int unk08;                          // 08
+    int refCount;                          // 08  src: GUESS (medium)
     unsigned char _pad_C[0x4];
 };
 static_assert(sizeof(Struct_1404f4460_tempRef) == 0x10, "Struct_1404f4460_tempRef layout");
@@ -108,7 +108,7 @@ namespace {
 // Struct_1404f4b20_p: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_1404f4b20_p {
     unsigned char _pad_0[0x94];
-    unsigned int unk94;  // 94
+    unsigned int timeStamp;  // 94  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_1404f4b20_p) == 0x98, "Struct_1404f4b20_p layout");
 }
@@ -116,8 +116,8 @@ namespace {
 // Struct_1404f4b20_self: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_1404f4b20_self {
     unsigned char _pad_0[0x8];
-    unsigned char unk08[0x28];          // 08  src: SHAPE (embedded object: address only)
-    unsigned short unk30;               // 30
+    unsigned char location[0x28];          // 08  src: SHAPE (embedded object: address only); name src: GUESS (medium)
+    unsigned short obstacleKey;               // 30  src: GUESS (low)
 };
 static_assert(sizeof(Struct_1404f4b20_self) == 0x32, "Struct_1404f4b20_self layout");
 }
@@ -155,7 +155,7 @@ namespace {
 // Struct_1404f4bf0_p: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_1404f4bf0_p {
     unsigned char _pad_0[0x94];
-    int unk94;  // 94
+    int timeStamp;  // 94  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_1404f4bf0_p) == 0x98, "Struct_1404f4bf0_p layout");
 }
@@ -163,8 +163,8 @@ namespace {
 // Struct_1404f4bf0_self: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_1404f4bf0_self {
     unsigned char _pad_0[0x8];
-    unsigned char unk08[0x28];          // 08  src: SHAPE (embedded object: address only)
-    unsigned short unk30;               // 30
+    unsigned char location[0x28];          // 08  src: SHAPE (embedded object: address only); name src: GUESS (medium)
+    unsigned short obstacleKey;               // 30  src: GUESS (low)
 };
 static_assert(sizeof(Struct_1404f4bf0_self) == 0x32, "Struct_1404f4bf0_self layout");
 }
@@ -216,7 +216,7 @@ PathingCoverLocation* PathingCoverLocation::Construct_1404f4460(__int64 sourceRe
     PathingCoverLocation* self = this;
     TESObjectREFR* obj = (TESObjectREFR*)sourceRef;
     Struct_1404f4460_tempRef* tempRef /* src: GUESS (medium) */ = 0;
-    BSPathingLocation_ctor_b65c0(((Struct_1404f4460_self*)self)->unk08);
+    BSPathingLocation_ctor_b65c0(((Struct_1404f4460_self*)self)->location);
     *(void**)self = PathingCoverLocation_vftable;
     // 8-byte stores clear the float pairs at 0x38..0x4F
     *(unsigned long long*)&self->leftVertex.x = 0;
@@ -227,9 +227,9 @@ PathingCoverLocation* PathingCoverLocation::Construct_1404f4460(__int64 sourceRe
     // Pathing_VisitObjectRecordPair: fills tempRef from the global record source
     Pathing_GetPathingCell(Pathing_pInstance, obj, &tempRef);
     // PathingCoverLocation::Init on the base at +8, reading the sub-record at obj+0x54
-    BSPathingLocation_SetLocationAndCell((PathingCoverLocation*)((Struct_1404f4460_self*)self)->unk08, (int*)&obj->data.location, (void**)&tempRef);
+    BSPathingLocation_SetLocationAndCell((PathingCoverLocation*)((Struct_1404f4460_self*)self)->location, (int*)&obj->data.location, (void**)&tempRef);
     // release the temp ref taken above (refcount at +8)
-    if (tempRef && _InterlockedExchangeAdd((volatile long*)&tempRef->unk08, -1) == 1) {
+    if (tempRef && _InterlockedExchangeAdd((volatile long*)&tempRef->refCount, -1) == 1) {
         ((PolymorphicObject*)tempRef)->DeletingDtor(1);
     }
     return this;
@@ -259,7 +259,7 @@ PathingCoverLocation* PathingCoverLocation::Construct_1404f4520(__int64 initArg 
 // sub_1404f45e0  name: PathingCoverLocation::PathingCoverLocation  // src: FO4_PDB (PathingCoverLocation::PathingCoverLocation, grow rv6 G3)
 PathingCoverLocation* PathingCoverLocation::Construct_1404f45e0(float* pointPos /* src: GUESS (low) */, long long spaceHandle /* src: GUESS (low) */) {
     SKD_FN(1404f45e0);
-    BSPathingLocation_ctor_b65c0(((Struct_1404f4460_self*)this)->unk08);
+    BSPathingLocation_ctor_b65c0(((Struct_1404f4460_self*)this)->location);
     (*(const PathingCoverLocation_vtbl**)this) = (const PathingCoverLocation_vtbl*)PathingCoverLocation_vftable;
     *(long long*)&this->leftVertex.x = 0;
     *(long long*)&this->leftVertex.z = 0;
@@ -270,7 +270,7 @@ PathingCoverLocation* PathingCoverLocation::Construct_1404f45e0(float* pointPos 
     h.p = 0;
     Pathing_GetPathingCell_dafd0(Pathing_pInstance, pointPos, spaceHandle, &h.p);
     // PathingCoverLocation::Init
-    BSPathingLocation_SetLocationAndCell((PathingCoverLocation*)((Struct_1404f4460_self*)this)->unk08, (int*)pointPos, &h.p);
+    BSPathingLocation_SetLocationAndCell((PathingCoverLocation*)((Struct_1404f4460_self*)this)->location, (int*)pointPos, &h.p);
     return this;
 }
 
@@ -294,7 +294,7 @@ PathingCoverLocation* PathingCoverLocation::Construct_1404f46a0(int64_t baseArg1
 // sub_1404f47f0: calls sub_1411b8320(self+8, stream), then dispatches 9 float and 6 byte vtable calls on stream; last call is a tail jump.
 void PathingCoverLocation::Write(PathingStreamSaveGame* aStream /* name src: FO4_PDB */) {
     SKD_FN(1404f47f0);
-    BSPathingLocation_Write(((Struct_1404f4460_self*)this)->unk08, aStream);
+    BSPathingLocation_Write(((Struct_1404f4460_self*)this)->location, aStream);
     ((void (*)(void*, float))(*(PathingStreamSaveGame_vtbl**)(aStream))->DoWrite_1)(aStream, this->leftVertex.x);
     ((void (*)(void*, float))(*(PathingStreamSaveGame_vtbl**)(aStream))->DoWrite_1)(aStream, this->leftVertex.y);
     ((void (*)(void*, float))(*(PathingStreamSaveGame_vtbl**)(aStream))->DoWrite_1)(aStream, this->leftVertex.z);
@@ -376,10 +376,10 @@ unsigned int PathingCoverLocation::GetDynamicCoverObstacleTimeStamp() {
     Struct_1404f4b20_self* self /* src: GUESS (medium) */ = (Struct_1404f4b20_self*)this;
     // First handle is resolved from self+8; second from the id stored at self+0x30.
     Ptr0 outerRef;  // src: GUESS (low)
-    if (BSPathingLocation_GetNavMesh(&self->unk08, &outerRef.p)) {
+    if (BSPathingLocation_GetNavMesh(&self->location, &outerRef.p)) {
         Ptr8 entryRef;  // src: GUESS (low)
-        if (sub_1411e6810(outerRef.p, self->unk30, &entryRef.p)) {
-            return ((Struct_1404f4b20_p*)entryRef.p)->unk94;
+        if (sub_1411e6810(outerRef.p, self->obstacleKey, &entryRef.p)) {
+            return ((Struct_1404f4b20_p*)entryRef.p)->timeStamp;
         }
     }
     return 0xFFFFFFFF;
@@ -399,10 +399,10 @@ bool PathingCoverLocation::CheckDynamicCoverValid(int expected /* src: GUESS (me
     SKD_FN(1404f4bf0);
     Struct_1404f4bf0_self* self /* src: GUESS (medium) */ = (Struct_1404f4bf0_self*)this;
     Ptr0_1404f4bf0 outer;  // src: GUESS (low) handle obtained from self+8
-    if (((bool (*)(void* self /* src: GUESS (medium) */, void* outHandle /* src: GUESS (low) */))BSPathingLocation_GetNavMesh)(&self->unk08, &outer.p)) {
+    if (((bool (*)(void* self /* src: GUESS (medium) */, void* outHandle /* src: GUESS (low) */))BSPathingLocation_GetNavMesh)(&self->location, &outer.p)) {
         Ptr8_1404f4bf0 inner;  // src: GUESS (low) handle resolved from outer
-        if (((bool (*)(void* outerObj /* src: GUESS (low) */, unsigned short index /* src: GUESS (low) */, void* outInner /* src: GUESS (low) */))sub_1411e6810)(outer.p, self->unk30, &inner.p) &&
-            ((Struct_1404f4bf0_p*)inner.p)->unk94 == expected) {
+        if (((bool (*)(void* outerObj /* src: GUESS (low) */, unsigned short index /* src: GUESS (low) */, void* outInner /* src: GUESS (low) */))sub_1411e6810)(outer.p, self->obstacleKey, &inner.p) &&
+            ((Struct_1404f4bf0_p*)inner.p)->timeStamp == expected) {
             return true;
         }
     }

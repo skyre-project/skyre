@@ -108,9 +108,9 @@ struct PackedRecord {
 namespace {
 // Struct_14050bc00_group: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
 struct Struct_14050bc00_group {
-    void* unk00;  // 00
+    void* shape;  // 00  src: GUESS (medium)
     unsigned char _pad_8[0x1C];
-    unsigned char unk24;  // 24
+    unsigned char isDisabled;  // 24  src: GUESS (low)
     unsigned char _pad_25[0x3];
 };
 static_assert(sizeof(Struct_14050bc00_group) == 0x28, "Struct_14050bc00_group layout");
@@ -120,7 +120,7 @@ namespace {
 struct Struct_14050bc00_owner {
     Struct_14050bc00_unk00* unk00;  // 00
     unsigned char _pad_8[0x168];
-    unsigned int unk170;  // 170
+    unsigned int instanceCount;  // 170  src: GUESS (medium)
     unsigned char _pad_174[0x4];
 };
 static_assert(sizeof(Struct_14050bc00_owner) == 0x178, "Struct_14050bc00_owner layout");
@@ -236,11 +236,11 @@ __int64 BGSDistantTreeBlock::UpdateShaderProperties() {
         lastResult = (long long)this->treeGroups.data;
         Struct_14050bc00_group* group = (Struct_14050bc00_group*)((char**)this->treeGroups.data)[(__int64)i];  // src: GUESS (medium)
         // skip inactive groups (flag at +0x24)
-        if (!group->unk24) {
-            Struct_14050bc00_owner* owner = (Struct_14050bc00_owner*)group->unk00;  // src: GUESS (medium)
+        if (!group->isDisabled) {
+            Struct_14050bc00_owner* owner = (Struct_14050bc00_owner*)group->shape;  // src: GUESS (medium)
             if (owner) {
                 // only owners with a non-zero count at +0x170 are processed
-                if (owner->unk170) {
+                if (owner->instanceCount) {
                     ((BSInstanceTriShape*)owner)->RemoveGroup(0);
                     lastResult = BGSDistantTreeBlock_SetupInstanceVB(this, group);  // src: GUESS (low)
                 }

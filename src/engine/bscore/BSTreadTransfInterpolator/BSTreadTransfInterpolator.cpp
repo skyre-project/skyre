@@ -19,7 +19,7 @@
 namespace {
 // Struct_140f8ca60_links_el: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_140f8ca60_links_el {
-    unsigned char unk00[0x8];  // 00  src: SHAPE (embedded object: address only)
+    unsigned char transform[0x8];  // 00  src: SHAPE (embedded object: address only); name src: GUESS (low)
     unsigned char _pad_8[0x40];
 };
 static_assert(sizeof(Struct_140f8ca60_links_el) == 0x48, "Struct_140f8ca60_links_el layout");
@@ -30,7 +30,7 @@ namespace {
 struct Struct_140f8ca60_links {
     unsigned char _pad_0[0x20];
     unsigned char unk20[0x20];          // 20  src: SHAPE (embedded object: address only)
-    unsigned char unk40[0x8];           // 40  src: SHAPE (embedded object: address only)
+    unsigned char name[0x8];           // 40  src: SHAPE (embedded object: address only); name src: GUESS (medium)
 };
 static_assert(sizeof(Struct_140f8ca60_links) == 0x48, "Struct_140f8ca60_links layout");
 }
@@ -197,8 +197,8 @@ void BSTreadTransfInterpolator::SaveBinary(NiStream* stream /* src: GUESS (mediu
     *(int*)&oStrObj->_absoluteCurrentPos += (((int (*)(char*, char*, int, int*, int))oStrObj->_writeFn))((char*)oStrObj, (char*)&this->numLinks, 4, &size, 1);
     // Per record: NiStream::SaveFixedString on the +0x40 field, then NiAnimation::SaveBinary on two sub-objects.
     for (unsigned i = 0; i < this->numLinks; i++) {
-        stream->SaveFixedString((long long*)((char*)((Struct_140f8ca60_links*)this->links)->unk40 + 0x48 * (size_t)i));
-        NiQuatTransform_SaveBinary(((Struct_140f8ca60_links_el*)this->links)[(size_t)i].unk00, stream);
+        stream->SaveFixedString((long long*)((char*)((Struct_140f8ca60_links*)this->links)->name + 0x48 * (size_t)i));
+        NiQuatTransform_SaveBinary(((Struct_140f8ca60_links_el*)this->links)[(size_t)i].transform, stream);
         NiQuatTransform_SaveBinary((char*)((Struct_140f8ca60_links*)this->links)->unk20 + 0x48 * (size_t)i, stream);
     }
     return (void)(stream->SaveLinkID((NiObject*)(*(long long*)&this->lerpData)));

@@ -10,7 +10,7 @@ namespace {
 // Struct_140f217e0_owner: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_140f217e0_owner {
     unsigned char _pad_0[0x118];
-    void* unk118;  // 118
+    void* entries;  // 118  src: GUESS (medium)
     unsigned char _pad_120[0x2];
     unsigned short count;  // 122  src: GUESS (low)
     unsigned char _pad_124[0x4];
@@ -51,7 +51,7 @@ extern "C" int sub_140f217e0(Struct_140f217e0_owner* owner /* src: GUESS (medium
     if (!count)
         return 0;
     for (unsigned long long offset = 0;; offset += 8) {  // byte offset into the table; src: GUESS (high)
-        Opaque_140f217e0_entry* entry = (Opaque_140f217e0_entry*)*(void**)((char*)owner->unk118 + offset);  // src: GUESS (high)
+        Opaque_140f217e0_entry* entry = (Opaque_140f217e0_entry*)*(void**)((char*)owner->entries + offset);  // src: GUESS (high)
         if (entry) {
             CallArg c;
             c.p8 = src->unk08;

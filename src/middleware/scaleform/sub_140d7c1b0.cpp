@@ -12,7 +12,7 @@ namespace {
 // Struct_140d7c1b0_unk00_b: the fields this code uses; src: SHAPE (1 accesses, class not known)
 struct Struct_140d7c1b0_unk00_b {
     unsigned char _pad_0[0x8];
-    unsigned long long unk08;  // 08
+    unsigned long long hashMask;  // 08  src: GUESS (medium)
 };
 }
 
@@ -20,7 +20,7 @@ namespace {
 // Struct_140d7c1b0_unk00: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_140d7c1b0_unk00 {
     unsigned char _pad_0[0x10];
-    unsigned char unk10[0x8];  // 10  src: SHAPE (embedded object: address only)
+    unsigned char entries[0x8];  // 10  src: SHAPE (embedded object: address only); name src: GUESS (medium)
 };
 static_assert(sizeof(Struct_140d7c1b0_unk00) == 0x18, "Struct_140d7c1b0_unk00 layout");
 }
@@ -69,10 +69,10 @@ extern "C" long long sub_140d7c1b0(GFxMovieBindProcess* self) {
         if (tempBindData) {
             if (*(void**)&tempBindData->FillStyleImageWrap) {
                 long long offset = 0;
-                unsigned long long remaining = ((Struct_140d7c1b0_unk00_b*)*(void**)&tempBindData->FillStyleImageWrap)->unk08 + 1;
+                unsigned long long remaining = ((Struct_140d7c1b0_unk00_b*)*(void**)&tempBindData->FillStyleImageWrap)->hashMask + 1;
                 do {
-                    if (*(unsigned long long*)(offset + (char*)((Struct_140d7c1b0_unk00*)*(void**)&tempBindData->FillStyleImageWrap)->unk10) != 0xFFFFFFFFFFFFFFFEull)
-                        *(unsigned long long*)(offset + (char*)((Struct_140d7c1b0_unk00*)*(void**)&tempBindData->FillStyleImageWrap)->unk10) = 0xFFFFFFFFFFFFFFFEull;
+                    if (*(unsigned long long*)(offset + (char*)((Struct_140d7c1b0_unk00*)*(void**)&tempBindData->FillStyleImageWrap)->entries) != 0xFFFFFFFFFFFFFFFEull)
+                        *(unsigned long long*)(offset + (char*)((Struct_140d7c1b0_unk00*)*(void**)&tempBindData->FillStyleImageWrap)->entries) = 0xFFFFFFFFFFFFFFFEull;
                     offset += 0x18;
                     --remaining;
                 } while (remaining);

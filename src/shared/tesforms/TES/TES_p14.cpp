@@ -77,7 +77,7 @@ namespace {
 // Struct_1401a0450_entry: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
 struct Struct_1401a0450_entry {
     unsigned char _pad_0[0xA0];
-    unsigned char unkA0;  // A0
+    unsigned char flags;  // A0  src: GUESS (low) (field of TESWorldSpace)
     unsigned char _pad_A1[0x3];
     short gridX;                        // A4  src: GUESS (low)
     short gridY;                        // A6  src: GUESS (low)
@@ -114,8 +114,8 @@ extern "C" unsigned int DAT_142077750;
 namespace {
 // Struct_1401a7660_node: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
 struct Struct_1401a7660_node {
-    unsigned long long unk00;           // 00
-    unsigned long long unk08;           // 08
+    unsigned long long actorBase;           // 00  src: GUESS (medium)
+    unsigned long long deadCount;           // 08  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_1401a7660_node) == 0x10, "Struct_1401a7660_node layout");
 }
@@ -251,8 +251,8 @@ namespace {
 // Struct_1401a7320_self: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
 struct Struct_1401a7320_self {
     unsigned char _pad_0[0xC8];
-    long long unkC8;                    // C8
-    long long unkD0;                    // D0
+    long long interiorBuffer;                    // C8  src: GUESS (low) (field of TES)
+    long long exteriorBuffer;                    // D0  src: GUESS (low) (field of TES)
 };
 static_assert(sizeof(Struct_1401a7320_self) == 0xD8, "Struct_1401a7320_self layout");
 }
@@ -286,9 +286,9 @@ namespace {
 // Struct_1401aa050_node: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_1401aa050_node {
     unsigned char _pad_0[0x118];
-    void* unk118;  // 118
+    void* children;  // 118  src: GUESS (medium)
     unsigned char _pad_120[0x2];
-    unsigned short unk122;  // 122
+    unsigned short childCount;  // 122  src: GUESS (medium)
     unsigned char _pad_124[0x4];
 };
 static_assert(sizeof(Struct_1401aa050_node) == 0x128, "Struct_1401aa050_node layout");
@@ -297,7 +297,7 @@ namespace {
 // Struct_1401aa050_childRef: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
 struct Struct_1401aa050_childRef {
     unsigned char _pad_0[0xF4];
-    char unkF4;  // F4
+    char flags;  // F4  src: GUESS (medium)
     unsigned char _pad_F5[0x65];
     unsigned short count;  // 15A  src: GUESS (low)
     unsigned char _pad_15C[0x4];
@@ -365,7 +365,7 @@ void TES::InitGridCells(Struct_1401a0450* pos__p, unsigned char flag /* src: GUE
         TES_SetWorldSpace(this, created, true);
         entry = (Struct_1401a0450_entry*)this->worldSpace;
     }
-    if (entry && (entry->unkA0 & 0x40)) {
+    if (entry && (entry->flags & 0x40)) {
         gridX = entry->gridX;
         this->currentGridX = gridX;
         gridY = entry->gridY;
@@ -501,8 +501,8 @@ void TES::LoadGame(BGSLoadGameBuffer* stream /* src: GUESS (medium) */) {
             unsigned int id = 0;
             stream->ReadTag3((int*)&id);
             void* form = TESForm_GetFormByNumericID(id);
-            rec->unk00 = (unsigned long long)__RTDynamicCast(form, 0, desc_1420db9f8, desc_1420de3d0, 0);
-            BGSLoadGameBuffer_LoadDataEndian(stream, &rec->unk08, 2, 2);
+            rec->actorBase = (unsigned long long)__RTDynamicCast(form, 0, desc_1420db9f8, desc_1420de3d0, 0);
+            BGSLoadGameBuffer_LoadDataEndian(stream, &rec->deadCount, 2, 2);
             if (this->deadCount.item != nullptr) {
                 if (MemoryManager_Instance_uiinitFence != 2) {
                     MemoryManager_Instance_cbuffer.OneTimeInit(&MemoryManager_Instance_uiinitFence);
@@ -510,8 +510,8 @@ void TES::LoadGame(BGSLoadGameBuffer* stream /* src: GUESS (medium) */) {
                 Struct_1401a7660_node* node = (Struct_1401a7660_node*)MemoryManager_Allocate_size_align_aligned(&MemoryManager_Instance_cbuffer, 0x10, 0, 0);
                 unsigned long long* pnode = (unsigned long long*)head;
                 if (node != nullptr) {
-                    node->unk00 = (unsigned long long)this->deadCount.item;
-                    node->unk08 = 0;
+                    node->actorBase = (unsigned long long)this->deadCount.item;
+                    node->deadCount = 0;
                     pnode = (unsigned long long*)node;
                 }
                 pnode[1] = (unsigned long long)this->deadCount.next;
@@ -1158,18 +1158,18 @@ long long TES::ClearPersistentRef3DInLoadedCells() {
     unsigned int i = 0;
     unsigned int index2 = 0;  // src: GUESS (medium) (index into table at +0xC8)
     for (i = 0; i < count1; ++i) {
-        result = self->unkD0;
+        result = self->exteriorBuffer;
         if (*(long long*)(result + 8LL * i)) {
-            result = sub_1402c8400(*(void**)(self->unkD0 + 8LL * i));
+            result = sub_1402c8400(*(void**)(self->exteriorBuffer + 8LL * i));
             count1 = g_TES_index;
         }
     }
     unsigned int count2 = g_TES_int;  // src: GUESS (medium) (loop bound of table at +0xC8)
     if (count2) {
         do {
-            result = self->unkC8;
+            result = self->interiorBuffer;
             if (*(long long*)(result + 8LL * index2)) {
-                result = sub_1402c8400(*(void**)(self->unkC8 + 8LL * index2));
+                result = sub_1402c8400(*(void**)(self->interiorBuffer + 8LL * index2));
                 count2 = g_TES_int;
             }
             index2 = index2 + 1;
@@ -1233,14 +1233,14 @@ unsigned int TES::RangedNodeVisibilityChangedCB(void* node__p, unsigned char inc
     unsigned int sum = 0;  // src: GUESS (high)
     if (!node)
         return 0;
-    for (unsigned int index = 0; index < node->unk122; ++index) {  // src: GUESS (high)
-        char* child = *(char**)((char*)node->unk118 + 8 * index);  // src: GUESS (medium)
+    for (unsigned int index = 0; index < node->childCount; ++index) {  // src: GUESS (high)
+        char* child = *(char**)((char*)node->children + 8 * index);  // src: GUESS (medium)
         if (child) {
             Struct_1401aa050_childRef* childRef = (Struct_1401aa050_childRef*)(*(char* (**)(char*))(*(char**)child + 0x48))(child);  // src: GUESS (low)
             unsigned int count;  // src: GUESS (medium)
             if (childRef) {
                 // Hidden entries are skipped unless the caller asked for them.
-                if (!includeHidden && (childRef->unkF4 & 1))
+                if (!includeHidden && (childRef->flags & 1))
                     continue;
                 count = childRef->count;
             } else {

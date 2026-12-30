@@ -26,7 +26,7 @@ namespace {
 // Struct_140416ca0_outVecB: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_140416ca0_outVecB {
     unsigned char _pad_0[0x8];
-    unsigned int unk08;  // 08
+    unsigned int blue;  // 08  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_140416ca0_outVecB) == 0xC, "Struct_140416ca0_outVecB layout");
 }
@@ -83,10 +83,10 @@ long long Sky::GetColorsFromTemplate(BGSLightingTemplate* obj /* src: GUESS (med
     outVecA->capacity = (*(unsigned int*)&sky->skyColor[4].blue);
     sky = Sky::GetInstance();
     *(double*)outVecB = *(double*)(*(unsigned char(*)[4])(&sky->skyColor[3].red));
-    ((Struct_140416ca0_outVecB*)outVecB)->unk08 = (*(unsigned int*)&sky->skyColor[3].blue);
+    ((Struct_140416ca0_outVecB*)outVecB)->blue = (*(unsigned int*)&sky->skyColor[3].blue);
     sky = Sky::GetInstance();
     *(double*)outVecC = *(double*)(*(unsigned char(*)[24])(&sky->skyColor[1].red));
-    ((Struct_140416ca0_outVecB*)outVecC)->unk08 = (*(unsigned int*)&sky->skyColor[1].blue);
+    ((Struct_140416ca0_outVecB*)outVecC)->blue = (*(unsigned int*)&sky->skyColor[1].blue);
     sky = Sky::GetInstance();
     outVecD->unk00 = (*(double*)&sky->skyColor[12].red);
     unsigned r = (*(unsigned int*)&sky->skyColor[12].blue);  // src: GUESS (low)

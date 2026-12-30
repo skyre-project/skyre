@@ -5,7 +5,7 @@
 namespace {
 // Struct_140c784b0_unk00_el_b: the fields this code uses; src: SHAPE (3 accesses, class not known)
 struct Struct_140c784b0_unk00_el_b {
-    unsigned int unk00;                 // 00
+    unsigned int key;                 // 00  src: GUESS (medium)
     unsigned char _pad_4[0x4];          // 04
 };
 }
@@ -14,7 +14,7 @@ namespace {
 // Struct_140c784b0_unk00_el: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_140c784b0_unk00_el {
     unsigned char _pad_0[0x4];
-    unsigned int unk04;  // 04
+    unsigned int mappedValue;  // 04  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_140c784b0_unk00_el) == 0x8, "Struct_140c784b0_unk00_el layout");
 }
@@ -41,7 +41,7 @@ extern "C" unsigned int sub_140c784b0(Struct_140c784b0* self /* src: GUESS (medi
     }
 LABEL_8:
     self->unk08 += result;
-    ((Struct_140c784b0_unk00_el_b*)unk00)[(size_t)slotIndex].unk00 = key;
-    ((Struct_140c784b0_unk00_el*)self->unk00)[(size_t)slotIndex].unk04 = payload;
+    ((Struct_140c784b0_unk00_el_b*)unk00)[(size_t)slotIndex].key = key;
+    ((Struct_140c784b0_unk00_el*)self->unk00)[(size_t)slotIndex].mappedValue = payload;
     return result;
 }

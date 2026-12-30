@@ -13,7 +13,7 @@ namespace {
 struct Struct_140bb5a50_self {
     void* unk00;  // 00
     unsigned char _pad_8[0x30];
-    unsigned char unk38[0x8];  // 38  src: SHAPE (embedded object: address only)
+    unsigned char name[0x8];  // 38  src: SHAPE (embedded object: address only); name src: GUESS (low) (field of BSComputeAddBoneAnimModifier)
 };
 static_assert(sizeof(Struct_140bb5a50_self) == 0x40, "Struct_140bb5a50_self layout");
 }
@@ -88,7 +88,7 @@ BSComputeAddBoneAnimModifier* BSComputeAddBoneAnimModifier::Construct_140bb5a50(
     this->areBindablesCached = 0;
     self->unk00 = hkbNode_vftable;
     // Sub-object at +0x38 is initialised by a helper.
-    hkStringPtr_ctor_a77c0((char*)&self->unk38);  // src: GUESS (low)
+    hkStringPtr_ctor_a77c0((char*)&self->name);  // src: GUESS (low)
     this->userData |= 1ULL;
     this->id = 0xFFFF;
     // Final vtable for the finished object.

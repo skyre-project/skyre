@@ -5,9 +5,9 @@ namespace {
 // Struct_1414a1250_self: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_1414a1250_self {
     unsigned char _pad_0[0x8];
-    long long unk08;  // 08
+    long long elements;  // 08  src: GUESS (low)
     unsigned char _pad_10[0x8];
-    unsigned int unk18;  // 18
+    unsigned int count;  // 18  src: GUESS (medium)
     unsigned char _pad_1C[0x14];
     unsigned char unk30[0x8];  // 30  src: SHAPE (embedded object: address only)
 };
@@ -20,10 +20,10 @@ extern "C" void BSScrapArrayAllocator_Deallocate(void* arr);  // 140ce11f0
 extern "C" void sub_1414a1250(Struct_1414a1250_self* self /* src: GUESS (high) */) {
     try {
         // Non-zero qword at +8 means the array is in use; reset it and then call the helper on the +0x18 slot.
-        if (self->unk08) {
+        if (self->elements) {
             BSScrapArrayAllocator_Deallocate(self);
-            self->unk18 = 0;
-            BSTArrayBase_dtor_e0ca0(&self->unk18);
+            self->count = 0;
+            BSTArrayBase_dtor_e0ca0(&self->count);
         } else {
             BSTArrayBase_dtor_e0ca0(&self->unk30);
         }

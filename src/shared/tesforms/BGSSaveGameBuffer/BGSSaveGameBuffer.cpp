@@ -26,9 +26,9 @@
 namespace {
 // Struct_140442410_item: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_140442410_item {
-    unsigned int unk00;                 // 00
-    unsigned char unk04[0xC];           // 04  src: SHAPE (embedded object: address only)
-    unsigned char unk10[0x8];           // 10  src: SHAPE (embedded object: address only)
+    unsigned int actorHandle;                 // 00  src: GUESS (medium)
+    unsigned char position[0xC];           // 04  src: SHAPE (embedded object: address only); name src: GUESS (low)
+    unsigned char timeStamp[0x8];           // 10  src: SHAPE (embedded object: address only); name src: GUESS (low)
 };
 static_assert(sizeof(Struct_140442410_item) == 0x18, "Struct_140442410_item layout");
 }
@@ -314,9 +314,9 @@ unsigned long BGSSaveGameBuffer::sub_140442410() {
     do {
         item = node->item;
         if (item) {
-            this->SaveDataEndian(&item->unk04, 0xC);
-            this->SaveDataEndian(&item->unk10, 4);
-            handle = item->unk00;
+            this->SaveDataEndian(&item->position, 0xC);
+            this->SaveDataEndian(&item->timeStamp, 4);
+            handle = item->actorHandle;
             smartPtr = 0;
             BSPointerHandleManagerInterface_GetSmartPointer_8ff80(&handle, (char**)&smartPtr);
             ref = smartPtr;

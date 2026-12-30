@@ -7,7 +7,7 @@ namespace {
 // Struct_140b4b410_base_el: the fields this code uses; src: SHAPE (1 accesses, class not known)
 struct Struct_140b4b410_base_el {
     unsigned char _pad_0[0x3A];
-    short unk3A;                        // 3A
+    short constraintIndex;                        // 3A  src: GUESS (medium)
     unsigned char _pad_3C[0x4];         // 3C
 };
 }
@@ -16,8 +16,8 @@ namespace {
 // Struct_140b4b410_child: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_140b4b410_child {
     unsigned char _pad_0[0x28];
-    unsigned long long unk28;           // 28
-    unsigned long long unk30;           // 30
+    unsigned long long entityA;           // 28  src: GUESS (medium)
+    unsigned long long entityB;           // 30  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_140b4b410_child) == 0x38, "Struct_140b4b410_child layout");
 }
@@ -26,7 +26,7 @@ namespace {
 // Struct_140b4b410_owner: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
 struct Struct_140b4b410_owner {
     unsigned char _pad_0[0x100];
-    void* unk100;                       // 100
+    void* masterConstraints;                       // 100  src: GUESS (medium)
     unsigned short count;              // 108  src: GUESS (low)
     unsigned char _pad_10A[0x6];
 };
@@ -42,14 +42,14 @@ extern "C" void sub_140b4b410(hkpRigidBody* self) {
             do {
                 Struct_140b4b410_child* child = (Struct_140b4b410_child*)((long long*)self->constraintsSlave.data)[(long long)idx];
                 long long n = 0;
-                Struct_140b4b410_owner* owner = (Struct_140b4b410_owner*)(child->unk30 ^ child->unk28 ^ ((unsigned long long)self));
+                Struct_140b4b410_owner* owner = (Struct_140b4b410_owner*)(child->entityB ^ child->entityA ^ ((unsigned long long)self));
                 unsigned short cnt = owner->count;
                 if (cnt != 0) {
-                    long long* base = (long long*)owner->unk100;
+                    long long* base = (long long*)owner->masterConstraints;
                     long long* it = base;
                     do {
                         if (*it == (long long)child) {
-                            ((Struct_140b4b410_base_el*)base)[n].unk3A = idx;
+                            ((Struct_140b4b410_base_el*)base)[n].constraintIndex = idx;
                             break;
                         }
                         n = n + 1;

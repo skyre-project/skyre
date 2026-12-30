@@ -10,8 +10,8 @@ namespace {
 // Struct_14105c720_self: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_14105c720_self {
     unsigned char _pad_0[0x18];
-    void* unk18;                        // 18
-    unsigned int unk20;                 // 20
+    void* buffer;                        // 18  src: GUESS (medium)
+    unsigned int count;                 // 20  src: GUESS (medium)
     int capacityFlags;                          // 24  src: GUESS (low)
 };
 static_assert(sizeof(Struct_14105c720_self) == 0x28, "Struct_14105c720_self layout");
@@ -20,19 +20,19 @@ static_assert(sizeof(Struct_14105c720_self) == 0x28, "Struct_14105c720_self layo
 extern "C" char DAT_1420bce08[];
 
 extern "C" long long sub_14105c720(Struct_14105c720_self* self /* src: GUESS (high) */) {
-    self->unk20 = 0;
+    self->count = 0;
     int capacityFlags = self->capacityFlags;  // src: GUESS (medium) low 30 bits hold capacity, sign bit set means not owned
     s64 freeStatus;  // src: GUESS (low) return value of the allocator free call
     if (capacityFlags >= 0) {
         unsigned int byteSize = (unsigned int)(capacityFlags & 0x3fffffff) * 8u;  // src: GUESS (medium) 8 bytes per element
         try {
             freeStatus = ((long long (*)(void*, void*, unsigned int))(*(hkContainerHeapAllocator__Allocator_vtbl**)hkContainerHeapAllocator_s_alloc)->bufFree)(
-                hkContainerHeapAllocator_s_alloc, self->unk18, byteSize);
+                hkContainerHeapAllocator_s_alloc, self->buffer, byteSize);
         } catch (...) {
             throw;
         }
     }
-    self->unk18 = 0;
+    self->buffer = 0;
     self->capacityFlags = 0x80000000u;
     return freeStatus;  // src: GUESS (low)
 }

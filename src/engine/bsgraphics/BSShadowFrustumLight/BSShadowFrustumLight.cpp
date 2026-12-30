@@ -65,10 +65,10 @@ struct Struct_141587a30_entry {
     unsigned char _pad_0[0x48];
     void* unk48;  // 48
     unsigned char _pad_50[0x4];
-    int unk54;                          // 54
-    int unk58;                          // 58
+    int shadowmapIndex;                          // 54  src: GUESS (medium)
+    int maskIndex;                          // 58  src: GUESS (medium)
     unsigned char _pad_5C[0x8C];
-    short unkE8;  // E8
+    short isEnabled;  // E8  src: GUESS (low)
     unsigned char _pad_EA[0x6];
 };
 static_assert(sizeof(Struct_141587a30_entry) == 0xF0, "Struct_141587a30_entry layout");
@@ -295,10 +295,10 @@ void BSShadowFrustumLight::Render(void* index /* src: COMMONLIB (vtable slot 0xa
     if (this->hasFocusShadows) {
         for (unsigned i = 0; i < (unsigned)g_ProcessPendingHandleQueue_BSTArrayBase; ++i) {
             Struct_141587a30_entry* entry = (Struct_141587a30_entry*)((char*)&this->focusShadowMaps[0] + 0xF0 * i);  // src: GUESS (medium) one slot of the per-slot table
-            entry->unk54 = 4;
+            entry->shadowmapIndex = 4;
             if (entry->unk48) {
-                entry->unkE8 = 0x101;
-                entry->unk58 = kInt32_4 + (int)i;
+                entry->isEnabled = 0x101;
+                entry->maskIndex = kInt32_4 + (int)i;
                 int extraParam = 0;  // src: GUESS (low) out-param passed by address
                 this->RenderShadowMap(entry, (unsigned*)&extraParam, 0);
             }

@@ -713,8 +713,8 @@ namespace {
 // Struct_1404b3b70_base: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
 struct Struct_1404b3b70_base {
     unsigned char _pad_0[0x38];
-    long long unk38;                    // 38
-    int unk40;                          // 40
+    long long occlusionQuery;                    // 38  src: GUESS (low) (field of BSTempEffectSimpleDecal)
+    int occlusionQueryResult;                          // 40  src: GUESS (low) (field of BSTempEffectSimpleDecal)
     unsigned char _pad_44[0x4];
 };
 static_assert(sizeof(Struct_1404b3b70_base) == 0x48, "Struct_1404b3b70_base layout");
@@ -1675,16 +1675,16 @@ int BSTempEffectSimpleDecal::CheckOcclusionQueryResults() {
     SKD_FN(1404b3b70);
     Struct_1404b3b70_base* self /* src: GUESS (high) */ = (Struct_1404b3b70_base*)this;
     Struct_1404b3b70_base* base = self;  // src: GUESS (medium) byte view for +offset access
-    long long handle = base->unk38;  // src: GUESS (medium) handle stored at +0x38
+    long long handle = base->occlusionQuery;  // src: GUESS (medium) handle stored at +0x38
     if (!handle)
         return 2;
     int result = sub_1410106f0(BSGraphics_gRenderer, (void*)handle, 0, 0);  // src: GUESS (medium) status returned by release call
-    base->unk40 = result;
+    base->occlusionQueryResult = result;
     if (result == -1)
         return 2;
     bool succeeded = (result == 0);  // src: GUESS (medium) result is zero on success
     // release callee takes the handle; cast since the extern is declared without params
-    ((void (*)(void*, long long))sub_1410106a0)(BSGraphics_gRenderer, base->unk38);
-    base->unk38 = 0;
+    ((void (*)(void*, long long))sub_1410106a0)(BSGraphics_gRenderer, base->occlusionQuery);
+    base->occlusionQuery = 0;
     return succeeded;  // src: GUESS (low)
 }

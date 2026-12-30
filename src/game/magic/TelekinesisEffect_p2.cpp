@@ -222,7 +222,7 @@ namespace {
 // Struct_1405e5cb0_mgr_3: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_1405e5cb0_mgr_3 {
     unsigned char _pad_0[0x8B0];
-    char* unk8B0;  // 8B0
+    char* grabSprings;  // 8B0  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_1405e5cb0_mgr_3) == 0x8B8, "Struct_1405e5cb0_mgr_3 layout");
 }
@@ -250,7 +250,7 @@ namespace {
 // Struct_1405e5cb0_p1: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_1405e5cb0_p1 {
     unsigned char _pad_0[0x60];
-    char* unk60;  // 60
+    char* parentCell;  // 60  src: GUESS (low) (field of TESObjectREFR)
 };
 static_assert(sizeof(Struct_1405e5cb0_p1) == 0x68, "Struct_1405e5cb0_p1 layout");
 }
@@ -270,7 +270,7 @@ namespace {
 // Struct_1405e5cb0_p10: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_1405e5cb0_p10 {
     unsigned char _pad_0[0x30];
-    Struct_1405e5cb0_p30* unk30;  // 30
+    Struct_1405e5cb0_p30* detail;  // 30  src: GUESS (low)
 };
 static_assert(sizeof(Struct_1405e5cb0_p10) == 0x38, "Struct_1405e5cb0_p10 layout");
 }
@@ -278,7 +278,7 @@ namespace {
 // Struct_1405e5cb0_p30: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_1405e5cb0_p30 {
     unsigned char _pad_0[0x18];
-    void* unk18;  // 18
+    void* target;  // 18  src: GUESS (low)
 };
 static_assert(sizeof(Struct_1405e5cb0_p30) == 0x20, "Struct_1405e5cb0_p30 layout");
 }
@@ -552,7 +552,7 @@ void TelekinesisEffect::Update(float deltaTime /* src: GUESS (medium) */) {
     PlayerCharacter* mgr = g_pPlayer;
     unsigned count = mgr->grabSpringsSize;
     if (count) {
-        char** base = &(((Struct_1405e5cb0_mgr_3*)mgr)->unk8B0);
+        char** base = &(((Struct_1405e5cb0_mgr_3*)mgr)->grabSprings);
         char** cur = base;
         if ((*(int*)&mgr->grabSpring) >= 0) {
             cur = *(char***)base;
@@ -565,8 +565,8 @@ void TelekinesisEffect::Update(float deltaTime /* src: GUESS (medium) */) {
                 Struct_1405e5cb0_item* item = (Struct_1405e5cb0_item*)*cur;
                 if (item) {
                     Struct_1405e5cb0_p10* itemRecord = item->itemRecord;
-                    Struct_1405e5cb0_p30* itemDetail = (Struct_1405e5cb0_p30*)(itemRecord ? (char*)itemRecord->unk30 : nullptr);
-                    if (itemDetail && itemDetail->unk18 != nullptr) {
+                    Struct_1405e5cb0_p30* itemDetail = (Struct_1405e5cb0_p30*)(itemRecord ? (char*)itemRecord->detail : nullptr);
+                    if (itemDetail && itemDetail->target != nullptr) {
                         hasValid = true;
                     } else {
                         hasValid = false;
@@ -589,7 +589,7 @@ void TelekinesisEffect::Update(float deltaTime /* src: GUESS (medium) */) {
                     BSPointerHandleManagerInterface_GetSmartPointer(&this->grabbedObject, &ref2.p);
 
                     Struct_1405e5cb0_p1* grabbedRef = (Struct_1405e5cb0_p1*)ref1.p;
-                    TESObjectCELL* grabbedCell = (TESObjectCELL*)(grabbedRef ? grabbedRef->unk60 : nullptr);
+                    TESObjectCELL* grabbedCell = (TESObjectCELL*)(grabbedRef ? grabbedRef->parentCell : nullptr);
                     TESObjectCELL* playerCell = (TESObjectCELL*)(*(char**)&g_pPlayer->parentCell);
                     bhkWorld* grabbedWorld = grabbedCell ? grabbedCell->GetbhkWorld() : nullptr;
                     bhkWorld* playerWorld = playerCell ? playerCell->GetbhkWorld() : nullptr;

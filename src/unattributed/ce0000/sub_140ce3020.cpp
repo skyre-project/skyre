@@ -4,11 +4,11 @@
 namespace {
 // Struct_140ce3020_self: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
 struct Struct_140ce3020_self {
-    int unk00;  // 00
+    int allocFlags;  // 00  src: GUESS (medium)
     unsigned char _pad_4[0x4];
     char* selected;  // 08  src: GUESS (low)
     unsigned char _pad_10[0x8];
-    int unk18;  // 18
+    int count;  // 18  src: GUESS (medium)
     unsigned char _pad_1C[0x4];
 };
 static_assert(sizeof(Struct_140ce3020_self) == 0x20, "Struct_140ce3020_self layout");
@@ -19,13 +19,13 @@ extern "C" void BSTSmallArrayHeapAllocatorCore_Deallocate(void* rec);  // 140ce2
 extern "C" void sub_140ce3020(Struct_140ce3020_self* self /* src: GUESS (low) */) {
     try {
         char* selected = (char*)&self->selected;  // src: GUESS (medium) (inline slot at +8 when flag >= 0)
-        if (self->unk00 >= 0)
+        if (self->allocFlags >= 0)
             selected = self->selected;
         if (selected) {
             BSTSmallArrayHeapAllocatorCore_Deallocate(self);
-            self->unk18 = 0;  // clear the cached slot after releasing the buffer
+            self->count = 0;  // clear the cached slot after releasing the buffer
         } else {
-            BSTArrayBase_dtor_e0ca0(&self->unk18);
+            BSTArrayBase_dtor_e0ca0(&self->count);
         }
     } catch (...) {
         throw;

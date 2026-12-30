@@ -237,7 +237,7 @@ struct Struct_140414b00_ret {
     unsigned char _pad_0[0xB8];
     char unkB8;  // B8
     unsigned char _pad_B9[0x7];
-    long long unkC0;  // C0
+    long long worldSpace;  // C0  src: GUESS (low)
 };
 static_assert(sizeof(Struct_140414b00_ret) == 0xC8, "Struct_140414b00_ret layout");
 }
@@ -850,7 +850,7 @@ namespace {
 // Struct_140416a90_blendInts: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_140416a90_blendInts {
     unsigned char _pad_0[0x8];
-    long long unk08;  // 08
+    long long otherWeatherColors;  // 08  src: GUESS (low)
 };
 static_assert(sizeof(Struct_140416a90_blendInts) == 0x10, "Struct_140416a90_blendInts layout");
 }
@@ -861,7 +861,7 @@ namespace {
 // Struct_140418660_entry: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_140418660_entry {
     unsigned char _pad_0[0x128];
-    void* unk128;  // 128
+    void* shaderProperty;  // 128  src: GUESS (low)
 };
 static_assert(sizeof(Struct_140418660_entry) == 0x130, "Struct_140418660_entry layout");
 }
@@ -869,8 +869,8 @@ namespace {
 // Struct_140418660_inner: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
 struct Struct_140418660_inner {
     unsigned char _pad_0[0x98];
-    void* unk98;                        // 98
-    void* unkA0;                        // A0
+    void* cloudTexture;                        // 98  src: GUESS (medium)
+    void* blendTexture;                        // A0  src: GUESS (low)
 };
 static_assert(sizeof(Struct_140418660_inner) == 0xA8, "Struct_140418660_inner layout");
 }
@@ -2122,7 +2122,7 @@ __int64 Sky::UpdateWindowReflections(float dt /* src: GUESS (medium) */, __int64
             int savedState = this->mode;  // src: GUESS (medium)
             ret = (Struct_140414b00_ret*)(g_tes);
             if (ret) {
-                if (ret->unkC0) {
+                if (ret->worldSpace) {
                     this->mode = 3;
                     ((void (*)(char* a, unsigned tls, __int64 a3, int a4))Sky_UpdateColors)((char*)self, tlsIndex, arg3, arg4);
                     self->UpdateFog();
@@ -2145,7 +2145,7 @@ __int64 Sky::UpdateWindowReflections(float dt /* src: GUESS (medium) */, __int64
                     BSGraphics_Renderer_SetClearColor(BSGraphics_gRenderer, x, y, z, kFloat_1_copy10);
                     ret = (Struct_140414b00_ret*)(g_tes);
                 }
-                if (ret && ret->unkC0) {
+                if (ret && ret->worldSpace) {
                     this->mode = savedState;
                     self->Update(0.0f);
                     NiNode* owner2 = this->moonsRoot;  // src: GUESS (medium)
@@ -2538,12 +2538,12 @@ void Sky::FillCloudColorBlendColors(float* blendOut /* src: GUESS (medium) */, f
     *accum = srcA->GetCloudAlpha(key, *idxA) * blendOut[4];
     *accum = srcA->GetCloudAlpha(key, *idxB) * blendOut[5] + *accum;
     if (srcB) {
-        *(int*)&blendInts->unk08 = srcB->GetCloudColor(key, *idxA);
+        *(int*)&blendInts->otherWeatherColors = srcB->GetCloudColor(key, *idxA);
         ((int*)blendInts)[3] = srcB->GetCloudColor(key, *idxB);
         *accum = srcB->GetCloudAlpha(key, *idxA) * blendOut[6] + *accum;
         *accum = srcB->GetCloudAlpha(key, *idxB) * blendOut[7] + *accum;
         int sel0 = ((int*)blendInts)[0];  // src: GUESS (low)
-        int sel2 = *(int*)&blendInts->unk08;  // src: GUESS (low)
+        int sel2 = *(int*)&blendInts->otherWeatherColors;  // src: GUESS (low)
         if (!((int*)blendInts)[0]) {
             ((int*)blendInts)[0] = sel2;
             sel0 = sel2;
@@ -2554,11 +2554,11 @@ void Sky::FillCloudColorBlendColors(float* blendOut /* src: GUESS (medium) */, f
             ((int*)blendInts)[1] = sel1;
         }
         if (!sel2)
-            *(int*)&blendInts->unk08 = sel0;
+            *(int*)&blendInts->otherWeatherColors = sel0;
         if (!((int*)blendInts)[3])
             ((int*)blendInts)[3] = sel1;
     } else {
-        blendInts->unk08 = 0;
+        blendInts->otherWeatherColors = 0;
     }
 }
 
@@ -2614,9 +2614,9 @@ void Sky::StoreCloudTextures() {
     s64 off = 0x10;
     do {
         Struct_140418660_entry* entry = (Struct_140418660_entry*)*reinterpret_cast<char**>((char*)sub + off);
-        Struct_140418660_inner* inner = (Struct_140418660_inner*)entry->unk128;
-        PushBackSmartPtr(arr, (RefObj*)inner->unk98);
-        PushBackSmartPtr(arr, (RefObj*)inner->unkA0);
+        Struct_140418660_inner* inner = (Struct_140418660_inner*)entry->shaderProperty;
+        PushBackSmartPtr(arr, (RefObj*)inner->cloudTexture);
+        PushBackSmartPtr(arr, (RefObj*)inner->blendTexture);
         ++i;
         off += 8;
         sub = this->clouds;

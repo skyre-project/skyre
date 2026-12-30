@@ -7,8 +7,8 @@ namespace {
 // Struct_1410b1020_arrayHeader: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_1410b1020_arrayHeader {
     unsigned char _pad_0[0x8];
-    void* unk08;                        // 08
-    unsigned int unk10;                 // 10
+    void* entries;                        // 08  src: GUESS (medium)
+    unsigned int count;                 // 10  src: GUESS (medium)
     int capacity;                          // 14  src: GUESS (low)
 };
 static_assert(sizeof(Struct_1410b1020_arrayHeader) == 0x18, "Struct_1410b1020_arrayHeader layout");
@@ -18,18 +18,18 @@ extern "C" char DAT_1420bce08[];
 extern "C" long long sub_1410b1020(Struct_1410b1020_arrayHeader* arrayHeader /* src: GUESS (high) */) {
     long long callResult;  // src: GUESS (medium)
     // reset element count
-    arrayHeader->unk10 = 0;
+    arrayHeader->count = 0;
     int capacity = arrayHeader->capacity;  // src: GUESS (medium)
     try {
         // a non-negative capacity means the buffer is owned and must be freed
         if (capacity >= 0) {
             unsigned allocSize = (unsigned)(capacity & 0x3fffffff) << 4;  // src: GUESS (medium)
-            callResult = ((long long (*)(void*, void*, unsigned))(*(hkContainerHeapAllocator__Allocator_vtbl**)hkContainerHeapAllocator_s_alloc)->bufFree)(hkContainerHeapAllocator_s_alloc, arrayHeader->unk08, allocSize);
+            callResult = ((long long (*)(void*, void*, unsigned))(*(hkContainerHeapAllocator__Allocator_vtbl**)hkContainerHeapAllocator_s_alloc)->bufFree)(hkContainerHeapAllocator_s_alloc, arrayHeader->entries, allocSize);
         }
     } catch (...) {
         throw;
     }
-    arrayHeader->unk08 = 0;
+    arrayHeader->entries = 0;
     arrayHeader->capacity = 0x80000000u;
     return callResult;  // src: GUESS (low)
 }

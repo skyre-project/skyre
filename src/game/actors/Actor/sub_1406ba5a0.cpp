@@ -7,8 +7,8 @@ namespace {
 // Struct_1406ba5a0_entry: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_1406ba5a0_entry {
     unsigned char _pad_0[0x20];
-    unsigned char unk20[0x8];           // 20  src: SHAPE (embedded object: address only)
-    int unk28;                          // 28
+    unsigned char handleRefObject[0x8];           // 20  src: SHAPE (embedded object: address only); name src: GUESS (low)
+    int refCount;                          // 28  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_1406ba5a0_entry) == 0x2C, "Struct_1406ba5a0_entry layout");
 }
@@ -19,7 +19,7 @@ struct Struct_1406ba5a0_arr {
     unsigned char _pad_0[0x8];
     void* entries;  // 08  src: GUESS (low)
     unsigned char _pad_10[0x8];
-    unsigned char unk18[0x8];  // 18  src: SHAPE (embedded object: address only)
+    unsigned char count[0x8];  // 18  src: SHAPE (embedded object: address only); name src: GUESS (medium)
 };
 static_assert(sizeof(Struct_1406ba5a0_arr) == 0x20, "Struct_1406ba5a0_arr layout");
 }
@@ -30,16 +30,16 @@ extern "C" void BSScrapArrayAllocator_Deallocate(void* arr);  // 140ce11f0
 extern "C" void* sub_1406ba5a0(Struct_1406ba5a0_arr* arr /* src: GUESS (medium) */) {
     try {
         char** entries = (char**)arr->entries;  // src: GUESS (medium) array of element pointers at +0x8
-        unsigned* countPtr = (unsigned*)&arr->unk18;  // src: GUESS (medium) element count at +0x18
+        unsigned* countPtr = (unsigned*)&arr->count;  // src: GUESS (medium) element count at +0x18
         if (entries) {
             if (*countPtr) {
                 unsigned remaining = *countPtr;  // src: GUESS (high) loop counter
                 do {
                     Struct_1406ba5a0_entry* entry = (Struct_1406ba5a0_entry*)*entries;  // src: GUESS (medium)
                     if (entry) {
-                        NiRefObject* refObj = (NiRefObject*)&entry->unk20;  // src: GUESS (medium) refcounted object embedded at +0x20
+                        NiRefObject* refObj = (NiRefObject*)&entry->handleRefObject;  // src: GUESS (medium) refcounted object embedded at +0x20
                         // drop a reference; the last release (low 10 bits wrap to zero) calls the object's vtbl slot 1
-                        if (((_InterlockedExchangeAdd((volatile long*)&entry->unk28, -1) - 1) & 0x3ff) == 0)
+                        if (((_InterlockedExchangeAdd((volatile long*)&entry->refCount, -1) - 1) & 0x3ff) == 0)
                             refObj->DeleteThis();
                     }
                     entries += 1;

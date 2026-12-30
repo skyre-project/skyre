@@ -14,7 +14,7 @@ namespace {
 // Struct_14018a340_node_2: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_14018a340_node_2 {
     unsigned char _pad_0[0x78];
-    float unk78;  // 78
+    float scale;  // 78  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_14018a340_node_2) == 0x7C, "Struct_14018a340_node_2 layout");
 }
@@ -24,7 +24,7 @@ namespace {
 // Struct_14018a340_node: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_14018a340_node {
     unsigned char _pad_0[0x30];
-    void* unk30;  // 30
+    void* parentNode;  // 30  src: GUESS (low)
 };
 static_assert(sizeof(Struct_14018a340_node) == 0x38, "Struct_14018a340_node layout");
 }
@@ -85,7 +85,7 @@ void ExtraAttachedArrows3D::sub_14018a340(BGSSaveGameBuffer* saveBuf /* src: GUE
                 Struct_14018a340_node* node = (Struct_14018a340_node*)rec->node;
                 resolved = false;
                 if (node && ownerRoot) {
-                    unsigned long long nodeKey = NiAVObject_GetCollisionObject(node->unk30);  // src: GUESS (medium)
+                    unsigned long long nodeKey = NiAVObject_GetCollisionObject(node->parentNode);  // src: GUESS (medium)
                     int idx = GetCollisionObjectIndexInSceneGraph_23d10(ownerRoot, nodeKey, true, true, true);  // src: GUESS (medium)
                     nodeIndex = idx;
                     resolved = idx >= 0;
@@ -102,7 +102,7 @@ void ExtraAttachedArrows3D::sub_14018a340(BGSSaveGameBuffer* saveBuf /* src: GUE
             BGSSaveGameBuffer_SaveDataEndian(saveBuf, &elapsedTicks, 4, 4, 0);
             BGSSaveGameBuffer_SaveDataEndian(saveBuf, rec->node + 0x6c, 0xc, 4, 0);
             BGSSaveGameBuffer_SaveData(saveBuf, rec->node + 0x48, 0x24, 0);
-            float scale = ((Struct_14018a340_node_2*)rec->node)->unk78;  // src: GUESS (low)
+            float scale = ((Struct_14018a340_node_2*)rec->node)->scale;  // src: GUESS (low)
             BGSSaveGameBuffer_SaveDataEndian(saveBuf, &scale, 4, 4, 0);
         }
     }

@@ -7,8 +7,8 @@ namespace {
 struct Struct_141387480_a1 {
     unsigned char _pad_0[0x8];
     void* unk08;                        // 08
-    void* unk10;                        // 10
-    void* unk18;                        // 18
+    void* sharedObject;                        // 10  src: GUESS (low)
+    void* controlBlock;                        // 18  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_141387480_a1) == 0x20, "Struct_141387480_a1 layout");
 }
@@ -44,12 +44,12 @@ extern "C" void** sub_141387480(Struct_141387480_a1* self /* src: GUESS (medium)
     Fn fn;
     void* lambda[2];
     lambda[0] = self->unk08;
-    Ctl* c = (Ctl*)self->unk18;
+    Ctl* c = (Ctl*)self->controlBlock;
     if (c) {
         _InterlockedIncrement(&c->use);
-        c = (Ctl*)self->unk18;
+        c = (Ctl*)self->controlBlock;
     }
-    lambda[1] = self->unk10;
+    lambda[1] = self->sharedObject;
     RcHold g = {c};
     void** r = bnet_std_Functional_ctor_86200(&fn, lambda, buffer, room);
     out[0] = r[0];

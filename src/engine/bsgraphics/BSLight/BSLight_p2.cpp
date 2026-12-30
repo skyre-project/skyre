@@ -181,9 +181,9 @@ namespace {
 struct Struct_141577940_root {
     Struct_141577940_unk00* unk00;  // 00
     unsigned char _pad_8[0x110];
-    void* unk118;  // 118
+    void* children;  // 118  src: GUESS (medium)
     unsigned char _pad_120[0x2];
-    unsigned short unk122;  // 122
+    unsigned short childCount;  // 122  src: GUESS (medium)
     unsigned char _pad_124[0x4];
 };
 static_assert(sizeof(Struct_141577940_root) == 0x128, "Struct_141577940_root layout");
@@ -356,8 +356,8 @@ void BSLight::CollectLitGeometry(void* root__p) {
         }
     }
     unsigned int i = 0;  // src: GUESS (medium)
-    while (i < root->unk122) {
-        char* child = ((char**)root->unk118)[(size_t)i];  // src: GUESS (medium)
+    while (i < root->childCount) {
+        char* child = ((char**)root->children)[(size_t)i];  // src: GUESS (medium)
         i = i + 1;
         if (child) {
             Opaque_141577940_childObj* childObj = (Opaque_141577940_childObj*)(*(void* (**)(void*))(*(char**)child + 0x18))(child);  // src: GUESS (medium)

@@ -72,7 +72,7 @@ namespace {
 // Struct_1412130d0_g_tls_index: the fields this code uses; src: SHAPE (1 accesses, class not known)
 struct Struct_1412130d0_g_tls_index {
     unsigned char _pad_0[0x2A08];
-    int unk2A08;  // 2A08
+    int initThreadEpoch;  // 2A08  src: GUESS (medium)
 };
 }
 
@@ -178,9 +178,9 @@ namespace {
 // Struct_1412133a0_target: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_1412133a0_target {
     unsigned char _pad_0[0x8];
-    int unk08;  // 08
+    int capacity;  // 08  src: GUESS (medium)
     unsigned char _pad_C[0x4];
-    int unk10;  // 10
+    int count;  // 10  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_1412133a0_target) == 0x14, "Struct_1412133a0_target layout");
 }
@@ -863,7 +863,7 @@ void* MovementControllerAI::QCurrentState() {
         return vcallResult;  // src: GUESS (low)
     // Thread-local base pointer, used to index the per-thread slot table.
     Opaque_1412130d0_threadLocalBase* threadLocalBase = (Opaque_1412130d0_threadLocalBase*)__readgsqword(0x58);  // src: GUESS (medium)
-    if (MovementArbiter_ctor_207f0_guard > ((Struct_1412130d0_g_tls_index*)(((char**)threadLocalBase)[g_tls_index]))->unk2A08) {
+    if (MovementArbiter_ctor_207f0_guard > ((Struct_1412130d0_g_tls_index*)(((char**)threadLocalBase)[g_tls_index]))->initThreadEpoch) {
         crt_Init_thread_header(&MovementArbiter_ctor_207f0_guard);
         if (MovementArbiter_ctor_207f0_guard == -1) {
             g_NullMovementState = NullMovementState_vftable;
@@ -979,11 +979,11 @@ void MovementControllerAI::UpdateLargeDelta(float value /* src: GUESS (low) floa
             loopIndex = loopIndex + 1;
         } while (loopIndex < this->arbitersSize);
     }
-    int tmpInt = ((Struct_1412133a0_target*)target)->unk10;  // src: GUESS (low) swap temp
-    ((Struct_1412133a0_target*)target)->unk10 = t.b;
+    int tmpInt = ((Struct_1412133a0_target*)target)->count;  // src: GUESS (low) swap temp
+    ((Struct_1412133a0_target*)target)->count = t.b;
     t.b = tmpInt;
-    tmpInt = ((Struct_1412133a0_target*)target)->unk08;
-    ((Struct_1412133a0_target*)target)->unk08 = t.a;
+    tmpInt = ((Struct_1412133a0_target*)target)->capacity;
+    ((Struct_1412133a0_target*)target)->capacity = t.a;
     t.a = tmpInt;
     char* tmpPtr = t.p;  // src: GUESS (low) swap temp
     t.p = *(char**)target;

@@ -8,10 +8,10 @@ namespace {
 // Struct_140b1f750_a1: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_140b1f750_a1 {
     unsigned char _pad_0[0x40];
-    void* unk40;                        // 40
-    void* unk48;                        // 48
+    void* minValues;                        // 40  src: GUESS (medium)
+    void* maxValues;                        // 48  src: GUESS (medium)
     unsigned char _pad_50[0xC];
-    unsigned char unk5C;  // 5C
+    unsigned char isDirty;  // 5C  src: GUESS (medium)
     unsigned char _pad_5D[0x3];
 };
 static_assert(sizeof(Struct_140b1f750_a1) == 0x60, "Struct_140b1f750_a1 layout");
@@ -36,7 +36,7 @@ extern "C" void sub_140b1f750(
             uint8_t old = *(uint8_t*)storage;
             *(bool*)storage = nb;
             if (markDirty && (old != 0) != (nb != 0))
-                owner->unk5C = 1;
+                owner->isDirty = 1;
         }
         return;
     case 3:
@@ -76,8 +76,8 @@ extern "C" void sub_140b1f750(
 
     if (clampToRange) {
         s64 idx = index;
-        bool hi = ((int*)owner->unk48)[idx] != 0;
-        bool lo = ((int*)owner->unk40)[idx] != 0;
+        bool hi = ((int*)owner->maxValues)[idx] != 0;
+        bool lo = ((int*)owner->minValues)[idx] != 0;
         if ((uint8_t)v < (uint8_t)lo) {
             v = lo;
         } else {

@@ -28,7 +28,7 @@ namespace {
 // Struct_14027ffd0_ret: the fields this code uses; src: SHAPE (1 accesses, class not known)
 struct Struct_14027ffd0_ret {
     unsigned char _pad_0[0x78];
-    float unk78;  // 78
+    float scale;  // 78  src: GUESS (medium)
 };
 }
 
@@ -36,7 +36,7 @@ namespace {
 // Struct_14027f520_subobj: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_14027f520_subobj {
     void* unk00;                        // 00
-    unsigned char unk08[0x8];           // 08  src: SHAPE (embedded object: address only)
+    unsigned char fullName[0x8];           // 08  src: SHAPE (embedded object: address only); name src: GUESS (medium)
 };
 static_assert(sizeof(Struct_14027f520_subobj) == 0x10, "Struct_14027f520_subobj layout");
 }
@@ -45,7 +45,7 @@ namespace {
 // Struct_14027f520_this: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_14027f520_this {
     unsigned char _pad_0[0x118];
-    unsigned long long unk118;  // 118
+    unsigned long long teachesSpell;  // 118  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_14027f520_this) == 0x120, "Struct_14027f520_this layout");
 }
@@ -54,7 +54,7 @@ namespace {
 // Struct_14027fcc0_this: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_14027fcc0_this {
     unsigned char _pad_0[0x118];
-    unsigned int unk118;  // 118
+    unsigned int teachesSpell;  // 118  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_14027fcc0_this) == 0x11C, "Struct_14027fcc0_this layout");
 }
@@ -72,8 +72,8 @@ namespace {
 // Struct_14027ffd0_targetBound: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_14027ffd0_targetBound {
     unsigned char _pad_0[0x7C];
-    unsigned char unk7C[0x10];          // 7C  src: SHAPE (embedded object: address only)
-    unsigned char unk8C[0x10];          // 8C  src: SHAPE (embedded object: address only)
+    unsigned char rotationRowA[0x10];          // 7C  src: SHAPE (embedded object: address only); name src: GUESS (medium)
+    unsigned char rotationRowB[0x10];          // 8C  src: SHAPE (embedded object: address only); name src: GUESS (medium)
     int fallbackFlags;                          // 9C  src: GUESS (low)
 };
 static_assert(sizeof(Struct_14027ffd0_targetBound) == 0xA0, "Struct_14027ffd0_targetBound layout");
@@ -257,7 +257,7 @@ TESObjectBOOK* TESObjectBOOK::Construct() {
     this->TESBoundObject::Construct();
     Struct_14027f520_subobj* subobj = (Struct_14027f520_subobj*)&static_cast<TESFullName&>(*this);  // src: GUESS (medium) embedded sub-object at +0x30
     subobj->unk00 = TESFullName_vftable;
-    BGSLocalizedString_ctor(&subobj->unk08);
+    BGSLocalizedString_ctor(&subobj->fullName);
     BGSModelMaterialSwap_ctor(&static_cast<TESModelTextureSwap&>(*this));
     TESIcon_ctor((void**)&static_cast<TESIcon&>(*this));
     TESValueForm_ctor((char*)&static_cast<TESValueForm&>(*this));
@@ -283,7 +283,7 @@ TESObjectBOOK* TESObjectBOOK::Construct() {
     TESDescription_ctor((char*)&this->itemCardDescription);
     ((TESBoundObject*)this)->formType = 0x1B;  // book form type byte at +0x1A
     *(unsigned long long*)&this->data_110.flags = 0;
-    ((Struct_14027f520_this*)this)->unk118 = 0;
+    ((Struct_14027f520_this*)this)->teachesSpell = 0;
     this->inventoryModel = nullptr;
     TESForm_InitializeData();
     return this;
@@ -414,7 +414,7 @@ bool TESObjectBOOK::Load(TESFile* mod /* src: COMMONLIB (vtable slot 0x6 a_mod) 
         }
 
         if (*(uint8_t*)&mod->isBigEndian && sig == 0x41544144) {
-            ((Struct_14027f520_this*)this)->unk118 = _byteswap_uint64(((Struct_14027f520_this*)this)->unk118);
+            ((Struct_14027f520_this*)this)->teachesSpell = _byteswap_uint64(((Struct_14027f520_this*)this)->teachesSpell);
         }
 
         if (!mod->NextChunk())
@@ -444,16 +444,16 @@ long long TESObjectBOOK::InitItemImpl_14027fcc0() {
     }
     unsigned char dataFlags = ((unsigned char*)&this->data_110)[0];  // src: GUESS (medium)
     if (dataFlags & 4) {
-        inventoryFormID = ((Struct_14027fcc0_this*)this)->unk118;
+        inventoryFormID = ((Struct_14027fcc0_this*)this)->teachesSpell;
         if (inventoryFormID) {
             TESFile* file = TESForm_GetFile(this, -1);  // src: GUESS (medium)
             TESForm_AddCompileIndex(&inventoryFormID, file);
             TESForm* form = TESForm_GetFormByNumericID(inventoryFormID);  // src: GUESS (medium)
-            *(void**)&((Struct_14027fcc0_this*)this)->unk118 = RTDynamicCast_a97da(form, 0, TESForm_TypeDescriptor, SpellItem_TypeDescriptor, 0);
+            *(void**)&((Struct_14027fcc0_this*)this)->teachesSpell = RTDynamicCast_a97da(form, 0, TESForm_TypeDescriptor, SpellItem_TypeDescriptor, 0);
             return TESForm_SetInitialized((char*)this, (char*)1);
         }
-    } else if ((dataFlags & 1) && (unsigned)(((Struct_14027fcc0_this*)this)->unk118 - 6) > 0x12) {
-        ((Struct_14027fcc0_this*)this)->unk118 = 0xffffffff;
+    } else if ((dataFlags & 1) && (unsigned)(((Struct_14027fcc0_this*)this)->teachesSpell - 6) > 0x12) {
+        ((Struct_14027fcc0_this*)this)->teachesSpell = 0xffffffff;
         this->data_110.flags = dataFlags & 0xfe;
     }
     return TESForm_SetInitialized((char*)this, (char*)1);
@@ -506,10 +506,10 @@ bool TESObjectBOOK::Activate(TESObjectREFR* targetRef__p /* src: GUESS (high) */
             fallbackY = targetPos[0x29];
             fallbackZ = targetPos[0x2A];
             Struct_14027ffd0_targetBound* targetBound = (Struct_14027ffd0_targetBound*)vcall380((char*)targetRef);  // src: GUESS (low)
-            fallbackRotLo = _mm_loadu_ps((const float*)&targetBound->unk7C);
-            fallbackRotHi = _mm_loadu_ps((const float*)&targetBound->unk8C);
+            fallbackRotLo = _mm_loadu_ps((const float*)&targetBound->rotationRowA);
+            fallbackRotHi = _mm_loadu_ps((const float*)&targetBound->rotationRowB);
             fallbackFlags = targetBound->fallbackFlags;
-            fallbackRadius = ((Struct_14027ffd0_ret*)(vcall380((char*)targetRef)))->unk78;
+            fallbackRadius = ((Struct_14027ffd0_ret*)(vcall380((char*)targetRef)))->scale;
         }
         // splitlocal_fix: retail stack record rsp+0x58..0x64 {v22 +0x0, v23 +0x8} as ONE object (were separate locals)
         alignas(16) unsigned char slf_v22[0x8 + 0x10];
@@ -616,7 +616,7 @@ unsigned char TESObjectBOOK::Read(char* playerRef /* src: GUESS (high) */, bool 
         learnIndex = 0xFFFFFFFFu;
         goto LABEL_12;
     }
-    learnIndex = ((Struct_14027fcc0_this*)this)->unk118;
+    learnIndex = ((Struct_14027fcc0_this*)this)->teachesSpell;
     if (learnIndex - 6 > 0x11) goto LABEL_12;
     {
         ActorValueOwner* owner = (ActorValueOwner*)(g_pPlayer + 0xB8);  // src: GUESS (low)
@@ -635,7 +635,7 @@ unsigned char TESObjectBOOK::Read(char* playerRef /* src: GUESS (high) */, bool 
     }
 LABEL_12:
     if (flags & 4) {
-        spell = (MagicItem*)*(char**)&((Struct_14027fcc0_this*)this)->unk118;
+        spell = (MagicItem*)*(char**)&((Struct_14027fcc0_this*)this)->teachesSpell;
         if (spell) {
             learned = Actor_AddSpell(g_pPlayer, spell);  // src: GUESS (low)
             spellSub = &static_cast<TESFullName&>(*spell);

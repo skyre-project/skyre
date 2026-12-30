@@ -37,7 +37,7 @@ namespace {
 // Struct_140f920c0_a: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_140f920c0_a {
     unsigned char _pad_0[0x4];
-    unsigned char unk04;  // 04
+    unsigned char keyBool;  // 04  src: GUESS (medium)
     unsigned char _pad_5[0x3];
 };
 static_assert(sizeof(Struct_140f920c0_a) == 0x8, "Struct_140f920c0_a layout");
@@ -45,7 +45,7 @@ static_assert(sizeof(Struct_140f920c0_a) == 0x8, "Struct_140f920c0_a layout");
 namespace {
 // Struct_140f920c0_out: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_140f920c0_out {
-    unsigned char unk00;  // 00
+    unsigned char result;  // 00  src: GUESS (medium)
     unsigned char _pad_1[0x7];
 };
 static_assert(sizeof(Struct_140f920c0_out) == 0x8, "Struct_140f920c0_out layout");
@@ -92,7 +92,7 @@ void NiStepBoolKey::Interpolate(float t /* src: GUESS (medium) */, void* a__p, v
     const Struct_140f920c0_a* b /* src: GUESS (low) */ = (const Struct_140f920c0_a*)b__p;
     Struct_140f920c0_out* out /* src: GUESS (medium) */ = (Struct_140f920c0_out*)out__p;
     if (t >= *(float*)kFloat_1_copy10)
-        out->unk00 = b->unk04;
+        out->result = b->keyBool;
     else
-        out->unk00 = a->unk04;
+        out->result = a->keyBool;
 }

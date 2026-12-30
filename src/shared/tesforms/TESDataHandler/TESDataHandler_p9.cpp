@@ -177,7 +177,7 @@ namespace {
 // Struct_1401b6850_nodeIter: the fields this code uses; src: SHAPE (confidence: low, one object only because its slots are read by fixed numbers; 1 accesses, class not known)
 struct Struct_1401b6850_nodeIter {
     unsigned char _pad_0[0x10];
-    void* unk10;  // 10
+    void* queuedForm;  // 10  src: GUESS (medium)
 };
 }
 namespace {
@@ -199,7 +199,7 @@ namespace {
 struct Struct_1401b6850_entry {
     Struct_1401b6850_entry* next;  // 00  src: GUESS (medium)
     unsigned char _pad_8[0x8];
-    Struct_1401b6850_item* unk10;  // 10
+    Struct_1401b6850_item* queuedForm;  // 10  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_1401b6850_entry) == 0x18, "Struct_1401b6850_entry layout");
 }
@@ -384,7 +384,7 @@ namespace {
 struct Struct_1401bfa80_self_2 {
     unsigned char _pad_0[0xD60];
     unsigned char files[0x60];         // D60  src: SHAPE (embedded object: address only)
-    void* unkDC0;                       // DC0
+    void* loadedFiles;                       // DC0  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_1401bfa80_self_2) == 0xDC8, "Struct_1401bfa80_self_2 layout");
 }
@@ -392,9 +392,9 @@ namespace {
 // Struct_1401bfa80_self: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_1401bfa80_self {
     unsigned char _pad_0[0xDC8];
-    unsigned int unkDC8;  // DC8
+    unsigned int loadedFileCapacity;  // DC8  src: GUESS (medium)
     unsigned char _pad_DCC[0x4];
-    unsigned int unkDD0;  // DD0
+    unsigned int loadedFileCount;  // DD0  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_1401bfa80_self) == 0xDD4, "Struct_1401bfa80_self layout");
 }
@@ -782,7 +782,7 @@ void TESDataHandler::CleanUpBadForms() {
     for (Struct_1401b6850_entry* pending = (Struct_1401b6850_entry*)((Struct_g_TESDataHandler_1401b6850*)self)->unkD38; pending != 0;) {  // src: GUESS (medium)
         Struct_1401b6850_entry* entry = pending;  // src: GUESS (medium)
         pending = pending->next;
-        Struct_1401b6850_item* item = entry->unk10;  // src: GUESS (medium)
+        Struct_1401b6850_item* item = entry->queuedForm;  // src: GUESS (medium)
         TESObjectREFR* handle = (TESObjectREFR*)(((long long (*)(void*))(*(const TESForm_vtbl**)item)->AsReference2)(item));  // src: GUESS (medium); class: GUESS (confidence: medium) (read, not recorded)
         if (handle == nullptr) {
             ((PolymorphicObject*)item)->DeletingDtor(1);
@@ -822,7 +822,7 @@ void TESDataHandler::CleanUpBadForms() {
     // release the remaining pending entries back to the allocator
     for (void** nodeIter = ((Struct_g_TESDataHandler_1401b6850*)self)->unkD38; nodeIter != 0;) {  // src: GUESS (medium)
         void** nextNode = (void**)*nodeIter;  // src: GUESS (medium)
-        ((Struct_1401b6850_nodeIter*)nodeIter)->unk10 = 0;
+        ((Struct_1401b6850_nodeIter*)nodeIter)->queuedForm = 0;
         operator_delete_sized(nodeIter, 0x18);
         nodeIter = nextNode;
     }
@@ -1210,17 +1210,17 @@ bool TESDataHandler::SortAndLoadPluginsFromPluginsFile(bool keepActive /* src: G
     }
 
     // handler's listed-file array (BSTArray<TESFile*> at +0xdc0, size +0xdd0)
-    char*** arr = (char***)&((Struct_1401bfa80_self_2*)self)->unkDC0;  // src: GUESS (high) handler's listed-file array
+    char*** arr = (char***)&((Struct_1401bfa80_self_2*)self)->loadedFiles;  // src: GUESS (high) handler's listed-file array
     if (*arr) {
         BSTArrayHeapAllocator_Deallocate(arr);
-        self->unkDD0 = 0;
+        self->loadedFileCount = 0;
     }
     for (unsigned i = 0; i < found.size; ++i) {  // src: GUESS (high) index into found files
         char** src = found.data;  // src: GUESS (high) found-file array base
         unsigned slot;  // src: GUESS (high) destination index in the handler's array
         {
             Functor f(vtbl_1417e16e8, arr);
-            slot = BSTArrayBase_AddUninitialized(&self->unkDD0, &f, self->unkDC8, 8);
+            slot = BSTArrayBase_AddUninitialized(&self->loadedFileCount, &f, self->loadedFileCapacity, 8);
         }
         if (slot != 0xffffffffu) (*arr)[slot] = src[i];
     }

@@ -13,10 +13,10 @@ struct Struct_1412cf5d0_a2 {
     unsigned char _pad_0[0x8];
     void* pathText;  // 08  src: GUESS (low)
     unsigned char _pad_10[0x8];
-    void* unk18;  // 18
+    void* pathMarker;  // 18  src: GUESS (low)
     unsigned char _pad_20[0x8];
-    unsigned char unk28[0x800];         // 28
-    void* unk828;                       // 828
+    unsigned char pathStorage[0x800];         // 28  src: GUESS (medium)
+    void* errorInfo;                       // 828  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_1412cf5d0_a2) == 0x830, "Struct_1412cf5d0_a2 layout");
 }
@@ -138,7 +138,7 @@ struct ResultTemp {
 // locals: src: GUESS (confidence: low) (named from their use)
 extern "C" void sub_1412cf5d0(char*** owner /* src: GUESS (low) */, Struct_1412cf5d0_a2* request /* src: GUESS (low) */) {
     BufGuard bg{(void**)request};
-    unsigned int err = BSPlatform_GetBNetResultFromError(request->unk828);
+    unsigned int err = BSPlatform_GetBNetResultFromError(request->errorInfo);
     if (err) {
         char** p = *owner;
         BSPlatform_OnUploadStarted(p[3], err, p);
@@ -148,8 +148,8 @@ extern "C" void sub_1412cf5d0(char*** owner /* src: GUESS (low) */, Struct_1412c
         Opaque_1412cf5d0_v8* receiver = (Opaque_1412cf5d0_v8*)vt->receiver;
         CallbackObj cb(p);
         void* pathText = request->pathText;
-        if (request->unk18 == pathText)
-            pathText = &request->unk28;
+        if (request->pathMarker == pathText)
+            pathText = &request->pathStorage;
         ResultTemp rt;
         sub_1412e9c60(&rt, (const char*)pathText, receiver, vt->unk30, receiver, &cb);
     }

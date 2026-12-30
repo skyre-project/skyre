@@ -320,9 +320,9 @@ namespace {
 // Struct_140f9b820_self: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
 struct Struct_140f9b820_self {
     unsigned char _pad_0[0x48];
-    void* unk48;  // 48
+    void* primaryInterpolator;  // 48  src: GUESS (low)
     unsigned char _pad_50[0x10];
-    void* unk60;  // 60
+    void* secondaryInterpolator;  // 60  src: GUESS (low)
 };
 static_assert(sizeof(Struct_140f9b820_self) == 0x68, "Struct_140f9b820_self layout");
 }
@@ -1037,21 +1037,21 @@ void NiPSysEmitterCtlr::SetInterpolator_140f9b820(void* obj__p, unsigned short i
     RefObj* obj = (RefObj*)obj__p;
     RefObj* old;
     if (index == 0) {
-        old = (RefObj*)self->unk48;
+        old = (RefObj*)self->primaryInterpolator;
         if (old == obj)
             return;
         if (obj)
             _InterlockedIncrement(&obj->refCount);
-        self->unk48 = obj;
+        self->primaryInterpolator = obj;
     } else {
         if (index != 1)
             return;
-        old = (RefObj*)self->unk60;
+        old = (RefObj*)self->secondaryInterpolator;
         if (old == obj)
             return;
         if (obj)
             _InterlockedIncrement(&obj->refCount);
-        self->unk60 = obj;
+        self->secondaryInterpolator = obj;
     }
     if (old && _InterlockedExchangeAdd(&old->refCount, -1) == 1) {
         ((NiRefObject*)old)->DeleteThis();

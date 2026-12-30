@@ -6,7 +6,7 @@ namespace {
 // Struct_1412b1c20_a1_2: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_1412b1c20_a1_2 {
     unsigned char _pad_0[0x20];
-    unsigned char unk20[0x8];  // 20  src: SHAPE (embedded object: address only)
+    unsigned char inlineStorage[0x8];  // 20  src: SHAPE (embedded object: address only); name src: GUESS (medium)
 };
 static_assert(sizeof(Struct_1412b1c20_a1_2) == 0x28, "Struct_1412b1c20_a1_2 layout");
 }
@@ -14,18 +14,18 @@ static_assert(sizeof(Struct_1412b1c20_a1_2) == 0x28, "Struct_1412b1c20_a1_2 layo
 namespace {
 // Struct_1412b1c20_a1: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
 struct Struct_1412b1c20_a1 {
-    unsigned long long unk00;           // 00
-    unsigned long long unk08;           // 08
+    unsigned long long buffer;           // 00  src: GUESS (medium)
+    unsigned long long inlineMarker;           // 08  src: GUESS (low)
     unsigned char _pad_10[0x8];
-    unsigned long long unk18;  // 18
+    unsigned long long count;  // 18  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_1412b1c20_a1) == 0x20, "Struct_1412b1c20_a1 layout");
 }
 
 extern "C" char* sub_1412b1c20(Struct_1412b1c20_a1* container /* src: GUESS (low) */) {
-    uint64_t base = container->unk00;
-    size_t offset = container->unk18 * 0x948ULL;
-    if (base != container->unk08)
+    uint64_t base = container->buffer;
+    size_t offset = container->count * 0x948ULL;
+    if (base != container->inlineMarker)
         return (char*)(base + offset);
-    return (char*)((Struct_1412b1c20_a1_2*)container)->unk20 + offset;
+    return (char*)((Struct_1412b1c20_a1_2*)container)->inlineStorage + offset;
 }

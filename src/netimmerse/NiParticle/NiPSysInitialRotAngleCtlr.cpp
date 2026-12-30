@@ -29,7 +29,7 @@ namespace {
 // Struct_140fb1e20_ctx: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_140fb1e20_ctx {
     unsigned char _pad_0[0x168];
-    Struct_140fb1e20_entry* unk168;  // 168
+    Struct_140fb1e20_entry* modifierListHead;  // 168  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_140fb1e20_ctx) == 0x170, "Struct_140fb1e20_ctx layout");
 }
@@ -132,7 +132,7 @@ bool NiPSysInitialRotAngleCtlr::InterpTargetIsCorrectType(NiObjectNET* ctx__p /*
     Struct_140fb1e20_item* item;  // src: GUESS (medium) value returned by entry's vfunc
     if (!((NiPSysModifierCtlr*)this)->InterpTargetIsCorrectType((char*)ctx))
         return 0;
-    node = ctx->unk168;
+    node = ctx->modifierListHead;
     if (!node)
         return 0;
     // walk the list until an entry matches this->unk50

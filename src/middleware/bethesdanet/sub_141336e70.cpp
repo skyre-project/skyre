@@ -5,9 +5,9 @@ namespace {
 // Struct_141336e70_a1: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_141336e70_a1 {
     unsigned char _pad_0[0x359];
-    unsigned char unk359;  // 359
+    unsigned char hasData;  // 359  src: GUESS (low)
     unsigned char _pad_35A[0x6];
-    unsigned char unk360[0x8];  // 360  src: SHAPE (embedded object: address only)
+    unsigned char buffer[0x8];  // 360  src: SHAPE (embedded object: address only); name src: GUESS (medium)
 };
 static_assert(sizeof(Struct_141336e70_a1) == 0x368, "Struct_141336e70_a1 layout");
 }
@@ -16,11 +16,11 @@ extern "C" void bnet_SearchParams_Clear(void*);  // 141281fb0
 
 extern "C" void sub_141336e70(Struct_141336e70_a1* self /* src: GUESS (high) */) {
     try {
-        bnet_Buffer_Close_6ded0(&self->unk360);
+        bnet_Buffer_Close_6ded0(&self->buffer);
     } catch (...) {
         throw;
     }
-    if (self->unk359)
-        self->unk359 = 0;
+    if (self->hasData)
+        self->hasData = 0;
     bnet_SearchParams_Clear(self);
 }

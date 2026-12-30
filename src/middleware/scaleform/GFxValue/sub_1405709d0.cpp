@@ -17,7 +17,7 @@ namespace {
 // Struct_1405709d0_a1: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_1405709d0_a1 {
     unsigned char _pad_0[0xE0];
-    unsigned char unkE0[0x8];  // E0  src: SHAPE (embedded object: address only)
+    unsigned char images[0x8];  // E0  src: SHAPE (embedded object: address only); name src: GUESS (medium)
 };
 static_assert(sizeof(Struct_1405709d0_a1) == 0xE8, "Struct_1405709d0_a1 layout");
 }
@@ -25,10 +25,10 @@ static_assert(sizeof(Struct_1405709d0_a1) == 0xE8, "Struct_1405709d0_a1 layout")
 namespace {
 // Struct_1405709d0_a3: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_1405709d0_a3 {
-    void* unk00;                        // 00
-    unsigned int unk08;                 // 08
+    void* objectInterface;                        // 00  src: GUESS (medium)
+    unsigned int valueType;                 // 08  src: GUESS (medium)
     unsigned char _pad_C[0x4];
-    char* unk10;  // 10
+    char* objectData;  // 10  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_1405709d0_a3) == 0x18, "Struct_1405709d0_a3 layout");
 }
@@ -75,14 +75,14 @@ extern "C" long long sub_1405709d0(Struct_1405709d0_a1* menu /* src: GUESS (medi
     unsigned int imageIndex;
     {
         SpTmp g(imageName);
-        imageIndex = BSTArray_BSTSmartPointer_Add((char*)&menu->unkE0, (unsigned long long*)&g);
+        imageIndex = BSTArray_BSTSmartPointer_Add((char*)&menu->images, (unsigned long long*)&g);
     }
     Val val;
     val.a = 0;
     val.type = 3;
     val.d = (double)(long long)imageIndex;
-    GFxValue_ObjectInterface_SetMember((void**)movieObject->unk00, movieObject->unk10, str_imageIndex, &val,
-                                       (movieObject->unk08 & 0x8F) == 8);
+    GFxValue_ObjectInterface_SetMember((void**)movieObject->objectInterface, movieObject->objectData, str_imageIndex, &val,
+                                       (movieObject->valueType & 0x8F) == 8);
     unsigned int ty = val.type;
     long long result = ty >> 6;
     if (ty & 0x40)

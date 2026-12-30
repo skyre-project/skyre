@@ -6,7 +6,7 @@ namespace {
 // Struct_1410a57b0_t: the fields this code uses; src: SHAPE (3 accesses, class not known)
 struct Struct_1410a57b0_t {
     unsigned char _pad_0[0x8];
-    int unk08;  // 08
+    int memSizeAndRefCount;  // 08  src: GUESS (medium)
     unsigned char _pad_C[0x1C];
     int unk28;                          // 28
     int unk2C;                          // 2C
@@ -19,7 +19,7 @@ extern "C" void hkReferencedObject_AddReference(void*);  // 140aa26b0
 extern "C" void hkpWorld_addWorldDeletionListener(ahkpWorld*, void*);  // 140b59500
 extern "C" void hkpWorld_addIslandActivationListener(ahkpWorld*, void*);  // 140b58fc0
 extern "C" void* sub_1410a57b0(void** t, ahkpWorld* a, int b, int c) {
-    ((Struct_1410a57b0_t*)t)->unk08 = 0x1ffff;
+    ((Struct_1410a57b0_t*)t)->memSizeAndRefCount = 0x1ffff;
     t[0] = vtbl_141a8b060;
     t[4] = a;
     t[2] = vtbl_141a8b080;

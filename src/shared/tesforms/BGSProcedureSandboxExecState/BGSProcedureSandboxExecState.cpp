@@ -113,7 +113,7 @@ namespace {
 struct Struct_140481b10_e {
     unsigned char _pad_0[0x4];
     unsigned char unk04[0x4];           // 04  src: SHAPE (embedded object: address only)
-    unsigned char unk08[0x4];           // 08  src: SHAPE (embedded object: address only)
+    unsigned char weight[0x4];           // 08  src: SHAPE (embedded object: address only); name src: GUESS (low)
     unsigned char unk0C[0x4];           // 0C  src: SHAPE (embedded object: address only)
 };
 static_assert(sizeof(Struct_140481b10_e) == 0x10, "Struct_140481b10_e layout");
@@ -1936,7 +1936,7 @@ void BGSProcedureSandboxExecState::LoadGame(BGSLoadGameBuffer* buf /* src: GUESS
         do {
             Struct_140481b10_e* e = (Struct_140481b10_e*)((char*)(*(void**)&this->potentialTargets) + off);  // src: GUESS (medium)
             buf->LoadDataEndian(&e->unk04, 4);
-            buf->LoadDataEndian(&e->unk08, 4);
+            buf->LoadDataEndian(&e->weight, 4);
             buf->LoadDataEndian(&e->unk0C, 4);
             buf->LoadFormID_14017a940((unsigned*)e);
             off += 0x10;

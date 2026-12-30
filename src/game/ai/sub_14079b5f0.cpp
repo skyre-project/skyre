@@ -12,7 +12,7 @@ struct Struct_14079b5f0_self {
     void* slots;                        // 08  src: GUESS (low)
     unsigned int capacity;                 // 10  src: GUESS (low)
     unsigned char _pad_14[0x4];
-    unsigned int unk18;  // 18
+    unsigned int count;  // 18  src: GUESS (medium)
     unsigned char _pad_1C[0x4];
 };
 static_assert(sizeof(Struct_14079b5f0_self) == 0x20, "Struct_14079b5f0_self layout");
@@ -36,7 +36,7 @@ extern "C" bool sub_14079b5f0(Struct_14079b5f0_self* self /* src: GUESS (medium)
         // Shrink to zero: drop one reference from each slot.
         __int64* slots = (long long*)self->slots;  // src: GUESS (low)
         if (slots) {
-            unsigned int count = self->unk18;
+            unsigned int count = self->count;
             if (count) {
                 u64 remaining = count;  // src: GUESS (medium) loop counter
                 do {
@@ -50,7 +50,7 @@ extern "C" bool sub_14079b5f0(Struct_14079b5f0_self* self /* src: GUESS (medium)
         }
         goto L23;
     }
-    oldCount = self->unk18;
+    oldCount = self->count;
     if (newCount == oldCount) {
         result = true;
         goto L23;
@@ -73,7 +73,7 @@ extern "C" bool sub_14079b5f0(Struct_14079b5f0_self* self /* src: GUESS (medium)
         grew = BSScrapArrayAllocator_Allocate(self, newCount, 8);
     result = grew;
     if (grew) {
-        fillStart = self->unk18;
+        fillStart = self->count;
         fillCount = newCount - (unsigned int)fillStart;
         goto L21;
     }
@@ -83,6 +83,6 @@ L21:
     if (fillCount)
         __stosq((unsigned long long*)(self->slots) + fillStart, 0, fillCount);
 L23:
-    self->unk18 = newCountSaved;
+    self->count = newCountSaved;
     return result;
 }

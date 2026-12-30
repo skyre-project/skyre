@@ -12,8 +12,8 @@ namespace {
 // Struct_140e5b2d0_entryPtr: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_140e5b2d0_entryPtr {
     unsigned char _pad_0[0x8];
-    long long unk08;                    // 08
-    unsigned int unk10;                 // 10
+    long long callerId;                    // 08  src: GUESS (medium)
+    unsigned int timesCalled;                 // 10  src: GUESS (medium)
     unsigned char _pad_14[0x4];
 };
 static_assert(sizeof(Struct_140e5b2d0_entryPtr) == 0x18, "Struct_140e5b2d0_entryPtr layout");
@@ -23,7 +23,7 @@ namespace {
 // Struct_140e5b2d0_entry: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_140e5b2d0_entry {
     unsigned char _pad_0[0x8];
-    unsigned long long unk08;  // 08
+    unsigned long long callerId;  // 08  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_140e5b2d0_entry) == 0x10, "Struct_140e5b2d0_entry layout");
 }
@@ -122,11 +122,11 @@ extern "C" void sub_140e5b2d0(GFxAmpMovieFunctionStats* stats /* src: GUESS (med
         HashTable* tbl2 = (HashTable*)((unsigned long long*)stats)[5];
         if (tbl2) {
             const Struct_140e5b2d0_entry* entry = (Struct_140e5b2d0_entry*)(((unsigned long long*)stats)[2] + offset);
-            unsigned long long h = HashBytes8((const unsigned char*)&entry->unk08) & tbl2->mask;
+            unsigned long long h = HashBytes8((const unsigned char*)&entry->callerId) & tbl2->mask;
             long long cur = h;
             HashNode* node = &tbl2->nodes[h];
             if (node->next != -2 && node->hash == h) {
-                while (node->hash != h || node->key != entry->unk08) {
+                while (node->hash != h || node->key != entry->callerId) {
                     cur = node->next;
                     if (cur == -1)
                         goto skip_second;
@@ -153,8 +153,8 @@ extern "C" void sub_140e5b2d0(GFxAmpMovieFunctionStats* stats /* src: GUESS (med
         GMsgFormat_FormatD1_char_const((long long)fmtBuf, &cstr_first);
         GMsgFormat_FormatD1_unsigned_int64(fmtBuf, (long long*)entryPtr);
         GMsgFormat_FormatD1_char_const((long long)fmtBuf, &cstr_second);
-        GMsgFormat_FormatD1_unsigned_int64(fmtBuf, &entryPtr->unk08);
-        sub_140e57020(fmtBuf, &entryPtr->unk10);
+        GMsgFormat_FormatD1_unsigned_int64(fmtBuf, &entryPtr->callerId);
+        sub_140e57020(fmtBuf, &entryPtr->timesCalled);
         GMsgFormat_FinishFormatD(fmtBuf);
         GMsgFormat_dtor(fmtBuf);
 

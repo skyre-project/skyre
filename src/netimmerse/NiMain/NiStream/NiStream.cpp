@@ -109,7 +109,7 @@ static_assert(sizeof(Struct_140ee4da0_set) == 0x18, "Struct_140ee4da0_set layout
 namespace {
 // Struct_140ee3de0_slot: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_140ee3de0_slot {
-    void* unk00;  // 00
+    void* topObject;  // 00  src: GUESS (low)
 };
 static_assert(sizeof(Struct_140ee3de0_slot) == 0x8, "Struct_140ee3de0_slot layout");
 }
@@ -505,10 +505,10 @@ void NiStream::InsertObject(NiSkinPartition* val /* src: GUESS (medium) */) {
         storage = (long long)elems->_data;
     }
     Struct_140ee3de0_slot* slot = (Struct_140ee3de0_slot*)&((Struct_Holder_cap_el*)storage)[index64];  // src: GUESS (high) element slot being assigned
-    char* oldVal = (char*)slot->unk00;  // src: GUESS (high) previous occupant, released after the swap
+    char* oldVal = (char*)slot->topObject;  // src: GUESS (high) previous occupant, released after the swap
     if (oldVal != (char*)val) {
         if (val) AddRef8(val);
-        slot->unk00 = val;
+        slot->topObject = val;
         if (oldVal) Rel8(oldVal);
     }
 }
@@ -729,7 +729,7 @@ L4: {
     L7:
         Struct_140ee3de0_slot* newNode = (Struct_140ee3de0_slot*)((void* (*)(void*))(*(NiTMapBase_vtbl**)set)->NewItem)(set);  // src: GUESS (medium) freshly allocated map node
         ((void (*)(void*, void*, void*, unsigned int))(*(NiTMapBase_vtbl**)set)->SetValue)(set, newNode, key, arraySize);
-        newNode->unk00 = *(void**)(bucketOff + (char*)this->registerMap.unk10);
+        newNode->topObject = *(void**)(bucketOff + (char*)this->registerMap.unk10);
         *(void**)(bucketOff + (char*)this->registerMap.unk10) = newNode;
         ++this->registerMap.unk18;
     }

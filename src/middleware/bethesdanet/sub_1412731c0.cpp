@@ -6,7 +6,7 @@
 namespace {
 // Struct_1412731c0_a1: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_1412731c0_a1 {
-    char* unk00;                        // 00
+    char* entries;                        // 00  src: GUESS (medium)
     unsigned int capacity;                 // 08  src: GUESS (low)
     unsigned char _pad_C[0x4];
     unsigned int count;  // 10  src: GUESS (low)
@@ -19,7 +19,7 @@ namespace {
 // Struct_1412731c0_self: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_1412731c0_self {
     unsigned char _pad_0[0x10];
-    unsigned char unk10[0x8];  // 10  src: SHAPE (embedded object: address only)
+    unsigned char entryCount[0x8];  // 10  src: SHAPE (embedded object: address only); name src: GUESS (medium)
 };
 static_assert(sizeof(Struct_1412731c0_self) == 0x18, "Struct_1412731c0_self layout");
 }
@@ -38,10 +38,10 @@ extern "C" bool sub_1412731c0(Struct_1412731c0_self* self, unsigned n) {
     volatile long** p;
     volatile long* o;
     if (n == 0) {
-        if (pointerArray->unk00) {
+        if (pointerArray->entries) {
             cnt = pointerArray->count;
             if (cnt) {
-                p = (volatile long**)(pointerArray->unk00 + 8);
+                p = (volatile long**)(pointerArray->entries + 8);
                 do {
                     o = *p;
                     if (o) {
@@ -76,7 +76,7 @@ extern "C" bool sub_1412731c0(Struct_1412731c0_self* self, unsigned n) {
         r = BSTArrayHeapAllocator_Allocate((void**)pointerArray, n, 0x10);
     if (!r)
         return r;
-    cnt = *(unsigned*)(self == 0 ? 0 : (char*)&self->unk10);
+    cnt = *(unsigned*)(self == 0 ? 0 : (char*)&self->entryCount);
 grow_tail:
     ZeroFillPairRange(pointerArray, cnt, n - cnt);
 store:

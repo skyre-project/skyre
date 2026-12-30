@@ -234,9 +234,9 @@ extern "C" void operator_delete_sized(void* block, unsigned int size);  // 1415a
 namespace {
 // Struct_14021fe10_entry: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_14021fe10_entry {
-    char unk00;  // 00
+    char isVisible;  // 00  src: GUESS (medium)
     unsigned char _pad_1[0x1];
-    unsigned short unk02;  // 02
+    unsigned short slot;  // 02  src: GUESS (medium)
     unsigned char _pad_4[0x4];
 };
 static_assert(sizeof(Struct_14021fe10_entry) == 0x8, "Struct_14021fe10_entry layout");
@@ -244,8 +244,8 @@ static_assert(sizeof(Struct_14021fe10_entry) == 0x8, "Struct_14021fe10_entry lay
 namespace {
 // Struct_140ef6a10_node: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
 struct Struct_140ef6a10_node {
-    unsigned long long unk00;           // 00
-    unsigned long long unk08;           // 08
+    unsigned long long key;           // 00  src: GUESS (medium)
+    unsigned long long mappedValue;           // 08  src: GUESS (low)
     void* next;                        // 10  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_140ef6a10_node) == 0x18, "Struct_140ef6a10_node layout");
@@ -487,8 +487,8 @@ void BSDismemberSkinInstance::UpdateDismemberPartion(unsigned short key /* src: 
     for (unsigned int i = 0; i < n;) {  // src: GUESS (medium)
         char* base = (char*)this->partitions;  // src: GUESS (medium)
         Struct_14021fe10_entry* entry = (Struct_14021fe10_entry*)&((Struct_BSDismemberSkinInstance_partitions_el*)base)[i];  // src: GUESS (medium)
-        if (entry->unk02 == key)
-            entry->unk00 = value;
+        if (entry->slot == key)
+            entry->isVisible = value;
         base = (char*)this->partitions;
         unsigned char entryValue = ((Struct_BSDismemberSkinInstance_partitions_el*)base)[i].unk00;  // src: GUESS (medium)
         ++i;
@@ -510,12 +510,12 @@ long long BSDismemberSkinInstance::RemapBoneTable(NiSkinInstance* dst /* src: GU
     unsigned long long rootValue;  // src: GUESS (medium)
     if (buckets && (node = (Struct_140ef6a10_node*)(buckets + 0x18ULL * (hash & (unsigned)(map->capacity - 1))),
                     *(unsigned long long*)&node->next)) {
-        while (node->unk00 != rootKey) {
+        while (node->key != rootKey) {
             node = (Struct_140ef6a10_node*)node->next;
             if ((char*)node == (char*)map->sentinel)
                 goto LABEL_5;
         }
-        rootValue = node->unk08;
+        rootValue = node->mappedValue;
     } else {
     LABEL_5:
         rootValue = (unsigned long long)self->rootParent;
@@ -536,12 +536,12 @@ long long BSDismemberSkinInstance::RemapBoneTable(NiSkinInstance* dst /* src: GU
             unsigned long long boneValue;  // src: GUESS (medium)
             if (buckets2 && (node2 = (Struct_140ef6a10_node*)(buckets2 + 0x18ULL * (hash & (unsigned)(map->capacity - 1))),
                              *(unsigned long long*)&node2->next)) {
-                while (node2->unk00 != boneKey) {
+                while (node2->key != boneKey) {
                     node2 = (Struct_140ef6a10_node*)node2->next;
                     if ((char*)node2 == (char*)map->sentinel)
                         goto LABEL_12;
                 }
-                boneValue = node2->unk08;
+                boneValue = node2->mappedValue;
             } else {
             LABEL_12:
                 boneValue = *(unsigned long long*)((char*)*(unsigned long long*)&self->bones + offset);

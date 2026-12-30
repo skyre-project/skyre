@@ -8,7 +8,7 @@
 namespace {
 // Struct_14116ce60_slot: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_14116ce60_slot {
-    void* unk00;  // 00
+    void* refObject;  // 00  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_14116ce60_slot) == 0x8, "Struct_14116ce60_slot layout");
 }
@@ -25,12 +25,12 @@ extern "C" bool sub_14116ce60(clib::BSTArray<void>* self /* src: GUESS (medium) 
     bool ok = BSTArrayBase_InsertUninitialized(&self->size, allocDesc, self->data, self->capacity, index, 8);
     if (ok) {
         Struct_14116ce60_slot* slot = &((Struct_14116ce60_slot*)self->data)[index64];  // src: GUESS (medium) element slot
-        GRefCountImplCore* elem = (GRefCountImplCore*)value->unk00;  // src: GUESS (medium) pointer being stored
+        GRefCountImplCore* elem = (GRefCountImplCore*)value->refObject;  // src: GUESS (medium) pointer being stored
         if (elem) {
             RefCountImpl_AddRef(elem);
-            elem = (GRefCountImplCore*)value->unk00;
+            elem = (GRefCountImplCore*)value->refObject;
         }
-        slot->unk00 = elem;
+        slot->refObject = elem;
     }
     return ok;
 }

@@ -5,10 +5,10 @@
 namespace {
 // Struct_14099ab10_a1: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
 struct Struct_14099ab10_a1 {
-    void* unk00;                        // 00
-    unsigned int unk08;                 // 08
+    void* objectInterface;                        // 00  src: GUESS (medium)
+    unsigned int valueType;                 // 08  src: GUESS (medium)
     unsigned char _pad_C[0x4];
-    void* unk10;  // 10
+    void* objectData;  // 10  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_14099ab10_a1) == 0x18, "Struct_14099ab10_a1 layout");
 }
@@ -33,7 +33,7 @@ struct GFxVal {
 }  // namespace
 
 extern "C" void sub_14099ab10(Struct_14099ab10_a1* descriptions /* src: GUESS (medium) */, char* label /* src: GUESS (medium) */, void* payload /* src: GUESS (medium) */, void* movieView /* src: GUESS (medium) */) {
-    if (movieView && (descriptions->unk08 & 0x8F) == 7) {
+    if (movieView && (descriptions->valueType & 0x8F) == 7) {
         GFxVal obj;
         obj.mgr = nullptr;
         obj.type = 0;
@@ -46,6 +46,6 @@ extern "C" void sub_14099ab10(Struct_14099ab10_a1* descriptions /* src: GUESS (m
             GFxValue_ObjectInterface_SetMember(obj.mgr, obj.data, "Item", &itemVal, (obj.type & 0x8F) == 8);
         }
         GFxValue_ObjectInterface_SetMember(obj.mgr, obj.data, "Value", payload, (obj.type & 0x8F) == 8);
-        GFxValue_ObjectInterface_PushBack((void**)descriptions->unk00, (char*)descriptions->unk10, &obj);
+        GFxValue_ObjectInterface_PushBack((void**)descriptions->objectInterface, (char*)descriptions->objectData, &obj);
     }
 }

@@ -101,10 +101,10 @@ namespace {
 // Struct_1414cf440_topFrame: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_1414cf440_topFrame {
     unsigned char _pad_0[0x18];
-    char* unk18;                        // 18
-    unsigned int unk20;                 // 20
+    char* typeInfo;                        // 18  src: GUESS (low)
+    unsigned int instructionOffset;                 // 20  src: GUESS (medium)
     unsigned char _pad_24[0x4];
-    unsigned long long unk28;  // 28
+    unsigned long long self;  // 28  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_1414cf440_topFrame) == 0x30, "Struct_1414cf440_topFrame layout");
 }
@@ -113,7 +113,7 @@ namespace {
 // Struct_1414cf440_elemArray: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_1414cf440_elemArray {
     unsigned char _pad_0[0x8];
-    char* unk08;  // 08
+    char* elements;  // 08  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_1414cf440_elemArray) == 0x10, "Struct_1414cf440_elemArray layout");
 }
@@ -122,7 +122,7 @@ namespace {
 // Struct_1414cfb10_bitStream: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_1414cfb10_bitStream {
     unsigned char _pad_0[0x8];
-    unsigned int unk08;  // 08
+    unsigned int bitOffset;  // 08  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_1414cfb10_bitStream) == 0xC, "Struct_1414cfb10_bitStream layout");
 }
@@ -819,15 +819,15 @@ struct Variant_1414d1820 {
 namespace {
 // Struct_1414d2c90_words: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_1414d2c90_words {
-    unsigned long long unk00;           // 00
-    unsigned long long unk08;           // 08
+    unsigned long long lowWord;           // 00  src: GUESS (low)
+    unsigned long long highWord;           // 08  src: GUESS (low)
 };
 static_assert(sizeof(Struct_1414d2c90_words) == 0x10, "Struct_1414d2c90_words layout");
 }
 namespace {
 // Struct_1414d2c90_cursor: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
 struct Struct_1414d2c90_cursor {
-    void* unk00;                        // 00
+    void* words;                        // 00  src: GUESS (medium)
     unsigned long long bitOffset;           // 08  src: GUESS (low)
 };
 static_assert(sizeof(Struct_1414d2c90_cursor) == 0x10, "Struct_1414d2c90_cursor layout");
@@ -1274,7 +1274,7 @@ char BSScript__Internal__CodeTasklet::SaveTasklet(BSMemStorage* stream /* src: G
 unsigned char BSScript__Internal__CodeTasklet::GetFunctionCallInfo_cf440(unsigned* recordKind /* src: GUESS (high) */, char** outRef /* src: GUESS (medium) */, char* outName /* src: GUESS (low) */, void* outVariant /* src: GUESS (medium) */, char* elemArray /* src: GUESS (medium) */) {
     SKD_FN(1414cf440);
     unsigned char result = 0;
-    unsigned cursorIdx = ((Struct_1414cf440_topFrame*)this->topFrame)->unk20;  // src: GUESS (low)
+    unsigned cursorIdx = ((Struct_1414cf440_topFrame*)this->topFrame)->instructionOffset;  // src: GUESS (low)
     if (cursorIdx >= this->instructionDataBitCount)
         return result;
     Cursor cursor;  // src: GUESS (high) bit stream position
@@ -1323,8 +1323,8 @@ unsigned char BSScript__Internal__CodeTasklet::GetFunctionCallInfo_cf440(unsigne
         elemCount = read_bits(cursor, 9, 0x1ff);
         *recordKind = 0;
         result = ((char (*)(void* tok, void* cursor, unsigned primaryWidth, unsigned secondaryWidth))BSScript_ByteCode_Argument_ReadBitStream)(&head, &cursor, widthA, widthB);
-        BSScript_Variable_Assign((u64*)outVariant, &((Struct_1414cf440_topFrame*)this->topFrame)->unk28);
-        char* cachedRef = ((Struct_1414cf440_topFrame*)this->topFrame)->unk18;  // src: GUESS (medium) cached reference
+        BSScript_Variable_Assign((u64*)outVariant, &((Struct_1414cf440_topFrame*)this->topFrame)->self);
+        char* cachedRef = ((Struct_1414cf440_topFrame*)this->topFrame)->typeInfo;  // src: GUESS (medium) cached reference
         char* oldRef = *outRef;  // src: GUESS (medium) reference being replaced
         if (cachedRef != oldRef) {
             if (cachedRef)
@@ -1403,7 +1403,7 @@ unsigned char BSScript__Internal__CodeTasklet::GetFunctionCallInfo_cf440(unsigne
             Tok elemTok;  // src: GUESS (medium) per-element token
             tok_zero(elemTok);
             result = ((char (*)(void* tok, void* cursor, unsigned primaryWidth, unsigned secondaryWidth))BSScript_ByteCode_Argument_ReadBitStream)(&elemTok, &cursor, widthA, widthB) &&
-                     ((char (*)(BSScript__Internal__CodeTasklet* tasklet, void* tok, void* out))BSScript_Internal_CodeTasklet_ConvertArgument)(this, &elemTok, ((Struct_1414cf440_elemArray*)elemArray)->unk08 + 0x10ull * i);
+                     ((char (*)(BSScript__Internal__CodeTasklet* tasklet, void* tok, void* out))BSScript_Internal_CodeTasklet_ConvertArgument)(this, &elemTok, ((Struct_1414cf440_elemArray*)elemArray)->elements + 0x10ull * i);
             tok_release(elemTok);
             ++i;
         } while (result);
@@ -1423,20 +1423,20 @@ unsigned long long BSScript__Internal__CodeTasklet::ExecuteNextOpcode(unsigned l
     unsigned long long skipCount = 0;  // src: GUESS (medium) (repeat count of skipped steps)
     unsigned skipIdx = 0;  // src: GUESS (medium) (loop counter for skipped steps)
     unsigned fnRel = *(unsigned*)bitStream - *(unsigned*)&this->instructionDataStart;  // src: GUESS (low) (function-relative index)
-    unsigned fnOff = ((Struct_1414cfb10_bitStream*)bitStream)->unk08 + fnRel * 8;  // src: GUESS (low) (byte offset of instruction)
+    unsigned fnOff = ((Struct_1414cfb10_bitStream*)bitStream)->bitOffset + fnRel * 8;  // src: GUESS (low) (byte offset of instruction)
     if (fnOff >= this->instructionDataBitCount) {
         BSScript_FormatError_9ab10((Struct_14149e920*)(*(long long*)&this->stack), "Instruction pointer went beyond the end of the function after returning from a function call.", 2, serrorText, 0x400u);
         BSScript_ErrorLogger_PostError_99d90((char*)this->errorLogger, serrorText, 2u);
         return 0;
     }
-    unsigned long long bitPos = *(unsigned long long*)&((Struct_1414cfb10_bitStream*)bitStream)->unk08;  // src: GUESS (medium) (current bit offset in word)
+    unsigned long long bitPos = *(unsigned long long*)&((Struct_1414cfb10_bitStream*)bitStream)->bitOffset;  // src: GUESS (medium) (current bit offset in word)
     BSScriptBitStreamCursor* bufPtr = (BSScriptBitStreamCursor*)bitStream[0];  // src: GUESS (medium) (current 64-bit word)
     unsigned long long nextBitPos = bitPos + 6;  // src: GUESS (medium) (bit position after 6-bit field)
     unsigned long long bitWindow = bufPtr->data >> bitPos;  // src: GUESS (medium) (bit window spanning up to two words)
     if (nextBitPos > 0x40)
         bitWindow += bufPtr->bitOffset << (0x40 - bitPos);
     unsigned opcode = (unsigned)bitWindow & 0x3f;  // src: GUESS (medium) (6-bit opcode)
-    *(unsigned long long*)&((Struct_1414cfb10_bitStream*)bitStream)->unk08 = nextBitPos & 0x3f;
+    *(unsigned long long*)&((Struct_1414cfb10_bitStream*)bitStream)->bitOffset = nextBitPos & 0x3f;
     bitStream[0] = (unsigned long long)((unsigned long long*)bufPtr + (nextBitPos >> 6));
     opBuf[0] = 0;
     *(unsigned long long*)&opBuf[1] = 0;
@@ -1898,15 +1898,15 @@ unsigned long long BSScript__Internal__CodeTasklet::HandleJump(void* akArgStream
     // reader+0x3c holds the bit count to read from the stream
     unsigned long long bitCount = reader->jumpBitCount;  // src: GUESS (medium)
     unsigned long long bitOffset = akArgStream->bitOffset;  // src: GUESS (medium)
-    Struct_1414d2c90_words* words = (Struct_1414d2c90_words*)akArgStream->unk00;  // src: GUESS (medium)
+    Struct_1414d2c90_words* words = (Struct_1414d2c90_words*)akArgStream->words;  // src: GUESS (medium)
     u64 endBit = bitOffset + bitCount;  // src: GUESS (medium)
-    unsigned long long value = words->unk00 >> bitOffset;  // src: GUESS (medium)
+    unsigned long long value = words->lowWord >> bitOffset;  // src: GUESS (medium)
     // the read spans two 64-bit words when it crosses a word boundary
     if (endBit > 0x40)
-        value += words->unk08 << (unsigned char)(0x40 - bitOffset);
+        value += words->highWord << (unsigned char)(0x40 - bitOffset);
     // advance the cursor: bit position within the word, and word pointer
     akArgStream->bitOffset = endBit & 0x3f;
-    akArgStream->unk00 = (unsigned long long*)words + (endBit >> 6);
+    akArgStream->words = (unsigned long long*)words + (endBit >> 6);
     unsigned long long base = reader->instructionDataStart;  // src: GUESS (medium)
     unsigned long long masked = value & ((1ULL << bitCount) - 1);  // src: GUESS (medium)
     unsigned long long tmp[2];  // src: GUESS (low)

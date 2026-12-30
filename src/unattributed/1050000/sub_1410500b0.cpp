@@ -16,7 +16,7 @@ namespace {
 // Struct_1410500b0_ref: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_1410500b0_ref {
     unsigned char _pad_0[0x18];
-    void* unk18;  // 18
+    void* owner;  // 18  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_1410500b0_ref) == 0x20, "Struct_1410500b0_ref layout");
 }
@@ -51,7 +51,7 @@ __forceinline unsigned FindIdx(Arr* arr /* src: GUESS (high) */, void* target /*
 
 extern "C" bool sub_1410500b0(Struct_1410500b0_self* self, Struct_1410500b0_ref* ref /* src: GUESS (high) */) {
     if (!ref) return false;
-    char* owner = (char*)ref->unk18;  // src: GUESS (medium)
+    char* owner = (char*)ref->owner;  // src: GUESS (medium)
     if (!owner) return false;
     // Only owners with state bits 0x30 set take part in removal.
     if (!(owner[0x28] & 0x30)) return false;

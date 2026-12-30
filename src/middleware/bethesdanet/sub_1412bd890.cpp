@@ -8,10 +8,10 @@
 namespace {
 // Struct_1412bd890_v4: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_1412bd890_v4 {
-    void* unk00;                        // 00
-    unsigned int unk08;                 // 08
+    void* providers;                        // 00  src: GUESS (medium)
+    unsigned int capacity;                 // 08  src: GUESS (medium)
     unsigned char _pad_C[0x4];
-    unsigned char unk10[0x8];  // 10  src: SHAPE (embedded object: address only)
+    unsigned char providerCount[0x8];  // 10  src: SHAPE (embedded object: address only); name src: GUESS (medium)
 };
 static_assert(sizeof(Struct_1412bd890_v4) == 0x18, "Struct_1412bd890_v4 layout");
 }
@@ -49,8 +49,8 @@ extern "C" void* sub_1412bd890(void** owner /* src: GUESS (medium) */) {
         Functor f;
         f.vt = BSTArrayAllocatorFunctor_BSTArrayHeapAllocator_vftable;
         f.p = providers;
-        unsigned slotIndex = BSTArrayBase_AddUninitialized((unsigned*)&providers->unk10, (IAllocatorFunctor*)&f, providers->unk08, 8);
-        void** data = (void**)providers->unk00;
+        unsigned slotIndex = BSTArrayBase_AddUninitialized((unsigned*)&providers->providerCount, (IAllocatorFunctor*)&f, providers->capacity, 8);
+        void** data = (void**)providers->providers;
         data[slotIndex] = newProvider;
         return data;
     }

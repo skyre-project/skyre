@@ -16,15 +16,15 @@ static_assert(offsetof(Struct_140e16360_text, chars) == 0xC, "Struct_140e16360_t
 // The hash entry this function compares; src: SHAPE (unk<offset>, known prefix, class not known)
 struct Struct_140e16360_entry {
     unsigned char _pad_0[0x10];
-    unsigned long long unk10;           // 10  compared as a whole
+    unsigned long long owner;           // 10  compared as a whole  src: GUESS (low)
     unsigned long long name;            // 18  name string pointer, low 2 bits are tag bits  // src: GUESS (confidence: medium) (masked and read as a string node)
-    unsigned int unk20;                 // 20  compared as a dword
+    unsigned int flags;                 // 20  compared as a dword  src: GUESS (low)
     unsigned char _pad_24[0x4];
 };
 static_assert(sizeof(Struct_140e16360_entry) == 0x28, "Struct_140e16360_entry layout");
-static_assert(offsetof(Struct_140e16360_entry, unk10) == 0x10, "Struct_140e16360_entry unk10");
+static_assert(offsetof(Struct_140e16360_entry, owner) == 0x10, "Struct_140e16360_entry unk10");
 static_assert(offsetof(Struct_140e16360_entry, name) == 0x18, "Struct_140e16360_entry name");
-static_assert(offsetof(Struct_140e16360_entry, unk20) == 0x20, "Struct_140e16360_entry unk20");
+static_assert(offsetof(Struct_140e16360_entry, flags) == 0x20, "Struct_140e16360_entry unk20");
 
 // The pair the caller passes: the key and the entry to compare with; src: SHAPE (class not known)
 struct Struct_140e16360_pair {
@@ -56,5 +56,5 @@ extern "C" bool sub_140e16360(unsigned long long key /* src: GUESS (high) */, St
         ++a;
     } while (c);
 
-    return diff == 0 && entry->unk10 == other->unk10 && entry->unk20 == other->unk20;
+    return diff == 0 && entry->owner == other->owner && entry->flags == other->flags;
 }

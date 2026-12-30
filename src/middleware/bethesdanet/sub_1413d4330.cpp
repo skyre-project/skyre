@@ -11,7 +11,7 @@ namespace {
 // Struct_1413d4330_param_1: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_1413d4330_param_1 {
     unsigned char _pad_0[0x217F8];
-    long long unk217F8;  // 217F8
+    long long maskedFieldCount;  // 217F8  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_1413d4330_param_1) == 0x21800, "Struct_1413d4330_param_1 layout");
 }
@@ -71,13 +71,13 @@ extern "C" void sub_1413d4330(Struct_1413d4330_param_1* self /* src: GUESS (medi
     w.d0[0] = 0;
     FixedString_Assign_OrWarn_d4bc0(&w, src);
 
-    unsigned long long idx = (unsigned long long)self->unk217F8 + 1;
+    unsigned long long idx = (unsigned long long)self->maskedFieldCount + 1;
     if (idx < 0xb) {
         Struct_1413d4330_slot* slot = (Struct_1413d4330_slot*)((long long)self + 0x217d0 + idx * 0x30);
         slot->length = 0;
         slot->inlineText = 0;
         FixedString_Append_79590((long long)slot, w.d0, w.d8);
-        self->unk217F8 = self->unk217F8 + 1;
+        self->maskedFieldCount = self->maskedFieldCount + 1;
     }
 
     if (s.a8 != 0 && g_bnet_ModDetails_dtor_pItem != 0 && g_bnet_ModDetails_dtor_ptr != 0)

@@ -24,7 +24,7 @@ namespace {
 // Struct_140c5ec50_owner: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_140c5ec50_owner {
     unsigned char _pad_0[0x78];
-    unsigned char unk78[0x8];  // 78  src: SHAPE (embedded object: address only)
+    unsigned char internedStrings[0x8];  // 78  src: SHAPE (embedded object: address only); name src: GUESS (medium)
 };
 static_assert(sizeof(Struct_140c5ec50_owner) == 0x80, "Struct_140c5ec50_owner layout");
 }
@@ -42,10 +42,10 @@ long long StructArrayImplementation::_findOrAdd(void* key /* src: GUESS (medium)
     void* intern;  // src: GUESS (medium)
     if (key) {
         Struct_140c5ec50_owner* owner = (Struct_140c5ec50_owner*)((Struct_140c5ec50_unk10*)(((Struct_140c5ec50_unk20*)this->elementClass)->unk10))->unk10;  // src: GUESS (medium)
-        intern = hkCachedHashMap_getWithDefault(&owner->unk78, key, 0);
+        intern = hkCachedHashMap_getWithDefault(&owner->internedStrings, key, 0);
         if (!intern) {
             intern = hkString_strDup_a5e80(key);
-            hkCachedHashMap_insert_b5b10(&owner->unk78, (const char*)intern, intern);
+            hkCachedHashMap_insert_b5b10(&owner->internedStrings, (const char*)intern, intern);
         }
     } else {
         intern = 0;

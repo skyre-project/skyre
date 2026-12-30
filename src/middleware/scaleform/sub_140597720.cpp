@@ -5,7 +5,7 @@
 namespace {
 // Struct_140597720_DAT_143210ed0_el: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_140597720_DAT_143210ed0_el {
-    unsigned char unk00[0x8];  // 00  src: SHAPE (embedded object: address only)
+    unsigned char request[0x8];  // 00  src: SHAPE (embedded object: address only); name src: GUESS (medium)
     unsigned char _pad_8[0x28];
 };
 static_assert(sizeof(Struct_140597720_DAT_143210ed0_el) == 0x30, "Struct_140597720_DAT_143210ed0_el layout");
@@ -15,7 +15,7 @@ namespace {
 // Struct_140597720_e: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
 struct Struct_140597720_e {
     unsigned char _pad_0[0x10];
-    long long unk10;  // 10
+    long long requestHandle;  // 10  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_140597720_e) == 0x18, "Struct_140597720_e layout");
 }
@@ -31,10 +31,10 @@ extern "C" void* DAT_1432049c0;
 extern "C" void sub_140597720() {
     unsigned int n = g_MissingContent_CancelAndClear_BSTArrayBase;
     for (size_t i = 0; i < n; i++) {
-        Struct_140597720_e* e = (Struct_140597720_e*)((Struct_140597720_DAT_143210ed0_el*)g_pArrayElem)[i].unk00;
-        if (e->unk10 != -1LL) {
-            BNETRequester_CancelRequest(g_pRequester, e->unk10);
-            e->unk10 = -1LL;
+        Struct_140597720_e* e = (Struct_140597720_e*)((Struct_140597720_DAT_143210ed0_el*)g_pArrayElem)[i].request;
+        if (e->requestHandle != -1LL) {
+            BNETRequester_CancelRequest(g_pRequester, e->requestHandle);
+            e->requestHandle = -1LL;
             n = g_MissingContent_CancelAndClear_BSTArrayBase;
         }
     }

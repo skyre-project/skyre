@@ -33,7 +33,7 @@ namespace {
 // Struct_140265dd0_ref: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_140265dd0_ref {
     unsigned char _pad_0[0x150];
-    void* unk150;  // 150
+    void* weaponSource;  // 150  src: GUESS (low)
     unsigned char _pad_158[0x8];
     void* unk160;  // 160
 };
@@ -59,7 +59,7 @@ struct Opaque_140266630_a4;
 namespace {
 // Struct_140265dd0_refSlot150: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_140265dd0_refSlot150 {
-    void* unk00;  // 00
+    void* baseObject;  // 00  src: GUESS (low)
 };
 static_assert(sizeof(Struct_140265dd0_refSlot150) == 0x8, "Struct_140265dd0_refSlot150 layout");
 }
@@ -294,7 +294,7 @@ namespace {
 // Struct_1402660b0_p: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_1402660b0_p {
     unsigned char _pad_0[0x30];
-    unsigned int unk30;  // 30
+    unsigned int collisionIdx;  // 30  src: GUESS (low) (field of BGSCollisionLayer)
     unsigned char _pad_34[0x4];
 };
 static_assert(sizeof(Struct_1402660b0_p) == 0x38, "Struct_1402660b0_p layout");
@@ -303,9 +303,9 @@ namespace {
 // Struct_1402660b0_self: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
 struct Struct_1402660b0_self {
     unsigned char _pad_0[0x80];
-    unsigned int unk80;  // 80
+    unsigned int typeFlags;  // 80  src: GUESS (medium)
     unsigned char _pad_84[0x7C];
-    unsigned long long unk100;  // 100
+    unsigned long long collisionLayer;  // 100  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_1402660b0_self) == 0x108, "Struct_1402660b0_self layout");
 }
@@ -504,9 +504,9 @@ NiAVObject* BGSProjectile::Clone3D(TESObjectREFR* ref__p /* src: GUESS (high) */
     // Flag test on this's 0x80 word gates reuse of an existing 3D object for this ref.
     if ((*(uint32_t*)&this->data_80.flags & 0x7F0000) != 0x40000 ||
         (result = this->TESBoundObject::Clone3D((char*)ref, 0)) == nullptr) {
-        Struct_140265dd0_refSlot150* refSlot150 = (Struct_140265dd0_refSlot150*)*(void***)&((Struct_140265dd0_ref*)ref)->unk150;  // src: GUESS (low)
-        if (refSlot150 && refSlot150->unk00) {
-            TESObject* obj = (TESObject*)refSlot150->unk00;  // src: GUESS (low)
+        Struct_140265dd0_refSlot150* refSlot150 = (Struct_140265dd0_refSlot150*)*(void***)&((Struct_140265dd0_ref*)ref)->weaponSource;  // src: GUESS (low)
+        if (refSlot150 && refSlot150->baseObject) {
+            TESObject* obj = (TESObject*)refSlot150->baseObject;  // src: GUESS (low)
             NiAVObject* clone = (NiAVObject*)obj->LoadGraphics(0);  // src: GUESS (low)
             CloneDesc desc;
             if (clone)
@@ -752,11 +752,11 @@ unsigned int BGSProjectile::GetProjectileRefFormType() {
 unsigned int BGSProjectile::GetCollisionLayer() {
     SKD_FN(1402660b0);
     const Struct_1402660b0_self* self = (const Struct_1402660b0_self*)this;
-    const Struct_1402660b0_p* p = (Struct_1402660b0_p*)self->unk100;
+    const Struct_1402660b0_p* p = (Struct_1402660b0_p*)self->collisionLayer;
     if (p)
-        return p->unk30;
+        return p->collisionIdx;
 
-    unsigned int v = ((const unsigned int)self->unk80 >> 16) & 0x7F;
+    unsigned int v = ((const unsigned int)self->typeFlags >> 16) & 0x7F;
     if (v == 0x10)
         return 0x26;
     if (v == 0x40)

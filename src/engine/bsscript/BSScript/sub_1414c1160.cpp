@@ -23,7 +23,7 @@ struct Struct_1414c1160_self {
     unsigned char _pad_98[0x10];
     void* stackCallbackSaveInterface;  // A8
     unsigned char _pad_B0[0x9278];
-    unsigned char unk9328[0x1];  // 9328 only its address is used: extent unknown
+    unsigned char stackTable[0x1];  // 9328 only its address is used: extent unknown  src: GUESS (low)
 };
 static_assert(sizeof(Struct_1414c1160_self) == 0x9330, "Struct_1414c1160_self layout");
 }
@@ -46,7 +46,7 @@ extern "C" long long sub_1414c1160(Struct_1414c1160_self* self_arg /* src: GUESS
     blk.owner = self;
     blk.fieldA8 = self->stackCallbackSaveInterface;
     blk.ok = 1;
-    BSScript_Internal_WriteStacksFunctor_call(&self->unk9328, &blk);
+    BSScript_Internal_WriteStacksFunctor_call(&self->stackTable, &blk);
     // report failure through the object's vtable slot 0x18
     if (!blk.ok)
         (*(void (**)(void*, const char*, int))(self->unk00)->unk18)(self, str_UnableToWriteStacksToSaveGame, 2);

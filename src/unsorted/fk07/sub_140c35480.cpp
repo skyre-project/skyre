@@ -7,25 +7,25 @@ namespace {
 // Struct_140c35480_p: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
 struct Struct_140c35480_p {
     unsigned char _pad_0[0x18];
-    int unk18;  // 18
+    int type;  // 18  src: GUESS (medium)
     unsigned char _pad_1C[0x4];
-    unsigned char unk20;  // 20
+    unsigned char subType;  // 20  src: GUESS (low)
     unsigned char _pad_21[0xF];
-    void* unk30;  // 30
+    void* containedShape;  // 30  src: GUESS (low)
     unsigned char _pad_38[0x20];
-    void* unk58;  // 58
+    void* childShape;  // 58  src: GUESS (low)
 };
 static_assert(sizeof(Struct_140c35480_p) == 0x60, "Struct_140c35480_p layout");
 }
 
 extern "C" void* sub_140c35480(Struct_140c32100* entryHolder /* src: GUESS (low) */) {
     Struct_140c35480_p* p = (Struct_140c35480_p*)entryHolder->shape;
-    int t = p->unk18;
+    int t = p->type;
     if (t == 8) {
-        if (p->unk20 == 1)
-            return p->unk30;
+        if (p->subType == 1)
+            return p->containedShape;
     } else if (t == 10) {
-        return p->unk58;
+        return p->childShape;
     }
     return 0;
 }

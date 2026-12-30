@@ -7,10 +7,10 @@ namespace {
 // Struct_1412b81a0_a1: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_1412b81a0_a1 {
     unsigned char _pad_0[0x8];
-    long long unk08;                    // 08
-    unsigned int unk10;                 // 10
+    long long requestId;                    // 08  src: GUESS (medium)
+    unsigned int status;                 // 10  src: GUESS (medium)
     unsigned char _pad_14[0x4];
-    void* unk18;  // 18
+    void* entries;  // 18  src: GUESS (medium)
     unsigned char _pad_20[0x8];
     unsigned int count;  // 28  src: GUESS (low)
     unsigned char _pad_2C[0x4];
@@ -73,14 +73,14 @@ struct AllocFunctor : IAllocatorFunctor {
 }  // namespace
 
 extern "C" uint32_t sub_1412b81a0(Struct_1412b81a0_a1* source /* src: GUESS (medium) */, DstArray* dest /* src: GUESS (medium) */) {
-    if ((int64_t)source->unk08 != -1) {
+    if ((int64_t)source->requestId != -1) {
         return 0x2F;
     }
 
     if (source->count > 0) {
         uint32_t count = source->count;
         if (count != 0) {
-            SrcItem* cur = (SrcItem*)source->unk18;
+            SrcItem* cur = (SrcItem*)source->entries;
             SrcItem* end = cur + count;
             for (; cur != end; ++cur) {
                 uint32_t idx;
@@ -107,5 +107,5 @@ extern "C" uint32_t sub_1412b81a0(Struct_1412b81a0_a1* source /* src: GUESS (med
         }
     }
 
-    return source->unk10;
+    return source->status;
 }

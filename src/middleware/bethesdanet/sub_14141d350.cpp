@@ -6,8 +6,8 @@ namespace {
 // Struct_14141d350_a1: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_14141d350_a1 {
     unsigned char _pad_0[0x8];
-    void* unk08;                        // 08
-    unsigned char unk10[0x8];           // 10  src: SHAPE (embedded object: address only)
+    void* resource;                        // 08  src: GUESS (medium)
+    unsigned char deleter[0x8];           // 10  src: SHAPE (embedded object: address only); name src: GUESS (medium)
 };
 static_assert(sizeof(Struct_14141d350_a1) == 0x18, "Struct_14141d350_a1 layout");
 }
@@ -15,12 +15,12 @@ typedef void* (*sub_14141d350_fn)(void*);
 extern "C" void* sub_14141d350(Struct_14141d350_a1* self /* src: GUESS (high) */) {
     void* r;
     try {
-        sub_14141d350_fn f = *(sub_14141d350_fn*)&self->unk10;
+        sub_14141d350_fn f = *(sub_14141d350_fn*)&self->deleter;
         if (f) {
-            r = f(self->unk08);
-            self->unk08 = 0;
+            r = f(self->resource);
+            self->resource = 0;
         } else {
-            self->unk08 = 0;
+            self->resource = 0;
             r = (void*)f;
         }
     } catch (...) {

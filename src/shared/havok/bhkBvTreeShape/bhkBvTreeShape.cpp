@@ -19,7 +19,7 @@ namespace {
 // Struct_14108a0e0_context: the fields this code uses; src: SHAPE (1 accesses, class not known)
 struct Struct_14108a0e0_context {
     unsigned char _pad_0[0x10];
-    long long unk10;  // 10
+    long long referencedObject;  // 10  src: GUESS (medium)
 };
 }
 
@@ -91,7 +91,7 @@ namespace {
 // Struct_14108a0e0_info: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_14108a0e0_info {
     unsigned char _pad_0[0x8];
-    long long unk08;  // 08
+    long long childShape;  // 08  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_14108a0e0_info) == 0x10, "Struct_14108a0e0_info layout");
 }
@@ -224,12 +224,12 @@ __int64 bhkBvTreeShape::CopyMembers(bhkMoppBvTreeShape* moppShape /* src: GUESS 
     SKD_FN(14108a0e0);
     char outFlag;  // src: GUESS (low)
     Struct_14108a0e0_info* info = (Struct_14108a0e0_info*)this->CreateCinfo((bool*)&outFlag);  // src: GUESS (low)
-    Struct_14108a0e0_child* child = (Struct_14108a0e0_child*)info->unk08;  // src: GUESS (low)
+    Struct_14108a0e0_child* child = (Struct_14108a0e0_child*)info->childShape;  // src: GUESS (low)
     if (child) {
         bhkShape* grandChild = (bhkShape*)child->grandChild;  // src: GUESS (low)
         if (grandChild) {
             if (!((unsigned char (*)(__int64, __int64))(*(bhkShape_vtbl**)grandChild)->CanShare)((__int64)grandChild, context)) {
-                info->unk08 = ((Struct_14108a0e0_context*)(grandChild->CreateClone((void*)context)))->unk10;
+                info->childShape = ((Struct_14108a0e0_context*)(grandChild->CreateClone((void*)context)))->referencedObject;
             }
         }
     }

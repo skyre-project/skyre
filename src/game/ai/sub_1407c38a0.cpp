@@ -11,10 +11,10 @@ namespace {
 // Struct_1407c38a0_self: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_1407c38a0_self {
     unsigned char _pad_0[0x18];
-    unsigned char unk18[0x18];          // 18  src: SHAPE (embedded object: address only)
-    unsigned char unk30[0x18];          // 30  src: SHAPE (embedded object: address only)
-    unsigned char unk48[0x8];           // 48  src: SHAPE (embedded object: address only)
-    char unk50;                         // 50
+    unsigned char pendingAdds[0x18];          // 18  src: SHAPE (embedded object: address only); name src: GUESS (medium)
+    unsigned char pendingRemoves[0x18];          // 30  src: SHAPE (embedded object: address only); name src: GUESS (medium)
+    unsigned char lock[0x8];           // 48  src: SHAPE (embedded object: address only); name src: GUESS (medium)
+    char isIterating;                         // 50  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_1407c38a0_self) == 0x51, "Struct_1407c38a0_self layout");
 }
@@ -72,17 +72,17 @@ __forceinline void EraseOne(Arr* c /* src: GUESS (medium) */, unsigned idx /* sr
 }
 extern "C" void sub_1407c38a0(Struct_1407c38a0_self* self, BSTEventSink* listener /* src: GUESS (medium) */) {
     if (!listener) return;
-    LockGuard g((char*)&self->unk48);  // src: GUESS (medium)
-    if (self->unk50) {
+    LockGuard g((char*)&self->lock);  // src: GUESS (medium)
+    if (self->isIterating) {
         // iterating: defer removal to the pending-remove list
-        Arr* pendingRemove = (Arr*)&self->unk30;  // src: GUESS (medium)
+        Arr* pendingRemove = (Arr*)&self->pendingRemoves;  // src: GUESS (medium)
         if (Find(pendingRemove, listener) == 0xFFFFFFFFu) BSTArray_BSTEventSink_Trespass_Event_BSTArrayHeapAllocator_Add(pendingRemove, &listener);
     } else {
         unsigned idx = Find((Arr*)self, listener);  // src: GUESS (medium)
         if (idx != 0xFFFFFFFFu) BSTArray_RemoveFast_c3840(self, idx, 1);
     }
     // drop any pending-add entry for this listener
-    Arr* pendingAdd = (Arr*)&self->unk18;  // src: GUESS (medium)
+    Arr* pendingAdd = (Arr*)&self->pendingAdds;  // src: GUESS (medium)
     unsigned idx = Find(pendingAdd, listener);  // src: GUESS (medium)
     if (idx != 0xFFFFFFFFu) EraseOne(pendingAdd, idx);
 }

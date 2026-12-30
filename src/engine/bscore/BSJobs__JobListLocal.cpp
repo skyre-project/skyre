@@ -22,14 +22,14 @@ namespace {
 // Struct_140ebbc60_entry: the fields this code uses; src: SHAPE (confidence: low, one object only because its slots are read by fixed numbers; 2 accesses, class not known)
 struct Struct_140ebbc60_entry {
     unsigned char _pad_0[0x8];
-    void* unk08;  // 08
+    void* jobParam;  // 08  src: GUESS (low)
 };
 }
 namespace {
 // Struct_140ebc170_entry: the fields this code uses; src: SHAPE (class not known)
 struct Struct_140ebc170_entry {
-    void* unk00;                        // 00
-    void* unk08;                        // 08
+    void* jobFunction;                        // 00  src: GUESS (medium)
+    void* jobArgument;                        // 08  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_140ebc170_entry) == 0x10, "Struct_140ebc170_entry layout");
 }
@@ -42,7 +42,7 @@ static_assert(sizeof(Struct_140ebc170_entry) == 0x10, "Struct_140ebc170_entry la
 namespace {
 // Struct_140ebbc60_unk00_el: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_140ebbc60_unk00_el {
-    unsigned char unk00[0x8];  // 00  src: SHAPE (embedded object: address only)
+    unsigned char jobFunction[0x8];  // 00  src: SHAPE (embedded object: address only); name src: GUESS (low)
     unsigned char _pad_8[0x8];
 };
 static_assert(sizeof(Struct_140ebbc60_unk00_el) == 0x10, "Struct_140ebbc60_unk00_el layout");
@@ -147,15 +147,15 @@ static_assert(sizeof(Struct_140ebbe30_sibling) == 0xCC, "Struct_140ebbe30_siblin
 namespace {
 // Struct_140ebbe30_event: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_140ebbe30_event {
-    void* unk00;  // 00
+    void* eventHandle;  // 00  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_140ebbe30_event) == 0x8, "Struct_140ebbe30_event layout");
 }
 namespace {
 // Struct_140ebbe30_marker: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
 struct Struct_140ebbe30_marker {
-    void* unk00;                        // 00
-    void* unk08;                        // 08
+    void* jobFunction;                        // 00  src: GUESS (medium)
+    void* jobArgument;                        // 08  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_140ebbe30_marker) == 0x10, "Struct_140ebbe30_marker layout");
 }
@@ -204,9 +204,9 @@ void BSJobs__JobListLocal::InsertSyncPoint(int mode) {
             if ((self->flags >> 2) & 1) {
                 Functor allocFunctor(vtbl_1417e16e8, (char*)self);  // src: GUESS (medium) allocator for the entry array
                 unsigned entryIdx = BSTArrayBase_AddUninitialized(&self->jobs.size, &allocFunctor, self->jobs.capacity, 0x10);  // src: GUESS (medium) new entry slot
-                void** entry = (void**)((Struct_140ebbc60_unk00_el*)self->jobs.data)[entryIdx].unk00;  // src: GUESS (medium) slot pointer
+                void** entry = (void**)((Struct_140ebbc60_unk00_el*)self->jobs.data)[entryIdx].jobFunction;  // src: GUESS (medium) slot pointer
                 entry[0] = (void*)EmptyFunction_bdea0;
-                ((Struct_140ebbc60_entry*)entry)->unk08 = BSJobs_JobListLocal_JOB_SYNCHRONIZE;
+                ((Struct_140ebbc60_entry*)entry)->jobParam = BSJobs_JobListLocal_JOB_SYNCHRONIZE;
                 self->flags &= ~4u;
                 allocFunctor.vt = vtbl_1417e16e8;
                 allocFunctor.arr = &self->stalledJobCountsBuffer;
@@ -226,9 +226,9 @@ void BSJobs__JobListLocal::InsertSyncPoint(int mode) {
             allocFunctor.vt = vtbl_1417e16e8;
             allocFunctor.arr = self;
             unsigned entryIdx = BSTArrayBase_AddUninitialized(&self->jobs.size, &allocFunctor, self->jobs.capacity, 0x10);  // src: GUESS (medium) new entry slot
-            void** entry = (void**)((Struct_140ebbc60_unk00_el*)self->jobs.data)[entryIdx].unk00;  // src: GUESS (medium) slot pointer
+            void** entry = (void**)((Struct_140ebbc60_unk00_el*)self->jobs.data)[entryIdx].jobFunction;  // src: GUESS (medium) slot pointer
             entry[0] = (void*)EmptyFunction_bdea0;
-            ((Struct_140ebbc60_entry*)entry)->unk08 = BSJobs_JobListLocal_JOB_SIGNAL;
+            ((Struct_140ebbc60_entry*)entry)->jobParam = BSJobs_JobListLocal_JOB_SIGNAL;
             self->flags |= 4;
         }
     }
@@ -285,7 +285,7 @@ unsigned BSJobs__JobListLocal::RunJobsInternal(unsigned unused2 /* src: GUESS (h
     LABEL_10:
         if (entryIndex == expectedHead &&
             _InterlockedCompareExchange64((volatile long long*)&self->currentJob, expectedHead + 1, expectedHead) == cursor[5]) {
-            (*(FunctionPointer<void(void*)>*)&((Struct_140ebc170_entry*)self->jobs)[cursor[4]].unk00)(((Struct_140ebc170_entry*)self->jobs)[cursor[4]].unk08);
+            (*(FunctionPointer<void(void*)>*)&((Struct_140ebc170_entry*)self->jobs)[cursor[4]].jobFunction)(((Struct_140ebc170_entry*)self->jobs)[cursor[4]].jobArgument);
             lastRun = runsLeft-- == 1;
             done |= lastRun;
             result |= 1u;
@@ -474,8 +474,8 @@ void BSJobs__JobListLocal::Kick(void* sibling__p, char wait /* src: GUESS (mediu
                 Functor_140ebbe30 markerFunctor(vtbl_1417e16e8, (char*)self);  // src: GUESS (low)
                 unsigned markerIndex = BSTArrayBase_AddUninitialized(&self->jobCount, &markerFunctor, self->unk08, 0x10);  // src: GUESS (medium)
                 Struct_140ebbe30_marker* marker = &((Struct_140ebbe30_marker*)self->jobs)[(unsigned long long)markerIndex];  // src: GUESS (medium)
-                marker->unk00 = (void*)EmptyFunction_bdea0;
-                marker->unk08 = BSJobs_JobListLocal_JOB_LIST_DONE;
+                marker->jobFunction = (void*)EmptyFunction_bdea0;
+                marker->jobArgument = BSJobs_JobListLocal_JOB_LIST_DONE;
             }
             self->statusFlags |= 8;
         }
@@ -505,7 +505,7 @@ void BSJobs__JobListLocal::Kick(void* sibling__p, char wait /* src: GUESS (mediu
     } else {
         Struct_140ebbe30_event* event = (Struct_140ebbe30_event*)*(void***)&self->eventFlag;  // src: GUESS (medium)
         if (!event) return;
-        SetEvent(event->unk00);
+        SetEvent(event->eventHandle);
     }
 }
 

@@ -7,7 +7,7 @@ namespace {
 // Struct_140891df0_otherRef: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_140891df0_otherRef {
     char* unk00;                        // 00
-    int unk08;                          // 08
+    int refCount;                          // 08  src: GUESS (medium)
     unsigned char _pad_C[0x4];
 };
 static_assert(sizeof(Struct_140891df0_otherRef) == 0x10, "Struct_140891df0_otherRef layout");
@@ -19,7 +19,7 @@ struct Struct_140891df0_self {
     void* otherRef;                        // 00  src: GUESS (low)
     void* unk08;                        // 08
     unsigned char _pad_10[0x18];
-    unsigned char unk28[0x1];  // 28 only its address is used: extent unknown
+    unsigned char goalPolicy[0x1];  // 28 only its address is used: extent unknown  src: GUESS (low)
 };
 static_assert(sizeof(Struct_140891df0_self) == 0x30, "Struct_140891df0_self layout");
 }
@@ -27,7 +27,7 @@ static_assert(sizeof(Struct_140891df0_self) == 0x30, "Struct_140891df0_self layo
 extern "C" void CombatPathingGoalPolicyFindAttackLocation_dtor(void* p);  // 140891cd0
 
 extern "C" void sub_140891df0(Struct_140891df0_self* self /* src: GUESS (high) */) {
-    CombatPathingGoalPolicyFindAttackLocation_dtor(&self->unk28);
+    CombatPathingGoalPolicyFindAttackLocation_dtor(&self->goalPolicy);
     NiRefObject* refObj = (NiRefObject*)self->unk08;  // src: GUESS (medium)
     if (refObj) {
         long prevCount = _InterlockedExchangeAdd((volatile long*)&refObj->_refCount, -1);  // src: GUESS (high)
@@ -36,7 +36,7 @@ extern "C" void sub_140891df0(Struct_140891df0_self* self /* src: GUESS (high) *
     }
     Struct_140891df0_otherRef* otherRef = (Struct_140891df0_otherRef*)self->otherRef;  // src: GUESS (medium)
     if (otherRef) {
-        long prevCount = _InterlockedExchangeAdd((volatile long*)&otherRef->unk08, -1);  // src: GUESS (high)
+        long prevCount = _InterlockedExchangeAdd((volatile long*)&otherRef->refCount, -1);  // src: GUESS (high)
         if (prevCount == 1)
             ((PolymorphicObject*)otherRef)->DeletingDtor(1);  // last reference: destroy via slot 0
     }

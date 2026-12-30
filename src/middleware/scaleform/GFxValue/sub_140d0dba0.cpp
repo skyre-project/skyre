@@ -9,7 +9,7 @@ namespace {
 // Struct_140d0dba0_result: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_140d0dba0_result {
     unsigned char _pad_0[0x10];
-    int unk10;  // 10
+    int refCount;  // 10  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_140d0dba0_result) == 0x14, "Struct_140d0dba0_result layout");
 }
@@ -18,7 +18,7 @@ namespace {
 // Struct_140d0dba0_v10: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_140d0dba0_v10 {
     unsigned char _pad_0[0x10];
-    int unk10;  // 10
+    int refCount;  // 10  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_140d0dba0_v10) == 0x14, "Struct_140d0dba0_v10 layout");
 }
@@ -27,7 +27,7 @@ namespace {
 // Struct_140d0dba0_v9: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_140d0dba0_v9 {
     unsigned char _pad_0[0x10];
-    int unk10;  // 10
+    int refCount;  // 10  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_140d0dba0_v9) == 0x14, "Struct_140d0dba0_v9 layout");
 }
@@ -53,14 +53,14 @@ extern "C" long long sub_140d0dba0(GASValue* self, GASEnvironment* environment, 
     Struct_140d0dba0_v10* joinedNode;
     GASValue_ToStringImpl((char*)self, (long long*)&leftNode, (long long)environment, -1, 0);
     GASString_plus_08f30((long long*)&leftNode, (long long*)&joinedNode, text);
-    if (--leftNode->unk10 == 0)
+    if (--leftNode->refCount == 0)
         GASStringNode_ReleaseNode((Obj*)leftNode);
     GASValue_DropRefs(self);
     Struct_140d0dba0_result* result = (Struct_140d0dba0_result*)joinedNode;
     self->T = 5;
     self->payload = result;
-    ++result->unk10;
-    if (--joinedNode->unk10 == 0)
+    ++result->refCount;
+    if (--joinedNode->refCount == 0)
         return ((long long (*)(Obj*))GASStringNode_ReleaseNode)((Obj*)joinedNode);
     return (long long)result;
 }

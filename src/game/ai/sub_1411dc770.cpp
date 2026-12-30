@@ -6,9 +6,9 @@ namespace {
 struct Struct_1411dc770_rec {
     int flags;  // 00  src: GUESS (low)
     unsigned char _pad_4[0x4];
-    void* unk08;  // 08
+    void* nodes;  // 08  src: GUESS (medium)
     unsigned char _pad_10[0x68];
-    unsigned char unk78[0x8];  // 78  src: SHAPE (embedded object: address only)
+    unsigned char nodeCount[0x8];  // 78  src: SHAPE (embedded object: address only); name src: GUESS (medium)
 };
 static_assert(sizeof(Struct_1411dc770_rec) == 0x80, "Struct_1411dc770_rec layout");
 }
@@ -30,12 +30,12 @@ struct TeardownGuard {
 
 extern "C" void sub_1411dc770(Struct_1411dc770_rec* rec /* src: GUESS (high) */) {
     int flags = rec->flags;  // src: GUESS (medium) (sign bit selects inline vs heap buffer)
-    void* data = &rec->unk08;  // src: GUESS (medium) (inline buffer at +8 unless flag set)
+    void* data = &rec->nodes;  // src: GUESS (medium) (inline buffer at +8 unless flag set)
     if (flags >= 0)
-        data = rec->unk08;
-    unsigned* count = (unsigned*)&rec->unk78;  // src: GUESS (medium) (element count)
+        data = rec->nodes;
+    unsigned* count = (unsigned*)&rec->nodeCount;  // src: GUESS (medium) (element count)
     if (data) {
-        char* elem = (char*)&rec->unk08;  // src: GUESS (medium) (current 0x38-byte element)
+        char* elem = (char*)&rec->nodes;  // src: GUESS (medium) (current 0x38-byte element)
         if (flags >= 0)
             elem = *(char**)elem;
         // guard clears the count and runs the cleanup even on early exit

@@ -9,7 +9,7 @@ namespace {
 struct Struct_14088ebe0_oldObj {
     long unk00;  // 00
     unsigned char _pad_4[0x4];
-    int unk08;  // 08
+    int refCount;  // 08  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_14088ebe0_oldObj) == 0xC, "Struct_14088ebe0_oldObj layout");
 }
@@ -24,7 +24,7 @@ extern "C" void* sub_14088ebe0(volatile long** slot /* src: GUESS (medium) */, B
             _InterlockedIncrement((volatile long*)&newObj->_refCount);
         *slot = (volatile long*)newObj;
         if (oldObj) {
-            long oldRefCount = _InterlockedExchangeAdd((volatile long*)&oldObj->unk08, -1);  // src: GUESS (high)
+            long oldRefCount = _InterlockedExchangeAdd((volatile long*)&oldObj->refCount, -1);  // src: GUESS (high)
             newObj = (CombatProjectileAimController*)(unsigned long long)(unsigned long)oldRefCount;
             if (oldRefCount == 1)
                 return ((void* (*)(volatile long*))(*(const NiRefObject_vtbl**)&oldObj->unk00)->DeleteThis)(&oldObj->unk00);

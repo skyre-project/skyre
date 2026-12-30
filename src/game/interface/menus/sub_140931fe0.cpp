@@ -7,7 +7,7 @@ namespace {
 // Struct_140931fe0_entry: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_140931fe0_entry {
     unsigned char _pad_0[0x18];
-    unsigned int unk18;  // 18
+    unsigned int isHandled;  // 18  src: GUESS (low)
     unsigned char _pad_1C[0x4];
 };
 static_assert(sizeof(Struct_140931fe0_entry) == 0x20, "Struct_140931fe0_entry layout");
@@ -17,11 +17,11 @@ namespace {
 // Struct_140931fe0_self: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
 struct Struct_140931fe0_self {
     unsigned char _pad_0[0x10];
-    long long unk10;  // 10
+    long long entries;  // 10  src: GUESS (medium)
     unsigned char _pad_18[0x8];
-    unsigned int unk20;  // 20
+    unsigned int entryCount;  // 20  src: GUESS (medium)
     unsigned char _pad_24[0x4];
-    unsigned char unk28[0x18];          // 28
+    unsigned char pendingEntries[0x18];          // 28  src: GUESS (low)
     unsigned int retval;                 // 40  src: GUESS (low)
     unsigned char _pad_44[0x4];
 };
@@ -34,16 +34,16 @@ extern "C" long long BSTArray_AppendPointer_2e490(void* p, void* q);  // 14062e4
 
 extern "C" long long sub_140931fe0(Struct_140931fe0_self* self /* src: GUESS (medium) */, char doPreStep /* src: GUESS (medium) */) {
     long long retval = self->retval;  // src: GUESS (medium)
-    if ((unsigned int)retval < self->unk20) {
+    if ((unsigned int)retval < self->entryCount) {
         if (doPreStep) {
             // Pre-step: fetch a handle and post it before the slot is cleared.
             void* handle = InputEvent_QUserEvent_7eed0();  // src: GUESS (medium)
             UIMessageQueue_CreateAndAddHUDMessage(handle);
             retval = self->retval;
         }
-        Struct_140931fe0_entry* entry = (Struct_140931fe0_entry*)(self->unk10 + 0x20LL * (unsigned int)retval);  // src: GUESS (medium)
-        if (!entry->unk18)
-            retval = BSTArray_AppendPointer_2e490(&self->unk28, entry);  // src: GUESS (low)
+        Struct_140931fe0_entry* entry = (Struct_140931fe0_entry*)(self->entries + 0x20LL * (unsigned int)retval);  // src: GUESS (medium)
+        if (!entry->isHandled)
+            retval = BSTArray_AppendPointer_2e490(&self->pendingEntries, entry);  // src: GUESS (low)
         self->retval = 0xFFFFFFFFu;
     }
     return retval;  // src: GUESS (low)

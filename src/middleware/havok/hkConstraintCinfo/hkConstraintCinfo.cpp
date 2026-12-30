@@ -8,7 +8,7 @@ namespace {
 // Struct_141091250_parent: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_141091250_parent {
     unsigned char _pad_0[0x8];
-    void* unk08;  // 08
+    void* constraintData;  // 08  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_141091250_parent) == 0x10, "Struct_141091250_parent layout");
 }
@@ -30,13 +30,13 @@ void hkConstraintCinfo::SetData(hkpConstraintData* newChild /* src: GUESS (mediu
     SKD_FN(141091250);
     TagScope g(0x32);
     // detach the old child first so its back-link is cleared before it is released
-    if (((Struct_141091250_parent*)this)->unk08 != nullptr) {
-        (((hkpConstraintData*)(((Struct_141091250_parent*)this)->unk08)))->userData = 0;
-        hkReferencedObject_RemoveReference((hkReferencedObject*)(((Struct_141091250_parent*)this)->unk08));
+    if (((Struct_141091250_parent*)this)->constraintData != nullptr) {
+        (((hkpConstraintData*)(((Struct_141091250_parent*)this)->constraintData)))->userData = 0;
+        hkReferencedObject_RemoveReference((hkReferencedObject*)(((Struct_141091250_parent*)this)->constraintData));
     }
     if (newChild != nullptr) {
         newChild->AddReference();
         newChild->userData = (uint64_t)this;
     }
-    (((Struct_141091250_parent*)this)->unk08) = newChild;
+    (((Struct_141091250_parent*)this)->constraintData) = newChild;
 }

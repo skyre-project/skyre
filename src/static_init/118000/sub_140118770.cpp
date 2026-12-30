@@ -7,7 +7,7 @@ namespace {
 // Struct_140118770_a1: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_140118770_a1 {
     unsigned char _pad_0[0x8];
-    char* unk08;                        // 08
+    char* last;                        // 08  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_140118770_a1) == 0x10, "Struct_140118770_a1 layout");
 }
@@ -15,7 +15,7 @@ static_assert(sizeof(Struct_140118770_a1) == 0x10, "Struct_140118770_a1 layout")
 namespace {
 // Struct_140118770_v3: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_140118770_v3 {
-    unsigned long long unk00;           // 00
+    unsigned long long text;           // 00  src: GUESS (medium)
     unsigned int unk08;                 // 08
     unsigned char _pad_C[0x4];
 };
@@ -26,12 +26,12 @@ extern "C" bool BSString_Set_0d710(BSStr* self, const char* src, unsigned reserv
 extern "C" char DAT_141b58020[];
 
 extern "C" bool sub_140118770(Struct_140118770_a1* array /* src: GUESS (medium) */, const char** source /* src: GUESS (medium) */) {
-  Struct_140118770_v3* unk08 = (Struct_140118770_v3*)array->unk08;
-  unk08->unk00 = 0;
+  Struct_140118770_v3* unk08 = (Struct_140118770_v3*)array->last;
+  unk08->text = 0;
   unk08->unk08 = 0;
   const char* chars = *source;
   const char* text = chars ? chars : (const char*)str_Empty_19;
   bool r = BSString_Set_0d710((BSStr*)unk08, text, 0);
-  *(unsigned long long*)&array->unk08 += 0x10;
+  *(unsigned long long*)&array->last += 0x10;
   return r;
 }

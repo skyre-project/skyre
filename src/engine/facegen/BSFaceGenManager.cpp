@@ -332,7 +332,7 @@ namespace {
 // Struct_1404337a0_p: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_1404337a0_p {
     unsigned char _pad_0[0x8];
-    unsigned char unk08[0x8];  // 08  src: SHAPE (embedded object: address only)
+    unsigned char refCount[0x8];  // 08  src: SHAPE (embedded object: address only); name src: GUESS (medium)
 };
 static_assert(sizeof(Struct_1404337a0_p) == 0x10, "Struct_1404337a0_p layout");
 }
@@ -340,7 +340,7 @@ namespace {
 // Struct_1404337a0_material: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_1404337a0_material {
     unsigned char _pad_0[0x58];
-    void* unk58;  // 58
+    void* normalTexture;  // 58  src: GUESS (low) (field of BSLightingShaderMaterialBase)
 };
 static_assert(sizeof(Struct_1404337a0_material) == 0x60, "Struct_1404337a0_material layout");
 }
@@ -989,8 +989,8 @@ long long BSFaceGenManager::SetHeadPartNormalMap(BGSTextureSet* key /* src: GUES
                 BSShaderMaterial* material = self->material;  // src: GUESS (medium) material owning the cached handle
                 void* oldHandle = ((BSLightingShaderMaterialBase*)material)->normalTexture;  // src: GUESS (medium) previous cached handle
                 if (oldHandle != h.p) {
-                    _InterlockedIncrement((volatile long*)((Struct_1404337a0_p*)h.p)->unk08);
-                    ((Struct_1404337a0_material*)material)->unk58 = h.p;
+                    _InterlockedIncrement((volatile long*)((Struct_1404337a0_p*)h.p)->refCount);
+                    ((Struct_1404337a0_material*)material)->normalTexture = h.p;
                     if (oldHandle) rel_ref(oldHandle);
                 }
                 result = *(unsigned int*)(&self->flags);
@@ -1005,7 +1005,7 @@ long long BSFaceGenManager::SetHeadPartNormalMap(BGSTextureSet* key /* src: GUES
             } else {
                 BSShaderMaterial* material = self->material;  // src: GUESS (medium) material owning the cached handle
                 result = (long long)material;
-                if (!((Struct_1404337a0_material*)material)->unk58)
+                if (!((Struct_1404337a0_material*)material)->normalTexture)
                     result = sub_140434d90(self, g_pNiSourceTexture_12);
             }
         }

@@ -10,7 +10,7 @@ namespace {
 // Struct_141304e40_node: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_141304e40_node {
     unsigned char _pad_0[0x28];
-    unsigned char unk28[0x8];  // 28  src: SHAPE (embedded object: address only)
+    unsigned char sharedEntry[0x8];  // 28  src: SHAPE (embedded object: address only); name src: GUESS (low)
 };
 static_assert(sizeof(Struct_141304e40_node) == 0x30, "Struct_141304e40_node layout");
 }
@@ -80,15 +80,15 @@ extern "C" void sub_141304e40(void** functional /* src: GUESS (medium) */) {
     SP* out = v.e;
     if (node != head) {
         do {
-            SP* val = (SP*)((Struct_141304e40_node*)node)->unk28;
+            SP* val = (SP*)((Struct_141304e40_node*)node)->sharedEntry;
             if (v.cap == out) {
                 std_vector_std_shared_ptr_T_Emplace_reallocate(&v, out, val);
                 out = v.e;
             } else {
                 out->p = 0;
                 out->c = 0;
-                if (((SP*)((Struct_141304e40_node*)node)->unk28)->c)
-                    _InterlockedIncrement(&((SP*)((Struct_141304e40_node*)node)->unk28)->c->use);
+                if (((SP*)((Struct_141304e40_node*)node)->sharedEntry)->c)
+                    _InterlockedIncrement(&((SP*)((Struct_141304e40_node*)node)->sharedEntry)->c->use);
                 out->p = val->p;
                 out->c = val->c;
                 out = v.e + 1;

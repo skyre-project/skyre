@@ -99,8 +99,8 @@ namespace {
 // Struct_14047ff10_held: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_14047ff10_held {
     unsigned char _pad_0[0x20];
-    Struct_14047ff10_unk20* unk20;      // 20
-    unsigned char unk28[0x8];           // 28  src: SHAPE (embedded object: address only)
+    Struct_14047ff10_unk20* handleRefObject;      // 20  src: GUESS (medium)
+    unsigned char refCount[0x8];           // 28  src: SHAPE (embedded object: address only); name src: GUESS (medium)
 };
 static_assert(sizeof(Struct_14047ff10_held) == 0x30, "Struct_14047ff10_held layout");
 }
@@ -356,9 +356,9 @@ long long BGSProcedureSandboxExecState::ForgetTargetAndPickProcedure(Struct_1404
     result = BGSProcedureSandboxExecState_PickProcedure(this, procedureContext, targetActor, 0);
     if (refObj) {
         // Drop the reference; when the count's low bits hit zero, call the object's release slot.
-        result = (unsigned)_InterlockedDecrement((volatile long*)&refObj->unk28);
+        result = (unsigned)_InterlockedDecrement((volatile long*)&refObj->refCount);
         if ((result & 0x3FF) == 0)
-            return ((long long (*)(void*))(*(const NiRefObject_vtbl**)&refObj->unk20)->DeleteThis)(&refObj->unk20);
+            return ((long long (*)(void*))(*(const NiRefObject_vtbl**)&refObj->handleRefObject)->DeleteThis)(&refObj->handleRefObject);
     }
     return result;
 }
@@ -421,8 +421,8 @@ bool BGSProcedureSandboxExecState::ShouldPickNewProcedure(char* actor /* src: GU
             }
         }
         if (spotRef) {
-            if ((_InterlockedDecrement((volatile long*)&spotRef->unk28) & 0x3FF) == 0)
-                ((NiRefObject*)&spotRef->unk20)->DeleteThis();
+            if ((_InterlockedDecrement((volatile long*)&spotRef->refCount) & 0x3FF) == 0)
+                ((NiRefObject*)&spotRef->handleRefObject)->DeleteThis();
         }
     }
     if (dropped || this->reservationWasStolen) {

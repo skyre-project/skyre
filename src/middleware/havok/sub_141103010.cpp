@@ -10,10 +10,10 @@ struct Struct_141103010_a1 {
     unsigned char _pad_0[0x18];
     int type;  // 18  src: GUESS (low)
     unsigned char _pad_1C[0x4];
-    unsigned char unk20;  // 20
+    unsigned char shapeContainer;  // 20  src: GUESS (medium)
     unsigned char _pad_21[0x7];
-    unsigned long long unk28;           // 28
-    void* unk30;                        // 30
+    unsigned long long childShape;           // 28  src: GUESS (medium)
+    void* childInfo;                        // 30  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_141103010_a1) == 0x38, "Struct_141103010_a1 layout");
 }
@@ -34,11 +34,11 @@ extern "C" void sub_141103010(Struct_141103010_a1* leafNode /* src: GUESS (low) 
     uint64_t val;
     if (type == 9) {
         int idx = 0;
-        char* container = (char*)&leafNode->unk20;
+        char* container = (char*)&leafNode->shapeContainer;
         if ((*(int(__fastcall**)(char*))(*(char**)container + 8))(container) > 0) {
             int64_t offset = 0;
             do {
-                uint64_t elem = *(uint64_t*)((char*)leafNode->unk30 + offset);
+                uint64_t elem = *(uint64_t*)((char*)leafNode->childInfo + offset);
                 if (outList->size == (outList->capacityAndFlags & 0x3FFFFFFF)) {
                     hkArrayUtil_reserveMore(hkContainerHeapAllocator_s_alloc, outList, 8);
                 }
@@ -49,9 +49,9 @@ extern "C" void sub_141103010(Struct_141103010_a1* leafNode /* src: GUESS (low) 
         }
         return;
     } else if (type == 11 || type == 12) {
-        val = (uint64_t)leafNode->unk30;
+        val = (uint64_t)leafNode->childInfo;
     } else if (type == 15) {
-        val = leafNode->unk28;
+        val = leafNode->childShape;
     } else {
         return;
     }

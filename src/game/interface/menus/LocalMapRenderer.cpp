@@ -67,8 +67,8 @@ struct Struct_140992f30_self_2 {
     unsigned char _pad_0[0x10];
     unsigned char count[0x30];          // 10  src: SHAPE (embedded object: address only); name src: GUESS (medium)
     unsigned char renderer[0x30260];       // 40  src: SHAPE (embedded object: address only); name src: GUESS (medium)
-    unsigned char unk302A0[0x100];      // 302A0  src: SHAPE (embedded object: address only)
-    unsigned char unk303A0[0x8];        // 303A0  src: SHAPE (embedded object: address only)
+    unsigned char camera[0x100];      // 302A0  src: SHAPE (embedded object: address only); name src: GUESS (medium)
+    unsigned char renderTexture[0x8];        // 303A0  src: SHAPE (embedded object: address only); name src: GUESS (medium)
 };
 static_assert(sizeof(Struct_140992f30_self_2) == 0x303A8, "Struct_140992f30_self_2 layout");
 }
@@ -215,7 +215,7 @@ char* LocalMapRenderer::SetTextureDimensions() {
     self->unk38 = NiPoint2_ZERO;
     self->unk3C = g_PlayerControls_Ctor_float;
     sub_1402482b0((char*)((Struct_140992f30_self_2*)self)->renderer);  // src: GUESS (low)
-    sub_14116f410((char*)((Struct_140992f30_self_2*)self)->unk303A0);  // src: GUESS (low)
+    sub_14116f410((char*)((Struct_140992f30_self_2*)self)->renderTexture);  // src: GUESS (low)
     self->unk303B8 = 0;
     self->unk303C0 = 0;
     self->unk303D0 = 0;
@@ -248,12 +248,12 @@ char* LocalMapRenderer::SetTextureDimensions() {
     }
     MenuControls_RegisterHandler(g_pMenuControls, self->unk303F0);  // src: GUESS (low)
     char** strRef = BSFixedString_ctor_b0f90((char**)&handleSlot, str_LocalMap);  // src: GUESS (low)
-    BSScaleformExternalTexture_SetTextureRenderTarget((char*)((Struct_140992f30_self_2*)self)->unk303A0, strRef, 0x10);  // src: GUESS (low)
+    BSScaleformExternalTexture_SetTextureRenderTarget((char*)((Struct_140992f30_self_2*)self)->renderTexture, strRef, 0x10);  // src: GUESS (low)
     BSFixedString_Release(&handleSlot);  // retail 0x1409930cd: rcx = &handleSlot (rsp+0x58)
-    LocalMapCamera_SetMinFrustum((char*)((Struct_140992f30_self_2*)self)->unk302A0, fMapLocalMinFrustumWidth_MapMenu, fMapLocalMinFrustumWidth_MapMenu * kFloat_0p5625);  // src: GUESS (low)
+    LocalMapCamera_SetMinFrustum((char*)((Struct_140992f30_self_2*)self)->camera, fMapLocalMinFrustumWidth_MapMenu, fMapLocalMinFrustumWidth_MapMenu * kFloat_0p5625);  // src: GUESS (low)
     TES* globals = g_tes;  // src: GUESS (low) - global menu data root
     LoadedAreaBound* mapData = globals->loadedAreaBound;  // src: GUESS (low)
-    LocalMapCamera_SetExtents((char*)((Struct_140992f30_self_2*)self)->unk302A0, (char*)&mapData->loadedBoundsMax, (char*)&mapData->boundsMin);  // src: GUESS (low)
+    LocalMapCamera_SetExtents((char*)((Struct_140992f30_self_2*)self)->camera, (char*)&mapData->loadedBoundsMax, (char*)&mapData->boundsMin);  // src: GUESS (low)
     LocalMapRenderer_SetupFogOfWar((char*)((Struct_140992f30_self_2*)self)->renderer);  // src: GUESS (low)
     return (char*)self;  // src: GUESS (low)
 }

@@ -8,10 +8,10 @@ namespace {
 // field names: those of GFILEFile at the same offsets
 struct Struct_140eaa3a0_p {
     void* __vftable;                        // 00
-    int unk08;                          // 08
+    int refCount;                          // 08  src: GUESS (medium)
     unsigned char _pad_C[0x4];
-    unsigned char unk10[0x18];          // 10  src: SHAPE (embedded object: address only)
-    int unk28;                          // 28
+    unsigned char filePath[0x18];          // 10  src: SHAPE (embedded object: address only); name src: GUESS (medium)
+    int openFlags;                          // 28  src: GUESS (low)
     unsigned char _pad_2C[0x4];
 };
 static_assert(sizeof(Struct_140eaa3a0_p) == 0x30, "Struct_140eaa3a0_p layout");
@@ -25,10 +25,10 @@ extern "C" void GFILEFile_init(void* self);  // 140eaacf0
 extern "C" void* sub_140eaa3a0(Struct_140eaa3a0_p* self, const char* s, int v) {
     Struct_140eaa3a0_p* p = self;
     p->__vftable = GRefCountImplCore_vftable;
-    p->unk08 = 1;
+    p->refCount = 1;
     p->__vftable = GFILEFile_vftable;
-    GString_ctor_fc860((void**)&p->unk10, s);
-    p->unk28 = v;
+    GString_ctor_fc860((void**)&p->filePath, s);
+    p->openFlags = v;
     GFILEFile_init(self);
     return self;
 }

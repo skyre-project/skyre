@@ -20,7 +20,7 @@ namespace {
 // Struct_1404f0a60_record_2: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_1404f0a60_record_2 {
     unsigned char _pad_0[0x8];
-    unsigned char unk08[0x8];  // 08  src: SHAPE (embedded object: address only)
+    unsigned char node[0x8];  // 08  src: SHAPE (embedded object: address only); name src: GUESS (low)
 };
 static_assert(sizeof(Struct_1404f0a60_record_2) == 0x10, "Struct_1404f0a60_record_2 layout");
 }
@@ -29,7 +29,7 @@ namespace {
 // Struct_1404f0a60_record: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_1404f0a60_record {
     unsigned char _pad_0[0x10];
-    void* unk10;  // 10
+    void* next;  // 10  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_1404f0a60_record) == 0x18, "Struct_1404f0a60_record layout");
 }
@@ -86,9 +86,9 @@ void* CombatNavmeshSearchT::ResetState() {
         if (count) {
             do {
                 --count;
-                if (record->unk10) {
-                    ((void (*)(void*, void*))EmptyFunction_ea490)(record, ((Struct_1404f0a60_record_2*)record)->unk08);
-                    record->unk10 = 0;
+                if (record->next) {
+                    ((void (*)(void*, void*))EmptyFunction_ea490)(record, ((Struct_1404f0a60_record_2*)record)->node);
+                    record->next = 0;
                 }
                 ++record;
             } while (count);

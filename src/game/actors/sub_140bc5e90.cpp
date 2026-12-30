@@ -9,7 +9,7 @@ namespace {
 // Struct_140bc5e90_data: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_140bc5e90_data {
     unsigned char _pad_0[0x10];
-    unsigned char unk10[0x8];  // 10  src: SHAPE (embedded object: address only)
+    unsigned char resourceEntry[0x8];  // 10  src: SHAPE (embedded object: address only); name src: GUESS (medium)
 };
 static_assert(sizeof(Struct_140bc5e90_data) == 0x18, "Struct_140bc5e90_data layout");
 }
@@ -18,7 +18,7 @@ namespace {
 // Struct_140bc5e90_entry: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_140bc5e90_entry {
     unsigned char _pad_0[0xC];
-    unsigned char unk0C[0x4];  // 0C  src: SHAPE (embedded object: address only)
+    unsigned char stateAndRefCount[0x4];  // 0C  src: SHAPE (embedded object: address only); name src: GUESS (medium)
 };
 static_assert(sizeof(Struct_140bc5e90_entry) == 0x10, "Struct_140bc5e90_entry layout");
 }
@@ -27,8 +27,8 @@ namespace {
 // Struct_140bc5e90_mgr: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_140bc5e90_mgr {
     unsigned char _pad_0[0x1F8];
-    unsigned char unk1F8[0x30];         // 1F8  src: SHAPE (embedded object: address only)
-    unsigned int unk228;                // 228
+    unsigned char releaseQueue[0x30];         // 1F8  src: SHAPE (embedded object: address only); name src: GUESS (medium)
+    unsigned int queueSelector;                // 228  src: GUESS (low)
 };
 static_assert(sizeof(Struct_140bc5e90_mgr) == 0x22C, "Struct_140bc5e90_mgr layout");
 }
@@ -48,13 +48,13 @@ extern "C" void sub_140bc5e90(clib::BSTArray<void>* holder /* src: GUESS (medium
     try {
         if (holder->data) {
             if (*count) {
-                char* slot = (char*)((Struct_140bc5e90_data*)holder->data)->unk10;  // src: GUESS (medium) (first 0x20-stride entry)
+                char* slot = (char*)((Struct_140bc5e90_data*)holder->data)->resourceEntry;  // src: GUESS (medium) (first 0x20-stride entry)
                 long long remaining = *count;  // src: GUESS (medium) (loop counter)
                 do {
                     Opaque_140bc5e90_entry* entry = (Opaque_140bc5e90_entry*)*(void**)slot;  // src: GUESS (medium) (refcounted object)
                     if (entry) {
                         Struct_140bc5e90_mgr* mgr = (Struct_140bc5e90_mgr*)BSResource_EntryDB_BShkbHkxDB_pInstance;  // src: GUESS (low) (global manager used for release)
-                        volatile long* refCount = (volatile long*)((Struct_140bc5e90_entry*)entry)->unk0C;  // src: GUESS (medium) (refcount at +0xc)
+                        volatile long* refCount = (volatile long*)((Struct_140bc5e90_entry*)entry)->stateAndRefCount;  // src: GUESS (medium) (refcount at +0xc)
                         long observed = *(volatile long*)refCount;  // src: GUESS (medium) (current refcount value)
                         do {
                             for (;;) {
@@ -66,7 +66,7 @@ extern "C" void sub_140bc5e90(clib::BSTArray<void>* holder /* src: GUESS (medium
                             observed = _InterlockedCompareExchange(refCount, 0x40000000, 0x30000001);
                         } while (observed != 0x30000001);
                         // last reference: hand off to AnimationFileManagerSingleton::QueueEntry
-                        BSResource_EntryQueue_Push_c8620(&mgr->unk1F8, entry, mgr->unk228 + 1);
+                        BSResource_EntryQueue_Push_c8620(&mgr->releaseQueue, entry, mgr->queueSelector + 1);
                     }
                 LABEL_9:
                     slot += 0x20;

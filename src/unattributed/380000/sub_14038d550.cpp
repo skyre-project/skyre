@@ -16,7 +16,7 @@ namespace {
 // Struct_14038d550_actorRef: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_14038d550_actorRef {
     unsigned char _pad_0[0x1A];
-    unsigned char unk1A;  // 1A
+    unsigned char formType;  // 1A  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_14038d550_actorRef) == 0x1B, "Struct_14038d550_actorRef layout");
 }
@@ -48,7 +48,7 @@ extern "C" void sub_14038d550(Struct_14038d550_actorRef* actorRef /* src: GUESS 
         return;
 
     float* outValue = *values;  // src: GUESS (medium)
-    if (actorRef && actorRef->unk1A == 0x3E)
+    if (actorRef && actorRef->formType == 0x3E)
         actor = (char*)actorRef;
 
     float scale = form->scale;  // src: GUESS (medium)

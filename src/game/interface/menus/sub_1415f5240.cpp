@@ -6,9 +6,9 @@ namespace {
 // Struct_1415f5240_self: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
 struct Struct_1415f5240_self {
     unsigned char _pad_0[0xA4];
-    int unkA4;  // A4
+    int fontStyle;  // A4  src: GUESS (low)
     unsigned char _pad_A8[0x30];
-    long long unkD8;  // D8
+    long long cachedLayout;  // D8  src: GUESS (low)
 };
 static_assert(sizeof(Struct_1415f5240_self) == 0xE0, "Struct_1415f5240_self layout");
 }
@@ -16,12 +16,12 @@ extern "C" void GRefCountNTSImpl_Release(void*);  // 140cf3270
 
 extern "C" __int64 sub_1415f5240(Struct_1415f5240_self* self /* src: GUESS (high) */) {
     s64 status;  // src: GUESS (low) (uninitialised on the fall-through path, kept as-is)
-    if (self->unkA4) {
-        __int64 heldObject = self->unkD8;  // src: GUESS (medium)
+    if (self->fontStyle) {
+        __int64 heldObject = self->cachedLayout;  // src: GUESS (medium)
         if (heldObject)
             GRefCountNTSImpl_Release((void*)heldObject);
-        self->unkD8 = 0;
-        self->unkA4 = 0;
+        self->cachedLayout = 0;
+        self->fontStyle = 0;
         return 0;
     }
     return status;  // src: GUESS (low)

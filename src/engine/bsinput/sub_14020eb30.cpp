@@ -17,7 +17,7 @@ namespace {
 // Struct_14020eb30_entries: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_14020eb30_entries {
     unsigned char _pad_0[0x10];
-    void* unk10;  // 10
+    void* next;  // 10  src: GUESS (low)
 };
 static_assert(sizeof(Struct_14020eb30_entries) == 0x18, "Struct_14020eb30_entries layout");
 }
@@ -59,9 +59,9 @@ extern "C" void sub_14020eb30(Struct_14020eb30_table* table /* src: GUESS (mediu
         unsigned int remaining = table->uiSize;  // src: GUESS (high)
         while (remaining) {
             --remaining;
-            if (entries->unk10) {
+            if (entries->next) {
                 EmptyFunction_10e80(entries, ((Struct_14020eb30_entries_2*)entries)->unk08);
-                entries->unk10 = 0;
+                entries->next = 0;
                 BSFixedString_Release(entries);
             }
             ++entries;

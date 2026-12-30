@@ -9,12 +9,12 @@ namespace {
 // Struct_140e9f580_self: the fields this function reads from its object (unk<offset>), size is the known prefix; src: SHAPE (class not known)
 struct Struct_140e9f580_self {
     unsigned char _pad_0[0x8];
-    void* unk08;                        // 08  // src: SHAPE (passed on as the first argument)
-    unsigned int unk10;                 // 10  // src: SHAPE (passed on as the second argument)
+    void* glyphCache;                        // 08  // src: SHAPE (passed on as the first argument); name src: GUESS (medium)
+    unsigned int textureIndex;                 // 10  // src: SHAPE (passed on as the second argument); name src: GUESS (medium)
     unsigned char _pad_14[0x4];
 };
-static_assert(offsetof(Struct_140e9f580_self, unk08) == 0x8, "Struct_140e9f580_self.unk08");
-static_assert(offsetof(Struct_140e9f580_self, unk10) == 0x10, "Struct_140e9f580_self.unk10");
+static_assert(offsetof(Struct_140e9f580_self, glyphCache) == 0x8, "Struct_140e9f580_self.unk08");
+static_assert(offsetof(Struct_140e9f580_self, textureIndex) == 0x10, "Struct_140e9f580_self.unk10");
 }
 
 extern "C" long long sub_140e9f580(Struct_140e9f580_self* self /* src: GUESS (medium) */,
@@ -22,8 +22,8 @@ extern "C" long long sub_140e9f580(Struct_140e9f580_self* self /* src: GUESS (me
                                    int mode /* src: GUESS (medium) (1 or 2 selects the call) */) {
     long long result;
     if (mode == 1)
-        return sub_140e9e970(self->unk08, self->unk10, false);
+        return sub_140e9e970(self->glyphCache, self->textureIndex, false);
     if (mode == 2)
-        return sub_140e9e970(self->unk08, self->unk10, true);
+        return sub_140e9e970(self->glyphCache, self->textureIndex, true);
     return result;
 }

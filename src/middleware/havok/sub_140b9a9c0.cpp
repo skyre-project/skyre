@@ -10,7 +10,7 @@ namespace {
 // Struct_140b9a9c0_body_2: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_140b9a9c0_body_2 {
     unsigned char _pad_0[0x150];
-    unsigned char unk150[0x8];  // 150  src: SHAPE (embedded object: address only)
+    unsigned char motion[0x8];  // 150  src: SHAPE (embedded object: address only); name src: GUESS (medium)
 };
 static_assert(sizeof(Struct_140b9a9c0_body_2) == 0x158, "Struct_140b9a9c0_body_2 layout");
 }
@@ -19,9 +19,9 @@ namespace {
 // Struct_140b9a9c0_body: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_140b9a9c0_body {
     unsigned char _pad_0[0x1C0];
-    unsigned char unk1C0[0x20];         // 1C0  src: SHAPE (embedded object: address only)
-    unsigned char unk1E0[0x10];         // 1E0  src: SHAPE (embedded object: address only)
-    unsigned char unk1F0[0x8];          // 1F0  src: SHAPE (embedded object: address only)
+    unsigned char centerOfMass[0x20];         // 1C0  src: SHAPE (embedded object: address only); name src: GUESS (medium)
+    unsigned char rotation[0x10];         // 1E0  src: SHAPE (embedded object: address only); name src: GUESS (medium)
+    unsigned char localCenterOfMass[0x8];          // 1F0  src: SHAPE (embedded object: address only); name src: GUESS (medium)
 };
 static_assert(sizeof(Struct_140b9a9c0_body) == 0x1F8, "Struct_140b9a9c0_body layout");
 }
@@ -56,7 +56,7 @@ extern "C" void sub_140b9a9c0(__m128* nextPos, __m128* nextOrient, float invDt, 
     __m128 dt = _mm_set_ss(invDt);
 
     __m128 q = *nextOrient;
-    __m128 c = *(__m128*)body->unk1F0;
+    __m128 c = *(__m128*)body->localCenterOfMass;
     __m128 qc = _mm_mul_ps(q, c);
     __m128 w = _mm_shuffle_ps(q, q, 0xFF);
     __m128 dot = _mm_add_ss(_mm_shuffle_ps(qc, qc, 0xAA), _mm_add_ss(_mm_shuffle_ps(qc, qc, 0x55), qc));
@@ -67,13 +67,13 @@ extern "C" void sub_140b9a9c0(__m128* nextPos, __m128* nextOrient, float invDt, 
     __m128 s = _mm_add_ps(_mm_mul_ps(_mm_add_ps(_mm_mul_ps(w, w), kVec4_Neg0p5), c), t);
     __m128 rot = _mm_add_ps(cross, s);
     rot = _mm_add_ps(rot, rot);
-    vel = _mm_mul_ps(_mm_sub_ps(_mm_add_ps(rot, *nextPos), *(__m128*)body->unk1C0), _mm_shuffle_ps(dt, dt, 0));
+    vel = _mm_mul_ps(_mm_sub_ps(_mm_add_ps(rot, *nextPos), *(__m128*)body->centerOfMass), _mm_shuffle_ps(dt, dt, 0));
     hkpEntity_Activate(body);
-    char* motion = (char*)((Struct_140b9a9c0_body_2*)body)->unk150;
+    char* motion = (char*)((Struct_140b9a9c0_body_2*)body)->motion;
     (*(void (**)(char*, __m128*))(*(char**)motion + 0x80))(motion, &vel);
 
     q = *nextOrient;
-    __m128 o = *(__m128*)body->unk1E0;
+    __m128 o = *(__m128*)body->rotation;
     __m128 d = _mm_sub_ps(_mm_mul_ps(_mm_shuffle_ps(o, o, 0xC9), _mm_shuffle_ps(q, q, 0xD2)),
                           _mm_mul_ps(_mm_shuffle_ps(o, o, 0xD2), _mm_shuffle_ps(q, q, 0xC9)));
     __m128 ow = _mm_shuffle_ps(o, o, 0xFF);

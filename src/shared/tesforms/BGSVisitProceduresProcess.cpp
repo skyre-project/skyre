@@ -10,7 +10,7 @@ namespace {
 // Struct_1404963e0_self: the fields this code uses; src: SHAPE (1 accesses, class not known)
 struct Struct_1404963e0_self {
     unsigned char _pad_0[0x8];
-    signed char unk08;  // 08
+    signed char isFlagFound;  // 08  src: GUESS (low)
 };
 static_assert(sizeof(Struct_1404963e0_self) == 0x9, "Struct_1404963e0_self layout");
 }
@@ -28,7 +28,7 @@ static_assert(sizeof(Struct_1404963e0_unk00) == 0x20, "Struct_1404963e0_unk00 la
 namespace {
 // Struct_1404963e0_refData: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_1404963e0_refData {
-    Struct_1404963e0_unk00* unk00;  // 00
+    Struct_1404963e0_unk00* package;  // 00  src: GUESS (low)
 };
 static_assert(sizeof(Struct_1404963e0_refData) == 0x8, "Struct_1404963e0_refData layout");
 }
@@ -36,7 +36,7 @@ namespace {
 // Struct_1404963e0_typeRecord: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_1404963e0_typeRecord {
     unsigned char _pad_0[0x24];
-    unsigned int unk24;  // 24
+    unsigned int flags;  // 24  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_1404963e0_typeRecord) == 0x28, "Struct_1404963e0_typeRecord layout");
 }
@@ -56,9 +56,9 @@ BGSVisitProceduresProcess* BGSVisitProceduresProcess::DeletingDtor(unsigned int 
 long long BGSVisitProceduresProcess::Visit_1404963e0(BGSProcedureTyped* visitor /* src: GUESS (low) */, void* refData__p) {
     SKD_FN(1404963e0);
     Struct_1404963e0_refData* refData /* src: GUESS (low) */ = (Struct_1404963e0_refData*)refData__p;
-    Struct_1404963e0_typeRecord* typeRecord = (refData->unk00)->unk18;  // src: GUESS (medium)
+    Struct_1404963e0_typeRecord* typeRecord = (refData->package)->unk18;  // src: GUESS (medium)
     // flag bit 3 at +0x24 marks the record; the caller reads this[8] as a result flag
-    if ((typeRecord->unk24 >> 3) & 1)
-        ((Struct_1404963e0_self*)this)->unk08 = 1;
+    if ((typeRecord->flags >> 3) & 1)
+        ((Struct_1404963e0_self*)this)->isFlagFound = 1;
     return ((long long (*)(void*, void*))(*(const IProcedure_vtbl**)visitor)->Process)(visitor, refData);
 }

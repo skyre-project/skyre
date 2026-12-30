@@ -10,17 +10,17 @@ namespace {
 // Struct_1408da800_owner: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_1408da800_owner {
     unsigned char _pad_0[0x118];
-    void* unk118;  // 118
+    void* goals;  // 118  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_1408da800_owner) == 0x120, "Struct_1408da800_owner layout");
 }
 namespace {
 // Struct_1408da800_job: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
 struct Struct_1408da800_job {
-    void* unk00;                        // 00
-    void* unk08;                        // 08
+    void* request;                        // 00  src: GUESS (medium)
+    void* weights;                        // 08  src: GUESS (medium)
     unsigned char _pad_10[0x8];
-    unsigned int unk18;  // 18
+    unsigned int weightCount;  // 18  src: GUESS (medium)
     unsigned char _pad_1C[0x4];
 };
 static_assert(sizeof(Struct_1408da800_job) == 0x20, "Struct_1408da800_job layout");
@@ -44,10 +44,10 @@ struct Slot6 {
 void CombatPathRequestWeightedMultiGoal::SetupRequest() {
     SKD_FN(1408da800);
     Struct_1408da800_job* job /* src: GUESS (low) */ = (Struct_1408da800_job*)this;
-    Struct_1408da800_owner* owner = (Struct_1408da800_owner*)job->unk00;
-    for (uint32_t i = 0; i < job->unk18; ++i) {  // src: GUESS (high)
-        uint32_t v = (((uint32_t*)job->unk08))[i];  // src: GUESS (medium)
-        char* recs = (char*)owner->unk118;
+    Struct_1408da800_owner* owner = (Struct_1408da800_owner*)job->request;
+    for (uint32_t i = 0; i < job->weightCount; ++i) {  // src: GUESS (high)
+        uint32_t v = (((uint32_t*)job->weights))[i];  // src: GUESS (medium)
+        char* recs = (char*)owner->goals;
         *(uint32_t*)(recs + ((uint64_t)i << 6) + 0x38) = v;
     }
 }

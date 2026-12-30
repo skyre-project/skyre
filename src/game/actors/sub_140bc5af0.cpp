@@ -4,7 +4,7 @@ namespace {
 // Struct_140bc5af0_a0: the fields this code uses; src: SHAPE (confidence: low, one object only because its slots are read by fixed numbers; 2 accesses, class not known)
 struct Struct_140bc5af0_a0 {
     unsigned char _pad_0[0x18];
-    void* unk18;                        // 18
+    void* next;                        // 18  src: GUESS (medium)
     void* unk20;                        // 20
 };
 }
@@ -23,7 +23,7 @@ namespace {
 // Struct_140bc5af0_runB: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_140bc5af0_runB {
     unsigned char _pad_0[0x18];
-    Struct_140bc5af0_runB* unk18;  // 18
+    Struct_140bc5af0_runB* next;  // 18  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_140bc5af0_runB) == 0x20, "Struct_140bc5af0_runB layout");
 }
@@ -56,7 +56,7 @@ extern "C" void** sub_140bc5af0(Opaque_140bc5af0_ctx* ctx /* src: GUESS (low) */
                 int remainA = runWidth;  // src: GUESS (medium) -- nodes still to take from run A
                 int remainB = runWidth;  // src: GUESS (medium) -- nodes still to take from run B
                 do {
-                    runB = runB->unk18;
+                    runB = runB->next;
                     ++lenA;
                     --remainB;
                 } while (remainB && runB);
@@ -75,16 +75,16 @@ extern "C" void** sub_140bc5af0(Opaque_140bc5af0_ctx* ctx /* src: GUESS (low) */
                         break;
                     }
                     if (takeB) {
-                        void*** nextSlot = (void***)&runB->unk18;  // src: GUESS (medium)
+                        void*** nextSlot = (void***)&runB->next;  // src: GUESS (medium)
                         void** picked = (void**)runB;  // src: GUESS (medium)
-                        runB = runB->unk18;
+                        runB = runB->next;
                         --remainA;
                         *tail = picked;
                         tail = nextSlot;
                     } else {
                         void*** nextSlot = (void***)(runA + 3);  // src: GUESS (medium)
                         void** picked = runA;  // src: GUESS (medium)
-                        runA = (void**)((Struct_140bc5af0_a0*)runA)->unk18;
+                        runA = (void**)((Struct_140bc5af0_a0*)runA)->next;
                         --lenA;
                         *tail = picked;
                         tail = nextSlot;

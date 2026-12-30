@@ -9,10 +9,10 @@ namespace {
 // Struct_140ed3110_self: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_140ed3110_self {
     unsigned char _pad_0[0x18];
-    unsigned char unk18[0x18];          // 18  src: SHAPE (embedded object: address only)
-    unsigned char unk30[0x18];          // 30  src: SHAPE (embedded object: address only)
-    unsigned char unk48[0x8];           // 48  src: SHAPE (embedded object: address only)
-    unsigned char unk50[0x8];           // 50  src: SHAPE (embedded object: address only)
+    unsigned char pendingAdds[0x18];          // 18  src: SHAPE (embedded object: address only); name src: GUESS (medium)
+    unsigned char pendingRemoves[0x18];          // 30  src: SHAPE (embedded object: address only); name src: GUESS (medium)
+    unsigned char lock[0x8];           // 48  src: SHAPE (embedded object: address only); name src: GUESS (medium)
+    unsigned char isNotifying[0x8];           // 50  src: SHAPE (embedded object: address only); name src: GUESS (medium)
 };
 static_assert(sizeof(Struct_140ed3110_self) == 0x58, "Struct_140ed3110_self layout");
 }
@@ -20,13 +20,13 @@ static_assert(sizeof(Struct_140ed3110_self) == 0x58, "Struct_140ed3110_self layo
 extern "C" void sub_140ed3110(Struct_140ed3110_self* self, unsigned long long obj /* src: GUESS (medium) (resource object pointer) */) {
     if (!obj) return;
     u64 copy = obj;  // src: GUESS (medium) (address passed to append helper)
-    LockGuard g((char*)&self->unk48);  // src: GUESS (low) (RAII lock on the mgr's mutex)
+    LockGuard g((char*)&self->lock);  // src: GUESS (low) (RAII lock on the mgr's mutex)
     PArr* active;  // src: GUESS (high) (assigned in both mode branches)
     unsigned found;  // src: GUESS (high) (0xFFFFFFFF sentinel for not found)
     unsigned count;  // src: GUESS (high) (array size)
     unsigned i;  // src: GUESS (high) (loop index)
-    if (*(char*)&self->unk50) {
-        active = (PArr*)&self->unk18;
+    if (*(char*)&self->isNotifying) {
+        active = (PArr*)&self->pendingAdds;
         found = 0xFFFFFFFFu;
         count = active->size;
         i = 0;
@@ -60,7 +60,7 @@ extern "C" void sub_140ed3110(Struct_140ed3110_self* self, unsigned long long ob
 add:
     BSTArray_void_Push_d0e30(active, &copy);
 have:
-    PArr* pending = (PArr*)&self->unk30;  // src: GUESS (medium) (pending array at +0x30)
+    PArr* pending = (PArr*)&self->pendingRemoves;  // src: GUESS (medium) (pending array at +0x30)
     found = PArrFind(pending, obj);
     if (found != 0xFFFFFFFFu) PArrRemoveAt(pending, found);
 }

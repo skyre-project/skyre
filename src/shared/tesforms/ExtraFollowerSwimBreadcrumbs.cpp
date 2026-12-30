@@ -11,7 +11,7 @@ namespace {
 // Struct_140187020_next: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_140187020_next {
     unsigned char _pad_0[0x8];
-    unsigned char unk08[0x8];  // 08  src: SHAPE (embedded object: address only)
+    unsigned char nextLink[0x8];  // 08  src: SHAPE (embedded object: address only); name src: GUESS (low)
 };
 static_assert(sizeof(Struct_140187020_next) == 0x10, "Struct_140187020_next layout");
 }
@@ -22,7 +22,7 @@ struct Opaque_140187020_data;
 namespace {
 // Struct_140187020_freeList: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
 struct Struct_140187020_freeList {
-    void* unk00;                        // 00
+    void* breadcrumb;                        // 00  src: GUESS (low)
     void* next;                        // 08  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_140187020_freeList) == 0x10, "Struct_140187020_freeList layout");
@@ -106,13 +106,13 @@ void** ExtraFollowerSwimBreadcrumbs::Destruct() {
     if (freeList) {
         // first pass: release each node's payload (0x24-byte block)
         do {
-            operator_delete_sized(node->unk00, 0x24);
+            operator_delete_sized(node->breadcrumb, 0x24);
             node = (Struct_140187020_freeList*)node->next;
         } while (node);
     }
     // second pass: unlink and release remaining entries (0x10-byte blocks)
     for (next = (Struct_140187020_next*)freeList->next; next; freeList->next = next) {
-        nextLink = (void**)&next->unk08;
+        nextLink = (void**)&next->nextLink;
         next = (Struct_140187020_next*)*nextLink;
         *nextLink = nullptr;
         data = (Opaque_140187020_data*)freeList->next;
@@ -121,7 +121,7 @@ void** ExtraFollowerSwimBreadcrumbs::Destruct() {
             operator_delete_sized(data, 0x10);
         }
     }
-    freeList->unk00 = nullptr;
+    freeList->breadcrumb = nullptr;
     *obj = BSExtraData_vftable;
     return (void**)BSExtraData_vftable;
 }
@@ -138,7 +138,7 @@ ExtraFollowerSwimBreadcrumbs* ExtraFollowerSwimBreadcrumbs::DeletingDtor(unsigne
     if (node != 0) {
         do {
             // free each node's payload (size 0x24)
-            operator_delete_sized(node->unk00, 0x24);
+            operator_delete_sized(node->breadcrumb, 0x24);
             node = (Struct_140187020_freeList*)node->next;
         } while (node);
     }

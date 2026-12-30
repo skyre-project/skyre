@@ -5,7 +5,7 @@ namespace {
 // Struct_141611ae0_self: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_141611ae0_self {
     unsigned char _pad_0[0x68];
-    unsigned char unk68[0x8];  // 68  src: SHAPE (embedded object: address only)
+    unsigned char searchText[0x8];  // 68  src: SHAPE (embedded object: address only); name src: GUESS (low)
 };
 static_assert(sizeof(Struct_141611ae0_self) == 0x70, "Struct_141611ae0_self layout");
 }
@@ -15,7 +15,7 @@ namespace {
 struct Struct_141611ae0_strBuf {
     char* next;  // 00  src: GUESS (medium)
     unsigned char _pad_8[0x8];
-    unsigned long long unk10;           // 10
+    unsigned long long length;           // 10  src: GUESS (medium)
     unsigned long long capacity;           // 18  src: GUESS (low)
     unsigned char _pad_20[0x10];
     unsigned int unk30;  // 30
@@ -34,10 +34,10 @@ extern "C" void SendMarketplaceEvent_c1cc0(unsigned int code, const void* a2, vo
 
 extern "C" char sub_141611ae0(Struct_141611ae0_self* self /* src: GUESS (high) */) {
     SendMarketplaceEvent(0x17);
-    Struct_141611ae0_strBuf* strBuf = (Struct_141611ae0_strBuf*)&self->unk68;  // src: GUESS (medium) std::string at 0x68, kept as raw bytes (not in header)
+    Struct_141611ae0_strBuf* strBuf = (Struct_141611ae0_strBuf*)&self->searchText;  // src: GUESS (medium) std::string at 0x68, kept as raw bytes (not in header)
     strBuf->unk30 = 0;
     unsigned long long capacity = strBuf->capacity;  // src: GUESS (medium)
-    strBuf->unk10 = 0;
+    strBuf->length = 0;
     if (capacity >= 0x10)
         strBuf = (Struct_141611ae0_strBuf*)strBuf->next;  // heap buffer used when capacity exceeds small-string size
     *(char*)strBuf = 0;

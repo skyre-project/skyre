@@ -85,7 +85,7 @@ namespace {
 // Struct_140850cf0_tlsBlock: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_140850cf0_tlsBlock {
     unsigned char _pad_0[0x2A08];
-    int unk2A08;  // 2A08
+    int initThreadEpoch;  // 2A08  src: GUESS (medium)
     unsigned char _pad_2A0C[0x4];
 };
 static_assert(sizeof(Struct_140850cf0_tlsBlock) == 0x2A10, "Struct_140850cf0_tlsBlock layout");
@@ -224,7 +224,7 @@ unsigned int CombatMagicCasterScript::GetObjectType_140850cf0() {
         ModuleTlsBlock** tlsArray = (ModuleTlsBlock**)__readgsqword(0x58);  // src: GUESS (medium)
         Struct_140850cf0_tlsBlock* tlsBlock = (Struct_140850cf0_tlsBlock*)tlsArray[_tls_index];  // src: GUESS (medium)
         // Fast path: cached id is still valid for this thread's generation.
-        if (CombatMagicCasterScript_GetObjectType_50cf0_guard <= tlsBlock->unk2A08)
+        if (CombatMagicCasterScript_GetObjectType_50cf0_guard <= tlsBlock->initThreadEpoch)
             return CombatMagicCasterScript_GetObjectType_50cf0_static_int;
         crt_Init_thread_header(&CombatMagicCasterScript_GetObjectType_50cf0_guard);
         if (CombatMagicCasterScript_GetObjectType_50cf0_guard != -1)

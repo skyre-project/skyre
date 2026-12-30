@@ -22,7 +22,7 @@ namespace {
 // Struct_140b27cd0_dstA: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_140b27cd0_dstA {
     unsigned char _pad_0[0xC];
-    unsigned int unk0C;  // 0C
+    unsigned int w;  // 0C  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_140b27cd0_dstA) == 0x10, "Struct_140b27cd0_dstA layout");
 }
@@ -82,8 +82,8 @@ __int64 hkbHandIkControlsModifierUtils::modifyInternal(void* block__p, void* slo
                     _mm_storeu_ps((float*)dstB, _mm_setzero_ps());
                     _mm_storeu_ps((float*)dstA, _mm_setzero_ps());
                 } else {
-                    dstB->unk0C = 0x3F800000;
-                    dstA->unk0C = 0x3F800000;
+                    dstB->w = 0x3F800000;
+                    dstA->w = 0x3F800000;
                 }
                 *(unsigned int*)((char*)slots->retVal + 16LL * slotA + 0x18) = 0x3F800000;
                 retVal = (__int64)slots->retVal;

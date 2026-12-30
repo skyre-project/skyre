@@ -8,9 +8,9 @@ namespace {
 // Struct_1413bb920_self: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_1413bb920_self {
     unsigned char _pad_0[0x23028];
-    void* unk23028;                     // 23028
-    void* unk23030;                     // 23030
-    void* unk23038;                     // 23038
+    void* callback;                     // 23028  src: GUESS (medium)
+    void* callbackDeleter;                     // 23030  src: GUESS (medium)
+    void* error;                     // 23038  src: GUESS (low)
 };
 static_assert(sizeof(Struct_1413bb920_self) == 0x23040, "Struct_1413bb920_self layout");
 }
@@ -63,11 +63,11 @@ extern "C" void* sub_1413bb920(void* requestObj /* src: GUESS (medium) */, void*
     CALL(bnet_Request_ctor_d39a0(self, 1, arg, 0, 0, 0));
     *(void**)self = bnet_HttpRequest_void_t_vftable;
     CALL(JsonWriter_ctor_ffec0(self + 0x21fb8));
-    ((Struct_1413bb920_self*)self)->unk23028 = ownedSlot[0];
-    ((Struct_1413bb920_self*)self)->unk23030 = ownedSlot[1];
+    ((Struct_1413bb920_self*)self)->callback = ownedSlot[0];
+    ((Struct_1413bb920_self*)self)->callbackDeleter = ownedSlot[1];
     ownedSlot[0] = 0;
     ownedSlot[1] = 0;
-    ((Struct_1413bb920_self*)self)->unk23038 = 0;
+    ((Struct_1413bb920_self*)self)->error = 0;
     CALL(bnet_Request_AddAgentHeader_4a520(self));
     contentType[0] = wstr_ApplicationJson;
     CALL(bnet_Request_AddHeader_49740(self, (void*)wstr_Accept, (void**)contentType));

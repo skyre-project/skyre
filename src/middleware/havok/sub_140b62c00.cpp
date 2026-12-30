@@ -6,7 +6,7 @@ namespace {
 // Struct_140b62c00_i64: the fields this code uses; src: SHAPE (1 accesses, class not known)
 struct Struct_140b62c00_i64 {
     unsigned char _pad_0[0x24];
-    unsigned int unk24;  // 24
+    unsigned int sortKey;  // 24  src: GUESS (medium)
 };
 }
 
@@ -14,7 +14,7 @@ namespace {
 // Struct_140b62c00_curJ: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_140b62c00_curJ {
     unsigned char _pad_0[0x24];
-    unsigned int unk24;  // 24
+    unsigned int sortKey;  // 24  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_140b62c00_curJ) == 0x28, "Struct_140b62c00_curJ layout");
 }
@@ -23,7 +23,7 @@ namespace {
 // Struct_140b62c00_nextElem: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_140b62c00_nextElem {
     unsigned char _pad_0[0x24];
-    unsigned int unk24;  // 24
+    unsigned int sortKey;  // 24  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_140b62c00_nextElem) == 0x28, "Struct_140b62c00_nextElem layout");
 }
@@ -48,15 +48,15 @@ extern "C" void sub_140b62c00(char** details /* src: GUESS (low) */, int startId
         Struct_140b62c00_pivotElem* pivotElem = (Struct_140b62c00_pivotElem*)details[(low + (int)high64) >> 1];
         do {
             uint32_t pivot = pivotElem->pivot;
-            if (*(uint32_t*)&((Struct_140b62c00_i64*)details[i64])->unk24 < pivot) {
+            if (*(uint32_t*)&((Struct_140b62c00_i64*)details[i64])->sortKey < pivot) {
                 Struct_140b62c00_nextElem* nextElem;
                 do {
                     nextElem = (Struct_140b62c00_nextElem*)details[i64 + 1];
                     ++i64;
                     ++i;
-                } while (nextElem->unk24 < pivot);
+                } while (nextElem->sortKey < pivot);
             }
-            for (Struct_140b62c00_curJ* curJ = (Struct_140b62c00_curJ*)details[j64]; pivot < curJ->unk24; --j) {
+            for (Struct_140b62c00_curJ* curJ = (Struct_140b62c00_curJ*)details[j64]; pivot < curJ->sortKey; --j) {
                 curJ = (Struct_140b62c00_curJ*)details[j64 - 1];
                 --j64;
             }

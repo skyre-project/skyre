@@ -14,7 +14,7 @@ namespace {
 // Struct_1407ec1f0_self: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_1407ec1f0_self {
     unsigned char _pad_0[0x128];
-    unsigned int unk128;  // 128
+    unsigned int actorHandle;  // 128  src: GUESS (medium)
     unsigned char _pad_12C[0x7C];
     float unk1A8;  // 1A8
 };
@@ -67,7 +67,7 @@ extern "C" void sub_1407ec1f0(NiAVObject* self /* src: GUESS (medium) */,
     NiAVObject* node = bhkWorldObject_GetAVObject(resolved, 0);  // src: GUESS (medium)
     if (!node)
         return;
-    unsigned handleId = ((Struct_1407ec1f0_self*)self)->unk128;  // src: GUESS (medium)
+    unsigned handleId = ((Struct_1407ec1f0_self*)self)->actorHandle;  // src: GUESS (medium)
     RefGuard guard;  // src: GUESS (low)
     BSPointerHandleManagerInterface_GetSmartPointer_7ed00(&handleId, &guard.p);  // src: GUESS (low)
     if (guard.p) {

@@ -27,7 +27,7 @@ namespace {
 // Struct_1413be280_a1: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_1413be280_a1 {
     unsigned char _pad_0[0x23028];
-    char* unk23028;  // 23028
+    char* callback;  // 23028  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_1413be280_a1) == 0x23030, "Struct_1413be280_a1 layout");
 }
@@ -67,31 +67,31 @@ extern "C" void** sub_1413be280(Struct_1413be280_a1* self /* src: GUESS (medium)
     long long unk1E30 = bnet_ResultFromCoreError(object->httpStatus, object->errorCode, object->errorBody);
     char validFlag = 0;
     if (bnet_HttpResponse_HasError((char*)object)) {
-        char* unk23028 = self->unk23028;
+        char* unk23028 = self->callback;
         unk23028[0x80] = 0;
         unk23028[0x4C0] = 1;
-        ((Struct_1413be280_unk23028*)self->unk23028)->resultCode = unk1E30;
-        char* earlyOperation = self->unk23028;
-        self->unk23028 = 0;
+        ((Struct_1413be280_unk23028*)self->callback)->resultCode = unk1E30;
+        char* earlyOperation = self->callback;
+        self->callback = 0;
         out[0] = earlyOperation;
         out[1] = (void*)bnet_DeleteObject_09e30;
     } else {
         char* json = bnet_HttpResponse_GetJson((char*)object);
         int r = bnet_JsonNode_ReadBool(json, "valid", &validFlag);
-        Struct_1413be280_v11* unk23028 = (Struct_1413be280_v11*)self->unk23028;
+        Struct_1413be280_v11* unk23028 = (Struct_1413be280_v11*)self->callback;
         if (r == 0) {
             unk23028->resultCode = unk1E30;
-            char* resultOperation = self->unk23028;
+            char* resultOperation = self->callback;
             resultOperation[0x80] = validFlag;
             resultOperation[0x4C0] = 1;
-            char* answerOperation = self->unk23028;
-            self->unk23028 = 0;
+            char* answerOperation = self->callback;
+            self->callback = 0;
             out[0] = answerOperation;
             out[1] = (void*)bnet_DeleteObject_09e30;
         } else {
             ((char*)unk23028)[0x80] = 0;
             ((char*)unk23028)[0x4C0] = 1;
-            Struct_1413be280_v12* errorOperation = (Struct_1413be280_v12*)self->unk23028;
+            Struct_1413be280_v12* errorOperation = (Struct_1413be280_v12*)self->callback;
             if (!errorOperation->errorMessageLength) {
                 errorOperation->errorMessageLength = 0;
                 ((char*)errorOperation)[0x2B8] = 0;
@@ -104,9 +104,9 @@ extern "C" void** sub_1413be280(Struct_1413be280_a1* self /* src: GUESS (medium)
                 if (bnet_Logger_GoesToReport(1, g_bnet_LogCategory_BdkInternal))
                     bnet_ReportLog_bdk_internal((void*)1, str_JSONResponseErrorIn_2);
             }
-            ((Struct_1413be280_unk23028*)self->unk23028)->resultCode = 0x1000000010001LL;
-            char* finalOperation = self->unk23028;
-            self->unk23028 = 0;
+            ((Struct_1413be280_unk23028*)self->callback)->resultCode = 0x1000000010001LL;
+            char* finalOperation = self->callback;
+            self->callback = 0;
             out[0] = finalOperation;
             out[1] = (void*)bnet_DeleteObject_09e30;
         }

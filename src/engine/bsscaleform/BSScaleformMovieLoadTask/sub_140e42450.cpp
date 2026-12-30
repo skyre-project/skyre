@@ -12,7 +12,7 @@ struct Opaque_140e42450_aux;
 namespace {
 // Struct_140e42450_arr: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
 struct Struct_140e42450_arr {
-    long long unk00;                    // 00
+    long long chars;                    // 00  src: GUESS (medium)
     long long count;                    // 08  src: GUESS (low)
 };
 static_assert(sizeof(Struct_140e42450_arr) == 0x10, "Struct_140e42450_arr layout");
@@ -22,8 +22,8 @@ namespace {
 // Struct_140e42450_entry: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
 struct Struct_140e42450_entry {
     unsigned long long count;           // 00  src: GUESS (low)
-    long long unk08;                    // 08
-    long long unk10;                    // 10
+    long long runLength;                    // 08  src: GUESS (low)
+    long long format;                    // 10  src: GUESS (low)
 };
 static_assert(sizeof(Struct_140e42450_entry) == 0x18, "Struct_140e42450_entry layout");
 }
@@ -59,13 +59,13 @@ extern "C" GFxTextSpanRecord* sub_140e42450(ScaleformStyledTextBuffer* owner /* 
     if (c.pos < count) {
         long long base;
         if ((long long)c.idx < 0 || (unsigned long long)c.tbl[1] <= c.idx) {
-            base = arr->unk00;
+            base = arr->chars;
         } else {
             Struct_140e42450_entry* entry = (Struct_140e42450_entry*)(c.tbl[0] + c.idx * 0x18);  // src: GUESS (medium) chunk table entry
             count = entry->count;
-            base = arr->unk00;
+            base = arr->chars;
             if (count <= c.pos) {
-                Struct_140e42450* rec = (Struct_140e42450*)GFxTextParagraph_StyledTextRun_Set(&c, base + count * 2, count, entry->unk08, (void*)entry->unk10);  // src: GUESS (medium) resolved record
+                Struct_140e42450* rec = (Struct_140e42450*)GFxTextParagraph_StyledTextRun_Set(&c, base + count * 2, count, entry->runLength, (void*)entry->format);  // src: GUESS (medium) resolved record
                 if ((long long)rec->format != 0) result = (GFxTextSpanRecord*)rec->format;
                 goto done;
             }

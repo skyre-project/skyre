@@ -26,7 +26,7 @@ namespace {
 // Struct_14025f9b0_str0: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_14025f9b0_str0 {
     unsigned char _pad_0[0x10];
-    unsigned char unk10[0x8];  // 10  src: SHAPE (embedded object: address only)
+    unsigned char count[0x8];  // 10  src: SHAPE (embedded object: address only); name src: GUESS (low)
 };
 static_assert(sizeof(Struct_14025f9b0_str0) == 0x18, "Struct_14025f9b0_str0 layout");
 }
@@ -241,7 +241,7 @@ static_assert(sizeof(Struct_14025f180_unk00) == 0x10, "Struct_14025f180_unk00 la
 namespace {
 // Struct_14025f180_node: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
 struct Struct_14025f180_node {
-    Struct_14025f180_unk00* unk00;      // 00
+    Struct_14025f180_unk00* debrisData;      // 00  src: GUESS (medium)
     Struct_14025f180_node* next;       // 08  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_14025f180_node) == 0x10, "Struct_14025f180_node layout");
@@ -367,7 +367,7 @@ void* BGSDebris::AddDebrisData(char flags /* src: GUESS (medium) */, const char*
         rawAlloc->unk08 = 0;
         Struct_14025f9b0_str0* str0 /* src: GUESS (low) */ = (Struct_14025f9b0_str0*)&rawAlloc->unk10;
         BSTArrayHeapAllocator_ctor((char*)str0);
-        BSTArrayBase_ctor((char*)&str0->unk10);
+        BSTArrayBase_ctor((char*)&str0->count);
         BSTArrayHeapAllocator_ctor(rec + 0x28);  // src: GUESS (low)
         BSTArrayBase_ctor(rec + 0x38);  // src: GUESS (low)
     } else {
@@ -504,9 +504,9 @@ void BGSDebris::LoadDebrisModels() {
     Struct_14025f180_node* node = (Struct_14025f180_node*)&this->data;  // src: GUESS (medium)
     if (node) {
         do {
-            if (node->unk00) {
+            if (node->debrisData) {
                 // path string stored at offset 8 of the item
-                char* modelPath = node->unk00->unk08;  // src: GUESS (medium)
+                char* modelPath = node->debrisData->unk08;  // src: GUESS (medium)
                 if (modelPath) {
                     size_t pathLen = -1;  // src: GUESS (medium)
                     do { ++pathLen; } while (modelPath[pathLen]);

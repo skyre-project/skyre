@@ -18,9 +18,9 @@ static_assert(sizeof(Struct_14066dfa0_item) == 0x1A0, "Struct_14066dfa0_item lay
 namespace {
 // Struct_14066dfa0_ctx: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
 struct Struct_14066dfa0_ctx {
-    unsigned long long unk00;           // 00
-    unsigned long long unk08;           // 08
-    char unk10;                         // 10
+    unsigned long long attacker;           // 00  src: GUESS (medium)
+    unsigned long long weapon;           // 08  src: GUESS (low)
+    char isSneakAttack;                         // 10  src: GUESS (medium)
     unsigned char _pad_11[0x7];
 };
 static_assert(sizeof(Struct_14066dfa0_ctx) == 0x18, "Struct_14066dfa0_ctx layout");
@@ -38,12 +38,12 @@ BSEventNotifyControl CriticalHitToMiscStatHandler::ProcessEvent(void* ctx__p) {
     Struct_14066dfa0_ctx* ctx /* src: GUESS (medium) */ = (Struct_14066dfa0_ctx*)ctx__p;
     (void)((void*)self);
     MiscStatManager_Increment(&TESTrackedEvents_strCriticalStrikes, 0);
-    if (ctx->unk10)
+    if (ctx->isSneakAttack)
         MiscStatManager_Increment(&TESTrackedEvents_strSneakAttacks, 0);
-    if (ctx->unk00) {
-        Actor* obj = (Actor*)ctx->unk00;  // src: GUESS (medium)
+    if (ctx->attacker) {
+        Actor* obj = (Actor*)ctx->attacker;  // src: GUESS (medium)
         if (obj->HasPerkEntries(0x12)) {
-            Struct_14066dfa0_item* item = (Struct_14066dfa0_item*)ctx->unk08;  // src: GUESS (low)
+            Struct_14066dfa0_item* item = (Struct_14066dfa0_item*)ctx->weapon;  // src: GUESS (low)
             if (item) {
                 unsigned char level = item->level;  // src: GUESS (low)
                 if (level <= 4u || level == 8)

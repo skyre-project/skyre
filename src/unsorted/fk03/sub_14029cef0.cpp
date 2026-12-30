@@ -24,13 +24,13 @@ static_assert(sizeof(Struct_14029cef0_p) == 0x10, "Struct_14029cef0_p layout");
 namespace {
 // Struct_14029cef0_a1: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_14029cef0_a1 {
-    Struct_14029cef0_unk00_el* unk00;  // 00
+    Struct_14029cef0_unk00_el* entries;  // 00  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_14029cef0_a1) == 0x8, "Struct_14029cef0_a1 layout");
 }
 
 extern "C" void* sub_14029cef0(Struct_14029cef0_a1* table /* src: GUESS (medium) */, unsigned int index /* src: GUESS (medium) */, unsigned int entries /* src: GUESS (medium) */) {
-    Struct_14029cef0_p* p = (Struct_14029cef0_p*)(table->unk00)[index].unk00;
+    Struct_14029cef0_p* p = (Struct_14029cef0_p*)(table->entries)[index].unk00;
     if (entries) {
         size_t count = entries;
         do {

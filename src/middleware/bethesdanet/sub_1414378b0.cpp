@@ -9,7 +9,7 @@ namespace {
 struct Struct_1414378b0_self {
     char* unk00;  // 00
     unsigned char _pad_8[0x21FB0];
-    unsigned char unk21FB8[0x8];  // 21FB8  src: SHAPE (embedded object: address only)
+    unsigned char jsonWriter[0x8];  // 21FB8  src: SHAPE (embedded object: address only); name src: GUESS (medium)
 };
 static_assert(sizeof(Struct_1414378b0_self) == 0x21FC0, "Struct_1414378b0_self layout");
 }
@@ -51,13 +51,13 @@ extern "C" void* sub_1414378b0(void* object /* src: GUESS (low) */, long long* s
     bnet_Request_AddMaskedField_d4330((long long)self, "password");
     unsigned long long key = bnet_UserRegistry_FindKey(*session);
     sub_1413d70e0((char*)self, key);
-    JsonWriter_BeginObject((char*)&self->unk21FB8);
-    JsonWriter_WriteTextMember(&self->unk21FB8, "username", account);
-    JsonWriter_WriteTextMember(&self->unk21FB8, "password", secret);
+    JsonWriter_BeginObject((char*)&self->jsonWriter);
+    JsonWriter_WriteTextMember(&self->jsonWriter, "username", account);
+    JsonWriter_WriteTextMember(&self->jsonWriter, "password", secret);
     unsigned int baseLanguage = bnet_User_GetBaseLanguage_Locked(*session);
     void* languageName = ((void* (*)(unsigned int))bnet_GetLanguageTag_Thunk)(baseLanguage);
-    JsonWriter_WriteTextMember(&self->unk21FB8, "language", languageName);
-    JsonWriter_EndObject((Q*)&self->unk21FB8);
+    JsonWriter_WriteTextMember(&self->jsonWriter, "language", languageName);
+    JsonWriter_EndObject((Q*)&self->jsonWriter);
     RcRelease g;
     g.p = (volatile long*)session[1];
     return object;

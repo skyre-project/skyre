@@ -5,7 +5,7 @@ namespace {
 // Struct_140ee8770_self: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_140ee8770_self {
     unsigned char _pad_0[0x298];
-    void* unk298;  // 298
+    void* inStream;  // 298  src: GUESS (low)
 };
 static_assert(sizeof(Struct_140ee8770_self) == 0x2A0, "Struct_140ee8770_self layout");
 }
@@ -14,16 +14,16 @@ namespace {
 // Struct_140ee8770_owner: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
 struct Struct_140ee8770_owner {
     unsigned char _pad_0[0x8];
-    int unk08;  // 08
+    int currentPosition;  // 08  src: GUESS (medium)
     unsigned char _pad_C[0x4];
-    void* unk10;  // 10
+    void* readFn;  // 10  src: GUESS (low)
 };
 static_assert(sizeof(Struct_140ee8770_owner) == 0x18, "Struct_140ee8770_owner layout");
 }
 extern "C" int sub_140ee8770(Struct_140ee8770_self* self /* src: GUESS (high) */, long long arg /* src: GUESS (low) */) {
-    Struct_140ee8770_owner* owner = (Struct_140ee8770_owner*)self->unk298;  // src: GUESS (medium)
+    Struct_140ee8770_owner* owner = (Struct_140ee8770_owner*)self->inStream;  // src: GUESS (medium)
     int value = 4;  // src: GUESS (low)
-    int result = (((int (*)(void*, long long, int, int*, int))owner->unk10))(owner, arg, 4, &value, 1);  // src: GUESS (high)
-    owner->unk08 += result;
+    int result = (((int (*)(void*, long long, int, int*, int))owner->readFn))(owner, arg, 4, &value, 1);  // src: GUESS (high)
+    owner->currentPosition += result;
     return result;
 }

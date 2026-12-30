@@ -21,7 +21,7 @@ namespace {
 // Struct_140e06d70_v2: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_140e06d70_v2 {
     unsigned char _pad_0[0x38];
-    unsigned int unk38;  // 38
+    unsigned int count;  // 38  src: GUESS (low)
 };
 static_assert(sizeof(Struct_140e06d70_v2) == 0x3C, "Struct_140e06d70_v2 layout");
 }
@@ -92,7 +92,7 @@ void GFxDrawingContext::PackPath() {
     Struct_140e06d70* object /* src: GUESS (low) */ = (Struct_140e06d70*)this;
     Struct_140e06d70_v1* unk10 = (Struct_140e06d70_v1*)object->unk10;
     Struct_140e06d70_v2* unk18 = (Struct_140e06d70_v2*)&object->pathPacker;
-    if (unk18->unk38 != 0)
+    if (unk18->count != 0)
         GFxPathPacker_Pack(unk18, &unk10->unk40, &unk10->unk58);
 }
 

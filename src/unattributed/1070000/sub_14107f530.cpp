@@ -4,7 +4,7 @@ namespace {
 // Struct_14107f530_a1_el: the fields this code uses; src: SHAPE (5 accesses, class not known)
 struct Struct_14107f530_a1_el {
     unsigned char unk00[0x10];          // 00
-    float unk10;                        // 10
+    float sortKey;                        // 10  src: GUESS (medium)
     unsigned char _pad_14[0x4C];        // 14
 };
 }
@@ -44,13 +44,13 @@ extern "C" void sub_14107f530(char* arr /* src: GUESS (medium) */, int lo /* src
         s64 j = hi;  // src: GUESS (medium)  right scan index
         int lowIndex = lo;  // src: GUESS (medium)  32-bit mirror of i
         int highIndex = hi;  // src: GUESS (medium)  32-bit mirror of j
-        float pivot = ((Struct_14107f530_a1_el*)arr)[((long long)(lo + hi) >> 1)].unk10;  // src: GUESS (medium)  middle record's key
+        float pivot = ((Struct_14107f530_a1_el*)arr)[((long long)(lo + hi) >> 1)].sortKey;  // src: GUESS (medium)  middle record's key
         do {
-            while (pivot > ((Struct_14107f530_a1_el*)arr)[i].unk10) {
+            while (pivot > ((Struct_14107f530_a1_el*)arr)[i].sortKey) {
                 ++i;
                 ++lowIndex;
             }
-            while (pivot < ((Struct_14107f530_a1_el*)arr)[j].unk10) {
+            while (pivot < ((Struct_14107f530_a1_el*)arr)[j].sortKey) {
                 --j;
                 --highIndex;
             }

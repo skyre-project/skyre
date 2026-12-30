@@ -6,7 +6,7 @@ namespace {
 // Struct_140d93f80_inner: the sub-object reached through +0x180; src: SHAPE (only the field this function reads)
 struct Struct_140d93f80_inner {
     unsigned char _pad_0[0x7C];
-    unsigned int unk7C;  // 7C
+    unsigned int backgroundColor;  // 7C  src: GUESS (low)
 };
 static_assert(sizeof(Struct_140d93f80_inner) == 0x80, "Struct_140d93f80_inner layout");
 
@@ -20,14 +20,14 @@ static_assert(sizeof(Struct_140d93f80_outer) == 0x188, "Struct_140d93f80_outer l
 // Struct_140d93f80_self: the argument; src: SHAPE (only the pointer this function reads)
 struct Struct_140d93f80_self {
     unsigned char _pad_0[0x118];
-    Struct_140d93f80_outer* unk118;  // 118
+    Struct_140d93f80_outer* documentView;  // 118  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_140d93f80_self) == 0x120, "Struct_140d93f80_self layout");
 }
 
 extern "C" long long sub_140d93f80(Struct_140d93f80_self* self /* src: GUESS (confidence: low) (only field access, no type known) */) {
-    Struct_140d93f80_inner* inner = self->unk118->unk180;
+    Struct_140d93f80_inner* inner = self->documentView->unk180;
     if (inner)
-        return inner->unk7C;
+        return inner->backgroundColor;
     return 0xFFFFFFFFLL;
 }

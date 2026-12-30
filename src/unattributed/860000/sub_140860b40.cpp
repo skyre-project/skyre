@@ -5,7 +5,7 @@ namespace {
 // Struct_140860b40_handleSlot: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_140860b40_handleSlot {
     unsigned char _pad_0[0x10];
-    unsigned char unk10[0x8];  // 10  src: SHAPE (embedded object: address only)
+    unsigned char count[0x8];  // 10  src: SHAPE (embedded object: address only); name src: GUESS (medium)
 };
 static_assert(sizeof(Struct_140860b40_handleSlot) == 0x18, "Struct_140860b40_handleSlot layout");
 }
@@ -14,9 +14,9 @@ namespace {
 // Struct_140860b40_self: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_140860b40_self {
     unsigned char _pad_0[0x8];
-    void* unk08;  // 08
+    void* entries;  // 08  src: GUESS (medium)
     unsigned char _pad_10[0x8];
-    unsigned char unk18[0x8];  // 18  src: SHAPE (embedded object: address only)
+    unsigned char count[0x8];  // 18  src: SHAPE (embedded object: address only); name src: GUESS (medium)
 };
 static_assert(sizeof(Struct_140860b40_self) == 0x20, "Struct_140860b40_self layout");
 }
@@ -26,14 +26,14 @@ extern "C" void BSTArrayHeapAllocator_dtor(void* self);  // 140ce0f30
 
 extern "C" __int64 sub_140860b40(Struct_140860b40_self* self /* src: GUESS (high) */) {
     try {
-        Struct_140860b40_handleSlot* handleSlot = (Struct_140860b40_handleSlot*)&self->unk08;  // src: GUESS (medium)
+        Struct_140860b40_handleSlot* handleSlot = (Struct_140860b40_handleSlot*)&self->entries;  // src: GUESS (medium)
         char* cleanupTarget;  // src: GUESS (medium)
-        if (self->unk08) {
+        if (self->entries) {
             BSTArrayHeapAllocator_Deallocate(handleSlot);
-            cleanupTarget = (char*)&handleSlot->unk10;
+            cleanupTarget = (char*)&handleSlot->count;
             *(int*)cleanupTarget = 0;
         } else {
-            cleanupTarget = (char*)&self->unk18;
+            cleanupTarget = (char*)&self->count;
         }
         BSTArrayBase_dtor_e0ca0(cleanupTarget);
         return ((__int64 (*)(void*))BSTArrayHeapAllocator_dtor)(handleSlot);

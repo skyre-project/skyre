@@ -13,7 +13,7 @@ namespace {
 // Struct_140dc3480_r: the fields this code uses; src: SHAPE (1 accesses, class not known)
 struct Struct_140dc3480_r {
     unsigned char _pad_0[0x2B4C];
-    unsigned char unk2B4C;  // 2B4C
+    unsigned char focusGroupIndex;  // 2B4C  src: GUESS (medium)
 };
 }
 
@@ -27,9 +27,9 @@ struct Struct_140dc3480_140dc3480_el {
 namespace {
 // Struct_140dc3480_v11: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
 struct Struct_140dc3480_v11 {
-    int unk00;  // 00
+    int refCount;  // 00  src: GUESS (medium)
     unsigned char _pad_4[0x4];
-    void* unk08;  // 08
+    void* character;  // 08  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_140dc3480_v11) == 0x10, "Struct_140dc3480_v11 layout");
 }
@@ -57,10 +57,10 @@ extern "C" char sub_140dc3480(GASFnCall* fnCall) {
             reloadedEnvironment = (char*)fnCall->Env;
         }
         char* r = ((char* (*)(char*))GASEnvironment_GetMovieRoot)(reloadedEnvironment);
-        long long* focusedSlot = (long long*)&((Struct_140dc3480_140dc3480_el*)r)[((unsigned long long)((Struct_140dc3480_r*)((char*)r + controllerIndex))->unk2B4C + 0x7B)];
+        long long* focusedSlot = (long long*)&((Struct_140dc3480_140dc3480_el*)r)[((unsigned long long)((Struct_140dc3480_r*)((char*)r + controllerIndex))->focusGroupIndex + 0x7B)];
         Struct_140dc3480_v11* focusedProxy = (Struct_140dc3480_v11*)*focusedSlot;
         if (focusedProxy) {
-            int* unk08 = (int*)focusedProxy->unk08;
+            int* unk08 = (int*)focusedProxy->character;
             if (unk08) {
                 ++unk08[2];
                 ++unk08[2];
@@ -77,7 +77,7 @@ extern "C" char sub_140dc3480(GASFnCall* fnCall) {
                 }
                 dropResult = GRefCountNTSImpl_Release(unk08);
             } else {
-                if (--focusedProxy->unk00 == 0)
+                if (--focusedProxy->refCount == 0)
                     dropResult = ((char (*)(void*, void*))GMemory_pGlobalHeap->vtbl->Free)(GMemory_pGlobalHeap, focusedProxy);
                 *focusedSlot = 0;
             }

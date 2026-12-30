@@ -7,7 +7,7 @@ namespace {
 // Struct_1414132d0_a1: the fields this code uses; src: SHAPE (confidence: low, one object only because its slots are read by fixed numbers; 2 accesses, class not known)
 struct Struct_1414132d0_a1 {
     unsigned char _pad_0[0x8];
-    unsigned long long unk08;  // 08
+    unsigned long long controlBlock;  // 08  src: GUESS (medium)
 };
 }
 
@@ -15,14 +15,14 @@ namespace {
 // Struct_1414132d0_a0: the fields this code uses; src: SHAPE (confidence: low, one object only because its slots are read by fixed numbers; 2 accesses, class not known)
 struct Struct_1414132d0_a0 {
     unsigned char _pad_0[0x8];
-    unsigned long long unk08;  // 08
+    unsigned long long controlBlock;  // 08  src: GUESS (medium)
 };
 }
 
 extern "C" uint64_t* sub_1414132d0(uint64_t* weakPtr /* src: GUESS (medium) */, uint64_t* outPtr /* src: GUESS (medium) */) {
     outPtr[0] = 0;
-    *(uint64_t*)&((Struct_1414132d0_a1*)outPtr)->unk08 = 0;
-    uint64_t ctrl = *(uint64_t*)&((Struct_1414132d0_a0*)weakPtr)->unk08;  // src: GUESS (medium) control block pointer
+    *(uint64_t*)&((Struct_1414132d0_a1*)outPtr)->controlBlock = 0;
+    uint64_t ctrl = *(uint64_t*)&((Struct_1414132d0_a0*)weakPtr)->controlBlock;  // src: GUESS (medium) control block pointer
     if (ctrl) {
         volatile long* rc = (volatile long*)(ctrl + 8);  // src: GUESS (medium) strong refcount slot in control block
         long count = *rc;  // src: GUESS (medium) current strong count
@@ -34,7 +34,7 @@ extern "C" uint64_t* sub_1414132d0(uint64_t* weakPtr /* src: GUESS (medium) */, 
                     return outPtr;  // src: GUESS (low)
             }
             outPtr[0] = weakPtr[0];
-            *(uint64_t*)&((Struct_1414132d0_a1*)outPtr)->unk08 = *(uint64_t*)&((Struct_1414132d0_a0*)weakPtr)->unk08;
+            *(uint64_t*)&((Struct_1414132d0_a1*)outPtr)->controlBlock = *(uint64_t*)&((Struct_1414132d0_a0*)weakPtr)->controlBlock;
         }
     }
     return outPtr;  // src: GUESS (low)

@@ -18,7 +18,7 @@ namespace {
 // Struct_1409ecb00_records: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_1409ecb00_records {
     unsigned char _pad_0[0x10];
-    void* unk10;  // 10
+    void* payload;  // 10  src: GUESS (low)
 };
 static_assert(sizeof(Struct_1409ecb00_records) == 0x18, "Struct_1409ecb00_records layout");
 }
@@ -57,9 +57,9 @@ extern "C" void sub_1409ecb00(Struct_1409ecb00_self* self) {
             do {
                 --count;
                 // Release each record's owned payload before clearing its slot.
-                if (records->unk10) {
+                if (records->payload) {
                     ((void (*)(char*, char*))&EmptyFunction_bb600)((char*)records, (char*)((Struct_1409ecb00_records_2*)records)->unk08);
-                    records->unk10 = 0;
+                    records->payload = 0;
                 }
                 ++records;
             } while (count);

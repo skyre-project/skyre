@@ -10,9 +10,9 @@ namespace {
 // Struct_140182920_self: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
 struct Struct_140182920_self {
     void* unk00;                        // 00
-    long long unk08;                    // 08
-    long long unk10;                    // 10
-    unsigned int unk18;                 // 18
+    long long next;                    // 08  src: GUESS (low) (field of ExtraDistantData)
+    long long landNormal;                    // 10  src: GUESS (low) (field of ExtraDistantData)
+    unsigned int distance;                 // 18  src: GUESS (low)
     unsigned char _pad_1C[0x4];
 };
 static_assert(sizeof(Struct_140182920_self) == 0x20, "Struct_140182920_self layout");
@@ -37,10 +37,10 @@ ExtraDistantData* ExtraDistantData::DeletingDtor(unsigned int flags /* src: GUES
 void* ExtraDistantData::Construct_140182920() {
     SKD_FN(140182920);
     Struct_140182920_self* self = (Struct_140182920_self*)this;
-    self->unk18 = 0x3F7851ECu;
+    self->distance = 0x3F7851ECu;
     self->unk00 = vtbl_1417ed450;
-    self->unk08 = 0;
-    self->unk10 = 0;
+    self->next = 0;
+    self->landNormal = 0;
     return self;
 }
 

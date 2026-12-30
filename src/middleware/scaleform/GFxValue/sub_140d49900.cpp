@@ -19,7 +19,7 @@ namespace {
 // Struct_140d49900_v9: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_140d49900_v9 {
     unsigned char _pad_0[0x18];
-    unsigned char unk18[0x8];  // 18  src: SHAPE (embedded object: address only)
+    unsigned char logBase[0x8];  // 18  src: SHAPE (embedded object: address only); name src: GUESS (medium)
 };
 static_assert(sizeof(Struct_140d49900_v9) == 0x20, "Struct_140d49900_v9 layout");
 }
@@ -39,7 +39,7 @@ extern "C" char sub_140d49900(GFxMovieRoot* self, const char* label, int offset)
         if (log) {
             RefCountImpl_Release(log);
             Struct_140d49900_v9* logHolder = (Struct_140d49900_v9*)(*(void* (**)(void*, int))((Struct_140d49900_unk10*)self->unk10)->unk18)(&self->unk10, 4);
-            GFxLogBase_GFxLog_LogScriptError(&logHolder->unk18, "Error: MovieImpl::GotoLabeledFrame('%s') unknown label\n", label);
+            GFxLogBase_GFxLog_LogScriptError(&logHolder->logBase, "Error: MovieImpl::GotoLabeledFrame('%s') unknown label\n", label);
             if (logHolder)
                 RefCountImpl_Release(logHolder);
         }

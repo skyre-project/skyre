@@ -6,8 +6,8 @@ namespace {
 // Struct_1412550a0_a1: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_1412550a0_a1 {
     unsigned char _pad_0[0x9];
-    unsigned char unk09[0xD7];          // 09  src: SHAPE (embedded object: address only)
-    void* unkE0;                        // E0
+    unsigned char isInitialized[0xD7];          // 09  src: SHAPE (embedded object: address only); name src: GUESS (low)
+    void* modsService;                        // E0  src: GUESS (low)
 };
 static_assert(sizeof(Struct_1412550a0_a1) == 0xE8, "Struct_1412550a0_a1 layout");
 }
@@ -34,13 +34,13 @@ extern "C" long long sub_1412550a0(Struct_1412550a0_a1* self /* src: GUESS (medi
     v13_ff_t& resultBuffer = *reinterpret_cast<v13_ff_t*>(v13_ff + 0x0);
     typedef void* v14_ff_t;
     v14_ff_t& copy = *reinterpret_cast<v14_ff_t*>(v13_ff + 0x38);
-    if (*(char*)&self->unk09 && self->unkE0) {
+    if (*(char*)&self->isInitialized && self->modsService) {
         copy = 0;
         char* unk38 = callbackHolder->function;
         if (unk38)
             copy = (*(void* (**)(void*, void*))(*(char**)unk38))(unk38, resultBuffer);
         Rec* contentCopy = BSPlatform_ContentId_ContentId_Copy((Rec*)buffer, (const Rec*)object);
-        result = bnet_Mods_UpdateContentPreference((char*)self->unkE0, (char*)contentCopy, resultBuffer);
+        result = bnet_Mods_UpdateContentPreference((char*)self->modsService, (char*)contentCopy, resultBuffer);
     }
     BSPlatform_ContentId_dtor(object);
     char* function = callbackHolder->function;

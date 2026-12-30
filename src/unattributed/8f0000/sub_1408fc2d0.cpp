@@ -8,8 +8,8 @@ namespace {
 struct Struct_1408fc2d0_base {
     int flags;  // 00  src: GUESS (low)
     unsigned char _pad_4[0x4];
-    unsigned char unk08[0x68];          // 08  src: SHAPE (embedded object: address only)
-    int unk70;                          // 70
+    unsigned char entries[0x68];          // 08  src: SHAPE (embedded object: address only); name src: GUESS (medium)
+    int count;                          // 70  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_1408fc2d0_base) == 0x74, "Struct_1408fc2d0_base layout");
 }
@@ -18,7 +18,7 @@ namespace {
 // Struct_1408fc2d0_entry: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_1408fc2d0_entry {
     char* unk00;                        // 00
-    int unk08;                          // 08
+    int refCount;                          // 08  src: GUESS (medium)
     unsigned char _pad_C[0x4];
 };
 static_assert(sizeof(Struct_1408fc2d0_entry) == 0x10, "Struct_1408fc2d0_entry layout");
@@ -30,11 +30,11 @@ extern "C" void BSTSmallArrayHeapAllocatorCore_Deallocate(void* rec);  // 140ce2
 extern "C" void sub_1408fc2d0(int* rec /* src: GUESS (low) */) {
     Struct_1408fc2d0_base* base = (Struct_1408fc2d0_base*)rec;  // src: GUESS (medium)
     int flags = base->flags;  // src: GUESS (low)
-    char* entries = (char*)&base->unk08;  // src: GUESS (low)
+    char* entries = (char*)&base->entries;  // src: GUESS (low)
     char* head = entries;  // src: GUESS (low)
     if (flags >= 0)
         head = *(char**)entries;
-    int* entryCount = &base->unk70;  // src: GUESS (medium)
+    int* entryCount = &base->count;  // src: GUESS (medium)
     if (head) {
         if (flags >= 0)
             entries = *(char**)entries;
@@ -43,7 +43,7 @@ extern "C" void sub_1408fc2d0(int* rec /* src: GUESS (low) */) {
             do {
                 Struct_1408fc2d0_entry* entry = (Struct_1408fc2d0_entry*)*(char**)entries;  // src: GUESS (medium)
                 // release a refcounted entry; free via vtable slot 0 when last ref drops
-                if (entry && _InterlockedExchangeAdd((volatile long*)&entry->unk08, -1) == 1)
+                if (entry && _InterlockedExchangeAdd((volatile long*)&entry->refCount, -1) == 1)
                     ((PolymorphicObject*)entry)->DeletingDtor(1);
                 entries += 8;
                 --remaining;

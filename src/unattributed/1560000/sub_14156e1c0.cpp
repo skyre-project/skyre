@@ -7,10 +7,10 @@ namespace {
 // Struct_14156e1c0_record: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_14156e1c0_record {
     unsigned char _pad_0[0x1];
-    char unk01;  // 01
+    char terminator;  // 01  src: GUESS (low)
     unsigned char _pad_2[0x6];
-    unsigned long long unk08;           // 08
-    unsigned long long unk10;           // 10
+    unsigned long long refCount;           // 08  src: GUESS (medium)
+    unsigned long long length;           // 10  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_14156e1c0_record) == 0x18, "Struct_14156e1c0_record layout");
 }
@@ -20,12 +20,12 @@ extern "C" void NiString_Concatenate_6ca50(const char** self, const char* src); 
 extern "C" const char** sub_14156e1c0(const char** out /* src: GUESS (medium) */, char flag /* src: GUESS (low) */, const char** src /* src: GUESS (medium) */) {
     Struct_14156e1c0_record* record = (Struct_14156e1c0_record*)crt_NiMalloc(0x20);  // src: GUESS (medium)
     *(unsigned long long*)record = 0x20;
-    record->unk08 = 1;
-    record->unk10 = 0;
+    record->refCount = 1;
+    record->length = 0;
     ++record;  // skip 0x18-byte header; body starts here
     *out = (const char*)record;
     *(char*)record = flag;
-    record->unk01 = 0;
+    record->terminator = 0;
     const char* str = *out;  // src: GUESS (medium)
     if (str) {
         u64 len = 0xFFFFFFFFFFFFFFFFull;  // src: GUESS (medium)

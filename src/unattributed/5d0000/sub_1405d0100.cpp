@@ -10,7 +10,7 @@ namespace {
 struct Struct_1405d0100_refBase {
     long unk00;  // 00
     unsigned char _pad_4[0x4];
-    int unk08;  // 08
+    int refCount;  // 08  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_1405d0100_refBase) == 0xC, "Struct_1405d0100_refBase layout");
 }
@@ -27,7 +27,7 @@ extern "C" long long sub_1405d0100(s64* holder /* src: GUESS (medium) */) {
     unsigned int newCount;  // src: GUESS (medium)
     if (inner) {
         volatile Struct_1405d0100_refBase* refBase = (Struct_1405d0100_refBase*)(inner + 0x20);  // src: GUESS (medium)
-        long prevCount = _InterlockedExchangeAdd((volatile long*)&refBase->unk08, -1);  // src: GUESS (medium)
+        long prevCount = _InterlockedExchangeAdd((volatile long*)&refBase->refCount, -1);  // src: GUESS (medium)
         newCount = prevCount - 1;
         // Refcount low 10 bits wrapped to zero: run the object's release slot.
         if ((newCount & 0x3FF) == 0)

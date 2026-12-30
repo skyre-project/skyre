@@ -4,9 +4,9 @@
 namespace {
 // Struct_141388cf0_self: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_141388cf0_self {
-    int unk00;  // 00
+    int state;  // 00  src: GUESS (medium)
     unsigned char _pad_4[0x14];
-    void* unk18;  // 18
+    void* file;  // 18  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_141388cf0_self) == 0x20, "Struct_141388cf0_self layout");
 }
@@ -14,12 +14,12 @@ extern "C" __declspec(dllimport) int fclose(void* f);
 
 extern "C" int sub_141388cf0(Struct_141388cf0_self* self) {
     int result;
-    void* f = self->unk18;
+    void* f = self->file;
     if (f) {
         result = fclose(f);
-        self->unk18 = 0;
+        self->file = 0;
     }
-    if (self->unk00 != 2)
-        self->unk00 = 1;
+    if (self->state != 2)
+        self->state = 1;
     return result;
 }

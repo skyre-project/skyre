@@ -10,8 +10,8 @@ namespace {
 // Struct_14117c850_root: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_14117c850_root {
     unsigned char _pad_0[0x230];
-    unsigned char unk230[0x658];        // 230  src: SHAPE (embedded object: address only)
-    unsigned char unk888[0x28];         // 888  src: SHAPE (embedded object: address only)
+    unsigned char bookkeeper[0x658];        // 230  src: SHAPE (embedded object: address only); name src: GUESS (medium)
+    unsigned char lock[0x28];         // 888  src: SHAPE (embedded object: address only); name src: GUESS (medium)
     void* table;                       // 8B0  src: GUESS (low)
     unsigned long long capacity;          // 8B8  src: GUESS (low)
 };
@@ -25,8 +25,8 @@ extern "C" unsigned long long* GSysAllocWrapper_ctor(unsigned long long* heap, c
 
 extern "C" void sub_14117c850(void* self, unsigned long long id, char* desc) {
     Struct_14117c850_root* root = (Struct_14117c850_root*)Scaleform_HeapPT_GlobalRoot;
-    unsigned long long* alloc = (unsigned long long*)&root->unk230;
-    EnterCriticalSection((CRITICAL_SECTION*)&root->unk888);
+    unsigned long long* alloc = (unsigned long long*)&root->bookkeeper;
+    EnterCriticalSection((CRITICAL_SECTION*)&root->lock);
     if (root->capacity < id) {
         unsigned long long cap = (id + 0xF) & ~0xFull;
         void* tbl = (void*)GHeapBookkeeper_Alloc(alloc, 8 * cap);
@@ -43,5 +43,5 @@ extern "C" void sub_14117c850(void* self, unsigned long long id, char* desc) {
     *slot = GHeapBookkeeper_Alloc(alloc, 0x168);
     slot = (unsigned long long*)((char*)root->table + 8 * id - 8);
     *slot = (unsigned long long)GSysAllocWrapper_ctor((unsigned long long*)*slot, desc);
-    LeaveCriticalSection((CRITICAL_SECTION*)&root->unk888);
+    LeaveCriticalSection((CRITICAL_SECTION*)&root->lock);
 }

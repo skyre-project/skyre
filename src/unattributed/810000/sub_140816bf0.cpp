@@ -8,7 +8,7 @@ namespace {
 struct Struct_140816bf0_obj {
     long unk00;  // 00
     unsigned char _pad_4[0x4];
-    int unk08;  // 08
+    int refCount;  // 08  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_140816bf0_obj) == 0xC, "Struct_140816bf0_obj layout");
 }
@@ -19,7 +19,7 @@ extern "C" long long sub_140816bf0(volatile long** refHandle /* src: GUESS (medi
     try {
         if (obj) {
             // Refcount lives at +8 of the object; drop one and check for the last reference.
-            oldRefCount = (unsigned int)_InterlockedExchangeAdd((volatile long*)&obj->unk08, -1);
+            oldRefCount = (unsigned int)_InterlockedExchangeAdd((volatile long*)&obj->refCount, -1);
             if ((int)oldRefCount == 1)
                 return ((long long (*)(volatile long*))(*(const NiRefObject_vtbl**)&obj->unk00)->DeleteThis)(&obj->unk00);
         }

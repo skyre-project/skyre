@@ -8,8 +8,8 @@
 namespace {
 // Struct_141555fd0_result_b: the fields this code uses; src: SHAPE (2 accesses, class not known)
 struct Struct_141555fd0_result_b {
-    float unk00;                        // 00
-    float unk04;                        // 04
+    float x;                        // 00  src: GUESS (medium)
+    float y;                        // 04  src: GUESS (medium)
 };
 }
 
@@ -17,7 +17,7 @@ namespace {
 // Struct_141555fd0_result: the part of an object this function uses, size is the step of its loop; src: SHAPE (a view, class not known)
 struct Struct_141555fd0_result {
     unsigned char _pad_0[0x4];
-    float unk04;  // 04
+    float constant;  // 04  src: GUESS (medium)
     unsigned char _pad_8[0x8];
 };
 static_assert(sizeof(Struct_141555fd0_result) == 0x10, "Struct_141555fd0_result layout");
@@ -54,7 +54,7 @@ long long BSFadeNodeCuller::Process1(NiAVObject* object /* src: GUESS (high) */,
         // walk the six frustum planes at self+0x44 (stride 0x10)
         result = (Struct_141555fd0_result*)&self->planes.cullingPlanes[0].normal.z;
         do {
-            if ((float)((float)((float)((float)(centerX * ((Struct_141555fd0_result_b*)result)[-1].unk00) + (float)(centerY * ((Struct_141555fd0_result_b*)result)[-1].unk04)) + (float)(centerZ * *(float*)result)) - result->unk04) <= negRadius)
+            if ((float)((float)((float)((float)(centerX * ((Struct_141555fd0_result_b*)result)[-1].x) + (float)(centerY * ((Struct_141555fd0_result_b*)result)[-1].y)) + (float)(centerZ * *(float*)result)) - result->constant) <= negRadius)
                 break;
             ++planeIndex;
             ++result;

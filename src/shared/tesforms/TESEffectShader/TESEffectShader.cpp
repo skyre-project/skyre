@@ -402,9 +402,9 @@ namespace {
 struct Struct_14026d020_manager {
     void* unk00;  // 00
     unsigned char _pad_8[0x110];
-    void* unk118;  // 118
+    void* children;  // 118  src: GUESS (medium)
     unsigned char _pad_120[0x2];
-    unsigned short unk122;  // 122
+    unsigned short childCount;  // 122  src: GUESS (medium)
     unsigned char _pad_124[0x4];
 };
 static_assert(sizeof(Struct_14026d020_manager) == 0x128, "Struct_14026d020_manager layout");
@@ -1192,9 +1192,9 @@ void TESEffectShader::UpdateSharedParticleSystems() {
     Struct_14026d020_manager* manager = (Struct_14026d020_manager*)(*(void**)&g_pNiNode);  // src: GUESS (medium) singleton manager
     if (manager) {
         uint32_t entryIndex = 0;  // src: GUESS (medium) entry index
-        if (manager->unk122 != 0) {
+        if (manager->childCount != 0) {
             do {
-                RefObj_14026d020** arr = (RefObj_14026d020**)manager->unk118;  // src: GUESS (medium) entry table
+                RefObj_14026d020** arr = (RefObj_14026d020**)manager->children;  // src: GUESS (medium) entry table
                 RefObj_14026d020* item = arr[entryIndex];  // src: GUESS (medium) current entry
                 if (item) {
                     Struct_141533780* subRec = (Struct_141533780*)item->subObj;  // src: GUESS (medium) entry sub-object
@@ -1209,7 +1209,7 @@ void TESEffectShader::UpdateSharedParticleSystems() {
                     manager = (Struct_14026d020_manager*)(*(void**)&g_pNiNode);
                 }
                 ++entryIndex;
-            } while (entryIndex < manager->unk122);
+            } while (entryIndex < manager->childCount);
         }
         EndArg endArg;  // src: GUESS (medium) end-of-purge argument
         endArg.a = 0.0f;

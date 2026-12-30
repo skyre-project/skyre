@@ -5,7 +5,7 @@ namespace {
 // Struct_1415b85c0_streamHC_2: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_1415b85c0_streamHC_2 {
     unsigned char _pad_0[0x20000];
-    unsigned char unk20000[0x8];  // 20000  src: SHAPE (embedded object: address only)
+    unsigned char chainTable[0x8];  // 20000  src: SHAPE (embedded object: address only); name src: GUESS (low)
 };
 static_assert(sizeof(Struct_1415b85c0_streamHC_2) == 0x20008, "Struct_1415b85c0_streamHC_2 layout");
 }
@@ -14,13 +14,13 @@ namespace {
 // Struct_1415b85c0_streamHC: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_1415b85c0_streamHC {
     unsigned char _pad_0[0x40000];
-    char* unk40000;                     // 40000
-    char* unk40008;                     // 40008
-    char* unk40010;                     // 40010
-    char* unk40018;                     // 40018
-    unsigned int unk40020;              // 40020
-    unsigned int unk40024;              // 40024
-    unsigned int unk40028;              // 40028
+    char* end;                     // 40000  src: GUESS (medium)
+    char* base;                     // 40008  src: GUESS (medium)
+    char* dictBase;                     // 40010  src: GUESS (low)
+    char* inputBuffer;                     // 40018  src: GUESS (medium)
+    unsigned int dictLimit;              // 40020  src: GUESS (low)
+    unsigned int lowLimit;              // 40024  src: GUESS (low)
+    unsigned int startIndex;              // 40028  src: GUESS (low)
     unsigned char _pad_4002C[0x4];
 };
 static_assert(sizeof(Struct_1415b85c0_streamHC) == 0x40030, "Struct_1415b85c0_streamHC layout");
@@ -32,14 +32,14 @@ extern "C" long long sub_1415b85c0(Struct_1415b85c0_streamHC* streamHC /* src: G
     if ((unsigned long long)streamHC & 7)
         return 1;
     crt_memset(streamHC, 0, 0x20000u);
-    crt_memset(((Struct_1415b85c0_streamHC_2*)streamHC)->unk20000, 0xFF, 0x20000u);
+    crt_memset(((Struct_1415b85c0_streamHC_2*)streamHC)->chainTable, 0xFF, 0x20000u);
     // Reset window fields: base/dictBase/end/dictLimit (0x40000-0x40018) and the 64KB-back window start
-    streamHC->unk40028 = 0x10000;
-    streamHC->unk40008 = inputBase - 0x10000;
-    streamHC->unk40010 = inputBase - 0x10000;
-    streamHC->unk40000 = inputBase;
-    streamHC->unk40020 = 0x10000;
-    streamHC->unk40024 = 0x10000;
-    streamHC->unk40018 = inputBase;
+    streamHC->startIndex = 0x10000;
+    streamHC->base = inputBase - 0x10000;
+    streamHC->dictBase = inputBase - 0x10000;
+    streamHC->end = inputBase;
+    streamHC->dictLimit = 0x10000;
+    streamHC->lowLimit = 0x10000;
+    streamHC->inputBuffer = inputBase;
     return 0;
 }

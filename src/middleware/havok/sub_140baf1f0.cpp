@@ -14,7 +14,7 @@ struct Struct_140baf1f0_a1 {
     unsigned char _pad_4[0x4];
     int eventId;  // 08  src: GUESS (low)
     unsigned char _pad_C[0x4];
-    void* unk10;  // 10
+    void* payload;  // 10  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_140baf1f0_a1) == 0x18, "Struct_140baf1f0_a1 layout");
 }
@@ -33,7 +33,7 @@ struct Opaque_140baf1f0_a4;  // src: SHAPE (opaque placeholder: the pointer is o
 extern "C" void* sub_140baf1f0(Struct_140baf1f0_a1* self /* src: GUESS (medium) */, float timeScale /* src: GUESS (medium) */, int eventId /* src: GUESS (medium) */, Opaque_140baf1f0_a4* a4) {
     self->timeScale = timeScale;
     self->eventId = eventId;
-    self->unk10 = 0;
+    self->payload = 0;
     hkMemoryRouter* tls = (hkMemoryRouter*)TlsGetValue(hkMemoryRouter_s_memoryRouter);
     hkMemoryAllocator* mm = tls->heap;
     hkbStringEventPayload* payload = (hkbStringEventPayload*)mm->blockAlloc(0x18);
@@ -42,10 +42,10 @@ extern "C" void* sub_140baf1f0(Struct_140baf1f0_a1* self /* src: GUESS (medium) 
     hkStringPtr_ctor_a76c0((char*)&payload->data);
     hkStringPtr_ctor_a77f0(&payload->data, a4);
     payload->AddReference();
-    char* old = (char*)self->unk10;
+    char* old = (char*)self->payload;
     if (old)
         hkReferencedObject_RemoveReference((RefObj*)old);
-    self->unk10 = payload;
+    self->payload = payload;
     hkReferencedObject_RemoveReference((RefObj*)payload);
     return self;
 }

@@ -81,7 +81,7 @@ namespace {
 // Struct_140655580_i: the fields this code uses; src: SHAPE (1 accesses, class not known)
 struct Struct_140655580_i {
     unsigned char _pad_0[0x8];
-    char* unk08;  // 08
+    char* fileName;  // 08  src: GUESS (medium)
 };
 }
 
@@ -97,7 +97,7 @@ namespace {
 // Struct_140658870_g_pBSCullingProcess: the fields this code uses; src: SHAPE (1 accesses, class not known)
 struct Struct_140658870_g_pBSCullingProcess {
     unsigned char _pad_0[0x18];
-    char* unk18;  // 18
+    char* camera;  // 18  src: GUESS (medium)
 };
 }
 
@@ -133,7 +133,7 @@ namespace {
 // Struct_140658870_camera: the fields this code uses; src: SHAPE (1 accesses, class not known)
 struct Struct_140658870_camera {
     unsigned char _pad_0[0x174];
-    unsigned char unk174[0x8];  // 174
+    unsigned char port[0x8];  // 174  src: GUESS (low) (field of NiCamera)
 };
 static_assert(sizeof(Struct_140658870_camera) == 0x17C, "Struct_140658870_camera layout");
 }
@@ -262,7 +262,7 @@ namespace {
 // Struct_140658870_DAT_143436048: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_140658870_DAT_143436048 {
     unsigned char _pad_0[0x18];
-    char* unk18;  // 18
+    char* camera;  // 18  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_140658870_DAT_143436048) == 0x20, "Struct_140658870_DAT_143436048 layout");
 }
@@ -303,9 +303,9 @@ namespace {
 // Struct_140655580_arg3Ptr: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_140655580_arg3Ptr {
     unsigned char _pad_0[0x118];
-    void* unk118;  // 118
+    void* children;  // 118  src: GUESS (medium)
     unsigned char _pad_120[0x2];
-    unsigned short unk122;  // 122
+    unsigned short childCount;  // 122  src: GUESS (medium)
     unsigned char _pad_124[0x4];
 };
 static_assert(sizeof(Struct_140655580_arg3Ptr) == 0x128, "Struct_140655580_arg3Ptr layout");
@@ -315,7 +315,7 @@ namespace {
 // Struct_14065c910_gameData: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_14065c910_gameData {
     unsigned char _pad_0[0x30190];
-    long long unk30190;  // 30190
+    long long portalGraphEntry;  // 30190  src: GUESS (low) (field of BSCullingProcess)
 };
 static_assert(sizeof(Struct_14065c910_gameData) == 0x30198, "Struct_14065c910_gameData layout");
 }
@@ -346,7 +346,7 @@ namespace {
 // Struct_14065b1f0_tls: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_14065b1f0_tls {
     unsigned char _pad_0[0x2A08];
-    int unk2A08;  // 2A08
+    int initThreadEpoch;  // 2A08  src: GUESS (medium)
     unsigned char _pad_2A0C[0x4];
 };
 static_assert(sizeof(Struct_14065b1f0_tls) == 0x2A10, "Struct_14065b1f0_tls layout");
@@ -1332,8 +1332,8 @@ unsigned int Main::Init(Opaque_140655580_a2* sceneRoot /* src: GUESS (medium) */
         NiNode* arg2Ptr = (NiNode*)Main_pObjectLOD;  // src: GUESS (low)
         Struct_140655580_arg3Ptr* arg3Ptr = (Struct_140655580_arg3Ptr*)Main_pLandLOD;  // src: GUESS (low)
         if (arg3Ptr) {
-            if (arg3Ptr->unk122 != 0) {
-                NiObject* lodNode = (NiObject*)*(void**)arg3Ptr->unk118;
+            if (arg3Ptr->childCount != 0) {
+                NiObject* lodNode = (NiObject*)*(void**)arg3Ptr->children;
                 if (lodNode) {
                     arg3Ptr = (Struct_140655580_arg3Ptr*)lodNode->AsNode();
                 } else {
@@ -1399,7 +1399,7 @@ unsigned int Main::Init(Opaque_140655580_a2* sceneRoot /* src: GUESS (medium) */
     arr[9] = Setting_sTestFile10_General;
 
     for (size_t i = 0; i < 10; ++i) {
-        const char* pluginName = ((Struct_140655580_i*)arr[i])->unk08;  // src: GUESS (medium)
+        const char* pluginName = ((Struct_140655580_i*)arr[i])->fileName;  // src: GUESS (medium)
         if (pluginName && strlen(pluginName) != 0) {
             char* pluginItem = TESDataHandler_GetListFile(g_pTESDataHandler, pluginName);  // src: GUESS (medium)
             if (pluginItem) {
@@ -2038,7 +2038,7 @@ main_body:
     sub_1401ff5e0(BGSDecalManager_pInstance);
     BSThreadStagesManager_SetThreadStage(4);
 
-    _mm_storeu_ps((float*)((Struct_140658870_camera*)Main_spWorldRoot->camera)->unk174, _mm_loadu_ps((const float*)g_Main_vector));
+    _mm_storeu_ps((float*)((Struct_140658870_camera*)Main_spWorldRoot->camera)->port, _mm_loadu_ps((const float*)g_Main_vector));
     ((Struct_140658870_ret*)(GetGlobal_37410()))->unk28 = (char*)Main_spWorldRoot;
     Main_UpdateFOV(PlayerCamera_pInstance->worldFOV);
 
@@ -2057,9 +2057,9 @@ main_body:
         NiCamera* cameraNode = (NiCamera*)(*(char**)&Main_spWorldRoot->camera);
         TES_ResetAllMultiBoundNodes(((TES*)g_tes), *((char**)g_pBSCullingProcess), (char*)1, true);
         ShadowSceneNode_UpdateOcclusionPlaneVisibility((char*)g_pMainShadowSceneNode, cameraNode);
-        ((Struct_140658870_g_pBSCullingProcess*)(*((char**)g_pBSCullingProcess)))->unk18 = (char*)cameraNode;
+        ((Struct_140658870_g_pBSCullingProcess*)(*((char**)g_pBSCullingProcess)))->camera = (char*)cameraNode;
         NiCullingProcess_SetFrustum(*((char**)g_pBSCullingProcess), &cameraNode->viewFrustum);
-        ((Struct_140658870_DAT_143436048*)g_pVirtualReleaseObj)->unk18 = (char*)cameraNode;
+        ((Struct_140658870_DAT_143436048*)g_pVirtualReleaseObj)->camera = (char*)cameraNode;
         NiCullingProcess_SetFrustum(g_pVirtualReleaseObj, &cameraNode->viewFrustum);
         BSCompoundFrustum_bAllocateFromCache = 1;
         ((TES*)g_tes)->UpdateMultiBoundVisibility((BSGeometryListCullingProcess*)*((char**)g_pBSCullingProcess));
@@ -2230,7 +2230,7 @@ void Main::UpdateNonRenderSafeAITasks() {
     TaskQueueInterface_RunQueuedTasks(TaskQueueInterface_pInstance);
     // TLS block lookup used by the sync-init guard
     Struct_14065b1f0_tls* tls = (Struct_14065b1f0_tls*)*(char**)((char*)__readgsqword(0x58) + (unsigned long long)g_tls_index * 8);  // src: GUESS (low)
-    if (Papyrus_Actor_SetRelationshipRank_guard > tls->unk2A08) {
+    if (Papyrus_Actor_SetRelationshipRank_guard > tls->initThreadEpoch) {
         crt_Init_thread_header(&Papyrus_Actor_SetRelationshipRank_guard);
         if (Papyrus_Actor_SetRelationshipRank_guard == -1) {
             BGSStoryEventManager_ctor_32f90(g_BGSStoryEventManager);
@@ -2295,7 +2295,7 @@ char Main::IsRoomVisible(char* apRoom /* name src: FO4_PDB */) {
         if (targetKind != BSPortalSharedNode_ms_RTTI) return 1;
     }
     Struct_14065c910_gameData* gameData = (Struct_14065c910_gameData*)*(char**)(*(void**)&g_pBSCullingProcess);  // src: GUESS (low)
-    BSPortalGraphEntry* visibilityMgr = (BSPortalGraphEntry*)gameData->unk30190;  // src: GUESS (low)
+    BSPortalGraphEntry* visibilityMgr = (BSPortalGraphEntry*)gameData->portalGraphEntry;  // src: GUESS (low)
     if (!visibilityMgr) return 1;
     Struct_14065c910* lookupHit = (Struct_14065c910*)visibilityMgr->GetVisibilityFromMap((NiNode*)apRoom);  // src: GUESS (low)
     char hitResult = lookupHit != 0;  // src: GUESS (medium)

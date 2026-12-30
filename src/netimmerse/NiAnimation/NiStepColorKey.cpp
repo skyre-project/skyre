@@ -23,14 +23,14 @@ namespace {
 // Struct_140f92580_block: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_140f92580_block {
     unsigned long long count;           // 00  src: GUESS (low)
-    unsigned char unk08[0x8];           // 08  src: SHAPE (embedded object: address only)
+    unsigned char keys[0x8];           // 08  src: SHAPE (embedded object: address only); name src: GUESS (medium)
 };
 static_assert(sizeof(Struct_140f92580_block) == 0x10, "Struct_140f92580_block layout");
 }
 namespace {
 // Struct_140f92580_records: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_140f92580_records {
-    void* unk00;  // 00
+    void* keys;  // 00  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_140f92580_records) == 0x8, "Struct_140f92580_records layout");
 }
@@ -96,7 +96,7 @@ __int64 NiStepColorKey::SaveToStream(__int64 context /* src: GUESS (low) */, __i
 char NiStepColorKey::Insert(float value /* src: GUESS (low) */, void* records__p, unsigned int* count /* src: GUESS (high) */) {
     SKD_FN(140f92580);
     Struct_140f92580_records* records /* src: GUESS (medium) */ = (Struct_140f92580_records*)records__p;
-    char* data = (char*)records->unk00;  // src: GUESS (medium)
+    char* data = (char*)records->keys;  // src: GUESS (medium)
     unsigned int insertIndex;  // src: GUESS (medium)
     if (!NiAnimationKey_OkayToInsert(value, data, *count, &insertIndex, 0x14))
         return 0;
@@ -116,7 +116,7 @@ char NiStepColorKey::Insert(float value /* src: GUESS (low) */, void* records__p
     char* newData;  // src: GUESS (medium)
     if (block) {
         block->count = newCount;
-        newData = (char*)&block->unk08;
+        newData = (char*)&block->keys;
         EHVectorConstructorIterator(newData, 0x14, newCount, sub_140f92770, EmptyFunction_92780);
     } else {
         newData = nullptr;
@@ -139,6 +139,6 @@ char NiStepColorKey::Insert(float value /* src: GUESS (low) */, void* records__p
         CRT_EHVectorDestructorIterator(data, 0x20 - 0xC, *(unsigned long long*)(data - 8), EmptyFunction_92780);
         operator_delete_array_sized(data - 8, 20ull * (*(unsigned long long*)(data - 8)) + 8);
     }
-    records->unk00 = newData;
+    records->keys = newData;
     return 1;
 }

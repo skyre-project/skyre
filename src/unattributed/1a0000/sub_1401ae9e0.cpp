@@ -4,9 +4,9 @@
 namespace {
 // Struct_1401ae9e0_obj: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
 struct Struct_1401ae9e0_obj {
-    void* unk00;  // 00
+    void* entries;  // 00  src: GUESS (medium)
     unsigned char _pad_8[0x8];
-    int unk10;  // 10
+    int count;  // 10  src: GUESS (medium)
     unsigned char _pad_14[0x4];
 };
 static_assert(sizeof(Struct_1401ae9e0_obj) == 0x18, "Struct_1401ae9e0_obj layout");
@@ -19,12 +19,12 @@ extern "C" void sub_1401ae9e0(Struct_1401ae9e0_obj* self /* src: GUESS (medium) 
     Struct_1401ae9e0_obj* obj = self;  // src: GUESS (medium) byte view of self for field offsets
     try {
         // Buffer at offset 0 is freed first (BSTArrayBase::FreeBuffer), then the count at +0x10 is reset.
-        if (obj->unk00) {
+        if (obj->entries) {
             BSTArrayHeapAllocator_Deallocate(obj);
-            obj->unk10 = 0;
-            BSTArrayBase_dtor_e0ca0(&obj->unk10);
+            obj->count = 0;
+            BSTArrayBase_dtor_e0ca0(&obj->count);
         } else {
-            BSTArrayBase_dtor_e0ca0(&obj->unk10);
+            BSTArrayBase_dtor_e0ca0(&obj->count);
         }
     } catch (...) {
         throw;

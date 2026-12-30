@@ -46,7 +46,7 @@ struct Struct_1402925b0_v14;
 namespace {
 // Struct_1402925b0_v14: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_1402925b0_v14 {
-    unsigned int unk00;  // 00
+    unsigned int gridKey;  // 00  src: GUESS (medium)
     unsigned char _pad_4[0xC];
     Struct_1402925b0_v14* next;  // 10  src: GUESS (medium)
 };
@@ -56,9 +56,9 @@ static_assert(sizeof(Struct_1402925b0_v14) == 0x18, "Struct_1402925b0_v14 layout
 namespace {
 // Struct_1402925b0_v16: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
 struct Struct_1402925b0_v16 {
-    unsigned int unk00;  // 00
+    unsigned int gridKey;  // 00  src: GUESS (medium)
     unsigned char _pad_4[0x4];
-    void* unk08;                        // 08
+    void* formIDList;                        // 08  src: GUESS (medium)
     void* next;                        // 10  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_1402925b0_v16) == 0x18, "Struct_1402925b0_v16 layout");
@@ -213,7 +213,7 @@ extern "C" void sub_1402925b0(Struct_140291f50* object /* src: GUESS (low) */, i
     if (unkF0) {
         Struct_1402925b0_v14* unkD4 = &((Struct_1402925b0_v14*)unkF0)[(hash & (object->gridTableCapacity - 1))];
         if (unkD4->next != nullptr) {
-            while (unkD4->unk00 != gridKey) {
+            while (unkD4->gridKey != gridKey) {
                 unkD4 = unkD4->next;
                 if ((char*)unkD4 == (char*)object->gridTableChainEnd)
                     goto LABEL_9;
@@ -229,8 +229,8 @@ LABEL_9:
     if (unk88) {
         Struct_1402925b0_v16* unk6C = &((Struct_1402925b0_v16*)unk88)[(attachedHash & (object->unk6C - 1))];
         for (bool i = (unk6C->next == nullptr); !i; i = ((char*)unk6C == (char*)object->unk78)) {
-            if (unk6C->unk00 == gridKey) {
-                unsigned int* unk08 = (unsigned int*)unk6C->unk08;
+            if (unk6C->gridKey == gridKey) {
+                unsigned int* unk08 = (unsigned int*)unk6C->formIDList;
                 if (unk08) {
                     TESObjectCELL* cell = worldSpace->GetSkyCell();
                     queuedPromoteReferencesTask = (QueuedPromoteReferencesTask*)new Obj58((char*)cell, gridKey);

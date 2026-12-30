@@ -10,9 +10,9 @@
 namespace {
 // Struct_140abd370_a2: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
 struct Struct_140abd370_a2 {
-    void* unk00;                        // 00
-    long long unk08;                    // 08
-    unsigned int unk10;                 // 10
+    void* address;                        // 00  src: GUESS (medium)
+    long long byteSize;                    // 08  src: GUESS (medium)
+    unsigned int traceId;                 // 10  src: GUESS (medium)
     unsigned char _pad_14[0x4];
 };
 static_assert(sizeof(Struct_140abd370_a2) == 0x18, "Struct_140abd370_a2 layout");
@@ -45,7 +45,7 @@ extern "C" void sub_140abd370(hkTrackerSnapshot* self, Struct_140abd370_a2* allo
     slf_v11_t1& blockSize = *reinterpret_cast<slf_v11_t1*>(slf_v11 + 0x0 + 0x8);
     static_assert(sizeof(slf_v11_t1) <= 0x4, "splitlocal_fix: v12 overruns its retail slot");
     w(stream, str_Alloc);
-    const char** rangeEntry = (const char**)FindRangeEntryForAddress((char*)self, (long long)alloc->unk00);
+    const char** rangeEntry = (const char**)FindRangeEntryForAddress((char*)self, (long long)alloc->address);
     if (rangeEntry) {
         const char* typeName = *rangeEntry;
         if (!*rangeEntry)
@@ -53,11 +53,11 @@ extern "C" void sub_140abd370(hkTrackerSnapshot* self, Struct_140abd370_a2* allo
         w(stream, typeName);
         w(stream, DAT_1419c0008);
     }
-    unk08 = alloc->unk08;
+    unk08 = alloc->byteSize;
     blockSize = 0;
-    char* addressStream = (char*)hkOstream_write_void_const(stream, alloc->unk00);
+    char* addressStream = (char*)hkOstream_write_void_const(stream, alloc->address);
     char* openStream = (char*)w(addressStream, str_Size);
     void* sizeStream = write_hkOstream_hkScanReportUtil_MemorySize_const(openStream, &unk08);
     w((char*)sizeStream, DAT_1419c0018);
-    return hkStackTracer_DumpStoredTrace((char*)&self->callTree, alloc->unk10, stream);
+    return hkStackTracer_DumpStoredTrace((char*)&self->callTree, alloc->traceId, stream);
 }

@@ -8,10 +8,10 @@ namespace {
 // Struct_14100cf20_refObj: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_14100cf20_refObj {
     unsigned char _pad_0[0x8];
-    void* unk08;  // 08
+    void* gpuResource;  // 08  src: GUESS (low)
     unsigned char _pad_10[0x10];
-    unsigned char unk20[0x10];          // 20  src: SHAPE (embedded object: address only)
-    void* unk30;                        // 30
+    unsigned char refCount[0x10];          // 20  src: SHAPE (embedded object: address only); name src: GUESS (medium)
+    void* memoryBlock;                        // 30  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_14100cf20_refObj) == 0x38, "Struct_14100cf20_refObj layout");
 }
@@ -28,14 +28,14 @@ extern "C" int DAT_14369ac98;
 
 extern "C" __int64 sub_14100cf20(Opaque_14100cf20_ctx* ctx /* src: GUESS (low) */, volatile int* refObj /* src: GUESS (medium) */) {
     // Atomic decrement of the refcount at +0x20; only the last release tears the object down.
-    unsigned int prevCount = _InterlockedExchangeAdd((volatile long*)((Struct_14100cf20_refObj*)refObj)->unk20, -1);  // src: GUESS (high)
+    unsigned int prevCount = _InterlockedExchangeAdd((volatile long*)((Struct_14100cf20_refObj*)refObj)->refCount, -1);  // src: GUESS (high)
     if (prevCount == 1) {
-        void* child8 = ((Struct_14100cf20_refObj*)refObj)->unk08;  // src: GUESS (medium)
+        void* child8 = ((Struct_14100cf20_refObj*)refObj)->gpuResource;  // src: GUESS (medium)
         ((void (*)(void*))(*(IUnknown_vtbl**)child8)->Release)(child8);
         void* child0 = *(void**)refObj;  // src: GUESS (medium)
         if (child0)
             ((void (*)(void*))(*(IUnknown_vtbl**)child0)->Release)(child0);
-        Opaque_14100cf20_mem* mem = (Opaque_14100cf20_mem*)((Struct_14100cf20_refObj*)refObj)->unk30;  // src: GUESS (medium)
+        Opaque_14100cf20_mem* mem = (Opaque_14100cf20_mem*)((Struct_14100cf20_refObj*)refObj)->memoryBlock;  // src: GUESS (medium)
         if (MemoryManager_Instance_uiinitFence != 2)
             MemoryManager_Instance_cbuffer.OneTimeInit(&MemoryManager_Instance_uiinitFence);
         MemoryManager_Instance_cbuffer.Deallocate(mem, false);

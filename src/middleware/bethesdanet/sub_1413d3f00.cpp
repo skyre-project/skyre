@@ -9,7 +9,7 @@ namespace {
 struct Struct_1413d3f00_r8 {
     long unk00;  // 00
     unsigned char _pad_4[0x4];
-    int unk08;  // 08
+    int useCount;  // 08  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_1413d3f00_r8) == 0xC, "Struct_1413d3f00_r8 layout");
 }
@@ -19,8 +19,8 @@ namespace {
 struct Struct_1413d3f00_v6 {
     long unk00;  // 00
     unsigned char _pad_4[0x4];
-    int unk08;                          // 08
-    int unk0C;                          // 0C
+    int useCount;                          // 08  src: GUESS (medium)
+    int weakCount;                          // 0C  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_1413d3f00_v6) == 0x10, "Struct_1413d3f00_v6 layout");
 }
@@ -44,7 +44,7 @@ extern "C" long long sub_1413d3f00(void* object /* src: GUESS (low) */, SP* sess
     sessionCopy.c = 0;
     volatile Struct_1413d3f00_r8* r8 = (Struct_1413d3f00_r8*)session->c;
     if (r8) {
-        _InterlockedIncrement((volatile long*)&r8->unk08);
+        _InterlockedIncrement((volatile long*)&r8->useCount);
         r8 = (Struct_1413d3f00_r8*)session->c;
     }
     sessionCopy.p = session->p;
@@ -54,10 +54,10 @@ extern "C" long long sub_1413d3f00(void* object /* src: GUESS (low) */, SP* sess
     long long result = bnet_Request_AddHeader_FixedString(object, DAT_1420d6210, &text);
     volatile Struct_1413d3f00_v6* controlBlock = (Struct_1413d3f00_v6*)session->c;
     if (controlBlock) {
-        result = (unsigned int)_InterlockedExchangeAdd((long*)&controlBlock->unk08, -1);
+        result = (unsigned int)_InterlockedExchangeAdd((long*)&controlBlock->useCount, -1);
         if ((unsigned int)result == 1) {
             result = (*(long long (**)(void*))(*(char**)controlBlock))((void*)controlBlock);
-            if (_InterlockedExchangeAdd((long*)&controlBlock->unk0C, -1) == 1)
+            if (_InterlockedExchangeAdd((long*)&controlBlock->weakCount, -1) == 1)
                 return (*(long long (**)(void*))(*(char**)controlBlock + 8))((void*)controlBlock);
         }
     }

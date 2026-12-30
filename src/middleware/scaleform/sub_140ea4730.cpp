@@ -13,9 +13,9 @@ static_assert(sizeof(Struct_140ea4730_v3) == 0x8, "Struct_140ea4730_v3 layout");
 namespace {
 // Struct_140ea4730_a1: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_140ea4730_a1 {
-    unsigned char unk00;  // 00
+    unsigned char isActive;  // 00  src: GUESS (low)
     unsigned char _pad_1[0x7];
-    unsigned int unk08;  // 08
+    unsigned int deviceHandle;  // 08  src: GUESS (medium)
     unsigned char _pad_C[0x4];
 };
 static_assert(sizeof(Struct_140ea4730_a1) == 0x10, "Struct_140ea4730_a1 layout");
@@ -26,8 +26,8 @@ extern "C" void crt_security_check_cookie(unsigned long long cookie);  // 1415a8
 // locals: src: GUESS (confidence: medium) (named from their use)
 extern "C" void sub_140ea4730(Struct_140ea4730_a1* controller /* src: GUESS (medium) */) {
     if (controller) {
-        if (controller->unk00 == 1) {
-            unsigned int unk08 = controller->unk08;
+        if (controller->isActive == 1) {
+            unsigned int unk08 = controller->deviceHandle;
             unsigned long long outReport[4];
             outReport[0] = 0;
             outReport[1] = 0;

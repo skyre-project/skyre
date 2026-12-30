@@ -8,10 +8,10 @@ namespace {
 // Struct_140b1f400_a1: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
 struct Struct_140b1f400_a1 {
     unsigned char _pad_0[0x40];
-    unsigned long long unk40;           // 40
-    unsigned long long unk48;           // 48
+    unsigned long long minValues;           // 40  src: GUESS (medium)
+    unsigned long long maxValues;           // 48  src: GUESS (medium)
     unsigned char _pad_50[0xC];
-    unsigned char unk5C;  // 5C
+    unsigned char isDirty;  // 5C  src: GUESS (medium)
     unsigned char _pad_5D[0x3];
 };
 static_assert(sizeof(Struct_140b1f400_a1) == 0x60, "Struct_140b1f400_a1 layout");
@@ -37,7 +37,7 @@ extern "C" void sub_140b1f400(
             *reinterpret_cast<bool*>(storage) = newVal;
             if (markDirty) {
                 if ((oldVal != 0) != newVal)
-                    owner->unk5C = 1;
+                    owner->isDirty = 1;
             }
         }
         return;
@@ -82,8 +82,8 @@ extern "C" void sub_140b1f400(
     }
 
     if (clampToRange) {
-        int32_t maxVal = ((int32_t*)owner->unk48)[index];
-        int32_t minVal = ((int32_t*)owner->unk40)[index];
+        int32_t maxVal = ((int32_t*)owner->maxValues)[index];
+        int32_t minVal = ((int32_t*)owner->minValues)[index];
         if (val < minVal) {
             *valueSlot = minVal;
             return;

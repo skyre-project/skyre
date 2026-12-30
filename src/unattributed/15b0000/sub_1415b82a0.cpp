@@ -8,7 +8,7 @@ namespace {
 // Struct_1415b82a0_state_2: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_1415b82a0_state_2 {
     unsigned char _pad_0[0x20000];
-    unsigned char unk20000[0x8];  // 20000  src: SHAPE (embedded object: address only)
+    unsigned char chainTable[0x8];  // 20000  src: SHAPE (embedded object: address only); name src: GUESS (low)
 };
 static_assert(sizeof(Struct_1415b82a0_state_2) == 0x20008, "Struct_1415b82a0_state_2 layout");
 }
@@ -17,13 +17,13 @@ namespace {
 // Struct_1415b82a0_state: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_1415b82a0_state {
     unsigned char _pad_0[0x40000];
-    char* unk40000;                     // 40000
-    char* unk40008;                     // 40008
-    char* unk40010;                     // 40010
+    char* end;                     // 40000  src: GUESS (medium)
+    char* base;                     // 40008  src: GUESS (medium)
+    char* dictBase;                     // 40010  src: GUESS (low)
     unsigned char _pad_40018[0x8];
-    int unk40020;                       // 40020
-    int unk40024;                       // 40024
-    int unk40028;                       // 40028
+    int dictLimit;                       // 40020  src: GUESS (low)
+    int lowLimit;                       // 40024  src: GUESS (low)
+    int startIndex;                       // 40028  src: GUESS (low)
     unsigned char _pad_4002C[0x4];
 };
 static_assert(sizeof(Struct_1415b82a0_state) == 0x40030, "Struct_1415b82a0_state layout");
@@ -45,13 +45,13 @@ extern "C" char* sub_1415b82a0(Struct_1415b82a0_state* state /* src: GUESS (medi
         return nullptr;
     // clear first 128KB, fill second 128KB with 0xFF
     crt_memset(state, 0, 0x20000u);
-    crt_memset(((Struct_1415b82a0_state_2*)state)->unk20000, 0xFF, 0x20000u);
-    state->unk40028 = 0x10000;
-    state->unk40008 = src - 0x10000;
-    state->unk40010 = src - 0x10000;
-    state->unk40000 = src;
-    state->unk40020 = 0x10000;
-    state->unk40024 = 0x10000;
+    crt_memset(((Struct_1415b82a0_state_2*)state)->chainTable, 0xFF, 0x20000u);
+    state->startIndex = 0x10000;
+    state->base = src - 0x10000;
+    state->dictBase = src - 0x10000;
+    state->end = src;
+    state->dictLimit = 0x10000;
+    state->lowLimit = 0x10000;
     if (limit >= LZ4_compressBound(srcSize))
         return LZ4HC_compress_generic(state, src, dst, srcSize, limit, extra, 0);
     else

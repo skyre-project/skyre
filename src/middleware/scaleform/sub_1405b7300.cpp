@@ -8,8 +8,8 @@ namespace {
 // Struct_1405b7300_obj: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_1405b7300_obj {
     unsigned char _pad_0[0x8];
-    unsigned char unk08[0x4];           // 08  src: SHAPE (embedded object: address only)
-    unsigned char unk0C[0x4];           // 0C  src: SHAPE (embedded object: address only)
+    unsigned char refCount[0x4];           // 08  src: SHAPE (embedded object: address only); name src: GUESS (medium)
+    unsigned char weakRefCount[0x4];           // 0C  src: SHAPE (embedded object: address only); name src: GUESS (medium)
 };
 static_assert(sizeof(Struct_1405b7300_obj) == 0x10, "Struct_1405b7300_obj layout");
 }
@@ -46,10 +46,10 @@ extern "C" void sub_1405b7300() {
             do {
                 Struct_1405b7300_obj* obj = (Struct_1405b7300_obj*)e[0];
                 if (obj) {
-                    if (_InterlockedExchangeAdd((volatile long*)obj->unk08, -1) == 1) {
+                    if (_InterlockedExchangeAdd((volatile long*)obj->refCount, -1) == 1) {
                         void** vt = *(void***)obj;
                         ((void (*)(void*))vt[0])(obj);
-                        if (_InterlockedExchangeAdd((volatile long*)obj->unk0C, -1) == 1) {
+                        if (_InterlockedExchangeAdd((volatile long*)obj->weakRefCount, -1) == 1) {
                             void** vt2 = *(void***)obj;
                             ((void (*)(void*))vt2[1])(obj);
                         }
@@ -70,10 +70,10 @@ extern "C" void sub_1405b7300() {
             do {
                 Struct_1405b7300_obj* obj = (Struct_1405b7300_obj*)e[0];
                 if (obj) {
-                    if (_InterlockedExchangeAdd((volatile long*)obj->unk08, -1) == 1) {
+                    if (_InterlockedExchangeAdd((volatile long*)obj->refCount, -1) == 1) {
                         void** vt = *(void***)obj;
                         ((void (*)(void*))vt[0])(obj);
-                        if (_InterlockedExchangeAdd((volatile long*)obj->unk0C, -1) == 1) {
+                        if (_InterlockedExchangeAdd((volatile long*)obj->weakRefCount, -1) == 1) {
                             void** vt2 = *(void***)obj;
                             ((void (*)(void*))vt2[1])(obj);
                         }

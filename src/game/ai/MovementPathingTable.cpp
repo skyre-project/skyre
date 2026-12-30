@@ -12,9 +12,9 @@ namespace {
 // Struct_1407a07d0_self: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_1407a07d0_self {
     unsigned char _pad_0[0x108];
-    unsigned char unk108[0x418];  // +108
-    unsigned char unk520[0x100];        // 520  src: SHAPE (embedded object: address only)
-    unsigned char unk620[0x8];          // 620  src: SHAPE (embedded object: address only)
+    unsigned char count[0x418];  // +108  src: GUESS (low)
+    unsigned char streamBuffer[0x100];        // 520  src: SHAPE (embedded object: address only); name src: GUESS (medium)
+    unsigned char agentBuffer[0x8];          // 620  src: SHAPE (embedded object: address only); name src: GUESS (low)
 };
 static_assert(sizeof(Struct_1407a07d0_self) == 0x628, "Struct_1407a07d0_self layout");
 }
@@ -133,13 +133,13 @@ unsigned* MovementPathingTable::Construct_1407a07d0() {
     SKD_FN(1407a07d0);
     unsigned* self /* src: GUESS (high) */ = (unsigned*)this;
     *self = 0x80000000u;
-    BSTArrayBase_ctor((char*)&((Struct_1407a07d0_self*)self)->unk108[0]);
+    BSTArrayBase_ctor((char*)&((Struct_1407a07d0_self*)self)->count[0]);
 
     unsigned* sub = self + 0x44;  // src: GUESS (medium) (second sub-table)
     *sub = 0x80000000u;
     BSTArrayBase_ctor((char*)(sub + 0x102));
 
-    char* base_adj = (char*)((Struct_1407a07d0_self*)self)->unk520;  // src: GUESS (medium) (singleton base)
+    char* base_adj = (char*)((Struct_1407a07d0_self*)self)->streamBuffer;  // src: GUESS (medium) (singleton base)
     if (base_adj) {
         g_Main_Shutdown_ptr_2 = base_adj - 0x520;
     } else {
@@ -177,7 +177,7 @@ unsigned* MovementPathingTable::Construct_1407a07d0() {
         }
     }
 
-    char* buf620 = (char*)((Struct_1407a07d0_self*)self)->unk620;  // src: GUESS (medium) (second stream buffer)
+    char* buf620 = (char*)((Struct_1407a07d0_self*)self)->agentBuffer;  // src: GUESS (medium) (second stream buffer)
     slot.p0 = vtbl_14192fac8;
     slot.p1 = buf620;
     slot.p2 = buf620;

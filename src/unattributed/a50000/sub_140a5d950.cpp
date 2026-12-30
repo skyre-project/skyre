@@ -4,7 +4,7 @@
 namespace {
 // Struct_140a5d950_out: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_140a5d950_out {
-    void* unk00;  // 00
+    void* position;  // 00  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_140a5d950_out) == 0x8, "Struct_140a5d950_out layout");
 }
@@ -17,7 +17,7 @@ namespace {
 // Struct_140a5d950_self: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_140a5d950_self {
     unsigned char _pad_0[0x8];
-    void* unk08;  // 08
+    void* entries;  // 08  src: GUESS (medium)
     unsigned char _pad_10[0x8];
     int count;  // 18  src: GUESS (low)
     unsigned char _pad_1C[0x4];
@@ -27,7 +27,7 @@ static_assert(sizeof(Struct_140a5d950_self) == 0x20, "Struct_140a5d950_self layo
 extern "C" void BSTArrayBase_MoveItems(void* self, void* base, int dstIdx, int srcIdx, int count, int elemSize);  // 140ce0980
 
 extern "C" void* sub_140a5d950(Struct_140a5d950_self* self /* src: GUESS (medium) */, Struct_140a5d950_out* out /* src: GUESS (medium) */, u64* ptr /* src: GUESS (medium) */) {
-    Opaque_140a5d950_base* base = (Opaque_140a5d950_base*)self->unk08;  // src: GUESS (medium)
+    Opaque_140a5d950_base* base = (Opaque_140a5d950_base*)self->entries;  // src: GUESS (medium)
     int count = self->count;  // src: GUESS (medium)
     long long index = (long long)(*ptr - (unsigned long long)base) >> 3;  // src: GUESS (medium)
     if (count == 1) {
@@ -41,8 +41,8 @@ extern "C" void* sub_140a5d950(Struct_140a5d950_self* self /* src: GUESS (medium
         count = self->count;
     }
     if (count)
-        out->unk00 = (char*)self->unk08 + 8 * (unsigned int)index;
+        out->position = (char*)self->entries + 8 * (unsigned int)index;
     else
-        out->unk00 = 0;
+        out->position = 0;
     return out;  // src: GUESS (low)
 }

@@ -9,9 +9,9 @@ namespace {
 // Struct_1411a18e0_png: the fields this code uses; src: SHAPE (3 accesses, class not known)
 struct Struct_1411a18e0_png {
     unsigned char _pad_0[0x118];
-    void* unk118;  // 118
+    void* writeDataFn;  // 118  src: GUESS (medium)
     unsigned char _pad_120[0x160];
-    void* unk280;  // 280
+    void* outputFlushFn;  // 280  src: GUESS (low)
 };
 }
 extern "C" char str_141ab8e20[];
@@ -24,10 +24,10 @@ extern "C" void sub_1411a18e0(PngReadContext* png, void* io_ptr, void* read_fn) 
     void* fn = (void*)png_default_read_data;
     if (read_fn != 0) fn = read_fn;
     png->ioDataFn = fn;
-    if (((Struct_1411a18e0_png*)png)->unk118 != 0) {
-        ((Struct_1411a18e0_png*)png)->unk118 = 0;
+    if (((Struct_1411a18e0_png*)png)->writeDataFn != 0) {
+        ((Struct_1411a18e0_png*)png)->writeDataFn = 0;
         png_warning_a16f0(png, str_ItSAnErrorToSetBothReadDataFnAndWrite);
         png_warning_a16f0(png, str_sameStructureResettingWriteDataFnToNULL);
     }
-    ((Struct_1411a18e0_png*)png)->unk280 = 0;
+    ((Struct_1411a18e0_png*)png)->outputFlushFn = 0;
 }

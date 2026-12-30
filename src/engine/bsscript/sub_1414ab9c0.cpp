@@ -12,8 +12,8 @@ namespace {
 // Struct_1414ab9c0_inner: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_1414ab9c0_inner {
     unsigned char _pad_0[0x4];
-    unsigned char unk04[0x8];           // 04  src: SHAPE (embedded object: address only)
-    unsigned int unk0C;                 // 0C
+    unsigned char capacity[0x8];           // 04  src: SHAPE (embedded object: address only); name src: GUESS (low)
+    unsigned int goodIndex;                 // 0C  src: GUESS (low)
 };
 static_assert(sizeof(Struct_1414ab9c0_inner) == 0x10, "Struct_1414ab9c0_inner layout");
 }
@@ -23,7 +23,7 @@ namespace {
 struct Struct_1414ab9c0_entries {
     unsigned long long unk00;  // 00
     unsigned char _pad_8[0x8];
-    unsigned long long unk10;  // 10
+    unsigned long long next;  // 10  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_1414ab9c0_entries) == 0x18, "Struct_1414ab9c0_entries layout");
 }
@@ -34,7 +34,7 @@ struct Opaque_1414ab9c0_tmpAlloc;
 namespace {
 // Struct_1414ab9c0_bucket: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
 struct Struct_1414ab9c0_bucket {
-    void* unk00;                        // 00
+    void* key;                        // 00  src: GUESS (medium)
     unsigned int foundIndex;                 // 08  src: GUESS (low)
     unsigned char _pad_C[0x4];
     void* next;  // 10  src: GUESS (medium)
@@ -229,8 +229,8 @@ extern "C" bool sub_1414ab9c0(u64** tableOut /* src: GUESS (medium) */, BSMemSto
         table = (u64*)AllocWithHeader(0x30, 8);
         if (table) {
             u64* inner = table + 1;
-            *(u64*)((Struct_1414ab9c0_inner*)inner)->unk04 = 0;
-            ((Struct_1414ab9c0_inner*)inner)->unk0C = 0;
+            *(u64*)((Struct_1414ab9c0_inner*)inner)->capacity = 0;
+            ((Struct_1414ab9c0_inner*)inner)->goodIndex = 0;
             inner[2] = (u64)g_BSScript_Internal_ReadableTypeTable_data;
             inner[3] = (u64)GetScrapHeap();
             inner[4] = 0;
@@ -255,7 +255,7 @@ extern "C" bool sub_1414ab9c0(u64** tableOut /* src: GUESS (medium) */, BSMemSto
             *((unsigned int*)table + 4) = cap;
             *((unsigned int*)table + 5) = cap;
             if (cap != 0) {
-                u64* p = &entries->unk10;
+                u64* p = &entries->next;
                 do {
                     *p = 0;
                     p += 3;
@@ -367,7 +367,7 @@ extern "C" bool sub_1414ab9c0(u64** tableOut /* src: GUESS (medium) */, BSMemSto
                         if (varMap.entries) {
                             bucket = (Struct_1414ab9c0_bucket*)(varMap.entries + 0x18ULL * (hash & (varMap.cap - 1)));
                             if (bucket->next) {
-                                while ((char*)bucket->unk00 != varName.data) {
+                                while ((char*)bucket->key != varName.data) {
                                     bucket = (Struct_1414ab9c0_bucket*)bucket->next;
                                     if ((char**)bucket == (char**)varMap.sentinel)
                                         goto not_found;

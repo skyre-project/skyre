@@ -10,7 +10,7 @@ namespace {
 // Struct_1408d0fa0_unk158: the fields this code uses; src: SHAPE (1 accesses, class not known)
 struct Struct_1408d0fa0_unk158 {
     unsigned char _pad_0[0x20];
-    char* unk20;  // 20
+    char* combatController;  // 20  src: GUESS (low)
 };
 }
 
@@ -18,7 +18,7 @@ namespace {
 // Struct_1408d0fa0_tls_6a0: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_1408d0fa0_tls_6a0 {
     unsigned char _pad_0[0x158];
-    char* unk158;  // 158
+    char* threadContext;  // 158  src: GUESS (low)
 };
 static_assert(sizeof(Struct_1408d0fa0_tls_6a0) == 0x160, "Struct_1408d0fa0_tls_6a0 layout");
 }
@@ -27,7 +27,7 @@ namespace {
 // Struct_1408d0fa0_target: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_1408d0fa0_target {
     unsigned char _pad_0[0xC8];
-    unsigned int unkC8;  // C8
+    unsigned int actorState;  // C8  src: GUESS (low)
 };
 static_assert(sizeof(Struct_1408d0fa0_target) == 0xCC, "Struct_1408d0fa0_target layout");
 }
@@ -70,7 +70,7 @@ struct RefGuard {
 }  // namespace
 
 extern "C" float sub_1408d0fa0(Struct_1408d0fa0_actor* actor /* src: GUESS (low) */) {
-    Struct_140877130* ctx = (Struct_140877130*)((Struct_1408d0fa0_unk158*)(((Struct_1408d0fa0_tls_6a0*)tls_6a0)->unk158))->unk20;  // src: GUESS (medium) TLS context object
+    Struct_140877130* ctx = (Struct_140877130*)((Struct_1408d0fa0_unk158*)(((Struct_1408d0fa0_tls_6a0*)tls_6a0)->threadContext))->combatController;  // src: GUESS (medium) TLS context object
     Struct_1408d0fa0_target* target;  // src: GUESS (medium) object whose flags are tested
     unsigned int formHandle;  // src: GUESS (medium) handle taken from ctx
     // Use the direct pointer when set, otherwise fall back to the handle
@@ -96,7 +96,7 @@ extern "C" float sub_1408d0fa0(Struct_1408d0fa0_actor* actor /* src: GUESS (low)
         refGuard.ptr = (char*)target;
     }
 
-    unsigned int flags = target->unkC8 & 0x1C0000u;  // src: GUESS (medium) flag bits tested at +0xC8
+    unsigned int flags = target->actorState & 0x1C0000u;  // src: GUESS (medium) flag bits tested at +0xC8
     float result;  // src: GUESS (medium) return value
     if (flags != 0 && flags != 0x140000u) {
         result = kFloat_1_copy10;

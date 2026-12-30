@@ -7,7 +7,7 @@ struct Struct_140cfb0a0_self {
     unsigned char _pad_0[0x8];
     int unk08;  // 08
     unsigned char _pad_C[0xC];
-    unsigned char unk18[0x10];          // 18  src: SHAPE (embedded object: address only)
+    unsigned char userEvent[0x10];          // 18  src: SHAPE (embedded object: address only); name src: GUESS (medium)
     int unk28;                          // 28
     int unk2C;                          // 2C
 };
@@ -21,5 +21,5 @@ extern "C" char** sub_140cfb0a0(Struct_140cfb0a0_self* self, int field28 /* src:
     self->unk28 = field28;
     self->unk2C = field2c;
     char** fixedString = (char**)InputEvent_QUserEvent_7eed0();  // src: GUESS (medium) (global BSFixedString fetched by GetGlobalBSFixedString)
-    return (char**)BSFixedString_assign_b11e0(&self->unk18, fixedString);
+    return (char**)BSFixedString_assign_b11e0(&self->userEvent, fixedString);
 }

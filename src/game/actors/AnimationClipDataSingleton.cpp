@@ -73,7 +73,7 @@ namespace {
 // Struct_14053fbb0_refEntry: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_14053fbb0_refEntry {
     unsigned char _pad_0[0x50];
-    unsigned char unk50[0x8];  // 50  src: SHAPE (embedded object: address only)
+    unsigned char filenames[0x8];  // 50  src: SHAPE (embedded object: address only); name src: GUESS (medium)
 };
 static_assert(sizeof(Struct_14053fbb0_refEntry) == 0x58, "Struct_14053fbb0_refEntry layout");
 }
@@ -83,7 +83,7 @@ struct Struct_14053fbb0_releasedEntry {
     unsigned char _pad_0[0x10];
     unsigned char unk10[0x28];          // 10  src: SHAPE (embedded object: address only)
     unsigned char unk38[0x18];          // 38  src: SHAPE (embedded object: address only)
-    unsigned char unk50[0x8];           // 50  src: SHAPE (embedded object: address only)
+    unsigned char filenames[0x8];           // 50  src: SHAPE (embedded object: address only); name src: GUESS (medium)
 };
 static_assert(sizeof(Struct_14053fbb0_releasedEntry) == 0x58, "Struct_14053fbb0_releasedEntry layout");
 }
@@ -404,13 +404,13 @@ volatile signed __int32* AnimationClipDataSingleton::GetBehaviorProjectFilenames
     char* lookupResult = nullptr;  // src: GUESS (medium)
     Struct_14053fbb0_refEntry* refEntry = nullptr;  // src: GUESS (medium)
     if (BSTHashMapBase_GetAt(&this->clipGeneratorData, key, (int**)&refEntry))
-        lookupResult = (char*)&refEntry->unk50;
+        lookupResult = (char*)&refEntry->filenames;
     if (!lookupResult)
         lookupResult = (char*)&this->emptyFilenames;
     // Drop the reference taken by the lookup; tear down the entry on the last release.
     if (refEntry && _InterlockedExchangeAdd((long volatile*)refEntry, -1) == 1) {
         Struct_14053fbb0_releasedEntry* releasedEntry = (Struct_14053fbb0_releasedEntry*)refEntry;  // src: GUESS (medium)
-        ((void (*)(char** self))BSTArray_BSFixedString_dtor)((char**)&releasedEntry->unk50);
+        ((void (*)(char** self))BSTArray_BSFixedString_dtor)((char**)&releasedEntry->filenames);
         BSTArray_dtor_40f60((char*)&releasedEntry->unk38);
         BSTArrayBase_Destroy_eb420((char*)&releasedEntry->unk10);
         operator_delete_sized(releasedEntry, 0x68);

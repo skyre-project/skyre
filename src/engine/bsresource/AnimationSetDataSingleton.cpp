@@ -61,11 +61,11 @@ namespace {
 // Struct_140542d30_list: the fields this code uses; src: SHAPE (4 accesses, class not known)
 struct Struct_140542d30_list {
     unsigned char _pad_0[0x14];
-    unsigned char unk14[0x8];           // 14
-    unsigned int unk1C;                 // 1C
-    void* unk20;                        // 20
+    unsigned char bucketCount[0x8];           // 14  src: GUESS (medium)
+    unsigned int lastFreeIndex;                 // 1C  src: GUESS (low)
+    void* sentinel;                        // 20  src: GUESS (medium)
     unsigned char _pad_28[0x8];
-    unsigned long long unk30;  // 30
+    unsigned long long buckets;  // 30  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_140542d30_list) == 0x38, "Struct_140542d30_list layout");
 }
@@ -356,10 +356,10 @@ char* AnimationSetDataSingleton::Construct() {
     Struct_140542d30_self_2* self /* src: GUESS (high) */ = (Struct_140542d30_self_2*)this;
     char* const list = (char*)self;
     *(char**)g_AnimationSetDataSingleton_ctor_ptr = list;  // the only one
-    *(unsigned long long*)&((Struct_140542d30_list*)list)->unk14[0] = 0;  // an empty BSTHashMap: name of a project -> its animations
-    ((Struct_140542d30_list*)list)->unk1C = 0;
-    *(void**)&((Struct_140542d30_list*)list)->unk20 = g_AnimationSetDataSingleton_ctor_data;
-    ((Struct_140542d30_list*)list)->unk30 = 0;
+    *(unsigned long long*)&((Struct_140542d30_list*)list)->bucketCount[0] = 0;  // an empty BSTHashMap: name of a project -> its animations
+    ((Struct_140542d30_list*)list)->lastFreeIndex = 0;
+    *(void**)&((Struct_140542d30_list*)list)->sentinel = g_AnimationSetDataSingleton_ctor_data;
+    ((Struct_140542d30_list*)list)->buckets = 0;
     StreamPointer collated;
     if (!ReadCollated(self, collated)) ReadFolders(self);
     return list;
