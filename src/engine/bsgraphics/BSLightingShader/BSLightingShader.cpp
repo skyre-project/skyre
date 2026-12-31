@@ -1813,7 +1813,7 @@ long long BSLightingShader::SetupGeometry(char* pass__p /* src: COMMONLIB (a_cur
 
     if ((d & 0x8000) && type != kHair) {
         const auto viewOf = [](void* texture) { return (unsigned long long)TexOf((NiSourceTexture*)texture); };
-        renderstate::SetTexture(11, viewOf(g_BSGraphics_ShadowSampleSet));
+        renderstate::SetTexture(11, viewOf(g_BSGraphics_State));
         renderstate::SetAddressMode(11, 3);
         renderstate::SetFilterMode(11, 1);
         if (shadowMaps && g_pNiSourceTexture_2) {

@@ -2300,7 +2300,7 @@ void RaceSexMenu::ChangeHeadPreset(FxDelegateArgs* self /* src: GUESS (high) */)
         return;
     }
 
-    const float* fade = (const float*)g_UIManager_ctor_pMenuCursorState;  // src: GUESS (low)
+    const float* fade = (const float*)g_pMenuCursor;  // src: GUESS (low)
     char* message = BSInputEventPool_AddMouseEvent(g_BSInputDeviceManager_ctor_ptr, 3, 0, fade[1], fade[2], 0.0f, 0);  // src: GUESS (low)
     UIMessageQueue_AddScaleformEvent(&g_pInterfaceStrings->raceSexMenu, message);
 
@@ -2390,7 +2390,7 @@ bool RaceSexMenu::ProcessButton_14096b480(void* buttonEvent__p) {
     const Struct_14096b480_a2* buttonEvent /* src: GUESS (medium) */ = (const Struct_14096b480_a2*)buttonEvent__p;
     float x = buttonEvent->buttonValue;
     if (x != 0.0f && buttonEvent->heldSeconds == 0.0f) {
-        if (*(const float*)&((Struct_14096b480_DAT_143210e38*)(*(char**)&g_UIManager_ctor_pMenuCursorState))->cursorX / *(const float*)&menu->screenWidth > kFloat_0p45) {
+        if (*(const float*)&((Struct_14096b480_DAT_143210e38*)(*(char**)&g_pMenuCursor))->cursorX / *(const float*)&menu->screenWidth > kFloat_0p45) {
             menu->isRotating = true;
             return false;
         }

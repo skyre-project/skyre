@@ -57,7 +57,7 @@ LABEL_2:
         *dst++ = ch;
         ch = *cursor++;
     }
-    cfg = (Struct_14063be60*)g_pBSTEventSink;
+    cfg = (Struct_14063be60*)g_pAppResourceCaching_Manager;
     *dst = 0;
     if (cfg->unk12D && token[0]) {
         hash = BSResource_SkipPrefix_cdfc0(token, str_Data_copy3);

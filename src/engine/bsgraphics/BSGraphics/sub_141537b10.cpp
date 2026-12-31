@@ -132,10 +132,10 @@ extern "C" void sub_141537b10(bool bit4Flag /* src: GUESS (low) */, bool useAltB
         TagScope tag(0x69);
 
         float savedFloats[2];  // src: GUESS (medium) saved pair restored after the blend step
-        sub_14101d730(g_BSGraphics_ShadowSampleSet, savedFloats);
+        sub_14101d730(g_BSGraphics_State, savedFloats);
 
         float blendVal = useAltBlend ? f1stPersonFarDepthRangeControlDriven_Display : f1stPersonFarDepthRange_Display;  // src: GUESS (medium)
-        BSGraphics_State_SetViewDepthRange(g_BSGraphics_ShadowSampleSet, 0.0f, blendVal);
+        BSGraphics_State_SetViewDepthRange(g_BSGraphics_State, 0.0f, blendVal);
 
         if (g_BSGraphics_RenderLocalMap_int != 0xC) {
             g_BSGraphics_RenderLocalMap_int = 0xC;
@@ -151,7 +151,7 @@ extern "C" void sub_141537b10(bool bit4Flag /* src: GUESS (low) */, bool useAltB
             g_BSGraphics_RenderLocalMap_pStateCache |= 0x80u;
         }
 
-        BSGraphics_State_SetViewDepthRange(g_BSGraphics_ShadowSampleSet, savedFloats[0], savedFloats[1]);
+        BSGraphics_State_SetViewDepthRange(g_BSGraphics_State, savedFloats[0], savedFloats[1]);
     }
 
     {

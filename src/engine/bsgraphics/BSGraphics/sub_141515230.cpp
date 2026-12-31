@@ -14,7 +14,7 @@ extern "C" char DAT_143331f40[];
 extern "C" long long DAT_1433d3d28;
 extern "C" long long sub_141515230(NiCamera* camera /* src: GUESS (medium) */, BSShaderAccumulator* accumulator /* src: GUESS (medium) */, unsigned int flags /* src: GUESS (high) */) {
     if (camera) {
-        BSGraphics_State_SetCameraData((BSGraphics__State*)g_BSGraphics_ShadowSampleSet, camera, flags);
+        BSGraphics_State_SetCameraData((BSGraphics__State*)g_BSGraphics_State, camera, flags);
         // flag 0x400: request the viewport update before accumulating
         if ((flags & 0x400) != 0)
             BSGraphics_Renderer_UpdateViewPort(BSGraphics_gRenderer, 0, 0, true);

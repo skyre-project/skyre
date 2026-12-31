@@ -1,4 +1,4 @@
-// name: hkpToiEvent::operator=  // src: GUESS (confidence: medium) (copies a 0x130-byte structure member by member; hkpContinuousSimulation::simulateToi keeps the event it works on that way)
+// name: hkpSolverInfo::operator=  // src: GUESS (confidence: high) (copies every member of an hkpSolverInfo, its six DeactivationInfo records too)
 // sub_1410d9d10: copies an hkpSolverInfo member by member. simulateToi takes the solver settings of the world with it before it changes some.
 #include "types/hkpSolverInfo.h"
 

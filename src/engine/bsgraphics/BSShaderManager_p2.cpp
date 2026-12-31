@@ -503,7 +503,7 @@ void BSShaderManager::Initialize() {
     {
         RefPtr texRef;  // src: GUESS (high)
         BSShaderManager_GetTexture("Data\\Textures\\Effects\\ProjectedNoise.dds", 1, (void**)&texRef.p, 0);
-        AssignRef(&g_BSGraphics_ShadowSampleSet, texRef.p);
+        AssignRef(&g_BSGraphics_State, texRef.p);
     }
     {
         RefPtr texRef;  // src: GUESS (high)

@@ -222,7 +222,7 @@ __forceinline bool IsMouseButtonWithOtherUse(InputEvent* event) {
 }
 
 __forceinline void* NewMouseEvent(unsigned int kind) {
-    const float* const cursor = g_UIManager_ctor_pMenuCursorState;  // MenuCursor: x and y are its second and third number
+    const float* const cursor = g_pMenuCursor;  // MenuCursor: x and y are its second and third number
     return BSInputEventPool_AddMouseEvent(g_BSInputDeviceManager_ctor_ptr, kind, 0, cursor[1], cursor[2], 0.0f, 0);
 }
 

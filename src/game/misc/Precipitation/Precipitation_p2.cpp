@@ -778,7 +778,7 @@ void Precipitation::UpdateOcclusionMask() {
         if (rbx_ptr) {
             precipData->SetupMask();
             BSGraphics_Renderer_Lock(BSGraphics_gRenderer);
-            BSGraphics_State_SetCameraData((BSGraphics__State*)g_BSGraphics_ShadowSampleSet, (NiCamera*)(precipData->occlusionData).camera, 0);
+            BSGraphics_State_SetCameraData((BSGraphics__State*)g_BSGraphics_State, (NiCamera*)(precipData->occlusionData).camera, 0);
 
             RefPtr camGuard((RefObj_14040ea30*)Main_spWorldRoot->camera);  // src: GUESS (low)
             Struct_14040ea30_camRaw* camRaw = (Struct_14040ea30_camRaw*)camGuard.p;  // src: GUESS (medium) raw camera object for position deltas

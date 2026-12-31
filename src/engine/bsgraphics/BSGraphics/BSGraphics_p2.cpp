@@ -1681,11 +1681,11 @@ void BSGraphics::UpdateCameraProjection() {
                 float nearPlane = obj->GetNearDistance();  // src: GUESS (medium) (near plane passed to setter)
                 camera->SetPerspectiveFrustum(fov, nearPlane, farPlane, (*(unsigned int*)&g_BSGraphics_Renderer_Init_07b70_int_33), (*(unsigned int*)&g_BSGraphics_Renderer_Init_07b70_int_34), false, false, kFloat_80);
                 char tmp[8];  // src: GUESS (low) (scratch output buffer)
-                Struct_1415377f0_result* result = (Struct_1415377f0_result*)sub_14101d730(g_BSGraphics_ShadowSampleSet, tmp);  // src: GUESS (low) (returned pointer to two floats)
+                Struct_1415377f0_result* result = (Struct_1415377f0_result*)sub_14101d730(g_BSGraphics_State, tmp);  // src: GUESS (low) (returned pointer to two floats)
                 g_BSGraphics_float_3 = result->minDepth;
                 g_BSGraphics_float_4 = result->maxDepth;
                 float clampedY = fminf(result->maxDepth, kFloat_0p999998);  // src: GUESS (medium) (clamped second component)
-                BSGraphics_State_SetViewDepthRange(g_BSGraphics_ShadowSampleSet, g_BSGraphics_float_3, clampedY);
+                BSGraphics_State_SetViewDepthRange(g_BSGraphics_State, g_BSGraphics_float_3, clampedY);
             }
         }
     }
@@ -1703,7 +1703,7 @@ void BSGraphics::RefreshCameraViewport() {
             float fov = sceneGraph->cameraFOV;  // src: GUESS (medium)
             float nearDistance = sceneGraph->GetNearDistance();  // src: GUESS (high)
             camera->SetPerspectiveFrustum(fov, nearDistance, g_BSGraphics_float_2, (*(unsigned*)&g_BSGraphics_Renderer_Init_07b70_int_33), (*(unsigned*)&g_BSGraphics_Renderer_Init_07b70_int_34), false, false, kFloat_80);
-            BSGraphics_State_SetViewDepthRange(g_BSGraphics_ShadowSampleSet, g_BSGraphics_float_3, g_BSGraphics_float_4);
+            BSGraphics_State_SetViewDepthRange(g_BSGraphics_State, g_BSGraphics_float_3, g_BSGraphics_float_4);
         }
     }
 }

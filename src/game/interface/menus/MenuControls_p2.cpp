@@ -365,7 +365,7 @@ __forceinline bool IsUserEvent(ButtonEvent* button, const clib::BSFixedString& n
 __forceinline void* AddKeyEvent(MenuEvent type, unsigned int key) { return KeyEventQueue_AddEntry(g_BSInputDeviceManager_ctor_ptr, type, key, 0, 0, 0); }
 
 __forceinline void* AddMouseEvent(MenuEvent type, unsigned int button, float wheel) {
-    const float* cursor = g_UIManager_ctor_pMenuCursorState;
+    const float* cursor = g_pMenuCursor;
     return BSInputEventPool_AddMouseEvent(g_BSInputDeviceManager_ctor_ptr, type, button, cursor[1], cursor[2], wheel, 0);
 }
 

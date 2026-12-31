@@ -313,8 +313,8 @@ struct PlaceMarkerCB : CallbackBase {
         refCount = 0;
         vt = vtbl_1419873e0;
         menu = m;
-        f1 = *(float*)(g_UIManager_ctor_pMenuCursorState + 4);
-        f2 = *(float*)(g_UIManager_ctor_pMenuCursorState + 8);
+        f1 = *(float*)(g_pMenuCursor + 4);
+        f2 = *(float*)(g_pMenuCursor + 8);
     }
 };
 
@@ -333,8 +333,8 @@ struct FastTravelCB : CallbackBase {
         refCount = 0;
         vt = vtbl_141987410;
         menu = m;
-        f1 = *(float*)(g_UIManager_ctor_pMenuCursorState + 4);
-        f2 = *(float*)(g_UIManager_ctor_pMenuCursorState + 8);
+        f1 = *(float*)(g_pMenuCursor + 4);
+        f2 = *(float*)(g_pMenuCursor + 8);
     }
 };
 

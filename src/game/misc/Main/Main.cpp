@@ -1527,8 +1527,8 @@ struct SkyColors {
 __forceinline PlayerCharacter* Player() { return (PlayerCharacter*)g_pPlayer; }
 __forceinline NiAVObject* FirstPersonModel() { return Player()->Get3D1(true); }
 __forceinline BSCullingProcess* CullingProcess(unsigned i) { return ((BSCullingProcess**)g_pBSCullingProcess)[i]; }
-__forceinline void AddCamera(NiCamera* camera, bool unk) { sub_14101cb50(g_BSGraphics_ShadowSampleSet, camera, unk, nullptr); }
-__forceinline void UseCamera(NiCamera* camera) { BSGraphics_State_SetCameraData(g_BSGraphics_ShadowSampleSet, camera, 1); }
+__forceinline void AddCamera(NiCamera* camera, bool unk) { sub_14101cb50(g_BSGraphics_State, camera, unk, nullptr); }
+__forceinline void UseCamera(NiCamera* camera) { BSGraphics_State_SetCameraData(g_BSGraphics_State, camera, 1); }
 __forceinline void SetTarget(unsigned slot, int target) { BSGraphics_Renderer_SetRenderTarget(BSGraphics_gRenderTargetManager, slot, target, kSetTargetMode, 1); }
 __forceinline void SetClearColor(float red, float green) { BSGraphics_Renderer_SetClearColor(BSGraphics_gRenderer, red, green, 0.0f, 0.0f); }
 __forceinline void ClearTarget() { BSGraphics_Renderer_ClearRenderTargetViewNone(BSGraphics_gRenderer); }
@@ -1608,7 +1608,7 @@ __forceinline void PrepareCameras(NiCamera* camera, bool drawsFirstPerson) {
     }
     AddCamera(camera, false);
     AddCamera(camera, true);
-    UpdatePreviousFrameHistory(g_BSGraphics_ShadowSampleSet);
+    UpdatePreviousFrameHistory(g_BSGraphics_State);
     UseCamera(camera);
     DrawWorld_RenderShadowCasters();
 }

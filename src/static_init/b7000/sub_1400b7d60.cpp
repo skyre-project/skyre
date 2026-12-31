@@ -4,11 +4,11 @@
 #include <stdlib.h>
 #include "global_names.h"  // global names
 
-extern "C" void sub_14093b310(void* obj);
+extern "C" void CompassMarkers_ctor(void* obj);  // 14093b310
 extern "C" void dtor_1417a6650(void);
 extern "C" char DAT_1432567b0[];
 
 extern "C" void sub_1400b7d60(void) {
-  sub_14093b310(g_FloatingQuestMarker_Update_pGFxValue);
+  CompassMarkers_ctor(g_FloatingQuestMarker_Update_pGFxValue);
   atexit((void(*)(void))dtor_1417a6650);
 }

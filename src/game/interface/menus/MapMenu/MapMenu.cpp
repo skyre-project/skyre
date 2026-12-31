@@ -1144,7 +1144,7 @@ MapMenu* MapMenu::Construct() {
     } else {
         fVal = kFloat_1_copy9;
     }
-    ((Struct_14099ac90_DAT_143210e38*)g_UIManager_ctor_pMenuCursorState)->cursorSensitivity = fVal;
+    ((Struct_14099ac90_DAT_143210e38*)g_pMenuCursor)->cursorSensitivity = fVal;
 
     char* ws = WorldCameraMode_DetermineMapWorld();
     *(char**)&this->worldSpace = ws;
@@ -1368,7 +1368,7 @@ __int64 MapMenu::ProcessMessage(UIMessage* msg /* src: GUESS (medium) */) {
             float adjustedLeft = GetAspectRatioAdjustedValue_703b0(scaleform);
             float heightLeft = (float)(unsigned int)g_BSGraphics_Renderer_Init_07b70_int_34 - adjustedTop;
             float widthLeft = (float)(unsigned int)g_BSGraphics_Renderer_Init_07b70_int_33 - adjustedLeft;
-            MenuCursor_SetCursorBounds(g_UIManager_ctor_pMenuCursorState, adjustedLeft, adjustedTop, widthLeft, heightLeft);
+            MenuCursor_SetCursorBounds(g_pMenuCursor, adjustedLeft, adjustedTop, widthLeft, heightLeft);
             g_tes->ShowCellNode(0, 0, 0);
             ((Struct_14099c180_unk08*)(((Struct_14099c180_entry*)g_ScreenSplatter_Init_pScreenSplatter)->reference))->flags |= 1u;
             NiNode* grassRoot = (NiNode*)((Struct_14099c180_DAT_1421a05f8*)BGSGrassManager_pInstance)->grassNode;
@@ -1431,7 +1431,7 @@ __int64 MapMenu::ProcessMessage(UIMessage* msg /* src: GUESS (medium) */) {
             BSFadeNode_bFadeEnabled = 1;
             BSFadeNode_bDrawFadingEnabled = 1;
             BSFadeNode_iFadeEnableCounter = 0;
-            MenuCursor_SetCursorBounds(g_UIManager_ctor_pMenuCursorState, 0.0f, 0.0f, (float)(unsigned int)g_BSGraphics_Renderer_Init_07b70_int_33, (float)(unsigned int)g_BSGraphics_Renderer_Init_07b70_int_34);
+            MenuCursor_SetCursorBounds(g_pMenuCursor, 0.0f, 0.0f, (float)(unsigned int)g_BSGraphics_Renderer_Init_07b70_int_33, (float)(unsigned int)g_BSGraphics_Renderer_Init_07b70_int_34);
             BSShaderAccumulator_bSimpleWaterMode = 0;
             (g_tes)->forceUpdateMultiBoundExterior = 0;
             BSShaderManager_SetInterior((g_tes)->interiorCell != nullptr);
@@ -1544,7 +1544,7 @@ __int64 MapMenu::ProcessMessage(UIMessage* msg /* src: GUESS (medium) */) {
                     pos[0] = x;
                     pos[1] = y;
                     pos[2] = z;
-                    Menu_CenterCursorAndHide(g_UIManager_ctor_pMenuCursorState);
+                    Menu_CenterCursorAndHide(g_pMenuCursor);
                     MapCamera_TransitionToTarget((char*)&this->camera, (__int64)pos, fMapWorldTargetTransitionTime);
                 } else {
                     handled = 0;
@@ -1646,13 +1646,13 @@ __int64 MapMenu::ProcessMessage(UIMessage* msg /* src: GUESS (medium) */) {
                     pos[1] = g_RegisterTrackedReference_float_26;
                     pos[2] = g_RegisterTrackedReference_float_27;
                 }
-                Menu_CenterCursorAndHide(g_UIManager_ctor_pMenuCursorState);
+                Menu_CenterCursorAndHide(g_pMenuCursor);
                 MapCamera_TransitionToTarget((char*)&this->camera, (__int64)pos, fMapWorldTargetTransitionTime);
                 Menu_SendUserEvent(&((BSUIMessageData*)msg->data)->fixedStr, handled);
                 return 0;
             }
             if (handled && !skipMove) {
-                Menu_CenterCursorAndHide(g_UIManager_ctor_pMenuCursorState);
+                Menu_CenterCursorAndHide(g_pMenuCursor);
                 MapCamera_TransitionToTarget((char*)&this->camera, (__int64)pos, fMapWorldTargetTransitionTime);
             }
             Menu_SendUserEvent(&((BSUIMessageData*)msg->data)->fixedStr, handled);
@@ -1678,7 +1678,7 @@ void* MapMenu::RefreshPlatform_14099cd70() {
     SKD_FN(14099cd70);
     IMenu_RefreshPlatform((char*)this);
     bool flagClear = (unsigned char)BSInputManager_IsGamepadConnected(g_Main_ctor_ptr) == 0;  // src: GUESS (low)
-    MenuCursorState* target = (MenuCursorState*)g_UIManager_ctor_pMenuCursorState;  // src: GUESS (low)
+    MenuCursorState* target = (MenuCursorState*)g_pMenuCursor;  // src: GUESS (low)
     if (flagClear)
         target->cursorSpeedScale = 1.0f;
     else
@@ -1881,7 +1881,7 @@ void MapMenu::UpdateEdgePan(float scale /* src: GUESS (low) */) {
     if (!this->controlsReady && !this->localMapMenu.unk303FC)
         return;
 
-    float* bounds = (float*)g_UIManager_ctor_pMenuCursorState;  // src: GUESS (medium)
+    float* bounds = (float*)g_pMenuCursor;  // src: GUESS (medium)
     float halfW = (bounds[5] + bounds[3]) * 0.5f;  // src: GUESS (medium)
     float halfH = (bounds[6] + bounds[4]) * 0.5f;  // src: GUESS (medium)
     float extentX = bounds[5] - halfW;  // src: GUESS (medium)
@@ -1991,8 +1991,8 @@ void MapMenu::PlaceMarker() {
                 alloc->refCount = 0;
                 alloc->vtbl = PlacePlayerMarkerCallbackFunctor_vftable;
                 alloc->menu = this;
-                alloc->cursorX = ((Struct_14099e7f0_DAT_143210e38*)g_UIManager_ctor_pMenuCursorState)->cursorX;
-                alloc->cursorY = ((Struct_14099e7f0_DAT_143210e38*)g_UIManager_ctor_pMenuCursorState)->cursorY;
+                alloc->cursorX = ((Struct_14099e7f0_DAT_143210e38*)g_pMenuCursor)->cursorX;
+                alloc->cursorY = ((Struct_14099e7f0_DAT_143210e38*)g_pMenuCursor)->cursorY;
                 refObj = alloc;
             } else {
                 refObj = 0;
@@ -2031,7 +2031,7 @@ void MapMenu::PlaceMarker() {
                 MemoryManager_Instance_cbuffer.Deallocate((void*)bstrData, 0);
             }
         } else {
-            this->PlacePlayerSetMarker(*(float*)&((Struct_14099e7f0_DAT_143210e38*)g_UIManager_ctor_pMenuCursorState)->cursorX, *(float*)&((Struct_14099e7f0_DAT_143210e38*)g_UIManager_ctor_pMenuCursorState)->cursorY);
+            this->PlacePlayerSetMarker(*(float*)&((Struct_14099e7f0_DAT_143210e38*)g_pMenuCursor)->cursorX, *(float*)&((Struct_14099e7f0_DAT_143210e38*)g_pMenuCursor)->cursorY);
         }
     }
 }

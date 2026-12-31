@@ -1,4 +1,4 @@
-// name: ExteriorGrid::InitCellTables  // src: GUESS (confidence: low) (zeroes 32x32 per-cell tables, stores callback pointers and resets fields at fixed offsets, looks lik)
+// name: hkpCollisionDispatcher::resetCreationFunctions  // src: GUESS (confidence: high) (puts the function for unknown pairs in all the 32x32 tables of a hkpCollisionDispatcher)
 // hkpCollisionDispatcher forgets every registered collision agent: the tables for pairs of shapes all point at entry 0, which
 // holds the agent that does nothing.
 #include "types/hkpCollisionDispatcher.h"

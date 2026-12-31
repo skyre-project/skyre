@@ -64,7 +64,7 @@ bool ClickHandler::ProcessButton_140960d30(ButtonEvent* stick__p /* src: GUESS (
         }
     }
 
-    float* cfg = g_UIManager_ctor_pMenuCursorState;  // src: GUESS (low) menu navigation tuning values
+    float* cfg = g_pMenuCursor;  // src: GUESS (low) menu navigation tuning values
     float d = cfg[2];  // src: GUESS (low) third tuning value
     int type = (x == 0.0f || y != 0.0f) ? 3 : 2;  // src: GUESS (low) message type from axis state
     InterfaceStrings* target = g_pInterfaceStrings;  // src: GUESS (medium) UI message target

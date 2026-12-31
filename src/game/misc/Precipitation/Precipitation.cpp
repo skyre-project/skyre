@@ -227,7 +227,7 @@ void Precipitation::SetupMask() {
 __int64 Precipitation::RenderMask(void* transformBlock /* src: GUESS (medium) written at +0xED0..+0xF00 */) {
     SKD_FN(14040f6f0);
     BSGraphics_Renderer_Lock(BSGraphics_gRenderer);
-    BSGraphics_State_SetCameraData(g_BSGraphics_ShadowSampleSet, *(void**)((__int64)this + 0x50), 0);
+    BSGraphics_State_SetCameraData(g_BSGraphics_State, *(void**)((__int64)this + 0x50), 0);
     NiCamera* camera = Main_spWorldRoot->camera;  // src: GUESS (medium) camera held by the global
     if (camera)
         _InterlockedIncrement((volatile long*)((Struct_14040f530_slot58*)camera)->refCount);  // take a reference while the camera is in use

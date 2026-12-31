@@ -131,10 +131,10 @@ char LocalMapMenu__InputHandler::ProcessInputEvent(ButtonEvent* event__p /* src:
             UserEvents* moveModeEvents = g_pUserEvents;  // src: GUESS (medium) global UI singleton
             if (*(void**)(event->QUserEvent()) == (void*)moveModeEvents->localMapMoveMode.data) {
                 Struct_140994a30_localMap* localMap = (Struct_140994a30_localMap*)this->localMapMenu;  // src: GUESS (low)
-                float mouseX = ((Struct_140994a30_DAT_143210e38*)g_UIManager_ctor_pMenuCursorState)->cursorX;  // src: GUESS (medium) cursor X
+                float mouseX = ((Struct_140994a30_DAT_143210e38*)g_pMenuCursor)->cursorX;  // src: GUESS (medium) cursor X
                 // Cursor inside the map rectangle: update the map flag from the event's scroll values.
                 if (mouseX >= localMap->minX && mouseX <= localMap->maxX) {
-                    float mouseY = ((Struct_140994a30_DAT_143210e38*)g_UIManager_ctor_pMenuCursorState)->cursorY;  // src: GUESS (medium) cursor Y
+                    float mouseY = ((Struct_140994a30_DAT_143210e38*)g_pMenuCursor)->cursorY;  // src: GUESS (medium) cursor Y
                     if (mouseY >= localMap->minY && mouseY <= localMap->maxY) {
                         if (event->value == 0.0f || event->heldDownSecs < 0.0f) {
                             *(char*)&localMap->isDragging = 0;

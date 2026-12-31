@@ -683,11 +683,11 @@ void UI3DSceneManager::DrawUIElements(int requestedScheme /* src: GUESS (medium)
 
     // shadow path is only taken when the scene node's flag is set
     bool shadowEnabled = (((Struct_14101e4e0*)((*(char**)&((ImageSpaceManager*)ImageSpaceManager_pInstance)->BSImagespaceShaderISTemporalAA)))->isEnabled != 0 && requestedScheme != 6 && requestedScheme != 3);  // src: GUESS (low)
-    sub_14101cb50(g_BSGraphics_ShadowSampleSet, renderCamera, shadowEnabled, 1);
-    UpdatePreviousFrameHistory(g_BSGraphics_ShadowSampleSet);
+    sub_14101cb50(g_BSGraphics_State, renderCamera, shadowEnabled, 1);
+    UpdatePreviousFrameHistory(g_BSGraphics_State);
     unsigned int shadowFlags = shadowEnabled;  // src: GUESS (low)
     unsigned int passFlags = shadowFlags | 0x200u;  // src: GUESS (low)
-    BSGraphics_State_SetCameraData(g_BSGraphics_ShadowSampleSet, renderCamera, passFlags);
+    BSGraphics_State_SetCameraData(g_BSGraphics_State, renderCamera, passFlags);
 
     if (requestedScheme != 0) {
         if ((int)this->currentlightScheme == 4 && iLoadingMenuShadowLightFlags_Display_ != 0) {

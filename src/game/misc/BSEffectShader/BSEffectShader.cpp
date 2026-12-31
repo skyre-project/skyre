@@ -740,7 +740,7 @@ int64_t BSEffectShader::SetupGeometry(char* a2__p) {
 
         if ((techniqueBits & 0x20000) != 0) {
             D3DXMatrixTranspose_a9c78(&((unsigned int*)programData->perGeometryData)[programData->unk5D], &(*(unsigned char(*)[1])((Struct_141557090_v137_2*)shapeGeometry)->projectionMatrix));
-            Struct_141557090_tex* tex = (Struct_141557090_tex*)*(char**)&g_BSGraphics_ShadowSampleSet->rendererTexture;
+            Struct_141557090_tex* tex = (Struct_141557090_tex*)*(char**)&g_BSGraphics_State->rendererTexture;
             void* srv = tex ? tex->resourceView : nullptr;
             if (((void*)g_BSGraphics_Renderer_Init_07b70_ptr_3) != srv) {
                 (g_BSGraphics_Renderer_Init_07b70_index) |= 4u;

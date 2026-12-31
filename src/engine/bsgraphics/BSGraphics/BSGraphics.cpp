@@ -814,7 +814,7 @@ unsigned long long BSGraphics::VolumetricLightingUpdateConstants(Struct_1415312d
 
     const Point3& zero = *(const Point3*)&NiPoint3_ZERO;
     const Point3 cameraPosition = zero + *(const Point3*)&g_BSGraphics_UpdateCameraState_float;
-    void* const viewProjection = BSGraphics_State_FindCameraDataCache(g_BSGraphics_ShadowSampleSet, camera, 0) + 0xB0;
+    void* const viewProjection = BSGraphics_State_FindCameraDataCache(g_BSGraphics_State, camera, 0) + 0xB0;
     WriteShadowMatrices(constants, sun, cameraPosition);
     D3DXMatrixTranspose_a9c78(constants.viewProjection, viewProjection);
     alignas(16) float inverse[4][4];

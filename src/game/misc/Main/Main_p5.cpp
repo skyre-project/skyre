@@ -152,7 +152,7 @@ __forceinline void RenderRequests(Main* self) {
 }
 
 // The picture may be drawn smaller than the screen; what follows here is drawn in full size.
-__forceinline void AllowSmallPicture(bool isAllowed) { sub_14101e2d0(g_BSGraphics_ShadowSampleSet, isAllowed); }
+__forceinline void AllowSmallPicture(bool isAllowed) { sub_14101e2d0(g_BSGraphics_State, isAllowed); }
 __forceinline void BeginFullSize() {
     AllowSmallPicture(false);
     BSGraphics_UpdatePerFrameConstants(BSGraphics_gRenderer, 0);
@@ -270,7 +270,7 @@ extern "C" long long DAT_1433508d0;
 // locals: src: GUESS (confidence: high) (named from their use)
 int Main::Swap() {
     SKD_FN(1406565b0);
-    DynamicResolution_Update(g_BSGraphics_ShadowSampleSet);
+    DynamicResolution_Update(g_BSGraphics_State);
     BSGraphics_Renderer_Lock(BSGraphics_gRenderer);
     BSGraphics_Renderer_Begin((long long)BSGraphics_gRenderer, 0);
     RenderRequests(this);
@@ -316,7 +316,7 @@ int Main::Swap() {
     BSGraphics_Renderer_Unlock(BSGraphics_gRenderer);
     if (bEnableAutoDynamicResolution_Display) {
         const float load = ReturnZero_10dd0(BSGraphics_gRenderer);
-        if (load != 0.0f) sub_14101e300(g_BSGraphics_ShadowSampleSet, load);
+        if (load != 0.0f) sub_14101e300(g_BSGraphics_State, load);
     }
     return BSThreadStagesManager_SetThreadStage(kStage9);
 }

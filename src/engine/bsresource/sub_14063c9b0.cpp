@@ -66,7 +66,7 @@ extern "C" void** sub_14063c9b0(Struct_14063c9b0_self* self /* src: GUESS (high)
     BSResourceEntryArray_Clear_3c8a0(&self->unk88);
     BSResource_EntryDB_Clear_3c7e0(&self->unk58);
     BSResource_ClearEntryArray_3c720(&self->unk28);
-    g_pBSTEventSink = 0;
+    g_pAppResourceCaching_Manager = 0;
     self->unk10 = BSTEventSink_TESDataHandlerPostBuildFileListEvent_vftable;
     self->unk08 = BSTEventSink_BSResource_ArchiveRegisteredEvent_vftable;
     self->vtbl = BSTEventSink_BSResource_NameFoundEvent_vftable;

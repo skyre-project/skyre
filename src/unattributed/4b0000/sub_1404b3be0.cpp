@@ -1,4 +1,4 @@
-// name: BSEffectShaderProperty::CopyPropertiesToState  // src: GUESS (confidence: medium) (copies a long run of effect-field offsets into a state struct, plus a node lookup via FindReferenceF)
+// name: BSTempEffectSimpleDecal::FillCreationData  // src: GUESS (confidence: medium) (copies what the decal knows into the DECAL_CREATION_DATA it is created again from)
 // Fills the creation data of a decal from an existing one, so that the same decal can be placed again: its texture sets, place, size,
 // projection and the settings of its material. It is attached to the 3D of the object the mesh belongs to, or to the mesh itself.
 #include <intrin.h>

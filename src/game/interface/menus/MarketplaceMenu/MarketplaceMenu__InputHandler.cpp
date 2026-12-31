@@ -187,7 +187,7 @@ char MarketplaceMenu__InputHandler::HandleCursorEvent(Struct_140580bc0* params /
 char MarketplaceMenu__InputHandler::ProcessInputEvent(Struct_140581480* argBlock /* src: GUESS (low) */) {
     SKD_FN(140581480);
     if (!BSInputManager_IsGamepadConnected(g_Main_ctor_ptr)) {
-        MenuCursorState* floatPair = (MenuCursorState*)g_UIManager_ctor_pMenuCursorState;  // src: GUESS (low) float pair global
+        MenuCursorState* floatPair = (MenuCursorState*)g_pMenuCursor;  // src: GUESS (low) float pair global
         Struct_140581480* argData = argBlock;  // src: GUESS (low) argument block passed as argBlock
         typedef void (*fn_t)(float, float, unsigned, unsigned);
         ((fn_t)&sub_1415ba590)(floatPair->cursorX, floatPair->cursorY,

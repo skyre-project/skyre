@@ -1,4 +1,4 @@
-// name: GFxTextField::GFxTextField  // src: GUESS (confidence: low) (sets vtables and refcount, builds a default text format, initializes many fields, and loops over 10 )
+// name: GFxTextCompositionString::GFxTextCompositionString  // src: GUESS (confidence: high) (sets the vtable of GFxTextCompositionString, empties the string and its ten highlight styles)
 // It is GFxTextCompositionString: the text that is being entered with an input method, inside a text field.
 // The text gets the field's format and ten highlighters, and there is a look for each kind of its segments.
 #include <new>

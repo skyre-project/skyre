@@ -27,7 +27,7 @@ extern "C" void sub_141539a70(unsigned char updateMode /* src: GUESS (low) */) {
         else
             fadeValue = 1.0f;
         BSGraphics_Renderer_SetClearColor(BSGraphics_gRenderer, fadeValue, 0.0f, 0.0f, 0.0f);
-        BSGraphics_State_SetCameraData((BSGraphics__State*)g_BSGraphics_ShadowSampleSet, cameraState, updateMode);  // BSGraphics::State::SetCameraData (known name)
+        BSGraphics_State_SetCameraData((BSGraphics__State*)g_BSGraphics_State, cameraState, updateMode);  // BSGraphics::State::SetCameraData (known name)
         g_pNiCamera = cameraState;
         if (g_BSGraphics_State_UpdateCameraData_flag)
             sub_141539b10();  // BSShaderAccumulator::ProcessPassList (known name)

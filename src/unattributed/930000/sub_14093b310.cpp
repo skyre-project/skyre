@@ -1,4 +1,4 @@
-// name: InitLargeArrayContainer  // src: GUESS (confidence: low) (constructs 0xC4 24-byte elements via EH iterator, zeroes a 0x240-byte block, inits two embedded arra)
+// name: CompassMarkers::CompassMarkers  // src: GUESS (confidence: medium) (four movie values and a position for every marker of the compass; the class name is ours)
 // sub_14093b310: constructor of the markers of the compass (the one object of its kind is g_FloatingQuestMarker_Update_pGFxValue):
 // empty values for the movie, all positions zero, no markers and no tracked places.
 #include "types/GFxValue.h"

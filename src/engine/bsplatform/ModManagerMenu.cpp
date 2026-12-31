@@ -844,7 +844,7 @@ ModManagerMenu* ModManagerMenu::DeletingDtor(unsigned int flags /* src: GUESS (m
         ModManager_ClearStateFlags(g_ContentMenu, (char*)16);
     }
     ((void (*)(void*))sub_1405f3ce0)(g_pRequester);
-    MenuCursorState* globalData = (MenuCursorState*)g_UIManager_ctor_pMenuCursorState;  // src: GUESS (low) (float block read at +4 and +8)
+    MenuCursorState* globalData = (MenuCursorState*)g_pMenuCursor;  // src: GUESS (low) (float block read at +4 and +8)
     float scaleY = globalData->cursorY;  // src: GUESS (low)
     float scaleX = globalData->cursorX;  // src: GUESS (low)
     void* viewport = BSInputEventPool_AddMouseEvent(g_BSInputDeviceManager_ctor_ptr, 3, 0, scaleX, scaleY, 0.0f, 0);  // src: GUESS (low)

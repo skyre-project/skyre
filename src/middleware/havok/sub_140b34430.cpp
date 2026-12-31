@@ -5,7 +5,7 @@
 #include "types/hkpContactMgrFactory.h"
 
 extern "C" char vtbl_1419e6840[];
-extern "C" void sub_140b36280(hkpCollisionDispatcher* self);  // fills the tables of the collision qualities
+extern "C" void hkpCollisionDispatcher_resetCreationFunctions(hkpCollisionDispatcher* self);  // 140b36280: fills the tables of the collision qualities
 
 extern "C" hkpCollisionDispatcher* sub_140b34430(hkpCollisionDispatcher* self, void* defaultCollisionAgent, hkpContactMgrFactory* defaultContactMgrFactory) {
     havok::InitObject(self, vtbl_1419e6840);
@@ -45,7 +45,7 @@ extern "C" hkpCollisionDispatcher* sub_140b34430(hkpCollisionDispatcher* self, v
         }
     }
     for (int type = 0; type < 32; ++type) self->hasAlternateType[type] = 1u << type;  // each type is its own only alternate
-    sub_140b36280(self);
+    hkpCollisionDispatcher_resetCreationFunctions(self);
     self->agent3Registered = false;
     return self;
 }

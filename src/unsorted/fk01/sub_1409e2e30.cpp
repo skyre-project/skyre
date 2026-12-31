@@ -1,4 +1,4 @@
-// name: RegisterScriptEventSinks  // src: GUESS (confidence: medium) (fetches the ScriptEventSourceHolder singleton before each of 47 sink registrations on a1's subobject)
+// name: SkyrimVM::UnregisterScriptEventSinks  // src: GUESS (confidence: high) (takes the script machine out of the 47 event sources of ScriptEventSourceHolder it listens to)
 // sub_1409e2e30: takes the script machine out of the 47 event sources of ScriptEventSourceHolder it listens to
 #include "types/BSTEvent.h"
 #include "types/ScriptEventSourceHolder.h"

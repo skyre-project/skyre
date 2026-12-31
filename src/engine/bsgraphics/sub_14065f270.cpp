@@ -44,14 +44,14 @@ extern "C" LRESULT sub_14065f270(HWND hWnd, UINT msg, WPARAM wParam, LPARAM lPar
                 BSGraphics_Renderer_SetWindowActiveState(BSGraphics_gRenderer, true);
                 if (g_Main_ctor_ptr)
                     sub_140cf9790(g_Main_ctor_ptr, false);
-                if (g_UIManager_ctor_pMenuCursorState)
-                    SetCursorVisibility(g_UIManager_ctor_pMenuCursorState, false);
+                if (g_pMenuCursor)
+                    SetCursorVisibility(g_pMenuCursor, false);
             }
         } else {
             if (appMain && *((unsigned char*)&appMain->gameActive) && !NiPointer_NiNode_spcameraPath)
                 appMain->SetActive(false);
-            if (g_UIManager_ctor_pMenuCursorState)
-                SetCursorVisibility(g_UIManager_ctor_pMenuCursorState, true);
+            if (g_pMenuCursor)
+                SetCursorVisibility(g_pMenuCursor, true);
             BSGraphics_Renderer_SetWindowActiveState(BSGraphics_gRenderer, false);
         }
         return 0;
@@ -66,8 +66,8 @@ extern "C" LRESULT sub_14065f270(HWND hWnd, UINT msg, WPARAM wParam, LPARAM lPar
 
     case WM_NCHITTEST: {  // 0x84
         LRESULT hit = DefWindowProcA(hWnd, WM_NCHITTEST, wParam, lParam);  // src: GUESS (medium)  hit-test result
-        if (g_UIManager_ctor_pMenuCursorState)
-            SetCursorVisibility(g_UIManager_ctor_pMenuCursorState, hit != HTCLIENT);  // src: GUESS (low)
+        if (g_pMenuCursor)
+            SetCursorVisibility(g_pMenuCursor, hit != HTCLIENT);  // src: GUESS (low)
         return hit;  // src: GUESS (low)
     }
 

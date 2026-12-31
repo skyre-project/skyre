@@ -139,7 +139,7 @@ __int64 CursorMenu::ProcessMessage(UIMessage* message /* src: GUESS (medium) */)
         MenuControls_RegisterHandler(g_pMenuControls, menuRect);
         void* obj = self->uiMovie;
         if (obj) {
-            float* payload = (float*)g_UIManager_ctor_pMenuCursorState;  // src: GUESS (low) float payload source
+            float* payload = (float*)g_pMenuCursor;  // src: GUESS (low) float payload source
             Arg notify;  // src: GUESS (medium) notify message sent to movie
             notify.a = 1;
             notify.x = payload[1];
@@ -183,7 +183,7 @@ bool CursorMenu::CanProcess(ButtonEvent* event /* src: GUESS (high) */) {
 char CursorMenu::ProcessMouseMove(Struct_14092a1d0* mouseEvent /* src: GUESS (medium) */) {
     SKD_FN(14092a1d0);
     CursorMenu* cursorMenu = this;
-    MenuCursor_UpdatePosition(g_UIManager_ctor_pMenuCursorState, mouseEvent);
+    MenuCursor_UpdatePosition(g_pMenuCursor, mouseEvent);
     return 1;
 }
 
@@ -192,7 +192,7 @@ char CursorMenu::ProcessMouseMove(Struct_14092a1d0* mouseEvent /* src: GUESS (me
 char CursorMenu::ProcessThumbstick(ButtonEvent* event) {
     SKD_FN(14092a1f0);
     CursorMenu* a1 = this;
-    CursorMenu_UpdateCursorFromStick(g_UIManager_ctor_pMenuCursorState, event);
+    CursorMenu_UpdateCursorFromStick(g_pMenuCursor, event);
     return 1;
 }
 
@@ -270,7 +270,7 @@ void CursorMenu::InitCursorBounds() {
     float width = (float)g_BSGraphics_Renderer_Init_07b70_int_34 - cursorX;  // src: GUESS (medium) (screen width minus x)
     float height = (float)g_BSGraphics_Renderer_Init_07b70_int_33 - cursorY;  // src: GUESS (medium) (screen height minus y)
 
-    MenuCursorState* cursorState = (MenuCursorState*)(*(char**)&g_UIManager_ctor_pMenuCursorState);  // src: GUESS (medium) (cursor state block, fields at +0x04..+0x2c)
+    MenuCursorState* cursorState = (MenuCursorState*)(*(char**)&g_pMenuCursor);  // src: GUESS (medium) (cursor state block, fields at +0x04..+0x2c)
     cursorState->minCursorX = cursorY;
     cursorState->minCursorY = cursorX;
     cursorState->maxCursorX = height;

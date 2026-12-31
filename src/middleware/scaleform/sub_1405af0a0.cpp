@@ -68,8 +68,8 @@ extern "C" void sub_1405af0a0(void** self) {
     }
     ((void (*)(void*))sub_1405f3ce0)(g_pRequester);
     void* uiCursorEvent = BSInputEventPool_AddMouseEvent(g_BSInputDeviceManager_ctor_ptr, 3, 0,
-                             ((Struct_1405af0a0_DAT_143210e38*)g_UIManager_ctor_pMenuCursorState)->cursorX,
-                             ((Struct_1405af0a0_DAT_143210e38*)g_UIManager_ctor_pMenuCursorState)->cursorY,
+                             ((Struct_1405af0a0_DAT_143210e38*)g_pMenuCursor)->cursorX,
+                             ((Struct_1405af0a0_DAT_143210e38*)g_pMenuCursor)->cursorY,
                              0.0f, 0);
     UIMessageQueue_AddScaleformEvent(((Struct_1405af0a0_DAT_1421a05c8*)g_pInterfaceStrings)->topMenu, uiCursorEvent);
     self[8] = vtbl_1418ef260;

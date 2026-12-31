@@ -553,7 +553,7 @@ __int64 TweenMenu::ProcessMessage(UIMessage* uiMessage /* src: GUESS (medium) */
         TweenMenu_StartMenuOpenAnim(this);
         sub_14095f6f0(g_pMenuControls, (char*)&this->storedKeyRepeatShort, (char*)&this->storedKeyRepeatLong);
         sub_14095f710(g_pMenuControls, fTweenShortRepeatRate_Interface, fTweenLongRepeatRate_Interface);
-        Menu_CenterCursorAndHide(g_UIManager_ctor_pMenuCursorState);
+        Menu_CenterCursorAndHide(g_pMenuCursor);
     } else if (msgType == 3) {
         PlayerCamera_StopTweenMenuMode((*(char**)&PlayerCamera_pInstance));
         sub_14095f710(g_pMenuControls, self_->storedKeyRepeatShort, self_->storedKeyRepeatLong);

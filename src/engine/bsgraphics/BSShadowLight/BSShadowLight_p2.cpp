@@ -686,7 +686,7 @@ void BSShadowLight::RenderShadowMap(
     const Point3 up = Column(camera->world.rotate, 1);
     const Point3 right = Column(camera->world.rotate, 2);
     const __m128 viewport = _mm_setr_ps(0.0f, 1.0f, 1.0f, 0.0f);
-    sub_14101c720(g_BSGraphics_ShadowSampleSet, &camera->world.translate.x, &forward.x, &up.x, &right.x, &view, &viewport);
+    sub_14101c720(g_BSGraphics_State, &camera->world.translate.x, &forward.x, &up.x, &right.x, &view, &viewport);
 
     // The matrices that this has made are for a camera at 0.
     Mat toCamera = Load(g_BSGraphics_UpdatePerFrameConstants_vector);
