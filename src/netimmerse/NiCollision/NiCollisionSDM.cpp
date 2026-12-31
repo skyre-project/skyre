@@ -12,99 +12,18 @@
 #include "global_names.h"  // global names
 
 namespace {
-// Struct_g_NiCollisionSDM_pTableFn: the fields this code uses; src: SHAPE (confidence: low, one object only because its slots are read by fixed numbers; 35 accesses, class not known)
-struct Struct_g_NiCollisionSDM_pTableFn {
-    unsigned char _pad_0[0x8];
-    unsigned long long unk08;           // 08
-    unsigned long long unk10;           // 10
-    unsigned long long unk18;           // 18
-    unsigned long long unk20;           // 20
-    unsigned long long unk28;           // 28
-    unsigned long long unk30;           // 30
-    unsigned long long unk38;           // 38
-    unsigned long long unk40;           // 40
-    unsigned long long unk48;           // 48
-    unsigned long long unk50;           // 50
-    unsigned long long unk58;           // 58
-    unsigned long long unk60;           // 60
-    unsigned long long unk68;           // 68
-    unsigned long long unk70;           // 70
-    unsigned long long unk78;           // 78
-    unsigned long long unk80;           // 80
-    unsigned long long unk88;           // 88
-    unsigned long long unk90;           // 90
-    unsigned long long unk98;           // 98
-    unsigned long long unkA0;           // A0
-    unsigned long long unkA8;           // A8
-    unsigned long long unkB0;           // B0
-    unsigned long long unkB8;           // B8
-    unsigned long long unkC0;           // C0
-    unsigned long long unkC8;           // C8
-    unsigned long long unkD0;           // D0
-    unsigned long long unkD8;           // D8
-    unsigned long long unkE0;           // E0
-    unsigned long long unkE8;           // E8
-    unsigned long long unkF0;           // F0
-    unsigned long long unkF8;           // F8
-    unsigned long long unk100;          // 100
-    unsigned long long unk108;          // 108
-    unsigned long long unk110;          // 110
-    unsigned long long unk118;          // 118
+// The kinds of bounding volumes; src: GAMEBRYO_SRC (NiBoundingVolume::BVType)
+enum VolumeType {
+    kSphere = 0,
+    kBox = 1,
+    kCapsule = 2,
+    kLozenge = 3,  // not used any more
+    kUnion = 4,
+    kHalfSpace = 5,
+    kVolumeTypeCount = 6,
 };
-}
-
-namespace {
-// Struct_NiBoundingVolume_ms_pfnFindFuncTable: the fields this code uses; src: SHAPE (confidence: low, one object only because its slots are read by fixed numbers; 35 accesses, class not known)
-struct Struct_NiBoundingVolume_ms_pfnFindFuncTable {
-    unsigned char _pad_0[0x8];
-    unsigned long long unk08;           // 08
-    unsigned long long unk10;           // 10
-    unsigned long long unk18;           // 18
-    unsigned long long unk20;           // 20
-    unsigned long long unk28;           // 28
-    unsigned long long unk30;           // 30
-    unsigned long long unk38;           // 38
-    unsigned long long unk40;           // 40
-    unsigned long long unk48;           // 48
-    unsigned long long unk50;           // 50
-    unsigned long long unk58;           // 58
-    unsigned long long unk60;           // 60
-    unsigned long long unk68;           // 68
-    unsigned long long unk70;           // 70
-    unsigned long long unk78;           // 78
-    unsigned long long unk80;           // 80
-    unsigned long long unk88;           // 88
-    unsigned long long unk90;           // 90
-    unsigned long long unk98;           // 98
-    unsigned long long unkA0;           // A0
-    unsigned long long unkA8;           // A8
-    unsigned long long unkB0;           // B0
-    unsigned long long unkB8;           // B8
-    unsigned long long unkC0;           // C0
-    unsigned long long unkC8;           // C8
-    unsigned long long unkD0;           // D0
-    unsigned long long unkD8;           // D8
-    unsigned long long unkE0;           // E0
-    unsigned long long unkE8;           // E8
-    unsigned long long unkF0;           // F0
-    unsigned long long unkF8;           // F8
-    unsigned long long unk100;          // 100
-    unsigned long long unk108;          // 108
-    unsigned long long unk110;          // 110
-    unsigned long long unk118;          // 118
-};
-}
-
-namespace {
-// Struct_NiBoundingVolume_ms_pfnTriFindFuncTable: the fields this code uses; src: SHAPE (confidence: low, one object only because its slots are read by fixed numbers; 5 accesses, class not known)
-struct Struct_NiBoundingVolume_ms_pfnTriFindFuncTable {
-    unsigned char _pad_0[0x8];
-    unsigned long long unk08;           // 08
-    unsigned long long unk10;           // 10
-    unsigned long long unk18;           // 18
-    unsigned long long unk20;           // 20
-    unsigned long long unk28;           // 28
-};
+using IntersectFunction = void*;  // the tables hold functions of several kinds
+using PairTable = IntersectFunction[kVolumeTypeCount];  // one row: the first volume; one column: the second one
 }
 extern "C" unsigned int DAT_14331dcd4;
 extern "C" void NiCollisionSDM_Init();
@@ -138,18 +57,6 @@ struct Opaque_140f2f760_scratchB;
 struct Opaque_140f2f760_scratchA;
 // Opaque_140f2d940_arg: an object the code only passes on; src: SHAPE (class not known)
 struct Opaque_140f2d940_arg;
-namespace {
-// Struct_140f25680_table30A: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
-struct Struct_140f25680_table30A {
-    unsigned long long sphereTriTest;           // 00  src: GUESS (medium)
-    unsigned long long boxTriTest;           // 08  src: GUESS (medium)
-    unsigned long long capsuleTriTest;           // 10  src: GUESS (medium)
-    unsigned long long unk18;           // 18
-    unsigned long long unionTriTest;           // 20  src: GUESS (medium)
-    unsigned long long halfSpaceTriTest;           // 28  src: GUESS (medium)
-};
-static_assert(sizeof(Struct_140f25680_table30A) == 0x30, "Struct_140f25680_table30A layout");
-}
 extern "C" void* crt_NiMalloc(unsigned long long size);
 extern "C" void NiStream_RegisterLoader(const char* name, void* fn);
 extern "C" void NiCollisionData_CreateObject(void);
@@ -211,15 +118,11 @@ long long NiCollisionSDM::Construct_140f25640() {
 }
 
 // sub_140f25680  name: NiCollisionSDM::Init  // src: FO4_PDB (NiCollisionSDM::Init, Diaphora partial match (Same KOKA hash and constants, ratio 0.765), agrees with candidate rank 1)
-// NiCollisionData class registration: registers the stream-factory callback and builds four function-pointer tables (two 0x120-byte, two 0x30-byte), once.
+// Registers the stream loaders of the bounding volumes and builds the four tables of functions for two volumes, or a volume and a triangle; once.
 // static
 void NiCollisionSDM::Init() {
     SKD_FN(140f25680);
     if (!NiCollisionSDM_ms_bInitialized) {
-        unsigned long long* table120A;  // src: GUESS (low) (0x120-byte table, slots 0-35)
-        unsigned long long* table120B;  // src: GUESS (low) (second 0x120-byte table, slots 0-35)
-        Struct_140f25680_table30A* table30A;  // src: GUESS (low) (first 0x30-byte table)
-        unsigned long long* table30B;  // src: GUESS (low) (second 0x30-byte table)
         NiCollisionSDM_ms_bInitialized = 1;
         NiStream_RegisterLoader(str_NiCollisionData, (void*)NiCollisionData_CreateObject);
         g_NiCollisionSDM_qword_4 = (unsigned long long)NiBoxBV_CreateFromStream;
@@ -228,100 +131,108 @@ void NiCollisionSDM::Init() {
         g_NiCollisionSDM_qword_6 = (unsigned long long)NiSphereBV_ConvertLozengeToSphereBoundingVolume;
         NiBoundingVolume_ms_apfnLoaders = (unsigned long long)NiSphereBV_CreateFromStream;
         g_NiCollisionSDM_qword_7 = (unsigned long long)NiUnionBV_Create_3d300;
-        table120A = (unsigned long long*)crt_NiMalloc(0x120);
-        table120A[0] = (unsigned long long)NiSphereBV_SphereSphereTestIntersect;
-        ((Struct_g_NiCollisionSDM_pTableFn*)table120A)->unk30 = (unsigned long long)NiBoxBV_BoxSphereTestIntersect;
-        ((Struct_g_NiCollisionSDM_pTableFn*)table120A)->unk38 = (unsigned long long)NiBoxBV_BoxBoxTestIntersect;
-        ((Struct_g_NiCollisionSDM_pTableFn*)table120A)->unk40 = (unsigned long long)NiBoxBV_BoxCapsuleTestIntersect;
-        ((Struct_g_NiCollisionSDM_pTableFn*)table120A)->unk60 = (unsigned long long)NiCapsuleBV_CapsuleSphereTestIntersect;
-        ((Struct_g_NiCollisionSDM_pTableFn*)table120A)->unk70 = (unsigned long long)NiCapsuleBV_CapsuleCapsuleTestIntersect;
-        ((Struct_g_NiCollisionSDM_pTableFn*)table120A)->unkE0 = (unsigned long long)NiUnionBV_UnionUnionTestIntersect;
-        ((Struct_g_NiCollisionSDM_pTableFn*)table120A)->unkF0 = (unsigned long long)sub_140f3a090;
-        ((Struct_g_NiCollisionSDM_pTableFn*)table120A)->unkF8 = (unsigned long long)sub_140f3a140;
-        ((Struct_g_NiCollisionSDM_pTableFn*)table120A)->unk100 = (unsigned long long)NiHalfSpaceBV_TestMovingCapsule;
-        ((Struct_g_NiCollisionSDM_pTableFn*)table120A)->unk08 = 0;
-        ((Struct_g_NiCollisionSDM_pTableFn*)table120A)->unk10 = 0;
-        ((Struct_g_NiCollisionSDM_pTableFn*)table120A)->unk18 = 0;
-        ((Struct_g_NiCollisionSDM_pTableFn*)table120A)->unk20 = 0;
-        ((Struct_g_NiCollisionSDM_pTableFn*)table120A)->unk28 = 0;
-        ((Struct_g_NiCollisionSDM_pTableFn*)table120A)->unk48 = 0;
-        ((Struct_g_NiCollisionSDM_pTableFn*)table120A)->unk50 = 0;
-        ((Struct_g_NiCollisionSDM_pTableFn*)table120A)->unk58 = 0;
-        ((Struct_g_NiCollisionSDM_pTableFn*)table120A)->unk68 = 0;
-        ((Struct_g_NiCollisionSDM_pTableFn*)table120A)->unk78 = 0;
-        ((Struct_g_NiCollisionSDM_pTableFn*)table120A)->unk80 = 0;
-        ((Struct_g_NiCollisionSDM_pTableFn*)table120A)->unk88 = 0;
-        ((Struct_g_NiCollisionSDM_pTableFn*)table120A)->unk90 = 0;
-        ((Struct_g_NiCollisionSDM_pTableFn*)table120A)->unk98 = 0;
-        ((Struct_g_NiCollisionSDM_pTableFn*)table120A)->unkA0 = 0;
-        ((Struct_g_NiCollisionSDM_pTableFn*)table120A)->unkA8 = 0;
-        ((Struct_g_NiCollisionSDM_pTableFn*)table120A)->unkB0 = 0;
-        ((Struct_g_NiCollisionSDM_pTableFn*)table120A)->unkB8 = 0;
-        ((Struct_g_NiCollisionSDM_pTableFn*)table120A)->unkC0 = (unsigned long long)NiUnionBV_UnionOtherTestIntersect;
-        ((Struct_g_NiCollisionSDM_pTableFn*)table120A)->unkC8 = (unsigned long long)NiUnionBV_UnionOtherTestIntersect;
-        ((Struct_g_NiCollisionSDM_pTableFn*)table120A)->unkD0 = (unsigned long long)NiUnionBV_UnionOtherTestIntersect;
-        ((Struct_g_NiCollisionSDM_pTableFn*)table120A)->unkD8 = 0;
-        ((Struct_g_NiCollisionSDM_pTableFn*)table120A)->unkE8 = (unsigned long long)NiUnionBV_UnionOtherTestIntersect;
-        ((Struct_g_NiCollisionSDM_pTableFn*)table120A)->unk108 = 0;
-        ((Struct_g_NiCollisionSDM_pTableFn*)table120A)->unk110 = 0;
-        ((Struct_g_NiCollisionSDM_pTableFn*)table120A)->unk118 = (unsigned long long)sub_140f3a3c0;
-        table120B = (unsigned long long*)crt_NiMalloc(0x120);
-        table120B[0] = (unsigned long long)NiSphereBV_SphereSphereFindIntersect;
-        ((Struct_NiBoundingVolume_ms_pfnFindFuncTable*)table120B)->unk08 = 0;
-        ((Struct_NiBoundingVolume_ms_pfnFindFuncTable*)table120B)->unk10 = 0;
-        ((Struct_NiBoundingVolume_ms_pfnFindFuncTable*)table120B)->unk18 = 0;
-        ((Struct_NiBoundingVolume_ms_pfnFindFuncTable*)table120B)->unk20 = 0;
-        ((Struct_NiBoundingVolume_ms_pfnFindFuncTable*)table120B)->unk28 = 0;
-        ((Struct_NiBoundingVolume_ms_pfnFindFuncTable*)table120B)->unk30 = 0;
-        ((Struct_NiBoundingVolume_ms_pfnFindFuncTable*)table120B)->unk38 = 0;
-        ((Struct_NiBoundingVolume_ms_pfnFindFuncTable*)table120B)->unk40 = 0;
-        ((Struct_NiBoundingVolume_ms_pfnFindFuncTable*)table120B)->unk48 = 0;
-        ((Struct_NiBoundingVolume_ms_pfnFindFuncTable*)table120B)->unk50 = 0;
-        ((Struct_NiBoundingVolume_ms_pfnFindFuncTable*)table120B)->unk58 = 0;
-        ((Struct_NiBoundingVolume_ms_pfnFindFuncTable*)table120B)->unk60 = 0;
-        ((Struct_NiBoundingVolume_ms_pfnFindFuncTable*)table120B)->unk68 = 0;
-        ((Struct_NiBoundingVolume_ms_pfnFindFuncTable*)table120B)->unk70 = 0;
-        ((Struct_NiBoundingVolume_ms_pfnFindFuncTable*)table120B)->unk78 = 0;
-        ((Struct_NiBoundingVolume_ms_pfnFindFuncTable*)table120B)->unk80 = 0;
-        ((Struct_NiBoundingVolume_ms_pfnFindFuncTable*)table120B)->unk88 = 0;
-        ((Struct_NiBoundingVolume_ms_pfnFindFuncTable*)table120B)->unk90 = 0;
-        ((Struct_NiBoundingVolume_ms_pfnFindFuncTable*)table120B)->unk98 = 0;
-        ((Struct_NiBoundingVolume_ms_pfnFindFuncTable*)table120B)->unkA0 = 0;
-        ((Struct_NiBoundingVolume_ms_pfnFindFuncTable*)table120B)->unkA8 = 0;
-        ((Struct_NiBoundingVolume_ms_pfnFindFuncTable*)table120B)->unkB0 = 0;
-        ((Struct_NiBoundingVolume_ms_pfnFindFuncTable*)table120B)->unkB8 = 0;
-        ((Struct_NiBoundingVolume_ms_pfnFindFuncTable*)table120B)->unkC0 = 0;
-        ((Struct_NiBoundingVolume_ms_pfnFindFuncTable*)table120B)->unkC8 = 0;
-        ((Struct_NiBoundingVolume_ms_pfnFindFuncTable*)table120B)->unkD0 = 0;
-        ((Struct_NiBoundingVolume_ms_pfnFindFuncTable*)table120B)->unkD8 = 0;
-        ((Struct_NiBoundingVolume_ms_pfnFindFuncTable*)table120B)->unkE0 = 0;
-        ((Struct_NiBoundingVolume_ms_pfnFindFuncTable*)table120B)->unkE8 = 0;
-        ((Struct_NiBoundingVolume_ms_pfnFindFuncTable*)table120B)->unkF0 = 0;
-        ((Struct_NiBoundingVolume_ms_pfnFindFuncTable*)table120B)->unkF8 = 0;
-        ((Struct_NiBoundingVolume_ms_pfnFindFuncTable*)table120B)->unk100 = 0;
-        ((Struct_NiBoundingVolume_ms_pfnFindFuncTable*)table120B)->unk108 = 0;
-        ((Struct_NiBoundingVolume_ms_pfnFindFuncTable*)table120B)->unk110 = 0;
-        ((Struct_NiBoundingVolume_ms_pfnFindFuncTable*)table120B)->unk118 = 0;
-        table30A = (Struct_140f25680_table30A*)crt_NiMalloc(0x30);
-        table30A->sphereTriTest = (unsigned long long)NiSphereBV_SphereTriTestIntersect;
-        table30A->boxTriTest = (unsigned long long)NiBoxBV_BoxTriTestIntersect;
-        table30A->capsuleTriTest = (unsigned long long)NiCapsuleBV_CapsuleTriTestIntersect;
-        table30A->unionTriTest = (unsigned long long)NiUnionBV_UnionTriTestIntersect;
-        table30A->halfSpaceTriTest = (unsigned long long)NiHalfSpaceBV_HalfSpaceTriTestIntersect;
-        table30A->unk18 = 0;
-        table30B = (unsigned long long*)crt_NiMalloc(0x30);
-        table30B[0] = 0;
-        ((Struct_NiBoundingVolume_ms_pfnTriFindFuncTable*)table30B)->unk08 = 0;
-        ((Struct_NiBoundingVolume_ms_pfnTriFindFuncTable*)table30B)->unk10 = 0;
-        ((Struct_NiBoundingVolume_ms_pfnTriFindFuncTable*)table30B)->unk18 = 0;
-        ((Struct_NiBoundingVolume_ms_pfnTriFindFuncTable*)table30B)->unk20 = 0;
-        ((Struct_NiBoundingVolume_ms_pfnTriFindFuncTable*)table30B)->unk28 = 0;
-        NiBoundingVolume_ms_pfnTriFindFuncTable = (unsigned long long)table30B;
+
+        // which volumes touch each other
+        PairTable* test = (PairTable*)crt_NiMalloc(kVolumeTypeCount * sizeof(PairTable));
+        test[kSphere][kSphere] = (void*)NiSphereBV_SphereSphereTestIntersect;
+        test[kSphere][kBox] = nullptr;
+        test[kSphere][kCapsule] = nullptr;
+        test[kSphere][kLozenge] = nullptr;
+        test[kSphere][kUnion] = nullptr;
+        test[kSphere][kHalfSpace] = nullptr;
+        test[kBox][kSphere] = (void*)NiBoxBV_BoxSphereTestIntersect;
+        test[kBox][kBox] = (void*)NiBoxBV_BoxBoxTestIntersect;
+        test[kBox][kCapsule] = (void*)NiBoxBV_BoxCapsuleTestIntersect;
+        test[kBox][kLozenge] = nullptr;
+        test[kBox][kUnion] = nullptr;
+        test[kBox][kHalfSpace] = nullptr;
+        test[kCapsule][kSphere] = (void*)NiCapsuleBV_CapsuleSphereTestIntersect;
+        test[kCapsule][kBox] = nullptr;
+        test[kCapsule][kCapsule] = (void*)NiCapsuleBV_CapsuleCapsuleTestIntersect;
+        test[kCapsule][kLozenge] = nullptr;
+        test[kCapsule][kUnion] = nullptr;
+        test[kCapsule][kHalfSpace] = nullptr;
+        test[kLozenge][kSphere] = nullptr;
+        test[kLozenge][kBox] = nullptr;
+        test[kLozenge][kCapsule] = nullptr;
+        test[kLozenge][kLozenge] = nullptr;
+        test[kLozenge][kUnion] = nullptr;
+        test[kLozenge][kHalfSpace] = nullptr;
+        test[kUnion][kSphere] = (void*)NiUnionBV_UnionOtherTestIntersect;
+        test[kUnion][kBox] = (void*)NiUnionBV_UnionOtherTestIntersect;
+        test[kUnion][kCapsule] = (void*)NiUnionBV_UnionOtherTestIntersect;
+        test[kUnion][kLozenge] = nullptr;
+        test[kUnion][kUnion] = (void*)NiUnionBV_UnionUnionTestIntersect;
+        test[kUnion][kHalfSpace] = (void*)NiUnionBV_UnionOtherTestIntersect;
+        test[kHalfSpace][kSphere] = (void*)sub_140f3a090;
+        test[kHalfSpace][kBox] = (void*)sub_140f3a140;
+        test[kHalfSpace][kCapsule] = (void*)NiHalfSpaceBV_TestMovingCapsule;
+        test[kHalfSpace][kLozenge] = nullptr;
+        test[kHalfSpace][kUnion] = nullptr;
+        test[kHalfSpace][kHalfSpace] = (void*)sub_140f3a3c0;
+
+        // when and where they touch; the game only kept the one for two spheres
+        PairTable* find = (PairTable*)crt_NiMalloc(kVolumeTypeCount * sizeof(PairTable));
+        find[kSphere][kSphere] = (void*)NiSphereBV_SphereSphereFindIntersect;
+        find[kSphere][kBox] = nullptr;
+        find[kSphere][kCapsule] = nullptr;
+        find[kSphere][kLozenge] = nullptr;
+        find[kSphere][kUnion] = nullptr;
+        find[kSphere][kHalfSpace] = nullptr;
+        find[kBox][kSphere] = nullptr;
+        find[kBox][kBox] = nullptr;
+        find[kBox][kCapsule] = nullptr;
+        find[kBox][kLozenge] = nullptr;
+        find[kBox][kUnion] = nullptr;
+        find[kBox][kHalfSpace] = nullptr;
+        find[kCapsule][kSphere] = nullptr;
+        find[kCapsule][kBox] = nullptr;
+        find[kCapsule][kCapsule] = nullptr;
+        find[kCapsule][kLozenge] = nullptr;
+        find[kCapsule][kUnion] = nullptr;
+        find[kCapsule][kHalfSpace] = nullptr;
+        find[kLozenge][kSphere] = nullptr;
+        find[kLozenge][kBox] = nullptr;
+        find[kLozenge][kCapsule] = nullptr;
+        find[kLozenge][kLozenge] = nullptr;
+        find[kLozenge][kUnion] = nullptr;
+        find[kLozenge][kHalfSpace] = nullptr;
+        find[kUnion][kSphere] = nullptr;
+        find[kUnion][kBox] = nullptr;
+        find[kUnion][kCapsule] = nullptr;
+        find[kUnion][kLozenge] = nullptr;
+        find[kUnion][kUnion] = nullptr;
+        find[kUnion][kHalfSpace] = nullptr;
+        find[kHalfSpace][kSphere] = nullptr;
+        find[kHalfSpace][kBox] = nullptr;
+        find[kHalfSpace][kCapsule] = nullptr;
+        find[kHalfSpace][kLozenge] = nullptr;
+        find[kHalfSpace][kUnion] = nullptr;
+        find[kHalfSpace][kHalfSpace] = nullptr;
+
+        // and the same two for a volume and a triangle
+        IntersectFunction* triangleTest = (IntersectFunction*)crt_NiMalloc(kVolumeTypeCount * sizeof(IntersectFunction));
+        triangleTest[kSphere] = (void*)NiSphereBV_SphereTriTestIntersect;
+        triangleTest[kBox] = (void*)NiBoxBV_BoxTriTestIntersect;
+        triangleTest[kCapsule] = (void*)NiCapsuleBV_CapsuleTriTestIntersect;
+        triangleTest[kLozenge] = nullptr;
+        triangleTest[kUnion] = (void*)NiUnionBV_UnionTriTestIntersect;
+        triangleTest[kHalfSpace] = (void*)NiHalfSpaceBV_HalfSpaceTriTestIntersect;
+
+        IntersectFunction* triangleFind = (IntersectFunction*)crt_NiMalloc(kVolumeTypeCount * sizeof(IntersectFunction));
+        triangleFind[kSphere] = nullptr;
+        triangleFind[kBox] = nullptr;
+        triangleFind[kCapsule] = nullptr;
+        triangleFind[kLozenge] = nullptr;
+        triangleFind[kUnion] = nullptr;
+        triangleFind[kHalfSpace] = nullptr;
+
+        g_NiCollisionSDM_pTableFn = (unsigned long long)test;
+        NiBoundingVolume_ms_pfnFindFuncTable = (unsigned long long)find;
+        NiBoundingVolume_ms_pfnTriTestFuncTable = (unsigned long long)triangleTest;
+        NiBoundingVolume_ms_pfnTriFindFuncTable = (unsigned long long)triangleFind;
         g_NiCollisionSDM_qword = (unsigned long long)sub_140f3e480;
         g_NiCollisionSDM_qword_2 = (unsigned long long)sub_140f3e4c0;
-        g_NiCollisionSDM_pTableFn = (unsigned long long)table120A;
-        NiBoundingVolume_ms_pfnFindFuncTable = (unsigned long long)table120B;
-        NiBoundingVolume_ms_pfnTriTestFuncTable = (unsigned long long)table30A;
         g_NiCollisionSDM_qword_3 = (unsigned long long)sub_140f3e560;
     }
 }

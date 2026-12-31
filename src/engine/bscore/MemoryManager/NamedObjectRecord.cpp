@@ -1,263 +1,140 @@
 // NamedObjectRecord: the methods of the class, one per function of the original (docs/code-layout.md).
 // Layout: types/NamedObjectRecord.h
 #include "types/NamedObjectRecord.h"
+#include <new>
 #include <stddef.h>
 #include "global_names.h"  // global names
 
-namespace {
-// Struct_1415beec0_unkE0_el: the part of an object this function uses; src: SHAPE (a view, class not known)
-struct Struct_1415beec0_unkE0_el {
-    unsigned char unk00[0x8];  // 00  src: SHAPE (embedded object: address only)
-    unsigned char _pad_8[0x20];
-};
-static_assert(sizeof(Struct_1415beec0_unkE0_el) == 0x28, "Struct_1415beec0_unkE0_el layout");
-}
-
-namespace {
-// Struct_1415beec0_srcIt: the part of an object this function uses, size is the step of its loop; src: SHAPE (a view, class not known)
-struct Struct_1415beec0_srcIt {
-    unsigned char _pad_0[0x10];
-    long long unk10;                    // 10
-    char* secondName;                        // 18  src: GUESS (low)
-    unsigned char _pad_20[0x8];
-};
-static_assert(sizeof(Struct_1415beec0_srcIt) == 0x28, "Struct_1415beec0_srcIt layout");
-}
-namespace {
-// Struct_1415beec0_e: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
-struct Struct_1415beec0_e {
-    long long name;                    // 00  src: GUESS (medium)
-    int unk08;                          // 08
-    unsigned char _pad_C[0x4];
-    long long unk10;                    // 10
-    long long secondName;                    // 18  src: GUESS (medium)
-    int unk20;                          // 20
-    unsigned char _pad_24[0x4];
-};
-static_assert(sizeof(Struct_1415beec0_e) == 0x28, "Struct_1415beec0_e layout");
-}
-namespace {
-// Struct_1415beec0_rhsBase: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
-struct Struct_1415beec0_rhsBase {
-    void* unk00;  // 00
-    unsigned char _pad_8[0x8];
-    unsigned long long unk10;           // 10
-    unsigned long long unk18;           // 18
-    void* unk20;                        // 20
-    unsigned char _pad_28[0x8];
-    unsigned long long unk30;           // 30
-    unsigned long long unk38;           // 38
-    void* unk40;                        // 40
-    unsigned char _pad_48[0x8];
-    unsigned long long unk50;           // 50
-    unsigned long long unk58;           // 58
-    void* unk60;                        // 60
-    unsigned char _pad_68[0x8];
-    int unk70;  // 70
-    unsigned char _pad_74[0x4];
-    void* unk78;  // 78
-    unsigned char _pad_80[0x8];
-    char unk88;                         // 88
-    char unk89;                         // 89
-    char unk8A;                         // 8A
-    char unk8B;                         // 8B
-    char unk8C;                         // 8C
-    unsigned char _pad_8D[0x3];
-    long long unk90;                    // 90
-    long long unk98;                    // 98
-    long long unkA0;                    // A0
-    long long unkA8;                    // A8
-    void* unkB0;                        // B0
-    unsigned char _pad_B8[0x8];
-    unsigned int unkC0;  // C0
-    unsigned char _pad_C4[0x4];
-    void* unkC8;                        // C8
-    void* unkD0;                        // D0
-    unsigned char _pad_D8[0x8];
-    void* unkE0;  // E0
-    unsigned char _pad_E8[0x8];
-    unsigned int unkF0;  // F0
-    unsigned char _pad_F4[0x4];
-};
-static_assert(sizeof(Struct_1415beec0_rhsBase) == 0xF8, "Struct_1415beec0_rhsBase layout");
-}
-namespace {
-// Struct_1415beec0_self: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
-struct Struct_1415beec0_self {
-    unsigned char _pad_0[0x70];
-    int unk70;  // 70
-    unsigned char _pad_74[0x14];
-    char unk88;                         // 88
-    char unk89;                         // 89
-    char unk8A;                         // 8A
-    char unk8B;                         // 8B
-    char unk8C;                         // 8C
-    unsigned char _pad_8D[0x3];
-    long long unk90;                    // 90
-    long long unk98;                    // 98
-    long long unkA0;                    // A0
-    long long unkA8;                    // A8
-    void* unkB0;                        // B0
-    unsigned int unkB8;                 // B8
-    unsigned char _pad_BC[0x4];
-    unsigned int unkC0;  // C0
-    unsigned char _pad_C4[0x4];
-    void* unkC8;                        // C8
-    void* unkD0;                        // D0
-    long long unkD8;                    // D8
-    void* unkE0;                        // E0
-    unsigned int unkE8;                 // E8
-    unsigned char _pad_EC[0x4];
-    unsigned int unkF0;  // F0
-    unsigned char _pad_F4[0x4];
-};
-static_assert(sizeof(Struct_1415beec0_self) == 0xF8, "Struct_1415beec0_self layout");
-}
-extern "C" char DAT_141b58020[];
 extern "C" char DAT_1417e16e8[];
 extern "C" char DAT_1417e1408[];
-extern "C" long long* std_string_assign_0d1b0(void* dst, const void* src, unsigned long long len);  // 14010d1b0
-extern "C" bool BSString_Set_0d710(void* dst, const char* s, unsigned int flag);  // 14010d710
-extern "C" void BSTArrayHeapAllocator_Deallocate(void* arr);  // 140ce0ed0
-extern "C" unsigned int BSTArrayBase_AddUninitialized(void* size, void* functor, unsigned int cap, unsigned int elem);  // 140ce0a20
-extern "C" void DestroyStringRange(void* first, void* last, void* vec);  // 14010ea70
-extern "C" unsigned long long* std_string_ctor_0cbc0(void* dst, void* src);  // 14010cbc0
-extern "C" char* std_vector_std_string_Emplace_reallocate_0e7e0(void* vec, void* where, const void* src);  // 14010e7e0
-extern "C" void ReleaseBuffers_10390(void* elem);  // 140110390
+extern "C" void* std_string_assign_0d1b0(NamedObjectRecord::String* string, const char* text, size_t length) throw(...);  // 14010d1b0: std::string::assign
+extern "C" bool BSString_Set_0d710(clib::BSString* string, const char* text, unsigned int capacity) throw(...);  // 14010d710: BSString::Set
+extern "C" void BSTArrayHeapAllocator_Deallocate(void* array) throw(...);  // 140ce0ed0
+extern "C" unsigned int BSTArrayBase_AddUninitialized(void* base, void* functor, unsigned int capacity, unsigned int elementSize) throw(...);  // 140ce0a20
+extern "C" void DestroyStringRange(NamedObjectRecord::String* first, NamedObjectRecord::String* last, void* vector) throw(...);  // 14010ea70
+extern "C" void* std_string_ctor_0cbc0(NamedObjectRecord::String* string, const NamedObjectRecord::String* other) throw(...);  // 14010cbc0: std::string(const std::string&)
+extern "C" char* std_vector_std_string_Emplace_reallocate_0e7e0(void* vector, NamedObjectRecord::String* where, const NamedObjectRecord::String* item) throw(...);  // 14010e7e0
+extern "C" void ReleaseBuffers_10390(NamedObjectRecord::Item* item) throw(...);  // 140110390: ~Item
+extern "C" void FreeBlockAndNull(void* string) throw(...);  // 14010d6a0: ~BSString
+
 namespace {
-struct AllocFunctor {
-    void* vt;
-    void* owner;
-    ~AllocFunctor() { vt = BSTArrayBase_IAllocatorFunctor_vftable; }
+
+using String = NamedObjectRecord::String;
+using Item = NamedObjectRecord::Item;
+
+struct AllocatorFunctor {  // BSTArrayAllocatorFunctor<BSTArrayHeapAllocator>
+    const void* vtbl;
+    void* array;
+    __forceinline AllocatorFunctor(void* array_) : vtbl(BSTArrayAllocatorFunctor_BSTArrayHeapAllocator_vftable), array(array_) {}
+    __forceinline ~AllocatorFunctor() { vtbl = BSTArrayBase_IAllocatorFunctor_vftable; }
 };
+
+struct TextCopy {  // a BSString made as the copy of another one
+    clib::BSString string;
+    __forceinline TextCopy(const clib::BSString& other) {
+        string.data = nullptr;
+        string.size = 0;
+        string.capacity = 0;
+        BSString_Set_0d710(&string, other.data ? (const char*)other.data : "", 0);
+    }
+    __forceinline ~TextCopy() { FreeBlockAndNull(&string); }
+};
+
+struct ItemCopy {  // Item(const Item&)
+    TextCopy contentId;  // 00
+    uint64_t unk10;      // 10
+    TextCopy name;       // 18
+    __forceinline ItemCopy(const Item& other) : contentId(other.contentId), unk10(other.unk10), name(other.name) {}
+};
+static_assert(sizeof(ItemCopy) == sizeof(Item), "ItemCopy layout");
+
+__forceinline void Assign(String& string, const String& other) {
+    if (&string != &other) {
+        const char* text = other.inlineChars;
+        if (other.capacity >= 16)
+            text = other.heapChars;
+        std_string_assign_0d1b0(&string, text, other.size);
+    }
 }
 
+__forceinline const char* TextOf(const clib::BSString& string) { return string.data ? string.data : ""; }
+__forceinline void Assign(clib::BSString& string, const clib::BSString& other) { BSString_Set_0d710(&string, TextOf(other), 0); }
+
+template <class T> __forceinline unsigned int AddUninitialized(clib::BSTArray<T>& array) {
+    AllocatorFunctor functor(&array);
+    return BSTArrayBase_AddUninitialized(&array.size, &functor, array.capacity, sizeof(T));
+}
+
+template <class T> __forceinline const T* Begin(const clib::BSTArray<T>& array) {
+    const T* first = nullptr;
+    if (array.size)
+        first = array.items;
+    return first;
+}
+template <class T> __forceinline const T* End(const clib::BSTArray<T>& array) { return !array.size ? nullptr : array.items + array.size; }
+
+constexpr unsigned int kNoMemory = 0xFFFFFFFF;
+
+}  // namespace
+
 // sub_1415beec0  name: NamedObjectRecord::operator=  // src: GUESS (confidence: medium) (copy-assignment shape; self and rhs typed NamedObjectRecord; copies strings, BSTArray, vector)
-// locals: src: GUESS (confidence: low) (named from their use)
-// sub_1415beec0: copy-assignment operator of a record holding three std::string-like members (+0,+0x20,+0x40), two
-// BSFixedString-like members (+0x60,+0x78), small scalars, a BSTArray<void*> (+0xb0), a std::vector of 0x20-byte
-// elements (+0xc8) and a BSTArray of 0x28-byte {string, qword, string} elements (+0xe0). Returns a1.
+// locals: src: GUESS (confidence: medium) (named from their use)
 NamedObjectRecord* NamedObjectRecord::operator=(NamedObjectRecord* rhs /* src: GUESS (medium) */) {
     SKD_FN(1415beec0);
-    NamedObjectRecord* rhsBase = rhs;  // src: GUESS (low) -- copy of rhs kept for the later blocks
-    if ((char*)this != (char*)rhs) {
-        const void* src = rhs;
-        if (rhs->unk18 >= 0x10)
-            src = rhs->unk00;
-        std_string_assign_0d1b0(this, src, rhs->unk10);  // src: GUESS (low)
-    }
-    if ((char*)&this->unk20 != (char*)&rhsBase->unk20) {
-        const void* src = &rhsBase->unk20;
-        if (rhsBase->unk38 >= 0x10)
-            src = rhsBase->unk20;
-        std_string_assign_0d1b0(&this->unk20, src, rhsBase->unk30);  // src: GUESS (low)
-    }
-    if ((char*)&this->unk40 != (char*)&rhsBase->unk40) {
-        const void* src = &rhsBase->unk40;
-        if (rhsBase->unk58 >= 0x10)
-            src = rhsBase->unk40;
-        std_string_assign_0d1b0(&this->unk40, src, rhsBase->unk50);  // src: GUESS (low)
-    }
-    {
-        const char* s = str_Empty_19;
-        if (rhsBase->name)
-            s = (const char*)rhsBase->name;
-        BSString_Set_0d710(&this->name, s, 0);  // src: GUESS (low)
-    }
-    this->handle = rhsBase->handle;
-    {
-        const char* s = str_Empty_19;
-        if (rhsBase->unk78)
-            s = (const char*)rhsBase->unk78;
-        BSString_Set_0d710(&this->unk78, s, 0);  // src: GUESS (low)
-    }
-    this->unk88 = rhsBase->unk88;
-    this->unk89 = rhsBase->unk89;
-    this->unk8A = rhsBase->unk8A;
-    this->unk8B = rhsBase->unk8B;
-    this->unk8C = rhsBase->unk8C;
-    this->unk90 = rhsBase->unk90;
-    this->unk98 = rhsBase->unk98;
-    this->unkA0 = rhsBase->unkA0;
-    this->unkA8 = rhsBase->unkA8;
+    Assign(this->title, rhs->title);
+    Assign(this->description, rhs->description);
+    Assign(this->authorName, rhs->authorName);
+    Assign((clib::BSString&)this->name, (const clib::BSString&)rhs->name);
+    this->handle = rhs->handle;
+    Assign(this->versionName, rhs->versionName);
+    this->unk88 = rhs->unk88;
+    this->unk89 = rhs->unk89;
+    this->unk8A = rhs->unk8A;
+    this->unk8B = rhs->unk8B;
+    this->unk8C = rhs->unk8C;
+    this->unk90 = rhs->unk90;
+    this->unk98 = rhs->unk98;
+    this->previewImage = rhs->previewImage;
+    this->bannerImage = rhs->bannerImage;
 
-    // BSTArray<void*> at +0xb0 (data +0, cap +8, size +0x10)
-    if (this->unkB0) {
-        BSTArrayHeapAllocator_Deallocate(&this->unkB0);  // src: GUESS (low)
-        this->unkC0 = 0;
+    clib::BSTArray<int64_t>& images = this->images;
+    if (images.items) {
+        BSTArrayHeapAllocator_Deallocate(&images);
+        images.size = 0;
     }
-    for (unsigned i = 0; i < rhsBase->unkC0; ++i) {
-        long long* srcData = (long long*)rhsBase->unkB0;
-        unsigned slot;
-        {
-            AllocFunctor fn;
-            fn.vt = BSTArrayAllocatorFunctor_BSTArrayHeapAllocator_vftable;
-            fn.owner = &this->unkB0;
-            slot = BSTArrayBase_AddUninitialized(&this->unkC0, &fn, this->unkB8, 8);  // src: GUESS (low)
+    for (unsigned int i = 0; i < rhs->images.size; ++i) {
+        const int64_t* const source = rhs->images.items;
+        const unsigned int index = AddUninitialized(images);
+        if (index != kNoMemory) {
+            int64_t* const image = &images.items[index];
+            *image = source[i];
         }
-        if (slot != 0xFFFFFFFFu)
-            ((long long*)this->unkB0)[slot] = srcData[i];
     }
 
-    // std::vector of 0x20-byte elements at +0xc8 {begin, end, cap}
-    DestroyStringRange(this->unkC8, this->unkD0, &this->unkC8);  // src: GUESS (low)
-    this->unkD0 = this->unkC8;
-    for (char* j = (char*)rhsBase->unkC8; j != (char*)rhsBase->unkD0; j += 0x20) {
-        if ((long long)this->unkD8 == (long long)this->unkD0) {
-            std_vector_std_string_Emplace_reallocate_0e7e0(&this->unkC8, this->unkD0, j);  // src: GUESS (low)
+    NamedObjectRecord::Strings& categories = this->categories;
+    DestroyStringRange(categories.first, categories.last, &categories);
+    categories.last = categories.first;
+    for (const String* category = rhs->categories.first; category != rhs->categories.last; ++category) {
+        if (categories.endOfBlock != categories.last) {
+            std_string_ctor_0cbc0(categories.last, category);
+            ++categories.last;
         } else {
-            std_string_ctor_0cbc0(this->unkD0, j);  // src: GUESS (low)
-            *(long long*)&this->unkD0 += 0x20;
+            std_vector_std_string_Emplace_reallocate_0e7e0(&categories, categories.last, category);
         }
     }
 
-    // BSTArray of 0x28-byte elements at +0xe0 (data +0, cap +8, size +0x10)
-    char* arrCur = (char*)this->unkE0;  // src: GUESS (medium) -- cursor over the old elements being destroyed
-    if (arrCur) {
-        unsigned n = this->unkF0;  // src: GUESS (low)
-        if (n) {
-            unsigned long long cnt = n;
-            do {
-                ReleaseBuffers_10390(arrCur);
-                arrCur += 0x28;
-                --cnt;
-            } while (cnt);
-        }
-        BSTArrayHeapAllocator_Deallocate(&this->unkE0);  // src: GUESS (low)
-        this->unkF0 = 0;
+    clib::BSTArray<Item>& items = this->items;
+    if (Item* const old = items.items) {
+        const unsigned int count = items.size;
+        for (unsigned int i = 0; i < count; ++i)
+            ReleaseBuffers_10390(&old[i]);
+        BSTArrayHeapAllocator_Deallocate(&items);
+        items.size = 0;
     }
-    Struct_1415beec0_srcIt* srcIt = 0;  // src: GUESS (medium) -- cursor over the source elements
-    if (rhsBase->unkF0)
-        srcIt = (Struct_1415beec0_srcIt*)rhsBase->unkE0;
-    for (;;) {
-        unsigned long long cnt = rhsBase->unkF0;
-        char* srcEnd = cnt ? (char*)((Struct_1415beec0_unkE0_el*)rhsBase->unkE0)[cnt].unk00 : (char*)0;  // src: GUESS (medium)
-        if ((char*)srcIt == srcEnd)
-            break;
-        unsigned slot;
-        {
-            AllocFunctor fn;
-            fn.vt = BSTArrayAllocatorFunctor_BSTArrayHeapAllocator_vftable;
-            fn.owner = &this->unkE0;
-            slot = BSTArrayBase_AddUninitialized(&this->unkF0, &fn, this->unkE8, 0x28);  // src: GUESS (low)
-        }
-        if (slot != 0xFFFFFFFFu) {
-            Struct_1415beec0_e* e = &((Struct_1415beec0_e*)this->unkE0)[slot];  // src: GUESS (low)
-            e->name = 0;
-            e->unk08 = 0;
-            const char* s = str_Empty_19;
-            if (*(const char**)srcIt)
-                s = *(const char**)srcIt;
-            BSString_Set_0d710(e, s, 0);
-            e->unk10 = srcIt->unk10;
-            e->secondName = 0;
-            e->unk20 = 0;
-            const char* secondName = str_Empty_19;
-            if (srcIt->secondName)
-                secondName = srcIt->secondName;
-            BSString_Set_0d710(&e->secondName, secondName, 0);
-        }
-        ++srcIt;
+    for (const Item* item = Begin(rhs->items); item != End(rhs->items); ++item) {
+        const unsigned int index = AddUninitialized(items);
+        if (index != kNoMemory)
+            new (&items.items[index]) ItemCopy(*item);
     }
-    return this;  // src: GUESS (low)
+    return this;
 }

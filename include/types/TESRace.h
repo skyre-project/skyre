@@ -171,7 +171,7 @@ struct TESRace : public TESForm, public TESFullName, public TESDescription, publ
 
     // ---- class methods (classhdr.py) ----
     SKD_METHOD int CompareEditorID(TESRace* rhs /* src: GUESS (medium) */); // sub_1401c50d0
-    SKD_METHOD TESRace* Construct();                    // sub_1403e3050
+    SKD_METHOD TESRace* Construct() throw(...);         // sub_1403e3050
     SKD_METHOD bool GetMovementTypeDataForMovementType(BGSMovementType* rec /* src: GUESS (medium) */, char* out /* src: GUESS (medium) */); // sub_1403e6280
     SKD_METHOD bool AddDefaultHeadPart(BGSMovementType* key /* src: GUESS (medium) */, Struct_1403e6390* out /* src: GUESS (medium) */); // sub_1403e6390
     SKD_METHOD void SetSlotData(int slot /* src: GUESS (high) */, Opaque_1403e6fc0_value* value /* src: GUESS (medium) */); // sub_1403e6fc0

@@ -5,32 +5,19 @@
 #include "placeholder_slots.h"
 #include <stdlib.h>
 #include <string.h>
-#include "types/GFxTextFormatRecord.h"
-#include "types/Struct_140cfea00.h"
-#include "types/Struct_140e50360.h"
-#include "types/Struct_140e49d30.h"
 #include "types/StyledTextContextRecord.h"
-#include "types/ScaleformFontRecord.h"
-#include "types/ScaleformTextLayoutContext.h"
-#include "types/Struct_140e4a3c0.h"
 #include "types/Struct_140d4fb80.h"
 #include <stdint.h>
 #include <stddef.h>
 #include <intrin.h>
 #include <math.h>
 #include "skd_ints.h"
+#include "gfx_paragraph_formatter.h"
 #include "gfx_text.h"
+#include "types/GStringBuffer.h"
 #include "types/GFxTextLineBuffer__GlyphEntry.h"
 #include "global_names.h"  // global names
 #pragma float_control(precise, on)  // Scaleform was compiled with the default float setting
-
-namespace {
-// Struct_140e4a3c0_unk30_b: the fields this code uses; src: SHAPE (1 accesses, class not known)
-struct Struct_140e4a3c0_unk30_b {
-    unsigned char _pad_0[0x18];
-    void* fontFace;  // 18  src: GUESS (medium)
-};
-}
 
 namespace {
 // Struct_140e49670_unk00: the fields this code uses; src: SHAPE (4 accesses, class not known)
@@ -67,20 +54,6 @@ struct Struct_140e49670_unk10 {
 };
 }
 
-namespace {
-// Struct_140e4a3c0_unk100_el: the fields this code uses; src: SHAPE (5 accesses, class not known)
-struct Struct_140e4a3c0_unk100_el {
-    int* formatData;  // 00  src: GUESS (low)
-};
-}
-
-namespace {
-// Struct_140e4a3c0_140e4a3c0: the fields this code uses; src: SHAPE (4 accesses, class not known)
-struct Struct_140e4a3c0_140e4a3c0 {
-    unsigned char _pad_0[0x8];
-    unsigned char refCount[0x8];  // 08  src: GUESS (medium)
-};
-}
 namespace {
 // Struct_140e49670_curLine: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_140e49670_curLine {
@@ -238,283 +211,44 @@ inline int rnd(float f) {
     return f <= 0.0 ? d - 0.5 : d + 0.5;
 }
 }
-namespace {
-// Struct_140e4a3c0_unkF8_el: the fields this code uses; src: SHAPE (11 accesses, class not known)
-struct Struct_140e4a3c0_unkF8_el {
-    unsigned char unk00[0x6];           // 00
-    unsigned short glyphFlags;               // 06  src: GUESS (medium)
-};
-static_assert(sizeof(Struct_140e4a3c0_unkF8_el) == 0x8, "Struct_140e4a3c0_unkF8_el layout");
-}
-namespace {
-// Struct_140e4a3c0_v92_3: the part of an object this function uses; src: SHAPE (a view, class not known)
-struct Struct_140e4a3c0_v92_3 {
-    unsigned char _pad_0[0x18];
-    unsigned long long url;  // 18  src: GUESS (medium)
-};
-static_assert(sizeof(Struct_140e4a3c0_v92_3) == 0x20, "Struct_140e4a3c0_v92_3 layout");
-}
-namespace {
-// Struct_140e4a3c0_v131: a record only this function uses, as far as it is known; src: SHAPE (class not known)
-struct Struct_140e4a3c0_v131 {
-    unsigned char _pad_0[0x28];
-    unsigned char compositionText[0x8];  // 28  src: SHAPE (embedded object: address only); name src: GUESS (low)
-};
-static_assert(sizeof(Struct_140e4a3c0_v131) == 0x30, "Struct_140e4a3c0_v131 layout");
-}
-namespace {
-// Struct_140e4a3c0_v88: a record only this function uses, as far as it is known; src: SHAPE (class not known)
-struct Struct_140e4a3c0_v88 {
-    unsigned char _pad_0[0x28];
-    unsigned char compositionText[0x8];  // 28  src: SHAPE (embedded object: address only); name src: GUESS (low)
-};
-static_assert(sizeof(Struct_140e4a3c0_v88) == 0x30, "Struct_140e4a3c0_v88 layout");
-}
-namespace {
-// Struct_140e4a3c0_unk30: the part of an object this function uses; src: SHAPE (a view, class not known)
-struct Struct_140e4a3c0_unk30 {
-    unsigned char _pad_0[0x18];
-    void* unk18;  // 18
-};
-static_assert(sizeof(Struct_140e4a3c0_unk30) == 0x20, "Struct_140e4a3c0_unk30 layout");
-}
-namespace {
-// Struct_140e4a3c0_v4_2: the part of an object this function uses; src: SHAPE (a view, class not known)
-struct Struct_140e4a3c0_v4_2 {
-    unsigned char _pad_0[0x6];
-    unsigned short glyphFlags;  // 06  src: GUESS (medium)
-};
-static_assert(sizeof(Struct_140e4a3c0_v4_2) == 0x8, "Struct_140e4a3c0_v4_2 layout");
-}
-namespace {
-// Struct_140e4a3c0_unkB10: the part of an object this function uses; src: SHAPE (a view, class not known)
-struct Struct_140e4a3c0_unkB10 {
-    unsigned char _pad_0[0x18];
-    unsigned char log[0x8];  // 18  src: SHAPE (embedded object: address only); name src: GUESS (medium)
-};
-static_assert(sizeof(Struct_140e4a3c0_unkB10) == 0x20, "Struct_140e4a3c0_unkB10 layout");
-}
-namespace {
-// Struct_140e4a3c0_unk28: the part of an object this function uses; src: SHAPE (a view, class not known)
-struct Struct_140e4a3c0_unk28 {
-    unsigned char _pad_0[0x30];
-    char* font;  // 30  src: GUESS (medium)
-};
-static_assert(sizeof(Struct_140e4a3c0_unk28) == 0x38, "Struct_140e4a3c0_unk28 layout");
-}
-namespace {
-// Struct_140e4a3c0_v87: the part of an object this function uses; src: SHAPE (a view, class not known)
-struct Struct_140e4a3c0_v87 {
-    unsigned char _pad_0[0x4];
-    unsigned int sizeAndFlags;  // 04  src: GUESS (low)
-};
-static_assert(sizeof(Struct_140e4a3c0_v87) == 0x8, "Struct_140e4a3c0_v87 layout");
-}
-namespace {
-// Struct_140e4a3c0_unk70: the part of an object this function uses; src: SHAPE (a view, class not known)
-struct Struct_140e4a3c0_unk70 {
-    unsigned char _pad_0[0x38];
-    unsigned long long startIndex;  // 38  src: GUESS (medium)
-};
-static_assert(sizeof(Struct_140e4a3c0_unk70) == 0x40, "Struct_140e4a3c0_unk70 layout");
-}
-namespace {
-// Struct_140e4a3c0_v92_2: the part of an object this function uses; src: SHAPE (a view, class not known)
-struct Struct_140e4a3c0_v92_2 {
-    unsigned char _pad_0[0x42];
-    unsigned short presentMask;  // 42  src: GUESS (medium)
-};
-static_assert(sizeof(Struct_140e4a3c0_v92_2) == 0x44, "Struct_140e4a3c0_v92_2 layout");
-}
-namespace {
-// Struct_140e4a3c0_unk48: the part of an object this function uses; src: SHAPE (a view, class not known)
-struct Struct_140e4a3c0_unk48 {
-    unsigned char _pad_0[0x28];
-    unsigned char compositionText[0x8];  // 28  src: SHAPE (embedded object: address only); name src: GUESS (low)
-};
-static_assert(sizeof(Struct_140e4a3c0_unk48) == 0x30, "Struct_140e4a3c0_unk48 layout");
-}
-namespace {
-// Struct_140e4a3c0_result: a record only this function uses, as far as it is known; src: SHAPE (class not known)
-struct Struct_140e4a3c0_result {
-    unsigned char _pad_0[0x8];
-    Struct_140e4a3c0_result* next;  // 08  src: GUESS (medium)
-};
-static_assert(sizeof(Struct_140e4a3c0_result) == 0x10, "Struct_140e4a3c0_result layout");
-}
-namespace {
-// Struct_140e4a3c0_v133: a record only this function uses, as far as it is known; src: SHAPE (class not known)
-struct Struct_140e4a3c0_v133 {
-    unsigned char _pad_0[0x28];
-    unsigned char compositionText[0x38];          // 28  src: SHAPE (embedded object: address only); name src: GUESS (low)
-    unsigned long long cursorPos;           // 60  src: GUESS (low)
-};
-static_assert(sizeof(Struct_140e4a3c0_v133) == 0x68, "Struct_140e4a3c0_v133 layout");
-}
-namespace {
-// Struct_140e4a3c0_v4: a record only this function uses, as far as it is known; src: SHAPE (class not known)
-struct Struct_140e4a3c0_v4 {
-    unsigned short glyphIndex;               // 00  src: GUESS (medium)
-    unsigned short advance;               // 02  src: GUESS (medium)
-    unsigned int sizeAndFlags;                 // 04  src: GUESS (low)
-};
-static_assert(sizeof(Struct_140e4a3c0_v4) == 0x8, "Struct_140e4a3c0_v4 layout");
-}
-namespace {
-// Struct_140e4a3c0_v90: a record only this function uses, as far as it is known; src: SHAPE (class not known)
-struct Struct_140e4a3c0_v90 {
-    unsigned char _pad_0[0x28];
-    unsigned char compositionText[0x38];          // 28  src: SHAPE (embedded object: address only); name src: GUESS (low)
-    unsigned long long cursorPos;           // 60  src: GUESS (low)
-};
-static_assert(sizeof(Struct_140e4a3c0_v90) == 0x68, "Struct_140e4a3c0_v90 layout");
-}
-namespace {
-// Struct_140e4a3c0_v36: a record only this function uses, as far as it is known; src: SHAPE (class not known)
-struct Struct_140e4a3c0_v36 {
-    int refCount;  // 00  src: GUESS (medium)
-    unsigned char _pad_4[0x2C];
-    char* font;  // 30  src: GUESS (medium)
-};
-static_assert(sizeof(Struct_140e4a3c0_v36) == 0x38, "Struct_140e4a3c0_v36 layout");
-}
-namespace {
-// Struct_140e4a3c0_v8: a record only this function uses, as far as it is known; src: SHAPE (class not known)
-struct Struct_140e4a3c0_v8 {
-    int refCount;  // 00  src: GUESS (medium)
-    unsigned char _pad_4[0x2C];
-    Struct_140e4a3c0_unk30* font;  // 30  src: GUESS (medium)
-};
-static_assert(sizeof(Struct_140e4a3c0_v8) == 0x38, "Struct_140e4a3c0_v8 layout");
-}
-namespace {
-// Struct_140e4a3c0_v5: a record only this function uses, as far as it is known; src: SHAPE (class not known)
-struct Struct_140e4a3c0_v5 {
-    void* format;  // 00  src: GUESS (medium)
-};
-static_assert(sizeof(Struct_140e4a3c0_v5) == 0x8, "Struct_140e4a3c0_v5 layout");
-}
-namespace {
-struct Struct_140e4a3c0_v92;
-}
-// Opaque_140e4a3c0_sharedRef: an object the code only passes on; src: SHAPE (class not known)
-struct Opaque_140e4a3c0_sharedRef;
-// Opaque_140e4a3c0_v6: an object the code only passes on; src: SHAPE (class not known)
-struct Opaque_140e4a3c0_v6;
-namespace {
-// Struct_140e4a3c0_v18: a record only this function uses, as far as it is known; src: SHAPE (class not known)
-struct Struct_140e4a3c0_v18 {
-    Struct_140e4a3c0_v92* imageSlot;        // 00  src: GUESS (low)
-    unsigned long long unk08;           // 08
-    unsigned short charCode;               // 10  src: GUESS (medium)
-    unsigned char _pad_12[0x6];
-};
-static_assert(sizeof(Struct_140e4a3c0_v18) == 0x18, "Struct_140e4a3c0_v18 layout");
-}
-namespace {
-// Struct_140e4a3c0_v24: a record only this function uses, as far as it is known; src: SHAPE (class not known)
-struct Struct_140e4a3c0_v24 {
-    unsigned char _pad_0[0x28];
-    long long unk28;                    // 28
-    unsigned char unk30;                // 30
-    unsigned char _pad_31[0x7];
-};
-static_assert(sizeof(Struct_140e4a3c0_v24) == 0x38, "Struct_140e4a3c0_v24 layout");
-}
-namespace {
-// Struct_140e4a3c0_v44: a record only this function uses, as far as it is known; src: SHAPE (class not known)
-struct Struct_140e4a3c0_v44 {
-    unsigned char _pad_0[0x40];
-    unsigned char viewFlags;  // 40  src: GUESS (low)
-    unsigned char _pad_41[0x7];
-};
-static_assert(sizeof(Struct_140e4a3c0_v44) == 0x48, "Struct_140e4a3c0_v44 layout");
-}
-namespace {
-// Struct_140e4a3c0_v89: a record only this function uses, as far as it is known; src: SHAPE (class not known)
-struct Struct_140e4a3c0_v89 {
-    unsigned char _pad_0[0x8];
-    unsigned long long charIndex;  // 08  src: GUESS (medium)
-};
-static_assert(sizeof(Struct_140e4a3c0_v89) == 0x10, "Struct_140e4a3c0_v89 layout");
-}
-namespace {
-// Struct_140e4a3c0_v128: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
-struct Struct_140e4a3c0_v128 {
-    unsigned char _pad_0[0x3C];
-    unsigned short letterSpacing;  // 3C  src: GUESS (medium)
-    unsigned char _pad_3E[0x4];
-    unsigned char presentMask;  // 42  src: GUESS (medium)
-    unsigned char _pad_43[0x5];
-};
-static_assert(sizeof(Struct_140e4a3c0_v128) == 0x48, "Struct_140e4a3c0_v128 layout");
-}
-namespace {
-// Struct_140e4a3c0_v3: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
-struct Struct_140e4a3c0_v3 {
-    unsigned char _pad_0[0x12];
-    unsigned short indent;  // 12  src: GUESS (medium)
-    unsigned char _pad_14[0x6];
-    unsigned short formatFlags;  // 1A  src: GUESS (medium)
-    unsigned char _pad_1C[0x4];
-};
-static_assert(sizeof(Struct_140e4a3c0_v3) == 0x20, "Struct_140e4a3c0_v3 layout");
-}
-namespace {
-// Struct_140e4a3c0_v81: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
-struct Struct_140e4a3c0_v81 {
-    unsigned char _pad_0[0x2];
-    unsigned short advance;  // 02  src: GUESS (medium)
-    unsigned char _pad_4[0x2];
-    unsigned short glyphFlags;  // 06  src: GUESS (medium)
-};
-static_assert(sizeof(Struct_140e4a3c0_v81) == 0x8, "Struct_140e4a3c0_v81 layout");
-}
-namespace {
-struct Block {
-    char data[0x110];
-};
-}
-typedef int64_t i64;
-typedef uint64_t u64;
-extern "C" char DAT_141b58020[];
-extern "C" unsigned long long* GString_ctor_fc640(unsigned long long* self, unsigned long long* src);  // 140cfc640
-extern "C" unsigned long long* GString_ctor_fc9d0(unsigned long long* self);  // 140cfc9d0
-extern "C" char* GStringBuffer_ctor_fcaa0(char* a, char* b);  // 140cfcaa0
-extern "C" void sub_140cfd1d0(char* a);
-extern "C" unsigned long long GString_GetLength(unsigned long long* p);  // 140cfeb40
-extern "C" void GMatrix2D_Transform(void* self, void* outRect, void* in);  // 140d03e90
-extern "C" void GFxLogBase_LogError_FromSubobject(char* p, void* a, ...);  // 140d4c270
-extern "C" ScaleformFontRecord* GFxFontManager_CreateFontHandle(void* a1, const char* s, unsigned a3, char split, void* a5);  // 140dfb120
-extern "C" char* GFxTextFormat_GetFontList(GFxTextFormatRecord* self);  // 140dfebb0
-extern "C" int* GFxTextParagraphFormat_GetTabStops(void* self, void* outValue);  // 140dff010
-extern "C" unsigned long long* GFxTextParagraph_CharactersIterator_times(unsigned long long* it);  // 140e3b880
-extern "C" void sub_140e3bc70(char* self, long long n);
-extern "C" StyledTextContextRecord* GFxStyledText_GetAllocator(char* self);  // 140e3e8f0
-extern "C" unsigned long long GetWideStringLength_40870(void* p);  // 140e40870
-extern "C" long long GParagraph_CharactersIterator_GetRemainingTextPtr(void* self, void* outRemaining);  // 140e41390
-extern "C" Block* ScaleformTextBlock_assign(Block* self, const Block* o);  // 140e47e10
-extern "C" char* GFxLineCursor_times(char* self);  // 140e48020
-extern "C" bool GFxParagraphFormatter_CheckWordWrap(char* self);  // 140e488e0
-extern "C" i64 Scaleform_Render_Text_ParagraphFormatter_FinalizeLine(char* self);  // 140e49670
-extern "C" unsigned long long Scaleform_Render_Text_DocView_FindFont(Struct_140e49d30* self, long long* p2, char p3);
-extern "C" long long Scaleform_Render_Text_DocView_ImageSubstitutor_FindImageDesc(long long* arr, long long str, long long len, unsigned long long* out);  // 140e4a220
-extern "C" float Scaleform_Render_Text_ParagraphFormatter_GetActualFontSize(ScaleformTextLayoutContext* self);  // 140e4c750
-extern "C" u64 Scaleform_Render_Text_ParagraphFormatter_InitParagraph(u64* formatter, u64* paragraph);  // 140e4ea40
-extern "C" bool Scaleform_Render_Text_WordWrapHelper_IsAsianChar(unsigned a1, unsigned short a2);  // 140e4f000
-extern "C" void Scaleform_Render_Text_LineBuffer_GlyphEntry_SetFontSize(void* self, float val);  // 140e4fd20
-extern "C" void Scaleform_Render_Text_GFxLineCursor_TrackFontParams(void* self, Struct_140e50360* owner, float scale);
-extern "C" bool GFxWWHelper_CheckCharProperty(unsigned fl, unsigned short key, unsigned char mask);  // 140e6ce60
-namespace {
-// Struct_140e4c750_obj158: a record only this function uses, as far as it is known; src: SHAPE (class not known)
-struct Struct_140e4c750_obj158 {
-    unsigned char _pad_0[0x20];
-    float multiplier;  // 20  src: GUESS (low)
-    unsigned char _pad_24[0x4];
-};
-static_assert(sizeof(Struct_140e4c750_obj158) == 0x28, "Struct_140e4c750_obj158 layout");
-}
+
 using GlyphEntry = GFxTextLineBuffer__GlyphEntry;
+using gfx::CharacterInfo;
+using Formatter = gfx::ParagraphFormatter;
+using State = gfx::FormattingState;
+using gfx::DocView;
+using gfx::kAsksListener;
+using gfx::kGoesBack;
+
+extern "C" char DAT_141b58020[];
+extern "C" gfx::String* GString_ctor_fc640(gfx::String* self, const gfx::String* source);  // 140cfc640
+extern "C" gfx::String* GString_ctor_fc9d0(gfx::String* self);  // 140cfc9d0
+extern "C" void GStringBuffer_ctor_fcaa0(GStringBuffer* self, GMemoryHeap* heap);  // 140cfcaa0
+extern "C" void sub_140cfd1d0(GStringBuffer* self);  // ~GStringBuffer
+extern "C" size_t GString_GetLength(const gfx::String* self);  // 140cfeb40
+extern "C" void GMatrix2D_Transform(const float* self, float* result, const float* point);  // 140d03e90
+extern "C" void GFxLogBase_LogError_FromSubobject(void* log, const char* format, ...);  // 140d4c270
+extern "C" gfx::FontHandle* GFxFontManager_CreateFontHandle(void* manager, const char* name, unsigned flags, bool allowsFontsOfMovie, void* searchLog);  // 140dfb120
+extern "C" const gfx::String* GFxTextFormat_GetFontList(const gfx::TextFormat* format);  // 140dfebb0
+extern "C" const int* GFxTextParagraphFormat_GetTabStops(const gfx::ParagraphFormat* format, unsigned* count);  // 140dff010
+extern "C" const CharacterInfo* GFxTextParagraph_CharactersIterator_times(CharacterInfo* iterator);  // 140e3b880: operator*
+extern "C" void sub_140e3bc70(CharacterInfo* iterator, size_t count);  // operator+=
+extern "C" StyledTextContextRecord* GFxStyledText_GetAllocator(char* self);  // 140e3e8f0
+extern "C" size_t GetWideStringLength_40870(const gfx::Paragraph* paragraph);  // 140e40870: GFxTextParagraph::GetLength
+extern "C" const wchar_t* GParagraph_CharactersIterator_GetRemainingTextPtr(CharacterInfo* iterator, size_t* length);  // 140e41390
+extern "C" void ScaleformTextBlock_assign(State* self, const State* source);  // 140e47e10
+extern "C" const CharacterInfo* GFxLineCursor_times(State* self);  // 140e48020: operator*
+extern "C" bool GFxParagraphFormatter_CheckWordWrap(Formatter* self);  // 140e488e0
+extern "C" i64 Scaleform_Render_Text_ParagraphFormatter_FinalizeLine(Formatter* self);  // 140e49670
+extern "C" gfx::FontHandle* Scaleform_Render_Text_DocView_FindFont(DocView* self, gfx::FontSearch* search, bool isEndOfText);
+extern "C" gfx::ImageDesc* Scaleform_Render_Text_DocView_ImageSubstitutor_FindImageDesc(void* self, const wchar_t* text, size_t length, size_t* lengthReplaced);  // 140e4a220
+extern "C" float Scaleform_Render_Text_ParagraphFormatter_GetActualFontSize(Formatter* self);  // 140e4c750
+extern "C" void Scaleform_Render_Text_ParagraphFormatter_InitParagraph(Formatter* self, const gfx::Paragraph* paragraph);  // 140e4ea40
+extern "C" bool Scaleform_Render_Text_WordWrapHelper_IsAsianChar(unsigned languages, uint16_t character);  // 140e4f000
+extern "C" void Scaleform_Render_Text_LineBuffer_GlyphEntry_SetFontSize(GlyphEntry* self, float size);  // 140e4fd20
+extern "C" void Scaleform_Render_Text_GFxLineCursor_TrackFontParams(State* self, const gfx::FontResource* font, float scale);
+extern "C" bool GFxWWHelper_CheckCharProperty(unsigned languages, uint16_t character, unsigned char property);  // 140e6ce60
+
 namespace {
 
 constexpr int kHyphen = '-';
@@ -523,70 +257,19 @@ constexpr wchar_t kNoBreakSpace = 0xA0;
 // GlyphEntry::LenAndFontSize and Flags
 constexpr unsigned kLengthShift = 12;
 constexpr uint16_t kFontSizeMask = 0xFFF;
+
+constexpr uint16_t kIsSpace = 0x2;          // src: GUESS (medium)
+constexpr uint16_t kIsComposed = 0x4;       // src: GUESS (medium)
 constexpr uint16_t kFractionalSize = 0x10;
 constexpr uint16_t kNegativeAdvance = 0x40;
-
-struct GlyphInserter {
-    GlyphEntry* glyphs;  // 00
-    void* unk8;
-    unsigned index;                     // 10
-    unsigned numGlyphs;                 // 14
-    void* unk18;
-};
-
-// How far the formatter is in the text, and all that it needs to go on from there.
-struct State {
-    GlyphEntry* lastGlyph;              // 000
-    gfx::FontHandle* font;              // 008
-    int unk10;
-    unsigned lastGlyphIndex;            // 014
-    float lastAdvance;                  // 018
-    int lastAdvanceInt;                 // 01C
-    int unk20;
-    gfx::ImageDesc* image;  // 028
-    long long unk30;
-    void* unk38[4];
-    int lineWidth;                      // 058
-    int newLineWidth;                   // 05C
-    void* unk60[2];
-    gfx::TextFormat* format;  // 070
-    void* unk78;
-    uint16_t unk80;
-    void* unk88[2];
-    long long unk98;
-    gfx::FormatRangeArray* formats;     // 0A0
-    size_t formatIndex;                 // 0A8
-    gfx::TextFormat* format2;           // 0B0
-    void* unkB8;
-    uint16_t unkC0;
-    void* unkC8[2];
-    GlyphInserter inserter;  // 0D8
-    int unkF8;
-    int unkFC;
-    float unk100;
-    uint16_t unk104;
-    size_t numCharsInLine;  // 108
-
-    __forceinline void Clear() {
-        memset(this, 0, sizeof(*this));
-        unk30 = -1;
-        unk98 = -1;
-        unk100 = 1.0f;
-    }
-    __forceinline void Release() {
-        gfx::Release(format2);
-        gfx::Release(format);
-        if (image)
-            GRefCountNTSImpl_Release(image);
-        if (font)
-            GFxFontHandle_Release(font);
-    }
-    __forceinline bool IsAtEnd() const { return !formats || formatIndex >= (size_t)formats->count; }
-};
-static_assert(sizeof(State) == 0x110, "formatter state layout");
-static_assert(offsetof(State, lineWidth) == 0x58, "formatter state layout");
-static_assert(offsetof(State, formats) == 0xA0, "formatter state layout");
-static_assert(offsetof(State, inserter) == 0xD8, "formatter state layout");
+constexpr uint16_t kHasUrl = 0x80;          // src: GUESS (medium)
+constexpr uint16_t kIsNewline = 0x100;      // src: GUESS (medium)
+constexpr uint16_t kIsInvisible = 0x200;    // src: GUESS (medium)
+constexpr uint16_t kIsUnderlined = 0x400;   // src: GUESS (medium)
+constexpr uint16_t kHasImage = 0x800;       // src: GUESS (medium)
+constexpr uint16_t kHasColor = 0x1000;      // src: GUESS (medium)
+constexpr uint16_t kHasFont = 0x2000;       // src: GUESS (medium)
+constexpr uint16_t kHasFormat = 0x4000;     // src: GUESS (medium) (one of the three above)
 
 // GFxTextDocView::DocumentListener::LineFormatDesc
 struct LineFormatDesc {
@@ -609,71 +292,63 @@ struct LineFormatDesc {
     bool usesHyphenation;               // 48  out
 };
 
-struct DocView;
-
 struct DocumentListener {
     virtual void Destroy(int flags);
     virtual bool OnLineFormat(DocView* view, LineFormatDesc* desc);
+    virtual void unk2();
+    virtual void unk3();
+    virtual void unk4();
+    virtual void unk5();
+    virtual void unk6();
+    virtual void unk7();
+    virtual void unk8();
+    virtual const gfx::String* GetCharacterPath(gfx::String* result);  // 48  src: GUESS (medium) (the text field's name for messages)
 };
 
-struct DocView {
-    char unk0[0x10];
-    void* document;  // 10
-    void* unk18;
-    DocumentListener* listener;  // 20
+struct StyledText {
+    char unk0[0x40];
+    uint8_t flags;  // 40  src: GUESS (medium)
+
+    __forceinline bool UsesCarriageReturn() const { return (flags & 2) != 0; }
 };
 
-// GFxTextLineBuffer::Line. Short lines have a smaller header.
-struct Line {
-    static constexpr unsigned kIsShort = 0x80000000;
-    static constexpr unsigned kNoPosition = 0xFFFFFF;
-    unsigned sizeAndFlags;  // 00
-    unsigned unk4;
-    unsigned textPosition;  // 08
-
-    __forceinline size_t TextPosition() const {
-        if (!(sizeAndFlags & kIsShort))
-            return textPosition;
-        unsigned position = textPosition & kNoPosition;
-        return position == kNoPosition ? 0xFFFFFFFF : position;
-    }
+// The part of GFxTextFormat that has no names in gfx_text.h.
+enum TextFormatFlags : uint8_t {  // TextFormat::unk40  src: GUESS (medium)
+    kBold = 1,
+    kItalic = 2,
+    kUnderline = 4,
+    kKerning = 8,
+};
+enum TextFormatPresence : uint16_t {  // TextFormat::presence  src: GUESS (medium)
+    kLetterSpacing = 0x2,
+    kUrl = 0x100,
+    kImage = 0x200,
+    kFontHandle = 0x1000,
 };
 
-enum WordWrapMode : int { kAsksListener = 1,
-                          kGoesBack = 2 };
+// ParagraphFormat::unk10, all in pixels
+enum { kBlockIndent, kIndent, kLeading, kLeftMargin, kRightMargin };  // src: GUESS (medium)
 
-// GFxParagraphFormatter
-struct Formatter {
-    DocView* view;                       // 000
-    gfx::Paragraph* paragraph;           // 008
-    const gfx::ParagraphFormat* format;  // 010
-    Line* line;                          // 018
-    State current;                       // 020
-    char unk130[0x30];
-    State atWordWrap;                   // 160  saved states
-    State atWordWrap2;                  // 270
-    State atHyphenation;                // 380
-    float visibleWidth;                 // 490
-    char unk494[8];
-    int unk49C;
-    int mode;                           // 4A0  WordWrapMode
-    bool needsHyphen;                   // 4A4
-    unsigned requestedWordWrap;         // 4A8
-    bool asksListener;                  // 4AC
-    char unk4AD[0x203];
-    wchar_t* text;                      // 6B0
-    size_t textLength;                  // 6B8
-    gfx::FontResource* font;            // 6C0
-    void* unk6C8;
-    float scale;  // 6D0
-    char unk6D4[0x14];
-    int lineWidthWithoutHyphen;         // 6E8
-    float fontSize;                     // 6EC
+// GFxTextImageDesc
+struct TextImage {
+    char unk0[8];
+    int refCount;                 // 08  src: GUESS (high)
+    char unkC[0x1C];
+    unsigned width;               // 28  src: GUESS (high)
+    unsigned height;              // 2C  src: GUESS (high)
+    float matrix[6];              // 30  src: GUESS (medium)
 };
-static_assert(offsetof(Formatter, atWordWrap) == 0x160, "GFxParagraphFormatter layout");
-static_assert(offsetof(Formatter, visibleWidth) == 0x490, "GFxParagraphFormatter layout");
-static_assert(offsetof(Formatter, text) == 0x6B0, "GFxParagraphFormatter layout");
-static_assert(offsetof(Formatter, fontSize) == 0x6EC, "GFxParagraphFormatter layout");
+
+// GFxFont with the last of its functions
+struct FontWithRanges : gfx::Font {
+    virtual const gfx::String* GetCharRanges(gfx::String* result);  // 88  src: GUESS (medium) (which characters it has, for messages)
+};
+
+// Where fonts have been looked for, for a message.
+struct FontSearchLog {
+    int unk0;              // 00
+    GStringBuffer buffer;  // 08  src: GUESS (medium)
+};
 
 struct TemporaryMemory {
     virtual void unk0();
@@ -695,7 +370,34 @@ struct TextContext {
 };
 
 }
-extern "C" void GFxTextLineBuffer_GlyphInserter_ResetTo(GlyphInserter* self, const GlyphInserter* source);  // 140e33a70
+namespace gfx {
+
+// GFxTextDocView
+struct DocView {
+    enum : unsigned char { kWordWrap = 8,
+                           kUseDeviceFont = 0x20 };  // flags  src: GUESS (medium)
+    enum : unsigned char { kAutoFit = 4,
+                           kMissingGlyphReported = 0x10 };  // runtimeFlags  src: GUESS (medium)
+
+    char unk0[0x10];
+    StyledText* document;  // 10
+    void* fontManager;     // 18  src: GUESS (high)
+    DocumentListener* listener;  // 20
+    void* unk28;
+    void* imageSubstitutor;  // 30  src: GUESS (high)
+    char unk38[0x18A];
+    uint16_t fontScaleFactor;  // 1C2  src: GUESS (high) (in twentieths)
+    char unk1C4[2];
+    uint8_t flags;  // 1C6  src: GUESS (high)
+    char unk1C7;
+    uint8_t runtimeFlags;  // 1C8  src: GUESS (high)
+};
+static_assert(offsetof(DocView, fontScaleFactor) == 0x1C2, "GFxTextDocView layout");
+static_assert(offsetof(DocView, runtimeFlags) == 0x1C8, "GFxTextDocView layout");
+
+}  // namespace gfx
+
+extern "C" void GFxTextLineBuffer_GlyphInserter_ResetTo(gfx::GlyphInserter* self, const gfx::GlyphInserter* source);  // 140e33a70
 extern "C" State* Scaleform_Render_Text_GFxLineCursor_ctor(State* self);  // 140e472c0
 extern "C" const State* GFxTextFormattingState_assign(State* self, const State* source);  // 140e47c00
 // 140e47e10: the same
@@ -754,8 +456,8 @@ static __forceinline void GoBack(Formatter* self, size_t wordWrapPoint) {
     else if (!self->atWordWrap2.IsAtEnd() && wordWrapPoint > self->atWordWrap2.numCharsInLine)
         state = &self->atWordWrap2;
     GFxTextLineBuffer_GlyphInserter_ResetTo(&self->current.inserter, &state->inserter);
-    ((void (*)(State* self, const State* source))ScaleformTextBlock_assign)(&self->current, state);
-    self->unk49C = 0;
+    ScaleformTextBlock_assign(&self->current, state);
+    self->numCharsTaken = 0;
     self->mode = kGoesBack;
     self->requestedWordWrap = wordWrapPoint;
 }
@@ -783,7 +485,7 @@ static __forceinline bool AskListener(Formatter* self) {
     desc.wordWrapPoint = proposed;
     float* widths = widthsOnStack;
     if (desc.numCharsInLine + 1 > kNumWidthsOnStack) {
-        TemporaryMemory* memory = ((TextContext * (*)(void* document)) GFxStyledText_GetAllocator)(self->view->document)->memory;
+        TemporaryMemory* memory = ((TextContext * (*)(StyledText* document)) GFxStyledText_GetAllocator)(self->view->document)->memory;
         widths = (float*)memory->Allocate((desc.numCharsInLine + 1) * sizeof(float), nullptr);
     }
     desc.widths = widths;
@@ -799,12 +501,12 @@ static __forceinline bool AskListener(Formatter* self) {
             GoBack(self, desc.wordWrapPoint);
     }
     if (widths != widthsOnStack) {
-        ((TextContext * (*)(void* document)) GFxStyledText_GetAllocator)(self->view->document);  // retail does nothing with it
+        ((TextContext * (*)(StyledText* document)) GFxStyledText_GetAllocator)(self->view->document);  // retail does nothing with it
         gfx::Free(widths);
     }
     State empty;
     empty.Clear();
-    ((void (*)(State* self, const State* source))ScaleformTextBlock_assign)(&self->atWordWrap, GFxTextFormattingState_assign(&self->atWordWrap2, &empty));
+    ScaleformTextBlock_assign(&self->atWordWrap, GFxTextFormattingState_assign(&self->atWordWrap2, &empty));
     empty.Release();
     return isHandled && self->mode == kGoesBack;
 }
@@ -850,21 +552,20 @@ static __forceinline void AddHyphen(Formatter* self) {
     glyph->Index = hyphen;
     SetFontSize(glyph, self->fontSize);
 
-    current.lineWidth = self->lineWidthWithoutHyphen;
+    current.lineWidth = self->position;
     const float advance = FontOf(current)->GetAdvance(hyphen) * self->scale;
     gfx::Rect bounds = {};
-    const float right = self->font->font->GetGlyphBounds(hyphen, &bounds)->right * self->scale + kMargin;
+    const float right = self->fontResource->font->GetGlyphBounds(hyphen, &bounds)->right * self->scale + kMargin;
     const int width = Round(right > advance ? right : advance);
     FontOf(current)->GetGlyphWidth(hyphen);  // retail does nothing with it
-    current.unkFC = 0;
+    current.numTrailingSpaces = 0;
     current.lastAdvanceInt = width;
     current.lastGlyphIndex = hyphen;
-    current.newLineWidth = width + self->lineWidthWithoutHyphen;
+    current.lineWidthWithoutSpaces = width + self->position;
     self->needsHyphen = false;
     current.lastGlyph = glyph;
     current.lastAdvance = width;
-    if (current.inserter.glyphs && current.inserter.index < current.inserter.numGlyphs)
-        ++current.inserter.index;
+    current.inserter.Next();
 }
 
 // sub_140e49670  name: Scaleform::Render::Text::ParagraphFormatter::FinalizeLine  // src: FO4_PDB (?FinalizeLine@ParagraphFormatter@Text@Render@Scaleform@@QEAAXXZ, matched within its source file (tools: small pool), confidence: medium: score 14.3, gap 8.9)
@@ -1109,574 +810,453 @@ LABEL_110:
     return result;
 }
 
-namespace {
-// Struct_140e4a3c0_unk10: the fields this code uses; src: SHAPE (1 accesses, class not known)
-struct Struct_140e4a3c0_unk10 {
-    unsigned char _pad_0[0x40];
-    unsigned char viewFlags;  // 40  src: GUESS (low)
-};
-static_assert(sizeof(Struct_140e4a3c0_unk10) == 0x41, "Struct_140e4a3c0_unk10 layout");
+static constexpr float kTwipsPerPixel = 20.0f;
+
+// A line can be broken at these.
+static __forceinline bool IsBreakingSpace(uint16_t character) {
+    switch (character) {
+    case '\t':
+    case '\r':
+    case ' ':
+    case 0x3000:
+        return true;
+    default:
+        return false;
+    }
+}
+static __forceinline uint16_t NewlineOf(const DocView* view) { return view->document->UsesCarriageReturn() ? '\r' : '\n'; }
+static __forceinline void SetFlag(GlyphEntry* glyph, uint16_t flag, bool isSet) {
+    glyph->Flags = isSet ? glyph->Flags | flag : glyph->Flags & (uint16_t)~flag;
+}
+static __forceinline void SetLength(GlyphEntry* glyph, unsigned length) {
+    glyph->LenAndFontSize = glyph->LenAndFontSize & kFontSizeMask | (uint16_t)(length << kLengthShift);
+}
+static __forceinline bool HasUrl(const gfx::TextFormat* format) { return (format->presence & kUrl) && GString_GetLength(&format->unk18); }
+static __forceinline FontWithRanges* FontOf(const Formatter* self) { return (FontWithRanges*)self->fontResource->font; }
+
+static __forceinline void AddFont(gfx::GlyphInserter* inserter, gfx::FontHandle* font) {
+    inserter->Current().Flags |= kHasFormat;
+    inserter->Current().Flags |= kHasFont;
+    inserter->formats[inserter->formatIndex++].font = font;
+    ++font->refCount;
+}
+static __forceinline void AddColor(gfx::GlyphInserter* inserter, unsigned color) {
+    inserter->Current().Flags |= kHasFormat;
+    inserter->Current().Flags |= kHasColor;
+    inserter->formats[inserter->formatIndex++].color = color;
+}
+static __forceinline void AddImage(gfx::GlyphInserter* inserter, TextImage* image) {
+    inserter->Current().Flags |= kHasFormat;
+    inserter->Current().Flags |= kHasImage;
+    inserter->formats[inserter->formatIndex++].image = (gfx::ImageDesc*)image;
+    ++image->refCount;
+}
+static __forceinline void Release(TextImage* image) {
+    if (image)
+        GRefCountNTSImpl_Release((gfx::ImageDesc*)image);
+}
+static __forceinline void SetFont(gfx::FontHandle** target, gfx::FontHandle* font) {
+    if (*target)
+        GFxFontHandle_Release(*target);
+    *target = font;
+}
+static __forceinline gfx::FontHandle* FindFont(Formatter* self, bool isEndOfText) {
+    gfx::FontHandle* const font = Scaleform_Render_Text_DocView_FindFont(self->view, &self->fontSearch, isEndOfText);
+    if (font)
+        ++font->refCount;
+    return font;
+}
+
+// The dot before an item of a list, in two thirds of the size of the text.
+static __forceinline void AddBullet(Formatter* self) {
+    constexpr int kBullet = 0x2022;
+    constexpr uint16_t kBulletAdvance = 300;
+    GlyphEntry* const glyph = &self->current.inserter.Current();
+    glyph->LenAndFontSize = 0;
+    glyph->Flags = 0;
+    self->fontSearch.format = GFxLineCursor_times(&self->current)->format;
+    if (!self->fontSearch.format)
+        return;
+    gfx::FontHandle* const font = FindFont(self, false);
+    glyph->Index = font->resource->font->GetGlyphIndex(kBullet);
+    glyph->Flags &= ~kNegativeAdvance;
+    glyph->Advance = kBulletAdvance;
+    const float size = Scaleform_Render_Text_ParagraphFormatter_GetActualFontSize(self);
+    Scaleform_Render_Text_LineBuffer_GlyphEntry_SetFontSize(glyph, (size + size) / 3.0f);
+    glyph->LenAndFontSize &= kFontSizeMask;
+    const unsigned color = self->fontSearch.format->color;
+    AddFont(&self->current.inserter, font);
+    AddColor(&self->current.inserter, color);
+    self->current.inserter.Next();
+    ++font->refCount;
+    SetFont(&self->current.font, font);
+    self->current.color = color;
+    GFxFontHandle_Release(font);
+}
+
+// Saves the state where the line can be broken, and once more at its start and after the middle, for a listener that wants to break it
+// at another place.
+static __forceinline void SaveState(Formatter* self, const CharacterInfo* character, const TextImage* lastImage) {
+    constexpr unsigned kAllLanguages = 7;
+    constexpr unsigned char kNotAtStartOfLine = 1;
+    constexpr unsigned char kNotAtEndOfLine = 2;
+    if (self->mode == kAsksListener) {
+        if ((self->view->flags & DocView::kWordWrap) && !lastImage) {
+            const uint16_t last = self->current.lastCharacter;
+            const uint16_t next = character->character;
+            if (last &&
+                (IsBreakingSpace(last) || Scaleform_Render_Text_WordWrapHelper_IsAsianChar(kAllLanguages, next) ||
+                 Scaleform_Render_Text_WordWrapHelper_IsAsianChar(kAllLanguages, last) || last == kHyphen) &&
+                !GFxWWHelper_CheckCharProperty(kAllLanguages, next, kNotAtStartOfLine) &&
+                !GFxWWHelper_CheckCharProperty(kAllLanguages, last, kNotAtEndOfLine))
+                ScaleformTextBlock_assign(&self->atHyphenation, &self->current);
+        }
+        if (self->mode == kAsksListener && self->asksListener) {
+            const float visibleWidth = self->visibleWidth;
+            if (!self->current.lineWidth && !self->atWordWrap.unk48)
+                ScaleformTextBlock_assign(&self->atWordWrap, &self->current);
+            if ((float)self->current.lineWidth > visibleWidth * 0.5f && !self->atWordWrap2.unk48)
+                ScaleformTextBlock_assign(&self->atWordWrap2, &self->current);
+        }
+    }
+}
+
+// Picture that replaces some characters, or that the format of the character has.
+static __forceinline TextImage* FindImage(Formatter* self, const CharacterInfo* character) {
+    TextImage* image = nullptr;
+    if (self->view->imageSubstitutor) {
+        size_t length;
+        size_t lengthReplaced;
+        const wchar_t* const text = GParagraph_CharactersIterator_GetRemainingTextPtr(&self->current.character, &length);
+        image = (TextImage*)Scaleform_Render_Text_DocView_ImageSubstitutor_FindImageDesc(self->view->imageSubstitutor, text, length, &lengthReplaced);
+        if (image) {
+            ++image->refCount;
+            self->numCharsTaken = lengthReplaced;
+        }
+    }
+    if (!image && character->format && (character->format->presence & kImage) && character->character) {
+        image = (TextImage*)character->format->image;
+        if (image) {
+            ++image->refCount;
+            Release(image);  // a pointer object that lived for a moment
+            ++image->refCount;
+        }
+    }
+    return image;
+}
+
+static __forceinline void ReportMissingGlyph(Formatter* self, const CharacterInfo* character) {
+    FontSearchLog searchLog;
+    searchLog.unk0 = 1;
+    GStringBuffer_ctor_fcaa0(&searchLog.buffer, DAT_143275ae0);
+    const gfx::TextFormat* const format = self->fontSearch.format;
+    const DocView* const view = self->view;
+    const unsigned style = (format->unk40 & kBold) * gfx::kBold |
+                           ((format->unk40 & kItalic) | (view->flags & DocView::kUseDeviceFont)) >> 1;  // kItalic and kDeviceFont
+    gfx::FontHandle* const font =
+        GFxFontManager_CreateFontHandle(view->fontManager, GFxTextFormat_GetFontList(format)->Data()->text, style, !(format->presence & kFontHandle), &searchLog);
+
+    gfx::String temporary;
+    const gfx::String* result;
+    if (self->view->listener)
+        result = self->view->listener->GetCharacterPath(&temporary);
+    else
+        result = GString_ctor_fc9d0(&temporary);
+    gfx::String path;
+    GString_ctor_fc640(&path, result);
+    temporary.Release();
+    gfx::String ranges;
+    FontOf(self)->GetCharRanges(&ranges);
+    const unsigned numGlyphs = FontOf(self)->GetGlyphShapeCount();
+    GFxLogBase_LogError_FromSubobject((char*)self->log + 0x18,
+                                      "Missing \"%s\" glyph '%c' (0x%x) in \"%s\".\nFont has %u glyphs, ranges %s.\nSearch log: \n%s",
+                                      GFxTextFormat_GetFontList(self->fontSearch.format)->Data()->text, (char)character->character,
+                                      character->character, path.Data()->text, numGlyphs, ranges.Data()->text,
+                                      searchLog.buffer.pData ? searchLog.buffer.pData : "");
+    self->view->runtimeFlags |= DocView::kMissingGlyphReported;
+    ranges.Release();
+    path.Release();
+    if (font)
+        GFxFontHandle_Release(font);
+    sub_140cfd1d0(&searchLog.buffer);
+}
+
+// Finds the font of a character, its glyph and how wide it is. False if there is no font.
+static __forceinline bool MeasureCharacter(Formatter* self, const CharacterInfo* character) {
+    constexpr float kUnitsPerEm = 1024.0f;
+    self->isNoBreakSpace = character->character == kNoBreakSpace;
+    const uint16_t code = character->character;
+    self->isSpace = !code || IsBreakingSpace(code);
+    if (self->fontSearch.font && self->fontSearch.format == character->format) {
+        ++self->fontSearch.font->refCount;
+        SetFont(&self->font, self->fontSearch.font);
+    } else {
+        self->fontSearch.format = character->format;
+        gfx::FontHandle* const font = FindFont(self, character->character == 0);
+        SetFont(&self->font, font);
+        if (!font)
+            return false;
+    }
+    self->fontResource = self->font->resource;
+    self->fontSize = Scaleform_Render_Text_ParagraphFormatter_GetActualFontSize(self);
+    self->scale = self->fontSize * kTwipsPerPixel * (1.0f / kUnitsPerEm);
+    float advance;
+    if (character->character == NewlineOf(self->view) || !character->character) {
+        self->glyphIndex = self->fontResource->font->GetGlyphIndex(' ');
+        advance = FontOf(self)->GetAdvance(self->glyphIndex) * 0.5f * self->scale;
+    } else if (character->character == '\t') {
+        self->glyphIndex = -1;
+        advance = 0.0f;
+    } else {
+        self->glyphIndex = self->fontResource->font->GetGlyphIndex(character->character);
+        if (self->glyphIndex == -1 && self->log && !(self->view->runtimeFlags & DocView::kMissingGlyphReported))
+            ReportMissingGlyph(self, character);
+        advance = FontOf(self)->GetAdvance(self->glyphIndex) * self->scale;
+    }
+    self->advance = advance;
+    float lastAdvance = self->current.lastAdvance;
+    if (self->current.lastGlyph) {
+        float kerning = 0.0f;
+        if (self->current.usesKerning)
+            kerning = self->current.font->resource->font->GetKerningAdjustment(self->current.lastCharacter, character->character) * self->scale;
+        lastAdvance = kerning + self->current.lastAdvance;
+    }
+    self->lastAdvance = Round(lastAdvance);
+    self->advanceInt = Round(self->advance);
+    self->visibleAdvance = self->isSpace ? 0 : self->advanceInt;
+    return true;
+}
+static __forceinline void MeasureImage(Formatter* self, const CharacterInfo* character, const TextImage* image) {
+    constexpr float kMargin = 40.0f;  // two pixels
+    self->fontSearch.format = character->format;
+    self->advanceInt = Round((float)image->width);
+    self->advance = (float)self->advanceInt + kMargin;
+    self->glyphIndex = -1;
+    self->isSpace = false;
+    self->isNoBreakSpace = false;
+    self->lastAdvance = Round(self->current.lastAdvance);
+    self->visibleAdvance = self->advanceInt;
+}
+
+static __forceinline void EndTrailingSpaces(Formatter* self) {
+    self->current.numTrailingSpaces = 0;
+    self->current.lineWidthWithoutSpaces = self->position + self->visibleAdvance;
+}
+
+static __forceinline void AddImageGlyph(Formatter* self, GlyphEntry* glyph, TextImage* image) {
+    AddImage(&self->current.inserter, image);
+    SetLength(glyph, self->numCharsTaken);
+    self->current.usesKerning = false;
+    const float origin[2] = {0.0f, 0.0f};
+    float place[2];
+    GMatrix2D_Transform(image->matrix, place, origin);
+    const float ascent = -place[1];
+    self->current.imageAscent = self->current.imageAscent > ascent ? self->current.imageAscent : ascent;
+    EndTrailingSpaces(self);
+    const float descent = (float)image->height - ascent;
+    self->current.imageDescent = self->current.imageDescent > descent ? self->current.imageDescent : descent;
+    SetFlag(glyph, kHasUrl, HasUrl(self->fontSearch.format));
+}
+static __forceinline void AddCharacterGlyph(Formatter* self, GlyphEntry* glyph, const CharacterInfo* character) {
+    constexpr float kMaxFractionalSize = 256.0f;
+    constexpr int kFractions = 16;
+    const unsigned color = self->fontSearch.format->color;
+    long long size;
+    if (self->fontSize < kMaxFractionalSize && ((size = (long long)(self->fontSize * (float)kFractions)) & (kFractions - 1)) != 0) {
+        glyph->Flags |= kFractionalSize;
+    } else {
+        glyph->Flags &= ~kFractionalSize;
+        size = (long long)self->fontSize;
+    }
+    glyph->LenAndFontSize ^= ((uint16_t)size ^ glyph->LenAndFontSize) & kFontSizeMask;
+    if (self->font != self->current.font)
+        AddFont(&self->current.inserter, self->font);
+    if (color != self->current.color)
+        AddColor(&self->current.inserter, color);
+
+    if (character->character != NewlineOf(self->view) && character->character) {
+        if (self->isSpace || self->isNoBreakSpace) {
+            glyph->Flags |= kIsSpace;
+            if (self->glyphIndex >= 0) {
+                gfx::Rect bounds = {};
+                FontOf(self)->GetGlyphBounds(self->glyphIndex, &bounds);
+                if (bounds.left >= bounds.right || bounds.top >= bounds.bottom)
+                    glyph->Flags |= kIsInvisible;
+            } else {
+                glyph->Flags |= kIsInvisible;
+            }
+            ++self->current.numSpaces;
+            if (self->isSpace)
+                ++self->current.numTrailingSpaces;
+            else
+                EndTrailingSpaces(self);
+        } else {
+            EndTrailingSpaces(self);
+        }
+        glyph->LenAndFontSize &= kFontSizeMask;
+        glyph->LenAndFontSize |= 1 << kLengthShift;
+        Scaleform_Render_Text_GFxLineCursor_TrackFontParams(&self->current, self->fontResource, self->scale);
+    } else {
+        uint16_t length = glyph->LenAndFontSize & kFontSizeMask;
+        if (character->character)
+            length |= 1 << kLengthShift;
+        glyph->LenAndFontSize = length;
+        glyph->Flags |= kIsNewline | kIsInvisible;
+        self->advanceInt = 0;
+        self->current.hasNewline = true;
+        if (!character->index)
+            Scaleform_Render_Text_GFxLineCursor_TrackFontParams(&self->current, self->fontResource, self->scale);
+    }
+    SetFlag(glyph, kIsUnderlined, (self->fontSearch.format->unk40 & kUnderline) != 0);
+    SetFlag(glyph, kHasUrl, HasUrl(self->fontSearch.format));
+    if (self->font)
+        ++self->font->refCount;
+    if (self->current.font)
+        GFxFontHandle_Release(self->current.font);
+    self->current.font = self->font;
+    self->current.color = color;
+    self->current.usesKerning = (self->fontSearch.format->unk40 & kKerning) != 0;
+}
+
+// After the last tab stop there is one after every eight spaces.
+static __forceinline void GoToTabStop(Formatter* self, const int* tabStops) {
+    if (self->tabStop < self->numTabStops) {
+        const int position = (int)kTwipsPerPixel * tabStops[self->tabStop++];
+        if (position > self->position)
+            self->advance = (float)(position - self->position);
+    } else {
+        const float width = floor((self->fontSize + self->fontSize + 8.0f) * 0.125f) * 8.0 * 20.0;
+        const float position = (float)self->position;
+        const float next = floor((position + width) / width) * width;
+        self->advance = next - position;
+    }
+}
+
+// Goes on in the text. At the place of the composition string its characters come first.
+static __forceinline void SkipCharacters(Formatter* self) {
+    size_t count = self->numCharsTaken;
+    if (self->current.composition && GetWideStringLength_40870(&self->current.composition->text)) {
+        const size_t position = self->current.source->start + self->current.textIndex;
+        const size_t place = self->current.composition->text.start;
+        if (position <= place && position + count >= place) {
+            const size_t all = count;
+            if (place - position < count)
+                count = place - position;
+            size_t index = self->current.compositionIndex - count + all;
+            if (index > GetWideStringLength_40870(&self->current.composition->text)) {
+                count = self->current.compositionIndex - GetWideStringLength_40870(&self->current.composition->text) + all;
+                index = GetWideStringLength_40870(&self->current.composition->text);
+                self->current.numCharsInLine += index;
+            } else {
+                self->current.numCharsInLine += all - count;
+            }
+            self->current.compositionIndex = index;
+        }
+    }
+    if ((unsigned)count) {
+        sub_140e3bc70(&self->current.character, (unsigned)count);
+        self->current.numCharsInLine += (unsigned)count;
+    }
 }
 
 // sub_140e4a3c0  name: Scaleform::Render::Text::ParagraphFormatter::Format  // src: FO4_PDB (?Format@ParagraphFormatter@Text@Render@Scaleform@@QEAAXAEBVParagraph@234@@Z, matched within its source file (tools: small pool), confidence: medium: score 10.6, gap 6.7)
-// locals: src: GUESS (confidence: medium) (named from their use)
-// sub_140e4a3c0: Scaleform text glyph layout and line-buffer builder
+// Makes a glyph for each character and each picture of the paragraph and breaks the lines that get too long.
 uint64_t Scaleform__Render__Text__ParagraphFormatter::Format(u64* paragraph /* src: GUESS (medium) */) {
     SKD_FN(140e4a3c0);
-    unsigned int layoutFlags = 0;
-    Scaleform_Render_Text_ParagraphFormatter_InitParagraph((u64*)((ScaleformTextLayoutContext*)this), paragraph);
+    constexpr uint16_t kIsListItem = 0x8080;
+    Formatter* const self = (Formatter*)this;
+    Scaleform_Render_Text_ParagraphFormatter_InitParagraph(self, (const gfx::Paragraph*)paragraph);
 
-    Struct_140e4a3c0_v3* paragraphFormat = (Struct_140e4a3c0_v3*)((ScaleformTextLayoutContext*)this)->unk10;
-    ((ScaleformTextLayoutContext*)this)->leftMargin = 0;
-
-    if ((paragraphFormat->formatFlags & 0x8080) == 0x8080) {
-        Struct_140e4a3c0_v4* bulletGlyph = &((Struct_140e4a3c0_v4*)((ScaleformTextLayoutContext*)this)->glyphEntries)[((ScaleformTextLayoutContext*)this)->glyphCount];
-        bulletGlyph->sizeAndFlags = 0;
-        Struct_140e4a3c0_v5* firstRun = (Struct_140e4a3c0_v5*)GFxLineCursor_times((char*)&((ScaleformTextLayoutContext*)this)->lastGlyph);
-        Opaque_140e4a3c0_v6* unk00 = (Opaque_140e4a3c0_v6*)firstRun->format;
-        *(void**)&((ScaleformTextLayoutContext*)this)->textFormat = unk00;
-        if (unk00) {
-            Struct_140e4a3c0_v8* font = (Struct_140e4a3c0_v8*)Scaleform_Render_Text_DocView_FindFont(((ScaleformTextLayoutContext*)this)->docView, (long long*)&((ScaleformTextLayoutContext*)this)->unk140, 0);
-            if (font)
-                ++font->refCount;
-            void* font18 = font->font->unk18;
-            bulletGlyph->glyphIndex = ((uint16_t(__fastcall*)(void*, uint32_t))(*(const FontFace_vtbl**)font18)->GetGlyphIndex)(font18, 0x2022);  // class: GUESS (confidence: low) (placeholder: class not known)
-            ((Struct_140e4a3c0_v4_2*)bulletGlyph)->glyphFlags &= ~0x40u;
-            bulletGlyph->advance = 0x12C;
-            float f = Scaleform_Render_Text_ParagraphFormatter_GetActualFontSize(((ScaleformTextLayoutContext*)this));
-            Scaleform_Render_Text_LineBuffer_GlyphEntry_SetFontSize(bulletGlyph, (f + f) / 3.0f);
-            *(uint16_t*)&bulletGlyph->sizeAndFlags &= 0xFFFu;
-            int fontIndex = ((ScaleformTextLayoutContext*)this)->textFormat->unk38;
-            ((Struct_140e4a3c0_unkF8_el*)((ScaleformTextLayoutContext*)this)->glyphEntries)[((ScaleformTextLayoutContext*)this)->glyphCount].glyphFlags |= 0x4000u;
-            ((Struct_140e4a3c0_unkF8_el*)((ScaleformTextLayoutContext*)this)->glyphEntries)[((ScaleformTextLayoutContext*)this)->glyphCount].glyphFlags |= 0x2000u;
-            ((Struct_140e4a3c0_unk100_el*)(((ScaleformTextLayoutContext*)this)->formatEntries))[(((ScaleformTextLayoutContext*)this)->formatEntryCount)++].formatData = &font->refCount;
-            ++font->refCount;
-            ((Struct_140e4a3c0_unkF8_el*)((ScaleformTextLayoutContext*)this)->glyphEntries)[((ScaleformTextLayoutContext*)this)->glyphCount].glyphFlags |= 0x4000u;
-            ((Struct_140e4a3c0_unkF8_el*)((ScaleformTextLayoutContext*)this)->glyphEntries)[((ScaleformTextLayoutContext*)this)->glyphCount].glyphFlags |= 0x1000u;
-            *(int*)&((Struct_140e4a3c0_unk100_el*)(((ScaleformTextLayoutContext*)this)->formatEntries))[(((ScaleformTextLayoutContext*)this)->formatEntryCount)++].formatData = fontIndex;
-            if (((ScaleformTextLayoutContext*)this)->glyphEntries) {
-                uint32_t unk108 = ((ScaleformTextLayoutContext*)this)->glyphCount;
-                if (unk108 < ((ScaleformTextLayoutContext*)this)->unk10C)
-                    ((ScaleformTextLayoutContext*)this)->glyphCount = unk108 + 1;
-            }
-            ++font->refCount;
-            int* unk28 = (int*)((ScaleformTextLayoutContext*)this)->lastFontHandle;
-            if (unk28)
-                ((void (*)(int* self))GFxFontHandle_Release)(unk28);
-            ((ScaleformTextLayoutContext*)this)->lastFontHandle = font;
-            ((ScaleformTextLayoutContext*)this)->lastColor = fontIndex;
-            ((void (*)(int* self))GFxFontHandle_Release)(&font->refCount);
-        }
-        ((ScaleformTextLayoutContext*)this)->leftMargin = 0x2BC;
-        ((ScaleformTextLayoutContext*)this)->unkE8 = -300;
-        ((ScaleformTextLayoutContext*)this)->lastGlyphX = 0x2BC;
+    self->current.leftMargin = 0;
+    if ((self->format->presence & kIsListItem) == kIsListItem) {
+        constexpr int kTextOfItem = 700;  // 35 pixels
+        AddBullet(self);
+        self->current.leftMargin = kTextOfItem;
+        self->current.lineWidth = kTextOfItem;
+        self->current.indent = -300;
     } else {
-        ((ScaleformTextLayoutContext*)this)->unkE8 = 20 * (int16_t)paragraphFormat->indent;
+        self->current.indent = 20 * (int16_t)self->format->unk10[kIndent];
+    }
+    self->current.leftMargin += 20 * (self->format->unk10[kLeftMargin] + self->format->unk10[kBlockIndent]);
+    self->current.rightMargin = 20 * self->format->unk10[kRightMargin];
+    const int* const tabStops = GFxTextParagraphFormat_GetTabStops(self->format, &self->numTabStops);
+
+    TextImage* image = nullptr;
+    while (!self->current.IsAtEnd()) {
+        const CharacterInfo* const character = GFxLineCursor_times(&self->current);
+        SaveState(self, character, image);
+        self->numCharsTaken = 1;
+        Release(image);
+        image = FindImage(self, character);
+
+        self->fontResource = nullptr;
+        self->scale = 1.0f;
+        self->fontSize = -1.0f;
+        bool hasGlyph = true;
+        if (!image)
+            hasGlyph = MeasureCharacter(self, character);
+        else
+            MeasureImage(self, character, image);
+        if (hasGlyph) {
+            self->position = self->current.lineWidth + self->lastAdvance;
+            hasGlyph = !GFxParagraphFormatter_CheckWordWrap(self);
+        }
+        if (hasGlyph) {
+            if (self->current.lastGlyph)
+                SetAdvance(self->current.lastGlyph, self->lastAdvance);
+            GlyphEntry* const glyph = &self->current.inserter.Current();
+            glyph->LenAndFontSize = 0;
+            glyph->Flags = 0;
+            glyph->Index = self->glyphIndex;
+            if (self->current.composition && GetWideStringLength_40870(&self->current.composition->text)) {
+                const CharacterInfo* const place = GFxTextParagraph_CharactersIterator_times(&self->current.character);
+                if (self->current.source->start + place->index >= self->current.composition->text.start &&
+                    self->current.compositionIndex < GetWideStringLength_40870(&self->current.composition->text))
+                    glyph->Flags |= kIsComposed;
+            }
+            if (image)
+                AddImageGlyph(self, glyph, image);
+            else
+                AddCharacterGlyph(self, glyph, character);
+            if (character->character == '\t')
+                GoToTabStop(self, tabStops);
+
+            self->current.lineLength += LengthOf(*glyph);
+            self->current.lastGlyph = glyph;
+            self->current.lastCharacter = character->character;
+            self->current.lineWidth = self->position;
+            self->current.lastGlyphIndex = self->glyphIndex;
+            self->current.lastAdvance = self->advance;
+            if (self->fontSearch.format->presence & kLetterSpacing)
+                self->current.lastAdvance = (float)(int16_t)self->fontSearch.format->unk3C / kTwipsPerPixel * kTwipsPerPixel + self->advance;
+            self->current.lastAdvanceInt = self->advanceInt;
+            self->current.inserter.Next();
+        }
+        SkipCharacters(self);
     }
 
-    uint16_t* unk10 = (uint16_t*)((ScaleformTextLayoutContext*)this)->unk10;
-    ((ScaleformTextLayoutContext*)this)->leftMargin += 20 * (unk10[8] + unk10[11]);
-    ((ScaleformTextLayoutContext*)this)->unkF0 = 20 * unk10[12];
-
-    int* imageDesc = nullptr;
-    int* widthTable = GFxTextParagraphFormat_GetTabStops(unk10, &((ScaleformTextLayoutContext*)this)->unk494);  // src: GUESS (low)
-
-    Struct_140e4a3c0_result* result = 0;
-    while (1) {
-        result = (Struct_140e4a3c0_result*)((ScaleformTextLayoutContext*)this)->unkC0;
-        if (!result)
-            break;
-        result = result->next;
-        if (((ScaleformTextLayoutContext*)this)->unkC8 >= (uint64_t)result)
-            break;
-
-        Struct_140e4a3c0_v18* textRun = (Struct_140e4a3c0_v18*)GFxLineCursor_times((char*)&((ScaleformTextLayoutContext*)this)->lastGlyph);
-        if (((ScaleformTextLayoutContext*)this)->unk4A0 == 1) {
-            if (((uint8_t)((ScaleformTextLayoutContext*)this)->docView->unk1C6 & 8) != 0 && !imageDesc) {
-                uint16_t prevChar = *(uint16_t*)&((ScaleformTextLayoutContext*)this)->lastChar;
-                uint16_t curChar = textRun->charCode;
-                if (prevChar) {
-                    int64_t mask = 0x100002200LL;
-                    if ((prevChar <= 0x20u && _bittest64(&mask, prevChar)) || prevChar == 0x3000 || Scaleform_Render_Text_WordWrapHelper_IsAsianChar(7, curChar) || Scaleform_Render_Text_WordWrapHelper_IsAsianChar(7, prevChar) || prevChar == 0x2D) {
-                        if (!GFxWWHelper_CheckCharProperty(7, curChar, 1) && !GFxWWHelper_CheckCharProperty(7, prevChar, 2))
-                            ScaleformTextBlock_assign((Block*)&((ScaleformTextLayoutContext*)this)->unk380, (const Block*)&((ScaleformTextLayoutContext*)this)->lastGlyph);
-                    }
-                }
-            }
-            if (((ScaleformTextLayoutContext*)this)->unk4A0 == 1 && ((ScaleformTextLayoutContext*)this)->unk4AC) {
-                int unk78 = ((ScaleformTextLayoutContext*)this)->lastGlyphX;
-                float unk490 = ((ScaleformTextLayoutContext*)this)->unk490;
-                if (!unk78 && !((ScaleformTextLayoutContext*)this)->unk1A8) {
-                    ScaleformTextBlock_assign((Block*)&((ScaleformTextLayoutContext*)this)->unk160, (const Block*)&((ScaleformTextLayoutContext*)this)->lastGlyph);
-                    unk78 = ((ScaleformTextLayoutContext*)this)->lastGlyphX;
-                }
-                if ((float)unk78 > (unk490 * 0.5f) && !((ScaleformTextLayoutContext*)this)->unk2B8)
-                    ScaleformTextBlock_assign((Block*)&((ScaleformTextLayoutContext*)this)->unk270, (const Block*)&((ScaleformTextLayoutContext*)this)->lastGlyph);
-            }
-        }
-
-        ((ScaleformTextLayoutContext*)this)->consumedChars = 1;
-        if (imageDesc)
-            ((void (*)(void* p))GRefCountNTSImpl_Release)(imageDesc);
-        imageDesc = nullptr;
-
-        long long remainingLen = 0;
-        unsigned long long runLength = 0;
-        if (((ScaleformTextLayoutContext*)this)->docView->unk30) {
-            Struct_140e4a3c0_v24* remainingData = (Struct_140e4a3c0_v24*)GParagraph_CharactersIterator_GetRemainingTextPtr(&((ScaleformTextLayoutContext*)this)->charIterator, &remainingLen);
-            imageDesc = (int*)Scaleform_Render_Text_DocView_ImageSubstitutor_FindImageDesc(*(long long**)&((Struct_140e49d30*)(((ScaleformTextLayoutContext*)this)->docView))->unk30, (long long)remainingData, remainingLen, &runLength);
-            if (imageDesc) {
-                ++imageDesc[2];
-                ((ScaleformTextLayoutContext*)this)->consumedChars = runLength;
-            }
-        }
-        if (!imageDesc) {
-            Struct_140e4a3c0* unk00 = (Struct_140e4a3c0*)textRun->imageSlot;
-            if (unk00 && (unk00->unk42 & 0x200) != 0 && textRun->charCode) {
-                int* unk28 = (int*)unk00->unk28;
-                unsigned int newFlags = layoutFlags | 4;
-                if (unk28) {
-                    ++unk28[2];
-                    unk28 = (int*)unk00->unk28;
-                }
-                Opaque_140e4a3c0_sharedRef* sharedRef = nullptr;  // src: GUESS (low)
-                if ((newFlags & 8) != 0) {
-                    newFlags &= ~8u;
-                    if (sharedRef)
-                        ((void (*)(void* p))GRefCountNTSImpl_Release)(sharedRef);
-                }
-                layoutFlags = newFlags & ~4u;
-                if (unk28) {
-                    ((void (*)(void* p))GRefCountNTSImpl_Release)(unk28);
-                    ++unk28[2];
-                }
-                imageDesc = unk28;
-            }
-        }
-
-        ((ScaleformTextLayoutContext*)this)->currentFont = 0;
-        *(uint32_t*)&((ScaleformTextLayoutContext*)this)->fontScale = 0x3F800000;
-        *(uint32_t*)&((ScaleformTextLayoutContext*)this)->fontSize = 0xBF800000;
-
-        void** imageSlot = (void**)&((ScaleformTextLayoutContext*)this)->textFormat;
-        void** unk20 = &((ScaleformTextLayoutContext*)this)->lastGlyph;
-        int unk6E0 = 0;
-
-        if (imageDesc) {
-            *imageSlot = textRun->imageSlot;
-            float imageHeight = (float)(unsigned int)imageDesc[10];
-            double roundedHeight = (imageHeight <= 0.0f) ? ((double)imageHeight - 0.5) : ((double)imageHeight + 0.5);
-            unk6E0 = roundedHeight;
-            float scaleFactor = ((ScaleformTextLayoutContext*)this)->scaleFactor;
-            ((ScaleformTextLayoutContext*)this)->glyphWidth = unk6E0;
-            ((ScaleformTextLayoutContext*)this)->glyphAdvance = (float)unk6E0 + 40.0f;
-            double unk6DC = (scaleFactor <= 0.0f) ? ((double)scaleFactor - 0.5) : ((double)scaleFactor + 0.5);
-            ((ScaleformTextLayoutContext*)this)->glyphIndex = 0xFFFFFFFF;
-            *(uint16_t*)&((ScaleformTextLayoutContext*)this)->isSpace = 0;
-            ((ScaleformTextLayoutContext*)this)->lastAdvance = unk6DC;
-        } else {
-            uint16_t charCode = textRun->charCode;
-            ((ScaleformTextLayoutContext*)this)->unk6F1 = (charCode == 0xA0);
-            uint16_t breakChar = textRun->charCode;
-            bool unk6F0 = true;
-            if (breakChar) {
-                int64_t mask = 0x100002200LL;
-                if (charCode == 0xA0 || ((breakChar > 0x20u || !_bittest64(&mask, breakChar)) && breakChar != 0x3000))
-                    unk6F0 = false;
-            }
-            int* unk158 = (int*)((ScaleformTextLayoutContext*)this)->cachedFontHandle;
-            ((ScaleformTextLayoutContext*)this)->isSpace = unk6F0;
-            Struct_140e4a3c0_v36* font = nullptr;
-            if (unk158 && (char*)*imageSlot == (char*)textRun->imageSlot) {
-                ++*unk158;
-                int* unk6C8 = (int*)((ScaleformTextLayoutContext*)this)->currentFontHandle;
-                if (unk6C8)
-                    ((void (*)(int* self))GFxFontHandle_Release)(unk6C8);
-                font = (Struct_140e4a3c0_v36*)((ScaleformTextLayoutContext*)this)->cachedFontHandle;
-                ((ScaleformTextLayoutContext*)this)->currentFontHandle = font;
-            } else {
-                *imageSlot = textRun->imageSlot;
-                font = (Struct_140e4a3c0_v36*)Scaleform_Render_Text_DocView_FindFont(((ScaleformTextLayoutContext*)this)->docView, (long long*)&((ScaleformTextLayoutContext*)this)->unk140, textRun->charCode == 0);
-                if (font)
-                    ++font->refCount;
-                int* unk6C8 = (int*)((ScaleformTextLayoutContext*)this)->currentFontHandle;
-                if (unk6C8)
-                    ((void (*)(int* self))GFxFontHandle_Release)(unk6C8);
-                ((ScaleformTextLayoutContext*)this)->currentFontHandle = font;
-                if (!font)
-                    goto LABEL_192;
-            }
-
-            Struct_140e50360* unk30 = (Struct_140e50360*)font->font;
-            ((ScaleformTextLayoutContext*)this)->currentFont = unk30;
-            float scaleFactor = Scaleform_Render_Text_ParagraphFormatter_GetActualFontSize(((ScaleformTextLayoutContext*)this));
-            ((ScaleformTextLayoutContext*)this)->fontSize = scaleFactor;
-            float unk6D0 = (scaleFactor * 20.0f) * 0.0009765625f;
-            ((ScaleformTextLayoutContext*)this)->fontScale = unk6D0;
-            Struct_140e4a3c0_v44* docInfo = (Struct_140e4a3c0_v44*)((ScaleformTextLayoutContext*)this)->docView->unk10;
-            uint16_t newlineChar = (docInfo->viewFlags & 2) ? 0xD : 0xA;
-            uint16_t runChar = textRun->charCode;
-            float advanceWidth = 0.0f;
-
-            if (runChar == newlineChar || !runChar) {
-                void* fontFace = unk30->font;
-                uint32_t unk6D4 = ((uint32_t(__fastcall*)(void*, uint32_t))(*(const FontFace_vtbl**)fontFace)->GetGlyphIndex)(fontFace, 0x20);  // class: GUESS (confidence: low) (placeholder: class not known)
-                ((ScaleformTextLayoutContext*)this)->glyphIndex = unk6D4;
-                void* f18_2 = ((ScaleformTextLayoutContext*)this)->currentFont->font;
-                float adv = ((float(__fastcall*)(void*, uint32_t))(*(const FontFace_vtbl**)f18_2)->GetAdvance)(f18_2, unk6D4) * 0.5f;  // class: GUESS (confidence: low) (placeholder: class not known)
-                advanceWidth = adv * ((ScaleformTextLayoutContext*)this)->fontScale;
-            } else if (runChar == 9) {
-                ((ScaleformTextLayoutContext*)this)->glyphIndex = 0xFFFFFFFF;
-                advanceWidth = 0.0f;
-            } else {
-                void* fontFace = unk30->font;
-                uint32_t unk6D4 = ((uint32_t(__fastcall*)(void*, uint16_t))(*(const FontFace_vtbl**)fontFace)->GetGlyphIndex)(fontFace, runChar);  // class: GUESS (confidence: low) (placeholder: class not known)
-                ((ScaleformTextLayoutContext*)this)->glyphIndex = unk6D4;
-                if (unk6D4 == 0xFFFFFFFF && ((ScaleformTextLayoutContext*)this)->unkB10 && ((uint8_t)((ScaleformTextLayoutContext*)this)->docView->viewFlags & 0x10) == 0) {
-                    struct {
-                        int v156;
-                        int pad;
-                        char* v157[6];  // sub_140cfcaa0 initialises 0x30 bytes from here
-                    } logObj;
-                    logObj.v156 = 1;
-                    GStringBuffer_ctor_fcaa0((char*)logObj.v157, (char*)(*(void**)&GMemory_pGlobalHeap));
-                    GFxTextFormatRecord* textFormatRecord = (GFxTextFormatRecord*)*imageSlot;
-                    uint16_t unk42 = textFormatRecord->presentMask;
-                    uint8_t unk1C6 = ((ScaleformTextLayoutContext*)this)->docView->unk1C6;
-                    uint8_t unk40 = textFormatRecord->formatFlags;
-                    Struct_140cfea00* loadParams = (Struct_140cfea00*)GFxTextFormat_GetFontList(textFormatRecord);
-                    ScaleformFontRecord* fontHandle = GFxFontManager_CreateFontHandle(
-                        ((ScaleformTextLayoutContext*)this)->docView->unk18,
-                        (const char*)((loadParams->taggedText & ~3ULL) + 0xC),
-                        (2u * (unk40 & 1u)) | (((unk40 & 2u) | (unk1C6 & 0x20u)) >> 1),
-                        (unk42 & 0x1000) == 0,
-                        &logObj.v156);
-                    void* kerningSource = ((ScaleformTextLayoutContext*)this)->docView->unk20;
-                    u64 stringStorage = 0;
-                    unsigned long long kerningStorage = 0;
-                    unsigned long long* string = nullptr;
-                    unsigned int pendingFlags = layoutFlags;
-                    if (kerningSource) {
-                        pendingFlags |= 1;
-                        string = ((unsigned long long*(__fastcall*)(void*, unsigned long long*))(*(const FontFace_vtbl**)kerningSource)->GetKerning)(kerningSource, &kerningStorage);  // class: GUESS (confidence: low) (placeholder: class not known)
-                    } else {
-                        pendingFlags |= 2;
-                        string = GString_ctor_fc9d0(&stringStorage);
-                    }
-                    u64 fontNameCopy = 0;
-                    GString_ctor_fc640(&fontNameCopy, string);
-                    if (pendingFlags & 2) {
-                        pendingFlags &= ~2u;
-                        uint64_t p = stringStorage & ~3ULL;
-                        if (_InterlockedExchangeAdd((volatile long*)&((Struct_140e4a3c0_140e4a3c0*)p)->refCount[0], -1) == 1)
-                            ((void(__fastcall*)(void*, uint64_t))(*(const GMemoryHeap_vtbl**)(*(void**)&GMemory_pGlobalHeap))->Free)((*(void**)&GMemory_pGlobalHeap), p);  // class: GUESS (confidence: medium) (read, not recorded)
-                    }
-                    if (pendingFlags & 1) {
-                        pendingFlags &= ~1u;
-                        uint64_t p = kerningStorage & ~3ULL;
-                        if (_InterlockedExchangeAdd((volatile long*)&((Struct_140e4a3c0_140e4a3c0*)p)->refCount[0], -1) == 1)
-                            ((void(__fastcall*)(void*, uint64_t))(*(const GMemoryHeap_vtbl**)(*(void**)&GMemory_pGlobalHeap))->Free)((*(void**)&GMemory_pGlobalHeap), p);  // class: GUESS (confidence: medium) (read, not recorded)
-                    }
-                    layoutFlags = pendingFlags;
-                    uint64_t fontInfoStr = 0;
-                    void* f18_3 = ((ScaleformTextLayoutContext*)this)->currentFont->font;
-                    ((void(__fastcall*)(void*, uint64_t*))(*(const FontFace_vtbl**)f18_3)->Slot_11)(f18_3, &fontInfoStr);  // class: GUESS (confidence: low) (placeholder: class not known)
-                    void* f18_4 = ((ScaleformTextLayoutContext*)this)->currentFont->font;
-                    int glyphTotal = ((int(__fastcall*)(void*))(*(const FontFace_vtbl**)f18_4)->Slot_0E)(f18_4);  // class: GUESS (confidence: low) (placeholder: class not known)
-                    const char* searchLog = logObj.v157[0] ? logObj.v157[0] : str_Empty_19;
-                    uint64_t rangesText = fontInfoStr & ~3ULL;
-                    uint64_t fontNameText = fontNameCopy & ~3ULL;
-                    Struct_140cfea00* fontList = (Struct_140cfea00*)GFxTextFormat_GetFontList((GFxTextFormatRecord*)(*imageSlot));
-                    uint16_t ch = textRun->charCode;
-                    GFxLogBase_LogError_FromSubobject(
-                        (char*)((Struct_140e4a3c0_unkB10*)((ScaleformTextLayoutContext*)this)->unkB10)->log,
-                        "Missing \"%s\" glyph '%c' (0x%x) in \"%s\".\nFont has %u glyphs, ranges %s.\nSearch log: \n%s",
-                        (const char*)((fontList->taggedText & ~3ULL) + 0xC),
-                        (int)(int8_t)ch,
-                        (unsigned int)ch,
-                        (const char*)(fontNameText + 0xC),
-                        glyphTotal,
-                        (const char*)(rangesText + 0xC),
-                        searchLog);
-                    *(uint8_t*)&((ScaleformTextLayoutContext*)this)->docView->viewFlags |= 0x10u;
-                    {
-                        uint64_t p = fontInfoStr & ~3ULL;
-                        if (_InterlockedExchangeAdd((volatile long*)&((Struct_140e4a3c0_140e4a3c0*)p)->refCount[0], -1) == 1)
-                            ((void(__fastcall*)(void*, uint64_t))(*(const GMemoryHeap_vtbl**)(*(void**)&GMemory_pGlobalHeap))->Free)((*(void**)&GMemory_pGlobalHeap), p);  // class: GUESS (confidence: medium) (read, not recorded)
-                    }
-                    {
-                        uint64_t p = fontNameCopy & ~3ULL;
-                        if (_InterlockedExchangeAdd((volatile long*)&((Struct_140e4a3c0_140e4a3c0*)p)->refCount[0], -1) == 1)
-                            ((void(__fastcall*)(void*, uint64_t))(*(const GMemoryHeap_vtbl**)(*(void**)&GMemory_pGlobalHeap))->Free)((*(void**)&GMemory_pGlobalHeap), p);  // class: GUESS (confidence: medium) (read, not recorded)
-                    }
-                    if (fontHandle)
-                        ((void (*)(int* self))GFxFontHandle_Release)((int*)fontHandle);
-                    sub_140cfd1d0((char*)logObj.v157);
-                    unk6D4 = ((ScaleformTextLayoutContext*)this)->glyphIndex;
-                }
-                void* f18_5 = ((ScaleformTextLayoutContext*)this)->currentFont->font;
-                // (fix 2026-10-27: no "* 0.5f" here. Retail halves only the newline/end-of-text advance (half a
-                // space, the branch above); a normal glyph's advance goes straight to the font scale at +0x6d0
-                // (asm 0x140e4ad53 -> JMP 0x140e4ad97). The extra 0.5 halved every advance: squashed menu text.)
-                float adv = ((float(__fastcall*)(void*, uint32_t))(*(const FontFace_vtbl**)f18_5)->GetAdvance)(f18_5, unk6D4);  // class: GUESS (confidence: low) (placeholder: class not known)
-                advanceWidth = adv * ((ScaleformTextLayoutContext*)this)->fontScale;
-            }
-
-            ((ScaleformTextLayoutContext*)this)->glyphAdvance = advanceWidth;
-            float reloadedScaleFactor = 0.0f;
-            if (((ScaleformTextLayoutContext*)this)->lastGlyph) {
-                float kerningAdvance = 0.0f;
-                if (((ScaleformTextLayoutContext*)this)->usesKerning) {
-                    void* f18_k = ((Struct_140e4a3c0_unk30_b*)(((Struct_140e4a3c0_unk28*)((ScaleformTextLayoutContext*)this)->lastFontHandle)->font))->fontFace;
-                    kerningAdvance = ((float(__fastcall*)(void*, uint32_t, uint16_t))(*(const FontFace_vtbl**)f18_k)->GetKerning)(  // class: GUESS (confidence: low) (placeholder: class not known)
-                              f18_k, ((ScaleformTextLayoutContext*)this)->lastChar, textRun->charCode) *
-                          ((ScaleformTextLayoutContext*)this)->fontScale;
-                }
-                reloadedScaleFactor = kerningAdvance + ((ScaleformTextLayoutContext*)this)->scaleFactor;
-            } else {
-                reloadedScaleFactor = ((ScaleformTextLayoutContext*)this)->scaleFactor;
-            }
-            double unk6DC = (reloadedScaleFactor <= 0.0f) ? ((double)reloadedScaleFactor - 0.5) : ((double)reloadedScaleFactor + 0.5);
-            ((ScaleformTextLayoutContext*)this)->lastAdvance = unk6DC;
-            float slotWidth = ((ScaleformTextLayoutContext*)this)->glyphAdvance;
-            double roundedWidth = (slotWidth <= 0.0f) ? ((double)slotWidth - 0.5) : ((double)slotWidth + 0.5);
-            int intWidth = roundedWidth;
-            ((ScaleformTextLayoutContext*)this)->glyphWidth = intWidth;
-            unk6E0 = (((ScaleformTextLayoutContext*)this)->isSpace == 0) ? intWidth : 0;
-        }
-
-        ((ScaleformTextLayoutContext*)this)->visibleWidth = unk6E0;
-        ((ScaleformTextLayoutContext*)this)->glyphX = ((ScaleformTextLayoutContext*)this)->lastGlyphX + ((ScaleformTextLayoutContext*)this)->lastAdvance;
-        if (GFxParagraphFormatter_CheckWordWrap((char*)((ScaleformTextLayoutContext*)this)))
-            goto LABEL_192;
-
-        if ((*unk20)) {
-            Struct_140e4a3c0_v81* glyphEntry = (Struct_140e4a3c0_v81*)(*unk20);
-            int unk6DC = ((ScaleformTextLayoutContext*)this)->lastAdvance;
-            uint16_t unk06 = glyphEntry->glyphFlags;
-            if (unk6DC < 0) {
-                glyphEntry->advance = -unk6DC;
-                glyphEntry->glyphFlags = unk06 | 0x40u;
-            } else {
-                glyphEntry->advance = unk6DC;
-                glyphEntry->glyphFlags = unk06 & 0xFFBFu;
-            }
-        }
-
-        uint16_t* glyphSlot = (uint16_t*)&((Struct_140e4a3c0_unkF8_el*)((ScaleformTextLayoutContext*)this)->glyphEntries)[((ScaleformTextLayoutContext*)this)->glyphCount];
-        ((Struct_140e4a3c0_v87*)glyphSlot)->sizeAndFlags = 0;
-        glyphSlot[0] = *(uint16_t*)&((ScaleformTextLayoutContext*)this)->glyphIndex;
-
-        Struct_140e4a3c0_v88* unk48 = (Struct_140e4a3c0_v88*)((ScaleformTextLayoutContext*)this)->compositionString;
-        if (unk48 && GetWideStringLength_40870(&unk48->compositionText)) {
-            Struct_140e4a3c0_v89* charIter = (Struct_140e4a3c0_v89*)GFxTextParagraph_CharactersIterator_times((unsigned long long*)&((ScaleformTextLayoutContext*)this)->charIterator);
-            Struct_140e4a3c0_v90* paragraphRef = (Struct_140e4a3c0_v90*)((ScaleformTextLayoutContext*)this)->compositionString;
-            if (charIter->charIndex + ((Struct_140e4a3c0_unk70*)((ScaleformTextLayoutContext*)this)->unk70)->startIndex >= paragraphRef->cursorPos && ((ScaleformTextLayoutContext*)this)->compositionPos < GetWideStringLength_40870(&paragraphRef->compositionText)) {
-                glyphSlot[3] |= 4u;
-            }
-        }
-
-        if (imageDesc) {
-            ((Struct_140e4a3c0_unkF8_el*)((ScaleformTextLayoutContext*)this)->glyphEntries)[((ScaleformTextLayoutContext*)this)->glyphCount].glyphFlags |= 0x4000u;
-            ((Struct_140e4a3c0_unkF8_el*)((ScaleformTextLayoutContext*)this)->glyphEntries)[((ScaleformTextLayoutContext*)this)->glyphCount].glyphFlags |= 0x800u;
-            ((Struct_140e4a3c0_unk100_el*)(((ScaleformTextLayoutContext*)this)->formatEntries))[(((ScaleformTextLayoutContext*)this)->formatEntryCount)++].formatData = imageDesc;
-            u64 zeroOffset = 0;
-            ++imageDesc[2];
-            glyphSlot[2] = (glyphSlot[2] & 0xFFFu) | (*(uint16_t*)&((ScaleformTextLayoutContext*)this)->consumedChars << 12);
-            ((ScaleformTextLayoutContext*)this)->usesKerning = 0;
-            float imagePoint[4] = {0};
-            GMatrix2D_Transform(imageDesc + 12, imagePoint, &zeroOffset);
-            Struct_140e4a3c0_v92_2* formatRecord = (Struct_140e4a3c0_v92_2*)*imageSlot;
-            float imageAscent = -imagePoint[1];
-            float cur84 = ((ScaleformTextLayoutContext*)this)->unk84;
-            ((ScaleformTextLayoutContext*)this)->unk84 = (cur84 > imageAscent) ? cur84 : imageAscent;
-            int imageDescent = imageDesc[11];
-            float cur88 = ((ScaleformTextLayoutContext*)this)->unk88;
-            ((ScaleformTextLayoutContext*)this)->trailingSpaceCount = 0;
-            ((ScaleformTextLayoutContext*)this)->trimmedLineWidth = ((ScaleformTextLayoutContext*)this)->glyphX + ((ScaleformTextLayoutContext*)this)->visibleWidth;
-            float diff = (float)(unsigned int)imageDescent - imageAscent;
-            ((ScaleformTextLayoutContext*)this)->unk88 = (cur88 > diff) ? cur88 : diff;
-            bool hasUnderline = (formatRecord->presentMask & 0x100) != 0 && GString_GetLength(&((Struct_140e4a3c0_v92_3*)formatRecord)->url);
-            glyphSlot[3] = hasUnderline ? (glyphSlot[3] | 0x80u) : (glyphSlot[3] & 0xFF7Fu);
-        } else {
-            float unk6EC = ((ScaleformTextLayoutContext*)this)->fontSize;
-            int unk40 = *(int*)&((GFxTextFormatRecord*)(*imageSlot))->color;
-            int snapWidth = 0;
-            if (unk6EC < 256.0f && ((snapWidth = unk6EC * 16.0f), (snapWidth & 0xF) != 0)) {
-                glyphSlot[3] |= 0x10u;
-            } else {
-                glyphSlot[3] &= ~0x10u;
-                snapWidth = unk6EC;
-            }
-            glyphSlot[2] ^= (glyphSlot[2] ^ (uint16_t)snapWidth) & 0xFFFu;
-            int* unk6C8 = (int*)((ScaleformTextLayoutContext*)this)->currentFontHandle;
-            if (unk6C8 != (int*)((ScaleformTextLayoutContext*)this)->lastFontHandle) {
-                ((Struct_140e4a3c0_unkF8_el*)((ScaleformTextLayoutContext*)this)->glyphEntries)[((ScaleformTextLayoutContext*)this)->glyphCount].glyphFlags |= 0x4000u;
-                ((Struct_140e4a3c0_unkF8_el*)((ScaleformTextLayoutContext*)this)->glyphEntries)[((ScaleformTextLayoutContext*)this)->glyphCount].glyphFlags |= 0x2000u;
-                ((Struct_140e4a3c0_unk100_el*)(((ScaleformTextLayoutContext*)this)->formatEntries))[(((ScaleformTextLayoutContext*)this)->formatEntryCount)++].formatData = unk6C8;
-                ++*unk6C8;
-            }
-            if (unk40 != ((ScaleformTextLayoutContext*)this)->lastColor) {
-                ((Struct_140e4a3c0_unkF8_el*)((ScaleformTextLayoutContext*)this)->glyphEntries)[((ScaleformTextLayoutContext*)this)->glyphCount].glyphFlags |= 0x4000u;
-                ((Struct_140e4a3c0_unkF8_el*)((ScaleformTextLayoutContext*)this)->glyphEntries)[((ScaleformTextLayoutContext*)this)->glyphCount].glyphFlags |= 0x1000u;
-                *(int*)&((Struct_140e4a3c0_unk100_el*)(((ScaleformTextLayoutContext*)this)->formatEntries))[(((ScaleformTextLayoutContext*)this)->formatEntryCount)++].formatData = unk40;
-            }
-            uint16_t lineChar = textRun->charCode;
-            uint16_t newlineCode = (((Struct_140e4a3c0_unk10*)((ScaleformTextLayoutContext*)this)->docView->unk10)->viewFlags & 2) ? 0xD : 0xA;
-            if (lineChar != newlineCode && lineChar) {
-                if (((ScaleformTextLayoutContext*)this)->isSpace || ((ScaleformTextLayoutContext*)this)->unk6F1) {
-                    glyphSlot[3] |= 2u;
-                    int unk6D4 = ((ScaleformTextLayoutContext*)this)->glyphIndex;
-                    if (unk6D4 >= 0) {
-                        float glyphRect[4] = {0, 0, 0, 0};
-                        void* f18_b = ((ScaleformTextLayoutContext*)this)->currentFont->font;
-                        ((void(__fastcall*)(void*, int, float*))(*(const FontFace_vtbl**)f18_b)->GetGlyphBounds)(f18_b, unk6D4, glyphRect);  // class: GUESS (confidence: low) (placeholder: class not known)
-                        if (glyphRect[0] >= glyphRect[2] || glyphRect[1] >= glyphRect[3])
-                            glyphSlot[3] |= 0x200u;
-                    } else {
-                        glyphSlot[3] |= 0x200u;
-                    }
-                    ++((ScaleformTextLayoutContext*)this)->unk118;
-                    if (((ScaleformTextLayoutContext*)this)->isSpace) {
-                        ++((ScaleformTextLayoutContext*)this)->trailingSpaceCount;
-                    } else {
-                        ((ScaleformTextLayoutContext*)this)->trailingSpaceCount = 0;
-                        ((ScaleformTextLayoutContext*)this)->trimmedLineWidth = ((ScaleformTextLayoutContext*)this)->glyphX + ((ScaleformTextLayoutContext*)this)->visibleWidth;
-                    }
-                } else {
-                    ((ScaleformTextLayoutContext*)this)->trailingSpaceCount = 0;
-                    ((ScaleformTextLayoutContext*)this)->trimmedLineWidth = ((ScaleformTextLayoutContext*)this)->glyphX + ((ScaleformTextLayoutContext*)this)->visibleWidth;
-                }
-                glyphSlot[2] = (glyphSlot[2] & 0xFFFu) | 0x1000u;
-                Scaleform_Render_Text_GFxLineCursor_TrackFontParams(unk20, ((ScaleformTextLayoutContext*)this)->currentFont, ((ScaleformTextLayoutContext*)this)->fontScale);
-            } else {
-                uint16_t packedBits = glyphSlot[2] & 0xFFFu;
-                if (lineChar)
-                    packedBits |= 0x1000u;
-                glyphSlot[3] |= 0x300u;
-                glyphSlot[2] = packedBits;
-                ((ScaleformTextLayoutContext*)this)->glyphWidth = 0;
-                ((ScaleformTextLayoutContext*)this)->unk125 = 1;
-                if (!textRun->unk08)
-                    Scaleform_Render_Text_GFxLineCursor_TrackFontParams(unk20, ((ScaleformTextLayoutContext*)this)->currentFont, ((ScaleformTextLayoutContext*)this)->fontScale);
-            }
-            glyphSlot[3] = (((GFxTextFormatRecord*)(*imageSlot))->formatFlags & 4) ? (glyphSlot[3] | 0x400u) : (glyphSlot[3] & 0xFBFFu);
-            bool hasStyleFlag = (((GFxTextFormatRecord*)(*imageSlot))->presentMask & 0x100) != 0 && GString_GetLength((unsigned long long*)&((GFxTextFormatRecord*)(*imageSlot))->url);
-            glyphSlot[3] = hasStyleFlag ? (glyphSlot[3] | 0x80u) : (glyphSlot[3] & 0xFF7Fu);
-            int* prevFormat = (int*)((ScaleformTextLayoutContext*)this)->currentFontHandle;
-            if (prevFormat)
-                ++*prevFormat;
-            int* unk28 = (int*)((ScaleformTextLayoutContext*)this)->lastFontHandle;
-            if (unk28)
-                ((void (*)(int* self))GFxFontHandle_Release)(unk28);
-            ((ScaleformTextLayoutContext*)this)->lastFontHandle = ((ScaleformTextLayoutContext*)this)->currentFontHandle;
-            ((ScaleformTextLayoutContext*)this)->lastColor = unk40;
-            ((ScaleformTextLayoutContext*)this)->usesKerning = (((GFxTextFormatRecord*)(*imageSlot))->formatFlags & 8) != 0;
-        }
-
-        if (textRun->charCode == 9) {
-            uint32_t unk498 = ((ScaleformTextLayoutContext*)this)->unk498;
-            if (unk498 >= ((ScaleformTextLayoutContext*)this)->unk494) {
-                double tabUnits = floor(((((ScaleformTextLayoutContext*)this)->fontSize + ((ScaleformTextLayoutContext*)this)->fontSize) + 8.0f) * 0.125f);
-                float unk6E8 = ((ScaleformTextLayoutContext*)this)->glyphX;
-                float tabStep = tabUnits * 8.0 * 20.0;
-                float nextTab = floor((unk6E8 + tabStep) / tabStep) * (double)tabStep;
-                ((ScaleformTextLayoutContext*)this)->glyphAdvance = nextTab - unk6E8;
-            } else {
-                int tabWidth = widthTable[unk498];
-                ((ScaleformTextLayoutContext*)this)->unk498 = unk498 + 1;
-                int unk6E8 = ((ScaleformTextLayoutContext*)this)->glyphX;
-                if (20 * tabWidth > unk6E8)
-                    ((ScaleformTextLayoutContext*)this)->glyphAdvance = 20 * tabWidth - unk6E8;
-            }
-        }
-
-        Struct_140e4a3c0_v128* styleRecord = (Struct_140e4a3c0_v128*)(*imageSlot);
-        float unk6D8 = ((ScaleformTextLayoutContext*)this)->glyphAdvance;
-        ((ScaleformTextLayoutContext*)this)->unk80 += glyphSlot[2] >> 12;
-        *unk20 = glyphSlot;
-        ((ScaleformTextLayoutContext*)this)->lastChar = textRun->charCode;
-        ((ScaleformTextLayoutContext*)this)->lastGlyphX = ((ScaleformTextLayoutContext*)this)->glyphX;
-        ((ScaleformTextLayoutContext*)this)->unk34 = ((ScaleformTextLayoutContext*)this)->glyphIndex;
-        ((ScaleformTextLayoutContext*)this)->scaleFactor = unk6D8;
-        if ((styleRecord->presentMask & 2) != 0)
-            ((ScaleformTextLayoutContext*)this)->scaleFactor = (((float)(int16_t)styleRecord->letterSpacing / 20.0f) * 20.0f) + unk6D8;
-        ((ScaleformTextLayoutContext*)this)->unk3C = ((ScaleformTextLayoutContext*)this)->glyphWidth;
-        if (((ScaleformTextLayoutContext*)this)->glyphEntries) {
-            uint32_t unk108 = ((ScaleformTextLayoutContext*)this)->glyphCount;
-            if (unk108 < ((ScaleformTextLayoutContext*)this)->unk10C)
-                ((ScaleformTextLayoutContext*)this)->glyphCount = unk108 + 1;
-        }
-
-    LABEL_192:
-        Struct_140e4a3c0_v131* contentRef = (Struct_140e4a3c0_v131*)((ScaleformTextLayoutContext*)this)->compositionString;
-        uint64_t unk49C = ((ScaleformTextLayoutContext*)this)->consumedChars;
-        if (contentRef && GetWideStringLength_40870(&contentRef->compositionText)) {
-            Struct_140e4a3c0_v133* contentPtr = (Struct_140e4a3c0_v133*)((ScaleformTextLayoutContext*)this)->compositionString;
-            uint64_t contentStart = ((ScaleformTextLayoutContext*)this)->unkC8 + ((Struct_140e4a3c0_unk70*)((ScaleformTextLayoutContext*)this)->unk70)->startIndex;
-            uint64_t unk60 = contentPtr->cursorPos;
-            if (contentStart <= unk60) {
-                u64 runCopy = unk49C;
-                if (contentStart + unk49C >= unk60) {
-                    u64 overshoot = unk60 - contentStart;
-                    if (overshoot < unk49C)
-                        unk49C = overshoot;
-                    uint64_t wideStringLength = GetWideStringLength_40870(&contentPtr->compositionText);
-                    uint64_t endPos = runCopy + ((ScaleformTextLayoutContext*)this)->compositionPos - unk49C;
-                    if (endPos <= wideStringLength) {
-                        ((ScaleformTextLayoutContext*)this)->formatRunPos += runCopy - unk49C;
-                    } else {
-                        unk49C = runCopy + ((ScaleformTextLayoutContext*)this)->compositionPos - GetWideStringLength_40870(((Struct_140e4a3c0_unk48*)((ScaleformTextLayoutContext*)this)->compositionString)->compositionText);
-                        uint64_t totalLength = GetWideStringLength_40870(((Struct_140e4a3c0_unk48*)((ScaleformTextLayoutContext*)this)->compositionString)->compositionText);
-                        ((ScaleformTextLayoutContext*)this)->formatRunPos += totalLength;
-                        endPos = totalLength;
-                    }
-                    ((ScaleformTextLayoutContext*)this)->compositionPos = endPos;
-                }
-            }
-        }
-        if ((uint32_t)unk49C) {
-            sub_140e3bc70((char*)&((ScaleformTextLayoutContext*)this)->charIterator, (uint32_t)unk49C);
-            ((ScaleformTextLayoutContext*)this)->formatRunPos += (uint32_t)unk49C;
-        }
+    if (self->line)
+        Scaleform_Render_Text_ParagraphFormatter_FinalizeLine(self);
+    if (self->text && self->text != self->textBuffer) {
+        GFxStyledText_GetAllocator((char*)self->view->document);  // retail does nothing with it
+        gfx::Free(self->text);
     }
-
-    if (((ScaleformTextLayoutContext*)this)->unk18)
-        result = (Struct_140e4a3c0_result*)Scaleform_Render_Text_ParagraphFormatter_FinalizeLine((char*)((ScaleformTextLayoutContext*)this));
-    char* pendingBuf = (char*)((ScaleformTextLayoutContext*)this)->unk6B0;  // src: GUESS (low)
-    if (pendingBuf) {
-        result = (Struct_140e4a3c0_result*)&((ScaleformTextLayoutContext*)this)->unk4AE;
-        if (pendingBuf != (char*)&((ScaleformTextLayoutContext*)this)->unk4AE) {
-            GFxStyledText_GetAllocator((char*)((ScaleformTextLayoutContext*)this)->docView->unk10);
-            ((void(__fastcall*)(void*, char*))(*(const GMemoryHeap_vtbl**)(*(void**)&GMemory_pGlobalHeap))->Free)((*(void**)&GMemory_pGlobalHeap), (char*)((ScaleformTextLayoutContext*)this)->unk6B0);  // class: GUESS (confidence: medium) (read, not recorded)
-        }
-    }
-    if (imageDesc)
-        ((void (*)(void* p))GRefCountNTSImpl_Release)(imageDesc);
-    return (uint64_t)result;
+    Release(image);
+    return 0;
 }
 
 // sub_140e4c750  name: Scaleform::Render::Text::ParagraphFormatter::GetActualFontSize  // src: FO4_PDB (?GetActualFontSize@ParagraphFormatter@Text@Render@Scaleform@@QEAAMXZ, best candidate within its source file (tools: small pool), confidence: medium: score 9.4, 6.4 above the next one)
-// sub_140e4c750: compute scaled float from sub-objects at +0x148, +0x158, and +0x0
+// In pixels, with the scale of the font and that of a text that is made to fit in its field.
 float Scaleform__Render__Text__ParagraphFormatter::GetActualFontSize() {
     SKD_FN(140e4c750);
-    ScaleformTextLayoutContext* self /* src: GUESS (medium) */ = (ScaleformTextLayoutContext*)this;
-    // +0x148/+0x158 are not in the header layout, so they stay as raw byte offsets
-    Struct_140e4a3c0* obj148 = self->textFormat;  // src: GUESS (low)
-    Struct_140e4c750_obj158* obj158 = (Struct_140e4c750_obj158*)self->cachedFontHandle;  // src: GUESS (low)
-
-    float scale = (float)(obj148->unk3E) / 20.0f;  // src: GUESS (medium)
-    float multiplier = obj158->multiplier;  // src: GUESS (medium)
-    if (multiplier != 1.0f) {
-        scale *= multiplier;
-    }
-
-    Struct_140e49d30* head = self->docView;  // src: GUESS (low)
-    if (((uint8_t)head->viewFlags & 4) != 0) {
-        scale *= (float)(head->unk1C2) / 20.0f;
-    }
-
-    return scale;  // src: GUESS (low)
+    const Formatter* const self = (Formatter*)this;
+    float size = (float)self->fontSearch.format->unk3E / kTwipsPerPixel;
+    const float scale = self->fontSearch.font->scale;
+    if (scale != 1.0f)
+        size *= scale;
+    if (self->view->runtimeFlags & DocView::kAutoFit)
+        size *= (float)self->view->fontScaleFactor / kTwipsPerPixel;
+    return size;
 }
 
 // sub_140e4df70  name: Scaleform::Render::Text::ParagraphFormatter::HandleCustomWordWrap  // src: FO4_PDB (?HandleCustomWordWrap@ParagraphFormatter@Text@Render@Scaleform@@QEAA_NXZ, matched within its source file (tools: small pool), confidence: medium: score 12.2, gap 6.8)

@@ -93,78 +93,87 @@ struct BGSRagdoll : public TESForm, public TESModel {
     virtual void InitializeDataComponent() override;    // slot 001  (also a name in another base)
     virtual void ClearDataComponent() override;         // slot 002  (also a name in another base)
     virtual void CopyComponent(BaseFormComponent* rhs) override; // slot 003  (also a name in another base)
-    virtual SKD_METHOD void InitializeData() override;  // slot 004  sub_14039dbd0
-    virtual SKD_METHOD void ClearData() override;       // slot 005  sub_14039de90
-    virtual SKD_METHOD bool Load(TESFile* mod) override; // slot 006  sub_14039e0a0
+    virtual __declspec(noinline) void InitializeData() override;  // slot 004  sub_14039dbd0
+    virtual __declspec(noinline) void ClearData() override;       // slot 005  sub_14039de90
+    virtual __declspec(noinline) bool Load(TESFile* mod) override; // slot 006  sub_14039e0a0
     virtual void InitItemImpl() override;               // slot 013  retail: sub_14039e610
 
     // flat union member was: const BGSRagdoll_vtbl* vtbl;                  // classhdr: vtable access
 
+    struct FeedbackSettings {  // read as a whole from the sub-record RAFD; the names and defaults are those of Havok's key frame control
+        float blendAmount;                    // 00  // src: GUESS (confidence: low) (the only value that Havok's record has not)
+        float hierarchyGain;                  // 04  // src: HAVOK_SDK (hkaKeyFrameHierarchyUtility::ControlData::m_hierarchyGain)
+        float positionGain;                   // 08  // src: HAVOK_SDK (hkaKeyFrameHierarchyUtility::ControlData::m_positionGain)
+        float velocityGain;                   // 0C  // src: HAVOK_SDK (hkaKeyFrameHierarchyUtility::ControlData::m_velocityGain)
+        float accelerationGain;               // 10  // src: HAVOK_SDK (hkaKeyFrameHierarchyUtility::ControlData::m_accelerationGain)
+        float snapGain;                       // 14  // src: HAVOK_SDK (hkaKeyFrameHierarchyUtility::ControlData::m_snapGain)
+        float velocityDamping;                // 18  // src: HAVOK_SDK (hkaKeyFrameHierarchyUtility::ControlData::m_velocityDamping)
+        float snapMaxLinearVelocity;          // 1C  // src: HAVOK_SDK (hkaKeyFrameHierarchyUtility::ControlData::m_snapMaxLinearVelocity)
+        float snapMaxAngularVelocity;         // 20  // src: HAVOK_SDK (hkaKeyFrameHierarchyUtility::ControlData::m_snapMaxAngularVelocity)
+        float snapMaxLinearDistance;          // 24  // src: HAVOK_SDK (hkaKeyFrameHierarchyUtility::ControlData::m_snapMaxLinearDistance)
+        float snapMaxAngularDistance;         // 28  // src: HAVOK_SDK (hkaKeyFrameHierarchyUtility::ControlData::m_snapMaxAngularDistance)
+        float positionMaxLinearVelocity;      // 2C  // src: HAVOK_SDK (hkaKeyFrameHierarchyUtility::ControlData::m_positionMaxLinearVelocity)
+        float positionMaxAngularVelocity;     // 30  // src: HAVOK_SDK (hkaKeyFrameHierarchyUtility::ControlData::m_positionMaxAngularVelocity)
+        int32_t projectileMaxLinearVelocity;  // 34  // src: GUESS (confidence: low) (a second pair of limits, whole numbers)
+        int32_t projectileMaxAngularVelocity;  // 38  // src: GUESS (confidence: low) (a second pair of limits, whole numbers)
+    };
+    struct Feedback {
+        uint8_t enabled;                      // 00  // src: GUESS (confidence: medium) (the first of five switches in the sub-record DATA)
+        FeedbackSettings settings;            // 04
+        clib::BSTArray<uint16_t> bones;       // 40  // src: GUESS (confidence: medium) (numbers from the sub-record RAFB)
+    };
+    struct FootIK {
+        uint8_t enabled;                      // 00  // src: GUESS (confidence: low) (the second switch of DATA)
+        uint32_t unk04[7];                    // 04
+        clib::BSTArray<void*> unk20;          // 20  objects of their own, freed with the list
+        clib::BSTArray<void> unk38;           // 38  items of 0x38 bytes; DATA has their number
+    };
+    struct LookIK {
+        uint8_t enabled;                      // 00  // src: GUESS (confidence: low) (the third switch of DATA)
+        clib::BSTArray<void*> unk08;          // 08  objects of their own, freed with the list
+        clib::BSTArray<void> unk20;           // 20  items of 0x28 bytes; DATA has their number
+    };
+    struct GrabIK {
+        uint8_t enabled;                      // 00  // src: GUESS (confidence: low) (the fourth switch of DATA)
+        clib::BSTArray<void*> unk08;          // 08  objects of their own, freed with the list
+        clib::BSTArray<void> unk20;           // 20  items of three bone numbers; DATA has their number
+    };
+    struct PoseMatchingSettings {  // read as a whole from the sub-record RAPS
+        int16_t bones[3];                     // 00  // src: GUESS (confidence: medium) (-1: none)
+        uint8_t disableOnMove;                // 06  // src: GUESS (confidence: low) (a switch behind the bones)
+        float motorsStrength;                 // 08  // src: GUESS (confidence: low) (order of the values in RAPS)
+        float poseActivationDelay;            // 0C  // src: GUESS (confidence: low) (order of the values in RAPS)
+        float matchErrorAllowance;            // 10  // src: GUESS (confidence: low) (order of the values in RAPS; 0.1 at first)
+        float displacementToDisable;          // 14  // src: GUESS (confidence: low) (order of the values in RAPS)
+    };
+    struct PoseMatching {
+        uint8_t enabled;                      // 00  // src: GUESS (confidence: low) (the fifth switch of DATA)
+        clib::BSString deathPose;             // 08  // src: GUESS (confidence: low) (the text of the sub-record ANAM)
+        PoseMatchingSettings settings;        // 18
+    };
+
     uint64_t unk048;                          // 48  std::uint64_t
     uint64_t unk050;                          // 50  std::uint64_t
-    uint8_t unk58;                            // 58  std::uint8_t
-    unsigned char _pad_59[0x3];
-    uint32_t unk5C;                           // 5C  std::uint32_t
-    uint32_t unk60;                           // 60  std::uint32_t
-    uint32_t unk64;                           // 64  std::uint32_t
-    uint32_t unk68;                           // 68  std::uint32_t
-    uint32_t unk6C;                           // 6C  std::uint32_t
-    uint32_t unk70;                           // 70  std::uint32_t
-    uint32_t unk74;                           // 74  std::uint32_t
-    uint32_t unk78;                           // 78  std::uint32_t
-    uint32_t unk7C;                           // 7C  std::uint32_t
-    uint32_t unk80;                           // 80  std::uint32_t
-    uint32_t unk84;                           // 84  std::uint32_t
-    uint32_t unk88;                           // 88  std::uint32_t
-    uint32_t unk8C;                           // 8C  std::uint32_t
-    uint32_t unk90;                           // 90  std::uint32_t
-    uint32_t unk94;                           // 94  std::uint32_t
-    clib::BSTArray<void*> unk098;             // 98  BSTArray<void*>
-    uint8_t unkB0;                            // B0  std::uint8_t
-    unsigned char _pad_B1[0x3];
-    uint32_t unkB4;                           // B4  std::uint32_t
-    unsigned char _pad_B8[0x4];
-    uint32_t unkBC;                           // BC  std::uint32_t
-    unsigned char _pad_C0[0x4];
-    uint32_t unkC4;                           // C4  std::uint32_t
-    uint32_t unkC8;                           // C8  std::uint32_t
-    uint32_t unkCC;                           // CC  std::uint32_t
-    clib::BSTArray<void*> unk0D0;             // D0  BSTArray<void*>
-    clib::BSTArray<void*> unk0E8;             // E8  BSTArray<void*>
-    uint8_t unk100;                           // 100  std::uint8_t
-    unsigned char _pad_101[0x7];
-    clib::BSTArray<void*> unk108;             // 108  BSTArray<void*>
-    clib::BSTArray<void*> unk120;             // 120  BSTArray<void*>
-    uint8_t unk138;                           // 138  std::uint8_t
-    unsigned char _pad_139[0x7];
-    clib::BSTArray<void*> unk140;             // 140  BSTArray<void*>
-    clib::BSTArray<void*> unk158;             // 158  BSTArray<void*>
-    uint8_t unk170;                           // 170  std::uint8_t
-    unsigned char _pad_171[0x7];
-    clib::BSString unk178;                    // 178  BSString
-    uint16_t unk188;                          // 188  std::uint16_t
-    uint16_t unk18A;                          // 18A  std::uint16_t
-    uint16_t unk18C;                          // 18C  std::uint16_t
-    uint8_t unk18E;                           // 18E  std::uint8_t
-    unsigned char _pad_18F[0x1];
-    uint32_t unk190;                          // 190  std::uint32_t
-    uint32_t unk194;                          // 194  std::uint32_t
-    uint32_t unk198;                          // 198  std::uint32_t
-    uint32_t unk19C;                          // 19C  std::uint32_t
+    Feedback feedback;                        // 58  // src: GUESS (confidence: medium) (the sub-records RAFD and RAFB: "ragdoll feedback")
+    FootIK footIK;                            // B0  // src: GUESS (confidence: low) (order of the switches in DATA)
+    LookIK lookIK;                            // 100  // src: GUESS (confidence: low) (order of the switches in DATA)
+    GrabIK grabIK;                            // 138  // src: GUESS (confidence: low) (order of the switches in DATA)
+    PoseMatching poseMatching;                // 170  // src: GUESS (confidence: medium) (the sub-record RAPS: "ragdoll pose")
     uint64_t unk1A0;                          // 1A0  std::uint64_t
     BGSBodyPartData* bodyPartData;            // 1A8  // src: GUESS (confidence: medium) +0x1A8 (old: unk1A8)
     TESActorBase* actorBase;                  // 1B0  // src: GUESS (confidence: medium) +0x1B0 (old: unk1B0)
 
     // ---- class methods (classhdr.py) ----
-    SKD_METHOD void* Construct();                       // sub_14039d8d0
-    SKD_METHOD void Destruct();                         // sub_14039daf0
-    SKD_METHOD unsigned int InitItemImpl_14039e610();   // sub_14039e610
-    SKD_METHOD BGSRagdoll* DeletingDtor(int flags /* src: GUESS (medium) */);       // sub_14039e9b0
-    SKD_METHOD __int64 ClearPhysicsState();             // sub_14039e950
+    __declspec(noinline) void* Construct();                       // sub_14039d8d0
+    __declspec(noinline) void Destruct() noexcept;                // sub_14039daf0
+    __declspec(noinline) unsigned int InitItemImpl_14039e610();   // sub_14039e610
+    __declspec(noinline) BGSRagdoll* DeletingDtor(int flags /* src: GUESS (medium) */) noexcept;       // sub_14039e9b0
+    __declspec(noinline) void ClearPhysicsState();                // sub_14039e950
     SKD_METHOD void ReleaseHandles();                   // sub_14039e820
     SKD_METHOD void ReleaseHolders();                   // sub_14039e8b0
 };
 
+static_assert(sizeof(BGSRagdoll::FeedbackSettings) == 0x3C && sizeof(BGSRagdoll::PoseMatchingSettings) == 0x18, "BGSRagdoll layout");
 static_assert(sizeof(BGSRagdoll) == 0x1B8, "BGSRagdoll layout");
 static_assert(offsetof(BGSRagdoll, sourceFiles) == 0x08, "BGSRagdoll layout");
 static_assert(offsetof(BGSRagdoll, formFlags) == 0x10, "BGSRagdoll layout");
@@ -182,47 +191,11 @@ static_assert(offsetof(BGSRagdoll, numAddons) == 0x42, "BGSRagdoll layout");
 static_assert(offsetof(BGSRagdoll, pad24) == 0x44, "BGSRagdoll layout");
 static_assert(offsetof(BGSRagdoll, unk048) == 0x48, "BGSRagdoll layout");
 static_assert(offsetof(BGSRagdoll, unk050) == 0x50, "BGSRagdoll layout");
-static_assert(offsetof(BGSRagdoll, unk58) == 0x58, "BGSRagdoll layout");
-static_assert(offsetof(BGSRagdoll, unk5C) == 0x5C, "BGSRagdoll layout");
-static_assert(offsetof(BGSRagdoll, unk60) == 0x60, "BGSRagdoll layout");
-static_assert(offsetof(BGSRagdoll, unk64) == 0x64, "BGSRagdoll layout");
-static_assert(offsetof(BGSRagdoll, unk68) == 0x68, "BGSRagdoll layout");
-static_assert(offsetof(BGSRagdoll, unk6C) == 0x6C, "BGSRagdoll layout");
-static_assert(offsetof(BGSRagdoll, unk70) == 0x70, "BGSRagdoll layout");
-static_assert(offsetof(BGSRagdoll, unk74) == 0x74, "BGSRagdoll layout");
-static_assert(offsetof(BGSRagdoll, unk78) == 0x78, "BGSRagdoll layout");
-static_assert(offsetof(BGSRagdoll, unk7C) == 0x7C, "BGSRagdoll layout");
-static_assert(offsetof(BGSRagdoll, unk80) == 0x80, "BGSRagdoll layout");
-static_assert(offsetof(BGSRagdoll, unk84) == 0x84, "BGSRagdoll layout");
-static_assert(offsetof(BGSRagdoll, unk88) == 0x88, "BGSRagdoll layout");
-static_assert(offsetof(BGSRagdoll, unk8C) == 0x8C, "BGSRagdoll layout");
-static_assert(offsetof(BGSRagdoll, unk90) == 0x90, "BGSRagdoll layout");
-static_assert(offsetof(BGSRagdoll, unk94) == 0x94, "BGSRagdoll layout");
-static_assert(offsetof(BGSRagdoll, unk098) == 0x98, "BGSRagdoll layout");
-static_assert(offsetof(BGSRagdoll, unkB0) == 0xB0, "BGSRagdoll layout");
-static_assert(offsetof(BGSRagdoll, unkB4) == 0xB4, "BGSRagdoll layout");
-static_assert(offsetof(BGSRagdoll, unkBC) == 0xBC, "BGSRagdoll layout");
-static_assert(offsetof(BGSRagdoll, unkC4) == 0xC4, "BGSRagdoll layout");
-static_assert(offsetof(BGSRagdoll, unkC8) == 0xC8, "BGSRagdoll layout");
-static_assert(offsetof(BGSRagdoll, unkCC) == 0xCC, "BGSRagdoll layout");
-static_assert(offsetof(BGSRagdoll, unk0D0) == 0xD0, "BGSRagdoll layout");
-static_assert(offsetof(BGSRagdoll, unk0E8) == 0xE8, "BGSRagdoll layout");
-static_assert(offsetof(BGSRagdoll, unk100) == 0x100, "BGSRagdoll layout");
-static_assert(offsetof(BGSRagdoll, unk108) == 0x108, "BGSRagdoll layout");
-static_assert(offsetof(BGSRagdoll, unk120) == 0x120, "BGSRagdoll layout");
-static_assert(offsetof(BGSRagdoll, unk138) == 0x138, "BGSRagdoll layout");
-static_assert(offsetof(BGSRagdoll, unk140) == 0x140, "BGSRagdoll layout");
-static_assert(offsetof(BGSRagdoll, unk158) == 0x158, "BGSRagdoll layout");
-static_assert(offsetof(BGSRagdoll, unk170) == 0x170, "BGSRagdoll layout");
-static_assert(offsetof(BGSRagdoll, unk178) == 0x178, "BGSRagdoll layout");
-static_assert(offsetof(BGSRagdoll, unk188) == 0x188, "BGSRagdoll layout");
-static_assert(offsetof(BGSRagdoll, unk18A) == 0x18A, "BGSRagdoll layout");
-static_assert(offsetof(BGSRagdoll, unk18C) == 0x18C, "BGSRagdoll layout");
-static_assert(offsetof(BGSRagdoll, unk18E) == 0x18E, "BGSRagdoll layout");
-static_assert(offsetof(BGSRagdoll, unk190) == 0x190, "BGSRagdoll layout");
-static_assert(offsetof(BGSRagdoll, unk194) == 0x194, "BGSRagdoll layout");
-static_assert(offsetof(BGSRagdoll, unk198) == 0x198, "BGSRagdoll layout");
-static_assert(offsetof(BGSRagdoll, unk19C) == 0x19C, "BGSRagdoll layout");
+static_assert(offsetof(BGSRagdoll, feedback) == 0x58, "BGSRagdoll layout");
+static_assert(offsetof(BGSRagdoll, footIK) == 0xB0, "BGSRagdoll layout");
+static_assert(offsetof(BGSRagdoll, lookIK) == 0x100, "BGSRagdoll layout");
+static_assert(offsetof(BGSRagdoll, grabIK) == 0x138, "BGSRagdoll layout");
+static_assert(offsetof(BGSRagdoll, poseMatching) == 0x170, "BGSRagdoll layout");
 static_assert(offsetof(BGSRagdoll, unk1A0) == 0x1A0, "BGSRagdoll layout");
 static_assert(offsetof(BGSRagdoll, bodyPartData) == 0x1A8, "BGSRagdoll layout");
 static_assert(offsetof(BGSRagdoll, actorBase) == 0x1B0, "BGSRagdoll layout");

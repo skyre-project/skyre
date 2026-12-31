@@ -1,69 +1,67 @@
 // name: bhkSpringAction::GetRecordData  // src: GUESS (confidence: low) (calls base helper, then copies float/int/byte fields from the record at +0x10 into dest)
-// sub_1410c11a0: calls sub_1410ede20((bhkRefObject*)a1, a2), then copies a1->+0x10 record fields into a2 when non-null.
+// Fills the description of a spring between two bodies from Havok's spring action.
+#include <xmmintrin.h>
 #include "types/Struct_141093370.h"
 #include "types/bhkRefObject.h"
 
 namespace {
-// Struct_1410c11a0_referenced: the part of an object this function uses; src: SHAPE (a view, class not known)
-struct Struct_1410c11a0_referenced {
-    unsigned char _pad_0[0x50];
-    float unk50;                        // 50
-    float unk54;                        // 54
-    float unk58;                        // 58
-    float unk5C;                        // 5C
-    float unk60;                        // 60
-    float unk64;                        // 64
-    float unk68;                        // 68
-    float unk6C;                        // 6C
-    int unk70;                          // 70
-    int unk74;                          // 74
-    int unk78;                          // 78
-    unsigned char unk7C;                // 7C
-    unsigned char unk7D;                // 7D
-    unsigned char _pad_7E[0x2];
+struct Vector4 {  // hkVector4
+    __m128 quad;                  // 00  src: HAVOK_SDK (hkVector4::m_quad)
+    __forceinline float operator()(int index) const {
+        float value;
+        _mm_store_ss(&value, _mm_load_ss(&quad.m128_f32[index]));
+        return value;
+    }
 };
-static_assert(sizeof(Struct_1410c11a0_referenced) == 0x80, "Struct_1410c11a0_referenced layout");
-}
-
-namespace {
-// Struct_1410c11a0_dest: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
-struct Struct_1410c11a0_dest {
-    unsigned char _pad_0[0x20];
-    float unk20;                        // 20
-    float unk24;                        // 24
-    float unk28;                        // 28
-    float unk2C;                        // 2C
-    float unk30;                        // 30
-    float unk34;                        // 34
-    float unk38;                        // 38
-    float unk3C;                        // 3C
-    int unk40;                          // 40
-    int unk44;                          // 44
-    int unk48;                          // 48
-    unsigned char unk4C;                // 4C
-    unsigned char unk4D;                // 4D
-    unsigned char _pad_4E[0x2];
+struct Point4 {  // NiPoint4
+    float values[4];              // 00  src: GUESS (medium)
+    __forceinline Point4& operator=(const Vector4& other) {
+        values[0] = other(0);
+        values[1] = other(1);
+        values[2] = other(2);
+        values[3] = other(3);
+        return *this;
+    }
 };
-static_assert(sizeof(Struct_1410c11a0_dest) == 0x50, "Struct_1410c11a0_dest layout");
-}
-extern "C" void bhkBinaryAction_CopyCinfo(bhkRefObject* self, void* a2);  // 1410ede20
+struct SpringAction {  // hkpSpringAction
+    unsigned char _pad_0[0x40];
+    Vector4 lastForce;            // 40  src: HAVOK_SDK (hkpSpringAction::m_lastForce)
+    Vector4 positionAinA;         // 50  src: HAVOK_SDK (hkpSpringAction::m_positionAinA)
+    Vector4 positionBinB;         // 60  src: HAVOK_SDK (hkpSpringAction::m_positionBinB)
+    float restLength;             // 70  src: HAVOK_SDK (hkpSpringAction::m_restLength)
+    float strength;               // 74  src: HAVOK_SDK (hkpSpringAction::m_strength)
+    float damping;                // 78  src: HAVOK_SDK (hkpSpringAction::m_damping)
+    bool onCompression;           // 7C  src: HAVOK_SDK (hkpSpringAction::m_onCompression)
+    bool onExtension;             // 7D  src: HAVOK_SDK (hkpSpringAction::m_onExtension)
+};
+static_assert(sizeof(SpringAction) == 0x80, "SpringAction layout");
 
-extern "C" void sub_1410c11a0(bhkRefObject* self, Struct_141093370* dest /* src: GUESS (low) */) {
+struct SpringActionCinfo {
+    unsigned char _pad_0[0x20];   // 00  that of bhkBinaryAction
+    Point4 positionAinA;          // 20  src: HAVOK_SDK (hkpSpringAction::m_positionAinA)
+    Point4 positionBinB;          // 30  src: HAVOK_SDK (hkpSpringAction::m_positionBinB)
+    float restLength;             // 40  src: HAVOK_SDK (hkpSpringAction::m_restLength)
+    float strength;               // 44  src: HAVOK_SDK (hkpSpringAction::m_strength)
+    float damping;                // 48  src: HAVOK_SDK (hkpSpringAction::m_damping)
+    bool onCompression;           // 4C  src: HAVOK_SDK (hkpSpringAction::m_onCompression)
+    bool onExtension;             // 4D  src: HAVOK_SDK (hkpSpringAction::m_onExtension)
+};
+static_assert(sizeof(SpringActionCinfo) == 0x50, "SpringActionCinfo layout");
+}  // namespace
+
+extern "C" void bhkBinaryAction_CopyCinfo(bhkRefObject* self, Struct_141093370* cinfo) throw(...);  // 1410ede20
+
+extern "C" void sub_1410c11a0(bhkRefObject* self, Struct_141093370* dest /* src: GUESS (high) */) throw(...) {
     bhkBinaryAction_CopyCinfo(self, dest);
-    hkReferencedObject* referenced = self->referencedObject;  // src: GUESS (medium) (record stored at +0x10)
-    if (referenced) {
-        dest->unk40 = ((Struct_1410c11a0_referenced*)referenced)->unk70;
-        dest->unk44 = ((Struct_1410c11a0_referenced*)referenced)->unk74;
-        dest->unk48 = ((Struct_1410c11a0_referenced*)referenced)->unk78;
-        dest->unk20 = ((Struct_1410c11a0_referenced*)referenced)->unk50;
-        dest->unk24 = ((Struct_1410c11a0_referenced*)referenced)->unk54;
-        dest->unk28 = ((Struct_1410c11a0_referenced*)referenced)->unk58;
-        dest->unk2C = ((Struct_1410c11a0_referenced*)referenced)->unk5C;
-        dest->unk30 = ((Struct_1410c11a0_referenced*)referenced)->unk60;
-        dest->unk34 = ((Struct_1410c11a0_referenced*)referenced)->unk64;
-        dest->unk38 = ((Struct_1410c11a0_referenced*)referenced)->unk68;
-        dest->unk3C = ((Struct_1410c11a0_referenced*)referenced)->unk6C;
-        dest->unk4C = ((Struct_1410c11a0_referenced*)referenced)->unk7C;
-        dest->unk4D = ((Struct_1410c11a0_referenced*)referenced)->unk7D;
+    const SpringAction* action = (const SpringAction*)self->referencedObject;  // src: GUESS (high)
+    SpringActionCinfo* cinfo = (SpringActionCinfo*)dest;  // src: GUESS (high)
+    if (action) {
+        cinfo->restLength = action->restLength;
+        cinfo->strength = action->strength;
+        cinfo->damping = action->damping;
+        cinfo->positionAinA = action->positionAinA;
+        cinfo->positionBinB = action->positionBinB;
+        cinfo->onCompression = action->onCompression;
+        cinfo->onExtension = action->onExtension;
     }
 }

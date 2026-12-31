@@ -1,410 +1,457 @@
 // name: GFxMovieRoot::GFxMovieRoot  // src: GUESS (confidence: high) (constructor: sets GFxMovieRoot's vtables 141a2ade8 and 141a2b030 and sets up its parts)
-// locals: src: GUESS (confidence: medium) (named from their use)
 // flags: -Ot (no EH frame in retail)
-// sub_140d3e830: Scaleform GFx movie-root object constructor (a1 = object, a2 = owning movie definition/state).
-// Sets the ref-counted base + vtables, zeroes/initialises the large state block (including the four 0x688-byte
-// sub-objects and sixteen 0x50-byte records), loads imm32.dll and its Imm* entry points for IME support, and
-// allocates the sub-objects (0x60, 0x568, 0x38, 0x40 and 8 byte blocks) from the movie's heap (a1+0x38).
+// sub_140d3e830: constructor of a running movie: empty lists and states for four mice, four keyboards and sixteen focus groups,
+// the functions of imm32.dll for text input, then the state bag, the script context and the other parts from the movie's own heap.
+// Members: src: SCALEFORM_SDK (GFxPlayerImpl.h, GFxStateBagImpl.h, GFxFontManager.h, GFxIMEImm32Dll.h, GRenderer.h); the ones that
+// carry a GUESS were not found there.
+#include <float.h>
+#include <new>
+#include <stddef.h>
+#include <stdint.h>
+#include <string.h>
 #include "types/GASGlobalContext.h"
-#include "types/GFxStateBagImpl.h"
-#include "types/GFxFontManagerStates.h"
+#include "types/GFxKeyboardState.h"
+#include "types/GFxMovieRoot__MemoryContextImpl.h"
 #include "types/GMemoryHeap.h"
-#include "types/Struct_140d51380.h"
-#include "types/Struct_140d3e830.h"
-#include "types/GFxMovieRoot.h"
 #include "global_names.h"  // global names
+#pragma float_control(precise, on)  // Scaleform was compiled with the default float setting
 
-namespace {
-// Struct_140d3e830_a1: the part of an object this function uses; src: SHAPE (a view, class not known)
-struct Struct_140d3e830_a1 {
-    unsigned long long vtbl;  // 00  src: GUESS (medium)
-    unsigned char _pad_8[0x999];
-    unsigned char unk9A1[0x2];          // 9A1  src: SHAPE (embedded object: address only)
-    unsigned char backgroundAlpha;               // 9A3  src: GUESS (low)
-    unsigned char _pad_9A4[0x28];
-    unsigned char unk9CC[0x30];         // 9CC  src: SHAPE (embedded object: address only)
-    unsigned char unk9FC[0x30];         // 9FC  src: SHAPE (embedded object: address only)
-    unsigned char unkA2C[0x30];         // A2C  src: SHAPE (embedded object: address only)
-    unsigned char unkA5C[0x24];         // A5C  src: SHAPE (embedded object: address only)
-    unsigned char keyboardStates[0x664];        // A80  src: SHAPE (embedded object: address only); name src: GUESS (medium)
-    unsigned char controllerIndex[0x1408];      // 10E4  src: SHAPE (embedded object: address only); name src: GUESS (low)
-    unsigned char unk24EC[0x8];         // 24EC  src: SHAPE (embedded object: address only)
-    unsigned char unk24F4[0x8];         // 24F4  src: SHAPE (embedded object: address only)
-    unsigned char unk24FC[0x14C];       // 24FC  src: SHAPE (embedded object: address only)
-    unsigned char focusGroups[0x18];        // 2648  src: SHAPE (embedded object: address only); name src: GUESS (medium)
-    unsigned char unk2660[0x4EC];       // 2660  src: SHAPE (embedded object: address only)
-    unsigned char focusGroupIndexes[0x8];         // 2B4C  src: SHAPE (embedded object: address only); name src: GUESS (low)
-    unsigned char unk2B54[0x4];         // 2B54  src: SHAPE (embedded object: address only)
-};
-static_assert(sizeof(Struct_140d3e830_a1) == 0x2B58, "Struct_140d3e830_a1 layout");
-}
-
-namespace {
-// Struct_140d3e830_v7: the part of an object this function uses, size is the step of its loop; src: SHAPE (a view, class not known)
-struct Struct_140d3e830_v7 {
-    unsigned char _pad_0[0x8];
-    unsigned long long allocHeap;           // 08  src: GUESS (low)
-    unsigned long long unk10;           // 10
-    unsigned long long unk18;           // 18
-    unsigned short unk20;               // 20
-    unsigned char _pad_22[0x2];
-    unsigned char unk24[0x8];           // 24  src: SHAPE (embedded object: address only)
-    unsigned char unk2C[0x8];           // 2C  src: SHAPE (embedded object: address only)
-    unsigned char unk34;                // 34
-    unsigned char _pad_35[0x1B];
-};
-static_assert(sizeof(Struct_140d3e830_v7) == 0x50, "Struct_140d3e830_v7 layout");
-}
-
-namespace {
-// Struct_140d3e830_v27_2: the part of an object this function uses; src: SHAPE (a view, class not known)
-struct Struct_140d3e830_v27_2 {
-    unsigned char _pad_0[0x8];
-    unsigned int refCount;  // 08  src: GUESS (medium)
-};
-static_assert(sizeof(Struct_140d3e830_v27_2) == 0xC, "Struct_140d3e830_v27_2 layout");
-}
-
-namespace {
-// Struct_140d3e830_v37: a record only this function uses, as far as it is known; src: SHAPE (class not known)
-struct Struct_140d3e830_v37 {
-    unsigned char _pad_0[0x10];
-    unsigned int RefCount;  // 10  src: GUESS (low) (field of GASStringNode)
-};
-static_assert(sizeof(Struct_140d3e830_v37) == 0x14, "Struct_140d3e830_v37 layout");
-}
-
-namespace {
-// Struct_140d3e830_v40: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
-struct Struct_140d3e830_v40 {
-    unsigned long long vtbl;           // 00  src: GUESS (medium)
-    unsigned int refCount;                 // 08  src: GUESS (medium)
-    unsigned char _pad_C[0x4];
-    unsigned long long unk10;           // 10
-    unsigned long long unk18;           // 18
-    unsigned long long unk20;           // 20
-    unsigned long long unk28;           // 28
-    unsigned long long unk30;           // 30
-    unsigned long long listenerBase;           // 38  src: GUESS (low)
-};
-static_assert(sizeof(Struct_140d3e830_v40) == 0x40, "Struct_140d3e830_v40 layout");
-}
 extern "C" GMemoryHeap* DAT_143275ae0;
-extern "C" void* vtbl_1418ef390[];
-extern "C" void* vtbl_141a2ade8[];
-extern "C" void* vtbl_141a2b030[];
-extern "C" void* vtbl_141a2aa70[];
-extern "C" void* vtbl_141a2aa78[];
-extern "C" void* vtbl_141a2aaa0[];
-extern "C" void* vtbl_141a2ac20[];
-extern "C" void* vtbl_141a2ac28[];
+extern "C" void* vtbl_1418ef390[];  // GRefCountImplCore
+extern "C" void* vtbl_141a2ade8[];  // GFxMovieRoot
+extern "C" void* vtbl_141a2b030[];  // GFxMovieRoot, the part GFxActionPriority
+extern "C" void* vtbl_141a2aa70[];  // GFxStateBagImpl
+extern "C" void* vtbl_141a2aa78[];  // GFxStateBagImpl, the part GFxStateBag
+extern "C" void* vtbl_141a2aaa0[];  // GFxStateBagImpl, the part GFxLogBase
+extern "C" void* vtbl_141a2ac20[];  // GFxFontManagerStates
+extern "C" void* vtbl_141a2ac28[];  // GFxFontManagerStates, the part GFxStateBag
 extern "C" void RefCountImpl_AddRef(void* p);  // 140cf31e0
 extern "C" void RefCountImpl_Release(void* p);  // 140cf3250
 extern "C" void GRefCountNTSImpl_Release(void* p);  // 140cf3270
 extern "C" void GFxMatrix2D_SetIdentity(void* p);  // 140d03aa0
 extern "C" void GLock_ctor(void* cs, unsigned);  // 140d6eb10
 extern "C" void GFxKeyboardState_ctor(void* p);  // 140dece90
-extern "C" void* GASGlobalContext_ctor(void* mem, void* owner, unsigned long long arg);  // 140d1c340
+extern "C" void* GASGlobalContext_ctor(void* mem, void* owner, void* stringManager);  // 140d1c340
 extern "C" unsigned long long GTimer_GetTicks(void);  // 140df0f70
 extern "C" __declspec(dllimport) void* __stdcall LoadLibraryA(const char* name);
 extern "C" __declspec(dllimport) void* __stdcall GetProcAddress(void* mod, const char* name);
 extern "C" __declspec(dllimport) unsigned long __stdcall GetLastError(void);
 
-#define Q(o) (*(unsigned long long*)(a1 + (o)))
-#define D(o) (*(unsigned*)(a1 + (o)))
-#define W(o) (*(unsigned short*)(a1 + (o)))
-#define B(o) (*(unsigned char*)(a1 + (o)))
-
 namespace {
-__forceinline void* HeapAlloc(void* heap, unsigned size) {
+using MemoryContextImpl = GFxMovieRoot__MemoryContextImpl;
+
+__forceinline void* HeapAlloc(GMemoryHeap* heap, unsigned size) {
     return (*(void* (**)(void*, unsigned, unsigned))(*(char**)heap + 0x50))(heap, size, 0);
 }
+
+// Pointers that count their users: GPtr of a class made from GRefCountBase, and of one made from GRefCountBaseNTS.
+template <void (*kRelease)(void*)> struct CountedPtr {
+    void* pObject;  // 00
+    CountedPtr() : pObject(nullptr) {}
+    __forceinline void Take(void* fresh) {
+        if (pObject)
+            kRelease(pObject);
+        pObject = fresh;
+    }
+};
+using SharedPtr = CountedPtr<RefCountImpl_Release>;
+using LocalPtr = CountedPtr<GRefCountNTSImpl_Release>;
+
+struct RefCountBase {  // GRefCountImplCore
+    void*        vtable;    // 00
+    volatile int RefCount;  // 08
+    __forceinline RefCountBase() {
+        *(void* volatile*)&vtable = vtbl_1418ef390;
+        RefCount = 1;
+    }
+};
+struct Array {  // GArrayLH and its kin
+    void*  Data = nullptr;  // 00
+    size_t Size = 0;        // 08
+    size_t Capacity = 0;    // 10
+};
+struct Point {  // GPointF
+    float x = 0.0f;  // 00
+    float y = 0.0f;  // 04
+};
+struct Rect {  // GRectF
+    float Left = 0.0f;    // 00
+    float Top = 0.0f;     // 04
+    float Right = 0.0f;   // 08
+    float Bottom = 0.0f;  // 0C
+};
+struct NodeList {  // GList<GFxMovieDefRootNode>, empty: both links lead to the list itself
+    void* pPrev;  // 00
+    void* pNext;  // 08
+    NodeList() {
+        pPrev = this;
+        pNext = this;
+    }
+};
+struct Viewport {  // GViewport
+    int      BufferWidth, BufferHeight;    // 00
+    int      Left, Top;                    // 08
+    int      Width, Height;                // 10
+    int      ScissorLeft, ScissorTop;      // 18
+    int      ScissorWidth, ScissorHeight;  // 20
+    float    Scale, AspectRatio;           // 28
+    unsigned Flags;                        // 30
+    Viewport() {
+        BufferWidth = 0;
+        BufferHeight = 0;
+        Left = Top = 0;
+        Width = Height = 1;
+        ScissorLeft = ScissorTop = ScissorWidth = ScissorHeight = 0;
+        Flags = 0;
+        Scale = AspectRatio = 1.0f;
+    }
+};
+struct Matrix2D {  // GMatrix2D
+    float M_[2][3];  // 00
+    Matrix2D() { GFxMatrix2D_SetIdentity(this); }
+};
+struct ScreenToWorld {  // GScreenToWorld
+    float Sx = FLT_MAX;        // 00
+    float Sy = FLT_MAX;        // 04
+    float LastX = FLT_MAX;     // 08
+    float LastY = FLT_MAX;     // 0C
+    void* MatProj = nullptr;   // 10
+    void* MatView = nullptr;   // 18
+    void* MatWorld = nullptr;  // 20
+};
+struct InputEventsQueue {  // GFxInputEventsQueue
+    struct QueueEntry {
+        int  t;      // 00  a mouse or a key
+        char u[16];  // 04
+    };
+    struct MousePosition {
+        float x, y;
+    };
+    QueueEntry    Queue[100];         // 000  not set here
+    size_t        StartPos;           // 7D0
+    size_t        UsedEntries;        // 7D8
+    MousePosition LastMousePos[4];    // 7E0  not set here
+    uint32_t      LastMousePosMask;   // 800
+    InputEventsQueue() : StartPos(0), UsedEntries(0), LastMousePosMask(0) {}
+};
+static_assert(sizeof(InputEventsQueue) == 0x808, "GFxInputEventsQueue layout");
+struct Color {  // GColor
+    uint8_t Blue, Green, Red, Alpha;  // 00
+    Color(uint8_t red, uint8_t green, uint8_t blue, uint8_t alpha) {
+        Red = red;
+        Green = green;
+        Blue = blue;
+        Alpha = alpha;
+    }
+};
+struct MouseState {  // GFxMouseState
+    void*    TopmostEntity;                 // 00
+    void*    PrevTopmostEntity;             // 08
+    void*    ActiveEntity;                  // 10
+    unsigned CurButtonsState;               // 18
+    unsigned PrevButtonsState;              // 1C
+    struct {
+        float x, y;
+    } LastPosition;                         // 20
+    unsigned CursorType;                    // 28
+    bool     TopmostEntityIsNull : 1;       // 2C
+    bool     PrevTopmostEntityWasNull : 1;
+    bool     MouseInsideEntityLast : 1;
+    bool     MouseMoved : 1;
+    bool     Activated : 1;
+    MouseState() : TopmostEntity(nullptr), PrevTopmostEntity(nullptr), ActiveEntity(nullptr) {
+        CursorType = 0;
+        PrevButtonsState = CurButtonsState = 0;
+        LastPosition.x = LastPosition.y = 0.0f;
+        TopmostEntityIsNull = PrevTopmostEntityWasNull = MouseInsideEntityLast = MouseMoved = Activated = false;
+    }
+};
+static_assert(sizeof(MouseState) == 0x30, "GFxMouseState layout");
+struct KeyboardState {  // GFxKeyboardState
+    char    unk000[0x664];  // 000
+    uint8_t KeyboardIndex;  // 664
+    char    unk665[0x23];   // 665
+    KeyboardState() { GFxKeyboardState_ctor(this); }
+};
+static_assert(sizeof(KeyboardState) == 0x688 && offsetof(KeyboardState, KeyboardIndex) == offsetof(GFxKeyboardState, KeyboardIndex), "GFxKeyboardState layout");
+struct ScriptValue {  // GASValue
+    uint8_t Type;       // 00
+    char    unk01[31];  // 01  not set here
+    ScriptValue() : Type(0) {}
+};
+struct DragState {
+    void* pCharacter = nullptr;  // 00
+    bool  LockCenter = false;    // 08
+    bool  Bound = false;         // 09
+    Point BoundLT;               // 0C
+    Point BoundRB;               // 14
+    Point CenterDelta;           // 1C
+};
+struct ActionQueueEntry {
+    void* pActionRoot;   // 00
+    void* pInsertEntry;  // 08
+    void* pLastEntry;    // 10
+    ActionQueueEntry() { pActionRoot = pLastEntry = pInsertEntry = nullptr; }
+};
+struct ActionQueueType {
+    ActionQueueEntry Entries[6];        // 00
+    int              ModId;             // 90
+    void*            pFreeEntry;        // 98
+    unsigned         CurrentSessionId;  // A0
+    unsigned         FreeEntriesCount;  // A4
+    unsigned         LastSessionId;     // A8
+    GMemoryHeap*     pHeap;             // B0
+    ActionQueueType(GMemoryHeap* pheap) : pHeap(pheap) {
+        ModId = 1;
+        pFreeEntry = nullptr;
+        CurrentSessionId = LastSessionId = 1;
+        FreeEntriesCount = 0;
+    }
+};
+static_assert(sizeof(ActionQueueType) == 0xB8, "ActionQueueType layout");
+struct FocusGroupDescr {
+    uint8_t TabableArrayStatus;     // 00
+    struct HeapArray {
+        Array        Items;  // 00
+        GMemoryHeap* pHeap;  // 18
+        HeapArray(GMemoryHeap* heap) : pHeap(heap) {}
+    } TabableArray;                 // 08
+    void*   LastFocused = nullptr;  // 28
+    void*   ModalClip = nullptr;    // 30
+    short   LastFocusKeyCode;       // 38
+    Rect    LastFocusedRect;        // 3C
+    bool    FocusRectShown;         // 4C
+    FocusGroupDescr() : TabableArrayStatus(0), TabableArray(HeapOf(this)), LastFocusKeyCode(0), FocusRectShown(false) {}
+    static __forceinline GMemoryHeap* HeapOf(void* address) { return (GMemoryHeap*)GMemory_pGlobalHeap->vtbl->GetAllocHeap(GMemory_pGlobalHeap, address); }
+};
+static_assert(sizeof(FocusGroupDescr) == 0x50, "FocusGroupDescr layout");
+struct Imm32Dll {  // GFxIMEImm32Dll
+    void*    ImmGetContextPtr;             // 00
+    void*    ImmReleaseContextPtr;         // 08
+    void*    ImmGetCompositionStringAPtr;  // 10
+    void*    ImmGetCompositionStringWPtr;  // 18
+    void*    ImmIsUIMessageAPtr;           // 20
+    void*    ImmIsUIMessageWPtr;           // 28
+    void*    ImmGetDefaultIMEWndPtr;       // 30
+    void*    hImm32;                       // 38
+    unsigned ErrorCode;                    // 40
+    __forceinline Imm32Dll() {
+        hImm32 = LoadLibraryA("imm32.dll");
+        if (hImm32) {
+            ImmGetContextPtr = GetProcAddress(hImm32, "ImmGetContext");
+            ImmReleaseContextPtr = GetProcAddress(hImm32, "ImmReleaseContext");
+            ImmGetCompositionStringAPtr = GetProcAddress(hImm32, "ImmGetCompositionStringA");
+            ImmGetCompositionStringWPtr = GetProcAddress(hImm32, "ImmGetCompositionStringW");
+            ImmIsUIMessageAPtr = GetProcAddress(hImm32, "ImmIsUIMessageA");
+            ImmIsUIMessageWPtr = GetProcAddress(hImm32, "ImmIsUIMessageW");
+            ImmGetDefaultIMEWndPtr = GetProcAddress(hImm32, "ImmGetDefaultIMEWnd");
+            ErrorCode = 0;
+        } else {
+            ErrorCode = GetLastError();
+        }
+    }
+};
+struct StateBagBase : RefCountBase {  // the bases of GFxStateBagImpl: GFxStateBag and GFxLogBase
+    void* vtableStateBag;  // 10
+    void* unk18;           // 18  not set here
+    void* vtableLog;       // 20
+    __forceinline StateBagBase() {
+        vtable = vtbl_141a2aa70;
+        vtableStateBag = vtbl_141a2aa78;
+        vtableLog = vtbl_141a2aaa0;
+    }
+};
+struct StateBagImpl : StateBagBase {  // GFxStateBagImpl
+    SharedPtr pDelegate;        // 28
+    void*     States = nullptr;  // 30
+    struct Lock {
+        char unk00[0x28];  // 00
+        Lock() { GLock_ctor(this, 0); }
+    } StateLock;                // 38
+    __forceinline StateBagImpl(void* delegate) { pDelegate.Take(delegate); }
+};
+static_assert(sizeof(StateBagImpl) == 0x60, "GFxStateBagImpl layout");
+struct StringNode {  // GASStringNode
+    void* pData;     // 00
+    void* pManager;  // 08
+    int   RefCount;  // 10
+};
+struct ReturnValueHolder {
+    char*       CharBuffer = nullptr;  // 00
+    unsigned    CharBufferSize = 0;    // 08
+    Array       StringArray;           // 10
+    StringNode* pEmptyString;          // 28  what the array fills new places with
+    unsigned    StringArrayPos;        // 30
+    ReturnValueHolder(GASGlobalContext* context) : pEmptyString(*(StringNode**)&context->Builtins), StringArrayPos(0) { ++pEmptyString->RefCount; }
+};
+static_assert(sizeof(ReturnValueHolder) == 0x38, "ReturnValueHolder layout");
+struct FontManagerStatesBase : RefCountBase {
+    void* vtableStateBag;  // 10
+    __forceinline FontManagerStatesBase() {
+        vtable = vtbl_141a2ac20;
+        vtableStateBag = vtbl_141a2ac28;
+    }
+};
+struct FontManagerStates : FontManagerStatesBase {  // GFxFontManagerStates
+    void* pFontLib = nullptr;       // 18
+    void* pFontMap = nullptr;       // 20
+    void* pFontProvider = nullptr;  // 28
+    void* pTranslator = nullptr;    // 30
+    void* pDelegate = nullptr;      // 38
+    __forceinline FontManagerStates(StateBagImpl* delegate) { pDelegate = delegate ? &delegate->vtableStateBag : nullptr; }
+};
+static_assert(sizeof(FontManagerStates) == 0x40, "GFxFontManagerStates layout");
+struct MovieRoot;
+struct ObjectInterface {  // GFxValue::ObjectInterface
+    MovieRoot* pMovieRoot;  // 00
+};
+
+struct MovieBase : RefCountBase {  // the bases of GFxMovieRoot: GFxMovieView and GFxActionPriority
+    void* vtableActionPriority;  // 10
+    void* unk18;                 // 18  not set here
+    __forceinline MovieBase() {
+        vtable = vtbl_141a2ade8;
+        vtableActionPriority = vtbl_141a2b030;
+    }
+};
+struct MovieRoot : MovieBase {  // GFxMovieRoot
+    ObjectInterface*   pObjectInterface;             // 0020
+    MemoryContextImpl* MemContext;                   // 0028
+    unsigned           NumAdvancesSinceCollection;   // 0030
+    unsigned           LastCollectionFrame;          // 0034
+    GMemoryHeap*       pHeap;                        // 0038
+    Array              MovieLevels;                  // 0040
+    void*              pLevel0Movie;                 // 0058
+    void*              pLevel0Def = nullptr;         // 0060
+    NodeList           RootMovieDefNodes;            // 0068
+    Viewport           View;                         // 0078  GFxMovieRoot::Viewport
+    float              PixelScale;                   // 00AC
+    float              ViewScaleX, ViewScaleY;       // 00B0
+    float              ViewOffsetX, ViewOffsetY;     // 00B8
+    int                ViewScaleMode;                // 00C0
+    int                ViewAlignment;                // 00C4
+    Rect               VisibleFrameRect;             // 00C8
+    Rect               SafeRect;                     // 00D8
+    Matrix2D           ViewportMatrix;               // 00E8
+    void*              pPerspectiveMatrix3D;         // 0100
+    void*              pViewMatrix3D;                // 0108
+    ScreenToWorld      ScreenToWorldTool;            // 0110  GFxMovieRoot::ScreenToWorld
+    float              PerspFOV;                     // 0138
+    SharedPtr          pStateBag;                    // 0140
+    SharedPtr          pCachedLog;                   // 0148
+    SharedPtr          pUserEventHandler;            // 0150
+    SharedPtr          pFSCommandHandler;            // 0158
+    SharedPtr          pExtIntfHandler;              // 0160
+    SharedPtr          pRenderConfig;                // 0168
+    LocalPtr           pFontManagerStates;           // 0170
+    void*              pXMLObjectManager;            // 0178
+    uint64_t           TimeElapsed;                  // 0180
+    float              TimeRemainder;                // 0188
+    float              FrameTime;                    // 018C
+    unsigned           ForceFrameCatchUp;            // 0190
+    InputEventsQueue   Events;                       // 0198  GFxMovieRoot::InputEventsQueue
+    Color              BackgroundColor;              // 09A0
+    MouseState         Mice[4];                      // 09A8  GFxMovieRoot::MouseState
+    unsigned           MouseCursorCount;             // 0A68
+    unsigned           ControllerCount;              // 0A6C
+    void*              UserData;                     // 0A70
+    void*              pASMouseListener;             // 0A78
+    KeyboardState      Keyboards[4];                 // 0A80  GFxMovieRoot::KeyboardState
+    LocalPtr           pGlobalContext;               // 24A0
+    ReturnValueHolder* pRetValHolder;                // 24A8
+    ScriptValue        ExternalIntfRetVal;           // 24B0
+    void*              pInvokeAliases;               // 24D0
+    uint32_t           InstanceNameCount;            // 24D8
+    DragState          CurrentDragState;             // 24E0
+    void*              StickyVariables = nullptr;    // 2508
+    ActionQueueType    ActionQueue;                  // 2510
+    Array              PreDisplayList;               // 25C8
+    uint32_t           Flags;                        // 25E0
+    Array              TopmostLevelCharacters;       // 25E8
+    Array              SpritesWithHitArea;           // 2600
+    uint64_t           StartTickMs;                  // 2618
+    uint64_t           PauseTickMs;                  // 2620
+    Array              IntervalTimers;               // 2628
+    int                LastIntervalTimerId;          // 2640
+    FocusGroupDescr    FocusGroups[16];              // 2648
+    unsigned           FocusGroupsCnt;               // 2B48
+    uint8_t            FocusGroupIndexes[16];        // 2B4C
+    void*              pPlayListHead;                // 2B60
+    void*              pPlayListOptHead;             // 2B68
+    void*              pUnloadListHead;              // 2B70
+    void*              pIMECandidateListStyle;       // 2B78
+    Imm32Dll           Imm;                          // 2B80  GFxMovieRoot::Imm32Dll
+    void*              pLoadQueueHead;               // 2BC8
+    unsigned           LastLoadQueueEntryCnt;        // 2BD0
+    void*              pLoadQueueMTHead;             // 2BD8
+    void*              AdvanceStats = nullptr;       // 2BE0
+    void*              DisplayStats = nullptr;       // 2BE8
+
+    static __forceinline MemoryContextImpl* Shared(MemoryContextImpl* context) {
+        if (context)
+            RefCountImpl_AddRef(context);
+        return context;
+    }
+    __forceinline MovieRoot(MemoryContextImpl* memContext);
+};
+static_assert(offsetof(MovieRoot, Mice) == 0x9A8 && offsetof(MovieRoot, Keyboards) == 0xA80 && offsetof(MovieRoot, pGlobalContext) == 0x24A0, "GFxMovieRoot layout");
+static_assert(offsetof(MovieRoot, ActionQueue) == 0x2510 && offsetof(MovieRoot, FocusGroups) == 0x2648 && offsetof(MovieRoot, Imm) == 0x2B80, "GFxMovieRoot layout");
+static_assert(sizeof(MovieRoot) == 0x2BF0, "GFxMovieRoot layout");
+
+enum { kFlag_NeedMouseUpdate = 0x80,
+       kFlag_LevelClipsChanged = 0x100,
+       kFlag_MovieIsFocused = 0x40000 };  // src: SCALEFORM_SDK (GFxMovieRoot::FlagsType)
+enum { kScaleMode_ShowAll = 1 };  // src: SCALEFORM_SDK (GFxMovieView::SM_ShowAll)
+
+__forceinline MovieRoot::MovieRoot(MemoryContextImpl* memContext)
+    : MemContext(Shared(memContext)), NumAdvancesSinceCollection(0), LastCollectionFrame(0), pHeap(memContext->Heap), PixelScale(1.0f), pPerspectiveMatrix3D(nullptr),
+      pViewMatrix3D(nullptr), pXMLObjectManager(nullptr), BackgroundColor(0, 0, 0, 255), MouseCursorCount(1), ControllerCount(1), UserData(nullptr), ActionQueue(memContext->Heap),
+      Flags(0) {
+    Flags |= kFlag_NeedMouseUpdate | kFlag_LevelClipsChanged | kFlag_MovieIsFocused;
+    pPlayListHead = pPlayListOptHead = pUnloadListHead = nullptr;
+    TimeElapsed = 0;
+    TimeRemainder = 0.0f;
+    FrameTime = 1.0f / 12.0f;
+    ForceFrameCatchUp = 0;
+    pLoadQueueHead = nullptr;
+    pLoadQueueMTHead = nullptr;
+
+    void* memory = HeapAlloc(pHeap, sizeof(StateBagImpl));
+    pStateBag.Take(memory ? new (memory) StateBagImpl(nullptr) : nullptr);
+    pASMouseListener = nullptr;
+    for (uint8_t i = 0; i < 4; ++i)
+        Keyboards[i].KeyboardIndex = i;
+
+    memory = HeapAlloc(pHeap, sizeof(GASGlobalContext));
+    pGlobalContext.Take(memory ? GASGlobalContext_ctor(memory, this, memContext->StringManager) : nullptr);
+    memory = HeapAlloc(pHeap, sizeof(ReturnValueHolder));
+    pRetValHolder = memory ? new (memory) ReturnValueHolder((GASGlobalContext*)pGlobalContext.pObject) : nullptr;
+    memory = HeapAlloc(pHeap, sizeof(FontManagerStates));
+    pFontManagerStates.Take(memory ? new (memory) FontManagerStates((StateBagImpl*)pStateBag.pObject) : nullptr);
+
+    InstanceNameCount = 0;
+    pLevel0Movie = nullptr;
+    ViewScaleX = 1.0f;
+    ViewScaleY = 1.0f;
+    ViewOffsetX = 0.0f;
+    ViewOffsetY = 0.0f;
+    ViewScaleMode = kScaleMode_ShowAll;
+    ViewAlignment = 0;
+    FocusGroupsCnt = 1;
+    memset(FocusGroupIndexes, 0, sizeof(FocusGroupIndexes));
+    LastIntervalTimerId = 0;
+    pIMECandidateListStyle = nullptr;
+    StartTickMs = GTimer_GetTicks() / 1000;
+    PauseTickMs = 0;
+    SafeRect.Left = SafeRect.Top = SafeRect.Right = SafeRect.Bottom = 0.0f;
+    pInvokeAliases = nullptr;
+    memory = HeapAlloc(pHeap, sizeof(ObjectInterface));
+    pObjectInterface = memory ? new (memory) ObjectInterface{this} : nullptr;
+    LastLoadQueueEntryCnt = 0;
+    PerspFOV = 55.0f;
 }
+}  // namespace
 
-// locals: src: GUESS (confidence: low) (named from their use)
-extern "C" GFxMovieRoot* sub_140d3e830(GFxMovieRoot* self, Struct_140d51380* memContext /* src: GUESS (medium) */) {
-    (((Struct_140d3e830_a1*)self)->vtbl) = (unsigned long long)vtbl_1418ef390;
-    (((Struct_140d3e830_a1*)self)->vtbl) = (unsigned long long)vtbl_141a2ade8;
-    self->unk10 = vtbl_141a2b030;
-    self->RefCount = 1;
-    if (memContext)
-        RefCountImpl_AddRef(memContext);
-    *(unsigned long long*)&self->MemContext = (unsigned long long)memContext;
-    self->NumAdvancesSinceCollection = 0;
-    *(unsigned long long*)&self->pHeap = (unsigned long long)memContext->heap;
-    self->MovieLevels = 0;
-    self->MovieLevels_Size = 0;
-    self->MovieLevels_Policy_Capacity = 0;
-    self->pLevel0Def = 0;
-    self->RootMovieDefNodes = (unsigned long long)&self->RootMovieDefNodes;
-    self->firstMovieDefNode = &self->RootMovieDefNodes;
-    self->Viewport_BufferWidth = 0;
-    *(unsigned long long*)&self->Viewport_Left = 0;
-    self->Viewport_Height = 1;
-    self->Viewport_Width = 1;
-    self->Viewport_ScissorWidth = 0;
-    self->Viewport_ScissorLeft = 0;
-    *(unsigned long long*)&self->Viewport_AspectRatio = 0x3F800000;
-    *(unsigned int*)&self->Viewport_Scale = 0x3F800000;
-    *(unsigned int*)&self->PixelScale = 0x3F800000;
-    *(unsigned long long*)&self->VisibleFrameRect = 0;
-    *(unsigned long long*)&self->VisibleFrameRect_Right = 0;
-    self->SafeRect = 0;
-    self->SafeRect_Right = 0;
-    GFxMatrix2D_SetIdentity(&self->ViewportMatrix_M_);
-    self->pPerspectiveMatrix3D = 0;
-    self->pViewMatrix3D = 0;
-    *(unsigned int*)&self->ScreenToWorld_Sx = 0x7F7FFFFF;
-    *(unsigned int*)&self->ScreenToWorld_Sy = 0x7F7FFFFF;
-    *(unsigned int*)&self->ScreenToWorld_LastX = 0x7F7FFFFF;
-    *(unsigned int*)&self->ScreenToWorld_LastY = 0x7F7FFFFF;
-    self->ScreenToWorld_MatProj = 0;
-    self->ScreenToWorld_MatView = 0;
-    self->ScreenToWorld_MatWorld = 0;
-    self->pStateBag = 0;
-    self->pCachedLog = 0;
-    self->pUserEventHandler = 0;
-    self->pFSCommandHandler = 0;
-    self->pExtIntfHandler = 0;
-    self->pRenderConfig = 0;
-    self->pFontManagerStates = 0;
-    self->pXMLObjectManager = nullptr;
-    self->InputEventsQueue_StartPos = 0;
-    self->InputEventsQueue_UsedEntries = 0;
-    self->InputEventsQueue_LastMousePosMask = 0;
-    (*(unsigned short*)((Struct_140d3e830_a1*)self)->unk9A1) = 0;
-    *(unsigned char*)&self->BackgroundColor = 0;
-    (((Struct_140d3e830_a1*)self)->backgroundAlpha) = 0xFF;
-    self->unk9A8 = 0;
-    self->unk9B0 = 0;
-    self->unk9B8 = 0;
-    self->mouseStateFlags &= 0xE0;
-    (*(unsigned long long*)((Struct_140d3e830_a1*)self)->unk9CC) = 0;
-    self->mouseButtons = 0;
-    self->mouseX = 0;
-    self->unk9D8 = 0;
-    self->unk9E0 = 0;
-    self->unk9E8 = 0;
-    (*(unsigned long long*)((Struct_140d3e830_a1*)self)->unk9FC) = 0;
-    self->unk9F0 = 0;
-    self->unk9F8 = 0;
-    self->unkA04 &= 0xE0;
-    self->unkA08 = 0;
-    self->unkA10 = 0;
-    self->unkA18 = 0;
-    (*(unsigned long long*)((Struct_140d3e830_a1*)self)->unkA2C) = 0;
-    self->unkA20 = 0;
-    self->unkA28 = 0;
-    self->unkA34 &= 0xE0;
-    self->unkA38 = 0;
-    self->unkA40 = 0;
-    self->unkA48 = 0;
-    (*(unsigned long long*)((Struct_140d3e830_a1*)self)->unkA5C) = 0;
-    self->unkA50 = 0;
-    self->unkA58 = 0;
-    self->unkA64 &= 0xE0;
-    self->MouseCursorCount = 1;
-    self->ControllerCount = 1;
-    self->UserData = 0;
-
-    char* unkA80 = (char*)&self->keyboardStates;
-    long long remaining = 4;
-    do {
-        GFxKeyboardState_ctor(unkA80);
-        unkA80 += 0x688;
-        --remaining;
-    } while (remaining);
-
-    self->pGlobalContext = 0;
-    char* unk2648 = (char*)((Struct_140d3e830_a1*)self)->focusGroups;
-    self->ExternalIntfRetVal_T = 0;
-    Struct_140d3e830_v7* unk2660 = (Struct_140d3e830_v7*)((Struct_140d3e830_a1*)self)->unk2660;
-    self->CurrentDragState = 0;
-    long long levelsLeft = 0x10;
-    self->CurrentDragState_LockCenter = 0;
-    self->StickyVariables = 0;
-    (*(unsigned long long*)((Struct_140d3e830_a1*)self)->unk24EC) = 0;
-    (*(unsigned long long*)((Struct_140d3e830_a1*)self)->unk24F4) = 0;
-    (*(unsigned long long*)((Struct_140d3e830_a1*)self)->unk24FC) = 0;
-    unsigned long long unk10 = (unsigned long long)memContext->heap;
-    self->unk2518 = 0;
-    self->unk2520 = 0;
-    self->ActionQueue = 0;
-    self->unk2530 = 0;
-    self->unk2538 = 0;
-    self->unk2528 = 0;
-    self->unk2548 = 0;
-    self->unk2550 = 0;
-    self->unk2540 = 0;
-    self->unk2560 = 0;
-    self->unk2568 = 0;
-    self->unk2558 = 0;
-    self->lastInsertedAction = 0;
-    self->unk2580 = 0;
-    self->actionListHead = 0;
-    self->unk2590 = 0;
-    self->unk2598 = 0;
-    self->unk2588 = 0;
-    *(unsigned long long*)&self->ActionQueue_pHeap = unk10;
-    self->ActionQueue_ModId = 1;
-    self->ActionQueue_pFreeEntry = 0;
-    self->ActionQueue_LastSessionId = 1;
-    self->ActionQueue_CurrentSessionId = 1;
-    self->PreDisplayList = 0;
-    self->preDisplayCount = 0;
-    self->unk25D8 = 0;
-    self->Flags = 0;
-    self->TopmostLevelCharacters = 0;
-    self->TopmostLevelCharacters_Size = 0;
-    self->TopmostLevelCharacters_Policy_Capacity = 0;
-    self->SpritesWithHitArea = 0;
-    self->SpritesWithHitArea_Size = 0;
-    self->SpritesWithHitArea_Policy_Capacity = 0;
-    self->IntervalTimers = 0;
-    self->IntervalTimers_Size = 0;
-    self->IntervalTimers_Policy_Capacity = 0;
-    do {
-        *unk2648 = 0;
-        GMemoryHeap* g = GMemory_pGlobalHeap;
-        unsigned long long allocHeap = (unsigned long long)g->vtbl->GetAllocHeap(g, unk2648);
-        *(unsigned long long*)((char*)unk2660 - 0x10) = 0;
-        unk2648 += 0x50;
-        *(unsigned long long*)((char*)unk2660 - 8) = 0;
-        *(unsigned long long*)unk2660 = 0;
-        unk2660->allocHeap = allocHeap;
-        unk2660->unk10 = 0;
-        unk2660->unk18 = 0;
-        unk2660->unk20 = 0;
-        *(unsigned long long*)unk2660->unk24 = 0;
-        *(unsigned long long*)unk2660->unk2C = 0;
-        unk2660->unk34 = 0;
-        ++unk2660;
-        --levelsLeft;
-    } while (levelsLeft);
-
-    void* imm = LoadLibraryA("imm32.dll");
-    self->Imm32Dll_hImm32 = imm;
-    unsigned long lastErr;
-    if (imm) {
-        self->Imm32Dll_ImmGetContextPtr = GetProcAddress(imm, "ImmGetContext");
-        self->Imm32Dll_ImmReleaseContextPtr = GetProcAddress(self->Imm32Dll_hImm32, "ImmReleaseContext");
-        self->Imm32Dll_ImmGetCompositionStringAPtr = GetProcAddress(self->Imm32Dll_hImm32, "ImmGetCompositionStringA");
-        self->Imm32Dll_ImmGetCompositionStringWPtr = (unsigned long long)GetProcAddress(self->Imm32Dll_hImm32, "ImmGetCompositionStringW");
-        self->Imm32Dll_ImmIsUIMessageAPtr = (unsigned long long)GetProcAddress(self->Imm32Dll_hImm32, "ImmIsUIMessageA");
-        self->Imm32Dll_ImmIsUIMessageWPtr = (unsigned long long)GetProcAddress(self->Imm32Dll_hImm32, "ImmIsUIMessageW");
-        self->Imm32Dll_ImmGetDefaultIMEWndPtr = (unsigned long long)GetProcAddress(self->Imm32Dll_hImm32, "ImmGetDefaultIMEWnd");
-        lastErr = 0;
-    } else {
-        lastErr = GetLastError();
-    }
-    self->Imm32Dll_ErrorCode = lastErr;
-    self->AdvanceStats = 0;
-    self->DisplayStats = 0;
-    self->Flags |= 0x40180;
-    void* heap = self->pHeap;
-    self->pUnloadListHead = 0;
-    self->pPlayListOptHead = 0;
-    self->pPlayListHead = 0;
-    self->TimeElapsed = 0;
-    *(unsigned int*)&self->TimeRemainder = 0;
-    *(unsigned long long*)&self->FrameTime = 0x3DAAAAAB;
-    self->pLoadQueueHead = 0;
-    self->pLoadQueueMTHead = 0;
-
-    // 0x60-byte refcounted helper with a critical section
-    unsigned long long* newStateBag = (unsigned long long*)HeapAlloc(heap, 0x60);
-    if (newStateBag) {
-        *newStateBag = (unsigned long long)vtbl_1418ef390;
-        ((Struct_140d3e830_v27_2*)newStateBag)->refCount = 1;
-        *newStateBag = (unsigned long long)vtbl_141a2aa70;
-        newStateBag[2] = (unsigned long long)vtbl_141a2aa78;
-        newStateBag[4] = (unsigned long long)vtbl_141a2aaa0;
-        newStateBag[5] = 0;
-        newStateBag[6] = 0;
-        GLock_ctor(newStateBag + 7, 0);
-        void* old = (void*)newStateBag[5];
-        if (old)
-            RefCountImpl_Release(old);
-        newStateBag[5] = 0;
-    }
-    GFxStateBagImpl* stateBag = self->pStateBag;
-    if (stateBag)
-        RefCountImpl_Release(stateBag);
-    *(unsigned long long*)&self->pStateBag = (unsigned long long)newStateBag;
-    unsigned char* unk10E4 = ((Struct_140d3e830_a1*)self)->controllerIndex;
-    self->pASMouseListener = 0;
-    for (unsigned char i = 0; i < 4u; ++i) {
-        *unk10E4 = i;
-        unk10E4 += 0x688;
-    }
-
-    void* globalMem = HeapAlloc(self->pHeap, 0x568);
-    void* v33 = 0;
-    if (globalMem)
-        v33 = GASGlobalContext_ctor(globalMem, self, memContext->unk20);
-    void* globalContext = self->pGlobalContext;
-    if (globalContext)
-        GRefCountNTSImpl_Release(globalContext);
-    *(unsigned long long*)&self->pGlobalContext = (unsigned long long)v33;
-
-    Struct_140d3e830* valueHolder = (Struct_140d3e830*)HeapAlloc(self->pHeap, 0x38);
-    if (valueHolder) {
-        GASGlobalContext* reloadedGlobalContext = self->pGlobalContext;
-        valueHolder->unk00 = 0;
-        valueHolder->unk08 = 0;
-        valueHolder->strings = 0;
-        valueHolder->stringCapacity = 0;
-        valueHolder->unk20 = 0;
-        Struct_140d3e830_v37* emptyNode = (Struct_140d3e830_v37*)*(char**)&reloadedGlobalContext->Builtins;
-        valueHolder->unk28 = emptyNode;
-        ++emptyNode->RefCount;
-        valueHolder->stringCount = 0;
-    }
-    self->pRetValHolder = valueHolder;
-
-    Struct_140d3e830_v40* newListener = (Struct_140d3e830_v40*)HeapAlloc(self->pHeap, 0x40);
-    if (newListener) {
-        GFxStateBagImpl* reloadedStateBag = self->pStateBag;
-        newListener->vtbl = (unsigned long long)vtbl_1418ef390;
-        newListener->refCount = 1;
-        newListener->vtbl = (unsigned long long)vtbl_141a2ac20;
-        newListener->unk10 = (unsigned long long)vtbl_141a2ac28;
-        unsigned long long listenerBase = (unsigned long long)&(unsigned long long)reloadedStateBag->unk10;
-        newListener->unk18 = 0;
-        if (!reloadedStateBag)
-            listenerBase = 0;
-        newListener->unk20 = 0;
-        newListener->unk28 = 0;
-        newListener->unk30 = 0;
-        newListener->listenerBase = listenerBase;
-    }
-    GFxFontManagerStates* fontManagerStates = self->pFontManagerStates;
-    if (fontManagerStates)
-        GRefCountNTSImpl_Release(fontManagerStates);
-    *(unsigned long long*)&self->pFontManagerStates = (unsigned long long)newListener;
-    self->InstanceNameCount = 0;
-    self->pLevel0Movie = 0;
-    *(unsigned int*)&self->ViewScaleX = 0x3F800000;
-    *(unsigned long long*)&self->ViewScaleY = 0x3F800000;
-    *(unsigned int*)&self->ViewOffsetY = 0;
-    self->ViewScaleMode = 1;
-    self->FocusGroupsCnt = 1;
-    (*(unsigned long long*)&self->controllerFocusGroups) = 0;
-    (*(unsigned long long*)&self->unk2B54) = 0;
-    self->LastIntervalTimerId = 0;
-    self->pIMECandidateListStyle = 0;
-    unsigned long long ticks = GTimer_GetTicks();
-    self->PauseTickMs = 0;
-    self->StartTickMs = ticks / 0x3E8;
-    self->SafeRect = 0;
-    self->SafeRect_Right = 0;
-    void* heap2 = self->pHeap;
-    self->pInvokeAliases = 0;
-    unsigned long long* rootHolder = (unsigned long long*)HeapAlloc(heap2, 8);
-    if (rootHolder)
-        *rootHolder = (unsigned long long)self;
-    *(unsigned long long*)&self->pObjectInterface = (unsigned long long)rootHolder;
-    self->LastLoadQueueEntryCnt = 0;
-    *(unsigned int*)&self->PerspFOV = 0x425C0000;
-    return self;
+extern "C" MovieRoot* sub_140d3e830(MovieRoot* self, MemoryContextImpl* memContext /* src: GUESS (medium) */) {
+    return new (self) MovieRoot(memContext);
 }

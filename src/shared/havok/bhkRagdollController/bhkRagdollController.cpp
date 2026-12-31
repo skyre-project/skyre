@@ -1,7 +1,8 @@
 // bhkRagdollController: the methods of the class, one per function of the original (docs/code-layout.md).
 // Layout: types/bhkRagdollController.h
 #include "types/NiAVObject.h"
-#include "types/Struct_14106c040.h"
+#include "types/bhkCollisionObject.h"
+#include "types/hkpRigidBody.h"
 #include "types/MemoryManager.h"
 #include "types/NiNode.h"
 #include "types/bhkRagdollController.h"
@@ -21,101 +22,6 @@
 #include "types/hkpWorldRayCastOutput.h"
 #include "global_names.h"  // global names
 
-namespace {
-// Struct_14106c040_subObj: a record only this function uses, as far as it is known; src: SHAPE (class not known)
-struct Struct_14106c040_subObj {
-    unsigned char _pad_0[0x10];
-    unsigned char boneCount[0x8];  // 10  src: SHAPE (embedded object: address only); name src: GUESS (low)
-};
-static_assert(sizeof(Struct_14106c040_subObj) == 0x18, "Struct_14106c040_subObj layout");
-}
-
-namespace {
-// Struct_14106c040_this: the part of an object this function uses; src: SHAPE (a view, class not known)
-struct Struct_14106c040_this {
-    unsigned char _pad_0[0x20];
-    float translation;  // 20  src: GUESS (low)
-    unsigned char _pad_24[0xC];
-    float rotation;  // 30  src: GUESS (low)
-    unsigned char _pad_34[0xC];
-    float scale;  // 40  src: GUESS (low)
-    unsigned char _pad_44[0x7C];
-    float unkC0;  // C0
-    unsigned char _pad_C4[0xC];
-    float unkD0;  // D0
-    unsigned char _pad_D4[0xC];
-    float unkE0;  // E0
-};
-static_assert(sizeof(Struct_14106c040_this) == 0xE4, "Struct_14106c040_this layout");
-}
-
-namespace {
-// Struct_14106c040_v20: a record only this function uses, as far as it is known; src: SHAPE (class not known)
-struct Struct_14106c040_v20 {
-    unsigned char _pad_0[0x900];
-    unsigned long long nextBlock;  // 900  src: GUESS (medium)
-};
-static_assert(sizeof(Struct_14106c040_v20) == 0x908, "Struct_14106c040_v20 layout");
-}
-
-namespace {
-// Struct_14106c040_v25: a record only this function uses, as far as it is known; src: SHAPE (class not known)
-struct Struct_14106c040_v25 {
-    unsigned char _pad_0[0x900];
-    unsigned long long poolLeftNext;  // 900  src: GUESS (low)
-};
-static_assert(sizeof(Struct_14106c040_v25) == 0x908, "Struct_14106c040_v25 layout");
-}
-
-// Opaque_14106c040_child: an object the code only passes on; src: SHAPE (class not known)
-struct Opaque_14106c040_child;
-
-// Opaque_14106c040_root: an object the code only passes on; src: SHAPE (class not known)
-struct Opaque_14106c040_root;
-
-namespace {
-// Struct_14106c040_info: a record only this function uses, as far as it is known; src: SHAPE (class not known)
-struct Struct_14106c040_info {
-    unsigned char _pad_0[0x160];
-    unsigned char motionIndex;  // 160  src: GUESS (low)
-    unsigned char _pad_161[0x7];
-};
-static_assert(sizeof(Struct_14106c040_info) == 0x168, "Struct_14106c040_info layout");
-}
-namespace {
-struct Node1402fa190 {
-    char pad[0x10];
-    char* p10;
-};
-
-struct ScrapHeapObj {
-    char* heap;
-    uint64_t v31;
-    uint64_t* v32;
-    uint64_t v33;
-    uint64_t v34_lo;
-    uint64_t v34_hi;
-    uint64_t v35;
-    uint32_t v36;
-    uint32_t pad;
-};
-
-struct PairArg {
-    void* first;
-    void* second;
-};
-
-struct FloatIntPair {
-    float f;
-    uint32_t i;
-};
-
-struct EHGuard {
-    void* p;
-    ~EHGuard() {}
-};
-}
-// namespace
 using u64 = uint64_t;
 extern "C" char vtbl_141a82090[];
 extern "C" __m128 DAT_141829440;
@@ -123,21 +29,22 @@ extern "C" __m128 DAT_1419ba510;
 extern "C" __m128 DAT_1419ba670;
 extern "C" __m128 DAT_1419ba810;
 extern "C" volatile long DAT_143337758;
-extern "C" volatile long DAT_14333775c;
-extern "C" Node1402fa190* bhkCollisionObject_func(char* self);
-extern "C" void ScrapHeap_Deallocate(char* heap, u64 p);  // 140cdfc60
-extern "C" char* BSTArrayBase_ctor(char* a);  // 140ce0970
-extern "C" char* BSTArrayHeapAllocator_ctor(char* a);  // 140ce0cb0
-extern "C" void** MemoryManager_GetThreadScrapHeap_e3f00(void** out);  // 140ce3f00
+struct bhkRigidBody;
+extern "C" bhkRigidBody* bhkCollisionObject_func(bhkCollisionObject* self) throw(...);  // 1402fa190: bhkNiCollisionObject::GetRigidBody
+extern "C" void ScrapHeap_Deallocate(void* heap, void* block);  // 140cdfc60
+extern "C" char* BSTArrayBase_ctor(char* a) throw(...);  // 140ce0970
+extern "C" char* BSTArrayHeapAllocator_ctor(char* a) throw(...);  // 140ce0cb0
+extern "C" void** MemoryManager_GetThreadScrapHeap_e3f00(void** out) throw(...);  // 140ce3f00
 extern "C" void ScrapHeapAllocator_Dtor(void* self);  // 140ce3f60
-extern "C" char** BSFixedString_ctor_b0f90(char** out, const char* str);  // 140eb0f90
+extern "C" char** BSFixedString_ctor_b0f90(char** out, const char* str) throw(...);  // 140eb0f90
 extern "C" void BSFixedString_Release(clib::BSFixedString* str);  // 140eb1100
-extern "C" void NiAVObject_Update(void** self, void* arg);  // 140ee0930
-extern "C" bool bhkWorld_SetMotion(void* obj, int value, unsigned char b, char force, unsigned char extra);  // 14104cb90
-extern "C" long long NiNode_FindCollisionObject(char* self);  // 141052030
-extern "C" __int64 SetCollisionEnabledRecursive(unsigned char enable, void* obj);  // 141052750
-extern "C" int sub_14107a2a0(void* obj, void* ctx);
-extern "C" void ResetPose(void* root, void* pose, unsigned char enable, unsigned int motionType);  // 14107c220
+extern "C" void NiAVObject_Update(void** self, void* arg) throw(...);  // 140ee0930
+extern "C" bool bhkWorld_SetMotion(void* obj, int value, unsigned char b, char force, unsigned char extra) throw(...);  // 14104cb90
+extern "C" bhkCollisionObject* NiNode_FindCollisionObject(NiNode* self) throw(...);  // 141052030
+extern "C" __int64 SetCollisionEnabledRecursive(unsigned char enable, void* obj) throw(...);  // 141052750
+extern "C" int sub_14107a2a0(void* obj, void* ctx) throw(...);
+struct SavedBones;
+extern "C" void ResetPose(NiNode* root, SavedBones* pose, bool enable, unsigned int motionType) throw(...);  // 14107c220
 extern "C" void bhkRagdollController_dtor_6c670(void* p);  // 14106c670
 extern "C" void crt_global_delete(void* block, unsigned int size);  // 141177a80
 extern "C" int DAT_14369ac98;
@@ -520,261 +427,357 @@ struct Controller {  // bhkRagdollController  src: SHAPE
 static_assert(sizeof(Controller) == 0x390, "controller prefix layout");
 }
 
-// sub_14106c040  name: bhkRagdollController::bhkRagdollController  // src: LE_MAP (??0bhkRagdollController@@QAE@PAVNiAVObject@@0PBD@Z, matched by call graph: the one unmatched caller of a matched callee)
-// locals: src: GUESS (confidence: medium) (named from their use)
-// sub_14106c040: bhkRagdollController constructor
-bhkRagdollController* bhkRagdollController::Construct_14106c040(NiNode* source /* src: GUESS (low) */, void* actor /* src: GUESS (low) */, void* extra /* src: GUESS (low) */) {
-    SKD_FN(14106c040);
-    EHGuard eh = {((char*)this)};
-    (void)eh;
+namespace {
+// What the constructor sets up. Offsets that the code only clears keep their number.
+__forceinline void SetIdentity(clib::hkQsTransformf& transform) {
+    _mm_storeu_ps((float*)&transform.translation, _mm_setzero_ps());
+    _mm_storeu_ps((float*)&transform.rotation, kVec4_0_0_0_1_copy2);
+    _mm_storeu_ps((float*)&transform.scale, _mm_set1_ps(1.0f));
+}
+struct IdentityTransform : clib::hkQsTransformf {
+    __forceinline IdentityTransform() { SetIdentity(*this); }
+};
+struct HavokArray {  // hkArray
+    void* data = nullptr;               // 00
+    int size = 0;                       // 08
+    unsigned capacityAndFlags = 0x80000000;  // 0C
+    __forceinline ~HavokArray() {}
+};
+struct NodeArrayBuffer {  // BSTArrayHeapAllocator
+    void* items;                // 00
+    unsigned long long capacity;  // 08
+    __forceinline NodeArrayBuffer() { BSTArrayHeapAllocator_ctor((char*)this); }
+    __forceinline ~NodeArrayBuffer() { BSTArrayHeapAllocator_dtor(this); }
+};
+struct NodeArraySize {  // BSTArrayBase
+    unsigned size;  // 00
+    __forceinline NodeArraySize() { BSTArrayBase_ctor((char*)this); }
+    __forceinline ~NodeArraySize() { BSTArrayBase_dtor_e0ca0(this); }
+};
+struct NodeArray {  // BSTArray<NiAVObject*>
+    NodeArrayBuffer buffer;  // 00
+    NodeArraySize count;     // 10
+};
+struct FixedString {  // BSFixedString
+    const char* data;  // 00
+    __forceinline FixedString() : data(nullptr) {}
+    __forceinline explicit FixedString(const char* text) { BSFixedString_ctor_b0f90((char**)this, text); }
+    __forceinline ~FixedString() { BSFixedString_Release((clib::BSFixedString*)this); }
+};
 
-    *(void**)this = vtbl_141a82090;
-    this->unk08 = 0;
-    this->unk0C = 0;
-    this->unk10 = 2;
+struct BoneFollower {  // src: SHAPE  a pose, one of its bones, and a rotation for it
+    void* pose;                         // 00  src: GUESS (medium) (the first one is used as an hkaPose)
+    float maxAngle;                     // 08  src: GUESS (low) (60 degrees)
+    unsigned char _pad_0C[4];
+    clib::hkVector4f unk10;             // 10
+    clib::hkVector4f unk20;             // 20
+    clib::hkVector4f rotation;          // 30  src: GUESS (medium) (starts as no rotation)
+    unsigned long long unk40;           // 40
+    short boneIndex;                    // 48  src: GUESS (medium) (-1: none)
+    short unk4A;                        // 4A
+    bool unk4C;                         // 4C
+    bool unk4D;                         // 4D
+    unsigned char _pad_4E[2];
 
-    __m128 zero = _mm_setzero_ps();
-    _mm_storeu_ps(&((Struct_14106c040_this*)this)->translation, zero);
-    _mm_storeu_ps(&((Struct_14106c040_this*)this)->rotation, kVec4_0_0_0_1_copy2);
-    __m128 unitVec = kVec4_1;
-    _mm_storeu_ps(&((Struct_14106c040_this*)this)->scale, unitVec);
+    __forceinline void Reset() {
+        boneIndex = -1;
+        unk4A = -1;
+        maxAngle = 1.0471976f;
+        _mm_storeu_ps((float*)&unk10, _mm_setzero_ps());
+        _mm_storeu_ps((float*)&unk20, _mm_setzero_ps());
+        unk4C = true;
+        unk4D = false;
+        _mm_storeu_ps((float*)&rotation, kVec4_0_0_0_1_copy2);
+        unk40 = 0;
+    }
+};
+static_assert(sizeof(BoneFollower) == 0x50, "BoneFollower layout");
 
-    this->ragdollInstance = nullptr;
-    this->rigidBodyController = 0;
-    this->unk60 = 0;
-    this->rootNode = 0;
-    this->unk70 = 0;
-    this->animationPose = 0;
-    this->unk80 = nullptr;
-    this->boneTransforms = 0;
-    this->boneTransformCount = 0;
-    this->boneTransformCapacity = 0x80000000;
-    this->unk98 = 0;
+struct RaycastInterface {  // hkaRaycastInterface
+    const void* vtable;  // 00
+    __forceinline RaycastInterface() : vtable(vtbl_141a82090) {}
+};
+struct RagdollState : RaycastInterface {  // bhkRagdollController; field names: those of the class at the same offsets
+    bool unk08 = false;                 // 008
+    int unk0C = 0;                      // 00C
+    int unk10 = 2;                      // 010
+    unsigned char _pad_14[0xC];
+    IdentityTransform worldFromModel;   // 020  src: GUESS (medium) (castRay takes points of the pose to the world with it)
+    void* ragdollInstance = nullptr;    // 050
+    void* rigidBodyController = nullptr;  // 058
+    void* unk60 = nullptr;              // 060
+    void* rootNode = nullptr;           // 068
+    unsigned collisionGroup = 0;        // 070  src: GUESS (medium) (castRay puts it into the filter of the ray)
+    void* animationPose = nullptr;      // 078
+    void* phantom = nullptr;            // 080  src: GUESS (high) (castRay casts its ray in it, an hkpCachingShapePhantom)
+    HavokArray boneTransforms;          // 088
+    void* transformArray = nullptr;     // 098  src: GUESS (low)
+    NodeArray boneNodes;                // 0A0
+    unsigned char _pad_B8[8];
+    __m128 unkC0 = kVec4_0_0_0_1_copy3;  // 0C0
+    __m128 unkD0 = kVec4_Zero_copy2;    // 0D0
+    __m128 unkE0 = kVec4_Zero_copy2;    // 0E0
+    BoneFollower followers[2];          // 0F0  src: GUESS (low)
+    int unk190 = 0;                     // 190
+    int unk194 = -1;                    // 194
+    unsigned char _pad_198[8];
+    clib::hkQsTransformf unk1A0[2];     // 1A0
+    IdentityTransform unk200;           // 200
+    void* unk230 = nullptr;             // 230
+    unsigned char _pad_238[4];
+    int unk23C = 0;                     // 23C
+    Limb limbs[2];                      // 240
+    LimbBones limbBones[2];             // 2C0
+    int unk2CC = 0;                     // 2CC
+    HavokArray footIkLegs;              // 2D0
+    unsigned short ray = 0;             // 2E0  src: GUESS (medium) (the ray of the leg that castRay asks for)
+    unsigned short leg = 0;             // 2E2  src: GUESS (medium)
+    int unk2E4 = 0;                     // 2E4
+    int unk2E8 = 0;                     // 2E8
+    void* unk2F0 = nullptr;             // 2F0
+    FixedString firstName;              // 2F8  src: GUESS (medium)
+    SharedPointer firstShared;          // 300  src: GUESS (medium)
+    int unk308 = -1;                    // 308
+    void* unk310 = nullptr;             // 310
+    void* unk318 = nullptr;             // 318
+    clib::NiPoint3 lastRootPosition = {0.0f, 0.0f, 0.0f};  // 320  src: GUESS (medium) (compared with the place of the root node)
+    float unk32C = 20.0f;               // 32C
+    float unk330 = 10000.0f;            // 330
+    int unk334 = -1;                    // 334
+    float poseBlendWeight = 1.0f;       // 338
+    float unk33C = 0.0f;                // 33C
+    int unk340 = 0;                     // 340
+    unsigned char _pad_344[0xC];
+    FixedString shareDataName;          // 350
+    SharedPointer shareData;            // 358
+    long long feedbackStartTime = 0;    // 360
+    long long feedbackDuration = 0;     // 368
+    bool unk370 = false;                // 370
+    bool unk371 = false;                // 371
+    bool unk372 = false;                // 372
+    bool unk373 = false;                // 373
+    bool unk374 = false;                // 374
+    bool unk375 = false;                // 375
+    bool unk376 = false;                // 376
+    bool unk377 = false;                // 377
+    bool isRagdollEnabled = false;      // 378
+    bool unk379 = false;                // 379
+    bool unk37A = false;                // 37A
+    bool unk37B = false;                // 37B
+    bool keepNormal = false;            // 37C  src: GUESS (low)
+    bool unk37D = true;                 // 37D
+    bool unk37E = true;                 // 37E
+    bool unk37F = false;                // 37F
+    bool unk380 = false;                // 380
+    bool unk381 = false;                // 381
+    bool unk382 = false;                // 382
+    bool unk383 = false;                // 383
+    bool unk384 = false;                // 384
+    bool usePhantom = true;             // 385  src: GUESS (medium)
+    bool hasArms = false;               // 386
+    bool unk387 = false;                // 387
+    bool hasLimbs = false;              // 388  src: GUESS (medium)
+    bool unk389 = false;                // 389
+    bool unk38A = false;                // 38A
+    bool unk38B = false;                // 38B
+    bool unk38C = false;                // 38C
+    bool unk38D = false;                // 38D
+    bool unk38E = false;                // 38E
+    bool unk38F = false;                // 38F
+    bool unk390 = false;                // 390
+    bool unk391 = false;                // 391
+    bool unk392 = false;                // 392
+    bool unk393 = false;                // 393
+    bool isFullyDynamic = false;        // 394
+    bool unk395 = true;                 // 395
+    bool unk396 = false;                // 396
 
-    Struct_14106c040_subObj* subObj = (Struct_14106c040_subObj*)&this->boneNodes[0];
-    BSTArrayHeapAllocator_ctor((char*)subObj);
-    BSTArrayBase_ctor((char*)&subObj->boneCount);
+    __forceinline RagdollState(NiNode* source, NiAVObject* actor, const char* shareKey) throw(...);
+};
+static_assert(offsetof(RagdollState, followers) == 0xF0 && offsetof(RagdollState, limbs) == 0x240 && offsetof(RagdollState, footIkLegs) == 0x2D0, "RagdollState layout");
+static_assert(offsetof(RagdollState, shareData) == 0x358 && sizeof(RagdollState) == 0x3A0, "RagdollState layout");
 
-    _mm_storeu_ps(&((Struct_14106c040_this*)this)->unkC0, kVec4_0_0_0_1_copy3);
-    _mm_storeu_ps(&((Struct_14106c040_this*)this)->unkD0, kVec4_Zero_copy2);
-    _mm_storeu_ps(&((Struct_14106c040_this*)this)->unkE0, kVec4_Zero_copy2);
+struct BoneTransform {  // src: SHAPE  a bone and the local transform that it had
+    unsigned char unk00[0x48];  // 00
+};
+}
+// The bones whose transform was changed: a queue in pages of 32 from the scrap heap of the thread.
+struct SavedBones {  // BSTObjectArena<BoneTransform, BSTObjectArenaScrapAlloc, 32>  members src: FO4_PDB (BSTObjectArena)
+    struct Page {
+        BoneTransform items[32];  // 000
+        Page* pNext;              // 900
+    };
+    struct ScrapAllocator {  // BSTObjectArenaScrapAlloc
+        void* heap;  // 00
+        __forceinline ScrapAllocator() { MemoryManager_GetThreadScrapHeap_e3f00(&heap); }
+        __forceinline ~ScrapAllocator() { ScrapHeapAllocator_Dtor(this); }
+    } allocator;                        // 00
+    Page* pHead = nullptr;              // 08
+    Page** ppTail = &pHead;             // 10
+    Page* pCurr = nullptr;              // 18
+    Page* pAvail = nullptr;             // 20
+    BoneTransform* pCurrAddPos = nullptr;   // 28
+    BoneTransform* pCurrHeadPos = nullptr;  // 30
+    unsigned Size = 0;                  // 38
 
-    this->unk190 = 0;
-    this->unk194 = 0xFFFFFFFF;
-    _mm_storeu_ps((float*)&this->unk200, zero);
-    _mm_storeu_ps((float*)&this->unk210, kVec4_0_0_0_1_copy2);
-    _mm_storeu_ps((float*)&this->unk220, unitVec);
+    __forceinline SavedBones() {}
+    __forceinline ~SavedBones() {
+        while (Size)
+            RemoveHead();
+        while (pHead)
+            RemoveHeadPage();
+        ppTail = &pHead;
+        pCurr = nullptr;
+        pCurrAddPos = nullptr;
+        pCurrHeadPos = nullptr;
+        while (pAvail) {
+            Page* next = pAvail->pNext;
+            ScrapHeap_Deallocate(allocator.heap, pAvail);
+            pAvail = next;
+        }
+    }
 
-    this->unk230 = 0;
-    this->unk23C = 0;
-    this->unk2CC = 0;
-    this->footIkLegs = 0;
-    this->footIkLegCount = 0;
-    this->unk2DC = 0x80000000;
-    *(uint64_t*)&this->unk2E0 = 0;
-    this->unk2E8 = 0;
-    this->unk2F0 = 0;
-    this->unk2F8 = 0;
-    this->unk300 = 0;
-    this->unk308 = 0xFFFFFFFF;
-    this->unk310 = 0;
-    this->unk318 = 0;
-    this->lastRootPositionX = 0;
-    this->lastRootPositionZ = 0;
-    this->unk32C = 0x41A00000;
-    this->unk330 = 0x461C4000;
-    this->unk334 = 0xFFFFFFFF;
-    this->poseBlendWeight = 0x3F800000;
-    this->unk340 = 0;
-    this->shareDataName = 0;
-    this->shareData = 0;
-    this->feedbackStartTime = 0;
-    this->feedbackDuration = 0;
-    this->unk370 = 0;
-    this->isRagdollEnabled = 0;
-    *(uint64_t*)&this->unk37C = 0x10100;
-    *(uint64_t*)&this->unk384 = 0x100;
-    *(uint64_t*)&this->unk38C = 0;
-    this->isFullyDynamic = 0x100;
-    this->unk396 = 0;
+private:
+    __forceinline void RemoveHeadPage() {
+        Page* page = pHead;
+        Page* next = page->pNext;
+        if (page == pCurr) {
+            pCurrAddPos = nullptr;
+            pCurrHeadPos = nullptr;
+            ppTail = &pHead;
+            pCurr = nullptr;
+        } else {
+            pCurrHeadPos = next->items;
+        }
+        ScrapHeap_Deallocate(allocator.heap, page);
+        pHead = next;
+    }
+    __forceinline void RemoveHead() {
+        ++pCurrHeadPos;
+        if (pCurrHeadPos >= pHead->items + 32)
+            RemoveHeadPage();
+        --Size;
+    }
+};
+static_assert(sizeof(SavedBones::Page) == 0x908 && sizeof(SavedBones) == 0x40, "SavedBones layout");
 
-    DWORD tid = GetCurrentThreadId();
-    _mm_lfence();
-    if (g_bhkRagdollController_ctor_6c040_data == (long)tid) {
-        _InterlockedIncrement(&g_bhkRagdollController_ctor_6c040_int);
-    } else {
-        uint32_t spin = 0;
-        if (_InterlockedCompareExchange(&g_bhkRagdollController_ctor_6c040_int, 1, 0) != 0) {
+namespace {
+struct SpinLock {  // BSSpinLock
+    long owningThread;  // 00
+    long lockCount;     // 04
+};
+struct ScopedLock {
+    SpinLock* lock;
+    __forceinline explicit ScopedLock(SpinLock* toLock) : lock(toLock) {
+        const DWORD thread = GetCurrentThreadId();
+        _mm_lfence();
+        if (lock->owningThread == (long)thread) {
+            _InterlockedIncrement(&lock->lockCount);
+            return;
+        }
+        unsigned spins = 0;
+        if (!TryTake()) {
             _mm_pause();
-            if (_InterlockedCompareExchange(&g_bhkRagdollController_ctor_6c040_int, 1, 0) != 0) {
-            spin_loop:
-                ++spin;
-                for (DWORD sleepMs = 0;; sleepMs = 1) {
-                    Sleep(sleepMs);
-                    if (_InterlockedCompareExchange(&g_bhkRagdollController_ctor_6c040_int, 1, 0) == 0)
-                        break;
-                    if (spin < 0x2710)
-                        goto spin_loop;
-                }
+            if (!TryTake()) {
+                do {
+                    if (spins < 10000) {
+                        ++spins;
+                        Sleep(0);
+                    } else {
+                        Sleep(1);
+                    }
+                } while (!TryTake());
             }
             _mm_lfence();
         }
-        g_bhkRagdollController_ctor_6c040_data = (long)tid;
+        lock->owningThread = (long)thread;
         _mm_sfence();
     }
-
-    this->unk271 = 0;
-    this->unk2B1 = 0;
-    this->unk138 = 0xFFFFFFFF;
-    this->unkF8 = 0x3F860A92;
-    _mm_storeu_ps((float*)&this->unk100, zero);
-    _mm_storeu_ps((float*)&this->unk110, zero);
-    this->unk13C = 1;
-    _mm_storeu_ps((float*)&this->unk120, kVec4_0_0_0_1_copy2);
-    this->unk130 = 0;
-
-    this->unk188 = 0xFFFFFFFF;
-    this->unk148 = 0x3F860A92;
-    _mm_storeu_ps((float*)&this->unk150, zero);
-    _mm_storeu_ps((float*)&this->unk160, zero);
-    this->unk18C = 1;
-    _mm_storeu_ps((float*)&this->unk170, kVec4_0_0_0_1_copy2);
-    this->unk180 = 0;
-
-    _mm_storeu_ps((float*)&this->unk1A0, zero);
-    _mm_storeu_ps((float*)&this->unk1B0, kVec4_0_0_0_1_copy2);
-    _mm_storeu_ps((float*)&this->unk1C0, unitVec);
-    _mm_storeu_ps((float*)&this->unk1D0, zero);
-    _mm_storeu_ps((float*)&this->unk1E0, kVec4_0_0_0_1_copy2);
-    _mm_storeu_ps((float*)&this->unk1F0, unitVec);
-
-    // root: the object the vtable call on `source` yields; later passed to SetMotionType/Update
-    Opaque_14106c040_root* root /* src: GUESS (medium) */ = (Opaque_14106c040_root*)(source ? (void***)source->AsNode() : nullptr);
-    Opaque_14106c040_child* child /* src: GUESS (low) */ = (Opaque_14106c040_child*)(actor ? ((NiAVObject*)actor)->AsNode() : nullptr);
-
-    unsigned char forceFlag /* src: GUESS (low) */ = 0;
-    unsigned int motionIndex /* src: GUESS (low) */ = 0;
-
-    ScrapHeapObj sh;
-    MemoryManager_GetThreadScrapHeap_e3f00((void**)&sh.heap);
-    sh.v31 = 0;
-    sh.v32 = &sh.v31;
-    sh.v33 = 0;
-    sh.v34_lo = 0;
-    sh.v34_hi = 0;
-    sh.v35 = 0;
-    sh.v36 = 0;
-
-    if (root && child) {
-        Struct_14106c040* node /* src: GUESS (medium) */ = (Struct_14106c040*)NiNode_FindCollisionObject((char*)root);
-        if (node) {
-            if ((node->unk18 & 0x60) == 0x20) {
-                forceFlag = 1;
-                SetCollisionEnabledRecursive(0, root);
-            } else {
-                forceFlag = 0;
-            }
-            Node1402fa190* wrapper /* src: GUESS (low) */ = bhkCollisionObject_func((char*)node);
-            Struct_14106c040_info* info /* src: GUESS (low) */ = (Struct_14106c040_info*)wrapper->p10;
-            if (info) {
-                motionIndex = info->motionIndex;
-                if (motionIndex == 4)
-                    goto label_29;
-            } else {
-                motionIndex = 5;
-            }
-        } else {
-            forceFlag = 0;
-        }
-        bhkWorld_SetMotion(root, 4, 1, 0, 1);
-    label_29:
-        PairArg pairArg;
-        pairArg.first = root;
-        pairArg.second = &sh.heap;
-        char* boneNameBuf;
-        BSFixedString_ctor_b0f90(&boneNameBuf, "Bip01 NonAccum");
-        sub_14107a2a0(child, &pairArg);
-        FloatIntPair updateArgs;
-        updateArgs.f = 0.0f;
-        updateArgs.i = 0;
-        NiAVObject_Update((void**)root, &updateArgs);
-        BSFixedString_Release((clib::BSFixedString*)&boneNameBuf);
-    }
-
-    this->Init(source, (const char*)extra);
-    ResetPose(root, &sh.heap, forceFlag, motionIndex);
-
-    uint32_t poolCount = sh.v36;
-    Struct_14106c040_v20* poolHead = (Struct_14106c040_v20*)sh.v31;
-    if (poolCount) {
-        u64 poolOffset = sh.v35;
-        do {
-            poolOffset += 0x48;
-            sh.v35 = poolOffset;
-            if (poolOffset >= (uint64_t)&poolHead->nextBlock) {
-                uint64_t poolNext = poolHead->nextBlock;
-                if ((uint64_t)poolHead == sh.v33) {
-                    sh.v34_hi = 0;
-                    sh.v35 = 0;
-                    sh.v32 = &sh.v31;
-                    sh.v33 = 0;
-                } else {
-                    sh.v35 = poolNext;
-                }
-                ScrapHeap_Deallocate(sh.heap, (uint64_t)poolHead);
-                poolHead = (Struct_14106c040_v20*)poolNext;
-                sh.v31 = poolNext;
-                poolCount = sh.v36;
-                poolOffset = sh.v35;
-            }
-            --poolCount;
-            sh.v36 = poolCount;
-        } while (poolCount != 0);
-    }
-    if (poolHead) {
-        uint64_t poolChainNext;
-        do {
-            poolChainNext = poolHead->nextBlock;
-            if ((uint64_t)poolHead == sh.v33) {
-                sh.v34_hi = 0;
-                sh.v35 = 0;
-                sh.v32 = &sh.v31;
-                sh.v33 = 0;
-            } else {
-                sh.v35 = poolChainNext;
-            }
-            ScrapHeap_Deallocate(sh.heap, (uint64_t)poolHead);
-            poolHead = (Struct_14106c040_v20*)poolChainNext;
-            sh.v31 = poolChainNext;
-        } while (poolChainNext);
-    }
-    sh.v32 = &sh.v31;
-    sh.v33 = 0;
-    sh.v34_hi = 0;
-    sh.v35 = 0;
-    Struct_14106c040_v25* poolLeftover = (Struct_14106c040_v25*)sh.v34_lo;
-    if (poolLeftover) {
-        uint64_t poolLeftNext;
-        do {
-            poolLeftNext = poolLeftover->poolLeftNext;
-            ScrapHeap_Deallocate(sh.heap, (uint64_t)poolLeftover);
-            poolLeftover = (Struct_14106c040_v25*)poolLeftNext;
-            sh.v34_lo = poolLeftNext;
-        } while (poolLeftNext);
-    }
-    ScrapHeapAllocator_Dtor(&sh.heap);
-
-    _mm_lfence();
-    if (g_bhkRagdollController_ctor_6c040_data == (long)GetCurrentThreadId()) {
-        if (g_bhkRagdollController_ctor_6c040_int == 1) {
-            g_bhkRagdollController_ctor_6c040_data = 0;
+    __forceinline ~ScopedLock() {
+        _mm_lfence();
+        if (lock->owningThread != (long)GetCurrentThreadId())
+            return;
+        if (lock->lockCount == 1) {
+            lock->owningThread = 0;
             _mm_mfence();
-            _InterlockedCompareExchange(&g_bhkRagdollController_ctor_6c040_int, 0, 1);
+            _InterlockedCompareExchange(&lock->lockCount, 0, 1);
         } else {
-            _InterlockedDecrement(&g_bhkRagdollController_ctor_6c040_int);
+            _InterlockedDecrement(&lock->lockCount);
         }
     }
 
+private:
+    __forceinline bool TryTake() {
+        const bool taken = _InterlockedCompareExchange(&lock->lockCount, 1, 0) == 0;
+        return taken;
+    }
+};
+struct BoneNameQuery {  // what the search for a bone gets  src: SHAPE
+    NiNode* root;       // 00  src: GUESS (medium)
+    SavedBones* saved;  // 08  src: GUESS (high) (the visitor adds the bones it changes)
+    FixedString name;   // 10  src: GUESS (medium)
+    __forceinline BoneNameQuery(NiNode* node, SavedBones* bones, const char* text) : root(node), saved(bones), name(text) {}
+};
+struct UpdateData {  // NiUpdateData
+    float time = 0.0f;       // 00
+    unsigned flags = 0;      // 04
+};
+enum { kMotionKeyframed = 4, kMotionNone = 5 };  // src: GUESS (medium) (hkpMotion::MotionType; 5: no rigid body)
+struct bhkRigidBodyView {  // bhkRefObject
+    unsigned char _pad_0[0x10];
+    hkpRigidBody* referencedObject;  // 10
+};
+
+__forceinline RagdollState::RagdollState(NiNode* source, NiAVObject* actor, const char* shareKey) throw(...) {
+    ScopedLock lock((SpinLock*)&g_bhkRagdollController_ctor_6c040_data);
+    limbs[0].isEnding = false;
+    limbs[1].isEnding = false;
+    followers[0].Reset();
+    followers[1].Reset();
+    SetIdentity(unk1A0[0]);
+    SetIdentity(unk1A0[1]);
+
+    NiNode* root /* src: GUESS (medium) */ = source ? source->AsNode() : nullptr;
+    NiNode* poseRoot /* src: GUESS (low) */ = actor ? actor->AsNode() : nullptr;
+
+    // Both skeletons there: the ragdoll is built in the pose of the second one, and the bones get their own pose back afterwards.
+    bool wasDisabled /* src: GUESS (low) */ = false;
+    unsigned motionType /* src: GUESS (medium) */ = 0;
+    SavedBones savedBones;
+    if (root && poseRoot) {
+        if (bhkCollisionObject* collision /* src: GUESS (medium) */ = NiNode_FindCollisionObject(root)) {
+            if ((((unsigned char*)collision)[0x18] & 0x60) == 0x20) {
+                wasDisabled = true;
+                SetCollisionEnabledRecursive(false, root);
+            } else {
+                wasDisabled = false;
+            }
+            if (hkpRigidBody* body /* src: GUESS (medium) */ = ((bhkRigidBodyView*)bhkCollisionObject_func(collision))->referencedObject)
+                motionType = ((unsigned char*)body)[0x160];
+            else
+                motionType = kMotionNone;
+        } else {
+            wasDisabled = false;
+        }
+        if (motionType != kMotionKeyframed)
+            bhkWorld_SetMotion(root, kMotionKeyframed, true, false, true);
+        BoneNameQuery query(root, &savedBones, "Bip01 NonAccum");
+        sub_14107a2a0(poseRoot, &query);
+        UpdateData updateData;
+        NiAVObject_Update((void**)root, &updateData);
+    }
+
+    ((bhkRagdollController*)this)->Init(source, shareKey);
+    ResetPose(root, &savedBones, wasDisabled, motionType);
+}
+}
+
+// sub_14106c040  name: bhkRagdollController::bhkRagdollController  // src: LE_MAP (??0bhkRagdollController@@QAE@PAVNiAVObject@@0PBD@Z, matched by call graph: the one unmatched caller of a matched callee)
+// locals: src: GUESS (confidence: medium) (named from their use)
+// sub_14106c040: bhkRagdollController constructor
+bhkRagdollController* bhkRagdollController::Construct_14106c040(NiNode* source /* src: GUESS (low) */, void* actor /* src: GUESS (low) */, void* extra /* src: GUESS (low) */) throw(...) {
+    SKD_FN(14106c040);
+    ((RagdollState*)this)->RagdollState::RagdollState(source, (NiAVObject*)actor, (const char*)extra);
     return this;
 }
 

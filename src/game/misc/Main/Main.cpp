@@ -579,7 +579,7 @@ extern "C" unsigned int TESFile_SetChecked(char* a, char* b);  // 1401ce4e0
 extern "C" char* BGSDecalManager_ctor(char* self);  // 1401feba0
 extern "C" void BGSDynamicPersistenceManager_Create();  // 1402043d0
 extern "C" void EmptyFunction_0dfa0();  // 14020dfa0
-extern "C" void* sub_1402963c0();
+extern "C" void* BGSLoadedReferenceCollection_create_the_only_one();  // 1402963c0
 extern "C" char* sub_14043e330(char* self);
 extern "C" void BSTreeManager_SetCullingCamera(char* a, unsigned long long b);  // 14043e4e0
 extern "C" void BSTempEffectSimpleDecal_PreloadDecalData();  // 1404b0f70
@@ -1369,7 +1369,7 @@ unsigned int Main::Init(Opaque_140655580_a2* sceneRoot /* src: GUESS (medium) */
     BSTreeManager_SetCullingCamera((char*)scriptCache, g_pMainCullingCamera);
 
     BGSDynamicPersistenceManager_Create();
-    sub_1402963c0();
+    BGSLoadedReferenceCollection_create_the_only_one();
     CombatManager_Init();
 
     if (!BGSStoryEventManager_pInstance) {

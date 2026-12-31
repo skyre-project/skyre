@@ -333,7 +333,7 @@ struct TESNPC : public TESActorBase, public TESRaceForm, public BGSOverridePackC
     SKD_METHOD int GetSex();                     // sub_1403afeb0
     SKD_METHOD void* Destruct();                        // sub_1403bbb40
     SKD_METHOD float GetScaledHeight();                 // sub_1403c65c0
-    SKD_METHOD unsigned short CopyFromTemplateForms(TESForm* templateForm /* src: GUESS (medium) */);           // sub_1403c1e30
+    SKD_METHOD void CopyFromTemplateForms(TESForm* templateForm /* src: GUESS (medium) */) throw(...); // sub_1403c1e30
     static SKD_METHOD void StoreUniqueActor(Actor* self); // sub_1403bef50
     SKD_METHOD bool HasFamilyRelationship();            // sub_1403bed50
     SKD_METHOD BSEventNotifyControl ProcessEvent_1403beed0(MenuOpenCloseEvent* a_event /* src: GUESS (medium) */); // sub_1403beed0

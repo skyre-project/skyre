@@ -290,7 +290,7 @@ namespace {
 // Struct_1409d5760_v19: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_1409d5760_v19 {
     unsigned char _pad_0[0x630];
-    unsigned char unk630[0x8];  // 630  src: SHAPE (embedded object: address only)
+    unsigned char initScriptEventSource[0x8];  // 630  src: SHAPE (embedded object: address only); name src: GUESS (medium) (the sink of this event is added to and taken from it)
 };
 static_assert(sizeof(Struct_1409d5760_v19) == 0x638, "Struct_1409d5760_v19 layout");
 }
@@ -299,7 +299,7 @@ namespace {
 // Struct_1409d6580_holder: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_1409d6580_holder {
     unsigned char _pad_0[0x630];
-    unsigned char unk630[0x8];  // 630  src: SHAPE (embedded object: address only)
+    unsigned char initScriptEventSource[0x8];  // 630  src: SHAPE (embedded object: address only); name src: GUESS (medium) (the sink of this event is added to and taken from it)
 };
 static_assert(sizeof(Struct_1409d6580_holder) == 0x638, "Struct_1409d6580_holder layout");
 }
@@ -382,60 +382,71 @@ static_assert(sizeof(Struct_1409dfa40_base_el) == 0x10, "Struct_1409dfa40_base_e
 }
 
 namespace {
+// The vtable pointers at the start of a SkyrimVM, one for each base class; the constructor and the destructor set them all.
+// src: EXE (the base classes in the RTTI of SkyrimVM; each field is called after its base class or its event)
+struct SkyrimVMVtables {
+    void* freezeQuery;                      // 00  src: EXE (BSScript__IFreezeQuery)
+    void* stackCallbackSaveInterface;       // 08  src: EXE (BSScript__IStackCallbackSaveInterface)
+    void* activateEvent;                    // 10  src: EXE (TESActivateEvent)
+    void* activeEffectApplyRemoveEvent;     // 18  src: EXE (TESActiveEffectApplyRemoveEvent)
+    void* actorLocationChangeEvent;         // 20  src: EXE (TESActorLocationChangeEvent)
+    void* bookReadEvent;                    // 28  src: EXE (TESBookReadEvent)
+    void* cellAttachDetachEvent;            // 30  src: EXE (TESCellAttachDetachEvent)
+    void* cellFullyLoadedEvent;             // 38  src: EXE (TESCellFullyLoadedEvent)
+    void* combatEvent;                      // 40  src: EXE (TESCombatEvent)
+    void* containerChangedEvent;            // 48  src: EXE (TESContainerChangedEvent)
+    void* deathEvent;                       // 50  src: EXE (TESDeathEvent)
+    void* destructionStageChangedEvent;     // 58  src: EXE (TESDestructionStageChangedEvent)
+    void* enterBleedoutEvent;               // 60  src: EXE (TESEnterBleedoutEvent)
+    void* equipEvent;                       // 68  src: EXE (TESEquipEvent)
+    void* formDeleteEvent;                  // 70  src: EXE (TESFormDeleteEvent)
+    void* furnitureEvent;                   // 78  src: EXE (TESFurnitureEvent)
+    void* grabReleaseEvent;                 // 80  src: EXE (TESGrabReleaseEvent)
+    void* hitEvent;                         // 88  src: EXE (TESHitEvent)
+    void* initScriptEvent;                  // 90  src: EXE (TESInitScriptEvent)
+    void* loadGameEvent;                    // 98  src: EXE (TESLoadGameEvent)
+    void* lockChangedEvent;                 // A0  src: EXE (TESLockChangedEvent)
+    void* magicEffectApplyEvent;            // A8  src: EXE (TESMagicEffectApplyEvent)
+    void* magicWardHitEvent;                // B0  src: EXE (TESMagicWardHitEvent)
+    void* moveAttachDetachEvent;            // B8  src: EXE (TESMoveAttachDetachEvent)
+    void* objectLoadedEvent;                // C0  src: EXE (TESObjectLoadedEvent)
+    void* objectREFRTranslationEvent;       // C8  src: EXE (TESObjectREFRTranslationEvent)
+    void* openCloseEvent;                   // D0  src: EXE (TESOpenCloseEvent)
+    void* packageEvent;                     // D8  src: EXE (TESPackageEvent)
+    void* perkEntryRunEvent;                // E0  src: EXE (TESPerkEntryRunEvent)
+    void* questInitEvent;                   // E8  src: EXE (TESQuestInitEvent)
+    void* questStageEvent;                  // F0  src: EXE (TESQuestStageEvent)
+    void* resetEvent;                       // F8  src: EXE (TESResetEvent)
+    void* resolveNPCTemplatesEvent;         // 100  src: EXE (TESResolveNPCTemplatesEvent)
+    void* sceneEvent;                       // 108  src: EXE (TESSceneEvent)
+    void* sceneActionEvent;                 // 110  src: EXE (TESSceneActionEvent)
+    void* scenePhaseEvent;                  // 118  src: EXE (TESScenePhaseEvent)
+    void* sellEvent;                        // 120  src: EXE (TESSellEvent)
+    void* sleepStartEvent;                  // 128  src: EXE (TESSleepStartEvent)
+    void* sleepStopEvent;                   // 130  src: EXE (TESSleepStopEvent)
+    void* spellCastEvent;                   // 138  src: EXE (TESSpellCastEvent)
+    void* topicInfoEvent;                   // 140  src: EXE (TESTopicInfoEvent)
+    void* trackedStatsEvent;                // 148  src: EXE (TESTrackedStatsEvent)
+    void* trapHitEvent;                     // 150  src: EXE (TESTrapHitEvent)
+    void* triggerEvent;                     // 158  src: EXE (TESTriggerEvent)
+    void* triggerEnterEvent;                // 160  src: EXE (TESTriggerEnterEvent)
+    void* triggerLeaveEvent;                // 168  src: EXE (TESTriggerLeaveEvent)
+    void* uniqueIDChangeEvent;              // 170  src: EXE (TESUniqueIDChangeEvent)
+    void* switchRaceCompleteEvent;          // 178  src: EXE (TESSwitchRaceCompleteEvent)
+    void* amiiboTouchEvent;                 // 180  src: EXE (TESAmiiboTouchEvent)
+    void* amiiboForcedStopDetectionEvent;   // 188  src: EXE (TESAmiiboForcedStopDetectionEvent)
+    void* playerBowShotEvent;               // 190  src: EXE (TESPlayerBowShotEvent)
+    void* fastTravelEndEvent;               // 198  src: EXE (TESFastTravelEndEvent)
+    void* positionPlayerEvent;              // 1A0  src: EXE (PositionPlayerEvent)
+    void* statsEvent;                       // 1A8  src: EXE (BSScript__StatsEvent)
+};
+static_assert(sizeof(SkyrimVMVtables) == 0x1B0, "SkyrimVMVtables layout");
+}
+
+namespace {
 // Struct_1409d6580_this: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_1409d6580_this {
-    unsigned char _pad_0[0x10];
-    void* unk10;                        // 10
-    void* unk18;                        // 18
-    void* unk20;                        // 20
-    void* unk28;                        // 28
-    void* unk30;                        // 30
-    void* unk38;                        // 38
-    void* unk40;                        // 40
-    void* unk48;                        // 48
-    void* unk50;                        // 50
-    void* unk58;                        // 58
-    void* unk60;                        // 60
-    void* unk68;                        // 68
-    void* unk70;                        // 70
-    void* unk78;                        // 78
-    void* unk80;                        // 80
-    void* unk88;                        // 88
-    void* unk90;                        // 90
-    void* unk98;                        // 98
-    void* unkA0;                        // A0
-    void* unkA8;                        // A8
-    void* unkB0;                        // B0
-    void* unkB8;                        // B8
-    void* unkC0;                        // C0
-    void* unkC8;                        // C8
-    void* unkD0;                        // D0
-    void* unkD8;                        // D8
-    void* unkE0;                        // E0
-    void* unkE8;                        // E8
-    void* unkF0;                        // F0
-    void* unkF8;                        // F8
-    void* unk100;                       // 100
-    void* unk108;                       // 108
-    void* unk110;                       // 110
-    void* unk118;                       // 118
-    void* unk120;                       // 120
-    void* unk128;                       // 128
-    void* unk130;                       // 130
-    void* unk138;                       // 138
-    void* unk140;                       // 140
-    void* unk148;                       // 148
-    void* unk150;                       // 150
-    void* unk158;                       // 158
-    void* unk160;                       // 160
-    void* unk168;                       // 168
-    void* unk170;                       // 170
-    void* unk178;                       // 178
-    void* unk180;                       // 180
-    void* unk188;                       // 188
-    void* unk190;                       // 190
-    void* unk198;                       // 198
-    void* unk1A0;                       // 1A0
+    unsigned char _pad_0[0x1A8];
     unsigned char _pad_1A8[0xC0];
     unsigned char stringTable[0xE8];         // 268  src: SHAPE (embedded object: address only); name src: GUESS (medium)
     unsigned char handleRefCounts[0x30];         // 350  src: SHAPE (embedded object: address only); name src: GUESS (medium)
@@ -443,9 +454,9 @@ struct Struct_1409d6580_this {
     unsigned char registeredSleepEvents[0x38];         // 778  src: SHAPE (embedded object: address only); name src: GUESS (low)
     unsigned char registeredStatsEvents[0x40];         // 7B0  src: SHAPE (embedded object: address only); name src: GUESS (low)
     unsigned char renderSafeFunctors[0x2040];       // 7F0  src: SHAPE (embedded object: address only); name src: GUESS (medium)
-    unsigned char unk2830[0x2040];      // 2830  src: SHAPE (embedded object: address only)
+    unsigned char renderSafeFunctors2[0x2040];      // 2830  src: SHAPE (embedded object: address only); name src: GUESS (medium)
     unsigned char postRenderFunctors[0x2040];      // 4870  src: SHAPE (embedded object: address only); name src: GUESS (medium)
-    unsigned char unk68B0[0x2068];      // 68B0  src: SHAPE (embedded object: address only)
+    unsigned char postRenderFunctors2[0x2068];      // 68B0  src: SHAPE (embedded object: address only); name src: GUESS (medium)
     unsigned char userLogMap[0x48];        // 8918  src: SHAPE (embedded object: address only); name src: GUESS (low)
     unsigned char inventoryFilterMap[0x8];         // 8960  src: SHAPE (embedded object: address only); name src: GUESS (low)
 };
@@ -710,19 +721,19 @@ static_assert(sizeof(Struct_1409e5840_this) == 0x7B8, "Struct_1409e5840_this lay
 }
 
 namespace {
-// Struct_1409d5760_v2: a record only this function uses, as far as it is known; src: SHAPE (class not known)
-struct Struct_1409d5760_v2 {
-    unsigned char _pad_0[0x10];
-    unsigned char firstCount[0x8];           // 10  src: SHAPE (embedded object: address only); name src: GUESS (low)
-    unsigned char secondAllocator[0x10];          // 18  src: SHAPE (embedded object: address only); name src: GUESS (low)
-    unsigned char secondCount[0x8];           // 28  src: SHAPE (embedded object: address only); name src: GUESS (low)
-    unsigned char thirdAllocator[0x10];          // 30  src: SHAPE (embedded object: address only); name src: GUESS (low)
-    unsigned char thirdCount[0x8];           // 40  src: SHAPE (embedded object: address only); name src: GUESS (low)
-    unsigned long long unk48;           // 48
-    unsigned char unk50;                // 50
+// The event source for the script events of the machine: a BSTEventSource whose arrays are constructed in two parts each.
+struct SkyrimVMEventSource {
+    unsigned char sinks[0x10];                    // 00  src: COMMONLIB (BSTEventSource::sinks)
+    unsigned char sinksSize[0x8];                 // 10  src: COMMONLIB (BSTArrayBase::_size)
+    unsigned char pendingRegisters[0x10];         // 18  src: COMMONLIB (BSTEventSource::pendingRegisters)
+    unsigned char pendingRegistersSize[0x8];      // 28  src: COMMONLIB (BSTArrayBase::_size)
+    unsigned char pendingUnregisters[0x10];       // 30  src: COMMONLIB (BSTEventSource::pendingUnregisters)
+    unsigned char pendingUnregistersSize[0x8];    // 40  src: COMMONLIB (BSTArrayBase::_size)
+    unsigned long long lock;                      // 48  src: COMMONLIB (BSTEventSource::lock)
+    unsigned char notifying;                      // 50  src: COMMONLIB (BSTEventSource::notifying)
     unsigned char _pad_51[0x7];
 };
-static_assert(sizeof(Struct_1409d5760_v2) == 0x58, "Struct_1409d5760_v2 layout");
+static_assert(sizeof(SkyrimVMEventSource) == 0x58, "SkyrimVMEventSource layout");
 }
 
 namespace {
@@ -979,61 +990,8 @@ static_assert(sizeof(Struct_1409d8910_node) == 0x18, "Struct_1409d8910_node layo
 namespace {
 // Struct_1409d5760_self: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
 struct Struct_1409d5760_self {
-    void* vtbl;                        // 00  src: GUESS (medium)
-    void* unk08;                        // 08
-    void* unk10;                        // 10
-    void* unk18;                        // 18
-    void* unk20;                        // 20
-    void* unk28;                        // 28
-    void* unk30;                        // 30
-    void* unk38;                        // 38
-    void* unk40;                        // 40
-    void* unk48;                        // 48
-    void* unk50;                        // 50
-    void* unk58;                        // 58
-    void* unk60;                        // 60
-    void* unk68;                        // 68
-    void* unk70;                        // 70
-    void* unk78;                        // 78
-    void* unk80;                        // 80
-    void* unk88;                        // 88
-    void* unk90;                        // 90
-    void* unk98;                        // 98
-    void* unkA0;                        // A0
-    void* unkA8;                        // A8
-    void* unkB0;                        // B0
-    void* unkB8;                        // B8
-    void* unkC0;                        // C0
-    void* unkC8;                        // C8
-    void* unkD0;                        // D0
-    void* unkD8;                        // D8
-    void* unkE0;                        // E0
-    void* unkE8;                        // E8
-    void* unkF0;                        // F0
-    void* unkF8;                        // F8
-    void* unk100;                       // 100
-    void* unk108;                       // 108
-    void* unk110;                       // 110
-    void* unk118;                       // 118
-    void* unk120;                       // 120
-    void* unk128;                       // 128
-    void* unk130;                       // 130
-    void* unk138;                       // 138
-    void* unk140;                       // 140
-    void* unk148;                       // 148
-    void* unk150;                       // 150
-    void* unk158;                       // 158
-    void* unk160;                       // 160
-    void* unk168;                       // 168
-    void* unk170;                       // 170
-    void* unk178;                       // 178
-    void* unk180;                       // 180
-    void* unk188;                       // 188
-    void* unk190;                       // 190
-    void* unk198;                       // 198
-    void* unk1A0;                       // 1A0
-    unsigned char statsEventSink[0x8];          // 1A8  src: SHAPE (embedded object: address only); name src: GUESS (medium)
-    unsigned char unk1B0[0x8];          // 1B0  src: SHAPE (embedded object: address only)
+    SkyrimVMVtables vtables;            // 000  src: GUESS (high)
+    unsigned char singleton[0x8];       // 1B0  src: SHAPE (embedded object: address only); name src: GUESS (medium) (the base BSTSingletonSDM)
     unsigned char sinks[0x58];         // 1B8  src: SHAPE (embedded object: address only); name src: GUESS (low) (field of SkyrimVM)
     unsigned char impl[0x8];          // 210  src: SHAPE (embedded object: address only); name src: GUESS (low) (field of SkyrimVM)
     long long saveLoadInterface;                   // 218  src: GUESS (low) (field of SkyrimVM)
@@ -2512,130 +2470,130 @@ __forceinline bool ReadU32(unsigned char* stream, volatile unsigned int* out) {
 char* SkyrimVM::Construct() {
     SKD_FN(1409d5760);
     Struct_1409d5760_self* self /* src: GUESS (high) */ = (Struct_1409d5760_self*)this;
-    if ((&self->unk1B0) == nullptr)
+    if ((&self->singleton) == nullptr)
         GameVM_pInstance = nullptr;
     else
         GameVM_pInstance = self;
 
-    self->vtbl = vtbl_141990ee0;
-    self->unk08 = vtbl_141990ef8;
-    self->unk10 = vtbl_141991040;
-    self->unk18 = vtbl_141991058;
-    self->unk20 = vtbl_141991070;
-    self->unk28 = vtbl_141991088;
-    self->unk30 = vtbl_1419910a0;
-    self->unk38 = vtbl_1419910b8;
-    self->unk40 = vtbl_1419910d0;
-    self->unk48 = vtbl_1419910e8;
-    self->unk50 = vtbl_141991100;
-    self->unk58 = vtbl_141991118;
-    self->unk60 = vtbl_141991130;
-    self->unk68 = vtbl_141991148;
-    self->unk70 = vtbl_141991160;
-    self->unk78 = vtbl_141935058;
-    self->unk80 = vtbl_141991178;
-    self->unk88 = vtbl_141991190;
-    self->unk90 = vtbl_1419911a8;
-    self->unk98 = vtbl_141905700;
-    self->unkA0 = vtbl_1419911c0;
-    self->unkA8 = vtbl_1419911d8;
-    self->unkB0 = vtbl_1419911f0;
-    self->unkB8 = vtbl_141991208;
-    self->unkC0 = vtbl_141991220;
-    self->unkC8 = vtbl_141991238;
-    self->unkD0 = vtbl_14190fc50;
-    self->unkD8 = vtbl_141991250;
-    self->unkE0 = vtbl_141991268;
-    self->unkE8 = vtbl_141991280;
-    self->unkF0 = vtbl_141991298;
-    self->unkF8 = vtbl_1419912b0;
-    self->unk100 = vtbl_1419912c8;
-    self->unk108 = vtbl_1419912e0;
-    self->unk110 = vtbl_1419912f8;
-    self->unk118 = vtbl_141991310;
-    self->unk120 = vtbl_141991328;
-    self->unk128 = vtbl_14190fc68;
-    self->unk130 = vtbl_14190fc80;
-    self->unk138 = vtbl_1418d0280;
-    self->unk140 = vtbl_141991340;
-    self->unk148 = vtbl_141929628;
-    self->unk150 = vtbl_141991358;
-    self->unk158 = vtbl_141991370;
-    self->unk160 = vtbl_141991388;
-    self->unk168 = vtbl_1419913a0;
-    self->unk170 = vtbl_1419913b8;
-    self->unk178 = vtbl_1419913d0;
-    self->unk180 = vtbl_1419913e8;
-    self->unk188 = vtbl_141991400;
-    self->unk190 = vtbl_141991418;
-    self->unk198 = vtbl_141991430;
-    self->unk1A0 = vtbl_1417f3e58;
-    (*(clib::BSTArray<void*>*)&(*(void**)&static_cast<BSTEventSinkT<BSScript__StatsEvent>&>(*this))).data = vtbl_141991448;
+    self->vtables.freezeQuery = vtbl_141990ee0;
+    self->vtables.stackCallbackSaveInterface = vtbl_141990ef8;
+    self->vtables.activateEvent = vtbl_141991040;
+    self->vtables.activeEffectApplyRemoveEvent = vtbl_141991058;
+    self->vtables.actorLocationChangeEvent = vtbl_141991070;
+    self->vtables.bookReadEvent = vtbl_141991088;
+    self->vtables.cellAttachDetachEvent = vtbl_1419910a0;
+    self->vtables.cellFullyLoadedEvent = vtbl_1419910b8;
+    self->vtables.combatEvent = vtbl_1419910d0;
+    self->vtables.containerChangedEvent = vtbl_1419910e8;
+    self->vtables.deathEvent = vtbl_141991100;
+    self->vtables.destructionStageChangedEvent = vtbl_141991118;
+    self->vtables.enterBleedoutEvent = vtbl_141991130;
+    self->vtables.equipEvent = vtbl_141991148;
+    self->vtables.formDeleteEvent = vtbl_141991160;
+    self->vtables.furnitureEvent = vtbl_141935058;
+    self->vtables.grabReleaseEvent = vtbl_141991178;
+    self->vtables.hitEvent = vtbl_141991190;
+    self->vtables.initScriptEvent = vtbl_1419911a8;
+    self->vtables.loadGameEvent = vtbl_141905700;
+    self->vtables.lockChangedEvent = vtbl_1419911c0;
+    self->vtables.magicEffectApplyEvent = vtbl_1419911d8;
+    self->vtables.magicWardHitEvent = vtbl_1419911f0;
+    self->vtables.moveAttachDetachEvent = vtbl_141991208;
+    self->vtables.objectLoadedEvent = vtbl_141991220;
+    self->vtables.objectREFRTranslationEvent = vtbl_141991238;
+    self->vtables.openCloseEvent = vtbl_14190fc50;
+    self->vtables.packageEvent = vtbl_141991250;
+    self->vtables.perkEntryRunEvent = vtbl_141991268;
+    self->vtables.questInitEvent = vtbl_141991280;
+    self->vtables.questStageEvent = vtbl_141991298;
+    self->vtables.resetEvent = vtbl_1419912b0;
+    self->vtables.resolveNPCTemplatesEvent = vtbl_1419912c8;
+    self->vtables.sceneEvent = vtbl_1419912e0;
+    self->vtables.sceneActionEvent = vtbl_1419912f8;
+    self->vtables.scenePhaseEvent = vtbl_141991310;
+    self->vtables.sellEvent = vtbl_141991328;
+    self->vtables.sleepStartEvent = vtbl_14190fc68;
+    self->vtables.sleepStopEvent = vtbl_14190fc80;
+    self->vtables.spellCastEvent = vtbl_1418d0280;
+    self->vtables.topicInfoEvent = vtbl_141991340;
+    self->vtables.trackedStatsEvent = vtbl_141929628;
+    self->vtables.trapHitEvent = vtbl_141991358;
+    self->vtables.triggerEvent = vtbl_141991370;
+    self->vtables.triggerEnterEvent = vtbl_141991388;
+    self->vtables.triggerLeaveEvent = vtbl_1419913a0;
+    self->vtables.uniqueIDChangeEvent = vtbl_1419913b8;
+    self->vtables.switchRaceCompleteEvent = vtbl_1419913d0;
+    self->vtables.amiiboTouchEvent = vtbl_1419913e8;
+    self->vtables.amiiboForcedStopDetectionEvent = vtbl_141991400;
+    self->vtables.playerBowShotEvent = vtbl_141991418;
+    self->vtables.fastTravelEndEvent = vtbl_141991430;
+    self->vtables.positionPlayerEvent = vtbl_1417f3e58;
+    self->vtables.statsEvent = vtbl_141991448;
 
-    Struct_1409d5760_v2* arrayGroup = (Struct_1409d5760_v2*)&self->sinks;
-    BSTArrayHeapAllocator_ctor((char*)arrayGroup);
-    BSTArrayBase_ctor((char*)&arrayGroup->firstCount);
-    BSTArrayHeapAllocator_ctor((char*)&arrayGroup->secondAllocator);
-    BSTArrayBase_ctor((char*)&arrayGroup->secondCount);
-    BSTArrayHeapAllocator_ctor((char*)&arrayGroup->thirdAllocator);
-    BSTArrayBase_ctor((char*)&arrayGroup->thirdCount);
-    arrayGroup->unk48 = 0;
-    arrayGroup->unk50 = 0;
+    SkyrimVMEventSource* eventSource = (SkyrimVMEventSource*)&self->sinks;
+    BSTArrayHeapAllocator_ctor((char*)eventSource);
+    BSTArrayBase_ctor((char*)&eventSource->sinksSize);
+    BSTArrayHeapAllocator_ctor((char*)&eventSource->pendingRegisters);
+    BSTArrayBase_ctor((char*)&eventSource->pendingRegistersSize);
+    BSTArrayHeapAllocator_ctor((char*)&eventSource->pendingUnregisters);
+    BSTArrayBase_ctor((char*)&eventSource->pendingUnregistersSize);
+    eventSource->lock = 0;
+    eventSource->notifying = 0;
 
-    self->vtbl = vtbl_1419915b0;
-    self->unk08 = vtbl_1419915c8;
-    self->unk10 = vtbl_1419915e8;
-    self->unk18 = vtbl_141991600;
-    self->unk20 = vtbl_141991618;
-    self->unk28 = vtbl_141991630;
-    self->unk30 = vtbl_141991648;
-    self->unk38 = vtbl_141991660;
-    self->unk40 = vtbl_141991678;
-    self->unk48 = vtbl_141991690;
-    self->unk50 = vtbl_1419916a8;
-    self->unk58 = vtbl_1419916c0;
-    self->unk60 = vtbl_1419916d8;
-    self->unk68 = vtbl_1419916f0;
-    self->unk70 = vtbl_141991708;
-    self->unk78 = vtbl_141991720;
-    self->unk80 = vtbl_141991738;
-    self->unk88 = vtbl_141991750;
-    self->unk90 = vtbl_141991768;
-    self->unk98 = vtbl_141991780;
-    self->unkA0 = vtbl_141991798;
-    self->unkA8 = vtbl_1419917b0;
-    self->unkB0 = vtbl_1419917c8;
-    self->unkB8 = vtbl_1419917e0;
-    self->unkC0 = vtbl_1419917f8;
-    self->unkC8 = vtbl_141991810;
-    self->unkD0 = vtbl_141991828;
-    self->unkD8 = vtbl_141991840;
-    self->unkE0 = vtbl_141991858;
-    self->unkE8 = vtbl_141991870;
-    self->unkF0 = vtbl_141991888;
-    self->unkF8 = vtbl_1419918a0;
-    self->unk100 = vtbl_1419918b8;
-    self->unk108 = vtbl_1419918d0;
-    self->unk110 = vtbl_1419918e8;
-    self->unk118 = vtbl_141991900;
-    self->unk120 = vtbl_141991918;
-    self->unk128 = vtbl_141991930;
-    self->unk130 = vtbl_141991948;
-    self->unk138 = vtbl_141991960;
-    self->unk140 = vtbl_141991978;
-    self->unk148 = vtbl_141991990;
-    self->unk150 = vtbl_1419919a8;
-    self->unk158 = vtbl_1419919c0;
-    self->unk160 = vtbl_1419919d8;
-    self->unk168 = vtbl_1419919f0;
-    self->unk170 = vtbl_141991a08;
-    self->unk178 = vtbl_141991a20;
-    self->unk180 = vtbl_141991a38;
-    self->unk188 = vtbl_141991a50;
-    self->unk190 = vtbl_141991a68;
-    self->unk198 = vtbl_141991a80;
-    self->unk1A0 = vtbl_141991a98;
-    (*(clib::BSTArray<void*>*)&(*(void**)&static_cast<BSTEventSinkT<BSScript__StatsEvent>&>(*this))).data = vtbl_141991ab0;
+    self->vtables.freezeQuery = vtbl_1419915b0;
+    self->vtables.stackCallbackSaveInterface = vtbl_1419915c8;
+    self->vtables.activateEvent = vtbl_1419915e8;
+    self->vtables.activeEffectApplyRemoveEvent = vtbl_141991600;
+    self->vtables.actorLocationChangeEvent = vtbl_141991618;
+    self->vtables.bookReadEvent = vtbl_141991630;
+    self->vtables.cellAttachDetachEvent = vtbl_141991648;
+    self->vtables.cellFullyLoadedEvent = vtbl_141991660;
+    self->vtables.combatEvent = vtbl_141991678;
+    self->vtables.containerChangedEvent = vtbl_141991690;
+    self->vtables.deathEvent = vtbl_1419916a8;
+    self->vtables.destructionStageChangedEvent = vtbl_1419916c0;
+    self->vtables.enterBleedoutEvent = vtbl_1419916d8;
+    self->vtables.equipEvent = vtbl_1419916f0;
+    self->vtables.formDeleteEvent = vtbl_141991708;
+    self->vtables.furnitureEvent = vtbl_141991720;
+    self->vtables.grabReleaseEvent = vtbl_141991738;
+    self->vtables.hitEvent = vtbl_141991750;
+    self->vtables.initScriptEvent = vtbl_141991768;
+    self->vtables.loadGameEvent = vtbl_141991780;
+    self->vtables.lockChangedEvent = vtbl_141991798;
+    self->vtables.magicEffectApplyEvent = vtbl_1419917b0;
+    self->vtables.magicWardHitEvent = vtbl_1419917c8;
+    self->vtables.moveAttachDetachEvent = vtbl_1419917e0;
+    self->vtables.objectLoadedEvent = vtbl_1419917f8;
+    self->vtables.objectREFRTranslationEvent = vtbl_141991810;
+    self->vtables.openCloseEvent = vtbl_141991828;
+    self->vtables.packageEvent = vtbl_141991840;
+    self->vtables.perkEntryRunEvent = vtbl_141991858;
+    self->vtables.questInitEvent = vtbl_141991870;
+    self->vtables.questStageEvent = vtbl_141991888;
+    self->vtables.resetEvent = vtbl_1419918a0;
+    self->vtables.resolveNPCTemplatesEvent = vtbl_1419918b8;
+    self->vtables.sceneEvent = vtbl_1419918d0;
+    self->vtables.sceneActionEvent = vtbl_1419918e8;
+    self->vtables.scenePhaseEvent = vtbl_141991900;
+    self->vtables.sellEvent = vtbl_141991918;
+    self->vtables.sleepStartEvent = vtbl_141991930;
+    self->vtables.sleepStopEvent = vtbl_141991948;
+    self->vtables.spellCastEvent = vtbl_141991960;
+    self->vtables.topicInfoEvent = vtbl_141991978;
+    self->vtables.trackedStatsEvent = vtbl_141991990;
+    self->vtables.trapHitEvent = vtbl_1419919a8;
+    self->vtables.triggerEvent = vtbl_1419919c0;
+    self->vtables.triggerEnterEvent = vtbl_1419919d8;
+    self->vtables.triggerLeaveEvent = vtbl_1419919f0;
+    self->vtables.uniqueIDChangeEvent = vtbl_141991a08;
+    self->vtables.switchRaceCompleteEvent = vtbl_141991a20;
+    self->vtables.amiiboTouchEvent = vtbl_141991a38;
+    self->vtables.amiiboForcedStopDetectionEvent = vtbl_141991a50;
+    self->vtables.playerBowShotEvent = vtbl_141991a68;
+    self->vtables.fastTravelEndEvent = vtbl_141991a80;
+    self->vtables.positionPlayerEvent = vtbl_141991a98;
+    self->vtables.statsEvent = vtbl_141991ab0;
 
     void** vmSlot = (void**)&self->impl;
     *vmSlot = 0;
@@ -2813,7 +2771,7 @@ char* SkyrimVM::Construct() {
             (__int64)handlePolicy,
             (__int64)bindPolicy,
             (__int64)self,
-            (__int64)&self->unk08,
+            (__int64)&self->vtables.stackCallbackSaveInterface,
             (__int64)activeProfiler,
             (__int64)savePatcher)) {
         if (MemoryManager_Instance_uiinitFence != 2)
@@ -2851,9 +2809,9 @@ char* SkyrimVM::Construct() {
         ((BSScript__IVirtualMachine*)(*vmSlot))->SetLoader(scriptLoader);
         SkyrimScript_BindSkyrimToScript(vmSlot);
         SkyrimVM_RegisterForAllGameEvents((long long)self);
-        ((BSScript__IVirtualMachine*)(*vmSlot))->RegisterForStatsEvent(&self->statsEventSink);
+        ((BSScript__IVirtualMachine*)(*vmSlot))->RegisterForStatsEvent(&self->vtables.statsEvent);
         Struct_1409d5760_v19* eventHolder = (Struct_1409d5760_v19*)ScriptEventSourceHolder::GetSingleton();
-        sub_1409f3890((char*)&eventHolder->unk630, (long long)&self->unk90);
+        sub_1409f3890((char*)&eventHolder->initScriptEventSource, (long long)&self->vtables.initScriptEvent);
 
         char Buffer[1096];
         crt_sprintf_s_18990(
@@ -2895,60 +2853,61 @@ void SkyrimVM::Destruct() {
     SKD_FN(1409d6580);
     EHGuard eh;
 
-    (*(void**)this) = vtbl_1419915b0;
-    *(void**)(&static_cast<BSScript__IStackCallbackSaveInterface&>(*this)) = vtbl_1419915c8;
-    ((Struct_1409d6580_this*)this)->unk10 = vtbl_1419915e8;
-    ((Struct_1409d6580_this*)this)->unk18 = vtbl_141991600;
-    ((Struct_1409d6580_this*)this)->unk20 = vtbl_141991618;
-    ((Struct_1409d6580_this*)this)->unk28 = vtbl_141991630;
-    ((Struct_1409d6580_this*)this)->unk30 = vtbl_141991648;
-    ((Struct_1409d6580_this*)this)->unk38 = vtbl_141991660;
-    ((Struct_1409d6580_this*)this)->unk40 = vtbl_141991678;
-    ((Struct_1409d6580_this*)this)->unk48 = vtbl_141991690;
-    ((Struct_1409d6580_this*)this)->unk50 = vtbl_1419916a8;
-    ((Struct_1409d6580_this*)this)->unk58 = vtbl_1419916c0;
-    ((Struct_1409d6580_this*)this)->unk60 = vtbl_1419916d8;
-    ((Struct_1409d6580_this*)this)->unk68 = vtbl_1419916f0;
-    ((Struct_1409d6580_this*)this)->unk70 = vtbl_141991708;
-    ((Struct_1409d6580_this*)this)->unk78 = vtbl_141991720;
-    ((Struct_1409d6580_this*)this)->unk80 = vtbl_141991738;
-    ((Struct_1409d6580_this*)this)->unk88 = vtbl_141991750;
-    ((Struct_1409d6580_this*)this)->unk90 = vtbl_141991768;
-    ((Struct_1409d6580_this*)this)->unk98 = vtbl_141991780;
-    ((Struct_1409d6580_this*)this)->unkA0 = vtbl_141991798;
-    ((Struct_1409d6580_this*)this)->unkA8 = vtbl_1419917b0;
-    ((Struct_1409d6580_this*)this)->unkB0 = vtbl_1419917c8;
-    ((Struct_1409d6580_this*)this)->unkB8 = vtbl_1419917e0;
-    ((Struct_1409d6580_this*)this)->unkC0 = vtbl_1419917f8;
-    ((Struct_1409d6580_this*)this)->unkC8 = vtbl_141991810;
-    ((Struct_1409d6580_this*)this)->unkD0 = vtbl_141991828;
-    ((Struct_1409d6580_this*)this)->unkD8 = vtbl_141991840;
-    ((Struct_1409d6580_this*)this)->unkE0 = vtbl_141991858;
-    ((Struct_1409d6580_this*)this)->unkE8 = vtbl_141991870;
-    ((Struct_1409d6580_this*)this)->unkF0 = vtbl_141991888;
-    ((Struct_1409d6580_this*)this)->unkF8 = vtbl_1419918a0;
-    ((Struct_1409d6580_this*)this)->unk100 = vtbl_1419918b8;
-    ((Struct_1409d6580_this*)this)->unk108 = vtbl_1419918d0;
-    ((Struct_1409d6580_this*)this)->unk110 = vtbl_1419918e8;
-    ((Struct_1409d6580_this*)this)->unk118 = vtbl_141991900;
-    ((Struct_1409d6580_this*)this)->unk120 = vtbl_141991918;
-    ((Struct_1409d6580_this*)this)->unk128 = vtbl_141991930;
-    ((Struct_1409d6580_this*)this)->unk130 = vtbl_141991948;
-    ((Struct_1409d6580_this*)this)->unk138 = vtbl_141991960;
-    ((Struct_1409d6580_this*)this)->unk140 = vtbl_141991978;
-    ((Struct_1409d6580_this*)this)->unk148 = vtbl_141991990;
-    ((Struct_1409d6580_this*)this)->unk150 = vtbl_1419919a8;
-    ((Struct_1409d6580_this*)this)->unk158 = vtbl_1419919c0;
-    ((Struct_1409d6580_this*)this)->unk160 = vtbl_1419919d8;
-    ((Struct_1409d6580_this*)this)->unk168 = vtbl_1419919f0;
-    ((Struct_1409d6580_this*)this)->unk170 = vtbl_141991a08;
-    ((Struct_1409d6580_this*)this)->unk178 = vtbl_141991a20;
-    ((Struct_1409d6580_this*)this)->unk180 = vtbl_141991a38;
-    ((Struct_1409d6580_this*)this)->unk188 = vtbl_141991a50;
-    ((Struct_1409d6580_this*)this)->unk190 = vtbl_141991a68;
-    ((Struct_1409d6580_this*)this)->unk198 = vtbl_141991a80;
-    ((Struct_1409d6580_this*)this)->unk1A0 = vtbl_141991a98;
-    (*(clib::BSTArray<void*>*)&(*(void**)&static_cast<BSTEventSinkT<BSScript__StatsEvent>&>(*this))).data = vtbl_141991ab0;
+    SkyrimVMVtables* vtables = (SkyrimVMVtables*)this;
+    vtables->freezeQuery = vtbl_1419915b0;
+    vtables->stackCallbackSaveInterface = vtbl_1419915c8;
+    vtables->activateEvent = vtbl_1419915e8;
+    vtables->activeEffectApplyRemoveEvent = vtbl_141991600;
+    vtables->actorLocationChangeEvent = vtbl_141991618;
+    vtables->bookReadEvent = vtbl_141991630;
+    vtables->cellAttachDetachEvent = vtbl_141991648;
+    vtables->cellFullyLoadedEvent = vtbl_141991660;
+    vtables->combatEvent = vtbl_141991678;
+    vtables->containerChangedEvent = vtbl_141991690;
+    vtables->deathEvent = vtbl_1419916a8;
+    vtables->destructionStageChangedEvent = vtbl_1419916c0;
+    vtables->enterBleedoutEvent = vtbl_1419916d8;
+    vtables->equipEvent = vtbl_1419916f0;
+    vtables->formDeleteEvent = vtbl_141991708;
+    vtables->furnitureEvent = vtbl_141991720;
+    vtables->grabReleaseEvent = vtbl_141991738;
+    vtables->hitEvent = vtbl_141991750;
+    vtables->initScriptEvent = vtbl_141991768;
+    vtables->loadGameEvent = vtbl_141991780;
+    vtables->lockChangedEvent = vtbl_141991798;
+    vtables->magicEffectApplyEvent = vtbl_1419917b0;
+    vtables->magicWardHitEvent = vtbl_1419917c8;
+    vtables->moveAttachDetachEvent = vtbl_1419917e0;
+    vtables->objectLoadedEvent = vtbl_1419917f8;
+    vtables->objectREFRTranslationEvent = vtbl_141991810;
+    vtables->openCloseEvent = vtbl_141991828;
+    vtables->packageEvent = vtbl_141991840;
+    vtables->perkEntryRunEvent = vtbl_141991858;
+    vtables->questInitEvent = vtbl_141991870;
+    vtables->questStageEvent = vtbl_141991888;
+    vtables->resetEvent = vtbl_1419918a0;
+    vtables->resolveNPCTemplatesEvent = vtbl_1419918b8;
+    vtables->sceneEvent = vtbl_1419918d0;
+    vtables->sceneActionEvent = vtbl_1419918e8;
+    vtables->scenePhaseEvent = vtbl_141991900;
+    vtables->sellEvent = vtbl_141991918;
+    vtables->sleepStartEvent = vtbl_141991930;
+    vtables->sleepStopEvent = vtbl_141991948;
+    vtables->spellCastEvent = vtbl_141991960;
+    vtables->topicInfoEvent = vtbl_141991978;
+    vtables->trackedStatsEvent = vtbl_141991990;
+    vtables->trapHitEvent = vtbl_1419919a8;
+    vtables->triggerEvent = vtbl_1419919c0;
+    vtables->triggerEnterEvent = vtbl_1419919d8;
+    vtables->triggerLeaveEvent = vtbl_1419919f0;
+    vtables->uniqueIDChangeEvent = vtbl_141991a08;
+    vtables->switchRaceCompleteEvent = vtbl_141991a20;
+    vtables->amiiboTouchEvent = vtbl_141991a38;
+    vtables->amiiboForcedStopDetectionEvent = vtbl_141991a50;
+    vtables->playerBowShotEvent = vtbl_141991a68;
+    vtables->fastTravelEndEvent = vtbl_141991a80;
+    vtables->positionPlayerEvent = vtbl_141991a98;
+    vtables->statsEvent = vtbl_141991ab0;
 
     // Raise the TLS allocation tag for the teardown, restored before the final releases.
     unsigned* tlsSlot = &tls_memContext;  // src: GUESS (medium)
@@ -2967,7 +2926,7 @@ void SkyrimVM::Destruct() {
     ((void (*)(void*, void*))(*(BSScript__IVirtualMachine_vtbl**)vmRef)->UnregisterForStatsEvent)(vmRef, &(*(void**)&static_cast<BSTEventSinkT<BSScript__StatsEvent>&>(*this)));
 
     Struct_1409d6580_holder* holder = (Struct_1409d6580_holder*)ScriptEventSourceHolder::GetSingleton();  // src: GUESS (medium)
-    sub_1409f8f30(&holder->unk630, &((Struct_1409d6580_this*)this)->unk90);
+    sub_1409f8f30(&holder->initScriptEventSource, &vtables->initScriptEvent);
 
     // Release each 0x18-byte entry that still holds an object, then reset the count.
     Struct_1409d6580_entries* entries = (Struct_1409d6580_entries*)this->userLogMap.entries;  // src: GUESS (medium)
@@ -3013,7 +2972,7 @@ void SkyrimVM::Destruct() {
     BSTCommonLLMessageQueue_dtor((volatile long*)&this->postRenderFunctorQueue2);
 
     this->postRenderFunctorPool2.unk00 = BSTStaticFreeList_DelayFunctor_BSTSmartPointerIntrusiveRefCount_512_vftable;
-    CRT_EHVectorDestructorIterator(((Struct_1409d6580_this*)this)->unk68B0, 0x10, 0x200, EmptyFunction_ec880);
+    CRT_EHVectorDestructorIterator(((Struct_1409d6580_this*)this)->postRenderFunctors2, 0x10, 0x200, EmptyFunction_ec880);
     this->postRenderFunctorPool2.unk00 = vtbl_1419914d0;
     BSTCommonLLMessageQueue_dtor((volatile long*)&this->postRenderFunctorQueue1);
 
@@ -3023,7 +2982,7 @@ void SkyrimVM::Destruct() {
     BSTCommonLLMessageQueue_dtor((volatile long*)&this->renderSafeFunctorQueue2);
 
     this->renderSafeFunctorPool2.unk00 = BSTStaticFreeList_DelayFunctor_BSTSmartPointerIntrusiveRefCount_512_vftable;
-    CRT_EHVectorDestructorIterator(((Struct_1409d6580_this*)this)->unk2830, 0x10, 0x200, EmptyFunction_ec880);
+    CRT_EHVectorDestructorIterator(((Struct_1409d6580_this*)this)->renderSafeFunctors2, 0x10, 0x200, EmptyFunction_ec880);
     this->renderSafeFunctorPool2.unk00 = vtbl_1419914d0;
     BSTCommonLLMessageQueue_dtor((volatile long*)&this->renderSafeFunctorQueue1);
 
@@ -3068,58 +3027,58 @@ void SkyrimVM::Destruct() {
 
     sub_1409ec7b0((char*)&this->sinks);
 
-    (*(clib::BSTArray<void*>*)&(*(void**)&static_cast<BSTEventSinkT<BSScript__StatsEvent>&>(*this))).data = vtbl_141991448;
-    ((Struct_1409d6580_this*)this)->unk1A0 = vtbl_1417f3e58;
-    ((Struct_1409d6580_this*)this)->unk198 = vtbl_141991430;
-    ((Struct_1409d6580_this*)this)->unk190 = vtbl_141991418;
-    ((Struct_1409d6580_this*)this)->unk188 = vtbl_141991400;
-    ((Struct_1409d6580_this*)this)->unk180 = vtbl_1419913e8;
-    ((Struct_1409d6580_this*)this)->unk178 = vtbl_1419913d0;
-    ((Struct_1409d6580_this*)this)->unk170 = vtbl_1419913b8;
-    ((Struct_1409d6580_this*)this)->unk168 = vtbl_1419913a0;
-    ((Struct_1409d6580_this*)this)->unk160 = vtbl_141991388;
-    ((Struct_1409d6580_this*)this)->unk158 = vtbl_141991370;
-    ((Struct_1409d6580_this*)this)->unk150 = vtbl_141991358;
-    ((Struct_1409d6580_this*)this)->unk148 = vtbl_141929628;
-    ((Struct_1409d6580_this*)this)->unk140 = vtbl_141991340;
-    ((Struct_1409d6580_this*)this)->unk138 = vtbl_1418d0280;
-    ((Struct_1409d6580_this*)this)->unk130 = vtbl_14190fc80;
-    ((Struct_1409d6580_this*)this)->unk128 = vtbl_14190fc68;
-    ((Struct_1409d6580_this*)this)->unk120 = vtbl_141991328;
-    ((Struct_1409d6580_this*)this)->unk118 = vtbl_141991310;
-    ((Struct_1409d6580_this*)this)->unk110 = vtbl_1419912f8;
-    ((Struct_1409d6580_this*)this)->unk108 = vtbl_1419912e0;
-    ((Struct_1409d6580_this*)this)->unk100 = vtbl_1419912c8;
-    ((Struct_1409d6580_this*)this)->unkF8 = vtbl_1419912b0;
-    ((Struct_1409d6580_this*)this)->unkF0 = vtbl_141991298;
-    ((Struct_1409d6580_this*)this)->unkE8 = vtbl_141991280;
-    ((Struct_1409d6580_this*)this)->unkE0 = vtbl_141991268;
-    ((Struct_1409d6580_this*)this)->unkD8 = vtbl_141991250;
-    ((Struct_1409d6580_this*)this)->unkD0 = vtbl_14190fc50;
-    ((Struct_1409d6580_this*)this)->unkC8 = vtbl_141991238;
-    ((Struct_1409d6580_this*)this)->unkC0 = vtbl_141991220;
-    ((Struct_1409d6580_this*)this)->unkB8 = vtbl_141991208;
-    ((Struct_1409d6580_this*)this)->unkB0 = vtbl_1419911f0;
-    ((Struct_1409d6580_this*)this)->unkA8 = vtbl_1419911d8;
-    ((Struct_1409d6580_this*)this)->unkA0 = vtbl_1419911c0;
-    ((Struct_1409d6580_this*)this)->unk98 = vtbl_141905700;
-    ((Struct_1409d6580_this*)this)->unk90 = vtbl_1419911a8;
-    ((Struct_1409d6580_this*)this)->unk88 = vtbl_141991190;
-    ((Struct_1409d6580_this*)this)->unk80 = vtbl_141991178;
-    ((Struct_1409d6580_this*)this)->unk78 = vtbl_141935058;
-    ((Struct_1409d6580_this*)this)->unk70 = vtbl_141991160;
-    ((Struct_1409d6580_this*)this)->unk68 = vtbl_141991148;
-    ((Struct_1409d6580_this*)this)->unk60 = vtbl_141991130;
-    ((Struct_1409d6580_this*)this)->unk58 = vtbl_141991118;
-    ((Struct_1409d6580_this*)this)->unk50 = vtbl_141991100;
-    ((Struct_1409d6580_this*)this)->unk48 = vtbl_1419910e8;
-    ((Struct_1409d6580_this*)this)->unk40 = vtbl_1419910d0;
-    ((Struct_1409d6580_this*)this)->unk38 = vtbl_1419910b8;
-    ((Struct_1409d6580_this*)this)->unk30 = vtbl_1419910a0;
-    ((Struct_1409d6580_this*)this)->unk28 = vtbl_141991088;
-    ((Struct_1409d6580_this*)this)->unk20 = vtbl_141991070;
-    ((Struct_1409d6580_this*)this)->unk18 = vtbl_141991058;
-    ((Struct_1409d6580_this*)this)->unk10 = vtbl_141991040;
+    vtables->statsEvent = vtbl_141991448;
+    vtables->positionPlayerEvent = vtbl_1417f3e58;
+    vtables->fastTravelEndEvent = vtbl_141991430;
+    vtables->playerBowShotEvent = vtbl_141991418;
+    vtables->amiiboForcedStopDetectionEvent = vtbl_141991400;
+    vtables->amiiboTouchEvent = vtbl_1419913e8;
+    vtables->switchRaceCompleteEvent = vtbl_1419913d0;
+    vtables->uniqueIDChangeEvent = vtbl_1419913b8;
+    vtables->triggerLeaveEvent = vtbl_1419913a0;
+    vtables->triggerEnterEvent = vtbl_141991388;
+    vtables->triggerEvent = vtbl_141991370;
+    vtables->trapHitEvent = vtbl_141991358;
+    vtables->trackedStatsEvent = vtbl_141929628;
+    vtables->topicInfoEvent = vtbl_141991340;
+    vtables->spellCastEvent = vtbl_1418d0280;
+    vtables->sleepStopEvent = vtbl_14190fc80;
+    vtables->sleepStartEvent = vtbl_14190fc68;
+    vtables->sellEvent = vtbl_141991328;
+    vtables->scenePhaseEvent = vtbl_141991310;
+    vtables->sceneActionEvent = vtbl_1419912f8;
+    vtables->sceneEvent = vtbl_1419912e0;
+    vtables->resolveNPCTemplatesEvent = vtbl_1419912c8;
+    vtables->resetEvent = vtbl_1419912b0;
+    vtables->questStageEvent = vtbl_141991298;
+    vtables->questInitEvent = vtbl_141991280;
+    vtables->perkEntryRunEvent = vtbl_141991268;
+    vtables->packageEvent = vtbl_141991250;
+    vtables->openCloseEvent = vtbl_14190fc50;
+    vtables->objectREFRTranslationEvent = vtbl_141991238;
+    vtables->objectLoadedEvent = vtbl_141991220;
+    vtables->moveAttachDetachEvent = vtbl_141991208;
+    vtables->magicWardHitEvent = vtbl_1419911f0;
+    vtables->magicEffectApplyEvent = vtbl_1419911d8;
+    vtables->lockChangedEvent = vtbl_1419911c0;
+    vtables->loadGameEvent = vtbl_141905700;
+    vtables->initScriptEvent = vtbl_1419911a8;
+    vtables->hitEvent = vtbl_141991190;
+    vtables->grabReleaseEvent = vtbl_141991178;
+    vtables->furnitureEvent = vtbl_141935058;
+    vtables->formDeleteEvent = vtbl_141991160;
+    vtables->equipEvent = vtbl_141991148;
+    vtables->enterBleedoutEvent = vtbl_141991130;
+    vtables->destructionStageChangedEvent = vtbl_141991118;
+    vtables->deathEvent = vtbl_141991100;
+    vtables->containerChangedEvent = vtbl_1419910e8;
+    vtables->combatEvent = vtbl_1419910d0;
+    vtables->cellFullyLoadedEvent = vtbl_1419910b8;
+    vtables->cellAttachDetachEvent = vtbl_1419910a0;
+    vtables->bookReadEvent = vtbl_141991088;
+    vtables->actorLocationChangeEvent = vtbl_141991070;
+    vtables->activeEffectApplyRemoveEvent = vtbl_141991058;
+    vtables->activateEvent = vtbl_141991040;
 
     BSScript_IStackCallbackSaveInterface_dtor((void**)(&static_cast<BSScript__IStackCallbackSaveInterface&>(*this)));
     BSScript_IFreezeQuery_dtor((void**)this);

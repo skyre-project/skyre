@@ -539,130 +539,25 @@ static_assert(sizeof(Struct_140776fc0_DAT_1431a5720) == 0xA0, "Struct_140776fc0_
 }
 
 namespace {
-// Struct_14073f670_a1: a record only this function uses, as far as it is known; src: SHAPE (class not known)
-struct Struct_14073f670_a1 {
-    void* vtbl;  // 00  src: GUESS (medium)
-    unsigned char _pad_8[0x18];
+// BaseVtables: the vtable pointers of the base classes of PlayerCharacter up to Character
+struct BaseVtables {
+    void* vtbl;  // 00
+    unsigned char unk08[0x18];  // 08
     void* unk20;  // 20
-    unsigned char _pad_28[0x8];
-    void* unk30;                        // 30
-    void* unk38;                        // 38
-    unsigned char _pad_40[0x60];
+    unsigned char unk28[0x8];  // 28
+    void* unk30;  // 30
+    void* unk38;  // 38
+    unsigned char unk40[0x60];  // 40
     void* unkA0;  // A0
-    unsigned char _pad_A8[0x10];
-    void* unkB8;                        // B8
-    void* unkC0;                        // C0
-    unsigned char _pad_C8[0x8];
-    void* unkD0;                        // D0
-    void* unkD8;                        // D8
-    void* unkE0;                        // E0
-    unsigned char _pad_E8[0x1D0];
-    void* unk2B8;                       // 2B8
-    void* unk2C0;                       // 2C0
-    void* unk2C8;                       // 2C8
-    void* unk2D0;                       // 2D0
-    void* unk2D8;                       // 2D8
-    unsigned char sinks[0x58];         // 2E0  src: SHAPE (embedded object: address only); name src: GUESS (low) (field of PlayerCharacter)
-    unsigned char unk338[0x58];         // 338  src: SHAPE (embedded object: address only)
-    unsigned char unk390[0x58];         // 390  src: SHAPE (embedded object: address only)
-    unsigned long long questTargetsLock;          // 3E8  src: GUESS (low) (field of PlayerCharacter)
-    unsigned char _pad_3F0[0xB0];
-    unsigned long long cachedVelocity;          // 4A0  src: GUESS (low) (field of PlayerCharacter)
-    unsigned int unk4A8;                // 4A8
-    unsigned char _pad_4AC[0x14];
-    unsigned char addedPerks[0x18];         // 4C0  src: SHAPE (embedded object: address only); name src: GUESS (low) (field of PlayerCharacter)
-    unsigned char perks[0x18];         // 4D8  src: SHAPE (embedded object: address only); name src: GUESS (low) (field of PlayerCharacter)
-    unsigned char standingStonePerks[0x18];         // 4F0  src: SHAPE (embedded object: address only); name src: GUESS (low) (field of PlayerCharacter)
-    unsigned char currentMapMarkers[0x18];         // 508  src: SHAPE (embedded object: address only); name src: GUESS (low) (field of PlayerCharacter)
-    unsigned char velocityArray[0x18];         // 520  src: SHAPE (embedded object: address only); name src: GUESS (low) (field of PlayerCharacter)
-    unsigned char runesCast[0x18];         // 538  src: SHAPE (embedded object: address only); name src: GUESS (low) (field of PlayerCharacter)
-    unsigned char firstModifierAnims[0x18];         // 550  src: SHAPE (embedded object: address only); name src: GUESS (medium)
-    unsigned char secondModifierAnims[0x28];         // 568  src: SHAPE (embedded object: address only); name src: GUESS (medium)
-    unsigned char objectives[0x24];         // 590  src: SHAPE (embedded object: address only); name src: GUESS (low) (field of PlayerCharacter)
-    unsigned char _pad_5B4[0x64];
-    unsigned char randomDoorSpaceMap[0x78];         // 618  src: SHAPE (embedded object: address only); name src: GUESS (low) (field of PlayerCharacter)
-    unsigned short unk690;              // 690
-    unsigned char _pad_692[0x4A];
-    unsigned int stealWarningTimer;  // 6DC  src: GUESS (low) (field of PlayerCharacter)
-    unsigned char _pad_6E0[0x4];
-    unsigned int pickPocketWarningTimer;                // 6E4  src: GUESS (low) (field of PlayerCharacter)
-    unsigned int warnToLeaveTimeStamp;                // 6E8  src: GUESS (low) (field of PlayerCharacter)
-    unsigned char _pad_6EC[0x24];
-    unsigned long long dynamicDOFLastAngle;          // 710  src: GUESS (low) (field of PlayerCharacter)
-    unsigned long long unk718;          // 718
-    unsigned long long unk720;          // 720
-    unsigned char _pad_728[0x18];
-    unsigned char queuedWeaponAttachs[0xA4];  // 740  src: SHAPE (embedded object: address only); name src: GUESS (low) (field of PlayerCharacter)
-    unsigned char _pad_7E4[0x8];
-    unsigned int firstActionTime;                // 7EC  src: GUESS (low)
-    unsigned int firstActionRef;                // 7F0  src: GUESS (low)
-    unsigned int firstActionType;                // 7F4  src: GUESS (low)
-    unsigned int secondActionTime;                // 7F8  src: GUESS (low)
-    unsigned int secondActionRef;                // 7FC  src: GUESS (low)
-    unsigned int secondActionType;                // 800  src: GUESS (low)
-    unsigned int thirdActionTime;                // 804  src: GUESS (low)
-    unsigned char _pad_808[0x8];
-    unsigned int unk810;  // 810
-    unsigned char _pad_814[0x8];
-    unsigned int unk81C;  // 81C
-    unsigned char _pad_820[0x8];
-    unsigned int unk828;  // 828
-    unsigned char _pad_82C[0x8];
-    unsigned int unk834;  // 834
-    unsigned char _pad_838[0x8];
-    unsigned int unk840;  // 840
-    unsigned char _pad_844[0x8];
-    unsigned int unk84C;  // 84C
-    unsigned char _pad_850[0x8];
-    unsigned int unk858;  // 858
-    unsigned char _pad_85C[0x8];
-    unsigned int unk864;  // 864
-    unsigned char _pad_868[0x8];
-    unsigned int unk870;  // 870
-    unsigned char _pad_874[0x8];
-    unsigned int unk87C;  // 87C
-    unsigned char _pad_880[0x8];
-    unsigned int unk888;  // 888
-    unsigned char _pad_88C[0x8];
-    unsigned int unk894;  // 894
-    unsigned char _pad_898[0x8];
-    unsigned long long mostRecentAction;          // 8A0  src: GUESS (low) (field of PlayerCharacter)
-    unsigned char grabSpring[0x34];         // 8A8  src: SHAPE (embedded object: address only); name src: GUESS (low) (field of PlayerCharacter)
-    unsigned char _pad_8DC[0x8];
-    unsigned int openCloseActivateTimer;  // 8E4  src: GUESS (low) (field of PlayerCharacter)
-    unsigned char _pad_8E8[0x20];
-    unsigned int eyeHeight;  // 908  src: GUESS (low) (field of PlayerCharacter)
-    unsigned char _pad_90C[0x4];
-    unsigned long long encumberedTimer;          // 910  src: GUESS (low) (field of PlayerCharacter)
-    unsigned long long hoursToSleep;          // 918  src: GUESS (low) (field of PlayerCharacter)
-    unsigned long long valueStolen;          // 920  src: GUESS (low) (field of PlayerCharacter)
-    unsigned long long lightTarget;          // 928  src: GUESS (low) (field of PlayerCharacter)
-    unsigned long long sitHeadingDelta;          // 930  src: GUESS (low) (field of PlayerCharacter)
-    unsigned char _pad_938[0x20];
-    unsigned long long crimeCounts;          // 958  src: GUESS (low) (field of PlayerCharacter)
-    unsigned long long unk960;          // 960
-    unsigned long long unk968;          // 968
-    unsigned char _pad_970[0x48];
-    unsigned long long dropAngleMod;  // 9B8  src: GUESS (low) (field of PlayerCharacter)
-    unsigned char _pad_9C0[0x28];
-    unsigned char actorsToDisplayOnTheHUDArray[0x30];         // 9E8  src: SHAPE (embedded object: address only); name src: GUESS (low) (field of PlayerCharacter)
-    unsigned long long teammateCount;          // A18  src: GUESS (low) (field of PlayerCharacter)
-    unsigned long long yieldTimer;          // A20  src: GUESS (low) (field of PlayerCharacter)
-    unsigned int drawSheatheSafetyTimer;                // A28  src: GUESS (low) (field of PlayerCharacter)
-    unsigned char _pad_A2C[0x4];
-    unsigned char unkA30[0xB0];         // A30  src: SHAPE (embedded object: address only)
-    unsigned int cachedVelocityTimeStamp;                // AE0  src: GUESS (low) (field of PlayerCharacter)
-    unsigned int telekinesisDistance;                // AE4  src: GUESS (low) (field of PlayerCharacter)
-    unsigned int commandTimer;                // AE8  src: GUESS (low) (field of PlayerCharacter)
-    unsigned int sunGazeTimer;                // AEC  src: GUESS (low) (field of PlayerCharacter)
-    unsigned char _pad_AF0[0x20];
-    unsigned short murder;  // B10  src: GUESS (low) (field of PlayerCharacter)
-    unsigned char _pad_B12[0xE];
-    unsigned char tintMasks[0x40];         // B20  src: SHAPE (embedded object: address only); name src: GUESS (low) (field of PlayerCharacter)
-    unsigned char unkB60[0x50];         // B60  src: SHAPE (embedded object: address only)
-    unsigned char bowDrawTimers[0x8];          // BB0  src: SHAPE (embedded object: address only); name src: GUESS (low) (field of PlayerCharacter)
+    unsigned char unkA8[0x10];  // A8
+    void* unkB8;  // B8
+    void* unkC0;  // C0
+    unsigned char unkC8[0x8];  // C8
+    void* unkD0;  // D0
+    void* unkD8;  // D8
+    void* unkE0;  // E0
 };
-static_assert(sizeof(Struct_14073f670_a1) == 0xBB8, "Struct_14073f670_a1 layout");
+static_assert(sizeof(BaseVtables) == 0xE8, "BaseVtables layout");
 }
 
 namespace {
@@ -1962,40 +1857,41 @@ float PlayerCharacter::GetDamage(void** operands /* src: GUESS (low) */) {
 // sub_14073f670: PlayerCharacter constructor
 char* PlayerCharacter::Construct() {
     SKD_FN(14073f670);
-    Struct_14073f670_a1* character = (Struct_14073f670_a1*)this;
-    BaseChar base(((char*)character));
+    BaseVtables* vtables = (BaseVtables*)this;
+    BaseChar base((char*)this);
 
-    new ((char*)&character->sinks) CrimeGroup();
-    new ((char*)&character->unk338) CrimeGroup();
-    new ((char*)&character->unk390) CrimeGroup();
+    // Three event sources, one after the other.
+    new (&this->sinks) CrimeGroup();
+    new (&this->__vftable_BSTEventSource_) CrimeGroup();
+    new (&this->__vftable_BSTEventSource__390) CrimeGroup();
 
-    character->vtbl = vtbl_1419296c0;
-    character->unk20 = vtbl_14192a040;
-    character->unk30 = vtbl_14192a058;
-    character->unk38 = vtbl_14192a070;
-    character->unkA0 = vtbl_14192a110;
-    character->unkB8 = vtbl_14192a178;
-    character->unkC0 = vtbl_14192a1c8;
-    character->unkD0 = vtbl_14192a280;
-    character->unkD8 = vtbl_14192a298;
-    character->unkE0 = vtbl_14192a2b0;
-    character->unk2B8 = vtbl_14192a2c8;
-    character->unk2C0 = vtbl_14192a2e0;
-    character->unk2C8 = vtbl_14192a2f8;
-    character->unk2D0 = vtbl_14192a310;
-    character->unk2D8 = vtbl_14192a328;
+    vtables->vtbl = vtbl_1419296c0;
+    vtables->unk20 = vtbl_14192a040;
+    vtables->unk30 = vtbl_14192a058;
+    vtables->unk38 = vtbl_14192a070;
+    vtables->unkA0 = vtbl_14192a110;
+    vtables->unkB8 = vtbl_14192a178;
+    vtables->unkC0 = vtbl_14192a1c8;
+    vtables->unkD0 = vtbl_14192a280;
+    vtables->unkD8 = vtbl_14192a298;
+    vtables->unkE0 = vtbl_14192a2b0;
+    this->__vftable_BSTEventSink__2B8 = vtbl_14192a2c8;
+    this->__vftable_BSTEventSink__2C0 = vtbl_14192a2e0;
+    this->__vftable_BSTEventSink__2C8 = vtbl_14192a2f8;
+    this->__vftable_BSTEventSink__2D0 = vtbl_14192a310;
+    this->__vftable_BSTEventSink__2D8 = vtbl_14192a328;
 
-    character->questTargetsLock = 0;
-    *(uint64_t*)&((PlayerCharacter*)character)->crimeGoldMap.capacity = 0;
+    *(uint64_t*)&this->questTargetsLock = 0;
+    *(uint64_t*)&this->crimeGoldMap.capacity = 0;
     this->crimeGoldMap.good = 0;
     this->crimeGoldMap.sentinel = g_PlayerCharacter_ctor_data_5;
     this->crimeGoldMap.entries = nullptr;
-    *(uint64_t*)&((PlayerCharacter*)character)->stolenItemValueMap.capacity = 0;
+    *(uint64_t*)&this->stolenItemValueMap.capacity = 0;
     this->stolenItemValueMap.good = 0;
     this->stolenItemValueMap.sentinel = g_PlayerCharacter_ctor_data_4;
     this->stolenItemValueMap.entries = nullptr;
     this->commandWaitMarker = 0;
-    *(uint64_t*)&((PlayerCharacter*)character)->factionOwnerFriendsMap.capacity = 0;
+    *(uint64_t*)&this->factionOwnerFriendsMap.capacity = 0;
     this->factionOwnerFriendsMap.good = 0;
     this->factionOwnerFriendsMap.sentinel = g_PlayerCharacter_ctor_data_3;
     this->factionOwnerFriendsMap.entries = nullptr;
@@ -2007,30 +1903,31 @@ char* PlayerCharacter::Construct() {
     this->bulletAutoAim.y = g_HighProcessData_ctor_float;
     this->bulletAutoAim.z = g_HighProcessData_ctor_float_2;
 
-    character->cachedVelocity = 0;
-    character->unk4A8 = 0;
+    this->cachedVelocity.x = 0;
+    this->cachedVelocity.y = 0;
+    this->cachedVelocity.z = 0;
     this->unusedNote = nullptr;
     this->unusedNote2 = nullptr;
 
-    new ((char*)&character->addedPerks) BSTArr();
-    new ((char*)&character->perks) BSTArr();
-    new ((char*)&character->standingStonePerks) BSTArr();
-    new ((char*)&character->currentMapMarkers) BSTArr();
-    new ((char*)&character->velocityArray) BSTArr();
-    new ((char*)&character->runesCast) BSTArr();
-    new ((char*)&character->firstModifierAnims) BSTArr();
-    new ((char*)&character->secondModifierAnims) BSTArr();
+    new (&this->addedPerks) BSTArr();
+    new (&this->perks) BSTArr();
+    new (&this->standingStonePerks) BSTArr();
+    new (&this->currentMapMarkers) BSTArr();
+    new (&this->velocityArray) BSTArr();
+    new (&this->runesCast) BSTArr();
+    new (&this->imageSpaceModifierAnims1) BSTArr();
+    new (&this->imageSpaceModifierAnims2) BSTArr();
 
     this->questLog.item = nullptr;
     this->questLog.next = nullptr;
 
-    new ((char*)&character->objectives) BSTArr();
+    new (&this->objectives) BSTArr();
 
-    *(uint64_t*)&((PlayerCharacter*)character)->questTargets.capacity = 0;
+    *(uint64_t*)&this->questTargets.capacity = 0;
     this->questTargets.good = 0;
     this->questTargets.sentinel = g_PlayerCharacter_ctor_data_2;
     this->questTargets.entries = nullptr;
-    *(uint64_t*)&((PlayerCharacter*)character)->currentSayOnceInfosMap.capacity = 0;
+    *(uint64_t*)&this->currentSayOnceInfosMap.capacity = 0;
     this->currentSayOnceInfosMap.good = 0;
     this->currentSayOnceInfosMap.sentinel = g_PlayerCharacter_ctor_data;
     this->currentSayOnceInfosMap.entries = nullptr;
@@ -2038,7 +1935,7 @@ char* PlayerCharacter::Construct() {
     this->droppedRefList.next = nullptr;
 
     {
-        Struct_14073f670_map* map = (Struct_14073f670_map*)&character->randomDoorSpaceMap;
+        Struct_14073f670_map* map = (Struct_14073f670_map*)&this->randomDoorSpaceMap;
         map->vtbl = vtbl_141929640;
         map->bucketCount = 0x25;
         map->entryCount = 0;
@@ -2064,7 +1961,8 @@ char* PlayerCharacter::Construct() {
     this->queuedTargetLoc.arrivalFuncData = 0;
     this->queuedTargetLoc.furnitureRef = BSUntypedPointerHandle_16_10_hNull;
     this->queuedTargetLoc.fastTravelMarker = BSUntypedPointerHandle_16_10_hNull;
-    character->unk690 = 0x100;
+    this->queuedTargetLoc.resetWeather = false;
+    this->queuedTargetLoc.allowAutoSave = true;
     *(uint8_t*)&this->queuedTargetLoc.isValid = 1;
     this->unusedSound.soundID = 0xFFFFFFFF;
     *(uint8_t*)&this->unusedSound.assumeSuccess = 0;
@@ -2076,76 +1974,47 @@ char* PlayerCharacter::Construct() {
     *(uint8_t*)&this->shoutFailureSound.assumeSuccess = 0;
     this->shoutFailureSound.state = 0;
     this->closestConversation = nullptr;
-    character->warnToLeaveTimeStamp = 0xFF7FFFFF;
-    character->dynamicDOFLastAngle = 0;
-    character->unk718 = 0;
-    character->unk720 = 0;
+    *(uint32_t*)&this->warnToLeaveTimeStamp = 0xFF7FFFFF;
+    this->dynamicDOFLastAngle.x = 0;
+    this->dynamicDOFLastAngle.y = 0;
+    this->dynamicDOFLastAngle.z = 0;
+    this->dynamicDOFLastPosition.x = 0;
+    this->dynamicDOFLastPosition.y = 0;
+    this->dynamicDOFLastPosition.z = 0;
     this->currentPrisonFaction = nullptr;
     this->jailSentence = 0;
     this->cellAttachedModel = nullptr;
-    *(uint64_t*)&((PlayerCharacter*)character)->mapMarkerIterator = 0;
+    this->mapMarkerIterator = 0;
+    this->forceActivateRef = 0;
 
-    character->firstActionTime = 0xBF800000;
-    character->firstActionRef = BSUntypedPointerHandle_16_10_hNull;
-    character->firstActionType = 0x10;
-    character->secondActionTime = 0xBF800000;
-    character->secondActionRef = BSUntypedPointerHandle_16_10_hNull;
-    character->secondActionType = 0x10;
-    character->thirdActionTime = 0xBF800000;
-    this->playerActionObjects[2].refObj = BSUntypedPointerHandle_16_10_hNull;
-    this->playerActionObjects[2].next = 0x10;
-    character->unk810 = 0xBF800000;
-    this->playerActionObjects[3].refObj = BSUntypedPointerHandle_16_10_hNull;
-    this->playerActionObjects[3].next = 0x10;
-    character->unk81C = 0xBF800000;
-    this->playerActionObjects[4].refObj = BSUntypedPointerHandle_16_10_hNull;
-    this->playerActionObjects[4].next = 0x10;
-    character->unk828 = 0xBF800000;
-    this->playerActionObjects[5].refObj = BSUntypedPointerHandle_16_10_hNull;
-    this->playerActionObjects[5].next = 0x10;
-    character->unk834 = 0xBF800000;
-    this->playerActionObjects[6].refObj = BSUntypedPointerHandle_16_10_hNull;
-    this->playerActionObjects[6].next = 0x10;
-    character->unk840 = 0xBF800000;
-    this->playerActionObjects[7].refObj = BSUntypedPointerHandle_16_10_hNull;
-    this->playerActionObjects[7].next = 0x10;
-    character->unk84C = 0xBF800000;
-    this->playerActionObjects[8].refObj = BSUntypedPointerHandle_16_10_hNull;
-    this->playerActionObjects[8].next = 0x10;
-    character->unk858 = 0xBF800000;
-    this->playerActionObjects[9].refObj = BSUntypedPointerHandle_16_10_hNull;
-    this->playerActionObjects[9].next = 0x10;
-    character->unk864 = 0xBF800000;
-    this->playerActionObjects[10].refObj = BSUntypedPointerHandle_16_10_hNull;
-    this->playerActionObjects[10].next = 0x10;
-    character->unk870 = 0xBF800000;
-    this->playerActionObjects[11].refObj = BSUntypedPointerHandle_16_10_hNull;
-    this->playerActionObjects[11].next = 0x10;
-    character->unk87C = 0xBF800000;
-    this->playerActionObjects[12].refObj = BSUntypedPointerHandle_16_10_hNull;
-    this->playerActionObjects[12].next = 0x10;
-    character->unk888 = 0xBF800000;
-    this->playerActionObjects[13].refObj = BSUntypedPointerHandle_16_10_hNull;
-    this->playerActionObjects[13].next = 0x10;
-    character->unk894 = 0xBF800000;
-    this->playerActionObjects[14].refObj = BSUntypedPointerHandle_16_10_hNull;
-    this->playerActionObjects[14].next = 0x10;
-    character->mostRecentAction = 0xF;
+    for (int i = 0; i < 15; ++i) {
+        this->playerActionObjects[i].timer = -1.0f;
+        this->playerActionObjects[i].refObj = BSUntypedPointerHandle_16_10_hNull;
+        this->playerActionObjects[i].next = 0x10;
+    }
+    this->mostRecentAction = 0xF;
+    this->actorDoingPlayerCommand = 0;
 
-    new ((char*)&character->grabSpring) LockStruct();
+    new (&this->grabSpring) LockStruct();
 
     this->grabbedObject = BSUntypedPointerHandle_16_10_hNull;
-    *(uint64_t*)&((PlayerCharacter*)character)->grabObjectWeight = 0;
-    character->openCloseActivateTimer = 0x40A00000;
+    this->grabObjectWeight = 0;
+    this->grabDistance = 0;
+    this->openCloseActivateTimer = 5.0f;
     this->sleepSeconds = 0;
     this->largeBiped = nullptr;
     this->firstPerson3D = nullptr;
-    character->eyeHeight = 0x42EC0000;
-    character->encumberedTimer = 0;
-    character->hoursToSleep = 0;
-    character->valueStolen = 0;
-    character->lightTarget = 0;
-    character->sitHeadingDelta = 0;
+    this->eyeHeight = 118.0f;
+    this->encumberedTimer = 0;
+    this->powerAttackTimer = 0;
+    this->hoursToSleep = 0;
+    this->amountStolenSold = 0;
+    this->valueStolen = 0;
+    this->lastRiddenMount = 0;
+    this->lightTarget = 0;
+    this->sortActorDistanceTimer = 0;
+    this->sitHeadingDelta = 0;
+    this->playerMapMarker = 0;
     this->skillTrainingsThisLevel = 0;
     this->defaultClass = nullptr;
     this->classBasedOn = 0;
@@ -2159,28 +2028,29 @@ char* PlayerCharacter::Construct() {
     this->targetCycleDirection = 0;
     this->targeted3D = nullptr;
 
-    new ((char*)&character->actorsToDisplayOnTheHUDArray) BSTArr();
+    new (&this->actorsToDisplayOnTheHUDArray) BSTArr();
 
     this->advanceObject = nullptr;
-    character->drawSheatheSafetyTimer = 0xFF7FFFFF;
-    character->cachedVelocityTimeStamp = 0xFF7FFFFF;
-    character->telekinesisDistance = 0;
-    character->sunGazeTimer = 0;
+    *(uint32_t*)&this->drawSheatheSafetyTimer = 0xFF7FFFFF;
+    *(uint32_t*)&this->cachedVelocityTimeStamp = 0xFF7FFFFF;
+    this->telekinesisDistance = 0;
+    this->sunGazeTimer = 0;
     this->sunGazeImageSpaceModifier = nullptr;
     this->advanceSkill = 0xFFFFFFFF;
     this->advanceAction = 0;
     this->grabType = 0;
     this->assumedIdentity = 0;
-    character->murder = 0;
+    this->murder = 0;
+    this->perkCount = 0;
     this->byCharGenFlag = 0;
 
-    new ((char*)&character->tintMasks) B20Struct();
-    new ((char*)&character->unkB60) B20Struct();
+    new (&this->tintMasks) B20Struct();
+    new (&this->unkB60) B20Struct();
 
     this->currentAlchemyEffect = 0;
     this->temperingItem = nullptr;
 
-    new ((char*)&character->bowDrawTimers) LockStruct();
+    new (&this->bowDrawTimers) LockStruct();
 
     this->preTransformationData = nullptr;
     *(uint8_t*)&this->playerFlags.escaping &= 0x5C;
@@ -2190,15 +2060,15 @@ char* PlayerCharacter::Construct() {
     *(uint8_t*)&this->playerFlags.goToJailQueued = 4;
     *(uint8_t*)&this->playerFlags.dragonRideTargetLocked &= 0xE0;
 
-    sub_14076f700((char*)character);
-    TESForm_SetInitialized((char*)character, nullptr);
+    sub_14076f700((char*)this);
+    TESForm_SetInitialized((char*)this, nullptr);
 
     char* helper = PlayerCamera_pInstance;  // src: GUESS (low) (cached global, lazily created)
     if (!helper) {
         helper = sub_1408f79f0(g_PlayerCamera);
         PlayerCamera_pInstance = helper;
     }
-    PlayerCamera_SetCameraTarget(helper, (long long)character);
+    PlayerCamera_SetCameraTarget(helper, (long long)this);
 
     if (!ViewCaster_pInstance) {
         ViewCaster_pInstance = sub_140409c30(BSTSingletonSDMOpStaticBuffer_ViewCaster_QBuffer_cBuffer);
@@ -2209,38 +2079,36 @@ char* PlayerCharacter::Construct() {
     unsigned out3;
 
     ProcessLists* processTable = ProcessLists_pInstance;
-    unsigned int idx1 = Actor_GetCurrentProcessType((Actor*)character);
-    unsigned* actorHandle = Actor_GetActorHandle((char*)character, &out1);
+    unsigned int idx1 = Actor_GetCurrentProcessType((Actor*)this);
+    unsigned* actorHandle = Actor_GetActorHandle((char*)this, &out1);
     processTable->RemoveReference(actorHandle, idx1);
 
     AIProcess_MoveToHigh(this->currentProcess);
 
     ProcessLists* processTableAgain = ProcessLists_pInstance;
-    unsigned int idx2 = Actor_GetCurrentProcessType((Actor*)character);
-    unsigned* actorHandleAgain = Actor_GetActorHandle((char*)character, &out2);
+    unsigned int idx2 = Actor_GetCurrentProcessType((Actor*)this);
+    unsigned* actorHandleAgain = Actor_GetActorHandle((char*)this, &out2);
     processTableAgain->RemoveReference(actorHandleAgain, idx2);
 
     CreateRefHandle(&out3, 0);
     this->forceActivateRef = out3;
 
     this->lastPlayingTimeUpdate = GetTickCount();
-    character->crimeCounts = 0;
-    character->unk960 = 0;
-    character->unk968 = 0;
-    this->crimeCounts[6] = 0;
+    for (int i = 0; i < 7; ++i)
+        this->crimeCounts[i] = 0;
     this->characterSeed = (uint32_t)_time64(nullptr);
 
     uint8_t bea = *(uint8_t*)&this->playerFlags.aiControlledFromPos & 0xFD;
     *(uint8_t*)&this->playerFlags.aiControlledFromPos = bea;
     bool isAvoidanceDisabled = (bea & 0x0E) == 0;
-    ((Actor*)character)->SetAvoidanceDisabled(isAvoidanceDisabled);
+    this->SetAvoidanceDisabled(isAvoidanceDisabled);
 
     uint8_t bea2 = *(uint8_t*)&this->playerFlags.aiControlledFromPos;
     *(uint8_t*)&this->playerFlags.aiControlledFromPos = bea2 & 0xFB;
     bool isAvoidanceOff = !(bea2 & 2) && !(bea2 & 8);
-    ((Actor*)character)->SetAvoidanceDisabled(isAvoidanceOff);
+    this->SetAvoidanceDisabled(isAvoidanceOff);
 
-    sub_140778cb0((char*)character);
+    sub_140778cb0((char*)this);
 
     this->difficulty = iDifficulty_GamePlay;
     *(uint8_t*)&this->playerFlags.aiControlledFromPos &= 0x1F;
@@ -2271,17 +2139,18 @@ char* PlayerCharacter::Construct() {
     this->droppedRefList.item = 0;
     *(uint8_t*)&this->playerFlags.attemptedYieldInCurrentCombat &= 0xF3;
     fSortActorDistanceListTimer = 0.0f;
-    character->dropAngleMod = 0;
+    this->dropAngleMod = 0;
+    this->lastDropAngleMod = 0;
     this->formFlags |= 0x400;
 
     sub_1407274a0((char*)this->currentProcess, nullptr);
-    Actor_CreateActorMover((char*)character);
+    Actor_CreateActorMover((char*)this);
 
     this->numberofStealWarnings = 0;
-    character->stealWarningTimer = 0xBF800000;
+    this->stealWarningTimer = -1.0f;
     this->numberofPickpocketWarnings = 0;
-    character->pickPocketWarningTimer = 0xBF800000;
-    character->warnToLeaveTimeStamp = 0xFF7FFFFF;
+    this->pickPocketWarningTimer = -1.0f;
+    *(uint32_t*)&this->warnToLeaveTimeStamp = 0xFF7FFFFF;
     this->ironsightsDOFInstance = nullptr;
     this->vatsDOFInstance = nullptr;
     this->dynamicDOFInstance = nullptr;
@@ -2291,8 +2160,8 @@ char* PlayerCharacter::Construct() {
         want1 == this->imageSpaceModifierAnims1.size ||
         want1 <= this->imageSpaceModifierAnims1.capacity ||
         (this->imageSpaceModifierAnims1.capacity
-             ? sub_140ce0d50((void**)&character->firstModifierAnims, want1, this->imageSpaceModifierAnims1.size, 0, 0, 8)
-             : BSTArrayHeapAllocator_Allocate((void**)&character->firstModifierAnims, want1, 8))) {
+             ? sub_140ce0d50((void**)&this->imageSpaceModifierAnims1, want1, this->imageSpaceModifierAnims1.size, 0, 0, 8)
+             : BSTArrayHeapAllocator_Allocate((void**)&this->imageSpaceModifierAnims1, want1, 8))) {
         this->imageSpaceModifierAnims1.size = want1;
     }
 
@@ -2301,8 +2170,8 @@ char* PlayerCharacter::Construct() {
         want2 == this->imageSpaceModifierAnims2.size ||
         want2 <= this->imageSpaceModifierAnims2.capacity ||
         (this->imageSpaceModifierAnims2.capacity
-             ? sub_140ce0d50((void**)&character->secondModifierAnims, want2, this->imageSpaceModifierAnims2.size, 0, 0, 8)
-             : BSTArrayHeapAllocator_Allocate((void**)&character->secondModifierAnims, want2, 8))) {
+             ? sub_140ce0d50((void**)&this->imageSpaceModifierAnims2, want2, this->imageSpaceModifierAnims2.size, 0, 0, 8)
+             : BSTArrayHeapAllocator_Allocate((void**)&this->imageSpaceModifierAnims2, want2, 8))) {
         this->imageSpaceModifierAnims2.size = want2;
     }
 
@@ -2313,16 +2182,18 @@ char* PlayerCharacter::Construct() {
 
     *(uint8_t*)&this->playerFlags.greetingPlayer &= ~2u;
     *(uint8_t*)&this->queuedTargetLoc.isValid = 0;
-    memset(&character->queuedWeaponAttachs, 0, 0xA0);
+    memset(this->queuedWeaponAttachs, 0, sizeof(this->queuedWeaponAttachs));
     this->combatGroup = nullptr;
-    character->teammateCount = 0;
+    this->teammateCount = 0;
+    this->combatTimer = 0;
     *(uint8_t*)&this->playerFlags.attemptedYieldInCurrentCombat &= ~0x20u;
     this->attackingCombatantCount = 0;
-    character->yieldTimer = 0;
+    this->yieldTimer = 0;
+    this->chaseTimer = 0;
 
-    TESObjectREFR_SetEncounterZone((char*)character, BGSEncounterZone_pNoZone);
+    TESObjectREFR_SetEncounterZone((char*)this, BGSEncounterZone_pNoZone);
 
-    memset(&character->unkA30, 0, 0xA0);
+    memset(this->unkA30, 0, sizeof(this->unkA30));
     this->aiConversationRunning = nullptr;
     *(uint8_t*)&this->playerFlags.escaping &= ~0x10u;
     this->vampireFeedDetection = 0;
@@ -2350,9 +2221,9 @@ char* PlayerCharacter::Construct() {
     Struct_14073b010* memBlock2 = (Struct_14073b010*)MemoryManager_Allocate_size_align_aligned(&MemoryManager_Instance_cbuffer, 8, 0, false);  // src: GUESS (low) (raw allocation for 8-byte object)
     *(void**)&this->skills = memBlock2 ? sub_14073b010(memBlock2) : nullptr;
 
-    BSTEventSource_MenuOpenCloseEvent_RegisterSink(UI_pInstance + 8, &character->unk2B8);
-    BSTEventSource_RegisterSink(UI_pInstance + 0x60, (long long)&character->unk2C0);
-    sub_140771060((char*)&ControlMap_pInstance->sinks, &character->unk2C8);
+    BSTEventSource_MenuOpenCloseEvent_RegisterSink(UI_pInstance + 8, &this->__vftable_BSTEventSink__2B8);
+    BSTEventSource_RegisterSink(UI_pInstance + 0x60, (long long)&this->__vftable_BSTEventSink__2C0);
+    sub_140771060((char*)&ControlMap_pInstance->sinks, &this->__vftable_BSTEventSink__2C8);
 
     this->actorDoingPlayerCommand = BSUntypedPointerHandle_16_10_hNull;
     this->animationObjectAction = 0x40;
@@ -2363,15 +2234,15 @@ char* PlayerCharacter::Construct() {
     this->lastRiddenMount = BSUntypedPointerHandle_16_10_hNull;
     this->lightTarget = BSUntypedPointerHandle_16_10_hNull;
     this->resistArrestCrime = nullptr;
-    character->commandTimer = 0;
+    this->commandTimer = 0;
     this->commandWaitMarker = BSUntypedPointerHandle_16_10_hNull;
     this->boolFlags |= 0x2000;
 
     Struct_14073f670_singletonHelper* singletonHelper = (Struct_14073f670_singletonHelper*)ScriptEventSourceHolder::GetSingleton();  // src: GUESS (medium) (ScriptEventSourceHolder singleton)
-    sub_140770ee0((char*)&singletonHelper->unkF20, (long long)&character->unk2D0);
+    sub_140770ee0((char*)&singletonHelper->unkF20, (long long)&this->__vftable_BSTEventSink__2D0);
 
-    TESObjectREFR_pPlayerRefr = character;
-    return (char*)character;
+    TESObjectREFR_pPlayerRefr = this;
+    return (char*)this;
 }
 
 // sub_140742410  name: PlayerCharacter::InitiateVampireFeedPackage  // src: COMMONLIB (vtable slot 0xc0: void InitiateVampireFeedPackage(Actor* a_arg1, TESObjectREFR* a_arg2) override)

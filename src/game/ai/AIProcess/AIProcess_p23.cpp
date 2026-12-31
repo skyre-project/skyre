@@ -14,6 +14,7 @@
 #include "types/BGSKeyword.h"
 #include "types/TESObjectWEAP.h"
 #include "types/BGSEquipSlot.h"
+#include "types/BGSLoadFormBuffer.h"
 #include "types/BGSLoadGameBuffer.h"
 #include "types/TESForm.h"
 #include "types/NiAVObject.h"
@@ -28,25 +29,6 @@
 #include "types/_nested.h"
 
 namespace {
-// Struct_1406f9370_buf_2: the part of an object this function uses; src: SHAPE (a view, class not known)
-struct Struct_1406f9370_buf_2 {
-    unsigned char _pad_0[0x28];
-    unsigned char formData[0x8];  // 28  src: SHAPE (embedded object: address only); name src: GUESS (medium)
-};
-static_assert(sizeof(Struct_1406f9370_buf_2) == 0x30, "Struct_1406f9370_buf_2 layout");
-}
-
-namespace {
-// Struct_1406f9370_cb_2: the part of an object this function uses; src: SHAPE (a view, class not known)
-struct Struct_1406f9370_cb_2 {
-    unsigned char _pad_0[0x28];
-    void* animEvent;                        // 28  src: GUESS (low)
-    void* targetAnimEvent;                        // 30  src: GUESS (low)
-};
-static_assert(sizeof(Struct_1406f9370_cb_2) == 0x38, "Struct_1406f9370_cb_2 layout");
-}
-
-namespace {
 // Struct_1406f9370_refOut: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_1406f9370_refOut {
     unsigned char _pad_0[0x20];
@@ -56,161 +38,82 @@ static_assert(sizeof(Struct_1406f9370_refOut) == 0x28, "Struct_1406f9370_refOut 
 }
 
 namespace {
-// Struct_1406f9370_u08: a record only this function uses, as far as it is known; src: SHAPE (class not known)
-struct Struct_1406f9370_u08 {
-    unsigned char _pad_0[0x28];
-    int refCount;  // 28  src: GUESS (medium)
+// HighProcessParts: fields that types/HighProcessData.h has as parts of wider ones
+struct HighProcessParts {
+    unsigned char unk000[0x2AC];  // 000
+    float procedureEvalTimer;     // 2AC  src: FO4_PDB (confidence: medium) HighProcessData::fProcedureEvalTimer
+    unsigned char unk2B0[0x10];   // 2B0
+    float delayTimer;             // 2C0  src: FO4_PDB (confidence: medium) HighProcessData::fDelayTimer
+    float distanceMoved;          // 2C4  src: FO4_PDB (confidence: medium) HighProcessData::fDistanceMoved
+    float turnTime;               // 2C8  src: FO4_PDB (confidence: medium) HighProcessData::fTurnTime
+    float evaluateAcquireTimer;   // 2CC  src: FO4_PDB (confidence: medium) HighProcessData::fEvaluateAcquireTimer
+    unsigned char unk2D0[0xA];    // 2D0
+    uint16_t unk2DA;              // 2DA
+    unsigned char unk2DC[0x11C];  // 2DC
+    uint16_t replacedItemTypes[2];  // 3F8  src: GUESS (high) (one for each hand)
+    unsigned char unk3FC[0x4C];   // 3FC
+    uint16_t procedureUseCount;   // 448  src: GUESS (medium)
+    uint16_t unk44A[2];           // 44A
+    char lastTurnDir;             // 44E  src: FO4_PDB (confidence: medium) HighProcessData::cLastTurnDir
+    char lastTurn;                // 44F  src: FO4_PDB (confidence: medium) HighProcessData::cLastTurn
 };
-static_assert(sizeof(Struct_1406f9370_u08) == 0x2C, "Struct_1406f9370_u08 layout");
-}
+static_assert(offsetof(HighProcessParts, procedureEvalTimer) == offsetof(HighProcessData, actionDelayTimer) + 4, "HighProcessParts layout");
+static_assert(offsetof(HighProcessParts, delayTimer) == offsetof(HighProcessData, unk2C0), "HighProcessParts layout");
+static_assert(offsetof(HighProcessParts, replacedItemTypes) == offsetof(HighProcessData, replacedItemTypes), "HighProcessParts layout");
+static_assert(offsetof(HighProcessParts, lastTurn) + 1 == offsetof(HighProcessData, processGreetSayTo), "HighProcessParts layout");
 
-namespace {
-// Struct_1406f9370_u10: a record only this function uses, as far as it is known; src: SHAPE (class not known)
-struct Struct_1406f9370_u10 {
-    unsigned char _pad_0[0x28];
-    int refCount;  // 28  src: GUESS (medium)
+struct SavedDetectionEvent {
+    int soundLevel;         // 00  src: GUESS (low)
+    float x, y, z;          // 04  src: GUESS (medium) (starts as the zero point)
+    unsigned timeStamp;     // 10  src: GUESS (high) (an AITimeStamp; at first the lowest float)
+    unsigned objectHandle;  // 14  src: GUESS (medium)
 };
-static_assert(sizeof(Struct_1406f9370_u10) == 0x2C, "Struct_1406f9370_u10 layout");
-}
+static_assert(sizeof(SavedDetectionEvent) == 0x18, "SavedDetectionEvent layout");
 
-namespace {
-// Struct_1406f9370_data_el: the part of an object this function uses; src: SHAPE (a view, class not known)
-struct Struct_1406f9370_data_el {
-    unsigned char animationSet[0x8];  // 00  src: SHAPE (embedded object: address only); name src: GUESS (low)
-    unsigned char _pad_8[0x18];
+struct QueuedDialogueType {
+    unsigned type;     // 00  src: FO4_PDB (QueuedDialogueType::eType)
+    unsigned subtype;  // 04  src: FO4_PDB (QueuedDialogueType::eSubtype)
+    void* topic;       // 08  src: FO4_PDB (QueuedDialogueType::pTopic)
+    void* topicInfo;   // 10  src: FO4_PDB (QueuedDialogueType::pInfo)
 };
-static_assert(sizeof(Struct_1406f9370_data_el) == 0x20, "Struct_1406f9370_data_el layout");
-}
+static_assert(sizeof(QueuedDialogueType) == 0x18, "QueuedDialogueType layout");
 
-namespace {
-// Struct_1406f9370_middleHigh: the part of an object this function uses; src: SHAPE (a view, class not known)
-struct Struct_1406f9370_middleHigh {
-    unsigned char _pad_0[0x313];
-    unsigned char unk313[0x2];          // 313  src: SHAPE (embedded object: address only)
-    unsigned char unk315[0x3];          // 315  src: SHAPE (embedded object: address only)
+struct KnowledgeEntry {  // the pairs of HighProcessData::knowledgeArray
+    int formID;       // 00  src: COMMONLIB (HighProcessData::knowledgeArray)
+    void* knowledge;  // 08  src: GUESS (medium)
 };
-static_assert(sizeof(Struct_1406f9370_middleHigh) == 0x318, "Struct_1406f9370_middleHigh layout");
-}
+static_assert(sizeof(KnowledgeEntry) == 0x10, "KnowledgeEntry layout");
 
-namespace {
-// Struct_1406f9370_buf: the part of an object this function uses; src: SHAPE (a view, class not known)
-struct Struct_1406f9370_buf {
-    unsigned char _pad_0[0x40];
-    unsigned int changeFlags;  // 40  src: GUESS (medium)
+struct SubGraphHandles {
+    unsigned char handles[0x20];  // 00  src: GUESS (low)
 };
-static_assert(sizeof(Struct_1406f9370_buf) == 0x44, "Struct_1406f9370_buf layout");
-}
 
-namespace {
-// Struct_1406f9370_p8: the part of an object this function uses; src: SHAPE (a view, class not known)
-struct Struct_1406f9370_p8 {
-    unsigned char _pad_0[0xEC];
-    unsigned int hnd;  // EC  src: GUESS (low)
-};
-static_assert(sizeof(Struct_1406f9370_p8) == 0xF0, "Struct_1406f9370_p8 layout");
-}
-
-namespace {
-// Struct_1406f9370_high: the part of an object this function uses; src: SHAPE (a view, class not known)
-struct Struct_1406f9370_high {
-    unsigned char _pad_0[0x2AC];
-    unsigned int unk2AC;  // 2AC
-    unsigned char _pad_2B0[0x14];
-    unsigned char unk2C4[0x8];          // 2C4  src: SHAPE (embedded object: address only)
-    unsigned char unk2CC[0xE];          // 2CC  src: SHAPE (embedded object: address only)
-    unsigned char unk2DA[0x120];        // 2DA  src: SHAPE (embedded object: address only)
-    unsigned char unk3FA[0x50];         // 3FA  src: SHAPE (embedded object: address only)
-    unsigned char unk44A[0x2];          // 44A  src: SHAPE (embedded object: address only)
-    unsigned char unk44C[0x2];          // 44C  src: SHAPE (embedded object: address only)
-    unsigned char unk44E[0x1];          // 44E  src: SHAPE (embedded object: address only)
-    unsigned char unk44F[0x1];          // 44F  src: SHAPE (embedded object: address only)
-};
-static_assert(sizeof(Struct_1406f9370_high) == 0x450, "Struct_1406f9370_high layout");
-}
-
-namespace {
-// Struct_1406f9370_p10_2: the part of an object this function uses; src: SHAPE (a view, class not known)
-struct Struct_1406f9370_p10_2 {
-    unsigned char _pad_0[0x8];
-    void* currentShout;  // 08  src: GUESS (medium)
-    unsigned char _pad_10[0xC8];
-    unsigned int unkD8;  // D8
-    unsigned char _pad_DC[0x4];
-    unsigned int actorHandle;  // E0  src: GUESS (low)
-    unsigned char _pad_E4[0x4];
-    void* magicItem;  // E8  src: GUESS (low)
-    unsigned char _pad_F0[0x8C];
-    unsigned int unk17C;  // 17C
-    unsigned char _pad_180[0xF0];
-    void* topicInfo;  // 270  src: GUESS (medium)
-    unsigned char _pad_278[0xD8];
-    unsigned int unk350;  // 350
-    unsigned char _pad_354[0x4];
-    void* package;                       // 358  src: GUESS (medium)
-    void* dialogueItem;                       // 360  src: GUESS (medium)
-};
-static_assert(sizeof(Struct_1406f9370_p10_2) == 0x368, "Struct_1406f9370_p10_2 layout");
-}
-
-namespace {
-// Struct_1406f9370_mem: the part of an object this function uses; src: SHAPE (a view, passed to methods of CachedValues, field names from there)
-struct Struct_1406f9370_mem {
-    unsigned int cachedRadius;                 // 00
-    float cachedWidth;                        // 04
-    float cachedLength;                        // 08
-    unsigned int cachedForwardLength;                 // 0C
-    unsigned int cachedDPS;                 // 10
-    unsigned int cachedEyeLevel;                 // 14
-};
-static_assert(sizeof(Struct_1406f9370_mem) == 0x18, "Struct_1406f9370_mem layout");
-}
-
-namespace {
-// Struct_1406f9370_elem_2: the part of an object this function uses; src: SHAPE (a view, class not known)
-struct Struct_1406f9370_elem_2 {
-    unsigned char _pad_0[0x4];
-    unsigned char unk04[0x4];  // 04  src: SHAPE (embedded object: address only)
-};
-static_assert(sizeof(Struct_1406f9370_elem_2) == 0x8, "Struct_1406f9370_elem_2 layout");
-}
-
-namespace {
-// Struct_1406f9370_c40: the part of an object this function uses; src: SHAPE (a view, class not known)
-struct Struct_1406f9370_c40 {
-    unsigned char _pad_0[0x130];
-    char* attackDataMap;  // 130  src: GUESS (medium)
-};
-static_assert(sizeof(Struct_1406f9370_c40) == 0x138, "Struct_1406f9370_c40 layout");
-}
-
-namespace {
-// Struct_1406f9370_cb: the part of an object this function uses; src: SHAPE (a view, class not known)
-struct Struct_1406f9370_cb {
-    unsigned char _pad_0[0x8];
+struct AnimationSetCallback {  // IAnimationSetCallbackFunctor, the base of the three callbacks
+    const void* vtable;     // 00
     unsigned int refCount;  // 08  src: GUESS (medium)
-    unsigned char _pad_C[0x4];
-    char* actor;                        // 10  src: GUESS (low)
-    char* actionFirstRef;                        // 18  src: GUESS (low)
-    char* actionSecondRef;                        // 20  src: GUESS (low)
-    unsigned char _pad_28[0x10];
-    unsigned long long unk38;           // 38
-    char* subGraphHandle;                        // 40  src: GUESS (low)
-    int slotIndex;                          // 48  src: GUESS (low)
-    unsigned char _pad_4C[0x4];
-    char* pickNewIdleSlot;  // 50  src: GUESS (low)
 };
-static_assert(sizeof(Struct_1406f9370_cb) == 0x58, "Struct_1406f9370_cb layout");
-}
+struct InstantInteraction : AnimationSetCallback {  // InstantInteractionCallback
+    Actor* actor;     // 10  src: GUESS (medium)
+    void* animEvent;  // 18  src: GUESS (medium)
+};
+static_assert(sizeof(InstantInteraction) == 0x20, "InstantInteraction layout");
+struct RunActionAnimationLoaded : AnimationSetCallback {  // RunActionAnimationLoadedCallback
+    AIProcess* process;               // 10  src: GUESS (high)
+    TESObjectREFR* source;            // 18  src: GUESS (high) (ActionInput::source)
+    TESObjectREFR* target;            // 20  src: GUESS (high) (ActionInput::target)
+    void* animEvent;                  // 28  src: GUESS (high)
+    void* targetAnimEvent;            // 30  src: GUESS (high)
+    void* animObjectIdle;             // 38  src: GUESS (medium)
+    SubGraphHandles* subGraphHandle;  // 40  src: GUESS (low)
+    int actionIndex;                  // 48  src: GUESS (high) (default object of the action)
+    void* pickNewIdle;                // 50  src: GUESS (high) (address of HighProcessData::pickNewIdle)
+};
+static_assert(sizeof(RunActionAnimationLoaded) == 0x58, "RunActionAnimationLoaded layout");
 
-namespace {
-// Struct_1406f9370_p3D8: a record only this function uses, as far as it is known; src: SHAPE (class not known)
-struct Struct_1406f9370_p3D8 {
-    unsigned char _pad_0[0x4];
-    unsigned char position[0xC];           // 04  src: SHAPE (embedded object: address only); name src: GUESS (low)
-    unsigned char timeStamp[0x4];           // 10  src: SHAPE (embedded object: address only); name src: GUESS (medium)
-    unsigned int hnd;                 // 14  src: GUESS (low)
+struct HeldSpinLock {  // BSSpinLock
+    unsigned int owningThread;  // 00  src: COMMONLIB (BSSpinLock::_owningThread)
+    unsigned int lockCount;     // 04  src: COMMONLIB (BSSpinLock::_lockCount)
 };
-static_assert(sizeof(Struct_1406f9370_p3D8) == 0x18, "Struct_1406f9370_p3D8 layout");
 }
 
 // Opaque_1406f9370_mgr: an object the code only passes on; src: SHAPE (class not known)
@@ -219,31 +122,6 @@ struct Opaque_1406f9370_mgr;
 // Opaque_1406f9370_refObj: an object the code only passes on; src: SHAPE (class not known)
 struct Opaque_1406f9370_refObj;
 
-namespace {
-// Struct_1406f9370_lockGuard: a record only this function uses, as far as it is known; src: SHAPE (class not known)
-struct Struct_1406f9370_lockGuard {
-    unsigned int owningThread;                 // 00  src: GUESS (medium)
-    unsigned int lockCount;                 // 04  src: GUESS (medium)
-};
-static_assert(sizeof(Struct_1406f9370_lockGuard) == 0x8, "Struct_1406f9370_lockGuard layout");
-}
-namespace {
-// Struct_1406f9370_slot: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
-struct Struct_1406f9370_slot {
-    unsigned char _pad_0[0x8];
-    void* knowledge;  // 08  src: GUESS (medium)
-};
-static_assert(sizeof(Struct_1406f9370_slot) == 0x10, "Struct_1406f9370_slot layout");
-}
-namespace {
-// Struct_1406f9370_elem: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
-struct Struct_1406f9370_elem {
-    void* unk00;                        // 00
-    void* topic;                        // 08  src: GUESS (medium)
-    void* topicInfo;                        // 10  src: GUESS (medium)
-};
-static_assert(sizeof(Struct_1406f9370_elem) == 0x18, "Struct_1406f9370_elem layout");
-}
 struct TESObjectREFR;
 struct ActionInput;
 struct Obj;
@@ -253,10 +131,10 @@ struct BGSLoadGameBuffer;
 struct AIProcess;
 struct Actor;
 extern "C" __declspec(thread) unsigned tls_memContext;
-extern "C" char vtbl_1418058c0[];
-extern "C" char vtbl_1418058f8[];
-extern "C" char vtbl_1419215a0[];
-extern "C" char vtbl_141921640[];
+extern "C" char DAT_1418058c0[];
+extern "C" char DAT_1418058f8[];
+extern "C" char DAT_1419215a0[];
+extern "C" char DAT_141921640[];
 extern "C" float DAT_1420a9aa0;
 extern "C" char desc_1420db9f8[];
 extern "C" char desc_1420dba60[];
@@ -333,20 +211,25 @@ extern "C" void* RTDynamicCast_a97da(void* inptr, long vfDelta, void* srcType, v
 extern "C" void BSTArray_QuickSortByKey16(void* arr, void* cmp, unsigned int lo, unsigned int hi);  // 14071a980
 namespace {
 
+// ActionDataStack: a TESActionData, that is an ActionInput, an ActionOutput and flags
 struct ActionDataStack {
-    void* vftable;
-    Struct_1406f9370_u08* unk08;
-    Struct_1406f9370_u10* unk10;
-    char* unk18;
-    char* unk20;
-    char* str28;
-    char* str30;
-    char pad38[0x10];
-    uint64_t unk48;
-    uint64_t unk50;
-    int unk58;
-    int pad5C;
+    void* vftable;           // 00
+    TESObjectREFR* source;   // 08  src: COMMONLIB (ActionInput::source)
+    TESObjectREFR* target;   // 10  src: COMMONLIB (ActionInput::target)
+    void* action;            // 18  src: COMMONLIB (ActionInput::action)
+    char* unk20;             // 20
+    char* animEvent;         // 28  src: FO4_PDB (ActionOutput::AnimEvent)
+    char* targetAnimEvent;   // 30  src: FO4_PDB (ActionOutput::TargetAnimEvent)
+    int result;              // 38  src: FO4_PDB (ActionOutput::iResult)
+    void* sequence;          // 40  src: FO4_PDB (ActionOutput::pSequence)
+    void* animObjectIdle;    // 48  src: FO4_PDB (ActionOutput::pAnimObjIdle)
+    unsigned sequenceIndex;  // 50  src: FO4_PDB (ActionOutput::uiSequenceIndex)
+    int unk54;               // 54
+    int flags;               // 58  src: FO4_PDB (BGSActionData::uiFlags)
 };
+static_assert(sizeof(ActionDataStack) == 0x60, "ActionDataStack layout");
+
+constexpr unsigned kLowestFloat = 0xFF7FFFFFu;  // -FLT_MAX
 
 __forceinline void* MMAlloc(size_t size) {
     if (MemoryManager_Instance_uiinitFence != 2)
@@ -369,7 +252,7 @@ __forceinline unsigned char GetBufVersion(BGSLoadGameBuffer* buf) {
 // Promoted from decomp/drafts/fk01 (2026-11-10 actorload).
 void AIProcess::LoadGame(Actor* actor /* src: GUESS (medium) */, BGSLoadGameBuffer* loadBuffer /* src: GUESS (medium) */) {
     SKD_FN(1406f9370);
-    Struct_1406f9370_buf* buf = (Struct_1406f9370_buf*)loadBuffer;
+    BGSLoadFormBuffer* formBuffer = (BGSLoadFormBuffer*)loadBuffer;
 
     unsigned oldTag0 = tls_memContext;
     tls_memContext = 0x72;
@@ -477,7 +360,7 @@ void AIProcess::LoadGame(Actor* actor /* src: GUESS (medium) */, BGSLoadGameBuff
     unsigned oldTag1 = tls_memContext;
     tls_memContext = 0x71;
 
-    Actor* unkCtx1 = BGSLoadFormData_GetActor((char*)((Struct_1406f9370_buf_2*)buf)->formData);
+    Actor* loadedActor = BGSLoadFormData_GetActor((char*)&formBuffer->formID);
 
     loadBuffer->LoadDataEndian(&this->middleHigh->alphaMult, 4u);
     loadBuffer->LoadDataEndian(&this->middleHigh->scriptRefractPower, 4u);
@@ -486,9 +369,9 @@ void AIProcess::LoadGame(Actor* actor /* src: GUESS (medium) */, BGSLoadGameBuff
     loadBuffer->LoadDataEndian(&this->middleHigh->lastSeenPosition, 0xCu);
     loadBuffer->LoadDataEndian(&this->middleHigh->unk29C, 4u);
     loadBuffer->LoadDataEndian(&this->middleHigh->currentFurnitureMarkerID, 4u);
-    loadBuffer->LoadDataEndian(((Struct_1406f9370_middleHigh*)this->middleHigh)->unk315, 1u);
+    loadBuffer->LoadDataEndian((char*)&this->middleHigh->unk314 + 1, 1u);
     loadBuffer->LoadDataEndian(&this->middleHigh->pickPocketed, 1u);
-    loadBuffer->LoadDataEndian(((Struct_1406f9370_middleHigh*)this->middleHigh)->unk313, 1u);
+    loadBuffer->LoadDataEndian((char*)&this->middleHigh->aimingTarget + 1, 1u);
     loadBuffer->LoadDataEndian(&this->middleHigh->pursueTimer, 4u);
     loadBuffer->LoadDataEndian(&this->middleHigh->summonedCreature, 1u);
     loadBuffer->LoadDataEndian(&this->middleHigh->packageIdleTimer, 4u);
@@ -595,17 +478,17 @@ void AIProcess::LoadGame(Actor* actor /* src: GUESS (medium) */, BGSLoadGameBuff
     ActorPackage_LoadGame((char*)&this->middleHigh->runOncePackage, loadBuffer);
     *((char*)&this->middleHigh->update3DModel) |= 1;
 
-    if ((buf->changeFlags & 0x8000020) != 0) {
-        Opaque_1406f9370_mgr* mgr = (Opaque_1406f9370_mgr*)ExtraDataList_GetInventoryChanges(&unkCtx1->extraList);
+    if ((formBuffer->changeFlags & 0x8000020) != 0) {
+        Opaque_1406f9370_mgr* mgr = (Opaque_1406f9370_mgr*)ExtraDataList_GetInventoryChanges(&loadedActor->extraList);
         if (mgr) {
             long long* item1 = InventoryChanges_GetWornItem((long long*)mgr, 0x20, 0, 0, 0);
-            NiAVObject* actorRoot = unkCtx1->Get3D2();
+            NiAVObject* actorRoot = loadedActor->Get3D2();
             AIProcess_SetCurrentWeapon((long long)this, item1, false, (Obj*)actorRoot);
             void** rightHandItem = ((void**)this->middleHigh->rightHand);
             if (rightHandItem) {
                 TESObjectWEAP* weaponA = (TESObjectWEAP*)(*rightHandItem);  // src: GUESS (confidence: low)
-                unkCtx1->AttachWeapon(weaponA, false);
-                unkCtx1->ReloadWeapon(weaponA);
+                loadedActor->AttachWeapon(weaponA, false);
+                loadedActor->ReloadWeapon(weaponA);
                 char* bothHandsEntry = ((char*)this->middleHigh->bothHands);
                 if (bothHandsEntry)
                     InventoryEntryData_SetCountDelta(bothHandsEntry, var48);
@@ -613,13 +496,13 @@ void AIProcess::LoadGame(Actor* actor /* src: GUESS (medium) */, BGSLoadGameBuff
 
             Struct_1406f9370* item2 = (Struct_1406f9370*)InventoryChanges_GetWornItem((long long*)mgr, 0x20, 0, 0, 1);
             if (item2 && item2->unk00 && *(unsigned char*)((long long)item2->unk00 + 0x1A) == 0x29) {
-                NiAVObject* actorRootAgain = unkCtx1->Get3D2();
+                NiAVObject* actorRootAgain = loadedActor->Get3D2();
                 AIProcess_SetCurrentWeapon((long long)this, (long long*)item2, true, (Obj*)actorRootAgain);
                 void** leftHandItem = ((void**)this->middleHigh->leftHand);
                 if (leftHandItem) {
                     TESObjectWEAP* weaponB = (TESObjectWEAP*)(*leftHandItem);  // src: GUESS (confidence: low)
-                    unkCtx1->AttachWeapon(weaponB, true);
-                    unkCtx1->ReloadWeapon(weaponB);
+                    loadedActor->AttachWeapon(weaponB, true);
+                    loadedActor->ReloadWeapon(weaponB);
                     char* bothHandsEntry = ((char*)this->middleHigh->bothHands);
                     if (bothHandsEntry)
                         InventoryEntryData_SetCountDelta(bothHandsEntry, var48);
@@ -630,10 +513,10 @@ void AIProcess::LoadGame(Actor* actor /* src: GUESS (medium) */, BGSLoadGameBuff
             if (item3) {
                 TESForm* itemForm = (TESForm*)(*item3);  // src: GUESS (confidence: low)
                 if (itemForm && itemForm->formType == 0x29) {
-                    NiAVObject* itemRoot = unkCtx1->Get3D2();
+                    NiAVObject* itemRoot = loadedActor->Get3D2();
                     AIProcess_SetCurrentWeapon((long long)this, item3, false, (Obj*)itemRoot);
-                    unkCtx1->AttachWeapon((TESObjectWEAP*)itemForm, false);
-                    unkCtx1->ReloadWeapon(itemForm);
+                    loadedActor->AttachWeapon((TESObjectWEAP*)itemForm, false);
+                    loadedActor->ReloadWeapon(itemForm);
                 }
             }
 
@@ -672,7 +555,7 @@ void AIProcess::LoadGame(Actor* actor /* src: GUESS (medium) */, BGSLoadGameBuff
     loadBuffer->LoadDataEndian(&this->middleHigh->bleedoutMaxHealth, 4u);
 
     {
-        Struct_1406f9370_p8* midHigh = (Struct_1406f9370_p8*)this->middleHigh;
+        MiddleHighProcessData* midHigh = this->middleHigh;
         int actId = 0;
         loadBuffer->ReadTag3(&actId);
         TESObjectREFR* act = (TESObjectREFR*)RTDynamicCast_a97da(TESForm_GetFormByNumericID(actId), 0, desc_1420db9f8, desc_1420df628, 0);
@@ -682,7 +565,7 @@ void AIProcess::LoadGame(Actor* actor /* src: GUESS (medium) */, BGSLoadGameBuff
         } else {
             BSPointerHandleManager_GetHandle(&hnd, act);
         }
-        midHigh->hnd = hnd;
+        midHigh->bleedoutAttacker = hnd;
     }
 
     loadBuffer->LoadDataEndian(&this->middleHigh->wardState, 4u);
@@ -704,12 +587,12 @@ void AIProcess::LoadGame(Actor* actor /* src: GUESS (medium) */, BGSLoadGameBuff
         unsigned oldTag2 = tls_memContext;
         tls_memContext = 0x70;
 
-        Actor* unkCtx2 = BGSLoadFormData_GetActor((char*)((Struct_1406f9370_buf_2*)buf)->formData);
+        Actor* loadedActor = BGSLoadFormData_GetActor((char*)&formBuffer->formID);
 
         loadBuffer->LoadDataEndian(&this->high->greetingPlayer, 1u);
         loadBuffer->LoadDataEndian(&this->high->activateAnim, 1u);
         loadBuffer->LoadDataEndian(&this->high->stop, 1u);
-        loadBuffer->LoadDataEndian(((Struct_1406f9370_high*)this->high)->unk2DA, 2u);
+        loadBuffer->LoadDataEndian(&((HighProcessParts*)this->high)->unk2DA, 2u);
         loadBuffer->LoadDataEndian(&this->high->evaluatePackageTimer, 4u);
         loadBuffer->LoadDataEndian(&this->high->soundDelay, 4u);
         loadBuffer->LoadDataEndian(&this->high->greetingTimer, 4u);
@@ -720,8 +603,8 @@ void AIProcess::LoadGame(Actor* actor /* src: GUESS (medium) */, BGSLoadGameBuff
         loadBuffer->LoadDataEndian(&this->high->actionDelayTimer, 4u);
         loadBuffer->LoadDataEndian(&this->high->idleChatterTimer, 4u);
         loadBuffer->LoadDataEndian(&this->high->procedureUseCount, 2u);
-        loadBuffer->LoadDataEndian(((Struct_1406f9370_high*)this->high)->unk44A, 2u);
-        loadBuffer->LoadDataEndian(((Struct_1406f9370_high*)this->high)->unk44C, 2u);
+        loadBuffer->LoadDataEndian(&((HighProcessParts*)this->high)->unk44A[0], 2u);
+        loadBuffer->LoadDataEndian(&((HighProcessParts*)this->high)->unk44A[1], 2u);
         loadBuffer->LoadDataEndian(&this->high->detectAlert, 1u);
         loadBuffer->LoadDataEndian(&this->high->rightWeaponLastPos, 0xCu);
         loadBuffer->LoadDataEndian(&this->high->leftWeaponLastPos, 0xCu);
@@ -740,15 +623,15 @@ void AIProcess::LoadGame(Actor* actor /* src: GUESS (medium) */, BGSLoadGameBuff
         loadBuffer->LoadDataEndian(&this->high->detectionModifierTimer, 4u);
         loadBuffer->LoadDataEndian(&this->high->checkDeadTalk, 1u);
         loadBuffer->LoadDataEndian(&this->high->lipAnimTime, 4u);
-        loadBuffer->LoadDataEndian(&this->high->unk2C0, 4u);
-        loadBuffer->LoadDataEndian(((Struct_1406f9370_high*)this->high)->unk2C4, 4u);
-        loadBuffer->LoadDataEndian(&this->high->unk2C8, 4u);
-        loadBuffer->LoadDataEndian(((Struct_1406f9370_high*)this->high)->unk44F, 1u);
-        loadBuffer->LoadDataEndian(((Struct_1406f9370_high*)this->high)->unk44E, 1u);
-        loadBuffer->LoadDataEndian(((Struct_1406f9370_high*)this->high)->unk2CC, 4u);
+        loadBuffer->LoadDataEndian(&((HighProcessParts*)this->high)->delayTimer, 4u);
+        loadBuffer->LoadDataEndian(&((HighProcessParts*)this->high)->distanceMoved, 4u);
+        loadBuffer->LoadDataEndian(&((HighProcessParts*)this->high)->turnTime, 4u);
+        loadBuffer->LoadDataEndian(&((HighProcessParts*)this->high)->lastTurn, 1u);
+        loadBuffer->LoadDataEndian(&((HighProcessParts*)this->high)->lastTurnDir, 1u);
+        loadBuffer->LoadDataEndian(&((HighProcessParts*)this->high)->evaluateAcquireTimer, 4u);
         loadBuffer->LoadDataEndian(&this->high->voiceTimer, 4u);
-        loadBuffer->LoadDataEndian(((Struct_1406f9370_high*)this->high)->unk44E, 1u);
-        loadBuffer->LoadDataEndian(((Struct_1406f9370_high*)this->high)->unk44E, 1u);
+        loadBuffer->LoadDataEndian(&((HighProcessParts*)this->high)->lastTurnDir, 1u);
+        loadBuffer->LoadDataEndian(&((HighProcessParts*)this->high)->lastTurnDir, 1u);
         loadBuffer->LoadDataEndian(&this->high->detectionCounter, 4u);
         this->high->detectionCounter %= 0xCu;
         loadBuffer->LoadDataEndian(&this->high->takeBackTimer, 4u);
@@ -854,7 +737,7 @@ void AIProcess::LoadGame(Actor* actor /* src: GUESS (medium) */, BGSLoadGameBuff
             (*(void**)&p10_2->currentProcessIdle) = RTDynamicCast_a97da(TESForm_GetFormByNumericID(idleId), 0, desc_1420db9f8, desc_1420dfd60, 0);
         }
         {
-            Struct_1406f9370_p10_2* p10_2 = (Struct_1406f9370_p10_2*)this->high;
+            HighProcessData* p10_2 = this->high;
             int refId = 0;
             loadBuffer->ReadTag3(&refId);
             TESObjectREFR* ref = (TESObjectREFR*)RTDynamicCast_a97da(TESForm_GetFormByNumericID(refId), 0, desc_1420db9f8, desc_1420de278, 0);
@@ -864,10 +747,10 @@ void AIProcess::LoadGame(Actor* actor /* src: GUESS (medium) */, BGSLoadGameBuff
             } else {
                 CreateRefHandle(&hnd, ref);
             }
-            p10_2->unk350 = hnd;
+            p10_2->currentIdleRefHandle = hnd;
         }
         {
-            Struct_1406f9370_p10_2* p10_2 = (Struct_1406f9370_p10_2*)this->high;
+            HighProcessData* p10_2 = this->high;
             int refId = 0;
             loadBuffer->ReadTag3(&refId);
             TESObjectREFR* ref = (TESObjectREFR*)RTDynamicCast_a97da(TESForm_GetFormByNumericID(refId), 0, desc_1420db9f8, desc_1420de278, 0);
@@ -877,11 +760,11 @@ void AIProcess::LoadGame(Actor* actor /* src: GUESS (medium) */, BGSLoadGameBuff
             } else {
                 CreateRefHandle(&hnd, ref);
             }
-            p10_2->unk17C = hnd;
+            p10_2->pathLookAtTarget = hnd;
         }
 
-        for (uint64_t idx = 0, off = 0x140; idx < 6; ++idx, off += 4) {
-            char* p10_2 = (char*)this->high;
+        for (uint64_t idx = 0; idx < 6; ++idx) {
+            HighProcessData* p10_2 = this->high;
             int refId = 0;
             loadBuffer->ReadTag3(&refId);
             TESObjectREFR* ref = (TESObjectREFR*)RTDynamicCast_a97da(TESForm_GetFormByNumericID(refId), 0, desc_1420db9f8, desc_1420de278, 0);
@@ -891,8 +774,8 @@ void AIProcess::LoadGame(Actor* actor /* src: GUESS (medium) */, BGSLoadGameBuff
             } else {
                 CreateRefHandle(&hnd, ref);
             }
-            *(unsigned*)(p10_2 + off) = hnd;
-            loadBuffer->LoadDataEndian((char*)&this->high->headTracked + idx, 1u);
+            p10_2->headTrackTarget[idx] = hnd;
+            loadBuffer->LoadDataEndian(&this->high->headTracked[idx], 1u);
         }
 
         char has360 = 0;
@@ -902,12 +785,12 @@ void AIProcess::LoadGame(Actor* actor /* src: GUESS (medium) */, BGSLoadGameBuff
             volatile long* obj = mem ? (volatile long*)DialogueItem_ctor((char*)mem) : nullptr;
             if (obj)
                 _InterlockedIncrement(obj);
-            Struct_1406f9370_p10_2* p10_2 = (Struct_1406f9370_p10_2*)this->high;
-            volatile long* oldObj = *(volatile long**)&p10_2->dialogueItem;
+            HighProcessData* p10_2 = this->high;
+            volatile long* oldObj = *(volatile long**)&p10_2->greetTopic;
             if (obj != oldObj) {
                 if (obj)
                     _InterlockedIncrement(obj);
-                *(volatile long**)&p10_2->dialogueItem = obj;
+                *(volatile long**)&p10_2->greetTopic = obj;
                 if (oldObj && _InterlockedExchangeAdd(oldObj, -1) == 1) {
                     DialogueItem_dtor((char*)oldObj);
                     operator_delete_sized((void*)oldObj, 0x48);
@@ -935,7 +818,7 @@ void AIProcess::LoadGame(Actor* actor /* src: GUESS (medium) */, BGSLoadGameBuff
                 node = nullptr;
             }
             char tmp68[24];
-            PathingStreamLoadGame_ctor(tmp68, (char*)buf);
+            PathingStreamLoadGame_ctor(tmp68, (char*)loadBuffer);
             BSPathingAvoidNode_Read(node, tmp68);
             loadBuffer->LoadDataEndian(node + 0x24, 4u);
             int refId = 0;
@@ -950,27 +833,27 @@ void AIProcess::LoadGame(Actor* actor /* src: GUESS (medium) */, BGSLoadGameBuff
         loadBuffer->LoadDataEndian(&has3D8, 1u);
         if (has3D8) {
             if (!this->high->actorsGeneratedDetectionEvent) {
-                Struct_1406f9370_mem* mem = (Struct_1406f9370_mem*)MMAlloc(0x18);
+                SavedDetectionEvent* mem = (SavedDetectionEvent*)MMAlloc(sizeof(SavedDetectionEvent));
                 if (mem) {
-                    *(uint64_t*)&mem->cachedWidth = 0;
-                    mem->cachedForwardLength = 0;
-                    mem->cachedDPS = 0xFF7FFFFFu;
-                    mem->cachedEyeLevel = 0;
-                    mem->cachedRadius = 0;
-                    mem->cachedWidth = NiPoint3_ZERO;
-                    mem->cachedLength = g_HighProcessData_ctor_float;
-                    *(float*)&mem->cachedForwardLength = g_HighProcessData_ctor_float_2;
-                    mem->cachedDPS = 0xFF7FFFFFu;
-                    mem->cachedEyeLevel = BSUntypedPointerHandle_16_10_hNull;
+                    *(uint64_t*)&mem->x = 0;
+                    *(unsigned*)&mem->z = 0;
+                    mem->timeStamp = kLowestFloat;
+                    mem->objectHandle = 0;
+                    mem->soundLevel = 0;
+                    mem->x = NiPoint3_ZERO;
+                    mem->y = g_HighProcessData_ctor_float;
+                    mem->z = g_HighProcessData_ctor_float_2;
+                    mem->timeStamp = kLowestFloat;
+                    mem->objectHandle = BSUntypedPointerHandle_16_10_hNull;
                 } else {
                     mem = nullptr;
                 }
                 (*(char**)&this->high->actorsGeneratedDetectionEvent) = (char*)mem;
             }
-            Struct_1406f9370_p3D8* p3D8 = (Struct_1406f9370_p3D8*)(*(char**)&this->high->actorsGeneratedDetectionEvent);
-            loadBuffer->LoadDataEndian(p3D8, 4u);
-            loadBuffer->LoadDataEndian(&p3D8->position, 0xCu);
-            AITimeStamp_LoadGame((float*)&p3D8->timeStamp, loadBuffer);
+            SavedDetectionEvent* event = (SavedDetectionEvent*)(*(char**)&this->high->actorsGeneratedDetectionEvent);
+            loadBuffer->LoadDataEndian(event, 4u);
+            loadBuffer->LoadDataEndian(&event->x, 0xCu);
+            AITimeStamp_LoadGame((float*)&event->timeStamp, loadBuffer);
             int refId = 0;
             loadBuffer->ReadTag3(&refId);
             TESObjectREFR* ref = (TESObjectREFR*)RTDynamicCast_a97da(TESForm_GetFormByNumericID(refId), 0, desc_1420db9f8, desc_1420de278, 0);
@@ -980,7 +863,7 @@ void AIProcess::LoadGame(Actor* actor /* src: GUESS (medium) */, BGSLoadGameBuff
             } else {
                 CreateRefHandle(&hnd, ref);
             }
-            p3D8->hnd = hnd;
+            event->objectHandle = hnd;
         }
 
         BGSSaveLoadGame_QueueSubBuffer(pSaveLoadGame, 1, (__int64)loadBuffer, 0);
@@ -1011,9 +894,9 @@ void AIProcess::LoadGame(Actor* actor /* src: GUESS (medium) */, BGSLoadGameBuff
             uint64_t rem = cnt240;
             do {
                 char* arrBase = ((char*)this->high->queueofGreetings.data);
-                Struct_1406f9370_elem* elem = (Struct_1406f9370_elem*)MMAlloc(0x18);
+                QueuedDialogueType* elem = (QueuedDialogueType*)MMAlloc(sizeof(QueuedDialogueType));
                 if (elem) {
-                    elem->unk00 = nullptr;
+                    *(uint64_t*)&elem->type = 0;
                     elem->topic = nullptr;
                     elem->topicInfo = nullptr;
                 } else {
@@ -1021,7 +904,7 @@ void AIProcess::LoadGame(Actor* actor /* src: GUESS (medium) */, BGSLoadGameBuff
                 }
                 *(void***)(arrBase + off) = (void**)elem;
                 loadBuffer->LoadDataEndian(elem, 4u);
-                loadBuffer->LoadDataEndian(((Struct_1406f9370_elem_2*)elem)->unk04, 4u);
+                loadBuffer->LoadDataEndian(&elem->subtype, 4u);
                 int topId = 0;
                 loadBuffer->ReadTag3(&topId);
                 elem->topic = RTDynamicCast_a97da(TESForm_GetFormByNumericID(topId), 0, desc_1420db9f8, desc_1420de338, 0);
@@ -1039,8 +922,8 @@ void AIProcess::LoadGame(Actor* actor /* src: GUESS (medium) */, BGSLoadGameBuff
             uint64_t off = 0;
             uint64_t rem = cnt220;
             do {
-                Struct_1406f9370_slot* slot = (Struct_1406f9370_slot*)(((char*)this->high->knowledgeArray.data) + off);
-                loadBuffer->ReadTag3((int*)slot);
+                KnowledgeEntry* slot = (KnowledgeEntry*)(((char*)this->high->knowledgeArray.data) + off);
+                loadBuffer->ReadTag3(&slot->formID);
                 void* mem = MMAlloc(0x48);
                 char* obj = mem ? (char*)ActorKnowledge_ctor_c3a80(mem) : nullptr;
                 char* oldObj = (char*)slot->knowledge;
@@ -1114,10 +997,10 @@ void AIProcess::LoadGame(Actor* actor /* src: GUESS (medium) */, BGSLoadGameBuff
 
         loadBuffer->LoadDataEndian(this->high, 4u);
         {
-            Struct_1406f9370_p10_2* p10_2 = (Struct_1406f9370_p10_2*)this->high;
+            HighProcessData* p10_2 = this->high;
             int shoutId = 0;
             loadBuffer->ReadTag3(&shoutId);
-            p10_2->currentShout = RTDynamicCast_a97da(TESForm_GetFormByNumericID(shoutId), 0, desc_1420db9f8, desc_1420e0598, 0);
+            *(void**)&p10_2->currentShout = RTDynamicCast_a97da(TESForm_GetFormByNumericID(shoutId), 0, desc_1420db9f8, desc_1420e0598, 0);
         }
         loadBuffer->LoadDataEndian(&this->high->currentShoutVariation, 4u);
         loadBuffer->LoadDataEndian(&this->high->voiceTimeElapsed, 4u);
@@ -1132,13 +1015,13 @@ void AIProcess::LoadGame(Actor* actor /* src: GUESS (medium) */, BGSLoadGameBuff
         AITimeStamp_LoadGame((float*)&this->high->bumpReactionSmallWaitTimer, loadBuffer);
 
         {
-            Struct_1406f9370_p10_2* p10_2 = (Struct_1406f9370_p10_2*)this->high;
+            HighProcessData* p10_2 = this->high;
             int pkgId = 0;
             loadBuffer->ReadTag3(&pkgId);
-            p10_2->package = RTDynamicCast_a97da(TESForm_GetFormByNumericID(pkgId), 0, desc_1420db9f8, desc_1420de2e8, 0);
+            *(void**)&p10_2->commandPackage = RTDynamicCast_a97da(TESForm_GetFormByNumericID(pkgId), 0, desc_1420db9f8, desc_1420de2e8, 0);
         }
         {
-            Struct_1406f9370_p10_2* p10_2 = (Struct_1406f9370_p10_2*)this->high;
+            HighProcessData* p10_2 = this->high;
             int refId = 0;
             loadBuffer->ReadTag3(&refId);
             TESObjectREFR* ref = (TESObjectREFR*)RTDynamicCast_a97da(TESForm_GetFormByNumericID(refId), 0, desc_1420db9f8, desc_1420de278, 0);
@@ -1148,27 +1031,28 @@ void AIProcess::LoadGame(Actor* actor /* src: GUESS (medium) */, BGSLoadGameBuff
             } else {
                 CreateRefHandle(&hnd, ref);
             }
-            p10_2->unkD8 = hnd;
+            p10_2->lastExtDoorActivated = hnd;
         }
 
         char* strMain = nullptr;
         BSFixedString_ctor_b1040((void**)&strMain, (void* const*)InputEvent_QUserEvent_7eed0());
         loadBuffer->LoadStringA_140637d20(&strMain);
         if (strMain != *(char**)GetEmptyUserEvent()) {
-            Struct_1406f9370_c40* actorBase = (Struct_1406f9370_c40*)*(char**)&unkCtx2->data.objectReference;
-            BGSAttackDataMap_Find_AttackDataMap(actorBase->attackDataMap, (__int64)&strMain, (__int64)(&this->high->attackData));
+            constexpr int kAttackDataMapOffset = 0x130;
+            char* actorBase = *(char**)&loadedActor->data.objectReference;
+            BGSAttackDataMap_Find_AttackDataMap(*(char**)(actorBase + kAttackDataMapOffset), (__int64)&strMain, (__int64)(&this->high->attackData));
         }
 
         char flag43 = 1;
         loadBuffer->LoadDataEndian(&flag43, 1u);
         if (flag43) {
             MiddleHighUtil_ClearAnimationSets((char*)this->middleHigh);
-            Struct_1406f9370_lockGuard* lockGuard = nullptr;
+            HeldSpinLock* lockGuard = nullptr;
             BSAutoLock_BSSpinLock_ctor((void**)&lockGuard, (volatile unsigned long*)&this->middleHigh->lock);
 
             {
                 HighProcessData* p10_2 = this->high;
-                Struct_1406f9370_cb* cb = (Struct_1406f9370_cb*)(*(char**)&p10_2->animationSetCallbackFunctor);
+                AnimationSetCallback* cb = (AnimationSetCallback*)(*(char**)&p10_2->animationSetCallbackFunctor);
                 if (cb) {
                     p10_2->animationSetCallbackFunctor = nullptr;
                     if (_InterlockedExchangeAdd((volatile long*)&cb->refCount, -1) == 1)
@@ -1177,7 +1061,7 @@ void AIProcess::LoadGame(Actor* actor /* src: GUESS (medium) */, BGSLoadGameBuff
             }
             {
                 MiddleHighProcessData* midHigh = this->middleHigh;
-                Struct_1406f9370_cb* cb = (Struct_1406f9370_cb*)(*(char**)&midHigh->weaponAnimationCallback);
+                AnimationSetCallback* cb = (AnimationSetCallback*)(*(char**)&midHigh->weaponAnimationCallback);
                 if (cb) {
                     midHigh->weaponAnimationCallback = nullptr;
                     if (_InterlockedExchangeAdd((volatile long*)&cb->refCount, -1) == 1)
@@ -1186,7 +1070,7 @@ void AIProcess::LoadGame(Actor* actor /* src: GUESS (medium) */, BGSLoadGameBuff
             }
             {
                 MiddleHighProcessData* midHigh = this->middleHigh;
-                Struct_1406f9370_cb* cb = (Struct_1406f9370_cb*)(*(char**)&midHigh->instantInteractionCallback);
+                AnimationSetCallback* cb = (AnimationSetCallback*)(*(char**)&midHigh->instantInteractionCallback);
                 if (cb) {
                     midHigh->instantInteractionCallback = nullptr;
                     if (_InterlockedExchangeAdd((volatile long*)&cb->refCount, -1) == 1)
@@ -1198,10 +1082,10 @@ void AIProcess::LoadGame(Actor* actor /* src: GUESS (medium) */, BGSLoadGameBuff
             loadBuffer->LoadDataEndian(&has1F0, 1u);
             if (has1F0) {
                 WeaponAnimationLoadedCallback* mem = (WeaponAnimationLoadedCallback*)MMAlloc(0x28);
-                Struct_1406f9370_cb* cb = nullptr;
+                AnimationSetCallback* cb = nullptr;
                 if (mem) {
                     char* subGraphBase = ((char*)this->middleHigh->subGraphHandles.data);
-                    cb = (Struct_1406f9370_cb*)WeaponAnimationLoadedCallback_ctor(mem, this, actor, subGraphBase + 0x20);
+                    cb = (AnimationSetCallback*)WeaponAnimationLoadedCallback_ctor(mem, this, actor, subGraphBase + 0x20);
                 }
                 MiddleHighProcessData* midHigh = this->middleHigh;
                 char* oldCb = ((char*)midHigh->weaponAnimationCallback);
@@ -1226,34 +1110,34 @@ void AIProcess::LoadGame(Actor* actor /* src: GUESS (medium) */, BGSLoadGameBuff
 
                 ActionDataStack actData;
                 ActionInput_ctor(&actData, 2, actor, actForm, nullptr);
-                ActionOutput_ctor((Obj*)&actData.str28);
-                actData.unk58 = 0;
-                actData.vftable = vtbl_1418058f8;
-                BSFixedString_assign_b11e0(&actData.str28, &str38);
+                ActionOutput_ctor((Obj*)&actData.animEvent);
+                actData.flags = 0;
+                actData.vftable = TESActionData_vftable;
+                BSFixedString_assign_b11e0(&actData.animEvent, &str38);
 
-                Struct_1406f9370_cb* cb = (Struct_1406f9370_cb*)MMAlloc(0x58);
+                RunActionAnimationLoaded* cb = (RunActionAnimationLoaded*)MMAlloc(sizeof(RunActionAnimationLoaded));
                 if (cb) {
-                    char* subGraphBase = ((char*)this->middleHigh->subGraphHandles.data);
-                    char* pickNewIdleSlot = (char*)&this->high->pickNewIdle;
+                    SubGraphHandles* subGraphHandles = (SubGraphHandles*)this->middleHigh->subGraphHandles.data;
+                    void* pickNewIdle = &this->high->pickNewIdle;
                     cb->refCount = 0;
-                    *(void**)cb = vtbl_141921640;
-                    cb->actor = (char*)this;
-                    Struct_1406f9370_u08* actionFirstRef = actData.unk08;
-                    cb->actionFirstRef = (char*)actionFirstRef;
-                    if (actionFirstRef)
-                        _InterlockedIncrement((volatile long*)&actionFirstRef->refCount);
-                    cb->actionFirstRef = (char*)actionFirstRef;
-                    Struct_1406f9370_u10* actionSecondRef = actData.unk10;
-                    cb->actionSecondRef = (char*)actionSecondRef;
-                    if (actionSecondRef)
-                        _InterlockedIncrement((volatile long*)&actionSecondRef->refCount);
-                    cb->actionSecondRef = (char*)actionSecondRef;
-                    BSFixedString_ctor_b1040(&((Struct_1406f9370_cb_2*)cb)->animEvent, (void* const*)&actData.str28);
-                    BSFixedString_ctor_b1040(&((Struct_1406f9370_cb_2*)cb)->targetAnimEvent, (void* const*)&actData.str30);
-                    cb->unk38 = actData.unk48;
-                    cb->subGraphHandle = subGraphBase + 0x60;
-                    cb->slotIndex = idx28;
-                    cb->pickNewIdleSlot = pickNewIdleSlot;
+                    cb->vtable = RunActionAnimationLoadedCallback_vftable;
+                    cb->process = this;
+                    TESObjectREFR* source = actData.source;
+                    cb->source = source;
+                    if (source)
+                        _InterlockedIncrement((volatile long*)&source->_refCount);
+                    cb->source = source;
+                    TESObjectREFR* target = actData.target;
+                    cb->target = target;
+                    if (target)
+                        _InterlockedIncrement((volatile long*)&target->_refCount);
+                    cb->target = target;
+                    BSFixedString_ctor_b1040(&cb->animEvent, (void* const*)&actData.animEvent);
+                    BSFixedString_ctor_b1040(&cb->targetAnimEvent, (void* const*)&actData.targetAnimEvent);
+                    cb->animObjectIdle = actData.animObjectIdle;
+                    cb->subGraphHandle = &subGraphHandles[3];
+                    cb->actionIndex = idx28;
+                    cb->pickNewIdle = pickNewIdle;
                 } else {
                     cb = nullptr;
                 }
@@ -1268,9 +1152,9 @@ void AIProcess::LoadGame(Actor* actor /* src: GUESS (medium) */, BGSLoadGameBuff
                         ((PolymorphicObject*)oldCb)->DeletingDtor(1);
                 }
 
-                actData.vftable = vtbl_1418058c0;
-                BSFixedString_Release(&actData.str30);
-                BSFixedString_Release(&actData.str28);
+                actData.vftable = BGSActionData_vftable;
+                BSFixedString_Release(&actData.targetAnimEvent);
+                BSFixedString_Release(&actData.animEvent);
                 ActionInput_dtor_f3900((ActionInput*)&actData);
                 BSFixedString_Release(&str38);
             }
@@ -1282,12 +1166,12 @@ void AIProcess::LoadGame(Actor* actor /* src: GUESS (medium) */, BGSLoadGameBuff
                     char* str40 = nullptr;
                     BSFixedString_ctor_b1040((void**)&str40, (void* const*)InputEvent_QUserEvent_7eed0());
                     loadBuffer->LoadStringA_140637d20(&str40);
-                    Struct_1406f9370_cb* cb = (Struct_1406f9370_cb*)MMAlloc(0x20);
+                    InstantInteraction* cb = (InstantInteraction*)MMAlloc(sizeof(InstantInteraction));
                     if (cb) {
                         cb->refCount = 0;
-                        *(void**)cb = vtbl_1419215a0;
-                        cb->actor = (char*)actor;
-                        BSFixedString_ctor_b1040((void**)&cb->actionFirstRef, (void* const*)&str40);
+                        cb->vtable = InstantInteractionCallback_vftable;
+                        cb->actor = actor;
+                        BSFixedString_ctor_b1040(&cb->animEvent, (void* const*)&str40);
                     } else {
                         cb = nullptr;
                     }
@@ -1320,7 +1204,7 @@ void AIProcess::LoadGame(Actor* actor /* src: GUESS (medium) */, BGSLoadGameBuff
                         cbArg = (IAnimationSetCallbackFunctor*)p8_loop->instantInteractionCallback;
                         hasCb = (cbArg != nullptr);
                     }
-                    void** slotPtr = (void**)((Struct_1406f9370_data_el*)p8_loop->subGraphHandles.data)[(uint64_t)idxloop].animationSet;
+                    void** slotPtr = (void**)((SubGraphHandles*)p8_loop->subGraphHandles.data)[(uint64_t)idxloop].handles;
                     if (hasCb) {
                         BGSAnimationSystemUtils_LoadAnimationSet_dac80(loadBuffer, idxloop, cbArg, &p8_loop->lock, slotPtr, false);
                     } else {
@@ -1348,7 +1232,7 @@ void AIProcess::LoadGame(Actor* actor /* src: GUESS (medium) */, BGSLoadGameBuff
             }
 
             loadBuffer->LoadDataEndian(&p10_idle->replacedItemTypes, 2u);
-            loadBuffer->LoadDataEndian(((Struct_1406f9370_high*)this->high)->unk3FA, 2u);
+            loadBuffer->LoadDataEndian(&((HighProcessParts*)this->high)->replacedItemTypes[1], 2u);
 
             if (GetBufVersion(loadBuffer) >= 0x32u) {
                 loadBuffer->LoadDataEndian(&this->middleHigh->idleChangeClearTime, 4u);
@@ -1379,12 +1263,12 @@ void AIProcess::LoadGame(Actor* actor /* src: GUESS (medium) */, BGSLoadGameBuff
         loadBuffer->LoadDataEndian(&this->high->allowRotation, 1u);
         loadBuffer->LoadDataEndian(&this->high->dyingTimer, 4u);
         loadBuffer->LoadDataEndian(&this->high->doorActivated, 1u);
-        ((Struct_1406f9370_high*)this->high)->unk2AC = 0;
+        ((HighProcessParts*)this->high)->procedureEvalTimer = 0.0f;
         loadBuffer->LoadDataEndian(&this->high->inCommandState, 1u);
         loadBuffer->LoadDataEndian(&this->high->randomEventID, 4u);
 
         {
-            Struct_1406f9370_p10_2* p10_2 = (Struct_1406f9370_p10_2*)this->high;
+            HighProcessData* p10_2 = this->high;
             int actId = 0;
             loadBuffer->ReadTag3(&actId);
             TESObjectREFR* act = (TESObjectREFR*)RTDynamicCast_a97da(TESForm_GetFormByNumericID(actId), 0, desc_1420db9f8, desc_1420df628, 0);
@@ -1394,11 +1278,11 @@ void AIProcess::LoadGame(Actor* actor /* src: GUESS (medium) */, BGSLoadGameBuff
             } else {
                 BSPointerHandleManager_GetHandle(&hnd, act);
             }
-            p10_2->actorHandle = hnd;
+            p10_2->reanimateCaster = hnd;
 
             int magId = 0;
             loadBuffer->ReadTag3(&magId);
-            p10_2->magicItem = RTDynamicCast_a97da(TESForm_GetFormByNumericID(magId), 0, desc_1420db9f8, desc_1420dba60, 0);
+            *(void**)&p10_2->reanimateSpell = RTDynamicCast_a97da(TESForm_GetFormByNumericID(magId), 0, desc_1420db9f8, desc_1420dba60, 0);
         }
 
         AITimer_LoadGame((float*)&this->high->updateDetectionTimer, loadBuffer);
@@ -1408,10 +1292,10 @@ void AIProcess::LoadGame(Actor* actor /* src: GUESS (medium) */, BGSLoadGameBuff
             loadBuffer->LoadDataEndian(&this->middleHigh->stopIdleFailed, 1u);
 
         if (GetBufVersion(loadBuffer) >= 0x10u) {
-            Struct_1406f9370_p10_2* p10_2 = (Struct_1406f9370_p10_2*)this->high;
+            HighProcessData* p10_2 = this->high;
             int infoId = 0;
             loadBuffer->ReadTag3(&infoId);
-            p10_2->topicInfo = RTDynamicCast_a97da(TESForm_GetFormByNumericID(infoId), 0, desc_1420db9f8, desc_1420de310, 0);
+            *(void**)&p10_2->dialogueTopic = RTDynamicCast_a97da(TESForm_GetFormByNumericID(infoId), 0, desc_1420db9f8, desc_1420de310, 0);
             loadBuffer->LoadDataEndian(&this->high->forceGreeting, 1u);
             loadBuffer->LoadDataEndian(&this->high->queuedActivation, 1u);
         }

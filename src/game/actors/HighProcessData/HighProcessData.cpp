@@ -15,6 +15,7 @@
 #include "types/DialogueItem.h"
 #include "types/BSFaceGenAnimationData.h"
 #include "types/Actor.h"
+#include <float.h>
 #include <stdint.h>
 #include <windows.h>
 #include "field_ref_guard_lock_release.h"
@@ -31,28 +32,11 @@
 #include "types/LevSpellEntryNode.h"
 
 namespace {
-// Struct_14071b5f0_self_h: the fields this code uses; src: SHAPE (1 accesses, class not known)
-struct Struct_14071b5f0_self_h {
-    unsigned char _pad_0[0x88];
-    unsigned char points[0x8];  // 88  src: GUESS (low)
-};
-}
-
-namespace {
 // Struct_obj_obj: the fields this code uses; src: SHAPE (1 accesses, class not known)
 struct Struct_obj_obj {
     unsigned char _pad_0[0x20];
     unsigned char unk20[0x8];  // +20
     unsigned char unk28[0x8];  // 28
-};
-}
-
-namespace {
-// Struct_14071b5f0_self_el: the fields this code uses; src: SHAPE (3 accesses, class not known)
-struct Struct_14071b5f0_self_el {
-    float x;                        // 00  src: GUESS (medium)
-    float y;                        // 04  src: GUESS (medium)
-    float z;                        // 08  src: GUESS (medium)
 };
 }
 
@@ -181,174 +165,11 @@ __forceinline unsigned Find(Arr* a /* src: GUESS (low) */, void* v /* src: GUESS
     return idx;
 }
 }
-namespace {
-// Struct_14071b5f0_self: the part of an object this function uses; src: SHAPE (a view, class not known)
-struct Struct_14071b5f0_self {
-    unsigned int voiceState;  // 00  src: GUESS (low) (field of HighProcessData)
-    unsigned char _pad_4[0x4];
-    unsigned long long currentShout;           // 08  src: GUESS (low) (field of HighProcessData)
-    unsigned int currentShoutVariation;                 // 10  src: GUESS (low) (field of HighProcessData)
-    unsigned char voiceTimeElapsed[0x8];           // 14  src: SHAPE (embedded object: address only); name src: GUESS (low) (field of HighProcessData)
-    unsigned char healthRegenDelay[0x8];           // 1C  src: SHAPE (embedded object: address only); name src: GUESS (low) (field of HighProcessData)
-    unsigned int magickaRegenDelay;                 // 24  src: GUESS (low) (field of HighProcessData)
-    unsigned long long sandboxLocation;           // 28  src: GUESS (low) (field of HighProcessData)
-    unsigned char _pad_30[0x18];
-    unsigned long long lastSpokenToLock;           // 48  src: GUESS (low) (field of HighProcessData)
-    unsigned int animSequencer;                 // 50  src: GUESS (low) (field of HighProcessData)
-    unsigned char _pad_54[0x10];
-    unsigned char unk64[0x8];           // 64  src: SHAPE (embedded object: address only)
-    unsigned int unk6C;                 // 6C
-    void* tableTerminator;                        // 70  src: GUESS (medium)
-    unsigned char _pad_78[0x8];
-    unsigned long long unk80;  // 80
-    unsigned char _pad_88[0x48];
-    unsigned long long motionFeedbackTimer;           // D0  src: GUESS (low) (field of HighProcessData)
-    unsigned int lastExtDoorActivated;                 // D8  src: GUESS (low) (field of HighProcessData)
-    unsigned int activationHeight;                 // DC  src: GUESS (low) (field of HighProcessData)
-    unsigned int reanimateCaster;                 // E0  src: GUESS (low) (field of HighProcessData)
-    unsigned char _pad_E4[0x4];
-    unsigned long long reanimateSpell;           // E8  src: GUESS (low) (field of HighProcessData)
-    unsigned long long currentMovementType;           // F0  src: GUESS (low) (field of HighProcessData)
-    unsigned char _pad_F8[0x28];
-    unsigned int unk120;                // 120
-    unsigned int unk124;                // 124
-    unsigned int unk128;                // 128
-    unsigned int unk12C;                // 12C
-    unsigned long long fadeState;          // 130  src: GUESS (low) (field of HighProcessData)
-    unsigned long long fadeTrigger;          // 138  src: GUESS (low) (field of HighProcessData)
-    unsigned long long headTrackTarget;          // 140  src: GUESS (low) (field of HighProcessData)
-    unsigned long long unk148;          // 148
-    unsigned long long unk150;          // 150
-    unsigned int headTracked;                // 158  src: GUESS (low) (field of HighProcessData)
-    unsigned short unk15C;              // 15C
-    unsigned char _pad_15E[0x2];
-    unsigned int headTrackTargetTimer;                // 160  src: GUESS (low) (field of HighProcessData)
-    float headTargetX;                       // 164  src: GUESS (medium)
-    float headTargetY;                       // 168  src: GUESS (medium)
-    float headTargetZ;                       // 16C  src: GUESS (medium)
-    float headTrackHoldOffsetHoldTimer;                       // 170  src: GUESS (low) (field of HighProcessData)
-    unsigned int headTrackTargetOffsetTimer;                // 174  src: GUESS (low) (field of HighProcessData)
-    unsigned int lastTarget;                // 178  src: GUESS (low) (field of HighProcessData)
-    unsigned int pathLookAtTarget;                // 17C  src: GUESS (low) (field of HighProcessData)
-    unsigned long long unk180;          // 180
-    unsigned long long unk188;          // 188
-    unsigned long long unk190;          // 190
-    unsigned long long unk198;          // 198
-    unsigned char _pad_1A0[0x30];
-    unsigned long long cachedPathingLocationNavmesh;          // 1D0  src: GUESS (low) (field of HighProcessData)
-    unsigned long long cachedPathingLocationLock;          // 1D8  src: GUESS (low) (field of HighProcessData)
-    unsigned long long prevTailPitchChange;          // 1E0  src: GUESS (low) (field of HighProcessData)
-    unsigned long long phantom;          // 1E8  src: GUESS (low) (field of HighProcessData)
-    unsigned long long iniDetectDoorsForPathingTime;          // 1F0  src: GUESS (low) (field of HighProcessData)
-    unsigned int bumpReactionSmallWaitTimer;                // 1F8  src: GUESS (low) (field of HighProcessData)
-    unsigned int bumpedState;                // 1FC  src: GUESS (low) (field of HighProcessData)
-    unsigned int takeBackTimer;                // 200  src: GUESS (low) (field of HighProcessData)
-    unsigned char _pad_204[0x4];
-    unsigned long long avoidAreas;          // 208  src: GUESS (low) (field of HighProcessData)
-    unsigned long long avoidWaitTimer;          // 210  src: GUESS (low) (field of HighProcessData)
-    unsigned long long voiceSubtitle;          // 218  src: GUESS (low) (field of HighProcessData)
-    unsigned char _pad_220[0x38];
-    unsigned long long attackData;          // 258  src: GUESS (low) (field of HighProcessData)
-    float locationOffsetByWaterPoint;                       // 260  src: GUESS (low) (field of HighProcessData)
-    float unk264;                       // 264
-    float unk268;                       // 268
-    unsigned char _pad_26C[0x4];
-    unsigned long long dialogueTopic;          // 270  src: GUESS (low) (field of HighProcessData)
-    unsigned int distanceSqFromPlayer;                // 278  src: GUESS (low) (field of HighProcessData)
-    float deathForceDirection;                       // 27C  src: GUESS (low) (field of HighProcessData)
-    float unk280;                       // 280
-    float unk284;                       // 284
-    float deathForce;                       // 288  src: GUESS (low) (field of HighProcessData)
-    unsigned char lastAngleToCamera[0x8];          // 28C  src: SHAPE (embedded object: address only); name src: GUESS (low) (field of HighProcessData)
-    unsigned int detectListTimer;                // 294  src: GUESS (low) (field of HighProcessData)
-    float idleChatterTimer;                       // 298  src: GUESS (low) (field of HighProcessData)
-    float clearTalkToListTimer;                       // 29C  src: GUESS (low) (field of HighProcessData)
-    unsigned long long maxAlpha;          // 2A0  src: GUESS (low) (field of HighProcessData)
-    unsigned long long actionDelayTimer;          // 2A8  src: GUESS (low) (field of HighProcessData)
-    float checkToTalkTimer;                       // 2B0  src: GUESS (low) (field of HighProcessData)
-    unsigned int randomEventID;                // 2B4  src: GUESS (low) (field of HighProcessData)
-    unsigned long long unk2B8;          // 2B8
-    unsigned long long unk2C0;          // 2C0
-    unsigned long long unk2C8;          // 2C8
-    unsigned long long unk2D0;          // 2D0
-    unsigned int animAction;                // 2D8  src: GUESS (low) (field of HighProcessData)
-    float leftWeaponLastPos;                       // 2DC  src: GUESS (low) (field of HighProcessData)
-    float unk2E0;                       // 2E0
-    float unk2E4;                       // 2E4
-    float rightWeaponLastPos;                       // 2E8  src: GUESS (low) (field of HighProcessData)
-    float unk2EC;                       // 2EC
-    float unk2F0;                       // 2F0
-    unsigned int greetActor;                // 2F4  src: GUESS (low) (field of HighProcessData)
-    unsigned int soundDelay;                // 2F8  src: GUESS (low) (field of HighProcessData)
-    unsigned char _pad_2FC[0x18];
-    unsigned char greetingTimer[0x8];          // 314  src: SHAPE (embedded object: address only); name src: GUESS (low) (field of HighProcessData)
-    float idleTimer;                       // 31C  src: GUESS (low) (field of HighProcessData)
-    unsigned int detectGreetTimer;                // 320  src: GUESS (low) (field of HighProcessData)
-    unsigned char breathTimer[0x8];          // 324  src: SHAPE (embedded object: address only); name src: GUESS (low) (field of HighProcessData)
-    unsigned int dyingTimer;                // 32C  src: GUESS (low) (field of HighProcessData)
-    unsigned long long lastGreeting;          // 330  src: GUESS (low) (field of HighProcessData)
-    unsigned long long unk338;          // 338
-    unsigned int awarePlayerTimer;                // 340  src: GUESS (low) (field of HighProcessData)
-    unsigned char _pad_344[0x4];
-    unsigned long long currentProcessIdle;          // 348  src: GUESS (low) (field of HighProcessData)
-    unsigned int currentIdleRefHandle;                // 350  src: GUESS (low) (field of HighProcessData)
-    unsigned char _pad_354[0x4];
-    unsigned long long commandPackage;          // 358  src: GUESS (low) (field of HighProcessData)
-    unsigned long long greetTopic;          // 360  src: GUESS (low) (field of HighProcessData)
-    unsigned int expressionOverride;                // 368  src: GUESS (low) (field of HighProcessData)
-    unsigned int refHandle;                // 36C  src: GUESS (low) (field of HighProcessData)
-    unsigned long long faceGenGeomHandle;          // 370  src: GUESS (low) (field of HighProcessData)
-    unsigned long long packageTimeLimit;          // 378  src: GUESS (low) (field of HighProcessData)
-    unsigned long long healthBarNode;          // 380  src: GUESS (low) (field of HighProcessData)
-    unsigned long long actorHealthPercentage;          // 388  src: GUESS (low) (field of HighProcessData)
-    unsigned long long numberGuardsPursuing;          // 390  src: GUESS (low) (field of HighProcessData)
-    unsigned long long leveledSpellList;          // 398  src: GUESS (low) (field of HighProcessData)
-    unsigned long long detectionModifier;          // 3A0  src: GUESS (low) (field of HighProcessData)
-    unsigned int lightLevel;                // 3A8  src: GUESS (low) (field of HighProcessData)
-    float sceneHeadTrackTimer;                       // 3AC  src: GUESS (low) (field of HighProcessData)
-    unsigned int pCapVoiceFailsafeTimer;                // 3B0  src: GUESS (low) (field of HighProcessData)
-    unsigned char _pad_3B4[0x4];
-    unsigned long long lipSynchAnimHandle;          // 3B8  src: GUESS (low) (field of HighProcessData)
-    unsigned int lipAnimTime;                // 3C0  src: GUESS (low) (field of HighProcessData)
-    unsigned char _pad_3C4[0x4];
-    unsigned long long muzzleFlash;          // 3C8  src: GUESS (low) (field of HighProcessData)
-    unsigned int detectionCounter;                // 3D0  src: GUESS (low) (field of HighProcessData)
-    unsigned char _pad_3D4[0x4];
-    unsigned long long actorsGeneratedDetectionEvent;          // 3D8  src: GUESS (low) (field of HighProcessData)
-    void* detectionListener;                       // 3E0  src: GUESS (low) (field of HighProcessData)
-    float updateDetectionTimer;                       // 3E8  src: GUESS (low) (field of HighProcessData)
-    unsigned int detectionInterval;                // 3EC  src: GUESS (medium)
-    unsigned long long request;          // 3F0  src: GUESS (low) (field of HighProcessData)
-    unsigned int replacedItemTypes;                // 3F8  src: GUESS (low) (field of HighProcessData)
-    unsigned char _pad_3FC[0x1C];
-    float animationDelta;                       // 418  src: GUESS (low) (field of HighProcessData)
-    float unk41C;                       // 41C
-    float unk420;                       // 420
-    float animationAngleMod;                       // 424  src: GUESS (low) (field of HighProcessData)
-    float unk428;                       // 428
-    float unk42C;                       // 42C
-    unsigned long long animationSetCallbackFunctor;          // 430  src: GUESS (low) (field of HighProcessData)
-    unsigned int absorbTimer;                // 438  src: GUESS (low) (field of HighProcessData)
-    unsigned char _pad_43C[0x4];
-    unsigned long long crimeToReactTo;          // 440  src: GUESS (low) (field of HighProcessData)
-    unsigned int procedureUseCount;                // 448  src: GUESS (low) (field of HighProcessData)
-    unsigned char unk44C[0x8];          // 44C  src: SHAPE (embedded object: address only)
-    unsigned char greetingPlayer[0x8];          // 454  src: SHAPE (embedded object: address only); name src: GUESS (low) (field of HighProcessData)
-    unsigned char unequippedArmorToSwim[0x8];          // 45C  src: SHAPE (embedded object: address only); name src: GUESS (low) (field of HighProcessData)
-    unsigned char queuedActivation[0x8];          // 464  src: SHAPE (embedded object: address only); name src: GUESS (low) (field of HighProcessData)
-    unsigned int fistsDrawn;                // 46C  src: GUESS (low) (field of HighProcessData)
-    unsigned short doorActivated;              // 470  src: GUESS (low) (field of HighProcessData)
-    unsigned char aggroRadiusStarted;               // 472  src: GUESS (low) (field of HighProcessData)
-    unsigned char _pad_473[0x5];
-};
-static_assert(sizeof(Struct_14071b5f0_self) == 0x478, "Struct_14071b5f0_self layout");
-}
-extern "C" float GetRandomFloatInRange(float a, float b);  // 14041fa20
-extern "C" char* sub_14071b5d0(char* a);
-extern "C" char* BSTArrayBase_ctor(char* a);  // 140ce0970
-extern "C" char* BSTArrayHeapAllocator_ctor(char* a);  // 140ce0cb0
-extern "C" unsigned int* BSReadWriteLock_ctor(unsigned int* p);  // 140ce3230
-extern "C" void* BSPathingLocation_ctor_b65c0(void* p);  // 1411b65c0
+extern "C" float GetRandomFloatInRange(float a, float b) throw(...);  // 14041fa20
+extern "C" char* BSTArrayBase_ctor(void* array) throw(...);  // 140ce0970
+extern "C" char* BSTArrayHeapAllocator_ctor(void* array) throw(...);  // 140ce0cb0
+extern "C" unsigned int* BSReadWriteLock_ctor(unsigned int* p) throw(...);  // 140ce3230
+extern "C" void* BSPathingLocation_ctor_b65c0(void* p) throw(...);  // 1411b65c0
 extern "C" void EmptyFunction_eacd0(void* p);  // 1405eacd0
 extern "C" char vtbl_1417fffb8[];
 extern "C" char vtbl_1419215e8[];
@@ -368,73 +189,372 @@ extern "C" float DAT_14331c458;
 extern "C" float DAT_14331c45c;
 extern "C" float DAT_14331c460;
 extern "C" volatile long DAT_14331c620;
-namespace {
+namespace high_process {
 
-struct DtorNoop {
-    static __forceinline void dtor(void* p) { EmptyFunction_eacd0(p); }
+// The original calls a function that does nothing where a member of these classes is given up.
+struct Array {  // BSTArray
+    struct Allocator {
+        void* data;         // 00
+        unsigned capacity;  // 08
+        __forceinline Allocator() { BSTArrayHeapAllocator_ctor(this); }
+        __forceinline ~Allocator() { EmptyFunction_eacd0(this); }
+    };
+    struct Count {
+        unsigned size;  // 00
+        __forceinline Count() { BSTArrayBase_ctor(this); }
+        __forceinline ~Count() { EmptyFunction_eacd0(this); }
+    };
+    Allocator allocator;  // 00
+    Count count;          // 10
+    __forceinline Array() {}
+    __forceinline ~Array() { EmptyFunction_eacd0(this); }
+};
+static_assert(sizeof(Array) == 0x18, "Array layout");
+
+struct SmallArray {  // BSTSmallArray
+    unsigned capacity;   // 00  with the highest bit: the elements are within the array
+    void* data;         // 08
+    Array::Count count;  // 10
+    __forceinline SmallArray() : capacity(0x80000000) {}
+    __forceinline ~SmallArray() { EmptyFunction_eacd0(this); }
+};
+static_assert(sizeof(SmallArray) == 0x18, "SmallArray layout");
+
+struct Point3 {
+    float x, y, z;
+    __forceinline Point3() : x(NiPoint3_ZERO), y(g_HighProcessData_ctor_float), z(g_HighProcessData_ctor_float_2) {}
 };
 
-struct Sub0cb0 {
-    char pad[0x10];
-    __forceinline Sub0cb0() { BSTArrayHeapAllocator_ctor((char*)this); }
-    __forceinline ~Sub0cb0() { DtorNoop::dtor(this); }
+struct Handle {
+    unsigned value;
+    __forceinline Handle() : value(*(const unsigned*)&BSUntypedPointerHandle_16_10_hNull) {}
 };
 
-struct Sub0970 {
-    char pad[0x08];
-    __forceinline Sub0970() { BSTArrayBase_ctor((char*)this); }
-    __forceinline ~Sub0970() { DtorNoop::dtor(this); }
+struct Target {  // an ObjectRefHandle that begins with 0
+    unsigned value;
+    __forceinline Target() : value(0) {}
 };
 
-struct Pair30 {
-    Sub0cb0 a;
-    Sub0970 b;
-    __forceinline Pair30() {}
-    __forceinline ~Pair30() { DtorNoop::dtor(this); }
+struct AnimationSequencer {  // BGSAnimationSequencer
+    unsigned sequenceCount;    // 00  src: COMMONLIB (BGSAnimationSequencer::numSequences)
+    uint64_t _pad_8;
+    unsigned _pad_10;
+    unsigned capacity;         // 14  src: COMMONLIB (BSTScatterTable)
+    unsigned free;             // 18  src: COMMONLIB (BSTScatterTable)
+    unsigned good;             // 1C  src: COMMONLIB (BSTScatterTable)
+    const void* sentinel;      // 20  src: COMMONLIB (BSTScatterTable)
+    uint64_t _pad_28;
+    void* entries;             // 30  src: COMMONLIB (BSTScatterTable)
+    __forceinline AnimationSequencer() : sequenceCount(0), capacity(0), free(0), good(0), sentinel(BSTScatterTableKernel_QTerminatorAddr_deadbeef), entries(nullptr) {}
+};
+static_assert(sizeof(AnimationSequencer) == 0x38, "AnimationSequencer layout");
+
+struct MovementType {  // Movement::TypeData
+    struct Speeds {
+        float values[2];  // 00  src: COMMONLIB (Movement::MaxSpeeds)  walking, running
+        __forceinline Speeds() {
+            for (int i = 0; i < 2; ++i)
+                values[i] = 0;
+        }
+    };
+    struct MaxSpeeds {
+        Speeds speeds[5];            // 00  src: COMMONLIB (Movement::MaxSpeeds::speeds)  left, right, forward, back, turning
+        __forceinline MaxSpeeds() {}
+    };
+    const char* typeName;  // 00  src: COMMONLIB (Movement::TypeData::typeName)
+    MaxSpeeds maxSpeeds;   // 08  src: COMMONLIB (Movement::TypeData::defaultData)
+    float rotateWhileMovingRun;  // 30  src: COMMONLIB (Movement::MaxSpeeds::rotateWhileMovingRun)
+    float directional;     // 34  src: COMMONLIB (Movement::TypeData)
+    float movementSpeed;   // 38  src: COMMONLIB (Movement::TypeData)
+    float rotationSpeed;   // 3C  src: COMMONLIB (Movement::TypeData)
+    __forceinline MovementType() : typeName(nullptr), rotateWhileMovingRun(0), directional(FLT_MAX), movementSpeed(FLT_MAX), rotationSpeed(FLT_MAX) {}
+};
+static_assert(sizeof(MovementType) == 0x40, "MovementType layout");
+
+struct PathingLocation {  // BSPathingLocation
+    char data[0x30];
+    __forceinline PathingLocation() { BSPathingLocation_ctor_b65c0(this); }
+    __forceinline ~PathingLocation() { EmptyFunction_eacd0(this); }
 };
 
-struct Sub1a0 {
-    char pad[0x30];
-    __forceinline Sub1a0() { BSPathingLocation_ctor_b65c0(this); }
-    __forceinline ~Sub1a0() { DtorNoop::dtor(this); }
+struct ReadWriteLock {
+    unsigned writerThread, state;
+    __forceinline ReadWriteLock() { BSReadWriteLock_ctor(&writerThread); }
 };
 
-struct Sub2fc {
-    char pad[0x0c];
-    __forceinline Sub2fc() { sub_14071b5d0((char*)this); }
-    __forceinline ~Sub2fc() { EmptyFunction_eacd0(this); }
+struct SoundHandle {  // BSSoundHandle
+    int soundId;         // 00
+    bool assumeSuccess;  // 04
+    int state;           // 08
+    SoundHandle() : soundId(-1), assumeSuccess(false), state(0) {}
+    ~SoundHandle() { EmptyFunction_eacd0(this); }
 };
 
-struct Sub400 {
-    uint32_t f0;
-    char pad[0x0c];
-    Sub0970 b;
-    __forceinline Sub400() : f0(0x80000000) {}
-    __forceinline ~Sub400() { DtorNoop::dtor(this); }
+struct Timer {  // AITimer
+    float start;  // 00
+    float delay;  // 04
+    __forceinline Timer() : start(0), delay(0) {}
 };
 
 struct StandardDetectionListener {
-    void* vtbl;
-    volatile long refCount;
-    uint32_t pad;
+    const void* vtbl;       // 00
+    volatile long refCount; // 08
 
-    static void* operator new(size_t sz) {
-        if ((*(volatile int*)&MemoryManager_Instance_uiinitFence) != 2) {
-            MemoryManager_Instance_cbuffer.OneTimeInit(&(*(volatile int*)&MemoryManager_Instance_uiinitFence));
-        }
-        return ((void* (*)(MemoryManager* memoryManager, size_t size, unsigned align, bool aligned))MemoryManager_Allocate_size_align_aligned)(&MemoryManager_Instance_cbuffer, sz, 0, false);
+    static void* operator new(size_t size) throw(...) {
+        if (*(int*)&MemoryManager_Instance_uiinitFence != 2)
+            MemoryManager_Instance_cbuffer.OneTimeInit((volatile int*)&MemoryManager_Instance_uiinitFence);
+        return ((void* (*)(MemoryManager* manager, size_t size, unsigned align, bool aligned))MemoryManager_Allocate_size_align_aligned)(&MemoryManager_Instance_cbuffer, size, 0, false);
     }
     static void operator delete(void*) noexcept {}
 
     __forceinline StandardDetectionListener() {
-        vtbl = vtbl_1417fffb8;
+        vtbl = vtbl_1417fffb8;  // NiRefObject
         refCount = 0;
         _InterlockedIncrement(&NiRefObject_ms_uiObjects);
         vtbl = vtbl_1419215e8;
     }
 };
 
+struct ListenerPointer {  // NiPointer
+    StandardDetectionListener* object;
+    __forceinline ListenerPointer() : object(nullptr) {}
+    __forceinline ~ListenerPointer() { EmptyFunction_eacd0(this); }
+    __forceinline void operator=(StandardDetectionListener* other) {
+        StandardDetectionListener* const old = object;
+        if (old == other)
+            return;
+        if (other)
+            _InterlockedIncrement(&other->refCount);
+        object = other;
+        if (old && _InterlockedExchangeAdd(&old->refCount, -1) == 1)
+            ((NiRefObject*)old)->DeleteThis();
+    }
+};
+
+// The same object as HighProcessData (types/HighProcessData.h), with members that have constructors
+struct HighProcess {
+    unsigned voiceState;                        // 000  src: COMMONLIB (HighProcessData::voiceState)
+    TESShout* currentShout;                     // 008  src: COMMONLIB (HighProcessData::currentShout)
+    int currentShoutVariation;                  // 010  src: COMMONLIB (HighProcessData::currentShoutVariation)
+    float voiceTimeElapsed;                     // 014  src: COMMONLIB (HighProcessData::voiceTimeElapsed)
+    float voiceRecoveryTime;                    // 018  src: COMMONLIB (HighProcessData::voiceRecoveryTime)
+    float healthRegenDelay;                     // 01C  src: COMMONLIB (HighProcessData::healthRegenDelay)
+    float staminaRegenDelay;                    // 020  src: COMMONLIB (HighProcessData::staminaRegenDelay)
+    float magickaRegenDelay;                    // 024  src: COMMONLIB (HighProcessData::magickaRegenDelay)
+    void* sandboxLocation;                      // 028  src: GUESS (medium)
+    Array lastSpokenToArray;                    // 030  src: COMMONLIB (HighProcessData::lastSpokenToArray)
+    uint64_t lastSpokenToLock;                  // 048  src: GUESS (high)
+    AnimationSequencer animSequencer;           // 050  src: COMMONLIB (HighProcessData::animSequencer)
+    Point3 pathingCurrentMovementSpeed;         // 088  src: COMMONLIB (HighProcessData::pathingCurrentMovementSpeed)
+    Point3 pathingCurrentRotationSpeed;         // 094  src: COMMONLIB (HighProcessData::pathingCurrentRotationSpeed)
+    Point3 pathingDesiredPosition;              // 0A0  src: COMMONLIB (HighProcessData::pathingDesiredPosition)
+    Point3 pathingDesiredOrientation;           // 0AC  src: COMMONLIB (HighProcessData::pathingDesiredOrientation)
+    Point3 pathingDesiredMovementSpeed;         // 0B8  src: COMMONLIB (HighProcessData::pathingDesiredMovementSpeed)
+    Point3 pathingDesiredRotationSpeed;         // 0C4  src: COMMONLIB (HighProcessData::pathingDesiredRotationSpeed)
+    float motionFeedbackTimer;                  // 0D0  src: FO4_PDB
+    float lastBumpDirection;                    // 0D4  src: COMMONLIB (HighProcessData::lastBumpDirection)
+    Handle lastExtDoorActivated;                // 0D8  src: COMMONLIB (HighProcessData::lastExtDoorActivated)
+    float activationHeight;                     // 0DC  src: COMMONLIB (HighProcessData::activationHeight)
+    Handle reanimateCaster;                     // 0E0  src: COMMONLIB (HighProcessData::reanimateCaster)
+    MagicItem* reanimateSpell;                  // 0E8  src: COMMONLIB (HighProcessData::reanimateSpell)
+    MovementType currentMovementType;           // 0F0  src: COMMONLIB (HighProcessData::currentMovementType)
+    unsigned fadeState;                         // 130  src: COMMONLIB (HighProcessData::fadeState)
+    float fadeAlpha;                            // 134  src: COMMONLIB (HighProcessData::fadeAlpha)
+    TESObjectREFR* fadeTrigger;                 // 138  src: COMMONLIB (HighProcessData::fadeTrigger)
+    Target headTrackTarget[6];                  // 140  src: COMMONLIB (HighProcessData::headTrackTarget)
+    bool headTracked[6];                        // 158  src: COMMONLIB (HighProcessData::headTracked)
+    float headTrackTargetTimer;                 // 160  src: COMMONLIB (HighProcessData::headTrackTargetTimer)
+    Point3 headTrackTargetOffset;               // 164  src: COMMONLIB (HighProcessData::headTrackTargetOffset)
+    float headTrackHoldOffsetHoldTimer;         // 170  src: COMMONLIB (HighProcessData::headTrackHoldOffsetHoldTimer)
+    float headTrackTargetOffsetTimer;           // 174  src: COMMONLIB (HighProcessData::headTrackTargetOffsetTimer)
+    Handle lastTarget;                          // 178  src: COMMONLIB (HighProcessData::lastTarget)
+    Handle pathLookAtTarget;                    // 17C  src: COMMONLIB (HighProcessData::pathLookAtTarget)
+    void* unk180;                               // 180
+    void* unk188;                               // 188
+    void* unk190;                               // 190
+    void* unk198;                               // 198
+    PathingLocation cachedPathingLocation;      // 1A0  src: FO4_PDB (high)
+    void* cachedPathingLocationNavmesh;         // 1D0  src: FO4_PDB (high)
+    uint64_t cachedPathingLocationLock;         // 1D8  src: FO4_PDB
+    float prevTailPitchChange;                  // 1E0  src: FO4_PDB
+    float cachedActorHeight;                    // 1E4  src: COMMONLIB (HighProcessData::cachedActorHeight)
+    NiRefObject* phantom;                       // 1E8  src: GUESS (high)
+    unsigned iniDetectDoorsForPathingTime;      // 1F0  src: EXE
+    float bumpTimer;                            // 1F4  src: COMMONLIB (HighProcessData::bumpTimer)
+    float bumpReactionSmallWaitTimer;           // 1F8  src: EXE
+    int bumpedState;                            // 1FC  src: COMMONLIB (HighProcessData::bumpedState)
+    float takeBackTimer;                        // 200  src: COMMONLIB (HighProcessData::takeBackTimer)
+    void* avoidAreas;                           // 208  src: FO4_PDB
+    float avoidWaitTimer;                       // 210  src: COMMONLIB (HighProcessData::avoidWaitTimer)
+    unsigned playerActionReaction;              // 214  src: COMMONLIB (HighProcessData::playerActionReaction)
+    const char* voiceSubtitle;                  // 218  src: COMMONLIB (HighProcessData::voiceSubtitle)
+    Array knowledgeArray;                       // 220  src: COMMONLIB (HighProcessData::knowledgeArray)
+    ReadWriteLock knowledgeLock;                // 238  src: COMMONLIB (HighProcessData::knowledgeLock)
+    Array queueofGreetings;                     // 240  src: COMMONLIB (HighProcessData::queueofGreetings)
+    BGSAttackData* attackData;                  // 258  src: COMMONLIB (HighProcessData::attackData)
+    Point3 locationOffsetByWaterPoint;          // 260  src: COMMONLIB (HighProcessData::locationOffsetByWaterPoint)
+    void* dialogueTopic;                        // 270  src: GUESS (high)
+    float distanceSqFromPlayer;                 // 278  src: FO4_PDB
+    Point3 deathForceDirection;                 // 27C  src: COMMONLIB (HighProcessData::deathForceDirection)
+    float deathForce;                           // 288  src: COMMONLIB (HighProcessData::deathForce)
+    float lastAngleToCamera;                    // 28C  src: FO4_PDB
+    float aiTalkToNPCTimer;                     // 290  src: EXE
+    float detectListTimer;                      // 294  src: FO4_PDB
+    float idleChatterTimer;                     // 298  src: FO4_PDB
+    float clearTalkToListTimer;                 // 29C  src: COMMONLIB (HighProcessData::clearTalkToListTimer)
+    float maxAlpha;                             // 2A0  src: COMMONLIB (HighProcessData::maxAlpha)
+    float evaluatePackageTimer;                 // 2A4  src: EXE
+    uint64_t actionDelayTimer;                  // 2A8  src: GUESS (medium)
+    float checkToTalkTimer;                     // 2B0  src: COMMONLIB (HighProcessData::checkToTalkTimer)
+    unsigned randomEventID;                     // 2B4  src: FO4_PDB
+    uint64_t unk2B8;                            // 2B8
+    uint64_t unk2C0;                            // 2C0
+    uint64_t unk2C8;                            // 2C8
+    uint64_t unk2D0;                            // 2D0
+    unsigned animAction;                        // 2D8  src: COMMONLIB (HighProcessData::animAction)
+    Point3 leftWeaponLastPos;                   // 2DC  src: COMMONLIB (HighProcessData::leftWeaponLastPos)
+    Point3 rightWeaponLastPos;                  // 2E8  src: COMMONLIB (HighProcessData::rightWeaponLastPos)
+    Handle greetActor;                          // 2F4  src: COMMONLIB (HighProcessData::greetActor)
+    float soundDelay;                           // 2F8  src: COMMONLIB (HighProcessData::soundDelay)
+    SoundHandle soundHandles[2];                // 2FC  src: COMMONLIB (HighProcessData::soundHandles)
+    float greetingTimer;                        // 314  src: COMMONLIB (HighProcessData::greetingTimer)
+    float exclusiveTimer;                       // 318  src: COMMONLIB (HighProcessData::exclusiveTimer)
+    float idleTimer;                            // 31C  src: COMMONLIB (HighProcessData::idleTimer)
+    float detectGreetTimer;                     // 320  src: COMMONLIB (HighProcessData::detectGreetTimer)
+    float breathTimer;                          // 324  src: COMMONLIB (HighProcessData::breathTimer)
+    float voiceTimer;                           // 328  src: COMMONLIB (HighProcessData::voiceTimer)
+    float dyingTimer;                           // 32C  src: COMMONLIB (HighProcessData::dyingTimer)
+    TESTopicInfo* lastGreeting;                 // 330  src: COMMONLIB (HighProcessData::lastGreeting)
+    uint64_t unk338;                            // 338
+    float awarePlayerTimer;                     // 340  src: COMMONLIB (HighProcessData::awarePlayerTimer)
+    TESIdleForm* currentProcessIdle;            // 348  src: COMMONLIB (HighProcessData::currentProcessIdle)
+    Handle currentIdleRefHandle;                // 350  src: GUESS (medium)
+    unsigned idleTargetHandle;                  // 354  src: FO4_PDB
+    void* commandPackage;                       // 358  src: FO4_PDB
+    DialogueItem* greetTopic;                   // 360  src: COMMONLIB (HighProcessData::greetTopic)
+    unsigned expressionOverride;                // 368  src: GUESS (medium)
+    Handle refHandle;                           // 36C  src: GUESS (high)
+    void* faceGenGeomHandle;                    // 370  src: COMMONLIB (HighProcessData::faceGenGeomHandle)
+    uint64_t packageTimeLimit;                  // 378  src: GUESS (medium)
+    NiBillboardNode* healthBarNode;             // 380  src: COMMONLIB (HighProcessData::healthBarNode)
+    float actorHealthPercentage;                // 388  src: FO4_PDB
+    unsigned healthBarEmittanceValue;           // 38C  src: FO4_PDB
+    unsigned numberGuardsPursuing;              // 390  src: COMMONLIB (HighProcessData::numberGuardsPursuing)
+    float reEquipArmorTimer;                    // 394  src: COMMONLIB (HighProcessData::reEquipArmorTimer)
+    void* leveledSpellList;                     // 398  src: COMMONLIB (HighProcessData::leveledSpellList)
+    float detectionModifier;                    // 3A0  src: COMMONLIB (HighProcessData::detectionModifier)
+    float detectionModifierTimer;               // 3A4  src: COMMONLIB (HighProcessData::detectionModifierTimer)
+    float lightLevel;                           // 3A8  src: COMMONLIB (HighProcessData::lightLevel)
+    float sceneHeadTrackTimer;                  // 3AC  src: COMMONLIB (HighProcessData::sceneHeadTrackTimer)
+    float pCapVoiceFailsafeTimer;               // 3B0  src: COMMONLIB (HighProcessData::pCapVoiceFailsafeTimer)
+    void* lipSynchAnimHandle;                   // 3B8  src: FO4_PDB
+    float lipAnimTime;                          // 3C0  src: GUESS (high)
+    MuzzleFlashEntry* muzzleFlash;              // 3C8  src: COMMONLIB (HighProcessData::muzzleFlash)
+    unsigned detectionCounter;                  // 3D0  src: FNV_XBOX_PDB
+    DetectionEvent* actorsGeneratedDetectionEvent;// 3D8  src: COMMONLIB (HighProcessData::actorsGeneratedDetectionEvent)
+    ListenerPointer detectionListener;          // 3E0  src: COMMONLIB (HighProcessData::detectionListener)
+    Timer updateDetectionTimer;                 // 3E8  src: FO4_PDB
+    PathingRequestFlee* request;                // 3F0  src: FO4_PDB
+    unsigned replacedItemTypes;                 // 3F8  src: GUESS (high)
+    SmallArray queuedAnimationActions;          // 400  src: GUESS (high)
+    Point3 animationDelta;                      // 418  src: COMMONLIB (HighProcessData::animationDelta)
+    Point3 animationAngleMod;                   // 424  src: COMMONLIB (HighProcessData::animationAngleMod)
+    void* animationSetCallbackFunctor;          // 430  src: GUESS (medium)
+    float absorbTimer;                          // 438  src: COMMONLIB (HighProcessData::absorbTimer)
+    float tryTalkIdleTimer;                     // 43C  src: FO4_PDB
+    Crime* crimeToReactTo;                      // 440  src: COMMONLIB (HighProcessData::crimeToReactTo)
+    uint16_t procedureUseCount;                 // 448  src: GUESS (medium)
+    int16_t unk44A;                             // 44A  src: SHAPE
+    unsigned unk44C;                            // 44C  src: SHAPE
+    bool processGreetSayTo;                     // 450  src: FO4_PDB
+    bool checkDeadTalk;                         // 451  src: FO4_PDB
+    bool skippedUpdate;                         // 452  src: FO4_PDB
+    bool automaticFireAtLeastOne;               // 453  src: FO4_PDB
+    bool greetingPlayer;                        // 454  src: COMMONLIB (HighProcessData::greetingPlayer)
+    bool pickNewIdle;                           // 455  src: FO4_PDB
+    bool skipVoiceEndIdleStop;                  // 456  src: FO4_PDB
+    bool detectAlert;                           // 457  src: COMMONLIB (HighProcessData::detectAlert)
+    bool talkingToPC;                           // 458  src: COMMONLIB (HighProcessData::talkingToPC)
+    bool inCommandState;                        // 459  src: COMMONLIB (HighProcessData::inCommandState)
+    bool activateAnim;                          // 45A  src: FO4_PDB
+    bool stop;                                  // 45B  src: FO4_PDB
+    bool unequippedArmorToSwim;                 // 45C  src: FO4_PDB
+    bool allowForceReadyWeapon;                 // 45D  src: FO4_PDB
+    bool activateReady;                         // 45E  src: FO4_PDB
+    bool isDualCasting;                         // 45F  src: COMMONLIB (HighProcessData::isDualCasting)
+    bool getPlantedExplosive;                   // 460  src: COMMONLIB (HighProcessData::getPlantedExplosive)
+    bool approachingAutoTeleportDoor;           // 461  src: COMMONLIB (HighProcessData::approachingAutoTeleportDoor)
+    bool arrested;                              // 462  src: COMMONLIB (HighProcessData::arrested)
+    bool forceGreeting;                         // 463  src: FO4_PDB (high)
+    bool queuedActivation;                      // 464  src: FO4_PDB
+    bool isDoingSayTo;                          // 465  src: FO4_PDB
+    bool hiding;                                // 466  src: FO4_PDB
+    bool stopShoutAudioManually;                // 467  src: FO4_PDB
+    bool farGeometry;                           // 468  src: COMMONLIB (HighProcessData::farGeometry)
+    bool procedureDoesEquip;                    // 469  src: FO4_PDB
+    bool forceRotate;                           // 46A  src: FO4_PDB
+    bool deathDialogue;                         // 46B  src: COMMONLIB (HighProcessData::deathDialogue)
+    bool fistsDrawn;                            // 46C  src: COMMONLIB (HighProcessData::fistsDrawn)
+    bool freezeGraphLocomotionChannels;         // 46D  src: FO4_PDB
+    bool freezeGraphLocomotionEvents;           // 46E  src: FO4_PDB
+    bool allowRotation;                         // 46F  src: COMMONLIB (HighProcessData::allowRotation)
+    bool doorActivated;                         // 470  src: COMMONLIB (HighProcessData::doorActivated)
+    bool startedDialogue;                       // 471  src: FO4_PDB
+    bool aggroRadiusStarted;                    // 472  src: COMMONLIB (HighProcessData::aggroRadiusStarted)
+
+    __declspec(noinline) HighProcess() throw(...);
+};
+static_assert(offsetof(HighProcess, queuedAnimationActions) == 0x400 && offsetof(HighProcess, aggroRadiusStarted) == 0x472, "HighProcess layout");
+static_assert(sizeof(HighProcess) == 0x478, "HighProcess layout");
+
+HighProcess::HighProcess()
+        : voiceState(0), currentShout(nullptr), currentShoutVariation(-1), voiceTimeElapsed(0), voiceRecoveryTime(0), healthRegenDelay(0),
+          staminaRegenDelay(0), magickaRegenDelay(0), sandboxLocation(nullptr), lastSpokenToLock(0), motionFeedbackTimer(0),
+          lastBumpDirection(0), activationHeight(0), reanimateSpell(nullptr), fadeState(1), fadeAlpha(0), fadeTrigger(nullptr),
+          headTrackTargetTimer(-1.0f), headTrackHoldOffsetHoldTimer(fAIHeadTrackStayInOffsetMax), headTrackTargetOffsetTimer(0),
+          unk180(nullptr), unk188(nullptr), unk190(nullptr), unk198(nullptr), cachedPathingLocationNavmesh(nullptr),
+          cachedPathingLocationLock(0), prevTailPitchChange(FLT_MAX), cachedActorHeight(0), phantom(nullptr),
+          iniDetectDoorsForPathingTime(0), bumpTimer(0), bumpReactionSmallWaitTimer(0), bumpedState(-1), takeBackTimer(-1.0f),
+          avoidAreas(nullptr), avoidWaitTimer(0), playerActionReaction(0), voiceSubtitle(nullptr), attackData(nullptr),
+          dialogueTopic(nullptr), distanceSqFromPlayer(-1.0f), deathForce(fDeathForceCleared_Combat), lastAngleToCamera(0),
+          aiTalkToNPCTimer(0), detectListTimer(0), clearTalkToListTimer(fAItalktosameNPCtimer), maxAlpha(1.0f), evaluatePackageTimer(0),
+          actionDelayTimer(0), randomEventID(0xFFFFFFFF), unk2B8(0), unk2C0(0), unk2C8(0), unk2D0(0), animAction(0xFFFFFFFF),
+          soundDelay(0), greetingTimer(0), exclusiveTimer(0), idleTimer(fAIIdleWaitTime), detectGreetTimer(0), breathTimer(20.0f),
+          voiceTimer(0), dyingTimer(0), lastGreeting(nullptr), unk338(0), awarePlayerTimer(0), currentProcessIdle(nullptr),
+          commandPackage(nullptr), greetTopic(nullptr), expressionOverride(0), faceGenGeomHandle(nullptr), packageTimeLimit(0),
+          healthBarNode(nullptr), actorHealthPercentage(1.0f), healthBarEmittanceValue(0), numberGuardsPursuing(0), reEquipArmorTimer(0),
+          leveledSpellList(nullptr), detectionModifier(0), detectionModifierTimer(0), lightLevel(0),
+          sceneHeadTrackTimer(fAIStayonScriptHeadtrack), pCapVoiceFailsafeTimer(0), lipSynchAnimHandle(nullptr), lipAnimTime(0),
+          muzzleFlash(nullptr), detectionCounter(uiStaticDetectionCounter), actorsGeneratedDetectionEvent(nullptr), request(nullptr),
+          replacedItemTypes(0xFFFFFFFF), animationSetCallbackFunctor(nullptr), absorbTimer(0), crimeToReactTo(nullptr),
+          procedureUseCount(0), unk44A(-1), unk44C(0), processGreetSayTo(false), checkDeadTalk(false), skippedUpdate(false),
+          automaticFireAtLeastOne(false), greetingPlayer(false), pickNewIdle(true), skipVoiceEndIdleStop(false), detectAlert(false),
+          talkingToPC(false), inCommandState(false), activateAnim(false), stop(false), unequippedArmorToSwim(false),
+          allowForceReadyWeapon(false), activateReady(true), isDualCasting(false), getPlantedExplosive(false),
+          approachingAutoTeleportDoor(false), arrested(false), forceGreeting(false), queuedActivation(false), isDoingSayTo(false),
+          hiding(false), stopShoutAudioManually(false), farGeometry(false), procedureDoesEquip(false), forceRotate(false),
+          deathDialogue(false), fistsDrawn(false), freezeGraphLocomotionChannels(false), freezeGraphLocomotionEvents(false),
+          allowRotation(false), doorActivated(false), startedDialogue(false), aggroRadiusStarted(false)
+{
+    SKD_FN(14071b5f0);
+    for (int i = 0; i < 6; ++i) {
+        headTrackTarget[i].value = 0;
+        headTracked[i] = false;
+    }
+
+    // The detections of the actors are spread over twelve rounds.
+    if (++uiStaticDetectionCounter >= 12)
+        uiStaticDetectionCounter = 0;
+
+    idleChatterTimer = GetRandomFloatInRange(fIdleChatterCommentTimer, fIdleChatterCommentTimerMax);
+    checkToTalkTimer = GetRandomFloatInRange(fAISocialTimerForConversationsMin, fAISocialTimerForConversationsMax);
+    updateDetectionTimer.start = AITimer_fTimer;
+    updateDetectionTimer.delay = 0;
+    detectionListener = new StandardDetectionListener();
 }
+
+}  // namespace high_process
+
 // Opaque_140273420_arg: an object the code only passes on; src: SHAPE (class not known)
 struct Opaque_140273420_arg;
 extern "C" unsigned DAT_1420cc2f0;
@@ -799,208 +919,10 @@ void HighProcessData::RemoveFromLastSpokenTo(void* item__p) {
 }
 
 // sub_14071b5f0  name: HighProcessData::HighProcessData  // src: LE_MAP (??0HighProcessData@@QAE@XZ, matched within its source file (tools: small pool), confidence: high: second source: the FO4 pair found the same way)
-// sub_14071b5f0: ActorProcess / AI process data constructor
+// Everything that an actor needs only while near the player, at its first values.
 void* HighProcessData::Construct() {
-    SKD_FN(14071b5f0);
-    char* self /* src: GUESS (high) */ = (char*)this;
-    ((Struct_14071b5f0_self*)self)->voiceState = 0;
-    ((Struct_14071b5f0_self*)self)->currentShout = 0;
-    ((Struct_14071b5f0_self*)self)->currentShoutVariation = 0xFFFFFFFF;
-    *(uint64_t*)((Struct_14071b5f0_self*)self)->voiceTimeElapsed = 0;
-    *(uint64_t*)((Struct_14071b5f0_self*)self)->healthRegenDelay = 0;
-    ((Struct_14071b5f0_self*)self)->magickaRegenDelay = 0;
-    ((Struct_14071b5f0_self*)self)->sandboxLocation = 0;
-
-    __assume(self != nullptr);
-    new (self + 0x30) Pair30();
-
-    ((Struct_14071b5f0_self*)self)->lastSpokenToLock = 0;
-    ((Struct_14071b5f0_self*)self)->animSequencer = 0;
-    *(uint64_t*)((Struct_14071b5f0_self*)self)->unk64 = 0;
-    ((Struct_14071b5f0_self*)self)->unk6C = 0;
-    ((Struct_14071b5f0_self*)self)->tableTerminator = BSTScatterTableKernel_QTerminatorAddr_deadbeef;
-    ((Struct_14071b5f0_self*)self)->unk80 = 0;
-
-    for (int i = 0; i < 6; ++i) {  // src: GUESS (high)
-        ((Struct_14071b5f0_self_el*)((Struct_14071b5f0_self_h*)self)->points)[i].x = NiPoint3_ZERO;
-        ((Struct_14071b5f0_self_el*)((Struct_14071b5f0_self_h*)self)->points)[i].y = g_HighProcessData_ctor_float;
-        ((Struct_14071b5f0_self_el*)((Struct_14071b5f0_self_h*)self)->points)[i].z = g_HighProcessData_ctor_float_2;
-    }
-
-    ((Struct_14071b5f0_self*)self)->motionFeedbackTimer = 0;
-    ((Struct_14071b5f0_self*)self)->lastExtDoorActivated = (*(uint32_t*)&BSUntypedPointerHandle_16_10_hNull);
-    ((Struct_14071b5f0_self*)self)->activationHeight = 0;
-    ((Struct_14071b5f0_self*)self)->reanimateCaster = (*(uint32_t*)&BSUntypedPointerHandle_16_10_hNull);
-    ((Struct_14071b5f0_self*)self)->reanimateSpell = 0;
-    ((Struct_14071b5f0_self*)self)->currentMovementType = 0;
-
-    _ReadWriteBarrier();
-    uint64_t* f8Slots = (uint64_t*)(self + 0xF8);  // src: GUESS (medium)
-    for (int i = 0; i < 5; ++i) {  // src: GUESS (high)
-        f8Slots[i] = 0;
-    }
-    _ReadWriteBarrier();
-
-    ((Struct_14071b5f0_self*)self)->unk120 = 0;
-    ((Struct_14071b5f0_self*)self)->unk124 = 0x7F7FFFFF;
-    ((Struct_14071b5f0_self*)self)->unk128 = 0x7F7FFFFF;
-    ((Struct_14071b5f0_self*)self)->unk12C = 0x7F7FFFFF;
-    ((Struct_14071b5f0_self*)self)->fadeState = 1;
-    ((Struct_14071b5f0_self*)self)->fadeTrigger = 0;
-    ((Struct_14071b5f0_self*)self)->headTrackTarget = 0;
-    ((Struct_14071b5f0_self*)self)->unk148 = 0;
-    ((Struct_14071b5f0_self*)self)->unk150 = 0;
-    ((Struct_14071b5f0_self*)self)->headTrackTargetTimer = 0xBF800000;
-    ((Struct_14071b5f0_self*)self)->headTargetX = NiPoint3_ZERO;
-    ((Struct_14071b5f0_self*)self)->headTargetY = g_HighProcessData_ctor_float;
-    ((Struct_14071b5f0_self*)self)->headTargetZ = g_HighProcessData_ctor_float_2;
-    ((Struct_14071b5f0_self*)self)->headTrackHoldOffsetHoldTimer = fAIHeadTrackStayInOffsetMax;
-    ((Struct_14071b5f0_self*)self)->headTrackTargetOffsetTimer = 0;
-    ((Struct_14071b5f0_self*)self)->lastTarget = (*(uint32_t*)&BSUntypedPointerHandle_16_10_hNull);
-    ((Struct_14071b5f0_self*)self)->pathLookAtTarget = (*(uint32_t*)&BSUntypedPointerHandle_16_10_hNull);
-    ((Struct_14071b5f0_self*)self)->unk180 = 0;
-    ((Struct_14071b5f0_self*)self)->unk188 = 0;
-    ((Struct_14071b5f0_self*)self)->unk190 = 0;
-    ((Struct_14071b5f0_self*)self)->unk198 = 0;
-
-    new (self + 0x1A0) Sub1a0();
-
-    ((Struct_14071b5f0_self*)self)->cachedPathingLocationNavmesh = 0;
-    ((Struct_14071b5f0_self*)self)->cachedPathingLocationLock = 0;
-    ((Struct_14071b5f0_self*)self)->prevTailPitchChange = 0x7F7FFFFF;
-    ((Struct_14071b5f0_self*)self)->phantom = 0;
-    ((Struct_14071b5f0_self*)self)->iniDetectDoorsForPathingTime = 0;
-    ((Struct_14071b5f0_self*)self)->bumpReactionSmallWaitTimer = 0;
-    ((Struct_14071b5f0_self*)self)->bumpedState = 0xFFFFFFFF;
-    ((Struct_14071b5f0_self*)self)->takeBackTimer = 0xBF800000;
-    ((Struct_14071b5f0_self*)self)->avoidAreas = 0;
-    ((Struct_14071b5f0_self*)self)->avoidWaitTimer = 0;
-    ((Struct_14071b5f0_self*)self)->voiceSubtitle = 0;
-
-    new (self + 0x220) Pair30();
-    BSReadWriteLock_ctor((unsigned int*)(self + 0x238));  // src: GUESS (low)
-    new (self + 0x240) Pair30();
-
-    ((Struct_14071b5f0_self*)self)->attackData = 0;
-    ((Struct_14071b5f0_self*)self)->locationOffsetByWaterPoint = NiPoint3_ZERO;
-    ((Struct_14071b5f0_self*)self)->unk264 = g_HighProcessData_ctor_float;
-    ((Struct_14071b5f0_self*)self)->unk268 = g_HighProcessData_ctor_float_2;
-    ((Struct_14071b5f0_self*)self)->dialogueTopic = 0;
-    ((Struct_14071b5f0_self*)self)->distanceSqFromPlayer = 0xBF800000;
-    ((Struct_14071b5f0_self*)self)->deathForceDirection = NiPoint3_ZERO;
-    ((Struct_14071b5f0_self*)self)->unk280 = g_HighProcessData_ctor_float;
-    ((Struct_14071b5f0_self*)self)->unk284 = g_HighProcessData_ctor_float_2;
-    ((Struct_14071b5f0_self*)self)->deathForce = fDeathForceCleared_Combat;
-    *(uint64_t*)((Struct_14071b5f0_self*)self)->lastAngleToCamera = 0;
-    ((Struct_14071b5f0_self*)self)->detectListTimer = 0;
-    ((Struct_14071b5f0_self*)self)->clearTalkToListTimer = fAItalktosameNPCtimer;
-    ((Struct_14071b5f0_self*)self)->maxAlpha = 0x3F800000;
-    ((Struct_14071b5f0_self*)self)->actionDelayTimer = 0;
-    ((Struct_14071b5f0_self*)self)->randomEventID = 0xFFFFFFFF;
-    ((Struct_14071b5f0_self*)self)->unk2B8 = 0;
-    ((Struct_14071b5f0_self*)self)->unk2C0 = 0;
-    ((Struct_14071b5f0_self*)self)->unk2C8 = 0;
-    ((Struct_14071b5f0_self*)self)->unk2D0 = 0;
-    ((Struct_14071b5f0_self*)self)->animAction = 0xFFFFFFFF;
-    ((Struct_14071b5f0_self*)self)->leftWeaponLastPos = NiPoint3_ZERO;
-    ((Struct_14071b5f0_self*)self)->unk2E0 = g_HighProcessData_ctor_float;
-    ((Struct_14071b5f0_self*)self)->unk2E4 = g_HighProcessData_ctor_float_2;
-    ((Struct_14071b5f0_self*)self)->rightWeaponLastPos = NiPoint3_ZERO;
-    ((Struct_14071b5f0_self*)self)->unk2EC = g_HighProcessData_ctor_float;
-    ((Struct_14071b5f0_self*)self)->unk2F0 = g_HighProcessData_ctor_float_2;
-    ((Struct_14071b5f0_self*)self)->greetActor = (*(uint32_t*)&BSUntypedPointerHandle_16_10_hNull);
-    ((Struct_14071b5f0_self*)self)->soundDelay = 0;
-
-    struct Sub2fcArr {
-        Sub2fc arr[2];
-    };
-    new (self + 0x2FC) Sub2fcArr();
-
-    *(uint64_t*)((Struct_14071b5f0_self*)self)->greetingTimer = 0;
-    ((Struct_14071b5f0_self*)self)->idleTimer = fAIIdleWaitTime;
-    ((Struct_14071b5f0_self*)self)->detectGreetTimer = 0;
-    *(uint64_t*)((Struct_14071b5f0_self*)self)->breathTimer = 0x41A00000;
-    ((Struct_14071b5f0_self*)self)->dyingTimer = 0;
-    ((Struct_14071b5f0_self*)self)->lastGreeting = 0;
-    ((Struct_14071b5f0_self*)self)->unk338 = 0;
-    ((Struct_14071b5f0_self*)self)->awarePlayerTimer = 0;
-    ((Struct_14071b5f0_self*)self)->currentProcessIdle = 0;
-    ((Struct_14071b5f0_self*)self)->currentIdleRefHandle = (*(uint32_t*)&BSUntypedPointerHandle_16_10_hNull);
-    ((Struct_14071b5f0_self*)self)->commandPackage = 0;
-    ((Struct_14071b5f0_self*)self)->greetTopic = 0;
-    ((Struct_14071b5f0_self*)self)->expressionOverride = 0;
-    ((Struct_14071b5f0_self*)self)->refHandle = (*(uint32_t*)&BSUntypedPointerHandle_16_10_hNull);
-    ((Struct_14071b5f0_self*)self)->faceGenGeomHandle = 0;
-    ((Struct_14071b5f0_self*)self)->packageTimeLimit = 0;
-    ((Struct_14071b5f0_self*)self)->healthBarNode = 0;
-    ((Struct_14071b5f0_self*)self)->actorHealthPercentage = 0x3F800000;
-    ((Struct_14071b5f0_self*)self)->numberGuardsPursuing = 0;
-    ((Struct_14071b5f0_self*)self)->leveledSpellList = 0;
-    ((Struct_14071b5f0_self*)self)->detectionModifier = 0;
-    ((Struct_14071b5f0_self*)self)->lightLevel = 0;
-    ((Struct_14071b5f0_self*)self)->sceneHeadTrackTimer = fAIStayonScriptHeadtrack;
-    ((Struct_14071b5f0_self*)self)->pCapVoiceFailsafeTimer = 0;
-    ((Struct_14071b5f0_self*)self)->lipSynchAnimHandle = 0;
-    ((Struct_14071b5f0_self*)self)->lipAnimTime = 0;
-    ((Struct_14071b5f0_self*)self)->muzzleFlash = 0;
-    ((Struct_14071b5f0_self*)self)->detectionCounter = uiStaticDetectionCounter;
-    ((Struct_14071b5f0_self*)self)->actorsGeneratedDetectionEvent = 0;
-    ((Struct_14071b5f0_self*)self)->detectionListener = nullptr;
-    *(uint64_t*)&((Struct_14071b5f0_self*)self)->updateDetectionTimer = 0;
-    ((Struct_14071b5f0_self*)self)->request = 0;
-    ((Struct_14071b5f0_self*)self)->replacedItemTypes = 0xFFFFFFFF;
-
-    new (self + 0x400) Sub400();
-
-    ((Struct_14071b5f0_self*)self)->animationDelta = NiPoint3_ZERO;
-    ((Struct_14071b5f0_self*)self)->unk41C = g_HighProcessData_ctor_float;
-    ((Struct_14071b5f0_self*)self)->unk420 = g_HighProcessData_ctor_float_2;
-    ((Struct_14071b5f0_self*)self)->animationAngleMod = NiPoint3_ZERO;
-    ((Struct_14071b5f0_self*)self)->unk428 = g_HighProcessData_ctor_float;
-    ((Struct_14071b5f0_self*)self)->unk42C = g_HighProcessData_ctor_float_2;
-    ((Struct_14071b5f0_self*)self)->animationSetCallbackFunctor = 0;
-    ((Struct_14071b5f0_self*)self)->absorbTimer = 0;
-    ((Struct_14071b5f0_self*)self)->crimeToReactTo = 0;
-    ((Struct_14071b5f0_self*)self)->procedureUseCount = 0xFFFF0000;
-    *(uint64_t*)((Struct_14071b5f0_self*)self)->unk44C = 0;
-    *(uint64_t*)((Struct_14071b5f0_self*)self)->greetingPlayer = 0x100;
-    *(uint64_t*)((Struct_14071b5f0_self*)self)->unequippedArmorToSwim = 0x10000;
-    *(uint64_t*)((Struct_14071b5f0_self*)self)->queuedActivation = 0;
-    ((Struct_14071b5f0_self*)self)->fistsDrawn = 0;
-    ((Struct_14071b5f0_self*)self)->doorActivated = 0;
-    ((Struct_14071b5f0_self*)self)->aggroRadiusStarted = 0;
-
-    _ReadWriteBarrier();
-    ((Struct_14071b5f0_self*)self)->headTrackTarget = 0;
-    ((Struct_14071b5f0_self*)self)->headTracked = 0;
-    ((Struct_14071b5f0_self*)self)->unk148 = 0;
-    ((Struct_14071b5f0_self*)self)->unk150 = 0;
-    ((Struct_14071b5f0_self*)self)->unk15C = 0;
-
-    uint32_t nextIdx = uiStaticDetectionCounter + 1;  // src: GUESS (medium)
-    if (nextIdx >= 0xC) {
-        nextIdx = 0;
-    }
-    uiStaticDetectionCounter = nextIdx;
-
-    ((Struct_14071b5f0_self*)self)->idleChatterTimer = GetRandomFloatInRange(fIdleChatterCommentTimer, fIdleChatterCommentTimerMax);  // src: GUESS (low)
-    ((Struct_14071b5f0_self*)self)->checkToTalkTimer = GetRandomFloatInRange(fAISocialTimerForConversationsMin, fAISocialTimerForConversationsMax);  // src: GUESS (low)
-    ((Struct_14071b5f0_self*)self)->updateDetectionTimer = AITimer_fTimer;
-    ((Struct_14071b5f0_self*)self)->detectionInterval = 0;
-
-    StandardDetectionListener* listener = new StandardDetectionListener();  // src: GUESS (medium)
-    StandardDetectionListener* old = (StandardDetectionListener*)((Struct_14071b5f0_self*)self)->detectionListener;  // src: GUESS (medium)
-    if (old != listener) {
-        if (listener) {
-            _InterlockedIncrement(&listener->refCount);
-        }
-        ((Struct_14071b5f0_self*)self)->detectionListener = listener;
-        if (old && _InterlockedExchangeAdd(&old->refCount, -1) == 1) {
-            ((NiRefObject*)old)->DeleteThis();
-        }
-    }
-
-    return self;  // src: GUESS (low)
+    __assume(this != nullptr);
+    return new ((void*)this) high_process::HighProcess();
 }
 
 // sub_14071c490  name: HighProcessData::~HighProcessData  // src: LE_MAP (??1HighProcessData@@QAE@XZ, matched within its source file (tools: small pool), confidence: high: second source: the FO4 pair found the same way)

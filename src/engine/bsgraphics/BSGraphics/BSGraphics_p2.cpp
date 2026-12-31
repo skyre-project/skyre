@@ -1738,7 +1738,7 @@ int BSGraphics::ExecuteImagespacePass(void* effect__p, int lastFrameTarget, int 
     renderstate::SetTexture(kMotionSlot, 0);
     SetTarget(rendertargets::kNoTarget);
     const int previousDepth = (int)Return1_157a0(), depth = GetDepthStencilTarget_MAIN();
-    CopyTexture(rendertargets::Depth(previousDepth).texture, rendertargets::Depth(depth).texture);
+    CopyTexture(rendertargets::Data()->depthStencilTargets[previousDepth].texture, rendertargets::Data()->depthStencilTargets[depth].texture);
     effect->isFirstFrame = false;
     return target;
 }

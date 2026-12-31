@@ -1,55 +1,44 @@
-// fk11 -- the class owns functions of the original (names from its link map / debug information); its members are known in part (below)
+// fk11 -- the class owns functions of the original (names from its link map / debug information); its members (below) are the image and
+// the collection that ConvertCollectionMediaUploadStatusResponse (sub_1413fe710) reads: how far an uploaded image has come
 // Declares the methods of src/engine/bscore/BSPlatform/fk11.cpp;
 // keep it in step with the class file.
 #pragma once
+#include <intrin.h>
 #include <stddef.h>
 #include <stdint.h>
+#include "bnet_support.h"
 #include "skd.h"
 
+// A text of the client library that starts empty.
+template <size_t kRoom> struct fk11_Text : bnet::FixedString<kRoom> {
+    __forceinline fk11_Text() {
+        this->first = nullptr;
+        this->last = nullptr;
+        this->end = nullptr;
+        this->length = 0;
+        this->text[0] = 0;
+        _ReadWriteBarrier();  // the original reads the pointer again
+        this->last = this->first;
+    }
+};
+
 struct fk11 {
+    __forceinline fk11() : classification(0), mediaStatus(0), width(0), height(0), order(0), isDraftDeleted(false) {}
     SKD_METHOD void* Construct_14134b500();             // sub_14134b500
 
-    // members: what the methods of the class use; offsets from the original's code, the end of the class is not known
-    uint64_t unk00;                          // 00
-    uint64_t unk08;                          // 08
-    uint64_t unk10;                          // 10
-    uint64_t unk18;                          // 18
-    uint8_t unk20;                           // 20
-    unsigned char _pad_21[0x27];
-    uint64_t unk48;                          // 48
-    uint64_t unk50;                          // 50
-    uint64_t unk58;                          // 58
-    uint64_t unk60;                          // 60
-    uint64_t unk68;                          // 68
-    uint64_t unk70;                          // 70
-    uint8_t unk78;                           // 78
-    unsigned char _pad_79[0x3F];
-    uint64_t unkB8;                          // B8
-    uint64_t unkC0;                          // C0
-    uint64_t unkC8;                          // C8
-    uint64_t unkD0;                          // D0
-    uint8_t unkD8;                           // D8
-    unsigned char _pad_D9[0x3FF];
-    uint64_t unk4D8;                         // 4D8
-    uint64_t unk4E0;                         // 4E0
-    uint64_t unk4E8;                         // 4E8
-    uint64_t unk4F0;                         // 4F0
-    uint8_t unk4F8;                          // 4F8
-    unsigned char _pad_4F9[0x67];
-    uint64_t unk560;                         // 560
-    uint64_t unk568;                         // 568
-    uint64_t unk570;                         // 570
-    uint64_t unk578;                         // 578
-    uint8_t unk580;                          // 580
-    unsigned char _pad_581[0xF];
-    uint64_t unk590;                         // 590
-    uint64_t unk598;                         // 598
-    uint8_t unk5A0;                          // 5A0
-    unsigned char _pad_5A1[0x7];
-    uint64_t unk5A8;                         // 5A8
-    uint64_t unk5B0;                         // 5B0
-    uint64_t unk5B8;                         // 5B8
-    uint64_t unk5C0;                         // 5C0
-    uint8_t unk5C8;                          // 5C8
+    fk11_Text<0x28> mediaId;       // 000  // src: EXE (JSON member "media_id" in ConvertMediaItem)
+    uint64_t classification;       // 048  // src: EXE (JSON member "classification" in ConvertMediaItem)
+    uint64_t mediaStatus;          // 050  // src: EXE (JSON member "media_status" in ConvertMediaItem)
+    fk11_Text<0x40> s3Bucket;      // 058  // src: EXE (JSON member "s3bucket" in ConvertMediaItem)
+    fk11_Text<0x400> s3Key;        // 0B8  // src: EXE (JSON member "s3key" in ConvertMediaItem)
+    fk11_Text<100> fileName;       // 4D8  // src: EXE (JSON member "filename" in ConvertMediaItem)
+    fk11_Text<10> fileType;        // 560  // src: EXE (JSON member "file_type" in ConvertMediaItem)
+    uint32_t width;                // 590  // src: EXE (JSON member "width" in ConvertMediaItem)
+    uint32_t height;               // 594  // src: EXE (JSON member "height" in ConvertMediaItem)
+    uint64_t order;                // 598  // src: EXE (JSON member "order" in ConvertMediaItem)
+    bool isDraftDeleted;           // 5A0  // src: EXE (JSON member "draft_deleted" in ConvertMediaItem)
+    fk11_Text<0x28> collectionId;  // 5A8  // src: EXE (JSON member "collection_id")
 };
-static_assert(offsetof(fk11, unk5C8) == 0x5C8, "fk11 layout");
+static_assert(offsetof(fk11, s3Key) == 0xB8 && offsetof(fk11, fileName) == 0x4D8, "fk11 layout");
+static_assert(offsetof(fk11, width) == 0x590 && offsetof(fk11, collectionId) == 0x5A8, "fk11 layout");
+static_assert(sizeof(fk11) == 0x5F0, "fk11 layout");

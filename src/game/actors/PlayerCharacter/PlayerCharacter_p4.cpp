@@ -177,64 +177,6 @@ static_assert(sizeof(Struct_1407508a0_v35) == 0x28, "Struct_1407508a0_v35 layout
 }
 
 namespace {
-// Struct_1407508a0_this: the part of an object this function uses; src: SHAPE (a view, class not known)
-struct Struct_1407508a0_this {
-    unsigned char _pad_0[0x7EC];
-    unsigned int firstActionTime;                // 7EC  src: GUESS (low)
-    unsigned int firstActionRef;                // 7F0  src: GUESS (low)
-    unsigned int firstActionType;                // 7F4  src: GUESS (low)
-    unsigned int secondActionTime;                // 7F8  src: GUESS (low)
-    unsigned int secondActionRef;                // 7FC  src: GUESS (low)
-    unsigned int secondActionType;                // 800  src: GUESS (low)
-    unsigned int thirdActionTime;                // 804  src: GUESS (low)
-    unsigned int thirdActionRef;                // 808  src: GUESS (low)
-    unsigned int thirdActionType;                // 80C  src: GUESS (low)
-    unsigned int unk810;                // 810
-    unsigned int unk814;                // 814
-    unsigned int unk818;                // 818
-    unsigned int unk81C;                // 81C
-    unsigned int unk820;                // 820
-    unsigned int unk824;                // 824
-    unsigned int unk828;                // 828
-    unsigned int unk82C;                // 82C
-    unsigned int unk830;                // 830
-    unsigned int unk834;                // 834
-    unsigned int unk838;                // 838
-    unsigned int unk83C;                // 83C
-    unsigned int unk840;                // 840
-    unsigned int unk844;                // 844
-    unsigned int unk848;                // 848
-    unsigned int unk84C;                // 84C
-    unsigned int unk850;                // 850
-    unsigned int unk854;                // 854
-    unsigned int unk858;                // 858
-    unsigned int unk85C;                // 85C
-    unsigned int unk860;                // 860
-    unsigned int unk864;                // 864
-    unsigned int unk868;                // 868
-    unsigned int unk86C;                // 86C
-    unsigned int unk870;                // 870
-    unsigned char _pad_874[0x8];
-    unsigned int unk87C;  // 87C
-    unsigned char _pad_880[0x8];
-    unsigned int unk888;  // 888
-    unsigned char _pad_88C[0x8];
-    unsigned int unk894;  // 894
-    unsigned char _pad_898[0x4C];
-    unsigned int openCloseActivateTimer;  // 8E4  src: GUESS (low) (field of PlayerCharacter)
-    unsigned char _pad_8E8[0x2C];
-    unsigned int powerAttackTimer;  // 914  src: GUESS (low) (field of PlayerCharacter)
-    unsigned char _pad_918[0x40];
-    unsigned long long crimeCounts;          // 958  src: GUESS (low) (field of PlayerCharacter)
-    unsigned long long unk960;          // 960
-    unsigned long long unk968;          // 968
-    unsigned char _pad_970[0x17C];
-    unsigned int sunGazeTimer;  // AEC  src: GUESS (low) (field of PlayerCharacter)
-};
-static_assert(sizeof(Struct_1407508a0_this) == 0xAF0, "Struct_1407508a0_this layout");
-}
-
-namespace {
 // Struct_1407508a0_v19: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_1407508a0_v19 {
     unsigned char _pad_0[0x8];
@@ -1387,7 +1329,7 @@ void PlayerCharacter::Revert(BGSLoadFormBuffer* buf__p /* src: GUESS (medium) */
     *(uint8_t*)&this->playerFlags.greetingPlayer &= 0xdd;
     *(uint8_t*)&this->playerFlags.aiControlledFromPos &= 0xf1;
     *(uint8_t*)&this->playerFlags.aiControlledFromPos |= 0x01;
-    *(uint32_t*)&this->openCloseActivateTimer = 0x40a00000;
+    this->openCloseActivateTimer = 5.0f;
 
     PlayerCharacter_Show1stPerson((char*)this, 1);
 
@@ -1406,59 +1348,19 @@ void PlayerCharacter::Revert(BGSLoadFormBuffer* buf__p /* src: GUESS (medium) */
     this->sleepSeconds = 0;
     this->valueStolen = 0;
 
-    ((Struct_1407508a0_this*)this)->firstActionType = 0x10;
-    ((Struct_1407508a0_this*)this)->firstActionRef = BSUntypedPointerHandle_16_10_hNull;
-    ((Struct_1407508a0_this*)this)->firstActionTime = 0xbf800000;
-    ((Struct_1407508a0_this*)this)->secondActionType = 0x10;
-    ((Struct_1407508a0_this*)this)->secondActionRef = BSUntypedPointerHandle_16_10_hNull;
-    ((Struct_1407508a0_this*)this)->secondActionTime = 0xbf800000;
-    ((Struct_1407508a0_this*)this)->thirdActionType = 0x10;
-    ((Struct_1407508a0_this*)this)->thirdActionRef = BSUntypedPointerHandle_16_10_hNull;
-    ((Struct_1407508a0_this*)this)->thirdActionTime = 0xbf800000;
-    ((Struct_1407508a0_this*)this)->unk818 = 0x10;
-    ((Struct_1407508a0_this*)this)->unk814 = BSUntypedPointerHandle_16_10_hNull;
-    ((Struct_1407508a0_this*)this)->unk810 = 0xbf800000;
-    ((Struct_1407508a0_this*)this)->unk824 = 0x10;
-    ((Struct_1407508a0_this*)this)->unk820 = BSUntypedPointerHandle_16_10_hNull;
-    ((Struct_1407508a0_this*)this)->unk81C = 0xbf800000;
-    ((Struct_1407508a0_this*)this)->unk830 = 0x10;
-    ((Struct_1407508a0_this*)this)->unk82C = BSUntypedPointerHandle_16_10_hNull;
-    ((Struct_1407508a0_this*)this)->unk828 = 0xbf800000;
-    ((Struct_1407508a0_this*)this)->unk83C = 0x10;
-    ((Struct_1407508a0_this*)this)->unk838 = BSUntypedPointerHandle_16_10_hNull;
-    ((Struct_1407508a0_this*)this)->unk834 = 0xbf800000;
-    ((Struct_1407508a0_this*)this)->unk848 = 0x10;
-    ((Struct_1407508a0_this*)this)->unk844 = BSUntypedPointerHandle_16_10_hNull;
-    ((Struct_1407508a0_this*)this)->unk840 = 0xbf800000;
-    ((Struct_1407508a0_this*)this)->unk854 = 0x10;
-    ((Struct_1407508a0_this*)this)->unk850 = BSUntypedPointerHandle_16_10_hNull;
-    ((Struct_1407508a0_this*)this)->unk84C = 0xbf800000;
-    ((Struct_1407508a0_this*)this)->unk860 = 0x10;
-    ((Struct_1407508a0_this*)this)->unk85C = BSUntypedPointerHandle_16_10_hNull;
-    ((Struct_1407508a0_this*)this)->unk858 = 0xbf800000;
-    ((Struct_1407508a0_this*)this)->unk86C = 0x10;
-    ((Struct_1407508a0_this*)this)->unk868 = BSUntypedPointerHandle_16_10_hNull;
-    ((Struct_1407508a0_this*)this)->unk864 = 0xbf800000;
-    this->playerActionObjects[11].next = 0x10;
-    this->playerActionObjects[11].refObj = BSUntypedPointerHandle_16_10_hNull;
-    ((Struct_1407508a0_this*)this)->unk870 = 0xbf800000;
-    this->playerActionObjects[12].next = 0x10;
-    this->playerActionObjects[12].refObj = BSUntypedPointerHandle_16_10_hNull;
-    ((Struct_1407508a0_this*)this)->unk87C = 0xbf800000;
-    this->playerActionObjects[13].next = 0x10;
-    this->playerActionObjects[13].refObj = BSUntypedPointerHandle_16_10_hNull;
-    ((Struct_1407508a0_this*)this)->unk888 = 0xbf800000;
-    this->playerActionObjects[14].next = 0x10;
-    this->playerActionObjects[14].refObj = BSUntypedPointerHandle_16_10_hNull;
-    ((Struct_1407508a0_this*)this)->unk894 = 0xbf800000;
-    this->mostRecentAction = 0xf;
+    constexpr uint32_t kActionTotal = 15;          // src: COMMONLIB (PLAYER_ACTION::kTotal)
+    constexpr uint32_t kActionInvalidMarker = 16;  // src: COMMONLIB (PLAYER_ACTION::kInvalidMarker)
+    for (uint32_t i = 0; i < kActionTotal; ++i) {
+        this->playerActionObjects[i].next = kActionInvalidMarker;
+        this->playerActionObjects[i].refObj = BSUntypedPointerHandle_16_10_hNull;
+        this->playerActionObjects[i].timer = -1.0f;
+    }
+    this->mostRecentAction = kActionTotal;
 
-    ((Struct_1407508a0_this*)this)->crimeCounts = 0;
-    ((Struct_1407508a0_this*)this)->unk960 = 0;
-    ((Struct_1407508a0_this*)this)->unk968 = 0;
-    this->crimeCounts[6] = 0;
+    for (int i = 0; i < 7; ++i)
+        this->crimeCounts[i] = 0;
     this->vampireFeedDetection = 0;
-    ((Struct_1407508a0_this*)this)->openCloseActivateTimer = 0x40a00000;
+    this->openCloseActivateTimer = 5.0f;
     this->totalPlayingTime = 0;
     this->lastPlayingTimeUpdate = GetTickCount();
 
@@ -1787,14 +1689,14 @@ void PlayerCharacter::Revert(BGSLoadFormBuffer* buf__p /* src: GUESS (medium) */
         this->runesCast.size = 0;
     }
 
-    ((Struct_1407508a0_this*)this)->powerAttackTimer = 0;
+    this->powerAttackTimer = 0.0f;
     (*(uint8_t*)&this->playerFlags.goToJailQueued) &= 0xbf;
     fAiControlTimer = 0;
     TESAudio_StopPlayerHeartbeatSound();
     g_PlayerCharacter_flag_4 = 0;
     (*(uint8_t*)&this->playerFlags.dragonRideTargetLocked) &= 0xfd;
     this->sunGazeImageSpaceModifier = nullptr;
-    ((Struct_1407508a0_this*)this)->sunGazeTimer = 0;
+    this->sunGazeTimer = 0.0f;
 
     sub_140778cb0((char*)this);
 

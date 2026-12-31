@@ -7,37 +7,39 @@
 #include <intrin.h>
 #include <cstdint>
 #include <cstddef>
+#include "msvc_shared_ptr.h"
 #include "global_names.h"  // global names
 
-namespace {
-// Struct_14125cf90_src: the part of an object this function uses; src: SHAPE (a view, class not known)
+namespace user_content {
+// Struct_14125cf90_src: the part of the library's record of a mod this function uses
 struct Struct_14125cf90_src {
     unsigned char _pad_0[0x7C1];
-    unsigned char unk7C1;  // 7C1
+    unsigned char beta;                 // 7C1  src: EXE (JSON member beta)
     unsigned char _pad_7C2[0x1];
-    unsigned char unk7C3;  // 7C3
+    unsigned char maintenance;          // 7C3  src: EXE (JSON member maintenance)
     unsigned char _pad_7C4[0x3];
-    unsigned char unk7C7;               // 7C7
-    unsigned char unk7C8;               // 7C8
+    unsigned char liked;                // 7C7  src: EXE (JSON member liked)
+    unsigned char subscribed;           // 7C8  src: EXE (JSON member subscribed)
     unsigned char _pad_7C9[0x4F7F];
-    unsigned long long unk5748;  // 5748
+    unsigned long long legacyContentId;  // 5748  src: EXE (JSON member legacy_content_id)
 };
 static_assert(sizeof(Struct_14125cf90_src) == 0x5750, "Struct_14125cf90_src layout");
-}
+}  // namespace user_content
+using namespace user_content;
 // sub_140585a10: scalar deleting destructor for a 0x2a8-byte object (dtor, then optional sized free); returns this.
 struct UserContent;
 extern "C" void BSPlatform_BSUserContent_dtor_5d0f0(UserContent* self);  // 14125d0f0
 extern "C" void operator_delete_sized(void* block, unsigned int size);  // 1415a743c
 extern "C" char DAT_1418f0928[];
 extern "C" char DAT_141b58020[];
-extern "C" void BSString_Set_0d710(void* self, const char* src, unsigned reserve);  // 14010d710
+extern "C" void BSString_Set_0d710(void* self, const char* src, unsigned reserve) throw(...);  // 14010d710
 extern "C" void FreeBlockAndNull(void*);  // 14010d6a0
-extern "C" void* BSPlatform_ContentVersion_ctor(void* self, int id);  // 140ce7930
+extern "C" void* BSPlatform_ContentVersion_ctor(void* self, int id) throw(...);  // 140ce7930
 extern "C" void FreeBlockAndNull_Member08(void*);  // 140ce7b10
-extern "C" void* BSPlatform_ContentId_ctor_5ac80(void* self);  // 14125ac80
+extern "C" void* BSPlatform_ContentId_ctor_5ac80(void* self) throw(...);  // 14125ac80
 extern "C" void BSPlatform_ContentId_dtor(void*);  // 14125ad10
-extern "C" void BSTArrayHeapAllocator_ctor(void*);  // 140ce0cb0
-extern "C" void BSTArrayBase_ctor(void*);  // 140ce0970
+extern "C" void BSTArrayHeapAllocator_ctor(void*) throw(...);  // 140ce0cb0
+extern "C" void BSTArrayBase_ctor(void*) throw(...);  // 140ce0970
 extern "C" void BSTArrayHeapAllocator_dtor(void*);  // 140ce0f30
 extern "C" void SharedPtr_Release_75850(void*);  // 140575850
 extern "C" void BSTArray_BSTSmartPointer_dtor(void*);  // 140575650
@@ -46,9 +48,8 @@ extern "C" void BSTArray_BSString_dtor(void*);  // 140144690
 extern "C" void BSTArray_Destroy_85610(void*);  // 140585610
 extern "C" void sub_140585780(void*);
 extern "C" void sub_140585550(void*);
-extern "C" void BSPlatform_TwoStrings_dtor(void*);  // 14126f110
-extern "C" void BSPlatform_BSUserContent_Reset_5e550(void*);  // 14125e550
-namespace {
+extern "C" void BSPlatform_BSUserContent_Reset_5e550(void*) throw(...);  // 14125e550
+namespace user_content {
 struct Str16 {
     long long p;
     int n;
@@ -93,146 +94,125 @@ struct Pair {
     __forceinline Pair() {}
     __forceinline ~Pair() { D(this); }
 };
-struct StrPod {
-    long long p;
-    int n;
-    int pad;
-};
-struct Tail {
-    short w;
-    char pad0[6];
-    StrPod s1;
-    StrPod s2;
-    char flag;
-    char pad1[7];
-    long long q[4];
-    __forceinline Tail() {
-        s1.p = 0;
-        s1.n = 0;
-        s2.p = 0;
-        s2.n = 0;
-        w = 0;
-        BSString_Set_0d710(&s1, str_Empty_19, 0);
-        BSString_Set_0d710(&s2, str_Empty_19, 0);
-        flag = 0;
-        q[0] = 0;
-        q[1] = 0;
-        q[2] = 0;
-        q[3] = 0;
+struct Price {  // the members from 258 on
+    bool hasPrice;                                  // 00
+    bool isBundle;                                  // 01
+    char pad2[6];
+    Str16 catalogExternalId;                        // 08
+    Str16 catalogItemExternalId;                    // 18
+    bool isOnSale;                                  // 28
+    char pad29[7];
+    long long catalogItemId;                        // 30
+    long long priceId;                              // 38
+    long long amounts[2];                           // 40
+    __forceinline Price() {
+        hasPrice = false;
+        isBundle = false;
+        BSString_Set_0d710(&catalogExternalId, str_Empty_19, 0);
+        BSString_Set_0d710(&catalogItemExternalId, str_Empty_19, 0);
+        isOnSale = false;
+        catalogItemId = 0;
+        priceId = 0;
+        amounts[0] = 0;
+        amounts[1] = 0;
     }
-    __forceinline ~Tail() { BSPlatform_TwoStrings_dtor(this); }
 };
 struct Base {
     void* vptr;
     __forceinline Base() { vptr = BSPlatform_BSUserContent_vftable; }
 };
-struct Obj : Base {
-    Str16 s1, s2, s3, s4, s5, s6, s7, s8, s9;
-    M98 m98;
-    Str16 sB0;
+struct Obj : Base {  // the members of BSPlatform__BSUserContent, with their constructors
+    Str16 title;                                    // 08
+    Str16 description;                              // 18
+    Str16 overview;                                 // 28
+    Str16 authorName;                               // 38
+    Str16 authorId;                                 // 48
+    Str16 unk58;                                    // 58
+    Str16 unk68;                                    // 68
+    Str16 timeText;                                 // 78
+    Str16 downloadFilePath;                         // 88
+    M98 version;                                    // 98
+    Str16 unkB0;                                    // B0
     char padC0[0x10];
-    MD0 mD0;
-    Str16 s120;
+    MD0 contentId;                                  // D0
+    Str16 unk120;                                   // 120
     char pad130[0x60];
-    Z16 z190;
-    Z16 z1a0;
-    Pair<BSTArray_BSTSmartPointer_dtor> p1b0;
-    Pair<sub_140585720> p1c8;
-    Pair<BSTArray_BSString_dtor> p1e0;
-    Pair<BSTArray_Destroy_85610> p1f8;
-    Pair<sub_140585780> p210;
-    Pair<sub_140585550> p228;
-    Pair<BSTArray_Destroy_85610> p240;
-    Tail tail;
-    __forceinline Obj() { BSPlatform_BSUserContent_Reset_5e550(this); }
+    Z16 previewImage;                               // 190
+    Z16 coverImage;                                 // 1A0
+    Pair<BSTArray_BSTSmartPointer_dtor> screenshots;  // 1B0
+    Pair<sub_140585720> categoryFlags;              // 1C8
+    Pair<BSTArray_BSString_dtor> categoryNames;     // 1E0
+    Pair<BSTArray_Destroy_85610> contentItems;      // 1F8
+    Pair<sub_140585780> requiredDLC;                // 210
+    Pair<sub_140585550> unk228;                     // 228
+    Pair<BSTArray_Destroy_85610> bundleContents;    // 240
+    Price price;                                    // 258
+    __declspec(noinline) Obj() {
+        SKD_FN(14125cd20);
+        BSPlatform_BSUserContent_Reset_5e550(this);
+    }
 };
-}
+}  // namespace user_content
 extern "C" void BSPlatform_BSUserContent_ctor_5cd20(void* self) throw(...);  // 14125cd20
 extern "C" void BSPlatform_BSUserContent_CopyFromContentDetails(void* self, long long a2) throw(...);  // 14125e910
-namespace {
-struct UCBase {
-    __forceinline UCBase(void* p) { BSPlatform_BSUserContent_ctor_5cd20(p); }
-    ~UCBase() {}
-};
-struct UCObj : UCBase {
-    UCObj(void* p, long long a2) : UCBase(p) {
-        *(void**)p = BSPlatform_BSUserContent_vftable;
-        BSPlatform_BSUserContent_CopyFromContentDetails(p, a2);
-    }
-};
-}
-extern "C" void sub_14126ae70(void* self, void* record);
-extern "C" void GetDownloadInfo_92260(void* entry, void* options, void* version, void* title, void* size);  // 141292260
-namespace {
-struct BaseInit {
-    char* p;
-    __forceinline BaseInit(char* q) : p(q) { BSPlatform_BSUserContent_ctor_5cd20(q); }
-    ~BaseInit() {}
-};
-}
-extern "C" void BSPlatform_BSUserContent_CopyFromBundle(void* self /* src: GUESS (high) */, long long arg2 /* src: GUESS (low) */);  // 14125f0c0
-namespace {
-struct UCBase_14125d050 {
-    __forceinline UCBase_14125d050(void* p /* src: GUESS (high) */) { ((void (*)(void* self /* src: GUESS (high) */))BSPlatform_BSUserContent_ctor_5cd20)(p); }
-    ~UCBase_14125d050() {}
-};
-struct UCObj_14125d050 : UCBase_14125d050 {
-    UCObj_14125d050(void* p /* src: GUESS (high) */, long long arg2 /* src: GUESS (low) */) : UCBase_14125d050(p) {
-        *(void**)p = BSPlatform_BSUserContent_vftable;
-        BSPlatform_BSUserContent_CopyFromBundle(p, arg2);
-    }
-};
-}
-extern "C" void sub_14125f4b0(void* self, long long details);
-namespace {
-struct UCBase_14125d0a0 {
-    __forceinline UCBase_14125d0a0(void* p) { BSPlatform_BSUserContent_ctor_5cd20(p); }
-    ~UCBase_14125d0a0() {}
-};
-struct UCObj_14125d0a0 : UCBase_14125d0a0 {
-    UCObj_14125d0a0(void* p, long long a2) : UCBase_14125d0a0(p) {
-        *(void**)p = BSPlatform_BSUserContent_vftable;
-        sub_14125f4b0(p, a2);
-    }
-};
-}
-namespace {
-// Struct_14125e550_arr3: a record only this function uses, as far as it is known; src: SHAPE (class not known)
-struct Struct_14125e550_arr3 {
-    unsigned char _pad_0[0x8];
-    unsigned char reference[0x8];  // 08  src: SHAPE (embedded object: address only); name src: GUESS (medium)
-};
-static_assert(sizeof(Struct_14125e550_arr3) == 0x10, "Struct_14125e550_arr3 layout");
-}
-namespace {
-struct BSStr {
-    char* data;
-    uint16_t len;
-    uint16_t cap;
-    uint32_t pad;
+extern "C" void sub_14126ae70(void* self, void* record) throw(...);
+extern "C" void GetDownloadInfo_92260(void* entry, void* options, void* version, void* title, void* size) throw(...);  // 141292260
+extern "C" void BSPlatform_BSUserContent_CopyFromBundle(void* self /* src: GUESS (high) */, long long arg2 /* src: GUESS (low) */) throw(...);  // 14125f0c0
+extern "C" void sub_14125f4b0(void* self, long long details) throw(...);
+namespace user_content {
+// the user-content base, built and destroyed by its own functions
+struct ContentBase {
+    __forceinline ContentBase() { BSPlatform_BSUserContent_ctor_5cd20(this); }
+    __forceinline ~ContentBase() { BSPlatform_BSUserContent_dtor_5d0f0((UserContent*)this); }
 };
 
-struct RefObj {
-    void (**vtbl)(RefObj*);
-    volatile long ref1;
-    volatile long ref2;
+// Each of these constructors is a function of the original of its own.
+struct ContentFromEntry : ContentBase {
+    __declspec(noinline) explicit ContentFromEntry(char* src);
 };
-}
+struct ContentFromBundle : ContentBase {
+    __declspec(noinline) explicit ContentFromBundle(long long bundle) {
+        SKD_FN(14125d050);
+        *(void**)this = BSPlatform_BSUserContent_vftable;
+        BSPlatform_BSUserContent_CopyFromBundle(this, bundle);
+    }
+};
+struct ContentFromDetails : ContentBase {
+    __declspec(noinline) explicit ContentFromDetails(long long details) {
+        SKD_FN(14125d0a0);
+        *(void**)this = BSPlatform_BSUserContent_vftable;
+        sub_14125f4b0(this, details);
+    }
+};
+struct ContentFromContentDetails : ContentBase {
+    __declspec(noinline) explicit ContentFromContentDetails(long long details) {
+        SKD_FN(14125cf40);
+        *(void**)this = BSPlatform_BSUserContent_vftable;
+        BSPlatform_BSUserContent_CopyFromContentDetails(this, details);
+    }
+};
+}  // namespace user_content
 extern "C" void BSTArray_ReleaseRefEntries(void* self, bool a2);  // 140575d80
 extern "C" void BSTArrayHeapAllocator_Deallocate(void* holder);  // 140ce0ed0
-extern "C" void sub_140ce80e0(char* a, __int64 aw2, __int64 aw3, __int64 aw4);
+extern "C" void sub_140ce80e0(void* version);  // empties the version
 extern "C" void* BSPlatform_ContentId_Clear(void* self);  // 14125b000
-// 14125b000
 namespace {
-__forceinline void ReleaseRef(RefObj* p) {
-    if (p) {
-        if (_InterlockedExchangeAdd(&p->ref1, -1) == 1) {
-            p->vtbl[0](p);
-            if (_InterlockedExchangeAdd(&p->ref2, -1) == 1) {
-                p->vtbl[1](p);
-            }
-        }
-    }
+__forceinline void SetText(clib::BSString& string, const char* text) {
+    ((bool (*)(void* self, const char* text, unsigned int reserve))BSString_Set_0d710)(&string, text, 0);
+}
+
+// the two words of a std::shared_ptr
+template <class T> __forceinline void ResetSharedPointer(T& object, void*& counter) {
+    object = 0;
+    msvc::RefCount* const old = (msvc::RefCount*)counter;
+    counter = nullptr;
+    if (old)
+        old->Release();
+}
+
+__forceinline void FreeBlock(clib::BSTArray<void>& array) {
+    BSTArrayHeapAllocator_Deallocate(&array);
+    array.size = 0;
 }
 }
 struct MemoryManager;
@@ -353,70 +333,47 @@ BSPlatform__BSUserContent* BSPlatform__BSUserContent::Destruct_140585a10(unsigne
 // from +0x1B0, and the trailing record at +0x258 holding two empty strings), then calls the
 // post-construct hook sub_14125e550. Member ctors/dtors mirror the retail EH unwind chain.
 BSPlatform__BSUserContent* BSPlatform__BSUserContent::BSUserContent() {
-    SKD_FN(14125cd20);
-    __assume((char*)this);
-    new ((char*)this) Obj();
-    return this;
+    return (BSPlatform__BSUserContent*)new (this) Obj();
 }
-
-// the user-content base, built and destroyed by its own functions
-struct UCBase_14125cf40 {
-    UCBase_14125cf40() { BSPlatform_BSUserContent_ctor_5cd20(this); }
-    ~UCBase_14125cf40() { BSPlatform_BSUserContent_dtor_5d0f0((UserContent*)this); }
-};
-// the collection: base, then its vtable, then the setup call
-struct UCCollection_14125cf40 : UCBase_14125cf40 {
-    void* vfptr;
-    __declspec(noinline) UCCollection_14125cf40(long long a2) {
-        SKD_FN(14125cf40);
-        *(void**)this = BSPlatform_BSUserContent_vftable;
-        BSPlatform_BSUserContent_CopyFromContentDetails(this, a2);
-    }
-};
 
 // sub_14125cf40  name: BSUserContentCollection::BSUserContentCollection  // src: GUESS (confidence: medium) (placement-new constructor; stores vtable at this, calls base init and sub_14125e910; header comment )
 // sub_14125cf40: base init and vtable under a guard, then the collection setup call; returns this.
 // body: MUDCRAB (unmapped/support/Obj125cf40.cpp)
 BSPlatform__BSUserContent* BSPlatform__BSUserContent::BSUserContentCollection(long long a2) {
-    return (BSPlatform__BSUserContent*)new (this) UCCollection_14125cf40(a2);
+    return (BSPlatform__BSUserContent*)new (this) ContentFromContentDetails(a2);
 }
 
 // sub_14125cf90  name: BSPlatform::BSUserContent::BSUserContent  // src: EXE (RTTI BSPlatform::BSUserContent; constructor stores vtbl_1418f0928)
 // BSPlatform::BSUserContent ctor: base init, vptr set, copy flags/pointer from a2, sub-object init.
-BSPlatform__BSUserContent* BSPlatform__BSUserContent::BSUserContent_14125cf90(char* src /* src: GUESS (medium) */) {
+ContentFromEntry::ContentFromEntry(char* src /* src: GUESS (medium) */) {
     SKD_FN(14125cf90);
-    BSPlatform__BSUserContent* self /* src: GUESS (high) */ = (BSPlatform__BSUserContent*)this;
-    BaseInit baseInit(((char*)self));  // src: GUESS (low) RAII guard around base-class init
-    (*(char**)self) = BSPlatform_BSUserContent_vftable;
+    BSPlatform__BSUserContent* self = (BSPlatform__BSUserContent*)this;  // src: GUESS (high)
+    const Struct_14125cf90_src* entry = (const Struct_14125cf90_src*)src;  // src: GUESS (high)
+    *(void**)this = BSPlatform_BSUserContent_vftable;
     sub_14126ae70(self, src);
-    this->unk10C = ((Struct_14125cf90_src*)src)->unk7C7;
-    this->unk10D = ((Struct_14125cf90_src*)src)->unk7C1;
-    this->unk10E = ((Struct_14125cf90_src*)src)->unk7C3;
-    this->isOwned = ((Struct_14125cf90_src*)src)->unk7C8;
-    this->unkF8 = ((Struct_14125cf90_src*)src)->unk5748;
+    self->unk10C = entry->liked;
+    self->beta = entry->beta;
+    self->maintenance = entry->maintenance;
+    self->isOwned = entry->subscribed;
+    self->unkF8 = entry->legacyContentId;
     GetDownloadInfo_92260(src, &self->downloadFilePath, &self->version, &self->unkB0, &self->fileSize);
-    return (BSPlatform__BSUserContent*)self;
+}
+BSPlatform__BSUserContent* BSPlatform__BSUserContent::BSUserContent_14125cf90(char* src /* src: GUESS (medium) */) {
+    return (BSPlatform__BSUserContent*)new (this) ContentFromEntry(src);
 }
 
 // sub_14125d050  name: BSUserContentCollection::BSUserContentCollection  // src: GUESS (confidence: medium) (placement-new constructor sets vtable at DAT_1418f0928, calls base init and a second init with arg2;)
 // sub_14125d050: cloned from sub_141275120 (same instruction shape; address references re-pointed by shapeclone.py)
 // CMFCRibbonTabsGroup-family ctor: BSUserContentCollection::BSUserContentCollection(arg) -> this
 BSPlatform__BSUserContent* BSPlatform__BSUserContent::BSUserContentCollection_14125d050(long long bundle /* src: GUESS (low) */) {
-    SKD_FN(14125d050);
-    __assume(this != nullptr);
-    new ((void*)this) UCObj_14125d050((void*)this, bundle);
-    return this;
+    return (BSPlatform__BSUserContent*)new (this) ContentFromBundle(bundle);
 }
 
 // sub_14125d0a0  name: BSUserContentCollection::BSUserContentCollection  // src: GUESS (confidence: medium) (placement-new constructs object, sets vtable pointer, calls base init; the comment names the class)
 // sub_14125d0a0: cloned from sub_141275120 (same instruction shape; address references re-pointed by shapeclone.py)
 // CMFCRibbonTabsGroup-family ctor: BSUserContentCollection::BSUserContentCollection(arg) -> this
 BSPlatform__BSUserContent* BSPlatform__BSUserContent::BSUserContentCollection_14125d0a0(long long arg /* src: GUESS (low) */) {
-    SKD_FN(14125d0a0);
-    BSPlatform__BSUserContent* self = this;
-    __assume(self != 0);
-    new (self) UCObj_14125d0a0(self, arg);
-    return self;
+    return (BSPlatform__BSUserContent*)new (this) ContentFromDetails(arg);
 }
 
 // sub_14125e550  name: BSPlatform::BSUserContent::Reset  // src: GUESS (confidence: medium) (Zeroes all strings, arrays, and refcounted pointers; its only named caller is the BSUserContent dest)
@@ -425,116 +382,98 @@ BSPlatform__BSUserContent* BSPlatform__BSUserContent::BSUserContentCollection_14
 void BSPlatform__BSUserContent::Reset() {
     SKD_FN(14125e550);
     this->unk100 = 0;
-    ((bool (*)(void* self, const char* src, unsigned int reserve))BSString_Set_0d710)(&this->unk08, "", 0);
-    ((bool (*)(void* self, const char* src, unsigned int reserve))BSString_Set_0d710)(&this->unk18, "", 0);
-    ((bool (*)(void* self, const char* src, unsigned int reserve))BSString_Set_0d710)(&this->unk28, "", 0);
-    ((bool (*)(void* self, const char* src, unsigned int reserve))BSString_Set_0d710)(&this->unk38, "", 0);
-    ((bool (*)(void* self, const char* src, unsigned int reserve))BSString_Set_0d710)(&this->unk48, "", 0);
-    ((bool (*)(void* self, const char* src, unsigned int reserve))BSString_Set_0d710)(&this->unk58, "", 0);
+    SetText(this->unk08, "");
+    SetText(this->unk18, "");
+    SetText(this->overview, "");
+    SetText(this->unk38, "");
+    SetText(this->authorId, "");
+    SetText(this->unk58, "");
     BSPlatform_ContentId_Clear(&this->contentId);
 
     this->unkF8 = 0;
     this->unkC8 = 0;
-    *(uint64_t*)&this->unk101 = 0;
-    ((bool (*)(void* self, const char* src, unsigned int reserve))BSString_Set_0d710)(&this->timeText, "", 0);
+    this->unk101 = 0;
+    this->unk102 = 0;
+    this->unk103 = 0;
+    this->isOwned = 0;
+    this->unk105 = 0;
+    this->unk106 = 0;
+    this->unk107 = 0;
+    this->unk108 = 0;
+    SetText(this->timeText, "");
 
     this->unk140 = ~0ULL;
     this->unk148 = ~0ULL;
-    sub_140ce80e0((char*)&this->version[0], 0, 0, 0);
+    sub_140ce80e0(this->version);
 
     this->fileSize = 0;
     *(uint64_t*)&this->unk150 = 0;
     this->unk158 = 0;
     this->unk160 = 0;
     this->unk168 = 0;
-    this->unk190 = 0;
-
-    RefObj* firstRef = (RefObj*)this->unk198;
-    this->unk198 = nullptr;
-    ReleaseRef(firstRef);
-
-    this->unk1A0 = 0;
-
-    RefObj* secondRef = (RefObj*)this->unk1A8;
-    this->unk1A8 = nullptr;
-    ReleaseRef(secondRef);
-
+    ResetSharedPointer(this->unk190, this->unk198);
+    ResetSharedPointer(this->unk1A0, this->unk1A8);
     BSTArray_ReleaseRefEntries(&this->unk1B0, true);
 
-    if (this->categoryFlags.data) {
-        BSTArrayHeapAllocator_Deallocate(&this->categoryFlags);
-        this->categoryFlags.size = 0;
+    if (this->categoryFlags.data)
+        FreeBlock(this->categoryFlags);
+
+    if (this->categoryNames.data) {
+        clib::BSString* name = (clib::BSString*)this->categoryNames.data;
+        const uint32_t count = this->categoryNames.size;
+        for (uint32_t i = 0; i < count; ++i)
+            FreeBlockAndNull(name + i);
+        FreeBlock(this->categoryNames);
     }
 
-    char* arr1 = (char*)this->unk1E0.data;
-    if (arr1) {
-        uint32_t count = this->unk1E0.size;
-        if (count) {
-            size_t n = count;
-            do {
-                FreeBlockAndNull(arr1);
-                arr1 += 0x10;
-                --n;
-            } while (n);
-        }
-        BSTArrayHeapAllocator_Deallocate(&this->unk1E0);
-        this->unk1E0.size = 0;
+    if (this->contentItems.data) {
+        Struct_140599c40_rec* item = (Struct_140599c40_rec*)this->contentItems.data;
+        const uint32_t count = this->contentItems.size;
+        for (uint32_t i = 0; i < count; ++i)
+            BSPlatform_ContentId_dtor(item + i);
+        FreeBlock(this->contentItems);
     }
 
-    char* arr2 = (char*)this->contentItems.data;
-    if (arr2) {
-        uint32_t count = this->contentItems.size;
-        if (count) {
-            uint64_t n = count;
-            do {
-                BSPlatform_ContentId_dtor(arr2);
-                arr2 += 0x28;
-                --n;
-            } while (n);
-        }
-        BSTArrayHeapAllocator_Deallocate(&this->contentItems);
-        this->contentItems.size = 0;
+    if (this->requiredDLC.data)
+        FreeBlock(this->requiredDLC);
+
+    if (this->unk228.data) {
+        msvc::SharedPointer* pointer = (msvc::SharedPointer*)this->unk228.data;
+        const uint32_t count = this->unk228.size;
+        for (uint32_t i = 0; i < count; ++i)
+            if (msvc::RefCount* counter = pointer[i].count)
+                counter->Release();
+        FreeBlock(this->unk228);
     }
 
-    if (this->unk210.data) {
-        BSTArrayHeapAllocator_Deallocate(&this->unk210);
-        this->unk210.size = 0;
-    }
-
-    Struct_14125e550_arr3* arr3 = (Struct_14125e550_arr3*)this->unk228.data;
-    if (arr3) {
-        uint32_t count = this->unk228.size;
-        if (count) {
-            RefObj** cur = (RefObj**)&arr3->reference;
-            uint64_t n = count;
-            do {
-                ReleaseRef(*cur);
-                cur += 2;
-                --n;
-            } while (n);
-        }
-        BSTArrayHeapAllocator_Deallocate(&this->unk228);
-        this->unk228.size = 0;
-    }
-
-    ((bool (*)(void* self, const char* src, unsigned int reserve))BSString_Set_0d710)(&this->downloadFilePath, "", 0);
-    this->unk114 = 0;
+    SetText(this->downloadFilePath, "");
+    this->defaultLocale = 0;
     this->unk118 = 1;
     this->unk130 = 0;
     this->unk170 = 0;
     this->unk178 = 0;
-    ((bool (*)(void* self, const char* src, unsigned int reserve))BSString_Set_0d710)(&this->unk120, "", 0);
+    SetText(this->unk120, "");
 
-    *(uint64_t*)&this->unk109 = 0;
-    *(uint16_t*)&this->isOwned = 0;
-    *(uint16_t*)&this->unk111 = 0;
-    *(uint16_t*)&this->unk258 = 0;
-    ((bool (*)(void* self, const char* src, unsigned int reserve))BSString_Set_0d710)(&this->unk260, "", 0);
-    ((bool (*)(void* self, const char* src, unsigned int reserve))BSString_Set_0d710)(&this->unk270, "", 0);
+    this->deleted = 0;
+    this->moderated = 0;
+    this->unk10B = 0;
+    this->unk10C = 0;
+    this->beta = 0;
+    this->maintenance = 0;
+    this->unk10F = 0;
+    this->editable = 0;
+    this->isOwned = 0;
+    this->unk105 = 0;
+    this->marketplace = 0;
+    this->unk112 = 0;
+    this->unk258 = 0;
+    this->isBundle = 0;
+    SetText(this->catalogExternalId, "");
+    SetText(this->catalogItemExternalId, "");
 
     this->unk280 = 0;
-    this->unk288 = 0;
-    this->unk290 = 0;
+    this->catalogItemId = 0;
+    this->priceId = 0;
     this->unk298 = 0;
     this->unk2A0 = 0;
 }

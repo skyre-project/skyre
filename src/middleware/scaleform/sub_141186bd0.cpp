@@ -1,5 +1,6 @@
 // name: BSScaleformRenderer::BSScaleformRenderer  // src: GUESS (confidence: medium) (writes vtable 141ab7768, whose class draws the Flash user interface with Direct3D 11)
 // Prepares the renderer of the user interface; the objects of Direct3D are made later, when the video mode is set.
+#include <new>
 #include <stddef.h>
 #include <string.h>
 
@@ -30,6 +31,13 @@ struct Array {  // GArray
     T* data;                            // 00
     size_t size;                        // 08
     size_t capacity;                    // 10
+
+    __forceinline Array() : data(nullptr), size(0), capacity(0) {}
+};
+struct Pointer {  // GPtr
+    void* object;                       // 00
+
+    __forceinline Pointer() : object(nullptr) {}
 };
 
 struct FillTexture {  // GRenderer::FillTexture
@@ -45,6 +53,8 @@ struct FillStyle {  // src: GUESS (confidence: medium) (class name)
     bool hasCxform;                     // 2C  src: GUESS (confidence: low)
     char unk2D[3];                      // 2D
     FillTexture textures[2];            // 30
+
+    __forceinline FillStyle();
 };
 static_assert(sizeof(FillStyle) == 0x80 && offsetof(FillStyle, textures) == 0x30, "layout");
 
@@ -63,19 +73,19 @@ struct Renderer {  // BSScaleformRenderer; the kinds of objects come from the fu
     int unk0D4;                         // D4
     void* renderTargetView;             // D8
     void* depthStencilView;             // E0
-    void* inputLayouts[12];             // E8
-    void* vertexShaders[12];            // 148
-    void* filterVertexShaders[2];       // 1A8
+    Pointer inputLayouts[12];           // E8
+    Pointer vertexShaders[12];          // 148
+    Pointer filterVertexShaders[2];     // 1A8
     void* vertexConstants;              // 1B8
     void* unk1C0[8];                    // 1C0
     void* unk200[8];                    // 200
-    void* pixelShaders[19];             // 240
-    void* filterPixelShaders[27];       // 2D8
+    Pointer pixelShaders[19];           // 240
+    Pointer filterPixelShaders[27];     // 2D8
     void* pixelConstants;               // 3B0
-    void* samplers[4];                  // 3B8
-    void* blendStates[16];              // 3D8
-    void* rasterizerStates[2];          // 458
-    void* depthStencilStates[5];        // 468
+    Pointer samplers[4];                // 3B8
+    Pointer blendStates[16];            // 3D8
+    Pointer rasterizerStates[2];        // 458
+    Pointer depthStencilStates[5];      // 468
     void* device;                       // 490
     void* context;                      // 498
     bool isDrawingMask;                 // 4A0
@@ -159,18 +169,20 @@ extern "C" void GLock_ctor(Lock* self, unsigned spinCount);  // 140d6eb10: GLock
 
 template <class T, size_t kCount>
 static __forceinline void Clear(T (&values)[kCount]) { memset(values, 0, sizeof(values)); }
+template <size_t kCount>
+static __forceinline void Clear(Pointer (&values)[kCount]) { new (&values) Pointer[kCount]; }
 template <class T>
-static __forceinline void Clear(Array<T>& array) { memset(&array, 0, sizeof(array)); }
+static __forceinline void Clear(Array<T>& array) { new (&array) Array<T>; }
 
-static __forceinline void Init(FillStyle* self) {
-    GRenderer_Cxform_ctor(&self->cxform);
-    GFxMatrix2D_SetIdentity(&self->textures[0].matrix);
-    GFxMatrix2D_SetIdentity(&self->textures[1].matrix);
-    self->mode = 0;
-    self->unk04 = 0;
-    self->textures[0].texture = nullptr;
-    self->textures[1].texture = nullptr;
-    self->hasCxform = false;
+__forceinline FillStyle::FillStyle() {
+    GRenderer_Cxform_ctor(&cxform);
+    GFxMatrix2D_SetIdentity(&textures[0].matrix);
+    GFxMatrix2D_SetIdentity(&textures[1].matrix);
+    mode = 0;
+    unk04 = 0;
+    textures[0].texture = nullptr;
+    textures[1].texture = nullptr;
+    hasCxform = false;
 }
 
 extern "C" Renderer* sub_141186bd0(Renderer* self) {
@@ -198,59 +210,62 @@ extern "C" Renderer* sub_141186bd0(Renderer* self) {
     GFxMatrix2D_SetIdentity(&self->viewport);
     self->unk4E8 = 0;
     self->unk4F0 = 0;
-    self->unk4F8 = 1;
     self->unk4FC = 1;
-    self->unk500 = 0;
+    self->unk4F8 = 1;
     self->unk508 = 0;
-    self->unk510 = 1.0f;
+    self->unk500 = 0;
     self->unk514 = 1.0f;
     self->unk518 = 0;
+    self->unk510 = 1.0f;
     GFxMatrix2D_SetIdentity(&self->matrix);
     GRenderer_Cxform_ctor(&self->cxform);
-    for (int i = 0; i < 3; ++i)
-        NiMatrix4_SetIdentity(&self->unk558[i]);
+    NiMatrix4_SetIdentity(&self->unk558[0]);
+    NiMatrix4_SetIdentity(&self->unk558[1]);
+    NiMatrix4_SetIdentity(&self->unk558[2]);
 
     self->renderTargets.Init();
     self->textures.Init();
     GLock_ctor(&self->listLock, 0);
     Clear(self->stats);
+    self->unk6C8 = nullptr;
+    self->unk6D0 = nullptr;
+    Clear(self->unk6FC);
     self->unk688 = nullptr;
     self->unk690 = nullptr;
     self->unk698 = false;
     self->vertexData = nullptr;
     self->indexData = nullptr;
-    self->unk6B0 = 0;
     self->unk6B8 = 0x39;
+    self->unk6B0 = 0;
     self->unk6C0 = 0;
-    self->unk6C8 = nullptr;
-    self->unk6D0 = nullptr;
     self->unk6E0 = 0;
-    Clear(self->unk6E8);
+    self->unk6E8[0] = false;
+    self->unk6E8[1] = false;
     Clear(self->unk6EC);
-    Clear(self->unk6FC);
     Clear(self->blendModes);
     Clear(self->unk748);
     Clear(self->unk760);
     Clear(self->unk778);
     Clear(self->waitingTextures);
     GLock_ctor(&self->waitingLock, 0);
-    for (int i = 0; i < 2; ++i)
-        Init(&self->fillStyles[i]);
+    new (&self->fillStyles) FillStyle[2];
 
     self->isDrawing = false;
-    self->unk0C4 = 0;
-    self->vertexFormat = 0;
-    self->unk0CC = 0;
     self->pixelShader = 0;
     self->unk0D4 = 0;
     self->maskDepth = 0;
+    self->vertexFormat = 0;
+    self->unk0CC = 0;
     self->unk718 = 1;
     self->unk71C = 1;
     self->blendMode = 0;
     self->device = nullptr;
     self->context = nullptr;
+    self->unk0C4 = 0;
     self->unk740 = nullptr;
-    Clear(self->unk1C0);
-    Clear(self->unk200);
+    for (int i = 0; i < 8; ++i) {
+        self->unk1C0[i] = nullptr;
+        self->unk200[i] = nullptr;
+    }
     return self;
 }

@@ -118,7 +118,7 @@ struct MarketplaceContent {
     SKD_METHOD void Destruct_1415bdb80() noexcept;      // sub_1415bdb80
     SKD_METHOD void* Construct_1415bde20(long long* pooled /* src: GUESS (medium) */); // sub_1415bde20
     SKD_METHOD void* Construct_1415bdf90();             // sub_1415bdf90
-    SKD_METHOD void CopyEntryFields(MarketplaceContentRecord* source /* src: GUESS (low) */); // sub_1405898c0
+    SKD_METHOD void CopyEntryFields(MarketplaceContentRecord* source /* src: GUESS (low) */) throw(...); // sub_1405898c0
 };
 
 static_assert(sizeof(MarketplaceContent) == 0xF8, "MarketplaceContent layout");

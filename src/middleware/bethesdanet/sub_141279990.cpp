@@ -1,7 +1,7 @@
 // name: BSPlatform::BSUserCollection::CopyFrom  // src: GUESS (confidence: low) (the reverse of sub_1412770e0: fills the game's record of a collection from the client library's)
 // sub_141279990: empties the game's record of a collection and fills it from the library's: its texts, its id, flags,
-// the two times (100 ns ticks to seconds), the extra texts, the flags of its categories (each once), the two lists of
-// items, a shared object and its kind.
+// the two times (100 ns ticks to seconds), its categories, the flags of its platforms (each once), its items and draft
+// items, its preview image and its moderation state.
 #include "bnet_inline_string.h"
 #include "bnet_user_content_copy.h"
 
@@ -13,102 +13,112 @@ using usercontent::kTicksPerSecond;
 using usercontent::Items;
 
 struct CollectionItem {  // src: SHAPE
-    unsigned char _pad_00[0x40];
+    ContentData id;                     // 00
+    unsigned long long loadOrder;       // 28  src: GUESS (medium) (from the library's load_order)
+    BSString noteId;                    // 30  src: GUESS (medium) (from the library's note_id)
 };
+static_assert(sizeof(CollectionItem) == 0x40, "CollectionItem layout");
 
 struct Collection {  // the game's record; src: SHAPE
     unsigned char _pad_000[0x8];
     BSString name;                      // 008
-    BSString unk018;                    // 018
-    BSString unk028;                    // 028
-    BSString unk038;                    // 038
-    BSString unk048;                    // 048
+    BSString description;               // 018  src: GUESS (medium) (from the library's description)
+    BSString overview;                  // 028  src: GUESS (medium) (from the library's overview)
+    BSString authorName;                // 038  src: GUESS (medium) (from the library's author_displayname)
+    BSString authorId;                  // 048  src: GUESS (medium) (from the library's author_buid)
     unsigned char _pad_058[0x30];
     unsigned char unk088[0x28];         // 088  a list (emptied by sub_140ce80e0)
     ContentData id;                     // 0B0
-    bool unkD8;                         // 0D8
+    bool isPublished;                   // 0D8  src: GUESS (medium) (from the library's published)
     unsigned char _pad_0D9[2];
-    bool unkDB;                         // 0DB
-    bool unkDC;                         // 0DC
-    bool unkDD;                         // 0DD
-    bool unkDE;                         // 0DE
-    bool unkDF;                         // 0DF
-    bool unkE0;                         // 0E0
+    bool isSubscribed;                  // 0DB  src: GUESS (medium) (from the library's subscribed)
+    bool isAuthorOfficial;              // 0DC  src: GUESS (medium) (from the library's author_official)
+    bool isAuthorVerified;              // 0DD  src: GUESS (medium) (from the library's author_verified)
+    bool isDeleted;                     // 0DE  src: GUESS (medium) (from the library's deleted)
+    bool isModerated;                   // 0DF  src: GUESS (medium) (from the library's moderated)
+    bool isBookmarked;                  // 0E0  src: GUESS (medium) (from the library's bookmarked)
     unsigned char _pad_0E1;
-    bool unkE2;                         // 0E2
-    bool unkE3;                         // 0E3
-    bool unkE4;                         // 0E4
-    bool unkE5;                         // 0E5
+    bool isBeta;                        // 0E2  src: GUESS (medium) (from the library's beta)
+    bool isInMaintenance;               // 0E3  src: GUESS (medium) (from the library's maintenance)
+    bool isAuthor;                      // 0E4  src: GUESS (medium) (from the library's is_author)
+    bool isEditable;                    // 0E5  src: GUESS (medium) (from the library's editable)
     unsigned char _pad_0E6[2];
-    unsigned unkE8;                     // 0E8
-    unsigned kind;                      // 0EC
-    long long unkF0;                    // 0F0  seconds
-    long long unkF8;                    // 0F8  seconds
-    msvc::SharedPointer unk100;         // 100
+    unsigned language;                  // 0E8  src: GUESS (medium) (from the library's language)
+    unsigned moderationState;           // 0EC  src: GUESS (medium) (from the library's moderation_state)
+    long long updateTime;               // 0F0  src: GUESS (medium) (from the library's utime; seconds)
+    long long publishTime;              // 0F8  src: GUESS (medium) (from the library's ptime; seconds)
+    msvc::SharedPointer previewImage;   // 100  src: GUESS (medium) (from the library's preview_image)
     unsigned char _pad_110[0x28];
-    BSTArray<CollectionItem> unk138;    // 138
-    BSTArray<CollectionItem> items;     // 150
-    BSTArray<unsigned> categories;      // 168
-    BSTArray<BSString> texts;           // 180
+    BSTArray<CollectionItem> items;     // 138  src: GUESS (medium) (from the library's content_versions)
+    BSTArray<CollectionItem> draftItems;  // 150  src: GUESS (medium) (from the library's draft_content_versions)
+    BSTArray<unsigned> platforms;       // 168  src: GUESS (medium) (from the library's hardware_platforms)
+    BSTArray<BSString> categories;      // 180  src: GUESS (medium) (from the library's categories)
 };
-static_assert(offsetof(Collection, id) == 0xB0 && offsetof(Collection, unkE8) == 0xE8 && offsetof(Collection, unk100) == 0x100, "Collection layout");
-static_assert(offsetof(Collection, unk138) == 0x138 && offsetof(Collection, categories) == 0x168 && offsetof(Collection, texts) == 0x180, "Collection layout");
+static_assert(offsetof(Collection, id) == 0xB0 && offsetof(Collection, language) == 0xE8 && offsetof(Collection, previewImage) == 0x100, "Collection layout");
+static_assert(offsetof(Collection, items) == 0x138 && offsetof(Collection, platforms) == 0x168 && offsetof(Collection, categories) == 0x180, "Collection layout");
 
 using Text = bnet::InlineString<80>;
 
 struct ModItem {  // one item of the library's collection; src: SHAPE
-    unsigned char _pad_00[0x48];
-    bnet::FixedString<0x28> name;       // 48
-    unsigned long long unk90;           // 90
-    bnet::FixedString<0x28> id;         // 98
+    bnet::FixedString<0x28> serverNoteId;  // 00  src: EXE (JSON member note_id.server)
+    bnet::FixedString<0x28> clientNoteId;  // 48  src: EXE (JSON member note_id.client)
+    unsigned long long loadOrder;       // 90  src: EXE (JSON member load_order)
+    bnet::FixedString<0x28> contentId;  // 98  src: EXE (JSON member content_id)
 };
-static_assert(offsetof(ModItem, unk90) == 0x90 && sizeof(ModItem) == 0xE0, "ModItem layout");
+static_assert(offsetof(ModItem, loadOrder) == 0x90 && sizeof(ModItem) == 0xE0, "ModItem layout");
 
 struct ModCollection {  // the library's record; src: SHAPE
-    bnet::FixedString<0x40> id;  // 000
-    unsigned char _pad_060[0xF8];
-    bnet::FixedString<0x40> name;       // 158
-    bnet::FixedString<0x100> unk1B8;    // 1B8
-    bnet::FixedString<0x220> unk2D8;    // 2D8
-    unsigned unk518;                    // 518
-    bool unk51C;                        // 51C
-    bool unk51D;                        // 51D
-    bool unk51E;                        // 51E
-    bool unk51F;                        // 51F
-    bool unk520;                        // 520
-    bool unk521;                        // 521
-    bool unk522;                        // 522
-    bool unk523;                        // 523
-    bool unk524;                        // 524
-    bool unk525;                        // 525
-    bool unk526;                        // 526
+    bnet::FixedString<0x28> id;         // 000  src: EXE (JSON member collection_id)
+    bnet::InlineString<0x100> product;  // 048  src: EXE (JSON member product)
+    bnet::FixedString<0x40> title;      // 158  src: EXE (JSON member title)
+    bnet::FixedString<0x100> description;  // 1B8  src: EXE (JSON member description)
+    bnet::FixedString<0x100> overview;  // 2D8  src: EXE (JSON member overview)
+    bnet::FixedString<0x100> customData;  // 3F8  src: EXE (JSON member custom_data)
+    unsigned language;                  // 518  src: EXE (JSON member language)
+    bool isDeleted;                     // 51C  src: EXE (JSON member deleted)
+    bool isModerated;                   // 51D  src: EXE (JSON member moderated)
+    bool isSubscribed;                  // 51E  src: EXE (JSON member subscribed)
+    bool isBookmarked;                  // 51F  src: EXE (JSON member bookmarked)
+    bool isBeta;                        // 520  src: EXE (JSON member beta)
+    bool isInMaintenance;               // 521  src: EXE (JSON member maintenance)
+    bool isPublished;                   // 522  src: EXE (JSON member published)
+    bool isAuthor;                      // 523  src: EXE (JSON member is_author)
+    bool isEditable;                    // 524  src: EXE (JSON member editable)
+    bool isAuthorVerified;              // 525  src: EXE (JSON member author_verified)
+    bool isAuthorOfficial;              // 526  src: EXE (JSON member author_official)
     unsigned char _pad_527;
-    bnet::FixedString<0x28> unk528;     // 528
-    bnet::FixedString<0x110> unk570;    // 570
-    unsigned char _pad_6A0[0x20];
-    long long unk6C0;                   // 6C0  100 ns ticks
-    long long unk6C8;                   // 6C8  100 ns ticks, if unk6D0
-    bool unk6D0;                        // 6D0
-    unsigned char _pad_6D1[0x17];
-    bnet::SmallVector<Text, 4> texts;                     // 6E8
-    bnet::SmallVector<unsigned long long, 1> categories;  // 888
-    unsigned char _pad_8B0[0x40];
-    unsigned char unk8F0[0x5A8];        // 8F0  source of the shared object
-    bnet::Vector<ModItem> unkE98;       // E98
-    bnet::Vector<ModItem> items;        // EB0
-    unsigned long long kind;            // EC8
+    bnet::FixedString<0x28> authorId;   // 528  src: EXE (JSON member author_buid)
+    bnet::FixedString<0x40> authorName; // 570  src: EXE (JSON member author_displayname)
+    bnet::FixedString<0x28> updatedById;  // 5D0  src: EXE (JSON member updated_buid)
+    bnet::FixedString<0x28> publishedById;  // 618  src: EXE (JSON member published_buid)
+    bool hasPublishedById;              // 660
+    bnet::FixedString<0x28> deletedById;  // 668  src: EXE (JSON member deleted_buid)
+    bool hasDeletedById;                // 6B0
+    long long creationTime;             // 6B8  src: EXE (JSON member ctime; 100 ns ticks)
+    long long updateTime;               // 6C0  src: EXE (JSON member utime; 100 ns ticks)
+    long long publishTime;              // 6C8  src: EXE (JSON member ptime; 100 ns ticks)
+    bool hasPublishTime;                // 6D0  src: EXE (JSON member ptime was there)
+    long long deletionTime;             // 6D8  src: EXE (JSON member dtime; 100 ns ticks)
+    bool hasDeletionTime;               // 6E0
+    bnet::SmallVector<Text, 4> categories;  // 6E8  src: EXE (JSON member categories)
+    bnet::SmallVector<unsigned long long, 9> platforms;  // 888  src: EXE (JSON member hardware_platforms)
+    unsigned char previewImage[0x5A8];  // 8F0  src: EXE (JSON member preview_image)
+    bnet::Vector<ModItem> items;        // E98  src: EXE (JSON member content_versions)
+    bnet::Vector<ModItem> draftItems;   // EB0  src: EXE (JSON member draft_content_versions)
+    unsigned long long moderationState;  // EC8  src: EXE (JSON member moderation_state)
 };
-static_assert(offsetof(ModCollection, name) == 0x158 && offsetof(ModCollection, unk1B8) == 0x1B8 && offsetof(ModCollection, unk2D8) == 0x2D8, "ModCollection layout");
-static_assert(offsetof(ModCollection, unk518) == 0x518 && offsetof(ModCollection, unk528) == 0x528 && offsetof(ModCollection, unk570) == 0x570, "ModCollection layout");
-static_assert(offsetof(ModCollection, unk6C0) == 0x6C0 && offsetof(ModCollection, texts) == 0x6E8 && offsetof(ModCollection, categories) == 0x888, "ModCollection layout");
-static_assert(offsetof(ModCollection, unk8F0) == 0x8F0 && offsetof(ModCollection, unkE98) == 0xE98 && offsetof(ModCollection, kind) == 0xEC8, "ModCollection layout");
+static_assert(offsetof(ModCollection, title) == 0x158 && offsetof(ModCollection, description) == 0x1B8 && offsetof(ModCollection, overview) == 0x2D8, "ModCollection layout");
+static_assert(offsetof(ModCollection, language) == 0x518 && offsetof(ModCollection, authorId) == 0x528 && offsetof(ModCollection, authorName) == 0x570, "ModCollection layout");
+static_assert(offsetof(ModCollection, updateTime) == 0x6C0 && offsetof(ModCollection, categories) == 0x6E8 && offsetof(ModCollection, platforms) == 0x888, "ModCollection layout");
+static_assert(offsetof(ModCollection, previewImage) == 0x8F0 && offsetof(ModCollection, items) == 0xE98 && offsetof(ModCollection, moderationState) == 0xEC8, "ModCollection layout");
+static_assert(sizeof(ModCollection) == 0xED0, "ModCollection layout");
 
 }  // namespace
 
 extern "C" void BSPlatform_BSUserContent_Reset_75330(Collection* self);  // 141275330: empties the record
 extern "C" void CopyTrimmedText_7b1e0(const char* text, BSString* result);  // 14127b1e0: CopyTrimmedText
 extern "C" ContentData* sub_14125b580(ContentData* self, const char* text);  // ContentId from a text
-extern "C" void BSPlatform_ContentTable_SetEntry(Collection* self, ContentData* id, unsigned long long unk, const char* name, BSTArray<CollectionItem>* list);  // 141277cd0: adds or replaces an item; the id is passed by value
+extern "C" void BSPlatform_ContentTable_SetEntry(Collection* self, ContentData* id, unsigned long long loadOrder, const char* noteId, BSTArray<CollectionItem>* list);  // 141277cd0: adds or replaces an item; the id is passed by value
 
 namespace {
 
@@ -125,29 +135,29 @@ __forceinline void AddText(BSTArray<BSString>* texts, const Text* text) {
         ConstructRaw(&texts->data[index], text->text);
 }
 
-__forceinline void AddCategory(BSTArray<unsigned>* categories, unsigned category) {
-    for (unsigned* known = categories->begin(); known != categories->end(); ++known) {
-        if (*known == category)
+__forceinline void AddPlatform(BSTArray<unsigned>* platforms, unsigned platform) {
+    for (unsigned* known = platforms->begin(); known != platforms->end(); ++known) {
+        if (*known == platform)
             return;
     }
-    const unsigned index = AddUninitialized(categories, &categories->size, categories->capacity, sizeof(unsigned));
+    const unsigned index = AddUninitialized(platforms, &platforms->size, platforms->capacity, sizeof(unsigned));
     if (index != kNoIndex)
-        categories->data[index] = category;
+        platforms->data[index] = platform;
 }
 
 __forceinline void AddItems(Collection* self, const bnet::Vector<ModItem>* items, BSTArray<CollectionItem>* list) {
     for (const ModItem* item = items->first; item != items->first + (items->last - items->first); ++item) {
         alignas(16) ContentData id;  // 16-aligned, as retail passes it
-        ContentData* made = BSPlatform_ContentId_ctor_5b430(&id, item->id.Get());
+        ContentData* made = BSPlatform_ContentId_ctor_5b430(&id, item->contentId.Get());
         ContentData copy;
         BSPlatform_ContentId_ContentId_Copy(&copy, made);
-        BSPlatform_ContentTable_SetEntry(self, &copy, item->unk90, item->name.Get(), list);
+        BSPlatform_ContentTable_SetEntry(self, &copy, item->loadOrder, item->clientNoteId.Get(), list);
         BSPlatform_ContentId_dtor(made);
     }
 }
 
-__forceinline unsigned KindOf(unsigned long long kind) {
-    switch (kind) {
+__forceinline unsigned ModerationStateOf(unsigned long long state) {
+    switch (state) {
     case 2: return 2;
     case 3: return 3;
     case 4: return 4;
@@ -161,43 +171,43 @@ __forceinline unsigned KindOf(unsigned long long kind) {
 extern "C" void sub_141279990(Collection* self, const ModCollection* source) {
     BSPlatform_BSUserContent_Reset_75330(self);
     sub_140ce80e0(self->unk088);
-    CopyTrimmedText_7b1e0(source->name.Get(), &self->name);
-    BSString_Set_0d710(&self->unk018, source->unk1B8.Get(), 0);
-    BSString_Set_0d710(&self->unk028, source->unk2D8.Get(), 0);
-    BSString_Set_0d710(&self->unk038, source->unk570.Get(), 0);
-    BSString_Set_0d710(&self->unk048, source->unk528.Get(), 0);
+    CopyTrimmedText_7b1e0(source->title.Get(), &self->name);
+    BSString_Set_0d710(&self->description, source->description.Get(), 0);
+    BSString_Set_0d710(&self->overview, source->overview.Get(), 0);
+    BSString_Set_0d710(&self->authorName, source->authorName.Get(), 0);
+    BSString_Set_0d710(&self->authorId, source->authorId.Get(), 0);
     ContentData id;
     BSPlatform_ContentId_assign(&self->id, sub_14125b580(&id, source->id.Get()));
     BSPlatform_ContentId_dtor(&id);
 
-    self->unkD8 = source->unk522;
-    self->unkF0 = source->unk6C0 / kTicksPerSecond;
-    self->unkF8 = (source->unk6D0 ? source->unk6C8 : 0) / kTicksPerSecond;
-    self->unkDC = source->unk526;
-    self->unkDD = source->unk525;
-    self->unkE8 = source->unk518;
-    self->unkDE = source->unk51C;
-    self->unkDF = source->unk51D;
-    self->unkDB = source->unk51E;
-    self->unkE0 = source->unk51F;
-    self->unkE2 = source->unk520;
-    self->unkE3 = source->unk521;
-    self->unkE4 = source->unk523;
-    self->unkE5 = source->unk524;
+    self->isPublished = source->isPublished;
+    self->updateTime = source->updateTime / kTicksPerSecond;
+    self->publishTime = (source->hasPublishTime ? source->publishTime : 0) / kTicksPerSecond;
+    self->isAuthorOfficial = source->isAuthorOfficial;
+    self->isAuthorVerified = source->isAuthorVerified;
+    self->language = source->language;
+    self->isDeleted = source->isDeleted;
+    self->isModerated = source->isModerated;
+    self->isSubscribed = source->isSubscribed;
+    self->isBookmarked = source->isBookmarked;
+    self->isBeta = source->isBeta;
+    self->isInMaintenance = source->isInMaintenance;
+    self->isAuthor = source->isAuthor;
+    self->isEditable = source->isEditable;
 
-    const Text* text = Items(source->texts);
-    for (const Text* end = text + source->texts.size; text != end; ++text)
-        AddText(&self->texts, text);
-    const unsigned long long* category = Items(source->categories);
-    for (const unsigned long long* end = category + source->categories.size; category != end; ++category)
-        AddCategory(&self->categories, BSPlatform_GetPlatformFlag(*category));
+    const Text* category = Items(source->categories);
+    for (const Text* end = category + source->categories.size; category != end; ++category)
+        AddText(&self->categories, category);
+    const unsigned long long* platform = Items(source->platforms);
+    for (const unsigned long long* end = platform + source->platforms.size; platform != end; ++platform)
+        AddPlatform(&self->platforms, BSPlatform_GetPlatformFlag(*platform));
 
-    AddItems(self, &source->unkE98, &self->unk138);
     AddItems(self, &source->items, &self->items);
+    AddItems(self, &source->draftItems, &self->draftItems);
 
-    msvc::SharedPointer shared;
-    std_shared_ptr_assign_8eec0(&self->unk100, BSTSmartPointer_assign_MakeShared(&shared, source->unk8F0));
-    if (shared.count)
-        shared.count->Release();
-    self->kind = KindOf(source->kind);
+    msvc::SharedPointer previewImage;
+    std_shared_ptr_assign_8eec0(&self->previewImage, BSTSmartPointer_assign_MakeShared(&previewImage, source->previewImage));
+    if (previewImage.count)
+        previewImage.count->Release();
+    self->moderationState = ModerationStateOf(source->moderationState);
 }

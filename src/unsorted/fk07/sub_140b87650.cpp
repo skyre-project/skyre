@@ -48,7 +48,7 @@ extern "C" void* hkpLimitedHingeConstraintData_ctor(void* self);  // 140b64410
 extern "C" void* hkpRagdollConstraintData_ctor_64e80(void* p);  // 140b64e80
 extern "C" char* hkpLimitedHingeConstraintData_Atoms_assign(void* dst, const char* src);  // 140b87fa0
 extern "C" void hkpPrismaticConstraintData_Atoms_assign(void* dst, const void* src);  // 140b88060
-extern "C" void* sub_140b88120(void* dst, const void* src);
+extern "C" void* hkpRagdollConstraintData_Atoms_assign(void* dst, const void* src);  // 140b88120
 
 namespace {
 __forceinline void* hkAlloc(unsigned int nbytes) {
@@ -85,7 +85,7 @@ extern "C" void* sub_140b87650(Struct_140b87650_self* self) {
     }
     case 7: {
         Struct_140b87650_obj* obj = (Struct_140b87650_obj*)hkpRagdollConstraintData_ctor_64e80(hkAlloc(0x180));
-        sub_140b88120(obj->atoms, (const char*)self + 0x20);
+        hkpRagdollConstraintData_Atoms_assign(obj->atoms, (const char*)self + 0x20);
         obj->userData = self->userData;
         void** slot = &obj->motors;
         for (s64 count = 3; count != 0; --count, ++slot) {

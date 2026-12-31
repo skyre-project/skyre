@@ -1,152 +1,176 @@
 // name: GFxLoadProcess::GFxLoadProcess  // src: SCALEFORM_SDK (between matched neighbours of the same object 0.654; declared GFxLoadProcess::GFxLoadProcess(GFxMovieDataDef *,GFxLoadStates *,unsigned int))
-// sub_140df6fd0: Scaleform GFx movie-view-like object constructor (a1 = this, a2 = owner (shares its +0x40 object), a3 = base arg, a4 = flags): base ctor, vtables, zeroed state fields, sub-init calls. Returns this.
-#include "types/GFxParseControl.h"
+// The constructor of the process that loads a SWF file: the task, the stream with the data of the file header, and empty lists.
+#include <new>
 #include "types/GFxLoadProcess.h"
-#include "types/GVClass_141a2ddb8.h"
 #include "types/GFxLoadStates.h"
-#include "types/GVClass_141a2dab0.h"
+#include "types/GFxParseControl.h"
+#include "types/GFxExporterInfo.h"
+#include "types/GVClass_141a2ddb8.h"
+
+struct GASExecuteTag;
+struct GFxFontDataUseNode;
+struct GFxImportData;
+struct GFxTempBindData;
+struct GFxTimelineIODef;
 
 namespace {
-// Struct_140df6fd0_unk40: the part of an object this function uses; src: SHAPE (a view, class not known)
-struct Struct_140df6fd0_unk40 {
+struct LoadTaskData {  // GFxMovieDataDef::LoadTaskData
     unsigned char _pad_0[0x38];
-    void* heap;  // 38  src: GUESS (medium)
+    void* heap;                                 // 38  src: SCALEFORM_SDK
 };
-static_assert(sizeof(Struct_140df6fd0_unk40) == 0x40, "Struct_140df6fd0_unk40 layout");
-}
+}  // namespace
 
-namespace {
-// Struct_140df6fd0_p: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
-struct Struct_140df6fd0_p {
-    void* vtbl;  // 00  src: GUESS (medium)
-    unsigned char _pad_8[0x18];
-    void* unk20;                        // 20
-    int parseFlags;                          // 28  src: GUESS (medium)
-    unsigned char _pad_2C[0x4];
-    long long unk30;                    // 30
-    void* loadData;                        // 38  src: GUESS (medium)
-    void* pdataDef;                        // 40  src: GUESS (low)
-    unsigned char stream[0x280];         // 48  src: SHAPE (embedded object: address only); name src: GUESS (medium)
-    int unk2C8;                         // 2C8
-    int unk2CC;                         // 2CC
-    long long unk2D0;                   // 2D0
-    long long unk2D8;                   // 2D8
-    int unk2E0;                         // 2E0
-    int unk2E4;                         // 2E4
-    int unk2E8;                         // 2E8
-    unsigned char _pad_2EC[0x4];
-    int unk2F0;  // 2F0
-    unsigned char _pad_2F4[0x4];
-    long long unk2F8;                   // 2F8
-    long long unk300;                   // 300
-    short unk308;                       // 308
-    unsigned char _pad_30A[0x2];
-    int unk30C;                         // 30C
-    unsigned char unk310[0x8];          // 310  src: SHAPE (embedded object: address only)
-    unsigned char unk318[0x8];          // 318  src: SHAPE (embedded object: address only)
-    long long unk320;                   // 320
-    long long unk328;                   // 328
-    long long unk330;                   // 330
-    long long unk338;                   // 338
-    int loadFlags;                         // 340  src: GUESS (low)
-    int unk344;                         // 344
-    long long unk348;                   // 348
-    long long unk350;                   // 350
-    int unk358;                         // 358
-    unsigned char _pad_35C[0x4];
-    long long unk360;                   // 360
-    long long unk368;                   // 368
-    long long unk370;                   // 370
-    long long unk378;                   // 378
-    long long unk380;                   // 380
-    long long unk388;                   // 388
-    int unk390;                         // 390
-    unsigned char _pad_394[0x4];
-    long long unk398;                   // 398
-    long long unk3A0;                   // 3A0
-    long long unk3A8;                   // 3A8
-    long long unk3B0;                   // 3B0
-    long long unk3B8;                   // 3B8
-    long long unk3C0;                   // 3C0
-    long long unk3C8;                   // 3C8
-    long long unk3D0;                   // 3D0
-    long long unk3D8;                   // 3D8
-    long long unk3E0;                   // 3E0
-    long long unk3E8;                   // 3E8
-};
-static_assert(sizeof(Struct_140df6fd0_p) == 0x3F0, "Struct_140df6fd0_p layout");
-}
 extern "C" char vtbl_141a3c310[];
 extern "C" char vtbl_141a3c328[];
 extern "C" void* GFxLoaderTask_ctor(void* loadTask, GFxLoadStates* pls, int flags);  // 140df3970
-extern "C" GVClass_141a2dab0* GFxStream_ctor_77e00(void* self, void* file, void* heap, void* log, void* parseControl);  // 140d77e00
+extern "C" void* GFxStream_ctor_77e00(void* self, void* file, void* heap, void* log, void* parseControl);  // 140d77e00
 extern "C" void GString_ctor_fc9d0(void* p);  // 140cfc9d0
 extern "C" void RefCountImpl_AddRef(void* p);  // 140cf31e0
 extern "C" void RefCountImpl_Release(void* p);  // 140cf3250
 
+namespace {
+constexpr int kMovieDataLoad = 0x20001;  // src: SCALEFORM_SDK (GFxTask::Id_MovieDataLoad)
+
+template <class T> struct Pointer {  // GPtr: a counted pointer
+    T* object;
+
+    __forceinline Pointer() : object(nullptr) {}
+    __forceinline Pointer& operator=(T* const& other) {
+        if (other)
+            RefCountImpl_AddRef(other);
+        if (object)
+            RefCountImpl_Release(object);
+        object = other;
+        return *this;
+    }
+};
+
+template <class T> struct Array {  // GArray
+    T* data;                                    // 00  src: SCALEFORM_SDK
+    size_t size;                                // 08  src: SCALEFORM_SDK
+    size_t capacity;                            // 10  src: SCALEFORM_SDK
+
+    __forceinline Array() : data(nullptr), size(0), capacity(0) {}
+};
+
+struct String {  // GString
+    void* data;                                 // 00  src: SCALEFORM_SDK
+
+    __forceinline String() { GString_ctor_fc9d0(this); }
+};
+
+struct ExporterInfo {  // GFxExporterInfoImpl
+    GFxExporterInfo info;                       // 00  src: SCALEFORM_SDK
+    String prefix;                              // 20  src: SCALEFORM_SDK
+    String swfName;                             // 28  src: SCALEFORM_SDK
+    Array<unsigned int> codeOffsets;            // 30  src: SCALEFORM_SDK
+
+    __forceinline ExporterInfo() {
+        info.Format = 0;  // the file is not open yet
+        info.pSWFName = nullptr;
+        info.pPrefix = nullptr;
+        info.ExportFlags = 0;
+        info.Version = 0;
+    }
+};
+
+struct Rect {  // GRectF
+    float left, top, right, bottom;
+
+    __forceinline Rect() : left(0.0f), top(0.0f), right(0.0f), bottom(0.0f) {}
+};
+
+struct MovieHeader {  // GFxMovieHeaderData
+    unsigned fileLength;                        // 00  src: SCALEFORM_SDK
+    int version;                                // 04  src: SCALEFORM_SDK
+    Rect frameRect;                             // 08  src: SCALEFORM_SDK
+    float fps;                                  // 18  src: SCALEFORM_SDK
+    unsigned frameCount;                        // 1C  src: SCALEFORM_SDK
+    unsigned swfFlags;                          // 20  src: SCALEFORM_SDK
+    ExporterInfo exporterInfo;                  // 28  src: SCALEFORM_SDK
+
+    __forceinline MovieHeader() : fileLength(0), version(-1), fps(1.0f), swfFlags(0) { frameCount = 1; }
+};
+static_assert(sizeof(MovieHeader) == 0x70, "MovieHeader layout");
+
+struct Stream {  // GFxStream
+    unsigned char unk00[0x270];
+
+    __forceinline explicit Stream(void* heap) { GFxStream_ctor_77e00(this, nullptr, heap, nullptr, nullptr); }
+};
+
+struct ProcessInfo {  // GFxSWFProcessInfo
+    Stream stream;                              // 00  src: SCALEFORM_SDK
+    unsigned fileStartPos;                      // 270  src: SCALEFORM_SDK
+    unsigned fileEndPos;                        // 274  src: SCALEFORM_SDK
+    unsigned nextActionBlock;                   // 278  src: SCALEFORM_SDK
+    MovieHeader header;                         // 280  src: SCALEFORM_SDK
+
+    __forceinline explicit ProcessInfo(void* heap) : stream(heap) {}
+};
+static_assert(sizeof(ProcessInfo) == 0x2F0, "ProcessInfo layout");
+
+struct LoaderTask {  // the two bases, GFxLoaderTask and GFxLogBase
+    void* vtable;                               // 00
+    unsigned char _pad_8[0x18];
+    void* logVtable;                            // 20
+
+    __forceinline explicit LoaderTask(GFxLoadStates* states) {
+        GFxLoaderTask_ctor(this, states, kMovieDataLoad);
+        vtable = vtbl_141a3c310;
+        logVtable = vtbl_141a3c328;
+    }
+};
+
+struct LoadProcess : LoaderTask {  // GFxLoadProcess
+    unsigned parseFlags;                        // 28  src: SCALEFORM_SDK
+    Pointer<GFxMovieBindProcess> bindProcess;   // 30  src: SCALEFORM_SDK
+    Pointer<LoadTaskData> loadData;             // 38  src: SCALEFORM_SDK
+    GVClass_141a2ddb8* dataDef;                 // 40  src: SCALEFORM_SDK
+    ProcessInfo processInfo;                    // 48  src: SCALEFORM_SDK
+    GJPEGInput* jpegIn;                         // 338  src: SCALEFORM_SDK
+    unsigned loadFlags;                         // 340  src: SCALEFORM_SDK
+    unsigned importIndex;                       // 344  src: SCALEFORM_SDK
+    GFxTempBindData* tempBindData;              // 348  src: SCALEFORM_SDK
+    unsigned importDataCount;                   // 350  src: SCALEFORM_SDK
+    unsigned resourceDataCount;                 // 354  src: SCALEFORM_SDK
+    unsigned fontDataCount;                     // 358  src: SCALEFORM_SDK
+    GFxImportData* importDataLast;              // 360  src: SCALEFORM_SDK
+    GFxImportData* importData;                  // 368  src: SCALEFORM_SDK
+    GFxResourceDataNode* resourceData;          // 370  src: SCALEFORM_SDK
+    GFxResourceDataNode* resourceDataLast;      // 378  src: SCALEFORM_SDK
+    GFxFontDataUseNode* fontData;               // 380  src: SCALEFORM_SDK
+    GFxFontDataUseNode* fontDataLast;           // 388  src: SCALEFORM_SDK
+    int loadState;                              // 390  src: SCALEFORM_SDK
+    GFxTimelineIODef* timelineDef;              // 398  src: SCALEFORM_SDK
+    Array<GASExecuteTag*> frameTags[2];         // 3A0  src: SCALEFORM_SDK
+    Array<GASExecuteTag*> initActionTags;       // 3D0  src: SCALEFORM_SDK
+    void* altStream;                            // 3E8  src: SCALEFORM_SDK
+
+    __forceinline LoadProcess(GVClass_141a2ddb8* movie, GFxLoadStates* states, unsigned flags)
+        : LoaderTask(states), processInfo(((LoadTaskData*)movie->loadTaskData)->heap) {
+        parseFlags = states->pParseControl ? states->pParseControl->ParseFlags : 0;
+        loadData = (LoadTaskData* const&)movie->loadTaskData;
+        dataDef = movie;
+        timelineDef = nullptr;
+        jpegIn = nullptr;
+        loadFlags = flags;
+        loadState = 0;  // the root is loading
+        importIndex = 0;
+        importDataCount = 0;
+        resourceDataCount = 0;
+        fontDataCount = 0;
+        importData = importDataLast = nullptr;
+        resourceData = resourceDataLast = nullptr;
+        fontData = fontDataLast = nullptr;
+        altStream = nullptr;
+        tempBindData = nullptr;
+    }
+};
+static_assert(sizeof(LoadProcess) == 0x3F0, "LoadProcess layout");
+}  // namespace
+
 extern "C" void* sub_140df6fd0(GFxLoadProcess* self, GVClass_141a2ddb8* pdataDef, GFxLoadStates* pstates, int loadFlags) {
-    Struct_140df6fd0_p* p = (Struct_140df6fd0_p*)self;
-    GFxLoaderTask_ctor(self, pstates, 0x20001);
-    p->vtbl = vtbl_141a3c310;
-    p->unk20 = vtbl_141a3c328;
-    p->unk30 = 0;
-    p->loadData = 0;
-    GFxStream_ctor_77e00(&p->stream, 0, ((Struct_140df6fd0_unk40*)pdataDef->loadTaskData)->heap, 0, 0);
-    p->unk2C8 = 0;
-    p->unk2CC = -1;
-    p->unk2D0 = 0;
-    p->unk2D8 = 0;
-    p->unk2E0 = 0x3F800000;
-    p->unk2E8 = 0;
-    GString_ctor_fc9d0(&p->unk310);
-    GString_ctor_fc9d0(&p->unk318);
-    p->unk320 = 0;
-    p->unk328 = 0;
-    p->unk330 = 0;
-    p->unk2F0 = 0;
-    p->unk300 = 0;
-    p->unk2F8 = 0;
-    p->unk30C = 0;
-    p->unk308 = 0;
-    p->unk2E4 = 1;
-    p->unk3A0 = 0;
-    p->unk3A8 = 0;
-    p->unk3B0 = 0;
-    p->unk3B8 = 0;
-    p->unk3C0 = 0;
-    p->unk3C8 = 0;
-    p->unk3D0 = 0;
-    p->unk3D8 = 0;
-    p->unk3E0 = 0;
-    GFxParseControl* parseControl = pstates->pParseControl;
-    int unk18;
-    if (parseControl)
-        unk18 = parseControl->ParseFlags;
-    else
-        unk18 = 0;
-    p->parseFlags = unk18;
-    void* unk40 = pdataDef->loadTaskData;
-    if (unk40)
-        RefCountImpl_AddRef(unk40);
-    void* unk38 = p->loadData;
-    if (unk38)
-        RefCountImpl_Release(unk38);
-    p->loadData = pdataDef->loadTaskData;
-    p->pdataDef = pdataDef;
-    p->unk398 = 0;
-    p->unk338 = 0;
-    p->loadFlags = loadFlags;
-    p->unk390 = 0;
-    p->unk344 = 0;
-    p->unk350 = 0;
-    p->unk358 = 0;
-    p->unk360 = 0;
-    p->unk368 = 0;
-    p->unk378 = 0;
-    p->unk370 = 0;
-    p->unk388 = 0;
-    p->unk380 = 0;
-    p->unk3E8 = 0;
-    p->unk348 = 0;
-    return self;
+    __assume(self != nullptr);
+    return new ((void*)self) LoadProcess(pdataDef, pstates, loadFlags);
 }

@@ -102,7 +102,7 @@ struct BSTempEffectSimpleDecal_vtbl {
 };
 static_assert(sizeof(BSTempEffectSimpleDecal_vtbl) == 0x1B0, "BSTempEffectSimpleDecal vtable");
 
-struct Struct_1401fef30;  // classhdr: method type
+struct DecalCreationData;  // decal_creation_data.h
 struct BSTempEffectSimpleDecal : public BSTempEffect {
     // virtual functions in retail slot order (implicit vtable pointer at 00)
     virtual ~BSTempEffectSimpleDecal();          // slot 000
@@ -188,7 +188,7 @@ struct BSTempEffectSimpleDecal : public BSTempEffect {
     SKD_METHOD BSGeometry* Get3D_1404b2950();           // sub_1404b2950
     SKD_METHOD void* ClipMesh(void* source /* src: GUESS (low) */); // sub_1404b31d0
     SKD_METHOD int ClipPolygon(int seed /* src: GUESS (low) */, void* inA__p, void* inB__p, void* inC__p, void* outA__p, void* outB__p, void* outC__p); // sub_1404b3650
-    static SKD_METHOD void LoadDecal(BGSLoadGameBuffer* stream /* src: GUESS (medium) */, Struct_1401fef30* decal /* src: GUESS (medium) */); // sub_1404b4240
+    static SKD_METHOD void LoadDecal(BGSLoadGameBuffer* stream /* src: GUESS (medium) */, DecalCreationData* decal) throw(...); // sub_1404b4240
     SKD_METHOD bool AddPolygon(unsigned int vertCount /* src: GUESS (medium) */, int* idxs /* src: GUESS (medium) */, void* pos__p, char* normals /* src: GUESS (medium) */); // sub_1404b2b90
     SKD_METHOD int CheckOcclusionQueryResults();        // sub_1404b3b70
 };

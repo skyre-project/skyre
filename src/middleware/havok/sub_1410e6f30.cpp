@@ -10,7 +10,7 @@ struct alignas(16) MeshBuilder {  // hkpCompressedMeshShapeBuilder
     unsigned char unk00[0x110];
 };
 }  // namespace
-extern "C" void sub_1410eb6e0(MeshBuilder* self);  // the constructor
+extern "C" void hkpCompressedMeshShapeBuilder_ctor(MeshBuilder* self);  // 1410eb6e0: the constructor
 extern "C" void bhkCompressedMeshShapeData_dtor_ab5f0(MeshBuilder* self);  // 1410ab5f0: the destructor
 extern "C" hkpCompressedMeshShape* hkpCompressedMeshShapeBuilder_createMeshShape(MeshBuilder* self, float radius, int materialType, int bitsPerIndex);  // 1410e7000: createMeshShape
 extern "C" int hkpCompressedMeshShapeBuilder_beginSubpart(MeshBuilder* self, hkpCompressedMeshShape* mesh);  // 1410e79d0: beginSubpart
@@ -23,7 +23,7 @@ extern "C" hkpCompressedMeshShape* sub_1410e6f30(const hkGeometry* geometry, flo
     constexpr int kBitsPerIndex = 17;
 
     MeshBuilder builder;
-    sub_1410eb6e0(&builder);
+    hkpCompressedMeshShapeBuilder_ctor(&builder);
     hkpCompressedMeshShape* mesh = hkpCompressedMeshShapeBuilder_createMeshShape(&builder, radius, materialType, kBitsPerIndex);
     const int subpart = hkpCompressedMeshShapeBuilder_beginSubpart(&builder, mesh);
     hkpCompressedMeshShapeBuilder_addGeometry(&builder, geometry, &hkMatrix4Identity, mesh);
