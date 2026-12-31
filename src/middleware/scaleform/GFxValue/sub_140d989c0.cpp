@@ -17,10 +17,10 @@ extern "C" gfx::FunctionRef* GASStyleSheetCtorFunction_Register(gfx::FunctionRef
 // How a class that is not loaded yet is made known. (GASClassRegistration)
 struct ClassRegistration {
     using Register = gfx::FunctionRef* (*)(gfx::FunctionRef* constructor, GASGlobalContext* context);
-    gfx::CollectedObject* constructor;  // 00  src: GUESS (medium)
-    Register registerClass;             // 08
+    Register registerClass;             // 00
+    gfx::CollectedObject* constructor;  // 08  src: GUESS (medium)
 
-    __forceinline explicit ClassRegistration(Register function) : constructor(nullptr), registerClass(function) {}
+    __forceinline explicit ClassRegistration(Register function) : registerClass(function), constructor(nullptr) {}
     __forceinline ~ClassRegistration() { gfx::ReleaseCollected(constructor); }
 };
 struct NewRegistration {
