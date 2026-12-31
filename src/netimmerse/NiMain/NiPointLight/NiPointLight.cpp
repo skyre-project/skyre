@@ -1,5 +1,6 @@
 // NiPointLight: the methods of the class, one per function of the original (docs/code-layout.md).
 // Layout: types/NiPointLight.h
+#include "mem_context.h"
 #include "types/MemoryManager.h"
 #include "types/NiObject.h"
 #include "types/TES.h"
@@ -56,20 +57,9 @@ extern "C" unsigned DAT_14207adc8;
 extern "C" unsigned DAT_14207ad68;
 extern "C" unsigned DAT_141b5bdd0;
 extern "C" TES* DAT_1432303b8;
-extern "C" __declspec(thread) unsigned tls_memContext;
 extern "C" char vtbl_141a4a658[];
 extern "C" NiLight* NiLight_ctor(char* self);  // 140eed140
 namespace {
-
-struct TagScope {
-    unsigned old;
-    __forceinline TagScope(unsigned tag) : old(tls_memContext) {
-        tls_memContext = tag;
-    }
-    __forceinline ~TagScope() {
-        tls_memContext = old;
-    }
-};
 
 struct NiPointLight_140efe090 {
     char pad[0x150];
@@ -92,15 +82,6 @@ extern "C" void NiLight_dtor_ed1f0(void** a);  // 140eed1f0
 extern "C" void operator_delete_sized(void* block, unsigned int size);  // 1415a743c
 struct MemoryManager;
 extern "C" char DAT_141a4a658[];
-namespace {
-struct TagScope_140efe420 {
-    unsigned* slot;
-    unsigned old;
-    TagScope_140efe420(unsigned* s, unsigned v) : slot(s), old(*s) { *s = v; }
-    ~TagScope_140efe420() { *slot = old; }
-};
-}
-
 // sub_140275600  name: SetLightAttenuation  // src: FO4_PDB (?SetLightAttenuation@@YAXPEAVNiLight@@I@Z, matched within its source file (tools: small pool), confidence: high: second source: both programs; CommonLib: NiPointLight::SetLightAttenuation)
 // Walks a list from a vtable getter, then fills float config fields at +0x140/+0x144/+0x148 on the matched object.
 void NiPointLight::SetLightAttenuation(int level /* src: GUESS (low) */) {
@@ -176,7 +157,7 @@ void NiPointLight::SetLightAttenuation(int level /* src: GUESS (low) */) {
 // NiPointLight::CreateClone (0x140efe090)
 NiObject* NiPointLight::CreateClone(void* cloning /* src: GUESS (high) */) {
     SKD_FN(140efe090);
-    TagScope scope(0x3D);  // src: GUESS (low) -- allocation tag for the clone
+    AutoMemContext scope(MC_GB_SYSTEM);  // src: GUESS (low) -- allocation tag for the clone
     NiPointLight_140efe090* clone = new NiPointLight_140efe090();  // src: GUESS (high)
     this->CopyMembers((char*)clone, cloning);
     ((Struct_140efe090_clone*)clone)->constAttenuation = *(uint32_t*)&this->constAttenuation;
@@ -272,7 +253,7 @@ unsigned int NiPointLight::CopyMembers_140efe1a0(NiPointLight* pDest /* name src
 // static
 NiPointLight* NiPointLight::CreateObject() {
     SKD_FN(140efe420);
-    TagScope_140efe420 g(&tls_memContext, 0x3d);
+    AutoMemContext g(MC_GB_SYSTEM);
     NiPointLight* obj = (NiPointLight*)MemoryManager::Instance().Allocate(0x150, 0, 0);  // src: GUESS (medium)
     if (obj) {
         obj->Construct();

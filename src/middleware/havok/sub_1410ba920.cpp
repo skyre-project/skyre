@@ -6,6 +6,7 @@
 // counts as equal: jz after ucomiss) scale both pivots by it; then sub_1410910a0(this, data, a3) (r8 passed through).
 // The TLS alloc tag +0x768 is 0x32 for the duration. Written by cellfix4 from the retail asm (was a trap stub;
 // stepped over in 9 launches of the cellfix3 runs).
+#include "mem_context.h"
 #include "types/hkStiffSpringConstraintCinfo.h"
 #include "types/hkMemoryAllocator.h"
 #include "types/hkMemoryRouter.h"
@@ -51,7 +52,6 @@ struct Struct_1410ba920_src {
 };
 static_assert(sizeof(Struct_1410ba920_src) == 0x58, "Struct_1410ba920_src layout");
 }
-extern "C" __declspec(thread) unsigned tls_memContext;
 extern "C" unsigned DAT_14325a844;
 extern "C" float DAT_141b5be28;  // 1.0f
 extern "C" __declspec(dllimport) void* __stdcall TlsGetValue(unsigned long);
@@ -60,8 +60,7 @@ extern "C" void hkConstraintCinfo_CloneData(void* self, char* data, char* info);
 
 // locals: src: GUESS (confidence: medium) (named from their use)
 extern "C" void sub_1410ba920(hkStiffSpringConstraintCinfo* self, Struct_1410ba920_data* data, Struct_1410ba920_info* info) {
-    unsigned saved = tls_memContext;
-    tls_memContext = 0x32;
+    AutoMemContext tag(MC_HAVOK_CONSTRAINT);
     Struct_1410ba920_src* src = (Struct_1410ba920_src*)self->unk08;
     if (!data) {
         hkMemoryRouter* router = (hkMemoryRouter*)TlsGetValue(hkMemoryRouter_s_memoryRouter);
@@ -81,5 +80,4 @@ extern "C" void sub_1410ba920(hkStiffSpringConstraintCinfo* self, Struct_1410ba9
         _mm_storeu_ps((float*)&data->pivotB, _mm_mul_ps(_mm_loadu_ps((const float*)&data->pivotB), k));
     }
     hkConstraintCinfo_CloneData(self, (char*)data, (char*)info);
-    tls_memContext = saved;
 }

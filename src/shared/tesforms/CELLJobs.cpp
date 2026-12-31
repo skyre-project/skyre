@@ -1,5 +1,6 @@
 // CELLJobs: the methods of the class, one per function of the original (docs/code-layout.md).
 // Layout: types/CELLJobs.h
+#include "mem_context.h"
 #include "types/CELLJobs.h"
 #include <windows.h>
 #include "global_names.h"  // global names
@@ -12,18 +13,12 @@ extern "C" char DAT_1431df150[];
 extern "C" char DAT_1431df160[];
 extern "C" unsigned DAT_1431df158;
 namespace {
-extern "C" __declspec(thread) unsigned tls_memContext;
 
 struct AllocFunctor {
     void** vt;
     void* data;
 };
 
-struct TagScope {
-    unsigned old;
-    TagScope() : old(tls_memContext) { tls_memContext = 0x6a; }
-    ~TagScope() { tls_memContext = old; }
-};
 }
 // Opaque_1402cd820_self: an object the code only passes on; src: SHAPE (class not known)
 struct Opaque_1402cd820_self;
@@ -41,7 +36,7 @@ extern "C" BSParticleSystemManager* DAT_14332e308;
 // static
 unsigned char CELLJobs::Init() {
     SKD_FN(1402b78d0);
-    TagScope tag;  // src: GUESS (medium) saves and restores the TLS alloc tag
+    AutoMemContext tag(MC_GAME_CELL);  // src: GUESS (medium) saves and restores the TLS alloc tag
     AllocFunctor functor;  // src: GUESS (medium) stack functor passed to the allocator
     functor.vt = (void**)BSTArrayAllocatorFunctor_BSTArrayHeapAllocator_vftable;
     functor.data = g_ReleaseAndReinitGlobalHolder_BSTArrayHeapAllocator;
@@ -58,7 +53,7 @@ char* CELLJobs::BuildParticleUpdateJobList(void* self__p) {
     unsigned long long entryIndex = 0;  // src: GUESS (low)
     unsigned int total = 0;  // src: GUESS (medium)
     unsigned int idx = 0;  // src: GUESS (medium)
-    unsigned int* tlsCounter = (unsigned int*)((char*)((void**)__readgsqword(0x58))[g_tls_index] + 0x768);  // src: GUESS (low)
+    unsigned int* tlsCounter = &tls_memContext;  // src: GUESS (low)
     while (idx < g_ClearFormCaches_BSTArrayBase) {
         *tlsCounter = *tlsCounter;
         BSJobs_JobList_AddJob((char**)self, (void*)NiAVObject_UpdateTreeRecursive_IfNotNull, g_QueueParticleUpdate_data[idx]);

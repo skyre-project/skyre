@@ -1,6 +1,7 @@
 // NiMeshParticleSystem: the methods of the class, one per function of the original (docs/code-layout.md).
 // Layout: types/NiMeshParticleSystem.h
 // Part 2: methods whose helper headers / declarations cannot share a translation unit with NiMeshParticleSystem.cpp.
+#include "mem_context.h"
 #include "types/NiCloningProcess.h"
 #include "types/NiMeshParticleSystem.h"
 #include "types/MemoryManager.h"
@@ -16,17 +17,8 @@ extern "C" long long NiParticleSystem_CopyMembers(NiParticleSystem* src, void* d
 struct MemoryManager;
 extern "C" NiParticleSystem* NiParticleSystem_ctor(NiParticleSystem*);
 extern "C" char vtbl_141a5f790[];
-extern "C" __declspec(thread) unsigned tls_memContext;
 #define F(T, o) (*(T*)(d + (o)))
 namespace {
-struct TagScope {
-    unsigned old;
-    TagScope(unsigned v) {
-        old = tls_memContext;
-        tls_memContext = v;
-    }
-    ~TagScope() { tls_memContext = old; }
-};
 struct Obj {
     char d[0x1a0];  // sized to NiMeshParticleSystem (0x1a0 bytes)
     static void* operator new(size_t n) {
@@ -59,6 +51,6 @@ long long NiMeshParticleSystem::CopyMembers(NiMeshParticleSystem* dst /* src: GU
 // static
 void* NiMeshParticleSystem::Create() {
     SKD_FN(140f9e9d0);
-    TagScope g(0x42);  // alloc tag for NiMeshParticleSystem allocations
+    AutoMemContext g(MC_GB_PARTICLES);  // alloc tag for NiMeshParticleSystem allocations
     return new Obj;
 }

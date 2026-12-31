@@ -1,5 +1,7 @@
 // NiBSplineData: the methods of the class, one per function of the original (docs/code-layout.md).
 // Layout: types/NiBSplineData.h
+#include "mem_context.h"
+#include "mem_context.h"
 #include "types/NiStream.h"
 #include "types/NiBinaryStream.h"
 #include "types/NiBSplineData.h"
@@ -34,28 +36,7 @@ extern "C" int DAT_14369a278;
 struct MemoryManager;
 struct NiObject;
 // 140edcbc0
-namespace {
-struct TagScope {
-    int* slot;
-    int old;
-    TagScope(int v) {
-        slot = (int*)((char*)((void**)__readgsqword(0x58))[g_tls_index] + 0x768);
-        old = *slot;
-        *slot = v;
-    }
-    ~TagScope() { *slot = old; }
-};
-}
 // 140edcbc0
-namespace {
-struct TagScope_140f776d0 {
-    int* slot;
-    int old;
-    TagScope_140f776d0(int* s, int v) : slot(s), old(*s) { *s = v; }
-    ~TagScope_140f776d0() { *slot = old; }
-};
-}
-
 // sub_140f76b40  name: NiBSplineData::LoadBinary  // src: FO4_PDB (NiBSplineData::LoadBinary, vttail_end sim 0.85)
 // sub_140f76b40: init two sized arrays on a1 (counts at +0x20/+0x24), read via a2->0x298 stream vtable.
 int NiBSplineData::LoadBinary(char* owner__p /* src: GUESS (low) */) {
@@ -163,7 +144,7 @@ NiBSplineData* NiBSplineData::DeletingDtor(unsigned int deleteFlags /* src: GUES
 // static
 NiBSplineData* NiBSplineData::CreateObject() {
     SKD_FN(140f76df0);
-    TagScope tag(0x3F);
+    AutoMemContext tag(MC_GB_ANIMATION);
     void** p = (void**)MemoryManager::Instance().Allocate(0x28, 0, 0);
     if (p) {
         ((NiObject * (*)(NiObject * self)) NiObject_ctor)((NiObject*)p);
@@ -181,7 +162,7 @@ NiBSplineData* NiBSplineData::CreateObject() {
 // static
 NiBSplineData* NiBSplineData::Create() {
     SKD_FN(140f776d0);
-    TagScope_140f776d0 tag((int*)(((char**)__readgsqword(0x58))[(unsigned)g_tls_index] + 0x768), 0x3F);
+    AutoMemContext tag(MC_GB_ANIMATION);
     NiBSplineData* allocated = (NiBSplineData*)MemoryManager::Instance().Allocate(0x28, 0, false);  // src: GUESS (medium) (raw allocation returned by MemoryManager)
     if (allocated) {
         void** obj = (void**)allocated;  // src: GUESS (medium) (object base, 8-byte slots)

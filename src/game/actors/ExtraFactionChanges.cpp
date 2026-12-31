@@ -1,11 +1,11 @@
 // ExtraFactionChanges: the methods of the class, one per function of the original (docs/code-layout.md).
 // Layout: types/ExtraFactionChanges.h
+#include "mem_context.h"
 #include "types/ExtraFactionChanges.h"
 #include "types/_nested.h"
 
 extern "C" unsigned BSTArrayBase_AddUninitialized(unsigned* size, void* alloc, unsigned cap, unsigned arg);  // 140ce0a20
 extern "C" char vtbl_1417e16e8[];
-extern "C" __declspec(thread) unsigned tls_memContext;
 namespace {
 struct Entry {
     long long ptr;  // src: GUESS (medium) (pointer stored in the array entry)
@@ -26,7 +26,7 @@ void ExtraFactionChanges::sub_1401857d0(long long entryPtr /* src: GUESS (medium
     unsigned* tag = &tls_memContext;  // src: GUESS (medium) (TLS alloc tag slot)
     unsigned saved = *tag;  // src: GUESS (medium) (tag value to restore)
     if (entryPtr) {
-        *tag = 0x61;
+        *tag = MC_GAME_EXTRADATA;
         bool found = false;  // src: GUESS (high) (set when a matching entry is updated)
         clib::BSTArray<void>* arr = (clib::BSTArray<void>*)&this->factionChanges;  // src: GUESS (medium) (the BSTArray at this+0x10)
         Entry* it = arr->size ? (Entry*)arr->data : 0;  // src: GUESS (medium) (scan cursor)

@@ -3,6 +3,7 @@
 // NamedNode, MultiTechnique). Under allocation tag 0x5f, each technique object and its
 // BSFixedString key are lazily built as thread-safe statics living at retail addresses, then
 // sub_140fe0290(&key, &object) adds the pair to the attach-technique registry.
+#include "mem_context.h"
 #include "types/BGSMultiTechniqueAttach.h"
 #include "global_names.h"  // global names
 struct BSAttachTechniques__BSAttachTechnique;
@@ -16,7 +17,6 @@ struct Struct_1401f5df0_multiTech {
 static_assert(sizeof(Struct_1401f5df0_multiTech) == 0x40, "Struct_1401f5df0_multiTech layout");
 }
 
-extern "C" __declspec(thread) unsigned tls_memContext;  // module TLS +0x768
 extern "C" __declspec(thread) int _Init_thread_epoch;  // module TLS +0x2a08: _Init_thread_epoch
 
 extern "C" void crt_Init_thread_header(void* guard);  // 1415a7d0c: _Init_thread_header
@@ -59,14 +59,6 @@ extern "C" void BGSMultiTechniqueAttach_StaticInit();  // 141741760
 extern "C" void AtExit_BSFixedString_41720();  // 141741720
 
 namespace {
-struct TagScope {
-    unsigned saved;  // src: GUESS (medium) previous TLS alloc tag, restored on scope exit
-    __forceinline TagScope(unsigned tag /* src: GUESS (high) */) {
-        saved = tls_memContext;
-        tls_memContext = tag;
-    }
-    __forceinline ~TagScope() { tls_memContext = saved; }
-};
 
 static __forceinline void InitKey(int* guard /* src: GUESS (high) */,
                                   void* key /* src: GUESS (high) */,
@@ -98,7 +90,7 @@ static __forceinline void InitVptr(int* guard /* src: GUESS (high) */,
 }  // namespace
 
 extern "C" void sub_1401f5df0(void) {
-    TagScope tag(0x5f);  // src: GUESS (medium) allocation tag for the attach-technique objects
+    AutoMemContext tag(MC_GAME_EFFECTS);  // src: GUESS (medium) allocation tag for the attach-technique objects
 
     InitVptr(&BGSParticleArrayAttach_Instantiate_guard, &g_BGSParticleArrayAttach, BGSParticleArrayAttach_vftable, BGSParticleArrayAttach_AtExit);
     InitKey(&BGSParticleArrayAttach_Instantiate_guard_2, g_strPArrayOnHand, "PArrayOnHand", AtExit_BSFixedString_41740);

@@ -1,6 +1,7 @@
 // NiBSplineTransformInterpolator: the methods of the class, one per function of the original (docs/code-layout.md).
 // Layout: types/NiBSplineTransformInterpolator.h
 // Part 2: methods whose helper headers / declarations cannot share a translation unit with NiBSplineTransformInterpolator.cpp.
+#include "mem_context.h"
 #include "types/MemoryManager.h"
 #include <windows.h>
 #include <intrin.h>
@@ -19,18 +20,8 @@ extern "C" float DAT_14331dde8[4];
 extern "C" const float DAT_141a53380;
 extern "C" NiBSplineInterpolator* NiBSplineInterpolator_ctor(NiBSplineInterpolator* self, NiBSplineData* a2, NiBSplineBasisData* a3);
 extern "C" char vtbl_141a58a80[];
-extern "C" __declspec(thread) unsigned tls_memContext;
 #define F(T, o) (*(T*)(d + (o)))
 namespace {
-// Saves the current alloc tag and restores it when the scope exits.
-struct TagScope {
-    unsigned old;
-    TagScope(unsigned v) {
-        old = tls_memContext;
-        tls_memContext = v;
-    }
-    ~TagScope() { tls_memContext = old; }
-};
 // Raw 0x60-byte NiBSplineTransformInterpolator storage; fields are written by offset.
 struct Obj {
     char d[0x60];
@@ -54,14 +45,6 @@ struct Obj {
 };
 }
 namespace {
-struct TagScope_140f7bd60 {
-    unsigned old;
-    TagScope_140f7bd60(unsigned v) {
-        old = tls_memContext;
-        tls_memContext = v;
-    }
-    ~TagScope_140f7bd60() { tls_memContext = old; }
-};
 struct Obj_140f7bd60 {
     union {
         NiBSplineTransformInterpolator interp;
@@ -91,7 +74,7 @@ struct Obj_140f7bd60 {
 // sub_140f7b600: NiBSplineTransformInterpolator factory: under alloc-tag scope 0x3f allocate 0x60 bytes, run base ctor(0,0) and init transform defaults; returns object or null.
 void* NiBSplineTransformInterpolator::Construct_140f7b600() {
     SKD_FN(140f7b600);
-    TagScope g(0x3f);
+    AutoMemContext g(MC_GB_ANIMATION);
     return new Obj;
 }
 
@@ -100,6 +83,6 @@ void* NiBSplineTransformInterpolator::Construct_140f7b600() {
 // static
 void* NiBSplineTransformInterpolator::Create() {
     SKD_FN(140f7bd60);
-    TagScope_140f7bd60 g(0x3f);
+    AutoMemContext g(MC_GB_ANIMATION);
     return new Obj_140f7bd60;
 }

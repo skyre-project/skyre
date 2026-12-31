@@ -1,5 +1,6 @@
 // BSScript__IMemoryPagePolicy: the methods of the class, one per function of the original (docs/code-layout.md).
 // Layout: types/BSScript__IMemoryPagePolicy.h
+#include "mem_context.h"
 #include "types/BSScript__IMemoryPagePolicy.h"
 #include "types/MemoryManager.h"
 #include "skd_ints.h"
@@ -26,7 +27,6 @@ struct Struct_1414a3fb0_slot {
 static_assert(sizeof(Struct_1414a3fb0_slot) == 0x8, "Struct_1414a3fb0_slot layout");
 }
 struct MemoryManager;
-extern "C" __declspec(thread) unsigned tls_memContext;
 extern "C" void* crt_memset(void* d, int c, unsigned long long n);
 
 // sub_1414a3f50  name: BSScript::IMemoryPagePolicy::~IMemoryPagePolicy  // src: EXE (RTTI BSScript::IMemoryPagePolicy; scalar deleting destructor slot 0 of vtbl_141b257a0)
@@ -46,8 +46,7 @@ BSScript__IMemoryPagePolicy* BSScript__IMemoryPagePolicy::Destruct_1414a3f50(cha
 bool BSScript__IMemoryPagePolicy::CreatePage(unsigned int size, void* slot__p) {
     SKD_FN(1414a3fb0);
     Struct_1414a3fb0_slot* slot /* src: GUESS (high) */ = (Struct_1414a3fb0_slot*)slot__p;
-    unsigned prevTag = tls_memContext;  // src: GUESS (high)
-    tls_memContext = 0x14;
+    AutoMemContext tag(MC_VM_SYSTEM);
     // DAT_14369ac98 == 2 means the MemoryManager one-time init has already run.
     u64 allocSize = size;  // src: GUESS (high)
     Struct_1414a3fb0_block* block = (Struct_1414a3fb0_block*)MemoryManager::Instance().Allocate(allocSize + 4, 0, false);  // src: GUESS (high)
@@ -67,6 +66,5 @@ bool BSScript__IMemoryPagePolicy::CreatePage(unsigned int size, void* slot__p) {
         }
     }
     bool nonNull = slot->ptr != nullptr;  // src: GUESS (high)
-    tls_memContext = prevTag;
     return nonNull;  // src: GUESS (low)
 }

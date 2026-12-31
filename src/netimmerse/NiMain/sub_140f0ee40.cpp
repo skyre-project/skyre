@@ -1,5 +1,6 @@
 // name: NiShadeProperty::CreateObject  // src: FO4_PDB (NiShadeProperty::CreateObject, name bridge: our GUESS name, sim 0.74, call graph consistent)
 // sub_140f0ee40: NiShadeProperty factory — TLS tag scope, MM alloc 0x30, ctor, set vtable.
+#include "mem_context.h"
 #include "types/NiObject.h"
 #include "types/MemoryManager.h"
 #include "types/NiObjectNET.h"
@@ -25,8 +26,7 @@ struct TagScope {
 }
 
 extern "C" NiObject* /* src: FO4_PDB */ sub_140f0ee40() {
-    unsigned tagIdx = g_tls_index;  // src: GUESS (medium) TLS slot index
-    Opaque_140f0ee40_tls* tls = (Opaque_140f0ee40_tls*)((char*)((void**)__readgsqword(0x58))[tagIdx] + 0x768);  // src: GUESS (medium) per-thread tag block
+    Opaque_140f0ee40_tls* tls = (Opaque_140f0ee40_tls*)&tls_memContext;  // src: GUESS (medium) per-thread tag block
     int* tagSlot = (int*)tls;  // src: GUESS (medium) per-thread tag word
     TagScope g{tagSlot, *tagSlot};  // src: GUESS (medium) restores previous tag on scope exit
     *tagSlot = 0x3D;

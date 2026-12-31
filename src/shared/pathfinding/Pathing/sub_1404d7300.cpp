@@ -34,7 +34,7 @@ extern "C" void* sub_1404d7300(Pathing* self /* src: GUESS (low) */, Struct_1411
     RefHold resultRef;  // src: GUESS (medium)
     resultRef.p = 0;
     {
-        TagScope allocTag(0x4b);  // src: GUESS (high)
+        AutoMemContext allocTag(MC_NM_SYSTEM);  // src: GUESS (high)
         void* packedHi = out;  // src: GUESS (low)
         unsigned short loParts[4];  // src: GUESS (low)
         Key key;  // src: GUESS (high)

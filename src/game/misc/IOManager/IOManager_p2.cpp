@@ -1,6 +1,7 @@
 // IOManager: the methods of the class, one per function of the original (docs/code-layout.md).
 // Layout: types/IOManager.h
 // Part 2: methods whose helper headers / declarations cannot share a translation unit with IOManager.cpp.
+#include "mem_context.h"
 #include "polymorphic_object.h"
 #include "types/TESModelDB__TESQueuedHandles.h"
 #include "types/SynchronizedQueue.h"
@@ -42,16 +43,6 @@ extern "C" unsigned DAT_1420cf648;
 extern "C" float DAT_1420ccad4;
 extern "C" __declspec(dllimport) unsigned long __stdcall GetCurrentThreadId();
 namespace {
-struct TagScope_140fc68c0 {
-    unsigned* slot;
-    unsigned old;
-    explicit TagScope_140fc68c0(unsigned v) {
-        slot = &tls_memContext;
-        old = *slot;
-        *slot = v;
-    }
-    ~TagScope_140fc68c0() { *slot = old; }
-};
 struct Task {
     void* vt;
     volatile int rc;
@@ -118,7 +109,7 @@ extern "C" char DAT_14331b50c;
 // +0xe0) whether to wake (sub_14019d160 under its lock), kicking the owner (+0x10 virtual) if one answers yes.
 char IOManager::UpdateQueue() {
     SKD_FN(140fc68c0);
-    TagScope_140fc68c0 scope(0xC);
+    AutoMemContext scope(MC_FILE_RESOURCE);
     if (g_IOManager_UpdateQueue_flag) return 1;
     char ret = 1;  // src: GUESS (medium)
     g_IOManager_UpdateQueue_flag = 1;

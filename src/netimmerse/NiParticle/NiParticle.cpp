@@ -1,5 +1,6 @@
 // NiParticle: the methods of the class, one per function of the original (docs/code-layout.md).
 // Layout: types/NiParticle.h
+#include "mem_context.h"
 #include "types/NiParticle.h"
 #include "types/NiPSysEmitterDeclinationVarCtlr.h"
 #include "types/MemoryManager.h"
@@ -14,58 +15,22 @@
 #include "global_names.h"  // global names
 // Opaque_140fae2e0_allocation: an object the code only passes on; src: SHAPE (class not known)
 struct Opaque_140fae2e0_allocation;
-namespace {
-extern "C" __declspec(thread) unsigned tls_memContext;  // module TLS +0x768: the allocation-tag word
-
-struct TagScope {
-    unsigned old;  // src: GUESS (medium)
-    explicit TagScope(unsigned v /* src: GUESS (medium) */) {
-        old = tls_memContext;
-        tls_memContext = v;
-    }
-    ~TagScope() {
-        tls_memContext = old;
-    }
-};
-}
 struct MemoryManager;
 struct NiPSysModifierFloatCtlr;
 extern "C" char DAT_141a632d0[];
 extern "C" NiPSysModifierFloatCtlr* NiPSysModifierFloatCtlr_ctor(NiPSysModifierFloatCtlr* self /* src: GUESS (low) */);  // 140fc0d30
 extern "C" char DAT_141a63cd0[];
 // 140cde250
-namespace {
-struct TagScope_140faf2e0 {
-    unsigned old;  // src: GUESS (low) (saved previous alloc tag)
-    TagScope_140faf2e0(unsigned v /* src: GUESS (low) */) : old(tls_memContext) { tls_memContext = v; }
-    ~TagScope_140faf2e0() { tls_memContext = old; }
-};
-}
 extern "C" char DAT_141a66460[];
 // 140cde250
-namespace {
-struct TagScope_140fb75b0 {
-    unsigned old;
-    TagScope_140fb75b0(unsigned v) : old(tls_memContext) { tls_memContext = v; }
-    ~TagScope_140fb75b0() { tls_memContext = old; }
-};
-}
 extern "C" char DAT_141a66800[];
 // 140cde250
-namespace {
-struct TagScope_140fb8510 {
-    unsigned old;
-    TagScope_140fb8510(unsigned v) : old(tls_memContext) { tls_memContext = v; }
-    ~TagScope_140fb8510() { tls_memContext = old; }
-};
-}
-
 // sub_140fae2e0  name: NiParticle::Create  // src: GUESS (confidence: medium) (allocates 0x60 bytes via MM, runs a constructor, sets vtable, returns the object)
 // Allocates a 0x60-byte object from the MM singleton, constructs it and sets its vtable; restores the TLS tag.
 // static
 NiPSysEmitterDeclinationVarCtlr* NiParticle::Create() {
     SKD_FN(140fae2e0);
-    TagScope tag(0x42);  // src: GUESS (medium)
+    AutoMemContext tag(MC_GB_PARTICLES);  // src: GUESS (medium)
     Opaque_140fae2e0_allocation* allocation = (Opaque_140fae2e0_allocation*)MemoryManager::Instance().Allocate(0x60, 0u, false);  // src: GUESS (high)
     void** obj;  // src: GUESS (medium)
     if (allocation) {
@@ -84,7 +49,7 @@ NiPSysEmitterDeclinationVarCtlr* NiParticle::Create() {
 NiPSysEmitterPlanarAngleVarCtlr* NiParticle::Create_140faf2e0() {
     SKD_FN(140faf2e0);
     try {
-        TagScope_140faf2e0 scope(0x42);  // src: GUESS (low) (RAII restore of alloc tag)
+        AutoMemContext scope(MC_GB_PARTICLES);  // src: GUESS (low) (RAII restore of alloc tag)
         NiPSysEmitterPlanarAngleVarCtlr* particle = (NiPSysEmitterPlanarAngleVarCtlr*)MemoryManager::Instance().Allocate(0x60, 0, false);  // src: GUESS (medium)
         if (particle) {
             particle->Construct();  // src: GUESS (low)
@@ -102,7 +67,7 @@ NiPSysEmitterPlanarAngleVarCtlr* NiParticle::Create_140faf2e0() {
 NiPSysPositionModifier* NiParticle::Create_140fb75b0() {
     SKD_FN(140fb75b0);
     try {
-        TagScope_140fb75b0 scope(0x42);
+        AutoMemContext scope(MC_GB_PARTICLES);
         NiPSysPositionModifier* particle = (NiPSysPositionModifier*)MemoryManager::Instance().Allocate(0x30, 0, false);  // src: GUESS (medium)
         if (particle) {
             particle->Construct_140fa12b0();  // src: GUESS (low)
@@ -121,7 +86,7 @@ NiPSysPositionModifier* NiParticle::Create_140fb75b0() {
 NiPSysResetOnLoopCtlr* NiParticle::Create_140fb8510() {
     SKD_FN(140fb8510);
     try {
-        TagScope_140fb8510 scope(0x42);
+        AutoMemContext scope(MC_GB_PARTICLES);
         NiPSysResetOnLoopCtlr* particle = (NiPSysResetOnLoopCtlr*)MemoryManager::Instance().Allocate(0x50, 0, false);  // src: GUESS (medium)
         if (particle) {
             particle->NiTimeController::Construct();  // src: GUESS (low)

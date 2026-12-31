@@ -1,5 +1,7 @@
 // Projectile__Manager: the methods of the class, one per function of the original (docs/code-layout.md).
 // Layout: types/Projectile__Manager.h
+#include "mem_context.h"
+#include "mem_context.h"
 #include "types/Projectile__Manager.h"
 #include "polymorphic_object.h"
 #include "types/Projectile.h"
@@ -100,10 +102,9 @@ Projectile__Manager* Projectile__Manager::Manager() {
     try {
         ((char* (*)(void* a))BSTArrayBase_ctor)(((unsigned char*)&((Projectile__Manager*)self)->wobble.size));
     } catch (...) { throw; }
-    unsigned tlsIndex = g_tls_index;  // src: GUESS (medium) TLS slot index
-    int* threadFlag = (int*)(((char**)__readgsqword(0x58))[tlsIndex] + 0x768);  // src: GUESS (medium) per-thread flag
+    unsigned* threadFlag = &tls_memContext;  // src: GUESS (medium) per-thread flag
     int savedFlag = *threadFlag;  // src: GUESS (medium) restored at the end
-    *threadFlag = 0x6d;
+    *threadFlag = MC_GAME_PROJECTILE;
     try {
         sub_1407ff230();
     } catch (...) { throw; }

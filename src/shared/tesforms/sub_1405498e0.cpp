@@ -1,5 +1,6 @@
 // name: InitMotionDrivenStatics  // src: GUESS (confidence: medium) (registers "StartMotionDriven"/"StartAnimationDriven"/"StartAllowRotation" event records behind init )
 // sub_1405498e0: initializes movement/animation factories and static BSFixedString event records
+#include "mem_context.h"
 #include "types/BSILimbIKModifierSingleton.h"
 #include "types/BSISpeedSamplerDB.h"
 #include "types/BSSpeedSamplerDBManager.h"
@@ -11,7 +12,6 @@ struct BSLimbIKModifierUtility;
 struct BSSpeedSamplerDBManager;
 struct Opaque_1405498e0_cachedObjA;
 
-extern "C" __declspec(thread) unsigned tls_memContext;
 extern "C" __declspec(thread) int _Init_thread_epoch;
 
 extern "C" void* InputEvent_QUserEvent_7eed0(void);  // 14017eed0
@@ -72,16 +72,6 @@ extern "C" void* DAT_143266508;
 
 namespace {
 
-struct TagScope {
-    unsigned old;
-    __forceinline TagScope(unsigned tag) : old(tls_memContext) {
-        tls_memContext = tag;
-    }
-    __forceinline ~TagScope() {
-        tls_memContext = old;
-    }
-};
-
 struct FixedStr {
     char* data;
     __forceinline FixedStr(const char* s) {
@@ -122,7 +112,7 @@ struct InitGuard {
 }  // namespace
 
 extern "C" void sub_1405498e0() {
-    TagScope tag(0x3A);
+    AutoMemContext tag(MC_HAVOK_BEHAVIOR);
 
     if (!g_pAnimationClipDataSingleton)
         g_pAnimationClipDataSingleton = AnimationClipDataSingleton_ctor((AnimationClipDataSingleton*)g_AnimationClipDataSingleton);

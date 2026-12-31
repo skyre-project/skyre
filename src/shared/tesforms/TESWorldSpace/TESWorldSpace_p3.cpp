@@ -1,6 +1,7 @@
 // TESWorldSpace: the methods of the class, one per function of the original (docs/code-layout.md).
 // Layout: types/TESWorldSpace.h
 // Part 3: methods whose helper headers / declarations cannot share a translation unit with TESWorldSpace.cpp.
+#include "mem_context.h"
 #include "record_of.h"
 #include "types/MemoryManager.h"
 #include "types/IOManager.h"
@@ -111,14 +112,6 @@ extern "C" void BGSLargeRefData_PromoteLargeRefsForCell(void* p, void* o);  // 1
 extern "C" void TESObjectCELL_HandleExpiredReferences_c3dc0(void* o);  // 1402c3dc0
 extern "C" long long DAT_1421a3678;
 extern "C" IOManager* DAT_14331f570;
-namespace {
-struct TagScope_14030d0e0 {
-    unsigned* p;
-    unsigned old;
-    TagScope_14030d0e0(unsigned v) : p(&tls_memContext), old(*p) { *p = v; }
-    ~TagScope_14030d0e0() { *p = old; }
-};
-}
 extern "C" char DAT_1431df4d0[];
 extern "C" void BSReadWriteLock_LockForWrite(void*);  // 140ce32d0
 extern "C" void BSReadWriteLock_UnlockForWrite(void*);  // 140ce3520
@@ -314,7 +307,7 @@ struct WorldSpace : Base0, Base20, Base30 {
 
         unsigned* tlsSlot = &tls_memContext;  // src: GUESS (medium) (thread-local tag slot)
         unsigned oldTag = *tlsSlot;  // src: GUESS (medium) (saved tag, restored at end)
-        *tlsSlot = 0x6B;
+        *tlsSlot = MC_GAME_WORLD;
 
         void* cur = g_TESDataHandler_FindCellForRef_pTESWorldSpace;  // src: GUESS (low) (global pointer, cleared if it is self)
         if (cur == self)
@@ -362,7 +355,7 @@ struct WorldSpace : Base0, Base20, Base30 {
         self->maxHeightData = nullptr;
 
         unsigned innerOld = *tlsSlot;  // src: GUESS (medium) (tag saved before the locked section)
-        *tlsSlot = 0x6B;
+        *tlsSlot = MC_GAME_WORLD;
 
         if (!((self->formFlags >> 14) & 1)) {
             ((void (*)(volatile unsigned long* lock))BSReadWriteLock_LockForWrite)((volatile unsigned long*)CellMapLock);
@@ -463,7 +456,7 @@ struct WorldSpace : Base0, Base20, Base30 {
 // sub_14030d0e0  name: TESWorldSpace::LoadCell  // src: COMMONLIB (CommonLibSSE-po3)
 TESObjectCELL* TESWorldSpace::LoadCell(short gridX /* src: GUESS (medium) */, short gridY /* src: GUESS (medium) */) {
     SKD_FN(14030d0e0);
-    TagScope_14030d0e0 tag(0x6A);
+    AutoMemContext tag(MC_GAME_CELL);
     u32 y = (u32)(int)gridY;  // sign-extended (retail MOVSX): grid y = -12 became 65524 -- no exterior cell found by name
     u32 x = (u32)(int)gridX;
     TESObjectCELL* area = (TESObjectCELL*)TESForm_LookupFormByID(this, gridX, gridY);  // src: GUESS (medium) loaded-area object for the grid cell
@@ -531,7 +524,7 @@ TESObjectCELL* TESWorldSpace::LoadCell(short gridX /* src: GUESS (medium) */, sh
 bool TESWorldSpace::AddCell(TESObjectCELL* cell /* src: GUESS (medium) */) {
     SKD_FN(14030ea60);
     TESObjectCELL* cellValue = cell;  // src: GUESS (medium)
-    TagScope tag(0x6b);
+    AutoMemContext tag(MC_GAME_WORLD);
     if (!cell || ((*(unsigned char*)&cell->cellFlags) & 1)) return false;
     if (TESObjectCELL_GetPersistentCell(cell)) {
         // interior-like cell: single persistent slot
@@ -595,7 +588,7 @@ void TESWorldSpace::AddToSky(void** ref /* src: GUESS (medium) */) {
     if (isPersistent && ownerCell != this && !((unsigned char)(((TESObjectREFR*)ref)->formFlags >> 14) & 1)) {
         TESObjectCELL* ownerPersistentCell;  // src: GUESS (medium)
         {
-            TagScope tag(0x6a);  // src: GUESS (medium) (alloc-tag scope)
+            AutoMemContext tag(MC_GAME_CELL);  // src: GUESS (medium) (alloc-tag scope)
             if (!this->persistentCell) {
                 // create the persistent cell on demand
                 TESObjectCELL* cell = 0;  // src: GUESS (medium)

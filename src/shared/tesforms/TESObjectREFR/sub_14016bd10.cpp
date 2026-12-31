@@ -1,5 +1,7 @@
 // name: TESObjectREFR::SetExtraDataValue  // src: GUESS (confidence: low) (locks self+0x18, lazily allocates a 0x38-byte record tagged 0x77, then stores value into it)
 // sub_14016bd10: TLS-tagged scope; ensures a per-object 0x38-byte record exists (when a2 != 0) and stores a2 into it, then releases lock at a1+0x18.
+#include "mem_context.h"
+#include "mem_context.h"
 #include "types/BaseExtraList.h"
 #include "types/ExtraRoomRefData.h"
 #include "types/ExtraRoomRefDataBlock.h"
@@ -51,12 +53,6 @@ extern "C" void BSReadWriteLock_LockForWrite(void* lock);  // 140ce32d0
 extern "C" void BSReadWriteLock_UnlockForWrite(void* lock);  // 140ce3520
 
 namespace {
-struct TagScope {
-    unsigned* slot;
-    unsigned old;
-    __forceinline TagScope(unsigned* s, unsigned v) : slot(s), old(*s) { *s = v; }
-    __forceinline ~TagScope() { *slot = old; }
-};
 struct LockRel {
     char* p;
     __forceinline ~LockRel() {
@@ -66,9 +62,7 @@ struct LockRel {
 }
 
 extern "C" long long sub_14016bd10(BaseExtraList* self /* src: GUESS (medium) */, long long value /* src: GUESS (medium) */) {
-    unsigned tlsIndex = g_tls_index;  // src: GUESS (low)
-    unsigned* tagSlot = (unsigned*)(*(char**)(__readgsqword(0x58) + (unsigned long long)tlsIndex * 8) + 0x768);  // src: GUESS (low)
-    TagScope tg(tagSlot, 0x61);
+    AutoMemContext tg(MC_GAME_EXTRADATA);
     char* lockPtr = (char*)((Struct_14016bd10_self*)self)->lock;  // src: GUESS (medium)
     LockRel lr = {lockPtr};
     BSReadWriteLock_LockForWrite(lockPtr);

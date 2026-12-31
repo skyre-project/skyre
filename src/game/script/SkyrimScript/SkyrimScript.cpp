@@ -1,5 +1,6 @@
 // SkyrimScript: the methods of the class, one per function of the original (docs/code-layout.md).
 // Layout: types/SkyrimScript.h
+#include "mem_context.h"
 #include "types/SkyrimScript.h"
 #include "types/TESForm.h"
 #include "types/BSScript__Internal__VirtualMachine.h"
@@ -101,11 +102,6 @@ extern "C" void BSFixedString_Release(void*);  // 140eb1100
 extern "C" long long SkyrimScript_LogObjectError(const char*, const char*, BSScript__IVirtualMachine*, unsigned int, unsigned int);  // 1409d55a0
 // 1409d55a0
 namespace {
-struct TagScope {
-    unsigned saved;
-    explicit TagScope(unsigned v) { saved = tls_memContext; tls_memContext = v; }
-    ~TagScope() { tls_memContext = saved; }
-};
 struct Name {
     void* p;
     ~Name() { BSFixedString_Release(this); }
@@ -688,11 +684,6 @@ extern "C" void* vtbl_14199b878[];
 extern "C" void* vtbl_14199b938[];
 extern "C" void* vtbl_14199b9f8[];
 namespace {
-struct TagScope_140a1a0f0 {
-  unsigned old;
-  TagScope_140a1a0f0(unsigned v) : old(tls_memContext) { tls_memContext = v; }
-  ~TagScope_140a1a0f0() { tls_memContext = old; }
-};
 struct Slot { unsigned long long q; };
 // stores a zero-extended type word through a shared stack slot, as retail does
 #define HOOK(v) ((long long (*)(void*, void*))(*(const BSScript__IVirtualMachine_vtbl**)*owner)->BindNativeMethod)(*owner, (v))  // class: RECORDED (receiver seen in the original game)
@@ -871,12 +862,6 @@ extern "C" void* vtbl_1419a1c20[];
 extern "C" void* vtbl_1419a1ce0[];
 extern "C" void* vtbl_1419a1da0[];
 namespace {
-struct TagScope_140a2ebd0 {
-  unsigned* slot;  // src: GUESS (medium)
-  unsigned old;    // src: GUESS (medium)
-  TagScope_140a2ebd0(unsigned tag /* src: GUESS (medium) */) : slot(&tls_memContext), old(tls_memContext) { *slot = tag; }
-  ~TagScope_140a2ebd0() { *slot = old; }
-};
 #define HOOK(v) ((long long (*)(void*, void*))(*(const BSScript__IVirtualMachine_vtbl**)*owner)->BindNativeMethod)(*owner, (v))  // class: RECORDED (receiver seen in the original game)
 }
 extern "C" void SkyrimScript_BindTESFormTypeToScript(void* vm);  // 140a37fc0
@@ -1137,12 +1122,6 @@ extern "C" void sub_140a3c6f0(char* a, char* b, char* c);
 extern "C" void* vtbl_1419a6500[];
 extern "C" void* vtbl_1419a65c0[];
 namespace {
-struct TagScope_140a3c310 {
-  unsigned* slot;
-  unsigned old;
-  TagScope_140a3c310(unsigned v) : slot(&tls_memContext), old(tls_memContext) { *slot = v; }
-  ~TagScope_140a3c310() { *slot = old; }
-};
 struct Slot_140a3c310 { unsigned long long q; };
 #define HOOK(v) ((BSScript__IVirtualMachine*)(*owner))->BindNativeMethod((v))
 }
@@ -1257,13 +1236,6 @@ static_assert(sizeof(Struct_140a633f0_nativeFn) == 0x58, "Struct_140a633f0_nativ
 extern "C" char* sub_140a633c0(char* a, char* b, char* c);
 extern "C" char DAT_1419b18c0[];
 extern "C" char DAT_1418453d8[];
-namespace {
-struct TagRestore {
-    unsigned* p;
-    unsigned v;
-    ~TagRestore() { *p = v; }
-};
-}
 extern "C" char vtbl_1419b1a70[];
 extern "C" void Papyrus_TopicInfo_GetOwningQuest();  // 140a63750
 // 140a63750
@@ -1301,7 +1273,7 @@ struct NF {
         ((NativeFunction0*)d)->stub = Papyrus_TopicInfo_GetOwningQuest;
         TagScope_140a63790 innerTag;  // src: GUESS (low) saved tag, restored on scope exit
         innerTag.old = tls_memContext;
-        tls_memContext = 0x14;
+        tls_memContext = MC_VM_SYSTEM;
         unsigned long long questPtr;  // src: GUESS (low)
         {
             TypeRef typeRec;  // src: GUESS (medium) resolved type record for return id 0x4D
@@ -1365,18 +1337,12 @@ extern "C" void* vtbl_1419b26c8[];
 extern "C" void* vtbl_1419b2788[];
 extern "C" void* vtbl_1419b2848[];
 namespace {
-struct TagScope_140a65770 {
-  unsigned* slot;
-  unsigned old;
-  TagScope_140a65770(unsigned v) : slot(&tls_memContext), old(tls_memContext) { *slot = v; }
-  ~TagScope_140a65770() { *slot = old; }
-};
 #define HOOK(v) ((long long (*)(void*, void*))(*(const BSScript__IVirtualMachine_vtbl**)*owner)->BindNativeMethod)(*owner, (v))  // class: RECORDED (receiver seen in the original game)
 }
 
 // sub_1409cf6e0  name: SkyrimScript::LogFormError  // src: LE_MAP (?LogFormError@SkyrimScript@@YAXPBVTESForm@@PBDPAVIVirtualMachine@BSScript@@IW4Severity@ErrorLogger@4@@Z, matched by call graph: the one unmatched callee of a matched caller)
 // sub_1409cf6e0 -- resolve a name for `item` through the world object's resolver and dispatch it:
-//   alloc tag (module-TLS +0x768) = 0x14 for the duration (TagScope);
+//   alloc tag (module-TLS +0x768) = 0x14 for the duration (AutoMemContext);
 //   r = obj->vfn[0x168](obj);  BSFixedString name = 0;
 //   function-local static BSFixedString dflt("...") over real globals (obj DAT_143259198, guard DAT_1432591a0,
 //   ctor sub_140eb0f90, atexit dtor_1417ada00);
@@ -1386,7 +1352,7 @@ struct TagScope_140a65770 {
 void SkyrimScript::LogFormError(TESForm* self, void* ctx__p, BSScript__Internal__VirtualMachine* obj, int stackId /* src: GUESS (low) */, unsigned severity /* src: GUESS (low) */) {
     SKD_FN(1409cf6e0);
     Opaque_1409cf6e0_ctx* ctx /* src: GUESS (low) */ = (Opaque_1409cf6e0_ctx*)ctx__p;
-    TagScope tag(0x14);
+    AutoMemContext tag(MC_VM_SYSTEM);
     VObj* resolver = ((VObj * (*)(BSScript__Internal__VirtualMachine *))(*(const BSScript__Internal__VirtualMachine_vtbl**)obj)->GetObjectHandlePolicy1)(obj);  // src: GUESS (medium)
     Name name;  // src: GUESS (medium)
     name.p = 0;
@@ -1413,10 +1379,9 @@ void SkyrimScript::LogFormError(TESForm* self, void* ctx__p, BSScript__Internal_
 // static
 void SkyrimScript::LogAliasError(void* alias, const char* message, BSScript__IVirtualMachine* vm, unsigned stackID, unsigned severity) {
     SKD_FN(1409cf840);
-    const unsigned kScriptAllocTag = 0x14;
     const unsigned kAliasTypeID = 0x8B;
 
-    game::AllocationTag tag(kScriptAllocTag);
+    AutoMemContext tag(MC_VM_SYSTEM);
     auto* handles = (BSScript__IObjectHandlePolicy*)vm->GetObjectHandlePolicy1();
     clib::BSFixedString aliasName = {};
     const clib::BSFixedString* none = NoneName();
@@ -2043,7 +2008,7 @@ bool SkyrimScript::LoadObjectReferenceHandle(long long* owner /* src: GUESS (low
 void SkyrimScript::BindActorToScript(void* vm__p) {
     SKD_FN(140a03c00);
     VirtualMachine** vm = (VirtualMachine**)vm__p;
-    game::AllocationTag tag(kBindingTag);
+    AutoMemContext tag(MC_VM_GAME);
     BindNatives(vm, "Actor", false, kNatives);
 }
 
@@ -2054,14 +2019,11 @@ void* SkyrimScript::CleanupActorBindings() {
     SKD_FN(140a08fb0);
     char** ret = (char**)__readgsqword(0x58);  // src: GUESS (medium) TLS block pointer, later overwritten by call result
     void** globalObj = (void**)GameScript_PathingCallbackMgr_pInstance;  // src: GUESS (medium) global object, released via vtable slot 0
-    int* tagWord = (int*)(ret[g_tls_index] + 0x768);  // src: GUESS (medium) per-thread tag word at +0x768
-    int savedTag = *tagWord;  // src: GUESS (high) value restored at the end
-    *tagWord = 0x19;
+    AutoMemContext tag(MC_VM_GAME);
     if (globalObj) {
         ret = (char**)((PolymorphicObject*)globalObj)->DeletingDtor(0);
         GameScript_PathingCallbackMgr_pInstance = 0;
     }
-    *tagWord = savedTag;
     return ret;  // src: GUESS (low)
 }
 
@@ -2097,7 +2059,7 @@ long long SkyrimScript::BindAlchemyItemToScript(void** selfRef /* src: GUESS (lo
 // static
 long long SkyrimScript::BindBGSMessageToScript(void** owner /* src: GUESS (medium) */) {
     SKD_FN(140a1a0f0);
-  TagScope_140a1a0f0 scope(0x19);  // src: GUESS (low)
+  AutoMemContext scope(MC_VM_GAME);  // src: GUESS (low)
   volatile Slot s;  // src: GUESS (low)
 
   char* showFunc = (char*)MemoryManager::Instance().Allocate(0x58, 0, 0);  // src: GUESS (medium)
@@ -2105,19 +2067,19 @@ long long SkyrimScript::BindBGSMessageToScript(void** owner /* src: GUESS (mediu
     ((void* (*)(void* self, const char* name, const char* cls, unsigned char isStatic, unsigned int np))BSScript_NF_util_NativeFunctionBase_ctor)(showFunc, "Show", "Message", false, 9);
     *(void**)showFunc = vtbl_14199b7b8;
     ((Struct_140a1a0f0_showFunc*)showFunc)->callback = Papyrus_Message_Show;
-    unsigned savedTag = tls_memContext;  // src: GUESS (medium)
-    tls_memContext = 0x14;
-    PUT(((Struct_140a1a0f0_showFunc*)showFunc)->returnType, 5);
-    PUT(((Struct_140a1a0f0_unk30*)(((Struct_140a1a0f0_showFunc*)showFunc)->params))->firstParamType, 4);
-    PUT(((Struct_140a1a0f0_unk30*)(((Struct_140a1a0f0_showFunc*)showFunc)->params))->secondParamType, 4);
-    PUT(((Struct_140a1a0f0_unk30*)(((Struct_140a1a0f0_showFunc*)showFunc)->params))->thirdParamType, 4);
-    PUT(((Struct_140a1a0f0_unk30*)(((Struct_140a1a0f0_showFunc*)showFunc)->params))->unk38, 4);
-    PUT(((Struct_140a1a0f0_unk30*)(((Struct_140a1a0f0_showFunc*)showFunc)->params))->unk48, 4);
-    PUT(((Struct_140a1a0f0_unk30*)(((Struct_140a1a0f0_showFunc*)showFunc)->params))->unk58, 4);
-    PUT(((Struct_140a1a0f0_unk30*)(((Struct_140a1a0f0_showFunc*)showFunc)->params))->unk68, 4);
-    PUT(((Struct_140a1a0f0_unk30*)(((Struct_140a1a0f0_showFunc*)showFunc)->params))->unk78, 4);
-    PUT(((Struct_140a1a0f0_unk30*)(((Struct_140a1a0f0_showFunc*)showFunc)->params))->unk88, 4);
-    tls_memContext = savedTag;
+    {
+        AutoMemContext tag(MC_VM_SYSTEM);
+        PUT(((Struct_140a1a0f0_showFunc*)showFunc)->returnType, 5);
+        PUT(((Struct_140a1a0f0_unk30*)(((Struct_140a1a0f0_showFunc*)showFunc)->params))->firstParamType, 4);
+        PUT(((Struct_140a1a0f0_unk30*)(((Struct_140a1a0f0_showFunc*)showFunc)->params))->secondParamType, 4);
+        PUT(((Struct_140a1a0f0_unk30*)(((Struct_140a1a0f0_showFunc*)showFunc)->params))->thirdParamType, 4);
+        PUT(((Struct_140a1a0f0_unk30*)(((Struct_140a1a0f0_showFunc*)showFunc)->params))->unk38, 4);
+        PUT(((Struct_140a1a0f0_unk30*)(((Struct_140a1a0f0_showFunc*)showFunc)->params))->unk48, 4);
+        PUT(((Struct_140a1a0f0_unk30*)(((Struct_140a1a0f0_showFunc*)showFunc)->params))->unk58, 4);
+        PUT(((Struct_140a1a0f0_unk30*)(((Struct_140a1a0f0_showFunc*)showFunc)->params))->unk68, 4);
+        PUT(((Struct_140a1a0f0_unk30*)(((Struct_140a1a0f0_showFunc*)showFunc)->params))->unk78, 4);
+        PUT(((Struct_140a1a0f0_unk30*)(((Struct_140a1a0f0_showFunc*)showFunc)->params))->unk88, 4);
+    }
     *(void**)showFunc = vtbl_14199b878;
     PUT(((Struct_140a1a0f0_showFunc*)showFunc)->returnType, 3);
     ((Struct_140a1a0f0_showFunc*)showFunc)->isLatent = 1;
@@ -2131,14 +2093,12 @@ long long SkyrimScript::BindBGSMessageToScript(void** owner /* src: GUESS (mediu
     ((void* (*)(void* self, const char* name, const char* cls, unsigned char isStatic, unsigned int np))BSScript_NF_util_NativeFunctionBase_ctor)(showHelpFunc, "ShowAsHelpMessage", "Message", false, 4);
     *(void**)showHelpFunc = vtbl_14199b938;
     ((Struct_140a1a0f0_showHelpFunc*)showHelpFunc)->callback = Papyrus_Message_ShowAsHelpMessage;
-    unsigned savedTag2 = tls_memContext;  // src: GUESS (medium)
-    tls_memContext = 0x14;
+    AutoMemContext tag(MC_VM_SYSTEM);
     ((Struct_140a1a0f0_showHelpFunc*)showHelpFunc)->returnType = 0;
     PUT(((Struct_140a1a0f0_unk30_2*)(((Struct_140a1a0f0_showHelpFunc*)showHelpFunc)->params))->firstParamType, 2);
     PUT(((Struct_140a1a0f0_unk30_2*)(((Struct_140a1a0f0_showHelpFunc*)showHelpFunc)->params))->secondParamType, 4);
     PUT(((Struct_140a1a0f0_unk30_2*)(((Struct_140a1a0f0_showHelpFunc*)showHelpFunc)->params))->thirdParamType, 4);
     PUT(((Struct_140a1a0f0_unk30_2*)(((Struct_140a1a0f0_showHelpFunc*)showHelpFunc)->params))->unk38, 3);
-    tls_memContext = savedTag2;
   } else {
     showHelpFunc = 0;
   }
@@ -2149,11 +2109,9 @@ long long SkyrimScript::BindBGSMessageToScript(void** owner /* src: GUESS (mediu
     ((void* (*)(void* self, const char* name, const char* cls, unsigned char isStatic, unsigned int np))BSScript_NF_util_NativeFunctionBase_ctor)(resetFunc, "ResetHelpMessage", "Message", true, 1);
     *(void**)resetFunc = vtbl_14199b9f8;
     ((Struct_140a1a0f0_showHelpFunc*)resetFunc)->callback = sub_140a1b010;
-    unsigned savedTag3 = tls_memContext;  // src: GUESS (medium)
-    tls_memContext = 0x14;
+    AutoMemContext tag(MC_VM_SYSTEM);
     ((Struct_140a1a0f0_showHelpFunc*)resetFunc)->returnType = 0;
     PUT(((Struct_140a1a0f0_unk30_2*)(((Struct_140a1a0f0_showHelpFunc*)resetFunc)->params))->firstParamType, 2);
-    tls_memContext = savedTag3;
   } else {
     resetFunc = 0;
   }
@@ -2212,7 +2170,7 @@ unsigned int SkyrimScript::BindBGSSceneToScript(void** owner /* src: GUESS (low)
 
     unsigned* tlsTag = &tls_memContext;  // src: GUESS (medium)
     TagGuard g = { tlsTag, *tlsTag };
-    *tlsTag = 0x19;
+    *tlsTag = MC_VM_GAME;
 
     Struct_140a1d240_forceStartFn* forceStartFn = (Struct_140a1d240_forceStartFn*)MemoryManager::Instance().Allocate(0x58, 0, 0);  // src: GUESS (low)
     if (forceStartFn) {
@@ -2233,7 +2191,7 @@ unsigned int SkyrimScript::BindBGSSceneToScript(void** owner /* src: GUESS (low)
         getOwningQuestFn->vtbl = vtbl_14199ca80;
         getOwningQuestFn->callback = sub_140a1df50;
         unsigned savedTag2 = *tlsTag;  // src: GUESS (medium)
-        *tlsTag = 0x14;
+        *tlsTag = MC_VM_SYSTEM;
         volatile long* typeInfo = 0;
         unsigned char typeFound = ((BSScript__IVirtualMachine*)(*owner))->GetScriptObjectType2(0x4D, &typeInfo);  // src: GUESS (confidence: medium)
         volatile long* typeInfoCopy = typeInfo;
@@ -2263,7 +2221,7 @@ unsigned int SkyrimScript::BindBGSSceneToScript(void** owner /* src: GUESS (low)
         isActionCompleteFn->vtbl = vtbl_14199cb40;
         isActionCompleteFn->callback = sub_140a1df60;
         unsigned savedTag3 = *tlsTag;  // src: GUESS (medium)
-        *tlsTag = 0x14;
+        *tlsTag = MC_VM_SYSTEM;
         isActionCompleteFn->returnType = (void*)5;
         isActionCompleteFn->params->unk08 = 3;
         *tlsTag = savedTag3;
@@ -2320,7 +2278,7 @@ unsigned int SkyrimScript::BindBGSSceneToScript(void** owner /* src: GUESS (low)
 long long SkyrimScript::BindEffectSettingToScript(void** vmArgs /* src: GUESS (medium) */) {
     SKD_FN(140a22a80);
     // per-thread tag slot; holds the current tag while the factory runs
-    volatile int* tlsSlot = (volatile int*)(*(char**)(__readgsqword(0x58) + (unsigned long long)g_tls_index * 8) + 0x768); // src: GUESS (medium)
+    volatile int* tlsSlot = (volatile int*)&tls_memContext; // src: GUESS (medium)
     TagScope_140a22a80 tag(tlsSlot, 0x19); // src: GUESS (medium)
     Struct_140a22a80_skillFunc* skillFunc = (Struct_140a22a80_skillFunc*)MemoryManager::Instance().Allocate(0x58, 0, 0); // src: GUESS (medium)
     if (skillFunc) {
@@ -2348,7 +2306,7 @@ long long SkyrimScript::BindEffectSettingToScript(void** vmArgs /* src: GUESS (m
 long long SkyrimScript::BindEnchantmentItemToScript(BSScript__IVirtualMachine** objRef /* src: GUESS (medium) (the VM the native function is bound on: slot 0x18 BindNativeMethod) */) {
     SKD_FN(140a22dc0);
     // Per-thread tag slot; TagScope_140a22dc0 restores the previous value on exit.
-    volatile int* tagSlot = (volatile int*)(*(char**)(__readgsqword(0x58) + (unsigned long long)g_tls_index * 8) + 0x768); // src: GUESS (medium) (TLS slot offset 0x768)
+    volatile int* tagSlot = (volatile int*)&tls_memContext; // src: GUESS (medium) (TLS slot offset 0x768)
     TagScope_140a22dc0 tag(tagSlot, 0x19); // src: GUESS (medium) (RAII tag set and restore)
     Struct_140a22dc0_factoryObj* factoryObj = (Struct_140a22dc0_factoryObj*)MemoryManager::Instance().Allocate(0x58, 0, 0); // src: GUESS (medium) (allocated 0x58-byte native function)
     if (factoryObj) {
@@ -2371,16 +2329,15 @@ long long SkyrimScript::BindEnchantmentItemToScript(BSScript__IVirtualMachine** 
 // static
 long long SkyrimScript::BindIngredientItemToScript(void** owner /* src: GUESS (medium) */) {
     SKD_FN(140a2ebd0);
-  TagScope_140a2ebd0 scope(0x19);  // src: GUESS (medium) (RAII restore of the alloc tag)
+  AutoMemContext scope(MC_VM_GAME);  // src: GUESS (medium) (RAII restore of the alloc tag)
 
   Struct_140a2ebd0_isHostileNative* isHostileNative = (Struct_140a2ebd0_isHostileNative*)MemoryManager::Instance().Allocate(0x58, 0, 0);  // src: GUESS (medium)
   if (isHostileNative) {
     ((void* (*)(void* self, const char* name, const char* cls, unsigned char isStatic, unsigned int np))BSScript_NF_util_NativeFunctionBase_ctor)(isHostileNative, "IsHostile", "Ingredient", false, 0);
     isHostileNative->vtbl = vtbl_1419a1b60;
     isHostileNative->callback = sub_140a2f0f0;
-    unsigned savedTagHostile = tls_memContext;  // src: GUESS (high) (restored after slot init)
+    AutoMemContext tag(MC_VM_SYSTEM);
     isHostileNative->returnType = 5;
-    tls_memContext = savedTagHostile;
   } else {
     isHostileNative = 0;
   }
@@ -2391,11 +2348,9 @@ long long SkyrimScript::BindIngredientItemToScript(void** owner /* src: GUESS (m
     ((void* (*)(void* self, const char* name, const char* cls, unsigned char isStatic, unsigned int np))BSScript_NF_util_NativeFunctionBase_ctor)(learnEffectNative, "LearnEffect", "Ingredient", false, 1);
     learnEffectNative->vtbl = vtbl_1419a1c20;
     learnEffectNative->callback = sub_140a2f110;
-    unsigned savedTagLearn = tls_memContext;  // src: GUESS (high) (restored after slot init)
-    tls_memContext = 0x14;
+    AutoMemContext tag(MC_VM_SYSTEM);
     learnEffectNative->returnType = 0;
     learnEffectNative->params->unk08 = 3;
-    tls_memContext = savedTagLearn;
   } else {
     learnEffectNative = 0;
   }
@@ -2406,9 +2361,8 @@ long long SkyrimScript::BindIngredientItemToScript(void** owner /* src: GUESS (m
     ((void* (*)(void* self, const char* name, const char* cls, unsigned char isStatic, unsigned int np))BSScript_NF_util_NativeFunctionBase_ctor)(learnNextNative, "LearnNextEffect", "Ingredient", false, 0);
     learnNextNative->vtbl = vtbl_1419a1ce0;
     learnNextNative->callback = sub_140a2f120;
-    unsigned savedTagNext = tls_memContext;  // src: GUESS (high) (restored after slot init)
+    AutoMemContext tag(MC_VM_SYSTEM);
     learnNextNative->returnType = 3;
-    tls_memContext = savedTagNext;
   } else {
     learnNextNative = 0;
   }
@@ -2419,9 +2373,8 @@ long long SkyrimScript::BindIngredientItemToScript(void** owner /* src: GUESS (m
     ((void* (*)(void* self, const char* name, const char* cls, unsigned char isStatic, unsigned int np))BSScript_NF_util_NativeFunctionBase_ctor)(learnAllNative, "LearnAllEffects", "Ingredient", false, 0);
     learnAllNative->vtbl = vtbl_1419a1da0;
     learnAllNative->callback = sub_140a2f100;
-    unsigned savedTagAll = tls_memContext;  // src: GUESS (high) (restored after slot init)
+    AutoMemContext tag(MC_VM_SYSTEM);
     learnAllNative->returnType = 0;
-    tls_memContext = savedTagAll;
   } else {
     learnAllNative = 0;
   }
@@ -2559,7 +2512,7 @@ long long SkyrimScript::BindSkyrimToScript(void** apVM /* name src: FO4_PDB */) 
 // static
 long long SkyrimScript::BindTESGlobalToScript(void** vmArgs /* src: GUESS (low) */) {
     SKD_FN(140a39f10);
-    int* tlsFlags = (int*)(*((char**)__readgsqword(0x58) + g_tls_index) + 0x768);  // src: GUESS (medium)
+    int* tlsFlags = (int*)&tls_memContext;  // src: GUESS (medium)
     TagScope_140a39f10 tagScope(tlsFlags);  // src: GUESS (low)
 
     Struct_140a39f10_getValueFn* getValueFn = (Struct_140a39f10_getValueFn*)MemoryManager::Instance().Allocate(0x58, 0, 0);  // src: GUESS (medium)
@@ -2602,9 +2555,8 @@ long long SkyrimScript::BindTESGlobalToScript(void** vmArgs /* src: GUESS (low) 
 // static
 long long SkyrimScript::BindTESLevCharacterToScript(void** owner /* src: GUESS (low) */) {
     SKD_FN(140a3b180);
-    unsigned* allocTag = &tls_memContext;  // src: GUESS (medium)
-    unsigned savedTag = *allocTag;  // src: GUESS (medium)
-    *allocTag = 0x19;
+    unsigned savedTag = tls_memContext;  // src: GUESS (medium)
+    tls_memContext = MC_VM_GAME;
 
     // Registration pass 1: AddForm native object
     {
@@ -2613,8 +2565,7 @@ long long SkyrimScript::BindTESLevCharacterToScript(void** owner /* src: GUESS (
         ((void* (*)(void* self, const char* name, const char* cls, unsigned char isStatic, unsigned int np))BSScript_NF_util_NativeFunctionBase_ctor)(formObj, str_AddForm, str_LeveledActor, 0, 2);
         *(void**)formObj = vtbl_1419a5f78;
         formObj->callback = Papyrus_LeveledActor_AddForm;
-        unsigned prevTag = *allocTag;  // src: GUESS (medium)
-        *allocTag = 0x14;
+        AutoMemContext tag(MC_VM_SYSTEM);
         formObj->unk28 = 0;
         volatile int* outRef = 0;  // src: GUESS (low)
         char okFlag = ((BSScript__IVirtualMachine*)(*owner))->GetScriptObjectType2(0, &outRef);  // src: GUESS (low)
@@ -2627,7 +2578,6 @@ long long SkyrimScript::BindTESLevCharacterToScript(void** owner /* src: GUESS (
         }
         ((Struct_140a3b180_unk30*)formObj->paramInfo)->formParamType = result;
         { unsigned long long packed = 0; *(unsigned*)&packed = 3; ((Struct_140a3b180_unk30*)formObj->paramInfo)->intParamType = packed; }  // src: GUESS (low)
-        *allocTag = prevTag;
     } else {
         formObj = 0;
     }
@@ -2641,14 +2591,14 @@ long long SkyrimScript::BindTESLevCharacterToScript(void** owner /* src: GUESS (
         ((void* (*)(void* self, const char* name, const char* cls, unsigned char isStatic, unsigned int np))BSScript_NF_util_NativeFunctionBase_ctor)(formObj, str_Revert, str_LeveledActor, 0, 0);
         *(void**)formObj = vtbl_1419a6038;
         formObj->callback = sub_140a3b560;
-        unsigned prevTag = *allocTag;  // src: GUESS (medium)
+        unsigned prevTag = tls_memContext;  // src: GUESS (medium)
         formObj->unk28 = 0;
-        *allocTag = prevTag;
+        tls_memContext = prevTag;
     } else {
         formObj = 0;
     }
     long long natResult = ((long long (*)(void *, void *))(*(const BSScript__IVirtualMachine_vtbl**)(*owner))->BindNativeMethod)(*owner, formObj);  // src: GUESS (low)
-    *allocTag = savedTag;
+    tls_memContext = savedTag;
     return savedTag;  // src: GUESS (low)
     }
 }
@@ -2658,9 +2608,8 @@ long long SkyrimScript::BindTESLevCharacterToScript(void** owner /* src: GUESS (
 // static
 long long SkyrimScript::BindTESLevItemToScript(void** owner /* src: GUESS (low) */) {
     SKD_FN(140a3ba00);
-    unsigned* allocTag = &tls_memContext;  // src: GUESS (medium)
-    unsigned saved = *allocTag;  // src: GUESS (medium)
-    *allocTag = 0x19;
+    unsigned saved = tls_memContext;  // src: GUESS (medium)
+    tls_memContext = MC_VM_GAME;
 
     {
     Struct_140a3ba00_obj* obj = (Struct_140a3ba00_obj*)MemoryManager::Instance().Allocate(0x58, 0, 0);  // src: GUESS (medium)
@@ -2668,8 +2617,7 @@ long long SkyrimScript::BindTESLevItemToScript(void** owner /* src: GUESS (low) 
         ((void* (*)(void* self, const char* name, const char* cls, unsigned char isStatic, unsigned int np))BSScript_NF_util_NativeFunctionBase_ctor)(obj, str_AddForm, str_LeveledItem, 0, 3);
         *(void**)obj = vtbl_1419a6238;
         obj->callback = Papyrus_LeveledItem_AddForm;
-        unsigned prevTag = *allocTag;  // src: GUESS (medium)
-        *allocTag = 0x14;
+        AutoMemContext tag(MC_VM_SYSTEM);
         obj->returnType = 0;
         volatile int* refCount = 0;  // src: GUESS (low)
         char loaded = ((BSScript__IVirtualMachine*)(*owner))->GetScriptObjectType2(0, &refCount);  // src: GUESS (low)
@@ -2683,7 +2631,6 @@ long long SkyrimScript::BindTESLevItemToScript(void** owner /* src: GUESS (low) 
         ((Struct_140a3ba00_unk30*)obj->params)->unk08 = result;
         { unsigned long long tmp1 = 0; *(unsigned*)&tmp1 = 3; ((Struct_140a3ba00_unk30*)obj->params)->unk18 = tmp1; }  // src: GUESS (low)
         { unsigned long long tmp2 = 0; *(unsigned*)&tmp2 = 3; ((Struct_140a3ba00_unk30*)obj->params)->unk28 = tmp2; }  // src: GUESS (low)
-        *allocTag = prevTag;
     } else {
         obj = 0;
     }
@@ -2695,14 +2642,13 @@ long long SkyrimScript::BindTESLevItemToScript(void** owner /* src: GUESS (low) 
         ((void* (*)(void* self, const char* name, const char* cls, unsigned char isStatic, unsigned int np))BSScript_NF_util_NativeFunctionBase_ctor)(obj, str_Revert, str_LeveledItem, 0, 0);
         *(void**)obj = vtbl_1419a62f8;
         obj->callback = sub_140a3be00;
-        unsigned prevTag = *allocTag;  // src: GUESS (medium)
+        AutoMemContext tag(MC_VM_SYSTEM);
         obj->returnType = 0;
-        *allocTag = prevTag;
     } else {
         obj = 0;
     }
     long long r = ((long long (*)(void *, void *))(*(const BSScript__IVirtualMachine_vtbl**)(*owner))->BindNativeMethod)(*owner, obj);  // src: GUESS (low)
-    *allocTag = saved;
+    tls_memContext = saved;
     return saved;
     }
 }
@@ -2714,15 +2660,14 @@ long long SkyrimScript::BindTESLevItemToScript(void** owner /* src: GUESS (low) 
 // static
 unsigned SkyrimScript::BindTESLevSpellToScript(void** owner /* src: GUESS (medium) */) {
     SKD_FN(140a3c310);
-  TagScope_140a3c310 scope(0x19); // src: GUESS (medium) scope object restores the TLS tag on return
+  AutoMemContext scope(MC_VM_GAME); // src: GUESS (medium) scope object restores the TLS tag on return
 
   Struct_140a3c310_addForm* addForm = (Struct_140a3c310_addForm*)MemoryManager::Instance().Allocate(0x58, 0, 0); // src: GUESS (medium) native object for AddForm
   if (addForm) {
     ((void* (*)(void* self, const char* name, const char* cls, unsigned char isStatic, unsigned int np))BSScript_NF_util_NativeFunctionBase_ctor)(addForm, "AddForm", "LeveledSpell", false, 2);
     addForm->vtbl = vtbl_1419a6500;
     addForm->callback = Papyrus_LeveledSpell_AddForm;
-    unsigned savedTag = tls_memContext; // src: GUESS (medium) tag to restore after slot init
-    tls_memContext = 0x14;
+    AutoMemContext tag(MC_VM_SYSTEM);
     addForm->returnType = 0;
     BSScript__IVirtualMachine* obj = (BSScript__IVirtualMachine*)(*owner); // src: GUESS (medium) owner object used for the query
     BSScript__ObjectTypeInfo* out = 0; // src: GUESS (medium) query result out-param
@@ -2746,7 +2691,6 @@ unsigned SkyrimScript::BindTESLevSpellToScript(void** owner /* src: GUESS (mediu
     s.q = 0;
     *(unsigned*)&s = 3;
     addForm->params->unk18 = s.q;
-    tls_memContext = savedTag;
   } else {
     addForm = 0;
   }
@@ -2757,14 +2701,13 @@ unsigned SkyrimScript::BindTESLevSpellToScript(void** owner /* src: GUESS (mediu
     ((void* (*)(void* self, const char* name, const char* cls, unsigned char isStatic, unsigned int np))BSScript_NF_util_NativeFunctionBase_ctor)(revert, "Revert", "LeveledSpell", false, 0);
     revert->vtbl = vtbl_1419a65c0;
     revert->callback = sub_140a3c6f0;
-    unsigned savedTag = tls_memContext; // src: GUESS (medium) tag to restore after registration
+    AutoMemContext tag(MC_VM_SYSTEM);
     revert->returnType = 0;
-    tls_memContext = savedTag;
   } else {
     revert = 0;
   }
   HOOK(revert);
-  return scope.old;
+  return scope.iOldMemContext;
 }
 
 // sub_140a3ea50  name: SkyrimScript::BindTESObjectACTIToScript  // src: FO4_PDB (?BindTESObjectACTIToScript@GameScript@@YAXAEBV?$BSTSmartPointer@VIVirtualMachine@BSScript@@UBSTSmartPointerIntrusiveRefCount@@@@@Z, matched within its source file (tools: small pool), confidence: medium: score 11.3, gap 11.3)
@@ -2772,8 +2715,7 @@ unsigned SkyrimScript::BindTESLevSpellToScript(void** owner /* src: GUESS (mediu
 // static
 long long SkyrimScript::BindTESObjectACTIToScript(void** objPtr /* src: GUESS (medium) */) {
     SKD_FN(140a3ea50);
-    ModuleTlsBlock** tlsThreadBlock = (ModuleTlsBlock**)__readgsqword(0x58);  // src: GUESS (medium) TLS array from gs:[0x58]
-    volatile int* tagSlot = (volatile int*)&tlsThreadBlock[g_tls_index]->memContext;  // src: GUESS (medium) per-thread tag slot
+    volatile int* tagSlot = (volatile int*)&tls_memContext;  // src: GUESS (medium) per-thread tag slot
     TagScope_140a3ea50 scope(tagSlot);
     Struct_140a3ea50_nativeFunc* nativeFunc;  // src: GUESS (medium) NativeFunction0 being built
     BSScript__NF_util__NativeFunctionBase* rawMem = (BSScript__NF_util__NativeFunctionBase*)MemoryManager::Instance().Allocate(0x58, 0, 0);  // src: GUESS (medium) raw allocation before construction
@@ -2796,17 +2738,14 @@ long long SkyrimScript::BindTESObjectACTIToScript(void** objPtr /* src: GUESS (m
 // static
 void SkyrimScript::CleanupTESObjectREFRBindings() {
     SKD_FN(140a4f440);
-    unsigned* tlsTag = &tls_memContext;  // src: GUESS (high)
     Struct_140a4f440_resource* resource = (Struct_140a4f440_resource*)GameScript_AnimCallbackMgr_pInstance;  // src: GUESS (medium)
-    unsigned savedTag = *tlsTag;  // src: GUESS (high)
+    AutoMemContext tag(MC_VM_GAME);
     // tag 0x19 is active during teardown; the previous tag is restored at the end
-    *tlsTag = 0x19;
     if (resource) {
         // hashed entry array lives at +0x20; teardown releases it
         Hashed_entry_array_teardown((char*)&resource->entries);
         GameScript_AnimCallbackMgr_pInstance = nullptr;
     }
-    *tlsTag = savedTag;
 }
 
 // sub_140a4f5c0  name: SkyrimScript::SaveTESObjectREFRBindingData  // src: FO4_PDB (?SaveTESObjectREFRBindingData@GameScript@@YA_NAEAVBSStorage@@@Z, matched within its source file (tools: small pool), confidence: medium: score 12.3, gap 8.3)
@@ -2883,8 +2822,7 @@ bool SkyrimScript::SaveTESObjectREFRBindingData(BSMemStorage* self /* src: GUESS
 long long SkyrimScript::BindTESObjectWEAPToScript(void** owner /* src: GUESS (low) */) {
     SKD_FN(140a5e260);
     // TLS slot for the current thread's block; the tag at +0x768 is set for the scope
-    ModuleTlsBlock* tlsBlock = (ModuleTlsBlock*)*(char**)(__readgsqword(0x58) + (unsigned long long)g_tls_index * 8);  // src: GUESS (medium)
-    TagScope_140a5e260 tag((volatile int*)&tlsBlock->memContext, 0x19);
+    TagScope_140a5e260 tag((volatile int*)&tls_memContext, 0x19);
     NativeFunction2* obj = (NativeFunction2*)MemoryManager::Instance().Allocate(0x58, 0, false);  // src: GUESS (medium)
     long long result = 0;  // src: GUESS (medium)
     if (obj)
@@ -2898,13 +2836,11 @@ void* SkyrimScript::CleanupTESQuestBindings() {
     SKD_FN(140a61140);
   Opaque_140a61140_tlsBase* tlsBase = (Opaque_140a61140_tlsBase*)__readgsqword(0x58);  // src: GUESS (medium) TEB TLS base, returned unless the global is released
   SkyrimScript__QuestCallbackMgr* obj = (SkyrimScript__QuestCallbackMgr*)GameScript_QuestCallbackMgr_pInstance;  // src: GUESS (medium) global object released below
-  unsigned savedTag = tls_memContext;  // src: GUESS (medium) previous TLS tag, restored at the end
-  tls_memContext = 0x19;
+  AutoMemContext tag(MC_VM_GAME);
   if (obj) {
     tlsBase = (Opaque_140a61140_tlsBase*)(((void* (*)(void*, int))(*(SkyrimScript__QuestCallbackMgr_vtbl**)(obj))->vf0)(obj, 0));
     GameScript_QuestCallbackMgr_pInstance = 0;
   }
-  tls_memContext = savedTag;
   return tlsBase;  // src: GUESS (low)
 }
 
@@ -2914,19 +2850,17 @@ void* SkyrimScript::CleanupTESQuestBindings() {
 unsigned long long SkyrimScript::BindTESTopicToScript(void** args /* src: GUESS (medium) */) {
     SKD_FN(140a633f0);
     // per-thread tag at TLS slot +0x768; saved here and restored on exit
-    unsigned* threadTag = (unsigned*)(((char**)__readgsqword(0x58))[g_tls_index] + 0x768);  // src: GUESS (medium)
-    unsigned savedTag = *threadTag;  // src: GUESS (medium)
-    TagRestore restoreGuard{threadTag, savedTag};  // src: GUESS (medium)
-    *threadTag = 0x19;
+    AutoMemContext tag(MC_VM_GAME);
     Struct_140a633f0_nativeFn* nativeFn = (Struct_140a633f0_nativeFn*)MemoryManager::Instance().Allocate(0x58, 0, 0);  // src: GUESS (medium)
     Struct_140a633f0_nativeFn* result = 0;  // src: GUESS (medium)
     if (nativeFn) {
         ((void* (*)(void* self, const char* name, const char* cls, unsigned char isStatic, unsigned int np))BSScript_NF_util_NativeFunctionBase_ctor)(nativeFn, str_Add, str_Topic, 0, 0);
         nativeFn->vtbl = BSScript_NativeFunction0_TESTopic_void_vftable;  // vtable pointer
         nativeFn->callback = sub_140a633c0;  // native callback slot
-        unsigned prevTag = *threadTag;  // src: GUESS (low)
-        nativeFn->returnType = 0;
-        *threadTag = prevTag;
+        {
+            AutoMemContext tag(MC_VM_SYSTEM);
+            nativeFn->returnType = 0;
+        }
         result = nativeFn;
     }
     BSScript__Internal__VirtualMachine* receiver = (BSScript__Internal__VirtualMachine*)*args;  // src: GUESS (low) [retyped receiver -> BSScript__Internal__VirtualMachine: GUESS (confidence: medium), read off the code]
@@ -2943,7 +2877,7 @@ unsigned SkyrimScript::BindTESTopicInfoToScript(void** vm /* src: GUESS (medium)
     SKD_FN(140a63790);
     TagScope_140a63790 outerTag;  // src: GUESS (medium) saved outer tag, returned to caller
     outerTag.old = tls_memContext;
-    tls_memContext = 0x19;
+    tls_memContext = MC_VM_GAME;
     NF* funcObj = new NF(((unsigned long long*)vm));  // src: GUESS (medium) function object, registered with the VM below
     ((BSScript__IVirtualMachine*)(*vm))->BindNativeMethod(funcObj);
     return outerTag.old;
@@ -2955,7 +2889,7 @@ unsigned SkyrimScript::BindTESTopicInfoToScript(void** vm /* src: GUESS (medium)
 // static
 long long SkyrimScript::BindUtilityToScript(void** owner /* src: GUESS (medium) */) {
     SKD_FN(140a65770);
-  TagScope_140a65770 scope(0x19);
+  AutoMemContext scope(MC_VM_GAME);
   void* tmp;
   (void)tmp;
   {
@@ -2965,11 +2899,11 @@ long long SkyrimScript::BindUtilityToScript(void** owner /* src: GUESS (medium) 
       ((void* (*)(void* self, const char* name, const char* cls, bool isStatic, int np))BSScript_NF_util_NativeFunctionBase_ctor)(native, "GameTimeToString", "Utility", true, 1);
       *(void**)native = vtbl_1419b2548;
       native->callback = Papyrus_Utility_GameTimeToString;
-      unsigned savedTag = tls_memContext;  // src: GUESS (high)
-      tls_memContext = 0x14;
-      native->returnType = 5;
-      ((Struct_140a65770_unk30*)native->params)->firstParamType = 4;
-      tls_memContext = savedTag;
+      {
+          AutoMemContext tag(MC_VM_SYSTEM);
+          native->returnType = 5;
+          ((Struct_140a65770_unk30*)native->params)->firstParamType = 4;
+      }
       *(void**)native = vtbl_1419b2608;
       native->returnType = 2;
       native->isLatent = 1;
@@ -2984,9 +2918,8 @@ long long SkyrimScript::BindUtilityToScript(void** owner /* src: GUESS (medium) 
       ((void* (*)(void* self, const char* name, const char* cls, bool isStatic, int np))BSScript_NF_util_NativeFunctionBase_ctor)(native, "GetCurrentGameTime", "Utility", true, 0);
       *(void**)native = vtbl_1419a0818;
       native->callback = Calendar_GetDaysPassedExact_On;
-      unsigned savedTag = tls_memContext;  // src: GUESS (high)
+      AutoMemContext tag(MC_VM_SYSTEM);
       native->returnType = 4;
-      tls_memContext = savedTag;
     } else {
       native = 0;
     }
@@ -2998,9 +2931,8 @@ long long SkyrimScript::BindUtilityToScript(void** owner /* src: GUESS (medium) 
       ((void* (*)(void* self, const char* name, const char* cls, bool isStatic, int np))BSScript_NF_util_NativeFunctionBase_ctor)(native, "GetCurrentRealTime", "Utility", true, 0);
       *(void**)native = vtbl_1419a0818;
       native->callback = Papyrus_Utility_GetCurrentRealTime;
-      unsigned savedTag = tls_memContext;  // src: GUESS (high)
+      AutoMemContext tag(MC_VM_SYSTEM);
       native->returnType = 4;
-      tls_memContext = savedTag;
     } else {
       native = 0;
     }
@@ -3012,9 +2944,8 @@ long long SkyrimScript::BindUtilityToScript(void** owner /* src: GUESS (medium) 
       ((void* (*)(void* self, const char* name, const char* cls, bool isStatic, int np))BSScript_NF_util_NativeFunctionBase_ctor)(native, "IsInMenuMode", "Utility", true, 0);
       *(void**)native = vtbl_14199dce0;
       native->callback = sub_140a66830;
-      unsigned savedTag = tls_memContext;  // src: GUESS (high)
+      AutoMemContext tag(MC_VM_SYSTEM);
       native->returnType = 5;
-      tls_memContext = savedTag;
     } else {
       native = 0;
     }
@@ -3026,12 +2957,10 @@ long long SkyrimScript::BindUtilityToScript(void** owner /* src: GUESS (medium) 
       ((void* (*)(void* self, const char* name, const char* cls, bool isStatic, int np))BSScript_NF_util_NativeFunctionBase_ctor)(native, "RandomInt", "Utility", true, 2);
       *(void**)native = vtbl_1419b26c8;
       native->callback = Papyrus_Utility_RandomInt;
-      unsigned savedTag = tls_memContext;  // src: GUESS (high)
-      tls_memContext = 0x14;
+      AutoMemContext tag(MC_VM_SYSTEM);
       native->returnType = 3;
       ((Struct_140a65770_unk30*)native->params)->firstParamType = 3;
       ((Struct_140a65770_unk30*)native->params)->secondParamType = 3;
-      tls_memContext = savedTag;
     } else {
       native = 0;
     }
@@ -3043,12 +2972,10 @@ long long SkyrimScript::BindUtilityToScript(void** owner /* src: GUESS (medium) 
       ((void* (*)(void* self, const char* name, const char* cls, bool isStatic, int np))BSScript_NF_util_NativeFunctionBase_ctor)(native, "RandomFloat", "Utility", true, 2);
       *(void**)native = vtbl_1419a28a0;
       native->callback = Papyrus_Utility_RandomFloat;
-      unsigned savedTag = tls_memContext;  // src: GUESS (high)
-      tls_memContext = 0x14;
+      AutoMemContext tag(MC_VM_SYSTEM);
       native->returnType = 4;
       ((Struct_140a65770_unk30*)native->params)->firstParamType = 4;
       ((Struct_140a65770_unk30*)native->params)->secondParamType = 4;
-      tls_memContext = savedTag;
     } else {
       native = 0;
     }
@@ -3060,12 +2987,10 @@ long long SkyrimScript::BindUtilityToScript(void** owner /* src: GUESS (medium) 
       ((void* (*)(void* self, const char* name, const char* cls, bool isStatic, int np))BSScript_NF_util_NativeFunctionBase_ctor)(native, "SetINIBool", "Utility", true, 2);
       *(void**)native = vtbl_1419b2788;
       native->callback = Papyrus_Utility_SetINIBool;
-      unsigned savedTag = tls_memContext;  // src: GUESS (high)
-      tls_memContext = 0x14;
+      AutoMemContext tag(MC_VM_SYSTEM);
       native->returnType = 0;
       ((Struct_140a65770_unk30*)native->params)->firstParamType = 2;
       ((Struct_140a65770_unk30*)native->params)->secondParamType = 5;
-      tls_memContext = savedTag;
     } else {
       native = 0;
     }
@@ -3077,12 +3002,10 @@ long long SkyrimScript::BindUtilityToScript(void** owner /* src: GUESS (medium) 
       ((void* (*)(void* self, const char* name, const char* cls, bool isStatic, int np))BSScript_NF_util_NativeFunctionBase_ctor)(native, "SetINIFloat", "Utility", true, 2);
       *(void**)native = vtbl_14199f9d8;
       native->callback = Papyrus_Utility_SetINIFloat;
-      unsigned savedTag = tls_memContext;  // src: GUESS (high)
-      tls_memContext = 0x14;
+      AutoMemContext tag(MC_VM_SYSTEM);
       native->returnType = 0;
       ((Struct_140a65770_unk30*)native->params)->firstParamType = 2;
       ((Struct_140a65770_unk30*)native->params)->secondParamType = 4;
-      tls_memContext = savedTag;
     } else {
       native = 0;
     }
@@ -3094,12 +3017,10 @@ long long SkyrimScript::BindUtilityToScript(void** owner /* src: GUESS (medium) 
       ((void* (*)(void* self, const char* name, const char* cls, bool isStatic, int np))BSScript_NF_util_NativeFunctionBase_ctor)(native, "SetINIInt", "Utility", true, 2);
       *(void**)native = vtbl_1419a08d8;
       native->callback = Papyrus_Utility_SetINIInt;
-      unsigned savedTag = tls_memContext;  // src: GUESS (high)
-      tls_memContext = 0x14;
+      AutoMemContext tag(MC_VM_SYSTEM);
       native->returnType = 0;
       ((Struct_140a65770_unk30*)native->params)->firstParamType = 2;
       ((Struct_140a65770_unk30*)native->params)->secondParamType = 3;
-      tls_memContext = savedTag;
     } else {
       native = 0;
     }
@@ -3111,12 +3032,10 @@ long long SkyrimScript::BindUtilityToScript(void** owner /* src: GUESS (medium) 
       ((void* (*)(void* self, const char* name, const char* cls, bool isStatic, int np))BSScript_NF_util_NativeFunctionBase_ctor)(native, "SetINIString", "Utility", true, 2);
       *(void**)native = vtbl_14199db60;
       native->callback = Papyrus_Utility_SetINIString;
-      unsigned savedTag = tls_memContext;  // src: GUESS (high)
-      tls_memContext = 0x14;
+      AutoMemContext tag(MC_VM_SYSTEM);
       native->returnType = 0;
       ((Struct_140a65770_unk30*)native->params)->firstParamType = 2;
       ((Struct_140a65770_unk30*)native->params)->secondParamType = 2;
-      tls_memContext = savedTag;
     } else {
       native = 0;
     }
@@ -3128,11 +3047,11 @@ long long SkyrimScript::BindUtilityToScript(void** owner /* src: GUESS (medium) 
       ((void* (*)(void* self, const char* name, const char* cls, bool isStatic, int np))BSScript_NF_util_NativeFunctionBase_ctor)(native, "Wait", "Utility", true, 1);
       *(void**)native = vtbl_1419b2548;
       native->callback = Papyrus_Utility_Wait;
-      unsigned savedTag = tls_memContext;  // src: GUESS (high)
-      tls_memContext = 0x14;
-      native->returnType = 5;
-      ((Struct_140a65770_unk30*)native->params)->firstParamType = 4;
-      tls_memContext = savedTag;
+      {
+          AutoMemContext tag(MC_VM_SYSTEM);
+          native->returnType = 5;
+          ((Struct_140a65770_unk30*)native->params)->firstParamType = 4;
+      }
       *(void**)native = vtbl_1419b2848;
       native->returnType = 0;
       native->isLatent = 1;
@@ -3147,11 +3066,11 @@ long long SkyrimScript::BindUtilityToScript(void** owner /* src: GUESS (medium) 
       ((void* (*)(void* self, const char* name, const char* cls, bool isStatic, int np))BSScript_NF_util_NativeFunctionBase_ctor)(native, "WaitGameTime", "Utility", true, 1);
       *(void**)native = vtbl_1419b2548;
       native->callback = Papyrus_Utility_WaitGameTime;
-      unsigned savedTag = tls_memContext;  // src: GUESS (high)
-      tls_memContext = 0x14;
-      native->returnType = 5;
-      ((Struct_140a65770_unk30*)native->params)->firstParamType = 4;
-      tls_memContext = savedTag;
+      {
+          AutoMemContext tag(MC_VM_SYSTEM);
+          native->returnType = 5;
+          ((Struct_140a65770_unk30*)native->params)->firstParamType = 4;
+      }
       *(void**)native = vtbl_1419b2848;
       native->returnType = 0;
       native->isLatent = 1;
@@ -3166,11 +3085,11 @@ long long SkyrimScript::BindUtilityToScript(void** owner /* src: GUESS (medium) 
       ((void* (*)(void* self, const char* name, const char* cls, bool isStatic, int np))BSScript_NF_util_NativeFunctionBase_ctor)(native, "WaitMenuMode", "Utility", true, 1);
       *(void**)native = vtbl_1419b2548;
       native->callback = Papyrus_Utility_WaitMenuMode;
-      unsigned savedTag = tls_memContext;  // src: GUESS (high)
-      tls_memContext = 0x14;
-      native->returnType = 5;
-      ((Struct_140a65770_unk30*)native->params)->firstParamType = 4;
-      tls_memContext = savedTag;
+      {
+          AutoMemContext tag(MC_VM_SYSTEM);
+          native->returnType = 5;
+          ((Struct_140a65770_unk30*)native->params)->firstParamType = 4;
+      }
       *(void**)native = vtbl_1419b2848;
       native->returnType = 0;
       native->isLatent = 1;

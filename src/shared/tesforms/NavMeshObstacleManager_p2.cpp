@@ -23,7 +23,7 @@ extern "C" ObstacleTaskData* NavMeshObstacleManager_GetTaskForNavMesh(NavMeshObs
 // sub_1404c96a0 -- under alloc-tag 0x4f and the global lock DAT_1431ecc80, forward &p2 to sub_1404d15e0(self+0x40, ..).
 void NavMeshObstacleManager::AddObstacleForReference(TESObjectREFR* payload /* src: GUESS (low) */) {
     SKD_FN(1404c96a0);
-    TagScope tag(0x4f);
+    AutoMemContext tag(MC_NM_OBSTACLE);
     Guard g(UpdateLock);
     AddUnique_TESObjectREFR_ptr64_BSTArrayHeapAllocator((char*)&this->queuedRefsToAdds, &((void*)payload));
 }

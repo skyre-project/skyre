@@ -1,5 +1,6 @@
 // BGSSaveLoadGlobalData: the methods of the class, one per function of the original (docs/code-layout.md).
 // Layout: types/BGSSaveLoadGlobalData.h
+#include "mem_context.h"
 #include "types/BGSSaveLoadGlobalData.h"
 #include "types/NiFile.h"
 #include <stdio.h>
@@ -265,7 +266,6 @@ struct BSParticleSystemManager;
 struct Main;
 struct PlayerControls;
 struct LNode;
-extern "C" __declspec(thread) unsigned tls_memContext;
 extern "C" float DAT_141b5be28;
 extern "C" char* DAT_1421a05d0;
 extern "C" char* DAT_1431a5000;
@@ -310,17 +310,6 @@ struct LNode {
     LNode* next;
 };
 namespace {
-
-struct TagScope {
-    unsigned oldTag;
-    __forceinline TagScope(unsigned tag) {
-        oldTag = tls_memContext;
-        tls_memContext = tag;
-    }
-    __forceinline ~TagScope() {
-        tls_memContext = oldTag;
-    }
-};
 
 struct RefObj {
     void** vtbl;
@@ -1244,7 +1233,7 @@ bool BGSSaveLoadGlobalData::RevertGlobalData(unsigned int auiGlobalDataType /* n
         case 3: {
             if (!abFullRevert)
                 return false;
-            TagScope scope(0x5B);
+            AutoMemContext scope(MC_GAME_SAVELOAD);
             Struct_1401fb790* mgr = (Struct_1401fb790*)(pSaveLoadGame + 0x188);  // src: GUESS (medium) (manager at fixed offset in global block)
             if (mgr) {
                 TESDataHandler* arr = g_pTESDataHandler;  // src: GUESS (medium) (array container of items to reset)

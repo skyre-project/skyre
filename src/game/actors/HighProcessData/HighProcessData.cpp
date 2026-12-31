@@ -1,5 +1,6 @@
 // HighProcessData: the methods of the class, one per function of the original (docs/code-layout.md).
 // Layout: types/HighProcessData.h
+#include "mem_context.h"
 #include "types/BGSSoundDescriptorForm.h"
 #include "types/DialogueResponse.h"
 #include "types/TESObjectREFR.h"
@@ -580,12 +581,6 @@ extern "C" void CRT_EHVectorDestructorIterator(void* p, unsigned long long elemS
 // 1415a7e5c
 namespace high_process_data {
 
-struct TagScope_14071c490 {
-    unsigned int old;
-    __forceinline explicit TagScope_14071c490(unsigned int tag) : old(tls_memContext) { tls_memContext = tag; }
-    __forceinline ~TagScope_14071c490() { tls_memContext = old; }
-};
-
 __forceinline void StopSound(clib::BSSoundHandle& sound) {
     if (!BSSoundHandle_IsValid(&sound))
         return;
@@ -945,7 +940,7 @@ void HighProcessData::Destruct() {
     }
     this->muzzleFlash = nullptr;
     {
-        const TagScope_14071c490 tag(0x34);
+        const AutoMemContext tag(MC_HAVOK_PHANTOM);
         ReleaseAndClear(this->phantom);
     }
     if (this->actorsGeneratedDetectionEvent) ((void (*)(void* p, unsigned long long size))operator_delete_sized)(this->actorsGeneratedDetectionEvent, 0x18);

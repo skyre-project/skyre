@@ -1,5 +1,6 @@
 // AudioLoadToCacheTask: the methods of the class, one per function of the original (docs/code-layout.md).
 // Layout: types/AudioLoadToCacheTask.h
+#include "mem_context.h"
 #include "types/BSAudioManager.h"
 #include "types/AudioLoadToCacheTask.h"
 #include "types/BSGameSound.h"
@@ -27,18 +28,7 @@ extern "C" char DAT_14331c458[];
 extern "C" char BSAudioManager_IsInCache(BSAudioManager* mgr, unsigned long long key);  // 140ccd550
 extern "C" void BSAudioManager_AddToCache(void* mgr, BSGameSound* obj);  // 140cd03e0
 extern "C" void BSAudioManager_ComposeMessage_cd1a0(void* self, int kind, int a, int b, void* obj, void* payloadRef, const NiPoint3* vec);  // 140ccd1a0
-extern "C" __declspec(thread) unsigned tls_memContext;
 namespace {
-struct TagScope {
-    unsigned* slot;
-    unsigned old;
-    __forceinline TagScope(unsigned v) {
-        slot = &tls_memContext;
-        old = *slot;
-        *slot = v;
-    }
-    __forceinline ~TagScope() { *slot = old; }
-};
 struct Obj {
     void** vt;
 };
@@ -55,7 +45,7 @@ extern "C" void operator_delete_sized(void* p, unsigned long long size);  // 141
 // ready (vtbl+0x30), register it (sub_140cd03e0); then enqueue a kind-0x1c request for the object. Compile: -EHs.
 void AudioLoadToCacheTask::Run() {
     SKD_FN(140cd0ed0);
-    TagScope allocTagScope(0x2c);  // src: GUESS (medium) (RAII restore of alloc tag)
+    AutoMemContext allocTagScope(MC_AUDIO_SOUND);  // src: GUESS (medium) (RAII restore of alloc tag)
     if (*(char*)&((BSAudioManager*)tManagerInstanceS)->flags & 1) {
         Struct_140cd0ed0_obj* obj = (Struct_140cd0ed0_obj*)this->xAudio2GameSound;  // src: GUESS (medium)
         unsigned long long key = ((unsigned long long)obj->cacheKeyHigh << 32) | obj->cacheKeyLow;  // src: GUESS (medium)

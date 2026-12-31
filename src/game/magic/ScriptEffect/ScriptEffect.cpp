@@ -1,5 +1,6 @@
 // ScriptEffect: the methods of the class, one per function of the original (docs/code-layout.md).
 // Layout: types/ScriptEffect.h
+#include "mem_context.h"
 #include "types/ScriptLocals.h"
 #include "types/ScriptEffect.h"
 #include <new>
@@ -10,7 +11,6 @@
 #include <windows.h>
 #include "types/BGSSaveGameBuffer.h"
 #include "types/BGSLoadGameBuffer.h"
-#include "tls_block.h"  // ModuleTlsBlock: typing view of the module TLS block
 #include "types/Effect.h"
 #include "types/MemoryManager.h"
 #include "types/MagicItem.h"
@@ -229,8 +229,7 @@ ScriptEffect* ScriptEffect::DeletingDtor(unsigned int flags /* src: GUESS (mediu
 // static
 ScriptEffect* ScriptEffect::Instantiate(Actor* apCaster /* name src: FO4_PDB */, SpellItem* apSpell /* name src: FO4_PDB */, Effect* apEffect /* name src: FO4_PDB */) {
     SKD_FN(1405dd3b0);
-    ModuleTlsBlock** tlsArr = (ModuleTlsBlock**)__readgsqword(0x58);  // src: GUESS (medium)
-    int* tagSlot = (int*)&tlsArr[g_tls_index]->memContext;  // src: GUESS (medium)
+    int* tagSlot = (int*)&tls_memContext;  // src: GUESS (medium)
     TagScope guard(tagSlot);  // src: GUESS (medium)
     ScriptEffect* allocated = (ScriptEffect*)MemoryManager::Instance().Allocate(0xA0, 0, 0);  // src: GUESS (medium)
     ScriptEffect* effect = allocated;  // src: GUESS (medium)

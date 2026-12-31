@@ -1,5 +1,6 @@
 // NiPSysEmitterCtlrData: the methods of the class, one per function of the original (docs/code-layout.md).
 // Layout: types/NiPSysEmitterCtlrData.h
+#include "mem_context.h"
 #include "types/NiBinaryStream.h"
 #include "types/NiStream.h"
 #include "types/NiPSysEmitterCtlrData.h"
@@ -196,7 +197,7 @@ NiPSysEmitterCtlrData* NiPSysEmitterCtlrData::DeletingDtor(unsigned int flags) {
 // static
 int* NiPSysEmitterCtlrData::CreateObject() {
     SKD_FN(140fad830);
-    int* slot = (int*)(((char**)__readgsqword(0x58))[g_tls_index] + 0x768);
+    int* slot = (int*)&tls_memContext;
     TagScope tag(slot);
     Struct_140fad830_p* p = (Struct_140fad830_p*)MemoryManager::Instance().Allocate(0x40, 0, false);
     if (p) {
@@ -221,7 +222,7 @@ int* NiPSysEmitterCtlrData::CreateObject() {
 // static
 int* NiPSysEmitterCtlrData::Create() {
     SKD_FN(140fada60);
-    int* slot = (int*)(((char**)__readgsqword(0x58))[g_tls_index] + 0x768);
+    int* slot = (int*)&tls_memContext;
     TagScope tag(slot);
     Struct_140fada60_p* p = (Struct_140fada60_p*)MemoryManager::Instance().Allocate(0x40, 0, false);
     if (p) {

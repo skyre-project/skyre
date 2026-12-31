@@ -1,5 +1,6 @@
 // BGSMovementType: the methods of the class, one per function of the original (docs/code-layout.md).
 // Layout: types/BGSMovementType.h
+#include "mem_context.h"
 #include "types/Struct_1403932c0.h"
 #include "types/TESForm.h"
 #include "types/BGSMovementType.h"
@@ -43,14 +44,6 @@ typedef void (*VFn)(void*, void*);
 }
 extern "C" char DAT_14209a290[];
 extern "C" char BSTScatterTable_BSFixedString_8_byte_value_insert_or_assign_93980(char* map, unsigned long long* key, unsigned long long* val, void* unused);  // 140393980
-namespace {
-struct TagScope_140393700 {
-    unsigned old;
-    TagScope_140393700(unsigned t) : old(tls_memContext) { tls_memContext = t; }
-    ~TagScope_140393700() { tls_memContext = old; }
-};
-}
-
 // sub_140393250  name: BGSMovementType::BGSMovementType  // src: LE_MAP (??0BGSMovementType@@QAE@XZ, matched within its source file (tools: small pool), confidence: high: second source: the FO4 pair found the same way)
 // sub_140393250: BGSMovementType-style ctor (base ctor, vptr, zeroed members, FLT_MAX triple, byte 0x7f at +0x1a)
 long long* BGSMovementType::Construct() {
@@ -172,7 +165,7 @@ void BGSMovementType::InitializeData() {
 // string -> BSFixedString at +0x20).  Allocation tag 0x65 for the whole load.
 bool BGSMovementType::Load(TESFile* mod) {
     SKD_FN(1403934a0);
-    TagScope outer(0x65);  // src: GUESS (medium) (allocation tag for the whole load)
+    AutoMemContext outer(MC_GAME_FORMS);  // src: GUESS (medium) (allocation tag for the whole load)
     TESForm_LoadForm(this, mod);
     int subrecordTag = mod->GetCurrentSubRecordType();  // src: GUESS (high) (current subrecord tag)
     if (subrecordTag != 0) {
@@ -180,7 +173,7 @@ bool BGSMovementType::Load(TESFile* mod) {
             if (subrecordTag <= 0x444e424f) {
                 switch (subrecordTag) {
                 case 0x44494445: {  // 'EDID'
-                    TagScope scope(0x65);
+                    AutoMemContext scope(MC_GAME_FORMS);
                     ScrapBuf scrapBuf(mod->actualChunkSize, 8);  // src: GUESS (medium) (scratch buffer sized to chunk)
                     Opaque_1403934a0_edidData* edidData = (Opaque_1403934a0_edidData*)scrapBuf.p;  // src: GUESS (medium) (EDID string bytes)
                     mod->ReadData(edidData, 0x200);
@@ -241,7 +234,7 @@ bool BGSMovementType::Load(TESFile* mod) {
 // Returns flags>>3 when already registered, else the sub_1401e60b0 result (callers ignore it).
 unsigned BGSMovementType::InitItemImpl_140393700() {
     SKD_FN(140393700);
-    TagScope_140393700 ts(0x65);  // src: GUESS (low)
+    AutoMemContext ts(MC_GAME_FORMS);  // src: GUESS (low)
     unsigned result = this->formFlags >> 3;  // src: GUESS (medium)
     if (!(result & 1)) {
         BGSMovementType* mapValue = this;  // src: GUESS (medium)

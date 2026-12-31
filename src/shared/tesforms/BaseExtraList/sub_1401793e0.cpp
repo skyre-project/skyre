@@ -75,7 +75,7 @@ static __forceinline unsigned char PresenceByte(ExtraList* l, unsigned byteIdx) 
 
 // locals: src: GUESS (confidence: medium) (named from their use)
 extern "C" void sub_1401793e0(ExtraList* list, BGSLoadGameBuffer* state) {
-    TagScope outerTag(0x61);
+    AutoMemContext outerTag(MC_GAME_EXTRADATA);
     WLock outer(list->lock);
     TESObjectREFR* cur = (TESObjectREFR*)BGSLoadFormData_GetReference(&static_cast<BGSLoadFormBuffer*>(state)->formID);
     char hasRef;
@@ -103,7 +103,7 @@ extern "C" void sub_1401793e0(ExtraList* list, BGSLoadGameBuffer* state) {
         if (ownerRaw != 0) {
             char tmp[4];
             void* handle = cur->GetHandle((unsigned*)tmp);
-            TagScope tag(0x61);
+            AutoMemContext tag(MC_GAME_EXTRADATA);
             char* ow = (char*)ownerRaw;
             WLock lk(ow + 0x88);
             long long back = 0;
@@ -209,7 +209,7 @@ extern "C" void sub_1401793e0(ExtraList* list, BGSLoadGameBuffer* state) {
                     if (byteIdx < 0x17) {
                         int bit = 1 << (idx & 7);
                         if ((list->presence[byteIdx] & bit) != 0) {
-                            TagScope tag(0x61);
+                            AutoMemContext tag(MC_GAME_EXTRADATA);
                             ExtraCache& c = h8_tlsExtraCache;
                             ExtraNode* prev = 0;
                             ExtraNode* n = list->head;

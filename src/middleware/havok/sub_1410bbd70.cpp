@@ -1,4 +1,5 @@
 // name: ahkpBreakableConstraintData::ahkpBreakableConstraintData  // src: GUESS (confidence: medium) (constructor under allocation tag 0x32 that takes a counted reference to the wrapped constraint data)
+#include "mem_context.h"
 #include "types/hkpConstraintData.h"
 #include <intrin.h>
 #include "global_names.h"  // global names
@@ -33,8 +34,7 @@ struct TagScope {
 }
 
 extern "C" char* sub_1410bbd70(Struct_1410bbd70_a1* self, RefObj* object /* src: GUESS (low) */) {
-    char* tls = *(char**)(__readgsqword(0x58) + (unsigned long long)g_tls_index * 8);
-    TagScope tg((int*)(tls + 0x768));
+    TagScope tg((int*)&tls_memContext);
     if (object)
         hkReferencedObject_AddReference((char*)object);
     RefObj* unk30 = (RefObj*)self->constraintData;

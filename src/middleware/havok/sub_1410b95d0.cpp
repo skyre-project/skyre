@@ -1,21 +1,16 @@
 // name: hkRagdollConstraintCinfo::CreateData  // src: LE_MAP (by vtable slot, confidence: high: slot 0x4 of hkConstraintCinfo; the LE vtable of the class has the same number of slots and this function there; 2 of 2 other sourced functions in this slot have the name)
 // Lazily allocates and constructs a 0x180-byte object at +8 under TLS tag 0x32.
+#include "mem_context.h"
 #include "types/hkMemoryAllocator.h"
 #include <windows.h>
 #include <stdint.h>
 #include "types/hkpRagdollConstraintData.h"
 #include "global_names.h"  // global names
 
-extern "C" __declspec(thread) unsigned tls_memContext;
 extern "C" unsigned DAT_14325a844;
 extern "C" hkpRagdollConstraintData* hkpRagdollConstraintData_ctor_64e80(void* p);  // 140b64e80
 
 namespace {
-struct TagScope {
-    unsigned old;
-    __forceinline TagScope(unsigned tag) : old(tls_memContext) { tls_memContext = tag; }
-    __forceinline ~TagScope() { tls_memContext = old; }
-};
 
 struct HkObj180 {
     char pad[0x180];
@@ -32,7 +27,7 @@ struct HkObj180 {
 }
 
 extern "C" __int64 sub_1410b95d0(void** slots /* src: GUESS (high) */) {
-    TagScope scope(0x32);
+    AutoMemContext scope(MC_HAVOK_CONSTRAINT);
     if (!slots[1]) {
         slots[1] = new HkObj180();
     }

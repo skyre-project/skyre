@@ -1,6 +1,7 @@
 // ProcessLists: the methods of the class, one per function of the original (docs/code-layout.md).
 // Layout: types/ProcessLists.h
 // Part 9: methods whose helper headers / declarations cannot share a translation unit with ProcessLists.cpp.
+#include "mem_context.h"
 #include <windows.h>
 #include "global_names.h"  // global names
 #include "types/NiRefObject.h"
@@ -3155,7 +3156,7 @@ void ProcessLists::RunActorUpdate(float deltaTime /* src: GUESS (medium) */, boo
 // sub_140783ae0: TLS-tagged loop over a1 entries; resolves, dispatches via vfunc +0x380, releases refs.
 unsigned ProcessLists::RunActorRagdollAnimationUpdates() {
     SKD_FN(140783ae0);
-    unsigned* tagSlot = (unsigned*)(((char**)__readgsqword(0x58))[g_tls_index] + 0x768); // src: GUESS (medium)
+    unsigned* tagSlot = &tls_memContext; // src: GUESS (medium)
     TagScope_140783ae0 ts(tagSlot);
     unsigned index = 0; // src: GUESS (medium)
     if (this->highActorHandles.size) {

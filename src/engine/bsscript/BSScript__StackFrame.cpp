@@ -1,5 +1,6 @@
 // BSScript__StackFrame: the methods of the class, one per function of the original (docs/code-layout.md).
 // Layout: types/BSScript__StackFrame.h
+#include "mem_context.h"
 #include "types/BSScript__StackFrame.h"
 #include "types/Struct_14149c7d0.h"
 #include "types/ScriptStackFrameData.h"
@@ -281,7 +282,6 @@ struct Q {
     void* p;
 };
 }
-extern "C" __declspec(thread) unsigned tls_memContext;
 extern "C" void* vtbl_141b24730[];
 extern "C" void* vtbl_1420d6588[];
 extern "C" void* DAT_1433d38c8;
@@ -311,18 +311,6 @@ extern "C" unsigned char BSScript_UnlinkedTypes_Function_ReadFromStorage(char* f
 extern "C" void BSFixedString_Release_On_c06e0();  // 1417c06e0
 // 1417c06e0
 namespace {
-struct TagScope {
-    unsigned* slot;
-    unsigned old;
-    __forceinline TagScope(unsigned tag) {
-        slot = &tls_memContext;
-        old = *slot;
-        *slot = tag;
-    }
-    __forceinline ~TagScope() {
-        *slot = old;
-    }
-};
 
 struct UnlinkedFunc {
     char f0[8];
@@ -385,11 +373,6 @@ static_assert(sizeof(Struct_1414a1bf0_DAT_143259160) == 0x10, "Struct_1414a1bf0_
 extern "C" void* BSScript_GetNoneVariable(void);  // 1409f1e30
 // 1409f1e30
 namespace {
-struct TagScope_1414a1bf0 {
-    unsigned old;  // src: GUESS (medium) (saved alloc tag, restored on scope exit)
-    TagScope_1414a1bf0() : old(tls_memContext) { tls_memContext = 0x14; }
-    ~TagScope_1414a1bf0() { tls_memContext = old; }
-};
 
 __forceinline unsigned long long* tabBase_1414a1bf0(char* ownerArg /* src: GUESS (medium) */) {
     Struct_14149d500* owner = (Struct_14149d500*)ownerArg;
@@ -906,7 +889,7 @@ unsigned char BSScript__StackFrame::LoadFrame(BSMemStorage* reader /* src: GUESS
     BSScript__StackFrame* frame /* src: GUESS (medium) */ = this;
     Struct_14149d500_stackRef* stackRef /* src: GUESS (medium) */ = (Struct_14149d500_stackRef*)stackRef__p;
     Struct_14149d500_resumeFlag* resumeFlag /* src: GUESS (low) */ = (Struct_14149d500_resumeFlag*)resumeFlag__p;
-    TagScope tagScope(0x14);
+    AutoMemContext tagScope(MC_VM_SYSTEM);
 
     frame->instructionsValid = 1;
 
@@ -1342,7 +1325,7 @@ check_read_ok:
 void BSScript__StackFrame::Clear() {
     SKD_FN(1414a1bf0);
     BSScript__StackFrame* rec /* src: GUESS (medium) (frame header record) */ = (BSScript__StackFrame*)this;
-    TagScope_1414a1bf0 tag;  // src: GUESS (medium) (alloc tag scope guard)
+    AutoMemContext tag(MC_VM_SYSTEM);  // src: GUESS (medium) (alloc tag scope guard)
     BSScript__Internal__AutoPropGetFunction* fn = (BSScript__Internal__AutoPropGetFunction*)rec->owningFunction;  // src: GUESS (medium) (refcounted function object) [retyped fn -> BSScript__Internal__AutoPropGetFunction: GUESS (confidence: medium), read off the code]
     if (fn) {
         rec->owningFunction = 0;

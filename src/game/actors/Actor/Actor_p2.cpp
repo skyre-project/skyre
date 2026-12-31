@@ -1,6 +1,7 @@
 // Actor: the methods of the class, one per function of the original (docs/code-layout.md).
 // Layout: types/Actor.h
 // Part 2: methods whose helper headers / declarations cannot share a translation unit with Actor.cpp.
+#include "mem_context.h"
 #include "types/MemoryManager.h"
 #include "types/InventoryChanges.h"
 #include "types/IMovementControllerRegisterInterface.h"
@@ -1210,16 +1211,6 @@ extern "C" bool AIProcess_CheckforNewPackage(Struct_1406e8240* self, Actor* ctx,
 extern "C" void BGSScene_EvaluateOutsideActorAction(Actor* self, Actor* item, int slot, bool flag);  // 1403a7de0
 extern "C" MenuTopicManager* DAT_1431df408;
 extern "C" TESDataHandler* DAT_14219ded8;
-namespace {
-struct TagScope_140687080 {
-    unsigned old;
-    TagScope_140687080(unsigned v) {
-        old = tls_memContext;
-        tls_memContext = v;
-    }
-    ~TagScope_140687080() { tls_memContext = old; }
-};
-}
 extern "C" char* DAT_1431a5720;
 extern "C" PlayerControls* DAT_1431a5698;
 extern "C" char* DAT_1431df418;
@@ -1567,17 +1558,6 @@ extern "C" long long ProcessLists_RemoveMoveToEntry(ProcessLists* self, unsigned
 extern "C" char RefrInteraction_Desync(Actor* a1);  // 14078d010
 namespace {
 
-struct TagScope_1406959f0 {
-    unsigned old;
-    __forceinline TagScope_1406959f0(unsigned tag) {
-        old = tls_memContext;
-        tls_memContext = tag;
-    }
-    __forceinline ~TagScope_1406959f0() {
-        tls_memContext = old;
-    }
-};
-
 struct SpinLock {
     volatile long threadId;
     volatile long lockCount;
@@ -1649,16 +1629,6 @@ extern "C" void AIProcess_ProcessGetUpOneHour(AIProcess* self, Actor* obj);  // 
 extern "C" void AIProcess_ClearKnockState(AIProcess* self, Actor* obj);  // 140723ff0
 extern "C" void SitSleepIdleHandlerHelper_SetActorSitSleepState(AIProcess* self, Actor* obj, int newState, unsigned* handle, unsigned a5);  // 1407246a0
 namespace {
-
-struct TagScope_140696060 {
-    unsigned old;
-    __forceinline TagScope_140696060(unsigned tag) : old(tls_memContext) {
-        tls_memContext = tag;
-    }
-    __forceinline ~TagScope_140696060() {
-        tls_memContext = old;
-    }
-};
 
 struct SpinLockGuard_140696060 {
     volatile long* lock;
@@ -2081,16 +2051,6 @@ extern "C" void AIProcess_SetDialogueTarget(long long, float);  // 140701440
 extern "C" void sub_14023e450(long long);
 extern "C" long long TESObjectREFR_GetContainer(long long*);  // 1402e8660
 extern "C" void TESContainer_GetContainerWeight(TESContainer*);  // 1401e0a80
-namespace {
-struct TagScope_1406d7850 {
-    unsigned s;
-    TagScope_1406d7850() {
-        s = tls_memContext;
-        tls_memContext = 0x5f;
-    }
-    ~TagScope_1406d7850() { tls_memContext = s; }
-};
-}
 extern "C" TESCombatStyle* Actor_GetCombatStyle(Actor* self);  // 1406c8000
 extern "C" float CombatAIFormulas_Interpolate_ByFactor(float a, float b, float c);  // 1408f1b70
 extern "C" float Actor_GetBoundRadius(Actor* self);  // 140685900
@@ -2577,7 +2537,7 @@ L7a8:
             }
         }
         saveTag = tls_memContext;
-        tls_memContext = 0x70;
+        tls_memContext = MC_AI_HIGH;
         {
             TESPackage* a = (TESPackage*)TESPackage_CreatePackage(0x1d);
             char tmpObj[0x18];
@@ -2869,10 +2829,10 @@ float Actor::GetNormalizedAngleAcceleration() {
 // and for the owner (ext->+0x20, validated by sub_14049c4d0) switches on its type byte (+0x24): 0x17 decrements a counter (+0xf8);
 // 0x22 scans a linked list (sub_140164df0(self+0x70)) for the matching free node (target resolved like sub_14067ea40) and claims it;
 // 0x25/0x26 on the global player ref DAT_1431df300 call sub_1407559f0. Finally self->vfunc[0x58/8](0), sub_1406e99e0/sub_1406eac50,
-// sub_1406e8240 if nothing else owns it, and for type 0x18 self->vfunc[0x250/8]() -> sub_1403a7de0(r, self, 3, true). Compile: -EHs + TagScope.
+// sub_1406e8240 if nothing else owns it, and for type 0x18 self->vfunc[0x250/8]() -> sub_1403a7de0(r, self, 3, true). Compile: -EHs + AutoMemContext.
 void Actor::EndInterruptPackage(char quick) {
     SKD_FN(140687080);
-    TagScope_140687080 tag(0x70);
+    AutoMemContext tag(MC_AI_HIGH);
     AIProcess* ext = this->currentProcess;
     if (!ext) return;
     // virtual teardown hook, skipped on the quick path
@@ -3552,9 +3512,7 @@ unsigned char Actor::GetShouldAttackActor(Actor* other /* src: GUESS (high) */, 
 float Actor::SpeakSoundFunction(char* soundPath /* src: GUESS (low) */, int* soundHandle /* src: GUESS (medium) */, unsigned int animFlags /* src: GUESS (low) */, unsigned int stateValue /* src: GUESS (low) */, int durationFrames /* src: GUESS (low) */, TESForm* animArg /* src: GUESS (low) */, long long targetAnimArg /* src: GUESS (low) */, char* targetRef /* src: GUESS (medium) */, char resetFlag /* src: GUESS (low) */, char* soundOwner /* src: GUESS (low) */, char useAltLookup /* src: GUESS (low) */, char secondaryFlag /* src: GUESS (low) */, char hasAnimOverride /* src: GUESS (low) */) {
     SKD_FN(14068d490);
     Actor* self /* src: GUESS (high) */ = this;
-    unsigned* tlsSlot = &tls_memContext;
-    unsigned oldTag = *tlsSlot;
-    *tlsSlot = 0x75;
+    AutoMemContext contextScope(MC_AI_DIALOGUE);
 
     float playbackTime = 0.0f;  // src: GUESS (medium)
     bool isPlayer = (self == (*(void**)&TESObjectREFR_pPlayerRefr));
@@ -3657,8 +3615,7 @@ float Actor::SpeakSoundFunction(char* soundPath /* src: GUESS (low) */, int* sou
             bool skipAll = false;
             if (secondaryFlag && !AIProcess_GetLipFileFailed((char*)this->currentProcess)) {
                 if (soundPath) {
-                    unsigned savedTag = *tlsSlot;
-                    *tlsSlot = 0x75;
+                    AutoMemContext tag(MC_AI_DIALOGUE);
                     {
                         RefHolder h;
                         if (useAltLookup) {
@@ -3668,7 +3625,6 @@ float Actor::SpeakSoundFunction(char* soundPath /* src: GUESS (low) */, int* sou
                         }
                         AIProcess_SetLipAnim(this->currentProcess, &h.ptr);
                     }
-                    *tlsSlot = savedTag;
                 }
                 if (useAltLookup && this->currentProcess->GetWaitingforLipFile()) {
                     skipAll = true;
@@ -3681,7 +3637,6 @@ float Actor::SpeakSoundFunction(char* soundPath /* src: GUESS (low) */, int* sou
                 AIProcess_ClearLipAnim(this->currentProcess, self);
                 flag102 = (b != 0);
             } else if (skipAll) {
-                *tlsSlot = oldTag;
                 return playbackTime;  // src: GUESS (low)
             }
         }
@@ -3848,7 +3803,6 @@ float Actor::SpeakSoundFunction(char* soundPath /* src: GUESS (low) */, int* sou
         }
     }
 
-    *tlsSlot = oldTag;
     return playbackTime;  // src: GUESS (low)
 }
 
@@ -4128,9 +4082,7 @@ void Actor::UpdateSoundCallBack() {
 // sub_14068ed00: creates and attaches a dialogue/interaction package between two actors
 unsigned int Actor::InitiateDialogue(Actor* target, PackageLocation* loc1, PackageLocation* loc2) {
     SKD_FN(14068ed00);
-    unsigned* tlsPtr = &tls_memContext;
-    unsigned oldTag = *tlsPtr;
-    *tlsPtr = 0x70;
+    AutoMemContext contextScope(MC_AI_HIGH);
 
     unsigned char canInitiate = 1;  // src: GUESS (medium)
     TESPackage* preparedData = this->currentProcess->currentPackage.package;  // src: GUESS (low)
@@ -4228,14 +4180,11 @@ unsigned int Actor::InitiateDialogue(Actor* target, PackageLocation* loc1, Packa
         sub_1406f2730((char*)this->currentProcess);
         sub_1406f2750(this->currentProcess);
 
-        unsigned oldTag2 = *tlsPtr;
-        *tlsPtr = 0x4E;
+        AutoMemContext tag(MC_NM_PATH);
         ActorMover* clearMover = this->GetCurrentActorMover();
         ActorMover_ClearPath(clearMover);
-        *tlsPtr = oldTag2;
     }
 
-    *tlsPtr = oldTag;
     return (unsigned int)(unsigned char)(canInitiate);
 }
 
@@ -4252,7 +4201,7 @@ unsigned int Actor::InitiateDialogue(Actor* target, PackageLocation* loc1, Packa
 void Actor::InitiateAlarm(long long sourceRef /* src: GUESS (low) */, unsigned flags /* src: GUESS (low) */, char allowRedirect /* src: GUESS (low) */, long long* targetActor /* src: GUESS (medium) */) {
     SKD_FN(14068fb70);
     unsigned saved = tls_memContext;
-    tls_memContext = 0x70;
+    tls_memContext = MC_AI_HIGH;
 
     Struct_14068fb70_lVar10* interruptPackage = 0;
     char handleBufA[4], local_a4[4], local_a0[4], actorHandleBuf[4];
@@ -4580,7 +4529,7 @@ __forceinline void StopMotionDrivenControl(Actor* actor) {
 unsigned int Actor::MovetoMiddleLow() {
     SKD_FN(1406959f0);
     using namespace middle_low;
-    const TagScope_1406959f0 tag(0x72);
+    const AutoMemContext tag(MC_AI_LOW);
     const SpinLockGuard lock((SpinLock*)&g_Actor_pSpinLock);
     middle_low::SetSitSleepState(this, 0);
     if (this->currentProcess) {
@@ -4641,7 +4590,7 @@ unsigned int Actor::MovetoMiddleLow() {
 // sub_140696060: actor process level transition / low-to-high process setup
 unsigned int Actor::MoveToMiddleHigh() {
     SKD_FN(140696060);
-    TagScope_140696060 tagScope(0x71);
+    AutoMemContext tagScope(MC_AI_MIDDLEHIGH);
     SpinLockGuard_140696060 lockGuard(&g_Actor_pSpinLock);
 
     AIProcess* aiProc = this->currentProcess;  // src: GUESS (medium) (current AI process of actor)
@@ -5052,8 +5001,7 @@ void Actor::FinishLoadGame(BGSLoadFormBuffer* a2__p) {
             unsigned char syncResult = 0;
             Struct_14069a5a0_v122* syncList = nullptr;
             if ((*(bool (**)(char*, char**))(actorRef->unk38 + 0x10))((char*)&actorRef->unk38, (char**)&syncList)) {
-                unsigned oldTag = tls_memContext;
-                tls_memContext = 0x3A;
+                AutoMemContext tag(MC_HAVOK_BEHAVIOR);
                 {
                     SpinLockGuard_14069a5a0 guard((volatile unsigned long*)&syncList->unkA0);
                     int res = 1;
@@ -5063,15 +5011,13 @@ void Actor::FinishLoadGame(BGSLoadFormBuffer* a2__p) {
                         res = AnimationSystemUtils_SyncFromTargetFunctor_call(&syncResult, (long long*)(arr + i * 8));
                     }
                 }
-                tls_memContext = oldTag;
             }
             ReleaseRef(syncList);
 
             unsigned char resetResult = 0;
             Struct_14069a5a0_v122* resetList = nullptr;
             if ((*(bool (**)(char*, char**))(actorRef->unk38 + 0x10))((char*)&actorRef->unk38, (char**)&resetList)) {
-                unsigned oldTag = tls_memContext;
-                tls_memContext = 0x3A;
+                AutoMemContext tag(MC_HAVOK_BEHAVIOR);
                 {
                     SpinLockGuard_14069a5a0 guard((volatile unsigned long*)&resetList->unkA0);
                     int res = 1;
@@ -5081,7 +5027,6 @@ void Actor::FinishLoadGame(BGSLoadFormBuffer* a2__p) {
                         res = RagdollSystemUtils_ResetRagdollFunctor_call(&resetResult, (long long*)(arr + i * 8));
                     }
                 }
-                tls_memContext = oldTag;
             }
             ReleaseRef(resetList);
 
@@ -5210,8 +5155,7 @@ void Actor::FinishLoadGame(BGSLoadFormBuffer* a2__p) {
                         char constraintFlag = 0;
                         Struct_14069a5a0_v122* constraintList = nullptr;
                         if ((*(bool (**)(char*, char**))(actorRef->unk38 + 0x10))((char*)&actorRef->unk38, (char**)&constraintList)) {
-                            unsigned oldTag = tls_memContext;
-                            tls_memContext = 0x3A;
+                            AutoMemContext tag(MC_HAVOK_BEHAVIOR);
                             {
                                 SpinLockGuard_14069a5a0 guard((volatile unsigned long*)&constraintList->unkA0);
                                 int res = 1;
@@ -5221,7 +5165,6 @@ void Actor::FinishLoadGame(BGSLoadFormBuffer* a2__p) {
                                     res = sub_1405561d0(&constraintFlag, (void**)(arr + i * 8));
                                 }
                             }
-                            tls_memContext = oldTag;
                         }
                         ReleaseRef(constraintList);
                     }
@@ -5583,22 +5526,22 @@ long long Actor::ProcessEvent(float* transform /* src: GUESS (medium) */) {
         xform[10] = 0.0f;
         xform[11] = 0.0f;
         Struct_1406b1ab0_node* node = (Struct_1406b1ab0_node*)refNode;
-        unsigned prevTag = tls_memContext;  // src: GUESS (low)
-        tls_memContext = 0x3a;
         {
-            LockGuard_1406b1ab0 guard((volatile unsigned long*)&node->lock);
-            unsigned idx = node->index;
-            if (idx < node->graphCount) {
-                char* entries = (node->capacityFlags >= 0) ? (char*)node->graphs : (char*)&node->graphs;  // src: GUESS (low)
-                BShkbAnimationGraph* entry = (BShkbAnimationGraph*)((char**)entries)[(unsigned long long)idx];  // src: GUESS (low)
-                if (entry) {
-                    BShkbAnimationGraph_GetRootTransformImpl(entry, xform);
-                } else {
-                    memcpy(xform, NiTransform_IDENTITY, 52);
+            AutoMemContext tag(MC_HAVOK_BEHAVIOR);
+            {
+                LockGuard_1406b1ab0 guard((volatile unsigned long*)&node->lock);
+                unsigned idx = node->index;
+                if (idx < node->graphCount) {
+                    char* entries = (node->capacityFlags >= 0) ? (char*)node->graphs : (char*)&node->graphs;  // src: GUESS (low)
+                    BShkbAnimationGraph* entry = (BShkbAnimationGraph*)((char**)entries)[(unsigned long long)idx];  // src: GUESS (low)
+                    if (entry) {
+                        BShkbAnimationGraph_GetRootTransformImpl(entry, xform);
+                    } else {
+                        memcpy(xform, NiTransform_IDENTITY, 52);
+                    }
                 }
             }
         }
-        tls_memContext = prevTag;
         float angles[3] = {0.0f, 0.0f, 0.0f};  // src: GUESS (medium)
         NiMatrix3_ToEulerAnglesZXY(xform, &angles[2], &angles[0], &angles[1]);
         if (proxy) {
@@ -6192,7 +6135,7 @@ void Actor::UpdateMagic(float deltaTime /* src: GUESS (medium) */, Opaque_1406d7
     SKD_FN(1406d7850);
     // flags bit 0x15 at +0x10 (formFlags) skips the update entirely
     if ((*(unsigned*)&((Struct_1406d7850_this*)(this))->formFlags >> 0x15 & 1) != 0) return;
-    TagScope_1406d7850 guard;
+    AutoMemContext guard(MC_GAME_EFFECTS);
 
     float nowTime = ProcessLists_GetSystemTimeClock((long long)ProcessLists_pInstance);  // src: GUESS (medium)
     if (deltaTime == 0.0f) {
@@ -6264,8 +6207,7 @@ void Actor::UpdateMagic(float deltaTime /* src: GUESS (medium) */, Opaque_1406d7
 
     {
         // timed-callback drain runs under the same TLS tag, restored after
-        unsigned savedTag = tls_memContext;  // src: GUESS (medium)
-        tls_memContext = 0x5f;
+        AutoMemContext tag(MC_GAME_EFFECTS);
         Struct_1406d7850* timer = (Struct_1406d7850*)*(long long*)&this->castPowerItems;  // src: GUESS (medium)
         Struct_1406d7850* prevTimer = 0;  // src: GUESS (medium)
         while (timer != 0) {
@@ -6283,7 +6225,6 @@ void Actor::UpdateMagic(float deltaTime /* src: GUESS (medium) */, Opaque_1406d7
                 timer = nextTimer;
             }
         }
-        tls_memContext = savedTag;
     }
 
     ((Struct_1406d7850_this*)(this))->lastUpdate = nowTime;

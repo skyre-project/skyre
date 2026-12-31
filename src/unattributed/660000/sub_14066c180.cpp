@@ -1,5 +1,6 @@
 // name: ReleaseOrDispatchRefObj  // src: GUESS (confidence: low) (sets TLS alloc tag 0x6A, branches on refCount, calls vslot 0x188 or sub_140eec430, then releases)
 // sub_14066c180: releases or dispatches a refcounted object under TLS alloc tag 0x6A
+#include "mem_context.h"
 #include "types/NiAVObject.h"
 #include "types/NiRefObject.h"
 #include <intrin.h>
@@ -21,19 +22,9 @@ struct RefObj {
 };
 }
 
-extern "C" __declspec(thread) unsigned tls_memContext;
 extern "C" unsigned long QueueNiRefObjectForDeferredRelease(void* slotRef);  // 140eec430: known name: RefHandleTable::BindSlotRef
 
 namespace {
-struct TagScope {
-    unsigned old;
-    __forceinline TagScope(unsigned tag) : old(tls_memContext) {
-        tls_memContext = tag;
-    }
-    __forceinline ~TagScope() {
-        tls_memContext = old;
-    }
-};
 
 struct SmartPtr {
     RefObj* p;
@@ -64,7 +55,7 @@ struct VCallArg {
 
 // Object is refcounted: if other refs exist, call vslot 0x188 with a flags arg; otherwise hold a temp ref and release via sub_140eec430.
 extern "C" void sub_14066c180(NiAVObject* obj /* src: GUESS (high) */) {
-    TagScope tag(0x6A);  // src: GUESS (medium) (RAII scope for TLS alloc tag)
+    AutoMemContext tag(MC_GAME_CELL);  // src: GUESS (medium) (RAII scope for TLS alloc tag)
     RawRelease rel{(RefObj*)obj};  // src: GUESS (medium) (releases obj on scope exit)
     if ((unsigned int)*(volatile long*)&obj->_refCount > 1u) {
         VCallArg arg;  // src: GUESS (low) (argument block passed to vslot 0x188)

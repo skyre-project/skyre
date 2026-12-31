@@ -5,6 +5,7 @@
 // SetObjective{Completed,Displayed,Failed}, Start (latent), Stop, UpdateCurrentInstanceGlobal.
 // Each is a 0x58-byte function object allocated under tag 0x19 and registered via VM vfunc +0xC0.  Object types
 // (GetAlias return, UpdateCurrentInstanceGlobal parameter) are resolved through VM vfunc +0x50.
+#include "mem_context.h"
 #include "types/NativeFunction1.h"
 #include "types/BSScript__IVirtualMachine.h"
 #include "types/MemoryManager.h"
@@ -43,7 +44,6 @@ struct Struct_140a5fec0_NF_d {
 static_assert(sizeof(Struct_140a5fec0_NF_d) == 0x58, "Struct_140a5fec0_NF_d layout");
 }
 
-extern "C" __declspec(thread) unsigned tls_memContext;
 extern "C" char vtbl_1419b07b8[];  // NativeFunction0<TESQuest,void>
 extern "C" char vtbl_1419b0878[];  // NativeFunction1<TESQuest,BGSBaseAlias*,unsigned>
 extern "C" char vtbl_1419b0938[];  // NativeFunction0<TESQuest,unsigned>
@@ -146,7 +146,7 @@ struct NF {
         *(const void**)d = vt;
         ((Struct_140a5fec0_NF_d*)d)->unk50 = fn;
         unsigned old = tls_memContext;
-        if (np) tls_memContext = 0x14;
+        if (np) tls_memContext = MC_VM_SYSTEM;
         ((Struct_140a5fec0_NF_d*)d)->unk28 = Var(ret);
         if (np >= 1) *(unsigned long long*)(((Struct_140a5fec0_NF_d*)d)->unk30 + 0x08) = Var(p1);
         if (np >= 2) *(unsigned long long*)(((Struct_140a5fec0_NF_d*)d)->unk30 + 0x18) = Var(p2);
@@ -159,7 +159,7 @@ struct NF {
         *(const void**)d = vt;
         ((Struct_140a5fec0_NF_d*)d)->unk50 = fn;
         unsigned old = tls_memContext;
-        if (np) tls_memContext = 0x14;
+        if (np) tls_memContext = MC_VM_SYSTEM;
         if (np) {
             ((Struct_140a5fec0_NF_d*)d)->unk28 = Var(5);
             ((Struct_NF_unk30*)(((Struct_140a5fec0_NF_d*)d)->unk30))->unk08 = Var(3);
@@ -178,7 +178,7 @@ struct NF {
         ((NativeFunction1*)d)->stub = (void*)sub_140a62540;
         TagScope s;
         s.old = tls_memContext;
-        tls_memContext = 0x14;
+        tls_memContext = MC_VM_SYSTEM;
         unsigned long long t = ResolveType(vm, 0x8B);
         *(unsigned long long*)((NativeFunction1*)d)->_retType = t;
         ((Struct_NF__descTable*)(*(char**)((NativeFunction1*)d)->_descTable))->unk08 = Var(3);
@@ -190,7 +190,7 @@ struct NF {
         ((NativeFunction1*)d)->stub = (void*)sub_140a62620;
         TagScope s;
         s.old = tls_memContext;
-        tls_memContext = 0x14;
+        tls_memContext = MC_VM_SYSTEM;
         *(unsigned long long*)((NativeFunction1*)d)->_retType = Var(5);
         unsigned long long t = ResolveType(vm, 9);
         ((Struct_NF__descTable*)(*(char**)((NativeFunction1*)d)->_descTable))->unk08 = t;
@@ -205,7 +205,7 @@ typedef void (*RegFn)(void*, void*);
 extern "C" unsigned sub_140a5fec0(unsigned long long* vm /* src: GUESS (medium) */) {
     TagScope outer;
     outer.old = tls_memContext;
-    tls_memContext = 0x19;
+    tls_memContext = MC_VM_GAME;
     if (!GameScript_QuestCallbackMgr_pInstance) GameScript_QuestCallbackMgr_pInstance = Script_ctor_c6260((SkyrimScript__QuestCallbackMgr*)g_SkyrimScript_QuestCallbackMgr);
     NF* f;
     f = new NF("CompleteAllObjectives", vtbl_1419b07b8, (void*)sub_140a62520, 0, 0, 0, 0, 0);

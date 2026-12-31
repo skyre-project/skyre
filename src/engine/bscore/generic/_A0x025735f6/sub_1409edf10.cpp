@@ -1,9 +1,9 @@
 // name: `anonymous namespace'::AmiiboTouchArguments::operator()  // src: GUESS (confidence: high) (by vtable slot: slot 0x1 of BSScript::IFunctionArguments; 16 of 16 other sourced functions in this slot have the name)
 // sub_1409edf10: populates a 4-element Variant array from four uint32 fields at +0x8..+0x14
+#include "mem_context.h"
 #include "types/_A0x025735f6__AmiiboTouchArguments.h"
 #include <stdint.h>
 
-extern "C" __declspec(thread) unsigned tls_memContext;
 
 namespace {
 struct Arr {
@@ -25,15 +25,6 @@ struct Variant {
     __forceinline ~Variant();
 };
 
-struct TagScope {
-    unsigned old;
-    __forceinline TagScope(unsigned tag) : old(tls_memContext) {
-        tls_memContext = tag;
-    }
-    __forceinline ~TagScope() {
-        tls_memContext = old;
-    }
-};
 }  // namespace
 
 // sub_1409d5630 = BSTArray<T>::SetSize
@@ -50,7 +41,7 @@ __forceinline Variant::~Variant() {
 }  // namespace
 
 extern "C" bool sub_1409edf10(_A0x025735f6__AmiiboTouchArguments* self /* src: GUESS (medium) */, Arr* out /* src: GUESS (medium) */) {
-    TagScope tag(0x14);
+    AutoMemContext tag(MC_VM_SYSTEM);
     BSTArray_T_SetSize(out, 4u);
     {
         Variant item(self->unk08);  // src: GUESS (low)

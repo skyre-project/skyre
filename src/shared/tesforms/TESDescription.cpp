@@ -1,5 +1,6 @@
 // TESDescription: the methods of the class, one per function of the original (docs/code-layout.md).
 // Layout: types/TESDescription.h
+#include "mem_context.h"
 #include "types/TESDescription.h"
 #include "types/BaseFormComponent.h"
 #include "types/TESFile.h"
@@ -22,29 +23,10 @@ struct Opaque_1401e1530_dataB;
 struct Opaque_1401e1530_owner;
 extern "C" char DAT_1417f93e8[];
 extern "C" char* BGSLocalizedStringDL_ctor(void* subobject /* src: GUESS (medium) */);  // 14020d6b0
-extern "C" __declspec(thread) unsigned tls_memContext;
 extern "C" void* RTDynamicCast_a97da(void*, long, void*, void*, int);  // 1415a97da
 extern "C" char DAT_1420db9a8[];
 extern "C" char DAT_1420dca68[];
-namespace {
-struct TagScope {
-    unsigned old;
-    TagScope(unsigned v) : old(tls_memContext) { tls_memContext = v; }
-    ~TagScope() { tls_memContext = old; }
-};
-}
 extern "C" bool BGSLocalizedStringDL_LoadChunk(void* self, TESFile* other) throw(...);  // 14020d6c0
-namespace {
-struct TagScope_1401e12f0 {
-    unsigned old;
-    __forceinline TagScope_1401e12f0(unsigned tag) : old(tls_memContext) {
-        tls_memContext = tag;
-    }
-    __forceinline ~TagScope_1401e12f0() {
-        tls_memContext = old;
-    }
-};
-}
 extern "C" int TESDescription_GetDescription(TESDescription* a, void* b, void* c, int d);  // 1401e1380
 extern "C" void ReplaceTagsWithText_DescriptionReplaceTagsFunc(void* a, void* out);  // 1401e1710
 extern "C" void FreeBlockAndNull(void* pp);  // 14010d6a0
@@ -63,8 +45,6 @@ struct Frame {
 }
 extern "C" void operator_delete_sized(void* block, unsigned long long size);  // 1415a743c
 extern "C" char DAT_1417df548[];
-namespace {
-}
 struct BSStr;
 extern "C" bool BSString_Set_0d710(BSStr* self /* src: GUESS (medium) */, const char* src /* src: GUESS (medium) */, unsigned reserve /* src: GUESS (low) */);  // 14010d710
 extern "C" bool TESFile_QDelocalized(char* stream /* src: GUESS (low) */);  // 1401ce650
@@ -73,15 +53,6 @@ extern "C" unsigned long long* MemoryManager_AutoScrapBuffer_ctor(unsigned long 
 extern "C" void MemoryManager_AutoScrapBuffer_dtor(unsigned long long* pp /* src: GUESS (low) */);  // 140cddfd0
 // 140cddfd0
 namespace {
-struct TagScope_1401e1590 {
-    unsigned old;
-    __forceinline TagScope_1401e1590(unsigned tag) : old(tls_memContext) {
-        tls_memContext = tag;
-    }
-    __forceinline ~TagScope_1401e1590() {
-        tls_memContext = old;
-    }
-};
 
 struct ScrapBuf {
     unsigned long long ptr;
@@ -112,7 +83,7 @@ TESDescription* TESDescription::Construct() {
 // sub_1401e1260: dynamic-cast a2 (BaseFormComponent -> TESDescription) under a TLS alloc-tag scope (0x65); copy +0xC/+8 into a1.
 unsigned long long TESDescription::CopyComponent_1401e1260(BaseFormComponent* rhs) {
     SKD_FN(1401e1260);
-    TagScope g(0x65);
+    AutoMemContext g(MC_GAME_FORMS);
     TESDescription* desc = (TESDescription*)RTDynamicCast_a97da(rhs, 0, BaseFormComponent_TypeDescriptor, TESDescription_TypeDescriptor, 0);  // src: GUESS (medium) (dynamic-cast result)
     unsigned long long ret = (unsigned long long)desc;  // src: GUESS (low)
     if (desc) {
@@ -127,7 +98,7 @@ unsigned long long TESDescription::CopyComponent_1401e1260(BaseFormComponent* rh
 // sub_1401e12f0: initializes sub-object at +0xC from source and copies dword from +0x2A8 to +0x8 under alloc tag 0x65
 void TESDescription::LoadDescriptionData(TESFile* other /* src: GUESS (medium) */) {
     SKD_FN(1401e12f0);
-    TagScope_1401e12f0 scope(0x65);
+    AutoMemContext scope(MC_GAME_FORMS);
     if (this && other) {
         // sub-object at +0xC is initialised from the file; +8 caches the file's fileOffset
         BGSLocalizedStringDL_LoadChunk(&this->descriptionText, other);
@@ -164,7 +135,7 @@ void TESDescription::LoadDescriptionFromFile(void* outStr__p, char* reader /* sr
     SKD_FN(1401e1590);
     TESDescription* ctx /* src: GUESS (low) */ = this;
     BSStr* outStr /* src: GUESS (high) */ = (BSStr*)outStr__p;
-    TagScope_1401e1590 scope(0x65);  // src: GUESS (medium)
+    AutoMemContext scope(MC_GAME_FORMS);  // src: GUESS (medium)
     BSString_Set_0d710(outStr, nullptr, 0);
     if (reader) {
         TESFile* stream = (TESFile*)(*(char* (**)(char*))(*(char**)reader + 0xA0))(reader);  // src: GUESS (low)

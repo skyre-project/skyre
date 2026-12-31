@@ -1,5 +1,8 @@
 // NiLookAtInterpolator: the methods of the class, one per function of the original (docs/code-layout.md).
 // Layout: types/NiLookAtInterpolator.h
+#include "mem_context.h"
+#include "mem_context.h"
+#include "mem_context.h"
 #include "types/NiAVObjectPalette.h"
 #include "ref_release.h"
 #include "module_tls.h"
@@ -115,10 +118,10 @@ struct TagGuard {
     TagGuard() {
         unsigned idx = g_tls_index;  // src: GUESS (medium)
         tls = ((char**)__readgsqword(0x58))[idx];
-        saved = ((ModuleTls*)tls)->memContext;
-        ((ModuleTls*)tls)->memContext = 0x3F;
+        saved = tls_memContext;
+        tls_memContext = MC_GB_ANIMATION;
     }
-    ~TagGuard() { ((ModuleTls*)tls)->memContext = saved; }
+    ~TagGuard() { tls_memContext = saved; }
 };
 }
 extern "C" void NiInterpolator_LoadBinary();  // 140f6cbb0
@@ -219,21 +222,6 @@ struct TagScope {
 };
 }
 // 140cde250
-namespace {
-struct TagScope_140f81070 {
-    unsigned* slot;
-    unsigned old;
-    TagScope_140f81070() {
-        unsigned idx = g_tls_index;
-        char* tls = *(char**)(__readgsqword(0x58) + (unsigned long long)idx * 8);
-        slot = (unsigned*)(tls + 0x768);
-        old = *slot;
-        *slot = 0x3F;
-    }
-    ~TagScope_140f81070() { *slot = old; }
-};
-}
-
 // sub_140f7fcc0  name: NiLookAtInterpolator::CreateClone  // src: LE_MAP (by vtable slot, confidence: high: slot 0x17 of NiObject; 214 of 214 other sourced functions in this slot have the name)
 // sub_140f7fcc0: TLS-tag-guarded clone of a 0x68-byte object (alloc, copy header/fields, ref-copy 3 slots)
 NiObject* NiLookAtInterpolator::CreateClone(void* cloning /* src: GUESS (medium) */) {
@@ -712,7 +700,7 @@ NiLookAtInterpolator* NiLookAtInterpolator::CreateObject() {
 // static
 NiLookAtInterpolator* NiLookAtInterpolator::CreateObject_140f81070() {
     SKD_FN(140f81070);
-    TagScope_140f81070 scope;
+    AutoMemContext scope(MC_GB_ANIMATION);
     NiLookAtInterpolator* interp = (NiLookAtInterpolator*)MemoryManager::Instance().Allocate(0x68, 0, false);  // src: GUESS (medium)
     if (interp)
         return (NiLookAtInterpolator*)interp->Construct_140f80330(0, 0, false);

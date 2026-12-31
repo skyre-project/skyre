@@ -1,13 +1,13 @@
 // NiPSysBoundUpdateModifier: the methods of the class, one per function of the original (docs/code-layout.md).
 // Layout: types/NiPSysBoundUpdateModifier.h
 // Part 2: methods whose helper headers / declarations cannot share a translation unit with NiPSysBoundUpdateModifier.cpp.
+#include "mem_context.h"
 #include "types/NiCloningProcess.h"
 #include "types/MemoryManager.h"
 #include "types/NiPSysBoundUpdateModifier.h"
 #include "types/NiPSysModifier.h"
 #include <stddef.h>
 struct Obj;
-extern "C" __declspec(thread) unsigned tls_memContext;
 #include <stdint.h>
 #include "global_names.h"  // global names
 struct MemoryManager;
@@ -17,16 +17,6 @@ extern "C" char vtbl_141a62008[];
 extern "C" NiPSysModifier* NiPSysModifier_ctor_a12b0(NiPSysModifier* self);  // 140fa12b0
 extern "C" void NiPSysBoundUpdateModifier_SetUpdateSkip(NiPSysBoundUpdateModifier* self, short n);  // 140fa8f20
 namespace {
-
-struct TagScope {
-    unsigned old;
-    __forceinline TagScope(unsigned tag) : old(tls_memContext) {
-        tls_memContext = tag;
-    }
-    __forceinline ~TagScope() {
-        tls_memContext = old;
-    }
-};
 
 struct NiPSysBoundUpdateModifier_140fa7c80 {
     void* vftable;
@@ -55,7 +45,7 @@ struct NiPSysBoundUpdateModifier_140fa7c80 {
 NiObject* NiPSysBoundUpdateModifier::CreateClone(void* cloneArg__p /* src: GUESS (low) */) {
     SKD_FN(140fa7c80);
     NiCloningProcess* cloneArg = (NiCloningProcess*)cloneArg__p;
-    TagScope scope(0x42);
+    AutoMemContext scope(MC_GB_PARTICLES);
     NiPSysBoundUpdateModifier_140fa7c80* clone = new NiPSysBoundUpdateModifier_140fa7c80();  // src: GUESS (high)
     this->CopyMembers((NiPSysModifier*)clone, cloneArg);  // src: GUESS (low)
     NiPSysBoundUpdateModifier_SetUpdateSkip((NiPSysBoundUpdateModifier*)clone, this->updateSkip);  // src: GUESS (low)

@@ -1,4 +1,6 @@
 // name: UIMessageQueue::PostMessageType3  // src: GUESS (confidence: low) (Wrapper sends fixed type 3 via AddMessage under a TLS tag scope; purpose of type 3 unknown)
+#include "mem_context.h"
+#include "mem_context.h"
 #include "types/UIMessageQueue.h"
 #include <intrin.h>
 #include "types/InterfaceStrings.h"
@@ -9,17 +11,8 @@ extern "C" unsigned DAT_14369a278;
 extern "C" UIMessageQueue* DAT_1421a05c0;
 extern "C" InterfaceStrings* DAT_1421a05c8;  // class: InterfaceStrings (src: COMMONLIB InterfaceStrings::Singleton; layout checked against the original constructor)
 
-namespace {
-struct TagScope {
-    unsigned* p;
-    unsigned old;
-    TagScope(unsigned* q, unsigned v) : p(q), old(*q) { *q = v; }
-    ~TagScope() { *p = old; }
-};
-}
-
 extern "C" void sub_140985120() {
-    unsigned* tag = (unsigned*)((char*)*((char**)__readgsqword(0x58) + g_tls_index) + 0x768);  // src: GUESS (medium)
-    TagScope g(tag, 0x46);  // src: GUESS (medium)
+    unsigned* tag = &tls_memContext;  // src: GUESS (medium)
+    AutoMemContext g(MC_UI_SYSTEM);  // src: GUESS (medium)
     g_pUIMessageQueue->AddMessage(&g_pInterfaceStrings->titleSequenceMenu, 3, nullptr);
 }

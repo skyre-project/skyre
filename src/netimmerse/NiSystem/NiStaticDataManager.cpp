@@ -1,5 +1,6 @@
 // NiStaticDataManager: the methods of the class, one per function of the original (docs/code-layout.md).
 // Layout: types/NiStaticDataManager.h
+#include "mem_context.h"
 #include "types/NiStaticDataManager.h"
 #include "types/MemoryManager.h"
 #include <windows.h>
@@ -42,7 +43,7 @@ extern "C" void (*DAT_143281338)();
 // static
 void* NiStaticDataManager::Init(void* pkOptions /* name src: FO4_PDB */) {
     SKD_FN(140eaea80);
-    TagScope tag((int*)((char*)*((char**)__readgsqword(0x58) + g_tls_index) + 0x768));
+    TagScope tag((int*)&tls_memContext);
     unsigned int callIndex = 0;  // src: GUESS (medium)
     if (pkOptions) {
         if (NiStaticDataManager_ms_pkInitOptions)

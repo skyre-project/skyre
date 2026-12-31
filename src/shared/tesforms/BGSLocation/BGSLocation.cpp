@@ -1,5 +1,6 @@
 // BGSLocation: the methods of the class, one per function of the original (docs/code-layout.md).
 // Layout: types/BGSLocation.h
+#include "mem_context.h"
 #include "types/BGSKeywordForm.h"
 #include "types/BSMusicManager.h"
 #include "ref_release.h"
@@ -347,7 +348,6 @@ struct BGSLocation_1402980f0 : BaseTESForm, BaseTESFullName, BaseBGSKeywordForm 
     }
 };
 }
-extern "C" __declspec(thread) unsigned tls_memContext;
 extern "C" char DAT_14207b6f0[];
 extern "C" char DAT_14207b6c0[];
 extern "C" char vtbl_1417e16e8[];
@@ -481,19 +481,6 @@ extern "C" unsigned* CreateRefHandle(unsigned* outHandle, long long refr);  // 1
 extern "C" void BGSKeywordForm_InitComponent(void* rcx, void* rdx);  // 1401d89d0
 extern "C" void* TESObjectREFR_GetLocationRefType(char* a);  // 140301f50
 namespace {
-struct TagScope {
-    unsigned int* ptr;
-    unsigned int oldVal;
-    __forceinline TagScope(unsigned int tag) {
-        unsigned int* p = &tls_memContext;
-        ptr = p;
-        oldVal = *p;
-        *p = tag;
-    }
-    __forceinline ~TagScope() {
-        *ptr = oldVal;
-    }
-};
 
 struct RefGuard {
     char* p;
@@ -534,15 +521,6 @@ extern "C" void sub_14029cef0(void* arr, unsigned idx, unsigned count);
 extern "C" bool BSTArrayHeapAllocator_Allocate(void** arr, unsigned want, int elemSize);  // 140ce0cd0
 extern "C" bool BSTArrayHeapAllocator_Reallocate(void** arr, unsigned want, unsigned front, unsigned gap, unsigned tail, unsigned elemSz);  // 140ce0d50
 namespace {
-struct TagScope_14029b960 {
-    unsigned old;
-    __forceinline TagScope_14029b960(unsigned tag) : old(tls_memContext) {
-        tls_memContext = tag;
-    }
-    __forceinline ~TagScope_14029b960() {
-        tls_memContext = old;
-    }
-};
 
 struct Elem10 {
     void* ptr;
@@ -596,16 +574,6 @@ struct IAllocatorFunctor_14029a750 {
     void* alloc;
 };
 namespace {
-struct TagScope_14029a750 {
-    unsigned old;
-    __forceinline TagScope_14029a750(unsigned tag) {
-        old = tls_memContext;
-        tls_memContext = tag;
-    }
-    __forceinline ~TagScope_14029a750() {
-        tls_memContext = old;
-    }
-};
 
 struct Elem {
     void* key;
@@ -788,15 +756,6 @@ extern "C" unsigned int DAT_14207b728;
 extern "C" unsigned int DAT_14207b72c;
 extern "C" char* DAT_14207b740;
 namespace {
-struct TagScope_14029b780 {
-    unsigned old;
-    __forceinline TagScope_14029b780(unsigned tag) : old(tls_memContext) {
-        tls_memContext = tag;
-    }
-    __forceinline ~TagScope_14029b780() {
-        tls_memContext = old;
-    }
-};
 
 struct LockScope {
     char* lock;
@@ -811,15 +770,6 @@ struct LockScope {
 extern "C" void TESForm_Revert(TESForm*);  // 1401e5850
 // 140ce0ed0
 namespace {
-struct TagScope_14029bb50 {
-    unsigned old;
-    __forceinline TagScope_14029bb50(unsigned tag) : old(tls_memContext) {
-        tls_memContext = tag;
-    }
-    __forceinline ~TagScope_14029bb50() {
-        tls_memContext = old;
-    }
-};
 
 __forceinline bool TestBit30(unsigned v) {
     return ((v >> 30) & 1) != 0;
@@ -859,13 +809,10 @@ char* BGSLocation::Construct() {
 // 0x18-byte records at +0x70) and ACUN/LCUN/RCUN (array of 0x18-byte records at +0x88).
 bool BGSLocation::Load(TESFile* mod) {
     SKD_FN(1402984e0);
-    unsigned* tagp = &tls_memContext;
-    unsigned savedTag = *tagp;
-    *tagp = 0x6B;
+    AutoMemContext contextScope(MC_GAME_WORLD);
     char result;
     if (mod->GetTESForm() != 0x68) {
         result = 0;
-        *tagp = savedTag;
         return result;
     }
     if (this->formFlags & 8) {
@@ -911,15 +858,14 @@ bool BGSLocation::Load(TESFile* mod) {
             TESFullName_LoadFullNameChunk(this ? (char*)&static_cast<TESFullName&>(*this) : 0, (char*)mod);
             break;
         case 0x44494445: {  // EDID
-            unsigned* p = &tls_memContext;
-            unsigned prevTag = *p;
-            *p = 0x65;
-            unsigned long long buf;
-            MemoryManager_AutoScrapBuffer_ctor(&buf, mod->actualChunkSize, 8);
-            mod->ReadData((void*)buf, 0x200);
-            this->SetFormEditorID((const char*)buf);
-            MemoryManager_AutoScrapBuffer_dtor(&buf);
-            *p = prevTag;
+            {
+                AutoMemContext tag(MC_GAME_FORMS);
+                unsigned long long buf;
+                MemoryManager_AutoScrapBuffer_ctor(&buf, mod->actualChunkSize, 8);
+                mod->ReadData((void*)buf, 0x200);
+                this->SetFormEditorID((const char*)buf);
+                MemoryManager_AutoScrapBuffer_dtor(&buf);
+            }
             break;
         }
         case 0x444E424F:  // OBND
@@ -1213,7 +1159,6 @@ bool BGSLocation::Load(TESFile* mod) {
             break;
         t = mod->GetCurrentSubRecordType();
     }
-    *tagp = savedTag;
     return 1;
 }
 
@@ -1287,7 +1232,7 @@ __forceinline bool MayHoldRole(const clib::SpecialRefData& entry) {
 // locals: src: GUESS (confidence: high) (named from their use)
 void BGSLocation::InitItemImpl() {
     SKD_FN(1402996b0);
-    TagScope tag(0x6B);
+    AutoMemContext tag(MC_GAME_WORLD);
     const unsigned int kInitialized = 1 << 3, kDeleted = 1 << 5;  // src: COMMONLIB (TESForm::RecordFlags)
     if (this->formFlags & kInitialized) return;
 
@@ -1524,7 +1469,7 @@ void BGSLocation::SaveGame(BGSSaveFormBuffer* saveBuffer /* src: GUESS (high) */
 void BGSLocation::LoadGame(BGSLoadFormBuffer* apLoadGameBuffer /* name src: FO4_PDB */) {
     SKD_FN(14029b960);
     BGSLocation* const self_ = this;
-    TagScope_14029b960 tag(0x6B);
+    AutoMemContext tag(MC_GAME_WORLD);
     this->TESForm::LoadGame(apLoadGameBuffer);
     if ((*(int*)&apLoadGameBuffer->changeFlags) < 0) {
         apLoadGameBuffer->LoadDataEndian(&this->cleared, 1);
@@ -1657,7 +1602,7 @@ void BGSLocation::AppendUniqueNPCRecords(Struct_1403dd210* ctx /* src: GUESS (lo
 void BGSLocation::SetKeywordData(BGSKeyword* key /* src: GUESS (high) */, float value /* src: GUESS (high) */) {
     SKD_FN(14029a750);
     TESForm* self = this;
-    TagScope_14029a750 tag(0x6B);  // src: GUESS (medium)
+    AutoMemContext tag(MC_GAME_WORLD);  // src: GUESS (medium)
     Elem* found = nullptr;  // src: GUESS (high)
     Arr* arr = (Arr*)&((BGSLocation*)self)->keywordData;  // src: GUESS (medium)
     unsigned count = arr->size;  // src: GUESS (medium)
@@ -1997,9 +1942,8 @@ void BGSLocation::SetRefMetaData(int key /* src: GUESS (medium) */, long long va
 // static
 void BGSLocation::SetPluginLocData(unsigned* key /* src: GUESS (medium) */, int flag /* src: GUESS (medium) */) {
     SKD_FN(14029b390);
-    unsigned* tagSlot = &tls_memContext;  // src: GUESS (medium)
-    unsigned savedTag = *tagSlot;  // src: GUESS (medium)
-    *tagSlot = 0x6b;
+    unsigned savedTag = tls_memContext;  // src: GUESS (medium)
+    tls_memContext = MC_GAME_WORLD;
     int flagCopy = flag;  // src: GUESS (low)
     char scratchByte;  // src: GUESS (low)
     if (flag != 0) {
@@ -2040,7 +1984,7 @@ void BGSLocation::SetPluginLocData(unsigned* key /* src: GUESS (medium) */, int 
         }
     }
 done:
-    *tagSlot = savedTag;
+    tls_memContext = savedTag;
 }
 
 // sub_14029b780  name: BGSLocation::KillSDM  // src: FO4_PDB (?KillSDM@BGSLocation@@SAXXZ, matched within its source file (tools: small pool), confidence: medium: score 11.0, gap 6.2)
@@ -2048,7 +1992,7 @@ done:
 // static
 void BGSLocation::KillSDM() {
     SKD_FN(14029b780);
-    TagScope_14029b780 tag(0x6b);
+    AutoMemContext tag(MC_GAME_WORLD);
     LockScope lock(MetaMapLock);
 
     Struct_14029b780_p* p = (Struct_14029b780_p*)g_BGSLocation_ptr;
@@ -2079,7 +2023,7 @@ void BGSLocation::KillSDM() {
 // sub_14029bb50: form/object post-load cleanup with TLS alloc tag 0x6B
 void BGSLocation::Revert_14029bb50(const BGSLoadFormBuffer* loadBuffer /* src: GUESS (high) */) {
     SKD_FN(14029bb50);
-    TagScope_14029bb50 scope(0x6B);
+    AutoMemContext scope(MC_GAME_WORLD);
     TESForm_Revert(this);
     if ((const int)loadBuffer->oldChangeFlags < 0) {
         *(uint16_t*)&this->cleared = 0;

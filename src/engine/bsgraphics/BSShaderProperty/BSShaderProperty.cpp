@@ -1,5 +1,6 @@
 // BSShaderProperty: the methods of the class, one per function of the original (docs/code-layout.md).
 // Layout: types/BSShaderProperty.h
+#include "mem_context.h"
 #include "types/MemoryManager.h"
 #include "types/NiRefObject.h"
 #include "types/BSRenderPass.h"
@@ -140,18 +141,6 @@ __forceinline void freeList(char* owner /* src: GUESS (high) */, unsigned off /*
 }
 extern "C" long long DAT_143698b60;
 extern "C" long long BSShaderProperty_RenderPassArray_Add(long long* self, BSShader* a2, BSShaderProperty* a3, BSGeometry* a4, int a5, char a6, long long extraArg0, long long extraArg1, long long extraArg2, long long extraArg3);  // 1414e78e0
-namespace {
-struct TagScope_1414e7dd0 {
-    unsigned* slot;  // src: GUESS (medium)
-    unsigned old;    // src: GUESS (medium)
-    __forceinline TagScope_1414e7dd0(unsigned tag) : slot(&tls_memContext), old(*slot) {
-        *slot = tag;
-    }
-    __forceinline ~TagScope_1414e7dd0() {
-        *slot = old;
-    }
-};
-}
 // sub_141533280: adds object a2 to the heap array at a1+0x150 (ref-counted), allocating or freeing its 0x270-byte
 // extra block depending on the flag at a1+0xD0, and caches the single entry's pointer at a1+0x190 when its type
 // field is 3 or 4.
@@ -354,7 +343,7 @@ void* BSShaderProperty::DestroyMembers() {
 // sub_1414e7dd0: lazily initializes and updates the entry at self + 0x50 under TLS alloc tag 0x1E.
 long long* BSShaderProperty::GetSilhouetteRenderPass(long long payload /* src: GUESS (low) */) {
     SKD_FN(1414e7dd0);
-    TagScope_1414e7dd0 scope(0x1E);  // src: GUESS (medium) (RAII guard that restores the TLS tag on exit)
+    AutoMemContext scope(MC_RENDER_PROPERTY);  // src: GUESS (medium) (RAII guard that restores the TLS tag on exit)
     // vtable slot 0x1E8 returns a flag word; nonzero means the entry needs updating
     int flags = this->DetermineUtilityShaderDecl();  // src: GUESS (medium)
     if (flags) {

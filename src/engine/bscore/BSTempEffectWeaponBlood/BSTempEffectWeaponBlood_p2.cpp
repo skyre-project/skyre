@@ -125,7 +125,7 @@ struct Eff {
 // static
 BSTempEffectWeaponBlood* BSTempEffectWeaponBlood::GetEffectForWeapon(BSFadeNode* self /* src: GUESS (high) */) {
     SKD_FN(1404b5b30);
-    TagScope tag(0x5f);  // src: GUESS (medium) alloc-tag scope for this lookup
+    AutoMemContext tag(MC_GAME_EFFECTS);  // src: GUESS (medium) alloc-tag scope for this lookup
     RefHold h;  // src: GUESS (medium) holds the returned effect reference
     unsigned hash;  // src: GUESS (medium)
     BSCRC32_CRC_8Bytes(&hash, self);

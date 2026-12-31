@@ -5,6 +5,7 @@
 // its kind/id (+0x14 of a4) differs; without a4, always build a fresh helper
 // from a3 and the record's data. Finally pokes owner->parent with 0x8000000
 // when the global flags allow it.
+#include "mem_context.h"
 #include "types/ExtraDataList.h"
 #include "types/MemoryManager.h"
 #include "types/BaseExtraList.h"
@@ -55,25 +56,11 @@ extern "C" void ContainerItemExtra_AddToExtraDataList(void*, ExtraDataList*, TES
 extern "C" Main* DAT_143230530;  // class: Main (te: singleton (methods retail calls on it + heap scan))
 extern "C" BGSSaveLoadGame* DAT_143223e18;  // class: BGSSaveLoadGame (te: EVID1: alloc 0x348 + ctor 0x140615280 stored here; COMMONLIB BGSSaveLoadGame::GetSingleton, sizeof 0x348)
 
-namespace {
-extern "C" __declspec(thread) unsigned tls_memContext;
-struct TagScope {
-    unsigned* slot;
-    unsigned old;
-    TagScope(unsigned t) {
-        slot = &tls_memContext;
-        old = *slot;
-        *slot = t;
-    }
-    ~TagScope() { *slot = old; }
-};
-}
-
 extern "C" void sub_14023c0b0(InventoryChanges* self /* src: GUESS (high) */, Struct_14023c0b0_recordList* recordList /* src: GUESS (medium) */, unsigned flagValue /* src: GUESS (low) */, TESForm* srcForm /* src: GUESS (medium) */) {
     if (recordList->entryCount == 0)
         return;
 
-    TagScope tag(0x62);
+    AutoMemContext tag(MC_GAME_INVENTORY);
     unsigned idx = 0;  // src: GUESS (medium)
     if (recordList->entryCount != 0) {
         do {

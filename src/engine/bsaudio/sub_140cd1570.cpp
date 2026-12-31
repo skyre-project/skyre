@@ -1,5 +1,6 @@
 // name: BSAudioManager::QueueKeyedMessages  // src: GUESS (confidence: low) (walks a key table, composes 0x13 message per matching key, queues a 0x1D node via AppendNodeToList)
 // sub_140cd1570: scatter-table visitor dispatching 0x13/0x1D audio messages for matching keys
+#include "mem_context.h"
 #include "array_element.h"
 #include "types/NiRefObject.h"
 #include "types/_nested.h"
@@ -44,7 +45,6 @@ extern "C" volatile long DAT_14327395c;
 extern "C" float DAT_14331c458;
 extern "C" float DAT_14331c45c;
 extern "C" float DAT_14331c460;
-extern "C" __declspec(thread) unsigned tls_memContext;
 
 namespace {
 
@@ -97,16 +97,6 @@ struct SpinLockGuard {
     }
     __forceinline ~SpinLockGuard() {
         lock->Unlock();
-    }
-};
-
-struct TagScope {
-    unsigned old;
-    __forceinline TagScope(unsigned tag) : old(tls_memContext) {
-        tls_memContext = tag;
-    }
-    __forceinline ~TagScope() {
-        tls_memContext = old;
     }
 };
 
@@ -164,7 +154,7 @@ extern "C" int sub_140cd1570(clib::BSTScatterTableBody* table /* src: GUESS (med
                 SpinLockGuard outerLock(lock);  // src: GUESS (low)
                 PoolNode* node;  // src: GUESS (medium)
                 {
-                    TagScope tag(0x2B);  // src: GUESS (low)
+                    AutoMemContext tag(MC_AUDIO_SYSTEM);  // src: GUESS (low)
                     SpinLockGuard innerLock(lock);  // src: GUESS (low)
                     node = (PoolNode*)SoundMessageStack_Pop(mgr->freeMessages);
                 }

@@ -1,5 +1,6 @@
 // name: BSScript::Internal::TwoLevelTable::Insert  // src: GUESS (confidence: low) (two-level locked hash insert keyed by tableKey then subKey, creating outer node on miss)
 // Inserts an entry (valueA, valueB) keyed by (tableKey, subKey) into a two-level locked hash table at self+0xE0.
+#include "mem_context.h"
 #include "types/MemoryManager.h"
 #include <windows.h>
 #include <intrin.h>
@@ -47,7 +48,6 @@ struct Struct_1409b51f0_p {
 static_assert(sizeof(Struct_1409b51f0_p) == 0x18, "Struct_1409b51f0_p layout");
 }
 
-extern "C" __declspec(thread) unsigned tls_memContext;
 extern "C" char DAT_1420bc9fc[];
 
 extern "C" void BSRecursiveLock_Lock(unsigned* lock, unsigned spins);  // 1401b4d80
@@ -174,9 +174,7 @@ struct InnerPtr {
 }  // namespace
 
 extern "C" void sub_1409b51f0(Struct_1409b51f0_self* self, int tableKey /* src: GUESS (medium) */, unsigned subKey /* src: GUESS (medium) */, void* const* valueA /* src: GUESS (medium) */, void* const* valueB /* src: GUESS (medium) */) {
-    unsigned* tlsSlot = &tls_memContext;  // src: GUESS (high) thread-local tag slot
-    unsigned oldTag1 = *tlsSlot;  // src: GUESS (high) saved tag to restore on exit
-    *tlsSlot = 0x18;
+    AutoMemContext contextScope(MC_VM_BINDING);
 
     {
         SpinLockGuard lockGuard((unsigned*)&self->lock);  // src: GUESS (high) RAII lock on self+0x110
@@ -184,8 +182,7 @@ extern "C" void sub_1409b51f0(Struct_1409b51f0_self* self, int tableKey /* src: 
         int key = tableKey;  // src: GUESS (medium) lookup key copy
 
         if (!BSTHashMap_Lookup_b7790((char*)&self->outerMap, &key, (volatile long**)&outer.p) || !outer.p) {
-            unsigned oldTag2 = *tlsSlot;  // src: GUESS (high) saved tag for the inner allocation
-            *tlsSlot = 0x18;
+            AutoMemContext tag(MC_VM_BINDING);
 
             OuterNode* created = new OuterNode();  // src: GUESS (medium) freshly allocated outer node
             if (created) {
@@ -210,12 +207,10 @@ extern "C" void sub_1409b51f0(Struct_1409b51f0_self* self, int tableKey /* src: 
 
             char dummy;  // src: GUESS (low) unused out-parameter
             BSTScatterTable_Insert_b68a0((char*)&self->outerTable, &key, (volatile long**)&outer.p, &dummy);
-            *tlsSlot = oldTag2;
         }
 
         InnerPtr inner(new InnerNode(valueA, valueB));  // src: GUESS (high) owning ref to new inner node
         BSScatterTable_Insert_b64f0((char*)((Struct_1409b51f0_p*)outer.p)->innerMap, &subKey, (volatile long**)&inner.p);
     }
 
-    *tlsSlot = oldTag1;
 }

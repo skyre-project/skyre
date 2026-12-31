@@ -1,5 +1,6 @@
 // TESObjectSTAT: the methods of the class, one per function of the original (docs/code-layout.md).
 // Layout: types/TESObjectSTAT.h
+#include "mem_context.h"
 #include "types/TESObjectSTAT.h"
 #include "types/TESBoundObject.h"
 #include "types/TESForm.h"
@@ -149,15 +150,14 @@ bool TESObjectSTAT::Load(TESFile* mod) {
                 ((TESForm*)this)->LoadVMData(mod);
                 break;
             case 0x44494445: {  // EDID
-                unsigned* allocTagSlot = &tls_memContext;  // src: GUESS (medium) (thread-local alloc tag slot)
-                unsigned oldAllocTag = *allocTagSlot;  // src: GUESS (medium) (saved alloc tag, restored after)
-                *allocTagSlot = 0x65;
                 {
-                    Scrap scrap(mod->actualChunkSize);  // src: GUESS (medium) (temporary edid buffer)
-                    mod->ReadData(scrap.p, 0x200);
-                    this->SetFormEditorID((const char*)(scrap.p));
+                    AutoMemContext tag(MC_GAME_FORMS);
+                    {
+                        Scrap scrap(mod->actualChunkSize);  // src: GUESS (medium) (temporary edid buffer)
+                        mod->ReadData(scrap.p, 0x200);
+                        this->SetFormEditorID((const char*)(scrap.p));
+                    }
                 }
-                *allocTagSlot = oldAllocTag;
                 break;
             }
             case 0x444e424f:  // OBND

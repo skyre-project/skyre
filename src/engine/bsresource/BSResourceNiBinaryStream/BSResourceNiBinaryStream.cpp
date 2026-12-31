@@ -1,9 +1,10 @@
 // BSResourceNiBinaryStream: the methods of the class, one per function of the original (docs/code-layout.md).
 // Layout: types/BSResourceNiBinaryStream.h
+#include "mem_context.h"
+#include "mem_context.h"
 #include "types/BSResource__Stream.h"
 #include "types/NiBinaryStream.h"
 #include "types/BSResource__StreamBase.h"
-#include "tls_block.h"  // ModuleTlsBlock: typing view of the module TLS block
 #include "types/Struct_1404271e0.h"
 #include "types/BSResourceStreamInfo.h"
 #include "types/Struct_140f012f0.h"
@@ -184,7 +185,6 @@ struct Strm : Base {
 typedef long long (*VF)(void* self);
 extern "C" long long BSResource_ReadBuffer_Allocate(unsigned long long);  // 140edb9b0
 extern "C" long long MemoryManager_Allocate_21170(unsigned long long);  // 140121170
-extern "C" long _tls_index;
 extern "C" void BSResource_StreamBuffer_LockAtRead(long long rec, BSResourceStreamInfo* out, void* out2, long long pos);  // 140f01c20
 extern "C" void operator_delete_sized(void*, unsigned long long);  // 1415a743c
 typedef unsigned long long (*SeekFn)(void* stream, long long n, int whence, unsigned long long* pos);
@@ -458,10 +458,9 @@ long long* BSResourceNiBinaryStream::Construct_140f012f0(Struct_1404271e0* strea
     *(long long*)&this->streamPos = 0;
 
     // per-thread TLS block; field at +0x768 is saved and restored around this ctor
-    ModuleTlsBlock* tls = (ModuleTlsBlock*)*(char**)(__readgsqword(0x58) + (unsigned long long)(unsigned long)_tls_index * 8);  // src: GUESS (low)
-    unsigned* tlsFlags = &tls->memContext;  // src: GUESS (low)
+    unsigned* tlsFlags = &tls_memContext;  // src: GUESS (low)
     unsigned savedTlsFlags = *tlsFlags;  // src: GUESS (low)
-    *tlsFlags = 10;
+    *tlsFlags = MC_FILE_BUFFER;
 
     Struct_140f012f0_plVar6* bufferBlock = (Struct_140f012f0_plVar6*)stream->stream;
     if (buffered == '\0') {

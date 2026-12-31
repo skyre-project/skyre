@@ -178,7 +178,7 @@ struct KeyPtr_140be75d0 {
 void* AnimationFileManagerSingleton::RequestAnimationSet(int ctorFlags /* src: GUESS (low) */, Struct_140be7410* src /* src: GUESS (medium) */, int key /* src: GUESS (medium) */, IAnimationSetCallbackFunctor* b /* src: GUESS (low) */, void* c__p, bool limited /* src: GUESS (medium) */) {
     SKD_FN(140be7410);
     Opaque_140be7410_c* c /* src: GUESS (low) */ = (Opaque_140be7410_c*)c__p;
-    TagScope tag(0x3a);  // src: GUESS (medium)
+    AutoMemContext tag(MC_HAVOK_BEHAVIOR);  // src: GUESS (medium)
     SP sp;  // src: GUESS (medium)
     if (src->count > 0) {
         BSAnimationSetRequest* rawMem = (BSAnimationSetRequest*)mmAlloc(0x68);  // src: GUESS (high)
@@ -204,7 +204,7 @@ void* AnimationFileManagerSingleton::RequestAnimationSet(int id /* src: GUESS (m
     Struct_140be75d0_src* src /* src: GUESS (medium) */ = (Struct_140be75d0_src*)src__p;
     Opaque_140be75d0_fn* fn /* src: GUESS (medium) */ = (Opaque_140be75d0_fn*)fn__p;
     Opaque_140be75d0_ctx1* ctx1 /* src: GUESS (low) */ = (Opaque_140be75d0_ctx1*)ctx1__p;
-    TagScope tag(0x3a);
+    AutoMemContext tag(MC_HAVOK_BEHAVIOR);
     SP_140be75d0 sp;  // src: GUESS (medium) (returned entry)
     if (src->count > 0 && fn) {
         sp = (Obj_140be75d0*)new Entry(id, (char*)src, (void*)fn, (void*)ctx0, (void*)ctx1, limited && src->count <= uiMaxPermanentSetSize_Animation);

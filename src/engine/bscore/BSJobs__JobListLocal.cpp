@@ -1,5 +1,6 @@
 // BSJobs__JobListLocal: the methods of the class, one per function of the original (docs/code-layout.md).
 // Layout: types/BSJobs__JobListLocal.h
+#include "mem_context.h"
 #include "types/BSJobs__JobListLocal.h"
 #include "types/Struct_140ebbe30.h"
 #include "stored_function.h"
@@ -63,24 +64,13 @@ struct Struct_140ebbc60_self_unk18 {
 };
 static_assert(sizeof(Struct_140ebbc60_self_unk18) == 0x10, "Struct_140ebbc60_self_unk18 layout");
 }
-namespace {
-}
 extern "C" char vtbl_1417e16e8[];
 extern "C" char DAT_143301880[];
 extern "C" char DAT_143301884[];
 extern "C" void EmptyFunction_bdea0();  // 140ebdea0
 extern "C" unsigned int BSTArrayBase_AddUninitialized(void* sizePtr, void* functor, unsigned int capacity, unsigned int elemSize);  // 140ce0a20
-extern "C" __declspec(thread) unsigned tls_memContext;
 // module TLS +0x768
 namespace {
-struct TagScope {
-    unsigned old;
-    __forceinline TagScope(unsigned v) {
-        old = tls_memContext;
-        tls_memContext = v;
-    }
-    __forceinline ~TagScope() { tls_memContext = old; }
-};
 struct Functor {
     void* vt;
     void* arr;
@@ -98,8 +88,6 @@ static_assert(sizeof(Struct_140ebc170_unk00_el) == 0x10, "Struct_140ebc170_unk00
 extern "C" char DAT_143301888[];
 // Opaque_140ebac00_arg9: an object the code only passes on; src: SHAPE (class not known)
 struct Opaque_140ebac00_arg9;
-namespace {
-}
 extern "C" char vtbl_1417e1408[];
 extern "C" unsigned DAT_14330188c;
 extern "C" char* BSTArrayHeapAllocator_ctor(void*);  // 140ce0cb0
@@ -197,7 +185,7 @@ extern "C" char DAT_1420ceab0;
 void BSJobs__JobListLocal::InsertSyncPoint(int mode) {
     SKD_FN(140ebbc60);
     BSJobs__JobListLocal* self = this;
-    TagScope allocTag(0x59);  // src: GUESS (medium) scoped alloc tag for the array growth
+    AutoMemContext allocTag(MC_GAME_SYSTEM);  // src: GUESS (medium) scoped alloc tag for the array growth
     int modeOff = mode - 1;  // src: GUESS (medium) zero-based mode index
     if (modeOff) {
         if (modeOff == 1) {
@@ -457,29 +445,28 @@ void BSJobs__JobListLocal::Kick(void* sibling__p, char wait /* src: GUESS (mediu
     if (!self->unkCC) wait = 1;
     self->statusFlags &= ~2u;
     if (self->jobCount) {
-        unsigned* tlsSlot = &tls_memContext;  // src: GUESS (high)
-        unsigned savedTag = *tlsSlot;  // src: GUESS (high)
-        *tlsSlot = 0x59;
-        if (!((self->statusFlags >> 3) & 1)) {
-            unsigned queued = self->jobCount;  // src: GUESS (medium)
-            char* offsets = (char*)&self->signalCounts;  // src: GUESS (medium)
-            {
-                Functor_140ebbe30 offsetFunctor(vtbl_1417e16e8, offsets);  // src: GUESS (low)
-                unsigned index = BSTArrayBase_AddUninitialized(&self->unk28, &offsetFunctor, self->unk20, 8);  // src: GUESS (medium)
-                if (index != 0xFFFFFFFFu) ((unsigned long long*)(*(char**)offsets))[index] = 0;
-                ((unsigned long long*)(*(char**)offsets))[index] = (unsigned)(queued - self->unkC4);
+        {
+            AutoMemContext tag(MC_GAME_SYSTEM);
+            if (!((self->statusFlags >> 3) & 1)) {
+                unsigned queued = self->jobCount;  // src: GUESS (medium)
+                char* offsets = (char*)&self->signalCounts;  // src: GUESS (medium)
+                {
+                    Functor_140ebbe30 offsetFunctor(vtbl_1417e16e8, offsets);  // src: GUESS (low)
+                    unsigned index = BSTArrayBase_AddUninitialized(&self->unk28, &offsetFunctor, self->unk20, 8);  // src: GUESS (medium)
+                    if (index != 0xFFFFFFFFu) ((unsigned long long*)(*(char**)offsets))[index] = 0;
+                    ((unsigned long long*)(*(char**)offsets))[index] = (unsigned)(queued - self->unkC4);
+                }
+                if ((self->statusFlags >> 4) & 1) ((bool (*)(void* src, void* dst))BSTArray_Assign_bcb40)(offsets, &self->unk30[0]);
+                {
+                    Functor_140ebbe30 markerFunctor(vtbl_1417e16e8, (char*)self);  // src: GUESS (low)
+                    unsigned markerIndex = BSTArrayBase_AddUninitialized(&self->jobCount, &markerFunctor, self->unk08, 0x10);  // src: GUESS (medium)
+                    Struct_140ebbe30_marker* marker = &((Struct_140ebbe30_marker*)self->jobs)[(unsigned long long)markerIndex];  // src: GUESS (medium)
+                    marker->jobFunction = (void*)EmptyFunction_bdea0;
+                    marker->jobArgument = BSJobs_JobListLocal_JOB_LIST_DONE;
+                }
+                self->statusFlags |= 8;
             }
-            if ((self->statusFlags >> 4) & 1) ((bool (*)(void* src, void* dst))BSTArray_Assign_bcb40)(offsets, &self->unk30[0]);
-            {
-                Functor_140ebbe30 markerFunctor(vtbl_1417e16e8, (char*)self);  // src: GUESS (low)
-                unsigned markerIndex = BSTArrayBase_AddUninitialized(&self->jobCount, &markerFunctor, self->unk08, 0x10);  // src: GUESS (medium)
-                Struct_140ebbe30_marker* marker = &((Struct_140ebbe30_marker*)self->jobs)[(unsigned long long)markerIndex];  // src: GUESS (medium)
-                marker->jobFunction = (void*)EmptyFunction_bdea0;
-                marker->jobArgument = BSJobs_JobListLocal_JOB_LIST_DONE;
-            }
-            self->statusFlags |= 8;
         }
-        *tlsSlot = savedTag;
         if (sibling)
             *(void**)&self->unkA8 = &((unsigned long long*)sibling)[sibling->ringIndex + 0xE];
         else

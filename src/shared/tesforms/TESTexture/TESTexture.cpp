@@ -1,5 +1,6 @@
 // TESTexture: the methods of the class, one per function of the original (docs/code-layout.md).
 // Layout: types/TESTexture.h
+#include "mem_context.h"
 #include "types/Struct_1401f2c80.h"
 #include "types/TESTexture.h"
 #include "mem_tag_field_vcall.h"
@@ -91,14 +92,6 @@ extern "C" void* RTDynamicCast_a97da(void* obj, long zero, void* from, void* to,
 extern "C" char DAT_1420db9a8[];
 extern "C" char DAT_1420dbb60[];
 // module TLS +0x768
-namespace {
-struct TagScope_1401f2b30 {
-    unsigned* slot;  // src: GUESS (high)
-    unsigned old;  // src: GUESS (high)
-    TagScope_1401f2b30(unsigned* s /* src: GUESS (high) */, unsigned v /* src: GUESS (high) */) : slot(s), old(*s) { *s = v; }
-    ~TagScope_1401f2b30() { *slot = old; }
-};
-}
 struct BSStr;
 extern "C" __declspec(dllimport) int strcpy_s(char*, unsigned long long, const char*);
 extern "C" void* crt_strrchr_a97fe(const char*, int);  // 1415a97fe
@@ -111,15 +104,6 @@ extern "C" void BSFixedString_Release(void* str);  // 140eb1100
 extern "C" void operator_delete_sized(void* block, unsigned long long size);  // 1415a743c
 typedef unsigned long long u64;
 extern "C" unsigned long long* BSFixedString_write(void* self, const char* str) throw(...);  // 140eb1120
-namespace {
-
-struct TagScope_1401f3420 {
-    unsigned* slot;
-    unsigned old;
-    TagScope_1401f3420(unsigned v) : slot(&tls_memContext), old(*slot) { *slot = v; }
-    ~TagScope_1401f3420() { *slot = old; }
-};
-}
 namespace {
 // Struct_1401f3240_castResult: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_1401f3240_castResult {
@@ -153,12 +137,12 @@ struct Opaque_1401f3090_Source;
 // sub_1401f2950  name: TESTexture::TESTexture  // src: FO4_PDB (TESTexture::TESTexture, confidence: medium; stands at the same place in 5 paired functions; 3 neighbours of the same source file paired; size 3.77; callees same 0, other 2)
 // sub_1401f2950 -- TESTexture-style ctor: vptr = vtbl_1417fbf10; sub_1401f3330(this+8); then under alloc-tag scope 0x65
 // assign this+8 from retail's thread-safe static string DAT_1421a3cb0 (guard DAT_1421a3cb8, ctor sub_1401f3330, atexit sub_141741290)
-// with sub_140eb11e0. Compile: -EHs + TagScope.
+// with sub_140eb11e0. Compile: -EHs + AutoMemContext.
 TESTexture* TESTexture::Construct() {
     SKD_FN(1401f2950);
     *(void**)this = vtbl_1417fbf10;
     T_(BSFixedString_ctor_f3330(&this->textureName));
-    TagScope tag(0x65);  // src: GUESS (low) -- alloc-tag scope, value 0x65 from code
+    AutoMemContext tag(MC_GAME_FORMS);  // src: GUESS (low) -- alloc-tag scope, value 0x65 from code
     // thread-safe one-time init of the shared static string (CRT guard pattern)
     if (BSFixedString_QEmptyString_guard > _Init_thread_epoch) {
         crt_Init_thread_header(&BSFixedString_QEmptyString_guard);
@@ -176,7 +160,7 @@ TESTexture* TESTexture::Construct() {
 // Dynamic-cast rhs to TESTexture; if it succeeds, forward (self+8, texture+8) to sub_140eb11e0 under TLS tag 0x65.
 void TESTexture::CopyComponent(BaseFormComponent* rhs /* src: COMMONLIB (vtable slot 0x3 param a_rhs) */) {
     SKD_FN(1401f2b30);
-    TagScope_1401f2b30 tag(&tls_memContext, 0x65);
+    AutoMemContext tag(MC_GAME_FORMS);
     // Cast rhs to TESTexture via RTTI-style lookup; null means the type did not match.
     char** texture = (char**)RTDynamicCast_a97da(rhs, 0, BaseFormComponent_TypeDescriptor, TESTexture_TypeDescriptor, 0);  // src: GUESS (medium)
     if (texture)
@@ -218,21 +202,12 @@ TESTexture* TESTexture::DeletingDtor(unsigned int flags /* src: GUESS (high) */)
     return this;
 }
 
-namespace {
-// sets the thread's allocation tag for a scope
-struct AllocTagScope1401f3420 {
-    unsigned int previous;
-    explicit AllocTagScope1401f3420(unsigned int tag) : previous(tls_memContext) { tls_memContext = tag; }
-    ~AllocTagScope1401f3420() { tls_memContext = previous; }
-};
-}
-
 // sub_1401f3420  name: TESTexture::SetTextureName  // src: LE_MAP (matched by hand, confidence: medium: body, callers; TESTexture::SetTextureName: sets textureName of a TESTexture from a text; the Load functions call it)
 // sub_1401f3420: set TLS tag word to 0x65, call sub_140eb1120(a1+8, a2), restore tag.
 // body: MUDCRAB (leaves/ScopedMemberCall.cpp)
 void* TESTexture::SetTextureName(const char* str /* src: GUESS (medium) */) {
     SKD_FN(1401f3420);
-    AllocTagScope1401f3420 tag(0x65);
+    AutoMemContext tag(MC_GAME_FORMS);
     return BSFixedString_write(&this->textureName, str);
 }
 

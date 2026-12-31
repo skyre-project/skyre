@@ -1,5 +1,6 @@
 // name: `anonymous namespace'::ContainerEventArguments::operator()  // src: LE_MAP (by vtable slot, confidence: high: slot 0x1 of BSScript::IFunctionArguments; 5 of 5 other functions with a known name in this slot have it; the LE vtable of the class too)
 // sub_1409ee260: populates a 4-element variant array from an event struct
+#include "mem_context.h"
 #include <stdint.h>
 struct BSScript__Internal__VirtualMachine;
 struct TESBoundObject;
@@ -10,7 +11,6 @@ struct Variant {
     unsigned long long w1;
 };
 
-extern "C" __declspec(thread) unsigned tls_memContext;
 
 extern "C" bool BSTArray_T_SetSize(void* a, unsigned int n);  // 1409d5630
 extern "C" long long* BSScript_TypeTraits_TESForm_CreateVarFromValue(void* out, TESBoundObject* handle, BSScript__Internal__VirtualMachine* vm);  // 1409e9ba0
@@ -19,11 +19,6 @@ extern "C" void BSScript_Variable_Cleanup(void* v);  // 141491a00
 extern "C" void BSScript_Variable_Assign(void* dst, void* src);  // 141491b00
 
 namespace {
-struct TagScope {
-    unsigned old;
-    __forceinline TagScope(unsigned tag) : old(tls_memContext) { tls_memContext = tag; }
-    __forceinline ~TagScope() { tls_memContext = old; }
-};
 
 struct TempVar {
     Variant v;
@@ -60,7 +55,7 @@ struct Event1 {
 
 // fills the four 2-word slots of arr from the event fields via temp variants
 extern "C" bool sub_1409ee260(Event1* event /* src: GUESS (high) */, Arr* arr /* src: GUESS (high) */) {
-    TagScope scope(0x14);  // src: GUESS (medium) tag scope held for the whole fill
+    AutoMemContext scope(MC_VM_SYSTEM);  // src: GUESS (medium) tag scope held for the whole fill
     BSTArray_T_SetSize(arr, 4u);
     {
         TempVar tmp(event->f8, (long long)event->f28);  // src: GUESS (medium)

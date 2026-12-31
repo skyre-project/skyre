@@ -1,11 +1,11 @@
 // name: BaseExtraList::AddOrUpdateExtraData  // src: GUESS (confidence: medium) (locks self+0x18, finds type 0x5B extra, updates it in place or allocates 0x38-byte entry and adds it)
 // sub_140170ff0: copy or create extra data 0x5B on BaseExtraList
+#include "mem_context.h"
 #include "types/ExtraFactionChanges.h"
 #include "types/MemoryManager.h"
 #include "types/ExtraDataList.h"
 #include <stddef.h>
 
-extern "C" __declspec(thread) unsigned tls_memContext;
 
 extern "C" void* ExtraDataList_Add(char* self, void* arg);  // 14017e0e0
 extern "C" long long* BaseExtraList_GetExtraByType(long long self, unsigned long long typeId);  // 14017e840
@@ -28,11 +28,6 @@ extern "C" void BSReadWriteLock_LockForWrite(volatile unsigned long* lock);  // 
 extern "C" void BSReadWriteLock_UnlockForWrite(char* lock);  // 140ce3520
 
 namespace {
-struct TagScope {
-    unsigned old;  // src: GUESS (medium)
-    __forceinline TagScope(unsigned tag /* src: GUESS (medium) */) : old(tls_memContext) { tls_memContext = tag; }
-    __forceinline ~TagScope() { tls_memContext = old; }
-};
 
 struct LockScope {
     char* lock;  // src: GUESS (medium)
@@ -45,7 +40,7 @@ struct LockScope {
 }  // namespace
 
 extern "C" void sub_140170ff0(ExtraDataList* self /* src: GUESS (high) */, Struct_140170ff0_src* src /* src: GUESS (high) */) {
-    TagScope tag(0x61);  // src: GUESS (medium) allocation tag applied while this function runs
+    AutoMemContext tag(MC_GAME_EXTRADATA);  // src: GUESS (medium) allocation tag applied while this function runs
     LockScope lock((char*)&self->_lock);  // src: GUESS (medium) guards the list at +0x18
     ExtraFactionChanges* extra = (ExtraFactionChanges*)BaseExtraList_GetExtraByType((long long)self, 0x5B);  // src: GUESS (medium)
     if (!extra) {

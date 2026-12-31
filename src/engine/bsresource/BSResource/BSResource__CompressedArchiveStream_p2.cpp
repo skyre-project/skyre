@@ -1,6 +1,7 @@
 // BSResource__CompressedArchiveStream: the methods of the class, one per function of the original (docs/code-layout.md).
 // Layout: types/BSResource__CompressedArchiveStream.h
 // Part 2: methods whose helper headers / declarations cannot share a translation unit with BSResource__CompressedArchiveStream.cpp.
+#include "mem_context.h"
 #include "types/BSResource__Location.h"
 #include "types/BSResource__CompressedArchiveStream.h"
 #include "field_mem_alloc_free_plain.h"
@@ -24,14 +25,6 @@ extern "C" long long* BSTSmartPointer_BSResource_Stream_assign_ca460(void* out /
 extern "C" char vtbl_141a43cf8[];
 extern "C" void operator_delete_sized(void* p /* src: GUESS (high) */, unsigned long long bytes /* src: GUESS (high) */);  // 1415a743c
 namespace {
-struct TagScope {
-    unsigned old;  // src: GUESS (medium) saved allocation tag
-    TagScope(unsigned v /* src: GUESS (medium) */) {
-        old = tls_memContext;
-        tls_memContext = v;
-    }
-    ~TagScope() { tls_memContext = old; }
-};
 struct CStream {
     char raw[0x40];  // src: GUESS (medium) flattened object storage
     static void* operator new(size_t n /* src: GUESS (high) */) { return MMAlloc(n); }
@@ -74,7 +67,7 @@ struct StreamRef {
 // into the smart-pointer slot `out` via sub_140eca460. A failed allocation publishes null.
 void BSResource__CompressedArchiveStream::DoClone_c7840(void* out /* src: GUESS (medium) */) {
     SKD_FN(140ec7840);
-    TagScope tag(9);  // this: GUESS (medium) allocation-tag scope for the stream build
+    AutoMemContext tag(MC_FILE_STREAM);  // this: GUESS (medium) allocation-tag scope for the stream build
     CStream* s = new CStream((char*)this);  // this: GUESS (medium) newly built clone
     BSTSmartPointer_BSResource_Stream_assign_ca460(out, s);
 }

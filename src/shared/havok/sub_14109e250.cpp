@@ -1,5 +1,6 @@
 // name: bhkRigidBody::BuildAndAppendNodeEntry  // src: GUESS (confidence: low) (builds a 0x60-byte Obj60 from a scene node's rigid body, fills shape arrays, appends to manager arra)
 // sub_14109e250: populates and appends a 0x60-byte node from a scene graph node and its children
+#include "mem_context.h"
 #include "types/MemoryManager.h"
 #include "types/bhkCollisionObject.h"
 #include "types/bhkRigidBody.h"
@@ -153,19 +154,8 @@ extern "C" void* vtbl_1417e16e8;
 extern "C" char DAT_143337690[];
 extern "C" char DAT_143337950[];
 extern "C" char DAT_143337a70[];
-extern "C" __declspec(thread) unsigned tls_memContext;
 
 namespace {
-
-struct TagScope {
-    unsigned old;
-    __forceinline TagScope(unsigned tag) : old(tls_memContext) {
-        tls_memContext = tag;
-    }
-    __forceinline ~TagScope() {
-        tls_memContext = old;
-    }
-};
 
 struct AllocFunctorBase {
     void* vt;
@@ -268,7 +258,7 @@ extern "C" intptr_t sub_14109e250(Struct_14109e250_a1* collector /* src: GUESS (
                         shape = (Struct_14109e250_shape*)(shapeData - 8);
 
                     {
-                        TagScope tag1(0x36);
+                        AutoMemContext tag1(MC_HAVOK_CONTROLLER);
                         {
                             AllocFunctor shapeAlloc(((char*)&entry->shapes));
                             unsigned idx1 = BSTArrayBase_AddUninitialized(&((Struct_14109e250_entry_2*)entry)->shapeCount, (IAllocatorFunctor*)&shapeAlloc, entry->shapeCapacity, 8u);
@@ -281,7 +271,7 @@ extern "C" intptr_t sub_14109e250(Struct_14109e250_a1* collector /* src: GUESS (
                     uint32_t shapeValue = (*(uint32_t(__fastcall**)(char*))(*(uintptr_t*)subObj + 0x58))(subObj);  // src: GUESS (low) (value from sub object)
 
                     {
-                        TagScope tag2(0x36);
+                        AutoMemContext tag2(MC_HAVOK_CONTROLLER);
                         {
                             AllocFunctor keyAlloc(((char*)&entry->shapeKeys));
                             unsigned idx2 = BSTArrayBase_AddUninitialized(&((Struct_14109e250_entry_2*)entry)->keyCount, (IAllocatorFunctor*)&keyAlloc, entry->shapeKeyCapacity, 4u);

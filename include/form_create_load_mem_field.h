@@ -1,19 +1,14 @@
 // form_create_load_mem_field.h -- helpers shared by the game9 reconstructions (form Create / Load for the runnable host).
 #pragma once
+#include "mem_context.h"
 #include "types/MemoryManager.h"
 #include <intrin.h>
 #include <stddef.h>
 
 // Per-thread allocation-tag dword (retail .tls +0x768); declaration only.
-extern "C" __declspec(thread) unsigned tls_memContext;
 
 namespace {
 // Scope guard: save the tag, set a new one, restore on exit (gives the -2 EH frame).
-struct TagScope {
-    unsigned saved;
-    __forceinline explicit TagScope(unsigned v) { saved = tls_memContext; tls_memContext = v; }
-    __forceinline ~TagScope() { tls_memContext = saved; }
-};
 }
 
 // MemoryManager singleton (lazy once-init) + Allocate(this, size, align, aligned).

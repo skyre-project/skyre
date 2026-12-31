@@ -1,6 +1,7 @@
 // ShadowSceneNode: the methods of the class, one per function of the original (docs/code-layout.md).
 // Layout: types/ShadowSceneNode.h
 // Part 4: methods whose helper headers / declarations cannot share a translation unit with ShadowSceneNode.cpp.
+#include "mem_context.h"
 #include "ref_release.h"
 #include "bs_spin_lock.h"
 #include "types/NiRefObject.h"
@@ -63,12 +64,6 @@ namespace {
 
 typedef clib::BSTArray<BSLight*> Lights;
 typedef clib::BSTArray<NiAVObject*> Objects;
-
-struct MemoryTag {
-    unsigned old;
-    __forceinline explicit MemoryTag(unsigned tag) : old(tls_memContext) { tls_memContext = tag; }
-    __forceinline ~MemoryTag() { tls_memContext = old; }
-};
 
 template <class T, class Function>
 __forceinline void ForEach(clib::BSTArray<T*>& list, Function function) {
@@ -187,7 +182,7 @@ void ShadowSceneNode::ProcessQueuedLights(BSCullingProcess* camera /* src: GUESS
     SKD_FN(14150d410);
     Lock queueLock(&this->lightQueueLock);
     ForEach(this->lightQueueAdd, [&](BSLight* light) {
-        MemoryTag tag(0x1D);
+        AutoMemContext tag(MC_RENDER_SHADOWS);
         this->UpdateQueuedLight(FindOrAddLight(this, light));
     });
     ForEach(this->lightQueueUpdate, [&](BSLight* light) { this->UpdateQueuedLight(light); });
@@ -214,13 +209,13 @@ void ShadowSceneNode::ProcessQueuedLights(BSCullingProcess* camera /* src: GUESS
 
 // sub_14150e780  name: ShadowSceneNode::UpdateObjectLighting  // src: LE_MAP (?UpdateObjectLighting@ShadowSceneNode@@QAEXPAVNiAVObject@@_N@Z, matched within its source file (tools: small pool), confidence: medium: score 10.0, gap 3.8)
 // sub_14150e780 -- if (p) { take the recursive lock object of this+0x1f8 (holder filled by sub_140199fa0); under alloc-tag scope 0x20
-// call sub_140222820(flag ? this+0x1e0 : this+0x1c8, p); then release the recursive lock inline }. Compile: -EHs + RAII holder + TagScope.
+// call sub_140222820(flag ? this+0x1e0 : this+0x1c8, p); then release the recursive lock inline }. Compile: -EHs + RAII holder + AutoMemContext.
 void ShadowSceneNode::UpdateObjectLighting(NiAVObject* target /* src: GUESS (low) */, char flag /* src: GUESS (medium) */) {
     SKD_FN(14150e780);
     if (target) {
         Holder g(&this->objectListLock);  // src: GUESS (medium)
         {
-            TagScope tag(0x20);
+            AutoMemContext tag(MC_RENDER_ACCUMULATOR);
             clib::BSTArray<NiAVObject*>* list = &this->objectList1;  // src: GUESS (medium)
             if (flag) list = &this->objectList2;
             BSTArray_NiPointer_NiAVObject_Add(list, target);

@@ -1,6 +1,7 @@
 // NiFloatsExtraDataPoint3Controller: the methods of the class, one per function of the original (docs/code-layout.md).
 // Layout: types/NiFloatsExtraDataPoint3Controller.h
 // Part 2: methods whose helper headers / declarations cannot share a translation unit with NiFloatsExtraDataPoint3Controller.cpp.
+#include "mem_context.h"
 #include "types/NiFloatsExtraDataPoint3Controller.h"
 #include "tls_block.h"  // ModuleTlsBlock: typing view of the module TLS block
 #include "types/MemoryManager.h"
@@ -32,15 +33,8 @@ unsigned int NiFloatsExtraDataPoint3Controller::CopyMembers(NiFloatsExtraDataPoi
     return value;  // src: GUESS (low)
 }
 
-extern "C" __declspec(thread) unsigned tls_memContext;
 #include "game_heap_new.h"
 namespace {
-// sets the thread's allocation tag for a scope
-struct AllocTagScope140f7d570 {
-    unsigned int previous;
-    explicit AllocTagScope140f7d570(unsigned int tag) : previous(tls_memContext) { tls_memContext = tag; }
-    ~AllocTagScope140f7d570() { tls_memContext = previous; }
-};
 struct New140f7d570 : GameHeapObject {
     char bytes[0x70];
     New140f7d570() {
@@ -59,6 +53,6 @@ struct New140f7d570 : GameHeapObject {
 // body: MUDCRAB (leaves/EhContextCreateDerived2.cpp)
 NiFloatsExtraDataPoint3Controller* NiFloatsExtraDataPoint3Controller::Create() {
     SKD_FN(140f7d570);
-    AllocTagScope140f7d570 tag(0x3F);
+    AutoMemContext tag(MC_GB_ANIMATION);
     return (NiFloatsExtraDataPoint3Controller*)(new New140f7d570);
 }

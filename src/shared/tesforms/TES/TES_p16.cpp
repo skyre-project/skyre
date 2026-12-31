@@ -264,7 +264,7 @@ bool TES::AllCellsInGridLoaded(TESWorldSpace* world, int cx, int cy) {
 // (queueing their render data); finally updates the world and releases the "loading" debug bit.
 void TES::GridArrayLoad() {
     SKD_FN(1401ab080);
-    TagScope tag(0x6a);
+    AutoMemContext tag(MC_GAME_CELL);
     char frozenFlag = TES_bLoadingMenuOpen;  // src: GUESS (medium)
     short gridHalf = (short)(uGridsToLoad_General >> 1);  // src: GUESS (medium)
     short originX = *(short*)&this->currentGridX - gridHalf;  // src: GUESS (medium)

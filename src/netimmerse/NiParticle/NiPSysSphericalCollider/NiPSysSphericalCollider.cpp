@@ -1,5 +1,6 @@
 // NiPSysSphericalCollider: the methods of the class, one per function of the original (docs/code-layout.md).
 // Layout: types/NiPSysSphericalCollider.h
+#include "mem_context.h"
 #include "types/_nested.h"
 #include "types/NiParticleSystem.h"
 #include "types/NiPSysColliderManager.h"
@@ -83,19 +84,9 @@ struct Struct_140fbad70_node {
 };
 static_assert(sizeof(Struct_140fbad70_node) == 0x18, "Struct_140fbad70_node layout");
 }
-extern "C" __declspec(thread) unsigned tls_memContext;
 extern "C" float DAT_141b5be28;
 extern "C" NiPSysSphericalCollider* NiPSysSphericalCollider_ctor(void* self, float a2, int a3, int a4, long long a5, long long a6, float radius);  // 140fba4c0
 namespace {
-struct TagScope {
-    unsigned old;
-    __forceinline TagScope(unsigned tag) : old(tls_memContext) {
-        tls_memContext = tag;
-    }
-    __forceinline ~TagScope() {
-        tls_memContext = old;
-    }
-};
 
 struct ClonedObj {
     char pad[0xC8];
@@ -149,14 +140,6 @@ struct NiAVObject;
 struct NiPSysSpawnModifier;
 struct NiPSysSphericalCollider;
 namespace {
-struct TagScope_140fbae50 {
-    unsigned old;
-    TagScope_140fbae50(unsigned v) {
-        old = tls_memContext;
-        tls_memContext = v;
-    }
-    ~TagScope_140fbae50() { tls_memContext = old; }
-};
 struct Obj {
     char d[0xc8];
     static void* operator new(size_t n) {
@@ -175,7 +158,7 @@ struct Obj {
 // Clones a 0xC8-byte object under TLS alloc tag 0x42 and copies fields via sub_140fc1ae0.
 char* NiPSysSphericalCollider::CreateClone(char* ctx /* src: GUESS (low) */) {
     SKD_FN(140fba140);
-    TagScope scope(0x42);
+    AutoMemContext scope(MC_GB_PARTICLES);
     Struct_140fba140_clone* clone = (Struct_140fba140_clone*)new ClonedObj();  // src: GUESS (medium)
     this->NiPSysCollider::CopyMembers((char*)clone, ctx);  // src: GUESS (low)
     // Copies the 0x48 slot as a raw dword (header types it as float; kept as-is for identical codegen)
@@ -535,6 +518,6 @@ NiPSysSphericalCollider* NiPSysSphericalCollider::CreateObject() {
 // static
 void* NiPSysSphericalCollider::Create() {
     SKD_FN(140fbae50);
-    TagScope_140fbae50 g(0x42);
+    AutoMemContext g(MC_GB_PARTICLES);
     return new Obj;
 }

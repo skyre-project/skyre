@@ -1,6 +1,7 @@
 // MemoryManager: the methods of the class, one per function of the original (docs/code-layout.md).
 // Layout: types/MemoryManager.h
 // Part 2: methods whose helper headers / declarations cannot share a translation unit with MemoryManager.cpp.
+#include "mem_context.h"
 #include "types/IMemoryStoreBase.h"
 #include "polymorphic_object.h"
 #include "types/AbstractHeap.h"
@@ -243,9 +244,7 @@ extern "C" int DAT_14369a278;
 // 140cde250
 namespace {
 __forceinline int* TlsTagPtr() {
-    unsigned idx = g_tls_index;  // src: GUESS (medium) TLS slot index
-    char* tls = (char*)((void**)__readgsqword(0x58))[idx];  // src: GUESS (medium) current thread block
-    return (int*)(tls + 0x768);
+    return (int*)&tls_memContext;
 }
 
 struct TagScope {

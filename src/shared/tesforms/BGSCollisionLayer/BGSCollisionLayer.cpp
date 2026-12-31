@@ -1,5 +1,6 @@
 // BGSCollisionLayer: the methods of the class, one per function of the original (docs/code-layout.md).
 // Layout: types/BGSCollisionLayer.h
+#include "mem_context.h"
 #include "types/MemoryManager.h"
 #include "types/TESForm.h"
 #include "types/BGSCollisionLayer.h"
@@ -40,7 +41,6 @@ extern "C" char DAT_14182daf8[];
 extern "C" char* BSTArrayBase_ctor(char* a);  // 140ce0970
 extern "C" char* BSTArrayHeapAllocator_ctor(char* a);  // 140ce0cb0
 typedef unsigned long long u64;
-extern "C" __declspec(thread) unsigned tls_memContext;
 extern "C" long long TESFile_ReadUInt32_46260(TESFile* file, unsigned* out);  // 140146260
 extern "C" void TESDescription_LoadDescriptionData(void* a, TESFile* b);  // 1401e12f0
 extern "C" void TESForm_LoadForm(char* a, char* b);  // 1401e6900
@@ -53,17 +53,6 @@ extern "C" char** BSFixedString_ctor_b0f90(char** out, const char* str);  // 140
 extern "C" void BSFixedString_Release(clib::BSFixedString* str);  // 140eb1100
 extern "C" char* BSFixedString_MoveAssign(char* a, char* b);  // 140eb1250
 namespace {
-
-struct TagScope {
-    unsigned old;
-    __forceinline TagScope(unsigned tag) {
-        old = tls_memContext;
-        tls_memContext = tag;
-    }
-    __forceinline ~TagScope() {
-        tls_memContext = old;
-    }
-};
 
 struct ScrapBuf {
     unsigned long long ptr;
@@ -166,7 +155,7 @@ BGSCollisionLayer* BGSCollisionLayer::Construct() {
 // sub_14031a420: form record chunk loader
 bool BGSCollisionLayer::Load(TESFile* mod) {
     SKD_FN(14031a420);
-    TagScope outerTag(0x65);
+    AutoMemContext outerTag(MC_GAME_FORMS);
     TESForm_LoadForm((char*)this, (char*)mod);
     unsigned int count = 0xFFFFFFFF;
     unsigned int chunk = mod->GetCurrentSubRecordType();
@@ -174,7 +163,7 @@ bool BGSCollisionLayer::Load(TESFile* mod) {
         do {
             switch (chunk) {
             case 0x44494445: {  // 'EDID'
-                TagScope innerTag(0x65);
+                AutoMemContext innerTag(MC_GAME_FORMS);
                 ScrapBuf buf(mod->actualChunkSize, 8);
                 Opaque_14031a420_p* p = (Opaque_14031a420_p*)buf.ptr;
                 mod->ReadData(p, 0x200u);

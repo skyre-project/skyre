@@ -1,5 +1,5 @@
 // name: NiAnimation_CreateObject  // src: GUESS (confidence: low) (allocates 0x50 bytes via MemoryManager, runs init sub_140f98950, sets vtable, returns object)
-#include "tls_block.h"  // ModuleTlsBlock: typing view of the module TLS block
+#include "mem_context.h"
 #include "types/NiSingleInterpController.h"
 #include "types/MemoryManager.h"
 #include "types/NiBoolInterpController.h"
@@ -22,9 +22,7 @@ struct TagSave {
 }
 
 extern "C" NiSingleInterpController* sub_140f8a4d0() {
-    unsigned int tlsSlot = g_tls_index;  // src: GUESS (medium) (index into the TLS array)
-    ModuleTlsBlock* threadLocals = (ModuleTlsBlock*)*((char**)__readgsqword(0x58) + tlsSlot);  // src: GUESS (medium) (per-thread block)
-    int* tagSlot = (int*)&threadLocals->memContext;  // src: GUESS (medium) (per-thread tag field)
+    int* tagSlot = (int*)&tls_memContext;  // src: GUESS (medium) (per-thread tag field)
     NiVisController* ret;  // src: GUESS (high) (returned to caller)
     {
         // Save the thread's tag and set it to 0x3F for the scope; restored on exit.

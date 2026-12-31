@@ -2,16 +2,16 @@
 // Shape: TLS tag scope (+0x768 := 0x66), fetch a registry singleton via a per-group getter,
 // singleton->vfunc[1](this, &obj_vftable), then atexit(dtor thunk).  Siblings differ only in
 // getter / vftable address / atexit target.  Build with -EHs (RAII guard => the -2 EH frame).
+#include "mem_context.h"
 #include <stdlib.h>
 
 struct Registry { virtual void v0(); virtual void Register(const void* vtbl); };
 
 // Thread-local tag (secrel offset 0x768 in the retail TLS block).  selectany: any TU may define it.
-extern "C" __declspec(thread) int tls_memContext;
 
 struct TagScope {
     int saved;
-    TagScope() : saved(tls_memContext) { tls_memContext = 0x66; }
+    TagScope() : saved(tls_memContext) { tls_memContext = MC_GAME_SETTINGS; }
     ~TagScope() { tls_memContext = saved; }
 };
 

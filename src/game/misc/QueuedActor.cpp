@@ -1,5 +1,6 @@
 // QueuedActor: the methods of the class, one per function of the original (docs/code-layout.md).
 // Layout: types/QueuedActor.h
+#include "mem_context.h"
 #include "types/GarbageCollector.h"
 #include "polymorphic_object.h"
 #include "types/NiRefObject.h"
@@ -75,18 +76,7 @@ __forceinline void release_ref(char* obj /* src: GUESS (medium) */) {
         ((NiRefObject*)&((Struct_release_ref_a0_9*)obj)->unk20[0])->DeleteThis();
 }
 }
-extern "C" __declspec(thread) unsigned tls_memContext;
 namespace {
-struct TagScope_1401987a0 {
-    unsigned old;  // src: GUESS (medium) -- saved previous TLS tag
-    __forceinline TagScope_1401987a0(unsigned tag /* src: GUESS (medium) */) {
-        old = tls_memContext;
-        tls_memContext = tag;
-    }
-    __forceinline ~TagScope_1401987a0() {
-        tls_memContext = old;
-    }
-};
 
 struct RefGuard {
     char* p;  // src: GUESS (medium) -- object whose refcount is released on scope exit
@@ -168,7 +158,7 @@ char QueuedActor::ProcessQueuedUpdate() {
 // sub_1401987a0: resolves handle at +0x2c0, calls sub_1406d63e0 if type is 0x3e, then calls sub_1401939e0.
 void QueuedActor::ProcessHandleTarget() {
     SKD_FN(1401987a0);
-    TagScope_1401987a0 tag(this->context);  // src: GUESS (medium) -- tag scoped from field unk18
+    AutoMemContext tag((MEM_CONTEXT)(this->context));  // src: GUESS (medium) -- tag scoped from field unk18
     unsigned handle = this->refHandle;  // src: GUESS (high) -- handle read from unk2C0 and passed by pointer
     RefGuard ref;  // src: GUESS (medium) -- holds the resolved object for release
     char* resolved = nullptr;  // src: GUESS (medium) -- out-param of sub_14017ed00

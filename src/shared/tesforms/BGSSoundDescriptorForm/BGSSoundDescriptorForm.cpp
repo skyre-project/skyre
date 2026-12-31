@@ -1,5 +1,6 @@
 // BGSSoundDescriptorForm: the methods of the class, one per function of the original (docs/code-layout.md).
 // Layout: types/BGSSoundDescriptorForm.h
+#include "mem_context.h"
 #include "types/AutoRegisterCreator.h"
 #include "engine_slots.h"
 #include "types/Struct_14032a830.h"
@@ -45,7 +46,6 @@ extern "C" unsigned int DAT_1431df9e8;
 extern "C" int* DAT_1431df9d8;
 extern "C" Struct_14032a3e0* BSTSingletonImplicit_QInstance_2ac90();  // 14032ac90
 extern "C" void BSCRC32_CRC_4Bytes(unsigned* out, unsigned long long key);  // 140ce2570
-extern "C" __declspec(thread) unsigned tls_memContext;
 extern "C" char vtbl_1417e1408[];
 extern "C" char vtbl_1417e16e8[];
 extern "C" unsigned DAT_1431df9e0;
@@ -62,16 +62,6 @@ extern "C" unsigned long long* MemoryManager_AutoScrapBuffer_ctor(unsigned long 
 extern "C" void MemoryManager_AutoScrapBuffer_dtor(unsigned long long* pp);  // 140cddfd0
 extern "C" unsigned BSTArrayBase_AddUninitialized(unsigned* size, IAllocatorFunctor* alloc, unsigned cap, unsigned arg);  // 140ce0a20
 namespace {
-struct TagScope {
-    unsigned old;
-    __forceinline TagScope(unsigned tag) {
-        old = tls_memContext;
-        tls_memContext = tag;
-    }
-    __forceinline ~TagScope() {
-        tls_memContext = old;
-    }
-};
 
 struct ScrapBuf {
     unsigned long long ptr;
@@ -241,7 +231,7 @@ unsigned int BGSSoundDescriptorForm::Load_14032a4a0(TESFile* mod) {
                 break;
             case 0x44494445:  // 'EDID'
             {
-                TagScope tag(0x65);  // src: GUESS (medium)
+                AutoMemContext tag(MC_GAME_FORMS);  // src: GUESS (medium)
                 ScrapBuf buf(mod->actualChunkSize, 8);  // src: GUESS (medium)
                 void* p = (void*)buf.ptr;  // src: GUESS (medium)
                 mod->ReadData(p, 0x200u);

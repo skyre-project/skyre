@@ -1,6 +1,7 @@
 // InventoryChanges: the methods of the class, one per function of the original (docs/code-layout.md).
 // Layout: types/InventoryChanges.h
 // Part 2: methods whose helper headers / declarations cannot share a translation unit with InventoryChanges.cpp.
+#include "mem_context.h"
 #include "types/TESObjectREFR.h"
 #include "types/_nested.h"
 #include "types/InventoryEntryData.h"
@@ -264,7 +265,6 @@ constexpr unsigned kNegOne = 0xBF800000;  // -1.0f
 constexpr unsigned char kActorType = 0x3E;
 
 }
-extern "C" __declspec(thread) unsigned tls_memContext;
 extern "C" unsigned DAT_14219e55c;
 extern "C" char* DAT_143230778;
 extern "C" char* DAT_1431df300;
@@ -844,20 +844,6 @@ struct MemoryManager;
 // 1415a97da
 namespace {
 
-struct TagScope {
-    unsigned* slot;
-    unsigned old;
-    __forceinline TagScope(unsigned tag) {
-        unsigned* p = &tls_memContext;
-        slot = p;
-        old = *p;
-        *p = tag;
-    }
-    __forceinline ~TagScope() {
-        *slot = old;
-    }
-};
-
 struct EntryObj {
     char pad[0x18];
     static void* operator new(size_t sz) {
@@ -889,7 +875,7 @@ unsigned* InventoryChanges::RemoveItem(unsigned* outHandle, char* ref, char* ite
     SKD_FN(14022da70);
     InventoryChanges* changes = this;
     const unsigned savedTag = tls_memContext;
-    tls_memContext = 0x62;
+    tls_memContext = MC_GAME_INVENTORY;
     changes->changed = true;
 
     char* result = nullptr;  // NiPointer<TESObjectREFR>: the created/dropped reference
@@ -2477,7 +2463,7 @@ done:
 void* InventoryChanges::GetBestFood() {
     SKD_FN(1402398b0);
     InventoryChanges* invChanges = this;
-    TagScope tagScope(0x62);
+    AutoMemContext tagScope(MC_GAME_INVENTORY);
 
     TESObjectREFR* ownerRef = invChanges->owner;
     TESContainer* calcContainer = ownerRef ? ownerRef->GetContainer() : nullptr;

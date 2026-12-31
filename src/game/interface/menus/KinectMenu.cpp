@@ -1,5 +1,6 @@
 // KinectMenu: the methods of the class, one per function of the original (docs/code-layout.md).
 // Layout: types/KinectMenu.h
+#include "mem_context.h"
 #include "types/GMemoryHeap.h"
 #include "types/BSTMessageQueue.h"
 #include "types/Struct_140378e80.h"
@@ -57,7 +58,6 @@ extern "C" char DAT_1418f4df0[];
 extern "C" char DAT_1418f4e40[];
 extern "C" BSScaleformManager* DAT_14369b060;
 extern "C" char* DAT_14219e5c0;
-extern "C" __declspec(thread) unsigned tls_memContext;
 extern "C" char DAT_1420b47d0;
 extern "C" InterfaceStrings* DAT_1421a05c8;  // class: InterfaceStrings (src: COMMONLIB InterfaceStrings::Singleton; layout checked against the original constructor)
 extern "C" char* DAT_1421a05c0;
@@ -67,13 +67,6 @@ extern "C" void BSFixedString_Release(clib::BSFixedString* str);  // 140eb1100
 extern "C" char** BSFixedString_assign_b11e0(char** self, char** other);  // 140eb11e0
 extern "C" void operator_delete_sized(void* p, unsigned int n);  // 1415a743c
 extern "C" void KinectMenu_ProcessVoiceRecognitionEvent(IMenu* self, void* a2);  // 1405b8770
-namespace {
-struct TagScope {
-    unsigned old;
-    TagScope() : old(tls_memContext) { tls_memContext = 0x46; }
-    ~TagScope() { tls_memContext = old; }
-};
-}
 extern "C" void BSTEventSource_UnregisterSink(char* self, void* a2);  // 1403cd9e0
 extern "C" void GFxValue_ObjectInterface_ObjectRelease(void* unused, char* t, int* p);  // 140cf6890
 extern "C" void IMenu_dtor_6ed80(void** self);  // 14116ed80
@@ -173,17 +166,6 @@ __forceinline void Invoke(char* menu /* src: GUESS (medium) */, const char* name
 }
 extern "C" char DAT_1418f4e50[];
 extern "C" char DAT_1418f4e60[];
-namespace {
-struct TagScope_1405b8b10 {
-    unsigned old;  // src: GUESS (medium) saved previous TLS tag
-    explicit TagScope_1405b8b10(unsigned v /* src: GUESS (medium) */) {
-        old = tls_memContext;
-        tls_memContext = v;
-    }
-    ~TagScope_1405b8b10() { tls_memContext = old; }
-};
-}
-
 // sub_1405b8270  name: KinectMenu::KinectMenu  // src: EXE (RTTI KinectMenu; constructor stores vtbl_1418f4df0)
 // KinectMenu::KinectMenu(this) -- base init, vtable setup, menu registration, field init
 KinectMenu* KinectMenu::Construct() {
@@ -210,7 +192,7 @@ KinectMenu* KinectMenu::Construct() {
 // Dispatches on a2->+8 state with a TLS-tagged scope guard (tag 0x46 at tls+0x768).
 unsigned int KinectMenu::ProcessMessage_1405b83f0(UIMessage* message /* src: GUESS (medium) */) {
     SKD_FN(1405b83f0);
-    TagScope tag;  // src: GUESS (low) RAII tag restore
+    AutoMemContext tag(MC_UI_SYSTEM);  // src: GUESS (low) RAII tag restore
     unsigned int result = 0;  // src: GUESS (medium) return value
     if (message) {
         int messageState = message->type;  // src: GUESS (medium) state field at +8
@@ -366,7 +348,7 @@ void KinectMenu::ProcessVoiceRecognitionEvent(void* eventData__p) {
 // static
 void* KinectMenu::Create() {
     SKD_FN(1405b8b10);
-    TagScope_1405b8b10 g(0x46);  // src: GUESS (low) RAII guard restoring the TLS alloc tag on return
+    AutoMemContext g(MC_UI_SYSTEM);  // src: GUESS (low) RAII guard restoring the TLS alloc tag on return
     KinectMenu* menu = 0;  // src: GUESS (medium) KinectMenu instance being built
     char* memMgr = (*(char**)&GMemory_pGlobalHeap);  // src: GUESS (medium) allocator; slot 0x50 is alloc
     menu = (KinectMenu*)((void* (*)(void*, unsigned int, int))(*(const GMemoryHeap_vtbl**)memMgr)->Alloc_A)(memMgr, 0x50, 0);

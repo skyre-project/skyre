@@ -1,8 +1,9 @@
 // name: bhkRagdollController::ProcessConstraintByKind  // src: GUESS (confidence: low) (dispatches on vtable kind 2/7, allocates a 0x30 record with float tuning constants, then calls per-k)
 // sub_141076e20: TLS-tagged dispatch on a vtable kind; conditional 0x30-byte record alloc + float init, then per-kind handler.
+#include "mem_context.h"
+#include "mem_context.h"
 #include "types/hkMemoryAllocator.h"
 #include "types/hkMemoryRouter.h"
-#include "tls_block.h"  // ModuleTlsBlock: typing view of the module TLS block
 #include "types/RagdollConstraintMotorRecord.h"
 #include "types/hkpPositionConstraintMotor.h"
 #include <windows.h>
@@ -58,20 +59,9 @@ extern "C" RagdollConstraintMotorRecord* hkpPositionConstraintMotor_ctor(void* a
 extern "C" unsigned int DAT_14369a278;
 extern "C" unsigned long DAT_14325a844;
 
-namespace {
-struct TagScope {
-    unsigned int* slot;
-    unsigned int old;
-    TagScope(unsigned int* s, unsigned int v) : slot(s), old(*s) { *s = v; }
-    ~TagScope() { *slot = old; }
-};
-}
-
 extern "C" char sub_141076e20(char* unusedArg /* src: GUESS (high) */, Struct_141076e20_handlerCtx* handlerCtx /* src: GUESS (low) */) {
     (void)unusedArg;
-    ModuleTlsBlock** tlsSlots = (ModuleTlsBlock**)__readgsqword(0x58);  // src: GUESS (medium) TLS block array of the thread
-    char* tlsBase = (char*)tlsSlots[g_tls_index];  // src: GUESS (medium) thread-local base for this module
-    TagScope tag((unsigned int*)(tlsBase + 0x768), 0x36);  // src: GUESS (medium) RAII marker set for the call's duration
+    AutoMemContext tag(MC_HAVOK_CONTROLLER);  // src: GUESS (medium) RAII marker set for the call's duration
 
     char* obj = handlerCtx->constraint->unk18;  // src: GUESS (low) object reached from ctx
     int kind = (*(int (**)(char*))(*(char**)obj + 0x58))(obj);  // src: GUESS (medium) vtable kind query

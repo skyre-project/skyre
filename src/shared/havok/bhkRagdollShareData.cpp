@@ -1,5 +1,6 @@
 // bhkRagdollShareData: the methods of the class, one per function of the original (docs/code-layout.md).
 // Layout: types/bhkRagdollShareData.h
+#include "mem_context.h"
 #include "polymorphic_object.h"
 #include "types/MemoryManager.h"
 #include "types/NiObject.h"
@@ -24,25 +25,10 @@ extern "C" char DAT_1417fffb8[];
 extern "C" unsigned int DAT_14369a278;
 extern "C" long DAT_14331c620;
 extern "C" void hkReferencedObject_RemoveReference(RefObj* obj) throw(...);  // 140aa2770
-extern "C" __declspec(thread) unsigned tls_memContext;
 // module TLS +0x768
-namespace {
-// Saves the TLS alloc tag on entry and restores it on scope exit.
-struct TagScope {
-    unsigned* slot;
-    unsigned old;
-    TagScope() : slot(&tls_memContext), old(tls_memContext) { tls_memContext = 0x36; }
-    ~TagScope() { *slot = old; }
-};
-}
 extern "C" void operator_delete_sized(void**, unsigned long long) throw(...);  // 1415a743c
 // module TLS +0x768
 namespace {
-struct TagScope_14107b1a0 {
-    unsigned old;
-    TagScope_14107b1a0() : old(tls_memContext) { tls_memContext = 0x36; }
-    ~TagScope_14107b1a0() { tls_memContext = old; }
-};
 
 // one reference slot of the ragdoll data: released when its scope ends, the slot is read only then
 struct RefRelease_14107b1a0 {
@@ -68,7 +54,7 @@ struct PolyRelease_14107b1a0 {
 struct Sub38Block_14107b1a0 {
     PolymorphicObject* owned;
     ~Sub38Block_14107b1a0() {
-        TagScope_14107b1a0 tag;
+        AutoMemContext tag(MC_HAVOK_CONTROLLER);
         PolyRelease_14107b1a0 ownedRef((void**)&owned);
     }
     static void operator delete(void* block) {
@@ -98,7 +84,7 @@ void** bhkRagdollShareData::Destruct() {
     SKD_FN(14106bf10);
     *((void**)this) = bhkRagdollShareData_vftable;
     {
-        TagScope s;  // src: GUESS (low)
+        AutoMemContext s(MC_HAVOK_CONTROLLER);  // src: GUESS (low)
         Opaque_14106bf10_refSlot2* refSlot2 = (Opaque_14106bf10_refSlot2*)((void**)this)[2];  // src: GUESS (low)
         if (refSlot2)
             hkReferencedObject_RemoveReference((RefObj*)refSlot2);
@@ -113,11 +99,11 @@ void** bhkRagdollShareData::Destruct() {
             hkReferencedObject_RemoveReference((RefObj*)refSlot5);
         void** heapEntry = (void**)((void**)this)[7];  // src: GUESS (medium)
         if (heapEntry) {
-            unsigned savedTag = tls_memContext;  // src: GUESS (medium)
-            tls_memContext = 0x36;
-            if (*heapEntry)
-                ((PolymorphicObject*)(*heapEntry))->DeletingDtor(1);
-            tls_memContext = savedTag;
+            {
+                AutoMemContext tag(MC_HAVOK_CONTROLLER);
+                if (*heapEntry)
+                    ((PolymorphicObject*)(*heapEntry))->DeletingDtor(1);
+            }
             MemoryManager::Instance().Deallocate(heapEntry, true);
         }
     }
@@ -133,7 +119,7 @@ bhkRagdollShareData* bhkRagdollShareData::DeletingDtor(unsigned int freeSelf /* 
     SKD_FN(14107b1a0);
     *(void**)this = bhkRagdollShareData_vftable;
     {
-        TagScope_14107b1a0 tag;
+        AutoMemContext tag(MC_HAVOK_CONTROLLER);
         // released in the order low, high, sgToRagdoll, ragdollToSG; each release ends its own scope
         { RefRelease_14107b1a0 lowRef(&lowSkel); }        // src: GUESS (low)
         { PolyRelease_14107b1a0 highRef(&highSkel); }     // src: GUESS (low)

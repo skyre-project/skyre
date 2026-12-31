@@ -1,6 +1,7 @@
 // BSAnimationGraphManager: the methods of the class, one per function of the original (docs/code-layout.md).
 // Layout: types/BSAnimationGraphManager.h
 // Part 2: methods whose helper headers / declarations cannot share a translation unit with BSAnimationGraphManager.cpp.
+#include "mem_context.h"
 #include "types/_nested.h"
 #include "ref_release.h"
 #include "types/BSAnimationGraphManager.h"
@@ -93,36 +94,14 @@ static_assert(sizeof(Struct_1405510d0_elem) == 0x10, "Struct_1405510d0_elem layo
 extern "C" int AnimationSetDataSingleton_AppendGraphAnimations(long long ctx, long long elem);  // 140544ab0
 extern "C" __declspec(dllimport) unsigned long __stdcall GetCurrentThreadId();
 extern "C" __declspec(dllimport) void __stdcall Sleep(unsigned long ms);
-extern "C" __declspec(thread) unsigned tls_memContext;
 namespace {
 __forceinline bool cas(volatile long* p /* src: GUESS (medium) */, long nv /* src: GUESS (medium) */, long cmp /* src: GUESS (medium) */) { return _InterlockedCompareExchange(p, nv, cmp) == cmp; }
-struct TagScope {
-    unsigned old;  // src: GUESS (high)
-    TagScope(unsigned v /* src: GUESS (high) */) {
-        old = tls_memContext;
-        tls_memContext = v;
-    }
-    ~TagScope() { tls_memContext = old; }
-};
 }
 extern "C" void** BSAutoLock_BSSpinLock_ctor(void** guard, volatile unsigned long* lock);  // 140199fa0
 extern "C" void* BShkbAnimationGraph_GetClassID();  // 140bd2ff0
 extern "C" unsigned long long BSCRC32_CRC_8Bytes(unsigned* out, unsigned long long key);  // 140ce25f0
 extern "C" void* DAT_14326fb50;
 namespace {
-
-struct TagScope_14054b7b0 {
-    unsigned* ptr;
-    unsigned old;
-    __forceinline TagScope_14054b7b0(unsigned tag) {
-        ptr = &tls_memContext;
-        old = *ptr;
-        *ptr = tag;
-    }
-    __forceinline ~TagScope_14054b7b0() {
-        *ptr = old;
-    }
-};
 
 struct SpinLockGuard {
     volatile unsigned long* lock;
@@ -179,18 +158,6 @@ extern "C" char vtbl_1417e1408[];
 extern "C" char vtbl_1417efb40[];
 extern "C" char vtbl_1418ea868[];
 namespace {
-struct TagScope_1405510d0 {
-    unsigned* slot;
-    unsigned old;
-    __forceinline TagScope_1405510d0(unsigned tag) {
-        slot = &tls_memContext;
-        old = *slot;
-        *slot = tag;
-    }
-    __forceinline ~TagScope_1405510d0() {
-        *slot = old;
-    }
-};
 
 struct LockGuard {
     volatile unsigned long* lock;
@@ -531,7 +498,7 @@ struct ArrayScrap {
 // and with the thread allocation tag set to 0x3a for the duration. Returns the previous tag value.
 unsigned BSAnimationGraphManager::ForEachAnimationGraph_44260(long long ctx /* src: GUESS (low) */) {
     SKD_FN(140544260);
-    TagScope scope(0x3a);  // src: GUESS (medium)
+    AutoMemContext scope(MC_HAVOK_BEHAVIOR);  // src: GUESS (medium)
     // lock words at +0xa0: [0] = owner thread id, [1] = recursion count
     volatile long* l = (volatile long*)&this->updateLock;  // src: GUESS (medium)
     unsigned tid = GetCurrentThreadId();  // src: GUESS (high)
@@ -574,14 +541,14 @@ unsigned BSAnimationGraphManager::ForEachAnimationGraph_44260(long long ctx /* s
             _InterlockedDecrement(&l[1]);
         }
     }
-    return scope.old;
+    return scope.iOldMemContext;
 }
 
 // sub_14054b7b0  name: NiNode::UpdateChildFlagsFromTable  // src: GUESS (confidence: low) (walks child array at +0x48 under spinlock +0xA0, RTTI-matches children, sets flag in scatter-table e)
 // Iterates child nodes, matches RTTI, looks up scatter-table index, and sets flag byte +0x2D to 1.
 void BSAnimationGraphManager::UpdateChildFlagsFromTable(uint64_t** scatterCtx /* src: GUESS (medium) */) {
     SKD_FN(14054b7b0);
-    TagScope_14054b7b0 tag(0x3A);
+    AutoMemContext tag(MC_HAVOK_BEHAVIOR);
     SpinLockGuard guard((volatile unsigned long*)&this->updateLock);
 
     unsigned count = this->graphs.size;  // src: GUESS (medium) child count
@@ -629,7 +596,7 @@ void BSAnimationGraphManager::UpdateChildFlagsFromTable(uint64_t** scatterCtx /*
 // sub_1405510d0: visits synchronized clip generators and appends matching entries
 void BSAnimationGraphManager::CollectSynchronizedClipGenerators(char** ctxRef /* src: GUESS (low) */) {
     SKD_FN(1405510d0);
-    TagScope_1405510d0 tag(0x3a);  // src: GUESS (low)
+    AutoMemContext tag(MC_HAVOK_BEHAVIOR);  // src: GUESS (low)
     LockGuard lock((volatile unsigned long*)&this->updateLock);  // src: GUESS (high)
 
     unsigned i = 0;  // src: GUESS (low)

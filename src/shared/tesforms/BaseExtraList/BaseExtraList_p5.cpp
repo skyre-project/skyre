@@ -50,7 +50,7 @@ extern "C" void ExtraDataList_SetActionFlag(void*, int);  // 140170980
 // otherwise creates it via sub_14015fcb0; present with value 1 and an empty +0x18 goes through sub_14017fa30.
 void BaseExtraList::SetActionFlag(int value /* src: GUESS (medium) */) {
     SKD_FN(140170980);
-    TagScope tag(0x61);  // src: GUESS (low)
+    AutoMemContext tag(MC_GAME_EXTRADATA);  // src: GUESS (low)
     ListLock lk((char*)&((ExtraDataList*)this)->_lock);  // src: GUESS (low)
     ExtraAction* extra = (ExtraAction*)this->GetExtraByType(0xd);  // extra type 0xd, flag byte at +0x10 (src: GUESS (low))
     if (extra == 0) {

@@ -1,5 +1,6 @@
 // BGSSaveLoadManager: the methods of the class, one per function of the original (docs/code-layout.md).
 // Layout: types/BGSSaveLoadManager.h
+#include "mem_context.h"
 #include "polymorphic_object.h"
 #include "types/BSRandom.h"
 #include "types/_nested.h"
@@ -345,7 +346,6 @@ extern "C" char DAT_14219e810[];
 extern "C" int DAT_14219f1dc;
 extern "C" __declspec(thread) int _Init_thread_epoch;
 extern "C" bool BSString_Assign_9ebc0(char* self, const char* src, unsigned want);  // 14019ebc0
-extern "C" __declspec(thread) int tls_memContext;
 extern "C" unsigned char sub_14062ea10(char* self, unsigned long long* key, char* out);
 extern "C" void BGSSaveLoadManager_GenerateCharacterID(void* p);  // 140624840
 namespace {
@@ -1303,13 +1303,10 @@ bool BGSSaveLoadManager::PopulateSaveList() {
         saveFileName = (char*)lastEntry->saveFileName;
     }
     // Tag the TLS slot for the duration of the call, then restore it.
-    int* tagSlot = &tls_memContext;  // src: GUESS (medium)
-    int savedTag = *tagSlot;  // src: GUESS (medium)
-    *tagSlot = 0x5b;
+    AutoMemContext tag(MC_GAME_SAVELOAD);
     // lastFileFullName is the buffer the callee (BSString::Assign) writes into.
     bool result = BSString_Assign_9ebc0(this->lastFileFullName, saveFileName, 0);  // src: GUESS (medium)
     this->mostRecentSaveGameDeviceID = -1;
-    *tagSlot = savedTag;
     return result;
 }
 

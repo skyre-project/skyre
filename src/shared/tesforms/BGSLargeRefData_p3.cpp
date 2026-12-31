@@ -1,6 +1,8 @@
 // BGSLargeRefData: the methods of the class, one per function of the original (docs/code-layout.md).
 // Layout: types/BGSLargeRefData.h
 // Part 3: methods whose helper headers / declarations cannot share a translation unit with BGSLargeRefData.cpp.
+#include "mem_context.h"
+#include "mem_context.h"
 #include "record_of.h"
 #include "game_memory.h"
 #include "scatter_table_find.h"
@@ -25,7 +27,6 @@ struct Struct_1402908b0_largeRefs {
 };
 static_assert(sizeof(Struct_1402908b0_largeRefs) == 0x60, "BGSLargeRefData layout");
 
-constexpr unsigned int kAllocationTag = 0x6B;
 
 // A number, then that many ids.
 __forceinline unsigned int* NewIdList(unsigned int count) {
@@ -66,16 +67,6 @@ extern "C" void operator_delete_sized(void* p, unsigned long long size);  // 141
 // 1415a743c
 namespace {
 
-struct TagScope {
-    unsigned oldTag;
-    __forceinline TagScope(unsigned tag) : oldTag(tls_memContext) {
-        tls_memContext = tag;
-    }
-    __forceinline ~TagScope() {
-        tls_memContext = oldTag;
-    }
-};
-
 struct Entry24 {
     uint64_t pad0;
     void* ptr;
@@ -108,19 +99,6 @@ extern "C" void BSTArrayBase_dtor_e0ca0(void* a);  // 140ce0ca0
 extern "C" void BSScrapArrayAllocator_Deallocate(void* arr);  // 140ce11f0
 extern "C" void BGSLargeRefData_AddOverlapData(void* a, unsigned int b, unsigned int c, unsigned int d);  // 1402908b0
 // 1402908b0
-namespace {
-struct TagScope_140290cd0 {
-    unsigned* slot;
-    unsigned old;
-    __forceinline TagScope_140290cd0() {
-        slot = (unsigned*)(((char**)__readgsqword(0x58))[g_tls_index] + 0x768);
-        old = *slot;
-        *slot = 0x6b;
-    }
-    __forceinline ~TagScope_140290cd0() { *slot = old; }
-};
-
-}
 namespace {
 // Struct_14028ff50_self: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_14028ff50_self {
@@ -206,7 +184,7 @@ struct Guard {
 void BGSLargeRefData::AddOverlapData(unsigned int formId /* src: GUESS (high) */, unsigned int ownCell /* src: GUESS (medium) */, unsigned int cell /* src: GUESS (medium) */) {
     SKD_FN(1402908b0);
     Struct_1402908b0_largeRefs* self = (Struct_1402908b0_largeRefs*)this;
-    game::AllocationTag tag(kAllocationTag);  // src: GUESS (high)
+    AutoMemContext tag(MC_GAME_WORLD);  // src: GUESS (high)
     auto* const lists = &self->cellFormIDMap.pad08;  // src: GUESS (high)
 
     const scatter::NumberEntry<unsigned int*>* entry = scatter::FindNumber<unsigned int*>(self->cellFormIDMap, cell);  // src: GUESS (high)
@@ -234,7 +212,7 @@ void BGSLargeRefData::AddOverlapData(unsigned int formId /* src: GUESS (high) */
 void BGSLargeRefData::ClearAllOverlapData() {
     SKD_FN(140290b50);
     Struct_140290b50_self* self = (Struct_140290b50_self*)this;
-    TagScope tag(0x6B);
+    AutoMemContext tag(MC_GAME_WORLD);
 
     Entry24* firstTable = (Entry24*)self->firstTable;
     uint32_t firstCount;
@@ -308,7 +286,7 @@ void BGSLargeRefData::ClearAllOverlapData() {
 void BGSLargeRefData::AddOverlapDataForRef(TESObjectREFR* ref /* src: GUESS (medium) */) {
     SKD_FN(140290cd0);
     BGSLargeRefData* emitCtx /* src: GUESS (low) */ = this;
-    TagScope_140290cd0 tag;
+    AutoMemContext tag(MC_GAME_WORLD);
     int packedHi;  // src: GUESS (medium) sub_1402bc660 writes full dwords into both out slots
     int packedLo;  // src: GUESS (medium) second out slot of sub_1402bc660
     if (ref) {

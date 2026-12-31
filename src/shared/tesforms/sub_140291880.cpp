@@ -13,6 +13,7 @@
 //     detached: sub_14017fcd0((TESObjectREFR*)ref, 0, true), sub_1402bfe20(cell, (TESObjectREFR*)ref), sub_14064dab0(DAT_14219e5d0, ref, true);
 //     otherwise sub_1401633b0(ref + 0x70, owner).
 // The held object from (1) is released last (virtual deleting dtor, slot 0, when the count drops to zero).
+#include "mem_context.h"
 #include "types/BGSDynamicPersistenceManager.h"
 #include "types/GarbageCollector.h"
 #include "types/TESForm.h"
@@ -23,7 +24,6 @@
 #include "global_names.h"  // global names
 struct IOManager;
 
-extern "C" __declspec(thread) unsigned tls_memContext;
 extern "C" unsigned int DAT_14207b628;
 extern "C" unsigned int DAT_142079eb0;
 extern "C" IOManager* DAT_14331f570;
@@ -40,15 +40,6 @@ extern "C" void TESObjectCELL_RemoveReference_bfe20(char* cell, TESObjectREFR* r
 extern "C" void ExtraDataList_RemoveLargeRefOwnerCell(char* list, TESObjectCELL* owner);  // 1401633b0
 
 namespace {
-struct TagScope {
-    unsigned* slot;
-    unsigned saved;
-    TagScope(unsigned tag) : slot(&tls_memContext) {
-        saved = *slot;
-        *slot = tag;
-    }
-    ~TagScope() { *slot = saved; }
-};
 
 struct RefCounted {
     virtual ~RefCounted();
@@ -156,7 +147,7 @@ struct Owner {
 }
 
 extern "C" void sub_140291880(Owner* self /* src: GUESS (high) */, TESObjectCELL* owner /* src: GUESS (high) */) {
-    TagScope tag(0x6b);  // src: GUESS (medium) allocation tag scope
+    AutoMemContext tag(MC_GAME_WORLD);  // src: GUESS (medium) allocation tag scope
     if (uLargeRefLODGridSize_General > uGridsToLoad_General || !owner) return;
     int hi;  // src: GUESS (medium) sub_1402bc660 stores dwords (low words used)
     unsigned lo;  // src: GUESS (medium)

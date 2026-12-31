@@ -78,10 +78,10 @@ ExtraFollower* ExtraFollower::Destruct_14017c9a0(char flags /* src: GUESS (mediu
 
 // sub_140180a90  name: ExtraFollower::RemoveNonFollowers  // src: LE_MAP (?RemoveNonFollowers@ExtraFollower@@QAEXAAVActor@@@Z, matched within its source file (tools: small pool), confidence: high: second source: the FO4 pair found the same way)
 // sub_140180a90 -- remove from the array at param_1 (+0x10 data / +0x20 count) every entry whose
-// resolved ref fails the predicate against param_2, releasing each resolved ref. TagScope(0x61).
+// resolved ref fails the predicate against param_2, releasing each resolved ref. AutoMemContext(0x61).
 void ExtraFollower::RemoveNonFollowers(Actor* predicateArg /* src: GUESS (medium) */) {
     SKD_FN(140180a90);
-    TagScope tag(0x61);
+    AutoMemContext tag(MC_GAME_EXTRADATA);
 
     long long cursor = 0, endPtr = 0;  // src: GUESS (medium) -- iterator begin/end over the this
     if (this->actorFollowers.size != 0) {

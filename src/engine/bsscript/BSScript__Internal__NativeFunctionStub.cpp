@@ -1,5 +1,6 @@
 // BSScript__Internal__NativeFunctionStub: the methods of the class, one per function of the original (docs/code-layout.md).
 // Layout: types/BSScript__Internal__NativeFunctionStub.h
+#include "mem_context.h"
 #include "types/BSScript__Internal__NativeFunctionStub.h"
 #include <intrin.h>
 #include "types/BSScript__IFunction.h"
@@ -15,7 +16,6 @@ struct BSScript__ErrorLogger;
 struct BSStringPool__Entry;
 extern "C" void* BSFixedString_assign_b11e0(void* self, void* other);  // 140eb11e0
 extern "C" void** BSScript_GetEmptyParamInfo();  // 1414aa440
-extern "C" __declspec(thread) unsigned tls_memContext;
 extern "C" __declspec(thread) int _Init_thread_epoch;
 extern "C" int crt_sprintf_s_18990(char* dst, unsigned long long cap, const char* fmt, ...);  // 140118990
 extern "C" void BSScript_Variable_Assign(void* dst, void* src);  // 141491b00
@@ -59,8 +59,7 @@ long long BSScript__Internal__NativeFunctionStub::GetParamInfo(unsigned int inde
 // Returns 0.
 long long BSScript__Internal__NativeFunctionStub::Execute(unsigned long long* outSlot /* src: GUESS (low) */, char* target /* src: GUESS (low) */) {
     SKD_FN(1414acd70);
-    unsigned prevTag = tls_memContext;  // src: GUESS (medium)
-    tls_memContext = 0x14;
+    AutoMemContext tag(MC_VM_SYSTEM);
     char msg[1024];  // src: GUESS (high)
     crt_sprintf_s_18990(msg, 0x400, "error: Unbound native function \"%s\" called", (const char*)(*(void**)&this->name));
     BSScript_ErrorLogger_PostError_99d90((BSScript__ErrorLogger*)target, msg, 2);
@@ -75,7 +74,6 @@ long long BSScript__Internal__NativeFunctionStub::Execute(unsigned long long* ou
         }
     }
     BSScript_Variable_Assign((unsigned long long*)(*outSlot + 0x70), &BSScript_LinkerProcessor_ConvertObjectVariables_static_pVariant);
-    tls_memContext = prevTag;
     return 0;
 }
 

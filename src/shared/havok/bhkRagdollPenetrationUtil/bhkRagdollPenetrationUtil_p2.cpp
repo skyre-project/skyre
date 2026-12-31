@@ -1,6 +1,7 @@
 // bhkRagdollPenetrationUtil: the methods of the class, one per function of the original (docs/code-layout.md).
 // Layout: types/bhkRagdollPenetrationUtil.h
 // Part 2: methods whose helper headers / declarations cannot share a translation unit with bhkRagdollPenetrationUtil.cpp.
+#include "mem_context.h"
 #include "types/ahkpWorld.h"
 #include "types/hkpMotion.h"
 #include "types/bhkRigidBody.h"
@@ -803,7 +804,7 @@ void** bhkRagdollPenetrationUtil::Destruct() {
 bool bhkRagdollPenetrationUtil::Initialize(BSFadeNode* apRoot /* name src: FO4_PDB */, unsigned aiGroup /* name src: FO4_PDB */) {
     SKD_FN(14105e8f0);
     unsigned saved = tls_memContext;  // src: GUESS (high) -- restored on exit
-    tls_memContext = 0x36;
+    tls_memContext = MC_HAVOK_CONTROLLER;
     this->group = aiGroup;
 
     ScrapArr sa_1c0 = {};

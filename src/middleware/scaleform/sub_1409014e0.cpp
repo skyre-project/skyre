@@ -1,5 +1,6 @@
 // name: BarterMenu::ItemSelect  // src: EXE (FxDelegate callback "ItemSelect" registered by sub_140901060, vtable slot of that class)
 // sub_1409014e0: BarterMenu buy/sell transaction callback
+#include "mem_context.h"
 #include "types/GFxValue.h"
 #include "types/ContainerMenuItemEntry.h"
 #include "types/InventoryEntryData.h"
@@ -103,7 +104,6 @@ extern "C" const char* DAT_1420aeac8;
 extern "C" longlong DAT_14219ded8;
 extern "C" char* DAT_143230778;
 extern "C" unsigned DAT_143255bc4;
-extern "C" __declspec(thread) unsigned tls_memContext;
 
 namespace {
 
@@ -126,17 +126,6 @@ struct TempEntry : Owner {
     }
     __forceinline ~TempEntry() {
         InventoryEntryData_dtor(this);
-    }
-};
-
-struct TagScope {
-    unsigned old;
-    __forceinline TagScope(unsigned tag) {
-        old = tls_memContext;
-        tls_memContext = tag;
-    }
-    __forceinline ~TagScope() {
-        tls_memContext = old;
     }
 };
 
@@ -235,7 +224,7 @@ extern "C" void sub_1409014e0(FxDelegateArgs* self) {
     char* playerEnd = g_pPlayer;
     Struct_1409014e0_listObj* listObj = (Struct_1409014e0_listObj*)menu->listObj;
     {
-        TagScope tag(0x46);
+        AutoMemContext tag(MC_UI_SYSTEM);
         listObj->isUpdating = 1;
         SendUIMessage_SendInventoryUpdateMessage(playerEnd, nullptr);
     }

@@ -1,5 +1,6 @@
 // BGSAIWorldLocationPointRadius: the methods of the class, one per function of the original (docs/code-layout.md).
 // Layout: types/BGSAIWorldLocationPointRadius.h
+#include "mem_context.h"
 #include "types/TESWorldSpace.h"
 #include "types/BSTDerivedCreator.h"
 #include "types/TESObjectCELL.h"
@@ -29,7 +30,6 @@ struct Struct_140448c10_record {
 };
 static_assert(sizeof(Struct_140448c10_record) == 0x38, "Struct_140448c10_record layout");
 }
-extern "C" __declspec(thread) unsigned tls_memContext;
 extern "C" void* DAT_1431e7778;
 extern "C" float DAT_1420a0280;
 extern "C" float DAT_1417ed6a8;
@@ -86,8 +86,7 @@ struct Dst {
 // copy the location fields from a1 (a1+0x18 ref, +0x20 cell, +0x28 radius); recompute the cell/ref fields from the ref.
 char* BGSAIWorldLocationPointRadius::Clone() {
     SKD_FN(140448c10);
-    unsigned savedAllocTag = tls_memContext;  // src: GUESS (high) saved and restored around the allocation
-    tls_memContext = 0x73;
+    AutoMemContext tag(MC_AI_PROCESS);
     float radius = this->radius;  // src: GUESS (medium) radius field copied to the record
     TESWorldSpace* worldSpaceOrData = this->worldSpace;  // src: GUESS (low) worldspace, may be replaced by cell data
     TESObjectCELL* cell = this->parentCell;  // src: GUESS (medium) cell reference from the location
@@ -113,7 +112,6 @@ char* BGSAIWorldLocationPointRadius::Clone() {
             refOut = cell;
         record->parentCell = refOut;
     }
-    tls_memContext = savedAllocTag;
     return (char*)record;  // src: GUESS (low)
 }
 

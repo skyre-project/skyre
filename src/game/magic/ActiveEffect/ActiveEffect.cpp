@@ -1,5 +1,7 @@
 // ActiveEffect: the methods of the class, one per function of the original (docs/code-layout.md).
 // Layout: types/ActiveEffect.h
+#include "mem_context.h"
+#include "mem_context.h"
 #include "types/MemoryManager.h"
 #include "types/MagicTarget__ForEachActiveEffectVisitor.h"
 #include "types/ReferenceEffectController.h"
@@ -182,14 +184,6 @@ extern "C" void BSAudioManager_GetSoundHandleByNumericID(BSAudio*, void*, int, u
 extern "C" void BSSoundHandle_SetPosition_c99c0(void*, float, float, float);  // 140cc99c0
 extern "C" void BSSoundHandle_Play(void*);  // 140cc95d0
 extern "C" unsigned* Actor_PlayASound(Actor*, void*, int, unsigned char, unsigned, unsigned char);  // 1406a1be0
-namespace {
-struct TagScope_1405bd6b0 {
-    unsigned* slot;
-    unsigned old;
-    TagScope_1405bd6b0(unsigned* s, unsigned v) : slot(s), old(*s) { *s = v; }
-    ~TagScope_1405bd6b0() { *slot = old; }
-};
-}
 struct Node_1405bd6b0;
 extern "C" void ReferenceEffect_InstantiateHitEffects(char* effect, Node_1405bd6b0* list);  // 1405db1a0
 extern "C" void ActiveEffectReferenceEffectController_SetTarget(char* self, TESObjectREFR* form);  // 1405dc660
@@ -896,8 +890,7 @@ __int64 ActiveEffect::InRange() {
                 TaskQueueInterface_PostPointerMessage(TaskQueueInterface_pInstance, self);
                 return 0;
             } else {
-                unsigned* tlsSlot = (unsigned*)(*(char**)(__readgsqword(0x58) + (unsigned long long)g_tls_index * 8) + 0x768);  // src: GUESS (medium)
-                TagScope_1405bd6b0 tag(tlsSlot, 0x5f);  // src: GUESS (medium) (scope restores old TLS value)
+                AutoMemContext tag(MC_GAME_EFFECTS);  // src: GUESS (medium) (scope restores old TLS value)
                 clib::BSSimpleList<ReferenceEffect*>* hitList = (clib::BSSimpleList<ReferenceEffect*>*)effect->hitEffects;  // src: GUESS (medium)
                 if (hitList) {
                     // Drain the existing list: unlink each node and release its payload.

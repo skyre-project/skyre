@@ -6,7 +6,6 @@
 #include "global_names.h"  // global names
 extern "C" void* const DAT_141a5bd30[];
 // NiTextKeyExtraData::vtable
-const unsigned int kExtraDataTag = 0x3F;
 
 // sub_140f88dc0  name: NiTextKeyExtraData::Create  // src: GUESS (confidence: medium) (allocates 0x28 bytes via MemoryManager, runs base constructor, sets vtable, returns object or null)
 // Makes an extra data object without any text keys. Null if there is no memory. (Retail has this function twice; the other
@@ -14,7 +13,7 @@ const unsigned int kExtraDataTag = 0x3F;
 // static
 NiTextKeyExtraData* NiTextKeyExtraData::Create() {
     SKD_FN(140f88dc0);
-    game::AllocationTag tag(kExtraDataTag);
+    AutoMemContext tag(MC_GB_ANIMATION);
     NiTextKeyExtraData* extraData = (NiTextKeyExtraData*)game::Allocate(sizeof(NiTextKeyExtraData));
     if (!extraData)
         return nullptr;
@@ -31,7 +30,7 @@ NiTextKeyExtraData* NiTextKeyExtraData::Create() {
 // static
 NiTextKeyExtraData* NiTextKeyExtraData::Create_140f88e80() {
     SKD_FN(140f88e80);
-    game::AllocationTag tag(kExtraDataTag);
+    AutoMemContext tag(MC_GB_ANIMATION);
     NiTextKeyExtraData* extraData = (NiTextKeyExtraData*)game::Allocate(sizeof(NiTextKeyExtraData));
     if (!extraData)
         return nullptr;

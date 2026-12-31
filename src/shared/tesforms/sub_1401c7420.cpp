@@ -1,4 +1,5 @@
 // name: `anonymous namespace'::AddFileToDataHandlerRecurse  // src: FO4_PDB (?AddFileToDataHandlerRecurse@?A0x447f198a@@YAXPEBD0@Z, matched within its source file (tools: small pool), confidence: medium: score 10.7, gap 4.1)
+#include "mem_context.h"
 #include "types/MemoryManager.h"
 #include "types/TESFile.h"
 #include <string.h>
@@ -50,7 +51,7 @@ extern "C" TESDataHandler* DAT_14219ded8;
 extern "C" unsigned long long* sub_1401c7420(const char* path /* src: GUESS (medium) */, long long dir /* src: GUESS (medium) */) {
     char upperPath[0x110];  // src: GUESS (high) strcpy then _strupr_s: upper-cased copy of path
     // Per-thread slot is set to 0x64 for the duration of the call and restored on exit.
-    int* tag = (int*)(*((char**)__readgsqword(0x58) + g_tls_index) + 0x768);
+    int* tag = (int*)&tls_memContext;
     TagScope tg(tag);
     strcpy_s(upperPath, 0x104, path);
     _strupr_s(upperPath, 0x104);

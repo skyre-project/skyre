@@ -1,6 +1,7 @@
 // BSLightingShaderProperty: the methods of the class, one per function of the original (docs/code-layout.md).
 // Layout: types/BSLightingShaderProperty.h
 // Part 2: methods whose helper headers / declarations cannot share a translation unit with BSLightingShaderProperty.cpp.
+#include "mem_context.h"
 #include "types/BSLightingShaderProperty.h"
 #include "engine_views.h"
 #include "tls_block.h"  // ModuleTlsBlock: typing view of the module TLS block
@@ -88,29 +89,11 @@ extern "C" long long DAT_143698b60;
 extern "C" void BSShaderProperty_RenderPassArray_Clear(void* self);  // 1414e77f0
 extern "C" BSRenderPass* BSShaderProperty_RenderPassArray_Add(void* self, BSShader* a2, BSShaderProperty* a3, BSGeometry* a4, int a5, char a6, void* extraArg0, void* extraArg1, void* extraArg2, void* extraArg3);  // 1414e78e0
 // 1414e78e0
-namespace {
-struct TagScope_14151bf00 {
-    unsigned old;
-    __forceinline TagScope_14151bf00(unsigned tag) : old(tls_memContext) { tls_memContext = tag; }
-    __forceinline ~TagScope_14151bf00() { tls_memContext = old; }
-};
-}
 struct BSTriShape;
 struct BSUtilityShader;
 extern "C" long long sub_141555350(BSRenderPass* self, void* a2, void* a3, void* a4, int a5, unsigned char mode, void* a7);
 extern "C" void* BSShader_MakeRenderPass(BSShader* self, BSShaderProperty* a2, BSTriShape* a3, int a4, unsigned char dataCount, void* dataSrc);  // 141555820
 // 141555820
-namespace {
-struct TagScope_14151c0e0 {
-    unsigned old;
-    __forceinline TagScope_14151c0e0(unsigned tag) : old(tls_memContext) {
-        tls_memContext = tag;
-    }
-    __forceinline ~TagScope_14151c0e0() {
-        tls_memContext = old;
-    }
-};
-}
 namespace {
 // Struct_14151c2c0_vec: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
 struct Struct_14151c2c0_vec {
@@ -315,7 +298,7 @@ long long BSLightingShaderProperty::LoadTextureSet(long long textureSetHandle /*
 __int64 BSLightingShaderProperty::GetRenderPasses_Occlusion_14151bf00(BSGeometry* geometry) {
     SKD_FN(14151bf00);
     BSShaderProperty_RenderPassArray_Clear((__int64*)&this->occlusionPasses.unk00);
-    TagScope_14151bf00 scope(0x1E);
+    AutoMemContext scope(MC_RENDER_PROPERTY);
 
     u64 f = this->flags;
     if (!((f & 0x8000ULL) > 0) && !((f & 0x4ULL) > 0) && ((f & 0x100000000ULL) > 0) && !((f & 0x2ULL) > 0) && !((f & 0x4000ULL) > 0) && !((f & 0x400000000000ULL) > 0) && !((f & 0x200000000ULL) > 0) && !((f & 0x20000ULL) > 0) && !((f & 0x2000000000000000ULL) > 0) && !((f & 0x4000000ULL) > 0) && !((f & 0x8000000ULL) > 0) && !((f & 0x20000000000000ULL) > 0)) {
@@ -340,7 +323,7 @@ __int64 BSLightingShaderProperty::GetRenderPasses_Occlusion_14151bf00(BSGeometry
 // Reconstructs sub_14151c0e0: evaluates shader technique flags and creates or updates the shader at +0xE8.
 BSRenderPass* BSLightingShaderProperty::GetRenderDepthPass_14151c0e0(BSGeometry* geometry) {
     SKD_FN(14151c0e0);
-    TagScope_14151c0e0 tag(0x1E);
+    AutoMemContext tag(MC_RENDER_PROPERTY);
     BSRenderPass* result = nullptr;
     u64 f = this->flags;
     if (!((f & 0x8000ULL) > 0) && !((f & 0x4ULL) > 0) && (f & 0x100000000ULL) > 0) {

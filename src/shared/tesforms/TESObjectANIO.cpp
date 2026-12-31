@@ -1,5 +1,6 @@
 // TESObjectANIO: the methods of the class, one per function of the original (docs/code-layout.md).
 // Layout: types/TESObjectANIO.h
+#include "mem_context.h"
 #include "types/TESForm.h"
 #include "types/TESObjectANIO.h"
 #include <windows.h>
@@ -28,17 +29,11 @@ extern "C" void BSFixedString_Release(clib::BSFixedString* str);  // 140eb1100
 extern "C" char** BSFixedString_assign_b11e0(char** self, char** other);  // 140eb11e0
 extern "C" void TESForm_ClearData();  // 1401e36b0
 extern "C" void BGSModelMaterialSwap_dtor(void** self);  // 1401ecd30
-extern "C" __declspec(thread) unsigned tls_memContext;
 extern "C" void TESForm_LoadForm(char* a, char* b);  // 1401e6900
 extern "C" void TESModel_LoadModelChunk(long long* self, TESFile* rec);  // 1401eade0
 extern "C" unsigned long long* MemoryManager_AutoScrapBuffer_ctor(unsigned long long* out, unsigned long long size, unsigned long long align);  // 140cddf40
 extern "C" void MemoryManager_AutoScrapBuffer_dtor(unsigned long long* pp);  // 140cddfd0
 namespace {
-struct TagScope {
-    unsigned old;
-    __forceinline TagScope(unsigned tag) : old(tls_memContext) { tls_memContext = tag; }
-    __forceinline ~TagScope() { tls_memContext = old; }
-};
 
 struct ScrapBuf {
     unsigned long long ptr;
@@ -116,7 +111,7 @@ bool TESObjectANIO::Load(TESFile* mod) {
             this->LoadObjectBound(mod);
             break;
         case 0x44494445: {  // 'EDID'
-            TagScope ts(0x65);  // src: GUESS (low)
+            AutoMemContext ts(MC_GAME_FORMS);  // src: GUESS (low)
             ScrapBuf buf(mod->actualChunkSize);  // src: GUESS (medium)
             void* subrecordData = (void*)buf.ptr;  // src: GUESS (medium)
             mod->ReadData(subrecordData, 0x200u);

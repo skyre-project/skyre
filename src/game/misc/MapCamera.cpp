@@ -1,5 +1,6 @@
 // MapCamera: the methods of the class, one per function of the original (docs/code-layout.md).
 // Layout: types/MapCamera.h
+#include "mem_context.h"
 #include "types/_nested.h"
 #include "polymorphic_object.h"
 #include "types/MapCameraStates__Transition.h"
@@ -245,7 +246,6 @@ __forceinline void AssignSmartPtr(RefState** slot, RefState* next) {
 
 }
 extern "C" void CRT_EHVectorDestructorIterator(void* ptr, unsigned long long size, unsigned long long count, void (*dtor)(void*));  // 1415a7e5c
-extern "C" __declspec(thread) unsigned tls_memContext;
 extern "C" float DAT_1418121c8;
 extern "C" __m128 DAT_14181aba0;
 extern "C" float DAT_141b5bffc;
@@ -258,16 +258,6 @@ extern "C" void MapCameraStates_World_Init(void* self, void* a2);  // 140998060
 extern "C" void NiAVObject_Update(NiAVObject* self, void* arg);  // 140ee0930
 extern "C" __m128 sincosf_a8050(float x);  // 1415a8050
 namespace {
-
-struct TagScope {
-    unsigned old;
-    __forceinline TagScope(unsigned tag) : old(tls_memContext) {
-        tls_memContext = tag;
-    }
-    __forceinline ~TagScope() {
-        tls_memContext = old;
-    }
-};
 
 struct RefObj {
     void** vtbl;
@@ -514,7 +504,7 @@ void MapCamera::Destruct_1409966a0() {
 void MapCamera::SetMapCameraRoot(void* newRoot__p, const float* mapPos /* src: GUESS (high) */) {
     SKD_FN(140996740);
     RefObj* newRoot /* src: GUESS (high) */ = (RefObj*)newRoot__p;
-    TagScope tagScope(0x46);
+    AutoMemContext tagScope(MC_UI_SYSTEM);
 
     NiNode* oldRoot = this->cameraRoot;  // src: GUESS (high)
     if ((RefObj*)oldRoot != newRoot) {

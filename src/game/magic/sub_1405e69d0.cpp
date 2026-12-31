@@ -1,6 +1,6 @@
 // name: TelekinesisEffect::Create  // src: GUESS (confidence: medium) (allocates 0xB0-byte object, runs base init, sets vtable and fields, returns it)
 // sub_1405e69d0: TLS-tagged factory; allocates 0xB0-byte TelekinesisEffect, runs ctor, sets vtable/fields.
-#include "tls_block.h"  // ModuleTlsBlock: typing view of the module TLS block
+#include "mem_context.h"
 #include "types/ActiveEffect.h"
 #include "types/TelekinesisEffect.h"
 #include "types/MemoryManager.h"
@@ -30,8 +30,7 @@ struct TagScope {
 
 extern "C" void* sub_1405e69d0(TESObjectREFR* initArg0 /* src: GUESS (low) */, MagicItem* initArg1 /* src: GUESS (low) */, long long initArg2 /* src: GUESS (low) */) {
     // per-thread slot; TagScope sets 0x5F here and restores it on return
-    ModuleTlsBlock* tls = (ModuleTlsBlock*)((char**)__readgsqword(0x58))[g_tls_index];  // src: GUESS (medium)
-    TagScope tag((unsigned*)&tls->memContext);  // src: GUESS (low) RAII guard for the TLS tag
+    TagScope tag((unsigned*)&tls_memContext);  // src: GUESS (low) RAII guard for the TLS tag
     TelekinesisEffect* effect = (TelekinesisEffect*)MemoryManager::Instance().Allocate(0xB0, 0, false);  // src: GUESS (medium) new TelekinesisEffect instance
     if (effect) {
         effect->Construct(initArg0, initArg1, (void*)initArg2);  // src: GUESS (low)

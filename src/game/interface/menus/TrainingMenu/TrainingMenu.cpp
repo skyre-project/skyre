@@ -1,5 +1,6 @@
 // TrainingMenu: the methods of the class, one per function of the original (docs/code-layout.md).
 // Layout: types/TrainingMenu.h
+#include "mem_context.h"
 #include "types/ActorValueOwner.h"
 #include "types/MenuOpenCloseEvent.h"
 #include "types/UIMessage.h"
@@ -95,14 +96,6 @@ extern "C" void UIMessageQueue_AddMessage(char* self, void* src, int type, void*
 extern "C" UserEvents* DAT_1432048d0;  // class: UserEvents (qw1: typed_globals.csv)
 extern "C" UIMessageQueue* DAT_1421a05c0;
 extern "C" InterfaceStrings* DAT_1421a05c8;  // class: InterfaceStrings (src: COMMONLIB InterfaceStrings::Singleton; layout checked against the original constructor)
-namespace {
-extern "C" __declspec(thread) unsigned tls_memContext;
-struct TagScope {
-    unsigned old;
-    TagScope() : old(tls_memContext) { tls_memContext = 0x46; }
-    ~TagScope() { tls_memContext = old; }
-};
-}
 namespace {
 struct Source;
 }
@@ -207,17 +200,6 @@ struct VObj;
 extern "C" unsigned int sub_1403b2ae0(char* a);
 extern "C" bool GFxValue_ObjectInterface_GetMember(void* ctx, void* obj, const void* x, void* var, bool flag);  // 140cf5a40
 extern "C" __int64 TrainingMenu_UpdateSkillMeter(TrainingMenu* a, int b, int c);  // 140986030
-namespace {
-struct TagScope_1409863b0 {
-    unsigned old;
-    TagScope_1409863b0(unsigned v) {
-        old = tls_memContext;
-        tls_memContext = v;
-    }
-    ~TagScope_1409863b0() { tls_memContext = old; }
-};
-}
-
 // sub_140985390  name: TrainingMenu::TrainingMenu  // src: GUESS (confidence: high) (sets vtables, zeroes fields, loads the "TrainingMenu" movie, registers the menu)
 // TrainingMenu ctor: base init, vtables, field zeroing, menu registration, flag setup.
 TrainingMenu* TrainingMenu::Construct() {
@@ -278,7 +260,7 @@ long long TrainingMenu::Accept_140985670(FxDelegateHandler__CallbackProcessor* c
 __int64 TrainingMenu::ProcessMessage(UIMessage* msg /* src: GUESS (medium) */) {
     SKD_FN(140985740);
     unsigned result = 0;  // src: GUESS (medium) (0/1 return flag)
-    TagScope tagScope;  // src: GUESS (medium) (RAII TLS tag restore)
+    AutoMemContext tagScope(MC_UI_SYSTEM);  // src: GUESS (medium) (RAII TLS tag restore)
     if (msg) {
         if (msg->type == 1) {
             Struct_140985740_payload* payload = (Struct_140985740_payload*)*(char**)&msg->data;  // src: GUESS (medium) (message payload)
@@ -520,7 +502,7 @@ __int64 TrainingMenu::UpdateTrainer(s64* newRef /* src: GUESS (medium) */) {
 // static
 TrainingMenu* TrainingMenu::Create() {
     SKD_FN(1409863b0);
-    TagScope_1409863b0 tagScope(0x46);  // src: GUESS (medium) RAII restore of TLS alloc tag
+    AutoMemContext tagScope(MC_UI_SYSTEM);  // src: GUESS (medium) RAII restore of TLS alloc tag
     // Allocate 0xF0 bytes through the memory manager vtable (slot 0x50)
     TrainingMenu* menu = (TrainingMenu*)((void* (*)(void*, unsigned int, int))GMemory_pGlobalHeap->vtbl->Alloc_A)(GMemory_pGlobalHeap, 0xF0, 0);  // src: GUESS (medium)
     if (menu) {

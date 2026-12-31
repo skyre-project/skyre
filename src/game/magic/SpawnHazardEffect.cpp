@@ -1,5 +1,6 @@
 // SpawnHazardEffect: the methods of the class, one per function of the original (docs/code-layout.md).
 // Layout: types/SpawnHazardEffect.h
+#include "mem_context.h"
 #include "types/BSHandleRefObject.h"
 #include "types/TESObjectREFR.h"
 #include "types/MagicTarget.h"
@@ -125,7 +126,7 @@ SpawnHazardEffect* SpawnHazardEffect::DeletingDtor(unsigned int deleteFlags /* s
 SpawnHazardEffect* SpawnHazardEffect::Construct_140666d30(MagicItem* spell /* src: GUESS (low) */, long long effectItem /* src: GUESS (low) */) {
     SKD_FN(140666d30);
     TESObjectREFR* ref /* src: GUESS (medium) */ = (TESObjectREFR*)this;
-    unsigned* threadTag = (unsigned*)(*((char**)__readgsqword(0x58) + g_tls_index) + 0x768);  // src: GUESS (medium)
+    unsigned* threadTag = &tls_memContext;  // src: GUESS (medium)
     TagScope ts(threadTag);  // src: GUESS (low)
     SpawnHazardEffect* hazard;  // src: GUESS (medium)
     hazard = (SpawnHazardEffect*)MemoryManager::Instance().Allocate(0xA0, 0, 0);  // src: GUESS (low)

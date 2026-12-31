@@ -1,5 +1,6 @@
 // name: GameScript::QuestCallbackMgr::WaitForQuestStartImpl  // src: FO4_PDB (GameScript::QuestCallbackMgr::WaitForQuestStartImpl, confidence: medium; stands at the same place in 2 paired functions; 1 neighbours of the same source file paired; size 0.99; callees same 4, other 1)
 // sub_1409c7f50: TLS-tagged once-guarded lookup/insert of a refcounted entry (keyed by a2) with scoped lock release.
+#include "mem_context.h"
 #include "polymorphic_object.h"
 #include "types/MemoryManager.h"
 #include "types/SkyrimScript__QuestCallbackMgr.h"
@@ -130,8 +131,7 @@ extern "C" unsigned int sub_1409c7f50(SkyrimScript__QuestCallbackMgr* self /* sr
     int lockState;  // src: GUESS (low) assigned -1, never read
     {
         Lk scopeLock;  // src: GUESS (medium) releases lock on scope exit
-        char* tlsBase = (char*)__readgsqword(0x58);  // src: GUESS (low)
-        tlsCounter = (unsigned int*)(((char**)tlsBase)[g_tls_index] + 0x768);
+        tlsCounter = &tls_memContext;
         savedTls = *tlsCounter;
         *tlsCounter = 0x14;
         BSAutoLock_BSSpinLock_ctor(&scopeLock.a, (volatile unsigned long*)&self->questStartCallbacksLock);

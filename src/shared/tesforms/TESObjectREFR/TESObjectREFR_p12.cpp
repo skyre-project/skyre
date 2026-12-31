@@ -27,7 +27,7 @@ struct Node {
 // sub_1402e7570 -- under TLS tag 0x61: new Node{ref(addref'd), -1.0f} (16B via MM, null-checked), then sub_14015f7f0(this+0x70, node).
 void TESObjectREFR::SetLight(NiPointLight* r) {
     SKD_FN(1402e7570);
-    TagScope g(0x61);
+    AutoMemContext g(MC_GAME_EXTRADATA);
     Node* n = new Node((void*)r);
     ExtraDataList_SetLightPtr(&this->extraList, n);  // extraList sits at +0x70
 }

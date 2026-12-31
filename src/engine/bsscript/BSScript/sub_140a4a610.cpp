@@ -292,7 +292,7 @@ static __forceinline AnimationCallbackTable* AnimationCallbacks() {
 }
 
 extern "C" void sub_140a4a610(VirtualMachine** vm) {
-    game::AllocationTag tag(kBindingTag);
+    AutoMemContext tag(MC_VM_GAME);
     AnimationCallbacks()->handlePolicy = (*vm)->GetObjectHandlePolicy1();
     BindNatives(vm, "ObjectReference", false, kNatives);
 }

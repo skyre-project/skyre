@@ -1,5 +1,6 @@
 // name: NiBackToFrontAccumulator::CreateObject  // src: FO4_PDB (NiBackToFrontAccumulator::CreateObject, obj order: same position between paired neighbours, sim 0.80)
 // Allocates a 0x50-byte NiBackToFrontAccumulator under the TLS tag scope and constructs it; returns null if allocation fails.
+#include "mem_context.h"
 #include "types/MemoryManager.h"
 #include <windows.h>
 #include <intrin.h>
@@ -24,7 +25,7 @@ struct TagScope {
 }
 
 extern "C" NiBackToFrontAccumulator* sub_140f1e6a0() {
-    unsigned* slot = (unsigned*)(((char*)((char**)__readgsqword(0x58))[(unsigned)g_tls_index]) + 0x768);  // src: GUESS (medium)
+    unsigned* slot = &tls_memContext;  // src: GUESS (medium)
     TagScope g(slot);  // src: GUESS (low)
     // raw allocation; the object is initialised field by field below
     NiBackToFrontAccumulator* accum = (NiBackToFrontAccumulator*)MemoryManager::Instance().Allocate(0x50, 0, false);  // src: GUESS (medium)

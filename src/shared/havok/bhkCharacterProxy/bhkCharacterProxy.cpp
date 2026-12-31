@@ -1,5 +1,7 @@
 // bhkCharacterProxy: the methods of the class, one per function of the original (docs/code-layout.md).
 // Layout: types/bhkCharacterProxy.h
+#include "mem_context.h"
+#include "mem_context.h"
 #include "module_tls.h"
 #include "polymorphic_object.h"
 #include "types/hkMemoryRouter.h"
@@ -133,9 +135,9 @@ extern "C" bhkCharacterPointCollector* bhkCharacterPointCollector_ctor(char* sel
 extern "C" void bhkSerializable_CopyMembers(bhkSerializable* a, void* b, void* c) throw(...);  // 141082860
 namespace {
 struct TagScope {
-    unsigned int* slot;
-    unsigned int old;
-    TagScope(unsigned int* s, unsigned int v) : slot(s) {
+    unsigned* slot;
+    unsigned old;
+    TagScope(unsigned* s, unsigned v) : slot(s) {
         old = *s;
         *s = v;
     }
@@ -146,28 +148,6 @@ typedef unsigned long long u64;
 extern "C" char DAT_141865b90[];
 extern "C" char DAT_141a89350[];
 extern "C" void hkpCharacterProxy_getCinfo(void* a, void* b);  // 140b9cde0
-namespace {
-// Sets a per-thread tag for the duration of the call; restored on scope exit.
-struct TagScope_1410de750 {
-    unsigned* slot;
-    unsigned old;
-    TagScope_1410de750() {
-        char* tls = *((char**)__readgsqword(0x58) + (g_tls_index));
-        slot = (unsigned*)(tls + 0x768);
-        old = *slot;
-        *slot = 0x36;
-    }
-    ~TagScope_1410de750() { *slot = old; }
-};
-}
-namespace {
-struct TagScope_1410de8c0 {
-    int* p;
-    int old;
-    TagScope_1410de8c0(int* s, int v) : p(s), old(*s) { *s = v; }
-    ~TagScope_1410de8c0() { *p = old; }
-};
-}
 struct RefObj;
 extern "C" void hkReferencedObject_RemoveReference(RefObj* obj);  // 140aa2770
 extern "C" void hkpCharacterProxy_ctor(char* self, char* other);  // 140b9cae0
@@ -190,15 +170,6 @@ struct TagScope_1410de990 {
 };
 }
 extern "C" void bhkRefObject_AdjustRefCount(bhkRefObject* self, char increment);  // 141082620
-namespace {
-struct TagScope_1410deca0 {
-    unsigned* slot;
-    unsigned old;
-    TagScope_1410deca0(unsigned* s, unsigned v) : slot(s), old(*s) { *s = v; }
-    ~TagScope_1410deca0() { *slot = old; }
-};
-}
-
 // sub_141099550  name: bhkCharacterProxy::~bhkCharacterProxy  // src: COMMONLIB (vtable slot 0x0: ~bhkCharacterProxy() override)
 // Deleting dtor: run base dtor sub_1410de5d0, then if (flag & 1) free this with size 0x260 via sub_1415a743c; returns this.
 bhkCharacterProxy* bhkCharacterProxy::DeletingDtor(unsigned int flag) {
@@ -302,7 +273,6 @@ void** bhkCharacterProxy::Destruct() {
     return this->bhkSerializable::Destruct();
 }
 
-extern "C" __declspec(thread) unsigned tls_memContext;  // +0x768
 namespace {
 // the clone's block as `new` takes it, and what the constructor sets
 struct CloneNode_1410de660 {
@@ -319,11 +289,6 @@ struct CloneNode_1410de660 {
         ++bhkCharacterProxy_iCount;
     }
 };
-struct CloneTag_1410de660 {
-    unsigned old;
-    CloneTag_1410de660(unsigned tag) : old(tls_memContext) { tls_memContext = tag; }
-    ~CloneTag_1410de660() { tls_memContext = old; }
-};
 }
 
 // sub_1410de660  name: bhkCharacterProxy::CreateClone  // src: COMMONLIB (vtable slot 0x17: NiObject* CreateClone(NiCloningProcess& a_cloning) override)
@@ -331,7 +296,7 @@ struct CloneTag_1410de660 {
 // Allocates and initializes a bhkCharacterProxy (0x260 bytes) under a TLS tag scope, then registers it with sub_141082860.
 NiObject* bhkCharacterProxy::CreateClone(void* cloning /* src: GUESS (high) */) {
     SKD_FN(1410de660);
-    CloneTag_1410de660 guard(0x36);  // the memory tag held while the clone is made
+    AutoMemContext guard(MC_HAVOK_CONTROLLER);  // the memory tag held while the clone is made
     bhkCharacterProxy* clone = (bhkCharacterProxy*)new CloneNode_1410de660();  // src: GUESS (high)
     SpinLock_Acquire();
     bhkSerializable_CopyMembers(this, clone, cloning);
@@ -343,7 +308,7 @@ NiObject* bhkCharacterProxy::CreateClone(void* cloning /* src: GUESS (high) */) 
 // Lazily allocates a bhkCharacterProxyCinfo (0x90 bytes) into a1+0x18 under a TLS tag guard; returns the object pointer.
 long long bhkCharacterProxy::CreateCinfo(bool* outIsNull /* src: GUESS (medium) */) {
     SKD_FN(1410de750);
-    TagScope_1410de750 ts;
+    AutoMemContext ts(MC_HAVOK_CONTROLLER);
     // Current serializable slot (0x18), read as a raw 64-bit value.
     bhkSerializable* serializableRaw = this->serializable;  // src: GUESS (medium)
     *outIsNull = (unsigned char)(serializableRaw == 0);
@@ -387,7 +352,7 @@ long long bhkCharacterProxy::CreateCinfo(bool* outIsNull /* src: GUESS (medium) 
 // sub_1410de8c0: TLS-tagged scope; if a2 and a1->+0x18 set, call vfunc0 on the object, once-init, then heap release and clear a1->+0x18.
 void bhkCharacterProxy::KillCinfo(char release /* src: GUESS (medium) */) {
     SKD_FN(1410de8c0);
-    TagScope_1410de8c0 tag((int*)(*((char**)__readgsqword(0x58) + g_tls_index) + 0x768), 0x36);
+    AutoMemContext tag(MC_HAVOK_CONTROLLER);
     if (release) {
         bhkSerializable* serializable = this->serializable;
         if (serializable) {
@@ -469,9 +434,7 @@ void bhkCharacterProxy::AdjustRefCount(char increment /* src: GUESS (low) */) {
             }
         }
     } else {
-        ModuleTlsBlock* threadLocals = (ModuleTlsBlock*)*(char**)(__readgsqword(0x58) + (unsigned long long)g_tls_index * 8);  // src: GUESS (medium) (TLS block for this thread)
-        unsigned* tlsSlot = &threadLocals->memContext;  // src: GUESS (low) (per-thread tag slot)
-        TagScope_1410deca0 g(tlsSlot, 0x36);
+        AutoMemContext g(MC_HAVOK_CONTROLLER);
         hkReferencedObject* ref = this->referencedObject;  // src: GUESS (medium) (re-read of referencedObject)
         if (ref) {
             hkpWorldObject* worldObj2 = (hkpWorldObject*)hkpCharacterProxy_getShapePhantom((char*)ref);  // src: GUESS (medium) (object resolved from referencedObject)

@@ -1,3 +1,4 @@
+#include "mem_context.h"
 // name: Setting_sBasePath_Init  // src: EXE (the SettingT<RegSettingCollection> at 1420b6158 is the setting "sBasePath")
 // sub_14009d730 (SkyrimSE.exe 1.7.104.0, 106 bytes): compiler-generated static-initializer thunk.
 // Under the allocation-tag scope (module-TLS +0x768 := 0x66) asks the registry singleton
@@ -11,17 +12,10 @@ void dtor_141796400();
 int atexit(void (*)()) throw(...);
 }
 
-extern "C" __declspec(thread) unsigned tls_memContext;
-
-struct TagScope {
-    unsigned old;
-    TagScope(unsigned v) { unsigned* p = &tls_memContext; old = *p; *p = v; }
-    ~TagScope() { tls_memContext = old; }
-};
 
 extern "C" void sub_14009d730() throw(...) {
     {
-        TagScope s(0x66);
+        AutoMemContext s(MC_GAME_SETTINGS);
         SettingT_RegSettingCollection_InitCollection()->Register(desc_1420b6158);
     }
     atexit(dtor_141796400);

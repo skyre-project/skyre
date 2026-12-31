@@ -1,5 +1,6 @@
 // NativeLatentFunction10: the methods of the class, one per function of the original (docs/code-layout.md).
 // Layout: types/NativeLatentFunction10.h
+#include "mem_context.h"
 #include "types/NativeLatentFunction10.h"
 #include "types/Struct_140a2a1b0.h"
 #include "skd_ints.h"
@@ -41,7 +42,6 @@ struct Struct_140a2a1b0_d {
 };
 static_assert(sizeof(Struct_140a2a1b0_d) == 0x30, "Struct_140a2a1b0_d layout");
 }
-extern "C" __declspec(thread) unsigned tls_memContext;
 extern "C" char vtbl_14199fa98[];
 extern "C" char vtbl_14199fb58[];
 extern "C" void* BSScript_NF_util_NativeFunctionBase_ctor(void* self, const char* name, const char* cls, unsigned char isStatic, unsigned int np);  // 1414aa0f0
@@ -61,7 +61,7 @@ NativeLatentFunction10* NativeLatentFunction10::Construct(const char* name /* sr
     self_->unk50 = owner;
     unsigned int* tlsTag = &tls_memContext;  // src: GUESS (medium)
     unsigned int savedTag = *tlsTag;  // src: GUESS (medium) saved so it can be restored below
-    *tlsTag = 0x14;
+    *tlsTag = MC_VM_SYSTEM;
     u64* argRef = (u64*)arg;  // src: GUESS (low)
     key[0] = 0;
     *(unsigned int*)&key[0] = 5;

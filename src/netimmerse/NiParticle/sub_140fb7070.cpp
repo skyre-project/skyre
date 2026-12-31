@@ -1,5 +1,7 @@
 // name: NiParticleSystem::Create  // src: GUESS (confidence: low) (allocates 0x118-byte object via MemoryManager, runs init sub_140fb5ea0, returns it; class guessed fr)
 // sub_140fb7070: sets TLS tag 0x42 (restored on exit), lazily inits MM, allocates 0x118 bytes and calls sub_140fb5ea0 to init it.
+#include "mem_context.h"
+#include "mem_context.h"
 #include "module_tls.h"
 #include "types/MemoryManager.h"
 #include "types/NiPSysPlanarCollider.h"
@@ -26,11 +28,11 @@ struct TagScope {
     unsigned old;  // src: GUESS (high)
     TagScope() {
         base = (char*)*(void**)(__readgsqword(0x58) + (unsigned long long)g_tls_index * 8);
-        old = ((ModuleTls*)base)->memContext;
-        ((ModuleTls*)base)->memContext = 0x42;
+        old = tls_memContext;
+        tls_memContext = MC_GB_PARTICLES;
     }
     ~TagScope() {
-        ((ModuleTls*)base)->memContext = old;
+        tls_memContext = old;
     }
 };
 }

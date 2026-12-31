@@ -25,7 +25,7 @@ void SkyrimScript__Store::Destruct_1409ce8f0() {
     *(void**)this = vtbl_14198cf18;
     BSStringPool__Entry* name = (BSStringPool__Entry*)&this->relPath;  // src: GUESS (medium) name BSFixedString at +0x30
     if (this->hasOpenFile) {
-        TagScopeV tag(0x14);  // src: GUESS (low) scope object for tag 0x14 Close path
+        AutoMemContext tag(MC_VM_SYSTEM);  // src: GUESS (low) scope object for tag 0x14 Close path
         BSResource__ArchiveStream* stream = this->stream;  // src: GUESS (medium) stream reference at +0x28
         _m_prefetchw(&*(volatile long*)&stream->flags);
         {
@@ -67,7 +67,7 @@ void SkyrimScript__Store::Destruct_1409ce8f0() {
 unsigned int SkyrimScript__Store::Open_1409ceac0(const char* name) {
     SKD_FN(1409ceac0);
     if (!*(char*)&this->hasOpenFile) {
-        TagScope tag(0x14);
+        AutoMemContext tag(MC_VM_SYSTEM);
         char buf[0x104];
         crt_sprintf_s_18990(buf, 0x104, "%s%s%s", "Scripts/", name, ".pex");
         if (!BSResource_GetOrCreateBaseStream(buf, &this->stream, 0, 0)) {
@@ -114,7 +114,7 @@ unsigned int SkyrimScript__Store::Open_1409ceac0(const char* name) {
 void SkyrimScript__Store::Close() {
     SKD_FN(1409ceca0);
     if (this->hasOpenFile) {
-        TagScopeV tag(0x14);  // src: GUESS (low) (allocation tag scope guard)
+        AutoMemContext tag(MC_VM_SYSTEM);  // src: GUESS (low) (allocation tag scope guard)
         BSResource__ArchiveStream* streamObj = this->stream;  // src: GUESS (medium) (the open stream object)
         _m_prefetchw(&*(volatile long*)&streamObj->flags);
         {

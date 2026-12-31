@@ -80,6 +80,6 @@ __int64 NiSkinPartition::RenderPartitions(__int64 context /* src: GUESS (low) */
 // static
 void* NiSkinPartition::CreateObject() {
     SKD_FN(140f073d0);
-    TagScope ts(0x40);
+    AutoMemContext ts(MC_GB_SKIN);
     return new Obj();
 }

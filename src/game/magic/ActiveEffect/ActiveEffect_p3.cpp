@@ -1,6 +1,7 @@
 // ActiveEffect: the methods of the class, one per function of the original (docs/code-layout.md).
 // Layout: types/ActiveEffect.h
 // Part 3: methods whose helper headers / declarations cannot share a translation unit with ActiveEffect.cpp.
+#include "mem_context.h"
 #include "types/UI.h"
 #include "types/ReferenceEffectController.h"
 #include "types/ModelReferenceEffect.h"
@@ -38,12 +39,6 @@ extern "C" char DAT_1420df628[];
 extern "C" char DAT_1420dba60[];
 extern "C" char DAT_1420dba80[];
 namespace {
-struct TagScope_1405bbc00 {
-    unsigned* slot;
-    unsigned old;
-    explicit TagScope_1405bbc00(unsigned tag) : slot(&tls_memContext), old(tls_memContext) { *slot = tag; }
-    ~TagScope_1405bbc00() { *slot = old; }
-};
 
 __forceinline void* MMAlloc(unsigned long long size) {
     return MemoryManager::Instance().Allocate(size, 0, 0);
@@ -63,7 +58,7 @@ extern "C" Actor* MagicTarget_GetTargetAsActor(void*);  // 1405d26e0
 // the embedded sub-object's own load (vtable +0x110). Runs under a 0x5F allocation tag scope.
 void ActiveEffect::LoadGame(BGSLoadGameBuffer* buf /* src: GUESS (high) */) {
     SKD_FN(1405bbc00);
-    TagScope_1405bbc00 scope(0x5F);  // src: GUESS (medium)
+    AutoMemContext scope(MC_GAME_EFFECTS);  // src: GUESS (medium)
     BGSLoadGameBuffer_LoadDataEndian(buf, &this->elapsedSeconds, 4, 4);
     BGSLoadGameBuffer_LoadDataEndian(buf, &this->magnitude, 4, 4);
     BGSLoadGameBuffer_LoadDataEndian(buf, &this->duration, 4, 4);

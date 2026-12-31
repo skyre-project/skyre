@@ -1,6 +1,7 @@
 // BGSLocation: the methods of the class, one per function of the original (docs/code-layout.md).
 // Layout: types/BGSLocation.h
 // Part 5: methods whose helper headers / declarations cannot share a translation unit with BGSLocation.cpp.
+#include "mem_context.h"
 #include "types/BGSLocation.h"
 #include "global_names.h"  // global names
 extern "C" bool BGSLocation_TryGetLocationPair(int, void*);
@@ -10,15 +11,6 @@ extern "C" bool BSTScatterTable_InsertOrAssign_9c3a0(void*, const void*, const v
 extern "C" char DAT_1431a5738[];
 extern "C" char DAT_14207b720[];
 namespace {
-extern "C" __declspec(thread) unsigned tls_memContext;
-struct TagScope {
-    unsigned old;
-    TagScope(unsigned t) {
-        old = tls_memContext;
-        tls_memContext = t;
-    }
-    ~TagScope() { tls_memContext = old; }
-};
 struct GlobalLock {
     void* l;
     GlobalLock(void* p) {
@@ -43,7 +35,7 @@ void BGSLocation::SetRefMetaDataSeenTime(int a, unsigned b) {
     s.y = b;
     int key = a;
     char tmp[8];
-    TagScope tg(0x6b);
+    AutoMemContext tg(MC_GAME_WORLD);
     GlobalLock lk(MetaMapLock);
     BSTScatterTable_InsertOrAssign_9c3a0(g_BGSLocation_data, &key, &s, tmp);
 }

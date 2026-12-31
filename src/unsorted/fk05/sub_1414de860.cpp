@@ -1,5 +1,6 @@
 // name: BSScript::LinkerProcessor::Clone  // src: LE_MAP (by vtable slot, confidence: high: slot 0x1 of BSScript::IObjectProcessor; the LE vtable of the class has the same number of slots and this function there)
 // sub_1414de860: BSScript::LinkerProcessor::Clone (allocates 0x90-byte copy under TLS tag 0x14)
+#include "mem_context.h"
 #include "types/MemoryManager.h"
 #include <stddef.h>
 #include <stdint.h>
@@ -7,7 +8,6 @@
 struct MemoryManager;
 
 extern "C" void operator_delete_sized(void* p, unsigned long long size);  // 1415a743c
-extern "C" __declspec(thread) unsigned tls_memContext;
 
 extern "C" char vtbl_141b2e028[];
 
@@ -15,16 +15,6 @@ extern "C" char* BSTArrayBase_ctor(void* a);  // 140ce0970
 extern "C" void BSTArray_Clear_Thunk(void* array);  // 1403ba7e0
 
 namespace {
-
-struct TagScope {
-    unsigned old;
-    __forceinline TagScope(unsigned tag) noexcept : old(tls_memContext) {
-        tls_memContext = tag;
-    }
-    __forceinline ~TagScope() noexcept {
-        tls_memContext = old;
-    }
-};
 
 struct SubArr {
     uint64_t a;
@@ -76,7 +66,7 @@ struct LinkerProcessor {
 }  // namespace
 
 extern "C" LinkerProcessor* sub_1414de860(const LinkerProcessor* self) {
-    TagScope scope(0x14);
+    AutoMemContext scope(MC_VM_SYSTEM);
     LinkerProcessor* p = new LinkerProcessor(self->f10, self->f88);
     p->f18 = self->f18;
     return p;

@@ -1,6 +1,8 @@
 // DebugText: the methods of the class, one per function of the original (docs/code-layout.md).
 // Layout: types/DebugText.h
 // Part 2: methods whose helper headers / declarations cannot share a translation unit with DebugText.cpp.
+#include "mem_context.h"
+#include "mem_context.h"
 #include "types/GMemoryHeap.h"
 #include "types/InputEvent.h"
 #include "types/NiRefObject.h"
@@ -13,7 +15,6 @@
 #include <windows.h>
 #include <new>
 #include "skd_ints.h"
-#include "tls_block.h"  // ModuleTlsBlock: typing view of the module TLS block
 #include <string.h>
 #include "global_names.h"  // global names
 
@@ -173,7 +174,6 @@ struct IAllocatorFunctor {
     void* vtbl;
     void* data;
 };
-extern "C" __declspec(thread) unsigned tls_memContext;
 extern "C" char vtbl_1417e16e8[];
 extern "C" void** BSAutoLock_BSSpinLock_ctor(void** guard, volatile unsigned long* lock);  // 140199fa0
 extern "C" unsigned BSTArrayBase_AddUninitialized(unsigned* size, IAllocatorFunctor* alloc, unsigned cap, unsigned arg);  // 140ce0a20
@@ -183,20 +183,6 @@ extern "C" Struct_141179e80* DebugTextData_ctor(char* self);
 extern "C" DebugText* CreateTextField_815b0(char* self, char* field, char* style, char* base);  // 1411815b0
 extern "C" char* sub_141181d10(char* a);
 namespace {
-
-struct TagScope {
-    unsigned* slot;
-    unsigned oldVal;
-    __forceinline TagScope(unsigned tag) {
-        unsigned* p = &tls_memContext;
-        slot = p;
-        oldVal = *p;
-        *p = tag;
-    }
-    __forceinline ~TagScope() {
-        *slot = oldVal;
-    }
-};
 
 struct SpinLockGuard {
     volatile long* lock;
@@ -295,18 +281,6 @@ struct EntrySlot {
 struct BSStr_1411795a0;
 struct MemoryManager;
 extern "C" void* DAT_14333c570;
-namespace {
-
-struct TagScope_1411784f0 {
-    unsigned* slot;
-    unsigned old;
-    TagScope_1411784f0() : slot(&tls_memContext) {
-        old = *slot;
-        *slot = 6;
-    }
-    ~TagScope_1411784f0() { *slot = old; }
-};
-}
 // Lazily caches a float obtained via sub_141182970 (out-param float at +4) and returns it.
 // Opaque_1411787e0_owner: an object the code only passes on; src: SHAPE (class not known)
 struct Opaque_1411787e0_owner;
@@ -347,12 +321,6 @@ extern "C" unsigned long DAT_14369a278;
 extern "C" char DAT_1417e16e8[];
 // 141179e80
 namespace {
-struct TagScope_141178fa0 {
-    int* slot;
-    int old;
-    TagScope_141178fa0(int* s, int v) : slot(s), old(*s) { *s = v; }
-    ~TagScope_141178fa0() { *slot = old; }
-};
 struct FnAlloc {
     const void* vt;
     char* p;
@@ -753,7 +721,7 @@ void DebugText::SetPositionAligned(float baseX /* src: GUESS (medium) */, float 
 // sub_1411791a0: updates an existing entry or allocates and registers a new entry in the array at self+0x20
 __int64 DebugText::Print(char* text /* src: GUESS (medium) */, float posX /* src: GUESS (medium) */, float posY /* src: GUESS (medium) */, int matchKey /* src: GUESS (low) */, int val6 /* src: GUESS (low) */, float val7 /* src: GUESS (low) */, int val8 /* src: GUESS (low) */, __int64 extra /* src: GUESS (low) */) {
     SKD_FN(1411791a0);
-    TagScope tag(6);
+    AutoMemContext tag(MC_DEBUG_SYSTEM);
     bool found = false;  // src: GUESS (high)
     SpinLockGuard guard((volatile unsigned long*)&this->printLock);
 
@@ -850,7 +818,7 @@ void DebugText::DeleteAllDebugText() {
 // static
 DebugText* DebugText::Instance(char allocate /* src: GUESS (medium) */) {
     SKD_FN(1411784f0);
-    TagScope_1411784f0 ts;
+    AutoMemContext ts(MC_DEBUG_SYSTEM);
     DebugText* obj = (DebugText*)DebugText_pInstance;  // src: GUESS (medium) cached instance
     if (!obj && allocate) {
         obj = (DebugText*)MemoryManager::Instance().Allocate(0x60, 0, false);  // src: GUESS (low)
@@ -908,8 +876,7 @@ float DebugText::GetDebugTextFontHeight() throw(...) {
 unsigned DebugText::Print_141178fa0(const char* src /* src: GUESS (high) text to store */, unsigned id /* src: GUESS (high) record key */) {
     SKD_FN(141178fa0);
     DebugText* self = (DebugText*)this;
-    ModuleTlsBlock* tlsBase = (ModuleTlsBlock*)((char**)__readgsqword(0x58))[g_tls_index];  // src: GUESS (medium) TLS slot base
-    TagScope_141178fa0 tagScope((int*)&tlsBase->memContext, 6);  // src: GUESS (medium) re-entrancy tag, restored on exit
+    AutoMemContext tagScope(MC_DEBUG_SYSTEM);  // src: GUESS (medium) re-entrancy tag, restored on exit
     Struct_141178fa0_lockRec* lockGuard;  // src: GUESS (medium) BSAutoLock storage
     bool found = false;  // src: GUESS (high) set when an existing record matched
     ((void* (*)(void* guard, void* lock))BSAutoLock_BSSpinLock_ctor)(&lockGuard, &self->printLock);

@@ -1,4 +1,6 @@
 // name: hkPackedNiTriStripsData::~hkPackedNiTriStripsData_141085d70  // src: EXE (destructor, RTTI: sets the vtable of hkPackedNiTriStripsData first and that of NiRefObject last)
+#include "mem_context.h"
+#include "mem_context.h"
 #include "types/MemoryManager.h"
 #include <windows.h>
 #include <intrin.h>
@@ -19,17 +21,11 @@ struct Obj {
     void* f38;
 };
 
-struct TagScope {
-    unsigned* slot;
-    unsigned old;
-    TagScope(unsigned* s, unsigned v) : slot(s), old(*s) { *s = v; }
-    ~TagScope() { *slot = old; }
-};
 }
 
 extern "C" void** sub_141085d70(Obj* self) {
     {
-        TagScope g((unsigned*)((char*)((void**)__readgsqword(0x58))[g_tls_index] + 0x768), 0x35);
+        AutoMemContext g(MC_HAVOK_SHAPE);
         self->vt = (void**)hkPackedNiTriStripsData_vftable;
         if (self->f20) {
             MemoryManager::Instance().Deallocate(self->f20, false);

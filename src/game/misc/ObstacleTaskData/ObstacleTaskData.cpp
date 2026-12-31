@@ -1,5 +1,6 @@
 // ObstacleTaskData: the methods of the class, one per function of the original (docs/code-layout.md).
 // Layout: types/ObstacleTaskData.h
+#include "mem_context.h"
 #include "polymorphic_object.h"
 #include "types/Struct_1404cdfb0.h"
 #include "types/MemoryManager.h"
@@ -239,7 +240,6 @@ __forceinline void relB(char* p) {
         ((PolymorphicObject*)p)->DeletingDtor(1);
 }
 }
-extern "C" __declspec(thread) unsigned tls_memContext;
 extern "C" char* DAT_1431df208;
 extern "C" char* DAT_1421a05a8;
 extern "C" void* NavMesh_ctor(void* self);  // 1404b8f60
@@ -468,7 +468,7 @@ char ObstacleTaskData::AddOperation(Struct_1404cdfb0* key /* src: GUESS (high) *
 unsigned int ObstacleTaskData::Process_1404d5d20() {
     SKD_FN(1404d5d20);
     unsigned int savedTag = tls_memContext;
-    tls_memContext = 0x4f;
+    tls_memContext = MC_NM_OBSTACLE;
     if (BSNavmeshInfo_GetNavMesh((char*)this->info, (char**)&this->srcMesh)) {
         char* scratchRef = (char*)MemoryManager::Instance().Allocate(0x140, 0, false);  // src: GUESS (low)
         Struct_1404d5d20_helper* helper = (Struct_1404d5d20_helper*)(scratchRef ? (char*)NavMesh_ctor(scratchRef) : 0);  // src: GUESS (medium)

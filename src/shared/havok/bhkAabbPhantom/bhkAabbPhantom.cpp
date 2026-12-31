@@ -1,10 +1,11 @@
 // bhkAabbPhantom: the methods of the class, one per function of the original (docs/code-layout.md).
 // Layout: types/bhkAabbPhantom.h
+#include "mem_context.h"
+#include "mem_context.h"
 #include "types/hkEntityCinfo.h"
 #include "types/MemoryManager.h"
 #include "types/hkMemoryRouter.h"
 #include "types/hkContainerHeapAllocator__Allocator.h"
-#include "tls_block.h"  // ModuleTlsBlock: typing view of the module TLS block
 #include "types/hkReferencedObject.h"
 #include "types/hkMemoryAllocator.h"
 #include "types/hkpAabbPhantom.h"
@@ -80,14 +81,6 @@ extern "C" char DAT_141827460[];
 extern "C" void SpinLock_Acquire(void);  // 141082bf0
 extern "C" void SpinLock_Release(void);  // 141082ca0
 extern "C" void bhkWorldObject_CopyMembers(bhkSerializable* a, bhkSerializable* b, void* c);  // 141047be0
-namespace {
-struct TagGuard {
-    int* p;
-    int old;
-    TagGuard(int* q, int v) : p(q), old(*q) { *q = v; }
-    ~TagGuard() { *p = old; }
-};
-}
 extern "C" long long bhkWorldObject_SaveBinary(bhkWorldObject* self, NiStream* stream);  // 141047980
 struct MemoryManager;
 extern "C" __m128 DAT_1419ba670;
@@ -95,18 +88,6 @@ extern "C" unsigned long long bhkWorldObject_GetCollisionFilterInfo(bhkRefObject
 extern "C" void bhkWorld_LockForRead(char* a);  // 14104fca0
 extern "C" void bhkWorld_UnlockForRead(char* a);  // 14104fcc0
 namespace {
-struct TagScope_141083610 {
-    unsigned int* slot;
-    unsigned int old;
-    __forceinline TagScope_141083610(unsigned int tag) {
-        slot = &tls_memContext;
-        old = *slot;
-        *slot = tag;
-    }
-    __forceinline ~TagScope_141083610() {
-        *slot = old;
-    }
-};
 struct WorldLock {
     char* world;
     __forceinline WorldLock(char* w) : world(w) {
@@ -126,14 +107,6 @@ struct WorldLock {
 };
 }
 extern "C" char DAT_1420bce08[];
-namespace {
-struct TagScope_1410837a0 {
-    int* p;
-    int old;
-    TagScope_1410837a0(int* s, int v) : p(s), old(*s) { *s = v; }
-    ~TagScope_1410837a0() { *p = old; }
-};
-}
 extern "C" __declspec(dllimport) void* __stdcall TlsGetValue(unsigned long);
 extern "C" unsigned DAT_14325a844;
 extern "C" void* hkpAabbPhantom_ctor_4e380(hkpAabbPhantom*, void*, unsigned);  // 140b4e380
@@ -165,10 +138,7 @@ void bhkAabbPhantom::Destruct() {
 // sub_1410833b0: allocate 0x30-byte bhkAabbPhantom, init vtables/flags, call helpers under TLS tag 0x34.
 void* bhkAabbPhantom::Create(void* extra /* src: GUESS (low) */) {
     SKD_FN(1410833b0);
-    unsigned int tlsIndex = g_tls_index;  // src: GUESS (medium)
-    ModuleTlsBlock** tlsBlocks = (ModuleTlsBlock**)__readgsqword(0x58);  // src: GUESS (medium)
-    int* tagSlot = (int*)&tlsBlocks[tlsIndex]->memContext;  // src: GUESS (medium)
-    TagGuard g(tagSlot, 0x34);  // src: GUESS (low) (RAII restore of TLS tag)
+    AutoMemContext g(MC_HAVOK_PHANTOM);  // src: GUESS (low) (RAII restore of TLS tag)
 
 
     // MemoryManager allocation of the 0x30-byte object
@@ -256,7 +226,7 @@ void bhkAabbPhantom::SaveBinary_141083530(NiStream* saveInfo /* src: GUESS (low)
 // or DAT_1419ba670 for both corners when the phantom is gone. Returns this->cinfo. Alloc tag 0x34.
 bhkSerializable* bhkAabbPhantom::GetOrCreateCinfo(bool* created /* src: GUESS (high) */) {
     SKD_FN(141083610);
-    TagScope_141083610 tag(0x34);  // src: GUESS (medium)
+    AutoMemContext tag(MC_HAVOK_PHANTOM);  // src: GUESS (medium)
     bhkSerializable* cur = this->serializable;  // src: GUESS (high)
     *created = cur == 0;
     if (!cur) {
@@ -301,7 +271,7 @@ bhkSerializable* bhkAabbPhantom::GetOrCreateCinfo(bool* created /* src: GUESS (h
 void bhkAabbPhantom::ReleaseSerializable(char freeBuffer /* src: GUESS (low) */) {
     SKD_FN(1410837a0);
     // Scope tag is restored when the function returns.
-    TagScope_1410837a0 tag((int*)(*(char**)(__readgsqword(0x58) + (unsigned long long)(g_tls_index) * 8) + 0x768), 0x34);  // src: GUESS (low)
+    AutoMemContext tag(MC_HAVOK_PHANTOM);  // src: GUESS (low)
     if (freeBuffer) {
         bhkSerializable* container = this->serializable;  // src: GUESS (medium)
         if (container) {
@@ -326,7 +296,7 @@ void bhkAabbPhantom::ReleaseSerializable(char freeBuffer /* src: GUESS (low) */)
 // it via virtual +0x128, finish it (sub_140aa2770) and notify via virtual +0x188.
 void bhkAabbPhantom::Init(unsigned* desc /* src: GUESS (medium) (init data: size at [0], payload at +0x30) */) {
     SKD_FN(1410838a0);
-    TagScope tag(0x34);  // alloc-tag scope for this allocation  // src: GUESS (low)
+    AutoMemContext tag(MC_HAVOK_PHANTOM);  // alloc-tag scope for this allocation  // src: GUESS (low)
     hkMemoryRouter* tls = (hkMemoryRouter*)TlsGetValue(hkMemoryRouter_s_memoryRouter);  // per-thread context  // src: GUESS (medium)
     hkMemoryAllocator* alloc = tls->heap;  // allocator at TLS+0x58  // src: GUESS (medium)
     hkpAabbPhantom* obj = (hkpAabbPhantom*)alloc->blockAlloc(0x130);  // src: GUESS (medium)

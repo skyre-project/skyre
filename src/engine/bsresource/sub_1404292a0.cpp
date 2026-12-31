@@ -1,5 +1,6 @@
 // name: LoadFaceGenNode  // src: GUESS (confidence: medium) (opens a FaceGen file by path, then heap-allocates a node named from its path and fills its data)
 // sub_1404292a0: loads a BSResourceFaceGenBinaryFile and constructs its heap record
+#include "mem_context.h"
 #include "types/MemoryManager.h"
 #include "types/BSResourceFaceGenBinaryFile.h"
 #include <intrin.h>
@@ -15,7 +16,6 @@ struct Opaque_1404292a0_initArg;
 // Opaque_1404292a0_result: an object the code only passes on; src: SHAPE (class not known)
 struct Opaque_1404292a0_result;
 
-extern "C" __declspec(thread) unsigned tls_memContext;
 
 extern "C" void* vtbl_1418bdef8[];
 extern "C" __m128i DAT_141b5c0d0;
@@ -33,17 +33,6 @@ extern "C" void operator_delete_sized(void* ptr, unsigned long long size);  // 1
 extern "C" __declspec(dllimport) __declspec(noreturn) void _invalid_parameter_noinfo_noreturn();
 
 namespace {
-
-struct TagScope {
-    unsigned* slot;
-    unsigned old;
-    __forceinline TagScope(unsigned tag) : slot(&tls_memContext), old(*slot) {
-        *slot = tag;
-    }
-    __forceinline ~TagScope() {
-        *slot = old;
-    }
-};
 
 struct TempString {
     long long buf[2];
@@ -139,7 +128,7 @@ struct FaceGenNode {
 }  // namespace
 
 extern "C" void* sub_1404292a0(Opaque_1404292a0_ctx* ctx /* src: GUESS (low) */, const char* path /* src: GUESS (medium) */, Opaque_1404292a0_initArg* initArg /* src: GUESS (low) */) {
-    TagScope tag(0x51);
+    AutoMemContext tag(MC_FG_SYSTEM);
     Opaque_1404292a0_result* result = nullptr;
     FaceGenFile file(initArg);
     bool ok;

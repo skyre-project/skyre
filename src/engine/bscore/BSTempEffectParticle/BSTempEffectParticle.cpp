@@ -1,5 +1,6 @@
 // BSTempEffectParticle: the methods of the class, one per function of the original (docs/code-layout.md).
 // Layout: types/BSTempEffectParticle.h
+#include "mem_context.h"
 #include "polymorphic_object.h"
 #include "types/BSResourceEntry.h"
 #include "types/BSTempEffectParticle.h"
@@ -225,17 +226,6 @@ struct CloneProcess {
 static_assert(offsetof(CloneProcess, mapB) == 0x38, "CloneProcess layout");
 static_assert(offsetof(CloneProcess, copyType) == 0x60, "CloneProcess layout");
 static_assert(offsetof(CloneProcess, scaleX) == 0x68, "CloneProcess layout");
-
-struct TagScope_1404aee40 {
-    unsigned int oldTag;
-    __forceinline TagScope_1404aee40(unsigned int newTag) {
-        oldTag = tls_memContext;
-        tls_memContext = newTag;
-    }
-    __forceinline ~TagScope_1404aee40() {
-        tls_memContext = oldTag;
-    }
-};
 
 struct NiAVObjectArray {
     void* vtbl;
@@ -754,7 +744,7 @@ void BSTempEffectParticle::Init() {
 
     Opaque_1404aee40_n6* elementNode = (Opaque_1404aee40_n6*)this->particleObject;  // src: GUESS (low)
     {
-        TagScope_1404aee40 tagScope(0x42);  // src: GUESS (low)
+        AutoMemContext tagScope(MC_GB_PARTICLES);  // src: GUESS (low)
         NiAVObjectArray arr;  // src: GUESS (medium)
         unsigned int count = 0;  // src: GUESS (low)
         sub_1404afc70(this, (long long*)elementNode, (long long)&arr, &count);

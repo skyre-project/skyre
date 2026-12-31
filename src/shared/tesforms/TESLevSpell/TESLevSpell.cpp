@@ -1,5 +1,6 @@
 // TESLevSpell: the methods of the class, one per function of the original (docs/code-layout.md).
 // Layout: types/TESLevSpell.h
+#include "mem_context.h"
 #include "types/TESLeveledList.h"
 #include "types/ActorValueOwner.h"
 #include "types/BGSSaveFormBuffer.h"
@@ -68,19 +69,7 @@ extern "C" void LEVELED_OBJECT_ctor(char* self);  // 1401ea700
 extern "C" unsigned long long* MemoryManager_AutoScrapBuffer_ctor(unsigned long long* out, unsigned long long size, unsigned long long align);  // 140cddf40
 extern "C" void MemoryManager_AutoScrapBuffer_dtor(unsigned long long* pp);  // 140cddfd0
 extern "C" char* DAT_1431a5490;
-extern "C" __declspec(thread) unsigned tls_memContext;
 namespace {
-
-struct TagScope {
-    unsigned old;
-    __forceinline TagScope(unsigned tag) {
-        old = tls_memContext;
-        tls_memContext = tag;
-    }
-    __forceinline ~TagScope() {
-        tls_memContext = old;
-    }
-};
 
 struct ScrapBuf {
     unsigned long long ptr;
@@ -188,7 +177,7 @@ bool TESLevSpell::Load(TESFile* mod) {
         unsigned sig = mod->GetCurrentSubRecordType();  // src: GUESS (high) subrecord signature
         switch (sig) {
         case 0x44494445: {  // 'EDID'
-            TagScope ts(0x65);
+            AutoMemContext ts(MC_GAME_FORMS);
             ScrapBuf buf(mod->actualChunkSize, 8);
             Opaque_140272510_p* p = (Opaque_140272510_p*)buf.ptr;  // src: GUESS (medium) raw EDID string buffer
             mod->ReadData(p, 0x200);
@@ -247,7 +236,7 @@ bool TESLevSpell::Load(TESFile* mod) {
             }
             case 0x44454F43:  // 'COED'
                 if (TESLevSpell_Load_plastload) {
-                    TagScope ts(0x65);
+                    AutoMemContext ts(MC_GAME_FORMS);
                     ExtraData* ed = new ExtraData();  // src: GUESS (medium) extra data attached to entry
                     ContainerItemExtra_Load((char*)ed, mod);
                     ((Struct_140272510_DAT_1431a5490*)TESLevSpell_Load_plastload)->itemExtra = ed;

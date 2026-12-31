@@ -269,7 +269,7 @@ void QueuedReference::DoAttach_140193d60() {
     QueuedTree* treeSelf = (QueuedTree*)this;
     QueuedReference* const self_ = treeSelf;  // src: GUESS (high)
     unsigned tagv = self_->context;  // src: GUESS (medium)
-    TagScope ts(tagv);  // src: GUESS (medium)
+    AutoMemContext ts((MEM_CONTEXT)tagv);  // src: GUESS (medium)
 
     unsigned handle[2];  // src: GUESS (medium)
     handle[0] = self_->refHandle;

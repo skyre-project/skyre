@@ -1,7 +1,8 @@
 // NiLightDimmerController: the methods of the class, one per function of the original (docs/code-layout.md).
 // Layout: types/NiLightDimmerController.h
+#include "mem_context.h"
+#include "mem_context.h"
 #include "types/NiRefObject.h"
-#include "tls_block.h"  // ModuleTlsBlock: typing view of the module TLS block
 #include "types/NiObject.h"
 #include "types/MemoryManager.h"
 #include "types/NiInterpolator.h"
@@ -68,9 +69,9 @@ struct MemoryManager;
 // 140cde250
 namespace {
 struct TagScope {
-    int* slot;
-    int old;
-    TagScope(int* s) : slot(s), old(*s) { *s = 0x3F; }
+    unsigned* slot;
+    unsigned old;
+    TagScope(unsigned* s) : slot(s), old(*s) { *s = 0x3F; }
     ~TagScope() { *slot = old; }
 };
 }
@@ -96,11 +97,9 @@ struct TagScope_140f7f0b0 {
 // sub_140f7eca0: TLS-tagged allocate of 0x50-byte NiLightDimmerController, set vtable, init via sub_140f97ed0.
 NiLightDimmerController* NiLightDimmerController::Clone(void* kCloning /* name src: FO4_PDB */) {
     SKD_FN(140f7eca0);
-    unsigned tlsIndex = g_tls_index;  // src: GUESS (medium)
-    ModuleTlsBlock** tlsArray = (ModuleTlsBlock**)__readgsqword(0x58);  // src: GUESS (medium)
-    unsigned* tagSlot = &tlsArray[tlsIndex]->memContext;  // src: GUESS (medium)
+    unsigned* tagSlot = &tls_memContext;  // src: GUESS (medium)
     unsigned oldTag = *tagSlot;  // src: GUESS (medium)
-    *tagSlot = 0x3F;
+    *tagSlot = MC_GB_ANIMATION;
     TagRestore tagGuard = {tagSlot, oldTag};  // src: GUESS (low)
     NiLightDimmerController* allocation = (NiLightDimmerController*)MemoryManager::Instance().Allocate(0x50, 0, false);  // src: GUESS (medium)
     NiLightDimmerController* result;  // src: GUESS (medium)
@@ -254,7 +253,7 @@ NiLightDimmerController* NiLightDimmerController::DeletingDtor(unsigned int free
 // static
 NiLightDimmerController* NiLightDimmerController::CreateObject() {
     SKD_FN(140f7edf0);
-    int* slot = (int*)(*(char**)(__readgsqword(0x58) + (unsigned long long)g_tls_index * 8) + 0x768);
+    unsigned* slot = &tls_memContext;
     TagScope tagScope(slot);  // src: GUESS (low) (RAII restore of TLS tag)
     NiLightDimmerController* obj = (NiLightDimmerController*)MemoryManager::Instance().Allocate(0x50, 0, 0);  // src: GUESS (medium) (0x50-byte allocation)
     if (obj) {

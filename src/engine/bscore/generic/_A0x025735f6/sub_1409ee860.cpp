@@ -1,5 +1,6 @@
 // name: `anonymous namespace'::MagicEffectApplyArguments::operator()  // src: LE_MAP (by vtable slot, confidence: high: slot 0x1 of BSScript::IFunctionArguments; the LE vtable of the class has the same number of slots and this function there; 16 of 16 other sourced functions in this slot have the name)
 // sub_1409ee860: populates a 2-element variant array after checking form type 0x12
+#include "mem_context.h"
 #include "types/TESForm.h"
 #include <stdint.h>
 
@@ -9,7 +10,6 @@ struct Variant {
     unsigned long long w1;
 };
 
-extern "C" __declspec(thread) unsigned tls_memContext;
 
 extern "C" TESForm* TESForm_GetFormByNumericID(unsigned key);  // 1401e5860
 extern "C" bool BSTArray_T_SetSize(Arr* a, unsigned n);  // 1409d5630
@@ -19,11 +19,6 @@ extern "C" void BSScript_Variable_Cleanup(Variant* v) throw(...);  // 141491a00
 extern "C" void BSScript_Variable_Assign(unsigned long long* dst, unsigned long long* src) throw(...);  // 141491b00
 
 namespace {
-struct TagScope {
-    unsigned old;
-    __forceinline TagScope(unsigned tag) : old(tls_memContext) { tls_memContext = tag; }
-    __forceinline ~TagScope() { tls_memContext = old; }
-};
 
 struct TempVar {
     Variant v;
@@ -57,7 +52,7 @@ struct Event2 {
 };
 
 extern "C" bool sub_1409ee860(Event2* event /* src: GUESS (medium) */, Arr* output /* src: GUESS (medium) */) throw(...) {
-    TagScope scope(0x14);  // src: GUESS (low) RAII tag save/restore
+    AutoMemContext scope(MC_VM_SYSTEM);  // src: GUESS (low) RAII tag save/restore
     TESForm* form = nullptr;  // src: GUESS (medium) form matching type 0x12
     unsigned int key = event->inner->formId;  // src: GUESS (medium) form lookup key
     if (key) {

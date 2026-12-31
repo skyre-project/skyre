@@ -1,5 +1,6 @@
 // BGSStoryTeller: the methods of the class, one per function of the original (docs/code-layout.md).
 // Layout: types/BGSStoryTeller.h
+#include "mem_context.h"
 #include "array_functor.h"
 #include "scatter_table_erase.h"
 #include "types/_nested.h"
@@ -77,7 +78,6 @@ struct ScrapArray {
     unsigned int size;
 };
 }
-extern "C" __declspec(thread) unsigned int tls_memContext;
 extern "C" __declspec(thread) int _Init_thread_epoch;
 extern "C" void* vtbl_1417e1408[];
 extern "C" void* vtbl_1417e16e8[];
@@ -116,17 +116,6 @@ extern "C" void crt_Init_thread_footer(int* guard);  // 1415a7cac
 extern "C" void crt_Init_thread_header(int* guard);  // 1415a7d0c
 extern "C" void dtor_14173f650();
 namespace {
-
-struct TagScope {
-    unsigned int old;
-    __forceinline TagScope(unsigned int tag) {
-        old = tls_memContext;
-        tls_memContext = tag;
-    }
-    __forceinline ~TagScope() {
-        tls_memContext = old;
-    }
-};
 
 struct HeapFunctor : IAllocatorFunctor {
     __forceinline HeapFunctor(void* a) {
@@ -417,16 +406,6 @@ extern "C" void BSTArrayBase_RemoveRange_3dec0(void* self, int a2, unsigned int 
 // 140ce0980
 namespace {
 
-struct TagScope_14053ab80 {
-    unsigned old;
-    __forceinline TagScope_14053ab80(unsigned tag) : old(tls_memContext) {
-        tls_memContext = tag;
-    }
-    __forceinline ~TagScope_14053ab80() {
-        tls_memContext = old;
-    }
-};
-
 struct SpinLockGuard {
     unsigned* lock;
     __forceinline SpinLockGuard(unsigned* l) : lock(l) {
@@ -508,15 +487,6 @@ struct ScatterEntry {
 }
 // 140ce0ed0
 namespace {
-struct TagScope_14053baf0 {
-    unsigned old;
-    __forceinline TagScope_14053baf0(unsigned tag) : old(tls_memContext) {
-        tls_memContext = tag;
-    }
-    __forceinline ~TagScope_14053baf0() {
-        tls_memContext = old;
-    }
-};
 
 __forceinline void ClearArray(char* base) {
     if (*(void**)base) {
@@ -577,11 +547,6 @@ struct Entry_14053c370 {
 struct Opaque_14053bfc0_context;
 extern "C" long long MenuTopicManager_AddDialogueBranchesOfQuest(void* container, void* key);  // 14053c990
 namespace {
-struct TagScope_14053bfc0 {
-    unsigned old;
-    __forceinline TagScope_14053bfc0(unsigned tag) : old(tls_memContext) { tls_memContext = tag; }
-    __forceinline ~TagScope_14053bfc0() { tls_memContext = old; }
-};
 
 struct ParamPair {
     int flags;  // src: GUESS (low)
@@ -749,7 +714,7 @@ __forceinline void Announce(const Event& event, bool isAnyStarted) {
 void BGSStoryTeller::ProcessStartQuestQueue() {
     SKD_FN(14053a370);
     using namespace story_events;
-    const TagScope tag(0x6F);
+    const AutoMemContext tag(MC_GAME_QUESTS);
     LockEvents();
     Events& now = *(Events*)&this->queuedStartQuests;
     Events& waiting = *(Events*)&this->runningQuests;
@@ -791,8 +756,7 @@ struct Struct_14053aa50_fn {
 int BGSStoryTeller::BeginStartUpQuest(TESQuest* apQuest /* name src: FO4_PDB */) {
     SKD_FN(14053aa50);
     void** tlsSlots = (void**)__readgsqword(0x58);  // src: GUESS (low)
-    char* tls = (char*)tlsSlots[g_tls_index];  // src: GUESS (medium)
-    TagScope_14053aa50 threadTagScope((unsigned*)(tls + 0x768));  // restores the TLS tag on return (src: GUESS (low))
+    TagScope_14053aa50 threadTagScope(&tls_memContext);  // restores the TLS tag on return (src: GUESS (low))
     if (!apQuest)
         return (int)(uintptr_t)tlsSlots;
     BSRecursiveLock_Lock((unsigned*)&QuestArrayLock, 0);
@@ -953,7 +917,7 @@ __forceinline void SortByPriority(Quests& quests) {
 unsigned long BGSStoryTeller::UpdateRunningQuests(char* unk) {
     SKD_FN(14053ad40);
     using namespace running_quests;
-    const TagScope tag(0x6F);
+    const AutoMemContext tag(MC_GAME_QUESTS);
     BSRecursiveLock_Lock((unsigned*)&QuestArrayLock, 0);
     Quests& queuedStart = *(Quests*)&this->queuedStopQuests;
     Quests& running = *(Quests*)&this->infoClearQuests;
@@ -1013,7 +977,7 @@ unsigned long BGSStoryTeller::UpdateRunningQuests(char* unk) {
         MenuTopicManager_Shutdown(MenuTopicManager_pInstance);
     }
     UnlockQuests();
-    return tag.old;
+    return tag.iOldMemContext;
 }
 
 // sub_14053c260  name: BGSStoryTeller::ShutDownQuestHelper  // src: FO4_PDB (?ShutDownQuestHelper@BGSStoryTeller@@IEAAXAEAVTESQuest@@@Z, matched within its source file (tools: small pool), confidence: medium: score 14.0, gap 6.0)
@@ -1227,7 +1191,7 @@ BGSStoryTeller* BGSStoryTeller::Construct_140539f70() {
 // sub_14053ab80: removes an entry from one of two internal arrays under a spinlock and TLS alloc tag 0x6F.
 void BGSStoryTeller::BeginShutDownQuest(void* obj) {
     SKD_FN(14053ab80);
-    TagScope_14053ab80 tag(0x6F);
+    AutoMemContext tag(MC_GAME_QUESTS);
     if (obj) {
         SpinLockGuard guard(&(*(unsigned*)&QuestArrayLock));
         this->ShutDownQuestHelper(obj);
@@ -1362,7 +1326,7 @@ void BGSStoryTeller::SaveGame(BGSSaveGameBuffer* buffer /* src: GUESS (high) */)
 // sub_14053baf0: clears six array members, resets +0xA8/+0xA0, and notifies DAT_1421a3700 under TLS alloc tag 0x6F
 void BGSStoryTeller::Revert() {
     SKD_FN(14053baf0);
-    TagScope_14053baf0 scope(0x6F);
+    AutoMemContext scope(MC_GAME_QUESTS);
     ClearArray((char*)&this->queuedStartQuests);
     ClearArray((char*)&this->runningQuests);
     ClearArray((char*)&this->queuedStopQuests);
@@ -1552,7 +1516,7 @@ void BGSStoryTeller::RemoveWaitingStageForQuest(unsigned int auiQuestID /* name 
 void BGSStoryTeller::BuildDialogueMenuTopicArrays(int flags /* src: GUESS (low) */, void* context__p) {
     SKD_FN(14053bfc0);
     Opaque_14053bfc0_context* context /* src: GUESS (low) */ = (Opaque_14053bfc0_context*)context__p;
-    TagScope_14053bfc0 outerTag(0x75);  // src: GUESS (medium) (tag 0x75 held for the whole loop, restored on exit)
+    AutoMemContext outerTag(MC_AI_DIALOGUE);  // src: GUESS (medium) (tag 0x75 held for the whole loop, restored on exit)
     unsigned int itemCount = this->infoClearQuests.size;  // src: GUESS (medium)
     if (itemCount) {
         char** cur = (char**)this->infoClearQuests.data;  // src: GUESS (medium) (array iterator)
@@ -1560,7 +1524,7 @@ void BGSStoryTeller::BuildDialogueMenuTopicArrays(int flags /* src: GUESS (low) 
         if (cur != end) {
             do {
                 char* item = *cur;  // src: GUESS (medium)
-                TagScope_14053bfc0 innerTag(0x75);  // src: GUESS (medium) (per-item tag scope, matches outer)
+                AutoMemContext innerTag(MC_AI_DIALOGUE);  // src: GUESS (medium) (per-item tag scope, matches outer)
                 ParamPair pair;  // src: GUESS (medium) (argument block passed to sub_14053c990)
                 pair.context = context;
                 pair.flags = flags;

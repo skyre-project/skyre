@@ -1,6 +1,7 @@
 // TESRace: the methods of the class, one per function of the original (docs/code-layout.md).
 // Layout: types/TESRace.h
 // Part 2: methods whose helper headers / declarations cannot share a translation unit with TESRace.cpp.
+#include "mem_context.h"
 #include "types/_nested.h"
 #include "types/TESModel.h"
 #include "types/BSStringPool__Entry.h"
@@ -136,7 +137,6 @@ extern "C" char DAT_1431e0400[];
 extern "C" char DAT_1431e0408[];
 extern "C" char vtbl_1417e16e8[];
 extern "C" char vtbl_1417e1408[];
-extern "C" __declspec(thread) unsigned tls_memContext;
 extern "C" void TESForm_LoadForm(char* self, char* rec);  // 1401e6900
 extern "C" bool TESFile_ReadData(char* rec, void* dst, unsigned n);  // 1401cdd10
 extern "C" void TESFile_GetChunkData(char* rec, void* dst);  // 1401cdf30
@@ -332,15 +332,15 @@ bool TESRace::Load(TESFile* apFile /* name src: FO4_PDB */) {
                 }
                 break;
             case 0x44494445: {  // 'EDID'
-                unsigned oldTag = tls_memContext;  // src: GUESS (medium)
-                tls_memContext = 0x65;
-                unsigned long long buf;  // src: GUESS (medium)
-                MemoryManager_AutoScrapBuffer_ctor(&buf, apFile->actualChunkSize, 8);
-                char* p = (char*)buf;  // src: GUESS (medium)
-                apFile->ReadData(p, 0x200);
-                this->SetFormEditorID(p);
-                MemoryManager_AutoScrapBuffer_dtor(&buf);
-                tls_memContext = oldTag;
+                {
+                    AutoMemContext tag(MC_GAME_FORMS);
+                    unsigned long long buf;  // src: GUESS (medium)
+                    MemoryManager_AutoScrapBuffer_ctor(&buf, apFile->actualChunkSize, 8);
+                    char* p = (char*)buf;  // src: GUESS (medium)
+                    apFile->ReadData(p, 0x200);
+                    this->SetFormEditorID(p);
+                    MemoryManager_AutoScrapBuffer_dtor(&buf);
+                }
                 break;
             }
             case 0x46525052:  // 'RPRF'
@@ -661,10 +661,10 @@ bool TESRace::Load(TESFile* apFile /* name src: FO4_PDB */) {
                     MemoryManager_AutoScrapBuffer_ctor(&buf, n, 8);
                     char* p = (char*)buf;  // src: GUESS (medium)
                     TESFile_GetChunkData((char*)apFile, p);
-                    unsigned oldTag = tls_memContext;  // src: GUESS (medium)
-                    tls_memContext = 0x65;
-                    BSFixedString_write(&tint->texturePath, p);
-                    tls_memContext = oldTag;
+                    {
+                        AutoMemContext tag(MC_GAME_FORMS);
+                        BSFixedString_write(&tint->texturePath, p);
+                    }
                     MemoryManager_AutoScrapBuffer_dtor(&buf);
                 }
                 break;

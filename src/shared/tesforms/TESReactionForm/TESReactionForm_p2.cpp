@@ -1,6 +1,7 @@
 // TESReactionForm: the methods of the class, one per function of the original (docs/code-layout.md).
 // Layout: types/TESReactionForm.h
 // Part 2: methods whose helper headers / declarations cannot share a translation unit with TESReactionForm.cpp.
+#include "mem_context.h"
 #include "types/TESReactionForm.h"
 #include "types/TESFaction.h"
 #include "types/TESFile.h"
@@ -39,7 +40,6 @@ static_assert(sizeof(Struct_1401f0510_record) == 0x10, "Struct_1401f0510_record 
 }
 // Opaque_1401f0920_ctx: an object the code only passes on; src: SHAPE (class not known)
 struct Opaque_1401f0920_ctx;
-extern "C" __declspec(thread) unsigned tls_memContext;
 typedef void (*NodeCallback)(void*, void*);
 extern "C" TESForm* TESForm_GetFormByNumericID(unsigned key);  // 1401e5860
 extern "C" TESFile* TESForm_GetFile(TESForm* form, int n);  // 1401e5ae0
@@ -47,11 +47,6 @@ extern "C" void TESForm_AddCompileIndex(unsigned* hdr, TESFile* ctx);  // 1401e6
 extern "C" void BSSimpleList_GROUP_REACTION_ptr64_RemoveAll(void* head, NodeCallback callback, Opaque_1401f0920_ctx* a3);
 extern "C" void operator_delete_sized(__int64 aw1);  // 1415a743c
 namespace {
-struct TagScope {
-    unsigned old;
-    __forceinline TagScope(unsigned tag) : old(tls_memContext) { tls_memContext = tag; }
-    __forceinline ~TagScope() { tls_memContext = old; }
-};
 
 struct ListNode {
     void* item;
@@ -133,16 +128,6 @@ typedef void (*NodeCallback)(void*, void*);
 // 1415a743c
 namespace {
 
-struct TagScope_1401f0130 {
-    unsigned old;
-    __forceinline TagScope_1401f0130(unsigned tag) : old(tls_memContext) {
-        tls_memContext = tag;
-    }
-    __forceinline ~TagScope_1401f0130() {
-        tls_memContext = old;
-    }
-};
-
 struct Entry {
     void* item;
     int count;
@@ -172,7 +157,7 @@ struct ListNode_1401f0130 {
 // sub_1401efb80: resolves form IDs in a singly-linked list and removes unresolved entries
 void TESReactionForm::InitComponent(TESFaction* fileName /* src: GUESS (low) (passed to file lookup) */) {
     SKD_FN(1401efb80);
-    TagScope tag(0x65);
+    AutoMemContext tag(MC_GAME_FORMS);
     ListNode* curr = (ListNode*)&this->reactions;
     TESFile* ctx = (TESFile*)(fileName ? (long long)TESForm_GetFile(fileName, -1) : 0);
     while (curr) {
@@ -285,7 +270,7 @@ void TESReactionForm::SaveGame(char* apSaveGameBuffer /* name src: FO4_PDB */) {
 void TESReactionForm::ModReaction(void* modTarget /* src: GUESS (medium) */, int modDelta /* src: GUESS (medium) */) {
     SKD_FN(1401f0130);
     Struct_1401f0130_a1_2* modHolder = (Struct_1401f0130_a1_2*)this;
-    TagScope_1401f0130 tag(0x65);
+    AutoMemContext tag(MC_GAME_FORMS);
     if (!modTarget || !modDelta)
         return;
 

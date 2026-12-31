@@ -1,5 +1,7 @@
 // ImageSpaceModifierInstanceForm: the methods of the class, one per function of the original (docs/code-layout.md).
 // Layout: types/ImageSpaceModifierInstanceForm.h
+#include "mem_context.h"
+#include "mem_context.h"
 #include "types/MemoryManager.h"
 #include "types/NiRefObject.h"
 #include "types/NiObject.h"
@@ -8,7 +10,6 @@
 #include "types/TESImageSpaceModifier.h"
 #include "types/BSFadeNode.h"
 #include <intrin.h>
-#include "tls_block.h"  // ModuleTlsBlock: typing view of the module TLS block
 #include <stddef.h>
 #include <windows.h>
 #include <string.h>
@@ -46,7 +47,6 @@ static_assert(sizeof(Struct_1402a3940_listSlot) == 0x10, "Struct_1402a3940_listS
 extern "C" NiObject* NiObject_ctor(NiObject* self);  // 140edcbc0
 extern "C" char DAT_14181e860[];
 typedef long long (*VF)(...);
-extern "C" long _tls_index;
 #include <stdint.h>
 #include "global_names.h"  // global names
 struct MemoryManager;
@@ -78,17 +78,6 @@ extern "C" void operator_delete_sized(void* block, unsigned long long size);  //
 // Opaque_1402a3bc0_extra: an object the code only passes on; src: SHAPE (class not known)
 struct Opaque_1402a3bc0_extra;
 extern "C" ImageSpaceModifierInstanceForm* ImageSpaceModifierInstanceForm_ctor_a35b0(void*, void*, float, float, void*);
-extern "C" __declspec(thread) unsigned tls_memContext;
-namespace {
-struct TagScope {
-    unsigned old;
-    __forceinline TagScope(unsigned v) {
-        old = tls_memContext;
-        tls_memContext = v;
-    }
-    __forceinline ~TagScope() { tls_memContext = old; }
-};
-}
 namespace {
 __forceinline void* mmAlloc(unsigned long long sz) {
     return MemoryManager::Instance().Allocate(sz, 0, 0);
@@ -255,9 +244,7 @@ ImageSpaceModifierInstanceForm* ImageSpaceModifierInstanceForm::Construct_1402a3
 long long* ImageSpaceModifierInstanceForm::Trigger(float strength /* src: GUESS (low) */, BSFadeNode* extraData /* src: GUESS (low) */) {
     SKD_FN(1402a3940);
     TESImageSpaceModifier* self /* src: GUESS (medium) */ = (TESImageSpaceModifier*)this;
-    ModuleTlsBlock* tlsData = (ModuleTlsBlock*)*(char**)(__readgsqword(0x58) + (unsigned long long)(unsigned long)_tls_index * 8);  // src: GUESS (medium)
-    unsigned savedTagScope = tlsData->memContext;  // src: GUESS (medium)
-    tlsData->memContext = 0x21;
+    AutoMemContext tag(MC_RENDER_IMAGESPACE);
 
     ImageSpaceModifierInstanceForm* result = 0;  // src: GUESS (high)
     if (self != nullptr) {
@@ -295,7 +282,6 @@ long long* ImageSpaceModifierInstanceForm::Trigger(float strength /* src: GUESS 
                 ((VF)(*(const NiRefObject_vtbl**)((long long*)result))->DeleteThis)((long long*)result);
         }
     }
-    tlsData->memContext = savedTagScope;
     return (long long*)result;
 }
 
@@ -385,7 +371,7 @@ ImageSpaceModifierInstanceForm* ImageSpaceModifierInstanceForm::DeletingDtor(uns
 void* ImageSpaceModifierInstanceForm::TriggerIfNotActive(TESImageSpaceModifier* self, float weight /* src: GUESS (low) */, void* extra__p) {
     SKD_FN(1402a3bc0);
     Opaque_1402a3bc0_extra* extra /* src: GUESS (low) */ = (Opaque_1402a3bc0_extra*)extra__p;
-    TagScope tag(0x21);
+    AutoMemContext tag(MC_RENDER_IMAGESPACE);
     Obj* result = 0;  // src: GUESS (medium) returned object, null if already listed
     if (self) {
         Node** cursor = (Node**)((*(char**)&g_tes) + 0x108);  // src: GUESS (medium) list head

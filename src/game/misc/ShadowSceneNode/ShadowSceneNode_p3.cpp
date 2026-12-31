@@ -1,10 +1,10 @@
 // ShadowSceneNode: the methods of the class, one per function of the original (docs/code-layout.md).
 // Layout: types/ShadowSceneNode.h
 // Part 3: methods whose helper headers / declarations cannot share a translation unit with ShadowSceneNode.cpp.
+#include "mem_context.h"
 #include "types/_nested.h"
 #include "polymorphic_object.h"
 #include "types/BSShadowParabolicLight.h"
-#include "tls_block.h"  // ModuleTlsBlock: typing view of the module TLS block
 #include "types/NiCullingProcess.h"
 #include "types/ShadowSceneNode.h"
 #include "types/BSGeometryListCullingProcess.h"
@@ -183,16 +183,6 @@ struct LockHold {
     ~LockHold() {
         if (l) LockLeaveRaw(l);
     }
-};
-struct TagScope_14150e1f0 {
-    unsigned* p;
-    unsigned old;
-    TagScope_14150e1f0(unsigned v) {
-        p = &tls_memContext;
-        old = *p;
-        *p = v;
-    }
-    ~TagScope_14150e1f0() { *p = old; }
 };
 }
 extern "C" void sub_14150e330(ShadowSceneNode* self, BSLight* light);
@@ -459,7 +449,7 @@ void ShadowSceneNode::AddObject(NiAVObject* obj /* src: GUESS (medium) */) {
         if ((*((unsigned char*)&obj->flags) & 1) == 0) {
             LockGuard g((char*)&this->objectListLock);  // src: GUESS (low)
             {
-                TagScope tag(0x20);  // src: GUESS (low)
+                AutoMemContext tag(MC_RENDER_ACCUMULATOR);  // src: GUESS (low)
                 BSTArray_NiPointer_NiAVObject_Add(&this->objectList1, obj);
             }
         }
@@ -540,7 +530,7 @@ void ShadowSceneNode::RemoveObject(NiNode* item, bool updatePortals /* src: GUES
     SKD_FN(14150e1f0);
     LockHold lh(&this->objectListLock);  // lock at +0x1f8
     if (item) {
-        TagScope_14150e1f0 scope(0x20);
+        AutoMemContext scope(MC_RENDER_ACCUMULATOR);
         sub_141516f70(item);
         BSTArray_NiPointer_NiAVObject_Add(&this->litGeometry, item);  // +0x1b0 array
         if (updatePortals && this->portalGraph) {
@@ -567,8 +557,7 @@ void ShadowSceneNode::EnqueueLightLocked(BSLight* light /* src: GUESS (medium) *
     if (light) {
         // lightQueueLock guards the lightQueueUpdate light queue
         Guard g(&this->lightQueueLock);  // src: GUESS (medium)
-        ModuleTlsBlock** tls = (ModuleTlsBlock**)__readgsqword(0x58);  // src: GUESS (medium)
-        int* tlsFlag = (int*)&tls[g_tls_index]->memContext;  // src: GUESS (medium)
+        int* tlsFlag = (int*)&tls_memContext;  // src: GUESS (medium)
         int savedFlag = *tlsFlag;  // src: GUESS (medium)
         // TLS tag 0x41 is held while the array push runs (BSTArray_PushRefPtr)
         *tlsFlag = 0x41;

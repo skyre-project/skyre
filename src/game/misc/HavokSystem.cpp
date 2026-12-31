@@ -1,11 +1,11 @@
 // HavokSystem: the methods of the class, one per function of the original (docs/code-layout.md).
 // Layout: types/HavokSystem.h
+#include "mem_context.h"
 #include "types/HavokSystem.h"
 #include <new>
 #include "polymorphic_object.h"
 #include <windows.h>
 #include "global_names.h"  // global names
-extern "C" __declspec(thread) unsigned int tls_memContext;
 extern "C" void* DAT_143338718;
 extern "C" void* DAT_143338720;
 extern "C" char DAT_141a88c08[];
@@ -13,22 +13,12 @@ extern "C" void bhkWorld_InitSystem();
 extern "C" void sub_140ceb390(char* a);
 namespace {
 
-struct TagScope {
-    unsigned int old;
-    __forceinline TagScope(unsigned int tag) : old(tls_memContext) {
-        tls_memContext = tag;
-    }
-    __forceinline ~TagScope() {
-        tls_memContext = old;
-    }
-};
-
 struct SingletonObj {
     void* vtbl;
     __forceinline SingletonObj() {
         g_pHavokThreadMemorySink = this;
         vtbl = HavokThreadMemorySink_vftable;
-        TagScope scope(0x2f);
+        AutoMemContext scope(MC_HAVOK_SYSTEM);
         sub_140ceb390((char*)this);
     }
 };
@@ -41,7 +31,7 @@ extern "C" void bhkWorld_Shutdown(void);
 // static
 void HavokSystem::Init() {
     SKD_FN(1410952f0);
-    TagScope scope(0x2f);
+    AutoMemContext scope(MC_HAVOK_SYSTEM);
     bhkWorld_InitSystem();
     if (!g_pHavokThreadMemorySink) {
         SingletonObj* mem = (SingletonObj*)&g_HavokThreadMemorySink;

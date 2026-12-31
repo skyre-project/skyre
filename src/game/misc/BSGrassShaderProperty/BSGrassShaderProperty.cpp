@@ -1,5 +1,7 @@
 // BSGrassShaderProperty: the methods of the class, one per function of the original (docs/code-layout.md).
 // Layout: types/BSGrassShaderProperty.h
+#include "mem_context.h"
+#include "mem_context.h"
 #include "module_tls.h"
 #include "types/BSShaderLightData.h"
 #include "types/MemoryManager.h"
@@ -26,19 +28,9 @@ struct Struct_14151d790_fadeAlphas {
 static_assert(sizeof(Struct_14151d790_fadeAlphas) == 0x18, "Struct_14151d790_fadeAlphas layout");
 }
 
-extern "C" __declspec(thread) unsigned tls_memContext;
 extern "C" unsigned int BSLightingShaderProperty_CopyMembers(BSLightingShaderProperty* self, BSLightingShaderProperty* dst, NiCloningProcess* cloningProcess);  // 141518700
 extern "C" BSGrassShaderProperty* BSGrassShaderProperty_ctor(char* self);  // 14151d790
 namespace {
-struct TagScope {
-    unsigned old;
-    __forceinline TagScope(unsigned tag) : old(tls_memContext) {
-        tls_memContext = tag;
-    }
-    __forceinline ~TagScope() {
-        tls_memContext = old;
-    }
-};
 
 struct CloneObj {
     char pad[0x1d0];
@@ -75,17 +67,6 @@ extern "C" unsigned char DAT_1420d6812;
 extern "C" long long DAT_1433d4c30;
 extern "C" long long BSShaderProperty_RenderPassArray_Add(long long* self, long long a2, BSShaderProperty* a3, BSGeometry* a4, int a5, char a6, long long extraArg0, long long extraArg1, long long extraArg2, long long extraArg3);  // 1414e78e0
 // BSShaderProperty::AppendRenderPass
-namespace {
-struct TagScope_14151d9b0 {
-    unsigned old;
-    __forceinline TagScope_14151d9b0(unsigned tag) : old(tls_memContext) {
-        tls_memContext = tag;
-    }
-    __forceinline ~TagScope_14151d9b0() {
-        tls_memContext = old;
-    }
-};
-}
 extern "C" void* BSShader_MakeRenderPass(void* mgr, BSShaderProperty* self, long long a2, unsigned tag, bool b, void* p);  // 141555820
 extern "C" void operator_delete_sized();  // 1415a743c
 typedef void (*FnArg1)(void*);
@@ -94,15 +75,6 @@ struct MemoryManager;
 struct BSGrassShaderProperty;
 // 14151d790
 namespace {
-struct TagScope_14151dcd0 {
-    unsigned old;
-    __forceinline TagScope_14151dcd0(unsigned tag) : old(tls_memContext) {
-        tls_memContext = tag;
-    }
-    __forceinline ~TagScope_14151dcd0() {
-        tls_memContext = old;
-    }
-};
 
 struct Obj1D0 {
     char pad[0x1d0];
@@ -121,7 +93,7 @@ struct Obj1D0 {
 // Clones a 0x1D0-byte object under TLS alloc tag 0x1E and copies fields at +0x180/+0x184.
 NiObject* BSGrassShaderProperty::CreateClone(NiCloningProcess* cloning /* src: GUESS (low) */) {
     SKD_FN(14151d570);
-    TagScope scope(0x1E);
+    AutoMemContext scope(MC_RENDER_PROPERTY);
     BSGrassShaderProperty* clone = (BSGrassShaderProperty*)new CloneObj();  // src: GUESS (medium)
     BSLightingShaderProperty_CopyMembers(this, clone, cloning);  // src: GUESS (low)
     clone->clampMode = this->clampMode;
@@ -152,8 +124,8 @@ BSGrassShaderProperty* BSGrassShaderProperty::Construct() {
     this->grassShadowPasses.unk00 = 0;
     this->grassShadowPasses.unk08 = 0;
     ModuleTlsBlock* tls = (ModuleTlsBlock*)((char**)__readgsqword(0x58))[g_tls_index];  // src: GUESS (low) (thread-local data block)
-    TlsRestore g{(char*)tls, tls->memContext};
-    tls->memContext = 0x1e;
+    TlsRestore g{(char*)tls, tls_memContext};
+    tls_memContext = MC_RENDER_PROPERTY;
     this->SetMaterial(this->material, true);
     *(char**)&this->lightData = (char*)grassLightData;
     this->grassDepthPass = nullptr;
@@ -199,7 +171,7 @@ void* BSGrassShaderProperty::GetRenderPasses(BSGeometry* geometry, uint32_t rend
     }
 
     __int64* passArray = (__int64*)((char*)this + passOffset);  // src: GUESS (medium)
-    TagScope_14151d9b0 scope(0x1A);
+    AutoMemContext scope(MC_RENDER_SYSTEM);
 
     if (this->lastRenderPassState != 1 || *passArray == 0) {
         BSShaderProperty_RenderPassArray_Clear(passArray);  // src: GUESS (low)
@@ -306,7 +278,7 @@ __forceinline BSGrassShaderProperty* NewGrassShaderProperty() {
 // body: MUDCRAB (gamebryo/nimain/Owner151d6e0.cpp)
 BSGrassShaderProperty* BSGrassShaderProperty::CreateObject_14151d6e0() {
     SKD_FN(14151d6e0);
-    TagScope tag(0x3d);  // thread-local allocation tag
+    AutoMemContext tag(MC_GB_SYSTEM);  // thread-local allocation tag
     return NewGrassShaderProperty();
 }
 
@@ -335,6 +307,6 @@ void* BSGrassShaderProperty::GetRenderPasses_ShadowMapOrMask_14151db90(void* b, 
 // static
 void* BSGrassShaderProperty::Create_14151dcd0() {
     SKD_FN(14151dcd0);
-    TagScope_14151dcd0 scope(0x3D);
+    AutoMemContext scope(MC_GB_SYSTEM);
     return new Obj1D0();
 }

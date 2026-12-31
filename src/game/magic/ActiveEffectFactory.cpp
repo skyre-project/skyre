@@ -1,5 +1,7 @@
 // ActiveEffectFactory: the methods of the class, one per function of the original (docs/code-layout.md).
 // Layout: types/ActiveEffectFactory.h
+#include "mem_context.h"
+#include "mem_context.h"
 #include "types/ActiveEffectFactory.h"
 #include "types/Struct_1405c0150.h"
 #include "types/SpellItem.h"
@@ -41,14 +43,6 @@ static_assert(sizeof(Struct_1405d0c20_info) == 0xC4, "Struct_1405d0c20_info layo
 extern "C" unsigned int ActiveEffect_SetEnchantmentSource(ActiveEffect* p, TESObjectARMO* q, char r);  // 1405bb320
 extern "C" unsigned DAT_14369a278;
 extern "C" char DAT_143211470[];
-namespace {
-struct TagScope {
-    unsigned* p;
-    unsigned old;
-    TagScope(unsigned* s, unsigned v) : p(s), old(*s) { *s = v; }
-    ~TagScope() { *p = old; }
-};
-}
 namespace {
 // Struct_1405d3ec0_unk30: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_1405d3ec0_unk30 {
@@ -146,8 +140,7 @@ ActiveEffect* ActiveEffectFactory::Activate(TESObjectREFR* ctx /* src: GUESS (lo
     SKD_FN(1405d0c20);
     ActiveEffect* result = 0;  // src: GUESS (medium)
     // per-thread TLS block slot for this module; holds the tag word
-    unsigned* tagSlot = (unsigned*)((char*)((char**)__readgsqword(0x58))[g_tls_index] + 0x768);  // src: GUESS (medium)
-    TagScope tagGuard(tagSlot, 0x5F);  // src: GUESS (low)
+    AutoMemContext tagGuard(MC_GAME_EFFECTS);  // src: GUESS (low)
     Struct_1405d0c20_info* info;  // src: GUESS (medium)
     if (source)
         info = (Struct_1405d0c20_info*)source->effectSetting;

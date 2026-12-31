@@ -1,5 +1,6 @@
 // QueuedCharacter: the methods of the class, one per function of the original (docs/code-layout.md).
 // Layout: types/QueuedCharacter.h
+#include "mem_context.h"
 #include "types/NiRefObject.h"
 #include "types/QueuedReference.h"
 #include "types/QueuedCharacter.h"
@@ -15,16 +16,6 @@ extern "C" __declspec(thread) void* tls_backgroundLoadingRef;
 extern "C" bool BSPointerHandleManagerInterface_GetSmartPointer_7ed00(void* handle, void* out);  // 14017ed00
 extern "C" void QueuedCharacter_AttachHeadParts(QueuedCharacter* self, void* param_2, void* param_3, void* param_4);  // 140198c30
 namespace {
-struct TagScope_140198ac0 {
-    unsigned old;
-    __forceinline TagScope_140198ac0(unsigned tag /* src: GUESS (medium) */) {
-        old = tls_memContext;
-        tls_memContext = tag;
-    }
-    __forceinline ~TagScope_140198ac0() {
-        tls_memContext = old;
-    }
-};
 
 struct RefGuard {
     char* p;  // src: GUESS (medium) refcounted object pointer; its header sits at +0x20
@@ -36,18 +27,6 @@ struct RefGuard {
                 ((NiRefObject*)rcObj)->DeleteThis();
             }
         }
-    }
-};
-}
-namespace {
-struct TagScope_140198bd0 {
-    unsigned old;
-    __forceinline TagScope_140198bd0(unsigned tag) {
-        old = tls_memContext;
-        tls_memContext = tag;
-    }
-    __forceinline ~TagScope_140198bd0() {
-        tls_memContext = old;
     }
 };
 }
@@ -73,7 +52,7 @@ QueuedCharacter* QueuedCharacter::Construct(unsigned* ahRef /* name src: FO4_PDB
 // sub_140198ac0: runs sub_140193770 and, if +0x2c8 is set, binds TLS +0x5f0/+0x5f8 around sub_140198c30.
 unsigned int QueuedCharacter::ProcessDeferredLoad() {
     SKD_FN(140198ac0);
-    TagScope_140198ac0 tag(this->context);  // src: GUESS (medium) scope tag taken from unk18
+    AutoMemContext tag((MEM_CONTEXT)(this->context));  // src: GUESS (medium) scope tag taken from unk18
     unsigned char res = this->QueuedReference::BackgroundClone(nullptr, nullptr, nullptr);  // src: GUESS (medium) call result, true when the first step succeeds
     if (res && this->cloned3D != nullptr) {
         unsigned handle = this->refHandle;  // src: GUESS (medium) handle read from unk2C0
@@ -100,7 +79,7 @@ extern "C" void SKD_MAY_THROW(140198c30)(QueuedCharacter* self) throw(...);  // 
 void QueuedCharacter::Create3D() {
     SKD_FN(140198bd0);
     // Restore the previous TLS tag when the scope ends.
-    TagScope_140198bd0 tag(this->context);
+    AutoMemContext tag((MEM_CONTEXT)(this->context));
     if (this->cloned3D == nullptr) {
         SKD_MAY_THROW(140198c30)(this);
     }

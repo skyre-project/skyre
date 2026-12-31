@@ -199,7 +199,7 @@ void BSScript__UnlinkedTypes__Object::Dtor() {
 void* BSScript__UnlinkedTypes__Object::ClearClassInfo() {
     SKD_FN(1414db7c0);
     Struct_1414db7c0_self* self = (Struct_1414db7c0_self*)this;
-    TagScope tag(0x17);  // src: GUESS (low) (allocation tag scope)
+    AutoMemContext tag(MC_VM_TYPES);  // src: GUESS (low) (allocation tag scope)
     BSFixedString_assign_b11e0(&self->name, GetEmptyUserEvent());
     BSFixedString_assign_b11e0(&self->parentClass, GetEmptyUserEvent());
     BSFixedString_assign_b11e0(&self->docString, InputEvent_QUserEvent_7eed0());

@@ -1,5 +1,6 @@
 // NiBlendQuaternionInterpolator: the methods of the class, one per function of the original (docs/code-layout.md).
 // Layout: types/NiBlendQuaternionInterpolator.h
+#include "mem_context.h"
 #include "types/MemoryManager.h"
 #include <stddef.h>
 #include <stdint.h>
@@ -15,21 +16,10 @@ struct NiStream;
 
 // Opaque_140f6cfe0_cloning: an object the code only passes on; src: SHAPE (class not known)
 struct Opaque_140f6cfe0_cloning;
-extern "C" __declspec(thread) unsigned tls_memContext;
 extern "C" char vtbl_141a56b08[];
 extern "C" __m128 DAT_14331ec90;
 extern "C" NiBlendInterpolator* NiBlendInterpolator_ctor_5ccf0(NiBlendInterpolator* self);  // 140f5ccf0
 namespace {
-
-struct TagScope {
-    unsigned old;
-    __forceinline TagScope(unsigned tag) : old(tls_memContext) {
-        tls_memContext = tag;
-    }
-    __forceinline ~TagScope() {
-        tls_memContext = old;
-    }
-};
 
 // local clone type, renamed so it does not clash with the global header struct
 struct BlendQuatInterpInstance {  // src: GUESS (low)
@@ -59,7 +49,7 @@ extern "C" void operator_delete_sized(void* block, unsigned long long size);  //
 NiObject* NiBlendQuaternionInterpolator::CreateClone(void* cloningProcess__p /* src: GUESS (medium) */) {
     SKD_FN(140f74550);
     Opaque_140f6cfe0_cloning* cloningProcess = (Opaque_140f6cfe0_cloning*)cloningProcess__p;
-    TagScope scope(0x3F);  // src: GUESS (medium)
+    AutoMemContext scope(MC_GB_ANIMATION);  // src: GUESS (medium)
     BlendQuatInterpInstance* clone = new BlendQuatInterpInstance();  // src: GUESS (high)
     this->CopyMembers((char*)clone, (char*)cloningProcess);
     _mm_storeu_ps((float*)&clone->m_kQuaternionValue, _mm_loadu_ps(&this->quaternionValueW));  // copy quaternion value at +0x48; src: GUESS (confidence: medium) (read off the code: member BlendQuatInterpInstance::m_kQuaternionValue (float[4], 16 bytes))

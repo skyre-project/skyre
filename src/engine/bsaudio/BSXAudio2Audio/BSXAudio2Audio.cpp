@@ -1,5 +1,7 @@
 // BSXAudio2Audio: the methods of the class, one per function of the original (docs/code-layout.md).
 // Layout: types/BSXAudio2Audio.h
+#include "mem_context.h"
+#include "mem_context.h"
 #include "public_slots.h"
 #include "types/BSIReverbType.h"
 #include "skd_ints.h"
@@ -213,16 +215,6 @@ extern "C" void* DAT_1420cc310;
 extern "C" char DAT_141a204c8[];
 extern "C" void operator_delete_sized(void* block, unsigned int size);  // 1415a743c
 namespace {
-extern "C" __declspec(thread) unsigned tls_memContext;  // module TLS +0x768
-
-struct TagScope {
-    unsigned* slot;
-    unsigned old;
-    TagScope(unsigned v) : slot(&tls_memContext), old(*slot) { *slot = v; }
-    ~TagScope() { *slot = old; }
-};
-}
-namespace {
 // Struct_140cd8360_Creator_DAT_1432739d8: the fields this code uses; src: SHAPE (4 accesses, class not known)
 struct Struct_140cd8360_Creator_DAT_1432739d8 {
     unsigned char _pad_0[0x4];
@@ -283,12 +275,9 @@ struct Creator {
 void* BSXAudio2Audio::ReleaseGameSound_140cd6fb0(BSGameSound* gameSound) {
     SKD_FN(140cd6fb0);
     void** tlsSlots = (void**)__readgsqword(0x58);  // src: GUESS (low) (TEB TLS array, reused as return value)
-    int* tlsFlags = (int*)((char*)tlsSlots[g_tls_index] + 0x768);  // src: GUESS (medium) (per-thread flags at +0x768)
-    int savedFlags = *tlsFlags;  // src: GUESS (high) (restored at the end)
-    *tlsFlags = 0x2C;  // scope marker held while the sound is released
+    AutoMemContext tag(MC_AUDIO_SOUND);
     if (gameSound)
         tlsSlots = (void**)(*(BSGameSound_vtbl**)(gameSound))->__vecDelDtor(gameSound, 1);
-    *tlsFlags = savedFlags;
     return tlsSlots;  // src: GUESS (low)
 }
 
@@ -315,9 +304,7 @@ BSXAudio2Audio* BSXAudio2Audio::Construct() {
 // Shutdown: flush two object tables, release held objects, FreeLibrary, CoUninitialize, restore TLS tag.
 void BSXAudio2Audio::Shutdown() {
     SKD_FN(140cd7470);
-    int* tlsFlag = (int*)(*((char**)__readgsqword(0x58) + g_tls_index) + 0x768);  // src: GUESS (medium) per-thread state slot
-    int savedFlag = *tlsFlag;  // src: GUESS (medium) restored at exit
-    *tlsFlag = 0x2B;
+    AutoMemContext tag(MC_AUDIO_SYSTEM);
     ((void (*)(void*))(*(IXAudio2_vtbl**)this->XAudio)->StopEngine)(this->XAudio);
 
     // first object table: release sub-object, then owned object
@@ -381,7 +368,6 @@ void BSXAudio2Audio::Shutdown() {
         CreateGraphs_hXAudio2Dll = nullptr;
     }
     CoUninitialize();
-    *tlsFlag = savedFlag;
 }
 
 // sub_140cd7bb0  name: BSXAudio2Audio::ApplyReverbType  // src: COMMONLIB (vtable slot 0x7: void ApplyReverbType(const BSIReverbType* a_reverbType, std::uint32_t a_tickLength) override)
@@ -591,7 +577,7 @@ BSXAudio2Audio* BSXAudio2Audio::DeletingDtor(unsigned int flags /* src: GUESS (m
 // TLS tag scope: set module-TLS word to 0x2C, call a2->vfunc[0x90](a2) if non-null, restore.
 void* BSXAudio2Audio::ReleaseSourceVoice(BSXAudio2GameSound* sound /* src: GUESS (medium) */) {
     SKD_FN(140cd7a60);
-    TagScope s(0x2C);
+    AutoMemContext s(MC_AUDIO_SOUND);
     if (sound)
         return ((void* (*)(void*))(*(const IXAudio2Voice_vtbl**)(sound))->DestroyVoice)(sound);  // class: GUESS (confidence: medium) (read, not recorded)
     return nullptr;

@@ -1,5 +1,6 @@
 // NiKeyframeManager: the methods of the class, one per function of the original (docs/code-layout.md).
 // Layout: types/NiKeyframeManager.h
+#include "mem_context.h"
 #include "types/NiRefObject.h"
 #include "types/NiBinaryStream.h"
 #include "types/NiTimeController.h"
@@ -71,20 +72,12 @@ struct Struct_140f7d930_map {
 };
 static_assert(sizeof(Struct_140f7d930_map) == 0x28, "Struct_140f7d930_map layout");
 }
-extern "C" __declspec(thread) unsigned tls_memContext;
 extern "C" char DAT_141a59870[];
 extern "C" char DAT_141a59770[];
 struct MemoryManager;
 extern "C" char DAT_141a59830[];
 extern "C" void* crt_memset(void* dst, int val, unsigned long long n);
 // 1415a97f8
-namespace {
-struct TagScope {
-    unsigned old;
-    TagScope(unsigned v) : old(tls_memContext) { tls_memContext = v; }
-    ~TagScope() { tls_memContext = old; }
-};
-}
 // Opaque_140f7dc40_slots: an object the code only passes on; src: SHAPE (class not known)
 struct Opaque_140f7dc40_slots;
 namespace {
@@ -102,14 +95,6 @@ struct Struct_140f7dc40_table {
 static_assert(sizeof(Struct_140f7dc40_table) == 0x28, "Struct_140f7dc40_table layout");
 }
 // 1415a97f8
-namespace {
-struct TagScope_140f7dc40 {
-    unsigned old;  // src: GUESS (medium) saved previous alloc tag
-    TagScope_140f7dc40(unsigned v /* src: GUESS (medium) new alloc tag */) : old(tls_memContext) { tls_memContext = v; }
-    ~TagScope_140f7dc40() { tls_memContext = old; }
-};
-}
-
 // sub_140f7d690  name: NiKeyframeManager::LoadBinary  // src: LE_MAP (?LoadBinary@NiKeyframeManager@@UAEXAAVNiStream@@@Z, LE matcher vttail_end candidate, its LE name = the FO4 name (exact key); FO4 side agrees: FO4 candidate rank 1, Diaphora SE-FO4 run 2, Diaphora SE-FO4 run 1)
 // Reads a count-prefixed record table from a stream, building name/value entries into self+0x48.
 long long NiKeyframeManager::LoadNameTable(NiStream* stream /* src: GUESS (high) */) {
@@ -247,7 +232,7 @@ char NiKeyframeManager::Add(NiSequence* refObj /* src: FO4_PDB */ /* src: GUESS 
 NiKeyframeManager* NiKeyframeManager::Construct_140f7d930() {
     SKD_FN(140f7d930);
     try {
-        TagScope scope(0x3f);
+        AutoMemContext scope(MC_GB_ANIMATION);
         NiKeyframeManager* obj = (NiKeyframeManager*)MemoryManager::Instance().Allocate(0x70, 0, false);  // src: GUESS (medium)
         if (obj) {
             obj->Construct();  // src: GUESS (low)
@@ -275,7 +260,7 @@ NiKeyframeManager* NiKeyframeManager::Construct_140f7d930() {
 NiKeyframeManager* NiKeyframeManager::Construct_140f7dc40() {
     SKD_FN(140f7dc40);
     try {
-        TagScope_140f7dc40 scope(0x3f);  // src: GUESS (medium) RAII restore of the alloc tag
+        AutoMemContext scope(MC_GB_ANIMATION);  // src: GUESS (medium) RAII restore of the alloc tag
         NiKeyframeManager* obj = (NiKeyframeManager*)MemoryManager::Instance().Allocate(0x70, 0, false);  // src: GUESS (medium) allocated 0x70-byte object
         if (obj) {
             obj->Construct();  // src: GUESS (low)

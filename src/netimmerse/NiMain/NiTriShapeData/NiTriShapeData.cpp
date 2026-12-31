@@ -1,5 +1,7 @@
 // NiTriShapeData: the methods of the class, one per function of the original (docs/code-layout.md).
 // Layout: types/NiTriShapeData.h
+#include "mem_context.h"
+#include "mem_context.h"
 #include "types/NiBinaryStream.h"
 #include "types/NiStream.h"
 #include "types/NiTriBasedGeomData.h"
@@ -12,7 +14,6 @@
 #include <stddef.h>
 #include "types/NiGeometryData.h"
 #include "skd_ints.h"
-#include "tls_block.h"  // ModuleTlsBlock: typing view of the module TLS block
 #include "types/MemoryManager.h"
 #include "global_names.h"  // global names
 
@@ -44,14 +45,6 @@ extern "C" unsigned* DAT_14331d980;
 extern "C" float DAT_141b5be28;
 struct MemoryManager;
 extern "C" unsigned DAT_14369a278;
-namespace {
-struct TagScope {
-    unsigned* slot;
-    unsigned old;
-    TagScope(unsigned* s, unsigned v) : slot(s), old(*s) { *s = v; }
-    ~TagScope() { *slot = old; }
-};
-}
 // 140cde250
 namespace {
 struct TagScope_140f17950 {
@@ -356,8 +349,7 @@ unsigned long long NiTriShapeData::CalculateNormals_140f1f0a0() {
 // static
 NiTriShapeData* NiTriShapeData::CreateObject() {
     SKD_FN(140f17350);
-    ModuleTlsBlock* tls = (ModuleTlsBlock*)*(char**)((char*)__readgsqword(0x58) + (unsigned long long)g_tls_index * 8);
-    TagScope g((unsigned*)&tls->memContext, 0x3d);
+    AutoMemContext g(MC_GB_SYSTEM);
     NiTriShapeData* p = (NiTriShapeData*)MemoryManager::Instance().Allocate(0x80, 0, 0);
     if (p) {
         p->Construct_140f1f020();

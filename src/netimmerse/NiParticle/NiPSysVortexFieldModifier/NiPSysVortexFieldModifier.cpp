@@ -1,5 +1,6 @@
 // NiPSysVortexFieldModifier: the methods of the class, one per function of the original (docs/code-layout.md).
 // Layout: types/NiPSysVortexFieldModifier.h
+#include "mem_context.h"
 #include "types/NiCloningProcess.h"
 #include "types/MemoryManager.h"
 #include <stdint.h>
@@ -57,22 +58,12 @@ struct Struct_140fbc6a0_cloning {
 };
 static_assert(sizeof(Struct_140fbc6a0_cloning) == 0x30, "Struct_140fbc6a0_cloning layout");
 }
-extern "C" __declspec(thread) unsigned tls_memContext;
 extern "C" char vtbl_141a673a0[];
 extern "C" float DAT_14331c458;
 extern "C" float DAT_14331c45c;
 extern "C" float DAT_14331c460;
 extern "C" void* NiPSysFieldModifier_ctor_c12a0(void* self);  // 140fc12a0
 namespace {
-struct TagScope {
-    unsigned old;
-    __forceinline TagScope(unsigned tag) : old(tls_memContext) {
-        tls_memContext = tag;
-    }
-    __forceinline ~TagScope() {
-        tls_memContext = old;
-    }
-};
 
 struct NiPSysVortexFieldModifier_140fbbf00 {
     void* vftable;
@@ -123,7 +114,7 @@ struct TagScope_140fbc150 {
 NiObject* NiPSysVortexFieldModifier::CreateClone(void* kCloning /* name src: FO4_PDB */) {
     SKD_FN(140fbbf00);
     NiCloningProcess* cloning = (NiCloningProcess*)kCloning;
-    TagScope scope(0x42);
+    AutoMemContext scope(MC_GB_PARTICLES);
     Struct_140fbbf00_clone* clone = (Struct_140fbbf00_clone*)new NiPSysVortexFieldModifier_140fbbf00();  // src: GUESS (medium)
     this->NiPSysFieldModifier::CopyFields((char*)clone, cloning);
     // copy the three trailing float fields (unk50..unk58) from the source

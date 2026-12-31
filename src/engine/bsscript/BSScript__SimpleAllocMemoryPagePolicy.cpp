@@ -1,5 +1,7 @@
 // BSScript__SimpleAllocMemoryPagePolicy: the methods of the class, one per function of the original (docs/code-layout.md).
 // Layout: types/BSScript__SimpleAllocMemoryPagePolicy.h
+#include "mem_context.h"
+#include "mem_context.h"
 #include "types/MemoryManager.h"
 #include "types/BSScript__SimpleAllocMemoryPagePolicy.h"
 #include <stdint.h>
@@ -25,18 +27,10 @@ extern "C" unsigned int DAT_14369a278;
 extern "C" void* BSAutoLock_BSSpinLock_ctor(void* guard, void* lock);  // 140199fa0
 extern "C" bool BSScript_IMemoryPagePolicy_CreatePage(unsigned int size, void* slot);  // 1414a3fb0
 namespace {
-struct TagScope {
-    int* p;
-    int old;
-    TagScope(int* q, int v) : p(q), old(*q) { *q = v; }
-    ~TagScope() { *p = old; }
-};
-}
-namespace {
 struct TagScope_1414a3d60 {
-    unsigned int* p;  // src: GUESS (medium) -- TLS slot being tagged
-    unsigned int saved;  // src: GUESS (medium) -- previous tag value
-    explicit TagScope_1414a3d60(unsigned int* q /* src: GUESS (medium) */) : p(q), saved(*q) { *q = 0x14; }
+    unsigned* p;  // src: GUESS (medium) -- TLS slot being tagged
+    unsigned saved;  // src: GUESS (medium) -- previous tag value
+    explicit TagScope_1414a3d60(unsigned* q /* src: GUESS (medium) */) : p(q), saved(*q) { *q = 0x14; }
     ~TagScope_1414a3d60() { *p = saved; }
 };
 struct LockWord {
@@ -44,7 +38,6 @@ struct LockWord {
     volatile long count;  // src: GUESS (medium) -- recursion depth
 };
 }
-extern "C" __declspec(thread) unsigned tls_memContext;
 namespace {
 struct SpinLockGuard {
     volatile unsigned long* lock;
@@ -90,8 +83,7 @@ BSScript__SimpleAllocMemoryPagePolicy* BSScript__SimpleAllocMemoryPagePolicy::Si
 unsigned int BSScript__SimpleAllocMemoryPagePolicy::Allocate(unsigned int requestSize /* src: GUESS (medium) */, int mode /* src: GUESS (low) */, void* buffer /* src: GUESS (low) */) {
     SKD_FN(1414a3c20);
     // per-thread tag stored in TLS block, restored on scope exit
-    int* tlsTag = (int*)((char*)((void**)__readgsqword(0x58))[g_tls_index] + 0x768);  // src: GUESS (medium)
-    TagScope tag(tlsTag, 0x14);
+    AutoMemContext tag(MC_VM_SYSTEM);
     unsigned int result = 0;  // src: GUESS (medium)
     unsigned int size, maxMem, curMem, overage;  // src: GUESS (medium)
     Struct_1414a3c20_lockOwner* lockOwner;  // src: GUESS (medium)
@@ -149,7 +141,7 @@ LABEL_15:
 // sub_1414a3d60: sets TLS tag 0x14, pulls up to N bytes via guarded counter, releases recursive lock.
 unsigned int BSScript__SimpleAllocMemoryPagePolicy::AllocatePage_1414a3d60(void* out /* src: GUESS (medium) */) {
     SKD_FN(1414a3d60);
-    unsigned int* tls = (unsigned int*)(*((char**)__readgsqword(0x58) + g_tls_index) + 0x768);  // src: GUESS (medium)
+    unsigned int* tls = &tls_memContext;  // src: GUESS (medium)
     TagScope_1414a3d60 tag(tls);  // src: GUESS (medium)
     unsigned int result = 0;  // src: GUESS (medium) -- return code: 0 ok, 1 read failed, 2 nothing to pull
     // papy2 2026-11-22: DisposePage(out) -- retail +0x1a mov rbp,rdx keeps rdx = out and +0x56 call [rax+0x20] (slot 4,
@@ -188,9 +180,7 @@ unsigned int BSScript__SimpleAllocMemoryPagePolicy::AllocatePage_1414a3d60(void*
 // sub_1414a3e50: locked free of a sized block via MemoryManager
 void BSScript__SimpleAllocMemoryPagePolicy::Deallocate(unsigned** blockPtr /* src: GUESS (medium) */) {
     SKD_FN(1414a3e50);
-    unsigned* tagSlot = &tls_memContext;  // src: GUESS (medium)
-    unsigned oldTag = *tagSlot;  // src: GUESS (medium)
-    *tagSlot = 0x14;
+    AutoMemContext tag(MC_VM_SYSTEM);
     if (*blockPtr) {
         // lock is the policy's dataLock (offset 0x18)
         SpinLockGuard guard((volatile unsigned long*)&this->dataLock);  // src: GUESS (low)
@@ -205,7 +195,6 @@ void BSScript__SimpleAllocMemoryPagePolicy::Deallocate(unsigned** blockPtr /* sr
             }
         }
     }
-    *tagSlot = oldTag;
 }
 
 // sub_1414a3f80  name: BSScript::IMemoryPagePolicy::~IMemoryPagePolicy  // src: EXE (RTTI BSScript::IMemoryPagePolicy; scalar deleting destructor stores vtbl_141b257a0)

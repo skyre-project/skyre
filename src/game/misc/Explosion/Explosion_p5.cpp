@@ -403,7 +403,7 @@ bool Explosion::TestExplosionUnderWater() {
 Struct_1401d36e0* Explosion::SpawnExplosion(void* d__p) {
     SKD_FN(1407e42b0);
     LaunchData* d /* src: GUESS (medium) (launch data argument) */ = (LaunchData*)d__p;
-    TagScope tag(0x60);  // src: GUESS (medium) (alloc tag scope 0x60)
+    AutoMemContext tag(MC_GAME_EXPLOSION);  // src: GUESS (medium) (alloc tag scope 0x60)
     Struct_1401d36e0* launched = 0;  // src: GUESS (medium) (object returned by factory vfunc 1)
     if (!d->base || !d->src) return launched;
     {

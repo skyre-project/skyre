@@ -1,5 +1,6 @@
 // name: BGSLoadedReferenceCollection: create the only one  // src: GUESS (confidence: high) (allocates it, builds its nine maps and stores it in pLoadedReferenceCollection)
 // Creates the collection of the loaded references, one map per kind, under the memory tag 0x59.
+#include "mem_context.h"
 #include "types/BGSLoadedReferenceCollection.h"
 #include "types/MemoryManager.h"
 #include <intrin.h>
@@ -31,18 +32,9 @@ extern "C" unsigned int DAT_14369a278;
 extern "C" void* DAT_1431a5730;
 
 
-extern "C" __declspec(thread) unsigned tls_memContext;
-
-namespace {
-struct MemoryTagScope {
-    unsigned saved;
-    __forceinline explicit MemoryTagScope(unsigned tag) : saved(tls_memContext) { tls_memContext = tag; }
-    __forceinline ~MemoryTagScope() { tls_memContext = saved; }
-};
-}
 
 extern "C" void* sub_1402963c0() throw(...) {
-    MemoryTagScope tag(0x59);  // src: GUESS (high)
+    AutoMemContext tag(MC_GAME_SYSTEM);  // src: GUESS (high)
     void* memory = MemoryManager::Instance().Allocate(sizeof(BGSLoadedReferenceCollection), 0, false);  // src: GUESS (high)
     BGSLoadedReferenceCollection* collection = memory ? (BGSLoadedReferenceCollection*)new (memory) EmptyCollection : nullptr;  // src: GUESS (high)
     pLoadedReferenceCollection = collection;

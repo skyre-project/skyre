@@ -1,5 +1,6 @@
 // OpenEffect: the methods of the class, one per function of the original (docs/code-layout.md).
 // Layout: types/OpenEffect.h
+#include "mem_context.h"
 #include "types/REFR_LOCK.h"
 #include "types/ActiveEffect.h"
 #include "types/OpenEffect.h"
@@ -19,19 +20,6 @@ extern "C" long long TESObjectREFR_UnLock(void* self);  // 140301500
 extern "C" void operator_delete_sized(void* block, unsigned long long size);  // 1415a743c
 struct MemoryManager;
 // 140cde250
-namespace {
-extern "C" __declspec(thread) unsigned tls_memContext;  // module TLS +0x768
-
-struct TagScope {
-    unsigned old;
-    TagScope() {
-        old = tls_memContext;
-        tls_memContext = 0x5F;
-    }
-    ~TagScope() { tls_memContext = old; }
-};
-}
-
 // sub_1405d9910  name: OpenEffect::OpenEffect  // src: FO4_PDB (OpenEffect::OpenEffect, name bridge: our GUESS name, sim 1.00, call graph consistent)
 // OpenEffect constructor: runs base ctor, sets vftable to OpenEffect, returns this.
 OpenEffect* OpenEffect::Construct(TESObjectREFR* apCaster /* name src: FO4_PDB */, MagicItem* apSpell /* name src: FO4_PDB */, long long apEffect /* name src: FO4_PDB */) {
@@ -85,7 +73,7 @@ OpenEffect* OpenEffect::DeletingDtor(unsigned int flags /* src: GUESS (medium) *
 // static
 OpenEffect* OpenEffect::Instantiate(TESObjectREFR* apCaster /* name src: FO4_PDB */, MagicItem* apSpell /* name src: FO4_PDB */, long long apEffect /* name src: FO4_PDB */) {
     SKD_FN(1405d9940);
-    TagScope tag;
+    AutoMemContext tag(MC_GAME_EFFECTS);
     // MemoryManager::GetThreadScrapHeap allocates the 0x90-byte OpenEffect block
     ActiveEffect* effect = (ActiveEffect*)MemoryManager::Instance().Allocate(0x90, 0, false);  // src: GUESS (medium)
     if (effect) {

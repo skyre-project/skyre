@@ -1,29 +1,13 @@
 // name: BSScript::LoadTaggedPair  // src: GUESS (confidence: low) (reads one stream byte via vtable slot 0x20, then two sub_1409c13a0 loads under a TLS tag scope)
 // sub_1409bf110: stream read of 1 byte + two sub_1409c13a0 calls under TLS tag 0x18
+#include "mem_context.h"
 #include "types/BSMemStorage.h"
 
-extern "C" __declspec(thread) unsigned tls_memContext;
 
 extern "C" unsigned char sub_1409c13a0(BSMemStorage* a1, BSMemStorage* a2);
 
-namespace {
-struct TagScope {
-    unsigned* p;
-    unsigned old;
-    __forceinline TagScope(unsigned tag) {
-        unsigned* s = &tls_memContext;
-        p = s;
-        old = *s;
-        *s = tag;
-    }
-    __forceinline ~TagScope() {
-        *p = old;
-    }
-};
-}
-
 extern "C" void sub_1409bf110(BSMemStorage* stream /* src: GUESS (medium) */, BSMemStorage* dataA /* src: GUESS (low) */, BSMemStorage* dataB /* src: GUESS (low) */) {
-    TagScope ts(0x18);
+    AutoMemContext ts(MC_VM_BINDING);
     char readByte;  // src: GUESS (medium) receives the 1-byte stream read
     stream->Read(1, &readByte);
     sub_1409c13a0(stream, dataA);

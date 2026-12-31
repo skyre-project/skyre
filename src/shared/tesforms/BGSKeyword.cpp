@@ -77,7 +77,7 @@ void** BGSKeyword::Destruct() {
 // alloc tag 0x65 -> SetFormEditorID vtbl[0x33]) / OBND; finishes by setting formFlags bit 3.
 bool BGSKeyword::Load(TESFile* mod /* src: GUESS (high) */) {
     SKD_FN(140391fe0);
-    TagScope outer(0x65);
+    AutoMemContext outer(MC_GAME_FORMS);
     TESForm_LoadForm(this, mod);
     for (int tag = mod->GetCurrentSubRecordType(); tag != 0; tag = mod->GetCurrentSubRecordType()) {
         switch (tag) {
@@ -85,7 +85,7 @@ bool BGSKeyword::Load(TESFile* mod /* src: GUESS (high) */) {
             this->LoadObjectBound(mod);
             break;
         case 0x44494445: {  // 'EDID'
-            TagScope scope(0x65);
+            AutoMemContext scope(MC_GAME_FORMS);
             ScrapBuf buf(mod->actualChunkSize, 8);
             Opaque_140391fe0_scrapData* scrapData = (Opaque_140391fe0_scrapData*)buf.p;  // src: GUESS (medium) scratch buffer for the EDID string
             mod->ReadData(scrapData, 0x200);

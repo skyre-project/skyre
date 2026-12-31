@@ -1,6 +1,7 @@
 // NiPSysGravityStrengthCtlr: the methods of the class, one per function of the original (docs/code-layout.md).
 // Layout: types/NiPSysGravityStrengthCtlr.h
 // Part 2: methods whose helper headers / declarations cannot share a translation unit with NiPSysGravityStrengthCtlr.cpp.
+#include "mem_context.h"
 #include "types/MemoryManager.h"
 #include "types/NiPSysModifierFloatCtlr.h"
 #include <windows.h>
@@ -9,22 +10,12 @@
 #include "global_names.h"  // global names
 struct MemoryManager;
 extern "C" char DAT_141a64b20[];
-extern "C" __declspec(thread) unsigned tls_memContext;
-namespace {
-struct TagScope {
-    unsigned* slot;
-    unsigned old;
-    TagScope(unsigned* s, unsigned v) : slot(s), old(*s) { *s = v; }
-    ~TagScope() { *slot = old; }
-};
-}
-
 // sub_140fb1320  name: NiPSysGravityStrengthCtlr::Create  // src: GUESS (confidence: medium) (allocates 0x60-byte ctlr under TLS tag 0x42)
 // Allocate and construct NiPSysGravityStrengthCtlr (0x60 bytes) under TLS tag 0x42; returns object or null.
 // static
 NiPSysModifierFloatCtlr* NiPSysGravityStrengthCtlr::Create() {
     SKD_FN(140fb1320);
-    TagScope g(&tls_memContext, 0x42);
+    AutoMemContext g(MC_GB_PARTICLES);
     NiPSysGravityStrengthCtlr* result;  // src: GUESS (high)
     NiPSysGravityStrengthCtlr* ctlr = (NiPSysGravityStrengthCtlr*)MemoryManager::Instance().Allocate(0x60, 0, false);  // src: GUESS (medium)
     if (ctlr) {

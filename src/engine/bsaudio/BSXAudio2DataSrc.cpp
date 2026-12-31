@@ -1,5 +1,6 @@
 // BSXAudio2DataSrc: the methods of the class, one per function of the original (docs/code-layout.md).
 // Layout: types/BSXAudio2DataSrc.h
+#include "mem_context.h"
 #include "types/BSResource__Stream.h"
 #include "polymorphic_object.h"
 #include "types/NiBinaryStream.h"
@@ -78,7 +79,6 @@ extern "C" unsigned long long* MemoryManager_AutoScrapBuffer_ctor(unsigned long 
 extern "C" void MemoryManager_AutoScrapBuffer_dtor(unsigned long long* pp);  // 140cddfd0
 extern "C" int BSResource_GetStream(void* req, void* outStream);  // 140ece9b0
 extern "C" char* BSResource_FileID_ctor_d3d40(char* a, char* b, char* c);  // 140ed3d40
-extern "C" __declspec(thread) unsigned tls_memContext;
 extern "C" int32_t DAT_1420cc938;
 extern "C" char* DAT_1420cc940;
 extern "C" uint32_t DAT_1420cc968;
@@ -214,17 +214,6 @@ extern "C" unsigned int _tls_index;
 // 140cdca30
 namespace {
 
-struct TagScope {
-    unsigned int oldTag;
-    __forceinline TagScope(unsigned int tag) {
-        oldTag = tls_memContext;
-        tls_memContext = tag;
-    }
-    __forceinline ~TagScope() {
-        tls_memContext = oldTag;
-    }
-};
-
 struct SeekEntry {
     unsigned int val;
     static void* operator new[](size_t count) {
@@ -252,15 +241,6 @@ static_assert(sizeof(Struct_140cdc280_a1) == 0x28, "Struct_140cdc280_a1 layout")
 extern "C" unsigned int DAT_14369a278;
 namespace {
 namespace {
-// sets the thread's allocation context for the length of a scope
-// the thread's allocation context, at TLS offset 0x768 (our name for it: tls_memContext)
-struct AllocContextScope_140cdc3d0 {
-    unsigned int saved;
-    explicit AllocContextScope_140cdc3d0(unsigned int context) : saved(tls_memContext) {
-        tls_memContext = context;
-    }
-    ~AllocContextScope_140cdc3d0() { tls_memContext = saved; }
-};
 
 // the stream object at this+0x10 as this function sees it; only slot 0A is called here, the slots before it are placeholders
 class StreamStandIn_140cdc3d0 {
@@ -287,7 +267,7 @@ bool BSXAudio2DataSrc::DoQueuedSyncOpen(uint32_t* reqIn) {
     SKD_FN(140cdb780);
     unsigned* tlsTagSlot = &tls_memContext;  // src: GUESS (medium)
     unsigned savedTag = *tlsTagSlot;  // src: GUESS (medium)
-    *tlsTagSlot = 0x2D;
+    *tlsTagSlot = MC_AUDIO_VOICE;
 
     StreamPtr stream;
     bool valid = true;  // src: GUESS (medium)
@@ -473,11 +453,6 @@ BSXAudio2DataSrc* BSXAudio2DataSrc::DeletingDtor(unsigned int deleteFlags /* src
 // sub_140cdc2e0  name: BSXAudio2DataSrc::StartReadFromStream  // src: LE_MAP (?StartReadFromStream@BSXAudio2DataSrc@@QAE_NAAUStreamPacket@1@@Z, matched within its source file (tools: small pool), confidence: high: second source: the FO4 pair found the same way)
 
 namespace {
-struct ReadTag {
-    unsigned int saved;
-    ReadTag(unsigned int tag) : saved(tls_memContext) { tls_memContext = tag; }
-    ~ReadTag() { tls_memContext = saved; }
-};
 // the stream a sound is read from, as far as this function calls it
 struct SoundStreamView {
     virtual void Slot00();
@@ -504,7 +479,7 @@ struct SoundStreamView {
 bool BSXAudio2DataSrc::StartReadFromStream(uint32_t* outInfo /* src: GUESS (low) */) throw(...) {
     SKD_FN(140cdc2e0);
     BSXAudio2GameSound* self = (BSXAudio2GameSound*)this;
-    ReadTag tag(0x2D);
+    AutoMemContext tag(MC_AUDIO_VOICE);
     const unsigned long long offset = (uint32_t)(self->durationMilliseconds + outInfo[1]);  // src: GUESS (medium) offset into sound
     const unsigned int room = outInfo[0x4044] - 2 * ((SoundStreamView*)self->requests.unk08)->margin;  // src: GUESS (medium) raw available bytes
     unsigned long long count = room;  // src: GUESS (medium)
@@ -516,7 +491,7 @@ bool BSXAudio2DataSrc::StartReadFromStream(uint32_t* outInfo /* src: GUESS (low)
     unsigned long long prepared;  // src: GUESS (low)
     int err;  // src: GUESS (medium) HRESULT-style status
     {
-        ReadTag inner(0x2D);
+        AutoMemContext inner(MC_AUDIO_VOICE);
         err = ((SoundStreamView*)self->requests.unk08)->Prepare(prepared, 0);
     }
     return err == 0 && !((SoundStreamView*)self->requests.unk08)->busy &&
@@ -529,7 +504,7 @@ bool BSXAudio2DataSrc::StartReadFromStream(uint32_t* outInfo /* src: GUESS (low)
 bool BSXAudio2DataSrc::DoFinishAsyncOpen() {
     SKD_FN(140cdbd80);
     BSXAudio2GameSound* self /* src: GUESS (high) */ = (BSXAudio2GameSound*)this;
-    TagScope tagScope(0x2D);  // src: GUESS (medium)
+    AutoMemContext tagScope(MC_AUDIO_VOICE);  // src: GUESS (medium)
     bool result = true;  // src: GUESS (medium)
 
     Struct_140cdbd80_stream* stream = (Struct_140cdbd80_stream*)self->requests.unk08;  // src: GUESS (medium)
@@ -641,7 +616,7 @@ uint32_t BSXAudio2DataSrc::MillisecondsToSamples(uint32_t sampleRate /* src: GUE
 bool BSXAudio2DataSrc::TestReadFromStream() {
     SKD_FN(140cdc3d0);
     // the query runs under allocation context 0x2D; the scope restores the previous one on return
-    AllocContextScope_140cdc3d0 scope(0x2D);
+    AutoMemContext scope(MC_AUDIO_VOICE);
     // this+0x10 is the embedded stream object; its class is not in the shown headers.
     StreamStandIn_140cdc3d0* stream = (StreamStandIn_140cdc3d0*)this->stream;
     uint64_t result;  // src: GUESS (low)

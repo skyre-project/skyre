@@ -1,5 +1,6 @@
 // BGSProcedureHover: the methods of the class, one per function of the original (docs/code-layout.md).
 // Layout: types/BGSProcedureHover.h
+#include "mem_context.h"
 #include "polymorphic_object.h"
 #include "types/Struct_140474aa0.h"
 #include "types/Struct_1404748b0.h"
@@ -135,8 +136,6 @@ struct Tmp {
 };
 }
 namespace {
-}
-namespace {
 // Struct_140474d60_unk00: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_140474d60_unk00 {
     unsigned char _pad_0[0x10];
@@ -168,7 +167,6 @@ extern "C" float DAT_1420ced8c;
 extern "C" float DAT_1420ced90;
 extern "C" char* DAT_1431e7768;
 extern "C" char DAT_143350988[];
-extern "C" __declspec(thread) unsigned tls_memContext;
 namespace {
 
 struct Vec3 {
@@ -221,19 +219,6 @@ struct SmartPtr0 {
     }
     __forceinline ~SmartPtr0() {
         ReleaseRef0(p);
-    }
-};
-
-struct TagScope {
-    unsigned* slot;
-    unsigned old;
-    __forceinline TagScope(unsigned tag) {
-        slot = &tls_memContext;
-        old = *slot;
-        *slot = tag;
-    }
-    __forceinline ~TagScope() {
-        *slot = old;
     }
 };
 
@@ -291,17 +276,6 @@ struct SmartPtr {
                 ((PolymorphicObject*)p)->DeletingDtor(1);
             }
         }
-    }
-};
-
-struct TagScope_1404751f0 {
-    unsigned old;
-    __forceinline TagScope_1404751f0(unsigned tag) {
-        old = tls_memContext;
-        tls_memContext = tag;
-    }
-    __forceinline ~TagScope_1404751f0() {
-        tls_memContext = old;
     }
 };
 
@@ -608,7 +582,7 @@ void BGSProcedureHover::ProcessHigh(Struct_140474b30* hoverContext /* src: GUESS
         return;
     }
 
-    TagScope tagGuard(0x4E);
+    AutoMemContext tagGuard(MC_NM_PATH);
     BGSAIOperationsMeter_LogPathing(BGSAIOperationsMeter_pInstance);
 
     if ((hoverActor->actorState1.lifeState & 0x1C0000) == 0x80000) {
@@ -741,7 +715,7 @@ void BGSProcedureHover::ProcessLow(Struct_140474b30* args /* src: GUESS (low) */
         return;
     }
 
-    TagScope_1404751f0 tagGuard(0x4E);
+    AutoMemContext tagGuard(MC_NM_PATH);
     actor->SetFlyState(2, 0, 0);
 
     RefObj_1404751f0* obj = (RefObj_1404751f0*)new AllocObj();

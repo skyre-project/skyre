@@ -60,7 +60,7 @@ struct VKbd : DevBase {
 // static
 BSWin32KeyboardDevice* BSInputDeviceFactory::CreateInputDevice(int aeDeviceID /* name src: FO4_PDB */) {
     SKD_FN(140d6eba0);
-    TagScope tag(0x59);
+    AutoMemContext tag(MC_GAME_SYSTEM);
     char* device = 0;  // src: GUESS (medium)
     if (aeDeviceID == 0) {
         device = (char*)new Kbd;

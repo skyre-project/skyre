@@ -1,5 +1,6 @@
 // NiAmbientLight: the methods of the class, one per function of the original (docs/code-layout.md).
 // Layout: types/NiAmbientLight.h
+#include "mem_context.h"
 #include "types/NiLight.h"
 #include "types/NiAmbientLight.h"
 #include "types/NiCloningProcess.h"
@@ -13,22 +14,11 @@ struct NiLight;
 extern "C" char DAT_141a4ca30[];
 extern "C" void NiLight_dtor_ed1f0(NiLight* a);  // 140eed1f0
 extern "C" void operator_delete_sized(void* block, unsigned long long size);  // 1415a743c
-extern "C" __declspec(thread) unsigned tls_memContext;
 struct MemoryManager;
 extern "C" char vtbl_141a4ca30[];
 extern "C" NiLight* NiLight_ctor(NiLight* self);
 // 140eed140
 namespace {
-
-struct TagScope {
-    unsigned old;
-    __forceinline TagScope(unsigned tag) : old(tls_memContext) {
-        tls_memContext = tag;
-    }
-    __forceinline ~TagScope() {
-        tls_memContext = old;
-    }
-};
 
 struct NiAmbientLight_140f0f510 {
     void* vftable;
@@ -55,15 +45,6 @@ struct TagGuard {
     ~TagGuard() { *p = old; }
 };
 }
-namespace {
-struct TagScope_140f0f730 {
-    unsigned* slot;
-    unsigned old;
-    TagScope_140f0f730(unsigned* s, unsigned v) : slot(s), old(*s) { *s = v; }
-    ~TagScope_140f0f730() { *slot = old; }
-};
-}
-
 // sub_140f0f700  name: NiAmbientLight::NiAmbientLight  // src: FO4_PDB (NiAmbientLight::NiAmbientLight, Diaphora best match (Equal assembly, ratio 1.000), agrees with candidate rank 1)
 // sub_140f0f700: NiAmbientLight-style ctor; base ctor call, then vptr store, returns this.
 NiLight* NiAmbientLight::Construct_140f0f700() {
@@ -90,7 +71,7 @@ NiAmbientLight* NiAmbientLight::DeletingDtor(unsigned int flags /* src: GUESS (m
 void* NiAmbientLight::CreateClone_140f0f510(NiCloningProcess* ctx) {
     SKD_FN(140f0f510);
     NiLight* src = (NiLight*)this;
-    TagScope scope(0x3D);
+    AutoMemContext scope(MC_GB_SYSTEM);
     NiAmbientLight_140f0f510* dst = new NiAmbientLight_140f0f510();
     src->CopyMembers((char*)dst, ctx);
     return dst;
@@ -102,7 +83,7 @@ void* NiAmbientLight::CreateClone_140f0f510(NiCloningProcess* ctx) {
 NiLight* NiAmbientLight::CreateObject() {
     SKD_FN(140f0f640);
     TagGuard g;
-    g.p = (unsigned*)((char*)((char**)__readgsqword(0x58))[g_tls_index] + 0x768);
+    g.p = &tls_memContext;
     g.old = *g.p;
     *g.p = 0x3D;
     NiAmbientLight* light = (NiAmbientLight*)MemoryManager::Instance().Allocate(0x140, 0, 0);  // src: GUESS (medium)
@@ -119,7 +100,7 @@ NiLight* NiAmbientLight::CreateObject() {
 // static
 NiLight* NiAmbientLight::Create() {
     SKD_FN(140f0f730);
-    TagScope_140f0f730 ts(&tls_memContext, 0x3D);
+    AutoMemContext ts(MC_GB_SYSTEM);
     NiAmbientLight* light = (NiAmbientLight*)MemoryManager::Instance().Allocate(0x140, 0, false);  // src: GUESS (medium)
     if (light) {
         light->Construct();  // src: GUESS (low)

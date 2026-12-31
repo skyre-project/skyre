@@ -1,7 +1,7 @@
 // bhkPrismaticConstraint: the methods of the class, one per function of the original (docs/code-layout.md).
 // Layout: types/bhkPrismaticConstraint.h
+#include "mem_context.h"
 #include "polymorphic_object.h"
-#include "tls_block.h"  // ModuleTlsBlock: typing view of the module TLS block
 #include "types/MemoryManager.h"
 #include "types/bhkPrismaticConstraint.h"
 #include "types/bhkConstraint.h"
@@ -66,20 +66,7 @@ struct TagGuard {
     ~TagGuard() { *slot = old; }
 };
 }
-extern "C" __declspec(thread) unsigned tls_memContext;
 // module TLS +0x768
-namespace {
-struct TagScope_141092f20 {
-    unsigned* slot;
-    unsigned old;
-    explicit TagScope_141092f20(unsigned v) {
-        slot = &tls_memContext;
-        old = *slot;
-        *slot = v;
-    }
-    ~TagScope_141092f20() { *slot = old; }
-};
-}
 struct MemoryManager;
 extern "C" bhkRefObject* bhkRefObject_ctor(bhkRefObject* self);  // 141082510
 namespace {
@@ -133,9 +120,7 @@ void* bhkPrismaticConstraint::Destruct() {
 // sub_141092d30: TLS-tagged scope; allocate 0x20-byte bhkPrismaticConstraint, init vtables/counters, call sub_141091ca0.
 bhkPrismaticConstraint* bhkPrismaticConstraint::CreateClone(long long resolveArg /* src: GUESS (low) */) {
     SKD_FN(141092d30);
-    unsigned int tlsSlot = g_tls_index;  // src: GUESS (medium)
-    ModuleTlsBlock* tlsBlock = (ModuleTlsBlock*)*(char**)(__readgsqword(0x58) + (unsigned long long)tlsSlot * 8);  // src: GUESS (medium)
-    TagScope tag((int*)&tlsBlock->memContext);
+    TagScope tag((int*)&tls_memContext);
     bhkPrismaticConstraint* clone = (bhkPrismaticConstraint*)MemoryManager::Instance().Allocate(0x20, 0, 0);  // src: GUESS (medium)
     if (clone) {
         clone->Construct();
@@ -183,7 +168,7 @@ bhkSerializable* bhkPrismaticConstraint::GetOrCreateCinfo(bool* outIsNull /* src
 // sub_141092f20: TLS-tagged release of the object held at +0x18 (guarded by a2), then clear +0x18.
 void bhkPrismaticConstraint::KillCinfo(bool doRelease /* src: GUESS (medium) */) {
     SKD_FN(141092f20);
-    TagScope_141092f20 tag(0x32);  // src: GUESS (medium)
+    AutoMemContext tag(MC_HAVOK_CONSTRAINT);  // src: GUESS (medium)
     if (doRelease) {
         bhkSerializable* serial = this->serializable;  // src: GUESS (low)
         if (serial) {
@@ -223,9 +208,8 @@ float* bhkPrismaticConstraint::GetHavokConstraint(char* arg /* src: GUESS (low) 
 // static
 bhkPrismaticConstraint* bhkPrismaticConstraint::Create_141092c60() {
     SKD_FN(141092c60);
-    unsigned tlsIndex = g_tls_index;  // src: GUESS (medium)
     // per-thread TLS block; the tag value is set for the scope and restored on exit
-    unsigned* tagSlot = (unsigned*)(((char**)__readgsqword(0x58))[tlsIndex] + 0x768);  // src: GUESS (medium)
+    unsigned* tagSlot = &tls_memContext;  // src: GUESS (medium)
     TagScope_141092c60 tag(tagSlot);
 
     // one-time init guard for the allocator (state 2 = ready)

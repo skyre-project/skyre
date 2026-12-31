@@ -1,5 +1,7 @@
 // TESModel: the methods of the class, one per function of the original (docs/code-layout.md).
 // Layout: types/TESModel.h
+#include "mem_context.h"
+#include "mem_context.h"
 #include "types/NiNode.h"
 #include "slot_call.h"
 #include "types/NiObject.h"
@@ -28,7 +30,6 @@
 #include "types/NiObjectNET.h"
 #include "types/FixedStrings.h"
 #include "skd_ints.h"
-#include "tls_block.h"  // ModuleTlsBlock: typing view of the module TLS block
 #include <windows.h>
 #include "global_names.h"  // global names
 #include "mem_tag_scope_core_tls.h"
@@ -175,13 +176,6 @@ extern char DAT_1421a3cb0[];
 extern int DAT_1421a3cb8;
 extern char vtbl_1417faf50[];
 }
-namespace {
-struct TagScope {
-    unsigned saved;
-    TagScope(unsigned t) : saved(tls_memContext) { tls_memContext = t; }
-    ~TagScope() { tls_memContext = saved; }
-};
-}
 extern "C" void CRT_EHVectorDestructorIterator(void* ptr, unsigned long long size, unsigned long long count, void (*dtor)(void*));  // 1415a7e5c
 extern "C" void operator_delete_array_sized(void* block, unsigned long long size);  // 1415a7f50
 extern "C" void EmptyFunction_ec230(void*);  // 1401ec230
@@ -191,17 +185,6 @@ struct BSStringPool__Entry;
 extern "C" void* RTDynamicCast_a97da(void*, long, void*, void*, int);  // 1415a97da
 extern "C" u64* BSFixedString_write(u64* self, const char* str);  // 140eb1120
 extern "C" unsigned int DAT_14369a278;
-namespace {
-struct TagScope_1401ead10 {
-    unsigned int* p;
-    unsigned int old;
-    TagScope_1401ead10(unsigned int* pp, unsigned int v) : p(pp) {
-        old = *p;
-        *p = v;
-    }
-    ~TagScope_1401ead10() { *p = old; }
-};
-}
 extern "C" void TESFile_GetChunkData(void*, void*);  // 1401cdf30
 extern "C" void TESModel_LoadModelChildDataChunkIntoArrays_eaf50(void*, void*, void*, void*, TESFile*);  // 1401eaf50
 struct Holder;
@@ -316,16 +299,6 @@ extern "C" void operator_delete_sized(__int64 aw1);  // 1415a743c
 extern "C" char vtbl_1417df548[];
 extern "C" char vtbl_1417faf50[];
 namespace {
-struct TagScope_1401ec350 {
-    unsigned* slot;
-    unsigned old;
-    __forceinline TagScope_1401ec350(unsigned tag) {
-        slot = &tls_memContext;
-        old = *slot;
-        *slot = tag;
-    }
-    __forceinline ~TagScope_1401ec350() { *slot = old; }
-};
 
 struct VecElem {
     void* p;
@@ -355,7 +328,7 @@ struct TESModelObj : BaseComp {
 
     __forceinline ~TESModelObj() {
         vt = vtbl_1417faf50;
-        TagScope_1401ec350 tag(0x65);
+        AutoMemContext tag(MC_GAME_FORMS);
         VecElem* a = arr10;
         if (a)
             delete[] a;
@@ -412,14 +385,6 @@ extern "C" void BipedAnim_AttachEquipmentNode(void*, void*, void*, void*, int); 
 extern "C" void BSTArrayBase_ClearAndDeallocate(void*);  // 14020aea0
 extern "C" void NiCloningProcess_TableType_NiObject_NiObject_dtor(void*);  // 14020ade0
 namespace {
-struct TagScope_14021c5f0 {
-    unsigned old;
-    __forceinline TagScope_14021c5f0(unsigned v) {
-        old = tls_memContext;
-        tls_memContext = v;
-    }
-    __forceinline ~TagScope_14021c5f0() { tls_memContext = old; }
-};
 struct Ref {
     void** vt;
     volatile long rc;
@@ -579,7 +544,7 @@ TESModel* TESModel::Construct() {
     SKD_FN(1401ea8e0);
     ((void**)this)[0] = vtbl_1417faf50;
     BSFixedString_ctor_b1040(&this->model, InputEvent_QUserEvent_7eed0());
-    TagScope g(0x65);  // src: GUESS (low) (RAII allocation-tag scope guard)
+    AutoMemContext g(MC_GAME_FORMS);  // src: GUESS (low) (RAII allocation-tag scope guard)
     if (BSFixedString_QEmptyString_guard > _Init_thread_epoch) {
         _Init_thread_header(&BSFixedString_QEmptyString_guard);
         if (BSFixedString_QEmptyString_guard == -1) {
@@ -601,8 +566,7 @@ TESModel* TESModel::Construct() {
 void TESModel::ClearDataComponent() {
     SKD_FN(1401eabc0);
     // Save the caller's allocation tag and set the tag used for the body.
-    unsigned savedTag = tls_memContext;  // src: GUESS (medium)
-    tls_memContext = 0x65;
+    AutoMemContext tag(MC_GAME_FORMS);
     char* textureBuf = (char*)this->textures;  // src: GUESS (medium)
     if (textureBuf) {
         // Count header sits 8 bytes before the element buffer.
@@ -617,7 +581,6 @@ void TESModel::ClearDataComponent() {
     this->addons = nullptr;
     // numAddons (uint16 at 0x22) is cleared with a single byte store; kept as-is to match the code.
     *(char*)&this->numAddons = 0;
-    tls_memContext = savedTag;
 }
 
 // sub_1401eacb0  name: TESModel::CopyComponent  // src: COMMONLIB (vtable slot 0x3: void CopyComponent(BaseFormComponent* a_rhs) override)
@@ -635,9 +598,7 @@ void* TESModel::CopyComponent_1401eacb0(BaseFormComponent* rhs) {
 // sub_1401ead10: set TLS tag word (+0x768) to 0x65 around sub_140eb1120(self+8, str), restoring after.
 uint64_t* TESModel::SetModel(const char* apModel /* name src: FO4_PDB */) {
     SKD_FN(1401ead10);
-    unsigned int tlsIndex = g_tls_index;  // src: GUESS (medium) (TLS slot index global)
-    ModuleTlsBlock* tlsBlock = *(ModuleTlsBlock**)((char*)__readgsqword(0x58) + (uint64_t)tlsIndex * 8);  // src: GUESS (medium) (current thread's TLS block)
-    TagScope_1401ead10 tagScope(&tlsBlock->memContext, 0x65);  // src: GUESS (medium)
+    AutoMemContext tagScope(MC_GAME_FORMS);  // src: GUESS (medium)
     return BSFixedString_write((uint64_t*)&this->model, apModel);
 }
 
@@ -742,7 +703,7 @@ void* TESModel::DeletingDtor(unsigned int deleteFlags /* src: GUESS (high) */) {
 void TESModel::AddOrUpdateSubstitution(const char* name /* src: GUESS (medium) */, int key /* src: GUESS (medium) */, unsigned long long value /* src: GUESS (medium) */) {
     SKD_FN(1401ed4e0);
     TESModelTextureSwap* self /* src: GUESS (medium) */ = (TESModelTextureSwap*)this;
-    TagScopeP tag(0x65);  // src: GUESS (low)
+    AutoMemContext tag(MC_GAME_FORMS);  // src: GUESS (low)
     if (name && value) {
         Ent* found = 0;  // src: GUESS (medium)
         if (key != -1) {

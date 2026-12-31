@@ -1,5 +1,6 @@
 // MapCameraStates__Exit: the methods of the class, one per function of the original (docs/code-layout.md).
 // Layout: types/MapCameraStates__Exit.h
+#include "mem_context.h"
 #include "types/Struct_140998970.h"
 #include "types/TESCameraState.h"
 #include "types/Struct_140996740.h"
@@ -58,7 +59,7 @@ MapCameraStates__Exit* MapCameraStates__Exit::Destruct_1409971e0(char deleteFlag
 // sub_1409988d0  name: MapCameraStates::Exit::Update  // src: LE_MAP (?Update@Exit@MapCameraStates@@MAEXAAV?$BSTSmartPointer@VTESCameraState@@UBSTSmartPointerIntrusiveRefCount@@@@@Z, matched by vtable slot 0x3 of MapCameraStates::Exit)
 void MapCameraStates__Exit::SendMessages() {
     SKD_FN(1409988d0);
-    unsigned* slot = (unsigned*)(*(char**)(__readgsqword(0x58) + (unsigned long long)g_tls_index * 8) + 0x768);  // src: GUESS (medium)
+    unsigned* slot = &tls_memContext;  // src: GUESS (medium)
     TagScope g(slot);
     g_pUIMessageQueue->AddMessage(&g_pInterfaceStrings->mapMenu, 3, 0);
     g_pUIMessageQueue->AddMessage(&g_pInterfaceStrings->hudMenu, 1, 0);

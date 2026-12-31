@@ -1,5 +1,6 @@
 // bhkUtilFunctions: the methods of the class, one per function of the original (docs/code-layout.md).
 // Layout: types/bhkUtilFunctions.h
+#include "mem_context.h"
 #include "types/bhkUtilFunctions.h"
 #include "engine_views.h"
 #include "tls_block.h"  // ModuleTlsBlock: typing view of the module TLS block
@@ -359,7 +360,7 @@ unsigned int bhkUtilFunctions::ReplaceConstraints(NiAVObject* self, int kind /* 
     SKD_FN(1410527f0);
     unsigned int* tlsPtr = &tls_memContext;
     unsigned int oldTag = *tlsPtr;
-    *tlsPtr = 0x32;
+    *tlsPtr = MC_HAVOK_CONSTRAINT;
 
     if (self && kind == 8) {
         bhkNiCollisionObject* collObj = self->GetBhkCollisionObject();  // src: GUESS (medium) collision object of node

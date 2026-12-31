@@ -1,5 +1,6 @@
 // BGSPrimitiveBox: the methods of the class, one per function of the original (docs/code-layout.md).
 // Layout: types/BGSPrimitiveBox.h
+#include "mem_context.h"
 #include "types/MemoryManager.h"
 #include "types/BGSPrimitiveBox.h"
 #include <windows.h>
@@ -47,13 +48,7 @@ extern "C" uint32_t DAT_1420cedb8;
 extern "C" float DAT_14331c458;
 extern "C" float DAT_14331c45c;
 extern "C" float DAT_14331c460;
-extern "C" __declspec(thread) unsigned tls_memContext;
 namespace {
-struct TagScope {
-    unsigned old;
-    __forceinline TagScope(unsigned tag) : old(tls_memContext) { tls_memContext = tag; }
-    __forceinline ~TagScope() { tls_memContext = old; }
-};
 
 struct AABB {
     char pad[0x40];
@@ -110,7 +105,7 @@ bool BGSPrimitiveBox::IsInside(float* aPoint /* name src: FO4_PDB */) {
 void* BGSPrimitiveBox::MakeMultiBoundShape(const float* akAngle /* name src: FO4_PDB */) {
     SKD_FN(1402133c0);
     const uint32_t* bits /* src: GUESS (medium) */ = (const uint32_t*)this;
-    TagScope tag(0x1f);  // src: GUESS (low)
+    AutoMemContext tag(MC_RENDER_PRIMITIVE);  // src: GUESS (low)
     __m128 mask = kMask_AllA;  // src: GUESS (low)
     float thresh = kFloat_0p01_copy3;  // src: GUESS (low)
     float x = _mm_cvtss_f32(_mm_and_ps(_mm_set_ss(akAngle[0]), mask));  // src: GUESS (low)

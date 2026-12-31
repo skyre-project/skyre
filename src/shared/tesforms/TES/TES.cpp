@@ -1,5 +1,6 @@
 // TES: the methods of the class, one per function of the original (docs/code-layout.md).
 // Layout: types/TES.h
+#include "mem_context.h"
 #include "types/TES__SystemEventAdapter.h"
 #include "types/TESWorldSpace.h"
 #include "types/Sky.h"
@@ -375,7 +376,7 @@ TES* TES::Construct(void* apPathname /* name src: FO4_PDB */, NiNode* apRoot /* 
 
     unsigned* tls = &tls_memContext;
     unsigned savedOuter = *tls;
-    *tls = 0x59;
+    *tls = MC_GAME_SYSTEM;
     sub_140ec7d80(&static_cast<BSTEventSinkT<BSResource__ArchiveStreamOpenedEvent>&>(*self));
     g_TES_ctor_int_3 = 1;
     g_bhkWorld_ptr = (void*)TESObjectREFR_FilteredAddObject;
@@ -416,7 +417,7 @@ TES* TES::Construct(void* apPathname /* name src: FO4_PDB */, NiNode* apRoot /* 
     gridArray->Init(true);
 
     unsigned savedMid = *tls;
-    *tls = 0xc;
+    *tls = MC_FILE_RESOURCE;
     sub_1402a17c0();
     IOManager* tm = (IOManager*)MMAlloc(0x128);
     IOManager* tmo = 0;
@@ -452,7 +453,7 @@ TES* TES::Construct(void* apPathname /* name src: FO4_PDB */, NiNode* apRoot /* 
     *(void**)&self->objRoot = apRoot;
 
     unsigned savedTag3 = *tls;
-    *tls = 0x5a;
+    *tls = MC_GAME_MISC;
     NiNode* tn = (NiNode*)MMAlloc(0x130);
     if (tn) {
         tn->Ctor(0);

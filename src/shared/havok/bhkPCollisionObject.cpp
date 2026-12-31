@@ -1,5 +1,6 @@
 // bhkPCollisionObject: the methods of the class, one per function of the original (docs/code-layout.md).
 // Layout: types/bhkPCollisionObject.h
+#include "mem_context.h"
 #include "types/ahkpWorld.h"
 #include "types/bhkWorldObject.h"
 #include "types/bhkSerializable.h"
@@ -15,7 +16,6 @@
 #include "types/NiCloningProcess.h"
 #include "types/MemoryManager.h"
 #include <stddef.h>
-#include "tls_block.h"  // ModuleTlsBlock: typing view of the module TLS block
 #include "global_names.h"  // global names
 extern "C" void operator_delete_sized(void*, unsigned long long);  // 1415a743c
 extern "C" __m128 DAT_14181aba0;
@@ -69,22 +69,11 @@ struct WorldLockGuard {
 };
 }
 struct bhkNiCollisionObject;
-extern "C" __declspec(thread) unsigned tls_memContext;
 struct MemoryManager;
 extern "C" void* vtbl_141828518[];
 extern "C" bhkNiCollisionObject* bhkNiCollisionObject_ctor_6add0(bhkNiCollisionObject* self);
 // 14106add0
 namespace {
-
-struct TagScope {
-    unsigned prev;
-    __forceinline TagScope(unsigned tag) : prev(tls_memContext) {
-        tls_memContext = tag;
-    }
-    __forceinline ~TagScope() {
-        tls_memContext = prev;
-    }
-};
 
 struct Obj {
     void* vftable;
@@ -104,15 +93,6 @@ struct Obj {
 }
 extern "C" char DAT_141828518[];
 // 140cde250
-namespace {
-
-struct TagScope_1410852a0 {
-    unsigned* p;
-    unsigned old;
-    explicit TagScope_1410852a0(unsigned v) : p(&tls_memContext), old(*p) { *p = v; }
-    ~TagScope_1410852a0() { *p = old; }
-};
-}
 extern "C" unsigned DAT_14369a278;
 // 140cde250
 namespace {
@@ -240,7 +220,7 @@ void bhkPCollisionObject::NitohkTransform() {
 // sub_141085180: clone/create bhkPCollisionObject (alloc 0x28 under tag 0x45, base ctor sub_14106add0, init sub_14106aa10)
 void* bhkPCollisionObject::CreateClone_141085180(NiCloningProcess* cloningProcess) {
     SKD_FN(141085180);
-    TagScope scope(0x45);
+    AutoMemContext scope(MC_GB_COLLISION);
     Obj* p = new Obj();
     this->CloneBodyReference((bhkNiCollisionObject*)p, (char*)cloningProcess);
     return p;
@@ -251,7 +231,7 @@ void* bhkPCollisionObject::CreateClone_141085180(NiCloningProcess* cloningProces
 // static
 void* bhkPCollisionObject::Create() {
     SKD_FN(1410852a0);
-    TagScope_1410852a0 tagScope(0x45);  // src: GUESS (low)
+    AutoMemContext tagScope(MC_GB_COLLISION);  // src: GUESS (low)
     bhkPCollisionObject* obj = (bhkPCollisionObject*)MemoryManager::Instance().Allocate(0x28, 0, false);  // src: GUESS (medium)
     bhkPCollisionObject* result;  // src: GUESS (medium)
     if (obj) {
@@ -272,8 +252,7 @@ void* bhkPCollisionObject::Create() {
 bhkNiCollisionObject* bhkPCollisionObject::Create_1410855d0() {
     SKD_FN(1410855d0);
     // per-thread slot table lookup; tag value 0x45 is set for the scope
-    ModuleTlsBlock* tlsBase = (ModuleTlsBlock*)((char**)__readgsqword(0x58))[g_tls_index];  // src: GUESS (low)
-    TagScope_1410855d0 t((unsigned*)&tlsBase->memContext);
+    TagScope_1410855d0 t((unsigned*)&tls_memContext);
     bhkNiCollisionObject* raw = (bhkNiCollisionObject*)MemoryManager::Instance().Allocate(0x28, 0, 0);  // src: GUESS (medium)
     bhkNiCollisionObject* obj = raw;  // src: GUESS (medium)
     if (obj) {

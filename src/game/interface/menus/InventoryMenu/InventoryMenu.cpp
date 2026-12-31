@@ -1,5 +1,6 @@
 // InventoryMenu: the methods of the class, one per function of the original (docs/code-layout.md).
 // Layout: types/InventoryMenu.h
+#include "mem_context.h"
 #include "types/GFxMovieView.h"
 #include "types/GFxValue.h"
 #include "types/NiRefObject.h"
@@ -674,17 +675,6 @@ struct Val {
     void* b;
 };
 extern "C" IMenu* IMenu_ctor(IMenu* a);  // 14116ed40
-extern "C" __declspec(thread) unsigned tls_memContext;
-namespace {
-struct TagScope {
-    unsigned old;
-    explicit TagScope(unsigned v) {
-        old = tls_memContext;
-        tls_memContext = v;
-    }
-    ~TagScope() { tls_memContext = old; }
-};
-}
 struct Inventory3DManager;
 namespace {
 // Struct_140943d00_flags: a record only this function uses, as far as it is known; src: SHAPE (class not known)
@@ -1586,7 +1576,7 @@ void InventoryMenu::RestoreSavedIndices() {
 // static
 InventoryMenu* InventoryMenu::Create() {
     SKD_FN(140946710);
-    TagScope tag(0x46);  // src: GUESS (medium) RAII TLS allocation tag scope
+    AutoMemContext tag(MC_UI_SYSTEM);  // src: GUESS (medium) RAII TLS allocation tag scope
 
     InventoryMenu* result = 0;  // src: GUESS (high) returned menu or null
     InventoryMenu* menu = (InventoryMenu*)((void* (*)(void*, unsigned, int))GMemory_pGlobalHeap->vtbl->Alloc_A)(GMemory_pGlobalHeap, 0x88u, 0);  // src: GUESS (medium) InventoryMenu instance

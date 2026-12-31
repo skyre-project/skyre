@@ -1,5 +1,6 @@
 // name: hkPrismaticConstraintCinfo::CloneData  // src: LE_MAP (?CloneData@hkPrismaticConstraintCinfo@@UAEXPAVhkpConstraintData@@AAVNiCloningProcess@@@Z, matched by vtable slot 0x1 of hkPrismaticConstraintCinfo)
 // sub_141092690: clone/scale rigid body cinfo and forward to sub_1410910a0
+#include "mem_context.h"
 #include "types/hkPrismaticConstraintCinfo.h"
 #include "types/hkMemoryAllocator.h"
 #include <windows.h>
@@ -76,7 +77,6 @@ struct RefObj {
 };
 }
 
-extern "C" __declspec(thread) unsigned tls_memContext;
 extern "C" unsigned int DAT_14325a844;
 extern "C" float DAT_141b5be28;
 
@@ -86,15 +86,6 @@ extern "C" void hkReferencedObject_RemoveReference(RefObj* obj);  // 140aa2770
 extern "C" void hkConstraintCinfo_CloneData(char* a1, char* newChild);  // 1410910a0
 
 namespace {
-struct TagScope {
-    unsigned old;
-    __forceinline TagScope(unsigned tag) : old(tls_memContext) {
-        tls_memContext = tag;
-    }
-    __forceinline ~TagScope() {
-        tls_memContext = old;
-    }
-};
 
 struct HkAllocObj {
     char pad[0xF0];
@@ -113,7 +104,7 @@ struct HkAllocObj {
 }
 
 extern "C" void sub_141092690(hkPrismaticConstraintCinfo* cinfoIn /* src: GUESS (medium) */, char* dataOut /* src: GUESS (medium) */, Struct_141092690_a3* cloneOpts /* src: GUESS (medium) */) {
-    TagScope scope(0x32);
+    AutoMemContext scope(MC_HAVOK_CONSTRAINT);
     Struct_141092690_src* src = (Struct_141092690_src*)cinfoIn->constraintData;
     Struct_141092690_dst* dst = (Struct_141092690_dst*)dataOut;
     if (!dataOut) {

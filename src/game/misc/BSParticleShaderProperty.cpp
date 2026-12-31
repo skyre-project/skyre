@@ -1,5 +1,6 @@
 // BSParticleShaderProperty: the methods of the class, one per function of the original (docs/code-layout.md).
 // Layout: types/BSParticleShaderProperty.h
+#include "mem_context.h"
 #include "types/NiSourceTexture.h"
 #include "types/BSTriShape.h"
 #include "types/MemoryManager.h"
@@ -40,18 +41,7 @@ extern "C" void dtor_141533f80(void*);
 extern "C" char vtbl_141b42cd0[];
 extern "C" __m128* DAT_143435fd8;
 extern "C" unsigned int DAT_143435fe0;
-extern "C" __declspec(thread) unsigned tls_memContext;
 namespace {
-
-struct TagScope {
-    unsigned old;
-    __forceinline TagScope(unsigned tag) : old(tls_memContext) {
-        tls_memContext = tag;
-    }
-    __forceinline ~TagScope() {
-        tls_memContext = old;
-    }
-};
 
 struct RefObj {
     void** vt;
@@ -139,7 +129,7 @@ struct FullObj : BSParticleShaderPropertyObj {
         *(uint64_t*)&self->windPoint.x = 0;
         *(uint32_t*)&self->windPoint.z = 0;
 
-        TagScope tag1(0x1A);  // src: GUESS (medium) allocation tag for the ptr140 release
+        AutoMemContext tag1(MC_RENDER_SYSTEM);  // src: GUESS (medium) allocation tag for the ptr140 release
 
         RefObj* old = ptr140.p;  // src: GUESS (medium)
         if (old) {
@@ -177,7 +167,7 @@ struct FullObj : BSParticleShaderPropertyObj {
         *(uint32_t*)&self->explosionWindSpeed = 0;
 
         {
-            TagScope tag2(0x1A);  // src: GUESS (medium) allocation tag for the shared table
+            AutoMemContext tag2(MC_RENDER_SYSTEM);  // src: GUESS (medium) allocation tag for the shared table
             if (!g_BSParticleShaderProperty_ptr) {
                 __m128* buf = (__m128*)MemoryManager::Instance().Allocate(0x4E0, 0, false);  // src: GUESS (medium)
                 g_BSParticleShaderProperty_ptr = buf;

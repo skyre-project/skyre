@@ -1,6 +1,7 @@
 // BGSLoadFormBuffer: the methods of the class, one per function of the original (docs/code-layout.md).
 // Layout: types/BGSLoadFormBuffer.h
 // Part 2: methods whose helper headers / declarations cannot share a translation unit with BGSLoadFormBuffer.cpp.
+#include "mem_context.h"
 #include "types/NiBinaryStream.h"
 #include "types/BGSLoadFormBuffer.h"
 #include "types/MemoryManager.h"
@@ -25,17 +26,7 @@ static_assert(sizeof(Struct_140637590_stream) == 0x38, "Struct_140637590_stream 
 typedef uint64_t u64;
 extern "C" void BGSSaveLoadUtilities_DecompressBuffer(void* inBuf /* src: GUESS (low) */, int inSize /* src: GUESS (low) */, void* outBuf /* src: GUESS (low) */, int outSize /* src: GUESS (low) */);  // 140632fe0
 extern "C" void ScrapBuf_EnsureCapacity(void* self, unsigned int minCap);  // 140637750
-extern "C" __declspec(thread) unsigned tls_memContext;
 namespace {
-struct TagScope {
-    unsigned old;
-    __forceinline TagScope(unsigned tag) : old(tls_memContext) {
-        tls_memContext = tag;
-    }
-    __forceinline ~TagScope() {
-        tls_memContext = old;
-    }
-};
 
 struct TempBuf {
     unsigned char* ptr;
@@ -63,7 +54,7 @@ struct TempBuf {
 // sub_140637590: reads and optionally decompresses stream data into the target buffer
 void BGSLoadFormBuffer::LoadDataFromFile(NiBinaryStream* source /* src: GUESS (low) */) {
     SKD_FN(140637590);
-    TagScope tag(0x5B);
+    AutoMemContext tag(MC_GAME_SAVELOAD);
 
     // Nonzero compressed size selects the decompression path
     unsigned int compSize = this->uncompressedSize;  // src: GUESS (medium)

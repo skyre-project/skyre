@@ -1,5 +1,6 @@
 // BGSDistantTreeBlock: the methods of the class, one per function of the original (docs/code-layout.md).
 // Layout: types/BGSDistantTreeBlock.h
+#include "mem_context.h"
 #include "types/BSInstanceTriShape.h"
 #include "polymorphic_object.h"
 #include "types/NiAVObject.h"
@@ -146,7 +147,6 @@ extern "C" void BSTArrayHeapAllocator_Deallocate(void** holder);  // 140ce0ed0
 extern "C" void BSTArrayHeapAllocator_dtor(void** holder);  // 140ce0f30
 extern "C" void operator_delete_sized(void* p, unsigned long long size);  // 1415a743c
 extern "C" NiNode* DAT_143203520;
-extern "C" __declspec(thread) unsigned tls_memContext;
 extern "C" void* DAT_1431f4e08;
 extern "C" char* DAT_1431f4e10;
 extern "C" unsigned int DAT_1431f4e20;
@@ -154,16 +154,6 @@ extern "C" BSMultiStreamInstanceTriShape* BSMultiStreamInstanceTriShape_ctor_e24
 extern "C" unsigned long long BSShaderProperty_SetFlags(char* self, char bit, char on);  // 1414e7ef0
 extern "C" char* BSDistantTreeShaderProperty_ctor(char* self);  // 141558a80
 namespace {
-
-struct TagScope {
-    unsigned old;
-    __forceinline TagScope(unsigned tag) : old(tls_memContext) {
-        tls_memContext = tag;
-    }
-    __forceinline ~TagScope() {
-        tls_memContext = old;
-    }
-};
 
 __forceinline void* MMAlloc(size_t size) {
     return MemoryManager::Instance().Allocate(size, 0, false);
@@ -243,17 +233,6 @@ struct NiAlphaProp {
     }
 };
 namespace {
-
-struct TagScope_14050c100 {
-    unsigned int old;
-    __forceinline TagScope_14050c100(unsigned int tag) {
-        old = tls_memContext;
-        tls_memContext = tag;
-    }
-    __forceinline ~TagScope_14050c100() {
-        tls_memContext = old;
-    }
-};
 
 struct StreamGuard {
     RCObj* p;
@@ -352,17 +331,6 @@ struct IAllocatorFunctor {
     }
 };
 
-struct TagScope_14050b8b0 {
-    unsigned old;
-    __forceinline TagScope_14050b8b0() {
-        old = tls_memContext;
-        tls_memContext = 0x57;
-    }
-    __forceinline ~TagScope_14050b8b0() {
-        tls_memContext = old;
-    }
-};
-
 struct PtrGuard {
     int f0;
     float f1;
@@ -457,13 +425,6 @@ static_assert(sizeof(Struct_14050bfa0_entry) == 0x28, "Struct_14050bfa0_entry la
 }
 namespace {
 
-struct TagScope_14050bfa0 {
-    unsigned* slot;
-    unsigned old;
-    TagScope_14050bfa0(unsigned v) : slot(&tls_memContext), old(*slot) { *slot = v; }
-    ~TagScope_14050bfa0() { *slot = old; }
-};
-
 __forceinline void relRef(void* p) {
     char* o = (char*)p;
     if (_InterlockedExchangeAdd((volatile long*)&((NiRefObject*)o)->_refCount, -1) == 1)
@@ -489,13 +450,6 @@ static_assert(sizeof(Struct_14050c410_extents) == 0x28, "Struct_14050c410_extent
 }
 typedef unsigned long long u64;
 extern "C" BSTriShape* BSTriShape_Create(int triangleCount, const void* indices, unsigned int vertexCount, const NiPoint3* positions, const void* firstTexCoords, const void* secondTexCoords, const void* normals, const void* tangents, const void* bitangents, const void* colors, const void* boneWeights, const void* boneIndices, const void* extra0, const void* extra1, const void* extra2);
-namespace {
-struct TagScope_14050c410 {
-    unsigned old;
-    __forceinline TagScope_14050c410(unsigned tag) : old(tls_memContext) { tls_memContext = tag; }
-    __forceinline ~TagScope_14050c410() { tls_memContext = old; }
-};
-}
 namespace {
 // Struct_14050acd0_data_el: the fields this code uses; src: SHAPE (2 accesses, class not known)
 struct Struct_14050acd0_data_el {
@@ -691,8 +645,7 @@ BGSDistantTreeBlock* BGSDistantTreeBlock::Construct(Opaque_14050abd0_node* node 
 // ref and sized-delete it; then free the list and clear the map at +0x1c..+0x2c.
 void BGSDistantTreeBlock::ClearTrees() {
     SKD_FN(14050b050);
-    unsigned oldTag = tls_memContext;  // src: GUESS (high) saved TLS alloc tag, restored at exit
-    tls_memContext = 0x57;
+    AutoMemContext tag(MC_LOD_TREE);
     unsigned i = 0;  // src: GUESS (medium) loop index over treeGroups
     if (this->treeGroups.size) {
         do {
@@ -762,14 +715,13 @@ void BGSDistantTreeBlock::ClearTrees() {
     }
     this->instanceMap.free = n;
     this->instanceMap.good = n;
-    tls_memContext = oldTag;
 }
 
 // sub_14050b2b0  name: BGSDistantTreeBlock::Attach  // src: COMMONLIB (CommonLibSSE-po3)
 // sub_14050b2b0 — creates fade nodes and LOD multi-index tri-shapes for cell grass/land entries
 void BGSDistantTreeBlock::Attach() {
     SKD_FN(14050b2b0);
-    TagScope tag(0x57);
+    AutoMemContext tag(MC_LOD_TREE);
     if (*(char*)&this->doneLoading != 0 && *(char*)&this->attached == 0) {
         unsigned int i = 0;  // src: GUESS (high) loop index over treeGroups
         if (this->treeGroups.size > 0) {
@@ -827,7 +779,7 @@ void BGSDistantTreeBlock::Attach() {
 // static
 void BGSDistantTreeBlock::AllocateStaticData(TESForm* form /* src: GUESS (high) */) {
     SKD_FN(14050c100);
-    TagScope_14050c100 tag(0x57);
+    AutoMemContext tag(MC_LOD_TREE);
 
     char buf1[0x110];  // src: GUESS (medium) scratch buffer for the editor ID
     memset(buf1, 0, 0x104);
@@ -915,7 +867,7 @@ void BGSDistantTreeBlock::Destruct_14050ac70() {
 void BGSDistantTreeBlock::ReadTypes(void* stream__p) {
     SKD_FN(14050b8b0);
     Stream* stream /* src: GUESS (high) (read/totalRead used as input source) */ = (Stream*)stream__p;
-    TagScope_14050b8b0 outerTag;  // src: GUESS (medium) (saves and restores TLS alloc tag)
+    AutoMemContext outerTag(MC_LOD_TREE);  // src: GUESS (medium) (saves and restores TLS alloc tag)
 
     if ((*(Elem**)&BSTArray_BGSDistantTreeBlock_TreeTypes)) {
         if ((*(unsigned*)&g_BGSDistantTreeBlock_BSTArrayBase)) {
@@ -964,7 +916,7 @@ void BGSDistantTreeBlock::ReadTypes(void* stream__p) {
             item.p = nullptr;
 
             {
-                TagScope_14050b8b0 innerTag;  // src: GUESS (medium) (TLS alloc tag for append)
+                AutoMemContext innerTag(MC_LOD_TREE);  // src: GUESS (medium) (TLS alloc tag for append)
                 unsigned idx;  // src: GUESS (medium) (slot index returned by ReserveSlot)
                 {
                     IAllocatorFunctor alloc(&(*(Elem**)&BSTArray_BGSDistantTreeBlock_TreeTypes));  // src: GUESS (medium) (allocator over element array)
@@ -1117,7 +1069,7 @@ void BGSDistantTreeBlock::UpdateTreeVisibility() {
 // static
 unsigned int BGSDistantTreeBlock::DeallocateStaticData() {
     SKD_FN(14050bfa0);
-    TagScope_14050bfa0 tagScope(0x57);  // src: GUESS (low)
+    AutoMemContext tagScope(MC_LOD_TREE);  // src: GUESS (low)
     unsigned int entryCount = g_BGSDistantTreeBlock_BSTArrayBase;  // src: GUESS (medium)
     for (unsigned int index = 0; index < entryCount; ++index) {  // src: GUESS (medium)
         Struct_14050bfa0_entry* entry = ARRAY_ELEMENT(Struct_14050bfa0_entry, (*(void**)&BSTArray_BGSDistantTreeBlock_TreeTypes), index);  // src: GUESS (medium)
@@ -1153,7 +1105,7 @@ unsigned int BGSDistantTreeBlock::DeallocateStaticData() {
     }
     (*(void**)&g_pNiAlphaProp) = 0;
     BGSDistantTreeBlock_bStaticDataLoaded = 0;
-    return tagScope.old;
+    return tagScope.iOldMemContext;
 }
 
 // sub_14050c410  name: BGSDistantTreeBlock::AllocateStaticDataForTreeType  // src: FO4_PDB (order: between 14050c100 and 14050c6d0; bytes partly alike, no other candidate close, callees or strings agree, 2 direct neighbours paired; FO4 size 694, here 686)
@@ -1164,7 +1116,7 @@ unsigned int BGSDistantTreeBlock::DeallocateStaticData() {
 unsigned BGSDistantTreeBlock::AllocateStaticDataForTreeType(void* extents__p) {
     SKD_FN(14050c410);
     Struct_14050c410_extents* extents /* src: GUESS (high) extent block at a1 */ = (Struct_14050c410_extents*)extents__p;
-    TagScope_14050c410 tag(0x57);  // src: GUESS (medium) allocation tag scope for scratch buffers
+    AutoMemContext tag(MC_LOD_TREE);  // src: GUESS (medium) allocation tag scope for scratch buffers
     ScrapHeap* heap = MemoryManager::Instance().GetThreadScrapHeap(0);  // src: GUESS (medium) scratch heap for mesh buffers
     float* pos = (float*)heap->Allocate(0x60, 8);  // src: GUESS (medium) vertex positions
     float* uv = (float*)heap->Allocate(0x40, 8);  // src: GUESS (medium) uv pairs
@@ -1242,7 +1194,7 @@ unsigned BGSDistantTreeBlock::AllocateStaticDataForTreeType(void* extents__p) {
     heap->Deallocate((unsigned long long)idx);
     heap->Deallocate((unsigned long long)uv);
     heap->Deallocate((unsigned long long)pos);
-    return tag.old;
+    return tag.iOldMemContext;
 }
 
 // sub_14050acd0  name: BGSDistantTreeBlock::AddTree  // src: FO4_PDB (order: between 14050aab0 and 14050b050; position, no other candidate close, callees or strings agree, 1 direct neighbour paired; FO4 size 770, here 594)
@@ -1256,8 +1208,7 @@ void BGSDistantTreeBlock::AddTree(unsigned recordKey /* src: GUESS (medium) */, 
     unsigned key = recordKey;  // src: GUESS (medium)
     if (recordKey >= g_BGSDistantTreeBlock_BSTArrayBase || !NiPointer_NiTexture_BGSDistantTreeBlock_spAtlasTexture)
         return;
-    unsigned oldTag = tls_memContext;  // src: GUESS (low)
-    tls_memContext = 0x57;
+    AutoMemContext tag(MC_LOD_TREE);
     unsigned h;  // src: GUESS (low)
     BSCRC32_CRC_4Bytes(&h, recordKey);
     Struct_14050acd0_node* node = 0;  // src: GUESS (medium)
@@ -1316,7 +1267,6 @@ void BGSDistantTreeBlock::AddTree(unsigned recordKey /* src: GUESS (medium) */, 
     elem->flags &= 0xf8;
     unsigned lowKey = elem->instanceId & 0xffffff;  // src: GUESS (medium)
     BSTScatterTable_InsertOrUpdate_0ca30((char*)SCATTER_BODY(&this->instanceMap), &lowKey, &elemVar, &key);
-    tls_memContext = oldTag;
 }
 
 // sub_14050b550  name: BGSDistantTreeBlock::CompressInstance  // src: FO4_PDB (order: between 14050b2b0 and 14050bc00; bytes alike, no other candidate close, 1 direct neighbour paired; FO4 size 108, here 141)

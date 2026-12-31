@@ -1,5 +1,7 @@
 // BGSCastMagicEvent: the methods of the class, one per function of the original (docs/code-layout.md).
 // Layout: types/BGSCastMagicEvent.h
+#include "mem_context.h"
+#include "mem_context.h"
 #include "types/BGSCastMagicEvent.h"
 #include "types/MagicItem.h"
 #include "types/BGSLocation.h"
@@ -37,12 +39,6 @@ extern "C" char DAT_1418e5f90[];
 extern "C" char DAT_141b54568[];
 namespace {
 // Pushes a tag value into this thread's TLS slot and restores the old one on scope exit.
-struct TagScope {
-    unsigned* slot;
-    unsigned old;
-    __forceinline TagScope(unsigned* s, unsigned v) : slot(s), old(*s) { *s = v; }
-    __forceinline ~TagScope() { *slot = old; }
-};
 // Allocator functor header: vtable plus pointer to the backing array pointer.
 struct AllocFn {
     void** vt;
@@ -86,8 +82,8 @@ void* BGSCastMagicEvent::Construct_140530eb0(TESObjectREFR* refA /* src: GUESS (
 long long BGSCastMagicEvent::CreateMembers(s64 eventResult /* src: GUESS (low) */, void* a2__p, char* eventTag /* src: GUESS (low) */, unsigned char eventFlag /* src: GUESS (low) */) {
     SKD_FN(140531190);
     Opaque_14052fe10_recordArg* eventRecord /* src: GUESS (low) */ = (Opaque_14052fe10_recordArg*)a2__p;
-    unsigned* slot = (unsigned*)(((char**)__readgsqword(0x58))[g_tls_index] + 0x768);
-    TagScope tag(slot, 0x59);
+    unsigned* slot = &tls_memContext;
+    AutoMemContext tag(MC_GAME_SYSTEM);
 
     AllocFn f;
     f.vt = (void**)BSTArrayAllocatorFunctor_BSTArrayHeapAllocator_vftable;

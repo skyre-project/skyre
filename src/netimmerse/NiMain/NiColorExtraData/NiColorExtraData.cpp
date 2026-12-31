@@ -1,5 +1,6 @@
 // NiColorExtraData: the methods of the class, one per function of the original (docs/code-layout.md).
 // Layout: types/NiColorExtraData.h
+#include "mem_context.h"
 #include "types/MemoryManager.h"
 #include "types/NiExtraData.h"
 #include "types/NiColorExtraData.h"
@@ -24,21 +25,11 @@ struct Struct_140f10bf0_this {
 };
 static_assert(sizeof(Struct_140f10bf0_this) == 0x28, "Struct_140f10bf0_this layout");
 }
-extern "C" __declspec(thread) unsigned tls_memContext;
 extern "C" char vtbl_141a4d288[];
 extern "C" __m128 DAT_1420ceee0;
 extern "C" void NiExtraData_CopyMembers(NiExtraData* src, NiExtraData* dst, NiCloningProcess* aw3);  // 140ef9840
 extern "C" NiExtraData* NiExtraData_ctor_f9a70(NiExtraData* self);  // 140ef9a70
 namespace {
-struct TagScope {
-    unsigned old;
-    __forceinline TagScope(unsigned tag) : old(tls_memContext) {
-        tls_memContext = tag;
-    }
-    __forceinline ~TagScope() {
-        tls_memContext = old;
-    }
-};
 
 struct NiColorExtraDataObj {
     void* vftable;
@@ -73,21 +64,12 @@ struct Struct_140f10af0_extra {
 };
 static_assert(sizeof(Struct_140f10af0_extra) == 0x28, "Struct_140f10af0_extra layout");
 }
-namespace {
-struct TagScope_140f10af0 {
-    unsigned* slot;
-    unsigned old;
-    TagScope_140f10af0(unsigned* s, unsigned v) : slot(s), old(*s) { *s = v; }
-    ~TagScope_140f10af0() { *slot = old; }
-};
-}
-
 // sub_140f108f0  name: NiColorExtraData::CreateClone  // src: COMMONLIB (slot 0x17 of vtbl_141a4d288 (RTTI NiColorExtraData) = NiObject::CreateClone in include/RE/N/NiObject.h)
 // NiColorExtraData::CreateClone
 NiObject* NiColorExtraData::CreateClone(void* cloning__p /* src: GUESS (medium) */) {
     SKD_FN(140f108f0);
     NiCloningProcess* cloning = (NiCloningProcess*)cloning__p;
-    TagScope scope(0x3E);  // src: GUESS (low)
+    AutoMemContext scope(MC_GB_EXTRADATA);  // src: GUESS (low)
     NiColorExtraDataObj* clone = new NiColorExtraDataObj();  // src: GUESS (medium)
     NiExtraData_CopyMembers(this, (NiExtraData*)clone, cloning);
     _mm_storeu_ps((float*)&clone->colorLo, _mm_loadu_ps((const float*)&this->colorAR));
@@ -167,7 +149,7 @@ bool NiColorExtraData::IsEqual_140f10ab0(const float* other /* src: GUESS (mediu
 // static
 NiColorExtraData* NiColorExtraData::CreateObject_140f10af0() {
     SKD_FN(140f10af0);
-    TagScope_140f10af0 g(&tls_memContext, 0x3e);  // src: GUESS (low) (RAII restore of the alloc tag)
+    AutoMemContext g(MC_GB_EXTRADATA);  // src: GUESS (low) (RAII restore of the alloc tag)
     NiColorExtraData* extra = (NiColorExtraData*)MemoryManager::Instance().Allocate(0x28, 0, 0);  // src: GUESS (medium)
     if (extra) {
         extra->Construct_140ef9a70();

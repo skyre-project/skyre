@@ -1,5 +1,6 @@
 // name: hkLimitedHingeConstraintCinfo::CreateData  // src: LE_MAP (by vtable slot, confidence: high: slot 0x4 of hkConstraintCinfo; the LE vtable of the class has the same number of slots and this function there; 2 of 2 other sourced functions in this slot have the name)
 // sub_14108f760: lazy-allocates and constructs the 0x110-byte Havok object at this+8 under TLS alloc tag 0x32
+#include "mem_context.h"
 #include "types/hkLimitedHingeConstraintCinfo.h"
 #include <windows.h>
 #include <stdint.h>
@@ -15,21 +16,10 @@ struct Struct_14108f760_a1 {
 static_assert(sizeof(Struct_14108f760_a1) == 0x10, "Struct_14108f760_a1 layout");
 }
 
-extern "C" __declspec(thread) unsigned tls_memContext;
 extern "C" unsigned int DAT_14325a844;
 extern "C" void* hkpLimitedHingeConstraintData_ctor(void* self);  // 140b64410
 
 namespace {
-
-struct TagScope {
-    unsigned old;
-    __forceinline TagScope(unsigned tag) : old(tls_memContext) {
-        tls_memContext = tag;
-    }
-    __forceinline ~TagScope() {
-        tls_memContext = old;
-    }
-};
 
 struct HkObj {
     char pad[0x110];
@@ -59,7 +49,7 @@ struct HkObj {
 }  // namespace
 
 extern "C" __int64 sub_14108f760(hkLimitedHingeConstraintCinfo* hingeInfo /* src: GUESS (medium) */) {
-    TagScope scope(0x32);
+    AutoMemContext scope(MC_HAVOK_CONSTRAINT);
     void** slot = &((Struct_14108f760_a1*)hingeInfo)->constraintData;
     if (!*slot) {
         *slot = new HkObj();

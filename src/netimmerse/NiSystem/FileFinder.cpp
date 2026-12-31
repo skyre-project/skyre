@@ -1,5 +1,7 @@
 // FileFinder: the methods of the class, one per function of the original (docs/code-layout.md).
 // Layout: types/FileFinder.h
+#include "mem_context.h"
+#include "mem_context.h"
 #include "types/FileFinder.h"
 #include "types/FileFinder.h"
 #include "types/MemoryManager.h"
@@ -333,11 +335,10 @@ unsigned long long FileFinder::_AddPath(const char* path /* src: GUESS (medium) 
     SKD_FN(140eb3b10);
     clib::BSTArray<void>* pathList /* src: GUESS (medium) */ = (clib::BSTArray<void>*)this;
     unsigned long long result;  // src: GUESS (medium) return value, index or TEB pointer
-    unsigned int tlsIndex = g_tls_index;  // src: GUESS (medium) TLS slot index
     char* tebTls = (char*)__readgsqword(0x58);  // src: GUESS (medium) TEB ThreadLocalStoragePointer
-    int* savedFlagPtr = (int*)(((char**)tebTls)[(unsigned long long)tlsIndex] + 0x768);  // src: GUESS (low)
+    unsigned* savedFlagPtr = &tls_memContext;  // src: GUESS (low)
     int savedFlag = *savedFlagPtr;  // src: GUESS (low) old value restored at exit
-    *savedFlagPtr = 8;
+    *savedFlagPtr = MC_FILE_SYSTEM;
     try {
         result = (unsigned long long)tebTls;
         if (path) {

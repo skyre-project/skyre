@@ -3,6 +3,7 @@
 // sub_140a63e30: registers the Weather script natives (ReleaseOverride, GetCurrentWeather, GetOutgoingWeather,
 // GetCurrentWeatherTransition, GetSkyMode, FindWeather, ForceActive, SetActive, GetClassification) through the owner
 // vtable hook at +0xC0 under a TLS alloc-tag scope (0x19; 0x14 while a parameter type is resolved).
+#include "mem_context.h"
 #include "types/MemoryManager.h"
 #include "types/BSScript__IVirtualMachine.h"
 #include "types/BSScript__Internal__VirtualMachine.h"
@@ -99,15 +100,8 @@ extern "C" void* vtbl_1419b1e90[];
 extern "C" void* vtbl_1419b1f50[];
 extern "C" void* vtbl_1419b2010[];
 extern "C" void* vtbl_1419b20d0[];
-extern "C" __declspec(thread) unsigned tls_memContext;
 
 namespace {
-struct TagScope {
-    unsigned* slot;
-    unsigned old;
-    TagScope(unsigned v) : slot(&tls_memContext), old(tls_memContext) { *slot = v; }
-    ~TagScope() { *slot = old; }
-};
 // registrar: owner object whose vtable hook at +0xC0 takes each native
 #define HOOK(v) ((long long (*)(void*, void*))(*(const BSScript__IVirtualMachine_vtbl**)*registrar)->BindNativeMethod)(*registrar, (v))  // class: RECORDED (receiver seen in the original game)
 #define ALLOC(var) \
@@ -117,7 +111,7 @@ struct TagScope {
 }
 
 extern "C" long long sub_140a63e30(void** registrar /* src: GUESS (medium) */) {
-    TagScope scope(0x19);
+    AutoMemContext scope(MC_VM_GAME);
     Opaque_140a63e30_tmp* tmp;
 
     {
@@ -140,10 +134,8 @@ extern "C" long long sub_140a63e30(void** registrar /* src: GUESS (medium) */) {
             BSScript_NF_util_NativeFunctionBase_ctor(nativeGetCurrentWeather, "GetCurrentWeather", "Weather", true, 0);
             *(void**)nativeGetCurrentWeather = vtbl_1419b1d10;
             ((Struct_140a63e30_nativeGetCurrentWeather*)nativeGetCurrentWeather)->callback = (void*)Papyrus_Weather_GetCurrentWeather;
-            unsigned savedTag = tls_memContext;  // src: GUESS (medium) (restored after init)
-            tls_memContext = 0x14;
+            AutoMemContext tag(MC_VM_SYSTEM);
             ((Struct_140a63e30_nativeGetCurrentWeather*)nativeGetCurrentWeather)->returnType = *BSScript_TypeTraits_TESWeather_QTypeInfo((void**)&tmp, *registrar);
-            tls_memContext = savedTag;
         } else {
             nativeGetCurrentWeather = 0;
         }
@@ -155,10 +147,8 @@ extern "C" long long sub_140a63e30(void** registrar /* src: GUESS (medium) */) {
             BSScript_NF_util_NativeFunctionBase_ctor(nativeGetOutgoingWeather, "GetOutgoingWeather", "Weather", true, 0);
             *(void**)nativeGetOutgoingWeather = vtbl_1419b1d10;
             ((Struct_140a63e30_nativeGetCurrentWeather*)nativeGetOutgoingWeather)->callback = (void*)Papyrus_Weather_GetOutgoingWeather;
-            unsigned savedTag = tls_memContext;  // src: GUESS (medium) (restored after init)
-            tls_memContext = 0x14;
+            AutoMemContext tag(MC_VM_SYSTEM);
             ((Struct_140a63e30_nativeGetCurrentWeather*)nativeGetOutgoingWeather)->returnType = *BSScript_TypeTraits_TESWeather_QTypeInfo((void**)&tmp, *registrar);
-            tls_memContext = savedTag;
         } else {
             nativeGetOutgoingWeather = 0;
         }
@@ -198,11 +188,9 @@ extern "C" long long sub_140a63e30(void** registrar /* src: GUESS (medium) */) {
             BSScript_NF_util_NativeFunctionBase_ctor(nativeFindWeather, "FindWeather", "Weather", true, 1);
             *(void**)nativeFindWeather = vtbl_1419b1e90;
             ((Struct_140a63e30_nativeFindWeather*)nativeFindWeather)->callback = (void*)Papyrus_Weather_FindWeather;
-            unsigned savedTag = tls_memContext;  // src: GUESS (medium) (restored after init)
-            tls_memContext = 0x14;
+            AutoMemContext tag(MC_VM_SYSTEM);
             ((Struct_140a63e30_nativeFindWeather*)nativeFindWeather)->returnType = *BSScript_TypeTraits_TESWeather_QTypeInfo((void**)&tmp, *registrar);
             ((Struct_140a63e30_unk30*)(((Struct_140a63e30_nativeFindWeather*)nativeFindWeather)->paramTypes))->paramType = 3;
-            tls_memContext = savedTag;
         } else {
             nativeFindWeather = 0;
         }
@@ -214,11 +202,9 @@ extern "C" long long sub_140a63e30(void** registrar /* src: GUESS (medium) */) {
             BSScript_NF_util_NativeFunctionBase_ctor(nativeForceActive, "ForceActive", "Weather", false, 1);
             *(void**)nativeForceActive = vtbl_1419b1f50;
             ((Struct_140a63e30_nativeForceActive*)nativeForceActive)->callback = (void*)TaskQueueInterface_QueueForceWeather_On;
-            unsigned savedTag = tls_memContext;  // src: GUESS (medium) (restored after init)
-            tls_memContext = 0x14;
+            AutoMemContext tag(MC_VM_SYSTEM);
             Q28(nativeForceActive, 0);
             ((Struct_140a63e30_unk30_2*)(((Struct_140a63e30_nativeForceActive*)nativeForceActive)->paramTypes))->firstParamType = 5;
-            tls_memContext = savedTag;
         } else {
             nativeForceActive = 0;
         }
@@ -230,12 +216,10 @@ extern "C" long long sub_140a63e30(void** registrar /* src: GUESS (medium) */) {
             BSScript_NF_util_NativeFunctionBase_ctor(nativeSetActive, "SetActive", "Weather", false, 2);
             *(void**)nativeSetActive = vtbl_1419b2010;
             ((Struct_140a63e30_nativeForceActive*)nativeSetActive)->callback = (void*)Papyrus_Weather_SetActive;
-            unsigned savedTag = tls_memContext;  // src: GUESS (medium) (restored after init)
-            tls_memContext = 0x14;
+            AutoMemContext tag(MC_VM_SYSTEM);
             Q28(nativeSetActive, 0);
             ((Struct_140a63e30_unk30_2*)(((Struct_140a63e30_nativeForceActive*)nativeSetActive)->paramTypes))->firstParamType = 5;
             ((Struct_140a63e30_unk30_2*)(((Struct_140a63e30_nativeForceActive*)nativeSetActive)->paramTypes))->secondParamType = 5;
-            tls_memContext = savedTag;
         } else {
             nativeSetActive = 0;
         }

@@ -1,3 +1,4 @@
+#include "mem_context.h"
 // Shared template for the registry-registration static-initializer thunks
 // (stride 0x80 family at 0x14003c310..0x14003cf10).
 //
@@ -17,13 +18,6 @@ extern "C" Registry* GameSettingCollection_GetSingleton();  // 1401499e0: single
 extern "C" int atexit(void (*)(void));
 
 // Per-thread tag word living at module-TLS +0x768 (one for the whole program).
-extern "C" __declspec(thread) unsigned tls_memContext;
-
-struct TagScope {
-    unsigned saved;
-    explicit TagScope(unsigned t) : saved(tls_memContext) { tls_memContext = t; }
-    ~TagScope() { tls_memContext = saved; }
-};
 
 // One thunk: sub_<fn> registers descriptor g_desc_<d> and schedules sub_<dtor> at exit.
-#define REGISTER_SETTING_OBJECT(FN, DESC, DTOR)                             extern "C" const char DESC[];                                 extern "C" void DTOR(void);                                   extern "C" void FN(void) {                                        {                                                                 TagScope scope(0x66);                                         Registry* r = GameSettingCollection_GetSingleton();                                r->v1(DESC);                                              }                                                             atexit(DTOR);                                             }
+#define REGISTER_SETTING_OBJECT(FN, DESC, DTOR)                             extern "C" const char DESC[];                                 extern "C" void DTOR(void);                                   extern "C" void FN(void) {                                        {                                                                 AutoMemContext scope(MC_GAME_SETTINGS);                                         Registry* r = GameSettingCollection_GetSingleton();                                r->v1(DESC);                                              }                                                             atexit(DTOR);                                             }

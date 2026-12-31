@@ -1,5 +1,7 @@
 // name: RegisterAnimationCallbackSink  // src: GUESS (confidence: medium) (locks self, builds 0x50-byte AnimationCallbacks object, adds it as BSAnimationGraphEvent sink, retur)
 // Lock-guarded registration of an AnimationCallbacks object into a ref-counted slot; returns whether the slot is non-null.
+#include "mem_context.h"
+#include "mem_context.h"
 #include "types/_nested.h"
 #include "polymorphic_object.h"
 #include "types/BSTEventSource.h"
@@ -108,10 +110,7 @@ extern "C" bool sub_1409afdc0(Struct_1409afdc0_self* self /* src: GUESS (medium)
     if (!ok || !(*slot)) {
         BSTEventSource* container = SkyrimScript_GetEventSource(lookupKey);  // src: GUESS (medium)
         if (container && self->handlePolicy) {
-            char* tls = (char*)__readgsqword(0x58);
-            int* threadState = (int*)(((char**)tls)[(unsigned long long)g_tls_index] + 0x768);  // src: GUESS (low)
-            int savedState = *threadState;  // src: GUESS (low)
-            *threadState = 0x14;
+            AutoMemContext tag(MC_VM_SYSTEM);
             SkyrimScript__Internal__AnimationCallbacks* obj = (SkyrimScript__Internal__AnimationCallbacks*)MemoryManager::Instance().Allocate(0x50ULL, 0, false);  // src: GUESS (medium)
             SkyrimScript__Internal__AnimationCallbacks* newRef = obj;  // src: GUESS (medium)
             if (obj) {
@@ -137,7 +136,6 @@ extern "C" bool sub_1409afdc0(Struct_1409afdc0_self* self /* src: GUESS (medium)
                     ((PolymorphicObject*)prevRef)->DeletingDtor(1);
             }
             BSTHashMap_InsertOrUpdate_b0700(&self->callbackTableBody, &keyCopy, slot, &unusedOut);
-            *threadState = savedState;
         } else {
             char* staleRef = (char*)*slot;  // src: GUESS (medium)
             if (staleRef) {

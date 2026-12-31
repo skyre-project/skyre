@@ -1,5 +1,6 @@
 // NiBSplineCompTransformInterpolator: the methods of the class, one per function of the original (docs/code-layout.md).
 // Layout: types/NiBSplineCompTransformInterpolator.h
+#include "mem_context.h"
 #include "types/MemoryManager.h"
 #include "types/NiBSplineTransformInterpolator.h"
 #include <stddef.h>
@@ -38,20 +39,10 @@ struct Struct_140f79d30_srcBytes {
 };
 static_assert(sizeof(Struct_140f79d30_srcBytes) == 0x20, "Struct_140f79d30_srcBytes layout");
 }
-extern "C" __declspec(thread) unsigned tls_memContext;
 extern "C" char vtbl_141a582c0[];
 extern "C" unsigned int NiBSplineTransformInterpolator_CopyMembers(NiBSplineTransformInterpolator* self, void* dst, __int64 aw3);  // 140f7b320
 extern "C" NiBSplineTransformInterpolator* NiBSplineTransformInterpolator_ctor_7b710(NiBSplineTransformInterpolator* self, NiObject* ctorArg1, int value50, int value54, int value58, NiObject* ctorArg3);  // 140f7b710
 namespace {
-struct TagScope {
-    unsigned old;
-    __forceinline TagScope(unsigned tag) : old(tls_memContext) {
-        tls_memContext = tag;
-    }
-    __forceinline ~TagScope() {
-        tls_memContext = old;
-    }
-};
 
 struct Interpolator78 {
     void* vftable;
@@ -99,22 +90,11 @@ struct NiBSplineBasisData;
 struct NiBSplineData;
 struct NiBSplineTransformInterpolator;
 // module TLS +0x768
-namespace {
-struct TagScope_140f79bd0 {
-    unsigned old;
-    explicit TagScope_140f79bd0(unsigned v) {
-        old = tls_memContext;
-        tls_memContext = v;
-    }
-    ~TagScope_140f79bd0() { tls_memContext = old; }
-};
-}
-
 // sub_140f798f0  name: NiBSplineCompTransformInterpolator::CreateClone  // src: COMMONLIB (slot 0x17 of vtbl_141a582c0 (RTTI NiBSplineCompTransformInterpolator) = NiObject::CreateClone in include/RE/N/NiObject.h)
 // NiBSplineCompTransformInterpolator::CreateClone
 void* NiBSplineCompTransformInterpolator::CreateClone(__int64 cloningProcess /* src: GUESS (medium) */) {
     SKD_FN(140f798f0);
-    TagScope scope(0x3F);
+    AutoMemContext scope(MC_GB_ANIMATION);
     Interpolator78* clone = new Interpolator78();  // src: GUESS (high)
     NiBSplineTransformInterpolator_CopyMembers((NiBSplineTransformInterpolator*)this, clone, cloningProcess);
     clone->f60 = *(uint32_t*)&this->compScalarPositionOffset;
@@ -343,7 +323,7 @@ long long NiBSplineCompTransformInterpolator::DeletingDtor(unsigned int deleteFl
 // static
 NiBSplineCompTransformInterpolator* NiBSplineCompTransformInterpolator::CreateObject() {
     SKD_FN(140f79bd0);
-    TagScope_140f79bd0 tag(0x3f);  // src: GUESS (medium) (RAII allocation-tag scope)
+    AutoMemContext tag(MC_GB_ANIMATION);  // src: GUESS (medium) (RAII allocation-tag scope)
     NiBSplineCompTransformInterpolator* interp = (NiBSplineCompTransformInterpolator*)MemoryManager::Instance().Allocate(0x78, 0, 0);  // src: GUESS (medium) (object returned by allocator)
     if (interp) {
         ((NiBSplineTransformInterpolator * (*)(NiBSplineTransformInterpolator * a1, NiBSplineData * a2, int a3, int a4, int a5, NiBSplineBasisData* a6)) NiBSplineTransformInterpolator_ctor_7b710)((NiBSplineTransformInterpolator*)interp, 0, 0xffff, 0xffff, 0xffff, nullptr);  // src: GUESS (low)

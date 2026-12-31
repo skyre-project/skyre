@@ -1,5 +1,7 @@
 // BSSkyShaderProperty: the methods of the class, one per function of the original (docs/code-layout.md).
 // Layout: types/BSSkyShaderProperty.h
+#include "mem_context.h"
+#include "mem_context.h"
 #include "types/BSShaderProperty__ForEachVisitor.h"
 #include "types/BSRenderPass.h"
 #include "types/MemoryManager.h"
@@ -17,7 +19,6 @@
 #include "types/NiCloningProcess.h"
 #include "skd_ints.h"
 #include "types/Struct_1414e72d0.h"
-#include "tls_block.h"  // ModuleTlsBlock: typing view of the module TLS block
 #include <stddef.h>
 #include "global_names.h"  // global names
 #include "types/NiSourceTexture.h"
@@ -58,14 +59,6 @@ struct Scope {
     ~Scope() { BSShaderMaterial_dtor_75600((void**)d); }
 };
 }
-extern "C" __declspec(thread) unsigned tls_memContext;
-namespace {
-struct TagScope {
-    unsigned old;
-    explicit TagScope(unsigned v) : old(tls_memContext) { tls_memContext = v; }
-    ~TagScope() { tls_memContext = old; }
-};
-}
 extern "C" void NiObjectNET_PostLinkObject(NiObjectNET* self);  // 140eeb800
 extern "C" void BSShaderManager_GetTexture(char* p, bool b, void* slot, int z);  // 1414ec0a0
 extern "C" void __cdecl EHVectorConstructorIterator(void* ptr, unsigned long long size, unsigned long long count, void(__cdecl* ctor)(void*), void(__cdecl* dtor)(void*));  // 1415a7fc4
@@ -89,9 +82,9 @@ struct MemoryManager;
 // 140cde250
 namespace {
 struct TagScope_1415537b0 {
-    int* slot;
-    int old;
-    TagScope_1415537b0(int* s) : slot(s), old(*s) { *s = 0x3d; }
+    unsigned* slot;
+    unsigned old;
+    TagScope_1415537b0(unsigned* s) : slot(s), old(*s) { *s = 0x3d; }
     ~TagScope_1415537b0() { *slot = old; }
 };
 }
@@ -168,7 +161,7 @@ void BSSkyShaderProperty::SaveBinary(NiStream* kStream /* name src: FO4_PDB */) 
 // Sets TLS tag 0x5D around sub_140eeb800/sub_1414ec0a0 calls on this+0xB0 / this+0xC0 state, restoring the tag on exit.
 void BSSkyShaderProperty::PostLinkObject(NiStream* stream) {
     SKD_FN(141553300);
-    TagScope ts(0x5d);
+    AutoMemContext ts(MC_GAME_SKY);
     NiObjectNET_PostLinkObject((NiObjectNET*)this);
     // +0xB0 and +0xC0 are past the flattened layout, so they stay as raw offsets
     Opaque_141553300_stateObj* stateObj = (Opaque_141553300_stateObj*)*(char**)&this->unk0A8[8];  // src: GUESS (low)
@@ -361,14 +354,11 @@ BSSkyShaderProperty* BSSkyShaderProperty::CreateObject() {
     SKD_FN(141553260);
     try {
         // per-thread flag at TLS offset 0x768, set for the duration of the allocation
-        int* threadFlag = (int*)(*(char**)((char*)__readgsqword(0x58) + (unsigned long long)g_tls_index * 8) + 0x768);  // src: GUESS (medium)
-        int savedFlag = *threadFlag;  // src: GUESS (medium)
-        *threadFlag = 0x3D;
+        AutoMemContext tag(MC_GB_SYSTEM);
         // 0xC8 bytes: size of the object being constructed
         BSSkyShaderProperty* allocation = (BSSkyShaderProperty*)MemoryManager::Instance().Allocate(0xC8u, 0, 0);  // src: GUESS (medium)
         if (allocation)
             allocation = allocation->Construct_141553390();  // src: GUESS (low)
-        *threadFlag = savedFlag;
         return allocation;  // src: GUESS (low)
     } catch (...) {
         throw;
@@ -386,8 +376,7 @@ NiSourceTexture* BSSkyShaderProperty::GetBaseTexture() {
 // static
 BSSkyShaderProperty* BSSkyShaderProperty::Create() {
     SKD_FN(1415537b0);
-    ModuleTlsBlock** threadLocals = (ModuleTlsBlock**)__readgsqword(0x58);  // src: GUESS (medium)
-    int* tagWord = (int*)&threadLocals[g_tls_index]->memContext;  // src: GUESS (medium)
+    unsigned* tagWord = &tls_memContext;  // src: GUESS (medium)
     TagScope_1415537b0 tagGuard(tagWord);  // src: GUESS (medium) (RAII restore of tag word on exit)
     // block is typed as the property it is initialised into
     BSSkyShaderProperty* allocation = (BSSkyShaderProperty*)MemoryManager::Instance().Allocate(0xC8, 0, false);  // src: GUESS (medium)

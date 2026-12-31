@@ -1,5 +1,6 @@
 // BGSSoundCategory: the methods of the class, one per function of the original (docs/code-layout.md).
 // Layout: types/BGSSoundCategory.h
+#include "mem_context.h"
 #include <stdint.h>
 #include <new>
 #include "types/BGSSoundCategory.h"
@@ -201,7 +202,6 @@ extern "C" char DAT_141834e30[];
 extern "C" char DAT_141834dc8[];
 extern "C" char DAT_1417e1430[];
 extern "C" char DAT_1417df548[];
-extern "C" __declspec(thread) unsigned tls_memContext;
 extern "C" void TESForm_LoadForm(char* a, char* b);  // 1401e6900
 extern "C" unsigned long long* MemoryManager_AutoScrapBuffer_ctor(unsigned long long* out, unsigned long long size, unsigned long long align);  // 140cddf40
 extern "C" void MemoryManager_AutoScrapBuffer_dtor(unsigned long long* pp);  // 140cddfd0
@@ -316,15 +316,14 @@ bool BGSSoundCategory::Load(TESFile* mod /* src: GUESS (high) */) {
             this->LoadVMData(mod);
             break;
         case 0x44494445: {  // EDID
-            unsigned* tlsTag = &tls_memContext;  // src: GUESS (medium)
-            unsigned savedTlsTag = *tlsTag;  // src: GUESS (medium)
-            *tlsTag = 0x65;
-            unsigned long long editorIdBuf;  // src: GUESS (medium)
-            MemoryManager_AutoScrapBuffer_ctor(&editorIdBuf, mod->actualChunkSize, 8);
-            mod->ReadData((void*)editorIdBuf, 0x200);
-            this->SetFormEditorID((const char*)editorIdBuf);
-            MemoryManager_AutoScrapBuffer_dtor(&editorIdBuf);
-            *tlsTag = savedTlsTag;
+            {
+                AutoMemContext tag(MC_GAME_FORMS);
+                unsigned long long editorIdBuf;  // src: GUESS (medium)
+                MemoryManager_AutoScrapBuffer_ctor(&editorIdBuf, mod->actualChunkSize, 8);
+                mod->ReadData((void*)editorIdBuf, 0x200);
+                this->SetFormEditorID((const char*)editorIdBuf);
+                MemoryManager_AutoScrapBuffer_dtor(&editorIdBuf);
+            }
             break;
         }
         case 0x444E424F:  // OBND

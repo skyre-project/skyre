@@ -1,5 +1,6 @@
 // DisarmEffect: the methods of the class, one per function of the original (docs/code-layout.md).
 // Layout: types/DisarmEffect.h
+#include "mem_context.h"
 #include "types/Struct_140667100.h"
 #include "types/StaggerEffect.h"
 #include "types/Actor.h"
@@ -7,7 +8,6 @@
 #include "types/TESObjectREFR.h"
 #include "types/MagicTargetRefHandle.h"
 #include "types/InventoryEntryData.h"
-#include "tls_block.h"  // ModuleTlsBlock: typing view of the module TLS block
 #include "types/Struct_1405baa30.h"
 #include "types/MemoryManager.h"
 #include "types/MagicItem.h"
@@ -118,8 +118,7 @@ bool DisarmEffect::CheckTarget_1405c5b10(MagicTargetRefHandle* holder /* src: GU
 // static
 DisarmEffect* DisarmEffect::Instantiate_1405c5b90(TESObjectREFR* ctorArg1 /* src: GUESS (low) */, MagicItem* ctorArg2 /* src: GUESS (low) */, Struct_1405baa30* ctorArg3 /* src: GUESS (low) */) {
     SKD_FN(1405c5b90);
-    ModuleTlsBlock* base = (ModuleTlsBlock*)*((char**)__readgsqword(0x58) + g_tls_index);  // src: GUESS (medium) per-thread base
-    volatile unsigned* tag = &base->memContext;  // src: GUESS (medium) TLS tag slot
+    volatile unsigned* tag = &tls_memContext;  // src: GUESS (medium) TLS tag slot
     TagScope ts(tag, 0x5F);  // src: GUESS (medium) RAII restore of tag
     StaggerEffect* effect = (StaggerEffect*)MemoryManager::Instance().Allocate(0x90, 0, 0);  // src: GUESS (medium) allocated DisarmEffect
     if (effect) {

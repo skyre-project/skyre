@@ -1,11 +1,11 @@
 // pex1_common.h -- shared helpers for the pex1 reconstructions.
 #pragma once
+#include "mem_context.h"
 #include "slots.h"
 #include <intrin.h>
 #include <emmintrin.h>
 
 // allocation-tag word at TLS block +0x768 (canonical shared name, declare only)
-extern "C" __declspec(thread) unsigned tls_memContext;
 // magic-static epoch word at TLS block +0x2A08
 extern "C" __declspec(thread) int _Init_thread_epoch;   // CRT thread-static epoch (retail TLS +0x2a08)
 
@@ -27,26 +27,8 @@ void* crt_memset(void* p, int c, unsigned long long n);  // memset
 namespace {
 
 // scoped save/set/restore of the allocation tag (held-pointer form)
-struct TagScope {
-    unsigned* slot;
-    unsigned old;
-    TagScope(unsigned v) {
-        slot = &tls_memContext;
-        old = *slot;
-        *slot = v;
-    }
-    ~TagScope() { *slot = old; }
-};
 
 // value form (tag word re-read through the TLS block each time)
-struct TagScopeV {
-    unsigned old;
-    TagScopeV(unsigned v) {
-        old = tls_memContext;
-        tls_memContext = v;
-    }
-    ~TagScopeV() { tls_memContext = old; }
-};
 
 // BSFixedString handle owners
 struct FS0 {  // zero-initialised

@@ -1,12 +1,12 @@
 // bhkCompressedMeshShape: the methods of the class, one per function of the original (docs/code-layout.md).
 // Layout: types/bhkCompressedMeshShape.h
+#include "mem_context.h"
 #include "module_tls.h"
 #include "types/hkMemoryAllocator.h"
 #include "types/hkMemoryRouter.h"
 #include "types/NiCloningProcess.h"
 #include "types/Struct_1410a90e0.h"
 #include "types/MemoryManager.h"
-#include "tls_block.h"  // ModuleTlsBlock: typing view of the module TLS block
 #include "types/NiRefObject.h"
 #include "types/NiBinaryStream.h"
 #include "types/bhkCompressedMeshShape.h"
@@ -161,7 +161,6 @@ struct NiStream;
 extern "C" void* NiStream_GetObjectFromLinkID(NiStream* s);  // 140ee5390
 extern "C" void bhkShape_LinkObject();  // 141082d50
 extern "C" void bhkShape_RegisterStreamables();  // 141082d60
-extern "C" __declspec(thread) unsigned tls_memContext;
 extern "C" int DAT_143337858;
 extern "C" int DAT_143338b50;
 extern "C" int DAT_143338818;
@@ -172,18 +171,6 @@ extern "C" bhkRefObject* bhkRefObject_ctor(void** self);  // 141082510
 extern "C" void SpinLock_Acquire(void);  // 141082bf0
 extern "C" void SpinLock_Release(void);  // 141082ca0
 namespace {
-struct TagScope {
-    unsigned* slot;
-    unsigned old;
-    __forceinline TagScope(unsigned tag) {
-        slot = &tls_memContext;
-        old = *slot;
-        *slot = tag;
-    }
-    __forceinline ~TagScope() {
-        *slot = old;
-    }
-};
 
 struct bhkCompressedMeshShapeObj {
     void* vftable;
@@ -244,29 +231,6 @@ extern "C" void hkReferencedObject_RemoveReference(RefObj* obj);  // 140aa2770
 extern "C" void hkRotation_set(float* out, const float* quat);  // 140aa3f40
 extern "C" char* hkpCompressedMeshShape_ctor(char* self, int indexBits, float a3);  // 1410e55b0
 extern "C" void sub_1410e5f90(void* self, void* a2);
-namespace {
-
-struct TagScope_1410a9e80 {
-    unsigned int old;
-    __forceinline TagScope_1410a9e80(unsigned int tag) {
-        old = tls_memContext;
-        tls_memContext = tag;
-    }
-    __forceinline ~TagScope_1410a9e80() {
-        tls_memContext = old;
-    }
-};
-
-}
-namespace {
-
-struct TagScope_1410aa0a0 {
-    unsigned* slot;
-    unsigned old;
-    explicit TagScope_1410aa0a0(unsigned v) : slot(&tls_memContext), old(*slot) { *slot = v; }
-    ~TagScope_1410aa0a0() { *slot = old; }
-};
-}
 extern "C" void bhkCompressedMeshShape_ClearDataRef(void* p);  // 1410ab780
 namespace {
 struct TagScope_1410aa110 {
@@ -394,7 +358,7 @@ bool bhkCompressedMeshShape::IsEqual(NiObject* object) {
 NiObject* bhkCompressedMeshShape::CreateClone(void* cloning__p /* src: GUESS (medium) */) {
     SKD_FN(1410a9430);
     NiCloningProcess* cloning = (NiCloningProcess*)cloning__p;
-    TagScope scope(0x35);
+    AutoMemContext scope(MC_HAVOK_SHAPE);
     bhkCompressedMeshShapeObj* obj = new bhkCompressedMeshShapeObj();  // src: GUESS (medium)
     SpinLock_Acquire();
     // vtbl slot 0x32 is unnamed in the header; called with the new object as the clone target
@@ -468,7 +432,7 @@ long long bhkCompressedMeshShape::CreateCinfo(bool* wasNull /* src: GUESS (high)
 // sub_1410a9e80: creates hkpCompressedMeshShapeShared and computes transformed AABB
 void bhkCompressedMeshShape::Init_1410a9e80(char* input /* src: GUESS (low) */) {
     SKD_FN(1410a9e80);
-    TagScope_1410a9e80 tag(0x35);
+    AutoMemContext tag(MC_HAVOK_SHAPE);
 
     hkMemoryRouter* threadData = (hkMemoryRouter*)TlsGetValue(hkMemoryRouter_s_memoryRouter);  // src: GUESS (medium) per-thread slot array
     hkMemoryAllocator* allocRouter = threadData->heap;  // src: GUESS (low) tls[11] allocator
@@ -541,7 +505,7 @@ void bhkCompressedMeshShape::Init_1410a9e80(char* input /* src: GUESS (low) */) 
 // Sets TLS tag word (+0x768) to 0x35 around a virtual call on a2->[0x298]; returns 0x20.
 unsigned int bhkCompressedMeshShape::LoadCInfo(NiStream* stream /* src: GUESS (medium) */) {
     SKD_FN(1410aa0a0);
-    TagScope_1410aa0a0 tag(0x35);  // src: GUESS (high) (RAII guard that restores the TLS tag word)
+    AutoMemContext tag(MC_HAVOK_SHAPE);  // src: GUESS (high) (RAII guard that restores the TLS tag word)
     NiBinaryStream* obj = stream->iStr;  // src: GUESS (low) (iStr at +0x298, called via vtbl slot 2)
     obj->seek(0x20);
     return 0x20;
@@ -551,9 +515,7 @@ unsigned int bhkCompressedMeshShape::LoadCInfo(NiStream* stream /* src: GUESS (m
 // sub_1410aa110: sets TLS tag +0x768 to 0x35 for scope; if a2, tears down *(a1+0x18) via heap release; restores tag.
 void bhkCompressedMeshShape::KillCinfo(char releaseSerializable /* src: GUESS (high) */) {
     SKD_FN(1410aa110);
-    unsigned int tlsSlot = g_tls_index;  // src: GUESS (medium) TLS slot index
-    ModuleTlsBlock* tlsBase = ((ModuleTlsBlock**)__readgsqword(0x58))[tlsSlot];  // src: GUESS (medium) per-thread block
-    TagScope_1410aa110 tagScope((int*)&tlsBase->memContext);  // src: GUESS (low)
+    TagScope_1410aa110 tagScope((int*)&tls_memContext);  // src: GUESS (low)
     if (releaseSerializable) {
         // raw read of the serializable pointer; the same 8-byte value is used for release and cleared after
         bhkSerializable* serializableRaw = this->serializable;  // src: GUESS (medium) raw serializable pointer
@@ -630,7 +592,7 @@ bhkCompressedMeshShape* bhkCompressedMeshShape::Create() {
 bhkCompressedMeshShape* bhkCompressedMeshShape::Create_1410aa340() {
     SKD_FN(1410aa340);
     // Sets the per-thread allocation tag for the duration of the allocation.
-    TagScope_1410aa340 tag((int*)(((char*)((char**)__readgsqword(0x58))[g_tls_index]) + 0x768), 0x35);  // src: GUESS (medium)
+    TagScope_1410aa340 tag((int*)&tls_memContext, 0x35);  // src: GUESS (medium)
     bhkCompressedMeshShape* shape = (bhkCompressedMeshShape*)MemoryManager::Instance().Allocate(0x30, 0, false);  // src: GUESS (medium)
     if (shape) {
         shape->Construct();  // src: GUESS (low)

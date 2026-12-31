@@ -1,5 +1,6 @@
 // name: bhkConvexVerticesShape::Create  // src: GUESS (confidence: medium) (parses vertex arrays into ArchiveData via sub_1410ec380, then heap-allocates and constructs a bhkCon)
 // sub_1410af070: populates an ArchiveData struct via sub_1410ec380 and constructs a 0x28-byte heap object via sub_1410af440.
+#include "mem_context.h"
 #include "types/hkMemoryAllocator.h"
 #include "types/MemoryManager.h"
 #include "types/bhkConvexVerticesShape.h"
@@ -11,16 +12,10 @@ struct MemoryManager;
 extern "C" bhkConvexVerticesShape* bhkConvexVerticesShape_ctor_af440(bhkConvexVerticesShape* self, void* shapeInfo);  // 1410af440
 extern "C" long long hkpConvexVerticesShape_BuildGeometry_Scaled(long long verts, unsigned int numVerts, void* planes, void* outArr, char scaleVerts);  // 1410ec380
 
-extern "C" __declspec(thread) unsigned tls_memContext;
 extern "C" void* DAT_1420bce08;
 extern "C" float DAT_1433378e4;
 
 namespace {
-struct TagScope {
-    unsigned old;
-    __forceinline TagScope(unsigned tag) : old(tls_memContext) { tls_memContext = tag; }
-    __forceinline ~TagScope() { tls_memContext = old; }
-};
 
 struct HkArray16 {
     void* data;
@@ -63,7 +58,7 @@ struct AllocatedObj {
 }  // namespace
 
 extern "C" void* sub_1410af070(__int64 source /* src: GUESS (low) */, unsigned int count /* src: GUESS (low) */) {
-    TagScope tag(0x35);  // src: GUESS (medium) (saves and restores the allocation tag around the call)
+    AutoMemContext tag(MC_HAVOK_SHAPE);  // src: GUESS (medium) (saves and restores the allocation tag around the call)
     void* result = nullptr;  // src: GUESS (low)
     ArchiveData data;  // src: GUESS (medium)
     if (count != 0 && source != 0) {

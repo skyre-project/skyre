@@ -1,6 +1,7 @@
 // Pathing: the methods of the class, one per function of the original (docs/code-layout.md).
 // Layout: types/Pathing.h
 // Part 3: methods whose helper headers / declarations cannot share a translation unit with Pathing.cpp.
+#include "mem_context.h"
 #include "types/NiRefObject.h"
 #include "ref_release.h"
 #include "polymorphic_object.h"
@@ -511,18 +512,6 @@ struct PathResult {
     }
 };
 
-struct TagScope_1404d9a50 {
-    unsigned oldTag;  // src: GUESS (medium)
-    // Swap the thread-local alloc tag for the scope's lifetime
-    __forceinline TagScope_1404d9a50(unsigned tag) {
-        oldTag = tls_memContext;
-        tls_memContext = tag;
-    }
-    __forceinline ~TagScope_1404d9a50() {
-        tls_memContext = oldTag;
-    }
-};
-
 struct PathContext {
     char buf[0x1e0];  // src: GUESS (low)
     __forceinline PathContext() {
@@ -694,14 +683,6 @@ struct ObjGuard {
 }
 extern "C" bool sub_1404dcf90(void*, void*);
 extern "C" unsigned int TESObjectCELL_GetDataXandY(char*, char*, char*);  // 1402bc660
-extern "C" __declspec(thread) unsigned tls_memContext;
-namespace {
-struct TagScope_1404daf00 {
-    unsigned old;
-    explicit TagScope_1404daf00(unsigned v) : old(tls_memContext) { tls_memContext = v; }
-    ~TagScope_1404daf00() { tls_memContext = old; }
-};
-}
 extern "C" unsigned DAT_143275610;
 extern "C" void BSAutoLock_BSSpinLock_ctor(unsigned long**, long long);  // 140199fa0
 extern "C" void BSCRC32_CRC_8Bytes(unsigned*, void*);  // 140ce25f0
@@ -833,7 +814,7 @@ void* Pathing::MakePathingLocation(void* out /* src: GUESS (medium) */, void* lo
     SKD_FN(1404d74c0);
     RefP ref;  // src: GUESS (medium)
     {
-        TagScope t(0x4b);  // src: GUESS (medium)
+        AutoMemContext t(MC_NM_SYSTEM);  // src: GUESS (medium)
         unsigned key[2];  // src: GUESS (medium)
         key[1] = 0;
         key[0] = form->formID;
@@ -888,8 +869,7 @@ void Pathing::FindClosePoint(PathingQueryObject** queryPoint /* src: GUESS (low)
 // sub_1404d7ec0  name: Pathing::FindClosePointViaNavMesh  // src: FO4_PDB (order: between 1404d7d70 and 1404d8200; position, no other candidate close, callees or strings agree, 1 direct neighbour paired; FO4 size 840, here 823)
 unsigned char Pathing::FindClosePointViaNavMesh(PathingQueryObject** managerHandle /* src: GUESS (medium) (deref gives manager) */, unsigned* queryPoint /* src: GUESS (medium) (3 floats written) */) {
     SKD_FN(1404d7ec0);
-    unsigned savedTag = tls_memContext;  // src: GUESS (medium) (saved TLS tag restored on exit)
-    tls_memContext = 0x4b;
+    AutoMemContext tag(MC_NM_SYSTEM);
     unsigned char result;  // src: GUESS (medium) (return value)
     PathingQueryObject* mgr = *managerHandle;  // src: GUESS (medium) (manager object, offsets not in header)
     if (BSPathingLocation_ResolveToClosestNavmeshAndTriangle_b7580((char*)&mgr->pos)) {
@@ -945,7 +925,6 @@ unsigned char Pathing::FindClosePointViaNavMesh(PathingQueryObject** managerHand
     } else {
         result = 0;
     }
-    tls_memContext = savedTag;
     return result;
 }
 
@@ -1199,7 +1178,7 @@ float Pathing::BuildTeleportDoorPath(float* start /* src: GUESS (medium) */, flo
     PathResult res;  // src: GUESS (medium)
     bool ok;  // src: GUESS (medium)
     {
-        TagScope_1404d9a50 tag(0x4e);  // src: GUESS (medium)
+        AutoMemContext tag(MC_NM_PATH);  // src: GUESS (medium)
         PathContext ctx;  // src: GUESS (medium)
         TESFileCollection_Clear((char*)&res);
         {
@@ -1386,7 +1365,7 @@ bool Pathing::FindConnectedNavmeshes(BSNavmeshInfo* ctx /* src: GUESS (low) */, 
 // sub_1404daf00: sets TLS tag 0x4b for the scope, packs two halfwords from sub_1402bc660 into an int pair and forwards to sub_1404db240.
 char Pathing::GetPathingCell(TESObjectCELL* cell /* src: GUESS (medium) */, long long outParam /* src: GUESS (low) */) {
     SKD_FN(1404daf00);
-    TagScope_1404daf00 g(0x4b);  // src: GUESS (low) (TLS tag scope guard)
+    AutoMemContext g(MC_NM_SYSTEM);  // src: GUESS (low) (TLS tag scope guard)
     char result = 0;  // src: GUESS (medium)
     if (cell) {
         int loadedValue;  // src: GUESS (low)
@@ -1422,7 +1401,7 @@ char Pathing::GetPathingCell(TESObjectCELL* cell /* src: GUESS (medium) */, long
 bool Pathing::GetPathingCell(int* arCellInfo /* name src: FO4_PDB */, long long* aspRetCell /* name src: FO4_PDB */) {
     SKD_FN(1404db240);
     unsigned saved = tls_memContext;
-    tls_memContext = 0x4b;
+    tls_memContext = MC_NM_SYSTEM;
     unsigned long* lockOwner = 0;
     BSAutoLock_BSSpinLock_ctor(&lockOwner, (unsigned long long)&this->cellCacheLock.owningThread);
 

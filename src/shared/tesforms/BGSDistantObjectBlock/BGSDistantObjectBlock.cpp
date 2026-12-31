@@ -1,5 +1,6 @@
 // BGSDistantObjectBlock: the methods of the class, one per function of the original (docs/code-layout.md).
 // Layout: types/BGSDistantObjectBlock.h
+#include "mem_context.h"
 #include "ref_release.h"
 #include "types/BGSMaterialObject.h"
 #include "types/BSMultiBoundNode.h"
@@ -34,7 +35,6 @@ static_assert(sizeof(Struct_140505220_newNode) == 0xC, "Struct_140505220_newNode
 // Opaque_140505220_terrainNode: an object the code only passes on; src: SHAPE (class not known)
 struct Opaque_140505220_terrainNode;
 
-extern "C" __declspec(thread) unsigned tls_memContext;
 extern "C" __declspec(thread) int _Init_thread_epoch;
 extern "C" void crt_Init_thread_header(int* guard);  // 1415a7d0c
 extern "C" void crt_Init_thread_footer(int* guard);  // 1415a7cac
@@ -58,27 +58,9 @@ extern "C" char DAT_1431eeac0[];
 extern "C" char DAT_1431eead0[];
 extern "C" char DAT_1431eeae0[];
 extern "C" char DAT_1431eeaf0[];
-namespace {
-struct TagScope {
-    unsigned old;
-    __forceinline TagScope(unsigned tag) noexcept : old(tls_memContext) {
-        tls_memContext = tag;
-    }
-    __forceinline ~TagScope() noexcept {
-        tls_memContext = old;
-    }
-};
-}
 struct NiAVObject;
 struct NiUpdateData;
 extern "C" void NiAVObject_Update(NiAVObject* self, NiUpdateData* data);  // 140ee0930
-namespace {
-struct TagScope_140505710 {
-    unsigned old;
-    TagScope_140505710(unsigned v) : old(tls_memContext) { tls_memContext = v; }
-    ~TagScope_140505710() { tls_memContext = old; }
-};
-}
 extern "C" NiObjectNET* NiObjectNET_ctor(void** self);  // 140eeb940
 extern "C" int sub_141516ee0(void* self, long long a2, long long a3, long long a4);
 extern "C" void BSFixedString_Release_On_8dfd0();  // 14178dfd0
@@ -111,16 +93,6 @@ extern "C" int DAT_1431eeb68;
 extern "C" char* DAT_1431eeb70;
 extern "C" int DAT_1431eeb78;
 namespace {
-
-struct TagScope_140505970 {
-    unsigned old;
-    __forceinline TagScope_140505970(unsigned tag) : old(tls_memContext) {
-        tls_memContext = tag;
-    }
-    __forceinline ~TagScope_140505970() {
-        tls_memContext = old;
-    }
-};
 
 struct AlphaProp {
     void* vftbl;
@@ -167,8 +139,7 @@ BGSDistantObjectBlock* BGSDistantObjectBlock::Ctor(Opaque_140505220_terrainNode*
     this->node = nullptr;
     *(unsigned short*)&this->doneLoading = 0;
     *(unsigned char*)&this->prepared = 0;
-    unsigned prevTag = tls_memContext;  // src: GUESS (medium) (saved and restored around the ctor)
-    tls_memContext = 0x58;
+    AutoMemContext contextScope(MC_LOD_OBJECTS);
     NiObject* topObj = (NiObject*)*(char**)arLoadedStream->topObjects.data;  // src: GUESS (medium) (first top object of the stream)
     if (topObj->AsNode()) {
         Struct_140505220_newNode* newNode = (Struct_140505220_newNode*)*(char**)arLoadedStream->topObjects.data;  // src: GUESS (medium) (node being referenced)
@@ -183,11 +154,9 @@ BGSDistantObjectBlock* BGSDistantObjectBlock::Ctor(Opaque_140505220_terrainNode*
         NiNode* node = this->node;  // src: GUESS (medium) (node the ctor queries)
         if (node->AsMultiBoundNode()) {
             if (this->node) {
-                unsigned innerPrevTag = tls_memContext;  // src: GUESS (low) (tag saved for notify)
-                tls_memContext = 0x58;
+                AutoMemContext tag(MC_LOD_OBJECTS);
                 if (BGSTerrainManager_spLODObjectRoot)
                     ((NiNode*)BGSTerrainManager_spLODObjectRoot)->DetachChild2(this->node);
-                tls_memContext = innerPrevTag;
             }
             *(unsigned char*)&this->attached = 0;
         }
@@ -259,17 +228,7 @@ BGSDistantObjectBlock* BGSDistantObjectBlock::Ctor(Opaque_140505220_terrainNode*
         g_BGSDistantObjectBlock_ptr_3 = g_BGSDistantObjectBlock_ptr;
         g_BGSDistantObjectBlock_ptr_4 = g_BGSDistantObjectBlock_ptr_2;
     }
-    tls_memContext = prevTag;
     return this;
-}
-
-namespace {
-// restores the TLS allocation tag of the scope when the call in it has returned or thrown
-struct TagScope_1405055f0 {
-    unsigned old;
-    explicit TagScope_1405055f0(unsigned tag) : old(tls_memContext) { tls_memContext = tag; }
-    ~TagScope_1405055f0() { tls_memContext = old; }
-};
 }
 
 // sub_1405055f0  name: BGSDistantObjectBlock::Detach  // src: COMMONLIB (CommonLibSSE-po3)
@@ -278,7 +237,7 @@ struct TagScope_1405055f0 {
 void BGSDistantObjectBlock::Detach() {
     SKD_FN(1405055f0);
     if (this->node) {
-        TagScope_1405055f0 scope(0x58);  // src: GUESS (medium) RAII restore of the TLS tag
+        AutoMemContext scope(MC_LOD_OBJECTS);  // src: GUESS (medium) RAII restore of the TLS tag
         NiNode* mgr = (NiNode*)BGSTerrainManager_spLODObjectRoot;  // src: GUESS (low) resource manager global
         // release the node through the manager's vtable slot 0x1C0
         if (mgr) mgr->DetachChild2(this->node);
@@ -290,7 +249,7 @@ void BGSDistantObjectBlock::Detach() {
 // sub_140505710: under alloc tag 0x58, if this->flag(+0x11) is clear run the lazy init sequence and set it.
 void BGSDistantObjectBlock::Attach() {
     SKD_FN(140505710);
-    TagScope_140505710 tg(0x58);  // src: GUESS (low) -- RAII tag guard for the init sequence
+    AutoMemContext tg(MC_LOD_OBJECTS);  // src: GUESS (low) -- RAII tag guard for the init sequence
     if (!this->attached) {
         ((NiNode*)BGSTerrainManager_spLODObjectRoot)->AttachChild(this->node, true);
         this->Prepare();
@@ -381,7 +340,7 @@ void PrepareShape(BSSubIndexTriShape* shape) {
 // locals: src: GUESS (confidence: high) (named from their use)
 void BGSDistantObjectBlock::Prepare() {
     SKD_FN(140505970);
-    TagScope_140505970 tagScope(0x58);
+    AutoMemContext tagScope(MC_LOD_OBJECTS);
     NameStatics();
     if (this->prepared || !this->node) return;
     for (unsigned i = 0; i < ((NiNode*)this->node)->children.size; ++i) {

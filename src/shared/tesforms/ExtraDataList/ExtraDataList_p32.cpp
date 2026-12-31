@@ -56,7 +56,7 @@ struct E_140170c80 {
 // sub_14016a4f0 -- set (or create) ExtraEmittanceSource (type 0x63, ptr at +0x10) under tag 0x61 + list lock; null removes it.
 void ExtraDataList::SetEmittanceSource(long long val /* src: GUESS (medium) */) {
     SKD_FN(14016a4f0);
-    TagScope tag(0x61);  // src: GUESS (low)
+    AutoMemContext tag(MC_GAME_EXTRADATA);  // src: GUESS (low)
     ListLock lk((char*)&this->_lock);  // src: GUESS (low)
     if (val) {
         ExtraEmittanceSource* emit = (ExtraEmittanceSource*)BaseExtraList_GetExtraByType(this, 0x63);  // src: GUESS (medium) existing emittance extra
@@ -77,7 +77,7 @@ void ExtraDataList::SetEmittanceSource(long long val /* src: GUESS (medium) */) 
 // drop any existing one, then add a fresh one when `val` is non-null.
 void ExtraDataList::SetCollisionData(long long val /* src: GUESS (medium) */) {
     SKD_FN(14016c0e0);
-    TagScope tagScope(0x61);  // tag for the collision-data extra edit (src: GUESS (low))
+    AutoMemContext tagScope(MC_GAME_EXTRADATA);  // tag for the collision-data extra edit (src: GUESS (low))
     ListLock lock((char*)&this->_lock);  // src: GUESS (low)
     ExtraPersistentCell* existing = (ExtraPersistentCell*)BaseExtraList_GetExtraByType(this, 0x6e);  // find current ExtraCollisionData (src: GUESS (low))
     if (existing) ExtraDataList_RemoveExtra(this, existing, true);  // drop the old one (src: GUESS (low))
@@ -92,7 +92,7 @@ void ExtraDataList::SetCollisionData(long long val /* src: GUESS (medium) */) {
 // sub_140170c80 -- set the ExtraHealthPerc extra (type 0x76, float at +0x10) under tag 0x61 + list lock; 1.0f removes it.
 void ExtraDataList::SetHealthPercent(float percent /* src: GUESS (medium) */) {
     SKD_FN(140170c80);
-    TagScope tag(0x61);
+    AutoMemContext tag(MC_GAME_EXTRADATA);
     ListLock lk((char*)&this->_lock);
     E_140170c80* healthExtra = (E_140170c80*)BaseExtraList_GetExtraByType(this, 0x76);  // src: GUESS (medium)
     // 1.0 means full health, so the percent extra is dropped rather than stored.

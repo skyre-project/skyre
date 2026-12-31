@@ -1,5 +1,6 @@
 // name: `anonymous namespace'::Main_PostInitTES  // src: FO4_PDB (?Main_PostInitTES@?A0x1eb8b661@@YAXXZ, matched within its source file (tools: small pool), confidence: medium: score 11.9, gap 7.4)
 // sub_14065d7a0: registers event sinks and initializes UI/menu subsystems (tags 0x69, 0x6a)
+#include "mem_context.h"
 #include "types/bhkCollisionFilter.h"
 #include "types/ScriptEventSourceHolder.h"
 #include "types/BSWin32SystemUtility.h"
@@ -25,19 +26,6 @@ namespace {
 struct EventSource;
 
 }  // compile_fix: to global scope
-extern "C" __declspec(thread) unsigned int tls_memContext;
-namespace {
-struct TagScope {
-    unsigned int prev;
-    __forceinline TagScope(unsigned int tag) : prev(tls_memContext) {
-        tls_memContext = tag;
-    }
-    __forceinline ~TagScope() {
-        tls_memContext = prev;
-    }
-};
-}
-
 extern "C" char DAT_1420b6308[];
 extern "C" char DAT_1420b6310[];
 extern "C" char DAT_1420b6318[];
@@ -91,7 +79,7 @@ extern "C" BSWin32SystemUtility* BSWin32SystemUtility_func(void);  // 141598ef0
 extern "C" long long sub_14065d7a0() {
     {
         // tag 0x69: sink registrations on the event source holder
-        TagScope scope1(0x69);  // src: GUESS (medium)
+        AutoMemContext scope1(MC_GAME_PLAYER);  // src: GUESS (medium)
         BSTEventSource_PositionPlayerEvent_RegisterSink(g_pPlayer + 0x390, g_MovementAvoidBoxEventAdapter);
         BSTEventSource_PositionPlayerEvent_RegisterSink(g_pPlayer + 0x390, g_pGarbageCollector);
         BSTEventSource_PositionPlayerEvent_RegisterSink(g_pPlayer + 0x390, appMain);
@@ -120,7 +108,7 @@ extern "C" long long sub_14065d7a0() {
     }
     {
         // tag 0x6a: UI/menu sink registrations
-        TagScope scope2(0x6a);  // src: GUESS (medium)
+        AutoMemContext scope2(MC_GAME_CELL);  // src: GUESS (medium)
         BSTEventSource_CellAttachDetachEvent_RegisterSink(g_tes + 0x8, Pathing_pInstance ? (unsigned long long)(Pathing_pInstance + 0x20) : 0);
         BSTEventSource_CellAttachDetachEvent_RegisterSink(g_tes + 0x8, StaticAvoidNodeManager_pInstance ? (unsigned long long)(StaticAvoidNodeManager_pInstance + 0x8) : 0);
         BSTEventSource_CellAttachDetachEvent_RegisterSink(g_tes + 0x8, NavMeshObstacleManager_pInstance);

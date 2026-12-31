@@ -1,5 +1,6 @@
 // NiBlendAccumTransformInterpolator: the methods of the class, one per function of the original (docs/code-layout.md).
 // Layout: types/NiBlendAccumTransformInterpolator.h
+#include "mem_context.h"
 #include "types/MemoryManager.h"
 #include "types/NiBlendAccumTransformInterpolator.h"
 #include <windows.h>
@@ -314,7 +315,7 @@ NiBlendAccumTransformInterpolator* NiBlendAccumTransformInterpolator::DeletingDt
 long long NiBlendAccumTransformInterpolator::CreateClone(long long extra /* src: GUESS (low) */) {
     SKD_FN(140f6a910);
     // per-thread tag slot, restored on scope exit
-    int* tlsTagSlot = (int*)((char*)((void**)__readgsqword(0x58))[g_tls_index] + 0x768);  // src: GUESS (medium)
+    int* tlsTagSlot = (int*)&tls_memContext;  // src: GUESS (medium)
     TagScope tag(tlsTagSlot);  // src: GUESS (low)
     NiBlendAccumTransformInterpolator* allocated = (NiBlendAccumTransformInterpolator*)MemoryManager::Instance().Allocate(0x78u, 0, 0);  // src: GUESS (medium)
     long long result;  // src: GUESS (medium)
@@ -675,7 +676,7 @@ char NiBlendAccumTransformInterpolator::StoreSingleValue(float time /* src: GUES
 // static
 NiBlendAccumTransformInterpolator* NiBlendAccumTransformInterpolator::Create() {
     SKD_FN(140f6caa0);
-    unsigned* tlsTag = (unsigned*)(*((char**)__readgsqword(0x58) + g_tls_index) + 0x768);  // src: GUESS (medium)
+    unsigned* tlsTag = &tls_memContext;  // src: GUESS (medium)
     TagScope_140f6caa0 tag(tlsTag);
     // DAT_14369ac98 == 2 means the memory manager is already initialised
     NiBlendAccumTransformInterpolator* obj = (NiBlendAccumTransformInterpolator*)MemoryManager::Instance().Allocate(0x78, 0, false);  // src: GUESS (medium)

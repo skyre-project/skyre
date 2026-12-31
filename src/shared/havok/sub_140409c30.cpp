@@ -1,5 +1,6 @@
 // name: InitSpherePhantomSingleton  // src: GUESS (confidence: low) (fills singleton fields, creates bhkSphereShape and phantom, swaps stored phantom with refcounting)
 // sub_140409c30: initializes singleton object at 0x1431e0b70 with a bhkSphereShape and bhkSimpleShapePhantom
+#include "mem_context.h"
 #include "types/Struct_140752630.h"
 #include "types/hkMemoryAllocator.h"
 #include "types/bhkShape.h"
@@ -25,7 +26,6 @@ extern "C" void** bhkWorldObject_ctor(void** self);  // 141047aa0
 extern "C" bhkRefObject* bhkRefObject_ctor(void** self);  // 141082510
 extern "C" void bhkSimpleShapePhantom_Init(long long* self, unsigned int* xform);  // 141087dc0
 
-extern "C" __declspec(thread) unsigned tls_memContext;
 
 extern "C" float DAT_1417fde5c;
 extern "C" char vtbl_141826ec8[];
@@ -51,16 +51,6 @@ extern "C" unsigned int DAT_143337930;
 extern "C" unsigned int DAT_143337978;
 
 namespace {
-
-struct TagScope {
-    unsigned old;
-    __forceinline TagScope(unsigned tag) : old(tls_memContext) {
-        tls_memContext = tag;
-    }
-    __forceinline ~TagScope() {
-        tls_memContext = old;
-    }
-};
 
 // retail packs this 4-byte (m04_08 at +0x34): natural alignment put it at +0x38 and shifted the fields after it
 #pragma pack(push, 4)
@@ -200,12 +190,12 @@ extern "C" Struct_140752630* sub_140409c30(Struct_140752630* singleton /* src: G
 
     PhantomCinfo cinfo;
     {
-        TagScope tag1(0x35);
+        AutoMemContext tag1(MC_HAVOK_SHAPE);
         SphereShapeObj* shape = new SphereShapeObj(fActivatePickRadius_Interface);
         cinfo.shape = shape->hkObj;
     }
     {
-        TagScope tag2(0x34);
+        AutoMemContext tag2(MC_HAVOK_PHANTOM);
         SimpleShapePhantomObj* phantom = new SimpleShapePhantomObj(&cinfo);
         SimpleShapePhantomObj* old = (SimpleShapePhantomObj*)singleton->unk28;  // src: GUESS (low)
         // swap the stored phantom: addref the new one, release the old one

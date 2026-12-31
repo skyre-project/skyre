@@ -1,10 +1,11 @@
 // ActorValueStorage: the methods of the class, one per function of the original (docs/code-layout.md).
 // Layout: types/ActorValueStorage.h
+#include "mem_context.h"
+#include "mem_context.h"
 #include "types/ActorValueStorage.h"
 #include "types/Struct_1406e2c00.h"
 #include "field_vcall_array_lock_bit_helpers.h"
 #include "types/Struct_1406e3500.h"
-#include "tls_block.h"  // ModuleTlsBlock: typing view of the module TLS block
 #include "types/BGSLoadGameBuffer.h"
 #include <intrin.h>
 #include <stddef.h>
@@ -53,7 +54,7 @@ struct LockGuard {
 void ActorValueStorage::ClearBaseValues() {
     SKD_FN(1406e3430);
     Struct_1406e2c00* self = (Struct_1406e2c00*)this;
-    TagScope tag(0x68);
+    AutoMemContext tag(MC_GAME_ACTOR);
     if (self->baseValues) {
         LockG lk(AVLock);
         Opaque_1406e3430_mem* mem = (Opaque_1406e3430_mem*)self->baseValues;  // src: GUESS (medium) pointer stored at +8, freed below
@@ -91,15 +92,10 @@ char* ActorValueStorage::GetModifiers(char key /* src: GUESS (medium) */) {
 void ActorValueStorage::LoadGame(BGSLoadGameBuffer* ctx /* src: GUESS (low) */) {
     SKD_FN(1406e3d00);
     clib::ActorValueStorage* self /* src: GUESS (medium) */ = (clib::ActorValueStorage*)this;
-    unsigned tlsIndex = g_tls_index;  // src: GUESS (medium) (global TLS slot index)
-    ModuleTlsBlock** tlsArray = (ModuleTlsBlock**)__readgsqword(0x58);  // src: GUESS (medium) (TLS block pointer from gs:[0x58])
-    unsigned* tagSlot = &tlsArray[tlsIndex]->memContext;  // src: GUESS (medium) (per-thread tag field)
-    unsigned savedTag = *tagSlot;  // src: GUESS (high) (saved so it can be restored)
-    *tagSlot = 0x68;
+    AutoMemContext tag(MC_GAME_ACTOR);
     {
         LockGuard g(AVLock);
         sub_1406e4030(ctx, &self->baseValues[8], self);
         sub_1406e4460(ctx, &self->modifiers[8], &self->modifiers);
     }
-    *tagSlot = savedTag;
 }

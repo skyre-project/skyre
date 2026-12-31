@@ -1,24 +1,10 @@
 // BSFaceGenKeyframeMultiple: the methods of the class, one per function of the original (docs/code-layout.md).
 // Layout: types/BSFaceGenKeyframeMultiple.h
 // Part 2: methods whose helper headers / declarations cannot share a translation unit with BSFaceGenKeyframeMultiple.cpp.
+#include "mem_context.h"
 #include "types/BSFaceGenKeyframeMultiple.h"
 #include <stdint.h>
-extern "C" __declspec(thread) unsigned int tls_memContext;
 namespace {
-
-struct TagScope {
-    unsigned int* slot;
-    unsigned int old;
-    __forceinline TagScope(unsigned int tag) {
-        unsigned int* p = &tls_memContext;
-        slot = p;
-        old = *p;
-        *p = tag;
-    }
-    __forceinline ~TagScope() {
-        *slot = old;
-    }
-};
 
 struct FloatArrayObj {
     void** vtbl;
@@ -60,7 +46,7 @@ unsigned int BSFaceGenKeyframeMultiple::Interpolate(BSFaceGenKeyframe* a2__p, BS
     BSFaceGenKeyframeMultiple* thisMultiple = this;
     FloatArrayObj* keyframeA = (FloatArrayObj*)a2__p;
     FloatArrayObj* keyframeB = (FloatArrayObj*)a3__p;
-    TagScope tagScope(0x54u);
+    AutoMemContext tagScope(MC_FG_ANIM);
     uint32_t i = 0;
 
     FloatArrayObj* srcA = (keyframeA && keyframeA->IsValid()) ? keyframeA : nullptr;

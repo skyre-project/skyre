@@ -1,6 +1,6 @@
 // name: BSScript_GetOrCreateRefCountedEntry  // src: GUESS (confidence: low) (looks up a key, allocates a 0x38-byte refcounted object if missing, swaps it into the slot, then reg)
 // sub_1409b5c20: TLS-tagged refcounted object swap into *a3, then sub_1409b6a90(a1+8, key, a3, &obj).
-#include "tls_block.h"  // ModuleTlsBlock: typing view of the module TLS block
+#include "mem_context.h"
 #include "types/MemoryManager.h"
 #include <windows.h>
 #include <intrin.h>
@@ -76,8 +76,7 @@ extern "C" __int64 sub_1409b5c20(Struct_1409b5c20_a1* table /* src: GUESS (low) 
     ok = BSTHashMapBase_GetAt_b7860(table, &key, slotRef);  // src: GUESS (low)
     // Only build a new object when the lookup failed or the slot is empty.
     if (!(char)ok || !*slotRef) {
-        ModuleTlsBlock* tls = (ModuleTlsBlock*)*(char**)(__readgsqword(0x58) + (unsigned long long)g_tls_index * 8);  // src: GUESS (medium) (per-thread slot table)
-        TagScope tag((unsigned*)&tls->memContext);  // src: GUESS (medium) (TLS tag slot)
+        TagScope tag((unsigned*)&tls_memContext);  // src: GUESS (medium) (TLS tag slot)
         Struct_1409b5c20_obj* obj = (Struct_1409b5c20_obj*)MemoryManager::Instance().Allocate(0x38, 0, 0);  // src: GUESS (medium) (0x38-byte refcounted object)
         outObj = (__int64)obj;
         if (obj) {

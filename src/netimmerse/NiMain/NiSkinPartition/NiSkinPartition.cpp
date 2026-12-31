@@ -1,5 +1,7 @@
 // NiSkinPartition: the methods of the class, one per function of the original (docs/code-layout.md).
 // Layout: types/NiSkinPartition.h
+#include "mem_context.h"
+#include "mem_context.h"
 #include "types/NiBoneMatrixSetterI.h"
 #include "types/BSShaderResourceManager.h"
 #include "types/IRendererResourceManager.h"
@@ -233,15 +235,6 @@ extern "C" char DAT_14331d9b0[];
 extern "C" unsigned int DAT_14369a278;
 struct MemoryManager;
 // 140edcbc0
-namespace {
-struct TagScope {
-    unsigned* slot;
-    unsigned old;
-    TagScope(unsigned* s, unsigned v) : slot(s), old(*s) { *s = v; }
-    ~TagScope() { *slot = old; }
-};
-}
-
 // sub_140f06bd0  name: NiSkinPartition::LoadBinary  // src: COMMONLIB (vtable slot 0x18: void LoadBinary(NiStream& a_stream) override)
 // NiSkinPartition::LoadBinary (outer): reads count (u32 @+0x10), allocates count*0x50 partition array (@+0x18, ctor 140f07490/dtor 140f074d0),
 // for version >= 0x64 reads (totalVertexBytes u32, vertexStride u32, vertexDesc u64), builds the per-attribute element-size table,
@@ -563,7 +556,7 @@ void* NiSkinPartition::InitRTTI() {
 // static
 NiSkinPartition* NiSkinPartition::Create() {
     SKD_FN(140f08f10);
-    TagScope tag((unsigned*)((char*)((char**)__readgsqword(0x58))[g_tls_index] + 0x768), 0x40);  // src: GUESS (medium) (TLS slot tag held for the call)
+    AutoMemContext tag(MC_GB_SKIN);  // src: GUESS (medium) (TLS slot tag held for the call)
     NiSkinPartition* obj = (NiSkinPartition*)MemoryManager::Instance().Allocate(0x28, 0, 0);  // src: GUESS (high) (0x28 allocation sized to the struct)
     if (obj) {
         ((NiObject * (*)(NiObject * self)) NiObject_ctor)(obj);  // src: GUESS (low)

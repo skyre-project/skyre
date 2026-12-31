@@ -23,7 +23,7 @@ extern "C" char vtbl_1417e9dd8[];
 // under allocation-tag scope 0x61 and the object's lock at +0x18; registers a new one with sub_14017e0e0(self, extra). (src: GUESS (low))
 BSExtraData* BaseExtraList::GetOrCreateExtra() {
     SKD_FN(14015fcb0);
-    TagScope tag(0x61);
+    AutoMemContext tag(MC_GAME_EXTRADATA);
     LockN lk((char*)&((ExtraDataList*)this)->_lock);
     BSExtraData* extra = this->GetExtraByType(0xd);  // src: GUESS (medium)
     if (extra == 0) {
@@ -42,7 +42,7 @@ BSExtraData* BaseExtraList::GetOrCreateExtra() {
 // is null, or create a new one (0x18 bytes, ctor sub_140181430) when absent; under tag scope 0x61 and the list lock.
 void BaseExtraList::SetExtraType0xA3(TESObjectCELL* cell /* src: GUESS (medium) */) {
     SKD_FN(140163740);
-    TagScope tag(0x61);  // src: GUESS (medium)
+    AutoMemContext tag(MC_GAME_EXTRADATA);  // src: GUESS (medium)
     LockN lk((char*)&((ExtraDataList*)this)->_lock);  // src: GUESS (medium)
     ExtraPersistentCell* found = (ExtraPersistentCell*)this->GetExtraByType(0xa3);  // src: GUESS (medium)
     if (found == 0) {
@@ -64,7 +64,7 @@ void BaseExtraList::SetExtraType0xA3(TESObjectCELL* cell /* src: GUESS (medium) 
 // remove the extra (sub_14017f8b0(self, 0xac)) when *p is zero; under tag scope 0x61 and the list lock (+0x18).
 void BaseExtraList::SetAttachRef(int* value /* src: GUESS (medium) */) {
     SKD_FN(140165cf0);
-    TagScope tag(0x61);
+    AutoMemContext tag(MC_GAME_EXTRADATA);
     LockN lk((char*)&((ExtraDataList*)this)->_lock);
     if (*value != 0) {
         ExtraAttachRef* attachExtra = (ExtraAttachRef*)this->GetExtraByType(0xac);  // src: GUESS (medium)

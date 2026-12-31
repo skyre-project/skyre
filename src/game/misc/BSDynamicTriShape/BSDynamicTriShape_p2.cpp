@@ -101,7 +101,7 @@ void BSDynamicTriShape::CopyStateTo(BSDynamicTriShape* dst /* src: GUESS (high) 
 // static
 void* BSDynamicTriShape::Create() {
     SKD_FN(140efd470);
-    TagScope ts(0x3d);
+    AutoMemContext ts(MC_GB_SYSTEM);
     return new Obj();
 }
 
@@ -119,6 +119,6 @@ unsigned BSDynamicTriShape::Unlock() {
 // static
 void* BSDynamicTriShape::CreateInstance() {
     SKD_FN(140efdf30);
-    TagScope ts(0x3d);
+    AutoMemContext ts(MC_GB_SYSTEM);
     return new Obj_140efdf30();
 }

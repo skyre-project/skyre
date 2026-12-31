@@ -1144,7 +1144,7 @@ __forceinline Actor* FindHorse(Actor* actor) {
 }
 
 __forceinline void MountAtOnce(Actor* actor, Actor* horse) {
-    const TagScope tag(0x68);
+    const AutoMemContext tag(MC_GAME_ACTOR);
     volatile int* const state = &MemoryManager_Instance_uiinitFence;
     if (*state != 2)
         MemoryManager_Instance_cbuffer.OneTimeInit(state);
@@ -1211,7 +1211,7 @@ char Actor::InitiateMountPackage(Actor* horse /* src: GUESS (high) */) {
     using namespace mount_package;
     const unsigned int kUnk8 = 8;  // of boolFlags
     {
-        const TagScope tag(0x4E);
+        const AutoMemContext tag(MC_NM_PATH);
         ActorMover_ClearPath(this->GetCurrentActorMover());
     }
     if (!horse) horse = FindHorse(this);
@@ -1231,7 +1231,7 @@ char Actor::InitiateMountPackage(Actor* horse /* src: GUESS (high) */) {
     }
     this->currentProcess->CalculateMountPosition(horse, 0.0f, 0.0f, 0.0f);
 
-    const TagScope tag(0x70);
+    const AutoMemContext tag(MC_AI_HIGH);
     MountPackage mount(horse);
     if (this->currentProcess->currentPackage.package) mount.package->CopyAllFlags(this->currentProcess->currentPackage.package);
     AIProcess_ComputeLastTimeProcessed(this->currentProcess);

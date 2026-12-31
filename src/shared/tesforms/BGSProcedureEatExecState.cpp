@@ -1,5 +1,6 @@
 // BGSProcedureEatExecState: the methods of the class, one per function of the original (docs/code-layout.md).
 // Layout: types/BGSProcedureEatExecState.h
+#include "mem_context.h"
 #include "types/BGSProcedureEatExecState.h"
 #include "types/AIProcess.h"
 #include "types/Actor.h"
@@ -90,22 +91,11 @@ struct InventoryEntryData;
 struct TESForm;
 // Opaque_140464aa0_expected: an object the code only passes on; src: SHAPE (class not known)
 struct Opaque_140464aa0_expected;
-extern "C" __declspec(thread) unsigned tls_memContext;
 extern "C" void* MemoryManager_Allocate_0b9f0(unsigned long long size);  // 14010b9f0
 extern "C" char* InventoryEntryData_DeepCopy(InventoryEntryData* self, void* src);  // 140227f70
 extern "C" bool TESPackage_FormMatchesPackageObjectType(TESForm* param_1, int param_2);  // 14049dca0
 // 14049dca0
 namespace {
-struct TagScope {
-    unsigned* ptr;
-    unsigned old;
-    __forceinline TagScope(unsigned tag) : ptr(&tls_memContext), old(*ptr) {
-        *ptr = tag;
-    }
-    __forceinline ~TagScope() {
-        *ptr = old;
-    }
-};
 
 struct Obj18 {
     char data[0x18];
@@ -313,7 +303,7 @@ void BGSProcedureEatExecState::RecycleChildren() {
 // static
 unsigned int BGSProcedureEatExecState::FindValidItem(char* obj /* src: GUESS (medium) */, void*** slot /* src: GUESS (low) */) {
     SKD_FN(140464aa0);
-    TagScope scope(0x73);
+    AutoMemContext scope(MC_AI_PROCESS);
     bool stored = false;  // src: GUESS (medium) -- set when a new entry was published
     if (slot && !*slot[1]) {
         Opaque_140464aa0_expected* expected = (Opaque_140464aa0_expected*)(*slot)[1];

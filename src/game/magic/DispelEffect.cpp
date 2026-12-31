@@ -1,5 +1,6 @@
 // DispelEffect: the methods of the class, one per function of the original (docs/code-layout.md).
 // Layout: types/DispelEffect.h
+#include "mem_context.h"
 #include "types/NiRefObject.h"
 #include "types/EffectSetting.h"
 #include "types/Effect.h"
@@ -9,7 +10,6 @@
 #include "types/TESObjectREFR.h"
 #include "types/DispelEffect.h"
 #include <intrin.h>
-#include "tls_block.h"  // ModuleTlsBlock: typing view of the module TLS block
 #include "types/MemoryManager.h"
 #include <windows.h>
 #include <stdint.h>
@@ -93,8 +93,7 @@ DispelEffect* DispelEffect::DeletingDtor(unsigned int flags /* src: GUESS (high)
 // static
 DispelEffect* DispelEffect::Instantiate(TESObjectREFR* initA /* src: GUESS (low) */, MagicItem* initB /* src: GUESS (low) */, long long initC /* src: GUESS (low) */) {
     SKD_FN(1405c6520);
-    ModuleTlsBlock** threadLocals = (ModuleTlsBlock**)__readgsqword(0x58);  // src: GUESS (medium)
-    int* tagSlot = (int*)&threadLocals[g_tls_index]->memContext;  // src: GUESS (medium)
+    int* tagSlot = (int*)&tls_memContext;  // src: GUESS (medium)
     TagScope scope(tagSlot);  // src: GUESS (medium)
     ActiveEffect* obj = (ActiveEffect*)MemoryManager::Instance().Allocate(0x90, 0, false);  // src: GUESS (medium)
     if (obj) {

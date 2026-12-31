@@ -1,7 +1,7 @@
 // bhkHingeLimitsConstraint: the methods of the class, one per function of the original (docs/code-layout.md).
 // Layout: types/bhkHingeLimitsConstraint.h
+#include "mem_context.h"
 #include "polymorphic_object.h"
-#include "tls_block.h"  // ModuleTlsBlock: typing view of the module TLS block
 #include "types/MemoryManager.h"
 #include "types/bhkConstraint.h"
 #include "types/bhkSerializable.h"
@@ -85,7 +85,7 @@ void** bhkHingeLimitsConstraint::Destruct() {
 // sub_1410b7c50: lazily creates hinge-limits constraint cinfo at this+0x18 (TLS tag 0x768 guarded), returns it
 uint64_t bhkHingeLimitsConstraint::GetOrCreateCInfo(bool* outIsNull /* src: GUESS (medium) */) {
     SKD_FN(1410b7c50);
-    TagScope tag((unsigned*)(((char**)__readgsqword(0x58))[g_tls_index] + 0x768));  // src: GUESS (medium)
+    TagScope tag(&tls_memContext);  // src: GUESS (medium)
     bhkSerializable* existing = this->serializable;  // src: GUESS (medium)
     *outIsNull = (existing == 0);
     if (!existing) {
@@ -107,14 +107,7 @@ uint64_t bhkHingeLimitsConstraint::GetOrCreateCInfo(bool* outIsNull /* src: GUES
     return (uint64_t)this->serializable;
 }
 
-extern "C" __declspec(thread) unsigned tls_memContext;
 namespace {
-// sets the thread's allocation tag for a scope
-struct AllocTagScope1410b7d40 {
-    unsigned int previous;
-    explicit AllocTagScope1410b7d40(unsigned int tag) : previous(tls_memContext) { tls_memContext = tag; }
-    ~AllocTagScope1410b7d40() { tls_memContext = previous; }
-};
 // the polymorphic block that starts 8 bytes before the stored pointer
 struct ScrapElemTail1410b7d40 {
     char unk00;
@@ -130,7 +123,7 @@ struct ScrapElem1410b7d40 : ScrapVtbl1410b7d40, ScrapElemTail1410b7d40 {};
 // body: MUDCRAB (leaves/ScopedScrapDtor.cpp)
 void bhkHingeLimitsConstraint::KillCinfo(bool releaseSerializable /* src: GUESS (medium) */) {
     SKD_FN(1410b7d40);
-    AllocTagScope1410b7d40 tag(0x32);
+    AutoMemContext tag(MC_HAVOK_CONSTRAINT);
     if (releaseSerializable) {
         ScrapElemTail1410b7d40* serializable = (ScrapElemTail1410b7d40*)this->serializable;
         if (serializable) {
@@ -194,12 +187,6 @@ bhkHingeLimitsConstraint* bhkHingeLimitsConstraint::Create_1410b7a80() {
 
 #include "game_heap_new.h"
 namespace {
-// sets the thread's allocation tag for a scope
-struct AllocTagScope1410b7e10 {
-    unsigned int previous;
-    explicit AllocTagScope1410b7e10(unsigned int tag) : previous(tls_memContext) { tls_memContext = tag; }
-    ~AllocTagScope1410b7e10() { tls_memContext = previous; }
-};
 struct New1410b7e10 : GameHeapObject {
     char bytes[0x20];
     New1410b7e10() {
@@ -220,6 +207,6 @@ struct New1410b7e10 : GameHeapObject {
 // body: MUDCRAB (leaves/EhContextCreateDerived6.cpp)
 bhkHingeLimitsConstraint* bhkHingeLimitsConstraint::Create_1410b7e10() {
     SKD_FN(1410b7e10);
-    AllocTagScope1410b7e10 tag(0x32);
+    AutoMemContext tag(MC_HAVOK_CONSTRAINT);
     return (bhkHingeLimitsConstraint*)(new New1410b7e10);
 }

@@ -1,6 +1,7 @@
 // bhkRagdollPenetrationUtil: the methods of the class, one per function of the original (docs/code-layout.md).
 // Layout: types/bhkRagdollPenetrationUtil.h
 // Part 3: methods whose helper headers / declarations cannot share a translation unit with bhkRagdollPenetrationUtil.cpp.
+#include "mem_context.h"
 #include "types/hkMemoryAllocator.h"
 #include "types/hkMemoryRouter.h"
 #include "types/hkaSkeleton.h"
@@ -142,7 +143,6 @@ struct Struct_141060680_bodies {
 };
 static_assert(sizeof(Struct_141060680_bodies) == 0x10, "Struct_141060680_bodies layout");
 }
-extern "C" __declspec(thread) unsigned tls_memContext;
 extern "C" char DAT_14325a844[];
 extern "C" char DAT_14325a898[];
 extern "C" char DAT_1420bce08[];
@@ -215,7 +215,7 @@ hkaSkeleton* bhkRagdollPenetrationUtil::CreateSkeletonForRagdoll(void* bodies__p
     Struct_141060680_bodies* bodies /* src: GUESS (medium) */ = (Struct_141060680_bodies*)bodies__p;
     (void)((void*)this);
     const unsigned savedTag = tls_memContext;
-    tls_memContext = 0x36;
+    tls_memContext = MC_HAVOK_CONTROLLER;
 
     hkMemoryRouter* router = (hkMemoryRouter*)TlsGetValue(*(DWORD*)hkMemoryRouter_s_memoryRouter);
     hkMemoryAllocator* memAlloc = router->heap;

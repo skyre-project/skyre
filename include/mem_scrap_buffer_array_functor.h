@@ -1,10 +1,10 @@
 // mem_scrap_buffer_array_functor.h -- helpers shared by the game4 reconstructions (runnable-host closure).
 #pragma once
+#include "mem_context.h"
 #include "types/MemoryManager.h"
 #include <intrin.h>
 
 // Per-thread allocation tag word (retail TLS secrel 0x768) -- declare only.
-extern "C" __declspec(thread) unsigned tls_memContext;
 
 // MemoryManager singleton (lazy once-init) + Allocate(this, size, align, aligned).
 extern "C" void  MemoryManager_OneTimeInit(void*, void*);  // 140cde810
@@ -15,14 +15,6 @@ static __forceinline void* G4_MMAlloc(unsigned long long size) {
 }
 
 // Scope guard on the allocation tag word (value form): save, set, restore on scope exit.
-namespace g4 {
-struct TagScope {
-    unsigned saved;
-    explicit TagScope(unsigned v) { saved = tls_memContext; tls_memContext = v; }
-    ~TagScope() { tls_memContext = saved; }
-};
-}
-
 static __forceinline void G4_MMInit() {
     MemoryManager::Instance();
 }

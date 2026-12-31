@@ -1,5 +1,6 @@
 // name: ReleaseDetachedNodes  // src: GUESS (confidence: low) (drains list[7], skips nodes found in a snapshot, releases the rest with refcount and TLS tag scope)
 // sub_140fc4420: drains the a1[7] node list, releasing nodes that match the snapshot array; TLS tag scope per pass.
+#include "mem_context.h"
 #include "polymorphic_object.h"
 #include <windows.h>
 #include <intrin.h>
@@ -63,8 +64,7 @@ extern "C" void sub_140fc4420(unsigned long long* list /* src: GUESS (medium) no
     unsigned long long* cursor;  // src: GUESS (medium) scan pointer into the snapshot
     unsigned long long* buf;  // src: GUESS (medium) allocation output
     if (*((int*)list + 0x10)) {
-        char* tlsBlock = (char*)__readgsqword(0x58);  // src: GUESS (low) TEB thread-local storage pointer
-        tlsSlot = (unsigned*)(*(char**)(tlsBlock + (unsigned long long)g_tls_index * 8) + 0x768);
+        tlsSlot = &tls_memContext;
         savedTls = *tlsSlot;
         do {
             TlsRestore restore = {tlsSlot, savedTls};  // src: GUESS (low) restores the TLS word on scope exit

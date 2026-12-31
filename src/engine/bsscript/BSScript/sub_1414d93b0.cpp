@@ -1,5 +1,6 @@
 // name: BSScript::UnlinkedTypes::Function::Clear  // src: FO4_PDB (order: between 1414d8e40 and 1414d9830; bytes partly alike, no other candidate close, callees or strings agree, 1 direct neighbour paired; FO4 size 463, here 369)
 // sub_1414d93b0: resets a BSScript::UnlinkedTypes::Object and frees its string arrays
+#include "mem_context.h"
 #include <stdint.h>
 
 namespace {
@@ -28,7 +29,6 @@ struct Opaque_1414d93b0_emptyB;
 
 struct ScrapArray;
 
-extern "C" __declspec(thread) unsigned tls_memContext;
 
 extern "C" void* InputEvent_QUserEvent_7eed0(void);  // 14017eed0
 extern "C" void* GetEmptyUserEvent(void);  // 140545380
@@ -38,15 +38,6 @@ extern "C" void* BSFixedString_assign_b11e0(void* self, void* other);  // 140eb1
 extern "C" unsigned char BSScript_UnlinkedTypes_InstructionStream_Clear(void* subobj /* src: GUESS (low) */);  // 1414d7570
 
 namespace {
-struct TagScope {
-    unsigned old;
-    __forceinline TagScope(unsigned tag) : old(tls_memContext) {
-        tls_memContext = tag;
-    }
-    __forceinline ~TagScope() {
-        tls_memContext = old;
-    }
-};
 
 __forceinline void ClearStringScrapArray(char* base /* src: GUESS (medium) */) {
     char** strings = *(char***)(base + 0x08);  // src: GUESS (medium)
@@ -67,7 +58,7 @@ __forceinline void ClearStringScrapArray(char* base /* src: GUESS (medium) */) {
 }  // namespace
 
 extern "C" unsigned char sub_1414d93b0(Struct_1414d93b0_self* self /* src: GUESS (medium) */) {
-    TagScope scope(0x17);
+    AutoMemContext scope(MC_VM_TYPES);
 
     Opaque_1414d93b0_emptyA* emptyA = (Opaque_1414d93b0_emptyA*)GetEmptyUserEvent();  // src: GUESS (low)
     BSFixedString_assign_b11e0(self, emptyA);

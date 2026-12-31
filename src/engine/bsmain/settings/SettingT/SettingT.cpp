@@ -1,5 +1,6 @@
 // SettingT: the methods of the class, one per function of the original (docs/code-layout.md).
 // Layout: types/SettingT.h
+#include "mem_context.h"
 #include "types/hkMemoryAllocator.h"
 #include "types/hkMemoryRouter.h"
 #include "types/Setting.h"
@@ -84,7 +85,6 @@ struct TagScope {
 };
 }
 struct RefObj;
-extern "C" __declspec(thread) unsigned tls_memContext;
 extern "C" unsigned int DAT_14325a844;
 extern "C" void* DAT_14326fb78;
 extern "C" char vtbl_1417ee3f8[];
@@ -140,7 +140,7 @@ SettingT* SettingT::Construct_140329ad0() {
     *(void**)this = SettingT_INIPrefSettingCollection_vftable;
     {
         char* tls = ((char**)__readgsqword(0x58))[g_tls_index];  // src: GUESS (medium)
-        TagScope g((unsigned*)(tls + 0x768));  // src: GUESS (low)
+        TagScope g(&tls_memContext);  // src: GUESS (low)
         INISettingCollection* iniCollection = SettingT_INIPrefSettingCollection_InitCollection();  // src: GUESS (medium)
         iniCollection->InsertSetting(this);
     }
@@ -150,7 +150,7 @@ SettingT* SettingT::Construct_140329ad0() {
     ((Struct_140329ad0_this*)this)->floatSetting = SettingT_INIPrefSettingCollection_vftable;
     {
         char* tls = ((char**)__readgsqword(0x58))[g_tls_index];  // src: GUESS (medium)
-        TagScope g((unsigned*)(tls + 0x768));  // src: GUESS (low)
+        TagScope g(&tls_memContext);  // src: GUESS (low)
         INISettingCollection* iniCollection = SettingT_INIPrefSettingCollection_InitCollection();  // src: GUESS (medium)
         iniCollection->InsertSetting(&((Struct_140329ad0_this*)this)->floatSetting);
     }
@@ -196,29 +196,28 @@ void SettingT::Shutdown() {
     SettingBase* base = (SettingBase*)this;  // src: GUESS (medium)
     (void)base;
 
-    unsigned* tlsSlot = &tls_memContext;  // src: GUESS (high)
-    unsigned prevTag = *tlsSlot;  // src: GUESS (medium)
-    *tlsSlot = 0x2F;
+    {
+        AutoMemContext tag(MC_HAVOK_SYSTEM);
 
-    if (((Struct_1410a1b10_this*)this)->isInitialized != 0) {
-        char* buf = ((Struct_1410a1b10_this*)this)->jobQueue;  // src: GUESS (medium)
-        if (buf) {
-            hkJobQueue_dtor(buf);
-            // per-thread allocator table lookup; slot 11 holds the allocator
-            hkMemoryRouter* tlsData = (hkMemoryRouter*)TlsGetValue(hkMemoryRouter_s_memoryRouter);  // src: GUESS (medium)
-            hkMemoryAllocator* allocator = tlsData->heap;  // src: GUESS (medium)
-            allocator->blockFree(buf, 0x420);
+        if (((Struct_1410a1b10_this*)this)->isInitialized != 0) {
+            char* buf = ((Struct_1410a1b10_this*)this)->jobQueue;  // src: GUESS (medium)
+            if (buf) {
+                hkJobQueue_dtor(buf);
+                // per-thread allocator table lookup; slot 11 holds the allocator
+                hkMemoryRouter* tlsData = (hkMemoryRouter*)TlsGetValue(hkMemoryRouter_s_memoryRouter);  // src: GUESS (medium)
+                hkMemoryAllocator* allocator = tlsData->heap;  // src: GUESS (medium)
+                allocator->blockFree(buf, 0x420);
+            }
+            ((Struct_1410a1b10_this*)this)->jobQueue = nullptr;
+
+            RefObj* refObj = (RefObj*)((Struct_1410a1b10_this*)this)->refObject;  // src: GUESS (medium)
+            if (refObj)
+                hkReferencedObject_RemoveReference(refObj);
+            ((Struct_1410a1b10_this*)this)->refObject = nullptr;
         }
-        ((Struct_1410a1b10_this*)this)->jobQueue = nullptr;
 
-        RefObj* refObj = (RefObj*)((Struct_1410a1b10_this*)this)->refObject;  // src: GUESS (medium)
-        if (refObj)
-            hkReferencedObject_RemoveReference(refObj);
-        ((Struct_1410a1b10_this*)this)->refObject = nullptr;
+        ((Struct_1410a1b10_this*)this)->isInitialized = 0;
     }
-
-    ((Struct_1410a1b10_this*)this)->isInitialized = 0;
-    *tlsSlot = prevTag;
 
     base->SettingBase::~SettingBase();
     bhkMultithreadedSystem_pInstance = nullptr;

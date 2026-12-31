@@ -2,6 +2,7 @@
 // flags: -EHs
 // sub_140a16d00: registers the LocationAlias script natives (Clear, GetLocation, ForceLocationTo) through the owner
 // vtable hooks (+0xC0 register, +0xD0 flag as callable-while-latent) under a TLS alloc-tag scope (0x19).
+#include "mem_context.h"
 #include "types/MemoryManager.h"
 #include "types/BSScript__IVirtualMachine.h"
 #include "types/BSScript__Internal__VirtualMachine.h"
@@ -54,21 +55,14 @@ extern "C" void LocationAlias_ForceLocationTo();  // 140a16ca0
 extern "C" void* vtbl_14199a8e0[];
 extern "C" void* vtbl_14199a9a0[];
 extern "C" void* vtbl_14199aa60[];
-extern "C" __declspec(thread) unsigned tls_memContext;
 
 namespace {
-struct TagScope {
-    unsigned* slot;
-    unsigned old;
-    TagScope(unsigned v) : slot(&tls_memContext), old(tls_memContext) { *slot = v; }
-    ~TagScope() { *slot = old; }
-};
 #define HOOK(v) ((void (*)(void*, void*))(*(const BSScript__IVirtualMachine_vtbl**)*owner)->BindNativeMethod)(*owner, (v))  // class: RECORDED (receiver seen in the original game)
 #define FLAG(cls, fn) ((void (*)(void*, const char*, const char*, bool))(*(const BSScript__IVirtualMachine_vtbl**)*owner)->SetCallableFromTasklets2)(*owner, cls, fn, true)  // class: RECORDED (receiver seen in the original game)
 }
 
 extern "C" void sub_140a16d00(void** owner /* src: GUESS (medium) */) {
-    TagScope scope(0x19);
+    AutoMemContext scope(MC_VM_GAME);
     Opaque_140a16d00_resultBuf* resultBuf;  // src: GUESS (medium) out-param for sub_140a16b70
 
     // Lazily one-time-initialise the allocator; state 2 means already done.
@@ -77,9 +71,8 @@ extern "C" void sub_140a16d00(void** owner /* src: GUESS (medium) */) {
         BSScript_NF_util_NativeFunctionBase_ctor(clearAlias, "Clear", "LocationAlias", false, 0);
         clearAlias->_refCount = vtbl_14199a8e0;
         clearAlias->callback = (void*)Papyrus_LocationAlias_Clear;
-        unsigned savedTag = tls_memContext;  // src: GUESS (low)
+        AutoMemContext tag(MC_VM_SYSTEM);
         clearAlias->returnType = 0;
-        tls_memContext = savedTag;
     } else {
         clearAlias = 0;
     }
@@ -91,10 +84,8 @@ extern "C" void sub_140a16d00(void** owner /* src: GUESS (medium) */) {
         BSScript_NF_util_NativeFunctionBase_ctor(getAlias, "GetLocation", "LocationAlias", false, 0);
         getAlias->_refCount = vtbl_14199a9a0;
         getAlias->callback = (void*)Papyrus_LocationAlias_GetLocation;
-        unsigned savedTag = tls_memContext;  // src: GUESS (low)
-        tls_memContext = 0x14;
+        AutoMemContext tag(MC_VM_SYSTEM);
         getAlias->returnType = *BSScript_TypeTraits_BGSLocation_QTypeInfo((void**)&resultBuf, *owner);
-        tls_memContext = savedTag;
     } else {
         getAlias = 0;
     }
@@ -106,12 +97,10 @@ extern "C" void sub_140a16d00(void** owner /* src: GUESS (medium) */) {
         BSScript_NF_util_NativeFunctionBase_ctor(forceAlias, "ForceLocationTo", "LocationAlias", false, 1);
         forceAlias->_refCount = vtbl_14199aa60;
         forceAlias->callback = (void*)LocationAlias_ForceLocationTo;
-        unsigned savedTag = tls_memContext;  // src: GUESS (low)
-        tls_memContext = 0x14;
+        AutoMemContext tag(MC_VM_SYSTEM);
         forceAlias->returnType = 0;
         Struct_140a16d00_inner* inner = (Struct_140a16d00_inner*)forceAlias->paramTable;  // src: GUESS (low)
         inner->typeInfo = *BSScript_TypeTraits_BGSLocation_QTypeInfo((void**)&resultBuf, *owner);
-        tls_memContext = savedTag;
     } else {
         forceAlias = 0;
     }

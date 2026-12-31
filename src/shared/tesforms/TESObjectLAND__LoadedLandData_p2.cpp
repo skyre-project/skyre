@@ -1,6 +1,7 @@
 // TESObjectLAND__LoadedLandData: the methods of the class, one per function of the original (docs/code-layout.md).
 // Layout: types/TESObjectLAND__LoadedLandData.h
 // Part 2: methods whose helper headers / declarations cannot share a translation unit with TESObjectLAND__LoadedLandData.cpp.
+#include "mem_context.h"
 #include "types/TESObjectLAND__LoadedLandData.h"
 #include "types/NiRefObject.h"
 #include "types/MemoryManager.h"
@@ -17,7 +18,6 @@ extern "C" void hkpMoppCode_dtor_b6050(void* s);
 extern "C" void hkReferencedObject_RemoveReference(RefObj* obj);
 extern "C" void operator_delete_sized(__int64 aw1);
 extern "C" void CRT_EHVectorDestructorIterator(void* ptr, unsigned long long size, unsigned long long count, void (*dtor)(void*));
-extern "C" __declspec(thread) unsigned tls_memContext;
 extern "C" void* DAT_14207b800;
 extern "C" unsigned int DAT_1431dee80;
 extern "C" unsigned int DAT_1431dee84;
@@ -83,16 +83,6 @@ struct Node {
     }
 };
 
-struct TagGuard {
-    unsigned* slot;
-    unsigned old;
-    __forceinline TagGuard(unsigned* s, unsigned v) noexcept : slot(s), old(*s) {
-        *s = v;
-    }
-    __forceinline ~TagGuard() noexcept {
-        *slot = old;
-    }
-};
 
 }
 
@@ -102,7 +92,7 @@ struct TagGuard {
 void TESObjectLAND__LoadedLandData::KillSDM() {
     SKD_FN(1402b4490);
     unsigned* tlsSlot = &tls_memContext;
-    TagGuard outerTag(tlsSlot, 0x6C);
+    AutoMemContext outerTag(MC_GAME_TERRAIN);
 
     Node* cur = (Node*)g_TESObjectLAND_LoadedLandData_KillSDM_pNode;
     while (cur) {
@@ -110,7 +100,7 @@ void TESObjectLAND__LoadedLandData::KillSDM() {
         cur = cur->next;
 
         unsigned prevTag = *tlsSlot;
-        *tlsSlot = 0x6C;
+        *tlsSlot = MC_GAME_TERRAIN;
 
         RefCounted** it = node->refs;
         size_t count = 4;
@@ -122,7 +112,7 @@ void TESObjectLAND__LoadedLandData::KillSDM() {
 
         ClearRefPtr(node->ref49b0);
 
-        *tlsSlot = 0x39;
+        *tlsSlot = MC_HAVOK_MOPP;
         hkReferencedObject_RemoveReference((RefObj*)node->sub4970);
         *tlsSlot = prevTag;
 

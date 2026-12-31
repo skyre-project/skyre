@@ -19,7 +19,6 @@ extern "C" unsigned int BSSystemDir_MakeDir(const void* path);  // 140ec0d80: ma
 extern "C" char NiMatrix3_ToEulerAnglesXYZ(void* rotation, void* x, void* y, void* z);  // 140eddc30: NiMatrix3::ToEulerAnglesXYZ
 
 namespace {
-const unsigned int kAllocationTag = 0x6A;
 const int kWrite = 1;  // src: COMMONLIB (NiFile::OpenMode)
 const int kAppend = 2;
 const unsigned int kBufferSize = 0x2800;
@@ -81,7 +80,7 @@ __forceinline void WriteLine(BSFile* file, const cellrender::RENDER_FAILURE_DATA
 }
 
 extern "C" void sub_1402c6a00(const cellrender::RENDER_FAILURE_DATA* failure /* src: GUESS (high) */) {
-    game::AllocationTag tag(kAllocationTag);
+    AutoMemContext tag(MC_GAME_CELL);
     if (!failure) {
         TESObjectCELL_SaveRenderFailureData_pLastFailedCell = nullptr;
         return;

@@ -1,5 +1,6 @@
 // HighActorCuller: the methods of the class, one per function of the original (docs/code-layout.md).
 // Layout: types/HighActorCuller.h
+#include "mem_context.h"
 #include "types/NiCullingProcess.h"
 #include "types/NiRefObject.h"
 #include "types/BSFadeNode.h"
@@ -49,7 +50,6 @@ extern "C" void HighActorCuller_dtor_3c1e0(HighActorCuller*);  // 14073c1e0
 extern "C" void operator_delete_sized(void* block, unsigned long long size);  // 1415a743c
 extern "C" void NiCullingProcess_dtor_04720(void* a);
 extern "C" char vtbl_141840228[];
-extern "C" __declspec(thread) unsigned tls_memContext;
 namespace {
 struct RefNode {
     void** vtbl;
@@ -100,13 +100,10 @@ struct HighActorCullerDtor : BaseMobIter {
     SmartPtr p148;
     __forceinline ~HighActorCullerDtor() {
         vtbl = vtbl_1419241f0;
-        unsigned* tagPtr = &tls_memContext;
-        unsigned oldTag = *tagPtr;
-        *tagPtr = 0x70;
+        AutoMemContext tag(MC_AI_HIGH);
         p148.reset();
         p140.reset();
         p138.reset();
-        *tagPtr = oldTag;
     }
 };
 }

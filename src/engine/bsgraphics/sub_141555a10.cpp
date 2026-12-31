@@ -1,6 +1,6 @@
 // name: renderPassCacheCtor  // src: COMMUNITY (CrashLogger; the code agrees: allocates render pass pools and light arrays)
 // sub_141555a10: init two 0x... pools for table at 0x143436660 (TLS tag guarded, returns last slot ptr)
-#include "tls_block.h"  // ModuleTlsBlock: typing view of the module TLS block
+#include "mem_context.h"
 #include "types/MemoryManager.h"
 #include <intrin.h>
 #include "skd_ints.h"
@@ -74,8 +74,7 @@ struct TagScope {
 
 extern "C" void* sub_141555a10() {
     // thread-local block; tag is set for the duration of the init and restored on exit
-    ModuleTlsBlock* tlsBase = (ModuleTlsBlock*)*(char**)(__readgsqword(0x58) + (unsigned long long)(unsigned)g_tls_index * 8);  // src: GUESS (medium)
-    TagScope tag((unsigned*)&tlsBase->memContext);
+    TagScope tag((unsigned*)&tls_memContext);
     Opaque_141555a10_lastSlot* lastSlot = 0;  // src: GUESS (medium)
     void** pools = (void**)g_BSRenderPass_DrainPendingRenderPtrs_data;  // src: GUESS (medium)
     u64 passes = 2;  // src: GUESS (medium)

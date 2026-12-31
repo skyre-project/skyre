@@ -1,5 +1,6 @@
 // bhkRigidBody: the methods of the class, one per function of the original (docs/code-layout.md).
 // Layout: types/bhkRigidBody.h
+#include "mem_context.h"
 #include "havok_rigid_body_cinfo.h"
 #include "types/hkpShapeContainer.h"
 #include "types/hkError.h"
@@ -317,19 +318,10 @@ extern "C" void* NiStream_GetObjectFromLinkID(NiStream* s);  // 140ee5390
 extern "C" unsigned NiStream_GetNumberOfLinkIDs(NiStream* self);  // 140ee53f0
 extern "C" void hkpRigidBody_setMass(char* a);  // 140b4cdd0
 extern "C" bool bhkWorldObject_RegisterStreamables(bhkWorldObject* self, NiStream* stream);  // 141047920
-extern "C" __declspec(thread) unsigned tls_memContext;
 extern "C" void BSTArray_dtor_f7e70(void* self);  // 1402f7e70
 extern "C" void BSTArrayHeapAllocator_Deallocate(clib::BSTArray<void>* arrayHolder);  // 140ce0ed0
 extern "C" void* bhkEntity_dtor_82fd0(bhkEntity* a1);  // 141082fd0
 extern "C" void bhkEntity_Kill(bhkEntity* a1);  // 1410830c0
-struct TagScope33 {
-    unsigned old;
-    TagScope33() {
-        old = tls_memContext;
-        tls_memContext = 0x33;
-    }
-    ~TagScope33() { tls_memContext = old; }
-};
 struct RefObj {
     void** vtbl;
     int refs;
@@ -570,18 +562,6 @@ inline bool withinEps(const __m128* p) {
 }
 }
 namespace {
-struct TagScope {
-    unsigned* slot;
-    unsigned old;
-    __forceinline TagScope(unsigned tag) {
-        slot = &tls_memContext;
-        old = *slot;
-        *slot = tag;
-    }
-    __forceinline ~TagScope() {
-        *slot = old;
-    }
-};
 
 struct RefObj_14105a760 {
     void** vtbl;
@@ -641,31 +621,12 @@ extern "C" int BSVisit_TraverseScenegraphAVObjectsPostOrder(void* self, void* bl
 struct MemoryManager;
 // module TLS +0x768
 namespace {
-struct TagScope_141056de0 {
-    unsigned* slot;  // src: GUESS (medium)
-    unsigned old;  // src: GUESS (medium)
-    TagScope_141056de0() : slot(&tls_memContext), old(*slot) { *slot = 0x33; }
-    ~TagScope_141056de0() { *slot = old; }
-};
-}
-namespace {
 // Struct_14105a3e0_entry: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_14105a3e0_entry {
     void* unk00;  // 00
 };
 static_assert(sizeof(Struct_14105a3e0_entry) == 0x8, "Struct_14105a3e0_entry layout");
 }
-namespace {
-struct TagScope_14105a3e0 {
-    unsigned old;
-    TagScope_14105a3e0(unsigned v) {
-        old = tls_memContext;
-        tls_memContext = v;
-    }
-    ~TagScope_14105a3e0() { tls_memContext = old; }
-};
-}
-
 // sub_1402f7c40  name: bhkRigidBody::bhkRigidBody  // src: LE_MAP (??0bhkRigidBody@@QAE@ABUbhkRigidBodyCinfo@@@Z, matched within its source file (tools: small pool), confidence: medium: score 14.3, gap 10.2)
 // sub_1402f7c40: bhkRigidBody ctor (bhkEntity base, two member sub-objects at +0x28/+0x38, then tail init).
 bhkRigidBody* bhkRigidBody::Construct_1402f7c40(void* info /* src: GUESS (low) */) {
@@ -854,7 +815,7 @@ void* bhkRigidBody::dtor() {
     try {
         (*(void**)this) = bhkRigidBody_vftable;
         {
-            TagScope33 tagScope;
+            AutoMemContext tagScope(MC_HAVOK_RIGIDBODY);
             RefObj** refArray = (RefObj**)this->constraints.data;  // src: GUESS (medium) (array of ref-counted entries)
             if (refArray) {
                 unsigned count = this->constraints.size;  // src: GUESS (medium) (element count of constraints)
@@ -1137,8 +1098,7 @@ void bhkRigidBody::CloneNodeHierarchy(char* dstNode /* src: GUESS (medium) */, c
 // sub_141059330((bhkRigidBody*)self, world). Finally stores world into rec+0x38 when rec is non-null.
 unsigned int bhkRigidBody::MoveToWorld_1410583d0(bhkWorld* world /* src: GUESS (high) */) {
     SKD_FN(1410583d0);
-    unsigned oldTag = tls_memContext;  // src: GUESS (medium) saved TLS tag, restored on exit
-    tls_memContext = 0x33;
+    AutoMemContext tag(MC_HAVOK_RIGIDBODY);
     u64 slot;  // src: GUESS (low) out-slot for sub_141047d80
     bhkNiCollisionObject* entry = (bhkNiCollisionObject*)*(char**)hkpWorldObject_GetProperty_47d80(&slot, (char*)this->referencedObject, 2);  // src: GUESS (medium)
     Struct_1410583d0_rec* rec = 0;  // src: GUESS (medium) record from entry's vfunc +0x98
@@ -1177,7 +1137,6 @@ unsigned int bhkRigidBody::MoveToWorld_1410583d0(bhkWorld* world /* src: GUESS (
         if (rec)
             rec->world = world;
     }
-    tls_memContext = oldTag;
     return (unsigned int)(unsigned char)(moved);
 }
 
@@ -1203,8 +1162,7 @@ unsigned int bhkRigidBody::ForceAdd(bhkWorld* obj /* src: GUESS (low) (object st
 // pointer array (data +0x28, count +0x38), then returns sub_1410831e0((bhkEntity*)this).
 char bhkRigidBody::RemoveFromCurrentWorld_141058610() {
     SKD_FN(141058610);
-    unsigned oldTag = tls_memContext;  // src: GUESS (medium) saved alloc tag
-    tls_memContext = 0x33;
+    AutoMemContext tag(MC_HAVOK_RIGIDBODY);
     ((Struct_141058610_this*)this)->unk22 = 0;  // no header member at +0x22
     for (unsigned i = 0; i < this->constraints.size; ++i) {  // src: GUESS (high) loop index
         bhkEntity* entity = (bhkEntity*)this->constraints.items[i];  // src: GUESS (medium) element is a bhkEntity
@@ -1212,7 +1170,6 @@ char bhkRigidBody::RemoveFromCurrentWorld_141058610() {
         entity->RemoveFromCurrentWorld();
     }
     char worldResult = this->RemoveFromCurrentWorld_1410831e0();  // src: GUESS (low) return of base removal
-    tls_memContext = oldTag;
     return worldResult;  // src: GUESS (low)
 }
 
@@ -1476,7 +1433,7 @@ void bhkRigidBody::ApplyHardKeyframe(float* targetPos /* src: GUESS (high) */, f
 // sub_14105a760: release refcounted pointer array and destroy base
 void bhkRigidBody::Kill(__int64 unkArg /* src: GUESS (low) */) {
     SKD_FN(14105a760);
-    TagScope scope(0x33);  // src: GUESS (medium) RAII tag restore around the body
+    AutoMemContext scope(MC_HAVOK_RIGIDBODY);  // src: GUESS (medium) RAII tag restore around the body
     RefObj_14105a760** arr = (RefObj_14105a760**)this->constraints.data;  // src: GUESS (high) array of refcounted items
     if (arr) {
         uint32_t count = this->constraints.size;  // src: GUESS (high) element count
@@ -1652,7 +1609,7 @@ unsigned int bhkRigidBody::CalculateTotalCenterOfMass(long long self /* src: GUE
 // static
 bhkRigidBody* bhkRigidBody::CreateObject() {
     SKD_FN(141056de0);
-    TagScope_141056de0 tag;  // src: GUESS (medium)
+    AutoMemContext tag(MC_HAVOK_RIGIDBODY);  // src: GUESS (medium)
     bhkRigidBody* allocation = (bhkRigidBody*)MemoryManager::Instance().Allocate(0x40ULL, 0u, false);  // src: GUESS (medium)
     if (allocation)
         allocation = allocation->Construct_14105c530();  // src: GUESS (low)
@@ -1663,7 +1620,7 @@ bhkRigidBody* bhkRigidBody::CreateObject() {
 // sub_14105a3e0 -- with alloc tag 0x33: call vf(0x150) on every entry of array at this+0x28 (count +0x38), then release+clear array
 void bhkRigidBody::RemoveActionConstraints() {
     SKD_FN(14105a3e0);
-    TagScope_14105a3e0 ts(0x33);  // allocations made below are tagged 0x33
+    AutoMemContext ts(MC_HAVOK_RIGIDBODY);  // allocations made below are tagged 0x33
     u64 idx = 0;  // src: GUESS (high)
     if (this->constraints.size != 0) {
         do {

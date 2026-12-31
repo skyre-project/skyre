@@ -1,5 +1,6 @@
 // ImageSpaceManager: the methods of the class, one per function of the original (docs/code-layout.md).
 // Layout: types/ImageSpaceManager.h
+#include "mem_context.h"
 #include "types/BSImagespaceShader.h"
 #include "types/ImageSpaceEffectBlur.h"
 #include "types/_nested.h"
@@ -72,7 +73,6 @@ extern "C" void* ImageSpaceData_ApplyBaseModifier(void* self, void* multiplier, 
 extern "C" void* sub_141537310(void* self, void* a2, void* a3, float f);
 #include <stdint.h>
 #include "global_names.h"  // global names
-extern "C" __declspec(thread) unsigned int tls_memContext;
 extern "C" void* MemoryManager_Allocate_0b9f0(unsigned long long size);  // 14010b9f0
 extern "C" unsigned BSTArrayBase_AddUninitialized(unsigned* size, void* alloc, unsigned cap, unsigned arg);  // 140ce0a20
 extern "C" unsigned char BSTArrayBase_SetAllocSize(unsigned* minp, void* alloc, unsigned cur, unsigned req, int extra);  // 140ce0c10
@@ -375,15 +375,6 @@ extern "C" char vtbl_1417e1408[];
 namespace {
 
 typedef void* (*CtorFn)(void*);
-
-struct TagScope {
-    unsigned int oldTag;
-    __forceinline TagScope(unsigned int tag) {
-        oldTag = tls_memContext;
-        tls_memContext = tag;
-    }
-    __forceinline ~TagScope() { tls_memContext = oldTag; }
-};
 
 __forceinline void* MMAlloc(size_t sz) {
     return MemoryManager::Instance().Allocate(sz, 0, false);
@@ -841,14 +832,6 @@ extern "C" char DAT_1433d40b0[];
 extern "C" int DAT_1433d40c8;
 extern "C" BSTriShape* BSTriShape_Create(int, const void*, unsigned int, const NiPoint3*, const void*, const void*, const void*, const void*, const void*, const void*, const void*, const void*, const void*, const void*, const void*);  // 141017bb0
 namespace {
-struct TagScope_1414ed620 {
-    unsigned old;
-    TagScope_1414ed620() {
-        old = tls_memContext;
-        tls_memContext = 0x21;
-    }
-    ~TagScope_1414ed620() { tls_memContext = old; }
-};
 struct LockScope {
     void* l;
     explicit LockScope(void* p) : l(p) { ((void (*)(void* lock))BSReadWriteLock_LockForRead)(p); }
@@ -869,18 +852,6 @@ extern "C" long long ReleaseRefCountedSlot_54ed0(void* refSlot);  // 141554ed0
 extern "C" void ImageSpaceTexture_SetTextureRenderTarget(void* self, int a2) throw(...);  // 141554f40
 extern "C" __m128i DAT_141b3d490;
 namespace {
-struct TagScope_1414ee1c0 {
-    unsigned int* p;  // src: GUESS (low)
-    unsigned int old;  // src: GUESS (low)
-    __forceinline TagScope_1414ee1c0(unsigned int tag) {
-        p = &tls_memContext;
-        old = *p;
-        *p = tag;
-    }
-    __forceinline ~TagScope_1414ee1c0() {
-        *p = old;
-    }
-};
 
 struct EntryObj {
     volatile long* ptr;  // src: GUESS (low)
@@ -900,15 +871,6 @@ struct EntryObj {
 struct MemoryManager;
 // 140cde250
 namespace {
-struct TagScope_1414eeb20 {
-    unsigned old;
-    __forceinline TagScope_1414eeb20(unsigned tag) : old(tls_memContext) {
-        tls_memContext = tag;
-    }
-    __forceinline ~TagScope_1414eeb20() {
-        tls_memContext = old;
-    }
-};
 
 struct Block50 {
     char data[0x50];
@@ -994,18 +956,6 @@ struct Struct_1414ee2b0_ctx {
 static_assert(sizeof(Struct_1414ee2b0_ctx) == 0x59, "Struct_1414ee2b0_ctx layout");
 }
 namespace {
-struct TagScope_1414ee2b0 {
-    unsigned int* p;
-    unsigned int old;
-    __forceinline TagScope_1414ee2b0(unsigned int tag) {
-        p = &tls_memContext;
-        old = *p;
-        *p = tag;
-    }
-    __forceinline ~TagScope_1414ee2b0() {
-        *p = old;
-    }
-};
 
 // 16 bytes kept at a 4/8-aligned offset by retail: __m128i would force 16-byte alignment and shift the
 // fields after them, so this holds the bytes and converts with unaligned loads / stores
@@ -1037,15 +987,6 @@ struct Guard1 {
 };
 }
 namespace {
-struct TagScope_1414ee400 {
-    unsigned old;
-    __forceinline TagScope_1414ee400(unsigned tag) : old(tls_memContext) {
-        tls_memContext = tag;
-    }
-    __forceinline ~TagScope_1414ee400() {
-        tls_memContext = old;
-    }
-};
 
 struct Entry {
     volatile long* p;
@@ -1062,15 +1003,6 @@ struct NiSourceTexture;
 extern "C" void BSTSmartPointer_Assign_54fe0(void* dst /* src: GUESS (low) */, NiSourceTexture* value /* src: GUESS (low) */) throw(...);  // 141554fe0
 // 141554fe0
 namespace {
-struct TagScope_1414ee590 {
-    unsigned old;
-    __forceinline TagScope_1414ee590(unsigned tag) : old(tls_memContext) {
-        tls_memContext = tag;
-    }
-    __forceinline ~TagScope_1414ee590() {
-        tls_memContext = old;
-    }
-};
 
 struct Entry_1414ee590 {
     volatile long* p;
@@ -1103,16 +1035,6 @@ static_assert(sizeof(Struct_1414ee6d0_self) == 0x60, "Struct_1414ee6d0_self layo
 }
 // 141554fe0: BSTSmartPointer_Assign
 namespace {
-struct TagScope_1414ee6d0 {
-    unsigned old;
-    // Sets the TLS alloc tag for the scope and restores it on exit.
-    __forceinline TagScope_1414ee6d0(unsigned tag) : old(tls_memContext) {
-        tls_memContext = tag;
-    }
-    __forceinline ~TagScope_1414ee6d0() {
-        tls_memContext = old;
-    }
-};
 
 struct Entry_1414ee6d0 {
     volatile long* p;
@@ -1162,7 +1084,7 @@ void ImageSpaceManager::ApplyModDataLimited(void* firstArg /* src: GUESS (low) (
 void ImageSpaceManager::InitEffects() {
     SKD_FN(1414eee10);
     Struct_1414ed370* const self_ = (Struct_1414ed370*)this;
-    TagScope tag(0x21);
+    AutoMemContext tag(MC_RENDER_IMAGESPACE);
     Ctx c;
 
     Put((char*)this, 0x1, NewMM(0xb0, ImageSpaceEffectRefraction_ctor));
@@ -1425,11 +1347,11 @@ void* ImageSpaceManager::Construct_1414ed370() {
 // store at +0x48), calls vtable slot 2 on the 0x22 children at +0x28, registers two globals with a manager, resets state.
 unsigned ImageSpaceManager::Initialize() {
     SKD_FN(1414ed620);
-    TagScope_1414ed620 outer;
+    AutoMemContext outer(MC_RENDER_IMAGESPACE);
     if (!*(char*)&this->initEffects) {
         this->InitEffects();
         {
-            TagScope_1414ed620 t1;
+            AutoMemContext t1(MC_RENDER_IMAGESPACE);
             __m128 firstPosition = _mm_load_ps((const float*)kVec4_Neg1_1_0_Neg1);
             __m128 secondPosition = _mm_load_ps((const float*)kVec4_Neg1_0_1_Neg1);
             __m128 thirdPosition = _mm_load_ps((const float*)kVec4_0_1_1_0);
@@ -1463,7 +1385,7 @@ unsigned ImageSpaceManager::Initialize() {
                 ((ImageSpaceEffect*)child)->Setup(this, nullptr);
         }
         {
-            TagScope_1414ed620 t2;
+            AutoMemContext t2(MC_RENDER_IMAGESPACE);
             long long pendingPtr0 = g_ImageSpaceManager_Initialize_qword;  // src: GUESS (low) (global handle released below)
             MemoryManager::Instance().Deallocate((void*)pendingPtr0, 0);
             long long pendingPtr1 = g_ImageSpaceManager_Initialize_qword_2;  // src: GUESS (low) (global handle released below)
@@ -1493,7 +1415,7 @@ unsigned ImageSpaceManager::Initialize() {
         *(long long*)&this->unk6C = 2;
         this->unk74 = 1.0f;
     }
-    return outer.old;
+    return outer.iOldMemContext;
 }
 
 // sub_1414edaa0  name: ImageSpaceManager::AddEffect  // src: FO4_PDB (?AddEffect@ImageSpaceManager@@QEAAXW4ImageSpaceEffectEnum@1@PEAVImageSpaceEffect@@@Z, matched within its source file (tools: small pool), confidence: medium: score 12.9, gap 9.1)
@@ -1552,7 +1474,7 @@ long long ImageSpaceManager::ReloadShaders() {
 // Binds a single resource entry at slot 0 and invokes the shader stage virtual call.
 void ImageSpaceManager::RenderEffect(unsigned int index /* src: GUESS (medium) */, unsigned int arg /* src: GUESS (low) */, ImageSpaceShaderParam* renderParam /* src: GUESS (low) */) {
     SKD_FN(1414ee1c0);
-    TagScope_1414ee1c0 tag(0x21);  // src: GUESS (low) scoped TLS tag for this call
+    AutoMemContext tag(MC_RENDER_IMAGESPACE);  // src: GUESS (low) scoped TLS tag for this call
     ImageSpaceEffect* resource = (ImageSpaceEffect*)((char**)this->effects.data)[index];  // src: GUESS (medium) slot table entry
     EntryObj entry(arg);  // src: GUESS (medium) RAII wrapper around the bound entry
     if (resource) {
@@ -1569,7 +1491,7 @@ void ImageSpaceManager::RenderEffect(unsigned int index /* src: GUESS (medium) *
 void* ImageSpaceManager::GetConsoleBaseData() {
     SKD_FN(1414eeb20);
     Struct_14043c9d0* self = (Struct_14043c9d0*)this;
-    TagScope_1414eeb20 scope(0x21);
+    AutoMemContext scope(MC_RENDER_IMAGESPACE);
     Block50* p = (Block50*)self->consoleBaseData;
     if (!p) {
         Block50* mem = (Block50*)MemoryManager::Instance().Allocate(sizeof(Block50), 0, false);
@@ -1788,7 +1710,7 @@ void ImageSpaceManager::RenderShapeWithBoundResources(ImageSpaceEffect* imageSpa
     SKD_FN(1414ee2b0);
     Struct_1414ee2b0_ctx* ctx /* src: GUESS (low) */ = (Struct_1414ee2b0_ctx*)this;
     Struct_1414ee2b0_paramBlock* paramBlock /* src: GUESS (medium) */ = (Struct_1414ee2b0_paramBlock*)paramBlock__p;
-    TagScope_1414ee2b0 tag(0x21);  // src: GUESS (low) (allocation tag scoped to this call)
+    AutoMemContext tag(MC_RENDER_IMAGESPACE);  // src: GUESS (low) (allocation tag scoped to this call)
     EntryRaw firstEntry;  // src: GUESS (low)
     EntryRaw secondEntry;  // src: GUESS (low)
     firstEntry.ptr = nullptr;
@@ -1819,7 +1741,7 @@ void ImageSpaceManager::RenderShapeWithBoundResources(ImageSpaceEffect* imageSpa
 void ImageSpaceManager::BindSlotsAndInvokeTarget(ImageSpaceEffect* target /* src: GUESS (high) */, int slotA /* src: GUESS (low) */, int slotB /* src: GUESS (low) */, int slotC /* src: GUESS (low) */, __int64 arg /* src: GUESS (low) */) {
     SKD_FN(1414ee400);
     char* owner /* src: GUESS (medium) */ = (char*)this;
-    TagScope_1414ee400 tag(0x21);
+    AutoMemContext tag(MC_RENDER_IMAGESPACE);
     Entry entry1;  // src: GUESS (medium)
     Entry entry2;  // src: GUESS (medium)
     Entry entry0;  // src: GUESS (medium)
@@ -1846,9 +1768,9 @@ void ImageSpaceManager::BindSlotsAndInvokeTarget(ImageSpaceEffect* target /* src
 void ImageSpaceManager::BSGraphics_BindTargetAndRender(unsigned int index /* src: GUESS (medium) */, NiSourceTexture* value /* src: GUESS (low) */, int flag /* src: GUESS (low) */, __int64 extra /* src: GUESS (low) */) {
     SKD_FN(1414ee590);
     Struct_14043c9d0* self /* src: GUESS (medium) */ = (Struct_14043c9d0*)this;
-    TagScope_1414ee590 tag(0x21);
+    AutoMemContext tag(MC_RENDER_IMAGESPACE);
     ImageSpaceEffect* target = (ImageSpaceEffect*)*reinterpret_cast<char**>((char*)&((unsigned long long*)self->effects)[index]);  // src: GUESS (medium)
-    TagScope_1414ee590 tag2(0x21);
+    AutoMemContext tag2(MC_RENDER_IMAGESPACE);
     Entry_1414ee590 textureEntry;
     Entry_1414ee590 targetEntry;
     BSTSmartPointer_Assign_54fe0(&textureEntry, value);
@@ -1871,7 +1793,7 @@ void ImageSpaceManager::BindAndDispatchTarget(unsigned int index /* src: GUESS (
     Struct_1414ee6d0_self* self /* src: GUESS (medium) */ = (Struct_1414ee6d0_self*)this;
     Opaque_1414ee6d0_src1* src1 /* src: GUESS (low) */ = (Opaque_1414ee6d0_src1*)src1__p;
     Opaque_1414ee6d0_src2* src2 /* src: GUESS (low) */ = (Opaque_1414ee6d0_src2*)src2__p;
-    TagScope_1414ee6d0 tag(0x21);  // src: GUESS (low)
+    AutoMemContext tag(MC_RENDER_IMAGESPACE);  // src: GUESS (low)
     ImageSpaceEffect* target = (ImageSpaceEffect*)*reinterpret_cast<char**>((char*)&((unsigned long long*)self->effects)[index]);  // src: GUESS (medium)
     Entry_1414ee6d0 firstEntry;  // src: GUESS (low)
     Entry_1414ee6d0 secondEntry;  // src: GUESS (low)

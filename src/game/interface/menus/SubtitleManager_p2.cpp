@@ -86,7 +86,7 @@ struct Functor {
 void SubtitleManager::ShowSubtitle(Actor* ref /* src: GUESS (medium) referenced actor */, const DialogueSoundQueueNode* name /* src: GUESS (medium) record name */, bool flag /* src: GUESS (medium) record flag */) {
     SKD_FN(140983e80);
     Struct_140983e80_self* self = (Struct_140983e80_self*)this;
-    TagScope tag(0x46);  // src: GUESS (low) alloc-tag scope
+    AutoMemContext tag(MC_UI_SYSTEM);  // src: GUESS (low) alloc-tag scope
     SpinGuard guard((char*)&self->lock);  // src: GUESS (medium) lock guard for self+0x20
     if (ref && ((char*)ref) != g_pPlayer && (bGeneralSubtitles_Interface || bDialogueSubtitles_Interface) && !IsStringBlank(name)) {
         u32 handle;  // src: GUESS (medium) record handle, 0 flags -> DAT_14219e55c fallback

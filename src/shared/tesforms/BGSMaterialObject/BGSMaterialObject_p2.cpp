@@ -1,6 +1,8 @@
 // BGSMaterialObject: the methods of the class, one per function of the original (docs/code-layout.md).
 // Layout: types/BGSMaterialObject.h
 // Part 2: methods whose helper headers / declarations cannot share a translation unit with BGSMaterialObject.cpp.
+#include "mem_context.h"
+#include "mem_context.h"
 #include "types/NiObject.h"
 #include "types/NiRefObject.h"
 #include "types/BGSMaterialObject.h"
@@ -58,10 +60,10 @@ long long BGSMaterialObject::LoadPropertiesFromFileData() {
     alignas(8) char streamBuf[0x620];  // sub_140ee3980 initialises the object up to +0x61c (retail room 0x628)  // src: GUESS (medium)
     void* allocFunctor[4];  // src: GUESS (low)
     allocFunctor[2] = (void*)0xFFFFFFFFFFFFFFFEull;
-    unsigned* tlsGuard = (unsigned*)((char*)((void**)__readgsqword(0x58))[g_tls_index] + 0x768);  // src: GUESS (low)
+    unsigned* tlsGuard = &tls_memContext;  // src: GUESS (low)
     unsigned savedGuard = *tlsGuard;  // src: GUESS (low)
     unsigned savedGuardValue = savedGuard;  // src: GUESS (low)
-    *tlsGuard = 0x5f;
+    *tlsGuard = MC_GAME_EFFECTS;
     void** propCursor = (void**)this->properties.data;  // src: GUESS (medium)
     long long fileOffset = 0;  // src: GUESS (low)
     if (propCursor) {

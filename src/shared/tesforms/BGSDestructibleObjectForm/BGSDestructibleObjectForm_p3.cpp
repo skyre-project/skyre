@@ -442,7 +442,7 @@ long long BGSDestructibleObjectForm::GetModelSwap(TESForm* self, int fileIndex /
 void BGSDestructibleObjectForm::DamageObject(TESObjectREFR* ref, float dmg, bool noChain) {
     SKD_FN(1401d36e0);
     TESForm* self = (TESForm*)this;
-    TagScope7 tag(0x59);
+    AutoMemContext tag(MC_GAME_SYSTEM);
     if (self->sourceFiles.array != nullptr && ref != 0 && dmg > 0.0f && (ref->formFlags & 0x820) == 0 && V380(ref) != 0) {
         unsigned maxHealth = BGSDestructibleObjectForm_GetMaxHealth(self, (char*)ref);
         float health = ExtraDataList_GetObjectHealth(&ref->extraList);

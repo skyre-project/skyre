@@ -1,5 +1,6 @@
 // NiBSplineBasisData: the methods of the class, one per function of the original (docs/code-layout.md).
 // Layout: types/NiBSplineBasisData.h
+#include "mem_context.h"
 #include "types/NiCloningProcess.h"
 #include "types/NiStream.h"
 #include "types/NiBinaryStream.h"
@@ -34,17 +35,10 @@ static_assert(sizeof(Struct_140f76670_target) == 0x18, "Struct_140f76670_target 
 }
 extern "C" void NiObject_LoadBinary();  // 140edc790
 extern "C" void NiObject_SaveBinary();  // 140edc7d0
-extern "C" __declspec(thread) unsigned tls_memContext;
 extern "C" char vtbl_141a57508[];
 extern "C" long long NiCloningProcess_AddCloneMapping(long long self, long long value, char* owner);  // 140edc750
 extern "C" NiObject* NiObject_ctor(NiObject* self);  // 140edcbc0
 namespace {
-
-struct TagScope {
-    unsigned old;
-    __forceinline TagScope(unsigned tag) : old(tls_memContext) { tls_memContext = tag; }
-    __forceinline ~TagScope() { tls_memContext = old; }
-};
 
 struct NiBSplineBasisData_140f76860 {
     void* vftable;
@@ -83,14 +77,6 @@ struct MemoryManager;
 struct NiObject;
 #define F(T, o) (*(T*)(d + (o)))
 namespace {
-struct TagScope_140f76790 {
-    unsigned old;
-    TagScope_140f76790(unsigned v) {
-        old = tls_memContext;
-        tls_memContext = v;
-    }
-    ~TagScope_140f76790() { tls_memContext = old; }
-};
 struct Obj {
     char d[0x30];
     static void* operator new(size_t n) {
@@ -108,15 +94,6 @@ struct Obj {
 };
 }
 namespace {
-// Saves the current allocation tag and restores it on scope exit.
-struct TagScope_140f76a30 {
-    unsigned old;
-    TagScope_140f76a30(unsigned v) {
-        old = tls_memContext;
-        tls_memContext = v;
-    }
-    ~TagScope_140f76a30() { tls_memContext = old; }
-};
 // 0x30-byte object: vtable at +0x00, fields at +0x10, +0x24, +0x28, +0x2c.
 struct Obj_140f76a30 {
     char d[0x30];
@@ -179,7 +156,7 @@ NiObject* NiBSplineBasisData::CreateClone(void* cloning__p /* src: GUESS (medium
     NiCloningProcess* cloning = (NiCloningProcess*)cloning__p;
     NiAVObject* self = (NiAVObject*)this;
     // allocations made while cloning are tagged 0x3f for the duration of the call
-    TagScope scope(0x3f);  // src: GUESS (low)
+    AutoMemContext scope(MC_GB_ANIMATION);  // src: GUESS (low)
     NiBSplineBasisData_140f76860* clone = new NiBSplineBasisData_140f76860();  // src: GUESS (medium)
     NiCloningProcess_AddCloneMapping((long long)self, (long long)clone, (char*)cloning);
     // copy the two 16-byte blocks at +0x10 and +0x20 from the source
@@ -219,7 +196,7 @@ NiBSplineBasisData* NiBSplineBasisData::DeletingDtor(unsigned int flags /* src: 
 // static
 void* NiBSplineBasisData::CreateObject() {
     SKD_FN(140f76790);
-    TagScope_140f76790 g(0x3f);
+    AutoMemContext g(MC_GB_ANIMATION);
     return new Obj;
 }
 
@@ -228,7 +205,7 @@ void* NiBSplineBasisData::CreateObject() {
 // static
 void* NiBSplineBasisData::Create() {
     SKD_FN(140f76a30);
-    TagScope_140f76a30 g(0x3f);
+    AutoMemContext g(MC_GB_ANIMATION);
     return new Obj_140f76a30;
 }
 

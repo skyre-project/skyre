@@ -1,5 +1,6 @@
 // ImageSpaceModifierInstanceRB: the methods of the class, one per function of the original (docs/code-layout.md).
 // Layout: types/ImageSpaceModifierInstanceRB.h
+#include "mem_context.h"
 #include "types/NiAVObject.h"
 #include "types/ImageSpaceModifierInstanceRB.h"
 #include <windows.h>
@@ -32,17 +33,7 @@ struct NiAVObject;
 extern "C" ImageSpaceModifierInstanceTemp* ImageSpaceModifierInstanceTemp_ctor(void*, float, float, NiAVObject*, float);  // 1402a4630
 extern "C" char* DAT_1432303b8;
 extern "C" char vtbl_14181ec50[];
-extern "C" __declspec(thread) unsigned tls_memContext;
 namespace {
-struct TagScope {
-    unsigned old;
-    // Swaps the thread-local alloc tag for the lifetime of the scope.
-    __forceinline TagScope(unsigned v /* src: GUESS (medium) new alloc tag */) {
-        old = tls_memContext;
-        tls_memContext = v;
-    }
-    __forceinline ~TagScope() { tls_memContext = old; }
-};
 __forceinline void* mmAlloc(unsigned long long sz /* src: GUESS (high) allocation size */) {
     return MemoryManager::Instance().Allocate(sz, 0, 0);
 }
@@ -177,7 +168,7 @@ ImageSpaceModifierInstanceRB* ImageSpaceModifierInstanceRB::DeletingDtor(unsigne
 // static
 void* ImageSpaceModifierInstanceRB::Trigger(float f48Val /* src: GUESS (low) forwarded to Obj ctor */, float f4cVal /* src: GUESS (low) forwarded to Obj ctor */, float f50Val /* src: GUESS (low) forwarded to Obj ctor */, float f54Val /* src: GUESS (low) forwarded to Obj ctor */, float f58Val /* src: GUESS (low) forwarded to Obj ctor */, int* params /* src: GUESS (low) forwarded to Obj ctor */, float extra /* src: GUESS (low) forwarded to Obj ctor */) {
     SKD_FN(1402a5020);
-    TagScope tag(0x21);  // src: GUESS (medium) RAII alloc-tag scope
+    AutoMemContext tag(MC_RENDER_IMAGESPACE);  // src: GUESS (medium) RAII alloc-tag scope
     Obj* obj = new Obj(f48Val, f4cVal, f50Val, f54Val, f58Val, params, extra);  // src: GUESS (high) created instance
     if (obj) _InterlockedIncrement(&obj->rc);
     Node** listLink = (Node**)(g_tes + 0x108);  // src: GUESS (medium) global modifier list head

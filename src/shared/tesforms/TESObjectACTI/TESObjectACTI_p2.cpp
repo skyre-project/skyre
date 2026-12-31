@@ -1,6 +1,8 @@
 // TESObjectACTI: the methods of the class, one per function of the original (docs/code-layout.md).
 // Layout: types/TESObjectACTI.h
 // Part 2: methods whose helper headers / declarations cannot share a translation unit with TESObjectACTI.cpp.
+#include "mem_context.h"
+#include "mem_context.h"
 #include "types/TESForm.h"
 #include "types/TESObjectACTI.h"
 #include "types/TESFile.h"
@@ -54,15 +56,12 @@ void TESObjectACTI::LoadActivatorData(TESFile* file /* src: GUESS (high) */) {
         this->LoadObjectBound(file);
         return;
     case 0x44494445: {  // EDID
-        unsigned* slot = (unsigned*)(((char**)__readgsqword(0x58))[g_tls_index] + 0x768);
-        unsigned old = *slot;
-        *slot = 0x65;
+        AutoMemContext contextScope(MC_GAME_FORMS);
         char* buf;  // src: GUESS (medium) (scratch string buffer for the EDID chunk)
         MemoryManager_AutoScrapBuffer_ctor(&buf, file->actualChunkSize, 8);
         file->ReadData(buf, 0x200);
         this->SetFormEditorID(buf);
         MemoryManager_AutoScrapBuffer_dtor(&buf);
-        *slot = old;
         return;
     }
     case 0x44414D56:  // VMAD

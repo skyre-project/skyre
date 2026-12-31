@@ -14,7 +14,7 @@ extern "C" unsigned int sub_140854a60(void*, void*);
 int* CombatManager::CreateCombatGroup() {
     SKD_FN(140854230);
     CombatManager* self = this;
-    TagScope tag(0x74);
+    AutoMemContext tag(MC_AI_COMBAT);
     int* obj = (int*)MMAlloc17(0x168);  // src: GUESS (medium) allocated object
     if (obj) {
         int counter = self->nextGroupID;  // src: GUESS (medium) per-owner id, pre-increment

@@ -1,5 +1,7 @@
 // bhkLimitedHingeConstraint: the methods of the class, one per function of the original (docs/code-layout.md).
 // Layout: types/bhkLimitedHingeConstraint.h
+#include "mem_context.h"
+#include "mem_context.h"
 #include "types/hkConstraintCinfo.h"
 #include "polymorphic_object.h"
 #include "types/hkpConstraintInstance.h"
@@ -42,58 +44,12 @@ extern "C" char DAT_141864f78[];
 extern "C" void SpinLock_Acquire(void);  // 141082bf0
 extern "C" void SpinLock_Release(void);  // 141082ca0
 extern "C" void bhkConstraint_CopyMembers(bhkSerializable* self, void** obj, void* ctx);  // 141091ca0
-namespace {
-struct TagScope {
-    unsigned* p;
-    unsigned old;
-    TagScope() {
-        p = (unsigned*)(((char**)__readgsqword(0x58))[g_tls_index] + 0x768);
-        old = *p;
-        *p = 0x32;
-    }
-    ~TagScope() { *p = old; }
-};
-}
 typedef unsigned long long u64;
 extern "C" void bhkConstraint_GetCinfo(bhkRefObject* self, void* p);  // 141092320
 extern "C" char DAT_141a82c08[];
-extern "C" __declspec(thread) int tls_memContext;
 // module TLS +0x768
-namespace {
-struct TagRestore {
-    int* slot;  // src: GUESS (medium) pointer to the TLS tag
-    int old;  // src: GUESS (medium) saved tag value
-    ~TagRestore() { *slot = old; }
-};
-}
-namespace {
-struct TagScope_14108fb90 {
-    unsigned int* slot;  // src: GUESS (medium)
-    unsigned int old;  // src: GUESS (medium)
-    __forceinline TagScope_14108fb90() {
-        unsigned int idx = g_tls_index;  // src: GUESS (medium)
-        char* tls = *(char**)(__readgsqword(0x58) + (unsigned long long)idx * 8);  // src: GUESS (medium)
-        slot = (unsigned int*)(tls + 0x768);
-        old = *slot;
-        *slot = 0x32;
-    }
-    __forceinline ~TagScope_14108fb90() {
-        *slot = old;
-    }
-};
-}
 struct MemoryManager;
 // 140cde250
-namespace {
-struct TagScope_14108fc60 {
-    unsigned old;
-    __forceinline TagScope_14108fc60(unsigned v) {
-        old = tls_memContext;
-        tls_memContext = v;
-    }
-    __forceinline ~TagScope_14108fc60() { tls_memContext = old; }
-};
-}
 extern "C" char vtbl_141864f78[];
 extern "C" char vtbl_141a82c38[];
 
@@ -127,7 +83,7 @@ long long bhkLimitedHingeConstraint::DeletingDtor_14108f840(long long unusedArg 
 // Allocates a bhkLimitedHingeConstraint, calls sub_141091ca0 on it, then dispatches an optional vfunc-0x178 callback.
 void* bhkLimitedHingeConstraint::CreateHavokConstraint(void* ctx /* src: GUESS (medium) */) {
     SKD_FN(14108f950);
-    TagScope tag;
+    AutoMemContext tag(MC_HAVOK_CONSTRAINT);
     bhkRefObject* mem;  // src: GUESS (medium) raw allocation result
     void** obj;  // src: GUESS (medium) constructed object, or null on failure
     void* target;  // src: GUESS (low) callback target
@@ -179,10 +135,7 @@ LABEL_15:
 // sub_14108faa0: TLS-tagged lazy-create of hkLimitedHingeConstraintCinfo at this+0x18; returns it.
 __int64 bhkLimitedHingeConstraint::GetOrCreateCinfo(bool* outIsNull /* src: GUESS (medium) */) {
     SKD_FN(14108faa0);
-    TagRestore g;  // src: GUESS (medium) scope guard restoring the TLS tag
-    g.slot = &tls_memContext;
-    g.old = *g.slot;
-    *g.slot = 0x32;
+    AutoMemContext tag(MC_HAVOK_CONSTRAINT);
     u64 existing = (u64)this->serializable;  // src: GUESS (medium) serializable pointer bits
     *outIsNull = (existing == 0);
     if (!existing) {
@@ -209,7 +162,7 @@ __int64 bhkLimitedHingeConstraint::GetOrCreateCinfo(bool* outIsNull /* src: GUES
 // sub_14108fb90: TLS-tagged scope; if flag, virtual-release self->+0x18 object, once-init, heap-free it, clear slot.
 void bhkLimitedHingeConstraint::ReleaseSerializableData(char flag /* src: GUESS (medium) */) {
     SKD_FN(14108fb90);
-    TagScope_14108fb90 scope;  // src: GUESS (medium)
+    AutoMemContext scope(MC_HAVOK_CONSTRAINT);  // src: GUESS (medium)
     if (flag) {
         char* serializableObj = (char*)this->serializable;  // src: GUESS (medium)
         if (serializableObj) {
@@ -230,7 +183,7 @@ void bhkLimitedHingeConstraint::ReleaseSerializableData(char flag /* src: GUESS 
 // static
 bhkLimitedHingeConstraint* bhkLimitedHingeConstraint::Create_14108fc60() {
     SKD_FN(14108fc60);
-    TagScope_14108fc60 tag(0x32);  // src: GUESS (medium) allocation tag scope, restores previous tag on exit
+    AutoMemContext tag(MC_HAVOK_CONSTRAINT);  // src: GUESS (medium) allocation tag scope, restores previous tag on exit
     bhkLimitedHingeConstraint* obj = (bhkLimitedHingeConstraint*)MemoryManager::Instance().Allocate(0x20, 0, 0);  // src: GUESS (medium) newly allocated object
     if (obj) {
         obj->Construct();  // src: GUESS (low)

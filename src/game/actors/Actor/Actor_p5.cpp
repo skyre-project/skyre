@@ -956,7 +956,7 @@ have_pos:
 // joins the group.  Finally sub_140687cd0.  Returns whether combat started.
 bool Actor::StartCombat(Actor* target /* src: GUESS (medium) */, char* group /* src: GUESS (medium) */) {
     SKD_FN(1406c93b0);
-    TagScope tag(0x74);  // src: GUESS (low) alloc-tag scope guard
+    AutoMemContext tag(MC_AI_COMBAT);  // src: GUESS (low) alloc-tag scope guard
     if (((char*)this) == TESObjectREFR_pPlayerRefr) return false;
     unsigned ls = this->actorState1.lifeState & 0x1e00000;  // src: GUESS (medium) life-state bits
     if (ls == 0xc00000 || ls == 0x600000 || ((char*)target) == (char*)this) return false;

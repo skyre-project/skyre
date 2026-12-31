@@ -1,6 +1,7 @@
 // MenuControls: the methods of the class, one per function of the original (docs/code-layout.md).
 // Layout: types/MenuControls.h
 // Part 2: methods whose helper headers / declarations cannot share a translation unit with MenuControls.cpp.
+#include "mem_context.h"
 #include "types/MenuEventHandler.h"
 #include "types/InputEvent.h"
 #include "types/MenuControls.h"
@@ -89,7 +90,6 @@ struct Elem {
     unsigned char f;
 };
 }
-extern "C" __declspec(thread) unsigned int tls_memContext;
 extern "C" void* InputEvent_QUserEvent_7eed0(void);  // 14017eed0
 extern "C" bool sub_140cf9700(char* self, int slotIndex, unsigned int a3, void* a4);
 extern "C" void* KeyEventQueue_AddEntry(void* self, unsigned int eventType, unsigned int keyCode, unsigned int pressed, unsigned int wideChar, unsigned char modifiers);  // 141172b70
@@ -105,15 +105,6 @@ extern "C" void* DAT_143210e30;
 extern "C" float* DAT_143210e38;
 extern "C" float DAT_1432583cc;
 namespace {
-struct TagScope {
-    unsigned int old;
-    __forceinline TagScope(unsigned int tag) : old(tls_memContext) {
-        tls_memContext = tag;
-    }
-    __forceinline ~TagScope() {
-        tls_memContext = old;
-    }
-};
 
 __forceinline void** get_event_str(char* ev /* src: GUESS (medium) */) {
     return (void**)(((void***(__fastcall*)(char*))(*(const InputEvent_vtbl**)ev)->QUserEvent)(ev));  // class: GUESS (confidence: medium) (read, not recorded)
@@ -147,11 +138,6 @@ extern "C" char vtbl_14197c398[];
 extern "C" char vtbl_14197c3e0[];
 extern "C" void MenuControls_RegisterHandler(MenuControls* owner, void* handler);  // 14095f4b0
 namespace {
-struct TagScope_140960440 {
-    unsigned old;
-    TagScope_140960440(unsigned v) : old(tls_memContext) { tls_memContext = v; }
-    ~TagScope_140960440() { tls_memContext = old; }
-};
 
 __forceinline void* MMAlloc(unsigned long long size) {
     return MemoryManager::Instance().Allocate(size, 0, 0);
@@ -443,7 +429,7 @@ __forceinline void* ProcessGamepadButton(const ButtonEvent* button) {
 // not need to know.
 void* MenuControls::ProcessButtonEvent(ButtonEvent* button) {
     SKD_FN(14095fcd0);
-    TagScope scope(0x46);
+    AutoMemContext scope(MC_UI_SYSTEM);
     if (IsPressed(button) || IsReleased(button)) {
         if (const unsigned int key = MenuKeyFor(button))
             if (void* event = AddKeyEvent(IsPressed(button) ? kKeyDown : kKeyUp, key))
@@ -463,7 +449,7 @@ void* MenuControls::ProcessButtonEvent(ButtonEvent* button) {
 // sub_14095f4b0. Runs under allocation tag 0x46.
 void MenuControls::CreateInputHandlers() {
     SKD_FN(140960440);
-    TagScope_140960440 tag(0x46);
+    AutoMemContext tag(MC_UI_SYSTEM);
     Struct_140960440_handler* handler;  // src: GUESS (medium)
 
     handler = (Struct_140960440_handler*)MMAlloc(0x10);

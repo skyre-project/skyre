@@ -1,5 +1,6 @@
 // NiPSysCylinderEmitter: the methods of the class, one per function of the original (docs/code-layout.md).
 // Layout: types/NiPSysCylinderEmitter.h
+#include "mem_context.h"
 #include "types/MemoryManager.h"
 #include "types/NiPSysVolumeEmitter.h"
 #include <stddef.h>
@@ -20,21 +21,10 @@ struct Struct_140f9f2c0_clone {
     unsigned int emitterHeight;  // 7C  src: GUESS (low) (field of NiPSysCylinderEmitter)
 };
 }
-extern "C" __declspec(thread) unsigned tls_memContext;
 extern "C" void* vtbl_141a5ff68[];
 extern "C" void NiPSysVolumeEmitter_CopyMembers(__int64 aw1, __int64 aw2, __int64 aw3);  // 140fc0300
 extern "C" NiPSysVolumeEmitter* NiPSysVolumeEmitter_ctor_c05f0(void* self);  // 140fc05f0
 namespace {
-
-struct TagScope {
-    unsigned prev;
-    __forceinline TagScope(unsigned tag) : prev(tls_memContext) {
-        tls_memContext = tag;
-    }
-    __forceinline ~TagScope() {
-        tls_memContext = prev;
-    }
-};
 
 struct NiPSysCylinderEmitter_140f9f2c0 {
     void* vftable;
@@ -65,19 +55,11 @@ extern "C" char DAT_14331cef0[];
 extern "C" void operator_delete_sized(void**, unsigned long long);  // 1415a743c
 struct MemoryManager;
 // 140cde250
-namespace {
-struct TagScope_140f9f570 {
-    unsigned old;
-    TagScope_140f9f570(unsigned v) : old(tls_memContext) { tls_memContext = v; }
-    ~TagScope_140f9f570() { tls_memContext = old; }
-};
-}
-
 // sub_140f9f2c0  name: NiPSysCylinderEmitter::CreateClone  // src: COMMONLIB (slot 0x17 of vtbl_141a5ff68 (RTTI NiPSysCylinderEmitter) = NiObject::CreateClone in include/RE/N/NiObject.h)
 // NiPSysCylinderEmitter::CreateClone (0x140f9f2c0)
 NiObject* NiPSysCylinderEmitter::CreateClone(void* cloningProcess /* src: GUESS (medium) */) {
     SKD_FN(140f9f2c0);
-    TagScope scope(0x42);
+    AutoMemContext scope(MC_GB_PARTICLES);
     NiPSysCylinderEmitter_140f9f2c0* clone = new NiPSysCylinderEmitter_140f9f2c0();  // src: GUESS (medium)
     NiPSysVolumeEmitter_CopyMembers(reinterpret_cast<__int64>((char*)this), reinterpret_cast<__int64>(clone), reinterpret_cast<__int64>(cloningProcess));
     *(uint32_t*)&clone->radiusAndHeight = *reinterpret_cast<uint32_t*>((char*)&this->emitterRadius);
@@ -216,7 +198,7 @@ NiPSysCylinderEmitter* NiPSysCylinderEmitter::DeletingDtor(unsigned int flags) {
 NiPSysCylinderEmitter* NiPSysCylinderEmitter::CreateObject() {
     SKD_FN(140f9f570);
     try {
-        TagScope_140f9f570 scope(0x42);
+        AutoMemContext scope(MC_GB_PARTICLES);
         NiPSysCylinderEmitter* emitter = (NiPSysCylinderEmitter*)MemoryManager::Instance().Allocate(0x80, 0, false);  // src: GUESS (medium)
         if (emitter) {
             emitter->Construct_140fc05f0();  // src: GUESS (low)

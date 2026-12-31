@@ -1,5 +1,6 @@
 // BSScript__Internal__AutoPropSetFunction: the methods of the class, one per function of the original (docs/code-layout.md).
 // Layout: types/BSScript__Internal__AutoPropSetFunction.h
+#include "mem_context.h"
 #include "types/BSScript__Internal__AutoPropSetFunction.h"
 #include "types/BSScript__ErrorLogger.h"
 #include "types/SkyrimScript__Logger.h"
@@ -34,7 +35,6 @@ struct Opaque_1414d6f00_noneVar;
 extern "C" void* GetEmptyUserEvent(void);  // 140545380
 extern "C" void* BSFixedString_assign_b11e0(void* self, void* other);  // 140eb11e0
 extern "C" char DAT_1433d3b00[];
-extern "C" __declspec(thread) unsigned tls_memContext;
 extern "C" int crt_sprintf_s_18990(char* dst, unsigned long long cap, const char* fmt, ...);  // 140118990
 extern "C" void* BSScript_GetNoneVariable(void);  // 1409f1e30
 extern "C" unsigned int* BSScript_Variable_AsObjectReference(void* p);  // 141490780
@@ -43,15 +43,6 @@ extern "C" void BSScript_FormatError_9ab10(void* a1, const char* a2, int a3, voi
 extern "C" long long BSScript_Stack_GetStackFrameVariable(BSScript__Stack* self, void* a, void* b, unsigned int idx);  // 14149e860
 struct BSStringPool__Entry;
 namespace {
-struct TagScope {
-    unsigned old;
-    __forceinline TagScope(unsigned tag) : old(tls_memContext) {
-        tls_memContext = tag;
-    }
-    __forceinline ~TagScope() {
-        tls_memContext = old;
-    }
-};
 
 struct Var {
     uint64_t type;
@@ -125,7 +116,7 @@ unsigned BSScript__Internal__AutoPropSetFunction::Call(long long* stack /* src: 
     Opaque_1414d6f00_noneVar* noneVar = (Opaque_1414d6f00_noneVar*)BSScript_GetNoneVariable();  // src: GUESS (medium) the None variant
     BSScript_Variable_Assign((unsigned long long*)&((Struct_14149e920*)frame)->returnValue[0], noneVar);
 
-    TagScope scope(0x14);  // src: GUESS (low) RAII tag for the error path
+    AutoMemContext scope(MC_VM_SYSTEM);  // src: GUESS (low) RAII tag for the error path
     if (!ok) {
         char buf1[1024];  // src: GUESS (medium) error message buffer
         char buf2[1024];  // src: GUESS (medium) formatted error with stack

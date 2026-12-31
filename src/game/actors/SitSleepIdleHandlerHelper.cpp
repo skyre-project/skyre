@@ -1,5 +1,6 @@
 // SitSleepIdleHandlerHelper: the methods of the class, one per function of the original (docs/code-layout.md).
 // Layout: types/SitSleepIdleHandlerHelper.h
+#include "mem_context.h"
 #include "types/SitSleepIdleHandlerHelper.h"
 #include "types/IAnimationGraphManagerHolder.h"
 #include "polymorphic_object.h"
@@ -433,8 +434,7 @@ void SitSleepIdleHandlerHelper::SetActorSitSleepState(Actor* actor /* src: GUESS
                         BSAnimationGraphManager* graphManager = 0;
                         if (Vc10((char*)&static_cast<IAnimationGraphManagerHolder&>(*actor), &graphManager)) {
                             Struct_1407246a0_v54* graphState = (Struct_1407246a0_v54*)graphManager;
-                            unsigned oldTag = tls_memContext;
-                            tls_memContext = 0x3A;
+                            AutoMemContext tag(MC_HAVOK_BEHAVIOR);
                             unsigned* graphLock = &graphState->lockOwnerThread;
                             BSRecursiveLock_Lock(graphLock, 0);
                             int found = 1;
@@ -457,7 +457,6 @@ void SitSleepIdleHandlerHelper::SetActorSitSleepState(Actor* actor /* src: GUESS
                                     }
                                 }
                             }
-                            tls_memContext = oldTag;
                         }
                         ReleaseN((char*)graphManager);
                     }

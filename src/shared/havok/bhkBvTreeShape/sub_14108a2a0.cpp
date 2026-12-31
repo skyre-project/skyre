@@ -1,5 +1,7 @@
 // name: bhkBvTreeShape::ReleaseReferencedObject  // src: GUESS (confidence: low) (sets a TLS tag, drops refcount on a[+0x10] via vfunc, restores tag)
 // Sets TLS tag 0x35 around a vfunc-driven refcount release on a[+0x10]; restores tag and returns the saved value.
+#include "mem_context.h"
+#include "mem_context.h"
 #include "types/NiRefObject.h"
 #include <windows.h>
 #include <intrin.h>
@@ -21,9 +23,9 @@ extern "C" unsigned int sub_14108a2a0(bhkBvTreeShape* self /* src: GUESS (high) 
     unsigned int savedTag;  // src: GUESS (low)
     try {
         // Per-thread tag slot, looked up via the TLS block; restored before returning.
-        unsigned int* threadTag = (unsigned int*)(*((char**)__readgsqword(0x58) + g_tls_index) + 0x768);  // src: GUESS (medium)
+        unsigned int* threadTag = &tls_memContext;  // src: GUESS (medium)
         savedTag = *threadTag;
-        *threadTag = 0x35;
+        *threadTag = MC_HAVOK_SHAPE;
         hkReferencedObject* refObj = self->referencedObject;  // src: GUESS (low)
         if (refObj) {
             char* nativeObj = (*(char* (**)(void*))(*(char**)refObj + 0x20))(refObj);  // src: GUESS (low)

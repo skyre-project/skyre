@@ -1,5 +1,6 @@
 // BSTriShape: the methods of the class, one per function of the original (docs/code-layout.md).
 // Layout: types/BSTriShape.h
+#include "mem_context.h"
 #include "types/IRendererResourceManager.h"
 #include "types/BSGeometryRendererData.h"
 #include "types/NiBinaryStream.h"
@@ -53,22 +54,11 @@ struct Struct_140ef1e50_pair {
 };
 static_assert(sizeof(Struct_140ef1e50_pair) == 0x10, "Struct_140ef1e50_pair layout");
 }
-extern "C" __declspec(thread) unsigned tls_memContext;
 extern "C" void* DAT_14331d7c0;
 extern "C" char vtbl_141a48890[];
 extern "C" void* BSGeometry_CopyMembers(char* self, char* dst, void* ctx);  // 140efc040
 extern "C" BSGeometry* BSGeometry_ctor_fc4b0(char* self);  // 140efc4b0
 namespace {
-
-struct TagScope {
-    unsigned old;  // src: GUESS (low)
-    __forceinline TagScope(unsigned tag /* src: GUESS (medium) */) : old(tls_memContext) {
-        tls_memContext = tag;
-    }
-    __forceinline ~TagScope() {
-        tls_memContext = old;
-    }
-};
 
 struct BSTriShapeClone {
     char pad[0x160];
@@ -107,7 +97,7 @@ extern "C" char DAT_141a48a58[];
 // BSTriShape::CreateClone (sub_140ef1a60)
 NiObject* BSTriShape::CreateClone(void* cloningProcess /* src: GUESS (medium) */) {
     SKD_FN(140ef1a60);
-    TagScope tag(0x3D);
+    AutoMemContext tag(MC_GB_SYSTEM);
     BSTriShape* clone = (BSTriShape*)new BSTriShapeClone();  // src: GUESS (medium)
     BSGeometry_CopyMembers((char*)this, (char*)clone, cloningProcess);
 

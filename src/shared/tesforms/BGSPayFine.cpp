@@ -1,5 +1,7 @@
 // BGSPayFine: the methods of the class, one per function of the original (docs/code-layout.md).
 // Layout: types/BGSPayFine.h
+#include "mem_context.h"
+#include "mem_context.h"
 #include "types/BGSPayFine.h"
 #include "types/TESObjectREFR.h"
 #include <windows.h>
@@ -7,8 +9,6 @@
 #include <intrin.h>
 #include "global_names.h"  // global names
 struct TESObjectREFR;
-namespace {
-}
 extern "C" unsigned int* CreateRefHandle(void* handleOut /* src: GUESS (medium) */, TESObjectREFR* refIn /* src: GUESS (medium) */);
 extern "C" int DAT_14219e55c;
 // Opaque_14052fe10_recordArg: an object the code only passes on; src: SHAPE (class not known)
@@ -35,18 +35,6 @@ extern "C" char DAT_141b54568[];
 extern "C" unsigned DAT_14369a278;
 extern "C" unsigned DAT_1420b3ab8;
 namespace {
-// Saves the thread-local tag byte at +0x768 and restores it on scope exit.
-struct TagScope {
-    unsigned* p;
-    unsigned old;
-    TagScope() {
-        char** t = (char**)__readgsqword(0x58);
-        p = (unsigned*)(t[g_tls_index] + 0x768);
-        old = *p;
-        *p = 0x59;
-    }
-    ~TagScope() { *p = old; }
-};
 struct AllocF {
     void* vt;
     long long* ref;
@@ -89,7 +77,7 @@ void* BGSPayFine::CreateMembers(void* outResult__p, void* eventData__p, void* ev
     SKD_FN(140531600);
     Opaque_140531600_outResult* outResult /* src: GUESS (low) */ = (Opaque_140531600_outResult*)outResult__p;
     Opaque_14052fe10_recordArg* eventData /* src: GUESS (low) */ = (Opaque_14052fe10_recordArg*)eventData__p;
-    TagScope tag;
+    AutoMemContext tag(MC_GAME_SYSTEM);
     AllocF f;
     unsigned slot;  // src: GUESS (medium) index from the array lookup, or 0xFFFFFFFF if absent
 

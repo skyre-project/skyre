@@ -1,5 +1,6 @@
 // name: BSScript::Internal::StringPairMap::InsertOrUpdate  // src: GUESS (confidence: low) (spin-locked bucket hash lookup, refcounted MainItem and SubItem holding two strings, insert-or-repla)
 // sub_1409b3e00: inserts or updates a 2-string refcounted entry in a bucketed hash map under a spin lock
+#include "mem_context.h"
 #include "types/MemoryManager.h"
 #include "types/_nested.h"
 #include <windows.h>
@@ -28,7 +29,6 @@ struct Struct_1409b3e00_bucketBase {
 static_assert(sizeof(Struct_1409b3e00_bucketBase) == 0x78, "Struct_1409b3e00_bucketBase layout");
 }
 
-extern "C" __declspec(thread) unsigned tls_memContext;
 
 extern "C" void BSRecursiveLock_Lock(unsigned* lock, unsigned spins);  // 1401b4d80
 extern "C" long long SkyrimScript_FragmentSystem_GetOrCreateSceneFragments(char* self, int id, void** out);  // 1409b5d90
@@ -49,19 +49,6 @@ __forceinline void call_140eb1100(void* p) {
 __forceinline void call_1415a743c(void* p, size_t sz) {
     operator_delete_sized(p, sz);
 }
-
-struct TagScope {
-    unsigned int* ptr;
-    unsigned int old;
-    __forceinline TagScope(unsigned int tag) {
-        ptr = &tls_memContext;
-        old = *ptr;
-        *ptr = tag;
-    }
-    __forceinline ~TagScope() {
-        *ptr = old;
-    }
-};
 
 struct LockGuard {
     volatile unsigned int* lock;
@@ -158,7 +145,7 @@ extern "C" void sub_1409b3e00(clib::SkyrimScript__FragmentSystem* map /* src: GU
                               unsigned int key /* src: GUESS (high) */,
                               void* const* str1Src /* src: GUESS (medium) */,
                               void* const* str2Src /* src: GUESS (medium) */) {
-    TagScope tag(0x18);
+    AutoMemContext tag(MC_VM_BINDING);
     LockGuard lock((char*)&map->unk0A0);
 
     Guard90E0 lookup;  // src: GUESS (medium)

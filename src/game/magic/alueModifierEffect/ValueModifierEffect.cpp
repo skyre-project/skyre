@@ -1,5 +1,6 @@
 // ValueModifierEffect: the methods of the class, one per function of the original (docs/code-layout.md).
 // Layout: types/ValueModifierEffect.h
+#include "mem_context.h"
 #include "types/NiRefObject.h"
 #include "types/MagicItem.h"
 #include "types/AIProcess.h"
@@ -72,17 +73,6 @@ struct ActiveEffect;
 extern "C" void ActiveEffect_ClearTargetImpl(ActiveEffect*);  // 1405bcc10
 struct MemoryManager;
 extern "C" char DAT_1418fcfc8[];
-extern "C" __declspec(thread) unsigned tls_memContext;
-namespace {
-struct TagScope {
-    unsigned old;
-    TagScope(unsigned tagValue /* src: GUESS (high) */) {
-        old = tls_memContext;
-        tls_memContext = tagValue;
-    }
-    ~TagScope() { tls_memContext = old; }
-};
-}
 struct Actor;
 struct MagicTarget;
 struct Obj_1405e6fc0;
@@ -392,7 +382,7 @@ void ValueModifierEffect::ClearTargetImpl() {
 // static
 ValueModifierEffect* ValueModifierEffect::Instantiate(Actor* apCaster /* name src: FO4_PDB */, SpellItem* apSpell /* name src: FO4_PDB */, Effect* apEffect /* name src: FO4_PDB */) {
     SKD_FN(1405e6ea0);
-    TagScope tag(0x5F);  // src: GUESS (high) scoped alloc tag
+    AutoMemContext tag(MC_GAME_EFFECTS);  // src: GUESS (high) scoped alloc tag
     ValueModifierEffect* effect = (ValueModifierEffect*)MemoryManager::Instance().Allocate(0x98, 0, 0);  // src: GUESS (medium)
     if (!effect)
         return nullptr;

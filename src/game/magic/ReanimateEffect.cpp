@@ -1,5 +1,6 @@
 // ReanimateEffect: the methods of the class, one per function of the original (docs/code-layout.md).
 // Layout: types/ReanimateEffect.h
+#include "mem_context.h"
 #include "types/NiRefObject.h"
 #include "polymorphic_object.h"
 #include "types/BGSKeyword.h"
@@ -17,7 +18,6 @@
 #include "types/AIProcess.h"
 #include "types/Struct_140667100.h"
 #include "types/MagicTargetRefHandle.h"
-#include "tls_block.h"  // ModuleTlsBlock: typing view of the module TLS block
 #include "types/Struct_1405baa30.h"
 #include "types/MemoryManager.h"
 #include "types/MagicItem.h"
@@ -389,8 +389,7 @@ ReanimateEffect* ReanimateEffect::Construct_1405dae00(MagicItem* spell /* src: G
     SKD_FN(1405dae00);
     TESObjectREFR* caster /* src: GUESS (low) */ = (TESObjectREFR*)this;
     // per-thread TLS block; the tag slot is restored when the scope ends
-    ModuleTlsBlock* tlsBase = (ModuleTlsBlock*)((char**)__readgsqword(0x58))[g_tls_index];  // src: GUESS (medium)
-    int* tagSlot = (int*)&tlsBase->memContext;  // src: GUESS (medium)
+    int* tagSlot = (int*)&tls_memContext;  // src: GUESS (medium)
     TagScope tagScope(tagSlot);  // src: GUESS (medium)
     // lazy one-time init of the memory manager
     ReanimateEffect* reanimateEffect = (ReanimateEffect*)MemoryManager::Instance().Allocate(0xA0, 0, false);  // src: GUESS (high)

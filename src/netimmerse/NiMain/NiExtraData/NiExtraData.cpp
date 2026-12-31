@@ -1,5 +1,7 @@
 // NiExtraData: the methods of the class, one per function of the original (docs/code-layout.md).
 // Layout: types/NiExtraData.h
+#include "mem_context.h"
+#include "mem_context.h"
 #include "types/NiExtraData.h"
 #include "types/NiStream.h"
 #include "types/NiObject.h"
@@ -27,20 +29,6 @@ extern "C" long long NiCloningProcess_AddCloneMapping(void*, void*, void*);
 extern "C" int DAT_14369a278;
 struct MemoryManager;
 // 140edcbc0
-namespace {
-struct TagScope {
-    unsigned* slot;  // src: GUESS (medium)
-    unsigned old;  // src: GUESS (medium)
-    TagScope() {
-        int idx = g_tls_index;  // src: GUESS (medium)
-        char* base = ((char**)__readgsqword(0x58))[idx];  // src: GUESS (medium)
-        slot = (unsigned*)(base + 0x768);
-        old = *slot;
-        *slot = 0x3e;
-    }
-    ~TagScope() { *slot = old; }
-};
-}
 extern "C" void* NiRTTI_ctor(void* rtti, const char* name, void* parent);
 extern "C" char DAT_14331c470[];
 extern "C" char DAT_14331d7a0[];
@@ -136,7 +124,7 @@ void NiExtraData::CopyMembers(NiExtraData* pDest /* name src: FO4_PDB */, NiClon
 // static
 NiExtraData* NiExtraData::CreateObject() {
     SKD_FN(140ef99b0);
-    TagScope t;  // src: GUESS (low)
+    AutoMemContext t(MC_GB_EXTRADATA);  // src: GUESS (low)
     // allocation of 0x18-byte NiExtraData block from the tagged heap
     NiExtraData* extra = (NiExtraData*)MemoryManager::Instance().Allocate(0x18, 0, false);  // src: GUESS (medium)
     NiExtraData* result;  // src: GUESS (high)

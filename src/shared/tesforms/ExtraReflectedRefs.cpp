@@ -1,5 +1,6 @@
 // ExtraReflectedRefs: the methods of the class, one per function of the original (docs/code-layout.md).
 // Layout: types/ExtraReflectedRefs.h
+#include "mem_context.h"
 #include "types/ExtraReflectedRefs.h"
 #include <new>
 #include "types/BSExtraData.h"
@@ -81,17 +82,6 @@ struct Struct_1401833f0_self {
 };
 static_assert(sizeof(Struct_1401833f0_self) == 0x24, "Struct_1401833f0_self layout");
 }
-namespace {
-struct TagScope_1401833f0 {
-    unsigned old;  // src: GUESS (medium)
-    TagScope_1401833f0() {
-        old = tls_memContext;
-        tls_memContext = 0x61;
-    }
-    ~TagScope_1401833f0() { tls_memContext = old; }
-};
-}
-
 // sub_14017b3e0  name: ExtraReflectedRefs::ExtraReflectedRefs  // src: FO4_PDB (ExtraReflectedRefs::ExtraReflectedRefs, vtref sim 0.73)
 // sub_14017b3e0 -- extra-data object constructor: base fields (next=0, vptr), then two embedded members built by
 // sub_140ce0cb0 (+0x10) and sub_140ce0970 (+0x20). Returns `this`.
@@ -124,11 +114,11 @@ ExtraReflectedRefs* ExtraReflectedRefs::Destruct_14017d7f0(char flags /* src: GU
 // sub_140183280  name: ExtraReflectedRefs::Copy  // src: FO4_PDB (order: between 140183090 and 140183650; position, no other candidate close, callees or strings agree, 1 direct neighbour paired; FO4 size 346, here 347)
 // locals: src: GUESS (confidence: medium) (named from their use)
 // sub_140183280 -- when dst and src are the same extra-data type, clear dst's int
-// array and append all of src's elements into it (growing as needed). TagScope(0x61) + nested.
+// array and append all of src's elements into it (growing as needed). AutoMemContext(0x61) + nested.
 void ExtraReflectedRefs::Copy(long long* src /* src: GUESS (medium) */) {
     SKD_FN(140183280);
     Struct_140183280_dst* dst /* src: GUESS (medium) */ = (Struct_140183280_dst*)this;
-    TagScope tag(0x61);
+    AutoMemContext tag(MC_GAME_EXTRADATA);
 
     int countA = ((long long (*)(long long*))(*(const ExtraReflectedRefs_vtbl**)dst)->GetType)((long long*)dst);  // src: GUESS (low)
     int countB = ((long long (*)(long long*))(*(const BSExtraData_vtbl**)src)->GetType)(src);  // src: GUESS (low)
@@ -136,13 +126,11 @@ void ExtraReflectedRefs::Copy(long long* src /* src: GUESS (medium) */) {
         long long* data = (long long*)dst + 2;  // src: GUESS (medium)
         {
             // Free dst's old buffer under the same allocation tag.
-            unsigned saved = tls_memContext;
-            tls_memContext = 0x61;
+            AutoMemContext contextScope(MC_GAME_EXTRADATA);
             if (*data != 0) {
                 BSTArrayHeapAllocator_Deallocate(data);
                 *(int*)&dst->itemCount = 0;
             }
-            tls_memContext = saved;
         }
         unsigned total = (int)src[4] + (int)dst->itemCount;  // src: GUESS (medium)
         if (total < *(unsigned int*)&dst->capacity) total = *(unsigned int*)&dst->capacity;
@@ -173,7 +161,7 @@ void ExtraReflectedRefs::Copy(long long* src /* src: GUESS (medium) */) {
 void ExtraReflectedRefs::ClearReferenceData() {
     SKD_FN(1401833f0);
     Struct_1401833f0_self* self /* src: GUESS (medium) */ = (Struct_1401833f0_self*)this;
-    TagScope_1401833f0 tag;  // src: GUESS (medium)
+    AutoMemContext tag(MC_GAME_EXTRADATA);  // src: GUESS (medium)
     void** holder = (void**)&self->refList;  // src: GUESS (medium)
     if (*holder) {
         BSTArrayHeapAllocator_Deallocate(holder);

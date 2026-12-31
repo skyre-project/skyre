@@ -1,6 +1,7 @@
 // TESForm: the methods of the class, one per function of the original (docs/code-layout.md).
 // Layout: types/TESForm.h
 // Part 3: methods whose helper headers / declarations cannot share a translation unit with TESForm.cpp.
+#include "mem_context.h"
 #include "types/TES.h"
 #include "ref_release.h"
 #include "types/Struct_1401e6d60.h"
@@ -411,11 +412,11 @@ void* TESForm::Destruct() {
     SKD_FN(1401e3350);
     (*(void**)this) = vtbl_1417f9f80;
     {
-        TagScope7 scope(0x65);  // src: GUESS (low)
+        AutoMemContext scope(MC_GAME_FORMS);  // src: GUESS (low)
         this->RemoveFromDataStructures(1);
         g_TESForm_int = g_TESForm_int + -1;
         if (g_TESForm_int == 0) {
-            tls_memContext = 0x65;
+            tls_memContext = MC_GAME_FORMS;
             long long singletonA = TESForm_pAllForms;  // src: GUESS (medium)
             if (singletonA != 0) {
                 BSTHashMap_unsigned_int_TESForm_dtor((void*)(singletonA + 8));

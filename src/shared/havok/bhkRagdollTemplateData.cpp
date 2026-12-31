@@ -1,5 +1,6 @@
 // bhkRagdollTemplateData: the methods of the class, one per function of the original (docs/code-layout.md).
 // Layout: types/bhkRagdollTemplateData.h
+#include "mem_context.h"
 #include "polymorphic_object.h"
 #include "types/NiBinaryStream.h"
 #include "skd_ints.h"
@@ -22,7 +23,6 @@ struct Struct_14109e070_pair {
 };
 static_assert(sizeof(Struct_14109e070_pair) == 0x18, "Struct_14109e070_pair layout");
 }
-extern "C" __declspec(thread) unsigned tls_memContext;
 extern "C" char vtbl_141941550[];
 extern "C" char vtbl_141a7db48[];
 extern "C" char vtbl_141a82c08[];
@@ -380,7 +380,7 @@ bhkRagdollTemplateData* bhkRagdollTemplateData::DeletingDtor(unsigned int freeFl
     {
         // TLS tag scope: restores the previous tag on exit
         TagGuard g;  // src: GUESS (medium)
-        g.slot = (int*)(*(char**)((char*)__readgsqword(0x58) + (unsigned long long)g_tls_index * 8) + 0x768);
+        g.slot = (int*)&tls_memContext;
         g.old = *g.slot;
         *g.slot = 0x36;
         for (unsigned i = 0; i < this->constraintCinfos.size; ++i) {  // src: GUESS (medium)

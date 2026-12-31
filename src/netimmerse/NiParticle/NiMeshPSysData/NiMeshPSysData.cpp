@@ -1,5 +1,6 @@
 // NiMeshPSysData: the methods of the class, one per function of the original (docs/code-layout.md).
 // Layout: types/NiMeshPSysData.h
+#include "mem_context.h"
 #include "polymorphic_object.h"
 #include "types/NiNode.h"
 #include "types/NiBinaryStream.h"
@@ -75,18 +76,6 @@ struct Struct_140fa31b0_selfBytes {
     unsigned char _pad_CC[0x4];
 };
 static_assert(sizeof(Struct_140fa31b0_selfBytes) == 0xD0, "Struct_140fa31b0_selfBytes layout");
-}
-namespace {
-extern "C" __declspec(thread) unsigned tls_memContext;  // module TLS +0x768: the allocation-tag word
-
-struct TagScope {
-    unsigned old;
-    TagScope() {
-        old = tls_memContext;
-        tls_memContext = 0x42;
-    }
-    ~TagScope() { tls_memContext = old; }
-};
 }
 namespace {
 struct E {
@@ -390,13 +379,6 @@ struct ObjArray {
 
 }
 // 140cde250: MemoryManager::GetThreadScrapHeap
-namespace {
-struct TagScope_140fa3bc0 {
-    unsigned old;  // src: GUESS (medium)
-    TagScope_140fa3bc0(unsigned v /* src: GUESS (medium) */) : old(tls_memContext) { tls_memContext = v; }
-    ~TagScope_140fa3bc0() { tls_memContext = old; }
-};
-}
 // 140cde250
 namespace {
 struct TagScope_140fa3370 {
@@ -422,7 +404,7 @@ static_assert(sizeof(Struct_140fa3700_a1) == 0xD0, "Struct_140fa3700_a1 layout")
 // sub_140fa2b70: TLS-tagged allocate+construct of a 0xD0 object, copy shared ptr slot (+0xA8) and flag byte (+0xB0) from a1.
 void* NiMeshPSysData::CreateClone(char* cloneContext /* src: GUESS (low) (second arg passed through to init and vcall) */) {
     SKD_FN(140fa2b70);
-    TagScope tag;  // src: GUESS (medium) (RAII guard that sets the allocation tag for this scope)
+    AutoMemContext tag(MC_GB_PARTICLES);  // src: GUESS (medium) (RAII guard that sets the allocation tag for this scope)
     NiMeshPSysData* mem = (NiMeshPSysData*)MemoryManager::Instance().Allocate(0xd0, 0, false);  // src: GUESS (medium) (raw 0xD0 allocation)
     NiMeshPSysData* newObj;  // src: GUESS (medium) (result of constructor call on mem)
     if (mem)
@@ -896,7 +878,7 @@ void NiMeshPSysData::SetNumGenerations(unsigned int newCount /* src: GUESS (medi
 NiMeshPSysData* NiMeshPSysData::CreateObject_140fa3bc0() {
     SKD_FN(140fa3bc0);
     try {
-        TagScope_140fa3bc0 scope(0x42);  // src: GUESS (medium)
+        AutoMemContext scope(MC_GB_PARTICLES);  // src: GUESS (medium)
         NiMeshPSysData* obj = (NiMeshPSysData*)MemoryManager::Instance().Allocate(0xd0, 0, false);  // src: GUESS (medium)
         if (obj)
             obj = obj->Construct();  // src: GUESS (low)

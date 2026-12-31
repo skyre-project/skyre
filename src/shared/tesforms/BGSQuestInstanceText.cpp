@@ -1,5 +1,6 @@
 // BGSQuestInstanceText: the methods of the class, one per function of the original (docs/code-layout.md).
 // Layout: types/BGSQuestInstanceText.h
+#include "mem_context.h"
 #include "types/BGSQuestInstanceText.h"
 #include "types/NiRefObject.h"
 #include "types/TESObjectREFR.h"
@@ -12,7 +13,6 @@
 #include "engine_views.h"
 #include "ref_handle.h"
 #include "polymorphic_object.h"
-#include "tls_block.h"  // ModuleTlsBlock: typing view of the module TLS block
 #include "mem_tag_ref_rwlock_havok_alloc.h"
 #include <stdint.h>
 #include "field_vcall_dyn_cast.h"
@@ -216,16 +216,6 @@ extern "C" char desc_1420db9f8[];
 extern "C" char desc_1420dcb20[];
 namespace {
 
-struct TagScope_140399070 {
-    unsigned prev;
-    __forceinline TagScope_140399070(unsigned tag) : prev(tls_memContext) {
-        tls_memContext = tag;
-    }
-    __forceinline ~TagScope_140399070() {
-        tls_memContext = prev;
-    }
-};
-
 struct Elem16 {
     void* globalForm;
     uint32_t value;
@@ -276,11 +266,6 @@ static_assert(sizeof(Struct_140399740_arr) == 0x18, "Struct_140399740_arr layout
 extern "C" char vtbl_1417e16e8[];
 // 140ce0a20
 namespace {
-struct TagScope_140399740 {
-    unsigned saved;
-    TagScope_140399740(unsigned t) : saved(tls_memContext) { tls_memContext = t; }
-    ~TagScope_140399740() { tls_memContext = saved; }
-};
 struct Entry {
     void* form;
     float value;
@@ -480,7 +465,7 @@ void BGSQuestInstanceText::SaveGame(BGSSaveGameBuffer* saveBuf /* src: GUESS (me
 void BGSQuestInstanceText::LoadGame(BGSLoadGameBuffer* stream /* src: GUESS (medium) */) {
     SKD_FN(140399070);
     Struct_140399070* self = (Struct_140399070*)this;
-    TagScope_140399070 tagScope(0x6Fu);  // src: GUESS (medium)
+    AutoMemContext tagScope(MC_GAME_QUESTS);  // src: GUESS (medium)
 
     stream->LoadDataEndian(self, 4);
 
@@ -603,8 +588,7 @@ after_resize2:
 unsigned long long BGSQuestInstanceText::AddAlias(BGSBaseAlias* entry /* src: GUESS (medium) */, TESQuest* arg /* src: GUESS (medium) */) {
     SKD_FN(140399680);
     Struct_140398e80* list /* src: GUESS (medium) */ = (Struct_140398e80*)this;
-    unsigned old = tls_memContext;  // src: GUESS (medium)
-    tls_memContext = 0x6f;
+    AutoMemContext tag(MC_GAME_QUESTS);
     unsigned lo = entry->aliasID;  // src: GUESS (high)
     // helper is TESQuest::GetAliasedBaseFormID
     unsigned hi = BGSQuestInstanceText_GetFullNameFormIDForAlias(entry, arg);  // src: GUESS (medium)
@@ -622,7 +606,6 @@ unsigned long long BGSQuestInstanceText::AddAlias(BGSBaseAlias* entry /* src: GU
             result = v;
         }
     }
-    tls_memContext = old;
     return result;
 }
 
@@ -632,7 +615,7 @@ unsigned long long BGSQuestInstanceText::AddAlias(BGSBaseAlias* entry /* src: GU
 void BGSQuestInstanceText::AddGlobal(TESGlobal* form /* src: GUESS (medium) (record source, value read at +0x34) */) {
     SKD_FN(140399740);
     Struct_140399740_self* self /* src: GUESS (high) (BSTArray owner, arr = self+0x20) */ = (Struct_140399740_self*)this;
-    TagScope_140399740 tag(0x6f);  // src: GUESS (medium) (alloc tag scope 0x6f)
+    AutoMemContext tag(MC_GAME_QUESTS);  // src: GUESS (medium) (alloc tag scope 0x6f)
     if (form) {
         Entry e;  // src: GUESS (medium) (record copied into the array)
         e.form = form;
@@ -724,8 +707,7 @@ void BGSQuestInstanceText::GetJournalText(TESQuest* obj /* src: GUESS (medium) *
         return;
     obj->GetJournalTextForStageItem((Opaque_1403d8d30_out__p*)aux, rec->journalStage, *((unsigned char*)rec->unk3A));
     int key = *(int*)rec;  // src: GUESS (medium)
-    ModuleTlsBlock** tls = (ModuleTlsBlock**)__readgsqword(0x58);  // src: GUESS (medium)
-    unsigned* tagSlot = &tls[g_tls_index]->memContext;  // src: GUESS (medium)
+    unsigned* tagSlot = &tls_memContext;  // src: GUESS (medium)
     // RAII scope: tag value is set for the lookup and restored on exit.
     TagScope_140399b70 tag(tagSlot);
     Loc loc;  // src: GUESS (medium)

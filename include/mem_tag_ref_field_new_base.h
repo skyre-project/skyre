@@ -1,5 +1,6 @@
 // mem_tag_ref_field_new_base.h -- shared helpers for swarm-h10 reconstructions.
 #pragma once
+#include "mem_context.h"
 #include "types/MemoryManager.h"
 #include <intrin.h>
 #include <cstddef>
@@ -10,13 +11,7 @@ typedef unsigned int   u32;
 typedef unsigned long long u64;
 typedef long long i64;
 
-extern "C" __declspec(thread) unsigned tls_memContext;
 
-struct TagScope {
-    unsigned saved;
-    explicit TagScope(unsigned v) { saved = tls_memContext; tls_memContext = v; }
-    ~TagScope() { tls_memContext = saved; }
-};
 
 
 static inline void* MMAlloc(unsigned long long size) {

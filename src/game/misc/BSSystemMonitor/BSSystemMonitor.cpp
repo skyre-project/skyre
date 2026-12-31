@@ -1,5 +1,7 @@
 // BSSystemMonitor: the methods of the class, one per function of the original (docs/code-layout.md).
 // Layout: types/BSSystemMonitor.h
+#include "mem_context.h"
+#include "mem_context.h"
 #include "types/BSSystemMonitor.h"
 #include <windows.h>
 #include <intrin.h>
@@ -8,7 +10,6 @@
 #include "skd_ints.h"
 #include <string.h>
 #include "bs_spin_lock.h"
-#include "tls_block.h"
 #include "types/BSResourceEntry.h"
 #include "types/NiTexture.h"
 #include "types/BSSocketServer.h"
@@ -158,7 +159,6 @@ extern "C" void BSSystemMonitor_ProcessClientMessage(void* self, char* a2);  // 
 extern "C" __declspec(dllimport) int strcpy_s(char* destination, size_t size, const char* source);
 extern "C" __declspec(dllimport) int strncpy_s(char* destination, size_t size, const char* source, size_t count);
 extern "C" void BSResource_EntryDB_QueueReleasedEntry(char* trash, BSResourceEntry* entry, unsigned int age);  // 14019d710
-extern "C" unsigned int _tls_index;
 extern "C" CRITICAL_SECTION DAT_14331d900;
 extern "C" NiTexture* DAT_14331d880;
 extern "C" BSResourceEntry DAT_142077698;
@@ -412,12 +412,9 @@ __forceinline void SendModels(Struct_141594b50_monitor* monitor) {
 }
 
 __forceinline void RunCallback(const Struct_141594b50_monitor& monitor) {
-    ModuleTlsBlock* const threadBlock = (ModuleTlsBlock*)((char**)__readgsqword(0x58))[_tls_index];
-    const unsigned int outerTag = threadBlock->memContext;  // src: GUESS (high)
-    threadBlock->memContext = 0x5C;
+    AutoMemContext tag(MC_GAME_SCREENSHOT);
     if (monitor.callback)
         monitor.callback();
-    threadBlock->memContext = outerTag;
 }
 }
 namespace {

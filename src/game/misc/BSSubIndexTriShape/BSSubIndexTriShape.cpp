@@ -1,5 +1,6 @@
 // BSSubIndexTriShape: the methods of the class, one per function of the original (docs/code-layout.md).
 // Layout: types/BSSubIndexTriShape.h
+#include "mem_context.h"
 #include "types/BSGraphicsBufferPairRecord.h"
 #include "types/NiBinaryStream.h"
 #include "types/MemoryManager.h"
@@ -91,20 +92,10 @@ struct Struct_140ff6550_self {
 };
 static_assert(sizeof(Struct_140ff6550_self) == 0x178, "Struct_140ff6550_self layout");
 }
-extern "C" __declspec(thread) unsigned tls_memContext;
 extern "C" void* vtbl_141a70f88[];
 extern "C" long long BSTriShape_CopyMembers(char* self, char* pkDest, void* kCloning);  // 140ef1ba0
 extern "C" BSTriShape* BSTriShape_ctor_f2250(BSTriShape* self);  // 140ef2250
 namespace {
-struct TagScope {
-    unsigned old;
-    __forceinline TagScope(unsigned tag) : old(tls_memContext) {
-        tls_memContext = tag;
-    }
-    __forceinline ~TagScope() {
-        tls_memContext = old;
-    }
-};
 
 struct Seg20 {
     uint32_t d[5];
@@ -150,29 +141,10 @@ typedef int (*StreamFn)(void*, void*, unsigned int, void*, unsigned int);
 extern "C" char DAT_141a70f88[];
 extern "C" void BSTriShape_ctor_f2200(char* self, void* a2, void* a3, short vertexCount, int triangleCount);  // 140ef2200
 extern "C" void* BSGeometry_OnVisible(char* self, NiCullingProcess* process, int32_t a3) throw(...);  // 140efc980
-namespace {
-struct TagScope_140ff6990 {
-    unsigned old;
-    __forceinline TagScope_140ff6990(unsigned tag) : old(tls_memContext) {
-        tls_memContext = tag;
-    }
-    __forceinline ~TagScope_140ff6990() {
-        tls_memContext = old;
-    }
-};
-}
 extern "C" void operator_delete_sized(void* block, unsigned int size);  // 1415a743c
 struct BSTriShape;
 struct MemoryManager;
 namespace {
-struct TagScope_140ff6a40 {
-    unsigned old;  // src: GUESS (high) (saved previous TLS allocation tag)
-    TagScope_140ff6a40(unsigned t) {
-        old = tls_memContext;
-        tls_memContext = t;
-    }  // src: GUESS (high) (allocation tag value)
-    ~TagScope_140ff6a40() { tls_memContext = old; }
-};
 struct SubIndex {
     char d[0x178];
     static void* operator new(size_t n) throw() {  // src: GUESS (high) (allocation size)
@@ -204,7 +176,7 @@ extern "C" char DAT_14332e468[];
 NiObject* BSSubIndexTriShape::CreateClone(void* cloningProcess /* src: GUESS (medium) */) {
     SKD_FN(140ff5d10);
     BSSubIndexTriShape_140ff5d10* source /* src: GUESS (medium) */ = (BSSubIndexTriShape_140ff5d10*)this;
-    TagScope scope(0x3D);  // src: GUESS (high) RAII guard restoring the TLS tag on return
+    AutoMemContext scope(MC_GB_SYSTEM);  // src: GUESS (high) RAII guard restoring the TLS tag on return
     BSSubIndexTriShape_140ff5d10* clone = new BSSubIndexTriShape_140ff5d10();  // src: GUESS (high) the new copy being filled in
     BSTriShape_CopyMembers((char*)source, (char*)clone, cloningProcess);
     delete clone->segs;
@@ -367,7 +339,7 @@ void BSSubIndexTriShape::Destruct() {
 // sub_140ff6990  name: BSSubIndexTriShape::OnVisible  // src: COMMONLIB (vtable slot 0x34: void OnVisible(NiCullingProcess& a_process, std::int32_t a_alphaGroupIndex) override)
 void BSSubIndexTriShape::OnVisible(NiCullingProcess* process /* src: GUESS (medium) */, int32_t alphaGroupIndex /* src: COMMONLIB (a_alphaGroupIndex) */) {
     SKD_FN(140ff6990);
-    TagScope_140ff6990 scope(0x43);  // src: GUESS (low)
+    AutoMemContext scope(MC_GB_MESH);  // src: GUESS (low)
     if (this->unkSegCount > 0) {
         BSGeometry_OnVisible((char*)this, process, alphaGroupIndex);
     }
@@ -408,7 +380,7 @@ BSSubIndexTriShape* BSSubIndexTriShape::DeletingDtor(unsigned int deleteFlag /* 
 // static
 void* BSSubIndexTriShape::Create() {
     SKD_FN(140ff6a40);
-    TagScope_140ff6a40 g(0x3d);  // src: GUESS (medium) (RAII scope guard for allocation tag)
+    AutoMemContext g(MC_GB_SYSTEM);  // src: GUESS (medium) (RAII scope guard for allocation tag)
     return new SubIndex();
 }
 

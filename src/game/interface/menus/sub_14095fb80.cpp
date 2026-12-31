@@ -1,5 +1,6 @@
 // name: MenuControls::ProcessInputEventByType  // src: COMMUNITY (CrashLogger; the code agrees: dispatches button, mouse move and char events by type)
 // sub_14095fb80: event handler creating and queuing task objects under TLS alloc tag 0x46
+#include "mem_context.h"
 #include <stdint.h>
 #include "types/ControlMap.h"
 #include "types/MenuControls.h"
@@ -18,7 +19,6 @@ struct Struct_14095fb80_request {
 static_assert(sizeof(Struct_14095fb80_request) == 0x20, "Struct_14095fb80_request layout");
 }
 
-extern "C" __declspec(thread) unsigned tls_memContext;
 
 extern "C" ControlMap* DAT_1431a5690;  // class: ControlMap (te: singleton (methods retail calls on it))
 extern "C" char* DAT_143210e30;
@@ -34,18 +34,6 @@ extern "C" char* BSInputEventPool_AddMouseEvent(void* self, int a, int b, float 
 // QueueUIMessage
 extern "C" void UIMessageQueue_AddScaleformEvent(void* src, void* a2);  // 14116eca0
 
-namespace {
-struct TagScope {
-    unsigned old;
-    __forceinline TagScope(unsigned tag) : old(tls_memContext) {
-        tls_memContext = tag;
-    }
-    __forceinline ~TagScope() {
-        tls_memContext = old;
-    }
-};
-}
-
 extern "C" void sub_14095fb80(MenuControls* owner /* src: GUESS (low) */, Struct_14095fb80_request* request /* src: GUESS (medium) */) {
     void* task = nullptr;  // src: GUESS (medium) created task object
     int kind = request->eventType;  // src: GUESS (medium) request type at +0xC
@@ -54,13 +42,13 @@ extern "C" void sub_14095fb80(MenuControls* owner /* src: GUESS (low) */, Struct
     } else if (kind == 1) {
         if (BSInputManager_IsGamepadConnected(g_Main_ctor_ptr))
             return;
-        TagScope scope(0x46);  // src: GUESS (medium) restores tag on exit
+        AutoMemContext scope(MC_UI_SYSTEM);  // src: GUESS (medium) restores tag on exit
         float* cfg = g_pMenuCursor;  // src: GUESS (low) config floats
         task = BSInputEventPool_AddMouseEvent(g_BSInputDeviceManager_ctor_ptr, 1, 0, cfg[1], cfg[2], 0.0f, 0);
     } else if (kind == 2) {
         if (ControlMap_pInstance->byTextEntryCount <= 0)
             return;
-        TagScope scope(0x46);  // src: GUESS (medium) restores tag on exit
+        AutoMemContext scope(MC_UI_SYSTEM);  // src: GUESS (medium) restores tag on exit
         task = AppendFixedEntry(g_BSInputDeviceManager_ctor_ptr, request->charCode, 0);
     } else {
         return;

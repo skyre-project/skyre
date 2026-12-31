@@ -1,6 +1,7 @@
 // Actor: the methods of the class, one per function of the original (docs/code-layout.md).
 // Layout: types/Actor.h
 // Part 25: methods whose helper headers / declarations cannot share a translation unit with Actor.cpp.
+#include "mem_context.h"
 #include "types/BGSEquipSlot.h"
 #include "types/IMovementParameters.h"
 #include "types/BSPathingRequest.h"
@@ -750,13 +751,6 @@ extern "C" long long TESCustomPackageData_BuildKeepAnEyeOnProcedureTree(TESCusto
 extern "C" long long TESCustomPackageData_InitKeepAnEyeOnPackageData(TESCustomPackageData* self, TESObjectREFR* a2, void* a3, void* a4);  // 14049f440
 extern "C" void AIProcess_SetActionHeadtrackTarget(AIProcess* a, Actor* b);  // 1406fe6b0
 // 1406fe6b0
-namespace {
-struct TagScope_140681560 {
-    unsigned old;
-    __forceinline TagScope_140681560(unsigned tag) : old(tls_memContext) { tls_memContext = tag; }
-    __forceinline ~TagScope_140681560() { tls_memContext = old; }
-};
-}
 namespace {
 // Struct_1406816a0_threadCtx: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_1406816a0_threadCtx {
@@ -1723,18 +1717,6 @@ extern "C" char BSTArrayBase_InitialReserve(void* /*unused*/, void*** obj, unsig
 extern "C" void BSScrapArrayAllocator_Deallocate(ScrapArray* arr);  // 140ce11f0
 // 140ce44e0
 namespace {
-struct TagScope_1406d4650 {
-    unsigned* ptr;
-    unsigned old;
-    __forceinline TagScope_1406d4650(unsigned tag) {
-        ptr = &tls_memContext;
-        old = *ptr;
-        *ptr = tag;
-    }
-    __forceinline ~TagScope_1406d4650() {
-        *ptr = old;
-    }
-};
 
 struct ArrayBase {
     unsigned size;
@@ -2381,23 +2363,23 @@ L1e7:
             graphSpeed = graphSpeed * this->GetScale();
             AIProcess_SetMiddleHigh_CurrentMovementSpeed(this->currentProcess, graphSpeed);
         }
-        unsigned saved = tls_memContext;
-        tls_memContext = 0x50;
         {
-            char* g = (char*)this->movementController;
-            ((void (*)(char*, float, float*))(*(const MovementControllerNPC_vtbl**)g)->UpdateSmallDelta)(g, dt, C);  // class: GUESS (confidence: low) (read, not recorded)
+            AutoMemContext tag(MC_NM_MOVEMENT);
+            {
+                char* g = (char*)this->movementController;
+                ((void (*)(char*, float, float*))(*(const MovementControllerNPC_vtbl**)g)->UpdateSmallDelta)(g, dt, C);  // class: GUESS (confidence: low) (read, not recorded)
+            }
+            if (!NiPoint3_IsOk(C)) {
+                C[0] = NiPoint3_ZERO;
+                C[1] = g_HighProcessData_ctor_float;
+                C[2] = g_HighProcessData_ctor_float_2;
+            }
+            if (!NiPoint3_IsOk(D)) {
+                D[0] = NiPoint3_ZERO;
+                D[1] = g_HighProcessData_ctor_float;
+                D[2] = g_HighProcessData_ctor_float_2;
+            }
         }
-        if (!NiPoint3_IsOk(C)) {
-            C[0] = NiPoint3_ZERO;
-            C[1] = g_HighProcessData_ctor_float;
-            C[2] = g_HighProcessData_ctor_float_2;
-        }
-        if (!NiPoint3_IsOk(D)) {
-            D[0] = NiPoint3_ZERO;
-            D[1] = g_HighProcessData_ctor_float;
-            D[2] = g_HighProcessData_ctor_float_2;
-        }
-        tls_memContext = saved;
         AIProcess_SetMiddleHigh_CurrentMovementSpeed(this->currentProcess, C[3]);
         sub_1407233f0(this->currentProcess, C[2]);
         if (Actor_IsBeingRidden(this) ||
@@ -3009,7 +2991,7 @@ unsigned long long* Actor::InitiateUseWeaponPackage(char* editorId /* src: GUESS
 void Actor::InitiateMovementBlockedPackage() {
     SKD_FN(140680db0);
     Character* self = (Character*)this;
-    TagScope tag(0x70);
+    AutoMemContext tag(MC_AI_HIGH);
     PackageProcedureContext* target = (PackageProcedureContext*)self->currentProcess;  // src: GUESS (medium)
     if (target && target->target && ((Struct_140680db0_target*)target->target)->packType == '$') return;
     unsigned lifeState = self->actorState1.lifeState & 0x1c0000;  // src: GUESS (medium)
@@ -3042,7 +3024,7 @@ void Actor::InitiateMovementBlockedPackage() {
 // sub_140681560: allocate/init type-0x12 object under TLS tag 0x70 and dispatch vfunc +0x6F8
 void Actor::InitiateKeepAnEyeOnPackage(Actor* target /* src: GUESS (low) */, BGSPackageDataLocation* firstLocation /* src: GUESS (low) */, BGSPackageDataLocation* secondLocation /* src: GUESS (low) */) {
     SKD_FN(140681560);
-    TagScope_140681560 tag(0x70);
+    AutoMemContext tag(MC_AI_HIGH);
     AIProcess* parentObj = this->currentProcess;  // src: GUESS (medium)
     TESPackage* parentData = (parentObj ? parentObj->currentPackage.package : nullptr);  // src: GUESS (medium)
     TESPackage* pkg = (TESPackage*)TESPackage::CreatePackage(0x12, target, firstLocation, secondLocation);  // src: GUESS (medium)
@@ -3854,10 +3836,9 @@ bool Actor::RemoveSpell(MagicItem* spell /* src: GUESS (medium) */) {
         CombatController_SetInventoryDirty(subObj, (char*)1);
 
     if (((unsigned int (*)(char*))(*(const MagicItem_vtbl**)(spell))->GetSpellType)((char*)spell) == 2) {
-        unsigned* tlsSlot = &tls_memContext;
         ListNode* prev = nullptr;
-        unsigned oldTag = *tlsSlot;
-        *tlsSlot = 0x5F;
+        unsigned oldTag = tls_memContext;
+        tls_memContext = MC_GAME_EFFECTS;
         ListNode* curr = (ListNode*)self_->castPowerItems;
         if (curr) {
             while (true) {
@@ -3876,7 +3857,7 @@ bool Actor::RemoveSpell(MagicItem* spell /* src: GUESS (medium) */) {
             operator_delete_sized((__int64)curr);
         }
     restore_tls:
-        *tlsSlot = oldTag;
+        tls_memContext = oldTag;
     }
 
     bool clearedSlot = false;
@@ -3921,8 +3902,8 @@ bool Actor::RemoveSpell(MagicItem* spell /* src: GUESS (medium) */) {
 // sub_1406d4650: collects matching items from actor inventory/containers into a scrap array and equips a random candidate
 void Actor::FindASpellToUse(int spellKind /* src: GUESS (low) */, bool a3, unsigned* minCost /* src: GUESS (low) */) {
     SKD_FN(1406d4650);
-    TagScope_1406d4650 tag(0x5F);
-    unsigned saved_tag = tag.old;
+    AutoMemContext tag(MC_GAME_EFFECTS);
+    unsigned saved_tag = tag.iOldMemContext;
     ScrapVec vec;
     vec.reserve(0x20);
 
@@ -4051,7 +4032,7 @@ void Actor::FindASpellToUse(int spellKind /* src: GUESS (low) */, bool a3, unsig
         unsigned idx = ((unsigned (*)(unsigned* rng, unsigned n))BSRandom_UnsignedInt)(rng, n);
         AIProcess_SetIdleDoneOnce((char*)this->currentProcess, (char*)vec.alloc.data[idx]);
     }
-    tag.old = saved_tag;
+    tag.iOldMemContext = (MEM_CONTEXT)saved_tag;
 }
 
 // sub_1406d4d20  name: Actor::GetMagicCasterAt  // src: FO4_PDB (Actor::GetMagicCasterAt, Diaphora partial match (Local affinity, ratio 0.891), agrees with candidate rank 1)

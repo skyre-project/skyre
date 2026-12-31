@@ -1,5 +1,6 @@
 // BGSImpactManager__ImpactDebugDataManager: the methods of the class, one per function of the original (docs/code-layout.md).
 // Layout: types/BGSImpactManager__ImpactDebugDataManager.h
+#include "mem_context.h"
 #include "types/BGSImpactManager__ImpactDebugDataManager.h"
 #include <windows.h>
 #include <intrin.h>
@@ -23,7 +24,6 @@ static_assert(sizeof(Struct_1406439b0_objB) == 0x30, "Struct_1406439b0_objB layo
 }
 extern "C" void BSRecursiveLock_Lock(void* lock, unsigned int spins);
 extern "C" void* DAT_1420b56e8;
-extern "C" __declspec(thread) unsigned tls_memContext;
 extern "C" void BSTArrayHeapAllocator_Deallocate(void* holder);
 // 140ce0ed0
 namespace {
@@ -47,15 +47,6 @@ struct LockGuard {
     }
 };
 
-struct TagScope {
-    unsigned old;
-    __forceinline TagScope(unsigned tag) : old(tls_memContext) {
-        tls_memContext = tag;
-    }
-    __forceinline ~TagScope() {
-        tls_memContext = old;
-    }
-};
 }
 
 // sub_1406439b0  name: BGSImpactManager::ImpactDebugDataManager::TrackImpact  // src: FO4_PDB (?TrackImpact@ImpactDebugDataManager@BGSImpactManager@@QEAAXPEBVTESForm@@PEBVBGSMaterialType@@PEBVBGSImpactDataSet@@PEBVBGSImpactData@@W4ISDD_LOG_LEVEL@2@@Z, matched within its source file (tools: small pool), confidence: medium: score 11.4, gap 5.6)
@@ -133,7 +124,7 @@ void BGSImpactManager__ImpactDebugDataManager::Disable() {
     BGSImpactManager__ImpactDebugDataManager* debugManager = (BGSImpactManager__ImpactDebugDataManager*)this;
     LockGuard lockGuard((unsigned*)&debugManager->debugDataLock);
     if ((*(unsigned char*)&debugManager->debugEnabled) != 0) {
-        TagScope tagScope(7);
+        AutoMemContext tagScope(MC_DEBUG_DATA);
         (*(unsigned char*)&debugManager->debugEnabled) = 0;
         if (debugManager->debugData.data != nullptr) {
             BSTArrayHeapAllocator_Deallocate(debugManager);

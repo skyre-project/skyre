@@ -1,5 +1,6 @@
 // name: LocalMapRenderer::LocalMapRenderer  // src: GUESS (confidence: low) (placement-new constructs a FullObj embedding LocalMapCamera ctor and shader/culling sub-objects; own)
 // sub_1402482b0: constructor initializing sub-objects, refcounted members, and MemoryManager buffers
+#include "mem_context.h"
 #include "types/NiRefObject.h"
 #include "types/MemoryManager.h"
 #include "types/BSCullingProcess.h"
@@ -52,7 +53,6 @@ extern "C" void* LocalMapCamera_Ctor(void* self);  // 140247d20
 
 extern "C" void dtor_1402482b0(void*);
 
-extern "C" __declspec(thread) unsigned tls_memContext;
 
 namespace {
 
@@ -115,17 +115,6 @@ struct Sub2D0 {
     __forceinline ~Sub2D0() { dtor_1402482b0(this); }
 };
 
-struct TagScope {
-    unsigned old;
-    __forceinline TagScope(unsigned tag) {
-        old = tls_memContext;
-        tls_memContext = tag;
-    }
-    __forceinline ~TagScope() {
-        tls_memContext = old;
-    }
-};
-
 struct FullObj : SubBase {
     Sub1F8 m1f8;
     Sub260 m260;
@@ -149,7 +138,7 @@ struct FullObj : SubBase {
 
         {
             // Swap the allocation tag while the old buffers are freed and replaced
-            TagScope scope(0x21);
+            AutoMemContext scope(MC_RENDER_IMAGESPACE);
             void* p1 = self->unk30300;
             MemoryManager::Instance().Deallocate(p1, false);
 

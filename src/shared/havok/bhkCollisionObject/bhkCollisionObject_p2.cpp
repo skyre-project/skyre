@@ -1,6 +1,7 @@
 // bhkCollisionObject: the methods of the class, one per function of the original (docs/code-layout.md).
 // Layout: types/bhkCollisionObject.h
 // Part 2: methods whose helper headers / declarations cannot share a translation unit with bhkCollisionObject.cpp.
+#include "mem_context.h"
 #include "types/NiCloningProcess.h"
 #include "types/NiBinaryStream.h"
 #include "types/MemoryManager.h"
@@ -28,19 +29,9 @@ struct Node1402fa190 {
     virtual void v1();
     virtual char* v2();
 };
-extern "C" __declspec(thread) unsigned tls_memContext;
 extern "C" void* vtbl_141828388[];
 extern "C" bhkNiCollisionObject* bhkNiCollisionObject_ctor_6add0(char* self /* src: GUESS (high) */);  // 14106add0
 namespace {
-struct TagScope {
-    unsigned old;
-    __forceinline TagScope(unsigned tag /* src: GUESS (medium) */) : old(tls_memContext) {
-        tls_memContext = tag;
-    }
-    __forceinline ~TagScope() {
-        tls_memContext = old;
-    }
-};
 
 struct CollisionObj {
     void* vftable;
@@ -195,7 +186,7 @@ bhkRigidBody* bhkCollisionObject::func() {
 NiObject* bhkCollisionObject::CreateClone(void* cloning__p /* src: GUESS (high) */) {
     SKD_FN(14105cc80);
     NiCloningProcess* cloning = (NiCloningProcess*)cloning__p;
-    TagScope scope(0x45);  // tag 0x45 applied while the clone is allocated
+    AutoMemContext scope(MC_GB_COLLISION);  // tag 0x45 applied while the clone is allocated
     CollisionObj* obj = new CollisionObj();  // src: GUESS (medium)
     this->CloneBodyReference((bhkNiCollisionObject*)obj, (char*)cloning);
     return (NiObject*)(obj);

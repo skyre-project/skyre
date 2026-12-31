@@ -1,5 +1,7 @@
 // NiBoolInterpolator: the methods of the class, one per function of the original (docs/code-layout.md).
 // Layout: types/NiBoolInterpolator.h
+#include "mem_context.h"
+#include "mem_context.h"
 #include "types/MemoryManager.h"
 #include "types/NiBoolInterpolator.h"
 #include <windows.h>
@@ -70,17 +72,6 @@ struct Struct_140f758d0_target {
 };
 static_assert(sizeof(Struct_140f758d0_target) == 0x20, "Struct_140f758d0_target layout");
 }
-namespace {
-struct TagScope {
-    unsigned* slot;
-    unsigned old;
-    TagScope(unsigned* s, unsigned v) : slot(s) {
-        old = *s;
-        *s = v;
-    }
-    ~TagScope() { *slot = old; }
-};
-}
 extern "C" unsigned int DAT_14369a278;
 extern "C" unsigned char DAT_141a55908;
 extern "C" char DAT_141a56fe0[];
@@ -121,8 +112,8 @@ struct TagScope_140f75f00 {
 NiObject* NiBoolInterpolator::CreateClone(void* cloning /* src: GUESS (medium) */) {
     SKD_FN(140f75640);
     // TLS tag is restored when the scope ends
-    unsigned* slot = (unsigned*)(((char**)__readgsqword(0x58))[g_tls_index] + 0x768);
-    TagScope tag(slot, 0x3F);
+    unsigned* slot = &tls_memContext;
+    AutoMemContext tag(MC_GB_ANIMATION);
     Struct_140f75640_newObj* newObj = (Struct_140f75640_newObj*)MemoryManager::Instance().Allocate(0x30, 0, 0);  // src: GUESS (medium)
     NiBoolInterpolator* result;  // src: GUESS (medium)
     if (newObj) {

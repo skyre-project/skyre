@@ -1,5 +1,7 @@
 // MapMenu: the methods of the class, one per function of the original (docs/code-layout.md).
 // Layout: types/MapMenu.h
+#include "mem_context.h"
+#include "mem_context.h"
 #include "types/BSUIMessageData.h"
 #include "ref_release.h"
 #include "types/FxDelegateHandler__CallbackProcessor.h"
@@ -537,7 +539,6 @@ struct SoundTemp {
 };
 
 }
-extern "C" __declspec(thread) unsigned tls_memContext;
 extern "C" char vtbl_14185ec08[];
 extern "C" char vtbl_141985f58[];
 extern "C" float DAT_1420d6b88;
@@ -674,16 +675,15 @@ struct MapMenuLayout : BaseIMenu, BaseEventSink, BaseCameraCallbacks {
         (*(char**)(self + 0x48))[0x18] = 0;
 
         // save TLS alloc tag, restore after the call below
-        unsigned* tagPtr = &tls_memContext;  // src: GUESS (medium)
-        unsigned oldTag = *tagPtr;  // src: GUESS (medium)
-        *tagPtr = 0x46;
+        {
+            AutoMemContext tag(MC_UI_SYSTEM);
 
-        *(unsigned int*)(self + 0x1c) &= ~4u;
-        void* p10 = *(void**)(self + 0x10);  // src: GUESS (low)
-        ((void (*)(void*, void*))(*(const NiNode_vtbl**)p10)->DetachChild2)(p10, nullptr);  // class: GUESS (confidence: low) (read, not recorded)
-        g_pUIMessageQueue->AddMessage(&g_pInterfaceStrings->cursorMenu, 3, nullptr);
+            *(unsigned int*)(self + 0x1c) &= ~4u;
+            void* p10 = *(void**)(self + 0x10);  // src: GUESS (low)
+            ((void (*)(void*, void*))(*(const NiNode_vtbl**)p10)->DetachChild2)(p10, nullptr);  // class: GUESS (confidence: low) (read, not recorded)
+            g_pUIMessageQueue->AddMessage(&g_pInterfaceStrings->cursorMenu, 3, nullptr);
 
-        *tagPtr = oldTag;
+        }
 
         SceneGraph_RestoreDefaultNearDistance((char*)Main_spWorldRoot);
         SceneGraph_RestoreDefaultFarDistance((char*)Main_spWorldRoot);
@@ -1038,19 +1038,6 @@ extern "C" void* DAT_1420acd40;
 extern "C" void* DAT_1420acd58;
 extern "C" unsigned DAT_14369a278;
 extern "C" void TutorialMenu_OpenTutorialMenu(int param_1);  // 140987240
-namespace {
-struct TagScope {
-    unsigned* slot;
-    unsigned old;
-    TagScope(unsigned v) {
-        char* tls = *(char**)(__readgsqword(0x58) + (unsigned long long)g_tls_index * 8);
-        slot = (unsigned*)(tls + 0x768);
-        old = *slot;
-        *slot = v;
-    }
-    ~TagScope() { *slot = old; }
-};
-}
 extern "C" void crt_global_delete(void* block, unsigned int size);  // 141177a80
 struct TESWorldSpace;
 extern "C" TESWorldSpace* TESWorldSpace_GetParentWorldSimple(TESWorldSpace* a);  // 14030e090
@@ -2028,7 +2015,7 @@ long long MapMenu::OnWorldStateEnter() {
     SKD_FN(14099f000);
     Struct_14099f000_self* self /* src: GUESS (high) */ = (Struct_14099f000_self*)this;
     {
-        TagScope tagScope(0x46);  // src: GUESS (medium) -- TLS tag held for the virtual call
+        AutoMemContext tagScope(MC_UI_SYSTEM);  // src: GUESS (medium) -- TLS tag held for the virtual call
         *(unsigned*)((char*)self - 0x1c) |= 4;
         char* ownerObj = *(char**)((char*)self - 0x28);  // src: GUESS (medium)
         ((GFxMovieView*)ownerObj)->vtbl->SetMouseCursorCount((GFxMovieView*)ownerObj, 1);

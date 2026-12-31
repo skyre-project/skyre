@@ -1,6 +1,7 @@
 // name: ShadowSceneNode::SetFogProperty  // src: FO4_PDB (?SetFogProperty@ShadowSceneNode@@QEAAXPEAVBSFogProperty@@@Z, matched within its source file (tools: small pool), confidence: medium: score 17.5, gap 10.2)
 // sub_141510eb0: TLS-tagged scope; swaps the shared object at a1+0x220 (allocating/initialising one when a2 is null); returns the saved TLS word.
-#include "tls_block.h"  // ModuleTlsBlock: typing view of the module TLS block
+#include "mem_context.h"
+#include "mem_context.h"
 #include "types/MemoryManager.h"
 #include "types/BSFogProperty.h"
 #include "types/NiObjectNET.h"
@@ -14,19 +15,8 @@ struct MemoryManager;
 extern "C" NiObjectNET* BSFogProperty_ctor(void* p);  // 14155c300
 extern "C" unsigned DAT_14369a278;
 
-namespace {
-struct TagScope {
-    unsigned* slot;
-    unsigned old;
-    TagScope(unsigned* s, unsigned v) : slot(s), old(*s) { *s = v; }
-    ~TagScope() { *slot = old; }
-};
-}
-
 extern "C" unsigned sub_141510eb0(ShadowSceneNode* self, volatile int* fogProperty /* src: GUESS (medium) */) {
-    unsigned tlsIndex = g_tls_index;  // src: GUESS (medium)
-    ModuleTlsBlock* tlsBase = (ModuleTlsBlock*)*(char**)(__readgsqword(0x58) + (unsigned long long)tlsIndex * 8);  // src: GUESS (medium)
-    TagScope tagScope((unsigned*)&tlsBase->memContext, 0x1A);  // src: GUESS (medium)
+    AutoMemContext tagScope(MC_RENDER_SYSTEM);  // src: GUESS (medium)
 
     if (fogProperty) {
         volatile int* oldFog = (volatile int*)self->fogProperty;  // src: GUESS (high)
@@ -70,5 +60,5 @@ extern "C" unsigned sub_141510eb0(ShadowSceneNode* self, volatile int* fogProper
         fogRef3->waterColorR = _mm_unpacklo_ps(halfVec, halfVec).m128_u64[0];
         fogRef3->waterColorB = 0.5f;
     }
-    return tagScope.old;
+    return tagScope.iOldMemContext;
 }

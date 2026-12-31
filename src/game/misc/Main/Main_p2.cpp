@@ -1,6 +1,7 @@
 // Main: the methods of the class, one per function of the original (docs/code-layout.md).
 // Layout: types/Main.h
 // Part 2: methods whose helper headers / declarations cannot share a translation unit with Main.cpp.
+#include "mem_context.h"
 #include "types/VATS.h"
 #include "types/NiNode.h"
 #include "types/PlayerCharacter.h"
@@ -30,7 +31,6 @@ struct Struct_HasNoSky_world {
 };
 }
 
-extern "C" __declspec(thread) unsigned tls_memContext;
 extern "C" __declspec(thread) int _Init_thread_epoch;
 extern "C" char sub_1414eca60();
 extern "C" void Main_UpdateFOV(float x);  // 141537a20
@@ -171,9 +171,8 @@ __forceinline void SortNear(float** maximum) {
 }
 __forceinline void FindNearActors() {
     const unsigned kTag = 0x68;
-    const unsigned old = tls_memContext;
+    AutoMemContext tag(MC_GAME_ACTOR);
     float maximum = fMaxFocusShadowMapDistance_Display;
-    tls_memContext = kTag;
     if (g_Main_DrawWorld_Init_BSTArrayHeapAllocator) {
         BSTArrayHeapAllocator_Deallocate(&g_Main_DrawWorld_Init_BSTArrayHeapAllocator);
         g_Main_DrawWorld_Init_BSTArrayBase = 0;
@@ -182,7 +181,6 @@ __forceinline void FindNearActors() {
     float* maximumPointer = &maximum;
     PreloadCellAtLocation((char*)&ProcessLists_pInstance->highActorHandles, &maximumPointer);
     SortNear(&maximumPointer);
-    tls_memContext = old;
 }
 
 }  // namespace

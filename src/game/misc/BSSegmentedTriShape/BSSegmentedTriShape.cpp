@@ -1,5 +1,7 @@
 // BSSegmentedTriShape: the methods of the class, one per function of the original (docs/code-layout.md).
 // Layout: types/BSSegmentedTriShape.h
+#include "mem_context.h"
+#include "mem_context.h"
 #include "types/NiBinaryStream.h"
 #include "types/NiStream.h"
 #include "types/MemoryManager.h"
@@ -11,7 +13,6 @@
 #include "skd_ints.h"
 #include <intrin.h>
 #include <emmintrin.h>
-#include "tls_block.h"  // ModuleTlsBlock: typing view of the module TLS block
 #include "global_names.h"  // global names
 
 // Opaque_140f1da70_oldTable: an object the code only passes on; src: SHAPE (class not known)
@@ -25,20 +26,10 @@ struct Opaque_140f1da70_rec4;
 
 // Opaque_140f1dcb0_recordPtr: an object the code only passes on; src: SHAPE (class not known)
 struct Opaque_140f1dcb0_recordPtr;
-extern "C" __declspec(thread) unsigned tls_memContext;
 extern "C" void* vtbl_141a4fed8[];
 extern "C" void* NiTriShape_ctor_183f0(void* obj /* src: GUESS (high) */);  // 140f183f0
 extern "C" void sub_140f17b80(__int64 srcObj /* src: GUESS (medium) */, __int64 dstObj /* src: GUESS (medium) */, __int64 cloningProcess /* src: GUESS (medium) */);
 namespace {
-struct TagScope {
-    unsigned prev;
-    __forceinline TagScope(unsigned tag) : prev(tls_memContext) {
-        tls_memContext = tag;
-    }
-    __forceinline ~TagScope() {
-        tls_memContext = prev;
-    }
-};
 
 struct SegmentEntry {
     uint32_t data[5];
@@ -79,17 +70,6 @@ extern "C" void NiTriShape_SaveBinary(void*, void*);  // 140f17bc0
 extern "C" char DAT_141a4fed8[];
 extern "C" void NiTriShape_dtor_183c0(void** a);  // 140f183c0
 extern "C" void NiAVObject_OnVisible();  // 140ee0f60
-namespace {
-struct TagScope_140f1e320 {
-    unsigned prev;
-    __forceinline TagScope_140f1e320(unsigned tag) : prev(tls_memContext) {
-        tls_memContext = tag;
-    }
-    __forceinline ~TagScope_140f1e320() {
-        tls_memContext = prev;
-    }
-};
-}
 extern "C" void operator_delete_sized(void* block, unsigned int size);  // 1415a743c
 namespace {
 // Struct_140f1d900_dst: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
@@ -120,14 +100,6 @@ struct MemoryManager;
 extern "C" unsigned DAT_14369a278;
 // 140cde250
 namespace {
-struct TagScope_140f1de00 {
-    int* slot;
-    int old;
-    TagScope_140f1de00(int* s, int v) : slot(s), old(*s) { *s = v; }
-    ~TagScope_140f1de00() { *slot = old; }
-};
-}
-namespace {
 struct TlsTagGuard {
     unsigned* slot;
     unsigned old;
@@ -141,7 +113,7 @@ NiObject* BSSegmentedTriShape::CreateClone(void* cloningProcess__p) {
     SKD_FN(140f1d700);
     __int64 cloningProcess = (__int64)cloningProcess__p;
     BSSegmentedTriShape* src = this;
-    TagScope scope(0x3D);
+    AutoMemContext scope(MC_GB_SYSTEM);
     BSSegmentedTriShape_140f1d700* dst = new BSSegmentedTriShape_140f1d700();  // src: GUESS (medium)
     sub_140f17b80((__int64)src, (__int64)dst, cloningProcess);
     SegmentEntry* oldSegs = dst->segments;  // default-built segment array, freed before copy  // src: GUESS (medium)
@@ -258,7 +230,7 @@ void BSSegmentedTriShape::Destruct() {
 // sub_140f1e320: BSSegmentedTriShape update helper (tag 0x43)
 void BSSegmentedTriShape::OnVisible(NiCullingProcess* process, int32_t alphaGroupIndex) {
     SKD_FN(140f1e320);
-    TagScope_140f1e320 scope(0x43);
+    AutoMemContext scope(MC_GB_MESH);
     if (this->activeSegmentCount > 0) {
         NiAVObject_OnVisible();
     }
@@ -336,9 +308,8 @@ void BSSegmentedTriShape::CopyMembers_140f1d900(void* dst__p, void* unused /* sr
 // static
 BSSegmentedTriShape* BSSegmentedTriShape::CreateObject_140f1de00() {
     SKD_FN(140f1de00);
-    ModuleTlsBlock* base = (ModuleTlsBlock*)*(char**)((char*)__readgsqword(0x58) + (unsigned long long)g_tls_index * 8);  // src: GUESS (low)
-    int* slot = (int*)&base->memContext;  // src: GUESS (medium) (per-thread tag slot)
-    TagScope_140f1de00 tag(slot, 0x3D);
+    unsigned* slot = &tls_memContext;  // src: GUESS (medium) (per-thread tag slot)
+    AutoMemContext tag(MC_GB_SYSTEM);
     BSSegmentedTriShape* obj = (BSSegmentedTriShape*)MemoryManager::Instance().Allocate(0x150, 0, false);  // src: GUESS (high)
     if (obj) {
         obj->Construct_140f183f0();
@@ -358,8 +329,7 @@ BSSegmentedTriShape* BSSegmentedTriShape::CreateObject_140f1de00() {
 BSSegmentedTriShape* BSSegmentedTriShape::Create() {
     SKD_FN(140f1e3c0);
     TlsTagGuard g;  // src: GUESS (high)
-    ModuleTlsBlock** tls = (ModuleTlsBlock**)__readgsqword(0x58);  // src: GUESS (medium)
-    g.slot = &tls[g_tls_index]->memContext;
+    g.slot = &tls_memContext;
     g.old = *g.slot;
     *g.slot = 0x3d;
 

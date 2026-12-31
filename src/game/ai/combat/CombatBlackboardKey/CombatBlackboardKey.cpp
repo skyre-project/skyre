@@ -1,5 +1,6 @@
 // CombatBlackboardKey: the methods of the class, one per function of the original (docs/code-layout.md).
 // Layout: types/CombatBlackboardKey.h
+#include "mem_context.h"
 #include "types/CombatBlackboardKey.h"
 #include <intrin.h>
 #include "types/BGSSaveGameBuffer.h"
@@ -45,7 +46,6 @@ extern "C" long long DAT_14325437c;
 extern "C" int DAT_143254384;
 extern "C" void* DAT_143254388;
 extern "C" long long DAT_143254398;
-extern "C" __declspec(thread) unsigned tls_memContext;
 extern "C" __declspec(thread) int _Init_thread_epoch;
 extern "C" char** BSFixedString_ctor_b0f90(char** out, const char* str);  // 140eb0f90
 extern "C" int crt_atexit(void (*func)(void));  // 1415a7930
@@ -53,13 +53,6 @@ extern "C" void crt_Init_thread_footer(int* guard);  // 1415a7cac
 extern "C" void crt_Init_thread_header(int* guard);  // 1415a7d0c
 extern "C" void dtor_1417a12e0(void);
 extern "C" long long CombatBlackboardKey_ctor_108f0(char* self, CombatBlackboardKey* source);  // 1408108f0
-namespace {
-struct TagScope {
-    unsigned old;
-    TagScope(unsigned v) : old(tls_memContext) { tls_memContext = v; }
-    ~TagScope() { tls_memContext = old; }
-};
-}
 extern "C" char DAT_141954090[];
 extern "C" void AITimeStamp_SaveGame(float* p, BGSSaveGameBuffer* s);  // 140736f90
 extern "C" TESForm* TESForm_GetFormByNumericID(unsigned key);  // 1401e5860
@@ -68,13 +61,6 @@ extern "C" void* AITimeStamp_LoadGame(void*, BGSLoadGameBuffer*);  // 140736ff0
 extern "C" char DAT_1420db9f8[];
 extern "C" char DAT_1420de278[];
 extern "C" char DAT_14195ddf0[];
-namespace {
-struct TagScope_1408a6360 {
-    unsigned old;
-    TagScope_1408a6360(unsigned v /* src: GUESS (low) */) : old(tls_memContext) { tls_memContext = v; }
-    ~TagScope_1408a6360() { tls_memContext = old; }
-};
-}
 extern "C" void BGSSaveGameBuffer_SaveDataEndian(char* buf, const void* src, unsigned n, unsigned elementSize, unsigned flags);  // 140639f00
 extern "C" char DAT_14196b6c8[];
 namespace {
@@ -107,7 +93,7 @@ CombatBlackboardKey* CombatBlackboardKey::Construct_14084c6c0(Opaque_14084c6c0_n
     SKD_FN(14084c6c0);
     (*(void**)this) = CombatBlackboardKey_AITimer_vftable;
     BSFixedString_ctor_b0f90((char**)(this + 1), (const char*)name);  // src: GUESS (low)
-    TagScope tag(0x74);
+    AutoMemContext tag(MC_AI_COMBAT);
     if (CombatBlackboardKey_ctor_f3270_guard > _Init_thread_epoch) {
         crt_Init_thread_header((int*)&CombatBlackboardKey_ctor_f3270_guard);
         if (CombatBlackboardKey_ctor_f3270_guard == -1) {
@@ -146,7 +132,7 @@ CombatBlackboardKey* CombatBlackboardKey::Construct_140857c60(Opaque_140857c60_n
     SKD_FN(140857c60);
     *((void**)this) = CombatBlackboardKey_AITimeStamp_vftable;
     BSFixedString_ctor_b0f90((char**)(this + 1), (const char*)name);  // src: GUESS (low)
-    TagScope tag(0x74);
+    AutoMemContext tag(MC_AI_COMBAT);
     // one-time init of the shared registry table, guarded by DAT_1432543a0
     if (CombatBlackboardKey_ctor_f3270_guard > _Init_thread_epoch) {
         crt_Init_thread_header((int*)&CombatBlackboardKey_ctor_f3270_guard);
@@ -207,7 +193,7 @@ CombatBlackboardKey* CombatBlackboardKey::Construct_AITimer(Opaque_1408a6360_nam
     SKD_FN(1408a6360);
     *((void**)this) = CombatBlackboardKey_BSTTuple_TESObjectREFR_Ptr_AITimeStamp_vftable;
     BSFixedString_ctor_b0f90((char**)(this + 1), (const char*)name_src);  // src: GUESS (low)
-    TagScope_1408a6360 tag(0x74);  // src: GUESS (low)
+    AutoMemContext tag(MC_AI_COMBAT);  // src: GUESS (low)
     if (CombatBlackboardKey_ctor_f3270_guard > _Init_thread_epoch) {
         crt_Init_thread_header((int*)&CombatBlackboardKey_ctor_f3270_guard);
         if (CombatBlackboardKey_ctor_f3270_guard == -1) {
@@ -257,7 +243,7 @@ CombatBlackboardKey* CombatBlackboardKey::Construct_1408f3270(Opaque_1408f3270_n
     SKD_FN(1408f3270);
     (*(void**)this) = CombatBlackboardKey_float_vftable;
     BSFixedString_ctor_b0f90((char**)(this + 1), (const char*)name);  // src: GUESS (low)
-    TagScope tag(0x74);  // src: GUESS (low)
+    AutoMemContext tag(MC_AI_COMBAT);  // src: GUESS (low)
     if (CombatBlackboardKey_ctor_f3270_guard > _Init_thread_epoch) {
         crt_Init_thread_header((int*)&CombatBlackboardKey_ctor_f3270_guard);
         if (CombatBlackboardKey_ctor_f3270_guard == -1) {

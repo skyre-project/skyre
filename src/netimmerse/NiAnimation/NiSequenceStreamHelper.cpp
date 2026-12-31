@@ -1,5 +1,6 @@
 // NiSequenceStreamHelper: the methods of the class, one per function of the original (docs/code-layout.md).
 // Layout: types/NiSequenceStreamHelper.h
+#include "mem_context.h"
 #include "types/NiSequenceStreamHelper.h"
 #include "tls_block.h"  // ModuleTlsBlock: typing view of the module TLS block
 #include "types/MemoryManager.h"
@@ -53,9 +54,7 @@ NiSequenceStreamHelper* NiSequenceStreamHelper::DeletingDtor(unsigned int flags)
 // static
 NiSequenceStreamHelper* NiSequenceStreamHelper::Create() {
     SKD_FN(140f881b0);
-    unsigned tlsIndex = g_tls_index;  // src: GUESS (medium) TLS slot index for this thread-local block
-    ModuleTlsBlock** tlsBlocks = (ModuleTlsBlock**)__readgsqword(0x58);  // src: GUESS (medium) TEB thread-local storage array
-    TagScope tagGuard((int*)&tlsBlocks[tlsIndex]->memContext);  // src: GUESS (medium) RAII restore of TLS tag
+    TagScope tagGuard((int*)&tls_memContext);  // src: GUESS (medium) RAII restore of TLS tag
     void** helper;  // src: GUESS (medium) returned sequence helper object
     Opaque_140f881b0_mem* mem = (Opaque_140f881b0_mem*)MemoryManager::Instance().Allocate(0x30, 0, false);  // src: GUESS (medium) raw allocation for helper
     if (mem) {

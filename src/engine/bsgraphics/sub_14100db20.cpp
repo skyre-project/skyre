@@ -1,6 +1,6 @@
 // name: BSGraphics::Renderer::SetShaders  // src: FO4_PDB (?SetShaders@Renderer@BSGraphics@@QEAAXPEAVVertexShader@2@PEAVHullShader@2@PEAVDomainShader@2@PEAVPixelShader@2@@Z, matched within its source file (tools: small pool), confidence: medium: score 10.4, gap 3.2)
+#include "mem_context.h"
 #include "d3d11_slots.h"
-#include "tls_block.h"  // ModuleTlsBlock: typing view of the module TLS block
 #include "types/BSGraphicsHandleBlock.h"
 #include "types/MemoryManager.h"
 #include <windows.h>
@@ -43,9 +43,7 @@ struct Out {
 
 // Builds a request, fetches a handle, and fills a 0x20-byte record via vtable calls.
 extern "C" BSGraphicsHandleBlock* sub_14100db20(Opaque_14100db20_ctx* ctx /* src: GUESS (low) */, int flags /* src: GUESS (low) */, Opaque_14100db20_unused* unused /* src: GUESS (low) */, int mode /* src: GUESS (medium) */, int extra /* src: GUESS (low) */) {
-    unsigned long long tlsSlot = g_tls_index;  // src: GUESS (medium)
-    ModuleTlsBlock* tlsBlock = (ModuleTlsBlock*)*(char**)((char*)__readgsqword(0x58) + tlsSlot * 8);  // src: GUESS (medium)
-    TagGuard tagGuard((unsigned int*)&tlsBlock->memContext);  // src: GUESS (medium)
+    TagGuard tagGuard((unsigned int*)&tls_memContext);  // src: GUESS (medium)
     unsigned long long handle = 0;  // src: GUESS (medium)
     BSGraphicsHandleBlock* result = 0;  // src: GUESS (medium)
     Req request;  // src: GUESS (medium)

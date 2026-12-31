@@ -1,5 +1,6 @@
 // TESObjectCONT: the methods of the class, one per function of the original (docs/code-layout.md).
 // Layout: types/TESObjectCONT.h
+#include "mem_context.h"
 #include "types/BGSOpenCloseForm.h"
 #include "types/TESFullName.h"
 #include "types/MemoryManager.h"
@@ -93,21 +94,7 @@ extern "C" bool TESModelTextureSwap_UnpackTextureSwapChunkData(TESModelTextureSw
 extern "C" unsigned long long* MemoryManager_AutoScrapBuffer_ctor(unsigned long long* out, unsigned long long size, unsigned long long align);  // 140cddf40
 extern "C" void MemoryManager_AutoScrapBuffer_dtor(unsigned long long* pp);  // 140cddfd0
 extern "C" char* DAT_1431a5608;
-extern "C" __declspec(thread) unsigned tls_memContext;
 namespace {
-
-struct TagScope {
-    unsigned* p;
-    unsigned old;
-    __forceinline TagScope(unsigned tag) {
-        p = &tls_memContext;
-        old = *p;
-        *p = tag;
-    }
-    __forceinline ~TagScope() {
-        *p = old;
-    }
-};
 
 struct ScrapBuffer {
     unsigned long long ptr;
@@ -228,7 +215,7 @@ bool TESObjectCONT::Load(TESFile* mod) {
     do {
         switch (sig) {
         case 0x44494445: {  // 'EDID'
-            TagScope scope(0x65);
+            AutoMemContext scope(MC_GAME_FORMS);
             ScrapBuffer buf(mod->actualChunkSize, 8);
             Opaque_140281550_edid* edid = (Opaque_140281550_edid*)buf.ptr;  // src: GUESS (medium) EDID string buffer
             mod->ReadData(edid, 0x200);
@@ -258,7 +245,7 @@ bool TESObjectCONT::Load(TESFile* mod) {
         case 0x54434F43:  // 'COCT'
         case 0x4F544E43:  // 'CNTO'
         case 0x44454F43: {  // 'COED'
-            TagScope scope(0x65);
+            AutoMemContext scope(MC_GAME_FORMS);
             unsigned subsig = mod->GetCurrentSubRecordType();
             if (subsig == 0x54434F43) {
                 unsigned count = 0;  // src: GUESS (high) container object count from COCT

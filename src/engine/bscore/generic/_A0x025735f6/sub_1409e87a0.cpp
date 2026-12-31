@@ -1,4 +1,5 @@
 // name: `anonymous namespace'::TrackedStatsEventFunctor::operator()  // src: LE_MAP (by vtable slot, confidence: high: slot 0x1 of BSScript::IFunctionArguments; the LE vtable of the class has the same number of slots and this function there; 16 of 16 other sourced functions in this slot have the name)
+#include "mem_context.h"
 #include "types/_A0x025735f6__TrackedStatsEventFunctor.h"
 
 namespace {
@@ -23,7 +24,6 @@ struct Variant {
     unsigned long long b;
 };
 
-extern "C" __declspec(thread) unsigned tls_memContext;
 extern "C" bool BSTArray_T_SetSize(void* a, unsigned int n);  // 1409d5630
 extern "C" void* BSFixedString_ctor_b1040(void* dst, void* src);  // 140eb1040
 extern "C" void BSFixedString_Release(void* str);  // 140eb1100
@@ -31,17 +31,9 @@ extern "C" void BSScript_Variable_Cleanup(void* v);  // 141491a00
 extern "C" void BSScript_Variable_Assign(void* dst, void* src);  // 141491b00
 extern "C" long long BSScript_Variable_FromString(void* self, void* src);  // 1414906d0
 
-namespace {
-struct TagScope {
-    unsigned old;
-    explicit TagScope(unsigned v) : old(tls_memContext) { tls_memContext = v; }
-    ~TagScope() { tls_memContext = old; }
-};
-}
-
 extern "C" char sub_1409e87a0(_A0x025735f6__TrackedStatsEventFunctor* self /* src: GUESS (medium) */, Struct_1409e87a0_other* other /* src: GUESS (low) */) {
     // Set the TLS alloc tag for the duration of this function; restored on scope exit.
-    TagScope tg(0x14);
+    AutoMemContext tg(MC_VM_SYSTEM);
     void* str;  // src: GUESS (low)
     Variant pair;  // src: GUESS (low)
 

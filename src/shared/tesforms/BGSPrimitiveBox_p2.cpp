@@ -1,6 +1,7 @@
 // BGSPrimitiveBox: the methods of the class, one per function of the original (docs/code-layout.md).
 // Layout: types/BGSPrimitiveBox.h
 // Part 2: methods whose helper headers / declarations cannot share a translation unit with BGSPrimitiveBox.cpp.
+#include "mem_context.h"
 #include "types/MemoryManager.h"
 #include "types/BGSPrimitiveBox.h"
 #include <intrin.h>
@@ -18,13 +19,7 @@ struct M3 {
 extern "C" void NiMatrix3_FromEulerAnglesXYZ(void* out, float angleX, float angleY, float angleZ);  // 140ede280
 extern "C" BSOcclusionBox* BSOcclusionBox_ctor_e5e90(void* self, void* a2, void* a3, void* a4);  // 140fe5e90
 extern "C" int DAT_14331c458[];
-extern "C" __declspec(thread) unsigned tls_memContext;
 namespace {
-struct TagScope {
-    unsigned old;
-    __forceinline TagScope(unsigned tag) : old(tls_memContext) { tls_memContext = tag; }
-    __forceinline ~TagScope() { tls_memContext = old; }
-};
 
 struct Obj1E8 {
     char pad[0x1e8];
@@ -42,7 +37,7 @@ struct Obj1E8 {
 // sub_140213610: allocates and initializes a 0x1E8-byte bound/primitive object with rotation matrix
 void* BGSPrimitiveBox::MakeOcclusionBox(const float* pos /* src: GUESS (medium) */) {
     SKD_FN(140213610);
-    TagScope tag(0x1f);
+    AutoMemContext tag(MC_RENDER_PRIMITIVE);
     M3 rotMat;  // src: GUESS (high) -- rotation matrix built from pos
     NiMatrix3_FromEulerAnglesXYZ(&rotMat, pos[0], pos[1], pos[2]);
     // ext points at this's halfExtent.x field (offset 0x0C)

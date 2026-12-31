@@ -1,5 +1,6 @@
 // BSStripPSysData: the methods of the class, one per function of the original (docs/code-layout.md).
 // Layout: types/BSStripPSysData.h
+#include "mem_context.h"
 #include "types/NiBinaryStream.h"
 #include "types/BSStripPSysData.h"
 #include "types/NiStream.h"
@@ -105,21 +106,10 @@ extern "C" void operator_delete_sized(void* block, unsigned int size);  // 1415a
 struct MemoryManager;
 // Opaque_140fbd180_subBuf: an object the code only passes on; src: SHAPE (class not known)
 struct Opaque_140fbd180_subBuf;
-extern "C" __declspec(thread) unsigned tls_memContext;
 extern "C" char vtbl_141a675c0[];
 extern "C" NiPSysData* NiPSysData_ctor(NiPSysData* self);
 // 140fab530
 namespace {
-
-struct TagScope {
-    unsigned old;
-    __forceinline TagScope(unsigned tag) : old(tls_memContext) {
-        tls_memContext = tag;
-    }
-    __forceinline ~TagScope() {
-        tls_memContext = old;
-    }
-};
 
 struct StripElem {
     void* data;
@@ -164,13 +154,6 @@ struct BSStripPSysData_140fbd180 {
 
 }
 // 140cde250
-namespace {
-struct TagScope_140fbd880 {
-    unsigned old;
-    TagScope_140fbd880(unsigned v) : old(tls_memContext) { tls_memContext = v; }
-    ~TagScope_140fbd880() { tls_memContext = old; }
-};
-}
 extern "C" char DAT_1420ceed0[];
 namespace {
 struct InnerElem {
@@ -407,7 +390,7 @@ BSStripPSysData* BSStripPSysData::DeletingDtor(unsigned int flags /* src: GUESS 
 void* BSStripPSysData::CreateClone_140fbd180(NiCloningProcess* cloningProcess /* src: GUESS (high) */) {
     SKD_FN(140fbd180);
     BSStripPSysData_140fbd180* self = (BSStripPSysData_140fbd180*)this;
-    TagScope tag(0x42);
+    AutoMemContext tag(MC_GB_PARTICLES);
 
     BSStripPSysData_140fbd180* clone = new BSStripPSysData_140fbd180();
     ((NiPSysData*)self)->CopyMembers((NiPSysData*)clone, cloningProcess);
@@ -446,7 +429,7 @@ void* BSStripPSysData::CreateClone_140fbd180(NiCloningProcess* cloningProcess /*
 BSStripPSysData* BSStripPSysData::CreateObject() {
     SKD_FN(140fbd880);
     try {
-        TagScope_140fbd880 scope(0x42);
+        AutoMemContext scope(MC_GB_PARTICLES);
         // BSStripPSysData object, 0xc0 bytes
         BSStripPSysData* strip = (BSStripPSysData*)MemoryManager::Instance().Allocate(0xc0, 0, false);  // src: GUESS (medium)
         if (strip) {

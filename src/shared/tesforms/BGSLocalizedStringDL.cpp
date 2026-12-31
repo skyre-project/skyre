@@ -1,5 +1,6 @@
 // BGSLocalizedStringDL: the methods of the class, one per function of the original (docs/code-layout.md).
 // Layout: types/BGSLocalizedStringDL.h
+#include "mem_context.h"
 #include "types/BGSLocalizedStringDL.h"
 #include "types/TESFile.h"
 #include <intrin.h>
@@ -9,19 +10,6 @@
 #include "global_names.h"  // global names
 #include "types/TESForm.h"
 extern "C" bool TESFile_QDelocalized(void* a);  // 1401ce650
-extern "C" __declspec(thread) unsigned tls_memContext;
-namespace {
-struct TagScope {
-    unsigned old;
-    __forceinline TagScope(unsigned tag) {
-        old = tls_memContext;
-        tls_memContext = tag;
-    }
-    __forceinline ~TagScope() {
-        tls_memContext = old;
-    }
-};
-}
 struct LocalizedStringTable;
 struct TESFile;
 extern "C" unsigned long long* MemoryManager_AutoScrapBuffer_ctor(void* out, unsigned long long size, unsigned long long align);
@@ -35,16 +23,6 @@ extern "C" char DAT_142079548[];
 extern "C" const char* DAT_142079528;
 extern "C" unsigned char DAT_1420795b0;
 namespace {
-struct TagScope_14020d760 {
-    unsigned old;
-    __forceinline TagScope_14020d760(unsigned tag) {
-        old = tls_memContext;
-        tls_memContext = tag;
-    }
-    __forceinline ~TagScope_14020d760() {
-        tls_memContext = old;
-    }
-};
 
 struct FixedStrGuard {
     char* p;
@@ -62,7 +40,7 @@ struct FixedStrGuard {
 bool BGSLocalizedStringDL::LoadChunk(TESFile* tesFile /* src: GUESS (high) */) {
     SKD_FN(14020d6c0);
     unsigned int* value /* src: GUESS (high) */ = (unsigned int*)this;
-    TagScope scope(0x64);  // src: GUESS (medium) (RAII tag save/restore around the read)
+    AutoMemContext scope(MC_GAME_MASTERFILE);  // src: GUESS (medium) (RAII tag save/restore around the read)
     bool res = TESFile_QDelocalized(tesFile);  // src: GUESS (medium)
     if (res) {
         res = tesFile->ReadData(value, 4u);
@@ -77,11 +55,11 @@ bool BGSLocalizedStringDL::LoadChunk(TESFile* tesFile /* src: GUESS (high) */) {
 // sub_14020d760: loads localized or inline string from stream and strips "<ID=" prefix
 const char* BGSLocalizedStringDL::ReadLString(TESFile* file /* src: GUESS (high) */, void** outStr /* src: GUESS (medium) */, unsigned int bufSize /* src: GUESS (medium) */) {
     SKD_FN(14020d760);
-    TagScope_14020d760 outerScope(0x64);
+    AutoMemContext outerScope(MC_GAME_MASTERFILE);
     const char* str;  // src: GUESS (medium)
     if (TESFile_QDelocalized(file)) {
         {
-            TagScope_14020d760 innerScope(0x64);
+            AutoMemContext innerScope(MC_GAME_MASTERFILE);
             if (*((unsigned int*)this) == 0) {
                 if (bufSize < 1) {
                     unsigned long long allocHandle;  // src: GUESS (low)

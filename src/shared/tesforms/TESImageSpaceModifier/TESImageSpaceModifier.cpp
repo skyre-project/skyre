@@ -1,5 +1,6 @@
 // TESImageSpaceModifier: the methods of the class, one per function of the original (docs/code-layout.md).
 // Layout: types/TESImageSpaceModifier.h
+#include "mem_context.h"
 #include "types/NiRefObject.h"
 #include "ref_release.h"
 #include "types/MemoryManager.h"
@@ -43,16 +44,7 @@ struct Opaque_1402a8120_dst;
 struct Opaque_1402a8e70_a;
 extern "C" ImageSpaceModifierInstanceForm* ImageSpaceModifierInstanceForm_ctor_a35b0(void*, void*, float, float, void*);  // 1402a35b0
 extern "C" char* DAT_1432303b8;
-extern "C" __declspec(thread) unsigned tls_memContext;
 namespace {
-struct TagScope {
-    unsigned old;
-    __forceinline TagScope(unsigned v) {
-        old = tls_memContext;
-        tls_memContext = v;
-    }
-    __forceinline ~TagScope() { tls_memContext = old; }
-};
 __forceinline void* mmAlloc(unsigned long long sz) {
     return MemoryManager::Instance().Allocate(sz, 0, 0);
 }
@@ -84,16 +76,6 @@ extern "C" void RefCountedPtr_Release_a8b70(void* p);  // 1402a8b70
 extern "C" void sub_1402a8a70(void* p);
 extern "C" char DAT_14181fc78[];
 extern "C" char DAT_1431a5840[];
-namespace {
-struct TagScope_1402a6bc0 {
-    unsigned old;
-    explicit TagScope_1402a6bc0(unsigned v) {
-        old = tls_memContext;
-        tls_memContext = v;
-    }
-    ~TagScope_1402a6bc0() { tls_memContext = old; }
-};
-}
 extern "C" void FreeBlockAndNull(void** pp);  // 14010d6a0
 extern "C" void CRT_EHVectorDestructorIterator(void* ptr, unsigned long long size, unsigned long long count, void (*dtor)(void*));  // 1415a7e5c
 namespace {
@@ -129,12 +111,6 @@ __forceinline void AssignRef(RefObj** slot, RefObj* rhs) {
         if (old) refs::Release((NiRefObject*)old);
     }
 }
-
-struct TagScope_1402a7bc0 {
-    unsigned old;
-    __forceinline TagScope_1402a7bc0(unsigned tag) : old(tls_memContext) { tls_memContext = tag; }
-    __forceinline ~TagScope_1402a7bc0() { tls_memContext = old; }
-};
 
 struct ScrapBuf {
     unsigned long long ptr;
@@ -267,7 +243,7 @@ long long* TESImageSpaceModifier::Construct() {
     ims->motionBlurStrength = 0;
     base->formEditorID.data = 0;
     *(unsigned int*)&base->formEditorID.size = 0;
-    TagScope_1402a6bc0 tag(0x21);  // tag allocations made during construction
+    AutoMemContext tag(MC_RENDER_IMAGESPACE);  // tag allocations made during construction
     ims->formType = 0x5a;
     crt_memset(&base->data, 0, 0xf4);  // zero the data block
     *((char*)&base->data) = 0;
@@ -320,7 +296,7 @@ bool TESImageSpaceModifier::Load(TESFile* mod) {
     for (unsigned tag = mod->GetCurrentSubRecordType(); tag != 0; tag = mod->GetCurrentSubRecordType()) {
         switch (tag) {
         case 0x44494445: {  // 'EDID'
-            TagScope_1402a7bc0 ts(0x65);
+            AutoMemContext ts(MC_GAME_FORMS);
             ScrapBuf buf(mod->actualChunkSize, 8);
             Opaque_1402a7bc0_p* p = (Opaque_1402a7bc0_p*)buf.ptr;
             mod->ReadData(p, 0x200);

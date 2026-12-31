@@ -1,5 +1,6 @@
 // TESModelDB: the methods of the class, one per function of the original (docs/code-layout.md).
 // Layout: types/TESModelDB.h
+#include "mem_context.h"
 #include "types/TESModelDB.h"
 #include "slot_call.h"
 #include "polymorphic_object.h"
@@ -38,14 +39,6 @@ extern "C" long long DAT_1421a3780;
 extern "C" char DAT_1417f75f0[];
 extern "C" char DAT_1417f7600[];
 extern "C" char DAT_14331f590[];
-namespace {
-struct TagScope {
-    unsigned* slot;
-    unsigned old;
-    TagScope(unsigned* s, unsigned v) : slot(s), old(*s) { *s = v; }
-    ~TagScope() { *slot = old; }
-};
-}
 extern "C" long long BSModelDB_KillSDM();
 
 // sub_1401d15a0  name: TESModelDB::Request  // src: FO4_PDB (TESModelDB::Request, Diaphora partial match (Local affinity, ratio 0.772), agrees with candidate rank 1)
@@ -86,7 +79,7 @@ bool TESModelDB::ExistsIn(const char* apNameText /* name src: FO4_PDB */) {
 long long TESModelDB::InitSDM() {
     SKD_FN(1401d1670);
     // Tag the TLS slot for this init path; the scope restores it on exit.
-    TagScope tag(&tls_memContext, 0xD);
+    AutoMemContext tag((MEM_CONTEXT)13);
     char* alloc = (char*)MemoryManager::Instance().Allocate(8ULL, 0u, false);  // src: GUESS (medium) 8-byte object from the memory manager
     char* allocBlock = alloc;  // src: GUESS (low) working copy passed by address to the string ctor
     if (alloc) {

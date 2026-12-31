@@ -4,6 +4,7 @@
 // event-registry object via sub_14036dc90() and registers the named event
 // (string @ 0x1418e6498) against the static array @ 0x143204150; the returned id is kept in
 // the global dword @ 0x1420b3a7c.
+#include "mem_context.h"
 #include "global_names.h"  // global names
 extern "C" {
 void BGSAddToPlayerInventoryEvent_CreateMembers();
@@ -16,18 +17,10 @@ extern int DAT_1420b3a7c;
 }
 
 // per-thread allocation-tag word at module-TLS +0x768 (single slot in retail)
-extern "C" __declspec(thread) unsigned tls_memContext;
-
-// scope guard: sets the tag, restores on scope exit (gives the -2 EH frame)
-struct TagScope {
-    unsigned old;
-    TagScope(unsigned v) { unsigned* p = &tls_memContext; old = *p; *p = v; }
-    ~TagScope() { tls_memContext = old; }
-};
 
 extern "C" void sub_14008d990()
 {
-    TagScope s(0x59);
+    AutoMemContext s(MC_GAME_SYSTEM);
     BGSAddToPlayerInventoryEvent_CreateMembers();
     BGSAddToPlayerInventoryEvent_uiIndex = BGSStoryEventManager_RegisterEvent(BGSStoryEventManager_func(), str_PlayerAddItem, str_AIPL, BSTArray_BGSAddToPlayerInventoryEvent_MemberArray, false);
 }

@@ -1,5 +1,7 @@
 // name: InitActorGlobalRecord  // src: GUESS (confidence: low) (allocates 0x50-byte record, inits two BSTArray members, publishes to global DAT_143250828)
 // Allocates a 0x50-byte record under a TLS tag (0x59), initialises two BSTArray members, publishes it to a global.
+#include "mem_context.h"
+#include "mem_context.h"
 #include "types/Struct_1407c5060.h"
 #include "types/MemoryManager.h"
 #include <intrin.h>
@@ -31,23 +33,8 @@ extern "C" char* BSTArrayBase_ctor(void* a);  // 140ce0970
 extern "C" char BSTArrayBase_InitialReserve(void* /*unused*/, void* obj, unsigned int n, unsigned int a);  // 140ce09f0
 extern "C" char* BSTArrayHeapAllocator_ctor(void* a);  // 140ce0cb0
 
-namespace {
-struct TagScope {
-    int* slot;  // src: GUESS (medium) TLS slot pointer
-    int old;  // src: GUESS (medium) previous tag value
-    TagScope() {
-        unsigned idx = g_tls_index;  // src: GUESS (medium) TLS index
-        char* tls = *(char**)(__readgsqword(0x58) + idx * 8);  // src: GUESS (medium) thread-local block
-        slot = (int*)(tls + 0x768);
-        old = *slot;
-        *slot = 0x59;
-    }
-    ~TagScope() { *slot = old; }
-};
-}
-
 extern "C" long long sub_1407c5060() {
-    TagScope tag;  // src: GUESS (medium) scoped TLS tag guard
+    AutoMemContext tag(MC_GAME_SYSTEM);  // src: GUESS (medium) scoped TLS tag guard
     if (MemoryManager_Instance_uiinitFence != 2)
         try {
             MemoryManager_Instance_cbuffer.OneTimeInit(&MemoryManager_Instance_uiinitFence);

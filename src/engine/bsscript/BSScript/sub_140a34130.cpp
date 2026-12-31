@@ -1,5 +1,6 @@
 // name: SkyrimScript::BindTESEffectShaderToScript  // src: LE_MAP (BindTESEffectShaderToScript@SkyrimScript, matched by hand, confidence: high: the natives of that script class; follows its ...TypeToScript in the exe)
 // sub_140a34130: builds Play/Stop EffectShader NativeFunction objects and dispatches them via vslot 0xC0 on *a1.
+#include "mem_context.h"
 #include "types/BSScript__IVirtualMachine.h"
 #include "types/MemoryManager.h"
 #include <windows.h>
@@ -65,7 +66,7 @@ struct TagScope {
 }
 
 extern "C" long long sub_140a34130(void** argsObj /* src: GUESS (low) */) {
-    TagScope tagGuard((volatile int*)((*((char**)__readgsqword(0x58) + g_tls_index)) + 0x768));  // src: GUESS (medium)
+    TagScope tagGuard((volatile int*)&tls_memContext);  // src: GUESS (medium)
     volatile int* tagSlot = tagGuard.p;  // src: GUESS (medium)
     Struct_140a34130_stopNative* playNative = (Struct_140a34130_stopNative*)MemoryManager::Instance().Allocate(0x58, 0, false);  // src: GUESS (medium)
     if (playNative) {

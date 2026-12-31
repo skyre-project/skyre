@@ -1,5 +1,6 @@
 // BSFadeNode: the methods of the class, one per function of the original (docs/code-layout.md).
 // Layout: types/BSFadeNode.h
+#include "mem_context.h"
 #include "types/Struct_140ef51b0.h"
 #include "types/NiTimeController.h"
 #include "types/NiCollisionObject.h"
@@ -420,14 +421,6 @@ __forceinline void* AssignRef(void** g, void* n) {
     }
     return cur;
 }
-struct TagScope_1414e6c10 {
-    unsigned old;
-    TagScope_1414e6c10(unsigned t) {
-        old = tls_memContext;
-        tls_memContext = t;
-    }
-    ~TagScope_1414e6c10() { tls_memContext = old; }
-};
 struct AlphaProp {
     char d[0x38];
     static void* operator new(size_t n) throw() { return MMAlloc(n); }
@@ -858,7 +851,7 @@ void BSFadeNode::AddMovingSoundCallback() {
 // static
 unsigned BSFadeNode::InitSDM() {
     SKD_FN(1414e6c10);
-    TagScope_1414e6c10 tagScope(0x1a);  // src: GUESS (high) (saves/restores alloc tag)
+    AutoMemContext tagScope(MC_RENDER_SYSTEM);  // src: GUESS (high) (saves/restores alloc tag)
 
     char* alpha = (char*)new AlphaProp();  // src: GUESS (medium) (freshly allocated NiAlphaProperty)
     Struct_1414e6c10_alphaProp* alphaProp = (Struct_1414e6c10_alphaProp*)AssignRef(&NiPointer_NiAlphaProperty_BSFadeNode_spFadeAlpha, alpha);  // src: GUESS (medium) (ref-counted NiAlphaProperty global)
@@ -870,7 +863,7 @@ unsigned BSFadeNode::InitSDM() {
     BSFadeNode* fadeNode = (BSFadeNode*)AssignRef(&NiPointer_BSFadeNode_BSFadeNode_spNullFadeNode, fade);  // src: GUESS (high) (ref-counted BSFadeNode global)
     fadeNode->flags |= 0x8000;
     fadeNode->currentFade = 1.0f;
-    return tagScope.old;
+    return tagScope.iOldMemContext;
 }
 
 // sub_1414e6e20  name: BSFadeNode::KillSDM  // src: FO4_PDB (?KillSDM@BSFadeNode@@SAXXZ, best candidate within its source file (tools: small pool), confidence: medium: score 8.7, 8.7 above the next one)

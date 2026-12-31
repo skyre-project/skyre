@@ -112,7 +112,7 @@ struct Reader {
                 return Fail(nameError);
             if (!Read(&type))
                 return Fail(typeError);
-            TagScope tag(0x17);
+            AutoMemContext tag(MC_VM_TYPES);
             BSFixedString_assign_b11e0(&names.data[i], &name);
             BSFixedString_assign_b11e0(&types.data[i], &type);
         }
@@ -140,7 +140,7 @@ __forceinline void Exchange(InstructionStream& a, InstructionStream& b) {
 }
 
 __forceinline void FreeChunks(InstructionStream& stream) {
-    TagScope tag(0x17);
+    AutoMemContext tag(MC_VM_TYPES);
     for (Chunk* chunk = stream.firstChunk; chunk;) {
         Chunk* next = chunk->next;
         for (unsigned int i = 0; i < chunk->count; ++i)

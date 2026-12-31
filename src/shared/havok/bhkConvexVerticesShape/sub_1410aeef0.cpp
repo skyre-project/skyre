@@ -1,5 +1,6 @@
 // name: bhkConvexVerticesShape::Create  // src: GUESS (confidence: medium) (allocates 0x28-byte object, calls ctor sub_1410af440, builds from hkArray pair only if source+8 coun)
 // Create and initialize 0x28-byte object from hkArray pair (sub_1410aeef0)
+#include "mem_context.h"
 #include "types/hkMemoryAllocator.h"
 #include "types/_nested.h"
 #include "types/MemoryManager.h"
@@ -9,7 +10,6 @@
 #include "global_names.h"  // global names
 struct MemoryManager;
 
-extern "C" __declspec(thread) unsigned tls_memContext;
 extern "C" float DAT_1433378e4;
 extern "C" void** DAT_1420bce08;
 
@@ -17,16 +17,6 @@ extern "C" bhkConvexVerticesShape* bhkConvexVerticesShape_ctor_af440(bhkConvexVe
 extern "C" long long sub_1410ec430(void* a1, void* a2, void* a3);
 
 namespace {
-
-struct TagScope {
-    unsigned old;
-    __forceinline TagScope(unsigned tag) : old(tls_memContext) {
-        tls_memContext = tag;
-    }
-    __forceinline ~TagScope() {
-        tls_memContext = old;
-    }
-};
 
 struct HkArray16 {
     void* data;
@@ -71,7 +61,7 @@ struct TargetObj {
 }  // namespace
 
 extern "C" void* sub_1410aeef0(clib::BSTArray<void>* source /* src: GUESS (medium) */) {
-    TagScope scope(0x35);
+    AutoMemContext scope(MC_HAVOK_SHAPE);
     TargetObj* obj = nullptr;  // src: GUESS (medium)
     BuildData bd;
     if ((int)source->capacity != 0) {

@@ -1,5 +1,7 @@
 // bhkCollisionObject: the methods of the class, one per function of the original (docs/code-layout.md).
 // Layout: types/bhkCollisionObject.h
+#include "mem_context.h"
+#include "mem_context.h"
 #include "types/bhkRigidBody.h"
 #include "types/hkReferencedObject.h"
 #include "types/hkpEntity.h"
@@ -374,15 +376,6 @@ struct MemoryManager;
 extern "C" unsigned int DAT_14369a278;
 extern "C" char DAT_141828388[];
 // 140cde250
-namespace {
-struct TagScope {
-    int* slot;  // src: GUESS (medium)
-    int old;  // src: GUESS (medium)
-    TagScope(int* s /* src: GUESS (medium) */, int nv /* src: GUESS (medium) */) : slot(s), old(*s) { *s = nv; }
-    ~TagScope() { *slot = old; }
-};
-}
-
 // sub_1402f9300  name: bhkCollisionObject::~bhkCollisionObject  // src: COMMONLIB (vtable slot 0x0: ~bhkCollisionObject() override)
 // sub_1402f9300: call sub_14106ae50((bhkNiCollisionObject*)this); if (flags & 1) sub_1415a743c(this, 0x28); return this
 bhkCollisionObject* bhkCollisionObject::DeletingDtor(unsigned int deleteFlags /* src: GUESS (high) */) {
@@ -873,9 +866,8 @@ void bhkCollisionObject::UpdateReferenceStatistics(void* counters__p) {
 // static
 void* bhkCollisionObject::Create() {
     SKD_FN(14105cda0);
-    unsigned int tlsIndex = g_tls_index;  // src: GUESS (medium)
-    int* slot = (int*)((char*)((char**)__readgsqword(0x58))[tlsIndex] + 0x768);  // src: GUESS (medium)
-    TagScope tag(slot, 0x45);  // src: GUESS (medium) -- scoped tag restored on return
+    unsigned* slot = &tls_memContext;  // src: GUESS (medium)
+    AutoMemContext tag(MC_GB_COLLISION);  // src: GUESS (medium) -- scoped tag restored on return
     bhkCollisionObject* obj = (bhkCollisionObject*)MemoryManager::Instance().Allocate(0x28u, 0, 0);  // src: GUESS (medium)
     bhkCollisionObject* result = obj;  // src: GUESS (medium)
     if (obj) {

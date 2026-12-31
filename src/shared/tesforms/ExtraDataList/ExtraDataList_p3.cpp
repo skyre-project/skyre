@@ -165,7 +165,7 @@ extern "C" bool BSPointerHandleManagerInterface_GetSmartPointer(unsigned* handle
 // u16 entry of type 0x24 depending on the value (<2 removes, else update or create).
 void ExtraDataList::SetCount(unsigned short v /* src: GUESS (medium) */) {
     SKD_FN(140160760);
-    TagScope t(0x61);  // src: GUESS (high)
+    AutoMemContext t(MC_GAME_EXTRADATA);  // src: GUESS (high)
     Lock lk(&this->_lock);  // src: GUESS (high)
     ExtraCount* e = (ExtraCount*)BaseExtraList_GetExtraByType(this, 0x24);  // src: GUESS (medium)
     if (v < 2) {

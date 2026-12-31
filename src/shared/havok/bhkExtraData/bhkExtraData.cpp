@@ -1,7 +1,8 @@
 // bhkExtraData: the methods of the class, one per function of the original (docs/code-layout.md).
 // Layout: types/bhkExtraData.h
+#include "mem_context.h"
+#include "mem_context.h"
 #include "types/NiRefObject.h"
-#include "tls_block.h"  // ModuleTlsBlock: typing view of the module TLS block
 #include "types/NiObject.h"
 #include "types/MemoryManager.h"
 #include "types/NiExtraData.h"
@@ -57,8 +58,8 @@ extern "C" void NiExtraData_CopyMembers(NiExtraData* a, char* b, char* c);  // 1
 extern "C" void BSTArray_NiPointer_Resize(char* arr, unsigned n);  // 1410c25f0
 namespace {
 struct TagRestore {
-    int* p;
-    int v;
+    unsigned* p;
+    unsigned v;
     ~TagRestore() { *p = v; }
 };
 struct AllocFunctor {
@@ -84,7 +85,6 @@ extern "C" void BSTArrayHeapAllocator_Deallocate(void** holder);  // 140ce0ed0
 extern "C" void clib_BSTArray_void_Clear(clib::BSTArray<void>* self);  // 1410c23b0
 extern "C" void NiExtraData_dtor_f9b00(NiExtraData* self);  // 140ef9b00
 extern "C" char vtbl_141a91ba0[];
-extern "C" __declspec(thread) unsigned tls_memContext;
 namespace {
 struct RefObj {
     void** vt;
@@ -113,9 +113,7 @@ struct ExtraData : BasePart {
     ArrPart arr;
     __forceinline ~ExtraData() {
         vt = vtbl_141a91ba0;
-        unsigned* tlsSlot = &tls_memContext;  // src: GUESS (medium)
-        unsigned savedTag = *tlsSlot;  // src: GUESS (medium)
-        *tlsSlot = 0x3e;
+        AutoMemContext tag(MC_GB_EXTRADATA);
         RefObj** cursor = arr.data;  // src: GUESS (medium)
         if (cursor) {
             uint32_t count = arr.size;  // src: GUESS (medium)
@@ -133,7 +131,6 @@ struct ExtraData : BasePart {
             BSTArrayHeapAllocator_Deallocate((void**)&arr.data);
             arr.size = 0;
         }
-        *tlsSlot = savedTag;
     }
 };
 }
@@ -228,31 +225,19 @@ struct Struct_1410c2280_result {
 static_assert(sizeof(Struct_1410c2280_result) == 0x30, "Struct_1410c2280_result layout");
 }
 // 140ef9b50
-namespace {
-struct TagScope_1410c2280 {
-    unsigned* slot;  // src: GUESS (medium)
-    unsigned old;  // src: GUESS (medium)
-    TagScope_1410c2280(unsigned* s, unsigned v) : slot(s), old(*s) { *s = v; }  // src: GUESS (medium)
-    ~TagScope_1410c2280() { *slot = old; }
-};
-}
-
 // sub_1410c1920  name: bhkExtraData::CreateClone  // src: LE_MAP (by vtable slot, confidence: high: slot 0x17 of NiObject; 214 of 214 other sourced functions in this slot have the name)
 // Builds a BSTArray-backed node from a1's entries, registering each non-null item with a bumped refcount; returns the node.
 char* bhkExtraData::CreateClone(char* ctx /* src: GUESS (low) */) {
     SKD_FN(1410c1920);
-    unsigned tlsIndex = g_tls_index;  // src: GUESS (medium)
-    ModuleTlsBlock** tlsSlots = (ModuleTlsBlock**)__readgsqword(0x58);  // src: GUESS (medium)
-    char* tlsBlock = (char*)tlsSlots[tlsIndex];  // src: GUESS (medium)
-    int* tagSlot = (int*)(tlsBlock + 0x768);  // thread-local tag slot, saved and restored // src: GUESS (low)
+    unsigned* tagSlot = &tls_memContext;  // thread-local tag slot, saved and restored // src: GUESS (low)
     int savedTag = *tagSlot;  // src: GUESS (medium)
     TagRestore restoreTag = {tagSlot, savedTag};  // restores the tag on scope exit // src: GUESS (low)
-    *tagSlot = 0x3E;
+    *tagSlot = MC_GB_EXTRADATA;
     bhkExtraData* mem = (bhkExtraData*)MemoryManager::Instance().Allocate(0x30, 0, false);  // src: GUESS (medium)
     Struct_1410c1920_node* node = 0;  // src: GUESS (medium)
     if (mem)
         node = (Struct_1410c1920_node*)mem->Construct();  // src: GUESS (low)
-    *tagSlot = 0x3E;
+    *tagSlot = MC_GB_EXTRADATA;
     NiExtraData_CopyMembers(this, (char*)node, ctx);  // src: GUESS (low)
     unsigned count = this->objects.size;  // src: GUESS (medium)
     BSTArray_NiPointer_Resize((char*)&node->items, count);  // src: GUESS (low)
@@ -293,7 +278,7 @@ void bhkExtraData::LoadBinary(NiStream* stream /* src: GUESS (medium) */) {
 // sub_1410c1c10: sets TLS tag 0x3E, appends each stream object into a1's array, restores tag.
 __int64 bhkExtraData::LoadObjectsFromStream(NiStream* stream /* src: GUESS (high) */) {
     SKD_FN(1410c1c10);
-    unsigned* tlsSlot = (unsigned*)(((char**)__readgsqword(0x58))[(g_tls_index)] + 0x768);  // src: GUESS (medium)
+    unsigned* tlsSlot = &tls_memContext;  // src: GUESS (medium)
     TagScope tagScope(tlsSlot);  // src: GUESS (low)
     NiExtraData_LinkObject();
     unsigned count = NiStream_GetNumberOfLinkIDs(stream);  // src: GUESS (medium)
@@ -434,8 +419,7 @@ __int64 bhkExtraData::RemoveEntry(__int64 key /* src: GUESS (medium) */) {
 void* bhkExtraData::Create_1410c2280() {
     SKD_FN(1410c2280);
     // per-thread tag slot, set to 0x3E for the duration of this call
-    unsigned* tlsTagSlot = (unsigned*)(*(char**)((char*)__readgsqword(0x58) + (unsigned long long)g_tls_index * 8) + 0x768);  // src: GUESS (medium)
-    TagScope_1410c2280 tagScope(tlsTagSlot, 0x3E);  // src: GUESS (medium)
+    AutoMemContext tagScope(MC_GB_EXTRADATA);  // src: GUESS (medium)
     bhkExtraData* allocation = (bhkExtraData*)MemoryManager::Instance().Allocate(0x30, 0, 0);  // src: GUESS (medium)
     Struct_1410c2280_result* result;  // src: GUESS (medium)
     if (allocation)

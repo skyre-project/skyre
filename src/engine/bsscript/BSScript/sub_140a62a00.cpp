@@ -1,5 +1,6 @@
 // name: SkyrimScript::BindTESSoundToScript  // src: LE_MAP (?BindTESSoundToScript@SkyrimScript@@YAXABV?$BSTSmartPointer@VIVirtualMachine@BSScript@@UBSTSmartPointerIntrusiveRefCount@@@@@Z, matched by unique string "SetInstanceVolume")
 // sub_140a62a00: Sound script natives registrar (Play, PlayAndWait, StopInstance, SetInstanceVolume)
+#include "mem_context.h"
 #include "types/BSScript__IVirtualMachine.h"
 #include "types/MemoryManager.h"
 #include <intrin.h>
@@ -39,7 +40,6 @@ struct Opaque_140a62980_ctx;
 #include "global_names.h"  // global names
 struct BSScript__IVirtualMachine;
 struct MemoryManager;
-extern "C" __declspec(thread) unsigned tls_memContext;
 extern "C" void* BSScript_NF_util_NativeFunctionBase_ctor(void* self, const char* name, const char* cls, unsigned char isStatic, unsigned int np);  // 1414aa0f0
 extern "C" void BSScript_ObjectTypeInfo_dtor(BSScript__ObjectTypeInfo* p);  // 141491e00
 extern "C" void operator_delete_sized(void* p, unsigned long long size);  // 1415a743c
@@ -64,9 +64,8 @@ extern "C" void Papyrus_Sound_SetInstanceVolume(BSScript__Internal__VirtualMachi
 
 extern "C" long long sub_140a62a00(void** registrar /* src: GUESS (medium) (vtable call at +0xC0 registers natives) */) {
     // Save the TLS tag and set our own for the duration of the registration.
-    unsigned* tlsTag = &tls_memContext;  // src: GUESS (medium)
-    unsigned savedTag = *tlsTag;  // src: GUESS (medium)
-    *tlsTag = 0x19;
+    unsigned savedTag = tls_memContext;  // src: GUESS (medium)
+    tls_memContext = MC_VM_GAME;
     if (!GameScript_SoundCallbackMgr_pInstance)
         GameScript_SoundCallbackMgr_pInstance = SkyrimScript_SoundCallbackMgr_ctor(g_SkyrimScript_SoundCallbackMgr);
     {
@@ -75,13 +74,11 @@ extern "C" long long sub_140a62a00(void** registrar /* src: GUESS (medium) (vtab
             BSScript_NF_util_NativeFunctionBase_ctor(nativeFn, str_Play, str_Sound_copy2, 0, 1);
             *(void**)nativeFn = vtbl_1419b14c0;
             nativeFn->callback = (void*)Papyrus_Sound_Play;
-            unsigned prevTag = *tlsTag;  // src: GUESS (low)
-            *tlsTag = 0x14;
+            AutoMemContext tag(MC_VM_SYSTEM);
             unsigned long long typeId = 0;  // src: GUESS (low)
             *(unsigned*)&typeId = 3;
             nativeFn->typeId = typeId;
             ((Struct_140a62a00_unk30*)nativeFn->paramTable)->paramType = *BSScript_TypeTraits_TESObjectREFR_QTypeInfo(&typeId, (BSScript__IVirtualMachine*)*registrar);
-            *tlsTag = prevTag;
         } else {
             nativeFn = 0;
         }
@@ -93,13 +90,13 @@ extern "C" long long sub_140a62a00(void** registrar /* src: GUESS (medium) (vtab
             BSScript_NF_util_NativeFunctionBase_ctor(nativeFn, str_PlayAndWait, str_Sound_copy2, 0, 1);
             *(void**)nativeFn = vtbl_1419b1580;
             nativeFn->callback = (void*)Papyrus_Sound_PlayAndWait;
-            unsigned prevTag = *tlsTag;  // src: GUESS (low)
-            *tlsTag = 0x14;
+            unsigned prevTag = tls_memContext;  // src: GUESS (low)
+            tls_memContext = MC_VM_SYSTEM;
             unsigned long long typeId = 0;  // src: GUESS (low)
             *(unsigned*)&typeId = 5;
             nativeFn->typeId = typeId;
             ((Struct_140a62a00_unk30*)nativeFn->paramTable)->paramType = *BSScript_TypeTraits_TESObjectREFR_QTypeInfo(&typeId, (BSScript__IVirtualMachine*)*registrar);
-            *tlsTag = prevTag;
+            tls_memContext = prevTag;
             *(void**)nativeFn = vtbl_1419b1640;
             {
                 unsigned long long typeId2 = 0;
@@ -118,15 +115,13 @@ extern "C" long long sub_140a62a00(void** registrar /* src: GUESS (medium) (vtab
             BSScript_NF_util_NativeFunctionBase_ctor(nativeFn, str_StopInstance, str_Sound_copy2, 1, 1);
             *(void**)nativeFn = vtbl_1419a1058;
             nativeFn->callback = (void*)Papyrus_Sound_StopInstance;
-            unsigned prevTag = *tlsTag;  // src: GUESS (low)
-            *tlsTag = 0x14;
+            AutoMemContext tag(MC_VM_SYSTEM);
             nativeFn->typeId = 0;
             {
                 unsigned long long typeId = 0;
                 *(unsigned*)&typeId = 3;
                 ((Struct_140a62a00_unk30*)nativeFn->paramTable)->paramType = typeId;
             }  // src: GUESS (low)
-            *tlsTag = prevTag;
         } else {
             nativeFn = 0;
         }
@@ -138,8 +133,7 @@ extern "C" long long sub_140a62a00(void** registrar /* src: GUESS (medium) (vtab
             BSScript_NF_util_NativeFunctionBase_ctor(nativeFn, str_SetInstanceVolume, str_Sound_copy2, 1, 2);
             *(void**)nativeFn = vtbl_1419b1700;
             nativeFn->callback = (void*)Papyrus_Sound_SetInstanceVolume;
-            unsigned prevTag = *tlsTag;  // src: GUESS (low)
-            *tlsTag = 0x14;
+            AutoMemContext tag(MC_VM_SYSTEM);
             nativeFn->typeId = 0;
             {
                 unsigned long long typeId = 0;
@@ -151,12 +145,11 @@ extern "C" long long sub_140a62a00(void** registrar /* src: GUESS (medium) (vtab
                 *(unsigned*)&typeId2 = 4;
                 ((Struct_140a62a00_unk30*)nativeFn->paramTable)->nextParamType = typeId2;
             }  // src: GUESS (low)
-            *tlsTag = prevTag;
         } else {
             nativeFn = 0;
         }
         long long result = ((long long (*)(void*, void*))(*(const BSScript__IVirtualMachine_vtbl**)(*registrar))->BindNativeMethod)(*registrar, nativeFn);  // src: GUESS (medium)
-        *tlsTag = savedTag;
+        tls_memContext = savedTag;
         return result;
     }
 }

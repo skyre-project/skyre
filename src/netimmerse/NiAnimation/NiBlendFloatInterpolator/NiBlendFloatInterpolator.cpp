@@ -1,5 +1,6 @@
 // NiBlendFloatInterpolator: the methods of the class, one per function of the original (docs/code-layout.md).
 // Layout: types/NiBlendFloatInterpolator.h
+#include "mem_context.h"
 #include "types/NiInterpolator.h"
 #include "types/MemoryManager.h"
 #include "types/NiBinaryStream.h"
@@ -36,17 +37,7 @@ static_assert(sizeof(Struct_140f68a10_entry) == 0x20, "Struct_140f68a10_entry la
 extern "C" long long NiBlendInterpolator_CopyMembers(char* self, char* a2, char* a3);  // 140f5b7e0
 extern "C" void** NiBlendInterpolator_ctor_5ccf0(void** self);  // 140f5ccf0
 extern "C" void* vtbl_141a54e08;
-extern "C" __declspec(thread) unsigned tls_memContext;
 namespace {
-struct TagScope {
-    unsigned old;
-    __forceinline TagScope(unsigned tag) : old(tls_memContext) {
-        tls_memContext = tag;
-    }
-    __forceinline ~TagScope() {
-        tls_memContext = old;
-    }
-};
 
 struct NiBlendFloatInterpolator_140f686d0 {
     void* vftable;
@@ -77,7 +68,7 @@ extern "C" void operator_delete_sized(void* p, unsigned int size);  // 1415a743c
 // NiBlendFloatInterpolator::CreateClone
 void* NiBlendFloatInterpolator::CreateClone(char* cloning /* src: GUESS (medium) */) {
     SKD_FN(140f686d0);
-    TagScope scope(0x3F);  // src: GUESS (low) allocation tag for the clone
+    AutoMemContext scope(MC_GB_ANIMATION);  // src: GUESS (low) allocation tag for the clone
     NiBlendFloatInterpolator_140f686d0* clone = new NiBlendFloatInterpolator_140f686d0();  // src: GUESS (high)
     NiBlendInterpolator_CopyMembers((char*)this, (char*)clone, cloning);
     clone->fFloatValue = this->floatValue;  // src: GUESS (confidence: medium) (read off the code: member none)

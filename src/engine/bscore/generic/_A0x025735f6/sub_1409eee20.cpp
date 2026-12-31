@@ -1,5 +1,6 @@
 // name: BSScript::ScriptCache::InsertScriptName  // src: GUESS (confidence: medium) (strips 4-char ".pex" extension, then inserts into a spinlock-guarded BSTScatterTable)
 // sub_1409eee20: strips 4-char extension (.pex) and inserts entry into locked table
+#include "mem_context.h"
 #include "types/Struct_140ec9c20.h"
 #include "types/_A0x025735f6__ScriptFoundCallback.h"
 #include <windows.h>
@@ -9,7 +10,6 @@
 #include "scatter_body.h"  // SCATTER_BODY: the BSTScatterTableBody (+8) of a BSTScatterTable member
 #include "global_names.h"  // global names
 
-extern "C" __declspec(thread) unsigned tls_memContext;
 extern "C" __declspec(thread) int _Init_thread_epoch;
 
 extern "C" long long DAT_1432593c8;
@@ -36,12 +36,6 @@ struct InitGuard {
             crt_Init_thread_footer(g);
         }
     }
-};
-
-struct TagScope {
-    unsigned old;
-    __forceinline TagScope(unsigned tag) : old(tls_memContext) { tls_memContext = tag; }
-    __forceinline ~TagScope() { tls_memContext = old; }
 };
 
 struct SpinLockGuard {
@@ -98,7 +92,7 @@ extern "C" void sub_1409eee20(_A0x025735f6__ScriptFoundCallback* self /* src: GU
         }
         trimmed[newLen] = '\0';
 
-        TagScope tagScope(0x14);  // src: GUESS (medium) TLS alloc tag for this insert
+        AutoMemContext tagScope(MC_VM_SYSTEM);  // src: GUESS (medium) TLS alloc tag for this insert
         SpinLockGuard tableLock((unsigned*)&self->scriptNamesLock);  // src: GUESS (medium) table lock
         TempFixedStr tmpStr(trimmed);  // src: GUESS (medium) temporary fixed string key
         BSTScatterTable_InsertIfAbsent((char*)SCATTER_BODY(&self->scriptNames), &tmpStr.data, &tmpStr.data, &ver);  // BSTScatterTable::InsertIfAbsent

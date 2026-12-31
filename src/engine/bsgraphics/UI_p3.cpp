@@ -1,6 +1,7 @@
 // UI: the methods of the class, one per function of the original (docs/code-layout.md).
 // Layout: types/UI.h
 // Part 3: methods whose helper headers / declarations cannot share a translation unit with UI.cpp.
+#include "mem_context.h"
 #include "types/UI.h"
 #include "types/UIMessageQueue.h"
 #include "types/Struct_1411693c0.h"
@@ -17,7 +18,6 @@ extern "C" UIMessageQueue* DAT_1421a05c0;
 extern "C" InterfaceStrings* DAT_1421a05c8;
 extern "C" volatile unsigned int DAT_14333b050;
 extern "C" volatile long DAT_14333b054;
-extern "C" __declspec(thread) unsigned int tls_memContext;
 namespace {
 
 struct Node {
@@ -25,16 +25,6 @@ struct Node {
     unsigned char prio;
     char pad19[3];
     unsigned int flags;
-};
-
-struct TagScope {
-    unsigned int prev;
-    __forceinline TagScope(unsigned int tag) : prev(tls_memContext) {
-        tls_memContext = tag;
-    }
-    __forceinline ~TagScope() {
-        tls_memContext = prev;
-    }
 };
 
 struct EntryGuard {
@@ -100,7 +90,7 @@ void UI::UpdateFocusedEntry(void* target__p) {
     SKD_FN(14116bbf0);
     Struct_1411693c0* self /* src: GUESS (high) */ = (Struct_1411693c0*)this;
     Node* target /* src: GUESS (medium) */ = (Node*)target__p;
-    TagScope tagScope(0x46);  // src: GUESS (medium) RAII tag for the TLS allocation tag
+    AutoMemContext tagScope(MC_UI_SYSTEM);  // src: GUESS (medium) RAII tag for the TLS allocation tag
 
     EntryGuard entry;  // src: GUESS (medium) current entry lookup result
     BSTCRC32Map_Find(&self->menuMap[0], &g_pInterfaceStrings->cursorMenu, &entry);

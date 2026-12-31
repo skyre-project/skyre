@@ -1,5 +1,6 @@
 // name: TESObjectREFRSync::REFRSyncController::CreateClone  // src: FO4_PDB (TESObjectREFRSync::REFRSyncController::CreateClone, tufill sim 0.70)
 // sub_1403050d0: allocate and register TESObjectREFRSync::REFRSyncController
+#include "mem_context.h"
 #include "types/NiCloningProcess.h"
 #include "types/MemoryManager.h"
 #include "types/NiTimeController.h"
@@ -10,21 +11,11 @@
 struct MemoryManager;
 struct NiTimeController;
 
-extern "C" __declspec(thread) unsigned tls_memContext;
 extern "C" void* vtbl_14182a770[];
 
 extern "C" NiTimeController* NiTimeController_ctor(NiTimeController* self);  // 140ef8230
 
 namespace {
-struct TagScope {
-    unsigned old;
-    __forceinline TagScope(unsigned tag) : old(tls_memContext) {
-        tls_memContext = tag;
-    }
-    __forceinline ~TagScope() {
-        tls_memContext = old;
-    }
-};
 
 #pragma pack(push, 4)  // retail allocates 0x98 with f84 at +0x84; 8-aligned it was 0xa0 and f84/f8c sat 4 bytes high
 struct REFRSyncController {
@@ -59,10 +50,10 @@ struct REFRSyncController {
 }  // namespace
 
 extern "C" REFRSyncController* sub_1403050d0(TESObjectREFRSync__REFRSyncController* source /* src: GUESS (medium) */, NiCloningProcess* arCloneData /* src: FO4_PDB */ /* name src: FO4_PDB */) {
-    TagScope outer(0x3F);
+    AutoMemContext outer(MC_GB_ANIMATION);
     REFRSyncController* ctrl = new REFRSyncController();  // src: GUESS (medium)
     {
-        TagScope inner(0x3F);
+        AutoMemContext inner(MC_GB_ANIMATION);
         // copy helper is NiTimeController::CopyMembers
         source->NiTimeController::CopyMembers((NiTimeController*)ctrl, (clib::BSTScatterTable*)arCloneData);  // src: GUESS (low)
     }

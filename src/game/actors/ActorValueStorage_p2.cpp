@@ -1,6 +1,7 @@
 // ActorValueStorage: the methods of the class, one per function of the original (docs/code-layout.md).
 // Layout: types/ActorValueStorage.h
 // Part 2: methods whose helper headers / declarations cannot share a translation unit with ActorValueStorage.cpp.
+#include "mem_context.h"
 #include "types/ActorValueStorage.h"
 #include "task_msg_ref28_spin_guard.h"
 #include <windows.h>
@@ -83,11 +84,6 @@ struct WriteGuard {
   void* l;
   __forceinline WriteGuard(void* p) : l(p) { BSReadWriteLock_LockForWrite(p); }
   __forceinline ~WriteGuard() { BSReadWriteLock_UnlockForWrite(l); }
-};
-struct TagScope_1406e3120 {
-  unsigned old;
-  __forceinline TagScope_1406e3120(unsigned v) { old = tls_memContext; tls_memContext = v; }
-  __forceinline ~TagScope_1406e3120() { tls_memContext = old; }
 };
 struct SlotSet {
   unsigned char* keys;
@@ -258,7 +254,7 @@ void ActorValueStorage::CopyFourByteArray(void* other__p) {
 // when the length is odd the value array is reallocated one shorter (sub_14010ba30 / MemoryManager free),
 // otherwise compacted in place; the shortened key string is rebuilt in a 256-byte buffer and stored back
 // (sub_140eb1430). Allocations are tagged 0x68 (TLS alloc tag). EH unwind map: lock guard sub_14017b5b0,
-// TagScope sub_140147420.
+// AutoMemContext sub_140147420.
 void ActorValueStorage::RemoveValue(char id /* src: GUESS (medium) */) {
     SKD_FN(1406e3120);
   unsigned char slotKey = id + 1;  // src: GUESS (high) stored id+1 per header comment
@@ -266,7 +262,7 @@ void ActorValueStorage::RemoveValue(char id /* src: GUESS (medium) */) {
   unsigned char* keyPos = ((SlotSet*)this)->keys;  // src: GUESS (high) linear scan of sorted keys
   while (*keyPos < slotKey && *keyPos) ++keyPos;
   if (*keyPos == slotKey) {
-    TagScope_1406e3120 tagScope(0x68);  // src: GUESS (low)
+    AutoMemContext tagScope(MC_GAME_ACTOR);  // src: GUESS (low)
     unsigned long long removeIdx = keyPos - ((SlotSet*)this)->keys;  // src: GUESS (high) index of key being removed
     unsigned count = ((unsigned (*)(void*))BSFixedString_length)(((SlotSet*)this));  // src: GUESS (medium) length of key string
     if (count & 1) {
@@ -314,8 +310,7 @@ char* ActorValueStorage::FindOrInsertValueRecord(char byteArg /* src: GUESS (med
   }
   unsigned long long insertPos = scan - keyBase;  // src: GUESS (medium)
   if (cur != sortKey) {
-    unsigned savedTag = tls_memContext;  // src: GUESS (medium)
-    tls_memContext = 0x68;
+    AutoMemContext tag(MC_GAME_ACTOR);
     unsigned count = BSFixedString_length(keyStrField);  // src: GUESS (medium) current key length
     Rec* recArr;  // src: GUESS (medium)
     if (count & 1) {
@@ -367,7 +362,6 @@ char* ActorValueStorage::FindOrInsertValueRecord(char byteArg /* src: GUESS (med
     for (u64 q = insertPos + 1; q < newKeyLen; ++q) keyBuf[q] = (*keyStrField)[q - 1];  // src: GUESS (low) suffix copy index
     keyBuf[newKeyLen] = 0;
     BSFixedStringCS_Set(keyStrField, keyBuf, 0);
-    tls_memContext = savedTag;
   }
   char* result = (char*)&(*recsField)[insertPos];  // src: GUESS (medium) record for the inserted key
   BSReadWriteLock_UnlockForWrite(AVLock);
@@ -394,8 +388,7 @@ void ActorValueStorage::RemoveSortedByteKeyEntry(char keyByte /* src: GUESS (med
     } while (c < key && c != 0);
   }
   if (c == key) {
-    unsigned oldTag = tls_memContext;  // src: GUESS (medium) (saved TLS tag, restored at end)
-    tls_memContext = 0x68;
+    AutoMemContext tag(MC_GAME_ACTOR);
     unsigned long long pos = p - (unsigned char*)*keyField;  // src: GUESS (medium) (index of erased key)
     unsigned n = BSFixedString_length(keyField);  // src: GUESS (medium) (record/key count)
     unsigned last = n - 1;  // src: GUESS (medium) (new length minus one, NUL index)
@@ -443,7 +436,6 @@ void ActorValueStorage::RemoveSortedByteKeyEntry(char keyByte /* src: GUESS (med
     for (u64 q = pos + 1; q < n; ++q) tmp[q - 1] = (((char*)*keyField))[q];  // src: GUESS (low) (copy index)
     tmp[last] = 0;
     BSFixedStringCS_Set(keyField, tmp, 0);
-    tls_memContext = oldTag;
   }
   BSReadWriteLock_UnlockForWrite(AVLock);
 }

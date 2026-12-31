@@ -1,6 +1,7 @@
 // BSResource__ArchiveStream: the methods of the class, one per function of the original (docs/code-layout.md).
 // Layout: types/BSResource__ArchiveStream.h
 // Part 3: methods whose helper headers / declarations cannot share a translation unit with BSResource__ArchiveStream.cpp.
+#include "mem_context.h"
 #include "polymorphic_object.h"
 #include "types/BSResource__ArchiveStream.h"
 #include "archive_stream_block_ref.h"
@@ -8,14 +9,6 @@ extern "C" int sub_140ecbb20(void*, void*);
 extern "C" void* BSResource_AsyncArchiveStream_ctor(void*, void*, unsigned int, int, void*);  // 140ec9b20
 extern "C" void* BSTSmartPointer_BSResource_Stream_assign_ca3f0(void*, void*);  // 140eca3f0
 namespace {
-struct TagScope {
-    unsigned old;
-    TagScope(unsigned v) {
-        old = tls_memContext;
-        tls_memContext = v;
-    }
-    ~TagScope() { tls_memContext = old; }
-};
 struct RCObj {
     void** vt;
     char pad[8];
@@ -61,7 +54,7 @@ unsigned BSResource__ArchiveStream::CreateBlockStream(void* out /* src: GUESS (m
     h.p = 0;
     unsigned err = sub_140ecbb20(this->source, &h.p);  // src: GUESS (high) status
     if (!err) {
-        TagScope ts(8);  // src: GUESS (high) allocation tag scope
+        AutoMemContext ts(MC_FILE_SYSTEM);  // src: GUESS (high) allocation tag scope
         Obj* o = new Obj(&h.p, this);  // src: GUESS (medium) new sub-object
         BSTSmartPointer_BSResource_Stream_assign_ca3f0(out, o);
     }

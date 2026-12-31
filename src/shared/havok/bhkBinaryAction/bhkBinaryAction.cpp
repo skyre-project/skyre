@@ -1,5 +1,6 @@
 // bhkBinaryAction: the methods of the class, one per function of the original (docs/code-layout.md).
 // Layout: types/bhkBinaryAction.h
+#include "mem_context.h"
 #include "types/_nested.h"
 #include "types/bhkBinaryAction.h"
 #include "types/NiStream.h"
@@ -177,34 +178,10 @@ extern "C" char DAT_141a90450[];
 extern "C" int DAT_14333ace0;
 extern "C" void BSCRC32_CRC_8Bytes(unsigned* out, unsigned long long key);  // 140ce25f0
 extern "C" long long bhkSerializable_CopyMembers(bhkSerializable* serializable /* src: GUESS (medium) */, bhkSerializable* ctx /* src: GUESS (low) */, void* map /* src: GUESS (low) */);  // 141082860
-extern "C" __declspec(thread) unsigned tls_memContext;
 extern "C" bool bhkAction_MoveToWorld(bhkSerializable* actionObj /* src: GUESS (low) */, bhkWorld* target /* src: GUESS (low) */);  // 1410931e0
-namespace {
-struct TagScope {
-    unsigned old;
-    __forceinline TagScope(unsigned tag /* src: GUESS (medium) */) : old(tls_memContext) {
-        tls_memContext = tag;
-    }
-    __forceinline ~TagScope() {
-        tls_memContext = old;
-    }
-};
-}
 extern "C" bool bhkAction_RemoveFromCurrentWorld(bhkAction* self);  // 1410932b0
 extern "C" __int64 bhkWorld_GetFixedhkpRigidBody(bhkSerializable* self);  // 14104b6d0
 extern "C" void hkpBinaryAction_setEntityB(char* self, char* entity);  // 140c2e480
-namespace {
-struct TagScope_1410edd40 {
-    unsigned old;
-    __forceinline TagScope_1410edd40(unsigned tag) : old(tls_memContext) {
-        tls_memContext = tag;
-    }
-    __forceinline ~TagScope_1410edd40() {
-        tls_memContext = old;
-    }
-};
-}
-
 // sub_1410bd120  name: bhkBinaryAction::~bhkBinaryAction  // src: FNV_XBOX_PDB (vtable slot 0x0 of bhkBinaryAction, by order between named slots)
 // sub_1410bd120: calls sub_1410eda80(a1); if (deleteFlags & 1) sub_1415a743c(a1, 0x20); returns a1.
 bhkBinaryAction* bhkBinaryAction::DeletingDtor_1410bd120(unsigned int deleteFlags /* src: GUESS (high) */) {
@@ -384,7 +361,7 @@ LABEL_13:
 // sub_1410edc80: checks inner collision/world state and delegates to sub_1410931e0 or vfunc +0x150
 unsigned int bhkBinaryAction::UpdateWorldMembership(bhkWorld* target /* src: GUESS (low) */) {
     SKD_FN(1410edc80);
-    TagScope scope(0x31);  // src: GUESS (low) (RAII tag restore for the body)
+    AutoMemContext scope(MC_HAVOK_ACTION);  // src: GUESS (low) (RAII tag restore for the body)
     bool res = false;  // src: GUESS (medium) (set only by the MoveToWorld delegation)
     hkReferencedObject* refObj = this->referencedObject;  // src: GUESS (medium) (object held in this->referencedObject)
     if (refObj) {
@@ -410,7 +387,7 @@ unsigned int bhkBinaryAction::UpdateWorldMembership(bhkWorld* target /* src: GUE
 // sub_1410edd40: detaches/updates world reference on a1[2] via sub_1410932b0 and sub_140c2e480
 unsigned int bhkBinaryAction::RemoveFromWorld() {
     SKD_FN(1410edd40);
-    TagScope_1410edd40 scope(0x31);
+    AutoMemContext scope(MC_HAVOK_ACTION);
     bool res = false;  // src: GUESS (medium)
     hkpWorld* world = this->GetWorld1();  // src: GUESS (medium)
     __int64 refField38 = 0;  // src: GUESS (low)

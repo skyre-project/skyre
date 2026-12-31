@@ -1,17 +1,12 @@
 // mem_tag_aligned_stl_free.h -- helpers shared by the swarm-h8 reconstructions.
 #pragma once
+#include "mem_context.h"
 #include "types/MemoryManager.h"
 #include <stddef.h>
 
 // Per-thread "allocation tag" dword (retail: module .tls secrel 0x768).
-extern "C" __declspec(thread) unsigned tls_memContext;
 
 // Scope guard: save the tag, set a new value, restore on exit (gives the -2 EH frame).
-struct TagScope {
-    unsigned saved;
-    __forceinline explicit TagScope(unsigned v) { saved = tls_memContext; tls_memContext = v; }
-    __forceinline ~TagScope() { tls_memContext = saved; }
-};
 
 // MemoryManager singleton (lazy once-init) + Allocate(size, align, aligned).
 

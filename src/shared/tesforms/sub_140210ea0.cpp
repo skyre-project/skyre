@@ -2,6 +2,7 @@
 // sub_140210ea0: a plugin file whose texts are translated: reads the texts of one kind (`extension`: .strings, .dlstrings, .ilstrings) in the game's
 // language into the one tree that has them all, when they are needed first. Gives the number of the file, under which the tree has its texts.
 // locals: src: GUESS (confidence: high) (named from their use)
+#include "mem_context.h"
 #include <intrin.h>
 #include "lstr1_common.h"
 #include "types/MemoryManager.h"
@@ -43,12 +44,6 @@ extern "C" const char* DAT_142079538;  // the folder
 extern "C" const char* DAT_1420779f0;  // lpDefault
 
 namespace {
-
-struct MemoryTag {
-    unsigned old;
-    __forceinline explicit MemoryTag(unsigned tag) : old(tls_memContext) { tls_memContext = tag; }
-    __forceinline ~MemoryTag() { tls_memContext = old; }
-};
 
 __forceinline void* Allocate(size_t size) {
     return MemoryManager::Instance().Allocate(size, 0, false);
@@ -206,7 +201,7 @@ extern "C" unsigned sub_140210ea0(char** fileName /* src: GUESS (high) */, const
     int number = g_PersistentStringInfo_ctor_int++;
     BSTHashMap_Insert_0e3d0(g_PersistentStringInfo_ctor_data, fileName, &number);
 
-    MemoryTag tag(0xA);
+    AutoMemContext tag(MC_FILE_BUFFER);
     const char* name = *fileName;
     const char* const language = sLanguage_General;
     char bareName[272];

@@ -1,5 +1,6 @@
 // BGSStoryManager: the methods of the class, one per function of the original (docs/code-layout.md).
 // Layout: types/BGSStoryManager.h
+#include "mem_context.h"
 #include "polymorphic_object.h"
 #include "types/Struct_140ff9de0.h"
 #include "types/BGSStoryManagerQuestFinder.h"
@@ -27,7 +28,6 @@ struct Struct_140533f40_self {
 };
 static_assert(sizeof(Struct_140533f40_self) == 0x28, "Struct_140533f40_self layout");
 }
-extern "C" __declspec(thread) unsigned tls_memContext;
 extern "C" char* BSTArrayBase_ctor(void* a /* src: GUESS (low) */);  // 140ce0970
 extern "C" char* BSTArrayHeapAllocator_ctor(void* a /* src: GUESS (low) */);  // 140ce0cb0
 extern "C" char* DAT_1421a3700;
@@ -66,8 +66,7 @@ BGSStoryManager* BGSStoryManager::BGSStoryEventManager_140533f40() {
     this->nextQueryID = 1;
     this->log = nullptr;
 
-    unsigned oldTag = tls_memContext;  // src: GUESS (high)
-    tls_memContext = 0x5a;
+    AutoMemContext tag(MC_GAME_MISC);
     BGSStoryManagerQuestFinder* finder = (BGSStoryManagerQuestFinder*)MemoryManager::Instance().Allocate(0xc0, 0, false);  // src: GUESS (medium)
     if (finder) {
         *(void**)finder = vtbl_1418e7528;
@@ -94,7 +93,6 @@ BGSStoryManager* BGSStoryManager::BGSStoryEventManager_140533f40() {
         finder = 0;
     }
     this->visitor = finder;
-    tls_memContext = oldTag;
     return (BGSStoryManager*)self;  // src: GUESS (low)
 }
 

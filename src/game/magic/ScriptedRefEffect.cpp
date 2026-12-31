@@ -1,12 +1,13 @@
 // ScriptedRefEffect: the methods of the class, one per function of the original (docs/code-layout.md).
 // Layout: types/ScriptedRefEffect.h
+#include "mem_context.h"
+#include "mem_context.h"
 #include "types/ActiveEffect.h"
 #include "types/ScriptedRefEffect.h"
 #include "types/NiRefObject.h"
 #include "types/TESObjectREFR.h"
 #include "types/Actor.h"
 #include <intrin.h>
-#include "tls_block.h"  // ModuleTlsBlock: typing view of the module TLS block
 #include "types/Effect.h"
 #include "types/MemoryManager.h"
 #include "types/MagicItem.h"
@@ -96,15 +97,6 @@ extern "C" char DAT_1418fab20[];
 struct MemoryManager;
 extern "C" long long EffectItem_GetScript(long long);  // 140148a20
 // 140148a20
-namespace {
-struct TagScope {
-    volatile int* slot;
-    int old;
-    TagScope(volatile int* s, int v) : slot(s), old(*s) { *s = v; }
-    ~TagScope() { *slot = old; }
-};
-}
-
 // sub_1405dd710  name: ScriptedRefEffect::~ScriptedRefEffect  // src: COMMONLIB (vtable slot 0x13: virtual ~ScriptedRefEffect())
 ScriptedRefEffect* ScriptedRefEffect::DeletingDtor(unsigned int freeMemory /* src: GUESS (medium) */) {
     SKD_FN(1405dd710);
@@ -181,9 +173,7 @@ bool ScriptedRefEffect::CheckTarget(void* self__p) {
 // static
 ScriptedRefEffect* ScriptedRefEffect::Instantiate_1405dddc0(TESObjectREFR* initArg /* src: GUESS (low) */, MagicItem* owner /* src: GUESS (low) */, Effect* extra /* src: GUESS (low) */) {
     SKD_FN(1405dddc0);
-    ModuleTlsBlock** threadLocals = (ModuleTlsBlock**)__readgsqword(0x58);  // src: GUESS (medium)
-    volatile int* tagSlot = (volatile int*)&threadLocals[g_tls_index]->memContext;  // src: GUESS (medium)
-    TagScope tagScope(tagSlot, 0x5F);  // src: GUESS (medium)
+    AutoMemContext tagScope(MC_GAME_EFFECTS);  // src: GUESS (medium)
     ScriptEffect* effect = (ScriptedRefEffect*)MemoryManager::Instance().Allocate(0xA0, 0, false);  // src: GUESS (medium)
     if (effect) {
         effect->ActiveEffect::Construct(initArg, owner, extra);  // base ctor (src: GUESS (low))

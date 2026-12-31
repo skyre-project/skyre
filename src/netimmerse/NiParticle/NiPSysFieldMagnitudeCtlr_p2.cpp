@@ -1,7 +1,7 @@
 // NiPSysFieldMagnitudeCtlr: the methods of the class, one per function of the original (docs/code-layout.md).
 // Layout: types/NiPSysFieldMagnitudeCtlr.h
 // Part 2: methods whose helper headers / declarations cannot share a translation unit with NiPSysFieldMagnitudeCtlr.cpp.
-#include "tls_block.h"  // ModuleTlsBlock: typing view of the module TLS block
+#include "mem_context.h"
 #include "types/NiPSysFieldMagnitudeCtlr.h"
 #include "types/MemoryManager.h"
 #include <windows.h>
@@ -28,9 +28,8 @@ struct TagScope {
 NiPSysFieldMagnitudeCtlr* NiPSysFieldMagnitudeCtlr::CreateInstance() {
     SKD_FN(140fafee0);
     // per-thread block indexed by DAT_14369a278
-    ModuleTlsBlock* tlsBlock = (ModuleTlsBlock*)((char**)__readgsqword(0x58))[g_tls_index];  // src: GUESS (medium)
     // tag the thread-local slot for the duration of the allocation
-    TagScope tagGuard((unsigned*)&tlsBlock->memContext);  // src: GUESS (medium)
+    TagScope tagGuard((unsigned*)&tls_memContext);  // src: GUESS (medium)
     void** obj = (void**)MemoryManager::Instance().Allocate(0x60, 0, 0);  // src: GUESS (medium)
     if (obj) {
         NiPSysModifierFloatCtlr_ctor((NiPSysModifierFloatCtlr*)obj);  // src: GUESS (low)

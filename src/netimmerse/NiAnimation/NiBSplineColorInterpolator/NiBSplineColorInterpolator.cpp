@@ -1,5 +1,6 @@
 // NiBSplineColorInterpolator: the methods of the class, one per function of the original (docs/code-layout.md).
 // Layout: types/NiBSplineColorInterpolator.h
+#include "mem_context.h"
 #include "types/MemoryManager.h"
 #include <intrin.h>
 #include <stdint.h>
@@ -22,20 +23,10 @@ struct Struct_140f77e20_clone {
 };
 static_assert(sizeof(Struct_140f77e20_clone) == 0x34, "Struct_140f77e20_clone layout");
 }
-extern "C" __declspec(thread) unsigned tls_memContext;
 extern "C" char vtbl_141a57880[];
 extern "C" void* NiBSplineInterpolator_CopyMembers(char* self, char* a2, void* kCloning);  // 140f97450
 extern "C" void* NiBSplineInterpolator_ctor(void* self, void* a2, void* a3);  // 140f97aa0
 namespace {
-struct TagScope {
-    unsigned old;
-    __forceinline TagScope(unsigned tag) : old(tls_memContext) {
-        tls_memContext = tag;
-    }
-    __forceinline ~TagScope() {
-        tls_memContext = old;
-    }
-};
 
 struct NiBSplineColorInterpolator_140f77e20 {
     void* vftable;
@@ -66,13 +57,6 @@ extern "C" void NiBSplineData_GetValueDegree3(void* input /* src: GUESS (low) */
 extern "C" void operator_delete_sized(void* block, unsigned int size);  // 1415a743c
 struct MemoryManager;
 // 140cde250
-namespace {
-struct TagScope_140f780d0 {
-    unsigned old;
-    TagScope_140f780d0(unsigned tag /* src: GUESS (medium) */) : old(tls_memContext) { tls_memContext = tag; }
-    ~TagScope_140f780d0() { tls_memContext = old; }
-};
-}
 // sub_140f78350: the number of values per control point of a channel: 4 (a colour) for channel 0, which is the only one.
 // Virtual (slot 59 of NiBSplineColorInterpolator and NiBSplineCompColorInterpolator); reached only through the vtable, from the B-spline animation code.
 struct NiBSplineColorInterpolator;
@@ -92,7 +76,7 @@ const unsigned int kCubic = 3;
 // sub_140f77e20: clones a NiBSplineColorInterpolator instance.
 NiObject* NiBSplineColorInterpolator::CreateClone(void* cloning /* src: GUESS (medium) */) {
     SKD_FN(140f77e20);
-    TagScope scope(0x3F);
+    AutoMemContext scope(MC_GB_ANIMATION);
     NiBSplineColorInterpolator_140f77e20* clone = new NiBSplineColorInterpolator_140f77e20();  // src: GUESS (medium)
     NiBSplineInterpolator_CopyMembers((char*)this, (char*)clone, cloning);
     // copy the 16-byte block at +0x30 of the source into the clone
@@ -229,7 +213,7 @@ NiBSplineColorInterpolator* NiBSplineColorInterpolator::DeletingDtor(unsigned in
 NiBSplineColorInterpolator* NiBSplineColorInterpolator::CreateObject() {
     SKD_FN(140f780d0);
     try {
-        TagScope_140f780d0 scope(0x3f);
+        AutoMemContext scope(MC_GB_ANIMATION);
         NiBSplineColorInterpolator* interp = (NiBSplineColorInterpolator*)MemoryManager::Instance().Allocate(0x48, 0, false);  // src: GUESS (high) (allocation result is the new object)
         if (interp) {
             interp->Construct_140f97aa0(0, 0);  // src: GUESS (low)

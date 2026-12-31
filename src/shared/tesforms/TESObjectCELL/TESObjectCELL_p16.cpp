@@ -1,5 +1,6 @@
 // TESObjectCELL: the methods of the class, one per function of the original (docs/code-layout.md).
 // Layout: types/TESObjectCELL.h
+#include "mem_context.h"
 #include "tls_block.h"  // ModuleTlsBlock: typing view of the module TLS block
 #include "types/BSHandleRefObject.h"
 #include "types/LOADED_CELL_DATA.h"
@@ -96,13 +97,6 @@ struct Slot {
 };
 }
 extern "C" long long sub_1402ce040(long long owner, long long outArr);
-namespace {
-struct TagScope_1402c1720 {
-    unsigned old;
-    __forceinline TagScope_1402c1720(unsigned tag) : old(tls_memContext) { tls_memContext = tag; }
-    __forceinline ~TagScope_1402c1720() { tls_memContext = old; }
-};
-}
 extern "C" void ForEachReferenceInRadius(void* obj, void* args);  // 1402cee30
 extern "C" unsigned DAT_14369a278;
 namespace {
@@ -284,7 +278,7 @@ void TESObjectCELL::ProcessCellReferences() {
 unsigned TESObjectCELL::sub_1402c1720(long long arg /* src: GUESS (low) */) {
     SKD_FN(1402c1720);
     unsigned saved = tls_memContext;  // src: GUESS (medium) (alloc tag to restore on exit)
-    TagScope_1402c1720 guard(0x63);  // src: GUESS (medium) (sets alloc tag for the locked section)
+    AutoMemContext guard(MC_GAME_MAP);  // src: GUESS (medium) (sets alloc tag for the locked section)
     volatile long* recLock = (volatile long*)&this->spinLock;  // src: GUESS (medium) (recursive lock word: owner id, count)
     BSRecursiveLock_Lock((unsigned*)recLock, 0);
     long long captured = arg;  // src: GUESS (low) (closure capture copy)

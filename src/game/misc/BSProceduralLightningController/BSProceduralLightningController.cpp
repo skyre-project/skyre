@@ -1,5 +1,6 @@
 // BSProceduralLightningController: the methods of the class, one per function of the original (docs/code-layout.md).
 // Layout: types/BSProceduralLightningController.h
+#include "mem_context.h"
 #include "types/NiInterpController.h"
 #include "types/NiAVObject.h"
 #include "polymorphic_object.h"
@@ -210,7 +211,6 @@ struct SelfGuard {
     __forceinline ~SelfGuard() { _ReadWriteBarrier(); }
 };
 }
-extern "C" __declspec(thread) unsigned tls_memContext;
 extern "C" float DAT_141a53190;
 extern "C" char DAT_142079518[];
 extern "C" char DAT_142079514[];
@@ -382,7 +382,7 @@ NiObject* BSProceduralLightningController::CreateClone(void* cloning__p /* src: 
     SKD_FN(140ffc5e0);
     Opaque_140ffc5e0_cloning* cloning = (Opaque_140ffc5e0_cloning*)cloning__p;
     // per-thread tag slot at TLS+0x768, restored on scope exit
-    unsigned* tlsTag = (unsigned*)(*(char**)(__readgsqword(0x58) + (unsigned long long)g_tls_index * 8) + 0x768);  // src: GUESS (medium)
+    unsigned* tlsTag = &tls_memContext;  // src: GUESS (medium)
     TagScope tagScope(tlsTag);  // src: GUESS (low)
     BSProceduralLightningController* block = (BSProceduralLightningController*)MemoryManager::Instance().Allocate(0x190ULL, 0, false);  // src: GUESS (medium)
     uint16_t slot = 0;  // src: GUESS (high)
@@ -573,12 +573,6 @@ void BSProceduralLightningController::Destruct_140ffcd80() {
 }
 
 namespace lightning {
-
-struct MemoryTag {
-    const unsigned old;
-    __forceinline explicit MemoryTag(unsigned tag) : old(tls_memContext) { tls_memContext = tag; }
-    __forceinline ~MemoryTag() { tls_memContext = old; }
-};
 
 // The members after the event source; src: FO4_PDB (the names: BSProceduralLightningController, BSProceduralGeometry::Lightning)
 enum { kGeneration = 0,
@@ -816,7 +810,7 @@ __forceinline void AddTasklet(Members& members) {
 void BSProceduralLightningController::Update(float* time) {
     SKD_FN(140ffcec0);
     using namespace lightning;
-    const MemoryTag tag(0x5F);
+    const AutoMemContext tag(MC_GAME_EFFECTS);
     NiNode* parent;
     if (!HasToUpdate(this, *time, parent) || !parent) return;
 

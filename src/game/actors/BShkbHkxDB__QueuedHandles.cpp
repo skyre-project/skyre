@@ -1,5 +1,6 @@
 // BShkbHkxDB__QueuedHandles: the methods of the class, one per function of the original (docs/code-layout.md).
 // Layout: types/BShkbHkxDB__QueuedHandles.h
+#include "mem_context.h"
 #include "types/BSQueuedResourceCollection.h"
 #include "types/BShkbHkxDB__QueuedHandles.h"
 #include <intrin.h>
@@ -25,7 +26,6 @@ static_assert(sizeof(Struct_140bc5630_resMgr) == 0x22C, "Struct_140bc5630_resMgr
 }
 // Opaque_140bc5630_req: an object the code only passes on; src: SHAPE (class not known)
 struct Opaque_140bc5630_req;
-extern "C" __declspec(thread) unsigned tls_memContext;
 extern "C" char* DAT_1432045f0;
 extern "C" void (*DAT_142079500)();
 extern "C" void BSFixedString_Release(void* str);  // 140eb1100
@@ -35,11 +35,6 @@ extern "C" unsigned int BSResource_EntryDB_BShkbHkxDB_DBTraits_RequestEntry(void
 extern "C" void BSQueuedResourceCollection_Add(BSQueuedResourceCollection* self, void* refHandle, bool bumpCounter, void* strSrc);  // 140bc7470
 extern "C" void BSResource_DecRefAndRelease(void* a1);  // 140bc8780
 namespace {
-struct TagScope {
-    unsigned old;
-    TagScope() : old(tls_memContext) { tls_memContext = 0x3a; }
-    ~TagScope() { tls_memContext = old; }
-};
 struct Opts {
     long long q;
     char b0, b1, b2;
@@ -54,7 +49,7 @@ struct Opts {
 // The thread's alloc tag (+0x768) is 0x3a for the duration and restored on every exit.
 void BShkbHkxDB__QueuedHandles::LoadAnimEventResource(unsigned* resId /* src: GUESS (medium) */, bool create /* src: GUESS (medium) */, char flag0 /* src: GUESS (low) */, char flag1 /* src: GUESS (low) */) {
     SKD_FN(140bc5630);
-    TagScope tag;
+    AutoMemContext tag(MC_HAVOK_BEHAVIOR);
     Struct_140bc6940* outHandle = 0;  // src: GUESS (medium) -- refcounted load handle
     Struct_140bc6940* held = 0;  // src: GUESS (medium) -- handle kept for release
     Opts opts;  // src: GUESS (low) -- load options block

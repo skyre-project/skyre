@@ -1,6 +1,8 @@
 // HUDMenu: the methods of the class, one per function of the original (docs/code-layout.md).
 // Layout: types/HUDMenu.h
 // Part 2: methods whose helper headers / declarations cannot share a translation unit with HUDMenu.cpp.
+#include "mem_context.h"
+#include "mem_context.h"
 #include "types/CompassMarkers.h"
 #include "types/NiRefObject.h"
 #include "types/HUDObject.h"
@@ -217,7 +219,6 @@ extern char DAT_1421a4280[];  // handle table, 16-byte entries
 extern char DAT_143245338[];  // pointer holder
 extern char DAT_143257c6c[];  // dword
 extern char DAT_14331c458[];  // NiPoint3
-extern "C" __declspec(thread) unsigned tls_memContext;
 }
 namespace {
 
@@ -269,9 +270,9 @@ struct BSStr;
 extern "C" int DAT_14369a278;
 namespace {
 struct TagScope {
-    int* p;
-    int old;
-    TagScope(int* q) : p(q), old(*q) { *q = 0x46; }
+    unsigned* p;
+    unsigned old;
+    TagScope(unsigned* q) : p(q), old(*q) { *q = 0x46; }
     ~TagScope() { *p = old; }
 };
 }
@@ -646,8 +647,7 @@ unsigned HUDMenu::ProcessMessage_140933180(UIMessage* msg) {
             arrDtor(a, 2);
         }
         {
-            unsigned saved = tls_memContext;  // rbp+0x578
-            tls_memContext = 0x46;
+            AutoMemContext tag(MC_UI_SYSTEM);
             IUIMessageData* m = g_pUIMessageQueue->CreateUIMessageData((void**)(*(char**)g_pInterfaceStrings + 0x10));
             if (m) {
                 ((Struct_140933180_x_2*)m)->unk40 = 0;
@@ -655,7 +655,6 @@ unsigned HUDMenu::ProcessMessage_140933180(UIMessage* msg) {
                 ((Struct_140933180_x_2*)m)->messageType = 0x18;
                 g_pUIMessageQueue->AddMessage(*(char**)g_pInterfaceStrings + 0xa0, 0, m);
             }
-            tls_memContext = saved;
         }
         GFxValue sub[1];  // rbp+0x100
         arrCtor(sub, 1);
@@ -772,9 +771,7 @@ forward:
 // static
 long long HUDMenu::ShowAutoLoadDoorText(bool show /* src: GUESS (high) */, const char* name /* src: GUESS (high) */) {
     SKD_FN(1409350b0);
-    unsigned* tag = &tls_memContext;  // src: GUESS (medium) (TLS slot holding the current alloc tag)
-    unsigned saved = *tag;  // src: GUESS (medium) (old tag, restored on exit)
-    *tag = 0x46;
+    AutoMemContext tag(MC_UI_SYSTEM);
     long long result = (long long)(*(UIMessageQueue**)&g_pUIMessageQueue)->CreateUIMessageData((void**)(&(*(InterfaceStrings**)&g_pInterfaceStrings)->hudData));  // src: GUESS (medium) (queued result)
     HUDData* msg = (HUDData*)result;  // src: GUESS (medium) (new message data)
     if (msg) {
@@ -794,7 +791,6 @@ long long HUDMenu::ShowAutoLoadDoorText(bool show /* src: GUESS (high) */, const
         msg->type = 4;  // kind 4 (type field is a TEnumSet; written as plain int)
         result = UIMessageQueue_AddMessage((*(UIMessageQueue**)&g_pUIMessageQueue), &(*(InterfaceStrings**)&g_pInterfaceStrings)->hudMenu, 0, msg);
     }
-    *tag = saved;
     return result;
 }
 
@@ -803,8 +799,7 @@ long long HUDMenu::ShowAutoLoadDoorText(bool show /* src: GUESS (high) */, const
 // static
 HUDData* HUDMenu::PrepHudForHide() {
     SKD_FN(140935550);
-    char* tlsBase = ((char**)__readgsqword(0x58))[g_tls_index];  // src: GUESS (medium) (TLS block base from gs:[0x58])
-    int* tagSlot = (int*)(tlsBase + 0x768);  // src: GUESS (medium) (TLS tag word pointer)
+    unsigned* tagSlot = &tls_memContext;  // src: GUESS (medium) (TLS tag word pointer)
     TagScope guard(tagSlot);  // src: GUESS (high) (RAII restore of tag word)
     HUDData* result = (*(UIMessageQueue**)&g_pUIMessageQueue)->CreateUIMessageData((void**)(&(*(InterfaceStrings**)&g_pInterfaceStrings)->hudData));  // src: GUESS (medium) (allocated message object)
     if (result) {
@@ -812,7 +807,7 @@ HUDData* HUDMenu::PrepHudForHide() {
         (*(UIMessageQueue**)&g_pUIMessageQueue)->AddMessage(&(*(InterfaceStrings**)&g_pInterfaceStrings)->hudMenu, 0, result);
         int savedTag = *tagSlot;  // src: GUESS (medium) (value read back from the tag word)
         (void)savedTag;
-        *tagSlot = 0x46;
+        *tagSlot = MC_UI_SYSTEM;
         HUDData* hudData = (*(UIMessageQueue**)&g_pUIMessageQueue)->CreateUIMessageData((void**)(&(*(InterfaceStrings**)&g_pInterfaceStrings)->hudData));  // src: GUESS (medium) (second allocated HUD message object)
         result = hudData;
         if (hudData) {

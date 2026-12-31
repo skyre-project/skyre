@@ -1,10 +1,11 @@
 // SkyrimScript__PathingCallbackMgr: the methods of the class, one per function of the original (docs/code-layout.md).
 // Layout: types/SkyrimScript__PathingCallbackMgr.h
+#include "mem_context.h"
+#include "mem_context.h"
 #include "types/SkyrimScript__PathingCallbackMgr.h"
 #include "ref_release.h"
 #include "types/BSPathEventManager.h"
 #include "polymorphic_object.h"
-#include "tls_block.h"  // ModuleTlsBlock: typing view of the module TLS block
 #include "types/BSScript__Internal__VirtualMachine.h"
 #include <windows.h>
 #include <intrin.h>
@@ -96,7 +97,6 @@ struct Variant {
     uint64_t value;
 };
 }
-extern "C" __declspec(thread) unsigned tls_memContext;
 extern "C" void BSCRC32_CRC_4Bytes(void* out, unsigned long long key);  // 140ce2570
 extern "C" void BSScript_Variable_Cleanup(void* v);  // 141491a00
 // 141491a00
@@ -284,10 +284,7 @@ unsigned char SkyrimScript__PathingCallbackMgr::AddLatent(int recordId /* src: G
     BSAutoLock_BSSpinLock_ctor(&guard, &this->callbacksLock);
     unsigned char result = 0;  // src: GUESS (medium)
     if (owner) {
-        ModuleTlsBlock** tlsBlock = (ModuleTlsBlock**)__readgsqword(0x58);  // src: GUESS (medium) TLS block
-        int* tlsScope = (int*)&tlsBlock[g_tls_index]->memContext;  // src: GUESS (medium) per-thread tag slot
-        int savedTag = *tlsScope;  // src: GUESS (medium)
-        *tlsScope = 0x14;
+        AutoMemContext tag(MC_VM_SYSTEM);
         // splitlocal_fix: retail stack record rsp+0x30..0x40 {v12 +0x0, v13 +0x8} as ONE object (were separate locals)
         alignas(16) unsigned char slf_v12[0x0 + 0x10];
         using slf_v12_t0 = int;
@@ -303,7 +300,6 @@ unsigned char SkyrimScript__PathingCallbackMgr::AddLatent(int recordId /* src: G
         result = BSTScatterTable_SetAt_c2810(&this->callbacks[0], &recordIdCopy, &argValue, &resultFlag);
         if (argObj && _InterlockedExchangeAdd((volatile long*)((Struct_1409c1d40_argObj*)argObj)->refCount, -1) == 1)
             ((PolymorphicObject*)argObj)->DeletingDtor(1);
-        *tlsScope = savedTag;
     }
     return result;
 }
@@ -414,9 +410,8 @@ BSEventNotifyControl SkyrimScript__PathingCallbackMgr::ProcessEvent_1409c2260(vo
                 (*(void(__fastcall**)(RefObj*, uint32_t, Variant*))(heldObj.p->vtbl)->unk158)(heldObj.p, v, &var);
             }
 
-            unsigned* tlsSlot = &tls_memContext;
-            unsigned oldTag = *tlsSlot;
-            *tlsSlot = 0x14;
+            unsigned oldTag = tls_memContext;
+            tls_memContext = MC_VM_SYSTEM;
 
             unsigned hash2;
             BSCRC32_CRC_4Bytes(&hash2, arg->key);
@@ -451,7 +446,7 @@ BSEventNotifyControl SkyrimScript__PathingCallbackMgr::ProcessEvent_1409c2260(vo
                 }
             }
         done_erase:
-            *tlsSlot = oldTag;
+            tls_memContext = oldTag;
         }
     }
     return BSEventNotifyControl::kContinue;

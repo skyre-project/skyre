@@ -1,5 +1,7 @@
 // BSPSysSubTexModifier: the methods of the class, one per function of the original (docs/code-layout.md).
 // Layout: types/BSPSysSubTexModifier.h
+#include "mem_context.h"
+#include "mem_context.h"
 #include "types/NiCloningProcess.h"
 #include "types/NiBinaryStream.h"
 #include "types/MemoryManager.h"
@@ -28,15 +30,9 @@ struct Struct_141003440_particleBase {
 };
 }
 
-extern "C" __declspec(thread) unsigned tls_memContext;
 extern "C" void* vtbl_141a731c8[];
 extern "C" NiPSysModifier* NiPSysModifier_ctor_a12b0(void** self);  // 140fa12b0
 namespace {
-struct TagScope {
-    unsigned old;
-    __forceinline TagScope(unsigned tag) : old(tls_memContext) { tls_memContext = tag; }
-    __forceinline ~TagScope() { tls_memContext = old; }
-};
 
 struct BSPSysSubTexModifier_141002dd0 {
     void* vftable;
@@ -95,21 +91,12 @@ struct TagScope_1410032d0 {
 };
 }
 // 140cde250
-namespace {
-struct TagScope_141003660 {
-    unsigned* p;
-    unsigned old;
-    __forceinline TagScope_141003660(unsigned* s, unsigned v) : p(s), old(*s) { *s = v; }
-    __forceinline ~TagScope_141003660() { *p = old; }
-};
-}
-
 // sub_141002dd0  name: BSPSysSubTexModifier::CreateClone  // src: COMMONLIB (slot 0x17 of vtbl_141a731c8 (RTTI BSPSysSubTexModifier) = NiObject::CreateClone in include/RE/N/NiObject.h)
 // BSPSysSubTexModifier::CreateClone
 NiObject* BSPSysSubTexModifier::CreateClone(void* cloning__p /* src: GUESS (medium) */) {
     SKD_FN(141002dd0);
     NiCloningProcess* cloning = (NiCloningProcess*)cloning__p;
-    TagScope scope(0x3D);  // src: GUESS (medium)
+    AutoMemContext scope(MC_GB_SYSTEM);  // src: GUESS (medium)
     BSPSysSubTexModifier* clone = (BSPSysSubTexModifier*)(new BSPSysSubTexModifier_141002dd0());  // src: GUESS (medium)
     this->CopyMembers((NiPSysModifier*)clone, cloning);  // base-class copy (NiPSysModifier::CopyMembers); src: GUESS (low)
     (*(unsigned int*)&clone->startFrame) = *(uint32_t*)&this->startFrame;
@@ -337,9 +324,7 @@ unsigned int BSPSysSubTexModifier::CopyMembers_141002ed0(BSPSysSubTexModifier* p
 // static
 BSPSysSubTexModifier* BSPSysSubTexModifier::CreateObject() {
     SKD_FN(1410032d0);
-    unsigned tlsIndex = g_tls_index;  // src: GUESS (medium)
-    ModuleTlsBlock* tlsBlock = (ModuleTlsBlock*)((char**)__readgsqword(0x58))[tlsIndex];  // src: GUESS (medium)
-    unsigned* slot = &tlsBlock->memContext;  // src: GUESS (low)
+    unsigned* slot = &tls_memContext;  // src: GUESS (low)
     TagScope_1410032d0 tagGuard(slot);  // temporarily tags the thread-local slot while allocating (src: GUESS (low))
     BSPSysSubTexModifier* obj = (BSPSysSubTexModifier*)MemoryManager::Instance().Allocate(0x50, 0, false);  // src: GUESS (high)
     if (obj) {
@@ -357,7 +342,7 @@ BSPSysSubTexModifier* BSPSysSubTexModifier::Create() {
     SKD_FN(141003660);
     ModuleTlsBlock* base = (ModuleTlsBlock*)*(char**)(__readgsqword(0x58) + (unsigned long long)(unsigned)(*(int*)&g_tls_index) * 8);  // src: GUESS (medium)
     unsigned* slot = &base->memContext;  // src: GUESS (medium)
-    TagScope_141003660 g(slot, 0x3D);  // src: GUESS (low) // sets TLS tag, restored on scope exit
+    AutoMemContext g(MC_GB_SYSTEM);  // src: GUESS (low) // sets TLS tag, restored on scope exit
     BSPSysSubTexModifier* obj = (BSPSysSubTexModifier*)MemoryManager::Instance().Allocate(0x50, 0, false);  // src: GUESS (high)
     BSPSysSubTexModifier* result = obj;  // src: GUESS (medium)
     if (obj) {

@@ -1,6 +1,7 @@
 // bhkNiTriStripsShape: the methods of the class, one per function of the original (docs/code-layout.md).
 // Layout: types/bhkNiTriStripsShape.h
 // Part 2: methods whose helper headers / declarations cannot share a translation unit with bhkNiTriStripsShape.cpp.
+#include "mem_context.h"
 #include "types/MemoryManager.h"
 #include "types/ScrapHeap.h"
 #include "types/bhkSerializable.h"
@@ -13,21 +14,10 @@
 #include <windows.h>
 #include "global_names.h"  // global names
 using u64 = uint64_t;
-extern "C" __declspec(thread) unsigned tls_memContext;
 extern "C" char vtbl_141a83b28[];
 extern "C" unsigned long long bhkShape_GetCinfo(bhkRefObject* self, void* data);  // 141082fb0
 extern "C" void hkNiTriStripsShape_CopyShapeData(void* shape, void* data);  // 141084920
 namespace {
-
-struct TagScope {
-    unsigned old;
-    __forceinline TagScope(unsigned tag) : old(tls_memContext) {
-        tls_memContext = tag;
-    }
-    __forceinline ~TagScope() {
-        tls_memContext = old;
-    }
-};
 
 struct ShapeDataBlock {
     uint64_t unk00;
@@ -79,7 +69,7 @@ struct TagScope_14108b1e0 {
 // sub_14108ad80: lazily creates the 0x40-byte shape data block at +0x18 and initializes it from +0x10.
 bhkSerializable* bhkNiTriStripsShape::GetOrCreateShapeData(bool* outCreated /* src: GUESS (medium) */) {
     SKD_FN(14108ad80);
-    TagScope tag(0x35);  // src: GUESS (low) (RAII tag restore around allocation)
+    AutoMemContext tag(MC_HAVOK_SHAPE);  // src: GUESS (low) (RAII tag restore around allocation)
     bhkSerializable* cur = this->serializable;  // src: GUESS (medium)
     *outCreated = (cur == nullptr);
     if (!cur) {
@@ -104,7 +94,7 @@ bhkSerializable* bhkNiTriStripsShape::GetOrCreateShapeData(bool* outCreated /* s
 // sub_14108b1e0: TLS-tagged release of a NiTLargeArray held at a1+0x18 (gated by a2).
 void bhkNiTriStripsShape::FreeSerializableData(char releaseArray /* src: GUESS (low) */) {
     SKD_FN(14108b1e0);
-    TagScope_14108b1e0 ts((int*)(*((char**)__readgsqword(0x58) + (unsigned)g_tls_index) + 0x768));  // src: GUESS (medium)
+    TagScope_14108b1e0 ts((int*)&tls_memContext);  // src: GUESS (medium)
     if (releaseArray) {
         bhkSerializable* ser = this->serializable;  // src: GUESS (medium)
         if (ser) {

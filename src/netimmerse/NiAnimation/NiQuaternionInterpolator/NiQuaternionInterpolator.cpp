@@ -1,5 +1,6 @@
 // NiQuaternionInterpolator: the methods of the class, one per function of the original (docs/code-layout.md).
 // Layout: types/NiQuaternionInterpolator.h
+#include "mem_context.h"
 #include "types/MemoryManager.h"
 #include "types/NiRefObject.h"
 #include "types/NiKeyBasedInterpolator.h"
@@ -110,16 +111,6 @@ extern "C" void NiKeyBasedInterpolator_dtor_6e600(void** a);  // 140f6e600
 extern "C" void operator_delete_sized(void* block, unsigned int size);  // 1415a743c
 struct MemoryManager;
 namespace {
-extern "C" __declspec(thread) unsigned tls_memContext;
-
-struct TagScope_140f856a0 {
-    unsigned* slot;
-    unsigned old;
-    TagScope_140f856a0(unsigned* s, unsigned v) : slot(s), old(*s) { *s = v; }
-    ~TagScope_140f856a0() { *slot = old; }
-};
-}
-namespace {
 // Struct_140f859c0_p: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_140f859c0_p {
     unsigned char _pad_0[0x10];
@@ -145,8 +136,7 @@ struct Obj {
 // Clones a NiQuaternionInterpolator from src (0x38-byte alloc, TLS tag guarded), returns the new object.
 NiQuaternionInterpolator* NiQuaternionInterpolator::CreateClone(void* cloning /* src: GUESS (medium) */) {
     SKD_FN(140f85370);
-    unsigned int idx = g_tls_index;  // this: GUESS (medium) TLS slot index
-    int* tag = (int*)(((char**)__readgsqword(0x58))[idx] + 0x768);  // this: GUESS (medium)
+    int* tag = (int*)&tls_memContext;  // this: GUESS (medium)
     TagScope ts(tag);  // this: GUESS (medium)
     NiQuaternionInterpolator* clone = (NiQuaternionInterpolator*)MemoryManager::Instance().Allocate(0x38, 0, 0);  // this: GUESS (medium)
     if (clone) {
@@ -442,7 +432,7 @@ NiQuaternionInterpolator* NiQuaternionInterpolator::DeletingDtor(unsigned int fr
 // static
 NiQuaternionInterpolator* NiQuaternionInterpolator::CreateObject() {
     SKD_FN(140f856a0);
-    TagScope_140f856a0 tag(&tls_memContext, 0x3f);
+    AutoMemContext tag(MC_GB_ANIMATION);
     NiQuaternionInterpolator* obj = (NiQuaternionInterpolator*)MemoryManager::Instance().Allocate(0x38, 0, false);  // src: GUESS (high)
     if (obj) {
         obj->Construct_140f6e9c0();

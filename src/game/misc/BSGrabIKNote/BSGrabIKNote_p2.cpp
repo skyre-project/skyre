@@ -1,6 +1,7 @@
 // BSGrabIKNote: the methods of the class, one per function of the original (docs/code-layout.md).
 // Layout: types/BSGrabIKNote.h
 // Part 2: methods whose helper headers / declarations cannot share a translation unit with BSGrabIKNote.cpp.
+#include "mem_context.h"
 #include "types/NiCloningProcess.h"
 #include "types/BSAnimNote.h"
 #include "types/BSGrabIKNote.h"
@@ -14,16 +15,7 @@ extern "C" void BSAnimNote_CopyMembers(void* self, BSAnimNote* pDest, long long 
 struct MemoryManager;
 extern "C" char DAT_141a5c690[];
 extern "C" NiObject* NiObject_ctor(NiObject* self);
-extern "C" __declspec(thread) unsigned tls_memContext;
 // module TLS +0x768
-namespace {
-struct TagScope {
-    unsigned old;
-    TagScope(unsigned v) : old(tls_memContext) { tls_memContext = v; }
-    ~TagScope() { tls_memContext = old; }
-};
-}
-
 // sub_140f8b2d0  name: BSGrabIKNote::CopyMembers  // src: FO4_PDB (BSGrabIKNote::CopyMembers, callerprop (fixpoint) sim 1.00)
 unsigned int BSGrabIKNote::CopyMembers(BSGrabIKNote* pDest /* name src: FO4_PDB */, NiCloningProcess* arCloneData /* name src: FO4_PDB */) {
     SKD_FN(140f8b2d0);
@@ -42,7 +34,7 @@ unsigned int BSGrabIKNote::CopyMembers(BSGrabIKNote* pDest /* name src: FO4_PDB 
 // static
 BSGrabIKNote* BSGrabIKNote::Create() {
     SKD_FN(140f8b560);
-    TagScope tag(0x3F);
+    AutoMemContext tag(MC_GB_ANIMATION);
     BSGrabIKNote* note = (BSGrabIKNote*)MemoryManager::Instance().Allocate(0x28, 0, false);  // src: GUESS (medium)
     if (note) {
         NiObject_ctor(note);

@@ -1,6 +1,7 @@
 // BGSSaveLoadGame: the methods of the class, one per function of the original (docs/code-layout.md).
 // Layout: types/BGSSaveLoadGame.h
 // Part 2: methods whose helper headers / declarations cannot share a translation unit with BGSSaveLoadGame.cpp.
+#include "mem_context.h"
 #include "types/Main.h"
 #include "types/BGSSaveFormBuffer.h"
 #include "types/BGSSaveLoadGame.h"
@@ -71,18 +72,9 @@ extern "C" BGSSaveFormBuffer* BGSSaveFormBuffer_ctor(BGSSaveGameBuffer* self);  
 extern "C" void BGSSaveFormBuffer_SetHeader(char* self, unsigned a, unsigned b, unsigned c, unsigned char d);  // 1406397e0
 extern "C" void BGSSaveGameBuffer_dtor(BGSSaveGameBuffer* self);  // 140639920
 extern "C" char* sub_14063aee0(void* recordOut, BGSSaveFormBuffer* srcRecord);
-extern "C" __declspec(thread) unsigned tls_memContext;
 namespace {
 __forceinline bool Bit(unsigned v, int n) { return ((v >> n) & 1) != 0; }
 
-struct TagScope {
-    unsigned old;
-    __forceinline TagScope(unsigned v) {
-        old = tls_memContext;
-        tls_memContext = v;
-    }
-    __forceinline ~TagScope() { tls_memContext = old; }
-};
 struct SaveBuffer {
     char raw[0x30];
     __forceinline SaveBuffer() { BGSSaveFormBuffer_ctor((BGSSaveGameBuffer*)raw); }
@@ -524,7 +516,7 @@ struct BaseGuard {
 void BGSSaveLoadGame::UnloadForm(TESObjectREFR* apForm /* name src: FO4_PDB */, bool abUnloadWhileLoadingSaveGame /* name src: FO4_PDB */) {
     SKD_FN(140616430);
     BGSSaveLoadGame* self = this;
-    TagScope tag(0x5b);
+    AutoMemContext tag(MC_GAME_SAVELOAD);
     // skip forms already marked by the caller unless forced
     if (Bit(self->globalFlags, 1) && !abUnloadWhileLoadingSaveGame) return;
     if ((unsigned char)TESDataHandler_GetClearingData((TESDataHandler*)g_pTESDataHandler)) return;

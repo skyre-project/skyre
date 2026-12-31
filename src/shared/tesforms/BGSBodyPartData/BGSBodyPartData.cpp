@@ -1,5 +1,6 @@
 // BGSBodyPartData: the methods of the class, one per function of the original (docs/code-layout.md).
 // Layout: types/BGSBodyPartData.h
+#include "mem_context.h"
 #include "types/MemoryManager.h"
 #include "types/TESModel.h"
 #include "types/BGSBodyPartData.h"
@@ -52,7 +53,6 @@ struct BaseInitGuard {
 }
 extern "C" void BGSBodyPartData_dtor_89de0(void* p);  // 140389de0
 extern "C" void operator_delete_sized();  // 1415a743c
-extern "C" __declspec(thread) unsigned tls_memContext;
 extern "C" void TESForm_LoadForm(char* a, char* b);  // 1401e6900
 extern "C" void* sub_140389c40(void* self);
 extern "C" bool BGSBodyPart_Load(void* self, TESFile* file);  // 140389ed0
@@ -179,7 +179,7 @@ bool BGSBodyPartData::Load(TESFile* mod) {
                 unsigned* tagPtr = &tls_memContext;  // src: GUESS (medium)
                 volatile unsigned oldTag = *tagPtr;  // src: GUESS (medium)
                 unsigned savedTag = oldTag;  // src: GUESS (medium)
-                *tagPtr = 0x65;
+                *tagPtr = MC_GAME_FORMS;
                 {
                     ScrapBuf buf(mod->actualChunkSize, 8);
                     Opaque_14038b2f0_p* p = (Opaque_14038b2f0_p*)buf.ptr;  // src: GUESS (medium)

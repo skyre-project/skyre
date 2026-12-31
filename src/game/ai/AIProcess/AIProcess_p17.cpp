@@ -1,5 +1,7 @@
 // AIProcess: the methods of the class, one per function of the original (docs/code-layout.md).
 // Layout: types/AIProcess.h
+#include "mem_context.h"
+#include "mem_context.h"
 #include "polymorphic_object.h"
 #include "ref_release.h"
 #include "types/IMovementParameters.h"
@@ -559,7 +561,6 @@ struct Struct_140717750_subData {
 static_assert(sizeof(Struct_140717750_subData) == 0x28, "Struct_140717750_subData layout");
 }
 struct QueuedDialogueType;
-#include "tls_block.h"  // ModuleTlsBlock: typing view of the module TLS block
 #include "global_names.h"  // global names
 #include "ni_point_copy.h"
 #include "types/bhkRagdollPenetrationUtil.h"
@@ -697,19 +698,10 @@ struct Struct_1407146e0_mid {
 static_assert(sizeof(Struct_1407146e0_mid) == 0xB8, "Struct_1407146e0_mid layout");
 }
 typedef long long (*VF)(...);
-extern "C" long _tls_index;
 struct Struct_14017be10;
 struct Struct_1406c93b0;
 struct Struct_1406e8240;
 struct Struct_140818d00;
-namespace {
-struct TagScope_1406e9d90 {
-    unsigned* p;
-    unsigned old;
-    __forceinline TagScope_1406e9d90(unsigned* pp, unsigned v) : p(pp), old(*pp) { *pp = v; }
-    __forceinline ~TagScope_1406e9d90() { *p = old; }
-};
-}
 extern "C" bool BSPointerHandleManagerInterface_GetSmartPointer_7ed00(unsigned* handle, char** out);  // 14017ed00
 extern "C" void DialogueItem_FirstResponse(DialogueItem*);  // 1405ec750
 extern "C" Struct_14068ddc0* DialogueItem_GetCurrentResponse(DialogueItem* self);  // 1405ec790
@@ -854,14 +846,6 @@ struct MemoryManager;
 unsigned BSTArrayBase_AddUninitialized(void*, void*, unsigned, unsigned);
 }
 namespace {
-struct TagScope_1406f4820 {
-    unsigned old;
-    __forceinline TagScope_1406f4820(unsigned v) {
-        old = tls_memContext;
-        tls_memContext = v;
-    }
-    __forceinline ~TagScope_1406f4820() { tls_memContext = old; }
-};
 struct Functor {
     void* vtbl;
     void* arr;
@@ -1000,16 +984,6 @@ extern "C" void sub_1407286d0(AIProcess* a);
 extern "C" void AIProcess_SetAnimActionSuccess(char* a);  // 140729da0
 extern "C" void MiddleHighUtil_InitLoadGame_QueuedItems(char** a1, BGSLoadGameBuffer* a2);  // 1407341d0
 namespace {
-
-struct TagScope_1406fc0d0 {
-    unsigned old;
-    __forceinline TagScope_1406fc0d0(unsigned tag) : old(tls_memContext) {
-        tls_memContext = tag;
-    }
-    __forceinline ~TagScope_1406fc0d0() {
-        tls_memContext = old;
-    }
-};
 
 struct HandleRef {
     char* p;
@@ -1791,9 +1765,7 @@ long long AIProcess::ProcessGreet(Actor* actorRef /* src: GUESS (low) */, TESTop
     if (this->high != nullptr)
         return AIProcess_ProcessGreet_High(this, (long long*)actorRef, processTarget, dialogueParam, flagA, flagB, flagC, activateNow);
 
-    char* tls = *(char**)(__readgsqword(0x58) + (unsigned long long)(unsigned long)_tls_index * 8);
-    unsigned* tlsTagSlot = (unsigned*)(tls + 0x768);
-    TagScope_1406e9d90 ts(tlsTagSlot, 0x75);
+    AutoMemContext ts(MC_AI_DIALOGUE);
 
     unsigned local_res8[2];
     long long playerRefAddr = 0, retainedRef = 0;
@@ -2213,7 +2185,7 @@ void AIProcess::RemoveSpokenToActor(Actor* key /* src: GUESS (medium) */) {
 void AIProcess::QueueDialogueToSay(Actor* actor /* src: GUESS (medium) */, int requestType /* src: GUESS (medium) */, int subType /* src: GUESS (medium) */, TESTopic* target /* src: GUESS (medium) */) {
     SKD_FN(1406f4820);
     if (!this->high) return;
-    TagScope_1406f4820 tag(0x75);  // src: GUESS (medium) (scoped alloc tag for the request)
+    AutoMemContext tag(MC_AI_DIALOGUE);  // src: GUESS (medium) (scoped alloc tag for the request)
     bool deferred;  // src: GUESS (medium)
     if (actor && !(deferred = Actor_IsTalking(actor))) {
         if (target)
@@ -2388,7 +2360,7 @@ void AIProcess::InitLoadGame(BGSLoadGameBuffer* saveBuf /* src: GUESS (medium) *
 
     ActorPackage_InitLoadGame((char*)&this->currentPackage, saveBuf);
     if (self_->middleHigh) {
-        TagScope_1406fc0d0 tag(0x71);
+        AutoMemContext tag(MC_AI_MIDDLEHIGH);
         Actor* target = BGSLoadFormData_GetActor((char*)&static_cast<BGSLoadFormBuffer*>(saveBuf)->formID);  // src: GUESS (medium)
         ActorPackage_InitLoadGame((char*)&self_->middleHigh->runOncePackage, saveBuf);
 
@@ -2492,9 +2464,8 @@ long long* AIProcess::CreateActorKnowledge(Actor* refAddr /* src: GUESS (medium)
         goto done;
 
     {
-        ModuleTlsBlock* tlsBlock = (ModuleTlsBlock*)*(char**)(__readgsqword(0x58) + (unsigned long long)(unsigned long)_tls_index * 8);  // src: GUESS (medium)
-        unsigned savedAllocTag = tlsBlock->memContext;  // src: GUESS (medium)
-        tlsBlock->memContext = 0x70;
+        unsigned savedAllocTag = tls_memContext;  // src: GUESS (medium)
+        tls_memContext = MC_AI_HIGH;
 
         ActorKnowledge* block = (ActorKnowledge*)MemoryManager_Allocate_0b9f0(0x48);  // src: GUESS (low)
         entry = 0;
@@ -2559,7 +2530,7 @@ long long* AIProcess::CreateActorKnowledge(Actor* refAddr /* src: GUESS (medium)
             if (_InterlockedExchangeAdd((long*)&entry->_refCount, -1) == 1)
                 ((NiRefObject*)entry)->DeleteThis();
         }
-        tlsBlock->memContext = savedAllocTag;
+        tls_memContext = savedAllocTag;
     }
 
 done:
@@ -2661,7 +2632,7 @@ long long AIProcess::ReleaseHighProcessRefObject() {
     SKD_FN(1407022e0);
     HighProcessData* highData = this->high;  // src: GUESS (medium) (this->high)
     if (highData && highData->phantom) {
-        unsigned* slot = (unsigned*)((char*)((char**)__readgsqword(0x58))[g_tls_index] + 0x768);  // src: GUESS (medium) (TLS tag slot)
+        unsigned* slot = &tls_memContext;  // src: GUESS (medium) (TLS tag slot)
         TagScope_1407022e0 tagScope(slot);  // src: GUESS (medium) (RAII tag restore)
         HighProcessData* highAgain = this->high;  // src: GUESS (low) (re-read of this->high)
         NiRefObject* refObj = highAgain->phantom;  // src: GUESS (low) (refcounted NiRefObject)

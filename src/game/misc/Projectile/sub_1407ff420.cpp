@@ -1,5 +1,7 @@
 // name: Projectile_ShiftCachedRefs  // src: GUESS (confidence: low) (shifts four refcounted globals down a chain slot0 to slot3 under a TLS tag scope guard)
 // Rotates four refcounted global pointers under TLS tag 0x35 (save/restore scope guard).
+#include "mem_context.h"
+#include "mem_context.h"
 #include "types/NiRefObject.h"
 #include "types/bhkSphereShape.h"
 #include <intrin.h>
@@ -12,17 +14,6 @@ extern "C" void* DAT_143252990;
 extern "C" void* DAT_143252988;
 
 namespace {
-struct TagScope {
-    unsigned* slot;
-    unsigned old;
-    // Sets the per-thread tag to 0x35 and remembers the previous value for the destructor.
-    TagScope() {
-        slot = (unsigned*)(*((char**)__readgsqword(0x58) + g_tls_index) + 0x768);
-        old = *slot;
-        *slot = 0x35;
-    }
-    ~TagScope() { *slot = old; }
-};
 
 __forceinline void relref(void* p) {
     if (_InterlockedExchangeAdd((volatile long*)((char*)p + 8), -1) == 1)
@@ -35,7 +26,7 @@ __forceinline void addref(void* p) {
 }
 
 extern "C" unsigned int sub_1407ff420() {
-    TagScope tag;
+    AutoMemContext tag(MC_HAVOK_SHAPE);
 
     // Slot 0 is cleared first; the taken reference is released after the clear.
     void* cur0 = g_Projectile_ShutdownSharedReferences_ptr_3;  // src: GUESS (medium)
@@ -83,5 +74,5 @@ extern "C" unsigned int sub_1407ff420() {
         if (cur3) relref(cur3);
     }
 
-    return tag.old;
+    return tag.iOldMemContext;
 }

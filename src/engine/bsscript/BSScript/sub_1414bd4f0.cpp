@@ -1,5 +1,6 @@
 // name: BSScript::Internal::VirtualMachine::CreateDetachedObject  // src: LE_MAP (?CreateDetachedObject@VirtualMachine@Internal@BSScript@@AAE_NABVBSFixedStringCI@@AAV?$BSTSmartPointer@VObject@BSScript@@UBSTSmartPointerIntrusiveRefCount@@@@@Z, matched within its source file (tools: small pool), confidence: high: second source: the FO4 pair found the same way)
 // Reconstructed sub_1414bd4f0: TLS-tagged virtual-dispatch lookup that resolves a ref-counted object into *a3 and returns success.
+#include "mem_context.h"
 #include "types/ScriptObjectHandleEntry.h"
 #include "types/MemoryManager.h"
 #include "types/BSScript__Internal__VirtualMachine.h"
@@ -33,7 +34,7 @@ extern "C" void BSScript_Object_Construct(void* p);  // 14148f420
 extern "C" unsigned int BSScript_PushBackObjectRef(void* self, void* p);  // 1414c8d30
 
 extern "C" bool sub_1414bd4f0(BSScript__Internal__VirtualMachine* self /* src: GUESS (medium) */, long long query /* src: GUESS (low) */, ScriptObjectHandleEntry** outRef /* src: GUESS (medium) */) {
-    int* tagSlot = (int*)(*((char**)__readgsqword(0x58) + g_tls_index) + 0x768);  // src: GUESS (medium)
+    int* tagSlot = (int*)&tls_memContext;  // src: GUESS (medium)
     TagScope tag(tagSlot);
     long long oldRef = (long long)*outRef;  // src: GUESS (medium)
     long long newRef = 0;  // src: GUESS (medium)

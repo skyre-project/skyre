@@ -6,6 +6,7 @@
 //   bits 2.. -> second stride), a4 = vertex count, a5 = index count.
 // Returns the new 0x38-byte record: +0x00 vertex buffer, +0x08 index buffer, +0x10 desc, +0x18 = -1, +0x1c = a4 * ((desc>>2)&0x3c),
 // +0x20 = 1 (refcount), +0x28 CPU vertex bytes (a4 * vertex size), +0x30 CPU index bytes (2 * a5).  Allocated with alloc tag 0x1f.
+#include "mem_context.h"
 #include "types/MemoryManager.h"
 #include "skd_ints.h"
 
@@ -82,18 +83,11 @@ struct Struct_14100c090_record {
 };
 static_assert(sizeof(Struct_14100c090_record) == 0x38, "Struct_14100c090_record layout");
 }
-extern "C" __declspec(thread) unsigned tls_memContext;
 
 typedef int (*StreamReadFn)(void*, void*, unsigned, void*, int);
 typedef long (*CreateBufferFn)(void*, void*, void*, void*);
 
 namespace {
-struct TagScope {
-    unsigned* slot;
-    unsigned old;
-    TagScope(unsigned* s, unsigned v) : slot(s), old(*s) { *s = v; }
-    ~TagScope() { *slot = old; }
-};
 // D3D11_BUFFER_DESC layout
 struct BufDesc {
     unsigned ByteWidth;
@@ -111,7 +105,7 @@ __forceinline void* Alloc(unsigned long long size) {
 extern "C" char* sub_14100c090(Struct_14100c090_resMgr* resMgr /* src: GUESS (medium) */, Struct_14100c090_stream* stream /* src: GUESS (medium) */,
                                u64 vertexDesc /* src: GUESS (medium) */,
                                int vertexCount /* src: GUESS (medium) */, unsigned indexCountIn /* src: GUESS (medium) */) {
-    TagScope g(&tls_memContext, 0x1f);  // src: GUESS (medium) (alloc tag scope, restored on exit)
+    AutoMemContext g(MC_RENDER_PRIMITIVE);  // src: GUESS (medium) (alloc tag scope, restored on exit)
     unsigned vertexBytes = vertexCount * (((unsigned char)vertexDesc * 4) & 0x3c);  // src: GUESS (medium)
     unsigned long long indexCount = indexCountIn;  // src: GUESS (medium)
 

@@ -1,5 +1,6 @@
 // name: bhkShape::Create  // src: GUESS (confidence: low) (TLS-tagged 0x28-byte allocation, bhkRefObject ctor, vtable chain and per-class counters; exact subcl)
 // sub_1410ac7e0: TLS-tagged allocation of a 0x28-byte bhkShape-family object, sets vtable chain and counters; returns it or null.
+#include "mem_context.h"
 #include "types/bhkShape.h"
 #include "types/bhkConvexSweepShape.h"
 #include "types/MemoryManager.h"
@@ -29,15 +30,8 @@ struct TagScope {
 };
 }
 
-extern "C" __declspec(thread) unsigned tls_memContext;
 extern "C" void operator_delete_sized(void* block, unsigned int size);  // 1415a743c
 namespace {
-// sets the thread's allocation tag for a scope
-struct AllocTagScope1410ac7e0 {
-    unsigned int previous;
-    AllocTagScope1410ac7e0(unsigned int tag) { previous = tls_memContext; tls_memContext = tag; }
-    ~AllocTagScope1410ac7e0() { tls_memContext = previous; }
-};
 // the new-expression of the function: memory from the MemoryManager singleton, then the constructor
 struct NewObject1410ac7e0 {
     unsigned char unk00[0x28];
@@ -62,6 +56,6 @@ struct NewObject1410ac7e0 {
 
 // body: MUDCRAB (leaves/EhContextCreateDerived5.cpp)
 extern "C" bhkConvexSweepShape* sub_1410ac7e0() throw(...) {
-    AllocTagScope1410ac7e0 tag(0x35);
+    AutoMemContext tag(MC_HAVOK_SHAPE);
     return (bhkConvexSweepShape*)new NewObject1410ac7e0;
 }

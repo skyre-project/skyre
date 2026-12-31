@@ -1,5 +1,6 @@
 // BSGeometry: the methods of the class, one per function of the original (docs/code-layout.md).
 // Layout: types/BSGeometry.h
+#include "mem_context.h"
 #include "types/BSParticleShaderProperty.h"
 #include "types/NiObject.h"
 #include "types/BSSkinnedDecalTriShape.h"
@@ -168,15 +169,6 @@ struct Loc {
     float b;
     float c;
     unsigned d;
-};
-}
-extern "C" __declspec(thread) unsigned tls_memContext;
-namespace {
-struct TagScope {
-    unsigned* slot;
-    unsigned saved;
-    explicit TagScope(unsigned v) : slot(&tls_memContext), saved(*slot) { *slot = v; }
-    ~TagScope() { *slot = saved; }
 };
 }
 extern "C" void BSCRC32_CRC_8Bytes(unsigned* out, unsigned long long key);  // 140ce25f0
@@ -646,7 +638,7 @@ long long BSGeometry::UpdateWorldBound_140efc810() {
 // a2->vfunc[0xC0](a2, a1, a3) untouched. Our build loaded _tls_index into r8 and passed it as that argument.
 void* BSGeometry::OnVisible(NiCullingProcess* process /* src: GUESS (high) */, Opaque_140efc980_alphaGroupIndex* alphaGroupIndex /* src: GUESS (medium) */) {
     SKD_FN(140efc980);
-    TagScope allocTag(0x43);  // src: GUESS (medium) (alloc-tag scope for the TLS slot)
+    AutoMemContext allocTag(MC_GB_MESH);  // src: GUESS (medium) (alloc-tag scope for the TLS slot)
     Opaque_140efc980_tlsBlock* tlsBlock = (Opaque_140efc980_tlsBlock*)__readgsqword(0x58);  // src: GUESS (low) (gs:[0x58] TLS block pointer)
     // vtbl slot 0x18 (AppendVirtual, +0xC0); cast keeps the raw void* return the caller expects
     if (this->shaderProperty)

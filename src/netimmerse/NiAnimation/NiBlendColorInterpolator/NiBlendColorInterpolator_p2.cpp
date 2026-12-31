@@ -1,6 +1,8 @@
 // NiBlendColorInterpolator: the methods of the class, one per function of the original (docs/code-layout.md).
 // Layout: types/NiBlendColorInterpolator.h
 // Part 2: methods whose helper headers / declarations cannot share a translation unit with NiBlendColorInterpolator.cpp.
+#include "mem_context.h"
+#include "mem_context.h"
 #include "types/NiKeyBasedInterpolator.h"
 #include "types/NiStream.h"
 #include "types/BSStream.h"
@@ -36,14 +38,6 @@ struct Opaque_140f6cfe0_cloning;
 struct MemoryManager;
 extern "C" unsigned int DAT_14369a278;
 // 140cde250
-namespace {
-struct TagScope {
-    unsigned* slot;
-    unsigned old;
-    __forceinline TagScope(unsigned* s, unsigned v) : slot(s), old(*s) { *s = v; }
-    __forceinline ~TagScope() { *slot = old; }
-};
-}
 // 140cde250
 namespace {
 struct TagScope_140f738a0 {
@@ -148,9 +142,7 @@ unsigned long long NiBlendColorInterpolator::CopyMembers_140f732a0(NiBlendColorI
 // static
 NiBlendColorInterpolator* NiBlendColorInterpolator::CreateObject() {
     SKD_FN(140f73430);
-    unsigned tlsIndex = g_tls_index;  // src: GUESS (medium)
-    unsigned* tagSlot = (unsigned*)(*(char**)((char*)__readgsqword(0x58) + (unsigned long long)tlsIndex * 8) + 0x768);  // src: GUESS (medium)
-    TagScope tagScope(tagSlot, 0x3F);  // src: GUESS (medium)
+    AutoMemContext tagScope(MC_GB_ANIMATION);  // src: GUESS (medium)
     NiBlendColorInterpolator* interp = (NiBlendColorInterpolator*)MemoryManager::Instance().Allocate(0x60, 0, false);  // src: GUESS (medium)
     if (interp) {
         interp->Construct_140f5ccf0();

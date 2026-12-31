@@ -2,6 +2,7 @@
 // sub_140f61520: cloned from sub_140f61a70 (same instruction shape; address references re-pointed by shapeclone.py)
 // sub_140f61520: NiFloatInterpolator factory: under alloc-tag scope 0x3f allocate 0x30 bytes from the MM pool,
 // run the NiInterpolator base ctor and initialise the float value to -FLT_MAX; returns the object (or null).
+#include "mem_context.h"
 #include "types/NiObject.h"
 #include "types/MemoryManager.h"
 #include <windows.h>
@@ -14,17 +15,8 @@ struct NiKeyBasedInterpolator;
 extern "C" NiKeyBasedInterpolator* NiKeyBasedInterpolator_ctor(NiKeyBasedInterpolator* self);  // 140f6e9c0
 extern "C" char vtbl_141a53598[];
 extern "C" const float DAT_141a5590c;
-extern "C" __declspec(thread) unsigned tls_memContext;
 
 namespace {
-struct TagScope {
-    unsigned old;
-    TagScope(unsigned v) {
-        old = tls_memContext;
-        tls_memContext = v;
-    }
-    ~TagScope() { tls_memContext = old; }
-};
 struct Obj {
     void* vptr;
     char pad[0x10];
@@ -47,6 +39,6 @@ struct Obj {
 }
 
 extern "C" NiObject* /* src: FO4_PDB */ sub_140f61520() {
-    TagScope g(0x3f);
+    AutoMemContext g(MC_GB_ANIMATION);
     return (NiObject*)(new Obj);
 }

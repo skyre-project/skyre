@@ -1,5 +1,6 @@
 // BGSSoundOutput: the methods of the class, one per function of the original (docs/code-layout.md).
 // Layout: types/BGSSoundOutput.h
+#include "mem_context.h"
 #include "polymorphic_object.h"
 #include "types/MemoryManager.h"
 #include "types/TESForm.h"
@@ -45,7 +46,6 @@ extern "C" void MemoryManager_AutoScrapBuffer_dtor(unsigned long long* pp);  // 
 extern "C" void* vtbl_1418357d0[];
 extern "C" float DAT_141b5bed4;
 extern "C" float DAT_141835a28;
-extern "C" __declspec(thread) unsigned tls_memContext;
 namespace {
 
 struct ScrapBuf {
@@ -55,17 +55,6 @@ struct ScrapBuf {
     }
     __forceinline ~ScrapBuf() noexcept {
         MemoryManager_AutoScrapBuffer_dtor(&ptr);
-    }
-};
-
-struct TagScope {
-    unsigned old;
-    __forceinline TagScope(unsigned tag) noexcept {
-        old = tls_memContext;
-        tls_memContext = tag;
-    }
-    __forceinline ~TagScope() noexcept {
-        tls_memContext = old;
     }
 };
 
@@ -147,7 +136,7 @@ bool BGSSoundOutput::Load(TESFile* mod) {
                 break;
 
             case 0x44494445: {  // 'EDID'
-                TagScope tag(0x65);  // src: GUESS (low) allocator tag scope
+                AutoMemContext tag(MC_GAME_FORMS);  // src: GUESS (low) allocator tag scope
                 ScrapBuf buf(mod->actualChunkSize, 8);  // src: GUESS (medium) scratch buffer
                 void* p = (void*)buf.ptr;  // src: GUESS (medium) buffer pointer
                 mod->ReadData(p, 0x200u);

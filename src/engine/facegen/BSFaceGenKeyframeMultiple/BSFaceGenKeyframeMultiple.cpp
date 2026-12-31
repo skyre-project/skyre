@@ -1,5 +1,6 @@
 // BSFaceGenKeyframeMultiple: the methods of the class, one per function of the original (docs/code-layout.md).
 // Layout: types/BSFaceGenKeyframeMultiple.h
+#include "mem_context.h"
 #include "array_element.h"
 #include "types/BSFaceGenKeyframe.h"
 #include "types/_nested.h"
@@ -33,7 +34,6 @@ struct Struct_140431670_vtbl {
 static_assert(sizeof(Struct_140431670_vtbl) == 0x68, "Struct_140431670_vtbl layout");
 }
 extern "C" char vtbl_1418bed20[];
-extern "C" __declspec(thread) unsigned tls_memContext;
 namespace {
 struct Word {
     unsigned v;
@@ -42,31 +42,11 @@ struct Word {
     }
     static void operator delete[](void*) noexcept {}
 };
-struct TagScope {
-    unsigned old;
-    TagScope() {
-        old = tls_memContext;
-        tls_memContext = 0x54;
-    }
-    ~TagScope() { tls_memContext = old; }
-};
 }
 extern "C" char DAT_1418bed20[];
 struct IAllocatorFunctor;
 extern "C" unsigned BSTArrayBase_AddUninitialized(unsigned* size, IAllocatorFunctor* alloc, unsigned cap, unsigned arg);  // 140ce0a20
 extern "C" char DAT_1417e16e8[];
-namespace {
-struct TagScope_140431520 {
-    unsigned* slot;
-    unsigned old;
-    explicit TagScope_140431520(unsigned v) {
-        slot = &tls_memContext;
-        old = *slot;
-        *slot = v;
-    }
-    ~TagScope_140431520() { *slot = old; }
-};
-}
 namespace {
 
 struct FloatArrayObj {
@@ -93,30 +73,11 @@ struct FloatArrayObj {
 
 }
 // module TLS +0x768: the allocation-tag word
-namespace {
-struct TagScope_140431b20 {
-    unsigned* slot;
-    unsigned old;
-    explicit TagScope_140431b20(unsigned v) : slot(&tls_memContext), old(*slot) { *slot = v; }
-    ~TagScope_140431b20() { *slot = old; }
-};
-}
 extern "C" float sub_140423e00();
 extern "C" float sub_140423de0();
 extern "C" void* vtbl_1418bec10[];
 extern "C" void operator_delete_sized(__int64 aw1);  // 1415a743c
 namespace {
-
-struct TagScope_1404323a0 {
-    unsigned* slot;
-    unsigned old;
-    __forceinline TagScope_1404323a0(unsigned tag) : slot(&tls_memContext), old(*slot) {
-        *slot = tag;
-    }
-    __forceinline ~TagScope_1404323a0() {
-        *slot = old;
-    }
-};
 
 struct BaseKeyframe {
     void* vftable;
@@ -135,7 +96,7 @@ struct BaseKeyframe {
 struct MultipleKeyframe : BaseKeyframe {
     __forceinline void DtorBody() {
         vftable = vtbl_1418bed20;
-        TagScope_1404323a0 scope(0x54);
+        AutoMemContext scope(MC_FG_ANIM);
         if (count18 != 0) {
             void* p = ptr10;
             if (p) {
@@ -160,7 +121,7 @@ BSFaceGenKeyframeMultiple* BSFaceGenKeyframeMultiple::Construct_140431080(int ty
     this->type = typeId;
     *(int*)&this->timer = 0;
     *(void**)this = vtbl_1418bed20;
-    TagScope ts;  // src: GUESS (low) (RAII tag scope for the allocation)
+    AutoMemContext ts(MC_FG_ANIM);  // src: GUESS (low) (RAII tag scope for the allocation)
     if (src) {
         this->values = new Word[count];
         this->count = count;
@@ -250,7 +211,7 @@ struct Struct_140431520_fn {
 bool BSFaceGenKeyframeMultiple::Unk_01(long long* a_arr__p /* src: GUESS (high) */) {
     clib::BSTArray<void>* a_arr = (clib::BSTArray<void>*)a_arr__p;
     SKD_FN(140431520);
-    TagScope_140431520 tg(0x54);
+    AutoMemContext tg(MC_FG_ANIM);
     char result = 0;
     if (this->timer >= 0.0f) {
         unsigned count = a_arr->size;  // src: GUESS (medium) array size
@@ -369,7 +330,7 @@ long long BSFaceGenKeyframeMultiple::Reset(unsigned char initToZero /* src: GUES
 // sub_140431b20: TLS-tagged scope; allocate 0x20 bytes from the MM singleton and, if non-null, call sub_140431230(ptr, (BSFaceGenKeyframeMultiple*)a1).
 void* BSFaceGenKeyframeMultiple::Clone() {
     SKD_FN(140431b20);
-    TagScope_140431b20 scope(0x54);  // src: GUESS (low) -- RAII guard that sets the allocation tag for this call
+    AutoMemContext scope(MC_FG_ANIM);  // src: GUESS (low) -- RAII guard that sets the allocation tag for this call
     BSFaceGenKeyframeMultiple* clone = (BSFaceGenKeyframeMultiple*)MemoryManager::Instance().Allocate(0x20, 0, false);  // src: GUESS (medium)
     if (clone)
         clone = clone->Construct_140431230(this);  // src: GUESS (low)
@@ -613,7 +574,7 @@ bool BSFaceGenKeyframeMultiple::IsValueValid(unsigned valueIndex /* src: GUESS (
 // sub_1404320b0  name: BSFaceGenKeyframeMultiple::Allocate  // src: COMMONLIB (vtable slot 0xf: virtual void Allocate(std::uint32_t a_count, bool a_initToZero))
 bool BSFaceGenKeyframeMultiple::Allocate(unsigned count /* src: GUESS (high) */, bool initToZero /* src: GUESS (high) */) {
     SKD_FN(1404320b0);
-    TagScope ts;  // src: GUESS (low)  // RAII: sets TLS alloc tag 0x54 for the scope
+    AutoMemContext ts(MC_FG_ANIM);  // src: GUESS (low)  // RAII: sets TLS alloc tag 0x54 for the scope
     unsigned curCount = this->count;  // src: GUESS (medium)
     unsigned* cursor;  // src: GUESS (medium)
     unsigned long long remaining;  // src: GUESS (medium)

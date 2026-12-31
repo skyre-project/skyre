@@ -1,8 +1,9 @@
 // bhkMotorAction: the methods of the class, one per function of the original (docs/code-layout.md).
 // Layout: types/bhkMotorAction.h
+#include "mem_context.h"
+#include "mem_context.h"
 #include "types/hkMemoryAllocator.h"
 #include "types/hkMemoryRouter.h"
-#include "tls_block.h"  // ModuleTlsBlock: typing view of the module TLS block
 #include "types/MemoryManager.h"
 #include "types/bhkUnaryAction.h"
 #include "types/bhkSerializable.h"
@@ -87,21 +88,15 @@ extern "C" int DAT_143337a98;
 extern "C" int DAT_143337a50;
 namespace {
 struct TlsRestore {
-    int* p;
-    int old;
+    unsigned* p;
+    unsigned old;
     ~TlsRestore() { *p = old; }
 };
 }
 typedef uint64_t u64;
-extern "C" __declspec(thread) unsigned tls_memContext;
 extern "C" float DAT_1419ba670[4];
 extern "C" long long bhkUnaryAction_CopyCinfo(bhkRefObject* refObj /* src: GUESS (low) */, void* block /* src: GUESS (low) */);  // 141090fa0
 namespace {
-struct TagScope {
-    unsigned old;
-    __forceinline TagScope(unsigned tag /* src: GUESS (medium) */) : old(tls_memContext) { tls_memContext = tag; }
-    __forceinline ~TagScope() { tls_memContext = old; }
-};
 
 struct Block30 {
     uint64_t f0;
@@ -126,49 +121,16 @@ struct Block30 {
 };
 }
 typedef unsigned long long u64;
-namespace {
-struct TagScope_1410bfb00 {
-    unsigned old;
-    __forceinline TagScope_1410bfb00() {
-        old = tls_memContext;
-        tls_memContext = 0x31;
-    }
-    __forceinline ~TagScope_1410bfb00() { tls_memContext = old; }
-};
-}
 struct RefObj;
 extern "C" unsigned int DAT_14325a844;
 extern "C" void* hkpMotorAction_ctor(void* self, void* a2, const __m128* axisIn, float a4, int gainIn);  // 140ba2cc0
 extern "C" void hkReferencedObject_RemoveReference(RefObj* obj);  // 140aa2770
-namespace {
-struct TagScope_1410bfbb0 {
-    unsigned old;
-    __forceinline TagScope_1410bfbb0(unsigned tag) : old(tls_memContext) { tls_memContext = tag; }
-    __forceinline ~TagScope_1410bfbb0() { tls_memContext = old; }
-};
-}
 extern "C" char* bhkUnaryAction_LoadBinary(bhkUnaryAction* self, NiStream* stream /* src: GUESS (medium) */);  // 141090a30
 extern "C" long long bhkUnaryAction_SaveBinary(bhkUnaryAction* self, NiStream* stream /* src: GUESS (medium) */);  // 141090af0
 extern "C" void operator_delete_sized(void**, unsigned long long) throw(...);  // 1415a743c
 struct MemoryManager;
 extern "C" bhkRefObject* bhkRefObject_ctor(bhkRefObject* self);  // 141082510
 // module TLS +0x768
-namespace {
-struct TagScope_1410bf7a0 {
-    unsigned* slot;
-    unsigned old;
-    TagScope_1410bf7a0() : slot(&tls_memContext), old(*slot) { *slot = 0x31; }
-    ~TagScope_1410bf7a0() { *slot = old; }
-};
-}
-namespace {
-struct TagScope_1410bfea0 {
-    unsigned* slot;  // src: GUESS (medium) TLS slot holding the tag
-    unsigned old;  // src: GUESS (medium) previous tag value
-    TagScope_1410bfea0(unsigned* s, unsigned v) : slot(s), old(*s) { *s = v; }
-    ~TagScope_1410bfea0() { *slot = old; }
-};
-}
 namespace {
 // Struct_1410bff80_threadLocal: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_1410bff80_threadLocal {
@@ -199,11 +161,9 @@ long long bhkMotorAction::DeletingDtor_1410bf760(long long deleteFlags /* src: G
 // sub_1410bf880  name: bhkMotorAction::CreateClone  // src: LE_MAP (by vtable slot, confidence: high: slot 0x17 of NiObject; 214 of 214 other sourced functions in this slot have the name)
 bhkMotorAction* bhkMotorAction::Create(void* context /* src: GUESS (low) */) {
     SKD_FN(1410bf880);
-    unsigned tlsIndex /* src: GUESS (medium) */ = g_tls_index;
-    ModuleTlsBlock* tls = (ModuleTlsBlock*)*(char**)(__readgsqword(0x58) + (unsigned long long)tlsIndex * 8);
-    int* tlsSlot /* src: GUESS (medium) */ = (int*)&tls->memContext;
+    unsigned* tlsSlot /* src: GUESS (medium) */ = &tls_memContext;
     int savedSlot /* src: GUESS (medium) */ = *tlsSlot;
-    *tlsSlot = 0x31;
+    *tlsSlot = MC_HAVOK_ACTION;
     TlsRestore guard /* src: GUESS (low) */ = {tlsSlot, savedSlot};
     bhkMotorAction* rawMem /* src: GUESS (medium) */ = (bhkMotorAction*)MemoryManager::Instance().Allocate(0x20u, 0, 0);
     bhkMotorAction* action /* src: GUESS (medium) */ = rawMem;
@@ -229,7 +189,7 @@ bhkMotorAction* bhkMotorAction::Create(void* context /* src: GUESS (low) */) {
 // sub_1410bf990: lazy-allocate and populate 0x30-byte param block at self+0x18
 bhkSerializable* bhkMotorAction::GetOrCreateSerializable(bool* createdOut /* src: GUESS (medium) */) {
     SKD_FN(1410bf990);
-    TagScope tag(0x31);  // src: GUESS (medium)
+    AutoMemContext tag(MC_HAVOK_ACTION);  // src: GUESS (medium)
     bhkSerializable* cur = this->serializable;  // src: GUESS (medium)
     *createdOut = (cur == nullptr);
     if (!cur) {
@@ -261,7 +221,7 @@ bhkSerializable* bhkMotorAction::GetOrCreateSerializable(bool* createdOut /* src
 // Under alloc-tag 0x31 scope: if flag set, free the object at +0x18 via the MemoryManager heap and clear it.
 void bhkMotorAction::KillCinfo(bool doFree) {
     SKD_FN(1410bfb00);
-    TagScope_1410bfb00 scope;
+    AutoMemContext scope(MC_HAVOK_ACTION);
     if (doFree) {
         // +0x18 holds the serializable pointer; handled as a raw 64-bit value
         u64 block = (u64)this->serializable;  // src: GUESS (medium)
@@ -277,7 +237,7 @@ void bhkMotorAction::KillCinfo(bool doFree) {
 // sub_1410bfbb0: construct 0x60-byte TLS object from 0x30-byte block and dispatch vfunc +0x188
 uint64_t bhkMotorAction::InitFromBlock(char* src /* src: GUESS (low) */) {
     SKD_FN(1410bfbb0);
-    TagScope_1410bfbb0 tagScope(0x31);  // src: GUESS (medium)
+    AutoMemContext tagScope(MC_HAVOK_ACTION);  // src: GUESS (medium)
     hkMemoryRouter* tlsBlock = (hkMemoryRouter*)TlsGetValue(hkMemoryRouter_s_memoryRouter);  // src: GUESS (medium)
     hkMemoryAllocator* allocator = tlsBlock->heap;  // src: GUESS (medium)
     Struct_1410bfbb0_block* block = (Struct_1410bfbb0_block*)allocator->blockAlloc(0x60);  // src: GUESS (medium)
@@ -389,7 +349,7 @@ bhkMotorAction* bhkMotorAction::DeletingDtor_1410bffe0(int deleteFlags /* src: G
 // static
 bhkMotorAction* bhkMotorAction::Create_1410bf7a0() {
     SKD_FN(1410bf7a0);
-    TagScope_1410bf7a0 tag;
+    AutoMemContext tag(MC_HAVOK_ACTION);
     void** obj;  // src: GUESS (medium) new object, vtable slots written below
     // one-time init of the allocator before first use
     void** mem = (void**)MemoryManager::Instance().Allocate(0x20, 0, 0);  // src: GUESS (medium) raw allocation of 0x20 bytes
@@ -414,8 +374,8 @@ bhkMotorAction* bhkMotorAction::Create_1410bf7a0() {
 // static
 bhkMotorAction* bhkMotorAction::Create_1410bfea0() {
     SKD_FN(1410bfea0);
-    unsigned* slot = (unsigned*)(((char**)__readgsqword(0x58))[g_tls_index] + 0x768);  // src: GUESS (medium) TLS slot for tag
-    TagScope_1410bfea0 tag(slot, 0x31);  // src: GUESS (medium) scope guard restoring the tag
+    unsigned* slot = &tls_memContext;  // src: GUESS (medium) TLS slot for tag
+    AutoMemContext tag(MC_HAVOK_ACTION);  // src: GUESS (medium) scope guard restoring the tag
     bhkMotorAction* motor = (bhkMotorAction*)MemoryManager::Instance().Allocate(0x20, 0, 0);  // src: GUESS (medium) freshly allocated bhkMotorAction
     if (motor) {
         motor->Construct();  // src: GUESS (low) base ctor runs first

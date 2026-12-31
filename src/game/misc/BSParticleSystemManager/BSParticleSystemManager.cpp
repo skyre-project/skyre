@@ -1,5 +1,6 @@
 // BSParticleSystemManager: the methods of the class, one per function of the original (docs/code-layout.md).
 // Layout: types/BSParticleSystemManager.h
+#include "mem_context.h"
 #include "types/Struct_140ff0110.h"
 #include "types/Struct_140ec39f0.h"
 #include "types/Struct_140fef310.h"
@@ -360,7 +361,6 @@ struct Struct_140fef9d0_entry {
 static_assert(sizeof(Struct_140fef9d0_entry) == 0x30, "Struct_140fef9d0_entry layout");
 }
 extern "C" __declspec(dllimport) void __stdcall Sleep(unsigned long dwMilliseconds);
-extern "C" __declspec(thread) unsigned tls_memContext;
 extern "C" void* vtbl_1417e16e8[];
 struct IAllocatorFunctor_140fef9d0 {
     void** vftable;
@@ -385,12 +385,6 @@ struct SpinGuard {
         *p = 0;
         _mm_mfence();
     }
-};
-
-struct TagGuard {
-    unsigned old;
-    __forceinline TagGuard(unsigned tag) : old(tls_memContext) { tls_memContext = tag; }
-    __forceinline ~TagGuard() { tls_memContext = old; }
 };
 
 struct InnerReadGuard {
@@ -600,8 +594,7 @@ static_assert(sizeof(Struct_140ff0440_vtbl) == 0x20, "Struct_140ff0440_vtbl layo
 // Allocates and initializes a BSParticleSystemManager (0x148 bytes) under a TLS tag scope; returns it or null.
 void* BSParticleSystemManager::CreateClone(NiCloningProcess* ctx /* src: GUESS (low) */) {
     SKD_FN(140fef310);
-    unsigned idx = g_tls_index;  // src: GUESS (medium) TLS slot index
-    unsigned* tag = (unsigned*)(*(char**)(__readgsqword(0x58) + (unsigned long long)idx * 8) + 0x768);  // src: GUESS (medium) per-thread tag word
+    unsigned* tag = &tls_memContext;  // src: GUESS (medium) per-thread tag word
     TagScope g(tag);  // src: GUESS (medium) RAII restore of the tag word
     // lazy one-time init of the allocator
     BSParticleSystemManager* raw = (BSParticleSystemManager*)MemoryManager::Instance().Allocate(0x148, 0, false);  // src: GUESS (high) allocation result
@@ -957,7 +950,7 @@ void BSParticleSystemManager::AddEmitter(unsigned int id /* src: GUESS (medium) 
     SKD_FN(140fef9d0);
     OuterGuard1 g1(ParticleSystemManagerLock);  // outer write lock
     SpinGuard g2(&AddQueueLock);  // spin lock
-    TagGuard g3(0x5Fu);  // alloc tag 0x5F for this scope
+    AutoMemContext g3(MC_GAME_EFFECTS);  // alloc tag 0x5F for this scope
 
     BSMasterParticleSystem* target = nullptr;  // src: GUESS (medium) handler looked up by ID
     {

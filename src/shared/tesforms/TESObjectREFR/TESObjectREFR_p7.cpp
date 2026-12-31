@@ -1,6 +1,7 @@
 // TESObjectREFR: the methods of the class, one per function of the original (docs/code-layout.md).
 // Layout: types/TESObjectREFR.h
 // Part 7: methods whose helper headers / declarations cannot share a translation unit with TESObjectREFR.cpp.
+#include "mem_context.h"
 #include "types/bhkRigidBodyCinfo.h"
 #include "types/TESObjectREFR.h"
 #include "types/hkpConvexShape.h"
@@ -346,7 +347,7 @@ void TESObjectREFR::InitHavokForWaterfall() {
                     hkpShape* boxShape = (hkpShape*)hkpBoxShape_ctor(hmem, &halfExt, margin);
 
                     unsigned oldTag35 = tls_memContext;
-                    tls_memContext = 0x35;
+                    tls_memContext = MC_HAVOK_SHAPE;
 
                     Struct_1402edbb0_phantom* phantom = (Struct_1402edbb0_phantom*)HkAlloc(0x68);
                     phantom->refCount = 0x1ffff;
@@ -411,7 +412,7 @@ void TESObjectREFR::InitHavokForWaterfall() {
                     cinfo.hk.collisionFilterInfo = 0x2000b;
 
                     unsigned oldTag33 = tls_memContext;
-                    tls_memContext = 0x33;
+                    tls_memContext = MC_HAVOK_RIGIDBODY;
                     Struct_1402edbb0_bmem* bmem = (Struct_1402edbb0_bmem*)MemoryManager_Allocate_0b9f0(0x40);
                     if (bmem)
                         bmem = (Struct_1402edbb0_bmem*)bhkRigidBody_ctor_f7c40(bmem, &cinfo);
@@ -430,7 +431,7 @@ void TESObjectREFR::InitHavokForWaterfall() {
                     VC<SlotOf(NiNode, AttachChild), void, void*, char>(node, rig, 1);  // class: GUESS (confidence: medium) (read, not recorded)
 
                     unsigned oldTag45 = tls_memContext;
-                    tls_memContext = 0x45;
+                    tls_memContext = MC_GB_COLLISION;
                     bhkCollisionObject* co = (bhkCollisionObject*)MemoryManager_Allocate_0b9f0(0x28);
                     if (co) {
                         co->Construct_14106ae10(rig);
@@ -444,12 +445,10 @@ void TESObjectREFR::InitHavokForWaterfall() {
 
                     Struct_1402edbb0_item* item = (Struct_1402edbb0_item*)node->GetExtraData((long long*)BSXFlags_TagS);
                     if (!item) {
-                        unsigned oldTag3e = tls_memContext;
-                        tls_memContext = 0x3e;
+                        AutoMemContext tag(MC_GB_EXTRADATA);
                         BSXFlags* imem = (BSXFlags*)MemoryManager_Allocate_0b9f0(0x20);
                         item = (Struct_1402edbb0_item*)(imem ? (char*)imem->Construct_140fd2ec0() : 0);
                         NiObjectNET_AddExtraData_ead40(node, item);
-                        tls_memContext = oldTag3e;
                     }
                     item->flags |= 2;
                     this->GetOrCreateHavokLink(bodyRef, rig);

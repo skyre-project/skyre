@@ -1,6 +1,7 @@
 // AIProcess: the methods of the class, one per function of the original (docs/code-layout.md).
 // Layout: types/AIProcess.h
 // Part 7: methods whose helper headers / declarations cannot share a translation unit with AIProcess.cpp.
+#include "mem_context.h"
 #include "types/NiObject.h"
 #include "ref_release.h"
 #include "types/IMovementQueryPathingState.h"
@@ -448,16 +449,6 @@ static_assert(sizeof(Struct_140720f80_node) == 0x48, "Struct_140720f80_node layo
 }
 extern "C" void QueuedItem_QueueFiles(void*, Actor*);  // 140734400
 namespace {
-struct TagScope {
-    unsigned* p;
-    unsigned old;
-    TagScope(unsigned v) {
-        p = &tls_memContext;
-        old = *p;
-        *p = v;
-    }
-    ~TagScope() { *p = old; }
-};
 struct Node {
     void* p0;
     void* p8;
@@ -1431,7 +1422,7 @@ bool AIProcess::SetCurrentAmmo(InventoryEntryData* newRecord /* src: GUESS (medi
 void AIProcess::AddQueuedItem(Actor* ctx /* src: GUESS (low) */, bool flag /* src: GUESS (medium) */, TESBoundObject* key /* src: GUESS (medium) */, ActorEquipCache* id /* src: GUESS (medium) */) {
     SKD_FN(140720f80);
     if (!this->middleHigh) return;
-    TagScope scope(0x71);  // src: GUESS (medium) (RAII alloc-tag restore)
+    AutoMemContext scope(MC_AI_MIDDLEHIGH);  // src: GUESS (medium) (RAII alloc-tag restore)
     char** link = (char**)(((char*)this->middleHigh) + 0x188);  // src: GUESS (medium)
     Struct_140720f80_node* node = (Struct_140720f80_node*)*link;  // src: GUESS (medium)
     bool found = false;  // src: GUESS (medium)

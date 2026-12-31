@@ -35,7 +35,7 @@ extern "C" void BSTArrayBase_MoveItems(void*, void*, unsigned long long, unsigne
 // Calls sub_14017f8b0 = BaseExtraList::RemoveExtraByType (comment only).
 void BaseExtraList::RemoveLinkedRefChild(int* value /* src: GUESS (medium) */) {
     SKD_FN(140167f30);
-    TagScope tag(0x61);  // src: GUESS (low)
+    AutoMemContext tag(MC_GAME_EXTRADATA);  // src: GUESS (low)
     if (*value == 0) return;
 
     char* lock = (char*)&((ExtraDataList*)this)->_lock;  // src: GUESS (medium)

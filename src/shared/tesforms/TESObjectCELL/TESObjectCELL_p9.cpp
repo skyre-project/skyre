@@ -1,6 +1,7 @@
 // TESObjectCELL: the methods of the class, one per function of the original (docs/code-layout.md).
 // Layout: types/TESObjectCELL.h
 // Part 9: methods whose helper headers / declarations cannot share a translation unit with TESObjectCELL.cpp.
+#include "mem_context.h"
 #include "types/ExtraProcessMiddleLow.h"
 #include "types/TESForm.h"
 #include "types/MemoryManager.h"
@@ -50,15 +51,6 @@ extern "C" void BSReadWriteLock_LockForWrite(void*);  // 140ce32d0
 extern "C" void BSReadWriteLock_UnlockForWrite(void*);  // 140ce3520
 extern "C" void BSRecursiveLock_Unlock_cbef0(TESObjectCELL*);  // 1402cbef0
 namespace {
-struct TagScopeP {
-    unsigned* slot;
-    unsigned old;
-    __forceinline TagScopeP(unsigned v) : slot(&tls_memContext) {
-        old = *slot;
-        *slot = v;
-    }
-    __forceinline ~TagScopeP() { *slot = old; }
-};
 struct RdGuard {
     void* l;
     __forceinline RdGuard(void* p) : l(p) { BSReadWriteLock_LockForRead(l); }
@@ -104,7 +96,7 @@ void TESObjectCELL::SetLowestProcessToMiddleLow(bool inc /* src: GUESS (high) tr
     SKD_FN(1402bb2d0);
     RLockRel lockRel(g_TESObjectCELL_SetLowestProcessToMiddleLow_lock);  // src: GUESS (medium) global lock guard
     BSRecursiveLock_Lock(g_TESObjectCELL_SetLowestProcessToMiddleLow_lock, 0);
-    TagScopeP tag(0x61);  // src: GUESS (medium) alloc tag scope
+    AutoMemContext tag(MC_GAME_EXTRADATA);  // src: GUESS (medium) alloc tag scope
     BaseExtraList* extraMap = (BaseExtraList*)(&this->extraList);  // src: GUESS (medium) map at +0x48 keyed by type
     ExtraProcessMiddleLow* entry;  // src: GUESS (medium) type-9 extra-data entry, {vtbl, data, count}
     {
@@ -212,7 +204,7 @@ void TESObjectCELL::RemoveObstaclesAndDoors() {
 // combat state through the global manager, then finishes with the notifications.
 void TESObjectCELL::PerformCellNodeAttach(TESObjectREFR* ref /* src: GUESS (medium) */, NiNode* owner /* src: GUESS (medium) */) {
     SKD_FN(1402d8740);
-    TagScope tag(0x6a);  // src: GUESS (low) alloc-tag scope guard
+    AutoMemContext tag(MC_GAME_CELL);  // src: GUESS (low) alloc-tag scope guard
     if (!ref) return;
     if (!TESObjectREFR_Get3D2(ref)) return;
     TESObjectCELL_Lock(this);

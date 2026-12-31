@@ -1,8 +1,8 @@
 // NiPSysFieldMaxDistanceCtlr: the methods of the class, one per function of the original (docs/code-layout.md).
 // Layout: types/NiPSysFieldMaxDistanceCtlr.h
+#include "mem_context.h"
 #include "types/NiObjectNET.h"
 #include "types/NiCloningProcess.h"
-#include "tls_block.h"  // ModuleTlsBlock: typing view of the module TLS block
 #include "types/MemoryManager.h"
 #include "types/NiPSysFieldMaxDistanceCtlr.h"
 #include <windows.h>
@@ -81,28 +81,11 @@ extern "C" char DAT_14331f530[];
 extern "C" void operator_delete_sized(void* block, unsigned int size);  // 1415a743c
 struct MemoryManager;
 struct NiPSysModifierFloatCtlr;
-namespace {
-extern "C" __declspec(thread) unsigned tls_memContext;
-
-struct TagScope_140fb0110 {
-    unsigned* slot;
-    unsigned old;
-    TagScope_140fb0110() {
-        slot = &tls_memContext;
-        old = *slot;
-        *slot = 0x42;
-    }
-    ~TagScope_140fb0110() { *slot = old; }
-};
-}
-
 // sub_140faffe0  name: NiPSysFieldMaxDistanceCtlr::CreateClone  // src: FO4_PDB (NiPSysFieldMaxDistanceCtlr::CreateClone, vttail_end sim 0.67)
 // sub_140faffe0: TLS-tagged once-guarded alloc of 0x60-byte object (vtbl 141a646d0), init, then sub_140fc0920(a1, obj, a2).
 void** NiPSysFieldMaxDistanceCtlr::CreateClone(NiCloningProcess* initData /* src: FO4_PDB */ /* src: GUESS (low) */) {
     SKD_FN(140faffe0);
-    unsigned slotIndex = g_tls_index;  // src: GUESS (medium)
-    ModuleTlsBlock* tlsBase = (ModuleTlsBlock*)((char**)__readgsqword(0x58))[slotIndex];  // src: GUESS (medium)
-    int* tag = (int*)&tlsBase->memContext;  // src: GUESS (medium)
+    int* tag = (int*)&tls_memContext;  // src: GUESS (medium)
     TagScope tagGuard(tag);  // src: GUESS (low)
     void** allocated;  // src: GUESS (medium)
     void** alloc = (void**)MemoryManager::Instance().Allocate(0x60, 0, false);  // src: GUESS (medium)
@@ -181,7 +164,7 @@ NiPSysFieldMaxDistanceCtlr* NiPSysFieldMaxDistanceCtlr::DeletingDtor(unsigned in
 // static
 NiPSysFieldMaxDistanceCtlr* NiPSysFieldMaxDistanceCtlr::CreateObject() {
     SKD_FN(140fb0110);
-    TagScope_140fb0110 tag;
+    AutoMemContext tag(MC_GB_PARTICLES);
     void** ctlr = (void**)MemoryManager::Instance().Allocate(0x60, 0, false);  // src: GUESS (medium) (allocated 0x60-byte NiPSysFieldMaxDistanceCtlr)
     if (ctlr) {
         ((NiPSysModifierFloatCtlr * (*)(NiPSysModifierFloatCtlr * self)) NiPSysModifierFloatCtlr_ctor)((NiPSysModifierFloatCtlr*)ctlr);  // src: GUESS (low)

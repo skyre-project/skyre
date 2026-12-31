@@ -1,6 +1,7 @@
 // name: BSScript::Internal::VirtualMachine::QueueFunctionCall  // src: FO4_PDB (order: between 1414b7d10 and 1414b9b10; position, no other candidate close, callees or strings agree, 1 direct neighbour paired; FO4 size 630, here 531)
 // Dispatches a call record through the owner at a1+0x8220 under tag 0x14 and the critical section at a1+0x200;
 // if it declines, queues the record on a1+0x8248. Returns whether it was handled/queued (bool).
+#include "mem_context.h"
 #include "types/SkyrimScript__Profiler.h"
 #include "polymorphic_object.h"
 #include "types/BSTCommonLLMessageQueue.h"
@@ -29,18 +30,12 @@ struct BSScript__Stack;
 // Opaque_1414b98f0_ctlSlot: an object the code only passes on; src: SHAPE (class not known)
 struct Opaque_1414b98f0_ctlSlot;
 
-extern "C" __declspec(thread) unsigned tls_memContext;
 extern "C" void BSRecursiveLock_Lock(void* lock, unsigned int spins);  // 1401b4d80
 extern "C" void BSScript_Stack_Dtor(BSScript__Stack* self);  // 14149e350
 extern "C" void operator_delete_sized(void* p, unsigned long long size);  // 1415a743c
 extern "C" unsigned int sub_1414c8c10(void* self, void* arg);
 
 namespace {
-struct TagScope {
-    unsigned saved;
-    TagScope() : saved(tls_memContext) { tls_memContext = 0x14; }
-    ~TagScope() { tls_memContext = saved; }
-};
 
 // Owner-held spin/recursive lock at a1+0x200: {+0 owner tid, +4 recursion count}.
 struct LockGuard {
@@ -99,7 +94,7 @@ extern "C" bool sub_1414b98f0(BSScript__Internal__VirtualMachine* self /* src: G
     SkyrimScript__Profiler* owner = (SkyrimScript__Profiler*)self->profilePolicy;  // src: GUESS (medium)
     if (owner)
         owner->StackFramePushQueued(block->stackID, block->frames, ctlSlot);
-    TagScope tag;  // src: GUESS (medium)
+    AutoMemContext tag(MC_VM_SYSTEM);  // src: GUESS (medium)
     LockGuard lk((char*)&self->funcQueueLock);  // src: GUESS (medium)
     bool handled;  // src: GUESS (high)
     {

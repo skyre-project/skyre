@@ -1,5 +1,6 @@
 // name: bhkAction::Create  // src: GUESS (confidence: low) (0x20-byte MM alloc, TLS tag 0x31, vtable chain)
-#include "tls_block.h"  // ModuleTlsBlock: typing view of the module TLS block
+#include "mem_context.h"
+#include "mem_context.h"
 #include "types/bhkAngularDashpotAction.h"
 #include "types/MemoryManager.h"
 #include "types/bhkRefObject.h"
@@ -22,19 +23,9 @@ extern "C" char DAT_141a90608[];
 
 extern "C" bhkRefObject* bhkRefObject_ctor(bhkRefObject* self /* src: GUESS (medium) */);  // 141082510
 
-namespace {
-struct TagScope {
-    unsigned* slot;
-    unsigned old;
-    TagScope(unsigned* s /* src: GUESS (medium) */, unsigned v /* src: GUESS (medium) */) : slot(s), old(*s) { *s = v; }
-    ~TagScope() { *slot = old; }
-};
-}
-
 // bhkAction-family allocation: TLS tag scope + MM alloc + vtable chain
 extern "C" bhkAngularDashpotAction* sub_1410bcf80() {
-    ModuleTlsBlock* threadData = (ModuleTlsBlock*)((char**)__readgsqword(0x58))[g_tls_index];  // src: GUESS (low)
-    TagScope ts((unsigned*)&threadData->memContext, 0x31);  // src: GUESS (medium)
+    AutoMemContext ts(MC_HAVOK_ACTION);  // src: GUESS (medium)
     void** result;  // src: GUESS (medium)
     Opaque_1410bcf80_allocated* allocated = (Opaque_1410bcf80_allocated*)MemoryManager::Instance().Allocate(0x20, 0, 0);  // src: GUESS (medium)
     result = (void**)allocated;

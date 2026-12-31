@@ -1,5 +1,6 @@
 // name: AIProcess_InvokeWithAllocTag  // src: GUESS (confidence: low) (sets TLS alloc tag 0x20 around one call, passes fields +0x30/+0x48/+0x10/+0x61 of self)
 // sub_14152bad0: sets TLS tag word to 0x20, calls sub_140fee650 with fields of a1, restores tag, returns result.
+#include "mem_context.h"
 #include "types/Struct_14152bad0.h"
 #include <windows.h>
 
@@ -24,24 +25,9 @@ extern "C" void* BSCullingProcess_ProcessObjectArray(void* objects /* src: GUESS
                                                      void* owner /* src: GUESS (low) */, unsigned char flags /* src: GUESS (low) */,
                                                      bool useCulling /* src: GUESS (low) */);
 
-extern "C" __declspec(thread) unsigned tls_memContext;  // module TLS +0x768
-
-namespace {
-struct TagScope {
-    unsigned old;
-    // Saves the previous TLS alloc tag and installs the new one for this scope.
-    TagScope(unsigned tag /* src: GUESS (medium) */) {
-        old = tls_memContext;
-        tls_memContext = tag;
-    }
-    ~TagScope() {
-        tls_memContext = old;
-    }
-};
-}
 
 extern "C" void* sub_14152bad0(Struct_14152bad0* self /* src: GUESS (medium) */) {
-    TagScope t(0x20);
+    AutoMemContext t(MC_RENDER_ACCUMULATOR);
     Struct_14152bad0* rec = self;  // src: GUESS (medium)
     return BSCullingProcess_ProcessObjectArray(rec->unk30, rec->unk48, rec->unk10,
                                                rec->unk61, false);

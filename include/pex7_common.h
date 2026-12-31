@@ -1,8 +1,8 @@
 // pex7_common.h -- helpers shared by the pex7 reconstructions (compiled-Papyrus loader output types).
 #pragma once
+#include "mem_context.h"
 #include <stddef.h>
 
-extern "C" __declspec(thread) unsigned tls_memContext;   // module TLS +0x768
 
 extern "C" {
 void* InputEvent_QUserEvent_7eed0();                                  // BSFixedString* Empty()
@@ -31,11 +31,3 @@ void* BSScript_ByteCode_Argument_GetStringLiteral(void* a, void* b);
 void* BSScript_ByteCode_Argument_CreateStringLiteral(void* out, void* fs);
 }
 
-namespace {
-struct TagScope {
-  unsigned* slot;
-  unsigned old;
-  __forceinline TagScope(unsigned v) { slot = &tls_memContext; old = *slot; *slot = v; }
-  __forceinline ~TagScope() { *slot = old; }
-};
-}

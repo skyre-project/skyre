@@ -1,5 +1,6 @@
 // name: SkyrimScript_LookupOrCreateEntry  // src: GUESS (confidence: low) (guarded table lookup at self+0x98, creates refcounted entry if missing, then dispatches callback)
 // Guarded lookup/insert of a refcounted entry in a1's tables, then optional callback dispatch.
+#include "mem_context.h"
 #include "polymorphic_object.h"
 #include "types/BSScript__IVirtualMachine.h"
 #include "tls_block.h"  // ModuleTlsBlock: typing view of the module TLS block
@@ -148,8 +149,7 @@ extern "C" unsigned int sub_1409c81a0(Struct_1409c81a0_self* self /* src: GUESS 
     char*& recCallback /* src: GUESS (low) */ = *reinterpret_cast<char**>(slf_v18 + 0x8 + 0x10);
 
     lookupKey = key;
-    ModuleTlsBlock** tls = (ModuleTlsBlock**)__readgsqword(0x58);
-    threadState = &tls[g_tls_index]->memContext;
+    threadState = &tls_memContext;
     prevState = *threadState;
     *threadState = 0x14;
     {

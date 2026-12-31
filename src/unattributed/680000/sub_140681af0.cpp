@@ -1,5 +1,7 @@
 // name: Actor::StartInteractionPackage  // src: GUESS (confidence: low) (creates a type-6 package, sets timeout ticks by target type, installs it via PutCreatedPackage, call)
 // sub_140681af0: TLS-tagged setup/dispatch routine with a scoped RAII object (EH -2 frame).
+#include "mem_context.h"
+#include "mem_context.h"
 #include "types/ActorMover.h"
 #include "types/TESPackage.h"
 #include "types/Actor.h"
@@ -8,7 +10,6 @@
 #include <windows.h>
 #include <intrin.h>
 #include <stdint.h>
-#include "tls_block.h"  // ModuleTlsBlock: typing view of the module TLS block
 #include "global_names.h"  // global names
 struct AIProcess;
 struct Actor;
@@ -53,10 +54,8 @@ struct Obj15 {
 
 // The per-thread slot at +0x768 is saved and restored around the whole routine.
 extern "C" void sub_140681af0(Actor* actor /* src: GUESS (medium) */, TESObjectREFR* target /* src: GUESS (medium) */) {
-    unsigned tlsIndex = g_tls_index;  // src: GUESS (low)
-    ModuleTlsBlock* tlsData = (ModuleTlsBlock*)*(char**)(__readgsqword(0x58) + (unsigned long long)tlsIndex * 8);  // src: GUESS (low)
-    unsigned savedFlags = tlsData->memContext;  // src: GUESS (low)
-    tlsData->memContext = 0x70;
+    unsigned savedFlags = tls_memContext;  // src: GUESS (low)
+    tls_memContext = MC_AI_HIGH;
     {
         TESPackage* package = (TESPackage*)TESPackage::CreatePackage(6, 0, 0, 0);  // src: GUESS (medium)
         package->packData.packFlags &= 0xfffffff9;
@@ -98,12 +97,12 @@ extern "C" void sub_140681af0(Actor* actor /* src: GUESS (medium) */, TESObjectR
         sub_1406f5160(actor->currentProcess, package);
         AIProcess_ProcessGreet_f45c0(actor->currentProcess, actor, 4, 0x10, g_pPlayer, 0, 0, 0, 1, 0);
         AIProcess_StopCurrentIdle(actor->currentProcess, actor, 0);
-        unsigned prevFlags = tlsData->memContext;  // src: GUESS (low)
+        unsigned prevFlags = tls_memContext;  // src: GUESS (low)
         unsigned innerSaved = prevFlags;  // src: GUESS (low)
-        tlsData->memContext = 0x4e;
+        tls_memContext = MC_NM_PATH;
         ActorMover* handle = actor->GetCurrentActorMover();  // src: GUESS (low)
         ActorMover_ClearPath(handle);
-        tlsData->memContext = innerSaved;
+        tls_memContext = innerSaved;
     }
-    tlsData->memContext = savedFlags;
+    tls_memContext = savedFlags;
 }

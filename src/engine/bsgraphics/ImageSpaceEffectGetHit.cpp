@@ -260,7 +260,7 @@ void ImageSpaceEffectGetHit::Setup(ImageSpaceManager* mgr__p /* src: GUESS (medi
     int countB = entry->countB;  // src: GUESS (low)
     int countA = entry->vsConstantCount - 1;  // src: GUESS (low)
     {
-        TagScope tag(0x21);  // src: GUESS (low) allocation tag for the index arrays
+        AutoMemContext tag(MC_RENDER_IMAGESPACE);  // src: GUESS (low) allocation tag for the index arrays
         Opaque_141582c10_oldIdx0* oldIdx0 = (Opaque_141582c10_oldIdx0*)((Struct_141582c10_pass*)pass)->vertexConstantGroup;  // src: GUESS (medium)
         MMFree(oldIdx0);
         Opaque_141582c10_oldIdx1* oldIdx1 = (Opaque_141582c10_oldIdx1*)((Struct_141582c10_pass*)pass)->pixelConstantGroup;  // src: GUESS (medium)

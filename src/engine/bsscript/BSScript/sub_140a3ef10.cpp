@@ -43,6 +43,6 @@ constexpr Native kNatives[] = {
 }
 
 extern "C" void sub_140a3ef10(VirtualMachine** vm) {
-    game::AllocationTag tag(kBindingTag);
+    AutoMemContext tag(MC_VM_GAME);
     BindNatives(vm, "Cell", false, kNatives);
 }

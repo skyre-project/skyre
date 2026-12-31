@@ -6,7 +6,6 @@
 using namespace navarc;
 
 namespace {
-constexpr unsigned kNavmeshTag = 0x4B;
 constexpr unsigned short kNoTriangle = 0xFFFF;
 
 struct Arc {  // src: SHAPE
@@ -52,7 +51,7 @@ extern "C" void BSNavmesh_FindNextSphereIntersectingEdge(const BSNavmesh* mesh, 
 
 extern "C" bool sub_1411bc8b0(void* /*self*/, BSNavmesh* mesh, unsigned short triangle, int edge, Circle* circle, const Arc* wanted, navwalk::Location* border,
                               Place* end) {
-    const game::AllocationTag tag(kNavmeshTag);
+    const AutoMemContext tag(MC_NM_SYSTEM);
     if (!mesh || triangle == kNoTriangle)
         return false;
     Arc arc = *wanted;

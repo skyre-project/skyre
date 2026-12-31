@@ -1,5 +1,6 @@
 // IMenu: the methods of the class, one per function of the original (docs/code-layout.md).
 // Layout: types/IMenu.h
+#include "mem_context.h"
 #include "types/GFxMovieView.h"
 #include "types/BSUIScaleformData.h"
 #include "types/MessageBoxMenu.h"
@@ -107,17 +108,6 @@ struct Opaque_14116f2a0_rawMem;
 extern "C" void* FxDelegate_ctor(void*);  // 14117a900
 extern "C" long long FxDelegate_RegisterHandler(FxDelegate*, void*);  // 14117a940
 extern "C" long long sub_14117b8c0(void*);
-namespace {
-struct TagScope_14116f2a0 {
-    unsigned old;
-    TagScope_14116f2a0(unsigned tag) {
-        old = tls_memContext;
-        tls_memContext = tag;
-    }
-    ~TagScope_14116f2a0() { tls_memContext = old; }
-};
-}
-
 // sub_14116ed40  name: IMenu::IMenu  // src: GUESS (confidence: high) (stores base vtable then derived vtable, initializes fields; all callers are menu constructors/Create)
 // sub_14116ed40: IMenu constructor
 IMenu* IMenu::Construct() {
@@ -243,7 +233,7 @@ IMenu* IMenu::DeletingDtor(unsigned int flags /* src: GUESS (medium) */) {
 // sub_14117b8c0(a2).
 long long IMenu::RegisterDelegate(GFxMovieRoot* ctx /* src: GUESS (low) */) {
     SKD_FN(14116f2a0);
-    TagScope_14116f2a0 ts(0x46);
+    AutoMemContext ts(MC_UI_SYSTEM);
     void* heap = (*(void**)&GMemory_pGlobalHeap);  // src: GUESS (medium) allocator global
     Opaque_14116f2a0_rawMem* rawMem = (Opaque_14116f2a0_rawMem*)((void* (*)(void*, unsigned int, int))(*(const GMemoryHeap_vtbl**)heap)->Alloc_A)(heap, 0x20, 0);  // src: GUESS (medium) allocation result
     FxDelegate* helperObj;  // src: GUESS (medium) new helper, or null if allocation failed

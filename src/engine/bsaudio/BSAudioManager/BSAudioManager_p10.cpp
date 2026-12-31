@@ -1,5 +1,6 @@
 // BSAudioManager: the methods of the class, one per function of the original (docs/code-layout.md).
 // Layout: types/BSAudioManager.h
+#include "mem_context.h"
 #include "types/BSGameSound.h"
 #include "types/BSAudioManager.h"
 #include "types/MemoryManager.h"
@@ -7,7 +8,6 @@
 #include "types/BSXAudio2Audio.h"
 #include <intrin.h>
 
-extern "C" __declspec(thread) unsigned tls_memContext;
 extern "C" volatile long DAT_143273960;
 extern "C" volatile long DAT_143273964;
 extern "C" volatile long DAT_143273924;
@@ -33,13 +33,6 @@ struct Node {
     Node* next;
     Node* prev;
     char* data;
-};
-
-struct TagScope {
-    unsigned* p;
-    unsigned old;
-    __forceinline TagScope() : p(&tls_memContext), old(tls_memContext) { tls_memContext = 0x2c; }
-    __forceinline ~TagScope() { *p = old; }
 };
 
 }
@@ -158,7 +151,7 @@ __forceinline BSGameSound* NewSoundLike(BSGameSound* original, int soundType) {
 char* BSAudioManager::GetFromCache(unsigned long long fileAndFolder, int sourceID, int alternateID, int soundType) {
     SKD_FN(140cd0640);
     using namespace sound_cache;
-    const TagScope tag;
+    const AutoMemContext tag(MC_AUDIO_SOUND);
     const AudioLock lock;
     CachedSounds& cache = *(CachedSounds*)&this->audioCache;
     Sounds sameSource(8);

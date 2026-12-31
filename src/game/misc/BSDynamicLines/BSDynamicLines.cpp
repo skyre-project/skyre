@@ -1,5 +1,7 @@
 // BSDynamicLines: the methods of the class, one per function of the original (docs/code-layout.md).
 // Layout: types/BSDynamicLines.h
+#include "mem_context.h"
+#include "mem_context.h"
 #include "types/BSGeometryRendererData.h"
 #include "types/MemoryManager.h"
 #include "types/BSLines.h"
@@ -14,13 +16,11 @@
 #include "types/NiCloningProcess.h"
 #include <windows.h>
 #include <intrin.h>
-#include "tls_block.h"
 #include <new>
 #include "global_names.h"  // global names
 
 // Opaque_141570d50_dstData: an object the code only passes on; src: SHAPE (class not known)
 struct Opaque_141570d50_dstData;
-extern "C" __declspec(thread) unsigned tls_memContext;
 extern "C" char vtbl_141b4bc38[];
 extern "C" void* DAT_14331d7c0;
 extern "C" BSLines* BSLines_ctor_70c10(void* self);  // 141570c10
@@ -30,18 +30,6 @@ extern "C" long long crt_NiMalloc(long long id);  // 140eac790
 extern "C" __declspec(dllimport) int* _errno(void);
 extern "C" __declspec(dllimport) void _invalid_parameter_noinfo(void);
 namespace {
-struct TagScope {
-    unsigned* ptr;
-    unsigned old;
-    __forceinline TagScope(unsigned tag) {
-        ptr = &tls_memContext;
-        old = *ptr;
-        *ptr = tag;
-    }
-    __forceinline ~TagScope() {
-        *ptr = old;
-    }
-};
 
 struct DynLinesAlloc {
     char pad[0x178];
@@ -89,14 +77,6 @@ extern "C" void* crt_memset(void* d, int c, unsigned long long n);
 extern "C" unsigned int DAT_14369a278;
 struct MemoryManager;
 // 140cde250
-namespace {
-struct TagScope_141571190 {
-    int* slot;
-    int saved;
-    TagScope_141571190(int* s, int v) : slot(s), saved(*s) { *s = v; }
-    ~TagScope_141571190() { *slot = saved; }
-};
-}
 struct Opaque_141571260_a2;
 struct Opaque_141571260_self;
 extern "C" void BSDynamicLines_ctor_71300(void* self);
@@ -134,20 +114,11 @@ extern "C" void NiBound_ComputeFromData(void* out, int n, void* p);
 extern "C" long long BSGraphics_PackFloatChannelToBytes(void* p, unsigned int d, void* q, unsigned int n,
                                                         unsigned int s, float a, float b, void* c);
 // 140cde250
-namespace {
-struct TagScope_1415717b0 {
-    int* slot;
-    int saved;
-    TagScope_1415717b0(int* s, int v) : slot(s), saved(*s) { *s = v; }
-    ~TagScope_1415717b0() { *slot = saved; }
-};
-}
-
 // sub_141570d50  name: BSDynamicLines::CreateClone  // src: COMMONLIB (slot 0x17 of vtbl_141b4bc38 (RTTI BSDynamicLines) = NiObject::CreateClone in include/RE/N/NiObject.h)
 // BSDynamicLines::CreateClone
 NiObject* BSDynamicLines::CreateClone(void* cloning /* src: GUESS (low) */) {
     SKD_FN(141570d50);
-    TagScope tag(0x3D);
+    AutoMemContext tag(MC_GB_SYSTEM);
     BSDynamicLines* clone = (BSDynamicLines*)(new DynLinesAlloc());  // src: GUESS (medium)
     BSGeometry_CopyMembers((char*)this, (char*)clone, cloning);  // src: GUESS (low)
 
@@ -311,11 +282,10 @@ void BSDynamicLines::CopyMembers_141570f10(BSDynamicLines* dst /* src: GUESS (me
 // static
 BSDynamicLines* BSDynamicLines::CreateObject() {
     SKD_FN(141571190);
-    ModuleTlsBlock* base = *(ModuleTlsBlock**)(__readgsqword(0x58) + (unsigned long long)g_tls_index * 8);  // src: GUESS (medium) (per-thread block from TLS index)
-    int* slot = (int*)&base->memContext;  // src: GUESS (medium) (TLS per-thread tag slot)
+    unsigned* slot = &tls_memContext;  // src: GUESS (medium) (TLS per-thread tag slot)
     BSDynamicLines* result = nullptr;  // src: GUESS (high) (returned value)
     {
-        TagScope_141571190 tag(slot, 0x3d);  // src: GUESS (high) (RAII tag scope restored on exit)
+        AutoMemContext tag(MC_GB_SYSTEM);  // src: GUESS (high) (RAII tag scope restored on exit)
         BSDynamicLines* obj = (BSDynamicLines*)MemoryManager::Instance().Allocate(0x178, 0, 0);  // src: GUESS (high) (allocated object, size 0x178)
         if (obj) {
             obj->Construct_141570c10();
@@ -394,11 +364,10 @@ long long BSDynamicLines::UpdateDynamicColors(char* outBuffer /* src: GUESS (low
 // static
 BSDynamicLines* BSDynamicLines::AllocateAndConstruct() {
     SKD_FN(1415717b0);
-    ModuleTlsBlock* base = (ModuleTlsBlock*)*(char**)(__readgsqword(0x58) + (unsigned long long)g_tls_index * 8);  // src: GUESS (low) (TLS block base)
-    int* slot = (int*)&base->memContext;  // src: GUESS (medium) (TLS tag slot)
+    unsigned* slot = &tls_memContext;  // src: GUESS (medium) (TLS tag slot)
     BSDynamicLines* r = nullptr;  // src: GUESS (high) (return value)
     {
-        TagScope_1415717b0 tag(slot, 0x3d);  // src: GUESS (medium) (scoped tag restore)
+        AutoMemContext tag(MC_GB_SYSTEM);  // src: GUESS (medium) (scoped tag restore)
         BSDynamicLines* obj = (BSDynamicLines*)MemoryManager::Instance().Allocate(0x178, 0, 0);  // src: GUESS (medium)
         if (obj) {
             obj->Construct_141570c10();

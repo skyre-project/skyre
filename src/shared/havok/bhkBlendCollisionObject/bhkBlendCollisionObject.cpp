@@ -1,5 +1,7 @@
 // bhkBlendCollisionObject: the methods of the class, one per function of the original (docs/code-layout.md).
 // Layout: types/bhkBlendCollisionObject.h
+#include "mem_context.h"
+#include "mem_context.h"
 #include "types/bhkWorldM.h"
 #include "types/hkpWorldObject.h"
 #include "types/bhkRigidBody.h"
@@ -165,28 +167,18 @@ extern "C" void WeaponObject_UpdateConstraints(char* self, bool one, unsigned in
 namespace {
 struct TagScope {
     char* base;
-    unsigned int old;
-    TagScope(char* b, unsigned int v) : base(b), old(*(unsigned int*)(b + 0x768)) {
-        *(unsigned int*)(b + 0x768) = v;
+    unsigned old;
+    TagScope(char* b, unsigned v) : base(b), old(*(unsigned*)(b + 0x768)) {
+        *(unsigned*)(b + 0x768) = v;
     }
-    ~TagScope() { *(unsigned int*)(base + 0x768) = old; }
+    ~TagScope() { *(unsigned*)(base + 0x768) = old; }
 };
 }
-extern "C" __declspec(thread) unsigned tls_memContext;
 extern "C" void* vtbl_141a85198;
 extern "C" int DAT_1433379e8;
 extern "C" void bhkNiCollisionObject_CloneBodyReference_Thunk_5cd50(__int64 aw1, __int64 aw2, __int64 aw3);  // 14105cd50
 extern "C" bhkNiCollisionObject* bhkNiCollisionObject_ctor_6add0(char* self);  // 14106add0
 namespace {
-struct TagScope_14108c8e0 {
-    unsigned old;
-    __forceinline TagScope_14108c8e0(unsigned tag) : old(tls_memContext) {
-        tls_memContext = tag;
-    }
-    __forceinline ~TagScope_14108c8e0() {
-        tls_memContext = old;
-    }
-};
 
 struct BlendCollisionObj {
     char pad[0x48];
@@ -346,7 +338,7 @@ unsigned int bhkBlendCollisionObject::InitWithBody(unsigned int flags /* src: GU
 // sub_14108c8e0: clones a bhkBlendCollisionObject instance
 void* bhkBlendCollisionObject::CreateClone(NiCloningProcess* cloning /* src: GUESS (low) */) {
     SKD_FN(14108c8e0);
-    TagScope_14108c8e0 scope(0x45);  // this: GUESS (low)
+    AutoMemContext scope(MC_GB_COLLISION);  // this: GUESS (low)
     BlendCollisionObj* obj = new BlendCollisionObj();  // this: GUESS (medium)
     bhkNiCollisionObject_CloneBodyReference_Thunk_5cd50((__int64)this, (__int64)obj, (__int64)cloning);
     ((Struct_14108c8e0_obj*)obj)->velGain = this->velGain;
@@ -766,9 +758,7 @@ void bhkBlendCollisionObject::ForceUpdateWorldData() {
 bhkBlendCollisionObject* bhkBlendCollisionObject::Create() {
     SKD_FN(14108cc30);
     try {
-        ModuleTlsBlock* tlsBlock = (ModuleTlsBlock*)((char**)__readgsqword(0x58))[g_tls_index];  // src: GUESS (medium)
-        unsigned savedTlsValue = tlsBlock->memContext;  // src: GUESS (medium)  // saved so it can be restored below
-        tlsBlock->memContext = 0x45;
+        AutoMemContext tag(MC_GB_COLLISION);
         bhkBlendCollisionObject* blendObj = (bhkBlendCollisionObject*)MemoryManager::Instance().Allocate(0x48, 0, false);  // src: GUESS (high)
         if (blendObj) {
             blendObj->Construct_14106add0();  // src: GUESS (low)
@@ -783,7 +773,6 @@ bhkBlendCollisionObject* bhkBlendCollisionObject::Create() {
         } else {
             blendObj = nullptr;
         }
-        tlsBlock->memContext = savedTlsValue;
         return blendObj;  // src: GUESS (low)
     } catch (...) {
         throw;

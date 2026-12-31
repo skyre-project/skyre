@@ -43,7 +43,7 @@ struct RNode {
 extern "C" Ref* sub_1402a48a0(float posX /* src: GUESS (low) */, float posY /* src: GUESS (low) */,
                               int kind /* src: GUESS (low) */, float scale /* src: GUESS (low) */,
                               float speed /* src: GUESS (low) */) {
-    TagScope tag(0x21);  // src: GUESS (medium)
+    AutoMemContext tag(MC_RENDER_IMAGESPACE);  // src: GUESS (medium)
     ImageSpaceModifierInstanceDOF* mem = (ImageSpaceModifierInstanceDOF*)mmAlloc(0x78);  // src: GUESS (medium)
     // -10001.0f is the far value passed to the effect ctor (retail 0x14181ee4c)
     Ptr obj(mem ? (Ref*)mem->Construct_1402a4720(scale, -10001.0f, kind, posX, posY, nullptr, speed) : nullptr);  // src: GUESS (medium)

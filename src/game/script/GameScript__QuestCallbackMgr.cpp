@@ -1,5 +1,6 @@
 // GameScript__QuestCallbackMgr: the methods of the class, one per function of the original (docs/code-layout.md).
 // Layout: types/GameScript__QuestCallbackMgr.h
+#include "mem_context.h"
 #include "types/GameScript__QuestCallbackMgr.h"
 #include "types/MemoryManager.h"
 #include "types/SkyrimScript__QuestCallbackMgr.h"
@@ -61,7 +62,6 @@ struct Struct_1409c6480_node {
 };
 static_assert(sizeof(Struct_1409c6480_node) == 0x38, "Struct_1409c6480_node layout");
 }
-extern "C" __declspec(thread) unsigned tls_memContext;
 extern "C" __declspec(dllimport) unsigned long __stdcall GetCurrentThreadId(void);
 extern "C" char DAT_1420bca38[];
 extern "C" void** BSAutoLock_BSSpinLock_ctor(void** guard, volatile unsigned long* lock);  // 140199fa0
@@ -84,7 +84,7 @@ long long GameScript__QuestCallbackMgr::WaitForQuestStage(int key /* src: GUESS 
     SKD_FN(1409c6480);
     SkyrimScript__QuestCallbackMgr* self /* src: GUESS (medium) */ = (SkyrimScript__QuestCallbackMgr*)this;
     unsigned savedTag = tls_memContext;  // src: GUESS (high) saved and restored around the call
-    tls_memContext = 0x14;  // tag the TLS slot for the duration of this lookup
+    tls_memContext = MC_VM_SYSTEM;  // tag the TLS slot for the duration of this lookup
 
     unsigned char result = 0;  // src: GUESS (medium) return value of sub_1409c88f0
     void* guardBuf[9];  // src: GUESS (medium) guard storage passed to sub_140199fa0

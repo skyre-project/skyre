@@ -1,17 +1,9 @@
 // tag_ref28_spin_release.h -- helpers shared by the bsa49 reconstructions.
 #pragma once
+#include "mem_context.h"
 #include "slots.h"
 #include <intrin.h>
 #define F_(T, p, off) (*(T*)((char*)(p) + (off)))
-
-extern "C" __declspec(thread) unsigned tls_memContext;
-namespace {
-struct TagScope {
-  unsigned old;
-  __forceinline TagScope(unsigned v) { old = tls_memContext; tls_memContext = v; }
-  __forceinline ~TagScope() { tls_memContext = old; }
-};
-}
 
 extern "C" __declspec(dllimport) unsigned long __stdcall GetCurrentThreadId(void);
 extern "C" void BSAutoLock_BSSpinLock_ctor(void*, void*);  // 140199fa0

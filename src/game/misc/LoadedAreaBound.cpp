@@ -1,5 +1,6 @@
 // LoadedAreaBound: the methods of the class, one per function of the original (docs/code-layout.md).
 // Layout: types/LoadedAreaBound.h
+#include "mem_context.h"
 #include "types/hkContainerHeapAllocator__Allocator.h"
 #include "ref_release.h"
 #include "types/bhkSerializable.h"
@@ -72,7 +73,6 @@ extern "C" float DAT_14331c460;
 extern "C" void __cdecl EHVectorConstructorIterator(void* ptr, unsigned long long size, unsigned long long count, void(__cdecl* ctor)(void*), void(__cdecl* dtor)(void*));  // 1415a7fc4
 extern "C" void __cdecl sub_140403010(void* p);
 extern "C" long long NiPointer_dtor_03190(void** refSlot);  // 140403190
-extern "C" __declspec(thread) unsigned tls_memContext;
 extern "C" void** bhkWorldObject_ctor(void** self);  // 141047aa0
 extern "C" void bhkAabbPhantom_Init(long long* self, unsigned* desc);  // 1410838a0
 extern "C" void hkpAabbPhantom_setAabb(char* self, void* aabb);  // 140b4ef10
@@ -138,9 +138,7 @@ struct LoadedAreaBoundObj : NiRefObjectBase {
 
     __forceinline ~LoadedAreaBoundObj() noexcept {
         vftable = vtbl_141867458;
-        unsigned* tagPtr = &tls_memContext;
-        unsigned oldTag = *tagPtr;
-        *tagPtr = 0x34;
+        AutoMemContext tag(MC_HAVOK_PHANTOM);
         for (int i = 0; i < 6; ++i) {
             volatile long* p = (volatile long*)arr[i].ptr;
             if (p) {
@@ -148,7 +146,6 @@ struct LoadedAreaBoundObj : NiRefObjectBase {
                 refs::Release((NiRefObject*)p);
             }
         }
-        *tagPtr = oldTag;
     }
 };
 }
@@ -184,9 +181,7 @@ struct LoadedAreaBound_1404000a0 : NiRefObjectBase_1404000a0 {
 
     ~LoadedAreaBound_1404000a0() noexcept {
         this->vtbl = vtbl_141867458;
-        unsigned* tlsTagPtr = &tls_memContext;  // src: GUESS (medium) TLS slot holding the current tag
-        unsigned savedTag = *tlsTagPtr;  // src: GUESS (medium) tag to restore on exit
-        *tlsTagPtr = 0x34;
+        AutoMemContext tag(MC_HAVOK_PHANTOM);
         for (int i = 0; i < 6; ++i) {
             char* refObj = (char*)elems[i].p;  // src: GUESS (medium) ref-counted object held by this element
             if (refObj) {
@@ -196,7 +191,6 @@ struct LoadedAreaBound_1404000a0 : NiRefObjectBase_1404000a0 {
                 }
             }
         }
-        *tlsTagPtr = savedTag;
     }
 };
 }
@@ -366,7 +360,7 @@ LoadedAreaBound* LoadedAreaBound::Construct(float extra0 /* src: GUESS (low) */,
 unsigned LoadedAreaBound::sub_140400e30(TESObjectCELL* refr /* src: GUESS (medium) */, float* queryBox /* src: GUESS (medium) */) {
     SKD_FN(140400e30);
     unsigned oldTag = tls_memContext;
-    tls_memContext = 0x34;
+    tls_memContext = MC_HAVOK_PHANTOM;
     bhkWorld* world = refr->GetbhkWorld();  // src: GUESS (medium)
     volatile long** faceSlot = (volatile long**)&this->boundaryPhantoms;  // src: GUESS (medium)
     for (unsigned face = 0; face < 6; ++face, ++faceSlot) {

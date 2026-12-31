@@ -1,5 +1,6 @@
 // core6_common.h -- helpers shared by the core3 (shared-core campaign) reconstructions.
 #pragma once
+#include "mem_context.h"
 #include "types/MemoryManager.h"
 
 // MemoryManager singleton + lazy once-init guard.
@@ -15,11 +16,3 @@ __forceinline void MMFree(void* p) {
 
 // ---- core7 additions ----
 // Module-TLS alloc-tag word (retail secrel +0x768); defined selectany so every core7 TU shares one slot.
-extern "C" __declspec(thread) unsigned tls_memContext;
-namespace {
-struct TagScope7 {
-    unsigned saved;
-    __forceinline explicit TagScope7(unsigned v) { saved = tls_memContext; tls_memContext = v; }
-    __forceinline ~TagScope7() { tls_memContext = saved; }
-};
-}

@@ -1,5 +1,6 @@
 // name: BSGraphics::Renderer::CaptureFrameBuffer  // src: GUESS (confidence: low) (Lock/Unlock around a write on one path; 3*w*h byte count suggests RGB readback; allocator call on th)
 // sub_140665de0: TLS-tagged dispatch; a1 != 0 runs three calls on DAT_143331f40, else an indirect allocator-style call that updates the counter at [8].
+#include "mem_context.h"
 #include <intrin.h>
 #include <stdint.h>
 #include "global_names.h"  // global names
@@ -35,7 +36,7 @@ struct TagScope {
 
 extern "C" __int64 sub_140665de0(Struct_140665de0_payload* payload /* src: GUESS (low) */, int* dims /* src: GUESS (low) */) {
     // Tag the per-thread slot for the duration of the call; restored on scope exit.
-    TagScope tag((int*)(*(char**)(__readgsqword(0x58) + (unsigned long long)g_tls_index * 8) + 0x768));  // src: GUESS (low)
+    TagScope tag((int*)&tls_memContext);  // src: GUESS (low)
     Opaque_140665de0_slot* slot /* src: GUESS (low) */;
     if (payload) {
         slot = (Opaque_140665de0_slot*)BSGraphics_gRenderer;

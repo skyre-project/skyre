@@ -1,5 +1,6 @@
 // BGSOutfit: the methods of the class, one per function of the original (docs/code-layout.md).
 // Layout: types/BGSOutfit.h
+#include "mem_context.h"
 #include <stdint.h>
 #include <new>
 #include "types/BGSOutfit.h"
@@ -78,14 +79,6 @@ struct BGSOutfit_1402646f0 : BaseForm {
 };
 }
 extern "C" void BSTArrayHeapAllocator_Deallocate(void** holder) throw(...);  // 140ce0ed0
-extern "C" __declspec(thread) unsigned tls_memContext;
-namespace {
-struct TagScope {
-    unsigned old;
-    explicit TagScope(unsigned v) : old(tls_memContext) { tls_memContext = v; }
-    ~TagScope() { tls_memContext = old; }
-};
-}
 extern "C" void TESForm_LoadForm(void* self, void* file);  // 1401e6900
 struct MemoryManager;
 extern "C" unsigned int TESForm_SetInitialized(char* a, char* b);  // 1401e60b0
@@ -98,26 +91,8 @@ extern "C" TESForm* TESForm_GetFormByNumericID(unsigned key);  // 1401e5860
 extern "C" TESFile* TESForm_GetFile(TESForm* form, int n);  // 1401e5ae0
 extern "C" void TESForm_AddCompileIndex(unsigned* hdr, long long ctx);  // 1401e6d00
 extern "C" void BSTArrayBase_MoveItems(void* self, char* base, int dstIdx, int srcIdx, int count, int elemSize);  // 140ce0980
-namespace {
-struct TagScope_140264b90 {
-    unsigned old;
-    __forceinline explicit TagScope_140264b90(unsigned v) : old(tls_memContext) { tls_memContext = v; }
-    __forceinline ~TagScope_140264b90() { tls_memContext = old; }
-};
-}
 // 1415a743c
 namespace {
-
-struct TagScope_140264d80 {
-    unsigned* slot;
-    unsigned old;
-    __forceinline TagScope_140264d80(unsigned tag) : slot(&tls_memContext), old(*slot) {
-        *slot = tag;
-    }
-    __forceinline ~TagScope_140264d80() {
-        *slot = old;
-    }
-};
 
 struct ArrAlloc_140264d80 {
     void* data;
@@ -165,7 +140,7 @@ struct BGSOutfit_140264d80 : TESFormBase {
 
     __forceinline ~BGSOutfit_140264d80() {
         vftable = ((void**)vtbl_14180e338);
-        TagScope_140264d80 tag(0x65);
+        AutoMemContext tag(MC_GAME_FORMS);
         outfitItems.Deallocate();
     }
 };
@@ -184,7 +159,7 @@ void* BGSOutfit::Construct() {
 // Sets TLS tag word to 0x65 for the scope; if this->+0x20 is non-null, releases it and clears this->+0x30.
 void BGSOutfit::ClearData() {
     SKD_FN(140264820);
-    TagScope t(0x65);
+    AutoMemContext t(MC_GAME_FORMS);
     Struct_140264820_holder* holder = (Struct_140264820_holder*)&this->outfitItems;
     if (*(void**)holder) {
         BSTArrayHeapAllocator_Deallocate((void**)holder);
@@ -201,7 +176,7 @@ void BGSOutfit::ClearData() {
 // then the block is freed. Always returns true.
 bool BGSOutfit::Load(TESFile* mod) {
     SKD_FN(1402648a0);
-    g4::TagScope scope(0x65);
+    AutoMemContext scope(MC_GAME_FORMS);
     TESForm_LoadForm(this, mod);
     TESForm_SetInitialized((char*)this, false);
     int tag = mod->GetCurrentSubRecordType();
@@ -212,7 +187,7 @@ bool BGSOutfit::Load(TESFile* mod) {
                 this->LoadVMData(mod);
                 break;
             case 0x44494445: {  // 'EDID'
-                g4::TagScope inner(0x65);
+                AutoMemContext inner(MC_GAME_FORMS);
                 g4::ScrapBuf buf(mod->actualChunkSize, 8);
                 Opaque_1402648a0_p* p = (Opaque_1402648a0_p*)buf.p;
                 mod->ReadData(p, 0x200);
@@ -275,7 +250,7 @@ bool BGSOutfit::Load(TESFile* mod) {
 long long BGSOutfit::InitItemImpl_140264b90() {
     SKD_FN(140264b90);
     BGSOutfit* const self_ = this;
-    TagScope_140264b90 ts(0x65);
+    AutoMemContext ts(MC_GAME_FORMS);
     long long result = self_->formFlags >> 3;
     if ((self_->formFlags & 8) == 0) {
         unsigned index = 0;

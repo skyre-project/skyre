@@ -1,5 +1,6 @@
 // BGSRagdoll: the methods of the class, one per function of the original (docs/code-layout.md).
 // Layout: types/BGSRagdoll.h
+#include "mem_context.h"
 #include "types/BGSRagdoll.h"
 #include "bst_array_owner.h"
 #include <stddef.h>
@@ -17,7 +18,6 @@ extern "C" char DAT_141858320[];  // its TESModel part
 extern "C" char DAT_1420db9f8[];
 extern "C" char DAT_1420e8f60[];
 extern "C" char DAT_1420de3d0[];
-extern "C" __declspec(thread) unsigned tls_memContext;
 
 extern "C" void FreeBlockAndNull(void* text) throw(...);  // 14010d6a0: BSString::~BSString
 extern "C" bool BSString_Set_0d710(BSStr* self, const char* src, unsigned reserve) throw(...);  // 14010d710
@@ -198,12 +198,6 @@ struct Ragdoll : BasesWithFunctions {
 static_assert(offsetof(Ragdoll, feedback) == 0x58 && offsetof(Ragdoll, footIK) == 0xB0 && offsetof(Ragdoll, lookIK) == 0x100, "Ragdoll layout");
 static_assert(offsetof(Ragdoll, grabIK) == 0x138 && offsetof(Ragdoll, poseMatching) == 0x170 && sizeof(Ragdoll) == 0x1A0, "Ragdoll layout");
 
-struct TagScope {  // what the memory of this thread is counted for
-    unsigned old;
-    __forceinline explicit TagScope(unsigned tag) : old(tls_memContext) { tls_memContext = tag; }
-    __forceinline ~TagScope() { tls_memContext = old; }
-};
-
 struct ScrapBuffer {  // MemoryManager::AutoScrapBuffer
     char* data;
     __forceinline ScrapBuffer(unsigned long long size, unsigned long long align) { MemoryManager_AutoScrapBuffer_ctor(this, size, align); }
@@ -347,7 +341,7 @@ bool BGSRagdoll::Load(TESFile* mod) {
     for (int tag = mod->GetCurrentSubRecordType(); tag != 0; tag = mod->GetCurrentSubRecordType()) {  // src: GUESS (medium)
         switch (tag) {
         case Tag("EDID"): {
-            TagScope scope(0x65);  // src: GUESS (medium)
+            AutoMemContext scope(MC_GAME_FORMS);  // src: GUESS (medium)
             ScrapBuffer editorID(mod->actualChunkSize, 8);  // src: GUESS (medium)
             mod->ReadData(editorID.data, 0x200);
             this->SetFormEditorID(editorID.data);

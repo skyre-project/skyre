@@ -1,5 +1,6 @@
 // name: bhkWorld::DispatchQueryResult  // src: GUESS (confidence: low) (builds a 0x100-byte ref-counted result object, fills its array from the request, then calls vfunc +0)
 // sub_1410a98c0: builds a ref-counted navigation/pathing object from sub_1410aaf10/sub_1410ac0e0 and dispatches it via vfunc +0x170
+#include "mem_context.h"
 #include "types/hkMemoryAllocator.h"
 #include "types/NiRefObject.h"
 #include "types/MemoryManager.h"
@@ -46,7 +47,6 @@ struct ArrData {
 
 }  // namespace
 
-extern "C" __declspec(thread) unsigned int tls_memContext;
 extern "C" __m128 DAT_141829440;
 extern "C" float DAT_141a838f0;
 extern "C" void** DAT_1420bce08;
@@ -63,16 +63,6 @@ extern "C" unsigned int VisitNodeTree_aaf10(void* node, void* visitor);  // 1410
 extern "C" void* sub_1410ac0e0(void* a1, void* a2);
 
 namespace {
-
-struct TagScope {
-    unsigned int oldTag;
-    __forceinline TagScope(unsigned int tag) : oldTag(tls_memContext) {
-        tls_memContext = tag;
-    }
-    __forceinline ~TagScope() {
-        tls_memContext = oldTag;
-    }
-};
 
 struct HandleMember {
     void* ptr;
@@ -199,7 +189,7 @@ struct __declspec(align(16)) EventPayload {
 extern "C" void sub_1410a98c0(void* self /* src: GUESS (medium) */,
                               Struct_1410a98c0_request* request /* src: GUESS (low) */,
                               int queryType /* src: GUESS (medium) */) {
-    TagScope tagScope(0x35);  // sets the alloc tag for everything below
+    AutoMemContext tagScope(MC_HAVOK_SHAPE);  // sets the alloc tag for everything below
     QueryData q(queryType, (void* const*)&request->unk10);  // src: GUESS (medium)
     VisitNodeTree_aaf10(request, &q);
 

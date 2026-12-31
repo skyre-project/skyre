@@ -1,5 +1,6 @@
 // BSFaceGenKeyframeExclusive: the methods of the class, one per function of the original (docs/code-layout.md).
 // Layout: types/BSFaceGenKeyframeExclusive.h
+#include "mem_context.h"
 #include "types/Struct_140430b50.h"
 #include "types/MemoryManager.h"
 #include "types/BSFaceGenKeyframeExclusive.h"
@@ -45,18 +46,8 @@ struct Struct_140430b50_kf1 {
 };
 static_assert(sizeof(Struct_140430b50_kf1) == 0x10, "Struct_140430b50_kf1 layout");
 }
-extern "C" __declspec(thread) unsigned tls_memContext;
 extern "C" void* vtbl_1418bec88[];
 namespace {
-struct TagScope {
-    unsigned old;
-    __forceinline TagScope(unsigned tag) : old(tls_memContext) {
-        tls_memContext = tag;
-    }
-    __forceinline ~TagScope() {
-        tls_memContext = old;
-    }
-};
 
 struct KeyframeExclusive {
     void* vftable;
@@ -153,7 +144,7 @@ void BSFaceGenKeyframeExclusive::Reset(bool initToZero) {
 void* BSFaceGenKeyframeExclusive::Clone() {
     SKD_FN(140430dc0);
     BSFaceGenKeyframeExclusive* original /* src: GUESS (high) */ = this;
-    TagScope scope(0x54);  // src: GUESS (medium) RAII tag restore
+    AutoMemContext scope(MC_FG_ANIM);  // src: GUESS (medium) RAII tag restore
     KeyframeExclusive* clone = new KeyframeExclusive(((KeyframeExclusive*)original));  // src: GUESS (high) copy of the argument
     float val = original->timer;  // src: GUESS (medium) source value to sync
     if (val != clone->unkC) {

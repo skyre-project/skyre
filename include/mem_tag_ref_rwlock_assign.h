@@ -1,5 +1,6 @@
 // mem_tag_ref_rwlock_assign.h -- shared helpers for the swarm-h6 (hard-tail tier) reconstructions.
 #pragma once
+#include "mem_context.h"
 #include "types/MemoryManager.h"
 #include "slots.h"
 #include <intrin.h>
@@ -7,14 +8,8 @@
 
 // Per-thread "allocation tag" dword living in the module .tls block at secrel 0x768.
 // selectany so the whole-tree relink keeps one copy (never a bare per-TU thread var).
-extern "C" __declspec(thread) unsigned tls_memContext;
 
 // TLS scope guard: save tag, set a new value, restore on exit -> gives the -2 EH frame.
-struct TagScope {
-    unsigned saved;
-    explicit TagScope(unsigned v) { saved = tls_memContext; tls_memContext = v; }
-    ~TagScope() { tls_memContext = saved; }
-};
 
 // MemoryManager singleton (lazy once-init) + 4-arg Allocate(this,size,align,aligned).
 

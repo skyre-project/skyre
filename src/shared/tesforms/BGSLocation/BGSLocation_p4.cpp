@@ -34,7 +34,7 @@ void BGSLocation::SetRefMetaDataFlag(unsigned key, unsigned bit, bool set) {
     unsigned k[1];  // src: GUESS (medium) (one-element key array passed to the registry write)
     k[0] = key;
     char out[8];  // src: GUESS (low) (output buffer for sub_14029c3a0)
-    TagScope tag(0x6b);  // src: GUESS (medium) (alloc tag scope)
+    AutoMemContext tag(MC_GAME_WORLD);  // src: GUESS (medium) (alloc tag scope)
     LockG lock(MetaMapLock);  // src: GUESS (high) (RAII guard around the registry write)
     BSTScatterTable_InsertOrAssign_9c3a0(g_BGSLocation_data, k, &cur, out);
 }

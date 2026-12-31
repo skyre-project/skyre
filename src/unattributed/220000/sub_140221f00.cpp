@@ -1,5 +1,7 @@
 // name: ProcessLockedNodeList  // src: GUESS (confidence: low) (spin-lock at head+0x10, walks linked nodes, fills owner arrays via ReserveSlot, sets TLS tag 0x6d)
 // Spin-lock guarded walk over linked BSTArray-style nodes; sets TLS tag 0x6d for the duration.
+#include "mem_context.h"
+#include "mem_context.h"
 #include "module_tls.h"
 #include "types/NiAVObject.h"
 #include <windows.h>
@@ -94,11 +96,11 @@ struct TagScope {
     unsigned saved;  // src: GUESS (medium) previous tag value
     TagScope() {
         tls = (char*)((void**)__readgsqword(0x58))[g_tls_index];
-        saved = ((ModuleTls*)tls)->memContext;
-        ((ModuleTls*)tls)->memContext = 0x6d;
+        saved = tls_memContext;
+        tls_memContext = MC_GAME_PROJECTILE;
     }
     ~TagScope() {
-        ((ModuleTls*)tls)->memContext = saved;
+        tls_memContext = saved;
     }
 };
 }

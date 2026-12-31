@@ -1,5 +1,6 @@
 // NiPSysSphereEmitter: the methods of the class, one per function of the original (docs/code-layout.md).
 // Layout: types/NiPSysSphereEmitter.h
+#include "mem_context.h"
 #include "types/MemoryManager.h"
 #include "types/NiPSysVolumeEmitter.h"
 #include "types/NiPSysSphereEmitter.h"
@@ -12,18 +13,7 @@
 #include "global_names.h"  // global names
 extern "C" void NiPSysVolumeEmitter_CopyMembers(char* a, char* b, void* c);  // 140fc0300
 extern "C" char DAT_141a66df8[];
-extern "C" __declspec(thread) unsigned tls_memContext;
 // module TLS +0x768: the allocation-tag word
-namespace {
-struct TagScope {
-    unsigned old;  // src: GUESS (medium)
-    TagScope() {
-        old = tls_memContext;
-        tls_memContext = 0x42;
-    }
-    ~TagScope() { tls_memContext = old; }
-};
-}
 extern "C" __declspec(dllimport) int rand(void);
 extern "C" float DAT_14331c6f0[];
 extern "C" float DAT_14331cef0[];
@@ -32,27 +22,12 @@ extern "C" char DAT_141a600d8[];
 extern "C" void operator_delete_sized(void* block, unsigned int size);  // 1415a743c
 struct MemoryManager;
 // 140cde250
-namespace {
-struct TagScope_140fb9c40 {
-    unsigned old;  // src: GUESS (medium)
-    TagScope_140fb9c40(unsigned v /* src: GUESS (medium) */) : old(tls_memContext) { tls_memContext = v; }
-    ~TagScope_140fb9c40() { tls_memContext = old; }
-};
-}
 // 140cde250
-namespace {
-struct TagScope_140fba040 {
-    unsigned old;
-    TagScope_140fba040(unsigned v) : old(tls_memContext) { tls_memContext = v; }
-    ~TagScope_140fba040() { tls_memContext = old; }
-};
-}
-
 // sub_140fb9a00  name: NiPSysSphereEmitter::CreateClone  // src: FO4_PDB (NiPSysSphereEmitter::CreateClone, vttail_end sim 0.74)
 // sub_140fb9a00: allocate NiPSysSphereEmitter (0x80 bytes), init it, call sub_140fc0300 under TLS tag 0x42.
 NiObject* NiPSysSphereEmitter::CreateClone(void* initArg /* src: GUESS (low) */) {
     SKD_FN(140fb9a00);
-    TagScope tag;  // src: GUESS (high) (RAII guard around the allocation tag word)
+    AutoMemContext tag(MC_GB_PARTICLES);  // src: GUESS (high) (RAII guard around the allocation tag word)
     NiPSysSphereEmitter* alloc = (NiPSysSphereEmitter*)MemoryManager::Instance().Allocate(0x80, 0, false);  // src: GUESS (medium)
     NiPSysSphereEmitter* obj;  // src: GUESS (medium)
     if (alloc) {
@@ -175,7 +150,7 @@ NiPSysSphereEmitter* NiPSysSphereEmitter::DeletingDtor(unsigned int deleteFlags 
 NiPSysSphereEmitter* NiPSysSphereEmitter::CreateObject() {
     SKD_FN(140fb9c40);
     try {
-        TagScope_140fb9c40 scope(0x42);  // src: GUESS (medium)
+        AutoMemContext scope(MC_GB_PARTICLES);  // src: GUESS (medium)
         NiPSysSphereEmitter* self = (NiPSysSphereEmitter*)MemoryManager::Instance().Allocate(0x80, 0, false);  // src: GUESS (medium)
         if (self) {
             self->Construct_140fc05f0();
@@ -194,7 +169,7 @@ NiPSysSphereEmitter* NiPSysSphereEmitter::CreateObject() {
 NiPSysSphereEmitter* NiPSysSphereEmitter::Create() {
     SKD_FN(140fba040);
     try {
-        TagScope_140fba040 scope(0x42);  // src: GUESS (low)
+        AutoMemContext scope(MC_GB_PARTICLES);  // src: GUESS (low)
         NiPSysSphereEmitter* emitter = (NiPSysSphereEmitter*)MemoryManager::Instance().Allocate(0x80, 0, false);  // src: GUESS (medium)
         if (emitter) {
             emitter->Construct_140fc05f0();  // src: GUESS (low)

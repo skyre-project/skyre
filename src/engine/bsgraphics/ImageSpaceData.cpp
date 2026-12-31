@@ -1,5 +1,6 @@
 // ImageSpaceData: the methods of the class, one per function of the original (docs/code-layout.md).
 // Layout: types/ImageSpaceData.h
+#include "mem_context.h"
 #include "types/ImageSpaceData.h"
 #include <intrin.h>
 #include "global_names.h"  // global names
@@ -8,7 +9,6 @@
 // value at +0x98 and +0x34..+0x3c are multiplied by K / old; the same for +0x50 (from +0x9c) and +0x54..+0x5c.
 // If the float at +0x84 is zero, the four dwords at +0x40..+0x4c are copied to +0x84..+0x90.
 extern "C" char DAT_141b5be28[];
-extern "C" __declspec(thread) unsigned tls_memContext;
 // sub_141536f80: copy the 0x50-byte settings block from src into dst, then keep the value at +0x30 in +0x98 and
 // scale the three floats at +0x34/+0x38/+0x3c by it (called by the image-space manager init sub_1414ed620).
 namespace {
@@ -78,8 +78,7 @@ void ImageSpaceData::NormalizeColors() {
 void ImageSpaceData::ApplyBaseModifier(const float* multiplier /* src: GUESS (medium) */, const float* offset /* src: GUESS (medium) */, float weight /* src: GUESS (medium) */) {
     SKD_FN(1415370b0);
     float* floatBlock = (float*)this;
-    unsigned oldTag = tls_memContext;
-    tls_memContext = 0x21;
+    AutoMemContext tag(MC_RENDER_IMAGESPACE);
 
     floatBlock[0] = floatBlock[0] - (floatBlock[0] - (floatBlock[0] * multiplier[0] + offset[0])) * weight;
     floatBlock[1] = floatBlock[1] - (floatBlock[1] - (floatBlock[1] * multiplier[1] + offset[1])) * weight;
@@ -107,7 +106,6 @@ void ImageSpaceData::ApplyBaseModifier(const float* multiplier /* src: GUESS (me
     floatBlock[14] = w * multiplier[14] + floatBlock[14];
     floatBlock[15] = w * multiplier[15] + floatBlock[15];
 
-    tls_memContext = oldTag;
 }
 
 // sub_141536f80  name: ImageSpaceData::SetBaseData  // src: GUESS (confidence: medium) (copies the 0x50-byte base data and scales tint colour by its amount; ResetToBaseData calls it)

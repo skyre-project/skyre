@@ -25,10 +25,10 @@ extern "C" BSExtraData* ExtraDataList_Add(void*, BSExtraData*);
 extern "C" char vtbl_1417ea6f8[];
 
 // sub_140171690  name: ExtraDataList::SetExtraAmmo  // src: GUESS (confidence: medium) (find-or-create extra 0x6a, stores ptr and count, removes it when null/zero; calls ExtraDataList::Add)
-// ExtraAmmo setter: under TagScope(0x61) + lock(this+0x18); find/create extra 0x6a, set (ptr,count); clear when null/0.
+// ExtraAmmo setter: under AutoMemContext(0x61) + lock(this+0x18); find/create extra 0x6a, set (ptr,count); clear when null/0.
 void ExtraDataList::SetExtraAmmo(long long ptr /* src: GUESS (low) */, int cnt /* src: GUESS (medium) */) {
     SKD_FN(140171690);
-    TagScope tag(0x61);  // src: GUESS (low) scope tag guard
+    AutoMemContext tag(MC_GAME_EXTRADATA);  // src: GUESS (low) scope tag guard
     LockA lk((char*)&this->_lock);  // src: GUESS (low) lock guard on this+0x18
     if (ptr == 0 || cnt == 0) {
         // Null pointer or zero count: remove the existing extra instead of storing it.
@@ -56,7 +56,7 @@ void ExtraDataList::SetExtraAmmo(long long ptr /* src: GUESS (low) */, int cnt /
 void ExtraDataList::SetUniqueID(short word /* src: GUESS (medium) */, int identifier /* src: GUESS (medium) */) {
     SKD_FN(140171ee0);
     BaseExtraList* self = (BaseExtraList*)this;
-    TagScope tag(0x61);  // src: GUESS (low) (scope guard tag, value 0x61)
+    AutoMemContext tag(MC_GAME_EXTRADATA);  // src: GUESS (low) (scope guard tag, value 0x61)
     LockA lk((char*)&((ExtraDataList*)self)->_lock);  // src: GUESS (low) (lock guard on the list's lock field)
     if (word == 0 && identifier == 0) {
         // Both fields zero: drop the ExtraUniqueID entirely.

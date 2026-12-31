@@ -1,5 +1,7 @@
 // bhkPoseArray: the methods of the class, one per function of the original (docs/code-layout.md).
 // Layout: types/bhkPoseArray.h
+#include "mem_context.h"
+#include "mem_context.h"
 #include "types/NiBinaryStream.h"
 #include "types/MemoryManager.h"
 #include "types/NiStream.h"
@@ -9,7 +11,6 @@
 #include <stddef.h>
 #include <new>
 #include "types/NiObject.h"
-#include "tls_block.h"  // ModuleTlsBlock: typing view of the module TLS block
 #include <windows.h>
 #include "global_names.h"  // global names
 
@@ -62,7 +63,6 @@ struct Struct_1410c2af0_poseEntry {
 };
 static_assert(sizeof(Struct_1410c2af0_poseEntry) == 0x18, "Struct_1410c2af0_poseEntry layout");
 }
-extern "C" __declspec(thread) unsigned tls_memContext;
 extern "C" void* BSFixedString_ctor_9a7d0(void** p);  // 14019a7d0
 extern "C" char* BSTArrayBase_ctor(char* a);  // 140ce0970
 extern "C" char* BSTArrayHeapAllocator_ctor(char* a);  // 140ce0cb0
@@ -78,19 +78,6 @@ namespace {
 __forceinline void* MMAlloc(size_t size) {
     return MemoryManager::Instance().Allocate(size, 0, false);
 }
-
-struct TagScope {
-    unsigned* slot;
-    unsigned old;
-    __forceinline TagScope(unsigned tag) {
-        slot = &tls_memContext;
-        old = *slot;
-        *slot = tag;
-    }
-    __forceinline ~TagScope() {
-        *slot = old;
-    }
-};
 
 struct Elem8 {
     void* p;
@@ -150,25 +137,7 @@ extern "C" char DAT_141a91df8[];
 extern "C" unsigned int DAT_14369a278;
 struct MemoryManager;
 // 140edcbc0
-namespace {
-struct TagScope_1410c2c30 {
-    unsigned* slot;
-    unsigned old;
-    TagScope_1410c2c30(unsigned* s, unsigned v) : slot(s), old(*s) { *s = v; }
-    ~TagScope_1410c2c30() { *slot = old; }
-};
-}
 struct NiObject;
-namespace {
-struct TagScope_1410c3310 {
-    unsigned old;
-    TagScope_1410c3310(unsigned t) {
-        old = tls_memContext;
-        tls_memContext = t;
-    }
-    ~TagScope_1410c3310() { tls_memContext = old; }
-};
-}
 namespace {
 struct MemoryManager_1410c33d0;
 }
@@ -211,9 +180,7 @@ struct bhkPoseArray_1410c33d0 : NiRefObjectBase {
 
     __forceinline ~bhkPoseArray_1410c33d0() {
         vftable = vtbl_141a91df8;
-        unsigned* tagPtr = &tls_memContext;
-        unsigned oldTag = *tagPtr;
-        *tagPtr = 0x36;
+        AutoMemContext tag(MC_HAVOK_CONTROLLER);
 
         char** n = names;
         if (n) {
@@ -242,7 +209,6 @@ struct bhkPoseArray_1410c33d0 : NiRefObjectBase {
             MemoryManager_Deallocate_de6a0(&(*(MemoryManager_1410c33d0*)&MemoryManager_Instance_cbuffer), arr, false);
         }
 
-        *tagPtr = oldTag;
     }
 };
 
@@ -253,7 +219,7 @@ struct bhkPoseArray_1410c33d0 : NiRefObjectBase {
 // sub_1410c2700: deserializes two arrays (an array of 8-byte elements and an array of BSTArray<0x30-byte elements>) from a stream.
 void bhkPoseArray::Load(NiStream* loadStream /* src: GUESS (medium) */) {
     SKD_FN(1410c2700);
-    TagScope outerTag(0x36);
+    AutoMemContext outerTag(MC_HAVOK_CONTROLLER);
 
     NiObject_LoadBinary();
 
@@ -287,7 +253,7 @@ void bhkPoseArray::Load(NiStream* loadStream /* src: GUESS (medium) */) {
         ((Arr24**)this->poseA)[j] = item;
         Struct_1410c2700_v22* poseItem = (Struct_1410c2700_v22*)((char**)this->poseA)[j];  // src: GUESS (medium)
 
-        TagScope innerTag(0x36);
+        AutoMemContext innerTag(MC_HAVOK_CONTROLLER);
 
         Struct_1410c2700_stream1* stream3 = (Struct_1410c2700_stream1*)*(char**)&loadStream->iStr;  // src: GUESS (medium)
         unsigned tmp2 = 4;  // src: GUESS (low)
@@ -384,9 +350,7 @@ bhkPoseArray* bhkPoseArray::Construct() {
 // static
 bhkPoseArray* bhkPoseArray::Create() {
     SKD_FN(1410c2c30);
-    unsigned tlsIndex = g_tls_index;  // src: GUESS (high) (index into TLS slot table)
-    ModuleTlsBlock* tlsBlock = (ModuleTlsBlock*)*(char**)((char*)__readgsqword(0x58) + (unsigned long long)tlsIndex * 8);  // src: GUESS (medium) (per-thread data block)
-    TagScope_1410c2c30 tagGuard((unsigned*)&tlsBlock->memContext, 0x3d);  // src: GUESS (medium) (restores previous tag on exit)
+    AutoMemContext tagGuard(MC_GB_SYSTEM);  // src: GUESS (medium) (restores previous tag on exit)
     bhkPoseArray* pose = (bhkPoseArray*)MemoryManager::Instance().Allocate(0x30, 0, 0);  // src: GUESS (medium) (0x30-byte allocation)
     if (pose) {
         ((NiObject * (*)(NiObject * self)) NiObject_ctor)(pose);  // src: GUESS (low)
@@ -407,7 +371,7 @@ bhkPoseArray* bhkPoseArray::Create() {
 // static
 bhkPoseArray* bhkPoseArray::Create_1410c3310() {
     SKD_FN(1410c3310);
-    TagScope_1410c3310 g(0x3d);
+    AutoMemContext g(MC_GB_SYSTEM);
     bhkPoseArray* obj = (bhkPoseArray*)MemoryManager::Instance().Allocate(0x30, 0, 0);  // src: GUESS (medium)
     if (obj) {
         ((NiObject * (*)(NiObject * self)) NiObject_ctor)(obj);  // src: GUESS (low)

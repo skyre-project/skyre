@@ -1,5 +1,6 @@
 // NiBSplineTransformInterpolator: the methods of the class, one per function of the original (docs/code-layout.md).
 // Layout: types/NiBSplineTransformInterpolator.h
+#include "mem_context.h"
 #include "types/NiBSplineInterpolator.h"
 #include "types/NiCloningProcess.h"
 #include "types/MemoryManager.h"
@@ -34,7 +35,6 @@ struct Struct_140f7b1c0_source {
 };
 static_assert(sizeof(Struct_140f7b1c0_source) == 0x60, "Struct_140f7b1c0_source layout");
 }
-extern "C" __declspec(thread) unsigned tls_memContext;
 extern "C" void* vtbl_141a58a80[];
 extern "C" float DAT_1420cf250;
 extern "C" float DAT_1420cf254;
@@ -45,11 +45,6 @@ extern "C" void* NiBSplineInterpolator_CopyMembers(NiBSplineInterpolator* dst, N
 extern "C" NiBSplineInterpolator* NiBSplineInterpolator_ctor(NiBSplineInterpolator* self, NiBSplineData* a2, NiBSplineBasisData* a3);
 // 140f97aa0
 namespace {
-struct TagScope {
-    unsigned old;
-    __forceinline TagScope(unsigned tag) : old(tls_memContext) { tls_memContext = tag; }
-    __forceinline ~TagScope() { tls_memContext = old; }
-};
 
 struct NiBSplineTransformInterpolator_140f7b1c0 {
     void* vftable;
@@ -139,7 +134,7 @@ extern "C" void operator_delete_sized(void* block, unsigned long long size);
 void* NiBSplineTransformInterpolator::CreateClone(NiCloningProcess* cloning /* src: GUESS (medium) */) {
     SKD_FN(140f7b1c0);
     Struct_140f7b1c0_source* source /* src: GUESS (medium) */ = (Struct_140f7b1c0_source*)this;
-    TagScope scope(0x3F);
+    AutoMemContext scope(MC_GB_ANIMATION);
     NiBSplineTransformInterpolator_140f7b1c0* clone = new NiBSplineTransformInterpolator_140f7b1c0();  // src: GUESS (high)
     NiBSplineInterpolator_CopyMembers((NiBSplineInterpolator*)source, (NiBSplineInterpolator*)clone, cloning);  // src: GUESS (low)
     *(uint32_t*)&clone->f30 = source->translateX;

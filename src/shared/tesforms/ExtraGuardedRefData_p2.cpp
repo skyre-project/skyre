@@ -34,7 +34,7 @@ struct Functor {
 // sub_1401866b0 -- under alloc tag: find entry (12-byte) matching key via predicate, else append; store key/val/flag
 void ExtraGuardedRefData::AddGuard(Actor* ref /* src: GUESS (medium) */, unsigned val /* src: GUESS (medium) */, unsigned char flag /* src: GUESS (medium) */) {
     SKD_FN(1401866b0);
-    TagScope tag(0x61);  // src: GUESS (medium)  -- allocation tag scope
+    AutoMemContext tag(MC_GAME_EXTRADATA);  // src: GUESS (medium)  -- allocation tag scope
     unsigned formKey = ref->formID;  // src: GUESS (medium)  -- key read from ref+0x14
     long long* entriesPtr = (long long*)&this->guards;  // src: GUESS (medium)  -- address of the entry buffer pointer
     unsigned foundIndex = 0xffffffffu;  // src: GUESS (medium)  -- 0xffffffff means "not found"

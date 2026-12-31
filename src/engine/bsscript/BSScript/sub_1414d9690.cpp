@@ -1,5 +1,6 @@
 // name: BSScript::UnlinkedTypes::Function::SetLocal  // src: FO4_PDB (order: between 1414d9630 and 1414d9830; position, no other candidate close, 1 direct neighbour paired; FO4 size 140, here 142)
 // sub_1414d9690: sets BSFixedString pair at index a2 in arrays at +0x68 and +0x88
+#include "mem_context.h"
 #include <stdint.h>
 #include "types/BSScript__UnlinkedTypes__Function.h"
 
@@ -10,25 +11,12 @@ struct Opaque_1414d9690_firstValue;
 struct Opaque_1414d9690_secondValue;
 
 
-extern "C" __declspec(thread) unsigned tls_memContext;
 
 // BSFixedString::operator=
 extern "C" void* BSFixedString_assign_b11e0(void* self, void* other);  // 140eb11e0
 
-namespace {
-struct TagScope {
-    unsigned old;
-    __forceinline TagScope(unsigned tag) : old(tls_memContext) {
-        tls_memContext = tag;
-    }
-    __forceinline ~TagScope() {
-        tls_memContext = old;
-    }
-};
-}  // namespace
-
 extern "C" char** sub_1414d9690(BSScript__UnlinkedTypes__Function* self /* src: GUESS (high) */, unsigned int index /* src: GUESS (medium) */, Opaque_1414d9690_firstValue* firstValue /* src: GUESS (low) */, Opaque_1414d9690_secondValue* secondValue /* src: GUESS (low) */) {
-    TagScope scope(0x17);  // src: GUESS (low) -- RAII tag for the duration of the assignments
+    AutoMemContext scope(MC_VM_TYPES);  // src: GUESS (low) -- RAII tag for the duration of the assignments
     size_t idx = index;  // src: GUESS (medium) -- widened index used for element offsets
     BSFixedString_assign_b11e0((char**)self->unk68 + idx, firstValue);
     return (char**)BSFixedString_assign_b11e0((char**)self->unk88 + idx, secondValue);

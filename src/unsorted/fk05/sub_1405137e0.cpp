@@ -1,5 +1,6 @@
 // name: BGSTerrainManager::LoadTerrainChunk  // src: GUESS (confidence: medium) (state-machine chunk load; creates BGSTerrainChunk, calls terrain manager, uses manager slot ring)
 // sub_1405137e0: terrain/LOD chunk stream loader and state transition routine
+#include "mem_context.h"
 #include "types/BGSTerrainManager.h"
 #include "types/Struct_140514060.h"
 #include "types/Struct_1405137e0.h"
@@ -71,7 +72,6 @@ extern "C" unsigned char BSStream_Load(char* self, const char* path, void** obj)
 
 extern "C" void* vtbl_1417eedc8[];
 extern "C" char* DAT_1431fd0a0;
-extern "C" __declspec(thread) unsigned tls_memContext;
 
 struct Stream {
     void* vtbl;
@@ -140,19 +140,6 @@ struct FixedStrGuard {
     __forceinline FixedStrGuard() : str(nullptr) {}
     __forceinline ~FixedStrGuard() {
         BSFixedString_Release(&str);
-    }
-};
-
-struct TagScope {
-    unsigned* slot;
-    unsigned old;
-    __forceinline TagScope(unsigned tag) {
-        slot = &tls_memContext;
-        old = *slot;
-        *slot = tag;
-    }
-    __forceinline ~TagScope() {
-        *slot = old;
     }
 };
 
@@ -281,7 +268,7 @@ extern "C" __int64 __fastcall sub_1405137e0(
         }
 
         {
-            TagScope tagGuard(0x56);
+            AutoMemContext tagGuard(MC_LOD_LAND);
             BinaryStreamGuard streamBuffer((long long*)&streamRef.p, 1, 0);
             Stream loadedStream;
 

@@ -1,5 +1,6 @@
 // NiBinaryExtraData: the methods of the class, one per function of the original (docs/code-layout.md).
 // Layout: types/NiBinaryExtraData.h
+#include "mem_context.h"
 #include "types/MemoryManager.h"
 #include "types/NiExtraData.h"
 #include "types/NiBinaryExtraData.h"
@@ -10,7 +11,6 @@
 #include <windows.h>
 #include "types/NiBinaryStream.h"
 #include "types/NiCloningProcess.h"
-#include "tls_block.h"  // ModuleTlsBlock: typing view of the module TLS block
 #include <intrin.h>
 #include "global_names.h"  // global names
 
@@ -19,21 +19,11 @@ struct Opaque_140f0f830_buf;
 
 // Opaque_140f0f950_buffer: an object the code only passes on; src: SHAPE (class not known)
 struct Opaque_140f0f950_buffer;
-extern "C" __declspec(thread) unsigned tls_memContext;
 extern "C" char vtbl_141a4cc80[];
 extern "C" long long crt_NiMalloc(long long id);  // 140eac790
 extern "C" void NiExtraData_CopyMembers(NiExtraData* src, char* dst, NiCloningProcess* aw3);  // 140ef9840
 extern "C" void* NiExtraData_ctor_f9a70(void** self) throw(...);  // 140ef9a70
 namespace {
-struct TagScope {
-    unsigned old;
-    __forceinline TagScope(unsigned tag) : old(tls_memContext) {
-        tls_memContext = tag;
-    }
-    __forceinline ~TagScope() {
-        tls_memContext = old;
-    }
-};
 
 struct NiBinaryExtraDataObj {
     void* vftable;
@@ -62,14 +52,6 @@ extern "C" void crt_NiFree(char* a);  // 140eaca30
 extern "C" void operator_delete_sized(void* block, unsigned int size);  // 1415a743c
 struct MemoryManager;
 struct NiExtraData;
-namespace {
-
-struct TagScope_140f0fb70 {
-    unsigned old;
-    TagScope_140f0fb70(unsigned v) : old(tls_memContext) { tls_memContext = v; }
-    ~TagScope_140f0fb70() { tls_memContext = old; }
-};
-}
 extern "C" unsigned DAT_14369a278;
 namespace {
 struct TagScope_140f0fc30 {
@@ -85,7 +67,7 @@ struct TagScope_140f0fc30 {
 NiObject* NiBinaryExtraData::CreateClone(void* cloning__p /* src: GUESS (high) */) {
     SKD_FN(140f0f830);
     NiCloningProcess* cloning = (NiCloningProcess*)cloning__p;
-    TagScope scope(0x3E);  // src: GUESS (high) (RAII tag restore around the allocation)
+    AutoMemContext scope(MC_GB_EXTRADATA);  // src: GUESS (high) (RAII tag restore around the allocation)
     NiBinaryExtraDataObj* clone = new NiBinaryExtraDataObj();  // src: GUESS (high)
     // copy the base NiExtraData members into the clone first
     NiExtraData_CopyMembers(this, (char*)clone, cloning);
@@ -176,12 +158,6 @@ NiBinaryExtraData* NiBinaryExtraData::DeletingDtor(unsigned int flags) {
 
 #include "game_heap_new.h"
 namespace {
-// sets the thread's allocation tag for a scope
-struct AllocTagScope140f0fb70 {
-    unsigned int previous;
-    explicit AllocTagScope140f0fb70(unsigned int tag) : previous(tls_memContext) { tls_memContext = tag; }
-    ~AllocTagScope140f0fb70() { tls_memContext = previous; }
-};
 struct New140f0fb70 : GameHeapObject {
     char bytes[0x28];
     New140f0fb70() {
@@ -200,7 +176,7 @@ struct New140f0fb70 : GameHeapObject {
 // body: MUDCRAB (leaves/EhContextCreateDerived1.cpp)
 NiBinaryExtraData* NiBinaryExtraData::Create() {
     SKD_FN(140f0fb70);
-    AllocTagScope140f0fb70 tag(0x3E);
+    AutoMemContext tag(MC_GB_EXTRADATA);
     return (NiBinaryExtraData*)(new New140f0fb70);
 }
 
@@ -208,8 +184,7 @@ NiBinaryExtraData* NiBinaryExtraData::Create() {
 // static
 NiBinaryExtraData* NiBinaryExtraData::Create_140f0fc30() {
     SKD_FN(140f0fc30);
-    ModuleTlsBlock* tls = (ModuleTlsBlock*)*(char**)(__readgsqword(0x58) + (unsigned long long)g_tls_index * 8);  // src: GUESS (medium)
-    TagScope_140f0fc30 tag((volatile int*)&tls->memContext);  // src: GUESS (medium)
+    TagScope_140f0fc30 tag((volatile int*)&tls_memContext);  // src: GUESS (medium)
     NiBinaryExtraData* mem = (NiBinaryExtraData*)MemoryManager::Instance().Allocate(0x28, 0, false);  // src: GUESS (medium)
     NiBinaryExtraData* obj = mem;  // src: GUESS (medium)
     if (obj) {

@@ -15,7 +15,7 @@ struct LockN {
 };
 }
 extern "C" void sub_1406137b0(char* self, int key /* src: GUESS (medium) */, Opaque_1406137b0_payload* payload /* src: GUESS (low) */) {
-    TagScope t(0x5b);  // src: GUESS (low) -- scoped tag object, value 0x5b taken from the code
+    AutoMemContext t(MC_GAME_SAVELOAD);  // src: GUESS (low) -- scoped tag object, value 0x5b taken from the code
     LockN lk(self + 0x30);  // src: GUESS (medium) -- write-lock guard for the object at self+0x30
     char scratch[8];  // src: GUESS (low) -- stack buffer passed to the callee as out-param
     BSTScatterTable_Insert_140613a40(self + 8, &key, payload, scratch);

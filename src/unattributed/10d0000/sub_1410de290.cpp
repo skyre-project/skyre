@@ -1,5 +1,6 @@
 // name: ReleaseEntryAndItemArrays  // src: GUESS (confidence: medium) (releases two arrays at +0x30/+0x40 via per-element calls, zeroes counts, sets TLS alloc tag 0x36)
 // Releases elements in two arrays on the object and resets their counts under TLS alloc tag 0x36
+#include "mem_context.h"
 #include <stdint.h>
 
 namespace {
@@ -18,24 +19,11 @@ struct Struct_1410de290_self {
 static_assert(sizeof(Struct_1410de290_self) == 0x50, "Struct_1410de290_self layout");
 }
 
-extern "C" __declspec(thread) unsigned tls_memContext;
 extern "C" void hkpEntity_removeEntityListener(char* s, void* key);  // 140b4aca0
 extern "C" void hkpPhantom_removePhantomListener(void* item, void* key);  // 140b6f620
 
-namespace {
-struct TagScope {
-    unsigned old;
-    __forceinline TagScope(unsigned tag) : old(tls_memContext) {
-        tls_memContext = tag;
-    }
-    __forceinline ~TagScope() {
-        tls_memContext = old;
-    }
-};
-}
-
 extern "C" void sub_1410de290(Struct_1410de290_self* self /* src: GUESS (medium) */) {
-    TagScope scope(0x36);
+    AutoMemContext scope(MC_HAVOK_CONTROLLER);
 
     int entryCount = self->entryCount;  // src: GUESS (medium)
     for (int i = 0; i < entryCount; ++i) {

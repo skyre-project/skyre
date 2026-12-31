@@ -1,5 +1,6 @@
 // name: InitJobThreads  // src: GUESS (confidence: medium) (formats "JobThread%u" names, sets up per-slot job data, starts threads via BSThread::Initialize)
 // JobThread launcher: saves TLS word, sets up per-thread job slots (count clamped by a3), restores TLS word on exit.
+#include "mem_context.h"
 #include "types/BSThread.h"
 #include "types/BSJobs__JobThread.h"
 #include <windows.h>
@@ -42,8 +43,7 @@ struct TlsSave {
 // locals: src: GUESS (confidence: medium) (named from their use)
 extern "C" int sub_140ebb450(int* slotArgs /* src: GUESS (low) */, unsigned int fallbackCount /* src: GUESS (low) */, unsigned int requestedThreads /* src: GUESS (medium) */) {
     unsigned int threadCap = requestedThreads;  // src: GUESS (medium) clamped copy of the request
-    unsigned int tlsIndex = g_tls_index;  // src: GUESS (medium) index of this thread's TLS block
-    int* tlsWord = (int*)(((char**)__readgsqword(0x58))[tlsIndex] + 0x768);  // src: GUESS (medium) per-thread flag word
+    int* tlsWord = (int*)&tls_memContext;  // src: GUESS (medium) per-thread flag word
     int savedTlsWord = *tlsWord;  // src: GUESS (medium) value to restore on exit
     TlsSave guard = {tlsWord, savedTlsWord};  // src: GUESS (medium) RAII restore of the TLS word on every return
     *tlsWord = 0x11;

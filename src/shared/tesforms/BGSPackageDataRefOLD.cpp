@@ -1,5 +1,6 @@
 // BGSPackageDataRefOLD: the methods of the class, one per function of the original (docs/code-layout.md).
 // Layout: types/BGSPackageDataRefOLD.h
+#include "mem_context.h"
 #include "types/NiRefObject.h"
 #include "types/BGSAIWorldLocationRefRadius.h"
 #include "types/TESForm.h"
@@ -79,22 +80,11 @@ static_assert(sizeof(Struct_14044dd90_form) == 0x68, "Struct_14044dd90_form layo
 extern "C" unsigned* CreateRefHandle(unsigned* outHandle, TESObjectREFR* refr);  // 14017e640
 extern "C" TESForm* TESForm_GetFormByNumericID(unsigned key);  // 1401e5860
 extern "C" unsigned int DAT_14219e55c;
-extern "C" __declspec(thread) unsigned tls_memContext;
 struct BSStringPool__Entry;
 extern "C" float DAT_1420a0280;
 extern "C" bool BSPointerHandleManagerInterface_GetSmartPointer_7ed00(unsigned* handle, char** out);  // 14017ed00
 extern "C" void* BGSAIWorldLocationRefRadius_Allocate(char** locationRef /* src: GUESS (low) */, float radius /* src: GUESS (low) */);  // 140448940
 namespace {
-struct TagScope {
-    unsigned old;
-    __forceinline TagScope(unsigned tag) {
-        old = tls_memContext;
-        tls_memContext = tag;
-    }
-    __forceinline ~TagScope() {
-        tls_memContext = old;
-    }
-};
 
 struct HandleGuard {
     char* p;
@@ -163,7 +153,7 @@ unsigned int BGSPackageDataRefOLD::InitItem() {
 BGSAIWorldLocationRefRadius* BGSPackageDataRefOLD::AllocateLocation() {
     SKD_FN(14044dba0);
     // Tag the allocations made while resolving the handle
-    TagScope tag(0x73);  // src: GUESS (medium)
+    AutoMemContext tag(MC_AI_PROCESS);  // src: GUESS (medium)
     BGSAIWorldLocationRefRadius* result = nullptr;  // src: GUESS (high)
     unsigned handle = this->refHandle;  // src: GUESS (medium)
     HandleGuard ref;  // src: GUESS (medium)

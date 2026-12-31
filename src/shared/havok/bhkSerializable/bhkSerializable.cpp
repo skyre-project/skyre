@@ -1,5 +1,7 @@
 // bhkSerializable: the methods of the class, one per function of the original (docs/code-layout.md).
 // Layout: types/bhkSerializable.h
+#include "mem_context.h"
+#include "mem_context.h"
 #include "types/hkpEntity.h"
 #include "types/bhkWorld.h"
 #include "types/bhkSerializable.h"
@@ -23,24 +25,11 @@ extern "C" void hkpWorld_updateCollisionFilterOnEntity(hkpWorld* self, hkpEntity
 extern "C" void hkpWorld_updateCollisionFilterOnPhantom(hkpWorld* self, long long* object /* src: GUESS (low) */, int add /* src: GUESS (low) */);  // 140b57710
 extern "C" void BSReadWriteLock_LockForWrite(volatile unsigned long* lock);  // 140ce32d0
 extern "C" void BSReadWriteLock_UnlockForWrite(char* lock);  // 140ce3520
-namespace {
-struct TagScope {
-    int* slot;
-    int old;
-    explicit TagScope(int tagValue /* src: GUESS (medium) */) {
-        slot = (int*)(((char**)__readgsqword(0x58))[g_tls_index] + 0x768);
-        old = *slot;
-        *slot = tagValue;
-    }
-    ~TagScope() { *slot = old; }
-};
-}
 extern "C" void NiObject_LoadBinary();  // 140edc790
 extern "C" void NiObject_LinkObject();  // 140edc7a0
 extern "C" void NiObject_SaveBinary();  // 140edc7d0
 typedef unsigned long long u64;
 extern "C" char DAT_141826cd0[];
-extern "C" __declspec(thread) unsigned tls_memContext;
 extern "C" void* MemoryManager_func_0b9b0(void);  // 14010b9b0
 extern "C" ScrapHeap* MemoryManager_GetThreadScrapHeap_dd7e0(MemoryManager* self, const char* name);  // 140cdd7e0
 extern "C" unsigned char ScrapHeap_IsHeapOf(char* a, char* b);  // 140cdfde0
@@ -48,19 +37,6 @@ extern "C" void** bhkRefObject_dtor_82540(bhkSerializable* self);  // 141082540
 extern "C" long long bhkRefObject_SetReferencedObject(bhkRefObject* self, hkReferencedObject* v);  // 1410825d0
 // sub_141082a20: TLS-tagged (0x2F) scope; if a2, release/clear *(a1+0x18) via heap helpers.
 typedef unsigned long long u64;
-namespace {
-struct TagScope_141082a20 {
-    unsigned* slot;
-    unsigned old;
-    __forceinline TagScope_141082a20() {
-        slot = (unsigned*)(((char**)__readgsqword(0x58))[g_tls_index] + 0x768);
-        old = *slot;
-        *slot = 0x2F;
-    }
-    __forceinline ~TagScope_141082a20() { *slot = old; }
-};
-}
-
 // sub_1402f9520  name: bhkSerializable::~bhkSerializable  // src: COMMONLIB (vtable slot 0x0: ~bhkSerializable() override)
 // sub_1402f9520: call sub_1410828c0; if (deleteFlags & 1) call sub_1415a743c(a1, 0x20); return a1.
 long long bhkSerializable::DeletingDtor(unsigned int deleteFlags /* src: GUESS (high) */) {
@@ -112,7 +88,7 @@ void** bhkSerializable::Destruct() {
         // Tag word is swapped to 0x2F for the release and restored on both paths.
         unsigned* tlsSlot = &tls_memContext;  // src: GUESS (medium)
         unsigned savedTag = *tlsSlot;  // src: GUESS (medium)
-        *tlsSlot = 0x2F;
+        *tlsSlot = MC_HAVOK_SYSTEM;
         try {
             bhkSerializable* block = this->serializable;  // src: GUESS (medium)
             if (block) {
@@ -161,7 +137,7 @@ long long bhkSerializable::SetReferencedObject_1410829c0(hkReferencedObject* obj
 // sub_141082a20  name: bhkSerializable::KillCinfo  // src: LE_MAP (by vtable slot, confidence: high: slot 0x2b of bhkSerializable; 4 of 4 other sourced functions in this slot have the name)
 void bhkSerializable::KillCinfo(char releaseLink /* src: GUESS (high) */) {
     SKD_FN(141082a20);
-    TagScope_141082a20 tag;  // src: GUESS (low) -- RAII thread tag scope for this call
+    AutoMemContext tag(MC_HAVOK_SYSTEM);  // src: GUESS (low) -- RAII thread tag scope for this call
     if (releaseLink) {
         bhkSerializable* serialLink = this->serializable;  // src: GUESS (low) -- the pointer being released
         if (serialLink) {

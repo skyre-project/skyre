@@ -1,6 +1,7 @@
 // Actor: the methods of the class, one per function of the original (docs/code-layout.md).
 // Layout: types/Actor.h
 // Part 9: methods whose helper headers / declarations cannot share a translation unit with Actor.cpp.
+#include "mem_context.h"
 #include "types/PlayerCharacter.h"
 #include "types/BSHandleRefObject.h"
 #include "types/CombatAimController.h"
@@ -39,7 +40,6 @@
 #include "flag_bit_getter.h"
 #include "types/CombatMeleeAimController.h"
 #include "types/ValueModifierEffect.h"
-#include "tls_block.h"  // ModuleTlsBlock: typing view of the module TLS block
 #include "types/Struct_1405baa30.h"
 #include "types/MagicItem.h"
 #include "types/PlayerCamera.h"
@@ -1293,8 +1293,7 @@ NiNode* Actor::GetNamedNodeOr3D() {
 // sub_1405e5380: TLS-tagged factory that allocates a status effect by type (switch on a3->+0x10->+0xC0).
 void* Actor::CreateActiveEffect(MagicItem* context /* src: GUESS (low) */, Struct_1405baa30* sourceData /* src: GUESS (low) */) {
     SKD_FN(1405e5380);
-    ModuleTlsBlock* threadLocal = (ModuleTlsBlock*)((char**)__readgsqword(0x58))[g_tls_index];
-    TagScope_1405e5380 tag((int*)&threadLocal->memContext);
+    TagScope_1405e5380 tag((int*)&tls_memContext);
     Opaque_1405e5380_result* result /* src: GUESS (high) */ = 0;
     if (sourceData) {
         int effectType /* src: GUESS (medium) */ = ((Struct_1405e5380_unk10*)sourceData->effectSetting)->archetype;

@@ -1,5 +1,6 @@
 // mem_tag_ref_rwlock_spin_guards.h -- helpers shared by the bsa16 reconstructions.
 #pragma once
+#include "mem_context.h"
 #include "types/MemoryManager.h"
 #include "slots.h"
 #include <stddef.h>
@@ -7,7 +8,6 @@
 #define F_(T, p, off) (*(T*)((char*)(p) + (off)))
 
 
-extern "C" __declspec(thread) unsigned tls_memContext;  // module TLS +0x768
 
 namespace {
 static __forceinline void* MMAlloc(unsigned long long size) {
@@ -16,11 +16,6 @@ static __forceinline void* MMAlloc(unsigned long long size) {
 static __forceinline void MMFree(void* p) {
   MemoryManager::Instance().Deallocate(p, 0);
 }
-struct TagScope {
-  unsigned old;
-  __forceinline TagScope(unsigned v) { old = tls_memContext; tls_memContext = v; }
-  __forceinline ~TagScope() { tls_memContext = old; }
-};
 }
 
 // ---- scoped recursive lock (sub_140199fa0 acquires; dtor mirrors retail's inlined release) and refcount holder

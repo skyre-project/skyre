@@ -1,5 +1,7 @@
 // name: Actor::~Actor  // src: GUESS (confidence: low) (releases refcounted members at +0x4860/+0x4880/+0x49b0, then optional delete with size 0x49d0; class)
 // sub_1402b6120: teardown of a1's refcounted members (4-slot array at +0x4860, +0x49b0, +0x4880), tag-guarded sub-object reset, optional delete tail (flag bit 0).
+#include "mem_context.h"
+#include "mem_context.h"
 #include "types/Struct_1402b4ad0.h"
 #include "types/NiRefObject.h"
 #include <intrin.h>
@@ -31,9 +33,9 @@ extern "C" long long NiPointerRelease_b5fc0(void* smartPtr);  // 1402b5fc0
 
 namespace {
 struct TagGuard {
-    int* p;
-    int old;
-    TagGuard(int* q) : p(q), old(*q) { *q = 0x6c; }
+    unsigned* p;
+    unsigned old;
+    TagGuard(unsigned* q) : p(q), old(*q) { *q = 0x6c; }
     ~TagGuard() { *p = old; }
 };
 
@@ -49,7 +51,7 @@ __forceinline void releaseRef(void** slot /* src: GUESS (high) */) {
 }
 
 extern "C" Struct_1402b4ad0* sub_1402b6120(void** self /* src: GUESS (high) */, char flags /* src: GUESS (medium) */) {
-    int* tagSlot = (int*)(*(char**)(__readgsqword(0x58) + (unsigned long long)g_tls_index * 8) + 0x768);  // src: GUESS (medium)
+    unsigned* tagSlot = &tls_memContext;  // src: GUESS (medium)
     TagGuard guard(tagSlot);  // src: GUESS (low)
     void** slot = self + 0x90C;  // src: GUESS (medium)
     s64 count = 4;  // src: GUESS (medium)
@@ -59,7 +61,7 @@ extern "C" Struct_1402b4ad0* sub_1402b6120(void** self /* src: GUESS (high) */, 
         --count;
     } while (count);
     releaseRef(&((Struct_1402b6120_self*)self)->unk49B0);
-    *tagSlot = 0x39;
+    *tagSlot = MC_HAVOK_MOPP;
     hkReferencedObject_RemoveReference((RefObj*)&((Struct_1402b6120_self*)self)->moppCode[0]);  // src: GUESS (low)
     *tagSlot = guard.old;
     releaseRef(&((Struct_1402b6120_self*)self)->unk49B0);

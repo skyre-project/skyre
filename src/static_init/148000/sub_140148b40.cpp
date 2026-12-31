@@ -1,6 +1,7 @@
 // name: EffectItem::GetDescription  // src: FO4_PDB (order: between 140148a10 and 140148bf0; position, no other candidate close, 1 direct neighbour paired; FO4 size 233, here 162)
 // sub_140148b40: TLS-tagged (0x5f) string build via sub_14020d100/sub_14010d710/sub_140148e40, dtor sub_14010d6a0, restores tag.
-#include "tls_block.h"  // ModuleTlsBlock: typing view of the module TLS block
+#include "mem_context.h"
+#include "mem_context.h"
 #include <intrin.h>
 #include <stddef.h>
 #include "global_names.h"  // global names
@@ -34,10 +35,7 @@ struct Loc {
 }
 
 extern "C" void sub_140148b40(Struct_140148b40_a1* textHost /* src: GUESS (low) */, BSStr* str /* src: GUESS (medium) */, void* extraA /* src: GUESS (low) */, void* extraB /* src: GUESS (low) */) {
-    ModuleTlsBlock** tls = (ModuleTlsBlock**)__readgsqword(0x58);
-    unsigned* tag = (unsigned*)&tls[g_tls_index]->memContext;
-    unsigned old = *tag;
-    *tag = 0x5f;
+    AutoMemContext tag(MC_GAME_EFFECTS);
     {
         Loc v;
         v.p = 0;
@@ -49,5 +47,4 @@ extern "C" void sub_140148b40(Struct_140148b40_a1* textHost /* src: GUESS (low) 
         BSString_Set_0d710(str, s, 0);
         ExpandTextTags(str, &v);
     }
-    *tag = old;
 }

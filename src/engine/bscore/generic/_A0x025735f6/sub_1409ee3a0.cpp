@@ -1,5 +1,6 @@
 // name: `anonymous namespace'::DestructionStageChangedArguments::operator()  // src: LE_MAP (by vtable slot, confidence: high: slot 0x1 of BSScript::IFunctionArguments; the LE vtable of the class has the same number of slots and this function there; 16 of 16 other sourced functions in this slot have the name)
 // sub_1409ee3a0: sets TLS tag to 0x14, calls sub_1409d5630, copies two Variant pairs via sub_141491b00/sub_141491a00, restores tag, returns 1.
+#include "mem_context.h"
 #include "types/_A0x025735f6__DestructionStageChangedArguments.h"
 #include <stdint.h>
 #include "skd_ints.h"
@@ -39,7 +40,6 @@ extern "C" bool BSTArray_T_SetSize(void* a, unsigned int n);  // 1409d5630
 extern "C" void BSScript_Variable_Cleanup(void* v);  // 141491a00
 extern "C" void BSScript_Variable_Assign(void* dst, void* src);  // 141491b00
 
-extern "C" __declspec(thread) unsigned tls_memContext;  // module TLS +0x768
 
 namespace {
 struct Var {
@@ -47,16 +47,10 @@ struct Var {
     unsigned long long val;
 };
 
-struct TagScope {
-    unsigned* slot;
-    unsigned old;
-    explicit TagScope(unsigned v) : slot(&tls_memContext), old(*slot) { *slot = v; }
-    ~TagScope() { *slot = old; }
-};
 }
 
 extern "C" char sub_1409ee3a0(_A0x025735f6__DestructionStageChangedArguments* self /* src: GUESS (low) */, Struct_1409ee3a0_arr* arr /* src: GUESS (medium) */) {
-    TagScope ts(0x14);  // src: GUESS (medium) (RAII guard that restores the TLS tag on return)
+    AutoMemContext ts(MC_VM_SYSTEM);  // src: GUESS (medium) (RAII guard that restores the TLS tag on return)
     BSTArray_T_SetSize(arr, 2);
     unsigned valA = ((Struct_1409ee3a0_unk08*)self->unk08)->oldStage;  // src: GUESS (low)
     Var pair;  // src: GUESS (medium)

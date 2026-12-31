@@ -1,5 +1,6 @@
 // NativeFunction9: the methods of the class, one per function of the original (docs/code-layout.md).
 // Layout: types/NativeFunction9.h
+#include "mem_context.h"
 #include "types/BSScript__StackFrame.h"
 #include "stored_function.h"
 #include "types/BSScript__NF_util__NativeFunctionBase.h"
@@ -61,7 +62,6 @@ static_assert(sizeof(Struct_140a2e4d0_intVar) == 0x10, "Struct_140a2e4d0_intVar 
 }
 extern "C" void BSScript_NF_util_NativeFunctionBase_dtor(BSScript__NF_util__NativeFunctionBase* self);  // 1414aa340
 extern "C" void operator_delete_sized(void* block, unsigned int size);  // 1415a743c
-extern "C" __declspec(thread) unsigned tls_memContext;
 extern "C" char vtbl_14199fe58[];
 extern "C" void* BSScript_NF_util_NativeFunctionBase_ctor(void* self, const char* name, const char* cls, unsigned char isStatic, unsigned np);  // 1414aa0f0
 #define MK(t, ty) do { t = 0; *(volatile unsigned*)&t = (ty); } while (0)
@@ -181,14 +181,12 @@ NativeFunction9* NativeFunction9::Construct(const char* name /* src: GUESS (high
     BSScript_NF_util_NativeFunctionBase_ctor(this, name, className, 1, 9);
     *(char**)self = vtbl_14199fe58;
     self->stub = owner;
-    unsigned* tlsSlot = &tls_memContext;  // src: GUESS (medium)
     // reuses the arg home slot as the variant temp, as in retail
     volatile unsigned long long& variantTmp = *(volatile unsigned long long*)&((void*)this);  // src: GUESS (medium)
     u64 copyVal;  // src: GUESS (medium)
     MK(variantTmp, 5);
     copyVal = variantTmp;
-    unsigned savedTag = *tlsSlot;  // src: GUESS (medium)
-    *tlsSlot = 0x14;
+    AutoMemContext tag(MC_VM_SYSTEM);
     (*(unsigned long long*)&self->_retType) = 0;
     Struct_140a2a060_slotArray* slotArray = (Struct_140a2a060_slotArray*)*(char**)&self->_descTable;  // src: GUESS (medium)
     MK(variantTmp, 5); slotArray->unk08 = copyVal; copyVal = variantTmp;
@@ -208,7 +206,6 @@ NativeFunction9* NativeFunction9::Construct(const char* name /* src: GUESS (high
     MK(variantTmp, 3); unsigned long long typeVal = variantTmp;  // src: GUESS (medium)
     slotArray->unk78 = copyVal;
     ((Struct_NativeFunction9_descTable*)(*(char**)&self->_descTable))->unk88 = typeVal;
-    *tlsSlot = savedTag;
     return self;
 }
 

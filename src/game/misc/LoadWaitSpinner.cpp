@@ -1,5 +1,6 @@
 // LoadWaitSpinner: the methods of the class, one per function of the original (docs/code-layout.md).
 // Layout: types/LoadWaitSpinner.h
+#include "mem_context.h"
 #include "types/GMemoryHeap.h"
 #include "types/Struct_1405b9100.h"
 #include "types/BSWin32GamerProfile.h"
@@ -107,18 +108,6 @@ static_assert(sizeof(Struct_1405b8d40_self) == 0x60, "Struct_1405b8d40_self layo
 }
 extern "C" char DAT_1418f4e60[];
 extern "C" char DAT_1420b47e0[];
-extern "C" __declspec(thread) unsigned tls_memContext;
-namespace {
-struct TagScope {
-    unsigned old;
-    TagScope() {
-        old = tls_memContext;
-        tls_memContext = 0x46;
-    }
-    ~TagScope() { tls_memContext = old; }
-};
-}
-
 // sub_1405b8c40  name: LoadWaitSpinner::LoadWaitSpinner  // src: GUESS (confidence: high) (constructor pattern: base init, vtable assignments, field zeroing, movie load, event sink registrati)
 // LoadWaitSpinner constructor: base init, vtables, field zeroing, menu registration, sink hookups.
 LoadWaitSpinner* LoadWaitSpinner::Construct() {
@@ -373,7 +362,7 @@ void LoadWaitSpinner::DecRefCount() {
 // static
 LoadWaitSpinner* LoadWaitSpinner::Create() {
     SKD_FN(1405b9520);
-    TagScope scope;  // src: GUESS (medium)
+    AutoMemContext scope(MC_UI_SYSTEM);  // src: GUESS (medium)
     GMemoryHeap* memoryManager = (*(GMemoryHeap**)&GMemory_pGlobalHeap);  // src: GUESS (low)
     LoadWaitSpinner* spinner = (LoadWaitSpinner*)((void* (*)(void*, unsigned, int))memoryManager->vtbl->Alloc_A)(memoryManager, 0x68, 0);  // src: GUESS (medium)
     if (spinner) {

@@ -1,5 +1,6 @@
 // NativeFunction8: the methods of the class, one per function of the original (docs/code-layout.md).
 // Layout: types/NativeFunction8.h
+#include "mem_context.h"
 #include "types/BSScript__IVirtualMachine.h"
 #include "types/BSScript__NF_util__NativeFunctionBase.h"
 #include "types/NativeFunction8.h"
@@ -14,7 +15,6 @@ struct Struct_140a544e0_descTable {
     long long paramType;  // 08  src: GUESS (medium)
 };
 }
-extern "C" __declspec(thread) unsigned tls_memContext;
 extern "C" char vtbl_1419ae500[];
 extern "C" void BSScript_ObjectTypeInfo_dtor(void* self);  // 141491e00
 extern "C" void operator_delete_sized(void* p, unsigned long long size);  // 1415a743c
@@ -38,9 +38,7 @@ Struct_140a544e0* NativeFunction8::Construct_140a544e0(long long name /* src: GU
     } catch (...) { throw; }
     *(char**)bytes = vtbl_1419ae500;
     (this->stub) = userData;
-    unsigned* tlsTag = &tls_memContext;  // src: GUESS (medium) TLS tag saved and restored around the call
-    unsigned savedTag = *tlsTag;  // src: GUESS (medium) restored at end
-    *tlsTag = 0x14;
+    AutoMemContext tag(MC_VM_SYSTEM);
     u64 t = 0;  // src: GUESS (medium) 8-byte type tag value
     *(unsigned*)&t = 5;
     ((*(uint64_t*)&this->_retType)) = t;
@@ -69,6 +67,5 @@ Struct_140a544e0* NativeFunction8::Construct_140a544e0(long long name /* src: GU
     SetTmp(bytes, 5, 4);
     SetTmp(bytes, 6, 5);
     SetTmp(bytes, 7, 5);
-    *tlsTag = savedTag;
     return (Struct_140a544e0*)this;  // src: GUESS (low)
 }

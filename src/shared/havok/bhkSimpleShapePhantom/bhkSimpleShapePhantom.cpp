@@ -1,5 +1,6 @@
 // bhkSimpleShapePhantom: the methods of the class, one per function of the original (docs/code-layout.md).
 // Layout: types/bhkSimpleShapePhantom.h
+#include "mem_context.h"
 #include "types/hkMemoryRouter.h"
 #include "types/hkContainerHeapAllocator__Allocator.h"
 #include "types/hkReferencedObject.h"
@@ -160,18 +161,6 @@ struct TagScope {
 };
 }
 extern "C" void sub_141087720(bhkRefObject* self, char* obj);
-namespace {
-extern "C" __declspec(thread) unsigned tls_memContext;  // module TLS +0x768: the allocation-tag word
-
-struct TagScope_141087ba0 {
-    unsigned old;
-    explicit TagScope_141087ba0(unsigned v) {
-        old = tls_memContext;
-        tls_memContext = v;
-    }
-    ~TagScope_141087ba0() { tls_memContext = old; }
-};
-}
 extern "C" char DAT_1420bce08[];
 namespace {
 struct TagScope_141087cc0 {
@@ -240,7 +229,7 @@ void bhkSimpleShapePhantom::Destruct() {
 NiObject* bhkSimpleShapePhantom::CreateClone(void* setupArg__p /* src: GUESS (low) */) {
     SKD_FN(141087940);
     NiCloningProcess* setupArg = (NiCloningProcess*)setupArg__p;
-    int* tagSlot = (int*)(*(char**)(__readgsqword(0x58) + (unsigned long long)g_tls_index * 8) + 0x768);  // src: GUESS (medium) per-thread tag slot at TLS+0x768
+    int* tagSlot = (int*)&tls_memContext;  // src: GUESS (medium) per-thread tag slot at TLS+0x768
     TagScope ts(tagSlot, 0x34);  // src: GUESS (medium) RAII restore of tag slot
     bhkSimpleShapePhantom* phantom = (bhkSimpleShapePhantom*)MemoryManager::Instance().Allocate(0x30, 0, 0);  // src: GUESS (medium) newly allocated object
     bhkSimpleShapePhantom* result = phantom;  // src: GUESS (medium) return value, null on failure
@@ -267,7 +256,7 @@ NiObject* bhkSimpleShapePhantom::CreateClone(void* setupArg__p /* src: GUESS (lo
 // sub_141087ba0: lazy-create getter for object at self+0x18 (TLS tag 0x34 scope), writes *out = (cached==0)
 bhkSerializable* bhkSimpleShapePhantom::GetOrCreateSerializable(bool* wasNull /* src: GUESS (medium) */) {
     SKD_FN(141087ba0);
-    TagScope_141087ba0 ts(0x34);
+    AutoMemContext ts(MC_HAVOK_PHANTOM);
     bhkSerializable* serializable = this->serializable;
     *wasNull = (serializable == 0);
     if (!serializable) {
@@ -306,7 +295,7 @@ bhkSerializable* bhkSimpleShapePhantom::GetOrCreateSerializable(bool* wasNull /*
 // sub_141087cc0: TLS-tagged teardown of a buffer owned by a1+0x18 (vtable free, heap release, clear slot).
 void bhkSimpleShapePhantom::ReleaseSerializable(char freeData /* src: GUESS (medium) */) {
     SKD_FN(141087cc0);
-    TagScope_141087cc0 tag((int*)(*((char**)__readgsqword(0x58) + g_tls_index) + 0x768));
+    TagScope_141087cc0 tag((int*)&tls_memContext);
     if (freeData) {
         bhkSerializable* buf = this->serializable;  // src: GUESS (medium)
         if (buf) {
@@ -330,9 +319,7 @@ void bhkSimpleShapePhantom::ReleaseSerializable(char freeData /* src: GUESS (med
 void bhkSimpleShapePhantom::Init(unsigned int* xform /* src: GUESS (medium) */) {
     SKD_FN(141087dc0);
     unsigned long long tlsIndex = (unsigned long long)(unsigned long)_tls_index;  // src: GUESS (medium)
-    ModuleTlsBlock* tls = (ModuleTlsBlock*)*(char**)(__readgsqword(0x58) + tlsIndex * 8);  // src: GUESS (medium)  per-thread state block
-    unsigned savedTag = tls->memContext;  // src: GUESS (medium)  restored at exit
-    tls->memContext = 0x34;
+    AutoMemContext tag(MC_HAVOK_PHANTOM);
 
     unsigned long long transform[8];  // src: GUESS (medium)
     transform[0] = ((Struct_141087dc0_xform*)xform)->xAxisLow;
@@ -353,7 +340,6 @@ void bhkSimpleShapePhantom::Init(unsigned int* xform /* src: GUESS (medium) */) 
     this->SetReferencedObject(cmdRecord);  // submit
     hkReferencedObject_RemoveReference((long long)cmdRecord);  // release our reference after submit
     this->PostInit((char*)xform);
-    tls->memContext = savedTag;
 }
 
 // sub_141087f20  name: bhkSimpleShapePhantom::LoadCInfo  // src: GUESS (confidence: high) (by vtable slot: slot 0x2d of bhkSerializable; 2 of 2 other sourced functions in this slot have the name)

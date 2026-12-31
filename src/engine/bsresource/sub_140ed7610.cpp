@@ -1,5 +1,6 @@
 // name: BSResource_AllocIndexNode  // src: GUESS (confidence: medium) (allocates 0x400 bytes at 0x80 alignment under TLS alloc tag 8, stores node to both outs)
 // sub_140ed7610 -- allocate a 0x400-byte, 0x80-aligned B+tree index node from the MemoryManager under alloc-tag 8; *out1 = *out2 = node, *flag = 1. Returns node != null.
+#include "mem_context.h"
 #include "types/MemoryManager.h"
 #include "field_spin_array_push.h"
 
@@ -18,22 +19,10 @@ struct Opaque_140ed7610_node;
 #include "global_names.h"  // global names
 struct MemoryManager;
 
-extern "C" __declspec(thread) unsigned tls_memContext;
-
-namespace {
-struct TagScope {
-    unsigned old;
-    __forceinline TagScope(unsigned v) {
-        old = tls_memContext;
-        tls_memContext = v;
-    }
-    __forceinline ~TagScope() { tls_memContext = old; }
-};
-}
 
 extern "C" bool sub_140ed7610(void* self, Struct_140ed7610_out1* out1, Struct_140ed7610_out1* out2, int* flag) throw(...) {
     *flag = 1;
-    TagScope ts(8);
+    AutoMemContext ts(MC_FILE_SYSTEM);
     Opaque_140ed7610_node* node = (Opaque_140ed7610_node*)MemoryManager::Instance().Allocate(0x400, 0x80, true);  // src: GUESS (medium) B+tree index node returned by MemoryManager
     out1->block = node;
     out2->block = node;

@@ -1,5 +1,6 @@
 // BSTreadTransfInterpolator: the methods of the class, one per function of the original (docs/code-layout.md).
 // Layout: types/BSTreadTransfInterpolator.h
+#include "mem_context.h"
 #include "types/NiFloatData.h"
 #include "types/NiBinaryStream.h"
 #include "types/NiCloningProcess.h"
@@ -62,15 +63,9 @@ extern "C" NiObject* NiStream_ResolveLinkID(NiStream* self);  // 140ee5310
 extern "C" void NiKeyBasedInterpolator_RegisterStreamables();  // 140f6e5d0
 extern "C" void NiKeyBasedInterpolator_SaveBinary();  // 140f6e5e0
 extern "C" void NiQuatTransform_SaveBinary(void*, NiStream*);  // 140f60170
-extern "C" __declspec(thread) unsigned tls_memContext;
 extern "C" void* vtbl_141a5cdc0[];
 extern "C" void** NiKeyBasedInterpolator_ctor(void** self);  // 140f6e9c0
 namespace {
-struct TagScope {
-    unsigned old;
-    __forceinline TagScope(unsigned tag) : old(tls_memContext) { tls_memContext = tag; }
-    __forceinline ~TagScope() { tls_memContext = old; }
-};
 
 // Local layout kept as-is: a global header of the same name would clash with it.
 struct BSTreadTransfInterpolator_140f8cc10 {
@@ -103,21 +98,7 @@ extern "C" float NiFloatKey_GenInterp(float, long long, int, unsigned int, int*,
 extern "C" void operator_delete_sized(void* block, unsigned int size);  // 1415a743c
 struct MemoryManager;
 // 140cde250: src: GUESS (low) (MemoryManager::GetThreadScrapHeap args)
-namespace {
-struct TagScope_140f8cb50 {
-    unsigned old;
-    TagScope_140f8cb50(unsigned v) : old(tls_memContext) { tls_memContext = v; }
-    ~TagScope_140f8cb50() { tls_memContext = old; }
-};
-}
 // 140cde250
-namespace {
-struct TagScope_140f8d1c0 {
-    unsigned old;  // src: GUESS (medium)
-    TagScope_140f8d1c0(unsigned v) : old(tls_memContext) { tls_memContext = v; }  // src: GUESS (medium)
-    ~TagScope_140f8d1c0() { tls_memContext = old; }
-};
-}
 struct Opaque_140f8d090_a1;
 
 extern "C" void operator_delete_array_sized(void* block, unsigned long long size);  // 1415a7f50
@@ -202,7 +183,7 @@ void BSTreadTransfInterpolator::SaveBinary(NiStream* stream /* src: GUESS (mediu
 NiObject* BSTreadTransfInterpolator::CreateClone(void* initArg__p /* src: GUESS (low) */) {
     SKD_FN(140f8cc10);
     NiCloningProcess* initArg = (NiCloningProcess*)initArg__p;  // src: COMMONLIB (CreateClone(NiCloningProcess&))
-    TagScope scope(0x3F);  // src: GUESS (medium)
+    AutoMemContext scope(MC_GB_ANIMATION);  // src: GUESS (medium)
     BSTreadTransfInterpolator_140f8cc10* obj = new BSTreadTransfInterpolator_140f8cc10();  // src: GUESS (medium)
     // sub_140f8ccf0 = CopyMembers: copies the owner's state into the fresh clone.
     this->CopyMembers((BSTreadTransfInterpolator*)obj, (__int64)initArg);
@@ -326,7 +307,7 @@ BSTreadTransfInterpolator* BSTreadTransfInterpolator::DeletingDtor(unsigned int 
 BSTreadTransfInterpolator* BSTreadTransfInterpolator::CreateObject() {
     SKD_FN(140f8cb50);
     try {
-        TagScope_140f8cb50 scope(0x3f);  // src: GUESS (medium) (RAII restore of alloc tag)
+        AutoMemContext scope(MC_GB_ANIMATION);  // src: GUESS (medium) (RAII restore of alloc tag)
         BSTreadTransfInterpolator* obj = (BSTreadTransfInterpolator*)MemoryManager::Instance().Allocate(0x38, 0, false);  // src: GUESS (medium) (newly allocated instance)
         if (obj) {
             obj->Construct_140f6e9c0();  // src: GUESS (low)
@@ -361,7 +342,7 @@ uint8_t BSTreadTransfInterpolator::GetKeyStride(uint16_t keyIndex /* src: GUESS 
 BSTreadTransfInterpolator* BSTreadTransfInterpolator::CreateObject_140f8d1c0() {
     SKD_FN(140f8d1c0);
     try {
-        TagScope_140f8d1c0 scope(0x3f);  // src: GUESS (medium)
+        AutoMemContext scope(MC_GB_ANIMATION);  // src: GUESS (medium)
         BSTreadTransfInterpolator* interp = (BSTreadTransfInterpolator*)MemoryManager::Instance().Allocate(0x38, 0, false);  // src: GUESS (medium)
         if (interp) {
             interp->Construct_140f6e9c0();  // src: GUESS (low)

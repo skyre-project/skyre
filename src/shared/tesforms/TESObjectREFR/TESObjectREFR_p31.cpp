@@ -1,5 +1,6 @@
 // TESObjectREFR: the methods of the class, one per function of the original (docs/code-layout.md).
 // Layout: types/TESObjectREFR.h
+#include "mem_context.h"
 #include "engine_slots.h"
 #include "types/BSMapBase.h"
 #include "types/TESObjectCELL.h"
@@ -304,21 +305,10 @@ extern "C" NiNode* TESObjectREFR_Get3D2(TESObjectREFR* ref);  // 1402ebce0
 extern "C" void BGSOpenCloseForm_HandleAnimEnd(TESObjectREFR* self, NiControllerSequence* item);  // 1401d99b0
 extern "C" char BSAnimGroupSequence_PlaySounds(NiControllerSequence* item, char* self);  // 1402205f0
 extern "C" void TESObjectREFR_EndSequence(TESObjectREFR* self, NiControllerSequence* item);  // 1402ef4f0
-extern "C" __declspec(thread) unsigned int tls_memContext;
 extern "C" char* UpdateAnimationBIPObjectVisitor_ctor(char* a, char* b);  // 140217bd0
 extern "C" bool UpdateAnimationBIPObjectVisitor_call(void** a, char* b);  // 140217be0
 extern "C" unsigned char IAnimationGraphManagerHolder_UpdateAnimationGraphManager_53fc0(void* anim /* src: GUESS (low) */, void* ctxPtr /* src: GUESS (low) */);  // 140553fc0
 namespace {
-struct TagScope {
-    unsigned int old;
-    __forceinline TagScope(unsigned int tag) {
-        old = tls_memContext;
-        tls_memContext = tag;
-    }
-    __forceinline ~TagScope() {
-        tls_memContext = old;
-    }
-};
 
 struct UpdateCtx {
     float f0;
@@ -707,7 +697,7 @@ __int64 TESObjectREFR::UpdateAnimation_Controllers() {
 // sub_1402fdeb0: dispatches update context and iterates 42 entries of size 0x78
 void TESObjectREFR::UpdateAnimation_GraphManager(float delta /* src: GUESS (medium) */) {
     SKD_FN(1402fdeb0);
-    TagScope tag(0x3A);
+    AutoMemContext tag(MC_HAVOK_BEHAVIOR);
 
     UpdateCtx ctx;
     ctx.f0 = delta;
@@ -794,7 +784,7 @@ uint8_t TESObjectREFR::CheckEnableParentLoop() {
     uint8_t noCycle = 1;  // src: GUESS (low) - 1 = no cycle found so far
     unsigned* tagPtr = &tls_memContext;
     unsigned oldTag = *tagPtr;
-    *tagPtr = 0x67;
+    *tagPtr = MC_GAME_REF;
 
     {
         ScrapMap map;

@@ -1,6 +1,6 @@
 // name: Setting_bDisableAssertQueuing_MESSAGES_Init  // src: EXE (the SettingT<INISettingCollection> at 1420b6278 is the setting "bDisableAssertQueuing:MESSAGES")
 // sub_14009b890: registry static-init thunk; TLS tag scope around factory vcall, then atexit(dtor).
-#include "tls_block.h"  // ModuleTlsBlock: typing view of the module TLS block
+#include "mem_context.h"
 #include <windows.h>
 #include <intrin.h>
 #include "global_names.h"  // global names
@@ -11,7 +11,6 @@ extern "C" void Setting_bDisableAssertQueuing_MESSAGES_AtExit();  // 141794e30
 extern "C" unsigned int DAT_14369a278;
 extern "C" char DAT_1420b6278[];
 
-extern "C" __declspec(thread) unsigned tls_memContext;   // module TLS +0x768: the allocation-tag word
 
 namespace {
 struct TagScope {
@@ -24,8 +23,7 @@ struct TagScope {
 
 extern "C" int sub_14009b890() {
     unsigned int idx = g_tls_index;
-    ModuleTlsBlock* base = (ModuleTlsBlock*)((char**)__readgsqword(0x58))[idx];
-    unsigned* slot = (unsigned*)&base->memContext;
+    unsigned* slot = (unsigned*)&tls_memContext;
     {
         TagScope t(slot);
         void* obj = ((void* (*)(unsigned int))SettingT_INISettingCollection_InitCollection)(idx);

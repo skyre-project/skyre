@@ -1,5 +1,6 @@
 // BookMenu: the methods of the class, one per function of the original (docs/code-layout.md).
 // Layout: types/BookMenu.h
+#include "mem_context.h"
 #include "types/BSAnimationGraphEvent.h"
 #include "types/GFxMovieView.h"
 #include "types/UI3DSceneManager.h"
@@ -263,19 +264,6 @@ struct SimpleAnimationGraphManagerHolder;
 extern "C" char str_14196fe98[];
 extern "C" char str_141816ad8[];
 extern "C" char str_14196fea8[];
-extern "C" __declspec(thread) unsigned tls_memContext;
-namespace {
-struct TagScope {
-    unsigned old;  // src: GUESS (medium) saved previous TLS tag
-    // Sets the TLS allocation tag for the scope and restores it on exit.
-    explicit TagScope(unsigned v /* src: GUESS (medium) tag value */) {
-        old = tls_memContext;
-        tls_memContext = v;
-    }
-    ~TagScope() { tls_memContext = old; }
-};
-}
-
 // sub_140905fb0  name: BookMenu::BookMenu  // src: EXE (RTTI BookMenu; constructor stores vtbl_14196fd90)
 // BookMenu::BookMenu(this) - constructs the menu object and registers it with the UI manager.
 BookMenu* BookMenu::Construct() {
@@ -755,7 +743,7 @@ void BookMenu::PrepareBookText(char* text /* src: GUESS (high) */, unsigned int 
 // static
 BookMenu* BookMenu::Create() {
     SKD_FN(140908b70);
-    TagScope tag(0x46);  // src: GUESS (medium) RAII tag guard for the allocation
+    AutoMemContext tag(MC_UI_SYSTEM);  // src: GUESS (medium) RAII tag guard for the allocation
     BookMenu* menu;  // src: GUESS (medium) BookMenu instance returned to caller
     GMemoryHeap* memManager = GMemory_pGlobalHeap;  // src: GUESS (medium) allocator, vtable slot 0x50 is alloc
     IMenu* allocated = (IMenu*)(((void* (*)(void*, unsigned int, int))memManager->vtbl->Alloc_A)(memManager, 0xA8, 0));  // src: GUESS (medium) raw 0xA8-byte block

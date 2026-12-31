@@ -1,5 +1,6 @@
 // bhkCachingShapePhantom: the methods of the class, one per function of the original (docs/code-layout.md).
 // Layout: types/bhkCachingShapePhantom.h
+#include "mem_context.h"
 #include "types/hkMemoryAllocator.h"
 #include "types/hkContainerHeapAllocator__Allocator.h"
 #include "tls_block.h"  // ModuleTlsBlock: typing view of the module TLS block
@@ -128,7 +129,6 @@ struct RefObj;
 extern "C" void hkReferencedObject_RemoveReference(RefObj* obj);  // 140aa2770
 extern "C" char* hkpCachingShapePhantom_ctor(char* self, void* shape, char* transform, int flag);  // 140b66080
 extern "C" unsigned int DAT_14325a844;
-extern "C" __declspec(thread) unsigned tls_memContext;
 extern "C" void operator_delete_sized(void* block, unsigned int size) throw(...);  // 1415a743c
 struct MemoryManager;
 // 140cde250
@@ -174,7 +174,7 @@ void* bhkCachingShapePhantom::DeletingDtor_141096400(long long deleteFlags /* sr
 NiObject* bhkCachingShapePhantom::CreateClone(void* cloning__p /* src: GUESS (medium) */) {
     SKD_FN(141096520);
     NiCloningProcess* cloning = (NiCloningProcess*)cloning__p;
-    int* tagSlot = (int*)(*(char**)(__readgsqword(0x58) + (unsigned long long)g_tls_index * 8) + 0x768);  // src: GUESS (medium)
+    int* tagSlot = (int*)&tls_memContext;  // src: GUESS (medium)
     TagScope tagScope(tagSlot, 0x34);  // src: GUESS (medium) (RAII restore of TLS tag)
     bhkCachingShapePhantom* allocated = (bhkCachingShapePhantom*)MemoryManager::Instance().Allocate(0x30, 0, 0);  // src: GUESS (medium)
     bhkCachingShapePhantom* clone = allocated;  // src: GUESS (medium)
@@ -240,9 +240,7 @@ long long bhkCachingShapePhantom::CreateCinfo(bool* isNull /* src: GUESS (medium
 // sub_141096750: TLS-tagged scope; if a1->+0x18 buffer is set, free its storage via vtable, reset it, and relink via heap manager.
 void bhkCachingShapePhantom::KillCinfo(char releaseBuffer /* src: GUESS (medium) */) {
     SKD_FN(141096750);
-    char* tlsBase = (char*)__readgsqword(0x58);  // src: GUESS (medium)
-    char* tlsSlot = ((char**)tlsBase)[(unsigned long long)g_tls_index];  // src: GUESS (medium)
-    TagScope_141096750 tagScope((int*)(tlsSlot + 0x768));  // src: GUESS (medium)
+    TagScope_141096750 tagScope((int*)&tls_memContext);  // src: GUESS (medium)
     if (releaseBuffer) {
         bhkSerializable* buffer = this->serializable;
         if (buffer) {
@@ -269,8 +267,7 @@ void bhkCachingShapePhantom::KillCinfo(char releaseBuffer /* src: GUESS (medium)
 // then forwards to a1 vtbl +0x188 (a1, a2) and returns that result (tag restored afterwards).
 long long bhkCachingShapePhantom::Init(char* shapeInfo /* src: GUESS (low) (a2 holds shape ptr, transform, filter info) */) {
     SKD_FN(141096850);
-    unsigned oldTag = tls_memContext;  // src: GUESS (high) (saved and restored around the allocation)
-    tls_memContext = 0x34;
+    AutoMemContext tag(MC_HAVOK_PHANTOM);
     void** router = *(void***)((char*)TlsGetValue(hkMemoryRouter_s_memoryRouter) + 0x58);  // src: GUESS (medium) (hkMemoryRouter)
     hkReferencedObject* mem = (hkReferencedObject*)(char*)((hkMemoryAllocator*)router)->blockAlloc(0x1c0);  // src: GUESS (medium) (raw 0x1c0 allocation); class: RECORDED (receiver seen in the original game)
     mem->memSizeAndFlags = 0x1c0;
@@ -283,7 +280,6 @@ long long bhkCachingShapePhantom::Init(char* shapeInfo /* src: GUESS (low) (a2 h
     this->SetReferencedObject(shape);
     hkReferencedObject_RemoveReference((RefObj*)shape);
     long long result = ((long long (*)(void*, void*))(*(const bhkCachingShapePhantom_vtbl**)this)->PostInit)(this, shapeInfo);  // src: GUESS (medium) (forwarded result)
-    tls_memContext = oldTag;
     return result;
 }
 
@@ -339,13 +335,6 @@ bhkCachingShapePhantom* bhkCachingShapePhantom::Create_141096440() {
     return result;
 }
 
-namespace {
-struct core1_tlsScope {
-    unsigned old;
-    __forceinline core1_tlsScope(unsigned tag) : old(tls_memContext) { tls_memContext = tag; }
-    __forceinline ~core1_tlsScope() { tls_memContext = old; }
-};
-}
 // the constructor chain the factory inlines; the game's own vtables are stored by hand
 namespace phantom_create {
 struct __declspec(novtable) WorldObject {
@@ -375,6 +364,6 @@ struct __declspec(novtable) CachingShapePhantom : ShapePhantom {
 // body: MUDCRAB (unmapped/support/Owner1096ee0_1096ee0.cpp)
 bhkWorldObject* bhkCachingShapePhantom::Create_141096ee0() {
     SKD_FN(141096ee0);
-    core1_tlsScope scope(0x34);
+    AutoMemContext scope(MC_HAVOK_PHANTOM);
     return (bhkWorldObject*)new phantom_create::CachingShapePhantom();
 }

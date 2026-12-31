@@ -1,12 +1,13 @@
 // NiAlphaProperty: the methods of the class, one per function of the original (docs/code-layout.md).
 // Layout: types/NiAlphaProperty.h
+#include "mem_context.h"
+#include "mem_context.h"
 #include "types/MemoryManager.h"
 #include "types/NiAlphaProperty.h"
 #include "types/NiObjectNET.h"
 #include "types/NiStream.h"
 #include "types/NiBinaryStream.h"
 #include <intrin.h>
-#include "tls_block.h"  // ModuleTlsBlock: typing view of the module TLS block
 #include <windows.h>
 #include <stddef.h>
 extern "C" void* NiObjectNET_dtor_eabc0(void*);  // 140eeabc0
@@ -38,15 +39,6 @@ extern "C" char DAT_14331c6b8[];
 extern "C" char DAT_14331c6d0[];
 extern "C" NiObjectNET* NiObjectNET_ctor(NiObjectNET* self);  // 140eeb940
 extern "C" unsigned DAT_14369a278;
-namespace {
-struct TagScope {
-    unsigned* slot;  // src: GUESS (medium) thread-local tag slot address
-    unsigned old;  // src: GUESS (medium) previous tag value, restored on exit
-    TagScope(unsigned* s, unsigned v) : slot(s), old(*s) { *s = v; }  // src: GUESS (medium) s is the slot pointer, v the new tag
-    ~TagScope() { *slot = old; }
-};
-}
-
 // sub_14020b3d0  name: NiAlphaProperty::~NiAlphaProperty  // src: COMMONLIB (vtable slot 0x0: ~NiAlphaProperty() override)
 // sub_14020b3d0 -- NiAlphaProperty scalar deleting destructor (object size 0x38): runs the
 // NiObjectNET-level destructor sub_140eeabc0, then sized-deletes when flags&1.
@@ -163,10 +155,8 @@ void* NiAlphaProperty::InitRTTI() {
 // static
 unsigned short* NiAlphaProperty::Create() {
     SKD_FN(140ef2be0);
-    unsigned tlsSlot = g_tls_index;  // src: GUESS (medium) index into the TLS block table
-    ModuleTlsBlock* tlsBase = (ModuleTlsBlock*)((char**)__readgsqword(0x58))[tlsSlot];  // src: GUESS (medium) current thread's TLS block
     // Tag the thread-local slot at +0x768 for the duration of the allocation
-    TagScope tag((unsigned*)&tlsBase->memContext, 0x3D);  // src: GUESS (medium) RAII guard restoring the slot on exit
+    AutoMemContext tag(MC_GB_SYSTEM);  // src: GUESS (medium) RAII guard restoring the slot on exit
     NiAlphaProperty* alphaProp = (NiAlphaProperty*)MemoryManager::Instance().Allocate(0x38ull, 0u, false);  // src: GUESS (medium) 0x38-byte NiAlphaProperty allocation
     NiAlphaProperty* result = 0;  // src: GUESS (high) return value, null on allocation failure
     if (alphaProp) {

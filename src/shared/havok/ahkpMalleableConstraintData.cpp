@@ -1,5 +1,6 @@
 // ahkpMalleableConstraintData: the methods of the class, one per function of the original (docs/code-layout.md).
 // Layout: types/ahkpMalleableConstraintData.h
+#include "mem_context.h"
 #include "types/ahkpMalleableConstraintData.h"
 #include "types/hkpConstraintData.h"
 #include "types/hkpMalleableConstraintData.h"
@@ -8,19 +9,9 @@
 #include <windows.h>
 #include <stddef.h>
 #include "global_names.h"  // global names
-extern "C" __declspec(thread) unsigned tls_memContext;
 namespace {
 typedef hkReferencedObject RefObj;
 
-struct TagScope {
-    unsigned old;
-    __forceinline TagScope(unsigned tag) : old(tls_memContext) {
-        tls_memContext = tag;
-    }
-    __forceinline ~TagScope() {
-        tls_memContext = old;
-    }
-};
 }
 extern "C" void hkReferencedObject_RemoveReference(hkReferencedObject* obj) throw(...);
 extern "C" void* hkpMalleableConstraintData_dtor_79ae0(void* self);
@@ -51,7 +42,7 @@ struct Obj1410908d0 {
 void ahkpMalleableConstraintData::SetChild(hkReferencedObject* obj) {
     SKD_FN(14108fed0);
     hkpMalleableConstraintData* self = (hkpMalleableConstraintData*)this;
-    TagScope scope(0x32);
+    AutoMemContext scope(MC_HAVOK_CONSTRAINT);
     if (obj)
         obj->AddReference();
     hkpConstraintData* prev = self->constraintData;

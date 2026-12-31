@@ -20,7 +20,7 @@ extern "C" int DAT_1420b3aac;
 
 extern "C" void sub_14008da30(void)
 {
-    TagScope scope(0x59);
+    AutoMemContext scope(MC_GAME_SYSTEM);
     unsigned idx;
     { AllocFunctor f(&DAT_143204280); idx = BSTArrayBase_AddUninitialized(DAT_143204290, &f, DAT_143204288, 0x18); }
     if (idx != 0xffffffff) BGSStoryEventMember_ctor((char*)((Struct_14008da30_DAT_143204280_el*)DAT_143204280)[(unsigned long long)idx].unk00, 0, "Actor", str_R1);

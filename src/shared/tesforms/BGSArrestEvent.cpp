@@ -1,12 +1,11 @@
 // BGSArrestEvent: the methods of the class, one per function of the original (docs/code-layout.md).
 // Layout: types/BGSArrestEvent.h
+#include "mem_context.h"
 #include "types/BGSArrestEvent.h"
 #include "types/TESObjectREFR.h"
 #include "skd_ints.h"
 #include "global_names.h"  // global names
 struct TESObjectREFR;
-namespace {
-}
 extern "C" unsigned DAT_14219e55c;
 extern "C" unsigned int* CreateRefHandle(void*, TESObjectREFR*);
 struct BGSStoryEventManager;
@@ -15,7 +14,6 @@ struct BGSStoryEventManager;
 struct Opaque_14052fe10_recordArg;
 struct IAllocatorFunctor;
 namespace {
-extern "C" __declspec(thread) unsigned tls_memContext;  // module TLS +0x768
 
 // Restores the previous TLS tag when the function returns.
 struct TagScope {
@@ -78,7 +76,7 @@ long long BGSArrestEvent::CreateMembers(s64 result /* src: GUESS (low) */, void*
     TagScope tagScope;  // src: GUESS (medium)
     tagScope.p = &tls_memContext;
     tagScope.old = tls_memContext;
-    tls_memContext = 0x59;
+    tls_memContext = MC_GAME_SYSTEM;
 
     FunctorTmp allocFunctor;  // src: GUESS (medium)
     allocFunctor.vt = BSTArrayAllocatorFunctor_BSTArrayHeapAllocator_vftable;

@@ -1,6 +1,7 @@
 // TESTopicInfo: the methods of the class, one per function of the original (docs/code-layout.md).
 // Layout: types/TESTopicInfo.h
 // Part 3: methods whose helper headers / declarations cannot share a translation unit with TESTopicInfo.cpp.
+#include "mem_context.h"
 #include "types/TESObjectREFR.h"
 #include "types/TESCondition.h"
 #include "polymorphic_object.h"
@@ -746,8 +747,7 @@ void TESTopicInfo::NotifyTopicInfoChanged(int mode /* src: GUESS (low) */, Opaqu
             long long manager = (long long)ScriptEventSourceHolder::GetSingleton();  // src: GUESS (medium)
             ScriptEventSourceHolder_SendTopicInfoEvent(manager, formId, &topic, mode != 0, &taskCb);  // src: GUESS (low)
         } else {
-            unsigned savedTlsTag = tls_memContext;  // src: GUESS (high)
-            tls_memContext = 0x5a;
+            AutoMemContext tag(MC_GAME_MISC);
             void** taskCb = (void**)MemoryManager::Instance().Allocate(0x10, 0, 0);  // src: GUESS (low)
             if (taskCb != 0) {
                 ((Struct_1403f2bb0_taskCb*)taskCb)->refCount = 0;
@@ -774,7 +774,6 @@ void TESTopicInfo::NotifyTopicInfoChanged(int mode /* src: GUESS (low) */, Opaqu
             RelRef((TESObjectREFR*)rec.topic);
             RelNiRef(rec.cb);
             RelNiRef((void**)callbackRef);
-            tls_memContext = savedTlsTag;
         }
         if ((*(unsigned char*)&this->data.flags >> 4 & 1) == 0) {
             *(unsigned char*)&this->saidOnce = 1;

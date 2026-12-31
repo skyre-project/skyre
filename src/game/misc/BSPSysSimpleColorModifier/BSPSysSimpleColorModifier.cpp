@@ -1,5 +1,6 @@
 // BSPSysSimpleColorModifier: the methods of the class, one per function of the original (docs/code-layout.md).
 // Layout: types/BSPSysSimpleColorModifier.h
+#include "mem_context.h"
 #include "types/NiCloningProcess.h"
 #include "types/NiObject.h"
 #include "types/NiBinaryStream.h"
@@ -29,17 +30,7 @@ static_assert(sizeof(Struct_14157d6e0_listNode) == 0x10, "Struct_14157d6e0_listN
 }
 extern "C" NiPSysModifier* NiPSysModifier_ctor_a12b0(void** self /* src: GUESS (low) */);  // 140fa12b0
 extern "C" void* vtbl_141b4ddb8[];
-extern "C" __declspec(thread) unsigned tls_memContext;
 namespace {
-struct TagScope {
-    unsigned old;
-    __forceinline TagScope(unsigned tag) : old(tls_memContext) {
-        tls_memContext = tag;
-    }
-    __forceinline ~TagScope() {
-        tls_memContext = old;
-    }
-};
 
 struct ColorBlock {
     float c[12];
@@ -99,15 +90,6 @@ extern "C" char DAT_14331f1f8[];
 extern "C" void NiPSysModifier_dtor_a1360(void** self);  // 140fa1360
 extern "C" void operator_delete_sized();  // 1415a743c
 namespace {
-struct TagScope_14157d270 {
-    unsigned old;
-    __forceinline TagScope_14157d270(unsigned tag) : old(tls_memContext) {
-        tls_memContext = tag;
-    }
-    __forceinline ~TagScope_14157d270() {
-        tls_memContext = old;
-    }
-};
 
 struct BSPSysSimpleColorModifier_14157d270 {
     void* vftable;
@@ -237,21 +219,12 @@ __forceinline void ProcessSubNode(NodeItem* item, void* visitor) {
 
 }
 struct MemoryManager;
-namespace {
-struct TagScope_14157db30 {
-    unsigned* slot;
-    unsigned old;
-    TagScope_14157db30(unsigned* s, unsigned v) : slot(s), old(*s) { *s = v; }
-    ~TagScope_14157db30() { *slot = old; }
-};
-}
-
 // sub_14157cd10  name: BSPSysSimpleColorModifier::CreateClone  // src: COMMONLIB (slot 0x17 of vtbl_141b4ddb8 (RTTI BSPSysSimpleColorModifier) = NiObject::CreateClone in include/RE/N/NiObject.h)
 // BSPSysSimpleColorModifier::CreateClone
 NiObject* BSPSysSimpleColorModifier::CreateClone(void* kCloning /* name src: FO4_PDB */) {
     SKD_FN(14157cd10);
     NiCloningProcess* cloning = (NiCloningProcess*)kCloning;
-    TagScope scope(0x3D);  // src: GUESS (low) (allocation tag scope, restored on exit)
+    AutoMemContext scope(MC_GB_SYSTEM);  // src: GUESS (low) (allocation tag scope, restored on exit)
     BSPSysSimpleColorModifier_14157cd10* clone = new BSPSysSimpleColorModifier_14157cd10();  // src: GUESS (high) (returned as result)
     BSPSysSimpleColorModifier* dst = (BSPSysSimpleColorModifier*)clone;  // src: GUESS (medium) (base address of clone for raw copies)
     this->CopyMembers((NiPSysModifier*)dst, cloning);
@@ -447,7 +420,7 @@ unsigned int BSPSysSimpleColorModifier::CopyMembers_14157ce40(BSPSysSimpleColorM
 // static
 void* BSPSysSimpleColorModifier::CreateObject() {
     SKD_FN(14157d270);
-    TagScope_14157d270 scope(0x3D);
+    AutoMemContext scope(MC_GB_SYSTEM);
     return new BSPSysSimpleColorModifier_14157d270();
 }
 
@@ -533,7 +506,7 @@ void BSPSysSimpleColorModifier::EnsureUniqueMaterials(u64 dummy_visitor) {
 // static
 BSPSysSimpleColorModifier* BSPSysSimpleColorModifier::Create() {
     SKD_FN(14157db30);
-    TagScope_14157db30 g(&tls_memContext, 0x3d);
+    AutoMemContext g(MC_GB_SYSTEM);
     BSPSysSimpleColorModifier* modifier = (BSPSysSimpleColorModifier*)MemoryManager::Instance().Allocate(0x80, 0, 0);  // src: GUESS (medium)
     if (modifier) {
         modifier->Construct_140fa12b0();

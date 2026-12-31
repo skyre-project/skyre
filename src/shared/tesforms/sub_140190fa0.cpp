@@ -65,7 +65,7 @@ extern "C" long long* sub_140190fa0(long long handleIn /* src: GUESS (low) */,
                                     Opaque_140190fa0_unusedArg2* unusedArg2 /* src: GUESS (low) */,
                                     Opaque_140190fa0_resolveArg3* resolveArg3 /* src: GUESS (low) */,
                                     Opaque_140190fa0_resolveArg4* resolveArg4 /* src: GUESS (low) */) {
-    TagScope ts(0x6b);
+    AutoMemContext ts(MC_GAME_WORLD);
     BSMultiBoundRoom* container = 0;
     TESObjectREFR* hv = 0;
     BSPointerHandleManagerInterface_GetSmartPointer(handleIn, &hv, resolveArg3, resolveArg4);

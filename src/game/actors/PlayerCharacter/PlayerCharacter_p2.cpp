@@ -1,6 +1,7 @@
 // PlayerCharacter: the methods of the class, one per function of the original (docs/code-layout.md).
 // Layout: types/PlayerCharacter.h
 // Part 2: methods whose helper headers / declarations cannot share a translation unit with PlayerCharacter.cpp.
+#include "mem_context.h"
 #include "record_of.h"
 #include "types/MenuOpenCloseEvent.h"
 #include "ref_release.h"
@@ -549,7 +550,6 @@ struct ScrapArray;
 struct Table;
 typedef char* P;
 }
-extern "C" __declspec(thread) unsigned tls_memContext;
 extern "C" TESForm* BGSDefaultObjectManager_GetDefaultObject(int index);  // 140154440
 extern "C" FixedStrings* FixedStrings_GetSingleton(void);  // 1401544f0
 extern "C" void* ExtraDataList_GetTrespassPackage(void* self);  // 140164d50
@@ -694,16 +694,6 @@ extern "C" int DAT_143275610;
 extern "C" float DAT_14331c658;
 extern "C" float DAT_14331c65c;
 namespace {
-
-struct TagScope {
-    unsigned old;
-    __forceinline TagScope(unsigned tag) : old(tls_memContext) {
-        tls_memContext = tag;
-    }
-    __forceinline ~TagScope() {
-        tls_memContext = old;
-    }
-};
 
 struct ScrapArray_140745200 {
     void* unk0;
@@ -1139,7 +1129,7 @@ bool PlayerCharacter::CenterOnCell(char* form /* src: GUESS (medium) */, char* t
 // sub_140675330  name: Actor::GetRagdollPenetrationUtil  // src: GUESS (confidence: high) (null-checked forward to AIProcess::GetRagdollPenetrationUtil; callers update or clear the bhkRagdollPenetrationUtil)
 void PlayerCharacter::Update(float deltaTime /* src: GUESS (medium) */) {
     SKD_FN(140745200);
-    TagScope tagScope(0x69);
+    AutoMemContext tagScope(MC_GAME_PLAYER);
 
     if (g_PlayerCharacter_qword) {
         int key = hPlayer;
@@ -1909,7 +1899,7 @@ __forceinline void SetAlwaysVisible(BSFadeNode* model) {
 NiAVObject* PlayerCharacter::Load3D(char abBackgroundLoading /* name src: FO4_PDB */) {
     SKD_FN(140747560);
     using namespace player_models;
-    const TagScope tag(0x69);
+    const AutoMemContext tag(MC_GAME_PLAYER);
     CompleteDragonMarkerIDs();
     ModelPointer arms;
     LoadArms(arms);

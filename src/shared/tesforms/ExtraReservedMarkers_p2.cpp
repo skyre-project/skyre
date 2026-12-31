@@ -25,7 +25,7 @@ extern "C" unsigned long long BSTArray_Add_8d300(void*, int, Actor*, float);  //
 // `key` and refresh {value, time}; otherwise append under the table lock (+0x28) via sub_14018d300. Runs under tag 0x61.
 void ExtraReservedMarkers::SetMarkerReserved(int key /* src: GUESS (medium) */, TESObjectREFR* ref /* src: GUESS (medium) */, bool far /* src: GUESS (medium) */) {
     SKD_FN(140182280);
-    TagScope tag(0x61);
+    AutoMemContext tag(MC_GAME_EXTRADATA);
     float timeOffset /* src: GUESS (medium) */ = fReservationExpirationSeconds;
     if (far) timeOffset = 5.0e9f;  // far entries get a large expiry offset
     unsigned index /* src: GUESS (high) */ = 0;

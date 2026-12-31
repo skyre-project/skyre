@@ -1,5 +1,6 @@
 // NiFloatsExtraDataController: the methods of the class, one per function of the original (docs/code-layout.md).
 // Layout: types/NiFloatsExtraDataController.h
+#include "mem_context.h"
 #include "types/NiInterpolator.h"
 #include "types/NiFloatExtraData.h"
 #include "types/MemoryManager.h"
@@ -13,7 +14,6 @@
 #include "types/NiBlendFloatInterpolator.h"
 #include <intrin.h>
 #include <stddef.h>
-#include "tls_block.h"  // ModuleTlsBlock: typing view of the module TLS block
 #include "global_names.h"  // global names
 
 namespace {
@@ -28,14 +28,6 @@ struct BSStringPool__Entry;
 extern "C" char** BSFixedString_ctor_b0f90(char** out, const char* str);  // 140eb0f90
 extern "C" void NiExtraDataController_CopyMembers(void* self /* src: GUESS (high) */, void* p /* src: GUESS (medium) */, void* arg /* src: GUESS (medium) */);  // 140f96db0
 extern "C" char DAT_141a59090[];
-extern "C" __declspec(thread) unsigned tls_memContext;
-namespace {
-struct TagScope {
-    unsigned saved;  // src: GUESS (medium)
-    __forceinline TagScope(unsigned t /* src: GUESS (medium) */) : saved(tls_memContext) { tls_memContext = t; }
-    __forceinline ~TagScope() { tls_memContext = saved; }
-};
-}
 extern "C" void BSFixedString_Release(clib::BSFixedString* str);  // 140eb1100
 extern "C" float DAT_141a53190;
 extern "C" void NiFloatsExtraData_SetValue(void* extraData, int index, float value);  // 140f11850
@@ -66,9 +58,7 @@ struct TagScope_140f7c720 {
     int* slot;
     int saved;
     TagScope_140f7c720() {
-        unsigned long long idx = g_tls_index;
-        char* tls = (char*)__readgsqword(0x58);
-        slot = (int*)(*(char**)(tls + idx * 8) + 0x768);
+        slot = (int*)&tls_memContext;
         saved = *slot;
         *slot = 0x3f;
     }
@@ -92,7 +82,7 @@ struct TagScope_140f7cc40 {
 // A failed allocation still goes through the copy and the +0x60 store with a null clone, as retail does.
 NiFloatsExtraDataController* NiFloatsExtraDataController::CreateClone(void* kCloning /* name src: FO4_PDB */) {
     SKD_FN(140f7c4d0);
-    TagScope tag(0x3f);  // src: GUESS (medium)  RAII restore of the alloc tag
+    AutoMemContext tag(MC_GB_ANIMATION);  // src: GUESS (medium)  RAII restore of the alloc tag
     NiFloatsExtraDataController* clone = (NiFloatsExtraDataController*)MemoryManager::Instance().Allocate(0x70, 0, false);  // src: GUESS (medium)
     if (clone) {
         clone->CControlRectTracker();
@@ -357,8 +347,7 @@ NiFloatsExtraDataController* NiFloatsExtraDataController::CreateObject() {
 NiFloatsExtraDataController* NiFloatsExtraDataController::Create() {
     SKD_FN(140f7cc40);
     // per-thread data block; the tag scope below lives at offset 0x768 in it
-    ModuleTlsBlock* tls = (ModuleTlsBlock*)*(char**)(__readgsqword(0x58) + (unsigned long long)g_tls_index * 8);  // src: GUESS (medium)
-    TagScope_140f7cc40 ts((int*)&tls->memContext);  // src: GUESS (low)
+    TagScope_140f7cc40 ts((int*)&tls_memContext);  // src: GUESS (low)
     NiFloatsExtraDataController* obj = (NiFloatsExtraDataController*)MemoryManager::Instance().Allocate(0x70, 0, 0);  // src: GUESS (medium)
     if (obj) {
         obj->CControlRectTracker();  // src: GUESS (low)

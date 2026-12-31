@@ -1,6 +1,7 @@
 // name: NavMesh::FindEdgesInRadius  // src: GUESS (confidence: low) (walks spatial query with radius, collects matching edges into caller array, returns found flag)
 // sub_1411b9d40: collects edges intersecting a radius via the sub_1411c4560 spatial walk (callback sub_1411c6fd0) into
 // the caller's edge array (a7); returns whether any were found. Runs under allocation tag 0x4b.
+#include "mem_context.h"
 #include <stdint.h>
 #include <stddef.h>
 #include <intrin.h>
@@ -32,7 +33,6 @@ struct Struct_1411b9d40_edgeArray {
 static_assert(sizeof(Struct_1411b9d40_edgeArray) == 0x20, "Struct_1411b9d40_edgeArray layout");
 }
 
-extern "C" __declspec(thread) unsigned tls_memContext;
 
 extern "C" char DAT_141abca40[];
 extern "C" char DAT_1417efb40[];
@@ -49,12 +49,6 @@ namespace {
 struct Functor {
     void* vt;
     void* arr;
-};
-
-struct TagScope {
-    unsigned old;
-    TagScope(unsigned v) : old(tls_memContext) { tls_memContext = v; }
-    ~TagScope() { tls_memContext = old; }
 };
 
 // sort-intersecting-edges functor, laid out as in retail's frame
@@ -86,7 +80,7 @@ static_assert(offsetof(Frame, size) == 0x20, "scrap size");
 extern "C" bool sub_1411b9d40(void* /*unused*/, void** query /* src: GUESS (low) */, Opaque_1411b9d40_owner* owner /* src: GUESS (low) */,
                               float radius /* src: GUESS (medium) */, float f5 /* src: GUESS (low) */,
                               float f6 /* src: GUESS (low) */, Struct_1411b9d40_edgeArray* edgeArray /* src: GUESS (high) */) {
-    TagScope tag(0x4B);  // src: GUESS (medium) // RAII: restore the alloc tag on return
+    AutoMemContext tag(MC_NM_SYSTEM);  // src: GUESS (medium) // RAII: restore the alloc tag on return
 
     Frame f;  // src: GUESS (medium) // per-query frame, doubles as the spatial callback functor
     f.vt = SortIntersectingEdgesFunctor_vftable;

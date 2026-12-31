@@ -1,6 +1,7 @@
 // RaceSexCamera: the methods of the class, one per function of the original (docs/code-layout.md).
 // Layout: types/RaceSexCamera.h
-#include "tls_block.h"  // ModuleTlsBlock: typing view of the module TLS block
+#include "mem_context.h"
+#include "mem_context.h"
 #include "types/NiNode.h"
 #include "types/RaceSexCamera.h"
 #include <windows.h>
@@ -10,14 +11,6 @@
 extern "C" unsigned int DAT_14369a278;
 extern "C" float DAT_141b5bedc;
 extern "C" void NiQuaternion_FromRotation(float* q, const float* m);  // 140ef9250
-namespace {
-struct TagScope {
-    unsigned int* slot;
-    unsigned int old;
-    TagScope(unsigned int* s, unsigned int v) : slot(s), old(*s) { *s = v; }
-    ~TagScope() { *slot = old; }
-};
-}
 extern "C" char DAT_14197ed90[];
 extern "C" void operator_delete_sized(void* block, unsigned int size);  // 1415a743c
 
@@ -25,8 +18,7 @@ extern "C" void operator_delete_sized(void* block, unsigned int size);  // 1415a
 // Swaps a refcounted source ptr at this+0x20, refreshes this+0x38..0x44 and the out-fields at obj+0x6C..0x74 under TLS tag 0x46.
 unsigned int RaceSexCamera::SetCameraRoot(volatile long* newRoot /* src: GUESS (medium) */) {
     SKD_FN(1409677d0);
-    ModuleTlsBlock* tls = (ModuleTlsBlock*)*(char**)(__readgsqword(0x58) + (unsigned long long)g_tls_index * 8);  // src: GUESS (medium) thread-local block
-    TagScope g((unsigned int*)&tls->memContext, 0x46);  // src: GUESS (medium) RAII tag restore
+    AutoMemContext g(MC_UI_SYSTEM);  // src: GUESS (medium) RAII tag restore
     NiNode* cur = this->cameraRoot;  // src: GUESS (high) old root being replaced
     if (((volatile long*)cur) != newRoot) {
         if (newRoot)
@@ -49,7 +41,7 @@ unsigned int RaceSexCamera::SetCameraRoot(volatile long* newRoot /* src: GUESS (
         rootBytes->local.translate.y = adjusted;
         *(unsigned int*)&rootBytes->local.translate.z = zCopy;
     }
-    return g.old;
+    return g.iOldMemContext;
 }
 
 // sub_140972ee0  name: RaceSexCamera::~RaceSexCamera  // src: COMMONLIB (vtable slot 0x0: ~RaceSexCamera() override)

@@ -1,6 +1,6 @@
 // name: BSScript::Object::SetPropertyValuePair  // src: GUESS (confidence: low) (locks self+0xa0, swaps a refcounted two-value block into ref+0x10, releases the old block, restores )
 // Locked ref-swap of a refcounted pair under a TLS tag (0x18); returns the saved tag word.
-#include "tls_block.h"  // ModuleTlsBlock: typing view of the module TLS block
+#include "mem_context.h"
 #include "types/MemoryManager.h"
 #include "types/_nested.h"
 #include <windows.h>
@@ -63,8 +63,7 @@ extern "C" unsigned sub_1409b37f0(clib::SkyrimScript__FragmentSystem* self /* sr
                                   unsigned flags /* src: GUESS (low) */,
                                   void* const* valueA /* src: GUESS (low) */,
                                   void* const* valueB /* src: GUESS (low) */) {
-    ModuleTlsBlock** threadLocals = (ModuleTlsBlock**)__readgsqword(0x58);  // src: GUESS (medium) TLS block table
-    TagScope tag((unsigned*)&threadLocals[g_tls_index]->memContext);  // src: GUESS (medium) RAII tag set now, restored on return
+    TagScope tag((unsigned*)&tls_memContext);  // src: GUESS (medium) RAII tag set now, restored on return
     BSRecursiveLock_Lock(&self->unk0A0, 0);
     Struct_1409b37f0_ref* ref = nullptr;  // src: GUESS (medium) pair holder filled by sub_1409b5d90
     SkyrimScript_FragmentSystem_GetOrCreateSceneFragments(self, flags, &ref);

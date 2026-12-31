@@ -1,5 +1,7 @@
 // NiFogProperty: the methods of the class, one per function of the original (docs/code-layout.md).
 // Layout: types/NiFogProperty.h
+#include "mem_context.h"
+#include "mem_context.h"
 #include "types/NiBinaryStream.h"
 #include "types/MemoryManager.h"
 #include "types/NiFogProperty.h"
@@ -39,14 +41,6 @@ extern "C" void operator_delete_sized(void* self, unsigned int size);  // 1415a7
 struct MemoryManager;
 extern "C" unsigned DAT_14369a278;
 // 140cde250
-namespace {
-struct TagScope {
-    unsigned* slot;
-    unsigned old;
-    __forceinline TagScope(unsigned* s, unsigned v) : slot(s), old(*s) { *s = v; }
-    __forceinline ~TagScope() { *slot = old; }
-};
-}
 extern "C" void* DAT_14331dad8;
 
 // sub_140f119c0  name: NiFogProperty::CreateClone  // src: COMMONLIB (vtable slot 0x17: NiObject* CreateClone(NiCloningProcess& a_cloning) override)
@@ -150,8 +144,8 @@ NiFogProperty* NiFogProperty::DeletingDtor(unsigned int flag) {
 // static
 NiFogProperty* NiFogProperty::CreateObject() {
     SKD_FN(140f11d10);
-    unsigned* tag = (unsigned*)((char*)*((void**)__readgsqword(0x58) + g_tls_index) + 0x768);
-    TagScope scope(tag, 0x3d);
+    unsigned* tag = &tls_memContext;
+    AutoMemContext scope(MC_GB_SYSTEM);
     NiFogProperty* fogProperty = (NiFogProperty*)MemoryManager::Instance().Allocate(0x50, 0, false);  // src: GUESS (medium)
     if (fogProperty)
         fogProperty = fogProperty->Construct();  // src: GUESS (low)

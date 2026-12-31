@@ -1,5 +1,6 @@
 // ImageSpaceEffectMap: the methods of the class, one per function of the original (docs/code-layout.md).
 // Layout: types/ImageSpaceEffectMap.h
+#include "mem_context.h"
 #include "polymorphic_object.h"
 #include "types/ImageSpaceManager.h"
 #include "types/Struct_14153d860.h"
@@ -46,7 +47,6 @@ struct Struct_141584d90_base {
 static_assert(sizeof(Struct_141584d90_base) == 0x164, "Struct_141584d90_base layout");
 }
 extern "C" void crt_NiFree(const char* a);  // 140eaca30
-extern "C" __declspec(thread) unsigned tls_memContext;
 static __forceinline void* MMAlloc(unsigned long long size) {
     return MemoryManager::Instance().Allocate(size, 0, 0);
 }
@@ -132,19 +132,19 @@ long long ImageSpaceEffectMap::Setup(char* target__p /* src: GUESS (medium) */) 
         if (!targetChain) base = 0;
         int heightCount = base->heightCount;  // src: GUESS (low) -- second buffer count
         int widthCount = base->vertexRegisterCount - 1;  // src: GUESS (low) -- first buffer count
-        unsigned oldTag = tls_memContext;  // src: GUESS (medium) -- saved TLS alloc tag
-        tls_memContext = 0x21;
-        MMFree(pass->vertexConstantGroup);
-        MMFree(pass->pixelConstantGroup);
-        if (widthCount > 0) {
-            pass->vertexConstantGroup = MMAlloc(16ull * (unsigned long long)(long long)widthCount);
-            pass->vertexConstantGroupSize = widthCount;
+        {
+            AutoMemContext tag(MC_RENDER_IMAGESPACE);
+            MMFree(pass->vertexConstantGroup);
+            MMFree(pass->pixelConstantGroup);
+            if (widthCount > 0) {
+                pass->vertexConstantGroup = MMAlloc(16ull * (unsigned long long)(long long)widthCount);
+                pass->vertexConstantGroupSize = widthCount;
+            }
+            if (heightCount > 0) {
+                pass->pixelConstantGroup = MMAlloc(16ull * (unsigned long long)(long long)heightCount);
+                pass->pixelConstantGroupSize = heightCount;
+            }
         }
-        if (heightCount > 0) {
-            pass->pixelConstantGroup = MMAlloc(16ull * (unsigned long long)(long long)heightCount);
-            pass->pixelConstantGroupSize = heightCount;
-        }
-        tls_memContext = oldTag;
         Struct_14153d860* slots = (Struct_14153d860*)this->effectParams.data;  // src: GUESS (medium) -- effect param slot array
         if (this->effectParams.freeIdx) {
             if (!slots->unk00) ++this->effectParams.size;

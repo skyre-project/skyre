@@ -1,5 +1,7 @@
 // TESAudio: the methods of the class, one per function of the original (docs/code-layout.md).
 // Layout: types/TESAudio.h
+#include "mem_context.h"
+#include "mem_context.h"
 #include "record_of.h"
 #include "types/TESAudio.h"
 #include "types/ControlMap.h"
@@ -186,7 +188,6 @@
 #include "types/BGSSaveLoadGame.h"
 #include "types/LOADED_REF_DATA.h"
 #include "skd_ints.h"
-#include "tls_block.h"  // ModuleTlsBlock: typing view of the module TLS block
 #include "types/UI.h"
 #include "global_names.h"  // global names
 #include "types/BSTEventSource.h"
@@ -287,11 +288,11 @@ struct TagScope_1405e85e0 {
     unsigned int old;
     TagScope_1405e85e0() {
         base = *(char**)((char*)__readgsqword(0x58) + (size_t)g_tls_index * 8);
-        old = ((ModuleTls*)base)->memContext;
-        ((ModuleTls*)base)->memContext = 0x2C;
+        old = tls_memContext;
+        tls_memContext = MC_AUDIO_SOUND;
     }
     ~TagScope_1405e85e0() {
-        ((ModuleTls*)base)->memContext = old;
+        tls_memContext = old;
     }
 };
 }
@@ -305,16 +306,6 @@ extern "C" int DAT_1420b4a04;
 extern "C" int DAT_1420b4a08;
 extern "C" int DAT_1420b4a0c;
 extern "C" unsigned long long DAT_1432119d8;
-namespace {
-struct TagScope_1405e8720 {
-    unsigned old;
-    TagScope_1405e8720(unsigned v) {
-        old = tls_memContext;
-        tls_memContext = v;
-    }
-    ~TagScope_1405e8720() { tls_memContext = old; }
-};
-}
 namespace {
 // Struct_1405e8e30_form_2: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_1405e8e30_form_2 {
@@ -456,16 +447,6 @@ struct ScatterEntry {
     unsigned int pad4;
     SoundHandle* val;
     ScatterEntry* next;
-};
-
-struct TagGuard {
-    unsigned int old;
-    __forceinline TagGuard() : old(tls_memContext) {
-        tls_memContext = 0x2C;
-    }
-    __forceinline ~TagGuard() {
-        tls_memContext = old;
-    }
 };
 
 struct ScrapGuard {
@@ -674,7 +655,7 @@ void TESAudio::InitSDM(BSTEventSource* owner /* src: GUESS (low) */) {
 // static
 void TESAudio::KillSDM() {
     SKD_FN(1405e8720);
-    TagScope_1405e8720 tag(0x2C);
+    AutoMemContext tag(MC_AUDIO_SOUND);
     BSTEventSource_RemoveEventSink_eba40((BSTEventSource*)g_TESAudio_pBSTEventSource, g_CellAcousticSpaceListener);
     int remaining;  // src: GUESS (medium)
     unsigned long long* entry;  // src: GUESS (medium)
@@ -716,7 +697,7 @@ void TESAudio::KillSDM() {
 // static
 void TESAudio::UpdateRegionSounds() {
     SKD_FN(1405e8e30);
-    TagGuard tagGuard;
+    AutoMemContext tagGuard(MC_AUDIO_SOUND);
 
     Struct_1405e8e30_mgr* mgr = (Struct_1405e8e30_mgr*)BSAudioManager_GetSingleton_ca610();
     if ((mgr->flags & 1) == 0)

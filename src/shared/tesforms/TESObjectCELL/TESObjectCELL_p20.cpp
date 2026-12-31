@@ -1,6 +1,8 @@
 // TESObjectCELL: the methods of the class, one per function of the original (docs/code-layout.md).
 // Layout: types/TESObjectCELL.h
 // Part 20: methods whose helper headers / declarations cannot share a translation unit with TESObjectCELL.cpp.
+#include "mem_context.h"
+#include "mem_context.h"
 #include "types/TESObjectCELL.h"
 #include <stdint.h>
 #include "types/BGSLightingTemplate.h"
@@ -162,15 +164,6 @@ static_assert(sizeof(Struct_1402c1800_self) == 0x128, "Struct_1402c1800_self lay
 struct Opaque_1402c1800_pv;
 extern "C" int sub_1402ce1f0(void* a1, void* a2);
 namespace {
-struct TagScope {
-    unsigned prev;
-    __forceinline TagScope(unsigned tag) : prev(tls_memContext) {
-        tls_memContext = tag;
-    }
-    __forceinline ~TagScope() {
-        tls_memContext = prev;
-    }
-};
 
 struct SpinLock {
     volatile unsigned long ownerThread;
@@ -344,18 +337,6 @@ struct Struct_1402d9f10_self {
 static_assert(sizeof(Struct_1402d9f10_self) == 0x138, "Struct_1402d9f10_self layout");
 }
 namespace {
-struct TagScope_1402d9f10 {
-    unsigned* slot;
-    unsigned old;
-    __forceinline TagScope_1402d9f10(unsigned tag) {
-        slot = &tls_memContext;
-        old = *slot;
-        *slot = tag;
-    }
-    __forceinline ~TagScope_1402d9f10() {
-        *slot = old;
-    }
-};
 
 struct Node {
     unsigned int val;
@@ -396,14 +377,6 @@ extern "C" unsigned DAT_14369a278;
 extern "C" void BSTArray_unsigned_int_Add(void* self, void* val);
 extern "C" bool BSPointerHandleManagerInterface_GetSmartPointer(void* handle, void* out);
 // 14017ebe0
-namespace {
-struct TagScope_1402da100 {
-    unsigned* slot;
-    unsigned old;
-    TagScope_1402da100(unsigned* s, unsigned v) : slot(s), old(*s) { *s = v; }
-    ~TagScope_1402da100() { *slot = old; }
-};
-}
 namespace {
 // Struct_1402da3b0_p: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_1402da3b0_p {
@@ -604,7 +577,7 @@ int TESObjectCELL::UnregisterAllWaterRefs() {
 void TESObjectCELL::AddMapMarkersToList(long long val) {
     SKD_FN(1402c1800);
     Struct_1402c1800_self* self = (Struct_1402c1800_self*)this;
-    TagScope tag(0x63);
+    AutoMemContext tag(MC_GAME_MAP);
     SpinLock* lock = (SpinLock*)&self->spinLock;
     BSRecursiveLock_Lock(lock, 0);
     long long v = val;
@@ -747,7 +720,7 @@ void* TESObjectCELL::GetActiveDataPtr() {
 void TESObjectCELL::AddWaterRef(unsigned int* newState /* src: GUESS (medium) */) {
     SKD_FN(1402d9f10);
     Struct_1402d9f10_self* self /* src: GUESS (medium) */ = (Struct_1402d9f10_self*)this;
-    TagScope_1402d9f10 scope(0x6A);  // src: GUESS (low) (RAII tag save/restore)
+    AutoMemContext scope(MC_GAME_CELL);  // src: GUESS (low) (RAII tag save/restore)
     Target* stateList = (Target*)self->stateList;  // src: GUESS (low) (list head holding current state and chain)
     if (stateList && *newState) {
         if (stateList->cur != 0) {
@@ -764,9 +737,7 @@ void TESObjectCELL::AddWaterRef(unsigned int* newState /* src: GUESS (medium) */
 bool TESObjectCELL::AddDecalRef(int* handle /* src: GUESS (low) */) {
     SKD_FN(1402da100);
     Struct_1402da100_self* self /* src: GUESS (medium) */ = (Struct_1402da100_self*)this;
-    unsigned tlsIndex = g_tls_index;  // src: GUESS (high) TLS slot index
-    unsigned* tagSlot = (unsigned*)(((char**)__readgsqword(0x58))[tlsIndex] + 0x768);  // src: GUESS (medium) per-thread tag word
-    TagScope_1402da100 tag(tagSlot, 0x6a);
+    AutoMemContext tag(MC_GAME_CELL);
     TESObjectREFR* result = 0;  // src: GUESS (medium) out-param of sub_14017ebe0
     BSPointerHandleManagerInterface_GetSmartPointer(handle, &result);
     TESObjectREFR* held = result;  // src: GUESS (medium) copy kept for release below

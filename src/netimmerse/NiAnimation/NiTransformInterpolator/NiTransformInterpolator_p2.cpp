@@ -1,6 +1,7 @@
 // NiTransformInterpolator: the methods of the class, one per function of the original (docs/code-layout.md).
 // Layout: types/NiTransformInterpolator.h
 // Part 2: methods whose helper headers / declarations cannot share a translation unit with NiTransformInterpolator.cpp.
+#include "mem_context.h"
 #include "types/MemoryManager.h"
 #include <windows.h>
 #include <intrin.h>
@@ -16,16 +17,7 @@ extern "C" const float DAT_1420cf258;
 extern "C" float DAT_14331dde8[4];
 extern "C" NiKeyBasedInterpolator* NiKeyBasedInterpolator_ctor(NiKeyBasedInterpolator*);
 extern "C" char vtbl_141a53ea0[];
-extern "C" __declspec(thread) unsigned tls_memContext;
 namespace {
-struct TagScope {
-    unsigned old;
-    TagScope(unsigned v) {
-        old = tls_memContext;
-        tls_memContext = v;
-    }
-    ~TagScope() { tls_memContext = old; }
-};
 struct Obj {
     char d[0x48];
     static void* operator new(size_t n)  // src: GUESS (medium) allocation size 0x48
@@ -57,6 +49,6 @@ struct Obj {
 // static
 void* NiTransformInterpolator::Create() {
     SKD_FN(140f64340);
-    TagScope g(0x3f);  // src: GUESS (medium) RAII restore of alloc tag
+    AutoMemContext g(MC_GB_ANIMATION);  // src: GUESS (medium) RAII restore of alloc tag
     return new Obj;
 }

@@ -1,6 +1,7 @@
 // SummonCreatureEffect: the methods of the class, one per function of the original (docs/code-layout.md).
 // Layout: types/SummonCreatureEffect.h
 // Part 2: methods whose helper headers / declarations cannot share a translation unit with SummonCreatureEffect.cpp.
+#include "mem_context.h"
 #include "types/NiRefObject.h"
 #include "types/MagicCaster.h"
 #include "types/MagicTarget.h"
@@ -34,7 +35,6 @@ struct ProcessLists;
 namespace {
 struct Obj;
 }
-extern "C" __declspec(thread) unsigned tls_memContext;
 extern "C" char vtbl_1418fc168[];
 extern "C" char vtbl_1418fc368[];
 extern "C" char vtbl_1418fc410[];
@@ -56,16 +56,6 @@ extern "C" void ProcessLists_AddTempEffect(void* a, BSTempEffect* b);  // 140784
 namespace {
 
 struct Obj_1405e31c0 {};
-
-struct TagScope {
-    unsigned old;
-    __forceinline TagScope(unsigned tag) : old(tls_memContext) {
-        tls_memContext = tag;
-    }
-    __forceinline ~TagScope() {
-        tls_memContext = old;
-    }
-};
 
 struct HandleRef {
     char* p;
@@ -199,7 +189,7 @@ struct Vec2 {
 // sub_1405e31c0: initializes summon placement position and creates SummonPlacementEffect
 void SummonCreatureEffect::Start() {
     SKD_FN(1405e31c0);
-    TagScope tagScope(0x5F);
+    AutoMemContext tagScope(MC_GAME_EFFECTS);
 
     Obj_1405e31c0* actorObj = (Obj_1405e31c0*)this->target;  // src: GUESS (low)
     if (!actorObj) return;

@@ -1,5 +1,7 @@
 // UIMessageQueue: the methods of the class, one per function of the original (docs/code-layout.md).
 // Layout: types/UIMessageQueue.h
+#include "mem_context.h"
+#include "mem_context.h"
 #include "types/BSTMessageQueue.h"
 #include "polymorphic_object.h"
 #include "types/UIMessageQueue.h"
@@ -94,23 +96,7 @@ extern "C" unsigned int DAT_14369a278;
 extern "C" UIMessageQueue* DAT_1421a05c0;
 extern "C" InterfaceStrings* DAT_1421a05c8;
 // class: InterfaceStrings (src: COMMONLIB InterfaceStrings::Singleton; layout checked against the original constructor)
-namespace {
-struct TagScope_1409354b0 {
-    unsigned* slot;  // src: GUESS (medium) (TLS tag word pointer)
-    unsigned old;  // src: GUESS (medium) (saved tag value)
-    TagScope_1409354b0(unsigned* p, unsigned v) : slot(p), old(*p) { *p = v; }
-    ~TagScope_1409354b0() { *slot = old; }
-};
-}
 // class: InterfaceStrings (src: COMMONLIB InterfaceStrings::Singleton; layout checked against the original constructor)
-namespace {
-struct TagScope_140935c20 {
-    unsigned* p;  // src: GUESS (low)
-    unsigned old;  // src: GUESS (low)
-    TagScope_140935c20(unsigned* q /* src: GUESS (low) */, unsigned v /* src: GUESS (low) */) : p(q), old(*q) { *q = v; }
-    ~TagScope_140935c20() { *p = old; }
-};
-}
 namespace {
 // Struct_140935cc0_blk: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_140935cc0_blk {
@@ -129,21 +115,13 @@ struct TagScope_140935cc0 {
 };
 }
 // class: InterfaceStrings (src: COMMONLIB InterfaceStrings::Singleton; layout checked against the original constructor)
-namespace {
-struct TagScope_140936150 {
-    unsigned* slot;
-    unsigned old;
-    TagScope_140936150(unsigned* s, unsigned v) : slot(s), old(*s) { *s = v; }
-    ~TagScope_140936150() { *slot = old; }
-};
-}
 // class: InterfaceStrings (src: COMMONLIB InterfaceStrings::Singleton; layout checked against the original constructor)
 namespace {
 struct TagScope_14094ac40 {
     int* slot;
     int old;
     TagScope_14094ac40() {
-        slot = (int*)((char*)((char**)__readgsqword(0x58))[g_tls_index] + 0x768);
+        slot = (int*)&tls_memContext;
         old = *slot;
         *slot = 0x46;
     }
@@ -369,8 +347,7 @@ found:
 // static
 HUDData* UIMessageQueue::CreateAndQueueMessage() {
     SKD_FN(1409354b0);
-    char* tls = (char*)((void**)__readgsqword(0x58))[g_tls_index];  // src: GUESS (medium) (thread-local storage base)
-    TagScope_1409354b0 g((unsigned*)(tls + 0x768), 0x46);  // src: GUESS (medium) (RAII tag guard)
+    AutoMemContext g(MC_UI_SYSTEM);  // src: GUESS (medium) (RAII tag guard)
     HUDData* msg = g_pUIMessageQueue->CreateUIMessageData((void**)(&g_pInterfaceStrings->hudData));  // src: GUESS (medium) (CreateUIMessageData result)
     if (msg) {
         // store message type 0xD before queueing it
@@ -385,8 +362,8 @@ HUDData* UIMessageQueue::CreateAndQueueMessage() {
 // static
 HUDData* UIMessageQueue::CreateAndAddMessage() {
     SKD_FN(140935c20);
-    unsigned* slot = (unsigned*)(((char**)__readgsqword(0x58))[g_tls_index] + 0x768);  // src: GUESS (low)
-    TagScope_140935c20 g(slot, 0x46);  // src: GUESS (low)
+    unsigned* slot = &tls_memContext;  // src: GUESS (low)
+    AutoMemContext g(MC_UI_SYSTEM);  // src: GUESS (low)
     HUDData* hud = g_pUIMessageQueue->CreateUIMessageData((void**)(&g_pInterfaceStrings->hudData));  // src: GUESS (medium)
     if (hud) {
         hud->type = 0x1F;
@@ -416,8 +393,7 @@ HUDData* UIMessageQueue::CreateAndQueueMessage_140935cc0() {
 // static
 HUDData* UIMessageQueue::CreateAndAddMessage_140936150() {
     SKD_FN(140936150);
-    char* tls = ((char**)__readgsqword(0x58))[g_tls_index];  // src: GUESS (medium) thread-local base
-    TagScope_140936150 g((unsigned*)(tls + 0x768), 0x46);  // src: GUESS (medium) RAII tag restore
+    AutoMemContext g(MC_UI_SYSTEM);  // src: GUESS (medium) RAII tag restore
     HUDData* result = g_pUIMessageQueue->CreateUIMessageData((void**)(&g_pInterfaceStrings->hudData));  // src: GUESS (medium) looked-up entry
     if (result) {
         result->type = 0x20;

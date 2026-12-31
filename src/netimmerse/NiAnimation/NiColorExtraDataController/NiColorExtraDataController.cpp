@@ -1,5 +1,7 @@
 // NiColorExtraDataController: the methods of the class, one per function of the original (docs/code-layout.md).
 // Layout: types/NiColorExtraDataController.h
+#include "mem_context.h"
+#include "mem_context.h"
 #include "tls_block.h"  // ModuleTlsBlock: typing view of the module TLS block
 #include "types/NiObjectNET.h"
 #include "types/NiBlendColorInterpolator.h"
@@ -26,14 +28,6 @@ static_assert(sizeof(Struct_140f7c280_rtti) == 0x10, "Struct_140f7c280_rtti layo
 extern "C" int DAT_14369a278;
 extern "C" char DAT_141a58d60[];
 extern "C" void NiExtraDataController_CopyMembers(void* a, void* b, void* c);  // 140f96db0
-namespace {
-struct TagGuard {
-    unsigned* p;
-    unsigned old;
-    TagGuard(unsigned* s, unsigned v) : p(s), old(*s) { *s = v; }
-    ~TagGuard() { *p = old; }
-};
-}
 extern "C" void sub_140f10c60(char* a, char* b);
 extern "C" char DAT_141a53190[];
 namespace {
@@ -61,9 +55,8 @@ struct TagScope {
 // sub_140f7bf00: sets TLS tag 0x3f, lazily inits the 0x60-byte NiColorExtraDataController via the MM allocator, runs sub_140f96db0, restores tag, returns the object.
 NiColorExtraDataController* NiColorExtraDataController::Create(void* kCloning /* name src: FO4_PDB */) {
     SKD_FN(140f7bf00);
-    ModuleTlsBlock** tls = (ModuleTlsBlock**)__readgsqword(0x58);  // src: GUESS (medium)
-    unsigned* slot = &tls[g_tls_index]->memContext;  // src: GUESS (medium)
-    TagGuard g(slot, 0x3f);  // src: GUESS (medium)
+    unsigned* slot = &tls_memContext;  // src: GUESS (medium)
+    AutoMemContext g(MC_GB_ANIMATION);  // src: GUESS (medium)
     // allocate and construct the object only on first use
     NiColorExtraDataController* obj = (NiColorExtraDataController*)MemoryManager::Instance().Allocate(0x60, 0, 0);  // src: GUESS (medium)
     if (obj) {

@@ -1,6 +1,7 @@
 // BSScript__LinkerProcessor: the methods of the class, one per function of the original (docs/code-layout.md).
 // Layout: types/BSScript__LinkerProcessor.h
 // Part 2: methods whose helper headers / declarations cannot share a translation unit with BSScript__LinkerProcessor.cpp.
+#include "mem_context.h"
 #include "types/BSScript__UnlinkedTypes__Object.h"
 #include "types/BSScript__LinkerProcessor.h"
 #include <stddef.h>
@@ -274,7 +275,6 @@ struct Struct_1414de9a0_a1 {
 };
 static_assert(sizeof(Struct_1414de9a0_a1) == 0x78, "Struct_1414de9a0_a1 layout");
 }
-extern "C" __declspec(thread) unsigned tls_memContext;
 struct IAllocatorFunctor;
 extern "C" void BSTArrayBase_SetAllocSize(unsigned* size, IAllocatorFunctor* alloc, unsigned cap, unsigned n, unsigned elem);
 extern "C" long long BSScript_LinkerProcessor_LoadAndLinkClass(void* self, void* name, long long root);
@@ -876,9 +876,7 @@ unsigned int BSScript__LinkerProcessor::Process_1414de9a0(const char** className
     BSScript__LinkerProcessor* const self = (BSScript__LinkerProcessor*)((char*)this);
     char Buffer[0x400];
     unsigned char result;  // src: GUESS (medium)
-    unsigned* allocTagSlot = &tls_memContext;  // src: GUESS (low)
-    unsigned prevAllocTag = *allocTagSlot;  // src: GUESS (medium)
-    *allocTagSlot = 0x17;
+    AutoMemContext tag(MC_VM_TYPES);
     if (!self->loader) {
         crt_sprintf_s_18990(Buffer, 0x400, "Error: Cannot link class \"%s\" without a loader", *className);
         ((void (*)(void* log, const char* msg, unsigned sev))BSScript_ErrorLogger_PostError_99d90)(self->errorHandler, Buffer, 3);
@@ -1019,7 +1017,6 @@ unsigned int BSScript__LinkerProcessor::Process_1414de9a0(const char** className
             this->processQueuesSize = 0;
         }
     } while (0);
-    *allocTagSlot = prevAllocTag;
     return (unsigned int)(unsigned char)(result);
 }
 

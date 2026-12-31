@@ -1,8 +1,9 @@
 // NiPSysModifierActiveCtlr: the methods of the class, one per function of the original (docs/code-layout.md).
 // Layout: types/NiPSysModifierActiveCtlr.h
+#include "mem_context.h"
+#include "mem_context.h"
 #include "types/NiPSysModifier.h"
 #include "types/NiCloningProcess.h"
-#include "tls_block.h"  // ModuleTlsBlock: typing view of the module TLS block
 #include "types/MemoryManager.h"
 #include "types/NiPSysModifierBoolCtlr.h"
 #include "types/NiPSysModifierActiveCtlr.h"
@@ -60,14 +61,6 @@ struct TagScope {
 }
 extern "C" void operator_delete_sized(void* block, unsigned long long size);  // 1415a743c
 // 140cde250
-namespace {
-struct TagScope_140fb5630 {
-    int* slot;
-    int old;
-    TagScope_140fb5630(int* s, int v) : slot(s), old(*s) { *s = v; }
-    ~TagScope_140fb5630() { *slot = old; }
-};
-}
 // 140cde250
 namespace {
 struct TagScope_140fb57f0 {
@@ -86,9 +79,7 @@ struct TagScope_140fb57f0 {
 // sub_140fb5500: TLS-tagged once-init + pool alloc of 0x60 bytes, vtable set, then sub_140fc1640(a1, obj, a2). (src: GUESS (low))
 NiPSysModifierActiveCtlr* NiPSysModifierActiveCtlr::CreateClone(NiCloningProcess* userData /* src: FO4_PDB */ /* src: GUESS (low) */) {
     SKD_FN(140fb5500);
-    unsigned tlsIndex = g_tls_index;  // src: GUESS (medium)
-    ModuleTlsBlock* tlsBase = (ModuleTlsBlock*)*(char**)(__readgsqword(0x58) + tlsIndex * 8);  // src: GUESS (medium)
-    unsigned* tagSlot = &tlsBase->memContext;  // src: GUESS (medium)
+    unsigned* tagSlot = &tls_memContext;  // src: GUESS (medium)
     TagScope tagGuard(tagSlot);  // src: GUESS (medium)
     NiPSysModifierActiveCtlr* obj = (NiPSysModifierActiveCtlr*)MemoryManager::Instance().Allocate(0x60ull, 0u, false);  // src: GUESS (medium)
     if (obj) {
@@ -155,10 +146,8 @@ NiPSysModifierActiveCtlr* NiPSysModifierActiveCtlr::DeletingDtor(unsigned int de
 // static
 NiPSysModifierActiveCtlr* NiPSysModifierActiveCtlr::CreateObject() {
     SKD_FN(140fb5630);
-    unsigned int tlsIndex = g_tls_index;  // src: GUESS (medium) TLS slot index
-    char* tlsArray = (char*)__readgsqword(0x58);  // src: GUESS (medium) TEB->ThreadLocalStoragePointer
-    int* tagSlot = (int*)(*(char**)(tlsArray + (unsigned long long)tlsIndex * 8) + 0x768);  // src: GUESS (medium) per-thread tag field
-    TagScope_140fb5630 scope(tagSlot, 0x42);
+    unsigned* tagSlot = &tls_memContext;  // src: GUESS (medium) per-thread tag field
+    AutoMemContext scope(MC_GB_PARTICLES);
     NiPSysModifierBoolCtlr* obj = (NiPSysModifierBoolCtlr*)MemoryManager::Instance().Allocate(0x60, 0, false);  // src: GUESS (medium) allocated object
     if (obj) {
         obj->Construct_140fc1a50();  // src: GUESS (low)

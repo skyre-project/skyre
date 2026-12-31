@@ -1,5 +1,7 @@
 // bhkWheelConstraint: the methods of the class, one per function of the original (docs/code-layout.md).
 // Layout: types/bhkWheelConstraint.h
+#include "mem_context.h"
+#include "mem_context.h"
 #include "polymorphic_object.h"
 #include "types/MemoryManager.h"
 #include "types/bhkSerializable.h"
@@ -34,19 +36,6 @@ extern "C" int DAT_143337a68;
 extern "C" void SpinLock_Acquire(void);  // 141082bf0
 extern "C" void SpinLock_Release(void);  // 141082ca0
 extern "C" void bhkConstraint_CopyMembers(bhkSerializable* owner /* src: GUESS (low) */, bhkConstraint* refObj /* src: GUESS (low) */, void* group /* src: GUESS (low) */);  // 141091ca0
-namespace {
-struct TagScope {
-    unsigned* slot;
-    unsigned old;
-    TagScope() {
-        unsigned long long idx = g_tls_index;
-        slot = (unsigned*)(*(char**)(__readgsqword(0x58) + idx * 8) + 0x768);
-        old = *slot;
-        *slot = 0x32;
-    }
-    ~TagScope() { *slot = old; }
-};
-}
 typedef unsigned long long u64;
 extern "C" void bhkConstraint_GetCinfo(bhkRefObject* self, char* p);  // 141092320
 extern "C" char DAT_141a8fc88[];
@@ -58,20 +47,7 @@ struct TagGuard {
     ~TagGuard() { *slot = old; }
 };
 }
-extern "C" __declspec(thread) unsigned tls_memContext;
 // module TLS +0x768
-namespace {
-struct TagScope_1410bbab0 {
-    unsigned* slot;
-    unsigned old;
-    explicit TagScope_1410bbab0(unsigned v) {
-        slot = &tls_memContext;
-        old = *slot;
-        *slot = v;
-    }
-    ~TagScope_1410bbab0() { *slot = old; }
-};
-}
 extern "C" void operator_delete_sized(void* block, unsigned int size) throw(...);  // 1415a743c
 struct MemoryManager;
 namespace {
@@ -110,7 +86,7 @@ void* bhkWheelConstraint::Destruct() {
 // sub_1410bb8c0: TLS tag-scoped allocation of bhkWheelConstraint, then sub_141091ca0 registration.
 bhkSerializable* bhkWheelConstraint::CreateRefObject(void* group /* src: GUESS (low) */) {
     SKD_FN(1410bb8c0);
-    TagScope tag;
+    AutoMemContext tag(MC_HAVOK_CONSTRAINT);
     bhkWheelConstraint* obj = (bhkWheelConstraint*)MemoryManager::Instance().Allocate(0x20, 0, 0);  // src: GUESS (medium)
     if (obj) {
         obj->Construct();
@@ -161,7 +137,7 @@ __int64 bhkWheelConstraint::GetOrCreateCinfo(bool* wasEmpty /* src: GUESS (mediu
 // sub_1410bbab0: TLS-tagged release of the object held at +0x18 (guarded by a2), then clear +0x18.
 void bhkWheelConstraint::KillCinfo(bool releaseRef /* src: GUESS (medium) */) {
     SKD_FN(1410bbab0);
-    TagScope_1410bbab0 tag(0x32);
+    AutoMemContext tag(MC_HAVOK_CONSTRAINT);
     if (releaseRef) {
         bhkSerializable* ser = this->serializable;  // src: GUESS (low)
         if (ser) {
@@ -205,7 +181,7 @@ bhkWheelConstraint* bhkWheelConstraint::DeletingDtor(int deleteFlags /* src: GUE
 // static
 bhkWheelConstraint* bhkWheelConstraint::Create_1410bb7f0() {
     SKD_FN(1410bb7f0);
-    TagScope_1410bb7f0 tag((int*)(((char**)__readgsqword(0x58))[g_tls_index] + 0x768));  // src: GUESS (high) (scope guard for TLS tag)
+    TagScope_1410bb7f0 tag((int*)&tls_memContext);  // src: GUESS (high) (scope guard for TLS tag)
     bhkWheelConstraint* obj = (bhkWheelConstraint*)MemoryManager::Instance().Allocate(0x20, 0, false);  // src: GUESS (medium) (allocated object)
     if (obj) {
         obj->Construct();

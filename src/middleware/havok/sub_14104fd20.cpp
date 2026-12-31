@@ -1,5 +1,6 @@
 // name: bhkWorld::RemoveEntities  // src: GUESS (confidence: medium) (under allocation tag 0x33 takes a batch of entities out of the Havok world, activates what touched them and drops the references)
 // sub_14104fd20: batch-removes entities from Havok world, filters active motions via hkLocalArray, and releases entity refs
+#include "mem_context.h"
 #include "types/hkpWorld.h"
 #include "types/bhkSerializable.h"
 #include "types/hkpEntity.h"
@@ -88,7 +89,6 @@ extern "C" void hkpWorld_addEntityBatch(hkpWorld* w, long long* ents, int n, int
 extern "C" void hkpWorld_findInitialContactPoints(hkpWorld* self, void* p2, void* p3);  // 140b57f70
 extern "C" bool IsDynamicMotionType(int* pVal);  // 14105a590
 
-extern "C" __declspec(thread) unsigned tls_memContext;
 extern "C" unsigned int DAT_14325a844;
 extern "C" void** DAT_1420bce08;
 extern "C" unsigned char DAT_1420d17f8;
@@ -97,20 +97,6 @@ extern "C" __m128 DAT_1417f3db0;
 extern "C" __m128 DAT_1417f4250;
 
 namespace {
-
-struct TagScope {
-    unsigned int* slot;
-    unsigned int old;
-    __forceinline TagScope(unsigned int tag) {
-        unsigned int* p = &tls_memContext;
-        slot = p;
-        old = *p;
-        *p = tag;
-    }
-    __forceinline ~TagScope() {
-        *slot = old;
-    }
-};
 
 struct HkArrayBase : ArrData {
     __forceinline HkArrayBase() {
@@ -171,7 +157,7 @@ struct HkLocalArray : HkArrayBase {
 
 // locals: src: GUESS (confidence: medium) (named from their use)
 extern "C" void sub_14104fd20(bhkSerializable* serialObj /* src: GUESS (medium) */, char** entries /* src: GUESS (medium) */, int entryCount /* src: GUESS (medium) */) {
-    TagScope tag(0x33);
+    AutoMemContext tag(MC_HAVOK_RIGIDBODY);
     hkpWorld* world = serialObj->GetWorld1();
     if (!world) {
         return;

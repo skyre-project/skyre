@@ -1,5 +1,7 @@
 // SkyrimScript__ObjectBindPolicy: the methods of the class, one per function of the original (docs/code-layout.md).
 // Layout: types/SkyrimScript__ObjectBindPolicy.h
+#include "mem_context.h"
+#include "mem_context.h"
 #include "types/TESForm.h"
 #include "types/BSScript__IVMObjectBindInterface.h"
 #include "types/BSStorage.h"
@@ -173,7 +175,6 @@ struct Struct_1409bcba0_list {
 static_assert(sizeof(Struct_1409bcba0_list) == 0x70, "Struct_1409bcba0_list layout");
 }
 
-extern "C" __declspec(thread) unsigned tls_memContext;
 struct ScrapArray;
 extern "C" char* BSTArrayBase_ctor(char* a);  // 140ce0970
 extern "C" void BSTArrayBase_dtor_e0ca0(void* self) throw(...);  // 140ce0ca0
@@ -225,25 +226,15 @@ extern "C" unsigned char BSScatterTable_Erase(void* table, char* buckets, int ha
 extern "C" void ClearRefCountedEntryArray(char* table);  // 1409c0c40
 namespace {
 struct TagScope {
-    int* p;
-    int old;
-    TagScope(int* q) : p(q), old(*q) { *q = 0x18; }
+    unsigned* p;
+    unsigned old;
+    TagScope(unsigned* q) : p(q), old(*q) { *q = 0x18; }
     ~TagScope() { *p = old; }
 };
 }
 extern "C" SkyrimVM* DAT_1421a36e0;  // class: SkyrimVM (te: singleton (methods retail calls on it + heap scan))
 extern "C" void sub_1409b5670(char* self, unsigned int val);
 namespace {
-
-struct TagScope_1409bcba0 {
-    unsigned old;
-    __forceinline TagScope_1409bcba0(unsigned tag) : old(tls_memContext) {
-        tls_memContext = tag;
-    }
-    __forceinline ~TagScope_1409bcba0() {
-        tls_memContext = old;
-    }
-};
 
 struct LockGuard {
     volatile unsigned long* lock;
@@ -353,19 +344,6 @@ extern "C" void BSScript_Variable_Cleanup(Variant* v);  // 141491a00
 extern "C" void BSScript_ObjectTypeInfo_dtor(char* self);  // 141491e00
 extern "C" void operator_delete_sized(void* p, size_t size) noexcept;  // 1415a743c
 namespace {
-
-struct TagScope_1409bd3b0 {
-    unsigned int* ptr;
-    unsigned int old;
-    __forceinline TagScope_1409bd3b0(unsigned int tag) {
-        ptr = &tls_memContext;
-        old = *ptr;
-        *ptr = tag;
-    }
-    __forceinline ~TagScope_1409bd3b0() {
-        *ptr = old;
-    }
-};
 
 struct RefObj {
     volatile long refCount;
@@ -483,16 +461,6 @@ extern "C" unsigned int sub_1409b4a70(char* self, unsigned a2, void* const* a3, 
 extern "C" unsigned int sub_1409b4c20(char* self, unsigned a2, void* const* a3, void* const* a4);
 namespace {
 
-struct TagScope_1409beb10 {
-    unsigned old;
-    __forceinline TagScope_1409beb10() : old(tls_memContext) {
-        tls_memContext = 0x18;
-    }
-    __forceinline ~TagScope_1409beb10() {
-        tls_memContext = old;
-    }
-};
-
 struct RawStr {
     void* data;
     __forceinline RawStr() : data(0) {}
@@ -528,19 +496,6 @@ __forceinline void ReadStreamString(void* stream, FixedStr& target) {
 }
 extern "C" void sub_1409b51f0(char* self, int tableKey, unsigned subKey, void* const* valueA, void* const* valueB);
 namespace {
-struct TagScope_1409beea0 {
-    unsigned* p;
-    unsigned old;
-    __forceinline TagScope_1409beea0(unsigned tag) {
-        unsigned* s = &tls_memContext;
-        p = s;
-        old = *s;
-        *s = tag;
-    }
-    __forceinline ~TagScope_1409beea0() {
-        *p = old;
-    }
-};
 
 struct RawStr_1409beea0 {
     void* p;
@@ -635,11 +590,6 @@ struct FindScript {
 struct SpinLock : spinlock::ScopedUnlock {
     __forceinline explicit SpinLock(clib::BSSpinLock* itsLock) { BSAutoLock_BSSpinLock_ctor((void**)&lock, (volatile unsigned long*)itsLock); }
 };
-struct MemoryTag {
-    unsigned old;
-    __forceinline explicit MemoryTag(unsigned tag) : old(tls_memContext) { tls_memContext = tag; }
-    __forceinline ~MemoryTag() { tls_memContext = old; }
-};
 
 struct Script {  // BSScript::MergedBoundScript
     void* unk00;
@@ -718,7 +668,7 @@ __forceinline void NoteThing(SkyrimScript__ObjectBindPolicy* self, BSScript__IOb
             for (; entry != end; entry = entry->next)
                 if (entry->handle == *handle) return;
     }
-    MemoryTag tag(0x18);
+    AutoMemContext tag(MC_VM_BINDING);
     BSTScatterTable_Insert_4f8c0((long long)SCATTER_BODY(&self->boundHandles), (long long*)handle);
 }
 
@@ -742,8 +692,7 @@ struct SkyrimScript__DataFileHandleReaderWriter;
 // released (sub_140630200) and the scrap array is freed. The array is ONE object {heap, data, cap, pad, size}.
 void SkyrimScript__ObjectBindPolicy::sub_1409bbec0(char* target /* src: GUESS (low) second argument passed through to the collect and consume calls */) {
     SKD_FN(1409bbec0);
-    unsigned savedTlsAllocTag = tls_memContext;  // src: GUESS (medium) saved so it can be restored at exit
-    tls_memContext = 0x18;
+    AutoMemContext tag(MC_VM_BINDING);
     SA arr;  // src: GUESS (medium) temporary scrap array of pair elements
     arr.heap = 0;
     arr.data = 0;
@@ -766,7 +715,6 @@ void SkyrimScript__ObjectBindPolicy::sub_1409bbec0(char* target /* src: GUESS (l
         arr.size = 0;
     }
     BSTArrayBase_dtor_e0ca0(&arr.size);
-    tls_memContext = savedTlsAllocTag;
 }
 
 // sub_1409bc830  name: SkyrimScript::ObjectBindPolicy::AddBoundInfoImpl  // src: LE_MAP (by vtable slot, confidence: medium: slot 0x1 of BSScript::ObjectBindPolicy; the first slot after the destructor in LE; adds a handle to the table of bound handles)
@@ -800,10 +748,8 @@ int SkyrimScript__ObjectBindPolicy::RegisterBoundHandle(long long handleId /* sr
                     }
                 }
                 if (!found) {
-                    unsigned savedTag = tls_memContext;  // src: GUESS (medium) saved TLS tag
-                    tls_memContext = 0x18;
+                    AutoMemContext tag(MC_VM_BINDING);
                     BSTScatterTable_Insert_4f8c0((unsigned long long)&this->boundHandles.pad08, &argId);
-                    tls_memContext = savedTag;
                 }
             }
         }
@@ -838,7 +784,7 @@ void SkyrimScript__ObjectBindPolicy::RemoveHandle(void* handle /* src: GUESS (me
     guard[1] = (void*)0xFFFFFFFFFFFFFFFEULL;
 
     // TLS slot holds the per-thread tag; saved here and restored by TagScope
-    int* tagPtr = (int*)(((char**)__readgsqword(0x58))[g_tls_index] + 0x768);  // src: GUESS (high)
+    unsigned* tagPtr = &tls_memContext;  // src: GUESS (high)
     TagScope ts(tagPtr);
 
     BSScript__IVirtualMachine* obj = this->vm;
@@ -926,7 +872,7 @@ void SkyrimScript__ObjectBindPolicy::RemoveBinding(unsigned long long key /* src
         }
     }
 
-    TagScope_1409bcba0 tag(0x18);
+    AutoMemContext tag(MC_VM_BINDING);
     LockGuard guard((volatile unsigned long*)&this->lock);
 
     unsigned long long root = (unsigned long long)((BSScript__IObjectHandlePolicy*)registry)->EmptyHandle();  // src: GUESS (low)
@@ -975,10 +921,10 @@ unsigned int SkyrimScript__ObjectBindPolicy::Reset() {
     Struct_1409bce70_guardHolder* guardHolder;  // src: GUESS (medium)
     unsigned int result;  // src: GUESS (medium)
     // per-thread TLS slot holding the current thread's tag word
-    unsigned int* tlsTag = (unsigned int*)(((char**)__readgsqword(0x58))[(g_tls_index)] + 0x768);  // src: GUESS (high)
+    unsigned int* tlsTag = &tls_memContext;  // src: GUESS (high)
     unsigned int savedTag = *tlsTag;  // src: GUESS (medium)
     unsigned int restoreTag = savedTag;  // src: GUESS (medium)
-    *tlsTag = 0x18;
+    *tlsTag = MC_VM_BINDING;
     BSAutoLock_BSSpinLock_ctor((void**)&guardHolder, (volatile unsigned long*)&this->lock);
     BSTScatterTable_Clear_bf770((char*)SCATTER_BODY(&this->waitingScripts), (void**)&unkHolder, true);
     if (*(void**)&this->unfilledAliasHandles) {
@@ -1136,7 +1082,7 @@ long long SkyrimScript__ObjectBindPolicy::BindObjectToHandle(long long source /*
 void SkyrimScript__ObjectBindPolicy::RebuildAttachedTable(uint64_t keyArg /* src: GUESS (low) */, uint64_t* srcRef /* src: GUESS (low) */, void* table__p, unsigned int* outResult /* src: GUESS (medium) */) {
     SKD_FN(1409bd3b0);
     TableObj* table /* src: GUESS (medium) */ = (TableObj*)table__p;
-    TagScope_1409bd3b0 tag(0x16);
+    AutoMemContext tag(MC_VM_OBJECT);
     RefPtr sp;
     BSScript__IVirtualMachine* mgr = this->vm;  // src: GUESS (medium)
     bool ok = mgr->GetScriptObjectType1((void*)(*srcRef + 8), &sp.p);
@@ -1216,7 +1162,7 @@ unsigned long long SkyrimScript__ObjectBindPolicy::LoadRegistrationRecords(unsig
     SKD_FN(1409bdee0);
     (void)((void*)this);
     unsigned prevTag = tls_memContext;  // src: GUESS (high) saved and returned
-    tls_memContext = 0x18;
+    tls_memContext = MC_VM_BINDING;
     SkyrimVM* vmObj = GameVM_pInstance;  // src: GUESS (medium) VM object base
 
     unsigned short recordCount = 0;  // src: GUESS (high) element count from stream
@@ -1250,13 +1196,13 @@ unsigned long long SkyrimScript__ObjectBindPolicy::LoadRegistrationRecords(unsig
                 fieldB = rawB;
                 if (stream->swapBytes) fieldB = _byteswap_ulong(rawB);
             }
-            unsigned savedTag = tls_memContext;  // src: GUESS (medium) per-record tag save
-            tls_memContext = 0x18;
-            char skipByte;  // src: GUESS (low) byte read and discarded
-            stream->Read(1, &skipByte);
-            ReadNameInto((char*)stream, &nameA);
-            ReadNameInto((char*)stream, &nameB);
-            tls_memContext = savedTag;
+            {
+                AutoMemContext tag(MC_VM_BINDING);
+                char skipByte;  // src: GUESS (low) byte read and discarded
+                stream->Read(1, &skipByte);
+                ReadNameInto((char*)stream, &nameA);
+                ReadNameInto((char*)stream, &nameB);
+            }
             sub_1409b2b40((char*)&vmObj->fragmentSystem, recordType, fieldA, fieldB, (void* const*)&nameA, (void* const*)&nameB);
             --remaining;
         } while (remaining);
@@ -1275,8 +1221,7 @@ unsigned long long SkyrimScript__ObjectBindPolicy::LoadRegistrationRecords(unsig
 void SkyrimScript__ObjectBindPolicy::LoadUnregisterRecord(unsigned int dispatchArg /* src: GUESS (low) */, BSMemStorage* stream /* src: GUESS (high) */, char* entryList /* src: GUESS (medium) */) {
     SKD_FN(1409be250);
     (void)((void*)this);
-    unsigned oldTag = tls_memContext;
-    tls_memContext = 0x18;
+    AutoMemContext contextScope(MC_VM_BINDING);
     Opaque_1409b3140_self* vmObj = (Opaque_1409b3140_self*)&GameVM_pInstance->fragmentSystem;  // VM object used for dispatch (src: GUESS (low))
 
     char recordFlags = 0;  // src: GUESS (medium)
@@ -1297,22 +1242,18 @@ void SkyrimScript__ObjectBindPolicy::LoadUnregisterRecord(unsigned int dispatchA
     BSFixedString_ctor_b1040((void**)&name4, (void* const*)InputEvent_QUserEvent_7eed0());
 
     if (recordFlags & 1) {
-        unsigned saved = tls_memContext;
-        tls_memContext = 0x18;
+        AutoMemContext tag(MC_VM_BINDING);
         char kindByte;
         stream->Read(1, &kindByte);
         ReadNameInto_1409be250((char*)stream, &name1);
         ReadNameInto_1409be250((char*)stream, &name2);
-        tls_memContext = saved;
     }
     if (recordFlags & 2) {
-        unsigned saved = tls_memContext;
-        tls_memContext = 0x18;
+        AutoMemContext tag(MC_VM_BINDING);
         char buffer[8];
         stream->Read(1, buffer);
         ReadNameInto_1409be250((char*)stream, &name3);
         ReadNameInto_1409be250((char*)stream, &name4);
-        tls_memContext = saved;
     }
 
     if (name1 != name0) BSFixedString_assign_b11e0(&name2, (char**)GetEmptyUserEvent());
@@ -1356,7 +1297,6 @@ void SkyrimScript__ObjectBindPolicy::LoadUnregisterRecord(unsigned int dispatchA
     BSFixedString_Release((clib::BSFixedString*)&name2);
     BSFixedString_Release((clib::BSFixedString*)&name1);
     BSFixedString_Release((clib::BSFixedString*)&name0);
-    tls_memContext = oldTag;
 }
 
 // sub_1409be660  name: LoadScriptBindings  // src: GUESS (confidence: low) (reads flags, name pairs and a counted typed record list from a stream, then registers each with the )
@@ -1367,7 +1307,7 @@ unsigned long long SkyrimScript__ObjectBindPolicy::sub_1409be660(unsigned int so
     SKD_FN(1409be660);
     (void)((void*)this);
     unsigned oldTag = tls_memContext;  // src: GUESS (medium) tag to restore on exit
-    tls_memContext = 0x18;
+    tls_memContext = MC_VM_BINDING;
     Opaque_1409b3640_self* vm = (Opaque_1409b3640_self*)&GameVM_pInstance->fragmentSystem;  // src: GUESS (medium) VM object
 
     char flags = 0;  // src: GUESS (high) bit 0: first record, bit 1: second record
@@ -1384,23 +1324,23 @@ unsigned long long SkyrimScript__ObjectBindPolicy::sub_1409be660(unsigned int so
     BSFixedString_ctor_b1040((void**)&nameB, (void* const*)InputEvent_QUserEvent_7eed0());
 
     if (flags & 1) {
-        unsigned saved = tls_memContext;  // src: GUESS (medium) tag saved around the read
-        tls_memContext = 0x18;
-        char b;  // src: GUESS (low) discarded marker byte
-        stream->Read(1, &b);
-        ReadNameInto_1409be660((char*)stream, &nameA);
-        ReadNameInto_1409be660((char*)stream, &nameB);
-        tls_memContext = saved;
+        {
+            AutoMemContext tag(MC_VM_BINDING);
+            char b;  // src: GUESS (low) discarded marker byte
+            stream->Read(1, &b);
+            ReadNameInto_1409be660((char*)stream, &nameA);
+            ReadNameInto_1409be660((char*)stream, &nameB);
+        }
         sub_1409b3640((char*)vm, sourceId, &nameA, &nameB);
     }
     if (flags & 2) {
-        unsigned saved = tls_memContext;  // src: GUESS (medium) tag saved around the read
-        tls_memContext = 0x18;
-        char b;  // src: GUESS (low) discarded marker byte
-        stream->Read(1, &b);
-        ReadNameInto_1409be660((char*)stream, &nameA);
-        ReadNameInto_1409be660((char*)stream, &nameB);
-        tls_memContext = saved;
+        {
+            AutoMemContext tag(MC_VM_BINDING);
+            char b;  // src: GUESS (low) discarded marker byte
+            stream->Read(1, &b);
+            ReadNameInto_1409be660((char*)stream, &nameA);
+            ReadNameInto_1409be660((char*)stream, &nameB);
+        }
         sub_1409b37f0((char*)vm, sourceId, (void* const*)&nameA, (void* const*)&nameB);
     }
 
@@ -1422,13 +1362,13 @@ unsigned long long SkyrimScript__ObjectBindPolicy::sub_1409be660(unsigned int so
                 value = u;
                 if (stream->swapBytes) value = _byteswap_ulong(u);  // byte-swap when the stream is big-endian
             }
-            unsigned saved = tls_memContext;  // src: GUESS (medium) tag saved around the read
-            tls_memContext = 0x18;
-            char b;  // src: GUESS (low) discarded marker byte
-            stream->Read(1, &b);
-            ReadNameInto_1409be660((char*)stream, &nameA);
-            ReadNameInto_1409be660((char*)stream, &nameB);
-            tls_memContext = saved;
+            {
+                AutoMemContext tag(MC_VM_BINDING);
+                char b;  // src: GUESS (low) discarded marker byte
+                stream->Read(1, &b);
+                ReadNameInto_1409be660((char*)stream, &nameA);
+                ReadNameInto_1409be660((char*)stream, &nameB);
+            }
             if (kind) {
                 if (kind == 1)
                     sub_1409b3b60((char*)vm, sourceId, value, (void* const*)&nameA, (void* const*)&nameB);
@@ -1453,7 +1393,7 @@ unsigned long long SkyrimScript__ObjectBindPolicy::sub_1409be660(unsigned int so
 void SkyrimScript__ObjectBindPolicy::sub_1409beb10(unsigned int slot /* src: GUESS (low) */, BSMemStorage* stream /* src: GUESS (high) */) {
     SKD_FN(1409beb10);
     (void)((void*)this);
-    TagScope_1409beb10 outerTag;  // src: GUESS (medium) RAII tag save/restore
+    AutoMemContext outerTag(MC_VM_BINDING);  // src: GUESS (medium) RAII tag save/restore
 
     char* mgr = (char*)&GameVM_pInstance->fragmentSystem;  // src: GUESS (medium) manager at global + 0x488
     unsigned char flags = 0;  // src: GUESS (medium) flag byte read from stream
@@ -1470,7 +1410,7 @@ void SkyrimScript__ObjectBindPolicy::sub_1409beb10(unsigned int slot /* src: GUE
 
     if (flags & 1) {
         {
-            TagScope_1409beb10 innerTag;  // src: GUESS (medium) RAII tag save/restore
+            AutoMemContext innerTag(MC_VM_BINDING);  // src: GUESS (medium) RAII tag save/restore
             stream->Read(1, &tmpByte);
             ReadStreamString(stream, firstName);
             ReadStreamString(stream, secondName);
@@ -1480,7 +1420,7 @@ void SkyrimScript__ObjectBindPolicy::sub_1409beb10(unsigned int slot /* src: GUE
 
     if (flags & 2) {
         {
-            TagScope_1409beb10 innerTag;  // src: GUESS (medium) RAII tag save/restore
+            AutoMemContext innerTag(MC_VM_BINDING);  // src: GUESS (medium) RAII tag save/restore
             stream->Read(1, &tmpByte);
             ReadStreamString(stream, firstName);
             ReadStreamString(stream, secondName);
@@ -1490,7 +1430,7 @@ void SkyrimScript__ObjectBindPolicy::sub_1409beb10(unsigned int slot /* src: GUE
 
     if (flags & 4) {
         {
-            TagScope_1409beb10 innerTag;  // src: GUESS (medium) RAII tag save/restore
+            AutoMemContext innerTag(MC_VM_BINDING);  // src: GUESS (medium) RAII tag save/restore
             stream->Read(1, &tmpByte);
             ReadStreamString(stream, firstName);
             ReadStreamString(stream, secondName);
@@ -1504,7 +1444,7 @@ void SkyrimScript__ObjectBindPolicy::sub_1409beb10(unsigned int slot /* src: GUE
 void SkyrimScript__ObjectBindPolicy::sub_1409beea0(int registerArg /* src: GUESS (low) */, BSMemStorage* stream /* src: GUESS (medium) */) {
     SKD_FN(1409beea0);
     (void)((void*)this);
-    TagScope_1409beea0 outerTag(0x18);
+    AutoMemContext outerTag(MC_VM_BINDING);
     SkyrimVM* table = GameVM_pInstance;  // src: GUESS (medium)
 
     Str outName((void* const*)InputEvent_QUserEvent_7eed0());  // src: GUESS (medium)
@@ -1546,7 +1486,7 @@ void SkyrimScript__ObjectBindPolicy::sub_1409beea0(int registerArg /* src: GUESS
                 }
             }
             {
-                TagScope_1409beea0 innerTag(0x18);
+                AutoMemContext innerTag(MC_VM_BINDING);
                 char discard;  // src: GUESS (medium)
                 stream->Read(1, &discard);
                 {

@@ -1,7 +1,7 @@
 // BSRotAccumTransfInterpolator: the methods of the class, one per function of the original (docs/code-layout.md).
 // Layout: types/BSRotAccumTransfInterpolator.h
 // Part 3: methods whose helper headers / declarations cannot share a translation unit with BSRotAccumTransfInterpolator.cpp.
-#include "tls_block.h"  // ModuleTlsBlock: typing view of the module TLS block
+#include "mem_context.h"
 #include "types/BSRotAccumTransfInterpolator.h"
 #include "types/MemoryManager.h"
 #include "types/NiTransformInterpolator.h"
@@ -29,9 +29,7 @@ struct TagScope {
 // static
 BSRotAccumTransfInterpolator* BSRotAccumTransfInterpolator::Create_140f8c690() {
     SKD_FN(140f8c690);
-    ModuleTlsBlock** tls = (ModuleTlsBlock**)__readgsqword(0x58);
-    unsigned idx = g_tls_index;
-    int* allocTag = (int*)&tls[idx]->memContext;
+    int* allocTag = (int*)&tls_memContext;
     TagScope tag(allocTag);
     BSRotAccumTransfInterpolator* rotAccumTransfInterpolator = (BSRotAccumTransfInterpolator*)MemoryManager::Instance().Allocate(0x58u, 0, 0);
     if (rotAccumTransfInterpolator) {

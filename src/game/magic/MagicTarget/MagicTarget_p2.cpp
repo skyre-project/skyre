@@ -12,7 +12,7 @@ extern "C" unsigned DAT_14219e55c;
 // The node is MemoryManager-allocated and default-initialised ({0, DAT_14219e55c, 0, 0}) when non-null, then (unchecked) filled.
 void MagicTarget::QueueSpellDispel(void* apSpell /* name src: FO4_PDB */, unsigned* ahCaster /* name src: FO4_PDB */, void* arspEffect /* name src: FO4_PDB */) {
     SKD_FN(1405d3bb0);
-    TagScope tag(0x5f);  // src: GUESS (low) alloc tag scope
+    AutoMemContext tag(MC_GAME_EFFECTS);  // src: GUESS (low) alloc tag scope
     MagicTargetEffectNode* node = (MagicTargetEffectNode*)MMAlloc21(0x20);  // src: GUESS (medium) new list node
     if (node != 0) {
         node->spell = 0;

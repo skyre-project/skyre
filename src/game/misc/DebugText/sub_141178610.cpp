@@ -1,5 +1,7 @@
 // name: UIMessageQueue::PostMessage  // src: GUESS (confidence: low) (enqueues 0x20-byte record into fixed 64-slot ring at +0x378 with heap overflow and hook call)
 // TLS-tagged dispatch: enqueues a 0x20-byte record into the per-thread job list (or a heap-backed overflow node) and invokes the list's vtable hook.
+#include "mem_context.h"
+#include "mem_context.h"
 #include "types/UIMessageQueue.h"
 #include "types/InterfaceStrings.h"
 #include "types/Struct_140378e80.h"
@@ -81,17 +83,8 @@ extern "C" char DAT_14333c579;
 extern "C" InterfaceStrings* DAT_1421a05c8;
 extern "C" UIMessageQueue* DAT_1421a05c0;
 
-namespace {
-struct TagScope {
-    unsigned* slot;
-    unsigned old;
-    TagScope() : slot((unsigned*)(((char**)__readgsqword(0x58))[g_tls_index] + 0x768)), old(*slot) { *slot = 6; }
-    ~TagScope() { *slot = old; }
-};
-}
-
 extern "C" long long sub_141178610(void) {
-    TagScope tag;  // src: GUESS (medium)
+    AutoMemContext tag(MC_DEBUG_SYSTEM);  // src: GUESS (medium)
     DebugText* tls_ctx = DebugText_Instance(true);  // src: GUESS (low)
     Struct_141178610_pending_ptr* pending_ptr = (Struct_141178610_pending_ptr*)&tls_ctx->printData;  // src: GUESS (low)
     if (pending_ptr->entries) {

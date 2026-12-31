@@ -1,6 +1,8 @@
 // bhkExtraData: the methods of the class, one per function of the original (docs/code-layout.md).
 // Layout: types/bhkExtraData.h
 // Part 2: methods whose helper headers / declarations cannot share a translation unit with bhkExtraData.cpp.
+#include "mem_context.h"
+#include "mem_context.h"
 #include "types/NiRefObject.h"
 #include "types/NiCloningProcess.h"
 #include "types/NiExtraData.h"
@@ -85,7 +87,6 @@ extern "C" void clib_BSTArray_void_Clear(char* self);  // 1410c23b0
 extern "C" void NiExtraData_dtor_f9b00(void** self);  // 140ef9b00
 extern "C" void operator_delete_sized(__int64 aw1);  // 1415a743c
 extern "C" char vtbl_141a91ba0[];
-extern "C" __declspec(thread) unsigned tls_memContext;
 namespace {
 struct RefObj {
     void** vt;
@@ -117,9 +118,7 @@ struct ExtraData : BasePart {
     }
     __forceinline ~ExtraData() {
         vt = vtbl_141a91ba0;
-        unsigned* slot = &tls_memContext;
-        unsigned old = *slot;
-        *slot = 0x3e;
+        AutoMemContext tag(MC_GB_EXTRADATA);
         RefObj** p = arr.data;
         if (p) {
             uint32_t n = arr.size;
@@ -137,7 +136,6 @@ struct ExtraData : BasePart {
             BSTArrayHeapAllocator_Deallocate((void**)&arr.data);
             arr.size = 0;
         }
-        *slot = old;
     }
 };
 }
@@ -146,11 +144,11 @@ struct ExtraData : BasePart {
 // sub_1410c1ab0: TLS-tagged (0x3E) loop appending refcounted children from a1 into a2's BSTArray; returns old/new tag.
 __int64 bhkExtraData::CopyTo(NiExtraData* dst /* src: GUESS (low) */, NiCloningProcess* cloning /* src: GUESS (medium) */) {
     SKD_FN(1410c1ab0);
-    unsigned* tagSlot = (unsigned*)(((char**)__readgsqword(0x58))[g_tls_index] + 0x768);  // src: GUESS (medium)
+    unsigned* tagSlot = &tls_memContext;  // src: GUESS (medium)
     TagScope guard(tagSlot);
     unsigned savedTag = *tagSlot;  // src: GUESS (medium)
     unsigned oldTag = savedTag;  // src: GUESS (medium)
-    *tagSlot = 0x3E;
+    *tagSlot = MC_GB_EXTRADATA;
     NiExtraData_CopyMembers(this, dst, cloning);
     unsigned count = this->objects.size;  // src: GUESS (medium)
     NiExtraData* children = (NiExtraData*)((Struct_1410c1ab0_dst*)dst)->objects;  // src: GUESS (medium)

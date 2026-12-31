@@ -38,7 +38,7 @@ struct Tls2 {
 };
 }
 extern "C" void sub_140fd5c30(void** holder /* src: GUESS (low) */, long long handle /* src: GUESS (low) */, Struct_140fd5c30_ctx* ctx /* src: GUESS (low) */, Struct_140fd5c30_outRef* outRef /* src: GUESS (medium) */) {
-    TagScope t(0x44);
+    AutoMemContext t((MEM_CONTEXT)68);
     Tls2 t2(((unsigned*)ctx));
     if (handle == 0) {
         long long resolved = handle;  // src: GUESS (medium)

@@ -1,5 +1,6 @@
 // BSResource__ArchiveStream: the methods of the class, one per function of the original (docs/code-layout.md).
 // Layout: types/BSResource__ArchiveStream.h
+#include "mem_context.h"
 #include <stddef.h>
 #include "archive_stream_block_ref.h"
 #include <intrin.h>
@@ -47,16 +48,6 @@ extern "C" {
 __declspec(dllimport) void __stdcall Sleep(unsigned long ms);
 unsigned int BSBufferedStream_Read(void* strm, void* dst, unsigned long long off, unsigned long long len, unsigned long long* outRead) throw(...);
 void BSFixedString_write(void* s, const char* v) throw(...);
-}
-namespace {
-struct TagScope {
-    unsigned old;
-    TagScope(unsigned v /* src: GUESS (medium) new tag value */) {
-        old = tls_memContext;
-        tls_memContext = v;
-    }
-    ~TagScope() { tls_memContext = old; }
-};
 }
 extern "C" unsigned BSResource_ArchiveStream_ReadEmbeddedName(BSResource__ArchiveStream*, void*) throw(...);  // 140ec6a10
 extern "C" unsigned sub_140ecc800(void* blk, void* dst, unsigned pos, unsigned long long n, unsigned* outRead);
@@ -167,7 +158,7 @@ unsigned int BSResource__ArchiveStream::ReadLengthPrefixedString(long long* stre
     SKD_FN(140ec6a10);
     const ArchiveFileRef& handle = *(const ArchiveFileRef*)stream;  // src: GUESS (medium) underlying stream pointer
     if (handle.file->enabled) {
-        TagScope tag(8);  // src: GUESS (low) scoped TLS tag for the read
+        AutoMemContext tag(MC_FILE_SYSTEM);  // src: GUESS (low) scoped TLS tag for the read
         unsigned char length = 0;  // src: GUESS (high) u8 length prefix
         unsigned long long count = 1;
         ArchiveFile* file = handle.file;

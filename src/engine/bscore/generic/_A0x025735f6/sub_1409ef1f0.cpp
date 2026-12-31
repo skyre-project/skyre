@@ -1,5 +1,6 @@
 // name: `anonymous namespace'::SingleRefAliasFunctionArguments::operator()  // src: LE_MAP (by vtable slot, confidence: high: slot 0x1 of BSScript::IFunctionArguments; the LE vtable of the class has the same number of slots and this function there; 16 of 16 other sourced functions in this slot have the name)
 // sub_1409ef1f0: TLS-tagged dispatch on a1 fields; returns 1
+#include "mem_context.h"
 #include "types/_A0x025735f6__SingleRefAliasFunctionArguments.h"
 #include "types/_enums.h"
 #include "types/BGSBaseAlias.h"
@@ -53,7 +54,7 @@ struct TlsGuard {
 }
 
 extern "C" char sub_1409ef1f0(_A0x025735f6__SingleRefAliasFunctionArguments* self /* src: GUESS (low) */, Struct_1409ef1f0_out* out /* src: GUESS (medium) */) {
-    int* tlsFlags = (int*)((char*)*((void**)__readgsqword(0x58) + g_tls_index) + 0x768);  // src: GUESS (medium)
+    int* tlsFlags = (int*)&tls_memContext;  // src: GUESS (medium)
     TlsGuard guard(tlsFlags);  // src: GUESS (medium)
     BSTArray_T_SetSize(out, 1u);
     TESForm* form = TESForm_GetFormByNumericID(self->questFormID);  // src: GUESS (medium)

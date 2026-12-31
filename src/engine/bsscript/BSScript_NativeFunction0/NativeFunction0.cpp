@@ -1,5 +1,6 @@
 // NativeFunction0: the methods of the class, one per function of the original (docs/code-layout.md).
 // Layout: types/NativeFunction0.h
+#include "mem_context.h"
 #include "types/SkyrimScript__HandlePolicy.h"
 #include "types/BSScript__StackFrame.h"
 #include "tls_block.h"  // ModuleTlsBlock: typing view of the module TLS block
@@ -178,7 +179,6 @@ struct VarGuard_1409fe290 {
 extern "C" char DAT_141997328[];
 extern "C" char DAT_141996a28[];
 extern "C" char DAT_141997568[];
-extern "C" __declspec(thread) unsigned tls_memContext;
 extern "C" char vtbl_141996428[];
 extern "C" char DAT_141996368[];
 extern "C" void sub_1415a743c_a(void* self, int size);
@@ -647,12 +647,8 @@ NativeFunction0* NativeFunction0::Construct_140a0b2b0(const char* name /* src: G
     unsigned long long tag = 0;  // src: GUESS (medium) packed type tag
     *(unsigned int*)&tag = 3;
     this->stub = initArg;
-    ModuleTlsBlock** tls = (ModuleTlsBlock**)__readgsqword(0x58);  // src: GUESS (medium) TLS block pointer
-    unsigned int tlsIndex = (g_tls_index);  // src: GUESS (medium) TLS slot index
-    unsigned int* tlsSlot = &tls[tlsIndex]->memContext;  // src: GUESS (medium) per-thread flag
-    unsigned int savedTls = *tlsSlot;  // src: GUESS (medium) value to restore
+    AutoMemContext contextScope(MC_VM_SYSTEM);
     *(unsigned long long*)this->_retType = tag;  // tag lives in the _retType slot at +0x28
-    *tlsSlot = savedTls;
     return this;
 }
 
@@ -681,10 +677,8 @@ NativeFunction0* NativeFunction0::Construct_140a0b450(long long name /* src: GUE
     ((BSScript__NF_util__NativeFunctionBase*)this)->NativeFunctionBase_1414aa0f0((const char*)name, (const char*)cls, 0, 0);
     (*(void**)this) = vtbl_141996428;
     this->stub = handler;
-    unsigned int* tlsTag = &tls_memContext;  // src: GUESS (low)
-    unsigned int savedTag = *tlsTag;  // src: GUESS (low)
+    AutoMemContext tag(MC_VM_SYSTEM);
     *(unsigned long long*)&this->_retType = 0;
-    *tlsTag = savedTag;
     return this;
 }
 
@@ -694,8 +688,7 @@ NativeFunction0* NativeFunction0::Construct_140a0b4c0(const char* name, const ch
     ((BSScript__NF_util__NativeFunctionBase*)this)->NativeFunctionBase_1414aa0f0(name, cls, 0, 0);
     (*(void**)this) = BSScript_NativeFunction0_Actor_bool_vftable;
     this->stub = ownerRef;
-    unsigned int tlsSlot = (g_tls_index);  // src: GUESS (medium) (TLS slot index global)
-    Struct_140a0b4c0_tlsData* tlsData = (Struct_140a0b4c0_tlsData*)((char*)((void**)__readgsqword(0x58))[tlsSlot] + 0x768);  // src: GUESS (medium) (per-thread block at TEB->ThreadLocalStoragePointer)
+    Struct_140a0b4c0_tlsData* tlsData = (Struct_140a0b4c0_tlsData*)&tls_memContext;  // src: GUESS (medium) (per-thread block at TEB->ThreadLocalStoragePointer)
     unsigned long long initWord = 0;  // src: GUESS (low) (value stored at +0x28)
     *(unsigned int*)&initWord = 5;
     *(unsigned long long*)&this->_retType = initWord;
@@ -1745,15 +1738,11 @@ NativeFunction0* NativeFunction0::Construct_StaticFunctionTag(const char* name /
     ((BSScript__NF_util__NativeFunctionBase*)this)->NativeFunctionBase_1414aa0f0(name, cls, 1, 0);
     (*(void**)this) = BSScript_NativeFunction0_BSScript_StaticFunctionTag_bool_vftable;
     *(unsigned long long*)&this->stub = value;
-    ModuleTlsBlock** tls = (ModuleTlsBlock**)__readgsqword(0x58);  // src: GUESS (medium)
-    unsigned int idx = (g_tls_index);  // src: GUESS (low)
-    unsigned int* p = &tls[idx]->memContext;  // src: GUESS (low)
-    unsigned int old = *p;  // src: GUESS (low)
+    AutoMemContext tag(MC_VM_SYSTEM);
     unsigned long long statusBits = 0;  // src: GUESS (low)
     // Stores 5 into the low dword of the +0x28 field; the TLS word is saved and restored around it.
     *(unsigned int*)&statusBits = 5;
     *(unsigned long long*)&this->_retType = statusBits;
-    *p = old;
     return this;
 }
 
@@ -2994,11 +2983,9 @@ NativeFunction0* NativeFunction0::Construct_140a53dd0(long long name /* src: GUE
     *(void**)this = vtbl_1419ac4c0;
     // +0x50 lies past the end of the header struct, so it stays a raw offset
     this->stub = owner;
-    unsigned int* tlsTag = &tls_memContext;  // src: GUESS (medium)
-    unsigned int savedTag = *tlsTag;  // src: GUESS (medium)
+    AutoMemContext tag(MC_VM_SYSTEM);
     *(unsigned long long*)&this->_retType = 0;
     // restore the TLS alloc tag after zeroing the +0x28 field
-    *tlsTag = savedTag;
     return this;
 }
 

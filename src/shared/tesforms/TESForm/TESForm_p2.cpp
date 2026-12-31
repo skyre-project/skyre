@@ -1,6 +1,7 @@
 // TESForm: the methods of the class, one per function of the original (docs/code-layout.md).
 // Layout: types/TESForm.h
 // Part 2: methods whose helper headers / declarations cannot share a translation unit with TESForm.cpp.
+#include "mem_context.h"
 #include "types/NiRefObject.h"
 #include "types/TESWorldSpace.h"
 #include "types/Struct_14036efb0.h"
@@ -306,14 +307,6 @@ extern "C" void BGSSaveLoadGame_RemoveChanges(void*, TESObjectREFR*);  // 140616
 extern "C" void TESDataHandler_RemoveIDFromDataHandler(void*, unsigned);  // 1401bd9f0
 namespace {
 __forceinline bool bit(unsigned v, int n) { return (v >> n) & 1; }
-struct TagScope_1401e5d60 {
-    unsigned old;
-    __forceinline TagScope_1401e5d60(unsigned v) {
-        old = tls_memContext;
-        tls_memContext = v;
-    }
-    __forceinline ~TagScope_1401e5d60() { tls_memContext = old; }
-};
 struct WriteGuard {
     void* l;
     __forceinline WriteGuard(void* p) : l(p) { BSReadWriteLock_LockForWrite(p); }
@@ -785,11 +778,11 @@ static_assert(sizeof(Struct_1401d8a50_self) == 0x1E0, "Struct_1401d8a50_self lay
 // flagged (bit 14) and not forced, under both global form-map write locks clear the map slot for its ID
 // (sub_1401e7fb0 with a null value) when the slot is empty or still points at this form; if cleared, also
 // remove it from the pending change-form table (sub_140616ee0) and the ID reservation set (sub_1401bd9f0).
-// EH unwind map: TagScope sub_140147420, write-lock guard dtor sub_14017b5b0 (x2).
+// EH unwind map: AutoMemContext sub_140147420, write-lock guard dtor sub_14017b5b0 (x2).
 void TESForm::RemoveFromDataStructures(bool force /* src: GUESS (medium) */) {
     SKD_FN(1401e5d60);
     TESObjectREFR* self /* src: GUESS (high) */ = (TESObjectREFR*)this;
-    TagScope_1401e5d60 ts(0x59);  // src: GUESS (medium) -- alloc tag scoped to this call
+    AutoMemContext ts(MC_GAME_SYSTEM);  // src: GUESS (medium) -- alloc tag scoped to this call
     if (!TESForm_pAllForms) return;
     if (bit(self->formFlags, 14) && !force) return;
     bool removed = false;  // src: GUESS (high) -- set only when the slot was cleared
@@ -827,7 +820,7 @@ void TESForm::RemoveFromDataStructures(bool force /* src: GUESS (medium) */) {
 // sub_1401e6bd0  name: TESForm::SetFormID  // src: COMMONLIB (vtable slot 0x38: virtual void SetFormID(FormID a_id, bool a_updateFile))
 void TESForm::SetFormID(int newFormID /* src: GUESS (high) */, char updateFile /* src: GUESS (medium) */) {
     SKD_FN(1401e6bd0);
-    TagScope tag(0x65);
+    AutoMemContext tag(MC_GAME_FORMS);
     if (newFormID != (int)this->formID) {
         if (((this->formFlags >> 0xe) & 1) == 0) {
             // formID is keyed in a lookup map: unregister the old id, register the new one
@@ -856,10 +849,10 @@ TESForm* TESForm::DeletingDtor(int flags /* src: GUESS (medium) */) {
     SKD_FN(1401e7910);
     (*(void**)this) = vtbl_1417f9f80;
     unsigned savedTlsTag = tls_memContext;  // src: GUESS (medium)
-    tls_memContext = 0x65;
+    tls_memContext = MC_GAME_FORMS;
     this->RemoveFromDataStructures(true);  // src: GUESS (low)
     if (--g_TESForm_int == 0) {
-        tls_memContext = 0x65;
+        tls_memContext = MC_GAME_FORMS;
         Struct_1401e7910_sharedBuf* sharedBuf = (Struct_1401e7910_sharedBuf*)(*(void**)&TESForm_pAllForms);  // src: GUESS (low)
         if (sharedBuf) {
             BSTHashMap_unsigned_int_TESForm_dtor(sharedBuf->formMap);
@@ -2161,7 +2154,7 @@ bool TESForm::SetDelete_1401e6070(bool set) {
 unsigned TESForm::SetAltered_1401e60d0(bool set) {
     SKD_FN(1401e60d0);
     unsigned old = tls_memContext;
-    tls_memContext = 0x59;
+    tls_memContext = MC_GAME_SYSTEM;
     unsigned f = this->formFlags;
     unsigned v = f & 0xFFFFFFFDu;
     if (set)

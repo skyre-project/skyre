@@ -39,7 +39,7 @@ extern "C" TESDataHandler* DAT_14219ded8;
 bool TESFile::GenIndexTable(Struct_1401cbaf0* loaded__p) {
     SKD_FN(1401cbaf0);
     Struct_1401cbaf0_entry* loaded /* src: GUESS (high) */ = (Struct_1401cbaf0_entry*)loaded__p;
-    TagScope tag(0x64);  // src: GUESS (low) allocation tag scope
+    AutoMemContext tag(MC_GAME_MASTERFILE);  // src: GUESS (low) allocation tag scope
     Struct_1401cbaf0_entry* masterName = (Struct_1401cbaf0_entry*)&this->masters;  // src: GUESS (medium) current MAST name node
     unsigned masterCount = this->masterCount;  // src: GUESS (high) master count
     Opaque_1401cbaf0_oldMasters* oldMasters = (Opaque_1401cbaf0_oldMasters*)*(void**)&this->masterPtrs;  // src: GUESS (high) previous resolved array

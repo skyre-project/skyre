@@ -1,5 +1,6 @@
 // name: BSGraphics_CreateBufferPair  // src: GUESS (confidence: low) (allocates a 0x20 record, fills two stack descriptors types 1 and 2, dispatches each via vtable+0x18 )
 // sub_14100cfb0: TLS-tagged (0x1F) alloc of 0x20 record, two vtable(+0x18) dispatches with stack descriptors.
+#include "mem_context.h"
 #include "types/BSGraphicsBufferPairRecord.h"
 #include "types/MemoryManager.h"
 #include <windows.h>
@@ -21,15 +22,8 @@ static_assert(sizeof(Struct_14100cfb0_ctx) == 0x50, "Struct_14100cfb0_ctx layout
 }
 
 
-extern "C" __declspec(thread) unsigned tls_memContext;  // module TLS +0x768
 
 namespace {
-struct TagScope {
-    unsigned* slot;  // src: GUESS (low)
-    unsigned old;  // src: GUESS (low)
-    explicit TagScope(unsigned v) : slot(&tls_memContext), old(tls_memContext) { *slot = v; }
-    ~TagScope() { *slot = old; }
-};
 struct Rec {
     int a;  // src: GUESS (low)
     int b;  // src: GUESS (low)
@@ -40,7 +34,7 @@ struct Rec {
 
 // Two dispatches share the 0x20 record; the tag scope marks allocations made during the call.
 extern "C" BSGraphicsBufferPairRecord* sub_14100cfb0(Struct_14100cfb0_ctx* ctx /* src: GUESS (low) */, s64 keyA /* src: GUESS (low) */, int valA /* src: GUESS (low) */, long long ptrA /* src: GUESS (low) */, int countA /* src: GUESS (low) */, s64 keyB /* src: GUESS (low) */, int countB /* src: GUESS (low) */) {
-    TagScope tag(0x1F);  // src: GUESS (medium)
+    AutoMemContext tag(MC_RENDER_PRIMITIVE);  // src: GUESS (medium)
     BSGraphicsBufferPairRecord* rec = (BSGraphicsBufferPairRecord*)MemoryManager::Instance().Allocate(0x20, 0, 0);  // src: GUESS (medium)
     *(long long*)&rec->indexBuffer = ptrA;
     rec->vertexCount = 1;

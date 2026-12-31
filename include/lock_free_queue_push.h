@@ -5,7 +5,7 @@
 struct LFNew : MMObj { LFNode* next; RefObj* data; LFNew() { next = 0; data = 0; } };
 
 extern "C" void FN(LFHandle* h, RefObj** in) {
-    TagScope tag(4);
+    AutoMemContext tag(MC_CORE_TASK);
     LFNew* node = new LFNew();
     *h->hz1 = (LFNode*)node;
     u32 spin = 0;

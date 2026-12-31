@@ -1,5 +1,6 @@
 // name: bhkRefObject::Create  // src: GUESS (confidence: low) (allocates 0x20-byte object, runs bhkRefObject ctor, sets two vtables; size contradicts the hinge com)
 // Allocates and constructs a bhkLimitedHingeConstraint under a TLS tag scope; returns it or null.
+#include "mem_context.h"
 #include "types/bhkConstraint.h"
 #include "types/bhkLimitedHingeConstraint.h"
 #include "types/MemoryManager.h"
@@ -28,7 +29,7 @@ struct TagScope {
 }
 
 extern "C" bhkLimitedHingeConstraint* sub_14108f880() {
-    TagScope tag((int*)(*((char**)__readgsqword(0x58) + g_tls_index) + 0x768));  // src: GUESS (low) RAII tag-slot scope
+    TagScope tag((int*)&tls_memContext);  // src: GUESS (low) RAII tag-slot scope
     bhkConstraint* obj = (bhkConstraint*)MemoryManager::Instance().Allocate(0x20, 0, false);  // src: GUESS (medium) allocated object, returned to caller
     if (obj) {
         obj->Construct();  // src: GUESS (low)

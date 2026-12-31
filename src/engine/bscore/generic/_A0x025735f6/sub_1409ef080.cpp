@@ -1,5 +1,6 @@
 // name: `anonymous namespace'::SingleObjectRefrHandleArgument::operator()  // src: LE_MAP (by vtable slot, confidence: high: slot 0x1 of BSScript::IFunctionArguments; 5 of 5 other functions with a known name in this slot have it; the LE vtable of the class too)
 // Sets TLS tag 0x14, builds a Variant from a1's fields, copies it into a2->+8, destroys it, restores tag, returns 1.
+#include "mem_context.h"
 #include "types/_A0x025735f6__SingleObjectRefrHandleArgument.h"
 #include <windows.h>
 
@@ -21,14 +22,6 @@ extern "C" void BSScript_Variable_Assign(void* dst, void* src);  // 141491b00
 extern "C" void* BSScript_Internal_VirtualMachine_FindBoundObject_e9e50(void* dst, void* a, void* b);  // 1409e9e50
 
 namespace {
-extern "C" __declspec(thread) unsigned tls_memContext;  // module TLS +0x768
-
-struct TagScope {
-    unsigned* p;
-    unsigned old;
-    TagScope() : p(&tls_memContext), old(tls_memContext) { *p = 0x14; }
-    ~TagScope() { *p = old; }
-};
 
 struct VariantLocal {
     unsigned long long d[4];
@@ -37,7 +30,7 @@ struct VariantLocal {
 }
 
 extern "C" char sub_1409ef080(_A0x025735f6__SingleObjectRefrHandleArgument* self /* src: GUESS (low) */, Struct_1409ef080_arr* arr /* src: GUESS (medium) */) {
-    TagScope tagScope;  // src: GUESS (medium)
+    AutoMemContext tagScope(MC_VM_SYSTEM);  // src: GUESS (medium)
     VariantLocal variant;  // src: GUESS (medium)
     BSTArray_T_SetSize(arr, 1u);  // BSTArray<T>::SetSize(arr, 1)
     BSScript_Internal_VirtualMachine_FindBoundObject_e9e50(&variant, self->refr, self->virtualMachine);  // build Variant from item fields (FindBoundObject per known names)

@@ -1,6 +1,8 @@
 // GarbageCollector: the methods of the class, one per function of the original (docs/code-layout.md).
 // Layout: types/GarbageCollector.h
 // Part 2: methods whose helper headers / declarations cannot share a translation unit with GarbageCollector.cpp.
+#include "mem_context.h"
+#include "mem_context.h"
 #include "ref_release.h"
 #include "types/BSHandleRefObject.h"
 #include "types/TESObjectREFR.h"
@@ -116,14 +118,6 @@ struct Functor {
 }
 extern "C" __declspec(thread) unsigned char tls_collectGarbage;
 namespace {
-struct TagScope_14064e290 {
-    unsigned old;
-    explicit TagScope_14064e290(unsigned v) {
-        old = tls_memContext;
-        tls_memContext = v;
-    }
-    ~TagScope_14064e290() { tls_memContext = old; }
-};
 struct Functor_14064e290 {
     void* vt;
     void* arr;
@@ -252,7 +246,7 @@ struct RefGuard {
 // (data/size/alloc) and release the owner's recursive lock (tid at +0, count at +4).
 void GarbageCollector::Add(long long* obj /* src: GUESS (medium) */) {
     SKD_FN(14064df30);
-    TagScope t(0x59);  // src: GUESS (low) (RAII tag guard)
+    AutoMemContext t(MC_GAME_SYSTEM);  // src: GUESS (low) (RAII tag guard)
     ModuleTlsBlock* tls = (ModuleTlsBlock*)*(char**)(__readgsqword(0x58) + (unsigned long long)(unsigned long)_tls_index * 8);  // src: GUESS (medium) (TLS block pointer)
     if (obj != 0) {
         if (tls->collectGarbage == 0 || (pSaveLoadGame != 0 && ((pSaveLoadGame->globalFlags >> 1) & 1) != 0)) {
@@ -286,7 +280,7 @@ void GarbageCollector::Add(long long* obj /* src: GUESS (medium) */) {
 // owner+0x50 (data/size/alloc); then release the owner's recursive lock (tid +0, count +4).
 void GarbageCollector::Add(BSFadeNode* object /* src: GUESS (medium) */) {
     SKD_FN(14064e180);
-    TagScope t(0x59);
+    AutoMemContext t(MC_GAME_SYSTEM);
     ModuleTlsBlock* tlsBlock = (ModuleTlsBlock*)*(char**)(__readgsqword(0x58) + (unsigned long long)(unsigned long)_tls_index * 8);  // src: GUESS (medium)
     BSRecursiveLock_Lock((unsigned*)this->garbageCollection, 0);
     if (tlsBlock->collectGarbage != 0) {
@@ -320,7 +314,7 @@ void GarbageCollector::Add(BSFadeNode* object /* src: GUESS (medium) */) {
 // owner's recursive spin lock (owner tid at +0, depth at +4).
 void GarbageCollector::QueueDeferredRelease(long long* pendingItem /* src: GUESS (high) */) {
     SKD_FN(14064e290);
-    TagScope_14064e290 tag(0x59);  // src: GUESS (medium) -- scope guard for the alloc tag
+    AutoMemContext tag(MC_GAME_SYSTEM);  // src: GUESS (medium) -- scope guard for the alloc tag
     BSRecursiveLock_Lock((unsigned*)this->garbageCollection, 0);
     if (tls_collectGarbage) {
         Struct_14064e290_dedupArr* dedupArr = (Struct_14064e290_dedupArr*)((Struct_14064e290_garbageCollection*)this->garbageCollection)->queuedUniqueObjects;  // src: GUESS (medium) -- de-duplicated pointer array
@@ -367,9 +361,9 @@ void GarbageCollector::QueueDeferredRelease(long long* pendingItem /* src: GUESS
 unsigned GarbageCollector::DeferredRelease(volatile long** lockRef /* src: GUESS (medium) */) {
     SKD_FN(14064e400);
     ModuleTlsBlock* tls = (ModuleTlsBlock*)((char**)__readgsqword(0x58))[g_tls_index];  // src: GUESS (medium)
-    unsigned* tag = &tls->memContext;  // src: GUESS (medium)
+    unsigned* tag = &tls_memContext;  // src: GUESS (medium)
     unsigned saved = *tag;  // src: GUESS (medium)
-    *tag = 0x59;
+    *tag = MC_GAME_SYSTEM;
     BSRecursiveLock_Lock((unsigned*)this->garbageCollection, 0);
     // Queue the held ref only when the per-thread flag is set and the global is not flagged.
     if (tls->collectGarbage &&
@@ -669,7 +663,7 @@ unsigned long GarbageCollector::ClearAll(char onlyIfFree) {
     Garbage& garbage = *(Garbage*)this->garbageCollection;
     garbage.tempEffects.Clear([](NiRefObject* effect) { DropUse(effect); });
     {
-        const TagScope_14064e290 tag(0x3A);
+        const AutoMemContext tag(MC_HAVOK_BEHAVIOR);
         garbage.animations.Clear([](Counted* graphManager) { graphManager->DropUse(); });
     }
     garbage.bipedAnims.Clear(DropUseOfBiped);

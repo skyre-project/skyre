@@ -1,5 +1,7 @@
 // BSLODTriShape: the methods of the class, one per function of the original (docs/code-layout.md).
 // Layout: types/BSLODTriShape.h
+#include "mem_context.h"
+#include "mem_context.h"
 #include "types/MemoryManager.h"
 #include "types/NiBinaryStream.h"
 #include <stddef.h>
@@ -17,18 +19,8 @@ struct NiTriShape;
 
 extern "C" void sub_140f17b80(void* aw1, void* aw2, long long aw3);
 extern "C" NiTriShape* NiTriShape_ctor_183f0(void* self);  // 140f183f0
-extern "C" __declspec(thread) unsigned tls_memContext;
 extern "C" char vtbl_141a4f990[];
 namespace {
-struct TagScope {
-    unsigned old;
-    __forceinline TagScope(unsigned tag) : old(tls_memContext) {
-        tls_memContext = tag;
-    }
-    __forceinline ~TagScope() {
-        tls_memContext = old;
-    }
-};
 
 struct BSLODTriShape_140f1b1c0 {
     void* vftable;
@@ -67,21 +59,12 @@ constexpr unsigned kOnePart = 0x80;
 
 }
 extern "C" unsigned int DAT_14369a278;
-namespace {
-struct TagScope_140f1b780 {
-    int* slot;
-    int old;
-    TagScope_140f1b780(int* s, int v) : slot(s), old(*s) { *s = v; }
-    ~TagScope_140f1b780() { *slot = old; }
-};
-}
-
 // sub_140f1b1c0  name: BSLODTriShape::CreateClone  // src: COMMONLIB (slot 0x17 of vtbl_141a4f990 (RTTI BSLODTriShape) = NiTriShape::CreateClone in include/RE/N/NiTriShape.h)
 // BSLODTriShape::CreateClone
 NiObject* BSLODTriShape::CreateClone(void* cloning__p /* src: GUESS (high) */) {
     SKD_FN(140f1b1c0);
     __int64 cloning = (__int64)cloning__p;
-    TagScope scope(0x3D);
+    AutoMemContext scope(MC_GB_SYSTEM);
     BSLODTriShape* clone = (BSLODTriShape*)new BSLODTriShape_140f1b1c0();  // src: GUESS (medium)
     sub_140f17b80(this, clone, cloning);  // src: GUESS (low)
     clone->lod0TriangleCount = this->lod0TriangleCount;
@@ -186,8 +169,7 @@ unsigned BSLODTriShape::GetNumPrimitivesAtLodMode(unsigned mode) {
 // static
 BSLODTriShape* BSLODTriShape::Create() {
     SKD_FN(140f1b780);
-    int* tagSlot = (int*)(*(char**)(__readgsqword(0x58) + (unsigned long long)g_tls_index * 8) + 0x768);  // src: GUESS (confidence: medium)
-    TagScope_140f1b780 g(tagSlot, 0x3d);
+    AutoMemContext g(MC_GB_SYSTEM);
     BSLODTriShape* lodTriShape = (BSLODTriShape*)MemoryManager::Instance().Allocate(0x148, 0, false);
     BSLODTriShape* shape;
     if (lodTriShape) {

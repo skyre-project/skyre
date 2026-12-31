@@ -1,5 +1,6 @@
 // bhkConvexVerticesShape: the methods of the class, one per function of the original (docs/code-layout.md).
 // Layout: types/bhkConvexVerticesShape.h
+#include "mem_context.h"
 #include "types/hkMemoryAllocator.h"
 #include "types/MemoryManager.h"
 #include "types/bhkSerializable.h"
@@ -112,22 +113,12 @@ struct TagScope {
 extern "C" void bhkConvexVerticesShape_ScaleVertices(void* self, float scale);  // 1410ae1d0
 extern "C" float DAT_141b5be28;
 typedef uint64_t u64;
-extern "C" __declspec(thread) unsigned tls_memContext;
 extern "C" float DAT_1433378e4;
 extern "C" void** DAT_1420bce08;
 extern "C" hkReferencedObject* bhkConvexShape_GetCinfo(bhkRefObject* self, float* out);  // 141083d00
 extern "C" long long hkpConvexVerticesShape_getOriginalVertices(char* self, char* verticesOut);  // 140c3abd0
 extern "C" char* hkpConvexVerticesShape_GetPlaneEquationsAddress(char* a);  // 140c3ac90
 namespace {
-struct TagScope_1410ae460 {
-    unsigned old;
-    __forceinline TagScope_1410ae460(unsigned tag) : old(tls_memContext) {
-        tls_memContext = tag;
-    }
-    __forceinline ~TagScope_1410ae460() {
-        tls_memContext = old;
-    }
-};
 
 struct CachedGeom {
     uint32_t field00;
@@ -149,14 +140,6 @@ struct SrcArray {
 extern "C" void bhkConvexVerticesShape_ClearArrays(uint64_t p /* src: GUESS (low) */);  // 1410af5e0
 // module TLS +0x768
 namespace {
-struct TagScope_1410ae640 {
-    unsigned* slot;  // src: GUESS (medium) TLS slot being overridden
-    unsigned old;  // src: GUESS (medium) previous tag value, restored on scope exit
-    TagScope_1410ae640(unsigned* s /* src: GUESS (medium) */, unsigned v /* src: GUESS (medium) */) : slot(s), old(*s) { *s = v; }
-    ~TagScope_1410ae640() { *slot = old; }
-};
-}
-namespace {
 struct RefObj {
     void* vftable;
     uint16_t memSizeAndFlags;
@@ -168,15 +151,6 @@ extern "C" unsigned int DAT_14325a844;
 extern "C" void hkReferencedObject_RemoveReference(RefObj* obj);  // 140aa2770
 extern "C" __int64 hkpConvexVerticesShape_ctor_3a870(void* self, void* vertsIn, void* planeEquations, float radius);  // 140c3a870
 namespace {
-struct TagScope_1410ae700 {
-    unsigned old;
-    __forceinline TagScope_1410ae700(unsigned tag) : old(tls_memContext) {
-        tls_memContext = tag;
-    }
-    __forceinline ~TagScope_1410ae700() {
-        tls_memContext = old;
-    }
-};
 
 struct StridedVerts {
     uint64_t vertices;
@@ -244,17 +218,6 @@ extern "C" int DAT_1433378c8;
 extern "C" int DAT_1433378e0;
 extern "C" void operator_delete_sized(void* block, unsigned int size) throw(...);  // 1415a743c
 struct MemoryManager;
-namespace {
-struct TagScope_1410af300 {
-    unsigned old;
-    TagScope_1410af300(unsigned t) {
-        old = tls_memContext;
-        tls_memContext = t;
-    }
-    ~TagScope_1410af300() { tls_memContext = old; }
-};
-}
-
 // sub_1410ae250  name: bhkConvexVerticesShape::~bhkConvexVerticesShape  // src: GUESS (confidence: high) (sets the bhkConvexVerticesShape vtable, calls base dtor bhkSerializable::Unk_30, decrements live cou)
 // sub_1410ae250: bhkConvexVerticesShape scalar deleting-style dtor: set vptr, base dtor, counter--, tail-call sub_141083bd0.
 void** bhkConvexVerticesShape::Destruct() {
@@ -271,7 +234,7 @@ void** bhkConvexVerticesShape::Destruct() {
 void* bhkConvexVerticesShape::Clone(void* cloning /* src: GUESS (low) */) {
     SKD_FN(1410ae330);
     // Per-thread tag slot; TagScope restores the previous value on exit
-    unsigned int* tlsTag = (unsigned int*)(*(char**)(__readgsqword(0x58) + (unsigned long long)g_tls_index * 8) + 0x768);  // src: GUESS (medium)
+    unsigned int* tlsTag = &tls_memContext;  // src: GUESS (medium)
     TagScope tag(tlsTag);  // src: GUESS (medium)
     bhkConvexVerticesShape* block = (bhkConvexVerticesShape*)MemoryManager::Instance().Allocate(0x28, 0, false);  // src: GUESS (medium)
     bhkConvexVerticesShape* object;  // src: GUESS (medium)
@@ -302,7 +265,7 @@ void bhkConvexVerticesShape::CopyMembers_1410ae400(bhkConvexVerticesShape* conte
 // Reconstructs sub_1410ae460: initializes and fills the cached geometry buffer at offset +0x18.
 void* bhkConvexVerticesShape::GetCachedGeometry(bool* created /* src: GUESS (high) */) {
     SKD_FN(1410ae460);
-    TagScope_1410ae460 tag(0x35);  // src: GUESS (medium) (allocation tag for the geometry heap)
+    AutoMemContext tag(MC_HAVOK_SHAPE);  // src: GUESS (medium) (allocation tag for the geometry heap)
 
     bhkSerializable* cur = this->serializable;
     *created = (cur == nullptr);
@@ -361,7 +324,7 @@ void* bhkConvexVerticesShape::GetCachedGeometry(bool* created /* src: GUESS (hig
 // sub_1410ae640: sets TLS tag 0x35 for scope; if a2, releases ptr at a1+0x18 via mgr/heap and clears it.
 void bhkConvexVerticesShape::ReleaseSerializedData(char release /* src: GUESS (medium) */) {
     SKD_FN(1410ae640);
-    TagScope_1410ae640 tag(&tls_memContext, 0x35);  // src: GUESS (medium) RAII tag override for this scope
+    AutoMemContext tag(MC_HAVOK_SHAPE);  // src: GUESS (medium) RAII tag override for this scope
     if (release) {
         bhkSerializable* block = this->serializable;  // src: GUESS (medium) serialized ptr at +0x18, released below
         if (block) {
@@ -377,7 +340,7 @@ void bhkConvexVerticesShape::ReleaseSerializedData(char release /* src: GUESS (m
 // Reconstructs sub_1410ae700: constructs a 0x90-byte shape from cached geometry and sets it on the object.
 __int64 bhkConvexVerticesShape::InitFromGeometryCache(char* geomCache /* src: GUESS (low) */) {
     SKD_FN(1410ae700);
-    TagScope_1410ae700 tag(0x35);  // src: GUESS (medium)
+    AutoMemContext tag(MC_HAVOK_SHAPE);  // src: GUESS (medium)
 
     StridedVerts verts;  // src: GUESS (medium)
     verts.numVertices = ((Struct_1410ae700_geomCache*)geomCache)->vertexCount;
@@ -557,7 +520,7 @@ bhkConvexVerticesShape* bhkConvexVerticesShape::Create() {
 // static
 bhkConvexVerticesShape* bhkConvexVerticesShape::Create_1410af300() {
     SKD_FN(1410af300);
-    TagScope_1410af300 g(0x35);  // src: GUESS (low) (RAII guard restoring the TLS alloc tag)
+    AutoMemContext g(MC_HAVOK_SHAPE);  // src: GUESS (low) (RAII guard restoring the TLS alloc tag)
     bhkConvexVerticesShape* shape = (bhkConvexVerticesShape*)MemoryManager::Instance().Allocate(0x28, 0, 0);  // src: GUESS (medium) (raw allocation before ctor)
     if (shape) shape = shape->Construct_1410af580();  // src: GUESS (low)
     return shape;  // src: GUESS (low)

@@ -1,5 +1,7 @@
 // TESObject: the methods of the class, one per function of the original (docs/code-layout.md).
 // Layout: types/TESObject.h
+#include "mem_context.h"
+#include "mem_context.h"
 #include "types/BGSMaterialObject.h"
 #include "types/TESObjectSTAT.h"
 #include "types/Struct_14021eab0.h"
@@ -19,7 +21,6 @@
 #include "skd_ints.h"
 #include <stddef.h>
 #include "global_names.h"  // global names
-#include "tls_block.h"  // ModuleTlsBlock: typing view of the module TLS block
 #include "mem_tag_scope_core_tls.h"
 #include "field_vcall_fixed_strings_ref.h"
 #include "types/TESModel.h"
@@ -80,30 +81,12 @@ extern "C" char vtbl_1418146d8[];
 extern "C" unsigned int DAT_14369a278;
 extern "C" void NiPointer_Release_9adc0(char** objSlot);  // 14019adc0
 extern "C" void* Free_e3eb0(void* list, void* node);  // 140ce3eb0
-namespace {
-struct TagScope {
-    unsigned* slot;
-    unsigned old;
-    __forceinline TagScope() {
-        slot = (unsigned*)(((char**)__readgsqword(0x58))[g_tls_index] + 0x768);
-        old = *slot;
-        *slot = 0x67;
-    }
-    __forceinline ~TagScope() { *slot = old; }
-};
-}
 extern "C" const char* TESModel_GetModel_eb3f0(void* form);  // 1401eb3f0
 extern "C" int TESModel_GetModelLength(TESForm* form);  // 1401eb370
 extern "C" __declspec(dllimport) int __cdecl _stricmp(const char* a, const char* b);
 extern "C" void NiAVObject_Update(NiAVObject* self, void* arg);  // 140ee0930
-extern "C" __declspec(thread) unsigned tls_memContext;
 // module TLS +0x768
 namespace {
-struct TagScope_140275f10 {
-    unsigned saved;
-    explicit TagScope_140275f10(unsigned t) : saved(tls_memContext) { tls_memContext = t; }
-    ~TagScope_140275f10() { tls_memContext = saved; }
-};
 
 struct Pair275 {
     float f;
@@ -198,7 +181,7 @@ TESObject* TESObject::Construct() {
 void TESObject::UnClone3D(TESObjectREFR* ref /* src: GUESS (high) */) {
     SKD_FN(140275b60);
     (void)((void*)this);
-    TagScope tag;  // src: GUESS (medium) (RAII guard that sets the allocation tag)
+    AutoMemContext tag(MC_GAME_REF);  // src: GUESS (medium) (RAII guard that sets the allocation tag)
     if (!ref)
         return;
     Struct_140275b60_base* base = (Struct_140275b60_base*)ref->loadedData;  // src: GUESS (medium)
@@ -299,7 +282,7 @@ bool TESObject::IsMarker() {
 // sub_140275f10: sets TLS tag 0x67 scope, calls vfunc+0x238 on a1, zero-inits a {float,int} and calls sub_140ee0930; returns 1.
 char TESObject::ReplaceModel() {
     SKD_FN(140275f10);
-    TagScope_140275f10 scope(0x67);  // src: GUESS (medium) (RAII guard for the TLS allocation tag)
+    AutoMemContext scope(MC_GAME_REF);  // src: GUESS (medium) (RAII guard for the TLS allocation tag)
     // vfunc at +0x238 returns the object whose update is requested
     NiAVObject* model = (NiAVObject*)(this->LoadGraphics(nullptr));  // src: GUESS (low)
     Pair275 params;  // src: GUESS (low)
@@ -320,9 +303,7 @@ char TESObject::ReplaceModel() {
 // reference (sub_140279200) and released. Returns the created node (or 0).
 char* TESObject::LoadGraphics(TESObjectREFR* ref /* src: GUESS (high) */) {
     SKD_FN(140276430);
-    unsigned* tlsSlot = (unsigned*)(((char**)__readgsqword(0x58))[g_tls_index] + 0x768);  // src: GUESS (medium) (module TLS alloc tag slot)
-    unsigned oldTag = *tlsSlot;  // src: GUESS (medium) (saved tag, restored at exit)
-    *tlsSlot = 0x67;
+    AutoMemContext tag(MC_GAME_REF);
 
     const char* modelPath = modelName((char*)this, (char*)ref);  // src: GUESS (medium) (model path for this form/ref)
     Struct_140276430_node* node = 0;  // src: GUESS (medium) (created or cached 3D node)
@@ -438,7 +419,6 @@ char* TESObject::LoadGraphics(TESObjectREFR* ref /* src: GUESS (high) */) {
     if (ref)
         TESObjectREFR_SetModelHandle(ref, (void**)&handle);
     NiPointer_Release_9adc0((char**)&handle);
-    *tlsSlot = oldTag;
     return (char*)node;
 }
 

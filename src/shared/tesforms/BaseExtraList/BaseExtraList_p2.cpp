@@ -308,7 +308,7 @@ static_assert(sizeof(Struct_1401667d0_p) == 0x48, "Struct_1401667d0_p layout");
 // entry chain at +8 (each node's vtable slot 0 with arg 1) and free the presence bitfield at +0x10 via the MemoryManager.
 void BaseExtraList::RemoveAll(bool destroy /* src: GUESS (high) (selects delete vs drop of chain) */) {
     SKD_FN(140156a90);
-    TagScope tag(0x61);  // src: GUESS (low) (RAII scope for alloc tag 0x61)
+    AutoMemContext tag(MC_GAME_EXTRADATA);  // src: GUESS (low) (RAII scope for alloc tag 0x61)
     ExtraCacheTouch((char*)this);
     if (destroy) {
         BSExtraData* node = this->data;  // src: GUESS (medium) (walks the extra-data chain)
@@ -336,7 +336,7 @@ void BaseExtraList::RemoveAll(bool destroy /* src: GUESS (high) (selects delete 
 void BaseExtraList::Remove(BSExtraData* entry /* src: GUESS (high) */, bool destroy /* src: GUESS (high) */) {
     SKD_FN(140156ea0);
     if (!entry) return;
-    TagScope tag(0x61);  // src: GUESS (medium) (TLS alloc tag, per header comment)
+    AutoMemContext tag(MC_GAME_EXTRADATA);  // src: GUESS (medium) (TLS alloc tag, per header comment)
     int extraType = ExtraType(entry);  // src: GUESS (medium)
     unsigned char* presenceBits = (unsigned char*)this->presence;  // src: GUESS (medium)
     BSExtraData** head = &this->data;  // src: GUESS (medium)
@@ -378,7 +378,7 @@ void BaseExtraList::RemoveExtra(int type /* src: GUESS (medium) */) {
     if (typeByteIdx >= 0x17) return;
     unsigned char typeBitMask = 1 << (type & 7);  // src: GUESS (high)
     if (!(presenceBits[typeByteIdx] & typeBitMask)) return;
-    TagScope tlsTag(0x61);  // src: GUESS (medium)
+    AutoMemContext tlsTag(MC_GAME_EXTRADATA);  // src: GUESS (medium)
     BSExtraData* prev = 0;  // src: GUESS (high)
     // Walk the list; unlink and delete the first entry matching the requested type.
     for (BSExtraData* entry = this->data; entry; prev = entry, entry = entry->next) {  // src: GUESS (medium)
@@ -460,7 +460,7 @@ BaseExtraList* BaseExtraList::Destruct_14017c090(unsigned int flags /* src: GUES
 // `src` via sub_14024b4e0. Null src -> remove. TLS alloc tag 0x61 + write lock.
 void BaseExtraList::SetRagDollData(Character* src /* src: GUESS (medium) (payload block to copy into the kRagDollData extra; null means remove) */) {
     SKD_FN(140161fb0);
-    TagScope allocTag(0x61);  // src: GUESS (medium) (allocation tag for the extra's memory)
+    AutoMemContext allocTag(MC_GAME_EXTRADATA);  // src: GUESS (medium) (allocation tag for the extra's memory)
     WriteGuard guard(&((ExtraDataList*)this)->_lock);  // src: GUESS (high) (write lock on the list's lock member)
     ExtraRagDollDataT* ragDoll = (ExtraRagDollDataT*)this->GetExtraByType(0x14);  // src: GUESS (medium) (existing kRagDollData extra, if any)
     if (ragDoll) {

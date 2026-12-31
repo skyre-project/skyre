@@ -1,5 +1,6 @@
 // bhkPackedNiTriStripsShape: the methods of the class, one per function of the original (docs/code-layout.md).
 // Layout: types/bhkPackedNiTriStripsShape.h
+#include "mem_context.h"
 #include "types/hkMemoryAllocator.h"
 #include "types/hkMemoryRouter.h"
 #include "types/hkReferencedObject.h"
@@ -166,32 +167,8 @@ struct TagScope_14108c260 {
     ~TagScope_14108c260() { *slot = old; }
 };
 }
-extern "C" __declspec(thread) unsigned tls_memContext;
-namespace {
-struct TagScope_14108c400 {
-    unsigned old;
-    __forceinline TagScope_14108c400(unsigned tag /* src: GUESS (medium) */) : old(tls_memContext) {
-        tls_memContext = tag;
-    }
-    __forceinline ~TagScope_14108c400() {
-        tls_memContext = old;
-    }
-};
-}
 // sub_14108c500: sets TLS tag 0x35 (RAII restore), releases a1->+0x18 shared ref, calls heap helpers, clears the slot.
 typedef unsigned long long u64;
-namespace {
-struct TagScope_14108c500 {
-    unsigned* slot;
-    unsigned old;
-    TagScope_14108c500(unsigned v) {
-        slot = &tls_memContext;
-        old = *slot;
-        *slot = v;
-    }
-    ~TagScope_14108c500() { *slot = old; }
-};
-}
 extern "C" void operator_delete_sized(void* block, unsigned int size);  // 1415a743c
 struct MemoryManager;
 struct Opaque_14108bfb0_arg2;
@@ -206,16 +183,6 @@ extern "C" void SpinLock_Acquire(void);  // 141082bf0
 extern "C" void SpinLock_Release(void);  // 141082ca0
 // 141082ca0
 namespace {
-
-struct TagScope_14108bfb0 {
-    unsigned old;
-    __forceinline TagScope_14108bfb0(unsigned tag) : old(tls_memContext) {
-        tls_memContext = tag;
-    }
-    __forceinline ~TagScope_14108bfb0() {
-        tls_memContext = old;
-    }
-};
 
 struct ShapeObj {
     void* vftable;
@@ -420,7 +387,7 @@ long long bhkPackedNiTriStripsShape::Init(void* cloning /* src: GUESS (low) */) 
 int bhkPackedNiTriStripsShape::LoadCInfo(char* owner__p /* src: GUESS (low) */) {
     NiStream* owner = (NiStream*)owner__p;
     SKD_FN(14108c400);
-    TagScope_14108c400 scope(0x35);  // src: GUESS (low)
+    AutoMemContext scope(MC_HAVOK_SHAPE);  // src: GUESS (low)
     int bufSize = ((int (*)(void*))(*(const bhkPackedNiTriStripsShape_vtbl**)this)->QCinfoSize)(this);  // src: GUESS (medium)
     unsigned long long sz = (long long)bufSize;  // src: GUESS (medium)
     Opaque_14108c400_buf* buf = (Opaque_14108c400_buf*)MemoryManager::Instance().Allocate(sz, 0, false);  // src: GUESS (medium)
@@ -434,7 +401,7 @@ int bhkPackedNiTriStripsShape::LoadCInfo(char* owner__p /* src: GUESS (low) */) 
 // sub_14108c500  name: bhkPackedNiTriStripsShape::KillCinfo  // src: LE_MAP (by vtable slot, confidence: high: slot 0x2b of bhkSerializable; 4 of 4 other sourced functions in this slot have the name)
 unsigned bhkPackedNiTriStripsShape::KillCinfo(bool releaseSerializable /* src: GUESS (medium) */) {
     SKD_FN(14108c500);
-    TagScope_14108c500 tg(0x35);  // src: GUESS (low) RAII TLS tag guard, restores old tag on exit
+    AutoMemContext tg(MC_HAVOK_SHAPE);  // src: GUESS (low) RAII TLS tag guard, restores old tag on exit
     if (releaseSerializable) {
         bhkSerializable* ser = this->serializable;  // src: GUESS (medium) serializable block, +8 holds shared ref
         if (ser) {
@@ -452,7 +419,7 @@ unsigned bhkPackedNiTriStripsShape::KillCinfo(bool releaseSerializable /* src: G
             this->serializable = 0;  // clears the slot once the block is freed
         }
     }
-    return tg.old;
+    return tg.iOldMemContext;
 }
 
 // sub_14108c860  name: bhkPackedNiTriStripsShape::~bhkPackedNiTriStripsShape  // src: FNV_XBOX_PDB (vtable slot 0x0 of bhkPackedNiTriStripsShape, by order between named slots)
@@ -479,7 +446,7 @@ bhkPackedNiTriStripsShape* bhkPackedNiTriStripsShape::DeletingDtor_14108c860(uns
 void* bhkPackedNiTriStripsShape::CreateClone_14108bfb0(void* arg2__p) {
     SKD_FN(14108bfb0);
     Opaque_14108bfb0_arg2* cloneSource = (Opaque_14108bfb0_arg2*)arg2__p;
-    TagScope_14108bfb0 scope(0x35);
+    AutoMemContext scope(MC_HAVOK_SHAPE);
     ShapeObj* obj = new ShapeObj();
     SpinLock_Acquire();
     this->CopyMembers((bhkShape*)obj, cloneSource);

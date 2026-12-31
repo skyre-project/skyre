@@ -1,5 +1,6 @@
 // bhkDashpotAction: the methods of the class, one per function of the original (docs/code-layout.md).
 // Layout: types/bhkDashpotAction.h
+#include "mem_context.h"
 #include "tls_block.h"  // ModuleTlsBlock: typing view of the module TLS block
 #include "types/MemoryManager.h"
 #include "types/bhkSerializable.h"
@@ -37,7 +38,6 @@ static_assert(sizeof(Struct_1410bd440_record) == 0x48, "Struct_1410bd440_record 
 extern "C" char DAT_141a90900[];
 extern "C" int DAT_143338a58;
 extern "C" __int64 bhkBinaryAction_dtor_eda80(bhkBinaryAction* p) throw(...);  // 1410eda80
-extern "C" __declspec(thread) unsigned tls_memContext;
 extern "C" char vtbl_141865328[];
 extern "C" char vtbl_141a90450[];
 extern "C" char vtbl_141a90900[];
@@ -47,16 +47,6 @@ extern "C" bhkRefObject* bhkRefObject_ctor(void** self);  // 141082510
 extern "C" void SpinLock_Acquire(void);  // 141082bf0
 extern "C" void SpinLock_Release(void);  // 141082ca0
 namespace {
-struct TagScope {
-    unsigned* slot;
-    unsigned old;
-    __forceinline TagScope(unsigned tag) {
-        slot = &tls_memContext;
-        old = *slot;
-        *slot = tag;
-    }
-    __forceinline ~TagScope() { *slot = old; }
-};
 
 struct DashpotAction {
     void* vftable;
@@ -141,16 +131,6 @@ extern "C" void* hkpDashpotAction_ctor(void* self, void* entityA, void* entityB,
 // 140ba2a60
 namespace {
 
-struct TagScope_1410bd5b0 {
-    unsigned old;
-    __forceinline TagScope_1410bd5b0(unsigned tag) : old(tls_memContext) {
-        tls_memContext = tag;
-    }
-    __forceinline ~TagScope_1410bd5b0() {
-        tls_memContext = old;
-    }
-};
-
 struct HkObj {
     char pad[0x80];
 
@@ -180,13 +160,6 @@ struct MemoryManager;
 extern "C" char DAT_141865328[];
 extern "C" char DAT_141a90450[];
 namespace {
-struct TagScope_1410bd1d0 {
-    unsigned old;
-    TagScope_1410bd1d0(unsigned v) : old(tls_memContext) { tls_memContext = v; }
-    ~TagScope_1410bd1d0() { tls_memContext = old; }
-};
-}
-namespace {
 struct TagScope_1410bd910 {
     int* p;
     int old;
@@ -213,7 +186,7 @@ __int64 bhkDashpotAction::Destruct(__int64 flags /* src: GUESS (low) */) {
 // sub_1410bd2b0: allocates a bhkDashpotAction and registers it with self via vfunc +0x1a8
 void* bhkDashpotAction::Create(void* extra /* src: GUESS (low) */) {
     SKD_FN(1410bd2b0);
-    TagScope scope(0x31);  // src: GUESS (medium) (RAII: restores the TLS alloc tag on return)
+    AutoMemContext scope(MC_HAVOK_ACTION);  // src: GUESS (medium) (RAII: restores the TLS alloc tag on return)
     DashpotAction* obj = new DashpotAction();  // src: GUESS (medium)
     SpinLock_Acquire();
     ((void (*)(void*, void*, void*))(*(const bhkDashpotAction_vtbl**)this)->CopyMembers)(this, obj, extra);
@@ -376,7 +349,7 @@ bhkDashpotAction* bhkDashpotAction::DeletingDtor(unsigned int flags /* src: GUES
 void bhkDashpotAction::Init_1410bd5b0(void* a2__p) {
     SKD_FN(1410bd5b0);
     Struct_1410bd5b0_a2* info = (Struct_1410bd5b0_a2*)a2__p;
-    TagScope_1410bd5b0 scope(0x31);
+    AutoMemContext scope(MC_HAVOK_ACTION);
 
     HkObj* obj = new HkObj(info->entityA, info->entityB, nullptr);
 
@@ -406,7 +379,7 @@ void bhkDashpotAction::Init_1410bd5b0(void* a2__p) {
 // static
 bhkDashpotAction* bhkDashpotAction::Create_1410bd1d0() {
     SKD_FN(1410bd1d0);
-    TagScope_1410bd1d0 tag(0x31);
+    AutoMemContext tag(MC_HAVOK_ACTION);
     bhkDashpotAction* obj = (bhkDashpotAction*)MemoryManager::Instance().Allocate(0x20, 0, false);  // src: GUESS (medium)
     if (obj) {
         obj->Construct();
@@ -425,12 +398,6 @@ bhkDashpotAction* bhkDashpotAction::Create_1410bd1d0() {
 
 #include "game_heap_new.h"
 namespace {
-// sets the thread's allocation tag for a scope
-struct AllocTagScope1410bd910 {
-    unsigned int previous;
-    explicit AllocTagScope1410bd910(unsigned int tag) : previous(tls_memContext) { tls_memContext = tag; }
-    ~AllocTagScope1410bd910() { tls_memContext = previous; }
-};
 struct New1410bd910 : GameHeapObject {
     char bytes[0x20];
     New1410bd910() {
@@ -453,6 +420,6 @@ struct New1410bd910 : GameHeapObject {
 // body: MUDCRAB (leaves/EhContextCreateDerived6.cpp)
 bhkDashpotAction* bhkDashpotAction::Create_1410bd910() {
     SKD_FN(1410bd910);
-    AllocTagScope1410bd910 tag(0x31);
+    AutoMemContext tag(MC_HAVOK_ACTION);
     return (bhkDashpotAction*)(new New1410bd910);
 }

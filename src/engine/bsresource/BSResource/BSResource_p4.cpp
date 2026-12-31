@@ -1,6 +1,7 @@
 // BSResource: the methods of the class, one per function of the original (docs/code-layout.md).
 // Layout: types/BSResource.h
 // Part 4: methods whose helper headers / declarations cannot share a translation unit with BSResource.cpp.
+#include "mem_context.h"
 #include "types/BSResource.h"
 #include "types/Struct_140ec8d00.h"
 #include "types/BPlusTreeCursorState.h"
@@ -41,14 +42,6 @@ extern "C" int ReleaseSmartPointer_c9ef0(void* holder);
 extern "C" void operator_delete_sized(void* p, unsigned long long bytes);
 // 1415a743c: src: GUESS (medium) (p, bytes)
 namespace {
-struct TagScope {
-    unsigned old;  // src: GUESS (medium) (saved allocation tag)
-    TagScope(unsigned v /* src: GUESS (medium) */) {
-        old = tls_memContext;
-        tls_memContext = v;
-    }
-    ~TagScope() { tls_memContext = old; }
-};
 struct StreamBase {
     void* vtbl;  // src: GUESS (medium) (stream vtable)
     unsigned long long packed;  // src: GUESS (medium) (packed size)
@@ -121,7 +114,7 @@ struct PlainStream {
 void BSResource::CreateEntryStream(BPlusTreeCursorState* archive /* src: GUESS (low) */, Struct_140ec8d00* entry /* src: GUESS (medium) */, void** out /* src: GUESS (medium) */, int* status /* src: GUESS (medium) */) {
     SKD_FN(140ec87d0);
     if (entry->unk0C < 0) {
-        TagScope tag(8);  // src: GUESS (medium) (allocation tag scope)
+        AutoMemContext tag(MC_FILE_SYSTEM);  // src: GUESS (medium) (allocation tag scope)
         void* stream;  // src: GUESS (medium) (new stream object)
         if (((unsigned int)entry->unk0C & 0x40000000u) != 0) {
             stream = new CompressedStream(((char*)entry), entry->unk10);

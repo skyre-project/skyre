@@ -72,7 +72,7 @@ struct E_140171280 {
 // drop any existing one, then add a fresh one when `val` is non-null.
 void ExtraDataList::SetPortalLinkedRefData(s64 portalRefData /* src: GUESS (medium) */) {
     SKD_FN(14016be60);
-    TagScope tag(0x61);
+    AutoMemContext tag(MC_GAME_EXTRADATA);
     ListLock lock((char*)&this->_lock);  // list lock lives at +0x18 (src: GUESS (low))
     ExtraPersistentCell* existing = (ExtraPersistentCell*)BaseExtraList_GetExtraByType(this, 0x73);  // find the current portal extra (src: GUESS (low))
     if (existing) ExtraDataList_RemoveExtra(this, existing, true);  // remove it before re-adding (src: GUESS (low))
@@ -106,7 +106,7 @@ void ExtraDataList::RemoveLevelItemExtra() {
 // Re-setting an existing one logs a warning and runs the clear helper first.
 void ExtraDataList::SetSavedHavokData(s64* arBuffer /* name src: FO4_PDB */) {
     SKD_FN(14016ff90);
-    TagScope tagScope(0x61);  // src: GUESS (low)
+    AutoMemContext tagScope(MC_GAME_EXTRADATA);  // src: GUESS (low)
     ListLock listLock((char*)&this->_lock);  // src: GUESS (low)
     if (*arBuffer == 0) {
         BaseExtraList_RemoveExtraByType(this, 0x3c);  // BaseExtraList::RemoveExtraByType
@@ -128,7 +128,7 @@ void ExtraDataList::SetSavedHavokData(s64* arBuffer /* name src: FO4_PDB */) {
 // sub_140172580 -- get-or-create the 0x18-byte extra of type 0x9a under tag 0x61 + list lock and set its two bytes (+0x10, +0x11).
 void ExtraDataList::SetAlphaCutoff(bool flag0 /* src: GUESS (low) */, bool flag1 /* src: GUESS (low) */) {
     SKD_FN(140172580);
-    TagScope tag(0x61);
+    AutoMemContext tag(MC_GAME_EXTRADATA);
     ListLock lk((char*)&this->_lock);
     E_140172580* extra = (E_140172580*)BaseExtraList_GetExtraByType(this, 0x9a);  // src: GUESS (medium)
     if (extra == 0) {
@@ -170,7 +170,7 @@ void ExtraDataList::ClearGrassHandleArray() {
 Struct_1401806a0* ExtraDataList::AddDismembermentExtra() {
     SKD_FN(140171280);
     ExtraDataList* list /* src: GUESS (medium) */ = this;
-    TagScope tag(0x61);  // src: GUESS (low) (scoped tag for the lookup/creation)
+    AutoMemContext tag(MC_GAME_EXTRADATA);  // src: GUESS (low) (scoped tag for the lookup/creation)
     ListLock lk((char*)&list->_lock);  // src: GUESS (medium) (lock lives at list+0x18)
     BSExtraData* extra = (BSExtraData*)BaseExtraList_GetExtraByType(list, 0x5c);  // src: GUESS (medium)
     if (extra == 0) {

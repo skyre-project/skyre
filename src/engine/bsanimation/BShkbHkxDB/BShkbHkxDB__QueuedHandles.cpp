@@ -1,5 +1,6 @@
 // BShkbHkxDB__QueuedHandles: the methods of the class, one per function of the original (docs/code-layout.md).
 // Layout: types/BShkbHkxDB__QueuedHandles.h
+#include "mem_context.h"
 #include "types/Struct_140ec9c20.h"
 #include "types/QueuedFile.h"
 #include <stdint.h>
@@ -57,7 +58,6 @@ extern "C" void* QueuedFile_dtor_c79a0(QueuedFile* self);  // 140fc79a0
 extern "C" char* DAT_1432045f0;
 extern "C" char* DAT_1420c5a40;
 extern "C" void (*DAT_142079500)();
-extern "C" __declspec(thread) unsigned tls_memContext;
 extern "C" bool BSResource_EntryCache_FindOrCreateEntry(void* self, void* id, void* out, bool create);  // 140bc80a0
 extern "C" void BSResource_EntryQueue_Push_c8620(void* base, void* node, unsigned int selector);  // 140bc8620
 extern "C" unsigned int BSResource_EntryDB_BShkbHkxDB_DBTraits_RequestEntry(void* mgr, const char* name, void* req, void* last, int prio, const void* data);  // 140bc8d50
@@ -68,11 +68,6 @@ extern "C" void* BSResource_ID_ctor(void* self, const void* arg);  // 140ed3e80
 extern "C" void BSQueuedResourceCollection_Add(BSQueuedResourceCollection* self, void* out, bool b, void* p);  // 140bc7470
 extern "C" void BSResource_DecRefAndRelease(void* p);  // 140bc8780
 namespace {
-struct TagScope {
-    unsigned old;
-    TagScope(unsigned v) : old(tls_memContext) { tls_memContext = v; }
-    ~TagScope() { tls_memContext = old; }
-};
 // the callee's 'data' block: {qword 0, flag, flag, 0}
 struct ReqData {
     long long q;
@@ -82,8 +77,6 @@ struct ReqData {
 };
 }
 extern "C" void operator_delete_sized(void* block, unsigned long long size);  // 1415a743c
-namespace {
-}
 extern "C" volatile long DAT_14331f578;
 extern "C" volatile long DAT_14331f57c;
 struct BShkbHkxDB__QueuedHandles;
@@ -126,7 +119,7 @@ long long BShkbHkxDB__QueuedHandles::QueuedHandles_140bc55e0() {
 // sub_140bc5800 -- resolve a path through the resource manager under alloc tag 0x3a, then release the ref.
 void BShkbHkxDB__QueuedHandles::ResolveAndReleaseFile(char* path /* src: GUESS (medium) */, unsigned char create /* src: GUESS (medium) */, char reqFlag0 /* src: GUESS (low) */, char reqFlag1 /* src: GUESS (low) */) {
     SKD_FN(140bc5800);
-    TagScope tag(0x3a);  // src: GUESS (medium) (RAII alloc-tag override for this call)
+    AutoMemContext tag(MC_HAVOK_BEHAVIOR);  // src: GUESS (medium) (RAII alloc-tag override for this call)
     Struct_140bc5800_resolved* resolved = 0;  // src: GUESS (medium) (refcounted resource handle)
     long long resolvedRef = 0;  // src: GUESS (medium) (out param of resolver)
     ReqData rd;  // src: GUESS (low) (request data block passed to sub_140bc8d50)

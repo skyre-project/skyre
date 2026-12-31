@@ -1,5 +1,7 @@
 // BGSProcedureTravelExecState: the methods of the class, one per function of the original (docs/code-layout.md).
 // Layout: types/BGSProcedureTravelExecState.h
+#include "mem_context.h"
+#include "mem_context.h"
 #include "polymorphic_object.h"
 #include "types/NiRefObject.h"
 #include "types/NiPoint3.h"
@@ -29,7 +31,6 @@
 #include <new>
 #include "types/PathingRequest.h"
 #include "types/Struct_1406de5c0.h"
-#include "tls_block.h"  // ModuleTlsBlock: typing view of the module TLS block
 #include "types/Struct_140488390.h"
 #include "global_names.h"  // global names
 
@@ -164,7 +165,6 @@ struct BSStringPool__Entry;
 extern "C" void BSCRC32_CRC_8Bytes(unsigned* out, unsigned long long key);  // 140ce25f0
 extern "C" void BSFixedString_Release(clib::BSFixedString* str);  // 140eb1100
 extern "C" unsigned long long BGSPackageDataList_GetByUID(char* p, unsigned char b);  // 14044bcd0
-extern "C" __declspec(thread) unsigned tls_memContext;
 extern "C" float DAT_14209fe00;
 extern "C" float DAT_14209fe18;
 extern "C" void* DAT_1431a42f8;
@@ -236,19 +236,6 @@ struct HandlePtr {
     }
 };
 
-struct TagScope {
-    unsigned* slot;
-    unsigned old;
-    __forceinline TagScope(unsigned tag) {
-        slot = &tls_memContext;
-        old = *slot;
-        *slot = tag;
-    }
-    __forceinline ~TagScope() {
-        *slot = old;
-    }
-};
-
 struct PathReqAlloc {
     char pad[0x100];
     static void* operator new(size_t s) { return MemoryManager_Allocate_0b9f0(s); }
@@ -257,7 +244,6 @@ struct PathReqAlloc {
 };
 
 }
-extern "C" unsigned int _tls_index;
 extern "C" Pathing* DAT_1431df208;
 extern "C" char* DAT_143242650;
 extern "C" char vtbl_1417efb40[];
@@ -594,7 +580,7 @@ void BGSProcedureTravelExecState::ProcessHigh(long long** actorCtx /* src: GUESS
                 BGSAIOperationsMeter_CheckAndLogPermissionForPathing((unsigned int*)BGSAIOperationsMeter_pInstance)) {
                 Struct_140461c00* stateBlock = (Struct_140461c00*)actorCtx[1];
                 {
-                    TagScope tag(0x4E);
+                    AutoMemContext tag(MC_NM_PATH);
                     BGSProcedureTravelExecState_UpdateActorSpeed(this, actorCtx, timeScale);
                     PathReqAlloc* req = new PathReqAlloc();
                     BSTSmartPointer_PathingRequest_assign((char**)&this->request, (PathingRequest*)req);
@@ -682,7 +668,7 @@ void BGSProcedureTravelExecState::ProcessHigh(long long** actorCtx /* src: GUESS
                     if (((dy * dy + dx * dx) + dz * dz) > (thresh * thresh) ||
                         (!this->atDestination && isPathing)) {
                         if (!BGSProcedureBase_MountOrDismountHorse((char**)actorCtx, allowRepath)) {
-                            TagScope tag(0x4E);
+                            AutoMemContext tag(MC_NM_PATH);
                             BGSAIOperationsMeter_LogPathing((char*)BGSAIOperationsMeter_pInstance);
                             BGSProcedureTravelExecState_UpdateActorSpeed(this, actorCtx, timeScale);
                             PathReqAlloc* req = new PathReqAlloc();
@@ -787,9 +773,7 @@ void BGSProcedureTravelExecState::ProcessLow(char*** ctxRef /* src: GUESS (mediu
     if (BGSProcedureBase_MountOrDismountHorse((char**)ctxRef, allowRepath))
         return;
 
-    ModuleTlsBlock* tlsBase = (ModuleTlsBlock*)((char**)__readgsqword(0x58))[_tls_index];
-    unsigned int oldTag = tlsBase->memContext;
-    tlsBase->memContext = 0x4E;
+    AutoMemContext tag(MC_NM_PATH);
 
     {
         LookupResult lookup(Pathing_pInstance, (char*)actor);  // src: GUESS (medium)
@@ -842,7 +826,6 @@ void BGSProcedureTravelExecState::ProcessLow(char*** ctxRef /* src: GUESS (mediu
                 ((PolymorphicObject*)ref2Rel)->DeletingDtor(1);
 
             if (mustReturn) {
-                tlsBase->memContext = oldTag;
                 return;
             }
         } else {
@@ -850,7 +833,6 @@ void BGSProcedureTravelExecState::ProcessLow(char*** ctxRef /* src: GUESS (mediu
         }
     }
 
-    tlsBase->memContext = oldTag;
 }
 
 // sub_140489d20  name: BGSProcedureTravelExecState::UpdateActorSpeed  // src: LE_MAP (?UpdateActorSpeed@BGSProcedureTravelExecState@@IAEXAAVBGSProcessContext@@M@Z, matched within its source file (tools: small pool), confidence: high: second source: the FO4 pair found the same way)

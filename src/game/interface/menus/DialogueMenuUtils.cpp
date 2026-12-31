@@ -1,5 +1,6 @@
 // DialogueMenuUtils: the methods of the class, one per function of the original (docs/code-layout.md).
 // Layout: types/DialogueMenuUtils.h
+#include "mem_context.h"
 #include "types/DialogueMenuUtils.h"
 #include "types/DialogueSoundQueueNode.h"
 #include "types/MemoryManager.h"
@@ -61,9 +62,8 @@ struct TagScope {
 // static
 unsigned long long DialogueMenuUtils::ShowDialogueText(DialogueSoundQueueNode* name /* src: GUESS (medium) */) {
     SKD_FN(14098e280);
-    unsigned int idx = g_tls_index;
     // TLS flag word for this thread; forced to 0x46 for the scope of the call
-    unsigned int* tlsFlag = (unsigned int*)(*(char**)((char*)__readgsqword(0x58) + (unsigned long long)idx * 8) + 0x768);  // src: GUESS (low)
+    unsigned int* tlsFlag = &tls_memContext;  // src: GUESS (low)
     TagScope tagGuard(tlsFlag);  // src: GUESS (low)
     unsigned long long ready = GetSetting_bDialogueSubtitles_Interface(SubtitleManager_pInstance);  // src: GUESS (low)
     if ((unsigned char)ready) {

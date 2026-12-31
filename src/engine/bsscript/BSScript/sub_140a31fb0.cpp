@@ -1,6 +1,7 @@
 // name: SkyrimScript::BindScrollItemToScript  // src: FO4_PDB (order: GameScript::BindScrollItemToScript; position, no other candidate close, callees or strings agree, 1 direct neighbour paired; FO4 size 263, here 393)
 // Builds the ScrollItem "Cast" native script function (NativeFunction2 then NativeLatentFunction2) and registers it on the VM object.
-#include "tls_block.h"  // ModuleTlsBlock: typing view of the module TLS block
+#include "mem_context.h"
+#include "mem_context.h"
 #include "types/BSScript__IVirtualMachine.h"
 #include "types/MemoryManager.h"
 #include <windows.h>
@@ -50,19 +51,18 @@ extern "C" char DAT_1417e37bc[];
 
 namespace {
 struct TagScope {
-    int* p;
-    int old;
+    unsigned* p;
+    unsigned old;
     ~TagScope() { *p = old; }
 };
 }
 
 extern "C" long long sub_140a31fb0(void** vmArgs /* src: GUESS (high) */) {
-    ModuleTlsBlock** tlsSlots = (ModuleTlsBlock**)__readgsqword(0x58);  // src: GUESS (medium) (TLS block array)
-    int* tagPtr = (int*)&tlsSlots[g_tls_index]->memContext;  // src: GUESS (medium) (per-thread tag slot)
+    unsigned* tagPtr = &tls_memContext;  // src: GUESS (medium) (per-thread tag slot)
     TagScope guard;  // src: GUESS (low) (restores tag slot on scope exit)
     guard.p = tagPtr;
     guard.old = *tagPtr;
-    *tagPtr = 0x19;
+    *tagPtr = MC_VM_GAME;
     Struct_140a31fb0_funcObj* allocated = (Struct_140a31fb0_funcObj*)MemoryManager::Instance().Allocate(0x58, 0, 0);  // src: GUESS (medium) (MemoryManager alloc for function object)
     Struct_140a31fb0_funcObj* funcObj = allocated;  // src: GUESS (medium) (native function object)
     if (allocated) {
@@ -70,7 +70,7 @@ extern "C" long long sub_140a31fb0(void** vmArgs /* src: GUESS (high) */) {
         funcObj->vtbl = BSScript_NativeFunction2_ScrollItem_bool_TESObjectREFR_Ptr_TESObjectREFR_Ptr_vftable;
         funcObj->callback = (void*)Papyrus_Scroll_Cast;
         int savedTag = *tagPtr;  // src: GUESS (low) (saved tag to restore)
-        *tagPtr = 0x14;
+        *tagPtr = MC_VM_SYSTEM;
         unsigned long long keyVal = 0;  // src: GUESS (low) (param key value)
         *(unsigned*)&keyVal = 5;
         funcObj->keyVal = keyVal;

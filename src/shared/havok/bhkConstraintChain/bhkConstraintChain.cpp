@@ -1,5 +1,6 @@
 // bhkConstraintChain: the methods of the class, one per function of the original (docs/code-layout.md).
 // Layout: types/bhkConstraintChain.h
+#include "mem_context.h"
 #include "types/hkMemoryRouter.h"
 #include "types/hkReferencedObject.h"
 #include "types/hkThreadMemory.h"
@@ -146,25 +147,10 @@ struct Struct_1410ed450_target {
 static_assert(sizeof(Struct_1410ed450_target) == 0x28, "Struct_1410ed450_target layout");
 }
 extern "C" void operator_delete_sized(void* block, unsigned int size);  // 1415a743c
-extern "C" __declspec(thread) unsigned tls_memContext;
 extern "C" char DAT_1420bce08[];
 extern "C" unsigned NiStream_GetNumberOfLinkIDs(NiStream* stream);  // 140ee53f0
 extern "C" void* NiStream_GetObjectFromLinkID(char* stream);  // 140ee5390
 extern "C" void hkArrayUtil_reserve(void*** alloc, void* d, int count, int elemSize);  // 140aa36f0
-namespace {
-struct TagScope {
-    unsigned int* slot;
-    unsigned int old;
-    __forceinline TagScope(unsigned int tag) {
-        slot = &tls_memContext;
-        old = *slot;
-        *slot = tag;
-    }
-    __forceinline ~TagScope() {
-        *slot = old;
-    }
-};
-}
 extern "C" __int64 bhkConstraint_RegisterStreamables(bhkConstraint* self, __int64 a2);  // 141091700
 extern "C" char DAT_141a8e490[];
 extern "C" int DAT_14333acc8;
@@ -179,28 +165,6 @@ extern "C" void hkReferencedObject_RemoveReference(RefObj* obj);  // 140aa2770
 extern "C" char* hkpConstraintChainInstance_ctor(char* self, char* entityRef);  // 140b783b0
 extern "C" void hkpConstraintChainInstance_addEntity(char* self, char* obj);  // 140b785b0
 extern "C" void bhkWorld_Add_49ef0(char* self, char* obj);  // 141049ef0
-namespace {
-struct TagScope_1410ed2c0 {
-    unsigned old;
-    __forceinline TagScope_1410ed2c0(unsigned tag) : old(tls_memContext) {
-        tls_memContext = tag;
-    }
-    __forceinline ~TagScope_1410ed2c0() {
-        tls_memContext = old;
-    }
-};
-}
-namespace {
-struct TagScope_1410ed3a0 {
-    unsigned old;
-    __forceinline TagScope_1410ed3a0(unsigned tag) : old(tls_memContext) {
-        tls_memContext = tag;
-    }
-    __forceinline ~TagScope_1410ed3a0() {
-        tls_memContext = old;
-    }
-};
-}
 extern "C" void* DAT_14325a898;
 extern "C" void* hkOstream_hkOstream_FromMemory(char* self, void* stream, unsigned int cap, unsigned char flag);  // 140aaed20
 extern "C" void hkOstream_dtor_aeed0(void** self);  // 140aaeed0
@@ -209,19 +173,6 @@ extern "C" __int64 bhkWorld_GetFixedhkpRigidBody(char* self);  // 14104b6d0
 extern "C" void bhkWorld_LockForWrite(char* a);  // 14104fce0
 extern "C" void bhkWorld_UnlockForWrite(char* a);  // 14104fd00
 namespace {
-
-struct TagScope_1410ed450 {
-    unsigned int* ptr;
-    unsigned int oldVal;
-    __forceinline TagScope_1410ed450(unsigned int tag) {
-        ptr = &tls_memContext;
-        oldVal = *ptr;
-        *ptr = tag;
-    }
-    __forceinline ~TagScope_1410ed450() {
-        *ptr = oldVal;
-    }
-};
 
 struct WorldLockGuard {
     char* world;
@@ -275,7 +226,7 @@ bhkConstraintChain* bhkConstraintChain::DeletingDtor(unsigned int deleteFlags /*
 // by own slot 0x2f, fills it with [linked object + 0x10] for each link id, then bhkConstraint::LinkObject.
 void bhkConstraintChain::LinkObject(NiStream* stream /* src: GUESS (high) */) {
     SKD_FN(1410ecc50);
-    TagScope tag(0x32);  // src: GUESS (low) RAII guard that restores the previous alloc tag
+    AutoMemContext tag(MC_HAVOK_CONSTRAINT);  // src: GUESS (low) RAII guard that restores the previous alloc tag
     char scratch[8];  // src: GUESS (medium) rsp+0x60 scratch handed to the virtual
     int linkCount = NiStream_GetNumberOfLinkIDs(stream);  // src: GUESS (high) number of link ids in the stream
     char* chainRef = ((char* (*)(char*, char*))(*(const bhkConstraintChain_vtbl**)((char*)this))->CreateCinfo)((char*)this, scratch);  // src: GUESS (medium) slot 0x2f result; class: GUESS (confidence: medium) (read, not recorded)
@@ -362,20 +313,11 @@ void** bhkConstraintChain::Destruct() {
     return (void**)bhkConstraint_dtor_91830(this);
 }
 
-namespace {
-// holds the thread's allocation tag for the length of a scope; restores the previous tag on return
-struct AllocTagScope1410eceb0 {
-    unsigned int previous;
-    explicit AllocTagScope1410eceb0(unsigned int tag) : previous(tls_memContext) { tls_memContext = tag; }
-    ~AllocTagScope1410eceb0() { tls_memContext = previous; }
-};
-}
-
 // sub_1410eceb0  name: bhkConstraintChain::KillCinfo  // src: LE_MAP (by vtable slot, confidence: high: slot 0x2b of bhkSerializable; 4 of 4 other sourced functions in this slot have the name)
 // body: MUDCRAB (bshavok/bhkConstraintChain_10eceb0.cpp)
 void bhkConstraintChain::ReleaseSerializable(char releaseSerializable /* src: GUESS (medium) */) {
     SKD_FN(1410eceb0);
-    AllocTagScope1410eceb0 tag(0x32);
+    AutoMemContext tag(MC_HAVOK_CONSTRAINT);
     if (releaseSerializable) {
         // the chain's Cinfo starts 8 bytes before the object that the serializable pointer names
         char* objBase = this->serializable ? (char*)this->serializable - 8 : (char*)0;
@@ -389,7 +331,7 @@ void bhkConstraintChain::ReleaseSerializable(char releaseSerializable /* src: GU
 // sub_1410ecf30: clones/constructs object via Havok TLS allocator, adds array elements, and dispatches vfuncs +0x128/+0x188
 __int64 bhkConstraintChain::BuildInstanceFromData(char* src /* src: GUESS (low) */) {
     SKD_FN(1410ecf30);
-    TagScope ts(0x32);  // src: GUESS (medium) scoped TLS allocation tag
+    AutoMemContext ts(MC_HAVOK_CONSTRAINT);  // src: GUESS (medium) scoped TLS allocation tag
 
     Struct_1410ecf30_srcOrDefault* srcOrDefault = (Struct_1410ecf30_srcOrDefault*)(src ? src : (char*)8);  // null src falls back to a fixed dummy address (src: GUESS (low))
     Opaque_1410ecf30_srcData* srcData = (Opaque_1410ecf30_srcData*)srcOrDefault->entity;  // src: GUESS (low)
@@ -426,7 +368,7 @@ __int64 bhkConstraintChain::BuildInstanceFromData(char* src /* src: GUESS (low) 
 // sub_1410ed2c0: Replace or clear bound object reference
 unsigned int bhkConstraintChain::MoveToWorld(bhkSerializable* obj /* src: GUESS (high) */) {
     SKD_FN(1410ed2c0);
-    TagScope_1410ed2c0 scope(0x32);
+    AutoMemContext scope(MC_HAVOK_CONSTRAINT);
     hkReferencedObject* cur = this->referencedObject;  // src: GUESS (medium) bound object being replaced
     bool result = false;
     if (cur) {
@@ -450,7 +392,7 @@ unsigned int bhkConstraintChain::MoveToWorld(bhkSerializable* obj /* src: GUESS 
 // sub_1410ed3a0: queries virtual +0x138 for an owner, runs sub_14104aa10 on its +0x430 field with +0x10, and releases via virtual +0x1b8.
 unsigned int bhkConstraintChain::RemoveFromWorld() {
     SKD_FN(1410ed3a0);
-    TagScope_1410ed3a0 scope(0x32);  // src: GUESS (low) (RAII tag save/restore around the call)
+    AutoMemContext scope(MC_HAVOK_CONSTRAINT);  // src: GUESS (low) (RAII tag save/restore around the call)
     bool res = false;  // src: GUESS (medium) (result of sub_14104aa10, returned as the call result)
     hkpWorld* world = this->GetWorld1();  // src: GUESS (high)
     bhkWorld* worldData = world ? ((ahkpWorld*)world)->userData : nullptr;  // src: GUESS (low) (ahkpWorld::userData, +0x430)
@@ -465,7 +407,7 @@ unsigned int bhkConstraintChain::RemoveFromWorld() {
 // sub_1410ed450: bhkConstraintChain world addition / validation routine
 unsigned int bhkConstraintChain::ProcessEntities(char* world /* src: GUESS (low) */, bool addMode /* src: GUESS (low) */) {
     SKD_FN(1410ed450);
-    TagScope_1410ed450 tagGuard(0x32);
+    AutoMemContext tagGuard(MC_HAVOK_CONSTRAINT);
     unsigned char result = 0;
     WorldLockGuard lockGuard(world);
 

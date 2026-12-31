@@ -1,5 +1,6 @@
 // name: ClearRefCountedChildren  // src: GUESS (confidence: low) (loops over child array at self+0x10 releasing refcounts and freeing at zero; takes BSAutoLock on sel)
-#include "tls_block.h"  // ModuleTlsBlock: typing view of the module TLS block
+#include "mem_context.h"
+#include "mem_context.h"
 #include "types/Struct_141212860.h"
 #include <windows.h>
 #include <intrin.h>
@@ -57,19 +58,9 @@ extern "C" void BSTArray_dtor_12bf0(void* p);  // 141212bf0
 extern "C" unsigned int DAT_14369a278;
 extern "C" unsigned int DAT_1420d4320;
 
-namespace {
-struct TagScope {
-    unsigned* slot;
-    unsigned saved;
-    TagScope(unsigned* s /* src: GUESS (medium) */, unsigned v /* src: GUESS (medium) */) : slot(s), saved(*s) { *s = v; }
-    ~TagScope() { *slot = saved; }
-};
-}
-
 // Nested-object release loop with TLS tag scope and owner-thread lock release.
 extern "C" unsigned int sub_141212970(Struct_141212860* self /* src: GUESS (medium) */) {
-    ModuleTlsBlock* tlsData = (ModuleTlsBlock*)((void**)__readgsqword(0x58))[g_tls_index];  // src: GUESS (medium)
-    TagScope tag((unsigned*)&tlsData->memContext, 0x4B);  // src: GUESS (medium)
+    AutoMemContext tag(MC_NM_SYSTEM);  // src: GUESS (medium)
     unsigned int index = 0;  // src: GUESS (medium)
     Struct_141212970_ownerLockObj* ownerLock = 0;  // src: GUESS (medium)
     unsigned int result = (unsigned int)(size_t)BSAutoLock_BSSpinLock_ctor((void**)&ownerLock, (volatile unsigned long*)&self->unk04);  // src: GUESS (medium)
@@ -125,7 +116,7 @@ extern "C" unsigned int sub_141212970(Struct_141212860* self /* src: GUESS (medi
         } else {
             _InterlockedDecrement((volatile long*)&ownerLockObj->lockCount);
         }
-        return tag.saved;
+        return tag.iOldMemContext;
     }
     return result;
 }

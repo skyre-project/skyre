@@ -1,5 +1,6 @@
 // BSLookIKNote: the methods of the class, one per function of the original (docs/code-layout.md).
 // Layout: types/BSLookIKNote.h
+#include "mem_context.h"
 #include "types/Struct_140f8bce0.h"
 #include "types/MemoryManager.h"
 #include "types/BSAnimNote.h"
@@ -33,17 +34,8 @@ extern "C" void operator_delete_sized(void* block, unsigned int size);  // 1415a
 struct MemoryManager;
 struct NiObject;
 extern "C" char vtbl_141a5c870[];
-extern "C" __declspec(thread) unsigned tls_memContext;
 #define F(T, o) (*(T*)(d + (o)))
 namespace {
-struct TagScope {
-    unsigned old;
-    TagScope(unsigned v) {
-        old = tls_memContext;
-        tls_memContext = v;
-    }
-    ~TagScope() { tls_memContext = old; }
-};
 struct Obj {
     char d[0x20];
     static void* operator new(size_t n) {
@@ -214,7 +206,7 @@ BSLookIKNote* BSLookIKNote::DeletingDtor(unsigned int deleteFlags /* src: GUESS 
 // static
 void* BSLookIKNote::CreateObject() {
     SKD_FN(140f8ba20);
-    TagScope g(0x3f);
+    AutoMemContext g(MC_GB_ANIMATION);
     return new Obj;
 }
 

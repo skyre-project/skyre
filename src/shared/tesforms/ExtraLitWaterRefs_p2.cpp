@@ -1,13 +1,14 @@
 // ExtraLitWaterRefs: the methods of the class, one per function of the original (docs/code-layout.md).
 // Layout: types/ExtraLitWaterRefs.h
 // Part 2: methods whose helper headers / declarations cannot share a translation unit with ExtraLitWaterRefs.cpp.
+#include "mem_context.h"
+#include "mem_context.h"
 #include "types/ExtraLitWaterRefs.h"
 #include "types/TESObjectREFR.h"
 #include "types/TESForm.h"
 #include "types/TESFile.h"
 #include "mem_tag_aligned_stl_free.h"
 #include "global_names.h"  // global names
-#include "tls_block.h"  // ModuleTlsBlock: typing view of the module TLS block
 #include "types/MemoryManager.h"
 #include <intrin.h>
 #include "skd_ints.h"
@@ -77,14 +78,6 @@ struct Struct_140184890_newNode {
 static_assert(sizeof(Struct_140184890_newNode) == 0x10, "Struct_140184890_newNode layout");
 }
 // Find-or-insert a value in a singly linked list rooted at list+0x10 under a TLS scope tag (0x61).
-namespace {
-struct TagScope_140184890 {
-    unsigned* slot;
-    unsigned old;
-    TagScope_140184890(unsigned* s, unsigned v) : slot(s), old(*s) { *s = v; }
-    ~TagScope_140184890() { *slot = old; }
-};
-}
 extern "C" unsigned int DAT_14369a278;
 struct MemoryManager;
 namespace {
@@ -113,7 +106,7 @@ struct ListNode {
 void ExtraLitWaterRefs::InitItem(TESForm* ctx /* src: GUESS (medium) */) {
     SKD_FN(140184240);
     Struct_140184240_self* self /* src: GUESS (high) */ = (Struct_140184240_self*)this;
-    TagScope tag(0x61);
+    AutoMemContext tag(MC_GAME_EXTRADATA);
     SNode* head = (SNode*)&self->refList;  // embedded list head {item, next}  // src: GUESS (high)
     TmpList tmp;  // src: GUESS (medium)
     {
@@ -187,9 +180,7 @@ void ExtraLitWaterRefs::InitItem(TESForm* ctx /* src: GUESS (medium) */) {
 unsigned long long* ExtraLitWaterRefs::AddReference(u64 key /* src: GUESS (medium) */) {
     SKD_FN(140184890);
     Struct_140184890_list* list /* src: GUESS (medium) */ = (Struct_140184890_list*)this;
-    ModuleTlsBlock** tls = (ModuleTlsBlock**)__readgsqword(0x58);  // src: GUESS (medium)
-    char* tlsBase = (char*)tls[(unsigned long long)g_tls_index];  // src: GUESS (medium)
-    TagScope_140184890 ts((unsigned*)(tlsBase + 0x768), 0x61);
+    AutoMemContext ts(MC_GAME_EXTRADATA);
     Struct_140184890_newNode* head = (Struct_140184890_newNode*)&list->refList;  // src: GUESS (high)
     unsigned long long* cur = (unsigned long long*)&list->refList;  // src: GUESS (medium)
     // list == -16 is a sentinel that skips the search and goes straight to insert.

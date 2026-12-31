@@ -1,4 +1,5 @@
 // name: BSScript__ObjectBindPolicy::ResolveBoundHandle  // src: GUESS (confidence: low) (takes spinlock at self+0x18, looks up key in self+0x20 table, copies result into scrap array)
+#include "mem_context.h"
 #include "types/BSScript__IVirtualMachine.h"
 #include "types/BSScript__IObjectHandlePolicy.h"
 #include "types/BSScript__ObjectBindPolicy.h"
@@ -48,7 +49,7 @@ struct TagScope {
 extern "C" unsigned int sub_141488420(BSScript__ObjectBindPolicy* self /* src: GUESS (high) */,
                                       void* key /* src: GUESS (low) */,
                                       ScrapArray* scrap /* src: GUESS (medium) */) {
-    TagScope tag((unsigned*)(((char**)__readgsqword(0x58))[g_tls_index] + 0x768));  // src: GUESS (low) (RAII restore of TLS slot)
+    TagScope tag(&tls_memContext);  // src: GUESS (low) (RAII restore of TLS slot)
     void* keyCopy = key;  // src: GUESS (low)
     Opaque_141488420_lockGuard* lockGuard;  // src: GUESS (low)
     long long callOut[10];  // src: GUESS (low)

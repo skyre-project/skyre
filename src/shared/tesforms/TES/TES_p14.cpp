@@ -1,5 +1,7 @@
 // TES: the methods of the class, one per function of the original (docs/code-layout.md).
 // Layout: types/TES.h
+#include "mem_context.h"
+#include "mem_context.h"
 #include "array_element.h"
 #include "types/BGSSaveLoadGame.h"
 #include "types/Struct_1401a0450.h"
@@ -190,21 +192,10 @@ struct Ctx {  // laid out as at [rsp+0x20]
 }
 // Opaque_1401b55b0_callbackArg: an object the code only passes on; src: SHAPE (class not known)
 struct Opaque_1401b55b0_callbackArg;
-extern "C" __declspec(thread) unsigned tls_memContext;
 extern "C" void* sub_1401b55b0(void** list, void* (*callback)(void*, void*), Opaque_1401b55b0_callbackArg* callbackArg);
 extern "C" void operator_delete_sized(__int64 aw1) noexcept;  // 1415a743c
 // 1415a743c
 namespace {
-
-struct TagScope {
-    unsigned old;
-    __forceinline TagScope(unsigned tag) : old(tls_memContext) {
-        tls_memContext = tag;
-    }
-    __forceinline ~TagScope() {
-        tls_memContext = old;
-    }
-};
 
 struct Item {
     char pad[0x10];
@@ -268,14 +259,6 @@ static_assert(sizeof(Struct_1401a9160_node) == 0x18, "Struct_1401a9160_node layo
 extern "C" long long NiSmartPointerRelease(void* slot /* src: GUESS (low) */);  // 140152030
 extern "C" void CRT_EHVectorDestructorIterator(void* ptr /* src: GUESS (low) */, unsigned long long size /* src: GUESS (low) */, unsigned long long count /* src: GUESS (low) */, void (*dtor)(void*) /* src: GUESS (low) */);  // 1415a7e5c
 extern "C" void operator_delete_array_sized(void* block, unsigned long long size);  // 1415a7f50
-namespace {
-struct TagScope_1401a9160 {
-    int* p;  // src: GUESS (medium)
-    int old;  // src: GUESS (medium)
-    TagScope_1401a9160(int* target /* src: GUESS (medium) */, int value /* src: GUESS (medium) */) : p(target), old(*target) { *target = value; }
-    ~TagScope_1401a9160() { *p = old; }
-};
-}
 // Recursive sum of 16-bit counts over a child-node array (a1+0x118, count at a1+0x122).
 // Opaque_1401aa050_subNode: an object the code only passes on; src: SHAPE (class not known)
 struct Opaque_1401aa050_subNode;
@@ -1102,7 +1085,7 @@ int TES::VisitCellsInRadius(Opaque_1401ac180_a2* visitor /* src: GUESS (low) */,
 // sub_1401a4900: clears the BSSimpleList of 16-byte items at +0x150 under TLS alloc tag 0x5A
 void TES::ClearSimpleListItems() {
     SKD_FN(1401a4900);
-    TagScope tag(0x5A);
+    AutoMemContext tag(MC_GAME_MISC);
     Node* head = (Node*)&this->deadCount;
     for (Node* p = head; p && p->item; p = p->next) {
         delete p->item;
@@ -1182,9 +1165,7 @@ void TES::PreloadInterior(TESForm* form /* src: GUESS (high) */) {
 long long TES::CleanupTemporaryParticleCache() {
     SKD_FN(1401a9160);
     TES* self = this;
-    ModuleTlsBlock** tls = (ModuleTlsBlock**)__readgsqword(0x58);  // src: GUESS (medium)
-    int* tagSlot = (int*)&tls[g_tls_index]->memContext;  // src: GUESS (medium)
-    TagScope_1401a9160 guard(tagSlot, 0x5F);  // src: GUESS (medium)
+    AutoMemContext guard(MC_GAME_EFFECTS);  // src: GUESS (medium)
     long long result = 0;  // src: GUESS (medium)
     Struct_1401a9160_node* node = (Struct_1401a9160_node*)self->systemEventAdapter.__vftable;  // src: GUESS (medium)
     void** nextNode = 0;  // src: GUESS (medium)

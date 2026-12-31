@@ -1,6 +1,7 @@
 // AnimationFileManagerSingleton: the methods of the class, one per function of the original (docs/code-layout.md).
 // Layout: types/AnimationFileManagerSingleton.h
 // Part 2: methods whose helper headers / declarations cannot share a translation unit with AnimationFileManagerSingleton.cpp.
+#include "mem_context.h"
 #include "types/AnimationFileManagerSingleton.h"
 #include <intrin.h>
 
@@ -16,7 +17,6 @@ extern "C" void BSTArrayBase_MoveItems(void*, void*, int, int, int, int);  // 14
 extern "C" unsigned int BSTArrayBase_AddUninitialized(void*, void*, unsigned int, unsigned int);  // 140ce0a20
 extern "C" unsigned int SiftDownHeapElement(void*, unsigned int);  // 140beb790
 extern "C" __declspec(dllimport) unsigned long __stdcall GetCurrentThreadId(void);
-extern "C" __declspec(thread) unsigned tls_memContext;
 namespace {
 struct Lock {
     volatile unsigned owner;
@@ -70,7 +70,7 @@ unsigned AnimationFileManagerSingleton::FlushPendingRequests() {
     SKD_FN(140be7b60);
     unsigned* slot = &tls_memContext;  // src: GUESS (medium) TLS alloc-tag slot
     unsigned oldTag = *slot;  // src: GUESS (medium) saved tag, restored on exit
-    *slot = 0x3a;
+    *slot = MC_HAVOK_BEHAVIOR;
     {
         Guard lk((Lock*)&this->lockA);  // src: GUESS (medium) RAII lock guard on lockA
         void*& pend = this->activeRequest;  // src: GUESS (medium) pending task pointer

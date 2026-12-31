@@ -1,5 +1,6 @@
 // NiPSysSpawnModifier: the methods of the class, one per function of the original (docs/code-layout.md).
 // Layout: types/NiPSysSpawnModifier.h
+#include "mem_context.h"
 #include "types/NiCloningProcess.h"
 #include "types/NiBinaryStream.h"
 #include "types/MemoryManager.h"
@@ -20,20 +21,9 @@ struct Struct_140fb9820_owner {
 };
 static_assert(sizeof(Struct_140fb9820_owner) == 0x160, "Struct_140fb9820_owner layout");
 }
-extern "C" __declspec(thread) unsigned tls_memContext;
 extern "C" char vtbl_141a66c20[];
 extern "C" NiPSysModifier* NiPSysModifier_ctor_a12b0(void** self);  // 140fa12b0
 namespace {
-// Tags allocations made while the clone is being built.
-struct TagScope {
-    unsigned old;
-    __forceinline TagScope(unsigned tag) : old(tls_memContext) {
-        tls_memContext = tag;
-    }
-    __forceinline ~TagScope() {
-        tls_memContext = old;
-    }
-};
 
 struct SpawnModifier {
     char pad[0x30];
@@ -75,17 +65,6 @@ extern "C" float DAT_141a24258;
 extern "C" void operator_delete_sized(void* block, unsigned int size);  // 1415a743c
 struct MemoryManager;
 // module TLS +0x768
-namespace {
-struct TagScope_140fb9670 {
-    unsigned old;
-    TagScope_140fb9670() {
-        old = tls_memContext;
-        tls_memContext = 0x42;
-    }
-    ~TagScope_140fb9670() { tls_memContext = old; }
-};
-}
-
 // sub_140fb90d0  name: NiPSysSpawnModifier::CreateClone  // src: COMMONLIB (slot 0x17 of vtbl_141a66c20 (RTTI NiPSysSpawnModifier) = NiObject::CreateClone in include/RE/N/NiObject.h)
 // locals: src: GUESS (confidence: high) (named from their use)
 // NiPSysSpawnModifier::CreateClone
@@ -93,7 +72,7 @@ NiObject* NiPSysSpawnModifier::CreateClone(void* aw3__p /* src: GUESS (low) */) 
     SKD_FN(140fb90d0);
     NiCloningProcess* cloneContext = (NiCloningProcess*)aw3__p;
     NiPSysSpawnModifier* self = this;
-    TagScope scope(0x42);  // src: GUESS (medium)
+    AutoMemContext scope(MC_GB_PARTICLES);  // src: GUESS (medium)
     SpawnModifier* clone = new SpawnModifier();  // src: GUESS (medium)
     self->CopyMembers((NiPSysModifier*)clone, cloneContext);  // src: GUESS (low)
     clone->f30 = self->numSpawnGenerations;
@@ -316,7 +295,7 @@ long long NiPSysSpawnModifier::CopyMembers_140fb9200(NiPSysSpawnModifier* pkDest
 // static
 unsigned short* NiPSysSpawnModifier::CreateObject() {
     SKD_FN(140fb9670);
-    TagScope_140fb9670 scope;  // src: GUESS (medium)
+    AutoMemContext scope(MC_GB_PARTICLES);  // src: GUESS (medium)
     NiPSysSpawnModifier* rawMem = (NiPSysSpawnModifier*)MemoryManager::Instance().Allocate(0x50, 0, false);  // src: GUESS (medium)
     NiPSysSpawnModifier* obj = rawMem;  // src: GUESS (medium)
     if (obj) {

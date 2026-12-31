@@ -3,7 +3,8 @@
 //   (0x75). Only runs if this+0x10 set. Resolves the target via sub_14053bdd0
 //   (handle registry DAT_1421a36e8); if a ref (form), sets its effect id (+0x100)
 //   from form flags; then forwards to sub_14070a780 with the saved tag. The -2 EH
-//   frame comes from the TagScope guard (module-TLS +0x768).
+//   frame comes from the AutoMemContext guard (module-TLS +0x768).
+#include "mem_context.h"
 #include "types/BGSStoryTeller.h"
 #include "types/TESForm.h"
 #include "types/TESTopic.h"
@@ -23,23 +24,11 @@ extern "C" unsigned char AIProcess_ProcessGreet_High(AIProcess*, Actor*, TESTopi
 extern "C" BGSStoryTeller* DAT_1421a36e8;
 extern "C" unsigned DAT_14219e55c;
 
-extern "C" __declspec(thread) unsigned tls_memContext;
-
-namespace {
-struct TagScope {
-    unsigned old;
-    __forceinline TagScope(unsigned v) {
-        old = tls_memContext;
-        tls_memContext = v;
-    }
-    __forceinline ~TagScope() { tls_memContext = old; }
-};
-}
 
 extern "C" unsigned char sub_1406f45c0(AIProcess* self, Actor* actor /* src: GUESS (medium) */, unsigned targetKey /* src: GUESS (low) */, unsigned targetFlags /* src: GUESS (low) */, TESForm* form /* src: GUESS (medium) */, Opaque_1406f45c0_ctx* ctx /* src: GUESS (low) */, unsigned char greetFlagFirst /* src: GUESS (low) */, unsigned char greetFlagSecond /* src: GUESS (low) */, unsigned char greetFlagThird /* src: GUESS (low) */, unsigned char greetFlagFourth /* src: GUESS (low) */) {  // src: GUESS (confidence: medium) (read off the code: form -> TESForm)
     unsigned char ret = 0;
     if (self->high != 0) {
-        TagScope guard(0x75);
+        AutoMemContext guard(MC_AI_DIALOGUE);
         TESTopicInfo* tgt = BGSStoryTeller_pInstance->GetRunningQuestTopicInfo(targetKey, targetFlags, actor, (Actor*)form, 0, (uint64_t)ctx);
         if (tgt != nullptr) {
             if (form != 0) {
@@ -53,7 +42,7 @@ extern "C" unsigned char sub_1406f45c0(AIProcess* self, Actor* actor /* src: GUE
                 }
                 actor->dialogueItemTarget = effectId;
             }
-            ret = AIProcess_ProcessGreet_High(self, actor, tgt->parentTopic, tgt, greetFlagFirst, greetFlagSecond, greetFlagThird, greetFlagFourth, guard.old, -2);
+            ret = AIProcess_ProcessGreet_High(self, actor, tgt->parentTopic, tgt, greetFlagFirst, greetFlagSecond, greetFlagThird, greetFlagFourth, guard.iOldMemContext, -2);
         }
     }
     return ret;

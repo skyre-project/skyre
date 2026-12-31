@@ -184,7 +184,7 @@ unsigned long long ExtraActivateRef::IsNotEqual_140183090(BSExtraData* rhs) {
 void ExtraActivateRef::Copy(long long* srcExtra /* src: GUESS (medium) */) {
     SKD_FN(140182e10);
     Struct_140182e10_dst* dst /* src: GUESS (medium) */ = (Struct_140182e10_dst*)this;
-    TagScope tag(0x61);
+    AutoMemContext tag(MC_GAME_EXTRADATA);
 
     int lhsType = ((long long (*)(long long*))(*(const ExtraActivateRef_vtbl**)dst)->GetType)((long long*)dst);  // src: GUESS (low)
     int rhsType = ((long long (*)(long long*))(*(const BSExtraData_vtbl**)srcExtra)->GetType)(srcExtra);  // src: GUESS (low)

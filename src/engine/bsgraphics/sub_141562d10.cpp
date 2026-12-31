@@ -1,5 +1,6 @@
 // name: BSGraphics_LookupAndForwardRecord  // src: GUESS (confidence: low) (sets a TLS tag, looks up a record by key, forwards its value to another function, restores the tag o)
 // sub_141562d10: sets TLS tag 0x1C, looks up a record via sub_14100fc10, and forwards its value to sub_1415634d0 (tag restored on exit). (src: GUESS (low))
+#include "mem_context.h"
 #include "types/Struct_141562af0.h"
 #include "types/BSIStream.h"
 #include <intrin.h>
@@ -24,7 +25,7 @@ struct TagRestore {
 extern "C" unsigned int* sub_141562d10(Struct_141562af0* unusedA1 /* src: GUESS (low) */, BSIStream* recordKey /* src: GUESS (medium) */, char* ctx /* src: GUESS (medium) */) {
     TagRestore tagGuard;  // src: GUESS (medium) restores previous TLS tag on scope exit
     // TLS slot for the per-thread tag at +0x768 of the thread-local block
-    tagGuard.slot = (unsigned*)(*(char**)((char*)__readgsqword(0x58) + (unsigned long long)g_tls_index * 8) + 0x768);
+    tagGuard.slot = &tls_memContext;
     tagGuard.old = *tagGuard.slot;
     *tagGuard.slot = 0x1C;
     unsigned int* record = BSGraphics_Renderer_CreateVertexShaderFromStream(BSGraphics_gRenderer, recordKey);  // src: GUESS (medium) lookup result

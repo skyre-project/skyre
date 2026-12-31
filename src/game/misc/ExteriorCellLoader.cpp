@@ -1,5 +1,7 @@
 // ExteriorCellLoader: the methods of the class, one per function of the original (docs/code-layout.md).
 // Layout: types/ExteriorCellLoader.h
+#include "mem_context.h"
+#include "mem_context.h"
 #include "polymorphic_object.h"
 #include "types/TESObjectCELL.h"
 #include "types/CellLoaderTask.h"
@@ -72,7 +74,6 @@ static_assert(sizeof(Struct_1402a1d90_node) == 0x18, "Struct_1402a1d90_node layo
 }
 typedef unsigned int u32;
 typedef unsigned long long u64;
-extern "C" __declspec(thread) unsigned tls_memContext;
 extern "C" __declspec(thread) char tls_saveLoad;
 extern "C" void BSReadWriteLock_LockForRead(void* lock);  // 140ce3250
 extern "C" void BSCRC32_CRC_4Bytes(void* out, u32 key);  // 140ce2570
@@ -90,14 +91,6 @@ extern "C" IOManager* DAT_14331f570;
 extern "C" volatile long DAT_14331f568;
 extern "C" char DAT_1417eeea8[];
 extern "C" char DAT_14181e368[];
-namespace {
-struct TagScope {
-    unsigned* p;
-    unsigned old;
-    TagScope() : p(&tls_memContext), old(*p) { *p = 0x6A; }
-    ~TagScope() { *p = old; }
-};
-}
 namespace {
 // Struct_1402a16c0_entries: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_1402a16c0_entries {
@@ -355,7 +348,7 @@ void ExteriorCellLoader::QueueCellLoad(TESWorldSpace* worldSpace /* src: GUESS (
             }
         }
         if (!found) {
-            TagScope tag;
+            AutoMemContext tag(MC_GAME_CELL);
             Struct_1402a1d90_taskMem* taskMem = (Struct_1402a1d90_taskMem*)MemoryManager_Allocate_0b9f0(0x40);  // src: GUESS (medium) -- raw allocation for the task
             CellLoaderTask* task = (CellLoaderTask*)taskMem;  // src: GUESS (medium) -- CellLoaderTask being queued
             CellLoaderTask* taskPtr = (CellLoaderTask*)taskMem;  // src: GUESS (low)
@@ -693,10 +686,7 @@ void ExteriorCellLoader::QueueCellLoad_1402a1b90(TESForm* cell /* src: GUESS (me
     if (!found) {
     LABEL_11: {
         // Temporarily set a TLS slot to 0x6A around the task allocation; restored at the end.
-        ModuleTlsBlock* tlsbase = (ModuleTlsBlock*)*(char**)((char*)__readgsqword(0x58) + (unsigned long long)g_tls_index * 8);  // src: GUESS (medium)
-        unsigned* tlsSlot = &tlsbase->memContext;  // src: GUESS (medium)
-        unsigned savedSlot = *tlsSlot;  // src: GUESS (low)
-        *tlsSlot = 0x6A;
+        AutoMemContext tag(MC_GAME_CELL);
         CellLoaderTask* task = (CellLoaderTask*)MemoryManager::Instance().Allocate(0x40, 0, 0);  // src: GUESS (medium)
         CellLoaderTask* taskRef = task;  // src: GUESS (medium)
         CellLoaderTask* taskOut = task;  // src: GUESS (low)
@@ -728,7 +718,6 @@ void ExteriorCellLoader::QueueCellLoad_1402a1b90(TESForm* cell /* src: GUESS (me
             if (_InterlockedExchangeAdd((volatile long*)&taskRef->refCount, -1) == 1)
                 ((PolymorphicObject*)taskRef)->DeletingDtor(1);
         }
-        *tlsSlot = savedSlot;
     }
     }
     BSReadWriteLock_UnlockForWrite(queue);

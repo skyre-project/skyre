@@ -1,6 +1,7 @@
 // BSTempEffectSimpleDecal: the methods of the class, one per function of the original (docs/code-layout.md).
 // Layout: types/BSTempEffectSimpleDecal.h
 // Part 2: methods whose helper headers / declarations cannot share a translation unit with BSTempEffectSimpleDecal.cpp.
+#include "mem_context.h"
 #include "types/MemoryManager.h"
 #include "types/NiRefObject.h"
 #include "types/ScrapHeap.h"
@@ -63,7 +64,6 @@ static_assert(sizeof(Struct_1404b10e0_vBase) == 0x10, "Struct_1404b10e0_vBase la
 typedef uint64_t u64;
 struct MemoryManager;
 struct ScrapHeap;
-extern "C" __declspec(thread) unsigned tls_memContext;
 extern "C" char DAT_14331c6a8[];
 extern "C" float DAT_14331c458[];
 extern "C" void NiMatrix3_TransformVertices(const float* m, const float* t, unsigned long long n, const float* src, float* dst);  // 140eded80
@@ -71,15 +71,6 @@ extern "C" char* NiPlane_ctor_f7470(char* a, char* b, float c);  // 140ef7470
 extern "C" void BSGraphics_GenerateTangentSpace(int triangleCount, const void* indices, unsigned vertexCount, long long a4, long long UV, long long a6, u64* a7, u64* a8);  // 1410196f0
 extern "C" void* BSTriShape_Create(int triangleCount, const void* indices, unsigned vertexCount, long long positions, long long firstTexCoords, long long secondTexCoords, long long normals, long long tangents, long long bitangents, long long colors, long long boneWeights, int* boneIndices, long long extra0, long long extra1, long long extra2);  // 141017bb0
 namespace {
-struct TagScope {
-    unsigned prev;
-    __forceinline TagScope(unsigned tag) : prev(tls_memContext) {
-        tls_memContext = tag;
-    }
-    __forceinline ~TagScope() {
-        tls_memContext = prev;
-    }
-};
 
 struct NiMatrix3 {
     float m[9];
@@ -101,7 +92,7 @@ extern "C" unsigned int ClipPolygonToPlane(void* plane, unsigned int count, void
 // sub_1404b10e0: projects decal bounds/geometry onto a target node, generates UVs/tangents, and builds the decal tri-shape
 bool BSTempEffectSimpleDecal::ProcessGeometry(NiAVObject* target /* src: GUESS (medium) */) {
     SKD_FN(1404b10e0);
-    TagScope tagScope(0x23);
+    AutoMemContext tagScope(MC_RENDER_DECAL);
 
     if (!target)
         goto fail;

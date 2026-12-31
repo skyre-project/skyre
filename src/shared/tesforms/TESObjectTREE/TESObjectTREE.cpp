@@ -1,5 +1,6 @@
 // TESObjectTREE: the methods of the class, one per function of the original (docs/code-layout.md).
 // Layout: types/TESObjectTREE.h
+#include "mem_context.h"
 #include "types/ActivateTextBuffer.h"
 #include "types/Struct_140288530.h"
 #include "types/TESObjectTREE.h"
@@ -33,17 +34,7 @@ extern "C" void TESFullName_LoadFullNameChunk(char* self, TESFile* rec);  // 140
 extern "C" void TESModel_LoadModelChunk(long long* self, TESFile* rec);  // 1401eade0
 extern "C" unsigned long long* MemoryManager_AutoScrapBuffer_ctor(unsigned long long* out, unsigned long long size, unsigned long long align);  // 140cddf40
 extern "C" void MemoryManager_AutoScrapBuffer_dtor(unsigned long long* pp);  // 140cddfd0
-extern "C" __declspec(thread) unsigned tls_memContext;
 namespace {
-struct TagScope {
-    unsigned old;
-    __forceinline TagScope(unsigned tag) : old(tls_memContext) {
-        tls_memContext = tag;
-    }
-    __forceinline ~TagScope() {
-        tls_memContext = old;
-    }
-};
 
 struct ScrapBuf {
     unsigned long long ptr;
@@ -117,7 +108,7 @@ bool TESObjectTREE::Load(TESFile* mod) {
     do {
         switch (subType) {
         case 0x44494445: {  // 'EDID'
-            TagScope scope(0x65);  // src: GUESS (low) scoped allocation tag
+            AutoMemContext scope(MC_GAME_FORMS);  // src: GUESS (low) scoped allocation tag
             ScrapBuf buf(mod->actualChunkSize, 8);  // src: GUESS (low) scratch buffer for the EDID string
             Opaque_140287f60_edid* edid = (Opaque_140287f60_edid*)buf.ptr;  // src: GUESS (medium) editor ID text
             mod->ReadData(edid, 0x200);

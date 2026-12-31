@@ -1,5 +1,7 @@
 // MessageBoxMenu: the methods of the class, one per function of the original (docs/code-layout.md).
 // Layout: types/MessageBoxMenu.h
+#include "mem_context.h"
+#include "mem_context.h"
 #include "polymorphic_object.h"
 #include "types/MessageBoxData.h"
 #include "types/UIMessage.h"
@@ -71,14 +73,6 @@ extern "C" unsigned int DAT_14369a278;
 extern "C" char DAT_1432583d8[];
 extern "C" unsigned char MessageBoxMenu_QueueMessage(long long self);  // 140962a90
 extern "C" char* MessageBoxData_ctor_63f40(char* self, const char** name, char* a3, char** sharedPtr, bool a5, int a6, int a7);  // 140963f40
-namespace {
-struct TagScope {
-    volatile int* slot;
-    int old;
-    TagScope(volatile int* s, int v) : slot(s), old(*s) { *s = v; }
-    ~TagScope() { *slot = old; }
-};
-}
 extern "C" void** GString_ctor_fc860(void** out, const char* str);  // 140cfc860
 extern "C" void MessageBoxMenu_buttonPress(void);  // 140962f50
 extern "C" void PlayMenuAcceptSound(void);  // 140991e00
@@ -137,13 +131,7 @@ extern "C" int MessageBox_CompareSortOrder(const void*, const void*);  // 140963
 extern "C" volatile long DAT_143258424;
 extern "C" long long DAT_143258410;
 extern "C" void* vtbl_1417e16e8[];
-extern "C" __declspec(thread) unsigned tls_memContext;
 namespace {
-struct TagScope_140962a90 {
-    unsigned old;
-    __forceinline TagScope_140962a90(unsigned v) { old = tls_memContext; tls_memContext = v; }
-    __forceinline ~TagScope_140962a90() { tls_memContext = old; }
-};
 __forceinline bool trylock() { return _InterlockedCompareExchange(&g_MessageBoxMenu_QueueMessage_int_2, 1, 0) == 0; }
 }
 namespace {
@@ -188,15 +176,6 @@ struct PtrGuard {
     }
 };
 }
-namespace {
-struct TagScope_140964260 {
-    unsigned old;
-    // Swap the TLS allocation tag for the duration of the menu construction.
-    TagScope_140964260() { old = tls_memContext; tls_memContext = 0x46; }
-    ~TagScope_140964260() { tls_memContext = old; }
-};
-}
-
 // sub_1409624b0  name: MessageBoxMenu::MessageBoxMenu  // src: LE_MAP (order: between 140960be0 and 140962e80, callees or strings agree)
 // sub_1409624b0: MessageBoxMenu constructor (base ctor, vtable, manager register, flags, global store)
 MessageBoxMenu* MessageBoxMenu::Construct() {
@@ -224,8 +203,7 @@ MessageBoxMenu* MessageBoxMenu::Construct() {
 unsigned char MessageBoxMenu::Create(Opaque_140962940_buttons* buttons /* src: GUESS (low) */, bool allowCancel /* src: GUESS (low) */, unsigned int messageType /* src: GUESS (medium) */, int flags /* src: GUESS (low) */, char* extra /* src: GUESS (low) */) {
     SKD_FN(140962940);
     const char** text /* src: GUESS (low) */ = (const char**)this;
-    char* tls = ((char**)__readgsqword(0x58))[g_tls_index];  // src: GUESS (medium)  // per-thread slot; tag is stored at +0x768
-    TagScope scope((volatile int*)(tls + 0x768), 0x46);
+    AutoMemContext scope(MC_UI_SYSTEM);
     unsigned char result = 0;  // src: GUESS (high)
     if (!g_tes->runningCellTests
         && !g_tes->runningCellTests2
@@ -370,7 +348,7 @@ IMenu* MessageBoxMenu::DeletingDtor(unsigned int flags /* src: GUESS (medium) */
 //   / sub_1401b47f0). Returns 1 on success. -2 EH frame.
 unsigned char MessageBoxMenu::QueueMessage() {
     SKD_FN(140962a90);
-    TagScope_140962a90 guard(0x46);
+    AutoMemContext guard(MC_UI_SYSTEM);
     if (this == nullptr)
         return 0;
     unsigned flags = ((Struct_140962a90_a0*)this)->warningType;  // src: GUESS (medium)
@@ -528,7 +506,7 @@ void MessageBoxMenu::buttonPress(FxDelegateArgs* self /* src: GUESS (low) */) {
 // static
 IMenu* MessageBoxMenu::Create_140964260() {
     SKD_FN(140964260);
-    TagScope_140964260 scope;
+    AutoMemContext scope(MC_UI_SYSTEM);
     IMenu* result = 0;  // src: GUESS (medium)
     GMemoryHeap* menuMgr = GMemory_pGlobalHeap;  // src: GUESS (medium)
     // Allocate 0x38 bytes through the manager's vtable allocator slot (+0x50).

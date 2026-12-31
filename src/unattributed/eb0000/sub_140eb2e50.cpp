@@ -1,5 +1,7 @@
 // name: Initialize  // src: GUESS (confidence: low) (scoped TLS tag set to 8, registers two callbacks, sets a global flag, returns owner; owning class un)
 // sub_140eb2e50: TLS-tag scoped init; sets tag word to 8, runs registrations, restores tag, returns a1.
+#include "mem_context.h"
+#include "mem_context.h"
 #include <intrin.h>
 #include "global_names.h"  // global names
 
@@ -29,20 +31,11 @@ extern "C" unsigned int DAT_14369a278;
 extern "C" char* DAT_1433016a0;
 extern "C" char DAT_1433016a8;
 
-namespace {
-struct TagScope {
-    int* p;
-    int old;
-    TagScope(int* q, int v) : p(q), old(*q) { *q = v; }
-    ~TagScope() { *p = old; }
-};
-}
-
 // Scoped TLS tag set to 8 around the registrations; returns the owner object.
 extern "C" char* sub_140eb2e50(Struct_140eb2e50_owner* owner /* src: GUESS (low) */, Opaque_140eb2e50_reserved2* reserved2 /* src: GUESS (low) */, Opaque_140eb2e50_reserved3* reserved3 /* src: GUESS (low) */, char flag /* src: GUESS (low) */) {
     BSTArrayHeapAllocator_ctor(owner);  // src: GUESS (low)
     BSTArrayBase_ctor(&owner->count);  // src: GUESS (low)
-    TagScope tag((int*)(((char**)__readgsqword(0x58))[g_tls_index] + 0x768), 8);  // src: GUESS (medium)
+    AutoMemContext tag(MC_FILE_SYSTEM);  // src: GUESS (medium)
     char* cur = FileFinder_pFinder;  // src: GUESS (medium)
     if (!cur)
         cur = (char*)owner;

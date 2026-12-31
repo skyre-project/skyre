@@ -2,6 +2,7 @@
 // sub_140a5e980: register the papyrus Package natives GetOwningQuest (returns TESQuest*, type id 0x4D) and
 // GetTemplate (returns TESPackage const*) with the VM (vm -> VM): each is a 0x58-byte NativeFunction0 object
 // allocated under tag 0x19 and registered via VM vfunc +0xC0.  Returns the saved outer tag (retail eax).
+#include "mem_context.h"
 #include "types/NativeFunction0.h"
 #include "types/BSScript__IVirtualMachine.h"
 #include "types/MemoryManager.h"
@@ -12,7 +13,6 @@
 // Opaque_140a5e930_arg2: an object the code only passes on; src: SHAPE (class not known)
 struct Opaque_140a5e930_arg2;
 
-extern "C" __declspec(thread) unsigned tls_memContext;
 extern "C" char vtbl_1419b01e0[];  // NativeFunction0<TESPackage,TESQuest*>
 extern "C" char vtbl_1419b02a0[];  // NativeFunction0<TESPackage,TESPackage const*>
 #include <stdint.h>
@@ -60,7 +60,7 @@ struct NF {
         ((NativeFunction0*)d)->stub = (void*)sub_140a5f3b0;
         TagScope s;  // src: GUESS (medium)
         s.old = tls_memContext;
-        tls_memContext = 0x14;
+        tls_memContext = MC_VM_SYSTEM;
         unsigned long long t;  // src: GUESS (medium)
         {
             TypeRef r;  // src: GUESS (medium)
@@ -89,10 +89,8 @@ struct NF {
         BSScript_NF_util_NativeFunctionBase_ctor(this, "GetTemplate", "Package", 0, 0);
         *(const void**)d = vtbl_1419b02a0;
         ((NativeFunction0*)d)->stub = (void*)Papyrus_Package_GetTemplate;
-        unsigned old = tls_memContext;  // src: GUESS (medium)
-        tls_memContext = 0x14;
+        AutoMemContext tag(MC_VM_SYSTEM);
         *(long long*)((NativeFunction0*)d)->_retType = *BSScript_TypeTraits_TESPackage_QTypeInfo(buf, (BSScript__IVirtualMachine*)*vm);
-        tls_memContext = old;
     }
 };
 }
@@ -103,7 +101,7 @@ typedef void (*RegFn)(void*, void*);
 extern "C" unsigned sub_140a5e980(unsigned long long* vm /* src: GUESS (medium) */) {
     TagScope outer;  // src: GUESS (medium)
     outer.old = tls_memContext;
-    tls_memContext = 0x19;
+    tls_memContext = MC_VM_GAME;
     NF* f = new NF(vm);  // src: GUESS (medium)
     REG(f);
     f = new NF(vm, 0);

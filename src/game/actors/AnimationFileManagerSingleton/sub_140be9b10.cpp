@@ -157,7 +157,7 @@ static __forceinline char* Find(u32* id) {
 }
 
 extern "C" bool sub_140be9b10(Struct_140be9b10* self) {
-    TagScopeP tag(0x3a);
+    AutoMemContext tag(MC_HAVOK_BEHAVIOR);
     bool done = true;  // src: GUESS (medium) becomes false if any id stays unresolved
     u32 had = self->unk30;  // src: GUESS (medium) entry count before this pass
     EntryPtr cur;

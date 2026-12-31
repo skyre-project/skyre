@@ -1,6 +1,7 @@
 // TESDataHandler: the methods of the class, one per function of the original (docs/code-layout.md).
 // Layout: types/TESDataHandler.h
 // Part 2: methods whose helper headers / declarations cannot share a translation unit with TESDataHandler.cpp.
+#include "mem_context.h"
 #include "polymorphic_object.h"
 #include "types/TESQuest.h"
 #include "types/TESObjectLIGH.h"
@@ -175,7 +176,6 @@ static_assert(sizeof(Struct_1401be1b0_ext) == 0x8, "Struct_1401be1b0_ext layout"
 typedef uint64_t u64;
 struct PtrArray16;
 struct IAllocatorFunctor;
-extern "C" __declspec(thread) unsigned tls_memContext;
 extern "C" TES* DAT_1432303b8;
 extern "C" char vtbl_1417e16e8[];
 extern "C" char desc_1420db9f8[];
@@ -197,11 +197,6 @@ extern "C" char TESObjectREFR_MustRefPersist(TESObjectREFR* a1, char b);  // 140
 extern "C" unsigned BSTArrayBase_AddUninitialized(unsigned* size, IAllocatorFunctor* alloc, unsigned cap, unsigned arg);  // 140ce0a20
 extern "C" bool BSTArrayBase_InsertUninitialized(unsigned* count, void** alloc, char* data, unsigned cap, unsigned index, int elem);  // 140ce0ab0
 namespace {
-struct TagScope {
-    unsigned old;
-    __forceinline TagScope(unsigned tag) : old(tls_memContext) { tls_memContext = tag; }
-    __forceinline ~TagScope() { tls_memContext = old; }
-};
 
 struct HeapFunctor {
     void* vtbl;
@@ -436,7 +431,7 @@ extern "C" void sub_1401cfed0(char* a);
 namespace {
 struct TagScope_1401c21e0 {
     int old;
-    TagScope_1401c21e0() : old(tls_memContext) { tls_memContext = 0x64; }
+    TagScope_1401c21e0() : old(tls_memContext) { tls_memContext = MC_GAME_MASTERFILE; }
     ~TagScope_1401c21e0() { tls_memContext = old; }
 };
 }
@@ -574,16 +569,6 @@ static_assert(sizeof(Struct_1401beaf0_node) == 0x10, "Struct_1401beaf0_node layo
 extern "C" bool TESFile_GetChecked(TESFile* entry /* src: GUESS (medium) */);  // 1401ce510
 // module TLS +0x768
 namespace {
-struct TagScope_1401beaf0 {
-    unsigned old;
-    TagScope_1401beaf0(unsigned v) {
-        old = tls_memContext;
-        tls_memContext = v;
-    }
-    ~TagScope_1401beaf0() { tls_memContext = old; }
-};
-}
-namespace {
 // Struct_1401c2b70_self: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_1401c2b70_self {
     unsigned char _pad_0[0xDB8];
@@ -595,13 +580,6 @@ static_assert(sizeof(Struct_1401c2b70_self) == 0xDC0, "Struct_1401c2b70_self lay
 struct Opaque_1401c2b70_subObj;
 extern "C" void* InventoryChanges_ClearAllChangeItems(void* p);  // 14023dfb0
 // module TLS +0x768
-namespace {
-struct TagScope_1401c2b70 {
-    unsigned old;
-    TagScope_1401c2b70() : old(tls_memContext) { tls_memContext = 0x62; }
-    ~TagScope_1401c2b70() { tls_memContext = old; }
-};
-}
 struct TESDataHandler;
 namespace {
 struct Stream {
@@ -1313,7 +1291,7 @@ struct Functor {
 // sub_1401b6a70 -- register a form with the manager by form type
 char TESDataHandler::AddFormToDataHandler(BGSExplosion* form /* src: GUESS (high) */) {
     SKD_FN(1401b6a70);
-    TagScope outer(0x65);
+    AutoMemContext outer(MC_GAME_FORMS);
     if (form == 0) return 0;
 
     unsigned char type = form->formType;
@@ -1343,7 +1321,7 @@ char TESDataHandler::AddFormToDataHandler(BGSExplosion* form /* src: GUESS (high
         break;
     }
     case 0x3c: {
-        TagScope inner(0x6a);
+        AutoMemContext inner(MC_GAME_CELL);
         if ((*(unsigned char*)&static_cast<TESModel&>(*form) & 1) != 0) {
             BGSExplosion* item = form;  // src: GUESS (medium)
             PtrArray16_StoreSlot((PtrArray16*)&this->interiorCells, this->interiorCells.freeIdx, (unsigned long long*)&item);
@@ -1384,7 +1362,7 @@ char TESDataHandler::AddFormToDataHandler(BGSExplosion* form /* src: GUESS (high
         break;
     }
     case 0x47: {
-        TagScope inner(0x6a);
+        AutoMemContext inner(MC_GAME_CELL);
         s64* list = (s64*)&this->formArrays[71].data;  // src: GUESS (medium)
         long long end = (this->formArrays[71].size == 0) ? 0 : *list;
         unsigned long long idx = (unsigned long long)(end - *list) >> 3;  // src: GUESS (medium)
@@ -1398,7 +1376,7 @@ char TESDataHandler::AddFormToDataHandler(BGSExplosion* form /* src: GUESS (high
         break;
     case 0x5e: {
         {
-            TagScope inner(0x65);
+            AutoMemContext inner(MC_GAME_FORMS);
             unsigned formIdx = *(unsigned*)&static_cast<TESEnchantableForm&>(*form);  // src: GUESS (medium)
             void* cur;
             if (((formIdx < this->addonNodes.freeIdx &&
@@ -2306,8 +2284,7 @@ void TESDataHandler::EnumReferencesCloseToRef(TESObjectREFR* self /* src: GUESS 
 void TESDataHandler::RemoveAddonNode(BGSAddonNode* node) {
     SKD_FN(1401baad0);
     if (!node) return;
-    unsigned savedAllocTag = tls_memContext;
-    tls_memContext = 0x65;
+    AutoMemContext tag(MC_GAME_FORMS);
     auto& nodes = this->addonNodes;
     unsigned index = node->index;
     if (index < nodes.freeIdx) {
@@ -2317,7 +2294,6 @@ void TESDataHandler::RemoveAddonNode(BGSAddonNode* node) {
         // removing the last used slot gives it back
         if (index == (unsigned short)(nodes.freeIdx - 1)) --nodes.freeIdx;
     }
-    tls_memContext = savedAllocTag;
 }
 
 // sub_1401bb040  name: TESDataHandler::GetTotalFormCount  // src: GUESS (confidence: low) (TESDataHandler member, pre-release file path, sums per-entry callee results over formArrays[71])
@@ -2601,7 +2577,7 @@ void* TESDataHandler::CreateThreadSafeFiles() {
     SKD_FN(1401beaf0);
     Struct_1401beaf0_self* self /* src: GUESS (medium) */ = (Struct_1401beaf0_self*)this;
     // Tag scope restored on return via destructor.
-    TagScope_1401beaf0 guard(0x64);
+    AutoMemContext guard(MC_GAME_MASTERFILE);
     Struct_1401beaf0_node* node;  // src: GUESS (medium) list cursor; node[0] = entry, node[1] = next
     for (node = (Struct_1401beaf0_node*)&self->listFiles; node; node = (Struct_1401beaf0_node*)node->next) {
         if (!node->next && !node->file)
@@ -2618,7 +2594,7 @@ void* TESDataHandler::CreateThreadSafeFiles() {
 void* TESDataHandler::GetTaggedSubObjectHeap() {
     SKD_FN(1401c2b70);
     BarterMenu* self /* src: GUESS (medium) */ = (BarterMenu*)this;
-    TagScope_1401c2b70 t;
+    AutoMemContext t(MC_GAME_INVENTORY);
     void* tlsBase = (void*)__readgsqword(0x58);  // src: GUESS (medium)
     Opaque_1401c2b70_subObj* subObj = (Opaque_1401c2b70_subObj*)((Struct_1401c2b70_self*)self)->inventoryChanges;  // src: GUESS (low)
     if (subObj)

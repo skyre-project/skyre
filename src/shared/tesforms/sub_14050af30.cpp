@@ -1,5 +1,7 @@
 // name: AddRecordToGlobalArray  // src: GUESS (confidence: low) (appends 0x28-byte record to global BSTArray via ReserveSlot, addrefs payload at +8, then cleans up l)
 // sub_14050af30: TLS-tagged append of a 0x28-byte refcounted record to global array, then cleanup of last element.
+#include "mem_context.h"
+#include "mem_context.h"
 #include <windows.h>
 #include <intrin.h>
 #include <stddef.h>
@@ -49,22 +51,10 @@ struct Functor {
     void** data;
 };
 
-struct TagScope {
-    unsigned* slot;
-    unsigned old;
-    explicit TagScope(unsigned v) {
-        char* tls = *(char**)((char*)__readgsqword(0x58) + (size_t)g_tls_index * 8);  // src: GUESS (medium) per-thread base of tag slot
-        slot = (unsigned*)(tls + 0x768);
-        old = *slot;
-        *slot = v;
-    }
-    ~TagScope() { *slot = old; }
-};
-
 }  // namespace
 
 extern "C" long long sub_14050af30(Rec* src /* src: GUESS (high) */) {
-    TagScope tag(0x57);  // src: GUESS (medium) RAII guard that sets and restores the TLS tag
+    AutoMemContext tag(MC_LOD_TREE);  // src: GUESS (medium) RAII guard that sets and restores the TLS tag
     Functor f;  // src: GUESS (medium) allocator functor passed to ReserveSlot
     f.vt = BSTArrayAllocatorFunctor_BSTArrayHeapAllocator_vftable;
     f.data = &BSTArray_BGSDistantTreeBlock_TreeTypes;

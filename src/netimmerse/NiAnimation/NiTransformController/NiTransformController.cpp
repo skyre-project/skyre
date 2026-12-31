@@ -1,5 +1,7 @@
 // NiTransformController: the methods of the class, one per function of the original (docs/code-layout.md).
 // Layout: types/NiTransformController.h
+#include "mem_context.h"
+#include "mem_context.h"
 #include "types/NiAVObject.h"
 #include "types/NiBlendAccumTransformInterpolator.h"
 #include "types/MemoryManager.h"
@@ -113,8 +115,8 @@ extern "C" void NiSingleInterpController_CopyMembers(NiSingleInterpController* s
 namespace {
 // Restores the TLS tag word when the scope exits.
 struct TagRestore {
-    unsigned int* p;
-    unsigned int v;
+    unsigned* p;
+    unsigned v;
     __forceinline ~TagRestore() {
         *p = v;
     }
@@ -166,9 +168,9 @@ struct TagScope {
 NiTransformController* NiTransformController::CreateAndAttach(void* kCloning /* name src: FO4_PDB */) {
     SKD_FN(140f69540);
     // Per-thread tag word is set for the duration of the allocation.
-    unsigned int* tagSlot = (unsigned int*)(*(char**)((char*)__readgsqword(0x58) + (unsigned long long)g_tls_index * 8) + 0x768);  // src: GUESS (medium)
+    unsigned int* tagSlot = &tls_memContext;  // src: GUESS (medium)
     unsigned int savedTag = *tagSlot;  // src: GUESS (high)
-    *tagSlot = 0x3F;
+    *tagSlot = MC_GB_ANIMATION;
     TagRestore restore = {tagSlot, savedTag};  // src: GUESS (low)
     NiTransformController* result;  // src: GUESS (medium)
     NiSingleInterpController* mem = (NiSingleInterpController*)MemoryManager::Instance().Allocate(0x50, 0, false);  // src: GUESS (medium)

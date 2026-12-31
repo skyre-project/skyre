@@ -1,5 +1,6 @@
 // BSShaderProperty__RenderPassArray: the methods of the class, one per function of the original (docs/code-layout.md).
 // Layout: types/BSShaderProperty__RenderPassArray.h
+#include "mem_context.h"
 #include "types/BSShaderProperty__RenderPassArray.h"
 #include "types/BSRenderPass.h"
 #include "skd_ints.h"
@@ -27,15 +28,7 @@ struct Struct_1414e78e0_tail {
 };
 static_assert(sizeof(Struct_1414e78e0_tail) == 0x30, "Struct_1414e78e0_tail layout");
 }
-extern "C" __declspec(thread) unsigned tls_memContext;
 // 141555420
-namespace {
-struct TagScope {
-    unsigned saved;
-    TagScope() : saved(tls_memContext) { tls_memContext = 0x1e; }
-    ~TagScope() { tls_memContext = saved; }
-};
-}
 struct BSGeometry;
 struct BSShader;
 struct BSShaderProperty;
@@ -119,7 +112,7 @@ unsigned long long BSShaderProperty__RenderPassArray::ClearAfter(BSRenderPass* n
 BSRenderPass* BSShaderProperty__RenderPassArray::Add(BSShader* renderArg2 /* src: GUESS (low) */, BSShaderProperty* renderArg3 /* src: GUESS (low) */, BSGeometry* renderArg4 /* src: GUESS (low) */, int renderArg5 /* src: GUESS (low) */, char renderArg6 /* src: GUESS (low) */, s64 extraArg0 /* src: GUESS (medium) */, s64 extraArg1 /* src: GUESS (medium) */, s64 extraArg2 /* src: GUESS (medium) */, s64 extraArg3 /* src: GUESS (medium) */) {
     SKD_FN(1414e78e0);
     s64* chainHead /* src: GUESS (medium) */ = (s64*)this;
-    TagScope tag;  // src: GUESS (high) - RAII restore of the alloc tag
+    AutoMemContext tag(MC_RENDER_PROPERTY);  // src: GUESS (high) - RAII restore of the alloc tag
     long long extra[4];  // src: GUESS (high) - packed copy of the four trailing args
     extra[0] = extraArg0;
     extra[1] = extraArg1;

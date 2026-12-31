@@ -1,5 +1,6 @@
 // name: CloneNodeChain  // src: GUESS (confidence: low) (walks srcChain, allocates a 0x48 node per element, links via +0x40 into head)
-#include "tls_block.h"  // ModuleTlsBlock: typing view of the module TLS block
+#include "mem_context.h"
+#include "mem_context.h"
 #include "types/Struct_1403f3300.h"
 #include "types/MemoryManager.h"
 #include "types/Struct_1403ec8a0.h"
@@ -50,11 +51,10 @@ extern "C" void* sub_1403f1080(Struct_1403f3300** head /* src: GUESS (medium) */
     Struct_1403f1080_ret* ret = 0;  // src: GUESS (low) last value returned by sub_1403ec920
     Struct_1403ec8a0* prevNode = 0;  // src: GUESS (medium) node linked in the previous iteration
     if (srcChain) {
-        ModuleTlsBlock* tlsBlock = (ModuleTlsBlock*)*(char**)(__readgsqword(0x58) + (unsigned long long)g_tls_index * 8);  // src: GUESS (medium) per-thread block
-        int* tlsFlag = (int*)&tlsBlock->memContext;  // src: GUESS (medium) guard flag set around allocation
+        unsigned* tlsFlag = &tls_memContext;  // src: GUESS (medium) guard flag set around allocation
         int savedFlag = *tlsFlag;  // src: GUESS (medium) restored after each iteration
         do {
-            *tlsFlag = 0x5A;
+            *tlsFlag = MC_GAME_MISC;
             Struct_1403ec8a0* allocated = (Struct_1403ec8a0*)MemoryManager::Instance().Allocate(0x48, 0, false);  // src: GUESS (medium) allocation of a 0x48-byte node
             Struct_1403ec8a0* newNode;  // src: GUESS (medium) freshly built node
             if (allocated)

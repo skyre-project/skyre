@@ -1,5 +1,6 @@
 // FavoritesHandler: the methods of the class, one per function of the original (docs/code-layout.md).
 // Layout: types/FavoritesHandler.h
+#include "mem_context.h"
 #include "types/NiRefObject.h"
 #include "ref_release.h"
 #include "types/Struct_1407b4e80.h"
@@ -83,7 +84,6 @@ static_assert(sizeof(Struct_140961190_refKey2) == 0x8, "Struct_140961190_refKey2
 }
 extern "C" void operator_delete_sized(void* block, unsigned int size);  // 1415a743c
 extern "C" char DAT_1418f02e0[];
-extern "C" __declspec(thread) unsigned tls_memContext;
 extern "C" char* DAT_14219e5c0;
 extern "C" UIMessageQueue* DAT_1421a05c0;
 extern "C" InterfaceStrings* DAT_1421a05c8;  // class: InterfaceStrings (src: COMMONLIB InterfaceStrings::Singleton; layout checked against the original constructor)
@@ -100,16 +100,6 @@ struct Struct_141169d20;
 extern "C" void FavoritesMenu_UseHotkeyItem(unsigned int a1, void* a2);  // 14092d0d0
 extern "C" bool UI_GetMenuOpen_69530(char* self, Struct_141169d20* lookupKey);  // 141169530
 namespace {
-
-struct TagScope {
-    unsigned old;
-    __forceinline TagScope(unsigned tag) : old(tls_memContext) {
-        tls_memContext = tag;
-    }
-    __forceinline ~TagScope() {
-        tls_memContext = old;
-    }
-};
 
 struct RefGuard {
     char* p;
@@ -129,16 +119,6 @@ struct RefGuard {
 }
 extern "C" void Menu_SendUserEvent(void* a1, unsigned char flag);  // 14098e7b0
 namespace {
-struct AllocTag {
-    unsigned* slot;
-    unsigned saved;
-    __forceinline AllocTag(unsigned tag) {
-        slot = &tls_memContext;
-        saved = *slot;
-        *slot = tag;
-    }
-    __forceinline ~AllocTag() { *slot = saved; }
-};
 
 struct RefPtr {
     char* p;
@@ -173,7 +153,7 @@ bool FavoritesHandler::TryProcessActivation(ButtonEvent* request__p /* src: GUES
     ButtonEvent* request = request__p;
     SKD_FN(140961190);
     (void)((void*)this);
-    TagScope tagScope(0x46);  // src: GUESS (medium)
+    AutoMemContext tagScope(MC_UI_SYSTEM);  // src: GUESS (medium)
 
     Opaque_140961190_refKey* refKey = (Opaque_140961190_refKey*)request->QUserEvent();  // src: GUESS (low)
     unsigned char stateCode = GetUserEventIndex(refKey);  // src: GUESS (low)
@@ -242,7 +222,7 @@ bool FavoritesHandler::TryProcessActivation(ButtonEvent* request__p /* src: GUES
 // sub_14098e7b0. Runs under alloc tag 0x46.
 unsigned long long FavoritesHandler::ProcessKinect(Opaque_140961410_buttonEvent* buttonEvent /* src: GUESS (medium) */) {
     SKD_FN(140961410);
-    AllocTag tag(0x46);  // src: GUESS (medium)
+    AutoMemContext tag(MC_UI_SYSTEM);  // src: GUESS (medium)
     PlayerCharacter* player = g_pPlayer;  // src: GUESS (high)
     bool sitting = (((player->actorState1.lifeState & 0x1E00000) - 0x200000) & 0xFFDFFFFF) == 0;  // src: GUESS (medium)
     unsigned handle;  // src: GUESS (low)

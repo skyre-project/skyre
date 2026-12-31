@@ -1,5 +1,6 @@
 // INIPrefSettingCollection: the methods of the class, one per function of the original (docs/code-layout.md).
 // Layout: types/INIPrefSettingCollection.h
+#include "mem_context.h"
 #include "types/INIPrefSettingCollection.h"
 #include "types/BSWin32SystemUtility.h"
 #include "types/BSSystemUtility.h"
@@ -17,16 +18,7 @@ struct Node {
     Node* next;
 };
 }
-extern "C" __declspec(thread) unsigned tls_memContext;
 namespace {
-struct TagScope {
-    unsigned old;
-    __forceinline TagScope(unsigned v) {
-        old = tls_memContext;
-        tls_memContext = v;
-    }
-    __forceinline ~TagScope() { tls_memContext = old; }
-};
 struct Node_140cede70 {
     void* item;
     Node_140cede70* next;
@@ -74,7 +66,7 @@ void INIPrefSettingCollection::ReadAllSettings() {
     SKD_FN(140cede70);
     INIPrefSettingCollection* self = this;
     {
-        TagScope tag(0x66);
+        AutoMemContext tag(MC_GAME_SETTINGS);
         if (self->handle) {
             Node_140cede70* n = (Node_140cede70*)&self->settings;
             if (n) {

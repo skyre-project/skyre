@@ -1,5 +1,7 @@
 // name: `anonymous namespace'::RevertUIFromBadSave  // src: LE_MAP (?RevertUIFromBadSave@?A0x1d92bf12@@YAXXZ, matched by call graph: the one unmatched caller of a matched callee)
 // sub_140627b20: TLS-tagged dispatch (sets tag 0x46 around a conditional call into sub_1401b47f0 / sub_1409a77c0).
+#include "mem_context.h"
+#include "mem_context.h"
 #include "types/UIMessageQueue.h"
 #include "types/IUIMessageData.h"
 #include <windows.h>
@@ -36,21 +38,8 @@ extern "C" void* BSFixedString_assign_b11e0(void* self, void* other);  // 140eb1
 extern "C" bool UI_GetMenuOpen_69530(void* self, void* p2);  // 141169530
 extern "C" void Journal_SystemTab_BackOutFromLoadGame();  // 1409a77c0
 
-namespace {
-struct TagScope {  // src: GUESS (low)
-    unsigned* slot;  // src: GUESS (low)
-    unsigned old;  // src: GUESS (low)
-    TagScope()
-        : slot((unsigned*)(((char**)__readgsqword(0x58))[g_tls_index] + 0x768)),
-          old(*slot) {
-        *slot = 0x46;
-    }
-    ~TagScope() { *slot = old; }
-};
-}
-
 extern "C" long long sub_140627b20() {
-    TagScope tag;  // src: GUESS (low)
+    AutoMemContext tag(MC_UI_SYSTEM);  // src: GUESS (low)
     if (UI_GetMenuOpen_69530(UI_pInstance, &g_pInterfaceStrings->journalMenu)) {
         Journal_SystemTab_BackOutFromLoadGame();
         return 0;

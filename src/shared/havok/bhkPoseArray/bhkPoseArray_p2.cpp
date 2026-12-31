@@ -1,6 +1,7 @@
 // bhkPoseArray: the methods of the class, one per function of the original (docs/code-layout.md).
 // Layout: types/bhkPoseArray.h
 // Part 2: methods whose helper headers / declarations cannot share a translation unit with bhkPoseArray.cpp.
+#include "mem_context.h"
 #include "types/MemoryManager.h"
 #include "skd_ints.h"
 #include <intrin.h>
@@ -37,7 +38,6 @@ struct Struct_1410c2fa0_elem {
 };
 static_assert(sizeof(Struct_1410c2fa0_elem) == 0x18, "Struct_1410c2fa0_elem layout");
 }
-extern "C" __declspec(thread) unsigned tls_memContext;
 extern "C" char vtbl_141a91df8[];
 extern "C" char vtbl_1417fffb8[];
 extern "C" volatile long DAT_14331c620;
@@ -57,18 +57,6 @@ struct Base {
     }
 };
 
-struct TagScope {
-    unsigned* slot;
-    unsigned old;
-    __forceinline TagScope(unsigned tag) {
-        slot = &tls_memContext;
-        old = *slot;
-        *slot = tag;
-    }
-    __forceinline ~TagScope() {
-        *slot = old;
-    }
-};
 }
 
 // sub_1410c2fa0  name: bhkPoseArray::~bhkPoseArray  // src: GUESS (confidence: high) (resets vtable first, frees bone name block and pose entries, then runs base-class dtor decrementing )
@@ -78,7 +66,7 @@ void bhkPoseArray::Destruct() {
     (*(void**)this) = vtbl_141a91df8;
     Base* b = (Base*)this;  // src: GUESS (medium)
     {
-        TagScope tag(0x36);  // src: GUESS (medium)
+        AutoMemContext tag(MC_HAVOK_CONTROLLER);  // src: GUESS (medium)
         char* names = (char*)this->boneNameA;  // src: GUESS (medium)
         if (names) {
             uint64_t* hdr = (uint64_t*)(names - 8);  // src: GUESS (medium)

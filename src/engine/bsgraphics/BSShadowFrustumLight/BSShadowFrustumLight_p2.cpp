@@ -1,6 +1,7 @@
 // BSShadowFrustumLight: the methods of the class, one per function of the original (docs/code-layout.md).
 // Layout: types/BSShadowFrustumLight.h
 // Part 2: methods whose helper headers / declarations cannot share a translation unit with BSShadowFrustumLight.cpp.
+#include "mem_context.h"
 #include "types/NiRefObject.h"
 #include "types/NiLight.h"
 #include "types/MemoryManager.h"
@@ -89,7 +90,6 @@ struct Struct_141587bc0_shadowNode {
 };
 static_assert(sizeof(Struct_141587bc0_shadowNode) == 0x78, "Struct_141587bc0_shadowNode layout");
 }
-extern "C" __declspec(thread) unsigned tls_memContext;
 extern "C" uint64_t DAT_1420d68b0;
 extern "C" uint16_t DAT_1420d6838;
 extern "C" float DAT_1434869ac;
@@ -98,16 +98,6 @@ extern "C" void NiAVObject_Update(NiAVObject* self, NiUpdateData* arg);  // 140e
 extern "C" void NiCamera_SetViewFrustum(void* self, void* arg);  // 140eefae0
 extern "C" BSShaderAccumulator* BSShaderAccumulator_ctor(BSShaderAccumulator* p, unsigned long long param_2, unsigned long long param_3, unsigned long long param_4);  // 14151dea0
 namespace {
-
-struct TagScope {
-    unsigned old;
-    __forceinline TagScope(unsigned tag) : old(tls_memContext) {
-        tls_memContext = tag;
-    }
-    __forceinline ~TagScope() {
-        tls_memContext = old;
-    }
-};
 
 struct FrustumData {
     float f[7];
@@ -165,7 +155,7 @@ bool BSShadowFrustumLight::UpdateCamera(NiCamera* viewCamera /* src: GUESS (high
         }
 
         if (((Struct_141587bc0_data*)this->shadowMapDataList.data)->accumulator == nullptr) {
-            TagScope scope(0x1D);
+            AutoMemContext scope(MC_RENDER_SHADOWS);
             ShadowObj* newShadowObj = new ShadowObj(0x63);  // src: GUESS (high)
             Struct_141587bc0_mapEntry* mapEntry = (Struct_141587bc0_mapEntry*)this->shadowMapDataList.data;  // src: GUESS (low)
             ShadowObj* oldShadowObj = (ShadowObj*)mapEntry->shadowObj;  // src: GUESS (high)

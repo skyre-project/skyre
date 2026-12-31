@@ -111,7 +111,7 @@ BSResource___A0x5f811faa__LooseFileAsyncStream* BSResource___A0x5f811faa__LooseF
 long long* BSResource___A0x5f811faa__LooseFileAsyncStream::CreateAsyncChild(void* out /* src: GUESS (medium) out-slot for the new child */) {
     SKD_FN(140ed5a00);
     BSResource__AsyncStream* self = (BSResource__AsyncStream*)this;
-    TagScope ts(8);  // src: GUESS (medium) alloc-tag 8 scope for the child allocation
+    AutoMemContext ts(MC_FILE_SYSTEM);  // src: GUESS (medium) alloc-tag 8 scope for the child allocation
     Child* c = new Child(self);  // src: GUESS (medium) newly created LooseFileAsyncChild
     if (c && ((char*)self - 0x30) != 0) {
         // atomically add 0x1000 to the parent's ref word at +0x10 (retail's CAS retry loop)

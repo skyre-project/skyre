@@ -1,17 +1,9 @@
 // MovementAvoidBoxEventAdapter: the methods of the class, one per function of the original (docs/code-layout.md).
 // Layout: types/MovementAvoidBoxEventAdapter.h
+#include "mem_context.h"
 #include "types/MovementAvoidBoxEventAdapter.h"
 #include <stdint.h>
 #include "global_names.h"  // global names
-namespace {
-extern "C" __declspec(thread) unsigned tls_memContext;
-struct TagScope {
-    unsigned* slot;
-    unsigned old;
-    explicit TagScope(unsigned v) : slot(&tls_memContext), old(*slot) { *slot = v; }
-    ~TagScope() { *slot = old; }
-};
-}
 extern "C" void MovementAvoidBoxManager_RemoveAllPendingOperations(void* a, int b);  // 141210df0
 extern "C" void* DAT_143230010;
 extern "C" void operator_delete_sized(void* block, unsigned long long size);  // 1415a743c
@@ -22,7 +14,7 @@ extern "C" char DAT_1417f3e58[];
 BSEventNotifyControl MovementAvoidBoxEventAdapter::ProcessEvent(const PositionPlayerEvent* eventType__p /* src: GUESS (medium) */, BSTEventSourceT<PositionPlayerEvent>* eventSource) {
     SKD_FN(140650910);
     int* eventType = (int*)eventType__p;  // src: GUESS (medium)
-    TagScope scope(0x4B);  // src: GUESS (medium) -- RAII restore of TLS tag on exit
+    AutoMemContext scope(MC_NM_SYSTEM);  // src: GUESS (medium) -- RAII restore of TLS tag on exit
     if (*eventType == 3)
         MovementAvoidBoxManager_RemoveAllPendingOperations(MovementAvoidBoxManager_pInstance, 1);
     return BSEventNotifyControl::kContinue;

@@ -1,5 +1,6 @@
 // mem_tag_handle_ref_spin_guard.h -- helpers shared by the bsa45 reconstructions.
 #pragma once
+#include "mem_context.h"
 #include "types/MemoryManager.h"
 #include "slots.h"
 #include <stddef.h>
@@ -18,22 +19,10 @@ template <class Fn> using fp_ = Fn*;
 
 // MemoryManager singleton + lazy once-init guard.
 
-extern "C" __declspec(thread) unsigned tls_memContext;  // TLS +0x768
 
 namespace {
-struct TagScope {
-  unsigned old;
-  __forceinline TagScope(unsigned v) { old = tls_memContext; tls_memContext = v; }
-  __forceinline ~TagScope() { tls_memContext = old; }
-};
 
 // variant holding the TLS slot address (retail form `mov r, [tls]; add r, 0x768` kept in a register)
-struct TagScopeP {
-  unsigned* slot;
-  unsigned old;
-  __forceinline TagScopeP(unsigned v) : slot(&tls_memContext) { old = *slot; *slot = v; }
-  __forceinline ~TagScopeP() { *slot = old; }
-};
 
 static __forceinline void* MMAlloc(u64 size) {
   return MemoryManager::Instance().Allocate(size, 0, 0);

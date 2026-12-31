@@ -1,6 +1,6 @@
 // BGSMoviePlayer: the methods of the class, one per function of the original (docs/code-layout.md).
 // Layout: types/BGSMoviePlayer.h
-#include "tls_block.h"  // ModuleTlsBlock: typing view of the module TLS block
+#include "mem_context.h"
 #include "types/BGSMoviePlayer.h"
 #include <windows.h>
 #include "types/MoviePlaybackEntry.h"
@@ -30,8 +30,7 @@ struct TagScope {
 // sub_1411b3b50: TLS-tagged (0x49) wrapper that releases/refills a[+0x18] handle, then calls sub_1411b1be0 and sub_1411b3e80.
 bool BGSMoviePlayer::PlayMovie(__int64 movieName /* src: GUESS (low) */, unsigned char a3 /* src: GUESS (low) */, unsigned char a4 /* src: GUESS (low) */, unsigned char a5 /* src: GUESS (low) */, unsigned char a6 /* src: GUESS (low) */, unsigned char a7 /* src: GUESS (low) */, char skipMovieLoad /* src: GUESS (medium) */, char hookPre /* src: GUESS (low) */, char hookPost /* src: GUESS (low) */) {
     SKD_FN(1411b3b50);
-    ModuleTlsBlock* tlsBase = (ModuleTlsBlock*)((char**)__readgsqword(0x58))[g_tls_index];  // src: GUESS (medium)
-    int* tag = (int*)&tlsBase->memContext;  // src: GUESS (medium)
+    int* tag = (int*)&tls_memContext;  // src: GUESS (medium)
     TagScope tagGuard(tag);  // src: GUESS (medium)
     unsigned char ret;  // src: GUESS (low)
     if (!skipMovieLoad) {

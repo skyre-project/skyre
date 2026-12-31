@@ -1,6 +1,7 @@
 // Projectile: the methods of the class, one per function of the original (docs/code-layout.md).
 // Layout: types/Projectile.h
 // Part 3: methods whose helper headers / declarations cannot share a translation unit with Projectile.cpp.
+#include "mem_context.h"
 #include "types/NiObject.h"
 #include "types/MemoryManager.h"
 #include "types/InventoryEntryData.h"
@@ -93,19 +94,6 @@ extern "C" float DAT_14331c458;
 extern "C" float DAT_14331c45c;
 extern "C" float DAT_14331c460;
 namespace {
-
-struct TagScope_1407fb3b0 {
-    unsigned* slot;
-    unsigned old;
-    __forceinline TagScope_1407fb3b0(unsigned tag) {
-        slot = &tls_memContext;
-        old = *slot;
-        *slot = tag;
-    }
-    __forceinline ~TagScope_1407fb3b0() {
-        *slot = old;
-    }
-};
 
 struct SubObj24 {
     void* f0;
@@ -208,7 +196,7 @@ void Projectile::Kill() {
 void Projectile::LoadGame(BGSLoadFormBuffer* buf__p /* src: GUESS (high) */) {
     SKD_FN(1407fb3b0);
     BGSLoadGameBuffer* buf = (BGSLoadGameBuffer*)buf__p;
-    TagScope_1407fb3b0 tagScope(0x6D);  // src: GUESS (medium) (TLS tag for this load path)
+    AutoMemContext tagScope(MC_GAME_PROJECTILE);  // src: GUESS (medium) (TLS tag for this load path)
 
     this->TESObjectREFR::LoadGame((BGSLoadFormBuffer*)buf);
     BGSLoadGameBuffer_LoadDataEndian(buf, &this->flags, 4, 4);

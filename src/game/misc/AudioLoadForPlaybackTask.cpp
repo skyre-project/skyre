@@ -1,5 +1,6 @@
 // AudioLoadForPlaybackTask: the methods of the class, one per function of the original (docs/code-layout.md).
 // Layout: types/AudioLoadForPlaybackTask.h
+#include "mem_context.h"
 #include "types/AudioLoadForPlaybackTask.h"
 #include <windows.h>
 #include <stdint.h>
@@ -19,18 +20,6 @@ static_assert(sizeof(Struct_140cd0e00_DAT_143273930) == 0x16D, "Struct_140cd0e00
 
 struct QueuedFile;
 extern "C" void* DAT_143273930;
-namespace {
-extern "C" __declspec(thread) unsigned tls_memContext;  // module TLS +0x768
-
-struct TagScope {
-    unsigned old;
-    explicit TagScope(unsigned v) {
-        old = tls_memContext;
-        tls_memContext = v;
-    }
-    ~TagScope() { tls_memContext = old; }
-};
-}
 extern "C" unsigned long long BSGameSound_OpenResult(BSGameSound* self, unsigned char on);  // 140cd53d0
 extern "C" char DAT_141a20348[];
 extern "C" long DAT_143273920;
@@ -41,7 +30,7 @@ extern "C" void operator_delete_sized(void* block, unsigned long long size);  //
 // TLS tag scope (0x2C) around a conditional virtual call on a1->+0x38; returns global ptr or call result.
 __int64 AudioLoadForPlaybackTask::Execute() {
     SKD_FN(140cd0e00);
-    TagScope scope(0x2C);  // src: GUESS (medium)
+    AutoMemContext scope(MC_AUDIO_SOUND);  // src: GUESS (medium)
     __int64 result = (__int64)tManagerInstanceS;  // src: GUESS (low)
     if ((((Struct_140cd0e00_DAT_143273930*)tManagerInstanceS)->flags & 1) != 0) {
         BSGameSound* obj = this->sound;  // src: GUESS (medium)

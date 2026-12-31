@@ -1,5 +1,6 @@
 // TESModelTri: the methods of the class, one per function of the original (docs/code-layout.md).
 // Layout: types/TESModelTri.h
+#include "mem_context.h"
 #include "types/TESModel.h"
 #include <windows.h>
 #include <intrin.h>
@@ -25,7 +26,7 @@ uint64_t* TESModelTri::SetModel(const char* model /* src: GUESS (medium) */) {
     SKD_FN(1401ee380);
     TESModelTri* self /* src: GUESS (medium) */ = this;
     // per-thread tag slot, indexed by DAT_14369a278 in the TLS array
-    unsigned* tag = (unsigned*)(*(char**)(__readgsqword(0x58) + (unsigned long long)g_tls_index * 8) + 0x768);  // src: GUESS (low)
+    unsigned* tag = &tls_memContext;  // src: GUESS (low)
     TagScope g(tag);
     // pass the model's name field (offset 0x08) to the callee
     return BSFixedString_write(&*(clib::BSFixedString*)&self->model.data, model);

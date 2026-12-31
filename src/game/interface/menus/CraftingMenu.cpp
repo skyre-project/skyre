@@ -1,5 +1,7 @@
 // CraftingMenu: the methods of the class, one per function of the original (docs/code-layout.md).
 // Layout: types/CraftingMenu.h
+#include "mem_context.h"
+#include "mem_context.h"
 #include "types/BSVirtualKeyboardDevice.h"
 #include "types/GMemoryHeap.h"
 #include "types/GFxMovieView.h"
@@ -30,7 +32,6 @@
 #include "types/CraftingSubMenus__AlchemyMenu.h"
 #include "types/InterfaceStrings.h"
 #include "types/ControlMap.h"
-#include "tls_block.h"  // ModuleTlsBlock: typing view of the module TLS block
 #include "global_names.h"  // global names
 
 namespace {
@@ -230,16 +231,6 @@ extern "C" void CraftingMenu_QuitMenu(void* a);  // 14091f930
 extern "C" long long FxDelegate_RegisterHandler(FxDelegate* a, IMenu* b);  // 14117a940
 extern "C" void ControlMap_SetTextEntryMode(void* a, bool b);  // 140cefd60
 namespace {
-struct TagScope {
-    int* p;
-    int old;
-    TagScope() {
-        p = (int*)((char*)((void**)__readgsqword(0x58))[g_tls_index] + 0x768);
-        old = *p;
-        *p = 0x46;
-    }
-    ~TagScope() { *p = old; }
-};
 struct Pack {
     void* a;
     void* b;
@@ -271,7 +262,6 @@ struct RelGuard {
 };
 }
 struct ControlMap;
-extern "C" unsigned int _tls_index;
 extern "C" char DAT_141974138[];
 
 // sub_140916040  name: CraftingMenu::CraftingMenu  // src: LE_MAP (??0CraftingMenu@@QAE@XZ, matched within its source file (tools: small pool), confidence: medium: score 17.1, gap 6.7)
@@ -317,7 +307,7 @@ void CraftingMenu::Destruct() {
 // locals: src: GUESS (confidence: medium) (named from their use)
 __int64 CraftingMenu::ProcessMessage(UIMessage* msg /* src: GUESS (medium) */) {
     SKD_FN(1409161c0);
-    TagScope tag;
+    AutoMemContext tag(MC_UI_SYSTEM);
     unsigned result = 0;  // src: GUESS (medium)
     int msgType = msg->type;  // src: GUESS (medium)
     if (msgType) {
@@ -618,14 +608,7 @@ void CraftingMenu::QuitMenu() {
     }
 }
 
-extern "C" __declspec(thread) unsigned tls_memContext;
 namespace {
-// the thread's memory tag for the length of the scope
-struct MemoryTag_921c80 {
-    const unsigned previous;
-    explicit MemoryTag_921c80(unsigned tag) : previous(tls_memContext) { tls_memContext = tag; }
-    ~MemoryTag_921c80() { tls_memContext = previous; }
-};
 // the menu as built by Create
 struct MenuBase_921c80 {
     unsigned char unk00[0x38];
@@ -662,6 +645,6 @@ struct NewMenu_921c80 : MenuBase_921c80 {
 // body: MUDCRAB (unmapped/support/CraftingMenu_921c80.cpp)
 void* CraftingMenu::Create() throw(...) {
     SKD_FN(140921c80);
-    const MemoryTag_921c80 tag(0x46);
+    const AutoMemContext tag(MC_UI_SYSTEM);
     return new NewMenu_921c80();
 }

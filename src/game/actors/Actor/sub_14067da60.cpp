@@ -2,6 +2,7 @@
 // sub_14067da60: push the owner object's world transform (position + 3x3 rotation, taken from the live linked form when its
 // handle at a1+0x1F0 resolves, otherwise rebuilt from a1+0x54 and sub_14120e350) into every matching constraint/body child
 // listed in the target at (resolved ref from vfunc +0x10 of a1+0x38): under its lock and TLS alloc tag 0x3A, calls sub_140bdfc80.
+#include "mem_context.h"
 #include "types/IAnimationGraphManagerHolder.h"
 #include "polymorphic_object.h"
 #include "types/bhkCharacterController.h"
@@ -58,7 +59,6 @@ struct Struct_14067da60_owner {
 static_assert(sizeof(Struct_14067da60_owner) == 0xA8, "Struct_14067da60_owner layout");
 }
 
-extern "C" __declspec(thread) unsigned tls_memContext;
 
 extern "C" NiNode* TESObjectREFR_Get3D2(TESObjectREFR* self);  // 1402ebce0
 extern "C" bhkCharacterController* AIProcess_GetCharController(AIProcess* p);  // 140722110
@@ -72,11 +72,6 @@ extern "C" unsigned DAT_1421a4280[];
 extern "C" long long DAT_14326fb50;
 
 namespace {
-struct TagScope {
-    unsigned old;
-    TagScope(unsigned v) : old(tls_memContext) { tls_memContext = v; }
-    ~TagScope() { tls_memContext = old; }
-};
 struct Lock {
     unsigned* lk;
     ~Lock() {
@@ -180,7 +175,7 @@ extern "C" unsigned char sub_14067da60(Actor* self) {
         hkQuaternion_set(rotRef, matrix);
         Struct_14067da60_owner* owner = (Struct_14067da60_owner*)ref.p;  // src: GUESS (medium)
         {
-            TagScope tag(0x3A);
+            AutoMemContext tag(MC_HAVOK_BEHAVIOR);
             Lock lock;
             BSAutoLock_BSSpinLock_ctor(&lock.lk, (char*)&owner->lock);
             for (unsigned i = 0; i < owner->size; ++i) {

@@ -1,6 +1,7 @@
 // BSAudioManager: the methods of the class, one per function of the original (docs/code-layout.md).
 // Layout: types/BSAudioManager.h
 // Part 6: methods whose helper headers / declarations cannot share a translation unit with BSAudioManager.cpp.
+#include "mem_context.h"
 #include "record_of.h"
 #include "types/BSGameSound.h"
 #include "slot_call.h"
@@ -303,20 +304,11 @@ struct GL {
 struct Opaque_140cca650_lookupKey;
 // Opaque_140cca650_registry: an object the code only passes on; src: SHAPE (class not known)
 struct Opaque_140cca650_registry;
-extern "C" __declspec(thread) unsigned tls_memContext;
 extern "C" void* GetGlobal_d62a0();  // 140cd62a0
 struct MemoryManager;
 extern "C" void BSXAudio2Audio_AutoRegisterCreator_Init_Thunk();  // 140cd6830
 extern "C" void* BSAudioManager_GetSingleton_d3540();  // 140cd3540
 extern "C" void* BSTHashMap_Lookup_d3230(void* a, void* b);  // 140cd3230
-namespace {
-struct TagScope_140cca650 {
-    unsigned* slot;
-    unsigned old;
-    TagScope_140cca650(unsigned v) : slot(&tls_memContext), old(*slot) { *slot = v; }
-    ~TagScope_140cca650() { *slot = old; }  // restores the previous TLS tag on scope exit
-};
-}
 struct BSAudioManager;
 namespace {
 // Struct_1405232d0_obj: a record only this function uses, as far as it is known; src: SHAPE (class not known)
@@ -343,20 +335,6 @@ extern "C" unsigned DAT_1420b3700;
 extern "C" unsigned DAT_1420b3704;
 extern "C" uint64_t DAT_1420b3718;
 extern "C" void* DAT_143203fe0;
-namespace {
-struct TagScopePtr {
-    unsigned* slot;
-    unsigned old;
-    __forceinline TagScopePtr(unsigned tag) {
-        slot = &tls_memContext;
-        old = *slot;
-        *slot = tag;
-    }
-    __forceinline ~TagScopePtr() {
-        *slot = old;
-    }
-};
-}
 namespace {
 // Struct_140ccb5f0_self: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_140ccb5f0_self {
@@ -467,7 +445,7 @@ void BSAudioManager::ComposeMessage(int kind, int a, int b, void* payload /* src
 unsigned BSAudioManager::ProcessMessage(Struct_140ccdc90* msg) {
     SKD_FN(140ccdc90);
     unsigned oldTag = tls_memContext;
-    tls_memContext = 0x2B;
+    tls_memContext = MC_AUDIO_SYSTEM;
     unsigned rc = 0;
     char* cur = 0;  // [rsp+0x30]: the sound being started / looked up
     DWORD tick = GetTickCount();
@@ -1088,7 +1066,7 @@ unsigned BSAudioManager::ProcessMessage(Struct_140ccdc90* msg) {
 // via sub_140cd4510). The lock is released inline.
 unsigned* BSAudioManager::AllocMessage(unsigned* src /* src: GUESS (medium) */) {
     SKD_FN(140ccfe00);
-    TagScope allocTag(0x2b);  // src: GUESS (low) -- allocation tag 0x2b
+    AutoMemContext allocTag(MC_AUDIO_SYSTEM);  // src: GUESS (low) -- allocation tag 0x2b
     GL recursiveGuard;  // src: GUESS (low) -- releases the global recursive lock on scope exit
     // pool node comes from the freeMessages slot (+0x18)
     unsigned* node = SoundMessageStack_Pop(this->freeMessages);  // src: GUESS (medium)
@@ -1110,7 +1088,7 @@ unsigned* BSAudioManager::AllocMessage(unsigned* src /* src: GUESS (medium) */) 
 // static
 void* BSAudioManager::InitSDM() {
     SKD_FN(140cca650);
-    TagScope_140cca650 tag(0x2b);
+    AutoMemContext tag(MC_AUDIO_SYSTEM);
     BSXAudio2Audio_AutoRegisterCreator_Init_Thunk();
     BSAudioManager* mmBlock = (BSAudioManager*)MemoryManager::Instance().Allocate(0x190, 0, false);  // src: GUESS (medium)
     BSAudioManager* wrapped;  // src: GUESS (low)
@@ -1138,7 +1116,7 @@ void BSAudioManager::ShutdownGlobalEntries() {
     SKD_FN(1405232d0);
     {
         // Swap the TLS alloc tag to 0x2C for the duration of the teardown; restored on scope exit.
-        TagScopePtr tag(0x2C);
+        AutoMemContext tag(MC_AUDIO_SOUND);
 
         BSSoundHandle_NonForwardingRelease(&hAWSound2D);
         BSSoundHandle_NonForwardingRelease(&hAWSound);

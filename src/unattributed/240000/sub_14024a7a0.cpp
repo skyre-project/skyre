@@ -3,6 +3,7 @@
 // global array (data DAT_1431a4f98, size DAT_1431a4fa8, cap DAT_1431a4fa0): if a record with key *a2 exists, optionally
 // (a6) overwrite its value with a4 and return true; otherwise insert a new record (append when a5, else through
 // sub_140ce0ab0) under the 0x5a allocation tag and return false.
+#include "mem_context.h"
 #include "types/_nested.h"
 #include "global_names.h"  // global names
 #include "types/Struct_MiscStatsA_el.h"
@@ -43,7 +44,6 @@ extern "C" char vtbl_1417e1408[];
 extern "C" char* DAT_1431a4f98;
 extern "C" unsigned int DAT_1431a4fa8;
 extern "C" unsigned int DAT_1431a4fa0;
-extern "C" __declspec(thread) unsigned tls_memContext;
 
 namespace {
 struct Rec {
@@ -80,8 +80,7 @@ extern "C" bool sub_14024a7a0(int id /* src: GUESS (medium) */, clib::BSFixedStr
         }
     }
 
-    unsigned oldTag = tls_memContext;  // src: GUESS (medium)
-    tls_memContext = 0x5a;
+    AutoMemContext tag(MC_GAME_MISC);
     Rec r;  // src: GUESS (medium)
     r.key = 0;
     r.key2 = 0;
@@ -122,6 +121,5 @@ extern "C" bool sub_14024a7a0(int id /* src: GUESS (medium) */, clib::BSFixedStr
     }
     BSFixedString_Release(&r.key2);
     BSFixedString_Release(&r.key);
-    tls_memContext = oldTag;
     return found == 0;
 }

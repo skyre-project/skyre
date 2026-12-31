@@ -1,6 +1,7 @@
 // TESLeveledList: the methods of the class, one per function of the original (docs/code-layout.md).
 // Layout: types/TESLeveledList.h
 // Part 2: methods whose helper headers / declarations cannot share a translation unit with TESLeveledList.cpp.
+#include "mem_context.h"
 #include "types/MemoryManager.h"
 #include "types/TESLeveledList.h"
 #include "types/TESBoundObject.h"
@@ -104,16 +105,10 @@ struct Struct_1401e90f0_e {
 };
 static_assert(sizeof(Struct_1401e90f0_e) == 0x10, "Struct_1401e90f0_e layout");
 }
-extern "C" __declspec(thread) unsigned tls_memContext;
 extern "C" void operator_delete_array_sized(void* p, size_t size);  // 1415a7f50
 extern "C" void operator_delete_sized(void* p, size_t size);  // 1415a743c
 extern "C" void crt_memcpy_s_0c240(void* dst, size_t dstsz, const void* src, size_t n);  // 14010c240
 namespace {
-struct TagScope {
-    unsigned saved;
-    TagScope() : saved(tls_memContext) { tls_memContext = 0x65; }
-    ~TagScope() { tls_memContext = saved; }
-};
 
 struct Rec {
     long long a;
@@ -121,7 +116,7 @@ struct Rec {
     void* d;
     Rec() : a(0), b(1), c(1), d(0) {}
     ~Rec() {
-        TagScope t;
+        AutoMemContext t(MC_GAME_FORMS);
         operator_delete_sized(d, 0x18);
     }
     static void* operator new[](size_t sz) {
@@ -363,12 +358,6 @@ extern "C" void CRT_EHVectorDestructorIterator(void* ptr, unsigned long long siz
 extern "C" void EHVectorConstructorIterator(void* ptr, unsigned long long size, unsigned long long count,
                                             void (*ctor)(void*), void (*dtor)(void*));
 namespace {
-struct TagScope_1401e9ff0 {
-    unsigned* p;
-    unsigned old;
-    __forceinline TagScope_1401e9ff0(unsigned v) : p(&tls_memContext), old(tls_memContext) { *p = v; }
-    __forceinline ~TagScope_1401e9ff0() { *p = old; }
-};
 __forceinline void* mm_alloc(unsigned long long sz) {
     return MemoryManager::Instance().Allocate(sz, 0, 0);
 }
@@ -384,7 +373,7 @@ extern "C" void TESLeveledList_RemoveAllScriptAddedLeveledObjects();  // 1401e9f
 // free slot exists. Runs under allocation tag 0x65. Returns the new record.
 char* TESLeveledList::AddLeveledObject(unsigned short key /* src: GUESS (medium) */, unsigned short aux /* src: GUESS (low) */, TESBoundObject* value /* src: GUESS (medium) */, long long extra /* src: GUESS (medium) */) {
     SKD_FN(1401e8a60);
-    TagScope tag;  // src: GUESS (low) RAII guard for the allocation tag
+    AutoMemContext tag(MC_GAME_FORMS);  // src: GUESS (low) RAII guard for the allocation tag
     Rec* records = (Rec*)this->entries.unk00;  // src: GUESS (high)
     unsigned char idx = 0;  // src: GUESS (medium) insertion index
     bool found = false;  // src: GUESS (medium) free slot located
@@ -774,7 +763,7 @@ void TESLeveledList::RemoveArrayIndices(Opaque_1401e9610_removed__p* removed__p)
 // Walks the 0x18-byte entry table at owner+8 (count at owner+0x12), resolves each form, records deferred slots in a scrap array, then resolves owner+0x20 via dynamic cast; TLS tag 0x768 saved/restored.
 TESGlobal* TESLeveledList::ResolveEntries(TESLevCharacter* loadCtx /* src: GUESS (low) */) {
     SKD_FN(1401e9d60);
-    unsigned* tlsSlot = (unsigned*)(*(char**)(__readgsqword(0x58) + (unsigned long long)g_tls_index * 8) + 0x768);  // src: GUESS (medium)
+    unsigned* tlsSlot = &tls_memContext;  // src: GUESS (medium)
     TagScope_1401e9d60 tag(tlsSlot);
     char* entries = (char*)this->entries.unk00;  // src: GUESS (medium)
     TESFile* fileCtx;  // src: GUESS (medium)
@@ -960,7 +949,7 @@ void* TESLeveledList::GetFormAsLeveledList(void* a1__p) {
 void TESLeveledList::RemoveAllScriptAddedLeveledObjects() {
     SKD_FN(1401e9ff0);
     MemoryManager* self = (MemoryManager*)this;
-    TagScope_1401e9ff0 tag(0x65);
+    AutoMemContext tag(MC_GAME_FORMS);
     // count at +0x12 (entries in the array)
     unsigned char entryCount = ((char*)self)[0x12];  // src: GUESS (medium)
     // survivors = entryCount - skipCount

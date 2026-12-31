@@ -1,5 +1,6 @@
 // BSBlendTreadTransfInterpolator: the methods of the class, one per function of the original (docs/code-layout.md).
 // Layout: types/BSBlendTreadTransfInterpolator.h
+#include "mem_context.h"
 #include "types/Struct_140f6d060.h"
 #include "types/BSBlendTreadTransfInterpolator.h"
 #include "types/NiBlendInterpolator.h"
@@ -59,7 +60,6 @@ struct StackTransform {
     float f1C;
 };
 }
-extern "C" __declspec(thread) unsigned tls_memContext;
 struct MemoryManager;
 struct NiBlendInterpolator;
 namespace {
@@ -75,16 +75,6 @@ extern "C" long long NiBlendInterpolator_CopyMembers(NiBlendInterpolator* self, 
 extern "C" NiBlendInterpolator* NiBlendInterpolator_ctor_5ccf0(NiBlendInterpolator* self);
 // 140f5ccf0
 namespace {
-
-struct TagScope {
-    unsigned old;
-    __forceinline TagScope(unsigned tag) : old(tls_memContext) {
-        tls_memContext = tag;
-    }
-    __forceinline ~TagScope() {
-        tls_memContext = old;
-    }
-};
 
 struct BSBlendTreadTransfInterpolator_140f6cf00 {
     void* vftable;
@@ -108,22 +98,7 @@ struct BSBlendTreadTransfInterpolator_140f6cf00 {
 // Opaque_140f6cfe0_cloning: an object the code only passes on; src: SHAPE (class not known)
 struct Opaque_140f6cfe0_cloning;
 // 140cde250: MemoryManager::GetThreadScrapHeap
-namespace {
-struct TagScope_140f6ce40 {
-    unsigned old;
-    TagScope_140f6ce40(unsigned v) : old(tls_memContext) { tls_memContext = v; }
-    ~TagScope_140f6ce40() { tls_memContext = old; }
-};
-}
 // 140cde250
-namespace {
-struct TagScope_140f6d650 {
-    unsigned old;
-    TagScope_140f6d650(unsigned v) : old(tls_memContext) { tls_memContext = v; }
-    ~TagScope_140f6d650() { tls_memContext = old; }
-};
-}
-
 // sub_140f5f650  name: BSBlendTreadTransfInterpolator::`vector deleting destructor'  // src: LE_MAP (??_EBSBlendTreadTransfInterpolator@@UAEPAXI@Z, matched by vtable slot 0x0 of BSBlendTreadTransfInterpolator; was: BSBlendTreadTransfInterpolator::~BSBlendTreadTransfInterpolator (src: FNV_XBOX_PDB))
 // Vector deleting destructor (0x50-byte elements, count cookie at this-8); deleteFlags&2 = array, deleteFlags&1 = sized delete.
 long long BSBlendTreadTransfInterpolator::DeletingDtor_140f5f650(int deleteFlags /* src: GUESS (high) */) {
@@ -289,7 +264,7 @@ BSBlendTreadTransfInterpolator* BSBlendTreadTransfInterpolator::DeletingDtor_140
 void* BSBlendTreadTransfInterpolator::CreateClone_140f6cf00(NiCloningProcess* cloningProcess) {
     SKD_FN(140f6cf00);
     Struct_140f6cf00_a1* object /* src: GUESS (low) */ = (Struct_140f6cf00_a1*)this;
-    TagScope tag(0x3F);
+    AutoMemContext tag(MC_GB_ANIMATION);
     BSBlendTreadTransfInterpolator_140f6cf00* clone = new BSBlendTreadTransfInterpolator_140f6cf00();
     NiBlendInterpolator_CopyMembers((NiBlendInterpolator*)object, (NiBlendInterpolator*)clone, cloningProcess);
     clone->field48 = object->currLerp;
@@ -313,7 +288,7 @@ unsigned int BSBlendTreadTransfInterpolator::CopyMembers_140f6cfe0(BSBlendTreadT
 BSBlendTreadTransfInterpolator* BSBlendTreadTransfInterpolator::Create() {
     SKD_FN(140f6ce40);
     try {
-        TagScope_140f6ce40 scope(0x3f);
+        AutoMemContext scope(MC_GB_ANIMATION);
         BSBlendTreadTransfInterpolator* interp = (BSBlendTreadTransfInterpolator*)MemoryManager::Instance().Allocate(0x50, 0, false);  // src: GUESS (medium)
         if (interp) {
             interp->Construct_140f5ccf0();  // src: GUESS (low)
@@ -332,7 +307,7 @@ BSBlendTreadTransfInterpolator* BSBlendTreadTransfInterpolator::Create() {
 BSBlendTreadTransfInterpolator* BSBlendTreadTransfInterpolator::Create_140f6d650() {
     SKD_FN(140f6d650);
     try {
-        TagScope_140f6d650 scope(0x3f);
+        AutoMemContext scope(MC_GB_ANIMATION);
         BSBlendTreadTransfInterpolator* interp = (BSBlendTreadTransfInterpolator*)MemoryManager::Instance().Allocate(0x50, 0, false);  // src: GUESS (medium)
         if (interp) {
             interp->Construct_140f5ccf0();  // src: GUESS (low)

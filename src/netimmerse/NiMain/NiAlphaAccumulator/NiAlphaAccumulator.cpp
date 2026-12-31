@@ -1,5 +1,7 @@
 // NiAlphaAccumulator: the methods of the class, one per function of the original (docs/code-layout.md).
 // Layout: types/NiAlphaAccumulator.h
+#include "mem_context.h"
+#include "mem_context.h"
 #include "types/MemoryManager.h"
 #include "types/NiAlphaAccumulator.h"
 #include "types/NiBackToFrontAccumulator.h"
@@ -21,20 +23,10 @@ struct Struct_140f0f370_self {
 };
 static_assert(sizeof(Struct_140f0f370_self) == 0x58, "Struct_140f0f370_self layout");
 }
-extern "C" __declspec(thread) unsigned tls_memContext;
 extern "C" char vtbl_141a4c860[];
 extern "C" long long NiBackToFrontAccumulator_CopyMembers(void* aw1, void* aw2, void* aw3);  // 140f1e630
 extern "C" NiBackToFrontAccumulator* NiBackToFrontAccumulator_ctor(NiBackToFrontAccumulator* self);  // 140f1e770
 namespace {
-struct TagScope {
-    unsigned old;
-    __forceinline TagScope(unsigned tag) : old(tls_memContext) {
-        tls_memContext = tag;
-    }
-    __forceinline ~TagScope() {
-        tls_memContext = old;
-    }
-};
 
 struct NiAlphaAccumulatorObj {
     void* vftable;
@@ -73,14 +65,6 @@ static_assert(sizeof(Struct_140f0f210_dst) == 0x58, "Struct_140f0f210_dst layout
 extern "C" int DAT_14369a278;
 // module TLS +0x768
 namespace {
-struct TagScope_140f0f2b0 {
-    unsigned* slot;  // src: GUESS (medium)
-    unsigned old;  // src: GUESS (medium)
-    TagScope_140f0f2b0(unsigned* s /* src: GUESS (high) */, unsigned v /* src: GUESS (high) */) : slot(s), old(*s) { *s = v; }
-    ~TagScope_140f0f2b0() { *slot = old; }
-};
-}
-namespace {
 struct TagScope_140f0f3e0 {
     unsigned* slot;
     unsigned old;
@@ -94,7 +78,7 @@ struct TagScope_140f0f3e0 {
 void* NiAlphaAccumulator::CreateClone(__int64 cloning /* src: GUESS (medium) */) {
     SKD_FN(140f0f120);
     NiBackToFrontAccumulator* self = (NiBackToFrontAccumulator*)this;
-    TagScope scope(0x3D);  // src: GUESS (high) tag applied for the duration of the allocation
+    AutoMemContext scope(MC_GB_SYSTEM);  // src: GUESS (high) tag applied for the duration of the allocation
     NiAlphaAccumulatorObj* clone = new NiAlphaAccumulatorObj();  // src: GUESS (medium)
     NiBackToFrontAccumulator_CopyMembers(self, clone, (void*)cloning);
     *((uint8_t*)clone + 0x50) = (*(uint8_t*)&((NiAlphaAccumulator*)self)->observeNoSortHint);
@@ -150,9 +134,7 @@ __int64 NiAlphaAccumulator::CopyMembers(void* pkDest__p, void* kCloning__p) {
 // static
 NiAlphaAccumulator* NiAlphaAccumulator::CreateObject() {
     SKD_FN(140f0f2b0);
-    ModuleTlsBlock* tlsBlock = (ModuleTlsBlock*)*(char**)((char*)__readgsqword(0x58) + (unsigned)g_tls_index * 8);  // src: GUESS (medium)
-    unsigned* tagSlot = &tlsBlock->memContext;  // src: GUESS (medium)
-    TagScope_140f0f2b0 scope(tagSlot, 0x3D);  // src: GUESS (medium)
+    AutoMemContext scope(MC_GB_SYSTEM);  // src: GUESS (medium)
     NiAlphaAccumulator* obj;  // src: GUESS (medium)
     obj = (NiAlphaAccumulator*)MemoryManager::Instance().Allocate(0x58, 0, 0);  // src: GUESS (low)
     if (obj) {

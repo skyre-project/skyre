@@ -1,11 +1,11 @@
 // BSAnimNotes: the methods of the class, one per function of the original (docs/code-layout.md).
 // Layout: types/BSAnimNotes.h
 // Part 2: methods whose helper headers / declarations cannot share a translation unit with BSAnimNotes.cpp.
+#include "mem_context.h"
 #include "polymorphic_object.h"
 #include "types/MemoryManager.h"
 #include <intrin.h>
 #include "types/BSAnimNotes.h"
-#include "tls_block.h"  // ModuleTlsBlock: typing view of the module TLS block
 #include "types/NiObject.h"
 #include <windows.h>
 #include <stddef.h>
@@ -52,8 +52,7 @@ void** BSAnimNotes::Destruct() {
 BSAnimNotes* BSAnimNotes::Create() {
     SKD_FN(140f8acb0);
     // per-thread block; the allocation tag is set for the duration of the call
-    ModuleTlsBlock* tls = (ModuleTlsBlock*)((void**)__readgsqword(0x58))[g_tls_index];  // src: GUESS (medium)
-    TagScope tag((unsigned*)&tls->memContext);  // src: GUESS (medium)
+    TagScope tag((unsigned*)&tls_memContext);  // src: GUESS (medium)
     BSAnimNotes* obj = (BSAnimNotes*)MemoryManager::Instance().Allocate(0x20, 0, 0);  // src: GUESS (high)
     if (obj) {
         NiObject_ctor(obj);  // src: GUESS (low)

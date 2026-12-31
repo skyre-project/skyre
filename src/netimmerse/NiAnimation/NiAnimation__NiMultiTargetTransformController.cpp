@@ -1,5 +1,6 @@
 // NiAnimation__NiMultiTargetTransformController: the methods of the class, one per function of the original (docs/code-layout.md).
 // Layout: types/NiAnimation__NiMultiTargetTransformController.h
+#include "mem_context.h"
 #include "types/NiAnimation__NiMultiTargetTransformController.h"
 #include "types/NiInterpController.h"
 #include "types/NiMultiTargetTransformController.h"
@@ -27,7 +28,7 @@ struct TagScope {
 NiMultiTargetTransformController* NiAnimation__NiMultiTargetTransformController::Create() {
     SKD_FN(140f5e670);
     // TLS slot of the current thread's allocation tag; set for the duration of this call
-    int* tlsTag = (int*)(((char**)__readgsqword(0x58))[g_tls_index] + 0x768);  // src: GUESS (medium)
+    int* tlsTag = (int*)&tls_memContext;  // src: GUESS (medium)
     TagScope tagGuard(tlsTag);  // src: GUESS (medium)
     NiMultiTargetTransformController* controller = (NiMultiTargetTransformController*)MemoryManager::Instance().Allocate(0x60ull, 0u, false);  // src: GUESS (medium)
     if (controller) {

@@ -1,6 +1,7 @@
 // NiPSysColorModifier: the methods of the class, one per function of the original (docs/code-layout.md).
 // Layout: types/NiPSysColorModifier.h
 // Part 2: methods whose helper headers / declarations cannot share a translation unit with NiPSysColorModifier.cpp.
+#include "mem_context.h"
 #include "types/NiColorData.h"
 #include "types/NiPSysModifier.h"
 #include "types/NiPSysColorModifier.h"
@@ -41,17 +42,8 @@ extern "C" void NiPSysModifier_CopyMembers(NiPSysModifier* src, NiPSysModifier* 
 struct MemoryManager;
 extern "C" NiPSysModifier* NiPSysModifier_ctor_a12b0(NiPSysModifier*);
 extern "C" char vtbl_141a62638[];
-extern "C" __declspec(thread) unsigned tls_memContext;
 #define F(T, o) (*(T*)(d + (o)))
 namespace {
-struct TagScope {
-    unsigned old;
-    TagScope(unsigned v) {
-        old = tls_memContext;
-        tls_memContext = v;
-    }
-    ~TagScope() { tls_memContext = old; }
-};
 struct Obj {
     char d[0x40];
     static void* operator new(size_t n) {
@@ -108,6 +100,6 @@ __int64 NiPSysColorModifier::SetColorData(volatile long* newRef /* src: GUESS (m
 // static
 void* NiPSysColorModifier::Create() {
     SKD_FN(140faa6f0);
-    TagScope g(0x42);
+    AutoMemContext g(MC_GB_PARTICLES);
     return new Obj;
 }

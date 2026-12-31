@@ -1,6 +1,7 @@
 // name: MemoryManager::DeallocateWithTag  // src: GUESS (confidence: low) (sets TLS alloc tag 0xC, once-inits MM, then calls Deallocatep, false)
 // sub_14042c7b0: cloned from sub_14051ed80 (same instruction shape; address references re-pointed by shapeclone.py)
 // sub_14042c7b0: sets TLS tag 0xC around a once-guarded MM call sub_140cde6a0(&mm, p, 0), then restores the tag.
+#include "mem_context.h"
 #include "types/MemoryManager.h"
 #include <windows.h>
 #include "global_names.h"  // global names
@@ -9,20 +10,7 @@
 struct Opaque_14042c7b0_p;
 
 
-namespace {
-extern "C" __declspec(thread) unsigned tls_memContext;  // module TLS +0x768
-
-struct TagScope {
-    unsigned old;
-    explicit TagScope(unsigned v) {
-        old = tls_memContext;
-        tls_memContext = v;
-    }
-    ~TagScope() { tls_memContext = old; }
-};
-}
-
 extern "C" void sub_14042c7b0(Opaque_14042c7b0_p* p /* src: GUESS (medium) */) {
-    TagScope s(0xC);
+    AutoMemContext s(MC_FILE_RESOURCE);
     MemoryManager::Instance().Deallocate(p, false);
 }

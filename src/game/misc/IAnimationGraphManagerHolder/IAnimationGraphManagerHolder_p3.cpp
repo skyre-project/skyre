@@ -33,7 +33,7 @@ void IAnimationGraphManagerHolder::SetRagdollPhysicsWorld(Struct_140556020* visi
     ref.p = 0;
     if (this->GetAnimationGraphManagerImpl(&ref)) {
         Struct_1406b7e60_container* container = (Struct_1406b7e60_container*)ref.p;  // src: GUESS (medium) counted object from ref.p
-        TagScope tag(0x3a);  // src: GUESS (low) allocation tag scope
+        AutoMemContext tag(MC_HAVOK_BEHAVIOR);  // src: GUESS (low) allocation tag scope
         AutoLock lock((char*)&container->lock);  // src: GUESS (low) lock at +0xa0
         int keepGoing = 1;  // src: GUESS (medium) loop continues while callee returns 1
         unsigned index = 0;  // src: GUESS (high) element index

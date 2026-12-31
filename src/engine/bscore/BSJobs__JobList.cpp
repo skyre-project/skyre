@@ -71,7 +71,7 @@ void BSJobs__JobList::AddJob(void* first__p, TESObjectCELL* second /* src: GUESS
     Struct_140ebb070_self* self = (Struct_140ebb070_self*)this;
     Opaque_140ebb070_first* first /* src: GUESS (medium) */ = (Opaque_140ebb070_first*)first__p;
     Struct_140ebb070_arr* arr = self->job;  // src: GUESS (medium)
-    TagScope scope(0x59);  // src: GUESS (low)
+    AutoMemContext scope(MC_GAME_SYSTEM);  // src: GUESS (low)
     Functor functor;  // src: GUESS (medium)
     functor.vt = vtbl_1417e16e8;
     functor.arr = arr;

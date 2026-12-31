@@ -1,6 +1,7 @@
 // BSResource: the methods of the class, one per function of the original (docs/code-layout.md).
 // Layout: types/BSResource.h
 // Part 2: methods whose helper headers / declarations cannot share a translation unit with BSResource.cpp.
+#include "mem_context.h"
 #include "types/BSResource.h"
 #include "types/Struct_140152b50.h"
 #include "mem_tag_aligned_stl_free.h"
@@ -563,7 +564,6 @@ static_assert(sizeof(Struct_14042c0e0_outSlot) == 0x30, "Struct_14042c0e0_outSlo
 }
 // Opaque_14042c0e0_resourceMgr: an object the code only passes on; src: SHAPE (class not known)
 struct Opaque_14042c0e0_resourceMgr;
-extern "C" __declspec(thread) unsigned tls_memContext;
 extern "C" __m128i DAT_141b5c0d0;
 extern "C" const char DAT_1418bea10[];
 extern "C" long long* std_string_assign_0d1b0(void* self, const void* src, unsigned long long n);  // 14010d1b0
@@ -572,16 +572,6 @@ extern "C" void FanFgFileDataS_dtor(void* self);  // 14042b240
 extern "C" void BSFixedString_Release(void* str);  // 140eb1100
 extern "C" __declspec(dllimport) __declspec(noreturn) void _invalid_parameter_noinfo_noreturn(void);
 namespace {
-
-struct TagScope_14042c0e0 {
-    unsigned old;
-    __forceinline TagScope_14042c0e0(unsigned tag) : old(tls_memContext) {
-        tls_memContext = tag;
-    }
-    __forceinline ~TagScope_14042c0e0() {
-        tls_memContext = old;
-    }
-};
 
 struct StdString {
     long long buf[2];
@@ -2430,7 +2420,7 @@ void BSResource::AssignResourceRef(void* ref /* src: GUESS (low) unused */, void
     Struct_14042c0e0_outSlot* outSlot /* src: GUESS (medium) holds RefObj* at +0x28 */ = (Struct_14042c0e0_outSlot*)outSlot__p;
     (void)ref;
     (void)holder;
-    TagScope_14042c0e0 tag(0x53);  // src: GUESS (medium) TLS tag held for the lookup
+    AutoMemContext tag(MC_FG_MESH);  // src: GUESS (medium) TLS tag held for the lookup
     StdString key(str_FRFG0001, 8);  // src: GUESS (medium) lookup key built from constant string
     RefObj* next = (RefObj*)LoadFaceGenNode(resourceMgr, resourceName, &key);  // src: GUESS (medium) newly looked-up resource
     RefObj* prev = (RefObj*)outSlot->faceGenNode;  // src: GUESS (medium) previously stored resource

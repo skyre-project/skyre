@@ -1,5 +1,7 @@
 // NiPSysEmitterPlanarAngleCtlr: the methods of the class, one per function of the original (docs/code-layout.md).
 // Layout: types/NiPSysEmitterPlanarAngleCtlr.h
+#include "mem_context.h"
+#include "mem_context.h"
 #include "types/NiObjectNET.h"
 #include "types/NiCloningProcess.h"
 #include "types/MemoryManager.h"
@@ -68,14 +70,6 @@ static_assert(sizeof(Struct_140faee20_entry) == 0x18, "Struct_140faee20_entry la
 extern "C" void NiPSysModifierFloatCtlr_CopyMembers();  // 140fc0920
 extern "C" unsigned int DAT_14369a278;
 extern "C" char DAT_141a63a50[];
-namespace {
-struct TagScope {
-    unsigned* slot;
-    unsigned old;
-    TagScope(unsigned* s, unsigned v) : slot(s), old(*s) { *s = v; }
-    ~TagScope() { *slot = old; }
-};
-}
 extern "C" char DAT_14331f1a0[];
 extern "C" void operator_delete_sized(void* block, unsigned int size);  // 1415a743c
 struct MemoryManager;
@@ -93,8 +87,7 @@ struct TagScope_140faed10 {
 // sub_140faebe0  name: NiPSysEmitterPlanarAngleCtlr::CreateClone  // src: FO4_PDB (NiPSysEmitterPlanarAngleCtlr::CreateClone, vttail_end sim 0.67)
 void** NiPSysEmitterPlanarAngleCtlr::CreateClone(NiCloningProcess* hookArg /* src: FO4_PDB */ /* src: GUESS (low) */) {
     SKD_FN(140faebe0);
-    unsigned* tlsSlot = (unsigned*)(*(char**)((char*)__readgsqword(0x58) + (unsigned long long)g_tls_index * 8) + 0x768);  // src: GUESS (low)
-    TagScope scope(tlsSlot, 0x42);  // src: GUESS (low)
+    AutoMemContext scope(MC_GB_PARTICLES);  // src: GUESS (low)
     NiPSysEmitterPlanarAngleCtlr* block = (NiPSysEmitterPlanarAngleCtlr*)MemoryManager::Instance().Allocate(0x60, 0, false);  // src: GUESS (medium) (the new controller: base ctor + this class's vtable)
     if (block) {
         block->Construct();  // src: GUESS (low)

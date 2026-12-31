@@ -1,5 +1,6 @@
 // Container: the methods of the class, one per function of the original (docs/code-layout.md).
 // Layout: types/Container.h
+#include "mem_context.h"
 #include "types/Container.h"
 #include "types/SynchronizedPriorityQueue.h"
 #include "types/MemoryManager.h"
@@ -12,7 +13,6 @@
 #include "global_names.h"  // global names
 struct MemoryManager;
 struct SynchronizedPriorityQueue;
-extern "C" __declspec(thread) unsigned tls_memContext;
 extern "C" SynchronizedPriorityQueue* SynchronizedPriorityQueue_Init(void* self, unsigned int count);
 extern "C" void PrunePendingNodeList(long long* self);
 extern "C" void operator_delete_sized(void* p, unsigned long long size) noexcept;
@@ -129,7 +129,7 @@ void Container::ResetElements() {
         do {
             Elem* e = self->elems[idx];
             unsigned int savedTag = initTag;
-            *tlsPtr = 4;
+            *tlsPtr = MC_CORE_TASK;
 
             TableObj* tbl = e->table;
             unsigned int prevCount = tbl->count;

@@ -102,7 +102,7 @@ extern "C" bool sub_140ec8d00(BPlusTreeCursorState* cursor /* src: GUESS (medium
                     handleRef.p = 0;
                     Req* req = 0;  // src: GUESS (medium)
                     if (!sub_140ecbb20(record->stream, &handleRef.p)) {
-                        TagScope tag(8);
+                        AutoMemContext tag(MC_FILE_SYSTEM);
                         req = new Req(&handleRef.p, (unsigned int)record->sizeAndFlags & 0x3fffffffu, record->rawSize & 0x7fffffffu,
                                       ((Struct_140ec8d00_a0*)record->stream)->location);
                         BSTSmartPointer_BSResource_Stream_assign_ca3f0(outStream, req);

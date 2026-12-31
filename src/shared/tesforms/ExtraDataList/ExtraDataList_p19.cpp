@@ -53,7 +53,7 @@ extern "C" unsigned DAT_14219e55c;
 void ExtraDataList::SetActionAndRef(TESObjectREFR* value /* src: GUESS (high) */, long long, long long) {
     SKD_FN(140170b50);
     BaseExtraList* self = (BaseExtraList*)this;
-    TagScope tag(0x61);
+    AutoMemContext tag(MC_GAME_EXTRADATA);
     LockG2 lock((char*)&((ExtraDataList*)self)->_lock);  // src: GUESS (high)
     ExtraAction* entry = (ExtraAction*)self->GetExtraByType(0xd);  // src: GUESS (high)
     if (entry == 0) {
@@ -70,7 +70,7 @@ void ExtraDataList::SetActionAndRef(TESObjectREFR* value /* src: GUESS (high) */
 bool ExtraDataList::RemovePromotedRefOwner(TESForm* form /* src: GUESS (medium) */) {
     SKD_FN(1401730a0);
     BaseExtraList* self = (BaseExtraList*)this;
-    TagScope tag(0x61);
+    AutoMemContext tag(MC_GAME_EXTRADATA);
     LockG2 guard((char*)&((ExtraDataList*)self)->_lock);  // src: GUESS (high) list lock at +0x18
     bool result = true;  // src: GUESS (medium) false when the extra is still referenced
     ExtraPromotedRef* promotedRef = (ExtraPromotedRef*)self->GetExtraByType(0x8c);  // src: GUESS (medium)
@@ -109,7 +109,7 @@ void ExtraDataList::GetInteraction(void** dest /* src: GUESS (medium) */) {
 void ExtraDataList::SetStartingWorldOrCell(TESForm* worldOrCell /* src: GUESS (high) */) {
     SKD_FN(140170720);
     BaseExtraList* self /* src: GUESS (high) */ = (BaseExtraList*)this;
-    TagScope tag(0x61);
+    AutoMemContext tag(MC_GAME_EXTRADATA);
     LockG2 g((char*)&((ExtraDataList*)self)->_lock);
     // A null target clears the entry; otherwise reuse or create the 0x48 entry.
     if (worldOrCell == nullptr) {

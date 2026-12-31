@@ -1,5 +1,6 @@
 // NiSwitchNode: the methods of the class, one per function of the original (docs/code-layout.md).
 // Layout: types/NiSwitchNode.h
+#include "mem_context.h"
 #include "types/NiRefObject.h"
 #include "tls_block.h"  // ModuleTlsBlock: typing view of the module TLS block
 #include "types/Struct_1401eeb10.h"
@@ -234,8 +235,7 @@ struct TagScope_140eee1b0 {
 NiObject* NiSwitchNode::CreateClone(void* ctx /* src: GUESS (medium) */) {
     SKD_FN(140eed250);
     NiSwitchNode* selfBytes = this;  // src: GUESS (medium) -- raw view for the 0x14A read past the typed fields
-    ModuleTlsBlock** tls = (ModuleTlsBlock**)__readgsqword(0x58);  // src: GUESS (medium) -- per-thread slot table
-    int* tag = (int*)&tls[g_tls_index]->memContext;  // src: GUESS (medium) -- TLS allocation tag slot
+    int* tag = (int*)&tls_memContext;  // src: GUESS (medium) -- TLS allocation tag slot
     TagScope ts(tag, 0x3D);  // src: GUESS (low) -- restores the previous tag on scope exit
     NiSwitchNode* mem = (NiSwitchNode*)MemoryManager::Instance().Allocate(0x150, 0, false);  // src: GUESS (medium) -- raw 0x150-byte allocation
     NiSwitchNode* clone;  // src: GUESS (medium) -- new object returned to the caller

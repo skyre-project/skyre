@@ -1,5 +1,7 @@
 // name: Actor::FindMatchingInventoryItem  // src: GUESS (confidence: low) (scans container entries and a linked list of self for a form whose type byte is 0x1f; returns it or )
 // sub_140236a60: TLS-tagged lookup scanning a's array then list for a matching entry; returns found pointer or 0.
+#include "mem_context.h"
+#include "mem_context.h"
 #include "types/InventoryChanges.h"
 #include "types/TESBoundObject.h"
 #include "types/TESObjectREFR.h"
@@ -60,15 +62,6 @@ static_assert(sizeof(Struct_140236a60_node) == 0x10, "Struct_140236a60_node layo
 extern "C" unsigned DAT_14369a278;
 extern "C" unsigned char TESContainer_HasItem(InventoryChanges* self, TESBoundObject* key);  // 1401e0a10
 
-namespace {
-struct TagScope {
-    unsigned* slot;
-    unsigned old;
-    TagScope(unsigned* s, unsigned v) : slot(s), old(*s) { *s = v; }
-    ~TagScope() { *slot = old; }
-};
-}
-
 // Per-thread tag is set to 0x62 for the duration of the lookup and restored on exit.
 extern "C" void* sub_140236a60(InventoryChanges* self /* src: GUESS (medium) */) {
     TESBoundObject* found = 0;  // src: GUESS (medium) [retyped found -> TESBoundObject: GUESS (confidence: medium), read off the code]
@@ -86,10 +79,7 @@ extern "C" void* sub_140236a60(InventoryChanges* self /* src: GUESS (medium) */)
     int entryVal;  // src: GUESS (low)
     int sum;  // src: GUESS (low)
 
-    unsigned tlsIndex = g_tls_index;  // src: GUESS (medium)
-    char* tls = (char*)__readgsqword(0x58);  // src: GUESS (medium)
-    unsigned* tagSlot = (unsigned*)(((char**)tls)[(unsigned long long)tlsIndex] + 0x768);  // src: GUESS (medium)
-    TagScope scope(tagSlot, 0x62);  // src: GUESS (medium)
+    AutoMemContext scope(MC_GAME_INVENTORY);  // src: GUESS (medium)
 
     ownerRef = self->owner;
     container = ownerRef ? ownerRef->GetContainer() : 0;

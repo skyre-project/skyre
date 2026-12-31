@@ -1,5 +1,6 @@
 // name: TESObjectREFR::CheckSubobjectWithTag  // src: GUESS (confidence: low) (sets TLS word +0x768 to 0x6b, calls callee on self+0x98 with key, restores)
 // sub_140290f20: sets TLS tag word +0x768 to 0x6b around sub_1402951b0(self+0x98, &a2), then restores it.
+#include "mem_context.h"
 #include <windows.h>
 #include <intrin.h>
 #include "global_names.h"  // global names
@@ -18,9 +19,7 @@ extern "C" unsigned DAT_14369a278;
 
 namespace {
 __forceinline unsigned* tagSlot() {
-    char** tlsp = (char**)__readgsqword(0x58);
-    char* tls = tlsp[g_tls_index];
-    return (unsigned*)(tls + 0x768);
+    return &tls_memContext;
 }
 
 struct TagScope {

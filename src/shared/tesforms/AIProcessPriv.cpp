@@ -177,9 +177,8 @@ static __forceinline void SearchInventory(ItemSearch* search, TESObjectREFR* own
 bool AIProcessPriv::EvaluateReferenceforAcquire(TESObjectREFR* reference, void* search__p) {
     SKD_FN(1406ef320);
     ItemSearch* search = (ItemSearch*)search__p;
-    const unsigned int kAllocationTag = 0x72;
     const unsigned int kUnusableFlags = 0x4820;  // deleted, disabled, ...
-    game::AllocationTag tag(kAllocationTag);
+    AutoMemContext tag(MC_AI_LOW);
 
     if (!reference || reference == search->searcher || (reference->formFlags & kUnusableFlags))
         return false;

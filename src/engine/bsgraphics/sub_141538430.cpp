@@ -1,5 +1,6 @@
 // name: DrawWorld_RenderShadowCasters  // src: COMMUNITY (CrashLogger; the code agrees: queues accumulation jobs and renders every shadow light)
 // sub_141538430: schedules two job callbacks via sub_140ebb070, iterates DAT_1420d68b0 entries under TLS alloc tag 0x1D, and conditionally signals DAT_143436228.
+#include "mem_context.h"
 #include "types/NiRefObject.h"
 #include "types/BSShadowLight.h"
 #include "types/ShadowSceneNode.h"
@@ -34,7 +35,6 @@ extern "C" int DAT_143436268;
 extern "C" char DAT_1434362a0[];
 extern "C" BSSceneGraph* DAT_1434362e8;  // class: BSSceneGraph (te: heap scan)
 
-extern "C" __declspec(thread) unsigned tls_memContext;
 
 namespace {
 
@@ -101,17 +101,6 @@ struct LockGuard {
     }
 };
 
-struct TagScope {
-    unsigned old;
-    __forceinline TagScope(unsigned tag) {
-        old = tls_memContext;
-        tls_memContext = tag;
-    }
-    __forceinline ~TagScope() {
-        tls_memContext = old;
-    }
-};
-
 }  // namespace
 
 extern "C" void sub_141538430() {
@@ -142,7 +131,7 @@ extern "C" void sub_141538430() {
 
         ShadowSceneNode* container = g_pMainShadowSceneNode;  // src: GUESS (medium) (table passed to the iterator)
         {
-            TagScope tag(0x1D);
+            AutoMemContext tag(MC_RENDER_SHADOWS);
             unsigned int prevIndex = 0;  // src: GUESS (medium) (iterator cursor)
             for (char* entry = (char*)ShadowSceneNode_GetShadowLight_0fee0(container, nullptr); entry; entry = (char*)ShadowSceneNode_GetShadowLight_0fee0(container, (char*)(uintptr_t)prevIndex)) {
                 ((BSShadowLight*)entry)->Render(&prevIndex);

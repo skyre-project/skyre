@@ -1,5 +1,6 @@
 // name: CursorMenu::SetCursorPosition  // src: GUESS (confidence: medium) (clamps X/Y into self+0x04/0x08, posts a mouse event, hides hardware cursor via ShowCursor)
 // sub_14117a640: sets clamped cursor coordinates, posts mouse event, and hides hardware cursor
+#include "mem_context.h"
 #include <windows.h>
 #include <intrin.h>
 #include <stdint.h>
@@ -25,21 +26,10 @@ static_assert(sizeof(Struct_14117a640_self) == 0x30, "Struct_14117a640_self layo
 extern "C" void UIMessageQueue_AddScaleformEvent(void* sink /* src: GUESS (medium) */, void* event /* src: GUESS (medium) */);  // 14116eca0
 extern "C" char* BSInputEventPool_AddMouseEvent(char* self, int a, int b, float c, float d, float e, int f);  // 141172c40
 
-extern "C" __declspec(thread) unsigned tls_memContext;
 extern "C" InterfaceStrings* DAT_1421a05c8;  // class: InterfaceStrings (src: COMMONLIB InterfaceStrings::Singleton; layout checked against the original constructor)
 extern "C" char* DAT_143210e30;
 
 namespace {
-
-struct TagScope {
-    unsigned old;
-    __forceinline TagScope(unsigned tag /* src: GUESS (medium) */) : old(tls_memContext) {
-        tls_memContext = tag;
-    }
-    __forceinline ~TagScope() {
-        tls_memContext = old;
-    }
-};
 
 __forceinline float maxss(float a /* src: GUESS (low) */, float b /* src: GUESS (low) */) {
     return _mm_cvtss_f32(_mm_max_ss(_mm_set_ss(a), _mm_set_ss(b)));
@@ -48,7 +38,7 @@ __forceinline float maxss(float a /* src: GUESS (low) */, float b /* src: GUESS 
 }  // namespace
 
 extern "C" void sub_14117a640(Struct_14117a640_self* self /* src: GUESS (medium) */, float cursorX /* src: GUESS (medium) */, float cursorY /* src: GUESS (medium) */) {
-    TagScope scope(0x46);  // src: GUESS (low)
+    AutoMemContext scope(MC_UI_SYSTEM);  // src: GUESS (low)
 
     // clamp X against the stored bound, then store the result
     float maxX = self->maxX;  // src: GUESS (low)

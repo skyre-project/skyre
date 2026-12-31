@@ -4,6 +4,7 @@
 // SetInvulnerable, SetProtected, SetOutfit.  Each is a 0x58-byte function object allocated under tag 0x19 and
 // registered via VM vfunc +0xC0.  Object return/parameter types are resolved through VM vfunc +0x50
 // (type id -> counted type record; falls back to the plain variant type 1).
+#include "mem_context.h"
 #include "types/NativeFunction2.h"
 #include "types/NativeFunction1.h"
 #include "types/NativeFunction0.h"
@@ -24,7 +25,6 @@ struct Struct_NF__descTable {
 // Opaque_140a3e0b0_unused2: an object the code only passes on; src: SHAPE (class not known)
 struct Opaque_140a3e0b0_unused2;
 
-extern "C" __declspec(thread) unsigned tls_memContext;
 extern "C" char vtbl_1419a68f0[];  // NativeFunction0<TESNPC,TESClass*>
 extern "C" char vtbl_1419a69b0[];  // NativeFunction0<TESNPC,int>
 extern "C" char vtbl_1419a6a70[];  // NativeFunction0<TESNPC,BGSListForm*>
@@ -109,9 +109,8 @@ struct NF {
         BSScript_NF_util_NativeFunctionBase_ctor(this, name, "ActorBase", 0, 0);
         *(const void**)d = vt;
         ((NativeFunction0*)d)->stub = fn;
-        unsigned old = tls_memContext;
+        AutoMemContext tag(MC_VM_SYSTEM);
         *(unsigned long long*)((NativeFunction0*)d)->_retType = Var(ret);
-        tls_memContext = old;
     }
     // zero params, object return type
     __forceinline NF(const char* name, const void* vt, void* fn, int typeId, unsigned long long* vm /* src: GUESS (medium) */) {
@@ -120,7 +119,7 @@ struct NF {
         ((NativeFunction0*)d)->stub = fn;
         TagScope s;
         s.old = tls_memContext;
-        tls_memContext = 0x14;
+        tls_memContext = MC_VM_SYSTEM;
         unsigned long long t;
         {
             TypeRef r;
@@ -133,11 +132,9 @@ struct NF {
         BSScript_NF_util_NativeFunctionBase_ctor(this, name, "ActorBase", 0, 1);
         *(const void**)d = vt;
         ((NativeFunction1*)d)->stub = fn;
-        unsigned old = tls_memContext;
-        tls_memContext = 0x14;
+        AutoMemContext tag(MC_VM_SYSTEM);
         *(unsigned long long*)((NativeFunction1*)d)->_retType = 0;
         ((Struct_NF__descTable*)(*(char**)((NativeFunction1*)d)->_descTable))->unk08 = Var(5);
-        tls_memContext = old;
     }
     // SetOutfit(BGSOutfit*, bool)
     __forceinline NF(const char* name, const void* vt, void* fn, unsigned long long* vm /* src: GUESS (medium) */) {
@@ -146,7 +143,7 @@ struct NF {
         ((NativeFunction2*)d)->stub = fn;
         TagScope s;
         s.old = tls_memContext;
-        tls_memContext = 0x14;
+        tls_memContext = MC_VM_SYSTEM;
         *(unsigned long long*)((NativeFunction2*)d)->_retType = 0;
         unsigned long long t;
         {
@@ -165,7 +162,7 @@ typedef void (*RegFn)(void*, void*);
 extern "C" unsigned sub_140a3cb40(unsigned long long* vm /* src: GUESS (medium) */) {
     TagScope outer;
     outer.old = tls_memContext;
-    tls_memContext = 0x19;
+    tls_memContext = MC_VM_GAME;
     NF* f;
     f = new NF("GetClass", vtbl_1419a68f0, (void*)sub_140a3e030, 0x0A, vm);
     REG(f);

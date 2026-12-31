@@ -1,6 +1,7 @@
 // BGSProcedureUseIdleMarkerExecState: the methods of the class, one per function of the original (docs/code-layout.md).
 // Layout: types/BGSProcedureUseIdleMarkerExecState.h
 // Part 2: methods whose helper headers / declarations cannot share a translation unit with BGSProcedureUseIdleMarkerExecState.cpp.
+#include "mem_context.h"
 #include "types/BSHandleRefObject.h"
 #include "polymorphic_object.h"
 #include "types/TESObjectREFR.h"
@@ -25,7 +26,6 @@ extern "C" char DAT_1431e7768[];
 extern "C" char DAT_14209f9e0[];
 extern "C" char DAT_1420a0e68[];
 extern "C" char DAT_1418121c8[];
-extern "C" __declspec(thread) unsigned tls_memContext;
 
 // sub_14048e260  name: BGSProcedureUseIdleMarkerExecState::StartMoving  // src: LE_MAP (?StartMoving@BGSProcedureUseIdleMarkerExecState@@IAEXAAVBGSProcessContext@@@Z, matched within its source file (tools: small pool), confidence: high: second source: the FO4 pair found the same way)
 // sub_14048e260: with the module alloc tag set to 0x4e: takes the actor (**a2); if sub_140679460(actor, 0) is set
@@ -41,7 +41,7 @@ unsigned BGSProcedureUseIdleMarkerExecState::StartMoving(char*** actorHandle /* 
     if (!precondition)
         return 0;
     unsigned prevAllocTag = tls_memContext;  // src: GUESS (medium)
-    tls_memContext = 0x4e;
+    tls_memContext = MC_NM_PATH;
     Actor* actor = (Actor*)(**actorHandle);  // src: GUESS (medium)
     if (Actor_IsInSittingSleepingState(actor, 0)) {
         actor->InitiateGetUpPackage();

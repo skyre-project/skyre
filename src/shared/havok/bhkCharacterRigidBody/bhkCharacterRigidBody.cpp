@@ -1,5 +1,7 @@
 // bhkCharacterRigidBody: the methods of the class, one per function of the original (docs/code-layout.md).
 // Layout: types/bhkCharacterRigidBody.h
+#include "mem_context.h"
+#include "mem_context.h"
 #include "polymorphic_object.h"
 #include "types/hkMemoryRouter.h"
 #include "types/hkpCharacterRigidBody.h"
@@ -93,9 +95,9 @@ extern "C" void SpinLock_Release(void);  // 141082ca0
 extern "C" void bhkSerializable_CopyMembers(bhkSerializable* a, void* b, void* c);  // 141082860
 namespace {
 struct TagScope {
-    int* slot;
-    int old;
-    TagScope(int* s) : slot(s), old(*s) { *s = 0x36; }  // set tag 0x36 for the allocation, restored on exit
+    unsigned* slot;
+    unsigned old;
+    TagScope(unsigned* s) : slot(s), old(*s) { *s = 0x36; }  // set tag 0x36 for the allocation, restored on exit
     ~TagScope() { *slot = old; }
 };
 }
@@ -108,18 +110,18 @@ namespace {
 // Sets a per-thread tag for the duration of the cinfo build and restores it on exit.
 struct TagScope_1410df200 {
     char* p;  // src: GUESS (low)
-    int old;  // src: GUESS (low)
+    unsigned old;  // src: GUESS (low)
     TagScope_1410df200(char* t) : p(t) {
-        old = *(int*)(p + 0x768);
-        *(int*)(p + 0x768) = 0x36;
+        old = *(unsigned*)(p + 0x768);
+        *(unsigned*)(p + 0x768) = 0x36;
     }
-    ~TagScope_1410df200() { *(int*)(p + 0x768) = old; }
+    ~TagScope_1410df200() { *(unsigned*)(p + 0x768) = old; }
 };
 }
 namespace {
 struct TagGuard {
-    int* p;
-    int old;
+    unsigned* p;
+    unsigned old;
     ~TagGuard() { *p = old; }
 };
 }
@@ -146,9 +148,9 @@ struct MemoryManager;
 // 140cde250
 namespace {
 struct TagScope_1410defd0 {
-    int* slot;
-    int old;
-    TagScope_1410defd0(int* s) : slot(s), old(*s) { *s = 0x36; }
+    unsigned* slot;
+    unsigned old;
+    TagScope_1410defd0(unsigned* s) : slot(s), old(*s) { *s = 0x36; }
     ~TagScope_1410defd0() { *slot = old; }
 };
 }
@@ -198,8 +200,7 @@ void** bhkCharacterRigidBody::Destruct() {
 // Allocates a 0x20-byte bhkCharacterRigidBody under a TLS tag, runs sub_141082860 on it, and restores the tag.
 NiObject* bhkCharacterRigidBody::CreateClone(void* cloning /* src: GUESS (high) */) {
     SKD_FN(1410df110);
-    unsigned tlsIndex = g_tls_index;  // src: GUESS (medium)
-    int* tlsSlot = (int*)(*(char**)((char*)__readgsqword(0x58) + (unsigned long long)tlsIndex * 8) + 0x768);  // src: GUESS (medium)
+    unsigned* tlsSlot = &tls_memContext;  // src: GUESS (medium)
     TagScope tagScope(tlsSlot);  // src: GUESS (medium)
     bhkCharacterRigidBody* result;  // src: GUESS (medium)
     bhkCharacterRigidBody* instance = (bhkCharacterRigidBody*)MemoryManager::Instance().Allocate(0x20, 0, false);  // src: GUESS (medium)
@@ -265,11 +266,10 @@ long long bhkCharacterRigidBody::CreateCinfo(bool* out /* src: GUESS (medium) */
 void bhkCharacterRigidBody::KillCinfo(char release /* src: GUESS (medium) */) {
     SKD_FN(1410df370);
     bhkCharacterRigidBody* self = this;
-    unsigned tlsIndex = (g_tls_index);  // src: GUESS (medium)
-    int* tagWord = (int*)(*(char**)(__readgsqword(0x58) + (unsigned long long)tlsIndex * 8) + 0x768);  // src: GUESS (medium)
+    unsigned* tagWord = &tls_memContext;  // src: GUESS (medium)
     // restore the previous tag word when the guard goes out of scope
     TagGuard guard = {tagWord, *tagWord};  // src: GUESS (medium)
-    *tagWord = 0x36;
+    *tagWord = MC_HAVOK_CONTROLLER;
     if (release) {
         char* obj = (char*)self->serializable;  // src: GUESS (medium)
         if (obj) {
@@ -329,8 +329,7 @@ hkpWorld* bhkCharacterRigidBody::GetWorld1() {
 // static
 bhkCharacterRigidBody* bhkCharacterRigidBody::Create_1410defd0() {
     SKD_FN(1410defd0);
-    ModuleTlsBlock** tls = (ModuleTlsBlock**)__readgsqword(0x58);  // src: GUESS (medium)
-    int* slot = (int*)&tls[g_tls_index]->memContext;  // src: GUESS (medium)
+    unsigned* slot = &tls_memContext;  // src: GUESS (medium)
     TagScope_1410defd0 scope(slot);
     bhkCharacterRigidBody* obj;  // src: GUESS (medium)
     bhkCharacterRigidBody* alloc = (bhkCharacterRigidBody*)MemoryManager::Instance().Allocate(0x20, 0, false);  // src: GUESS (medium)

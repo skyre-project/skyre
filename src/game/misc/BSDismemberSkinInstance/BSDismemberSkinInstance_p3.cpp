@@ -68,7 +68,7 @@ struct Obj_140ef6b50 {
 // static
 void* BSDismemberSkinInstance::Create_140ef63a0() {
     SKD_FN(140ef63a0);
-    TagScope ts(0x40);
+    AutoMemContext ts(MC_GB_SKIN);
     return new Obj();
 }
 
@@ -80,6 +80,6 @@ void* BSDismemberSkinInstance::Create_140ef63a0() {
 // static
 void* BSDismemberSkinInstance::Create_140ef6b50() {
     SKD_FN(140ef6b50);
-    TagScope ts(0x40);
+    AutoMemContext ts(MC_GB_SKIN);
     return new Obj_140ef6b50();
 }

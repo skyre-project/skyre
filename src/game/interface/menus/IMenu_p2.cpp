@@ -1,6 +1,7 @@
 // IMenu: the methods of the class, one per function of the original (docs/code-layout.md).
 // Layout: types/IMenu.h
 // Part 2: methods whose helper headers / declarations cannot share a translation unit with IMenu.cpp.
+#include "mem_context.h"
 #include "types/GFxMovieView.h"
 #include "types/UIMessageQueue.h"
 #include "types/IMenu.h"
@@ -9,15 +10,6 @@
 #include "global_names.h"  // global names
 extern "C" UIMessageQueue* DAT_1421a05c0;
 extern "C" InterfaceStrings* DAT_1421a05c8;  // class: InterfaceStrings (src: COMMONLIB InterfaceStrings::Singleton; layout checked against the original constructor)
-namespace {
-extern "C" __declspec(thread) unsigned tls_memContext;  // module TLS +0x768: the allocation-tag word
-
-struct TagScope {
-    unsigned saved;
-    explicit TagScope(unsigned v) : saved(tls_memContext) { tls_memContext = v; }
-    ~TagScope() { tls_memContext = saved; }
-};
-}
 namespace {
 struct Elem {  // 24-byte GFxValue (retail array element: object ptr, type/flags, value)
     char* a;
@@ -47,7 +39,7 @@ extern "C" void __cdecl EHVectorConstructorIterator(void* ptr, unsigned long lon
 // Sets a TLS tag word around a flag toggle + vcall on self->+0x10 and a dispatch to sub_1401b47f0.
 void IMenu::SetVisible(char show /* src: GUESS (medium) */) {
     SKD_FN(14099d220);
-    TagScope tag(0x46);
+    AutoMemContext tag(MC_UI_SYSTEM);
     int msgType;  // src: GUESS (low)
     if (show) {
         this->menuFlags |= 4u;

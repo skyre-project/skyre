@@ -1,5 +1,6 @@
 // AddCellGrassTask: the methods of the class, one per function of the original (docs/code-layout.md).
 // Layout: types/AddCellGrassTask.h
+#include "mem_context.h"
 #include "types/IOManager.h"
 #include "types/AddCellGrassTask.h"
 #include "types/TESObjectCELL.h"
@@ -47,9 +48,7 @@ void AddCellGrassTask::CreateGrassLoadTaskForCell() {
     TaskPtr task;  // src: GUESS (medium)
     ExtraDataList_GetAddGrassTask(&self->extraList, &task.p);
     if (task.p == 0) {
-        unsigned* tls = &tls_memContext;  // src: GUESS (medium)
-        unsigned saved = *tls;  // src: GUESS (medium)
-        *tls = 0x22;
+        AutoMemContext tag(MC_RENDER_GRASS);
         QueuedFile* t = (QueuedFile*)MMAlloc(0x50);  // src: GUESS (medium)
         if (t) {
             QueuedFile_ctor(t, 4, 0);
@@ -71,7 +70,6 @@ void AddCellGrassTask::CreateGrassLoadTaskForCell() {
         TESObjectLAND* land = self->GetLand();  // src: GUESS (high)
         land->PreloadGrassData((QueuedReference*)tp);
         pIOManager->AddTask((void*)task.p);
-        *tls = saved;
     }
 }
 

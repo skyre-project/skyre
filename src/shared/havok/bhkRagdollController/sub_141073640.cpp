@@ -1,5 +1,6 @@
 // name: bhkRagdollController::InitConstraintMotors  // src: GUESS (confidence: medium) (loops over ragdoll constraint array, allocates and default-initializes missing motor objects per con)
 // sub_141073640: initializes constraint motors across an array of constraints
+#include "mem_context.h"
 #include "types/hkpLimitedHingeConstraintData.h"
 #include "types/RagdollConstraintMotorRecord.h"
 #include "skd_ints.h"
@@ -62,7 +63,6 @@ struct Struct_141073640_constraints {
 static_assert(sizeof(Struct_141073640_constraints) == 0x30, "Struct_141073640_constraints layout");
 }
 
-extern "C" __declspec(thread) unsigned tls_memContext;
 extern "C" unsigned int DAT_14325a844;
 
 extern "C" unsigned long long hkpMalleableConstraintData_getWrappedConstraintData(char* a);  // 140b79bc0
@@ -74,15 +74,6 @@ extern "C" void sub_140b65810(char* a, char* b);
 extern "C" void sub_140b65840(char* a, char* b);
 
 namespace {
-struct TagScope {
-    unsigned int old;
-    __forceinline TagScope(unsigned int tag) : old(tls_memContext) {
-        tls_memContext = tag;
-    }
-    __forceinline ~TagScope() {
-        tls_memContext = old;
-    }
-};
 
 struct MotorObj {
     char pad[0x30];
@@ -111,7 +102,7 @@ extern "C" bool sub_141073640(Struct_141073640_ragdoll* ragdoll /* src: GUESS (m
                     if (result) {
                         bool entryOk;  // src: GUESS (low)
                         {
-                            TagScope scope(0x36);
+                            AutoMemContext scope(MC_HAVOK_CONTROLLER);
                             char* motor = motorDesc->constraintInstance->unk18;  // src: GUESS (medium)
                             if ((*(unsigned int(__fastcall**)(char*))(*(char**)motor + 0x58))(motor) == 13) {
                                 motor = (char*)hkpMalleableConstraintData_getWrappedConstraintData(motor);

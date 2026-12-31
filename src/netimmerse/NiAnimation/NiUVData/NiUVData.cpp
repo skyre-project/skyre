@@ -1,5 +1,6 @@
 // NiUVData: the methods of the class, one per function of the original (docs/code-layout.md).
 // Layout: types/NiUVData.h
+#include "mem_context.h"
 #include "types/NiStream.h"
 #include "types/NiBinaryStream.h"
 #include "types/NiUVData.h"
@@ -37,26 +38,10 @@ struct Desc {
 }
 extern "C" void* NiObject_ctor(NiObject* self);  // 140edcbc0
 extern "C" char DAT_141a5bf10[];
-extern "C" __declspec(thread) unsigned tls_memContext;
 struct MemoryManager;
 struct NiObject;
 // 140edcbc0
-namespace {
-struct TagScope {
-    unsigned old;
-    TagScope(unsigned v) : old(tls_memContext) { tls_memContext = v; }
-    ~TagScope() { tls_memContext = old; }
-};
-}
 // 140edcbc0
-namespace {
-struct TagScope_140f89f80 {
-    unsigned old;
-    TagScope_140f89f80(unsigned v /* src: GUESS (medium) */) : old(tls_memContext) { tls_memContext = v; }
-    ~TagScope_140f89f80() { tls_memContext = old; }
-};
-}
-
 // sub_140f89550  name: NiUVData::SaveBinary  // src: LE_MAP (?SaveBinary@NiUVData@@UAEXAAVNiStream@@@Z, LE matcher vttail_end candidate, its LE name = the FO4 name (exact key); FO4 side agrees: Diaphora SE-FO4 run 2, Diaphora SE-FO4 run 1)
 void NiUVData::SaveBinary(NiStream* kStream /* name src: FO4_PDB */) {
     SKD_FN(140f89550);
@@ -181,7 +166,7 @@ NiUVData* NiUVData::Construct() {
 NiUVData* NiUVData::CreateObject() {
     SKD_FN(140f89950);
     try {
-        TagScope scope(0x3f);
+        AutoMemContext scope(MC_GB_ANIMATION);
         NiUVData* obj = (NiUVData*)MemoryManager::Instance().Allocate(0x68, 0, false);  // src: GUESS (high) allocation of NiUVData
         if (obj) {
             ((NiObject * (*)(NiObject * self)) NiObject_ctor)(obj);  // src: GUESS (low)
@@ -211,7 +196,7 @@ NiUVData* NiUVData::CreateObject() {
 NiUVData* NiUVData::Create() {
     SKD_FN(140f89f80);
     try {
-        TagScope_140f89f80 scope(0x3f);  // src: GUESS (medium)  RAII restore of alloc tag on exit
+        AutoMemContext scope(MC_GB_ANIMATION);  // src: GUESS (medium)  RAII restore of alloc tag on exit
         NiUVData* uvData = (NiUVData*)MemoryManager::Instance().Allocate(0x68, 0, false);  // src: GUESS (medium)
         if (uvData) {
             ((NiObject * (*)(NiObject * self)) NiObject_ctor)(uvData);  // src: GUESS (low)

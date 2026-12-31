@@ -1,6 +1,7 @@
 // NiSwitchStringExtraData: the methods of the class, one per function of the original (docs/code-layout.md).
 // Layout: types/NiSwitchStringExtraData.h
 // Part 2: methods whose helper headers / declarations cannot share a translation unit with NiSwitchStringExtraData.cpp.
+#include "mem_context.h"
 #include "types/NiExtraData.h"
 #include "types/NiSwitchStringExtraData.h"
 #include <stddef.h>
@@ -8,7 +9,6 @@
 #include <string.h>
 #include "types/NiCloningProcess.h"
 #include "skd_ints.h"
-#include "tls_block.h"  // ModuleTlsBlock: typing view of the module TLS block
 #include "types/MemoryManager.h"
 #include <intrin.h>
 #include "global_names.h"  // global names
@@ -115,8 +115,7 @@ long long NiSwitchStringExtraData::SetValue(unsigned int auiSize /* name src: FO
 // static
 NiSwitchStringExtraData* NiSwitchStringExtraData::Create_140f16ef0() {
     SKD_FN(140f16ef0);
-    ModuleTlsBlock* tls = (ModuleTlsBlock*)((char**)__readgsqword(0x58))[g_tls_index];  // src: GUESS (medium)
-    TagScope g((int*)&tls->memContext);  // src: GUESS (medium)
+    TagScope g((int*)&tls_memContext);  // src: GUESS (medium)
     NiSwitchStringExtraData* object = (NiSwitchStringExtraData*)MemoryManager::Instance().Allocate(0x30u, 0, 0);  // src: GUESS (medium)
     if (object) {
         object->Construct_140ef9a70();  // src: GUESS (low)

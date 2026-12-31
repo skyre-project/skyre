@@ -1,5 +1,7 @@
 // GameScript__AnimCallbackMgr: the methods of the class, one per function of the original (docs/code-layout.md).
 // Layout: types/GameScript__AnimCallbackMgr.h
+#include "mem_context.h"
+#include "mem_context.h"
 #include "types/GameScript__AnimCallbackMgr.h"
 #include "types/Struct_1409af0d0.h"
 #include "types/BSScript__Internal__VirtualMachine.h"
@@ -23,12 +25,6 @@ static_assert(sizeof(Struct_1409af0d0_data) == 0x10, "Struct_1409af0d0_data layo
 }
 struct IAllocatorFunctor;
 namespace {
-struct TagScope {
-    unsigned* p;
-    unsigned old;
-    TagScope(unsigned* q, unsigned v) : p(q), old(*q) { *q = v; }
-    ~TagScope() { *p = old; }
-};
 struct Arr {
     Struct_1409af0d0_data* data;
     unsigned cap;
@@ -58,8 +54,7 @@ extern "C" unsigned char SkyrimScript_AnimCallbackMgr_AddLatent(void* self, void
 unsigned char GameScript__AnimCallbackMgr::AddLatent(unsigned* entrySrc /* src: GUESS (medium) */, BSScript__Internal__VirtualMachine* virtualMachine /* src: GUESS (low) */, unsigned frameId /* src: GUESS (low) */) {
     SKD_FN(1409af0d0);
     Struct_1409af0d0* self /* src: GUESS (medium) */ = (Struct_1409af0d0*)this;
-    unsigned* tlsSlot = (unsigned*)(*(char**)(__readgsqword(0x58) + (size_t)g_tls_index * 8) + 0x768);  // src: GUESS (medium)
-    TagScope tag(tlsSlot, 0x14);  // src: GUESS (medium) (RAII restore of the TLS tag)
+    AutoMemContext tag(MC_VM_SYSTEM);  // src: GUESS (medium) (RAII restore of the TLS tag)
     Arr arr;  // src: GUESS (medium) (entry array being built)
     BSTArrayHeapAllocator_ctor(&arr);
     BSTArrayBase_ctor(&arr.size);
@@ -73,7 +68,7 @@ unsigned char GameScript__AnimCallbackMgr::AddLatent(unsigned* entrySrc /* src: 
         *entry = *entrySrc;
         BSFixedString_ctor_b1040(entry + 2, entrySrc + 2);
     }
-    unsigned char result = SkyrimScript_AnimCallbackMgr_AddLatent(self, &arr, virtualMachine, frameId, tag.old);  // src: GUESS (low)
+    unsigned char result = SkyrimScript_AnimCallbackMgr_AddLatent(self, &arr, virtualMachine, frameId, tag.iOldMemContext);  // src: GUESS (low)
     if (arr.data) {
         if (arr.size) {
             char* strPtr = (char*)(arr.data)->unk08;  // src: GUESS (medium)

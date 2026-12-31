@@ -1,5 +1,6 @@
 // BSShaderTextureSet: the methods of the class, one per function of the original (docs/code-layout.md).
 // Layout: types/BSShaderTextureSet.h
+#include "mem_context.h"
 #include "types/MemoryManager.h"
 #include "types/NiRefObject.h"
 #include "types/BSShaderTextureSet.h"
@@ -42,16 +43,7 @@ extern "C" NiObject* NiObject_ctor(NiObject* self);  // 140edcbc0
 extern "C" void EHVectorConstructorIterator(void*, unsigned long long, unsigned long long, void*, void*);  // 1415a7fc4
 extern "C" void* BSFixedString_ctor_9a7d0(void* p);  // 14019a7d0
 extern "C" char vtbl_141836258[];
-extern "C" __declspec(thread) unsigned tls_memContext;
 namespace {
-struct TagScope {
-    unsigned old;
-    TagScope(unsigned t) {
-        old = tls_memContext;
-        tls_memContext = t;
-    }
-    ~TagScope() { tls_memContext = old; }
-};
 struct TextureSet {
     char d[0x58];
     void* operator new(size_t n) {
@@ -187,6 +179,6 @@ void BSShaderTextureSet::SetTexturePath(int slot /* src: GUESS (medium) */, cons
 // static
 void* BSShaderTextureSet::Create() {
     SKD_FN(14153b520);
-    TagScope guard(0x3d);
+    AutoMemContext guard(MC_GB_SYSTEM);
     return new TextureSet();
 }

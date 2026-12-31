@@ -1,5 +1,6 @@
 // LocalizedStringTable: the methods of the class, one per function of the original (docs/code-layout.md).
 // Layout: types/LocalizedStringTable.h
+#include "mem_context.h"
 #include "types/BSResource__Stream.h"
 #include "polymorphic_object.h"
 #include "types/LocalizedStringTable.h"
@@ -61,23 +62,12 @@ extern "C" unsigned char sub_1402103b0(int a, int b, unsigned* out);
 extern "C" char DAT_1421a3e98[];
 extern "C" char* DAT_142079540;
 extern "C" char DAT_1420795e0;
-extern "C" __declspec(thread) unsigned tls_memContext;
 // module TLS +0x768
 namespace {
 typedef void (*Set3Fn)(long long*, char*, int);
 typedef int (*VRead40)(void*, unsigned, int, unsigned long long*);
 typedef int (*VRead30)(void*, void*, unsigned, unsigned long long*);
 
-struct TagScope {
-    unsigned* slot;
-    unsigned old;
-    __forceinline TagScope() {
-        slot = &tls_memContext;
-        old = *slot;
-        *slot = 0x64;
-    }
-    __forceinline ~TagScope() { *slot = old; }
-};
 struct LockGuard {
     volatile long* p;
     __forceinline ~LockGuard() {
@@ -159,7 +149,7 @@ inline void release(void** slot) {
 // Reads an indexed string from a table or a locked stream into a3 under TLS alloc-tag 0x64.
 void LocalizedStringTable::ResolveID(int key /* src: GUESS (low) */, char** outStr /* src: GUESS (medium) */) {
     SKD_FN(140211cf0);
-    TagScope tag;  // src: GUESS (medium) TLS alloc-tag guard
+    AutoMemContext tag(MC_GAME_MASTERFILE);  // src: GUESS (medium) TLS alloc-tag guard
     if (!key) {
         BSFixedString_assign_b11e0(outStr, (char**)InputEvent_QUserEvent_7eed0());
     } else {
@@ -230,8 +220,7 @@ Struct_14020e730* LocalizedStringTable::Construct_14020e730(const char* name /* 
     this->streamLock = 0;
     BSFixedString_ctor_b1040(&this->filePath, ((void** (*)())InputEvent_QUserEvent_7eed0)());
     this->dataSize = index;
-    unsigned savedTag = tls_memContext;  // src: GUESS (medium)
-    tls_memContext = 0x64;
+    AutoMemContext tag(MC_GAME_MASTERFILE);
     const char* lang = sLanguage_General;  // src: GUESS (medium)
     char stem[272];  // src: GUESS (medium)
     char path[320];  // src: GUESS (medium)
@@ -292,6 +281,5 @@ Struct_14020e730* LocalizedStringTable::Construct_14020e730(const char* name /* 
             release(streamSlot);
         }
     }
-    tls_memContext = savedTag;
     return (Struct_14020e730*)this;
 }

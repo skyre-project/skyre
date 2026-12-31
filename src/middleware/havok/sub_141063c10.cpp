@@ -1,5 +1,7 @@
 // name: bhkCharacterController::~bhkCharacterController_141063c10  // src: EXE (destructor, RTTI: sets the vtable of bhkCharacterController first and that of NiRefObject last)
 // bhkCharacterController teardown: reset vptr, release members under TLS tag scope, rebase to NiRefObject, decrement global count.
+#include "mem_context.h"
+#include "mem_context.h"
 #include "types/bhkICharOrientationController.h"
 #include "types/bhkCharacterController.h"
 #include "types/bhkCharRigidBodyController.h"
@@ -23,22 +25,11 @@ extern "C" char DAT_1417fffb8[];
 extern "C" unsigned int DAT_14369a278;
 extern "C" long DAT_14331c620;
 
-namespace {
-struct TagScope {
-    int* slot;
-    int old;
-    TagScope(int* s, int v) : slot(s), old(*s) { *slot = v; }
-    ~TagScope() { *slot = old; }
-};
-}
-
 // locals: src: GUESS (confidence: medium) (named from their use)
 extern "C" void** sub_141063c10(bhkCharRigidBodyController* self) {
     *(void**)self = bhkCharacterController_vftable;
-    char** tls = (char**)__readgsqword(0x58);
-    int* tagSlot = (int*)(tls[g_tls_index] + 0x768);
     {
-        TagScope tag(tagSlot, 0x36);
+        AutoMemContext tag(MC_HAVOK_CONTROLLER);
         self->ClearHurtfulHits();
         if (self->bumpedBody)
             hkReferencedObject_RemoveReference((RefObj*)self->bumpedBody);

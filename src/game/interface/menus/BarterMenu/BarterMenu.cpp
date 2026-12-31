@@ -1,5 +1,6 @@
 // BarterMenu: the methods of the class, one per function of the original (docs/code-layout.md).
 // Layout: types/BarterMenu.h
+#include "mem_context.h"
 #include "types/GFxMovieView.h"
 #include "types/GRefCountImplCore.h"
 #include "types/BSHandleRefObject.h"
@@ -98,7 +99,6 @@ struct Obj;
 struct VObj;
 struct Provider;
 }
-extern "C" __declspec(thread) unsigned tls_memContext;
 extern "C" char vtbl_1417e16e8[];
 extern "C" double DAT_141839ea8;
 extern "C" char vtbl_14196f398[];
@@ -144,17 +144,6 @@ extern "C" void operator_delete_sized(void* p, unsigned long long size);  // 141
 extern "C" void CRT_EHVectorDestructorIterator(void* ptr, unsigned long long size, unsigned long long count, void (*dtor)(void*));  // 1415a7e5c
 extern "C" void __cdecl EHVectorConstructorIterator(void* ptr, unsigned long long size, unsigned long long count, void(__cdecl* ctor)(void*), void(__cdecl* dtor)(void*));  // 1415a7fc4
 namespace {
-
-struct TagScope {
-    unsigned oldTag;
-    __forceinline TagScope(unsigned newTag) {
-        oldTag = tls_memContext;
-        tls_memContext = newTag;
-    }
-    __forceinline ~TagScope() {
-        tls_memContext = oldTag;
-    }
-};
 
 struct GFxVal {
     void* p0;
@@ -460,16 +449,6 @@ extern "C" char DAT_14196f5b8[];
 extern "C" char DAT_141b58020[];
 struct VObj_140905050;
 namespace {
-struct TagScope_140905050 {
-    unsigned old;
-    TagScope_140905050(unsigned v) {
-        old = tls_memContext;
-        tls_memContext = v;
-    }
-    ~TagScope_140905050() { tls_memContext = old; }
-};
-}
-namespace {
 // Struct_140901360_unk28: the fields this code uses; src: SHAPE (1 accesses, class not known)
 struct Struct_140901360_unk28 {
     unsigned char _pad_0[0x10];
@@ -692,7 +671,7 @@ void BarterMenu::Destruct() {
 // sub_140900580: BarterMenu::ProcessMessage (UIMessage handler for BarterMenu)
 __int64 BarterMenu::ProcessMessage(UIMessage* message /* src: GUESS (medium) */) {
     SKD_FN(140900580);
-    TagScope tagScope(0x46);
+    AutoMemContext tagScope(MC_UI_SYSTEM);
     unsigned int res = 0;
 
     switch (message->type) {
@@ -1137,7 +1116,7 @@ long long BarterMenu::SetCategoriesList() {
 // static
 BarterMenu* BarterMenu::Create() {
     SKD_FN(140905050);
-    TagScope_140905050 tag(0x46);  // src: GUESS (medium)
+    AutoMemContext tag(MC_UI_SYSTEM);  // src: GUESS (medium)
     BarterMenu* self = (BarterMenu*)((char* (*)(char*, unsigned int, int))(*(GMemoryHeap_vtbl**)(*(char**)&GMemory_pGlobalHeap))->Alloc_A)((*(char**)&GMemory_pGlobalHeap), 0xA8, 0);
     if (self) {
         self->IMenu::Construct();

@@ -1,12 +1,13 @@
 // NiPSysPositionModifier: the methods of the class, one per function of the original (docs/code-layout.md).
 // Layout: types/NiPSysPositionModifier.h
+#include "mem_context.h"
+#include "mem_context.h"
 #include "types/MemoryManager.h"
 #include "types/NiPSysModifier.h"
 #include "types/NiPSysPositionModifier.h"
 #include <windows.h>
 #include "types/NiPSysData.h"
 #include "skd_ints.h"
-#include "tls_block.h"  // ModuleTlsBlock: typing view of the module TLS block
 #include <intrin.h>
 #include <string.h>
 #include <stddef.h>
@@ -35,7 +36,6 @@ struct Struct_140fb74c0_position {
     float z;                        // 08  src: GUESS (medium)
 };
 }
-extern "C" __declspec(thread) unsigned tls_memContext;
 #include <stdint.h>
 #include "global_names.h"  // global names
 struct MemoryManager;
@@ -47,27 +47,12 @@ extern "C" void* BSFixedString_ctor_b0f90(void* out, const char* str);  // 140eb
 extern "C" void BSFixedString_Release(void* str);  // 140eb1100
 extern "C" void operator_delete_sized(void* block, unsigned long long size);  // 1415a743c
 extern "C" unsigned DAT_14369a278;
-namespace {
-struct TagScope {
-    unsigned* slot;
-    unsigned old;
-    __forceinline TagScope(unsigned* s, unsigned v) : slot(s) {
-        old = *s;
-        *s = v;
-    }
-    __forceinline ~TagScope() {
-        *slot = old;
-    }
-};
-}
-
 // sub_140fb7280  name: NiPSysPositionModifier::CreateClone  // src: FO4_PDB (NiPSysPositionModifier::CreateClone, vttail_end sim 0.67)
 // sub_140fb7280 - allocates a 0x30-byte NiPSysPositionModifier (alloc tag 0x42), runs the NiPSysModifier base ctor,
 // installs the derived vtable and hands the new modifier to sub_140fa0f00((NiPSysModifier*)a1, modifier, a2). Returns the modifier. (src: GUESS (low))
 void* NiPSysPositionModifier::Create(void* arg /* src: GUESS (low) */) {
     SKD_FN(140fb7280);
-    unsigned oldTag = tls_memContext;  // src: GUESS (high) (saved and restored around the allocation)
-    tls_memContext = 0x42;
+    AutoMemContext tag(MC_GB_PARTICLES);
     void** mem = (void**)MemoryManager::Instance().Allocate(0x30, 0, false);  // src: GUESS (medium) (raw allocation)
     NiPSysPositionModifier* modifier = (NiPSysPositionModifier*)mem;  // src: GUESS (medium) (result returned to caller)
     if (mem) {
@@ -77,7 +62,6 @@ void* NiPSysPositionModifier::Create(void* arg /* src: GUESS (low) */) {
         modifier = nullptr;
     }
     this->CopyMembers(modifier, arg);  // src: GUESS (low)
-    tls_memContext = oldTag;
     return modifier;  // src: GUESS (low)
 }
 
@@ -149,9 +133,7 @@ NiPSysPositionModifier* NiPSysPositionModifier::DeletingDtor(unsigned int freeFl
 // static
 NiPSysPositionModifier* NiPSysPositionModifier::CreateObject() {
     SKD_FN(140fb73b0);
-    unsigned tlsIndex = g_tls_index;  // src: GUESS (medium)
-    ModuleTlsBlock* tlsBlock = (ModuleTlsBlock*)*(void**)((char*)__readgsqword(0x58) + (unsigned long long)tlsIndex * 8);  // src: GUESS (medium)
-    TagScope allocTag((unsigned*)&tlsBlock->memContext, 0x42);  // src: GUESS (medium) (alloc-tag guard, restored on scope exit)
+    AutoMemContext allocTag(MC_GB_PARTICLES);  // src: GUESS (medium) (alloc-tag guard, restored on scope exit)
     void** node = (void**)MemoryManager::Instance().Allocate(0x30, 0, 0);  // src: GUESS (medium) (0x30-byte allocation)
     if (node) {
         NiPSysModifier_ctor_a12b0((NiPSysModifier*)node);  // src: GUESS (low)

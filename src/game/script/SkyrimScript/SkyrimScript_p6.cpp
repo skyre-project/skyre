@@ -168,6 +168,6 @@ constexpr Native kNatives[] = {
 void SkyrimScript::BindGameToScript(void* vm__p) {
     SKD_FN(140a25a70);
     VirtualMachine** vm = (VirtualMachine**)vm__p;
-    game::AllocationTag tag(kBindingTag);
+    AutoMemContext tag(MC_VM_GAME);
     BindNatives(vm, "Game", true, kNatives);
 }

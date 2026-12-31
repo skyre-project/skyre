@@ -45,7 +45,7 @@ struct Scrap {
 };
 }
 extern "C" void sub_14019eaa0(long long* self) {
-    TagScope t(4);  // src: GUESS (low) allocation tag for the scrap array
+    AutoMemContext t(MC_CORE_TASK);  // src: GUESS (low) allocation tag for the scrap array
     unsigned tableLen = (*((Struct_14019eaa0_self_b*)(*self))->threadCount) * 2;  // src: GUESS (medium) entries in snapshot (count doubled)
     unsigned long long scrapBytes = (unsigned long long)tableLen << 3;  // src: GUESS (medium) byte size of snapshot
     Scrap scrap(scrapBytes, 8);  // src: GUESS (low)

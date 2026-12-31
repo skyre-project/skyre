@@ -20,7 +20,6 @@ enum LinkState : uint32_t { kLinkedInvalid = 2,
                             kLinkedValid = 3 };  // src: COMMONLIB (ObjectTypeInfo::LinkValidState)
 
 const int kError = 2;  // ErrorLogger::Severity
-const unsigned int kPapyrusTag = 0x17;
 
 // The three words at ObjectTypeInfo+20.  src: COMMONLIB (but the widths in use, which are read off the code)
 struct Counts {
@@ -451,7 +450,7 @@ extern "C" bool sub_141493850(BSScript__ObjectTypeInfo* self, const LinkedType* 
                  self->name.data);
         return false;
     }
-    const game::AllocationTag tag(kPapyrusTag);
+    const AutoMemContext tag(MC_VM_TYPES);
     auto* unbound = static_cast<UnboundFunction*>(self->data);
     self->data = nullptr;
 

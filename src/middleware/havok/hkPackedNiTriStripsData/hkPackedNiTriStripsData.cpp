@@ -1,5 +1,6 @@
 // hkPackedNiTriStripsData: the methods of the class, one per function of the original (docs/code-layout.md).
 // Layout: types/hkPackedNiTriStripsData.h
+#include "mem_context.h"
 #include "types/hkPackedNiTriStripsData.h"
 #include "types/NiStream.h"
 #include "types/MemoryManager.h"
@@ -8,7 +9,6 @@
 #include <new>
 #include "global_names.h"  // global names
 struct MemoryManager;
-extern "C" __declspec(thread) unsigned tls_memContext;
 extern "C" char DAT_1420d2238[];
 extern "C" char DAT_1420d2254[];
 // 140cde250
@@ -17,16 +17,6 @@ namespace {
 static __forceinline void* MMAllocate(size_t size) {
     return MemoryManager::Instance().Allocate(size, 0, false);
 }
-
-struct TagScope {
-    unsigned prev;
-    __forceinline TagScope(unsigned tag) : prev(tls_memContext) {
-        tls_memContext = tag;
-    }
-    __forceinline ~TagScope() {
-        tls_memContext = prev;
-    }
-};
 
 struct Elem20 {
     uint32_t a;
@@ -72,7 +62,7 @@ static __forceinline void StreamRead(Stream* s, void* dst, uint32_t bytes, const
 void hkPackedNiTriStripsData::LoadBinary_141085680(NiStream* streamOwner) {
     SKD_FN(141085680);
     hkPackedNiTriStripsData* self = this;
-    TagScope tag(0x35);
+    AutoMemContext tag(MC_HAVOK_SHAPE);
 
     Stream* s = (Stream*)streamOwner->iStr;
     uint32_t stride = 4;

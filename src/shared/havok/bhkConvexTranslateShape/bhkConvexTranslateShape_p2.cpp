@@ -1,9 +1,10 @@
 // bhkConvexTranslateShape: the methods of the class, one per function of the original (docs/code-layout.md).
 // Layout: types/bhkConvexTranslateShape.h
 // Part 2: methods whose helper headers / declarations cannot share a translation unit with bhkConvexTranslateShape.cpp.
+#include "mem_context.h"
+#include "mem_context.h"
 #include "types/bhkRefObject.h"
 #include "types/bhkConvexTranslateShape.h"
-#include "tls_block.h"  // ModuleTlsBlock: typing view of the module TLS block
 #include "types/MemoryManager.h"
 #include <windows.h>
 #include <intrin.h>
@@ -21,24 +22,7 @@ extern "C" int DAT_143338878;
 extern "C" int DAT_14369a278;
 struct MemoryManager;
 // 140cde250
-namespace {
-struct TagScope {
-    int* slot;
-    int old;
-    TagScope(int* s, int v) : slot(s), old(*s) { *s = v; }
-    ~TagScope() { *slot = old; }
-};
-}
-extern "C" __declspec(thread) unsigned tls_memContext;
 // module TLS +0x768: the allocation-tag word
-namespace {
-struct TagScope_1410ae000 {
-    unsigned old;
-    explicit TagScope_1410ae000(unsigned v) : old(tls_memContext) { tls_memContext = v; }
-    ~TagScope_1410ae000() { tls_memContext = old; }
-};
-}
-
 // sub_1410ae090  name: bhkConvexTranslateShape::bhkConvexTranslateShape  // src: GUESS (confidence: high) (calls base ctor bhkRefObject, sets vtable chain, zeroes fields, returns this; called by Allocate)
 // sub_1410ae090: bhkConvexTranslateShape-chain ctor (base ctor, field init, vptr chain, refcount-style counter bumps); returns this.
 bhkConvexTranslateShape* bhkConvexTranslateShape::Construct() {
@@ -63,10 +47,8 @@ bhkConvexTranslateShape* bhkConvexTranslateShape::Construct() {
 // static
 bhkConvexTranslateShape* bhkConvexTranslateShape::Create_1410ad850() {
     SKD_FN(1410ad850);
-    unsigned tlsSlotIndex = g_tls_index;  // src: GUESS (medium)
-    ModuleTlsBlock* tlsBlock = (ModuleTlsBlock*)*(char**)(__readgsqword(0x58) + (unsigned long long)tlsSlotIndex * 8);  // src: GUESS (medium)
     // Tag the thread-local block while allocating; restored by the guard's destructor.
-    TagScope tagGuard((int*)&tlsBlock->memContext, 0x35);  // src: GUESS (high)
+    AutoMemContext tagGuard(MC_HAVOK_SHAPE);  // src: GUESS (high)
     // MemoryManager allocation of 0x28 bytes.
     bhkConvexTranslateShape* block = (bhkConvexTranslateShape*)MemoryManager::Instance().Allocate(0x28, 0, false);  // src: GUESS (medium)
     if (block)
@@ -79,7 +61,7 @@ bhkConvexTranslateShape* bhkConvexTranslateShape::Create_1410ad850() {
 // static
 bhkConvexTranslateShape* bhkConvexTranslateShape::Allocate() {
     SKD_FN(1410ae000);
-    TagScope_1410ae000 tagScope(0x35);  // src: GUESS (medium) sets the allocation tag for the scope
+    AutoMemContext tagScope(MC_HAVOK_SHAPE);  // src: GUESS (medium) sets the allocation tag for the scope
     bhkConvexTranslateShape* block = (bhkConvexTranslateShape*)MemoryManager::Instance().Allocate(sizeof(bhkConvexTranslateShape), 0, false);  // src: GUESS (medium) raw storage for the object
     if (block)
         block = block->Construct();  // src: GUESS (low) post-init of the new object

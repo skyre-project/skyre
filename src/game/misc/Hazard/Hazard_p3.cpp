@@ -1,6 +1,7 @@
 // Hazard: the methods of the class, one per function of the original (docs/code-layout.md).
 // Layout: types/Hazard.h
 // Part 3: methods whose helper headers / declarations cannot share a translation unit with Hazard.cpp.
+#include "mem_context.h"
 #include "types/Hazard.h"
 #include "types/BGSHazard.h"
 #include "types/Struct_1407ed000.h"
@@ -52,16 +53,7 @@ extern "C" void BSUtilities_GetRotationZToVectorTranspose(void*, void*);  // 140
 extern "C" void UnitCross_6f9e0(void*, void*, ...);  // 14056f9e0
 extern "C" void sub_1402eedb0(void*, void*);
 extern "C" void Hazard_Manager_Add(void*, void*);  // 1407ed000
-extern "C" __declspec(thread) unsigned tls_memContext;
 namespace {
-struct TagScope {
-    unsigned old;
-    __forceinline TagScope(unsigned v) {
-        old = tls_memContext;
-        tls_memContext = v;
-    }
-    __forceinline ~TagScope() { tls_memContext = old; }
-};
 struct RefPtr {
     char* p;
     __forceinline RefPtr() : p(0) {}
@@ -158,7 +150,7 @@ struct HazardSlots_vtbl {
 void* Hazard::Spawn(void* d__p) {
     SKD_FN(1407edab0);
     Desc* d = (Desc*)d__p;
-    TagScope tag(0x5e);
+    AutoMemContext tag(MC_GAME_HAZARD);
     Hazard_1407edab0* h = 0;
     if (!d->base || !d->cell) return h;
     if (!d->noThrottle) {

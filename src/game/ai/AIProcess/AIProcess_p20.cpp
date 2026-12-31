@@ -1,6 +1,7 @@
 // AIProcess: the methods of the class, one per function of the original (docs/code-layout.md).
 // Layout: types/AIProcess.h
 // Part 4: methods whose helper headers / declarations cannot share a translation unit with AIProcess.cpp.
+#include "mem_context.h"
 #include "types/ProcessLists.h"
 #include "types/GuardActorPackageData.h"
 #include "types/DetectionState.h"
@@ -342,8 +343,7 @@ void AIProcess::UpdateDetection(Actor* skipRef /* src: GUESS (medium) */) {
 //   Runs under alloc tag 0x75.
 unsigned char AIProcess::ProcessGreet_High(Actor* actor /* src: GUESS (high) */, TESTopic* package /* src: GUESS (medium) */, TESTopicInfo* targetData /* src: GUESS (low) */, int unusedArg /* src: GUESS (low) */, char stateByte /* src: GUESS (low) */, char forceFlag /* src: GUESS (low) */, char clearState /* src: GUESS (medium) */) {
     SKD_FN(14070a780);
-    unsigned savedTlsTag = tls_memContext;  // src: GUESS (medium)
-    tls_memContext = 0x75;
+    AutoMemContext tag(MC_AI_DIALOGUE);
     this->high->unequippedArmorToSwim = stateByte;
     unsigned char result = 1;  // src: GUESS (high)
     if (clearState) this->high->isDoingSayTo = 1;
@@ -467,7 +467,6 @@ unsigned char AIProcess::ProcessGreet_High(Actor* actor /* src: GUESS (high) */,
         if (((_InterlockedExchangeAdd((volatile long*)&refCountBase->_refCount, -1) - 1) & 0x3ff) == 0)
             refCountBase->DeleteThis();
     }
-    tls_memContext = savedTlsTag;
     return result;
 }
 

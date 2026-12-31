@@ -1,6 +1,7 @@
 // InventoryChanges: the methods of the class, one per function of the original (docs/code-layout.md).
 // Layout: types/InventoryChanges.h
 // Part 6: methods whose helper headers / declarations cannot share a translation unit with InventoryChanges.cpp.
+#include "mem_context.h"
 #include "types/InventoryChanges.h"
 #include "types/MemoryManager.h"
 #include "types/TESObjectREFR.h"
@@ -41,7 +42,6 @@ struct Owner;
 struct Changes;
 struct Entry;
 }
-extern "C" __declspec(thread) unsigned tls_memContext;
 extern "C" char desc_1420dba80[];
 extern "C" char desc_1420e0118[];
 extern "C" void* MemoryManager_Allocate_0b9f0(unsigned long long size);  // 14010b9f0
@@ -72,19 +72,6 @@ namespace {
 static __forceinline void* mm_alloc(size_t sz) {
     return MemoryManager::Instance().Allocate(sz, 0, false);
 }
-
-struct TagScope {
-    unsigned* slot;
-    unsigned old;
-    __forceinline TagScope(unsigned tag) {
-        slot = &tls_memContext;
-        old = *slot;
-        *slot = tag;
-    }
-    __forceinline ~TagScope() {
-        *slot = old;
-    }
-};
 
 struct LockGuard {
     unsigned* lk;
@@ -227,7 +214,7 @@ void InventoryChanges::CreateCopyofList(void* a2__p, TESObjectREFR* targetRef /*
     SKD_FN(14023d080);
     Struct_14023d080* srcChanges = (Struct_14023d080*)this;
     Changes* destChanges = (Changes*)a2__p;
-    TagScope tagGuard(0x62);
+    AutoMemContext tagGuard(MC_GAME_INVENTORY);
 
     unsigned int ownerHandle = 0;
     targetRef->GetHandle(&ownerHandle);

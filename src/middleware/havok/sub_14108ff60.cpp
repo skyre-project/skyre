@@ -1,5 +1,6 @@
 // name: hkMalleableConstraintCinfo::CloneData  // src: LE_MAP (by vtable slot, confidence: high: slot 0x1 of hkConstraintCinfo; the LE vtable of the class has the same number of slots and this function there; 3 of 3 other sourced functions in this slot have the name)
 // sub_14108ff60: clone/initialize 0x40-byte object from [rcx+8] and invoke sub_1410910a0
+#include "mem_context.h"
 #include "types/hkMalleableConstraintCinfo.h"
 #include "types/hkMemoryAllocator.h"
 #include "types/hkMemoryRouter.h"
@@ -40,7 +41,6 @@ static_assert(sizeof(Struct_14108ff60_src) == 0x40, "Struct_14108ff60_src layout
 
 struct RefObj;
 
-extern "C" __declspec(thread) unsigned tls_memContext;
 extern "C" unsigned int DAT_14325a844;
 
 extern "C" char* ahkpMalleableConstraintData_ctor(char* self);  // 141090810
@@ -50,20 +50,8 @@ extern "C" void hkReferencedObject_RemoveReference(RefObj* obj);  // 140aa2770
 extern "C" char* hkpBridgeConstraintAtom_init(char* a, char* b);  // 140b70360
 extern "C" void hkConstraintCinfo_CloneData(char* a1, char* newChild);  // 1410910a0
 
-namespace {
-struct TagScope {
-    unsigned old;
-    __forceinline TagScope(unsigned tag) : old(tls_memContext) {
-        tls_memContext = tag;
-    }
-    __forceinline ~TagScope() {
-        tls_memContext = old;
-    }
-};
-}  // namespace
-
 extern "C" void sub_14108ff60(hkMalleableConstraintCinfo* cinfoIn /* src: GUESS (medium) */, Struct_14108ff60_a2* dataOut /* src: GUESS (medium) */, char* cloneOpts /* src: GUESS (medium) */) {
-    TagScope scope(0x32);
+    AutoMemContext scope(MC_HAVOK_CONSTRAINT);
     Struct_14108ff60_src* src = (Struct_14108ff60_src*)cinfoIn->unk08;
     if (!dataOut) {
         hkMemoryRouter* tls = (hkMemoryRouter*)TlsGetValue(hkMemoryRouter_s_memoryRouter);

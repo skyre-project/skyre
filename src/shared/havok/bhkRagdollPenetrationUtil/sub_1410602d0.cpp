@@ -1,5 +1,6 @@
 // name: bhkRagdollPenetrationUtil::~bhkRagdollPenetrationUtil  // src: GUESS (confidence: low) (releases two refcounted members, deletes a third via vtable, then tail-calls a base cleanup on the r)
 // sub_1410602d0: TLS-tagged teardown of three owned members, then tail-call into sub_1410616b0(&a1[4]).
+#include "mem_context.h"
 #include "polymorphic_object.h"
 #include <windows.h>
 #include <stdint.h>
@@ -25,23 +26,10 @@ struct RefObj;
 extern "C" void hkReferencedObject_RemoveReference(RefObj* obj);  // 140aa2770
 extern "C" void bhkRagdollPenetrationUtil_ConstrainedSystem_dtor(void* arr);  // 1410616b0
 
-namespace {
-extern "C" __declspec(thread) unsigned tls_memContext;  // module TLS +0x768
-
-struct TagScope {
-    unsigned* slot;
-    unsigned old;
-    explicit TagScope(unsigned v /* src: GUESS (medium) */) : slot(&tls_memContext), old(tls_memContext) {
-        *slot = v;
-    }
-    ~TagScope() { *slot = old; }
-};
-}
-
 // locals: src: GUESS (confidence: medium) (named from their use)
 extern "C" void sub_1410602d0(Struct_1410602d0_slots* slots /* src: GUESS (medium) */) {
     {
-        TagScope g(0x36);  // src: GUESS (medium)
+        AutoMemContext g(MC_HAVOK_CONTROLLER);  // src: GUESS (medium)
         Opaque_1410602d0_c1* firstRef = (Opaque_1410602d0_c1*)slots->firstRef;  // src: GUESS (medium)
         if (firstRef)
             hkReferencedObject_RemoveReference((RefObj*)firstRef);

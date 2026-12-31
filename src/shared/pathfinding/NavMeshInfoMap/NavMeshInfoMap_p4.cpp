@@ -1,5 +1,6 @@
 // NavMeshInfoMap: the methods of the class, one per function of the original (docs/code-layout.md).
 // Layout: types/NavMeshInfoMap.h
+#include "mem_context.h"
 #include "polymorphic_object.h"
 #include "types/TESForm.h"
 #include "types/TESFile.h"
@@ -146,7 +147,6 @@ struct Struct_1404c6ce0_hashWord {
 };
 static_assert(sizeof(Struct_1404c6ce0_hashWord) == 0x10, "Struct_1404c6ce0_hashWord layout");
 }
-extern "C" __declspec(thread) unsigned tls_memContext;
 extern "C" bool TESFile_GetMaster(char* a);  // 1401ce3e0
 extern "C" TESFile* TESForm_GetFile(char* form, int n);  // 1401e5ae0
 extern "C" void sub_1404c28a0(char* a);
@@ -156,16 +156,6 @@ extern "C" void BSReadWriteLock_LockForWrite(volatile unsigned long* lock);  // 
 extern "C" void BSReadWriteLock_UnlockForWrite(char* lock);  // 140ce3520
 extern "C" void operator_delete_sized(void* block, unsigned int size);  // 1415a743c
 namespace {
-
-struct TagScope {
-    unsigned old;
-    __forceinline TagScope(unsigned tag) : old(tls_memContext) {
-        tls_memContext = tag;
-    }
-    __forceinline ~TagScope() {
-        tls_memContext = old;
-    }
-};
 
 struct LockScope {
     char* lock;
@@ -208,7 +198,7 @@ struct Guard {
     unsigned saved;
     char* lock;
     explicit Guard(char* l) : saved(tls_memContext), lock(l) {
-        tls_memContext = 0x4d;
+        tls_memContext = MC_NM_METADATA;
         BSReadWriteLock_LockForWrite((volatile unsigned long*)lock);
     }
     ~Guard() {
@@ -308,14 +298,6 @@ struct HeapFunctor {
     void* vt;
     void* arr;
 };
-struct TagScope_1404c6ce0 {
-    unsigned old;
-    TagScope_1404c6ce0(unsigned v) {
-        old = tls_memContext;
-        tls_memContext = v;
-    }
-    ~TagScope_1404c6ce0() { tls_memContext = old; }
-};
 }
 namespace {
 // Struct_1404c6f30_infoList: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
@@ -330,19 +312,11 @@ static_assert(sizeof(Struct_1404c6f30_infoList) == 0x18, "Struct_1404c6f30_infoL
 extern "C" void BSTArrayBase_MoveItems(void* cnt, void* data, int idx, int src, int n, int elemSize);  // 140ce0980
 extern "C" __declspec(dllimport) int* __cdecl _errno(void);
 extern "C" __declspec(dllimport) void __cdecl _invalid_parameter_noinfo(void);
-namespace {
-struct TagScope_1404c6f30 {
-    unsigned old;
-    TagScope_1404c6f30(unsigned v) : old(tls_memContext) { tls_memContext = v; }
-    ~TagScope_1404c6f30() { tls_memContext = old; }
-};
-}
-
 // sub_1404c5810  name: NavMeshInfoMap::DeleteNavMeshInfo  // src: FO4_PDB (?DeleteNavMeshInfo@NavMeshInfoMap@@QEAAXI@Z, matched within its source file (tools: small pool), confidence: high: second source: the LE pair found the same way)
 // sub_1404c5810: scatter-table entry removal and cleanup under lock +0xE0 (alloc tag 0x4D)
 void NavMeshInfoMap::Remove(unsigned int key /* src: GUESS (medium) */) {
     SKD_FN(1404c5810);
-    TagScope tag(0x4D);  // src: GUESS (medium) allocation tag for this removal
+    AutoMemContext tag(MC_NM_METADATA);  // src: GUESS (medium) allocation tag for this removal
     // the lock guards the whole map removal
     LockScope lock((char*)&this->mapLock);  // src: GUESS (medium) RAII guard on mapLock
 
@@ -565,7 +539,7 @@ long long NavMeshInfoMap::FindCellNavMeshes(TESObjectCELL* cell /* src: GUESS (m
 // sub_1404c6ce0: Lookup/insert of an object into a (key -> array) hash table under a TLS tag; falls back to node creation and sub_1404c73e0.
 __int64 NavMeshInfoMap::AddFormToKeyList(Struct_1404c4160* srcForm /* src: GUESS (low) */) {
     SKD_FN(1404c6ce0);
-    TagScope_1404c6ce0 tag(0x4D);
+    AutoMemContext tag(MC_NM_METADATA);
     TESForm* altForm;  // src: GUESS (low)
     PathingCell* primary;  // src: GUESS (low)
     Struct_1404c6ce0_list* list;  // src: GUESS (medium)
@@ -670,7 +644,7 @@ L27:
 // is unlinked and the list object is destroyed and freed.
 void NavMeshInfoMap::RemoveNavMeshInfo(char* info /* src: GUESS (medium) */) {
     SKD_FN(1404c6f30);
-    TagScope_1404c6f30 tag(0x4d);
+    AutoMemContext tag(MC_NM_METADATA);
     PathingCell* keyObj = (PathingCell*)((Struct_1404c6f30_info*)info)->cell;  // src: GUESS (low)
     TESForm* keyForm = keyObj->GetWaterForm();  // src: GUESS (medium)
     unsigned keyLo = keyForm ? keyForm->formID : keyObj->pathingCellInfo.unk04;  // src: GUESS (low)

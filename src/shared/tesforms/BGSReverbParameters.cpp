@@ -136,7 +136,7 @@ unsigned int BGSReverbParameters::Load_140328c10(TESFile* mod) {
                     this->LoadVMData(mod);
                     break;
                 case 0x44494445: {  // EDID
-                    TagScope scope(0x65);
+                    AutoMemContext scope(MC_GAME_FORMS);
                     ScrapBuf buf(mod->actualChunkSize, 8);
                     Opaque_140328c10_editorIdBuf* editorIdBuf = (Opaque_140328c10_editorIdBuf*)buf.p;  // src: GUESS (medium) (scrap buffer holding the editor ID)
                     mod->ReadData(editorIdBuf, 0x200);

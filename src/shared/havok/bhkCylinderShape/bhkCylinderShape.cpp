@@ -1,5 +1,7 @@
 // bhkCylinderShape: the methods of the class, one per function of the original (docs/code-layout.md).
 // Layout: types/bhkCylinderShape.h
+#include "mem_context.h"
+#include "mem_context.h"
 #include "types/hkMemoryAllocator.h"
 #include "types/MemoryManager.h"
 #include "types/bhkSerializable.h"
@@ -17,7 +19,6 @@
 #include "types/BSStream.h"
 #include "types/NiStream.h"
 #include "skd_ints.h"
-#include "tls_block.h"  // ModuleTlsBlock: typing view of the module TLS block
 #include "global_names.h"  // global names
 
 namespace {
@@ -67,59 +68,18 @@ extern "C" void** bhkConvexShape_dtor_83bd0(bhkConvexShape* self);  // 141083bd0
 extern "C" void SpinLock_Acquire(void);  // 141082bf0
 extern "C" void SpinLock_Release(void);  // 141082ca0
 extern "C" unsigned DAT_14369a278;
-namespace {
-struct TagScope {
-    int* slot;
-    int saved;
-    __forceinline TagScope(int tag) {
-        slot = (int*)((char*)*((char**)__readgsqword(0x58) + g_tls_index) + 0x768);
-        saved = *slot;
-        *slot = tag;
-    }
-    __forceinline ~TagScope() { *slot = saved; }
-};
-}
 extern "C" void* bhkShape_CopyMembers(bhkShape* self, bhkShape* dest, void* a3);  // 141082e70
 extern "C" float DAT_141b5be28;
 extern "C" void sub_1410b0390(bhkRefObject* self, void* node);
 extern "C" float DAT_1433378e4;
-extern "C" __declspec(thread) unsigned tls_memContext;
 // module TLS +0x768
-namespace {
-struct TagScope_1410af9d0 {
-    unsigned old;
-    explicit TagScope_1410af9d0(unsigned v) {
-        old = tls_memContext;
-        tls_memContext = v;
-    }
-    ~TagScope_1410af9d0() { tls_memContext = old; }
-};
-}
 // module TLS +0x768
-namespace {
-struct TagScope_1410afad0 {
-    unsigned* p;
-    unsigned old;
-    TagScope_1410afad0(unsigned v) : p(&tls_memContext), old(*p) { *p = v; }
-    ~TagScope_1410afad0() { *p = old; }
-};
-}
 struct RefObj;
 extern "C" unsigned int DAT_14325a844;
 extern "C" float DAT_1420c288c;
 extern "C" void hkReferencedObject_RemoveReference(RefObj* obj);  // 140aa2770
 extern "C" void* hkpCylinderShape_ctor_42980(void* self, const void* vertexA, const void* vertexB, float cylinderRadius, float a5);  // 140b42980
 namespace {
-
-struct TagScope_1410afb80 {
-    unsigned old;
-    __forceinline TagScope_1410afb80(unsigned tag) : old(tls_memContext) {
-        tls_memContext = tag;
-    }
-    __forceinline ~TagScope_1410afb80() {
-        tls_memContext = old;
-    }
-};
 
 struct HkCylShape {
     char pad[0x70];
@@ -154,14 +114,6 @@ extern "C" void operator_delete_sized(void* block, unsigned int size) throw(...)
 struct MemoryManager;
 // 140cde250
 namespace {
-struct TagScope_1410af7d0 {
-    unsigned* slot;
-    unsigned old;
-    TagScope_1410af7d0(unsigned* s, unsigned v) : slot(s), old(*s) { *s = v; }
-    ~TagScope_1410af7d0() { *slot = old; }
-};
-}
-namespace {
 struct TagScope_1410b0450 {
     unsigned* slot;
     unsigned old;
@@ -186,7 +138,7 @@ void** bhkCylinderShape::DeletingDtor_1410af790(long long unusedArg /* src: GUES
 // sub_1410af870  name: bhkCylinderShape::CreateClone  // src: LE_MAP (by vtable slot, confidence: high: slot 0x17 of NiObject; 214 of 214 other sourced functions in this slot have the name)
 void* bhkCylinderShape::CreateAndRegisterObject(void* payload /* src: GUESS (low) */) {
     SKD_FN(1410af870);
-    TagScope tag(0x35);  // restores the TLS tag slot on return
+    AutoMemContext tag(MC_HAVOK_SHAPE);  // restores the TLS tag slot on return
     bhkCylinderShape* constructed;  // src: GUESS (medium)
     bhkCylinderShape* alloc = (bhkCylinderShape*)MemoryManager::Instance().Allocate(0x28ull, 0, false);  // src: GUESS (medium)
     if (alloc)
@@ -223,7 +175,7 @@ __int64 bhkCylinderShape::GetScaledShapeData(bhkShape* extra /* src: GUESS (low)
 // sub_1410af9d0: lazy-init getter for this+0x18 under a TLS tag guard (0x35), returns this->+0x18
 __int64 bhkCylinderShape::GetOrCreateShapeInfo(bool* wasCreated /* src: GUESS (medium) */) {
     SKD_FN(1410af9d0);
-    TagScope_1410af9d0 tag(0x35);  // src: GUESS (low) (RAII restore of allocation tag for this scope)
+    AutoMemContext tag(MC_HAVOK_SHAPE);  // src: GUESS (low) (RAII restore of allocation tag for this scope)
     bhkSerializable* existing = this->serializable;  // src: GUESS (medium)
     *wasCreated = (existing == 0);
     if (!existing) {
@@ -252,7 +204,7 @@ __int64 bhkCylinderShape::GetOrCreateShapeInfo(bool* wasCreated /* src: GUESS (m
 // Sets TLS tag 0x35 around a conditional heap release of a1->+0x18, then restores the tag.
 void bhkCylinderShape::KillCinfo(bool enable /* src: GUESS (low) */) {
     SKD_FN(1410afad0);
-    TagScope_1410afad0 tlsTag(0x35);  // src: GUESS (high)
+    AutoMemContext tlsTag(MC_HAVOK_SHAPE);  // src: GUESS (high)
     if (enable) {
         bhkSerializable* serializableRaw = this->serializable;  // src: GUESS (medium)
         if (serializableRaw) {
@@ -276,7 +228,7 @@ int bhkCylinderShape::Init(float* shapeData /* src: GUESS (low) */) {
         _mm_unpacklo_ps(_mm_load_ss(&shapeData[5]), _mm_load_ss(&shapeData[7])));
     float radius /* src: GUESS (medium) */ = shapeData[12];
     {
-        TagScope_1410afb80 scope(0x35);
+        AutoMemContext scope(MC_HAVOK_SHAPE);
         RefObj* shape = (RefObj*)new HkCylShape(&pointA, &pointB, radius, hkConvexShapeDefaultRadius);
         this->SetReferencedObject((hkReferencedObject*)shape);
         hkReferencedObject_RemoveReference(shape);
@@ -376,8 +328,7 @@ bhkCylinderShape* bhkCylinderShape::DeletingDtor_1410b05a0(unsigned int flags) n
 // static
 bhkCylinderShape* bhkCylinderShape::Create_1410af7d0() {
     SKD_FN(1410af7d0);
-    ModuleTlsBlock* tlsBlock = (ModuleTlsBlock*)((void**)__readgsqword(0x58))[g_tls_index];  // src: GUESS (medium)
-    TagScope_1410af7d0 tag((unsigned*)&tlsBlock->memContext, 0x35);
+    AutoMemContext tag(MC_HAVOK_SHAPE);
     // Allocation is 0x28 bytes, matching the bhkCylinderShape known prefix size.
     bhkCylinderShape* allocation = (bhkCylinderShape*)MemoryManager::Instance().Allocate(0x28, 0, 0);  // src: GUESS (medium)
     if (allocation)
@@ -389,11 +340,11 @@ bhkCylinderShape* bhkCylinderShape::Create_1410af7d0() {
 // static
 bhkCylinderShape* bhkCylinderShape::Create_1410b0450() {
     SKD_FN(1410b0450);
-    unsigned* tagSlot = (unsigned*)(*((char**)__readgsqword(0x58) + g_tls_index) + 0x768);  // src: GUESS (medium)
+    unsigned* tagSlot = &tls_memContext;  // src: GUESS (medium)
     TagScope_1410b0450 tagGuard;  // src: GUESS (medium)
     tagGuard.slot = tagSlot;
     tagGuard.old = *tagSlot;
-    *tagSlot = 0x35;
+    *tagSlot = MC_HAVOK_SHAPE;
     bhkCylinderShape* obj = (bhkCylinderShape*)MemoryManager::Instance().Allocate(0x28, 0, false);  // src: GUESS (medium)
     if (obj)
         obj = obj->Construct();  // src: GUESS (low)

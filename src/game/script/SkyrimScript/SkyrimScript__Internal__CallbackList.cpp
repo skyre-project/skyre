@@ -1,5 +1,7 @@
 // SkyrimScript__Internal__CallbackList: the methods of the class, one per function of the original (docs/code-layout.md).
 // Layout: types/SkyrimScript__Internal__CallbackList.h
+#include "mem_context.h"
+#include "mem_context.h"
 #include "polymorphic_object.h"
 #include "types/SkyrimScript__Store.h"
 #include "ref_release.h"
@@ -172,7 +174,6 @@ struct Variant {
     unsigned long long b;
 };
 }
-extern "C" __declspec(thread) unsigned tls_memContext;
 #include "types/_nested.h"
 #include "global_names.h"  // global names
 struct BSStringPool__Entry;
@@ -326,12 +327,6 @@ struct Node {
     volatile long* obj;
     Node* next;
 };  // src: GUESS (medium) (key, refcounted obj, bucket chain link)
-struct TagScope {
-    unsigned int* slot;
-    unsigned int old;  // src: GUESS (medium) (slot to restore on scope exit)
-    TagScope(unsigned int* s, unsigned int v) : slot(s), old(*s) { *s = v; }
-    ~TagScope() { *slot = old; }
-};
 __forceinline void release_obj(volatile long* o) {  // src: GUESS (low) (refcounted object being released)
     BSFixedString_Release((clib::BSFixedString*)(o + 6));
     operator_delete_sized((void*)o, 0x20);
@@ -345,7 +340,7 @@ __forceinline void release_obj(volatile long* o) {  // src: GUESS (low) (refcoun
 unsigned SkyrimScript__Internal__CallbackList::Flush() {
     SKD_FN(1409adbb0);
     unsigned prevAllocTag = tls_memContext;  // src: GUESS (medium) saved tag, restored at exit
-    tls_memContext = 0x14;
+    tls_memContext = MC_VM_SYSTEM;
     unsigned index;  // src: GUESS (medium)
     for (index = 0; index < this->pendingLatentReturns.size; ++index) {
         Struct_1409adbb0_entry* entry = (Struct_1409adbb0_entry*)((char**)this->pendingLatentReturns.data)[(unsigned long long)index];  // src: GUESS (medium) pending entry
@@ -656,9 +651,7 @@ long long SkyrimScript__Internal__CallbackList::FindAndAcquire(long long key /* 
             atEnd = ((unsigned long long*)node == (unsigned long long*)self->registeredHandles.sentinel);
         }
     }
-    int* tlsSlot = (int*)(*(char**)((char*)__readgsqword(0x58) + (unsigned long long)g_tls_index * 8) + 0x768);  // src: GUESS (medium) per-thread tag slot
-    int savedTlsTag = *tlsSlot;  // src: GUESS (medium) previous tag, restored at exit
-    *tlsSlot = 0x14;
+    AutoMemContext tag(MC_VM_SYSTEM);
     Struct_1409b1300_newNode* newNode = (Struct_1409b1300_newNode*)MemoryManager::Instance().Allocate(0x20, 0, false);  // src: GUESS (medium) pooled node from allocator
     outNodes[0] = newNode;
     if (newNode) {
@@ -686,7 +679,6 @@ long long SkyrimScript__Internal__CallbackList::FindAndAcquire(long long key /* 
     }
     BSScript__IObjectHandlePolicy* obj = self->handlePolicy;  // src: GUESS (low) callback target object
     obj->PersistHandle(lookupKey);
-    *tlsSlot = savedTlsTag;
     return (long long)g.p;
 }
 
@@ -694,8 +686,7 @@ long long SkyrimScript__Internal__CallbackList::FindAndAcquire(long long key /* 
 // sub_1409b2430: hash-map lookup/erase of key a2 under a TLS tag guard, releasing refcounted nodes
 unsigned int SkyrimScript__Internal__CallbackList::RemoveEvent(unsigned long long key /* src: GUESS (medium) */) {
     SKD_FN(1409b2430);
-    char* tls = ((char**)__readgsqword(0x58))[(g_tls_index)];  // src: GUESS (medium) (per-thread storage block)
-    TagScope tag((unsigned int*)(tls + 0x768), 0x14);  // src: GUESS (medium) (TLS tag guard, restored on return)
+    AutoMemContext tag(MC_VM_SYSTEM);  // src: GUESS (medium) (TLS tag guard, restored on return)
 
     unsigned int keyHash;  // src: GUESS (high)
     BSCRC32_CRC_8Bytes(&keyHash, key);
@@ -755,5 +746,5 @@ unsigned int SkyrimScript__Internal__CallbackList::RemoveEvent(unsigned long lon
         }
     }
 done:
-    return tag.old;
+    return tag.iOldMemContext;
 }

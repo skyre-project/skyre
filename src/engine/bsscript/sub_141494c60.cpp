@@ -164,7 +164,6 @@ static __forceinline void AddUnlinked(ObjectTypeInfo* self, Function* function, 
 }
 
 extern "C" bool sub_141494c60(ObjectTypeInfo* self, Function* apFunction /* name src: FO4_PDB */, SkyrimScript__Logger* arErrorLogger /* name src: FO4_PDB */) {
-    const unsigned int kAllocationTag = 0x17;
 
     ErrorLog log;
     log.logger = arErrorLogger;
@@ -172,7 +171,7 @@ extern "C" bool sub_141494c60(ObjectTypeInfo* self, Function* apFunction /* name
         log.Add(kError, "error: Cannot bind a nullptr function to type %s.", self->name);
         return false;
     }
-    game::AllocationTag tag(kAllocationTag);
+    AutoMemContext tag(MC_VM_TYPES);
 
     // The names are interned: equal names have equal addresses.
     const char** typeName = (const char**)apFunction->GetObjectTypeName();

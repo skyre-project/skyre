@@ -1,5 +1,6 @@
 // BGSGamebryoSequenceGeneratorHolderSingleton: the methods of the class, one per function of the original (docs/code-layout.md).
 // Layout: types/BGSGamebryoSequenceGeneratorHolderSingleton.h
+#include "mem_context.h"
 #include "types/NiAVObject.h"
 #include "types/NiControllerSequence.h"
 #include "types/NiObjectNET.h"
@@ -38,7 +39,6 @@ static_assert(sizeof(Struct_14054c830_generator) == 0x6E, "Struct_14054c830_gene
 // Opaque_14054c830_context: an object the code only passes on; src: SHAPE (class not known)
 struct Opaque_14054c830_context;
 
-extern "C" __declspec(thread) unsigned tls_memContext;
 extern "C" unsigned long long BShkbAnimationGraph_GetRootNode(char* a);  // 140bd02e0
 extern "C" char** BSFixedString_ctor_b0f90(char** out, const char* str);  // 140eb0f90
 extern "C" void** BSFixedString_ctor_b1040(void** dst, void* const* src);  // 140eb1040
@@ -48,15 +48,6 @@ extern "C" void BGSGamebryoSequenceGeneratorHolderSingleton_RetrieveEventsFromSe
 extern "C" char DAT_14331dd58[];
 extern "C" float DAT_141b5be28;
 namespace {
-struct TagScope {
-    unsigned old;
-    __forceinline TagScope(unsigned tag) : old(tls_memContext) {
-        tls_memContext = tag;
-    }
-    __forceinline ~TagScope() {
-        tls_memContext = old;
-    }
-};
 
 struct FixedStr {
     char* data;
@@ -102,7 +93,7 @@ __forceinline void SetSingleton(SingletonTag* singleton /* src: GUESS (medium) *
 // sub_14054c830: looks up a synchronized animation entry by BSFixedString key, configures it, and binds it via sub_14054cad0.
 unsigned int BGSGamebryoSequenceGeneratorHolderSingleton::ActivateSequenceImpl(hkbBehaviorGraph* behaviorGraph /* src: GUESS (medium) */, BGSGamebryoSequenceGenerator* generator /* src: GUESS (medium) */, float timeOffset /* src: GUESS (low) */, Opaque_14054c830_context* context /* src: GUESS (low) */) {
     SKD_FN(14054c830);
-    TagScope tag(0x3F);  // src: GUESS (low) (TLS allocation tag held for the lookup)
+    AutoMemContext tag(MC_GB_ANIMATION);  // src: GUESS (low) (TLS allocation tag held for the lookup)
     bool activated = false;  // src: GUESS (medium) (set once the sequence is bound)
     BShkbAnimationGraph* animGraph = (BShkbAnimationGraph*)(*(char**)&behaviorGraph->userData);  // src: GUESS (medium)
     NiControllerSequence* matched = nullptr;  // src: GUESS (medium) (sequence found under the key)

@@ -1,5 +1,6 @@
 // TutorialMenu: the methods of the class, one per function of the original (docs/code-layout.md).
 // Layout: types/TutorialMenu.h
+#include "mem_context.h"
 #include "types/IMenu.h"
 #include "types/TutorialMenu.h"
 #include <windows.h>
@@ -78,18 +79,6 @@ extern "C" void BSTArrayHeapAllocator_Deallocate(void** holder);
 extern "C" BSScaleformManager* DAT_14369b060;
 extern "C" char DAT_141981550[];
 extern "C" char DAT_1418f4e60[];
-extern "C" __declspec(thread) unsigned tls_memContext;
-namespace {
-struct TagScope {
-    unsigned old;
-    explicit TagScope(unsigned v /* src: GUESS (high) (new tag value stored into TLS) */) {
-        old = tls_memContext;
-        tls_memContext = v;
-    }
-    ~TagScope() { tls_memContext = old; }
-};
-}
-
 // sub_140986cd0  name: TutorialMenu::~TutorialMenu  // src: LE_MAP (??1TutorialMenu@@UAE@XZ, best candidate within its source file (tools: small pool), confidence: medium: score 8.8, 6.0 above the next one)
 // sub_140986cd0: TutorialMenu dtor body (vtable store, singleton teardown, conditional release of +0x30, base dtor tail call).
 void TutorialMenu::Destruct() {
@@ -304,7 +293,7 @@ void TutorialMenu::Revert() {
 // static
 TutorialMenu* TutorialMenu::Create() {
     SKD_FN(1409878e0);
-    TagScope tag(0x46);  // src: GUESS (low) (RAII guard restoring the previous TLS tag on exit)
+    AutoMemContext tag(MC_UI_SYSTEM);  // src: GUESS (low) (RAII guard restoring the previous TLS tag on exit)
     TutorialMenu* result = 0;  // src: GUESS (medium) (returned value, null on allocation failure)
     TutorialMenu* menu = (TutorialMenu*)((void* (*)(void*, unsigned, int))GMemory_pGlobalHeap->vtbl->Alloc_A)(GMemory_pGlobalHeap, 0x48, 0);  // src: GUESS (high) (allocated object, later written as the menu)
     result = menu;

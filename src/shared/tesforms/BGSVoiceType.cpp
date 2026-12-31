@@ -60,7 +60,7 @@ bool BGSVoiceType::Load(TESFile* mod) {
                 this->LoadVMData(mod);
                 break;
             case 0x44494445: {  // 'EDID'
-                TagScope scope(0x65);  // src: GUESS (medium) (scope guarding the scrap allocation)
+                AutoMemContext scope(MC_GAME_FORMS);  // src: GUESS (medium) (scope guarding the scrap allocation)
                 ScrapBuf buf(mod->actualChunkSize, 8);  // src: GUESS (medium) (scratch buffer for EDID text)
                 Opaque_1403aebd0_scrap* scrap = (Opaque_1403aebd0_scrap*)buf.p;  // src: GUESS (medium) (scratch pointer passed to SetEditorID)
                 mod->ReadData(scrap, 0x200);

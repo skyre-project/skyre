@@ -2,10 +2,10 @@
 // Query the CPU topology via kernel32!GetLogicalProcessorInformation (resolved at run time):
 // counts packages / cores / logical processors / NUMA nodes and records L1-L3 cache
 // descriptors into a 0x40-byte info block. Returns false if the API is missing or fails.
+#include "mem_context.h"
 #include "types/MemoryManager.h"
 #include <windows.h>
 
-extern "C" __declspec(thread) unsigned tls_memContext;
 
 #include <stdint.h>
 #include "global_names.h"  // global names
@@ -21,17 +21,6 @@ static_assert(sizeof(Struct_140ebb8c0_info_el) == 0x10, "Struct_140ebb8c0_info_e
 }
 
 namespace {
-
-struct TagScope {
-    unsigned* slot;
-    unsigned old;
-    __forceinline TagScope(unsigned v) {
-        slot = &tls_memContext;
-        old = *slot;
-        *slot = v;
-    }
-    __forceinline ~TagScope() { *slot = old; }
-};
 
 struct CacheInfo {
     int count;  // +0
@@ -65,7 +54,7 @@ __forceinline DWORD CountSetBits(ULONG_PTR mask) {
 }  // namespace
 
 extern "C" bool sub_140ebb8c0(CpuInfo* info) {
-    TagScope tag(0x59);
+    AutoMemContext tag(MC_GAME_SYSTEM);
     PSYSTEM_LOGICAL_PROCESSOR_INFORMATION buf = 0;
     DWORD len = 0;
     DWORD offset = 0;

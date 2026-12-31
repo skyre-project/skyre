@@ -1,5 +1,6 @@
 // NiFloatData: the methods of the class, one per function of the original (docs/code-layout.md).
 // Layout: types/NiFloatData.h
+#include "mem_context.h"
 #include "types/Struct_140f61890.h"
 #include "types/NiObject.h"
 #include "types/NiFloatData.h"
@@ -11,7 +12,6 @@
 #include "types/MemoryManager.h"
 #include <windows.h>
 #include "types/NiRefObject.h"
-#include "tls_block.h"  // ModuleTlsBlock: typing view of the module TLS block
 #include "global_names.h"  // global names
 struct Opaque_140f60b40_fn;
 
@@ -39,7 +39,6 @@ extern "C" char DAT_1417fffb8[];
 extern "C" char DAT_14331e700[];
 extern "C" long DAT_14331c620;
 struct MemoryManager;
-extern "C" __declspec(thread) unsigned tls_memContext;
 struct Opaque_140f60d90_a2;
 // sub_140f60df0: forwards this+0x10/0x20 and two floats to sub_140f606c0, then stores the 64-bit result back to this+0x18
 namespace {
@@ -193,7 +192,7 @@ NiFloatData* NiFloatData::CreateObject() {
     SKD_FN(140f60be0);
     unsigned* tlsSlot = &tls_memContext;  // src: GUESS (medium)
     unsigned savedTag = *tlsSlot;  // src: GUESS (medium)
-    *tlsSlot = 0x3D;
+    *tlsSlot = MC_GB_SYSTEM;
     NiFloatData* floatData = 0;  // src: GUESS (medium)
     try {
         floatData = (NiFloatData*)MemoryManager::Instance().Allocate(0x28, 0, 0);  // src: GUESS (low)
@@ -299,8 +298,7 @@ __int64 NiFloatData::GetSequenceData(float startTime /* src: GUESS (low) */, flo
 // static
 void* NiFloatData::Create() {
     SKD_FN(140f60fa0);
-    ModuleTlsBlock** tlsBlock = (ModuleTlsBlock**)__readgsqword(0x58);  // src: GUESS (medium)
-    unsigned* threadTag = &tlsBlock[g_tls_index]->memContext;  // src: GUESS (medium)
+    unsigned* threadTag = &tls_memContext;  // src: GUESS (medium)
     TagScope tagGuard(threadTag);  // restores the previous tag on return (src: GUESS (low))
     NiObject* mem = (NiObject*)MemoryManager::Instance().Allocate(0x28, 0, false);  // src: GUESS (medium)
     if (!mem)

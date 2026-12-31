@@ -1,5 +1,7 @@
 // NiPSysRotationModifier: the methods of the class, one per function of the original (docs/code-layout.md).
 // Layout: types/NiPSysRotationModifier.h
+#include "mem_context.h"
+#include "mem_context.h"
 #include "types/NiParticlesData.h"
 #include "types/NiCloningProcess.h"
 #include "types/NiParticleSystem.h"
@@ -14,7 +16,6 @@
 #include "types/NiObject.h"
 #include "types/NiPSysData.h"
 #include <intrin.h>
-#include "tls_block.h"  // ModuleTlsBlock: typing view of the module TLS block
 #include <string.h>
 #include "global_names.h"  // global names
 #include "array_element.h"
@@ -68,13 +69,7 @@ struct Struct_140fb8f20_targetData {
 };
 static_assert(sizeof(Struct_140fb8f20_targetData) == 0xA0, "Struct_140fb8f20_targetData layout");
 }
-extern "C" __declspec(thread) unsigned tls_memContext;
 namespace {
-struct TagScope {
-    unsigned old;
-    __forceinline TagScope(unsigned tag) : old(tls_memContext) { tls_memContext = tag; }
-    __forceinline ~TagScope() { tls_memContext = old; }
-};
 
 struct RotMod {
     char pad[0x50];
@@ -111,30 +106,13 @@ struct NiPSysModifier;
 extern "C" void NiPSysModifier_CopyMembers(NiPSysModifier* src, NiPSysModifier* dst, NiCloningProcess*);
 struct MemoryManager;
 // 140cde250
-namespace {
-struct TagScope_140fb8b10 {
-    unsigned* slot;
-    unsigned old;
-    TagScope_140fb8b10(unsigned* s, unsigned v) : slot(s), old(*s) { *s = v; }
-    ~TagScope_140fb8b10() { *slot = old; }
-};
-}
 extern "C" unsigned int DAT_14369a278;
-namespace {
-struct TagScope_140fb8ff0 {
-    int* slot;
-    int old;
-    TagScope_140fb8ff0(int* s, int v) : slot(s), old(*s) { *s = v; }
-    ~TagScope_140fb8ff0() { *slot = old; }
-};
-}
-
 // sub_140fb8610  name: NiPSysRotationModifier::CreateClone  // src: COMMONLIB (slot 0x17 of vtbl_141a66a20 (RTTI NiPSysRotationModifier) = NiObject::CreateClone in include/RE/N/NiObject.h)
 // NiPSysRotationModifier::CreateClone
 NiObject* NiPSysRotationModifier::CreateClone(void* cloning__p /* src: GUESS (medium) (passed through to base CopyMembers) */) {
     SKD_FN(140fb8610);
     NiCloningProcess* cloning = (NiCloningProcess*)cloning__p;
-    TagScope scope(0x42);  // src: GUESS (low) (allocation tag RAII guard)
+    AutoMemContext scope(MC_GB_PARTICLES);  // src: GUESS (low) (allocation tag RAII guard)
     NiPSysRotationModifier* mem = (NiPSysRotationModifier*)(RotMod::operator new(0x50));  // src: GUESS (medium) (raw allocation of the clone block)
     NiPSysRotationModifier* clone = mem ? (NiPSysRotationModifier*)mem->Construct_140fb8f90() : nullptr;  // src: GUESS (medium) (constructed clone object)
     this->CopyMembers(clone, cloning);
@@ -393,7 +371,7 @@ unsigned long long NiPSysRotationModifier::CopyMembers_140fb8710(NiPSysRotationM
 // static
 NiPSysRotationModifier* NiPSysRotationModifier::CreateObject() {
     SKD_FN(140fb8b10);
-    TagScope_140fb8b10 tag(&tls_memContext, 0x42);
+    AutoMemContext tag(MC_GB_PARTICLES);
     // 0x50-byte block allocated from the memory manager, sized for the modifier object
     NiPSysRotationModifier* object = (NiPSysRotationModifier*)MemoryManager::Instance().Allocate(0x50, 0, false);  // src: GUESS (medium)
     if (object)
@@ -406,8 +384,7 @@ NiPSysRotationModifier* NiPSysRotationModifier::CreateObject() {
 // static
 NiPSysRotationModifier* NiPSysRotationModifier::Create() {
     SKD_FN(140fb8ff0);
-    ModuleTlsBlock* threadData = (ModuleTlsBlock*)((char**)__readgsqword(0x58))[g_tls_index];  // src: GUESS (medium) per-thread data block
-    TagScope_140fb8ff0 tagScope((int*)&threadData->memContext, 0x42);  // src: GUESS (medium) restores old tag on exit
+    AutoMemContext tagScope(MC_GB_PARTICLES);  // src: GUESS (medium) restores old tag on exit
     NiPSysRotationModifier* block = (NiPSysRotationModifier*)MemoryManager::Instance().Allocate(0x50, 0, false);  // src: GUESS (medium) 0x50-byte allocation
     if (block)
         block = block->Construct_140fb8f90();  // src: GUESS (medium) constructor-like init, returns this

@@ -1,6 +1,7 @@
 // SynchronizedMap: the methods of the class, one per function of the original (docs/code-layout.md).
 // Layout: types/SynchronizedMap.h
 // Part 2: methods whose helper headers / declarations cannot share a translation unit with SynchronizedMap.cpp.
+#include "mem_context.h"
 #include "polymorphic_object.h"
 #include "types/SynchronizedMap.h"
 #include "types/Struct_140fc3e90.h"
@@ -54,9 +55,7 @@ struct TagScope {
 // Clears a bucketed refcounted node list at a1, frees/reallocates the head at +0x28 (TLS-tagged scope).
 long long SynchronizedMap::Clear(char reallocate /* src: GUESS (low) */) {
     SKD_FN(140fc59f0);
-    unsigned int tlsIndex = g_tls_index;  // src: GUESS (medium)
-    char* tlsBase = (char*)__readgsqword(0x58);  // src: GUESS (medium)
-    unsigned int* tagSlot = (unsigned int*)(((char**)tlsBase)[tlsIndex] + 0x768);  // src: GUESS (medium)
+    unsigned int* tagSlot = &tls_memContext;  // src: GUESS (medium)
     TagScope tag(tagSlot);
     long long result = 0;
     unsigned int* head = (unsigned int*)this->threadSlots;  // src: GUESS (medium)

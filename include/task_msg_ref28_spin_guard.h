@@ -1,5 +1,6 @@
 // task_msg_ref28_spin_guard.h -- helpers shared by the bsa40 reconstructions.
 #pragma once
+#include "mem_context.h"
 #include "slots.h"
 #include <intrin.h>
 #define F_(T, p, off) (*(T*)((char*)(p) + (off)))
@@ -28,15 +29,6 @@ struct RefP28 {
 }
 
 // TLS alloc-tag scope guard (module TLS +0x768).
-extern "C" __declspec(thread) unsigned tls_memContext;
-namespace {
-struct TagScope {
-  unsigned old;
-  __forceinline TagScope(unsigned v) { old = tls_memContext; tls_memContext = v; }
-  __forceinline ~TagScope() { tls_memContext = old; }
-};
-}
-
 // recursive spin-lock guard acquired through sub_140199fa0(&g.l, lockaddr)
 extern "C" __declspec(dllimport) unsigned long __stdcall GetCurrentThreadId(void);
 extern "C" void BSAutoLock_BSSpinLock_ctor(void*, void*);  // 140199fa0

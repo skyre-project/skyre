@@ -3,6 +3,7 @@
 // atan, Ceiling, cos, DegreesToRadians, Floor, pow, RadiansToDegrees, sin, sqrt, tan allocate a 0x58-byte
 // NativeFunction1/2 (MemoryManager, tag 0x14), set its vtable/impl/return+param type slots, then call
 // VM vfunc +0xC0 (register function) and +0xD0 (set callable-from-tasklet flag).
+#include "mem_context.h"
 #include "types/BSScript__IVirtualMachine.h"
 #include "types/MemoryManager.h"
 #include <stddef.h>
@@ -37,7 +38,6 @@ struct Opaque_140a30790_unused;
 // Opaque_140a30740_unused: an object the code only passes on; src: SHAPE (class not known)
 struct Opaque_140a30740_unused;
 
-extern "C" __declspec(thread) unsigned tls_memContext;
 extern "C" char vtbl_1419a2720[];  // NativeFunction1<StaticFunctionTag,float,float>
 extern "C" char vtbl_1419a27e0[];  // NativeFunction1<StaticFunctionTag,int,float>
 extern "C" char vtbl_1419a28a0[];  // NativeFunction2<StaticFunctionTag,float,float,float>
@@ -85,12 +85,10 @@ struct NF {
         BSScript_NF_util_NativeFunctionBase_ctor(this, name, "Math", 1, np);
         *(const void**)d = vt;
         ((Struct_140a30a20_NF_d*)d)->unk50 = fn;
-        unsigned old = tls_memContext;  // src: GUESS (medium) (saved TLS tag)
-        tls_memContext = 0x14;
+        AutoMemContext tag(MC_VM_SYSTEM);
         ((Struct_140a30a20_NF_d*)d)->unk28 = Var(ret);
         ((Struct_NF_unk30_2*)(((Struct_140a30a20_NF_d*)d)->unk30))->unk08 = Var(p1);
         if (p2) *(unsigned long long*)(((Struct_140a30a20_NF_d*)d)->unk30 + 0x18) = Var(p2);
-        tls_memContext = old;
     }
 };
 }
@@ -108,7 +106,7 @@ typedef void (*FlagFn)(void*, const char*, const char*, unsigned char);
 extern "C" void sub_140a30a20(unsigned long long* vm /* src: GUESS (medium) */) {
     TagScope outer;  // src: GUESS (medium) (restores the TLS tag on exit)
     outer.old = tls_memContext;
-    tls_memContext = 0x14;
+    tls_memContext = MC_VM_SYSTEM;
     REG("abs", Papyrus_Math_abs, vtbl_1419a2720, 1, 4, 4, 0)
     REG("acos", Papyrus_Math_acos, vtbl_1419a2720, 1, 4, 4, 0)
     REG("asin", Papyrus_Math_asin, vtbl_1419a2720, 1, 4, 4, 0)

@@ -410,7 +410,7 @@ extern "C" long long ExtraPortal_ctor(void*);  // 140184e40
 // previous one; create holder if absent, clear when param_2==0. tag(0x61)+lock.
 void BaseExtraList::SetSeenData(SeenData* seenValue /* src: GUESS (low) */) {
     SKD_FN(14016e5c0);
-    TagScope tag(0x61);  // src: GUESS (medium)
+    AutoMemContext tag(MC_GAME_EXTRADATA);  // src: GUESS (medium)
     LockGuard lock((char*)&((ExtraDataList*)this)->_lock);  // src: GUESS (medium)
 
     if (seenValue == nullptr) {
@@ -580,7 +580,7 @@ void BaseExtraList::NotifyLinkedRefsOnDestroy(TESObjectREFR* ctx /* src: GUESS (
 // ExtraLinkedRefChildren array (holder 0x51) if param_2 resolves to a live ref.
 void BaseExtraList::AddChildPair(unsigned* refHandle /* src: GUESS (medium) */, s64 childKey /* src: GUESS (medium) */) {
     SKD_FN(140167cf0);
-    TagScope tag(0x61);  // src: GUESS (low) (scope tag for the call's debug/profiling context)
+    AutoMemContext tag(MC_GAME_EXTRADATA);  // src: GUESS (low) (scope tag for the call's debug/profiling context)
     LockGuard lock((char*)&((ExtraDataList*)this)->_lock);  // src: GUESS (low) (RAII lock on the list's mutex at +0x18)
 
     long long resolvedRef = 0;  // src: GUESS (medium) (out-param of sub_14017ebe0)
@@ -636,7 +636,7 @@ void BaseExtraList::AddChildPair(unsigned* refHandle /* src: GUESS (medium) */, 
 // embedded-head list (copy-next-into-slot), free it, clear holder if empty. tag(0x61)+lock.
 void BaseExtraList::RemoveChildActivateRef(TESObjectREFR* refr /* src: GUESS (medium) record whose handle is the match key */, long long arg3 /* src: GUESS (low) not used in this body */, long long freeArg /* src: GUESS (low) forwarded to sub_14017f3f0 */) {
     SKD_FN(140168f60);
-    TagScope tag(0x61);
+    AutoMemContext tag(MC_GAME_EXTRADATA);
     LockGuard lock((char*)&((ExtraDataList*)this)->_lock);
 
     Struct_140168f60_holder* holder;  // src: GUESS (medium) result of ((BSExtraData* (*)(BaseExtraList*, int))sub_14017e840)(this, 0x53)
@@ -682,7 +682,7 @@ void BaseExtraList::RemoveChildActivateRef(TESObjectREFR* refr /* src: GUESS (me
 // initialising the position/rotation vectors from defaults on create. tag(0x61)+lock.
 void BaseExtraList::SetStartingPosition(BGSLocation* value /* src: GUESS (low) */, s64 unusedArg3 /* src: GUESS (low) */, s64 unusedArg4 /* src: GUESS (low) */) {
     SKD_FN(14016a370);
-    TagScope tag(0x61);  // src: GUESS (medium) (debug tag id 0x61)
+    AutoMemContext tag(MC_GAME_EXTRADATA);  // src: GUESS (medium) (debug tag id 0x61)
     LockGuard lock((char*)&((ExtraDataList*)this)->_lock);  // src: GUESS (medium) (lock guards the extra list)
 
     ExtraStartingPosition* startingPos = (ExtraStartingPosition*)this->GetExtraByType(0xe);  // src: GUESS (medium) (existing ExtraStartingPosition, holder type 0xe)
@@ -716,7 +716,7 @@ void BaseExtraList::SetStartingPosition(BGSLocation* value /* src: GUESS (low) *
 // smart-pointer refcount swap (incref new / decref old); create holder if absent. tag(0x61)+lock.
 void BaseExtraList::SetMultiBound(BSMultiBound* multiBound /* src: GUESS (high) */) {
     SKD_FN(14016a8a0);
-    TagScope tag(0x61);  // src: GUESS (medium)
+    AutoMemContext tag(MC_GAME_EXTRADATA);  // src: GUESS (medium)
     LockGuard lock((char*)&((ExtraDataList*)this)->_lock);  // src: GUESS (medium)
 
     if (multiBound == 0) {
@@ -743,7 +743,7 @@ void BaseExtraList::SetMultiBound(BSMultiBound* multiBound /* src: GUESS (high) 
 // if absent. tag(0x61)+lock. Sibling of 16aa50.
 void BaseExtraList::SetLinkedRefExtra(BSPortal* newRef /* src: GUESS (medium) */) {
     SKD_FN(14016abf0);
-    TagScope tag(0x61);  // src: GUESS (medium)
+    AutoMemContext tag(MC_GAME_EXTRADATA);  // src: GUESS (medium)
     LockGuard lock((char*)&((ExtraDataList*)this)->_lock);  // src: GUESS (medium)
 
     if (newRef == 0) {

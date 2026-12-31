@@ -1,7 +1,8 @@
 // NiPSysInitialRotSpeedVarCtlr: the methods of the class, one per function of the original (docs/code-layout.md).
 // Layout: types/NiPSysInitialRotSpeedVarCtlr.h
+#include "mem_context.h"
+#include "mem_context.h"
 #include "types/NiObjectNET.h"
-#include "tls_block.h"  // ModuleTlsBlock: typing view of the module TLS block
 #include "types/MemoryManager.h"
 #include "types/NiPSysInitialRotSpeedVarCtlr.h"
 #include <windows.h>
@@ -74,9 +75,9 @@ extern "C" unsigned int DAT_14369a278;
 extern "C" char DAT_141a65718[];
 namespace {
 struct TagScope {
-    unsigned int* slot;
-    unsigned int old;
-    TagScope(unsigned int* s) : slot(s), old(*s) { *s = 0x42; }
+    unsigned* slot;
+    unsigned old;
+    TagScope(unsigned* s) : slot(s), old(*s) { *s = 0x42; }
     ~TagScope() { *slot = old; }  // restores the previous TLS tag on every return path
 };
 }
@@ -84,22 +85,11 @@ extern "C" char DAT_14331f478[];
 extern "C" void operator_delete_sized(void* block, unsigned int size);  // 1415a743c
 struct MemoryManager;
 struct NiPSysModifierFloatCtlr;
-namespace {
-struct TagScope_140fb2910 {
-    unsigned int* slot;  // src: GUESS (medium) TLS allocator tag slot being held
-    unsigned int old;  // src: GUESS (medium) tag value to restore on scope exit
-    TagScope_140fb2910(unsigned int* s /* src: GUESS (high) */, unsigned int v /* src: GUESS (high) */) : slot(s), old(*s) { *s = v; }
-    ~TagScope_140fb2910() { *slot = old; }
-};
-}
-
 // sub_140fb27e0  name: NiPSysInitialRotSpeedVarCtlr::CreateClone  // src: FO4_PDB (NiPSysInitialRotSpeedVarCtlr::CreateClone, vttail_end sim 0.67)
 // Allocates a 0x60 NiPSysInitialRotSpeedVarCtlr via MM, constructs it, forwards to sub_140fc0920 under a TLS tag scope.
 void** NiPSysInitialRotSpeedVarCtlr::CreateClone(long long ctx /* src: GUESS (low) */) {
     SKD_FN(140fb27e0);
-    unsigned int tlsIndex = g_tls_index;  // src: GUESS (medium)
-    ModuleTlsBlock** tlsBlock = (ModuleTlsBlock**)__readgsqword(0x58);  // src: GUESS (medium)
-    unsigned int* tagSlot = &tlsBlock[tlsIndex]->memContext;  // src: GUESS (medium)
+    unsigned int* tagSlot = &tls_memContext;  // src: GUESS (medium)
     TagScope tag(tagSlot);
     void** obj = (void**)MemoryManager::Instance().Allocate(0x60, 0, 0);  // src: GUESS (medium)
     if (obj) {
@@ -182,11 +172,9 @@ NiPSysInitialRotSpeedVarCtlr* NiPSysInitialRotSpeedVarCtlr::DeletingDtor(unsigne
 // static
 NiPSysInitialRotSpeedVarCtlr* NiPSysInitialRotSpeedVarCtlr::CreateObject() {
     SKD_FN(140fb2910);
-    unsigned int tlsIndex = g_tls_index;  // src: GUESS (medium) TLS slot index global
-    ModuleTlsBlock** tlsBlock = (ModuleTlsBlock**)__readgsqword(0x58);  // src: GUESS (medium) per-thread TLS array
-    unsigned int* tagSlot = &tlsBlock[tlsIndex]->memContext;  // src: GUESS (medium) per-thread allocator tag
+    unsigned int* tagSlot = &tls_memContext;  // src: GUESS (medium) per-thread allocator tag
     // hold allocator tag 0x42 for the duration of this allocation
-    TagScope_140fb2910 scope(tagSlot, 0x42);
+    AutoMemContext scope(MC_GB_PARTICLES);
     void** ctrl = (void**)MemoryManager::Instance().Allocate(0x60, 0, false);  // src: GUESS (high) allocated NiPSysInitialRotSpeedVarCtlr storage
     if (ctrl) {
         ((NiPSysModifierFloatCtlr * (*)(NiPSysModifierFloatCtlr * self)) NiPSysModifierFloatCtlr_ctor)((NiPSysModifierFloatCtlr*)ctrl);  // constructor (src: GUESS (low))

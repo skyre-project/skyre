@@ -381,12 +381,12 @@ extern "C" void sub_140157900(ExtraDataList* list, BSExtraData* n) {
         return;
     if (ExtraDataList_IsCopyableExtra(list, n) == 0)
         return;
-    TagScope outerTag(0x61);
+    AutoMemContext outerTag(MC_GAME_EXTRADATA);
     unsigned type = ((unsigned (*)(void*))(*(BSExtraData_vtbl**)(n))->GetType)(n);
     switch (type) {
     case 2: {  // ExtraCell3D
         char* v = N(0x10, char*);
-        TagScope tag(0x61);
+        AutoMemContext tag(MC_GAME_EXTRADATA);
         WLock lk((char*)&list->_lock);
         char* x = (char*)FIND(2);
         if (v == 0) {
@@ -417,7 +417,7 @@ extern "C" void sub_140157900(ExtraDataList* list, BSExtraData* n) {
     case 0x13: ExtraDataList_SetDistantData(list, ((Struct_140157900_n*)n)->unk10); break;
     case 0x14: {  // ExtraRagDollData
         void* v = N(0x10, void*);
-        TagScope tag(0x61);
+        AutoMemContext tag(MC_GAME_EXTRADATA);
         WLock lk((char*)&list->_lock);
         char* x = (char*)FIND(0x14);
         if (x == 0) {
@@ -454,7 +454,7 @@ extern "C" void sub_140157900(ExtraDataList* list, BSExtraData* n) {
     }
     case 0x1a: {  // ExtraTresPassPackage
         char* v = N(0x10, char*);
-        TagScope tag(0x61);
+        AutoMemContext tag(MC_GAME_EXTRADATA);
         WLock lk((char*)&list->_lock);
         char* x = (char*)FIND(0x1a);
         if (x == 0) {
@@ -474,7 +474,7 @@ extern "C" void sub_140157900(ExtraDataList* list, BSExtraData* n) {
             if (e != 0) {
                 TESPackage* key = (TESPackage*)(FLD<char*>(e, 0));
                 unsigned char flag = *(unsigned char*)&((Struct_140157900_e*)e)->unk08;
-                TagScope tag(0x61);
+                AutoMemContext tag(MC_GAME_EXTRADATA);
                 WLock lk((char*)&list->_lock);
                 char* x = (char*)FIND(0x1b);
                 if (x == 0) {
@@ -489,7 +489,7 @@ extern "C" void sub_140157900(ExtraDataList* list, BSExtraData* n) {
         break;
     case 0x1c: {  // ExtraReferenceHandle
         unsigned handle = (unsigned)N(0x10, long long);
-        TagScope tag(0x61);
+        AutoMemContext tag(MC_GAME_EXTRADATA);
         WLock lk((char*)&list->_lock);
         long long link = 0;
         BSPointerHandleManagerInterface_GetSmartPointer(&handle, &link);
@@ -519,7 +519,7 @@ extern "C" void sub_140157900(ExtraDataList* list, BSExtraData* n) {
     case 0x1e: ExtraDataList_SetLevCreaModifier(list, (int)N(0x10, long long)); break;
     case 0x20: {  // ExtraOriginalReference
         long long v = N(0x10, long long);
-        TagScope tag(0x61);
+        AutoMemContext tag(MC_GAME_EXTRADATA);
         char* x = (char*)FIND(0x20);
         if (x == 0) {
             char* m = (char*)MMAlloc(0x18);
@@ -564,7 +564,7 @@ extern "C" void sub_140157900(ExtraDataList* list, BSExtraData* n) {
         cp[5] = b1;
         cp[6] = b2;
         cp[7] = b3;
-        TagScope tag(0x61);
+        AutoMemContext tag(MC_GAME_EXTRADATA);
         WLock lk((char*)&list->_lock);
         char* x = (char*)FIND(0x2a);
         if (x == 0) {
@@ -596,7 +596,7 @@ extern "C" void sub_140157900(ExtraDataList* list, BSExtraData* n) {
     }
     case 0x2e: {  // ExtraLeveledItem
         long long v = N(0x10, long long);
-        TagScope tag(0x61);
+        AutoMemContext tag(MC_GAME_EXTRADATA);
         WLock lk((char*)&list->_lock);
         char* x = (char*)FIND(0x2e);
         if (x == 0) {
@@ -614,7 +614,7 @@ extern "C" void sub_140157900(ExtraDataList* list, BSExtraData* n) {
     }
     case 0x2f: {  // ExtraScale
         float f = N(0x10, float);
-        TagScope tag(0x61);
+        AutoMemContext tag(MC_GAME_EXTRADATA);
         WLock lk((char*)&list->_lock);
         char* x = (char*)FIND(0x2f);
         if (x == 0) {
@@ -657,7 +657,7 @@ extern "C" void sub_140157900(ExtraDataList* list, BSExtraData* n) {
     }
     case 0x47: {  // ExtraRefractionProperty
         long long v = N(0x10, long long);
-        TagScope tag(0x61);
+        AutoMemContext tag(MC_GAME_EXTRADATA);
         WLock lk((char*)&list->_lock);
         char* x = (char*)FIND(0x47);
         if (x == 0) {
@@ -674,7 +674,7 @@ extern "C" void sub_140157900(ExtraDataList* list, BSExtraData* n) {
     }
     case 0x49: {  // ExtraHotkey
         long long v = N(0x10, long long);
-        TagScope tag(0x61);
+        AutoMemContext tag(MC_GAME_EXTRADATA);
         WLock lk((char*)&list->_lock);
         char* x = (char*)FIND(0x49);
         if (x == 0) {
@@ -754,7 +754,7 @@ extern "C" void sub_140157900(ExtraDataList* list, BSExtraData* n) {
     }
     case 0x54: {  // ExtraCanTalkToPlayer
         long long v = N(0x10, long long);
-        TagScope tag(0x61);
+        AutoMemContext tag(MC_GAME_EXTRADATA);
         WLock lk((char*)&list->_lock);
         char* x = (char*)FIND(0x54);
         if (x == 0) {
@@ -776,7 +776,7 @@ extern "C" void sub_140157900(ExtraDataList* list, BSExtraData* n) {
     case 0x57: ExtraDataList_SetNavMeshPortal(list, n); break;
     case 0x59: ExtraDataList_SetRadius(list, N(0x10, float)); break;
     case 0x5b: {
-        TagScope tag(0x61);
+        AutoMemContext tag(MC_GAME_EXTRADATA);
         WLock lk((char*)&list->_lock);
         char* x = (char*)FIND(0x5b);
         if (x == 0) {
@@ -899,7 +899,7 @@ extern "C" void sub_140157900(ExtraDataList* list, BSExtraData* n) {
         if (x != 0) *(bool*)&((Struct_140157900_x10*)(((Struct_140157900_x_b*)x)->roomData))->unk20 = flag != 0;
         for (int round = 0; round < 2; round++) {
             long long v = FLD<long long>(d, round == 0 ? 0x28 : 0x30);
-            TagScope tag(0x61);
+            AutoMemContext tag(MC_GAME_EXTRADATA);
             WLock lk((char*)&list->_lock);
             char* y;
             if (v != 0 && ((y = (char*)FIND(0x77)) == 0 || *(long long*)&((Struct_140157900_x_3*)y)->unk10 == 0)) {
@@ -966,7 +966,7 @@ extern "C" void sub_140157900(ExtraDataList* list, BSExtraData* n) {
     case 0x87: {
         char* x;
         {
-            TagScope tag(0x61);
+            AutoMemContext tag(MC_GAME_EXTRADATA);
             WLock lk((char*)&list->_lock);
             x = (char*)FIND(0x87);
             if (x == 0) {
@@ -1029,7 +1029,7 @@ extern "C" void sub_140157900(ExtraDataList* list, BSExtraData* n) {
                 if (e != 0) {
                     long long key = FLD<long long>(e, 0);
                     long long aliasRef = *(long long*)&((Struct_140157900_e*)e)->unk08, k10 = *(long long*)&((Struct_140157900_e*)e)->unk10;  // retail r8 / r9
-                    TagScope tag(0x61);
+                    AutoMemContext tag(MC_GAME_EXTRADATA);
                     WLock lk((char*)&list->_lock);
                     char* x = (char*)FIND(0x88);
                     if (x == 0) {
@@ -1072,7 +1072,7 @@ extern "C" void sub_140157900(ExtraDataList* list, BSExtraData* n) {
         BaseExtraList_SetLightValue(list, N(0x18, float));
         TESObjectREFR_SetLightScale(list, N(0x1c, float));
         char c = (char)N(0x20, long long);
-        TagScope tag(0x61);
+        AutoMemContext tag(MC_GAME_EXTRADATA);
         WLock lk((char*)&list->_lock);
         char* y;
         if (c == '\0' &&
@@ -1104,7 +1104,7 @@ extern "C" void sub_140157900(ExtraDataList* list, BSExtraData* n) {
     }
     case 0x92: {  // ExtraSceneData
         long long v = N(0x10, long long);
-        TagScope tag(0x61);
+        AutoMemContext tag(MC_GAME_EXTRADATA);
         WLock lk((char*)&list->_lock);
         char* x = (char*)FIND(0x92);
         if (x == 0) {
@@ -1129,7 +1129,7 @@ extern "C" void sub_140157900(ExtraDataList* list, BSExtraData* n) {
     case 0x94: ExtraDataList_SetHeadTrackingWeight(list, N(0x10, float)); break;
     case 0x96: {
         long long v = N(0x10, long long);
-        TagScope tag(0x61);
+        AutoMemContext tag(MC_GAME_EXTRADATA);
         WLock lk((char*)&list->_lock);
         BSReadWriteLock_LockForRead(&list->_lock);
         unsigned char b = 0;
@@ -1181,7 +1181,7 @@ extern "C" void sub_140157900(ExtraDataList* list, BSExtraData* n) {
         s64 charge = N(0x18, long long);
         short s = charge;
         long long v = N(0x10, long long);
-        TagScope tag(0x61);
+        AutoMemContext tag(MC_GAME_EXTRADATA);
         WLock lk((char*)&list->_lock);
         if (v == 0) {
             BaseExtraList_RemoveExtraByType(list, 0x9b);
@@ -1210,7 +1210,7 @@ extern "C" void sub_140157900(ExtraDataList* list, BSExtraData* n) {
     case 0x9d:
     case 0xa4: {  // ExtraForcedTarget / ExtraForcedLandingMarker
         int v = (int)N(0x10, long long);
-        TagScope tag(0x61);
+        AutoMemContext tag(MC_GAME_EXTRADATA);
         WLock lk((char*)&list->_lock);
         if (v == BSUntypedPointerHandle_16_10_hNull) {
             BaseExtraList_RemoveExtraByType(list, type);
@@ -1235,7 +1235,7 @@ extern "C" void sub_140157900(ExtraDataList* list, BSExtraData* n) {
     case 0x9f: {  // ExtraUniqueID
         long long v = N(0x10, long long);
         short s = N(0x14, short);
-        TagScope tag(0x61);
+        AutoMemContext tag(MC_GAME_EXTRADATA);
         WLock lk((char*)&list->_lock);
         if (s == 0 && (int)v == 0) {
             BaseExtraList_RemoveExtraByType(list, 0x9f);
@@ -1265,7 +1265,7 @@ extern "C" void sub_140157900(ExtraDataList* list, BSExtraData* n) {
         char* wd = N(0x18, char*);
         char* x;
         {
-            TagScope tag(0x61);
+            AutoMemContext tag(MC_GAME_EXTRADATA);
             WLock lk((char*)&list->_lock);
             x = (char*)FIND(0xaa);
             if (wd == 0) {

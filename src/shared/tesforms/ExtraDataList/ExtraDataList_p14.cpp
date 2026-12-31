@@ -62,7 +62,7 @@ extern "C" void ExtraGuardedRefData_NotifyGuardsAboutActivation(void*, TESObject
 void ExtraDataList::SetEnableStateParent(int* parentValue /* src: GUESS (low) */) {
     SKD_FN(140165660);
     BaseExtraList* self = (BaseExtraList*)this;
-    TagScope tag(0x61);  // src: GUESS (medium) (RAII scope for the 0x61 tag)
+    AutoMemContext tag(MC_GAME_EXTRADATA);  // src: GUESS (medium) (RAII scope for the 0x61 tag)
     ListLock lk((char*)&((ExtraDataList*)self)->_lock);  // src: GUESS (medium) (list lock guarding the extra list)
     if (*parentValue == 0) {
         self->RemoveExtraByType(0x36);
@@ -83,7 +83,7 @@ void ExtraDataList::SetEnableStateParent(int* parentValue /* src: GUESS (low) */
 void ExtraDataList::SetActorPackageData(CustomActorPackageData* pkgData /* src: GUESS (medium) */) {
     SKD_FN(14016da20);
     BaseExtraList* self /* src: GUESS (medium) */ = (BaseExtraList*)this;
-    TagScope tag(0x61);  // src: GUESS (medium) scope tag for the extra-list edit
+    AutoMemContext tag(MC_GAME_EXTRADATA);  // src: GUESS (medium) scope tag for the extra-list edit
     ListLock lk((char*)&((ExtraDataList*)self)->_lock);  // src: GUESS (medium) lock guarding the extra list
     Struct_14016da20_existingEntry* existingEntry = (Struct_14016da20_existingEntry*)self->GetExtraByType(0x6c);  // src: GUESS (high) lookup of existing type 0x6c entry
     if (existingEntry == 0) {

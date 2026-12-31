@@ -13,7 +13,7 @@ void dtor_1417ac830();
 #pragma optimize("s", on)  // this source file of the original was built for size
 extern "C" void sub_1400c2950() throw(...) {
     {
-        TagScope s(0x66);
+        AutoMemContext s(MC_GAME_SETTINGS);
         RegistryRegister(SettingT_INISettingCollection_InitCollection(), desc_1420bc5b8);
     }
     atexit(dtor_1417ac830);

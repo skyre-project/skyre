@@ -1,5 +1,6 @@
 // name: bhkRagdollController::UpdateAnimatedPose  // src: GUESS (confidence: low) (samples anim pose, blends with cached pose at self+0x98, then applies result via sub_141075be0)
 // sub_141074d10: hkaAnimatedSkeleton pose sampling, blending, and skinning transform update
+#include "mem_context.h"
 #include "types/hkMemoryAllocator.h"
 #include "types/bhkRagdollController.h"
 #include "types/hkaRagdollInstance.h"
@@ -32,7 +33,6 @@ struct Lifo {
     void* m_allocator;
 };
 
-extern "C" __declspec(thread) unsigned tls_memContext;
 extern "C" unsigned int DAT_14325a844;
 extern "C" void* DAT_1420bce08[];
 
@@ -48,19 +48,6 @@ extern "C" __m128* hkaRagdollInstance_getPoseModelSpace(long long self, long lon
 extern "C" void bhkRagdollController_Update(bhkRagdollController* self, void* poseOverride, float deltaTime);
 
 namespace {
-
-struct TagScope {
-    unsigned int* slot;
-    unsigned int old;
-    __forceinline TagScope(unsigned int tag) {
-        slot = &tls_memContext;
-        old = *slot;
-        *slot = tag;
-    }
-    __forceinline ~TagScope() {
-        *slot = old;
-    }
-};
 
 struct Transform {
     __m128 m[3];
@@ -136,7 +123,7 @@ struct hkArrayTransform {
 }  // namespace
 
 extern "C" void sub_141074d10(bhkRagdollController* self /* src: GUESS (high) */, float deltaTime /* src: GUESS (low) */, int updateCache /* src: GUESS (low) */, float blendWeight /* src: GUESS (medium) */) {
-    TagScope tag(0x36);
+    AutoMemContext tag(MC_HAVOK_CONTROLLER);
 
     const hkaSkeleton* skel = self->ragdollInstance->skeleton;  // src: GUESS (high)
     int numBones = skel->bones.size;  // src: GUESS (medium)

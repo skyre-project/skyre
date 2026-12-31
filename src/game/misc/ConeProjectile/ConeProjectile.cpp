@@ -1,5 +1,6 @@
 // ConeProjectile: the methods of the class, one per function of the original (docs/code-layout.md).
 // Layout: types/ConeProjectile.h
+#include "mem_context.h"
 #include "types/NiObject.h"
 #include "types/bhkRigidBody.h"
 #include "module_tls.h"
@@ -278,10 +279,10 @@ struct TagScope {
     unsigned old;
     TagScope(unsigned v) {
         tls = (char*)*((void**)__readgsqword(0x58) + g_tls_index);
-        old = ((ModuleTls*)tls)->memContext;
-        ((ModuleTls*)tls)->memContext = v;
+        old = tls_memContext;
+        tls_memContext = v;
     }
-    ~TagScope() { ((ModuleTls*)tls)->memContext = old; }
+    ~TagScope() { tls_memContext = old; }
 };
 struct Pair {
     int a;

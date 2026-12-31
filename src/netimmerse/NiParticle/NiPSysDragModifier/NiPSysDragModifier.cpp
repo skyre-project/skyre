@@ -1,5 +1,7 @@
 // NiPSysDragModifier: the methods of the class, one per function of the original (docs/code-layout.md).
 // Layout: types/NiPSysDragModifier.h
+#include "mem_context.h"
+#include "mem_context.h"
 #include "types/NiCloningProcess.h"
 #include "types/_nested.h"
 #include "types/NiParticleSystem.h"
@@ -15,7 +17,6 @@
 #include "types/NiPSysData.h"
 #include <math.h>
 #include <string.h>
-#include "tls_block.h"  // ModuleTlsBlock: typing view of the module TLS block
 #include <intrin.h>
 
 namespace {
@@ -24,17 +25,10 @@ struct Struct_NiPSysData_particleInfo_el {
     unsigned char unk00[0x20];  // 00
 };
 }
-extern "C" __declspec(thread) unsigned tls_memContext;
 #include <stdint.h>
 #include "global_names.h"  // global names
 #include "array_element.h"
 namespace {
-
-struct TagScope {
-    unsigned old;
-    __forceinline TagScope(unsigned tag) : old(tls_memContext) { tls_memContext = tag; }
-    __forceinline ~TagScope() { tls_memContext = old; }
-};
 
 struct CloneObj {
     char pad[0x50];
@@ -69,21 +63,12 @@ extern "C" float DAT_1420ced50;
 extern "C" void operator_delete_sized(void* block, unsigned int size);  // 1415a743c
 struct MemoryManager;
 extern "C" int DAT_14369a278;
-namespace {
-struct TagScope_140facaa0 {
-    int* slot;  // src: GUESS (medium) (TLS tag slot being overwritten)
-    int old;  // src: GUESS (medium) (saved tag value, restored in dtor)
-    TagScope_140facaa0(int* s /* src: GUESS (medium) */, int v /* src: GUESS (medium) */) : slot(s), old(*s) { *s = v; }
-    ~TagScope_140facaa0() { *slot = old; }
-};
-}
-
 // sub_140fac6b0  name: NiPSysDragModifier::CreateClone  // src: FO4_PDB (NiPSysDragModifier::CreateClone, vttail_end sim 0.79)
 // Clones a 0x50-byte object under TLS alloc tag 0x42 and copies fields +0x38..+0x4C.
 NiObject* NiPSysDragModifier::CreateClone(void* cloning__p /* src: GUESS (low) */) {
     SKD_FN(140fac6b0);
     NiCloningProcess* cloning = (NiCloningProcess*)cloning__p;
-    TagScope tag(0x42);  // this: GUESS (low)
+    AutoMemContext tag(MC_GB_PARTICLES);  // this: GUESS (low)
     NiPSysDragModifier* mem = (NiPSysDragModifier*)(CloneObj::operator new(sizeof(CloneObj)));  // this: GUESS (medium)
     NiPSysDragModifier* clone = (NiPSysDragModifier*)(mem ? (char*)mem->Construct_140fad1e0() : nullptr);  // this: GUESS (medium)
     this->CopyMembers(clone, cloning);  // this: GUESS (low)
@@ -358,8 +343,7 @@ NiPSysDragModifier* NiPSysDragModifier::DeletingDtor(unsigned int flags) {
 // static
 NiPSysDragModifier* NiPSysDragModifier::CreateObject() {
     SKD_FN(140facaa0);
-    ModuleTlsBlock** tls = (ModuleTlsBlock**)__readgsqword(0x58);  // src: GUESS (high) (TLS block via gs:0x58)
-    TagScope_140facaa0 g((int*)&tls[(unsigned)g_tls_index]->memContext, 0x42);  // src: GUESS (low) (RAII tag guard)
+    AutoMemContext g(MC_GB_PARTICLES);  // src: GUESS (low) (RAII tag guard)
     NiPSysDragModifier* obj = (NiPSysDragModifier*)MemoryManager::Instance().Allocate(0x50, 0, false);  // src: GUESS (medium) (0x50 bytes = sizeof NiPSysDragModifier)
     NiPSysDragModifier* result = obj;  // src: GUESS (medium) (returned allocation, or init result)
     if (obj)

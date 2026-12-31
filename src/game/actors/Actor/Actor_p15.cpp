@@ -1,6 +1,7 @@
 // Actor: the methods of the class, one per function of the original (docs/code-layout.md).
 // Layout: types/Actor.h
 // Part 15: methods whose helper headers / declarations cannot share a translation unit with Actor.cpp.
+#include "mem_context.h"
 #include "types/MagicTarget.h"
 #include "types/ActorValueOwner.h"
 #include "types/RefrInteraction.h"
@@ -267,18 +268,10 @@ const unsigned int kTestOnly = 1u << 17;  // src: GUESS (confidence: low)
 const unsigned int kAutoAim = 1u << 21;  // src: GUESS (confidence: medium) (follows LaunchData::autoAim)
 const unsigned int kKilled = 1u << 25;  // src: GUESS (confidence: medium) (the loop stops)
 const unsigned int kDualCast = 1u << 28;  // src: GUESS (confidence: medium)
-const unsigned int kProjectileTag = 0x6D;  // memory tags of the allocations; src: GUESS (confidence: high)
-const unsigned int kPhantomTag = 0x34;
 const unsigned int kLOSKind = 3;  // src: GUESS (confidence: low)
 const unsigned int kLayerMask = 0x7F;
 const int kGroupShift = 16;
 const unsigned char kPhantomType = 2;  // src: GUESS (confidence: low)
-
-struct TagScope_1406cf490 {
-    unsigned old;
-    __forceinline explicit TagScope_1406cf490(unsigned tag) : old(tls_memContext) { tls_memContext = tag; }
-    __forceinline ~TagScope_1406cf490() { tls_memContext = old; }
-};
 
 // Virtual slots whose declarations in the headers lack parameters retail passes.
 __forceinline MagicCaster* GetMagicCaster(Actor* actor, unsigned int source) {
@@ -431,7 +424,7 @@ __forceinline void InitPhantomInfo(PhantomInfo& info, unsigned int filterInfo, b
 
 // The Havok phantom the test projectile moves with (NiPointer assignment to Projectile::phantom).
 __forceinline void MakePhantom(Projectile* projectile, PhantomInfo& info) {
-    TagScope_1406cf490 tag(kPhantomTag);
+    AutoMemContext tag(MC_HAVOK_PHANTOM);
     void* phantom = MemoryManager_Allocate_0b9f0(0x30);  // src: GUESS (confidence: high)
     if (phantom) {
         bhkWorldObject_ctor(phantom);
@@ -1161,7 +1154,7 @@ TESObjectREFR* Actor::PredictProjectileHit(TESObjectREFR* target /* src: GUESS (
     NiAVObject* node = nullptr;  // src: GUESS (confidence: high) (where an arrow leaves)
     NiAVObject* firstPersonNode = nullptr;  // src: GUESS (confidence: high)
     {
-        TagScope_1406cf490 tag(kProjectileTag);
+        AutoMemContext tag(MC_GAME_PROJECTILE);
         LaunchData data;  // src: GUESS (confidence: high)
         InitLaunchData(data, base, this);
         const unsigned short kind = base->data_80.types & kTypeMask;  // src: GUESS (confidence: high)

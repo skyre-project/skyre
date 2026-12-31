@@ -1,5 +1,6 @@
 // BoundItemEffect: the methods of the class, one per function of the original (docs/code-layout.md).
 // Layout: types/BoundItemEffect.h
+#include "mem_context.h"
 #include "types/NiRefObject.h"
 #include "types/MagicTarget__DispelFromBoundObject.h"
 #include "types/BGSEquipSlot.h"
@@ -137,22 +138,7 @@ extern "C" unsigned long long AIProcess_GetEquippedLeftHand(char* a);  // 1406eb
 extern "C" unsigned long long AIProcess_GetEquippedRightHand(char* a);  // 1406eb4b0
 extern "C" unsigned long long ActorEquipManager_UnequipObject(void* self, Actor* actor, long long item, long long list, unsigned count, long long handSlot, unsigned char queue, unsigned char force, unsigned char silent, unsigned char applyNow, long long slotToReplace);  // 1406dcb00
 extern "C" void ActorEquipManager_UnequipSummonedWeapon(long long self, Actor* a2, char* a3);  // 1406dcfc0
-extern "C" __declspec(thread) unsigned tls_memContext;
 extern "C" void* DAT_1431a42f8;
-namespace {
-struct TagScope {
-    unsigned* slot;
-    unsigned old;
-    __forceinline TagScope(unsigned tag) {
-        slot = &tls_memContext;
-        old = *slot;
-        *slot = tag;
-    }
-    __forceinline ~TagScope() {
-        *slot = old;
-    }
-};
-}
 extern "C" void* BGSEquipType_GetEquipSlotForForm(TESForm*);  // 1401d7470
 extern "C" bool BSPointerHandleManagerInterface_GetSmartPointer_676c0(unsigned* handle, char** out);  // 1402676c0
 extern "C" void* BGSEquipSlot_GetLeftHandSlot();  // 14038fa30
@@ -332,7 +318,7 @@ long long BoundItemEffect::Start_1405c37e0() {
 // BoundItemEffect equip/unequip effect handler
 void BoundItemEffect::Finish() {
     SKD_FN(1405c3850);
-    TagScope scope(0x5F);
+    AutoMemContext scope(MC_GAME_EFFECTS);
 
     Obj* targetObj = (Obj*)this->target;  // src: GUESS (low)
     Actor* targetActor = targetObj ? MagicTarget_GetTargetAsActor(targetObj) : nullptr;  // src: GUESS (medium)

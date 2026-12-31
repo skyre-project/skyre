@@ -1,9 +1,10 @@
 // BSShaderPackageManager: the methods of the class, one per function of the original (docs/code-layout.md).
 // Layout: types/BSShaderPackageManager.h
+#include "mem_context.h"
+#include "mem_context.h"
 #include "types/BSShaderPackageManager.h"
 #include "types/Struct_141562af0.h"
 #include <windows.h>
-#include "tls_block.h"  // ModuleTlsBlock: typing view of the module TLS block
 #include "types/BSIStream.h"
 #include <intrin.h>
 #include "global_names.h"  // global names
@@ -84,12 +85,11 @@ unsigned int BSShaderPackageManager::LoadPackage(const char* path /* src: GUESS 
             BSIOStreamTraits_Read(&pk.stream, &extraCount, 4);
             cbIdx = 0;
             if (recCount) {
-                ModuleTlsBlock** tlsarr = (ModuleTlsBlock**)__readgsqword(0x58);
-                int* slot = (int*)&tlsarr[g_tls_index]->memContext;
+                unsigned* slot = &tls_memContext;
                 savedTls = *(unsigned int*)slot;
                 do {
                     savedTls = savedTls;
-                    *slot = 0x1c;
+                    *slot = MC_RENDER_SHADER;
                     int* rec = (int*)BSGraphics_Renderer_CreateVertexShaderFromStream(BSGraphics_gRenderer, (BSIStream*)&pk, 0);  // src: GUESS (low)
                     callbackArg[0] = (unsigned long long)rec;
                     if (rec) {

@@ -1,5 +1,6 @@
 // name: TESDescription::GetDescription  // src: COMMONLIB (CommonLibSSE-po3)
 // sub_1401e1380: TLS-tagged lookup over a child list, building a scratch string into a BSStr.
+#include "mem_context.h"
 #include "types/TESFile.h"
 #include "types/TESForm.h"
 #include "types/TESDataHandler.h"
@@ -24,18 +25,6 @@ extern "C" unsigned long long* MemoryManager_AutoScrapBuffer_ctor(void* out, uns
 extern "C" void MemoryManager_AutoScrapBuffer_dtor(void* pp);  // 140cddfd0
 extern "C" const char* BGSLocalizedStringDL_ReadLString(void* self, TESFile* f, void* p, unsigned int n);  // 14020d760
 
-extern "C" __declspec(thread) unsigned tls_memContext;  // module TLS +0x768
-
-namespace {
-struct TagScope {
-    unsigned old;
-    TagScope() {
-        old = tls_memContext;
-        tls_memContext = 0x65;
-    }
-    ~TagScope() { tls_memContext = old; }
-};
-}
 
 extern "C" int sub_1401e1380(TESDescription* self /* src: GUESS (high) */, BSStr* outStr /* src: GUESS (medium) */, TESForm* form /* src: COMMONLIB (TESDescription::GetDescription parent form) */, int subRecordType /* src: GUESS (medium) */) {
     TESDataHandler* runtime = g_pTESDataHandler;  // src: GUESS (low)
@@ -43,7 +32,7 @@ extern "C" int sub_1401e1380(TESDescription* self /* src: GUESS (high) */, BSStr
     if (runtime->loadingFiles) return result;
     TESForm* owner = form;  // src: GUESS (medium)
     if (!form) owner = (TESForm*)RTDynamicCast_a97da(self, 0, desc_1420dca68, desc_1420db9f8, 0);
-    TagScope ts;  // src: GUESS (low) RAII TLS tag restore
+    AutoMemContext ts(MC_GAME_FORMS);  // src: GUESS (low) RAII TLS tag restore
     result = BSString_Set_0d710(outStr, nullptr, 0);
     if (!owner) return result;
     TESFile* file = owner->GetDescriptionOwnerFile();  // src: GUESS (medium)

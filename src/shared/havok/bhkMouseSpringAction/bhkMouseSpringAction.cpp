@@ -1,7 +1,8 @@
 // bhkMouseSpringAction: the methods of the class, one per function of the original (docs/code-layout.md).
 // Layout: types/bhkMouseSpringAction.h
+#include "mem_context.h"
+#include "mem_context.h"
 #include "types/bhkAction.h"
-#include "tls_block.h"  // ModuleTlsBlock: typing view of the module TLS block
 #include "types/MemoryManager.h"
 #include "types/bhkMouseSpringAction.h"
 #include "types/bhkUnaryAction.h"
@@ -62,17 +63,6 @@ extern "C" char DAT_141865328[];
 extern "C" char DAT_1418654c8[];
 extern "C" int DAT_143337a98;
 extern "C" int DAT_143337a50;
-namespace {
-struct TagScope {
-    int* slot;
-    int old;
-    TagScope(int* s, int v) : slot(s) {
-        old = *s;
-        *s = v;
-    }
-    ~TagScope() { *slot = old; }
-};
-}
 extern "C" void sub_14109f870(bhkRefObject* self, unsigned long long* p);
 namespace {
 struct TagScope_14109f390 {
@@ -91,9 +81,9 @@ typedef unsigned long long u64;
 namespace {
 // Saves a TLS tag slot value and restores it on scope exit.
 struct TagScope_14109f4a0 {
-    int* slot;
-    int old;
-    TagScope_14109f4a0(int* s /* src: GUESS (low) */, int v /* src: GUESS (low) */) : slot(s), old(*s) { *s = v; }
+    unsigned* slot;
+    unsigned old;
+    TagScope_14109f4a0(unsigned* s /* src: GUESS (low) */, unsigned v /* src: GUESS (low) */) : slot(s), old(*s) { *s = v; }
     ~TagScope_14109f4a0() { *slot = old; }
 };
 }
@@ -102,32 +92,10 @@ extern "C" unsigned long DAT_14325a844;
 extern "C" char* hkpMouseSpringAction_ctor_99a40(char* a, void* b, void* c, float d, int e, int f, void* g, void* h);  // 140b99a40
 extern "C" void hkpMouseSpringAction_SetMaxRelativeForce(char* a, float b);  // 140b99e10
 extern "C" void hkReferencedObject_RemoveReference(RefObj* obj);  // 140aa2770
-namespace {
-extern "C" __declspec(thread) unsigned tls_memContext;
-
-struct TagScope_14109f550 {
-    unsigned old;
-    explicit TagScope_14109f550(unsigned v) {
-        old = tls_memContext;
-        tls_memContext = v;
-    }
-    ~TagScope_14109f550() { tls_memContext = old; }
-};
-}
 extern "C" long long bhkUnaryAction_LoadBinary(bhkUnaryAction* self, NiStream* stream);  // 141090a30
 extern "C" long long bhkUnaryAction_SaveBinary(bhkUnaryAction* self /* src: GUESS (high) */, NiStream* stream /* src: GUESS (high) */);  // 141090af0
 struct MemoryManager;
 extern "C" bhkRefObject* bhkRefObject_ctor(bhkRefObject* self);  // 141082510
-namespace {
-
-struct TagScope_14109f1a0 {
-    unsigned* slot;
-    unsigned old;
-    TagScope_14109f1a0() : slot(&tls_memContext), old(tls_memContext) { *slot = 0x31; }
-    ~TagScope_14109f1a0() { *slot = old; }
-};
-}
-
 // sub_1407695f0  name: bhkMouseSpringAction::~bhkMouseSpringAction  // src: COMMONLIB (vtable slot 0x0: ~bhkMouseSpringAction() override)
 // sub_1407695f0: calls sub_14109f160, conditionally sub_1415a743c(a1, 0x20) when bit0 of deleteFlags is set; returns a1.
 bhkMouseSpringAction* bhkMouseSpringAction::DeletingDtor_1407695f0(unsigned int deleteFlags /* src: GUESS (high) */) {
@@ -152,8 +120,7 @@ long long bhkMouseSpringAction::DeletingDtor_14109f160(long long flags /* src: G
 // sub_14109f280: bhk action ctor-factory; sets TLS tag 0x31, allocates/initialises 0x20-byte bhk action, attaches it.
 bhkMouseSpringAction* bhkMouseSpringAction::CreateClone(void* cloning /* src: GUESS (medium) */) {
     SKD_FN(14109f280);
-    ModuleTlsBlock* tls = (ModuleTlsBlock*)*(char**)((char*)__readgsqword(0x58) + (unsigned long long)(unsigned)g_tls_index * 8);  // src: GUESS (medium)
-    TagScope tagScope((int*)&tls->memContext, 0x31);  // src: GUESS (medium)  // restores TLS tag on exit
+    AutoMemContext tagScope(MC_HAVOK_ACTION);  // src: GUESS (medium)  // restores TLS tag on exit
     bhkAction* obj = (bhkAction*)MemoryManager::Instance().Allocate(0x20, 0, 0);  // src: GUESS (medium)
     if (obj) {
         obj->Construct();
@@ -206,21 +173,12 @@ long long bhkMouseSpringAction::CreateCinfo(bool* isSerializableNull /* src: GUE
     return (long long)this->serializable;
 }
 
-namespace {
-// sets the thread's allocation tag for a scope
-struct AllocTagScope14109f4a0 {
-    unsigned int previous;
-    AllocTagScope14109f4a0(unsigned int tag) { previous = tls_memContext; tls_memContext = tag; }
-    ~AllocTagScope14109f4a0() { tls_memContext = previous; }
-};
-}
-
 // sub_14109f4a0  name: bhkMouseSpringAction::KillCinfo  // src: LE_MAP (by vtable slot, confidence: high: slot 0x2b of bhkSerializable; 4 of 4 other sourced functions in this slot have the name)
 // Sets TLS tag +0x768 to 0x31 for the scope; if a2 and a1->[0x18] is set, releases it via heap mgr and clears it.
 // body: MUDCRAB (leaves/ScopedScrapFree.cpp)
 void bhkMouseSpringAction::KillCinfo(char releaseBlock /* src: GUESS (medium) */) {
     SKD_FN(14109f4a0);
-    AllocTagScope14109f4a0 tag(0x31);
+    AutoMemContext tag(MC_HAVOK_ACTION);
     if (releaseBlock && this->serializable) {
         void* object = this->serializable;
         MemoryManager::Instance().GetThreadScrapHeap(0)->Deallocate((unsigned long long)object);
@@ -232,7 +190,7 @@ void bhkMouseSpringAction::KillCinfo(char releaseBlock /* src: GUESS (medium) */
 // Saves TLS tag 0x768, builds a 0x90-byte object from a2's floats, runs helper calls and two vtable dispatches, restores the tag.
 __int64 bhkMouseSpringAction::Init(char* settings /* src: GUESS (low) */) {
     SKD_FN(14109f550);
-    TagScope_14109f550 scope(0x31);  // src: GUESS (low) (RAII restore of TLS tag)
+    AutoMemContext scope(MC_HAVOK_ACTION);  // src: GUESS (low) (RAII restore of TLS tag)
     char* heap = *(char**)((char*)TlsGetValue(hkMemoryRouter_s_memoryRouter) + 0x58);  // src: GUESS (low) (TLS slot +0x58, alloc via vtbl slot 1)
     unsigned allocSize = 0x90;  // src: GUESS (high) (0x90-byte object per header comment)
     Struct_14109f550_rawMem* rawMem = (Struct_14109f550_rawMem*)((char* (*)(char*, unsigned))(*(ScrapHeap_vtbl**)heap)->Size)(heap, allocSize);  // src: GUESS (medium) (raw allocation)
@@ -315,7 +273,7 @@ long long bhkMouseSpringAction::SaveBinary_14109f750(NiStream* stream /* src: GU
 // static
 bhkMouseSpringAction* bhkMouseSpringAction::Create_14109f1a0() {
     SKD_FN(14109f1a0);
-    TagScope_14109f1a0 tag;
+    AutoMemContext tag(MC_HAVOK_ACTION);
     void** obj;  // src: GUESS (medium)
     void** alloc = (void**)MemoryManager::Instance().Allocate(0x20, 0, false);  // src: GUESS (low)
     obj = alloc;

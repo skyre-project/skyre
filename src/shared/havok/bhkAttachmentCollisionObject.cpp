@@ -1,5 +1,6 @@
 // bhkAttachmentCollisionObject: the methods of the class, one per function of the original (docs/code-layout.md).
 // Layout: types/bhkAttachmentCollisionObject.h
+#include "mem_context.h"
 #include "types/MemoryManager.h"
 #include "types/bhkBlendCollisionObject.h"
 #include "types/bhkAttachmentCollisionObject.h"
@@ -7,23 +8,10 @@
 #include "types/NiNode.h"
 #include "global_names.h"  // global names
 struct MemoryManager;
-extern "C" __declspec(thread) unsigned tls_memContext;
 extern "C" char vtbl_141a826d0[];
 extern "C" int DAT_1433377b8;
 extern "C" bhkBlendCollisionObject* bhkBlendCollisionObject_ctor_8cd10(bhkBlendCollisionObject* self /* src: GUESS (medium) */);  // 14108cd10
 namespace {
-struct TagScope {
-    unsigned* slot;  // src: GUESS (medium)
-    unsigned old;  // src: GUESS (medium)
-    __forceinline TagScope(unsigned tag) {
-        slot = &tls_memContext;
-        old = *slot;
-        *slot = tag;
-    }
-    __forceinline ~TagScope() {
-        *slot = old;
-    }
-};
 
 struct AttachmentObj {
     void* vtbl;
@@ -47,7 +35,7 @@ extern "C" void operator_delete_sized(void* block, unsigned long long size);  //
 // sub_14107f810: allocates and registers bhkAttachmentCollisionObject
 void* bhkAttachmentCollisionObject::CreateClone(NiCloningProcess* initArg /* src: GUESS (low) */) {
     SKD_FN(14107f810);
-    TagScope scope(0x45);  // src: GUESS (medium) RAII tag guard for the allocation
+    AutoMemContext scope(MC_GB_COLLISION);  // src: GUESS (medium) RAII tag guard for the allocation
     AttachmentObj* obj = new AttachmentObj();  // src: GUESS (high) new attachment object
     this->CopyFrom((bhkBlendCollisionObject*)obj, initArg);
     return obj;

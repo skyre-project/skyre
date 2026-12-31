@@ -1,5 +1,6 @@
 // BSResource__LooseFileLocation: the methods of the class, one per function of the original (docs/code-layout.md).
 // Layout: types/BSResource__LooseFileLocation.h
+#include "mem_context.h"
 #include "types/BSResource__Location.h"
 #include "types/BSResource__AsyncStream.h"
 #include "types/MemoryManager.h"
@@ -52,7 +53,6 @@ extern "C" void BSFixedString_Release(void* s);  // 140eb1100
 extern "C" void* BSResource_LooseFileStreamBase_ctor(void* self, void* root, const void* dirStr, const void* fileStr);  // 140ed5460
 extern "C" bool BSResource_LooseFileLocation_FileExists(const char* path, void* sizeOut);  // 140edbb80
 extern "C" long long* BSTSmartPointer_BSResource_Stream_assign_ca460(void* out, void* stream);  // 140eca460
-extern "C" __declspec(thread) unsigned tls_memContext;
 namespace {
 struct FS {
     void* h;  // interned handle (sub_140eb0f90 writes it here and returns &h)
@@ -129,13 +129,10 @@ int BSResource__LooseFileLocation::OpenStream(const char* dir /* src: GUESS (med
     if (dir) strcat_s(path, 0x104, dir);
     if (file) strcat_s(path, 0x104, file);
     if (!noCheck && !BSResource_LooseFileLocation_FileExists(path, &size)) return 1;
-    unsigned* slot = &tls_memContext;  // src: GUESS (medium)  TLS alloc-tag slot
-    unsigned old = *slot;  // src: GUESS (medium)  saved tag, restored at exit
-    *slot = 8;
+    AutoMemContext tag(MC_FILE_SYSTEM);
     Stream* s = new Stream((char*)this, FS(dir), FS(file), size, noCheck);  // src: GUESS (medium)  newly built stream
     BSTSmartPointer_BSResource_Stream_assign_ca460(out, s ? (void*)(s->d + 0x30) : nullptr);
     *outLoc = this;
-    *slot = old;
     return 0;
 }
 
@@ -166,12 +163,9 @@ int BSResource__LooseFileLocation::OpenAsyncStream(const char* dir /* src: GUESS
             return 8;
         }
     }
-    unsigned* slot = &tls_memContext;  // src: GUESS (medium)
-    unsigned old = *slot;  // src: GUESS (medium)
-    *slot = 8;
+    AutoMemContext tag(MC_FILE_SYSTEM);
     AStream* s = new AStream((char*)this, FS_140ed44c0(dir), FS_140ed44c0(file), size, noCheck);  // src: GUESS (medium)
     BSTSmartPointer_BSResource_Stream_assign_ca3f0(out, s ? (void*)(s->d + 0x30) : nullptr);
     *outLoc = this;
-    *slot = old;
     return 0;
 }

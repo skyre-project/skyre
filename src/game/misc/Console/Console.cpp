@@ -1,5 +1,6 @@
 // Console: the methods of the class, one per function of the original (docs/code-layout.md).
 // Layout: types/Console.h
+#include "mem_context.h"
 #include "polymorphic_object.h"
 #include "types/ConsoleLog.h"
 #include "types/NiRefObject.h"
@@ -167,11 +168,11 @@ struct TagScope {
     __forceinline TagScope() {
         char** arr = (char**)__readgsqword(0x58);  // src: GUESS (low)
         base = arr[g_tls_index];
-        old = *(unsigned*)(base + 0x768);
-        *(unsigned*)(base + 0x768) = 0x46;
+        old = tls_memContext;
+        tls_memContext = 0x46;
     }
     __forceinline ~TagScope() {
-        *(unsigned*)(base + 0x768) = old;
+        tls_memContext = old;
     }
 };
 }
@@ -331,7 +332,6 @@ extern "C" char* DAT_143256070;
 extern "C" unsigned int DAT_143256080;
 extern "C" char vtbl_1417e16e8[];
 extern "C" char vtbl_1417e1408[];
-extern "C" __declspec(thread) unsigned tls_memContext;
 namespace {
 struct Str {  // BSString
     char* data;  // src: GUESS (medium)
@@ -453,16 +453,6 @@ extern "C" void crt_Init_thread_footer(int* guard);  // 1415a7cac
 extern "C" void crt_Init_thread_header(int* guard);  // 1415a7d0c
 extern "C" void dtor_14174a6d0(void);
 namespace {
-
-struct TagScope_14090a680 {
-    unsigned old;
-    __forceinline TagScope_14090a680(unsigned tag) : old(tls_memContext) {
-        tls_memContext = tag;
-    }
-    __forceinline ~TagScope_14090a680() {
-        tls_memContext = old;
-    }
-};
 
 struct Entry {
     unsigned long long key;
@@ -1092,9 +1082,7 @@ void Console::ExecuteCommand_140909f90(const char* line /* src: GUESS (high) */,
     SKD_FN(140909f90);
     Opaque_140909f90_a2* a2 = (Opaque_140909f90_a2*)a2__p;
     Struct_140909f90_a3* a3 = (Struct_140909f90_a3*)a3__p;
-    unsigned* tag = &tls_memContext;  // src: GUESS (medium)
-    unsigned saved = *tag;  // src: GUESS (medium)
-    *tag = 0x46;
+    AutoMemContext tag(MC_UI_SYSTEM);
     if (!g_MainInitializeAfterDataLoad_flag)
         Main_DoBeforeNewOrLoad();
     ((void (*)(void* a, void* b, ...))ConsoleLog_PrintLine)(g_pConsoleLog, (void*)line, (void*)a3, a4);
@@ -1156,7 +1144,6 @@ void Console::ExecuteCommand_140909f90(const char* line /* src: GUESS (high) */,
         }
         BSTArrayBase_dtor_e0ca0(&parts.size);
     }
-    *tag = saved;
 }
 
 // sub_14090a2d0  name: Console::ExecuteQueuedCommand  // src: FO4_PDB (?ExecuteQueuedCommand@Console@@SAXXZ, matched within its source file (tools: small pool), confidence: medium: score 11.1, gap 11.1)
@@ -1284,7 +1271,7 @@ void Console::HideComplete() {
 // static
 void Console::SetTargetREFR(unsigned int* refHandle /* src: GUESS (medium) */) {
     SKD_FN(14090a680);
-    TagScope_14090a680 scope(0x46);
+    AutoMemContext scope(MC_UI_SYSTEM);
 
     InterfaceStrings* interfaceStrings = g_pInterfaceStrings;  // src: GUESS (confidence: high)
     Struct_14090a680_v6* consoleMessage = nullptr;
@@ -1544,11 +1531,9 @@ char Console::ToggleOpenConsole() {
     SKD_FN(14090a820);
     char alreadyDone = sub_14057b990();  // src: GUESS (low) (return value of the gate check)
     if (!alreadyDone) {
-        unsigned tlsSlot = g_tls_index;  // src: GUESS (medium) (index into TLS array)
-        char** tlsBlock = (char**)__readgsqword(0x58);  // src: GUESS (medium) (TLS array base from gs:[0x58])
         // Tag word is restored on scope exit, including early exit.
         TagRestore tagRestore;  // src: GUESS (medium) (RAII restore of tag word)
-        tagRestore.p = (int*)(tlsBlock[tlsSlot] + 0x768);
+        tagRestore.p = (int*)&tls_memContext;
         tagRestore.old = *tagRestore.p;
         *tagRestore.p = 0x46;
         bool msgSent = UI_GetMenuOpen_69530(UI_pInstance, &g_pInterfaceStrings->console);  // src: GUESS (low) (success flag of first engine call)

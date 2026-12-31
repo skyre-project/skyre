@@ -1,5 +1,6 @@
 // name: bhkCharacterPointCollector_Derived::`scalar deleting destructor'  // src: GUESS (confidence: medium) (drops the counted objects at +0x220, destroys the base and frees the object with bit 0 of the flags)
 // sub_1403ffd00: TLS-tag-guarded release of two refcounted slots at +0x220, then dispatch on flags in a2.
+#include "mem_context.h"
 #include "types/NiRefObject.h"
 #include "types/bhkCharacterPointCollector.h"
 #include "types/MemoryManager.h"
@@ -8,27 +9,13 @@
 #include <stdint.h>
 #include "global_names.h"  // global names
 
-extern "C" __declspec(thread) unsigned tls_memContext;
 
 extern "C" void hkpAllCdPointCollector_dtor_ffbe0(bhkCharacterPointCollector* self);  // 1403ffbe0
 extern "C" void crt_global_delete();  // 141177a80
 
-namespace {
-
-struct TagScope {
-    unsigned* slot;
-    unsigned old;
-    explicit TagScope(unsigned v) : slot(&tls_memContext) {
-        old = *slot;
-        *slot = v;
-    }
-    ~TagScope() { *slot = old; }
-};
-}
-
 extern "C" bhkCharacterPointCollector* sub_1403ffd00(bhkCharacterPointCollector* self, char flags) {
     {
-        TagScope tag(0x34);
+        AutoMemContext tag(MC_HAVOK_PHANTOM);
         NiRefObject* unk220 = (NiRefObject*)self->startCollector;
         if (unk220) {
             self->startCollector = 0;

@@ -1,5 +1,6 @@
 // AllowRotationHandler: the methods of the class, one per function of the original (docs/code-layout.md).
 // Layout: types/AllowRotationHandler.h
+#include "mem_context.h"
 #include "types/IMovementInterface.h"
 #include "types/IMovementMotionDrivenControl.h"
 #include "types/Actor.h"
@@ -10,15 +11,6 @@
 struct Actor;
 struct IMovementMotionDrivenControl;
 extern "C" IMovementMotionDrivenControl* GetControlFromActor(Actor* a);  // 1407d7720
-namespace {
-extern "C" __declspec(thread) unsigned tls_memContext;  // module TLS +0x768
-
-struct TagScope {
-    unsigned old;
-    __forceinline TagScope(unsigned v) : old(tls_memContext) { tls_memContext = v; }
-    __forceinline ~TagScope() { tls_memContext = old; }
-};
-}
 extern "C" char DAT_141937e30[];
 extern "C" void operator_delete_sized(void* block, unsigned long long size);  // 1415a743c
 
@@ -27,7 +19,7 @@ extern "C" void operator_delete_sized(void* block, unsigned long long size);  //
 char AllowRotationHandler::executeHandler(Actor* handle /* src: GUESS (medium) */) {
     SKD_FN(1407ce850);
     // tag all allocations made while the handle is resolved
-    TagScope t(0x50);
+    AutoMemContext t(MC_NM_MOVEMENT);
     IMovementInterface* obj = GetControlFromActor(handle);  // src: GUESS (medium)
     if (obj)
         // vtable slot 5 (+0x28) is a release call on the resolved object

@@ -1,5 +1,6 @@
 // ExtraDataList: the methods of the class, one per function of the original (docs/code-layout.md).
 // Layout: types/ExtraDataList.h
+#include "mem_context.h"
 #include "types/NiRefObject.h"
 #include "types/BaseExtraList.h"
 #include "types/TESObjectCELL.h"
@@ -63,16 +64,10 @@ extern "C" char DAT_1417e99b8[];
 extern "C" void ExtraLight_ctor(void*, long long);  // 1401809c0
 extern "C" void operator_delete_sized(void*, int);  // 1415a743c
 extern "C" char DAT_1417ea7f8[];
-extern "C" __declspec(thread) unsigned tls_memContext;
 extern "C" unsigned int DAT_142077090;
 extern "C" void* ExtraAttachedArrows3D_dtor_7b0d0(void* self, unsigned int count);  // 14017b0d0
 extern "C" unsigned int ExtraAttachedArrows3D_Add(char* self, __int64 aw2, BGSProjectile* aw3);  // 14018a010
 namespace {
-struct TagScope_140172460 {
-    unsigned old;
-    __forceinline TagScope_140172460(unsigned tag) : old(tls_memContext) { tls_memContext = tag; }
-    __forceinline ~TagScope_140172460() { tls_memContext = old; }
-};
 
 struct LockScope {
     char* lock;
@@ -102,7 +97,7 @@ struct ExtraAttachedArrows3D {
 // inside the TLS alloc-tag scope (tag=0x61); releases a NiPointer local at the end.
 void ExtraDataList::SetAshPileRef(unsigned int* valueIn /* src: GUESS (low) */) {
     SKD_FN(1401672e0);
-    TagScope tag(0x61);
+    AutoMemContext tag(MC_GAME_EXTRADATA);
     LockGuard lock((char*)&this->_lock);
 
     Struct_1401672e0_holder* holder = (Struct_1401672e0_holder*)((BaseExtraList*)this)->GetExtraByType(0x85);  // src: GUESS (medium)
@@ -137,7 +132,7 @@ void ExtraDataList::SetAshPileRef(unsigned int* valueIn /* src: GUESS (low) */) 
 // previous ref+node; create the holder if absent. tag(0x61)+lock on self+0x18.
 void* ExtraDataList::SetSpellEffectLightPtr(long long lightRef /* src: GUESS (medium) */) {
     SKD_FN(140169df0);
-    TagScope tag(0x61);  // src: GUESS (low)
+    AutoMemContext tag(MC_GAME_EXTRADATA);  // src: GUESS (low)
     LockGuard lock((char*)&this->_lock);  // src: GUESS (low)
 
     long long* holder = (long long*)((BaseExtraList*)this)->GetExtraByType(0x3f);  // src: GUESS (medium)
@@ -173,7 +168,7 @@ void* ExtraDataList::SetSpellEffectLightPtr(long long lightRef /* src: GUESS (me
 // incref); create holder when setting / clear when nulling. tag(0x61)+lock.
 void ExtraDataList::SetCell3DRef(long long* cellRef /* src: GUESS (medium) */) {
     SKD_FN(14016ee60);
-    TagScope tag(0x61);  // src: GUESS (low) scope tag object
+    AutoMemContext tag(MC_GAME_EXTRADATA);  // src: GUESS (low) scope tag object
     LockGuard lock((char*)&this->_lock);  // src: GUESS (low) lock object guarding the extra list
 
     ExtraPersistentCell* holder = (ExtraPersistentCell*)((BaseExtraList*)this)->GetExtraByType(2);  // src: GUESS (medium) ExtraCell3D holder
@@ -215,7 +210,7 @@ void ExtraDataList::SetCell3DRef(long long* cellRef /* src: GUESS (medium) */) {
 // sub_140172460: gets or creates ExtraAttachedArrows3D (0x98) on an extra list and forwards to sub_14018a010.
 unsigned int ExtraDataList::AddAttachedArrow3D(__int64* src /* src: GUESS (low) */, BGSProjectile* projectile /* src: GUESS (low) */) {
     SKD_FN(140172460);
-    TagScope_140172460 tag(0x61);  // src: GUESS (medium)
+    AutoMemContext tag(MC_GAME_EXTRADATA);  // src: GUESS (medium)
     LockScope guard((char*)&this->_lock);  // src: GUESS (medium)
     ExtraAttachedArrows3D* extra = (ExtraAttachedArrows3D*)((BaseExtraList*)this)->GetExtraByType(0x98);  // src: GUESS (medium) (extra type 0x98)
     if (!extra) {

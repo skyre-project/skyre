@@ -1,5 +1,6 @@
 // BSFaceGenMorphDataHead: the methods of the class, one per function of the original (docs/code-layout.md).
 // Layout: types/BSFaceGenMorphDataHead.h
+#include "mem_context.h"
 #include "types/_nested.h"
 #include <stdint.h>
 #include "skd_ints.h"
@@ -86,7 +87,6 @@ extern "C" char DAT_1417fffb8[];
 extern "C" char DAT_1418c0120[];
 extern "C" char DAT_1418c03e8[];
 extern "C" char DAT_14331c620[];
-extern "C" __declspec(thread) unsigned tls_memContext;
 namespace {
 // returns true if the slot was found (and stores the byte when `store`)
 inline bool Scan(char* self, const char* entryRec /* src: GUESS (medium) */, int store /* src: GUESS (medium) */, unsigned char val /* src: GUESS (medium) */) {
@@ -170,8 +170,7 @@ BSFaceGenMorphDataHead* BSFaceGenMorphDataHead::Construct(char* morphSrc /* src:
     Struct_140437ed0_smallArr* smallArr = (Struct_140437ed0_smallArr*)&self->dynamicMorphs;  // src: GUESS (medium) unmatched-index list
     smallArr->capacityFlags = 0x80000000u;
     BSTArrayBase_ctor((char*)&smallArr->count);
-    unsigned savedTag = tls_memContext;  // src: GUESS (high) restored at end
-    tls_memContext = 0x54;
+    AutoMemContext tag(MC_FG_ANIM);
     this->morphMapping = -1;
     this->unk20 = -1;
     this->unk28 = 0xff;
@@ -218,7 +217,6 @@ BSFaceGenMorphDataHead* BSFaceGenMorphDataHead::Construct(char* morphSrc /* src:
         }
         CompactingStore_Accessor_dtor((void**)nameBuf);
     }
-    tls_memContext = savedTag;
     return (BSFaceGenMorphDataHead*)self;
 }
 

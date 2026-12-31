@@ -1,6 +1,7 @@
 // BSShaderUtil: the methods of the class, one per function of the original (docs/code-layout.md).
 // Layout: types/BSShaderUtil.h
 // Part 2: methods whose helper headers / declarations cannot share a translation unit with BSShaderUtil.cpp.
+#include "mem_context.h"
 #include "types/BSShaderUtil.h"
 #include "types/NiAVObject.h"
 #include <stdint.h>
@@ -9,7 +10,6 @@
 #include "mem_tag_field_vcall.h"
 #include <intrin.h>
 #include "skd_ints.h"
-#include "tls_block.h"  // ModuleTlsBlock: typing view of the module TLS block
 #include <math.h>
 #include "global_names.h"  // global names
 #include "types/BSFadeNode.h"
@@ -150,7 +150,7 @@ unsigned long long BSShaderUtil::SetEditorAlphaTestRef(NiObject* self_141515430,
 // static
 char** BSShaderUtil::InitSDM() {
     SKD_FN(141514b00);
-    TagScope_141514b00 tagScope((int*)((char*)((char**)__readgsqword(0x58))[g_tls_index] + 0x768));  // src: GUESS (medium) RAII guard that sets tag 0x1A and restores it on return
+    TagScope_141514b00 tagScope((int*)&tls_memContext);  // src: GUESS (medium) RAII guard that sets tag 0x1A and restores it on return
     Opaque_141514b00_convertedAlloc* convertedAlloc = (Opaque_141514b00_convertedAlloc*)MemoryManager::Instance().Allocate(8, 0, 0);  // src: GUESS (medium) raw allocation for the texture object
     char** convertedTexture = nullptr;  // src: GUESS (medium) ConvertedTexture result
     if (convertedAlloc)

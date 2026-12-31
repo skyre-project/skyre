@@ -1,5 +1,6 @@
 // BSAudioManager__SoundUpdator: the methods of the class, one per function of the original (docs/code-layout.md).
 // Layout: types/BSAudioManager__SoundUpdator.h
+#include "mem_context.h"
 #include "types/BSAudioManager__SoundUpdator.h"
 #include "types/Struct_140ccf5a0.h"
 #include "types/BSXAudio2GameSound.h"
@@ -11,7 +12,6 @@ struct BSAudioManager;
 struct BSGameSound;
 struct Node;
 extern "C" long long DAT_143273930;
-extern "C" __declspec(thread) unsigned tls_memContext;
 extern "C" void BSGameSound_ReleaseNodeList(void* list);
 extern "C" char* sub_140cd4e70(void* a, void* b);
 extern "C" void* BSAudioMessageList_PopHead(void* list);
@@ -20,14 +20,6 @@ extern "C" void BSAudioManager_FreeMessage(BSAudioManager* a, void* b);
 extern "C" unsigned int BSAudioManager_ProcessMessage(BSAudioManager* a, void* b);
 extern "C" void BSAudioManager_AddToCache(void* a, BSGameSound* b);
 // 140cd03e0
-namespace {
-struct TagScope {
-    unsigned old;
-    TagScope() : old(tls_memContext) { tls_memContext = 0x2c; }
-    ~TagScope() { tls_memContext = old; }
-};
-}
-
 // sub_140cc9f90  name: BSAudioManager::SoundUpdator::operator()  // src: LE_MAP (??RSoundUpdator@BSAudioManager@@QAE?AW4ForEachResult@BSContainer@@ABIPAVBSGameSound@@@Z, matched within its source file (tools: small pool), confidence: medium: score 10.9, gap 8.0)
 // sub_140cc9f90: with the alloc tag set to 0x2c, process a sound-node a3: depending on its flag word (+0x5c) it
 // updates/relinks it (sub_140cd32d0, sub_140cd03e0), drains its child list (+0x30/+0x38) through
@@ -38,7 +30,7 @@ long long BSAudioManager__SoundUpdator::sub_140cc9f90(Struct_140ccf5a0* aux /* s
     BSAudio* ctx /* src: GUESS (low) */ = (BSAudio*)this;
     s64 result = 0;  // src: GUESS (medium)
     if (tManagerInstanceS) {
-        TagScope tag;  // src: GUESS (medium)
+        AutoMemContext tag(MC_AUDIO_SOUND);  // src: GUESS (medium)
         int flagsWord = sound->flags;  // src: GUESS (medium)
         if ((flagsWord & 0x1000) != 0 && ((flagsWord & 0x40000) == 0 || !sound->TestAsyncOpenReady() || !sound->FinishAsyncOpen()))
             return 1;

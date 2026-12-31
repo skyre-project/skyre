@@ -1,5 +1,6 @@
 // JobListManager: the methods of the class, one per function of the original (docs/code-layout.md).
 // Layout: types/JobListManager.h
+#include "mem_context.h"
 #include "types/JobListManager.h"
 #include "polymorphic_object.h"
 #include "types/Struct_14060e960.h"
@@ -93,14 +94,6 @@ extern "C" long long TaskQueueInterface_SetThreadBit(unsigned char);  // 1406e4a
 extern "C" long long DAT_1421a05a8;
 extern "C" void NavMeshObstacleManager_Update(__int64) throw(...);  // 1404c9e50
 // 1404c9e50
-extern "C" __declspec(thread) unsigned int tls_memContext;  // the allocation tag of this thread
-namespace {
-struct TagScope {
-    unsigned int previous;
-    __forceinline explicit TagScope(unsigned int tag) : previous(tls_memContext) { tls_memContext = tag; }
-    __forceinline ~TagScope() { tls_memContext = previous; }
-};
-}
 extern "C" void* DAT_143230a08;
 extern "C" long long MovementAvoidanceManager_Update(void* a);  // 1407935f0
 // 1407935f0
@@ -416,7 +409,7 @@ long long JobListManager::Garbage() {
 // body: MUDCRAB (unmapped/support/Owner6e5ab0_6e5ab0.cpp)
 void JobListManager::PathUpdates() throw(...) {
     SKD_FN(1406e5ab0);
-    TagScope scope(0x4F);
+    AutoMemContext scope(MC_NM_OBSTACLE);
     NavMeshObstacleManager_Update(NavMeshObstacleManager_pInstance);
 }
 

@@ -1,5 +1,6 @@
 // SynchronizedQueue: the methods of the class, one per function of the original (docs/code-layout.md).
 // Layout: types/SynchronizedQueue.h
+#include "mem_context.h"
 #include "types/MemoryManager.h"
 #include "types/SynchronizedPriorityQueue.h"
 #include "types/Struct_14019a5f0.h"
@@ -82,18 +83,7 @@ extern "C" void SynchronizedQueue_Reset_9e1a0(void* self, bool flag);  // 14019e
 extern "C" char DAT_1417eef50[];
 extern "C" void sub_14019e400(char* self, bool b);
 extern "C" void operator_delete_sized(void* block, unsigned int size);  // 1415a743c
-extern "C" __declspec(thread) unsigned tls_memContext;
 namespace {
-struct TagScope_14019c630 {
-    unsigned* slot;
-    unsigned old;
-    __forceinline TagScope_14019c630(unsigned tag) : slot(&tls_memContext), old(*slot) {
-        *slot = tag;
-    }
-    __forceinline ~TagScope_14019c630() {
-        *slot = old;
-    }
-};
 
 struct Node {
     void* owner;
@@ -122,13 +112,6 @@ struct Node {
         flags = 0;
         next = nullptr;
     }
-};
-}
-namespace {
-struct TagScope_14019c710 {
-    unsigned old;
-    TagScope_14019c710(unsigned tag) : old(tls_memContext) { tls_memContext = tag; }
-    ~TagScope_14019c710() { tls_memContext = old; }
 };
 }
 extern "C" void SynchronizedQueue_TextureCreator_createTask_dtor(InterfacedClass*, unsigned int);  // 14059dbc0
@@ -162,7 +145,7 @@ SynchronizedQueue* SynchronizedQueue::Construct_14019a480(int cap /* src: GUESS 
     SKD_FN(14019a480);
     (*(void**)this) = vtbl_1417eef50;
     *(u64*)((char*)this + 0x34) = 0;
-    TagScope tag(4);
+    AutoMemContext tag(MC_CORE_TASK);
     *(int*)((char*)this + 0x30) = 0;
     QNode* node = new QNode();  // src: GUESS (medium)
     *(void**)((char*)this + 8) = node;
@@ -243,7 +226,7 @@ SynchronizedQueue* SynchronizedQueue::DeletingDtor_IOTask(unsigned int flags /* 
 // sub_14019c630: allocates and initializes a 0x28-byte pair iterator node under TLS tag 4
 void* SynchronizedQueue::CreatePairIterator(int index /* src: GUESS (medium) */) {
     SKD_FN(14019c630);
-    TagScope_14019c630 scope(4);
+    AutoMemContext scope(MC_CORE_TASK);
     return new Node((Struct_14019a310_Node_queue*)this, index);
 }
 
@@ -252,7 +235,7 @@ void* SynchronizedQueue::CreatePairIterator(int index /* src: GUESS (medium) */)
 // fills {a1, begin, end, 0, 0} where begin/end are the (2*idx, 2*idx+1) qword slots of a1->+0x20.
 void* SynchronizedQueue::AllocateRecord(int index /* src: GUESS (medium) */) {
     SKD_FN(14019c710);
-    TagScope_14019c710 tag(4);
+    AutoMemContext tag(MC_CORE_TASK);
     Struct_14019c710_record* record = (Struct_14019c710_record*)MemoryManager::Instance().Allocate(0x28, 0, false);  // src: GUESS (high)
     if (!record)
         return 0;

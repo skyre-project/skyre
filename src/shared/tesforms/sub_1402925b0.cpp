@@ -1,6 +1,7 @@
 // name: TESObjectCELL::ActivateGridCoords  // src: GUESS (confidence: low) (checks grid distance and worldspace flags, locks a1+0x90, walks grid hash maps at a1+0x88/0xF0, buil)
 // locals: src: GUESS (confidence: medium) (named from their use)
 // sub_1402925b0: cell object activation and state update for grid coordinates
+#include "mem_context.h"
 #include "types/QueuedPromoteReferencesTask.h"
 #include "polymorphic_object.h"
 #include "types/TESObjectREFR.h"
@@ -64,7 +65,6 @@ struct Struct_1402925b0_v16 {
 static_assert(sizeof(Struct_1402925b0_v16) == 0x18, "Struct_1402925b0_v16 layout");
 }
 
-extern "C" __declspec(thread) unsigned tls_memContext;
 
 extern "C" TES* DAT_1432303b8;
 extern "C" int DAT_14207b628;
@@ -87,20 +87,6 @@ extern "C" void BSTScatterTable_Insert_93780(void* map, unsigned int* key, void*
 extern "C" void BSTScatterTable_InsertOrAssign_93460(void* map, unsigned int* key, void* val, void* out);  // 140293460
 
 namespace {
-
-struct TagScope {
-    unsigned* slot;
-    unsigned old;
-    __forceinline TagScope(unsigned tag) {
-        unsigned* p = &tls_memContext;
-        slot = p;
-        old = *p;
-        *p = tag;
-    }
-    __forceinline ~TagScope() {
-        *slot = old;
-    }
-};
 
 struct LockGuard {
     volatile unsigned long* lock;
@@ -181,7 +167,7 @@ struct Item12 {
 
 // locals: src: GUESS (confidence: medium) (named from their use)
 extern "C" void sub_1402925b0(Struct_140291f50* object /* src: GUESS (low) */, int gridX /* src: GUESS (high) */, int gridY /* src: GUESS (high) */) {
-    TagScope tag(0x6B);
+    AutoMemContext tag(MC_GAME_WORLD);
 
     TES* tes = g_tes;  // src: GUESS (medium)
     int dx = abs(gridX - tes->currentGridX);

@@ -4,6 +4,7 @@
 // event-registry object via sub_14036dc90() and registers the named event
 // (string @ 0x1418e64b0) against the static array @ 0x143204168; the returned id is kept in
 // the global dword @ 0x1420b3a80.
+#include "mem_context.h"
 #include "global_names.h"  // global names
 extern "C" {
 void BGSRemoveFromPlayerEvent_CreateMembers();
@@ -16,18 +17,10 @@ extern int DAT_1420b3a80;
 }
 
 // per-thread allocation-tag word at module-TLS +0x768 (single slot in retail)
-extern "C" __declspec(thread) unsigned tls_memContext;
-
-// scope guard: sets the tag, restores on scope exit (gives the -2 EH frame)
-struct TagScope {
-    unsigned old;
-    TagScope(unsigned v) { unsigned* p = &tls_memContext; old = *p; *p = v; }
-    ~TagScope() { tls_memContext = old; }
-};
 
 extern "C" void sub_14008f120()
 {
-    TagScope s(0x59);
+    AutoMemContext s(MC_GAME_SYSTEM);
     BGSRemoveFromPlayerEvent_CreateMembers();
     BGSRemoveFromPlayerEvent_uiIndex = BGSStoryEventManager_RegisterEvent(BGSStoryEventManager_func(), str_PlayerRemoveItem, str_REMP, BSTArray_BGSRemoveFromPlayerEvent_MemberArray, false);
 }

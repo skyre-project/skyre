@@ -1,5 +1,6 @@
 // BGSScene: the methods of the class, one per function of the original (docs/code-layout.md).
 // Layout: types/BGSScene.h
+#include "mem_context.h"
 #include "array_element.h"
 #include "polymorphic_object.h"
 #include "types/NiRefObject.h"
@@ -177,7 +178,6 @@ struct Struct_1403a8540_actorA {
 };
 static_assert(sizeof(Struct_1403a8540_actorA) == 0x288, "Struct_1403a8540_actorA layout");
 }
-extern "C" __declspec(thread) unsigned tls_memContext;
 extern "C" long long* TESForm_ctor(long long* self);  // 1401e3020
 extern "C" char* TESCondition_ctor(char* a);  // 1404a67f0
 extern "C" char* BSTArrayBase_ctor(char* a);  // 140ce0970
@@ -741,15 +741,14 @@ char* BGSScene::Construct() {
     layout->f98 = 0;
     TESCondition_ctor((char*)&layout->fa8);
     _ReadWriteBarrier();
-    unsigned* tagSlot = &tls_memContext;  // src: GUESS (low)
-    unsigned savedTag = *tagSlot;  // src: GUESS (low)
+    unsigned savedTag = tls_memContext;  // src: GUESS (low)
     *((uint8_t*)layout + 0x1A) = 0x7A;
     layout->fa0 = 0;
     layout->fb0 = 0;
     layout->fbc = 0xFFFFFFFFu;
     layout->fc0 = 0x7F7FFFFFu;
     layout->fb8 = 0;
-    *tagSlot = savedTag;
+    tls_memContext = savedTag;
     return (char*)layout;
 }
 
@@ -838,25 +837,24 @@ unsigned int BGSScene::Load_1403a68d0(TESFile* mod /* src: COMMONLIB (vtable Loa
             break;
         }
         case 0x4D414E48: {  // HNAM
-            unsigned* p = &tls_memContext;
-            unsigned saved = *p;
-            *p = 0x6E;
-            TESCondition* o = (TESCondition*)mmAlloc(0x18);
-            char* node = 0;  // src: GUESS (low) (0x18-byte object built from the alloc)
-            if (o) node = BGSScenePhase_ctor((char*)o);
-            if (BGSScenePhase_Load(node, mod)) {
-                unsigned i;
-                {
-                    HeapFunctor f((char*)&this->phases);
-                    i = BSTArrayBase_AddUninitialized(&this->phases.size, &f, this->phases.capacity, 8);
+            {
+                AutoMemContext tag(MC_GAME_SCENEDATA);
+                TESCondition* o = (TESCondition*)mmAlloc(0x18);
+                char* node = 0;  // src: GUESS (low) (0x18-byte object built from the alloc)
+                if (o) node = BGSScenePhase_ctor((char*)o);
+                if (BGSScenePhase_Load(node, mod)) {
+                    unsigned i;
+                    {
+                        HeapFunctor f((char*)&this->phases);
+                        i = BSTArrayBase_AddUninitialized(&this->phases.size, &f, this->phases.capacity, 8);
+                    }
+                    if (i != 0xFFFFFFFFu)
+                        ((char**)this->phases.data)[i] = node;
+                } else if (node) {
+                    ((BGSScene*)node)->ClearLists();
+                    operator_delete_sized(node, 0x18);
                 }
-                if (i != 0xFFFFFFFFu)
-                    ((char**)this->phases.data)[i] = node;
-            } else if (node) {
-                ((BGSScene*)node)->ClearLists();
-                operator_delete_sized(node, 0x18);
             }
-            *p = saved;
             break;
         }
         case 0x4D414E44: {  // DNAM
@@ -908,15 +906,14 @@ unsigned int BGSScene::Load_1403a68d0(TESFile* mod /* src: COMMONLIB (vtable Loa
             ((TESForm*)this)->LoadVMData(mod);
             break;
         case 0x44494445: {  // EDID
-            unsigned* p = &tls_memContext;
-            unsigned saved = *p;
-            *p = 0x65;
-            unsigned long long buf;
-            MemoryManager_AutoScrapBuffer_ctor(&buf, mod->actualChunkSize, 8);
-            mod->ReadData((void*)buf, 0x200);
-            this->SetFormEditorID((const char*)buf);
-            MemoryManager_AutoScrapBuffer_dtor(&buf);
-            *p = saved;
+            {
+                AutoMemContext tag(MC_GAME_FORMS);
+                unsigned long long buf;
+                MemoryManager_AutoScrapBuffer_ctor(&buf, mod->actualChunkSize, 8);
+                mod->ReadData((void*)buf, 0x200);
+                this->SetFormEditorID((const char*)buf);
+                MemoryManager_AutoScrapBuffer_dtor(&buf);
+            }
             break;
         }
         default:

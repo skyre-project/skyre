@@ -1,6 +1,7 @@
 // name: TESDataHandler::CreateReferenceAtLocation  // src: COMMONLIB (CommonLibSSE-po3)
 // Puts an object into the world: makes a reference to the form (or takes one that exists already), gives it its place and adds it to
 // the cell there. Projectiles, hazards and explosions are started through their own functions. Returns the handle of the reference.
+#include "mem_context.h"
 #include <stddef.h>
 #include <stdint.h>
 #include "types/Actor.h"
@@ -110,7 +111,6 @@ struct UpdateData {  // NiUpdateData
     unsigned flags;
 };
 
-extern "C" __declspec(thread) unsigned tls_memContext;
 extern "C" const char vtbl_1417f63b0[];  // Projectile::LaunchData
 extern "C" const char vtbl_1417ea3d8[];  // ExtraPrimitive
 extern "C" const clib::NiPoint3 DAT_14331c458;
@@ -162,12 +162,6 @@ extern "C" TESObjectREFR* Explosion_SpawnExplosion(ExplosionRequest* request);  
 extern "C" void NiMatrix3_FromEulerAnglesZYX(float* matrix, float z, float y, float x);  // 140ede800: NiMatrix3::FromEulerAnglesZYX
 
 namespace {
-
-struct TagScope {
-    unsigned old;
-    __forceinline explicit TagScope(unsigned tag) : old(tls_memContext) { tls_memContext = tag; }
-    __forceinline ~TagScope() { tls_memContext = old; }
-};
 
 // Where the object is to go: an interior cell or a world space
 struct Place {
@@ -297,7 +291,7 @@ __forceinline TESObjectREFR* AllocateReference(TESForm* form) {
         void* memory = MemoryManager_Allocate_0b9f0(sizeof(TESObjectREFR));
         return memory ? TESObjectREFR_ctor(memory) : nullptr;
     }
-    const TagScope tag(0x68);
+    const AutoMemContext tag(MC_GAME_ACTOR);
     auto* memory = (Character*)MemoryManager_Allocate_0b9f0(sizeof(Character));
     return memory ? memory->Construct() : nullptr;
 }
@@ -449,7 +443,7 @@ extern "C" unsigned* sub_1401bc1c0(TESDataHandler* /*self*/, unsigned* result, T
     constexpr uint8_t kIsInterior = 1;  // TESObjectCELL::cellFlags
     constexpr unsigned kUnkFlag = 0x200000;  // TESForm::formFlags
     constexpr unsigned kOffByDefault = 0x20;  // of a light
-    const TagScope tag(0x67);
+    const AutoMemContext tag(MC_GAME_REF);
     Place place;
     place.interior = cell && (*(const uint8_t*)&cell->cellFlags & kIsInterior) ? cell : nullptr;
     place.world = place.interior ? nullptr : world;

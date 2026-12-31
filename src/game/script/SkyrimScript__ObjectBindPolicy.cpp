@@ -1,5 +1,7 @@
 // SkyrimScript__ObjectBindPolicy: the methods of the class, one per function of the original (docs/code-layout.md).
 // Layout: types/SkyrimScript__ObjectBindPolicy.h
+#include "mem_context.h"
+#include "mem_context.h"
 #include "types/SkyrimScript__ObjectBindPolicy.h"
 #include <intrin.h>
 #include <stdint.h>
@@ -50,7 +52,6 @@ extern "C" void BSTArrayHeapAllocator_Deallocate(void** holder);  // 140ce0ed0
 extern "C" void sub_1409bbec0(SkyrimScript__ObjectBindPolicy* self, char* a2);
 extern "C" void BSTScatterTable_Clear_bf770(char* self, void** unused, bool freeMem);  // 1409bf770
 extern "C" __declspec(dllimport) unsigned long __stdcall GetCurrentThreadId(void);
-extern "C" __declspec(thread) unsigned tls_memContext;
 extern "C" unsigned int DAT_14369a278;
 namespace {
 struct Scope {
@@ -68,7 +69,7 @@ unsigned SkyrimScript__ObjectBindPolicy::ClearAllCallbacks() {
     SKD_FN(1409bc0c0);
     unsigned origTag = tls_memContext;  // src: GUESS (medium)
     unsigned restoreTag = origTag;  // src: GUESS (medium)
-    tls_memContext = 0x16;
+    tls_memContext = MC_VM_OBJECT;
     Opaque_1409bc0c0_guard* guard = 0;  // src: GUESS (medium)
     BSAutoLock_BSSpinLock_ctor((void**)&guard, (volatile unsigned long*)&this->lock);
     this->initializesImmediately = 1;
@@ -178,10 +179,10 @@ unsigned int SkyrimScript__ObjectBindPolicy::ResetBindings() {
     Struct_1409bc370_lockRecord* lockGuard;  // src: GUESS (low)
     unsigned int returnValue;  // src: GUESS (low)
     // TLS thread-info tag word; saved and restored around the locking sequence.
-    unsigned int* tlsTag = (unsigned int*)(((char**)__readgsqword(0x58))[g_tls_index] + 0x768);  // src: GUESS (medium)
+    unsigned int* tlsTag = &tls_memContext;  // src: GUESS (medium)
     unsigned int savedTag = *tlsTag;  // src: GUESS (medium)
     unsigned int restoreTag = savedTag;  // src: GUESS (medium)
-    *tlsTag = 0x18;
+    *tlsTag = MC_VM_BINDING;
     BSAutoLock_BSSpinLock_ctor((void**)&lockGuard, (volatile unsigned long*)&this->lock);
     BSTScatterTable_Clear_bf770((char*)SCATTER_BODY(&this->waitingScripts), (void**)&scriptsGuard, true);
     if (*(void**)&this->unfilledAliasHandles) {

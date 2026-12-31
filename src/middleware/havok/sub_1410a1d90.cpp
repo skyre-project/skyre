@@ -1,5 +1,6 @@
 // name: bhkThreadPool::Init  // src: GUESS (confidence: medium) (makes the job thread pool (0x340 bytes) and the job queue (0x420 bytes) for the given thread)
 // sub_1410a1d90: TLS-tagged init of 0x340 and 0x420 objects, then free of scratch array.
+#include "mem_context.h"
 #include "types/hkJobQueue.h"
 #include "types/hkMemoryRouter.h"
 #include "types/hkCpuJobThreadPool.h"
@@ -32,14 +33,6 @@ extern "C" unsigned int DAT_14325a844;
 extern "C" char DAT_1420bce08[];
 
 namespace {
-extern "C" __declspec(thread) unsigned tls_memContext;  // module TLS +0x768
-
-struct TagScope {
-    unsigned int* slot;
-    unsigned int old;
-    TagScope(unsigned int v) : slot(&tls_memContext), old(*slot) { *slot = v; }
-    ~TagScope() { *slot = old; }
-};
 
 struct Scratch {
     int a;
@@ -59,7 +52,7 @@ static_assert(offsetof(Scratch, arr) == 0x28 && offsetof(Scratch, count) == 0x44
 }
 
 extern "C" __int64 sub_1410a1d90(Struct_1410a1d90_a1* jobSetup /* src: GUESS (low) */, unsigned int* threadIdIn /* src: GUESS (low) */) {
-    TagScope tag(0x2f);
+    AutoMemContext tag(MC_HAVOK_SYSTEM);
     Scratch s;
     jobSetup->threadId = *threadIdIn;
     HavokWorkerThreadInfo_ctor(s.arr);

@@ -1,6 +1,8 @@
 // MessageBoxMenu: the methods of the class, one per function of the original (docs/code-layout.md).
 // Layout: types/MessageBoxMenu.h
 // Part 2: methods whose helper headers / declarations cannot share a translation unit with MessageBoxMenu.cpp.
+#include "mem_context.h"
+#include "mem_context.h"
 #include "types/MessageBoxMenu.h"
 #include "types/UIMessageQueue.h"
 #include <stdint.h>
@@ -11,7 +13,6 @@
 #include "types/GMemoryHeap.h"
 #include "types/InterfaceStrings.h"
 #include "global_names.h"  // global names
-#include "tls_block.h"  // ModuleTlsBlock: typing view of the module TLS block
 #include "polymorphic_object.h"
 #include "types/MemoryManager.h"
 #include "types/MessageBoxData.h"
@@ -73,20 +74,6 @@ extern "C" bool BSInputManager_QUsingGamepad(char* self);  // 140cf97b0
 extern "C" void FxValue_AssignAndInvokeCall(void* ctx, void* val, Provider* prov, void* unused);  // 14117a9d0
 extern "C" void CRT_EHVectorDestructorIterator(void* ptr, unsigned long long size, unsigned long long count, void (*dtor)(void*));  // 1415a7e5c
 extern "C" void __cdecl EHVectorConstructorIterator(void* ptr, unsigned long long size, unsigned long long count, void(__cdecl* ctor)(void*), void(__cdecl* dtor)(void*));  // 1415a7fc4
-namespace {
-struct TagScope_140963530 {
-    unsigned* slot;
-    unsigned old;
-    __forceinline TagScope_140963530(unsigned tag) {
-        slot = &tls_memContext;
-        old = *slot;
-        *slot = tag;
-    }
-    __forceinline ~TagScope_140963530() {
-        *slot = old;
-    }
-};
-}
 namespace {
 struct GFxVal {
     void* pInterface;
@@ -238,7 +225,6 @@ struct Struct_1409625f0_local_80 {
 static_assert(sizeof(Struct_1409625f0_local_80) == 0x18, "Struct_1409625f0_local_80 layout");
 }
 typedef long long (*VF)(...);
-extern "C" long _tls_index;
 extern "C" void BSTArrayHeapAllocator_dtor(void*);  // 140ce0f30
 extern "C" void MessageBoxMenu_QueueMessage(long long);  // 140962a90
 extern "C" void FreeBlockAndNull(long long);  // 14010d6a0
@@ -258,7 +244,7 @@ extern "C" TES* DAT_1432303b8;
 void MessageBoxMenu::ShowMessage() {
     SKD_FN(140963530);
     IMenu* self = (IMenu*)this;
-    TagScope_140963530 tag(0x46);
+    AutoMemContext tag(MC_UI_SYSTEM);
 
     if (self->uiMovie) {
         while (g_MessageBoxMenu_BSTArrayBase) {
@@ -322,10 +308,7 @@ void MessageBoxMenu::ShowMessage() {
 unsigned char MessageBoxMenu::Create_1409625f0(s64 callback /* src: GUESS (medium) */, unsigned char isBlocking /* src: GUESS (medium) */, unsigned messageType /* src: GUESS (medium) */, unsigned messageCode /* src: GUESS (medium) */, s64 buttonList /* src: GUESS (medium) */, ...) {
     SKD_FN(1409625f0);
     long long boxMenu /* src: GUESS (low) */ = (long long)this;
-    ModuleTlsBlock* tlsBase = (ModuleTlsBlock*)*(char**)(__readgsqword(0x58) + (unsigned long long)(unsigned long)_tls_index * 8);  // src: GUESS (medium)
-    unsigned* tlsScopeSlot = &tlsBase->memContext;  // src: GUESS (medium)
-    unsigned savedScopeTag = *tlsScopeSlot;  // src: GUESS (medium)
-    *tlsScopeSlot = 0x46;
+    AutoMemContext contextScope(MC_UI_SYSTEM);
     unsigned char result = 0;  // src: GUESS (medium)
 
     if (g_tes != nullptr && *(char*)&g_tes->runningCellTests == '\0' &&
@@ -386,20 +369,20 @@ unsigned char MessageBoxMenu::Create_1409625f0(s64 callback /* src: GUESS (mediu
             }
         }
 
-        unsigned innerScopeTag = *tlsScopeSlot;  // src: GUESS (medium)
-        *tlsScopeSlot = 0x46;
-        result = 0;
-        if (*(char*)&g_tes->runningCellTests == '\0' && *(char*)&g_tes->runningCellTests2 == '\0' &&
-            g_pUIMessageQueue != 0 && ((unsigned)(unsigned)g_MessageBoxMenu_BSTArrayBase < 0x14u || messageType == 0x19) &&
-            messageType < 0x1f && g_MessageBoxMenu_data[messageType] == '\0') {
-            MessageBoxData* msgData = (MessageBoxData*)MemoryManager::Instance().Allocate(0x50, 0, false);  // src: GUESS (medium)
-            long long dispatchResult = 0;  // src: GUESS (medium)
-            if (msgData != nullptr)
-                dispatchResult = MessageBoxData_ctor_63f40(msgData, &textString, &arr.b8, &callbackHolder, isBlocking, messageType, messageCode);
-            MessageBoxMenu_QueueMessage(dispatchResult);
-            result = 1;
+        {
+            AutoMemContext tag(MC_UI_SYSTEM);
+            result = 0;
+            if (*(char*)&g_tes->runningCellTests == '\0' && *(char*)&g_tes->runningCellTests2 == '\0' &&
+                g_pUIMessageQueue != 0 && ((unsigned)(unsigned)g_MessageBoxMenu_BSTArrayBase < 0x14u || messageType == 0x19) &&
+                messageType < 0x1f && g_MessageBoxMenu_data[messageType] == '\0') {
+                MessageBoxData* msgData = (MessageBoxData*)MemoryManager::Instance().Allocate(0x50, 0, false);  // src: GUESS (medium)
+                long long dispatchResult = 0;  // src: GUESS (medium)
+                if (msgData != nullptr)
+                    dispatchResult = MessageBoxData_ctor_63f40(msgData, &textString, &arr.b8, &callbackHolder, isBlocking, messageType, messageCode);
+                MessageBoxMenu_QueueMessage(dispatchResult);
+                result = 1;
+            }
         }
-        *tlsScopeSlot = innerScopeTag;
 
         if (callbackRef != 0) {
             int refDrop = _InterlockedExchangeAdd((long*)&callbackRef->refCount, -1);  // src: GUESS (medium)
@@ -426,6 +409,5 @@ unsigned char MessageBoxMenu::Create_1409625f0(s64 callback /* src: GUESS (mediu
         }
     }
 
-    *tlsScopeSlot = savedScopeTag;
     return result;
 }

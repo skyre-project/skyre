@@ -1,5 +1,6 @@
 // name: SendDialogueMenuUpdate  // src: GUESS (confidence: medium) (sends the dialogue menu a message by the UIMessageQueue with the string of the fixed strings; called when a line ends or the choices change)
 // sub_14098e5a0: TLS tag scope (set 0x46 at TLS+0x768), then sub_14062e6a0/sub_140eb11e0/sub_1401b47f0 calls.
+#include "mem_context.h"
 #include "types/UIMessageQueue.h"
 #include "types/IUIMessageData.h"
 #include <intrin.h>
@@ -33,9 +34,7 @@ struct TagScope {
 };
 
 __forceinline unsigned* tlsTagSlot() {
-    char** tlsp = (char**)__readgsqword(0x58);
-    unsigned idx = g_tls_index;
-    return (unsigned*)(tlsp[idx] + 0x768);
+    return &tls_memContext;
 }
 }
 

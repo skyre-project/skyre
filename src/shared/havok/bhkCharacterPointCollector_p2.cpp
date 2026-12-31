@@ -1,6 +1,7 @@
 // bhkCharacterPointCollector: the methods of the class, one per function of the original (docs/code-layout.md).
 // Layout: types/bhkCharacterPointCollector.h
 // Part 2: methods whose helper headers / declarations cannot share a translation unit with bhkCharacterPointCollector.cpp.
+#include "mem_context.h"
 #include "types/hkpWorldObject.h"
 #include "types/hkpShape.h"
 #include "types/bhkCharacterPointCollector.h"
@@ -34,7 +35,6 @@ struct Struct_1410dd570_slot {
 };
 static_assert(sizeof(Struct_1410dd570_slot) == 0x40, "Struct_1410dd570_slot layout");
 }
-extern "C" __declspec(thread) unsigned tls_memContext;
 extern "C" char vtbl_141a96750[];
 extern "C" void** DAT_1420bce08;
 extern "C" float DAT_1420d2ef0;
@@ -46,12 +46,6 @@ struct IAllocatorFunctor {
     void* alloc;
     __forceinline IAllocatorFunctor(void* a) : vftbl(vtbl_141a96750), alloc(a) {}
     __forceinline ~IAllocatorFunctor() {}
-};
-
-struct TagScope {
-    unsigned old;
-    __forceinline TagScope(unsigned tag) : old(tls_memContext) { tls_memContext = tag; }
-    __forceinline ~TagScope() { tls_memContext = old; }
 };
 
 struct Node {
@@ -95,7 +89,7 @@ extern "C" float sub_1410941a0(void* a1, void* a2, __m128* a3);
 void bhkCharacterPointCollector::addCdPoint(void* contact__p) {
     SKD_FN(1410dd570);
     ContactEvent* contact /* src: GUESS (medium) */ = (ContactEvent*)contact__p;
-    TagScope tag(0x37);
+    AutoMemContext tag(MC_HAVOK_COLLECTOR);
 
     Node* nodeB = contact->nodeB;
     Node* rootB = nodeB;  // src: GUESS (medium)

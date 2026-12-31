@@ -1,7 +1,7 @@
 // BGSDistantTreeBlock: the methods of the class, one per function of the original (docs/code-layout.md).
 // Layout: types/BGSDistantTreeBlock.h
 // Part 2: methods whose helper headers / declarations cannot share a translation unit with BGSDistantTreeBlock.cpp.
-#include "tls_block.h"  // ModuleTlsBlock: typing view of the module TLS block
+#include "mem_context.h"
 #include "types/BGSTerrainNode.h"
 #include "types/BGSDistantTreeBlock.h"
 #include <intrin.h>
@@ -62,17 +62,11 @@ struct TagScope {
     __forceinline ~TagScope() { *slot = old; }
 };
 }
-extern "C" __declspec(thread) unsigned tls_memContext;
 extern "C" uint16_t ConvertFloatToHalfFloat(float v);  // 140fde800
 extern "C" void BGSDistantTreeBlock_AddTree(BGSDistantTreeBlock* self, uint32_t key, void* pack);  // 14050acd0
 extern "C" float DAT_1418215d4;
 extern "C" float DAT_141b5be28;
 namespace {
-struct TagScope_14050b670 {
-    unsigned old;
-    __forceinline TagScope_14050b670(unsigned tag) : old(tls_memContext) { tls_memContext = tag; }
-    __forceinline ~TagScope_14050b670() { tls_memContext = old; }
-};
 
 struct Stream {
     uint64_t pad0;
@@ -146,25 +140,11 @@ extern "C" unsigned int DAT_1431f4e20;
 extern "C" float DAT_141b5bde4;
 extern "C" float DAT_1417e2820;
 extern "C" float Float16ToFloat32(uint16_t h);  // 140fde8b0
-namespace {
-struct TagScope_14050c6d0 {
-    unsigned old;
-    __forceinline TagScope_14050c6d0(unsigned tag) : old(tls_memContext) {
-        tls_memContext = tag;
-    }
-    __forceinline ~TagScope_14050c6d0() {
-        tls_memContext = old;
-    }
-};
-}
-
 // sub_14050b230  name: BGSDistantTreeBlock::OnLoadFinished  // src: FO4_PDB (order: between 14050b050 and 14050b2b0; bytes partly alike, no other candidate close, callees or strings agree, 1 direct neighbour paired; FO4 size 104, here 119)
 // TLS tag-scope wrapper: sets tag 0x57, calls sub_140516500 on word fields of a1->+0x78, restores tag.
 long long BGSDistantTreeBlock::OnLoadFinished() {
     SKD_FN(14050b230);
-    u64 tlsIndex = g_tls_index;  // src: GUESS (medium) TLS slot index for this module [retyped tlsIndex -> u64: GUESS (confidence: low), read off the code]
-    ModuleTlsBlock* tlsBase = (ModuleTlsBlock*)*(char**)(__readgsqword(0x58) + tlsIndex * 8);  // src: GUESS (medium) per-thread TLS block
-    TagScope tagScope((int*)&tlsBase->memContext);  // src: GUESS (medium) holds the tag for the loader call
+    TagScope tagScope((int*)&tls_memContext);  // src: GUESS (medium) holds the tag for the loader call
     this->doneLoading = true;
     BGSTerrainNode* node = this->node;
     int gridY = node->baseCellY;  // src: GUESS (low) second word of node, passed as param_3
@@ -177,7 +157,7 @@ long long BGSDistantTreeBlock::OnLoadFinished() {
 void BGSDistantTreeBlock::Read(Opaque_14050b670_stream__p* stream__p) {
     SKD_FN(14050b670);
     Stream* stream /* src: GUESS (medium) */ = (Stream*)stream__p;
-    TagScope_14050b670 tagScope(0x57);  // src: GUESS (high)
+    AutoMemContext tagScope(MC_LOD_TREE);  // src: GUESS (high)
     this->ClearTrees();
 
     uint32_t outerCount = 0;  // src: GUESS (medium)
@@ -252,7 +232,7 @@ __int64 BGSDistantTreeBlock::UpdateShaderProperties() {
 void BGSDistantTreeBlock::SetupInstanceVB(BSInstanceTriShape* input__p) {
     SKD_FN(14050c6d0);
     Struct_14050c6d0_input* input /* src: GUESS (low) */ = (Struct_14050c6d0_input*)input__p;
-    TagScope_14050c6d0 tagGuard(0x57);  // src: GUESS (medium) RAII scope for TLS alloc tag
+    AutoMemContext tagGuard(MC_LOD_TREE);  // src: GUESS (medium) RAII scope for TLS alloc tag
 
     unsigned int count = 0x4B;  // src: GUESS (medium) clamped to 0x4B
     if (input->count < 0x4Bu) {

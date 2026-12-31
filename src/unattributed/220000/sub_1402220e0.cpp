@@ -1,5 +1,6 @@
 // name: ClonedObjectCache::AddRef  // src: GUESS (confidence: low) (spin-locked list search by key, refcount at +0x40 incremented, else allocates node and clones via Ni)
 // Adds a3 to the refcount of the list entry keyed by a2, creating and pushing a new 0x48-byte node if absent, under a spin lock
+#include "mem_context.h"
 #include "types/ClonedObjectCacheNode.h"
 #include "types/MemoryManager.h"
 #include "types/BSFadeNode.h"
@@ -94,16 +95,6 @@ extern "C" char DAT_142079514[];
 
 namespace {
 
-extern "C" __declspec(thread) unsigned tls_memContext;  // module TLS +0x768
-
-struct TagScope {
-    unsigned old;
-    TagScope() {
-        old = tls_memContext;
-        tls_memContext = 0x6d;
-    }
-    ~TagScope() { tls_memContext = old; }
-};
 
 struct LockGuard {
     volatile long* p;
@@ -138,7 +129,7 @@ __forceinline void* MMAlloc(unsigned long long n) {
 extern "C" void sub_1402220e0(ClonedObjectCacheNode* head /* src: GUESS (medium) */, NiAVObject* key /* src: GUESS (medium) */, unsigned count /* src: GUESS (medium) */) {
     if (!key) return;
     if (!count) return;
-    TagScope tagScope;  // src: GUESS (medium)
+    AutoMemContext tagScope(MC_GAME_PROJECTILE);  // src: GUESS (medium)
     LockGuard guard((volatile long*)((void**)head + 2));  // spin lock at head+0x10; src: GUESS (medium)
     Struct_1402220e0_match* match = 0;  // src: GUESS (medium)
     ClonedObjectCacheNode* cursor = head;  // src: GUESS (medium)

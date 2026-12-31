@@ -1,6 +1,7 @@
 // bhkBoxShape: the methods of the class, one per function of the original (docs/code-layout.md).
 // Layout: types/bhkBoxShape.h
 // Part 2: methods whose helper headers / declarations cannot share a translation unit with bhkBoxShape.cpp.
+#include "mem_context.h"
 #include "types/hkReferencedObject.h"
 #include "types/hkMemoryAllocator.h"
 #include "types/bhkBoxShape.h"
@@ -32,16 +33,10 @@ static_assert(sizeof(Struct_1410895f0_desc) == 0x20, "Struct_1410895f0_desc layo
 // Opaque_1410895f0_mem: an object the code only passes on; src: SHAPE (class not known)
 struct Opaque_1410895f0_mem;
 struct RefObj;
-extern "C" __declspec(thread) unsigned tls_memContext;
 extern "C" unsigned long DAT_14325a844;
 extern "C" RefObj* hkpBoxShape_ctor(void* mem, __m128* ext, float radius);  // 140b36fe0
 extern "C" void hkReferencedObject_RemoveReference(hkReferencedObject* obj);  // 140aa2770
 namespace {
-struct TagScope {
-    unsigned old;  // src: GUESS (high) -- saved previous TLS alloc tag
-    __forceinline TagScope(unsigned tag /* src: GUESS (high) */) : old(tls_memContext) { tls_memContext = tag; }
-    __forceinline ~TagScope() { tls_memContext = old; }
-};
 
 struct HkShapeMem {
     char pad[0x40];
@@ -60,7 +55,7 @@ struct HkShapeMem {
 // sub_1410895f0: constructs Havok shape from descriptor and binds it to self
 uint64_t bhkBoxShape::Init_1410895f0(char* desc /* src: GUESS (medium) */) {
     SKD_FN(1410895f0);
-    TagScope tag(0x35);  // src: GUESS (medium) -- tag 0x35 set during Havok alloc and construction
+    AutoMemContext tag(MC_HAVOK_SHAPE);  // src: GUESS (medium) -- tag 0x35 set during Havok alloc and construction
     Opaque_1410895f0_mem* mem = (Opaque_1410895f0_mem*)HkShapeMem::operator new(0x40);  // src: GUESS (medium)
     __m128 ext_x = _mm_load_ss((const float*)&((Struct_1410895f0_desc*)desc)->halfExtentsXY[0]);  // src: GUESS (low)
     __m128 ext_z = _mm_load_ss((const float*)&((Struct_1410895f0_desc*)desc)->halfExtentsZW[0]);  // src: GUESS (low)

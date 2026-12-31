@@ -1,6 +1,7 @@
 // RaceSexMenu: the methods of the class, one per function of the original (docs/code-layout.md).
 // Layout: types/RaceSexMenu.h
 // Part 2: methods whose helper headers / declarations cannot share a translation unit with RaceSexMenu.cpp.
+#include "mem_context.h"
 #include "types/SceneGraph.h"
 #include "types/Struct_14096b4e0.h"
 #include "types/NiNode.h"
@@ -53,7 +54,6 @@ static_assert(sizeof(Struct_140967d40_g40) == 0x128, "Struct_140967d40_g40 layou
 namespace {
 struct Provider;
 }
-extern "C" __declspec(thread) unsigned tls_memContext;
 extern "C" BSScaleformManager* DAT_14369b060;
 extern "C" PlayerCharacter* DAT_143230778;
 extern "C" SceneGraph* DAT_143230740;
@@ -83,16 +83,6 @@ struct Provider_140967d40;
 extern "C" void FxValue_AssignAndInvokeCall(void* ctx, void* val, Provider_140967d40* prov, void* unused);  // 14117a9d0
 extern "C" void ImageSpaceEffectHDR_ClearAdaptedLight();  // 14153d830
 namespace {
-
-struct TagScope {
-    unsigned old;
-    __forceinline TagScope(unsigned tag) : old(tls_memContext) {
-        tls_memContext = tag;
-    }
-    __forceinline ~TagScope() {
-        tls_memContext = old;
-    }
-};
 
 struct GFxValue {
     void* obj;
@@ -153,7 +143,7 @@ extern "C" float DAT_141b5beb4;
 // locals: src: GUESS (confidence: medium) (named from their use)
 void RaceSexMenu::PostCreate() {
     SKD_FN(140967d40);
-    TagScope tag(0x46);
+    AutoMemContext tag(MC_UI_SYSTEM);
     // BSScaleformManager::LoadMovie
     if (BSScaleformManager_pInstance->LoadMovie(this, &this->uiMovie, "RaceSex_menu", 2, 0.0f)) {
         PlayerCharacter* mgr = g_pPlayer;  // src: GUESS (medium)

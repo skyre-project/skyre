@@ -20,7 +20,7 @@ extern "C" void operator_delete_sized(void* block /* src: GUESS (medium) */, uns
 void ExtraFollowerSwimBreadcrumbs::RemoveFirstCrumb() {
     SKD_FN(1401872d0);
     Struct_1401872d0_self* self = (Struct_1401872d0_self*)this;
-    TagScope tag(0x61);
+    AutoMemContext tag(MC_GAME_EXTRADATA);
     operator_delete_sized(self->next, 0x24);
     ListHeadNode* node = (ListHeadNode*)self->nextCrumb;  // src: GUESS (medium)
     if (node == 0) {

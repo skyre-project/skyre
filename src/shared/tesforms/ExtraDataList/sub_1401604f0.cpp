@@ -11,7 +11,7 @@ struct ExtraCannotWearT : BSExtraData {  // src: GUESS (medium)
 };
 
 extern "C" void sub_1401604f0(ExtraDataList* self /* src: GUESS (high) */, bool set /* src: GUESS (high) */) {
-    TagScope tag(0x61);  // src: GUESS (medium)
+    AutoMemContext tag(MC_GAME_EXTRADATA);  // src: GUESS (medium)
     WriteGuard guard((char*)&self->_lock);  // src: GUESS (medium)
     bool has = ListHasType((char*)self, 0x3d);  // src: GUESS (high)
     if (set) {

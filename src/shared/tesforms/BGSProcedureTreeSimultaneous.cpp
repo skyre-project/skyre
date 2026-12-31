@@ -1,5 +1,6 @@
 // BGSProcedureTreeSimultaneous: the methods of the class, one per function of the original (docs/code-layout.md).
 // Layout: types/BGSProcedureTreeSimultaneous.h
+#include "mem_context.h"
 #include "types/IProcedureTreeItem.h"
 #include "types/PackageProcedureNodeState.h"
 #include "types/Struct_14045c650.h"
@@ -92,21 +93,7 @@ struct DispatchArg {
 extern "C" unsigned long long BGSPackageFlagOverrides_Load(char* out, TESFile* self);  // 14045b8b0
 extern "C" __int64 BGSPackageFlagOverrides_Load_DEPRECATED(char* self, TESFile* file);  // 14045b990
 extern "C" void BGSProcedureTreeBranch_Load(char* self, TESFile* mod);  // 14048aca0
-extern "C" __declspec(thread) unsigned tls_memContext;
 namespace {
-
-struct TagScope {
-    unsigned* slot;
-    unsigned old;
-    __forceinline TagScope(unsigned tag) {
-        slot = &tls_memContext;
-        old = *slot;
-        *slot = tag;
-    }
-    __forceinline ~TagScope() {
-        *slot = old;
-    }
-};
 
 struct PfoObj {
     uint64_t f0;
@@ -298,7 +285,7 @@ long long BGSProcedureTreeSimultaneous::SetFlagOverrides(long long newValue /* s
 // sub_14048bda0: allocates and loads PFO2 or PFOR sub-record under TLS alloc tag 0x73
 void BGSProcedureTreeSimultaneous::Load(TESFile* apFile /* name src: FO4_PDB */) {
     SKD_FN(14048bda0);
-    TagScope tag(0x73);  // src: GUESS (medium) - RAII guard restoring the TLS alloc tag on exit
+    AutoMemContext tag(MC_AI_PROCESS);  // src: GUESS (medium) - RAII guard restoring the TLS alloc tag on exit
     BGSProcedureTreeBranch_Load((char*)this, apFile);  // base-class load runs first
     unsigned sig = apFile->GetCurrentSubRecordType();  // src: GUESS (medium) - sub-record fourcc
     if (sig == 0x324F4650) {  // 'PFO2'

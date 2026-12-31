@@ -1,5 +1,6 @@
 // name: bhkPackedNiTriStripsShape_BuildPackedData  // src: GUESS (confidence: medium) (allocates hkPackedNiTriStripsData, sums strip vertex/triangle counts from source entries, sizes arra)
 // sub_141086d70: allocates and initializes hkPackedNiTriStripsData buffers from strip geometry counts
+#include "mem_context.h"
 #include "types/NiObject.h"
 #include "skd_ints.h"
 #include "types/MemoryManager.h"
@@ -12,7 +13,6 @@ struct NiObject;
 
 extern "C" NiObject* NiObject_ctor(NiObject* self);  // 140edcbc0
 
-extern "C" __declspec(thread) unsigned tls_memContext;
 extern "C" char vtbl_141a83ef0[];
 
 namespace {
@@ -24,19 +24,6 @@ __forceinline void* MMAlloc(size_t size) {
 __forceinline void MMFree(void* p) {
     MemoryManager::Instance().Deallocate(p, false);
 }
-
-struct TagScope {
-    unsigned* slot;
-    unsigned old;
-    __forceinline TagScope(unsigned tag) {
-        slot = &tls_memContext;
-        old = *slot;
-        *slot = tag;
-    }
-    __forceinline ~TagScope() {
-        *slot = old;
-    }
-};
 
 // retail strides: triangles 0x14 (mul 0x14; qword +8, dword +0x10), vertices 0xc (mul 0xc; qword +0, dword +8):
 // 4-byte packed records -- default packing made them 0x18 / 0x10
@@ -120,7 +107,7 @@ struct StripSource {
 extern "C" PackedData* sub_141086d70(void* unusedCtx /* src: GUESS (high) (never read, cast to void) */,
                                      StripSource* strips /* src: GUESS (medium) (entries and count read here) */) {
     (void)unusedCtx;
-    TagScope tag(0x35);  // src: GUESS (low) (allocation tag saved and restored around the build)
+    AutoMemContext tag(MC_HAVOK_SHAPE);  // src: GUESS (low) (allocation tag saved and restored around the build)
 
     PackedData* data = new PackedData();  // src: GUESS (medium) (result object returned to caller)
 

@@ -1,5 +1,6 @@
 // NiSkinData: the methods of the class, one per function of the original (docs/code-layout.md).
 // Layout: types/NiSkinData.h
+#include "mem_context.h"
 #include "types/NiSkinPartition.h"
 #include "types/NiBinaryStream.h"
 #include "types/MemoryManager.h"
@@ -201,7 +202,6 @@ extern "C" void* NiRTTI_ctor(void* rtti, const char* name, void* parent);
 extern "C" char DAT_14331da20[];
 extern "C" char DAT_14331c470[];
 extern "C" char str_141a4b770[];
-extern "C" __declspec(thread) unsigned tls_memContext;
 struct MemoryManager;
 struct NiObject;
 extern "C" char vtbl_141a4c3f0[];
@@ -210,14 +210,6 @@ extern "C" float DAT_1420ced98[4];
 extern "C" float DAT_1420ceda8[4];
 extern "C" unsigned DAT_1420cedb8;
 namespace {
-struct TagScope {
-    unsigned old;
-    TagScope(unsigned v) {
-        old = tls_memContext;
-        tls_memContext = v;
-    }
-    ~TagScope() { tls_memContext = old; }
-};
 struct Obj {
     void* vt;                           // +0x00
     char base[0x08];                    // +0x08
@@ -550,7 +542,7 @@ void* NiSkinData::InitRTTI() {
 // static
 void* NiSkinData::Create() {
     SKD_FN(140f0dea0);
-    TagScope t(0x40);
+    AutoMemContext t(MC_GB_SKIN);
     return new Obj;
 }
 

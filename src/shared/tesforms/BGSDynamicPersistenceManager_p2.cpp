@@ -1,6 +1,7 @@
 // BGSDynamicPersistenceManager: the methods of the class, one per function of the original (docs/code-layout.md).
 // Layout: types/BGSDynamicPersistenceManager.h
 // Part 2: methods whose helper headers / declarations cannot share a translation unit with BGSDynamicPersistenceManager.cpp.
+#include "mem_context.h"
 #include "types/NiRefObject.h"
 #include "types/BGSDynamicPersistenceManager.h"
 #include "types/MemoryManager.h"
@@ -140,7 +141,7 @@ static_assert(sizeof(Struct_140204360_self) == 0x28, "Struct_140204360_self layo
 unsigned BGSDynamicPersistenceManager::PromoteReferences(clib::BSTArray<void>* apRefDataArray /* name src: FO4_PDB */, TESForm* apOwner /* name src: FO4_PDB */, clib::BSTArray<void>* apPromotedReferences /* name src: FO4_PDB */) {
     SKD_FN(1402044e0);
     unsigned savedTag = tls_memContext;  // src: GUESS (high)
-    tls_memContext = 0x67;
+    tls_memContext = MC_GAME_REF;
     if (apPromotedReferences->data)
         apPromotedReferences->size = 0;
     ScrapArr scrap;
@@ -229,12 +230,6 @@ extern "C" void SKD_MAY_THROW(140ce0970)(void* self) throw(...);  // BSTArrayBas
 extern "C" void BSTArrayHeapAllocator_dtor(void*);  // 140ce0f30
 extern "C" void BSTArrayBase_dtor_e0ca0(void* self);  // 140ce0ca0
 namespace {
-// sets the thread's allocation tag for a scope
-struct AllocTagScope1402043d0 {
-    unsigned int previous;
-    explicit AllocTagScope1402043d0(unsigned int tag) : previous(tls_memContext) { tls_memContext = tag; }
-    ~AllocTagScope1402043d0() { tls_memContext = previous; }
-};
 // the 0x28-byte record: a singleton base, the array's two halves and a text pointer with its lengths
 struct StoreSingleton1402043d0 {
     StoreSingleton1402043d0() { BGSDynamicPersistenceManager_pInstance = (Struct_1402043d0*)this; }
@@ -276,7 +271,7 @@ struct StoreRecord1402043d0 : StoreSingleton1402043d0 {
 // body: MUDCRAB (unmapped/support/ItemStore2043d0_2043d0.cpp)
 void BGSDynamicPersistenceManager::Create() {
     SKD_FN(1402043d0);
-    AllocTagScope1402043d0 tag(0x59);
+    AutoMemContext tag(MC_GAME_SYSTEM);
     pDynamicPersistenceManager = (Struct_1402043d0*)new StoreRecord1402043d0;
 }
 

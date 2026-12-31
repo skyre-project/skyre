@@ -2,16 +2,15 @@
 // sub_14078eb40: (re)allocate the 0x128-byte object stored at *a1 under TLS alloc tag 0x68.
 // Frees the previous object (sized delete 0x128), allocates a new block from the MemoryManager and
 // zeroes its first 0xE0 bytes (retail leaves the tail untouched), stores it back to *a1 and returns it.
+#include "mem_context.h"
 #include "types/MemoryManager.h"
 #include <stdint.h>
 #include "global_names.h"  // global names
 struct MemoryManager;
-extern "C" __declspec(thread) unsigned tls_memContext;
 extern "C" void operator_delete_sized(void* p, unsigned long long size);  // 1415a743c
 
 extern "C" unsigned long long* sub_14078eb40(void** objSlot /* src: GUESS (medium) */) {
-    unsigned savedTag = tls_memContext;  // src: GUESS (high) saved TLS tag, restored on exit
-    tls_memContext = 0x68;
+    AutoMemContext tag(MC_GAME_ACTOR);
     void* old = *objSlot;  // src: GUESS (high) previous object in the slot
     if (old)
         operator_delete_sized(old, 0x128);
@@ -23,6 +22,5 @@ extern "C" unsigned long long* sub_14078eb40(void** objSlot /* src: GUESS (mediu
         obj = 0;
     }
     *(long long*)objSlot = (long long)obj;
-    tls_memContext = savedTag;
     return obj;  // src: GUESS (low)
 }

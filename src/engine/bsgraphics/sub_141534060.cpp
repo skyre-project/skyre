@@ -1,6 +1,7 @@
 // name: BSTriShape::GetTriangleIndexData  // src: GUESS (confidence: low) (returns 3x a count field and writes a lookup-derived buffer to outPtr; triangle-index shape is a gue)
 // sub_141534060: sets TLS tag 0x26 around a lookup via sub_14100d7e0; returns 3*word[a1+0x158] when a1->0x138->0x28 is set.
-#include "tls_block.h"  // ModuleTlsBlock: typing view of the module TLS block
+#include "mem_context.h"
+#include "mem_context.h"
 #include <windows.h>
 #include <intrin.h>
 #include "global_names.h"  // global names
@@ -47,22 +48,9 @@ extern "C" unsigned int DAT_14369a278;
 extern "C" char DAT_143331f40[];
 extern "C" void* CreateIndexBuffer(void* obj, unsigned int n, void* p, bool f);  // 14100d7e0
 
-namespace {
-struct TagScope {
-    int* slot;  // src: GUESS (medium)
-    int old;  // src: GUESS (medium)
-    TagScope(int* s /* src: GUESS (medium) */, int v /* src: GUESS (medium) */) : slot(s) {
-        old = *s;
-        *s = v;
-    }
-    ~TagScope() { *slot = old; }
-};
-}
-
 extern "C" unsigned int sub_141534060(Struct_141534060_self* self /* src: GUESS (medium) */, Opaque_141534060_unusedA2* unusedA2 /* src: GUESS (low) */, Opaque_141534060_unusedA3* unusedA3 /* src: GUESS (low) */, Struct_141534060_outPtr* outPtr /* src: GUESS (medium) */) {
     // TLS block for the current thread; the tag slot lives at +0x768
-    ModuleTlsBlock* tlsBlock = (ModuleTlsBlock*)((char**)__readgsqword(0x58))[g_tls_index];  // src: GUESS (medium)
-    TagScope tagScope((int*)&tlsBlock->memContext, 0x26);  // src: GUESS (medium)
+    AutoMemContext tagScope(MC_RENDER_MULTIINDEX);  // src: GUESS (medium)
     unsigned int result = 0;  // src: GUESS (medium)
     Opaque_14100d7e0_context* lookupObj = (Opaque_14100d7e0_context*)self->geometryData->unk28;  // src: GUESS (low)
     if (lookupObj) {

@@ -1,6 +1,7 @@
 // BGSAddonNode: the methods of the class, one per function of the original (docs/code-layout.md).
 // Layout: types/BGSAddonNode.h
 // Part 2: methods whose helper headers / declarations cannot share a translation unit with BGSAddonNode.cpp.
+#include "mem_context.h"
 #include "types/TESForm.h"
 #include "types/BGSAddonNode.h"
 #include "types/TESFile.h"
@@ -18,22 +19,11 @@ struct Struct_14025b810_a0 {
 struct TESFile;
 struct TESForm;
 struct TESModel;
-extern "C" __declspec(thread) unsigned tls_memContext;
 extern "C" void TESForm_LoadForm(TESForm* a, TESFile* b);  // 1401e6900
 extern "C" void TESModel_LoadModelChunk(TESModel* self, TESFile* rec);  // 1401eade0
 extern "C" unsigned long long* MemoryManager_AutoScrapBuffer_ctor(void* out, unsigned long long size, unsigned long long align);  // 140cddf40
 extern "C" void MemoryManager_AutoScrapBuffer_dtor(void* pp);  // 140cddfd0
 namespace {
-
-struct TagScope {
-    unsigned old;
-    __forceinline explicit TagScope(unsigned tag) : old(tls_memContext) {
-        tls_memContext = tag;
-    }
-    __forceinline ~TagScope() {
-        tls_memContext = old;
-    }
-};
 
 struct ScrapBuf {
     unsigned long long ptr;
@@ -61,7 +51,7 @@ bool BGSAddonNode::Load(TESFile* mod) {
             this->LoadObjectBound(mod);
             break;
         case 0x44494445: {  // 'EDID'
-            TagScope scope(0x65);  // src: GUESS (low) (temporary alloc tag while reading the editor ID)
+            AutoMemContext scope(MC_GAME_FORMS);  // src: GUESS (low) (temporary alloc tag while reading the editor ID)
             ScrapBuf buf(mod->actualChunkSize, 8);  // src: GUESS (medium) (scratch buffer sized to the chunk)
             void* p = (void*)buf.ptr;  // src: GUESS (medium) (editor ID string buffer)
             mod->ReadData(p, 0x200u);

@@ -462,7 +462,7 @@ bool TESObjectLIGH::Load(TESFile* mod) {
                 ((TESForm*)this)->LoadVMData(mod);
                 break;
             case 0x44494445: {  // 'EDID'
-                g4::TagScope scope(0x65);
+                AutoMemContext scope(MC_GAME_FORMS);
                 g4::ScrapBuf buf(mod->actualChunkSize, 8);
                 void* p = buf.p;  // src: GUESS (medium) EDID scrap buffer
                 mod->ReadData(p, 0x200);

@@ -1,5 +1,6 @@
 // BSLightingShaderProperty: the methods of the class, one per function of the original (docs/code-layout.md).
 // Layout: types/BSLightingShaderProperty.h
+#include "mem_context.h"
 #include "types/BSShaderProperty__ForEachVisitor.h"
 #include "types/NiProperty.h"
 #include "polymorphic_object.h"
@@ -138,17 +139,7 @@ static_assert(sizeof(Struct_141518dd0_colorBlock) == 0x10, "Struct_141518dd0_col
 extern "C" unsigned long long BSShaderProperty_SetFlags(BSShaderProperty* self, char bit, char on);  // 1414e7ef0
 extern "C" BSLightingShaderProperty* BSLightingShaderProperty_ctor(char* self);  // 141518dd0
 extern "C" void operator_delete_sized(__int64 aw1);  // 1415a743c
-extern "C" __declspec(thread) unsigned tls_memContext;
 namespace {
-struct TagScope {
-    unsigned old;
-    __forceinline TagScope(unsigned tag) : old(tls_memContext) {
-        tls_memContext = tag;
-    }
-    __forceinline ~TagScope() {
-        tls_memContext = old;
-    }
-};
 
 struct ClonedObj {
     char pad[0x160];
@@ -210,16 +201,6 @@ extern "C" char BSShaderProperty_RegisterStreamables(void* self, void* stream); 
 extern "C" void NiColor_SaveBinary(void* a, NiStream* b);  // 140ef2fd0
 extern "C" void BSShaderProperty_PostLinkObject(void* self);  // 1414e7580
 // module TLS +0x768
-namespace {
-struct TagScope_141518d70 {
-    unsigned old;
-    __forceinline TagScope_141518d70(unsigned v) {
-        old = tls_memContext;
-        tls_memContext = v;
-    }
-    __forceinline ~TagScope_141518d70() { tls_memContext = old; }
-};
-}
 extern "C" char DAT_141b3e868[];
 extern "C" unsigned long long DAT_14331d6f0;
 extern "C" unsigned DAT_14331d6f8;
@@ -252,17 +233,6 @@ extern "C" BSRenderPass* BSShaderProperty_RenderPassArray_Add(long long* chainHe
 
 extern "C" char* sub_1414e9f60(char* a);
 extern "C" unsigned int DAT_1433d3db0;
-namespace {
-struct TagScope_14151bcb0 {
-    unsigned old;
-    __forceinline TagScope_14151bcb0(unsigned tag) : old(tls_memContext) {
-        tls_memContext = tag;
-    }
-    __forceinline ~TagScope_14151bcb0() {
-        tls_memContext = old;
-    }
-};
-}
 extern "C" unsigned sub_141519cc0(BSShaderProperty* a1, void* a6);
 extern "C" void BSLightingShaderProperty_AddTechniqueBase(void* list, unsigned id);  // 14151d030
 extern "C" void BSLightingShaderProperty_AddTechniqueLightSet(BSLightingShaderProperty* list, unsigned id);  // 14151cfd0
@@ -319,36 +289,13 @@ struct Struct_141518700_emissiveData {
 static_assert(sizeof(Struct_141518700_emissiveData) == 0xC, "Struct_141518700_emissiveData layout");
 }
 struct MemoryManager;
-namespace {
-struct TagScope_1415187c0 {
-    unsigned old;
-    TagScope_1415187c0(unsigned t) {
-        old = tls_memContext;
-        tls_memContext = t;
-    }
-    ~TagScope_1415187c0() { tls_memContext = old; }
-};
-}
 // module TLS +0x768: the allocation-tag word
-namespace {
-struct TagScope_14151d260 {
-    unsigned* slot;
-    unsigned old;
-    explicit TagScope_14151d260(unsigned v) {
-        slot = &tls_memContext;
-        old = *slot;
-        *slot = v;
-    }
-    ~TagScope_14151d260() { *slot = old; }
-};
-}
-
 // sub_1415185b0  name: BSLightingShaderProperty::CreateClone  // src: COMMONLIB (vtable slot 0x17: NiObject* CreateClone(NiCloningProcess& a_cloning) override)
 // sub_1415185b0: clone 0x160-byte shader property object
 NiObject* BSLightingShaderProperty::CreateClone(NiCloningProcess* cloning__p /* src: GUESS (medium) */) {
     SKD_FN(1415185b0);
     NiCloningProcess* cloning = cloning__p;
-    TagScope scope(0x1E);  // src: GUESS (medium)
+    AutoMemContext scope(MC_RENDER_PROPERTY);  // src: GUESS (medium)
 
     BSLightingShaderProperty* clone = (BSLightingShaderProperty*)(new ClonedObj());  // src: GUESS (medium)
     this->CopyMembers((char*)clone, cloning);
@@ -407,9 +354,7 @@ void BSLightingShaderProperty::LoadBinary(NiStream* stream /* src: GUESS (high) 
 // sub_141518970  name: BSLightingShaderProperty::LinkObject  // src: COMMONLIB (vtable slot 0x19: void LinkObject(NiStream& a_stream) override)
 unsigned int BSLightingShaderProperty::LinkObject_141518970(NiStream* kStream /* name src: FO4_PDB */) {
     SKD_FN(141518970);
-    unsigned tagIdx = g_tls_index;  // src: GUESS (medium)
-    char* tlsArr = (char*)__readgsqword(0x58);  // src: GUESS (medium)
-    unsigned* tagSlot = (unsigned*)(((char**)tlsArr)[(u64)tagIdx] + 0x768);  // src: GUESS (medium)
+    unsigned* tagSlot = &tls_memContext;  // src: GUESS (medium)
     TagScope_141518970 g(tagSlot);  // src: GUESS (low)
 
     BSShaderProperty_LinkObject((char*)this, kStream);
@@ -513,7 +458,7 @@ void BSLightingShaderProperty::SaveBinary(NiStream* kStream /* name src: FO4_PDB
 // scope 0x1E (module TLS +0x768).
 void BSLightingShaderProperty::PostLinkObject(NiStream* stream) {
     SKD_FN(141518d70);
-    TagScope_141518d70 tag(0x1e);
+    AutoMemContext tag(MC_RENDER_PROPERTY);
     BSShaderProperty_PostLinkObject(this);
 }
 
@@ -726,7 +671,6 @@ namespace {
 using namespace shaderflag;
 using PassList = clib::BSShaderProperty__RenderPassArray;
 
-const int kAllocationTag = 0x1E;
 const unsigned int kChangesLOD = 0x8000000;  // NiAVObject::flags: its fade node blends between two levels of detail
 const unsigned short kAlphaBlend = 1;  // NiAlphaProperty::alphaFlags
 const unsigned short kAlphaTest = 0x200;
@@ -766,11 +710,6 @@ enum PassGroup : uint8_t {
     kGroupBlockedOut = 16,
 };
 
-struct AllocationTagScope {
-    unsigned int old = tls_memContext;
-    __forceinline AllocationTagScope() { tls_memContext = kAllocationTag; }
-    __forceinline ~AllocationTagScope() { tls_memContext = old; }
-};
 
 // BSFadeNode::meshLODLevels and fadeStateFlags
 __forceinline uint8_t LODMode(const BSFadeNode* node) { return node->meshLODLevels & 0xF; }
@@ -1129,7 +1068,7 @@ __forceinline void AddEffectPasses(PassWriter* writer, BSGeometry* geometry, con
 // detail, depth, and the effects on top. The old list stays if nothing changed. Returns null if it is too far away.
 void* BSLightingShaderProperty::GetRenderPasses(BSGeometry* geometry, uint32_t renderMode, BSShaderAccumulator* accumulator) {
     SKD_FN(14151a160);
-    const AllocationTagScope tag;
+    const AutoMemContext tag(MC_RENDER_PROPERTY);
     if (renderMode == kModeDebug)
         return this->GetSilhouetteRenderPass(reinterpret_cast<long long>(geometry));
 
@@ -1398,7 +1337,7 @@ __forceinline void AddShadowMaskPasses(PassWriter* writer, BSLightingShaderPrope
 // on it into the shadow mask. Returns null if it is in neither.
 void* BSLightingShaderProperty::GetRenderPasses_ShadowMapOrMask(BSGeometry* geometry, uint32_t renderMode, BSShaderAccumulator* accumulator) {
     SKD_FN(14151b1e0);
-    const AllocationTagScope tag;
+    const AutoMemContext tag(MC_RENDER_PROPERTY);
     uint8_t lodMode = 3;
     bool changedLOD = false;
     if (geometry->flags & kChangesLOD) {
@@ -1442,7 +1381,7 @@ void* BSLightingShaderProperty::GetRenderPasses_ShadowMapOrMask(BSGeometry* geom
 // sub_14151bcb0: updates and retrieves shader pass entry at +0x40 (or via vfunc +0x150)
 void* BSLightingShaderProperty::GetRenderPasses_LocalMap(BSGeometry* geometry, uint32_t renderMode /* src: GUESS (medium) */, BSShaderAccumulator* accumulator) {
     SKD_FN(14151bcb0);
-    TagScope_14151bcb0 scope(0x1E);
+    AutoMemContext scope(MC_RENDER_PROPERTY);
     long long result;  // src: GUESS (medium) return pass entry or 0
 
     // Flag 0x4000 defers to the virtual implementation.
@@ -1780,7 +1719,7 @@ unsigned int BSLightingShaderProperty::CopyMembers_141518700(BSLightingShaderPro
 // static
 BSLightingShaderProperty* BSLightingShaderProperty::CreateObject() {
     SKD_FN(1415187c0);
-    TagScope_1415187c0 g(0x3d);
+    AutoMemContext g(MC_GB_SYSTEM);
     BSLightingShaderProperty* instance = static_cast<BSLightingShaderProperty*>(MemoryManager::Instance().Allocate(0x160, 0, 0));  // src: GUESS (medium)
     if (instance) instance = instance->Construct();  // src: GUESS (low)
     return instance;  // src: GUESS (low)
@@ -1813,7 +1752,7 @@ unsigned int BSLightingShaderProperty::DetermineUtilityShaderDecl() {
 // static
 BSLightingShaderProperty* BSLightingShaderProperty::Create() {
     SKD_FN(14151d260);
-    TagScope_14151d260 scope(0x3D);  // src: GUESS (medium)
+    AutoMemContext scope(MC_GB_SYSTEM);  // src: GUESS (medium)
     BSLightingShaderProperty* instance = static_cast<BSLightingShaderProperty*>(MemoryManager::Instance().Allocate(0x160u, 0, false));  // src: GUESS (medium)
     if (instance)
         instance = instance->Construct();  // src: GUESS (low)

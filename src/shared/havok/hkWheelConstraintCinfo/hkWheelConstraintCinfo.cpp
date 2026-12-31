@@ -1,5 +1,6 @@
 // hkWheelConstraintCinfo: the methods of the class, one per function of the original (docs/code-layout.md).
 // Layout: types/hkWheelConstraintCinfo.h
+#include "mem_context.h"
 #include "types/hkWheelConstraintCinfo.h"
 #include <xmmintrin.h>
 #include "types/hkMemoryRouter.h"
@@ -9,25 +10,16 @@
 #include "global_names.h"  // global names
 extern "C" __declspec(dllimport) void* __stdcall TlsGetValue(unsigned long index);
 extern "C" unsigned long DAT_14325a844;
-extern "C" __declspec(thread) unsigned tls_memContext;
 extern "C" void* hkpWheelConstraintData_ctor(void* memory);
 extern "C" void hkConstraintCinfo_CloneData(void* cinfo, hkpConstraintData* data, NiCloningProcess* cloning);
 // 1410910a0: hkConstraintCinfo: finish the clone  // src: GUESS (confidence: medium)
 namespace {
-const unsigned int kHavokAllocTag = 0x32;
 const int kDataSize = 0x170;  // sizeof(hkpWheelConstraintData)
 
 // WheelConstraintCinfo: the cinfo; only its template constraint data; src: SHAPE
 struct WheelConstraintCinfo {
     void* vtable;                       // 00
     hkpWheelConstraintData* data;       // 08
-};
-
-// AllocTagScope: sets the memory allocation tag of the thread for its lifetime (restored also when an exception passes)
-struct AllocTagScope {
-    unsigned int saved;
-    explicit AllocTagScope(unsigned int tag) : saved(tls_memContext) { tls_memContext = tag; }
-    ~AllocTagScope() { tls_memContext = saved; }
 };
 
 __m128 Load(const clib::hkVector4f& v) { return _mm_loadu_ps(&v.x); }
@@ -43,7 +35,7 @@ void Store(clib::hkVector4f& v, __m128 value) { _mm_storeu_ps(&v.x, value); }
 void hkWheelConstraintCinfo::CloneData_1410bb160(hkpWheelConstraintData* data, NiCloningProcess* cloning) {
     SKD_FN(1410bb160);
     WheelConstraintCinfo* self = (WheelConstraintCinfo*)this;
-    AllocTagScope tag(kHavokAllocTag);
+    AutoMemContext tag(MC_HAVOK_CONSTRAINT);
     const hkpWheelConstraintData* source = self->data;
     if (data == nullptr) {
         hkMemoryRouter* router = (hkMemoryRouter*)TlsGetValue(hkMemoryRouter_s_memoryRouter);

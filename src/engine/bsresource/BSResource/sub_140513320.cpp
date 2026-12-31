@@ -1,5 +1,7 @@
 // name: BSResource::LoadStreamAndQueueRequest  // src: GUESS (confidence: low) (opens a path into a NiBinaryStream, builds a request buffer, then allocates and constructs a load re)
 // Opens a resource stream, builds a request buffer, and queues a load; RAII guards restore TLS state and release temporaries.
+#include "mem_context.h"
+#include "mem_context.h"
 #include "types/BGSTerrainManager.h"
 #include "types/BGSTerrainNode.h"
 #include "types/Struct_1404271e0.h"
@@ -39,8 +41,8 @@ extern "C" long long BSResource_WaitForStreamReady(void* self, char b);  // 1405
 
 namespace {
 struct TlsTag {
-    int* p;
-    int old;
+    unsigned* p;
+    unsigned old;
     ~TlsTag() { *p = old; }
 };
 struct Dtor14 {
@@ -55,9 +57,9 @@ struct Dtor15 {
 
 extern "C" void sub_140513320(Struct_1405137e0* a1 /* src: GUESS (low) */, Struct_1404271e0* streamSrc /* src: GUESS (low) */, void* resourceName /* src: GUESS (low) */, BSResourceCacheSlot* slotEntry /* src: GUESS (low) */, BGSTerrainChunk* terrainPiece /* src: GUESS (low) */) {  // src: GUESS (confidence: low) (read off the code: streamSrc -> Struct_1404271e0)
     Struct_140513320_outRef* outRef = (Struct_140513320_outRef*)terrainPiece;  // src: GUESS (medium) output slot, stored at +0x28
-    int* tlsSlot = (int*)(*(char**)((char*)__readgsqword(0x58) + (unsigned long long)g_tls_index * 8) + 0x768);  // src: GUESS (medium)
+    unsigned* tlsSlot = &tls_memContext;  // src: GUESS (medium)
     TlsTag tlsGuard = {tlsSlot, *tlsSlot};  // src: GUESS (low)
-    *tlsSlot = 0x56;
+    *tlsSlot = MC_LOD_LAND;
     char stream[0x40];  // src: GUESS (medium) BSResourceNiBinaryStream object
     BSResourceNiBinaryStream_ctor_012f0((long long*)stream, (long long*)streamSrc, 1, 0);
     Dtor14 streamGuard = {stream};  // src: GUESS (low)

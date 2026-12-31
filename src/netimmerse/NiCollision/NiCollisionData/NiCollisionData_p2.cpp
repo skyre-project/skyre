@@ -1,6 +1,7 @@
 // NiCollisionData: the methods of the class, one per function of the original (docs/code-layout.md).
 // Layout: types/NiCollisionData.h
 // Part 2: methods whose helper headers / declarations cannot share a translation unit with NiCollisionData.cpp.
+#include "mem_context.h"
 #include "types/NiBoundingVolume.h"
 #include "types/NiCollisionData.h"
 #include "types/NiAVObject.h"
@@ -56,16 +57,7 @@ extern "C" long long NiCollisionData_SetModelSpaceABV(NiCollisionData* a, void* 
 typedef int (*Fn140f23b90)(long long*);
 struct MemoryManager;
 extern "C" NiCollisionData* NiCollisionData_ctor_242c0(void* p);  // 140f242c0
-extern "C" __declspec(thread) unsigned tls_memContext;
 namespace {
-struct TagScope {
-    unsigned old;
-    TagScope(unsigned v) {
-        old = tls_memContext;
-        tls_memContext = v;
-    }
-    ~TagScope() { tls_memContext = old; }
-};
 struct Obj {
     char d[0x78];
     Obj() { NiCollisionData_ctor_242c0(this); }
@@ -236,6 +228,6 @@ __int64 NiCollisionData::FindCollisionProcessing(NiCollisionContactRecord* kIntr
 // static
 void* NiCollisionData::Create() {
     SKD_FN(140f243c0);
-    TagScope g(0x3d);
+    AutoMemContext g(MC_GB_SYSTEM);
     return new Obj;
 }

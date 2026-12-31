@@ -32,7 +32,7 @@ struct B19 {
 };
 }
 extern "C" void sub_1406ac730(Actor* self) {
-    TagScope tag(0x70);  // src: GUESS (low)
+    AutoMemContext tag(MC_AI_HIGH);  // src: GUESS (low)
     if (self->currentProcess != nullptr) {
         TESPackage* pkg = (TESPackage*)TESPackage_CreatePackage(0x2b);  // src: GUESS (medium)
         pkg->packData.packFlags &= 0xfffffff9u;

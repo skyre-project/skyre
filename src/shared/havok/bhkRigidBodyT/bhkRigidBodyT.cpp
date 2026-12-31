@@ -1,5 +1,6 @@
 // bhkRigidBodyT: the methods of the class, one per function of the original (docs/code-layout.md).
 // Layout: types/bhkRigidBodyT.h
+#include "mem_context.h"
 #include "types/NiRefObject.h"
 #include "types/hkReferencedObject.h"
 #include "tls_block.h"  // ModuleTlsBlock: typing view of the module TLS block
@@ -451,8 +452,7 @@ bhkRigidBodyT* bhkRigidBodyT::Create_141080f80() {
 // static
 bhkRigidBodyT* bhkRigidBodyT::Create_1410818a0() {
     SKD_FN(1410818a0);
-    ModuleTlsBlock** tlsBlock = (ModuleTlsBlock**)__readgsqword(0x58);  // src: GUESS (medium)
-    int* tagSlot = (int*)&tlsBlock[g_tls_index]->memContext;  // src: GUESS (medium)
+    int* tagSlot = (int*)&tls_memContext;  // src: GUESS (medium)
     TagScope_1410818a0 tagGuard(tagSlot);  // src: GUESS (low)
     bhkRigidBodyT* obj;  // src: GUESS (high)
     obj = (bhkRigidBodyT*)MemoryManager::Instance().Allocate(0x60, 0x10, true);

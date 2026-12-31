@@ -1,5 +1,6 @@
 // BSScript__Array: the methods of the class, one per function of the original (docs/code-layout.md).
 // Layout: types/BSScript__Array.h
+#include "mem_context.h"
 #include "types/BSScript__Array.h"
 #include "types/Struct_14149bce0.h"
 #include <windows.h>
@@ -277,7 +278,7 @@ bool BSScript__Array::SaveArray(SaveStorageWrapper* storage /* src: GUESS (low) 
 long long BSScript__Array::LoadArray(void* array__p, BSMemStorage* reader /* src: GUESS (low) */, BSScript__IVMSaveLoadInterface* source /* src: GUESS (medium) */, BSScript__IVirtualMachine* log /* src: GUESS (medium) */, bool* flag /* src: GUESS (low) */) {
     SKD_FN(14149c130);
     Struct_14149c130_array* array /* src: GUESS (medium) */ = (Struct_14149c130_array*)array__p;
-    int* tagSlot = (int*)(((char**)__readgsqword(0x58))[g_tls_index] + 0x768);  // src: GUESS (low)
+    int* tagSlot = (int*)&tls_memContext;  // src: GUESS (low)
     TagScope ts(tagSlot);
     unsigned char ok = 1;  // src: GUESS (medium)
     if (array) {

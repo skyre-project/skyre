@@ -1,5 +1,6 @@
 // BSMultiStreamInstanceTriShape: the methods of the class, one per function of the original (docs/code-layout.md).
 // Layout: types/BSMultiStreamInstanceTriShape.h
+#include "mem_context.h"
 #include "types/IRendererResourceManager.h"
 #include "types/NiCamera.h"
 #include "types/BSMultiBoundShape.h"
@@ -84,7 +85,6 @@ struct Struct_140fe37a0_group {
 };
 static_assert(sizeof(Struct_140fe37a0_group) == 0x48, "Struct_140fe37a0_group layout");
 }
-extern "C" __declspec(thread) unsigned tls_memContext;
 extern "C" char vtbl_141a6d408[];
 extern "C" char* BSTArrayBase_ctor(char* a);  // 140ce0970
 struct NiCloningProcess;
@@ -94,17 +94,6 @@ extern "C" BSTriShape* BSTriShape_ctor_f2250(BSTriShape* self);  // 140ef2250
 extern "C" void BSTriShape_dtor_f2290(void* self);  // 140ef2290
 extern "C" void BSTArrayHeapAllocator_dtor();  // 140ce0f30
 namespace {
-
-struct TagScope {
-    unsigned* slot;
-    unsigned old;
-    __forceinline TagScope(unsigned tag) : slot(&tls_memContext), old(*slot) {
-        *slot = tag;
-    }
-    __forceinline ~TagScope() {
-        *slot = old;
-    }
-};
 
 struct BaseTriShape {
     char pad[0x160];
@@ -466,7 +455,7 @@ struct BSMultiStreamInstanceTriShape_140fe4280 : BaseShape {
 // BSMultiStreamInstanceTriShape::CreateClone (allocates 0x1A0, constructs, calls CopyMembers)
 NiObject* BSMultiStreamInstanceTriShape::CreateClone(void* cloningProcess /* src: GUESS (medium) */) {
     SKD_FN(140fe21f0);
-    TagScope scope(0x3d);  // src: GUESS (low) RAII tag save/restore around allocation
+    AutoMemContext scope(MC_GB_SYSTEM);  // src: GUESS (low) RAII tag save/restore around allocation
     TriShape* clone = new TriShape();  // src: GUESS (medium) new 0x1A0 clone object
     BSTriShape_CopyMembers(this, (BSTriShape*)clone, (NiCloningProcess*)cloningProcess);
     ((BSMultiStreamInstanceTriShape*)clone)->meshTriCount = this->meshTriCount;

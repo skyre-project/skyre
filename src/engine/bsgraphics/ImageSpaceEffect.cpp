@@ -1,5 +1,6 @@
 // ImageSpaceEffect: the methods of the class, one per function of the original (docs/code-layout.md).
 // Layout: types/ImageSpaceEffect.h
+#include "mem_context.h"
 #include "types/Struct_141553cb0.h"
 #include "types/MemoryManager.h"
 #include "types/ImageSpaceEffect.h"
@@ -121,16 +122,8 @@ extern "C" char DAT_141b487e0[];
 extern "C" char DAT_141b487c0[];
 extern "C" char DAT_141b32938[];
 extern "C" void operator_delete_sized(char*, unsigned long long);  // 1415a743c
-extern "C" __declspec(thread) unsigned tls_memContext;
 extern "C" unsigned int BSGraphics_State_FlushDeferredState(char keepOnly400);
 // 141010de0
-namespace {
-struct TagScope {
-    unsigned old;
-    TagScope() : old(tls_memContext) { tls_memContext = 0x21; }
-    ~TagScope() { tls_memContext = old; }
-};
-}
 // Sets NiTArray<bool> vtable at +0x90, releases +0x98 via sub_140eaca30, then tail-calls sub_141553a30.
 struct ImageSpaceEffect;
 namespace {
@@ -361,7 +354,7 @@ unsigned int ImageSpaceEffect::IsActive_14150b480() {
 // sub_141553b90 -- iterate child array (count at +0x22) with vtable dispatch under an alloc-tag scope (0x21).
 long long ImageSpaceEffect::Render_141553b90(BSTriShape* shape, ImageSpaceShaderParam* renderParam /* src: GUESS (medium) */) {
     SKD_FN(141553b90);
-    TagScope g;
+    AutoMemContext g(MC_RENDER_IMAGESPACE);
     typedef long long (*Fn1)(void*);
     this->BorrowTextures(renderParam);
     for (unsigned i = 0; i < this->effects.freeIdx; i++) {

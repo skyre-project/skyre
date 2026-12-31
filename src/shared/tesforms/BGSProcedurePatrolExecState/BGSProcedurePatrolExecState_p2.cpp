@@ -1,6 +1,7 @@
 // BGSProcedurePatrolExecState: the methods of the class, one per function of the original (docs/code-layout.md).
 // Layout: types/BGSProcedurePatrolExecState.h
 // Part 2: methods whose helper headers / declarations cannot share a translation unit with BGSProcedurePatrolExecState.cpp.
+#include "mem_context.h"
 #include "types/MemoryManager.h"
 #include "polymorphic_object.h"
 #include "types/CustomActorPackageData.h"
@@ -15,7 +16,6 @@ struct MemoryManager;
 struct PathingStreamLoadGame;
 struct PatrolActorPackageData;
 typedef uint64_t u64;
-extern "C" __declspec(thread) unsigned tls_memContext;
 extern "C" u64 DAT_1431ec9d0;
 extern "C" u64 DAT_1431ec960;
 extern "C" void* BGSProcedureTreeExecStateFactory_QInstance(void);  // 14045adc0
@@ -24,17 +24,6 @@ extern "C" PathingStreamLoadGame* PathingStreamLoadGame_ctor(PathingStreamLoadGa
 extern "C" void PathingStreamLoadGame_dtor(void* a);  // 1407abb00
 extern "C" PatrolActorPackageData* PatrolActorPackageData_ctor(void* mem);  // 1407bc0f0
 namespace {
-
-struct TagScope {
-    unsigned* slot;
-    unsigned old;
-    __forceinline TagScope(unsigned tag /* src: GUESS (low) */) : slot(&tls_memContext), old(*slot) {
-        *slot = tag;
-    }
-    __forceinline ~TagScope() {
-        *slot = old;
-    }
-};
 
 struct Obj40 {
     char pad[0x40];
@@ -80,7 +69,7 @@ struct StreamHelper {
 // sub_14047c120: deserializes object fields, sub-objects, and a refcounted resource from a stream
 void BGSProcedurePatrolExecState::LoadGame(BGSLoadGameBuffer* buf /* src: GUESS (medium) */, CustomActorPackageData* ctx /* src: GUESS (low) */) {
     SKD_FN(14047c120);
-    TagScope tag(0x73);  // src: GUESS (low) (scope tag restored on exit)
+    AutoMemContext tag(MC_AI_PROCESS);  // src: GUESS (low) (scope tag restored on exit)
 
     this->vf2();  // src: GUESS (confidence: medium) (read off the code: vcall BGSProcedurePatrolExecState)
     buf->LoadDataEndian((char*)this + 8, 4);

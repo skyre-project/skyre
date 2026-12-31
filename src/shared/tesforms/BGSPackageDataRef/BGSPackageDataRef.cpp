@@ -1,5 +1,6 @@
 // BGSPackageDataRef: the methods of the class, one per function of the original (docs/code-layout.md).
 // Layout: types/BGSPackageDataRef.h
+#include "mem_context.h"
 #include "module_tls.h"
 #include "types/BGSAIWorldLocationRefRadius.h"
 #include "types/BSHandleRefObject.h"
@@ -145,17 +146,7 @@ extern "C" void PackageTarget_SetTargType(char* a, unsigned int b);  // 1404a5bd
 extern "C" void PackageTarget_SetTargReferenceHandle(char* a, char* b);  // 1404a5c90
 extern "C" bool sub_140449940(float* self, long long* a2, float baseRadius);
 extern "C" float dword_1420A0280;
-extern "C" __declspec(thread) unsigned tls_memContext;
 namespace {
-struct TagScope {
-    unsigned old;
-    __forceinline TagScope(unsigned tag) : old(tls_memContext) {
-        tls_memContext = tag;
-    }
-    __forceinline ~TagScope() {
-        tls_memContext = old;
-    }
-};
 
 struct RefGuard_140453db0 {
     char* p;
@@ -339,7 +330,7 @@ unsigned int BGSPackageDataRef::RemapInterruptData(unsigned int expected /* src:
 // sub_140453db0: queries actor value offset and invokes movement helper with accumulated float
 unsigned int BGSPackageDataRef::IsRefAtLocation(Struct_140453db0* args /* src: GUESS (low) */, TESObjectREFR* outPtr /* src: GUESS (low) */) {
     SKD_FN(140453db0);
-    TagScope tag(0x73);  // src: GUESS (medium) scoped TLS alloc tag for this call
+    AutoMemContext tag(MC_AI_PROCESS);  // src: GUESS (medium) scoped TLS alloc tag for this call
     bool res = false;  // src: GUESS (medium) result flag
 
     Struct_140453db0_refObj* refObj = (Struct_140453db0_refObj*)args->unk00;  // src: GUESS (medium)

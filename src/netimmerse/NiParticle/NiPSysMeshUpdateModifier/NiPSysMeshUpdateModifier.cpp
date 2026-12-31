@@ -1,5 +1,6 @@
 // NiPSysMeshUpdateModifier: the methods of the class, one per function of the original (docs/code-layout.md).
 // Layout: types/NiPSysMeshUpdateModifier.h
+#include "mem_context.h"
 #include "types/Struct_140fa2320.h"
 #include "types/NiStream.h"
 #include "types/NiPSysModifier.h"
@@ -171,23 +172,13 @@ extern "C" void CRT_EHVectorDestructorIterator(void* ptr, unsigned long long siz
 extern "C" void operator_delete_sized(void* block, unsigned int size);  // 1415a743c
 extern "C" void operator_delete_array_sized(void* block, unsigned long long size);  // 1415a7f50
 extern "C" __declspec(thread) unsigned tls_memContext;
+struct Opaque_140fa1410_self;
 extern "C" void* vtbl_141a60ab0[];
 extern "C" void* vtbl_141a46530[];
 extern "C" NiPSysModifier* NiPSysModifier_ctor_a12b0(void** self);  // 140fa12b0
 extern "C" void NiPSysMeshUpdateModifier_CopyMembers(void* self, void* dst, void* cloningProcess);  // 140fa1510
 // 140fa1510
 namespace {
-
-struct TagScope {
-    unsigned old;
-    __forceinline TagScope(unsigned tag) {
-        old = tls_memContext;
-        tls_memContext = tag;
-    }
-    __forceinline ~TagScope() {
-        tls_memContext = old;
-    }
-};
 
 struct NiPSysModifierBase {
     void* vftable;
@@ -512,7 +503,7 @@ NiPSysMeshUpdateModifier* NiPSysMeshUpdateModifier::DeletingDtor(unsigned int fl
 void* NiPSysMeshUpdateModifier::CreateClone_140fa1410(NiCloningProcess* cloningProcess) {
     SKD_FN(140fa1410);
     NiPSysMeshUpdateModifier* self = this;
-    TagScope scope(0x42);
+    AutoMemContext scope(MC_GB_PARTICLES);
     NiPSysMeshUpdateModifier_140fa1410* clone = new NiPSysMeshUpdateModifier_140fa1410();
     NiPSysMeshUpdateModifier_CopyMembers(self, clone, cloningProcess);
     return clone;

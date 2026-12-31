@@ -1,5 +1,6 @@
 // mem_tag_high_counted_ref_rwlock.h -- helpers shared by the bsa25 reconstructions.
 #pragma once
+#include "mem_context.h"
 #include "types/MemoryManager.h"
 #include "slots.h"
 #include "engine_views.h"  // CountedObject, HandleObject, SpinLockWords
@@ -7,17 +8,11 @@
 extern "C" void BSReadWriteLock_LockForWrite(void*);  // 140ce32d0: lock acquire
 extern "C" void BSReadWriteLock_UnlockForWrite(void*);  // 140ce3520: lock release
 
-extern "C" __declspec(thread) unsigned tls_memContext;  // module TLS +0x768
 
 namespace {
 static __forceinline void* MMAlloc(unsigned long long size) {
   return MemoryManager::Instance().Allocate(size, 0, 0);
 }
-struct TagScope {
-  unsigned old;
-  __forceinline TagScope(unsigned v) { old = tls_memContext; tls_memContext = v; }
-  __forceinline ~TagScope() { tls_memContext = old; }
-};
 struct LockG {
   void* p;
   __forceinline LockG(void* q) : p(q) { BSReadWriteLock_LockForWrite(q); }

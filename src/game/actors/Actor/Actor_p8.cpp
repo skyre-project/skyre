@@ -1,6 +1,7 @@
 // Actor: the methods of the class, one per function of the original (docs/code-layout.md).
 // Layout: types/Actor.h
 // Part 8: methods whose helper headers / declarations cannot share a translation unit with Actor.cpp.
+#include "mem_context.h"
 #include "types/VATS.h"
 #include "slot_call.h"
 #include "types/hkMemoryAllocator.h"
@@ -384,11 +385,6 @@ extern "C" char DAT_14331c458[];
 extern "C" ProcessLists* DAT_14219e570;
 
 namespace {
-struct AllocTagScope {
-    unsigned saved;
-    __forceinline explicit AllocTagScope(unsigned tag) : saved(tls_memContext) { tls_memContext = tag; }
-    __forceinline ~AllocTagScope() { tls_memContext = saved; }
-};
 
 __forceinline void* Allocate(size_t bytes) {
     return MemoryManager::Instance().Allocate(bytes, 0, false);
@@ -985,7 +981,7 @@ unsigned char Actor::CanHeadTrack(TESObjectREFR* target /* src: GUESS (high) */,
 long long Actor::ConstructorInitialize(bool registerActor /* src: GUESS (medium) */) {
     SKD_FN(1406af650);
     const unsigned int kNoHandle = BSUntypedPointerHandle_16_10_hNull;
-    AllocTagScope tag(0x68);
+    AutoMemContext tag(MC_GAME_ACTOR);
     this->actorMover = nullptr;
     this->castPowerItems = 0;
     this->formFlags |= 0x200000;
@@ -1218,7 +1214,7 @@ void Actor::HitMe(float* arData /* name src: FO4_PDB */) {
     }
     unsigned char noReact = BIT(this->boolFlags, 14);  // src: GUESS (medium) (suppresses reactions when flag 14 set)
     {
-        TagScope tag(0x74);
+        AutoMemContext tag(MC_AI_COMBAT);
         if (this->currentProcess) AIProcess_SetLastHitData(this->currentProcess, arData);
     }
     ActorPtr aggrP(h->aggressorHandle);  // src: GUESS (medium) (aggressor handle at hit+0x18)

@@ -1,5 +1,6 @@
 // name: BSScript::Object::SetLockedPairEntry  // src: GUESS (confidence: low) (locks self+0xD8, allocates a refcounted 0x18-byte node, swaps it into the pair slot, releases the ol)
 // sub_1409b48c0: TLS-tagged locked update of a refcounted pair node at a1+0xD8; returns previous TLS tag word.
+#include "mem_context.h"
 #include "types/MemoryManager.h"
 #include <windows.h>
 #include <intrin.h>
@@ -59,7 +60,7 @@ extern "C" unsigned int sub_1409b48c0(Struct_1409b48c0_self* self /* src: GUESS 
                                       unsigned flags /* src: GUESS (low) */,
                                       void* const* srcA /* src: GUESS (low) */,
                                       void* const* srcB /* src: GUESS (low) */) {
-    unsigned* tlsSlot = (unsigned*)((char*)((void**)__readgsqword(0x58))[g_tls_index] + 0x768);  // src: GUESS (medium)
+    unsigned* tlsSlot = &tls_memContext;  // src: GUESS (medium)
     TagScope tag(tlsSlot);
     Struct_1409b48c0_lock* lockWord = &self->lock;  // src: GUESS (medium)
     BSRecursiveLock_Lock(lockWord, 0);

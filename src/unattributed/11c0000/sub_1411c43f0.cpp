@@ -1,6 +1,7 @@
 // name: ProcessRefsInSphere  // src: GUESS (confidence: medium) (Manager vfunc fills a ref array for target and scale radius, per-element callback runs, refs release)
 // Scoped alloc-tag (0x4b): fetch a ref-counted object array for a2 via a manager vfunc,
 // run a per-element callback while it keeps returning true, then release the refs.
+#include "mem_context.h"
 #include "polymorphic_object.h"
 #include "types/BSPathing__EdgeFoundVisitor.h"
 #include "types/BSPathingCellManager.h"
@@ -21,7 +22,6 @@ static_assert(sizeof(Struct_1411c43f0_obj) == 0x10, "Struct_1411c43f0_obj layout
 // Opaque_1411c43f0_target: an object the code only passes on; src: SHAPE (class not known)
 struct Opaque_1411c43f0_target;
 
-extern "C" __declspec(thread) unsigned tls_memContext;
 extern "C" char* BSTArrayBase_ctor(void* scrap);  // 140ce0970
 extern "C" void BSTArrayBase_dtor_e0ca0(void* scrap);  // 140ce0ca0
 extern "C" void BSScrapArrayAllocator_Deallocate(void* arr);  // 140ce11f0
@@ -30,11 +30,6 @@ extern "C" bool sub_1411c4560(long long filter, void* elem, void* pos, float rad
 extern "C" void* DAT_1431eccb8;
 
 namespace {
-struct TagScope {
-    unsigned old;
-    explicit TagScope(unsigned v) : old(tls_memContext) { tls_memContext = v; }
-    ~TagScope() { tls_memContext = old; }
-};
 // BSScrapArray as retail lays it out (v17/v18/v19 at rsp+0x40/+0x50/+0x58): ONE object -- the navmesh query writes
 // the size at +0x18 through the pointer it is given
 struct Arr {
@@ -49,7 +44,7 @@ struct Arr {
 }
 
 extern "C" void sub_1411c43f0(long long ctx /* src: GUESS (low) */, Opaque_1411c43f0_target* target /* src: GUESS (low) */, float scale /* src: GUESS (low) */, BSPathing__EdgeFoundVisitor* cbArg /* src: GUESS (low) */) {
-    TagScope tag(0x4b);  // src: GUESS (medium) -- scoped alloc tag for the whole query
+    AutoMemContext tag(MC_NM_SYSTEM);  // src: GUESS (medium) -- scoped alloc tag for the whole query
     bool keepGoing = BSPathingLocation_ResolveNavMeshInfo_b70b0(target);  // src: GUESS (medium) -- loop/continue flag
     if (keepGoing) {
         Arr refArr;  // src: GUESS (medium) -- BSScrapArray filled by the manager

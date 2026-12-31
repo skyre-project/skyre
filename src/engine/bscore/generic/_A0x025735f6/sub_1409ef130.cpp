@@ -1,5 +1,6 @@
 // name: `anonymous namespace'::SinglePackageArgument::operator()  // src: LE_MAP (by vtable slot, confidence: high: slot 0x1 of BSScript::IFunctionArguments; 5 of 5 other functions with a known name in this slot have it; the LE vtable of the class too)
 // Reconstructs sub_1409ef130 (rva 0x9ef130)
+#include "mem_context.h"
 #include "types/_A0x025735f6__SinglePackageArgument.h"
 #include <stdint.h>
 struct Opaque_1409ef130_first;
@@ -20,7 +21,6 @@ struct Variant {
 };
 }
 
-extern "C" __declspec(thread) unsigned tls_memContext;
 extern "C" bool BSTArray_T_SetSize(void* a, unsigned int n);  // 1409d5630
 extern "C" unsigned long long* sub_1409ea3b0(void* result, void* a2, void* host);
 extern "C" void* BSScript_GetNoneVariable(void);  // 1409f1e30
@@ -28,15 +28,6 @@ extern "C" void BSScript_Variable_Cleanup(void* v) throw(...);  // 141491a00
 extern "C" void BSScript_Variable_Assign(void* dst, void* src) throw(...);  // 141491b00
 
 namespace {
-struct TagScope {
-    unsigned old;
-    __forceinline TagScope(unsigned tag) : old(tls_memContext) {
-        tls_memContext = tag;
-    }
-    __forceinline ~TagScope() {
-        tls_memContext = old;
-    }
-};
 
 struct ScopedVariant : Variant {
     __forceinline ScopedVariant(void* a2, void* a3) {
@@ -50,7 +41,7 @@ struct ScopedVariant : Variant {
 
 extern "C" bool sub_1409ef130(_A0x025735f6__SinglePackageArgument* self /* src: GUESS (medium) */, Arr* outArr /* src: GUESS (medium) */) throw(...) {
     unsigned* tls = &tls_memContext;  // src: GUESS (medium)
-    TagScope scope(0x14);  // src: GUESS (medium)
+    AutoMemContext scope(MC_VM_SYSTEM);  // src: GUESS (medium)
     BSTArray_T_SetSize(outArr, 1u);
     Opaque_1409ef130_first* first = (Opaque_1409ef130_first*)self->package;  // src: GUESS (low)
     if (first) {
@@ -61,6 +52,6 @@ extern "C" bool sub_1409ef130(_A0x025735f6__SinglePackageArgument* self /* src: 
         Opaque_1409ef130_src* src = (Opaque_1409ef130_src*)BSScript_GetNoneVariable();  // src: GUESS (medium)
         BSScript_Variable_Assign(dst, src);
     }
-    *tls = scope.old;
+    *tls = scope.iOldMemContext;
     return true;
 }

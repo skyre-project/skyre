@@ -363,7 +363,7 @@ __forceinline void LoadSubRecord(TESObjectARMO* armor, TESFile* file, unsigned i
     using subrecord::Text;
     switch (tag) {
     case Tag("EDID"): {
-        const game::AllocationTag tagScope(0x65);
+        const AutoMemContext tagScope(MC_GAME_FORMS);
         const subrecord::Buffer name(file);
         file->ReadData(name.data, 0x200);
         armor->SetFormEditorID(name.data);

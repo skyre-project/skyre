@@ -1,5 +1,6 @@
 // BGSLargeRefData: the methods of the class, one per function of the original (docs/code-layout.md).
 // Layout: types/BGSLargeRefData.h
+#include "mem_context.h"
 #include "types/BGSLargeRefData.h"
 #include "types/TESBoundObject.h"
 #include "types/BGSPrimitiveBox.h"
@@ -114,16 +115,6 @@ extern "C" char* BSTArrayBase_dtor_e0ca0(char* a);
 extern "C" char BSTArrayBase_InitialReserve(void* unused, void* obj, unsigned int n, unsigned int a);
 // 140cde250
 namespace {
-struct TagScopeP {
-    unsigned* p;
-    unsigned old;
-    TagScopeP(unsigned v) {
-        p = &tls_memContext;
-        old = *p;
-        *p = v;
-    }
-    ~TagScopeP() { *p = old; }
-};
 
 // BSTArrayAllocatorFunctor<BSScrapArrayAllocator>: {vptr, array*}; dtor drops to the base vftable.
 struct ScrapFunctor {
@@ -290,7 +281,7 @@ bool BGSLargeRefData::IsLargeRef(TESObjectREFR* self) {
 // (byte-swapped when a2+0x2E9 is set); the alloc tag word is 0x6B while it runs.
 unsigned* BGSLargeRefData::LoadChunk(TESFile* file /* src: GUESS (high) */) {
     SKD_FN(14028ffb0);
-    TagScopeP tag(0x6B);
+    AutoMemContext tag(MC_GAME_WORLD);
     if (file) {
         unsigned chunkSize = file->actualChunkSize;  // src: GUESS (high)
         if ((chunkSize & 3) == 0) {

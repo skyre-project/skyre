@@ -5,6 +5,7 @@
 // stack), initialises the new element through sub_140533d10 (name @ 0x1418410ac), then
 // registers the event (name @ 0x1418e65c8) against the array and stores the returned id in
 // the global dword @ 0x1420b3ab4.
+#include "mem_context.h"
 #include "global_names.h"  // global names
 extern "C" {
 extern char vtbl_1417e16e8[];    // allocator-functor vtable (derived)
@@ -24,14 +25,6 @@ extern int DAT_1420b3ab4;
 }
 
 // per-thread allocation-tag word at module-TLS +0x768 (single slot in retail)
-extern "C" __declspec(thread) unsigned tls_memContext;
-
-// scope guard: sets the tag, restores on scope exit (gives the -2 EH frame)
-struct TagScope {
-    unsigned old;
-    TagScope(unsigned v) { unsigned* p = &tls_memContext; old = *p; *p = v; }
-    ~TagScope() { tls_memContext = old; }
-};
 
 // stack-temp allocator functor handed to the array grow routine
 struct AllocFunctor {
@@ -43,7 +36,7 @@ struct AllocFunctor {
 
 extern "C" void sub_14008f010()
 {
-    TagScope s(0x59);
+    AutoMemContext s(MC_GAME_SYSTEM);
     unsigned idx;
     {
         AllocFunctor f(&DAT_1432042b0);

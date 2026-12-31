@@ -19,7 +19,7 @@ extern "C" char* DAT_143230530;
 // write lock; bumps the modification counters / flushes this thread's lookup cache.
 void ExtraDataList::RemoveNonPersistentCellData() {
     SKD_FN(1401576f0);
-    TagScope tag(0x61);  // src: GUESS (low)
+    AutoMemContext tag(MC_GAME_EXTRADATA);  // src: GUESS (low)
     WriteGuard guard((char*)&this->_lock);  // src: GUESS (low)
     ExtraCacheTouch((char*)this);
     BSExtraData* nextEntry = ListHead((char*)this);  // src: GUESS (medium)

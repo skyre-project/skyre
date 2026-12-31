@@ -3,6 +3,7 @@
 // builds a packed XAUDIO2_VOICE_SENDS (main bus a1+0x58, DAT_143273ae0 and one send per entry of the a3 small array, voices from
 // the DAT_1420cc7e8 table), creates the voice (a1+0x50 vtbl+0x40, flags a5<<4, max freq ratio 2.0), then zeroes the matrix to
 // DAT_143273ae0 and sets per-send gain (hiword/65535 splatted) via voice vtbl+0x80. Returns the voice.
+#include "mem_context.h"
 #include "types/BSXAudio2Audio.h"
 #include "public_slots.h"
 #include <windows.h>
@@ -22,7 +23,6 @@ struct Struct_140cd7630_format {
 static_assert(sizeof(Struct_140cd7630_format) == 0x8, "Struct_140cd7630_format layout");
 }
 
-extern "C" __declspec(thread) unsigned tls_memContext;
 
 extern "C" unsigned long long* MemoryManager_AutoScrapBuffer_ctor(void* out, unsigned long long size, unsigned long long align);  // 140cddf40
 extern "C" void MemoryManager_AutoScrapBuffer_dtor(void* pp);  // 140cddfd0
@@ -34,16 +34,6 @@ extern "C" volatile long DAT_143273af8;
 extern "C" volatile long DAT_143273afc;
 
 namespace {
-
-struct TagScope {
-    unsigned old;
-    __forceinline TagScope(unsigned tag) : old(tls_memContext) {
-        tls_memContext = tag;
-    }
-    __forceinline ~TagScope() {
-        tls_memContext = old;
-    }
-};
 
 struct SpinLock {
     volatile long owner;
@@ -156,7 +146,7 @@ __forceinline uint64_t GetEntryVoice(uint16_t idx) {
 extern "C" void* sub_140cd7630(BSXAudio2Audio* self /* src: GUESS (low) */, Struct_140cd7630_format* format /* src: GUESS (medium) */,
                                SmallArray* sendTargets /* src: GUESS (medium) */, u64 callbackCtx /* src: GUESS (low) */,
                                uint8_t voiceFlags /* src: GUESS (low) */) {
-    TagScope tagScope(0x2C);
+    AutoMemContext tagScope(MC_AUDIO_SOUND);
     void* voice = nullptr;
     if (format) {
         SpinLockGuard lockGuard((SpinLock*)(&g_BSXAudio2Audio_pSpinLock));

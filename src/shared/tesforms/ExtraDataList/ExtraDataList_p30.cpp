@@ -1,5 +1,6 @@
 // ExtraDataList: the methods of the class, one per function of the original (docs/code-layout.md).
 // Layout: types/ExtraDataList.h
+#include "mem_context.h"
 #include "extra_list_rwlock_guard_helpers.h"
 #include "types/ExtraDataList.h"
 #include "types/BaseExtraList.h"
@@ -68,11 +69,9 @@ void ExtraDataList::RemoveKeyedEntry(Opaque_140165140_key* key /* src: GUESS (me
         Entry16* e = (Entry16*)n->item;  // src: GUESS (medium)
         if (!e) return;
         if (e->key == key) {
-            unsigned saved = tls_memContext;  // src: GUESS (medium)
-            tls_memContext = 0x68;
+            AutoMemContext tag(MC_GAME_ACTOR);
             SListRemove(x->list, e);
             delete e;
-            tls_memContext = saved;
             return;
         }
     }
@@ -84,7 +83,7 @@ void ExtraDataList::RemoveKeyedEntry(Opaque_140165140_key* key /* src: GUESS (me
 // is pushed to the front. Entry created on demand. TLS alloc tag 0x61 + write lock.
 void ExtraDataList::AddEnableStateChild(const unsigned* handle /* src: GUESS (medium) */) {
     SKD_FN(140165940);
-    TagScope tag(0x61);  // src: GUESS (low)
+    AutoMemContext tag(MC_GAME_EXTRADATA);  // src: GUESS (low)
     WriteGuard guard((char*)&this->_lock);  // write lock lives at +0x18 of the extra list  // src: GUESS (medium)
     if (!*handle) return;
     ExtraEnableStateChildrenT* enableExtra = (ExtraEnableStateChildrenT*)BaseExtraList_GetExtraByType(this, 0x37);  // src: GUESS (medium)
@@ -111,7 +110,7 @@ void ExtraDataList::AddEnableStateChild(const unsigned* handle /* src: GUESS (me
 // is pushed to the front. Entry created on demand. TLS alloc tag 0x61 + write lock.
 void ExtraDataList::AddAttachRefChild(const unsigned* handle /* src: GUESS (high) */) {
     SKD_FN(140165e50);
-    TagScope tag(0x61);  // src: GUESS (medium) allocation tag for the entry
+    AutoMemContext tag(MC_GAME_EXTRADATA);  // src: GUESS (medium) allocation tag for the entry
     WriteGuard guard((char*)&this->_lock);  // src: GUESS (medium) write lock on the extra list
     if (!*handle) return;
     ExtraAttachRefChildrenT* x = (ExtraAttachRefChildrenT*)BaseExtraList_GetExtraByType(this, 0xad);  // src: GUESS (medium) the kAttachRefChildren extra
@@ -141,7 +140,7 @@ void ExtraDataList::AddAttachRefChild(const unsigned* handle /* src: GUESS (high
 // embedded BSSimpleList<ObjectRefHandle> unless already present / null. TLS tag 0x61 + lock.
 void ExtraDataList::AddDroppedItem(TESObjectREFR* refr /* src: GUESS (high) */) {
     SKD_FN(140166310);
-    TagScope tag(0x61);
+    AutoMemContext tag(MC_GAME_EXTRADATA);
     WriteGuard guard((char*)&this->_lock);
     if (!refr) return;
     ExtraDroppedItemListT* x = (ExtraDroppedItemListT*)BaseExtraList_GetExtraByType(this, 0x39);

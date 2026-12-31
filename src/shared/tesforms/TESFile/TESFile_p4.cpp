@@ -1,6 +1,8 @@
 // TESFile: the methods of the class, one per function of the original (docs/code-layout.md).
 // Layout: types/TESFile.h
 // Part 4: methods whose helper headers / declarations cannot share a translation unit with TESFile.cpp.
+#include "mem_context.h"
+#include "mem_context.h"
 #include "engine_slots.h"
 #include "types/TESFile.h"
 #include "polymorphic_object.h"
@@ -197,29 +199,11 @@ struct ListNode {
     __forceinline ListNode(ChunkRecord* it) : item(it), next(nullptr) {}
 };
 
-struct TagScope_1401ccf10 {
-    unsigned old;
-    __forceinline TagScope_1401ccf10(unsigned tag) : old(tls_memContext) {
-        tls_memContext = tag;
-    }
-    __forceinline ~TagScope_1401ccf10() {
-        tls_memContext = old;
-    }
-};
-
 }
 extern "C" void TESFile_SeekRaw(TESFile* self, int offset, unsigned whence);  // 1401cfcf0
 extern "C" unsigned long long TESFile_ReadFormHeader(char* p);  // 1401cf0f0
 extern "C" unsigned TESForm_GetFormTypeFromFormString(unsigned sig);  // 1401e5c10
 extern "C" void TESFile_StartAndEndGroupsForForm(TESFile* self, TESForm* a2, void* a3, void* a4);  // 1401ccf10
-namespace {
-struct TagScope_1401ce980 {
-    int* slot;
-    int old;
-    TagScope_1401ce980(int* s, int nv) : slot(s), old(*s) { *s = nv; }
-    ~TagScope_1401ce980() { *slot = old; }
-};
-}
 namespace {
 struct Hdr {
     unsigned sig;
@@ -228,16 +212,6 @@ struct Hdr {
 }
 extern "C" void* BSSimpleList_Clear_d1240(void* list, void* fn, Opaque_1401d1240_arg* arg);
 extern "C" void* BSSimpleList_Clear_d12f0(void* list, void* fn, Opaque_1401d12f0_arg* arg);
-namespace {
-struct TagScope_1401cf4c0 {
-    unsigned old;  // src: GUESS (high) (saved previous alloc tag, restored in dtor)
-    TagScope_1401cf4c0(unsigned v /* src: GUESS (high) */) {
-        old = tls_memContext;
-        tls_memContext = v;
-    }
-    ~TagScope_1401cf4c0() { tls_memContext = old; }
-};
-}
 extern "C" char vtbl_1417f7510[];
 extern "C" char vtbl_1417f7550[];
 extern "C" char* DAT_14219ded8;
@@ -248,18 +222,6 @@ extern "C" void* NiTPointerMap_unsigned_int_TESFile_NewItem();  // 1401d0f50
 extern "C" void NiTMapBase_SetValue_d1500(char* a, char* b, char* c, char* d);  // 1401d1500
 extern "C" long long crt_NiMalloc(long long id);  // 140eac790
 namespace {
-
-struct TagScope_1401cf680 {
-    unsigned* slot;
-    unsigned old;
-    __forceinline TagScope_1401cf680(unsigned tag) : slot(&tls_memContext) {
-        old = *slot;
-        *slot = tag;
-    }
-    __forceinline ~TagScope_1401cf680() {
-        *slot = old;
-    }
-};
 
 struct MapItem {
     MapItem* next;
@@ -400,13 +362,6 @@ struct Struct_1401cc930_record {
     unsigned long long unk10;  // 10
 };
 static_assert(sizeof(Struct_1401cc930_record) == 0x18, "Struct_1401cc930_record layout");
-}
-namespace {
-struct TagScope_1401cc930 {
-    unsigned old;
-    TagScope_1401cc930() : old(tls_memContext) { tls_memContext = 0x64; }
-    ~TagScope_1401cc930() { tls_memContext = old; }
-};
 }
 // Opaque_1401cdf90_param3: an object the code only passes on; src: SHAPE (class not known)
 struct Opaque_1401cdf90_param3;
@@ -576,18 +531,6 @@ struct WeaponRecordData {
 static_assert(sizeof(WeaponRecordData) == 0x90, "WeaponRecordData layout");
 }
 namespace {
-struct AllocationTagScope {
-    unsigned old;
-    __forceinline AllocationTagScope(unsigned tag) : old(tls_memContext) {
-        tls_memContext = tag;
-    }
-    __forceinline ~AllocationTagScope() {
-        tls_memContext = old;
-    }
-};
-
-}
-namespace {
 __forceinline void swap_rec(char* rec /* src: GUESS (high) */) {
     *(unsigned short*)(rec + 0x2) = _rotr16(*(unsigned short*)(rec + 0x2), 8);
     *(unsigned short*)(rec + 0x4) = _rotr16(*(unsigned short*)(rec + 0x4), 8);
@@ -718,9 +661,8 @@ TESFile* TESFile::Construct(const char* dir /* src: GUESS (medium) */, const cha
 //  then runs the member dtors (+0x490/+0x480 BSString, +0x450/+0x440 lists, +0x2d8 tail).
 void TESFile::Destruct_1401c9d00() noexcept {
     SKD_FN(1401c9d00);
-    unsigned* slot = &tls_memContext;  // src: GUESS (medium)
-    unsigned saved = *slot;  // src: GUESS (medium)
-    *slot = 100;
+    unsigned saved = tls_memContext;  // src: GUESS (medium)
+    tls_memContext = MC_GAME_MASTERFILE;
     if (void* b = ((void*)this->memoryBuffer)) {  // src: GUESS (medium)
         if ((this->ownsMemoryBuffer)) Free(b);
     }
@@ -757,8 +699,8 @@ void TESFile::Destruct_1401c9d00() noexcept {
     Free(this->masterPtrs);
     this->masterPtrs = nullptr;
     TESFile_RemoveFromOwnedIDMap((char*)this);
-    unsigned saved2 = *slot;  // src: GUESS (medium)
-    *slot = 100;
+    unsigned saved2 = tls_memContext;  // src: GUESS (medium)
+    tls_memContext = MC_GAME_MASTERFILE;
     if (Struct_1401c9d00_tbl* h = (Struct_1401c9d00_tbl*)((char*)this->threadSafeFileMap)) {  // src: GUESS (medium) (child hash table)
         HNode* it = 0;  // src: GUESS (medium)
         u32 n = h->bucketCount;  // src: GUESS (medium) (bucket count)
@@ -788,7 +730,7 @@ void TESFile::Destruct_1401c9d00() noexcept {
         if (char* t = ((char*)this->threadSafeFileMap)) ((PolymorphicObject*)t)->DeletingDtor(1);  // src: GUESS (medium)
         this->threadSafeFileMap = 0;
     }
-    *slot = saved2;
+    tls_memContext = saved2;
     if (!this->threadSafeParent) {
         if (Struct_1401c9d00* a = (Struct_1401c9d00*)((char*)this->interiorCellOffsetData)) {  // src: GUESS (medium)
             if (a->entries) {
@@ -802,7 +744,7 @@ void TESFile::Destruct_1401c9d00() noexcept {
     }
     this->interiorCellOffsetData = 0;
     Free(this->reservedDecompressionBuffer);
-    *slot = saved;
+    tls_memContext = saved;
     FreeBlockAndNull(&this->summary);
     FreeBlockAndNull(&this->createdBy);
     BSSimpleList_ULARGE_INTEGER_dtor(&this->mastersData);
@@ -816,15 +758,12 @@ bool TESFile::Delete() {
     SKD_FN(1401caeb0);
     try {
         // per-thread flag slot at TLS offset 0x768, tagged 8 while the path is built
-        unsigned* threadFlags = (unsigned*)(*(char**)(__readgsqword(0x58) + (unsigned long long)g_tls_index * 8) + 0x768);  // src: GUESS (medium)
-        unsigned oldFlags = *threadFlags;  // src: GUESS (medium)
-        *threadFlags = 8;
+        AutoMemContext tag(MC_FILE_SYSTEM);
         char pathBuf[272];  // src: GUESS (high) (path built from this->path and this->fileName)
         this->CloseTES(0);
         strcpy_s(pathBuf, 0x104, this->path);
         strcat_s(pathBuf, 0x104, this->fileName);
         bool ok = BSResource_DeleteFile(pathBuf) == 0;  // src: GUESS (medium)
-        *threadFlags = oldFlags;
         return ok;  // src: GUESS (low)
     } catch (...) {
         throw;
@@ -966,7 +905,7 @@ void TESFile::StartAndEndGroupsForForm(TESForm* reader /* src: GUESS (low) */) {
         }
 
         {
-            TagScope_1401ccf10 scope(0x64);  // src: GUESS (medium)
+            AutoMemContext scope(MC_GAME_MASTERFILE);  // src: GUESS (medium)
             ChunkRecord* newRec = (ChunkRecord*)MemoryManager::Instance().Allocate(0x1C, 0, false);  // src: GUESS (medium)
             if (newRec) {
                 if (head->item) {
@@ -1178,7 +1117,7 @@ void TESFile::SetFile(BSFile* file /* src: GUESS (high) */) {
 // Tears down the hashtable at this+0x10: frees each node value, runs the container's deleting dtor, clears the slot.
 void TESFile::DestroyThreadSafeFileMap() {
     SKD_FN(1401ce980);
-    TagScope_1401ce980 tag((int*)&tls_memContext, 0x64);  // src: GUESS (low) RAII guard that restores the TLS tag on exit
+    AutoMemContext tag(MC_GAME_MASTERFILE);  // src: GUESS (low) RAII guard that restores the TLS tag on exit
     Struct_1401ce980_hashTable* hashTable = (Struct_1401ce980_hashTable*)this->threadSafeFileMap;  // src: GUESS (medium) hashtable at +0x10
     if (hashTable) {
         unsigned bucketIdx = 0;  // src: GUESS (medium) bucket scan index
@@ -1328,7 +1267,7 @@ fail:
 // zero the master count (+0x460). Runs under TLS alloc-tag 0x64.
 void TESFile::ClearMasterLists() {
     SKD_FN(1401cf4c0);
-    TagScope_1401cf4c0 tag(0x64);  // src: GUESS (medium) (RAII guard for the alloc tag)
+    AutoMemContext tag(MC_GAME_MASTERFILE);  // src: GUESS (medium) (RAII guard for the alloc tag)
 
     void* item = this->masters.item;  // src: GUESS (medium) (current master-name block)
     while (item) {
@@ -1384,7 +1323,7 @@ char* TESFile::GetThreadSafeCopy(unsigned int key /* src: GUESS (medium) */, uns
         }
     }
 
-    TagScope_1401cf680 scope(0x64);  // src: GUESS (low)
+    AutoMemContext scope(MC_GAME_MASTERFILE);  // src: GUESS (low)
 
     TESFile* clone = (TESFile*)new ClonedFile((char*)this, flags);  // src: GUESS (medium)
     if (*(uint8_t*)&this->recordFlags & 1)
@@ -1602,7 +1541,7 @@ void TESFile::PushRecordAndNotify(void* record__p) {
     const Struct_1401cc930_record* record /* src: GUESS (high) */ = (const Struct_1401cc930_record*)record__p;
     if (record) {
         {
-            TagScope_1401cc930 tag;  // src: GUESS (medium) saves and restores the TLS slot around the allocations
+            AutoMemContext tag(MC_GAME_MASTERFILE);  // src: GUESS (medium) saves and restores the TLS slot around the allocations
             Struct_1401cac40* node = (Struct_1401cac40*)MemoryManager::Instance().Allocate(0x1c, 0, 0);  // src: GUESS (medium) new list node
             if (node) {
                 if (this->grouplist) {
@@ -1620,7 +1559,7 @@ void TESFile::PushRecordAndNotify(void* record__p) {
             }
             _mm_storeu_si128((__m128i*)node, _mm_loadu_si128((const __m128i*)record));
             node->unk10 = record->unk10;
-            tls_memContext = tag.old;
+            tls_memContext = tag.iOldMemContext;
         }
         BSFile* notifier = this->file;  // src: GUESS (medium) object notified after the push
         if (notifier) {
@@ -2020,7 +1959,7 @@ void TESFile::LoadDNAMData(void* out__p, void* record /* src: GUESS (high) */) {
             g_TESFile_LoadDNAMData_float_5 != rec->unk4C ||
             rec->numProjectiles != g_BGSProjectile_GetPreCloneCount_flag) {
             // Allocation is tagged with 0x65 for the duration of the call.
-            AllocationTagScope scope(0x65);
+            AutoMemContext scope(MC_GAME_FORMS);
             rangedData = (WeaponRangedData*)MemoryManager::Instance().Allocate(sizeof(WeaponRangedData), 0, false);
         }
     }
@@ -2093,7 +2032,7 @@ void TESFile::ReadDNAM(void* out__p, uint8_t* srcBuf /* src: GUESS (medium) */) 
             g_TESFile_LoadDNAMData_float_5 != rec->unk60 ||
             rec->numProjectiles != g_BGSProjectile_GetPreCloneCount_flag) {
             // Allocation is tagged with 0x65 for the duration of the call.
-            AllocationTagScope scope(0x65);
+            AutoMemContext scope(MC_GAME_FORMS);
             rangedData = (WeaponRangedData*)MemoryManager::Instance().Allocate(sizeof(WeaponRangedData), 0, false);
         }
     }

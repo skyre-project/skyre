@@ -1,5 +1,6 @@
 // name: ScriptEventSource::NotifyAndRemoveEntry  // src: GUESS (confidence: low) (locks self+0xC, finds entry by key, calls listener vtable+0x158 per element, clears list, unlinks ke)
 // sub_1409cda50: notifies listeners for key a2 with bool a3, clears the entry list, and removes key a2 from the scatter table
+#include "mem_context.h"
 #include "polymorphic_object.h"
 #include "types/SkyrimVM.h"
 #include <windows.h>
@@ -60,7 +61,6 @@ extern "C" __declspec(dllimport) int* __cdecl _errno(void);
 extern "C" __declspec(dllimport) void __cdecl _invalid_parameter_noinfo(void);
 
 extern "C" SkyrimVM* DAT_1421a36e0;
-extern "C" __declspec(thread) unsigned tls_memContext;
 
 namespace {
 
@@ -112,19 +112,6 @@ struct EntryPtr {
     }
 };
 
-struct TagScope {
-    unsigned* slot;
-    unsigned old;
-    __forceinline TagScope(unsigned tag) {
-        slot = &tls_memContext;
-        old = *slot;
-        *slot = tag;
-    }
-    __forceinline ~TagScope() {
-        *slot = old;
-    }
-};
-
 struct RefObj {
     Struct_1409cda50_vtbl* vtbl;
     volatile long refCount;
@@ -172,7 +159,7 @@ extern "C" void sub_1409cda50(Struct_1409cda50_self* self /* src: GUESS (medium)
     LockGuard lock((volatile unsigned long*)&self->lock);
     EntryPtr entry;
     if (BSTHashMap_Lookup_ce370((char*)&self->entryMap, &keyIn, (void**)&entry.p) && entry.p) {
-        TagScope tag(0x14);
+        AutoMemContext tag(MC_VM_SYSTEM);
         RefGuard ref;
         RefObj* ctx = (RefObj*)GameVM_pInstance->impl;
         if (ctx) {

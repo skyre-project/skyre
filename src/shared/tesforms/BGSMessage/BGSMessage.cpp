@@ -1,5 +1,6 @@
 // BGSMessage: the methods of the class, one per function of the original (docs/code-layout.md).
 // Layout: types/BGSMessage.h
+#include "mem_context.h"
 #include "types/BSStringPool__Entry.h"
 #include "types/BGSMessageListNode.h"
 #include "types/MemoryManager.h"
@@ -114,18 +115,7 @@ extern "C" char* TESCondition_ctor(char* a);  // 1404a67f0
 extern "C" void TESCondition_Load(void** self, char* apFile);  // 1404a6870
 extern "C" unsigned long long* MemoryManager_AutoScrapBuffer_ctor(unsigned long long* out, unsigned long long size, unsigned long long align);  // 140cddf40
 extern "C" void MemoryManager_AutoScrapBuffer_dtor(unsigned long long* pp);  // 140cddfd0
-extern "C" __declspec(thread) unsigned tls_memContext;
 namespace {
-
-struct TagScope {
-    unsigned old;
-    __forceinline explicit TagScope(unsigned tag) : old(tls_memContext) {
-        tls_memContext = tag;
-    }
-    __forceinline ~TagScope() {
-        tls_memContext = old;
-    }
-};
 
 struct ScrapBuf {
     unsigned long long ptr;
@@ -349,7 +339,7 @@ bool BGSMessage::Load(TESFile* mod) {
             this->LoadObjectBound(mod);
             break;
         case 0x44494445: {  // EDID
-            TagScope ts(0x65);
+            AutoMemContext ts(MC_GAME_FORMS);
             ScrapBuf buf(mod->actualChunkSize, 8);
             Opaque_1403237c0_p* p = (Opaque_1403237c0_p*)buf.ptr;
             mod->ReadData(p, 0x200);
@@ -396,7 +386,7 @@ bool BGSMessage::Load(TESFile* mod) {
                 this->displayTime = _byteswap_ulong(this->displayTime);
             break;
         case 0x54585449: {  // ITXT (retail: DNAM + 5 + 8 + 3 + 0x71705F5 = 0x54585449; was 0x54584B49 "IKXT": no message button was loaded)
-            TagScope ts(0x5A);
+            AutoMemContext ts(MC_GAME_MISC);
             cur = new SnamObj();
             BGSLocalizedString_LoadChunk((char**)cur, mod);
             if (cur) {

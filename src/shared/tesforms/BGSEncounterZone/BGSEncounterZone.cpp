@@ -1,5 +1,6 @@
 // BGSEncounterZone: the methods of the class, one per function of the original (docs/code-layout.md).
 // Layout: types/BGSEncounterZone.h
+#include "mem_context.h"
 #include "types/BGSLoadFormBuffer.h"
 #include "types/BGSLoadGameBuffer.h"
 #include "types/BGSEncounterZone.h"
@@ -129,15 +130,14 @@ bool BGSEncounterZone::Load(TESFile* mod) {
                 this->LoadVMData(mod);
                 break;
             case 0x44494445: {  // EDID
-                unsigned* allocTagSlot = &tls_memContext;  // src: GUESS (medium) (thread-local alloc tag slot)
-                unsigned savedAllocTag = *allocTagSlot;  // src: GUESS (medium) (restored after the read)
-                *allocTagSlot = 0x65;
                 {
-                    Scrap scrap(mod->actualChunkSize);  // src: GUESS (medium) (temporary buffer for the EDID string)
-                    mod->ReadData(scrap.p, 0x200);
-                    this->SetFormEditorID((const char*)(scrap.p));
+                    AutoMemContext tag(MC_GAME_FORMS);
+                    {
+                        Scrap scrap(mod->actualChunkSize);  // src: GUESS (medium) (temporary buffer for the EDID string)
+                        mod->ReadData(scrap.p, 0x200);
+                        this->SetFormEditorID((const char*)(scrap.p));
+                    }
                 }
-                *allocTagSlot = savedAllocTag;
                 break;
             }
             case 0x444e424f:  // OBND

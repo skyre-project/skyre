@@ -1,6 +1,7 @@
 // NiPSysAgeDeathModifier: the methods of the class, one per function of the original (docs/code-layout.md).
 // Layout: types/NiPSysAgeDeathModifier.h
 // Part 2: methods whose helper headers / declarations cannot share a translation unit with NiPSysAgeDeathModifier.cpp.
+#include "mem_context.h"
 #include "types/NiPSysAgeDeathModifier.h"
 #include "types/MemoryManager.h"
 #include "types/NiPSysModifier.h"
@@ -22,21 +23,12 @@ static_assert(sizeof(Struct_140fa6a70_v) == 0x40, "Struct_140fa6a70_v layout");
 }
 extern "C" NiPSysModifier* NiPSysModifier_ctor_a12b0(NiPSysModifier* self);
 extern "C" char DAT_141a61ba0[];
-namespace {
-extern "C" __declspec(thread) unsigned tls_memContext;  // module TLS +0x768
-struct TagScope {
-    unsigned old;
-    TagScope(unsigned v) : old(tls_memContext) { tls_memContext = v; }
-    ~TagScope() { tls_memContext = old; }
-};
-}
-
 // sub_140fa6a70  name: NiPSysAgeDeathModifier::Create  // src: GUESS (confidence: medium) (allocates 0x40 bytes via MemoryManager, runs a base ctor, sets the class vtable, returns the new obj)
 // Allocates a 0x40-byte NiPSysAgeDeathModifier under a TLS tag guard (0x42), with lazy MM init.
 // static
 NiPSysAgeDeathModifier* NiPSysAgeDeathModifier::Create() {
     SKD_FN(140fa6a70);
-    TagScope ts(0x42);
+    AutoMemContext ts(MC_GB_PARTICLES);
     Struct_140fa6a70_v* v = (Struct_140fa6a70_v*)MemoryManager::Instance().Allocate(0x40, 0, false);
     if (v) {
         NiPSysModifier_ctor_a12b0((NiPSysModifier*)v);

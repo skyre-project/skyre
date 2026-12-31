@@ -1,6 +1,8 @@
 // TES: the methods of the class, one per function of the original (docs/code-layout.md).
 // Layout: types/TES.h
 // Part 8: methods whose helper headers / declarations cannot share a translation unit with TES.cpp.
+#include "mem_context.h"
+#include "mem_context.h"
 #include "types/ShadowSceneNode.h"
 #include "types/TESDataHandler.h"
 #include "mem_tag_ref_field_new_base.h"
@@ -38,7 +40,6 @@
 #include "cell_ref_table_walk.h"
 #include <stddef.h>
 #include <string.h>
-#include "tls_block.h"  // ModuleTlsBlock: typing view of the module TLS block
 #include "types/IMemoryHeap.h"
 #include "types/BSSmallBlockAllocator.h"
 #include "types/CompactingStore__Store.h"
@@ -353,20 +354,6 @@ extern "C" void* TESWaterSystem_ctor(void* name /* src: GUESS (low) */);  // 140
 extern "C" void* DAT_1421a05e8;
 extern "C" char DAT_1421a2650[];
 extern "C" char DAT_1421a0600[];
-namespace {
-struct TagScope_1401a01c0 {
-    unsigned* ptr;
-    unsigned old;
-    __forceinline TagScope_1401a01c0(unsigned tag) {
-        ptr = &tls_memContext;
-        old = *ptr;
-        *ptr = tag;
-    }
-    __forceinline ~TagScope_1401a01c0() {
-        *ptr = old;
-    }
-};
-}
 extern "C" unsigned DAT_14369a278;
 extern "C" void* sub_1405297d0(TESWaterSystem*);
 extern "C" void sub_140520fe0(void*);
@@ -1210,7 +1197,7 @@ unsigned long long TES::InitExteriorBuffer() {
 void TES::InitializeWater() {
     SKD_FN(1401a01c0);
     // Allocations made under tag 0x24; the scope restores the previous tag on exit.
-    TagScope_1401a01c0 scope(0x24);
+    AutoMemContext scope(MC_RENDER_WATER);
     if (!TESWaterSystem_pInstance)
         TESWaterSystem_pInstance = TESWaterSystem_ctor(g_TESWaterSystem);
     if (!BGSAutoWater_pInstance)
@@ -1221,12 +1208,11 @@ void TES::InitializeWater() {
 // static
 void* TES::FreeWater() {
     SKD_FN(1401a0250);
-    unsigned tlsSlot = g_tls_index;  // src: GUESS (medium) index into TLS slot table
     char** tlsBlocks = (char**)__readgsqword(0x58);  // src: GUESS (medium) gs:[0x58] is the TLS array
-    unsigned* tagWord = (unsigned*)(tlsBlocks[tlsSlot] + 0x768);  // src: GUESS (medium) per-thread tag at +0x768
+    unsigned* tagWord = &tls_memContext;  // src: GUESS (medium) per-thread tag at +0x768
     unsigned savedTag = *tagWord;  // src: GUESS (high) saved so it can be restored below
     TESWaterSystem* pendingObj = (*(TESWaterSystem**)&TESWaterSystem_pInstance);  // src: GUESS (low) first deferred object
-    *tagWord = 0x24;
+    *tagWord = MC_RENDER_WATER;
     if (pendingObj) {
         tlsBlocks = (char**)sub_1405297d0(pendingObj);  // src: GUESS (low) state reset returns a new block
         (*(TESWaterSystem**)&TESWaterSystem_pInstance) = 0;

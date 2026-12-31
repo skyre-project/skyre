@@ -28,7 +28,7 @@ struct Rec {
 }
 
 extern "C" void sub_14016a220(BaseExtraList* self, BGSLocation* apLoc /* name src: FO4_PDB */) {
-    TagScope tag(0x61);  // src: GUESS (medium) (alloc tag 0x61 scope)
+    AutoMemContext tag(MC_GAME_EXTRADATA);  // src: GUESS (medium) (alloc tag 0x61 scope)
     ScopedLock lk((char*)&((ExtraDataList*)self)->_lock);  // src: GUESS (medium) (lock guarding self+0x18)
     if (apLoc != nullptr) {
         ExtraLocation* existing = (ExtraLocation*)self->GetExtraByType(0x89);  // src: GUESS (medium) (existing record found by key 0x89)

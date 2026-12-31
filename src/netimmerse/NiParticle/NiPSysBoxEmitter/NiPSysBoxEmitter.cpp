@@ -1,5 +1,6 @@
 // NiPSysBoxEmitter: the methods of the class, one per function of the original (docs/code-layout.md).
 // Layout: types/NiPSysBoxEmitter.h
+#include "mem_context.h"
 #include "types/MemoryManager.h"
 #include "types/NiPSysVolumeEmitter.h"
 #include <stddef.h>
@@ -13,20 +14,10 @@
 
 struct MemoryManager;
 struct NiPSysVolumeEmitter;
-extern "C" __declspec(thread) unsigned tls_memContext;
 extern "C" char vtbl_141a621d8[];
 extern "C" unsigned int NiPSysVolumeEmitter_CopyMembers(NiPSysVolumeEmitter* aw1, NiPSysVolumeEmitter* aw2, void* aw3);  // 140fc0300
 extern "C" NiPSysVolumeEmitter* NiPSysVolumeEmitter_ctor_c05f0(void* self);  // 140fc05f0
 namespace {
-struct TagScope {
-    unsigned old;
-    __forceinline TagScope(unsigned tag) : old(tls_memContext) {
-        tls_memContext = tag;
-    }
-    __forceinline ~TagScope() {
-        tls_memContext = old;
-    }
-};
 
 struct NiPSysBoxEmitter_140fa9180 {
     void* vftable;
@@ -50,33 +41,18 @@ struct NiPSysBoxEmitter_140fa9180 {
 }
 extern "C" char DAT_141a621d8[];
 // 140cde250
-namespace {
-struct TagScope_140fa94c0 {
-    unsigned old;
-    TagScope_140fa94c0(unsigned v) : old(tls_memContext) { tls_memContext = v; }
-    ~TagScope_140fa94c0() { tls_memContext = old; }
-};
-}
 extern "C" __declspec(dllimport) int rand(void);
 extern "C" char DAT_141a24258[];
 extern "C" char DAT_141b5be14[];
 extern "C" void operator_delete_sized(void* block, unsigned long long size);  // 1415a743c
 // 140cde250
-namespace {
-struct TagScope_140fa98b0 {
-    unsigned old;
-    TagScope_140fa98b0(unsigned v) : old(tls_memContext) { tls_memContext = v; }
-    ~TagScope_140fa98b0() { tls_memContext = old; }
-};
-}
-
 // sub_140fa9180  name: NiPSysBoxEmitter::CreateClone  // src: COMMONLIB (slot 0x17 of vtbl_141a621d8 (RTTI NiPSysBoxEmitter) = NiObject::CreateClone in include/RE/N/NiObject.h)
 // NiPSysBoxEmitter::CreateClone
 NiObject* NiPSysBoxEmitter::CreateClone(void* cloning__p /* src: GUESS (medium) */) {
     SKD_FN(140fa9180);
     __int64 cloning = (__int64)cloning__p;
     NiPSysBoxEmitter* self = this;
-    TagScope scope(0x42);  // src: GUESS (medium)
+    AutoMemContext scope(MC_GB_PARTICLES);  // src: GUESS (medium)
     uint32_t* dst = (uint32_t*)new NiPSysBoxEmitter_140fa9180();  // src: GUESS (medium) clone target
     NiPSysVolumeEmitter_CopyMembers(self, (NiPSysVolumeEmitter*)dst, (void*)cloning);
     // copy trailing fields as raw dwords (header types there are float; copied bitwise)
@@ -141,7 +117,7 @@ bool NiPSysBoxEmitter::IsEqual(NiObject* pkObject /* name src: FO4_PDB */) {
 NiPSysBoxEmitter* NiPSysBoxEmitter::CreateObject() {
     SKD_FN(140fa94c0);
     try {
-        TagScope_140fa94c0 scope(0x42);
+        AutoMemContext scope(MC_GB_PARTICLES);
         NiPSysBoxEmitter* emitter = (NiPSysBoxEmitter*)MemoryManager::Instance().Allocate(0x88, 0, false);  // src: GUESS (high) (allocation size 0x88 = sizeof NiPSysBoxEmitter)
         if (emitter) {
             emitter->Construct_140fc05f0();  // src: GUESS (low)
@@ -204,7 +180,7 @@ NiPSysBoxEmitter* NiPSysBoxEmitter::Destruct_140fa9970(unsigned int flags) {
 NiPSysBoxEmitter* NiPSysBoxEmitter::Create() {
     SKD_FN(140fa98b0);
     try {
-        TagScope_140fa98b0 scope(0x42);
+        AutoMemContext scope(MC_GB_PARTICLES);
         NiPSysBoxEmitter* emitter = (NiPSysBoxEmitter*)MemoryManager::Instance().Allocate(0x88, 0, false);  // src: GUESS (medium)
         if (emitter) {
             emitter->Construct_140fc05f0();  // src: GUESS (low)

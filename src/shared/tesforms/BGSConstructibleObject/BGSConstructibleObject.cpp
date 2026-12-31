@@ -1,5 +1,6 @@
 // BGSConstructibleObject: the methods of the class, one per function of the original (docs/code-layout.md).
 // Layout: types/BGSConstructibleObject.h
+#include "mem_context.h"
 #include "types/BaseFormComponent.h"
 #include "types/TESContainer.h"
 #include "types/TESCondition.h"
@@ -64,21 +65,7 @@ extern "C" void TESCondition_Load(void** self, char* apFile);  // 1404a6870
 extern "C" unsigned long long* MemoryManager_AutoScrapBuffer_ctor(unsigned long long* out, unsigned long long size, unsigned long long align);  // 140cddf40
 extern "C" void MemoryManager_AutoScrapBuffer_dtor(unsigned long long* pp);  // 140cddfd0
 extern "C" char* DAT_1431a5438;
-extern "C" __declspec(thread) unsigned tls_memContext;
 namespace {
-
-struct TagScope {
-    unsigned* slot;
-    unsigned old;
-    __forceinline TagScope(unsigned tag) {
-        slot = &tls_memContext;
-        old = *slot;
-        *slot = tag;
-    }
-    __forceinline ~TagScope() {
-        *slot = old;
-    }
-};
 
 struct ScrapBuf {
     unsigned long long ptr;
@@ -188,7 +175,7 @@ bool BGSConstructibleObject::Load(TESFile* mod) {
     do {
         switch (sig) {
         case 0x44494445: {  // 'EDID'
-            TagScope tag(0x65);
+            AutoMemContext tag(MC_GAME_FORMS);
             ScrapBuf buf(mod->actualChunkSize, 8);
             Opaque_14025dec0_p* p = (Opaque_14025dec0_p*)buf.ptr;
             mod->ReadData(p, 0x200);
@@ -230,7 +217,7 @@ bool BGSConstructibleObject::Load(TESFile* mod) {
         case 0x44454f43:  // 'COED'
         case 0x4f544e43:  // 'CNTO'
         case 0x54434f43: {  // 'COCT'
-            TagScope tag(0x65);
+            AutoMemContext tag(MC_GAME_FORMS);
             unsigned subsig = mod->GetCurrentSubRecordType();
             if (subsig == 0x54434f43) {
                 unsigned count = 0;

@@ -1,5 +1,6 @@
 // TESFile: the methods of the class, one per function of the original (docs/code-layout.md).
 // Layout: types/TESFile.h
+#include "mem_context.h"
 #include "types/Struct_1401d00f0.h"
 #include "types/Struct_1401cba10.h"
 #include "types/Struct_1401cbaf0.h"
@@ -119,12 +120,6 @@ extern "C" void TESDataHandler_AddCompiledFile(char* self, TESFile* param_2) thr
 extern "C" unsigned int DAT_14369a278;
 namespace {
 // sets the TLS tag on construction and restores the previous value on scope exit
-struct TagScope_1401cc730 {
-    unsigned* slot;
-    unsigned old;
-    TagScope_1401cc730(unsigned* s, unsigned v) : slot(s), old(*s) { *s = v; }
-    ~TagScope_1401cc730() { *slot = old; }
-};
 }
 typedef long long longlong;
 extern "C" void ListInsertAt(char* head, char* item, int index, char* allocFn, char* param_5) throw(...);  // 1401d0c40
@@ -234,12 +229,6 @@ extern "C" void MemoryManager_Free_0bac0(void* p);  // 14010bac0
 extern "C" void* BSFile_ctor_be730(void* self, const char* name, unsigned mode, unsigned bufSize, char flag);  // 140ebe730
 extern "C" void crt_memcpy_s_0c240(void* dst, unsigned long long dstsz, const void* src, unsigned long long n);  // 14010c240
 namespace {
-
-struct MemoryTag {
-    unsigned old;
-    __forceinline explicit MemoryTag(unsigned tag) : old(tls_memContext) { tls_memContext = tag; }
-    __forceinline ~MemoryTag() { tls_memContext = old; }
-};
 
 struct PathText {  // BSStringT<char, 260>
     char buffer[0x108];
@@ -410,16 +399,6 @@ extern "C" bool TESFile_OpenTES_ca490(TESFile* handle, const char* folder, const
 extern "C" void TESFile_AddMaster(void* self, const char* path);  // 1401cbd60
 // 1401cbd60
 namespace {
-struct TagScope_1401cbfe0 {
-    unsigned* slot;
-    unsigned old;
-    __forceinline TagScope_1401cbfe0(unsigned tag) : slot(&tls_memContext), old(*slot) {
-        *slot = tag;
-    }
-    __forceinline ~TagScope_1401cbfe0() {
-        *slot = old;
-    }
-};
 
 struct Node {
     char* item;
@@ -459,16 +438,6 @@ extern "C" void TESFile_dtor(TESFile* self) noexcept;  // 1401c9d00
 extern "C" unsigned char BSSimpleList_ULARGE_INTEGER_IsEmpty(void* a);  // 1401d0e70
 // 1415a743c
 namespace {
-
-struct TagScope_1401ce6f0 {
-    unsigned old;
-    __forceinline explicit TagScope_1401ce6f0(unsigned tag) : old(tls_memContext) {
-        tls_memContext = tag;
-    }
-    __forceinline ~TagScope_1401ce6f0() {
-        tls_memContext = old;
-    }
-};
 
 struct Item {
     char pad[0x4c8];
@@ -700,7 +669,7 @@ bool TESFile::ResolveChildGraph() {
 // sub_1401cc730: TLS-tagged (0x59) list-append of a1 into global list at DAT_14219ded8+0xd60, then optional callback if a1->0x438 & 4.
 void TESFile::AddToDataHandler() {
     SKD_FN(1401cc730);
-    TagScope_1401cc730 tg(&tls_memContext, 0x59);  // src: GUESS (medium)
+    AutoMemContext tg(MC_GAME_SYSTEM);  // src: GUESS (medium)
     Struct_1401cc730_list_head* list_head = (Struct_1401cc730_list_head*)((char*)(*(void**)&g_pTESDataHandler) + 0xd60);  // src: GUESS (medium)
     Struct_1401cc730_list_head* node = list_head;  // src: GUESS (medium)
     if (list_head == 0) goto L4;
@@ -734,14 +703,7 @@ tail:
         TESDataHandler_AddCompiledFile((char*)(*(void**)&g_pTESDataHandler), this);
 }
 
-extern "C" __declspec(thread) unsigned tls_memContext;
 namespace {
-// sets the thread's allocation tag for a scope
-struct AllocTagScope1401cc840 {
-    unsigned int previous;
-    explicit AllocTagScope1401cc840(unsigned int tag) : previous(tls_memContext) { tls_memContext = tag; }
-    ~AllocTagScope1401cc840() { tls_memContext = previous; }
-};
 __forceinline bool FileListContains1401cc840(TESDataHandler* handler, const TESFile* file) {
     for (const Struct_1401cc840_cur* node = (const Struct_1401cc840_cur*)&handler->files; node; node = node->unk08) {
         if (node->unk00 == (const char*)file)
@@ -756,7 +718,7 @@ __forceinline bool FileListContains1401cc840(TESDataHandler* handler, const TESF
 // body: MUDCRAB (unmapped/support/Reference1cc840_1cc840.cpp)
 void TESFile::StartGroup(int flags /* src: GUESS (low) */) {
     SKD_FN(1401cc840);
-    AllocTagScope1401cc840 scope(0x59);
+    AutoMemContext scope(MC_GAME_SYSTEM);
     if (!FileListContains1401cc840((TESDataHandler*)g_pTESDataHandler, this))
         ListInsertAt((char*)&((TESDataHandler*)g_pTESDataHandler)->files, (char*)this, flags, 0, 0);
     if (*(unsigned char*)&this->recordFlags & 4)
@@ -1112,7 +1074,7 @@ BGSTypedItem* TESFile::LoadNamedFormSubrecord() {
 // Runs under alloc tag 0xB.
 void TESFile::DecompressCurrentForm() {
     SKD_FN(1401cee60);
-    TagScope tag(0xB);  // src: GUESS (low) (alloc tag from description)
+    AutoMemContext tag(MC_FILE_ZIP);  // src: GUESS (low) (alloc tag from description)
     if (this->currentform.length && this->currentform.form != g_TESObjectCELL_CreateGroupData_int &&
         (this->currentform.flags & 0x40000) && (unsigned char)TESForm_GetFormTypeFromFormString(this->currentform.form)) {
         Scrap raw(this->currentform.length + 1, 8);  // src: GUESS (medium) (scrap buffer holding the raw body)
@@ -1170,8 +1132,7 @@ void TESFile::DecompressCurrentForm() {
 bool TESFile::OpenTES_1401ca490(const char* folder /* src: GUESS (high) */, const char* name /* src: GUESS (high) */, unsigned mode /* src: GUESS (high) */, bool isForWriting /* src: GUESS (medium) */) {
     SKD_FN(1401ca490);
     if (!folder || !name) return false;
-    const unsigned kFileTag = 8;
-    const MemoryTag tag(kFileTag);
+    const AutoMemContext tag(MC_FILE_SYSTEM);
     TESFile* const self = this;
     const unsigned kRead = 0, kWrite = 1;
     if (isForWriting) mode = kWrite;
@@ -1212,7 +1173,7 @@ bool TESFile::AddMasters(void* list__p) {
     SKD_FN(1401cbfe0);
     TESFile* owner /* src: GUESS (low) */ = this;
     Node* list /* src: GUESS (medium) */ = (Node*)list__p;
-    TagScope_1401cbfe0 scope(0x64);  // src: GUESS (medium) (RAII tag restored on return)
+    AutoMemContext scope(MC_GAME_MASTERFILE);  // src: GUESS (medium) (RAII tag restored on return)
     bool added = false;  // src: GUESS (high) (returned to caller)
     if (list) {
         do {
@@ -1311,11 +1272,11 @@ unsigned TESFile::AdjustFormIDFileIndex(unsigned* id /* src: GUESS (medium) */) 
 void TESFile::DeleteFileList(void* self__p) {
     SKD_FN(1401ce6f0);
     List* self = (List*)self__p;
-    TagScope_1401ce6f0 outer(0x59);
+    AutoMemContext outer(MC_GAME_SYSTEM);
     while (!BSSimpleList_ULARGE_INTEGER_IsEmpty(self)) {
         Item* item = self->head;
         {
-            TagScope_1401ce6f0 inner(0x64);
+            AutoMemContext inner(MC_GAME_MASTERFILE);
             delete item;
         }
         Node_1401ce6f0* nextNode = self->tail;

@@ -1,6 +1,7 @@
 // TESQuest: the methods of the class, one per function of the original (docs/code-layout.md).
 // Layout: types/TESQuest.h
 // Part 3: methods whose helper headers / declarations cannot share a translation unit with TESQuest.cpp.
+#include "mem_context.h"
 #include "scatter_table_erase.h"
 #include "types/BGSDynamicPersistenceManager.h"
 #include "types/Struct_1403d1900.h"
@@ -459,11 +460,6 @@ struct ArrayHeader {
 }
 extern "C" char DAT_1417e16e8[];
 namespace {
-struct TagScope_1403d0220 {
-    unsigned old;
-    TagScope_1403d0220(unsigned t) : old(tls_memContext) { tls_memContext = t; }
-    ~TagScope_1403d0220() { tls_memContext = old; }
-};
 struct ArrFunctor {
     void* vt;
     void* arr;
@@ -964,14 +960,6 @@ extern "C" char* DAT_14219ded8;
 extern "C" char* DAT_1431df268;
 extern "C" char vtbl_1417efb40[];
 namespace {
-struct TagScope_1403d7b90 {
-    unsigned old;
-    __forceinline TagScope_1403d7b90(unsigned v) {
-        old = tls_memContext;
-        tls_memContext = v;
-    }
-    __forceinline ~TagScope_1403d7b90() { tls_memContext = old; }
-};
 
 // BSScrapArray storage: {?, handle/data, count}; header = BSTArrayBase { u32 size }
 // ONE 0x20-byte object (retail [rsp+0x48] store / [rsp+0x60] size header, and [rsp+0x68] / [rbp-0x80]): sub_1403dc4e0
@@ -1292,7 +1280,7 @@ void TESQuest::GetVisibleObjectives(Opaque_1403d0070_arr__p* arr__p, char* targe
 // pointer array {data @+0x208, cap @+0x210, size @+0x218}; returns the slot index (-1 if the array could not grow).
 unsigned TESQuest::AddScene(BGSScene* scene /* src: GUESS (high) */) {
     SKD_FN(1403d0220);
-    TagScope_1403d0220 ts(0x6f);
+    AutoMemContext ts(MC_GAME_QUESTS);
     scene->parentQuest = this;
     clib::BSTArray<void>* sceneArr = (clib::BSTArray<void>*)&this->scenes;  // BSTArray<BGSScene*> scenes (src: GUESS (low))
     ArrFunctor functor;  // src: GUESS (medium)
@@ -2460,13 +2448,11 @@ unsigned char TESQuest::FillAliases(unsigned long long eventRec /* src: GUESS (l
             if (r) {
                 this->ReserveAliasedForms(true);
                 if (this->startEventData) {
-                    unsigned old = tls_memContext;
-                    tls_memContext = 0x5a;
+                    AutoMemContext tag(MC_GAME_MISC);
                     QuestAliasLoadContext* q = (QuestAliasLoadContext*)MemoryManager::Instance().Allocate(0x38, 0, 0);
                     long long res = 0;
                     if (q) res = BGSStoryEvent_ctor_32790(q, this->startEventData);
                     *(long long*)&this->startEventData = res;
-                    tls_memContext = old;
                 }
                 this->AddChange(0x10000000);
                 ClearConditionsCache();
@@ -3006,7 +2992,7 @@ BGSLocation* TESQuest::FindLocForAlias(BGSLocAlias* alias /* src: GUESS (high) *
 
     switch (alias->fillType) {
     case 0: {
-        TagScope_1403d7b90 tag(0x67);
+        AutoMemContext tag(MC_GAME_REF);
         ScrapStore storeA = {0, 0, 0, 0, 0, 0};
         unsigned& hdrA = storeA.size;
         BSTArrayBase_ctor((char*)&hdrA);
@@ -3165,7 +3151,7 @@ BGSLocation* TESQuest::FindLocForAlias(BGSLocAlias* alias /* src: GUESS (high) *
         if (!result) return result;
         if ((result->formFlags >> 5) & 1) return nullptr;
         if (*(unsigned long long*)alias->conditions) {
-            TagScope_1403d7b90 tag(0x67);
+            AutoMemContext tag(MC_GAME_REF);
             Struct_1402dd7d0* mem = (Struct_1402dd7d0*)MemoryManager_Allocate_0b9f0(0xa0);
             Struct_1403d7b90_tmp* tmp = (Struct_1403d7b90_tmp*)(mem ? ((char* (*)(void* p))TESObjectREFR_ctor)(mem) : 0);
             _InterlockedIncrement((volatile long*)&tmp->refCount);

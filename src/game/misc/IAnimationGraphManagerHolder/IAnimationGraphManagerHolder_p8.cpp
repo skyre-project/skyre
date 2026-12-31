@@ -34,12 +34,12 @@ void IAnimationGraphManagerHolder::GetAnimationGraphProjectName(void* arg__p) {
     SKD_FN(140552f10);
     Struct_140552f10_self* self = (Struct_140552f10_self*)this;
     Opaque_140552f10_arg* arg = (Opaque_140552f10_arg*)arg__p;
-    TagScope tag(0x3a);  // src: GUESS (low) -- allocation tag scope for this routine
+    AutoMemContext tag(MC_HAVOK_BEHAVIOR);  // src: GUESS (low) -- allocation tag scope for this routine
     RefP8 ref;  // src: GUESS (medium) -- ref-counted holder filled by vfn 0x10
     Opaque_140552f10_arg* argCopy = arg;  // src: GUESS (medium) -- by-value copy of arg, passed by address below
     if (((char (*)(void*, void*))(((void**)self->unk00))[0x10 / 8])(self, &ref.p) != 0) {
         Struct_140552f10_target* target = (Struct_140552f10_target*)ref.p;  // src: GUESS (medium) -- object resolved through vfn 0x10
-        TagScope tag2(0x3a);  // src: GUESS (low) -- nested allocation tag scope under the lock
+        AutoMemContext tag2(MC_HAVOK_BEHAVIOR);  // src: GUESS (low) -- nested allocation tag scope under the lock
         LockGuard guard(((char*)&target->updateLock));  // src: GUESS (medium) -- lock at +0xa0 guards the cursor
         if (target->activeGraph < target->graphCount) {
             char* elems = (target->graphCapacity < 0) ? (char*)&target->graphs : (char*)target->graphs;  // src: GUESS (low) -- element storage, inline or heap

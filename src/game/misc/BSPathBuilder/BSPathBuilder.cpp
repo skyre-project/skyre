@@ -1,5 +1,6 @@
 // BSPathBuilder: the methods of the class, one per function of the original (docs/code-layout.md).
 // Layout: types/BSPathBuilder.h
+#include "mem_context.h"
 #include "types/Pathing.h"
 #include "types/IPathBuilderTracker.h"
 #include "types/BSPathingDoor.h"
@@ -231,7 +232,6 @@ struct Struct_141208400_v7 {
 static_assert(sizeof(Struct_141208400_v7) == 0x18, "Struct_141208400_v7 layout");
 }
 extern "C" char DAT_141ac2978[];
-extern "C" __declspec(thread) unsigned tls_memContext;
 extern "C" void* DAT_1431eccb8;
 extern "C" unsigned char DAT_1420d4230;
 extern "C" unsigned char DAT_143350a18;
@@ -244,21 +244,6 @@ extern "C" long long IPathBuilderTracker_Message(void* self, long long fmt, ...)
 extern "C" __int64 IPathBuilderTracker_Warning(NullPathBuilderTracker* self, const char* firstVararg, ...);  // 141204480
 extern "C" __int64 IPathBuilderTracker_Error(NullPathBuilderTracker* self, void* fmt, ...);  // 1412044c0
 extern "C" long long IPathBuilderTracker_MessageWithPathingLocation(void* self, long long a2, long long a3, ...);  // 141204500
-namespace {
-struct TagScope {
-    unsigned* slot;
-    unsigned old;
-    __forceinline TagScope(unsigned tag) {
-        unsigned* p = &tls_memContext;
-        slot = p;
-        old = *p;
-        *p = tag;
-    }
-    __forceinline ~TagScope() {
-        *slot = old;
-    }
-};
-}
 struct IAllocatorFunctor;
 struct ScrapArray;
 extern "C" unsigned BSPathingSolution_AddVirtualPathingNode(Struct_141204a20* a1, float* pos, void* a3);  // 1404fae40
@@ -1038,7 +1023,7 @@ BSPathBuilder* BSPathBuilder::Construct(PathingRequest** aspRequest /* name src:
 // sub_141204690: builds high-level and detailed navmesh path between origin and destination
 unsigned int BSPathBuilder::BuildPath_141204690() {
     SKD_FN(141204690);
-    TagScope tag(0x4E);
+    AutoMemContext tag(MC_NM_PATH);
     bool res = false;  // src: GUESS (medium) (result flag returned on every path)
 
     PathingRequest* req = this->request;  // src: GUESS (medium) (PathingRequest* base, kept as char* for byte offsets)

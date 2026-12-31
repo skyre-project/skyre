@@ -1,5 +1,6 @@
 // name: ClearEntriesLocked  // src: GUESS (confidence: low) (takes spin lock at holder+0xC, drops refcounted entry blocks, zeroes counts at +0x24/+0x28/+0x2C, th)
 // sub_1409cd910: TLS-tagged scope guard; releases entry array refs and a thread-owned lock guard.
+#include "mem_context.h"
 #include "types/Struct_1409cd610.h"
 #include <windows.h>
 #include <intrin.h>
@@ -50,7 +51,7 @@ struct TagScope {
 
 extern "C" unsigned int sub_1409cd910(Struct_1409cd610* self /* src: GUESS (low) */) {
     // Per-thread tag slot; saved and restored by TagScope.
-    unsigned* tag /* src: GUESS (medium) */ = (unsigned*)((char*)((void**)__readgsqword(0x58))[g_tls_index] + 0x768);
+    unsigned* tag /* src: GUESS (medium) */ = &tls_memContext;
     TagScope ts /* src: GUESS (medium) */ (tag);
     Struct_1409cd910_guardNode* guardStorage /* src: GUESS (low) */;
     // Takes the spin lock at holder+0xC (BSAutoLock<BSSpinLock>).

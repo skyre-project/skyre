@@ -1,7 +1,8 @@
 // bhkConvexTranslateShape: the methods of the class, one per function of the original (docs/code-layout.md).
 // Layout: types/bhkConvexTranslateShape.h
+#include "mem_context.h"
+#include "mem_context.h"
 #include "types/hkReferencedObject.h"
-#include "tls_block.h"  // ModuleTlsBlock: typing view of the module TLS block
 #include "types/Struct_141090af0.h"
 #include "types/NiObject.h"
 #include "types/MemoryManager.h"
@@ -187,9 +188,9 @@ extern "C" void SpinLock_Acquire(void);  // 141082bf0
 extern "C" void SpinLock_Release(void);  // 141082ca0
 namespace {
 struct TagScope {
-    unsigned int* p;
-    unsigned int old;
-    explicit TagScope(unsigned int* q) : p(q), old(*q) { *p = 0x35; }
+    unsigned* p;
+    unsigned old;
+    explicit TagScope(unsigned* q) : p(q), old(*q) { *p = 0x35; }
     ~TagScope() { *p = old; }
 };
 }
@@ -205,14 +206,13 @@ struct TlsTagSave {
     ~TlsTagSave() { *slot = old; }
 };
 }
-extern "C" __declspec(thread) unsigned tls_memContext;
 // module TLS +0x768
 namespace {
 struct TagScope_1410adb30 {
     int old;
     TagScope_1410adb30() {
         old = tls_memContext;
-        tls_memContext = 0x35;
+        tls_memContext = MC_HAVOK_SHAPE;
     }
     ~TagScope_1410adb30() { tls_memContext = old; }
 };
@@ -234,16 +234,6 @@ struct RefObj_1410adbe0 {
     uint16_t memSizeAndFlags;
     int16_t refCount;
     uint32_t pad0C;
-};
-
-struct TagScope_1410adbe0 {
-    unsigned old;
-    __forceinline TagScope_1410adbe0(unsigned tag /* src: GUESS (medium) */) : old(tls_memContext) {
-        tls_memContext = tag;
-    }
-    __forceinline ~TagScope_1410adbe0() {
-        tls_memContext = old;
-    }
 };
 
 struct ConvexTranslateShape {
@@ -270,18 +260,6 @@ struct ConvexTranslateShape {
 extern "C" long long bhkShape_CopyMembers(bhkShape* self, bhkShape* dest, void* a3);  // 141082e70
 extern "C" char bhkShape_CanShare(bhkShape* self /* src: GUESS (medium) */, float* point /* src: GUESS (low) */);  // 141082ee0
 extern "C" void bhkShape_AdjustRefCount(char* a, char* b);  // 141082f90
-namespace {
-struct TagScope_1410adf30 {
-    unsigned* slot;
-    unsigned old;
-    __forceinline TagScope_1410adf30() {
-        slot = (unsigned*)(*((char**)__readgsqword(0x58) + g_tls_index) + 0x768);
-        old = *slot;
-        *slot = 0x35;
-    }
-    __forceinline ~TagScope_1410adf30() { *slot = old; }
-};
-}
 extern "C" void operator_delete_sized(void* block, unsigned int size) throw(...);  // 1415a743c
 
 // sub_1410ad640  name: bhkConvexTranslateShape::LoadBinary  // src: LE_MAP (by vtable slot, confidence: medium: slot 0x18 of NiObject; 196 of 201 other sourced functions in this slot have the name)
@@ -402,7 +380,7 @@ void** bhkConvexTranslateShape::Destruct(__int64 unused /* src: GUESS (low) */) 
 void* bhkConvexTranslateShape::Clone(void* cloning /* src: GUESS (medium) */) {
     SKD_FN(1410ad930);
     // per-thread tag slot at TEB+0x768; set to 0x35 for the duration of this call
-    unsigned int* tlsTag = (unsigned int*)(*(char**)(__readgsqword(0x58) + (unsigned long long)g_tls_index * 8) + 0x768);  // src: GUESS (medium)
+    unsigned int* tlsTag = &tls_memContext;  // src: GUESS (medium)
     TagScope tag(tlsTag);
     bhkConvexTranslateShape* allocated = (bhkConvexTranslateShape*)MemoryManager::Instance().Allocate(0x28, 0, false);  // src: GUESS (medium)
     bhkConvexTranslateShape* object;  // src: GUESS (medium)
@@ -422,8 +400,7 @@ void* bhkConvexTranslateShape::Clone(void* cloning /* src: GUESS (medium) */) {
 long long bhkConvexTranslateShape::GetOrCreateTranslateRecord(bool* isNull /* src: GUESS (medium) */) {
     SKD_FN(1410ada00);
     // Set the TLS tag for the duration of the call; restored by TlsTagSave's destructor.
-    ModuleTlsBlock* tls = (ModuleTlsBlock*)*(char**)((char*)__readgsqword(0x58) + (u64)g_tls_index * 8);  // src: GUESS (medium)
-    TlsTagSave tag((unsigned*)&tls->memContext, 0x35);
+    TlsTagSave tag(&tls_memContext, 0x35);
 
     u64 serializableBits = (u64)this->serializable;  // src: GUESS (medium)
     *isNull = (serializableBits == 0);
@@ -475,7 +452,7 @@ void bhkConvexTranslateShape::KillCinfo(bool freeSerializable /* src: GUESS (med
 // Reconstructs sub_1410adbe0: allocates an hkpConvexTranslateShape and attaches it to the controller.
 void bhkConvexTranslateShape::InitFromShapeInfo(char* shapeInfo /* src: GUESS (low) */) {
     SKD_FN(1410adbe0);
-    TagScope_1410adbe0 tag(0x35);  // src: GUESS (low)
+    AutoMemContext tag(MC_HAVOK_SHAPE);  // src: GUESS (low)
 
     char* child = ((Struct_1410adbe0_shapeInfo*)shapeInfo)->childShape;  // src: GUESS (medium)
     ConvexTranslateShape* shape = new ConvexTranslateShape(child, *(__m128*)((Struct_1410adbe0_shapeInfo*)shapeInfo)->translation);  // src: GUESS (medium)
@@ -557,7 +534,7 @@ void bhkConvexTranslateShape::UpdateChildRefCount(char acquire /* src: GUESS (hi
             }
         }
     } else {
-        TagScope_1410adf30 tg;
+        AutoMemContext tg(MC_HAVOK_SHAPE);
         Struct_1410ad740_refObj* ref = (Struct_1410ad740_refObj*)this->referencedObject;  // src: GUESS (medium) referenced object
         if (ref) {
             Struct_1410adf30_refInner* refInner = (Struct_1410adf30_refInner*)ref->refInner;  // src: GUESS (medium) nested object at +0x30

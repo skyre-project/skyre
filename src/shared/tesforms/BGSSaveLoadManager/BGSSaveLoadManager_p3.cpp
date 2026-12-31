@@ -1,6 +1,8 @@
 // BGSSaveLoadManager: the methods of the class, one per function of the original (docs/code-layout.md).
 // Layout: types/BGSSaveLoadManager.h
 // Part 3: methods whose helper headers / declarations cannot share a translation unit with BGSSaveLoadManager.cpp.
+#include "mem_context.h"
+#include "mem_context.h"
 #include "types/BSSaveDataSystemUtility.h"
 #include "types/BSTCommonStaticMessageQueue.h"
 #include "ref_release.h"
@@ -284,14 +286,6 @@ extern "C" __declspec(dllimport) int strcat_s(char* dst, unsigned long long n, c
 extern "C" unsigned int DAT_14369a278;
 extern "C" char DAT_1417f5d58[];
 extern "C" char* DAT_141b51d18;
-namespace {
-struct TagScope {
-    unsigned* slot;
-    unsigned old;
-    TagScope(unsigned* s, unsigned v) : slot(s), old(*s) { *s = v; }
-    ~TagScope() { *slot = old; }
-};
-}
 extern "C" __int64 BSTEventSource_BGSSaveLoadManagerEvent_Notify(char* a, void* b);  // 14062f290
 namespace {
 struct TagScope_1406236e0 {
@@ -355,16 +349,6 @@ extern "C" char* SkipIDTagPrefix(char** p);  // 14020d100
 extern "C" __declspec(dllimport) int strcpy_s(char* dst, unsigned long long n, const char* src);
 extern "C" int crt_sprintf_s_18990(char* dst, unsigned long long cap, const char* fmt, ...);  // 140118990
 extern "C" bool BSString_Assign_9ebc0(char* self, const char* src, unsigned int want);  // 14019ebc0
-namespace {
-extern "C" __declspec(thread) unsigned int tls_memContext;
-
-struct TagScope_140624d70 {
-    unsigned int* slot;
-    unsigned int old;
-    TagScope_140624d70(unsigned int v) : slot(&tls_memContext), old(*slot) { *slot = v; }
-    ~TagScope_140624d70() { *slot = old; }
-};
-}
 namespace {
 // Struct_140624ff0_rbx1: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
 struct Struct_140624ff0_rbx1 {
@@ -997,7 +981,7 @@ bool BGSSaveLoadManager::IsAutosaveTimerUp() {
 // sub_140623590: sets TLS tag 0x5B, builds a ".ess" path string into a 260-byte buffer, calls sub_14062a9c0, then sub_1406297f0.
 long long BGSSaveLoadManager::SaveGame(int* saveParams /* src: GUESS (low) */, void* context /* src: GUESS (low) */) {
     SKD_FN(140623590);
-    TagScope tag((unsigned*)((*((char**)__readgsqword(0x58) + g_tls_index)) + 0x768), 0x5B);
+    AutoMemContext tag(MC_GAME_SAVELOAD);
     if (this->isSaveListBuilt)
         this->ClearSaveEntries((clib::BSTArray<void>*)context);
     sub_140632c80((char*)&this->saveListCharacterID, (char*)saveParams);
@@ -1314,7 +1298,7 @@ unsigned int BGSSaveLoadManager::sub_140624d30() {
 bool BGSSaveLoadManager::SetMostRecentSaveGame(char* src /* src: GUESS (medium) */, int value /* src: GUESS (medium) */) {
     SKD_FN(140624d70);
     // TLS tag restored on scope exit
-    TagScope_140624d70 tag(0x5B);  // src: GUESS (low)
+    AutoMemContext tag(MC_GAME_SAVELOAD);  // src: GUESS (low)
     // lastFileFullName is the char[260] at 0x138; decays to the same address
     bool ret = BSString_Assign_9ebc0(this->lastFileFullName, src, 0);  // src: GUESS (low)
     this->mostRecentSaveGameDeviceID = value;
@@ -1650,7 +1634,7 @@ long long BGSSaveLoadManager::ProcessPendingRequests() {
     SKD_FN(140625b90);
     s64 result;
     unsigned oldTlsTag = tls_memContext;  // src: GUESS (medium)
-    tls_memContext = 0x5b;
+    tls_memContext = MC_GAME_SAVELOAD;
     if (TES_bLoadingMenuOpen) {
         g_BGSSaveLoadManager_ProcessPendingRequests_int = 10;
         tls_memContext = oldTlsTag;

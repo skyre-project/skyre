@@ -1,5 +1,6 @@
 // name: WeaponObject::Create  // src: GUESS (confidence: medium) (file comment: allocates and constructs a WeaponObject)
 // Allocates and constructs a WeaponObject under a TLS tag scope; returns it or null.
+#include "mem_context.h"
 #include "types/NiCollisionObject.h"
 #include "types/MemoryManager.h"
 #include "types/NiNode.h"
@@ -28,9 +29,7 @@ struct TagScope {
 
 extern "C" bhkBlendCollisionObject* sub_14107fc30(int kind /* src: GUESS (low) */, long long src /* src: GUESS (low) */, NiNode* owner /* src: GUESS (medium) */, char flag /* src: GUESS (low) */) {
     WeaponObject* result = 0;  // src: GUESS (high)
-    char* tls = (char*)__readgsqword(0x58);  // src: GUESS (medium) (TLS array base)
-    unsigned int tlsIndex = g_tls_index;  // src: GUESS (medium)
-    int* tagField = (int*)(*(char**)(tls + (unsigned long long)tlsIndex * 8) + 0x768);  // src: GUESS (medium)
+    int* tagField = (int*)&tls_memContext;  // src: GUESS (medium)
     TagScope tag(tagField);  // src: GUESS (medium) (RAII guard around the TLS tag field)
     if (owner) {
         NiCollisionObject* ctx = (NiCollisionObject*)owner->FindCollisionObject();  // src: GUESS (low)

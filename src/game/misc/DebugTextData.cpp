@@ -1,5 +1,7 @@
 // DebugTextData: the methods of the class, one per function of the original (docs/code-layout.md).
 // Layout: types/DebugTextData.h
+#include "mem_context.h"
+#include "mem_context.h"
 #include "types/DebugTextData.h"
 #include "types/Struct_141179e80.h"
 #include <windows.h>
@@ -15,8 +17,6 @@ struct Struct_141179e80_self_2 {
 };
 static_assert(sizeof(Struct_141179e80_self_2) == 0x38, "Struct_141179e80_self_2 layout");
 }
-namespace {
-}
 struct BSStr;
 extern "C" bool BSString_Set_0d710(void* self, const char* src, unsigned int reserve);
 extern "C" unsigned int DAT_14369a278;
@@ -27,10 +27,10 @@ struct TagScope {
     unsigned old;  // src: GUESS (medium)
     TagScope() {
         tls = ((char**)__readgsqword(0x58))[g_tls_index];
-        old = *(unsigned*)(tls + 0x768);
-        *(unsigned*)(tls + 0x768) = 6;
+        old = tls_memContext;
+        tls_memContext = MC_DEBUG_SYSTEM;
     }
-    ~TagScope() { *(unsigned*)(tls + 0x768) = old; }
+    ~TagScope() { tls_memContext = old; }
 };
 }
 

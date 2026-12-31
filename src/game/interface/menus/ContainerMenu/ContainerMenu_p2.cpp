@@ -1,6 +1,7 @@
 // ContainerMenu: the methods of the class, one per function of the original (docs/code-layout.md).
 // Layout: types/ContainerMenu.h
 // Part 2: methods whose helper headers / declarations cannot share a translation unit with ContainerMenu.cpp.
+#include "mem_context.h"
 #include "types/GFxMovieView.h"
 #include "types/MagicCaster.h"
 #include "types/AlchemyItem.h"
@@ -173,7 +174,6 @@ struct RefRelease {
 }
 struct VObj;
 struct Provider;
-extern "C" __declspec(thread) unsigned tls_memContext;
 extern "C" void FreeBlockAndNull(void** pp);  // 14010d6a0
 extern "C" unsigned int TESObjectREFR_GetRaceShieldBipedObject(char* a);  // 1402e5ba0
 extern "C" void* GFxValue_ctor_75550(char* self);  // 140575550
@@ -238,20 +238,6 @@ extern "C" uint64_t DAT_1432561b8;
 extern "C" uint64_t DAT_1432561c0;
 extern "C" uint8_t DAT_14325628c;
 namespace {
-
-struct TagScope {
-    unsigned* slot;
-    unsigned old;
-    __forceinline TagScope(unsigned tag) {
-        unsigned* p = &tls_memContext;
-        slot = p;
-        old = *p;
-        *p = tag;
-    }
-    __forceinline ~TagScope() {
-        *slot = old;
-    }
-};
 
 struct GFxVal {
     void* obj;
@@ -902,7 +888,7 @@ void ContainerMenu::Destruct() {
 // ContainerMenu::ProcessMessage (sub_14090ff70)
 __int64 ContainerMenu::ProcessMessage(UIMessage* msg /* src: GUESS (medium) */) {
     SKD_FN(14090ff70);
-    TagScope tag(0x46);
+    AutoMemContext tag(MC_UI_SYSTEM);
     unsigned int res = 0;
 
     switch (msg->type) {
@@ -1283,8 +1269,7 @@ long long ContainerMenu::OpenContainerMenu(int forceFlag /* src: GUESS (low) */)
         return 1;
     }
     {
-        char** tls = (char**)__readgsqword(0x58);  // src: GUESS (medium)
-        unsigned* flagSlot = (unsigned*)(tls[g_tls_index] + 0x768);  // src: GUESS (medium)
+        unsigned* flagSlot = &tls_memContext;  // src: GUESS (medium)
         TlsFlagGuard guard(flagSlot);
         unsigned tmp = 0;  // src: GUESS (medium)
         ContainerMenu_hContainerRef = *TESObjectREFR_GetHandle_f60c0((char*)form, &tmp);

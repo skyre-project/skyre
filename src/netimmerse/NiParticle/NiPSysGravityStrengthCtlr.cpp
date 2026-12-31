@@ -1,8 +1,8 @@
 // NiPSysGravityStrengthCtlr: the methods of the class, one per function of the original (docs/code-layout.md).
 // Layout: types/NiPSysGravityStrengthCtlr.h
+#include "mem_context.h"
 #include "types/NiObjectNET.h"
 #include "types/NiCloningProcess.h"
-#include "tls_block.h"  // ModuleTlsBlock: typing view of the module TLS block
 #include "types/MemoryManager.h"
 #include "types/NiPSysGravityStrengthCtlr.h"
 #include <windows.h>
@@ -68,26 +68,12 @@ extern "C" void operator_delete_sized(void* block, unsigned int size);  // 1415a
 struct MemoryManager;
 struct NiPSysModifierFloatCtlr;
 extern "C" NiPSysModifierFloatCtlr* NiPSysModifierFloatCtlr_ctor(NiPSysModifierFloatCtlr* self);  // 140fc0d30
-extern "C" __declspec(thread) unsigned tls_memContext;
 // module TLS +0x768
-namespace {
-struct TagScope_140fb1150 {
-    unsigned old;  // src: GUESS (medium) (saved previous TLS tag)
-    TagScope_140fb1150(unsigned v) {
-        old = tls_memContext;
-        tls_memContext = v;
-    }
-    ~TagScope_140fb1150() { tls_memContext = old; }
-};
-}
-
 // sub_140fb1020  name: NiPSysGravityStrengthCtlr::CreateClone  // src: FO4_PDB (NiPSysGravityStrengthCtlr::CreateClone, vttail_end sim 0.67)
 // sub_140fb1020: sets TLS tag 0x42 around MM-allocate+construct of a 0x60-byte object, then calls sub_140fc0920(a1, obj, a2). (src: GUESS (low))
 NiPSysGravityStrengthCtlr* NiPSysGravityStrengthCtlr::CreateClone(NiCloningProcess* data /* src: FO4_PDB */ /* src: GUESS (low) */) {
     SKD_FN(140fb1020);
-    unsigned tlsIndex = g_tls_index;  // src: GUESS (medium)
-    ModuleTlsBlock* tlsBase = (ModuleTlsBlock*)*(char**)(__readgsqword(0x58) + (unsigned long long)tlsIndex * 8);  // src: GUESS (medium)
-    unsigned* tlsTag = &tlsBase->memContext;  // src: GUESS (medium)
+    unsigned* tlsTag = &tls_memContext;  // src: GUESS (medium)
     TagScope tagScope(tlsTag);  // src: GUESS (medium)
     NiPSysModifierFloatCtlr* obj = (NiPSysModifierFloatCtlr*)MemoryManager::Instance().Allocate(0x60ULL, 0u, false);  // src: GUESS (medium)
     if (obj) {
@@ -170,7 +156,7 @@ NiPSysGravityStrengthCtlr* NiPSysGravityStrengthCtlr::DeletingDtor(unsigned int 
 // static
 NiPSysGravityStrengthCtlr* NiPSysGravityStrengthCtlr::CreateObject() {
     SKD_FN(140fb1150);
-    TagScope_140fb1150 tagScope(0x42);  // src: GUESS (low) (RAII restore of TLS alloc tag)
+    AutoMemContext tagScope(MC_GB_PARTICLES);  // src: GUESS (low) (RAII restore of TLS alloc tag)
     void** object = (void**)MemoryManager::Instance().Allocate(0x60, 0, false);  // src: GUESS (medium) (allocated block, stored and returned)
     if (object) {
         NiPSysModifierFloatCtlr_ctor((NiPSysModifierFloatCtlr*)object);  // src: GUESS (low)

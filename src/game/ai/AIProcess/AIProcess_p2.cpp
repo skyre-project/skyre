@@ -1,6 +1,7 @@
 // AIProcess: the methods of the class, one per function of the original (docs/code-layout.md).
 // Layout: types/AIProcess.h
 // Part 2: methods whose helper headers / declarations cannot share a translation unit with AIProcess.cpp.
+#include "mem_context.h"
 #include "types/TESObjectREFR.h"
 #include "polymorphic_object.h"
 #include "types/PackageProcedureNodeState.h"
@@ -49,16 +50,7 @@ void BSReadWriteLock_UnlockForRead(void*);
 bool BaseExtraList_HasExtra(void*, int);
 __declspec(dllimport) unsigned long __stdcall GetCurrentThreadId(void);
 }
-extern "C" __declspec(thread) unsigned tls_memContext;
 namespace {
-struct TagScope {
-    unsigned old;
-    TagScope(unsigned v) {
-        old = tls_memContext;
-        tls_memContext = v;
-    }
-    ~TagScope() { tls_memContext = old; }
-};
 struct Visitor {
     void* vtbl;
     Visitor() { vtbl = vtbl_14191f648; }
@@ -417,7 +409,7 @@ __forceinline Verdict CompareIfAnswered(AIProcess* process, TESObjectREFR* guide
 void AIProcess::InitActorAnimPose(Actor* actor) {
     SKD_FN(1406e7fc0);
     if (this->middleHigh && actor && !actor->ShouldBeRagdolled()) {
-        TagScope tag(0x73);  // src: GUESS (high) alloc-tag scope from the 0x73 argument
+        AutoMemContext tag(MC_AI_PROCESS);  // src: GUESS (high) alloc-tag scope from the 0x73 argument
         TESPackage* proc = (TESPackage*)AIProcess_GetRunOncePackage(this);  // src: GUESS (medium) procedure object
         if (!proc) proc = this->currentPackage.package;
         PackageProcedureNodeState* extra = (PackageProcedureNodeState*)AIProcess_GetActorPackage(this);  // src: GUESS (medium) lock target for the visitor

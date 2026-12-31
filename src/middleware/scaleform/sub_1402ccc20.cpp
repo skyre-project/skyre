@@ -1,27 +1,15 @@
 // name: SetHavokWorldCentre  // src: GUESS (confidence: low) (scales a position to Havok units under allocation tag 0x30 and gives it to a global object; GridCellArray::SetCenter calls it)
 // sub_1402ccc20: scale 3D vector to Havok coordinates and pass to singleton listener
 // Opaque_1402ccc20_target: an object the code only passes on; src: SHAPE (class not known)
+#include "mem_context.h"
 #include "global_names.h"  // global names
 struct Opaque_1402ccc20_target;
-extern "C" __declspec(thread) unsigned int tls_memContext;
 extern "C" const float DAT_1417fde5c;
 extern "C" void** DAT_1421a0598;
 extern "C" void sub_141082100(void* obj, float* vec4);
 
-namespace {
-struct TagScope {
-    unsigned int old;
-    __forceinline TagScope(unsigned int tag) : old(tls_memContext) {
-        tls_memContext = tag;
-    }
-    __forceinline ~TagScope() {
-        tls_memContext = old;
-    }
-};
-}
-
 extern "C" void sub_1402ccc20(const float* v) {
-    TagScope scope(0x30);
+    AutoMemContext scope(MC_HAVOK_WORLD);
     Opaque_1402ccc20_target* target = (Opaque_1402ccc20_target*)(*ExteriorCellSingleton_pInstance);
     if (target) {
         float scale = kFloat_0p0142875;

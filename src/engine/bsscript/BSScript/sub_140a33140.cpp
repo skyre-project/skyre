@@ -3,6 +3,7 @@
 // (latent, 3 objects), IsHostile, Preload, Unload.  Each is a 0x58-byte function object allocated under tag 0x19
 // and registered via VM vfunc +0xC0; Cast/RemoteCast are additionally flagged through vfunc +0xD0.  Returns the
 // saved outer tag (retail eax).
+#include "mem_context.h"
 #include "types/NativeFunction3.h"
 #include "types/NativeFunction2.h"
 #include "types/NativeFunction0.h"
@@ -58,7 +59,6 @@ struct Struct_140a33140_NF_v7 {
 static_assert(sizeof(Struct_140a33140_NF_v7) == 0x20, "Struct_140a33140_NF_v7 layout");
 }
 
-extern "C" __declspec(thread) unsigned tls_memContext;
 extern "C" char vtbl_1419a32a0[];  // NativeFunction2<SpellItem,bool,TESObjectREFR*,TESObjectREFR*>
 extern "C" char vtbl_1419a3360[];  // NativeLatentFunction2<SpellItem,void,TESObjectREFR*,TESObjectREFR*>
 extern "C" char vtbl_1419a3420[];  // NativeFunction3<SpellItem,bool,TESObjectREFR*,Actor*,TESObjectREFR*>
@@ -117,14 +117,14 @@ struct NF {
         BSScript_NF_util_NativeFunctionBase_ctor(this, "Cast", "Spell", 0, 2);
         *(const void**)d = vtbl_1419a32a0;
         ((NativeFunction2*)d)->stub = (void*)Papyrus_Spell_Cast;
-        unsigned old = tls_memContext;
-        tls_memContext = 0x14;
-        *(unsigned long long*)((NativeFunction2*)d)->_retType = 5;
-        Struct_140a33140_NF_v11* v6 = (Struct_140a33140_NF_v11*)*(char**)((NativeFunction2*)d)->_descTable;
-        v6->unk08 = *BSScript_TypeTraits_TESObjectREFR_QTypeInfo(v29, (BSScript__IVirtualMachine*)*vm);
-        Struct_140a33140_NF_v7* v7 = (Struct_140a33140_NF_v7*)*(char**)((NativeFunction2*)d)->_descTable;
-        v7->unk18 = *BSScript_TypeTraits_TESObjectREFR_QTypeInfo(v30, (BSScript__IVirtualMachine*)*vm);
-        tls_memContext = old;
+        {
+            AutoMemContext tag(MC_VM_SYSTEM);
+            *(unsigned long long*)((NativeFunction2*)d)->_retType = 5;
+            Struct_140a33140_NF_v11* v6 = (Struct_140a33140_NF_v11*)*(char**)((NativeFunction2*)d)->_descTable;
+            v6->unk08 = *BSScript_TypeTraits_TESObjectREFR_QTypeInfo(v29, (BSScript__IVirtualMachine*)*vm);
+            Struct_140a33140_NF_v7* v7 = (Struct_140a33140_NF_v7*)*(char**)((NativeFunction2*)d)->_descTable;
+            v7->unk18 = *BSScript_TypeTraits_TESObjectREFR_QTypeInfo(v30, (BSScript__IVirtualMachine*)*vm);
+        }
         *(const void**)d = vtbl_1419a3360;
         ((Struct_NF_handleOut*)v30)->unk08 = 0;
         *(unsigned long long*)((NativeFunction2*)d)->_retType = 0;
@@ -135,31 +135,31 @@ struct NF {
         BSScript_NF_util_NativeFunctionBase_ctor(this, "RemoteCast", "Spell", 0, 3);
         *(const void**)d = vtbl_1419a3420;
         *(void**)&((NativeFunction3*)d)->stub = (void*)Papyrus_Spell_RemoteCast;
-        unsigned old = tls_memContext;
-        tls_memContext = 0x14;
-        *(unsigned long long*)((NativeFunction3*)d)->_retType = 5;
-        Struct_140a33140_NF_v11* v11 = (Struct_140a33140_NF_v11*)*(char**)((NativeFunction3*)d)->_descTable;
-        v11->unk08 = *BSScript_TypeTraits_TESObjectREFR_QTypeInfo(v31, (BSScript__IVirtualMachine*)*vm);
-        unsigned long long t;
         {
-            TypeRef r;
-            r.p = 0;
-            char ok = ((char (*)(void*, int, TypeRef*))((const BSScript__IVirtualMachine_vtbl*)(*(void***)*vm))->GetScriptObjectType2)((void*)*vm, 0x3E, &r);  // class: GUESS (confidence: medium) (read, not recorded)
-            if (ok) {
-                if (r.p) {
-                    t = (unsigned long long)r.p;
+            AutoMemContext tag(MC_VM_SYSTEM);
+            *(unsigned long long*)((NativeFunction3*)d)->_retType = 5;
+            Struct_140a33140_NF_v11* v11 = (Struct_140a33140_NF_v11*)*(char**)((NativeFunction3*)d)->_descTable;
+            v11->unk08 = *BSScript_TypeTraits_TESObjectREFR_QTypeInfo(v31, (BSScript__IVirtualMachine*)*vm);
+            unsigned long long t;
+            {
+                TypeRef r;
+                r.p = 0;
+                char ok = ((char (*)(void*, int, TypeRef*))((const BSScript__IVirtualMachine_vtbl*)(*(void***)*vm))->GetScriptObjectType2)((void*)*vm, 0x3E, &r);  // class: GUESS (confidence: medium) (read, not recorded)
+                if (ok) {
+                    if (r.p) {
+                        t = (unsigned long long)r.p;
+                    } else {
+                        t = 1;
+                    }
                 } else {
+                    r.extra = 1;
                     t = 1;
                 }
-            } else {
-                r.extra = 1;
-                t = 1;
             }
+            ((Struct_NF__descTable*)(*(char**)((NativeFunction3*)d)->_descTable))->unk18 = t;
+            Struct_140a33140_NF_v16* v16 = (Struct_140a33140_NF_v16*)*(char**)((NativeFunction3*)d)->_descTable;
+            v16->unk28 = *BSScript_TypeTraits_TESObjectREFR_QTypeInfo(v32, (BSScript__IVirtualMachine*)*vm);
         }
-        ((Struct_NF__descTable*)(*(char**)((NativeFunction3*)d)->_descTable))->unk18 = t;
-        Struct_140a33140_NF_v16* v16 = (Struct_140a33140_NF_v16*)*(char**)((NativeFunction3*)d)->_descTable;
-        v16->unk28 = *BSScript_TypeTraits_TESObjectREFR_QTypeInfo(v32, (BSScript__IVirtualMachine*)*vm);
-        tls_memContext = old;
         *(const void**)d = vtbl_1419a34e0;
         *(unsigned long long*)((NativeFunction3*)d)->_retType = 0;
         ((NativeFunction3*)d)->_isLatent = true;
@@ -169,9 +169,8 @@ struct NF {
         BSScript_NF_util_NativeFunctionBase_ctor(this, name, "Spell", 0, 0);
         *(const void**)d = vt;
         ((NativeFunction0*)d)->stub = fn;
-        unsigned old = tls_memContext;
+        AutoMemContext tag(MC_VM_SYSTEM);
         *(unsigned long long*)((NativeFunction0*)d)->_retType = Var(ret);
-        tls_memContext = old;
     }
 };
 }
@@ -189,7 +188,7 @@ extern "C" unsigned sub_140a33140(unsigned long long* vm /* src: GUESS (high) */
     long long remoteParamSlots[9];
     TagScope outer;
     outer.old = tls_memContext;
-    tls_memContext = 0x19;
+    tls_memContext = MC_VM_GAME;
     NF* f;
     f = new NF(vm, &castReturnSlot, castParamSlots);
     REG(f);

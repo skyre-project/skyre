@@ -23,7 +23,7 @@ struct Cap {
 bool BGSSynchronizedAnimationManager::IsSynchronizedEvent(Actor* src, void* arg__p) {
     SKD_FN(14054ff90);
     Opaque_14054ff90_arg* arg = (Opaque_14054ff90_arg*)arg__p;
-    TagScope tag(0x3a);  // src: GUESS (low)
+    AutoMemContext tag(MC_HAVOK_BEHAVIOR);  // src: GUESS (low)
     bool res = false;  // src: GUESS (medium)
     RefP8 ref;
     if (src != 0) {

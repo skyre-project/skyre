@@ -1,25 +1,17 @@
 // name: Setting_fAnimInterpMinTime_Animation_Init  // src: EXE (the SettingT<INISettingCollection> at 1420c5a80 is the setting "fAnimInterpMinTime:Animation")
 // sub_1400de0e0 -- registry static-initializer thunk: under alloc-tag scope 0x66, getter sub_14019d780() returns
 // a registry object whose vtable slot 1 (+0x8) is called with the descriptor desc_1420c5a80; then atexit(dtor_1417b0910).
+#include "mem_context.h"
 #include <stdlib.h>
 
-extern "C" __declspec(thread) unsigned tls_memContext;
 extern "C" void** SettingT_INISettingCollection_InitCollection(void);  // 14019d780
 extern "C" char desc_1420c5a80[];
 extern "C" void dtor_1417b0910(void);
 
-namespace {
-struct TagScope {
-  unsigned old;
-  TagScope() { old = tls_memContext; tls_memContext = 0x66; }
-  ~TagScope() { tls_memContext = old; }
-};
-}
-
 #pragma optimize("s", on)  // this source file of the original was built for size
 extern "C" void sub_1400de0e0() throw(...) {
   {
-    TagScope s;
+    AutoMemContext s(MC_GAME_SETTINGS);
     void** o = SettingT_INISettingCollection_InitCollection();
     ((void (*)(void**, void*))((void**)*o)[1])(o, desc_1420c5a80);
   }

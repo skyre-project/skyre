@@ -1,5 +1,6 @@
 // BSShadowParabolicLight: the methods of the class, one per function of the original (docs/code-layout.md).
 // Layout: types/BSShadowParabolicLight.h
+#include "mem_context.h"
 #include "types/NiRefObject.h"
 #include "types/BSMultiBoundSphere.h"
 #include "types/NiLight.h"
@@ -272,7 +273,6 @@ extern "C" BSParabolicCullingProcess* BSParabolicCullingProcess_ctor(char* self,
 extern "C" void dtor_14155c550(void* self);
 extern "C" char vtbl_141b4f0f0[];
 extern "C" unsigned int DAT_1434869c0;
-extern "C" __declspec(thread) unsigned tls_memContext;
 namespace {
 
 __forceinline void* mm_alloc(size_t sz) {
@@ -339,9 +339,7 @@ struct ParabolicLight : BaseLight {
     __forceinline ParabolicLight(unsigned char extraMaps /* src: GUESS (medium) */) {
         this->vptr = vtbl_141b4f0f0;
         // save the TLS allocation tag and set it for the shadow-map allocations below
-        unsigned* tlsTagSlot = &tls_memContext;  // src: GUESS (medium)
-        unsigned oldTag = *tlsTagSlot;  // src: GUESS (medium)
-        *tlsTagSlot = 0x1d;
+        AutoMemContext tag(MC_RENDER_SHADOWS);
 
         BSShadowParabolicLight* self = (BSShadowParabolicLight*)this;  // src: GUESS (high)
         ((BSShadowLight*)self)->BSShadowLight::SetShadowMapCount((unsigned int)extraMaps + 1);
@@ -431,7 +429,6 @@ struct ParabolicLight : BaseLight {
             entriesB->unk1D0 = entriesB->unkE0;
         }
 
-        *tlsTagSlot = oldTag;  // restore the caller's TLS tag
     }
 };
 

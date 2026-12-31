@@ -1,4 +1,6 @@
 // name: bhkPackedNiTriStripsShape::AttachReferencedObject  // src: GUESS (confidence: low) (TLS-tagged scope, allocates 0xC0 object, calls vfunc 0x128 SetReferencedObject then RemoveReference,)
+#include "mem_context.h"
+#include "mem_context.h"
 #include "types/hkMemoryRouter.h"
 #include "types/hkReferencedObject.h"
 #include <intrin.h>
@@ -29,19 +31,8 @@ extern "C" unsigned int DAT_14325a844;
 extern "C" void hkReferencedObject_RemoveReference(hkReferencedObject* obj);  // 140aa2770
 extern "C" void* hkPackedNiTriStripsShape_ctor_85ee0(void* a, const void* b);  // 141085ee0
 
-namespace {
-struct TagScope {
-    unsigned int* slot;
-    unsigned int old;
-    TagScope(unsigned int* s, unsigned int v) : slot(s), old(*s) { *s = v; }
-    ~TagScope() { *slot = old; }
-};
-}
-
 extern "C" long long sub_14108c330(bhkPackedNiTriStripsShape* self /* src: GUESS (medium) */, Opaque_14108c330_input* input /* src: GUESS (low) */) {
-    unsigned long long tlsArray = __readgsqword(0x58);  // src: GUESS (high) gs:0x58 = thread TLS pointer
-    char* tlsBlock = *(char**)(tlsArray + (unsigned long long)g_tls_index * 8);  // src: GUESS (medium)
-    TagScope tagGuard((unsigned int*)(tlsBlock + 0x768), 0x35);  // src: GUESS (medium) scoped tag, restored on exit
+    AutoMemContext tagGuard(MC_HAVOK_SHAPE);  // src: GUESS (medium) scoped tag, restored on exit
 
     hkMemoryRouter* tlsObj = (hkMemoryRouter*)TlsGetValue(hkMemoryRouter_s_memoryRouter);  // src: GUESS (medium)
     void** allocator = (void**)tlsObj->heap;  // src: GUESS (medium) vfunc slot 1 allocates

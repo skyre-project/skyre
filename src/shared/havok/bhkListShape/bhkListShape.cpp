@@ -1,11 +1,12 @@
 // bhkListShape: the methods of the class, one per function of the original (docs/code-layout.md).
 // Layout: types/bhkListShape.h
+#include "mem_context.h"
+#include "mem_context.h"
 #include "types/BSGeometry.h"
 #include "types/hkMemoryAllocator.h"
 #include "types/hkpShapeContainer.h"
 #include "types/hkReferencedObject.h"
 #include "types/hkpListShape.h"
-#include "tls_block.h"  // ModuleTlsBlock: typing view of the module TLS block
 #include "types/hkContainerHeapAllocator__Allocator.h"
 #include "types/NiObject.h"
 #include "types/hkpShape.h"
@@ -241,14 +242,6 @@ extern "C" unsigned long long ByteSwapDWordArray(long long buffer, int byteCount
 extern "C" void* ReadHkArrayInt32(NiStream*, void*);  // 1410947f0
 struct ArrData;
 struct NiStream;
-namespace {
-struct TagScope {
-    unsigned* slot;  // src: GUESS (low)
-    unsigned old;  // src: GUESS (low)
-    TagScope(unsigned* s /* src: GUESS (low) */, unsigned v /* src: GUESS (low) */) : slot(s), old(*s) { *s = v; }
-    ~TagScope() { *slot = old; }
-};
-}
 extern "C" void hkArrayUtil_reserve(void*** alloc, ArrData* d, int count, int elemSize);  // 140aa36f0
 extern "C" void hkArrayUtil_reserveMore(void*** alloc, ArrData* d, int elemSize);  // 140aa3780
 extern "C" void* NiStream_GetObjectFromLinkID(NiStream* s);  // 140ee5390
@@ -260,16 +253,7 @@ extern "C" void bhkShape_RegisterStreamables();  // 141082d60
 extern "C" long long SaveHkArrayUInt32(NiStream* self, void* p);  // 141094710
 extern "C" void* bhkShapeCollection_dtor_c9b50(bhkShape* self);  // 1410c9b50
 extern "C" void bhkListShape_BuildChildArrays(bhkRefObject* self, void* node);  // 1410b5490
-extern "C" __declspec(thread) unsigned tls_memContext;
 // module TLS +0x768
-namespace {
-struct TagScope_1410b4c20 {
-    unsigned int* slot;
-    unsigned int old;
-    explicit TagScope_1410b4c20(unsigned int v) : slot(&tls_memContext), old(tls_memContext) { *slot = v; }
-    ~TagScope_1410b4c20() { *slot = old; }
-};
-}
 typedef unsigned long long u64;
 namespace {
 __forceinline void heap_release(void* ptr, unsigned bytes) {
@@ -286,18 +270,6 @@ extern "C" void hkReferencedObject_RemoveReference(RefObj* obj);  // 140aa2770
 extern "C" char* hkpListShape_ctor_3ffa0(char* self, char* shapeArray, int numShapes, int reference);  // 140b3ffa0
 extern "C" void sub_140b40390(char* a, char* b, char* c);
 namespace {
-struct TagScope_1410b4e40 {
-    unsigned* slot;
-    unsigned old;
-    __forceinline TagScope_1410b4e40(unsigned tag) {
-        slot = &tls_memContext;
-        old = *slot;
-        *slot = tag;
-    }
-    __forceinline ~TagScope_1410b4e40() {
-        *slot = old;
-    }
-};
 
 struct ListShape {
     char pad[0x90];
@@ -326,17 +298,6 @@ struct MemoryManager;
 extern "C" bhkRefObject* bhkRefObject_ctor(bhkRefObject* self) throw(...);  // 141082510
 // module TLS +0x768
 namespace {
-
-struct TagScope_1410b49d0 {
-    unsigned* slot;
-    unsigned old;
-    __forceinline TagScope_1410b49d0(unsigned v) {
-        slot = &tls_memContext;
-        old = *slot;
-        *slot = v;
-    }
-    __forceinline ~TagScope_1410b49d0() { *slot = old; }
-};
 
 struct bhkListShapeObj {
     void* vt;
@@ -403,9 +364,9 @@ static_assert(sizeof(Struct_1410b5730_object) == 0x30, "Struct_1410b5730_object 
 }
 namespace {
 struct TagScope_1410b5730 {
-    int* slot;
-    int old;
-    TagScope_1410b5730(int* s, int v) : slot(s), old(*s) { *s = v; }
+    unsigned* slot;
+    unsigned old;
+    TagScope_1410b5730(unsigned* s, unsigned v) : slot(s), old(*s) { *s = v; }
     ~TagScope_1410b5730() { *slot = old; }
 };
 }
@@ -465,9 +426,8 @@ long long bhkListShape::LoadBinary_1410b44e0(NiStream* stream /* src: GUESS (hig
 // sub_1410b4580: rebuild self's pointer array from the stream's source list under a TLS tag, then finalize via sub_141082d50.
 void bhkListShape::LinkObject(NiStream* stream /* src: GUESS (high) */) {
     SKD_FN(1410b4580);
-    unsigned tlsIndex = g_tls_index;  // src: GUESS (low)
-    unsigned* tlsSlot = (unsigned*)(*(char**)(__readgsqword(0x58) + (unsigned long long)tlsIndex * 8) + 0x768);  // src: GUESS (medium)
-    TagScope tagScope(tlsSlot, 0x35);  // src: GUESS (low)
+    unsigned* tlsSlot = &tls_memContext;  // src: GUESS (medium)
+    AutoMemContext tagScope(MC_HAVOK_SHAPE);  // src: GUESS (low)
     char scratch;  // src: GUESS (low)
     Struct_1410b4580_arr* arr = (Struct_1410b4580_arr*)this->CreateCinfo((bool*)&scratch);  // src: GUESS (low)
     int count = NiStream_GetNumberOfLinkIDs(stream);  // src: GUESS (medium)
@@ -655,7 +615,7 @@ void* bhkListShape::ScalarDeletingDtor(long long unused /* src: GUESS (low) */) 
 long long bhkListShape::CreateCinfo(bool* wasNull /* src: GUESS (high) */) {
     SKD_FN(1410b4c20);
     // tag the allocation so the heap attributes it to this subsystem
-    TagScope_1410b4c20 tag(0x35);
+    AutoMemContext tag(MC_HAVOK_SHAPE);
     bhkSerializable* serializable = this->serializable;  // src: GUESS (high)
     *wasNull = (serializable == nullptr);
     if (!serializable) {
@@ -681,8 +641,7 @@ long long bhkListShape::CreateCinfo(bool* wasNull /* src: GUESS (high) */) {
 // vtable +0x20, frees the object through the MemoryManager heap (sub_140cdfc60) and clears this+0x18.
 void bhkListShape::KillCinfo(char freeArrays /* src: GUESS (medium) */) {
     SKD_FN(1410b4d10);
-    unsigned oldTag = tls_memContext;  // src: GUESS (high)
-    tls_memContext = 0x35;
+    AutoMemContext tag(MC_HAVOK_SHAPE);
     if (freeArrays) {
         bhkSerializable* serializable = this->serializable;
         if (serializable) {
@@ -703,14 +662,13 @@ void bhkListShape::KillCinfo(char freeArrays /* src: GUESS (medium) */) {
             this->serializable = nullptr;
         }
     }
-    tls_memContext = oldTag;
 }
 
 // sub_1410b4e40  name: bhkListShape::Init  // src: LE_MAP (by vtable slot, confidence: high: slot 0x2e of bhkSerializable; 6 of 6 other sourced functions in this slot have the name)
 // Constructs a list shape from child shapes, configures child filters, and dispatches it.
 void bhkListShape::Init_1410b4e40(char* ctorArgs /* src: GUESS (low) */) {
     SKD_FN(1410b4e40);
-    TagScope_1410b4e40 scope(0x35);  // src: GUESS (low)
+    AutoMemContext scope(MC_HAVOK_SHAPE);  // src: GUESS (low)
 
     char* children = ((Struct_1410b4e40_ctorArgs*)ctorArgs)->children;  // src: GUESS (medium)
     int64_t count = ((Struct_1410b4e40_ctorArgs*)ctorArgs)->childCount;  // src: GUESS (medium)
@@ -902,10 +860,9 @@ void bhkListShape::AdjustRefCount(char increment__p /* src: GUESS (high) */) {
             } while (remaining);
         }
     } else {
-        ModuleTlsBlock** tlsBlock = (ModuleTlsBlock**)__readgsqword(0x58);  // src: GUESS (medium)
-        int* slot = (int*)&tlsBlock[(g_tls_index)]->memContext;  // src: GUESS (medium)
+        unsigned* slot = &tls_memContext;  // src: GUESS (medium)
         int savedValue = *slot;  // src: GUESS (medium)
-        *slot = 0x35;
+        *slot = MC_HAVOK_SHAPE;
         Struct_1410b55f0_refObj* refObj = (Struct_1410b55f0_refObj*)this->referencedObject;  // src: GUESS (medium)
         int objCount = refObj ? refObj->childCount : 0;  // src: GUESS (medium)
         long long remaining = objCount;  // src: GUESS (medium)
@@ -938,7 +895,7 @@ void bhkListShape::AdjustRefCount(char increment__p /* src: GUESS (high) */) {
 // static
 void* bhkListShape::Create() {
     SKD_FN(1410b49d0);
-    TagScope_1410b49d0 tag(0x35);
+    AutoMemContext tag(MC_HAVOK_SHAPE);
     return new bhkListShapeObj();
 }
 
@@ -1001,16 +958,6 @@ void bhkListShape::BuildChildArrays(Struct_1410b5490* out /* src: GUESS (medium)
 }
 
 namespace {
-struct AllocTag1410b5730 {
-    unsigned old;
-    AllocTag1410b5730(unsigned v) {
-        old = tls_memContext;
-        tls_memContext = v;
-    }
-    ~AllocTag1410b5730() { tls_memContext = old; }
-};
-}
-namespace {
 struct FactoryBlock1410b5730 {
     unsigned char bytes[0x30];
     static __forceinline void* operator new(size_t size) {
@@ -1039,6 +986,6 @@ struct FactoryBlock1410b5730 {
 // body: MUDCRAB (leaves/EhContextCreateDerived5.cpp)
 bhkListShape* bhkListShape::Create_1410b5730() throw(...) {
     SKD_FN(1410b5730);
-    AllocTag1410b5730 tag(0x35);  // thread-local allocation tag
+    AutoMemContext tag(MC_HAVOK_SHAPE);  // thread-local allocation tag
     return (bhkListShape*)new FactoryBlock1410b5730;
 }

@@ -1,5 +1,6 @@
 // ProcessLists: the methods of the class, one per function of the original (docs/code-layout.md).
 // Layout: types/ProcessLists.h
+#include "mem_context.h"
 #include "array_element.h"
 #include "types/GarbageCollector.h"
 #include "types/TESEffectShader.h"
@@ -393,20 +394,6 @@ struct IAllocatorFunctor_140783130 {
     void* allocator;
 };
 namespace {
-
-// Sets the thread-local alloc tag for the scope and restores it on exit.
-struct TagScope_140783130 {
-    unsigned* ptr;
-    unsigned old;
-    __forceinline TagScope_140783130(unsigned tag) {
-        ptr = &tls_memContext;
-        old = *ptr;
-        *ptr = tag;
-    }
-    __forceinline ~TagScope_140783130() {
-        *ptr = old;
-    }
-};
 
 // Holds a refcounted object at p+0x20 and releases it when the scope ends.
 struct RefGuard_140783130 {
@@ -913,17 +900,6 @@ struct SpinLockGuard {
     }
 };
 
-struct TagScope_1407882b0 {
-    unsigned old;  // src: GUESS (medium) previous allocation tag
-    __forceinline TagScope_1407882b0(unsigned tag) {  // src: GUESS (medium) allocation tag for this scope
-        old = tls_memContext;
-        tls_memContext = tag;
-    }
-    __forceinline ~TagScope_1407882b0() {
-        tls_memContext = old;
-    }
-};
-
 struct Arr {
     unsigned* data;  // src: GUESS (medium) element storage
     uint64_t cap;  // src: GUESS (low) capacity field
@@ -949,17 +925,6 @@ struct SpinLockGuard_140788450 {
                 }
             }
         }
-    }
-};
-
-struct TagScope_140788450 {
-    unsigned old;
-    __forceinline TagScope_140788450(unsigned tag) {
-        old = tls_memContext;
-        tls_memContext = tag;
-    }
-    __forceinline ~TagScope_140788450() {
-        tls_memContext = old;
     }
 };
 
@@ -990,17 +955,6 @@ struct LockGuard_140788650 {
                 }
             }
         }
-    }
-};
-
-struct TagScope_140788650 {
-    unsigned old;
-    __forceinline TagScope_140788650(unsigned tag) {
-        old = tls_memContext;
-        tls_memContext = tag;
-    }
-    __forceinline ~TagScope_140788650() {
-        tls_memContext = old;
     }
 };
 
@@ -1614,7 +1568,7 @@ store:
 // sub_140783130: queues or updates actor state entries across handle array
 void ProcessLists::UpdateHighActors_83130(float value /* src: GUESS (low) */, bool force /* src: GUESS (low) */, Opaque_140783130_queue* queue /* src: GUESS (medium) */) {
     SKD_FN(140783130);
-    TagScope_140783130 tag(0x70);
+    AutoMemContext tag(MC_AI_HIGH);
     BGSAIOperationsMeter_NewFrame(BGSAIOperationsMeter_pInstance);
     if (*(unsigned char*)&this->runSchedules) {
         sub_1406f0090();
@@ -2356,7 +2310,7 @@ void ProcessLists::AddUniqueHandleToArray(unsigned* handle /* src: GUESS (medium
         } while (i < n);
     }
     if (idx == 0xFFFFFFFFu) {
-        TagScope_1407882b0 ts(0x73);  // src: GUESS (low) allocation tag for the append
+        AutoMemContext ts(MC_AI_PROCESS);  // src: GUESS (low) allocation tag for the append
         BSTArray_uint_Push(arr, handle);
     }
 }
@@ -2384,7 +2338,7 @@ void ProcessLists::AddHandleUnique(unsigned* val /* src: GUESS (medium) */) {
     }
     if (idx == 0xFFFFFFFFu) {
         // append is done under a temporary TLS alloc tag
-        TagScope_140788450 ts(0x73);  // src: GUESS (medium)
+        AutoMemContext ts(MC_AI_PROCESS);  // src: GUESS (medium)
         BSTArray_uint_Push(arr, val);
     }
 }
@@ -2395,7 +2349,7 @@ void ProcessLists::AddToSyncQueue(void* refSlot__p) {
     SKD_FN(140788650);
     RefObj** refSlot /* src: GUESS (medium) */ = (RefObj**)refSlot__p;
     LockGuard_140788650 lock((unsigned*)&this->packageLocationsQueueLock);  // src: GUESS (high) lock at +0x198
-    TagScope_140788650 tag(0x73);  // src: GUESS (medium) allocator tag
+    AutoMemContext tag(MC_AI_PROCESS);  // src: GUESS (medium) allocator tag
 
     Arr_140788650* arr = (Arr_140788650*)&this->syncPositionQueue;  // src: GUESS (high) array at +0x1B8
     unsigned idx = 0xFFFFFFFF;  // src: GUESS (high) found index, -1 when absent

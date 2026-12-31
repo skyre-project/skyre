@@ -1,5 +1,7 @@
 // TESObjectLAND: the methods of the class, one per function of the original (docs/code-layout.md).
 // Layout: types/TESObjectLAND.h
+#include "mem_context.h"
+#include "mem_context.h"
 #include "types/bhkWorldObject.h"
 #include "types/TESGrass.h"
 #include "types/TESModel.h"
@@ -11,7 +13,6 @@
 #include "types/ShadowSceneNode.h"
 #include "types/BSShaderProperty.h"
 #include "types/BSLightingShaderMaterialLandscape.h"
-#include "tls_block.h"  // ModuleTlsBlock: typing view of the module TLS block
 #include "skd_ints.h"
 #include "types/BSGeometry.h"
 #include "types/bhkWorld.h"
@@ -596,17 +597,6 @@ inline void put(NiNode* quad /* src: GUESS (medium) */, float v) {
 }
 extern "C" char DAT_14219e5f6;
 extern "C" TESFile* TESForm_GetFile(TESForm* form, int n);  // 1401e5ae0
-namespace {
-struct TagScope_1402ad4b0 {
-    unsigned old;
-    __forceinline TagScope_1402ad4b0(unsigned tag) noexcept : old(tls_memContext) {
-        tls_memContext = tag;
-    }
-    __forceinline ~TagScope_1402ad4b0() noexcept {
-        tls_memContext = old;
-    }
-};
-}
 extern "C" void TESObjectLAND_LoadedLandData_Release(void*);  // 1402b4ad0
 extern "C" unsigned int DAT_1417ed6a8;
 extern "C" unsigned int DAT_1417f4248;
@@ -629,9 +619,9 @@ extern "C" ShadowSceneNode* DAT_1420d68b0;
 struct ShadowSceneNode;
 namespace {
 struct TagScope_1402aec40 {
-    unsigned int* slot;
-    unsigned int old;
-    TagScope_1402aec40(unsigned int* s) : slot(s), old(*s) { *s = 0x6C; }
+    unsigned* slot;
+    unsigned old;
+    TagScope_1402aec40(unsigned* s) : slot(s), old(*s) { *s = 0x6C; }
     ~TagScope_1402aec40() { *slot = old; }
 };
 }
@@ -805,15 +795,6 @@ extern "C" void operator_delete_sized(void* block, unsigned int size);  // 1415a
 extern "C" char DAT_141820c00[];
 extern "C" char DAT_141820de0[];
 extern "C" char DAT_141820bc8[];
-namespace {
-struct TagScope_1402b62c0 {
-    unsigned* slot;  // src: GUESS (medium)
-    unsigned old;  // src: GUESS (medium)
-    TagScope_1402b62c0(unsigned* slotPtr /* src: GUESS (medium) */, unsigned newValue /* src: GUESS (medium) */)
-        : slot(slotPtr), old(*slotPtr) { *slotPtr = newValue; }
-    ~TagScope_1402b62c0() { *slot = old; }
-};
-}
 extern "C" void TESObjectLAND_RemoveTextureFromArrays(unsigned char a2, unsigned short a3, void* p);  // 1402b5d50
 extern "C" float TESObjectLAND_GetTextureUsePercent(void* self, unsigned int kind, unsigned int slot);  // 1402ac1d0
 namespace {
@@ -876,7 +857,7 @@ TESForm* TESObjectLAND::CreateDuplicateForm(bool unusedArg /* src: GUESS (high) 
 bool TESObjectLAND::Load(TESFile* mod) {
     SKD_FN(1402a9170);
     unsigned oldTag = tls_memContext;
-    tls_memContext = 0x6C;
+    tls_memContext = MC_GAME_TERRAIN;
 
     if ((unsigned char)mod->GetTESForm() != 0x48) {
         tls_memContext = oldTag;
@@ -1060,7 +1041,7 @@ bool TESObjectLAND::Load(TESFile* mod) {
             this->data.flags = flags;
         } else if (chunkType == 0x4443504D) {  // MPCD
             unsigned oldTag2 = tls_memContext;
-            tls_memContext = 0x39;
+            tls_memContext = MC_HAVOK_MOPP;
             if (hasLandscape) {
                 unsigned moppSize = mod->actualChunkSize;
                 ScrapHeap* heap = MemoryManager::Instance().GetThreadScrapHeap(0);
@@ -1243,7 +1224,7 @@ void TESObjectLAND::SetQuadrantFloat(float v) {
 // sub_1402ad4b0: form state initialization under TLS alloc tag 0x6C
 bool TESObjectLAND::LoadVertices(bool forceInit /* src: GUESS (low) */, char initParam /* src: GUESS (low) */) {
     SKD_FN(1402ad4b0);
-    TagScope_1402ad4b0 scope(0x6C);
+    AutoMemContext scope(MC_GAME_TERRAIN);
     if (TES_bLoadingMenuOpen) {
         forceInit = false;
     }
@@ -1280,7 +1261,7 @@ bool TESObjectLAND::LoadVertices(bool forceInit /* src: GUESS (low) */, char ini
 // sub_1402ae5d0 -- teardown under alloc-tag 0x6c: clear flag 8 at +0x28, run sub_1402aec40(self), release +0x40.
 char TESObjectLAND::UnLoadVertices() {
     SKD_FN(1402ae5d0);
-    TagScope tag(0x6c);
+    AutoMemContext tag(MC_GAME_TERRAIN);
     this->data.flags &= 0xfffffff7u;
     // sub_1402aec40 = TESObjectLAND::ReleaseQueuedAndLoadedData
     this->ReleaseQueuedAndLoadedData();
@@ -1291,12 +1272,6 @@ char TESObjectLAND::UnLoadVertices() {
 
 namespace {
 
-struct MemoryTag {
-    unsigned old;
-    __forceinline explicit MemoryTag(unsigned tag) : old(tls_memContext) { tls_memContext = tag; }
-    __forceinline ~MemoryTag() { tls_memContext = old; }
-};
-const unsigned kLandTag = 0x6C;
 const unsigned kHidden = 1 << 0;
 
 struct Ground {  // LoadedLandData
@@ -1326,7 +1301,7 @@ struct HeightRange {
 
 // The ground of a quarter, in the middle of the cell (its corners are where they have to be from there), and the box around it.
 __forceinline BSTriShape* MakeQuarter(TESObjectLAND* land, int quarter) {
-    const MemoryTag tag(kLandTag);
+    const AutoMemContext tag(MC_GAME_TERRAIN);
     for (unsigned i = 0; i < 4; ++i) {
         BSTriShape* const shape = (BSTriShape*)TESObjectLAND_CreateGeometry(land->loadedData, i);
         refs::Assign(*(NiRefObject**)&GroundOf(land)->shapes[i], (NiRefObject*)shape);
@@ -1400,7 +1375,7 @@ __forceinline void AddToPhysics(TESObjectLAND* land, BSTriShape** shapes) {
 // locals: src: GUESS (confidence: high) (named from their use)
 void TESObjectLAND::Attach3D(char withPhysics /* src: GUESS (medium) */) {
     SKD_FN(1402ae650);
-    const MemoryTag tag(kLandTag);
+    const AutoMemContext tag(MC_GAME_TERRAIN);
     if (!this->parentCell || !TESObjectCELL_Get3D(this->parentCell)) return;
     if (!GroundOf(this)->quarters[0]) {
         bool wasHidden[4] = {false, false, false, false};
@@ -1447,10 +1422,7 @@ void TESObjectLAND::Attach3D(char withPhysics /* src: GUESS (medium) */) {
 // sub_1402aec40: TLS-tagged teardown of this+0x38/0x40 members (releases, vcalls, 4 slot array).
 unsigned int TESObjectLAND::ReleaseQueuedAndLoadedData() {
     SKD_FN(1402aec40);
-    unsigned int tlsIndex = g_tls_index;  // src: GUESS (medium)
-    char* tls = (char*)__readgsqword(0x58);  // src: GUESS (medium)
-    char* tlsBase = ((char**)tls)[(unsigned long long)tlsIndex];  // src: GUESS (medium)
-    TagScope_1402aec40 ts((unsigned int*)(tlsBase + 0x768));
+    TagScope_1402aec40 ts(&tls_memContext);
 
     // queuedTextures: drop our reference and release it when the count hits zero
     QueuedFile* queuedTex = this->queuedTextures;  // src: GUESS (high)
@@ -2189,9 +2161,7 @@ void TESObjectLAND::InitDistantTextureBlending() {
 unsigned char TESObjectLAND::InitLandscape() {
     SKD_FN(1402b3380);
     // Allocation tag 0x6c is held for the whole routine and restored at the end.
-    unsigned* tag = &tls_memContext;
-    unsigned saved = *tag;
-    *tag = 0x6c;
+    AutoMemContext tag(MC_GAME_TERRAIN);
 
     unsigned char result;
     LandTextureLayerData* entries = this->loadedData;  // src: GUESS (medium)
@@ -2293,7 +2263,6 @@ unsigned char TESObjectLAND::InitLandscape() {
     } else {
         result = 0;
     }
-    *tag = saved;
     return result;
 }
 
@@ -2325,8 +2294,7 @@ void TESObjectLAND::GetVertex(int blockIndex /* src: GUESS (medium) */, int cell
 TESObjectLAND* TESObjectLAND::DeletingDtor(unsigned int freeMem /* src: GUESS (medium) */) {
     SKD_FN(1402b62c0);
     {
-        ModuleTlsBlock* base = (ModuleTlsBlock*)((char**)__readgsqword(0x58))[g_tls_index];  // src: GUESS (low)
-        TagScope_1402b62c0 t((unsigned*)&base->memContext, 0x6c);  // src: GUESS (medium)
+        AutoMemContext t(MC_GAME_TERRAIN);  // src: GUESS (medium)
         (*(void**)this) = TESObjectLAND_vftable;
         (*(void**)&static_cast<TESChildCell&>(*this)) = TESObjectLAND_vftable_TESChildCell;
         this->UnLoadVertices();

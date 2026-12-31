@@ -1,5 +1,6 @@
 // ExtraDataList: the methods of the class, one per function of the original (docs/code-layout.md).
 // Layout: types/ExtraDataList.h
+#include "mem_context.h"
 #include "polymorphic_object.h"
 #include "types/NiRefObject.h"
 #include "types/MemoryManager.h"
@@ -260,14 +261,8 @@ struct ExtraActivateRefChildren : MMObj {
     static void* operator new(size_t) { return MMAlloc(0x28); }
 };
 extern "C" char DAT_1417ea718[];
-extern "C" __declspec(thread) unsigned tls_memContext;
 extern "C" char DAT_1417e9fd8[];
 namespace {
-struct TagScope_140173170 {
-    unsigned old;
-    TagScope_140173170() : old(tls_memContext) { tls_memContext = 0x61; }
-    ~TagScope_140173170() { tls_memContext = old; }
-};
 struct LockGuard_140173170 {
     char* p;
     LockGuard_140173170(char* q) : p(q) { BSReadWriteLock_LockForWrite(q); }
@@ -501,7 +496,7 @@ BSExtraData* ExtraDataList::SetAnimationGraphManager(void** initArg /* src: GUES
 // ExtraLinkedRef pair-array (holder type 0x50), under the lock + TLS tag(0x61).
 void ExtraDataList::SetLinkedRef(TESObjectREFR* value /* src: GUESS (medium) */, long long key /* src: GUESS (medium) */) {
     SKD_FN(1401675c0);
-    TagScope tag(0x61);
+    AutoMemContext tag(MC_GAME_EXTRADATA);
     LockGuard lock((char*)&this->_lock);
 
     Struct_1401675c0_pairHolder* pairHolder = (Struct_1401675c0_pairHolder*)((BaseExtraList*)this)->GetExtraByType(0x50);  // src: GUESS (medium)
@@ -579,7 +574,7 @@ void ExtraDataList::SetLinkedRef(TESObjectREFR* value /* src: GUESS (medium) */,
 // set its +4 value to param_3; create holder/record as needed. TLS tag(0x61)+lock self+0x18.
 void ExtraDataList::SetActivateParent(TESObjectREFR* key /* src: GUESS (low) */, float value /* src: GUESS (medium) */, long long unused /* src: GUESS (low) */) {
     SKD_FN(140168780);
-    TagScope tag(0x61);  // src: GUESS (medium)
+    AutoMemContext tag(MC_GAME_EXTRADATA);  // src: GUESS (medium)
     LockGuard lock((char*)&this->_lock);  // src: GUESS (medium)
     if (key == nullptr) return;
 
@@ -619,7 +614,7 @@ void ExtraDataList::SetActivateParent(TESObjectREFR* key /* src: GUESS (low) */,
 // (dead-ref) entries from the list first, with a float-threshold from holder 0x52 on self+0x70.
 void ExtraDataList::AddActivateRefChild(long long* reference /* src: GUESS (medium) */) {
     SKD_FN(140168b30);
-    TagScope tag(0x61);
+    AutoMemContext tag(MC_GAME_EXTRADATA);
     LockGuard lock((char*)&this->_lock);  // src: GUESS (medium) scoped read/write lock on this+0x18
     if (reference == 0) return;
 
@@ -750,7 +745,7 @@ void ExtraDataList::AddActivateRefChild(long long* reference /* src: GUESS (medi
 // (holder 0xa0); create the holder when setting, drop it when no flags remain. tag(0x61)+lock.
 void ExtraDataList::SetExtraFlag(unsigned flags /* src: GUESS (medium) */, char set /* src: GUESS (medium) */) {
     SKD_FN(1401726c0);
-    TagScope tag(0x61);  // src: GUESS (low)
+    AutoMemContext tag(MC_GAME_EXTRADATA);  // src: GUESS (low)
     LockGuard lock((char*)&this->_lock);  // src: GUESS (low)
 
     Struct_1401726c0_holder* holder = (Struct_1401726c0_holder*)((BaseExtraList*)this)->GetExtraByType(0xa0);  // src: GUESS (medium)
@@ -781,7 +776,7 @@ void ExtraDataList::SetExtraFlag(unsigned flags /* src: GUESS (medium) */, char 
 // sub_140173170: TLS-tagged, lock-guarded record add/remove on an object at a1 (+0x18 lock).
 void ExtraDataList::SetEnchantmentData(unsigned long long data /* src: GUESS (medium) */, unsigned short flags /* src: GUESS (low) */, unsigned char flag /* src: GUESS (low) */) {
     SKD_FN(140173170);
-    TagScope_140173170 tag;  // src: GUESS (medium)
+    AutoMemContext tag(MC_GAME_EXTRADATA);  // src: GUESS (medium)
     LockGuard_140173170 g((char*)&this->_lock);  // src: GUESS (medium)
     if (data) {
         ExtraEnchantment* record = (ExtraEnchantment*)((BaseExtraList*)this)->GetExtraByType(0x9B);  // src: GUESS (medium)
@@ -821,7 +816,7 @@ void* ExtraDataList::Add(BSExtraData* arg) {
 // (holder 0x52) embedded-head list, free it, and drop the holder slot if empty.
 void ExtraDataList::RemoveActivateRecord(TESObjectREFR* lookupKey /* src: GUESS (low) */, long long reserved /* src: GUESS (low) */, long long freeCtx /* src: GUESS (low) */) {
     SKD_FN(140168590);
-    TagScope tag(0x61);
+    AutoMemContext tag(MC_GAME_EXTRADATA);
     LockGuard lock((char*)&this->_lock);
 
     Struct_140168590_extra* extra;  // src: GUESS (medium) ExtraActivateRef holder from BaseExtraList::GetExtraByType(this, 0x52)
@@ -870,7 +865,7 @@ void ExtraDataList::RemoveActivateRecord(TESObjectREFR* lookupKey /* src: GUESS 
 void ExtraDataList::SetWaterLightRef(long long item /* src: GUESS (low) */, char add /* src: GUESS (high) */) {
     SKD_FN(14016d000);
     Opaque_14016d000_self* self /* src: GUESS (high) */ = (Opaque_14016d000_self*)this;
-    TagScope tag(0x61);
+    AutoMemContext tag(MC_GAME_EXTRADATA);
     LockGuard lock((char*)((Struct_14016d000_self*)self)->_lock);
 
     Struct_14016d000_holder* holder = (Struct_14016d000_holder*)((BSExtraData * (*)(void*, int)) BaseExtraList_GetExtraByType)(self, 0x80);  // src: GUESS (medium)
@@ -945,7 +940,7 @@ void ExtraDataList::SetWaterLightRef(long long item /* src: GUESS (low) */, char
 // the holder when param_2==0 (under a nested lock). create holder (ctor sub_140186c10) if absent.
 void ExtraDataList::SetExtraSayTopicInfoOnceADayExtra(long long value /* src: GUESS (medium) */) {
     SKD_FN(14016dbb0);
-    TagScope tag(0x61);
+    AutoMemContext tag(MC_GAME_EXTRADATA);
     char* lock = (char*)&this->_lock;  // src: GUESS (medium) -- lock at +0x18
     LockGuard guard(lock);  // src: GUESS (medium) -- RAII over lock
 
@@ -982,7 +977,7 @@ void ExtraDataList::SetExtraSayTopicInfoOnceADayExtra(long long value /* src: GU
 void ExtraDataList::SetRegionList(TESRegionList* apList /* name src: FO4_PDB */) {
     SKD_FN(14016f3f0);
     BaseExtraList* self /* src: GUESS (high) */ = (BaseExtraList*)this;  // src: GUESS (confidence: low) (read off the code: regionList -> TESRegionList)
-    TagScope tag(0x61);  // src: GUESS (low)
+    AutoMemContext tag(MC_GAME_EXTRADATA);  // src: GUESS (low)
     LockGuard lock((char*)&((ExtraDataList*)self)->_lock);  // src: GUESS (low)
 
     // holder 4 slot; 0 if no ExtraRegionList holder exists yet
@@ -1117,7 +1112,7 @@ void* ExtraDataList::GetLeveledItemBase() {
 void ExtraDataList::AddActivateParent(TESObjectREFR* parentHandle /* src: GUESS (low) */) {
     SKD_FN(1401682c0);
     Opaque_1401682c0_self* self = (Opaque_1401682c0_self*)this;
-    TagScope tag(0x61);
+    AutoMemContext tag(MC_GAME_EXTRADATA);
     LockGuard lock((char*)((Struct_1401682c0_self*)self)->_lock);
 
     if (parentHandle != nullptr) {
@@ -1162,7 +1157,7 @@ void ExtraDataList::AddActivateParent(TESObjectREFR* parentHandle /* src: GUESS 
 void ExtraDataList::SetLightShadowDepthBias(char flag /* src: GUESS (high) */) {
     SKD_FN(14016c9f0);
     Opaque_14016c9f0_self* self = (Opaque_14016c9f0_self*)this;
-    TagScope tag(0x61);
+    AutoMemContext tag(MC_GAME_EXTRADATA);
     LockGuard lock((char*)((Struct_14016c9f0_self*)self)->_lock);
 
     // Remove the holder when the flag is default and all light values are default.
@@ -1203,7 +1198,7 @@ void ExtraDataList::SetLightShadowDepthBias(char flag /* src: GUESS (high) */) {
 void ExtraDataList::AddGroupConstraint(unsigned id /* src: GUESS (low) */, unsigned* subId /* src: GUESS (low) */, long long handleA /* src: GUESS (low) */, long long handleB /* src: GUESS (low) */, unsigned* vecA /* src: GUESS (medium) */, unsigned* vecB /* src: GUESS (medium) */, unsigned extraA /* src: GUESS (low) */, unsigned extraB /* src: GUESS (low) */) {
     SKD_FN(140174800);
     Opaque_140174800_self* self = (Opaque_140174800_self*)this;
-    TagScope tag(0x61);
+    AutoMemContext tag(MC_GAME_EXTRADATA);
     LockGuard lock((char*)((Struct_140174800_self*)self)->_lock);
 
     Struct_140174800_record* record = (Struct_140174800_record*)((BSExtraData * (*)(void*, unsigned long long)) BaseExtraList_GetExtraByType)(self, 0xae);  // src: GUESS (medium)

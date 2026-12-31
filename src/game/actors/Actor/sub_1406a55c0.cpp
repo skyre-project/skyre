@@ -27,7 +27,7 @@ extern "C" char* BSPathingLocation_GetCell(void*);  // 1411b7070
 extern "C" TESWorldSpace* PathingCell_GetWorldSpace(PathingCell*);  // 1404e0270
 extern "C" char ActorMover_SetGoal_8fd60(ActorMover*, void*, TESObjectCELL*, TESWorldSpace*, float, void*);  // 14078fd60
 extern "C" void sub_1406a55c0(Actor* self /* src: GUESS (low) */, void* container /* src: GUESS (low) */, float scale /* src: GUESS (low) */, Opaque_1406a55c0_value* value /* src: GUESS (low) */) {
-    TagScope tag(0x4e);
+    AutoMemContext tag(MC_NM_PATH);
     // known name: Actor::AddAvoidanceSphere
     AIProcess_AddAvoidNodesForActor(self->currentProcess, self, &value);
     Struct_1406a55c0_slot* slot = (Struct_1406a55c0_slot*)BSPathingLocation_GetCell(container);  // src: GUESS (medium)

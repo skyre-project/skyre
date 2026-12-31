@@ -10,7 +10,7 @@ extern "C" bool LoadedReferenceMap_AddReference(void*, TESObjectREFR*);  // 1402
 extern "C" LoadedReferenceMap* BGSLoadedReferenceCollection_GetMapForFormType(void*, int);  // 1402967b0
 extern "C" void* TESObjectREFR_GetTeleport(TESObjectREFR*);  // 140301090
 extern "C" void sub_140296650(BGSLoadedReferenceCollection* self, TESObjectREFR* obj) {
-    TagScope tagScope(0x59);  // src: GUESS (medium) (RAII alloc tag scope)
+    AutoMemContext tagScope(MC_GAME_SYSTEM);  // src: GUESS (medium) (RAII alloc tag scope)
     unsigned char baseType = ((TESBoundObject*)obj->data.objectReference)->formType;  // src: GUESS (medium) (type byte at +0x1a of base form)
     if (TESContainer_ContainerCanHoldType(baseType)) LoadedReferenceMap_AddReference(&self->items, obj);
     LoadedReferenceMap* map = BGSLoadedReferenceCollection_GetMapForFormType(self, baseType);

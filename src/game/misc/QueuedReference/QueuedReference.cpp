@@ -1,5 +1,6 @@
 // QueuedReference: the methods of the class, one per function of the original (docs/code-layout.md).
 // Layout: types/QueuedReference.h
+#include "mem_context.h"
 #include "types/BSHandleRefObject.h"
 #include "types/TESObjectCELL.h"
 #include "types/TESObject.h"
@@ -325,7 +326,6 @@ extern "C" char TES_CanAttach3D(long long, long long*);  // 1401a5c50
 extern "C" NiNode* TESObjectREFR_Get3D2(long long*);  // 1402ebce0
 extern "C" void NiPointer_NiAVObject_assign(long long*, long long);  // 14019b940
 extern "C" long long DAT_1432303b8;
-extern "C" __declspec(thread) unsigned tls_memContext;
 extern "C" unsigned char TESObjectREFR_GetVisibleDistant(char* a);  // 1402e49c0
 namespace {
 struct RefGuard_1401938b0 {
@@ -341,16 +341,6 @@ struct RefGuard_1401938b0 {
     }
 };
 
-struct TagScope_1401938b0 {
-    unsigned old;
-    __forceinline TagScope_1401938b0(unsigned tag /* src: GUESS (high) */) {
-        old = tls_memContext;
-        tls_memContext = tag;
-    }
-    __forceinline ~TagScope_1401938b0() {
-        tls_memContext = old;
-    }
-};
 }
 extern "C" __declspec(thread) unsigned tls_textureReadLevel;
 extern "C" void TESModel_QueueChildData(long long*, QueuedReference*, unsigned);  // 1401eb580
@@ -500,7 +490,7 @@ void QueuedReference::AttachDistant3D(BSFadeNode* target /* src: GUESS (high) */
             TESObjectREFR_SetHasTemp3D((long long)resolvedRef, 1);
         } else {
             // off-thread: build AttachDistant3DTask and enqueue it
-            TagScope allocTag(0x59);  // src: GUESS (low)
+            AutoMemContext allocTag(MC_GAME_SYSTEM);  // src: GUESS (low)
             Struct_140193380_newTask* newTask = (Struct_140193380_newTask*)MMAlloc(0x28);  // src: GUESS (medium)
             if (newTask != 0) {
                 ((long long*)newTask)[0] = (long long)vtbl_1417eeea8;
@@ -599,7 +589,7 @@ unsigned long long QueuedReference::BackgroundClone(Opaque_140193770_arg2* arg2 
     SKD_FN(140193770);
     u64 result /* src: GUESS (medium) */ = 0;
     unsigned tagv /* src: GUESS (medium) */ = this->context;
-    TagScope ts /* src: GUESS (low) */ (tagv);
+    AutoMemContext ts((MEM_CONTEXT)tagv);
 
     unsigned handle[2] /* src: GUESS (medium) */;
     handle[0] = this->refHandle;
@@ -643,7 +633,7 @@ void QueuedReference::DoRequestHandles_1401938b0() {
     ref.p = out;
     TESObjectREFR* obj = (TESObjectREFR*)out;  // src: GUESS (medium) (resolved object, same pointer as out)
     if (obj) {
-        TagScope_1401938b0 tag(this->context);
+        AutoMemContext tag((MEM_CONTEXT)(this->context));
         if (TESObjectREFR_GetVisibleDistant((char*)obj) && !obj->Get3D2()) {
             this->UseDistant3D();
         }
@@ -675,7 +665,7 @@ void QueuedReference::DoRequestHandles_1401938b0() {
 void QueuedReference::QueueModels(Opaque_1401939e0_unusedArg2* unusedArg2 /* src: GUESS (low) */, Opaque_1401939e0_unusedArg3* unusedArg3 /* src: GUESS (low) */, Opaque_1401939e0_resolveCtx* resolveCtx /* src: GUESS (low) */) {
     SKD_FN(1401939e0);
     unsigned tagValue = this->context;  // src: GUESS (medium)
-    TagScope tagScope(tagValue);  // src: GUESS (medium)
+    AutoMemContext tagScope((MEM_CONTEXT)tagValue);  // src: GUESS (medium)
 
     unsigned resolvedHandle[2];  // src: GUESS (medium)
     resolvedHandle[0] = this->refHandle;
@@ -878,7 +868,7 @@ void QueuedReference::DoOnCollectionFinished(Opaque_140194180_arg2* arg2 /* src:
 // via vfunc[200] and mark it applied; then release the DB handle, scrap array and collection.
 void QueuedReference::QueueAnimationData(long long* owner /* src: GUESS (medium) */, char applyNow /* src: GUESS (medium) */) {
     SKD_FN(1401944d0);
-    TagScope ts(0x3a);
+    AutoMemContext ts(MC_HAVOK_BEHAVIOR);
     if (*owner == 0)
         return;
 
@@ -1027,7 +1017,7 @@ void QueuedReference::QueueAnimationData(long long* owner /* src: GUESS (medium)
 // handle inside the pass output, and tear the pass down.
 void QueuedReference::CreateAnimationGraph(long long* refHolder /* src: GUESS (low) */) {
     SKD_FN(140194880);
-    TagScope ts(0x3a);  // src: GUESS (low) RAII alloc-tag scope
+    AutoMemContext ts(MC_HAVOK_BEHAVIOR);  // src: GUESS (low) RAII alloc-tag scope
 
     if (*refHolder != 0 && IAnimationGraphManagerHolder_HasAnimationGraphManager(*refHolder + 0x38) == 0) {
         unsigned long long len;  // src: GUESS (medium) length of the base name string

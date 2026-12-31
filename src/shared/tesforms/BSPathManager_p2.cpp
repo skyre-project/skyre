@@ -1,6 +1,7 @@
 // BSPathManager: the methods of the class, one per function of the original (docs/code-layout.md).
 // Layout: types/BSPathManager.h
 // Part 2: methods whose helper headers / declarations cannot share a translation unit with BSPathManager.cpp.
+#include "mem_context.h"
 #include "types/BSPathManager.h"
 #include "types/Struct_1411f2e50.h"
 #include "types/BSWin32TaskletManager.h"
@@ -31,25 +32,12 @@ extern "C" void ReleaseRefCountedArrayEntries_f7590(void* p);  // 1411f7590
 extern "C" void ClearRefEntryArray(void* p);  // 1411f7740
 extern "C" void BSTArray_dtor_f7630(void* p);  // 1411f7630
 extern "C" char DAT_141ac1130[];
-namespace {
-extern "C" __declspec(thread) unsigned tls_memContext;  // module TLS +0x768
-
-struct TagScope11f3000 {
-    unsigned saved;
-    TagScope11f3000(unsigned v) {
-        saved = tls_memContext;
-        tls_memContext = v;
-    }
-    ~TagScope11f3000() { tls_memContext = saved; }
-};
-}
-
 // sub_1411f3000  name: BSPathManager::Release  // src: FO4_PDB (?Release@BSPathManager@@QEAAXXZ, best candidate within its source file (tools: small pool), confidence: low: score 7.4, 4.1 above the next one)
 // sub_1411f3000: TLS-tagged (0x4E) init of a 0x768-byte object and a 0x10E0-byte member block; clears *a1 and restores tag.
 __int64 BSPathManager::Release() {
     SKD_FN(1411f3000);
     Struct_1411f2e50* objHandle /* src: GUESS (low) */ = (Struct_1411f2e50*)this;
-    TagScope11f3000 tagScope(0x4E);  // restores the TLS tag on return (src: GUESS (low))
+    AutoMemContext tagScope(MC_NM_PATH);  // restores the TLS tag on return (src: GUESS (low))
     char* ownerObj = (char*)objHandle->impl;  // src: GUESS (medium)
     BSWin32TaskletManager* taggedObj = (BSWin32TaskletManager*)((void* (*)(unsigned))BSTaskletManager_QInstance)(0x768);  // src: GUESS (high)
     BSTaskletManager_CloseTaskGroup(taggedObj, ownerObj);

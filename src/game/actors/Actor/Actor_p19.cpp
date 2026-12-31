@@ -681,7 +681,7 @@ void Actor::BuildRequest(void* a__p, void* b, TESForm* form /* src: GUESS (mediu
     TESObjectREFR* self = this;
     Struct_1406a6490_a* a = (Struct_1406a6490_a*)a__p;
     Opaque_1406a6490_d* d = (Opaque_1406a6490_d*)d__p;
-    TagScope tag(0x4e);
+    AutoMemContext tag(MC_NM_PATH);
     TESObjectCELL* cell = 0;  // src: GUESS (medium) [retyped cell -> TESObjectCELL: GUESS (confidence: medium), read off the code]
     TESForm* worldOrRef = 0;  // src: GUESS (medium)
     if (form == 0) {

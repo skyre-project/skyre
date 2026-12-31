@@ -1,5 +1,6 @@
 // name: SkyrimScript::FragmentSystem::GetOrCreateSceneFragments  // src: GUESS (confidence: medium) (form id lookup, creates the record if missing; users load the scene form's begin, end and phase fragments)
 // Reconstructed sub_1409b5d90: TLS-tagged lookup/alloc of a 0x78-byte refcounted object, swap into *a3, then sub_1409b6e70.
+#include "mem_context.h"
 #include "types/Struct_1409b5d90.h"
 #include "types/MemoryManager.h"
 #include <windows.h>
@@ -48,7 +49,7 @@ extern "C" long long sub_1409b5d90(Struct_1409b5d90_self* self /* src: GUESS (hi
     result = BSTHashMap_Lookup_b7a00((char*)&self->table, &key, (void**)out);
     if (!(char)result || !out->fragments) {
         // Save the TLS slot value and set it to 0x18 while the object is built.
-        tlsSlot = (unsigned int*)(*(char**)(__readgsqword(0x58) + (unsigned long long)g_tls_index * 8) + 0x768);
+        tlsSlot = &tls_memContext;
         savedTls = *tlsSlot;
         *tlsSlot = 0x18;
         Struct_1409b5d90* alloc = (Struct_1409b5d90*)MemoryManager::Instance().Allocate(0x78, 0, 0);  // src: GUESS (low)

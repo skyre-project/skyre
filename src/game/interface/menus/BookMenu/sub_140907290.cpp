@@ -1,5 +1,6 @@
 // name: BookMenu::OpenBookMenu  // src: LE_MAP (?OpenBookMenu@BookMenu@@SAXABV?$BSStringT@D$0PPPPPPPP@VDynamicMemoryManagementPol@@@@PBVExtraDataList@@PAVTESObjectREFR@@PAVTESObjectBOOK@@VNiPoint3@@VNiMatrix3@@M_N@Z, matched within its source file (tools: small pool), confidence: high: second source: both programs; CommonLib: BookMenu::OpenMenu_Impl)
 // sub_140907290: updates global scene/location state, refcounted handle, and transform parameters
+#include "mem_context.h"
 #include "types/TESObjectREFR.h"
 #include "types/NiRefObject.h"
 #include "types/BSSysInfoSystemUtility.h"
@@ -36,7 +37,6 @@ struct Matrix3x4 {
 };
 }
 
-extern "C" __declspec(thread) unsigned tls_memContext;
 
 extern "C" bool BSString_Set_0d710(void* self, const char* src, unsigned int reserve);  // 14010d710
 extern "C" ExtraTextDisplayData* ExtraDataList_GetTextData(void* self);  // 140162e90
@@ -66,15 +66,6 @@ extern "C" float DAT_143255c78;
 extern "C" ::Matrix3x4 DAT_143255c80;
 
 namespace {
-struct TagScope {
-    unsigned old;
-    __forceinline TagScope(unsigned tag) : old(tls_memContext) {
-        tls_memContext = tag;
-    }
-    __forceinline ~TagScope() {
-        tls_memContext = old;
-    }
-};
 
 // Drops one reference on the object at p; frees via vtable slot 1 when the count hits zero.
 __forceinline void ReleaseRef(char* p) {
@@ -96,7 +87,7 @@ struct PtrGuard {
 }
 
 extern "C" void sub_140907290(const char** name /* src: GUESS (low) */, BaseExtraList* extraList /* src: GUESS (low) */, TESForm* form /* src: GUESS (medium) */, char* textPtr /* src: GUESS (low) */, const float* offsets /* src: GUESS (low) */, const ::Matrix3x4* transform /* src: GUESS (low) */, float scale /* src: GUESS (low) */, bool useDefaults /* src: GUESS (low) */) {
-    TagScope tag(0x46);  // src: GUESS (low)
+    AutoMemContext tag(MC_UI_SYSTEM);  // src: GUESS (low)
 
     int sceneType = Localization_ResolveLanguageId(BSSysInfoSystemUtility_QInstance());  // src: GUESS (low)
     if (!form || form->formID != 0xFE02E81Cu || (g_BookMenu_OpenBookMenu_flag = true, sceneType != 4)) {

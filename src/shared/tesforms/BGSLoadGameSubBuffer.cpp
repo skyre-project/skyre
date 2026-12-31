@@ -1,5 +1,6 @@
 // BGSLoadGameSubBuffer: the methods of the class, one per function of the original (docs/code-layout.md).
 // Layout: types/BGSLoadGameSubBuffer.h
+#include "mem_context.h"
 #include "types/BGSLoadGameSubBuffer.h"
 #include "types/TESObjectREFR.h"
 #include "types/TESForm.h"
@@ -118,16 +119,6 @@ extern "C" void crt_memcpy_s_0c240(void*, long long, void*, long long);  // 1401
 extern "C" void BGSLoadGameBuffer_SetBuffer(BGSLoadGameBuffer*, void*, int, int);  // 1406379f0
 // 1406379f0
 namespace {
-struct TagScope {
-    unsigned saved;
-    TagScope() {
-        saved = tls_memContext;
-        tls_memContext = 0x5b;
-    }
-    ~TagScope() { tls_memContext = saved; }
-};
-}
-namespace {
 // Struct_140638800_src: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
 struct Struct_140638800_src {
     unsigned char _pad_0[0x8];
@@ -141,18 +132,6 @@ struct Struct_140638800_src {
 static_assert(sizeof(Struct_140638800_src) == 0x28, "Struct_140638800_src layout");
 }
 // 1406143f0
-namespace {
-struct TagScope_140638800 {
-    unsigned old;
-    __forceinline TagScope_140638800(unsigned tag) : old(tls_memContext) {
-        tls_memContext = tag;
-    }
-    __forceinline ~TagScope_140638800() {
-        tls_memContext = old;
-    }
-};
-}
-
 // sub_140638130  name: BGSLoadGameSubBuffer::LoadAnimation  // src: LE_MAP (?LoadAnimation@BGSLoadGameSubBuffer@@QAEXPAVTESForm@@@Z, matched within its source file (tools: small pool), confidence: high: second source: the FO4 pair found the same way)
 // Queues havok data for a form reference; logs an error if the form is not a reference.
 void BGSLoadGameSubBuffer::LoadAnimation(TESForm* form /* src: GUESS (high) */) {
@@ -327,7 +306,7 @@ unsigned long long BGSLoadGameSubBuffer::LoadGame(BGSLoadGameBuffer* stream /* s
 void BGSLoadGameSubBuffer::CreateLoadFormData(BGSLoadFormBuffer* recordPtr /* src: GUESS (medium) */, TESObjectREFR* refr /* src: GUESS (medium) */) {
     SKD_FN(140638680);
     void** srcSlot /* src: GUESS (medium) */ = (void**)this;
-    TagScope guard;  // src: GUESS (medium)
+    AutoMemContext guard(MC_GAME_SAVELOAD);  // src: GUESS (medium)
     unsigned char* src = (unsigned char*)*srcSlot;  // src: GUESS (medium)
     recordPtr->form = refr;
     recordPtr->version = *src;
@@ -343,11 +322,9 @@ void BGSLoadGameSubBuffer::CreateLoadFormData(BGSLoadFormBuffer* recordPtr /* sr
     (void)len;
     if (hdrOut[0] != 0) {
         len = hdrOut[0];
-        unsigned savedTag = tls_memContext;  // src: GUESS (high)
-        tls_memContext = 0x5b;
+        AutoMemContext tag(MC_GAME_SAVELOAD);
         heap = MemoryManager::Instance().GetThreadScrapHeap(0);
         buf = heap->Allocate(payloadSize, 8);
-        tls_memContext = savedTag;
     }
     struct {
         void* p;
@@ -368,7 +345,7 @@ void BGSLoadGameSubBuffer::CopyBuffer(void* src__p) {
     SKD_FN(140638800);
     Struct_1406385f0* out /* src: GUESS (medium) */ = (Struct_1406385f0*)this;
     const Struct_140638800_src* src /* src: GUESS (medium) */ = (const Struct_140638800_src*)src__p;
-    TagScope_140638800 tag(0x5B);  // src: GUESS (low) RAII alloc-tag restore
+    AutoMemContext tag(MC_GAME_SAVELOAD);  // src: GUESS (low) RAII alloc-tag restore
     unsigned len = src->length;  // src: GUESS (medium) payload length at +0x14
     if (len) {
         unsigned hdrLen = GetVariableSizedValueSize(len);  // src: GUESS (medium) header size for len

@@ -1,6 +1,7 @@
 // BSXAudio2DataSrc: the methods of the class, one per function of the original (docs/code-layout.md).
 // Layout: types/BSXAudio2DataSrc.h
 // Part 2: methods whose helper headers / declarations cannot share a translation unit with BSXAudio2DataSrc.cpp.
+#include "mem_context.h"
 #include "types/BSResource__AsyncStream.h"
 #include "types/BSXAudio2DataSrc.h"
 #include "types/MemoryManager.h"
@@ -81,7 +82,7 @@ struct TagScope {
 // sub_140cdbb60: TLS-tagged table probe; on match, recompute bucket size, reallocate via MM, invoke vtbl+0x38.
 bool BSXAudio2DataSrc::DoStartAsyncOpen(unsigned* arFileID /* name src: FO4_PDB */) {
     SKD_FN(140cdbb60);
-    unsigned* tlsTag = (unsigned*)(*(char**)((char*)__readgsqword(0x58) + (unsigned long long)g_tls_index * 8) + 0x768);  // src: GUESS (medium) (per-thread tag slot)
+    unsigned* tlsTag = &tls_memContext;  // src: GUESS (medium) (per-thread tag slot)
     TagScope tag(tlsTag);  // src: GUESS (low) (RAII restore of tag slot)
     bool result = false;  // src: GUESS (medium) (return value, true on success)
     unsigned probeKey[4];  // src: GUESS (low) (temp key built for comparison)

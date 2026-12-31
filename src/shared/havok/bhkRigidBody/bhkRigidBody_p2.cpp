@@ -1,6 +1,7 @@
 // bhkRigidBody: the methods of the class, one per function of the original (docs/code-layout.md).
 // Layout: types/bhkRigidBody.h
 // Part 2: methods whose helper headers / declarations cannot share a translation unit with bhkRigidBody.cpp.
+#include "mem_context.h"
 #include "types/hkpWorldObject.h"
 #include "types/bhkRigidBodyCinfo.h"
 #include "types/hkpEntity.h"
@@ -180,14 +181,6 @@ extern "C" void bhkWorldObject_CopyMembers(bhkSerializable* self, char* clone, c
 extern "C" const float DAT_141b5be28;
 // module TLS +0x768
 namespace {
-struct TagScope_141056e80 {
-    unsigned old;
-    TagScope_141056e80() {
-        old = tls_memContext;
-        tls_memContext = 0x33;
-    }
-    ~TagScope_141056e80() { tls_memContext = old; }
-};
 __forceinline bool bit(unsigned v, int n) { return ((unsigned char)(v >> n) & 1) != 0; }
 }
 struct MemoryManager;
@@ -200,15 +193,6 @@ extern "C" float bhkRigidBody_GetInverseMass(char* self);  // 140b4f4b0
 extern "C" float bhkRigidBody_GethkMaxLinearVelocity(bhkRefObject* self);  // 14105ca70
 extern "C" float bhkRigidBody_GetMaxAngularVelocity(bhkRefObject* self);  // 14105ca20
 namespace {
-struct TagScope_141057090 {
-    unsigned old;
-    __forceinline TagScope_141057090(unsigned tag) : old(tls_memContext) {
-        tls_memContext = tag;
-    }
-    __forceinline ~TagScope_141057090() {
-        tls_memContext = old;
-    }
-};
 
 struct StateObj : bhkRigidBodyCinfo {
     static void* operator new(size_t sz) {
@@ -251,13 +235,6 @@ extern "C" float DAT_141895364;
 extern "C" char* hkpRigidBody_ctor(void* mem, void* src);  // 140b4c880
 extern "C" void hkpRigidBody_setMotionType(void* obj, int mode, int a, int b);  // 140b4d3f0
 extern "C" void hkReferencedObject_RemoveReference(void* obj);  // 140aa2770
-namespace {
-struct TagScope_1410572a0 {
-    unsigned saved;
-    TagScope_1410572a0() : saved(tls_memContext) { tls_memContext = 0x33; }
-    ~TagScope_1410572a0() { tls_memContext = saved; }
-};
-}
 extern "C" char DAT_1420bce08[];
 extern "C" unsigned DAT_14369a278;
 namespace {
@@ -274,16 +251,6 @@ extern "C" void bhkWorld_LockForWrite(void*);  // 14104fce0
 extern "C" void bhkWorld_UnlockForWrite(void*) throw(...);  // 14104fd00
 extern "C" void hkpEntity_Activate(void*);  // 140b4aff0
 namespace {
-struct TagScope_141058d70 {
-    unsigned* p;  // src: GUESS (medium)
-    unsigned old;  // src: GUESS (medium)
-    TagScope_141058d70(unsigned v) {
-        p = &tls_memContext;
-        old = *p;
-        *p = v;
-    }
-    ~TagScope_141058d70() { *p = old; }
-};
 struct OwnerGuard {
     char* o;  // src: GUESS (medium)
     int flag;  // src: GUESS (low)
@@ -313,7 +280,7 @@ struct Guard {
 NiObject* bhkRigidBody::CreateClone(void* ctx__p /* src: GUESS (medium) (NiCloningProcess*) */) {
     SKD_FN(141056e80);
     NiCloningProcess* ctx = (NiCloningProcess*)ctx__p;
-    TagScope_141056e80 tag;
+    AutoMemContext tag(MC_HAVOK_RIGIDBODY);
     bhkRigidBody* mem = (bhkRigidBody*)MemoryManager::Instance().Allocate(0x40, 0, false);  // src: GUESS (medium) (0x40-byte allocation result)
     unsigned childIdx = 0;  // src: GUESS (high) (loop index over this->constraints children)
     Struct_141056e80_clone* clone;  // src: GUESS (high) (cloned node returned to caller)
@@ -369,7 +336,7 @@ NiObject* bhkRigidBody::CreateClone(void* ctx__p /* src: GUESS (medium) (NiCloni
 // sub_141057090: lazy 0x110-byte state allocation and initialization
 long long bhkRigidBody::CreateCinfo(bool* wasNull /* src: GUESS (high) */) {
     SKD_FN(141057090);
-    TagScope_141057090 tag(0x33);
+    AutoMemContext tag(MC_HAVOK_RIGIDBODY);
 
     // Serializable state is created only once; the caller learns whether this call created it.
     bhkSerializable* existing = this->serializable;
@@ -415,7 +382,7 @@ long long bhkRigidBody::CreateCinfo(bool* wasNull /* src: GUESS (high) */) {
 // calls the owner's vslot 0x188 with stateRecord.
 long long bhkRigidBody::Init(char* stateRecord /* src: GUESS (medium) */) {
     SKD_FN(1410572a0);
-    TagScope_1410572a0 tag;
+    AutoMemContext tag(MC_HAVOK_RIGIDBODY);
     int savedMode = 8;  // src: GUESS (medium) (initial 8 = no mode override)
     bhkRigidBodyCinfo* cinfo = (bhkRigidBodyCinfo*)stateRecord;
     float tuning = cinfo->hk.allowedPenetrationDepth;  // src: GUESS (low)
@@ -506,8 +473,7 @@ long long bhkRigidBody::Init(char* stateRecord /* src: GUESS (medium) */) {
 // sub_141058180: TLS-tagged scope; if a2, release buffer of *(a1+0x18) via vtable and heap-free it.
 void bhkRigidBody::KillCinfo(char releaseBuffer /* src: GUESS (medium) */) {
     SKD_FN(141058180);
-    unsigned threadSlot = g_tls_index;  // src: GUESS (low)
-    int* tlsTag = (int*)(((char**)__readgsqword(0x58))[threadSlot] + 0x768);  // src: GUESS (low)
+    int* tlsTag = (int*)&tls_memContext;  // src: GUESS (low)
     TagScope_141058180 tagScope(tlsTag);  // src: GUESS (medium)  // restores the TLS tag on scope exit
     if (releaseBuffer) {
         bhkRigidBodyCinfo* obj = (bhkRigidBodyCinfo*)this->serializable;  // src: GUESS (low)
@@ -594,7 +560,7 @@ void* bhkRigidBody::GetCenterOfMassWorld(void* outCenterOfMassWorld__p) {
 // call sub_140b4aff0(obj); obj->+0x150 vfunc[0x80](arg) with sub_14104fce0/sub_14104fd00(owner->+0x430) when set.
 void bhkRigidBody::SetLinearVelocity(void* arg /* src: GUESS (low) */) {
     SKD_FN(141058d70);
-    TagScope_141058d70 scope(0x30);  // src: GUESS (medium)
+    AutoMemContext scope(MC_HAVOK_WORLD);  // src: GUESS (medium)
     hkpEntity* inner = (hkpEntity*)((char*)this->referencedObject);  // src: GUESS (medium) -- hkRefPtr target, kept as byte pointer for +0x150 offset
     if (inner) {
         // owner comes from bhkRigidBody vtbl slot 0x28 (GetWorld2 in header); the guard brackets the Activate call
@@ -609,7 +575,7 @@ void bhkRigidBody::SetLinearVelocity(void* arg /* src: GUESS (low) */) {
 // if it has a +0x430 handle, refresh sub_140b4aff0(obj) and forward arg to obj->+0x150 vfunc[0x11].
 void bhkRigidBody::SetAngularVelocity(void* arg /* src: GUESS (low) */) {
     SKD_FN(141058e40);
-    TagScope tag(0x30);  // src: GUESS (low)
+    AutoMemContext tag(MC_HAVOK_WORLD);  // src: GUESS (low)
     hkpRigidBody* obj = ((hkpRigidBody*)this->referencedObject);  // src: GUESS (medium)
     if (obj) {
         // owner is fetched via the vtable slot at +0x140 (slot 0x28); lock guard scopes the calls below

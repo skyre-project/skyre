@@ -1,5 +1,6 @@
 // name: hkBallSocketChainCinfo::CloneData  // src: LE_MAP (by vtable slot, confidence: high: slot 0x1 of hkConstraintCinfo; the LE vtable of the class has the same number of slots and this function there; 3 of 3 other sourced functions in this slot have the name)
 // sub_1410b62d0: copy and scale 32-byte elements into a2 and call sub_1410910a0
+#include "mem_context.h"
 #include "types/hkBallSocketChainCinfo.h"
 #include "types/hkMemoryAllocator.h"
 #include <windows.h>
@@ -54,7 +55,6 @@ struct Struct_1410b62d0_a2 {
 static_assert(sizeof(Struct_1410b62d0_a2) == 0x40, "Struct_1410b62d0_a2 layout");
 }
 
-extern "C" __declspec(thread) unsigned tls_memContext;
 extern "C" DWORD DAT_14325a844;
 extern "C" void* DAT_1420bce08;
 extern "C" float DAT_141b5be28;
@@ -72,16 +72,6 @@ extern "C" void hkArrayUtil_reserve(void*** alloc, ArrData* d, int count, int el
 extern "C" void hkConstraintCinfo_CloneData(char* a1, char* a2, char* a3);  // 1410910a0
 
 namespace {
-struct TagScope {
-    unsigned old;
-    __forceinline TagScope(unsigned tag) {
-        old = tls_memContext;
-        tls_memContext = tag;
-    }
-    __forceinline ~TagScope() {
-        tls_memContext = old;
-    }
-};
 
 struct Obj50 {
     char pad[0x50];
@@ -105,7 +95,7 @@ struct Obj50 {
 
 // locals: src: GUESS (confidence: low) (named from their use)
 extern "C" void sub_1410b62d0(hkBallSocketChainCinfo* cinfoIn /* src: GUESS (low) */, Struct_1410b62d0_a2* dataOut /* src: GUESS (low) */, Struct_1410b62d0_a3* cloneOpts /* src: GUESS (low) */) {
-    TagScope scope(0x32);
+    AutoMemContext scope(MC_HAVOK_CONSTRAINT);
     Struct_1410b62d0_a2* src = (Struct_1410b62d0_a2*)cinfoIn->unk08;
     if (!dataOut) {
         dataOut = (Struct_1410b62d0_a2*)(new Obj50());

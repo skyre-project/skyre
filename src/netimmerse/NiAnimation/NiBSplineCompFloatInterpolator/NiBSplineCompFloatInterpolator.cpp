@@ -1,5 +1,6 @@
 // NiBSplineCompFloatInterpolator: the methods of the class, one per function of the original (docs/code-layout.md).
 // Layout: types/NiBSplineCompFloatInterpolator.h
+#include "mem_context.h"
 #include "types/NiCloningProcess.h"
 #include "types/MemoryManager.h"
 #include "types/NiBSplineFloatInterpolator.h"
@@ -14,21 +15,10 @@
 #include "skd_ints.h"
 #include <intrin.h>
 #include "global_names.h"  // global names
-extern "C" __declspec(thread) unsigned tls_memContext;
 extern "C" char vtbl_141a57da0[];
 extern "C" unsigned int NiBSplineFloatInterpolator_CopyMembers(char* self, char* pkDest, char* kCloning);  // 140f7a420
 extern "C" NiBSplineFloatInterpolator* NiBSplineFloatInterpolator_ctor_7a6c0(void* self, void* pkData, int kFloatCPHandle, void* pkBasisData);  // 140f7a6c0
 namespace {
-// Saves the allocation tag and restores it on scope exit.
-struct TagScope {
-    unsigned old;
-    __forceinline TagScope(unsigned tag) : old(tls_memContext) {
-        tls_memContext = tag;
-    }
-    __forceinline ~TagScope() {
-        tls_memContext = old;
-    }
-};
 
 // 0x40-byte interpolator layout; matches NiBSplineCompFloatInterpolator through offset 0x3C.
 struct Interpolator40 {
@@ -55,21 +45,13 @@ extern "C" char DAT_141a57da0[];
 extern "C" void NiBSplineData_GetCompactedValueDegree3(void*, float, void*, int, void*, int, float, float);  // 140f77460
 extern "C" void operator_delete_sized(void* block, unsigned int size);  // 1415a743c
 struct MemoryManager;
-namespace {
-struct TagScope_140f78e50 {
-    unsigned old;
-    explicit TagScope_140f78e50(unsigned v) : old(tls_memContext) { tls_memContext = v; }
-    ~TagScope_140f78e50() { tls_memContext = old; }
-};
-}
-
 // sub_140f78bd0  name: NiBSplineCompFloatInterpolator::CreateClone  // src: COMMONLIB (slot 0x17 of vtbl_141a57da0 (RTTI NiBSplineCompFloatInterpolator) = NiObject::CreateClone in include/RE/N/NiObject.h)
 // NiBSplineCompFloatInterpolator::CreateClone
 NiObject* NiBSplineCompFloatInterpolator::CreateClone(void* kCloning /* name src: FO4_PDB */) {
     SKD_FN(140f78bd0);
     NiCloningProcess* cloningProcess = (NiCloningProcess*)kCloning;
     NiBSplineCompFloatInterpolator* self = this;
-    TagScope scope(0x3F);  // src: GUESS (medium)
+    AutoMemContext scope(MC_GB_ANIMATION);  // src: GUESS (medium)
     Interpolator40* clone = new Interpolator40();  // src: GUESS (medium)
     NiBSplineFloatInterpolator_CopyMembers((char*)self, (char*)clone, (char*)cloningProcess);
     clone->f38 = *(uint32_t*)&self->compactOffset;
@@ -191,7 +173,7 @@ NiBSplineCompFloatInterpolator* NiBSplineCompFloatInterpolator::DeletingDtor(uns
 // static
 NiBSplineCompFloatInterpolator* NiBSplineCompFloatInterpolator::CreateObject() {
     SKD_FN(140f78e50);
-    TagScope_140f78e50 tag(0x3F);
+    AutoMemContext tag(MC_GB_ANIMATION);
     NiBSplineCompFloatInterpolator* p = (NiBSplineCompFloatInterpolator*)MemoryManager::Instance().Allocate(0x40, 0, false);  // src: GUESS (medium)
     if (p) {
         ((void (*)(NiBSplineFloatInterpolator* p, void*, unsigned b, void*, unsigned long long d))NiBSplineFloatInterpolator_ctor_7a6c0)(p, 0, 0xFFFF, 0, 0xFFFFFFFFFFFFFFFEULL);

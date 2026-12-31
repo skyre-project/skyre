@@ -1,5 +1,6 @@
 // BSSystemUtility: the methods of the class, one per function of the original (docs/code-layout.md).
 // Layout: types/BSSystemUtility.h
+#include "mem_context.h"
 #include "types/BSSystemUtility.h"
 #include "mem_tag_ref_rwlock_havok_alloc.h"
 #include "types/BSDiscBootSystemUtility.h"
@@ -198,7 +199,7 @@ long long BSSystemUtility::Destroy_141599310() {
 __int64 BSSystemUtility::Initialize(const char* name /* src: GUESS (medium) */, __int64 extra3 /* src: GUESS (low) */, unsigned int flags /* src: GUESS (low) */, unsigned char mode /* src: GUESS (low) */, unsigned char flag /* src: GUESS (low) */, __int64 ctx7 /* src: GUESS (low) */, __int64 ctx8 /* src: GUESS (low) */) {
     SKD_FN(141599110);
     BSWin32SystemUtility* objectAddr /* src: GUESS (low) */ = (BSWin32SystemUtility*)this;
-    TagScope_141599110 tag((unsigned int*)((char*)((char**)__readgsqword(0x58))[g_tls_index] + 0x768));
+    TagScope_141599110 tag(&tls_memContext);
     Struct_141599110_self* self = (Struct_141599110_self*)objectAddr;
     void* obj;
     BSSysInfoSystemUtility_Destroy(BSSysInfoSystemUtility_QInstance(0x768));

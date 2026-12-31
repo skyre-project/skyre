@@ -1,3 +1,4 @@
+#include "mem_context.h"
 #include "types/TESModel.h"
 #include "polymorphic_object.h"
 #include "types/BSScript__IObjectHandlePolicy.h"
@@ -997,17 +998,8 @@ void BSTHashMap_Insert_e73b0(void* map, void* key, void* item, void* out);
 void BSReadWriteLock_LockForWrite(void* lock);
 void BSReadWriteLock_UnlockForWrite(void* lock);
 }
-extern "C" __declspec(thread) unsigned tls_memContext;
 extern "C" __declspec(thread) unsigned char tls_constructingObject;
 namespace {
-struct TagScope {
-    unsigned saved;
-    explicit TagScope(unsigned v) {
-        saved = tls_memContext;
-        tls_memContext = v;
-    }
-    ~TagScope() { tls_memContext = saved; }
-};
 struct LockGuard {
     void* lock;
     explicit LockGuard(void* l) : lock(l) { BSReadWriteLock_LockForWrite(lock); }
@@ -1016,13 +1008,6 @@ struct LockGuard {
 }
 extern "C" BGSSaveLoadGame* DAT_143223e18;  // class: BGSSaveLoadGame (te: EVID1: alloc 0x348 + ctor 0x140615280 stored here; COMMONLIB BGSSaveLoadGame::GetSingleton, sizeof 0x348)
 extern "C" char BGSSaveLoadGame_AddChange(char* self, int* a2, unsigned flags, char force);  // 140616ce0
-namespace {
-struct TagScope_1401e5b30 {
-    unsigned old;
-    TagScope_1401e5b30(unsigned t) : old(tls_memContext) { tls_memContext = t; }
-    ~TagScope_1401e5b30() { tls_memContext = old; }
-};
-}
 extern "C" int crt_sprintf_s_18990(char* dst, unsigned long long cap, const char* fmt, ...);  // 140118990
 extern "C" char DAT_142078218[];
 extern "C" {
@@ -1045,14 +1030,6 @@ void BSMemStorage_dtor(void* storage);  // ~BSMemStorage
 }
 // retail module TLS +0x768
 namespace {
-struct TagScope_1401e6640 {
-    unsigned saved;
-    explicit TagScope_1401e6640(unsigned v) {
-        saved = tls_memContext;
-        tls_memContext = v;
-    }
-    ~TagScope_1401e6640() { tls_memContext = saved; }
-};
 struct RefPtr {  // intrusive ref (count at +8, virtual deleting dtor slot 0)
     char* p;
     RefPtr() : p(0) {}
@@ -1556,7 +1533,7 @@ long long* TESForm::Construct() {
     SKD_FN(1401e3020);
     ((long long*)this)[0] = (long long)vtbl_1417f9f80;
     this->sourceFiles.array = nullptr;
-    TagScope outer(0x65);
+    AutoMemContext outer(MC_GAME_FORMS);
 
     if (g_TESForm_int == 0)
         TESForm::InitializeFormDataStructures();
@@ -1588,7 +1565,7 @@ long long* TESForm::Construct() {
         this->formID = TESDataHandler_GetNextID(g_pTESDataHandler);
         TESFile* owner = (TESFile*)((Struct_1401e3020_DAT_14219ded8*)g_pTESDataHandler)->activeFile;
         if (owner != nullptr) {
-            TagScope inner(0x65);
+            AutoMemContext inner(MC_GAME_FORMS);
             long long r = (long long)TESFile_GetThreadSafeParent(owner);
             if (r == 0)
                 r = (long long)owner;
@@ -1615,7 +1592,7 @@ long long* TESForm::Construct() {
         skipStore:;
         }
         if (this->formID <= 0x7ff) {
-            TagScope scope3(0x65);
+            AutoMemContext scope3(MC_GAME_FORMS);
             if ((int)this->formID != 0x800) {
                 if (((this->formFlags >> 0xe) & 1) == 0) {
                     long long formIdOut = 0;  // src: GUESS (medium)
@@ -1703,7 +1680,7 @@ void TESForm::LoadGame(BGSLoadFormBuffer* buf /* src: GUESS (high) */) {
 // is removed (sub_1401e2300).
 void* TESForm::SetFile(TESFile* apFile /* name src: FO4_PDB */) {
     SKD_FN(1401e5b30);
-    TagScope_1401e5b30 tag(0x65);  // src: GUESS (low) -- allocation tag scope for the source-file list
+    AutoMemContext tag(MC_GAME_FORMS);  // src: GUESS (low) -- allocation tag scope for the source-file list
     TESFile* result;  // src: GUESS (medium) -- value returned to the caller
     if (apFile) {
         TESFile* last = TESFile_GetThreadSafeParent(apFile);  // src: GUESS (medium) -- last file of the override chain
@@ -1757,7 +1734,7 @@ int TESForm::GetFormDetailedString(char* buf /* src: GUESS (high) */, unsigned i
 // DataFileHandleReaderWriter pair (sub_14148a0c0) and free the buffer.
 void TESForm::LoadVMData(TESFile* form) {
     SKD_FN(1401e6640);
-    TagScope_1401e6640 tag(0x18);
+    AutoMemContext tag(MC_VM_BINDING);
     if (form->currentform.formVersion > 0x11) {
         RefPtr owner;
         Struct_1401e6640_o* o = ((Struct_1401e6640_DAT_1421a36e0*)GameVM_pInstance)->virtualMachine;  // src: GUESS (low)
@@ -1806,7 +1783,7 @@ void TESForm::LoadVMData(TESFile* form) {
 // if the Altered bit (0x2) differs between the two, the form's vtbl slot 0x120/8 is invoked first.
 void TESForm::CopyComponent(BaseFormComponent* rhs) {
     SKD_FN(1401e6930);
-    TagScope7 tag(0x65);
+    AutoMemContext tag(MC_GAME_FORMS);
     TESForm* src = (TESForm*)__RTDynamicCast(rhs, 0, BaseFormComponent_TypeDescriptor, TESForm_TypeDescriptor, 0);  // src: GUESS (medium)
     if (src) {
         uint32_t flags = this->formFlags;  // src: GUESS (medium)

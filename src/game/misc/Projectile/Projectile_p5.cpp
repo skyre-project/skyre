@@ -1,6 +1,7 @@
 // Projectile: the methods of the class, one per function of the original (docs/code-layout.md).
 // Layout: types/Projectile.h
 // Part 5: methods whose helper headers / declarations cannot share a translation unit with Projectile.cpp.
+#include "mem_context.h"
 #include "types/hkMemoryAllocator.h"
 #include "types/TESObjectLIGH.h"
 #include "types/BSHandleRefObject.h"
@@ -298,14 +299,6 @@ extern "C" float DAT_14207b340;
 extern "C" float DAT_14207b358;
 extern "C" float DAT_14207b370;
 namespace {
-struct TagScope_1407ffec0 {
-    unsigned old;
-    TagScope_1407ffec0(unsigned v) {
-        old = tls_memContext;
-        tls_memContext = v;
-    }
-    ~TagScope_1407ffec0() { tls_memContext = old; }
-};
 struct Box4 {
     int v;
     Box4(int x) : v(x) {}
@@ -576,16 +569,6 @@ extern "C" Ctx* ActorCause_ctor(Ctx* self, char* ref);  // 140441cb0
 extern "C" char* GrenadeProjectile_ctor_eb640(GrenadeProjectile* self, void* launchData);  // 1407eb640
 // 140cde250
 namespace {
-
-struct TagScope_1407f9ae0 {
-    unsigned old;
-    __forceinline TagScope_1407f9ae0(unsigned tag) : old(tls_memContext) {
-        tls_memContext = tag;
-    }
-    __forceinline ~TagScope_1407f9ae0() {
-        tls_memContext = old;
-    }
-};
 
 struct LaunchData {
     void* vftable;
@@ -1201,7 +1184,7 @@ void Projectile::Move(const float* from /* src: GUESS (high) */, const float* to
 // (+0x54..) into the node (vfunc 0x380) and its transform from sub_140edf900.
 void Projectile::AimProjectile() {
     SKD_FN(1407ffec0);
-    TagScope_1407ffec0 tag(0x6d);  // src: GUESS (high) RAII alloc-tag guard for the scope
+    AutoMemContext tag(MC_GAME_PROJECTILE);  // src: GUESS (high) RAII alloc-tag guard for the scope
     unsigned fl = this->flags;  // src: GUESS (high) flags word at +0x1d4
     if ((fl & 4) == 0 || (fl & 8) != 0 || ((Struct_1407ffec0_DAT_1431a5720*)VATS_pInstance)->mode == 4 || (fl & 0x20000) != 0) {
         typedef char*(__fastcall * Fn)(void*);
@@ -1549,7 +1532,7 @@ GrenadeProjectile* Projectile::SpawnProjectileInInventory(void* projectileBase__
     SKD_FN(1407f9ae0);
     Struct_1407f9ae0_projectileBase* projectileBase /* src: GUESS (medium) */ = (Struct_1407f9ae0_projectileBase*)projectileBase__p;
     Opaque_1407f9ae0_weaponSource* weaponSource /* src: GUESS (medium) */ = (Opaque_1407f9ae0_weaponSource*)weaponSource__p;  // src: GUESS (confidence: low) (read off the code: shooter -> TESObjectREFR)
-    TagScope_1407f9ae0 tag(0x6D);  // src: GUESS (low)
+    AutoMemContext tag(MC_GAME_PROJECTILE);  // src: GUESS (low)
     Ctx* cause = nullptr;  // src: GUESS (medium)
     GrenadeProjectile* proj = nullptr;  // src: GUESS (medium)
 

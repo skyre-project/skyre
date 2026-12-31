@@ -1,4 +1,5 @@
 // name: NiStringPalette::AllocateEntry  // src: GUESS (confidence: low) (0x20-byte allocation, constructor call, vtable store, zeroed fields; caller is NiStringPalette::Crea)
+#include "mem_context.h"
 #include "types/NiObject.h"
 #include "types/NiStringPalette.h"
 #include "types/MemoryManager.h"
@@ -26,7 +27,7 @@ struct TagScope {
 
 // NiStringPalette-style object factory: TLS-tagged alloc (0x20 bytes) + ctor + vtable init.
 extern "C" NiStringPalette* sub_140f88660() {
-    int* slot = (int*)((char*)*((void**)__readgsqword(0x58) + g_tls_index) + 0x768);  // src: GUESS (low) (TLS slot holding the alloc tag)
+    int* slot = (int*)&tls_memContext;  // src: GUESS (low) (TLS slot holding the alloc tag)
     TagScope tagScope(slot);  // src: GUESS (low) (RAII tag set/restore around the alloc)
     void** obj = (void**)MemoryManager::Instance().Allocate(0x20, 0, false);  // src: GUESS (medium) (0x20-byte object allocation)
     if (obj) {

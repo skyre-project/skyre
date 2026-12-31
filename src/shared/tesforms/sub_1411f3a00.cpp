@@ -1,6 +1,7 @@
 // name: BSPathManager::Pause  // src: LE_MAP (matched by reading the code, confidence: high: requests the pause, then waits until the state is paused; before saving; follows RequestPause; LE map)
 // sub_1411f3a00: under alloc tag 0x4e, lock the object's mutex (+0x40), spin-wait (Sleep backoff) until state (+0x28) == 2,
 // then release the recursive lock if owned by this thread.
+#include "mem_context.h"
 #include "types/Struct_1411f3000.h"
 #include "types/Struct_140ec3aa0.h"
 #include "types/Struct_1411f2e50.h"
@@ -17,7 +18,6 @@ static_assert(sizeof(Struct_1411f3a00_mutex) == 0x8, "Struct_1411f3a00_mutex lay
 // Opaque_140659a50_arg: an object the code only passes on; src: SHAPE (class not known)
 struct Opaque_140659a50_arg;
 
-extern "C" __declspec(thread) unsigned tls_memContext;
 extern "C" void BSRecursiveLock_Lock(void* lock, unsigned int spins);  // 1401b4d80
 extern "C" unsigned int PathManagerImpl_RequestPause(void* self);  // 1411f60b0
 extern "C" void PathManagerImpl_Update(void* self, void* pool);  // 1411f59b0
@@ -25,8 +25,7 @@ extern "C" __declspec(dllimport) unsigned long __stdcall GetCurrentThreadId(void
 extern "C" __declspec(dllimport) void __stdcall Sleep(unsigned long ms);
 
 extern "C" void sub_1411f3a00(Struct_1411f2e50* objRef /* src: GUESS (medium) */) {
-    unsigned savedTag = tls_memContext;  // src: GUESS (high) (saved and restored around the body)
-    tls_memContext = 0x4e;
+    AutoMemContext tag(MC_NM_PATH);
     Struct_1411f3000* obj = objRef->impl;  // src: GUESS (medium) (object pointer loaded from the parameter)
     Struct_1411f3a00_mutex* mutex = (Struct_1411f3a00_mutex*)&(*(uint32_t*)&obj->lock);  // src: GUESS (medium) (lock lives at +0x40)
     BSRecursiveLock_Lock(mutex, 0);  // BSRecursiveLock::Lock
@@ -54,9 +53,7 @@ extern "C" void sub_1411f3a00(Struct_1411f2e50* objRef /* src: GUESS (medium) */
             } else {
                 _InterlockedDecrement((volatile long*)&mutex->lockCount);
             }
-            tls_memContext = savedTag;
             return;
         }
     }
-    tls_memContext = savedTag;
 }

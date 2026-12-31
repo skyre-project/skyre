@@ -1,5 +1,7 @@
 // NiFloatsExtraData: the methods of the class, one per function of the original (docs/code-layout.md).
 // Layout: types/NiFloatsExtraData.h
+#include "mem_context.h"
+#include "mem_context.h"
 #include "types/MemoryManager.h"
 #include <stdint.h>
 #include <stddef.h>
@@ -11,7 +13,6 @@
 #include "types/NiCloningProcess.h"
 #include "skd_ints.h"
 #include <intrin.h>
-#include "tls_block.h"  // ModuleTlsBlock: typing view of the module TLS block
 #include "global_names.h"  // global names
 
 namespace {
@@ -25,21 +26,11 @@ static_assert(sizeof(Struct_140f115e0_cur) == 0x8, "Struct_140f115e0_cur layout"
 
 // Opaque_140f11340_buffer: an object the code only passes on; src: SHAPE (class not known)
 struct Opaque_140f11340_buffer;
-extern "C" __declspec(thread) unsigned tls_memContext;
 extern "C" void* vtbl_141a4d648[];
 extern "C" long long crt_NiMalloc(long long id);  // 140eac790
 extern "C" void NiExtraData_CopyMembers(char* src, char* dst, NiCloningProcess* aw3);  // 140ef9840
 extern "C" void* NiExtraData_ctor_f9a70(void** self);  // 140ef9a70
 namespace {
-struct TagScope {
-    unsigned old;
-    __forceinline TagScope(unsigned tag) : old(tls_memContext) {
-        tls_memContext = tag;
-    }
-    __forceinline ~TagScope() {
-        tls_memContext = old;
-    }
-};
 
 struct NiFloatsExtraData_140f11170 {
     void* vftable;
@@ -76,19 +67,6 @@ struct FloatArrayObj {
 extern "C" unsigned int DAT_14369a278;
 struct MemoryManager;
 // 140cde250
-namespace {
-struct TagScope_140f11520 {
-    int* slot;  // src: GUESS (medium)
-    int old;  // src: GUESS (medium)
-    TagScope_140f11520() {
-        char* tls = ((char**)__readgsqword(0x58))[g_tls_index];  // src: GUESS (medium)
-        slot = (int*)(tls + 0x768);
-        old = *slot;
-        *slot = 0x3E;
-    }
-    ~TagScope_140f11520() { *slot = old; }
-};
-}
 struct NiExtraData;
 namespace {
 // Struct_140f11890_r: a record only this function uses, as far as it is known; src: SHAPE (class not known)
@@ -97,14 +75,6 @@ struct Struct_140f11890_r {
     int unk18;  // 18
 };
 static_assert(sizeof(Struct_140f11890_r) == 0x1C, "Struct_140f11890_r layout");
-}
-namespace {
-struct TagScope_140f11890 {
-    unsigned* slot;
-    unsigned old;
-    __forceinline TagScope_140f11890(unsigned* s, unsigned v) : slot(s), old(*s) { *s = v; }
-    __forceinline ~TagScope_140f11890() { *slot = old; }
-};
 }
 namespace {
 // Struct_140f11850_self: the part of an object this function uses; src: SHAPE (a view, used as NiFloatsExtraData by the code it comes from or goes to, field names from there)
@@ -135,7 +105,7 @@ NiObject* NiFloatsExtraData::CreateClone(void* kCloning /* name src: FO4_PDB */)
     SKD_FN(140f11170);
     NiCloningProcess* cloningProcess = (NiCloningProcess*)kCloning;
     NiFloatsExtraData* self = this;
-    TagScope scope(0x3E);  // src: GUESS (medium)
+    AutoMemContext scope(MC_GB_EXTRADATA);  // src: GUESS (medium)
     NiFloatsExtraData_140f11170* dst = new NiFloatsExtraData_140f11170();  // src: GUESS (medium)
     NiExtraData_CopyMembers((char*)self, (char*)dst, cloningProcess);
     if (self->value && self->size != 0) {
@@ -290,16 +260,6 @@ bool NiFloatsExtraData::IsEqual_140f114c0(void* a2__p) {
 }
 
 namespace {
-struct AllocTag140f11520 {
-    unsigned old;
-    AllocTag140f11520(unsigned v) {
-        old = tls_memContext;
-        tls_memContext = v;
-    }
-    ~AllocTag140f11520() { tls_memContext = old; }
-};
-}
-namespace {
 struct FactoryBlock140f11520 {
     unsigned char bytes[0x28];
     static __forceinline void* operator new(size_t size) {
@@ -322,7 +282,7 @@ struct FactoryBlock140f11520 {
 // body: MUDCRAB (leaves/EhContextCreateDerived1.cpp)
 NiFloatsExtraData* NiFloatsExtraData::CreateObject_140f11520() throw(...) {
     SKD_FN(140f11520);
-    AllocTag140f11520 tag(0x3e);  // thread-local allocation tag
+    AutoMemContext tag(MC_GB_EXTRADATA);  // thread-local allocation tag
     return (NiFloatsExtraData*)new FactoryBlock140f11520;
 }
 
@@ -331,9 +291,8 @@ NiFloatsExtraData* NiFloatsExtraData::CreateObject_140f11520() throw(...) {
 // static
 NiFloatsExtraData* NiFloatsExtraData::Create_140f11890() {
     SKD_FN(140f11890);
-    ModuleTlsBlock* blk = (ModuleTlsBlock*)((char**)__readgsqword(0x58))[g_tls_index];
-    unsigned* slot = &blk->memContext;
-    TagScope_140f11890 g(slot, 0x3E);
+    unsigned* slot = &tls_memContext;
+    AutoMemContext g(MC_GB_EXTRADATA);
     Struct_140f11890_r* r = (Struct_140f11890_r*)MemoryManager::Instance().Allocate(0x28, 0, 0);
     if (r) {
         ((NiExtraData * (*)(NiExtraData * self)) NiExtraData_ctor_f9a70)((NiExtraData*)r);

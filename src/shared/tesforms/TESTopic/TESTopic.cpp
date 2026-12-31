@@ -1,5 +1,6 @@
 // TESTopic: the methods of the class, one per function of the original (docs/code-layout.md).
 // Layout: types/TESTopic.h
+#include "mem_context.h"
 #include "types/MemoryManager.h"
 #include "types/Struct_1403ed7e0.h"
 #include "types/TESForm.h"
@@ -77,7 +78,6 @@ extern "C" void TESForm_ClearData(void* self) throw(...);  // 1401e36b0
 struct BSStringPool__Entry;
 extern "C" void TESTopicInfo_SetInfoIndex(char* obj /* src: GUESS (low) */, unsigned short flags /* src: GUESS (low) */) throw(...);  // 1403f2620
 extern "C" void BSFixedString_Release(clib::BSFixedString* str) throw(...);  // 140eb1100
-extern "C" __declspec(thread) unsigned tls_memContext;
 extern "C" void* MemoryManager_Allocate_0ba30(unsigned long long size);  // 14010ba30
 extern "C" unsigned int TESForm_SetInitialized(char* a, char* b);  // 1401e60b0
 extern "C" void TESForm_LoadForm(char* a, char* b);  // 1401e6900
@@ -87,16 +87,6 @@ extern "C" void MemoryManager_AutoScrapBuffer_dtor(unsigned long long* pp);  // 
 extern "C" char DAT_14209ce50[];
 extern "C" void* DAT_1431e0a00;
 namespace {
-
-struct TagScope {
-    unsigned old;
-    __forceinline TagScope(unsigned tag) : old(tls_memContext) {
-        tls_memContext = tag;
-    }
-    __forceinline ~TagScope() {
-        tls_memContext = old;
-    }
-};
 
 struct ScrapBuf {
     unsigned long long ptr;
@@ -231,7 +221,7 @@ bool TESTopic::Load(TESFile* mod /* src: GUESS (high) */) {
     for (unsigned chunk /* src: GUESS (high) */ = mod->GetCurrentSubRecordType(); chunk; chunk = mod->GetCurrentSubRecordType()) {
         switch (chunk) {
         case 0x44494445: {  // 'EDID'
-            TagScope tag(0x65);  // src: GUESS (medium)
+            AutoMemContext tag(MC_GAME_FORMS);  // src: GUESS (medium)
             ScrapBuf buf(mod->actualChunkSize, 8);  // src: GUESS (medium)
             Opaque_1403ed990_p* p = (Opaque_1403ed990_p*)buf.ptr;  // src: GUESS (medium)
             mod->ReadData(p, 0x200u);

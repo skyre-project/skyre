@@ -1,5 +1,6 @@
 // NiLightColorController: the methods of the class, one per function of the original (docs/code-layout.md).
 // Layout: types/NiLightColorController.h
+#include "mem_context.h"
 #include "types/NiRefObject.h"
 #include "types/NiBinaryStream.h"
 #include "types/NiStream.h"
@@ -83,23 +84,11 @@ union DF {
 };
 }
 extern "C" void operator_delete_sized(void* block, unsigned int size);  // 1415a743c
-extern "C" __declspec(thread) unsigned tls_memContext;
 extern "C" char vtbl_141a59ab8[];
 extern "C" void NiPoint3InterpController_CopyMembers(__int64 aw1, __int64 aw2, __int64 aw3);  // 140f97bc0
 extern "C" NiPoint3InterpController* NiPoint3InterpController_ctor(void* self);  // 140f97e10
 // 140f97e10
 namespace {
-
-struct TagScope {
-    unsigned prev;
-    __forceinline TagScope(unsigned tag) {
-        prev = tls_memContext;
-        tls_memContext = tag;
-    }
-    __forceinline ~TagScope() {
-        tls_memContext = prev;
-    }
-};
 
 struct NiLightColorController_140f7e4c0 {
     void* vftable;
@@ -122,18 +111,6 @@ struct NiLightColorController_140f7e4c0 {
 }
 struct MemoryManager;
 // 140cde250
-namespace {
-
-struct TagScope_140f7e710 {
-    unsigned* slot;
-    unsigned old;
-    TagScope_140f7e710(unsigned v) : slot(&tls_memContext) {
-        old = *slot;
-        *slot = v;
-    }
-    ~TagScope_140f7e710() { *slot = old; }
-};
-}
 extern "C" int DAT_14369a278;
 namespace {
 struct TagScope_140f7eb60 {
@@ -344,7 +321,7 @@ NiLightColorController* NiLightColorController::DeletingDtor(unsigned int flags)
 void* NiLightColorController::CreateClone_140f7e4c0(__int64 cloneProc) {
     SKD_FN(140f7e4c0);
     NiLightColorController_140f7e4c0* self = (NiLightColorController_140f7e4c0*)this;
-    TagScope scope(0x3F);
+    AutoMemContext scope(MC_GB_ANIMATION);
     NiLightColorController_140f7e4c0* clone = new NiLightColorController_140f7e4c0();
     NiPoint3InterpController_CopyMembers((__int64)self, (__int64)clone, cloneProc);
     clone->flags50 = self->flags50;
@@ -356,7 +333,7 @@ void* NiLightColorController::CreateClone_140f7e4c0(__int64 cloneProc) {
 // static
 NiLightColorController* NiLightColorController::CreateObject() {
     SKD_FN(140f7e710);
-    TagScope_140f7e710 scope(0x3F);
+    AutoMemContext scope(MC_GB_ANIMATION);
     NiLightColorController* obj = (NiLightColorController*)MemoryManager::Instance().Allocate(0x58, 0, 0);  // src: GUESS (high)
     if (obj) {
         obj->Construct();  // base ctor; src: GUESS (low)
@@ -373,7 +350,7 @@ NiLightColorController* NiLightColorController::CreateObject() {
 // static
 NiLightColorController* NiLightColorController::Create() {
     SKD_FN(140f7eb60);
-    int* tls = (int*)(((char**)__readgsqword(0x58))[(unsigned)g_tls_index] + 0x768);  // src: GUESS (medium)
+    int* tls = (int*)&tls_memContext;  // src: GUESS (medium)
     TagScope_140f7eb60 g(tls);  // src: GUESS (low)
     NiLightColorController* ctrl = (NiLightColorController*)MemoryManager::Instance().Allocate(0x58ull, 0u, false);  // src: GUESS (medium)
     if (ctrl) {

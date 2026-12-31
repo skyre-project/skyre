@@ -3,6 +3,7 @@
 // 0x1420bbad0 -- which linked to zero stubs: every menu light had colour, position, radius and dimmer 0.)
 // sub_14098b520 -- builds the 8-entry table at this+0x78 of parent/child nodes (0x38 bytes each: 7 floats read from
 // tuning globals, a flag byte, and a child link at +0x30) and restores the allocation tag. Slots 0, 2 and 6 stay empty.
+#include "mem_context.h"
 #include "types/Struct_140989140.h"
 #include "types/MemoryManager.h"
 
@@ -77,7 +78,6 @@ static_assert(sizeof(Struct_14098b520_nodeTable) == 0x18, "Struct_14098b520_node
 extern "C" int DAT_1420bbdd0;
 #include <stdint.h>
 #include "global_names.h"  // global names
-extern "C" __declspec(thread) unsigned tls_memContext;
 extern "C" unsigned char BSTArrayHeapAllocator_Reallocate(void* arr, unsigned n, unsigned cap, int a, int b, int elem);  // 140ce0d50
 extern "C" unsigned char BSTArrayHeapAllocator_Allocate(void* arr, unsigned n, int elem);  // 140ce0cd0
 extern "C" void sub_14098c2c0(void* old, void* nu);
@@ -190,8 +190,7 @@ static __forceinline void SetChild(char* parentArg, char* child) {
 }
 
 extern "C" long long sub_14098b520(Struct_140989140* self /* src: GUESS (medium) */) {
-    unsigned oldTag = tls_memContext;  // src: GUESS (medium)
-    tls_memContext = 0x46;
+    AutoMemContext tag(MC_UI_SYSTEM);
     Struct_14098b520_nodeTable* nodeTable = (Struct_14098b520_nodeTable*)&self->unk78;  // src: GUESS (medium) -- 8-entry table at +0x78
     unsigned cap = self->unk88;  // src: GUESS (medium) -- passed as current capacity
     bool storeCap = true;  // src: GUESS (low)
@@ -230,6 +229,5 @@ extern "C" long long sub_14098b520(Struct_140989140* self /* src: GUESS (medium)
     nodeTable->lights->unk28 = node7;
     char* node9 = NewNode(fLockpickLightDiffuseColorR_Interface, fLockpickLightDiffuseColorG_Interface, fLockpickLightDiffuseColorB_Interface, fLockpickLightX_Interface, fLockpickLightY_Interface, fLockpickLightZ_Interface, fLockpickLightRadius_Interface, fLockpickLightDimmerValue_Interface, 0, &ok);  // src: GUESS (low)
     (nodeTable->lights)->unk38 = node9;
-    tls_memContext = oldTag;
     return 0x768;
 }

@@ -1,5 +1,7 @@
 // name: ReadVector4ArrayEndianAware  // src: GUESS (confidence: medium) (reads count then 16-byte records via NiStream, byteswaps each as 4 dwords when endian flag set)
 // Fills a16-byte-element array at arr from self's stream object (vtable calls), optionally byte-swapping each 16-byte record; returns 16*count.
+#include "mem_context.h"
+#include "mem_context.h"
 #include "types/hkContainerHeapAllocator__Allocator.h"
 #include "types/NiBinaryStream.h"
 #include "types/NiStream.h"
@@ -27,19 +29,11 @@ extern "C" unsigned int DAT_14369a278;
 
 namespace {
 // Sets a per-thread tag for the duration of the scope, restoring the old value on exit.
-struct TagScope {
-    int* slot;
-    int old;
-    TagScope(int* s, int v) : slot(s), old(*s) { *s = v; }
-    ~TagScope() { *slot = old; }
-};
 typedef int (*StreamFn)(void*, void*, int, void*, int);
 }
 
 extern "C" unsigned int sub_141094580(NiStream* self, Struct_141094580_arr* arr /* src: GUESS (medium) */) {
-    unsigned int idx = g_tls_index;  // src: GUESS (medium)
-    int* tagSlot = (int*)(((char**)__readgsqword(0x58))[idx] + 0x768);  // src: GUESS (medium)
-    TagScope tag(tagSlot, 0x2f);  // src: GUESS (medium)
+    AutoMemContext tag(MC_HAVOK_SYSTEM);  // src: GUESS (medium)
     int count = 0;  // src: GUESS (medium)
     int readSize = 4;  // src: GUESS (medium)
     NiBinaryStream* obj = self->iStr;  // src: GUESS (medium)

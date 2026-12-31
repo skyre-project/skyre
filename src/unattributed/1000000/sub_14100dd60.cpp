@@ -1,5 +1,6 @@
 // name: CreateIndexedNode  // src: GUESS (confidence: low) (allocates 0x28-byte node under TLS tag, indexes self+0xa58 by idx*0x30, fills via global vfunc, retu)
 // allocates a 0x28-byte node under TLS tag 0x28, fills it via a global object's vfunc, returns it
+#include "mem_context.h"
 #include "d3d11_slots.h"
 #include "types/MemoryManager.h"
 #include <windows.h>
@@ -29,18 +30,6 @@ struct MemoryManager;
 extern "C" char* DAT_143330190;
 
 namespace {
-extern "C" __declspec(thread) unsigned tls_memContext;  // module TLS +0x768
-
-struct TagScope {
-    unsigned* slot;
-    unsigned old;
-    TagScope(unsigned v) {
-        slot = &tls_memContext;
-        old = *slot;
-        *slot = v;
-    }
-    ~TagScope() { *slot = old; }
-};
 
 struct Node {
     void* a;
@@ -63,7 +52,7 @@ struct Node {
 }
 
 extern "C" Node* sub_14100dd60(char* self /* src: GUESS (medium) */, unsigned idx /* src: GUESS (medium) */) {
-    TagScope guard(0x28);  // src: GUESS (medium)
+    AutoMemContext guard(MC_RESOURCE_TEXTURE);  // src: GUESS (medium)
     Node* node = new Node();  // src: GUESS (medium)
     char* globalObj = BSGraphics_pDevice;  // src: GUESS (medium)
     ((void (*)(void*, void*, int, void*))(*(ID3D11Device_vtbl**)globalObj)->CreateShaderResourceView)(globalObj, ((Struct_14100dd60_self_el*)((Struct_14100dd60_self_h*)self)->textures)[(unsigned long long)idx].texture, 0, &node->c);  // src: GUESS (confidence: medium) (read off the code: member Node)

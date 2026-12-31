@@ -177,7 +177,7 @@ extern "C" void sub_140343ee0(NiBinaryStream* file, ScriptCompiler* ctx, void* r
             memcpy(sc.text, line, n);
             RefHolder ref(refSrc);
             {
-                TagScope scope(0x14);
+                AutoMemContext scope(MC_VM_SYSTEM);
                 if (ScriptCompiler_CompilePartialScript(ctx, &sc, ref.p, 1, 0) && (int)sc.f28 != 0) {
                     tls_systemOutput = 1;
                     Script_Run(&sc, (TESObjectREFR*)ref.p, 0, 0, true);

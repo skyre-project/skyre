@@ -1,5 +1,7 @@
 // TESObjectACTI: the methods of the class, one per function of the original (docs/code-layout.md).
 // Layout: types/TESObjectACTI.h
+#include "mem_context.h"
+#include "mem_context.h"
 #include "types/NiRefObject.h"
 #include "types/BSFadeNode.h"
 #include "skd_ints.h"
@@ -607,10 +609,9 @@ __int64 TESObjectACTI::LoadGame(char* apLoadGameBuffer /* name src: FO4_PDB */) 
         char tempBuf[272];  // src: GUESS (low)
         BGSLoadGameBuffer_LoadStringA_37b30(apLoadGameBuffer, tempBuf);
         // per-thread slot tag is set around the nested call and restored by TagScope
-        unsigned tlsIndex = g_tls_index;  // src: GUESS (low)
-        unsigned* tlsSlot = (unsigned*)(*(char**)(__readgsqword(0x58) + (unsigned long long)tlsIndex * 8) + 0x768);  // src: GUESS (low)
+        unsigned* tlsSlot = &tls_memContext;  // src: GUESS (low)
         TagScope tagScope = {tlsSlot, *tlsSlot};  // src: GUESS (low)
-        *tlsSlot = 0x65;
+        *tlsSlot = MC_GAME_FORMS;
         // fullName (BSFixedString) sits at +0x38; pass its address as the name-setter target
         result = UpdateTaggedString((char*)&this->fullName, tempBuf);
     }

@@ -1,6 +1,7 @@
 // BSScript__Internal__VirtualMachine: the methods of the class, one per function of the original (docs/code-layout.md).
 // Layout: types/BSScript__Internal__VirtualMachine.h
 // Part 2: methods whose helper headers / declarations cannot share a translation unit with BSScript__Internal__VirtualMachine.cpp.
+#include "mem_context.h"
 #include "polymorphic_object.h"
 #include "types/BSScript__ObjectTypeInfo.h"
 #include "types/BSScript__IVMObjectBindInterface.h"
@@ -41,7 +42,6 @@ struct Struct_1414bb2c0_entry {
 };
 static_assert(sizeof(Struct_1414bb2c0_entry) == 0x20, "Struct_1414bb2c0_entry layout");
 }
-extern "C" __declspec(thread) unsigned tls_memContext;
 extern "C" long long BSPrecisionTimer_GetTimer();  // 140ce43d0
 extern "C" void BSRecursiveLock_Lock(unsigned* lock, unsigned spins);  // 1401b4d80
 extern "C" unsigned BSScript_Object_IncRef(void* obj);  // 14148eeb0
@@ -58,11 +58,6 @@ extern "C" void BSTArrayBase_MoveItems(void* self, char* base, int dstIdx, int s
 extern "C" float DAT_1420ccad4;
 extern "C" char DAT_1420bca24[];
 namespace {
-struct TagScope {
-    unsigned old;
-    TagScope() : old(tls_memContext) { tls_memContext = 0x14; }
-    ~TagScope() { tls_memContext = old; }
-};
 
 __forceinline void releaseObj(void* o) {
     if (!BSScript_Object_DecRef(o)) {
@@ -88,18 +83,6 @@ extern "C" bool BSScript_Internal_FunctionMessage_ReadMessage(void* entry, BSMem
 extern "C" unsigned BSTArrayBase_AddUninitialized(unsigned* size, IAllocatorFunctor* alloc, unsigned cap, unsigned arg);  // 140ce0a20
 extern "C" void BSScript_Stack_Dtor(char* self);  // 14149e350
 namespace {
-struct TagScope_1414c1870 {
-    unsigned* slot;
-    unsigned old;
-    __forceinline TagScope_1414c1870(unsigned tag) {
-        slot = &tls_memContext;
-        old = *slot;
-        *slot = tag;
-    }
-    __forceinline ~TagScope_1414c1870() {
-        *slot = old;
-    }
-};
 
 struct MsgEntry {
     uint32_t type;
@@ -140,7 +123,7 @@ struct AllocFunc {
 void BSScript__Internal__VirtualMachine::ProcessPendingObjects(float budgetScale /* src: GUESS (low) */) {
     SKD_FN(1414bb2c0);
     BSScript__Internal__VirtualMachine* const self_ = this;
-    TagScope tag;
+    AutoMemContext tag(MC_VM_SYSTEM);
     long long startTicks = BSPrecisionTimer_GetTimer();  // src: GUESS (medium) (time base for budget)
     long long budgetTicks = BSPrecisionTimer_fFrequencyMS * budgetScale;  // src: GUESS (medium) (budget in ticks)
     unsigned* recursiveLock = (unsigned*)&this->objectResetLock;  // src: GUESS (medium) (lock at +0x9420)
@@ -216,7 +199,7 @@ void BSScript__Internal__VirtualMachine::ProcessPendingObjects(float budgetScale
 // sub_1414c1870: reads function call/return messages from save stream into VM tables.
 bool BSScript__Internal__VirtualMachine::LoadMessages(BSMemStorage* stream /* src: GUESS (medium) */, uint8_t* outOk /* src: GUESS (medium) */) {
     SKD_FN(1414c1870);
-    TagScope_1414c1870 tag(0x14);  // src: GUESS (low)
+    AutoMemContext tag(MC_VM_SYSTEM);  // src: GUESS (low)
     uint32_t count = 0;  // src: GUESS (medium)
     uint32_t raw = 0;  // src: GUESS (medium)
     int err = stream->Read(4, &raw);  // src: GUESS (medium)

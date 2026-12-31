@@ -1,5 +1,6 @@
 // BGSMessageIcon: the methods of the class, one per function of the original (docs/code-layout.md).
 // Layout: types/BGSMessageIcon.h
+#include "mem_context.h"
 #include "types/BGSMessageIcon.h"
 #include <windows.h>
 #include "types/BaseFormComponent.h"
@@ -83,7 +84,7 @@ void BGSMessageIcon::CopyComponent(BaseFormComponent* rhs) {
     if (castResult) {
         void* rhsStr = castResult->rhsStr;  // src: GUESS (low)
         TagScope tagScope;  // src: GUESS (medium)
-        tagScope.slot = (unsigned*)(*((char**)__readgsqword(0x58) + g_tls_index) + 0x768);
+        tagScope.slot = &tls_memContext;
         tagScope.old = *tagScope.slot;
         *tagScope.slot = 0x65;
         castResult = (Struct_1401d9250_castResult*)BSFixedString_write(&this->icon.textureName, (const char*)rhsStr);  // src: GUESS (low)

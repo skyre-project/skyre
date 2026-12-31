@@ -1,5 +1,6 @@
 // PlayerCharacter: the methods of the class, one per function of the original (docs/code-layout.md).
 // Layout: types/PlayerCharacter.h
+#include "mem_context.h"
 #include "types/IMovementControllerRegisterInterface.h"
 #include "types/ArmorRatingVisitor.h"
 #include "types/MovementControllerAI.h"
@@ -1149,7 +1150,6 @@ struct ScrapArray {  // retail [rbp-0x39 .. rbp-0x19)
 };
 static_assert(offsetof(ScrapArray, size) == 0x18, "scrap array");
 }
-extern "C" __declspec(thread) unsigned tls_memContext;
 extern "C" char vtbl_1417e1408[];
 extern "C" char vtbl_1417e16e8[];
 extern "C" char vtbl_1417efb40[];
@@ -1229,11 +1229,6 @@ struct Blk {
     char v16;
 };
 
-struct TagScope_14074bf70 {
-    unsigned old;
-    TagScope_14074bf70(unsigned v) : old(tls_memContext) { tls_memContext = v; }
-    ~TagScope_14074bf70() { tls_memContext = old; }
-};
 }
 extern "C" float DAT_1417ed6a0;
 extern "C" float DAT_141814590;
@@ -1321,12 +1316,6 @@ extern "C" void BSTEventSource_Event_SendEvent_6dd70(void* dst, void* ref);  // 
 extern "C" void Actor_ForceUpdateCachedMovementType(Actor* self);  // 1406ae230
 extern "C" long long Actor_ResetAIProcessFlags(Actor* self);  // 140692580
 namespace {
-struct TagScope_140754110 {
-    unsigned* p;
-    unsigned old;
-    TagScope_140754110(unsigned* q, unsigned v) : p(q), old(*q) { *q = v; }
-    ~TagScope_140754110() { *p = old; }
-};
 struct Hold {
     long long p;
     Hold() : p(0) {}
@@ -2959,7 +2948,7 @@ void PlayerCharacter::UpdateInstancedQuestObjective(char* objective /* src: GUES
     SKD_FN(14074a8a0);
     unsigned* tagSlot = &tls_memContext;
     unsigned oldTag = *tagSlot;
-    *tagSlot = 0x69;
+    *tagSlot = MC_GAME_PLAYER;
 
     volatile long* guard;
     BSAutoLock_BSSpinLock_ctor((void**)&guard, (volatile unsigned long*)&this->questTargetsLock);
@@ -3086,7 +3075,7 @@ void PlayerCharacter::UpdateInstancedQuestObjective(char* objective /* src: GUES
 char PlayerCharacter::UpdateAnimation(float delta /* src: GUESS (low) */) {
     SKD_FN(14074bf70);
     Actor_UpdateHavokTransforms(this);
-    TagScope_14074bf70 tag(0x3a);
+    AutoMemContext tag(MC_HAVOK_BEHAVIOR);
     Blk b;
     b.f = delta;
     b.l = 0;
@@ -3439,7 +3428,7 @@ void PlayerCharacter::StartGrabObject() {
 // sub_1401da8f0()+0x580 if its owner accepts it, then reset the handle and run the finish hooks.
 unsigned PlayerCharacter::DestroyMouseSprings() {
     SKD_FN(140754110);
-    TagScope_140754110 allocScope(&tls_memContext, 0x31);  // src: GUESS (medium)
+    AutoMemContext allocScope(MC_HAVOK_ACTION);  // src: GUESS (medium)
     Struct_140754110_lastOwner* lastOwner = 0;  // src: GUESS (low)
     unsigned i = 0;  // src: GUESS (medium)
     if (this->grabSpringsSize) {
@@ -3508,7 +3497,7 @@ unsigned PlayerCharacter::DestroyMouseSprings() {
     *(unsigned char*)&this->playerFlags.goToJailQueued |= 2;
     this->ResetAIProcessFlags();
     Actor_ForceUpdateCachedMovementType(this);
-    return allocScope.old;
+    return allocScope.iOldMemContext;
 }
 
 // sub_140754640  name: PlayerCharacter::SetDifficultyLevel  // src: GUESS (confidence: high) (range-checks and stores difficulty; every caller passes iDifficulty_GamePlay)
@@ -3784,7 +3773,7 @@ bool PlayerCharacter::PlayPickUpSound_140756b10(TESBoundObject* object /* src: G
 unsigned PlayerCharacter::UpdateCrosshairs() {
     SKD_FN(140757a70);
     unsigned prevTag = tls_memContext;  // src: GUESS (high)
-    tls_memContext = 0x46;
+    tls_memContext = MC_UI_SYSTEM;
 
     unsigned crosshairHandle = ((Struct_ViewCaster_pInstance*)ViewCaster_pInstance)->unk04;  // src: GUESS (high)
     unsigned char isFallback = 0;  // src: GUESS (high)
@@ -3799,8 +3788,7 @@ unsigned PlayerCharacter::UpdateCrosshairs() {
         int zeroArg = 0;  // src: GUESS (low)
         SetCrosshairTextMessage(0, str_Empty_19, &zeroArg, 0);
     } else {
-        unsigned savedTag = tls_memContext;  // src: GUESS (high)
-        tls_memContext = 0x46;
+        AutoMemContext tag(MC_UI_SYSTEM);
         HUDData* hud = g_pUIMessageQueue->CreateUIMessageData((void**)(&g_pInterfaceStrings->hudData));  // src: GUESS (medium)
         if (hud) {
             BSStrLocal promptBuf;  // src: GUESS (medium)
@@ -3869,7 +3857,6 @@ unsigned PlayerCharacter::UpdateCrosshairs() {
                 MemoryManager::Instance().Deallocate(promptData, false);
             }
         }
-        tls_memContext = savedTag;
     }
 
     if (target && (_InterlockedDecrement((volatile long*)&target->_refCount) & 0x3ff) == 0)

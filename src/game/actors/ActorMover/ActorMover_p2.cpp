@@ -1,5 +1,6 @@
 // ActorMover: the methods of the class, one per function of the original (docs/code-layout.md).
 // Layout: types/ActorMover.h
+#include "mem_context.h"
 #include "types/IMovementSetGoal.h"
 #include "polymorphic_object.h"
 #include "types/IMovementSetState.h"
@@ -117,16 +118,6 @@ extern "C" void BSPathingLocation_dtor_b6ab0(void* self);  // 1411b6ab0
 extern "C" Rec* BSPathingLocation_assign(Rec* self, const Rec* src);  // 1411b6ae0
 extern "C" void BSPathingGoal_SetFaceTarget(void* self, const void* src);  // 1411cb0e0
 namespace {
-
-struct TagScope_140790ef0 {
-    unsigned old;
-    __forceinline TagScope_140790ef0(unsigned tag) : old(tls_memContext) {
-        tls_memContext = tag;
-    }
-    __forceinline ~TagScope_140790ef0() {
-        tls_memContext = old;
-    }
-};
 
 struct RefObj {
     void** vtbl;
@@ -375,7 +366,7 @@ bool ActorMover::RequestRotateActor(float* targetPos /* src: GUESS (medium) */, 
         return false;
     }
 
-    TagScope_140790ef0 tag(0x4E);
+    AutoMemContext tag(MC_NM_PATH);
 
     AllocObj* rawObj = new AllocObj();  // src: GUESS (medium)
     SmartPtr<AllocObj> objGuard(rawObj);

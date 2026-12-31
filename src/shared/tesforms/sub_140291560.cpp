@@ -1,5 +1,6 @@
 // name: BGSLargeRefData::PromoteLargeRefsForCell  // src: LE_MAP (?PromoteLargeRefsForCell@BGSLargeRefData@@QAEXPAVTESObjectCELL@@@Z, matched within its source file (tools: small pool), confidence: high: second source: the FO4 pair found the same way)
 // sub_140291560: populates exterior cell queued reference data and registers cell record
+#include "mem_context.h"
 #include "polymorphic_object.h"
 #include "types/TESObjectREFR.h"
 #include "types/BGSDynamicPersistenceManager.h"
@@ -65,7 +66,6 @@ struct Struct_140291560_queue {
 static_assert(sizeof(Struct_140291560_queue) == 0xA8, "Struct_140291560_queue layout");
 }
 
-extern "C" __declspec(thread) unsigned tls_memContext;
 
 extern "C" unsigned int DAT_142079eb0;
 extern "C" unsigned int DAT_14207b628;
@@ -83,19 +83,6 @@ extern "C" TESObjectCELL* TESWorldSpace_GetSkyCell(char* self);  // 140311640
 extern "C" void BSCRC32_CRC_4Bytes(unsigned* out, unsigned long long key);  // 140ce2570
 
 namespace {
-
-struct TagScope {
-    unsigned int* slot;
-    unsigned int old;
-    __forceinline TagScope(unsigned int tag) {
-        slot = &tls_memContext;
-        old = *slot;
-        *slot = tag;
-    }
-    __forceinline ~TagScope() {
-        *slot = old;
-    }
-};
 
 struct RefGuard {
     char* p;
@@ -139,7 +126,7 @@ struct QueuedItem {
 }  // namespace
 
 extern "C" void sub_140291560(Struct_140291560_queue* queue /* src: GUESS (low) */, TESObjectCELL* cell /* src: GUESS (medium) */) {
-    TagScope tag(0x6B);
+    AutoMemContext tag(MC_GAME_WORLD);
 
     if (uLargeRefLODGridSize_General > uGridsToLoad_General)
         return;

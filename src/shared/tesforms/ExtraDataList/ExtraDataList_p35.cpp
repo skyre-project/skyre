@@ -1,6 +1,8 @@
 // ExtraDataList: the methods of the class, one per function of the original (docs/code-layout.md).
 // Layout: types/ExtraDataList.h
 // Part 35: methods whose helper headers / declarations cannot share a translation unit with ExtraDataList.cpp.
+#include "mem_context.h"
+#include "mem_context.h"
 #include "types/BaseExtraList.h"
 #include "types/ExtraTerminalState.h"
 #include "types/MemoryManager.h"
@@ -126,18 +128,6 @@ extern "C" void* BSFixedString_ctor_b0f90(void* out, const char* str);
 extern "C" void BSFixedString_Release(void* str);
 extern "C" char* BSFixedString_MoveAssign(void* a, void* b);
 // 140eb1250
-namespace {
-struct TagScope {
-    unsigned* slot;  // src: GUESS (medium) TLS-indexed tag slot
-    unsigned old;  // src: GUESS (medium) previous tag value
-    explicit TagScope(unsigned v) {
-        slot = (unsigned*)(*(char**)(__readgsqword(0x58) + (unsigned long long)g_tls_index * 8) + 0x768);
-        old = *slot;
-        *slot = v;
-    }
-    ~TagScope() { *slot = old; }
-};
-}
 struct BSExtraData_1401705e0;
 extern "C" long long ExtraDataList_SetStartingPositionPtr(long long, TESObjectREFR*);
 struct BSExtraData_140171110;
@@ -169,9 +159,7 @@ long long ExtraDataList::SetTerminalState_140163610(char flag /* src: GUESS (med
     BaseExtraList* obj /* src: GUESS (medium) */ = (BaseExtraList*)this;
     ExtraDataList* self = (ExtraDataList*)obj;  // src: GUESS (medium)
     // TLS slot tag is set for the duration of the call and restored at the end
-    int* tlsTag = (int*)((char*)((void**)__readgsqword(0x58))[g_tls_index] + 0x768);  // src: GUESS (low)
-    int savedTag = *tlsTag;  // src: GUESS (medium)
-    *tlsTag = 0x61;
+    AutoMemContext tag(MC_GAME_EXTRADATA);
     Struct_140163610_state* state;  // src: GUESS (medium)
     Struct_140163610_record* record;  // src: GUESS (medium)
     {
@@ -199,7 +187,6 @@ long long ExtraDataList::SetTerminalState_140163610(char flag /* src: GUESS (med
             state->lockLevel = 0;
         }
     }
-    *tlsTag = savedTag;
     return (long long)state;  // src: GUESS (low)
 }
 

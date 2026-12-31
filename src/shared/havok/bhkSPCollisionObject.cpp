@@ -1,5 +1,7 @@
 // bhkSPCollisionObject: the methods of the class, one per function of the original (docs/code-layout.md).
 // Layout: types/bhkSPCollisionObject.h
+#include "mem_context.h"
+#include "mem_context.h"
 #include "types/bhkWorldObject.h"
 #include "types/MemoryManager.h"
 #include "types/NiAVObject.h"
@@ -10,7 +12,6 @@
 #include "tls_block.h"  // ModuleTlsBlock: typing view of the module TLS block
 #include <windows.h>
 extern "C" void operator_delete_sized(void* block, unsigned long long size);  // 1415a743c
-extern "C" __declspec(thread) unsigned tls_memContext;
 #include <stdint.h>
 #include "global_names.h"  // global names
 struct MemoryManager;
@@ -37,14 +38,6 @@ struct Blk {
 }
 extern "C" unsigned int DAT_14369a278;
 // 140cde250
-namespace {
-struct TagScope {
-    volatile int* slot;
-    int old;
-    TagScope(volatile int* s, int v) : slot(s), old(*s) { *s = v; }
-    ~TagScope() { *slot = old; }
-};
-}
 // module TLS +0x768
 namespace {
 struct TagScope_14109efc0 {
@@ -71,15 +64,13 @@ bhkSPCollisionObject* bhkSPCollisionObject::DeletingDtor(unsigned int deleteFlag
 bhkSPCollisionObject* bhkSPCollisionObject::CreateClone(void* cloning__p /* src: GUESS (medium) */) {
     SKD_FN(14109ec50);
     unsigned long long cloning = (unsigned long long)cloning__p;
-    unsigned oldTag = tls_memContext;  // src: GUESS (high)
-    tls_memContext = 0x45;
+    AutoMemContext tag(MC_GB_COLLISION);
     bhkSPCollisionObject* clone = (bhkSPCollisionObject*)MemoryManager::Instance().Allocate(0x28, 0, false);  // src: GUESS (medium)
     if (clone) {
         clone->Construct_14106add0();  // src: GUESS (low)
         (*(void**)(clone)) = bhkSPCollisionObject_vftable;
     }
     bhkNiCollisionObject_CloneBodyReference_Thunk_85250(this, clone, (void*)cloning);  // src: GUESS (low)
-    tls_memContext = oldTag;
     return clone;  // src: GUESS (low)
 }
 
@@ -139,8 +130,7 @@ void bhkSPCollisionObject::NitohkTransform() {
 bhkNiCollisionObject* bhkSPCollisionObject::Create() {
     SKD_FN(14109ed70);
     // per-thread block; the tag slot lives at +0x768
-    ModuleTlsBlock* tlsBlock = (ModuleTlsBlock*)*(char**)(__readgsqword(0x58) + (unsigned long long)g_tls_index * 8);  // src: GUESS (medium)
-    TagScope tag((volatile int*)&tlsBlock->memContext, 0x45);
+    AutoMemContext tag(MC_GB_COLLISION);
     // lazy one-time init of the memory manager
     bhkSPCollisionObject* obj = (bhkSPCollisionObject*)MemoryManager::Instance().Allocate(0x28, 0, false);  // src: GUESS (medium)
     bhkSPCollisionObject* result;  // src: GUESS (high)

@@ -1,6 +1,7 @@
 // BSMultiIndexTriShape: the methods of the class, one per function of the original (docs/code-layout.md).
 // Layout: types/BSMultiIndexTriShape.h
-#include "tls_block.h"  // ModuleTlsBlock: typing view of the module TLS block
+#include "mem_context.h"
+#include "mem_context.h"
 #include "types/MemoryManager.h"
 #include "types/BSTriShape.h"
 #include "types/BSMultiIndexTriShape.h"
@@ -17,14 +18,6 @@ extern "C" unsigned int DAT_14369a278;
 extern "C" char DAT_143331f40[];
 extern "C" char DAT_141b4c5a0[];
 namespace {
-struct TagScope {
-    unsigned* slot;
-    unsigned old;
-    TagScope(unsigned* s, unsigned v) : slot(s), old(*s) { *s = v; }
-    ~TagScope() { *slot = old; }
-};
-}
-namespace {
 struct BaseCtorGuard {
     BSMultiIndexTriShape* self;
     explicit BaseCtorGuard(BSMultiIndexTriShape* p) : self(p) { p->Construct_140ef2250(); }
@@ -38,8 +31,7 @@ extern "C" void operator_delete_sized(void* block, unsigned long long size);  //
 // Allocates a 0x1d8-byte BSMultiIndexTriShape under a TLS tag scope, initializes it, and copies state from a1.
 BSMultiIndexTriShape* BSMultiIndexTriShape::CreateClone(void* cloning /* src: GUESS (high) */) {
     SKD_FN(141574e40);
-    ModuleTlsBlock* tlsBlock = (ModuleTlsBlock*)*(char**)(__readgsqword(0x58) + (unsigned long long)g_tls_index * 8);  // src: GUESS (medium)
-    TagScope tagScope((unsigned*)&tlsBlock->memContext, 0x3d);  // src: GUESS (medium)
+    AutoMemContext tagScope(MC_GB_SYSTEM);  // src: GUESS (medium)
     BSMultiIndexTriShape* clone = (BSMultiIndexTriShape*)MemoryManager::Instance().Allocate(0x1d8, 0, false);  // src: GUESS (high)
     if (clone) {
         clone->Construct_140ef2250();  // src: GUESS (low)

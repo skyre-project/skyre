@@ -1,6 +1,7 @@
 // TESObjectREFR: the methods of the class, one per function of the original (docs/code-layout.md).
 // Layout: types/TESObjectREFR.h
 // Part 2: methods whose helper headers / declarations cannot share a translation unit with TESObjectREFR.cpp.
+#include "mem_context.h"
 #include "types/hkpMotion.h"
 #include "ref_release.h"
 #include "types/IMovementQueryPathFollowing.h"
@@ -550,18 +551,9 @@ struct MemoryManager;
 extern "C" char RagDollData_UpdateReferenceFromData(void* a, void* b);  // 14024b620
 extern "C" void ExtraDataList_SetRagDollDataFromCopy(ExtraDataList* self, Struct_14024b340* src);  // 140162140
 extern "C" void* ExtraDataList_GetRagDollData(void* self);  // 140164e80
-extern "C" __declspec(thread) unsigned tls_memContext;
 extern "C" __declspec(thread) char* tls_backgroundLoading3D;
 extern "C" __declspec(thread) char* tls_backgroundLoadingRef;
 namespace {
-struct TagScope_1402e6af0 {
-    unsigned old;
-    explicit TagScope_1402e6af0(unsigned v) {
-        old = tls_memContext;
-        tls_memContext = v;
-    }
-    ~TagScope_1402e6af0() { tls_memContext = old; }
-};
 // 12-byte sound handle {id, flag, state}
 struct Handle {
     unsigned id;
@@ -1447,7 +1439,7 @@ char TESObjectREFR::RestoreRagDollData(Struct_14024b340* ragDollData /* src: GUE
 char TESObjectREFR::UpdateInDialogue(char* record__p /* src: GUESS (high) */) {
     DialogueSoundQueueNode* record = (DialogueSoundQueueNode*)record__p;
     SKD_FN(1402e6af0);
-    TagScope_1402e6af0 ts(0x75);
+    AutoMemContext ts(MC_AI_DIALOGUE);
     Struct_1402e6e50* extraRec = (Struct_1402e6e50*)ExtraDataList_GetExtraDataByType(&this->extraList);  // src: GUESS (medium) extra-data link of this+0x70
     char result = 0;  // src: GUESS (medium) return value, set once record is non-null
     TESTopic* owner = nullptr;  // src: GUESS (medium) owner taken from the current topic info

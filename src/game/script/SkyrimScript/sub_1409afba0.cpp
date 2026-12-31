@@ -1,12 +1,12 @@
 // name: BSTScatterTable::Clear  // src: GUESS (confidence: medium) (locks table, walks entries releasing refcounted values, then resets size/count fields)
 // sub_1409afba0: clears all entries in a locked scatter-table and releases held references
+#include "mem_context.h"
 #include "types/Struct_1409af850.h"
 #include "polymorphic_object.h"
 #include <windows.h>
 #include <intrin.h>
 #include <stdint.h>
 
-extern "C" __declspec(thread) unsigned tls_memContext;
 
 extern "C" void* BSAutoLock_BSSpinLock_ctor(void* guard, void* lock);  // 140199fa0
 extern "C" void EmptyFunction_b1840(void* a1, void* a2);  // 1409b1840
@@ -40,19 +40,6 @@ struct LockGuard {
     }
 };
 
-struct TagScope {
-    unsigned int* ptr;
-    unsigned int old;
-    __forceinline TagScope(unsigned int tag) {
-        ptr = &tls_memContext;
-        old = *ptr;
-        *ptr = tag;
-    }
-    __forceinline ~TagScope() {
-        *ptr = old;
-    }
-};
-
 struct RefObj {
     void (**vtbl)(RefObj*, unsigned int);
     volatile long refCount;
@@ -67,7 +54,7 @@ struct Entry {
 }  // namespace
 
 extern "C" void sub_1409afba0(Struct_1409af850* self /* src: GUESS (high) */) {
-    TagScope tag(0x14);
+    AutoMemContext tag(MC_VM_SYSTEM);
     LockGuard guard((volatile unsigned long*)&self->unk10[0]);
     Entry* entries = (Entry*)self->unk40;  // src: GUESS (medium) (entry array base)
     uint32_t cap;  // src: GUESS (medium) (remaining entry count)

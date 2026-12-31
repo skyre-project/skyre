@@ -1,6 +1,7 @@
 // name: BGSBttDB::DBTraits::Create  // src: LE_MAP (?Create@DBTraits@BGSBttDB@@SAXAAV?$BSTSmartPointer@VStream@BSResource@@UBSTSmartPointerIntrusiveRefCount@@@@PBDABVArgsType@12@AAPAVBGSDistantTreeBlock@@@Z, matched within its source file (tools: small pool), confidence: high: second source: the FO4 pair found the same way)
 // sub_14050a660: TLS-tagged scope; allocate 0x88 object, init fields, publish via *outPtr, post-init call.
 // Known callee: sub_140f014c0 = BSResourceNiBinaryStream::dtor (releases niStream below).
+#include "mem_context.h"
 #include "types/MemoryManager.h"
 
 namespace {
@@ -68,7 +69,6 @@ struct TagScope {
 };
 }
 
-extern "C" __declspec(thread) unsigned tls_memContext;  // module TLS +0x768
 
 #include <stdint.h>
 #include "global_names.h"
@@ -126,7 +126,7 @@ extern "C" void sub_14050a660(void** src /* src: GUESS (low) */, char* unusedArg
     BGSDistantTreeBlock_Read(result, (NiBinaryStream*)niStream);
     Struct_14050a660_published* published = (Struct_14050a660_published*)outPtr->published;  // src: GUESS (medium) reloaded after post-init call
     unsigned savedTag = *t;  // src: GUESS (low) saved TLS tag for restore
-    *t = 0x57;
+    *t = MC_LOD_TREE;
     published->isLoaded = 1;
     Struct_14050a660_info* info = (Struct_14050a660_info*)published->info;  // src: GUESS (low) nested record
     int coordY = info->coordY;  // src: GUESS (low)

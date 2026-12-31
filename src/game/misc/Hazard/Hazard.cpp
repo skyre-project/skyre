@@ -1,7 +1,8 @@
 // Hazard: the methods of the class, one per function of the original (docs/code-layout.md).
 // Layout: types/Hazard.h
+#include "mem_context.h"
+#include "mem_context.h"
 #include "types/NiLight.h"
-#include "tls_block.h"  // ModuleTlsBlock: typing view of the module TLS block
 #include "types/Struct_1407ed910.h"
 #include "types/TESModel.h"
 #include "types/BGSHazard.h"
@@ -126,14 +127,6 @@ extern "C" void TESObjectREFR_SetActorCause(char* self, long long);  // 140300c9
 extern "C" void NiPointer_Release_9adc0(void* p);  // 14019adc0
 extern "C" int BSModelDB_Request(const char* name, void* a, void* b, unsigned c);  // 140fc8e80
 extern "C" int DAT_14369a278;
-namespace {
-struct TagScope {
-    unsigned* slot;
-    unsigned old;
-    TagScope(unsigned* s, unsigned v) : slot(s), old(*s) { *s = v; }
-    ~TagScope() { *slot = old; }
-};
-}
 extern "C" unsigned long long TESObjectCELL_GetPortalGraph(char* a);  // 1402caec0
 extern "C" unsigned char TESObjectREFR_RemoveMasterParticleAddonNodes(NiNode* self);  // 1402e5f10
 extern "C" bool TESObjectREFR_HasAddonFlags(void* a);  // 1402e63b0
@@ -193,8 +186,6 @@ extern "C" void Hazard_KillNow(void*);  // 1407eec00
 // 1407eec00
 BSA33_DEFINE_REFG20()
 struct ProcessLists;
-namespace {
-}
 extern "C" char DAT_1420a87b0[];
 extern "C" ProcessLists* DAT_14219e570;
 extern "C" char DAT_143230774[];
@@ -306,8 +297,7 @@ void** Hazard::Destruct_1407eda30() {
 // sub_1407edf50: sets TLS tag word +0x768 to 0x5e, calls vfunc on this+0xC0+0x40 and sub_140fc8e80, then restores the tag.
 int Hazard::Initialize() {
     SKD_FN(1407edf50);
-    ModuleTlsBlock* tls = (ModuleTlsBlock*)*(char**)((char*)__readgsqword(0x58) + (unsigned)g_tls_index * 8);  // src: GUESS (medium) (TLS slot base)
-    TagScope tagGuard((unsigned*)&tls->memContext, 0x5e);  // src: GUESS (medium) (restores tag on exit)
+    AutoMemContext tagGuard(MC_GAME_HAZARD);  // src: GUESS (medium) (restores tag on exit)
     unsigned callInfo[3] = {0, 3, 0x1010001};  // src: GUESS (low) (opaque config words passed to callee)
     TESModel* subObj = (TESModel*)((Struct_1407edf50_hazard*)this->hazard)->model;  // src: GUESS (medium) (sub-object at this+0xC0+0x40)
     char* name = (char*)subObj->GetModel();  // src: GUESS (medium) (string returned by vfunc, passed as name)

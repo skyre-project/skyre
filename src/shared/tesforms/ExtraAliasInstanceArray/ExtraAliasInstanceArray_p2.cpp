@@ -123,7 +123,7 @@ skipSize:
         do {
             QRec* rec = new QRec();
             FLD<QRec*>(FLD<char*>(arr, 0), off) = rec;
-            TagScope tag(0x61);
+            AutoMemContext tag(MC_GAME_EXTRADATA);
             unsigned id = 0;
             buf->ReadTag3((int*)&id);
             TESForm* form = (TESForm*)TESForm_GetFormByNumericID(id);

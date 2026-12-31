@@ -25,7 +25,7 @@ struct ExtraMBRef {
 // list lock; a null value removes the extra.
 void ExtraDataList::SetMultiBoundRef(TESObjectREFR* value /* src: GUESS (medium) */) {
     SKD_FN(14016a640);
-    TagScope tag(0x61);
+    AutoMemContext tag(MC_GAME_EXTRADATA);
     ListLock lk((char*)&this->_lock);
     if (value == nullptr) {
         BaseExtraList_RemoveExtraByType(this, 0x60);

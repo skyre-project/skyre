@@ -1,3 +1,4 @@
+#include "mem_context.h"
 // Shared template for the registry-registration static-initializer thunks
 // (stride 0x80 family at 0x14002c0c0..0x14002f240, 116 bytes each).
 //
@@ -17,13 +18,6 @@ extern "C" Registry* GameSettingCollection_GetSingleton();  // 1401499e0: single
 extern "C" int atexit(void (*)(void));
 
 // Per-thread tag word living at module-TLS +0x768; defined once (selectany) in this header.
-extern "C" __declspec(thread) unsigned tls_memContext;
-
-struct TagScope {
-    unsigned saved;
-    explicit TagScope(unsigned t) : saved(tls_memContext) { tls_memContext = t; }
-    ~TagScope() { tls_memContext = saved; }
-};
 
 // One thunk: FN registers descriptor DESC (vtable-ish object) and schedules DTOR at exit.
 #define REGISTER_SETTING_OBJECT(FN, DESC, DTOR) \
@@ -31,7 +25,7 @@ struct TagScope {
     extern "C" void DTOR(void); \
     extern "C" void FN(void) { \
         { \
-            TagScope scope(0x66); \
+            AutoMemContext scope(MC_GAME_SETTINGS); \
             Registry* r = GameSettingCollection_GetSingleton(); \
             r->v1(DESC); \
         } \

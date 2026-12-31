@@ -1,6 +1,7 @@
 // name: ReadHkArrayInt16  // src: GUESS (confidence: medium) (reads int32 count then 2*count bytes into arr->p via stream vtable; mirrors sibling for 1-byte eleme)
 // sub_1410aaa40: like sub_1410aa910 but for 2-byte elements (hkArray<short>): int32 count, then 2*count bytes.
 // Returns 4 + 2*count.
+#include "mem_context.h"
 #include "types/hkContainerHeapAllocator__Allocator.h"
 #include "types/NiBinaryStream.h"
 #include "types/NiStream.h"
@@ -15,15 +16,13 @@ struct ArrData {
 };
 }
 
-extern "C" __declspec(thread) unsigned tls_memContext;
 extern "C" void hkArrayUtil_reserve(void* alloc, void* d, int count, int elemSize);  // 140aa36f0
 extern "C" char DAT_1420bce08[];
 
 typedef int (*StreamRead)(void* s, void* dst, int n, int* elemSize, int flag);
 
 extern "C" int sub_1410aaa40(NiStream* self, ArrData* arr /* src: GUESS (medium) */) {
-    unsigned prevTag = tls_memContext;  // src: GUESS (medium)
-    tls_memContext = 0x2f;
+    AutoMemContext tag(MC_HAVOK_SYSTEM);
     arr->n = 0;
     int cap = arr->cap;  // src: GUESS (medium)
     if (cap >= 0) {
@@ -52,6 +51,5 @@ extern "C" int sub_1410aaa40(NiStream* self, ArrData* arr /* src: GUESS (medium)
         readSize = 2;
         *(int*)&stream->_absoluteCurrentPos += (((StreamRead)stream->_readFn))(stream, arr->p, count * 2, &readSize, 1);
     }
-    tls_memContext = prevTag;
     return count * 2 + 4;
 }

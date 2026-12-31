@@ -1,6 +1,7 @@
 // BSEffectShaderPropertyColorController: the methods of the class, one per function of the original (docs/code-layout.md).
 // Layout: types/BSEffectShaderPropertyColorController.h
 // Part 2: methods whose helper headers / declarations cannot share a translation unit with BSEffectShaderPropertyColorController.cpp.
+#include "mem_context.h"
 #include "types/BSEffectShaderPropertyColorController.h"
 #include "types/MemoryManager.h"
 #include "types/NiPoint3InterpController.h"
@@ -37,7 +38,7 @@ __int64 BSEffectShaderPropertyColorController::CopyMembers(BSEffectShaderPropert
 // static
 BSEffectShaderPropertyColorController* BSEffectShaderPropertyColorController::Create() {
     SKD_FN(14157c730);
-    unsigned* tlsSlot = (unsigned*)((char*)((char**)__readgsqword(0x58))[g_tls_index] + 0x768);  // src: GUESS (medium)
+    unsigned* tlsSlot = &tls_memContext;  // src: GUESS (medium)
     TagScope tagScope(tlsSlot);  // src: GUESS (medium)
     BSEffectShaderPropertyColorController* ctrl =  // src: GUESS (low)
         (BSEffectShaderPropertyColorController*)MemoryManager::Instance().Allocate(0x58, 0, 0);  // src: GUESS (medium)

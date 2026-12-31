@@ -1,5 +1,6 @@
 // QueuedHead: the methods of the class, one per function of the original (docs/code-layout.md).
 // Layout: types/QueuedHead.h
+#include "mem_context.h"
 #include "types/NiRefObject.h"
 #include "types/IOManager.h"
 #include "types/TESNPC.h"
@@ -92,15 +93,9 @@ static_assert(sizeof(Struct_140198150_handleObj) == 0x48, "Struct_140198150_hand
 }
 extern "C" QueuedFile* QueuedFile_ctor(QueuedFile* self, unsigned char prio, QueuedReference* arg);  // 140fc7900
 extern "C" char DAT_1417ef560[];
-extern "C" __declspec(thread) unsigned tls_memContext;
 extern "C" bool BSPointerHandleManagerInterface_GetSmartPointer(unsigned* handle, char** out);  // 14017ebe0
 extern "C" long long TESNPC_InitHead(char* self, void** pp, void* arg);  // 1403c3b70
 namespace {
-struct TagScope {
-    unsigned old;
-    TagScope(unsigned v) : old(tls_memContext) { tls_memContext = v; }
-    ~TagScope() { tls_memContext = old; }
-};
 struct RefGuard {
     char* p;
     ~RefGuard() {
@@ -137,19 +132,6 @@ extern "C" void TESNPC_AttachHead(TESNPC* self, void* ref, void* slot);  // 1403
 extern "C" void Actor_CallCurrentProcess_96ba0(void* a, void* aw2);  // 140696ba0
 extern "C" void BSShaderProperty_SetFadeNodeRecurse(void* p1, BSFadeNode* p2);  // 1414e7f80
 // 1414e7f80
-namespace {
-struct TagScope_140198080 {
-    unsigned old;
-    __forceinline TagScope_140198080(unsigned tag) {
-        old = tls_memContext;
-        tls_memContext = tag;
-    }
-    __forceinline ~TagScope_140198080() {
-        tls_memContext = old;
-    }
-};
-}
-
 // sub_140197ea0  name: QueuedHead::QueuedHead  // src: LE_MAP (??0QueuedHead@@QAE@V?$BSPointerHandle@VTESObjectREFR@@V?$BSUntypedPointerHandle@$0BA@$09@@@@W4IO_TASK_PRIORITY@@PAVQueuedFile@@@Z, matched within its source file (tools: small pool), confidence: medium: score 11.5, gap 9.3)
 // sub_140197ea0: construct QueuedHead-style object (base init, vtable, copy dword, zero two qwords); returns this.
 QueuedHead* QueuedHead::Construct(unsigned int* srcValue /* src: GUESS (low) */, unsigned int prio /* src: GUESS (medium) */, QueuedReference* arg /* src: GUESS (low) */) {
@@ -168,7 +150,7 @@ QueuedHead* QueuedHead::Construct(unsigned int* srcValue /* src: GUESS (low) */,
 // Under alloc tag 0x51: fetch the object behind the handle at +0x38, call sub_1403c3b70 on its +0x40 child, release.
 unsigned QueuedHead::Run_140197ef0() {
     SKD_FN(140197ef0);
-    TagScope tag(0x51);  // src: GUESS (high)
+    AutoMemContext tag(MC_FG_SYSTEM);  // src: GUESS (high)
     RefGuard g = {0};  // src: GUESS (medium)
     // +0x38 is an opaque handle inside the padding; resolved into g.p
     BSPointerHandleManagerInterface_GetSmartPointer(&this->refHandle, &g.p);
@@ -177,7 +159,7 @@ unsigned QueuedHead::Run_140197ef0() {
         child = (TESNPC*)((Struct_140197ef0_p*)g.p)->actorBase;
     if (child)
         TESNPC_InitHead((char*)child, (void**)&this->faceGenNiNode, &this->faceGenGeomEntry);
-    return tag.old;
+    return tag.iOldMemContext;
 }
 
 // sub_140197fb0  name: QueuedHead::GetDescription  // src: LE_MAP (?GetDescription@QueuedHead@@UBE_NPADI@Z, matched by vtable slot 0x4 of QueuedHead)
@@ -321,7 +303,7 @@ void QueuedHead::DoOnChildrenFinished() {
 void QueuedHead::Attach(TESObjectREFR* src /* src: GUESS (medium) */) {
     SKD_FN(140198080);
     QueuedHead* holder /* src: GUESS (low) */ = this;
-    TagScope_140198080 tag(0x51);  // src: GUESS (low)
+    AutoMemContext tag(MC_FG_SYSTEM);  // src: GUESS (low)
     TESActorBase* objectRef = (TESActorBase*)(*(char**)&src->data.objectReference);  // src: GUESS (medium)
     TESNPC_AttachHead((TESNPC*)objectRef, src, &holder->faceGenNiNode);
     NiAVObject* node3D = src->Get3D1(false);  // src: GUESS (medium)

@@ -11,7 +11,6 @@ extern "C" unsigned int BSTArray_Push_322e0(void* keyframes, BSFaceGenKeyframe* 
 // 1404322e0: PushBack
 namespace {
 
-constexpr unsigned int kAllocationTag = 0x54;
 constexpr unsigned char kNoExpression = 0xFF;
 
 __forceinline const BSFaceGenKeyframeExclusive_vtbl* Vtable(const BSFaceGenKeyframe* keyframe) {
@@ -60,7 +59,7 @@ __forceinline BSFaceGenKeyframe* Construct(void* memory, unsigned int type) {
 // expression, an empty keyframe halfway lets it fade before the new one comes. Returns whether the list is of this type.
 bool BSFaceGenKeyframeExclusive::AddToList(clib::BSTArray<BSFaceGenKeyframe*>* keyframes /* src: GUESS (high) */) {
     SKD_FN(1404308d0);
-    game::AllocationTag tag(kAllocationTag);  // src: GUESS (high)
+    AutoMemContext tag(MC_FG_ANIM);  // src: GUESS (high)
     float timer = this->timer;  // src: GUESS (high)
     if (timer < 0.0f || keyframes->size == 0)
         return false;

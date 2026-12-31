@@ -1,5 +1,6 @@
 // BGSEntryPointFunctionDataBooleanGraphVariable: the methods of the class, one per function of the original (docs/code-layout.md).
 // Layout: types/BGSEntryPointFunctionDataBooleanGraphVariable.h
+#include "mem_context.h"
 #include "types/IAnimationGraphManagerHolder.h"
 #include "polymorphic_object.h"
 #include "tls_block.h"  // ModuleTlsBlock: typing view of the module TLS block
@@ -79,14 +80,6 @@ extern "C" bool BSString_Set_0d710(BSStr* self, const char* src, unsigned reserv
 extern "C" void TESFile_GetChunkData(char* a, char* b);  // 1401cdf30
 extern "C" unsigned long long* MemoryManager_AutoScrapBuffer_ctor(unsigned long long* out, unsigned long long size, unsigned long long align);  // 140cddf40
 extern "C" void MemoryManager_AutoScrapBuffer_dtor(unsigned long long* pp);  // 140cddfd0
-extern "C" __declspec(thread) unsigned tls_memContext;
-namespace {
-struct TagScope {
-    unsigned old;
-    explicit TagScope(unsigned v) : old(tls_memContext) { tls_memContext = v; }
-    ~TagScope() { tls_memContext = old; }
-};
-}
 struct Obj;
 extern "C" void** BSAutoLock_BSSpinLock_ctor(void** guard, volatile unsigned long* lock);  // 140199fa0
 extern "C" void BGSEntryPoint_HandleEntryPoint(int id_, Obj* obj, ...);  // 14038cff0
@@ -101,7 +94,7 @@ extern "C" void operator_delete_sized(void* block, unsigned int size);  // 1415a
 bool BGSEntryPointFunctionDataBooleanGraphVariable::CopyFrom(TESFile* source__p /* src: GUESS (low) */) {
     TESFile* source = source__p;
     SKD_FN(14038e5b0);
-    TagScope tag(0x65);  // src: GUESS (medium) (RAII TLS tag held for the copy)
+    AutoMemContext tag(MC_GAME_FORMS);  // src: GUESS (medium) (RAII TLS tag held for the copy)
     unsigned long long allocBuf;  // src: GUESS (medium) (sized from source+0x2A0, filled by sub_140cddf40)
     MemoryManager_AutoScrapBuffer_ctor(&allocBuf, source->actualChunkSize, 8);
     char* buffer = (char*)allocBuf;  // src: GUESS (medium) (allocation result)

@@ -1,5 +1,6 @@
 // name: ShadowSceneNode::UpdateChildGeometryFlags  // src: GUESS (confidence: low) (iterates child array under spin lock, RTTI-filters children, writes three flag bytes into 0x38-byte )
 // Iterates child nodes, matches RTTI, looks up scatter-table index, and updates 3 flag bytes from virtual property queries.
+#include "mem_context.h"
 #include <windows.h>
 #include <intrin.h>
 #include <stdint.h>
@@ -56,7 +57,6 @@ struct Struct_14054b580_self {
 static_assert(sizeof(Struct_14054b580_self) == 0xA8, "Struct_14054b580_self layout");
 }
 
-extern "C" __declspec(thread) unsigned tls_memContext;
 
 extern "C" void** BSAutoLock_BSSpinLock_ctor(void** guard, volatile unsigned long* lock);  // 140199fa0
 extern "C" void* BShkbAnimationGraph_GetClassID();  // 140bd2ff0
@@ -68,19 +68,6 @@ extern "C" char DAT_1432047c8[];
 extern "C" char DAT_1432047d0[];
 
 namespace {
-
-struct TagScope {
-    unsigned* ptr;
-    unsigned old;
-    __forceinline TagScope(unsigned tag) {
-        ptr = &tls_memContext;
-        old = *ptr;
-        *ptr = tag;
-    }
-    __forceinline ~TagScope() {
-        *ptr = old;
-    }
-};
 
 struct SpinLockGuard {
     volatile unsigned long* lock;
@@ -125,7 +112,7 @@ struct ScatterTable {
 
 // locals: src: GUESS (confidence: medium) (named from their use)
 extern "C" void sub_14054b580(Struct_14054b580_self* self /* src: GUESS (high) */, Struct_14054b580_ctxPtr* ctxPtr /* src: GUESS (low) */) {
-    TagScope tag(0x3A);
+    AutoMemContext tag(MC_HAVOK_BEHAVIOR);
     SpinLockGuard guard((volatile unsigned long*)&self->lock);
 
     unsigned count = self->count;

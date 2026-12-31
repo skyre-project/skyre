@@ -1,5 +1,6 @@
 // ExtraReflectorRefs: the methods of the class, one per function of the original (docs/code-layout.md).
 // Layout: types/ExtraReflectorRefs.h
+#include "mem_context.h"
 #include "extra_data_base_ctor.h"
 #include "types/ExtraReflectorRefs.h"
 #include <windows.h>
@@ -91,17 +92,6 @@ struct Struct_140183940_self {
 };
 static_assert(sizeof(Struct_140183940_self) == 0x24, "Struct_140183940_self layout");
 }
-namespace {
-struct TagScope_140183940 {
-    unsigned old;
-    TagScope_140183940() {
-        old = tls_memContext;
-        tls_memContext = 0x61;
-    }
-    ~TagScope_140183940() { tls_memContext = old; }
-};
-}
-
 // sub_14017b440  name: ExtraReflectorRefs::ExtraReflectorRefs  // src: FO4_PDB (ExtraReflectorRefs::ExtraReflectorRefs, vtref sim 0.73)
 // ExtraReflectorRefs ctor
 void* ExtraReflectorRefs::Construct() {
@@ -133,10 +123,10 @@ ExtraReflectorRefs* ExtraReflectorRefs::Destruct_14017d870(char freeFlag /* src:
 
 // sub_140183650  name: ExtraReflectorRefs::InitItem  // src: FO4_PDB (order: between 140182fb0 and 140183bd0; position, no other candidate close, callees or strings agree, 1 direct neighbour paired; FO4 size 341, here 367)
 // sub_140183650 -- walk the id array at param_1 (+0x10 data / +0x20 count): resolve each id to a
-// form, drop invalid entries, and refresh valid ones' mapping against targetRef. TagScope(0x61).
+// form, drop invalid entries, and refresh valid ones' mapping against targetRef. AutoMemContext(0x61).
 void ExtraReflectorRefs::InitItem(TESObjectREFR* targetRef /* src: GUESS (low) target container */) {
     SKD_FN(140183650);
-    TagScope tag(0x61);
+    AutoMemContext tag(MC_GAME_EXTRADATA);
 
     unsigned long long index = 0;  // src: GUESS (medium) loop cursor over id array
     if ((int)this->refs.size != 0) {
@@ -206,11 +196,11 @@ bool ExtraReflectorRefs::IsNotEqual(BSExtraData* b__p) {
 
 // sub_1401837d0  name: ExtraReflectorRefs::Copy  // src: FO4_PDB (order: between 140183650 and 140183bd0; position, no other candidate close, callees or strings agree, 2 direct neighbours paired; FO4 size 346, here 347)
 // sub_1401837d0 -- when param_1 and param_2 are the same extra-data type, clear param_1's int
-// array and append all of param_2's elements into it (growing as needed). TagScope(0x61) + nested.
+// array and append all of param_2's elements into it (growing as needed). AutoMemContext(0x61) + nested.
 void ExtraReflectorRefs::Copy(long long* srcArr /* src: GUESS (medium) */) {
     SKD_FN(1401837d0);
     Struct_1401837d0_dst* dst /* src: GUESS (medium) */ = (Struct_1401837d0_dst*)this;
-    TagScope tag(0x61);  // src: GUESS (low)
+    AutoMemContext tag(MC_GAME_EXTRADATA);  // src: GUESS (low)
 
     int dstType = ((long long (*)(long long*))(*(const ExtraReflectorRefs_vtbl**)dst)->GetType)((long long*)dst);  // src: GUESS (medium)
     int srcType = ((long long (*)(long long*))(*(const BSExtraData_vtbl**)srcArr)->GetType)(srcArr);  // src: GUESS (medium)
@@ -218,13 +208,11 @@ void ExtraReflectorRefs::Copy(long long* srcArr /* src: GUESS (medium) */) {
         long long* dstData = (long long*)dst + 2;  // src: GUESS (medium)
         {
             // Temporarily retag allocations to 0x61 while the old buffer is freed.
-            unsigned savedTag = tls_memContext;  // src: GUESS (medium)
-            tls_memContext = 0x61;
+            AutoMemContext contextScope(MC_GAME_EXTRADATA);
             if (*dstData != 0) {
                 BSTArrayHeapAllocator_Deallocate(dstData);
                 dst->refCount = 0;
             }
-            tls_memContext = savedTag;
         }
         // Reserve room for the existing count plus the incoming count.
         unsigned newCap = (int)srcArr[4] + (int)((long long*)dst)[4];  // src: GUESS (medium)
@@ -256,7 +244,7 @@ void ExtraReflectorRefs::Copy(long long* srcArr /* src: GUESS (medium) */) {
 void ExtraReflectorRefs::ClearReferenceData() {
     SKD_FN(140183940);
     Struct_140183940_self* self /* src: GUESS (low) (only offsets 0x10 and 0x20 are used) */ = (Struct_140183940_self*)this;
-    TagScope_140183940 tag;
+    AutoMemContext tag(MC_GAME_EXTRADATA);
     void** holder = (void**)&self->refList;  // src: GUESS (medium) (pointer slot at +0x10, released when set)
     if (*holder) {
         BSTArrayHeapAllocator_Deallocate(holder);

@@ -1,5 +1,6 @@
 // name: BGSQuestAliasTarget::Init  // src: GUESS (confidence: low) (fills a 5-slot struct from args, then swaps refcounted singleton into slot 1; caller is ResolveAlias)
 // Initializes a 5-qword struct and assigns the lazily-created refcounted singleton DAT_1431e0778.
+#include "mem_context.h"
 #include "types/NiRefObject.h"
 #include "types/MemoryManager.h"
 #include "types/TESObjectREFR.h"
@@ -39,7 +40,6 @@ struct Struct_1403dde90_self {
 static_assert(sizeof(Struct_1403dde90_self) == 0x28, "Struct_1403dde90_self layout");
 }
 
-extern "C" __declspec(thread) unsigned tls_memContext;
 extern "C" char* DAT_1431e0778;
 extern "C" void* DAT_1431df268;
 
@@ -80,7 +80,7 @@ extern "C" void* sub_1403dde90(Struct_1403dde90_self* self /* src: GUESS (medium
     RefPtr localGuard;
     unsigned* tlsSlot = &tls_memContext;
     unsigned oldTag = *tlsSlot;
-    *tlsSlot = 0x5A;
+    *tlsSlot = MC_GAME_MISC;
 
     TESObjectREFR* instance = (TESObjectREFR*)TESQuest_pLocationsTestCharacter;  // src: GUESS (low)
     if (!instance) {

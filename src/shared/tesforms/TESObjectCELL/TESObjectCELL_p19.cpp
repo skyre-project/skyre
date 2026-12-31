@@ -1,6 +1,7 @@
 // TESObjectCELL: the methods of the class, one per function of the original (docs/code-layout.md).
 // Layout: types/TESObjectCELL.h
 // Part 2: methods whose helper headers / declarations cannot share a translation unit with TESObjectCELL.cpp.
+#include "mem_context.h"
 #include "types/NiTObjectArray.h"
 #include "types/BSMultiBoundNode.h"
 #include "types/BSMapBase.h"
@@ -175,7 +176,7 @@ __forceinline void relNi1(long long* p) {
 void TESObjectCELL::TestObjectAgainstMultibounds(TESObjectREFR* targetRef /* src: GUESS (low) */, char allowAsync /* src: GUESS (low) */, char forceRecheck /* src: GUESS (low) */) {
     SKD_FN(1402ca230);
     unsigned saved = tls_memContext;
-    tls_memContext = 0x6a;
+    tls_memContext = MC_GAME_CELL;
 
     NiAVObject* targetObject;
     if (targetRef == 0 ||

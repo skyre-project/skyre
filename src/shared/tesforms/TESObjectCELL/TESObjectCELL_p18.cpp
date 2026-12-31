@@ -1,5 +1,6 @@
 // TESObjectCELL: the methods of the class, one per function of the original (docs/code-layout.md).
 // Layout: types/TESObjectCELL.h
+#include "mem_context.h"
 #include "types/TESBoundObject.h"
 #include "engine_slots.h"
 #include "types/BSHandleRefObject.h"
@@ -71,15 +72,6 @@ struct Opaque_1402d9b30_resolved;
 extern "C" bool tArray_RemoveFirstInt(void* arr, int* key);  // 1402dc220
 extern "C" void BSSimpleList_delete_dc830(void*, int);  // 1402dc830
 namespace {
-extern "C" __declspec(thread) unsigned tls_memContext;
-struct TagScope {
-    unsigned old;
-    TagScope(unsigned t /* src: GUESS (high) (new alloc tag value) */) {
-        old = tls_memContext;
-        tls_memContext = t;
-    }
-    ~TagScope() { tls_memContext = old; }
-};
 struct Node {
     int key;
     int pad;
@@ -98,12 +90,6 @@ typedef void* (*AllocFn)(char* map);
 typedef void* (*RefVfn)(char* self);
 
 inline void** vt(char* map) { return *(void***)map; }
-struct TagScope_1402d94b0 {
-    unsigned* p;
-    unsigned old;
-    TagScope_1402d94b0(unsigned v) : p(&tls_memContext), old(*p) { *p = v; }
-    ~TagScope_1402d94b0() { *p = old; }
-};
 struct RefPtr {
     char* p;
     RefPtr() : p(0) {}
@@ -115,14 +101,6 @@ struct RefPtr {
 }
 extern "C" void Sky_RemoveSkyStaticReference(void* mgr, void* key);  // 140419020
 namespace {
-struct TagScope_1402d97c0 {
-    unsigned old;
-    TagScope_1402d97c0(unsigned v) {
-        old = tls_memContext;
-        tls_memContext = v;
-    }
-    ~TagScope_1402d97c0() { tls_memContext = old; }
-};
 struct RefG {
     char* p;
     explicit RefG(char* q) : p(q) {}
@@ -165,24 +143,6 @@ struct MapP {
 };
 }
 namespace {
-struct TagScope_1402d9b30 {
-    unsigned old;
-    TagScope_1402d9b30(unsigned v) {
-        old = tls_memContext;
-        tls_memContext = v;
-    }
-    ~TagScope_1402d9b30() { tls_memContext = old; }
-};
-}
-namespace {
-struct TagScope_1402d9dd0 {
-    unsigned old;
-    TagScope_1402d9dd0(unsigned v) {
-        old = tls_memContext;
-        tls_memContext = v;
-    }
-    ~TagScope_1402d9dd0() { tls_memContext = old; }
-};
 struct RefG_1402d9dd0 {
     char* p;
     explicit RefG_1402d9dd0(char* q) : p(q) {}
@@ -202,7 +162,7 @@ struct LNode {
 // sub_1402d9280 -- under alloc tag 0x6a, remove key from two arrays and from the keyed list in the sub-object at +0x130
 void TESObjectCELL::RemoveEmittanceRef(int* key /* src: GUESS (medium) (key searched for in the lists) */) {
     SKD_FN(1402d9280);
-    TagScope tagScope(0x6a);  // src: GUESS (high) (RAII restore of the alloc tag)
+    AutoMemContext tagScope(MC_GAME_CELL);  // src: GUESS (high) (RAII restore of the alloc tag)
     if (this->loadedData != nullptr) {
         tArray_RemoveFirstInt((char*)&((BGSLightingTemplate*)(*(BGSLightingTemplate**)&this->loadedData))->data.clipDist, key);
         LOADED_CELL_DATA* tmpl = this->loadedData;  // src: GUESS (low) (base pointer for the +0x30 list head and +0x58 array)
@@ -241,7 +201,7 @@ void TESObjectCELL::RemoveEmittanceRef(int* key /* src: GUESS (medium) (key sear
 // locals: src: GUESS (confidence: medium) (named from their use)
 void TESObjectCELL::AddEmittanceRef(unsigned* handle) {
     SKD_FN(1402d94b0);
-    TagScope_1402d94b0 tag(0x6a);
+    AutoMemContext tag(MC_GAME_CELL);
     RefPtr rp;
     char*& ref = rp.p;
     BSPointerHandleManagerInterface_GetSmartPointer(handle, (Struct_14017be10*)&ref);
@@ -328,7 +288,7 @@ done:;
 // hash maps on the owner (+0x130), chosen by the object kind; releases the looked-up object at the end.
 void TESObjectCELL::RemoveReferenceFromMaps(int* refKey /* src: GUESS (medium) */) {
     SKD_FN(1402d97c0);
-    TagScope_1402d97c0 tag(0x6a);  // src: GUESS (low) alloc-tag scope guard
+    AutoMemContext tag(MC_GAME_CELL);  // src: GUESS (low) alloc-tag scope guard
     TESObjectREFR* out = 0;  // src: GUESS (medium) out-param receiving the looked-up object
     BSPointerHandleManagerInterface_GetSmartPointer((unsigned*)refKey, (Struct_14017be10*)&out);
     RefG g(0);  // src: GUESS (low) releases looked-up object on scope exit
@@ -410,7 +370,7 @@ void TESObjectCELL::RemoveReferenceFromMaps(int* refKey /* src: GUESS (medium) *
 // key via sub_1402f60c0(key, &tmp) and pass it to sub_1402dc220(this->+0x130 + 0x148, resolved).
 void TESObjectCELL::AddLightingTemplateEntry(TESObjectREFR* key /* src: GUESS (low) (lookup key passed to sub_1402f60c0) */) {
     SKD_FN(1402d9b30);
-    TagScope_1402d9b30 tag(0x6a);  // src: GUESS (medium) (RAII allocation-tag scope for the duration of the insert)
+    AutoMemContext tag(MC_GAME_CELL);  // src: GUESS (medium) (RAII allocation-tag scope for the duration of the insert)
     if (this->loadedData != nullptr && key != 0) {
         char resolvedBuf[8];  // src: GUESS (low) (scratch out-param for sub_1402f60c0)
         Opaque_1402d9b30_resolved* resolved = (Opaque_1402d9b30_resolved*)key->GetHandle((unsigned*)resolvedBuf);  // src: GUESS (medium) (return value passed on to sub_1402dc220)
@@ -423,7 +383,7 @@ void TESObjectCELL::AddLightingTemplateEntry(TESObjectREFR* key /* src: GUESS (l
 // (head embedded at +0xf0 of the +0x130 object), then look the object up and call its vfunc +0x58 (0x4000000).
 void TESObjectCELL::RemoveActivatingRef(int* entryId /* src: GUESS (medium) */) {
     SKD_FN(1402d9dd0);
-    TagScope_1402d9dd0 tag(0x6a);
+    AutoMemContext tag(MC_GAME_CELL);
     LOADED_CELL_DATA* owner = this->loadedData;  // src: GUESS (medium)
     if (owner) {
         LNode* listHead = (LNode*)&owner->activatingRefs;  // src: GUESS (medium)

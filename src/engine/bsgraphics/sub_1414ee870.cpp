@@ -1,5 +1,6 @@
 // name: BSGraphics_BindPairAndDispatch  // src: GUESS (confidence: low) (binds pointer and int entries at slots 0/1, calls target vtable+8 with owner context, then unbinds)
 // Binds two temporary entries (pointer and int) on a target object and invokes its virtual method +0x8.
+#include "mem_context.h"
 #include "types/ImageSpaceEffect.h"
 #include "types/NiSourceTexture.h"
 #include <intrin.h>
@@ -7,7 +8,6 @@
 #include "global_names.h"  // global names
 struct NiSourceTexture;
 
-extern "C" __declspec(thread) unsigned tls_memContext;
 extern "C" __m128i DAT_141b3d490;
 
 extern "C" long long ReleaseRefCountedSlot_54ed0(void* refSlot);  // 141554ed0
@@ -15,15 +15,6 @@ extern "C" void ImageSpaceTexture_SetTextureRenderTarget(void* self, int a2);  /
 extern "C" void BSTSmartPointer_Assign_54fe0(void* self, NiSourceTexture* p);  // 141554fe0
 
 namespace {
-struct TagScope {
-    unsigned old;
-    __forceinline TagScope(unsigned tag) : old(tls_memContext) {
-        tls_memContext = tag;
-    }
-    __forceinline ~TagScope() {
-        tls_memContext = old;
-    }
-};
 
 struct Entry {
     volatile long* p;
@@ -40,7 +31,7 @@ struct Entry {
 extern "C" void sub_1414ee870(char* owner /* src: GUESS (low) */, ImageSpaceEffect* target /* src: GUESS (medium) */,
                               NiSourceTexture* srcRef /* src: GUESS (low) */, int value /* src: GUESS (low) */,
                               __int64 extra /* src: GUESS (low) */) {
-    TagScope tag(0x21);
+    AutoMemContext tag(MC_RENDER_IMAGESPACE);
     Entry ptrEntry;  // src: GUESS (medium) bound to srcRef
     Entry intEntry;  // src: GUESS (medium) bound to value
     BSTSmartPointer_Assign_54fe0(&ptrEntry, srcRef);

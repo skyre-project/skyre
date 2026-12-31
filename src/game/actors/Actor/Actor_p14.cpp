@@ -1,6 +1,7 @@
 // Actor: the methods of the class, one per function of the original (docs/code-layout.md).
 // Layout: types/Actor.h
 // Part 14: methods whose helper headers / declarations cannot share a translation unit with Actor.cpp.
+#include "mem_context.h"
 #include "types/BGSDefaultObjectManager.h"
 #include "types/BSPathingRequest.h"
 #include "types/NiInterpController.h"
@@ -800,28 +801,7 @@ extern "C" __int64 sub_1403e8b50(TESRace* a, int b, int c);
 // Opaque_1406cb840_arg: an object the code only passes on; src: SHAPE (class not known)
 struct Opaque_1406cb840_arg;
 extern "C" void AIProcess_SetLastHitData(AIProcess* self, Opaque_1406cb840_arg* arg) throw(...);  // 140727990
-namespace {
-struct TagScope_1406cb840 {
-    unsigned old;
-    __forceinline TagScope_1406cb840(unsigned tag) : old(tls_memContext) {
-        tls_memContext = tag;
-    }
-    __forceinline ~TagScope_1406cb840() {
-        tls_memContext = old;
-    }
-};
-}
 extern "C" void AIProcess_ClearLastHitData(AIProcess*) throw(...);  // 140727a40
-namespace {
-struct TagScope_1406cb8b0 {
-    unsigned saved;
-    TagScope_1406cb8b0() {
-        saved = tls_memContext;
-        tls_memContext = 0x74;
-    }
-    ~TagScope_1406cb8b0() { tls_memContext = saved; }
-};
-}
 extern "C" unsigned int Actor_GetCurrentVoiceState(char* a);  // 1406d9250
 namespace {
 // Struct_140672750_child: a record only this function uses, as far as it is known; src: SHAPE (class not known)
@@ -887,30 +867,29 @@ bool Actor::CanPlayAnimationGraphAction() {
         if (holder->GetAnimationGraphManagerImpl(&refObj)) {
             bool variableFound = false;  // src: GUESS (medium)
             BSAnimationGraphManager* obj = (BSAnimationGraphManager*)refObj;  // src: GUESS (medium)
-            unsigned* tlsSlot = &tls_memContext;
-            unsigned oldTag = *tlsSlot;
             // mark this thread's TLS slot while the object lock is held
-            *tlsSlot = 0x3A;
             {
-                LockGuard lk((volatile unsigned long*)&obj->updateLock);
-                unsigned int idx = obj->activeGraph;  // src: GUESS (low)
-                if (idx < obj->graphs.size) {
-                    char* base = (*(int*)&obj->graphs.capacity) < 0 ? (char*)&obj->graphs.data : (char*)obj->graphs.data;
-                    Struct_1406b13d0_entry* entry = ARRAY_ELEMENT(Struct_1406b13d0_entry, base, idx);
-                    FixedStrings* syncVarName = FixedStrings_GetSingleton();
-                    BShkbAnimationGraph_GetGraphVariableBool((char*)entry->graph, (unsigned long long*)(&syncVarName->bIsSynced), &variableFound, 0);
-                    // fall through to the next graph variable until one is found
-                    if (!variableFound) {
-                        FixedStrings* speedVarName = FixedStrings_GetSingleton();
-                        BShkbAnimationGraph_GetGraphVariableBool((char*)entry->graph, (unsigned long long*)(&speedVarName->bSpeedSynced), &variableFound, 0);
+                AutoMemContext tag(MC_HAVOK_BEHAVIOR);
+                {
+                    LockGuard lk((volatile unsigned long*)&obj->updateLock);
+                    unsigned int idx = obj->activeGraph;  // src: GUESS (low)
+                    if (idx < obj->graphs.size) {
+                        char* base = (*(int*)&obj->graphs.capacity) < 0 ? (char*)&obj->graphs.data : (char*)obj->graphs.data;
+                        Struct_1406b13d0_entry* entry = ARRAY_ELEMENT(Struct_1406b13d0_entry, base, idx);
+                        FixedStrings* syncVarName = FixedStrings_GetSingleton();
+                        BShkbAnimationGraph_GetGraphVariableBool((char*)entry->graph, (unsigned long long*)(&syncVarName->bIsSynced), &variableFound, 0);
+                        // fall through to the next graph variable until one is found
                         if (!variableFound) {
-                            FixedStrings* interpVarName = FixedStrings_GetSingleton();
-                            BShkbAnimationGraph_GetGraphVariableBool((char*)entry->graph, (unsigned long long*)(&interpVarName->bDisableInterp), &variableFound, 0);
+                            FixedStrings* speedVarName = FixedStrings_GetSingleton();
+                            BShkbAnimationGraph_GetGraphVariableBool((char*)entry->graph, (unsigned long long*)(&speedVarName->bSpeedSynced), &variableFound, 0);
+                            if (!variableFound) {
+                                FixedStrings* interpVarName = FixedStrings_GetSingleton();
+                                BShkbAnimationGraph_GetGraphVariableBool((char*)entry->graph, (unsigned long long*)(&interpVarName->bDisableInterp), &variableFound, 0);
+                            }
                         }
                     }
                 }
             }
-            *tlsSlot = oldTag;
             valid = !variableFound;
         }
     }
@@ -2169,7 +2148,7 @@ __int64 Actor::LookupRaceKeyedData(int key /* src: GUESS (medium) */) {
 void Actor::SetLastHitData(void* arg__p) {
     SKD_FN(1406cb840);
     Opaque_1406cb840_arg* arg /* src: GUESS (low) */ = (Opaque_1406cb840_arg*)arg__p;
-    TagScope_1406cb840 scope(0x74);  // src: GUESS (medium) // RAII restore of the TLS alloc tag
+    AutoMemContext scope(MC_AI_COMBAT);  // src: GUESS (medium) // RAII restore of the TLS alloc tag
     AIProcess* process = this->currentProcess;  // src: GUESS (low)
     if (process)
         AIProcess_SetLastHitData(process, arg);  // src: GUESS (low)
@@ -2179,7 +2158,7 @@ void Actor::SetLastHitData(void* arg__p) {
 // sub_1406cb8b0 -- with the module-TLS tag word held at 0x74, if this->+0xf8 is set call sub_140727a40 on it.
 void Actor::ClearLastHitData() {
     SKD_FN(1406cb8b0);
-    TagScope_1406cb8b0 guard;
+    AutoMemContext guard(MC_AI_COMBAT);
     AIProcess* process = this->currentProcess;  // src: GUESS (high) (name from currentProcess field)
     if (process != 0)
         AIProcess_ClearLastHitData(process);

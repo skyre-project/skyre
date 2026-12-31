@@ -1,6 +1,7 @@
 // bhkOrientHingedBodyAction: the methods of the class, one per function of the original (docs/code-layout.md).
 // Layout: types/bhkOrientHingedBodyAction.h
 // Part 2: methods whose helper headers / declarations cannot share a translation unit with bhkOrientHingedBodyAction.cpp.
+#include "mem_context.h"
 #include "types/MemoryManager.h"
 #include "types/ScrapHeap.h"
 #include "types/bhkSerializable.h"
@@ -32,20 +33,9 @@ struct Struct_1410c0430_refData {
 static_assert(sizeof(Struct_1410c0430_refData) == 0x78, "Struct_1410c0430_refData layout");
 }
 typedef uint64_t u64;
-extern "C" __declspec(thread) unsigned tls_memContext;
 extern "C" __m128 DAT_1419ba670;
 extern "C" long long bhkUnaryAction_CopyCinfo(bhkRefObject* obj /* src: GUESS (low) */, void* out /* src: GUESS (low) */);  // 141090fa0
 namespace {
-
-struct TagScope {
-    unsigned old;
-    __forceinline TagScope(unsigned tag /* src: GUESS (medium) */) : old(tls_memContext) {
-        tls_memContext = tag;
-    }
-    __forceinline ~TagScope() {
-        tls_memContext = old;
-    }
-};
 
 struct Block40 {
     u64 f0;
@@ -72,7 +62,7 @@ struct Block40 {
 // sub_1410c0430: lazily allocates and initializes the 0x40-byte data block at +0x18
 bhkSerializable* bhkOrientHingedBodyAction::GetOrCreateSerializable(bool* wasCreated /* src: GUESS (medium) */) {
     SKD_FN(1410c0430);
-    TagScope scope(0x31);  // src: GUESS (medium)
+    AutoMemContext scope(MC_HAVOK_ACTION);  // src: GUESS (medium)
     bhkSerializable* cur = this->serializable;  // src: GUESS (medium)
     *wasCreated = (cur == nullptr);
     if (!cur) {

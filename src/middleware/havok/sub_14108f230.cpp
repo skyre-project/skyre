@@ -1,5 +1,6 @@
 // name: hkLimitedHingeConstraintCinfo::CloneData  // src: LE_MAP (by vtable slot, confidence: high: slot 0x1 of hkConstraintCinfo; the LE vtable of the class has the same number of slots and this function there; 3 of 3 other sourced functions in this slot have the name)
 // sub_14108f230: clone/initialize 0x110-byte object from [rcx+8] and invoke sub_1410910a0
+#include "mem_context.h"
 #include "types/hkLimitedHingeConstraintCinfo.h"
 #include "types/hkMemoryAllocator.h"
 #include <windows.h>
@@ -73,7 +74,6 @@ static_assert(sizeof(Struct_14108f230_src) == 0xF0, "Struct_14108f230_src layout
 
 struct RefObj;
 
-extern "C" __declspec(thread) unsigned tls_memContext;
 extern "C" unsigned int DAT_14325a844;
 extern "C" float DAT_141b5be28;
 
@@ -83,15 +83,6 @@ extern "C" void hkReferencedObject_RemoveReference(RefObj* obj);  // 140aa2770
 extern "C" void hkConstraintCinfo_CloneData(char* a1, char* newChild);  // 1410910a0
 
 namespace {
-struct TagScope {
-    unsigned old;
-    __forceinline TagScope(unsigned tag) : old(tls_memContext) {
-        tls_memContext = tag;
-    }
-    __forceinline ~TagScope() {
-        tls_memContext = old;
-    }
-};
 
 struct Alloc110 {
     char pad[0x110];
@@ -110,7 +101,7 @@ struct Alloc110 {
 }  // namespace
 
 extern "C" void sub_14108f230(hkLimitedHingeConstraintCinfo* cinfoIn /* src: GUESS (medium) */, Struct_14108f230_a2* dataOut /* src: GUESS (medium) */, Struct_14108f230_a3* cloneOpts /* src: GUESS (medium) */) {
-    TagScope scope(0x32);
+    AutoMemContext scope(MC_HAVOK_CONSTRAINT);
     Struct_14108f230_src* src = (Struct_14108f230_src*)cinfoIn->unk08;
     if (!dataOut) {
         dataOut = (Struct_14108f230_a2*)hkpLimitedHingeConstraintData_ctor(Alloc110::operator new(0x110));

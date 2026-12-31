@@ -1,6 +1,8 @@
 // BGSDestructibleObjectForm: the methods of the class, one per function of the original (docs/code-layout.md).
 // Layout: types/BGSDestructibleObjectForm.h
 // Part 4: methods whose helper headers / declarations cannot share a translation unit with BGSDestructibleObjectForm.cpp.
+#include "mem_context.h"
+#include "mem_context.h"
 #include "types/BGSDestructibleObjectForm.h"
 #include "types/BGSPreloadable.h"
 #include "polymorphic_object.h"
@@ -13,7 +15,6 @@
 #include "types/BSRangeNode.h"
 #include "types/TESObjectCELL.h"
 #include <intrin.h>
-#include "tls_block.h"  // ModuleTlsBlock: typing view of the module TLS block
 #include <stdint.h>
 #include <windows.h>
 #include "field_vcall_dyn_cast.h"
@@ -292,14 +293,6 @@ struct Struct_1401d6010_fileArray {
 extern "C" unsigned long long BGSDestructibleObjectForm_GetMaxHealth(TESForm* self, char* obj);  // 1401d3690
 extern "C" unsigned DAT_14369a278;
 extern "C" void NiTMapBase_SetAt(long long* self, int* key, int val);  // 1401d70d0
-namespace {
-struct TagScope_1401d60f0 {
-    int* slot;
-    int old;
-    TagScope_1401d60f0(int* s, int v) : slot(s), old(*s) { *s = v; }
-    ~TagScope_1401d60f0() { *slot = old; }
-};
-}
 namespace {
 // Struct_1401d61a0_DAT_143254a78: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_1401d61a0_DAT_143254a78 {
@@ -622,9 +615,8 @@ unsigned int BGSDestructibleObjectForm::GetSelfDamage(TESObjectREFR* self, float
 // static
 void BGSDestructibleObjectForm::SetSelfDamage(TESObjectREFR* self, unsigned int mode /* src: GUESS (low) */) {
     SKD_FN(1401d60f0);
-    int* tlsSlot = (int*)(*((char**)__readgsqword(0x58) + g_tls_index) + 0x768);  // src: GUESS (low)
     // restore the previous TLS tag when self scope exits
-    TagScope_1401d60f0 tag(tlsSlot, 0x59);
+    AutoMemContext tag(MC_GAME_SYSTEM);
     int key;  // src: GUESS (medium)
     int resolvedKey;  // src: GUESS (medium)
     if (self == 0 || (self->_refCount & 0x3ff) != 0) {

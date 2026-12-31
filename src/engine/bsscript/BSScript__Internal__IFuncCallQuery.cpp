@@ -1,5 +1,6 @@
 // BSScript__Internal__IFuncCallQuery: the methods of the class, one per function of the original (docs/code-layout.md).
 // Layout: types/BSScript__Internal__IFuncCallQuery.h
+#include "mem_context.h"
 #include "types/BSScript__ObjectTypeInfo.h"
 #include "types/BSScript__Internal__WritableStringTable.h"
 #include "polymorphic_object.h"
@@ -124,7 +125,6 @@ struct IAllocatorFunctor;
 struct ScrapArray_1414ddbb0;
 struct Variant_1414ddbb0;
 }
-extern "C" __declspec(thread) unsigned tls_memContext;
 extern "C" char vtbl_1417e1408[];
 extern "C" char vtbl_1417e16e8[];
 extern "C" char vtbl_1417efb40[];
@@ -138,19 +138,6 @@ extern "C" void BSScript_ObjectTypeInfo_dtor(char* self);  // 141491e00
 extern "C" bool BSScript_Internal_ReadableStringTable_ReadString(CompiledScriptStringTable* strtab, SkyrimScript__Store* store, void* out);  // 1414aaa10
 // 1415a743c
 namespace {
-
-struct TagScope {
-    unsigned* slot;
-    unsigned old;
-    __forceinline TagScope(unsigned tag) {
-        slot = &tls_memContext;
-        old = *slot;
-        *slot = tag;
-    }
-    __forceinline ~TagScope() {
-        *slot = old;
-    }
-};
 
 struct FixedString {
     void* data;
@@ -443,7 +430,7 @@ elems: {
 bool BSScript__Internal__IFuncCallQuery::ReadQuery(SkyrimScript__Store* skyrimScriptStore, BSScript__IVMSaveLoadInterface* saveLoadInterface, BSScript__IVirtualMachine* scriptIVirtualMachine, bool* isTypeFound /* src: GUESS (medium) */, void* a5__p) {
     SKD_FN(1414ddbb0);
     RawFuncCallQuery** outQuery = (RawFuncCallQuery**)a5__p;  // src: GUESS (confidence: low) (read off the code: a2 -> BSScript__IVMSaveLoadInterface)
-    TagScope tagScope(0x14);
+    AutoMemContext tagScope(MC_VM_SYSTEM);
 
     RawFuncCallQuery* oldOut = *outQuery;
     if (oldOut) {

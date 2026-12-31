@@ -1,5 +1,6 @@
 // ExtraAliasInstanceArray: the methods of the class, one per function of the original (docs/code-layout.md).
 // Layout: types/ExtraAliasInstanceArray.h
+#include "mem_context.h"
 #include "types/TESObjectREFRDef__IAliasFunctor.h"
 #include "types/NiRefObject.h"
 #include "types/TESPackage.h"
@@ -346,8 +347,6 @@ struct LockGuard_1401889d0 {
     }
 };
 }
-namespace {
-}
 // Opaque_140187db0_entry: an object the code only passes on; src: SHAPE (class not known)
 struct Opaque_140187db0_entry;
 // Opaque_140187db0_rec: an object the code only passes on; src: SHAPE (class not known)
@@ -488,7 +487,7 @@ __int64 ExtraAliasInstanceArray::RemoveAlias(BGSRefAlias* key /* src: GUESS (med
     SKD_FN(140187820);
     ExtraAliasInstanceArray* const arr = this;  // src: GUESS (medium)
     unsigned prevTag = tls_memContext;  // src: GUESS (medium)
-    tls_memContext = 0x61;
+    tls_memContext = MC_GAME_EXTRADATA;
     char* lock = (char*)&this->lock;  // src: GUESS (high)
     ((void (*)(volatile unsigned long* lock))BSReadWriteLock_LockForWrite)((volatile unsigned long*)lock);
     unsigned idx = 0;  // src: GUESS (medium)

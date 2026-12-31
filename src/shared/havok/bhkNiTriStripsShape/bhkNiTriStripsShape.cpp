@@ -1,8 +1,9 @@
 // bhkNiTriStripsShape: the methods of the class, one per function of the original (docs/code-layout.md).
 // Layout: types/bhkNiTriStripsShape.h
+#include "mem_context.h"
+#include "mem_context.h"
 #include "types/hkReferencedObject.h"
 #include "stored_function.h"
-#include "tls_block.h"  // ModuleTlsBlock: typing view of the module TLS block
 #include "skd_ints.h"
 #include "types/hkNiTriStripsShape.h"
 #include "types/MemoryManager.h"
@@ -103,22 +104,12 @@ struct Struct_14108a770_strips {
 };
 static_assert(sizeof(Struct_14108a770_strips) == 0x40, "Struct_14108a770_strips layout");
 }
-extern "C" __declspec(thread) unsigned tls_memContext;
 extern "C" float DAT_141a838f0;
 extern "C" unsigned int* bhkShape_LoadBinary(unsigned int* self, NiStream* stream);  // 141082cf0
 extern "C" unsigned NiStream_ReadMultipleLinkIDs(NiStream* self);  // 140ee51a0
 extern "C" unsigned int NiTLargeObjectArray_SetAt(char* self, unsigned int index, __int64* src);  // 141084eb0
 extern "C" char NiTLargeObjectArray_SetSize(char* self, unsigned int newCount);  // 141084fb0
 namespace {
-struct TagScope {
-    unsigned old;
-    __forceinline TagScope(unsigned tag) : old(tls_memContext) {
-        tls_memContext = tag;
-    }
-    __forceinline ~TagScope() {
-        tls_memContext = old;
-    }
-};
 
 struct RefObj {
     void** vtbl;
@@ -152,20 +143,6 @@ extern "C" void NiPointer_dtor_f84d0(char** a1);  // 1402f84d0
 extern "C" void CRT_EHVectorDestructorIterator(void* ptr, unsigned long long size, unsigned long long count, void (*dtor)(void*));  // 1415a7e5c
 extern "C" void operator_delete_array_sized(void* block, unsigned long long size);  // 1415a7f50
 namespace {
-
-struct TagScope_14108a770 {
-    unsigned int* slot;
-    unsigned int old;
-    __forceinline TagScope_14108a770(unsigned int tag) {
-        unsigned int* p = &tls_memContext;
-        slot = p;
-        old = *p;
-        *p = tag;
-    }
-    __forceinline ~TagScope_14108a770() {
-        *slot = old;
-    }
-};
 
 struct TempStripsArray {
     void* vftable;
@@ -206,16 +183,6 @@ extern "C" bhkRefObject* bhkRefObject_ctor(void** self);  // 141082510
 extern "C" void SpinLock_Acquire(void);  // 141082bf0
 extern "C" void SpinLock_Release(void);  // 141082ca0
 namespace {
-struct TagScope_14108ac10 {
-    unsigned* slot;
-    unsigned old;
-    __forceinline TagScope_14108ac10(unsigned tag) {
-        slot = &tls_memContext;
-        old = *slot;
-        *slot = tag;
-    }
-    __forceinline ~TagScope_14108ac10() { *slot = old; }
-};
 
 struct bhkNiTriStripsShape_14108ac10 {
     void* vftable;
@@ -287,14 +254,6 @@ struct BucketSlot {
     void* pad;
 };
 }
-namespace {
-struct TagScope_14108ab20 {
-    unsigned* slot;
-    unsigned old;
-    TagScope_14108ab20(unsigned* s, unsigned v) : slot(s), old(*s) { *s = v; }
-    ~TagScope_14108ab20() { *slot = old; }
-};
-}
 extern "C" char DAT_141826ec8[];
 extern "C" char DAT_141a7faf0[];
 struct MemoryManager;
@@ -315,7 +274,7 @@ extern "C" long long hkNiTriStripsShape_CopyShapeData(void* self, void* a2);  //
 void bhkNiTriStripsShape::LoadBinary(NiStream* niStream /* src: GUESS (high) */) {
     SKD_FN(14108a470);
     unsigned int* self /* src: GUESS (medium) */ = (unsigned int*)this;
-    TagScope scope(0x35);
+    AutoMemContext scope(MC_HAVOK_SHAPE);
     Opaque_14108a470_selfByteSlot* selfByteSlot = nullptr;  // src: GUESS (low)
     Struct_14108a470_itemArray* itemArray = (Struct_14108a470_itemArray*)((bhkSerializable*)self)->CreateCinfo((bool*)&selfByteSlot);  // src: GUESS (medium)
     bhkShape_LoadBinary(self, niStream);
@@ -416,7 +375,7 @@ long long bhkNiTriStripsShape::VisitSubShapes(NiStream* visitor /* src: GUESS (l
 // sub_14108a770: bhkNiTriStripsShape::SaveBinary
 void bhkNiTriStripsShape::SaveBinary(NiStream* stream /* src: GUESS (high) */) {
     SKD_FN(14108a770);
-    TagScope_14108a770 tagGuard(0x35);
+    AutoMemContext tagGuard(MC_HAVOK_SHAPE);
 
     unsigned char lockByte;
     Struct_14108a770_strips* strips = (Struct_14108a770_strips*)this->CreateCinfo((bool*)&lockByte);  // src: GUESS (low)
@@ -525,7 +484,7 @@ long long bhkNiTriStripsShape::DeletingDtor_14108aae0(long long unusedArg /* src
 void* bhkNiTriStripsShape::Create(void* arg /* src: GUESS (low) */) {
     SKD_FN(14108ac10);
     bhkNiTriStripsShape* owner /* src: GUESS (low) */ = this;
-    TagScope_14108ac10 tag(0x35);  // src: GUESS (medium) (RAII restore of the TLS alloc tag)
+    AutoMemContext tag(MC_HAVOK_SHAPE);  // src: GUESS (medium) (RAII restore of the TLS alloc tag)
     bhkNiTriStripsShape_14108ac10* shape = new bhkNiTriStripsShape_14108ac10();  // src: GUESS (medium) (the object being constructed and returned)
     SpinLock_Acquire();
     ((bhkShape*)owner)->CopyMembers((bhkShape*)shape, arg);
@@ -549,8 +508,7 @@ long long bhkNiTriStripsShape::CopyMembers(bhkNiTriStripsShape* param2 /* src: G
 // sub_14108aed0: sets TLS tag 0x35 around a lazy-init allocate+construct, then dispatches two vtable calls on a1.
 long long bhkNiTriStripsShape::Init(void* arg /* src: GUESS (low) */) {
     SKD_FN(14108aed0);
-    ModuleTlsBlock* base = (ModuleTlsBlock*)((char**)__readgsqword(0x58))[g_tls_index];
-    TagScope_14108aed0 ts((int*)&base->memContext);
+    TagScope_14108aed0 ts((int*)&tls_memContext);
     hkNiTriStripsShape* allocated = (hkNiTriStripsShape*)MemoryManager::Instance().Allocate(0xD0ULL, 0x10u, true);  // src: GUESS (medium)
     void* constructed;  // src: GUESS (medium)
     if (allocated)
@@ -689,9 +647,7 @@ unsigned int bhkNiTriStripsShape::QSubMaterial_14108b2e0(unsigned int index) {
 // static
 bhkNiTriStripsShape* bhkNiTriStripsShape::Create_14108ab20() {
     SKD_FN(14108ab20);
-    char* tebPtr = (char*)__readgsqword(0x58);  // src: GUESS (high) (TEB read from gs:[0x58])
-    unsigned* tagSlot = (unsigned*)(*(char**)(tebPtr + (unsigned long long)g_tls_index * 8) + 0x768);  // src: GUESS (medium) (per-thread tag slot)
-    TagScope_14108ab20 tagGuard(tagSlot, 0x35);  // src: GUESS (medium) (RAII restore of tag)
+    AutoMemContext tagGuard(MC_HAVOK_SHAPE);  // src: GUESS (medium) (RAII restore of tag)
     bhkNiTriStripsShape* obj;  // src: GUESS (medium) (object being constructed)
     bhkNiTriStripsShape* mem = (bhkNiTriStripsShape*)MemoryManager::Instance().Allocate(0x28, 0, 0);  // src: GUESS (medium) (raw allocation)
     obj = mem;

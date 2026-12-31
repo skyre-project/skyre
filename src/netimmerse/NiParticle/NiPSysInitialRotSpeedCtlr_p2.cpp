@@ -1,6 +1,7 @@
 // NiPSysInitialRotSpeedCtlr: the methods of the class, one per function of the original (docs/code-layout.md).
 // Layout: types/NiPSysInitialRotSpeedCtlr.h
 // Part 2: methods whose helper headers / declarations cannot share a translation unit with NiPSysInitialRotSpeedCtlr.cpp.
+#include "mem_context.h"
 #include "types/NiPSysInitialRotSpeedCtlr.h"
 #include "types/MemoryManager.h"
 #include <intrin.h>
@@ -25,7 +26,7 @@ struct TlsSave {
 // static
 NiPSysInitialRotSpeedCtlr* NiPSysInitialRotSpeedCtlr::Create() {
     SKD_FN(140fb26e0);
-    unsigned* tlsFlag = (unsigned*)((char*)((void**)__readgsqword(0x58))[g_tls_index] + 0x768);  // src: GUESS (medium)
+    unsigned* tlsFlag = &tls_memContext;  // src: GUESS (medium)
     TlsSave scope(tlsFlag);  // src: GUESS (medium)
     void** ctlr = (void**)MemoryManager::Instance().Allocate(0x60, 0, 0);  // src: GUESS (medium)
     if (ctlr) {

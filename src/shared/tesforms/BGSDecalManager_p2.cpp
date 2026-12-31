@@ -1,6 +1,8 @@
 // BGSDecalManager: the methods of the class, one per function of the original (docs/code-layout.md).
 // Layout: types/BGSDecalManager.h
 // Part 2: methods whose helper headers / declarations cannot share a translation unit with BGSDecalManager.cpp.
+#include "mem_context.h"
+#include "mem_context.h"
 #include "types/BGSDecalManager.h"
 #include "types/Struct_1401fee00.h"
 #include "types/MemoryManager.h"
@@ -41,14 +43,6 @@ extern "C" char* BSTArrayBase_ctor(void* a);  // 140ce0970
 extern "C" char BSTArrayBase_InitialReserve(void* /*unused*/, void* obj, unsigned int n, unsigned int a);  // 140ce09f0
 extern "C" char* BSTArrayHeapAllocator_ctor(void* a);  // 140ce0cb0
 // 140ce0cb0
-namespace {
-struct TagScope_1401feba0 {
-    unsigned int* slot;
-    unsigned int old;
-    __forceinline TagScope_1401feba0(unsigned int* s, unsigned int v) : slot(s), old(*s) { *s = v; }
-    __forceinline ~TagScope_1401feba0() { *slot = old; }
-};
-}
 struct NiObject;
 struct PlayerCharacter;
 extern "C" unsigned long long BSVisit_TraverseScenegraphAVObjects_DoAddDecal(NiObject*, unsigned long long);  // 140201d80
@@ -109,12 +103,6 @@ extern "C" BSTempEffectSimpleDecal* BSTempEffectSimpleDecal_ctor_b0900(void* sel
 extern "C" void BSTArray_InsertAddRef(void* self, BSTempEffectSimpleDecal* rec);  // 140201ba0
 extern "C" __declspec(dllimport) void __stdcall Sleep(unsigned long ms);
 namespace {
-extern "C" __declspec(thread) unsigned tls_memContext;
-struct TagScope_1401ff100 {
-    unsigned old;
-    TagScope_1401ff100(unsigned v) : old(tls_memContext) { tls_memContext = v; }
-    ~TagScope_1401ff100() { tls_memContext = old; }
-};
 struct MMAlloc {
     static void* operator new(size_t n) {
         return MemoryManager::Instance().Allocate((unsigned)n, 0, 0);
@@ -224,8 +212,7 @@ Struct_1401fee00* BGSDecalManager::Construct_1401feba0() {
     obj->camera = 0;
     obj->shaderAccumulator = 0;
     obj->unk88 = 0;
-    unsigned int* tlsSlot = (unsigned int*)(*((char**)__readgsqword(0x58) + g_tls_index) + 0x768);  // src: GUESS (medium)
-    TagScope_1401feba0 tagGuard(tlsSlot, 0x23);  // thread tag held for the lazy-singleton section (src: GUESS (low))
+    AutoMemContext tagGuard(MC_RENDER_DECAL);  // thread tag held for the lazy-singleton section (src: GUESS (low))
     BSShaderAccumulator* allocMem = (BSShaderAccumulator*)MemoryManager::Instance().Allocate(0x180, 0, 0);  // src: GUESS (low)
     BSShaderAccumulator* newObj;  // src: GUESS (low)
     if (allocMem)
@@ -264,7 +251,7 @@ Struct_1401fee00* BGSDecalManager::Construct_1401feba0() {
 void BGSDecalManager::AddDecal(DECAL_CREATION_DATA* data /* src: LE_MAP (type) */, bool force /* src: GUESS (high) */, u64 extra /* src: GUESS (medium) */) {
     SKD_FN(1401fef30);
     Struct_1401fee00* self = (Struct_1401fee00*)this;
-    TagScope tag(0x23);  // src: GUESS (low)
+    AutoMemContext tag(MC_RENDER_DECAL);  // src: GUESS (low)
     self->unk14 = 1;
     if (bDecals_Decals) {
         char* owner = (char*)data->avObject;  // src: GUESS (medium)
@@ -358,7 +345,7 @@ int BGSDecalManager::InitializeNonSkinnedDecal(DECAL_CREATION_DATA* data /* src:
         }
     }
 L25:
-    TagScope_1401ff100 tag(0x23);  // src: GUESS (low)
+    AutoMemContext tag(MC_RENDER_DECAL);  // src: GUESS (low)
     BSTempEffectSimpleDecal* rec = (BSTempEffectSimpleDecal*)new Rec(((char*)activeHandler), fDecalLifetime_Display, (char*)data);  // src: GUESS (medium) [retyped rec -> BSTempEffectSimpleDecal: GUESS (confidence: medium), read off the code]
     unsigned id = rec->effectID;  // src: GUESS (medium)
     // high-count entries with a flag set get a marker byte copied from self

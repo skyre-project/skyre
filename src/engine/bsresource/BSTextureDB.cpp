@@ -1,5 +1,6 @@
 // BSTextureDB: the methods of the class, one per function of the original (docs/code-layout.md).
 // Layout: types/BSTextureDB.h
+#include "mem_context.h"
 #include "types/BSTextureDB.h"
 #include "types/Struct_140ec9c20.h"
 #include "types/NiRefObject.h"
@@ -272,15 +273,6 @@ void* SlotCtor(void* p) {
 }
 void ListDtor(void*) {}
 void SlotDtor(void*) {}
-
-struct TagScope {
-    unsigned saved;
-    __forceinline TagScope(unsigned tag) {
-        saved = tls_memContext;
-        tls_memContext = tag;
-    }
-    __forceinline ~TagScope() { tls_memContext = saved; }
-};
 
 struct EntryDBBase {  // 0xd0
     char raw[0xd0];
@@ -893,7 +885,7 @@ __int64 BSTextureDB::GetTextureFromHandle(volatile signed __int32** arspTexture 
 // static
 void BSTextureDB::Initialize() {
     SKD_FN(140fd5e10);
-    TagScope tag(0xe);
+    AutoMemContext tag(MC_FILE_TEXTUREDB);
     {
         Opaque_140fd5e10_loc* loc = 0;
         BSResource_GetLocationRoot(&loc, false);

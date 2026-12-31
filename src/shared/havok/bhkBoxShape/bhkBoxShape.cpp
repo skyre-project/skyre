@@ -1,6 +1,7 @@
 // bhkBoxShape: the methods of the class, one per function of the original (docs/code-layout.md).
 // Layout: types/bhkBoxShape.h
-#include "tls_block.h"  // ModuleTlsBlock: typing view of the module TLS block
+#include "mem_context.h"
+#include "mem_context.h"
 #include "types/MemoryManager.h"
 #include "types/bhkBoxShape.h"
 #include "types/bhkRefObject.h"
@@ -60,25 +61,11 @@ extern "C" void* bhkConvexShape_dtor_83bd0(bhkConvexShape* self);  // 141083bd0
 extern "C" unsigned DAT_14369a278;
 extern "C" void SpinLock_Acquire(void);  // 141082bf0
 extern "C" void SpinLock_Release(void);  // 141082ca0
-namespace {
-struct TagScope {
-    int* p;
-    int old;
-    TagScope(int* q, int v) : p(q), old(*q) { *q = v; }
-    ~TagScope() { *p = old; }
-};
-}
 extern "C" __int64 bhkShape_CopyMembers(bhkShape*, bhkShape*, __int64);  // 141082e70
 typedef uint64_t u64;
-extern "C" __declspec(thread) unsigned tls_memContext;
 extern "C" float DAT_1419ba670[4];
 extern "C" hkReferencedObject* bhkConvexShape_GetCinfo(bhkRefObject* obj /* src: GUESS (low) */, float* out /* src: GUESS (low) */);  // 141083d00
 namespace {
-struct TagScope_1410893f0 {
-    unsigned old;
-    __forceinline TagScope_1410893f0(unsigned tag) : old(tls_memContext) { tls_memContext = tag; }
-    __forceinline ~TagScope_1410893f0() { tls_memContext = old; }
-};
 
 struct Desc32 {
     uint32_t f0;
@@ -107,9 +94,9 @@ typedef unsigned long long u64;
 // module TLS +0x768
 namespace {
 struct TagScope_141089540 {
-    int* slot;
-    int old;
-    TagScope_141089540(int* s) : slot(s), old(*s) { *s = 0x35; }
+    unsigned* slot;
+    unsigned old;
+    TagScope_141089540(unsigned* s) : slot(s), old(*s) { *s = 0x35; }
     ~TagScope_141089540() { *slot = old; }
 };
 }
@@ -171,9 +158,7 @@ void* bhkBoxShape::Destruct() {
 // sub_1410892c0: TLS-tagged scope; lazy-init MM alloc(0x28), init via vfunc+0x190, returns the new object.
 void* bhkBoxShape::CreateClone(__int64 source /* src: GUESS (low) */) {
     SKD_FN(1410892c0);
-    unsigned tlsIndex = g_tls_index;  // src: GUESS (medium)
-    int* tagSlot = (int*)(((char**)__readgsqword(0x58))[tlsIndex] + 0x768);  // src: GUESS (medium)
-    TagScope tag(tagSlot, 0x35);  // src: GUESS (medium)
+    AutoMemContext tag(MC_HAVOK_SHAPE);  // src: GUESS (medium)
     bhkBoxShape* rawMem;  // src: GUESS (medium)
     bhkShape* clone;  // src: GUESS (medium)
     rawMem = (bhkBoxShape*)MemoryManager::Instance().Allocate(0x28, 0, 0);
@@ -206,7 +191,7 @@ __int64 bhkBoxShape::CopyMembers(bhkBoxShape* ctx /* src: GUESS (low) */, __int6
 // sub_1410893f0: lazy-allocates and initializes the 0x20-byte descriptor at +0x18
 bhkSerializable* bhkBoxShape::GetOrCreateSerializable(bool* isNull /* src: GUESS (medium) */) {
     SKD_FN(1410893f0);
-    TagScope_1410893f0 tag(0x35);  // src: GUESS (low) (TLS alloc tag set for the scope)
+    AutoMemContext tag(MC_HAVOK_SHAPE);  // src: GUESS (low) (TLS alloc tag set for the scope)
     bhkSerializable* cur = this->serializable;  // src: GUESS (high) (cached descriptor pointer)
     *isNull = (cur == nullptr);
     if (!cur) {
@@ -231,7 +216,7 @@ bhkSerializable* bhkBoxShape::GetOrCreateSerializable(bool* isNull /* src: GUESS
 // body: MUDCRAB (leaves/ScopedScrapFree.cpp)
 void bhkBoxShape::KillCinfo_141089540(char release /* src: GUESS (medium) */) {
     SKD_FN(141089540);
-    TagScope_1410893f0 tag(0x35);
+    AutoMemContext tag(MC_HAVOK_SHAPE);
     if (release) {
         void* p = this->serializable;
         if (p) {

@@ -1,5 +1,6 @@
 // NiMultiTargetTransformController: the methods of the class, one per function of the original (docs/code-layout.md).
 // Layout: types/NiMultiTargetTransformController.h
+#include "mem_context.h"
 #include "types/NiInterpolator.h"
 #include "types/NiAVObject.h"
 #include "types/NiCloningProcess.h"
@@ -114,18 +115,10 @@ struct Struct_140f5e350_node {
 static_assert(sizeof(Struct_140f5e350_node) == 0x18, "Struct_140f5e350_node layout");
 }
 extern "C" void operator_delete_sized(void* block, unsigned int size);  // 1415a743c
-extern "C" __declspec(thread) unsigned tls_memContext;
 extern "C" char DAT_141a52718[];
 extern "C" void* NiInterpController_CopyMembers(char* src, char* dst, char* a3);  // 140f5f7e0
 extern "C" void* NiBlendInterpolator_CopyMembers_Thunk(char* src, char* dst, char* a3);  // 140f67e90
 // NiAnimation::NiTimeController::NiTimeController
-namespace {
-struct TagScope {
-    unsigned old;
-    explicit TagScope(unsigned v) : old(tls_memContext) { tls_memContext = v; }
-    ~TagScope() { tls_memContext = old; }
-};
-}
 extern "C" void NiInterpController_LoadBinary(__int64 selfAddr /* src: GUESS (medium) */, __int64 streamAddr /* src: GUESS (medium) */);  // 140f5f7f0
 extern "C" __int64 NiStream_ResolveLinkID(NiStream* stream /* src: GUESS (medium) */);  // 140ee5310
 extern "C" void NiInterpController_SaveBinary(char*, void**);  // 140f5f820
@@ -189,7 +182,7 @@ NiMultiTargetTransformController* NiMultiTargetTransformController::DeletingDtor
 NiMultiTargetTransformController* NiMultiTargetTransformController::CreateClone(void* cloning__p /* src: GUESS (medium) */) {
     SKD_FN(140f5d5f0);
     Opaque_140f5d5f0_cloning* cloning = (Opaque_140f5d5f0_cloning*)cloning__p;
-    TagScope tag(0x3F);  // src: GUESS (high) (RAII restore of alloc tag)
+    AutoMemContext tag(MC_GB_ANIMATION);  // src: GUESS (high) (RAII restore of alloc tag)
 
 
     NiMultiTargetTransformController* clone = (NiMultiTargetTransformController*)MemoryManager::Instance().Allocate(0x60, 0, false);  // src: GUESS (high) (returned object, returned at end)
@@ -603,7 +596,7 @@ void NiMultiTargetTransformController::AllocateStorage(unsigned short numInterps
 // static
 NiMultiTargetTransformController* NiMultiTargetTransformController::CreateObject() {
     SKD_FN(140f5d9a0);
-    int* tag = (int*)((char*)((void**)__readgsqword(0x58))[g_tls_index] + 0x768);
+    int* tag = (int*)&tls_memContext;
     TagScope_140f5d9a0 g(tag);
     NiMultiTargetTransformController* ctrl =  // src: GUESS (medium)
         (NiMultiTargetTransformController*)MemoryManager::Instance().Allocate(0x60, 0, 0);

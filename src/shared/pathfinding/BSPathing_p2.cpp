@@ -1,6 +1,9 @@
 // BSPathing: the methods of the class, one per function of the original (docs/code-layout.md).
 // Layout: types/BSPathing.h
 // Part 2: methods whose helper headers / declarations cannot share a translation unit with BSPathing.cpp.
+#include "mem_context.h"
+#include "mem_context.h"
+#include "mem_context.h"
 #include "types/BSPathing.h"
 #include "types/NiRefObject.h"
 #include "polymorphic_object.h"
@@ -83,10 +86,10 @@ struct TagScope_1411b94c0 {
         unsigned long long idx = g_tls_index;  // src: GUESS (low)
         char* t = (char*)__readgsqword(0x58);  // src: GUESS (low) TLS block
         p = ((char**)t)[idx];
-        old = ((ModuleTls*)p)->memContext;
-        ((ModuleTls*)p)->memContext = 0x4B;
+        old = tls_memContext;
+        tls_memContext = MC_NM_SYSTEM;
     }
-    ~TagScope_1411b94c0() { ((ModuleTls*)p)->memContext = old; }
+    ~TagScope_1411b94c0() { tls_memContext = old; }
 };
 }
 extern "C" bool BSPathing_ComputeApproximatePathingDistance(Pathing* self, float* startPos, float* endPos, long long a4, void* outDist, void* a6);  // 1411ba150
@@ -95,9 +98,9 @@ extern "C" char BSPathingLocation_GetNavMeshAndTriangle_b6f20(Struct_1411b6f20* 
 extern "C" bool BSNavmesh_ComputeTriangleZForLocation(long long self, unsigned short triIndex, float* query, float* outHeight);  // 1411e3a50
 namespace {
 struct TlsTag {
-    int* slot;  // src: GUESS (medium)
-    int old;  // src: GUESS (medium)
-    TlsTag(char* blk /* src: GUESS (medium) */) : slot((int*)&((ModuleTls*)blk)->memContext), old(((ModuleTls*)blk)->memContext) { *slot = 0x4b; }
+    unsigned* slot;  // src: GUESS (medium)
+    unsigned old;  // src: GUESS (medium)
+    TlsTag(char* blk /* src: GUESS (medium) */) : slot((unsigned*)&((ModuleTls*)blk)->memContext), old(((ModuleTls*)blk)->memContext) { *slot = 0x4b; }
     ~TlsTag() { *slot = old; }
 };
 }
@@ -124,17 +127,6 @@ struct Vec3 {
     float x;
     float y;
     float z;
-};
-}
-namespace {
-struct TagScope_1411bd0e0 {
-    unsigned prev;
-    __forceinline TagScope_1411bd0e0(unsigned tag) : prev(tls_memContext) {
-        tls_memContext = tag;
-    }
-    __forceinline ~TagScope_1411bd0e0() {
-        tls_memContext = prev;
-    }
 };
 }
 namespace {
@@ -231,19 +223,6 @@ extern "C" bool BSNavmeshSearch_BuildNodePath(char* self, char* start, char* goa
 extern "C" void operator_delete_sized(void* p, unsigned long long size);  // 1415a743c
 // 1415a743c
 namespace {
-
-struct TagScope_1411ba150 {
-    unsigned* slot;
-    unsigned old;
-    __forceinline TagScope_1411ba150(unsigned tag) {
-        slot = &tls_memContext;
-        old = *slot;
-        *slot = tag;
-    }
-    __forceinline ~TagScope_1411ba150() {
-        *slot = old;
-    }
-};
 
 struct RefObj {
     void (**vtbl)(RefObj*, int);
@@ -450,7 +429,7 @@ bool BSPathing::GetNavMeshZForLocation(float* position /* src: GUESS (medium) */
 // sub_1411bd0e0  name: BSPathing::ComputeInitialTangentForActor  // src: LE_MAP (?ComputeInitialTangentForActor@BSPathing@@QAE?AVNiPoint3@@MABVBSPathingLocation@@0M@Z, matched within its source file (tools: small pool), confidence: high: second source: the FO4 pair found the same way)
 float* BSPathing::ComputeInitialTangentForActor(float* outVec /* src: GUESS (medium) */, float heading /* src: GUESS (medium) */, const void* startPos /* src: GUESS (medium) */, const void* otherPos /* src: GUESS (medium) */, float clearance /* src: GUESS (medium) */) {
     SKD_FN(1411bd0e0);
-    TagScope_1411bd0e0 topTag(0x4b);
+    AutoMemContext topTag(MC_NM_SYSTEM);
 
     __m128 sc = sincosf_a8050(heading, 0.0f, heading);
     __m128 c = _mm_shuffle_ps(sc, sc, 1);
@@ -526,7 +505,7 @@ float* BSPathing::ComputeInitialTangentForActor(float* outVec /* src: GUESS (med
 
     unsigned char okSub;
     {
-        TagScope_1411bd0e0 subTag(0x4b);
+        AutoMemContext subTag(MC_NM_SYSTEM);
         okSub = BSPathing_CheckLineOfSight_bae60(((Pathing*)this), &ptSubStart.x, &ptSubEnd, &ptHit1, 0);
     }
 
@@ -554,7 +533,7 @@ float* BSPathing::ComputeInitialTangentForActor(float* outVec /* src: GUESS (med
 
     unsigned char okAdd;
     {
-        TagScope_1411bd0e0 addTag(0x4b);
+        AutoMemContext addTag(MC_NM_SYSTEM);
         okAdd = BSPathing_CheckLineOfSight_bae60(((Pathing*)this), &ptAddStart.x, &ptAddEnd, &ptHit1, 0);
     }
 
@@ -600,7 +579,7 @@ float* BSPathing::ComputeInitialTangentForActor(float* outVec /* src: GUESS (med
 
         unsigned char okOtherSub;
         {
-            TagScope_1411bd0e0 subTag2(0x4b);
+            AutoMemContext subTag2(MC_NM_SYSTEM);
             okOtherSub = BSPathing_CheckLineOfSight_bae60(((Pathing*)this), &ptOtherSubStart.x, &ptOtherSubEnd, &ptHit2, 0);
         }
 
@@ -617,7 +596,7 @@ float* BSPathing::ComputeInitialTangentForActor(float* outVec /* src: GUESS (med
 
             unsigned char okOtherAdd;
             {
-                TagScope_1411bd0e0 addTag2(0x4b);
+                AutoMemContext addTag2(MC_NM_SYSTEM);
                 okOtherAdd = BSPathing_CheckLineOfSight_bae60(((Pathing*)this), &ptOtherAddStart.x, &ptOtherAddEnd, &ptHit2, 0);
             }
 
@@ -667,11 +646,9 @@ unsigned int BSPathing::UpdateSolution(void* aspRequest /* name src: FO4_PDB */,
     Opaque_1411b92d0_ctorB* aspSolution /* name src: FO4_PDB */ = (Opaque_1411b92d0_ctorB*)aspSolution__p;
     NiPoint3* aCurrentActorLocation = (NiPoint3*)aCurrentActorLocation__p;
     Saved saved;  // src: GUESS (medium) holds previous tag word
-    unsigned int tlsSlot = g_tls_index;  // src: GUESS (medium) TLS index for thread data
-    char* threadLocals = (char*)__readgsqword(0x58);  // src: GUESS (medium) TEB ThreadLocalStoragePointer
-    unsigned int* tagWord = (unsigned int*)(*(char**)(threadLocals + tlsSlot * 8) + 0x768);  // src: GUESS (medium) per-thread tag at +0x768
+    unsigned int* tagWord = &tls_memContext;  // src: GUESS (medium) per-thread tag at +0x768
     saved.v = *tagWord;
-    *tagWord = 0x4E;
+    *tagWord = MC_NM_PATH;
     unsigned int result;  // src: GUESS (medium) return value of guarded op
     {
         Obj guard(aspRequest, aspSolution);  // src: GUESS (medium) RAII guard around the call
@@ -688,7 +665,7 @@ bool BSPathing::ComputeApproximatePathingDistance(float* startPos /* src: GUESS 
     SKD_FN(1411ba150);
     Pathing* pathing /* src: GUESS (high) */ = (Pathing*)this;
     ScrapArray* outPath /* src: GUESS (medium) */ = (ScrapArray*)outPath__p;
-    TagScope_1411ba150 tagGuard(0x4B);
+    AutoMemContext tagGuard(MC_NM_SYSTEM);
     bool result = false;
 
     if (!BSPathingLocation_ResolveToClosestNavmeshAndTriangle_b7580((char*)startPos)) {

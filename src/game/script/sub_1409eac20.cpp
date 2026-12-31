@@ -4,6 +4,7 @@
 // (vtbl +0x168 of the object at vm+0x210, then +0x20(0x3d, form)) and sends it the "OnCellLoad" event with no arguments
 // (BSScript::ZeroFunctionArguments, vtbl 0x141840210) via vfunc +0x120 and sub_1409e3580, under alloc tag 0x14.
 // The event name BSFixedString is a function-local static (guard DAT_143259760).  a2 -> pointer to the VM.  Returns 1.
+#include "mem_context.h"
 #include "polymorphic_object.h"
 #include "types/BSScript__IObjectHandlePolicy.h"
 #include "types/BSScript__IVirtualMachine.h"
@@ -79,7 +80,6 @@ extern "C" int crt_atexit(void (*func)(void));  // 1415a7930
 extern "C" void crt_Init_thread_footer(void* guard);  // 1415a7cac
 extern "C" void crt_Init_thread_header(void* guard);  // 1415a7d0c
 extern "C" __declspec(thread) int _Init_thread_epoch;
-extern "C" __declspec(thread) unsigned tls_memContext;
 
 extern "C" long long sub_1409eac20(Struct_1409eac20_table* table /* src: GUESS (medium) */, char*** vmRef /* src: GUESS (medium) */) {
     char* entries = (char*)table->entries;  // src: GUESS (medium)
@@ -127,13 +127,13 @@ extern "C" long long sub_1409eac20(Struct_1409eac20_table* table /* src: GUESS (
                     crt_Init_thread_footer(&SkyrimVM_SendOnCellLoadEvents_guard);
                 }
             }
-            unsigned savedAllocTag = tls_memContext;  // src: GUESS (medium)
-            tls_memContext = 0x14;
-            void* zeroArgs = BSScript_ZeroFunctionArguments_vftable;  // src: GUESS (medium)
-            vm->impl->SendEvent((uint64_t)handle, g_strOnCellLoad, &zeroArgs);
-            vm->RelayEvent(handle, g_strOnCellLoad, &zeroArgs, 0);
-            BSScript_ZeroFunctionArguments_dtor(&zeroArgs);
-            tls_memContext = savedAllocTag;
+            {
+                AutoMemContext tag(MC_VM_SYSTEM);
+                void* zeroArgs = BSScript_ZeroFunctionArguments_vftable;  // src: GUESS (medium)
+                vm->impl->SendEvent((uint64_t)handle, g_strOnCellLoad, &zeroArgs);
+                vm->RelayEvent(handle, g_strOnCellLoad, &zeroArgs, 0);
+                BSScript_ZeroFunctionArguments_dtor(&zeroArgs);
+            }
             if (_InterlockedExchangeAdd((volatile long*)&mgr->refCount, -1) == 1)
                 ((PolymorphicObject*)mgrObj)->DeletingDtor(1);
         }

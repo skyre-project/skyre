@@ -191,7 +191,7 @@ void InventoryChanges::SetFavorite(InventoryEntryData* src__p, void* obj /* src:
     SKD_FN(1402374c0);
     InventoryChanges* self = this;
     InventoryEntryData* src /* src: GUESS (medium) -- request describing the form */ = src__p;
-    TagScope tag(0x62);  // src: GUESS (low) -- scope tag for this operation
+    AutoMemContext tag(MC_GAME_INVENTORY);  // src: GUESS (low) -- scope tag for this operation
     if (obj && isFlagged(obj, 0x49)) return;
     Opaque_1402374c0_form* form = (Opaque_1402374c0_form*)src->object;
     Node* node = (Node*)self->entryList;  // src: GUESS (medium) -- walker over the records list
@@ -301,7 +301,7 @@ void InventoryChanges::CompletelyRemoveWornItem(void* list__p, Actor* wearer /* 
 void* InventoryChanges::GetBestWeapon(void* actor, float* outScore, int kind, int slot, bool tryCached) {
     SKD_FN(140235ab0);
     Owner* self = (Owner*)this;
-    TagScope tag(0x62);
+    AutoMemContext tag(MC_GAME_INVENTORY);
     float best = 0.0f;
     Record_140235ab0* bestRec = nullptr;
     int slotKind = slot == -1 ? 0x20 : weaponToBipedObject[slot];

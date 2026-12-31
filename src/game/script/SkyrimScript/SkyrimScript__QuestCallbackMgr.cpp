@@ -1,11 +1,12 @@
 // SkyrimScript__QuestCallbackMgr: the methods of the class, one per function of the original (docs/code-layout.md).
 // Layout: types/SkyrimScript__QuestCallbackMgr.h
+#include "mem_context.h"
+#include "mem_context.h"
 #include "types/TESQuestStartStopEvent.h"
 #include "types/NiRefObject.h"
 #include "types/_nested.h"
 #include "polymorphic_object.h"
 #include "types/TESQuest.h"
-#include "tls_block.h"  // ModuleTlsBlock: typing view of the module TLS block
 #include "types/BSScript__IObjectHandlePolicy.h"
 #include "types/BSScript__IVirtualMachine.h"
 #include "types/ScriptEventSourceHolder.h"
@@ -220,7 +221,6 @@ extern "C" void BSCRC32_CRC_4Bytes(unsigned* out, unsigned long long key);  // 1
 extern "C" __declspec(dllimport) int* _errno(void);
 extern "C" __declspec(dllimport) void _invalid_parameter_noinfo(void);
 extern "C" SkyrimVM* DAT_1421a36e0;
-extern "C" __declspec(thread) unsigned tls_memContext;
 namespace {
 
 struct RefObjGuard {
@@ -264,19 +264,6 @@ struct EntryPtr {
             BSTArray_dtor_cac50((void**)(b + 2));
             ((void (*)(void* p, size_t size))operator_delete_sized)((void*)b, 0x20);
         }
-    }
-};
-
-struct TagScope {
-    unsigned* slot;
-    unsigned old;
-    __forceinline TagScope(unsigned tag) {
-        slot = &tls_memContext;
-        old = *slot;
-        *slot = tag;
-    }
-    __forceinline ~TagScope() {
-        *slot = old;
     }
 };
 
@@ -359,19 +346,6 @@ struct EntryPtr_1409c6d30 {
         if (p && _InterlockedExchangeAdd(&p->refCount, -1) == 1) {
             delete p;
         }
-    }
-};
-
-struct TagScope_1409c6d30 {
-    unsigned* slot;
-    unsigned old;
-    __forceinline TagScope_1409c6d30(unsigned tag) {
-        slot = &tls_memContext;
-        old = *slot;
-        *slot = tag;
-    }
-    __forceinline ~TagScope_1409c6d30() {
-        *slot = old;
     }
 };
 
@@ -571,18 +545,6 @@ struct EntryPtr_1409c66c0 {
     }
 };
 
-struct TagScope_1409c66c0 {
-    unsigned* slot;
-    unsigned old;
-    __forceinline TagScope_1409c66c0(unsigned tag) {
-        slot = &tls_memContext;
-        old = *slot;
-        *slot = tag;
-    }
-    __forceinline ~TagScope_1409c66c0() {
-        *slot = old;
-    }
-};
 }
 namespace {
 // Struct_1409c7330_arr_2: the part of an object this function uses; src: SHAPE (a view, class not known)
@@ -743,16 +705,6 @@ static_assert(sizeof(Struct_1409c7bc0_p) == 0x18, "Struct_1409c7bc0_p layout");
 // 1415a743c
 namespace {
 
-struct TagScope_1409c7bc0 {
-    unsigned old;
-    __forceinline TagScope_1409c7bc0(unsigned tag) : old(tls_memContext) {
-        tls_memContext = tag;
-    }
-    __forceinline ~TagScope_1409c7bc0() {
-        tls_memContext = old;
-    }
-};
-
 struct SpinLock_1409c7bc0 {
     volatile unsigned long ownerThread;
     volatile long lockCount;
@@ -883,10 +835,7 @@ BSEventNotifyControl SkyrimScript__QuestCallbackMgr::RemoveCallbackRecord(void* 
     Struct_1409c6800_entry* entry = entryOut;  // src: GUESS (low)
     if (found && entryOut) {
         // TLS state slot is set to tag 0x14 for the duration and restored on exit
-        ModuleTlsBlock** tls = (ModuleTlsBlock**)__readgsqword(0x58);
-        int* tlsState = (int*)&tls[g_tls_index]->memContext;  // src: GUESS (medium)
-        int savedTlsState = *tlsState;  // src: GUESS (medium)
-        *tlsState = 0x14;
+        AutoMemContext tag(MC_VM_SYSTEM);
         unsigned int flags = *((unsigned char*)((Struct_1409c6800_record*)record)->stageItem);  // src: GUESS (low)
         int key = ((Struct_1409c6800_record*)record)->stage;  // src: GUESS (low)
         Struct_1409c6800_subEntry* subEntryOut = 0;  // src: GUESS (low)
@@ -911,7 +860,6 @@ BSEventNotifyControl SkyrimScript__QuestCallbackMgr::RemoveCallbackRecord(void* 
         // if the entry is now empty, erase the record from the table
         if (entry->capacity == entry->freeCount)
             BSTHashMap_Erase_cc6d0(table, record);
-        *tlsState = savedTlsState;
     }
     // release the parent entry reference; destroy it on last release
     if (entry && _InterlockedExchangeAdd((volatile long*)entry, -1) == 1) {
@@ -960,7 +908,7 @@ BSEventNotifyControl SkyrimScript__QuestCallbackMgr::UnregisterFormEntry(TESQues
         if (sub_1409cb5e0(scatter + 0x20, (unsigned int*)key, (void**)&entry.p)) {
             volatile long* p = entry.p;
             if (p) {
-                TagScope tag(0x14);
+                AutoMemContext tag(MC_VM_SYSTEM);
                 SkyrimScript_QuestMgrInternal_WaitingOnQuestStartScripts_ResumeAllScripts((void*)p, form, *(&key->started) != 0, *(&key->failed) != 0);
                 unsigned int slotHash;  // src: GUESS (medium)
                 BSCRC32_CRC_4Bytes(&slotHash, *((unsigned int*)key));
@@ -1021,7 +969,7 @@ BSEventNotifyControl SkyrimScript__QuestCallbackMgr::RemoveEntry(unsigned int* k
     if (sub_1409cb360((char*)&outer->unk98, key, (void**)&entryRef.p)) {
         Entry* entry = entryRef.p;  // src: GUESS (medium)
         if (entry) {
-            TagScope_1409c6d30 tag(0x14);
+            AutoMemContext tag(MC_VM_SYSTEM);
             uint8_t flag = ((Struct_1409c6d30_a1*)key)->isSuccess;  // src: GUESS (medium)
             for (unsigned int i = 0; i < entry->size; ++i) {
                 char* entryData = (char*)entry->data;  // src: GUESS (medium)
@@ -1221,7 +1169,7 @@ void SkyrimScript__QuestCallbackMgr::RemoveEventHandler(unsigned key /* src: GUE
     bool found = ((bool (*)(void* a1, void* a2, void* a3))SkyrimScript_QuestCallbackMgr_GetQuestStageCallbacks)(table, &key, &ptr.p);  // src: GUESS (medium)
     volatile Struct_1409c66c0_cur* cur = (Struct_1409c66c0_cur*)ptr.p;  // src: GUESS (medium)
     if (found && cur) {
-        TagScope_1409c66c0 tag(0x14);  // src: GUESS (low)
+        AutoMemContext tag(MC_VM_SYSTEM);  // src: GUESS (low)
         RemoveEntryByValue((char*)cur, handler, context);
         if (*(unsigned*)&cur->capacity == *(unsigned*)&cur->freeCount)
             ((bool (*)(void* a1, void* a2))BSTHashMap_Erase_cc6d0)(table, &key);
@@ -1464,7 +1412,7 @@ bool SkyrimScript__QuestCallbackMgr::Load(void* a2__p) {
 void SkyrimScript__QuestCallbackMgr::SkyrimScript_QuestCallbackMgr_ClearScatterTables() {
     SKD_FN(1409c7bc0);
     Struct_1409c7060* self = (Struct_1409c7060*)this;
-    TagScope_1409c7bc0 tagScope(0x14);
+    AutoMemContext tagScope(MC_VM_SYSTEM);
 
     {
         SpinGuard1 g1((volatile unsigned long*)&self->unk1C[0]);

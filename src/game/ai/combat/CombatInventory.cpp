@@ -1,5 +1,6 @@
 // CombatInventory: the methods of the class, one per function of the original (docs/code-layout.md).
 // Layout: types/CombatInventory.h
+#include "mem_context.h"
 #include "types/CombatInventory.h"
 #include "mem_tag_field_ref_release.h"
 #include "types/NiRefObject.h"
@@ -1308,18 +1309,6 @@ struct HandleLookup {
     char* ptr;
 };
 
-struct TagScope_1408283a0 {
-    unsigned int* slot;
-    unsigned int old;
-    __forceinline TagScope_1408283a0(unsigned int tag) {
-        slot = &tls_memContext;
-        old = *slot;
-        *slot = tag;
-    }
-    __forceinline ~TagScope_1408283a0() {
-        *slot = old;
-    }
-};
 }
 extern "C" unsigned int _tls_index;
 extern "C" char vtbl_1417e1408[];
@@ -3210,7 +3199,7 @@ float* CombatInventory::CreateMagicInventoryItem(unsigned clipFlags /* src: GUES
 void CombatInventory::DetermineEquipment() {
     SKD_FN(1408283a0);
     uint64_t* object /* src: GUESS (low) */ = (uint64_t*)this;
-    TagScope_1408283a0 tagGuard(0x74);
+    AutoMemContext tagGuard(MC_AI_COMBAT);
 
     Struct_140823ef0* owner = (Struct_140823ef0*)*object;  // src: GUESS (medium) (object read from a1)
     char* refA;  // src: GUESS (medium) (first handle's resolved ref)

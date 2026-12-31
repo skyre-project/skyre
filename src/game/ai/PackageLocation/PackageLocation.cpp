@@ -1,5 +1,6 @@
 // PackageLocation: the methods of the class, one per function of the original (docs/code-layout.md).
 // Layout: types/PackageLocation.h
+#include "mem_context.h"
 #include "types/NiRefObject.h"
 #include "ref_release.h"
 #include "types/Struct_1404a3f00.h"
@@ -145,19 +146,6 @@ extern "C" bool sub_140449940(float* self, long long* a2, float baseRadius);
 extern "C" float DAT_14331c45c;
 extern "C" float DAT_14331c460;
 namespace {
-
-struct TagScope_1404a44f0 {
-    unsigned* slot;
-    unsigned old;
-    __forceinline TagScope_1404a44f0(unsigned tag) {
-        slot = &tls_memContext;
-        old = *slot;
-        *slot = tag;
-    }
-    __forceinline ~TagScope_1404a44f0() {
-        *slot = old;
-    }
-};
 
 struct RefGuard_1404a44f0 {
     char* p;
@@ -478,8 +466,7 @@ void PackageLocation::Copy(PackageLocation* src /* src: GUESS (high) */, char fo
 //   The amount is only read when ((kind+1) & 0xfd) != 0.
 void* PackageLocation::AllocateLocation(Struct_1404a3f00* context /* src: GUESS (medium) */) {
     SKD_FN(1404a3f00);
-    unsigned oldTag = tls_memContext;  // src: GUESS (medium)
-    tls_memContext = 0x73;
+    AutoMemContext tag(MC_AI_PROCESS);
     BGSAIWorldLocationPointRadius* r = 0;  // src: GUESS (medium)
     char kind = this->locType;  // src: GUESS (high)
 
@@ -576,7 +563,6 @@ void* PackageLocation::AllocateLocation(Struct_1404a3f00* context /* src: GUESS 
         break;
     }
 
-    tls_memContext = oldTag;
     return r;
 }
 
@@ -584,7 +570,7 @@ void* PackageLocation::AllocateLocation(Struct_1404a3f00* context /* src: GUESS 
 // sub_1404a44f0: evaluates package location / target condition against a target reference
 unsigned int PackageLocation::IsRefAtLocation(char** params /* src: GUESS (low) */, TESObjectREFR* targetRef /* src: GUESS (medium) */) {
     SKD_FN(1404a44f0);
-    TagScope_1404a44f0 tagScope(0x73);
+    AutoMemContext tagScope(MC_AI_PROCESS);
     bool result = false;
 
     if (targetRef) {

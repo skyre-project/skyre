@@ -1,5 +1,7 @@
 // BSMasterParticleSystem: the methods of the class, one per function of the original (docs/code-layout.md).
 // Layout: types/BSMasterParticleSystem.h
+#include "mem_context.h"
+#include "mem_context.h"
 #include "types/NiParticlesData.h"
 #include "types/BSMasterParticleSystem.h"
 #include "types/NiNode.h"
@@ -80,7 +82,6 @@ extern "C" void BSTArrayHeapAllocator_Deallocate(void** holder);  // 140ce0ed0
 extern "C" void BSTArrayHeapAllocator_dtor(void* self);  // 140ce0f30
 extern "C" void NiNode_dtor_e19d0(Node* self);  // 140ee19d0
 extern "C" void operator_delete_sized(void* block, unsigned int size);  // 1415a743c
-extern "C" __declspec(thread) unsigned tls_memContext;
 struct BSMasterParticleSystem;
 struct MemoryManager;
 namespace {
@@ -94,16 +95,6 @@ static_assert(sizeof(Struct_140ffb0e0_dst) == 0x164, "Struct_140ffb0e0_dst layou
 extern "C" BSMasterParticleSystem* BSMasterParticleSystem_ctor(BSMasterParticleSystem* self);  // 140ffb520
 // 140ffb520
 namespace {
-
-struct TagScope {
-    unsigned prev;
-    __forceinline TagScope(unsigned tag) : prev(tls_memContext) {
-        tls_memContext = tag;
-    }
-    __forceinline ~TagScope() {
-        tls_memContext = prev;
-    }
-};
 
 struct ClonedObj {
     char pad[0x168];
@@ -122,14 +113,6 @@ struct ClonedObj {
 }
 extern "C" int DAT_14369a278;
 // module TLS +0x768
-namespace {
-struct TagScope_140ffb480 {
-    unsigned* p;
-    unsigned old;
-    TagScope_140ffb480(unsigned* slot, unsigned v) : p(slot), old(*slot) { *slot = v; }
-    ~TagScope_140ffb480() { *p = old; }
-};
-}
 extern "C" char vtbl_1417e16e8[];
 extern "C" unsigned int BSTArrayBase_AddUninitialized(void*, void*, unsigned int, unsigned int);  // 140ce0a20
 extern "C" unsigned int BSMasterParticleSystem_RegisterParticleNodesRecursive(BSMasterParticleSystem* self, void* pslot);  // 140ffc290
@@ -359,7 +342,7 @@ BSMasterParticleSystem* BSMasterParticleSystem::DeletingDtor(unsigned int delete
 // sub_140ffb0e0: clones a 0x168-byte object via sub_140ffb520 + sub_140ee14a0 and copies word at +0x162
 void* BSMasterParticleSystem::CreateClone_140ffb0e0(NiCloningProcess* ctx) {
     SKD_FN(140ffb0e0);
-    TagScope scope(0x3D);
+    AutoMemContext scope(MC_GB_SYSTEM);
     ClonedObj* dst = new ClonedObj();
     this->NiNode::CopyMembers((NiNode*)dst, ctx);
     ((Struct_140ffb0e0_dst*)dst)->maxEmitterObj = this->maxEmitterObj;
@@ -371,10 +354,8 @@ void* BSMasterParticleSystem::CreateClone_140ffb0e0(NiCloningProcess* ctx) {
 // static
 BSMasterParticleSystem* BSMasterParticleSystem::CreateObject() {
     SKD_FN(140ffb480);
-    unsigned tlsIndex = g_tls_index;  // src: GUESS (medium)
-    char* teb = (char*)__readgsqword(0x58);  // src: GUESS (medium)
-    unsigned* slot = (unsigned*)(*(char**)(teb + (unsigned long long)tlsIndex * 8) + 0x768);  // src: GUESS (medium)
-    TagScope_140ffb480 tagGuard(slot, 0x3D);  // src: GUESS (low)
+    unsigned* slot = &tls_memContext;  // src: GUESS (medium)
+    AutoMemContext tagGuard(MC_GB_SYSTEM);  // src: GUESS (low)
     // allocate raw storage; sub_140ffb520 runs the constructor on it
     BSMasterParticleSystem* particleSystem =  // src: GUESS (low)
         (BSMasterParticleSystem*)MemoryManager::Instance().Allocate(0x168, 0, false);  // src: GUESS (medium)

@@ -30,7 +30,7 @@ struct Map {
 };
 
 extern "C" void sub_1401475f0(GameSettingCollection* self, SettingT* setting) {
-    TagScope tag(0x66);
+    AutoMemContext tag(MC_GAME_SETTINGS);
     if (setting) {
         const char* key = setting->name;
         if (key) {

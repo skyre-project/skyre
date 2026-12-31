@@ -1,6 +1,7 @@
 // Main: the methods of the class, one per function of the original (docs/code-layout.md).
 // Layout: types/Main.h
 // Part 4: methods whose helper headers / declarations cannot share a translation unit with Main.cpp.
+#include "mem_context.h"
 #include "types/BSAwardsSystemUtility.h"
 #include "types/TESTopic.h"
 #include "types/MemoryManager.h"
@@ -89,7 +90,6 @@ static_assert(sizeof(Struct_140652ab0_DAT_14323a1d0) == 0x40, "Struct_140652ab0_
 struct Opaque_140652ab0_hwnd;
 // Opaque_140652ab0_loc: an object the code only passes on; src: SHAPE (class not known)
 struct Opaque_140652ab0_loc;
-extern "C" __declspec(thread) unsigned tls_memContext;
 extern "C" __declspec(thread) unsigned char tls_destroyAppData;
 extern "C" __declspec(thread) int _Init_thread_epoch;
 extern "C" void __cdecl _Init_thread_header(int*);
@@ -370,15 +370,13 @@ typedef void (*VFn)(void*);
 typedef unsigned char (*OpenFn)(void*, int);
 // one INI collection: point it at `path`, and when it opens, read its settings and close it (alloc tag 0x66)
 __forceinline void load_ini(char* coll /* src: GUESS (medium) */, char* path /* src: GUESS (medium) */) {
-    unsigned saved = tls_memContext;  // src: GUESS (medium)
-    tls_memContext = 0x66;
+    AutoMemContext tag(MC_GAME_SETTINGS);
     if (path != (char*)&((INISettingCollection*)coll)->subKey) strcpy_s((char*)&((INISettingCollection*)coll)->subKey, 0x104, path);
     void** vt = *(void***)coll;  // src: GUESS (medium)
     if (((OpenFn)((const INISettingCollection_vtbl*)vt)->OpenHandle)(coll, 0)) {  // class: GUESS (confidence: medium) (read, not recorded)
         ((VFn)((const INISettingCollection_vtbl*)vt)->ReadAllSettings)(coll);  // class: GUESS (confidence: medium) (read, not recorded)
         ((VFn)((const INISettingCollection_vtbl*)vt)->CloseHandle)(coll);  // class: GUESS (confidence: medium) (read, not recorded)
     }
-    tls_memContext = saved;
 }
 // a statically stored {head; lock-pair} singleton: sub_140ce0cb0/sub_140ce0970 construct the two halves
 __forceinline void lock_pair(void* a /* src: GUESS (low) */, void* b /* src: GUESS (low) */) {
@@ -512,11 +510,6 @@ extern "C" int DAT_1420b5e78;
 extern "C" char DAT_1432303b1;
 extern "C" char DAT_1420d0360;
 namespace {
-struct TagScope {
-    unsigned old;
-    TagScope(unsigned v) : old(tls_memContext) { tls_memContext = v; }
-    ~TagScope() { tls_memContext = old; }
-};
 
 __forceinline char* Alloc(unsigned size) {
     return (char*)MemoryManager::Instance().Allocate(size, 0, 0);
@@ -665,7 +658,7 @@ struct ControlMap;
 bool Main::Init_140652ab0() {
     SKD_FN(140652ab0);
     unsigned tag = tls_memContext;  // src: GUESS (medium) saved alloc tag
-    tls_memContext = 0;
+    tls_memContext = MC_CORE_SYSTEM;
     sub_140eac500(GetBuildMachineString);
     sub_140eac4e0(GetBuildConfigString);
     sub_140eac520(GetGlobal_178c0);
@@ -781,20 +774,18 @@ bool Main::Init_140652ab0() {
         lock_pair(g_Main_Init_data_6 + 8, g_Main_Init_data_6 + 0x18);
         NonActorMagicCaster_Manager_pInstance = g_Main_Init_data_6;
     }
-    tls_memContext = 2;
+    tls_memContext = MC_CORE_UNKNOWN;
     BSSoundHandle_pfnAddMovingSoundCallback = (void*)BSFadeNode_AddMovingSoundCallback;
     tls_destroyAppData = 1;
     BSStream_InitLoaders();
     g_Main_Init_ptr_7 = (void*)BSSearchPath_GetBSSearchPath;
     {
-        unsigned saved = tls_memContext;  // src: GUESS (medium) saved alloc tag
-        tls_memContext = 0x38;
+        AutoMemContext tag(MC_HAVOK_LISTENER);
         if (!g_pFOCollisionListener) g_pFOCollisionListener = FOCollisionListener_ctor(&g_FOCollisionListener);
         if (!g_Main_Init_ptr_2) {
             g_bhkTelekinesisListener[0] = bhkTelekinesisListener_vftable;
             g_Main_Init_ptr_2 = g_bhkTelekinesisListener;
         }
-        tls_memContext = saved;
     }
     sub_141599110(BSWin32SystemUtility_func(), 0, 0, 0, 0, 0, 0, 0);
     EmptyFunction_08060(g_pInstalledContent);
@@ -849,11 +840,9 @@ bool Main::Init_140652ab0() {
     }
     InitJobThreads(0, 0, iMaxJobThreads_General);
     {
-        unsigned saved = tls_memContext;  // src: GUESS (medium) saved alloc tag
-        tls_memContext = 8;
+        AutoMemContext tag(MC_FILE_SYSTEM);
         Opaque_140652ab0_loc* loc = (Opaque_140652ab0_loc*)MemoryManager::Instance().Allocate(0x18, 0, 0);  // src: GUESS (medium) allocated block
         if (loc) sub_140eb2e50(loc, sBasePath, iFileLogging_MESSAGES, 0);
-        tls_memContext = saved;
     }
     if (FileFinder_pFinder) FileFinder_AddPath(FileFinder_pFinder, "DATA");
     BSWin32SystemUtility_func();
@@ -867,14 +856,12 @@ bool Main::Init_140652ab0() {
     sub_14155c650();
     sub_140fdc6e0(1, bAllowYesToAll_MESSAGES, bSkipProgramFlows_MESSAGES, bSkipInitializationFlows_MESSAGES, MessageBoxA_5f6e0, sDisabledProgramFlowContexts_MESSAGES);
     {
-        unsigned saved = tls_memContext;  // src: GUESS (medium) saved alloc tag
-        tls_memContext = 8;
+        AutoMemContext tag(MC_FILE_SYSTEM);
         EmptyFunction_6f670();
         if (!bEnableFileCaching_General) EmptyFunction_6f660();
         AppResourceCaching_Enable(bEnableFileCaching_General);
         AppResourceCaching_RegisterNameList(sEssentialFileCacheList_General);
         AppResourceCaching_RegisterNameList(sUnessentialFileCacheList_General);
-        tls_memContext = saved;
     }
     BSTaskletManager_SignalInstanceAvailable(BSTaskletManager_QInstance());
     {
@@ -882,10 +869,8 @@ bool Main::Init_140652ab0() {
         ((VFn)(*(const PlatformService_vtbl**)o)->Slot_00)(o);  // class: GUESS (confidence: low) (placeholder: class not known)
     }
     {
-        unsigned saved = tls_memContext;  // src: GUESS (medium) saved alloc tag
-        tls_memContext = 8;
+        AutoMemContext tag(MC_FILE_SYSTEM);
         TESDataHandler_BuildFileList_5de40();
-        tls_memContext = saved;
     }
     sub_1403fd7f0();
     sub_140cedf10();
@@ -950,7 +935,7 @@ bool Main::Init_140652ab0() {
     Main_InitSceneGraph(appMain);
     {
         unsigned saved = tls_memContext;  // src: GUESS (medium) saved alloc tag
-        tls_memContext = 0x46;
+        tls_memContext = MC_UI_SYSTEM;
         if (!BSScaleformManager_pInstance) BSScaleformManager_pInstance = BSScaleformManager_ctor(g_BSScaleformManager);
         if (!g_pInterfaceStrings) g_pInterfaceStrings = InterfaceStrings_ctor(g_InterfaceStrings);
         sub_14116e2b0(g_pUIMessageQueue);
@@ -980,7 +965,7 @@ bool Main::Init_140652ab0() {
         }
         MenuCursor_SetCursorBounds(g_pMenuCursor, 0.0f, 0.0f, (float)(unsigned long long)g_BSGraphics_Renderer_Init_07b70_int_35,
                       (float)(unsigned long long)g_BSGraphics_Renderer_Init_07b70_int_36);
-        tls_memContext = 0x59;
+        tls_memContext = MC_GAME_SYSTEM;
         if (!BSTSingletonSDMBase_QInstancePtr_pinstanceS_2) BSTSingletonSDMBase_QInstancePtr_pinstanceS_2 = sub_140ec19d0(g_Main_Init_data_18, 2);
         tls_memContext = saved;
     }
@@ -990,7 +975,7 @@ bool Main::Init_140652ab0() {
     BSGraphics_Renderer_Unlock(BSGraphics_gRenderer);
     sub_14152bc50();
     tag = tls_memContext;
-    tls_memContext = 0x49;
+    tls_memContext = MC_UI_MOVIE;
     BGSMoviePlayer_CreateInstance();
     sub_1406632b0((char*)&((BGSMoviePlayer*)pMoviePlayer)->sinks.data, g_pBSMusicManager);
     tls_memContext = tag;
@@ -1002,7 +987,7 @@ bool Main::Init_140652ab0() {
 // 0x6b and publish them in globals. Returns the original alloc-tag value (retail quirk).
 unsigned Main::InitSceneGraph() {
     SKD_FN(140655a10);
-    TagScope tg(0x6b);
+    AutoMemContext tg(MC_GAME_WORLD);
     char nameBufSky[8];  // src: GUESS (medium)
     char nameBufWeather[8];  // src: GUESS (medium)
     char nameBufLodRoot[8];  // src: GUESS (medium)
@@ -1147,10 +1132,10 @@ unsigned Main::InitSceneGraph() {
     } origin = {0.0f, 0};  // src: GUESS (low)
     NiAVObject_Update(Main_spWorldRoot, &origin);
     g_Main_InitSceneGraph_flag = bStaticMenuBackground_Display;
-    tls_memContext = 0x22;
+    tls_memContext = MC_RENDER_GRASS;
     if (!BGSGrassManager_pInstance)
         BGSGrassManager_pInstance = BGSGrassManager_ctor(g_BGSGrassManager);
-    return tg.old;
+    return tg.iOldMemContext;
 }
 
 // sub_140658270  name: Main::RenderShadowMap  // src: GUESS (confidence: low) (builds a culling pass from light transform rows, sets render target and depth, runs BSCullingProcess)

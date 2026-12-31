@@ -1,5 +1,6 @@
 // name: SetReferencedObject_At0x28_Tag0x32  // src: GUESS (confidence: medium) (under allocation tag 0x32 adds a reference to the new object, drops the old one and stores it at +0x28)
 // Swaps the RefObj* at self+0x28 to p (addref new, release old) under TLS tag 0x32.
+#include "mem_context.h"
 #include <windows.h>
 #include <stddef.h>
 
@@ -17,18 +18,8 @@ struct RefObj;
 extern "C" void hkReferencedObject_AddReference(char* obj);  // 140aa26b0
 extern "C" void hkReferencedObject_RemoveReference(RefObj* obj) throw(...);  // 140aa2770
 
-namespace {
-extern "C" __declspec(thread) unsigned tls_memContext;  // module TLS +0x768
-
-struct TagScope {
-    unsigned old;
-    __forceinline TagScope(unsigned v) : old(tls_memContext) { tls_memContext = v; }
-    __forceinline ~TagScope() { tls_memContext = old; }
-};
-}
-
 extern "C" void sub_141091520(Struct_141091520_self* self, RefObj* p) throw(...) {
-    TagScope t(0x32);
+    AutoMemContext t(MC_HAVOK_CONSTRAINT);
     if (p)
         hkReferencedObject_AddReference((char*)p);
     RefObj* old = (RefObj*)self->unk28;

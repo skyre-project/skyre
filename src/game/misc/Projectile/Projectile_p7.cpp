@@ -1,6 +1,8 @@
 // Projectile: the methods of the class, one per function of the original (docs/code-layout.md).
 // Layout: types/Projectile.h
 // Part 7: methods whose helper headers / declarations cannot share a translation unit with Projectile.cpp.
+#include "mem_context.h"
+#include "mem_context.h"
 #include "module_tls.h"
 #include "types/Struct_1407f1040.h"
 #include "types/Actor.h"
@@ -91,11 +93,11 @@ struct TagScope_1407ff230 {
     unsigned int old;
     TagScope_1407ff230() {
         tls = *(char**)((char*)__readgsqword(0x58) + (unsigned long long)g_tls_index * 8);
-        old = ((ModuleTls*)tls)->memContext;
-        ((ModuleTls*)tls)->memContext = 0x35;
+        old = tls_memContext;
+        tls_memContext = MC_HAVOK_SHAPE;
     }
     ~TagScope_1407ff230() {
-        ((ModuleTls*)tls)->memContext = old;
+        tls_memContext = old;
     }
 };
 
@@ -151,15 +153,6 @@ extern "C" float DAT_1433378e4;
 extern "C" float DAT_1417fde5c;
 extern "C" void* DAT_1432529a0;
 namespace {
-struct TagScope_1407ff6a0 {
-    unsigned old;
-    __forceinline TagScope_1407ff6a0(unsigned tag) : old(tls_memContext) {
-        tls_memContext = tag;
-    }
-    __forceinline ~TagScope_1407ff6a0() {
-        tls_memContext = old;
-    }
-};
 
 struct AllocObj {
     char pad[0x28];
@@ -272,7 +265,7 @@ void* Projectile::GetCollisionShape_1407ff6a0() {
             return cachedShape;  // src: GUESS (low)
     }
 
-    TagScope_1407ff6a0 tag(0x35);
+    AutoMemContext tag(MC_HAVOK_SHAPE);
     char* newShape = (char*)new AllocObj(radius, true);  // src: GUESS (medium)
 
     char* oldShape = (char*)g_Projectile_ShutdownSharedReferences_ptr_3;  // src: GUESS (medium)

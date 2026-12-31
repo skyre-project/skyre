@@ -475,7 +475,7 @@ void TES::RunReferenceMovement() {
 // list at TES+0x150 (head) / +0x158 (tail); append a new {key, count} node when not present.
 void TES::AdjustKeyedCounter(unsigned long long key /* src: GUESS (medium) lookup key */, unsigned long long delta /* src: GUESS (medium) counter adjustment */) {
     SKD_FN(1401a4a30);
-    TagScope tag(0x5a);
+    AutoMemContext tag(MC_GAME_MISC);
     Struct_1401a4a30_cur* listHead = (Struct_1401a4a30_cur*)&this->deadCount;  // src: GUESS (high) list head slot at +0x150
     for (Struct_1401a4a30_cur* cur = listHead; cur != 0 && cur->countEntry != 0; cur = (Struct_1401a4a30_cur*)cur->next) {  // src: GUESS (medium) walk the list
         LNode* entry = (LNode*)cur->countEntry;  // src: GUESS (medium) node payload

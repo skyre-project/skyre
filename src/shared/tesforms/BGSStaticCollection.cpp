@@ -1,5 +1,6 @@
 // BGSStaticCollection: the methods of the class, one per function of the original (docs/code-layout.md).
 // Layout: types/BGSStaticCollection.h
+#include "mem_context.h"
 #include "types/TESBoundObject.h"
 #include "types/BGSStaticCollection.h"
 #include <intrin.h>
@@ -39,35 +40,11 @@ struct TagScope {
     ~TagScope() { *p = old; }
 };
 }
-extern "C" __declspec(thread) unsigned tls_memContext;
-namespace {
-
-struct TagScope_140266b20 {
-    unsigned old;
-    __forceinline TagScope_140266b20(unsigned tag) {
-        old = tls_memContext;
-        tls_memContext = tag;
-    }
-    __forceinline ~TagScope_140266b20() {
-        tls_memContext = old;
-    }
-};
-
-}
 extern "C" void TESForm_LoadForm(char* a, char* b);  // 1401e6900
 extern "C" void TESModel_LoadModelChunk(long long* self, TESFile* rec);  // 1401eade0
 extern "C" unsigned long long* MemoryManager_AutoScrapBuffer_ctor(unsigned long long* out, unsigned long long size, unsigned long long align);  // 140cddf40
 extern "C" void MemoryManager_AutoScrapBuffer_dtor(unsigned long long* pp);  // 140cddfd0
 namespace {
-struct TagScope_140266b80 {
-    unsigned old;
-    __forceinline TagScope_140266b80(unsigned tag) : old(tls_memContext) {
-        tls_memContext = tag;
-    }
-    __forceinline ~TagScope_140266b80() {
-        tls_memContext = old;
-    }
-};
 
 struct ScrapBuf {
     unsigned long long ptr;
@@ -82,31 +59,12 @@ struct ScrapBuf {
 extern "C" unsigned int TESForm_SetInitialized(char* a, char* b);  // 1401e60b0
 extern "C" void TESModelTextureSwap_InitItem(char* self, void* file);  // 1401ed110
 namespace {
-struct TagScope_140266d70 {
-    unsigned old;
-    __forceinline TagScope_140266d70(unsigned tag) : old(tls_memContext) {
-        tls_memContext = tag;
-    }
-    __forceinline ~TagScope_140266d70() {
-        tls_memContext = old;
-    }
-};
 
 __forceinline bool testBit3(unsigned v) {
     return (unsigned char)(v >> 3) & 1;
 }
 }
 extern "C" void operator_delete_sized(void* block, unsigned int size);  // 1415a743c
-namespace {
-
-struct TagGuard {
-    unsigned* p;
-    unsigned old;
-    TagGuard(unsigned* q, unsigned v) : p(q), old(*q) { *q = v; }
-    ~TagGuard() { *p = old; }
-};
-}
-
 // sub_140266a20  name: BGSStaticCollection::BGSStaticCollection  // src: LE_MAP (??0BGSStaticCollection@@QAE@XZ, matched within its source file (tools: small pool), confidence: high: second source: the FO4 pair found the same way)
 // BGSStaticCollection ctor: base ctor, member ctor at +0x30, vptrs, byte at +0x1A = 0x23.
 BGSStaticCollection* BGSStaticCollection::Construct() {
@@ -127,7 +85,7 @@ void BGSStaticCollection::Destruct() {
     (*(void**)this) = BGSStaticCollection_vftable;
     (*(void**)&static_cast<TESModelTextureSwap&>(*this)) = BGSStaticCollection_vftable_TESModelTextureSwap;
     {
-        unsigned* tag = (unsigned*)((char*)((void**)__readgsqword(0x58))[g_tls_index] + 0x768);  // src: GUESS (medium)
+        unsigned* tag = &tls_memContext;  // src: GUESS (medium)
         TagScope scope(tag);  // src: GUESS (high)
         ((void (*)(void**))TESForm_ClearData)((void**)this);
     }
@@ -140,7 +98,7 @@ void BGSStaticCollection::Destruct() {
 // BGSProjectile::Preload / TLS alloc tag wrapper
 void BGSStaticCollection::ClearData() {
     SKD_FN(140266b20);
-    TagScope_140266b20 tag(0x65);
+    AutoMemContext tag(MC_GAME_FORMS);
     TESForm_ClearData();
 }
 
@@ -148,13 +106,13 @@ void BGSStaticCollection::ClearData() {
 // sub_140266b80: TESForm record chunk loader (EDID, OBND, VMAD, MODL/MODT/MODC/MODS/MODF)
 bool BGSStaticCollection::Load(TESFile* mod) {
     SKD_FN(140266b80);
-    TagScope_140266b80 outerTag(0x65);  // src: GUESS (low) (scoped allocation tag for the whole load)
+    AutoMemContext outerTag(MC_GAME_FORMS);  // src: GUESS (low) (scoped allocation tag for the whole load)
     TESForm_LoadForm((char*)this, (char*)mod);
     // record subrecord loop: returns 0 type at end of record
     for (uint32_t type = mod->GetCurrentSubRecordType(); type != 0; type = mod->GetCurrentSubRecordType()) {  // src: GUESS (high) (subrecord type code)
         switch (type) {
         case 0x44494445: {  // 'EDID'
-            TagScope_140266b80 innerTag(0x65);  // src: GUESS (low) (scoped allocation tag for EDID)
+            AutoMemContext innerTag(MC_GAME_FORMS);  // src: GUESS (low) (scoped allocation tag for EDID)
             ScrapBuf buf(mod->actualChunkSize, 8);
             Opaque_140266b80_editorIdBuf* editorIdBuf = (Opaque_140266b80_editorIdBuf*)buf.ptr;  // src: GUESS (medium) (holds the EDID string read from the chunk)
             mod->ReadData(editorIdBuf, 0x200);
@@ -197,7 +155,7 @@ bool BGSStaticCollection::Load(TESFile* mod) {
 // sub_140266d70: TESForm model init if not initialized (bit 3 of flags at +0x10)
 void BGSStaticCollection::InitItemImpl() {
     SKD_FN(140266d70);
-    TagScope_140266d70 tag(0x65);
+    AutoMemContext tag(MC_GAME_FORMS);
     if (!testBit3(this->formFlags)) {
         // model texture-swap sub-object lives at +0x30
         TESModelTextureSwap_InitItem((char*)&(*(void**)&static_cast<TESModelTextureSwap&>(*this)), this);
@@ -212,7 +170,7 @@ BGSStaticCollection* BGSStaticCollection::DeletingDtor(unsigned int flag) {
     ((void**)this)[0] = BGSStaticCollection_vftable;
     ((void**)this)[6] = BGSStaticCollection_vftable_TESModelTextureSwap;
     {
-        TagGuard g(&tls_memContext, 0x65);
+        AutoMemContext g(MC_GAME_FORMS);
         ((void (*)(void**))TESForm_ClearData)((void**)this);
     }
     // member at +0x30 is a TESModelTextureSwap; its dtor is sub_1401ecd30

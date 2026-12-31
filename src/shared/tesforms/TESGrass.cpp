@@ -1,5 +1,6 @@
 // TESGrass: the methods of the class, one per function of the original (docs/code-layout.md).
 // Layout: types/TESGrass.h
+#include "mem_context.h"
 #include "types/TESGrass.h"
 #include "types/TESBoundObject.h"
 #include "types/TESModel.h"
@@ -25,18 +26,12 @@ extern "C" char DAT_141811e20[];
 extern "C" char DAT_141812190[];
 extern "C" void TESModel_dtor_ea9e0(void** self);  // 1401ea9e0
 extern "C" void TESObject_dtor_76980(void** a);  // 140276980
-extern "C" __declspec(thread) unsigned tls_memContext;
 extern "C" void TESForm_LoadData(char* form, TESFile* rec, char* dst, unsigned short dstMax);  // 1401e37d0
 extern "C" unsigned int TESForm_SetInitialized(char* a, char* b);  // 1401e60b0
 extern "C" void TESForm_LoadForm(char* a, char* b);  // 1401e6900
 extern "C" unsigned long long* MemoryManager_AutoScrapBuffer_ctor(unsigned long long* out, unsigned long long size, unsigned long long align);  // 140cddf40
 extern "C" void MemoryManager_AutoScrapBuffer_dtor(unsigned long long* pp);  // 140cddfd0
 namespace {
-struct TagScope {
-    unsigned old;
-    __forceinline TagScope(unsigned tag) : old(tls_memContext) { tls_memContext = tag; }
-    __forceinline ~TagScope() { tls_memContext = old; }
-};
 
 struct ScrapBuf {
     unsigned long long ptr;
@@ -115,7 +110,7 @@ bool TESGrass::Load(TESFile* mod) {
     for (unsigned tag = mod->GetCurrentSubRecordType(); tag; tag = mod->GetCurrentSubRecordType()) {  // src: GUESS (medium) record sub-tag
         switch (tag) {
         case 0x44494445: {  // 'EDID'
-            TagScope tagScope(0x65);  // src: GUESS (low) scoped TLS alloc tag
+            AutoMemContext tagScope(MC_GAME_FORMS);  // src: GUESS (low) scoped TLS alloc tag
             ScrapBuf edidBuf(mod->actualChunkSize);  // src: GUESS (medium) EDID scratch buffer
             Opaque_140270520_editorID* editorID = (Opaque_140270520_editorID*)edidBuf.ptr;  // src: GUESS (medium) editor ID text
             mod->ReadData(editorID, 0x200u);

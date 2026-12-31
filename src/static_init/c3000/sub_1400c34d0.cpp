@@ -19,7 +19,7 @@ extern "C" void sub_1400c34d0() {
     bool r = (kFloat_1_copy4 == kFloat_1_copy10);
     bSaveOnWait = r;
     {
-        TagScope s(0x66);
+        AutoMemContext s(MC_GAME_SETTINGS);
         RegistryRegister(SettingT_INIPrefSettingCollection_InitCollection(), desc_1420bc7a0);
     }
     atexit(dtor_1417acfd0);

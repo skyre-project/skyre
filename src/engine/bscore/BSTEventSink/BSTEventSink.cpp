@@ -1,5 +1,6 @@
 // BSTEventSink: the methods of the class, one per function of the original (docs/code-layout.md).
 // Layout: types/BSTEventSink.h
+#include "mem_context.h"
 #include "polymorphic_object.h"
 #include "types/BSWin32TaskletManager.h"
 #include "types/MemoryManager.h"
@@ -311,7 +312,6 @@ extern "C" char DAT_1418277a8[];
 extern "C" char DAT_14185ec08[];
 extern "C" char DAT_1418d0280[];
 typedef unsigned long long u64;
-extern "C" __declspec(thread) unsigned tls_memContext;
 extern "C" char vtbl_1418dbc28[];
 extern "C" char vtbl_1418dbc10[];
 extern "C" u64 DAT_1421a05a8;
@@ -870,7 +870,7 @@ void** BSTEventSink::Destruct_1404c8fd0() {
     SKD_FN(1404c8fd0);
     *(void**)this = vtbl_1418dbc28;
     unsigned savedTag = tls_memContext;  // src: GUESS (medium)
-    tls_memContext = 0x4f;
+    tls_memContext = MC_NM_OBSTACLE;
 
     Struct_1404c8fd0_entry* entry = 0;  // src: GUESS (low)
     char* entryLimit = 0;  // src: GUESS (low)
@@ -902,7 +902,7 @@ void** BSTEventSink::Destruct_1404c8fd0() {
     NavMeshObstacleManager_ClearAllObstacles((char*)this);
 
     unsigned prevTag = tls_memContext;  // src: GUESS (medium)
-    tls_memContext = 0x38;
+    tls_memContext = MC_HAVOK_LISTENER;
     void** holder = (void**)((Struct_1404c8fd0_this*)this)->deactivationListener;  // src: GUESS (low)
     if (holder)
         ((PolymorphicObject*)holder)->DeletingDtor(1);

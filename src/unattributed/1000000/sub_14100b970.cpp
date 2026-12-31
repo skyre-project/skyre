@@ -1,5 +1,6 @@
 // name: CreateTriShapeRendererData  // src: COMMUNITY (CrashLogger; the code agrees: copies vertices, creates D3D buffer, shares index buffer in renderer record)
 // Allocates a 0x30 record and a copied buffer, dispatches a1->+0x48 vtable slot 3, returns the record.
+#include "mem_context.h"
 #include "public_slots.h"
 #include "d3d11_slots.h"
 #include "types/BSGraphicsBufferPairRecord.h"
@@ -57,9 +58,8 @@ struct Rec {
 // MemoryManager allocations go through sub_140cde250 (MemoryManager::GetThreadScrapHeap).
 extern "C" BSGraphicsBufferPairRecord* sub_14100b970(Struct_14100b970_owner* owner /* src: GUESS (low) */, const Opaque_14100b970_srcData* srcData /* src: GUESS (medium) */, unsigned int srcSize /* src: GUESS (medium) */, void* parent /* src: GUESS (low) */, Struct_14100b970_refHolder* refHolder /* src: GUESS (low) */) {
     u64 size = srcSize;  // src: GUESS (medium)
-    unsigned int tlsIndex = g_tls_index;  // src: GUESS (low)
     // Per-thread tag scope, restored on return.
-    TagScope tagGuard((int*)(((char**)__readgsqword(0x58))[tlsIndex] + 0x768));  // src: GUESS (low)
+    TagScope tagGuard((int*)&tls_memContext);  // src: GUESS (low)
     BSGraphicsBufferPairRecord* record = (BSGraphicsBufferPairRecord*)MemoryManager::Instance().Allocate(0x30, 0, false);  // src: GUESS (medium)
     record->indexBuffer = parent;
     record->vertexCount = 1;

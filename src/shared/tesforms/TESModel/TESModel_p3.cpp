@@ -1,6 +1,7 @@
 // TESModel: the methods of the class, one per function of the original (docs/code-layout.md).
 // Layout: types/TESModel.h
 // Part 3: methods whose helper headers / declarations cannot share a translation unit with TESModel.cpp.
+#include "mem_context.h"
 #include "types/MemoryManager.h"
 #include "types/TESModel.h"
 #include "types/TESFile.h"
@@ -13,14 +14,6 @@ extern "C" void CRT_EHVectorDestructorIterator(void*, unsigned long long, unsign
 extern "C" void operator_delete_array_sized(void*, unsigned long long);  // 1415a7f50
 extern "C" void dtor_1401ec230(void*);
 extern "C" void BSFixedString_Release(void*);  // 140eb1100
-extern "C" __declspec(thread) unsigned tls_memContext;
-namespace {
-struct TagScope {
-    unsigned saved;
-    TagScope(unsigned t) : saved(tls_memContext) { tls_memContext = t; }
-    ~TagScope() { tls_memContext = saved; }
-};
-}
 namespace {
 // Struct_1401eaf50_valueCount: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_1401eaf50_valueCount {
@@ -71,7 +64,7 @@ void TESModel::Destruct() {
     SKD_FN(1401ea9e0);
     (*(void**)this) = vtbl_1417faf50;
     {
-        TagScope g(0x65);
+        AutoMemContext g(MC_GAME_FORMS);
         char* arr = (char*)this->textures;  // src: GUESS (medium)
         if (arr != 0) {
             unsigned long long* hdr = (unsigned long long*)(arr - 8);  // src: GUESS (medium)

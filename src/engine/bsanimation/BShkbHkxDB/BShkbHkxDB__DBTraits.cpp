@@ -1,5 +1,6 @@
 // BShkbHkxDB__DBTraits: the methods of the class, one per function of the original (docs/code-layout.md).
 // Layout: types/BShkbHkxDB__DBTraits.h
+#include "mem_context.h"
 #include "types/BShkbHkxDB__DBTraits.h"
 #include "types/hkMemoryAllocator.h"
 #include "types/BShkbHkxDB__ProjectDBData.h"
@@ -63,18 +64,6 @@ extern "C" void hkReferencedObject_RemoveReference(void*);
 extern "C" void hkReferencedObject_AddReference(void*);
 extern "C" void* hkRootLevelContainer_findObjectByType(void*, void*, long long);
 extern "C" unsigned long long hkClass_getName(void*);
-extern "C" __declspec(thread) unsigned tls_memContext;
-namespace {
-struct TagScope {
-    unsigned old;
-    TagScope(unsigned v) {
-        old = tls_memContext;
-        tls_memContext = v;
-    }
-    ~TagScope() { tls_memContext = old; }
-};
-}
-
 // sub_140bc4800  name: BShkbHkxDB::DBTraits::Create  // src: LE_MAP (?Create@DBTraits@BShkbHkxDB@@SAXAAV?$BSTSmartPointer@VStream@BSResource@@UBSTSmartPointerIntrusiveRefCount@@@@PBDABVArgsType@12@AAPAVDBData@2@AAI@Z, matched within its source file (tools: small pool), confidence: medium: score 12.2, gap 5.7)
 // sub_140bc4800 -- create a graph-DB data object (0x180-byte hkx DB entry when opts->+8 is set, else a 0x28-byte DBData), load it via vslot 0x68, and on success return it through *out (+ result code 0, and for the full variant attach an extra ref-counted child); on failure release it. Runs under allocation-tag scope 0x3a.
 // static
@@ -84,7 +73,7 @@ void BShkbHkxDB__DBTraits::Create(void* loadParam__p, void* unusedArg__p, void* 
     Opaque_140bc4800_unusedArg* unusedArg /* src: GUESS (low) */ = (Opaque_140bc4800_unusedArg*)unusedArg__p;
     Struct_140bc4800_opts* opts /* src: GUESS (medium) */ = (Struct_140bc4800_opts*)opts__p;
     Struct_140bc4800_resultOut* resultOut /* src: GUESS (medium) */ = (Struct_140bc4800_resultOut*)resultOut__p;
-    TagScope tag(0x3a);
+    AutoMemContext tag(MC_HAVOK_BEHAVIOR);
     resultOut->dbData = 0;
     if (!opts->skipLoad) {
         BShkbHkxDB__DBData* dbData;  // src: GUESS (medium)

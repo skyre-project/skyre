@@ -1,5 +1,6 @@
 // BGSProcedureFleeExecState: the methods of the class, one per function of the original (docs/code-layout.md).
 // Layout: types/BGSProcedureFleeExecState.h
+#include "mem_context.h"
 #include "polymorphic_object.h"
 #include "types/BGSProcedureFleeExecState.h"
 #include <windows.h>
@@ -381,7 +382,6 @@ struct Array32 {
     uint32_t size;
 };
 }
-extern "C" __declspec(thread) unsigned tls_memContext;
 struct MemoryManager;
 extern "C" unsigned char BSTArrayBase_SetAllocSize(void* size, void* functor, unsigned int cap, unsigned int needed, int elemSize);  // 140ce0c10
 // 14017ebe0
@@ -523,17 +523,6 @@ struct RefGuard_14046c5d0 {
                 ((NiRefObject*)rc)->DeleteThis();
             }
         }
-    }
-};
-
-struct TagScope {
-    unsigned old;
-    __forceinline TagScope(unsigned tag) {
-        old = tls_memContext;
-        tls_memContext = tag;
-    }
-    __forceinline ~TagScope() {
-        tls_memContext = old;
     }
 };
 
@@ -1279,9 +1268,7 @@ void BGSProcedureFleeExecState::RemoveAvoidedRef(const uint32_t* value /* src: G
 unsigned* BGSProcedureFleeExecState::CreateAvoidNodeArray() {
     SKD_FN(14046bdc0);
     BGSProcedureFleeExecState* owner /* src: GUESS (medium) */ = this;
-    unsigned* tag = &tls_memContext;  // src: GUESS (high)
-    unsigned saved = *tag;  // src: GUESS (high)
-    *tag = 0x73;
+    AutoMemContext tag(MC_AI_PROCESS);
     unsigned* arr = (unsigned*)MemoryManager::Instance().Allocate(0x20, 0, false);  // src: GUESS (medium)
     if (arr) {
         ((char* (*)(void* arr))BSTArrayHeapAllocator_ctor)(arr);
@@ -1351,7 +1338,6 @@ unsigned* BGSProcedureFleeExecState::CreateAvoidNodeArray() {
         if (refr && (_InterlockedDecrement((volatile long*)&refr->_refCount) & 0x3ff) == 0)
             static_cast<BSHandleRefObject&>(*refr).DeleteThis();
     }
-    *tag = saved;
     return arr;
 }
 
@@ -1419,7 +1405,7 @@ void BGSProcedureFleeExecState::BuildPath(char*** actorRef /* src: GUESS (low) *
     }
 
     if (((Struct_14046c5d0_moveCtx*)this)->location == nullptr && doorGuard.p == nullptr) {
-        TagScope tag(0x4E);
+        AutoMemContext tag(MC_NM_PATH);
         char* mem = (char*)MemoryManager_Allocate_0b9f0(0x108);
         PathingRequestFlee* obj = (PathingRequestFlee*)(mem ? PathingRequestFlee_ctor_f4e80(mem) : nullptr);
         Struct_14046c5d0_v58* request = (Struct_14046c5d0_v58*)obj;
@@ -1479,7 +1465,7 @@ void BGSProcedureFleeExecState::BuildPath(char*** actorRef /* src: GUESS (low) *
         ReleaseObj08(moveParams);
         ReleaseObj08(request);
     } else {
-        TagScope tag(0x4E);
+        AutoMemContext tag(MC_NM_PATH);
         void* mem = MemoryManager::Instance().Allocate(0x100, 0, false);
         PathingRequest* newPathRequest = (PathingRequest*)(mem ? (char*)PathingRequest_ctor_e3260((void**)mem) : nullptr);
         if (newPathRequest)

@@ -1,5 +1,7 @@
 // BSScript__Variable: the methods of the class, one per function of the original (docs/code-layout.md).
 // Layout: types/BSScript__Variable.h
+#include "mem_context.h"
+#include "mem_context.h"
 #include "types/BSScript__Variable.h"
 #include "types/ScriptBoundObjectRef.h"
 #include "tls_block.h"  // ModuleTlsBlock: typing view of the module TLS block
@@ -55,9 +57,9 @@ extern "C" void BSScript_Variable_Cleanup(void* v);  // 141491a00
 extern "C" unsigned int DAT_14369a278;
 namespace {
 struct TagScope {
-    int* slot;
-    int old;
-    TagScope(int* s, int v) : slot(s), old(*s) { *s = v; }
+    unsigned* slot;
+    unsigned old;
+    TagScope(unsigned* s, unsigned v) : slot(s), old(*s) { *s = v; }
     ~TagScope() { *slot = old; }
 };
 }
@@ -70,18 +72,7 @@ struct Struct_141490830_self {
 static_assert(sizeof(Struct_141490830_self) == 0x10, "Struct_141490830_self layout");
 }
 extern "C" void BSScript_Object_IncRef(void*) throw(...);  // 14148eeb0
-extern "C" __declspec(thread) unsigned tls_memContext;
 // retail module TLS +0x768 (same name as module_tls_alloc_fields.h)
-namespace {
-struct TagScope_141490830 {
-    unsigned saved;
-    explicit TagScope_141490830(unsigned v) {
-        saved = tls_memContext;
-        tls_memContext = v;
-    }
-    ~TagScope_141490830() { tls_memContext = saved; }
-};
-}
 namespace {
 __forceinline unsigned KindOf(const unsigned* p /* src: GUESS (medium) */) {
     unsigned k = *p;  // src: GUESS (medium)
@@ -95,13 +86,6 @@ __forceinline unsigned KindOf(const unsigned* p /* src: GUESS (medium) */) {
 }
 struct BSScript__Object;
 // 14148eeb0
-namespace {
-struct TagScope_1414908f0 {
-    unsigned old;
-    explicit TagScope_1414908f0(unsigned v) : old(tls_memContext) { tls_memContext = v; }
-    ~TagScope_1414908f0() { tls_memContext = old; }
-};
-}
 extern "C" int DAT_1433d37b0;
 extern "C" long long DAT_1433d37a8;
 extern "C" void ReleaseSharedGlobalRefCounted(void);  // 1417c03e0
@@ -139,19 +123,6 @@ extern "C" bool BSScript_Internal_ReadableStringTable_ReadString(CompiledScriptS
 extern "C" void operator_delete_sized(__int64 aw1);  // 1415a743c
 // 1415a743c
 namespace {
-
-struct TagScope_141491000 {
-    unsigned* slot;
-    unsigned old;
-    __forceinline TagScope_141491000(unsigned tag) {
-        slot = &tls_memContext;
-        old = *slot;
-        *slot = tag;
-    }
-    __forceinline ~TagScope_141491000() {
-        *slot = old;
-    }
-};
 
 struct FixedStr {
     const char* data;
@@ -316,8 +287,7 @@ long long BSScript__Variable::FromString(void* const* src /* src: GUESS (medium)
             ret = 0xb;
     }
     if ((int)ret == 2) {
-        ModuleTlsBlock* tls = (ModuleTlsBlock*)((char**)__readgsqword(0x58))[g_tls_index];  // src: GUESS (medium)
-        TagScope tagGuard((int*)&tls->memContext, 0x14);  // src: GUESS (medium)
+        TagScope tagGuard(&tls_memContext, 0x14);  // src: GUESS (medium)
         BSScript_Variable_Cleanup(state);
         ret = (long long)BSFixedString_ctor_b1040(&state->text, (void*)src);  // src: GUESS (low)
     }
@@ -332,7 +302,7 @@ void BSScript__Variable::FromObject(ScriptBoundObjectRef** srcObj /* src: GUESS 
     SKD_FN(141490830);
     Struct_141490830_self* self /* src: GUESS (medium) */ = (Struct_141490830_self*)this;
     if (KindOf((unsigned*)self) == 1) {
-        TagScope_141490830 scope(0x14);  // src: GUESS (low)
+        AutoMemContext scope(MC_VM_SYSTEM);  // src: GUESS (low)
         BSScript_Variable_Cleanup(self);
         self->value = (long long)*srcObj;
         if ((*srcObj) != nullptr)
@@ -344,7 +314,7 @@ void BSScript__Variable::FromObject(ScriptBoundObjectRef** srcObj /* src: GUESS 
 void BSScript__Variable::FromObject_1414908f0(s64* src /* src: GUESS (medium) */, s64* srcPtr /* src: GUESS (medium) */) {
     SKD_FN(1414908f0);
     long long* dst /* src: GUESS (medium) */ = (long long*)this;
-    TagScope_1414908f0 tagScope(0x14);  // src: GUESS (low)
+    AutoMemContext tagScope(MC_VM_SYSTEM);  // src: GUESS (low)
     BSScript_Variable_Cleanup(dst);
     volatile long long value = 0;  // src: GUESS (low)
     long long payload = *srcPtr;  // src: GUESS (low)
@@ -387,15 +357,12 @@ void* BSScript__Variable::FromArray(ScriptBoundObjectRef** src /* src: GUESS (me
     void* copied = (void*)(uintptr_t)(unsigned)(typeTag - 0xB);  // src: GUESS (low)
     // Only tag ranges 0xB..0xF and odd tags >= 0x10 take the guarded assign path.
     if ((unsigned)(typeTag - 0xB) <= 4 || (typeTag >= 0x10 && (typeTag & 1) != 0)) {
-        int* tlsTagPtr = (int*)&tls_memContext;  // src: GUESS (medium)
-        int savedTag = *tlsTagPtr;  // src: GUESS (medium)
-        *tlsTagPtr = 0x14;
+        AutoMemContext tag(MC_VM_SYSTEM);
         BSScript_Variable_Cleanup(dst);  // Variant::Clear on the destination before overwrite
         dst->value = *src;
         copied = *src;
         if (copied)
             _InterlockedIncrement((volatile long*)copied);  // addref the copied object
-        *tlsTagPtr = savedTag;
     }
     return copied;  // src: GUESS (low)
 }
@@ -503,7 +470,7 @@ LABEL_35:
 bool BSScript__Variable::ReadVariable(SkyrimScript__Store* stream /* src: GUESS (medium) */, BSScript__IVMSaveLoadInterface* reader /* src: GUESS (medium) */, BSScript__IVirtualMachine* log /* src: GUESS (medium) */, bool* okFlag /* src: GUESS (medium) */) {
     SKD_FN(141491000);
     uint64_t* var /* src: GUESS (medium) */ = (uint64_t*)this;
-    TagScope_141491000 tag(0x14);
+    AutoMemContext tag(MC_VM_SYSTEM);
     BSScript_Variable_Cleanup(var);
 
     uint8_t rawType = 0;

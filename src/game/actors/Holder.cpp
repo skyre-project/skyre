@@ -1,10 +1,10 @@
 // Holder: the methods of the class, one per function of the original (docs/code-layout.md).
 // Layout: types/Holder.h
+#include "mem_context.h"
 #include "types/Holder.h"
 #include "types/NiRefObject.h"
 #include <intrin.h>
 #include "global_names.h"  // global names
-extern "C" __declspec(thread) unsigned tls_memContext;
 extern "C" void* DAT_1431e0b70;
 namespace {
 struct RefObj {
@@ -42,11 +42,8 @@ struct Holder_140409f20 : SingletonBase {
     RefMember ref28;
 
     __forceinline ~Holder_140409f20() {
-        unsigned* slot = &tls_memContext;
-        unsigned old = *slot;
-        *slot = 0x34;
+        AutoMemContext tag(MC_HAVOK_PHANTOM);
         ref28.Clear();
-        *slot = old;
     }
 };
 }

@@ -1,5 +1,6 @@
 // ModelReferenceEffect: the methods of the class, one per function of the original (docs/code-layout.md).
 // Layout: types/ModelReferenceEffect.h
+#include "mem_context.h"
 #include "polymorphic_object.h"
 #include "types/TESModelTextureSwap.h"
 #include "types/IAnimationGraphManagerHolder.h"
@@ -217,19 +218,11 @@ struct RefRel {
 };
 }
 struct IAllocatorFunctor;
-extern "C" __declspec(thread) unsigned tls_memContext;
 extern "C" char vtbl_141802f70[];
 extern "C" char vtbl_1418f6330[];
 extern "C" char vtbl_1417efb40[];
 extern "C" unsigned BSTArrayBase_AddUninitialized(unsigned* size, IAllocatorFunctor* alloc, unsigned cap, unsigned arg);  // 140ce0a20
 extern "C" void** BSFixedString_ctor_b1040(void** dst, void* const* src);  // 140eb1040
-namespace {
-struct TagScope {
-    unsigned old;
-    TagScope() : old(tls_memContext) { tls_memContext = 0x5F; }
-    ~TagScope() { tls_memContext = old; }
-};
-}
 #pragma optimize("t", on)
 struct ModelReferenceEffect;
 struct NiNode;
@@ -643,7 +636,7 @@ unsigned int ModelReferenceEffect::CreateAnimationChannels(char* animGraphChanne
     clib::BSScrapArray<void>* animGraphChannels = (clib::BSScrapArray<void>*)animGraphChannels__p;
     SKD_FN(1405d8150);
     SimpleAnimationGraphManagerHolder* self /* src: GUESS (medium) */ = (SimpleAnimationGraphManagerHolder*)(void*)this;
-    TagScope tag;  // src: GUESS (medium) RAII alloc-tag holder (0x5f for the call)
+    AutoMemContext tag(MC_GAME_EFFECTS);  // src: GUESS (medium) RAII alloc-tag holder (0x5f for the call)
     void* functor[2];  // src: GUESS (medium) allocator functor: vtable + scrap array ref
     char* resolved = 0;  // src: GUESS (medium) out-param of handle lookup
     BSAnimationGraphChannel* channel = 0;  // src: GUESS (medium) newly allocated data channel

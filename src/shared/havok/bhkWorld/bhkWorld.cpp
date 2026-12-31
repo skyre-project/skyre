@@ -1,5 +1,7 @@
 // bhkWorld: the methods of the class, one per function of the original (docs/code-layout.md).
 // Layout: types/bhkWorld.h
+#include "mem_context.h"
+#include "mem_context.h"
 #include "types/bhkWorld__bhkConstraintProjector.h"
 #include "types/bhkWorldObject.h"
 #include "slot_call.h"
@@ -7,7 +9,6 @@
 #include "polymorphic_object.h"
 #include "types/hkMemoryRouter.h"
 #include "types/bhkWorldCinfo.h"
-#include "tls_block.h"  // ModuleTlsBlock: typing view of the module TLS block
 #include "types/Struct_140b547d0.h"
 #include "types/NiExtraData.h"
 #include "types/NiCollisionObject.h"
@@ -234,14 +235,6 @@ extern "C" int DAT_14333652c;
 extern "C" float DAT_1420d1780;
 extern "C" const float DAT_141b5be28;
 namespace {
-struct TagScope_141048b60 {
-    unsigned old;
-    TagScope_141048b60(unsigned v) {
-        old = tls_memContext;
-        tls_memContext = v;
-    }
-    ~TagScope_141048b60() { tls_memContext = old; }
-};
 struct Fn {
     void* vp;
     void* arr;
@@ -348,7 +341,7 @@ struct World {
         *(unsigned long long*)&self->pendingRemoveEntityCount = 0;
         *(unsigned short*)&self->added = 0;
         self->toiPenetrationOverridden = 0;
-        TagScope_141048b60 tag(0x30);
+        AutoMemContext tag(MC_HAVOK_WORLD);
         ++bhkWorld_iCount;
         memset(self->pendingAddEntities, 0, 0x5dc0);
         memset(self->pendingActions, 0, 0x320);
@@ -405,25 +398,13 @@ extern "C" void hkpWorld_getCinfo(void* obj, u64 off);  // 140b547d0
 extern "C" unsigned int DAT_14369a278;
 namespace {
 struct TlsRestore {
-    int* p;
+    unsigned* p;
     unsigned old;
     ~TlsRestore() { *p = old; }
 };
 }
 // Scoped TLS tag (0x30) around a conditional release of the object at a1+0x18.
 typedef unsigned long long u64;
-namespace {
-struct TagScope_141049230 {
-    unsigned* slot;
-    unsigned old;
-    __forceinline TagScope_141049230(unsigned value /* src: GUESS (high) */) {
-        slot = (unsigned*)(*(char**)(__readgsqword(0x58) + (u64)(g_tls_index) * 8) + 0x768);
-        old = *slot;
-        *slot = value;
-    }
-    __forceinline ~TagScope_141049230() { *slot = old; }
-};
-}
 typedef void (*VisitFn)(void);
 extern "C" void* NiObjectNET_GetTypedExtraData(void* p);  // 140fd2f90
 extern "C" void bhkWorld_DoObjectRec(long long* node, long long ctx, VisitFn cb);  // 14104d720
@@ -458,14 +439,6 @@ extern "C" void hkpBvAgent_registerAgent(void* reg);  // 140c7b460
 extern "C" char* sub_141082450(bhkWorld* p);
 extern "C" void* hkpSuspendInactiveAgentsUtil_ctor(void** t, void* a, int b, int c);  // 1410a57b0
 extern "C" void hkpWorldCinfo_assign(void* p, char* d);  // 141051150
-namespace {
-struct TagScope_14104d480 {
-    unsigned* p;
-    unsigned old;
-    TagScope_14104d480(unsigned* q, unsigned v) : p(q), old(*q) { *q = v; }
-    ~TagScope_14104d480() { *p = old; }
-};
-}
 struct Owner;
 extern "C" void bhkWorld_AddBatchedConstraints(Owner* self);  // 14104f0a0
 extern "C" void bhkWorld_ProcessDeferredQueue(bhkWorld* self);  // 14104ea60
@@ -484,9 +457,9 @@ struct TagScope_14104e760 {
 extern "C" unsigned char* hkpWorld_removeConstraint(char* self, unsigned char* out, char* ent);  // 140b55a60
 namespace {
 struct TlsTagGuard {
-    unsigned int* slot;
-    unsigned int saved;
-    TlsTagGuard(unsigned int* s) : slot(s), saved(*s) { *s = 0x32; }
+    unsigned* slot;
+    unsigned saved;
+    TlsTagGuard(unsigned* s) : slot(s), saved(*s) { *s = 0x32; }
     ~TlsTagGuard() { *slot = saved; }
 };
 }
@@ -508,15 +481,6 @@ namespace {
 typedef void* (*VFn)(void*);
 template <int Off>
 __forceinline void* vcall(void* obj /* src: GUESS (medium) */) { return (*(VFn*)(*(char**)obj + Off))(obj); }
-
-struct TagScope_14104eca0 {
-    unsigned old;
-    __forceinline TagScope_14104eca0(unsigned v) {
-        old = tls_memContext;
-        tls_memContext = v;
-    }
-    __forceinline ~TagScope_14104eca0() { tls_memContext = old; }
-};
 
 struct CellLockGuard {
     char* cell;
@@ -645,17 +609,6 @@ extern "C" void bhkWorld_AddBatchedActions(bhkWorld* self);  // 14104ee70
 // 14104f0a0
 namespace {
 
-struct TagScope_14104a040 {
-    unsigned* slot;
-    unsigned old;
-    __forceinline TagScope_14104a040(unsigned tag) : slot(&tls_memContext), old(*slot) {
-        *slot = tag;
-    }
-    __forceinline ~TagScope_14104a040() {
-        *slot = old;
-    }
-};
-
 struct WorldLockGuard {
     char* world;
     unsigned mode;
@@ -717,16 +670,6 @@ struct Opaque_14104a860_key;
 extern "C" void hkRefCountedArray_RemoveRange(void* self, unsigned int idx, unsigned int count);  // 141051760
 // 141051760
 namespace {
-
-struct TagScope_14104a860 {
-    unsigned old;
-    __forceinline TagScope_14104a860(unsigned tag) : old(tls_memContext) {
-        tls_memContext = tag;
-    }
-    __forceinline ~TagScope_14104a860() {
-        tls_memContext = old;
-    }
-};
 
 struct WorldLockGuard_14104a860 {
     char* obj;
@@ -868,49 +811,49 @@ bhkWorld* bhkWorld::Construct(char* worldCinfo /* src: GUESS (medium) */) {
 void bhkWorld::Destruct() {
     SKD_FN(141048e80);
     (*(void**)this) = vtbl_141a7cda8;
-    unsigned oldTag = tls_memContext;  // src: GUESS (medium)
-    tls_memContext = 0x30;
-    --bhkWorld_iCount;
+    {
+        AutoMemContext tag(MC_HAVOK_WORLD);
+        --bhkWorld_iCount;
 
-    hkReferencedObject* refObj = this->referencedObject;  // src: GUESS (medium)
-    if (refObj && bUseConstraintProjector_HAVOK)
-        hkpWorld_RemoveContactListener(refObj, &this->constraintProjector);
+        hkReferencedObject* refObj = this->referencedObject;  // src: GUESS (medium)
+        if (refObj && bUseConstraintProjector_HAVOK)
+            hkpWorld_RemoveContactListener(refObj, &this->constraintProjector);
 
-    if (this->suspendInactiveAgentsUtil) {
-        hkReferencedObject_RemoveReference(this->suspendInactiveAgentsUtil);
-        this->suspendInactiveAgentsUtil = 0;
-    }
-    this->bhkSerializable::Kill();
-
-    int entryCount = this->ownedListenerCount;  // src: GUESS (medium)
-    if (entryCount > 0) {
-        int idx = 0;  // src: GUESS (low)
-        s64 byteOff = 0;  // src: GUESS (medium)
-        do {
-            Struct_141048e80_entry* entry = (Struct_141048e80_entry*)*(char**)((char*)this->ownedListeners + byteOff);  // src: GUESS (medium)
-            if (entry) ((PolymorphicObject*)entry)->DeletingDtor(1);
-            ++idx;
-            byteOff += 8;
-        } while (idx < (int)this->ownedListenerCount);
-    }
-    this->ownedListenerCount = 0;
-
-    char** refData = *(char***)&this->updatingActions;  // src: GUESS (medium)
-    if (refData) {
-        unsigned refCount = this->updatingActions.size;  // src: GUESS (medium)
-        if (refCount) {
-            u64 remaining = refCount;  // src: GUESS (low)
-            do {
-                Struct_141048e80_ref* ref = (Struct_141048e80_ref*)*refData;  // src: GUESS (medium)
-                if (ref && _InterlockedExchangeAdd((volatile long*)&ref->refCount, -1) == 1)
-                    ((NiRefObject*)ref)->DeleteThis();
-                ++refData;
-            } while (--remaining);
+        if (this->suspendInactiveAgentsUtil) {
+            hkReferencedObject_RemoveReference(this->suspendInactiveAgentsUtil);
+            this->suspendInactiveAgentsUtil = 0;
         }
-        BSTArrayHeapAllocator_Deallocate((clib::BSTArray<void>*)&this->updatingActions);
-        this->updatingActions.size = 0;
+        this->bhkSerializable::Kill();
+
+        int entryCount = this->ownedListenerCount;  // src: GUESS (medium)
+        if (entryCount > 0) {
+            int idx = 0;  // src: GUESS (low)
+            s64 byteOff = 0;  // src: GUESS (medium)
+            do {
+                Struct_141048e80_entry* entry = (Struct_141048e80_entry*)*(char**)((char*)this->ownedListeners + byteOff);  // src: GUESS (medium)
+                if (entry) ((PolymorphicObject*)entry)->DeletingDtor(1);
+                ++idx;
+                byteOff += 8;
+            } while (idx < (int)this->ownedListenerCount);
+        }
+        this->ownedListenerCount = 0;
+
+        char** refData = *(char***)&this->updatingActions;  // src: GUESS (medium)
+        if (refData) {
+            unsigned refCount = this->updatingActions.size;  // src: GUESS (medium)
+            if (refCount) {
+                u64 remaining = refCount;  // src: GUESS (low)
+                do {
+                    Struct_141048e80_ref* ref = (Struct_141048e80_ref*)*refData;  // src: GUESS (medium)
+                    if (ref && _InterlockedExchangeAdd((volatile long*)&ref->refCount, -1) == 1)
+                        ((NiRefObject*)ref)->DeleteThis();
+                    ++refData;
+                } while (--remaining);
+            }
+            BSTArrayHeapAllocator_Deallocate((clib::BSTArray<void>*)&this->updatingActions);
+            this->updatingActions.size = 0;
+        }
     }
-    tls_memContext = oldTag;
 
     hkpWorldCinfo_dtor_d1c30(&this->worldCinfo);
     hkpConstraintListener_dtor_50f70(&this->constraintProjector);
@@ -939,9 +882,9 @@ long long bhkWorld::CreateCinfo(bool* outWasNull /* src: GUESS (high) */) {
     SKD_FN(141049120);
     bhkWorld* self /* src: GUESS (medium) */ = this;
     // TLS slot holds a per-thread state word; overwritten for the call and restored on return
-    int* tlsWord = (int*)(((char**)__readgsqword(0x58))[g_tls_index] + 0x768);  // src: GUESS (medium)
+    unsigned* tlsWord = &tls_memContext;  // src: GUESS (medium)
     int savedTlsWord = *tlsWord;  // src: GUESS (medium)
-    *tlsWord = 0x30;
+    *tlsWord = MC_HAVOK_WORLD;
     TlsRestore restoreGuard = {tlsWord, savedTlsWord};  // src: GUESS (low)
     u64 current = (u64)self->serializable;  // src: GUESS (high)
     *outWasNull = (current == 0);
@@ -973,7 +916,7 @@ long long bhkWorld::CreateCinfo(bool* outWasNull /* src: GUESS (high) */) {
 // sub_141049230  name: bhkWorld::KillCinfo  // src: LE_MAP (by vtable slot, confidence: high: slot 0x2b of bhkSerializable; 4 of 4 other sourced functions in this slot have the name)
 void bhkWorld::KillCinfo(char release /* src: GUESS (medium) */) {
     SKD_FN(141049230);
-    TagScope_141049230 tag(0x30);  // src: GUESS (high) -- RAII tag restore
+    AutoMemContext tag(MC_HAVOK_WORLD);  // src: GUESS (high) -- RAII tag restore
     if (release) {
         char* serializable = (char*)this->serializable;
         if (serializable) {
@@ -1038,8 +981,7 @@ char bhkWorld::AddObjects(NiAVObject* object /* src: GUESS (medium) */, char vis
 __int64 bhkWorld::Init(char* arg__p /* src: GUESS (low) */) {
     SKD_FN(14104d480);
     __int64 arg = (__int64)arg__p;
-    ModuleTlsBlock* tlsBlock = (ModuleTlsBlock*)*((char**)__readgsqword(0x58) + (unsigned long long)(g_tls_index));  // src: GUESS (medium) TLS block for this thread
-    TagScope_14104d480 tag((unsigned*)&tlsBlock->memContext, 0x30);  // src: GUESS (low) RAII tag set for the scope
+    AutoMemContext tag(MC_HAVOK_WORLD);  // src: GUESS (low) RAII tag set for the scope
 
     bhkWorldCinfo* initData = (bhkWorldCinfo*)(arg - 0x100);  // src: GUESS (low) [retyped initData -> bhkWorldCinfo: GUESS (confidence: medium), read off the code]
     if (!arg)
@@ -1110,7 +1052,7 @@ __int64 bhkWorld::Teardown() {
     SKD_FN(14104e760);
     bhkWorld* self /* src: GUESS (medium) */ = this;
     // Tag is set for the duration of teardown and restored by TagScope_14104e760's destructor.
-    TagScope_14104e760 tag((unsigned*)(*(char**)(__readgsqword(0x58) + (unsigned long long)g_tls_index * 8) + 0x768));
+    TagScope_14104e760 tag(&tls_memContext);
     __int64 ret = self->pendingActionCount;  // src: GUESS (low)
     if ((unsigned)ret) {
         if ((unsigned)ret >= 0x64)
@@ -1163,7 +1105,7 @@ __int64 bhkWorld::Teardown() {
 long long bhkWorld::RemoveBatchedConstraints() {
     SKD_FN(14104e8e0);
     bhkWorld* self /* src: GUESS (medium) */ = this;
-    TlsTagGuard g((unsigned int*)((char*)*((char**)__readgsqword(0x58) + g_tls_index) + 0x768));
+    TlsTagGuard g(&tls_memContext);
     long long result = 0;
     if (self->pendingConstraintCount) {
         if (self->pendingConstraintCount >= 0xC8)
@@ -1208,7 +1150,7 @@ long long bhkWorld::RemoveBatchedConstraints() {
 // if the pending count at self+0xc6f4 is non-zero, clamp it to 3000, process the queue (sub_14104fd20((bhkSerializable*)self, self+0x6740, count, a4)) and reset it; unlock.
 void bhkWorld::ProcessDeferredQueue(void* reservedArg2 /* src: GUESS (low) */, void* reservedArg3 /* src: GUESS (low) */, BSLightingShaderProperty* queueArg /* src: GUESS (low) */) {
     SKD_FN(14104ea60);
-    TagScope tagScope(0x33);  // src: GUESS (high)
+    AutoMemContext tagScope(MC_HAVOK_RIGIDBODY);  // src: GUESS (high)
     CondLock condLock;  // src: GUESS (medium)
     condLock.obj = 0;
     if (this != nullptr) {
@@ -1235,7 +1177,7 @@ void bhkWorld::ProcessDeferredQueue(void* reservedArg2 /* src: GUESS (low) */, v
 // extra-data #2 (sub_141047d80) with a null arg, release it (sub_140aa2770); finally clear the array.
 void bhkWorld::FlushPendingRemovals() {
     SKD_FN(14104eca0);
-    TagScope_14104eca0 tagScope(0x34);  // src: GUESS (medium) (TLS alloc tag held for the flush)
+    AutoMemContext tagScope(MC_HAVOK_PHANTOM);  // src: GUESS (medium) (TLS alloc tag held for the flush)
     if (this->pendingAddPhantoms.size > 0) {
         hkpWorld* target = this->GetWorld1();  // src: GUESS (medium) (vfn 0x138 = GetWorld1)
         if (target) {
@@ -1559,7 +1501,7 @@ void bhkWorld::AddAction(void* a2__p) {
     bhkSerializable* selfSerial = (bhkSerializable*)this;
     Struct_14104a040_a2* actionObj = (Struct_14104a040_a2*)a2__p;
     bhkWorld* const self_ = (bhkWorld*)selfSerial;
-    TagScope_14104a040 tag(0x31);
+    AutoMemContext tag(MC_HAVOK_ACTION);
     hkpWorld* hkWorld = selfSerial->GetWorld1();  // src: GUESS (confidence: medium)
     if (hkWorld) {
         WorldLockGuard lock((char*)selfSerial);
@@ -1658,7 +1600,7 @@ char bhkWorld::RemovePhantom(hkpWorldObject* entity /* src: GUESS (medium) */) {
 // sub_14104a860: removes or queues removal of an entity from bhkWorld under its lock
 bool bhkWorld::RemoveEntity_14104a860(hkpAction* entity) {
     SKD_FN(14104a860);  // src: GUESS (confidence: low) (read off the code: entity -> hkpAction)
-    TagScope_14104a860 tag(0x31);
+    AutoMemContext tag(MC_HAVOK_ACTION);
     bool result = false;
 
     typedef ahkpWorld*(__fastcall * GetWorldFn)(bhkWorld*);
@@ -1803,7 +1745,7 @@ void bhkWorld::Shutdown() throw(...) {
         ((void (*)(void*, int))(*(const hkMemorySystem_vtbl**)g_bhkWorld_Shutdown_ptr)->mainQuit)(g_bhkWorld_Shutdown_ptr, 1);  // class: GUESS (confidence: medium) (read, not recorded)
     }
     // the rest counts as another kind of memory use
-    tls_memContext = 0x30;
+    tls_memContext = MC_HAVOK_WORLD;
     bhkCharacterController_ShutdownStatics();
     ReleaseGlobalRefObject_63840();
     bhkWorld_pFilter = 0;

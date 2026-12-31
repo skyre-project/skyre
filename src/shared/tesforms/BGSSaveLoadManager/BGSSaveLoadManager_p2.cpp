@@ -1,6 +1,7 @@
 // BGSSaveLoadManager: the methods of the class, one per function of the original (docs/code-layout.md).
 // Layout: types/BGSSaveLoadManager.h
 // Part 2: methods whose helper headers / declarations cannot share a translation unit with BGSSaveLoadManager.cpp.
+#include "mem_context.h"
 #include "polymorphic_object.h"
 #include "types/BSTMessageQueue.h"
 #include "types/bgs__saveload__LoadRequest.h"
@@ -191,7 +192,6 @@ extern "C" unsigned char SaveCharacterID_Equal(char* a, char* b);  // 140632c40
 extern "C" char** BSFixedString_ctor_b0f90(char** out, const char* str);  // 140eb0f90
 extern "C" char* BSFixedString_MoveAssign(char* a, char* b);  // 140eb1250
 extern "C" uint32_t DAT_1420b5530;
-extern "C" __declspec(thread) unsigned tls_memContext;
 namespace {
 
 struct FixedStr {
@@ -586,12 +586,9 @@ void BGSSaveLoadManager::RefreshSaveFileStates(Opaque_140623590_context* a2__p /
                 rec->saveIndex = val + 1;
 
             if (this->lastFileNameLength == 0) {
-                unsigned* tagSlot = &tls_memContext;  // src: GUESS (medium) thread tag save/restore
-                unsigned oldTag = *tagSlot;  // src: GUESS (medium)
-                *tagSlot = 0x5B;
+                AutoMemContext tag(MC_GAME_SAVELOAD);
                 BSString_Assign_9ebc0(this->lastFileFullName, str, 0);
                 this->mostRecentSaveGameDeviceID = 0xFFFFFFFF;
-                *tagSlot = oldTag;
             }
         }
         --it;

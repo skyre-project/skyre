@@ -1,5 +1,6 @@
 // name: `anonymous namespace'::PathBuilderClosePointPath::BuildPath  // src: LE_MAP (?BuildPath@PathBuilderClosePointPath@?A0xbab7648d@@QBE_NABV?$BSTSmartPointer@VPathingRequestClosePoint@@UBSTSmartPointerIntrusiveRefCount@@@@AAV?$BSTSmartPointer@VBSPathingSolution@@UBSTSmartPointerIntrusiveRefCount@@@@@Z, matched within its source file (tools: small pool), confidence: high: second source: the FO4 pair found the same way)
 // Reconstruct sub_1404f9980: navmesh triangle center resolution and pathing update
+#include "mem_context.h"
 #include "types/Struct_140502030.h"
 #include "polymorphic_object.h"
 #include "types/PathingQueryObject.h"
@@ -42,7 +43,6 @@ struct ScrapArray;
 struct Rec;
 }
 
-extern "C" __declspec(thread) unsigned tls_memContext;
 
 extern "C" void* vtbl_1417e1408;
 extern "C" void* vtbl_1417efb40;
@@ -66,17 +66,6 @@ extern "C" void BSPathingSolution_SetLoadedVirtualNodeIndices(char* a, char* b, 
 extern "C" void BSNavmeshMath_RandomPointOnTriangle(const float* a, const float* b, const float* c, float* out);  // 1411fcda0
 
 namespace {
-
-struct TagScope {
-    unsigned old;
-    __forceinline TagScope(unsigned tag) {
-        old = tls_memContext;
-        tls_memContext = tag;
-    }
-    __forceinline ~TagScope() {
-        tls_memContext = old;
-    }
-};
 
 struct RefObj {
     void (**vtbl)(RefObj*, unsigned int);
@@ -179,7 +168,7 @@ struct Elem32 {
 extern "C" uint8_t sub_1404f9980(void* ignoredPointer /* src: GUESS (low) */, PathingQueryObject** queryPtr /* src: GUESS (low) */, Struct_140502030** pathOutput /* src: GUESS (low) */) {
     (void)ignoredPointer;
     uint8_t res = 0;
-    TagScope tag(0x4B);
+    AutoMemContext tag(MC_NM_SYSTEM);
 
     if (BSPathingLocation_ResolveToClosestNavmeshAndTriangle_b7580((char*)&((PathingQueryObject*)(*queryPtr))->pos.x)) {
         RefGuard ref;

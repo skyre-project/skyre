@@ -1,5 +1,6 @@
 // ExtraAttachedArrows3D: the methods of the class, one per function of the original (docs/code-layout.md).
 // Layout: types/ExtraAttachedArrows3D.h
+#include "mem_context.h"
 #include "types/NiRefObject.h"
 #include "ref_release.h"
 #include "types/ExtraAttachedArrows3D.h"
@@ -184,7 +185,7 @@ void ExtraAttachedArrows3D::Destruct() {
             unsigned saved = tls_memContext;  // src: GUESS (medium)
             do {
                 Opaque_140189ea0_e* e = (Opaque_140189ea0_e*)(FLD<char*>(this, 0x10) + (unsigned long long)i * 0x18);  // src: GUESS (medium)
-                tls_memContext = 0x61;
+                tls_memContext = MC_GAME_EXTRADATA;
                 NiRef* node = FLD<NiRef*>(e, 0);  // src: GUESS (medium)
                 if (node != 0 && FLD<void*>(node, 0x30) != 0) {
                     char deferred = TaskQueueInterface_ShouldUseTaskQueue();  // src: GUESS (medium)

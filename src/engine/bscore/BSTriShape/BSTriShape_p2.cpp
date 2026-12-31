@@ -65,6 +65,6 @@ long long BSTriShape::CopyMembers(BSTriShape* pkDest /* name src: FO4_PDB */, Ni
 // static
 void* BSTriShape::CreateObject() {
     SKD_FN(140ef2130);
-    TagScope tag(0x3d);
+    AutoMemContext tag(MC_GB_SYSTEM);
     return new BSTriShapeObj();
 }

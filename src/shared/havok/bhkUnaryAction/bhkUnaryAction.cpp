@@ -1,8 +1,9 @@
 // bhkUnaryAction: the methods of the class, one per function of the original (docs/code-layout.md).
 // Layout: types/bhkUnaryAction.h
+#include "mem_context.h"
+#include "mem_context.h"
 #include "types/HavokError.h"
 #include "types/hkReferencedObject.h"
-#include "tls_block.h"  // ModuleTlsBlock: typing view of the module TLS block
 #include "types/Struct_141090af0.h"
 #include "types/bhkUnaryAction.h"
 #include "types/bhkSerializable.h"
@@ -235,39 +236,36 @@ long long bhkUnaryAction::DeletingDtor_141090bb0(long long unusedFlags /* src: G
 // sub_141090df0  name: bhkUnaryAction::MoveToWorld  // src: COMMONLIB (vtable slot 0x29: void MoveToWorld(bhkWorld* a_world) override)
 unsigned int bhkUnaryAction::MoveToWorld_141090df0(bhkWorld* world /* src: GUESS (high) */) {
     SKD_FN(141090df0);
-    ModuleTlsBlock* tls = (ModuleTlsBlock*)*((void**)__readgsqword(0x58) + g_tls_index);  // src: GUESS (medium)
-    unsigned int* tlsFlagSlot = &tls->memContext;  // src: GUESS (medium)
-    unsigned int savedTlsFlag = *tlsFlagSlot;  // src: GUESS (medium)
-    *tlsFlagSlot = 0x31;
+    AutoMemContext contextScope(MC_HAVOK_ACTION);
     hkReferencedObject* hkObj = this->referencedObject;  // src: GUESS (medium)
     unsigned char moved = 0;  // src: GUESS (medium)
     if (hkObj) {
         if (world) {
             if ((void*)this->GetWorld1() != world->referencedObject) {
                 this->RemoveFromCurrentWorld();
-                unsigned int savedFlag = *tlsFlagSlot;  // src: GUESS (medium)
-                *tlsFlagSlot = 0x31;
-                Struct_141090df0_owner* owner = (Struct_141090df0_owner*)this->referencedObject;  // src: GUESS (low)
-                if (owner)
-                    owner = (Struct_141090df0_owner*)owner->entity;
-                if (owner) {
-                    Struct_141090df0_rigidBody* rigidBody = (Struct_141090df0_rigidBody*)owner->rigidBody;  // src: GUESS (low)
-                    if (rigidBody) {
-                        if (!(*(unsigned int (**)(void*))(rigidBody->vtbl)->unk138)(rigidBody) && !world->addBatchDepth) {
-                            (*(void (**)(void*, void*))(rigidBody->vtbl)->unk148)(rigidBody, world);
-                            if ((rigidBody->flags & 0x30) == 0) {
-                                char logCtx[0x18];  // src: GUESS (low)
-                                char logMsg[552];  // src: GUESS (low)
-                                hkOstream_hkOstream_FromMemory(logCtx, logMsg, 0x200u, true);
-                                hkOstream_write_char_const(logCtx, str_AUnaryActionIsBeingAddedToTheWorldBeforeIts);
-                                ((HavokError*)hkSingleton_hkError_s_instance)->message(1, 0x234F24FCu, logMsg, "e:\\buildagent\\work\\f683c548f9575350\\scripts\\_workspace\\code\\bshavok\\bhkunaryaction.cpp", 0xC7);
-                                hkOstream_dtor_aeed0((void**)logCtx);
-                                (*(void (**)(void*, void*))(rigidBody->vtbl)->unk190)(rigidBody, world);
+                {
+                    AutoMemContext tag(MC_HAVOK_ACTION);
+                    Struct_141090df0_owner* owner = (Struct_141090df0_owner*)this->referencedObject;  // src: GUESS (low)
+                    if (owner)
+                        owner = (Struct_141090df0_owner*)owner->entity;
+                    if (owner) {
+                        Struct_141090df0_rigidBody* rigidBody = (Struct_141090df0_rigidBody*)owner->rigidBody;  // src: GUESS (low)
+                        if (rigidBody) {
+                            if (!(*(unsigned int (**)(void*))(rigidBody->vtbl)->unk138)(rigidBody) && !world->addBatchDepth) {
+                                (*(void (**)(void*, void*))(rigidBody->vtbl)->unk148)(rigidBody, world);
+                                if ((rigidBody->flags & 0x30) == 0) {
+                                    char logCtx[0x18];  // src: GUESS (low)
+                                    char logMsg[552];  // src: GUESS (low)
+                                    hkOstream_hkOstream_FromMemory(logCtx, logMsg, 0x200u, true);
+                                    hkOstream_write_char_const(logCtx, str_AUnaryActionIsBeingAddedToTheWorldBeforeIts);
+                                    ((HavokError*)hkSingleton_hkError_s_instance)->message(1, 0x234F24FCu, logMsg, "e:\\buildagent\\work\\f683c548f9575350\\scripts\\_workspace\\code\\bshavok\\bhkunaryaction.cpp", 0xC7);
+                                    hkOstream_dtor_aeed0((void**)logCtx);
+                                    (*(void (**)(void*, void*))(rigidBody->vtbl)->unk190)(rigidBody, world);
+                                }
                             }
                         }
                     }
                 }
-                *tlsFlagSlot = savedFlag;
                 bhkWorld_AddAction(world, hkObj);
                 moved = 1;
             }
@@ -275,7 +273,6 @@ unsigned int bhkUnaryAction::MoveToWorld_141090df0(bhkWorld* world /* src: GUESS
             this->RemoveFromCurrentWorld();
         }
     }
-    *tlsFlagSlot = savedTlsFlag;
     return (unsigned int)(unsigned char)(moved);
 }
 

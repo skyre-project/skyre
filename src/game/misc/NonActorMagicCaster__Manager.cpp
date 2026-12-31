@@ -1,5 +1,6 @@
 // NonActorMagicCaster__Manager: the methods of the class, one per function of the original (docs/code-layout.md).
 // Layout: types/NonActorMagicCaster__Manager.h
+#include "mem_context.h"
 #include "types/NonActorMagicCaster__Manager.h"
 #include <stdint.h>
 #include "types/NiRefObject.h"
@@ -18,20 +19,9 @@ struct TESObjectREFR;
 struct IAllocatorFunctor;
 extern "C" unsigned int* CreateRefHandle(void* outHandle, TESObjectREFR* refr);  // 14017e640
 extern "C" unsigned int BSTArrayBase_AddUninitialized(void* size, void* alloc, unsigned int cap, unsigned int arg);  // 140ce0a20
-extern "C" __declspec(thread) unsigned tls_memContext;
 extern "C" unsigned DAT_14219e55c;
 extern "C" void* vtbl_1417e16e8[];
 namespace {
-
-struct TagScope {
-    unsigned old;
-    __forceinline TagScope(unsigned tag) : old(tls_memContext) {
-        tls_memContext = tag;
-    }
-    __forceinline ~TagScope() {
-        tls_memContext = old;
-    }
-};
 
 struct Array32 {
     unsigned* data;
@@ -97,7 +87,7 @@ struct LockGuard {
 void NonActorMagicCaster__Manager::Add(TESObjectREFR* ref) {
     SKD_FN(1405d92b0);
     char* self = (char*)this;
-    TagScope tag(0x5F);
+    AutoMemContext tag(MC_GAME_EFFECTS);
     if (ref && (*reinterpret_cast<unsigned*>(reinterpret_cast<char*>(ref) + 0x28) & 0x3FF) != 0) {
         unsigned handle;
         CreateRefHandle(&handle, ref);

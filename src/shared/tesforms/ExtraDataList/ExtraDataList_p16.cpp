@@ -1,6 +1,7 @@
 // ExtraDataList: the methods of the class, one per function of the original (docs/code-layout.md).
 // Layout: types/ExtraDataList.h
 // Part 16: methods whose helper headers / declarations cannot share a translation unit with ExtraDataList.cpp.
+#include "mem_context.h"
 #include "types/NiRefObject.h"
 #include "types/BSCurrent__ActionArray.h"
 #include "types/BSHandleRefObject.h"
@@ -400,15 +401,6 @@ extern "C" void Crime_RemoveActorKnowList(long long, unsigned*);  // 1407b72f0
 extern "C" void BSSimpleList_RemoveAll_7f600(long long, long long, long long, long long);  // 14017f600
 extern "C" void BSSimpleList_delete_7bfd0(long long, int);  // 14017bfd0
 // 14017bfd0
-// (niRelease now lives in mem_tag_ref_rwlock_spin_assign.h; this TU does not use it.)
-struct TagScope68 {
-    unsigned saved;
-    TagScope68() {
-        saved = tls_memContext;
-        tls_memContext = 0x68;
-    }
-    ~TagScope68() { tls_memContext = saved; }
-};
 extern "C" char DAT_14219e538[];
 extern "C" long long* ExtraDataList_SetStartingPositionPtr(long long, TESObjectREFR*);  // 14015f5a0
 extern "C" char DAT_1417ea378[];
@@ -583,7 +575,7 @@ void* ExtraDataList::GetActivateData(TESForm* form /* src: GUESS (high) */) {
 void ExtraDataList::SetOpenCloseActivateRef(unsigned* handle /* src: GUESS (low) */) {
     SKD_FN(140169170);
     BaseExtraList* self = (BaseExtraList*)this;
-    TagScope tag(0x61);  // src: GUESS (low) scope tag for type 0x61
+    AutoMemContext tag(MC_GAME_EXTRADATA);  // src: GUESS (low) scope tag for type 0x61
     LockGuard lock(&((ExtraDataList*)self)->_lock);  // src: GUESS (low) lock on self+0x18
 
     long long ref = 0;  // src: GUESS (medium) resolved live ref
@@ -650,7 +642,7 @@ unsigned long long ExtraDataList::GetOcclusionPlaneLinkedRefData() {
 // sub_14016b220  name: ExtraDataList::SetPortalLinkedRoomRef  // src: LE_MAP (matched by hand, confidence: medium: object order, body, callers; ExtraDataList::SetPortalLinkedRoomRef: stores a room's handle in one of the two places of ExtraPortalRefData (0x73), which it makes first if needed)
 void ExtraDataList::SetPortalLinkedRoomRef(int slotIndex /* src: GUESS (medium) */, unsigned* formValue /* src: GUESS (medium) */) {
     SKD_FN(14016b220);
-    TagScope tag(0x61);
+    AutoMemContext tag(MC_GAME_EXTRADATA);
 
     Struct_14016b220_extraSlots* extraSlots = 0;  // src: GUESS (medium) -- holder 0x74 payload, receives resolved target
     if (*formValue != ((*(unsigned int*)&BSUntypedPointerHandle_16_10_hNull))) {
@@ -732,7 +724,7 @@ void ExtraDataList::SetPortalLinkedRoomRef(int slotIndex /* src: GUESS (medium) 
 void ExtraDataList::AddRoomLinkedPortalRef(int* value /* src: GUESS (high) */, long long unusedArg3 /* src: GUESS (low) */, long long unusedArg4 /* src: GUESS (low) */) {
     SKD_FN(14016b6e0);
     BaseExtraList* self = (BaseExtraList*)this;
-    TagScope tag(0x61);
+    AutoMemContext tag(MC_GAME_EXTRADATA);
 
     Struct_14016b6e0_extraEntry* extraEntry = (Struct_14016b6e0_extraEntry*)self->GetExtraByType(0x77);  // src: GUESS (medium) 0x77 extra entry
     if ((extraEntry == 0 || extraEntry->roomData == 0) && *value != 0) {
@@ -900,7 +892,7 @@ float ExtraDataList::GetRadius() {
 void ExtraDataList::SetLightFOV(float fade /* src: GUESS (high) */, long long unused1 /* src: GUESS (low) */, long long unused2 /* src: GUESS (low) */) {
     SKD_FN(14016c330);
     BaseExtraList* self = (BaseExtraList*)this;
-    TagScope tag(0x61);
+    AutoMemContext tag(MC_GAME_EXTRADATA);
     LockGuard lock(&((ExtraDataList*)self)->_lock);
 
     // Remove ExtraLightData (0x91) if fade is zero and secondary fields are unset
@@ -947,7 +939,7 @@ float ExtraDataList::GetLightFOV() {
 void ExtraDataList::SetLightFade(float radius /* src: GUESS (medium) */, long long arg3 /* src: GUESS (low) */, long long arg4 /* src: GUESS (low) */) {
     SKD_FN(14016c4d0);
     TESObjectREFR* self = (TESObjectREFR*)this;
-    TagScope tag(0x61);
+    AutoMemContext tag(MC_GAME_EXTRADATA);
     LockGuard lock(&self->inGameFormFlags);
 
     Struct_14016c4d0_light* light;  // src: GUESS (medium)
@@ -1006,7 +998,7 @@ float ExtraDataList::GetLightShadowDepthBias() {
 void ExtraDataList::SetReflectedByRef(int* formId /* src: GUESS (medium) */, long long addMode /* src: GUESS (high) */) {
     SKD_FN(14016cc20);
     TESObjectREFR* self = (TESObjectREFR*)this;
-    TagScope tag(0x61);
+    AutoMemContext tag(MC_GAME_EXTRADATA);
 
     ExtraReflectorRefs* holder = (ExtraReflectorRefs*)((BSExtraData * (*)(void*, int, long long)) BaseExtraList_GetExtraByType)(self, 0x62, addMode);  // src: GUESS (medium)
     int foundIdx;  // src: GUESS (medium)
@@ -1046,7 +1038,7 @@ void ExtraDataList::SetReflectedByRef(int* formId /* src: GUESS (medium) */, lon
 void ExtraDataList::SetReflectsRef(int* value /* src: GUESS (medium) */, char add /* src: GUESS (high) */) {
     SKD_FN(14016cd90);
     TESObjectREFR* self = (TESObjectREFR*)this;
-    TagScope tag(0x61);
+    AutoMemContext tag(MC_GAME_EXTRADATA);
     LockGuard lock(&self->inGameFormFlags);
 
     ExtraReflectedRefs* holder = (ExtraReflectedRefs*)((BSExtraData * (*)(void*, int)) BaseExtraList_GetExtraByType)(self, 0x61);  // src: GUESS (medium)
@@ -1087,7 +1079,7 @@ void ExtraDataList::SetReflectsRef(int* value /* src: GUESS (medium) */, char ad
 void ExtraDataList::SetLitWaterRef(long long ref /* src: GUESS (medium) */, char addRef /* src: GUESS (high) */) {
     SKD_FN(14016d310);
     TESObjectREFR* self = (TESObjectREFR*)this;
-    TagScope tag(0x61);
+    AutoMemContext tag(MC_GAME_EXTRADATA);
     LockGuard lock(&self->inGameFormFlags);
 
     // holder 0x81 = ExtraLitWaterRefs; lVar6 points at its extra entry
@@ -1208,7 +1200,7 @@ void ExtraDataList::RemovePlayerCrimeListExtra(Actor* actor /* src: GUESS (mediu
     ExtraPersistentCell* targetList = (ExtraPersistentCell*)self->GetExtraByType(0x34);  // src: GUESS (medium)
     if (targetList != nullptr) {
         if (targetList->persistentCell != nullptr) {
-            TagScope68 tag;  // src: GUESS (low)
+            AutoMemContext tag(MC_GAME_ACTOR);  // src: GUESS (low)
             for (Struct_14016eaf0_node* node = (Struct_14016eaf0_node*)*(long long**)&targetList->persistentCell;  // src: GUESS (medium)
                  node != 0 && node->crimeEntry != 0;
                  node = (Struct_14016eaf0_node*)node->next) {
@@ -1295,7 +1287,7 @@ TESWorldSpace* ExtraDataList::GetStartingWorldOrCell() {
 void ExtraDataList::SetActorCauseExtra(ActorCause* causeRef /* src: GUESS (medium) */) {
     SKD_FN(140171400);
     BaseExtraList* self = (BaseExtraList*)this;
-    TagScope tag(0x61);  // src: GUESS (medium)
+    AutoMemContext tag(MC_GAME_EXTRADATA);  // src: GUESS (medium)
     LockGuard lock(&((ExtraDataList*)self)->_lock);  // src: GUESS (medium)
 
     if (causeRef == 0) {

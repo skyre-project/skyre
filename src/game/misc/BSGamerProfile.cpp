@@ -1,5 +1,6 @@
 // BSGamerProfile: the methods of the class, one per function of the original (docs/code-layout.md).
 // Layout: types/BSGamerProfile.h
+#include "mem_context.h"
 #include "types/BSGamerProfile.h"
 #include "types/BSWin32SaveDataSystemUtility.h"
 #include <new>
@@ -99,7 +100,6 @@ struct Opaque_140d02b90_buf;
 // Opaque_140d02b90_s: an object the code only passes on; src: SHAPE (class not known)
 struct Opaque_140d02b90_s;
 struct ControlMap;
-extern "C" __declspec(thread) unsigned tls_memContext;
 extern "C" ControlMap* DAT_1431a5690;
 extern "C" INISettingCollection* SettingT_INIPrefSettingCollection_InitCollection();  // 1401b5310
 extern "C" void EmptyFunction_ef3a0(void*, void*, unsigned int);  // 140cef3a0
@@ -127,16 +127,6 @@ struct StreamHolder {
         if (p) {
             ((PolymorphicObject*)p)->DeletingDtor(1);
         }
-    }
-};
-
-struct TagScope {
-    unsigned old;
-    __forceinline TagScope(unsigned tag) : old(tls_memContext) {
-        tls_memContext = tag;
-    }
-    __forceinline ~TagScope() {
-        tls_memContext = old;
     }
 };
 
@@ -204,7 +194,7 @@ BSEventNotifyControl BSGamerProfile::ProcessEvent_140d02b90(char* event /* src: 
                     Opaque_140d02b90_s* s = (Opaque_140d02b90_s*)sh.p;
                     INISettingCollection* mgr = SettingT_INIPrefSettingCollection_InitCollection();
                     {
-                        TagScope ts(0x66);
+                        AutoMemContext ts(MC_GAME_SETTINGS);
                         *(char*)&mgr->subKey = 0;
                         *(void**)&mgr->handle = s;
                         mgr->ReadAllSettings();

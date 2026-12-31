@@ -1,6 +1,7 @@
 // GridCellArray: the methods of the class, one per function of the original (docs/code-layout.md).
 // Layout: types/GridCellArray.h
 // Part 2: methods whose helper headers / declarations cannot share a translation unit with GridCellArray.cpp.
+#include "mem_context.h"
 #include "types/Struct_1402ba8b0.h"
 #include "types/TESObjectCELL.h"
 #include "types/GridCellArray.h"
@@ -20,16 +21,6 @@ extern "C" void GridArray_Init(void* obj);  // 140226c40
 extern "C" void TESObjectCELL_InitStatics(void* obj);  // 1402cc620
 extern "C" TESObjectLAND* TESObjectCELL_GetLand_bcbf0(TESObjectCELL* self);  // 1402bcbf0
 extern "C" void TESObjectCELL_SetupCellHfCollision(void* p);  // 1402be9d0
-extern "C" __declspec(thread) unsigned tls_memContext;
-namespace {
-
-struct TagScope {
-    unsigned* p;
-    unsigned old;
-    explicit TagScope(unsigned v) : p(&tls_memContext), old(*p) { *p = v; }
-    ~TagScope() { *p = old; }
-};
-}
 extern "C" void TESObjectCELL_RunReferenceMovement(void* obj, void* arg);  // 1402ba8b0
 extern "C" void sub_1402b9a00(TESObjectCELL* p, float f);
 extern "C" void TESObjectCELL_UpdateReferences(char* self);  // 1402b79e0
@@ -119,7 +110,7 @@ void GridCellArray::Init(bool flag) {
 void GridCellArray::AttachAllLand3D() {
     SKD_FN(140227510);
     if (!this->land3DAttached) {
-        TagScope tag(0x6c);  // src: GUESS (medium)
+        AutoMemContext tag(MC_GAME_TERRAIN);  // src: GUESS (medium)
         unsigned n = this->length;  // src: GUESS (medium)
         for (unsigned i = 0; i < n; ++i) {
             for (unsigned j = 0; j < n; ++j) {

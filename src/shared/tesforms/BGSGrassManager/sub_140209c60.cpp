@@ -1,5 +1,6 @@
 // name: BGSGrassManager::LoadGrassType  // src: FO4_PDB (order: between 140208cc0 and 14020b230; position, no other candidate close, callees or strings agree, 1 direct neighbour paired; FO4 size 2097, here 2274)
 // sub_140209c60: mesh cache lookup, stream load, property setup, clone, and array registration
+#include "mem_context.h"
 #include "types/NiNode.h"
 #include "types/Struct_140197870.h"
 #include "types/NiObject.h"
@@ -224,7 +225,6 @@ struct IAllocatorFunctor {
 };
 }
 
-extern "C" __declspec(thread) unsigned tls_memContext;
 extern "C" __declspec(thread) int _Init_thread_epoch;
 
 extern "C" void* vtbl_1417e16e8[];
@@ -272,15 +272,6 @@ extern "C" void crt_Init_thread_footer(int* guard);  // 1415a7cac
 extern "C" void crt_Init_thread_header(int* guard);  // 1415a7d0c
 
 namespace {
-struct TagScope {
-    unsigned old;
-    __forceinline TagScope(unsigned tag) : old(tls_memContext) {
-        tls_memContext = tag;
-    }
-    __forceinline ~TagScope() {
-        tls_memContext = old;
-    }
-};
 
 struct LockScope {
     char* lock;
@@ -390,7 +381,7 @@ __forceinline void* MMAlloc(unsigned long long size) {
 }
 
 extern "C" BSMultiStreamInstanceTriShape* sub_140209c60(Struct_140206b80* cache /* src: GUESS (medium) */, Struct_140209c60_srcDesc* srcDesc /* src: GUESS (medium) */, int gridX /* src: GUESS (medium) */, int gridY /* src: GUESS (medium) */, Struct_140209c60_outKey* outKey /* src: GUESS (medium) */, char** outPath /* src: GUESS (medium) */) {
-    TagScope tagScope(0x22);
+    AutoMemContext tagScope(MC_RENDER_GRASS);
     LockScope lockScope((char*)&cache->shapeTableLock[0]);
 
     u64 key = 0;

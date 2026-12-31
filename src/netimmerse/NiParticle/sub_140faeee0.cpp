@@ -1,6 +1,7 @@
 // name: NiParticle::CreateInstance  // src: GUESS (confidence: low) (allocs 0x60-byte object via MemoryManager, runs ctor, sets vptr, returns it or null)
 // sub_140faeee0: sets TLS tag 0x42, lazy-inits MM singleton, allocs 0x60-byte object, ctor + vptr; returns it or null.
-#include "tls_block.h"  // ModuleTlsBlock: typing view of the module TLS block
+#include "mem_context.h"
+#include "mem_context.h"
 #include "types/NiPSysEmitterPlanarAngleCtlr.h"
 #include "types/MemoryManager.h"
 #include <windows.h>
@@ -16,19 +17,9 @@ extern "C" char DAT_141a63a50[];
 
 extern "C" NiPSysModifierFloatCtlr* NiPSysModifierFloatCtlr_ctor(NiPSysModifierFloatCtlr* self);  // 140fc0d30
 
-namespace {
-struct TagScope {
-    unsigned* slot;
-    unsigned old;
-    TagScope(unsigned* s, unsigned v) : slot(s), old(*s) { *s = v; }
-    ~TagScope() { *slot = old; }
-};
-}
-
 extern "C" NiPSysEmitterPlanarAngleCtlr* sub_140faeee0() {
-    ModuleTlsBlock* tlsBlock = (ModuleTlsBlock*)((char**)__readgsqword(0x58))[g_tls_index];  // src: GUESS (medium)
     // Tag the thread-local slot at +0x768 for the duration of the call; restored on scope exit.
-    TagScope tag((unsigned*)&tlsBlock->memContext, 0x42);
+    AutoMemContext tag(MC_GB_PARTICLES);
     // sub_140cde250 is MemoryManager::GetThreadScrapHeap: allocates 0x60 bytes.
     void** obj = (void**)MemoryManager::Instance().Allocate(0x60, 0u, false);  // src: GUESS (medium)
     if (obj) {

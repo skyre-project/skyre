@@ -1,7 +1,8 @@
 // BGSCameraPath: the methods of the class, one per function of the original (docs/code-layout.md).
 // Layout: types/BGSCameraPath.h
 // Part 2: methods whose helper headers / declarations cannot share a translation unit with BGSCameraPath.cpp.
-#include "tls_block.h"  // ModuleTlsBlock: typing view of the module TLS block
+#include "mem_context.h"
+#include "mem_context.h"
 #include "types/NiTLargePrimitiveArray.h"
 #include "types/TESFile.h"
 #include "types/TESForm.h"
@@ -61,17 +62,8 @@ __forceinline void Refresh(BGSCameraPath* self, char* buf) {
 }
 }
 extern "C" char DAT_14182ce30[];
-extern "C" __declspec(thread) unsigned tls_memContext;
 // module TLS +0x768
 namespace {
-struct TagScope {
-    unsigned old;
-    TagScope() {
-        old = tls_memContext;
-        tls_memContext = 6;
-    }
-    ~TagScope() { tls_memContext = old; }
-};
 
 struct FormArr {
     void* vt;
@@ -107,12 +99,11 @@ unsigned char BGSCameraPath::InitParents() {
     BGSCameraPath* parentRef = 0;  // src: GUESS (medium) (cast result for +0x48)
     BGSCameraPath* childRef = 0;  // src: GUESS (medium) (cast result for +0x50)
 
-    ModuleTlsBlock** tls = (ModuleTlsBlock**)__readgsqword(0x58);  // src: GUESS (medium) (TLS block pointer)
-    unsigned* tlsSlot = &tls[g_tls_index]->memContext;  // src: GUESS (medium) (per-thread flag)
+    unsigned* tlsSlot = &tls_memContext;  // src: GUESS (medium) (per-thread flag)
     TlsGuard g;
     g.p = tlsSlot;
     g.old = *tlsSlot;
-    *tlsSlot = 6;
+    *tlsSlot = MC_DEBUG_SYSTEM;
 
     formId = *(unsigned*)&this->parentPath;
     if (formId) {
@@ -222,7 +213,7 @@ char BGSCameraPath::CheckParents(NiTLargePrimitiveArray* parent /* src: GUESS (l
 // lazily creates the form array at this+0x40 under TLS tag scope 6, returns it
 NiFormArray* BGSCameraPath::CreateChildArray() {
     SKD_FN(140316ed0);
-    TagScope scope;  // src: GUESS (medium) RAII restore of TLS tag
+    AutoMemContext scope(MC_DEBUG_SYSTEM);  // src: GUESS (medium) RAII restore of TLS tag
     NiFormArray* formArr = this->childPaths;  // src: GUESS (medium) existing child path array
     if (!formArr) {
         FormArr* newArr = new FormArr();  // src: GUESS (medium) freshly allocated array

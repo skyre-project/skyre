@@ -1,6 +1,7 @@
 // BipedAnim: the methods of the class, one per function of the original (docs/code-layout.md).
 // Layout: types/BipedAnim.h
 // Part 2: methods whose helper headers / declarations cannot share a translation unit with BipedAnim.cpp.
+#include "mem_context.h"
 #include "ref_handle.h"
 #include "types/bhkNiCollisionObject.h"
 #include "types/WeaponAnimationGraphManagerHolder.h"
@@ -1172,7 +1173,6 @@ struct Struct_14021e080_MakeGraph_form {
 static_assert(sizeof(Struct_14021e080_MakeGraph_form) == 0x40, "Struct_14021e080_MakeGraph_form layout");
 }
 
-extern "C" __declspec(thread) unsigned tls_memContext;
 extern "C" char vtbl_141802f70[];
 extern "C" char vtbl_141803070[];
 extern "C" long long DAT_14332e2b0;
@@ -1189,11 +1189,6 @@ namespace {
 struct Text {  // BSFixedString
     void* text = nullptr;
     __forceinline ~Text() { ((void (*)(void* self))BSFixedString_Release)(&text); }
-};
-struct MemoryTag {
-    unsigned old;
-    __forceinline explicit MemoryTag(unsigned tag) : old(tls_memContext) { tls_memContext = tag; }
-    __forceinline ~MemoryTag() { tls_memContext = old; }
 };
 
 struct Counted {  // what all of these begin with
@@ -2680,7 +2675,7 @@ void BipedAnim::HideHeadTri(NiAVObject* object, unsigned int slot) {
 unsigned char BipedAnim::CreateAnimationGraphManagerHolder(int index /* src: GUESS (high) */, TESForm* wearer /* src: GUESS (medium) */) {
     SKD_FN(14021e080);
     Struct_14021e080_base* bipedAnimation /* src: GUESS (high) */ = (Struct_14021e080_base*)this;
-    MemoryTag tag(0x3A);
+    AutoMemContext tag(MC_HAVOK_BEHAVIOR);
     Biped* const biped = (Biped*)bipedAnimation;
     Part& part = biped->parts[index];
     Text name;

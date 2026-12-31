@@ -1,5 +1,6 @@
 // name: SkyrimScript::BuildPropertyCache  // src: GUESS (confidence: low) (looks up a VM property by key, visits matching entries, swaps cached fields with dst; else clears ds)
 // sub_1409bd620: populates or clears a scatter table from a VM object's properties
+#include "mem_context.h"
 #include "types/Struct_1409bd620.h"
 #include "types/BSScript__IVMObjectBindInterface.h"
 #include "types/MemoryManager.h"
@@ -76,7 +77,6 @@ struct Opaque_1409bd620_oldF28;
 typedef uint64_t u64;
 struct Variant;
 
-extern "C" __declspec(thread) unsigned tls_memContext;
 
 extern "C" char DAT_1420bca20[];
 
@@ -95,19 +95,6 @@ extern "C" unsigned int BSScript_MergedBoundScript_GetPropertyCount(void** self)
 extern "C" void operator_delete_sized(void* p, size_t size) noexcept;  // 1415a743c
 
 namespace {
-
-struct TagScope {
-    unsigned int* ptr;
-    unsigned int old;
-    __forceinline TagScope(unsigned int tag) {
-        ptr = &tls_memContext;
-        old = *ptr;
-        *ptr = tag;
-    }
-    __forceinline ~TagScope() {
-        *ptr = old;
-    }
-};
 
 struct RefObj {
     volatile long rc;
@@ -200,7 +187,7 @@ struct Visitor {
 }  // namespace
 
 extern "C" void sub_1409bd620(u64 ctx /* src: GUESS (low) */, u64 srcRef /* src: GUESS (low) */, Struct_1409bd620* keys /* src: GUESS (medium) */, u64 dst /* src: GUESS (low) */, unsigned int* outCount /* src: GUESS (medium) */) {
-    TagScope tag(0x16);
+    AutoMemContext tag(MC_VM_OBJECT);
     RefPtr resultObj;  // src: GUESS (medium)
 
     if ((keys->primaryScript || keys->fallbackScript) &&

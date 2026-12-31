@@ -1,5 +1,6 @@
 // ShaderReferenceEffect: the methods of the class, one per function of the original (docs/code-layout.md).
 // Layout: types/ShaderReferenceEffect.h
+#include "mem_context.h"
 #include "engine_slots.h"
 #include "slot_call.h"
 #include "ref_release.h"
@@ -412,24 +413,11 @@ __forceinline void relRef(char* off /* src: GUESS (high) */) {
 }
 }
 struct Obj140ccb320;
-extern "C" __declspec(thread) unsigned tls_memContext;
 extern "C" bool BSPointerHandleManagerInterface_GetSmartPointer(unsigned* handle, char** out);  // 14017ebe0
 extern "C" bool BSSoundHandle_Play(int* self);  // 140cc95d0
 extern "C" void BSSoundHandle_SetObjectToFollow(int* p, NiNode* q);  // 140cc9bb0
 extern "C" unsigned long long BSAudioManager_GetSingleton_ca610();  // 140cca610
 namespace {
-struct TagScope {
-    unsigned* slot;
-    unsigned old;
-    __forceinline TagScope(unsigned tag) {
-        slot = &tls_memContext;
-        old = *slot;
-        *slot = tag;
-    }
-    __forceinline ~TagScope() {
-        *slot = old;
-    }
-};
 
 struct HandleGuard {
     char* p;
@@ -454,19 +442,6 @@ extern "C" bool ReferenceEffect_CheckAge(ReferenceEffect* self);  // 1405db6e0
 extern "C" float Actor_GetAlphaMult(char* a);  // 1406d45e0
 extern "C" void BSShaderUtil_SetMaterialAlpha(char* p, float f, unsigned char c);  // 141514840
 namespace {
-
-struct TagScope_1405de900 {
-    unsigned* slot;
-    unsigned old;
-    __forceinline TagScope_1405de900(unsigned tag) {
-        slot = &tls_memContext;
-        old = *slot;
-        *slot = tag;
-    }
-    __forceinline ~TagScope_1405de900() {
-        *slot = old;
-    }
-};
 
 struct RefGuard {
     char* p;
@@ -1023,7 +998,7 @@ void** ShaderReferenceEffect::Destruct() {
 // sub_1405de6b0: updates object state and initializes sub-objects under TLS tag 0x5F
 unsigned int ShaderReferenceEffect::Init_1405de6b0() {
     SKD_FN(1405de6b0);
-    TagScope tag(0x5F);
+    AutoMemContext tag(MC_GAME_EFFECTS);
 
     ReferenceEffectController* ctrl = this->controller;  // src: GUESS (medium) controller
     if (ctrl) {
@@ -1082,7 +1057,7 @@ unsigned int ShaderReferenceEffect::Init_1405de6b0() {
 // sub_1405de900: ShaderReferenceEffect::Update
 unsigned int ShaderReferenceEffect::Update_1405de900(float dt /* src: GUESS (medium) */) {
     SKD_FN(1405de900);
-    TagScope_1405de900 tag(0x5F);
+    AutoMemContext tag(MC_GAME_EFFECTS);
     bool res = true;
     unsigned int idx = 0;
 

@@ -1,9 +1,10 @@
 // BackgroundProcessThread: the methods of the class, one per function of the original (docs/code-layout.md).
 // Layout: types/BackgroundProcessThread.h
+#include "mem_context.h"
+#include "mem_context.h"
 #include "types/_nested.h"
 #include "polymorphic_object.h"
 #include "types/IOTask.h"
-#include "tls_block.h"  // ModuleTlsBlock: typing view of the module TLS block
 #include "types/MemoryManager.h"
 #include "types/BSTaskThread.h"
 #include "types/BackgroundProcessThread.h"
@@ -101,14 +102,12 @@ void BackgroundProcessThread::Destruct() {
     (*(void**)this) = BackgroundProcessThread_vftable;
     unsigned __int64 tlsIndex = g_tls_index;  // src: GUESS (medium)
     // TLS slot index for this thread's per-thread tag block
-    char* tls = (char*)__readgsqword(0x58);  // src: GUESS (medium)
-    unsigned int* threadTag = (unsigned int*)(*(char**)(tls + tlsIndex * 8) + 0x768);  // src: GUESS (low)
-    unsigned int savedTag = *threadTag;  // src: GUESS (medium)
-    *threadTag = 0x59;
-    void** ownedObj = (void**)this->taskQueue;  // src: GUESS (medium)
-    if (ownedObj)
-        ((PolymorphicObject*)ownedObj)->DeletingDtor(1);
-    *threadTag = savedTag;
+    {
+        AutoMemContext tag(MC_GAME_SYSTEM);
+        void** ownedObj = (void**)this->taskQueue;  // src: GUESS (medium)
+        if (ownedObj)
+            ((PolymorphicObject*)ownedObj)->DeletingDtor(1);
+    }
     ((BSTaskThread*)this)->Destruct();
 }
 
@@ -124,11 +123,10 @@ unsigned long long BackgroundProcessThread::ThreadProc_140194e00() {
     if ((char)this->exit == 1)
         return 0;
 
-    unsigned* tagp = &tls_memContext;
-    unsigned saved = *tagp;
+    unsigned saved = tls_memContext;
 
     do {
-        *tagp = 0xd;
+        tls_memContext = 0xd;
         sub_140fc27d0((long long)this);
         _InterlockedExchangeAdd((long*)&this->runningCount, 1);
 
@@ -187,21 +185,10 @@ unsigned long long BackgroundProcessThread::ThreadProc_140194e00() {
             if ((int)prev == 1)
                 ((PolymorphicObject*)res)->DeletingDtor(1);
         }
-        *tagp = saved;
+        tls_memContext = saved;
     } while ((char)this->exit != 1);
 
     return 0;
-}
-
-namespace {
-// the module's allocation tag for the length of a scope; the destructor puts the previous tag back
-struct AllocTagScope14019be90 {
-    unsigned int saved;
-    explicit AllocTagScope14019be90(unsigned int value) : saved(tls_memContext) {
-        tls_memContext = value;
-    }
-    ~AllocTagScope14019be90() noexcept { tls_memContext = saved; }
-};
 }
 
 // sub_14019be90  name: BackgroundProcessThread::~BackgroundProcessThread  // src: GUESS (confidence: high) (sets vtable, releases owned member, calls base dtor, then conditionally frees self via deleteFlag)
@@ -210,7 +197,7 @@ BackgroundProcessThread* BackgroundProcessThread::DeletingDtor(unsigned int dele
     SKD_FN(14019be90);
     (*(void**)this) = BackgroundProcessThread_vftable;
     {
-        AllocTagScope14019be90 scope(0x59u);
+        AutoMemContext scope(MC_GAME_SYSTEM);
         SynchronizedPriorityQueue* ownedObj = this->taskQueue;  // src: GUESS (medium)
         if (ownedObj)
             ((PolymorphicObject*)ownedObj)->DeletingDtor(1);

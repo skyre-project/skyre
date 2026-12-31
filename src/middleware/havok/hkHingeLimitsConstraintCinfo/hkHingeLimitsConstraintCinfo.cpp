@@ -1,5 +1,6 @@
 // hkHingeLimitsConstraintCinfo: the methods of the class, one per function of the original (docs/code-layout.md).
 // Layout: types/hkHingeLimitsConstraintCinfo.h
+#include "mem_context.h"
 #include "types/hkHingeLimitsConstraintCinfo.h"
 #include <stdint.h>
 #include "global_names.h"  // global names
@@ -12,21 +13,10 @@ struct Struct_1410b79a0_a1 {
 static_assert(sizeof(Struct_1410b79a0_a1) == 0x10, "Struct_1410b79a0_a1 layout");
 }
 extern "C" __declspec(dllimport) void* __stdcall TlsGetValue(unsigned long dwTlsIndex);
-extern "C" __declspec(thread) unsigned tls_memContext;
 extern "C" unsigned long DAT_14325a844;
 extern "C" void* hkpHingeLimitsData_ctor(void*);
 // 140b76f00
 namespace {
-
-struct TagScope {
-    unsigned old;
-    __forceinline TagScope(unsigned tag) : old(tls_memContext) {
-        tls_memContext = tag;
-    }
-    __forceinline ~TagScope() {
-        tls_memContext = old;
-    }
-};
 
 struct HkObjB0 {
     char pad[0xB0];
@@ -60,7 +50,7 @@ struct HkObjB0 {
 __int64 hkHingeLimitsConstraintCinfo::CreateData_1410b79a0() {
     SKD_FN(1410b79a0);
     Struct_1410b79a0_a1* self = (Struct_1410b79a0_a1*)this;
-    TagScope scope(0x32);
+    AutoMemContext scope(MC_HAVOK_CONSTRAINT);
     if (!self->constraintData) {
         self->constraintData = new HkObjB0();
     }

@@ -1,6 +1,7 @@
 // NiPSysSpawnModifier: the methods of the class, one per function of the original (docs/code-layout.md).
 // Layout: types/NiPSysSpawnModifier.h
 // Part 2: methods whose helper headers / declarations cannot share a translation unit with NiPSysSpawnModifier.cpp.
+#include "mem_context.h"
 #include "types/NiPSysSpawnModifier.h"
 #include "types/MemoryManager.h"
 #include "types/NiPSysModifier.h"
@@ -13,16 +14,7 @@ struct MemoryManager;
 struct NiPSysModifier;
 extern "C" NiPSysModifier* NiPSysModifier_ctor_a12b0(NiPSysModifier*);
 extern "C" char vtbl_141a66c20[];
-extern "C" __declspec(thread) unsigned tls_memContext;
 namespace {
-struct TagScope {
-    unsigned old;
-    TagScope(unsigned v) {
-        old = tls_memContext;
-        tls_memContext = v;
-    }
-    ~TagScope() { tls_memContext = old; }
-};
 struct Obj {
     char d[0x50];
     static void* operator new(size_t n) {
@@ -48,6 +40,6 @@ struct Obj {
 // static
 void* NiPSysSpawnModifier::Create() {
     SKD_FN(140fb98e0);
-    TagScope g(0x42);
+    AutoMemContext g(MC_GB_PARTICLES);
     return new Obj;
 }

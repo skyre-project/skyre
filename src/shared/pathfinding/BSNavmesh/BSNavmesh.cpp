@@ -1,5 +1,6 @@
 // BSNavmesh: the methods of the class, one per function of the original (docs/code-layout.md).
 // Layout: types/BSNavmesh.h
+#include "mem_context.h"
 #include "array_element.h"
 #include "types/BSNavmeshInfoMap.h"
 #include "types/BSPathingStreamRead.h"
@@ -491,11 +492,6 @@ extern "C" void ReleaseRefCountedArrayEntries_e9630(void** holder);  // 1411e963
 extern "C" void sub_1411e9340(void** self);
 extern "C" void ReleaseRefCountedEntries_e94a0(void** self);  // 1411e94a0
 namespace {
-struct TagScope_1411debe0 {
-    unsigned old;
-    TagScope_1411debe0(unsigned tag /* src: GUESS (medium) */) : old(tls_memContext) { tls_memContext = tag; }
-    ~TagScope_1411debe0() { tls_memContext = old; }
-};
 
 // heap array holder {data +0, ..., size at +sz}: free and zero the size
 inline void freeArray(clib::BSTArray<void>* a /* src: GUESS (medium) */) {
@@ -550,14 +546,6 @@ void BSNavmeshGrid_Read(void* grid, void* stream);
 }
 // retail module TLS +0x768
 namespace {
-struct TagScope_1411e0480 {
-    unsigned saved;
-    explicit TagScope_1411e0480(unsigned v) {
-        saved = tls_memContext;
-        tls_memContext = v;
-    }
-    ~TagScope_1411e0480() { tls_memContext = saved; }
-};
 struct Arr {  // BSTArray {data, u32 cap, pad, u32 size}
     char* data;
     unsigned cap;
@@ -656,18 +644,6 @@ extern "C" void BSNavmeshObstacleManager_ApplyObstacle(char* self, char* navmesh
 extern "C" void BSNavmeshObstacleCutter_UndoNavMeshFromObstacleUndoData(char* self, char* mesh, char* block, void* borders);  // 14124c220
 extern "C" char BSNavmeshObstacleCutter_ResetNavMeshFromObstacleUndoData(char* self, BSNavmesh* a2, char* a3);  // 14124cc60
 namespace {
-struct TagScope_1411e6050 {
-    unsigned int* p;
-    unsigned int old;
-    __forceinline TagScope_1411e6050(unsigned int tag) {
-        p = &tls_memContext;
-        old = *p;
-        *p = tag;
-    }
-    __forceinline ~TagScope_1411e6050() {
-        *p = old;
-    }
-};
 
 struct HelperObj {
     char buf[0x60];
@@ -782,26 +758,12 @@ struct ScrapArr {
         BSTArrayHeapAllocator_dtor(this);
     }
 };
-struct TagScope_1411e6410 {
-    unsigned* slot;  // src: GUESS (medium)
-    unsigned saved;  // src: GUESS (medium)
-    __forceinline TagScope_1411e6410(unsigned tag /* src: GUESS (medium) */) : slot(&tls_memContext), saved(tls_memContext) { *slot = tag; }
-    __forceinline ~TagScope_1411e6410() { *slot = saved; }
-};
 struct Work {
     ScrapArr a;  // rsp+0x28  // src: GUESS (low)
     ScrapArr b;  // rsp+0x40  // src: GUESS (low)
 };
 }
 // module TLS +0x768
-namespace {
-struct TagScope_1411e6610 {
-    unsigned* slot;
-    unsigned old;
-    TagScope_1411e6610(unsigned v) : slot(&tls_memContext), old(*slot) { *slot = v; }
-    ~TagScope_1411e6610() { *slot = old; }
-};
-}
 extern "C" void BSCRC32_CRC_4Bytes(unsigned* out, unsigned long long key);  // 140ce2570
 extern "C" char DAT_14331c458[];
 extern "C" char DAT_14331c45c[];
@@ -810,11 +772,6 @@ extern "C" char DAT_1417ed6c0[];
 extern "C" char DAT_141abfd68[];
 extern "C" void NavMesh_CollectTrianglesOverlappingObject(BSNavmesh* nav /* src: GUESS (low) */, char* objRef /* src: GUESS (low) */, float* box /* src: GUESS (low) */, void* scrap /* src: GUESS (low) */);  // 1411e7b60
 namespace {
-struct TagScope_1411e68e0 {
-    unsigned old;
-    TagScope_1411e68e0(unsigned tag) : old(tls_memContext) { tls_memContext = tag; }
-    ~TagScope_1411e68e0() { tls_memContext = old; }
-};
 struct ScrapArr_1411e68e0 {
     void* alloc;
     char* data;
@@ -873,7 +830,7 @@ void BSNavmesh::Destruct() {
     SKD_FN(1411debe0);
     *(void**)this = vtbl_141abfd50;
     {
-        TagScope_1411debe0 tag(0x4c);
+        AutoMemContext tag(MC_NM_DATA);
         freeArray((clib::BSTArray<void>*)&this->vertices);
         freeArray((clib::BSTArray<void>*)&this->triangles);
         freeArray((clib::BSTArray<void>*)&this->extraEdgeInfo);
@@ -914,9 +871,8 @@ void BSNavmesh::Destruct() {
 // Removes slot a2 from the list at a1+0x40 (allocator-tagged), then rewrites the three 16-bit index slots of each 0x10 element.
 void BSNavmesh::DeleteExtraEdgeInfo(unsigned short removeIdx /* src: GUESS (medium) */) {
     SKD_FN(1411df120);
-    unsigned* allocTagSlot = &tls_memContext;  // src: GUESS (high) TLS alloc tag slot
-    unsigned oldTag = *allocTagSlot;  // src: GUESS (high) saved tag, restored on exit
-    *allocTagSlot = 0x4C;
+    unsigned oldTag = tls_memContext;  // src: GUESS (high) saved tag, restored on exit
+    tls_memContext = MC_NM_DATA;
     try {
         int entryCount = this->extraEdgeInfo.size;  // src: GUESS (medium) element count
         int moveFlag = (entryCount - (int)removeIdx) != 1;  // src: GUESS (low) shift needed
@@ -974,10 +930,10 @@ void BSNavmesh::DeleteExtraEdgeInfo(unsigned short removeIdx /* src: GUESS (medi
             } while (remaining);
         }
     } catch (...) {
-        *allocTagSlot = oldTag;
+        tls_memContext = oldTag;
         throw;
     }
-    *allocTagSlot = oldTag;
+    tls_memContext = oldTag;
 }
 
 // sub_1411df610  name: CombatGroup::RebuildFilteredIndexList  // src: GUESS (confidence: low) (scans 16-byte entries at +0x28, filters on flag bits, appends u16 indices into BSTArray at +0x88)
@@ -1139,7 +1095,7 @@ bool BSNavmesh::GetNeighborFaceAndEdge(unsigned short faceIdx /* src: GUESS (med
 // and finally the navmesh grid at +0xa0 (sub_1411ddaa0). A failed growth keeps the old size.
 void BSNavmesh::Read(PathingStreamMasterFileRead* stream /* src: GUESS (high) */) {
     SKD_FN(1411e0480);
-    TagScope_1411e0480 tag(0x4c);
+    AutoMemContext tag(MC_NM_DATA);
     int lead = 0;  // src: GUESS (medium) leading u32, read and discarded
     rd32(stream, &lead);
     BSTPathingFactoryManager_Read(stream, &this->parentCell);
@@ -1218,8 +1174,7 @@ verts_read:
 // the triangle index to the u16 array of every covered cell (cells are 0x18-byte BSTArray<u16>).
 char BSNavmesh::AddTrianglesToGrid(unsigned short firstTri /* src: GUESS (medium) */, unsigned short lastTri /* src: GUESS (medium) */) {
     SKD_FN(1411e1af0);
-    unsigned oldTag = tls_memContext;  // src: GUESS (low)
-    tls_memContext = 0x4c;
+    AutoMemContext tag(MC_NM_DATA);
     unsigned tri = firstTri;  // src: GUESS (high)
     if (firstTri <= (unsigned)lastTri) {
         do {
@@ -1263,7 +1218,6 @@ char BSNavmesh::AddTrianglesToGrid(unsigned short firstTri /* src: GUESS (medium
             ++tri;
         } while (tri <= (unsigned)lastTri);
     }
-    tls_memContext = oldTag;
     return 1;
 }
 
@@ -1273,8 +1227,7 @@ char BSNavmesh::AddTrianglesToGrid(unsigned short firstTri /* src: GUESS (medium
 // bounding box and remove the triangle index from each cell's u16 array by moving the last element over it.
 char BSNavmesh::RemoveTrianglesFromGrid(unsigned short firstTri /* src: GUESS (high) */, unsigned short lastTri /* src: GUESS (high) */) {
     SKD_FN(1411e1ee0);
-    unsigned oldTag = tls_memContext;  // src: GUESS (medium) saved TLS tag, restored on exit
-    tls_memContext = 0x4c;
+    AutoMemContext tag(MC_NM_DATA);
     if (firstTri <= lastTri) {
         unsigned short triIdx = firstTri;  // src: GUESS (high) loop counter over triangles
         do {
@@ -1328,7 +1281,6 @@ char BSNavmesh::RemoveTrianglesFromGrid(unsigned short firstTri /* src: GUESS (h
             ++triIdx;
         } while (triIdx <= lastTri);
     }
-    tls_memContext = oldTag;
     return 1;
 }
 
@@ -1659,8 +1611,7 @@ __int64 BSNavmesh::FindInterectingEdge2(int* out /* src: GUESS (medium) */, unsi
 // element whose +0x18 equals *a2; on a hit calls sub_1411e6050(a1, index, a3).
 char BSNavmesh::RemoveObstacle(unsigned long long* key /* src: GUESS (medium) */, void* arg /* src: GUESS (low) */) {
     SKD_FN(1411e5fa0);
-    unsigned savedTag = tls_memContext;  // src: GUESS (high)
-    tls_memContext = 0x4c;
+    AutoMemContext tag(MC_NM_DATA);
     char result = 0;  // src: GUESS (medium)
     unsigned index = 0;  // src: GUESS (high)
     if (this->obstacles.size != 0) {
@@ -1674,7 +1625,6 @@ char BSNavmesh::RemoveObstacle(unsigned long long* key /* src: GUESS (medium) */
             ++index;
         } while (index < this->obstacles.size);
     }
-    tls_memContext = savedTag;
     return result;
 }
 
@@ -1682,7 +1632,7 @@ char BSNavmesh::RemoveObstacle(unsigned long long* key /* src: GUESS (medium) */
 // sub_1411e6050: rolls back or processes entries in a manager array from index a2
 char BSNavmesh::RemoveObstacle(unsigned int index /* src: GUESS (medium) */, void* ctx /* src: GUESS (low) */) {
     SKD_FN(1411e6050);
-    TagScope_1411e6050 tag(0x4C);  // src: GUESS (low) tag value kept for the TLS scope
+    AutoMemContext tag(MC_NM_DATA);  // src: GUESS (low) tag value kept for the TLS scope
 
     char** entries = (char**)this->obstacles.data;  // src: GUESS (medium)
     BSNavmeshObstacleUndoData* entry = (BSNavmeshObstacleUndoData*)entries[index];  // src: GUESS (medium)
@@ -1775,7 +1725,7 @@ char BSNavmesh::RemoveObstacle(unsigned int index /* src: GUESS (medium) */, voi
 // this+0xe0 - 1 down to 0, then tears both arrays down. The TLS alloc tag is 0x4c for the duration.
 void BSNavmesh::sub_1411e6410() {
     SKD_FN(1411e6410);
-    TagScope_1411e6410 tag(0x4c);  // alloc tag held for the whole loop  // src: GUESS (medium)
+    AutoMemContext tag(MC_NM_DATA);  // alloc tag held for the whole loop  // src: GUESS (medium)
     Work w;  // src: GUESS (medium) scrap arrays used as scratch
     for (unsigned i = this->obstacles.size - 1; i != 0xFFFFFFFFu; --i)  // src: GUESS (medium)
         BSNavmesh_RemoveObstacle_e6050(this, i, &w);
@@ -1785,7 +1735,7 @@ void BSNavmesh::sub_1411e6410() {
 // sub_1411e6610: TLS-tag-guarded release of slot a2 in a1's array, then shift via sub_140ce0980 and decrement count.
 unsigned BSNavmesh::RemoveObstacleUndoData(unsigned index /* src: GUESS (medium) */) {
     SKD_FN(1411e6610);
-    TagScope_1411e6610 tagGuard(0x4C);  // src: GUESS (medium) — restores the TLS tag on return
+    AutoMemContext tagGuard(MC_NM_DATA);  // src: GUESS (medium) — restores the TLS tag on return
     unsigned remaining = this->obstacles.size - index - 1;  // src: GUESS (medium)
     int moveCount = (remaining < 1u) ? (int)remaining : 1;  // src: GUESS (medium)
     NiRefObject* entry = (NiRefObject*)((char**)this->obstacles.data)[(size_t)index];  // src: GUESS (medium)
@@ -1794,7 +1744,7 @@ unsigned BSNavmesh::RemoveObstacleUndoData(unsigned index /* src: GUESS (medium)
     BSTArrayBase_MoveItems(&this->obstacles.size, (char*)this->obstacles.data, index,
                            this->obstacles.size - moveCount, moveCount, 8);
     --this->obstacles.size;
-    return tagGuard.old;
+    return tagGuard.iOldMemContext;
 }
 
 // sub_1411e6810  name: BSNavmesh::GetObstacleForTriangle  // src: LE_MAP (matched by reading the code, confidence: high: triangle key in triangleToObstacleMap gives the obstacle data pointer; LE map, same parameters)
@@ -1838,7 +1788,7 @@ bool BSNavmesh::sub_1411e6810(unsigned short key /* src: GUESS (medium) */, void
 // sub_1411e68e0  name: BSNavmesh::AddClosedDoor  // src: LE_MAP (?AddClosedDoor@BSNavmesh@@QAE_NABV?$BSTSmartPointer@VBSPathingDoor@@UBSTSmartPointerIntrusiveRefCount@@@@ABV?$NiPointer@VBSNavmeshObstacleData@@@@@Z, matched within its source file (tools: small pool), confidence: high: second source: the FO4 pair found the same way)
 char BSNavmesh::AddClosedDoor(char** handle /* src: GUESS (medium) */, char** objRef /* src: GUESS (medium) */) {
     SKD_FN(1411e68e0);
-    TagScope_1411e68e0 tag(0x4c);  // src: GUESS (low) alloc tag scope for the triangle scrap array
+    AutoMemContext tag(MC_NM_DATA);  // src: GUESS (low) alloc tag scope for the triangle scrap array
     Struct_1411e68e0_target* target = (Struct_1411e68e0_target*)*objRef;  // src: GUESS (medium)
     float extentA = target->maxZ - target->minZ;  // src: GUESS (low)
     float extentB = target->maxY - target->minY;  // src: GUESS (low)
@@ -1925,8 +1875,7 @@ char BSNavmesh::AddClosedDoor(char** handle /* src: GUESS (medium) */, char** ob
 // afterwards clear flag 0x1000 in self->[+0x28] records for keys whose count is zero.  Runs under alloc tag 0x4c.
 char BSNavmesh::RemoveClosedDoor(int wantedResult /* src: GUESS (low) */) {
     SKD_FN(1411e6bc0);
-    unsigned savedAllocTag = tls_memContext;  // src: GUESS (high)
-    tls_memContext = 0x4c;
+    AutoMemContext tag(MC_NM_DATA);
 
     unsigned count = this->closedDoors.size;  // src: GUESS (medium)
     unsigned tableCap;  // src: GUESS (medium)
@@ -2036,7 +1985,6 @@ char BSNavmesh::RemoveClosedDoor(int wantedResult /* src: GUESS (low) */) {
         while ((char*)scanCur < scanLim && !((Struct_1411e6bc0_scanCur*)scanCur)->next);
     }
     ClearPathEntries((char*)&scatter);
-    tls_memContext = savedAllocTag;
     return 1;
 }
 
@@ -2236,8 +2184,7 @@ BSNavmesh* BSNavmesh::DeletingDtor(unsigned int deleteFlags /* src: GUESS (high)
 // under allocation tag 0x4c (heap functor vtbl 0x1417e16e8). Returns the slot index (0xffffffff on failure).
 unsigned BSNavmesh::AppendRecord(unsigned* record /* src: GUESS (medium) */) {
     SKD_FN(1411df2c0);
-    unsigned saved = tls_memContext;  // src: GUESS (high) (previous allocation tag, restored on exit)
-    tls_memContext = 0x4c;
+    AutoMemContext tag(MC_NM_DATA);
     clib::BSTArray<void>* recordArray = (clib::BSTArray<void>*)&this->vertices;  // src: GUESS (medium) (BSTArray at +0x10)
     void* allocFunctor[4];  // src: GUESS (medium) (inline heap functor: vtbl, array ptr)
     allocFunctor[0] = BSTArrayAllocatorFunctor_BSTArrayHeapAllocator_vftable;
@@ -2250,7 +2197,6 @@ unsigned BSNavmesh::AppendRecord(unsigned* record /* src: GUESS (medium) */) {
         ((unsigned*)data)[off + 1] = record[1];
         ((unsigned*)data)[off + 2] = record[2];
     }
-    tls_memContext = saved;
     return idx;
 }
 

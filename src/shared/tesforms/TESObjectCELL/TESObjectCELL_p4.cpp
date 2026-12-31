@@ -1,6 +1,7 @@
 // TESObjectCELL: the methods of the class, one per function of the original (docs/code-layout.md).
 // Layout: types/TESObjectCELL.h
 // Part 4: methods whose helper headers / declarations cannot share a translation unit with TESObjectCELL.cpp.
+#include "mem_context.h"
 #include "types/BSFadeNode.h"
 #include "array_element.h"
 #include "types/TESObject.h"
@@ -258,18 +259,6 @@ extern "C" void* IntSeenData_ctor(Struct_140666870* mem, uint8_t x /* src: GUESS
 extern "C" char desc_1420e4fe8[];
 extern "C" char desc_1420e5008[];
 namespace {
-struct TagScope_1402c8fe0 {
-    unsigned* p;
-    unsigned old;
-    __forceinline TagScope_1402c8fe0(unsigned tag) {
-        p = &tls_memContext;
-        old = *p;
-        *p = tag;
-    }
-    __forceinline ~TagScope_1402c8fe0() {
-        *p = old;
-    }
-};
 
 struct IntSeenDataNode {
     char pad[0x28];
@@ -295,14 +284,6 @@ extern "C" void BSSimpleList_Clear_7f760(void*, void*, Opaque_14017f760_arg*);
 extern "C" bool BSPointerHandleManagerInterface_GetSmartPointer(unsigned* handle, Struct_14017be10* out);  // 14017ebe0
 extern "C" void operator_delete_sized(void*, unsigned);  // 1415a743c
 namespace {
-struct TagScope_1402cc340 {
-    unsigned old;
-    __forceinline TagScope_1402cc340(unsigned v) {
-        old = tls_memContext;
-        tls_memContext = v;
-    }
-    __forceinline ~TagScope_1402cc340() { tls_memContext = old; }
-};
 struct Lock {
     volatile unsigned owner;
     volatile long count;
@@ -516,7 +497,7 @@ __int64 TESObjectCELL::AddForm(Struct_1402c5160* form /* src: GUESS (medium) */)
 // Finds or creates an IntSeenData entry for (x, y) on the cell's extra data list.
 void* TESObjectCELL::GetIntSeenSection(uint8_t x /* src: GUESS (high) */, uint8_t y /* src: GUESS (high) */, bool create /* src: GUESS (medium) */) {
     SKD_FN(1402c8fe0);
-    TagScope_1402c8fe0 scope(0x6A);
+    AutoMemContext scope(MC_GAME_CELL);
     IntSeenDataNode* node = nullptr;  // src: GUESS (medium)
     if (*(uint8_t*)&this->cellFlags & 1) {
         // Extra list lives at 0x48 in the this; the lookup below walks its IntSeenData chain.
@@ -575,7 +556,7 @@ unsigned TESObjectCELL::Unlock() {
 // cleanup, free the 0x180-byte state object and null the pointer.
 void TESObjectCELL::FreeLoadedData() {
     SKD_FN(1402cc340);
-    TagScope_1402cc340 tag(0x6a);
+    AutoMemContext tag(MC_GAME_CELL);
     Guard lk((Lock*)&this->spinLock);
     LOADED_CELL_DATA* tmpl = this->loadedData;  // src: GUESS (medium)
     if (tmpl) {
@@ -671,7 +652,7 @@ struct Struct_1402d77d0_lVar11_a {
 void TESObjectCELL::AttachReference3D(TESObjectREFR* placedRef /* src: GUESS (medium) */) {
     SKD_FN(1402d77d0);
     unsigned saved = tls_memContext;
-    tls_memContext = 0x6a;
+    tls_memContext = MC_GAME_CELL;
     NiNode* attachPoint = 0;
     unsigned char local_res20 = 0;
     long long lVar11, lVar12;
@@ -964,8 +945,7 @@ void TESObjectCELL::AttachReference3D(TESObjectREFR* placedRef /* src: GUESS (me
             if ((((Struct_TESNPC_faceNPC*)placedRef->data.objectReference)->unkEC & 0x1c8) != 0) {
                 char npcRefHandle[4];
                 long long u = (long long)placedRef->GetHandle((unsigned*)npcRefHandle);
-                unsigned s = tls_memContext;
-                tls_memContext = 0x6a;
+                AutoMemContext tag(MC_GAME_CELL);
                 long long* npcRef = 0;
                 BSPointerHandleManagerInterface_GetSmartPointer((unsigned*)u, (Struct_14017be10*)&npcRef);
                 long long* shapeSource = npcRef;
@@ -976,7 +956,6 @@ void TESObjectCELL::AttachReference3D(TESObjectREFR* placedRef /* src: GUESS (me
                         BSTArray_unsigned_int_Add((long long)this->loadedData + 0x58, u);
                 }
                 if (shapeSource != 0) RelRef5(shapeSource);
-                tls_memContext = s;
             }
         }
     }
@@ -993,22 +972,22 @@ afterDispatch:
             waterHandle = BSUntypedPointerHandle_16_10_hNull;
         else
             CreateRefHandle(&waterHandle, (long long*)placedRef);
-        unsigned s = tls_memContext;
-        tls_memContext = 0x6a;
-        lVar11 = (long long)this->loadedData;
-        if (lVar11 != 0 && waterHandle != 0) {
-            if (((Struct_1402d77d0_lVar11*)lVar11)->waterHandle != 0) {
-                Struct_1402d77d0_nn* nn = (Struct_1402d77d0_nn*)MemoryManager::Instance().Allocate(0x10, 0, 0);
-                if (nn != 0) {
-                    ((unsigned*)nn)[0] = ((Struct_1402d77d0_lVar11*)lVar11)->waterHandle;
-                    nn->next = 0;
+        {
+            AutoMemContext tag(MC_GAME_CELL);
+            lVar11 = (long long)this->loadedData;
+            if (lVar11 != 0 && waterHandle != 0) {
+                if (((Struct_1402d77d0_lVar11*)lVar11)->waterHandle != 0) {
+                    Struct_1402d77d0_nn* nn = (Struct_1402d77d0_nn*)MemoryManager::Instance().Allocate(0x10, 0, 0);
+                    if (nn != 0) {
+                        ((unsigned*)nn)[0] = ((Struct_1402d77d0_lVar11*)lVar11)->waterHandle;
+                        nn->next = 0;
+                    }
+                    nn->next = ((Struct_1402d77d0_lVar11*)lVar11)->waterHandleList;
+                    *(unsigned**)&((Struct_1402d77d0_lVar11*)lVar11)->waterHandleList = (unsigned*)nn;
                 }
-                nn->next = ((Struct_1402d77d0_lVar11*)lVar11)->waterHandleList;
-                *(unsigned**)&((Struct_1402d77d0_lVar11*)lVar11)->waterHandleList = (unsigned*)nn;
+                ((Struct_1402d77d0_lVar11*)lVar11)->waterHandle = waterHandle;
             }
-            ((Struct_1402d77d0_lVar11*)lVar11)->waterHandle = waterHandle;
         }
-        tls_memContext = s;
         if (TES_IsCellLoaded(g_tes, this, 1) != 0) placedRef->AddWaterRefToWaterSystem();
     }
 
@@ -1070,17 +1049,17 @@ afterShadow:
     if (TESObjectREFR_IsDecalRef((long long*)placedRef) != 0 && TESForm_IsCreated((long long*)placedRef) == 0) {
         char decalRefHandle[8];
         long long u = (long long)placedRef->GetHandle((unsigned*)decalRefHandle);
-        unsigned s = tls_memContext;
-        tls_memContext = 0x6a;
-        Struct_1402d77d0_dn* decalRef = 0;
-        BSPointerHandleManagerInterface_GetSmartPointer((unsigned*)u, (Struct_14017be10*)&decalRef);
-        Struct_1402d77d0_dn* decalRoot = decalRef;
-        if (this->loadedData != nullptr && decalRef != 0 &&
-            (long long)((TESObjectREFR*)decalRef)->Get3D2() != 0) {
-            BSTArray_unsigned_int_Add((long long)this->loadedData + 0x130, u);
+        {
+            AutoMemContext tag(MC_GAME_CELL);
+            Struct_1402d77d0_dn* decalRef = 0;
+            BSPointerHandleManagerInterface_GetSmartPointer((unsigned*)u, (Struct_14017be10*)&decalRef);
+            Struct_1402d77d0_dn* decalRoot = decalRef;
+            if (this->loadedData != nullptr && decalRef != 0 &&
+                (long long)((TESObjectREFR*)decalRef)->Get3D2() != 0) {
+                BSTArray_unsigned_int_Add((long long)this->loadedData + 0x130, u);
+            }
+            if (decalRoot != 0) RelRef5((long long*)decalRoot);
         }
-        if (decalRoot != 0) RelRef5((long long*)decalRoot);
-        tls_memContext = s;
         ((Struct_TESObjectCELL_loadedData*)this->loadedData)->decalsQueued = 1;
     }
 

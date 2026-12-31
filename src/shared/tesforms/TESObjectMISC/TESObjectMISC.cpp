@@ -1,5 +1,6 @@
 // TESObjectMISC: the methods of the class, one per function of the original (docs/code-layout.md).
 // Layout: types/TESObjectMISC.h
+#include "mem_context.h"
 #include "tes_sub_record.h"
 #include "types/TESTexture.h"
 #include "types/TESModelTextureSwap.h"
@@ -61,7 +62,6 @@ extern "C" void TESObject_dtor_76980(void** a);  // 140276980
 extern "C" void BSFixedString_Release(clib::BSFixedString* str) throw(...);  // 140eb1100
 extern "C" void BGSKeywordForm_dtor_d8600(void** self) throw(...);  // 1401d8600
 extern "C" void BGSMessageIcon_dtor_d91a0(void** self) throw(...);  // 1401d91a0
-extern "C" __declspec(thread) unsigned tls_memContext;
 extern "C" void BGSMessageIcon_LoadMessageIcon(char* a, char* rec);  // 1401d9240
 extern "C" void TESForm_LoadForm(char* a, char* b);  // 1401e6900
 extern "C" void TESFullName_LoadFullNameChunk(char* self, TESFile* rec);  // 1401e83d0
@@ -160,16 +160,6 @@ void** TESObjectMISC::Destruct() {
     return ((void** (*)(void**))TESObject_dtor_76980)((void**)this);
 }
 
-namespace {
-
-struct MemoryTag {
-    unsigned old;
-    __forceinline explicit MemoryTag(unsigned tag) : old(tls_memContext) { tls_memContext = tag; }
-    __forceinline ~MemoryTag() { tls_memContext = old; }
-};
-
-}  // namespace
-
 // sub_1402869a0  name: TESObjectMISC::Load  // src: COMMONLIB (vtable slot 0x6: bool Load(TESFile* a_mod) override)
 // Reads a miscellaneous item from a plugin file, sub-record by sub-record.
 // locals: src: GUESS (confidence: high) (named from their use)
@@ -182,7 +172,7 @@ bool TESObjectMISC::Load(TESFile* file /* src: GUESS (high) */) {
         switch (tag) {
         case Tag("EDID"): {
             const unsigned kLongestEditorID = 0x200;
-            MemoryTag memoryTag(0x65);
+            AutoMemContext memoryTag(MC_GAME_FORMS);
             subrecord::Buffer editorID(file);
             file->ReadData(editorID.data, kLongestEditorID);
             this->SetFormEditorID(editorID.data);

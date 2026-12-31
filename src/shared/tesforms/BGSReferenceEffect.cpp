@@ -1,5 +1,6 @@
 // BGSReferenceEffect: the methods of the class, one per function of the original (docs/code-layout.md).
 // Layout: types/BGSReferenceEffect.h
+#include "mem_context.h"
 #include "types/TESForm.h"
 #include "types/BGSReferenceEffect.h"
 #include "types/TESFile.h"
@@ -7,7 +8,6 @@
 #include <intrin.h>
 #include "global_names.h"  // global names
 extern "C" char DAT_14181d868[];
-extern "C" __declspec(thread) unsigned tls_memContext;
 namespace {
 struct Holder {
     char* base;
@@ -15,16 +15,6 @@ struct Holder {
     unsigned long long size;
     char pad;
     unsigned char swap;
-};
-
-struct TagScope {
-    unsigned old;
-    __forceinline TagScope(unsigned tag) : old(tls_memContext) {
-        tls_memContext = tag;
-    }
-    __forceinline ~TagScope() {
-        tls_memContext = old;
-    }
 };
 
 }
@@ -119,7 +109,7 @@ bool BGSReferenceEffect::Load(TESFile* mod /* src: GUESS (high) */) {
                 this->LoadVMData(mod);
                 break;
             case 0x44494445u: {  // 'EDID'
-                TagScope tag(0x65);  // src: GUESS (low) allocator tag for editor ID scratch
+                AutoMemContext tag(MC_GAME_FORMS);  // src: GUESS (low) allocator tag for editor ID scratch
                 ScrapBuf buf(mod->actualChunkSize);  // src: GUESS (low) scratch buffer sized to chunk
                 void* p = (void*)buf.ptr;  // src: GUESS (medium) editor ID buffer
                 mod->ReadData(p, 0x200);

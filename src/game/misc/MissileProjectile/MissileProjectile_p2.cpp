@@ -1,6 +1,7 @@
 // MissileProjectile: the methods of the class, one per function of the original (docs/code-layout.md).
 // Layout: types/MissileProjectile.h
 // Part 2: methods whose helper headers / declarations cannot share a translation unit with MissileProjectile.cpp.
+#include "mem_context.h"
 #include "types/NiNode.h"
 #include "types/Struct_1407f3080.h"
 #include "types/MissileProjectile.h"
@@ -521,7 +522,6 @@ struct Struct_1407f3080_list {
 };
 static_assert(sizeof(Struct_1407f3080_list) == 0x38, "Struct_1407f3080_list layout");
 }
-extern "C" __declspec(thread) unsigned tls_memContext;
 extern "C" int DAT_143252974;
 extern "C" float DAT_143252970;
 extern "C" char DAT_1420a4ad0[];
@@ -1117,8 +1117,7 @@ void MissileProjectile::ProcessImpale() {
                     bhkNiCollisionObject* tc = (bhkNiCollisionObject*)((char* (*)(void* obj))NiAVObject_GetCollisionObject)(target);
                     bhkRefObject* body = (bhkRefObject*)(tc ? ((char* (*)(char* collisionObject))bhkCollisionObject_func)((char*)tc) : 0);
                     if (tc && body && ((char*)body) != (char*)mine) {
-                        unsigned oldTag = tls_memContext;
-                        tls_memContext = 0x32;
+                        AutoMemContext tag(MC_HAVOK_CONSTRAINT);
                         struct {
                             void* vt;  // rbp+0x50
                             void* data;  // +0x58
@@ -1287,7 +1286,6 @@ void MissileProjectile::ProcessImpale() {
                             Release(shooter);
                         ci.vt = vtbl_141864f48;
                         hkConstraintCinfo_SetData(&ci, 0);
-                        tls_memContext = oldTag;
                     }
                 }
             }

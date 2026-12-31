@@ -1,5 +1,7 @@
 // BSPathing: the methods of the class, one per function of the original (docs/code-layout.md).
 // Layout: types/BSPathing.h
+#include "mem_context.h"
+#include "mem_context.h"
 #include "array_element.h"
 #include "types/ITrianglePathSplitter.h"
 #include "ref_release.h"
@@ -310,18 +312,7 @@ extern "C" int crt_atexit(void*);  // 1415a7930
 extern "C" void BSCRC32_CRC_4Bytes(unsigned*, int);  // 140ce2570
 extern "C" void BSPathingLocation_ClearTriangleData(void*);  // 1411b7d80
 extern "C" bool BSPathingSolution_IsValid(void*);  // 1411d7a50
-extern "C" __declspec(thread) unsigned tls_memContext;
 extern "C" __declspec(thread) int _Init_thread_epoch;
-namespace {
-struct TagScope {
-    unsigned old;
-    __forceinline TagScope(unsigned v) {
-        old = tls_memContext;
-        tls_memContext = v;
-    }
-    __forceinline ~TagScope() { tls_memContext = old; }
-};
-}
 namespace {
 struct Ent {
     int key;
@@ -343,17 +334,6 @@ extern "C" unsigned* BSPathingLocation_ctor_b6950(unsigned* self, unsigned* poin
 extern "C" void BSPathingLocation_dtor_b6ab0(void* self);  // 1411b6ab0
 extern "C" bool BSPathing_CheckLineOfSight_bae60(void* self, float* key, void* context, void* outItem, void* a5);  // 1411bae60
 namespace {
-struct TagScope_1411bb220 {
-    unsigned prev;
-    __forceinline TagScope_1411bb220() : prev(tls_memContext) {
-        tls_memContext = 0x4B;
-    }
-    __forceinline ~TagScope_1411bb220() {
-        tls_memContext = prev;
-    }
-};
-}
-namespace {
 struct NiPoint3 {
     float x;
     float y;
@@ -373,7 +353,7 @@ struct NavPoint {
 }
 namespace {
 __forceinline bool CheckLine(float* p1 /* src: GUESS (medium) */, void* p2 /* src: GUESS (medium) */, void* a4 /* src: GUESS (low) */, void* a5 /* src: GUESS (low) */) {
-    TagScope_1411bb220 scope;  // src: GUESS (medium)
+    AutoMemContext scope(MC_NM_SYSTEM);  // src: GUESS (medium)
     return BSPathing_CheckLineOfSight_bae60((*(void**)&BSPathing_pInstance), p1, p2, a4, a5);
 }
 }
@@ -785,15 +765,6 @@ extern "C" void BSPathBuilder_dtor_04600(void* obj);  // 141204600
 // 141204600
 namespace {
 
-struct TagScope_1411b9360 {
-    unsigned old;
-    explicit TagScope_1411b9360(unsigned v) {
-        old = tls_memContext;
-        tls_memContext = v;
-    }
-    ~TagScope_1411b9360() { tls_memContext = old; }
-};
-
 struct Helper {
     char d[48];
     Helper(__int64 a2, __int64 a3) { BSPathBuilder_ctor_04570(this, a2, a3); }
@@ -936,16 +907,6 @@ extern "C" void ProcessRefsInSphere(void* a1, const void* a2, float a3, void* a4
 extern "C" bool sub_1411c6fd0(char* a, char* b, char* c, char* d);
 namespace {
 
-struct TagScope_1411b9af0 {
-    unsigned old;
-    __forceinline TagScope_1411b9af0(unsigned tag) : old(tls_memContext) {
-        tls_memContext = tag;
-    }
-    __forceinline ~TagScope_1411b9af0() {
-        tls_memContext = old;
-    }
-};
-
 struct OutEdgeInfo {
     uint64_t f00;
     uint16_t f08;
@@ -1007,17 +968,6 @@ extern "C" void* BSPathingLocation_ctor_b65c0(void* self);  // 1411b65c0
 // 1411b6ab0
 namespace {
 
-struct TagScope_1411b9f00 {
-    unsigned old;
-    __forceinline TagScope_1411b9f00(unsigned tag) {
-        old = tls_memContext;
-        tls_memContext = tag;
-    }
-    __forceinline ~TagScope_1411b9f00() {
-        tls_memContext = old;
-    }
-};
-
 struct TempPoint {
     float x;
     float y;
@@ -1039,18 +989,6 @@ __forceinline float Sqrt32(float v) {
 // Opaque_1411bae00_ctx: an object the code only passes on; src: SHAPE (class not known)
 struct Opaque_1411bae00_ctx;
 // 1411bae60
-namespace {
-struct TagScope_1411bae00 {
-    unsigned old;
-    __forceinline TagScope_1411bae00() {
-        old = tls_memContext;
-        tls_memContext = 0x4B;
-    }
-    __forceinline ~TagScope_1411bae00() {
-        tls_memContext = old;
-    }
-};
-}
 struct BSNavmesh;
 namespace {
 // Struct_1411bae60_outSrc: the part of an object this function uses; src: SHAPE (a view, class not known)
@@ -1069,11 +1007,6 @@ extern "C" bool CombatNavmeshSearchT_RaycastAcrossNavmeshes(void* rec, void* arr
 extern "C" void* BSNavmesh_QNavmeshInfo(BSNavmesh* p);  // 1411deea0
 extern "C" char* BSPathingLocation_ctor_b6900(void* tmp, void* src, void* name, unsigned short id);  // 1411b6900
 namespace {
-struct TagScope_1411bae60 {
-    unsigned saved;
-    TagScope_1411bae60() : saved(tls_memContext) { tls_memContext = 0x4b; }
-    ~TagScope_1411bae60() { tls_memContext = saved; }
-};
 
 struct Record {  // read by CombatNavmeshSearchT::RaycastAcrossNavmeshes
     void* handle;                       // 00
@@ -1179,9 +1112,9 @@ struct Request;
 extern "C" BSPathingRequest* BSPathingRequest_ctor(BSPathingRequest* self);  // 1411cb830
 namespace {
 struct TagScope_1411be3c0 {
-    int* p;  // src: GUESS (high)
-    int old;  // src: GUESS (high)
-    explicit TagScope_1411be3c0(int* q) : p(q), old(*q) { *q = 0x4e; }
+    unsigned* p;  // src: GUESS (high)
+    unsigned old;  // src: GUESS (high)
+    explicit TagScope_1411be3c0(unsigned* q) : p(q), old(*q) { *q = 0x4e; }
     ~TagScope_1411be3c0() { *p = old; }
 };
 }
@@ -1506,7 +1439,7 @@ BSPathing* BSPathing::DeletingDtor(unsigned int flags /* src: GUESS (medium) */)
 // sub_1411b90f0  name: BSPathing::BuildPath  // src: FO4_PDB (order: between 1411b8f70 and 1411b92d0; position, no other candidate close, callees or strings agree, 1 direct neighbour paired; FO4 size 308, here 472)
 bool BSPathing::BuildPath(Struct_1408dc9d0* movie /* src: GUESS (medium) */, long** req /* src: GUESS (medium) */) {
     SKD_FN(1411b90f0);
-    TagScope tag(0x4e);  // src: GUESS (low) -- RAII alloc-tag scope for the whole dispatch
+    AutoMemContext tag(MC_NM_PATH);  // src: GUESS (low) -- RAII alloc-tag scope for the whole dispatch
     bool ok = false;  // src: GUESS (medium) -- success flag returned to the caller
     if (!movie->ptr || !*req) return ok;
     int type = ((PathingRequest*)movie->ptr)->GetType();  // src: GUESS (high) -- movie type id from vfunc +8
@@ -1551,7 +1484,7 @@ bool BSPathing::CheckLineOfSightRadius(float* ptA /* src: GUESS (medium) */, flo
     Opaque_1411bb220_filter1* filter1 /* src: GUESS (low) */ = (Opaque_1411bb220_filter1*)filter1__p;
     Opaque_1411bb220_filter2* filter2 /* src: GUESS (low) */ = (Opaque_1411bb220_filter2*)filter2__p;
     (void)((void*)self);
-    TagScope_1411bb220 outerScope;  // src: GUESS (medium)
+    AutoMemContext outerScope(MC_NM_SYSTEM);  // src: GUESS (medium)
     bool result = false;  // src: GUESS (medium)
 
     if (CheckLine(ptA, ptB, filter0, filter1)) {
@@ -1626,12 +1559,9 @@ bool BSPathing::ComputeLineOfSightMapForLocation(Struct_1411bb8d0* target__p, St
     SKD_FN(1411bb8d0);
     Struct_1411bb8d0* target /* src: GUESS (high) */ = target__p;
     (void)((void*)((Pathing*)this));
-    unsigned* tag = &tls_memContext;
-    unsigned savedTag = *tag;
-    *tag = 0x4e;
+    AutoMemContext tag(MC_NM_PATH);
     bool result;
     if (!((Struct_1411bb8d0_a0*)(*areaRef))->navmeshCount || !BSPathingLocation_ResolveNavMeshInfo_b70b0((char*)target)) {
-        *tag = savedTag;
         return false;
     }
     char* targetMesh = 0;
@@ -1823,7 +1753,6 @@ bool BSPathing::ComputeLineOfSightMapForLocation(Struct_1411bb8d0* target__p, St
         result = true;
     }
     if (targetMesh) Release(targetMesh);
-    *tag = savedTag;
     return result;
 }
 
@@ -2180,7 +2109,7 @@ BSPathing* BSPathing::Construct_1411b9070() {
 unsigned int BSPathing::UpdateSolutionMoveToLow(s64 aspRequest /* name src: FO4_PDB */, s64 aspSolution /* name src: FO4_PDB */) {
     SKD_FN(1411b9360);
     __int64 a1 = (__int64)this;
-    TagScope_1411b9360 tag(0x4E);
+    AutoMemContext tag(MC_NM_PATH);
     Helper h(aspRequest, aspSolution);
     return BSPathBuilder_UpdatePathMoveToLow(&h);
 }
@@ -2335,7 +2264,7 @@ bool BSPathing::FindClosestOpenEdge(float* position /* src: GUESS (medium) */, f
     Pathing* self = (Pathing*)this;
     OutEdgeInfo* edgeOut = (OutEdgeInfo*)a4__p;
     (void)((void*)self);
-    TagScope_1411b9af0 tag(0x4B);
+    AutoMemContext tag(MC_NM_SYSTEM);
     FindClosestOpenEdgeFunctor functor(position, searchRange);
     ProcessRefsInSphere((void*)&sub_1411c6fd0, position, searchRange, &functor);
     bool found = (functor.radius * functor.radius) > functor.bestDistSq;
@@ -2357,7 +2286,7 @@ bool BSPathing::FindClosestOpenEdge(float* position /* src: GUESS (medium) */, f
 float BSPathing::ComputeApproxPathLengthFromInfoSearchResults(const float* startPt, const float* endPt, Struct_14036d610* path) {
     SKD_FN(1411b9f00);
     (void)((void*)this);
-    TagScope_1411b9f00 tagGuard(0x4B);
+    AutoMemContext tagGuard(MC_NM_SYSTEM);
 
     float totalDist = 0.0f;
     float curX = startPt[0];
@@ -2417,7 +2346,7 @@ __int64 BSPathing::CheckLineOfSight(float* vec /* src: GUESS (low) */, void* ctx
     SKD_FN(1411bae00);
     Pathing* self /* src: GUESS (low) */ = (Pathing*)this;
     Opaque_1411bae00_ctx* ctx /* src: GUESS (low) */ = (Opaque_1411bae00_ctx*)ctx__p;
-    TagScope_1411bae00 s;
+    AutoMemContext s(MC_NM_SYSTEM);
     return ((__int64 (*)(Pathing*, float*, void*, void*, __int64))BSPathing_CheckLineOfSight_bae60)(self, vec, ctx, out, flags);
 }
 
@@ -2429,7 +2358,7 @@ __int64 BSPathing::CheckLineOfSight(float* vec /* src: GUESS (low) */, void* ctx
 unsigned int BSPathing::CheckLineOfSight_1411bae60(float* key /* src: GUESS (medium) */, void* context /* src: GUESS (medium) */, Struct_1411b6f20* outItem /* src: GUESS (medium) */, void* queryCtx__p) {
     SKD_FN(1411bae60);
     Opaque_1411bae60_ctxRef* queryCtx /* src: GUESS (medium) */ = (Opaque_1411bae60_ctxRef*)queryCtx__p;
-    TagScope_1411bae60 tagScope;  // src: GUESS (high)
+    AutoMemContext tagScope(MC_NM_SYSTEM);  // src: GUESS (high)
     bool found = false;  // src: GUESS (high)
     if (outItem) BSPathingLocation_assign(outItem, key);
     if (((bool (*)(void* key))BSPathingLocation_ResolveNavMeshInfo_b70b0)(key)) {
@@ -2518,9 +2447,7 @@ unsigned char BSPathing::CheckLineOfSight_1411bb0d0(void* queryData__p, void* qu
     Opaque_1411bb0d0_extraArg* extraArg /* src: GUESS (low) */ = (Opaque_1411bb0d0_extraArg*)extraArg__p;  // src: GUESS (confidence: low) (read off the code: outBuf -> Struct_1411b6f20)
     void** handleSlots[2];  // src: GUESS (medium) (slot 0 receives object, slot 1 holds -2 sentinel)
     handleSlots[1] = (void**)(long long)-2;
-    int* tlsFlag = (int*)(((char**)__readgsqword(0x58))[g_tls_index] + 0x768);  // src: GUESS (low) (TLS-indexed flag)
-    int savedFlag = *tlsFlag;  // src: GUESS (medium) (value restored at exit)
-    *tlsFlag = 0x4B;
+    AutoMemContext tag(MC_NM_SYSTEM);
     unsigned char result;  // src: GUESS (medium) (return value)
     {
         Scratch scratch;  // src: GUESS (low)
@@ -2538,7 +2465,6 @@ unsigned char BSPathing::CheckLineOfSight_1411bb0d0(void* queryData__p, void* qu
                 ((PolymorphicObject*)heldObj)->DeletingDtor(1);
         }
     }
-    *tlsFlag = savedFlag;
     return result;
 }
 
@@ -2599,7 +2525,7 @@ char BSPathing::MakeSimpleRequestFromPath(void* request__p, volatile long** slot
     Pathing* ctx /* src: GUESS (low) */ = (Pathing*)this;
     Struct_1411be3c0_request* request /* src: GUESS (medium) */ = (Struct_1411be3c0_request*)request__p;
     // Tag the per-thread slot while the swap runs; TagScope_1411be3c0 restores it on exit.
-    int* tagSlot = (int*)(((char**)__readgsqword(0x58))[g_tls_index] + 0x768);  // src: GUESS (medium)
+    unsigned* tagSlot = &tls_memContext;  // src: GUESS (medium)
     TagScope_1411be3c0 tagGuard(tagSlot);  // src: GUESS (low)
     char success = 0;  // src: GUESS (high)
     if (request->solution && request->solution->unk80 > 1u) {

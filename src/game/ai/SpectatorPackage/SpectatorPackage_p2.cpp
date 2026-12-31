@@ -1,6 +1,7 @@
 // SpectatorPackage: the methods of the class, one per function of the original (docs/code-layout.md).
 // Layout: types/SpectatorPackage.h
 // Part 2: methods whose helper headers / declarations cannot share a translation unit with SpectatorPackage.cpp.
+#include "mem_context.h"
 #include "types/TESForm.h"
 #include "types/NiNode.h"
 #include "tls_block.h"  // ModuleTlsBlock: typing view of the module TLS block
@@ -262,22 +263,11 @@ struct Struct_1407c1aa0_dst {
 };
 static_assert(sizeof(Struct_1407c1aa0_dst) == 0x28, "Struct_1407c1aa0_dst layout");
 }
-extern "C" __declspec(thread) unsigned tls_memContext;
 extern "C" char* BSTArrayBase_ctor(char* a);  // 140ce0970
 extern "C" char* BSTArrayHeapAllocator_ctor(char* a);  // 140ce0cb0
 extern "C" bool BSTArrayHeapAllocator_Allocate(void** arr, unsigned want, int elemSize);  // 140ce0cd0
 extern "C" bool BSTArrayHeapAllocator_Reallocate(void** arr, unsigned want, unsigned front, unsigned gap, unsigned tail, unsigned elemSz);  // 140ce0d50
 namespace {
-
-struct TagScope {
-    unsigned old;
-    __forceinline TagScope(unsigned tag) : old(tls_memContext) {
-        tls_memContext = tag;
-    }
-    __forceinline ~TagScope() {
-        tls_memContext = old;
-    }
-};
 
 struct BasePart {
     Struct_1407c1aa0_data_el* data;
@@ -602,7 +592,7 @@ have: {
 // sub_1407c1aa0: allocates a 0x20-byte BSTArray<0x24-byte elem> (tag 0x73) and populates it from 0x40-byte entries at [rcx+0x100].
 void* SpectatorPackage::CreateAvoidNodeArray() {
     SKD_FN(1407c1aa0);
-    TagScope tag(0x73);
+    AutoMemContext tag(MC_AI_PROCESS);
     TargetArray* arr = new TargetArray();
 
     int count = this->threatInfoList.size;

@@ -1,6 +1,7 @@
 // name: hkOrientHingedBodyAction::clone  // src: HAVOK_SDK (vtable slot 0x7 of hkOrientHingedBodyAction, declared by hkpAction: hkpAction* clone(void* newEntities, void* newPhantoms))
 // locals: src: GUESS (confidence: medium) (named from their use)
 // Conditionally allocates and initializes a 0x80-byte hkOrientHingedBodyAction under a TLS tag scope.
+#include "mem_context.h"
 #include "types/hkOrientHingedBodyAction.h"
 #include "types/hkMemoryAllocator.h"
 #include <windows.h>
@@ -61,8 +62,7 @@ struct TagScope {
 }
 
 extern "C" void* sub_1410ee460(hkOrientHingedBodyAction* self /* src: GUESS (medium) */, Struct_1410ee460_a2* object /* src: GUESS (low) */, Struct_1410ee460_a3* flagRec /* src: GUESS (medium) */) {
-    char* tls = ((char**)__readgsqword(0x58))[g_tls_index];
-    TagScope g((unsigned*)(tls + 0x768));
+    TagScope g(&tls_memContext);
     Struct_1410ee460_v8* result = 0;
     if (object->entityCount != 2 || flagRec->unk08) {
         result = 0;

@@ -1,5 +1,6 @@
 // name: ReadBitArrayFromStream  // src: GUESS (confidence: medium) (reads a 4-byte size, allocates a BitArray, reads its words from the stream, wraps it in a Holder)
 // sub_14051d2a0: reads a bit array from a stream under a lock and wraps it in a holder object
+#include "mem_context.h"
 #include "types/MemoryManager.h"
 #include <intrin.h>
 #include <stdint.h>
@@ -26,7 +27,6 @@ struct Struct_14051d2a0_outHolder {
 static_assert(sizeof(Struct_14051d2a0_outHolder) == 0x8, "Struct_14051d2a0_outHolder layout");
 }
 
-extern "C" __declspec(thread) unsigned tls_memContext;
 
 extern "C" char* sub_14051ce40(void* a, void* b);
 extern "C" void operator_delete_sized(void* p, unsigned long long size) noexcept;  // 1415a743c
@@ -40,18 +40,6 @@ static __forceinline void* MMAlloc(size_t size /* src: GUESS (low) */) {
 static __forceinline void MMFree(void* p /* src: GUESS (low) */) noexcept {
     MemoryManager::Instance().Deallocate(p, false);
 }
-
-struct TagScope {
-    unsigned* slot;
-    unsigned old;
-    __forceinline TagScope(unsigned tag /* src: GUESS (medium) */) : slot(&tls_memContext) {
-        old = *slot;
-        *slot = tag;
-    }
-    __forceinline ~TagScope() {
-        *slot = old;
-    }
-};
 
 struct BitArray {
     uint32_t* allocPtr;
@@ -112,7 +100,7 @@ extern "C" void sub_14051d2a0(Struct_14051d2a0_outHolder* streamPtr /* src: GUES
                               Struct_14051d2a0_outHolder* outHolder /* src: GUESS (medium) */) {
     (void)unusedArg2;
     (void)unusedArg3;
-    TagScope tag(0x6C);  // src: GUESS (low)
+    AutoMemContext tag(MC_GAME_TERRAIN);  // src: GUESS (low)
 
     Struct_14051d2a0_stream* stream = (Struct_14051d2a0_stream*)streamPtr->holder;  // src: GUESS (medium)
     _m_prefetchw(&stream->flags);

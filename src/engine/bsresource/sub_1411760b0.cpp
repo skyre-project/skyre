@@ -4,6 +4,7 @@
 // sub_1411768e0 when missing), claims the entry with a CAS to state 0xA, recycles the old payload slot,
 // builds the payload (vcalls on the provider, MM-allocated block, TLS alloc tag 0x47), publishes it at a3+0x28 and
 // moves the state on (0x30000000 / 0x38000000). Returns 1 only when no provider could be created.
+#include "mem_context.h"
 #include "types/Struct_1411760b0.h"
 #include "types/BSResource__Stream.h"
 #include "polymorphic_object.h"
@@ -34,7 +35,6 @@ static_assert(sizeof(Struct_1411760b0_mgr) == 0x770, "Struct_1411760b0_mgr layou
 // Opaque_1411760b0_src: an object the code only passes on; src: SHAPE (class not known)
 struct Opaque_1411760b0_src;
 
-extern "C" __declspec(thread) unsigned tls_memContext;
 
 extern "C" void sub_1411768e0(void* a1, void* cacheSlot, long long path, long long cfg, unsigned** out);
 extern "C" void* ScaleformFile_GetDefaultFile();  // 141177190
@@ -151,40 +151,39 @@ extern "C" unsigned long long sub_1411760b0(Struct_1411760b0_mgr* mgr /* src: GU
         unsigned* resourceStream = provider;
         if (!flag)
             ((VCall)((const BSResource__Stream_vtbl*)(VT(resourceStream)))->DoGetName)(resourceStream, &resourceName);  // class: GUESS (confidence: medium) (read, not recorded)
-        unsigned* tlsTag = &tls_memContext;  // src: GUESS (medium)
-        unsigned savedTag = *tlsTag;  // src: GUESS (medium)
-        *tlsTag = 0x47;
-        unsigned* buffer = (unsigned*)ScaleformFile_GetDefaultFile();
-        do {
-            long long cur = (long)resourceStream[4];
-            if (cur == _InterlockedCompareExchange((volatile long*)&resourceStream[4], cur | 8, cur))
-                break;
-        } while (true);
-        unsigned* streamHandle = provider;
-        if (!((long long (*)(void*))((const BSResource__Stream_vtbl*)(VT(streamHandle)))->DoOpen)(streamHandle)) {  // class: GUESS (confidence: medium) (read, not recorded)
-            long long bytesRead = 0;
-            unsigned dataSize = streamHandle[2];
-            unsigned* blk = (unsigned*)MemoryManager::Instance().Allocate((unsigned long long)dataSize + 0x10, 0, 0);
-            buffer = blk;
-            if (blk) {
-                *blk = dataSize;
-                BSFixedString_ctor_b1040(blk + 2, src);
-            }
-            unsigned* dataBytes = buffer + 4;
-            if (!*buffer)
-                dataBytes = 0;
-            if (!(resourceStream[4] & 1))
-                ((VCall)((const BSResource__Stream_vtbl*)(VT(streamHandle)))->DoRead)(streamHandle, dataBytes, (unsigned long long)dataSize, &bytesRead);  // class: GUESS (confidence: medium) (read, not recorded)
+        {
+            AutoMemContext tag(MC_UI_FILE);
+            unsigned* buffer = (unsigned*)ScaleformFile_GetDefaultFile();
             do {
-                long cur = resourceStream[4];
-                if (cur == _InterlockedCompareExchange((volatile long*)&resourceStream[4], cur & 0xFFFFFFF1, cur))
+                long long cur = (long)resourceStream[4];
+                if (cur == _InterlockedCompareExchange((volatile long*)&resourceStream[4], cur | 8, cur))
                     break;
             } while (true);
-            ((VCall)((const BSResource__Stream_vtbl*)(VT(provider)))->DoClose)(provider, dataBytes);  // class: GUESS (confidence: medium) (read, not recorded)
-            *buffer = bytesRead;
+            unsigned* streamHandle = provider;
+            if (!((long long (*)(void*))((const BSResource__Stream_vtbl*)(VT(streamHandle)))->DoOpen)(streamHandle)) {  // class: GUESS (confidence: medium) (read, not recorded)
+                long long bytesRead = 0;
+                unsigned dataSize = streamHandle[2];
+                unsigned* blk = (unsigned*)MemoryManager::Instance().Allocate((unsigned long long)dataSize + 0x10, 0, 0);
+                buffer = blk;
+                if (blk) {
+                    *blk = dataSize;
+                    BSFixedString_ctor_b1040(blk + 2, src);
+                }
+                unsigned* dataBytes = buffer + 4;
+                if (!*buffer)
+                    dataBytes = 0;
+                if (!(resourceStream[4] & 1))
+                    ((VCall)((const BSResource__Stream_vtbl*)(VT(streamHandle)))->DoRead)(streamHandle, dataBytes, (unsigned long long)dataSize, &bytesRead);  // class: GUESS (confidence: medium) (read, not recorded)
+                do {
+                    long cur = resourceStream[4];
+                    if (cur == _InterlockedCompareExchange((volatile long*)&resourceStream[4], cur & 0xFFFFFFF1, cur))
+                        break;
+                } while (true);
+                ((VCall)((const BSResource__Stream_vtbl*)(VT(provider)))->DoClose)(provider, dataBytes);  // class: GUESS (confidence: medium) (read, not recorded)
+                *buffer = bytesRead;
+            }
+            entry->loadedFile = buffer;
         }
-        entry->loadedFile = buffer;
-        *tlsTag = savedTag;
         unsigned resultBits = 0x38000000;
         if (((stateBits - 0x10000000) & 0xEFFFFFFF) != 0)
             resultBits = 0x30000000;

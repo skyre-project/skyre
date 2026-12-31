@@ -1,5 +1,6 @@
 // BSScript__ObjectTypeInfo: the methods of the class, one per function of the original (docs/code-layout.md).
 // Layout: types/BSScript__ObjectTypeInfo.h
+#include "mem_context.h"
 #include "array_element.h"
 #include "types/BSScript__ObjectTypeInfo.h"
 #include "types/BSScript__IFunction.h"
@@ -189,20 +190,6 @@ struct Node {
 };
 }
 extern "C" bool BSScript_ObjectTypeInfo_GetNameForVariable(BSScript__ObjectTypeInfo* node /* src: GUESS (medium) */, char** out /* src: GUESS (low) */, unsigned int index /* src: GUESS (medium) */);  // 141492e00
-namespace {
-struct TagScope_141492e00 {
-    unsigned* ptr;
-    unsigned old;
-    __forceinline TagScope_141492e00(unsigned tag) {
-        ptr = &tls_memContext;
-        old = *ptr;
-        *ptr = tag;
-    }
-    __forceinline ~TagScope_141492e00() {
-        *ptr = old;
-    }
-};
-}
 // sub_141492ef0: walks a chain of table nodes (alloc tag 0x16 scope), first emitting the 16-byte (ptr,0)
 // records of every node via sub_141495590, then copying each 24-byte record's value (sub_141491b00) into
 // the output Variant array at index [record.u32].
@@ -407,8 +394,8 @@ static_assert(sizeof(Struct_141492230_handle) == 0x8, "Struct_141492230_handle l
 // collected into a refcounted list that is stored back at a1+0x30 for the caller; otherwise the block is dropped.
 unsigned long long BSScript__ObjectTypeInfo::ReleaseData(char keepLive /* src: GUESS (medium) */) {
     SKD_FN(141493250);
-    TagScope tag(0x17);
-    unsigned old = tag.old;
+    AutoMemContext tag(MC_VM_TYPES);
+    unsigned old = tag.iOldMemContext;
     unsigned flags = this->linkedValid;  // src: GUESS (medium) packed count word
     if (((flags & 3) - 2) > 1) {
         if (!keepLive) {
@@ -762,7 +749,7 @@ unsigned int BSScript__ObjectTypeInfo::GetVariableCount() {
 bool BSScript__ObjectTypeInfo::GetNameForVariable(char** out /* src: GUESS (low) */, unsigned int index /* src: GUESS (medium) */) {
     SKD_FN(141492e00);
     BSScript__ObjectTypeInfo* node /* src: GUESS (medium) */ = (BSScript__ObjectTypeInfo*)this;
-    TagScope_141492e00 scope(0x14);  // src: GUESS (low) (RAII tag restore for the duration of the lookup)
+    AutoMemContext scope(MC_VM_SYSTEM);  // src: GUESS (low) (RAII tag restore for the duration of the lookup)
 
     BSScript__ObjectTypeInfo* parentNode = (BSScript__ObjectTypeInfo*)(*(unsigned long long*)&node->parentTypeInfo);  // src: GUESS (medium)
     unsigned int baseCount = 0;  // src: GUESS (medium)
@@ -800,8 +787,7 @@ bool BSScript__ObjectTypeInfo::GetNameForVariable(char** out /* src: GUESS (low)
 long long BSScript__ObjectTypeInfo::ConstructObjectMemberVars(unsigned long long* outArray /* src: GUESS (medium) */) {
     SKD_FN(141492ef0);
     BSScript__ObjectTypeInfo* table /* src: GUESS (medium) */ = this;
-    unsigned saved = tls_memContext;  // src: GUESS (medium)
-    tls_memContext = 0x16;
+    AutoMemContext tag(MC_VM_OBJECT);
     Struct_141492ef0_node* node = (Struct_141492ef0_node*)table;  // src: GUESS (medium)
     unsigned long long* out = outArray;  // src: GUESS (medium)
     unsigned long long* outCursor = outArray;  // src: GUESS (medium)
@@ -839,7 +825,6 @@ long long BSScript__ObjectTypeInfo::ConstructObjectMemberVars(unsigned long long
         }
         node = (Struct_141492ef0_node*)node->next;
     } while (node);
-    tls_memContext = saved;
     return result;
 }
 

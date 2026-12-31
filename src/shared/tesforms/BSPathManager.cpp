@@ -1,5 +1,6 @@
 // BSPathManager: the methods of the class, one per function of the original (docs/code-layout.md).
 // Layout: types/BSPathManager.h
+#include "mem_context.h"
 #include "types/BSPathManager.h"
 #include "types/Struct_1411f30e0.h"
 #include "types/Struct_1408dc9d0.h"
@@ -51,7 +52,6 @@ struct Struct_1411f30e0_sa {
 static_assert(sizeof(Struct_1411f30e0_sa) == 0x20, "Struct_1411f30e0_sa layout");
 }
 struct IAllocatorFunctor;
-extern "C" __declspec(thread) unsigned tls_memContext;
 extern "C" char DAT_1420d4038;
 extern "C" char DAT_1420d4020;
 extern "C" char* DAT_143350a00;
@@ -68,12 +68,6 @@ extern "C" bool PathManagerImpl_BuildPath(void* self, char** src, char** dst);
 extern "C" void operator_delete_sized(void* p, unsigned long long size);
 // 1415a743c
 namespace {
-struct TagScope {
-    unsigned* slot;
-    unsigned old;
-    __forceinline TagScope(unsigned tag) : slot(&tls_memContext), old(*slot) { *slot = tag; }
-    __forceinline ~TagScope() { *slot = old; }
-};
 
 struct SpinLock {
     volatile unsigned owner;
@@ -161,31 +155,15 @@ struct Elem {
 struct Opaque_140659a50_arg;
 extern "C" void PathManagerImpl_Update(void* self, void* pool) throw(...);
 // 1411f59b0
-namespace {
-struct TagScope_1411f3950 {
-    unsigned old;  // src: GUESS (medium) (saved previous tag value)
-    TagScope_1411f3950(unsigned tag /* src: GUESS (medium) */) : old(tls_memContext) { tls_memContext = tag; }
-    ~TagScope_1411f3950() { tls_memContext = old; }
-};
-}
 extern "C" void PathManagerImpl_RequestPause(void* p);
 extern "C" __int64 PathManagerImpl_CancelCurrentPathsAndPause(__int64 a) throw(...);
 // module TLS +0x768: the allocation-tag word
-namespace {
-struct TagScope_1411f3c60 {
-    unsigned* slot;  // src: GUESS (medium)
-    unsigned old;  // src: GUESS (medium)
-    explicit TagScope_1411f3c60(unsigned tag /* src: GUESS (medium) */) : slot(&tls_memContext), old(*slot) { *slot = tag; }
-    ~TagScope_1411f3c60() { *slot = old; }
-};
-}
-
 // sub_1411f30e0  name: BSPathManager::BuildPath  // src: LE_MAP (?BuildPath@BSPathManager@@QAE_NABV?$BSTSmartPointer@VBSPathingRequest@@UBSTSmartPointerIntrusiveRefCount@@@@ABV?$BSTSmartPointer@VBSActorPathingMessageQueue@@UBSTSmartPointerIntrusiveRefCount@@@@_N@Z, matched within its source file (tools: small pool), confidence: high: second source: the FO4 pair found the same way)
 // sub_1411f30e0 -- Papyrus VM: queue a type-checked value assignment (alloc-tag scope 0x4e).
 bool BSPathManager::BuildPath(Struct_1408dc9d0* src /* src: GUESS (medium) */, Struct_1411f30e0* dst /* src: GUESS (medium) */, bool immediate /* src: GUESS (medium) */) {
     SKD_FN(1411f30e0);
     Struct_1411f2e50* self /* src: GUESS (medium) */ = (Struct_1411f2e50*)this;
-    TagScope tag(0x4e);  // src: GUESS (low)
+    AutoMemContext tag(MC_NM_PATH);  // src: GUESS (low)
     bool r;  // src: GUESS (medium)
     if (bDisableUnloadedPaths_Pathfinding) {
         TypePtr a(*(TypeInfo**)BSPathingLocation_GetCell((char*)((Struct_1411f30e0_unk00*)src->ptr)->startLocation));  // src: GUESS (low)
@@ -228,7 +206,7 @@ void BSPathManager::Update(void* pool__p) {
     SKD_FN(1411f3950);
     Struct_1411f2e50* objRef /* src: GUESS (low) */ = (Struct_1411f2e50*)this;
     Opaque_140659a50_arg* pool /* src: GUESS (low) */ = (Opaque_140659a50_arg*)pool__p;
-    TagScope_1411f3950 g(0x4E);  // src: GUESS (low) (RAII guard that restores the tag on exit)
+    AutoMemContext g(MC_NM_PATH);  // src: GUESS (low) (RAII guard that restores the tag on exit)
     PathManagerImpl_Update(objRef->impl, pool);
 }
 
@@ -237,20 +215,8 @@ void BSPathManager::Update(void* pool__p) {
 void BSPathManager::RequestPause() {
     SKD_FN(1411f39b0);
     Struct_1411f2e50* holder /* src: GUESS (low) */ = (Struct_1411f2e50*)this;
-    unsigned* allocTagSlot = &tls_memContext;  // src: GUESS (medium)
-    unsigned savedTag = *allocTagSlot;  // src: GUESS (high)
-    *allocTagSlot = 0x4E;
+    AutoMemContext tag(MC_NM_PATH);
     PathManagerImpl_RequestPause(holder->impl);
-    *allocTagSlot = savedTag;
-}
-
-namespace {
-// sets the thread's allocation tag for a scope
-struct AllocTagScope1411f3c60 {
-    unsigned int previous;
-    explicit AllocTagScope1411f3c60(unsigned int tag) : previous(tls_memContext) { tls_memContext = tag; }
-    ~AllocTagScope1411f3c60() { tls_memContext = previous; }
-};
 }
 
 // sub_1411f3c60  name: BSPathManager::CancelCurrentPathsAndPause  // src: FO4_PDB (?CancelCurrentPathsAndPause@BSPathManager@@QEAAXXZ, matched within its source file (tools: small pool), confidence: medium: score 14.1, gap 3.3)
@@ -258,6 +224,6 @@ struct AllocTagScope1411f3c60 {
 // body: MUDCRAB (unmapped/support/Owner11f3c60_11f3c60.cpp)
 void BSPathManager::CancelCurrentPathsAndPause() {
     SKD_FN(1411f3c60);
-    AllocTagScope1411f3c60 tag(0x4E);
+    AutoMemContext tag(MC_NM_PATH);
     PathManagerImpl_CancelCurrentPathsAndPause((__int64)(unsigned long long)((Struct_1411f2e50*)this)->impl);
 }

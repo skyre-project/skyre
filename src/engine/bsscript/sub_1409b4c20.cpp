@@ -1,7 +1,8 @@
 // name: BSScript::Internal::VirtualMachine::SetLockedNamePair  // src: GUESS (confidence: low) (spin-locks self+0xd8, allocates a refcounted 0x18 pair of two name strings, swaps it into a slot and)
 // Lock-guarded TLS-tagged update: allocates a 0x18-byte refcounted pair, swaps it into the target slot, releases the old one.
+#include "mem_context.h"
+#include "mem_context.h"
 #include "types/_nested.h"
-#include "tls_block.h"  // ModuleTlsBlock: typing view of the module TLS block
 #include "types/MemoryManager.h"
 #include <windows.h>
 #include <intrin.h>
@@ -70,10 +71,9 @@ struct LockRelease {
 }
 
 extern "C" unsigned sub_1409b4c20(clib::SkyrimScript__FragmentSystem* self /* src: GUESS (medium) */, unsigned key /* src: GUESS (low) */, void* const* nameA /* src: GUESS (low) */, void* const* nameB /* src: GUESS (low) */) {
-    ModuleTlsBlock* threadLocal = (ModuleTlsBlock*)((char**)__readgsqword(0x58))[g_tls_index];  // per-thread storage block (src: GUESS (low))
-    unsigned* tlsCounter = &threadLocal->memContext;  // 0x18 is written here while the lock is held (src: GUESS (low))
+    unsigned* tlsCounter = &tls_memContext;  // 0x18 is written here while the lock is held (src: GUESS (low))
     unsigned savedCounter = *tlsCounter;  // restored on exit (src: GUESS (low))
-    *tlsCounter = 0x18;
+    *tlsCounter = MC_VM_BINDING;
     char* lock = (char*)&self->unk0D8;  // spin lock embedded in the object (src: GUESS (medium))
     BSRecursiveLock_Lock(lock, 0);
     {

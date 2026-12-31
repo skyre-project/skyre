@@ -1,6 +1,8 @@
 // name: bhkConstraintManager::Clone  // src: LE_MAP (matched by reading the code, confidence: high: clones constraint data through the Cinfo of its type; LE map: ClonehkpConstraintData, NiCloningProcess)
 // locals: src: GUESS (confidence: medium) (named from their use)
 // Sets TLS tag word to 0x32 around a vtable-driven object call sequence; returns the created object's field.
+#include "mem_context.h"
+#include "mem_context.h"
 #include <windows.h>
 #include <intrin.h>
 #include "global_names.h"  // global names
@@ -19,23 +21,10 @@ extern "C" char* bhkConstraintManager_GetInfo(unsigned int v);  // 1410cf960
 extern "C" void hkConstraintCinfo_SetData(char* a, char* b);  // 141091250
 extern "C" void hkReferencedObject_AddReference(char* obj);  // 140aa26b0
 
-namespace {
-struct TagScope {
-    int* p;
-    int old;
-    TagScope() {
-        p = (int*)(*((char**)__readgsqword(0x58) + g_tls_index) + 0x768);
-        old = *p;
-        *p = 0x32;
-    }
-    ~TagScope() { *p = old; }
-};
-}
-
 extern "C" long long sub_1410cf530(char* newChild /* src: GUESS (medium) */, char* a2) {
     long long unk08 = 0;
     {
-        TagScope tag;
+        AutoMemContext tag(MC_HAVOK_CONSTRAINT);
         unsigned int constraintType = (*(unsigned int (**)(char*))(*(char**)newChild + 0x58))(newChild);
         Struct_1410cf530_v8* ofType = (Struct_1410cf530_v8*)bhkConstraintManager_GetInfo(constraintType);
         if (ofType) {

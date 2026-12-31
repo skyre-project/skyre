@@ -95,7 +95,7 @@ struct ExtraDetach {
 // whose dword equals *key, via sub_140ce0980 (shift down), and decrement the count.
 void ExtraDataList::RemoveFollower(int* key /* src: GUESS (medium) */) {
     SKD_FN(140162d80);
-    TagScope tag(0x61);  // src: GUESS (medium)
+    AutoMemContext tag(MC_GAME_EXTRADATA);  // src: GUESS (medium)
     ListLock lk((char*)&this->_lock);  // src: GUESS (medium) list lock lives at +0x18 of the list
     Struct_140162d80_extraEntry* extraEntry = (Struct_140162d80_extraEntry*)BaseExtraList_GetExtraByType(this, 0x1d);  // src: GUESS (medium)
     if (extraEntry != 0) {
@@ -125,7 +125,7 @@ void ExtraDataList::RemoveFollower(int* key /* src: GUESS (medium) */) {
 // sub_140163840 -- set (or create) extra type 0x49 (ExtraHotkey, byte value at +0x10) under tag 0x61 and the list lock.
 void ExtraDataList::SetHotkey(char val /* src: GUESS (medium) */) {
     SKD_FN(140163840);
-    TagScope tag(0x61);  // src: GUESS (medium)
+    AutoMemContext tag(MC_GAME_EXTRADATA);  // src: GUESS (medium)
     ListLock lk((char*)&this->_lock);  // src: GUESS (medium)
     ExtraHotkey* hotkeyExtra = (ExtraHotkey*)BaseExtraList_GetExtraByType(this, 0x49);  // src: GUESS (medium) existing ExtraHotkey
     if (hotkeyExtra == 0) {
@@ -141,7 +141,7 @@ void ExtraDataList::SetHotkey(char val /* src: GUESS (medium) */) {
 // list lock; a null value removes the extra.
 void ExtraDataList::SetLocationRefType(BGSKeyword* val /* src: GUESS (medium) */) {
     SKD_FN(140166d20);
-    TagScope tag(0x61);  // src: GUESS (low)
+    AutoMemContext tag(MC_GAME_EXTRADATA);  // src: GUESS (low)
     ListLock lk((char*)&this->_lock);  // src: GUESS (low)
     if (val == nullptr) {
         BaseExtraList_RemoveExtraByType(this, 0x8b);
@@ -194,7 +194,7 @@ int* ExtraDataList::GetPackageExtraTarget(int* out /* src: GUESS (high) */) {
 void ExtraDataList::SetDetachTime(int val /* src: GUESS (medium) new dword value; 0 removes the extra */) {
     SKD_FN(140169820);
     BaseExtraList* self = (BaseExtraList*)this;
-    TagScope tag(0x61);
+    AutoMemContext tag(MC_GAME_EXTRADATA);
     ListLock lk((char*)&((ExtraDataList*)self)->_lock);
     if (val == 0) {
         self->RemoveExtraByType(10);

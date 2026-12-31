@@ -1,5 +1,6 @@
 // Sets TLS tag word to 0x35, releases a1->[0x10]->[0x30]->[0x10] refcounted object, restores tag, returns old tag.
 // name: bhkConvexTranslateShape::ReleaseHeldRef  // src: GUESS (confidence: low) (releases refcounted object via release slot)
+#include "mem_context.h"
 #include <windows.h>
 #include <intrin.h>
 #include "types/bhkConvexTranslateShape.h"
@@ -21,9 +22,7 @@ extern "C" unsigned int DAT_14369a278;
 
 namespace {
 __forceinline unsigned int* TagSlot() {
-    char* tls = (char*)__readgsqword(0x58);  // src: GUESS (medium)
-    char* base = *(char**)(tls + (unsigned long long)g_tls_index * 8);  // src: GUESS (medium)
-    return (unsigned int*)(base + 0x768);
+    return &tls_memContext;
 }
 
 struct TagScope {

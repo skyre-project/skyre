@@ -5,7 +5,7 @@
 #include "types/TESForm.h"
 #include "mem_tag_ref20_spin_guards.h"
 extern "C" TESForm* sub_1401c20f0(unsigned char idx /* src: GUESS (medium) */) throw(...) {
-    TagScope t(0x65);  // src: GUESS (low) (allocation tag scope for the factory lookup)
+    AutoMemContext t(MC_GAME_FORMS);  // src: GUESS (low) (allocation tag scope for the factory lookup)
     TESForm* result = 0;  // src: GUESS (high)
     IFormFactory* factory = IFormFactory::GetFormFactory(idx);  // src: GUESS (medium)
     // vslot 1 (offset 8) of the factory object yields the result

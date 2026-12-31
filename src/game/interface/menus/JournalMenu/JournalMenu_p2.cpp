@@ -1,6 +1,7 @@
 // JournalMenu: the methods of the class, one per function of the original (docs/code-layout.md).
 // Layout: types/JournalMenu.h
 // Part 2: methods whose helper headers / declarations cannot share a translation unit with JournalMenu.cpp.
+#include "mem_context.h"
 #include "types/UI3DSceneManager.h"
 #include "types/MenuControls.h"
 #include "types/GMemoryHeap.h"
@@ -304,18 +305,6 @@ extern "C" BSScaleformManager* DAT_14369b060;
 extern "C" char DAT_141989e40[];
 extern "C" char DAT_141989d70[];
 extern "C" char DAT_1418ef390[];
-extern "C" __declspec(thread) unsigned tls_memContext;
-namespace {
-struct TagScope {
-    unsigned old;
-    TagScope() {
-        old = tls_memContext;
-        tls_memContext = 0x46;
-    }
-    ~TagScope() { tls_memContext = old; }
-};
-}
-
 // sub_1409ad350  name: JournalMenu::~JournalMenu  // src: COMMONLIB (vtable slot 0x0: ~JournalMenu() override)
 // JournalMenu ctor (sub_1409ad350): installs vtables, inits sub-objects, optional free on a2&1.
 void* JournalMenu::DeletingDtor(unsigned int flags /* src: GUESS (medium) */) {
@@ -524,7 +513,7 @@ BSEventNotifyControl JournalMenu::ProcessEvent_1409ad160(BSSystemEvent* event /*
 // static
 __int64 JournalMenu::Create() {
     SKD_FN(1409ad5a0);
-    TagScope tag;
+    AutoMemContext tag(MC_UI_SYSTEM);
 
     // allocation via the global allocator vtable slot 0x50 (size 0xE8)
     JournalMenu* journalMenu = (JournalMenu*)((void* (*)(void*, unsigned, int))(*(GMemoryHeap**)&GMemory_pGlobalHeap)->vtbl->Alloc_A)((*(GMemoryHeap**)&GMemory_pGlobalHeap), 0xE8, 0);  // src: GUESS (high) constructed JournalMenu

@@ -1,5 +1,6 @@
 // bhkWorld: the methods of the class, one per function of the original (docs/code-layout.md).
 // Layout: types/bhkWorld.h
+#include "mem_context.h"
 #include "types/bhkWorld.h"
 #include "types/hkpWorld.h"
 #include "types/ahkpWorld.h"
@@ -88,16 +89,7 @@ extern "C" void bhkWorld_RemoveBatchedEntities(bhkWorld* self);  // 14104e210
 extern "C" void bhkWorld_RemoveBatchedConstraints(bhkWorld* a);  // 14104e8e0
 extern "C" void TaskSlots_Teardown(bhkWorld* a);  // 14104e760
 extern "C" void hkReferencedObject_RemoveReference(void* o);  // 140aa2770
-extern "C" __declspec(thread) unsigned tls_memContext;
 namespace {
-struct TagScope {
-    unsigned old;
-    explicit TagScope(unsigned v) {
-        old = tls_memContext;
-        tls_memContext = v;
-    }
-    ~TagScope() { tls_memContext = old; }
-};
 struct Guard {
     void* lk;
     explicit Guard(char* o) : lk(nullptr) {
@@ -117,14 +109,6 @@ struct Guard {
 extern "C" void hkpWorld_removeEntityBatch(hkpWorld* w, void* arr, int n);  // 140b55500
 extern "C" unsigned DAT_1420d1760;
 namespace {
-struct TagScope_14104e3f0 {
-    unsigned old;
-    TagScope_14104e3f0(unsigned v) {
-        old = tls_memContext;
-        tls_memContext = v;
-    }
-    ~TagScope_14104e3f0() { tls_memContext = old; }
-};
 struct LockGuard {
     char* w;
     int one;
@@ -171,7 +155,7 @@ void* bhkWorld::ReleasePendingObjects(bool full /* src: GUESS (high) */) {
     ::bhkWorld_RemoveBatchedConstraints(this);
     TaskSlots_Teardown(this);
     {
-        TagScope tag(0x34);  // src: GUESS (medium) alloc tag scope for the teardown
+        AutoMemContext tag(MC_HAVOK_PHANTOM);  // src: GUESS (medium) alloc tag scope for the teardown
         if (this->pendingRemovePhantoms.size > 0) {
             // vtbl slot 0x138 = GetWorld1 (slot 027), slot 0x140 = GetWorld2 (slot 028)
             hkpWorld* world1 = this->GetWorld1();  // src: GUESS (medium)
@@ -202,7 +186,7 @@ void* bhkWorld::ReleasePendingObjects(bool full /* src: GUESS (high) */) {
 // sub_14104e3f0 -- compacts/releases the world's pending-object array (cap 3000) under alloc-tag 0x33.
 void bhkWorld::RemoveBatchedEntitiesPartial() {
     SKD_FN(14104e3f0);
-    TagScope_14104e3f0 tag(0x33);
+    AutoMemContext tag(MC_HAVOK_RIGIDBODY);
     int count = this->pendingRemoveEntityCount;  // src: GUESS (medium) pending object count
     if (count) {
         // clamp the pending count to the 3000-entry cap

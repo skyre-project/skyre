@@ -1,6 +1,7 @@
 // AIProcess: the methods of the class, one per function of the original (docs/code-layout.md).
 // Layout: types/AIProcess.h
 // Part 7: methods whose helper headers / declarations cannot share a translation unit with AIProcess.cpp.
+#include "mem_context.h"
 #include "types/IAnimationSetCallbackFunctor.h"
 #include "types/InventoryChanges.h"
 #include "polymorphic_object.h"
@@ -128,7 +129,6 @@ struct TargetObj;
 struct BGSLoadGameBuffer;
 struct AIProcess;
 struct Actor;
-extern "C" __declspec(thread) unsigned tls_memContext;
 extern "C" char DAT_1418058c0[];
 extern "C" char DAT_1418058f8[];
 extern "C" char DAT_1419215a0[];
@@ -247,101 +247,101 @@ void AIProcess::LoadGame(Actor* actor /* src: GUESS (medium) */, BGSLoadGameBuff
     SKD_FN(1406f9370);
     BGSLoadFormBuffer* formBuffer = (BGSLoadFormBuffer*)loadBuffer;
 
-    unsigned oldTag0 = tls_memContext;
-    tls_memContext = 0x72;
+    {
+        AutoMemContext tag(MC_AI_LOW);
 
-    loadBuffer->LoadDataEndian(&this->hourLastProcessed, 4u);
-    loadBuffer->LoadDataEndian(&this->dateLastProcessed, 4u);
+        loadBuffer->LoadDataEndian(&this->hourLastProcessed, 4u);
+        loadBuffer->LoadDataEndian(&this->dateLastProcessed, 4u);
 
-    char has50 = 0;
-    loadBuffer->LoadDataEndian(&has50, 1u);
-    if (has50) {
-        char* cacheBlock = (char*)this->cachedValues;
-        if (!cacheBlock) {
-            void* mem = MMAlloc(0x60);
-            cacheBlock = mem ? (char*)CachedValues_ctor(mem) : nullptr;
-            *(char**)&this->cachedValues = cacheBlock;
-        }
-        CachedValues_LoadGame(cacheBlock, loadBuffer);
-    }
-
-    ActorPackage_LoadGame((char*)&this->currentPackage, loadBuffer);
-    loadBuffer->LoadDataEndian(&this->lowProcessFlags, 1u);
-    loadBuffer->LoadDataEndian(&this->essentialDownTimer, 4u);
-    if (!(fEssentialDeathTime >= this->essentialDownTimer))  // comiss + jae: NaN clears too
-        *(uint32_t*)&this->essentialDownTimer = 0;
-
-    int itemFormId = 0;
-    loadBuffer->ReadTag3(&itemFormId);
-    this->itemBeingUsed = RTDynamicCast_a97da(TESForm_GetFormByNumericID(itemFormId), 0, desc_1420db9f8, desc_1420dba80, 0);
-
-    loadBuffer->LoadDataEndian(&this->numberItemsActivate, 4u);
-    loadBuffer->LoadDataEndian(&this->deathTime, 4u);
-    loadBuffer->LoadDataEndian(&this->trackedDamage, 4u);
-    loadBuffer->LoadDataEndian(&this->skippedTimeStampForPathing, 1u);
-    loadBuffer->LoadDataEndian(&this->formListNumb, 2u);
-    AITimer_LoadGame((float*)&this->combatDelayTimer, loadBuffer);
-
-    int formListId = 0;
-    loadBuffer->ReadTag3(&formListId);
-    *(void**)&this->targetFormList = RTDynamicCast_a97da(TESForm_GetFormByNumericID(formListId), 0, desc_1420db9f8, desc_1420dc358, 0);
-
-    unsigned count1 = loadBuffer->ReadVarCount();
-    if (count1) {
-        size_t n = count1;
-        do {
-            int refId = 0;
-            loadBuffer->ReadTag3(&refId);
-            Opaque_1406f9370_refObj* refObj = (Opaque_1406f9370_refObj*)RTDynamicCast_a97da(TESForm_GetFormByNumericID(refId), 0, desc_1420db9f8, desc_1420de278, 0);
-            if (refObj) {
-                if (this->genericLocations.item) {
-                    void** node = (void**)MMAlloc(0x10);
-                    if (node) {
-                        node[0] = this->genericLocations.item;
-                        node[1] = nullptr;
-                    } else {
-                        node = nullptr;
-                    }
-                    node[1] = this->genericLocations.next;
-                    *(void***)&this->genericLocations.next = node;
-                }
-                *(void**)&this->genericLocations.item = refObj;
+        char has50 = 0;
+        loadBuffer->LoadDataEndian(&has50, 1u);
+        if (has50) {
+            char* cacheBlock = (char*)this->cachedValues;
+            if (!cacheBlock) {
+                void* mem = MMAlloc(0x60);
+                cacheBlock = mem ? (char*)CachedValues_ctor(mem) : nullptr;
+                *(char**)&this->cachedValues = cacheBlock;
             }
-            --n;
-        } while (n);
+            CachedValues_LoadGame(cacheBlock, loadBuffer);
+        }
+
+        ActorPackage_LoadGame((char*)&this->currentPackage, loadBuffer);
+        loadBuffer->LoadDataEndian(&this->lowProcessFlags, 1u);
+        loadBuffer->LoadDataEndian(&this->essentialDownTimer, 4u);
+        if (!(fEssentialDeathTime >= this->essentialDownTimer))  // comiss + jae: NaN clears too
+            *(uint32_t*)&this->essentialDownTimer = 0;
+
+        int itemFormId = 0;
+        loadBuffer->ReadTag3(&itemFormId);
+        this->itemBeingUsed = RTDynamicCast_a97da(TESForm_GetFormByNumericID(itemFormId), 0, desc_1420db9f8, desc_1420dba80, 0);
+
+        loadBuffer->LoadDataEndian(&this->numberItemsActivate, 4u);
+        loadBuffer->LoadDataEndian(&this->deathTime, 4u);
+        loadBuffer->LoadDataEndian(&this->trackedDamage, 4u);
+        loadBuffer->LoadDataEndian(&this->skippedTimeStampForPathing, 1u);
+        loadBuffer->LoadDataEndian(&this->formListNumb, 2u);
+        AITimer_LoadGame((float*)&this->combatDelayTimer, loadBuffer);
+
+        int formListId = 0;
+        loadBuffer->ReadTag3(&formListId);
+        *(void**)&this->targetFormList = RTDynamicCast_a97da(TESForm_GetFormByNumericID(formListId), 0, desc_1420db9f8, desc_1420dc358, 0);
+
+        unsigned count1 = loadBuffer->ReadVarCount();
+        if (count1) {
+            size_t n = count1;
+            do {
+                int refId = 0;
+                loadBuffer->ReadTag3(&refId);
+                Opaque_1406f9370_refObj* refObj = (Opaque_1406f9370_refObj*)RTDynamicCast_a97da(TESForm_GetFormByNumericID(refId), 0, desc_1420db9f8, desc_1420de278, 0);
+                if (refObj) {
+                    if (this->genericLocations.item) {
+                        void** node = (void**)MMAlloc(0x10);
+                        if (node) {
+                            node[0] = this->genericLocations.item;
+                            node[1] = nullptr;
+                        } else {
+                            node = nullptr;
+                        }
+                        node[1] = this->genericLocations.next;
+                        *(void***)&this->genericLocations.next = node;
+                    }
+                    *(void**)&this->genericLocations.item = refObj;
+                }
+                --n;
+            } while (n);
+        }
+
+        unsigned equipCount = 0;
+        if (this->equippedForms.data) {
+            BSTArrayHeapAllocator_Deallocate((void**)&this->equippedForms);
+            this->equippedForms.size = 0;
+        }
+        loadBuffer->LoadDataEndian(&equipCount, 4u);
+        for (unsigned i = 0; i < equipCount; ++i) {
+            int formIdA = 0;
+            loadBuffer->ReadTag3(&formIdA);
+            TESForm* formA = TESForm_GetFormByNumericID(formIdA);
+            int formIdB = 0;
+            loadBuffer->ReadTag3(&formIdB);
+            BGSEquipSlot* slotB = (BGSEquipSlot*)(RTDynamicCast_a97da(TESForm_GetFormByNumericID(formIdB), 0, desc_1420db9f8, desc_1420e93c8, 0));
+            AIProcess_SetEquippedItem((char*)this, formA, slotB);
+        }
+
+        int idF0 = 0;
+        loadBuffer->ReadTag3(&idF0);
+        this->equippedObjects[0] = TESForm_GetFormByNumericID(idF0);
+
+        int idF8 = 0;
+        loadBuffer->ReadTag3(&idF8);
+        this->equippedObjects[1] = TESForm_GetFormByNumericID(idF8);
+
+        loadBuffer->LoadDataEndian(&this->ignoringCombat, 1u);
+
+        int topicFormId = 0;
+        loadBuffer->ReadTag3(&topicFormId);
+        *(void**)&this->topicToSay = RTDynamicCast_a97da(TESForm_GetFormByNumericID(topicFormId), 0, desc_1420db9f8, desc_1420de338, 0);
+
     }
-
-    unsigned equipCount = 0;
-    if (this->equippedForms.data) {
-        BSTArrayHeapAllocator_Deallocate((void**)&this->equippedForms);
-        this->equippedForms.size = 0;
-    }
-    loadBuffer->LoadDataEndian(&equipCount, 4u);
-    for (unsigned i = 0; i < equipCount; ++i) {
-        int formIdA = 0;
-        loadBuffer->ReadTag3(&formIdA);
-        TESForm* formA = TESForm_GetFormByNumericID(formIdA);
-        int formIdB = 0;
-        loadBuffer->ReadTag3(&formIdB);
-        BGSEquipSlot* slotB = (BGSEquipSlot*)(RTDynamicCast_a97da(TESForm_GetFormByNumericID(formIdB), 0, desc_1420db9f8, desc_1420e93c8, 0));
-        AIProcess_SetEquippedItem((char*)this, formA, slotB);
-    }
-
-    int idF0 = 0;
-    loadBuffer->ReadTag3(&idF0);
-    this->equippedObjects[0] = TESForm_GetFormByNumericID(idF0);
-
-    int idF8 = 0;
-    loadBuffer->ReadTag3(&idF8);
-    this->equippedObjects[1] = TESForm_GetFormByNumericID(idF8);
-
-    loadBuffer->LoadDataEndian(&this->ignoringCombat, 1u);
-
-    int topicFormId = 0;
-    loadBuffer->ReadTag3(&topicFormId);
-    *(void**)&this->topicToSay = RTDynamicCast_a97da(TESForm_GetFormByNumericID(topicFormId), 0, desc_1420db9f8, desc_1420de338, 0);
-
-    tls_memContext = oldTag0;
 
     if (!this->middleLow)
         return;
@@ -350,8 +350,7 @@ void AIProcess::LoadGame(Actor* actor /* src: GUESS (medium) */, BGSLoadGameBuff
     if (!this->middleHigh)
         return;
 
-    unsigned oldTag1 = tls_memContext;
-    tls_memContext = 0x71;
+    AutoMemContext contextScope(MC_AI_MIDDLEHIGH);
 
     Actor* loadedActor = BGSLoadFormData_GetActor((char*)&formBuffer->formID);
 
@@ -577,8 +576,7 @@ void AIProcess::LoadGame(Actor* actor /* src: GUESS (medium) */, BGSLoadGameBuff
         loadBuffer->LoadDataEndian(&this->middleHigh->hasWaitedBeforeSitting, 1u);
 
     if (this->high) {
-        unsigned oldTag2 = tls_memContext;
-        tls_memContext = 0x70;
+        AutoMemContext tag(MC_AI_HIGH);
 
         Actor* loadedActor = BGSLoadFormData_GetActor((char*)&formBuffer->formID);
 
@@ -1305,11 +1303,9 @@ void AIProcess::LoadGame(Actor* actor /* src: GUESS (medium) */, BGSLoadGameBuff
             loadBuffer->LoadDataEndian(&this->high->procedureDoesEquip, 1u);
 
         BSFixedString_Release(&strMain);
-        tls_memContext = oldTag2;
     }
 
     if (GetBufVersion(loadBuffer) >= 0x3Eu)
         loadBuffer->LoadDataEndian(&this->middleHigh->inDeferredKill, 1u);
 
-    tls_memContext = oldTag1;
 }

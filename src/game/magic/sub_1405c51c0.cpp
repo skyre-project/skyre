@@ -1,5 +1,6 @@
 // name: CureDisease::Allocate  // src: COMMUNITY (CrashLogger; the code agrees: builds CureEffect; factory registers it at effect type 3)
 // sub_1405c51c0: TLS-tagged allocate + construct CureEffect-like object (0x98 bytes), returns it or null
+#include "mem_context.h"
 #include "tls_block.h"  // ModuleTlsBlock: typing view of the module TLS block
 #include "types/ActiveEffect.h"
 #include "types/CureEffect.h"
@@ -16,14 +17,8 @@ struct MemoryManager;
 extern "C" unsigned int DAT_14369a278;
 extern "C" char DAT_1418f6b88[];
 
-extern "C" __declspec(thread) unsigned tls_memContext;
 #include "game_heap_new.h"
 namespace {
-struct AllocTagScope {
-    unsigned old;
-    AllocTagScope(unsigned tag) : old(tls_memContext) { tls_memContext = tag; }
-    ~AllocTagScope() { tls_memContext = old; }
-};
 // the storage of a new CureEffect and how it is built
 struct NewCureEffect : GameHeapObject {
     NewCureEffect(TESObjectREFR* caster, MagicItem* spell, void* source) {
@@ -41,6 +36,6 @@ struct NewCureEffect : GameHeapObject {
 // body: MUDCRAB (unmapped/support/Owner5c51c0_5c51c0.cpp)
 extern "C" CureEffect* sub_1405c51c0(TESObjectREFR* initArg /* src: GUESS (low) */, MagicItem* ownerPtr /* src: GUESS (low) */, long long initArg2 /* src: GUESS (low) */) throw(...) {
     SKD_FN(1405c51c0);
-    AllocTagScope tag(0x5F);
+    AutoMemContext tag(MC_GAME_EFFECTS);
     return (CureEffect*)new NewCureEffect(initArg, ownerPtr, (void*)initArg2);
 }

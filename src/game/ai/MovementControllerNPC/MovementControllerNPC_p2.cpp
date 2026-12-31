@@ -1,6 +1,7 @@
 // MovementControllerNPC: the methods of the class, one per function of the original (docs/code-layout.md).
 // Layout: types/MovementControllerNPC.h
 // Part 2: methods whose helper headers / declarations cannot share a translation unit with MovementControllerNPC.cpp.
+#include "mem_context.h"
 #include "types/IMovementSetTweener.h"
 #include "types/IMovementSetTranslationControllerType.h"
 #include "types/IMovementSetGoal.h"
@@ -224,9 +225,7 @@ struct MovementControllerNPC_140794e70 : Base0, Base120, Base128, Base130, Base1
         Base140::vtbl = vtbl_14192f298;
         Base148::vtbl = vtbl_14192f2d0;
 
-        unsigned* tlsSlot = &tls_memContext;
-        unsigned oldTag = *tlsSlot;
-        *tlsSlot = 0x50;
+        AutoMemContext tag(MC_NM_MOVEMENT);
 
         {
             SpinLockGuard guard(lock1A0);
@@ -252,7 +251,6 @@ struct MovementControllerNPC_140794e70 : Base0, Base120, Base128, Base130, Base1
             ((IMovementSetTweener*)obj)->ClearTweenerData();  // class: GUESS (confidence: medium) (read, not recorded)
         }
 
-        *tlsSlot = oldTag;
     }
 };
 

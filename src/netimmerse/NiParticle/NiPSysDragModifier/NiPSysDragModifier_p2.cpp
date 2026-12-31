@@ -1,6 +1,7 @@
 // NiPSysDragModifier: the methods of the class, one per function of the original (docs/code-layout.md).
 // Layout: types/NiPSysDragModifier.h
 // Part 2: methods whose helper headers / declarations cannot share a translation unit with NiPSysDragModifier.cpp.
+#include "mem_context.h"
 #include "types/NiPSysModifier.h"
 #include "types/NiPSysDragModifier.h"
 #include "types/MemoryManager.h"
@@ -9,17 +10,7 @@
 #include "global_names.h"  // global names
 
 struct MemoryManager;
-extern "C" __declspec(thread) unsigned tls_memContext;
 // module TLS +0x768: the allocation-tag word
-namespace {
-struct TagScope {
-    unsigned* p;
-    unsigned old;
-    explicit TagScope(unsigned v) : p(&tls_memContext), old(*p) { *p = v; }
-    ~TagScope() { *p = old; }
-};
-}
-
 // sub_140fac7a0  name: NiPSysDragModifier::CopyMembers  // src: FO4_PDB (NiPSysDragModifier::CopyMembers, exact hash of the masked bytes, unique on both sides)
 unsigned int NiPSysDragModifier::CopyFrom(NiPSysDragModifier* pkDest /* name src: FO4_PDB */, void* kCloning /* name src: FO4_PDB */) {
     SKD_FN(140fac7a0);
@@ -40,7 +31,7 @@ unsigned int NiPSysDragModifier::CopyFrom(NiPSysDragModifier* pkDest /* name src
 // static
 NiPSysDragModifier* NiPSysDragModifier::Create() {
     SKD_FN(140fad250);
-    TagScope tag(0x42);  // src: GUESS (high)
+    AutoMemContext tag(MC_GB_PARTICLES);  // src: GUESS (high)
     NiPSysDragModifier* obj = static_cast<NiPSysDragModifier*>(MemoryManager::Instance().Allocate(0x50, 0, 0));  // src: GUESS (medium)
     if (obj)
         obj = obj->Construct_140fad1e0();  // src: GUESS (low)

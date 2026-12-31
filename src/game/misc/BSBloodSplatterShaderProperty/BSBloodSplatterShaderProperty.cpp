@@ -1,7 +1,8 @@
 // BSBloodSplatterShaderProperty: the methods of the class, one per function of the original (docs/code-layout.md).
 // Layout: types/BSBloodSplatterShaderProperty.h
+#include "mem_context.h"
+#include "mem_context.h"
 #include "types/MemoryManager.h"
-#include "tls_block.h"  // ModuleTlsBlock: typing view of the module TLS block
 #include "types/NiRefObject.h"
 #include "types/BSShaderProperty.h"
 #include "types/BSBloodSplatterShaderProperty.h"
@@ -20,14 +21,6 @@ extern "C" void NiPointer_InitNull(void* p);  // 14024da60
 extern "C" void NiPointer_Release_b29d0(void* p);  // 1401b29d0
 extern "C" unsigned DAT_14369a278;
 extern "C" char DAT_141b40fe8[];
-namespace {
-struct TagScope_14152d580 {
-    unsigned* p;
-    unsigned old;
-    __forceinline TagScope_14152d580(unsigned* q, unsigned v) : p(q), old(*q) { *q = v; }
-    __forceinline ~TagScope_14152d580() { *p = old; }
-};
-}
 extern "C" char vtbl_141b40fe8[];
 extern "C" void CRT_EHVectorDestructorIterator(void* ptr, size_t size, unsigned long long count, void (*dtor)(void*));  // 1415a7e5c
 extern "C" void BSShaderProperty_RenderPassArray_Clear(void* p);  // 1414e77f0
@@ -79,8 +72,7 @@ extern "C" void BSBloodSplatterShaderProperty_SetFadeSourceRecurse(Struct_14152d
 NiObject* BSBloodSplatterShaderProperty::CreateClone(NiCloningProcess* cloning__p /* src: GUESS (high) */) {
     SKD_FN(14152d580);
     NiCloningProcess* cloning = cloning__p;
-    ModuleTlsBlock* tlsBase = (ModuleTlsBlock*)((char**)__readgsqword(0x58))[g_tls_index];  // src: GUESS (medium)
-    TagScope_14152d580 tag((unsigned*)&tlsBase->memContext, 0x1E);  // src: GUESS (medium)
+    AutoMemContext tag(MC_RENDER_PROPERTY);  // src: GUESS (medium)
     BSBloodSplatterShaderProperty* clone = (BSBloodSplatterShaderProperty*)MemoryManager::Instance().Allocate(0xB0, 0, false);  // src: GUESS (medium)
     u64 remaining = 3;  // src: GUESS (medium)
     if (clone) {

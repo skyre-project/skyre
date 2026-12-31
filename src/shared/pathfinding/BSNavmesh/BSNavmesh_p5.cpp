@@ -1,6 +1,7 @@
 // BSNavmesh: the methods of the class, one per function of the original (docs/code-layout.md).
 // Layout: types/BSNavmesh.h
 // Part 5: methods whose helper headers / declarations cannot share a translation unit with BSNavmesh.cpp.
+#include "mem_context.h"
 #include "types/BSNavmesh.h"
 #include "polymorphic_object.h"
 #include <windows.h>
@@ -102,14 +103,6 @@ static_assert(sizeof(Struct_1411deeb0_self) == 0xE8, "Struct_1411deeb0_self layo
 extern "C" long long BSNavmeshGrid_Clear(void* self);  // 1411dd1f0
 // 1411dd1f0: BSNavmesh::ClearGrid
 namespace {
-struct TagScope_1411deeb0 {
-    unsigned* slot;
-    unsigned old;
-    TagScope_1411deeb0(unsigned v) : slot(&tls_memContext), old(*slot) { *slot = v; }
-    ~TagScope_1411deeb0() { *slot = old; }
-};
-}
-namespace {
 // Struct_1411df020_self: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
 struct Struct_1411df020_self {
     unsigned char _pad_0[0x10];
@@ -126,14 +119,6 @@ static_assert(sizeof(Struct_1411df020_self) == 0x40, "Struct_1411df020_self layo
 }
 extern "C" void BSTArrayBase_MoveItems(void* self, void* base, int dstIdx, int srcIdx, int count, int elemSize);  // 140ce0980
 // 140ce0980
-namespace {
-struct TagScope_1411df020 {
-    unsigned* slot;
-    unsigned old;
-    __forceinline TagScope_1411df020(unsigned tag) : slot(&tls_memContext), old(*slot) { *slot = tag; }
-    __forceinline ~TagScope_1411df020() { *slot = old; }
-};
-}
 namespace {
 // Struct_1411dfa20_entry: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_1411dfa20_entry {
@@ -534,12 +519,6 @@ struct Guard60 {
     ~Guard60() { sub_14124b240(this); }
 };
 
-struct TagScope_1411e5ef0 {
-    unsigned old;
-    explicit TagScope_1411e5ef0(unsigned v) : old(tls_memContext) { tls_memContext = v; }
-    ~TagScope_1411e5ef0() { tls_memContext = old; }
-};
-
 }
 extern "C" char DAT_1417e16e8[];
 namespace {
@@ -611,12 +590,6 @@ namespace {
 struct Functor {
     void* vt;
     void* data;
-};
-
-struct TagScope_1411df380 {
-    unsigned old;
-    explicit TagScope_1411df380(unsigned v) : old(tls_memContext) { tls_memContext = v; }
-    ~TagScope_1411df380() { tls_memContext = old; }
 };
 
 struct Val16 {
@@ -818,7 +791,7 @@ void* BSNavmesh::QNavmeshInfo() {
 void BSNavmesh::DoClearNavMesh() {
     SKD_FN(1411deeb0);
     Struct_1411deeb0_self* self /* src: GUESS (medium) */ = (Struct_1411deeb0_self*)this;
-    TagScope_1411deeb0 tag(0x4C);
+    AutoMemContext tag(MC_NM_DATA);
     if (self->vertices) {
         BSTArrayHeapAllocator_Deallocate(&self->vertices);
         self->vertexCount = 0;
@@ -874,7 +847,7 @@ void BSNavmesh::DoClearNavMesh() {
 // sub_1411df020: swap-remove navmesh vertex and remap triangle references
 void BSNavmesh::DeleteVertex(uint16_t removedIdx /* src: GUESS (medium) */) {
     SKD_FN(1411df020);
-    TagScope_1411df020 tag(0x4C);
+    AutoMemContext tag(MC_NM_DATA);
     int idx = removedIdx;  // src: GUESS (medium) index being removed
     int count = this->vertices.size;  // src: GUESS (medium) element count
     int moveCnt = count - idx - 1;  // src: GUESS (medium) elements after removed slot
@@ -1251,8 +1224,7 @@ void BSNavmesh::GetExtraEdgeInfoForTriangles(void* flaggedTris__p, void* outEdge
 // lies on the triangle (sub_1411e38d0 with the delta-z filter {FLT_MAX, 180}), or a cell edge crosses a triangle edge.
 void BSNavmesh::CreateGrid() {
     SKD_FN(1411e1040);
-    unsigned savedTag = tls_memContext;  // src: GUESS (medium) saved alloc tag
-    tls_memContext = 0x4c;
+    AutoMemContext tag(MC_NM_DATA);
     unsigned n = this->triangles.size;  // src: GUESS (medium) triangle count
     char* grid = (char*)&this->meshGrid;  // src: GUESS (high) grid at +0xa0
     ((long long (*)(char* grid))BSNavmeshGrid_Clear)(grid);
@@ -1387,7 +1359,6 @@ void BSNavmesh::CreateGrid() {
             }
         }
     }
-    tls_memContext = savedTag;
 }
 
 // sub_1411e22c0  name: BSNavmesh::GetBounds  // src: FO4_PDB (order: between 1411e0100 and 1411e2320; same size, bytes alike, no other candidate close, 2 direct neighbours paired; FO4 size 87, here 87)
@@ -1565,7 +1536,7 @@ unsigned char BSNavmesh::AddObstacle(void* ctxB__p, void* ctxC__p) {
     SKD_FN(1411e5ef0);
     Struct_1411e5ef0_ctxB* ctxB /* src: GUESS (low) */ = (Struct_1411e5ef0_ctxB*)ctxB__p;
     Opaque_1411e5ef0_ctxC* ctxC /* src: GUESS (low) */ = (Opaque_1411e5ef0_ctxC*)ctxC__p;
-    TagScope_1411e5ef0 t(0x4C);
+    AutoMemContext t(MC_NM_DATA);
     Guard60 g;
     unsigned char r = BSNavmeshObstacleManager_ApplyObstacle(&g, this, ctxB, ctxC);
     return r;
@@ -1577,8 +1548,7 @@ unsigned char BSNavmesh::AddObstacle(void* ctxB__p, void* ctxC__p) {
 // Returns the slot index (0xffffffff on failure).
 unsigned BSNavmesh::AddObstacleUndoData(BSNavmeshObstacleUndoData* refObj /* src: GUESS (medium) */) {
     SKD_FN(1411e6550);
-    unsigned saved = tls_memContext;  // src: GUESS (medium) previous TLS allocation tag, restored on exit
-    tls_memContext = 0x4c;
+    AutoMemContext tag(MC_NM_DATA);
     clib::BSTArray<void>* arr = (clib::BSTArray<void>*)&this->obstacles;  // src: GUESS (medium) array header at +0xd0 (data, cap, size)
     void* f[4];  // src: GUESS (low) allocator functor storage
     f[0] = BSTArrayAllocatorFunctor_BSTArrayHeapAllocator_vftable;
@@ -1589,7 +1559,6 @@ unsigned BSNavmesh::AddObstacleUndoData(BSNavmeshObstacleUndoData* refObj /* src
         if (refObj)
             _InterlockedIncrement((volatile long*)&refObj->_refCount);  // take a reference on success
     }
-    tls_memContext = saved;
     return idx;
 }
 
@@ -1771,7 +1740,7 @@ void BSNavmesh::GetTriangleBounds(float* outMin /* src: GUESS (medium) */, float
 __int64 BSNavmesh::AddEntry(void* value__p) {
     SKD_FN(1411df380);
     Val16* value /* src: GUESS (medium) */ = (Val16*)value__p;
-    TagScope_1411df380 tag(0x4C);
+    AutoMemContext tag(MC_NM_DATA);
     Functor f;
     f.vt = BSTArrayAllocatorFunctor_BSTArrayHeapAllocator_vftable;
     f.data = &this->triangles.data;

@@ -1,5 +1,6 @@
 // NiPSysGrowFadeModifier: the methods of the class, one per function of the original (docs/code-layout.md).
 // Layout: types/NiPSysGrowFadeModifier.h
+#include "mem_context.h"
 #include "types/NiBinaryStream.h"
 #include "types/NiPSysModifier.h"
 #include "types/NiPSysGrowFadeModifier.h"
@@ -53,21 +54,10 @@ extern "C" void operator_delete_sized();  // 1415a743c
 struct MemoryManager;
 struct NiPSysModifier;
 struct Opaque_140fb1420_a2;
-extern "C" __declspec(thread) unsigned tls_memContext;
 extern "C" char vtbl_141a64dc8[];
 extern "C" NiPSysModifier* NiPSysModifier_ctor_a12b0(NiPSysModifier* self);
 // 140fa12b0
 namespace {
-
-struct TagScope {
-    unsigned old;
-    __forceinline TagScope(unsigned tag) : old(tls_memContext) {
-        tls_memContext = tag;
-    }
-    __forceinline ~TagScope() {
-        tls_memContext = old;
-    }
-};
 
 struct NiPSysGrowFadeModifier_140fb1420 {
     void* vftable;
@@ -276,7 +266,7 @@ void* NiPSysGrowFadeModifier::CreateClone_140fb1420(void* a2__p) {
     SKD_FN(140fb1420);
     NiPSysGrowFadeModifier_140fb1420* self = (NiPSysGrowFadeModifier_140fb1420*)this;
     Opaque_140fb1420_a2* cloneContext = (Opaque_140fb1420_a2*)a2__p;
-    TagScope scope(0x42);
+    AutoMemContext scope(MC_GB_PARTICLES);
     NiPSysGrowFadeModifier_140fb1420* clone = new NiPSysGrowFadeModifier_140fb1420();
     ((NiPSysModifier*)self)->CopyMembers((NiPSysModifier*)clone, cloneContext);
     clone->f30 = self->f30;

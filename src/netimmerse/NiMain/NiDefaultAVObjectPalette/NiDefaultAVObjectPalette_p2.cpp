@@ -1,6 +1,7 @@
 // NiDefaultAVObjectPalette: the methods of the class, one per function of the original (docs/code-layout.md).
 // Layout: types/NiDefaultAVObjectPalette.h
 // Part 2: methods whose helper headers / declarations cannot share a translation unit with NiDefaultAVObjectPalette.cpp.
+#include "mem_context.h"
 #include "types/NiCloningProcess.h"
 #include "types/NiAVObjectPalette.h"
 #include "types/_nested.h"
@@ -172,18 +173,7 @@ extern "C" void sub_140f00810(void* self);
 extern "C" void NiRefObject_dtor_009b0(void* self);
 extern "C" char vtbl_141a4ab00[];
 extern "C" char DAT_1420cf08c[];
-extern "C" __declspec(thread) unsigned tls_memContext;
 namespace {
-
-struct TagScope {
-    unsigned old;
-    __forceinline TagScope(unsigned tag) : old(tls_memContext) {
-        tls_memContext = tag;
-    }
-    __forceinline ~TagScope() {
-        tls_memContext = old;
-    }
-};
 
 struct NiAVObjectPaletteBase {
     void* vftable;
@@ -269,17 +259,6 @@ struct NiDefaultAVObjectPalette_140efff80 : NiAVObjectPaletteBase {
 }
 // 140edcbc0
 namespace {
-
-struct TagScope_140f00380 {
-    unsigned* slot;
-    unsigned old;
-    __forceinline TagScope_140f00380(unsigned tag) : slot(&tls_memContext), old(*slot) {
-        *slot = tag;
-    }
-    __forceinline ~TagScope_140f00380() {
-        *slot = old;
-    }
-};
 
 struct BaseObj {
     void* vftable;
@@ -677,7 +656,7 @@ char NiDefaultAVObjectPalette::Insert(unsigned long long* key__p /* src: GUESS (
 // static
 void* NiDefaultAVObjectPalette::CreateObject() {
     SKD_FN(140efff80);
-    TagScope tag(0x3D);
+    AutoMemContext tag(MC_GB_SYSTEM);
     return new NiDefaultAVObjectPalette_140efff80();
 }
 
@@ -686,7 +665,7 @@ void* NiDefaultAVObjectPalette::CreateObject() {
 // static
 void* NiDefaultAVObjectPalette::CreateObject_140f00380() {
     SKD_FN(140f00380);
-    TagScope_140f00380 scope(0x3D);
+    AutoMemContext scope(MC_GB_SYSTEM);
     return new NiDefaultAVObjectPalette_140f00380();
 }
 

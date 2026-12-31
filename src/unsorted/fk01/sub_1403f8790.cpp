@@ -1,5 +1,6 @@
 // name: bhkCartTether::Init  // src: LE_MAP (?Init@bhkCartTether@@IAEXPAVNiAVObject@@0@Z, matched by call graph: the one unmatched caller of a matched callee)
 // sub_1403f8790: initializes horse-cart hitch physics (tilt prevent action, harness bones, hitch sphere rigid body)
+#include "mem_context.h"
 #include "types/bhkRigidBodyCinfo.h"
 #include "types/bhkRigidBody.h"
 #include "types/hkMemoryAllocator.h"
@@ -102,7 +103,6 @@ struct Obj;
 struct RefObj;
 }  // namespace
 
-extern "C" __declspec(thread) unsigned tls_memContext;
 extern "C" __declspec(thread) int _Init_thread_epoch;
 
 extern "C" unsigned int DAT_14325a844;
@@ -180,21 +180,9 @@ extern "C" void BSFixedString_Release_On_4da80();  // 14174da80
 extern "C" void BSFixedString_Release_On_4da90();  // 14174da90
 extern "C" void BSFixedString_Release_On_4daa0();  // 14174daa0
 
-namespace {
-struct TagScope {
-    unsigned old;
-    __forceinline TagScope(unsigned tag) : old(tls_memContext) {
-        tls_memContext = tag;
-    }
-    __forceinline ~TagScope() {
-        tls_memContext = old;
-    }
-};
-}  // namespace
-
 // locals: src: GUESS (confidence: medium) (named from their use)
 extern "C" void sub_1403f8790(bhkCartTether* cartLink /* src: GUESS (medium) */, Obj* mountNode /* src: GUESS (medium) */, Obj* cartNode /* src: GUESS (medium) */) {
-    TagScope tagGuard(0x32);
+    AutoMemContext tagGuard(MC_HAVOK_CONSTRAINT);
 
     if (!mountNode || !cartNode)
         return;

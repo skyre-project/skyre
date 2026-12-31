@@ -1,6 +1,7 @@
 // BSAnimationGraphManager: the methods of the class, one per function of the original (docs/code-layout.md).
 // Layout: types/BSAnimationGraphManager.h
 // Part 4: methods whose helper headers / declarations cannot share a translation unit with BSAnimationGraphManager.cpp.
+#include "mem_context.h"
 #include "types/BSAnimationGraphManager.h"
 #include <intrin.h>
 #include "skd_ints.h"
@@ -20,12 +21,6 @@ extern "C" void hkbFootIkDriver_setDisabled(long long, unsigned char);  // 140ad
 extern "C" long long DAT_14326fb50;
 extern "C" unsigned long _tls_index;
 namespace {
-extern "C" __declspec(thread) unsigned tls_memContext;
-struct TagScope {
-    unsigned old;  // src: GUESS (medium) -- previous allocation tag, restored on exit
-    TagScope(unsigned v /* src: GUESS (medium) */) : old(tls_memContext) { tls_memContext = v; }
-    ~TagScope() { tls_memContext = old; }
-};
 struct LockGuard {
     volatile int* p;  // src: GUESS (medium) -- lock word pointer taken from the lock object
     LockGuard(void* lk /* src: GUESS (medium) */) { BSAutoLock_BSSpinLock_ctor(&p, lk); }
@@ -54,7 +49,7 @@ struct LockGuard {
 void BSAnimationGraphManager::ForEachAnimationGraph(void* args__p) {
     SKD_FN(140765350);
     Struct_140765350_args* args /* src: GUESS (medium) */ = (Struct_140765350_args*)args__p;
-    TagScope ts(0x3a);  // src: GUESS (low) -- allocation tag scope for the body
+    AutoMemContext ts(MC_HAVOK_BEHAVIOR);  // src: GUESS (low) -- allocation tag scope for the body
     LockGuard lg(&this->updateLock);  // src: GUESS (medium) -- lock taken for the whole scan
     int keepGoing = 1;  // src: GUESS (medium) -- loop flag, cleared once a match is handled
     for (unsigned i = 0; i < this->graphs.size; ++i) {  // src: GUESS (medium) -- element index

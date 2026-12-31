@@ -1,5 +1,7 @@
 // NiBooleanExtraData: the methods of the class, one per function of the original (docs/code-layout.md).
 // Layout: types/NiBooleanExtraData.h
+#include "mem_context.h"
+#include "mem_context.h"
 #include "types/MemoryManager.h"
 #include "types/NiExtraData.h"
 #include "types/NiBooleanExtraData.h"
@@ -10,7 +12,6 @@
 #include <stdint.h>
 #include "types/NiCloningProcess.h"
 #include <stddef.h>
-#include "tls_block.h"  // ModuleTlsBlock: typing view of the module TLS block
 #include "global_names.h"  // global names
 struct MemoryManager;
 struct NiCloningProcess;
@@ -18,7 +19,6 @@ struct NiExtraData;
 extern "C" NiExtraData* NiExtraData_ctor_f9a70(NiExtraData* self) throw(...);  // 140ef9a70
 extern "C" void NiExtraData_CopyMembers(NiExtraData* src, NiExtraData* dst, NiCloningProcess* kCloning);  // 140ef9840
 extern "C" char vtbl_141a4ce38[];
-extern "C" __declspec(thread) unsigned tls_memContext;
 extern "C" void operator_delete_sized(void*, unsigned long long);  // 1415a743c
 extern "C" void* NiRTTI_ctor(void* rtti, const char* name, void* parent);
 extern "C" char DAT_14331da78[];
@@ -26,14 +26,6 @@ extern "C" char DAT_14331d7a0[];
 extern "C" char str_141a4b610[];
 // 140ef9a70
 namespace {
-struct TagScope {
-    unsigned old;
-    TagScope(unsigned v) {
-        old = tls_memContext;
-        tls_memContext = v;
-    }
-    ~TagScope() { tls_memContext = old; }
-};
 struct Obj {
     void* vt;
     char base[0x10];
@@ -52,21 +44,11 @@ struct Obj {
 }
 extern "C" unsigned int DAT_14369a278;
 extern "C" char DAT_141a4ce38[];
-namespace {
-struct TagScope_140f10040 {
-    unsigned* slot;
-    unsigned old;
-    TagScope_140f10040(unsigned* s, unsigned v) : slot(s), old(*s) { *s = v; }
-    ~TagScope_140f10040() { *slot = old; }
-};
-}
-
 // sub_140f0fd60  name: NiBooleanExtraData::CreateClone  // src: COMMONLIB (vtable slot 0x17: NiObject* CreateClone(NiCloningProcess& a_cloning) override)
 // sub_140f0fd60: NiBooleanExtraData clone factory: under alloc tag 0x3e allocate 0x20 bytes, construct, copy base state from src via its clone helper, copy the member.
 NiObject* NiBooleanExtraData::CreateClone(void* cloning /* src: GUESS (medium) */) {
     SKD_FN(140f0fd60);
-    unsigned oldTag = tls_memContext;  // this: GUESS (medium) saved allocation tag
-    tls_memContext = 0x3e;
+    AutoMemContext tag(MC_GB_EXTRADATA);
     char* clone = (char*)MemoryManager::Instance().Allocate(0x20, 0, false);  // this: GUESS (high) new object being built
     if (clone) {
         NiExtraData_ctor_f9a70((NiExtraData*)clone);  // this: GUESS (low)
@@ -77,7 +59,6 @@ NiObject* NiBooleanExtraData::CreateClone(void* cloning /* src: GUESS (medium) *
     }
     NiExtraData_CopyMembers(this, (NiExtraData*)clone, (NiCloningProcess*)cloning);  // this: GUESS (low)
     *(char*)&((NiBooleanExtraData*)clone)->data = this->data;
-    tls_memContext = oldTag;
     return (NiObject*)(clone);  // this: GUESS (low)
 }
 
@@ -148,7 +129,7 @@ void* NiBooleanExtraData::InitRTTI() {
 // static
 void* NiBooleanExtraData::Create() {
     SKD_FN(140f0ff80);
-    TagScope t(0x3e);
+    AutoMemContext t(MC_GB_EXTRADATA);
     return new Obj;
 }
 
@@ -157,8 +138,7 @@ void* NiBooleanExtraData::Create() {
 // static
 NiBooleanExtraData* NiBooleanExtraData::CreateInstance() {
     SKD_FN(140f10040);
-    ModuleTlsBlock* tlsBase = (ModuleTlsBlock*)((char**)__readgsqword(0x58))[g_tls_index];  // src: GUESS (medium) (per-thread TLS block base)
-    TagScope_140f10040 tag((unsigned*)&tlsBase->memContext, 0x3E);  // temporarily tag the thread slot while allocating
+    AutoMemContext tag(MC_GB_EXTRADATA);  // temporarily tag the thread slot while allocating
     char* extraData = (char*)MemoryManager::Instance().Allocate(0x20, 0, 0);  // src: GUESS (medium) (allocated NiBooleanExtraData)
     if (extraData) {
         NiExtraData_ctor_f9a70((NiExtraData*)extraData);  // base NiExtraData ctor

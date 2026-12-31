@@ -1,5 +1,7 @@
 // name: MemoryManager::DeallocateTagged  // src: GUESS (confidence: medium) (sets a per-thread tag word to 0xC, lazy-inits the allocator, calls Deallocate, restores the tag)
 // sub_140245cd0: sets TLS tag word to 0xC around a lazy-init guarded MM allocator call (sub_140cde6a0), restores it after.
+#include "mem_context.h"
+#include "mem_context.h"
 #include "types/MemoryManager.h"
 #include <windows.h>
 #include <intrin.h>
@@ -12,12 +14,8 @@ extern "C" unsigned int DAT_14369a278;
 
 extern "C" void sub_140245cd0(Opaque_140245cd0_p* p /* src: GUESS (medium) */) {
     try {
-        unsigned int idx = g_tls_index;  // src: GUESS (medium) TLS slot index
-        int* slot = (int*)(*(char**)(__readgsqword(0x58) + idx * 8) + 0x768);  // src: GUESS (medium) per-thread tag word
-        int old = *slot;  // src: GUESS (high) saved tag to restore
-        *slot = 0xC;
+        AutoMemContext tag(MC_FILE_RESOURCE);
         MemoryManager::Instance().Deallocate(p, false);  // MemoryManager::Deallocate
-        *slot = old;
     } catch (...) {
         throw;
     }

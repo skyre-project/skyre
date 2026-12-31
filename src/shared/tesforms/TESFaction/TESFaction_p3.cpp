@@ -1,6 +1,8 @@
 // TESFaction: the methods of the class, one per function of the original (docs/code-layout.md).
 // Layout: types/TESFaction.h
 // Part 3: methods whose helper headers / declarations cannot share a translation unit with TESFaction.cpp.
+#include "mem_context.h"
+#include "mem_context.h"
 #include "types/FactionCrimeGoldRecord.h"
 #include "types/MemoryManager.h"
 #include "types/TESFaction.h"
@@ -310,15 +312,6 @@ static_assert(sizeof(Struct_1403b49f0_self) == 0xE8, "Struct_1403b49f0_self layo
 }
 extern "C" unsigned long long* BSFixedString_write(void* self, const char* str);  // 140eb1120
 extern "C" unsigned DAT_14369a278;
-namespace {
-struct TagScope {
-    unsigned* slot;
-    unsigned old;
-    TagScope(unsigned* s, unsigned v) : slot(s), old(*s) { *slot = v; }
-    ~TagScope() { *slot = old; }
-};
-}
-
 // sub_1403b51a0  name: TESFaction::SetCrimeGoldValue  // src: LE_MAP (?SetCrimeGoldValue@TESFaction@@QAEXPAVTESNPC@@I@Z, matched within its source file (tools: small pool), confidence: high: second source: the FO4 pair found the same way)
 // sub_1403b51a0 -- PARTIAL: keyed erase/insert on a per-owner chained table at self+0x50.
 // param3 == 0 selects the erase path (walk the bucket chain at table+0x28 indexed by
@@ -915,9 +908,7 @@ uint64_t* TESFaction::SetRankInsignia(int aiRank /* name src: FO4_PDB */, const 
         return cursor;  // src: GUESS (low)
 found: {
     // TLS slot holds the per-thread tag table; tag 0x65 is active during the call
-    char* tebBase = (char*)__readgsqword(0x58);  // src: GUESS (medium) (TEB via gs:0x58)
-    unsigned* tagSlot = (unsigned*)(*(char**)(tebBase + (unsigned)g_tls_index * 8) + 0x768);  // src: GUESS (medium)
-    TagScope g(tagSlot, 0x65);  // src: GUESS (medium) (RAII restore of tag)
+    AutoMemContext g(MC_GAME_FORMS);  // src: GUESS (medium) (RAII restore of tag)
     cursor = BSFixedString_write(match + 3, apImageFile);  // src: GUESS (low)
 }
     return cursor;  // src: GUESS (low)

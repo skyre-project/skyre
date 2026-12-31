@@ -1,5 +1,6 @@
 // name: CreateConstraintForBody  // src: GUESS (confidence: low) (builds a fixed or malleable constraint from a body's collision objects, chosen by strength threshold)
 // sub_1410b8620: creates a bhkFixedConstraint or bhkMalleableConstraint from a rigid body / node
+#include "mem_context.h"
 #include "types/MemoryManager.h"
 #include "types/bhkRefObject.h"
 #include <stdint.h>
@@ -62,7 +63,6 @@ struct Struct_1410b8620_rtti {
 static_assert(sizeof(Struct_1410b8620_rtti) == 0x10, "Struct_1410b8620_rtti layout");
 }
 
-extern "C" __declspec(thread) unsigned tls_memContext;
 
 extern "C" void* vtbl_141864f48[];
 extern "C" void* vtbl_141864f78[];
@@ -89,20 +89,6 @@ extern "C" void bhkConstraint_Init(void** self, char* p);  // 141092200
 extern "C" void hkFixedConstraintCinfo_BuildConstraint(void** t, void* a);  // 1410b82e0
 
 namespace {
-
-struct TagScope {
-    unsigned* slot;
-    unsigned old;
-    __forceinline TagScope(unsigned tag) {
-        unsigned* p = &tls_memContext;
-        slot = p;
-        old = *p;
-        *p = tag;
-    }
-    __forceinline ~TagScope() {
-        *slot = old;
-    }
-};
 
 struct FixedCinfo {
     void* vftable;
@@ -194,7 +180,7 @@ struct FixedConstraint : HeapConstraint {
 }  // namespace
 
 extern "C" void* sub_1410b8620(bhkRefObject* body /* src: GUESS (medium) */, float strength /* src: GUESS (low) */, bool flag /* src: GUESS (low) */) {
-    TagScope tag(0x32);
+    AutoMemContext tag(MC_HAVOK_CONSTRAINT);
 
     if (!body)
         return nullptr;

@@ -108,7 +108,7 @@ struct Source {
 bool IAnimationGraphManagerHolder::CreateAnimationGraphManager_1405537e0(void* src__p) {
     SKD_FN(1405537e0);
     Source* src /* src: GUESS (medium) */ = (Source*)src__p;
-    TagScope tag(0x3a);  // src: GUESS (low) -- allocation tag, value only
+    AutoMemContext tag(MC_HAVOK_BEHAVIOR);  // src: GUESS (low) -- allocation tag, value only
     bool ok = false;  // src: GUESS (medium) -- set when a group was published
     ScrapArr items;  // src: GUESS (medium) -- collected objects
     items.reserve(src->count);

@@ -1,5 +1,7 @@
 // name: SendUIMessageWithStrings  // src: GUESS (confidence: low) (copies two BSFixedStrings into a queued message record, then dispatches it via AddMessage with type )
 // Sets TLS tag word +0x768 to 0x46 around two sub_140eb11e0 copies and a sub_1401b47f0 dispatch.
+#include "mem_context.h"
+#include "mem_context.h"
 #include "types/UIMessageQueue.h"
 #include "types/IUIMessageData.h"
 #include <intrin.h>
@@ -32,16 +34,10 @@ extern "C" void* BSFixedString_assign_b11e0(void* self, void* other);  // 140eb1
 
 namespace {
 // Restores the previous TLS tag value when the scope ends.
-struct TagScope {  // src: GUESS (medium)
-    int* p;  // src: GUESS (medium)
-    int old;  // src: GUESS (medium)
-    __forceinline TagScope(int* pp /* src: GUESS (medium) */, int v /* src: GUESS (medium) */) : p(pp), old(*pp) { *p = v; }
-    __forceinline ~TagScope() { *p = old; }
-};
 }
 
 extern "C" void sub_14098e650(Opaque_14098e650_first* first /* src: GUESS (low) */, Opaque_14098e650_second* second /* src: GUESS (low) */) {
-    TagScope tag((int*)(((char**)__readgsqword(0x58))[g_tls_index] + 0x768), 0x46);  // src: GUESS (medium)
+    AutoMemContext tag(MC_UI_SYSTEM);  // src: GUESS (medium)
     IUIMessageData* queue = BSTCreateFactoryManager_BSFixedString_IUIMessageData_16_Create(&g_pInterfaceStrings->kinectUserEventData);  // src: GUESS (medium)
     BSFixedString_assign_b11e0(&((Struct_14098e650_queue*)queue)->eventName, first);
     BSFixedString_assign_b11e0(&((Struct_14098e650_queue*)queue)->unk18, second);

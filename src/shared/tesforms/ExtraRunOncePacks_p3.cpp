@@ -29,7 +29,7 @@ static_assert(sizeof(Struct_1401827d0_entry) == 0x10, "Struct_1401827d0_entry la
 // param_1+0x10 (dedup by key); the old head entry is pushed into a fresh overflow node. tag(0x61).
 void ExtraRunOncePacks::AddRunOncePack(TESPackage* key /* src: GUESS (medium) */, unsigned long long byte_val /* src: GUESS (medium) */) {
     SKD_FN(1401827d0);
-    TagScope tag(0x61);
+    AutoMemContext tag(MC_GAME_EXTRADATA);
 
     Struct_1401827d0_entry* entry = 0;  // src: GUESS (medium)
     // walk the entry list; stop early if a node already holds this key

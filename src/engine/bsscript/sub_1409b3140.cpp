@@ -1,5 +1,6 @@
 // Reconstruct sub_1409b3140: updates or removes an entry in a locked table with TLS tag 0x18.
 // name: Table::UpdateOrRemoveEntry  // src: GUESS (confidence: low) (locked table with 0x68 lock, two subtables at 0x38/0x40)
+#include "mem_context.h"
 #include "types/_nested.h"
 #include <windows.h>
 #include <intrin.h>
@@ -15,7 +16,6 @@ struct Struct_1409b3140_self {
 static_assert(sizeof(Struct_1409b3140_self) == 0x6C, "Struct_1409b3140_self layout");
 }
 
-extern "C" __declspec(thread) unsigned tls_memContext;
 
 extern "C" void* InputEvent_QUserEvent_7eed0(void);  // 14017eed0
 extern "C" void BSRecursiveLock_Lock(void* lock, unsigned int spins);  // 1401b4d80
@@ -28,19 +28,6 @@ extern "C" void BSFixedString_Release(void* str);  // 140eb1100
 extern "C" void* BSFixedString_assign_b11e0(void* self, void* other);  // 140eb11e0
 
 namespace {
-
-struct TagScope {
-    unsigned* slot;
-    unsigned old;
-    __forceinline TagScope(unsigned tag /* src: GUESS (medium) */) {
-        slot = &tls_memContext;
-        old = *slot;
-        *slot = tag;
-    }
-    __forceinline ~TagScope() {
-        *slot = old;
-    }
-};
 
 struct SpinLockGuard {
     unsigned* lock;
@@ -90,7 +77,7 @@ extern "C" void sub_1409b3140(Struct_1409b3140_self* self /* src: GUESS (medium)
                               volatile signed __int32** newRef /* src: GUESS (medium) */,
                               clib::BSFixedString* nameA /* src: GUESS (low) */,
                               clib::BSFixedString* nameB /* src: GUESS (low) */) {
-    TagScope tag(0x18);
+    AutoMemContext tag(MC_VM_BINDING);
     SpinLockGuard guard((unsigned*)&self->lock);
 
     // Null ref, or both names match the globals: just drop the key from the first table.

@@ -1,6 +1,7 @@
 // BSScaleformImageLoader: the methods of the class, one per function of the original (docs/code-layout.md).
 // Layout: types/BSScaleformImageLoader.h
 // Part 2: methods whose helper headers / declarations cannot share a translation unit with BSScaleformImageLoader.cpp.
+#include "mem_context.h"
 #include "polymorphic_object.h"
 #include "types/GImageInfo.h"
 #include "types/BSScaleformImageLoader.h"
@@ -13,26 +14,12 @@
 // Opaque_141172d90_image: an object the code only passes on; src: SHAPE (class not known)
 struct Opaque_141172d90_image;
 
-extern "C" __declspec(thread) unsigned tls_memContext;
 extern "C" GMemoryHeap* DAT_143275ae0;
 extern "C" __declspec(dllimport) int tolower(int c);
 extern "C" int BSCRC32_GenerateCRC_e2240(void* out, const char* s, int mode);  // 140ce2240
 extern "C" bool BSScaleformImageLoader_FindTexture(void* table, const void* key, void* outVal);  // 141173b50
 extern "C" void* GImageInfo_ctor(void* self, void* ptexture, int targetWidth, int targetHeight);  // 140e6c1a0
 namespace {
-
-struct TagScope {
-    unsigned* slot;
-    unsigned old;
-    __forceinline TagScope(unsigned tag) {
-        slot = &tls_memContext;
-        old = *slot;
-        *slot = tag;
-    }
-    __forceinline ~TagScope() {
-        *slot = old;
-    }
-};
 
 struct RefObj {
     void** vtbl;
@@ -60,7 +47,7 @@ struct Entry {
 // sub_141172d90: lookup image by path ("img://" prefix stripped) and allocate 0x40 wrapper
 void* BSScaleformImageLoader::LoadImageA(const char* url /* src: GUESS (high) */) {
     SKD_FN(141172d90);
-    TagScope tagScope(0x46);  // scoped TLS alloc tag for the whole lookup
+    AutoMemContext tagScope(MC_UI_SYSTEM);  // scoped TLS alloc tag for the whole lookup
 
     u64 urlLen = -1;  // src: GUESS (high)
     do {

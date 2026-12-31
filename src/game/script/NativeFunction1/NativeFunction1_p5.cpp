@@ -1,5 +1,7 @@
 // NativeFunction1: the methods of the class, one per function of the original (docs/code-layout.md).
 // Layout: types/NativeFunction1.h
+#include "mem_context.h"
+#include "mem_context.h"
 #include "types/BSScript__StackFrame.h"
 #include "stored_function.h"
 #include "tls_block.h"  // ModuleTlsBlock: typing view of the module TLS block
@@ -994,7 +996,6 @@ struct VarGuard_140a40800 {
 }
 extern "C" char DAT_1419ac100[];
 extern "C" void* vtbl_1419ac880[];
-extern "C" __declspec(thread) unsigned tls_memContext;
 namespace {
 struct Slot_140a54380 {
     unsigned long long q;
@@ -1262,18 +1263,13 @@ unsigned int NativeFunction1::MarshallAndDispatch_ActiveEffect(int* key /* src: 
 NativeFunction1* NativeFunction1::Construct_140a0b5e0(const char* name /* src: GUESS (medium) (function name string) */, const char* cls /* src: GUESS (medium) (owning class name string) */, void* storedValue /* src: GUESS (low) (stored at +0x50, meaning unknown) */) {
     SKD_FN(140a0b5e0);
     ((BSScript__NF_util__NativeFunctionBase*)this)->NativeFunctionBase_1414aa0f0(name, cls, 0, 1);
-    unsigned int tlsSlot = (g_tls_index);  // src: GUESS (medium) (index into thread-local table)
     *(void**)this = vtbl_1419986a8;
-    ModuleTlsBlock** tls = (ModuleTlsBlock**)__readgsqword(0x58);  // src: GUESS (medium) (TLS array from gs:[0x58])
     this->stub = storedValue;
-    int* tlsFlag = (int*)&tls[tlsSlot]->memContext;  // src: GUESS (low) (per-thread flag, saved and restored)
-    int savedFlag = *tlsFlag;  // src: GUESS (low) (previous value of the flag)
-    *tlsFlag = 0x14;
+    AutoMemContext tag(MC_VM_SYSTEM);
     *(void**)&this->_retType = 0;
     unsigned long long bits = 0;  // src: GUESS (low) (8-byte value written in two parts)
     *(unsigned int*)&bits = 3;
     *(unsigned long long*)&((Struct_140a0b670*)(*(char**)&this->_descTable))->second = bits;
-    *tlsFlag = savedFlag;
     return this;
 }
 
@@ -1282,18 +1278,13 @@ NativeFunction1* NativeFunction1::Construct_140a0b9e0(const char* name /* src: G
     SKD_FN(140a0b9e0);
     ((BSScript__NF_util__NativeFunctionBase*)this)->NativeFunctionBase_1414aa0f0(name, cls, 0, 1);
     *(void**)this = BSScript_NativeFunction1_Actor_void_bool_vftable;
-    unsigned long long tlsIndex = g_tls_index;  // src: GUESS (medium)
     // Fetch this thread's TLS block for the slot index.
-    ModuleTlsBlock* threadData = (ModuleTlsBlock*)*(char**)(__readgsqword(0x58) + tlsIndex * 8);  // src: GUESS (medium)
     this->stub = extra;
-    unsigned* savedStatePtr = &threadData->memContext;  // src: GUESS (low)
-    unsigned savedState = *savedStatePtr;  // src: GUESS (low)
-    *savedStatePtr = 0x14;
+    AutoMemContext tag(MC_VM_SYSTEM);
     *(void**)&this->_retType = 0;
     unsigned long long typeTag = 0;  // src: GUESS (low)
     *(unsigned*)&typeTag = 5;
     *(unsigned long long*)&((Struct_140a0b670*)(*(char**)&this->_descTable))->second = typeTag;
-    *savedStatePtr = savedState;
     return this;
 }
 
@@ -3172,15 +3163,11 @@ NativeFunction1* NativeFunction1::Construct_140a29a20(void* name /* src: GUESS (
     ((BSScript__NF_util__NativeFunctionBase*)this)->NativeFunctionBase_1414aa0f0((const char*)name, (const char*)cls, 1, 1);
     *((void**)this) = BSScript_NativeFunction1_BSScript_StaticFunctionTag_void_int_vftable;
     this->stub = data;  // offset 0x50 lies past the shared header prefix, so raw indexing is kept
-    ModuleTlsBlock** tlsBase = (ModuleTlsBlock**)__readgsqword(0x58);  // src: GUESS (low)
-    int* tlsField = (int*)&tlsBase[(g_tls_index)]->memContext;  // thread-local flag slot (src: GUESS (low))
-    int savedValue = *tlsField;  // save and restore around the write below (src: GUESS (low))
-    *tlsField = 0x14;
+    AutoMemContext tag(MC_VM_SYSTEM);
     *(void**)this->_retType = 0;
     unsigned long long pair = 0;  // low dword holds 3, high dword zero
     *(unsigned*)&pair = 3;
     ((Struct_140a29a20__descTable*)(*(void**)this->_descTable))->paramType = pair;
-    *tlsField = savedValue;
     return this;
 }
 
@@ -3190,15 +3177,13 @@ NativeFunction1* NativeFunction1::Construct_140a29c10(const char* name, const ch
     ((BSScript__NF_util__NativeFunctionBase*)this)->NativeFunctionBase_1414aa0f0(name, cls, 1, 1);
     (*(void**)this) = BSScript_NativeFunction1_BSScript_StaticFunctionTag_void_bool_vftable;
     this->stub = userData;  // no header member at +0x50
-    ModuleTlsBlock** tlsArr = (ModuleTlsBlock**)__readgsqword(0x58);  // src: GUESS (medium) (thread-local storage array)
-    unsigned* slot = &tlsArr[g_tls_index]->memContext;  // src: GUESS (medium) (per-thread state word)
-    unsigned saved = *slot;  // src: GUESS (medium) (previous slot value, restored at end)
+    unsigned saved = tls_memContext;  // src: GUESS (medium) (previous slot value, restored at end)
     unsigned long long packedValue = 0;  // src: GUESS (low) (packed 32-bit value stored below)
     *(unsigned*)&packedValue = 5;
-    *slot = 0x14;
+    tls_memContext = MC_VM_SYSTEM;
     (*(unsigned long long*)&this->_retType) = 0;
     *(unsigned long long*)&((Struct_140a0b670*)(*(char**)&this->_descTable))->second = packedValue;
-    *slot = saved;
+    tls_memContext = saved;
     return this;
 }
 
@@ -4380,19 +4365,14 @@ unsigned int NativeFunction1::MarshallAndDispatch_140a40800(int* lookup /* src: 
 NativeFunction1* NativeFunction1::Construct_140a54190(const char* name, const char* cls, void* extra /* src: GUESS (low) value stored at +0x50 */) {
     SKD_FN(140a54190);
     ((BSScript__NF_util__NativeFunctionBase*)this)->NativeFunctionBase_1414aa0f0(name, cls, 0, 1);
-    unsigned int tlsSlot = (g_tls_index);  // src: GUESS (low) TLS slot index
     *(void**)this = BSScript_NativeFunction1_TESObjectREFR_void_bool_vftable;
-    char* tlsBase = (char*)__readgsqword(0x58);  // src: GUESS (medium) thread-local storage base
     this->stub = extra;
     // Temporarily set a tag at +0x768 of the thread's slot; restored at the end.
-    int* scopeTag = (int*)(((char**)tlsBase)[(unsigned long long)tlsSlot] + 0x768);  // src: GUESS (low)
-    int savedTag = *scopeTag;  // src: GUESS (low) previous tag value
-    *scopeTag = 0x14;
+    AutoMemContext tag(MC_VM_SYSTEM);
     (*(unsigned long long*)&this->_retType) = 0;
     unsigned long long pairValue = 0;  // src: GUESS (low) 8-byte value written with low dword 5
     *(unsigned int*)&pairValue = 5;
     *(unsigned long long*)&((Struct_140a0b670*)(*(char**)&this->_descTable))->second = pairValue;
-    *scopeTag = savedTag;
     return this;
 }
 
@@ -4405,17 +4385,14 @@ NativeFunction1* NativeFunction1::Construct_140a54380(const char* name /* src: G
     ((BSScript__NF_util__NativeFunctionBase*)this)->NativeFunctionBase_1414aa0f0(name, cls, false, 1);
     *(void**)this = vtbl_1419ac880;
     this->stub = ownerRef;
-    unsigned* allocTag = &tls_memContext;  // src: GUESS (medium)
     Slot_140a54380 s;  // src: GUESS (low) scratch slot holding a type-5 tag
     s.q = 0;
     *(volatile unsigned*)&s = 5;
-    unsigned prevTag = *allocTag;  // src: GUESS (medium)
-    *allocTag = 0x14;
+    AutoMemContext tag(MC_VM_SYSTEM);
     (*(unsigned long long*)&this->_retType) = s.q;
     s.q = 0;
     *(volatile unsigned*)&s = 5;
     *(unsigned long long*)&((Struct_140a0b670*)(*(char**)&this->_descTable))->second = s.q;
-    *allocTag = prevTag;
     return this;
 }
 

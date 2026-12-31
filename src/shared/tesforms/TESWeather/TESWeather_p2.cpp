@@ -1,5 +1,6 @@
 // TESWeather: the methods of the class, one per function of the original (docs/code-layout.md).
 // Layout: types/TESWeather.h
+#include "mem_context.h"
 #include "types/TESWeather.h"
 #include <stdint.h>
 
@@ -21,20 +22,7 @@ struct Struct_140309540_this {
 static_assert(sizeof(Struct_140309540_this) == 0x270, "Struct_140309540_this layout");
 }
 typedef uint64_t u64;
-extern "C" __declspec(thread) unsigned tls_memContext;
 extern "C" unsigned long long* BSFixedString_write(void* self, const char* str);  // 140eb1120
-namespace {
-struct TagScope {
-    unsigned old;
-    __forceinline TagScope(unsigned tag) : old(tls_memContext) {
-        tls_memContext = tag;
-    }
-    __forceinline ~TagScope() {
-        tls_memContext = old;
-    }
-};
-}
-
 // sub_140309540  name: TESWeather::MakeDefault  // src: LE_MAP (?MakeDefault@TESWeather@@QAEXXZ, matched by unique string "Sky?WastelandCloudCloudyUpper01.dds")
 // sub_140309540: initializes weather/sky cloud texture paths and default color/parameter fields
 void TESWeather::MakeDefault() {
@@ -42,15 +30,15 @@ void TESWeather::MakeDefault() {
     this->numCloudLayers = 3;
     // tag 0x65 covers the cloud texture path allocations
     {
-        TagScope scope(0x65);
+        AutoMemContext scope(MC_GAME_FORMS);
         BSFixedString_write(&((Struct_140309540_this*)this)->upperCloudTexture, "Sky\\WastelandCloudCloudyUpper01.dds");
     }
     {
-        TagScope scope(0x65);
+        AutoMemContext scope(MC_GAME_FORMS);
         BSFixedString_write(&((Struct_140309540_this*)this)->horizonCloudTexture, "Sky\\WastelandCloudHorizon01.dds");
     }
     {
-        TagScope scope(0x65);
+        AutoMemContext scope(MC_GAME_FORMS);
         BSFixedString_write(&((Struct_140309540_this*)this)->lowerCloudTexture, "Sky\\WastelandCloudCloudyLower01.dds");
     }
     *(uint8_t*)((char*)this + offsetof(TESWeather, cloudLayerSpeedY[0])) = 0x33;

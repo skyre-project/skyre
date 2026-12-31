@@ -1,5 +1,7 @@
 // CursorMenu: the methods of the class, one per function of the original (docs/code-layout.md).
 // Layout: types/CursorMenu.h
+#include "mem_context.h"
+#include "mem_context.h"
 #include "types/MenuControls.h"
 #include "types/GFxMovieView.h"
 #include "types/Struct_14092a1d0.h"
@@ -69,11 +71,11 @@ struct TagScope {
     unsigned saved;  // src: GUESS (medium) (previous tag value)
     TagScope() {
         tls = *(char**)(__readgsqword(0x58) + (unsigned long long)g_tls_index * 8);
-        saved = ((ModuleTls*)tls)->memContext;
-        ((ModuleTls*)tls)->memContext = 0x46;
+        saved = tls_memContext;
+        tls_memContext = MC_UI_SYSTEM;
     }
     ~TagScope() {
-        ((ModuleTls*)tls)->memContext = saved;
+        tls_memContext = saved;
     }
 };
 }
@@ -82,24 +84,11 @@ extern "C" int DAT_1433363c8;
 extern "C" char* DAT_143210e30;
 extern "C" float DAT_141b5be14;
 extern "C" float DAT_141a9c040;
-extern "C" __declspec(thread) unsigned tls_memContext;
 extern "C" float GetAspectRatioAdjustedValue_70400(void* device /* src: GUESS (low) */);  // 141170400
 extern "C" float GetAspectRatioAdjustedValue_703b0(void* device /* src: GUESS (low) */);  // 1411703b0
 extern "C" char* BSInputEventPool_AddMouseEvent(char* self, int a, int b, float c, float d, float e, int f);  // 141172c40
 extern "C" void UIMessageQueue_AddScaleformEvent(void* src, void* a2);  // 14116eca0
 // 14116eca0
-namespace {
-struct TagScope_14117a740 {
-    unsigned old;
-    __forceinline TagScope_14117a740(unsigned tag) : old(tls_memContext) {
-        tls_memContext = tag;
-    }
-    __forceinline ~TagScope_14117a740() {
-        tls_memContext = old;
-    }
-};
-}
-
 // sub_140929f80  name: CursorMenu::CursorMenu  // src: LE_MAP (??0CursorMenu@@QAE@XZ, matched within its source file (tools: small pool), confidence: medium: score 12.5, gap 6.1)
 // sub_140929f80: CursorMenu constructor (base init, vtables, manager registration, cursor-state loop)
 CursorMenu* CursorMenu::Construct() {
@@ -277,7 +266,7 @@ void CursorMenu::InitCursorBounds() {
     cursorState->maxCursorY = width;
 
     {
-        TagScope_14117a740 scope(0x46);
+        AutoMemContext scope(MC_UI_SYSTEM);
 
         float centerX = (cursorState->maxCursorX + cursorState->minCursorX) * kFloat_0p5_copy3;  // src: GUESS (medium) (midpoint x)
         cursorState->cursorX = centerX;

@@ -2,7 +2,7 @@
 // sub_14015fda0 -- under alloc-tag scope 0x61: unless (per-thread flag @TLS+0x5d8 clear && extra && sub_1401e6010(extra)):
 // lock this+0x18 (sub_140ce32d0 / 3520), rec = sub_14017e840(this, 0x21); if no rec and extra: allocate a 0x18-byte node
 // (MemoryManager, ctor sub_1401813e0(node, extra), null-checked) and attach via sub_14017e0e0; else if rec: extra==0 ->
-// sub_14017fa30(this, rec, 1) else rec->+0x10 = extra. Compile: -EHs + TagScope + lock guard.
+// sub_14017fa30(this, rec, 1) else rec->+0x10 = extra. Compile: -EHs + AutoMemContext + lock guard.
 #include "types/MemoryManager.h"
 #include "types/BSExtraData.h"
 #include "types/ExtraPersistentCell.h"
@@ -33,7 +33,7 @@ struct Lk {
 };
 }
 extern "C" void sub_14015fda0(ExtraDataList* self, TESForm* extra /* src: GUESS (medium) */) {
-    TagScope tag(0x61);  // src: GUESS (low) (alloc-tag scope guard)
+    AutoMemContext tag(MC_GAME_EXTRADATA);  // src: GUESS (low) (alloc-tag scope guard)
     if (tls_saveLoad == 0 && extra != 0) {
         if (TESForm_IsCreated(extra)) return;
     }

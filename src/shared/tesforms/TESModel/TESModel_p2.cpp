@@ -21,7 +21,7 @@ extern "C" void* BSFixedString_assign_b11e0(void*, void*);  // 140eb11e0
 // and the count word (+0x20). Returns 0.
 void TESModel::InitializeDataComponent() {
     SKD_FN(1401eaaf0);
-    TagScopeP tag(0x65);  // src: GUESS (medium) -- RAII alloc-tag scope
+    AutoMemContext tag(MC_GAME_FORMS);  // src: GUESS (medium) -- RAII alloc-tag scope
     if (BSFixedString_QEmptyString_guard > _Init_thread_epoch) {
         _Init_thread_header(&BSFixedString_QEmptyString_guard);
         if (BSFixedString_QEmptyString_guard == -1) {

@@ -1,6 +1,7 @@
 // BGSAutoWater: the methods of the class, one per function of the original (docs/code-layout.md).
 // Layout: types/BGSAutoWater.h
 // Part 2: methods whose helper headers / declarations cannot share a translation unit with BGSAutoWater.cpp.
+#include "mem_context.h"
 #include "types/NiNode.h"
 #include "types/MemoryManager.h"
 #include "types/TESObjectREFR.h"
@@ -77,7 +78,6 @@ struct Struct_1405220c0_lodNode {
 };
 static_assert(sizeof(Struct_1405220c0_lodNode) == 0x130, "Struct_1405220c0_lodNode layout");
 }
-extern "C" __declspec(thread) unsigned tls_memContext;
 extern "C" void* DAT_143242650;
 extern "C" char DAT_14331c458[];
 extern "C" char* TESObjectLAND_GetWorldOffsetForBlock(char* self, char* out);  // 1402b2960
@@ -92,16 +92,6 @@ extern "C" BSMultiBoundAABB* BSMultiBoundAABB_ctor_cea20(char* self);  // 140fce
 extern "C" void* BSMultiBoundNode_ctor_f2c90(long long* self);  // 140ff2c90
 extern "C" BSFadeNode* BSFadeNode_ctor_e5a20(void* self);  // 1414e5a20
 namespace {
-
-struct TagScope {
-    unsigned old;
-    __forceinline TagScope(unsigned tag) : old(tls_memContext) {
-        tls_memContext = tag;
-    }
-    __forceinline ~TagScope() {
-        tls_memContext = old;
-    }
-};
 
 struct MMObj {
     static __forceinline void* operator new(size_t sz) {
@@ -151,7 +141,7 @@ struct UpdateArg {
 // sub_1405220c0: creates and attaches a cell multi-bound /lod node hierarchy and queues it on the cell
 void BGSAutoWater::GeneratePlaceableWater(TESObjectCELL* cell /* src: GUESS (high) */, NiAVObject* rootNode /* src: GUESS (medium) */) {
     SKD_FN(1405220c0);
-    TagScope tag(0x24);
+    AutoMemContext tag(MC_RENDER_WATER);
 
     rootNode->flags |= 0x800000u;
 

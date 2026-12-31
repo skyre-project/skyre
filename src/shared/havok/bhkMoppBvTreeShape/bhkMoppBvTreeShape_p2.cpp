@@ -1,6 +1,7 @@
 // bhkMoppBvTreeShape: the methods of the class, one per function of the original (docs/code-layout.md).
 // Layout: types/bhkMoppBvTreeShape.h
 // Part 2: methods whose helper headers / declarations cannot share a translation unit with bhkMoppBvTreeShape.cpp.
+#include "mem_context.h"
 #include "types/bhkMoppBvTreeShape.h"
 #include "types/bhkShape.h"
 #include "types/bhkRefObject.h"
@@ -35,7 +36,6 @@ extern "C" float DAT_141b5be28;
 extern "C" int DAT_143337858;
 extern "C" int DAT_143337990;
 extern "C" int DAT_143338908;
-extern "C" __declspec(thread) unsigned tls_memContext;
 namespace {
 struct BaseGuard {
     void** p;
@@ -43,16 +43,6 @@ struct BaseGuard {
         bhkRefObject_ctor((bhkRefObject*)self);
     }
     __forceinline ~BaseGuard() {}
-};
-
-struct TagScope {
-    unsigned old;
-    __forceinline TagScope(unsigned tag) : old(tls_memContext) {
-        tls_memContext = tag;
-    }
-    __forceinline ~TagScope() {
-        tls_memContext = old;
-    }
 };
 
 struct CreateData {
@@ -82,7 +72,7 @@ bhkMoppBvTreeShape* bhkMoppBvTreeShape::Construct(void* sourceData /* src: GUESS
     _InterlockedIncrement((volatile long*)&g_bhkMoppBvTreeShape_count);
 
     {
-        TagScope tag(0x39);
+        AutoMemContext tag(MC_HAVOK_MOPP);
         CreateData cd;
         cd.f0 = 0;
         cd.f10 = nullptr;

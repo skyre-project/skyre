@@ -1,7 +1,7 @@
 // NiPSysFieldAttenuationCtlr: the methods of the class, one per function of the original (docs/code-layout.md).
 // Layout: types/NiPSysFieldAttenuationCtlr.h
 // Part 2: methods whose helper headers / declarations cannot share a translation unit with NiPSysFieldAttenuationCtlr.cpp.
-#include "tls_block.h"  // ModuleTlsBlock: typing view of the module TLS block
+#include "mem_context.h"
 #include "types/NiPSysModifierCtlr.h"
 #include "types/MemoryManager.h"
 #include "types/NiPSysModifierFloatCtlr.h"
@@ -27,9 +27,7 @@ struct TagScope {
 // static
 void* NiPSysFieldAttenuationCtlr::CreateClone_140fafae0() {
     SKD_FN(140fafae0);
-    unsigned tlsIndex = g_tls_index;  // src: GUESS (medium) TLS slot index for the thread block
-    ModuleTlsBlock* tlsBlock = (ModuleTlsBlock*)*(char**)(__readgsqword(0x58) + (unsigned long long)tlsIndex * 8);  // src: GUESS (medium) per-thread block from TEB
-    TagScope scope((unsigned*)&tlsBlock->memContext);  // src: GUESS (medium) RAII tag set for the duration of the allocation
+    TagScope scope((unsigned*)&tls_memContext);  // src: GUESS (medium) RAII tag set for the duration of the allocation
     NiPSysFieldAttenuationCtlr* obj = (NiPSysFieldAttenuationCtlr*)MemoryManager::Instance().Allocate(0x60, 0, false);  // src: GUESS (medium) raw 0x60-byte allocation
     NiPSysFieldAttenuationCtlr* result;  // src: GUESS (medium) allocation result, null on failure
     if (obj) {

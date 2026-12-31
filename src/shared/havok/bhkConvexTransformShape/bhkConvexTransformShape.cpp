@@ -1,5 +1,6 @@
 // bhkConvexTransformShape: the methods of the class, one per function of the original (docs/code-layout.md).
 // Layout: types/bhkConvexTransformShape.h
+#include "mem_context.h"
 #include "types/hkpShape.h"
 #include "types/hkpConvexTransformShapeBase.h"
 #include "types/bhkBoxShape.h"
@@ -154,16 +155,10 @@ struct TagScope {
 };
 }
 typedef uint64_t u64;
-extern "C" __declspec(thread) unsigned tls_memContext;
 extern "C" float DAT_1433378e4;
 extern "C" __m128 DAT_14325a850[4];
 extern "C" hkReferencedObject* bhkConvexShape_GetCinfo(bhkRefObject* self, float* out);  // 141083d00
 namespace {
-struct TagScope_1410ace60 {
-    unsigned old;
-    __forceinline TagScope_1410ace60(unsigned tag) : old(tls_memContext) { tls_memContext = tag; }
-    __forceinline ~TagScope_1410ace60() { tls_memContext = old; }
-};
 
 struct StateObj {
     uint32_t f0;
@@ -201,7 +196,7 @@ struct TagScope_1410acfd0 {
     int old;
     TagScope_1410acfd0() {
         old = tls_memContext;
-        tls_memContext = 0x35;
+        tls_memContext = MC_HAVOK_SHAPE;
     }
     ~TagScope_1410acfd0() { tls_memContext = old; }
 };
@@ -210,28 +205,9 @@ extern "C" long long bhkShape_CopyMembers(bhkShape* a, bhkShape* b, void* c);  /
 extern "C" char bhkShape_CanShare(bhkShape* self, float* a2);  // 141082ee0
 extern "C" void bhkShape_AdjustRefCount(char* a, char b);  // 141082f90
 // engine TLS +0x768
-namespace {
-struct TagScope_1410ad3a0 {
-    unsigned* slot;  // src: GUESS (medium)
-    unsigned saved;  // src: GUESS (medium)
-    explicit TagScope_1410ad3a0(unsigned v /* src: GUESS (high) */) : slot(&tls_memContext), saved(*slot) { *slot = v; }
-    ~TagScope_1410ad3a0() { *slot = saved; }
-};
-}
 extern "C" void operator_delete_sized(void* block, unsigned int size) throw(...);  // 1415a743c
 struct MemoryManager;
 // 140cde250
-namespace {
-struct TagScope_1410ad470 {
-    unsigned old;
-    __forceinline TagScope_1410ad470(unsigned v) {
-        old = tls_memContext;
-        tls_memContext = v;
-    }
-    __forceinline ~TagScope_1410ad470() { tls_memContext = old; }
-};
-}
-
 // sub_1410ac950  name: bhkConvexTransformShape::LoadBinary  // src: LE_MAP (by vtable slot, confidence: medium: slot 0x18 of NiObject; 196 of 201 other sourced functions in this slot have the name)
 void* bhkConvexTransformShape::LoadBinary(BSStream* stream /* src: GUESS (medium) */) {
     SKD_FN(1410ac950);
@@ -382,7 +358,7 @@ void** bhkConvexTransformShape::Destruct(__int64 a2 /* src: GUESS (low) (unused 
 void* bhkConvexTransformShape::Clone(void* cloning /* src: GUESS (low) */) {
     SKD_FN(1410acd90);
     // per-thread tag slot (TLS base + index * 8, field at +0x768); set to 0x35 for the duration of the call
-    unsigned int* tagPtr = (unsigned int*)(*(char**)(__readgsqword(0x58) + (unsigned long long)g_tls_index * 8) + 0x768);  // src: GUESS (medium)
+    unsigned int* tagPtr = &tls_memContext;  // src: GUESS (medium)
     TagScope tag(tagPtr);  // src: GUESS (high)
     bhkConvexTransformShape* block = (bhkConvexTransformShape*)MemoryManager::Instance().Allocate(0x28, 0, false);  // src: GUESS (medium)
     bhkConvexTransformShape* obj;  // src: GUESS (medium)
@@ -400,7 +376,7 @@ void* bhkConvexTransformShape::Clone(void* cloning /* src: GUESS (low) */) {
 // sub_1410ace60: lazily allocate and initialize 0x50-byte transform/state struct at +0x18
 bhkSerializable* bhkConvexTransformShape::GetOrCreateState(bool* outIsNull /* src: GUESS (medium) out flag: state was absent */) {
     SKD_FN(1410ace60);
-    TagScope_1410ace60 scope(0x35);
+    AutoMemContext scope(MC_HAVOK_SHAPE);
 
     bhkSerializable* cur = this->serializable;
     *outIsNull = (cur == nullptr);
@@ -501,7 +477,7 @@ void bhkConvexTransformShape::AdjustRefCount(char increment /* src: GUESS (high)
             }
         }
     } else {
-        TagScope_1410ad3a0 tag(0x35);  // src: GUESS (medium) TLS tag held for the release path only
+        AutoMemContext tag(MC_HAVOK_SHAPE);  // src: GUESS (medium) TLS tag held for the release path only
         hkReferencedObject* refObj = this->referencedObject;  // src: GUESS (medium)
         if (refObj) {
             Struct_1410ad3a0_holder* holder = (Struct_1410ad3a0_holder*)((Struct_1410acad0_refObj*)refObj)->childShape;  // src: GUESS (low)
@@ -550,7 +526,7 @@ bhkConvexTransformShape* bhkConvexTransformShape::DeletingDtor(int flags /* src:
 // static
 bhkConvexTransformShape* bhkConvexTransformShape::Create_1410ad470() {
     SKD_FN(1410ad470);
-    TagScope_1410ad470 tag(0x35);  // src: GUESS (medium) -- RAII scope that sets the alloc tag and restores it on exit
+    AutoMemContext tag(MC_HAVOK_SHAPE);  // src: GUESS (medium) -- RAII scope that sets the alloc tag and restores it on exit
     bhkConvexTransformShape* wrapper = (bhkConvexTransformShape*)MemoryManager::Instance().Allocate(0x28, 0, 0);  // src: GUESS (medium)
     if (wrapper)
         wrapper = wrapper->Construct();  // src: GUESS (low)

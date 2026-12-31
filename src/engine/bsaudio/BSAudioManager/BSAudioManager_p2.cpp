@@ -1,6 +1,7 @@
 // BSAudioManager: the methods of the class, one per function of the original (docs/code-layout.md).
 // Layout: types/BSAudioManager.h
 // Part 2: methods whose helper headers / declarations cannot share a translation unit with BSAudioManager.cpp.
+#include "mem_context.h"
 #include "bs_spin_lock.h"
 #include "types/NiRefObject.h"
 #include "types/Struct_140cca900.h"
@@ -93,7 +94,6 @@ static_assert(sizeof(Struct_140cd03e0_itemRef) == 0x80, "Struct_140cd03e0_itemRe
 
 // BSGameSound in sub_140cd03e0: the class is taken from the objects it is assigned from or passed to; src: GUESS (confidence: medium)
 
-extern "C" __declspec(thread) unsigned tls_memContext;
 extern "C" char* DAT_143273938;
 extern "C" int DAT_143273924;
 extern "C" volatile unsigned DAT_143273958;
@@ -117,11 +117,6 @@ extern "C" void BSRecursiveLock_Lock(unsigned* lock, unsigned spins);  // 1401b4
 extern "C" void AppendNodeToList_d4e30(void* queue, void* msg);  // 140cd4e30
 extern "C" void BSAudioManager_SetCacheEnabled(BSAudioManager* self, unsigned flag);  // 140cccfc0
 namespace {
-struct TagScope {
-    unsigned old;
-    TagScope(unsigned v) : old(tls_memContext) { tls_memContext = v; }
-    ~TagScope() { tls_memContext = old; }
-};
 
 struct LockGuard {
     volatile unsigned* lk;
@@ -314,7 +309,7 @@ __forceinline void WaitForThread(BSAudioManager* manager) {
 // locals: src: GUESS (confidence: high) (named from their use)
 unsigned BSAudioManager::Initialize(char* wishes /* src: GUESS (high) */) {
     SKD_FN(140cca900);
-    const TagScope tag(0x2B);
+    const AutoMemContext tag(MC_AUDIO_SYSTEM);
     clib::BSAudioInit& init = *(clib::BSAudioInit*)wishes;
     enum : unsigned { kStarted = 1 << 0,
                       kFailed = 1 << 2,
@@ -358,7 +353,7 @@ unsigned BSAudioManager::Initialize(char* wishes /* src: GUESS (high) */) {
     }
     BSAudioManager_SetCacheEnabled(this, init.enableAudioCache);
     this->flags |= kStarted;
-    return tag.old;
+    return tag.iOldMemContext;
 }
 
 // sub_140cd0230  name: BSAudioManager::ReleaseAllSounds  // src: COMMONLIB (CommonLibSSE-po3)

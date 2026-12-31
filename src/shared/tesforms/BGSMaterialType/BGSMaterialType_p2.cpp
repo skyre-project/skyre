@@ -1,6 +1,7 @@
 // BGSMaterialType: the methods of the class, one per function of the original (docs/code-layout.md).
 // Layout: types/BGSMaterialType.h
 // Part 2: methods whose helper headers / declarations cannot share a translation unit with BGSMaterialType.cpp.
+#include "mem_context.h"
 #include "types/TESForm.h"
 #include <windows.h>
 #include <intrin.h>
@@ -74,20 +75,6 @@ extern "C" TESFile* TESForm_GetFile(TESForm* form, int n);  // 1401e5ae0
 extern "C" void TESForm_AddCompileIndex(unsigned* hdr, TESFile* ctx);  // 1401e6d00
 extern "C" void BSTHashMap_u32_u64_Insert(void* a, void* b, void* c, void* d);  // 1403228d0
 extern "C" char DAT_14207e298[];
-namespace {
-extern "C" __declspec(thread) unsigned tls_memContext;
-
-struct TagScope_1403225d0 {
-    unsigned* slot;
-    unsigned old;
-    TagScope_1403225d0(unsigned v) {
-        slot = &tls_memContext;
-        old = *slot;
-        *slot = v;
-    }
-    ~TagScope_1403225d0() { *slot = old; }
-};
-}
 extern "C" long long DAT_1420cee50;
 // Opaque_1403227e0_key: an object the code only passes on; src: SHAPE (class not known)
 struct Opaque_1403227e0_key;
@@ -159,7 +146,7 @@ L16:
 // BNAM (u32 at +0x40), FNAM (u32 flags at +0x44), HNAM (u32 -> +0x48). Always returns true.
 bool BGSMaterialType::Load(TESFile* mod /* src: GUESS (high) */) {
     SKD_FN(1403222c0);
-    TagScope outer(0x65);  // src: GUESS (medium)
+    AutoMemContext outer(MC_GAME_FORMS);  // src: GUESS (medium)
     TESForm_LoadForm(this, mod);
     int subrecordTag = mod->GetCurrentSubRecordType();  // src: GUESS (medium)
     if (subrecordTag != 0) {
@@ -169,7 +156,7 @@ bool BGSMaterialType::Load(TESFile* mod /* src: GUESS (high) */) {
                 this->LoadVMData(mod);
                 break;
             case 0x44494445: {  // EDID
-                TagScope scope(0x65);  // src: GUESS (low)
+                AutoMemContext scope(MC_GAME_FORMS);  // src: GUESS (low)
                 ScrapBuf buf(mod->actualChunkSize, 8);  // src: GUESS (medium)
                 Opaque_1403222c0_editorIdBuf* editorIdBuf = (Opaque_1403222c0_editorIdBuf*)buf.p;  // src: GUESS (medium)
                 mod->ReadData(editorIdBuf, 0x200);
@@ -231,7 +218,7 @@ bool BGSMaterialType::Load(TESFile* mod /* src: GUESS (high) */) {
 // sub_1403225d0: TLS-tag scoped fixup of cached pointers at +0x20/+0x48 (type 0x63/0x65 checks), then notify.
 unsigned int BGSMaterialType::InitItemImpl_1403225d0() {
     SKD_FN(1403225d0);
-    TagScope_1403225d0 tag(0x65);  // src: GUESS (medium) scopes the TLS fixup tag
+    AutoMemContext tag(MC_GAME_FORMS);  // src: GUESS (medium) scopes the TLS fixup tag
     unsigned flags = this->formFlags;  // src: GUESS (medium) low bits gate the fixup
     unsigned int retVal = flags >> 3;  // src: GUESS (low)
     if ((retVal & 1) == 0) {

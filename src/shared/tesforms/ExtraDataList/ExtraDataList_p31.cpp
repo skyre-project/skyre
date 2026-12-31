@@ -20,7 +20,7 @@ extern "C" char vtbl_1417ea618[];
 // (sub_14017f8b0(self, 0x3a)) when `v` is null; under tag scope 0x61 and the list lock (+0x18).
 void ExtraDataList::SetRandomTeleportMarker(Opaque_140166e70_value* value /* src: GUESS (medium) */) {
     SKD_FN(140166e70);
-    TagScope tag(0x61);
+    AutoMemContext tag(MC_GAME_EXTRADATA);
     LockN lk((char*)&this->_lock);
     if (value != 0) {
         ExtraRandomTeleportMarker* existing = (ExtraRandomTeleportMarker*)BaseExtraList_GetExtraByType(this, 0x3a);  // src: GUESS (medium) lookup of an existing extra of type 0x3a

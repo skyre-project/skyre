@@ -2,6 +2,7 @@
 // Under alloc tag 0x32: when no constraint data is given allocates 0xe0 bytes from the thread's Havok allocator and
 // constructs one (sub_140b62cf0); copies the atoms +0x30..+0xaf from the template at this+0x8; when the scale at
 // a3+0x68 is not 1 multiplies the two pivot vectors (+0x60, +0xa0) by it; then sub_1410910a0(this, data, a3).
+#include "mem_context.h"
 #include "types/hkHingeConstraintCinfo.h"
 #include "types/hkMemoryAllocator.h"
 #include <xmmintrin.h>
@@ -75,18 +76,9 @@ extern "C" __declspec(dllimport) void* TlsGetValue(unsigned long);
 extern "C" void* hkpHingeConstraintData_ctor(char* self);  // 140b62cf0
 extern "C" void hkConstraintCinfo_CloneData(void*, void*, void*);  // 1410910a0
 extern "C" unsigned int DAT_14325a844;
-extern "C" __declspec(thread) unsigned tls_memContext;
-
-namespace {
-struct TagScope {
-    unsigned saved;
-    __forceinline TagScope(unsigned t) : saved(tls_memContext) { tls_memContext = t; }
-    __forceinline ~TagScope() { tls_memContext = saved; }
-};
-}  // namespace
 
 extern "C" void sub_14109fab0(hkHingeConstraintCinfo* self, Struct_14109fab0_data* data, Struct_14109fab0_a3* cloneOpts /* src: GUESS (medium) */) {
-    TagScope tag(0x32);
+    AutoMemContext tag(MC_HAVOK_CONSTRAINT);
     const Struct_14109fab0_src* src = (Struct_14109fab0_src*)self->constraintData;
     if (!data) {
         void** router = *(void***)((char*)TlsGetValue(hkMemoryRouter_s_memoryRouter) + 0x58);

@@ -1,5 +1,7 @@
 // BGSRefAlias: the methods of the class, one per function of the original (docs/code-layout.md).
 // Layout: types/BGSRefAlias.h
+#include "mem_context.h"
+#include "mem_context.h"
 #include "types/_nested.h"
 #include "polymorphic_object.h"
 #include "types/NiRefObject.h"
@@ -24,7 +26,6 @@
 #include "types/BGSStoryEventManager.h"
 #include "global_names.h"  // global names
 #include "ref_handle.h"
-#include "tls_block.h"  // ModuleTlsBlock: typing view of the module TLS block
 #include "types/Actor.h"
 #include "types/BGSBaseAlias.h"
 #include "types/ExtraTextDisplayData.h"
@@ -675,7 +676,6 @@ struct BGSRefAlias_14039f0c0 : BGSBaseAlias {
 };
 
 }
-extern "C" __declspec(thread) unsigned tls_memContext;
 extern "C" char DAT_14209a380[];
 extern "C" char DAT_14209a3b0[];
 extern "C" char DAT_14209a3e0[];
@@ -1057,39 +1057,39 @@ bool BGSRefAlias::Load(TESFile* mod) {
         case 0x54434F43u:
         case 0x44454F43u:
         case 0x4F544E43u: {
-            unsigned oldTag = tls_memContext;
-            tls_memContext = 0x65;
-            unsigned subTag = mod->GetCurrentSubRecordType();
-            if (subTag == 0x44454F43u) {
-                if (BGSRefAlias_Load_plastloaded) {
-                    char* mem = (char*)MemoryManager_Allocate_0b9f0(0x18);
-                    char* obj = mem ? ContainerItemExtra_ctor(mem) : 0;
-                    ((Struct_1403a0490_DAT_1431e0298*)BGSRefAlias_Load_plastloaded)->itemExtra = obj;
-                    ContainerItemExtra_Load(obj, mod);
-                    BGSRefAlias_Load_plastloaded = 0;
-                }
-            } else if (subTag == 0x4F544E43u) {
-                unsigned long long formKeyValue = 0;
-                mod->ReadData(&formKeyValue, 8);
-                if (*(char*)&mod->isBigEndian) {
-                    ((unsigned*)&formKeyValue)[0] = _byteswap_ulong(((unsigned*)&formKeyValue)[0]);
-                    ((unsigned*)&formKeyValue)[1] = _byteswap_ulong(((unsigned*)&formKeyValue)[1]);
-                }
-                BGSRefAlias_Load_plastloaded = TESContainer_AddObject(refList, &formKeyValue);
-            } else if (subTag == 0x54434F43u) {
-                unsigned cnt = ReadU32((char*)mod);
-                if (cnt) {
-                    Struct_1403a0490_obj* obj = (Struct_1403a0490_obj*)refList;
-                    if (!obj->containerObjects) {
-                        unsigned long long sz = 8ULL * cnt;
-                        void* p = MemoryManager::Instance().Allocate(sz, 0, false);
-                        *(void**)&obj->containerObjects = p;
-                        memset(p, 0, 8ULL * cnt);
-                        ((Struct_1403a0490_refList*)refList)->objectCount = cnt;
+            {
+                AutoMemContext tag(MC_GAME_FORMS);
+                unsigned subTag = mod->GetCurrentSubRecordType();
+                if (subTag == 0x44454F43u) {
+                    if (BGSRefAlias_Load_plastloaded) {
+                        char* mem = (char*)MemoryManager_Allocate_0b9f0(0x18);
+                        char* obj = mem ? ContainerItemExtra_ctor(mem) : 0;
+                        ((Struct_1403a0490_DAT_1431e0298*)BGSRefAlias_Load_plastloaded)->itemExtra = obj;
+                        ContainerItemExtra_Load(obj, mod);
+                        BGSRefAlias_Load_plastloaded = 0;
+                    }
+                } else if (subTag == 0x4F544E43u) {
+                    unsigned long long formKeyValue = 0;
+                    mod->ReadData(&formKeyValue, 8);
+                    if (*(char*)&mod->isBigEndian) {
+                        ((unsigned*)&formKeyValue)[0] = _byteswap_ulong(((unsigned*)&formKeyValue)[0]);
+                        ((unsigned*)&formKeyValue)[1] = _byteswap_ulong(((unsigned*)&formKeyValue)[1]);
+                    }
+                    BGSRefAlias_Load_plastloaded = TESContainer_AddObject(refList, &formKeyValue);
+                } else if (subTag == 0x54434F43u) {
+                    unsigned cnt = ReadU32((char*)mod);
+                    if (cnt) {
+                        Struct_1403a0490_obj* obj = (Struct_1403a0490_obj*)refList;
+                        if (!obj->containerObjects) {
+                            unsigned long long sz = 8ULL * cnt;
+                            void* p = MemoryManager::Instance().Allocate(sz, 0, false);
+                            *(void**)&obj->containerObjects = p;
+                            memset(p, 0, 8ULL * cnt);
+                            ((Struct_1403a0490_refList*)refList)->objectCount = cnt;
+                        }
                     }
                 }
             }
-            tls_memContext = oldTag;
             break;
         }
         case 0x4D414E4Fu:  // ONAM
@@ -1365,10 +1365,9 @@ unsigned long long BGSRefAlias::Find() {
 long long BGSRefAlias::RemoveFromRef(int* refHandle /* src: GUESS (medium) */) {
     SKD_FN(1403a0210);
     BGSBaseAlias* self = (BGSBaseAlias*)this;
-    ModuleTlsBlock* tlsBlock = (ModuleTlsBlock*)((char**)__readgsqword(0x58))[g_tls_index];  // src: GUESS (medium)
-    unsigned int* tlsTagSlot = &tlsBlock->memContext;  // src: GUESS (medium)
+    unsigned int* tlsTagSlot = &tls_memContext;  // src: GUESS (medium)
     unsigned int savedTlsTag = *tlsTagSlot;  // src: GUESS (medium)  // save TLS tag, restored on exit
-    *tlsTagSlot = 0x6F;
+    *tlsTagSlot = MC_GAME_QUESTS;
     long long extraPtr = 0;  // src: GUESS (low)
     TESObjectREFR* lookupOut = 0;  // src: GUESS (medium)
     BSPointerHandleManagerInterface_GetSmartPointer((unsigned*)refHandle, (char**)&lookupOut);

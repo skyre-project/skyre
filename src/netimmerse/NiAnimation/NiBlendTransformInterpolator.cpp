@@ -1,9 +1,9 @@
 // NiBlendTransformInterpolator: the methods of the class, one per function of the original (docs/code-layout.md).
 // Layout: types/NiBlendTransformInterpolator.h
+#include "mem_context.h"
 #include "record_of.h"
 #include "types/NiCloningProcess.h"
 #include "types/NiInterpolator.h"
-#include "tls_block.h"  // ModuleTlsBlock: typing view of the module TLS block
 #include "types/MemoryManager.h"
 #include "types/NiBlendInterpolator.h"
 #include "types/NiBlendTransformInterpolator.h"
@@ -90,9 +90,7 @@ unsigned long long* NiBlendTransformInterpolator::DeletingDtor(char flags /* src
 // sub_140f67af0: allocate 0x48-byte NiBlendTransformInterpolator under TLS tag 0x3F, vtable-init, call sub_140f5b7e0.
 void** NiBlendTransformInterpolator::CreateClone(NiCloningProcess* arg /* src: FO4_PDB */ /* src: GUESS (low) */) {
     SKD_FN(140f67af0);
-    u64 tlsIndex = g_tls_index;  // src: GUESS (medium)
-    ModuleTlsBlock* tlsBase = (ModuleTlsBlock*)((char**)__readgsqword(0x58))[tlsIndex];  // src: GUESS (medium)
-    TagScope tagScope((unsigned*)&tlsBase->memContext, 0x3F);  // src: GUESS (medium)
+    TagScope tagScope((unsigned*)&tls_memContext, 0x3F);  // src: GUESS (medium)
     void** cloneObj = (void**)MemoryManager::Instance().Allocate(0x48, 0, 0);  // src: GUESS (medium)
     if (cloneObj) {
         NiBlendInterpolator_ctor_5ccf0(cloneObj);  // src: GUESS (low)
@@ -186,8 +184,7 @@ NiBlendTransformInterpolator* NiBlendTransformInterpolator::Construct_140f67ea0(
 NiBlendTransformInterpolator* NiBlendTransformInterpolator::CreateObject() {
     SKD_FN(140f67c30);
     // per-thread block; the tag slot at +0x768 is saved and restored around the allocation
-    ModuleTlsBlock* tlsBase = (ModuleTlsBlock*)((char**)__readgsqword(0x58))[g_tls_index];  // src: GUESS (medium)
-    volatile int* tagSlot = (volatile int*)&tlsBase->memContext;  // src: GUESS (medium)
+    volatile int* tagSlot = (volatile int*)&tls_memContext;  // src: GUESS (medium)
     TagRestore g = {tagSlot, *tagSlot};  // src: GUESS (medium)
     *tagSlot = 0x3F;
     NiBlendTransformInterpolator* mem = (NiBlendTransformInterpolator*)MemoryManager::Instance().Allocate(0x48, 0, false);  // src: GUESS (medium)
@@ -203,8 +200,7 @@ NiBlendTransformInterpolator* NiBlendTransformInterpolator::CreateObject() {
 // static
 void** NiBlendTransformInterpolator::Create() {
     SKD_FN(140f68580);
-    char* tls = (char*)__readgsqword(0x58);  // src: GUESS (medium)
-    int* tagSlot = (int*)(*(char**)(tls + (unsigned long long)g_tls_index * 8) + 0x768);  // src: GUESS (medium)
+    int* tagSlot = (int*)&tls_memContext;  // src: GUESS (medium)
     TagScope_140f68580 scope((volatile int*)tagSlot);  // src: GUESS (medium)
     NiBlendInterpolator* interp = (NiBlendInterpolator*)MemoryManager::Instance().Allocate(0x48, 0, false);  // src: GUESS (medium) [retyped interp -> NiBlendInterpolator: GUESS (confidence: medium), read off the code]
     void** out = nullptr;  // src: GUESS (medium)

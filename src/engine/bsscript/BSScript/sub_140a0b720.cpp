@@ -1,5 +1,6 @@
 // name: NativeFunction1<Actor,void,BGSPerk*>::NativeFunction1  // src: GUESS (confidence: high) (calls the NativeFunctionBase ctor, then stores the vtable and a value at +0x50)
 // sub_140a0b720: NativeFunction1<Actor,void,BGSPerk*> ctor
+#include "mem_context.h"
 #include "types/Struct_140a0b720.h"
 #include "skd_ints.h"
 struct BSScript__IVirtualMachine;
@@ -12,7 +13,6 @@ struct Struct_140a0b720_owner {
 };
 static_assert(sizeof(Struct_140a0b720_owner) == 0x10, "Struct_140a0b720_owner layout");
 }
-extern "C" __declspec(thread) unsigned tls_memContext;
 extern "C" char vtbl_141995fa8[];
 extern "C" void* BSScript_NF_util_NativeFunctionBase_ctor(void* self, const char* name, const char* cls, unsigned char isStatic, unsigned int np);  // 1414aa0f0
 extern "C" long long* BSScript_TypeTraits_BGSPerk_QTypeInfo(void* out, BSScript__IVirtualMachine* a2);  // 140a12f00
@@ -23,12 +23,9 @@ extern "C" Struct_140a0b720* sub_140a0b720(Struct_140a0b720* self /* src: GUESS 
     } catch (...) { throw; }
     *(char**)self = vtbl_141995fa8;
     self->unk50 = value;
-    unsigned* tlsTag = &tls_memContext;  // src: GUESS (medium) TLS allocation tag, saved and restored
-    unsigned savedTag = *tlsTag;  // src: GUESS (medium) previous tag value
-    *tlsTag = 0x14;
+    AutoMemContext tag(MC_VM_SYSTEM);
     self->unk28 = 0;
     Struct_140a0b720_owner* owner = (Struct_140a0b720_owner*)self->unk30;  // src: GUESS (low) sub-object pointer
     owner->paramType = *BSScript_TypeTraits_BGSPerk_QTypeInfo(&idSlot, (BSScript__IVirtualMachine*)*idSlot);
-    *tlsTag = savedTag;
     return self;
 }

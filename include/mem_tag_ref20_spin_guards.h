@@ -1,5 +1,6 @@
 // mem_tag_ref20_spin_guards.h -- shared helpers for the bsa18 reconstructions (all in an anonymous namespace).
 #pragma once
+#include "mem_context.h"
 #include "types/MemoryManager.h"
 #include "slots.h"
 #include <intrin.h>
@@ -11,14 +12,6 @@ static __forceinline void* MMAlloc18(unsigned long long size) {
 static __forceinline void MMFree18(void* p) {
   MemoryManager::Instance().Deallocate(p, 0);
 }
-}
-extern "C" __declspec(thread) unsigned tls_memContext;  // module TLS +0x768
-namespace {
-struct TagScope {
-  unsigned old;
-  __forceinline TagScope(unsigned v) { old = tls_memContext; tls_memContext = v; }
-  __forceinline ~TagScope() { tls_memContext = old; }
-};
 }
 namespace {
 // Intrusive-refcount holder: counted sub-object lives at obj+0x20 (vtable at +0, count at +8,

@@ -1,5 +1,6 @@
 // BGSProcedureSandboxExecState: the methods of the class, one per function of the original (docs/code-layout.md).
 // Layout: types/BGSProcedureSandboxExecState.h
+#include "mem_context.h"
 #include "types/BSPathingRequest.h"
 #include "ref_release.h"
 #include "types/BSHandleRefObject.h"
@@ -298,7 +299,6 @@ extern "C" void BSTArrayHeapAllocator_Deallocate(clib::BSTArray<void>* arrayHold
 struct BGSPackageDataPointerTemplate;
 extern "C" void BSTArrayHeapAllocator_dtor(void* self);  // 140ce0f30
 extern "C" void AIProcess_SetSandboxLocation(char* a, char* b);  // 1406f2230
-extern "C" __declspec(thread) unsigned tls_memContext;
 extern "C" void Actor_GetCurrentPathingRequest(Actor* self, void* b);  // 1406a5bc0
 extern "C" unsigned char Actor_IsWaitingOnPath(Actor* self);  // 1406a6960
 extern "C" unsigned int PathingRequestClosePoint_GetClassType();  // 1404f2420
@@ -440,17 +440,6 @@ struct StackObj42 {
     }
     __forceinline ~StackObj42() {
         BSPathingLocation_dtor_b6ab0((Struct_1411b6ab0*)buf);
-    }
-};
-
-struct TagScope {
-    unsigned old;
-    __forceinline TagScope(unsigned tag) {
-        old = tls_memContext;
-        tls_memContext = tag;
-    }
-    __forceinline ~TagScope() {
-        tls_memContext = old;
     }
 };
 
@@ -934,8 +923,7 @@ void BGSProcedureSandboxExecState::ProcessHigh(unsigned long long** context /* s
 
     if (needsRepath) {
         if (!Actor_IsWaitingOnPath(actor) && BGSAIOperationsMeter_CheckAndLogPermissionForPathing(BGSAIOperationsMeter_pInstance)) {
-            unsigned oldTag = tls_memContext;
-            tls_memContext = 0x4E;
+            AutoMemContext tag(MC_NM_PATH);
             char* anchor = (char*)this->location;
             float r = ((float (*)(void*))(*(const IAIWorldLocation_vtbl**)anchor)->GetRadius)(anchor);  // class: RECORDED (receiver seen in the original game)
             float rad = r > 35.0f ? r : 35.0f;
@@ -957,7 +945,6 @@ void BGSProcedureSandboxExecState::ProcessHigh(unsigned long long** context /* s
             ((Struct_14047e230_nr*)nr)->flags = (((Struct_14047e230_nr*)nr)->flags & 0xFE) | 2;
             Actor_SetPathfindingGoal_a56b0(actor, (char**)reqSlot);
             this->state = 1;
-            tls_memContext = oldTag;
         }
         goto L65;
     }
@@ -1053,8 +1040,7 @@ L59:
                 TESObjectREFR* nextSpot = 0;
                 BSPointerHandleManagerInterface_GetSmartPointer_7ed00(&hh, (char**)&nextSpot);
                 if (nextSpot) {
-                    unsigned oldTag = tls_memContext;
-                    tls_memContext = 0x4E;
+                    AutoMemContext tag(MC_NM_PATH);
                     IAIWorldLocation* anchor = this->location;
                     float r = ((float (*)(void*))(*(const IAIWorldLocation_vtbl**)anchor)->GetRadius)(anchor);  // class: RECORDED (receiver seen in the original game)
                     float rad = r > 35.0f ? r : 35.0f;
@@ -1073,7 +1059,6 @@ L59:
                     this->state = 1;
                     *(unsigned int*)&this->nextTimeToScanWorld = 0xFF7FFFFFu;
                     noNewPath = 0;
-                    tls_memContext = oldTag;
                 }
                 if (nextSpot)
                     rel(nextSpot);
@@ -1304,7 +1289,7 @@ void BGSProcedureSandboxExecState::ProcessLow(char*** targetHolder /* src: GUESS
                 Opaque_14047eee0_v25* ownerPoint = (Opaque_14047eee0_v25*)ownerObj->GetLocationCoord();  // src: GUESS (low)
                 Actor_WarpTo(actor, (long long)ownerPoint, facing, 0.0f, (long long)ownerCell, (long long)ownerSpace, 0);  // src: GUESS (low)
             } else {
-                TagScope tag(0x4E);
+                AutoMemContext tag(MC_NM_PATH);
                 AllocObj* obj = new AllocObj();
                 BSTSmartPointer_assign_sub((void**)heldRef, obj);
                 IAIWorldLocation* owner3 = this->location;  // src: GUESS (low)

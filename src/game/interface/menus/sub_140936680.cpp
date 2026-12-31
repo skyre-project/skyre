@@ -1,5 +1,6 @@
 // name: ShowHUDNotification  // src: GUESS (confidence: medium) (formats localized text into HUDData, sets type 0x1A, dispatches via UIMessageQueue::AddMessage)
 // sub_140936680: formats a localized notification string into a UI message and dispatches it
+#include "mem_context.h"
 #include "types/BSSysInfoSystemUtility.h"
 #include "types/UIMessageQueue.h"
 #include "types/MemoryManager.h"
@@ -12,7 +13,6 @@
 struct BSSysInfoSystemUtility;
 struct MemoryManager;
 
-extern "C" __declspec(thread) unsigned tls_memContext;
 
 extern "C" int crt_memmove_s_0c1d0(void* dest, unsigned long long destSize, const void* src, unsigned long long count);  // 14010c1d0
 extern "C" void crt_memcpy_s_0c240(void* dst, unsigned long long dstSize, const void* src, unsigned long long count);  // 14010c240
@@ -24,23 +24,8 @@ extern "C" const char* DAT_1420acc80;
 extern "C" UIMessageQueue* DAT_1421a05c0;
 extern "C" InterfaceStrings* DAT_1421a05c8;  // class: InterfaceStrings (src: COMMONLIB InterfaceStrings::Singleton; layout checked against the original constructor)
 
-namespace {
-struct TagScope {
-    unsigned* slot;
-    unsigned old;
-    __forceinline TagScope(unsigned tag) {
-        slot = &tls_memContext;
-        old = *slot;
-        *slot = tag;
-    }
-    __forceinline ~TagScope() {
-        *slot = old;
-    }
-};
-}
-
 extern "C" void sub_140936680(const char* text /* src: GUESS (medium) */, int payload /* src: GUESS (low) */) {
-    TagScope tag(0x46);
+    AutoMemContext tag(MC_UI_SYSTEM);
     if (!text || !*text)
         return;
 

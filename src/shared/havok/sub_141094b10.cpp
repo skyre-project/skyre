@@ -1,5 +1,6 @@
 // name: hkpMoppCode::Load  // src: GUESS (confidence: medium) (allocates a 0x40-byte MOPP code object, reads its size, info and data from NiStream, returns codeSiz)
 // sub_141094b10: allocate and deserialize hkpMoppCode from stream
+#include "mem_context.h"
 #include "types/hkMemoryAllocator.h"
 #include "types/hkMemoryRouter.h"
 #include "types/NiBinaryStream.h"
@@ -35,7 +36,6 @@ struct MoppCode {
 };
 }
 
-extern "C" __declspec(thread) unsigned tls_memContext;
 extern "C" unsigned int DAT_14325a844;
 extern "C" void* vtbl_141820be0[];
 extern "C" void** DAT_1420bce08;
@@ -43,21 +43,9 @@ extern "C" __m128 DAT_141a866b0;
 
 extern "C" void hkArrayUtil_reserve(void* alloc, void* d, int count, int elemSize);  // 140aa36f0
 
-namespace {
-struct TagScope {
-    unsigned old;
-    __forceinline TagScope(unsigned tag) : old(tls_memContext) {
-        tls_memContext = tag;
-    }
-    __forceinline ~TagScope() {
-        tls_memContext = old;
-    }
-};
-}
-
 // locals: src: GUESS (confidence: medium) (named from their use)
 extern "C" __int64 sub_141094b10(NiStream* self, MoppCode** outCode /* src: GUESS (medium) */) {
-    TagScope scope(0x39);  // src: GUESS (low) RAII tag scope for the allocation
+    AutoMemContext scope(MC_HAVOK_MOPP);  // src: GUESS (low) RAII tag scope for the allocation
 
     hkMemoryRouter* tls = (hkMemoryRouter*)TlsGetValue(hkMemoryRouter_s_memoryRouter);  // src: GUESS (low) thread-local allocator table
     hkMemoryAllocator* alloc = tls->heap;  // src: GUESS (medium) allocator object

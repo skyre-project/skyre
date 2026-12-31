@@ -1,5 +1,6 @@
 // name: `anonymous namespace'::TrapHitArguments::operator()  // src: LE_MAP (by vtable slot, confidence: high: slot 0x1 of BSScript::IFunctionArguments; the LE vtable of the class has the same number of slots and this function there; 16 of 16 other sourced functions in this slot have the name)
 // sub_1409ef3d0: packs a 10-element Papyrus Variable array from an object at [a1+8]
+#include "mem_context.h"
 #include "types/_A0x025735f6__TrapHitArguments.h"
 #include <stdint.h>
 
@@ -25,7 +26,6 @@ struct Struct_1409ef3d0_unk08 {
 static_assert(sizeof(Struct_1409ef3d0_unk08) == 0x50, "Struct_1409ef3d0_unk08 layout");
 }
 
-extern "C" __declspec(thread) unsigned tls_memContext;
 
 namespace {
 struct Variant;
@@ -41,15 +41,6 @@ extern "C" void BSScript_Variable_Cleanup(void* v);  // 141491a00
 extern "C" void BSScript_Variable_Assign(void* dst, void* src);  // 141491b00
 
 namespace {
-struct TagScope {
-    unsigned old;
-    __forceinline TagScope(unsigned tag) : old(tls_memContext) {
-        tls_memContext = tag;
-    }
-    __forceinline ~TagScope() {
-        tls_memContext = old;
-    }
-};
 
 struct Variant {
     unsigned long long type;
@@ -100,7 +91,7 @@ struct Variant {
 }  // namespace
 
 extern "C" bool sub_1409ef3d0(_A0x025735f6__TrapHitArguments* self /* src: GUESS (low) */, Arr* out /* src: GUESS (medium) */) {
-    TagScope tagScope(0x14);  // src: GUESS (medium)
+    AutoMemContext tagScope(MC_VM_SYSTEM);  // src: GUESS (medium)
     BSTArray_T_SetSize(out, 10);
 
     out->data[0] = Variant(((Struct_1409ef3d0_unk08*)self->trapHitEvent)->unk08, self->unk10);

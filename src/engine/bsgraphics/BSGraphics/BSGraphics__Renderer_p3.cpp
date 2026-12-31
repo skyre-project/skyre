@@ -1,6 +1,7 @@
 // BSGraphics__Renderer: the methods of the class, one per function of the original (docs/code-layout.md).
 // Layout: types/BSGraphics__Renderer.h
 // Part 3: methods whose helper headers / declarations cannot share a translation unit with BSGraphics__Renderer.cpp.
+#include "mem_context.h"
 #include "types/BSGraphics__Renderer.h"
 #include "types/BSGraphics__RenderTargetProperties.h"
 #include "public_slots.h"
@@ -9,7 +10,6 @@
 #include <windows.h>
 #include "global_names.h"  // global names
 #include "skd_ints.h"
-#include "tls_block.h"  // ModuleTlsBlock: typing view of the module TLS block
 #include "types/MemoryManager.h"
 #include <intrin.h>
 #include <stddef.h>
@@ -352,8 +352,7 @@ long long BSGraphics__Renderer::CreateCubeMapRenderTargetSlot(unsigned int index
 // Tagged TLS scope + vtable query, lazy-init, 0x28-byte alloc and init, vtable notify (sub_14100d990).
 void* BSGraphics__Renderer::CreateRenderTexture(int width /* src: GUESS (low) */, int height /* src: GUESS (low) */) {
     SKD_FN(14100d990);
-    ModuleTlsBlock** tls = (ModuleTlsBlock**)__readgsqword(0x58);
-    TagScope tag /* src: GUESS (medium) */ ((int*)&tls[g_tls_index]->memContext);  // restores the tag word on return
+    TagScope tag /* src: GUESS (medium) */ ((int*)&tls_memContext);  // restores the tag word on return
     Req req /* src: GUESS (medium) */;
     req.a = width;
     req.b = height;
@@ -401,7 +400,7 @@ void* BSGraphics__Renderer::CreateRenderTexture(int width /* src: GUESS (low) */
 // outBuf stays pointer-sized: the caller's stack buffer is passed through to sub_14101ee90 unchanged
 long long BSGraphics__Renderer::CleanupDynamicTriShapeData(BSResourceNiBinaryStream* outBuf /* src: GUESS (medium) */) {
     SKD_FN(14100dcc0);
-    TagScope_14100dcc0 g((unsigned*)((char*)*((void**)__readgsqword(0x58) + g_tls_index) + 0x768));
+    TagScope_14100dcc0 g(&tls_memContext);
     Struct_14100dcc0_result* result = 0;  // src: GUESS (medium)
     char buf[0x80];  // src: GUESS (medium)
     LoadDDSFromStream(BSGraphics_pDevice, outBuf, &result, buf, 0, 0);

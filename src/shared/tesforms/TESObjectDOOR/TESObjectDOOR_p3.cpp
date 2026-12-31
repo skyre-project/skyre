@@ -1,6 +1,7 @@
 // TESObjectDOOR: the methods of the class, one per function of the original (docs/code-layout.md).
 // Layout: types/TESObjectDOOR.h
 // Part 3: methods whose helper headers / declarations cannot share a translation unit with TESObjectDOOR.cpp.
+#include "mem_context.h"
 #include <stdint.h>
 #include <stddef.h>
 #include "types/TESObjectDOOR.h"
@@ -15,7 +16,6 @@ struct Struct_140284b20_form {
 };
 static_assert(sizeof(Struct_140284b20_form) == 0x41, "Struct_140284b20_form layout");
 }
-extern "C" __declspec(thread) unsigned tls_memContext;
 struct IAllocatorFunctor {
     void* vtbl;
     void* alloc;
@@ -23,18 +23,6 @@ struct IAllocatorFunctor {
 extern "C" void* vtbl_1417e16e8[];
 extern "C" unsigned int BSTArrayBase_AddUninitialized(void* size, void* alloc, unsigned int cap, unsigned int arg);  // 140ce0a20
 namespace {
-struct TagScope {
-    unsigned* slot;
-    unsigned old;
-    __forceinline TagScope(unsigned tag) {
-        slot = &tls_memContext;
-        old = *slot;
-        *slot = tag;
-    }
-    __forceinline ~TagScope() {
-        *slot = old;
-    }
-};
 
 struct Arr {
     void** data;
@@ -45,17 +33,6 @@ struct Arr {
 }
 extern "C" void BSTArrayHeapAllocator_Deallocate(void* holder) throw(...);  // 140ce0ed0
 namespace {
-
-struct TagScope_140284ce0 {
-    unsigned old;
-    __forceinline TagScope_140284ce0(unsigned tag) {
-        old = tls_memContext;
-        tls_memContext = tag;
-    }
-    __forceinline ~TagScope_140284ce0() {
-        tls_memContext = old;
-    }
-};
 
 struct Arr_140284ce0 {
     void* data;
@@ -69,7 +46,7 @@ struct Arr_140284ce0 {
 // sub_140284b20: conditionally adds form pointer to array at a1 + 0xB8
 void TESObjectDOOR::AddRandomTeleport(char* form /* src: GUESS (medium) */) {
     SKD_FN(140284b20);
-    TagScope tag(0x65);  // src: GUESS (low)  // RAII slot tag, restored on exit
+    AutoMemContext tag(MC_GAME_FORMS);  // src: GUESS (low)  // RAII slot tag, restored on exit
     if (!form)
         return;
     uint8_t formType = ((Struct_140284b20_form*)form)->formType;  // src: GUESS (medium)  // form type byte at +0x1A
@@ -109,7 +86,7 @@ void TESObjectDOOR::AddRandomTeleport(char* form /* src: GUESS (medium) */) {
 // Reconstructs sub_140284ce0: clears the BSTArray at self->randomTeleports (+0xB8) under TLS alloc tag 0x65
 void TESObjectDOOR::ClearRandomTeleportList() {
     SKD_FN(140284ce0);
-    TagScope_140284ce0 scope(0x65);  // src: GUESS (medium) -- RAII tag restore
+    AutoMemContext scope(MC_GAME_FORMS);  // src: GUESS (medium) -- RAII tag restore
     // Element layout of randomTeleports is not in the header; view it through Arr_140284ce0.
     Arr_140284ce0* arr = (Arr_140284ce0*)&this->randomTeleports;  // src: GUESS (medium)
     if (arr->data) {

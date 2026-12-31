@@ -1,7 +1,7 @@
 // BSFrustumFOVController: the methods of the class, one per function of the original (docs/code-layout.md).
 // Layout: types/BSFrustumFOVController.h
+#include "mem_context.h"
 #include "types/NiObjectNET.h"
-#include "tls_block.h"  // ModuleTlsBlock: typing view of the module TLS block
 #include "types/MemoryManager.h"
 #include "types/NiRefObject.h"
 #include "types/BSFrustumFOVController.h"
@@ -98,8 +98,7 @@ struct TagScope_140f8d610 {
 // Allocates an NiVisController (0x50 bytes) under a TLS tag scope, runs sub_140f97ed0 on it, and returns it.
 BSFrustumFOVController* BSFrustumFOVController::CreateClone(Opaque_140f8d4e0_cloning* kCloning /* name src: FO4_PDB */) {
     SKD_FN(140f8d4e0);
-    ModuleTlsBlock** tlsSlots = (ModuleTlsBlock**)__readgsqword(0x58);  // src: GUESS (medium)
-    int* tagSlot = (int*)&tlsSlots[g_tls_index]->memContext;  // src: GUESS (medium)
+    int* tagSlot = (int*)&tls_memContext;  // src: GUESS (medium)
     TagScope tag(tagSlot);
     NiFloatInterpController* niVis = (NiFloatInterpController*)MemoryManager::Instance().Allocate(0x50ull, 0u, false);  // src: GUESS (medium)
     if (niVis) {
@@ -226,7 +225,7 @@ BSFrustumFOVController* BSFrustumFOVController::DeletingDtor(unsigned int flags 
 // static
 BSFrustumFOVController* BSFrustumFOVController::CreateObject() {
     SKD_FN(140f8d610);
-    unsigned int* tag = (unsigned int*)(*(char**)(__readgsqword(0x58) + (unsigned long long)g_tls_index * 8) + 0x768);  // src: GUESS (low) TLS tag slot
+    unsigned int* tag = &tls_memContext;  // src: GUESS (low) TLS tag slot
     TagScope_140f8d610 guard(tag);
     BSFrustumFOVController* obj;  // src: GUESS (medium) returned instance
     BSFrustumFOVController* mem = (BSFrustumFOVController*)MemoryManager::Instance().Allocate(0x50ull, 0u, false);  // src: GUESS (medium) raw allocation

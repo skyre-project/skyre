@@ -1,5 +1,6 @@
 // NPCAutoCalc: the methods of the class, one per function of the original (docs/code-layout.md).
 // Layout: types/NPCAutoCalc.h
+#include "mem_context.h"
 #include "types/NPCAutoCalc.h"
 #include "types/MemoryManager.h"
 #include <intrin.h>
@@ -32,19 +33,10 @@ struct Struct_1403c9480_r {
 };
 static_assert(sizeof(Struct_1403c9480_r) == 0x18, "Struct_1403c9480_r layout");
 }
-extern "C" __declspec(thread) unsigned tls_memContext;
 extern "C" __declspec(thread) char* tls_npcAutoCalcStorage;
 struct MemoryManager;
 extern "C" volatile long long DAT_1431e0460;
 // 140cde250
-namespace {
-struct TagScope {
-    unsigned old;
-    TagScope(unsigned t) : old(tls_memContext) { tls_memContext = t; }
-    ~TagScope() { tls_memContext = old; }
-};
-}
-
 // sub_1403c9480  name: NPCAutoCalc::GetAVWeightPairPool  // src: LE_MAP (?GetAVWeightPairPool@NPCAutoCalc@@YAPAVAVWeightPairPool@1@XZ, matched within its source file (tools: small pool), confidence: high: second source: the FO4 pair found the same way)
 // sub_1403c9480: per-thread scratch block getter.  On first use by a thread (TLS slot +0x668 empty) allocates a 0x200-byte
 // block (alloc tag 0x68) -- 8-byte header then 21 records {u64 0, u32 -1, u32 0, u64 0, u64 0} laid out from +8 -- stores
@@ -54,7 +46,7 @@ struct TagScope {
 char* NPCAutoCalc::GetAVWeightPairPool() {
     SKD_FN(1403c9480);
     if (!tls_npcAutoCalcStorage) {
-        TagScope ts(0x68);
+        AutoMemContext ts(MC_GAME_ACTOR);
         char* blk = (char*)MemoryManager::Instance().Allocate(0x200, 0, false);
         if (blk) {
             *(unsigned long long*)blk = 0;

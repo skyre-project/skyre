@@ -1,6 +1,7 @@
 // bhkWorldObject: the methods of the class, one per function of the original (docs/code-layout.md).
 // Layout: types/bhkWorldObject.h
 // Part 2: methods whose helper headers / declarations cannot share a translation unit with bhkWorldObject.cpp.
+#include "mem_context.h"
 #include "types/HavokCollidableRecord.h"
 #include "types/ahkpWorld.h"
 #include "types/bhkRefObject.h"
@@ -50,19 +51,6 @@ static_assert(sizeof(Struct_141048570_target) == 0x18, "Struct_141048570_target 
 extern "C" void bhkWorld_LockForWrite(void*);  // 14104fce0
 extern "C" void bhkWorld_UnlockForWrite(void*);  // 14104fd00
 extern "C" void bhkWorld_UpdateCollisionFilter(bhkSerializable*, bhkRefObject*);  // 14104fb60
-namespace {
-extern "C" __declspec(thread) unsigned tls_memContext;
-
-struct TagScope_141048570 {
-    unsigned saved;
-    TagScope_141048570() {
-        saved = tls_memContext;
-        tls_memContext = 0x35;
-    }
-    ~TagScope_141048570() { tls_memContext = saved; }
-};
-}
-
 // sub_141047b20  name: bhkWorldObject::GetCollidable  // src: GUESS (confidence: medium) (returns referencedObject+0x20, the hkpCollidable offset in hkpWorldObject; brackets with world lock )
 // sub_141047b20 -- obj = this->+0x10; if (!obj) return 0; p = this->vf[0x140](); if (p && p->+0x430) sub_14104fce0(it);
 // if (p && p->+0x430) sub_14104fd00(it); return obj + 0x20. Compile: -EHs with per-call try/catch wrappers.
@@ -97,7 +85,7 @@ void bhkWorldObject::UpdateCFilter() {
 // Scope-guarded release of a refcounted object reached from a1; sets/restores TLS tag 0x35, returns saved tag.
 unsigned bhkWorldObject::ReleaseReferencedObject() {
     SKD_FN(141048570);
-    TagScope_141048570 tag;  // src: GUESS (medium) (RAII guard that restores the TLS tag on exit)
+    AutoMemContext tag(MC_HAVOK_SHAPE);  // src: GUESS (medium) (RAII guard that restores the TLS tag on exit)
     // referencedObject at +0x10; the +0x20 offset is into the referenced object, so keep it byte-addressed
     Struct_141048570_ref* ref = (Struct_141048570_ref*)this->referencedObject;  // src: GUESS (medium)
     char* refSlot = ref ? (char*)&ref->collidableShape : 0;  // src: GUESS (low)
@@ -112,5 +100,5 @@ unsigned bhkWorldObject::ReleaseReferencedObject() {
             }
         }
     }
-    return tag.saved;
+    return tag.iOldMemContext;
 }

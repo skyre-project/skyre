@@ -1,5 +1,7 @@
 // Actor: the methods of the class, one per function of the original (docs/code-layout.md).
 // Layout: types/Actor.h
+#include "mem_context.h"
+#include "mem_context.h"
 #include "types/IMovementControllerRegisterInterface.h"
 #include "types/BSRandom.h"
 #include "types/ModelLoader.h"
@@ -2970,18 +2972,6 @@ extern "C" long long ProcessLists_RemoveReferenceMuzzleFlash(long long self, TES
 extern "C" bool BSSoundHandle_IsValid(int* self);  // 140cc9730
 extern "C" bool BSSoundHandle_NonForwardingRelease(int* self);  // 140cc9dd0
 namespace {
-struct TagScope_140671010 {
-    unsigned* slot;
-    unsigned old;
-    __forceinline TagScope_140671010(unsigned tag) {
-        slot = &tls_memContext;
-        old = *slot;
-        *slot = tag;
-    }
-    __forceinline ~TagScope_140671010() {
-        *slot = old;
-    }
-};
 
 struct SoundHandle {
     int id;
@@ -3117,19 +3107,6 @@ extern "C" void TESLeveledList_CalculateCurrentFormList(long long* self, unsigne
 extern "C" void InventoryChanges_InitScripts(Owner* self);  // 140232ac0
 namespace {
 
-struct TagScope_140672b90 {
-    unsigned int* p;
-    unsigned int old;
-    __forceinline TagScope_140672b90(unsigned int tag) {
-        p = &tls_memContext;
-        old = *p;
-        *p = tag;
-    }
-    __forceinline ~TagScope_140672b90() {
-        *p = old;
-    }
-};
-
 struct Entry {
     char* obj;
     uint16_t count;
@@ -3264,30 +3241,7 @@ extern "C" float AiFormulas_ApplySpeechCraftFavorModifier(float a, float b);  //
 extern "C" char PlayerCharacter_CalculateRelationshipShouldIgnoreCrime(long long, long long*, int);  // 140758680
 extern "C" void bhkCharacterController_SetWorld(bhkCharacterController* self, bhkWorld* newTarget);  // 141064570
 extern "C" void* DAT_1431df418;
-namespace {
-struct TagScope_140676e90 {
-    unsigned* slot;
-    unsigned old;
-    explicit TagScope_140676e90(unsigned v) {
-        slot = &tls_memContext;
-        old = *slot;
-        *slot = v;
-    }
-    ~TagScope_140676e90() { *slot = old; }
-};
-}
 extern "C" char bhkWorld_RemoveObjects(NiAVObject* self, unsigned char b, unsigned char force);  // 14104ca70
-namespace {
-struct TagScope_140677000 {
-    unsigned old;
-    __forceinline TagScope_140677000(unsigned tag) : old(tls_memContext) {
-        tls_memContext = tag;
-    }
-    __forceinline ~TagScope_140677000() {
-        tls_memContext = old;
-    }
-};
-}
 extern "C" void TESObjectREFR_SetLocationOnReference(TESObjectREFR* self, const float* pos);  // 1402f0ef0
 extern "C" char DAT_1419ba670[];
 namespace {
@@ -3430,16 +3384,6 @@ extern "C" void MovementControllerNPC_ProcessMessages(char* self);  // 1407977b0
 extern "C" bool bhkCharacterController_CheckGoodPos(Actor* self, void* arg, const char* flags, bool doSecond);  // 141063e80
 namespace {
 
-struct TagScope_14067bac0 {
-    unsigned old;
-    __forceinline TagScope_14067bac0(unsigned tag) : old(tls_memContext) {
-        tls_memContext = tag;
-    }
-    __forceinline ~TagScope_14067bac0() {
-        tls_memContext = old;
-    }
-};
-
 struct RefGuard_14067bac0 {
     char* p;
     __forceinline RefGuard_14067bac0() : p(nullptr) {}
@@ -3499,15 +3443,6 @@ struct SmartPtr_14067be00 {
     }
 };
 
-struct TagScope_14067be00 {
-    unsigned old;
-    __forceinline TagScope_14067be00(unsigned tag) : old(tls_memContext) {
-        tls_memContext = tag;
-    }
-    __forceinline ~TagScope_14067be00() {
-        tls_memContext = old;
-    }
-};
 }
 extern "C" void Actor_SetLifeState(Actor* self, unsigned wanted);  // 140693200
 extern "C" unsigned int AIProcess_ComputeLastTimeProcessed(char* a);  // 1406e8370
@@ -3887,19 +3822,6 @@ extern "C" char* DialoguePackage_GetActorStartedConversation(char* a, char* b); 
 extern "C" char* DialoguePackage_GetTargetOfConversation(char* a, char* b);  // 1407b9450
 namespace {
 
-struct TagScope_14068f730 {
-    unsigned* slot;
-    unsigned old;
-    __forceinline TagScope_14068f730(unsigned tag) {
-        slot = &tls_memContext;
-        old = *slot;
-        *slot = tag;
-    }
-    __forceinline ~TagScope_14068f730() {
-        *slot = old;
-    }
-};
-
 struct SmartPtr_14068f730 {
     char* p;
     __forceinline SmartPtr_14068f730() : p(nullptr) {}
@@ -3931,17 +3853,6 @@ extern "C" bool FleePackage_FindTeleportDoor(FleePackage* self, TESObjectREFR* r
 extern "C" void Actor_AddUniqueToFormArray(char* self, int* val);  // 1407baad0
 extern "C" unsigned int FleePackage_SetRefFleeTo(void* self, TESObjectREFR* refr);  // 1407bad70
 namespace {
-
-struct TagScope_140690420 {
-    unsigned oldTag;
-    __forceinline TagScope_140690420(unsigned tag) {
-        oldTag = tls_memContext;
-        tls_memContext = tag;
-    }
-    __forceinline ~TagScope_140690420() {
-        tls_memContext = oldTag;
-    }
-};
 
 struct PackageObj {
     char pad[0x118];
@@ -3985,16 +3896,6 @@ extern "C" void PackageTarget_SetTargType(char* a, int b);  // 1404a5bd0
 extern "C" void PackageTarget_SetTargReferenceHandle(char* a, char* b);  // 1404a5c90
 extern "C" bool Actor_IsBeingRidden(Actor* self);  // 1406be200
 extern "C" unsigned char sub_1406f2b00(char* a);
-namespace {
-extern "C" __declspec(thread) unsigned tls_memContext;   // module TLS +0x768
-
-struct TagScope_140691370 {
-    unsigned* p;
-    unsigned old;
-    TagScope_140691370() : p(&tls_memContext), old(*p) { *p = 0x70; }
-    ~TagScope_140691370() { *p = old; }
-};
-}
 extern "C" void* ExtraDataList_GetFollowerExtra(char* a);  // 140162d00
 extern "C" void* Actor_GetCurrentActorMover(Actor* self);  // 1406a5540
 extern "C" unsigned int AIProcess_ClearTarget(char* a);  // 1406e97b0
@@ -4110,17 +4011,6 @@ struct SmartPtr1 {
     }
 };
 
-struct TagScope_1406936b0 {
-    unsigned oldTag;
-    __forceinline TagScope_1406936b0(unsigned tag) {
-        oldTag = tls_memContext;
-        tls_memContext = tag;
-    }
-    __forceinline ~TagScope_1406936b0() {
-        tls_memContext = oldTag;
-    }
-};
-
 struct SpinLock {
     volatile unsigned long owner;
     volatile long count;
@@ -4198,17 +4088,6 @@ extern "C" void ProcessLists_AddReference(ProcessLists* self, int* val, int idx)
 extern "C" void ProcessLists_InsertAliveActor(char* self, int* entryId);  // 14077e410
 extern "C" bool ActorMover_IsPathing(ActorMover* self);  // 140791c00
 namespace {
-
-struct TagScope_140694850 {
-    unsigned oldTag;
-    __forceinline TagScope_140694850(unsigned tag) {
-        oldTag = tls_memContext;
-        tls_memContext = tag;
-    }
-    __forceinline ~TagScope_140694850() {
-        tls_memContext = oldTag;
-    }
-};
 
 struct SpinLockGuard_140694850 {
     volatile long* lock;
@@ -4654,24 +4533,11 @@ extern "C" float Actor_GetEyeLevel(Actor* self);  // 140687450
 #define COPYR(node) { outPos[0] = *(unsigned*)&((NiAVObject*)node)->world.translate.x; unsigned y = *(unsigned*)&((NiAVObject*)node)->world.translate.y; outPos[2] = *(unsigned*)&((NiAVObject*)node)->world.translate.z; outPos[1] = y; return outPos; }
 extern "C" void ProcessLists_AddUniqueHandleToArray(long long p, unsigned* q);  // 1407882b0
 extern "C" void TESNPC_StoreUniqueActor(Actor* p);  // 1403bef50
-namespace {
-struct TagScope_1406a51c0 {
-    unsigned* p;
-    unsigned old;
-    TagScope_1406a51c0(unsigned* pp, unsigned v) : p(pp), old(*pp) { *pp = v; }
-    ~TagScope_1406a51c0() { *p = old; }
-};
-}
 extern "C" char* DAT_14219e5c0;
 extern "C" void ActorMover_ClearPath(void*);  // 140790790
 extern "C" char Actor_HasRequestedFlight(long long);  // 1406a4470
 extern "C" void ActorMover_StopMoving(void*, float);  // 140790400
 namespace {
-struct TagScope_1406a6050 {
-    unsigned old;
-    __forceinline TagScope_1406a6050(unsigned v) { old = tls_memContext; tls_memContext = v; }
-    __forceinline ~TagScope_1406a6050() { tls_memContext = old; }
-};
 typedef void (*Vf)(void*);
 __forceinline void release(long long h) {
     int old = _InterlockedExchangeAdd(&((TESObjectREFR*)h)->_refCount, -1);
@@ -5122,16 +4988,6 @@ extern "C" void AIProcess_ModNumberGuardsArresting(char* a, char* b);  // 1406fd
 extern "C" void AIProcess_SetRegenDelay(AIProcess* self, int regenKind, float delaySeconds);  // 1407001c0
 namespace {
 
-struct TagScope_1406c9b20 {
-    unsigned old;
-    __forceinline TagScope_1406c9b20(unsigned tag) : old(tls_memContext) {
-        tls_memContext = tag;
-    }
-    __forceinline ~TagScope_1406c9b20() {
-        tls_memContext = old;
-    }
-};
-
 struct RefPtr_1406c9b20 {
     char* p;
     __forceinline RefPtr_1406c9b20() : p(nullptr) {}
@@ -5310,14 +5166,6 @@ extern "C" char TESSpellList_AddSpell_f18e0(char* a, char* b);  // 1401f18e0
 extern "C" void AIProcess_SetMaxAlpha(char* a, float b);  // 140702990
 extern "C" char DAT_141b5be28[];
 extern "C" void sub_1406d93d0(char* arg /* src: GUESS (low) */);
-namespace {
-struct TagScope_1406d4b90 {
-    unsigned* slot;  // src: GUESS (medium) (TLS tag slot pointer)
-    unsigned old;    // src: GUESS (medium) (saved tag value)
-    TagScope_1406d4b90(unsigned* s /* src: GUESS (medium) */, unsigned v /* src: GUESS (medium) */) : slot(s), old(*s) { *s = v; }
-    ~TagScope_1406d4b90() { *slot = old; }
-};
-}
 extern "C" float MagicUtilities_GetCooldownTimer(void* a2);  // 1405d5ba0
 extern "C" unsigned char EffectItem_IsHostile(char* a);  // 1401489c0
 extern "C" float CombineResistancePercents(float resistA, float resistB);  // 140421e80
@@ -6673,7 +6521,7 @@ void Actor::Predestroy() {
         this->RemoveFromHandleTable();
     }
 
-    TagScope_140671010 tagScope(0x68);
+    AutoMemContext tagScope(MC_GAME_ACTOR);
 
     SoundHandle ambientSound;
     ExtraDataList_GetSound(&this->extraList, &ambientSound.id);
@@ -7182,7 +7030,7 @@ void Actor::AddDeathItems() {
     SKD_FN(140672b90);
     TESObjectREFR* refr /* src: GUESS (high) */ = this;
     Actor* const self_ = (Actor*)refr;
-    TagScope_140672b90 tag(0x68);
+    AutoMemContext tag(MC_GAME_ACTOR);
     TESBoundObject* refBase = self_->data.objectReference;  // src: GUESS (medium)
     Struct_140672b90_refData* refData = ((Struct_140672b90_refBase*)refBase)->deathItem;           // src: GUESS (medium) ; null -> nothing to add
     if (!refData)
@@ -7254,11 +7102,6 @@ const unsigned short kHelloSubtype = 0x4F;
 const unsigned short kTopicInfoBit6 = 0x40;         // TOPIC_INFO_DATA::flags
 const int kDialogueVoiceCategory = 136;             // index of the default object
 
-struct DialogueAllocationTag {
-    unsigned int previous = tls_memContext;
-    __forceinline DialogueAllocationTag() { tls_memContext = 0x75; }
-    __forceinline ~DialogueAllocationTag() { tls_memContext = previous; }
-};
 
 struct MovementControllerPointer {
     MovementControllerNPC* object;
@@ -7399,7 +7242,7 @@ __forceinline void LeaveConversation(Actor* actor, TESTopicInfo* greeting, bool 
 // opening line if it fits. Returns false if a forced greeting is impossible now or has to wait until the actor stands.
 unsigned int Actor::SetDialogueWithPlayer_140672e30(bool begin, bool isForceGreet, TESTopicInfo* topic) {
     SKD_FN(140672e30);
-    DialogueAllocationTag tag;
+    AutoMemContext tag(MC_AI_DIALOGUE);
     if (isForceGreet) {
         if (PlayerCharacter_TestAiControlledFromPos(g_pPlayer) || g_pPlayer->IsOnMount())
             return false;
@@ -7594,7 +7437,7 @@ static __forceinline bool TestBit_140674b90(unsigned int flags, unsigned int bit
 // body: MUDCRAB (unmapped/support/Actor_674b90.cpp)
 void Actor::SetCurrentScene_140674b90(BGSScene* scene /* src: GUESS (high) */) {
     SKD_FN(140674b90);
-    TagScope_140677000 scope(0x73);
+    AutoMemContext scope(MC_AI_PROCESS);
     if (!TestBit_140674b90(pSaveLoadGame->globalFlags, 1) && !tls_saveLoad) {
         this->boolFlags &= ~1u;
     }
@@ -7875,7 +7718,7 @@ unsigned int Actor::DetachCharController() {
 // sub_140676e90: sets TLS tag 0x36 for scope, calls vfunc+0x538, runs conditional callee chain on a1+0xF8, returns bool.
 unsigned int Actor::RemoveCharController() {
     SKD_FN(140676e90);
-    TagScope_140676e90 ts(0x36);
+    AutoMemContext ts(MC_HAVOK_CONTROLLER);
     unsigned char detached = ((unsigned char (*)(char*))(*(const Actor_vtbl**)this)->DetachCharController)((char*)this);  // src: GUESS (low)
     AIProcess* proc = this->currentProcess;  // src: GUESS (low)
     if (proc) {
@@ -7922,7 +7765,7 @@ unsigned int Actor::DetachHavok() {
 // sub_140677000: enters critical section at +0x290 under TLS alloc tag 0x36, calling sub_14066ff80 if uncontended.
 void Actor::InitHavok() {
     SKD_FN(140677000);
-    TagScope_140677000 scope(0x36);  // src: GUESS (medium) (RAII guard for the TLS alloc tag)
+    AutoMemContext scope(MC_HAVOK_CONTROLLER);  // src: GUESS (medium) (RAII guard for the TLS alloc tag)
     // Actor's critical section lives at +0x290 (not in the header yet)
     LPCRITICAL_SECTION cs = (LPCRITICAL_SECTION)&this->physicsLock; // src: GUESS (high)
     if (TryEnterCriticalSection(cs))
@@ -8247,7 +8090,7 @@ void Actor::Update(float deltaTime /* src: GUESS (medium) */) {
 
     // Package at +0x150 is the current package used for the tracked-state call
     if (this->movementController) {
-        TagScope_14067bac0 scope(0x50);  // src: GUESS (low)
+        AutoMemContext scope(MC_NM_MOVEMENT);  // src: GUESS (low)
         MovementControllerNPC_ProcessMessages((char*)this->movementController);
     }
 
@@ -8340,7 +8183,7 @@ void Actor::UpdateLowMovement(float deltaTime /* src: GUESS (medium) */) {
     if (manager) {
         // skip the update while the manager reports itself busy
         if (!((MovementControllerNPC*)manager)->GetControlsDriven()) {
-            TagScope_14067be00 tagScope(0x50);  // src: GUESS (low)
+            AutoMemContext tagScope(MC_NM_MOVEMENT);  // src: GUESS (low)
             if (fabsf(deltaTime) > 0.0001f && (this->parentCell || this->GetWorldSpace())) {
                 ((void (*)(RefObj_14067be00 *, float, char **))(*(const MovementControllerNPC_vtbl**)manager)->UpdateLargeDelta)((RefObj_14067be00*)manager, deltaTime, scratch.data);
             }
@@ -9943,7 +9786,7 @@ void Actor::MoveHavok() {
 // sub_14068f730: updates mount/rider actor process states and package evaluation
 void Actor::EndDialogue() {
     SKD_FN(14068f730);
-    TagScope_14068f730 tag(0x75);
+    AutoMemContext tag(MC_AI_DIALOGUE);
     AIProcess* process = this->currentProcess;  // src: GUESS (medium) [retyped process -> AIProcess: GUESS (confidence: low), read off the code]
     if (!process) {
         return;
@@ -10069,7 +9912,7 @@ unsigned* Actor::SetUpTalkingActivatorActor(Actor* target /* src: GUESS (medium)
 // sub_140690420: creates/configures a TESPackage and its target/location for an Actor
 void Actor::InitiateFlee(TESObjectREFR* fleeRef /* src: GUESS (high) */, bool runOnce /* src: GUESS (high) */, bool knows /* src: GUESS (high) */, bool combatMode /* src: GUESS (high) */, TESObjectCELL* cell /* src: GUESS (high) */, TESObjectREFR* ref /* src: GUESS (high) */, float fleeFromDist /* src: GUESS (high) */, float fleeToDist /* src: GUESS (high) */) {
     SKD_FN(140690420);
-    TagScope_140690420 tagScope(0x70);
+    AutoMemContext tagScope(MC_AI_HIGH);
 
     if (!this->currentProcess)
         return;
@@ -10185,7 +10028,7 @@ long long Actor::SetDelete_140690e50(bool isDeleting /* src: GUESS (high) */) {
 // sub_140691370: actor/form dispatch under TLS tag scope (0x70) with RAII restore
 long long Actor::InitiateGetUpPackage() {
     SKD_FN(140691370);
-    TagScope_140691370 tag;   // src: GUESS (medium) RAII tag restore
+    AutoMemContext tag(MC_AI_HIGH);   // src: GUESS (medium) RAII tag restore
     long long result;   // src: GUESS (medium) return value
     char sendBuf[24];   // src: GUESS (low) scratch buffer for the request
     char ctx[56];   // src: GUESS (low) scratch context passed to helpers
@@ -10730,7 +10573,7 @@ void Actor::ClearDeathState() {
         void** subObj = &(*(void**)&static_cast<IAnimationGraphManagerHolder&>(*this));
         if ((*(unsigned char(__fastcall**)(void**, RefObj1**))((char*)*subObj + 0x10))(subObj, &pendingRef.p)) {
             Struct_1406936b0_refObj* refObj = (Struct_1406936b0_refObj*)pendingRef.p;  // src: GUESS (medium) (ref-counted object)
-            TagScope_1406936b0 tag(0x3A);
+            AutoMemContext tag(MC_HAVOK_BEHAVIOR);
             SpinLockGuard guard((volatile unsigned long*)&refObj->lock);
             unsigned int loopResult = 1;  // src: GUESS (low) (callback return value)
             unsigned int idx = 0;  // src: GUESS (medium) (loop index)
@@ -10804,7 +10647,7 @@ void Actor::ClearDeathState() {
 // sub_140694850: Actor process / AI state update and equipment/package sync
 unsigned int Actor::MoveToHigh() {
     SKD_FN(140694850);
-    TagScope_140694850 tagScope(0x70);
+    AutoMemContext tagScope(MC_AI_HIGH);
     SpinLockGuard_140694850 lockGuard(&g_Actor_pSpinLock);
 
     AIProcess* proc = this->currentProcess;
@@ -12661,8 +12504,8 @@ void Actor::CreateMovementController() {
     SKD_FN(1406a51c0);
     if (this->movementController == nullptr) {
         // Per-thread slot holding the active tag word; scoped to this block.
-        unsigned* tagSlot = (unsigned*)(*(char**)((char*)__readgsqword(0x58) + (unsigned long long)g_tls_index * 8) + 0x768);  // src: GUESS (medium)
-        TagScope_1406a51c0 tagScope(tagSlot, 0x50);  // src: GUESS (high)
+        unsigned* tagSlot = &tls_memContext;  // src: GUESS (medium)
+        AutoMemContext tagScope(MC_NM_MOVEMENT);  // src: GUESS (high)
         MovementControllerNPC* newCtrl = (MovementControllerNPC*)MemoryManager::Instance().Allocate(0x1d0, 0, 0);  // src: GUESS (medium)
         if (newCtrl)
             newCtrl = newCtrl->Construct(this->formID);
@@ -12726,10 +12569,10 @@ unsigned int* Actor::RemoveItem(unsigned int* outResult /* src: GUESS (medium) *
 //   default (sub_1406a5540/sub_140790790). Else resolve the effective target
 //   (sub_1406d32c0 chain, flag gate &0x1c0000), notify sub_140790400, releasing
 //   the two temp handle refs (interlocked -1). Finally sub_140553560 w/ the
-//   player (sub_1401544f0). -2 EH frame from the TagScope.
+//   player (sub_1401544f0). -2 EH frame from the AutoMemContext.
 void Actor::StopMoving(float delta /* src: GUESS (medium) */, Opaque_1406a6050_arg3* arg3 /* src: GUESS (low) */, Opaque_1406a6050_arg4* arg4 /* src: GUESS (low) */) {
     SKD_FN(1406a6050);
-    TagScope_1406a6050 guard(0x4e);
+    AutoMemContext guard(MC_NM_PATH);
     if (this->parentCell == nullptr) {
         ActorMover_ClearPath(this->GetCurrentActorMover());   // rcx = this (retail +0x4c)
     } else {
@@ -13485,9 +13328,9 @@ long long Actor::PostChangeAnimationManager(long long* targetKey /* src: GUESS (
     if (*targetKey == 0) {
         Struct_1406b1290_owner* owner = (Struct_1406b1290_owner*)*ownerRef;  // src: GUESS (medium) owner object
         if (owner) {
-            unsigned* threadSlot = (unsigned*)(((char**)__readgsqword(0x58))[g_tls_index] + 0x768);  // src: GUESS (low) per-thread state word
+            unsigned* threadSlot = &tls_memContext;  // src: GUESS (low) per-thread state word
             unsigned savedState = *threadSlot;  // src: GUESS (low) saved state to restore
-            *threadSlot = 0x3a;
+            *threadSlot = MC_HAVOK_BEHAVIOR;
             Opaque_1406b1290_guardLock* guardLock;  // src: GUESS (low) lock guard handle
             BSAutoLock_BSSpinLock_ctor((void**)&guardLock, &owner->lock);
             unsigned long long index = owner->index;  // src: GUESS (low) slot index
@@ -15177,7 +15020,7 @@ int Actor::UpdateCombat() {
         goto Ltail;
 
     {
-        tagSlot = (unsigned*)(*(char**)((char*)__readgsqword(0x58) + (size_t)g_tls_index * 8) + 0x768);
+        tagSlot = &tls_memContext;
         TagScope_1406c98f0 tg(tagSlot, 0x74);
         combatCtrl->CacheActorHandles();
         combatCtrl->UpdateCombatTarget();
@@ -15236,7 +15079,7 @@ void Actor::StopCombat() {
     SKD_FN(1406c9b20);
     char* self /* src: GUESS (high) */ = (char*)this;
     int mode = 0;  // src: GUESS (medium)
-    TagScope_1406c9b20 tagScope(0x74);  // src: GUESS (medium)
+    AutoMemContext tagScope(MC_AI_COMBAT);  // src: GUESS (medium)
 
     char tmpHandleBuf[8];  // src: GUESS (medium)
     bool isPlayerTarget = g_pPlayer != nullptr  // src: GUESS (medium)
@@ -16083,7 +15926,7 @@ float Actor::GetAlpha() {
 // sub_1406d4b90: lazy-create per-slot object at a1+0x1a8+8*idx under TLS tag scope (+0x768).
 ActorMagicCaster* Actor::GetMagicCaster(int slotIndex /* src: GUESS (medium) */) {
     SKD_FN(1406d4b90);
-    TagScope_1406d4b90 tag((unsigned*)(((char**)__readgsqword(0x58))[g_tls_index] + 0x768), 0x5F);  // src: GUESS (low) (TLS tag scope)
+    AutoMemContext tag(MC_GAME_EFFECTS);  // src: GUESS (low) (TLS tag scope)
     if (slotIndex == 4)
         return this->magicCasters[0];
     Struct_1406d4b90_slot* slot = (Struct_1406d4b90_slot*)&((Struct_1406d4b90_this_el*)this)[(long long)slotIndex];  // src: GUESS (medium) (per-slot pointer)

@@ -1,9 +1,10 @@
 // BGSLocation: the methods of the class, one per function of the original (docs/code-layout.md).
 // Layout: types/BGSLocation.h
 // Part 2: methods whose helper headers / declarations cannot share a translation unit with BGSLocation.cpp.
+#include "mem_context.h"
+#include "mem_context.h"
 #include "types/_nested.h"
 #include "polymorphic_object.h"
-#include "tls_block.h"  // ModuleTlsBlock: typing view of the module TLS block
 #include "types/QueuedPromoteLocationReferencesTask.h"
 #include "types/TESForm.h"
 #include "types/BGSLocation.h"
@@ -56,7 +57,6 @@ extern "C" char vtbl_14181d1b8[];
 extern "C" char vtbl_14181d1f0[];
 extern "C" char vtbl_1417e1430[];
 extern "C" char vtbl_1417df548[];
-extern "C" unsigned _tls_index;
 namespace {
 struct BaseGuard {
     char* p;  // src: GUESS (medium)
@@ -92,10 +92,9 @@ void* BGSLocation::Destruct() {
         *(void**)&static_cast<BGSKeywordForm&>(*this) = vtbl_14181d1f0;
 
         // Save the per-thread tag slot and set it for the duration of the teardown.
-        ModuleTlsBlock* tlsBlock = (ModuleTlsBlock*)((char**)__readgsqword(0x58))[_tls_index];  // src: GUESS (medium)
-        unsigned* tagSlot = &tlsBlock->memContext;  // src: GUESS (medium)
+        unsigned* tagSlot = &tls_memContext;  // src: GUESS (medium)
         unsigned oldTag = *tagSlot;  // src: GUESS (medium)
-        *tagSlot = 0x6B;
+        *tagSlot = MC_GAME_WORLD;
 
         TESForm_ClearData(this);
 

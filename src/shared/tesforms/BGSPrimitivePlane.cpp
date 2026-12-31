@@ -1,5 +1,6 @@
 // BGSPrimitivePlane: the methods of the class, one per function of the original (docs/code-layout.md).
 // Layout: types/BGSPrimitivePlane.h
+#include "mem_context.h"
 #include <cmath>
 #include "types/BSOcclusionPlane.h"
 #include "types/BSPortalSharedNode.h"
@@ -14,24 +15,11 @@
 #include <math.h>
 #include "global_names.h"  // global names
 struct MemoryManager;
-extern "C" __declspec(thread) unsigned tls_memContext;
 extern "C" void* BSOcclusionPlane_ctor_e8640(void* obj, void* rtti, float* pair, void* xmm, long long state);  // 140fe8640
 extern "C" char DAT_14331c458[];
 extern "C" char DAT_1420ced98[];
 extern "C" void* vtbl_141800560[];
 namespace {
-struct TagScope {
-    unsigned* slot;
-    unsigned old;
-    __forceinline TagScope(unsigned tag /* src: GUESS (medium) */) {
-        slot = &tls_memContext;
-        old = *slot;
-        *slot = tag;
-    }
-    __forceinline ~TagScope() {
-        *slot = old;
-    }
-};
 
 struct FloatPair {
     float x;
@@ -77,8 +65,7 @@ bool BGSPrimitivePlane::IsInside(float* aPoint /* name src: FO4_PDB */) {
 // sub_1402130a0: save TLS tag word, lazy-init singleton, allocate 0x118 and call sub_140fe8640 with the pos pair.
 void* BGSPrimitivePlane::CreateRenderObject() {
     SKD_FN(1402130a0);
-    unsigned savedTlsTag = tls_memContext;  // src: GUESS (high) -- restored before return
-    tls_memContext = 0x1f;
+    AutoMemContext tag(MC_RENDER_PRIMITIVE);
     BSOcclusionPlane* obj = (BSOcclusionPlane*)MemoryManager::Instance().Allocate(0x118, 0, 0);  // src: GUESS (medium) -- 0x118-byte allocation
     if (obj) {
         float pairSecond = this->halfExtent.z;  // src: GUESS (low)
@@ -88,7 +75,6 @@ void* BGSPrimitivePlane::CreateRenderObject() {
         posPair[1] = pairSecond;
         obj = (BSOcclusionPlane*)BSOcclusionPlane_ctor_e8640(obj, NiPoint3_ZERO, posPair, NiMatrix3_IDENTITY, -2);
     }
-    tls_memContext = savedTlsTag;
     return obj;
 }
 
@@ -96,7 +82,7 @@ void* BGSPrimitivePlane::CreateRenderObject() {
 // sub_140213170: allocates and initializes a BSPortal instance (size 0x130)
 void* BGSPrimitivePlane::CreatePortal() {
     SKD_FN(140213170);
-    TagScope tag(0x1F);  // src: GUESS (medium) scoped TLS allocation tag
+    AutoMemContext tag(MC_RENDER_PRIMITIVE);  // src: GUESS (medium) scoped TLS allocation tag
     BSPortal* portal = (BSPortal*)MemoryManager::Instance().Allocate(0x130, 0, false);  // src: GUESS (medium) BSPortal allocation
     if (portal) {
         FloatPair dims;  // src: GUESS (low) bounds passed to init

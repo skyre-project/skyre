@@ -1,6 +1,7 @@
 // BaseExtraList: the methods of the class, one per function of the original (docs/code-layout.md).
 // Layout: types/BaseExtraList.h
 // Part 9: methods whose helper headers / declarations cannot share a translation unit with BaseExtraList.cpp.
+#include "mem_context.h"
 #include "types/BSExtraData.h"
 #include "types/BSHandleRefObject.h"
 #include "types/ExtraPortalRefData.h"
@@ -266,16 +267,7 @@ struct Struct_14016bbf0_payload {
 static_assert(sizeof(Struct_14016bbf0_payload) == 0x38, "Struct_14016bbf0_payload layout");
 }
 extern "C" void ExtraDataList_Add(void* self, void* node);  // 14017e0e0
-extern "C" __declspec(thread) unsigned tls_memContext;
 namespace {
-struct TagScope_14016bbf0 {
-    unsigned old;
-    TagScope_14016bbf0(unsigned v) {
-        old = tls_memContext;
-        tls_memContext = v;
-    }
-    ~TagScope_14016bbf0() { tls_memContext = old; }
-};
 struct AutoLock {
     void* p;
     explicit AutoLock(void* l) : p(l) { BSReadWriteLock_LockForWrite(l); }
@@ -301,11 +293,6 @@ typedef void (*Callback)(void*, void*);
 extern "C" void BSSimpleList_Clear_7f6b0(long long* list, Callback cb, void* arg);  // 14017f6b0
 extern "C" void operator_delete_sized(__int64 aw1);  // 1415a743c
 namespace {
-struct TagScope_14016d630 {
-    unsigned old;
-    __forceinline TagScope_14016d630(unsigned tag) : old(tls_memContext) { tls_memContext = tag; }
-    __forceinline ~TagScope_14016d630() { tls_memContext = old; }
-};
 
 struct Node {
     long long item;
@@ -335,15 +322,6 @@ extern "C" void BSPointerHandleManager_GetHandle(void*, TESObjectREFR*);  // 140
 extern "C" void Crime_RemoveActorKnowList(long long, unsigned*);  // 1407b72f0
 extern "C" void BSSimpleList_RemoveAll_7f600(long long, long long, long long, long long);  // 14017f600
 extern "C" void BSSimpleList_delete_7bfd0(long long, int);  // 14017bfd0
-// (niRelease now lives in mem_tag_ref_rwlock_spin_assign.h; this TU does not use it.)
-struct TagScope68 {
-    unsigned saved;
-    TagScope68() {
-        saved = tls_memContext;
-        tls_memContext = 0x68;
-    }
-    ~TagScope68() { tls_memContext = saved; }
-};
 extern "C" char DAT_14219e538[];
 // Opaque_140170390_h: an object the code only passes on; src: SHAPE (class not known)
 struct Opaque_140170390_h;
@@ -422,14 +400,6 @@ extern "C" char DAT_1417ea778[];
 extern "C" void TESTexture_ctor(void*);  // 1401f2950
 extern "C" void BSFixedString_write(void*, char*);  // 140eb1120
 // string assign
-struct TagScope65 {
-    unsigned saved;
-    TagScope65() {
-        saved = tls_memContext;
-        tls_memContext = 0x65;
-    }
-    ~TagScope65() { tls_memContext = saved; }
-};
 namespace {
 // Struct_1401738f0_slot: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
 struct Struct_1401738f0_slot {
@@ -518,7 +488,7 @@ unsigned int* BaseExtraList::GetExtraIntArrayElement(unsigned int* out /* src: G
 // list); create the holder (0x38) if absent. TLS tag(0x61), no lock.
 void BaseExtraList::AddToValueSet(int* value /* src: GUESS (medium) */, long long param3 /* src: GUESS (low) */, long long param4 /* src: GUESS (low) */) {
     SKD_FN(14016b520);
-    TagScope tag(0x61);  // src: GUESS (medium)
+    AutoMemContext tag(MC_GAME_EXTRADATA);  // src: GUESS (medium)
 
     Struct_14016b520_comp* comp = (Struct_14016b520_comp*)this->GetExtraByType(0x77);  // src: GUESS (medium)
     if ((comp == 0 || comp->roomRefData == 0) && *value != 0) {
@@ -578,7 +548,7 @@ void BaseExtraList::AddToValueSet(int* value /* src: GUESS (medium) */, long lon
 // (sub_14016bfa0); then store `value` into payload+0x28 of the node.
 void BaseExtraList::SetExtraDataValue(BGSLightingTemplate* value /* src: GUESS (medium) */) {
     SKD_FN(14016bbf0);
-    TagScope_14016bbf0 allocTag(0x61);  // src: GUESS (low)
+    AutoMemContext allocTag(MC_GAME_EXTRADATA);  // src: GUESS (low)
     AutoLock listLock(&((ExtraDataList*)this)->_lock);  // src: GUESS (low)
     if (value != nullptr) {
         ExtraRoomRefData* node = (ExtraRoomRefData*)this->GetExtraByType(0x77);  // src: GUESS (medium) type-0x77 extra node
@@ -609,7 +579,7 @@ void BaseExtraList::SetExtraDataValue(BGSLightingTemplate* value /* src: GUESS (
 // when default. tag(0x61)+lock. Sibling of 16c330.
 void BaseExtraList::SetLightValue(float lightValue /* src: GUESS (low) */, long long param_3 /* src: GUESS (low) */, long long param_4 /* src: GUESS (low) */) {
     SKD_FN(14016c670);
-    TagScope tag(0x61);
+    AutoMemContext tag(MC_GAME_EXTRADATA);
     LockGuard lock(&((ExtraDataList*)this)->_lock);
 
     ExtraLightData* lightData;  // src: GUESS (medium)
@@ -669,7 +639,7 @@ char* BaseExtraList::GetExtraDataPayload_14016cfd0() {
 // sub_14016d630: clear and free nodes in extra data 0x81 list
 void BaseExtraList::ClearExtraDataNodeList() {
     SKD_FN(14016d630);
-    TagScope_14016d630 tag(0x61);
+    AutoMemContext tag(MC_GAME_EXTRADATA);
     ExtraLitWaterRefs* extra = (ExtraLitWaterRefs*)this->GetExtraByType(0x81);  // src: GUESS (medium) (extra data entry 0x81 lookup result)
     if (extra) {
         Node** listHeader = (Node**)&extra->refs;  // src: GUESS (low) (header block inside extra entry)
@@ -714,7 +684,7 @@ unsigned long long BaseExtraList::GetKeyedRecordValue_14016efc0() {
 // when setting on an absent holder, clear when nulling. tag(0x61)+lock.
 void BaseExtraList::SetExtraRef(bhkWorld* newRef /* src: GUESS (medium) */) {
     SKD_FN(14016f000);
-    TagScope tag(0x61);
+    AutoMemContext tag(MC_GAME_EXTRADATA);
     LockGuard lock(&((ExtraDataList*)this)->_lock);
 
     ExtraPersistentCell* holder = (ExtraPersistentCell*)this->GetExtraByType(1);  // src: GUESS (medium)
@@ -737,7 +707,7 @@ void BaseExtraList::SetExtraRef(bhkWorld* newRef /* src: GUESS (medium) */) {
 // create (ctor sub_1401561f0) / clear the holder as needed. tag(0x61)+lock.
 void BaseExtraList::SetEditorIDExtra(long long handle /* src: GUESS (low) */) {
     SKD_FN(140170390);
-    TagScope tag(0x61);
+    AutoMemContext tag(MC_GAME_EXTRADATA);
     LockGuard lock(&((ExtraDataList*)this)->_lock);
 
     // holder-6 slot; 0 means no extra exists yet
@@ -791,7 +761,7 @@ float BaseExtraList::GetExtraFloatOrDefault() {
 // (default 1.0); clear when param_2==1.0. tag(0x61)+lock.
 void BaseExtraList::SetHeadTrackingWeight(float weight /* src: GUESS (medium) */, long long unused_3 /* src: GUESS (low) */, long long unused_4 /* src: GUESS (low) */) {
     SKD_FN(140171bb0);
-    TagScope tag(0x61);
+    AutoMemContext tag(MC_GAME_EXTRADATA);
     LockGuard lock(&((ExtraDataList*)this)->_lock);
 
     char* weightExtra = (char*)this->GetExtraByType(0x94);  // src: GUESS (medium)
@@ -818,7 +788,7 @@ void BaseExtraList::SetHeadTrackingWeight(float weight /* src: GUESS (medium) */
 // clear when param_2==0. tag(0x61)+lock. Sibling of 171bb0.
 void BaseExtraList::SetFavorCost(float favorCost /* src: GUESS (high) */, long long unk3 /* src: GUESS (low) */, long long unk4 /* src: GUESS (low) */) {
     SKD_FN(140171d20);
-    TagScope tag(0x61);  // src: GUESS (low)
+    AutoMemContext tag(MC_GAME_EXTRADATA);  // src: GUESS (low)
     LockGuard lock(&((ExtraDataList*)this)->_lock);  // src: GUESS (medium)
 
     ExtraFavorCost* holder = (ExtraFavorCost*)this->GetExtraByType(0x97);  // existing ExtraFavorCost, if any   // src: GUESS (medium)
@@ -883,7 +853,7 @@ void BaseExtraList::SetCellWaterEnvMapName(char* envMapName /* src: GUESS (mediu
         }
         ExtraDataList_Add(this, extra);
         {
-            TagScope65 tag;  // src: GUESS (medium) -- RAII guard restoring the previous TLS alloc tag
+            AutoMemContext tag(MC_GAME_FORMS);  // src: GUESS (medium) -- RAII guard restoring the previous TLS alloc tag
             BSFixedString_write(&((ExtraCellWaterEnvMap*)extra)->waterEnvMap.textureName, envMapName);
         }
     }
@@ -915,7 +885,7 @@ void BaseExtraList::ReleaseAndRemoveExtraA7() {
 // release old); create the holder when setting, null it when clearing. tag(0x61)+lock.
 void BaseExtraList::SetRef(BGSWaterCollisionManager__bhkPlaceableWater* newRef /* src: GUESS (medium) */) {
     SKD_FN(140173bb0);
-    TagScope tag(0x61);
+    AutoMemContext tag(MC_GAME_EXTRADATA);
     LockGuard lock(&((ExtraDataList*)this)->_lock);
 
     Struct_140173bb0_waterHolder* waterHolder = (Struct_140173bb0_waterHolder*)this->GetExtraByType(0xaa);  // src: GUESS (medium)
@@ -950,7 +920,7 @@ void BaseExtraList::SetRef(BGSWaterCollisionManager__bhkPlaceableWater* newRef /
 // and none exists, clear the field when param_2 == 0. (Sibling of sub_140173bb0, plain pointer.)
 void BaseExtraList::SetWaterData(BGSWaterCollisionManager__bhkAutoWater* waterData /* src: GUESS (medium) */) {
     SKD_FN(140173f10);
-    TagScope tag(0x61);  // src: GUESS (high)
+    AutoMemContext tag(MC_GAME_EXTRADATA);  // src: GUESS (high)
     LockGuard lock(&((ExtraDataList*)this)->_lock);  // src: GUESS (high)
 
     ExtraWaterData* holder = (ExtraWaterData*)this->GetExtraByType(0xaa);  // src: GUESS (medium)

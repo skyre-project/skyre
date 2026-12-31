@@ -1,5 +1,6 @@
 // NiSkinInstance: the methods of the class, one per function of the original (docs/code-layout.md).
 // Layout: types/NiSkinInstance.h
+#include "mem_context.h"
 #include "types/NiCloningProcess.h"
 #include "types/MemoryManager.h"
 #include "types/NiSkinInstance.h"
@@ -142,18 +143,9 @@ struct Transform {
 };
 
 }
-extern "C" __declspec(thread) unsigned tls_memContext;
 struct MemoryManager;
 // 140cde250
 namespace {
-struct TagScope {
-    unsigned old;
-    TagScope(unsigned tag /* src: GUESS (medium) */) {
-        old = tls_memContext;
-        tls_memContext = tag;
-    }
-    ~TagScope() { tls_memContext = old; }
-};
 static __forceinline void* MMAlloc(unsigned long long size /* src: GUESS (medium) */) {
     return MemoryManager::Instance().Allocate(size, 0, 0);
 }
@@ -589,7 +581,7 @@ void NiSkinInstance::UpdateBoneMatrices(float* outTransform /* src: GUESS (low) 
 // static
 NiSkinInstance* NiSkinInstance::CreateObject() {
     SKD_FN(140f09a10);
-    TagScope allocTag(0x40);  // src: GUESS (high)
+    AutoMemContext allocTag(MC_GB_SKIN);  // src: GUESS (high)
     NiSkinInstance* instance = static_cast<NiSkinInstance*>(MMAlloc(0x88));  // src: GUESS (medium)
     if (instance) instance = instance->Create();  // constructor returns the same object (src: GUESS (low))
     return instance;  // src: GUESS (low)
@@ -665,9 +657,8 @@ void* NiSkinInstance::InitRTTI() {
 // static
 NiSkinInstance* NiSkinInstance::CreateAllocated() {
     SKD_FN(140f0a4a0);
-    unsigned int tlsSlotIndex = g_tls_index;  // src: GUESS (low)
     // per-thread slot at +0x768 holds the allocation tag
-    int* tagSlot = (int*)(*(char**)(__readgsqword(0x58) + (unsigned long long)tlsSlotIndex * 8) + 0x768);  // src: GUESS (medium)
+    int* tagSlot = (int*)&tls_memContext;  // src: GUESS (medium)
     TagScope_140f0a4a0 tag(tagSlot);
     NiSkinInstance* instance = (NiSkinInstance*)MemoryManager::Instance().Allocate(0x88u, 0, 0);  // src: GUESS (medium)
     if (instance)

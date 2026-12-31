@@ -9,6 +9,7 @@
 // All stack objects live in one frame buffer at their RETAIL rsp offsets (rbp = rsp + 0x100), so every
 // container, the split BSFixedString/array structs and the home slots passed by address (rbp+0x3b0 holds `this`
 // and is later overwritten by a hash, rbp+0x3c0 is a scratch slot) keep retail's exact layout and aliasing.
+#include "mem_context.h"
 #include "types/hkMemoryAllocator.h"
 #include "types/hkReferencedObject.h"
 #include "types/hkbBehaviorGraph.h"
@@ -72,7 +73,6 @@ struct Struct_140bd1690_self {
 static_assert(sizeof(Struct_140bd1690_self) == 0x248, "Struct_140bd1690_self layout");
 }
 
-extern "C" __declspec(thread) unsigned tls_memContext;
 
 extern "C" char DAT_14326fb48[];  // empty BSFixedString
 extern "C" DWORD DAT_14325a844;  // Havok memory-router TLS index
@@ -217,8 +217,7 @@ extern "C" char sub_140bd1690(BShkbAnimationGraph* self, AnimationStreamLoadGame
 #define R(o) ((char*)((Struct_140bd1690_fr*)fr)->unk100 + (o))
     PTR(R(0x3b0)) = (char*)self;  // home slot of rcx, passed by address below
 
-    u32 savedTag = tls_memContext;
-    tls_memContext = 0x3a;
+    AutoMemContext tag(MC_HAVOK_BEHAVIOR);
     U8((char*)((Struct_140bd1690_self*)self)->isLoading) = 1;
 
     // ---- table 1 (rbp+0x118): string -> {string, 3 dwords}
@@ -646,7 +645,6 @@ extern "C" char sub_140bd1690(BShkbAnimationGraph* self, AnimationStreamLoadGame
     BSTScrapHashMap_BSFixedString_BSTTuple_float_bool_dtor(R(0x328));
     BSTScrapHashMap_Entry0x28_dtor_d82b0(R(0x118));
 
-    tls_memContext = savedTag;
     return 1;
 #undef SP
 #undef R

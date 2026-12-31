@@ -1,5 +1,7 @@
 // CellMopp: the methods of the class, one per function of the original (docs/code-layout.md).
 // Layout: types/CellMopp.h
+#include "mem_context.h"
+#include "mem_context.h"
 #include "types/bhkRigidBodyCinfo.h"
 #include "types/bhkSerializable.h"
 #include "types/hkMemoryAllocator.h"
@@ -111,7 +113,6 @@ namespace {
 struct NiTObjectArray;
 struct Struct_1403fa6a0_hfData;
 }
-extern "C" __declspec(thread) unsigned tls_memContext;
 extern "C" long long bhkRigidBodyCinfo_ctor(char* self);  // 141055d90
 extern "C" char BSTaskletManager_CreateTaskGroup(char* self, void** out);  // 140ec39f0
 extern "C" unsigned char BSTaskletManager_OpenTaskGroup(char* a, char* b);  // 140ec3a30
@@ -184,11 +185,6 @@ struct BodyInfo : bhkRigidBodyCinfo {
 };
 static_assert(sizeof(BodyInfo) == 0x110, "BodyInfo layout");
 
-struct MemoryTag {
-    unsigned old;
-    __forceinline explicit MemoryTag(unsigned tag) : old(tls_memContext) { tls_memContext = tag; }
-    __forceinline ~MemoryTag() { tls_memContext = old; }
-};
 const unsigned kShapeTag = 0x35, kBodyTag = 0x33;
 const unsigned kInBackground = 4;  // there is room for so many
 
@@ -199,7 +195,7 @@ __forceinline void CountOneMore(char* counter) { ++*(int*)counter; }
 __forceinline char* Tasklets() { return (char*)((BSWin32TaskletManager * (*)()) BSTaskletManager_QInstance)(); }
 
 __forceinline ni::Pointer<bhkTriSampledHeightFieldBvTreeShape> MakeShape(HeightFieldInfo* info) {
-    const MemoryTag tag(kShapeTag);
+    const AutoMemContext tag((MEM_CONTEXT)kShapeTag);
     bhkTriSampledHeightFieldBvTreeShape* const shape = (bhkTriSampledHeightFieldBvTreeShape*)Allocate(0x28);
     if (shape) {
         shape->Construct();
@@ -278,7 +274,7 @@ __forceinline void AddQuarter(CellMopp* cell, const HeightFields& fields, unsign
     bodyInfo->shape = (hkpShape*)shape.object->referencedObject;
     bodyInfo->hk.shape = (hkpShape*)shape.object->referencedObject;
 
-    const MemoryTag tag(kBodyTag);
+    const AutoMemContext tag((MEM_CONTEXT)kBodyTag);
     bhkRigidBody* const body = MakeBody(bodyInfo);
     bhkWorldObject_SetAVObject((bhkRefObject*)body, fields.shapes[index], 0);
     Keep(cell, ni::Pointer<bhkRigidBody>(body));
@@ -320,9 +316,9 @@ static_assert(sizeof(Struct_1403fadb0_manager) == 0x438, "Struct_1403fadb0_manag
 }
 namespace {
 struct TagScope {
-    unsigned int* slot;
-    unsigned int old;
-    TagScope(unsigned int* s) : slot(s), old(*s) { *s = 0x33; }
+    unsigned* slot;
+    unsigned old;
+    TagScope(unsigned* s) : slot(s), old(*s) { *s = 0x33; }
     ~TagScope() { *slot = old; }
 };
 }
@@ -359,20 +355,19 @@ void** CellMopp::Destruct() {
             }
         }
     }
-    int* tlsFlag = (int*)(*(char**)(__readgsqword(0x58) + (unsigned long long)g_tls_index * 8) + 0x768);  // src: GUESS (low) TLS scope flag
-    int savedFlag = *tlsFlag;  // src: GUESS (low) value restored at end of scope
-    *tlsFlag = 0x33;
-    for (unsigned short j = 0; j < this->rigidBodySlotCount; ++j) {
-        volatile long** slot = (volatile long**)this->rigidBodyEntries + j;
-        NiRefObject* ref = (NiRefObject*)*slot;  // src: GUESS (medium) refcounted child reference
-        if (ref) {
-            *slot = nullptr;
-            if (_InterlockedExchangeAdd((volatile long*)&ref->_refCount, -1) == 1)
-                ref->DeleteThis();
+    {
+        AutoMemContext tag(MC_HAVOK_RIGIDBODY);
+        for (unsigned short j = 0; j < this->rigidBodySlotCount; ++j) {
+            volatile long** slot = (volatile long**)this->rigidBodyEntries + j;
+            NiRefObject* ref = (NiRefObject*)*slot;  // src: GUESS (medium) refcounted child reference
+            if (ref) {
+                *slot = nullptr;
+                if (_InterlockedExchangeAdd((volatile long*)&ref->_refCount, -1) == 1)
+                    ref->DeleteThis();
+            }
         }
+        *(unsigned int*)&this->rigidBodySlotCount = 0;
     }
-    *(unsigned int*)&this->rigidBodySlotCount = 0;
-    *tlsFlag = savedFlag;
     *(void**)&this->rigidBodies = NiTArray_NiPointer_bhkRigidBody_NiTNewInterface_NiPointer_bhkRigidBody_vftable;
     char* childArray = (char*)this->rigidBodyEntries;  // src: GUESS (medium) child array pointer
     if (childArray) {
@@ -403,7 +398,7 @@ CellMopp* CellMopp::DeletingDtor(unsigned int deleteFlags /* src: GUESS (high) *
 char CellMopp::Create(void* heightFields__p) {
     SKD_FN(1403fa6a0);
     Struct_1403fa6a0_hfData* heightFields /* src: GUESS (high) */ = (Struct_1403fa6a0_hfData*)heightFields__p;
-    const MemoryTag tag(kShapeTag);
+    const AutoMemContext tag((MEM_CONTEXT)kShapeTag);
     const HeightFields& fields = *(const HeightFields*)heightFields;
     if (this->rigidBodyCount != 0) return false;  // it has its bodies already
     if (!fields.shapes) return true;
@@ -514,7 +509,7 @@ unsigned int CellMopp::ClearRefArrays() {
         }
     }
     // TLS slot word is tagged while the arrays are released and restored on scope exit.
-    unsigned int* tagSlot = (unsigned int*)(*(char**)(__readgsqword(0x58) + (unsigned long long)g_tls_index * 8) + 0x768);  // src: GUESS (medium)
+    unsigned int* tagSlot = &tls_memContext;  // src: GUESS (medium)
     TagScope ts(tagSlot);  // src: GUESS (low)
     unsigned short idx = 0;  // src: GUESS (high)
     if (this->rigidBodySlotCount) {

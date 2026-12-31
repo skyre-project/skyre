@@ -1,5 +1,6 @@
 // BGSProcedureActivateExecState: the methods of the class, one per function of the original (docs/code-layout.md).
 // Layout: types/BGSProcedureActivateExecState.h
+#include "mem_context.h"
 #include "types/AutoRegisterCreator.h"
 #include "types/BSHandleRefObject.h"
 #include "ref_handle.h"
@@ -286,7 +287,6 @@ struct FactoryEntry {
 };
 
 }
-extern "C" __declspec(thread) unsigned tls_memContext;
 extern "C" char DAT_14219e55c[];
 extern "C" char DAT_141b5be80[];
 extern "C" char DAT_1418121c8[];
@@ -446,11 +446,6 @@ extern "C" float DAT_14209f998;
 extern "C" float DAT_14209f9b0;
 extern "C" unsigned DAT_1421a4280[];
 namespace {
-struct TagScope {
-    unsigned old;
-    TagScope(unsigned v) : old(tls_memContext) { tls_memContext = v; }
-    ~TagScope() { tls_memContext = old; }
-};
 
 // Releases a refcounted object: decrement at +0x28, destroy via vtbl slot 1 at +0x20 when it hits a 0x3FF-masked zero.
 inline void rel(char* p /* src: GUESS (low) */) {
@@ -755,8 +750,7 @@ void BGSProcedureActivateExecState::ProcessHigh(char** ctx) {
             if (far68) this->locationIsExactForFurniture = AIProcess_CalculateFurnitureEntryPointandAnimation((char*)proc, (char*)actor);
             if (this->locationIsExactForFurniture) {
                 refAssign(f.cur, f.target);
-                unsigned saved = tls_memContext;
-                tls_memContext = 0x73;
+                AutoMemContext tag(MC_AI_PROCESS);
                 IAIWorldLocation_Destroy(*(char**)&this->location);
                 unsigned m = actor->actorState1.lifeState & 0x1c0000;
                 float rad = (m == 0 || m == 0x140000) ? gf(fAIMarkerDestinationRadius) : gf(fAIMarkerDestinationRadius) * radiusScale;
@@ -765,10 +759,9 @@ void BGSProcedureActivateExecState::ProcessHigh(char** ctx) {
                 float s = AIProcess_GetFurnitureEntryAngle((char*)proc);
                 char* loc = TESObjectREFR_GetWorldSpace((char*)t);
                 *(char**)&this->location = BGSAIWorldLocationPointRadius_Create_48ee0(AIProcess_GetFurnitureEntryPosition((char*)proc), targetCell, loc, rad, s);
-                tls_memContext = saved;
             } else {
                 unsigned saved = tls_memContext;
-                tls_memContext = 0x73;
+                tls_memContext = MC_AI_PROCESS;
                 IAIWorldLocation_Destroy(*(char**)&this->location);
                 unsigned m = actor->actorState1.lifeState & 0x1c0000;
                 float rad = (m == 0 || m == 0x140000) ? gf(fAIMarkerDestinationRadius) : gf(fAIMarkerDestinationRadius) * radiusScale;
@@ -789,33 +782,33 @@ void BGSProcedureActivateExecState::ProcessHigh(char** ctx) {
                 goto L_799;
             }
             {
-                unsigned saved = tls_memContext;
-                tls_memContext = 0x4e;
-                PathingRequest* mem = (PathingRequest*)MemoryManager_Allocate_0b9f0(0x100);
-                char* req = 0;
-                if (mem) req = (char*)mem->Construct_1404e3260();
-                BSTSmartPointer_assign_sub((char*)&this->request, req);
-                float r = gf(fAIMarkerDestinationRadius);
-                char* o = *(char**)&this->location;
-                Struct_14045f920_vt* vt = (Struct_14045f920_vt*)vtab(o);
-                TESForm* worldSpace = (TESForm*)((void* (*)(char*))((const IAIWorldLocation_vtbl*)vt)->GetWorldSpace)(o);  // class: GUESS (confidence: medium) (read, not recorded)
-                TESObjectCELL* parentCell = (TESObjectCELL*)((void* (*)(char*))((const IAIWorldLocation_vtbl*)vt)->GetParentCell)(o);  // class: GUESS (confidence: medium) (read, not recorded)
-                void* locationCoord = ((void* (*)(char*))((const IAIWorldLocation_vtbl*)(vtab(o)))->GetLocationCoord)(o);  // class: GUESS (confidence: medium) (read, not recorded)
-                actor->BuildRequest((char*)&this->request, locationCoord, parentCell, worldSpace, r, 0);
-                char* n = *(char**)&this->request;
-                ((Struct_14045f920_n*)n)->flags = (((Struct_14045f920_n*)n)->flags & 0xfd) | 1;
-                if (((unsigned char (*)(char*))((const IAIWorldLocation_vtbl*)(vtab(*(char**)&this->location)))->GetPathingShouldOrientAtEnd)(  // class: GUESS (confidence: medium) (read, not recorded)
-                        *(char**)&this->location)) {
-                    float ang = gf(fFurnitureMarkerAngleTolerance);
-                    Struct_14045f920_n2* requestData = (Struct_14045f920_n2*)*(char**)&this->request;
-                    float v = ((float (*)(char*))((const IAIWorldLocation_vtbl*)(vtab(*(char**)&this->location)))->GetOrientation)(  // class: GUESS (confidence: medium) (read, not recorded)
-                        *(char**)&this->location);
-                    requestData->flags = (requestData->flags & 0xf7) | 4;
-                    requestData->goalAngle = v;
-                    requestData->angleTolerance = ang * kDeg;
+                {
+                    AutoMemContext tag(MC_NM_PATH);
+                    PathingRequest* mem = (PathingRequest*)MemoryManager_Allocate_0b9f0(0x100);
+                    char* req = 0;
+                    if (mem) req = (char*)mem->Construct_1404e3260();
+                    BSTSmartPointer_assign_sub((char*)&this->request, req);
+                    float r = gf(fAIMarkerDestinationRadius);
+                    char* o = *(char**)&this->location;
+                    Struct_14045f920_vt* vt = (Struct_14045f920_vt*)vtab(o);
+                    TESForm* worldSpace = (TESForm*)((void* (*)(char*))((const IAIWorldLocation_vtbl*)vt)->GetWorldSpace)(o);  // class: GUESS (confidence: medium) (read, not recorded)
+                    TESObjectCELL* parentCell = (TESObjectCELL*)((void* (*)(char*))((const IAIWorldLocation_vtbl*)vt)->GetParentCell)(o);  // class: GUESS (confidence: medium) (read, not recorded)
+                    void* locationCoord = ((void* (*)(char*))((const IAIWorldLocation_vtbl*)(vtab(o)))->GetLocationCoord)(o);  // class: GUESS (confidence: medium) (read, not recorded)
+                    actor->BuildRequest((char*)&this->request, locationCoord, parentCell, worldSpace, r, 0);
+                    char* n = *(char**)&this->request;
+                    ((Struct_14045f920_n*)n)->flags = (((Struct_14045f920_n*)n)->flags & 0xfd) | 1;
+                    if (((unsigned char (*)(char*))((const IAIWorldLocation_vtbl*)(vtab(*(char**)&this->location)))->GetPathingShouldOrientAtEnd)(  // class: GUESS (confidence: medium) (read, not recorded)
+                            *(char**)&this->location)) {
+                        float ang = gf(fFurnitureMarkerAngleTolerance);
+                        Struct_14045f920_n2* requestData = (Struct_14045f920_n2*)*(char**)&this->request;
+                        float v = ((float (*)(char*))((const IAIWorldLocation_vtbl*)(vtab(*(char**)&this->location)))->GetOrientation)(  // class: GUESS (confidence: medium) (read, not recorded)
+                            *(char**)&this->location);
+                        requestData->flags = (requestData->flags & 0xf7) | 4;
+                        requestData->goalAngle = v;
+                        requestData->angleTolerance = ang * kDeg;
+                    }
+                    ((Struct_14045f920_x20*)(*(char**)&this->request))->flags &= 0xfffe;
                 }
-                ((Struct_14045f920_x20*)(*(char**)&this->request))->flags &= 0xfffe;
-                tls_memContext = saved;
                 Actor_SetPathfindingGoal_a56b0(actor, (char*)&this->request);
             }
         }
@@ -899,8 +892,7 @@ L_8ab:
             unsigned char r = AIProcess_CalculateFurnitureEntryPointandAnimation((char*)proc, (char*)actor);
             this->locationIsExactForFurniture = r;
             if (r) {
-                unsigned saved = tls_memContext;
-                tls_memContext = 0x73;
+                AutoMemContext tag(MC_AI_PROCESS);
                 IAIWorldLocation_Destroy(*(char**)&this->location);
                 unsigned m = actor->actorState1.lifeState & 0x1c0000;
                 float rad = (m == 0 || m == 0x140000) ? gf(fAIMarkerDestinationRadius) : gf(fAIMarkerDestinationRadius) * radiusScale;
@@ -909,7 +901,6 @@ L_8ab:
                 float s = AIProcess_GetFurnitureEntryAngle((char*)proc);
                 char* loc = TESObjectREFR_GetWorldSpace((char*)targetData);
                 *(char**)&this->location = BGSAIWorldLocationPointRadius_Create_48ee0(AIProcess_GetFurnitureEntryPosition((char*)proc), targetCell, loc, rad, s);
-                tls_memContext = saved;
             }
         }
         if (Actor_DoesFly((char*)actor) && TESObjectREFR_IsFurniture_ffa60(f.target)) {
@@ -920,8 +911,7 @@ L_8ab:
             goto L_13e3;
         }
         {
-            unsigned saved = tls_memContext;
-            tls_memContext = 0x4e;
+            AutoMemContext tag(MC_NM_PATH);
             PathingRequest* mem = (PathingRequest*)MemoryManager_Allocate_0b9f0(0x100);
             char* req = 0;
             if (mem) req = (char*)mem->Construct_1404e3260();
@@ -947,7 +937,6 @@ L_8ab:
             char* n = *(char**)&this->request;
             ((Struct_14045f920_n*)n)->flags = (((Struct_14045f920_n*)n)->flags & 0xfd) | 1;
             Actor_SetPathfindingGoal_a56b0(actor, (char*)&this->request);
-            tls_memContext = saved;
         }
         goto L_100f;
     }
@@ -958,7 +947,7 @@ L_8ab:
         if (tA && (tA->actorStateFlags & 0x3c000) == 0xc000) {
             if (proc->GetCurrentFurnitureMarkerID_1407253c0() != 0xffffffffu) {
                 unsigned saved = tls_memContext;
-                tls_memContext = 0x4e;
+                tls_memContext = MC_NM_PATH;
                 void* mem = MemoryManager_Allocate_0b9f0(0x100);
                 char* req = mem ? PathingRequest_ctor_e3260(mem) : 0;
                 BSTSmartPointer_assign_sub((char*)&this->request, req);
@@ -1025,7 +1014,7 @@ L_8ab:
         }
         {
             unsigned saved = tls_memContext;
-            tls_memContext = 0x4e;
+            tls_memContext = MC_NM_PATH;
             void* mem = MemoryManager_Allocate_0b9f0(0x100);
             char* req = mem ? PathingRequest_ctor_e3260(mem) : 0;
             char* slot = (char*)&this->request;
@@ -1391,7 +1380,7 @@ BGSProcedureActivateExecState* BGSProcedureActivateExecState::DeletingDtor(unsig
 // +0x20/+0x40/+0x48), then (re)create the visual at a1+0x18 from the resolved object's timing window; TLS alloc tag 0x73.
 void BGSProcedureActivateExecState::SetLocationFromTarget(Struct_14045c070* keyRef /* src: GUESS (medium) */) {
     SKD_FN(1404612e0);
-    TagScope tag(0x73);
+    AutoMemContext tag(MC_AI_PROCESS);
     long long lookupKey[3];  // src: GUESS (medium)
     int formId;  // src: GUESS (medium)
     char scratch[8];  // src: GUESS (low)

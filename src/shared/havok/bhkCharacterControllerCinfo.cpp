@@ -1,5 +1,6 @@
 // bhkCharacterControllerCinfo: the methods of the class, one per function of the original (docs/code-layout.md).
 // Layout: types/bhkCharacterControllerCinfo.h
+#include "mem_context.h"
 #include "types/hkMemoryAllocator.h"
 #include "slot_call.h"
 #include "types/hkMemoryRouter.h"
@@ -47,7 +48,6 @@ struct Struct_141062510_obj {
 static_assert(sizeof(Struct_141062510_obj) == 0xA, "Struct_141062510_obj layout");
 }
 extern "C" __declspec(dllimport) void* __stdcall TlsGetValue(unsigned long);
-extern "C" __declspec(thread) unsigned tls_memContext;
 extern "C" void EHVectorConstructorIterator(void* ptr, unsigned long long size, unsigned long long count, void (*ctor)(void*), void (*dtor)(void*));  // 1415a7fc4
 extern "C" char* sub_141068be0(void* a);
 extern "C" long long SmartPointerRelease(char** objSlot);  // 141054e00
@@ -264,7 +264,7 @@ bhkCharacterControllerCinfo* bhkCharacterControllerCinfo::Construct(char createS
     this->keepScaledCharacterStep = 0;
     this->shrinkConvex = flag;
     unsigned oldTag = tls_memContext;  // src: GUESS (medium)
-    tls_memContext = 0x32;
+    tls_memContext = MC_HAVOK_CONSTRAINT;
     bhkCollisionFilter* filterCounter = bhkCollisionFilter_pInstance;  // src: GUESS (medium)
     unsigned groupId = (unsigned short)(filterCounter->nextSystemGroup + 1);  // src: GUESS (medium)
     filterCounter->nextSystemGroup = groupId;
@@ -345,7 +345,7 @@ unsigned bhkCharacterControllerCinfo::Init() {
     SKD_FN(1410629a0);
     Struct_1410629a0_self* self = (Struct_1410629a0_self*)this;
     unsigned savedTag = tls_memContext;  // src: GUESS (medium) previous alloc tag
-    tls_memContext = 0x36;
+    tls_memContext = MC_HAVOK_CONTROLLER;
 
     if (self->shapeFlags[2])
         self->stepHeight = self->stepHeight;

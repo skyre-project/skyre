@@ -1,6 +1,7 @@
 // BSFaceGenModel: the methods of the class, one per function of the original (docs/code-layout.md).
 // Layout: types/BSFaceGenModel.h
 // Part 2: methods whose helper headers / declarations cannot share a translation unit with BSFaceGenModel.cpp.
+#include "mem_context.h"
 #include "types/BSResourceEntry.h"
 #include "types/NiNode.h"
 #include "types/NiAVObject.h"
@@ -66,7 +67,6 @@ struct Struct_1404357a0_sub130 {
 };
 static_assert(sizeof(Struct_1404357a0_sub130) == 0x28, "Struct_1404357a0_sub130 layout");
 }
-extern "C" __declspec(thread) unsigned tls_memContext;
 extern "C" char DAT_142079518[];
 extern "C" char DAT_142079514[];
 extern "C" unsigned int DAT_14331c600;
@@ -84,19 +84,6 @@ extern "C" void NiObjectNET_RemoveAllExtraData_eb0f0(char* self);  // 140eeb0f0
 extern "C" void NiObjectNET_RemoveAllControllers(char* self);  // 140eeb4f0
 extern "C" int BSModelDB_Demand_c92c0(void* a, char** out, ...);  // 140fc92c0
 namespace {
-
-struct TagScope {
-    unsigned int* slot;
-    unsigned int old;
-    __forceinline TagScope(unsigned int tag) {
-        slot = &tls_memContext;
-        old = *slot;
-        *slot = tag;
-    }
-    __forceinline ~TagScope() {
-        *slot = old;
-    }
-};
 
 struct DataObj {
     volatile long refCount;
@@ -237,7 +224,7 @@ bool BSFaceGenModel::LoadModelMesh(void* modelDB /* src: GUESS (medium) */, cons
     SKD_FN(1404357a0);
     bool ok = true;
     if (!this->modelMeshData) {
-        TagScope tagScope(0x53);
+        AutoMemContext tagScope(MC_FG_MESH);
 
         DataObj* obj = new DataObj();
         DataObj* oldObj = (DataObj*)this->modelMeshData;

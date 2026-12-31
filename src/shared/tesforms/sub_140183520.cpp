@@ -1,5 +1,6 @@
 // name: BGSKeywordForm::AddUniqueKeywordFromString  // src: GUESS (confidence: low) (converts a string key to uint32, appends to a BSTArray-like at +0x10 only if absent)
 // sub_140183520: add unique converted 32-bit key into array at +0x10
+#include "mem_context.h"
 #include "types/TESObjectREFR.h"
 #include <stdint.h>
 
@@ -12,19 +13,9 @@ struct Struct_140183520_self {
 static_assert(sizeof(Struct_140183520_self) == 0x18, "Struct_140183520_self layout");
 }
 
-extern "C" __declspec(thread) unsigned tls_memContext;
 extern "C" unsigned int BSTArray_PushBack_8fc50(void* array, void* value);  // 14018fc50
 
 namespace {
-struct TagScope {
-    unsigned old;
-    __forceinline TagScope(unsigned tag /* src: GUESS (medium) */) : old(tls_memContext) {
-        tls_memContext = tag;
-    }
-    __forceinline ~TagScope() {
-        tls_memContext = old;
-    }
-};
 
 struct Arr32 {
     unsigned int* data;
@@ -54,7 +45,7 @@ __forceinline unsigned int Find(Arr32* a /* src: GUESS (high) */, const unsigned
 
 // locals: src: GUESS (confidence: medium) (named from their use)
 extern "C" void sub_140183520(Struct_140183520_self* self, TESObjectREFR* key /* src: GUESS (low) */) {
-    TagScope tag(0x61);  // src: GUESS (low)
+    AutoMemContext tag(MC_GAME_EXTRADATA);  // src: GUESS (low)
     if (key) {
         unsigned int tmp;  // src: GUESS (low)
         Arr32* arr = (Arr32*)&self->handleArray;  // src: GUESS (medium) (array at +0x10 per summary)

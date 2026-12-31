@@ -1,5 +1,6 @@
 // NiObject: the methods of the class, one per function of the original (docs/code-layout.md).
 // Layout: types/NiObject.h
+#include "mem_context.h"
 #include "types/NiRefObject.h"
 #include "types/NiSkinData.h"
 #include "types/NiSkinInstance.h"
@@ -403,15 +404,6 @@ extern "C" float DAT_14219e5f0;
 extern "C" void NiAVObject_Update(NiAVObject* self, void* arg);  // 140ee0930
 extern "C" void NiAVObject_UpdateTreeRecursive_d67d0(NiObject* obj);  // 1402d67d0
 namespace {
-struct TagScope_1402d67d0 {
-    unsigned old;
-    __forceinline TagScope_1402d67d0(unsigned tag) : old(tls_memContext) {
-        tls_memContext = tag;
-    }
-    __forceinline ~TagScope_1402d67d0() {
-        tls_memContext = old;
-    }
-};
 
 struct Param {
     float val;
@@ -463,18 +455,6 @@ extern "C" char DAT_1420bce08[];
 extern "C" void CollectHavokRefObjectsRecursive_53330(NiAVObject* self, char* out);  // 141053330
 extern "C" void BSTArrayHeapAllocator_Deallocate(void** holder);  // 140ce0ed0
 namespace {
-struct TagScope_14105c060 {
-    unsigned* slot;
-    unsigned old;
-    __forceinline TagScope_14105c060(unsigned tag) {
-        slot = &tls_memContext;
-        old = *slot;
-        *slot = tag;
-    }
-    __forceinline ~TagScope_14105c060() {
-        *slot = old;
-    }
-};
 
 struct RefObj {
     void** vtbl;
@@ -783,7 +763,7 @@ int NiObject::sub_1402d04f0(uintptr_t** ctx /* src: GUESS (medium) */) {
 // Recursive NiAVObject traversal updating leaf objects under TLS tag 0x42
 void NiObject::NiAVObject_UpdateTreeRecursive() {
     SKD_FN(1402d67d0);
-    TagScope_1402d67d0 scope(0x42);
+    AutoMemContext scope(MC_GB_PARTICLES);
     if (this) {
         // vtbl slot 0x18: returns the node's child-bearing representation, or null
         NiNode* niNode = this->AsNode();  // src: GUESS (medium)
@@ -1404,7 +1384,7 @@ uint32_t NiObject::sub_14105c060(__int64 userData /* src: GUESS (low) */) {
         if (holderPtr) {
             bhkRigidBody* rigidBody = (bhkRigidBody*)bhkCollisionObject_func((bhkCollisionObject*)holderPtr);  // src: GUESS (medium)
             if (rigidBody) {
-                TagScope_14105c060 scope(0x33);
+                AutoMemContext scope(MC_HAVOK_RIGIDBODY);
                 // clear each referenced object via vfunc +0x150
                 for (uint32_t i = 0; i < rigidBody->constraints.size; ++i) {
                     RefObj* obj = ((RefObj**)rigidBody->constraints.data)[i];  // src: GUESS (medium)

@@ -1,6 +1,7 @@
 // bhkCapsuleShape: the methods of the class, one per function of the original (docs/code-layout.md).
 // Layout: types/bhkCapsuleShape.h
 // Part 2: methods whose helper headers / declarations cannot share a translation unit with bhkCapsuleShape.cpp.
+#include "mem_context.h"
 #include "types/hkMemoryAllocator.h"
 #include "types/hkMemoryRouter.h"
 #include "tls_block.h"  // ModuleTlsBlock: typing view of the module TLS block
@@ -35,7 +36,6 @@ extern "C" int DAT_1433378c8;
 extern "C" int DAT_1433378e0;
 extern "C" float DAT_1417fde5c;
 extern "C" unsigned int DAT_14325a844;
-extern "C" __declspec(thread) unsigned tls_memContext;
 extern "C" unsigned DAT_14369a278;
 namespace {
 struct TagScope {
@@ -84,15 +84,13 @@ bhkCapsuleShape* bhkCapsuleShape::Construct_141088a70(const float* startPoint /*
     endScaled[2] = endPoint[2] * scale;
     endScaled[3] = 0.0f;
 
-    unsigned oldTag = tls_memContext;  // src: GUESS (medium)
-    tls_memContext = 0x35;  // havok alloc tag for capsule shape
+    AutoMemContext tag(MC_HAVOK_SHAPE);
     Opaque_141088a70_router* router = (Opaque_141088a70_router*)(*(void***)((char*)TlsGetValue(hkMemoryRouter_s_memoryRouter) + 0x58));  // src: GUESS (medium)
     hkpCapsuleShape* memory = (hkpCapsuleShape*)(char*)((hkMemoryAllocator*)router)->blockAlloc(0x50);  // src: GUESS (low); class: RECORDED (receiver seen in the original game)
     memory->memSizeAndFlags = 0x50;
     hkpCapsuleShape* shape = hkpCapsuleShape_ctor_3b6e0(memory, startScaled, endScaled, radius * scale);  // src: GUESS (medium)
     this->SetReferencedObject(shape);
     hkReferencedObject_RemoveReference(shape);
-    tls_memContext = oldTag;
     return this;
 }
 

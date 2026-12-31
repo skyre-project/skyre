@@ -1,5 +1,6 @@
 // InvisibilityEffect: the methods of the class, one per function of the original (docs/code-layout.md).
 // Layout: types/InvisibilityEffect.h
+#include "mem_context.h"
 #include "types/MagicTarget.h"
 #include "types/MagicItem.h"
 #include "types/Actor.h"
@@ -45,18 +46,6 @@ extern "C" void* ValueModifierEffect_Start(ValueModifierEffect* p);  // 1405e72b
 extern "C" void ValueModifierEffect_Finish(ValueModifierEffect* self);  // 1405e7570
 extern "C" void operator_delete_sized(void* block, unsigned int size);  // 1415a743c
 struct MemoryManager;
-namespace {
-extern "C" __declspec(thread) unsigned tls_memContext;  // module TLS +0x768
-
-struct TagScope {
-    unsigned old;
-    explicit TagScope(unsigned v) {
-        old = tls_memContext;
-        tls_memContext = v;
-    }
-    ~TagScope() { tls_memContext = old; }
-};
-}
 extern "C" void ValueModifierEffect_ctor(ValueModifierEffect* self, Actor* a1, MagicItem* a2, void* a3, unsigned long long state);
 
 // sub_1405c8e40  name: InvisibilityEffect::InvisibilityEffect  // src: FO4_PDB (InvisibilityEffect::InvisibilityEffect, Diaphora partial match (Nodes, edges, complexity and mnemonics with small differences, ratio 0.902), agrees with candidate rank 1)
@@ -176,7 +165,7 @@ InvisibilityEffect* InvisibilityEffect::DeletingDtor(unsigned int flags) {
 // static
 ValueModifierEffect* InvisibilityEffect::Instantiate_1405c8e70(Actor* actor /* src: GUESS (low) */, MagicItem* magicItem /* src: GUESS (low) */, Struct_1405baa30* effectItem /* src: GUESS (low) */) {
     SKD_FN(1405c8e70);
-    TagScope allocTag(0x5F);  // src: GUESS (medium) scopes the MM allocation tag to this call
+    AutoMemContext allocTag(MC_GAME_EFFECTS);  // src: GUESS (medium) scopes the MM allocation tag to this call
     // lazily initialise the memory manager once
     InvisibilityEffect* effect = (InvisibilityEffect*)MemoryManager::Instance().Allocate(0x98ULL, 0, false);  // src: GUESS (medium)
     InvisibilityEffect* result;  // src: GUESS (medium)

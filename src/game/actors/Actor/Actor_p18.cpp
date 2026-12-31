@@ -1,6 +1,8 @@
 // Actor: the methods of the class, one per function of the original (docs/code-layout.md).
 // Layout: types/Actor.h
 // Part 18: methods whose helper headers / declarations cannot share a translation unit with Actor.cpp.
+#include "mem_context.h"
+#include "mem_context.h"
 #include "types/MenuTopicManager.h"
 #include "types/PlayerCharacter.h"
 #include "types/IAnimationGraphManagerHolder.h"
@@ -32,7 +34,6 @@
 #include "types/BGSPackageDataLocation.h"
 #include "field_vcall_ref_extra_handle.h"
 #include "types/NiNode.h"
-#include "tls_block.h"  // ModuleTlsBlock: typing view of the module TLS block
 #include "types/BGSScene.h"
 #include "types/Struct_1401bb0c0.h"
 #include "types/Struct_140339670.h"
@@ -136,17 +137,6 @@ extern "C" void AIProcess_SetActionHeadtrackTarget(char* a, char* b) throw(...);
 extern "C" void GuardActorPackageData_SetWarnedActor(char* self, unsigned* id);  // 1407bbf00
 namespace {
 
-struct TagScope_1406801d0 {
-    unsigned oldTag;
-    __forceinline TagScope_1406801d0(unsigned tag) {
-        oldTag = tls_memContext;
-        tls_memContext = tag;
-    }
-    __forceinline ~TagScope_1406801d0() {
-        tls_memContext = oldTag;
-    }
-};
-
 struct ObjA3370 {
     char data[0x18];
     __forceinline ObjA3370() {
@@ -188,15 +178,6 @@ extern "C" void TESObjectREFR_SetTargeted(TESForm* p, bool b);  // 1402e4920
 extern "C" void AIProcess_SetAvoidWaitTimer(char* a, float b);  // 1406f44a0
 extern "C" float DAT_141b5be28;
 namespace {
-extern "C" __declspec(thread) unsigned tls_memContext;  // module TLS +0x768: the allocation-tag word
-
-struct TagScope_1406809a0 {
-    unsigned old;
-    explicit TagScope_1406809a0(unsigned v) : old(tls_memContext) { tls_memContext = v; }
-    ~TagScope_1406809a0() { tls_memContext = old; }
-};
-}
-namespace {
 // Struct_140681110_heldCopy: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_140681110_heldCopy {
     char* unk00;                        // 00
@@ -209,18 +190,6 @@ extern "C" unsigned int DAT_14369a278;
 extern "C" int PathingRequestFlyLand_GetClassType(void);  // 1404f6ed0
 extern "C" void Actor_ClearPath(Actor* self);  // 1406a61f0
 extern "C" bool ActorMover_GetCurrentRequest(ActorMover* self, void** out);  // 140792040
-namespace {
-struct TagScope_140681110 {
-    unsigned int* slot;  // src: GUESS (medium)
-    unsigned int old;  // src: GUESS (medium)
-    TagScope_140681110() {
-        slot = (unsigned int*)(((char**)__readgsqword(0x58))[g_tls_index] + 0x768);
-        old = *slot;
-        *slot = 0x70;
-    }
-    ~TagScope_140681110() { *slot = old; }
-};
-}
 // Opaque_1406812a0_followRef: an object the code only passes on; src: SHAPE (class not known)
 struct Opaque_1406812a0_followRef;
 namespace {
@@ -237,34 +206,11 @@ static_assert(sizeof(Struct_1406812a0_defaultObjs) == 0xBE8, "Struct_1406812a0_d
 extern "C" __int64 TESCustomPackageData_BuildWaitForDialogueProcedureTree(TESCustomPackageData* self);  // 14049f730
 extern "C" long long TESCustomPackageData_InitWaitForDialoguePackageData(TESCustomPackageData* self);  // 14049f880
 extern "C" char* AIProcess_GetTarget(char* a, char* b);  // 1406e9700
-namespace {
-struct TagScope_1406812a0 {
-    unsigned* ptr;
-    unsigned old;
-    __forceinline TagScope_1406812a0(unsigned tag) {
-        ptr = &tls_memContext;
-        old = *ptr;
-        *ptr = tag;
-    }
-    __forceinline ~TagScope_1406812a0() {
-        *ptr = old;
-    }
-};
-}
 extern "C" void TESPackage_SetOwnerQuest(char* a, unsigned long long b) throw(...);  // 140498830
 extern "C" void TESCustomPackageData_BuildWarnToLeaveProcedureTree(TESCustomPackageData* self) throw(...);  // 14049f570
 extern "C" void TESCustomPackageData_InitWarnToLeavePackageData(TESCustomPackageData* self, TESObjectREFR* src, BGSPackageDataLocation* other) throw(...);  // 14049f640
 extern "C" void Actor_StopMoving(long long self, float delta, void* p3, void* p4) throw(...);  // 1406a6050
 namespace {
-struct TagScope_140681420 {
-    unsigned old;
-    __forceinline TagScope_140681420(unsigned tag) : old(tls_memContext) {
-        tls_memContext = tag;
-    }
-    __forceinline ~TagScope_140681420() {
-        tls_memContext = old;
-    }
-};
 
 __forceinline void SetPackFlag(TESPackage* package, unsigned int bit, bool enabled) {
     unsigned int mask = 1u << bit;
@@ -330,9 +276,9 @@ extern "C" void AIProcess_ClearActionHeadtrackTarget(char* a, bool b);  // 1406f
 extern "C" void sub_140755980(void* a);
 namespace {
 struct TagScope_140690940 {
-    int* p;
-    int old;
-    TagScope_140690940(int* q) : p(q), old(*q) { *q = 0x70; }
+    unsigned* p;
+    unsigned old;
+    TagScope_140690940(unsigned* q) : p(q), old(*q) { *q = 0x70; }
     ~TagScope_140690940() { *p = old; }
 };
 }
@@ -356,8 +302,6 @@ struct Struct_14069d340_unk00 {
     void* faction;  // 60  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_14069d340_unk00) == 0x68, "Struct_14069d340_unk00 layout");
-}
-namespace {
 }
 extern "C" Struct_140339670* ExtraDataList_GetPlayerCrimeList(void* self);  // 140164df0
 extern "C" void TESFaction_SetPCAnEnemy(TESFaction* s, char on);  // 1403b4b40
@@ -559,7 +503,7 @@ void Actor::UnlockLockDoorsProcedure() {
 // Reconstruct sub_1406801d0 (SkyrimSE.exe 1.7.104.0)
 void Actor::InitiateAggroRadiusGuardPackage(unsigned* handle /* src: GUESS (medium) */) {
     SKD_FN(1406801d0);
-    TagScope_1406801d0 tagScope(0x70);
+    AutoMemContext tagScope(MC_AI_HIGH);
 
     if ((this->actorState1.lifeState & 0x3C000) != 0) {
         this->InitiateGetUpPackage();
@@ -636,7 +580,7 @@ void Actor::InitiateAggroRadiusGuardPackage(unsigned* handle /* src: GUESS (medi
 // sub_1406809a0: TLS-tagged scope; if a1's component is idle and not blocked, builds a 0x1f record and dispatches via vtable +0x6f8.
 unsigned char Actor::InitiateAvoidPackage(TESObjectREFR* ctx /* src: GUESS (low) */, float timeStep /* src: GUESS (low) */) {
     SKD_FN(1406809a0);
-    TagScope_1406809a0 scope(0x70);
+    AutoMemContext scope(MC_AI_HIGH);
     unsigned char result = 0;  // src: GUESS (high)
     AIProcess* process = this->currentProcess;  // src: GUESS (high)
     if (process && !AIProcess_IsRunningRunOnce(process) && !this->IsInCombat()) {
@@ -672,7 +616,7 @@ unsigned char Actor::InitiateAvoidPackage(TESObjectREFR* ctx /* src: GUESS (low)
 // Sets TLS tag 0x70 for the scope, conditionally flags an object at a1[0xC] (bit 0x2000), invokes its vfunc 0x6f8, and releases a temp ref.
 unsigned int Actor::InitiateLandingPackageAtLocation(PackageLocation* pkgData /* src: GUESS (low) */, bool setFlag800 /* src: GUESS (medium) */, bool setFlag1000 /* src: GUESS (medium) */) {
     SKD_FN(140681110);
-    TagScope_140681110 tag;  // src: GUESS (medium) (RAII TLS tag restore for the call scope)
+    AutoMemContext tag(MC_AI_HIGH);  // src: GUESS (medium) (RAII TLS tag restore for the call scope)
     TESObjectCELL* parentCellForm = this->parentCell;  // src: GUESS (medium)
     if (parentCellForm && ((unsigned char)(parentCellForm->formFlags >> 13) & 1)) {
         TESPackage* package = (TESPackage*)(((char* (*)(unsigned))TESPackage_CreatePackage)(0x27));  // src: GUESS (medium)
@@ -706,7 +650,7 @@ unsigned int Actor::InitiateLandingPackageAtLocation(PackageLocation* pkgData /*
         if (heldCopy && _InterlockedExchangeAdd((volatile long*)&heldCopy->refCount, -1) == 1)
             ((PolymorphicObject*)heldCopy)->DeletingDtor(1);
     }
-    return tag.old;
+    return tag.iOldMemContext;
 }
 
 // sub_1406812a0  name: Actor::InitiateWaitForDialoguePackage  // src: FO4_PDB (order: between 14067fc60 and 140681de0; bytes partly alike, no other candidate close, callees or strings agree, 2 direct neighbours paired; FO4 size 360, here 371)
@@ -714,7 +658,7 @@ unsigned int Actor::InitiateLandingPackageAtLocation(PackageLocation* pkgData /*
 void Actor::InitiateWaitForDialoguePackage() {
     SKD_FN(1406812a0);
     // RAII: sets the TLS alloc tag for this scope and restores it on exit
-    TagScope_1406812a0 tagScope(0x70);  // src: GUESS (low)
+    AutoMemContext tagScope(MC_AI_HIGH);  // src: GUESS (low)
     AIProcess* process = this->currentProcess;  // src: GUESS (medium)
     if (!process || process->processLevel > 1u)
         return;
@@ -753,13 +697,10 @@ void Actor::InitiateWaitForDialoguePackage() {
 
 // sub_140681420  name: Actor::InitiateWarnToLeavePackage  // src: FO4_PDB (order: between 1406812a0 and 140681560; bytes partly alike, no other candidate close, callees or strings agree, 2 direct neighbours paired; FO4 size 324, here 314)
 // sub_140681420: allocates and configures packet type 0x12 with subtype 0x31
-namespace {
-}
-
 // body: MUDCRAB (skyrim_shared/actors/Actor_681420.cpp)
 void Actor::InitiateWarnToLeavePackage(TESObjectREFR* locData /* src: GUESS (low) */, BGSPackageDataLocation* locExtra /* src: GUESS (low) */) throw(...) {
     SKD_FN(140681420);
-    TagScope_140681420 tagScope(0x70);  // src: GUESS (medium) (RAII scope restoring the TLS alloc tag on exit)
+    AutoMemContext tagScope(MC_AI_HIGH);  // src: GUESS (medium) (RAII scope restoring the TLS alloc tag on exit)
     AIProcess* aiProcess = this->currentProcess;  // src: GUESS (medium)
     TESPackage* oldPackage = (TESPackage*)(aiProcess ? (char*)aiProcess->currentPackage.package : nullptr);  // src: GUESS (medium)
 
@@ -899,8 +840,7 @@ float Actor::GetCachedDPS() {
 // Tag-scoped dispatch on a1's component at +0xf8: sets TLS tag 0x70, runs virtual/callee sequence, restores tag.
 void** Actor::InitiatePickPocketWarning(TESObjectREFR* targetRef /* src: GUESS (low) */) {
     SKD_FN(140690940);
-    ModuleTlsBlock** tlsbase = (ModuleTlsBlock**)__readgsqword(0x58);  // TLS block pointer  // src: GUESS (low)
-    int* tagSlot = (int*)&tlsbase[g_tls_index]->memContext;  // TLS tag slot (src: GUESS (low))
+    unsigned* tagSlot = &tls_memContext;  // TLS tag slot (src: GUESS (low))
     TagScope_140690940 tg(tagSlot);  // src: GUESS (low)
     void** result = (void**)((void* (*)(char*))(*(const Actor_vtbl**)(this))->IsInCombat)((char*)this);  // src: GUESS (low)
     if (!(unsigned char)(unsigned long long)result) {

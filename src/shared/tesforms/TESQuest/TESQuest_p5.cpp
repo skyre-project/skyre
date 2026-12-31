@@ -1,6 +1,7 @@
 // TESQuest: the methods of the class, one per function of the original (docs/code-layout.md).
 // Layout: types/TESQuest.h
 // Part 5: methods whose helper headers / declarations cannot share a translation unit with TESQuest.cpp.
+#include "mem_context.h"
 #include "types/Actor.h"
 #include "types/BGSQuestInstanceText.h"
 #include "slot_call.h"
@@ -238,7 +239,6 @@ struct Struct_1403d5ef0_dst {
 };
 static_assert(sizeof(Struct_1403d5ef0_dst) == 0x18, "Struct_1403d5ef0_dst layout");
 }
-extern "C" __declspec(thread) unsigned tls_memContext;
 extern "C" char DAT_14219e55c[];
 extern "C" char DAT_1421a05d0[];
 extern "C" PlayerCharacter* DAT_143230778;
@@ -1165,18 +1165,6 @@ static_assert(sizeof(Struct_1403d8790_outRef) == 0x8, "Struct_1403d8790_outRef l
 struct TESObjectREFR;
 // 140cde250
 namespace {
-
-struct TagScope_1403d8790 {
-    unsigned old;
-    unsigned* p;
-    TagScope_1403d8790() : p(&tls_memContext) {
-        old = *p;
-        *p = 0x5A;
-    }
-    ~TagScope_1403d8790() { *p = old; }
-};
-}
-namespace {
 // Struct_1403dad50_tableOwner_el: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_1403dad50_tableOwner_el {
     unsigned char branchMap[0x8];  // 00  src: SHAPE (embedded object: address only); name src: GUESS (low)
@@ -1410,8 +1398,7 @@ unsigned* TESQuest::FillRefAlias(unsigned* outHandle /* src: GUESS (medium) */, 
                 --arr.size;
                 --n;
             } else {
-                unsigned saved = tls_memContext;
-                tls_memContext = 0x67;
+                AutoMemContext tag(MC_GAME_REF);
                 void* mem = MemoryManager_Allocate_0b9f0(0xa0);
                 char* r = mem ? TESObjectREFR_ctor(mem) : 0;
                 if (r)
@@ -1426,7 +1413,6 @@ unsigned* TESQuest::FillRefAlias(unsigned* outHandle /* src: GUESS (medium) */, 
                 char* cell;
                 unsigned out;
                 FinishTempRef(r, (char*)loc, outHandle, &h, &cell, &out);
-                tls_memContext = saved;
             }
         }
         if (arr.data) {
@@ -1617,8 +1603,7 @@ unsigned* TESQuest::FillRefAlias(unsigned* outHandle /* src: GUESS (medium) */, 
                 BSTArrayBase_dtor_e0ca0(&sa.size);
             }
             if (base) {
-                unsigned saved = tls_memContext;
-                tls_memContext = 0x67;
+                AutoMemContext tag(MC_GAME_REF);
                 void* mem = MemoryManager_Allocate_0b9f0(0xa0);
                 char* r = 0;
                 if (mem)
@@ -1631,7 +1616,6 @@ unsigned* TESQuest::FillRefAlias(unsigned* outHandle /* src: GUESS (medium) */, 
                 unsigned out;
                 *outHandle = *TESObjectREFR_GetHandle_f60c0(r, &out);
                 ReleaseRefNN(r);
-                tls_memContext = saved;
             }
         }
         ReleaseRef(ref);
@@ -1675,8 +1659,7 @@ unsigned* TESQuest::FillRefAlias(unsigned* outHandle /* src: GUESS (medium) */, 
             sub_1403dc700((char*)g_pTESDataHandler, 0x68, (char**)&outer);
             uf.loc = outer.out;
             if (ctx.found && uf.id) {
-                unsigned saved = tls_memContext;
-                tls_memContext = 0x67;
+                AutoMemContext tag(MC_GAME_REF);
                 void* mem = MemoryManager_Allocate_0b9f0(0x2b8);
                 char* r = mem ? Character_ctor_39280(mem, 0) : 0;
                 if (r)
@@ -1690,7 +1673,6 @@ unsigned* TESQuest::FillRefAlias(unsigned* outHandle /* src: GUESS (medium) */, 
                 char* cell;
                 unsigned out;
                 FinishTempRef(r, uf.loc, outHandle, &h, &cell, &out);
-                tls_memContext = saved;
             }
         }
         ReleaseRef(actor);
@@ -1901,8 +1883,7 @@ unsigned* TESQuest::FillRefAlias(unsigned* outHandle /* src: GUESS (medium) */, 
             unsigned j = idx - hc;
             Struct_1403d5ef0_e* e = (Struct_1403d5ef0_e*)&((TESForm*)(((ConditionCheckParams*)f)->unloadedRefs))[(unsigned long long)j];
             if ((aliasDef->flags & 8) || !this->HasAliasWithFormID(*(int*)e)) {
-                unsigned saved = tls_memContext;
-                tls_memContext = 0x67;
+                AutoMemContext tag(MC_GAME_REF);
                 void* mem = MemoryManager_Allocate_0b9f0(0x2b8);
                 char* r = mem ? Character_ctor_39280(mem, 0) : 0;
                 if (r)
@@ -1916,7 +1897,6 @@ unsigned* TESQuest::FillRefAlias(unsigned* outHandle /* src: GUESS (medium) */, 
                 char* cell;
                 unsigned out;
                 FinishTempRef(r, e->next, outHandle, &h, &cell, &out);
-                tls_memContext = saved;
             } else {
                 unsigned size = ((ConditionCheckParams*)f)->unloadedRefCount;
                 unsigned rem = size - j - 1;
@@ -2330,8 +2310,7 @@ bool TESQuest::HasAliasForRef(char* key /* src: GUESS (medium) */) {
 TESQuest* TESQuest::GetAliasTestCharacter() {
     SKD_FN(1403d86b0);
     // per-thread block indexed by a global slot; holds the tag word at +0x768
-    ModuleTlsBlock* tlsBlock = (ModuleTlsBlock*)((char**)__readgsqword(0x58))[g_tls_index];  // src: GUESS (medium)
-    TagScope tagGuard((volatile int*)&tlsBlock->memContext);  // src: GUESS (medium)
+    TagScope tagGuard((volatile int*)&tls_memContext);  // src: GUESS (medium)
     TESQuest* global = (TESQuest*)TESQuest_pAliasTestCharacter;  // src: GUESS (medium)
     if (!global) {
         Character* alloc = (Character*)MemoryManager::Instance().Allocate(0x2b8, 0, false);  // src: GUESS (medium) [retyped alloc -> Character: GUESS (confidence: low), read off the code]
@@ -2476,7 +2455,7 @@ long long TESQuest::AddTopic(TESTopic* topic /* src: GUESS (medium) */) {
     SKD_FN(1403daa10);
     unsigned long long tlsArr = __readgsqword(0x58);
     long long ret = tlsArr;
-    unsigned* tlsTag = (unsigned*)(((char**)tlsArr)[g_tls_index] + 0x768);  // src: GUESS (low)
+    unsigned* tlsTag = &tls_memContext;  // src: GUESS (low)
     TagScope_1403daa10 ts(tlsTag);  // src: GUESS (low)
     void* allocArgs[2];  // src: GUESS (low)
     void* allocated;  // src: GUESS (low)
@@ -2968,7 +2947,7 @@ void TESQuest::ReleaseAllReservedForms() {
 void** TESQuest::GetGoodLocationsTestCharacter(void* outRef__p) {
     SKD_FN(1403d8790);
     Struct_1403d8790_outRef* outRef /* src: GUESS (high) */ = (Struct_1403d8790_outRef*)outRef__p;
-    TagScope_1403d8790 ts;  // src: GUESS (low) (RAII guard that sets a TLS tag for the call)
+    AutoMemContext ts(MC_GAME_MISC);  // src: GUESS (low) (RAII guard that sets a TLS tag for the call)
     TESObjectREFR* cachedObj = (TESObjectREFR*)TESQuest_pLocationsTestCharacter;  // src: GUESS (medium)
     if (!cachedObj) {
         // Lazy init: create the object once, publish it, then release any previous one.

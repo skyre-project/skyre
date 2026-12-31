@@ -1,5 +1,6 @@
 // BSPSysInheritVelocityModifier: the methods of the class, one per function of the original (docs/code-layout.md).
 // Layout: types/BSPSysInheritVelocityModifier.h
+#include "mem_context.h"
 #include "types/NiCloningProcess.h"
 #include "types/MemoryManager.h"
 #include "types/NiPSysModifier.h"
@@ -55,14 +56,8 @@ struct Struct_140fc0140_node {
 };
 static_assert(sizeof(Struct_140fc0140_node) == 0x18, "Struct_140fc0140_node layout");
 }
-extern "C" __declspec(thread) unsigned tls_memContext;
 extern "C" BSPSysInheritVelocityModifier* BSPSysInheritVelocityModifier_ctor(void* obj /* src: GUESS (medium) */);  // 140fbfec0
 namespace {
-struct TagScope {
-    unsigned old;  // src: GUESS (high) saved allocation tag
-    __forceinline TagScope(unsigned tag /* src: GUESS (high) */) : old(tls_memContext) { tls_memContext = tag; }
-    __forceinline ~TagScope() { tls_memContext = old; }
-};
 
 struct Obj60 {
     char pad[0x60];  // src: GUESS (medium) object body, size from allocation
@@ -96,14 +91,6 @@ struct NiPSysModifier;
 extern "C" void NiPSysModifier_CopyMembers(NiPSysModifier* src, NiPSysModifier* dst, NiCloningProcess*);
 struct MemoryManager;
 namespace {
-struct TagScope_140fbfe20 {
-    unsigned old;
-    TagScope_140fbfe20(unsigned v) {
-        old = tls_memContext;
-        tls_memContext = v;
-    }
-    ~TagScope_140fbfe20() { tls_memContext = old; }
-};
 struct Obj {
     char d[0x60];
     Obj() { ((BSPSysInheritVelocityModifier * (*)(void* p)) BSPSysInheritVelocityModifier_ctor)(this); }
@@ -114,14 +101,6 @@ struct Obj {
 };
 }
 namespace {
-struct TagScope_140fc0220 {
-    unsigned old;
-    TagScope_140fc0220(unsigned v) {
-        old = tls_memContext;
-        tls_memContext = v;
-    }
-    ~TagScope_140fc0220() { tls_memContext = old; }
-};
 struct Obj_140fc0220 {
     char d[0x60];
     Obj_140fc0220() { ((BSPSysInheritVelocityModifier * (*)(void* p)) BSPSysInheritVelocityModifier_ctor)(this); }
@@ -138,7 +117,7 @@ struct Obj_140fc0220 {
 NiObject* BSPSysInheritVelocityModifier::CreateClone(void* aw3__p /* src: GUESS (low) */) {
     SKD_FN(140fbfa40);
     NiCloningProcess* cloningProcess = (NiCloningProcess*)aw3__p;
-    TagScope scope(0x42);  // tag active while the clone is allocated
+    AutoMemContext scope(MC_GB_PARTICLES);  // tag active while the clone is allocated
     Struct_140fbfa40_dst* dst = (Struct_140fbfa40_dst*)(new Obj60());  // src: GUESS (medium) new clone object
     this->CopyMembers((NiPSysModifier*)dst, cloningProcess);
     // trailing three members are copied as raw 32-bit values
@@ -377,7 +356,7 @@ unsigned int BSPSysInheritVelocityModifier::CopyMembers_140fbfb20(void* apDest__
 // static
 void* BSPSysInheritVelocityModifier::CreateObject() {
     SKD_FN(140fbfe20);
-    TagScope_140fbfe20 g(0x42);
+    AutoMemContext g(MC_GB_PARTICLES);
     return new Obj;
 }
 
@@ -386,6 +365,6 @@ void* BSPSysInheritVelocityModifier::CreateObject() {
 // static
 void* BSPSysInheritVelocityModifier::Create() {
     SKD_FN(140fc0220);
-    TagScope_140fc0220 g(0x42);
+    AutoMemContext g(MC_GB_PARTICLES);
     return new Obj_140fc0220;
 }

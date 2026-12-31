@@ -1,5 +1,6 @@
 // BGSSceneAction: the methods of the class, one per function of the original (docs/code-layout.md).
 // Layout: types/BGSSceneAction.h
+#include "mem_context.h"
 #include "types/BGSSceneAction.h"
 #include "types/TESFile.h"
 #include <intrin.h>
@@ -15,7 +16,6 @@
 #include "global_names.h"  // global names
 extern "C" void operator_delete_sized(void* block, unsigned int size);  // 1415a743c
 extern "C" char DAT_141859580[];
-extern "C" __declspec(thread) unsigned tls_memContext;
 extern "C" char vtbl_1418596d0[];
 struct BGSSceneActionTimer;
 struct MemoryManager;
@@ -177,9 +177,7 @@ BGSSceneAction* BGSSceneAction::DeletingDtor(unsigned int flags /* src: GUESS (h
 // static
 BGSSceneAction* BGSSceneAction::CreateAction(int actionType /* src: GUESS (high) */) {
     SKD_FN(1403aabb0);
-    unsigned* tlsTag = &tls_memContext;  // src: GUESS (medium)
-    unsigned savedTag = *tlsTag;  // src: GUESS (medium)
-    *tlsTag = 0x6E;
+    AutoMemContext tag(MC_GAME_SCENEDATA);
     BGSSceneActionTimer* result = 0;  // src: GUESS (medium)
     if (actionType == 0) {
         BGSSceneAction* action = (BGSSceneAction*)mmAlloc(0x40);  // src: GUESS (medium)
@@ -213,6 +211,5 @@ BGSSceneAction* BGSSceneAction::CreateAction(int actionType /* src: GUESS (high)
         BGSSceneActionTimer* action = (BGSSceneActionTimer*)mmAlloc(0x30);  // src: GUESS (medium)
         if (action) result = BGSSceneActionTimer_ctor(action);
     }
-    *tlsTag = savedTag;
     return result;
 }

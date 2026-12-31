@@ -16,11 +16,10 @@ struct Struct_14059e030_access {
 };
 static_assert(sizeof(Struct_14059e030_access) == 0x28, "Struct_14059e030_access layout");
 
-constexpr unsigned int kQueueMemoryTag = 4;  // src: GUESS (confidence: medium) (what the other functions of the queues use too)
 }
 
 extern "C" Struct_14059e030_access* sub_14059e030(SynchronizedQueue* self, unsigned int thread /* src: GUESS (medium) */) {
-    game::AllocationTag tag(kQueueMemoryTag);
+    AutoMemContext tag(MC_CORE_TASK);
     auto* access = (Struct_14059e030_access*)game::Allocate(sizeof(Struct_14059e030_access));  // src: GUESS (high)
     if (!access)
         return nullptr;

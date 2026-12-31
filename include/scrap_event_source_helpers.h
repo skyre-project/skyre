@@ -1,6 +1,7 @@
 // scrap_event_source_helpers.h -- helpers shared by the swarm-h11 reconstructions (all internal linkage:
 // everything lives in an anonymous namespace so no TU merges COMDATs with another agent's).
 #pragma once
+#include "mem_context.h"
 #include "types/MemoryManager.h"
 #include "slots.h"
 #include "types/hkLifoAllocator.h"
@@ -145,16 +146,10 @@ extern "C" char desc_1420de160[];   // TESObjectCELL
 extern "C" char desc_1420de310[];   // TESTopicInfo
 extern "C" char desc_1420df600[];   // BGSAddonNode
 
-extern "C" __declspec(thread) unsigned tls_memContext;
 namespace h11 { namespace {
 
 // Allocation-tag scope guard: the retail TLS word at module-TLS +0x768 modelled as a real
 // thread-local so the compiler caches its slot address exactly as the original does.
-struct TagScope {
-    unsigned saved;
-    explicit TagScope(unsigned v) { saved = tls_memContext; tls_memContext = v; }
-    ~TagScope() { tls_memContext = saved; }
-};
 
 static inline void* FormCast(void* p, void* toDesc) { return rt_dyncast(p, 0, desc_1420db9f8, toDesc, 0); }
 

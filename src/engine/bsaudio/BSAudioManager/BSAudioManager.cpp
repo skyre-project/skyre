@@ -52,7 +52,7 @@ extern "C" void SetInitialMapEntry(unsigned int id, unsigned int b, void* tbl, v
 // return a handle {id, 0, 0} in *out, register it (sub_140cd4400) and queue it with sub_140ccd1a0(self, 0x19, ..).
 void BSAudioManager::GetSoundHandleByFile(int* out, void* initData /* src: GUESS (low) */, int soundType /* src: GUESS (low) */, int extra /* src: GUESS (low) */) {
     SKD_FN(140ccb170);
-    TagScope tag(0x2c);
+    AutoMemContext tag(MC_AUDIO_SOUND);
     out[0] = -1;
     ((Struct_140ccb170_out*)out)->unk04 = 0;
     out[2] = 0;

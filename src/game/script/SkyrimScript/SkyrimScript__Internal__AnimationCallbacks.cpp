@@ -1,5 +1,7 @@
 // SkyrimScript__Internal__AnimationCallbacks: the methods of the class, one per function of the original (docs/code-layout.md).
 // Layout: types/SkyrimScript__Internal__AnimationCallbacks.h
+#include "mem_context.h"
+#include "mem_context.h"
 #include "polymorphic_object.h"
 #include "ref_release.h"
 #include "types/BSTEventSource.h"
@@ -54,14 +56,6 @@ extern "C" __int64 SkyrimScript_Internal_CallbackList_ctor(void* p, void* x, uns
 extern "C" char BSTHashMap_BSFixedString_BSTSmartPointer_CallbackList_Insert(char* self, unsigned long long* a2, void** a3, long long* a4);  // 1409b08e0
 extern "C" unsigned sub_1409b1290(char* self, long** srcPtr);
 extern "C" unsigned int DAT_14369a278;
-namespace {
-struct TagScope {
-    volatile int* slot;
-    int old;
-    __forceinline TagScope(volatile int* s, int v) : slot(s), old(*s) { *s = v; }
-    __forceinline ~TagScope() { *slot = old; }
-};
-}
 extern "C" char DAT_14198a538[];
 extern "C" char DAT_1420bc9dc[];
 extern "C" void* InputEvent_QUserEvent_7eed0(void);  // 14017eed0
@@ -110,14 +104,6 @@ static_assert(sizeof(Struct_1409ae8b0_prevRef) == 0x10, "Struct_1409ae8b0_prevRe
 // Opaque_1409ae8b0_key: an object the code only passes on; src: SHAPE (class not known)
 struct Opaque_1409ae8b0_key;
 extern "C" long long SkyrimScript_Internal_CallbackList_AddEvent(SkyrimScript__Internal__CallbackList* p, void* q);  // 1409b1300
-namespace {
-struct TagScope_1409ae8b0 {
-    unsigned* slot;
-    unsigned old;
-    TagScope_1409ae8b0(unsigned* s, unsigned v) : slot(s), old(*s) { *s = v; }
-    ~TagScope_1409ae8b0() { *slot = old; }
-};
-}
 struct BSAnimationGraphEvent;
 namespace {
 // Struct_1409aeb20_cur: the part of an object this function uses; src: SHAPE (a view, class not known)
@@ -128,7 +114,6 @@ struct Struct_1409aeb20_cur {
 };
 static_assert(sizeof(Struct_1409aeb20_cur) == 0x18, "Struct_1409aeb20_cur layout");
 }
-extern "C" __declspec(thread) unsigned tls_memContext;
 extern "C" FixedStrings* FixedStrings_GetSingleton(void);  // 1401544f0
 extern "C" unsigned int SkyrimScript_Internal_CallbackList_ReceivedEvent(void* self);  // 1409adbb0
 extern "C" void SkyrimScript_Internal_CallbackList_ReceivedGraphDead(void* self);  // 1409add90
@@ -158,19 +143,6 @@ struct RefPtr {
             }
             if (old) refs::Release((refs::CountedObject*)old);
         }
-    }
-};
-
-struct TagScope_1409aeb20 {
-    unsigned int* slot;
-    unsigned int old;
-    __forceinline TagScope_1409aeb20(unsigned int tag) {
-        slot = &tls_memContext;
-        old = *slot;
-        *slot = tag;
-    }
-    __forceinline ~TagScope_1409aeb20() {
-        *slot = old;
     }
 };
 
@@ -232,8 +204,7 @@ __int64 SkyrimScript__Internal__AnimationCallbacks::RegisterScriptCallback(__int
     Struct_1409ae710_cached* cached = (Struct_1409ae710_cached*)refSlot[0];  // src: GUESS (medium)
     __int64 result = 0;
     if (!found || !refSlot[0]) {
-        char* tlsBlock = *(char**)(__readgsqword(0x58) + (unsigned long long)g_tls_index * 8);  // src: GUESS (medium)
-        TagScope tg((volatile int*)(tlsBlock + 0x768), 0x14);
+        AutoMemContext tg(MC_VM_SYSTEM);
         SkyrimScript__Internal__CallbackList* obj = (SkyrimScript__Internal__CallbackList*)MemoryManager::Instance().Allocate(0x70, 0, 0);  // src: GUESS (medium)
         long long objSlot = (long long)obj;  // src: GUESS (low)
         if (obj)
@@ -256,7 +227,7 @@ __int64 SkyrimScript__Internal__AnimationCallbacks::RegisterScriptCallback(__int
         BSTHashMap_BSFixedString_BSTSmartPointer_CallbackList_Insert((char*)&this->eventCallbacks.pad08, (unsigned long long*)eventName, (void**)refSlot, &objSlot);
     }
     {
-        TagScope tg2((volatile int*)(*(char**)(__readgsqword(0x58) + (unsigned long long)g_tls_index * 8) + 0x768), 0x14);
+        AutoMemContext tg2(MC_VM_SYSTEM);
         result = sub_1409b1290((char*)&cached->callbacks, (long**)callbackRef);
     }
     if (cached) {
@@ -446,7 +417,7 @@ long long SkyrimScript__Internal__AnimationCallbacks::AddEvent(void* key__p, voi
     found = (SkyrimScript__Internal__CallbackList*)refSlot[0];
     if (!ok || !found) {
         // TLS slot guard: restored on scope exit
-        TagScope_1409ae8b0 tag((unsigned*)((char*)((void**)__readgsqword(0x58))[g_tls_index] + 0x768), 0x14);  // src: GUESS (low) scope tag
+        AutoMemContext tag(MC_VM_SYSTEM);  // src: GUESS (low) scope tag
         SkyrimScript__Internal__CallbackList* mem = (SkyrimScript__Internal__CallbackList*)MemoryManager::Instance().Allocate(0x70, 0, false);  // src: GUESS (medium) allocation
         created = mem;
         if (mem)
@@ -501,7 +472,7 @@ void SkyrimScript__Internal__AnimationCallbacks::ReceivedEvent(BSAnimationGraphE
         range.cur = (char*)cur;
         range.end = end;
         RefPtr ptr;
-        TagScope_1409aeb20 tag(0x14);
+        AutoMemContext tag(MC_VM_SYSTEM);
         while (true) {
             char* tbl = ((char*)this->eventCallbacks.entries);
             char* tblEnd = tbl ? ((char*)&((Struct_SkyrimScript__Internal__AnimationCallbacks_unk20_entries_el*)tbl)[this->eventCallbacks.capacity]) : nullptr;
@@ -527,7 +498,7 @@ void SkyrimScript__Internal__AnimationCallbacks::ReceivedEvent(BSAnimationGraphE
             SkyrimScript_Internal_CallbackList_ReceivedEvent(obj);
             if (((SkyrimScript__Internal__CallbackList*)obj)->pendingLatentReturns.size == 0) {
                 if (((SkyrimScript__Internal__CallbackList*)obj)->registeredHandles.capacity == ((SkyrimScript__Internal__CallbackList*)obj)->registeredHandles.free) {
-                    TagScope_1409aeb20 tag(0x14);
+                    AutoMemContext tag(MC_VM_SYSTEM);
                     BSTHashMap_erase(map, graphEvent);
                 }
             }

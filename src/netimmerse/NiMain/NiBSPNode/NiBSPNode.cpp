@@ -1,5 +1,6 @@
 // NiBSPNode: the methods of the class, one per function of the original (docs/code-layout.md).
 // Layout: types/NiBSPNode.h
+#include "mem_context.h"
 #include "types/Struct_1401eeb10.h"
 #include "types/MemoryManager.h"
 #include "types/NiBSPNode.h"
@@ -14,14 +15,8 @@
 #include "tls_block.h"  // ModuleTlsBlock: typing view of the module TLS block
 #include <intrin.h>
 #include "global_names.h"  // global names
-extern "C" __declspec(thread) unsigned tls_memContext;
 extern "C" NiBSPNode* NiBSPNode_ctor(char* obj /* src: GUESS (medium) */);  // 140f10830
 namespace {
-struct TagScope {
-    unsigned old;
-    __forceinline TagScope(unsigned tag) : old(tls_memContext) { tls_memContext = tag; }
-    __forceinline ~TagScope() { tls_memContext = old; }
-};
 
 // Same 0x148 layout as NiBSPNode; the f128..f134 tail is copied as raw dwords.
 struct CloneObj148 {
@@ -81,7 +76,7 @@ NiObject* NiBSPNode::CreateClone(void* cloningProcess /* src: GUESS (medium) */)
     SKD_FN(140f10140);
     NiBSPNode* self = this;
     // allocation tag 0x3D is scoped to this clone
-    TagScope tag(0x3D);
+    AutoMemContext tag(MC_GB_SYSTEM);
     CloneObj148* clone = new CloneObj148();
     self->NiNode::CopyMembers((NiNode*)clone, (NiCloningProcess*)cloningProcess);
     clone->f128 = *(unsigned int*)&self->modelPlaneNormal.x;

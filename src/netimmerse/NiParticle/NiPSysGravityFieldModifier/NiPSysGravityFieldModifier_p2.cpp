@@ -1,6 +1,7 @@
 // NiPSysGravityFieldModifier: the methods of the class, one per function of the original (docs/code-layout.md).
 // Layout: types/NiPSysGravityFieldModifier.h
 // Part 2: methods whose helper headers / declarations cannot share a translation unit with NiPSysGravityFieldModifier.cpp.
+#include "mem_context.h"
 #include "types/NiPSysGravityFieldModifier.h"
 #include <intrin.h>
 #include "types/MemoryManager.h"
@@ -67,8 +68,7 @@ void NiPSysGravityFieldModifier::SetDirection(unsigned int* kDirection /* name s
 // static
 NiPSysGravityFieldModifier* NiPSysGravityFieldModifier::Create() {
     SKD_FN(140fb0ea0);
-    char* tlsBlock = (char*)__readgsqword(0x58);  // src: GUESS (low)
-    int* tlsTag = (int*)(*(char**)(tlsBlock + (unsigned long long)g_tls_index * 8) + 0x768);  // src: GUESS (medium)
+    int* tlsTag = (int*)&tls_memContext;  // src: GUESS (medium)
     TagScope tagScope(tlsTag);  // src: GUESS (medium)
     NiPSysGravityFieldModifier* mem = (NiPSysGravityFieldModifier*)MemoryManager::Instance().Allocate(0x68, 0, false);  // src: GUESS (medium)
     if (mem)

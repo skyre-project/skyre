@@ -1,5 +1,6 @@
 // name: CombatManager::InitializeData  // src: LE_MAP (?InitializeData@CombatManager@@QAEXXZ, matched within its source file (tools: small pool), confidence: high: second source: the FO4 pair found the same way)
 // sub_1408512d0: TLS-tagged init of a 0x30+ byte object: allocates sub-objects via MM, fills fields at +0x20..+0x40, lazily inits two globals.
+#include "mem_context.h"
 #include "types/MemoryManager.h"
 #include "types/Struct_14085bd20.h"
 #include "types/CombatThreat.h"
@@ -66,7 +67,7 @@ struct TagScope {
 }
 
 extern "C" void* sub_1408512d0(void** self /* src: GUESS (medium) */) {
-    TagScope tag((volatile int*)(((char**)__readgsqword(0x58))[g_tls_index] + 0x768));  // src: GUESS (low)
+    TagScope tag((volatile int*)&tls_memContext);  // src: GUESS (low)
     void* subObj;  // src: GUESS (low)
     Struct_1408512d0_outObj* outObj;  // src: GUESS (low)
 

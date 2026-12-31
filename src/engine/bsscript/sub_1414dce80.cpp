@@ -5,7 +5,7 @@
 #include "pex8_common.h"
 extern "C" bool BSTArray_BSFixedString_Resize_cd640(void*, unsigned) throw(...);  // 1414cd640
 extern "C" bool sub_1414dce80(Struct_1414a1170* self /* src: GUESS (high) */, unsigned paramCount /* src: GUESS (high) */) throw(...) {
-    TagScope s(0x17);
+    AutoMemContext s(MC_VM_TYPES);
     BSTArray_BSFixedString_Resize_cd640(&self->unk20, paramCount);  // parameter-name array
     return BSTArray_BSFixedString_Resize_cd640(&self->unk40, paramCount);  // parameter-type array; its result is returned
 }

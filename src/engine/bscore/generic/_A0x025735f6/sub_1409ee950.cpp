@@ -1,5 +1,6 @@
 // name: `anonymous namespace'::MagicWardHitArguments::operator()  // src: LE_MAP (by vtable slot, confidence: high: slot 0x1 of BSScript::IFunctionArguments; the LE vtable of the class has the same number of slots and this function there; 16 of 16 other sourced functions in this slot have the name)
 // sub_1409ee950: populates a 3-element variant array after checking form type 0x16
+#include "mem_context.h"
 #include "types/TESForm.h"
 #include <stdint.h>
 
@@ -9,7 +10,6 @@ struct Variant {
     unsigned long long w1;
 };
 
-extern "C" __declspec(thread) unsigned tls_memContext;
 
 extern "C" TESForm* TESForm_GetFormByNumericID(unsigned key);  // 1401e5860
 extern "C" bool BSTArray_T_SetSize(Arr* a, unsigned n);  // 1409d5630
@@ -19,11 +19,6 @@ extern "C" void BSScript_Variable_Cleanup(Variant* v);  // 141491a00
 extern "C" void BSScript_Variable_Assign(unsigned long long* dst, unsigned long long* src);  // 141491b00
 
 namespace {
-struct TagScope {
-    unsigned old;
-    __forceinline TagScope(unsigned tag) : old(tls_memContext) { tls_memContext = tag; }
-    __forceinline ~TagScope() { tls_memContext = old; }
-};
 
 struct TempVar1 {
     Variant v;
@@ -76,7 +71,7 @@ struct Event3 {
 };
 
 extern "C" bool sub_1409ee950(Event3* ev /* src: GUESS (medium) */, Arr* out /* src: GUESS (medium) */) {
-    TagScope scope(0x14);
+    AutoMemContext scope(MC_VM_SYSTEM);
     TESForm* form = nullptr;
     unsigned int key = ev->inner->formId;
     if (key) {

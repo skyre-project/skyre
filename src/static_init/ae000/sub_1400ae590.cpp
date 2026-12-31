@@ -3,6 +3,7 @@
 // then under the allocation-tag scope (TLS+0x768 = 0x74) registers the shared static (function-local
 // static of the manager, guarded by the real guard DAT_1432543a0, inline thread-safe init) and
 // atexit()s the dtor stub.  VA 0x1400ae590, 259 bytes.
+#include "mem_context.h"
 #include "global_names.h"  // global names
 
 namespace {
@@ -41,16 +42,10 @@ void dtor_1417a1a70();
 int crt_atexit(void (*)());
 extern unsigned int _tls_index;
 }
-extern "C" __declspec(thread) unsigned int tls_memContext;
-struct TagScope {
-  unsigned int saved;
-  TagScope() : saved(tls_memContext) { tls_memContext = 0x74; }
-  ~TagScope() { tls_memContext = saved; }
-};
 extern "C" void sub_1400ae590() {
   try { BSFixedString_ctor_b0f90(DAT_1420b9d50, str_CombatDisarmedTimeStamp); } catch (...) { throw; }
   {
-    TagScope tg;
+    AutoMemContext tg(MC_AI_COMBAT);
     if (CombatBlackboardKey_ctor_f3270_guard > _Init_thread_epoch) {
       _Init_thread_header(&CombatBlackboardKey_ctor_f3270_guard);
       if (CombatBlackboardKey_ctor_f3270_guard == -1) {

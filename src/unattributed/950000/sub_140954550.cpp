@@ -1,5 +1,6 @@
 // name: FavoritesMenu::ActivateSelectedEntry  // src: GUESS (confidence: medium) (reads selected entry from menu+0x30, checks GFx "enabled", dispatches form action or shows HUD messa)
 // sub_140954550: activate selected entry in favorites menu
+#include "mem_context.h"
 #include "types/TESBoundObject.h"
 #include <stdint.h>
 #include "global_names.h"  // global names
@@ -28,7 +29,6 @@ extern "C" void SendHUDMessage_ShowHUDMessage(const char* text, void* ctx, bool 
 extern "C" long long ActorEquipManager_ToggleEquipSpell(char* self, char* actor, TESBoundObject* a3, char* a4);  // 1406dd410
 extern "C" unsigned long long ActorEquipManager_ToggleEquipShout(char* self, char* a2, TESBoundObject* a3);  // 1406dd510
 
-extern "C" __declspec(thread) unsigned tls_memContext;
 extern "C" char* DAT_143230778;
 extern "C" char* DAT_1431a42f8;
 extern "C" long long DAT_1420abc78;
@@ -36,19 +36,6 @@ extern "C" long long DAT_1420af008;
 extern "C" const char* DAT_1420af020;
 
 namespace {
-struct TagScope {
-    unsigned* ptr;
-    unsigned old;
-    __forceinline TagScope(unsigned tag) {
-        unsigned* p = &tls_memContext;
-        ptr = p;
-        old = *p;
-        *p = tag;
-    }
-    __forceinline ~TagScope() {
-        *ptr = old;
-    }
-};
 
 struct GFxValue {
     void* p0;
@@ -75,7 +62,7 @@ struct ItemEntry {
 }  // namespace
 
 extern "C" void sub_140954550(Struct_140954550_menu* menu /* src: GUESS (low) */, char* extra /* src: GUESS (low) */) {
-    TagScope tag(0x46);
+    AutoMemContext tag(MC_UI_SYSTEM);
     // menu+0x30 holds the selected entry handle
     ItemEntry* entry = reinterpret_cast<ItemEntry*>(MagicItemList_GetSelectedItem(menu->itemList));
     if (entry) {

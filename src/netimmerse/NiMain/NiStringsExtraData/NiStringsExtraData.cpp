@@ -1,5 +1,6 @@
 // NiStringsExtraData: the methods of the class, one per function of the original (docs/code-layout.md).
 // Layout: types/NiStringsExtraData.h
+#include "mem_context.h"
 #include "types/MemoryManager.h"
 #include <intrin.h>
 #include <stddef.h>
@@ -18,20 +19,7 @@ extern "C" long long crt_NiMalloc(long long id);  // 140eac790
 extern "C" void NiExtraData_CopyMembers(char* src, char* dst, NiCloningProcess* aw3);  // 140ef9840
 extern "C" void* NiExtraData_ctor_f9a70(void** self);  // 140ef9a70
 extern "C" void* vtbl_141a483a0[];
-extern "C" __declspec(thread) unsigned int tls_memContext;
 namespace {
-struct TagScope {
-    unsigned int* slot;
-    unsigned int old;
-    __forceinline TagScope(unsigned int tag) {
-        slot = &tls_memContext;
-        old = *slot;
-        *slot = tag;
-    }
-    __forceinline ~TagScope() {
-        *slot = old;
-    }
-};
 
 struct NiStringsExtraData_140eee4f0 {
     void** vftable;
@@ -61,22 +49,13 @@ extern "C" char DAT_14331c680[];
 extern "C" char DAT_14331d7a0[];
 struct MemoryManager;
 // 140cde250
-namespace {
-
-struct TagScope_140eeed70 {
-    unsigned old;  // src: GUESS (medium)
-    __forceinline TagScope_140eeed70(unsigned v /* src: GUESS (medium) */) : old(tls_memContext) { tls_memContext = v; }
-    __forceinline ~TagScope_140eeed70() { tls_memContext = old; }
-};
-}
-
 // sub_140eee4f0  name: NiStringsExtraData::CreateClone  // src: COMMONLIB (vtable slot 0x17: NiObject* CreateClone(NiCloningProcess& a_cloning) override)
 // sub_140eee4f0: NiStringsExtraData::CreateClone
 NiObject* NiStringsExtraData::CreateClone(void* cloning__p /* src: GUESS (medium) */) {
     SKD_FN(140eee4f0);
     NiCloningProcess* cloning = (NiCloningProcess*)cloning__p;
     NiStringsExtraData* self /* src: GUESS (high) */ = this;
-    TagScope scope(0x3E);  // src: GUESS (low) -- RAII tag around the clone allocations
+    AutoMemContext scope(MC_GB_EXTRADATA);  // src: GUESS (low) -- RAII tag around the clone allocations
     NiStringsExtraData_140eee4f0* clone = new NiStringsExtraData_140eee4f0();  // src: GUESS (high)
     NiExtraData_CopyMembers((char*)self, (char*)clone, cloning);
 
@@ -264,7 +243,7 @@ void* NiStringsExtraData::InitRTTI() {
 // static
 NiStringsExtraData* NiStringsExtraData::Create() {
     SKD_FN(140eeed70);
-    TagScope_140eeed70 tag(0x3e);  // src: GUESS (low)
+    AutoMemContext tag(MC_GB_EXTRADATA);  // src: GUESS (low)
     NiStringsExtraData* obj = (NiStringsExtraData*)MemoryManager::Instance().Allocate(0x28, 0, 0);  // src: GUESS (medium)
     NiStringsExtraData* out = 0;  // src: GUESS (medium)
     if (obj) {

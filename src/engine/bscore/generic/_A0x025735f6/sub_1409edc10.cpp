@@ -1,5 +1,6 @@
 // name: `anonymous namespace'::ActiveMagicEffectEventArguments::operator()  // src: LE_MAP (by vtable slot, confidence: high: slot 0x1 of BSScript::IFunctionArguments; 5 of 5 other functions with a known name in this slot have it; the LE vtable of the class too)
 // sub_1409edc10: populates a 2-element Variant array from two form pointers (type 0x3E check) or default variants
+#include "mem_context.h"
 #include "types/_A0x025735f6__ActiveMagicEffectEventArguments.h"
 #include <stdint.h>
 
@@ -12,7 +13,6 @@ struct Struct_1409edc10_pForms {
 static_assert(sizeof(Struct_1409edc10_pForms) == 0x10, "Struct_1409edc10_pForms layout");
 }
 
-extern "C" __declspec(thread) unsigned tls_memContext;
 
 namespace {
 struct Arr {
@@ -26,15 +26,6 @@ struct Variant {
     __forceinline ~Variant();
 };
 
-struct TagScope {
-    unsigned old;
-    __forceinline TagScope(unsigned tag) : old(tls_memContext) {
-        tls_memContext = tag;
-    }
-    __forceinline ~TagScope() {
-        tls_memContext = old;
-    }
-};
 }  // namespace
 
 extern "C" bool BSTArray_T_SetSize(void* a, unsigned int n);  // 1409d5630
@@ -55,7 +46,7 @@ __forceinline Variant::~Variant() {
 // ctx: holds form list at +0x08 and extra arg at +0x10; out: destination array of 2 variants
 // locals: src: GUESS (confidence: medium) (named from their use)
 extern "C" bool sub_1409edc10(_A0x025735f6__ActiveMagicEffectEventArguments* self /* src: GUESS (medium) */, Arr* out /* src: GUESS (medium) */) {
-    TagScope tag(0x14);
+    AutoMemContext tag(MC_VM_SYSTEM);
     BSTArray_T_SetSize(out, 2u);
 
     Struct_1409edc10_pForms* pForms = (Struct_1409edc10_pForms*)self->effectEvent;  // src: GUESS (medium)

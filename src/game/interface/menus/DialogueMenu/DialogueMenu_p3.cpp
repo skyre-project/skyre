@@ -1,6 +1,7 @@
 // DialogueMenu: the methods of the class, one per function of the original (docs/code-layout.md).
 // Layout: types/DialogueMenu.h
 // Part 3: methods whose helper headers / declarations cannot share a translation unit with DialogueMenu.cpp.
+#include "mem_context.h"
 #include <windows.h>
 #include <stddef.h>
 #include "types/DialogueMenu.h"
@@ -48,18 +49,6 @@ extern "C" void SendHUDMessage_PushHUDMode(const void* modeName /* src: GUESS (m
 extern "C" char* BSTArrayBase_ctor(void* a /* src: GUESS (low) */);  // 140ce0970
 extern "C" char* BSTArrayHeapAllocator_ctor(void* a /* src: GUESS (low) */);  // 140ce0cb0
 extern "C" void BSTEventSource_MenuOpenCloseEvent_RegisterSink(void* handlerList /* src: GUESS (low) */, void* handler /* src: GUESS (low) */);  // 1403ccde0
-extern "C" __declspec(thread) unsigned tls_memContext;
-namespace {
-struct TagScope {
-    unsigned old;  // src: GUESS (medium) (saved previous TLS tag)
-    TagScope(unsigned v /* src: GUESS (medium) */) {
-        old = tls_memContext;
-        tls_memContext = v;
-    }
-    ~TagScope() { tls_memContext = old; }
-};
-}
-
 // sub_14092b040  name: DialogueMenu::HideDialogueText  // src: LE_MAP (order: between 14092ad40 and 14092b0d0, callees or strings agree)
 // sub_14092b040: construct 1-element FxResponseArgs array, call sub_14117a9d0 with "HideDialogueText", then destroy array.
 void DialogueMenu::HideDialogueText() {
@@ -72,7 +61,7 @@ void DialogueMenu::HideDialogueText() {
 // sub_14092bbe0: allocates and constructs a 0x50-byte DialogueMenu object under a TLS tag scope; returns it or null.
 DialogueMenu* DialogueMenu::Construct_14092bbe0() {
     SKD_FN(14092bbe0);
-    TagScope tag(0x46);
+    AutoMemContext tag(MC_UI_SYSTEM);
     char* memoryManager = *(char**)GMemory_pGlobalHeap;  // src: GUESS (medium) (global allocator manager)
     // Allocate the 0x50-byte DialogueMenu via the manager's vtable allocator slot.
     DialogueMenu* menu = (DialogueMenu*)((char* (*)(char*, unsigned int, int))(*(const GMemoryHeap_vtbl**)memoryManager)->Alloc_A)(memoryManager, 0x50, 0);  // src: GUESS (medium) (allocation result)

@@ -1,5 +1,6 @@
 // name: TESFormTable::AddItemLocked  // src: GUESS (confidence: low) (inserts item into self+0x90 table under spinlock at self+0x120, with TLS tag guard)
 // Inserts an entry into the scatter table at +0x90 under spinlock +0x120 and TLS tag 0x67.
+#include "mem_context.h"
 #include <windows.h>
 #include <intrin.h>
 #include <stdint.h>
@@ -20,25 +21,12 @@ struct Opaque_1402c2f70_pItem;
 // Opaque_1402c2f70_ppItem: an object the code only passes on; src: SHAPE (class not known)
 struct Opaque_1402c2f70_ppItem;
 
-extern "C" __declspec(thread) unsigned tls_memContext;
-
-namespace {
-struct TagScope {
-    unsigned old;
-    __forceinline TagScope(unsigned tag) : old(tls_memContext) {
-        tls_memContext = tag;
-    }
-    __forceinline ~TagScope() {
-        tls_memContext = old;
-    }
-};
-}
 
 extern "C" void BSRecursiveLock_Lock(void* lock, unsigned int spins);  // 1401b4d80
 extern "C" int sub_1402cf380(void* table, void* keyPtr) throw(...);
 
 extern "C" void sub_1402c2f70(Struct_1402c2f70_self* self, uint64_t item /* src: GUESS (medium) */) throw(...) {
-    TagScope tag(0x67);  // src: GUESS (low) RAII TLS tag guard
+    AutoMemContext tag(MC_GAME_REF);  // src: GUESS (low) RAII TLS tag guard
     if (!item)
         return;
 

@@ -1,5 +1,6 @@
 // name: NiVectorExtraData::CreateObject  // src: GAMEBRYO_SRC (CoreLibs/NiMain/NiVectorExtraData.cpp (NiImplementCreateObject))
 // NiVectorExtraData::CreateObject
+#include "mem_context.h"
 #include "types/NiObject.h"
 #include "types/MemoryManager.h"
 #include <stddef.h>
@@ -10,19 +11,9 @@ struct NiExtraData;
 
 extern "C" NiExtraData* NiExtraData_ctor_f9a70(NiExtraData* self);  // 140ef9a70
 
-extern "C" __declspec(thread) unsigned tls_memContext;
 extern "C" char vtbl_141a4f670[];
 
 namespace {
-struct TagScope {
-    unsigned old;
-    __forceinline TagScope(unsigned tag) : old(tls_memContext) {
-        tls_memContext = tag;
-    }
-    __forceinline ~TagScope() {
-        tls_memContext = old;
-    }
-};
 
 struct NiVectorExtraData {
     void* vftable;
@@ -45,6 +36,6 @@ struct NiVectorExtraData {
 }
 
 extern "C" NiObject* /* src: FO4_PDB */ sub_140f1a400() {
-    TagScope scope(0x3E);
+    AutoMemContext scope(MC_GB_EXTRADATA);
     return (NiObject*)(new NiVectorExtraData());
 }

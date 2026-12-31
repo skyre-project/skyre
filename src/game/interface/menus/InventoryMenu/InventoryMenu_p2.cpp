@@ -1,6 +1,7 @@
 // InventoryMenu: the methods of the class, one per function of the original (docs/code-layout.md).
 // Layout: types/InventoryMenu.h
 // Part 2: methods whose helper headers / declarations cannot share a translation unit with InventoryMenu.cpp.
+#include "mem_context.h"
 #include "types/GFxMovieView.h"
 #include "types/Struct_14022af40.h"
 #include "types/TESBoundObject.h"
@@ -108,7 +109,6 @@ struct AIProcess;
 struct VObj;
 struct Provider;
 }
-extern "C" __declspec(thread) unsigned tls_memContext;
 extern "C" char vtbl_1417e16e8[];
 extern "C" double DAT_141839ea8;
 extern "C" char vtbl_14196f560[];
@@ -167,20 +167,6 @@ extern "C" void operator_delete_sized(__int64 aw1, unsigned long long size);  //
 extern "C" void CRT_EHVectorDestructorIterator(void* ptr, unsigned long long size, unsigned long long count, void (*dtor)(void*));  // 1415a7e5c
 extern "C" void __cdecl EHVectorConstructorIterator(void* ptr, unsigned long long size, unsigned long long count, void(__cdecl* ctor)(void*), void(__cdecl* dtor)(void*));  // 1415a7fc4
 namespace {
-
-struct TagScope {
-    unsigned* ptr;
-    unsigned old;
-    __forceinline TagScope(unsigned tag) {
-        unsigned* p = &tls_memContext;
-        ptr = p;
-        old = *p;
-        *p = tag;
-    }
-    __forceinline ~TagScope() {
-        *ptr = old;
-    }
-};
 
 struct GFxVal {
     void* obj;
@@ -273,7 +259,7 @@ __forceinline void InvokeArgs1(void* movie, const char* name, uint64_t v) {
 // sub_140942b80: InventoryMenu::ProcessMessage
 unsigned int InventoryMenu::ProcessMessage(UIMessage* msg /* src: GUESS (high) */) {
     SKD_FN(140942b80);
-    TagScope tag(0x46);
+    AutoMemContext tag(MC_UI_SYSTEM);
     unsigned int res = 0;
 
     switch (msg->type) {

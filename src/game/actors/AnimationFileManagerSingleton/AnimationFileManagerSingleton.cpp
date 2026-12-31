@@ -1,5 +1,6 @@
 // AnimationFileManagerSingleton: the methods of the class, one per function of the original (docs/code-layout.md).
 // Layout: types/AnimationFileManagerSingleton.h
+#include "mem_context.h"
 #include "types/_nested.h"
 #include "types/Struct_140be8cc0.h"
 #include "types/AnimationFileManagerSingleton.h"
@@ -129,7 +130,6 @@ struct TagScope_140be8630 {
     __forceinline ~TagScope_140be8630() { *slot = old; }
 };
 }
-extern "C" __declspec(thread) unsigned tls_memContext;
 namespace {
 struct SpinLockGuard {
     unsigned* lock;
@@ -152,16 +152,6 @@ struct SpinLockGuard {
     }
 };
 
-struct TagScope_140be87d0 {
-    unsigned old;
-    __forceinline TagScope_140be87d0(unsigned tag) : old(tls_memContext) {
-        tls_memContext = tag;
-    }
-    __forceinline ~TagScope_140be87d0() {
-        tls_memContext = old;
-    }
-};
-
 struct Entry12 {
     uint64_t lo;
     uint32_t hi;
@@ -172,15 +162,6 @@ extern "C" uint32_t* BShkbAnimationGraph_GetProjectDBEntry(BShkbAnimationGraph* 
 extern "C" void sub_140be90e0(AnimationFileManagerSingleton* a1, void* a2);
 extern "C" void BSResource_EntryQueue_Push_c8620(char* base, long long node, unsigned int selector);  // 140bc8620
 namespace {
-struct TagScope_140be8940 {
-    unsigned old;
-    __forceinline TagScope_140be8940(unsigned tag) : old(tls_memContext) {
-        tls_memContext = tag;
-    }
-    __forceinline ~TagScope_140be8940() {
-        tls_memContext = old;
-    }
-};
 
 struct SpinLockGuard_140be8940 {
     unsigned* lock;
@@ -233,15 +214,6 @@ struct RefItemGuard {
 };
 }
 namespace {
-struct TagScope_140be8b30 {
-    unsigned old;
-    __forceinline TagScope_140be8b30(unsigned tag) : old(tls_memContext) {
-        tls_memContext = tag;
-    }
-    __forceinline ~TagScope_140be8b30() {
-        tls_memContext = old;
-    }
-};
 
 struct RefItemGuard_140be8b30 {
     long long p;
@@ -288,7 +260,7 @@ extern "C" void operator_delete_sized(void* block, unsigned int size);  // 1415a
 unsigned AnimationFileManagerSingleton::Shutdown() {
     SKD_FN(140be8460);
     TagScope g;  // src: GUESS (medium) saves and restores the per-thread tag slot
-    g.p = (unsigned*)(((char**)__readgsqword(0x58))[g_tls_index] + 0x768);
+    g.p = &tls_memContext;
     g.old = *g.p;
     *g.p = 0x3A;
 
@@ -344,7 +316,7 @@ unsigned AnimationFileManagerSingleton::Shutdown() {
 // Dispatch with TLS scope tag, lock-based fallback resolution, and lock release (sub_140be8630).
 int32_t AnimationFileManagerSingleton::Queue(void* hkbContext /* src: COMMONLIB (vtable slot 0x1 a_hkbContext) */, hkbClipGenerator* clipGenerator /* src: COMMONLIB (vtable slot 0x1 a_clipGenerator) */, BSSynchronizedClipGenerator* synchronizedClipGenerator /* src: COMMONLIB (vtable slot 0x1 a_synchronizedClipGenerator) */) {
     SKD_FN(140be8630);
-    int* tlsScopeSlot = (int*)(((char**)__readgsqword(0x58))[(g_tls_index)] + 0x768);  // src: GUESS (medium)
+    int* tlsScopeSlot = (int*)&tls_memContext;  // src: GUESS (medium)
     TagScope_140be8630 tag(tlsScopeSlot);  // src: GUESS (medium)
     unsigned int result = 0xFFFFFFFF;  // src: GUESS (high)
     // ONE 0x10-byte animation key (retail rbp-0x40: qword + dword at +8); callees index it as unsigned[3]
@@ -404,7 +376,7 @@ int32_t AnimationFileManagerSingleton::Queue(void* hkbContext /* src: COMMONLIB 
 unsigned int AnimationFileManagerSingleton::Load(Opaque_140be87d0_hkbContext* hkbContext /* src: GUESS (high) (vtable Load signature) */, hkbClipGenerator* clipGenerator, BSSynchronizedClipGenerator* synchronizedClipGenerator) {
     SKD_FN(140be87d0);
     SpinLockGuard lockGuard((unsigned*)&this->lockB);  // src: GUESS (medium) (RAII guard around lockB)
-    TagScope_140be87d0 tagGuard(0x3A);  // src: GUESS (medium) (RAII TLS tag scope)
+    AutoMemContext tagGuard(MC_HAVOK_BEHAVIOR);  // src: GUESS (medium) (RAII TLS tag scope)
 
     AnimationFileManagerSingleton_ProcessQueuedAnimations(this);
     bool res = false;  // src: GUESS (high) (returned as the result)
@@ -427,7 +399,7 @@ unsigned int AnimationFileManagerSingleton::Load(Opaque_140be87d0_hkbContext* hk
 // sub_140be8940: cleans up state at clipBinding+0x30 (8 or 12) under TLS tag 0x3A and releases refcounted item if acquired.
 void AnimationFileManagerSingleton::Unload(char** loadContext /* src: GUESS (medium) */, hkbClipGenerator* clipBinding /* src: GUESS (medium) */, BSSynchronizedClipGenerator* synchronizedClipGenerator) {
     SKD_FN(140be8940);
-    TagScope_140be8940 tagGuard(0x3A);
+    AutoMemContext tagGuard(MC_HAVOK_BEHAVIOR);
     Struct_140be8940_cacheEntry* cacheEntry = (Struct_140be8940_cacheEntry*)((Struct_140be8940_a2*)(*loadContext))->cacheEntry;  // src: GUESS (low) context slot holding the animation cache entry
     if (cacheEntry) {
         BShkbAnimationGraph* owner = (BShkbAnimationGraph*)cacheEntry->bindingTarget;  // src: GUESS (low) owner object at entry+0x30
@@ -460,7 +432,7 @@ unsigned int AnimationFileManagerSingleton::SetupBindingForIndexImpl(char** cont
 // sub_140be8b30: removes/releases item for key a3 via sub_140bca110 and sub_140bc8620 under TLS tag 0x3A.
 void AnimationFileManagerSingleton::CleanUpBindingForIndexImpl(char** context /* src: GUESS (high) */, short animationBindingIndex /* src: GUESS (high) */) {
     SKD_FN(140be8b30);
-    TagScope_140be8b30 tagGuard(0x3A);
+    AutoMemContext tagGuard(MC_HAVOK_BEHAVIOR);
     Struct_140be8940_cacheEntry* owner = (Struct_140be8940_cacheEntry*)((Struct_140be8b30_context*)(*context))->cacheEntry;  // src: GUESS (low)
     if (owner) {
         BShkbAnimationGraph* bindingTarget = (BShkbAnimationGraph*)owner->bindingTarget;  // src: GUESS (low)

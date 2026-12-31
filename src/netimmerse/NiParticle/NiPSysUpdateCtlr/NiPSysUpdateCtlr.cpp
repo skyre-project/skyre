@@ -1,5 +1,6 @@
 // NiPSysUpdateCtlr: the methods of the class, one per function of the original (docs/code-layout.md).
 // Layout: types/NiPSysUpdateCtlr.h
+#include "mem_context.h"
 #include "types/NiParticleSystem.h"
 #include "types/NiObject.h"
 #include "types/NiTimeController.h"
@@ -66,17 +67,7 @@ struct MemoryManager;
 struct NiTimeController;
 extern "C" NiTimeController* NiTimeController_ctor(NiTimeController*);
 extern "C" char vtbl_141a60c80[];
-extern "C" __declspec(thread) unsigned tls_memContext;
 namespace {
-// RAII: sets the thread-local allocation tag and restores it on exit
-struct TagScope {
-    unsigned old;  // src: GUESS (high)
-    TagScope(unsigned v) {
-        old = tls_memContext;
-        tls_memContext = v;
-    }
-    ~TagScope() { tls_memContext = old; }
-};
 // raw 0x48-byte NiPSysUpdateCtlr-sized block; the base ctor and vtable are written in place
 struct Obj {
     char d[0x48];  // src: GUESS (medium)
@@ -243,6 +234,6 @@ NiPSysUpdateCtlr* NiPSysUpdateCtlr::DeletingDtor(unsigned int deleteFlags /* src
 // static
 void* NiPSysUpdateCtlr::Create() {
     SKD_FN(140fa2a70);
-    TagScope g(0x42);  // src: GUESS (medium)
+    AutoMemContext g(MC_GB_PARTICLES);  // src: GUESS (medium)
     return new Obj;
 }

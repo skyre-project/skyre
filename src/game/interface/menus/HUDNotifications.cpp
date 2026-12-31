@@ -1,5 +1,6 @@
 // HUDNotifications: the methods of the class, one per function of the original (docs/code-layout.md).
 // Layout: types/HUDNotifications.h
+#include "mem_context.h"
 #include "types/HUDData.h"
 #include "types/GFxMovieView.h"
 #include "types/TESFullName.h"
@@ -882,8 +883,7 @@ void* HUDNotifications::DeletingDtor(unsigned int flags) {
 // static
 HUDData* HUDNotifications::ShowNotification(int hudType /* src: GUESS (medium) */, const char* text /* src: GUESS (medium) */, TESQuest* quest /* src: GUESS (high) */, BGSQuestObjective* ctx /* src: GUESS (low) */) {
     SKD_FN(1409364b0);
-    char* tlsBase = (char*)__readgsqword(0x58);  // thread-local storage base (src: GUESS (low))
-    int* tagSlot = (int*)(((char**)tlsBase)[(size_t)(unsigned)g_tls_index] + 0x768);  // src: GUESS (medium)
+    int* tagSlot = (int*)&tls_memContext;  // src: GUESS (medium)
     TagScope tagGuard(tagSlot);  // src: GUESS (low)
     HUDData* result = nullptr;  // src: GUESS (high) (returned hud pointer, or null)
     if (text && *text) {

@@ -5,6 +5,7 @@
 // pointer first).  Binary-searches each node with _stricmp and returns the global entry index
 // (sum of the counts of the following nodes + the index in the matching node), or -1.
 // Runs under alloc tag 0x14.
+#include "mem_context.h"
 #include "array_element.h"
 #include "types/Struct_141492010.h"
 
@@ -27,15 +28,12 @@ struct Struct_141493090_node {
 };
 static_assert(sizeof(Struct_141493090_node) == 0x38, "Struct_141493090_node layout");
 }
-extern "C" __declspec(thread) unsigned tls_memContext;
 extern "C" __declspec(dllimport) int _stricmp(const char* a, const char* b);
 
 extern "C" unsigned sub_141493090(Struct_141492010* node /* src: GUESS (medium) */, const char** name /* src: GUESS (medium) */) {
-    unsigned savedTag = tls_memContext;  // src: GUESS (medium)
-    tls_memContext = 0x14;
+    AutoMemContext tag(MC_VM_SYSTEM);
     unsigned result = 0xFFFFFFFFu;  // src: GUESS (medium)
     if (!node) {
-        tls_memContext = savedTag;
         return 0xFFFFFFFFu;
     }
     do {
@@ -80,6 +78,5 @@ extern "C" unsigned sub_141493090(Struct_141492010* node /* src: GUESS (medium) 
         }
         node = (Struct_141492010*)node->parentType;
     } while (node);
-    tls_memContext = savedTag;
     return result;
 }

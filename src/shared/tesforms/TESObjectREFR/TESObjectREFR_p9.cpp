@@ -1,6 +1,7 @@
 // TESObjectREFR: the methods of the class, one per function of the original (docs/code-layout.md).
 // Layout: types/TESObjectREFR.h
 // Part 9: methods whose helper headers / declarations cannot share a translation unit with TESObjectREFR.cpp.
+#include "mem_context.h"
 #include "polymorphic_object.h"
 #include "types/SubtitleManager.h"
 #include "types/BSExtraData.h"
@@ -517,18 +518,7 @@ extern "C" char sub_140234b90(void** p1);
 extern "C" void* TESForm_GetDescription(TESBoundObject* p);  // 1401d8a50
 extern "C" long long ExtraDataList_HasKeyWordOnAlias(void* p, BGSKeyword* a);  // 140172c50
 extern "C" TESForm* BGSDefaultObjectManager_GetDefaultObject(unsigned int id);  // 140154440
-extern "C" __declspec(thread) unsigned tls_memContext;
 // module TLS +0x768: the allocation-tag word
-namespace {
-struct TagScope_1402e7200 {
-    unsigned old;
-    explicit TagScope_1402e7200(unsigned v) {
-        old = tls_memContext;
-        tls_memContext = v;
-    }
-    ~TagScope_1402e7200() { tls_memContext = old; }
-};
-}
 extern "C" BGSLocation* ExtraDataList_GetLocation(void* self);  // 14016a1f0
 extern "C" unsigned int* ExtraDataList_SetStartingLocation(void* self, TESObjectREFR* newEntry, float* pos, void* rot, void* location);  // 140170660
 extern "C" float DAT_14331c458;
@@ -540,14 +530,6 @@ extern "C" void BSPointerHandleManagerInterface_GetSmartPointer_7ed00(void*, lon
 extern "C" void sub_1402fb050(long long, long long*);
 extern "C" void InventoryChanges_InitScripts(long long);  // 140232ac0
 namespace {
-struct TagScope_1402e7400 {
-    unsigned saved;
-    TagScope_1402e7400() {
-        saved = tls_memContext;
-        tls_memContext = 0x16;
-    }
-    ~TagScope_1402e7400() { tls_memContext = saved; }
-};
 // Drops one reference; the last release (low 10 bits reach zero) calls the object's release slot.
 __forceinline void RelRef(long long refObj /* src: GUESS (medium) */) {
     if (refObj) {
@@ -1236,9 +1218,7 @@ float TESObjectREFR::FindDestructionStage(unsigned char lvl /* src: GUESS (mediu
 // sub_1402d93a0  name: TESObjectREFR::RemoveHandleReference  // src: GUESS (confidence: low) (resolves handle via GetAndInvalidate, conditionally removes key from self+0x130 list, releases refco)
 unsigned TESObjectREFR::RemoveHandleReference(int* key /* src: GUESS (low) */) {
     SKD_FN(1402d93a0);
-    unsigned idx = g_tls_index;  // src: GUESS (low)
-    ModuleTlsBlock* base = (ModuleTlsBlock*)((char**)__readgsqword(0x58))[idx];  // src: GUESS (low)
-    TagScope_1402d93a0 tag(&base->memContext);
+    TagScope_1402d93a0 tag((unsigned*)&tls_memContext);
     TESObjectREFR* resolved = 0;  // src: GUESS (low)
     BSPointerHandleManagerInterface_GetSmartPointer((unsigned*)key, (char**)&resolved);
     TESObjectREFR* target = resolved;  // src: GUESS (low)
@@ -1532,7 +1512,7 @@ bool TESObjectREFR::IsDragonLandMarker() {
 unsigned int* TESObjectREFR::SetStartingPosition(float* aposition /* name src: FO4_PDB */) {
     SKD_FN(1402e7200);
     float* keyPos = aposition;  // src: GUESS (low)
-    TagScope_1402e7200 ts(0x67);  // tag allocations made while resolving the position
+    AutoMemContext ts(MC_GAME_REF);  // tag allocations made while resolving the position
     if (NiPoint3_ZERO == aposition[0] && g_HighProcessData_ctor_float == aposition[1] && g_HighProcessData_ctor_float_2 == aposition[2])
         keyPos = (float*)&this->data.location;
     BGSLocation* resolved;  // src: GUESS (low)
@@ -1568,7 +1548,7 @@ void TESObjectREFR::RefreshInventoryScripts(void* unusedParam2 /* src: GUESS (lo
     (void)(unusedParam3);
     (void)unusedParam4;
     if ((this->formFlags >> 5 & 1) != 0) return;
-    TagScope_1402e7400 guard;
+    AutoMemContext guard(MC_VM_OBJECT);
 
     unsigned handle[2];  // src: GUESS (medium) -- lookup handle for this
     if ((this->_refCount & 0x3ff) == 0)

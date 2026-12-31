@@ -1,5 +1,6 @@
 // name: HandleArray::ReleaseAndRemove  // src: GUESS (confidence: medium) (releases handle at index, then shifts the element array down)
 // Releases handle at index and removes element from array
+#include "mem_context.h"
 #include "types/HazardHandleArray.h"
 #include "types/Struct_1407ed150.h"
 #include "types/NiRefObject.h"
@@ -29,7 +30,6 @@ struct Struct_1407ed620_obj {
 static_assert(sizeof(Struct_1407ed620_obj) == 0x10, "Struct_1407ed620_obj layout");
 }
 
-extern "C" __declspec(thread) unsigned tls_memContext;
 extern "C" void* BSAutoLock_BSSpinLock_ctor(void* guard, void* lock);  // 140199fa0
 extern "C" void BSReadWriteLock_LockForWrite(void* lock);  // 140ce32d0
 extern "C" void BSReadWriteLock_UnlockForWrite(void* lock);  // 140ce3520
@@ -50,15 +50,6 @@ struct HandleSlot {
 extern "C" HandleSlot DAT_1421a4280[];
 
 namespace {
-struct TagScope {
-    unsigned old;
-    __forceinline TagScope(unsigned tag) : old(tls_memContext) {
-        tls_memContext = tag;
-    }
-    __forceinline ~TagScope() {
-        tls_memContext = old;
-    }
-};
 
 struct SpinLock {
     volatile uint32_t threadId;
@@ -101,7 +92,7 @@ struct TableLockGuard {
 extern "C" void sub_1407ed620(HazardHandleArray* container /* src: GUESS (medium) */, unsigned int index /* src: GUESS (medium) */) {
     Struct_1407ed150* const self_ = (Struct_1407ed150*)container;
     Struct_1407ed620_self* self = (Struct_1407ed620_self*)container;  // src: GUESS (medium)
-    TagScope tag(0x5E);  // src: GUESS (low)
+    AutoMemContext tag(MC_GAME_HAZARD);  // src: GUESS (low)
     SpinLockGuard guard((volatile unsigned long*)&self->lock);  // src: GUESS (low)
 
     // handle table entry for this index; zeroed once its slot is released

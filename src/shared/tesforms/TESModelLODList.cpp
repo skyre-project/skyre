@@ -1,5 +1,6 @@
 // TESModelLODList: the methods of the class, one per function of the original (docs/code-layout.md).
 // Layout: types/TESModelLODList.h
+#include "mem_context.h"
 #include "types/MemoryManager.h"
 #include "types/TESModelLODList.h"
 #include <windows.h>
@@ -82,7 +83,7 @@ void** TESModelLODList::Destruct() {
 // sub_1401ec8e0: RTTI-cast a2 to TESModelLODList, grow a1's pointer array to the source count, then invoke vslot 0x18 on each pair.
 long long TESModelLODList::CopyFrom(void* input /* src: GUESS (low) */) {
     SKD_FN(1401ec8e0);
-    Opaque_1401ec8e0_tb* tb = (Opaque_1401ec8e0_tb*)(*(char**)(__readgsqword(0x58) + (unsigned long long)g_tls_index * 8) + 0x768);  // src: GUESS (low)
+    Opaque_1401ec8e0_tb* tb = (Opaque_1401ec8e0_tb*)&tls_memContext;  // src: GUESS (low)
     TagScope tag((int*)tb, 0x65);  // src: GUESS (low)
     TESModelLODList* srcList = (TESModelLODList*)RTDynamicCast_a97da(input, 0, BaseFormComponent_TypeDescriptor, TESModelLODList_TypeDescriptor, 0);  // src: GUESS (medium)
     if (!srcList)

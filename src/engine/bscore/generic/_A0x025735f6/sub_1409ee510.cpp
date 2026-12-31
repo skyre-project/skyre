@@ -1,12 +1,12 @@
 // name: `anonymous namespace'::HitArguments::operator()  // src: LE_MAP (by vtable slot, confidence: high: slot 0x1 of BSScript::IFunctionArguments; the LE vtable of the class has the same number of slots and this function there; 16 of 16 other sourced functions in this slot have the name)
 // sub_1409ee510: populates a 7-element variant array from form/effect data
+#include "mem_context.h"
 #include "types/TESForm.h"
 #include <stdint.h>
 struct BSScript__Internal__VirtualMachine;
 struct TESBoundObject;
 struct TESForm;
 
-extern "C" __declspec(thread) unsigned tls_memContext;
 
 namespace {
 struct Arr {
@@ -64,19 +64,6 @@ __forceinline void AssignVariant(unsigned long long* dst, Variant&& src) {
     BSScript_Variable_Assign(dst, &src.f0);
 }
 
-struct TagScope {
-    unsigned* ptr;
-    unsigned old;
-    __forceinline TagScope(unsigned tag) {
-        ptr = &tls_memContext;
-        old = *ptr;
-        *ptr = tag;
-    }
-    __forceinline ~TagScope() {
-        *ptr = old;
-    }
-};
-
 struct ObjData {
     char pad0[0x8];
     void* ptr8;
@@ -94,7 +81,7 @@ struct Obj {
 
 // locals: src: GUESS (confidence: medium) (named from their use)
 extern "C" char sub_1409ee510(Obj* obj /* src: GUESS (medium) */, Arr* out /* src: GUESS (medium) */) {
-    TagScope scope(0x14);
+    AutoMemContext scope(MC_VM_SYSTEM);
 
     TESForm* form1 = nullptr;  // src: GUESS (medium) form from first id, kept only for allowed form types
     unsigned int firstFormId = obj->data->formId10;

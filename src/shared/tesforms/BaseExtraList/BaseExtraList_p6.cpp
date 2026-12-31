@@ -86,7 +86,7 @@ extern "C" void ExtraDataList_SetStartingWorldOrCell(BaseExtraList*, void*);  //
 // sub_140162670 -- set (or create) extra data of type 0x40 from p2 under tag 0x61 and the list lock; null p2 removes it.
 void BaseExtraList::SetLastFinishedSequence(void* sequence /* src: GUESS (medium) */) {
     SKD_FN(140162670);
-    TagScope tag(0x61);  // src: GUESS (medium) -- extra tag guard for the update
+    AutoMemContext tag(MC_GAME_EXTRADATA);  // src: GUESS (medium) -- extra tag guard for the update
     ListLock lk((char*)&((ExtraDataList*)this)->_lock);  // src: GUESS (medium) -- list lock at ExtraDataList::_lock
     if (sequence == 0) {
         // null input: drop the existing last-finished extra
@@ -106,7 +106,7 @@ void BaseExtraList::SetLastFinishedSequence(void* sequence /* src: GUESS (medium
 // sub_14016a770 -- get-or-create extra type 0x5f (raw 0x20-byte block built by sub_140190be0) and apply p2 via sub_140190cc0.
 void BaseExtraList::GetOrCreateExtraAndApply(MultiBoundMarkerData* payload /* src: GUESS (low) */) {
     SKD_FN(14016a770);
-    TagScope tag(0x61);  // src: GUESS (low) profiling/debug scope tag for this extra type
+    AutoMemContext tag(MC_GAME_EXTRADATA);  // src: GUESS (low) profiling/debug scope tag for this extra type
     ListLock lk((char*)&((ExtraDataList*)this)->_lock);  // src: GUESS (low) lock guarding the extra list
     BSExtraData* extra = this->GetExtraByType(0x5f);  // src: GUESS (medium) existing extra of type 0x5f, or null
     if (extra == 0) {

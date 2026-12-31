@@ -1,5 +1,6 @@
 // bhkFilteredCdBodyCollector: the methods of the class, one per function of the original (docs/code-layout.md).
 // Layout: types/bhkFilteredCdBodyCollector.h
+#include "mem_context.h"
 #include "types/bhkFilteredCdBodyCollector.h"
 #include <windows.h>
 #include <stdint.h>
@@ -33,16 +34,7 @@ static_assert(sizeof(Struct_14109f090_p) == 0x20, "Struct_14109f090_p layout");
 extern "C" void bhkFilteredCdBodyCollector_dtor(void* a);  // 14109f070
 extern "C" void crt_global_delete(void* block, int size);  // 141177a80
 extern "C" unsigned int DAT_14325a844;
-extern "C" __declspec(thread) unsigned tls_memContext;
 extern "C" unsigned long long hkpAllCdBodyPairCollector_addCdBodyPair(void* self, void* bodyA, void* bodyB);  // 140b3b0d0
-namespace {
-struct TagScope {
-    unsigned old;
-    __forceinline TagScope(unsigned tag) : old(tls_memContext) { tls_memContext = tag; }
-    __forceinline ~TagScope() { tls_memContext = old; }
-};
-}
-
 // sub_1406d0850  name: bhkFilteredCdBodyCollector::`scalar deleting destructor'  // src: LE_MAP (??_GbhkFilteredCdBodyCollector@@UAEPAXI@Z, matched by vtable slot 0x0 of bhkFilteredCdBodyCollector)
 // sub_1406d0850: conditional release of a1 via flag bits in a2 (bit0 gate, bit2 direct path, else TLS-vtable dispatch)
 bhkFilteredCdBodyCollector* bhkFilteredCdBodyCollector::DeletingDtor(unsigned int flags /* src: GUESS (medium) */) {
@@ -68,7 +60,7 @@ bhkFilteredCdBodyCollector* bhkFilteredCdBodyCollector::DeletingDtor(unsigned in
 // sub_14109f090: check root node presence in array and insert via sub_140b3b0d0 under TLS tag 0x37
 void bhkFilteredCdBodyCollector::addCdBodyPair(char* ctx /* src: GUESS (low) */, char* rootNode /* src: GUESS (medium) */) {
     SKD_FN(14109f090);
-    TagScope scope(0x37);  // src: GUESS (medium) TLS tag held for the duration of the check
+    AutoMemContext scope(MC_HAVOK_COLLECTOR);  // src: GUESS (medium) TLS tag held for the duration of the check
 
     bool found = false;  // src: GUESS (high)
     int i = 0;  // src: GUESS (high)

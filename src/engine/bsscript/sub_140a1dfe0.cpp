@@ -1,5 +1,7 @@
 // name: GameScript::BindBGSShaderParticleGeometryDataToScript  // src: FO4_PDB (GameScript::BindBGSShaderParticleGeometryDataToScript, string sim 0.71)
 // sub_140a1dfe0: registers "Apply"/"Remove" (ShaderParticleGeometry) native functions via vtable slot +0xC0 on *a1, TLS-tagged.
+#include "mem_context.h"
+#include "mem_context.h"
 #include "types/BSScript__IVirtualMachine.h"
 #include "types/MemoryManager.h"
 #include <intrin.h>
@@ -38,34 +40,20 @@ extern "C" char DAT_14199cdb8[];
 extern "C" char str_14199ce90[];
 extern "C" char str_1418a6498[];
 
-namespace {
-struct TagScope {
-    volatile int* slot;
-    int old;
-    // saves the previous tag value and restores it on scope exit
-    __forceinline TagScope(volatile int* slotAddr /* src: GUESS (high) */, int tagValue /* src: GUESS (high) */)
-        : slot(slotAddr), old(*slotAddr) { *slotAddr = tagValue; }
-    __forceinline ~TagScope() { *slot = old; }
-};
-}
-
 // registrar: object whose vtable slot +0xC0 takes the registered native function
 extern "C" long long sub_140a1dfe0(void** apVM /* name src: FO4_PDB */) {
     // per-thread tag slot used to mark the registration in progress
-    volatile int* tagSlot = (volatile int*)(*(char**)(__readgsqword(0x58) + (unsigned long long)g_tls_index * 8) + 0x768);  // src: GUESS (medium)
-    TagScope tag(tagSlot, 0x19);  // src: GUESS (low)
+    AutoMemContext tag(MC_VM_GAME);  // src: GUESS (low)
     Struct_140a1dfe0_removeFn* applyFn = (Struct_140a1dfe0_removeFn*)MemoryManager::Instance().Allocate(0x58, 0, 0);  // src: GUESS (medium)
     if (applyFn) {
         BSScript_NF_util_NativeFunctionBase_ctor(applyFn, str_Apply, str_ShaderParticleGeometry, 0, 1);
         applyFn->vtbl = vtbl_14199cdd8;
         applyFn->nativeCallback = (void*)BGSShaderParticleGeometryData_Apply_Native;
-        int savedTag = *tagSlot;  // src: GUESS (medium)
-        *tagSlot = 0x14;
+        AutoMemContext contextScope(MC_VM_SYSTEM);
         applyFn->unk28 = 0;
         unsigned long long flags = 0;  // src: GUESS (low)
         *(unsigned*)&flags = 4;
         applyFn->unk30->unk08 = flags;
-        *tagSlot = savedTag;
     } else {
         applyFn = nullptr;
     }
@@ -75,13 +63,11 @@ extern "C" long long sub_140a1dfe0(void** apVM /* name src: FO4_PDB */) {
         BSScript_NF_util_NativeFunctionBase_ctor(removeFn, str_Remove, str_ShaderParticleGeometry, 0, 1);
         removeFn->vtbl = vtbl_14199cdd8;
         removeFn->nativeCallback = (void*)sub_140a1dfa0;
-        int savedTag2 = *tagSlot;  // src: GUESS (medium)
-        *tagSlot = 0x14;
+        AutoMemContext contextScope(MC_VM_SYSTEM);
         removeFn->unk28 = 0;
         unsigned long long flags = 0;  // src: GUESS (low)
         *(unsigned*)&flags = 4;
         removeFn->unk30->unk08 = flags;
-        *tagSlot = savedTag2;
     } else {
         removeFn = nullptr;
     }

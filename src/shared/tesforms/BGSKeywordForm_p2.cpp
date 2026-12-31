@@ -1,6 +1,7 @@
 // BGSKeywordForm: the methods of the class, one per function of the original (docs/code-layout.md).
 // Layout: types/BGSKeywordForm.h
 // Part 2: methods whose helper headers / declarations cannot share a translation unit with BGSKeywordForm.cpp.
+#include "mem_context.h"
 #include "types/MemoryManager.h"
 #include "types/ScrapHeap.h"
 #include "types/TESForm.h"
@@ -31,7 +32,7 @@ struct TagScope {
 // sub_1401d87b0: TLS-tagged (0x65) read of count-prefixed ref table from stream s into self, with byteswap and resolve.
 unsigned* BGSKeywordForm::Load(TESFile* s /* src: GUESS (medium) source file stream */) {
     SKD_FN(1401d87b0);
-    unsigned* tlsSlot = (unsigned*)((char*)((char**)__readgsqword(0x58))[g_tls_index] + 0x768);  // src: GUESS (medium) TLS tag slot
+    unsigned* tlsSlot = &tls_memContext;  // src: GUESS (medium) TLS tag slot
     TagScope tag(tlsSlot);  // src: GUESS (medium) restores tag on scope exit
     if (s) {
         s->ReadData(&this->numKeywords, 4);

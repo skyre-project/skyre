@@ -1,6 +1,7 @@
 // TESReactionForm: the methods of the class, one per function of the original (docs/code-layout.md).
 // Layout: types/TESReactionForm.h
-#include "tls_block.h"  // ModuleTlsBlock: typing view of the module TLS block
+#include "mem_context.h"
+#include "mem_context.h"
 #include "types/MemoryManager.h"
 #include "types/TESReactionForm.h"
 #include <windows.h>
@@ -124,20 +125,10 @@ extern "C" void* RTDynamicCast_a97da(void*, long, void*, void*, int);  // 1415a9
 extern "C" unsigned int DAT_14369a278;
 extern "C" char DAT_1420db9a8[];
 extern "C" char DAT_1420e0050[];
-extern "C" __declspec(thread) unsigned tls_memContext;
 extern "C" void operator_delete_sized(void*, size_t) noexcept;  // 1415a743c
 typedef void* (*Fn1401f0920)(void*, long long);
 extern "C" void* BSSimpleList_GROUP_REACTION_ptr64_RemoveAll(void** head, Fn1401f0920 callback, Opaque_1401f0920_ctx* a3);
 namespace {
-struct TagScope {
-    unsigned old;
-    __forceinline TagScope(unsigned tag) : old(tls_memContext) {
-        tls_memContext = tag;
-    }
-    __forceinline ~TagScope() {
-        tls_memContext = old;
-    }
-};
 
 struct Node10 {
     void* p0;
@@ -166,14 +157,6 @@ extern "C" unsigned BGSLoadGameBuffer_ReadVarCount(void* a);  // 140637e10
 extern "C" bool BGSLoadGameBuffer_LoadFormID_37ab0(char* s, int* out);  // 140637ab0
 extern "C" void BGSLoadGameBuffer_LoadDataEndian(char* s, void* dst, unsigned n);  // 140637e70
 extern "C" TESForm* TESForm_GetFormByNumericID(unsigned key);  // 1401e5860
-namespace {
-struct TagScope_1401f05e0 {
-    int* p;
-    int old;
-    TagScope_1401f05e0(int* q, int v) : p(q), old(*q) { *q = v; }
-    ~TagScope_1401f05e0() { *p = old; }
-};
-}
 extern "C" char vtbl_1417fbb78[];
 namespace {
 // Struct_1401efe00_self: a record only this function uses, as far as it is known; src: SHAPE (used as TESReactionForm by the code it comes from or goes to, field names from there)
@@ -250,16 +233,6 @@ typedef int (*NodeCallback)(void*, void*);
 }
 namespace {
 
-struct TagScope_1401efe90 {
-    unsigned old;
-    __forceinline TagScope_1401efe90(unsigned tag) : old(tls_memContext) {
-        tls_memContext = tag;
-    }
-    __forceinline ~TagScope_1401efe90() {
-        tls_memContext = old;
-    }
-};
-
 struct Item {
     void* key;
     int val1;
@@ -331,17 +304,6 @@ struct Struct_1401f0780_cursor {
 static_assert(sizeof(Struct_1401f0780_cursor) == 0x10, "Struct_1401f0780_cursor layout");
 }
 // 1415a743c
-namespace {
-struct TagScope_1401f0780 {
-    unsigned old;
-    explicit TagScope_1401f0780(unsigned v) {
-        old = tls_memContext;
-        tls_memContext = v;
-    }
-    ~TagScope_1401f0780() { tls_memContext = old; }
-};
-}
-
 // sub_1401ef970  name: TESReactionForm::~TESReactionForm  // src: EXE (stores the vtables TESReactionForm -> BaseFormComponent into its object in this order (RTTI))
 // sub_1401ef970: TESReactionForm ctor (vptr set, base ctor, member ctor at +8, vptr to BaseFormComponent)
 void** TESReactionForm::Destruct() {
@@ -358,10 +320,7 @@ void** TESReactionForm::Destruct() {
 // Dynamic-cast a reaction form and append copies of its nodes into the per-object list at self+8 (TLS-tagged 0x65).
 TESReactionForm* TESReactionForm::CopyComponent_1401ef9e0(BaseFormComponent* rhs) {
     SKD_FN(1401ef9e0);
-    ModuleTlsBlock* tlsBlock = (ModuleTlsBlock*)((char**)__readgsqword(0x58))[g_tls_index];  // src: GUESS (medium)
-    int* tlsTag = (int*)&tlsBlock->memContext;  // src: GUESS (medium)
-    int savedTag = *tlsTag;  // src: GUESS (medium)
-    *tlsTag = 0x65;  // TLS tag set for the duration of the copy
+    AutoMemContext tag(MC_GAME_FORMS);
     char* ret = (char*)RTDynamicCast_a97da(rhs, 0, BaseFormComponent_TypeDescriptor, TESReactionForm_TypeDescriptor, 0);  // src: GUESS (medium)
     Struct_1401ef9e0_castNode* castNode = (Struct_1401ef9e0_castNode*)ret;  // src: GUESS (medium)
     Struct_1401ef9e0_tail* tail = (Struct_1401ef9e0_tail*)&this->reactions;  // src: GUESS (medium)
@@ -400,7 +359,6 @@ TESReactionForm* TESReactionForm::CopyComponent_1401ef9e0(BaseFormComponent* rhs
             tail = (Struct_1401ef9e0_tail*)ret;
         }
     }
-    *tlsTag = savedTag;
     return (TESReactionForm*)ret;
 }
 
@@ -408,7 +366,7 @@ TESReactionForm* TESReactionForm::CopyComponent_1401ef9e0(BaseFormComponent* rhs
 // Drains the node list at a1+8/a1+0x10 under a TLS tag scope (0x65), freeing each node.
 void* TESReactionForm::ClearReactionList() {
     SKD_FN(1401efca0);
-    TagScope tg(0x65);  // src: GUESS (low)
+    AutoMemContext tg(MC_GAME_FORMS);  // src: GUESS (low)
     Struct_1401efca0_node* node = (Struct_1401efca0_node*)this->reactions.item;  // src: GUESS (low)
     while (node) {
         operator_delete_sized(node, 0x10);  // src: GUESS (low)
@@ -449,9 +407,7 @@ uint32_t TESReactionForm::GetFactionCombatRelation(TESFaction* key /* src: GUESS
 // Scoped TLS tag (+0x768) set to 0x65 for the body and restored on exit; builds a linked list of 0x10-byte nodes from a2's entries.
 void TESReactionForm::LoadGame(char* reader /* src: GUESS (low) */) {
     SKD_FN(1401f05e0);
-    unsigned tlsSlot = g_tls_index;  // src: GUESS (medium)
-    ModuleTlsBlock* tls = (ModuleTlsBlock*)*(char**)((char*)__readgsqword(0x58) + tlsSlot * 8);  // src: GUESS (medium)
-    TagScope_1401f05e0 tag((int*)&tls->memContext, 0x65);
+    AutoMemContext tag(MC_GAME_FORMS);
     if ((unsigned char)(((Struct_1401f05e0_reader*)reader)->changeFlags >> 2) & 1) {
         this->ClearReactionList();  // clears the existing reaction list before reloading
         unsigned count = BGSLoadGameBuffer_ReadVarCount(reader);  // src: GUESS (high)
@@ -582,7 +538,7 @@ long long TESReactionForm::GetLowestReaction(u64* outValue /* src: GUESS (medium
 void TESReactionForm::SetReaction(void* reactTarget /* src: GUESS (medium) */, int reactValue /* src: GUESS (medium) */) {
     SKD_FN(1401efe90);
     Struct_1401efe90_a1_2* reactHolder = (Struct_1401efe90_a1_2*)this;
-    TagScope_1401efe90 tag(0x65);
+    AutoMemContext tag(MC_GAME_FORMS);
 
     if (!reactTarget)
         return;
@@ -669,7 +625,7 @@ void* TESReactionForm::RemoveReactionItem(void* key__p) {
     SKD_FN(1401f0780);
     Opaque_1401f0780_listNode* listNode /* src: GUESS (medium) */ = (Opaque_1401f0780_listNode*)this;
     Opaque_1401f0780_key* key /* src: GUESS (medium) */ = (Opaque_1401f0780_key*)key__p;
-    TagScope_1401f0780 guard(0x65);
+    AutoMemContext guard(MC_GAME_FORMS);
     Struct_1401f0780_cursor* cursor = (Struct_1401f0780_cursor*)((Struct_1401f0780_listNode*)listNode)->reactions;  // src: GUESS (medium)
     if (listNode != (void*)-8) {
         // walk the intrusive list until the link whose key matches

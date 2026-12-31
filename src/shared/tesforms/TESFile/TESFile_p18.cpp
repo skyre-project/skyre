@@ -124,7 +124,7 @@ unsigned TESFile::LoadTESInfo(TESFile* original) {
            kCannotOpen = 2,
            kNoHeader = 11 };
     TESFile* const file = this;
-    const TagScope tag(0x64);
+    const AutoMemContext tag(MC_GAME_MASTERFILE);
     TESFile_ClearMasterLists(file);
     const bool isInMemory = bLoadEsmInMemory_Archive && file->isInMemory;
     const bool isOpen = isInMemory ? file->memoryBuffer != 0 : file->file != nullptr;

@@ -5,6 +5,7 @@
 // (our file, GPL-3.0-or-later)
 #pragma once
 #include "bsscript_variable.h"
+#include "mem_context.h"
 #include "game_memory.h"
 #include "types/StoryEventPayload.h"
 
@@ -22,7 +23,6 @@ extern "C" bool BSTArray_T_SetSize(void* variables, unsigned int size);  // 1409
 
 namespace storyevent {
 
-const unsigned int kAllocationTag_Script = 0x14;  // src: GUESS (confidence: medium) (all script code runs under it)
 
 struct Variables {  // BSScrapArray<BSScript::Variable>
     void* allocator;        // 00
@@ -78,7 +78,7 @@ template <class C0, class C1, class C2, class C3, class C4, class C5> struct Arg
 
     // IFunctionArguments::operator(): writes the arguments of the call
     __forceinline bool Fill(Variables* variables) const {
-        game::AllocationTag tag(kAllocationTag_Script);
+        AutoMemContext tag(MC_VM_SYSTEM);
         BSTArray_T_SetSize(variables, count);
         converter0.Convert(event, vm, &variables->items[0]);
         if (count > 1)

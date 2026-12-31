@@ -1,5 +1,7 @@
 // BGSBtoDB__DBTraits: the methods of the class, one per function of the original (docs/code-layout.md).
 // Layout: types/BGSBtoDB__DBTraits.h
+#include "mem_context.h"
+#include "mem_context.h"
 #include "types/BGSBtoDB__DBTraits.h"
 #include "types/NiStream.h"
 #include "types/MemoryManager.h"
@@ -34,22 +36,12 @@ struct NiStream;
 extern "C" void BSResourceNiBinaryStream_dtor_014c0(void* self);
 extern "C" long long BSResource_WaitForStreamReady(void* self, char b);
 // 14050a490
-namespace {
-struct TagScope {
-    int* p;
-    int old;
-    TagScope(int* q, int v) : p(q), old(*q) { *p = v; }
-    ~TagScope() { *p = old; }
-};
-}
-
 // sub_1405048a0  name: BGSBtoDB::DBTraits::Create  // src: LE_MAP (?Create@DBTraits@BGSBtoDB@@SAXAAV?$BSTSmartPointer@VStream@BSResource@@UBSTSmartPointerIntrusiveRefCount@@@@PBDABVArgsType@12@AAPAVBGSDistantObjectBlock@@@Z, matched within its source file (tools: small pool), confidence: high: second source: the FO4 pair found the same way)
 // sub_1405048a0: builds a BSStream on the stack under a TLS tag scope, runs the load path, and dispatches a vtable call.
 // static
 void BGSBtoDB__DBTraits::Create(void** streamSource /* src: GUESS (low) */, long long path /* src: GUESS (low) */, s64* owner /* src: GUESS (low) */, s64* outResult /* src: GUESS (medium) */) {
     SKD_FN(1405048a0);
-    int* tlsTagSlot = (int*)(*((char**)__readgsqword(0x58) + g_tls_index) + 0x768);  // src: GUESS (medium)
-    TagScope tag(tlsTagSlot, 0x58);
+    AutoMemContext tag(MC_LOD_OBJECTS);
     long long resStream[8];  // src: GUESS (medium)
     long long stateBlock[198];  // src: GUESS (medium)
     BGSDistantObjectBlock* block = nullptr;  // src: GUESS (medium) (newly constructed distant object block)

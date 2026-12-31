@@ -1,5 +1,6 @@
 // NiNode: the methods of the class, one per function of the original (docs/code-layout.md).
 // Layout: types/NiNode.h
+#include "mem_context.h"
 #include "types/NiTObjectArray.h"
 #include "array_functor.h"
 #include "types/NiCloningProcess.h"
@@ -235,14 +236,6 @@ extern "C" char vtbl_141a46530[];
 extern "C" void NiAVObject_ctor(void* self);  // 140ee10b0
 extern "C" void NiTArray_NiPointer_NiTNewInterface_SetSize(void* arr, unsigned n);  // 1402d6180
 namespace {
-struct TagScope_140ee1330 {
-    unsigned old;
-    __forceinline TagScope_140ee1330(unsigned v) {
-        old = tls_memContext;
-        tls_memContext = v;
-    }
-    __forceinline ~TagScope_140ee1330() { tls_memContext = old; }
-};
 struct Node {
     char d[0x128];
     Node() {
@@ -509,7 +502,7 @@ void* NiNode::ProcessAddonNodeList() {
 NiObject* NiNode::CreateClone(void* ctx /* src: GUESS (medium) clone context passed to child CreateClone */) {
     SKD_FN(140ee1330);
     NiAVObject* s = this;  // src: GUESS (medium) raw byte view of source node
-    TagScope_140ee1330 ts(0x3D);  // src: GUESS (medium) alloc tag for node construction
+    AutoMemContext ts(MC_GB_SYSTEM);  // src: GUESS (medium) alloc tag for node construction
     Node* n = new Node;  // src: GUESS (medium) newly cloned node
     unsigned i = 0;  // src: GUESS (high) child index loop counter
     s->CopyMembers((NiAVObject*)n, ctx);

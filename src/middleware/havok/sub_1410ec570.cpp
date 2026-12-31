@@ -1,5 +1,7 @@
 // name: hkScaledMoppBvTreeShape::~hkScaledMoppBvTreeShape_Base  // src: GUESS (confidence: high) (destructor body: called only by hkScaledMoppBvTreeShape::~hkScaledMoppBvTreeShape; releases its counted members and sets the vtable back)
 // hkScaledMoppBvTreeShape dtor: set vtable, TLS tag scope around release of +0x70, chain to base dtor
+#include "mem_context.h"
+#include "mem_context.h"
 #include <intrin.h>
 #include "global_names.h"  // global names
 
@@ -20,13 +22,10 @@ extern "C" void* hkpMoppBvTreeShape_dtor_41370(char* p);  // 140b41370
 extern "C" void* sub_1410ec570(Struct_1410ec570_a1* self /* src: GUESS (high) */) {
     self->vtbl = hkScaledMoppBvTreeShape_vftable;
     try {
-        int* slot = (int*)(*(char**)(__readgsqword(0x58) + (unsigned long long)g_tls_index * 8) + 0x768);
-        int old = *slot;
-        *slot = 0x39;
+        AutoMemContext tag(MC_HAVOK_MOPP);
         RefObj* obj = (RefObj*)self->childShape;
         if (obj)
             hkReferencedObject_RemoveReference(obj);
-        *slot = old;
     } catch (...) {
         throw;
     }

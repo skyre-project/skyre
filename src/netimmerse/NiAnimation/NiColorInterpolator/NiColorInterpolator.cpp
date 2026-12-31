@@ -1,5 +1,6 @@
 // NiColorInterpolator: the methods of the class, one per function of the original (docs/code-layout.md).
 // Layout: types/NiColorInterpolator.h
+#include "mem_context.h"
 #include "types/MemoryManager.h"
 #include "types/NiRefObject.h"
 #include "types/NiKeyBasedInterpolator.h"
@@ -19,20 +20,9 @@
 
 // Opaque_140f622e0_cloning: an object the code only passes on; src: SHAPE (class not known)
 struct Opaque_140f622e0_cloning;
-extern "C" __declspec(thread) unsigned tls_memContext;
 extern "C" void NiKeyBasedInterpolator_CopyMembers();  // 140f6e5a0
 extern "C" char DAT_141a53958[];
 extern "C" char DAT_1420cf2d0[];
-namespace {
-struct TagScope {
-    unsigned old;
-    TagScope() {
-        old = tls_memContext;
-        tls_memContext = 0x3f;
-    }
-    ~TagScope() { tls_memContext = old; }
-};
-}
 extern "C" void NiKeyBasedInterpolator_LoadBinary();  // 140f6e5b0
 extern "C" void NiColorA_LoadBinary_f31c0(void* a, NiStream* b);  // 140ef31c0
 extern "C" NiObject* NiStream_ResolveLinkID(NiStream* a);  // 140ee5310
@@ -47,22 +37,12 @@ extern "C" void NiColorData_GetSequenceData(NiColorData* p, float x, float y, vo
 extern "C" void NiKeyBasedInterpolator_dtor_6e600(void** a);  // 140f6e600
 extern "C" void operator_delete_sized(void* block, unsigned int size);  // 1415a743c
 struct MemoryManager;
-namespace {
-
-struct TagScope_140f62610 {
-    unsigned* slot;  // src: GUESS (medium)
-    unsigned old;  // src: GUESS (medium)
-    TagScope_140f62610(unsigned* s /* src: GUESS (medium) */, unsigned v /* src: GUESS (medium) */) : slot(s), old(*s) { *s = v; }
-    ~TagScope_140f62610() { *slot = old; }
-};
-}
-
 // sub_140f622e0  name: NiColorInterpolator::CreateClone  // src: COMMONLIB (vtable slot 0x17: NiObject* CreateClone(NiCloningProcess& a_cloning) override)
 // Constructs/copies a NiColorInterpolator-like object (0x38 bytes) from self under a TLS tag scope.
 NiColorInterpolator* NiColorInterpolator::CreateClone(void* cloning__p /* src: COMMONLIB (CreateClone arg a_cloning) */) {
     SKD_FN(140f622e0);
     Opaque_140f622e0_cloning* cloning = (Opaque_140f622e0_cloning*)cloning__p;
-    TagScope tag;
+    AutoMemContext tag(MC_GB_ANIMATION);
     NiColorInterpolator* clone = (NiColorInterpolator*)MemoryManager::Instance().Allocate(0x38ull, 0, false);  // src: GUESS (medium) new object
     if (clone) {
         clone->Construct_140f6e9c0();  // src: GUESS (low)
@@ -262,7 +242,7 @@ NiColorInterpolator* NiColorInterpolator::DeletingDtor(unsigned int flags) {
 // static
 NiColorInterpolator* NiColorInterpolator::CreateObject() {
     SKD_FN(140f62610);
-    TagScope_140f62610 tag(&tls_memContext, 0x3f);  // src: GUESS (medium)
+    AutoMemContext tag(MC_GB_ANIMATION);  // src: GUESS (medium)
     NiColorInterpolator* obj = (NiColorInterpolator*)MemoryManager::Instance().Allocate(0x38, 0, false);  // src: GUESS (medium)
     if (obj) {
         obj->Construct_140f6e9c0();  // src: GUESS (low)

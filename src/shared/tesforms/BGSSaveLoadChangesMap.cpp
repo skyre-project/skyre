@@ -1,5 +1,6 @@
 // BGSSaveLoadChangesMap: the methods of the class, one per function of the original (docs/code-layout.md).
 // Layout: types/BGSSaveLoadChangesMap.h
+#include "mem_context.h"
 #include "types/BGSSaveLoadChangesMap.h"
 #include "types/MemoryManager.h"
 #include "types/_nested.h"
@@ -114,15 +115,6 @@ struct Val {
 }
 // 140ce3520: BSReadWriteLock::UnlockForWrite
 namespace {
-struct TagScope_1406136a0 {
-    unsigned old;  // src: GUESS (medium)
-    __forceinline TagScope_1406136a0(unsigned tag /* src: GUESS (medium) */) : old(tls_memContext) {
-        tls_memContext = tag;
-    }
-    __forceinline ~TagScope_1406136a0() {
-        tls_memContext = old;
-    }
-};
 
 struct LockScope {
     char* lock;  // src: GUESS (medium)
@@ -325,7 +317,7 @@ char BGSSaveLoadChangesMap::GetChanges(int key /* src: GUESS (low) */, void* arg
 void BGSSaveLoadChangesMap::AddChangeFlags(int key /* src: GUESS (medium) */, unsigned flags /* src: GUESS (medium) */) {
     SKD_FN(140613570);
     clib::BSTScatterTable* self = (clib::BSTScatterTable*)this;
-    TagScope tag(0x5b);  // TLS tag held for the whole map operation (src: GUESS (low))
+    AutoMemContext tag(MC_GAME_SAVELOAD);  // TLS tag held for the whole map operation (src: GUESS (low))
     LockN lk((char*)((Struct_140613570_self*)self)->rwLock);  // map lock, released on scope exit (src: GUESS (medium))
     unsigned long long found[2];  // {value, value-pointer} of the matching entry (src: GUESS (medium))
     found[1] = 0;
@@ -356,7 +348,7 @@ void BGSSaveLoadChangesMap::AddChangeFlags(int key /* src: GUESS (medium) */, un
 void BGSSaveLoadChangesMap::SetChangeFlags(unsigned key /* src: GUESS (medium) */, unsigned value /* src: GUESS (low) */) {
     SKD_FN(1406136a0);
     clib::BSTScatterTable* self = (clib::BSTScatterTable*)this;
-    TagScope_1406136a0 tag(0x5B);  // TLS allocation tag for this scope; src: GUESS (medium)
+    AutoMemContext tag(MC_GAME_SAVELOAD);  // TLS allocation tag for this scope; src: GUESS (medium)
     LockScope lock((char*)((Struct_1406136a0_self*)self)->rwLock);  // scope lock on the table; src: GUESS (medium)
 
     Val entry;  // src: GUESS (medium)

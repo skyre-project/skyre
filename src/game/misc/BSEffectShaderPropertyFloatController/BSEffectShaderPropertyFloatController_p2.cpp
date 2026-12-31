@@ -1,8 +1,9 @@
 // BSEffectShaderPropertyFloatController: the methods of the class, one per function of the original (docs/code-layout.md).
 // Layout: types/BSEffectShaderPropertyFloatController.h
 // Part 2: methods whose helper headers / declarations cannot share a translation unit with BSEffectShaderPropertyFloatController.cpp.
+#include "mem_context.h"
+#include "mem_context.h"
 #include "types/BSEffectShaderPropertyFloatController.h"
-#include "tls_block.h"  // ModuleTlsBlock: typing view of the module TLS block
 #include "types/MemoryManager.h"
 #include "types/NiFloatInterpController.h"
 #include <intrin.h>
@@ -14,15 +15,6 @@ extern "C" long long NiFloatInterpController_CopyMembers(NiFloatInterpController
 struct MemoryManager;
 extern "C" int DAT_14369a278;
 extern "C" char DAT_141b4d5f0[];
-namespace {
-struct TagScope {
-    int* slot;
-    int old;
-    TagScope(int* s, int nv) : slot(s), old(*s) { *s = nv; }
-    ~TagScope() { *slot = old; }
-};
-}
-
 // sub_14157bc80  name: BSEffectShaderPropertyFloatController::CopyMembers  // src: FO4_PDB (BSEffectShaderPropertyFloatController::CopyMembers, obj order: same position between paired neighbours, sim 1.00)
 // Base-class copy runs first; the +0x50 field copy below happens after it.
 unsigned int BSEffectShaderPropertyFloatController::CopyMembers(BSEffectShaderPropertyFloatController* pkDest /* name src: FO4_PDB */, char* kCloning /* name src: FO4_PDB */ /* src: GUESS (low) */) {
@@ -39,9 +31,8 @@ unsigned int BSEffectShaderPropertyFloatController::CopyMembers(BSEffectShaderPr
 // static
 BSEffectShaderPropertyFloatController* BSEffectShaderPropertyFloatController::Create() {
     SKD_FN(14157c120);
-    ModuleTlsBlock* base = (ModuleTlsBlock*)*((char**)__readgsqword(0x58) + (unsigned)g_tls_index);  // src: GUESS (medium)
-    int* tag = (int*)&base->memContext;  // src: GUESS (medium)
-    TagScope g(tag, 0x3d);  // src: GUESS (low)
+    unsigned* tag = &tls_memContext;  // src: GUESS (medium)
+    AutoMemContext g(MC_GB_SYSTEM);  // src: GUESS (low)
     BSEffectShaderPropertyFloatController* obj = (BSEffectShaderPropertyFloatController*)MemoryManager::Instance().Allocate(0x58, 0, false);  // src: GUESS (medium)
     if (obj) {
         obj->NiFloatInterpController::Construct();  // src: GUESS (low)

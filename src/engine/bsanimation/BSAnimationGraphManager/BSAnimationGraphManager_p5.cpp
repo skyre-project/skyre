@@ -1,8 +1,8 @@
 // BSAnimationGraphManager: the methods of the class, one per function of the original (docs/code-layout.md).
 // Layout: types/BSAnimationGraphManager.h
+#include "mem_context.h"
 #include "types/BSAnimationGraphManager.h"
 #include <intrin.h>
-extern "C" __declspec(thread) unsigned tls_memContext;
 extern "C" __declspec(dllimport) unsigned long __stdcall GetCurrentThreadId(void);
 extern "C" void BSRecursiveLock_Lock(void* lock, unsigned int spins);  // 1401b4d80
 extern "C" int RagdollSystemUtils_HasRagdollFunctor_call(void* visitor, void* entry);  // 140555f30
@@ -15,8 +15,7 @@ extern "C" int RagdollSystemUtils_HasRagdollFunctor_call(void* visitor, void* en
 // and the release. Written by cellfix4 from the retail asm (was a trap stub; stepped over in 6 launches).
 void BSAnimationGraphManager::ForEachGraph(void* visitor) {
     SKD_FN(1405dac30);
-    unsigned saved = tls_memContext;
-    tls_memContext = 0x3a;
+    AutoMemContext tag(MC_HAVOK_BEHAVIOR);
     unsigned* lock = (unsigned*)&this->updateLock;
     BSRecursiveLock_Lock(lock, 0);
     unsigned r = 1;
@@ -34,5 +33,4 @@ void BSAnimationGraphManager::ForEachGraph(void* visitor) {
             _InterlockedDecrement((volatile long*)&lock[1]);
         }
     }
-    tls_memContext = saved;
 }

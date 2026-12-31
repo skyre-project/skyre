@@ -1,27 +1,18 @@
 // name: NonActorMagicCaster::RemoveTargetRef  // src: GUESS (confidence: medium) (builds a handle from the ref, linearly searches the handle array, removes the match via sub_1405d96e)
 // sub_1405d9370: removes a reference handle from the array at self if present
+#include "mem_context.h"
 #include <stdint.h>
 #include "types/TESObjectREFR.h"
 #include "global_names.h"  // global names
 
 struct TESObjectREFR;
 
-extern "C" __declspec(thread) unsigned tls_memContext;
 extern "C" unsigned DAT_14219e55c;
 
 extern "C" unsigned int* CreateRefHandle(void* outHandle, TESObjectREFR* refr);  // 14017e640
 extern "C" void sub_1405d96e0(void* self, unsigned int idx);
 
 namespace {
-struct TagScope {
-    unsigned old;
-    __forceinline TagScope(unsigned tag) : old(tls_memContext) {
-        tls_memContext = tag;
-    }
-    __forceinline ~TagScope() {
-        tls_memContext = old;
-    }
-};
 
 struct HandleArray {
     void* unk00;
@@ -32,7 +23,7 @@ struct HandleArray {
 }  // namespace
 
 extern "C" void sub_1405d9370(HandleArray* self, TESObjectREFR* ref) {
-    TagScope tag(0x5F);
+    AutoMemContext tag(MC_GAME_EFFECTS);
     if (ref) {
         unsigned h;
         if ((ref->_refCount & 0x3FF) != 0) {

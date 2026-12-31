@@ -1,5 +1,6 @@
 // NiPSysRadialFieldModifier: the methods of the class, one per function of the original (docs/code-layout.md).
 // Layout: types/NiPSysRadialFieldModifier.h
+#include "mem_context.h"
 #include "types/NiCloningProcess.h"
 #include "types/MemoryManager.h"
 #include "types/NiPSysRadialFieldModifier.h"
@@ -45,19 +46,9 @@ struct Struct_140fb7e10_cloning {
 };
 static_assert(sizeof(Struct_140fb7e10_cloning) == 0x30, "Struct_140fb7e10_cloning layout");
 }
-extern "C" __declspec(thread) unsigned tls_memContext;
 extern "C" char vtbl_141a66630[];
 extern "C" void* NiPSysFieldModifier_ctor_c12a0(void* self);  // 140fc12a0
 namespace {
-struct TagScope {
-    unsigned old;
-    __forceinline TagScope(unsigned tag) : old(tls_memContext) {
-        tls_memContext = tag;
-    }
-    __forceinline ~TagScope() {
-        tls_memContext = old;
-    }
-};
 
 struct RadialFieldModifier {
     char pad[0x50];
@@ -85,15 +76,6 @@ struct MemoryManager;
 struct NiPSysFieldModifier;
 #define F(T, o) (*(T*)(d + (o)))
 namespace {
-// Saves the current alloc tag and restores it on scope exit.
-struct TagScope_140fb78a0 {
-    unsigned old;
-    TagScope_140fb78a0(unsigned v) {
-        old = tls_memContext;
-        tls_memContext = v;
-    }
-    ~TagScope_140fb78a0() { tls_memContext = old; }
-};
 struct Obj {
     char d[0x58];
     static void* operator new(size_t n) {
@@ -113,7 +95,7 @@ struct Obj {
 NiObject* NiPSysRadialFieldModifier::CreateClone(void* kCloning /* name src: FO4_PDB */) {
     SKD_FN(140fb76b0);
     NiCloningProcess* cloning = (NiCloningProcess*)kCloning;
-    TagScope scope(0x42);
+    AutoMemContext scope(MC_GB_PARTICLES);
     RadialFieldModifier* clone = new RadialFieldModifier();  // src: GUESS (medium)
     this->CopyFields((char*)clone, cloning);  // src: GUESS (low)
     return (NiObject*)(clone);  // src: GUESS (low)
@@ -243,6 +225,6 @@ NiPSysRadialFieldModifier* NiPSysRadialFieldModifier::DeletingDtor(unsigned int 
 // static
 void* NiPSysRadialFieldModifier::CreateObject() {
     SKD_FN(140fb78a0);
-    TagScope_140fb78a0 allocTag(0x42);  // src: GUESS (medium)
+    AutoMemContext allocTag(MC_GB_PARTICLES);  // src: GUESS (medium)
     return new Obj;
 }

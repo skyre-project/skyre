@@ -1,5 +1,7 @@
 // BSPSysScaleModifier: the methods of the class, one per function of the original (docs/code-layout.md).
 // Layout: types/BSPSysScaleModifier.h
+#include "mem_context.h"
+#include "mem_context.h"
 #include "types/NiCloningProcess.h"
 #include "types/MemoryManager.h"
 #include "types/NiRefObject.h"
@@ -43,12 +45,6 @@ extern "C" void NiPSysModifier_CopyMembers(char* src, char* dst);  // 140fa0f00
 extern "C" NiPSysModifier* NiPSysModifier_ctor_a12b0(void** self);  // 140fa12b0
 namespace {
 typedef volatile __int32 vint32;
-struct TagScope {
-    int* p;
-    int old;
-    TagScope(int* q, int v) : p(q), old(*q) { *p = v; }
-    ~TagScope() { *p = old; }
-};
 }
 extern "C" void* BSTableCurve_ctor_07630(void* p);  // 141007630
 extern "C" int BSTableCurve_LoadBinary(BSTableCurve* self, NiStream* niStream);  // 141007790
@@ -109,16 +105,6 @@ static_assert(sizeof(Struct_141003860_dst) == 0x38, "Struct_141003860_dst layout
 }
 struct MemoryManager;
 namespace {
-extern "C" __declspec(thread) unsigned tls_memContext;  // module TLS +0x768: the allocation-tag word
-
-struct TagScope_141003a20 {
-    unsigned* slot;
-    unsigned old;
-    TagScope_141003a20(unsigned* s, unsigned v) : slot(s), old(*s) { *s = v; }
-    ~TagScope_141003a20() { *slot = old; }
-};
-}
-namespace {
 struct TagScope_141003cb0 {
     unsigned* slot;
     unsigned old;
@@ -132,8 +118,7 @@ struct TagScope_141003cb0 {
 BSPSysScaleModifier* BSPSysScaleModifier::Clone(NiCloningProcess* cloneCtx /* src: GUESS (low) */) {
     SKD_FN(141003760);
     // Per-thread tag slot; set for the duration of the clone and restored on return.
-    int* tagSlot = (int*)(((char**)__readgsqword(0x58))[g_tls_index] + 0x768);  // src: GUESS (medium)
-    TagScope tag(tagSlot, 0x3d);
+    AutoMemContext tag(MC_GB_SYSTEM);
     void** newObj = (void**)MemoryManager::Instance().Allocate(0x38, 0, 0);  // src: GUESS (medium)
     if (newObj) {
         NiPSysModifier_ctor_a12b0(newObj);  // src: GUESS (low)
@@ -302,7 +287,7 @@ long long BSPSysScaleModifier::CopyMembers_141003860(void* pkDest__p, NiCloningP
 // static
 BSPSysScaleModifier* BSPSysScaleModifier::CreateObject() {
     SKD_FN(141003a20);
-    TagScope_141003a20 tag(&tls_memContext, 0x3d);
+    AutoMemContext tag(MC_GB_SYSTEM);
     BSPSysScaleModifier* p = (BSPSysScaleModifier*)MemoryManager::Instance().Allocate(0x38, 0, false);
     if (p) {
         p->Construct_140fa12b0();

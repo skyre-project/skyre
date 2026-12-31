@@ -1,5 +1,6 @@
 // name: DispatchVectorParamToListeners  // src: GUESS (confidence: low) (refcounted target lookup, spin-locked loop calling sub_140bd32e0 on each element with a 4-float vect)
 // sub_140555950: dispatches 4-float vector parameter update (sub_140bd32e0) across listener array
+#include "mem_context.h"
 #include "types/IAnimationGraphManagerHolder.h"
 #include "types/BShkbAnimationGraph.h"
 #include <stdint.h>
@@ -7,7 +8,6 @@
 #include <intrin.h>
 
 extern "C" __declspec(dllimport) unsigned long __stdcall GetCurrentThreadId();
-extern "C" __declspec(thread) unsigned tls_memContext;
 
 extern "C" void* BSAutoLock_BSSpinLock_ctor(void* guard, void* lock);  // 140199fa0
 extern "C" unsigned char BShkbAnimationGraph_SetVariableImpl_d32e0(BShkbAnimationGraph* self, void* a2, float* quat);  // 140bd32e0
@@ -56,17 +56,6 @@ struct Visitor {
     }
 };
 
-struct TagScope {
-    unsigned old;
-    __forceinline TagScope(unsigned tag) {
-        old = tls_memContext;
-        tls_memContext = tag;
-    }
-    __forceinline ~TagScope() {
-        tls_memContext = old;
-    }
-};
-
 struct LockGuard {
     volatile long* lock;
     __forceinline LockGuard(volatile unsigned long* l) {
@@ -98,7 +87,7 @@ extern "C" bool sub_140555950(IAnimationGraphManagerHolder* self /* src: GUESS (
         Visitor vis(src, vec);  // src: GUESS (medium)
         Target* t = ref.p;  // src: GUESS (medium)
         {
-            TagScope tag(0x3A);  // src: GUESS (medium)
+            AutoMemContext tag(MC_HAVOK_BEHAVIOR);  // src: GUESS (medium)
             LockGuard lg(t->lock);  // src: GUESS (medium)
             for (uint32_t i = 0; i < t->size; ++i) {  // src: GUESS (medium)
                 void** base = (void**)&t->data;  // src: GUESS (medium)

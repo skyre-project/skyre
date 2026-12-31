@@ -58,7 +58,6 @@ struct BGSSaveLoadManager;
 struct TESWaterSystem;
 namespace {
 
-constexpr unsigned kTagOfThis = 0x69;
 
 // PlayerCharacter::playerFlags as bytes of flags
 struct PlayerFlagBytes {
@@ -447,7 +446,7 @@ __forceinline void ReleaseRef(char* p) {
 // interior cell. Waits for the loading to end. A player who must go to jail is sent off first. True if the player was moved.
 bool PlayerCharacter::HandlePositionPlayerRequest() {
     SKD_FN(140743090);
-    const game::AllocationTag tag(kTagOfThis);
+    const AutoMemContext tag(MC_GAME_PLAYER);
     TESObjectREFR* jailMarker = nullptr;
     if ((FlagsOf(this).requests & kGoesToJail) && !Actor_IsOnHorse(this)) {
         if (this->jailSentence != 0) {

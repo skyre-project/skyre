@@ -1,5 +1,6 @@
 // name: ListInsertRefcountedNode  // src: GUESS (confidence: low) (allocates 0x18 node, splices into circular list at list+0x10, addrefs payload at +8)
 // sub_141081cb0: TLS-tagged circular list insert of a refcounted payload node (head at a1+0x10).
+#include "mem_context.h"
 #include "types/MemoryManager.h"
 #include <intrin.h>
 
@@ -46,7 +47,7 @@ struct TagScope {
 
 // Head pointer lives at list + 0x10; payload is refcounted via +8.
 extern "C" void* sub_141081cb0(Struct_141081cb0_list* list /* src: GUESS (medium) */, Struct_141081cb0_payload* payload /* src: GUESS (medium) */) {
-    TagScope tagScope((int*)(((char**)__readgsqword(0x58))[g_tls_index] + 0x768));  // src: GUESS (medium) tag scope guard
+    TagScope tagScope((int*)&tls_memContext);  // src: GUESS (medium) tag scope guard
     void** headPtr = (void**)&list->head;  // src: GUESS (medium) pointer to list head slot
     Struct_141081cb0_node* node;  // src: GUESS (medium) new node from allocator
     if ((*headPtr) == nullptr) {

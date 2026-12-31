@@ -1,11 +1,11 @@
 // MainLoop: the methods of the class, one per function of the original (docs/code-layout.md).
 // Layout: types/MainLoop.h
+#include "mem_context.h"
 #include "types/MainLoop.h"
 #include "types/MemoryManager.h"
 #include <windows.h>
 #include <stdint.h>
 #include "global_names.h"  // global names
-extern "C" __declspec(thread) unsigned tls_memContext;
 extern "C" char vtbl_1417e16e8[];
 extern "C" char vtbl_1417e1408[];
 extern "C" char vtbl_1419063c0[];
@@ -109,8 +109,7 @@ long long MainLoop::SetupJobs() {
     SKD_FN(14060d740);
     long long jobHolder;  // src: GUESS (medium) (out-param holder for sub_14060ef30)
     long long result = 0;  // src: GUESS (medium) (return value, last dynamic job's old-object result)
-    unsigned oldTag = tls_memContext;  // src: GUESS (medium) (saved TLS tag, restored at end)
-    tls_memContext = 0x59;
+    AutoMemContext tag(MC_GAME_SYSTEM);
     BSThreadStagesManager_SetLocalStageIndex(1);
     CreateEventSet(BSTSingletonSDMBase_QInstancePtr_pinstanceS_2, 0, 0x1a);
     CreateEventSet(BSTSingletonSDMBase_QInstancePtr_pinstanceS_2, 1, 0xa);
@@ -358,6 +357,5 @@ long long MainLoop::SetupJobs() {
             result = operator_delete_sized(oldJob, 0x18);
         }
     }
-    tls_memContext = oldTag;
     return result;
 }

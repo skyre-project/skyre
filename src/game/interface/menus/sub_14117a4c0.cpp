@@ -1,5 +1,6 @@
 // name: CursorMenu::UpdateCursorFromStick  // src: GUESS (confidence: medium) (scales ButtonEvent value into cursor X/Y, clamps to bounds, posts mouse move; caller is CursorMenu::)
 // sub_14117a4c0: updates clamped cursor coordinates from stick delta and posts mouse event
+#include "mem_context.h"
 #include "types/ButtonEvent.h"
 #include <intrin.h>
 #include <stdint.h>
@@ -9,7 +10,6 @@
 extern "C" void UIMessageQueue_AddScaleformEvent(void* src, void* a2);  // 14116eca0
 extern "C" char* BSInputEventPool_AddMouseEvent(char* self, int a, int b, float c, float d, float e, int f);  // 141172c40
 
-extern "C" __declspec(thread) unsigned tls_memContext;
 extern "C" float DAT_143275608;
 extern "C" float DAT_141900e1c;
 extern "C" float DAT_1420d30f0;
@@ -18,16 +18,6 @@ extern "C" char* DAT_143210e30;
 
 namespace {
 
-struct TagScope {
-    unsigned old;
-    __forceinline TagScope(unsigned tag) : old(tls_memContext) {
-        tls_memContext = tag;
-    }
-    __forceinline ~TagScope() {
-        tls_memContext = old;
-    }
-};
-
 __forceinline float maxss(float a, float b) {
     return _mm_cvtss_f32(_mm_max_ss(_mm_set_ss(a), _mm_set_ss(b)));
 }
@@ -35,7 +25,7 @@ __forceinline float maxss(float a, float b) {
 }  // namespace
 
 extern "C" void sub_14117a4c0(float* cursor /* src: GUESS (medium) */, ButtonEvent* event /* src: GUESS (high) */) {
-    TagScope scope(0x46);  // src: GUESS (low) (RAII tag save/restore around the update)
+    AutoMemContext scope(MC_UI_SYSTEM);  // src: GUESS (low) (RAII tag save/restore around the update)
 
     float scale = appTimer_2 * kFloat_30p30303 * cursor[10] * cursor[7] * fGamepadCursorSpeed_Interface;  // src: GUESS (low)
     float dy = event->heldDownSecs;  // src: GUESS (low)

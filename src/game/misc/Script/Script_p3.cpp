@@ -279,7 +279,7 @@ void* Script::CloneLocals() {
 // entries {u32 a; u64 b @+8; u8 c @+0x10}) into a freshly allocated list; returns its head.
 void* Script::CreateLocalList() {
     SKD_FN(1403437a0);
-    TagScope scope(0x16);
+    AutoMemContext scope(MC_VM_OBJECT);
     Node_1403437a0* head = new Node_1403437a0();
     for (Node_1403437a0* src = (Node_1403437a0*)&this->variables; src;) {
         Item* s = src->item;
@@ -414,7 +414,7 @@ char Script::FindVariable(const char* varName /* name src: FO4_PDB */, int* auiI
 void Script::InitItem(Script* other) {
     SKD_FN(140344770);
     if (((this->formFlags >> 3) & 1) != 0 || !other) return;
-    TagScope scope(0x16);
+    AutoMemContext scope(MC_VM_OBJECT);
 
     if (*(unsigned long long*)&this->parentQuest != 0) {
         // drop the cached quest pointer if its handle no longer resolves to a matching object

@@ -19,7 +19,7 @@ bool BSFile::ChangeBufferSize(unsigned n /* src: GUESS (medium) (requested buffe
     if (cap < 0x2800) cap = 0x2800;  // minimum buffer size
     if (n > cap) n = cap;
     if (n == this->bufferAllocSize) return ok;  // already at requested size
-    TagScope ts(10);  // src: GUESS (low) (RAII allocation tag scope)
+    AutoMemContext ts(MC_FILE_BUFFER);  // src: GUESS (low) (RAII allocation tag scope)
     this->NiFile::seek(0, kInt32_0);
     this->Flush();
     BSFile_AllocateBuffer(this, n);

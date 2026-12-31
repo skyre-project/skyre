@@ -181,7 +181,7 @@ void BSAudioManager::ProcessSoundUpdates() {
     SKD_FN(140ccf5a0);
     Struct_140ccf5a0_selfRaw* selfRaw /* src: GUESS (medium) */ = (Struct_140ccf5a0_selfRaw*)this;
     BSAudioManager* const self = (BSAudioManager*)selfRaw;  // src: GUESS (high) the object the function works on
-    TagScope tag(0x2c);
+    AutoMemContext tag(MC_AUDIO_SOUND);
     KeyArr arr;
     Struct_140ccf5a0_it* it = 0;  // src: GUESS (medium) cursor over activeSounds nodes
     char* end = 0;  // src: GUESS (medium) end of activeSounds entries

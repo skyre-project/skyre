@@ -1,5 +1,6 @@
 // SubtitleManager: the methods of the class, one per function of the original (docs/code-layout.md).
 // Layout: types/SubtitleManager.h
+#include "mem_context.h"
 #include "types/SubtitleManager.h"
 #include "types/NiRefObject.h"
 #include "types/Struct_140378e80.h"
@@ -386,7 +387,7 @@ __int64 SubtitleManager::HideSubtitle(Actor* actor /* src: GUESS (medium) */) {
 unsigned int SubtitleManager::KillSubtitles() {
     SKD_FN(140984290);
     SubtitleManager* self /* src: GUESS (high) */ = this;
-    unsigned* tlsTagSlot = (unsigned*)(((char**)__readgsqword(0x58))[g_tls_index] + 0x768);  // src: GUESS (medium)
+    unsigned* tlsTagSlot = &tls_memContext;  // src: GUESS (medium)
     TagScope tag(tlsTagSlot);
     if (g_pUIMessageQueue) {
         InterfaceStrings* srcBase = g_pInterfaceStrings;  // src: GUESS (low)

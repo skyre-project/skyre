@@ -1,5 +1,6 @@
 // bhkTransformShape: the methods of the class, one per function of the original (docs/code-layout.md).
 // Layout: types/bhkTransformShape.h
+#include "mem_context.h"
 #include "module_tls.h"
 #include "types/hkReferencedObject.h"
 #include "types/hkMemoryRouter.h"
@@ -289,17 +290,11 @@ extern "C" __int64 bhkShape_SaveBinary(bhkShape* base /* src: GUESS (medium) */,
 extern "C" void** bhkShape_dtor_82e30(bhkShape* self) throw(...);  // 141082e30
 extern "C" char DAT_141a8dd58[];
 extern "C" int DAT_143338920;
-extern "C" __declspec(thread) unsigned tls_memContext;
 extern "C" char vtbl_141826ec8[];
 extern "C" char vtbl_141a8dd58[];
 extern "C" void SpinLock_Acquire(void);  // 141082bf0
 extern "C" void SpinLock_Release(void);  // 141082ca0
 namespace {
-struct TagScope {
-    unsigned old;
-    __forceinline TagScope(unsigned tag) : old(tls_memContext) { tls_memContext = tag; }
-    __forceinline ~TagScope() { tls_memContext = old; }
-};
 
 struct BhkTransformShape {
     void* vftable;
@@ -340,25 +335,12 @@ struct TagScope_1410b3c60 {
 };
 }
 typedef unsigned long long u64;
-namespace {
-// sets the thread's allocation tag for a scope and restores the previous one on exit
-struct TagScope_1410b3d70 {
-    unsigned int old;
-    explicit TagScope_1410b3d70(unsigned int tag) : old(tls_memContext) { tls_memContext = tag; }
-    ~TagScope_1410b3d70() { tls_memContext = old; }
-};
-}
 extern "C" unsigned int DAT_14325a844;
 namespace {
 struct RefObj {
     void* vftable;
 };
 
-struct TagScope_1410b3e20 {
-    unsigned old;
-    __forceinline TagScope_1410b3e20(unsigned tag) : old(tls_memContext) { tls_memContext = tag; }
-    __forceinline ~TagScope_1410b3e20() { tls_memContext = old; }
-};
 }
 extern "C" void hkReferencedObject_RemoveReference(RefObj* obj);  // 140aa2770
 extern "C" char* hkpTransformShape_ctor(char* self, void* shape, void* transform);  // 140b46670
@@ -600,7 +582,7 @@ void** bhkTransformShape::Destruct() {
 // sub_1410b3b60: creates a bhkTransformShape and registers/initializes it via a1->vfunc_190
 void* bhkTransformShape::Create(void* initArg /* src: GUESS (low) */) {
     SKD_FN(1410b3b60);
-    TagScope scope(0x35);
+    AutoMemContext scope(MC_HAVOK_SHAPE);
     BhkTransformShape* shape = new BhkTransformShape();  // src: GUESS (medium)
     SpinLock_Acquire();
     // vtbl slot 0x32 registers the new shape with the this
@@ -650,7 +632,7 @@ long long bhkTransformShape::GetOrCreateSerializable(bool* outWasNull /* src: GU
 void bhkTransformShape::ReleaseSerializable(char release /* src: GUESS (medium) */) {
     SKD_FN(1410b3d70);
     // scope a per-thread tag around the release
-    TagScope_1410b3d70 tag(0x35);
+    AutoMemContext tag(MC_HAVOK_SHAPE);
     if (release) {
         bhkSerializable* block = this->serializable;  // src: GUESS (medium)
         if (block) {
@@ -665,7 +647,7 @@ void bhkTransformShape::ReleaseSerializable(char release /* src: GUESS (medium) 
 // sub_1410b3e20: builds a Havok transform shape from a2's transposed 4x4 matrix and attaches it to a1
 void bhkTransformShape::Init_1410b3e20(char* transform /* src: GUESS (medium) (matrix source read at +0x10..+0x4c) */) {
     SKD_FN(1410b3e20);
-    TagScope_1410b3e20 scope(0x35);  // src: GUESS (medium) (allocation tag scope)
+    AutoMemContext scope(MC_HAVOK_SHAPE);  // src: GUESS (medium) (allocation tag scope)
 
     hkMemoryRouter* tlsVal = (hkMemoryRouter*)TlsGetValue(hkMemoryRouter_s_memoryRouter);  // src: GUESS (medium) (TLS allocator block)
     hkMemoryAllocator* allocObj = tlsVal->heap;  // src: GUESS (medium) (allocator object from TLS block)
@@ -772,8 +754,7 @@ void bhkTransformShape::UpdateReferencedObjectRef(bool acquire /* src: GUESS (me
         }
     } else {
         // Tag slot guards the release path; restored when the scope ends.
-        ModuleTlsBlock* tb = (ModuleTlsBlock*)*((char**)__readgsqword(0x58) + g_tls_index);  // src: GUESS (low)
-        TagScope_1410b4160 g((unsigned*)&tb->memContext, 0x35);  // src: GUESS (medium)
+        TagScope_1410b4160 g((unsigned*)&tls_memContext, 0x35);  // src: GUESS (medium)
         char* refObj = (char*)this->referencedObject;  // src: GUESS (medium)
         if (refObj) {
             char* refData = (char*)((hkpTransformShape*)refObj)->childShape.childShape;  // src: GUESS (low)

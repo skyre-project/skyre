@@ -1,6 +1,8 @@
 // NiTransformData: the methods of the class, one per function of the original (docs/code-layout.md).
 // Layout: types/NiTransformData.h
 // Part 2: methods whose helper headers / declarations cannot share a translation unit with NiTransformData.cpp.
+#include "mem_context.h"
+#include "mem_context.h"
 #include "types/NiRefObject.h"
 #include <intrin.h>
 #include "types/NiTransformData.h"
@@ -81,28 +83,10 @@ extern "C" int DAT_14369a278;
 struct MemoryManager;
 extern "C" NiObject* NiObject_ctor(NiObject* self);
 // 140edcbc0: src: GUESS (low)
-namespace {
-struct TagGuard {
-    int* slot;  // src: GUESS (medium)
-    int old;  // src: GUESS (medium)
-    TagGuard(int* s, int nv) : slot(s), old(*s) { *s = nv; }  // src: GUESS (medium)
-    ~TagGuard() { *slot = old; }
-};
-}
 extern "C" long long NiAnimationKey_GuaranteeKeyAtStartAndEnd(long long, int, void*, void*, float, float);
 struct NiObject;
 extern "C" char vtbl_141a560e8[];
-extern "C" __declspec(thread) unsigned tls_memContext;
 namespace {
-// Scopes the thread-local allocation tag to 0x3f for the duration of the factory call.
-struct TagScope {
-    unsigned old;
-    TagScope(unsigned v) {
-        old = tls_memContext;
-        tls_memContext = v;
-    }
-    ~TagScope() { tls_memContext = old; }
-};
 // Raw 0x40-byte block; field offsets follow the NiTransformData layout (vtbl at 00, key arrays at 18-38).
 struct Obj {
     char d[0x40];
@@ -286,10 +270,7 @@ void NiTransformData::GetSequenceData(float hi /* src: GUESS (medium) upper key 
 // static
 NiObject* NiTransformData::CreateObject() {
     SKD_FN(140f70b30);
-    unsigned long long tls = __readgsqword(0x58);  // src: GUESS (medium)
-    unsigned idx = g_tls_index;  // src: GUESS (medium)
-    int* tagSlot = (int*)(*(char**)(tls + (unsigned long long)idx * 8) + 0x768);  // src: GUESS (medium)
-    TagGuard guard(tagSlot, 0x3f);  // src: GUESS (medium)
+    AutoMemContext guard(MC_GB_ANIMATION);  // src: GUESS (medium)
     NiTransformData* result;  // src: GUESS (medium)
     NiTransformData* mem = (NiTransformData*)MemoryManager::Instance().Allocate(0x40, 0, false);  // src: GUESS (medium)
     result = mem;
@@ -368,7 +349,7 @@ __int64 NiTransformData::CleanRotAnim(NiObject* object /* src: GUESS (medium) */
 // static
 void* NiTransformData::Create() {
     SKD_FN(140f71310);
-    TagScope g(0x3f);
+    AutoMemContext g(MC_GB_ANIMATION);
     return new Obj;
 }
 

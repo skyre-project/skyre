@@ -1,5 +1,6 @@
 // TESLevItem: the methods of the class, one per function of the original (docs/code-layout.md).
 // Layout: types/TESLevItem.h
+#include "mem_context.h"
 #include "types/MemoryManager.h"
 #include "types/TESLevItem.h"
 #include "types/TESBoundObject.h"
@@ -42,18 +43,7 @@ extern "C" void LEVELED_OBJECT_ctor(char* self);  // 1401ea700
 extern "C" unsigned long long* MemoryManager_AutoScrapBuffer_ctor(unsigned long long* out, unsigned long long size, unsigned long long align);  // 140cddf40
 extern "C" void MemoryManager_AutoScrapBuffer_dtor(unsigned long long* pp);  // 140cddfd0
 extern "C" char* DAT_1431a5488;
-extern "C" __declspec(thread) unsigned tls_memContext;
 namespace {
-
-struct TagScope {
-    unsigned old;
-    __forceinline TagScope(unsigned tag) : old(tls_memContext) {
-        tls_memContext = tag;
-    }
-    __forceinline ~TagScope() {
-        tls_memContext = old;
-    }
-};
 
 struct ScrapBuf {
     unsigned long long ptr;
@@ -153,7 +143,7 @@ bool TESLevItem::Load(TESFile* mod /* src: GUESS (high) */) {
             }
             if (tag != 0x44454F43) {
                 if (tag == 0x44494445) {
-                    TagScope ts(0x65);
+                    AutoMemContext ts(MC_GAME_FORMS);
                     ScrapBuf buf(mod->actualChunkSize, 8);
                     Opaque_140271c30_p* p = (Opaque_140271c30_p*)buf.ptr;  // src: GUESS (medium) (editor ID buffer)
                     mod->ReadData(p, 0x200);
@@ -185,7 +175,7 @@ bool TESLevItem::Load(TESFile* mod /* src: GUESS (high) */) {
         int subtag = mod->GetCurrentSubRecordType();  // src: GUESS (medium) (nested subrecord type FourCC)
         if (subtag == 0x44454F43) {
             if (TESLevItem_Load_plastload != nullptr) {
-                TagScope ts(0x65);
+                AutoMemContext ts(MC_GAME_FORMS);
                 ContainerExtra* extra = new ContainerExtra();  // src: GUESS (medium) (container extra data)
                 ContainerItemExtra_Load((char*)extra, mod);
                 ((Struct_140271c30_DAT_1431a5488*)TESLevItem_Load_plastload)->itemExtra = extra;

@@ -1,5 +1,7 @@
 // NiTriStripsData: the methods of the class, one per function of the original (docs/code-layout.md).
 // Layout: types/NiTriStripsData.h
+#include "mem_context.h"
+#include "mem_context.h"
 #include "types/NiBinaryStream.h"
 #include "types/NiStream.h"
 #include "types/NiTriBasedGeomData.h"
@@ -61,18 +63,6 @@ extern "C" unsigned int* DAT_14331d980;
 extern "C" unsigned DAT_14369a278;
 struct MemoryManager;
 // 140cde250
-namespace {
-struct TagScope {
-    int* p;
-    int old;
-    TagScope() {
-        p = (int*)(*(char**)((char*)__readgsqword(0x58) + (unsigned long long)g_tls_index * 8) + 0x768);
-        old = *p;
-        *p = 0x3D;
-    }
-    ~TagScope() { *p = old; }
-};
-}
 // 140cde250
 namespace {
 struct TagScope_140f191c0 {
@@ -535,7 +525,7 @@ unsigned long long NiTriStripsData::RecalcVertexNormals() {
 // static
 NiTriStripsData* NiTriStripsData::CreateObject() {
     SKD_FN(140f18900);
-    TagScope tag;
+    AutoMemContext tag(MC_GB_SYSTEM);
     NiTriStripsData* obj = (NiTriStripsData*)MemoryManager::Instance().Allocate(0x88, 0, 0);  // src: GUESS (medium)
     if (obj) {
         obj->Construct_140f1f020();  // src: GUESS (low)

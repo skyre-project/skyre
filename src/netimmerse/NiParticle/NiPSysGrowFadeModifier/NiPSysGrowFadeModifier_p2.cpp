@@ -1,7 +1,7 @@
 // NiPSysGrowFadeModifier: the methods of the class, one per function of the original (docs/code-layout.md).
 // Layout: types/NiPSysGrowFadeModifier.h
 // Part 2: methods whose helper headers / declarations cannot share a translation unit with NiPSysGrowFadeModifier.cpp.
-#include "tls_block.h"  // ModuleTlsBlock: typing view of the module TLS block
+#include "mem_context.h"
 #include "types/MemoryManager.h"
 #include "types/NiPSysModifier.h"
 #include <intrin.h>
@@ -27,9 +27,7 @@ struct TlsTagGuard {
 // static
 NiPSysGrowFadeModifier* NiPSysGrowFadeModifier::Create() {
     SKD_FN(140fb1ad0);
-    unsigned tlsIndex = g_tls_index;  // src: GUESS (medium)
-    ModuleTlsBlock* tlsBlock = (ModuleTlsBlock*)((char**)__readgsqword(0x58))[tlsIndex];  // src: GUESS (medium)
-    TlsTagGuard tagGuard((unsigned*)&tlsBlock->memContext);  // src: GUESS (medium)
+    TlsTagGuard tagGuard((unsigned*)&tls_memContext);  // src: GUESS (medium)
     NiPSysGrowFadeModifier* obj = (NiPSysGrowFadeModifier*)MemoryManager::Instance().Allocate(0x48, 0, false);  // src: GUESS (medium)
     if (obj) {
         obj->Construct_140fa12b0();  // src: GUESS (low)

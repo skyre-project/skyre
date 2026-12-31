@@ -1,5 +1,6 @@
 // AnimationFileManagerSingleton: the methods of the class, one per function of the original (docs/code-layout.md).
 // Layout: types/AnimationFileManagerSingleton.h
+#include "mem_context.h"
 #include "types/IAnimationSetCallbackFunctor.h"
 #include "types/AnimationFileManagerSingleton.h"
 #include "types/ProcessCallbackAdapter.h"
@@ -32,7 +33,6 @@ struct Struct_140be7a70_entry {
 };
 static_assert(sizeof(Struct_140be7a70_entry) == 0x10, "Struct_140be7a70_entry layout");
 }
-extern "C" __declspec(thread) unsigned tls_memContext;
 extern "C" long long* BSTArray_T_ctor(void* self, void* src);  // 140bea660
 extern "C" long long BSTArray_CtorWithCapacity(void* self, unsigned int n);  // 140bead90
 extern "C" bool BSAnimationSetRequest_DemandSet(void* self);  // 140bea050
@@ -41,18 +41,6 @@ extern "C" void BSTArrayHeapAllocator_Deallocate(void* holder);  // 140ce0ed0
 extern "C" void BSTArrayBase_dtor_e0ca0(void* self);  // 140ce0ca0
 extern "C" void BSTArrayHeapAllocator_dtor(void* self);  // 140ce0f30
 namespace {
-struct TagScope {
-    unsigned* ptr;
-    unsigned old;
-    __forceinline TagScope(unsigned tag) {
-        ptr = &tls_memContext;
-        old = *ptr;
-        *ptr = tag;
-    }
-    __forceinline ~TagScope() {
-        *ptr = old;
-    }
-};
 
 struct HolderBase {
     void* ptr;
@@ -135,21 +123,13 @@ struct ScopedLock {
         }
     }
 };
-struct TagScope_140be7a70 {
-    unsigned old;  // src: GUESS (medium)
-    TagScope_140be7a70(unsigned t) {
-        old = tls_memContext;
-        tls_memContext = t;
-    }  // src: GUESS (medium)
-    ~TagScope_140be7a70() { tls_memContext = old; }
-};
 }
 
 // sub_140be77e0  name: ExecuteTaskBuffer  // src: GUESS (confidence: low) (checks buffer count at +0x18, runs sub_140bea050 on a context, then invokes the completion callback )
 // Execute task buffer operation and invoke completion callback
 bool AnimationFileManagerSingleton::sub_140be77e0(unsigned int kind /* src: GUESS (low) */, long long taskBuf /* src: GUESS (medium) */, ProcessCallbackAdapter* userData /* src: GUESS (medium) */) {
     SKD_FN(140be77e0);
-    TagScope tag(0x3A);  // src: GUESS (low)
+    AutoMemContext tag(MC_HAVOK_BEHAVIOR);  // src: GUESS (low)
     bool res = false;  // src: GUESS (medium)
     if (((Struct_140be77e0_taskBuf*)taskBuf)->count > 0) {
         Context ctx(taskBuf, kind, (void*)userData);
@@ -172,7 +152,7 @@ bool AnimationFileManagerSingleton::sub_140be77e0(unsigned int kind /* src: GUES
 // sub_140be7a70 -- under tag 0x3a and the lock at +0xc, notify each (id,ptr) entry that has a pointer
 void AnimationFileManagerSingleton::DemandAllRequests() {
     SKD_FN(140be7a70);
-    TagScope_140be7a70 tagScope(0x3a);  // src: GUESS (medium)
+    AutoMemContext tagScope(MC_HAVOK_BEHAVIOR);  // src: GUESS (medium)
     ScopedLock lockGuard(&this->lockA);  // src: GUESS (medium)
     unsigned count = this->requestQueue.size;  // src: GUESS (high)
     if (count) {

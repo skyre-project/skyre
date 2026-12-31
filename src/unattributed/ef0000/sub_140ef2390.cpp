@@ -28,6 +28,6 @@ struct BSTriShapeObj {
 }
 
 extern "C" void* sub_140ef2390() {
-    TagScope tag(0x3d);
+    AutoMemContext tag(MC_GB_SYSTEM);
     return new BSTriShapeObj();
 }

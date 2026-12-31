@@ -1,5 +1,6 @@
 // BSTreeManager: the methods of the class, one per function of the original (docs/code-layout.md).
 // Layout: types/BSTreeManager.h
+#include "mem_context.h"
 #include "types/BSTreeManager.h"
 #include <intrin.h>
 #include "bs_spin_lock.h"
@@ -273,7 +274,6 @@ struct Struct_14043f2b0_v27 {
 };
 static_assert(sizeof(Struct_14043f2b0_v27) == 0x130, "Struct_14043f2b0_v27 layout");
 }
-extern "C" __declspec(thread) unsigned tls_memContext;
 namespace {
 struct IAllocatorFunctor {
     void* vftable;
@@ -299,15 +299,6 @@ extern "C" BSMultiBoundNode* BSTreeNode_GetMultiBoundNode(void* node);  // 1414e
 extern "C" void QuickSortObjectsByFloatKey(void* arr, void* cmp, unsigned int left, unsigned int right);  // 140440c80
 // 140440c80
 namespace {
-struct TagScope {
-    unsigned old;
-    __forceinline TagScope(unsigned tag) : old(tls_memContext) {
-        tls_memContext = tag;
-    }
-    __forceinline ~TagScope() {
-        tls_memContext = old;
-    }
-};
 
 struct ProcGuard {
     Proc proc;
@@ -818,7 +809,7 @@ void BSTreeManager::Update(NiCullingProcess* process /* src: GUESS (low) */, cha
 void BSTreeManager::UpdateTreeVisibility(BSCullingProcess* cullProc /* src: GUESS (medium) */) {
     SKD_FN(14043f2b0);
     Struct_14043e460* lodState /* src: GUESS (low) */ = (Struct_14043e460*)this;
-    TagScope tagScope(0x25);
+    AutoMemContext tagScope(MC_RENDER_TREES);
     NiCamera* camera = cullProc->camera;
 
     ProcGuard pg;

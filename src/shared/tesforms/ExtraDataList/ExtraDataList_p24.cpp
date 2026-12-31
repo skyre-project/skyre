@@ -94,7 +94,7 @@ struct E_140171a30 {
 // null removes, existing is updated in place, otherwise a new one is added.
 void ExtraDataList::SetMusicType(long long val /* src: GUESS (medium) new E7 payload */) {
     SKD_FN(14016f570);
-    TagScope tag(0x61);  // src: GUESS (medium) scoped tag for the extra-list edit
+    AutoMemContext tag(MC_GAME_EXTRADATA);  // src: GUESS (medium) scoped tag for the extra-list edit
     ListLock lk((char*)&this->_lock);  // src: GUESS (medium) list lock guard
     ExtraPersistentCell* extra = (ExtraPersistentCell*)BaseExtraList_GetExtraByType(this, 7);  // src: GUESS (medium) existing type-7 extra, or null
     if (val == 0) {
@@ -112,7 +112,7 @@ void ExtraDataList::SetMusicType(long long val /* src: GUESS (medium) new E7 pay
 // null removes, existing is updated in place, otherwise a new one is added.
 void ExtraDataList::SetAcousticSpace(long long val /* src: GUESS (medium) */) {
     SKD_FN(14016f6c0);
-    TagScope tag(0x61);  // src: GUESS (low) (tag 0x61 scope)
+    AutoMemContext tag(MC_GAME_EXTRADATA);  // src: GUESS (low) (tag 0x61 scope)
     ListLock lk((char*)&this->_lock);  // src: GUESS (medium) (list lock)
     ExtraPersistentCell* extra = (ExtraPersistentCell*)BaseExtraList_GetExtraByType(this, 0x7d);  // src: GUESS (medium) (lookup of extra type 0x7d)
     if (val == 0) {
@@ -132,7 +132,7 @@ void ExtraDataList::SetAcousticSpace(long long val /* src: GUESS (medium) */) {
 // null removes, existing is updated in place, otherwise a new one is added.
 void ExtraDataList::SetSkyRegion(long long value /* src: GUESS (medium) */) {
     SKD_FN(14016f810);
-    TagScope tag(0x61);
+    AutoMemContext tag(MC_GAME_EXTRADATA);
     ListLock lock((char*)&this->_lock);  // list lock lives at +0x18 (src: GUESS (low))
     ExtraPersistentCell* extra = (ExtraPersistentCell*)BaseExtraList_GetExtraByType(this, 8);  // find existing type-8 extra  // src: GUESS (medium)
     if (value == 0) {
@@ -150,7 +150,7 @@ void ExtraDataList::SetSkyRegion(long long value /* src: GUESS (medium) */) {
 // null removes, existing is updated in place, otherwise a new one is added.
 void ExtraDataList::SetImageSpace(long long value /* src: GUESS (medium) */) {
     SKD_FN(14016f960);
-    TagScope tag(0x61);  // src: GUESS (medium) (scoped tag 0x61 around the update)
+    AutoMemContext tag(MC_GAME_EXTRADATA);  // src: GUESS (medium) (scoped tag 0x61 around the update)
     ListLock lk((char*)&this->_lock);  // src: GUESS (medium) (list lock at +0x18)
     ExtraPersistentCell* existing = (ExtraPersistentCell*)BaseExtraList_GetExtraByType(this, 0x56);  // src: GUESS (medium) (lookup of type 0x56 extra)
     if (value == 0) {
@@ -168,7 +168,7 @@ void ExtraDataList::SetImageSpace(long long value /* src: GUESS (medium) */) {
 // Re-setting an existing one logs a warning and runs the clear helper first.
 void ExtraDataList::SetSavedAnimation(long long* arBuffer /* name src: FO4_PDB */) {
     SKD_FN(14016fd60);
-    TagScope tag(0x61);
+    AutoMemContext tag(MC_GAME_EXTRADATA);
     ListLock lk((char*)&this->_lock);
     if (*arBuffer == 0) {
         // zero value means "no saved animation": remove the 0x41 extra
@@ -190,7 +190,7 @@ void ExtraDataList::SetSavedAnimation(long long* arBuffer /* name src: FO4_PDB *
 // sub_140171a30 -- add/remove the flag extra (type 0x7c, no payload) according to `on`, under tag 0x61 + list lock.
 void ExtraDataList::SetIgnoredBySandbox(bool on /* src: GUESS (high) */) {
     SKD_FN(140171a30);
-    TagScope tag(0x61);  // src: GUESS (low) -- tag id used for the scope
+    AutoMemContext tag(MC_GAME_EXTRADATA);  // src: GUESS (low) -- tag id used for the scope
     ListLock lk((char*)&this->_lock);  // src: GUESS (low) -- list lock guard
     ExtraPersistentCell* flagExtra = (ExtraPersistentCell*)BaseExtraList_GetExtraByType(this, 0x7c);  // src: GUESS (medium) -- existing flag extra, lookup of type 0x7c
     if (flagExtra == 0) {

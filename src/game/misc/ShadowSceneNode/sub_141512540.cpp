@@ -12,6 +12,7 @@
 //     bound centre via vslot 0x1f8, sub_1415100b0 for each hit; otherwise every light tested through vslot
 //     0x208), then each light in the set is cross-linked with geom (geom+0xd8/+0xf0/+0x108 arrays,
 //     light+0x180, the light's portal/room nodes at +0x138), and the shadow lights are added.
+#include "mem_context.h"
 #include "types/_nested.h"
 #include "types/NiAVObject.h"
 #include "types/BSMultiBoundNode.h"
@@ -100,7 +101,6 @@ struct Struct_141512540_cam {
 static_assert(sizeof(Struct_141512540_cam) == 0x168, "Struct_141512540_cam layout");
 }
 
-extern "C" __declspec(thread) unsigned tls_memContext;
 
 extern "C" ShadowSceneNode* DAT_1420d68b0;  // class: ShadowSceneNode (te: heap scan)
 extern "C" char DAT_1436991b8[];  // compared with vslot 0 of the light-list object
@@ -210,8 +210,7 @@ extern "C" void sub_141512540(char* scene, BSLight* geom, Struct_140222820* outL
     NiCamera* cam;
     if (!list) {
         // first use: create the light-list object and its light set and camera
-        const unsigned savedTag = tls_memContext;
-        tls_memContext = 0x20;
+        AutoMemContext tag(MC_RENDER_ACCUMULATOR);
         void* p = MemoryManager::Instance().Allocate(0x30230, 0, false);
         list = p ? BSParabolicCullingProcess_ctor(p, nullptr) : nullptr;
         p = MemoryManager::Instance().Allocate(0x140, 0, false);
@@ -225,7 +224,6 @@ extern "C" void sub_141512540(char* scene, BSLight* geom, Struct_140222820* outL
         sub_141586c90(list, (char*)cam, ((NiLight*)geom->light)->radius.x, 1);
         *(char**)&list->portalGraphEntry = set;
         geom->cullingProcess = list;
-        tls_memContext = savedTag;
     } else {
         cam = list->camera;
         Struct_141512540_w* w = (Struct_141512540_w*)*(char**)&geom->light;

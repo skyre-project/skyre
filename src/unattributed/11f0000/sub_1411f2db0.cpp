@@ -1,3 +1,4 @@
+#include "mem_context.h"
 // name: BSTMessageQueueOwner::Destroy  // src: GUESS (confidence: medium) (frees 0x10e0-byte object holding BSTMessageQueue members, resets vtables, clears TLS alloc tag)
 // sub_1411f2db0 -- owner-pointer deleter for a 0x10e0-byte BSTMessageQueue<NiPointer<NiAVObject>>-holding object,
 // run under allocation tag 0x4e (TLS +0x768 saved/set/restored; no EH frame in retail). When *holder is set:
@@ -38,7 +39,6 @@ struct Struct_1411f2db0_holder {
 };
 static_assert(sizeof(Struct_1411f2db0_holder) == 0x8, "Struct_1411f2db0_holder layout");
 }
-extern "C" __declspec(thread) unsigned tls_memContext;
 extern "C" char vtbl_141ac1130[];
 extern "C" void ReleaseRefCountedArrayEntries_f7590(void* p);  // 1411f7590
 extern "C" void ClearRefEntryArray(void* p);  // 1411f7740
@@ -46,9 +46,7 @@ extern "C" void BSTArray_dtor_f7630(void* p);  // 1411f7630
 extern "C" void operator_delete_sized(void* p, unsigned long long size);  // 1415a743c
 
 extern "C" void sub_1411f2db0(Struct_1411f2db0_holder* holder /* src: GUESS (high) (pointer slot holding the owner) */) {
-    unsigned* tlsTag = &tls_memContext;  // src: GUESS (high) (TLS allocation tag slot)
-    unsigned savedTag = *tlsTag;  // src: GUESS (high) (value restored on exit)
-    *tlsTag = 0x4e;
+    AutoMemContext tag(MC_NM_PATH);
     Struct_1411f2db0_owner_2* owner = (Struct_1411f2db0_owner_2*)holder->owner;  // src: GUESS (medium) (object being destroyed)
     if (owner) {
         ReleaseRefCountedArrayEntries_f7590(((Struct_1411f2db0_owner_3*)owner)->refCountedEntries);
@@ -58,5 +56,4 @@ extern "C" void sub_1411f2db0(Struct_1411f2db0_holder* holder /* src: GUESS (hig
         BSTArray_dtor_f7630(((Struct_1411f2db0_owner_3*)owner)->taskArray);
         operator_delete_sized(owner, 0x10e0);
     }
-    *tlsTag = savedTag;
 }

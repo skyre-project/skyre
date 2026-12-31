@@ -1,5 +1,6 @@
 // name: `anonymous namespace'::bhkTiltPreventAction::CreateCinfo  // src: LE_MAP (by vtable slot, confidence: medium: slot 0x2f of bhkSerializable; the LE vtable of the class has another number of slots; between two known ones equally many are open, and this is the function there)
 // sub_1403f9a30: lazily allocates a 16-byte node into a1+0x18 under a TLS tag scope; returns it and sets *a2 = (node was null).
+#include "mem_context.h"
 #include "types/bhkSerializable.h"
 #include "types/MemoryManager.h"
 #include "types/_A0x57720bd5__bhkTiltPreventAction.h"
@@ -16,16 +17,8 @@ struct Struct_1403f9a30_node {
 };
 static_assert(sizeof(Struct_1403f9a30_node) == 0x10, "Struct_1403f9a30_node layout");
 }
-extern "C" __declspec(thread) unsigned tls_memContext;
-namespace {
-struct TagScope {
-    unsigned old;
-    TagScope() : old(tls_memContext) { tls_memContext = 0x33; }
-    ~TagScope() { tls_memContext = old; }
-};
-}
 extern "C" void* sub_1403f9a30(_A0x57720bd5__bhkTiltPreventAction* self /* src: GUESS (medium) */, bool* wasNull /* src: GUESS (high) */) {
-    TagScope tg;  // src: GUESS (low) (scoped TLS tag guard)
+    AutoMemContext tg(MC_HAVOK_RIGIDBODY);  // src: GUESS (low) (scoped TLS tag guard)
     Struct_1403f9a30_node* node;  // src: GUESS (medium) (result node, cached or new)
     bhkSerializable* cur = self->serializable;  // src: GUESS (medium) (cached node slot)
     *wasNull = (cur == 0);

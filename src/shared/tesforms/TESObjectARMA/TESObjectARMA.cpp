@@ -1,5 +1,6 @@
 // TESObjectARMA: the methods of the class, one per function of the original (docs/code-layout.md).
 // Layout: types/TESObjectARMA.h
+#include "mem_context.h"
 #include "types/BaseFormComponent.h"
 #include "types/TESModel.h"
 #include <stdint.h>
@@ -34,9 +35,6 @@ struct Struct_14027cad0_this {
     unsigned char __vftable_BGSBipedObjectForm_[0x8];           // 30  src: SHAPE (embedded object: address only)
 };
 static_assert(sizeof(Struct_14027cad0_this) == 0x38, "Struct_14027cad0_this layout");
-}
-
-namespace {
 }
 
 // Opaque_14027c210_editorId: an object the code only passes on; src: SHAPE (class not known)
@@ -181,7 +179,6 @@ struct IAllocatorFunctor {
     void* alloc;
 };
 }
-extern "C" __declspec(thread) unsigned tls_memContext;
 extern "C" char vtbl_1417e1408[];
 extern "C" char vtbl_1417e16e8[];
 extern "C" void TESForm_LoadData(char* form, TESFile* rec, char* dst, unsigned short dstMax);  // 1401e37d0
@@ -193,15 +190,6 @@ extern "C" unsigned long long* MemoryManager_AutoScrapBuffer_ctor(unsigned long 
 extern "C" void MemoryManager_AutoScrapBuffer_dtor(unsigned long long* pp);  // 140cddfd0
 extern "C" unsigned BSTArrayBase_AddUninitialized(unsigned* size, IAllocatorFunctor* alloc, unsigned cap, unsigned arg);  // 140ce0a20
 namespace {
-struct TagScope {
-    unsigned old;
-    __forceinline TagScope(unsigned tag) : old(tls_memContext) {
-        tls_memContext = tag;
-    }
-    __forceinline ~TagScope() {
-        tls_memContext = old;
-    }
-};
 
 struct ScrapBuf {
     unsigned long long ptr;
@@ -341,7 +329,7 @@ bool TESObjectARMA::Load(TESFile* mod /* src: GUESS (medium) */) {
 
         case 0x44494445:  // EDID
         {
-            TagScope ts(0x65);  // src: GUESS (low) (alloc tag scope for editor ID)
+            AutoMemContext ts(MC_GAME_FORMS);  // src: GUESS (low) (alloc tag scope for editor ID)
             ScrapBuf sb(mod->actualChunkSize, 8);  // src: GUESS (medium) (scratch buffer for editor ID)
             Opaque_14027c210_editorId* editorId = (Opaque_14027c210_editorId*)sb.ptr;  // src: GUESS (medium) (editor ID string buffer)
             mod->ReadData(editorId, 0x200);

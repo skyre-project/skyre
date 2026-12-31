@@ -1,5 +1,6 @@
 // name: BSScript::Internal::VirtualMachine::SaveArrayTableEntry  // src: GUESS (confidence: medium) (Error string names "array table entry ... to save game"; writes type byte, entry count, and string t)
 // sub_1414c8240: writes a Papyrus array table entry to the save game stream
+#include "mem_context.h"
 #include <stdint.h>
 
 namespace {
@@ -52,7 +53,6 @@ extern "C" void* BSFixedString_assign_b11e0(void* self, void* other);  // 140eb1
 extern "C" int BSStorage_Write_unsigned_int64(void* self, unsigned long long value);  // 141491d90
 extern "C" bool BSScript_Internal_WritableStringTable_WriteStringCI(void* self, void* a2, void* source);  // 1414ab680
 
-extern "C" __declspec(thread) unsigned tls_memContext;
 
 namespace {
 
@@ -63,19 +63,6 @@ struct FixedStrGuard {
     }
     __forceinline ~FixedStrGuard() {
         BSFixedString_Release(&p);
-    }
-};
-
-struct TagScope {
-    unsigned* ptr;
-    unsigned old;
-    __forceinline TagScope(unsigned tag) {
-        ptr = &tls_memContext;
-        old = *ptr;
-        *ptr = tag;
-    }
-    __forceinline ~TagScope() {
-        *ptr = old;
     }
 };
 
@@ -164,7 +151,7 @@ extern "C" unsigned sub_1414c8240(Struct_1414c8240_writer* writer /* src: GUESS 
     writer->writeOk = writeOk;
 
     if (!writeOk) {
-        TagScope tagScope(0x14);  // src: GUESS (medium)
+        AutoMemContext tagScope(MC_VM_SYSTEM);  // src: GUESS (medium)
         char logBuf[1064];  // src: GUESS (medium)
         crt_sprintf_s_18990(logBuf, 0x400, "Failed to write array table entry for array 0x%X to save game", arrayId);
         Struct_1414c8240_arrayRef* logSink = (Struct_1414c8240_arrayRef*)writer->logSink;  // src: GUESS (medium)

@@ -1,5 +1,6 @@
 // AddRagdollHandler: the methods of the class, one per function of the original (docs/code-layout.md).
 // Layout: types/AddRagdollHandler.h
+#include "mem_context.h"
 #include "types/IAnimationGraphManagerHolder.h"
 #include "polymorphic_object.h"
 #include "types/TESObjectREFR.h"
@@ -52,7 +53,6 @@ extern "C" void TaskQueueInterface_QueueAddRagdollToWorld(char* self, char* ref)
 extern "C" void* Actor_GetCharController(char* a);  // 140675310
 extern "C" bool TaskQueueInterface_ShouldUseTaskQueue();  // 1406e49e0
 extern "C" char* DAT_143242650;
-extern "C" __declspec(thread) unsigned tls_memContext;
 namespace {
 
 struct RefTarget {
@@ -67,19 +67,6 @@ struct RefGuard {
         if (p && _InterlockedExchangeAdd(&p->refCount, -1) == 1) {
             ((PolymorphicObject*)p)->DeletingDtor(1);
         }
-    }
-};
-
-struct TagScope {
-    unsigned* slot;
-    unsigned old;
-    __forceinline TagScope(unsigned tag) {
-        slot = &tls_memContext;
-        old = *slot;
-        *slot = tag;
-    }
-    __forceinline ~TagScope() {
-        *slot = old;
     }
 };
 
@@ -137,7 +124,7 @@ char AddRagdollHandler::executeHandler(void** refr /* src: GUESS (medium) */) {
             IAnimationGraphManagerHolder* lockField /* src: GUESS (medium) */ = (IAnimationGraphManagerHolder*)((Struct_1407ce470_refr*)refr)->graphHolder;  // src: GUESS (confidence: medium) (read off the code: vcall IAnimationGraphManagerHolder)
             if (lockField->GetAnimationGraphManagerImpl(&graphGuard.p)) {
                 Struct_1407ce470_b* b = (Struct_1407ce470_b*)graphGuard.p;
-                TagScope ts(0x3A);
+                AutoMemContext ts(MC_HAVOK_BEHAVIOR);
                 SpinLockGuard lg((volatile unsigned long*)((Struct_1407ce470_b_2*)b)->lock);
                 int res = 1;
                 for (unsigned int i = 0; i < b->graphCount; ++i) {
@@ -159,7 +146,7 @@ char AddRagdollHandler::executeHandler(void** refr /* src: GUESS (medium) */) {
                 IAnimationGraphManagerHolder* lockField /* src: GUESS (medium) */ = (IAnimationGraphManagerHolder*)((Struct_1407ce470_refr*)refr)->graphHolder;
                 if (lockField->GetAnimationGraphManagerImpl(&directGraphGuard.p)) {
                     Struct_1407ce470_b* b = (Struct_1407ce470_b*)directGraphGuard.p;
-                    TagScope ts(0x3A);
+                    AutoMemContext ts(MC_HAVOK_BEHAVIOR);
                     SpinLockGuard lg((volatile unsigned long*)((Struct_1407ce470_b_2*)b)->lock);
                     int res = 1;
                     for (unsigned int j = 0; j < b->graphCount; ++j) {

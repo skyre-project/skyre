@@ -1,5 +1,6 @@
 // NiPSysGravityFieldModifier: the methods of the class, one per function of the original (docs/code-layout.md).
 // Layout: types/NiPSysGravityFieldModifier.h
+#include "mem_context.h"
 #include "types/NiCloningProcess.h"
 #include "types/MemoryManager.h"
 #include "types/NiPSysGravityFieldModifier.h"
@@ -28,16 +29,9 @@ struct Struct_140fb0a90_node {
 };
 static_assert(sizeof(Struct_140fb0a90_node) == 0x18, "Struct_140fb0a90_node layout");
 }
-extern "C" __declspec(thread) unsigned tls_memContext;
 #include <stdint.h>
 #include "global_names.h"  // global names
 namespace {
-
-struct TagScope {
-    unsigned old;
-    __forceinline TagScope(unsigned tag) : old(tls_memContext) { tls_memContext = tag; }
-    __forceinline ~TagScope() { tls_memContext = old; }
-};
 
 struct CloneObj {
     char pad[0x68];
@@ -77,7 +71,7 @@ struct TagScope_140fb0610 {
 // Clones a 0x68-byte object under TLS alloc tag 0x42.
 char* NiPSysGravityFieldModifier::CreateClone(__int64 kCloning /* name src: FO4_PDB */) {
     SKD_FN(140fb03f0);
-    TagScope tag(0x42);  // src: GUESS (medium) alloc tag scope guard
+    AutoMemContext tag(MC_GB_PARTICLES);  // src: GUESS (medium) alloc tag scope guard
     NiPSysGravityFieldModifier* mem = (NiPSysGravityFieldModifier*)(CloneObj::operator new(sizeof(CloneObj)));  // src: GUESS (medium) raw allocation
     NiPSysGravityFieldModifier* clone = mem ? (NiPSysGravityFieldModifier*)mem->Construct_140fb0b70() : nullptr;  // src: GUESS (medium)
     this->CopyFields((char*)clone, (void*)kCloning);  // src: GUESS (low)
@@ -216,8 +210,7 @@ NiPSysGravityFieldModifier* NiPSysGravityFieldModifier::DeletingDtor(unsigned in
 // static
 NiPSysGravityFieldModifier* NiPSysGravityFieldModifier::CreateObject() {
     SKD_FN(140fb0610);
-    char* tlsBlock = (char*)__readgsqword(0x58);  // src: GUESS (medium) TEB ThreadLocalStoragePointer
-    int* tagSlot = (int*)(*(char**)(tlsBlock + (unsigned long long)g_tls_index * 8) + 0x768);  // src: GUESS (medium) per-thread tag slot
+    int* tagSlot = (int*)&tls_memContext;  // src: GUESS (medium) per-thread tag slot
     TagScope_140fb0610 tagGuard(tagSlot);  // src: GUESS (medium) RAII restore of tag
     NiPSysGravityFieldModifier* mem = (NiPSysGravityFieldModifier*)MemoryManager::Instance().Allocate(0x68, 0, false);  // src: GUESS (medium) 0x68-byte allocation sized for the class
     if (mem)

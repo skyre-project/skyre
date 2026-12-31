@@ -1,5 +1,6 @@
 // BSScript__CompiledScriptLoader: the methods of the class, one per function of the original (docs/code-layout.md).
 // Layout: types/BSScript__CompiledScriptLoader.h
+#include "mem_context.h"
 #include "types/MemoryManager.h"
 #include "types/BSStorage.h"
 #include "polymorphic_object.h"
@@ -94,16 +95,7 @@ struct Struct_1414a69c0_nameEntry {
 static_assert(sizeof(Struct_1414a69c0_nameEntry) == 0x8, "Struct_1414a69c0_nameEntry layout");
 }
 
-extern "C" __declspec(thread) unsigned tls_memContext;
 namespace {
-struct TagScope {
-    unsigned old;  // src: GUESS (low)
-    __forceinline TagScope(unsigned v) {
-        old = tls_memContext;
-        tls_memContext = v;
-    }
-    __forceinline ~TagScope() { tls_memContext = old; }
-};
 struct RC {
     void** vt;  // src: GUESS (medium)
     volatile long rc;  // src: GUESS (medium)
@@ -123,14 +115,6 @@ extern "C" void* InputEvent_QUserEvent_7eed0();  // 14017eed0
 extern "C" void* BSFixedString_assign_b11e0(void*, void*);  // 140eb11e0
 extern "C" void BSFixedString_Release(clib::BSFixedString* str);  // 140eb1100
 namespace {
-struct TagScope_1414a42c0 {
-    unsigned old;  // src: GUESS (medium)
-    __forceinline TagScope_1414a42c0(unsigned v) {
-        old = tls_memContext;
-        tls_memContext = v;
-    }
-    __forceinline ~TagScope_1414a42c0() { tls_memContext = old; }
-};
 struct NameTmp {
     void* h;  // src: GUESS (medium)
     NameTmp(const char* s) {
@@ -253,7 +237,7 @@ BSScript__CompiledScriptLoader* BSScript__CompiledScriptLoader::CompiledScriptLo
 void* BSScript__CompiledScriptLoader::Clone() {
     SKD_FN(1414a4130);
     BSScript__CompiledScriptLoader* self = this;
-    TagScope ts(0x17);  // src: GUESS (low)
+    AutoMemContext ts(MC_VM_TYPES);  // src: GUESS (low)
     unsigned char f = (self->loadDebugInfo);  // src: GUESS (medium)
     Loader* n = new Loader(self->errorHandler, (f & 1) != 0, (f & 3) == 3);  // src: GUESS (medium)
     RC* s = (RC*)self->scriptStore;  // src: GUESS (medium)
@@ -274,7 +258,7 @@ void* BSScript__CompiledScriptLoader::Clone() {
 // warning (sev 2) and error (sev 3) counters did not move during the load. Runs under TLS alloc-tag 0x17.
 bool BSScript__CompiledScriptLoader::Load(const char* name /* src: GUESS (high) */, char* out /* src: GUESS (medium) */) {
     SKD_FN(1414a42c0);
-    TagScope_1414a42c0 ts(0x17);  // src: GUESS (medium)  -- restores alloc tag on every exit path
+    AutoMemContext ts(MC_VM_TYPES);  // src: GUESS (medium)  -- restores alloc tag on every exit path
     BSScript__ErrorLogger* log = (BSScript__ErrorLogger*)this->errorHandler;  // src: GUESS (medium)
     unsigned warn0 = log->GetThreadWarningCount();  // src: GUESS (medium)  -- warning counter before load
     unsigned err0 = BSScript_ErrorLogger_GetThreadErrorCount_9a1f0(this->errorHandler);  // src: GUESS (medium)  -- error counter before load

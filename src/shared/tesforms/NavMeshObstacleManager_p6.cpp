@@ -78,7 +78,7 @@ struct Mgr {
 void NavMeshObstacleManager::OnDoorOpen(TESObjectREFR* form /* src: GUESS (high) */) {
     SKD_FN(1404c9920);
     Mgr* self = (Mgr*)this;
-    TagScope tag(0x4f);  // src: GUESS (low)
+    AutoMemContext tag(MC_NM_OBSTACLE);  // src: GUESS (low)
     WriteGuard writeLock(UpdateLock);  // src: GUESS (high)
     unsigned formId = form->formID;  // src: GUESS (low)
     TESBoundObject* baseForm = form->data.objectReference;  // src: GUESS (medium)

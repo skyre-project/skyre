@@ -1,5 +1,6 @@
 // TESObjectBOOK: the methods of the class, one per function of the original (docs/code-layout.md).
 // Layout: types/TESObjectBOOK.h
+#include "mem_context.h"
 #include "types/Actor.h"
 #include "types/BSTEventSource.h"
 #include "types/TESFullName.h"
@@ -131,7 +132,6 @@ extern "C" unsigned* BGSKeywordForm_Load(char* self, TESFile* s);  // 1401d87b0
 extern "C" void BGSDestructibleObjectForm_LoadChunk(char* self, TESFile* rec);  // 1401d2790
 extern "C" void TESModel_LoadModelChunk(long long* self, TESFile* rec);  // 1401eade0
 extern "C" bool TESModelTextureSwap_UnpackTextureSwapChunkData(TESModelTextureSwap* reg, unsigned* blob, unsigned size, unsigned version);  // 1401ecdc0
-extern "C" __declspec(thread) unsigned tls_memContext;
 namespace {
 
 struct ScrapBuf {
@@ -141,19 +141,6 @@ struct ScrapBuf {
     }
     __forceinline ~ScrapBuf() {
         MemoryManager_AutoScrapBuffer_dtor(&ptr);
-    }
-};
-
-struct TagScope {
-    unsigned* slot;
-    unsigned old;
-    __forceinline TagScope(unsigned tag) {
-        slot = &tls_memContext;
-        old = *slot;
-        *slot = tag;
-    }
-    __forceinline ~TagScope() {
-        *slot = old;
     }
 };
 
@@ -361,7 +348,7 @@ bool TESObjectBOOK::Load(TESFile* mod /* src: COMMONLIB (vtable slot 0x6 a_mod) 
                 case 0x44444F4D:
                     goto load_model;
                 case 0x44494445: {
-                    TagScope tag(0x65);  // src: GUESS (low) load tag for editor ID chunk
+                    AutoMemContext tag(MC_GAME_FORMS);  // src: GUESS (low) load tag for editor ID chunk
                     ScrapBuf buf(mod->actualChunkSize);  // src: GUESS (medium) chunk-sized scratch buffer
                     Opaque_14027f870_chunkData* chunkData = (Opaque_14027f870_chunkData*)buf.ptr;  // src: GUESS (medium) raw editor ID bytes
                     mod->ReadData(chunkData, 0x200);

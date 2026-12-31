@@ -1,5 +1,6 @@
 // PlayerControls: the methods of the class, one per function of the original (docs/code-layout.md).
 // Layout: types/PlayerControls.h
+#include "mem_context.h"
 #include "array_element.h"
 #include "types/VATS.h"
 #include "types/MenuOpenCloseEvent.h"
@@ -391,19 +392,7 @@ struct Struct_1407b0010_entry {
 };
 static_assert(sizeof(Struct_1407b0010_entry) == 0x10, "Struct_1407b0010_entry layout");
 }
-extern "C" __declspec(thread) unsigned tls_memContext;
 namespace {
-
-struct TagScope {
-    unsigned old;
-    __forceinline TagScope(unsigned tag) {
-        old = tls_memContext;
-        tls_memContext = tag;
-    }
-    __forceinline ~TagScope() {
-        tls_memContext = old;
-    }
-};
 
 struct Handler {
     void** vtbl;
@@ -1309,7 +1298,7 @@ bool PlayerControls::ShouldProcessPlayerInput() {
 // sub_1407b0130: dispatches event inputEvent across active handlers at +0x58 by type *(int*)(inputEvent+0xC)
 void PlayerControls::NotifyHandlers(InputEvent* inputEvent /* src: GUESS (high) */) {
     SKD_FN(1407b0130);
-    TagScope tag(0x69);
+    AutoMemContext tag(MC_GAME_PLAYER);
     this->isHandlerListLocked[0] = 1;
 
     HandlerArray* list1 = (HandlerArray*)&this->handlers;  // src: GUESS (confidence: low) (read off the code: member none)

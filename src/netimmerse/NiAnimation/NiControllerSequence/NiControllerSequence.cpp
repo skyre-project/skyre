@@ -1,5 +1,7 @@
 // NiControllerSequence: the methods of the class, one per function of the original (docs/code-layout.md).
 // Layout: types/NiControllerSequence.h
+#include "mem_context.h"
+#include "mem_context.h"
 #include "types/NiTimeController.h"
 #include "types/NiBinaryStream.h"
 #include "ref_release.h"
@@ -8,7 +10,6 @@
 #include "types/BSTreadTransfInterpolator.h"
 #include "types/MemoryManager.h"
 #include "types/NiStringPalette.h"
-#include "tls_block.h"  // ModuleTlsBlock: typing view of the module TLS block
 #include "types/NiCloningProcess.h"
 #include "types/NiBlendInterpolator.h"
 #include "types/NiRefObject.h"
@@ -192,18 +193,6 @@ struct Struct_140f57d50_ent {
 static_assert(sizeof(Struct_140f57d50_ent) == 0x20, "Struct_140f57d50_ent layout");
 }
 extern "C" int DAT_14369a278;
-namespace {
-struct TagScope_140f53f60 {
-    int* slot;
-    int old;
-    TagScope_140f53f60(int* s, int v) {
-        slot = s;
-        old = *s;
-        *s = v;
-    }
-    ~TagScope_140f53f60() { *slot = old; }
-};
-}
 extern "C" clib::BSFixedString* BSFixedString_assign_b11e0(clib::BSFixedString* self, const clib::BSFixedString* other);  // 140eb11e0
 extern "C" void NiCloningProcess_AddCloneMapping(NiObject* original, NiObject* clone, NiCloningProcess* cloning);  // 140edc750
 extern "C" NiObject* NiObject_CreateSharedClone(NiObject* original, NiCloningProcess* cloning);  // 140edc970
@@ -528,9 +517,7 @@ extern "C" float DAT_1417ed698;
 NiObject* NiControllerSequence::CreateClone(void* cloning__p /* src: GUESS (medium) */) {
     SKD_FN(140f53f60);
     NiCloningProcess* cloning = (NiCloningProcess*)cloning__p;
-    ModuleTlsBlock** tls = (ModuleTlsBlock**)__readgsqword(0x58);  // src: GUESS (medium)
-    int* tagSlot = (int*)&tls[g_tls_index]->memContext;  // src: GUESS (medium) TLS thread-tag slot
-    TagScope_140f53f60 g(tagSlot, 0x3F);
+    AutoMemContext g(MC_GB_ANIMATION);
     NiControllerSequence* mem = (NiControllerSequence*)MemoryManager::Instance().Allocate(0xB8ull, 0u, false);  // src: GUESS (medium) raw MM block
     NiControllerSequence* obj;  // src: GUESS (medium) constructed object
     if (mem)

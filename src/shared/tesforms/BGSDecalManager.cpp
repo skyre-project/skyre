@@ -1,5 +1,6 @@
 // BGSDecalManager: the methods of the class, one per function of the original (docs/code-layout.md).
 // Layout: types/BGSDecalManager.h
+#include "mem_context.h"
 #include "types/BGSDecalManager.h"
 #include "engine_views.h"
 #include "ref_handle.h"
@@ -277,14 +278,6 @@ extern "C" void BSTArray_InsertAddRef(void* queue, BSTempEffectSimpleDecal* task
 extern "C" int sub_1404b3b70(void* task);
 extern "C" void BSTArrayBase_MoveItems(void* arr, void* data, u64 idx, u32 tail, u32 n, u32 elemSize);  // 140ce0980
 // 140ce0980
-namespace {
-struct TagScope_1402003a0 {
-    unsigned* p;
-    unsigned old;
-    TagScope_1402003a0(unsigned v) : p(&tls_memContext), old(*p) { *p = v; }
-    ~TagScope_1402003a0() { *p = old; }
-};
-}
 extern "C" void BGSDecalEmitter_Update(void* p /* src: GUESS (low) */);  // 140200bb0
 extern "C" void operator_delete_sized(void* p /* src: GUESS (low) */, unsigned long long size /* src: GUESS (low) */) noexcept;  // 1415a743c
 // 1415a743c
@@ -381,12 +374,6 @@ extern "C" BGSDecalNode* BGSDecalNode_ctor_03170(void* self, void* a, char b);  
 extern "C" void BGSDecalManager_InitializeSkinnedDecal(void* self, void* entry, void* parent, BSTriShape* v5);  // 140200700
 // 140200700
 namespace {
-extern "C" __declspec(thread) unsigned tls_memContext;
-struct TagScope_1401ff3d0 {
-    unsigned old;
-    TagScope_1401ff3d0(unsigned v) : old(tls_memContext) { tls_memContext = v; }
-    ~TagScope_1401ff3d0() { tls_memContext = old; }
-};
 struct MMAlloc {
     static void* operator new(size_t n) {
         return MemoryManager::Instance().Allocate((unsigned)n, 0, 0);
@@ -829,7 +816,7 @@ void BGSDecalManager::SaveAllDecals(BGSSaveGameBuffer* target /* src: GUESS (med
 void BGSDecalManager::UpdateSimpleDecals() {
     SKD_FN(1402003a0);
     Struct_1401fee00* self = (Struct_1401fee00*)this;
-    TagScope_1402003a0 guard(0x23);
+    AutoMemContext guard(MC_RENDER_DECAL);
     int removeCount = 1;  // src: GUESS (low) count of entries to drop from the tail
     // Spin-acquire the global task lock.
     while (_InterlockedCompareExchange(&(*(volatile long*)&PendingDecalQueueProtect), 1, 0)) Sleep(0);
@@ -1094,7 +1081,7 @@ char BGSDecalManager::FindOrCreateHandleRecord(DECAL_CREATION_DATA* data /* src:
     if (handle->decalCount >= uMaxSkinDecalPerActor_Decals)
         return 0;
     {
-        TagScope_1401ff3d0 tag(0x23);  // src: GUESS (low)
+        AutoMemContext tag(MC_RENDER_DECAL);  // src: GUESS (low)
         BGSDecalManager_InitializeSkinnedDecal(self, data, handle, owner);
     }
     return 1;

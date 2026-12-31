@@ -1,5 +1,6 @@
 // LooseFileStreamBase: the methods of the class, one per function of the original (docs/code-layout.md).
 // Layout: types/LooseFileStreamBase.h
+#include "mem_context.h"
 #include "types/LooseFileStreamBase.h"
 #include "types/MemoryManager.h"
 #include "skd_ints.h"
@@ -22,18 +23,6 @@ static_assert(sizeof(Struct_140ed5900_cacheBlock) == 0x40, "Struct_140ed5900_cac
 extern "C" unsigned char BSResource_ReadBuffer_Contains(void*);  // 140edbb00
 extern "C" unsigned long long BSResource_ReadBuffer_Deallocate(void*);  // 140edba70
 extern "C" int BSSystemFile_DoWrite(unsigned* state, const void* buf, unsigned long long size, unsigned long long* done);  // 140ec0600
-extern "C" __declspec(thread) unsigned tls_memContext;
-namespace {
-struct TagScope {
-    unsigned old;
-    __forceinline TagScope(unsigned v) {
-        old = tls_memContext;
-        tls_memContext = v;
-    }
-    __forceinline ~TagScope() { tls_memContext = old; }
-};
-}
-
 // sub_140ed5900  name: LooseFileStreamBase::~LooseFileStreamBase  // src: GUESS (confidence: medium) (destructor body, closes/frees write-cache at +0x58)
 // sub_140ed5900 -- LooseFileStreamBase destructor. When the write-cache block object at +0x58 exists: under
 // alloc-tag 0xA flush any pending dirty range via sub_140ec0600 (status merged as (*state & 0xA0000000)|st);
@@ -43,7 +32,7 @@ void LooseFileStreamBase::Destruct_140ed5900() {
     SKD_FN(140ed5900);
     LooseFileStreamBase* self /* src: GUESS (high) */ = this;
     if (self->streamBuffer) {
-        TagScope ts(0xA);
+        AutoMemContext ts(MC_FILE_BUFFER);
         Struct_140ed5900_cacheBlock* cache = (Struct_140ed5900_cacheBlock*)self->streamBuffer;  // src: GUESS (medium) write-cache block object
         if (cache->flags & 2) {
             unsigned long long rangeStart = cache->rangeStart;  // src: GUESS (medium) dirty range begin

@@ -1,5 +1,6 @@
 // Actor: the methods of the class, one per function of the original (docs/code-layout.md).
 // Layout: types/Actor.h
+#include "mem_context.h"
 #include "types/IMovementQueryDeltas.h"
 #include "polymorphic_object.h"
 #include "types/PackageLocation.h"
@@ -88,17 +89,6 @@ extern "C" TESPackage* Actor_GetCurrentEditorPackage(char* self);  // 14067f5b0
 extern "C" unsigned int AIProcess_ComputeLastTimeProcessed(char* a);  // 1406e8370
 extern "C" void AIProcess_SetActionHeadtrackTarget(char* a, char* b);  // 1406fe6b0
 extern "C" PackageProcedureNodeState* AIProcess_GetActorPackage(AIProcess* a);  // 1407220d0
-namespace {
-struct TagScope_14067ff40 {
-    unsigned int oldTag;
-    __forceinline TagScope_14067ff40(unsigned int tag) : oldTag(tls_memContext) {
-        tls_memContext = tag;
-    }
-    __forceinline ~TagScope_14067ff40() {
-        tls_memContext = oldTag;
-    }
-};
-}
 extern "C" char DAT_1421a4280[];
 extern "C" bool BSPointerHandleManagerInterface_GetSmartPointer(unsigned* handle, char** out);  // 14017ebe0
 extern "C" bool BSPointerHandleManagerInterface_GetSmartPointer_7ed00(unsigned* handle, char** out);  // 14017ed00
@@ -119,17 +109,6 @@ extern "C" void AIProcess_SetCurrentPackage(char* self, void* a, Actor* b);  // 
 extern "C" void GuardActorPackageData_SetWarnedActor(char* self, unsigned* id);  // 1407bbf00
 extern "C" void GuardActorPackageData_SetSuspiciousOf(char* self, Struct_1404a5840* src);  // 1407bbf70
 namespace {
-
-struct TagScope_1406804d0 {
-    unsigned old;
-    __forceinline TagScope_1406804d0(unsigned tag) {
-        old = tls_memContext;
-        tls_memContext = tag;
-    }
-    __forceinline ~TagScope_1406804d0() {
-        tls_memContext = old;
-    }
-};
 
 struct RefGuard {
     char* p;
@@ -175,17 +154,6 @@ extern "C" void AIProcess_FillBumpTimer(AIProcess* self);  // 1406fde50
 extern "C" void AIProcess_SetHigh_PlayerActionReaction(char* a, char* b);  // 140700e90
 extern "C" TESPackage* AIProcess_GetRunOncePackage(void* self);  // 140721f50
 namespace {
-
-struct TagScope_140680b40 {
-    unsigned* slot;
-    unsigned old;
-    __forceinline TagScope_140680b40(unsigned tag) : slot(&tls_memContext), old(*slot) {
-        *slot = tag;
-    }
-    __forceinline ~TagScope_140680b40() {
-        *slot = old;
-    }
-};
 
 struct Obj18 {
     char data[0x18];
@@ -251,7 +219,7 @@ void Actor::InitiateSummonCreatureDefendPackage(TESForm* form /* src: GUESS (hig
 
     TESPackage* procedure = nullptr;  // src: GUESS (medium) new package item
     {
-        TagScope_14067ff40 scope(0x70);
+        AutoMemContext scope(MC_AI_HIGH);
         AIProcess* process = this->currentProcess;  // src: GUESS (low)
         if (process) {
             procedure = (TESPackage*)TESPackage::CreatePackage(0x12, nullptr, nullptr, nullptr);
@@ -321,7 +289,7 @@ void Actor::InitiateSummonCreatureDefendPackage(TESForm* form /* src: GUESS (hig
 // sub_1406804d0: setups or updates actor package / combat target procedure (type 0xE / 0x12)
 void Actor::InitiateImmediateWarningGuardPackage(unsigned* formId /* src: GUESS (medium) */, IAIWorldLocation* target /* src: GUESS (low) */, unsigned* handle /* src: GUESS (medium) */, float posX /* src: GUESS (low) */, float posY /* src: GUESS (low) */, float posZ /* src: GUESS (low) */, Struct_1404a5840* extra /* src: GUESS (low) */) {
     SKD_FN(1406804d0);
-    TagScope_1406804d0 tagScope(0x70);
+    AutoMemContext tagScope(MC_AI_HIGH);
 
     TESNPC* objectRef = (TESNPC*)(this->data.objectReference);  // src: GUESS (high)
     Struct_1406804d0_procedure* procedure = 0;  // src: GUESS (low)
@@ -423,7 +391,7 @@ void Actor::InitiateImmediateWarningGuardPackage(unsigned* formId /* src: GUESS 
 // sub_140680b40: actor package/dialogue action handler with TLS alloc tag 0x70
 void Actor::InitiateBumpReactionPackage(TESObjectREFR* bumpTarget /* src: GUESS (medium) */, bool playIdle /* src: GUESS (medium) */, unsigned char skipGreet /* src: GUESS (medium) */) {
     SKD_FN(140680b40);
-    TagScope_140680b40 tag(0x70);
+    AutoMemContext tag(MC_AI_HIGH);
 
     if (this->IsGhost()) {
         return;
@@ -498,7 +466,7 @@ void Actor::InitiateBumpReactionPackage(TESObjectREFR* bumpTarget /* src: GUESS 
 // sub_1406a46b0(self, true).
 void Actor::InitiateLandingPackage(TESObjectREFR* target, bool setFlag800 /* src: GUESS (medium) */, bool setFlag1000 /* src: GUESS (medium) */) {
     SKD_FN(140680f20);
-    TagScope tag(0x70);
+    AutoMemContext tag(MC_AI_HIGH);
     TESObjectCELL* parentCell = this->parentCell;
     if (!parentCell || !((unsigned char)(parentCell->formFlags >> 13) & 1)) return;
     AIProcess* process = this->currentProcess;  // src: GUESS (low)

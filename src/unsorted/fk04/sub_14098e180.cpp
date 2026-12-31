@@ -1,5 +1,6 @@
 // name: QueueUIStringMessage  // src: GUESS (confidence: medium) (copies the C-string into a BSString, stores it in a pooled node, and posts it via AddMessage with ty)
 // sub_14098e180: allocates a BSString from the given C-string and dispatches an event via DAT_1421a05c0
+#include "mem_context.h"
 #include "types/MemoryManager.h"
 #include "types/UIMessageQueue.h"
 #include <stddef.h>
@@ -23,7 +24,6 @@ struct BSStr;
 }
 
 extern "C" void operator_delete_sized(void* p, unsigned long long size);  // 1415a743c
-extern "C" __declspec(thread) unsigned tls_memContext;
 
 extern "C" UIMessageQueue* DAT_1421a05c0;
 extern "C" InterfaceStrings* DAT_1421a05c8;  // class: InterfaceStrings (src: COMMONLIB InterfaceStrings::Singleton; layout checked against the original constructor)
@@ -32,16 +32,6 @@ extern "C" bool BSString_Set_0d710(void* self, const char* src, unsigned int res
 extern "C" IUIMessageData* BSTCreateFactoryManager_BSFixedString_IUIMessageData_16_Create(void* key);  // 14062e6a0
 
 namespace {
-
-struct TagScope {
-    unsigned old;
-    __forceinline TagScope(unsigned tag) : old(tls_memContext) {
-        tls_memContext = tag;
-    }
-    __forceinline ~TagScope() {
-        tls_memContext = old;
-    }
-};
 
 struct BSStr {
     char* data;
@@ -64,7 +54,7 @@ struct BSStr {
 }  // namespace
 
 extern "C" void sub_14098e180(const char* src) {
-    TagScope scope(0x46);
+    AutoMemContext scope(MC_UI_SYSTEM);
     Struct_14098e180_node* node = (Struct_14098e180_node*)BSTCreateFactoryManager_BSFixedString_IUIMessageData_16_Create(&g_pInterfaceStrings->bsUIMessageData);
     BSStr* s = new BSStr(src);
     node->text = s;

@@ -1,5 +1,6 @@
 // name: Projectile::PruneActiveList  // src: GUESS (confidence: low) (drains handle array at +0x38 under lock at +0x50, removing invalid or released entries, called from )
 // sub_1407f8400: TLS-tagged scope draining refcounted entries of a[0x38] array under a recursive lock at a+0x50.
+#include "mem_context.h"
 #include "types/BSHandleRefObject.h"
 #include "types/Projectile.h"
 #include "types/Projectile__Manager.h"
@@ -34,7 +35,7 @@ struct TagScope {
 
 extern "C" unsigned int sub_1407f8400(Projectile__Manager* refData /* src: GUESS (low) */) {
     Struct_1407f7810* const self_ = (Struct_1407f7810*)refData;
-    unsigned* threadFlag = (unsigned*)(*(char**)(__readgsqword(0x58) + (unsigned long long)g_tls_index * 8) + 0x768);  // src: GUESS (medium)
+    unsigned* threadFlag = &tls_memContext;  // src: GUESS (medium)
     TagScope scope(threadFlag);  // src: GUESS (high)
     Struct_1407f8400_lockObj* lockGuard = 0;  // src: GUESS (medium)
     unsigned int status = (unsigned int)(size_t)BSAutoLock_BSSpinLock_ctor(&lockGuard, &refData->projectileLock);  // src: GUESS (low)

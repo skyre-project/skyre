@@ -1,5 +1,6 @@
 // AIProcess: the methods of the class, one per function of the original (docs/code-layout.md).
 // Layout: types/AIProcess.h
+#include "mem_context.h"
 #include "types/bhkBoxShape.h"
 #include "ref_release.h"
 #include "types/BSHandleRefObject.h"
@@ -328,11 +329,6 @@ int   Actor_GetProcessLevel_af250(void* actor);
 void* AIProcess_GetActorPackage(void*);
 }
 namespace {
-struct TagScope {
-    unsigned old;
-    __forceinline TagScope(unsigned v) { old = tls_memContext; tls_memContext = v; }
-    __forceinline ~TagScope() { tls_memContext = old; }
-};
 struct SpinLock { unsigned owner; long count; };
 struct Guard {
     SpinLock* l;
@@ -809,7 +805,7 @@ inline void once_init(volatile int* flag) {
 //   on this state with the context's `done` flag set.
 bool AIProcess::VisitProcedureTree(Actor* arg /* src: GUESS (medium) */, char* state /* src: GUESS (high) */, IVisitProcedures* extra /* src: GUESS (medium) */, float time /* src: GUESS (medium) */, bool flag /* src: GUESS (medium) */, bool done /* src: GUESS (medium) */) {
     SKD_FN(1406e7dd0);
-    TagScope tag(0x73);  // src: GUESS (low)
+    AutoMemContext tag(MC_AI_PROCESS);  // src: GUESS (low)
     bool r = false;  // src: GUESS (medium)
     Guard g(state);  // src: GUESS (medium)
     Eval e;  // src: GUESS (medium)
@@ -2292,11 +2288,10 @@ void AIProcess::GetItemsInSlot(BGSEquipSlot* key /* src: GUESS (medium) */, clib
     } while (i < n);
   }
   if (idx != 0xFFFFFFFF) {
-    unsigned* slot = &tls_memContext;  // src: GUESS (medium) thread-local alloc tag
-    unsigned old = *slot;  // src: GUESS (medium) saved alloc tag
+    unsigned old = tls_memContext;  // src: GUESS (medium) saved alloc tag
     unsigned nxt;  // src: GUESS (medium) next matching index
     do {
-      *slot = 0x73;
+      tls_memContext = MC_AI_PROCESS;
       Struct_1406eb000_d* ent = &((Struct_1406eb000_d*)this->equippedForms.data)[(unsigned long long)idx];  // src: GUESS (medium) matching entry
       unsigned r;  // src: GUESS (medium) index returned by reserve
       {
@@ -2320,7 +2315,7 @@ void AIProcess::GetItemsInSlot(BGSEquipSlot* key /* src: GUESS (medium) */, clib
         } while (j < cnt);
       }
       idx = nxt;
-      *slot = old;
+      tls_memContext = old;
     } while (nxt != 0xFFFFFFFF);
   }
 }
@@ -2384,8 +2379,7 @@ long long AIProcess::ProcessSandBox_Low(Actor* actor /* src: GUESS (medium) */) 
 //   Only builds when the process has its high data, the extents record exists and no phantom is set yet.
 void AIProcess::SetupPhantom(Actor* actor) {
     SKD_FN(140701e60);
-  unsigned savedTag = tls_memContext;
-  tls_memContext = 0x34;
+  AutoMemContext tag(MC_HAVOK_PHANTOM);
   if (this->high && AIProcess_SetRefreshFlareFlags((char*)actor->currentProcess) &&
       !this->high->phantom) {
     float* extents = (float*)AIProcess_SetRefreshFlareFlags((char*)actor->currentProcess);  // src: GUESS (medium)
@@ -2476,5 +2470,4 @@ void AIProcess::SetupPhantom(Actor* actor) {
     if ((int)phantomInfo.arrCap >= 0)
       ((void (*)(char*, void*, unsigned))(*(hkContainerHeapAllocator__Allocator_vtbl**)hkContainerHeapAllocator_s_alloc)->bufFree)(hkContainerHeapAllocator_s_alloc, phantomInfo.arrData, (phantomInfo.arrCap & 0x3fffffffu) * 8);
   }
-  tls_memContext = savedTag;
 }

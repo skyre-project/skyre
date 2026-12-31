@@ -1,5 +1,6 @@
 // name: ArchiveManager::AddArchiveToFileList  // src: LE_MAP (?AddArchiveToFileList@ArchiveManager@@SAPAPAVBSHash@@PAVArchive@@IPAPAV2@AAV2@2PAV?$BSSimpleList@PBD@@PBD@Z, matched within its source file (tools: small pool), confidence: high: second source: the FO4 pair found the same way)
 // Reconstructs sub_140eb5ec0: searches archive directory entries matching a hash prefix/extension and appends full paths to a list.
+#include "mem_context.h"
 #include "types/Archive.h"
 #include "types/MemoryManager.h"
 #include <windows.h>
@@ -27,7 +28,6 @@ struct Struct_140eb5ec0_hashPrefix {
 static_assert(sizeof(Struct_140eb5ec0_hashPrefix) == 0x8, "Struct_140eb5ec0_hashPrefix layout");
 }
 
-extern "C" __declspec(thread) unsigned tls_memContext;
 
 extern "C" void* MemoryManager_Allocate_0ba30(unsigned long long size);  // 14010ba30
 extern "C" bool Archive_FindDirectory(void* self, void* key, void* outIndex, const char* path);  // 140eb8380
@@ -40,19 +40,6 @@ namespace {
 static __forceinline void* MMAlloc(size_t sz) {
     return MemoryManager::Instance().Allocate(sz, 0, false);
 }
-
-struct TagScope {
-    unsigned* slot;
-    unsigned oldVal;
-    __forceinline TagScope(unsigned tag) {
-        slot = &tls_memContext;
-        oldVal = *slot;
-        *slot = tag;
-    }
-    __forceinline ~TagScope() {
-        *slot = oldVal;
-    }
-};
 
 struct LockScope {
     LPCRITICAL_SECTION cs;
@@ -120,7 +107,7 @@ extern "C" uint64_t** sub_140eb5ec0(
     const Struct_140eb5ec0_hashPrefix* hashPrefix /* src: GUESS (medium) */,
     StringListNode* pathList /* src: GUESS (medium) */,
     const char* Source /* src: GUESS (medium) */) {
-    TagScope tagGuard(8);
+    AutoMemContext tagGuard(MC_FILE_SYSTEM);
     LockScope lockGuard((LPCRITICAL_SECTION)&self->archiveCriticalSection);
 
     unsigned long long secIdx = 0;  // src: GUESS (medium)

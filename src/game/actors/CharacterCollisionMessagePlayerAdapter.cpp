@@ -1,5 +1,6 @@
 // CharacterCollisionMessagePlayerAdapter: the methods of the class, one per function of the original (docs/code-layout.md).
 // Layout: types/CharacterCollisionMessagePlayerAdapter.h
+#include "mem_context.h"
 #include "types/CharacterCollisionMessagePlayerAdapter.h"
 #include "types/PositionPlayerEvent.h"
 #include "skd.h"
@@ -13,15 +14,6 @@ struct Struct_140650c70_DAT_143230a18 {
     signed char sendMessages;  // 0A  src: GUESS (low) (field of CharacterCollisionHandler)
 };
 static_assert(sizeof(Struct_140650c70_DAT_143230a18) == 0xB, "Struct_140650c70_DAT_143230a18 layout");
-}
-extern "C" __declspec(thread) unsigned tls_memContext;
-namespace {
-// sets the thread's allocation tag for a scope and restores the previous one on exit
-struct AllocTagScope140650c70 {
-    unsigned int previous;
-    explicit AllocTagScope140650c70(unsigned int tag) : previous(tls_memContext) { tls_memContext = tag; }
-    ~AllocTagScope140650c70() { tls_memContext = previous; }
-};
 }
 extern "C" char* DAT_143230a18;
 
@@ -41,7 +33,7 @@ CharacterCollisionMessagePlayerAdapter* CharacterCollisionMessagePlayerAdapter::
 // body: MUDCRAB (unmapped/support/CharacterCollisionMessagePlayerAdapter_650c70.cpp)
 BSEventNotifyControl CharacterCollisionMessagePlayerAdapter::ProcessEvent_140650c70(int* mode /* src: GUESS (medium) */) {
     SKD_FN(140650c70);
-    AllocTagScope140650c70 tag(0x4b);
+    AutoMemContext tag(MC_NM_SYSTEM);
     if (*mode == 0) {
         ((Struct_140650c70_DAT_143230a18*)CharacterCollisionHandler_pInstance)->sendMessages = 0;
     } else if (*mode == 3) {

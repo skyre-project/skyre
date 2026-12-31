@@ -27,7 +27,7 @@ extern "C" void BSPathingLocation_dtor_b6ab0(void* self);
 // sub_1404db070 -- under alloc tag 0x4b: build a (lo,hi) key from d / c / b and submit via sub_1404db240
 bool Pathing::GetPathingCell(void* b, TESObjectCELL* cell /* src: GUESS (high) */, TESWorldSpace* worldSpace /* src: GUESS (high) */, void* e) {
     SKD_FN(1404db070);
-    TagScope tag(0x4B);  // src: GUESS (low)
+    AutoMemContext tag(MC_NM_SYSTEM);  // src: GUESS (low)
     struct {
         unsigned lo;
         unsigned hi;

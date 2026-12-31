@@ -1,5 +1,6 @@
 // ImageSpaceEffectVolumetricLighting: the methods of the class, one per function of the original (docs/code-layout.md).
 // Layout: types/ImageSpaceEffectVolumetricLighting.h
+#include "mem_context.h"
 #include "polymorphic_object.h"
 #include "types/Struct_141550010.h"
 #include "types/ImageSpaceEffectParam.h"
@@ -69,7 +70,6 @@ extern "C" void crt_NiFree(char* a);  // 140eaca30
 extern "C" char DAT_141b47970[];
 extern "C" int DAT_1420d8eb0;
 extern "C" char DAT_143335600[];
-extern "C" __declspec(thread) unsigned tls_memContext;
 extern "C" int GetDepthStencilTarget_MAIN();  // 141015790
 extern "C" void* ImageSpaceShaderParam_ctor(char* self);  // 14152ae10
 extern "C" long long ImageSpaceEffect_SetEffectCount(ImageSpaceEffect* self, unsigned n);  // 141553df0
@@ -118,19 +118,6 @@ struct FloatElem {
     }
     static void operator delete[](void* p) noexcept {
         MemoryManager::Instance().Deallocate(p, false);
-    }
-};
-
-struct TagScope {
-    unsigned* slot;
-    unsigned old;
-    __forceinline TagScope(unsigned tag) {
-        slot = &tls_memContext;
-        old = *slot;
-        *slot = tag;
-    }
-    __forceinline ~TagScope() {
-        *slot = old;
     }
 };
 
@@ -265,7 +252,7 @@ __int64 ImageSpaceEffectVolumetricLighting::Init(char* ctx__p /* src: GUESS (low
     int count1 = node->vertexConstantCount - 1;  // src: GUESS (low)
 
     {
-        TagScope scope(0x21);
+        AutoMemContext scope(MC_RENDER_IMAGESPACE);
         mm_free(buf->vertexConstantGroup);
         mm_free(buf->pixelConstantGroup);
         if (count1 > 0) {

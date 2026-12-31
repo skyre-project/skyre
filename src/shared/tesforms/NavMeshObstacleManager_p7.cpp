@@ -77,7 +77,7 @@ struct Mgr {
 void NavMeshObstacleManager::OnDoorRemove(TESObjectREFR* form) {
     SKD_FN(1404c9c70);
     Mgr* self = (Mgr*)this;
-    TagScope tag(0x4f);  // src: GUESS (low) (RAII tag scope)
+    AutoMemContext tag(MC_NM_OBSTACLE);  // src: GUESS (low) (RAII tag scope)
     WriteGuard writeGuard(UpdateLock);  // src: GUESS (medium) (RAII write lock)
     TESBoundObject* base = form->data.objectReference;  // src: GUESS (medium) (form base object)
     // form-type byte at +0x1a must be 0x1d (type-0x1d forms only)

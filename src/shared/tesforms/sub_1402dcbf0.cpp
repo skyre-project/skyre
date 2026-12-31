@@ -18,7 +18,7 @@ extern unsigned DAT_14207bb68;
 extern char vtbl_141825138[];
 }
 extern "C" void* sub_1402dcbf0(void) {
-    TagScope tag(0x6a);
+    AutoMemContext tag(MC_GAME_CELL);
     // Double-checked init: the guard is only taken when the epoch says the object is not yet built.
     if (GetQueuedAttachMap_guard > _Init_thread_epoch) {
         _Init_thread_header(&GetQueuedAttachMap_guard);

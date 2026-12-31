@@ -1,5 +1,6 @@
 // BSBodyMorphOffsetsExtraData: the methods of the class, one per function of the original (docs/code-layout.md).
 // Layout: types/BSBodyMorphOffsetsExtraData.h
+#include "mem_context.h"
 #include "types/NiBinaryStream.h"
 #include "types/MemoryManager.h"
 #include "types/NiExtraData.h"
@@ -128,8 +129,7 @@ BSBodyMorphOffsetsExtraData* BSBodyMorphOffsetsExtraData::DeletingDtor(unsigned 
 // static
 BSBodyMorphOffsetsExtraData* BSBodyMorphOffsetsExtraData::Allocate() {
     SKD_FN(140feab30);
-    unsigned tlsIndex = g_tls_index;  // src: GUESS (medium) TLS slot index
-    unsigned* tagSlot = (unsigned*)((char*)*((void**)__readgsqword(0x58) + tlsIndex) + 0x768);  // src: GUESS (low) per-thread tag word
+    unsigned* tagSlot = &tls_memContext;  // src: GUESS (low) per-thread tag word
     TagScope scope(tagSlot);  // src: GUESS (medium) RAII tag guard
     BSBodyMorphOffsetsExtraData* obj = (BSBodyMorphOffsetsExtraData*)MemoryManager::Instance().Allocate(0x28ull, 0u, false);  // src: GUESS (high) 0x28-byte object from allocator
     if (obj) {
@@ -148,8 +148,7 @@ BSBodyMorphOffsetsExtraData* BSBodyMorphOffsetsExtraData::Allocate() {
 // static
 BSBodyMorphOffsetsExtraData* BSBodyMorphOffsetsExtraData::Create() {
     SKD_FN(140feace0);
-    unsigned idx = g_tls_index;  // src: GUESS (low) (thread-local slot index)
-    unsigned* tag = (unsigned*)((char*)*((void**)__readgsqword(0x58) + idx) + 0x768);  // src: GUESS (medium) (per-thread allocation tag)
+    unsigned* tag = &tls_memContext;  // src: GUESS (medium) (per-thread allocation tag)
     TagScope scope(tag);  // src: GUESS (medium) (RAII tag restore)
     BSBodyMorphOffsetsExtraData* obj = (BSBodyMorphOffsetsExtraData*)MemoryManager::Instance().Allocate(0x28ull, 0u, false);  // src: GUESS (medium) (0x28-byte BSBodyMorphOffsetsExtraData)
     if (obj) {

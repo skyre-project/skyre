@@ -1,5 +1,6 @@
 // BGSSaveLoadQueuedSubBufferMap: the methods of the class, one per function of the original (docs/code-layout.md).
 // Layout: types/BGSSaveLoadQueuedSubBufferMap.h
+#include "mem_context.h"
 #include "record_of.h"
 #include "types/BGSSaveLoadQueuedSubBufferMap.h"
 #include "types/MemoryManager.h"
@@ -50,24 +51,12 @@ struct Val {
     void* p;
 };
 }
-extern "C" __declspec(thread) unsigned tls_memContext;
 extern "C" unsigned int GetVariableSizedValueSize(unsigned int size);
 extern "C" void BGSSaveLoadBuffer_AllocateBuffer(void* out, unsigned int size);
 extern "C" void SaveVariableSizedValueToBuffer(void* buf, unsigned size, void* r8, void* r9);
 extern "C" TESForm* BGSLoadFormData_GetForm(void* self);
 extern "C" bool BSTScatterTable_Insert_38d50(void* m, const void* key, const void* val);
 // 140638d50
-namespace {
-struct TagScope {
-    unsigned old;
-    __forceinline TagScope(unsigned tag) : old(tls_memContext) {
-        tls_memContext = tag;
-    }
-    __forceinline ~TagScope() {
-        tls_memContext = old;
-    }
-};
-}
 // sub_140638b20 -- run sub_140638cb0 for slots 0, 1, 2
 // Opaque_140638b20_self: an object the code only passes on; src: SHAPE (class not known)
 struct Opaque_140638b20_self;
@@ -192,7 +181,7 @@ void BGSSaveLoadQueuedSubBufferMap::QueueSubBuffer(int idx /* src: GUESS (medium
         stream->bufferPosition += len;
 
         // scope the TLS tag only around the key lookup and insert
-        TagScope tag(0x5B);
+        AutoMemContext tag(MC_GAME_SAVELOAD);
         unsigned long long key = keyIn ? keyIn : (unsigned long long)BGSLoadFormData_GetForm(&static_cast<BGSLoadFormBuffer*>(stream)->formID);  // src: GUESS (medium)
         Map* map = (Map*)(((char*)this) + (int64_t)idx * 0x30 + 8);  // src: GUESS (medium)
         BSTScatterTable_Insert_38d50(map, &key, &val);

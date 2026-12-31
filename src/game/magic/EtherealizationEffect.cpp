@@ -1,5 +1,6 @@
 // EtherealizationEffect: the methods of the class, one per function of the original (docs/code-layout.md).
 // Layout: types/EtherealizationEffect.h
+#include "mem_context.h"
 #include "types/ActiveEffect.h"
 #include "types/EtherealizationEffect.h"
 #include "types/MagicItem.h"
@@ -76,7 +77,7 @@ EtherealizationEffect* EtherealizationEffect::DeletingDtor(unsigned int flags) {
 EtherealizationEffect* EtherealizationEffect::Instantiate(TESObjectREFR* param1 /* src: GUESS (low) */, MagicItem* param2 /* src: GUESS (low) */, Struct_1405baa30* param3 /* src: GUESS (low) */) {
     SKD_FN(1405c6d10);
     // Scoped tag written to the thread-local slot for the duration of the call.
-    TagScope tag((int*)(*(char**)(__readgsqword(0x58) + (unsigned long long)g_tls_index * 8) + 0x768));
+    TagScope tag((int*)&tls_memContext);
     EtherealizationEffect* effect;  // src: GUESS (medium)
     EtherealizationEffect* alloc = (EtherealizationEffect*)MemoryManager::Instance().Allocate(0x90, 0, 0);  // src: GUESS (medium)
     effect = alloc;

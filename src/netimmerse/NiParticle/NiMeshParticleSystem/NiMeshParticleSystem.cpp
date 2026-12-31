@@ -1,5 +1,6 @@
 // NiMeshParticleSystem: the methods of the class, one per function of the original (docs/code-layout.md).
 // Layout: types/NiMeshParticleSystem.h
+#include "mem_context.h"
 #include "types/NiTimeController.h"
 #include "types/NiUpdateData.h"
 #include "types/MemoryManager.h"
@@ -96,21 +97,10 @@ struct Struct_140f9e970_srcData {
 };
 static_assert(sizeof(Struct_140f9e970_srcData) == 0xF8, "Struct_140f9e970_srcData layout");
 }
-extern "C" __declspec(thread) unsigned tls_memContext;
 extern "C" void* vtbl_141a5f790[];
 extern "C" __int64 NiParticleSystem_CopyMembers(char* src, char* dst, char* a3);  // 140f98d00
 extern "C" NiParticleSystem* NiParticleSystem_ctor(NiParticleSystem* self);  // 140f99cb0
 namespace {
-
-struct TagScope {
-    unsigned prev;
-    __forceinline TagScope(unsigned tag) : prev(tls_memContext) {
-        tls_memContext = tag;
-    }
-    __forceinline ~TagScope() {
-        tls_memContext = prev;
-    }
-};
 
 struct NiMeshParticleSystem_140f9e3d0 {
     void* vftable;
@@ -147,14 +137,6 @@ struct MemoryManager;
 struct NiParticleSystem;
 #define F(T, o) (*(T*)(d + (o)))
 namespace {
-struct TagScope_140f9e560 {
-    unsigned old;
-    TagScope_140f9e560(unsigned v) {
-        old = tls_memContext;
-        tls_memContext = v;
-    }
-    ~TagScope_140f9e560() { tls_memContext = old; }
-};
 struct Obj {
     char d[0x1a0];
     static void* operator new(size_t n) {
@@ -174,7 +156,7 @@ struct Obj {
 // NiMeshParticleSystem::CreateClone (0x140f9e3d0)
 void* NiMeshParticleSystem::CreateClone(NiCloningProcess* kCloning /* name src: FO4_PDB */) {
     SKD_FN(140f9e3d0);
-    TagScope scope(0x42);  // src: GUESS (low) tag scope for the clone allocation
+    AutoMemContext scope(MC_GB_PARTICLES);  // src: GUESS (low) tag scope for the clone allocation
     NiMeshParticleSystem_140f9e3d0* clone = new NiMeshParticleSystem_140f9e3d0();  // src: GUESS (high) new clone of self
     NiParticleSystem_CopyMembers((char*)this, reinterpret_cast<char*>(clone), (char*)kCloning);
     clone->field_198 = *reinterpret_cast<uint32_t*>((char*)&this->time);
@@ -336,6 +318,6 @@ NiMeshParticleSystem* NiMeshParticleSystem::DeletingDtor(unsigned int deleteFlag
 // static
 void* NiMeshParticleSystem::CreateObject() {
     SKD_FN(140f9e560);
-    TagScope_140f9e560 g(0x42);  // src: GUESS (medium) RAII restore of the alloc tag
+    AutoMemContext g(MC_GB_PARTICLES);  // src: GUESS (medium) RAII restore of the alloc tag
     return new Obj;
 }

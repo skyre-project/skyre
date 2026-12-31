@@ -89,7 +89,7 @@ extern "C" void sub_140ec83d0(Struct_140ec8080* self /* src: GUESS (medium) */, 
                 Struct_140ec83d0_cachedRec* rec = (Struct_140ec83d0_cachedRec*)(F_(char*, slotBlock, 8 * (unsigned long long)slotIdx));  // src: GUESS (medium)
                 self->currentRecord = rec;
                 if (rec->sizeAndFlags < 0) {
-                    TagScope tag(8);  // src: GUESS (low) alloc-tag scope guard
+                    AutoMemContext tag(MC_FILE_SYSTEM);  // src: GUESS (low) alloc-tag scope guard
                     Struct_140ec83d0_cachedRec_v* cachedRec = (Struct_140ec83d0_cachedRec_v*)((char*)self->currentRecord);  // src: GUESS (medium)
                     volatile long* streamRef = (volatile long*)cachedRec->streamRef;  // src: GUESS (medium) held stream ref
                     if (streamRef && _InterlockedExchangeAdd(streamRef, -1) == 1) BSResource_ArchiveStream_dtor_ca520((void*)streamRef, 1);
@@ -103,7 +103,7 @@ extern "C" void sub_140ec83d0(Struct_140ec8080* self /* src: GUESS (medium) */, 
             }
         }
     }
-    TagScope tag(8);  // src: GUESS (low) alloc-tag scope guard
+    AutoMemContext tag(MC_FILE_SYSTEM);  // src: GUESS (low) alloc-tag scope guard
     Holder holder;  // src: GUESS (medium) owns the new record until insert
     holder.p = new Rec((void*)key, (void*)stream);
     BTree_InsertIntoBlockList(((Struct_140ec83d0_DAT_14331b4c0*)g_BSResource_InitEntryDB_ptr)->entryTree, keyPtr, &holder, &self->currentRecord, 0);

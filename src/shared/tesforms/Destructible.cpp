@@ -34,7 +34,7 @@ extern "C" extern char vtbl_1417f7cb8[];
 // static
 void* Destructible::QDestructibleObjects() {
     SKD_FN(1401d6d50);
-    TagScope tag(0x59);
+    AutoMemContext tag(MC_GAME_SYSTEM);
     if (Destructible_QDestructibleObjects_guard > _Init_thread_epoch) {
         _Init_thread_header(&Destructible_QDestructibleObjects_guard);
         if (Destructible_QDestructibleObjects_guard == -1) {

@@ -1,6 +1,8 @@
 // IAnimationGraphManagerHolder: the methods of the class, one per function of the original (docs/code-layout.md).
 // Layout: types/IAnimationGraphManagerHolder.h
 // Part 2: methods whose helper headers / declarations cannot share a translation unit with IAnimationGraphManagerHolder.cpp.
+#include "mem_context.h"
+#include "mem_context.h"
 #include "polymorphic_object.h"
 #include "types/RagdollSystemUtils__SetRagdollGraphSyncFunctor.h"
 #include "types/IAnimationGraphManagerHolder.h"
@@ -133,9 +135,9 @@ extern "C" int RagdollSystemUtils_HasRagdollFunctor_call(void* arg, void* elem);
 extern "C" int sub_1405560e0(char* a1, void** a2);
 namespace {
 struct TagScope_1406b7f70 {
-    unsigned int* slot;
-    unsigned int old;
-    TagScope_1406b7f70(unsigned int* s) : slot(s), old(*s) { *s = 0x3a; }
+    unsigned* slot;
+    unsigned old;
+    TagScope_1406b7f70(unsigned* s) : slot(s), old(*s) { *s = 0x3a; }
     ~TagScope_1406b7f70() { *slot = old; }
 };
 }
@@ -175,9 +177,9 @@ __int64 IAnimationGraphManagerHolder::ChangeRagdollMotion(unsigned int* target /
     if ((char)queryResult) {
         Struct_1406b7b30_obj* obj = (Struct_1406b7b30_obj*)ownerRef;  // src: GUESS (low) object whose lock and array are used below
         // TLS slot save/restore around the locked section
-        unsigned int* tlsFlag = (unsigned int*)(((char**)__readgsqword(0x58))[g_tls_index] + 0x768);  // src: GUESS (medium)
+        unsigned int* tlsFlag = &tls_memContext;  // src: GUESS (medium)
         unsigned int savedTlsValue = *tlsFlag;  // src: GUESS (medium)
-        *tlsFlag = 0x3A;
+        *tlsFlag = MC_HAVOK_BEHAVIOR;
         {
             LockGuard_1406b7b30 g((volatile unsigned long*)&obj->updateLock);
             int keepGoing = 1;  // src: GUESS (medium) stops the walk when the callee returns 0
@@ -212,7 +214,7 @@ void IAnimationGraphManagerHolder::HasRagdoll(void* arg) {
     char acquired = this->GetAnimationGraphManagerImpl(&holder.p);  // src: GUESS (medium)
     if (acquired) {
         Struct_1406b7c40_container* container = (Struct_1406b7c40_container*)holder.p;  // src: GUESS (medium)
-        TagScope tag(0x3a);
+        AutoMemContext tag(MC_HAVOK_BEHAVIOR);
         LockGuard g(&container->updateLock);
         unsigned idx = 0;  // src: GUESS (medium)
         int callResult = 1;  // src: GUESS (medium)
@@ -240,7 +242,7 @@ __int64 IAnimationGraphManagerHolder::VisitChildRefs(void* ctx /* src: GUESS (lo
     __int64 ret = ((__int64 (*)(void*, __int64*))(*(IAnimationGraphManagerHolder_vtbl**)(this))->GetAnimationGraphManagerImpl)(this, &childOut);  // src: GUESS (low)
     if ((char)ret) {
         Struct_1406b7f70_node* node = (Struct_1406b7f70_node*)childOut;  // src: GUESS (medium)
-        unsigned int* tlsSlot = (unsigned int*)(((char**)__readgsqword(0x58))[g_tls_index] + 0x768);  // src: GUESS (medium)
+        unsigned int* tlsSlot = &tls_memContext;  // src: GUESS (medium)
         TagScope_1406b7f70 tg(tlsSlot);
         Struct_1406b7f70_lockOwner* guardObj = 0;  // src: GUESS (medium)
         BSAutoLock_BSSpinLock_ctor(&guardObj, &node->updateLock);
@@ -292,7 +294,7 @@ void IAnimationGraphManagerHolder::ForEachContainerElement(RagdollSystemUtils__S
     char acquired = this->GetAnimationGraphManagerImpl(&holder.ptr);  // src: GUESS (medium)
     if (acquired) {
         Struct_1406b7c40_container* container = (Struct_1406b7c40_container*)holder.ptr;  // src: GUESS (medium)
-        TagScope tag(0x3a);
+        AutoMemContext tag(MC_HAVOK_BEHAVIOR);
         LockGuard lock(&container->updateLock);  // src: GUESS (medium)
         unsigned idx = 0;  // src: GUESS (medium)
         int status = 1;  // src: GUESS (low)
@@ -327,7 +329,7 @@ void IAnimationGraphManagerHolder::InitRagdoll(void* context /* src: GUESS (low)
     char hasRef = this->GetAnimationGraphManagerImpl(&holder.p);  // src: GUESS (medium)
     if (hasRef) {
         Struct_1406b8190_container* container = (Struct_1406b8190_container*)holder.p;  // src: GUESS (medium)
-        TagScope scope(0x3a);  // src: GUESS (medium) alloc tag
+        AutoMemContext scope(MC_HAVOK_BEHAVIOR);  // src: GUESS (medium) alloc tag
         LockGuard lock(&container->updateLock);  // src: GUESS (medium) recursive lock
         unsigned index = 0;  // src: GUESS (high)
         int result = 1;  // src: GUESS (high) callback status

@@ -1,6 +1,7 @@
 // BSShadowDirectionalLight: the methods of the class, one per function of the original (docs/code-layout.md).
 // Layout: types/BSShadowDirectionalLight.h
 // Part 2: methods whose helper headers / declarations cannot share a translation unit with BSShadowDirectionalLight.cpp.
+#include "mem_context.h"
 #include "array_element.h"
 #include "types/BSGeometryListCullingProcess.h"
 #include "types/NiRefObject.h"
@@ -277,7 +278,6 @@ extern "C" char* NiCamera_ctor(void* mem);  // 140eef9a0
 extern "C" float* NiPlane_ctor_f74a0(float* out, const float* normal, const float* point);  // 140ef74a0
 extern "C" char* BSShaderAccumulator_ctor(void* mem, unsigned type);  // 14151dea0
 extern "C" float crt_powf(float x, float y);  // 1415a98ca
-extern "C" __declspec(thread) unsigned tls_memContext;
 extern "C" char DAT_1434869a8[];
 extern "C" char DAT_14331c458[];
 extern "C" char DAT_1433362d4[];
@@ -655,12 +655,10 @@ bool BSShadowDirectionalLight::UpdateCamera(NiCamera* viewCamera) {
 
             // cascade camera
             if (((Struct_14157f080_data*)((char*)this->shadowMapDataList.data + eo))->camera == 0) {
-                unsigned savedTag = tls_memContext;
-                tls_memContext = 0x1d;
+                AutoMemContext tag(MC_RENDER_SHADOWS);
                 void* mem = MemoryManager::Instance().Allocate(0x188, 0, false);
                 char* c = mem ? NiCamera_ctor(mem) : 0;
                 assign_ref((char**)&((Struct_14157f080_data*)((char*)this->shadowMapDataList.data + eo))->camera, c);
-                tls_memContext = savedTag;
             }
             *upd2 = 0;
             {
@@ -871,15 +869,13 @@ bool BSShadowDirectionalLight::UpdateCamera(NiCamera* viewCamera) {
 
             // cascade shader accumulator
             if (((Struct_14157f080_data*)((char*)this->shadowMapDataList.data + eo))->accumulator == 0) {
-                unsigned savedTag = tls_memContext;
-                tls_memContext = 0x1d;
+                AutoMemContext tag(MC_RENDER_SHADOWS);
                 void* mem = MemoryManager::Instance().Allocate(0x180, 0, false);
                 BSShaderAccumulator* acc = (BSShaderAccumulator*)(mem ? BSShaderAccumulator_ctor(mem, 0x63) : 0);
                 assign_ref((char**)&((Struct_14157f080_data*)((char*)this->shadowMapDataList.data + eo))->accumulator, (char*)acc);
                 *(unsigned*)&((Struct_14157f080_x48*)(((Struct_14157f080_shadowMap*)((char*)this->shadowMapDataList.data + eo))->accumulator))->renderMode = 0xe;
                 *(char*)&((Struct_14157f080_x48*)(((Struct_14157f080_shadowMap*)((char*)this->shadowMapDataList.data + eo))->accumulator))->drawDecals = 0;
                 *(char*)&((Struct_14157f080_x48*)(((Struct_14157f080_shadowMap*)((char*)this->shadowMapDataList.data + eo))->accumulator))->drawBlendedDecals = 1;
-                tls_memContext = savedTag;
             }
             ((Struct_14157f080_x48*)(((Struct_14157f080_shadowMap*)((char*)this->shadowMapDataList.data + eo))->accumulator))->activeShadowSceneNode =
                 (unsigned long long)g_pMainShadowSceneNode;

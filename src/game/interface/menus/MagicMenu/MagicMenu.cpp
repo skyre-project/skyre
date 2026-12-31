@@ -1,5 +1,6 @@
 // MagicMenu: the methods of the class, one per function of the original (docs/code-layout.md).
 // Layout: types/MagicMenu.h
+#include "mem_context.h"
 #include "polymorphic_object.h"
 #include "types/GFxMovieView.h"
 #include "types/GMemoryHeap.h"
@@ -203,7 +204,6 @@ struct BSStr {
     uint32_t pad;
 };
 struct Provider;
-extern "C" __declspec(thread) unsigned tls_memContext;
 extern "C" void* MemoryManager_Allocate_0b9f0(unsigned long long size);  // 14010b9f0
 extern "C" void FreeBlockAndNull(void** pp);  // 14010d6a0
 extern "C" bool BSString_Set_0d710(BSStr* self, const char* src, unsigned reserve);  // 14010d710
@@ -284,19 +284,6 @@ extern "C" uint64_t DAT_1432581f0;
 extern "C" int DAT_1433363c4;
 extern "C" int DAT_1433363c8;
 namespace {
-
-struct TagScope {
-    unsigned* slot;
-    unsigned old;
-    __forceinline TagScope(unsigned tag) {
-        slot = &tls_memContext;
-        old = *slot;
-        *slot = tag;
-    }
-    __forceinline ~TagScope() {
-        *slot = old;
-    }
-};
 
 struct GFxVal_140952080 {
     void* p0;
@@ -541,17 +528,6 @@ struct Val {
 extern "C" char DAT_14197a840[];
 extern "C" char DAT_1418f4e60[];
 extern "C" char DAT_14196f460[];
-namespace {
-struct TagScope_140956a60 {
-    unsigned old;
-    explicit TagScope_140956a60(unsigned v) {
-        old = tls_memContext;
-        tls_memContext = v;
-    }
-    ~TagScope_140956a60() { tls_memContext = old; }
-};
-}
-
 // sub_140951e90  name: MagicMenu::MagicMenu  // src: EXE (RTTI MagicMenu; stores vtbl_14197a7f8 as its own vptr)
 // MagicMenu::ctor
 void* MagicMenu::Construct() {
@@ -583,7 +559,7 @@ void MagicMenu::Destruct() {
 // FavoritesMenu::ProcessMessage (sub_140952080)
 __int64 MagicMenu::ProcessMessage(UIMessage* message /* src: GUESS (high) */) {
     SKD_FN(140952080);
-    TagScope tagScope(0x46);
+    AutoMemContext tagScope(MC_UI_SYSTEM);
     unsigned int res = 0;
 
     switch (message->type) {
@@ -1082,7 +1058,7 @@ void MagicMenu::RestoreIndices() {
 // static
 MagicMenu* MagicMenu::Create() {
     SKD_FN(140956a60);
-    TagScope_140956a60 tag(0x46);  // src: GUESS (low) TLS allocation tag held for the duration of the factory
+    AutoMemContext tag(MC_UI_SYSTEM);  // src: GUESS (low) TLS allocation tag held for the duration of the factory
     MagicMenu* self = 0;  // src: GUESS (medium) the MagicMenu object being built
     GMemoryHeap* heap = (*(GMemoryHeap**)&GMemory_pGlobalHeap);  // src: GUESS (medium) allocator/heap object used for the 0x68 allocation
     MagicMenu* alloc = (MagicMenu*)((void* (*)(void*, unsigned, int))heap->vtbl->Alloc_A)(heap, 0x68, 0);  // src: GUESS (medium) raw memory from heap vfunc +0x50

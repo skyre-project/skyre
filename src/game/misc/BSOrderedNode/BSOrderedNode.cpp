@@ -1,5 +1,6 @@
 // BSOrderedNode: the methods of the class, one per function of the original (docs/code-layout.md).
 // Layout: types/BSOrderedNode.h
+#include "mem_context.h"
 #include "types/BSCullingProcess.h"
 #include "types/NiUpdateData.h"
 #include "types/MemoryManager.h"
@@ -18,15 +19,9 @@
 
 // Opaque_141570750_updateData: an object the code only passes on; src: SHAPE (class not known)
 struct Opaque_141570750_updateData;
-extern "C" __declspec(thread) unsigned tls_memContext;
 extern "C" void BSNiNode_CopyMembers(__int64 aw1, __int64 aw2, __int64 aw3);  // 141005030
 extern "C" BSOrderedNode* BSOrderedNode_ctor_70530(void* self);  // 141570530
 namespace {
-struct TagScope {
-    unsigned old;
-    __forceinline TagScope(unsigned tag) : old(tls_memContext) { tls_memContext = tag; }
-    __forceinline ~TagScope() { tls_memContext = old; }
-};
 
 struct BSSubIndexTriShape {
     char pad[0x140];
@@ -53,14 +48,6 @@ extern "C" char vtbl_141b4b6f8[];
 struct BSNiNode;
 struct MemoryManager;
 namespace {
-struct TagScope_141570910 {
-    unsigned old;
-    TagScope_141570910(unsigned t /* src: GUESS (medium) */) {
-        old = tls_memContext;
-        tls_memContext = t;
-    }
-    ~TagScope_141570910() { tls_memContext = old; }
-};
 struct OrderedNode {
     char d[0x140];
     void* operator new(size_t n /* src: GUESS (high) */) {
@@ -75,7 +62,7 @@ struct OrderedNode {
 // BSSubIndexTriShape::CreateClone
 NiObject* BSOrderedNode::CreateClone(void* kCloning /* name src: FO4_PDB */) {
     SKD_FN(141570130);
-    TagScope scope(0x3D);  // src: GUESS (low) -- tag value 0x3D set around the clone allocation
+    AutoMemContext scope(MC_GB_SYSTEM);  // src: GUESS (low) -- tag value 0x3D set around the clone allocation
     BSOrderedNode* clone = (BSOrderedNode*)new BSSubIndexTriShape();  // src: GUESS (medium) -- new clone object
     BSNiNode_CopyMembers((__int64)this, (__int64)clone, (__int64)kCloning);
     // copy the ordered bound and static-bound flag into the clone
@@ -238,7 +225,7 @@ __int64 BSOrderedNode::CopyMembers_141570240(void* apDest__p, __int64 arCloneDat
 // static
 void* BSOrderedNode::Create() {
     SKD_FN(141570910);
-    TagScope_141570910 guard(0x3d);  // src: GUESS (low) (RAII restore of alloc tag)
+    AutoMemContext guard(MC_GB_SYSTEM);  // src: GUESS (low) (RAII restore of alloc tag)
     BSOrderedNode* node = (BSOrderedNode*)OrderedNode::operator new(sizeof(OrderedNode));  // src: GUESS (medium) (raw allocation before ctor)
     if (node) node = node->Construct_141570530();  // ctor runs only on successful allocation (src: GUESS (low))
     return node;  // src: GUESS (low)

@@ -1,5 +1,6 @@
 // NiPSysAirFieldAirFrictionCtlr: the methods of the class, one per function of the original (docs/code-layout.md).
 // Layout: types/NiPSysAirFieldAirFrictionCtlr.h
+#include "mem_context.h"
 #include "types/NiObjectNET.h"
 #include "types/NiCloningProcess.h"
 #include "types/MemoryManager.h"
@@ -7,7 +8,6 @@
 #include <windows.h>
 #include "types/NiPSysModifierFloatCtlr.h"
 #include "types/NiPSysModifierCtlr.h"
-#include "tls_block.h"  // ModuleTlsBlock: typing view of the module TLS block
 #include <intrin.h>
 #include <stddef.h>
 
@@ -54,20 +54,11 @@ struct Struct_140fa43c0_candidate {
 };
 static_assert(sizeof(Struct_140fa43c0_candidate) == 0x18, "Struct_140fa43c0_candidate layout");
 }
-extern "C" __declspec(thread) unsigned tls_memContext;
 #include <stdint.h>
 #include "global_names.h"  // global names
 extern "C" char DAT_141a61228[];
 extern "C" void NiPSysModifierFloatCtlr_CopyMembers();  // 140fc0920
 extern "C" void** NiPSysModifierFloatCtlr_ctor(void** self);  // 140fc0d30
-namespace {
-struct TagScope {
-    unsigned* p;
-    unsigned old;
-    __forceinline TagScope(unsigned* slot, unsigned v) : p(slot), old(*slot) { *slot = v; }
-    __forceinline ~TagScope() { *p = old; }
-};
-}
 extern "C" char DAT_14331f228[];
 extern "C" void operator_delete_sized(void* block, unsigned int size);  // 1415a743c
 extern "C" unsigned long DAT_14369a278;
@@ -106,7 +97,7 @@ struct TagScope_140fa4490 {
 // sub_140fa4180: TLS-tagged allocate+construct NiPSysInitialRotAngleCtlr (0x60 bytes), call helper, restore tag.
 void** NiPSysAirFieldAirFrictionCtlr::CreateClone(NiCloningProcess* kCloning /* src: FO4_PDB */ /* name src: FO4_PDB */ /* src: GUESS (low) */) {
     SKD_FN(140fa4180);
-    TagScope g(&tls_memContext, 0x42);
+    AutoMemContext g(MC_GB_PARTICLES);
     void** block = (void**)MemoryManager::Instance().Allocate(0x60ULL, 0, false);  // src: GUESS (medium)
     void** obj;  // src: GUESS (medium)
     if (block) {
@@ -186,9 +177,7 @@ NiPSysAirFieldAirFrictionCtlr* NiPSysAirFieldAirFrictionCtlr::DeletingDtor(unsig
 // static
 NiPSysAirFieldAirFrictionCtlr* NiPSysAirFieldAirFrictionCtlr::CreateObject() {
     SKD_FN(140fa42b0);
-    unsigned idx = g_tls_index;  // src: GUESS (low) (TLS slot index)
-    ModuleTlsBlock* tls = (ModuleTlsBlock*)((void**)__readgsqword(0x58))[idx];  // src: GUESS (medium) (thread-local storage block)
-    TagScope_140fa42b0 tag((unsigned*)&tls->memContext, 0x42);  // src: GUESS (medium) (scoped TLS tag 0x42)
+    TagScope_140fa42b0 tag((unsigned*)&tls_memContext, 0x42);  // src: GUESS (medium) (scoped TLS tag 0x42)
     void** ctlr = (void**)MemoryManager::Instance().Allocate(0x60, 0, 0);  // src: GUESS (medium) (allocated controller object)
     if (ctlr) {
         ((NiPSysModifierFloatCtlr * (*)(NiPSysModifierFloatCtlr * self /* src: GUESS (medium) */)) NiPSysModifierFloatCtlr_ctor)((NiPSysModifierFloatCtlr*)ctlr);  // src: GUESS (low)

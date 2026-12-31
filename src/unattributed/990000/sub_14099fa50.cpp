@@ -1,5 +1,5 @@
 // name: TMenuFactory<MapMenu,&MapMenu::MenuName>::CreateMenu  // src: LE_MAP (order: between 14099f950 and 1409a1540, callees or strings agree)
-#include "tls_block.h"  // ModuleTlsBlock: typing view of the module TLS block
+#include "mem_context.h"
 #include "types/MapMenu.h"
 #include <intrin.h>
 #include <stddef.h>
@@ -21,8 +21,7 @@ struct TagScope {
 
 // Sets TLS tag 0x46, allocates via vtable slot 0x50 of the global, post-processes, restores tag.
 extern "C" void* sub_14099fa50() {
-    ModuleTlsBlock* tlsBase = (ModuleTlsBlock*)((void**)__readgsqword(0x58))[g_tls_index];  // src: GUESS (medium)
-    TagScope tagGuard((unsigned*)&tlsBase->memContext);  // src: GUESS (medium) (tag slot at +0x768 restored on exit)
+    TagScope tagGuard((unsigned*)&tls_memContext);  // src: GUESS (medium) (tag slot at +0x768 restored on exit)
     GMemoryHeap* factory = GMemory_pGlobalHeap;  // src: GUESS (medium)
     MapMenu* result = (MapMenu*)((void* (*)(void*, unsigned, int))factory->vtbl->Alloc_A)(factory, 0x30598, 0);  // src: GUESS (medium)
     if (result)

@@ -1,5 +1,6 @@
 // archive_index_key12.h -- helpers shared by the bsr5 reconstructions (BSResource archive index / header reader).
 #pragma once
+#include "mem_context.h"
 #include <stddef.h>
 #include <intrin.h>
 #include <new>
@@ -11,13 +12,7 @@ extern "C" void  MemoryManager_OneTimeInit(void*, void*);  // 140cde810
 extern "C" void* MemoryManager_Allocate_size_align_aligned(void*, unsigned long long, int, int);  // 140cde250
 extern "C" char* DAT_14331b4c0;   // global archive index (tree) singleton; the lookup table lives at +0x10
 
-extern "C" __declspec(thread) unsigned tls_memContext;  // +0x768
 
 namespace {
-struct TagScope {
-  unsigned old;
-  TagScope(unsigned v) { old = tls_memContext; tls_memContext = v; }
-  ~TagScope() { tls_memContext = old; }
-};
 struct K12 { unsigned a, b, c; };
 }

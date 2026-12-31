@@ -1,5 +1,6 @@
 // name: TESWorldSpace::UnloadGridCell  // src: GUESS (confidence: medium) (removes grid-key entry from hash table, demotes refs, calls GetSkyCell on worldspace)
 // sub_140292990: unloads cell grid entry and updates associated references
+#include "mem_context.h"
 #include "polymorphic_object.h"
 #include "types/IOTask.h"
 #include "types/Struct_140291f50.h"
@@ -15,7 +16,6 @@
 #include "skd_ints.h"
 #include "global_names.h"  // global names
 
-extern "C" __declspec(thread) unsigned tls_memContext;
 
 extern "C" char* DAT_1432303b8;
 extern "C" long long DAT_14331f570;
@@ -40,19 +40,6 @@ extern "C" void BSCRC32_CRC_4Bytes(unsigned* out, unsigned long long key);  // 1
 extern "C" void BSTaskManager_CancelTask(long long self, long long* task, unsigned long long p3, unsigned long long p4);  // 140fc2e10
 
 namespace {
-
-struct TagScope {
-    unsigned* slot;
-    unsigned old;
-    __forceinline TagScope(unsigned tag) {
-        slot = &tls_memContext;
-        old = *slot;
-        *slot = tag;
-    }
-    __forceinline ~TagScope() {
-        *slot = old;
-    }
-};
 
 struct NiPointer {
     void* p;
@@ -131,7 +118,7 @@ __forceinline bool bit_test(unsigned v, int shift) {
 // locals: src: GUESS (confidence: medium) (named from their use)
 extern "C" void sub_140292990(Struct_140291f50* self /* src: GUESS (medium) */, short gridX /* src: GUESS (medium) */, unsigned short gridY /* src: GUESS (medium) */) {
     char dummy_a8;
-    TagScope tag(0x6B);
+    AutoMemContext tag(MC_GAME_WORLD);
 
     TESWorldSpace* worldSpace = (TESWorldSpace*)TES_GetWorldSpace(g_tes);  // src: GUESS (medium)
     if (worldSpace && (worldSpace->flags & 0x40) == 0) {

@@ -1,5 +1,6 @@
 // BSStream: the methods of the class, one per function of the original (docs/code-layout.md).
 // Layout: types/BSStream.h
+#include "mem_context.h"
 #include "types/MemoryManager.h"
 #include "types/NiRefObject.h"
 #include "ref_release.h"
@@ -241,7 +242,6 @@ static_assert(sizeof(Struct_140fd1a80_bucketNode) == 0x18, "Struct_140fd1a80_buc
 }
 extern "C" __declspec(dllimport) int strcat_s(char* dst, size_t n, const char* src);
 extern "C" int NiStream_RegisterLoader(const char* name, void* createFn) throw(...);
-extern "C" __declspec(thread) unsigned int tls_memContext;  // which part of the game allocates memory on this thread
 extern "C" void* DAT_14331c500;
 extern "C" char DAT_1418245e0[];
 extern "C" char str_141a6a540[];
@@ -308,7 +308,7 @@ struct TlsTag {
     int old;
     // Sets the per-thread TLS flag to 8 for the duration of registration.
     TlsTag() {
-        p = (int*)(*((char**)__readgsqword(0x58) + (unsigned)g_tls_index) + 0x768);
+        p = (int*)&tls_memContext;
         old = *p;
         *p = 8;
     }
@@ -694,21 +694,13 @@ long long BSStream::GetCreatorFunction(long long apObjectName /* name src: FO4_P
     return 0;
 }
 
-namespace {
-struct LoaderTag {
-    unsigned int saved;
-    LoaderTag(unsigned int tag) : saved(tls_memContext) { tls_memContext = tag; }
-    ~LoaderTag() { tls_memContext = saved; }
-};
-}
-
 // sub_140fd1d50  name: BSStream::InitLoaders  // src: FO4_PDB (BSStream::InitLoaders, obj order: same position between paired neighbours, sim 0.93)
 // sub_140fd1d50: registers ~36 Bethesda node/extra-data/particle factory names under a TLS tag guard (set 8, restore on exit).
 // static
 // body: MUDCRAB (gamebryo/nimain/FreeFunction_fd1d50.cpp)
 void BSStream::InitLoaders() throw(...) {
     SKD_FN(140fd1d50);
-    LoaderTag tag(8);  // the allocation tag, restored on exit
+    AutoMemContext tag(MC_FILE_SYSTEM);  // the allocation tag, restored on exit
     NiStream_RegisterLoader("BSReference", (void*)BSReference_Create);
     NiStream_RegisterLoader("BSNodeReferences", (void*)BSNodeReferences_Create);  // BSNodeReferences::Create
     NiStream_RegisterLoader("NiBSBoneLODController", (void*)NiBSBoneLODController_CreateObject);

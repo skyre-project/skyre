@@ -113,7 +113,7 @@ TESGlobal* ContainerItemExtra::InitItem(TESObjectCONT* name /* src: GUESS (low) 
 void ContainerItemExtra::AddToExtraDataList(ExtraDataList* a, TESBoundObject* b) {
     SKD_FN(140156060);
     Struct_140156060_self* self = (Struct_140156060_self*)this;
-    TagScope tag(0x61);  // src: GUESS (low) allocation-tag scope guard, name from the tag value
+    AutoMemContext tag(MC_GAME_EXTRADATA);  // src: GUESS (low) allocation-tag scope guard, name from the tag value
     if (a != nullptr) {
         if (*(char**)self != nullptr) {
             ExtraDataList_SetOwnership(a, *(char**)self, b);

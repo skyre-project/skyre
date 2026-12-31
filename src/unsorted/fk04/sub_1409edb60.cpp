@@ -1,5 +1,6 @@
 // name: `anonymous namespace'::SingleSimpleArgument<bool>::operator()  // src: GUESS (confidence: high) (by vtable slot: slot 0x1 of BSScript::IFunctionArguments; 16 of 16 other sourced functions in this slot have the name)
 // sub_1409edb60: resizes output variable array to 1 and copies a boolean BSScript::Variable into element 0
+#include "mem_context.h"
 #include "types/SingleSimpleArgument.h"
 #include <stdint.h>
 
@@ -19,22 +20,11 @@ struct TypeInfo {
 struct Variant;
 }
 
-extern "C" __declspec(thread) unsigned tls_memContext;
 extern "C" bool BSTArray_T_SetSize(void* a, unsigned int n);  // 1409d5630
 extern "C" void BSScript_Variable_Cleanup(void* v) throw(...);  // 141491a00
 extern "C" void BSScript_Variable_Assign(void* dst, void* src) throw(...);  // 141491b00
 
 namespace {
-struct TagScope {
-    unsigned old;
-    __forceinline TagScope(unsigned tag) {
-        old = tls_memContext;
-        tls_memContext = tag;
-    }
-    __forceinline ~TagScope() {
-        tls_memContext = old;
-    }
-};
 
 struct Variant {
     uint64_t type;
@@ -52,7 +42,7 @@ struct Variant {
 }
 
 extern "C" bool sub_1409edb60(SingleSimpleArgument* self, Arr* output /* src: GUESS (medium) */) throw(...) {
-    TagScope scope(0x14);
+    AutoMemContext scope(MC_VM_SYSTEM);
     BSTArray_T_SetSize(output, 1u);
     {
         Variant v(((const char*)self)[8] != 0);

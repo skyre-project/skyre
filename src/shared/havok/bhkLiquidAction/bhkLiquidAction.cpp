@@ -1,7 +1,7 @@
 // bhkLiquidAction: the methods of the class, one per function of the original (docs/code-layout.md).
 // Layout: types/bhkLiquidAction.h
+#include "mem_context.h"
 #include "types/hkpConstraintData.h"
-#include "tls_block.h"  // ModuleTlsBlock: typing view of the module TLS block
 #include "types/NiNode.h"
 #include "types/NiAVObject.h"
 #include "types/MemoryManager.h"
@@ -188,7 +188,6 @@ extern "C" unsigned int DAT_1420d2520;
 extern "C" void* DAT_1420d2528;
 extern "C" void* DAT_1420d2538;
 extern "C" int DAT_143338a70;
-extern "C" __declspec(thread) unsigned int tls_memContext;
 namespace {
 
 struct ListNode {
@@ -222,7 +221,7 @@ struct LiquidAction : BaseAction {
         vftable = vtbl_141a90c20;
         unsigned int* tlsSlot = &tls_memContext;
         unsigned int oldTag = *tlsSlot;
-        *tlsSlot = 0x31;
+        *tlsSlot = MC_HAVOK_ACTION;
 
         unsigned long long k = key20;
         if (k) {
@@ -374,11 +373,6 @@ struct TagScope {
 typedef uint64_t u64;
 extern "C" long long bhkUnaryAction_CopyCinfo(bhkRefObject* obj /* src: GUESS (medium) */, void* block /* src: GUESS (medium) */);  // 141090fa0
 namespace {
-struct TagScope_1410be9e0 {
-    unsigned old;
-    __forceinline TagScope_1410be9e0(unsigned tag) : old(tls_memContext) { tls_memContext = tag; }
-    __forceinline ~TagScope_1410be9e0() { tls_memContext = old; }
-};
 
 struct Block20 {
     uint64_t f0;
@@ -399,16 +393,6 @@ struct Block20 {
 };
 }
 typedef unsigned long long u64;
-namespace {
-struct TagScope_1410beb10 {
-    unsigned old;
-    __forceinline TagScope_1410beb10() {
-        old = tls_memContext;
-        tls_memContext = 0x31;
-    }
-    __forceinline ~TagScope_1410beb10() { tls_memContext = old; }
-};
-}
 extern "C" void* bhkUnaryAction_LoadBinary(bhkUnaryAction* self /* src: GUESS (high) */, NiStream* ctx /* src: GUESS (medium) */);  // 141090a30
 extern "C" long long bhkUnaryAction_SaveBinary(bhkUnaryAction* self /* src: GUESS (medium) */, NiStream* stream /* src: GUESS (medium) */);  // 141090af0
 namespace {
@@ -649,8 +633,7 @@ void bhkLiquidAction::Update(float dt /* src: GUESS (medium) */) {
 // sub_1410be910: TLS-tagged scope around MM alloc (0x58), construct via sub_1410bf080, then sub_141090d30 call
 void* bhkLiquidAction::Clone(void* data /* src: GUESS (low) */) {
     SKD_FN(1410be910);
-    ModuleTlsBlock** tls = (ModuleTlsBlock**)__readgsqword(0x58);  // src: GUESS (medium)
-    int* tagSlot = (int*)&tls[g_tls_index]->memContext;  // per-thread tag slot, scoped below (src: GUESS (low))
+    int* tagSlot = (int*)&tls_memContext;  // per-thread tag slot, scoped below (src: GUESS (low))
     TagScope guard(tagSlot, 0x31);  // src: GUESS (low)
     bhkLiquidAction* mem = (bhkLiquidAction*)MemoryManager::Instance().Allocate(0x58, 0, 0);  // raw allocation, 0x58 bytes (src: GUESS (low))
     bhkLiquidAction* result;  // src: GUESS (medium)
@@ -668,7 +651,7 @@ void* bhkLiquidAction::Clone(void* data /* src: GUESS (low) */) {
 // sub_1410be9e0: lazy-allocate and populate 0x20-byte param block at self+0x18
 bhkSerializable* bhkLiquidAction::GetOrCreateSerializable(bool* outWasEmpty /* src: GUESS (medium) */) {
     SKD_FN(1410be9e0);
-    TagScope_1410be9e0 tag(0x31);
+    AutoMemContext tag(MC_HAVOK_ACTION);
     bhkSerializable* existing = this->serializable;  // src: GUESS (medium)
     *outWasEmpty = (existing == nullptr);
     if (!existing) {
@@ -685,22 +668,13 @@ bhkSerializable* bhkLiquidAction::GetOrCreateSerializable(bool* outWasEmpty /* s
     return this->serializable;
 }
 
-namespace {
-// sets the thread's allocation tag for a scope
-struct AllocTagScope1410beb10 {
-    unsigned int previous;
-    explicit AllocTagScope1410beb10(unsigned int tag) : previous(tls_memContext) { tls_memContext = tag; }
-    ~AllocTagScope1410beb10() { tls_memContext = previous; }
-};
-}
-
 // sub_1410beb10  name: bhkLiquidAction::KillCinfo  // src: LE_MAP (by vtable slot, confidence: high: slot 0x2b of bhkSerializable; 4 of 4 other sourced functions in this slot have the name)
 // sub_1410beb10: cloned from sub_1410c0570 (same instruction shape; address references re-pointed by shapeclone.py)
 // Under alloc-tag 0x31 scope: if flag set, free the object at +0x18 via the MemoryManager heap and clear it.
 // body: MUDCRAB (leaves/ScopedScrapFree.cpp)
 void bhkLiquidAction::KillCinfo(bool doFree /* src: GUESS (high) */) {
     SKD_FN(1410beb10);
-    AllocTagScope1410beb10 tag(0x31);
+    AutoMemContext tag(MC_HAVOK_ACTION);
     if (doFree) {
         void* serializable = this->serializable;
         if (serializable) {
@@ -771,7 +745,7 @@ bhkLiquidAction* bhkLiquidAction::DeletingDtor(unsigned int deleteFlags /* src: 
 unsigned long long* bhkLiquidAction::SetTargetObject(unsigned long long key /* src: GUESS (medium) */) {
     SKD_FN(1410bddf0);
     char** tlsBase = (char**)__readgsqword(0x58);  // src: GUESS (low)
-    int* tagSlot = (int*)(tlsBase[g_tls_index] + 0x768);  // src: GUESS (medium)
+    int* tagSlot = (int*)&tls_memContext;  // src: GUESS (medium)
     TagScope_1410bddf0 tag(tagSlot);  // restores the previous tag word on every return path
     QW* ret = (QW*)tlsBase;  // src: GUESS (medium)
     unsigned long long keyBuf[5];  // src: GUESS (medium)
@@ -844,8 +818,7 @@ bhkLiquidAction* bhkLiquidAction::Create_1410be870() {
 bhkLiquidAction* bhkLiquidAction::Create_1410bee10() {
     SKD_FN(1410bee10);
     // Per-thread block; the 0x768 slot is tagged for the duration of the allocation.
-    ModuleTlsBlock* base = (ModuleTlsBlock*)*(void**)((char*)__readgsqword(0x58) + (unsigned long long)g_tls_index * 8);  // src: GUESS (medium)
-    TagScope_1410bee10 tagScope((unsigned*)&base->memContext);  // src: GUESS (medium)
+    TagScope_1410bee10 tagScope((unsigned*)&tls_memContext);  // src: GUESS (medium)
     bhkLiquidAction* allocation = (bhkLiquidAction*)MemoryManager::Instance().Allocate(0x58, 0, 0);  // src: GUESS (medium)
     if (allocation)
         allocation = allocation->Construct();  // src: GUESS (low)

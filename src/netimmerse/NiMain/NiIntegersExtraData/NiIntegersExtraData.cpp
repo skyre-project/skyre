@@ -1,5 +1,6 @@
 // NiIntegersExtraData: the methods of the class, one per function of the original (docs/code-layout.md).
 // Layout: types/NiIntegersExtraData.h
+#include "mem_context.h"
 #include "types/NiBinaryStream.h"
 #include "types/NiExtraData.h"
 #include "types/NiStream.h"
@@ -21,19 +22,6 @@ extern "C" void crt_NiFree(const char* a) throw(...);  // 140eaca30
 extern "C" char DAT_141a4dc10[];
 extern "C" void operator_delete_sized(void* block, unsigned long long size) throw(...);  // 1415a743c
 struct MemoryManager;
-namespace {
-extern "C" __declspec(thread) unsigned tls_memContext;  // module TLS +0x768: the allocation-tag word
-
-struct TagScope {
-    unsigned old;
-    TagScope(unsigned v) {
-        old = tls_memContext;
-        tls_memContext = v;
-    }
-    ~TagScope() { tls_memContext = old; }
-};
-}
-
 // sub_140f12590  name: NiIntegersExtraData::LoadBinary  // src: COMMONLIB (vtable slot 0x18: void LoadBinary(NiStream& a_stream) override)
 // sub_140f12590: size-prefixed buffer setup via a2->[0x298] callback; allocates 4*count bytes at a1+0x20 when count != 0.
 int NiIntegersExtraData::LoadBinary_140f12590(NiStream* stream) {
@@ -167,7 +155,7 @@ bool NiIntegersExtraData::IsEqual(NiObject* object) {
 // static
 NiIntegersExtraData* NiIntegersExtraData::CreateObject_140f12770() {
     SKD_FN(140f12770);
-    TagScope tag(0x3e);
+    AutoMemContext tag(MC_GB_EXTRADATA);
     NiIntegersExtraData* obj = (NiIntegersExtraData*)MemoryManager::Instance().Allocate(0x28, 0, false);  // src: GUESS (medium)
     if (obj) {
         obj->Construct_140ef9a70();  // src: GUESS (low)

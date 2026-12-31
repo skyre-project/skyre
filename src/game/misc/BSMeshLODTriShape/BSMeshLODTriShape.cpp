@@ -1,5 +1,7 @@
 // BSMeshLODTriShape: the methods of the class, one per function of the original (docs/code-layout.md).
 // Layout: types/BSMeshLODTriShape.h
+#include "mem_context.h"
+#include "mem_context.h"
 #include "types/BSFadeNode.h"
 #include "types/MemoryManager.h"
 #include "types/BSTriShape.h"
@@ -16,16 +18,10 @@
 #include "skd_ints.h"
 #include "global_names.h"  // global names
 
-extern "C" __declspec(thread) unsigned tls_memContext;
 extern "C" void* vtbl_141b4b4b8[];
 extern "C" long long BSTriShape_CopyMembers(char* src /* src: GUESS (medium) */, char* dst /* src: GUESS (medium) */, void* cloningProcess /* src: GUESS (medium) */);  // 140ef1ba0
 extern "C" BSTriShape* BSTriShape_ctor_f2250(void* base /* src: GUESS (medium) */);  // 140ef2250
 namespace {
-struct TagScope {
-    unsigned old;
-    __forceinline TagScope(unsigned tag) : old(tls_memContext) { tls_memContext = tag; }
-    __forceinline ~TagScope() { tls_memContext = old; }
-};
 
 struct BSMeshLODTriShape_14156f970 {
     char pad[0x170];
@@ -45,49 +41,18 @@ extern "C" char DAT_141b4b4b8[];
 extern "C" char BSGeometry_OnVisible(BSGeometry* self, NiCullingProcess* process, unsigned int alphaGroupIndex);  // 140efc980
 extern "C" int BSMeshLODTriShape_GetNumPrimitivesAtLodMode(BSMeshLODTriShape* self, unsigned int countOrSlot);  // 14156fe50
 extern "C" char NiSkinPartition_GetLevelActive(void* obj, unsigned int hi, unsigned int lo);  // 140f085b0
-namespace {
-struct TagScope_14156fee0 {
-    unsigned old;
-    TagScope_14156fee0() {
-        old = tls_memContext;
-        tls_memContext = 0x43;
-    }
-    ~TagScope_14156fee0() { tls_memContext = old; }
-};
-}
 extern "C" void operator_delete_sized(void* block, unsigned int size);  // 1415a743c
 struct BSTriShape;
 struct MemoryManager;
-namespace {
-
-struct TagScope_14156fbd0 {
-    int* slot;
-    int old;
-    __forceinline TagScope_14156fbd0(int v) : slot((int*)&tls_memContext) {
-        old = *slot;
-        *slot = v;
-    }
-    __forceinline ~TagScope_14156fbd0() { *slot = old; }
-};
-}
 typedef long long i64;
 struct BSTriShape_141570020;
 extern "C" unsigned DAT_14369a278;
-namespace {
-struct TagScope_141570020 {
-    unsigned* slot;
-    unsigned old;
-    TagScope_141570020(unsigned* s, unsigned v) : slot(s), old(*s) { *s = v; }
-    ~TagScope_141570020() { *slot = old; }
-};
-}
-
 // sub_14156f970  name: BSMeshLODTriShape::CreateClone  // src: COMMONLIB (slot 0x17 of vtbl_141b4b4b8 (RTTI BSMeshLODTriShape) = BSTriShape::CreateClone in include/RE/B/BSTriShape.h)
 // BSMeshLODTriShape::CreateClone
 NiObject* BSMeshLODTriShape::CreateClone(void* cloningProcess /* src: GUESS (medium) */) {
     SKD_FN(14156f970);
     BSMeshLODTriShape* self = this;
-    TagScope scope(0x3D);  // src: GUESS (medium)
+    AutoMemContext scope(MC_GB_SYSTEM);  // src: GUESS (medium)
     BSMeshLODTriShape* clone = (BSMeshLODTriShape*)new BSMeshLODTriShape_14156f970();  // src: GUESS (high)
     BSTriShape_CopyMembers((char*)self, (char*)clone, cloningProcess);
     clone->lod0TriangleCount = this->lod0TriangleCount;
@@ -137,7 +102,7 @@ BSMeshLODTriShape* BSMeshLODTriShape::Construct() {
 // sub_14156fee0: TLS-tagged dispatch on record flags; calls helpers, restores tag word.
 char BSMeshLODTriShape::OnVisible(NiCullingProcess* cullProcess /* src: GUESS (low) */, unsigned int alphaGroupIndex /* src: GUESS (low) */) {
     SKD_FN(14156fee0);
-    TagScope_14156fee0 tag;
+    AutoMemContext tag(MC_GB_MESH);
     BSShaderProperty* shaderProp = this->shaderProperty;  // src: GUESS (medium) shader property of this
     BSFadeNode* state = shaderProp->fadeNode;  // src: GUESS (low) raw record bytes
     unsigned char flagGroup = (char)state->fadeStateFlags & 0x70;  // src: GUESS (low)
@@ -186,7 +151,7 @@ BSMeshLODTriShape* BSMeshLODTriShape::DeletingDtor(unsigned int flags /* src: GU
 // static
 BSMeshLODTriShape* BSMeshLODTriShape::CreateObject_14156fbd0() {
     SKD_FN(14156fbd0);
-    TagScope_14156fbd0 tag(0x3D);
+    AutoMemContext tag(MC_GB_SYSTEM);
     char* newObj = (char*)MemoryManager::Instance().Allocate(0x170ull, 0u, false);  // src: GUESS (confidence: medium)
     if (newObj) {
         ((BSTriShape * (*)(void* p)) BSTriShape_ctor_f2250)(newObj);
@@ -249,8 +214,8 @@ unsigned int BSMeshLODTriShape::GetNumPrimitivesAtLodMode(unsigned int countOrSl
 // static
 BSMeshLODTriShape* BSMeshLODTriShape::Create() {
     SKD_FN(141570020);
-    unsigned* slot = (unsigned*)((char*)((char**)__readgsqword(0x58))[g_tls_index] + 0x768);
-    TagScope_141570020 tag(slot, 0x3d);
+    unsigned* slot = &tls_memContext;
+    AutoMemContext tag(MC_GB_SYSTEM);
     char* newObj = (char*)MemoryManager::Instance().Allocate(0x170, 0, false);  // src: GUESS (confidence: medium)
     if (newObj) {
         ((BSTriShape_141570020 * (*)(void* self)) BSTriShape_ctor_f2250)(newObj);

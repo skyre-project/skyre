@@ -21,7 +21,7 @@ struct ResetQueue : LFQueue {           // the queue with what it keeps for each
     u32 unk30;                          // 30
 };
 extern "C" void FN(char* self, char keep) {
-    TagScope tag(4);
+    AutoMemContext tag(MC_CORE_TASK);
     u32* tab = (u32*)((ResetQueue*)self)->threads;
     u32 cnt = *tab;
     void* nb = 0;

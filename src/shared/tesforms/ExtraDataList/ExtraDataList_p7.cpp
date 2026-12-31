@@ -1,8 +1,8 @@
 // ExtraDataList: the methods of the class, one per function of the original (docs/code-layout.md).
 // Layout: types/ExtraDataList.h
 // Part 7: methods whose helper headers / declarations cannot share a translation unit with ExtraDataList.cpp.
+#include "mem_context.h"
 #include "polymorphic_object.h"
-#include "tls_block.h"  // ModuleTlsBlock: typing view of the module TLS block
 #include "types/TESObjectCELL.h"
 #include "types/BSExtraData.h"
 #include "types/MemoryManager.h"
@@ -67,7 +67,6 @@ struct TagScope_14015f490 {
     ~TagScope_14015f490() { *p = old; }
 };
 }
-extern "C" __declspec(thread) unsigned int tls_memContext;
 namespace {
 struct TagScope_14015f5a0 {
     int* slot;
@@ -117,24 +116,8 @@ struct LockGuard {
 }
 extern "C" void* ExtraDataList_Add(char* self, BSExtraData* arg);  // 14017e0e0
 extern "C" char DAT_1417e9cf8[];
-namespace {
-struct TagScope_140161b30 {
-    unsigned* slot;
-    unsigned old;
-    TagScope_140161b30(unsigned v) : slot(&tls_memContext), old(*slot) { *slot = v; }
-    ~TagScope_140161b30() { *slot = old; }
-};
-}
 extern "C" void ExtraRunOncePacks_AddRunOncePack(void* node, TESPackage* a, unsigned long long);  // 1401827d0
 namespace {
-struct TagScope_1401622d0 {
-    unsigned old;
-    TagScope_1401622d0(unsigned v) {
-        old = tls_memContext;
-        tls_memContext = v;
-    }
-    ~TagScope_1401622d0() { tls_memContext = old; }
-};
 struct AutoLock_1401622d0 {
     void* p;
     explicit AutoLock_1401622d0(void* l) : p(l) { BSReadWriteLock_LockForWrite((volatile unsigned long*)l); }
@@ -166,31 +149,9 @@ struct LockGuard_140162c40 {
 };
 }
 extern "C" ExtraTextDisplayData* ExtraDataList_GetTextData(void* self);  // 140162e90
-namespace {
-struct TagScope_140163110 {
-    unsigned int* ptr;  // src: GUESS (low)
-    unsigned int old;  // src: GUESS (low)
-    __forceinline TagScope_140163110(unsigned int tag) {
-        ptr = &tls_memContext;
-        old = *ptr;
-        *ptr = tag;
-    }
-    __forceinline ~TagScope_140163110() {
-        *ptr = old;
-    }
-};
-}
 extern "C" void ExtraFriendHits_AddHit(void* node /* src: GUESS (medium) */);  // 140185180
 extern "C" unsigned int ExtraFriendHits_GetHitCount(void* node /* src: GUESS (medium) */);  // 140185260
 namespace {
-struct TagScope_140163cf0 {
-    unsigned old;  // src: GUESS (medium) saved previous alloc tag
-    TagScope_140163cf0(unsigned v /* src: GUESS (medium) */) {
-        old = tls_memContext;
-        tls_memContext = v;
-    }
-    ~TagScope_140163cf0() { tls_memContext = old; }
-};
 struct AutoLock_140163cf0 {
     void* p;  // src: GUESS (medium) held lock pointer
     explicit AutoLock_140163cf0(void* l /* src: GUESS (medium) */) : p(l) { BSReadWriteLock_LockForWrite((volatile unsigned long*)l); }
@@ -260,9 +221,7 @@ struct Guard_140170a50 {
 // Scoped TLS tag save/set/restore at module TLS +0x768, plus lookup/alloc helper for the lock at self+0x18.
 void* ExtraDataList::GetOrAddExtra(TESObjectREFR* src /* src: GUESS (low) */) {
     SKD_FN(14015f490);
-    unsigned idx = g_tls_index;
-    ModuleTlsBlock* tls = (ModuleTlsBlock*)((char**)__readgsqword(0x58))[idx];
-    TagScope_14015f490 tag((int*)&tls->memContext);
+    TagScope_14015f490 tag((int*)&tls_memContext);
     clib::BSReadWriteLock* lock = &this->_lock;  // src: GUESS (medium)
     BSReadWriteLock_LockForWrite((volatile unsigned long*)lock);
     BSExtraData* extra = ((BaseExtraList*)this)->GetExtraByType(0xAF);  // src: GUESS (low)
@@ -309,7 +268,7 @@ BSExtraData* ExtraDataList::GetOrCreateStartingPosition(TESObjectREFR* refr /* s
 // value is null), or create a new 0x18-byte entry via sub_140181480(mem, value).
 void ExtraDataList::SetExtraPointer(TESObjectCELL* value /* src: GUESS (medium) */) {
     SKD_FN(14015fed0);
-    TagScope t(0x61);  // src: GUESS (low) alloc tag 0x61
+    AutoMemContext t(MC_GAME_EXTRADATA);  // src: GUESS (low) alloc tag 0x61
     Guard g(&this->_lock);  // src: GUESS (medium) list lock guard
     ExtraPersistentCell* entry = (ExtraPersistentCell*)((BaseExtraList*)this)->GetExtraByType(0x22);  // src: GUESS (medium) entry of type 0x22
     if (entry == 0) {
@@ -332,7 +291,7 @@ void ExtraDataList::SetExtraPointer(TESObjectCELL* value /* src: GUESS (medium) 
 // 0x18-byte entry {vtbl_1417e9bf8, 0, value}.
 void ExtraDataList::SetTimeLeft(float v /* src: GUESS (high) */) {
     SKD_FN(140160860);
-    TagScope t(0x61);  // src: GUESS (medium) (alloc tag scope)
+    AutoMemContext t(MC_GAME_EXTRADATA);  // src: GUESS (medium) (alloc tag scope)
     Guard_140160860 g(&this->_lock);  // src: GUESS (medium) (list lock at +0x18)
     ExtraTimeLeft* e = (ExtraTimeLeft*)((BaseExtraList*)this)->GetExtraByType(0x27);  // src: GUESS (medium) (existing entry lookup)
     if (e) {
@@ -354,7 +313,7 @@ void ExtraDataList::SetTimeLeft(float v /* src: GUESS (high) */) {
 // 0x18-byte entry {vtbl_1417e9c18, 0, value}.
 void ExtraDataList::SetCurrentCharge(float value /* src: GUESS (high) */) {
     SKD_FN(140160960);
-    TagScope t(0x61);  // src: GUESS (low) allocation tag scope for the update
+    AutoMemContext t(MC_GAME_EXTRADATA);  // src: GUESS (low) allocation tag scope for the update
     Guard_140160960 g(&this->_lock);  // src: GUESS (medium) RAII holder for the list lock
     ExtraCharge* entry = (ExtraCharge*)((BaseExtraList*)this)->GetExtraByType(0x28);  // src: GUESS (medium) existing type-0x28 entry, or null
     if (entry) {
@@ -393,7 +352,7 @@ void* ExtraDataList::SetSoul(unsigned int value /* src: GUESS (medium) */) {
 // sub_140161b30: TLS-tagged lock section; updates or allocates a 0x18-byte package and attaches it to self.
 void* ExtraDataList::SetTrespassPackageExtra(TrespassPackage* payload /* src: GUESS (medium) */) {
     SKD_FN(140161b30);
-    TagScope_140161b30 tag(0x61);  // src: GUESS (medium) allocation tag held for the whole call
+    AutoMemContext tag(MC_GAME_EXTRADATA);  // src: GUESS (medium) allocation tag held for the whole call
     BSReadWriteLock_LockForWrite((volatile unsigned long*)(&this->_lock));
     BSExtraData* oldRet;  // src: GUESS (low)
     ExtraTresPassPackage* node = (ExtraTresPassPackage*)((BaseExtraList*)this)->GetExtraByType(0x1a);  // src: GUESS (medium)
@@ -422,7 +381,7 @@ void* ExtraDataList::SetTrespassPackageExtra(TrespassPackage* payload /* src: GU
 // sub_1401827d0(node, a, flag).
 void ExtraDataList::SetRunOnceExtraPackage(TESPackage* data /* src: GUESS (low) */, bool flag /* src: GUESS (medium) */) {
     SKD_FN(1401622d0);
-    TagScope_1401622d0 tag(0x61);  // src: GUESS (medium) (RAII alloc tag scope)
+    AutoMemContext tag(MC_GAME_EXTRADATA);  // src: GUESS (medium) (RAII alloc tag scope)
     AutoLock_1401622d0 lock(&this->_lock);  // src: GUESS (medium) (RAII guard on the lock at +0x18)
     char* node = (char*)((BaseExtraList*)this)->GetExtraByType(0x1b);  // src: GUESS (medium) (entry for key 0x1b, null if missing)
     if (node == 0) {
@@ -472,7 +431,7 @@ bool ExtraDataList::HasFollower(unsigned* key /* src: GUESS (medium) */) {
 void ExtraDataList::ClearMatchingTextData(uint64_t expectedNameText /* src: GUESS (low) */, uint64_t expectedOwnerQuest /* src: GUESS (low) */) {
     SKD_FN(140163110);
     // Tag 0x61 is held while the matching node is looked up and removed.
-    TagScope_140163110 scope(0x61);  // src: GUESS (low)
+    AutoMemContext scope(MC_GAME_EXTRADATA);  // src: GUESS (low)
     // Node lookup is ExtraDataList::ResolveRecord0x99 (sub_140162e90).
     ExtraTextDisplayData* node = ExtraDataList_GetTextData(this);  // src: GUESS (medium)
     if (node && (uint64_t)node->displayNameText == expectedNameText && (uint64_t)node->ownerQuest == expectedOwnerQuest) {
@@ -485,7 +444,7 @@ void ExtraDataList::ClearMatchingTextData(uint64_t expectedNameText /* src: GUES
 // (0x28 bytes, ctor sub_14017b2c0), run sub_140185180 on it and return sub_140185260(node).
 unsigned int ExtraDataList::AddFriendHit() {
     SKD_FN(140163cf0);
-    TagScope_140163cf0 tag(0x61);  // src: GUESS (medium) alloc tag scope
+    AutoMemContext tag(MC_GAME_EXTRADATA);  // src: GUESS (medium) alloc tag scope
     AutoLock_140163cf0 lock(&this->_lock);  // src: GUESS (medium) list lock at +0x18
     char* node = (char*)((BaseExtraList*)this)->GetExtraByType(0x44);  // src: GUESS (medium) find existing node
     if (node == 0) {
@@ -527,10 +486,8 @@ unsigned char ExtraDataList::IsProtectedFromAlias() {
 // sub_140172fa0: sets TLS tag 0x61, locks a1+0x18, lazily gets/creates an object at a1 (+0x8C lookup), calls sub_140188e00, unlocks, restores tag.
 void ExtraDataList::AddPromotedRefOwner(TESForm* item /* src: GUESS (medium) */) {
     SKD_FN(140172fa0);
-    unsigned tlsIndex = g_tls_index;  // src: GUESS (high)
-    ModuleTlsBlock* tlsBlock = (ModuleTlsBlock*)*(char**)((char*)__readgsqword(0x58) + (unsigned long long)tlsIndex * 8);  // src: GUESS (medium)
     // Tag is set for the duration of this call and restored by the guard's destructor.
-    TagGuard tagGuard((int*)&tlsBlock->memContext);  // src: GUESS (medium)
+    TagGuard tagGuard((int*)&tls_memContext);  // src: GUESS (medium)
     BSReadWriteLock_LockForWrite((volatile unsigned long*)&this->_lock);
     LockGuard_140172fa0 lockGuard((char*)&this->_lock);  // src: GUESS (medium)
     char* entry = (char*)((BaseExtraList*)this)->GetExtraByType(0x8C);  // src: GUESS (low)
@@ -551,7 +508,7 @@ void ExtraDataList::AddPromotedRefOwner(TESForm* item /* src: GUESS (medium) */)
 // value is -1), or create a new 0x18-byte entry via sub_1401814d0(mem, value).
 void ExtraDataList::SetRank(int value /* src: GUESS (high) */) {
     SKD_FN(14015ffd0);
-    TagScope t(0x61);  // src: GUESS (medium) allocation tag scope
+    AutoMemContext t(MC_GAME_EXTRADATA);  // src: GUESS (medium) allocation tag scope
     Guard_14015ffd0 g(&this->_lock);  // src: GUESS (medium) RAII lock on the list's read/write lock
     ExtraRank* entry = (ExtraRank*)((BSExtraData * (*)(void*, int)) BaseExtraList_GetExtraByType)(this, 0x23);  // src: GUESS (medium) entry of type 0x23
     if (entry == 0) {
@@ -575,7 +532,7 @@ void ExtraDataList::SetRank(int value /* src: GUESS (high) */) {
 void ExtraDataList::SetLevCreaModifier(int value /* src: GUESS (medium) */) {
     SKD_FN(1401693e0);
     BaseExtraList* self = (BaseExtraList*)this;
-    TagScope tagScope(0x61);  // src: GUESS (low)
+    AutoMemContext tagScope(MC_GAME_EXTRADATA);  // src: GUESS (low)
     Guard_1401693e0 lockGuard((char*)&((ExtraDataList*)self)->_lock);  // src: GUESS (low)
     if (value == 4) {
         // default value: remove the level-creature entry

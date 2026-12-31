@@ -1,5 +1,6 @@
 // TESWaterSystem: the methods of the class, one per function of the original (docs/code-layout.md).
 // Layout: types/TESWaterSystem.h
+#include "mem_context.h"
 #include "types/MemoryManager.h"
 #include "types/TESWaterNormals.h"
 #include "placeholder_slots.h"
@@ -799,16 +800,6 @@ extern "C" float DAT_1434364a8;
 extern "C" uint32_t DAT_1434364ac;
 namespace {
 
-struct TagScope_1405299b0 {
-    unsigned old;
-    __forceinline TagScope_1405299b0(unsigned tag) : old(tls_memContext) {
-        tls_memContext = tag;
-    }
-    __forceinline ~TagScope_1405299b0() {
-        tls_memContext = old;
-    }
-};
-
 struct RefObj_1405299b0 {
     Struct_1405299b0_vftable* vftable;
     volatile long refCount;
@@ -1144,7 +1135,7 @@ char TESWaterSystem::AddWater(BSGeometry* sourceGeom /* src: GUESS (medium) */, 
         return 0;
 
     tagSave = tls_memContext;
-    tls_memContext = 0x24;
+    tls_memContext = MC_RENDER_WATER;
     lockGuard = 0;
     BSAutoLock_BSSpinLock_ctor((void**)&lockGuard, (volatile unsigned long*)&this->lock);
 
@@ -1894,7 +1885,7 @@ long long TESWaterSystem::GetWaterGeometry(TESObjectREFR* obj /* src: GUESS (low
 // sub_1405299b0: updates water/sky reflection and refraction culling state, raycasts, and array pruning
 void TESWaterSystem::UpdateWaterSystem(NiCullingProcess* cullProc /* src: GUESS (medium) */) {
     SKD_FN(1405299b0);
-    TagScope_1405299b0 tagScope(0x24);
+    AutoMemContext tagScope(MC_RENDER_WATER);
 
     *(uint64_t*)&this->accumulationCount = 0;
     float* camPos = (float*)&cullProc->camera->world.translate;

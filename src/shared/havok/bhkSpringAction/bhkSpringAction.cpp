@@ -1,5 +1,6 @@
 // bhkSpringAction: the methods of the class, one per function of the original (docs/code-layout.md).
 // Layout: types/bhkSpringAction.h
+#include "mem_context.h"
 #include "types/hkMemoryAllocator.h"
 #include "tls_block.h"  // ModuleTlsBlock: typing view of the module TLS block
 #include "types/HavokSpringActionData.h"
@@ -101,32 +102,12 @@ struct TagScope {
     ~TagScope() { *(unsigned*)(tls + 0x768) = old; }
 };
 }
-extern "C" __declspec(thread) unsigned tls_memContext;
-namespace {
-struct TagScope_1410c0df0 {
-    unsigned old;
-    __forceinline TagScope_1410c0df0() {
-        old = tls_memContext;
-        tls_memContext = 0x31;
-    }
-    __forceinline ~TagScope_1410c0df0() { tls_memContext = old; }
-};
-}
 struct RefObj;
 extern "C" DWORD DAT_14325a844;
 extern "C" void* hkpSpringAction_ctor(void* self, __int64 aw2, __int64 aw3, __int64 aw4);  // 140ba3420
 extern "C" void hkpSpringAction_setPositionsInBodySpace(char* self, __m128* positionAinA, __m128* positionBinB);  // 140ba3510
 extern "C" void hkReferencedObject_RemoveReference(RefObj* obj /* src: GUESS (medium) */);  // 140aa2770
 namespace {
-struct TagScope_1410c0ea0 {
-    unsigned old;  // src: GUESS (high)
-    __forceinline TagScope_1410c0ea0(unsigned tag /* src: GUESS (high) */) : old(tls_memContext) {
-        tls_memContext = tag;
-    }
-    __forceinline ~TagScope_1410c0ea0() {
-        tls_memContext = old;
-    }
-};
 
 struct HkObj {
     char pad[0x80];  // src: GUESS (low)
@@ -270,7 +251,7 @@ void* bhkSpringAction::GetOrCreateSpringData(bool* wasNull /* src: GUESS (high) 
 // body: MUDCRAB (leaves/ScopedScrapFree.cpp)
 void bhkSpringAction::KillCinfo(bool doFree /* src: GUESS (medium) */) {
     SKD_FN(1410c0df0);
-    TagScope_1410c0df0 tag;
+    AutoMemContext tag(MC_HAVOK_ACTION);
     if (doFree) {
         void* p = this->serializable;
         if (p) {
@@ -284,7 +265,7 @@ void bhkSpringAction::KillCinfo(bool doFree /* src: GUESS (medium) */) {
 // sub_1410c0ea0: creates and configures a Havok binary action from serialized data
 long long bhkSpringAction::Init_1410c0ea0(char* data /* src: GUESS (low) */) {
     SKD_FN(1410c0ea0);
-    TagScope_1410c0ea0 scope(0x31);  // src: GUESS (medium) (RAII tag set/restore around the allocation)
+    AutoMemContext scope(MC_HAVOK_ACTION);  // src: GUESS (medium) (RAII tag set/restore around the allocation)
     void* raw = new HkObj;  // src: GUESS (medium)
     HavokSpringActionData* action = (HavokSpringActionData*)hkpSpringAction_ctor(raw, ((Struct_1410c0ea0_data*)data)->firstBody, ((Struct_1410c0ea0_data*)data)->secondBody, 0);  // src: GUESS (medium)
     action->springDamping = ((Struct_1410c0ea0_data*)data)->springDamping;
@@ -405,9 +386,7 @@ bhkSpringAction* bhkSpringAction::DeletingDtor_1410c1380(int flag /* src: GUESS 
 // static
 bhkSpringAction* bhkSpringAction::Create_1410c0aa0() {
     SKD_FN(1410c0aa0);
-    unsigned int tlsIndex = g_tls_index;  // src: GUESS (medium) thread-local slot index
-    ModuleTlsBlock* tlsBase = (ModuleTlsBlock*)*((char**)__readgsqword(0x58) + tlsIndex);  // src: GUESS (low)
-    int* tagSlot = (int*)&tlsBase->memContext;  // src: GUESS (low)
+    int* tagSlot = (int*)&tls_memContext;  // src: GUESS (low)
     TagScope_1410c0aa0 tagScope(tagSlot);  // src: GUESS (medium) RAII restore of the tag
     bhkSpringAction* spring = (bhkSpringAction*)MemoryManager::Instance().Allocate(0x20, 0, 0);  // src: GUESS (high) 0x20 == sizeof(bhkSpringAction)
     if (spring) {
@@ -425,16 +404,6 @@ bhkSpringAction* bhkSpringAction::Create_1410c0aa0() {
     return spring;
 }
 
-namespace {
-struct AllocTag1410c1240 {
-    unsigned old;
-    AllocTag1410c1240(unsigned v) {
-        old = tls_memContext;
-        tls_memContext = v;
-    }
-    ~AllocTag1410c1240() { tls_memContext = old; }
-};
-}
 namespace {
 struct FactoryBlock1410c1240 {
     unsigned char bytes[0x20];
@@ -462,6 +431,6 @@ struct FactoryBlock1410c1240 {
 // body: MUDCRAB (leaves/EhContextCreateDerived6.cpp)
 bhkSpringAction* bhkSpringAction::Create_1410c1240() throw(...) {
     SKD_FN(1410c1240);
-    AllocTag1410c1240 tag(0x31);  // thread-local allocation tag
+    AutoMemContext tag(MC_HAVOK_ACTION);  // thread-local allocation tag
     return (bhkSpringAction*)new FactoryBlock1410c1240;
 }

@@ -1,6 +1,7 @@
 // BGSRelationship: the methods of the class, one per function of the original (docs/code-layout.md).
 // Layout: types/BGSRelationship.h
-#include "tls_block.h"  // ModuleTlsBlock: typing view of the module TLS block
+#include "mem_context.h"
+#include "mem_context.h"
 #include "types/BGSLoadFormBuffer.h"
 #include "types/BGSLoadGameBuffer.h"
 #include "types/TESForm.h"
@@ -59,32 +60,9 @@ extern "C" void BGSSaveGameBuffer_SaveDataEndian(char* buf, const void* src, uns
 extern "C" void* RTDynamicCast_a97da(void*, long, void*, void*, int);  // 1415a97da
 extern "C" char DAT_1420e8e38[];
 extern "C" char DAT_1420db9f8[];
-extern "C" __declspec(thread) unsigned tls_memContext;
-namespace {
-struct TagScope_1403a4fc0 {
-    unsigned* slot;
-    unsigned old;
-    TagScope_1403a4fc0() : slot(&tls_memContext), old(*slot) { *slot = 0x65; }
-    ~TagScope_1403a4fc0() { *slot = old; }
-};
-}
 extern "C" void TESForm_InitLoadGame();  // 1401e5830
 extern "C" char desc_1420db9f8[];
 extern "C" char desc_1420df758[];
-namespace {
-struct TagScope_1403a5140 {
-    unsigned* slot;
-    unsigned old;
-    __forceinline TagScope_1403a5140(unsigned tag) {
-        slot = &tls_memContext;
-        old = *slot;
-        *slot = tag;
-    }
-    __forceinline ~TagScope_1403a5140() {
-        *slot = old;
-    }
-};
-}
 extern "C" void BSCRC32_CRC_8Bytes(unsigned int* out, unsigned long long key);  // 140ce25f0
 extern "C" void* DAT_14209a598;
 extern "C" unsigned int DAT_14209a57c;
@@ -167,13 +145,6 @@ static_assert(sizeof(Struct_1403a4c00_node) == 0x40, "Struct_1403a4c00_node layo
 }
 extern "C" void* MemoryManager_Allocate_0b9f0(unsigned long long size);  // 14010b9f0
 extern "C" char* DAT_14209a588;
-namespace {
-struct TagScope_1403a4c00 {
-    unsigned old;
-    TagScope_1403a4c00(unsigned v) : old(tls_memContext) { tls_memContext = v; }
-    ~TagScope_1403a4c00() { tls_memContext = old; }
-};
-}
 namespace {
 // Struct_1403a59c0_base: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_1403a59c0_base {
@@ -305,7 +276,7 @@ void** BGSRelationship::Destruct() {
 // swapped on big-endian files) / VMAD / EDID (-> SetEditorID vtbl[0x198]) / OBND (vtbl[0x130]).
 bool BGSRelationship::Load(TESFile* mod /* src: GUESS (high) */) {
     SKD_FN(1403a46d0);
-    TagScope outer(0x65);  // src: GUESS (medium) -- allocation tag scope for the whole load
+    AutoMemContext outer(MC_GAME_FORMS);  // src: GUESS (medium) -- allocation tag scope for the whole load
     if (mod->GetTESForm() != 0x79) return false;
     TESForm_LoadForm(this, mod);
     int tag = mod->GetCurrentSubRecordType();  // src: GUESS (high) -- current subrecord type
@@ -340,7 +311,7 @@ bool BGSRelationship::Load(TESFile* mod /* src: GUESS (high) */) {
                 this->LoadVMData(mod);
                 break;
             case 0x44494445: {  // 'EDID'
-                TagScope scope(0x65);  // src: GUESS (medium) -- nested tag scope for the EDID buffer
+                AutoMemContext scope(MC_GAME_FORMS);  // src: GUESS (medium) -- nested tag scope for the EDID buffer
                 ScrapBuf scrap(mod->actualChunkSize, 8);  // src: GUESS (medium) -- scratch buffer for the string
                 Opaque_1403a46d0_edid* edid = (Opaque_1403a46d0_edid*)scrap.p;  // src: GUESS (medium) -- EDID string bytes
                 mod->ReadData(edid, 0x200);
@@ -365,15 +336,11 @@ bool BGSRelationship::Load(TESFile* mod /* src: GUESS (high) */) {
 // sub_1403a48c0: TLS-tagged pass over three child slots at a1+0x20/0x28/0x30, then optional pair fixup and sub_1401e60b0(a1,1).
 long long BGSRelationship::InitItemImpl_1403a48c0() {
     SKD_FN(1403a48c0);
-    unsigned idx = g_tls_index;
-    ModuleTlsBlock* tls = (ModuleTlsBlock*)*(char**)(__readgsqword(0x58) + (unsigned long long)idx * 8);
-    unsigned* tagSlot = &tls->memContext;
-    unsigned savedTag = *tagSlot;
+    AutoMemContext tag(MC_GAME_FORMS);
     unsigned formIdKey;
     u64 pairKey;
     BGSRelationship* relationship;
     long long result;
-    *tagSlot = 0x65;
     result = this->formFlags >> 3;
     if ((this->formFlags & 8) == 0) {
         if (this->npc1) {
@@ -429,7 +396,6 @@ long long BGSRelationship::InitItemImpl_1403a48c0() {
         }
         result = ((unsigned int (*)(char* a, char* b))TESForm_SetInitialized)((char*)this, (char*)1);
     }
-    *tagSlot = savedTag;
     return result;
 }
 
@@ -457,7 +423,7 @@ unsigned long long BGSRelationship::SaveGame(BGSSaveGameBuffer* buf /* src: GUES
 void BGSRelationship::LoadGame(BGSLoadFormBuffer* buf /* src: GUESS (medium) */) {
     SKD_FN(1403a4fc0);
     BGSRelationship* const self = this;  // src: GUESS (high)
-    TagScope_1403a4fc0 tag;  // src: GUESS (low)
+    AutoMemContext tag(MC_GAME_FORMS);  // src: GUESS (low)
     unsigned npc1FormId = 0;  // src: GUESS (medium)
     unsigned npc2FormId = 0;  // src: GUESS (medium)
     unsigned assocTypeKey = 0;  // src: GUESS (medium)
@@ -492,7 +458,7 @@ void BGSRelationship::LoadGame(BGSLoadFormBuffer* buf /* src: GUESS (medium) */)
 // sub_1403a5140: resolve TESNPC pair on form (+0x20, +0x28)
 void BGSRelationship::InitLoadGame() {
     SKD_FN(1403a5140);
-    TagScope_1403a5140 tag(0x65);  // src: GUESS (medium) -- TLS tag for the form-load scope
+    AutoMemContext tag(MC_GAME_FORMS);  // src: GUESS (medium) -- TLS tag for the form-load scope
     TESForm_InitLoadGame();
 
     // first NPC form ID (raw read at +0x20; npc1 slot is filled below)
@@ -587,7 +553,7 @@ void* BGSRelationship::FindOrCreateRelationship(BGSRelationship* rhs /* src: GUE
     unsigned bucketIdx;  // src: GUESS (medium) hash-table slot index
     Struct_1403a4c00_bucketEntry* bucketEntry;  // src: GUESS (medium) entry in the bucket chain
     Struct_1403a4c00_node* node = 0;  // src: GUESS (medium) cached node, returned to caller
-    TagScope_1403a4c00 tag(0x65);  // src: GUESS (low) TLS tag held for this lookup
+    AutoMemContext tag(MC_GAME_FORMS);  // src: GUESS (low) TLS tag held for this lookup
     if (!this || !rhs)
         goto done;
     {

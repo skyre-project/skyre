@@ -1,5 +1,7 @@
 // TESRegionDataLandscape: the methods of the class, one per function of the original (docs/code-layout.md).
 // Layout: types/TESRegionDataLandscape.h
+#include "mem_context.h"
+#include "mem_context.h"
 #include "tls_block.h"  // ModuleTlsBlock: typing view of the module TLS block
 #include "types/Struct_140250710.h"
 #include "types/MemoryManager.h"
@@ -25,14 +27,6 @@ static_assert(sizeof(Struct_1402507f0_src) == 0x18, "Struct_1402507f0_src layout
 extern "C" u64* BSFixedString_write(u64* self, const char* str);  // 140eb1120
 extern "C" char DAT_141809760[];
 extern "C" unsigned DAT_14369a278;
-namespace {
-struct TagScope {
-    unsigned* slot;
-    unsigned old;
-    TagScope(unsigned* s, unsigned v) : slot(s), old(*s) { *s = v; }
-    ~TagScope() { *slot = old; }
-};
-}
 typedef unsigned long long u64;
 extern "C" char* TESRegionData_ctor_4fe90(char* a, char* b);  // 14024fe90
 namespace {
@@ -55,18 +49,6 @@ struct TagScope_1402509c0 {
     __forceinline ~TagScope_1402509c0() { *p = old; }
 };
 }
-namespace {
-struct TagScope_140250a90 {
-    unsigned* p;
-    unsigned old;
-    __forceinline TagScope_140250a90(unsigned v)
-        : p((unsigned*)((char*)(*(char**)(__readgsqword(0x58) + (unsigned long long)g_tls_index * 8)) + 0x768)),
-          old(*p) {
-        *p = v;
-    }
-    __forceinline ~TagScope_140250a90() { *p = old; }
-};
-}
 extern "C" char TESRegionData_SetPriority(char* self, int v);  // 14024ff10
 extern "C" void operator_delete_sized(void* block, unsigned int size);  // 1415a743c
 struct BSStr;
@@ -85,7 +67,7 @@ TESRegionDataLandscape* TESRegionDataLandscape::Construct_140250630() {
     this->canopyShadowTexture = icon;
     {
         // TLS slot tag 0x65 held while the CanopyShadow texture loads
-        TagScope tagGuard((unsigned*)(*(char**)(__readgsqword(0x58) + (unsigned long long)g_tls_index * 8) + 0x768), 0x65);  // src: GUESS (low)
+        AutoMemContext tagGuard(MC_GAME_FORMS);  // src: GUESS (low)
         BSFixedString_write((uint64_t*)&icon->textureName, "Trees\\CanopyShadow.dds");
     }
     return this;
@@ -106,11 +88,8 @@ unsigned long long* TESRegionDataLandscape::Construct_140250710(Struct_140250710
     this->canopyShadowTexture = iconPtr;
     u64 strPtr = *(u64*)((u64)ctorArgs->unk10 + 8);  // src: GUESS (medium)
     // TLS slot flag is saved, set to 0x65 around the init call, then restored
-    int* tlsFlag = (int*)(((char**)__readgsqword(0x58))[(g_tls_index)] + 0x768);  // src: GUESS (medium)
-    int savedFlag = *tlsFlag;  // src: GUESS (medium)
-    *tlsFlag = 0x65;
+    AutoMemContext tag(MC_GAME_FORMS);
     BSFixedString_write((u64*)&iconPtr->textureName.data, (const char*)strPtr);
-    *tlsFlag = savedFlag;
     return (u64*)this;
 }
 
@@ -163,7 +142,7 @@ char TESRegionDataLandscape::SetIconFileName(const char** aCanopyShadowTexture /
     if (*aCanopyShadowTexture)
         defaultName = *aCanopyShadowTexture;
     TESTexture* iconBase = this->canopyShadowTexture;  // src: GUESS (medium)
-    int* tagPtr = (int*)(((char**)__readgsqword(0x58))[g_tls_index] + 0x768);  // src: GUESS (low)
+    int* tagPtr = (int*)&tls_memContext;  // src: GUESS (low)
     TagScope_1402509c0 g(tagPtr);  // src: GUESS (low)
     BSFixedString_write((unsigned long long*)&iconBase->textureName, defaultName);
     return 1;
@@ -187,7 +166,7 @@ unsigned long long* TESRegionDataLandscape::ConstructSelf_140250a90() {
     record->canopyShadowTexture = newIcon;
     const char* iconPath = this->canopyShadowTexture->textureName.data;  // src: GUESS (low)
     {
-        TagScope_140250a90 ts(0x65);
+        AutoMemContext ts(MC_GAME_FORMS);
         BSFixedString_write((unsigned long long*)&newIcon->textureName, iconPath);
     }
     return result;

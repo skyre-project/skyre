@@ -1,6 +1,7 @@
 // TESNPC: the methods of the class, one per function of the original (docs/code-layout.md).
 // Layout: types/TESNPC.h
 // Part 2: methods whose helper headers / declarations cannot share a translation unit with TESNPC.cpp.
+#include "mem_context.h"
 #include "types/TESModel.h"
 #include "types/Struct_140528cd0.h"
 #include "types/BGSLoadFormBuffer.h"
@@ -166,7 +167,6 @@ struct Struct_1403bc130_sp {
 };
 static_assert(sizeof(Struct_1403bc130_sp) == 0x28, "Struct_1403bc130_sp layout");
 }
-extern "C" __declspec(thread) unsigned tls_memContext;
 extern "C" char vtbl_1417efb40[];
 extern "C" char vtbl_1417e16e8[];
 extern "C" char vtbl_1417e1408[];
@@ -218,11 +218,6 @@ struct Holder {  // scratch subrecord reader (sub_1401ceac0 / sub_1401cec10), 0x
 }
 extern "C" Holder* TESFileChunkBuffer_ctor(Holder* self, char* rec);  // 1401ceac0
 namespace {
-struct TagScope {
-    unsigned saved;
-    __forceinline TagScope() : saved(tls_memContext) { tls_memContext = 0x65; }
-    __forceinline ~TagScope() { tls_memContext = saved; }
-};
 
 struct TempBuf {
     unsigned long long p;
@@ -1181,7 +1176,7 @@ char TESNPC::Load_1403bc130(TESFile* mod) {
         case 0x44454f43:  // COED
         case 0x4f544e43:  // CNTO
         case 0x54434f43: {  // COCT
-            TagScope scope;
+            AutoMemContext scope(MC_GAME_FORMS);
             unsigned t = mod->GetCurrentSubRecordType();
             if (t == 0x44454f43) {
                 if (TESNPC_Load_plastloaded) {
@@ -1212,7 +1207,7 @@ char TESNPC::Load_1403bc130(TESFile* mod) {
             break;
         }
         case 0x44494445: {  // EDID
-            TagScope scope;
+            AutoMemContext scope(MC_GAME_FORMS);
             TempBuf buf(mod->actualChunkSize);
             char* p = (char*)buf.p;
             mod->ReadData(p, 0x200);

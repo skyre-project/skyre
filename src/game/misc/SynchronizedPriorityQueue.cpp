@@ -1,5 +1,6 @@
 // SynchronizedPriorityQueue: the methods of the class, one per function of the original (docs/code-layout.md).
 // Layout: types/SynchronizedPriorityQueue.h
+#include "mem_context.h"
 #include "types/SynchronizedQueue.h"
 #include "types/MemoryManager.h"
 #include "polymorphic_object.h"
@@ -49,25 +50,13 @@ struct Struct_14019a6e0_table {
 static_assert(sizeof(Struct_14019a6e0_table) == 0x8, "Struct_14019a6e0_table layout");
 }
 // 140cde250
-namespace {
-extern "C" __declspec(thread) unsigned tls_memContext;  // module TLS +0x768
-struct TagScope_14019a6e0 {
-    unsigned old;
-    TagScope_14019a6e0() {
-        old = tls_memContext;
-        tls_memContext = 4;
-    }
-    ~TagScope_14019a6e0() { tls_memContext = old; }
-};
-}
-
 // sub_14019a090  name: SynchronizedPriorityQueue<NiPointer<IOTask>>::SynchronizedPriorityQueue  // src: GUESS (confidence: medium) (vtable store, array of sub-queues sized by count)
 // sub_14019a090 -- SynchronizedPriorityQueue<NiPointer<IOTask>> constructor: allocates an
 // array of `count` SynchronizedQueue<IOTask> sub-queues.
 SynchronizedPriorityQueue* SynchronizedPriorityQueue::Construct(unsigned int count /* src: GUESS (medium) */, int n /* src: GUESS (low) */, int prio /* src: GUESS (low) */) {
     SKD_FN(14019a090);
     (*(void**)this) = vtbl_1417eef28;
-    TagScope outer(4);  // src: GUESS (low)
+    AutoMemContext outer(MC_CORE_TASK);  // src: GUESS (low)
     this->entryCount = 0;
     this->queueCount = count;
     *(u64*)&this->queues = (u64)MMAlloc(arrBytes8(count));
@@ -80,7 +69,7 @@ SynchronizedPriorityQueue* SynchronizedPriorityQueue::Construct(unsigned int cou
                 q = mem;
                 *(void**)q = vtbl_1417eef50;
                 *(u64*)&((SynchronizedQueue*)q)->queueLock = 0;
-                TagScope inner(4);  // src: GUESS (low)
+                AutoMemContext inner(MC_CORE_TASK);  // src: GUESS (low)
                 ((SynchronizedQueue*)q)->itemCount = 0;
                 QNode* nd = new QNode();  // src: GUESS (medium)
                 *(void**)&((SynchronizedQueue*)q)->queueHead = nd;
@@ -139,7 +128,7 @@ SynchronizedPriorityQueue* SynchronizedPriorityQueue::DeletingDtor(unsigned int 
 // Initialises a count-sized 16-byte-entry table at a1 (count, ptr, TLS slot), zeroing entries.
 SynchronizedPriorityQueue* SynchronizedPriorityQueue::Init(unsigned count /* src: GUESS (high) */) {
     SKD_FN(14019a6e0);
-    TagScope_14019a6e0 tag;  // src: GUESS (medium) — tag scope guard for allocation
+    AutoMemContext tag(MC_CORE_TASK);  // src: GUESS (medium) — tag scope guard for allocation
     this->queueCount = 0;
     *(unsigned*)this = count;
     u64 allocSize = (unsigned long long)count * 0x10ull;  // src: GUESS (high)

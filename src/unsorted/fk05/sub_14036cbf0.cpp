@@ -1,5 +1,6 @@
 // name: BSAnimationGraphManager::SetAnimationVariable  // src: GUESS (confidence: medium) (iterates a graph array under a spinlock, queries the variable type, then dispatches bool/int/float/v)
 // sub_14036cbf0: queries animation graph variable type and dispatches bool/int/float/vec3 setter from string args
+#include "mem_context.h"
 #include "types/AnimationGraphVariableKey.h"
 #include "types/BShkbAnimationGraph.h"
 #include <windows.h>
@@ -33,7 +34,6 @@ static_assert(sizeof(Struct_14036cbf0_a2) == 0x8, "Struct_14036cbf0_a2 layout");
 
 struct BShkbAnimationGraph;
 
-extern "C" __declspec(thread) unsigned tls_memContext;
 extern "C" char vtbl_14183ece0[];
 extern "C" uint64_t DAT_14326fb50;
 
@@ -46,20 +46,6 @@ extern "C" void* BShkbAnimationGraph_GetClassID(void* self);  // 140bd2ff0
 extern "C" void BSAnimGraphVisit_BShkbVisitor_dtor(void* self);  // 140bdc810
 
 namespace {
-
-struct TagScope {
-    unsigned* slot;
-    unsigned prev;
-    __forceinline TagScope(unsigned tag) {
-        unsigned* p = &tls_memContext;
-        slot = p;
-        prev = *p;
-        *p = tag;
-    }
-    __forceinline ~TagScope() {
-        *slot = prev;
-    }
-};
 
 struct SpinLockGuard {
     volatile long* lock;
@@ -103,7 +89,7 @@ struct GraphVarTypeQuery {
 }  // namespace
 
 extern "C" void sub_14036cbf0(Struct_14036cbf0_a1* graphs /* src: GUESS (low) */, Struct_14036cbf0_a2* variableKey /* src: GUESS (low) */) {
-    TagScope tag(0x3A);
+    AutoMemContext tag(MC_HAVOK_BEHAVIOR);
     SpinLockGuard guard((volatile unsigned long*)&graphs->lock);
 
     uint32_t count = graphs->count;

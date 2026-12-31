@@ -1,5 +1,6 @@
 // name: BSPathManager::GetRayCastPathToNavMesh  // src: LE_MAP (matched by reading the code, confidence: high: finds the request's PathingTaskData under the lock and forwards to GetRayCastPathToNavmesh; LE map signature agrees)
 // sub_1411f36e0: locked hash-table lookup; dispatches to sub_1411f4e90 with a refcounted entry under a TLS alloc tag
+#include "mem_context.h"
 #include "polymorphic_object.h"
 #include "types/Struct_141207fd0.h"
 #include "types/PathingTaskData.h"
@@ -44,17 +45,8 @@ extern "C" unsigned long long BSCRC32_CRC_8Bytes(void* out, unsigned long long k
 extern "C" void BSReadWriteLock_LockForRead(void* lock);  // 140ce3250
 extern "C" void BSReadWriteLock_UnlockForRead(void* p);  // 140ce3510
 extern "C" unsigned int PathingTaskData_GetRayCastPathToNavmesh(PathingTaskData* obj, void* a3, void* srcRec, void* a5, unsigned char flag);  // 1411f4e90: rdx/r8 forwarded 64-bit (retail mov rdx,r13 / mov r8,r12)
-extern "C" __declspec(thread) unsigned tls_memContext;
 
 namespace {
-struct TagScope {
-    unsigned old;
-    TagScope(unsigned v) {
-        old = tls_memContext;
-        tls_memContext = v;
-    }
-    ~TagScope() { tls_memContext = old; }
-};
 struct EntryRef {
     char* p;
     // releases one reference; slot 0 of the object's vtable is the destructor-like release
@@ -73,7 +65,7 @@ struct LockGuard {
 }
 
 extern "C" unsigned int sub_1411f36e0(Struct_1411f2e50* ownerHandle /* src: GUESS (low) */, u64* keyPtr /* src: GUESS (medium) */, long long rayOrigin /* src: GUESS (low) */, Struct_141207fd0* rayDirection /* src: GUESS (low) */, Struct_1411f6c20* rayResult /* src: GUESS (low) */, char rayFlag /* src: GUESS (low) */) {  // src: GUESS (confidence: low) (read off the code: rayDirection -> Struct_141207fd0)
-    TagScope tag(0x4E);  // src: GUESS (medium) scopes the TLS alloc tag for this call
+    AutoMemContext tag(MC_NM_PATH);  // src: GUESS (medium) scopes the TLS alloc tag for this call
     Struct_140ec3aa0* self = (Struct_140ec3aa0*)ownerHandle->impl;
     PathingTaskData* entry = 0;  // src: GUESS (medium) hash-table entry object, refcounted
     unsigned int result = 2;  // src: GUESS (medium) default return when no entry matches

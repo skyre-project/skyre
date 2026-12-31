@@ -1,5 +1,6 @@
 // bhkBreakableConstraint: the methods of the class, one per function of the original (docs/code-layout.md).
 // Layout: types/bhkBreakableConstraint.h
+#include "mem_context.h"
 #include "polymorphic_object.h"
 #include "types/MemoryManager.h"
 #include "types/bhkConstraint.h"
@@ -52,8 +53,7 @@ struct TagScope {
     int* slot;  // src: GUESS (medium)
     int old;  // src: GUESS (medium)
     TagScope() {
-        char** tls = (char**)__readgsqword(0x58);  // src: GUESS (medium)
-        slot = (int*)(tls[g_tls_index] + 0x768);
+        slot = (int*)&tls_memContext;
         old = *slot;
         *slot = 0x32;
     }
@@ -71,33 +71,12 @@ struct TagGuard {
     ~TagGuard() { *slot = old; }
 };
 }
-extern "C" __declspec(thread) unsigned tls_memContext;
 // module TLS +0x768
-namespace {
-struct TagScope_1410bc430 {
-    unsigned* slot;
-    unsigned old;
-    explicit TagScope_1410bc430(unsigned v) {
-        slot = &tls_memContext;
-        old = *slot;
-        *slot = v;
-    }
-    ~TagScope_1410bc430() { *slot = old; }
-};
-}
 struct NiStream;
 extern "C" void* NiStream_GetObjectFromLinkID(NiStream* s);  // 140ee5390
 extern "C" unsigned NiStream_GetNumberOfLinkIDs(NiStream* self);  // 140ee53f0
 extern "C" void operator_delete_sized(void* block, unsigned int size) throw(...);  // 1415a743c
 struct MemoryManager;
-namespace {
-struct TagScope_1410bc4f0 {
-    unsigned* slot;  // src: GUESS (low)
-    unsigned old;  // src: GUESS (low)
-    TagScope_1410bc4f0(unsigned v) : slot(&tls_memContext), old(*slot) { *slot = v; }
-    ~TagScope_1410bc4f0() { *slot = old; }
-};
-}
 // 141082510
 namespace {
 struct TagScope_1410bc630 {
@@ -176,7 +155,7 @@ __int64 bhkBreakableConstraint::GetOrCreatePrismaticCinfo(bool* isNull /* src: G
 // sub_1410bc430: TLS-tagged release of the object held at +0x18 (guarded by a2), then clear +0x18.
 void bhkBreakableConstraint::KillCinfo(bool releaseSerial /* src: GUESS (medium) */) {
     SKD_FN(1410bc430);
-    TagScope_1410bc430 tag(0x32);  // src: GUESS (medium) restores the TLS alloc tag on scope exit
+    AutoMemContext tag(MC_HAVOK_CONSTRAINT);  // src: GUESS (medium) restores the TLS alloc tag on scope exit
     if (releaseSerial) {
         char* serial = (char*)this->serializable;  // src: GUESS (medium) object at +0x18, cast to raw bytes
         if (serial) {
@@ -233,7 +212,7 @@ bhkBreakableConstraint* bhkBreakableConstraint::DeletingDtor(int flags /* src: G
 // static
 bhkBreakableConstraint* bhkBreakableConstraint::Create_1410bc4f0() {
     SKD_FN(1410bc4f0);
-    TagScope_1410bc4f0 tag(0x32);  // src: GUESS (medium) (TLS tag scoped to this allocation)
+    AutoMemContext tag(MC_HAVOK_CONSTRAINT);  // src: GUESS (medium) (TLS tag scoped to this allocation)
     bhkConstraint* obj = (bhkConstraint*)MemoryManager::Instance().Allocate(0x20, 0, 0);  // src: GUESS (medium)
     if (obj) {
         obj->Construct();  // src: GUESS (low)

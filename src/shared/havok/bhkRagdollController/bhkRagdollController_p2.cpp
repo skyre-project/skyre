@@ -1,6 +1,7 @@
 // bhkRagdollController: the methods of the class, one per function of the original (docs/code-layout.md).
 // Layout: types/bhkRagdollController.h
 // Part 2: methods whose helper headers / declarations cannot share a translation unit with bhkRagdollController.cpp.
+#include "mem_context.h"
 #include "types/hkMemoryAllocator.h"
 #include "types/NiRefObject.h"
 #include "types/hkMemoryRouter.h"
@@ -180,18 +181,6 @@ static_assert(offsetof(MapperInput, f64) == 0x64, "MapperInput layout");
 static_assert(offsetof(MapperInput, pad6C) == 0x6c, "MapperInput layout");
 
 }
-extern "C" __declspec(thread) unsigned int tls_memContext;
-namespace {
-struct TagScope {
-    unsigned int old;
-    __forceinline TagScope(unsigned int tag) : old(tls_memContext) {
-        tls_memContext = tag;
-    }
-    __forceinline ~TagScope() {
-        tls_memContext = old;
-    }
-};
-}
 extern "C" float DAT_1417f423c;
 extern "C" float DAT_1419216d4;
 extern "C" void* vtbl_141a81f60[];
@@ -248,16 +237,6 @@ extern "C" void bhkRagdollController_WritePoseToNodes(void* self);  // 141075740
 extern "C" char DAT_1420d1c50[];
 struct NiObject;
 namespace {
-struct TagScope_14106d6f0 {
-    unsigned* p;
-    unsigned old;
-    __forceinline TagScope_14106d6f0(unsigned tag) : p(&tls_memContext), old(*p) {
-        *p = tag;
-    }
-    __forceinline ~TagScope_14106d6f0() {
-        *p = old;
-    }
-};
 
 struct StackArg {
     uint64_t f0;
@@ -847,7 +826,7 @@ void bhkRagdollController::UpdateConstraintsWorld(bool enable /* src: GUESS (med
 // sub_141076280: initializes ragdoll share data, skeleton instances, and bone mappers
 unsigned int bhkRagdollController::Init(NiNode* ownerNode /* src: GUESS (medium) */, const char* shareKey /* src: GUESS (medium) */) {
     SKD_FN(141076280);
-    TagScope topTag(0x36);
+    AutoMemContext topTag(MC_HAVOK_CONTROLLER);
 
     char* tmpStr = nullptr;
     char** resStr = BSFixedString_ctor_b0f90(&tmpStr, shareKey);
@@ -953,13 +932,11 @@ not_found:
 
         {
             NiObject* subObj = (NiObject*)(*(char**)&obj->sceneObject);
-            unsigned int prevTag = tls_memContext;
-            tls_memContext = 0x36;
+            AutoMemContext tag(MC_HAVOK_CONTROLLER);
             Visitor107a030 vis;
             vis.arrA = &arrA;
             vis.arrB = &arrB;
             BSVisit_TraverseScenegraphAVObjects_7a030(subObj, (char*)&vis);
-            tls_memContext = prevTag;
         }
 
         NiCollisionObject* obj2 = (NiCollisionObject*)ownerNode->FindCollisionObject();
@@ -1213,7 +1190,7 @@ rtti_done:
         }
     }
 
-    return topTag.old;
+    return topTag.iOldMemContext;
 }
 
 // sub_1410778d0  name: bhkRagdollController::ResetConstraintMotors  // src: GUESS (confidence: medium) (iterates the controller's constraint list, dispatches per motor type 2 and 7 to reset helpers; calle)
@@ -1291,7 +1268,7 @@ void bhkRagdollController::DoRagdollAnimPostPhysics() {
 // static
 unsigned int bhkRagdollController::FindBones(BSFadeNode* self /* src: GUESS (medium) */, u64 descWord2 /* src: GUESS (low) */, u64 descWord1 /* src: GUESS (low) */) {
     SKD_FN(14106d6f0);
-    TagScope_14106d6f0 scope(0x36);
+    AutoMemContext scope(MC_HAVOK_CONTROLLER);
     StackArg arg;
     // Descriptor layout: f1 takes the third argument, f2 the second.
     arg.f1 = descWord1;

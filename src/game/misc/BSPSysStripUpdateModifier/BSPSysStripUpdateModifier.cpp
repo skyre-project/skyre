@@ -1,5 +1,7 @@
 // BSPSysStripUpdateModifier: the methods of the class, one per function of the original (docs/code-layout.md).
 // Layout: types/BSPSysStripUpdateModifier.h
+#include "mem_context.h"
+#include "mem_context.h"
 #include "tls_block.h"  // ModuleTlsBlock: typing view of the module TLS block
 #include "types/NiPSysData.h"
 #include "types/MemoryManager.h"
@@ -17,9 +19,9 @@ extern "C" unsigned int DAT_14369a278;
 extern "C" char DAT_141a72fa8[];
 namespace {
 struct TagScope {
-    int* p;
-    int old;
-    TagScope(int* q) : p(q) {
+    unsigned* p;
+    unsigned old;
+    TagScope(unsigned* q) : p(q) {
         old = *q;
         *q = 0x3d;
     }
@@ -39,21 +41,10 @@ extern "C" void BSStripPSysData_UpdatePoints(void* data, unsigned short index, f
 extern "C" void operator_delete_sized(void* block, unsigned int size);  // 1415a743c
 struct MemoryManager;
 // 140cde250
-namespace {
-struct TagScope_141002aa0 {
-    unsigned* slot;
-    unsigned old;
-    TagScope_141002aa0(unsigned* s, unsigned v) : slot(s), old(*s) { *s = v; }
-    ~TagScope_141002aa0() { *slot = old; }
-};
-}
-
 // sub_141002890  name: BSPSysStripUpdateModifier::CreateClone  // src: FO4_PDB (BSPSysStripUpdateModifier::CreateClone, vttail_end sim 0.67)
 void* BSPSysStripUpdateModifier::CreateClone(char* ctx /* src: GUESS (low) */) {
     SKD_FN(141002890);
-    ModuleTlsBlock** tlsArr = (ModuleTlsBlock**)__readgsqword(0x58);  // this: GUESS (medium)
-    char* tlsBase = (char*)tlsArr[g_tls_index];  // this: GUESS (medium)
-    int* tagSlot = (int*)(tlsBase + 0x768);  // this: GUESS (low)
+    unsigned* tagSlot = &tls_memContext;  // this: GUESS (low)
     TagScope tagGuard(tagSlot);  // this: GUESS (low) // sets a TLS tag for the call, restored on scope exit
     BSPSysStripUpdateModifier* result;  // this: GUESS (medium)
     BSPSysStripUpdateModifier* mem = (BSPSysStripUpdateModifier*)MemoryManager::Instance().Allocate(0x38, 0, 0);  // this: GUESS (medium)
@@ -156,7 +147,7 @@ BSPSysStripUpdateModifier* BSPSysStripUpdateModifier::CreateObject() {
     unsigned idx = (*(int*)&g_tls_index);  // src: GUESS (medium) (TLS slot index)
     ModuleTlsBlock** tlsp = (ModuleTlsBlock**)__readgsqword(0x58);  // src: GUESS (medium) (TLS array pointer)
     unsigned* tagSlot = &tlsp[idx]->memContext;  // src: GUESS (medium) (per-thread tag slot)
-    TagScope_141002aa0 tag(tagSlot, 0x3D);  // src: GUESS (medium) (RAII tag scope)
+    AutoMemContext tag(MC_GB_SYSTEM);  // src: GUESS (medium) (RAII tag scope)
     BSPSysStripUpdateModifier* result;  // src: GUESS (medium) (returned object)
     NiPSysModifier* mem = (NiPSysModifier*)MemoryManager::Instance().Allocate(0x38, 0, 0);  // src: GUESS (medium) (raw allocation)
     result = (BSPSysStripUpdateModifier*)mem;

@@ -1,5 +1,6 @@
 // PlayerCamera: the methods of the class, one per function of the original (docs/code-layout.md).
 // Layout: types/PlayerCamera.h
+#include "mem_context.h"
 #include "types/FurnitureCameraState.h"
 #include "types/FirstPersonState.h"
 #include "types/PlayerControls.h"
@@ -208,7 +209,6 @@ struct TagScope {
     ~TagScope() { *p = old; }
 };
 }
-extern "C" __declspec(thread) unsigned tls_memContext;
 extern "C" char vtbl_14196d8f0[];
 extern "C" char vtbl_14196d940[];
 extern "C" char vtbl_14196d9a0[];
@@ -234,16 +234,6 @@ extern "C" HorseCameraState* HorseCameraState_ctor(void* self, void* a2, unsigne
 extern "C" DragonCameraState* DragonCameraState_ctor(void* self, void* a2, unsigned a3);  // 14055c690
 extern "C" void TESCamera_SetState(TESCamera* self, TESCameraState* newObj);  // 140558f90
 namespace {
-
-struct TagScope_1408f7cf0 {
-    unsigned old;
-    __forceinline TagScope_1408f7cf0(unsigned tag) : old(tls_memContext) {
-        tls_memContext = tag;
-    }
-    __forceinline ~TagScope_1408f7cf0() {
-        tls_memContext = old;
-    }
-};
 
 struct MMBase {
     static __forceinline void* operator new(size_t sz) {
@@ -794,7 +784,7 @@ void PlayerCamera::ReleaseMembers() {
         --count;
     } while (count);
 
-    int* tlsFlag = (int*)(*(char**)(__readgsqword(0x58) + (unsigned long)g_tls_index * 8) + 0x768);  // src: GUESS (low)
+    int* tlsFlag = (int*)&tls_memContext;  // src: GUESS (low)
     {
         TagScope g(tlsFlag);
         bhkRigidBody* ref = this->rigidBody;  // src: GUESS (medium)
@@ -848,7 +838,7 @@ void PlayerCamera::ReleaseMembers() {
 // sub_1408f7cf0  name: PlayerCamera::SetCameraRoot  // src: COMMONLIB (vtable slot 0x1: void SetCameraRoot(NiPointer<NiNode> a_root) override)
 void PlayerCamera::SetCameraRoot(NiNode* root /* src: COMMONLIB (SetCameraRoot a_root parameter) */) {
     SKD_FN(1408f7cf0);
-    TagScope_1408f7cf0 tag(0x59);
+    AutoMemContext tag(MC_GAME_SYSTEM);
 
     NiNode* oldNode = this->cameraRoot;  // src: GUESS (high) (previous cameraRoot before swap)
     if (((void*)oldNode) != (void*)root) {

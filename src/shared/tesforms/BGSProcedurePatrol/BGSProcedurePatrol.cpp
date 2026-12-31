@@ -1,5 +1,6 @@
 // BGSProcedurePatrol: the methods of the class, one per function of the original (docs/code-layout.md).
 // Layout: types/BGSProcedurePatrol.h
+#include "mem_context.h"
 #include <math.h>
 #include "polymorphic_object.h"
 #include "types/PackageTarget.h"
@@ -430,7 +431,6 @@ extern "C" float DAT_1420a0e50;
 extern "C" float DAT_1420a0e68;
 extern "C" void* DAT_1431df270;
 extern "C" char* DAT_143230778;
-extern "C" __declspec(thread) unsigned tls_memContext;
 namespace {
 
 struct HandleRef {
@@ -456,20 +456,6 @@ struct NiPtr {
         if (p && _InterlockedExchangeAdd((volatile long*)&((Struct_NiPtr_p*)p)->unk08[0], -1) == 1) {
             ((PolymorphicObject*)p)->DeletingDtor(1);
         }
-    }
-};
-
-struct TagScope {
-    unsigned* slot;
-    unsigned old;
-    __forceinline TagScope(unsigned tag) {
-        unsigned* p = &tls_memContext;
-        slot = p;
-        old = *p;
-        *p = tag;
-    }
-    __forceinline ~TagScope() {
-        *slot = old;
     }
 };
 
@@ -1264,7 +1250,7 @@ void BGSProcedurePatrol::StartTravelToRefLow(char** ctx /* src: GUESS (low) */, 
     bool flagSet = ref2.p && ((((Struct_14047ae70_p*)ref2.p)->formFlags >> 13) & 1) != 0;  // src: GUESS (low)
 
     if (!PlayerCharacter_IsSleepingorResting(g_pPlayer) && !BGSProcedureBase_MountOrDismountHorse(ctx, flag)) {
-        TagScope tag(0x4E);
+        AutoMemContext tag(MC_NM_PATH);
         float scale = kFloat_35;  // src: GUESS (low)
         void** nodeSlot;  // src: GUESS (medium)
 
@@ -1772,7 +1758,7 @@ void BGSProcedurePatrol::StartTravelToRef(Struct_1404797c0* context, bool mayRid
     unsigned int target = handle;
     process->SetTarget(actor, &target);
     float radius = BGSProcedurePatrolExecState_GetPatrolPointRadius((char*)state);
-    const TagScope tag(0x4E);
+    const AutoMemContext tag(MC_NM_PATH);
 
     PathingRequest*& request = state->pathRequest;
     if (IsInTheAir(actor)) {

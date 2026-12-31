@@ -18,10 +18,9 @@ extern "C" const char* DAT_1420b57b8;  // "SkyrimPrefs.ini"
 
 namespace {
 const int kMaxPath = 260;
-const unsigned int kSettingsTag = 0x66;
 
 __forceinline void ReadFile(INISettingCollection* settings, const char* path) {
-    game::AllocationTag tag(kSettingsTag);
+    AutoMemContext tag(MC_GAME_SETTINGS);
     if (path != settings->subKey)
         strcpy_s(settings->subKey, sizeof(settings->subKey), path);
     if (settings->OpenHandle(false)) {

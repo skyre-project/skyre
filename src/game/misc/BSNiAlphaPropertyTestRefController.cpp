@@ -1,5 +1,6 @@
 // BSNiAlphaPropertyTestRefController: the methods of the class, one per function of the original (docs/code-layout.md).
 // Layout: types/BSNiAlphaPropertyTestRefController.h
+#include "mem_context.h"
 #include "types/NiObjectNET.h"
 #include "types/NiFloatInterpController.h"
 #include "types/MemoryManager.h"
@@ -64,7 +65,7 @@ struct TagScope_14157c9a0 {
 // sub_14157c870  name: BSNiAlphaPropertyTestRefController::CreateClone  // src: FO4_PDB (BSNiAlphaPropertyTestRefController::CreateClone, vttail_end sim 0.67)
 BSNiAlphaPropertyTestRefController* BSNiAlphaPropertyTestRefController::CreateClone(Opaque_14157c870_extra* extra /* src: GUESS (low) */) {
     SKD_FN(14157c870);
-    int* tagSlot = (int*)(*((char**)__readgsqword(0x58) + g_tls_index) + 0x768);  // src: GUESS (high)
+    int* tagSlot = (int*)&tls_memContext;  // src: GUESS (high)
     TagScope tag(tagSlot, 0x3d);  // src: GUESS (medium)
     NiFloatInterpController* allocated = (NiFloatInterpController*)MemoryManager::Instance().Allocate(0x50, 0, 0);  // src: GUESS (medium)
     if (allocated) {
