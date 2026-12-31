@@ -23,14 +23,10 @@ struct Struct_1408dc950_self_2 {
 };
 static_assert(sizeof(Struct_1408dc950_self_2) == 0x20, "Struct_1408dc950_self_2 layout");
 }
-namespace {
-}
 extern "C" void* DAT_143254a80;
 extern "C" char DAT_1420b9fb8[];
 extern "C" unsigned int* BSReadWriteLock_ctor(void* p);  // 140ce3230
 // sub_1408dc9a0: calls sub_1408dd5f0(a1+0x18), zeroes qword DAT_143254a80, returns callee result.
-namespace {
-}
 extern "C" long long CombatPathManager_QueuedPathData_dtor(void* p);  // 1408dd5f0
 struct MemoryManager;
 struct MovementControllerAI;
@@ -106,8 +102,6 @@ struct RefSlot {
     }
 };
 }
-namespace {
-}
 extern "C" unsigned char BSTHashMapBase_GetAt_dda00(void* map, void* key, void* refs);  // 1408dda00
 extern "C" void BSReadWriteLock_LockForRead(void* lock);  // 140ce3250
 extern "C" void BSReadWriteLock_UnlockForRead(void* p);  // 140ce3510
@@ -173,8 +167,6 @@ struct SmartTuple {
 
 }
 namespace {
-}
-namespace {
 // Struct_1408dcf80_loCur: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_1408dcf80_loCur {
     long refCount;  // 00  src: GUESS (medium)
@@ -205,8 +197,6 @@ struct PairGuard {
         }
     }
 };
-}
-namespace {
 }
 namespace {
 // Struct_1408dcc50_self: a record only this function uses, as far as it is known; src: SHAPE (class not known)

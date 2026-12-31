@@ -132,8 +132,6 @@ struct Struct_14149cc60_ptrs3_el {
 static_assert(sizeof(Struct_14149cc60_ptrs3_el) == 0x10, "Struct_14149cc60_ptrs3_el layout");
 }
 namespace {
-}
-namespace {
 // Struct_14149cc60_tbl: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
 struct Struct_14149cc60_tbl {
     unsigned char _pad_0[0x18];
@@ -181,8 +179,6 @@ struct StackObj1414a1170 {
     }
 };
 
-}
-namespace {
 }
 namespace {
 // Struct_14149cf60_v37: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
@@ -276,8 +272,6 @@ static_assert(sizeof(Struct_14149d500_resumeFlag) == 0x8, "Struct_14149d500_resu
 struct Opaque_14149d500_log;
 // Opaque_14149d500_zero: an object the code only passes on; src: SHAPE (class not known)
 struct Opaque_14149d500_zero;
-namespace {
-}
 namespace {
 struct Variant {
     unsigned long long a;

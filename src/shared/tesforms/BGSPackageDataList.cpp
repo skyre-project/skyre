@@ -184,8 +184,6 @@ struct MemoryManager;
 // Opaque_14044bf20_newPtrs: an object the code only passes on; src: SHAPE (class not known)
 struct Opaque_14044bf20_newPtrs;
 namespace {
-}
-namespace {
 // Struct_14044c300_item: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_14044c300_item {
     void* unk00;  // 00

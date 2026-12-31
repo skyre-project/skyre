@@ -67,9 +67,6 @@ static_assert(sizeof(Struct_140626ab0_entries) == 0x20, "Struct_140626ab0_entrie
 }
 
 namespace {
-}
-
-namespace {
 // Struct_1406227f0_DAT_1431a5720: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_1406227f0_DAT_1431a5720 {
     unsigned char _pad_0[0x20];
@@ -96,15 +93,6 @@ struct Struct_140626ab0_record {
     unsigned char _pad_10[0x8];
 };
 static_assert(sizeof(Struct_140626ab0_record) == 0x18, "Struct_140626ab0_record layout");
-}
-
-namespace {
-}
-
-namespace {
-}
-
-namespace {
 }
 
 namespace {
@@ -160,9 +148,6 @@ struct Struct_140624b40_lastEntry {
     void* saveFileName;  // 00  src: GUESS (low)
 };
 static_assert(sizeof(Struct_140624b40_lastEntry) == 0x8, "Struct_140624b40_lastEntry layout");
-}
-
-namespace {
 }
 
 namespace {

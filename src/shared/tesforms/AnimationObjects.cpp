@@ -262,8 +262,6 @@ struct Entry_1407d88f0 {
 };
 
 }
-namespace {
-}
 extern "C" void BGSSaveGameBuffer_SaveFormID_39a80(BGSSaveGameBuffer* s, unsigned v, unsigned long long z);  // 140639a80
 // 140639a80
 namespace {

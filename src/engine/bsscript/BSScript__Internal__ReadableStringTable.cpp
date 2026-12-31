@@ -16,8 +16,6 @@ struct Struct_1414aaed0_newNode {
 };
 static_assert(sizeof(Struct_1414aaed0_newNode) == 0x20, "Struct_1414aaed0_newNode layout");
 }
-namespace {
-}
 typedef unsigned long long u64;
 extern "C" void ScrapHeap_Deallocate(ScrapHeap* heap, void* p);
 extern "C" char* BSTArrayBase_ctor(void* a);

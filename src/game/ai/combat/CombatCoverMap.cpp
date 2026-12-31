@@ -100,9 +100,6 @@ struct ObjA0 {
 extern "C" bool CombatCoverReservation_UnreserveCover(void* self, CombatCoverLocation* key) throw(...);  // 140811b70
 extern "C" void operator_delete_sized(void* aw1, unsigned long long size);  // 1415a743c
 namespace {
-}
-
-namespace {
 // A reservation that lives in the function.
 struct OwnedReservation : CombatCoverReservation {
     __forceinline OwnedReservation(const CombatCoverEdge* edge) { CombatCoverReservation_ctor(this, edge); }

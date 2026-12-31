@@ -65,8 +65,6 @@ struct Helper {
 };
 }
 // Calls vfunc0(obj,1) on the object at this+0x30 if non-null, then clears this+0x30.
-namespace {
-}
 struct MemoryManager;
 // 140cde250
 namespace {

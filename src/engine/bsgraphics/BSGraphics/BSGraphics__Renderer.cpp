@@ -266,8 +266,6 @@ __forceinline void ResetStates() {
 struct RendererContext;
 extern "C" void BSGraphics_Renderer_WindowSizeChanged(void* self, unsigned int windowIndex);  // 141009360
 extern "C" void BSGraphics_Renderer_ResetWindow(RendererContext* self, unsigned int index);  // 1410097f0
-namespace {
-}
 extern "C" void BSGraphics_Renderer_ApplyState(long long self, char flag);  // 14100a050
 extern "C" unsigned int DAT_1420cfcc0;
 extern "C" unsigned int DAT_1420cfcc4;
@@ -416,8 +414,6 @@ static_assert(sizeof(Struct_14100a530_self_2) == 0x2028, "Struct_14100a530_self_
 }
 // Opaque_14100a530_tableEntry: an object the code only passes on; src: SHAPE (class not known)
 struct Opaque_14100a530_tableEntry;
-namespace {
-}
 extern "C" int DAT_1420cfc38;
 extern "C" unsigned int DAT_1420cfc3c;
 // Creates the view set (slots at this+0xA58, 0x30 stride) for slot a2 through the device at DAT_143330190.
@@ -457,8 +453,6 @@ typedef void* (*Fn)(void*, void*, void*, void*);
 struct Opaque_14100c2f0_buf;
 // Opaque_14100c2f0_srcData: an object the code only passes on; src: SHAPE (class not known)
 struct Opaque_14100c2f0_srcData;
-namespace {
-}
 namespace {
 // Struct_14100c2f0_record: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
 struct Struct_14100c2f0_record {
@@ -506,8 +500,6 @@ extern "C" unsigned long long DAT_1420cff40;
 extern "C" int DAT_1420cff58;
 extern "C" unsigned long long DAT_1433301a0[];
 extern "C" unsigned int DAT_1433301b8;
-namespace {
-}
 namespace {
 // Struct_14100d270_node: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
 struct Struct_14100d270_node {
@@ -686,8 +678,6 @@ static_assert(sizeof(Struct_14100f980_dstObj) == 0x18, "Struct_14100f980_dstObj 
 struct Opaque_14100f980_dstCtx;
 // Opaque_14100f980_srcCtx: an object the code only passes on; src: SHAPE (class not known)
 struct Opaque_14100f980_srcCtx;
-namespace {
-}
 extern "C" void* DirectX_ScratchImage_GetImage(const void* self, unsigned long long mip, unsigned long long item, unsigned long long slice);  // 141021930
 extern "C" unsigned int DirectX_CopyRectangle(const void* srcImage, const void* srcRect, const void* dstImage, unsigned int filter, unsigned long long xOffset, unsigned long long yOffset);  // 141028de0
 extern "C" unsigned int DirectX_CreateTexture(void* d3dDevice, const void* images, unsigned long long nimages, const void* metadata, void* ppResource);  // 1410299f0

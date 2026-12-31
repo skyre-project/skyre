@@ -810,8 +810,6 @@ extern "C" float DAT_141b5bf14;
 struct Actor;
 struct IMovementState;
 namespace {
-}
-namespace {
 // Struct_1408d9f10_controller: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_1408d9f10_controller {
     unsigned char _pad_0[0xF8];

@@ -33,9 +33,6 @@ struct Struct_1410e25d0_self {
 static_assert(sizeof(Struct_1410e25d0_self) == 0x10, "Struct_1410e25d0_self layout");
 }
 
-namespace {
-}
-
 // Opaque_1410e1a10_memoryRoot: an object the code only passes on; src: SHAPE (class not known)
 struct Opaque_1410e1a10_memoryRoot;
 

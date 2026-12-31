@@ -9,8 +9,6 @@ struct MemoryManager;
 // sub_1414d7230 -- InstructionStream ctor(this, count): +0 heap (MemoryManager default heap), +8 u32 count,
 // +0xC/+0x10/+0x14 zero, +0x18 slot buffer (12 bytes x count, align 8; also cached at +0x20 / +0x28),
 // +0x30 head arg block = NULL, +0x38 = 0, +0x40 = &this->+0x30 (tail link slot).
-namespace {
-}
 extern "C" {
 struct ScrapHeap;
 extern "C" unsigned long long* MemoryManager_AutoScrapBuffer_ctor(void* out, unsigned long long size, unsigned long long);  // 140cddf40

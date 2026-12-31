@@ -17,8 +17,6 @@ struct Struct_140870fc0_tlsBase {
 static_assert(sizeof(Struct_140870fc0_tlsBase) == 0x6A8, "Struct_140870fc0_tlsBase layout");
 }
 namespace {
-}
-namespace {
 // Struct_140870fc0_combatMgr: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_140870fc0_combatMgr {
     unsigned char _pad_0[0x148];

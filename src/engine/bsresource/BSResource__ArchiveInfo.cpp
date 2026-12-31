@@ -112,8 +112,6 @@ static_assert(sizeof(Struct_140ec8f90_unk28) == 0xC, "Struct_140ec8f90_unk28 lay
 }
 // Opaque_140ec8f90_recs: an object the code only passes on; src: SHAPE (class not known)
 struct Opaque_140ec8f90_recs;
-namespace {
-}
 typedef uint64_t u64;
 extern "C" u64* ScrapHeap_Allocate(char* heap, u64 size, u64 align);
 extern "C" char* sub_140ec47b0(char* a);

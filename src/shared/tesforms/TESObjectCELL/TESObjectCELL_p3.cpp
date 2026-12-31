@@ -366,8 +366,6 @@ static __forceinline void ResetReferences(TESObjectCELL* cell) {
             break;
     }
 }
-namespace {
-}
 extern "C" PlayerCharacter* DAT_143230778;
 extern "C" unsigned char TESActorBaseData_GetFactionRank(char* self, long long target, bool strict);  // 1401dd650
 extern "C" int BGSRelationship_GetRelationshipFavorPointsValue(TESNPC* npcA, TESNPC* npcB);  // 1403a4e80

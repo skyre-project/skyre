@@ -553,9 +553,6 @@ void* ConcreteTempEffectFactory::Create_ShaderReferenceEffect() {
 }
 
 namespace {
-}
-
-namespace {
 // base part of the destructor: after the derived body has run, the object's vtable is the base one again
 struct DtorBase1405de0b0 {
     ~DtorBase1405de0b0() {

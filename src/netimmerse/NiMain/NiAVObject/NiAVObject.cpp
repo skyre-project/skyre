@@ -755,8 +755,6 @@ typedef void (*Fn1)(void*);
 // Opaque_140ee0970_a2: an object the code only passes on; src: SHAPE (class not known)
 struct Opaque_140ee0970_a2;
 namespace {
-}
-namespace {
 // Struct_140ee1080_node: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_140ee1080_node {
     unsigned char _pad_0[0x11];

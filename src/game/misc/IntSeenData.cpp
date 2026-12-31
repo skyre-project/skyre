@@ -10,11 +10,6 @@
 #include <stddef.h>
 #include "global_names.h"  // global names
 
-namespace {
-}
-
-namespace {
-}
 extern "C" char vtbl_141914f90[];
 extern "C" char DAT_141914f90[];
 extern "C" char DAT_141914f70[];

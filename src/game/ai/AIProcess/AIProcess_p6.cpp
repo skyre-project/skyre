@@ -557,8 +557,6 @@ static_assert(sizeof(Struct_1406fde70_slot) == 0x20, "Struct_1406fde70_slot layo
 }
 extern "C" unsigned long long AIProcess_EnterCombat(AIProcess* self, Actor* actor, long long target, long long p4);  // 1406f5520
 extern "C" char DAT_141b5be28[];
-namespace {
-}
 extern "C" void TESObjectREFR_TrySet3D(TESObjectREFR* self, void* a, bool b);  // 14017fcd0
 extern "C" long long TESForm_SetInGameFormFlags(TESForm* self, unsigned short mask, bool set);  // 1401e6b60
 extern "C" bool TESObjectREFR_GetRefPersists(char* a);  // 1402e4ac0

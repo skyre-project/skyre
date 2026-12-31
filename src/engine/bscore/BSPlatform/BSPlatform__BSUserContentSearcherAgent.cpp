@@ -514,8 +514,6 @@ extern "C" char DAT_141aef540[];
 extern "C" void operator_delete_sized(void* block, unsigned int size);  // 1415a743c
 struct MemoryManager;
 namespace {
-}
-namespace {
 // Struct_14132d250_a3: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_14132d250_a3 {
     unsigned char _pad_0[0x38];

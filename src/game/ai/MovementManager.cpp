@@ -44,8 +44,6 @@ struct Struct_1411fd7a0_obj {
 };
 static_assert(sizeof(Struct_1411fd7a0_obj) == 0x10, "Struct_1411fd7a0_obj layout");
 }
-namespace {
-}
 extern "C" void BSPathingSolution_dtor(MovementControllerAI* self);  // 1411d7300
 extern "C" void operator_delete_sized(void* block, unsigned long long size);  // 1415a743c
 namespace {

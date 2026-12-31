@@ -295,14 +295,10 @@ struct TempPoint {
 
 }
 struct BGSSaveGameBuffer;
-namespace {
-}
 struct VObj;
 extern "C" void AITimer_SaveGame(void* self, BGSSaveGameBuffer* stream);  // 140736e90
 extern "C" void CombatObject_Save(BGSSaveGameBuffer* stream, void* obj);  // 140854fa0
 struct BGSLoadGameBuffer;
-namespace {
-}
 extern "C" void AITimer_LoadGame(void* self, BGSLoadGameBuffer* stream);  // 140736f20
 extern "C" CombatProjectileAimController* ReadTaggedObject_55090(BGSLoadGameBuffer* stream);  // 140855090
 struct CombatBehaviorTreeNode;

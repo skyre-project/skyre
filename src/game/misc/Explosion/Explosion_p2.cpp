@@ -492,8 +492,6 @@ struct SoundHandle {
 }
 struct TES;
 struct ShadowSceneNode;
-namespace {
-}
 extern "C" ShadowSceneNode* DAT_1420d68b0;
 struct TESObjectREFR;
 namespace {

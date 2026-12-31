@@ -342,8 +342,6 @@ static __forceinline bool IsTransferable(unsigned type) {
         return false;
     }
 }
-namespace {
-}
 struct X_140181c40 : BSExtraData {
     SNode* list;
     X_140181c40(void* item);

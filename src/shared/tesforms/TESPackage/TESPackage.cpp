@@ -454,8 +454,6 @@ struct Struct_140499a20_node {
 };
 static_assert(sizeof(Struct_140499a20_node) == 0x40, "Struct_140499a20_node layout");
 }
-namespace {
-}
 struct Selector_14049a450;
 struct Ref_14049a450;
 extern "C" Ref_14049a450* PackageLocation_GetRunningPackageLocReference(Selector_14049a450* sel, Ref_14049a450* ref);  // 1404a4c30

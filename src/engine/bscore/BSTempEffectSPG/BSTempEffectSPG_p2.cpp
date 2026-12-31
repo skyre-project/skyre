@@ -37,8 +37,6 @@ struct NiNode;
 struct NiUpdateData;
 struct TESObjectCELL;
 namespace {
-}
-namespace {
 // Struct_1404b5300_owner: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
 // field names: those of NiAVObject at the same offsets
 struct Struct_1404b5300_owner {

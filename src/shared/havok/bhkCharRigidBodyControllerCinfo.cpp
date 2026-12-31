@@ -8,8 +8,6 @@
 #include "types/bhkCharacterControllerCinfo.h"
 #include "global_names.h"  // global names
 
-namespace {
-}
 extern "C" char DAT_141a89bb8[];
 extern "C" char DAT_1419fa2a8[];
 extern "C" char DAT_141a899b8[];

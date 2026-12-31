@@ -469,8 +469,6 @@ struct Struct_1414e1310_entry {
 static_assert(sizeof(Struct_1414e1310_entry) == 0x28, "Struct_1414e1310_entry layout");
 }
 namespace {
-}
-namespace {
 // Struct_1414e1310_table: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
 struct Struct_1414e1310_table {
     unsigned char _pad_0[0x20];

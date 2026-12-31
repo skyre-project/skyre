@@ -28,8 +28,6 @@ extern "C" char DAT_14332fe68[];
 extern "C" char vtbl_141a72148[];
 extern "C" void operator_delete_sized(void* mem /* src: GUESS (medium) */, unsigned long long size /* src: GUESS (high) */);  // 1415a743c
 struct NiCloningProcess;
-namespace {
-}
 extern "C" void NiExtraData_CopyMembers(NiExtraData* src, NiExtraData* dst, NiCloningProcess*);
 struct MemoryManager;
 namespace {

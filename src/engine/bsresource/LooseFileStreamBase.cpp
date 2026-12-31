@@ -19,8 +19,6 @@ struct Struct_140ed5900_cacheBlock {
 };
 static_assert(sizeof(Struct_140ed5900_cacheBlock) == 0x40, "Struct_140ed5900_cacheBlock layout");
 }
-namespace {
-}
 extern "C" unsigned char BSResource_ReadBuffer_Contains(void*);  // 140edbb00
 extern "C" unsigned long long BSResource_ReadBuffer_Deallocate(void*);  // 140edba70
 extern "C" int BSSystemFile_DoWrite(unsigned* state, const void* buf, unsigned long long size, unsigned long long* done);  // 140ec0600

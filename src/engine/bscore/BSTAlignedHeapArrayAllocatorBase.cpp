@@ -7,11 +7,7 @@
 #include "global_names.h"  // global names
 // Opaque_140ce1250_buffer: an object the code only passes on; src: SHAPE (class not known)
 struct Opaque_140ce1250_buffer;
-namespace {
-}
 struct MemoryManager;
-namespace {
-}
 extern "C" int crt_memmove_s_0c1d0(void* dest, unsigned long long destSize, const void* src, unsigned long long count);
 struct Opaque_140ce1470_ptr;
 

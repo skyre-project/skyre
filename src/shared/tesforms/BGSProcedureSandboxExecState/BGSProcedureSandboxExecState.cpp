@@ -528,8 +528,6 @@ extern "C" unsigned int TESObjectREFR_GetFirstFreeMarkerIndex(long long self, Ac
 extern "C" int DAT_1420b1a10[];
 extern "C" char DAT_1420a08b0[];
 extern "C" char DAT_1420a0970[];
-namespace {
-}
 extern "C" char DAT_141b58020[];
 extern "C" void BGSSaveGameBuffer_SaveVariableSizedValue(BGSSaveGameBuffer* buf, unsigned long long v, void* a3, void* a4);  // 140639cd0
 extern "C" void BGSSaveGameBuffer_SaveFormID_39b00(BGSSaveGameBuffer* buf, void* other, unsigned x);  // 140639b00
@@ -665,8 +663,6 @@ struct RecTemp {
 
 }
 extern "C" void operator_delete_sized(void* block, unsigned int size);  // 1415a743c
-namespace {
-}
 extern "C" unsigned int Calendar_GetMidnightsPassed(void* a);  // 1406460a0
 extern "C" void AiFormulas_ComputeRandomSandboxActivityStartAndDuration(int idx, void* out1, void* out2);  // 14041da40
 

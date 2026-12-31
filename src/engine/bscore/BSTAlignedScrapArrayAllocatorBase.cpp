@@ -6,23 +6,14 @@
 #include <stdint.h>
 #include <string.h>
 #include "global_names.h"  // global names
-namespace {
-}
 // Opaque_140ce1540_data: an object the code only passes on; src: SHAPE (class not known)
 struct Opaque_140ce1540_data;
-namespace {
-}
 struct ScrapHeap;
-namespace {
-}
 typedef unsigned long long u64;
 extern "C" int crt_memmove_s_0c1d0(void* dest, unsigned long long destSize, const void* src, unsigned long long count);
 extern "C" void ScrapHeap_Deallocate(ScrapHeap* heap, void* p);
 // sub_140ce16a0: release (*a1, a1[8]) via sub_140cdfc60, then zero a1+8 (qword) and a1+0x10 (dword); returns 0.
 struct ScrapHeap_140ce16a0;
-namespace {
-}
-
 // sub_140ce14f0  name: BSTAlignedScrapArrayAllocatorBase::BSTAlignedScrapArrayAllocatorBase  // src: FO4_PDB (BSTAlignedScrapArrayAllocatorBase::BSTAlignedScrapArrayAllocatorBase, Diaphora partial match (Local affinity, ratio 0.781), agrees with candidate rank 1)
 // sub_140ce14f0: lazy-init manager singleton, store lookup result at a1[0], zero a1[8] and a1[0x10], return a1.
 void* BSTAlignedScrapArrayAllocatorBase::Construct_140ce14f0() {

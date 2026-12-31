@@ -83,8 +83,6 @@ struct Struct_140810590_entry {
 };
 static_assert(sizeof(Struct_140810590_entry) == 0x18, "Struct_140810590_entry layout");
 }
-namespace {
-}
 extern "C" void crt_memcpy_s_0c240(void* dst, size_t dstSize, const void* src, size_t count);  // 14010c240
 extern "C" char BSTHashMap_Insert_644c0(void* a1, unsigned long long* a2, unsigned* a3);  // 1405644c0
 extern "C" unsigned long long BSCRC32_CRC_8Bytes(unsigned* out, unsigned long long key);  // 140ce25f0

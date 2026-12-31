@@ -62,8 +62,6 @@ struct Opaque_140166fc0_base;
 extern "C" char vtbl_1417e9e78[];
 extern "C" char vtbl_1417ea1b8[];
 namespace {
-}
-namespace {
 struct TagScope_140169500 {
     unsigned old;  // src: GUESS (medium)
     __forceinline TagScope_140169500(unsigned tag) : old(tls_memContext) { tls_memContext = tag; }
@@ -116,8 +114,6 @@ struct LockGuard {
     }
 };
 
-}
-namespace {
 }
 // Opaque_1401718e0_arg: an object the code only passes on; src: SHAPE (class not known)
 struct Opaque_1401718e0_arg;

@@ -324,8 +324,6 @@ struct LockGuard_140171b40 {
 }
 extern "C" void* ExtraInteraction_ctor(ExtraInteraction*, void*);  // 14018c280
 namespace {
-}
-namespace {
 // Struct_140166140_entry: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_140166140_entry {
     unsigned char _pad_0[0x10];

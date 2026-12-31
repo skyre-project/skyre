@@ -122,8 +122,6 @@ struct Struct_14105e320_unk220 {
 };
 static_assert(sizeof(Struct_14105e320_unk220) == 0x18, "Struct_14105e320_unk220 layout");
 }
-namespace {
-}
 extern "C" unsigned long long* hkStringPtr_ctor_a77f0(unsigned long long* self, unsigned long long v, int unused);
 extern "C" void bhkCollisionFilter_SetLayerCollisionMask(char* self, int layer, unsigned long long mask);
 extern "C" char vtbl_141826ec8[];

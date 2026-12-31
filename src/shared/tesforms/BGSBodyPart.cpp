@@ -54,8 +54,6 @@ struct Struct_140389ed0_self_2 {
 };
 static_assert(sizeof(Struct_140389ed0_self_2) == 0x80, "Struct_140389ed0_self_2 layout");
 }
-namespace {
-}
 extern "C" void TESFile_GetChunkData(char* a, char* b);  // 1401cdf30
 extern "C" void TESModel_LoadModelChunk(long long* self, TESFile* rec);  // 1401eade0
 extern "C" long long TESModel_LoadModelChildDataChunk(char* a1, TESFile* a2);  // 1401eaf00
@@ -159,8 +157,6 @@ struct Struct_14038aca0_request {
     unsigned char _pad_1C[0x4];
 };
 static_assert(sizeof(Struct_14038aca0_request) == 0x20, "Struct_14038aca0_request layout");
-}
-namespace {
 }
 extern "C" long long BSFixedString_length(char* const* self);  // 140eb1380
 extern "C" void TESModelDB_TESQueuedHandles_AddRequest(void* self, void* obj, void* x);  // 1401d1790

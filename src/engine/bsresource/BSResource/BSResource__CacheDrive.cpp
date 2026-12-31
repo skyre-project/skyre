@@ -124,10 +124,6 @@ struct Struct_140ed82a0_waiter {
 };
 static_assert(sizeof(Struct_140ed82a0_waiter) == 0x40, "Struct_140ed82a0_waiter layout");
 }
-namespace {
-}
-namespace {
-}
 extern "C" void BSResource_CacheDrive_Impl_Resume(void* obj, void* owner);  // 140edb1d0
 extern "C" void BSThread_Close(void* obj);  // 140ce4190
 namespace {
@@ -139,9 +135,6 @@ static_assert(sizeof(Struct_140ed9ed0_outEntry) == 0x8, "Struct_140ed9ed0_outEnt
 }
 // Opaque_140ed9ed0_filter: an object the code only passes on; src: SHAPE (class not known)
 struct Opaque_140ed9ed0_filter;
-namespace {
-}
-
 // sub_140ed7e60  name: BSResource::CacheDrive::CacheDrive  // src: EXE (RTTI BSResource::CacheDrive; constructor stores vtbl_141a458b0)
 // BSResource::CacheDrive ctor: init fields, store sub_140edbcc0(arg) result at +0x2D; returns this.
 BSResource__CacheDrive* BSResource__CacheDrive::CacheDrive(unsigned char arg /* src: GUESS (low) */) {

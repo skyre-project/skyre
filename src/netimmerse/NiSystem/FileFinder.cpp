@@ -73,8 +73,6 @@ extern "C" unsigned int DAT_14369a278;
 extern "C" char DAT_1417e16e8[];
 extern "C" __declspec(dllimport) int _splitpath_s(const char*, char*, size_t, char*, size_t, char*, size_t, char*, size_t);
 extern "C" __declspec(dllimport) int strncmp(const char*, const char*, size_t);
-namespace {
-}
 extern "C" char FileFinder_SearchCWD(void*, unsigned, unsigned);  // 140ec3f70
 extern "C" char FileFinder_SearchAlternateSubdirectories(void*, unsigned, unsigned);  // 140ec3f90
 namespace {

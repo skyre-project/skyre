@@ -246,10 +246,6 @@ extern "C" float DAT_14331c45c;
 extern "C" float DAT_14331c460;
 extern "C" int DAT_1433363c4;
 extern "C" int DAT_1433363c8;
-namespace {
-
-}
-
 // sub_1403189e0  name: BGSCameraShot::~BGSCameraShot  // src: GUESS (confidence: medium) (vtable reseat, refcount releases, base dtor tail call)
 // BGSCameraShot-style teardown: reseat vtables, release refcounted members, call base dtor (tail).
 void BGSCameraShot::Destruct() {

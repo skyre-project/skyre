@@ -98,9 +98,6 @@ static_assert(sizeof(Struct_1405bf120_IsAnimationReady_castingArt) == 0x38, "Str
 }
 
 namespace {
-}
-
-namespace {
 // Struct_1405c0c70_target: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_1405c0c70_target {
     unsigned char _pad_0[0x48];

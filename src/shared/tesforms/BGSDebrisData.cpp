@@ -12,8 +12,6 @@
 #include <intrin.h>
 struct MemoryManager;
 // sub_1402600f0: releases the two paired slots at +0x10/+0x20 and +0x28/+0x38 of self; frees self (0x40) when flags&1.
-namespace {
-}
 extern "C" void BSTArrayBase_dtor_e0ca0(void* self);
 extern "C" void BSTArrayHeapAllocator_Deallocate(void* holder);
 extern "C" void BSTArrayHeapAllocator_dtor(void* self);

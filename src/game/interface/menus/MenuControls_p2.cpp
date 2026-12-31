@@ -158,8 +158,6 @@ __forceinline void* MMAlloc(unsigned long long size) {
 }
 }
 struct MenuEventHandler;
-namespace {
-}
 extern "C" void MenuControls_UnregisterHandler(void* self, MenuEventHandler* arg);  // 14095f580
 
 // sub_14095f4b0  name: MenuControls::RegisterHandler  // src: LE_MAP (matched by hand, confidence: medium: object order, body, callers; MenuControls::RegisterHandler: called on the MenuControls singleton with a MenuEventHandler; adds it to the list, or to the queue while events are processed)

@@ -11,8 +11,6 @@
 struct BSPlatform__BSBNETFile__download;
 // Opaque_1412948f0_a3: an object the code only passes on; src: SHAPE (class not known)
 struct Opaque_1412948f0_a3;
-namespace {
-}
 extern "C" int crt_memmove_s_0c1d0(void* dest, unsigned long long destSize, const void* src, unsigned long long count);  // 14010c1d0
 extern "C" void BSPlatform_BSBNETFile_download_Clear(BSPlatform__BSBNETFile__download* self, bool a2, void* a3, unsigned long long a4);  // 141292e50
 extern "C" int crt_memcpy_s_96c70(void* to, unsigned long long room, const void* from, unsigned long long size);  // 141296c70

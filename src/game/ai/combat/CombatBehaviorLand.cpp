@@ -70,8 +70,6 @@ struct Struct_1408ab2d0_posPtr {
 };
 static_assert(sizeof(Struct_1408ab2d0_posPtr) == 0x8, "Struct_1408ab2d0_posPtr layout");
 }
-namespace {
-}
 extern "C" unsigned* ExtraDataList_GetForcedLandingMarker(void* list, unsigned* out);  // 1401722a0
 extern "C" bool BSPointerHandleManagerInterface_GetSmartPointer_7ed00(unsigned* handle, char** out);  // 14017ed00
 extern "C" bool BSPointerHandleManagerInterface_GetSmartPointer_676c0(unsigned* handle, char** out);  // 1402676c0
@@ -189,8 +187,6 @@ __forceinline char* TlsBase() {
 }
 }
 struct BGSSaveGameBuffer;
-namespace {
-}
 struct VObj;
 extern "C" void BGSSaveGameBuffer_SaveDataEndian(BGSSaveGameBuffer*, const void*, unsigned int, int, int);  // 140639f00
 extern "C" void CombatObject_Save(BGSSaveGameBuffer* stream, void* obj);  // 140854fa0

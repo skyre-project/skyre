@@ -962,8 +962,6 @@ struct Struct_14030fd00_vtbl {
 static_assert(sizeof(Struct_14030fd00_vtbl) == 0x10, "Struct_14030fd00_vtbl layout");
 }
 namespace {
-}
-namespace {
 
 struct RefObj_14030fd00 {
     void** vtbl;

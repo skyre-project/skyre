@@ -132,11 +132,7 @@ struct Struct_140163c40_node {
 static_assert(sizeof(Struct_140163c40_node) == 0x10, "Struct_140163c40_node layout");
 }
 // sub_140163c40 (SkyrimSE.exe 1.7.104.0): fetch record id 0x4c via sub_14017e840; return its list payload at +0x10 if the linked list at +0x18 has a non-null entry, else run sub_1405edcd0 init and return the payload (src: GUESS (low))
-namespace {
-}
 extern "C" void MenuTopic_FillResponseList(void* obj, void* a, void* b, void* c, void* d);  // 1405edcd0
-namespace {
-}
 extern "C" void* ExtraDataList_Add(char* self, BSExtraData* arg);  // 14017e0e0
 extern "C" void* vtbl_1417ea178;
 namespace {

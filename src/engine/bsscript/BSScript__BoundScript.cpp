@@ -201,13 +201,7 @@ struct Struct_1414987c0_self_2 {
 };
 static_assert(sizeof(Struct_1414987c0_self_2) == 0x28, "Struct_1414987c0_self_2 layout");
 }
-namespace {
-}
 // sub_141498890: scan 32-byte records (count = *(u32*)(a1+0x10)>>3) for qword at +0x18 == *a2; return first index or -1.
-namespace {
-}
-namespace {
-}
 // 140eb1100
 namespace {
 struct EntryGuard {  // src: GUESS (low) (RAII guard that releases the entry string on scope exit)
@@ -231,8 +225,6 @@ struct Struct_141498960_table {
     unsigned char unk08[0x8];  // 08  src: SHAPE (embedded object: address only)
 };
 static_assert(sizeof(Struct_141498960_table) == 0x10, "Struct_141498960_table layout");
-}
-namespace {
 }
 extern "C" char BSTScatterTable_Insert_8cb20(char* a, char* b, char* c, char* d);  // 14148cb20
 extern "C" void EmptyFunction_c1380(void*, void*);  // 1409c1380
@@ -262,8 +254,6 @@ static_assert(sizeof(Struct_141498a40_container_el) == 0x20, "Struct_141498a40_c
 }
 // Opaque_141498a40_defaultPtr: an object the code only passes on; src: SHAPE (class not known)
 struct Opaque_141498a40_defaultPtr;
-namespace {
-}
 namespace {
 // Struct_141498a40_defaultEntry: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
 struct Struct_141498a40_defaultEntry {

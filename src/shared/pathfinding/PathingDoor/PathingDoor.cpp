@@ -193,9 +193,6 @@ extern "C" int crt_sprintf_s_18990(char* dst, unsigned long long cap, const char
 #include "global_names.h"  // global names
 extern "C" char DAT_1418dd498[];
 extern "C" void operator_delete_sized(void* block, unsigned int size);  // 1415a743c
-namespace {
-}
-
 // sub_1404e0e00  name: PathingDoor::PathingDoor  // src: LE_MAP (??0PathingDoor@@QAE@I@Z, matched within its source file (tools: small pool), confidence: high: second source: the FO4 pair found the same way)
 // PathingDoor ctor: set vtable and fields, construct two embedded members, set flag bits.
 PathingDoor* PathingDoor::Construct(int value /* src: GUESS (low) */) {

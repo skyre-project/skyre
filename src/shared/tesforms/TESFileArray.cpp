@@ -80,8 +80,6 @@ struct Node_1401e2300 {
 // sub_1401e2580 -- filter a pointer array (data +0, count +8): copy the elements accepted by sub_1401ce3e0 into a scrap buffer
 // and return sub_1401e29b0(buffer, count); returns the array itself when empty and null when nothing passes.
 struct TESFile;
-namespace {
-}
 extern "C" bool TESFile_GetMaster(TESFile*);  // 1401ce3e0
 // 1401e29b0
 namespace {

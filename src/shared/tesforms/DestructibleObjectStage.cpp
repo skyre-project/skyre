@@ -8,13 +8,9 @@
 #include "types/BGSModelMaterialSwap.h"
 #include <windows.h>
 #include "global_names.h"  // global names
-namespace {
-}
 struct MemoryManager;
 struct TESModelTextureSwap;
 extern "C" TESModelTextureSwap* BGSModelMaterialSwap_ctor(TESModelTextureSwap* self);
-namespace {
-}
 namespace {
 // Struct_1401d2570_held: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_1401d2570_held {
@@ -22,8 +18,6 @@ struct Struct_1401d2570_held {
     unsigned char modelPath[0x8];  // 08  src: SHAPE (embedded object: address only); name src: GUESS (medium)
 };
 static_assert(sizeof(Struct_1401d2570_held) == 0x10, "Struct_1401d2570_held layout");
-}
-namespace {
 }
 extern "C" long long BSFixedString_length(void* self);
 

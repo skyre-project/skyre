@@ -195,8 +195,6 @@ struct Struct_140317760_successor {
 };
 static_assert(sizeof(Struct_140317760_successor) == 0x58, "Struct_140317760_successor layout");
 }
-namespace {
-}
 // Opaque_140317820_after: an object the code only passes on; src: SHAPE (class not known)
 struct Opaque_140317820_after;
 // Opaque_140317820_item: an object the code only passes on; src: SHAPE (class not known)

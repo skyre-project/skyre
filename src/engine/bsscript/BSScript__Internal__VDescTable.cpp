@@ -16,8 +16,6 @@ struct Struct_1414dcff0_block {
 };
 static_assert(sizeof(Struct_1414dcff0_block) == 0x10, "Struct_1414dcff0_block layout");
 }
-namespace {
-}
 extern "C" void __cdecl EHVectorConstructorIterator(void* ptr, unsigned long long size, unsigned long long count, void(__cdecl* ctor)(void*), void(__cdecl* dtor)(void*));
 extern "C" void __cdecl sub_1414dd680(void* p);
 extern "C" void __cdecl BSFixedString_Release_Thunk_dd6b0(void* p);

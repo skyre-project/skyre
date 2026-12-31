@@ -284,8 +284,6 @@ struct Scratch {
 struct Actor;
 struct MovementAgentPathFollowerStandard;
 struct MovementControllerAI;
-namespace {
-}
 // Opaque_1406a6ea0_context: an object the code only passes on; src: SHAPE (class not known)
 struct Opaque_1406a6ea0_context;
 extern "C" void BSPathingSolution_dtor(MovementControllerAI* self);

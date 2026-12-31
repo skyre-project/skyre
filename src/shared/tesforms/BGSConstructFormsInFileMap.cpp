@@ -13,8 +13,6 @@
 #include <stddef.h>
 #include "global_names.h"  // global names
 namespace {
-}
-namespace {
 // Struct_1401fa0b0_entry: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
 struct Struct_1401fa0b0_entry {
     unsigned int key;  // 00  src: GUESS (medium)

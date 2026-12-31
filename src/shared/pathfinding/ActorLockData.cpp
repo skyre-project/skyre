@@ -13,8 +13,6 @@ struct PathingLockData;
 struct Opaque_140268280_block;
 // Opaque_140268130_buffer: an object the code only passes on; src: SHAPE (class not known)
 struct Opaque_140268130_buffer;
-namespace {
-}
 struct MemoryManager;
 extern "C" void crt_memcpy_s_0c240(void* dst, unsigned long long dstSize, const void* src, unsigned long long count);
 

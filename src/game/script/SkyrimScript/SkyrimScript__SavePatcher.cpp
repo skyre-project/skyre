@@ -56,14 +56,6 @@ static_assert(sizeof(Struct_1409ccc50_IsMissing_shelf_p) == 0x10, "Struct_1409cc
 }
 
 namespace {
-}
-
-namespace {
-}
-
-namespace {
-}
-namespace {
 struct Rec;
 struct Variant {
     uint64_t a;

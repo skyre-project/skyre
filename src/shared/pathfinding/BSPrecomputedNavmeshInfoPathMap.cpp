@@ -72,8 +72,6 @@ struct Struct_1411f06c0_sectors {
 static_assert(sizeof(Struct_1411f06c0_sectors) == 0x20, "Struct_1411f06c0_sectors layout");
 }
 namespace {
-}
-namespace {
 struct IAllocatorFunctor;
 struct ScrapArray;
 }
@@ -188,8 +186,6 @@ struct Struct_1411f0a70_entry {
     void* next;  // 10  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_1411f0a70_entry) == 0x18, "Struct_1411f0a70_entry layout");
-}
-namespace {
 }
 extern "C" __int64 ClearPointerArray_DeleteElements(void*, bool);
 // sub_1411f0b00 -- two-level hash-map lookup: find k1 in the primary table (hash sub_140ce25f0, buckets of 0x18

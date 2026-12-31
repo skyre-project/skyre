@@ -312,8 +312,6 @@ struct Holder {
 };
 }
 struct Opaque_1401f1bb0_val;
-namespace {
-}
 struct Arr {
     void** data;
     char pad[0x10];

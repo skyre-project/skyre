@@ -37,9 +37,6 @@ struct Struct_id_ptr {
 }
 
 namespace {
-}
-
-namespace {
 // Struct_1405bf8d0_actor: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_1405bf8d0_actor {
     unsigned char _pad_0[0xB8];

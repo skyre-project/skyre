@@ -32,8 +32,6 @@ struct Struct_1408a9550_newCtrl {
 };
 static_assert(sizeof(Struct_1408a9550_newCtrl) == 0xC, "Struct_1408a9550_newCtrl layout");
 }
-namespace {
-}
 // Opaque_1408a9550_rngState: an object the code only passes on; src: SHAPE (class not known)
 struct Opaque_1408a9550_rngState;
 namespace {

@@ -23,8 +23,6 @@ struct Struct_1408bb510_unk158 {
 struct CombatAimController;
 struct MemoryManager;
 namespace {
-}
-namespace {
 // Struct_1408bb330_obj: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
 struct Struct_1408bb330_obj {
     unsigned char _pad_0[0x28];
@@ -84,8 +82,6 @@ struct Struct_1408bb510_target {
     float posZ;                        // 5C  src: GUESS (low)
 };
 static_assert(sizeof(Struct_1408bb510_target) == 0x60, "Struct_1408bb510_target layout");
-}
-namespace {
 }
 extern "C" __declspec(thread) char* tls_currentThread;
 extern "C" __m128 sincosf_a8050(float angle);  // 1415a8050

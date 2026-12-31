@@ -45,8 +45,6 @@ struct Struct_1401f96b0_newNode {
 };
 static_assert(sizeof(Struct_1401f96b0_newNode) == 0x30, "Struct_1401f96b0_newNode layout");
 }
-namespace {
-}
 extern "C" void* MemoryManager_Allocate_0b9f0(unsigned long long size);  // 14010b9f0
 extern "C" unsigned int TESObjectCELL_GetGroupBlockKey(TESObjectCELL* cell);  // 1402b9650
 struct Actor;

@@ -13,15 +13,10 @@ struct Struct_140fcc280_rec_2 {
 };
 static_assert(sizeof(Struct_140fcc280_rec_2) == 0x10, "Struct_140fcc280_rec_2 layout");
 }
-namespace {
-}
 struct MemoryManager;
 extern "C" int DAT_1420cf6a8;
 // Opaque_140fcc500_block: an object the code only passes on; src: SHAPE (class not known)
 struct Opaque_140fcc500_block;
-namespace {
-}
-
 // sub_140fcc280  name: BSCurrent::ActionArray::ActionArray  // src: LE_MAP (??0ActionArray@BSCurrent@@QAE@I@Z, matched within its source file (tools: small pool), confidence: high: second source: the FO4 pair found the same way)
 // sub_140fcc280: init record {ptr@0, int@8 = base+idx, u64@0xC = 0}; allocate 16*count via MM singleton; return rec.
 void* BSCurrent__ActionArray::ActionArray(int index /* src: GUESS (medium) */) {

@@ -313,8 +313,6 @@ __forceinline void release_ref(TESObjectREFR* refObj /* src: GUESS (medium) */) 
         ((NiRefObject*)(&static_cast<BSHandleRefObject&>(*refObj)))->DeleteThis();
 }
 }
-namespace {
-}
 extern "C" char* ExtraDataList_GetFollowerExtra(char* a);  // 140162d00
 extern "C" void ExtraDataList_RemoveFollowerExtra(long long self);  // 140162d10
 extern "C" void ExtraFollower_RemoveNonFollowers(ExtraFollower* self, Actor* predicateArg);  // 140180a90

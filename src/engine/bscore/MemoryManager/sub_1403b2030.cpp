@@ -28,9 +28,6 @@ struct Opaque_1403b2030_oldData;
 extern "C" void* MemoryManager_func_de4a0(MemoryManager* self, void* oldPtr, unsigned long long newSize, unsigned int align, unsigned char aligned);  // 140cde4a0
 extern "C" void* crt_memcpy(void* d, const void* s, unsigned long long n);  // 1415a97ec
 
-namespace {
-}
-
 extern "C" long long sub_1403b2030(TESAnimGroup* self /* src: GUESS (medium) */, unsigned int newCount /* src: GUESS (high) */) {
     unsigned int oldCount = self->soundCount;  // src: GUESS (high)
     self->soundCount = newCount;

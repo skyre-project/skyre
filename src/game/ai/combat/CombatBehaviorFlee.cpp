@@ -47,8 +47,6 @@ struct Struct_1408a08c0_node2 {
 };
 static_assert(sizeof(Struct_1408a08c0_node2) == 0xD8, "Struct_1408a08c0_node2 layout");
 }
-namespace {
-}
 struct TESObjectREFR;
 extern "C" bool BSPointerHandleManagerInterface_GetSmartPointer_676c0(unsigned* handle, char** out);  // 1402676c0
 extern "C" unsigned char Actor_DoesSwim(char* a);  // 140673b00

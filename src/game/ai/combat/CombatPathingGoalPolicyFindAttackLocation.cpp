@@ -22,8 +22,6 @@ struct Struct_140891cd0_elems {
 };
 static_assert(sizeof(Struct_140891cd0_elems) == 0x30, "Struct_140891cd0_elems layout");
 }
-namespace {
-}
 extern "C" void EmptyFunction_92e80(void*, void*) throw(...);
 namespace {
 struct Guard {

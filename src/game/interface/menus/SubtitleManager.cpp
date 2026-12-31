@@ -102,8 +102,6 @@ struct Struct_140984290_owner {
 };
 static_assert(sizeof(Struct_140984290_owner) == 0x8, "Struct_140984290_owner layout");
 }
-namespace {
-}
 extern "C" void FreeBlockAndNull(void* pp);  // 14010d6a0
 extern "C" void BSTArrayHeapAllocator_Deallocate(void* holder);  // 140ce0ed0
 namespace {

@@ -5,8 +5,6 @@
 #include "types/ScrapHeap.h"
 #include "global_names.h"  // global names
 namespace {
-}
-namespace {
 extern "C" __declspec(thread) unsigned tls_memContext;
 }
 

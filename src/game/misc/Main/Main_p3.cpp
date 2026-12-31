@@ -929,8 +929,6 @@ __forceinline void CallVfunc10(void* obj) {
 }
 
 }
-namespace {
-}
 struct ProcessLists;
 extern "C" void ProcessLists_UpdateFollowerTempList(ProcessLists* p);  // 14077b2a0
 extern "C" unsigned long ProcessLists_ProcessInitPackageLocationsQueue_7d7b0(ProcessLists* p);  // 14077d7b0

@@ -158,8 +158,6 @@ struct Struct_140229260_item {
 };
 static_assert(sizeof(Struct_140229260_item) == 0x1C, "Struct_140229260_item layout");
 }
-namespace {
-}
 extern "C" bool BaseExtraList_HasExtra(BaseExtraList* self, unsigned int idx);  // 1401573e0
 extern "C" void BSReadWriteLock_LockForRead(void* lock);  // 140ce3250
 extern "C" void BSReadWriteLock_UnlockForRead(void* p);  // 140ce3510

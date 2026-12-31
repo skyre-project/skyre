@@ -125,8 +125,6 @@ struct Struct_1402447f0_job {
 static_assert(sizeof(Struct_1402447f0_job) == 0x20, "Struct_1402447f0_job layout");
 }
 namespace {
-}
-namespace {
 // Struct_1402447f0_jobCtx: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
 struct Struct_1402447f0_jobCtx {
     void* taskPool;                        // 00  src: GUESS (medium)
@@ -135,8 +133,6 @@ struct Struct_1402447f0_jobCtx {
     unsigned char _pad_14[0x4];
 };
 static_assert(sizeof(Struct_1402447f0_jobCtx) == 0x18, "Struct_1402447f0_jobCtx layout");
-}
-namespace {
 }
 extern "C" long long BSResource_MergeSortList(char* slot, long long* outHead, long long a3);
 extern "C" void BSTaskPool_ReleaseJob(void* mgr, BSResourceEntry* job);

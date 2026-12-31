@@ -197,8 +197,6 @@ static_assert(sizeof(Struct_140f0e240_self) == 0x5C, "Struct_140f0e240_self layo
 struct Opaque_140f0e240_boneBuffer;
 // Opaque_140f0e720_ptr: an object the code only passes on; src: SHAPE (class not known)
 struct Opaque_140f0e720_ptr;
-namespace {
-}
 extern "C" void* NiRTTI_ctor(void* rtti, const char* name, void* parent);
 extern "C" char DAT_14331da20[];
 extern "C" char DAT_14331c470[];

@@ -891,8 +891,6 @@ struct Out {
 };
 }
 struct BSPathingRequest;
-namespace {
-}
 extern "C" bool BSPathing_BuildStraightPath(void* self, void* startPos, void* goalPos, BSPathingRequest* request, void* a5, void* a6);  // 1411be8f0
 extern "C" void* vtbl_1418de280[];
 extern "C" void* vtbl_1418fc068[];
@@ -961,8 +959,6 @@ struct Opaque_141209dd0_extra4;
 struct Opaque_141209dd0_extra5;
 // Opaque_141209dd0_extra6: an object the code only passes on; src: SHAPE (class not known)
 struct Opaque_141209dd0_extra6;
-namespace {
-}
 extern "C" PathSmootherRayCastUsePreferredTris* PathSmootherRayCastUsePreferredTris_ctor(void* a, void* b);  // 14120aa80
 extern "C" void IPathSmootherRayCast_dtor_0aaa0(void* a);  // 14120aaa0
 extern "C" unsigned int BSPathingRequest_GetSmoothingParameters(BSPathingRequest* a, void* b);  // 1411cbfd0

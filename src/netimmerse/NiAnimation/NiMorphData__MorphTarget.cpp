@@ -18,13 +18,9 @@ struct Struct_140f81930_morphEntry_2 {
 };
 static_assert(sizeof(Struct_140f81930_morphEntry_2) == 0x10, "Struct_140f81930_morphEntry_2 layout");
 }
-namespace {
-}
 // Opaque_140f81930_buffer: an object the code only passes on; src: SHAPE (class not known)
 struct Opaque_140f81930_buffer;
 extern "C" void BSFixedString_Release(void* str);
-namespace {
-}
 // Opaque_140f819c0_newValue: an object the code only passes on; src: SHAPE (class not known)
 struct Opaque_140f819c0_newValue;
 struct MemoryManager;

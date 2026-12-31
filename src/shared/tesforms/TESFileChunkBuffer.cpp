@@ -16,9 +16,6 @@ struct Holder {
     char flag;  // src: GUESS (low) copied record flag byte
 };
 }
-namespace {
-}
-
 // sub_1401ceac0  name: TESFileChunkBuffer::TESFileChunkBuffer  // src: GUESS (confidence: medium) (reads the current chunk of a TESFile into a block of the scrap heap and keeps its size, the reading position and the file's byte order; Load functions use it as a local object)
 // sub_1401ceac0 -- construct a scratch-array holder from a source record: capacity from rec+0x2a0,
 // flag byte from rec+0x2e9, allocate capacity*8 bytes (MM sub_140cdf660, align 8) and register the

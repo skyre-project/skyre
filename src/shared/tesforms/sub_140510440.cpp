@@ -17,9 +17,6 @@ struct Struct_140510440_outObj {
 static_assert(sizeof(Struct_140510440_outObj) == 0x8, "Struct_140510440_outObj layout");
 }
 
-namespace {
-}
-
 extern "C" long long* BSResourceNiBinaryStream_ctor_012f0(long long* self, long long* stream, char writeMode, char buffered);  // 140f012f0
 extern "C" void BSResourceNiBinaryStream_dtor_014c0(void* self);  // 140f014c0
 extern "C" void sub_140ee3980_proto_unused();

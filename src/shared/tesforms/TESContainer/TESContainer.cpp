@@ -132,8 +132,6 @@ static_assert(sizeof(Struct_1401e0450_entry) == 0x18, "Struct_1401e0450_entry la
 // Opaque_1401e0450_rawAlloc2: an object the code only passes on; src: SHAPE (class not known)
 struct Opaque_1401e0450_rawAlloc2;
 namespace {
-}
-namespace {
 // Struct_1401e0450_rawAlloc: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_1401e0450_rawAlloc {
     int count;  // 00  src: GUESS (medium)

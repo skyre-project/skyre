@@ -63,8 +63,6 @@ struct Obj {
 }
 // Opaque_14039b440_entry: an object the code only passes on; src: SHAPE (class not known)
 struct Opaque_14039b440_entry;
-namespace {
-}
 struct BGSQuestObjective;
 struct HUDData;
 namespace {

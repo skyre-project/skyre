@@ -114,15 +114,11 @@ struct TlsTag {  // src: GUESS (medium)
 };
 }
 // sub_140f1c210: update cached buffer slot (size at +0x20, ptr at +0x28, owned flag at +0x30) and return 1
-namespace {
-}
 extern "C" long long crt_NiMalloc(long long id);
 extern "C" void* crt_memcpy(void* d, const void* s, unsigned long long n);
 // sub_140f1c2f0: clears state fields of a1 (optionally zeroes record array at +0x18 up to count +0x16), returns 1
 // Opaque_140f1c2f0_owned: an object the code only passes on; src: SHAPE (class not known)
 struct Opaque_140f1c2f0_owned;
-namespace {
-}
 namespace {
 // Struct_140f1c390_cursor: the part of an object this function uses, size is the step of its loop; src: SHAPE (a view, class not known)
 struct Struct_140f1c390_cursor {
@@ -131,8 +127,6 @@ struct Struct_140f1c390_cursor {
     unsigned char _pad_8[0x4];
 };
 static_assert(sizeof(Struct_140f1c390_cursor) == 0xC, "Struct_140f1c390_cursor layout");
-}
-namespace {
 }
 extern "C" __declspec(thread) unsigned tls_memContext;
 extern "C" void* vtbl_141a4fc40[];

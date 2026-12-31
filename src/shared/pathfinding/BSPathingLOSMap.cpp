@@ -56,8 +56,6 @@ struct Struct_141202c70_self_2 {
 };
 static_assert(sizeof(Struct_141202c70_self_2) == 0x40, "Struct_141202c70_self_2 layout");
 }
-namespace {
-}
 // Opaque_141202c70_child: an object the code only passes on; src: SHAPE (class not known)
 struct Opaque_141202c70_child;
 extern "C" void BSTArray_dtor_ebbf0(void* self);
@@ -201,8 +199,6 @@ struct Struct_141202f50_e {
     void* next;                        // 08  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_141202f50_e) == 0x10, "Struct_141202f50_e layout");
-}
-namespace {
 }
 namespace {
 // Struct_141203070_entry: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix

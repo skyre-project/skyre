@@ -162,8 +162,6 @@ extern "C" int DAT_1433357a4;
 extern "C" int DAT_1433357a8;
 extern "C" RefObj_140433120* DAT_143336428;
 extern "C" char DAT_1433d49d8[];
-namespace {
-}
 // sub_1404327b0 -- reset: run sub_140436230 on the member at +0x18, then queue the global manager's slot (+0xd0) twice
 // into its list at +0x1f8.
 // Opaque_1404327b0_queue: an object the code only passes on; src: SHAPE (class not known)
@@ -395,9 +393,6 @@ extern "C" char vtbl_1418bf758[];
 extern "C" char vtbl_1418bf7f8[];
 extern "C" char vtbl_1418bf818[];
 extern "C" char DAT_1420b07d0[];
-namespace {
-
-}
 // namespace
 namespace queue_head_parts {
 

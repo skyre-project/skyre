@@ -91,8 +91,6 @@ extern "C" void operator_delete_sized();  // 1415a743c
 typedef void (*FnArg1)(void*);
 typedef void (*FnArg2)(void*, int);
 struct MemoryManager;
-namespace {
-}
 struct BSGrassShaderProperty;
 // 14151d790
 namespace {

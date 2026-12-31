@@ -31,8 +31,6 @@ struct Struct_1407c7eb0_buffer {
 static_assert(sizeof(Struct_1407c7eb0_buffer) == 0x18, "Struct_1407c7eb0_buffer layout");
 }
 namespace {
-}
-namespace {
 // Struct_1407c7eb0_table: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_1407c7eb0_table {
     unsigned char _pad_0[0x4];

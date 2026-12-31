@@ -118,8 +118,6 @@ struct Struct_141490a30_dst {
 static_assert(sizeof(Struct_141490a30_dst) == 0x10, "Struct_141490a30_dst layout");
 }
 // 141491a00
-namespace {
-}
 // Opaque_141490ac0_valueObj: an object the code only passes on; src: SHAPE (class not known)
 struct Opaque_141490ac0_valueObj;
 extern "C" void* BSScript_Variable_AsStringReference(void* v);  // 141490600
@@ -210,8 +208,6 @@ struct Struct_1414915c0_fmtVtbl {
     unsigned char unk58[0x8];  // 58  src: SHAPE (embedded object: address only)
 };
 static_assert(sizeof(Struct_1414915c0_fmtVtbl) == 0x60, "Struct_1414915c0_fmtVtbl layout");
-}
-namespace {
 }
 extern "C" __declspec(thread) int _Init_thread_epoch;
 extern "C" __declspec(dllimport) int __cdecl strncpy_s(char* dst, unsigned long long size, const char* src,

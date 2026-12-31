@@ -786,8 +786,6 @@ struct TagScope_1406816a0 {
 };
 }
 namespace {
-}
-namespace {
 // Struct_140687450_HasDisabledBit9_p: the fields this code uses; src: SHAPE (1 accesses, class not known)
 struct Struct_140687450_HasDisabledBit9_p {
     unsigned char _pad_0[0x2C];
@@ -1911,8 +1909,6 @@ struct SumHostileEffectsFunctor {
     char* a2;
 };
 
-}
-namespace {
 }
 namespace {
 // Struct_1406d95d0_dobj: the part of an object this function uses; src: SHAPE (a view, class not known)

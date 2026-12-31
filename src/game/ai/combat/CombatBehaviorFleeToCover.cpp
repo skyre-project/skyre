@@ -246,12 +246,8 @@ struct Pair16 {
 };
 }
 struct BGSSaveGameBuffer;
-namespace {
-}
 struct VObj;
 extern "C" void CombatObject_Save(BGSSaveGameBuffer* stream, void* obj);  // 140854fa0
-namespace {
-}
 extern "C" CombatProjectileAimController* ReadTaggedObject_55090(BGSLoadGameBuffer* stream);  // 140855090
 namespace {
 __forceinline void RefSwap(char** slot /* src: GUESS (medium) */, char* nv /* src: GUESS (medium) */) {

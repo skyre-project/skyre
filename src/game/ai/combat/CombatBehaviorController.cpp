@@ -58,8 +58,6 @@ struct Struct_14086d930_secondArr {
 };
 static_assert(sizeof(Struct_14086d930_secondArr) == 0x18, "Struct_14086d930_secondArr layout");
 }
-namespace {
-}
 extern "C" char* BSTArrayHeapAllocator_ctor(void* a);  // 140ce0cb0
 extern "C" char* BSTArrayBase_ctor(void* a);  // 140ce0970
 extern "C" char BSTArrayBase_InitialReserve(void* arr, void* functor, unsigned int n, unsigned int sz);  // 140ce09f0
@@ -258,8 +256,6 @@ static_assert(sizeof(Struct_14086e370_node) == 0x18, "Struct_14086e370_node layo
 }
 extern "C" unsigned long long BSCRC32_CRC_8Bytes(void* out, unsigned long long key);  // 140ce25f0
 extern "C" CombatBehaviorResource* CombatBehaviorResource_ctor(void* obj, void* self, void* key);  // 140871650
-namespace {
-}
 extern "C" __int64 BSTScatterTable_insert_or_assign(void*, void*, __int64*, char*);  // 14086ee60
 namespace {
 // Struct_14086e7a0_vftable: the part of an object this function uses; src: SHAPE (a view, class not known)

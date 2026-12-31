@@ -16,9 +16,6 @@ struct MemoryManager;
 extern "C" unsigned int DAT_14369a278;
 extern "C" char DAT_1418f6b88[];
 
-namespace {
-}
-
 extern "C" __declspec(thread) unsigned tls_memContext;
 #include "game_heap_new.h"
 namespace {

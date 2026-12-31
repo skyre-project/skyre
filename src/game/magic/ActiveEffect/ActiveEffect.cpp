@@ -325,8 +325,6 @@ struct ListNode {
 }
 // Opaque_1405bdc20_arrRef: an object the code only passes on; src: SHAPE (class not known)
 struct Opaque_1405bdc20_arrRef;
-namespace {
-}
 struct ScrapArray {
     void* pad0;
     uint16_t* data;

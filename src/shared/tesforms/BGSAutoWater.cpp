@@ -248,8 +248,6 @@ struct Struct_140520cb0_pool {
 static_assert(sizeof(Struct_140520cb0_pool) == 0x1818, "Struct_140520cb0_pool layout");
 }
 namespace {
-}
-namespace {
 // Struct_140520cb0_p: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_140520cb0_p {
     unsigned char _pad_0[0x118];

@@ -96,11 +96,7 @@ struct Struct_141497640_variant {
 static_assert(sizeof(Struct_141497640_variant) == 0x10, "Struct_141497640_variant layout");
 }
 // sub_141497680: variant of type 4 -> out = float at +8, else 0.
-namespace {
-}
 // sub_1414976a0: if *(u16*)a1==2 -> sub_140eb11e0(a2,a1+8) else sub_140eb11e0(a2,sub_14017eed0())
-namespace {
-}
 // Opaque_1414976a0_fallback: an object the code only passes on; src: SHAPE (class not known)
 struct Opaque_1414976a0_fallback;
 extern "C" void* BSFixedString_ctor_b0f90(void* out, const char* str);

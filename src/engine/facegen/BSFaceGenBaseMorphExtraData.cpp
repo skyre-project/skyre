@@ -121,9 +121,6 @@ struct Morph : BaseObj {
 struct MemoryManager;
 extern "C" char DAT_1418c02a0[];
 extern "C" void operator_delete_sized(void* block, unsigned int size);  // 1415a743c
-namespace {
-}
-
 // sub_140438a50  name: BSFaceGenBaseMorphExtraData::BSFaceGenBaseMorphExtraData  // src: LE_MAP (??0BSFaceGenBaseMorphExtraData@@QAE@PAVNiGeometry@@ABUFffTriFileDataS@@@Z, matched within its source file (tools: small pool), confidence: high: second source: the FO4 pair found the same way)
 // sub_140438a50 -- BSFaceGenBaseMorphExtraData-style ctor: base ctor (name desc 0x1431e76a8), set vftable, then under
 // alloc-tag scope 0x54 fetch the morph-data block from the form (vfunc 0x60); allocate (count+extra)*12-byte vertex

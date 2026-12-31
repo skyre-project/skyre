@@ -84,8 +84,6 @@ struct Rec {
 }
 extern "C" char TESConditionItem_IsTrue_a7b10(void*, void*);  // 1404a7b10
 namespace {
-}
-namespace {
 struct Struct_1404a6980_next;
 }
 // Opaque_1404a6980_allocated: an object the code only passes on; src: SHAPE (class not known)
@@ -93,8 +91,6 @@ struct Opaque_1404a6980_allocated;
 struct MemoryManager;
 struct TESConditionItem;
 struct TESFile;
-namespace {
-}
 // Drains a singly linked list headed at *a1: unlink each node, call sub_1404a73e0 and sub_1415a743c(node, 0x38).
 struct TESConditionItem_1404a6d90;
 namespace {

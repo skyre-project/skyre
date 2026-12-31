@@ -230,14 +230,10 @@ struct RC_1414a4270 {
 }
 // sub_1414a4910: read string table via sub_1414aa500; on failure log through the object's vtable-provided file name.
 struct CompiledScriptStringTable_1414a4910;
-namespace {
-}
 struct Store;
 extern "C" char DAT_141b25ee0[];
 // Opaque_1414a45c0_store: an object the code only passes on; src: SHAPE (class not known)
 struct Opaque_1414a45c0_store;
-namespace {
-}
 extern "C" bool CompiledScriptLoader_ReadStringIndex_aa930(CompiledScriptStringTable* strtab, void* store, void* out);  // 1414aa930
 
 // sub_1414a40b0  name: BSScript::CompiledScriptLoader::CompiledScriptLoader  // src: LE_MAP (??0CompiledScriptLoader@BSScript@@QAE@AAVErrorLogger@1@_N1@Z, matched within its source file (tools: small pool), confidence: high: second source: the FO4 pair found the same way)

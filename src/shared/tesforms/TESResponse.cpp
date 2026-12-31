@@ -67,8 +67,6 @@ extern "C" void TESFileChunkBuffer_dtor(void* readerHandle /* src: GUESS (medium
 }
 struct BGSSoundDescriptorForm;
 struct TESForm;
-namespace {
-}
 extern "C" TESForm* TESForm_GetFormByNumericID(unsigned int key);
 extern "C" TESFile* TESForm_GetFile(TESForm* form, int n);
 extern "C" void TESForm_AddCompileIndex(TESForm* hdr, TESFile* ctx);
@@ -92,8 +90,6 @@ struct Struct_1403ed000_form {
     unsigned int formId;  // 14  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_1403ed000_form) == 0x18, "Struct_1403ed000_form layout");
-}
-namespace {
 }
 extern "C" __declspec(dllimport) int strcpy_s(char* dst, unsigned long long cap, const char* src);
 extern "C" bool TESFile_TestRecordFlagsBit9(void* a);

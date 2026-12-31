@@ -41,8 +41,6 @@ struct Struct_140fcc2f0_cur {
 };
 static_assert(sizeof(Struct_140fcc2f0_cur) == 0x30, "Struct_140fcc2f0_cur layout");
 }
-namespace {
-}
 // Opaque_140fcc2f0_mem: an object the code only passes on; src: SHAPE (class not known)
 struct Opaque_140fcc2f0_mem;
 // Opaque_140fcc2f0_src: an object the code only passes on; src: SHAPE (class not known)

@@ -19,8 +19,6 @@
 #include "global_names.h"  // global names
 #include "types/NiRefObject.h"
 // sub_141203660: call sub_1411b65c0(this), clear qword +0x30 and byte +0x2B, return this.
-namespace {
-}
 extern "C" void BSPathingLocation_ctor_b65c0(void* self);
 extern "C" void BSPathingLocation_dtor_b6ab0(void*);
 namespace {
@@ -78,8 +76,6 @@ struct Struct_141203c00_dst {
     void* ptr;  // 00  // src: FO4_PDB (confidence: medium) (BSTSmartPointer<MovementMessage,BSTSmartPointerIntrusiveRefCount>::pPtr)
 };
 static_assert(sizeof(Struct_141203c00_dst) == 0x8, "Struct_141203c00_dst layout");
-}
-namespace {
 }
 namespace {
 // Struct_141203bc0_self: the part of an object this function uses; src: SHAPE (a view, class not known)

@@ -31,9 +31,6 @@
 #include "types/Struct_140391110.h"
 
 namespace {
-}
-
-namespace {
 // Struct_1403e3b30_p: the fields this code uses; src: SHAPE (1 accesses, class not known)
 struct Struct_1403e3b30_p {
     unsigned char unk00[0x100];  // 00

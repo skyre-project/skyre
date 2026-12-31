@@ -394,8 +394,6 @@ struct Struct_140151420_entry {
 static_assert(sizeof(Struct_140151420_entry) == 0x70, "Struct_140151420_entry layout");
 }
 namespace {
-}
-namespace {
 // Struct_1401515a0_target: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_1401515a0_target {
     unsigned char _pad_0[0x6B];

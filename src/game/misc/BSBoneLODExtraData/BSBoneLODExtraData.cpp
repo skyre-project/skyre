@@ -108,8 +108,6 @@ struct Struct_140fff970_entry {
 static_assert(sizeof(Struct_140fff970_entry) == 0x10, "Struct_140fff970_entry layout");
 }
 namespace {
-}
-namespace {
 // Struct_140fff970_entries: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_140fff970_entries {
     char* entries;                        // 00  src: GUESS (medium)

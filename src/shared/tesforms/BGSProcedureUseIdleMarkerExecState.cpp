@@ -230,8 +230,6 @@ struct Struct_14048d880_self {
 static_assert(sizeof(Struct_14048d880_self) == 0x30, "Struct_14048d880_self layout");
 }
 namespace {
-}
-namespace {
 struct RefRel {
     char* p;
     ~RefRel() {

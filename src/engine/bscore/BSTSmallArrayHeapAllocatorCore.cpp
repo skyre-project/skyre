@@ -21,8 +21,6 @@ struct Opaque_140ce26c0_buffer;
 extern "C" bool BSTSmallArrayHeapAllocatorCore_Allocate(void* arr, unsigned int newCount, unsigned int elemSize, unsigned int inlineBytes);
 extern "C" int crt_memmove_s_0c1d0(void* dest, unsigned long long destSize, const void* src, unsigned long long count);
 extern "C" void MemoryManager_Free_21210(void* p);
-namespace {
-}
 // Opaque_140ce2900_data: an object the code only passes on; src: SHAPE (class not known)
 struct Opaque_140ce2900_data;
 extern "C" bool BSTSmallArrayHeapAllocatorCore_Reallocate(void* arr, unsigned int newCount, unsigned int nFront, unsigned int gap, unsigned int nBack, unsigned int elemSize, unsigned int inlineBytes);

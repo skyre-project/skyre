@@ -48,8 +48,6 @@ extern "C" unsigned int tList_CountNonNullItems(const void* p);
 extern "C" void DrainList(void* p, void*, Opaque_1402515a0_callbackArg*);
 extern "C" void operator_delete_sized(void* block, unsigned long long size);
 // sub_140251470: iterate *a1 while vfunc[+0x38](*a1) is nonzero; return 0 on first false, else 1.
-namespace {
-}
 struct ListNode;
 typedef void (*DrainCallback)(void*, void*);
 // 1415a743c

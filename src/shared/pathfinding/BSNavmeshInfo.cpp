@@ -54,8 +54,6 @@ static_assert(sizeof(Struct_1411ea0e0_o) == 0xC, "Struct_1411ea0e0_o layout");
 struct Opaque_1411ea0e0_nw;
 // Opaque_1411ea0e0_p: an object the code only passes on; src: SHAPE (class not known)
 struct Opaque_1411ea0e0_p;
-namespace {
-}
 struct ScrapArray;
 extern "C" void crt_memcpy_s_0c240(void* dst, size_t dstSize, const void* src, size_t count);  // 14010c240
 extern "C" char* BSTArrayBase_ctor(char* a);  // 140ce0970
@@ -223,10 +221,6 @@ struct TempSubObj {
 }
 // Visitor dispatch over two arrays of this+0x18 / this+0x10, then tail-call on this+0x38.
 namespace {
-}
-namespace {
-}
-namespace {
 // Struct_1411eaa10_dest: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_1411eaa10_dest {
     void* ptr;  // 00  // src: FO4_PDB (confidence: medium) (BSTSmartPointer<BSNavmesh,BSTSmartPointerIntrusiveRefCount>::pPtr)
@@ -245,8 +239,6 @@ __forceinline void Rel(char* obj /* src: GUESS (medium) */) {
 struct Opaque_1411eab00_attach;
 struct Opaque_1411eab00_newObj;
 struct MemoryManager;
-namespace {
-}
 extern "C" void operator_delete_sized(void* block, unsigned long long size);  // 1415a743c
 extern "C" void BSCompressedNavmeshBounds_dtor(void* p);  // 1411ecb70
 // Opaque_1404c5d80_ids: an object the code only passes on; src: SHAPE (class not known)

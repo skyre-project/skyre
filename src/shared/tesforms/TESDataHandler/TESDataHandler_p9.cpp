@@ -83,8 +83,6 @@ extern "C" TESRegionDataManager* TESRegionDataManager_ctor(void* mem);  // 14025
 extern "C" NiFormArray* NiFormArray_ctor(void* mem);  // 140317e60
 extern "C" void sub_140ecf280(void* p);
 namespace {
-}
-namespace {
 // Struct_1401b6530_a0: the fields this code uses; src: SHAPE (11 accesses, used as TESDataHandler by the code it comes from or goes to, field names from there)
 struct Struct_1401b6530_a0 {
     unsigned char _pad_0[0xD00];
@@ -160,8 +158,6 @@ extern "C" long long* BSSimpleList_Clear_c63b0(void* p);  // 1401c63b0
 extern "C" void crt_NiFree(const char* p);  // 140eaca30
 extern "C" void CRT_EHVectorDestructorIterator(void* p, unsigned long long sz, unsigned long long, void (*dtor)());  // 1415a7e5c
 // 1401c64b0
-namespace {
-}
 namespace {
 // Struct_g_TESDataHandler_1401b6850: the fields this code uses; src: SHAPE (9 accesses, class not known)
 struct Struct_g_TESDataHandler_1401b6850 {

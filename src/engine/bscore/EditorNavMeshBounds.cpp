@@ -13,14 +13,10 @@
 #include "global_names.h"  // global names
 #include <intrin.h>
 #include <new>
-namespace {
-}
 // Opaque_1411ed4c0_ctx: an object the code only passes on; src: SHAPE (class not known)
 struct Opaque_1411ed4c0_ctx;
 // Opaque_1411ed4c0_entry: an object the code only passes on; src: SHAPE (class not known)
 struct Opaque_1411ed4c0_entry;
-namespace {
-}
 struct ScrapArray;
 extern "C" void EditorNavMeshBounds_GetAdjacentVerts(void* self, void* p, void* out);  // 1411ee9b0
 extern "C" char EditorNavMeshBounds_CanMakeTriangle(void* self, void* a, void* b, void* c, void* d);  // 1411eeca0
@@ -169,8 +165,6 @@ static_assert(sizeof(Struct_1411ee8a0_set) == 0x30, "Struct_1411ee8a0_set layout
 // sub_1411ef0d0: for each of 3 entries in a2, find its slot in owner->array(+0x18) and remove it; then do the same for a1's array(+0x28)/count(+0x38).
 // sub_140ce0980 is ArrayBase::MoveElements (comment use only).
 namespace {
-}
-namespace {
 // Struct_1411ef0d0_entry: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
 struct Struct_1411ef0d0_entry {
     unsigned char _pad_0[0x18];
@@ -182,8 +176,6 @@ struct Struct_1411ef0d0_entry {
 static_assert(sizeof(Struct_1411ef0d0_entry) == 0x30, "Struct_1411ef0d0_entry layout");
 }
 // Find value a2 in qword array (a1+8, count a1+0x18), shift-remove via sub_140ce0980, decrement count.
-namespace {
-}
 typedef uint64_t u64;
 namespace {
 struct ScrapArr;

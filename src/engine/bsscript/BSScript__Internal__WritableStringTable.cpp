@@ -78,8 +78,6 @@ struct Struct_1414ab7b0_obj {
 };
 static_assert(sizeof(Struct_1414ab7b0_obj) == 0x18, "Struct_1414ab7b0_obj layout");
 }
-namespace {
-}
 typedef uint64_t u64;
 extern "C" char DAT_1420d65e4[];
 namespace {

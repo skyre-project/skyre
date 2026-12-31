@@ -67,9 +67,6 @@ struct Struct_141518dd0_volumetricShadowUtilityPasses {
 }
 
 namespace {
-}
-
-namespace {
 // Struct_141518b80_mat: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_141518b80_mat {
     unsigned char _pad_0[0x78];

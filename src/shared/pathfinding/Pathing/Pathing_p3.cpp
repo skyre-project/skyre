@@ -807,8 +807,6 @@ struct Self {
     }
 };
 }
-namespace {
-}
 extern "C" char* BSPathing_dtor_b90c0(void* a);  // 1411b90c0
 extern "C" void BSPathingRequest_KillSDM();  // 1411cba80
 extern "C" void BSTArray_dtor_de820(void* a);  // 1404de820

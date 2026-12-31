@@ -8,8 +8,6 @@
 #include <stdint.h>
 #include "global_names.h"  // global names
 namespace {
-}
-namespace {
 struct Struct_1408c3d90_owner;
 struct Struct_1408c3d90_thread;
 }

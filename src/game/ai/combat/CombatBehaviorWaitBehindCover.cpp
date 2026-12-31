@@ -74,8 +74,6 @@ struct Struct_1408d42a0_slotPtr {
 static_assert(sizeof(Struct_1408d42a0_slotPtr) == 0x8, "Struct_1408d42a0_slotPtr layout");
 }
 namespace {
-}
-namespace {
 // Struct_1408d42a0_target: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
 struct Struct_1408d42a0_target {
     unsigned char _pad_0[0x4C];
@@ -149,8 +147,6 @@ static_assert(sizeof(Struct_1408d4560_held) == 0x18, "Struct_1408d4560_held layo
 }
 // Opaque_1408d4560_blk: an object the code only passes on; src: SHAPE (class not known)
 struct Opaque_1408d4560_blk;
-namespace {
-}
 extern "C" void CombatBehaviorThread_Ascend(void* a);  // 140872fa0
 extern "C" void CombatBehaviorThread_SetStatus(void* a, void* b);  // 1408732d0
 extern "C" unsigned int DAT_14369a278;
@@ -162,14 +158,10 @@ __forceinline char* tls_blk() {
 }
 }
 struct BGSSaveGameBuffer;
-namespace {
-}
 struct VObj;
 extern "C" void AITimer_SaveGame(void* self, BGSSaveGameBuffer* stream);  // 140736e90
 extern "C" void CombatObject_Save(BGSSaveGameBuffer* stream, void* obj);  // 140854fa0
 struct BGSLoadGameBuffer;
-namespace {
-}
 extern "C" void AITimer_LoadGame(void* self, BGSLoadGameBuffer* stream);  // 140736f20
 extern "C" CombatProjectileAimController* ReadTaggedObject_55090(BGSLoadGameBuffer* stream);  // 140855090
 

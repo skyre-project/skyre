@@ -16,8 +16,6 @@ struct Struct_140445550_slotTable_h {
     unsigned char actorValues[0x8];  // 08  src: GUESS (medium)
 };
 }
-namespace {
-}
 extern "C" int DAT_1431e7758;
 extern "C" int DAT_1431e775c;
 extern "C" char DAT_1431e7760;

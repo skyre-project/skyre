@@ -49,9 +49,6 @@ extern "C" void BSScrapArrayAllocator_Deallocate(ScrapArray* arr);  // 140ce11f0
 extern "C" unsigned long long BSCRC32_CRC_8Bytes(unsigned* out, unsigned long long key);  // 140ce25f0
 extern "C" void** BSFixedString_ctor_b1040(void** dst, void* const* src);  // 140eb1040
 extern "C" float BSFixedString_Release(void* s);  // 140eb1100
-namespace {
-}
-
 namespace attack_animations {
 
 const unsigned int kNumTypes = 13;

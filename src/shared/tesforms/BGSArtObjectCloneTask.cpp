@@ -30,9 +30,6 @@ struct Struct_14025d340_p {
 static_assert(sizeof(Struct_14025d340_p) == 0x10, "Struct_14025d340_p layout");
 }
 
-namespace {
-}
-
 extern "C" char DAT_14180bab8[];
 extern "C" char DAT_14180bb58[];
 extern "C" long long BSTArray_BSQueuedResourceCollection_HandleEntry_BSTSmallArrayHeapAllocator_Clear(int* array);  // 14025d580

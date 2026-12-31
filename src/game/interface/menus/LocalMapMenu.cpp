@@ -83,8 +83,6 @@ struct Struct_140993880_refr {
 };
 static_assert(sizeof(Struct_140993880_refr) == 0x5C, "Struct_140993880_refr layout");
 }
-namespace {
-}
 // Opaque_140993880_lockGuard1: an object the code only passes on; src: SHAPE (class not known)
 struct Opaque_140993880_lockGuard1;
 // Opaque_140993880_lockGuard2: an object the code only passes on; src: SHAPE (class not known)

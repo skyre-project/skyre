@@ -110,8 +110,6 @@ extern "C" long long* sub_140346940(TESContainerEntryNode* p, unsigned int flag)
 struct Opaque_140341fd0_node;
 extern "C" long long* sub_1403469d0(void* chain /* src: GUESS (low) list head to release */, unsigned int freeFlag /* src: GUESS (low) passed as 1 */);
 namespace {
-}
-namespace {
 // Struct_140342340_active: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_140342340_active {
     unsigned char _pad_0[0x18];

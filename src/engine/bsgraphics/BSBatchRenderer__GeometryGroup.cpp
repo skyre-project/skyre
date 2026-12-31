@@ -14,11 +14,7 @@
 #include "types/BSGeometry.h"
 #include <windows.h>
 #include <intrin.h>
-namespace {
-}
 struct MemoryManager;
-namespace {
-}
 namespace {
 // Struct_14155dd70_self: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
 struct Struct_14155dd70_self {

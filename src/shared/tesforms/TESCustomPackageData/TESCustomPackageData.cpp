@@ -297,8 +297,6 @@ struct Opaque_14044cfe0_owner;
 extern "C" unsigned char BGSPackageDataList_GetUIDForData(void* self, void* arg);  // 14044c140
 extern "C" const char* BGSPackageDataNameMap_GetName(void* table, unsigned char idx);  // 14044ce20
 extern "C" char DAT_1418c44e8[];
-namespace {
-}
 extern "C" unsigned char BGSPackageDataNameMap_SetName(void* obj, unsigned char v, long long name);  // 14044cf40
 namespace {
 // Struct_14049f640_singleton: a record only this function uses, as far as it is known; src: SHAPE (class not known)

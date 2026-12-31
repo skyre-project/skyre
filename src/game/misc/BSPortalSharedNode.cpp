@@ -94,8 +94,6 @@ struct ArrGuard {
 }
 struct MemoryManager;
 struct NiNode;
-namespace {
-}
 struct Node_140fe9c20;
 extern "C" NiNode* NiNode_Ctor(NiNode* self, unsigned short n);
 namespace {

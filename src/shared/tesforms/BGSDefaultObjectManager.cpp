@@ -116,9 +116,6 @@ BGSDefaultObjectManager* BGSDefaultObjectManager::Construct() {
     return this;
 }
 
-namespace {
-}
-
 // sub_14031b8b0  name: BGSDefaultObjectManager::Load  // src: COMMONLIB (vtable slot 0x6: bool Load(TESFile* a_mod) override)
 // sub_14031b8b0: validates a 0x6B tag, rebuilds a byte-swapped record table with a lookup over 0x174 entries.
 bool BGSDefaultObjectManager::Load(TESFile* apFile /* name src: FO4_PDB */) {

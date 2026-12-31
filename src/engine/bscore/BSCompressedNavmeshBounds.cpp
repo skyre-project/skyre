@@ -83,8 +83,6 @@ struct Struct_1411ecc00_out {
 static_assert(sizeof(Struct_1411ecc00_out) == 0x8, "Struct_1411ecc00_out layout");
 }
 namespace {
-}
-namespace {
 inline unsigned long long mul3sat(unsigned long long c) {
     unsigned long long hi;
     unsigned long long lo = _umul128(3, c, &hi);

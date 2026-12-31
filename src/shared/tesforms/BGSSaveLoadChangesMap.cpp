@@ -10,8 +10,6 @@
 #include <stddef.h>
 #include <emmintrin.h>
 // Constructor: zero fields, set vtable-like ptr at +0x18, construct member at +0x30, return this.
-namespace {
-}
 extern "C" unsigned int* BSReadWriteLock_ctor(void* member /* src: GUESS (medium) */);
 extern "C" char DAT_1420b52c8[];
 namespace {

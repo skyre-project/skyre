@@ -81,9 +81,6 @@ static_assert(sizeof(Struct_140f55f10_unk00_el) == 0x28, "Struct_140f55f10_unk00
 }
 
 namespace {
-}
-
-namespace {
 // Struct_140f59250_unk00: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_140f59250_unk00 {
     unsigned char _pad_0[0x10];

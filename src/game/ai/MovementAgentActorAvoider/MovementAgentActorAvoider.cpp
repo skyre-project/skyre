@@ -172,9 +172,6 @@ static_assert(sizeof(Struct_14121ddc0_cursor) == 0x24, "Struct_14121ddc0_cursor 
 }
 
 namespace {
-}
-
-namespace {
 // Struct_14121dd60_self: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_14121dd60_self {
     unsigned char _pad_0[0x10];

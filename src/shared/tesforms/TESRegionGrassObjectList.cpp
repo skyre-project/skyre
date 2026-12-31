@@ -110,8 +110,6 @@ typedef void* (*VF1)(void*);
 typedef void (*VF2)(void*, int);
 __forceinline void* VC(void* o, int off) { return (*(VF1*)(*(char**)o + off))(o); }
 }
-namespace {
-}
 // Opaque_140254c30_subObj: an object the code only passes on; src: SHAPE (class not known)
 struct Opaque_140254c30_subObj;
 namespace {

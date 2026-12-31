@@ -15,12 +15,6 @@
 #include "global_names.h"  // global names
 
 namespace {
-}
-
-namespace {
-}
-
-namespace {
 // Struct_14038b110_this: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_14038b110_this {
     unsigned char _pad_0[0x58];

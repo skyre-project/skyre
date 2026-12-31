@@ -361,8 +361,6 @@ extern "C" void UIMessageQueue_AddScaleformEvent(void* a, void* b);  // 14116eca
 extern "C" void* BSInputEventPool_AddMouseEvent(void* a, int b, int c, float d, float e, float f, int g);  // 141172c40
 extern "C" void crt_global_delete(void* block, unsigned int size);  // 141177a80
 struct MenuEventHandler;
-namespace {
-}
 extern "C" void MenuControls_RegisterHandler(MenuControls* mgr, MenuEventHandler* p);  // 14095f4b0
 extern "C" void ModManagerMenu_BindCodeObject(char* self);  // 1405af290
 extern "C" char DAT_1418ef390[];

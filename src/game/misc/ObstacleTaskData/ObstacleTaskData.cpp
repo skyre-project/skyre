@@ -70,9 +70,6 @@ static_assert(sizeof(Struct_1404d5d20_unk10) == 0x14, "Struct_1404d5d20_unk10 la
 }
 
 namespace {
-}
-
-namespace {
 // Struct_1404d5d20_helper: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_1404d5d20_helper {
     unsigned char _pad_0[0x28];
@@ -135,9 +132,6 @@ struct Struct_1404d5680_entries {
     char* unk10;  // 10
 };
 static_assert(sizeof(Struct_1404d5680_entries) == 0x18, "Struct_1404d5680_entries layout");
-}
-
-namespace {
 }
 
 namespace {

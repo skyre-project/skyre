@@ -90,8 +90,6 @@ bool TESContainer_ContainerCanHoldType(char type);
 bool Script_GetValue(double* out, char* data, unsigned* off, long long a4, long long a5, char* script, long long ctx, char flag);
 void* RTDynamicCast_a97da(void* ptr, long offset, void* fromType, void* toType, int isReference);
 }
-namespace {
-}
 #define HASOUT (((script->formFlags >> 3) & 1) != 0)
 extern "C" void operator_delete_sized(void* block, unsigned int size);  // 1415a743c
 

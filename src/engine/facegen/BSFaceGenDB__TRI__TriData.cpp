@@ -21,8 +21,6 @@ struct Struct_140428120_sharedRef {
 };
 static_assert(sizeof(Struct_140428120_sharedRef) == 0xC, "Struct_140428120_sharedRef layout");
 }
-namespace {
-}
 extern "C" char* BSTArrayBase_ctor(void* a);
 extern "C" char* BSTArrayHeapAllocator_ctor(void* a);
 extern "C" void* BSFixedString_ctor_b0f90(void* out, const char* str);

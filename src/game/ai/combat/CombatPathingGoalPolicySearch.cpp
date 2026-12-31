@@ -108,15 +108,11 @@ extern "C" void* BSPathingLOSMap_ctor(void* self, float* v, float r);  // 141202
 extern "C" void BSPathingLOSMap_dtor(void* self);  // 141202c70
 extern "C" long long BSPathingLOSGridMap_SetLOSMapFromSeenTriangles(char* a, char* b);  // 141200650
 struct BGSSaveGameBuffer;
-namespace {
-}
 extern "C" void BGSSaveGameBuffer_SaveVariableSizedValue(BGSSaveGameBuffer* buf, unsigned v);  // 140639cd0
 extern "C" void BGSSaveGameBuffer_SaveDataEndian(BGSSaveGameBuffer*, const void*, unsigned int, int, int);  // 140639f00
 // 140639f00
 typedef void* (*Emit5Fn)(char*, const void*, unsigned, int, int);
 struct BGSLoadGameBuffer;
-namespace {
-}
 extern "C" bool BSTArray12_Resize(void* p, unsigned int n);  // 1404f88d0
 extern "C" void BGSLoadGameBuffer_LoadDataEndian(BGSLoadGameBuffer*, void*, unsigned int, int);  // 140637e70
 namespace {
@@ -136,8 +132,6 @@ struct Struct_1408c9bc0_oldRef {
     unsigned char _pad_84[0x4];
 };
 static_assert(sizeof(Struct_1408c9bc0_oldRef) == 0x88, "Struct_1408c9bc0_oldRef layout");
-}
-namespace {
 }
 namespace {
 // Struct_1408c9bc0_src: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix

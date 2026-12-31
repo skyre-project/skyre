@@ -839,8 +839,6 @@ struct Struct_1402398b0_v14 {
 static_assert(sizeof(Struct_1402398b0_v14) == 0x14, "Struct_1402398b0_v14 layout");
 }
 struct MemoryManager;
-namespace {
-}
 extern "C" char desc_1420dba38[];
 extern "C" char desc_1420dc470[];
 // 140227ef0

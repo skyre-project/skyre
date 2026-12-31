@@ -744,8 +744,6 @@ extern "C" TESDataHandler* DAT_14219ded8;
 extern "C" TESNPC* TESNPC_ctor(TESNPC* self);  // 1403bb820
 extern "C" TESRace* TESDataHandler_GetFormOfTypeAtIndex(void* self, unsigned char id, int flag);  // 1401ba840
 namespace {
-}
-namespace {
 struct Child {
     char pad00[0x40];
     uint8_t flags;

@@ -138,9 +138,6 @@ static_assert(sizeof(Struct_141058fb0_referencedObject) == 0x158, "Struct_141058
 }
 
 namespace {
-}
-
-namespace {
 // Struct_14105c530_subobj: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_14105c530_subobj {
     unsigned char _pad_0[0x10];
@@ -263,9 +260,6 @@ struct Struct_1410589b0_helper {
     void* vfn;  // 430  src: GUESS (low)
 };
 static_assert(sizeof(Struct_1410589b0_helper) == 0x438, "Struct_1410589b0_helper layout");
-}
-
-namespace {
 }
 
 namespace {

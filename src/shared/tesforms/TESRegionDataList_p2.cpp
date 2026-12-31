@@ -18,8 +18,6 @@ static_assert(sizeof(Struct_140251310_unk00) == 0x28, "Struct_140251310_unk00 la
 }
 // Opaque_140251310_outList: an object the code only passes on; src: SHAPE (class not known)
 struct Opaque_140251310_outList;
-namespace {
-}
 struct MemoryManager;
 extern "C" char TESRegionDataList_Add(void* a, void* b);
 

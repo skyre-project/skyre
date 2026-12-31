@@ -779,9 +779,6 @@ extern "C" float DAT_1418215d8;
 extern "C" unsigned int DAT_1420b3a68;
 extern "C" char* DAT_14219e5e8;
 extern "C" void* DAT_1421a05f8;
-namespace {
-
-}
 extern "C" float sub_1407270f0(void* p);
 extern "C" void BSLightingShaderProperty_SetRefractionRecurse(NiObject* obj, bool dl, float x, bool r9);  // 141519b70
 extern "C" void ExtraDataList_SetRefractionPropertyExtra(void* p, bool dl, float x);  // 140164010

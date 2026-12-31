@@ -141,8 +141,6 @@ struct Opaque_140cdd180_entries;
 struct Opaque_140cdd180_ownedBuf;
 // Opaque_140cdd180_slotArray: an object the code only passes on; src: SHAPE (class not known)
 struct Opaque_140cdd180_slotArray;
-namespace {
-}
 extern "C" void MemoryManager_Free_0bac0(void* p);  // 14010bac0
 extern "C" void BSThreadEvent_KillSDM();  // 140ceb3d0
 extern "C" void* crt_memset(void*, int, unsigned long long);  // 1415a97f8
@@ -202,8 +200,6 @@ extern "C" void CompactingStore_Store_RequestDecommit(void* p, unsigned char a);
 extern "C" void CompactingStore_Store_RequestFullCompact(CompactingStore__Store* self);  // 140ce57b0
 // Opaque_140cdd780_unset: an object the code only passes on; src: SHAPE (class not known)
 struct Opaque_140cdd780_unset;
-namespace {
-}
 extern "C" void* CompactingStore_Store_RequestStepMerge(char* self);  // 140ce58b0
 namespace {
 // Struct_1415e3f40_ancestor: a record only this function uses, as far as it is known; src: SHAPE (class not known)

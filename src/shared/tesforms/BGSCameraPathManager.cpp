@@ -29,14 +29,10 @@ struct Struct_140318020_self_2 {
 };
 static_assert(sizeof(Struct_140318020_self_2) == 0x28, "Struct_140318020_self_2 layout");
 }
-namespace {
-}
 extern "C" void BSTSparsePtrArray_SetAt(void* p, unsigned int, void** pv);  // 140318540
 struct BGSCameraPath;
 // Opaque_140318050_entries: an object the code only passes on; src: SHAPE (class not known)
 struct Opaque_140318050_entries;
-namespace {
-}
 extern "C" unsigned char BGSCameraPath_InitParents(BGSCameraPath* self);  // 140316990
 extern "C" long long crt_NiMalloc(long long id);  // 140eac790
 struct NiFormArray;

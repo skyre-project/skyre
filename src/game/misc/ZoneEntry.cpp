@@ -73,9 +73,6 @@ static_assert(sizeof(Struct_1403f6f90_node) == 0x18, "Struct_1403f6f90_node layo
 }
 // Opaque_1403f6f90_next: an object the code only passes on; src: SHAPE (class not known)
 struct Opaque_1403f6f90_next;
-namespace {
-}
-
 // sub_1403f6d00  name: ZoneEntry::~ZoneEntry  // src: FO4_PDB (ZoneEntry::~ZoneEntry, Diaphora partial match (Nodes, edges, complexity and mnemonics with small differences, ratio 0.843), agrees with candidate rank 1)
 // ZoneEntry dtor body: free linked list at +0x28 via vfunc0(node,1), reset vptr, return new vtable.
 void** ZoneEntry::Destruct() {

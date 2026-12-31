@@ -51,8 +51,6 @@ struct Struct_1408aa590_threadCtx {
 static_assert(sizeof(Struct_1408aa590_threadCtx) == 0x6A8, "Struct_1408aa590_threadCtx layout");
 }
 namespace {
-}
-namespace {
 // Struct_1408aa590_ctxData: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
 struct Struct_1408aa590_ctxData {
     unsigned char _pad_0[0x28];

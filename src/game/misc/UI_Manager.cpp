@@ -34,8 +34,6 @@ struct Struct_1415f0720_a1_2 {
 static_assert(sizeof(Struct_1415f0720_a1_2) == 0xD8, "Struct_1415f0720_a1_2 layout");
 }
 namespace {
-}
-namespace {
 // Struct_1415f0720_v6: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_1415f0720_v6 {
     unsigned char _pad_0[0xB0];

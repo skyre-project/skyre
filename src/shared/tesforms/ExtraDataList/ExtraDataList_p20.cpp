@@ -337,8 +337,6 @@ struct Struct_140164ae0_entry {
 };
 static_assert(sizeof(Struct_140164ae0_entry) == 0x20, "Struct_140164ae0_entry layout");
 }
-namespace {
-}
 // Opaque_14017f180_callbackArg: an object the code only passes on; src: SHAPE (class not known)
 struct Opaque_14017f180_callbackArg;
 namespace {
@@ -370,8 +368,6 @@ struct Struct_1401664d0_handleObj {
     int refCount;                          // 28  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_1401664d0_handleObj) == 0x2C, "Struct_1401664d0_handleObj layout");
-}
-namespace {
 }
 namespace {
 // Struct_1401664d0_entry: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
@@ -443,8 +439,6 @@ struct Struct_14016b9c0_node {
 static_assert(sizeof(Struct_14016b9c0_node) == 0x10, "Struct_14016b9c0_node layout");
 }
 struct DialogueItem;
-namespace {
-}
 namespace {
 // Struct_14016ddf0_node: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_14016ddf0_node {
@@ -520,8 +514,6 @@ struct Struct_1401734d0_rec {
     unsigned char _pad_1C[0x4];
 };
 static_assert(sizeof(Struct_1401734d0_rec) == 0x20, "Struct_1401734d0_rec layout");
-}
-namespace {
 }
 // module TLS +0x768
 namespace {

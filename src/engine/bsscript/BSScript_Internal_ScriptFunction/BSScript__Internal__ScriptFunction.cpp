@@ -52,15 +52,6 @@ struct Struct_1414e5460_entry {
 static_assert(sizeof(Struct_1414e5460_entry) == 0x10, "Struct_1414e5460_entry layout");
 }
 
-namespace {
-}
-
-namespace {
-}
-
-namespace {
-}
-
 // Opaque_1414e5600_def: an object the code only passes on; src: SHAPE (class not known)
 struct Opaque_1414e5600_def;
 

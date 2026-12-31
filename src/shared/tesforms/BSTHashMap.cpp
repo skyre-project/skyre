@@ -104,8 +104,6 @@ struct Struct_14029c8f0_table {
 };
 static_assert(sizeof(Struct_14029c8f0_table) == 0x10, "Struct_14029c8f0_table layout");
 }
-namespace {
-}
 extern "C" void BSTScatterTableKernel_NoOpFunctor_9d020(void*, void*);  // 14029d020
 namespace {
 struct TableGuard {
@@ -154,8 +152,6 @@ struct Struct_140cfbf10_entries {
     void* next;  // 10  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_140cfbf10_entries) == 0x18, "Struct_140cfbf10_entries layout");
-}
-namespace {
 }
 extern "C" void EmptyFunction_fc190(void*, void*);  // 140cfc190
 

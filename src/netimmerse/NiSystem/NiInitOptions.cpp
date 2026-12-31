@@ -6,8 +6,6 @@
 #include <windows.h>
 #include <stdint.h>
 #include "global_names.h"  // global names
-namespace {
-}
 struct MemoryManager;
 extern "C" char DAT_141a415c0[];
 

@@ -89,32 +89,9 @@ struct Struct_1407a8fe0_ValueOf_setting {
 static_assert(sizeof(Struct_1407a8fe0_ValueOf_setting) == 0xC, "Struct_1407a8fe0_ValueOf_setting layout");
 }
 
-namespace {
-}
-
-namespace {
-}
-
-namespace {
-}
-
-namespace {
-}
-
 // Opaque_1407a9d30_guardLock: an object the code only passes on; src: SHAPE (class not known)
 struct Opaque_1407a9d30_guardLock;
 
-namespace {
-}
-
-namespace {
-}
-
-namespace {
-}
-
-namespace {
-}
 extern "C" void* BSPathingLocation_ctor_b65c0(void* self);  // 1411b65c0
 extern "C" void* MemoryManager_Allocate_size_align_aligned(MemoryManager* memoryManager, size_t size, unsigned align, bool aligned);  // 140cde250
 extern "C" char* BSTArrayBase_ctor(char* self);  // 140ce0970

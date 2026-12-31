@@ -319,9 +319,6 @@ void TESRace::AddEntryToIndexedList(int index /* src: GUESS (medium) */, char* e
         ((char**)(*(char**)list))[appended] = entry;
 }
 
-namespace {
-}
-
 // sub_1403e7080  name: TESRace::SetSlotValue  // src: GUESS (confidence: low) (lazily allocates a 0xC8-byte object per slot at self+0x4A8, stores value at obj+0xA0; caller is TESR)
 // sub_1403e7080: lazy-create per-slot object at a1+0x4A8[a2]; if a3 set, store a3 at obj+0xA0
 void TESRace::SetSlotValue(int slot /* src: GUESS (medium) */, Opaque_1403e7080_value* value /* src: GUESS (medium) */) {

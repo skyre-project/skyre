@@ -25,9 +25,6 @@
 #include "array_element.h"
 
 namespace {
-}
-
-namespace {
 // Struct_1409962b0_this: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_1409962b0_this {
     unsigned char _pad_0[0x44];

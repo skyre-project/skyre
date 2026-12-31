@@ -16,8 +16,6 @@
 #include "types/LocalMapMenu__InputHandler.h"
 #include "types/LoadedAreaBound.h"
 #include "global_names.h"  // global names
-namespace {
-}
 // Opaque_140248b60_nullArg: an object the code only passes on; src: SHAPE (class not known)
 struct Opaque_140248b60_nullArg;
 namespace {
@@ -77,8 +75,6 @@ struct Struct_140992f30_prevHandler {
     unsigned char _pad_C[0x4];
 };
 static_assert(sizeof(Struct_140992f30_prevHandler) == 0x10, "Struct_140992f30_prevHandler layout");
-}
-namespace {
 }
 extern "C" long long BSScaleformExternalTexture_SetTextureRenderTarget(char* self, char** a2, int value);
 extern "C" void MenuControls_RegisterHandler(char* a, char* b);

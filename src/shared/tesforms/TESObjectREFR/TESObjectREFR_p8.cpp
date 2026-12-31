@@ -5,8 +5,6 @@
 #include "types/ExtraTeleportName.h"
 #include "types/BSExtraData.h"
 #include "types/TESObjectREFR.h"
-namespace {
-}
 extern "C" {
 void* BaseExtraList_GetExtraByType(void* self, unsigned int id);
 void BaseExtraList_RemoveExtraByType(void* self, unsigned int id);

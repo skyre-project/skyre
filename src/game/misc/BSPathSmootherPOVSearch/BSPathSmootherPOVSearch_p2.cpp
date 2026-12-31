@@ -203,8 +203,6 @@ struct Struct_14123b4c0_pairs {
 static_assert(sizeof(Struct_14123b4c0_pairs) == 0x10, "Struct_14123b4c0_pairs layout");
 }
 namespace {
-}
-namespace {
 // Struct_14123b4c0_skeleton_unk08: a record only this function uses, as far as it is known; src: SHAPE (pointee of Struct_14123b4c0_skeleton::unk08; class not known)
 struct Struct_14123b4c0_skeleton_unk08 {
     unsigned char _pad_0[0x10];

@@ -146,8 +146,6 @@ static_assert(sizeof(Struct_1408ca110_self) == 0x18, "Struct_1408ca110_self layo
 // Opaque_1408ca110_self: an object the code only passes on; src: SHAPE (class not known)
 struct Opaque_1408ca110_self;
 namespace {
-}
-namespace {
 // Struct_1408ce940_dstRc: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_1408ce940_dstRc {
     char* unk00;  // 00
@@ -164,8 +162,6 @@ struct Struct_1408ce940_srcRc {
     int refCount;  // 80  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_1408ce940_srcRc) == 0x84, "Struct_1408ce940_srcRc layout");
-}
-namespace {
 }
 namespace {
 // Struct_1408cfb00_tlsBlock: a record only this function uses, as far as it is known; src: SHAPE (class not known)

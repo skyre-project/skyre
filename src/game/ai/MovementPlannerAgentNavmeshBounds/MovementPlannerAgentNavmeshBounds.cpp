@@ -106,9 +106,6 @@ static_assert(sizeof(Struct_14122eca0_refObjB) == 0x2C8, "Struct_14122eca0_refOb
 }
 
 namespace {
-}
-
-namespace {
 // Struct_14122d340_newChild: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_14122d340_newChild {
     unsigned char _pad_0[0x8];
@@ -133,9 +130,6 @@ struct Struct_14122d770_cur {
     unsigned char _pad_A4[0x4];
 };
 static_assert(sizeof(Struct_14122d770_cur) == 0xA8, "Struct_14122d770_cur layout");
-}
-
-namespace {
 }
 
 namespace {

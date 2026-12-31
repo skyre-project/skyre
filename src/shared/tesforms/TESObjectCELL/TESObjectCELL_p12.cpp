@@ -425,8 +425,6 @@ struct ListNode {
 }
 struct BaseExtraList;
 struct SeenData;
-namespace {
-}
 extern "C" void ExtraDataList_SetSeenData(BaseExtraList* self, SeenData* param_2);  // 14016e5c0
 struct NiPoint3;
 extern "C" unsigned long long SeenData_ShiftCoordToSeenPos(NiPoint3* a1);  // 140666610

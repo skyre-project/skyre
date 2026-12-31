@@ -184,7 +184,6 @@ extern "C" void* RTDynamicCast_a97da(void* p, long delta, void* from, void* to, 
 extern "C" void operator_delete_sized(void* p, unsigned long long size);  // 1415a743c
 extern "C" char desc_1420db9a8[];
 extern "C" char desc_1420dbc00[];
-namespace {
 extern "C" void* __RTDynamicCast(void*, long, void*, void*, int) noexcept(false);
 extern "C" char desc_1420db9f8[];
 extern "C" char desc_1420dbd80[];

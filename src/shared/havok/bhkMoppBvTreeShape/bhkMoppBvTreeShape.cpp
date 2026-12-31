@@ -348,8 +348,6 @@ struct Opaque_1402b4e20_ref4880;
 struct Opaque_1402b4e20_ref49b0;
 // Opaque_1402b4e20_ref49b0Again: an object the code only passes on; src: SHAPE (class not known)
 struct Opaque_1402b4e20_ref49b0Again;
-namespace {
-}
 struct Mopp;
 extern "C" void hkpMoppCode_dtor_b6050(void* s);  // 1402b6050
 extern "C" void CRT_EHVectorDestructorIterator(void* ptr, unsigned long long size, unsigned long long count, void (*dtor)(void*));  // 1415a7e5c

@@ -762,8 +762,6 @@ struct Struct_1401e6190_unk00 {
 };
 static_assert(sizeof(Struct_1401e6190_unk00) == 0x58, "Struct_1401e6190_unk00 layout");
 }
-namespace {
-}
 extern "C" unsigned DAT_142078250;
 namespace {
 // Struct_1401d8a50_self: the part of an object this function uses; src: SHAPE (a view, class not known)

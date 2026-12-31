@@ -62,8 +62,6 @@ __forceinline File* MakeFile(const char* path) {
 }
 }
 struct MemoryManager;
-namespace {
-}
 extern "C" int crt_sprintf_s_18990(char* dst, unsigned long long cap, const char* fmt, ...);
 namespace {
 

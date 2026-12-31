@@ -45,9 +45,6 @@ extern "C" char DAT_141a50d48[];
 extern "C" void operator_delete_sized(void* block, unsigned long long size);  // 1415a743c
 // sub_140f26290: a virtual-table forwarder. It loads the object at +0x10 of its argument and calls that object's
 // virtual slot 4 with the same object as the only argument, returning the result unchanged.
-namespace {
-}
-
 // sub_140f25f90  name: NiOBBRoot::NiOBBRoot  // src: EXE (RTTI NiOBBRoot; constructor stores vtbl_141a50d48)
 // NiOBBRoot::NiOBBRoot constructor
 NiOBBRoot* NiOBBRoot::Construct(unsigned short count /* src: GUESS (high) */, const unsigned short* indices /* src: GUESS (medium) */, const void* vertices /* src: GUESS (medium) */, const void* wvertices /* src: GUESS (medium) */, int bsp /* src: GUESS (medium) */) {
