@@ -10,6 +10,7 @@
 // and the inner rect B (second image), B is centred in A, the panel gets B's bounds grown by 30
 // (vfunc 0x40) and the image is attached (sub_1415f1cd0).  self+0x58 = mode, +0x50 = 0xe.
 #include "types/UI_element.h"
+#include "types/UI_Button3.h"
 #include "types/UI_image.h"
 #include "mem_tag_handle_ref_spin_guard.h"
 #include "global_names.h"  // global names
@@ -33,17 +34,8 @@ static_assert(sizeof(Struct_1415ec240_self_2) == 0x80, "Struct_1415ec240_self_2 
 }
 
 namespace {
-// Struct_1415ec240_panel: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
+// UI_Button3: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
 // field names: those of UI_Button3 at the same offsets
-struct Struct_1415ec240_panel {
-    void* unk00;  // 00
-    unsigned char _pad_8[0x68];
-    void* image3;  // 70
-    unsigned char _pad_78[0x28];
-    unsigned int color;  // A0  src: GUESS (medium)
-    unsigned char _pad_A4[0x4];
-};
-static_assert(sizeof(Struct_1415ec240_panel) == 0xA8, "Struct_1415ec240_panel layout");
 }
 
 namespace {
@@ -125,10 +117,10 @@ static __forceinline void SetRect(char* o, Rect* rc) {
 
 extern "C" void sub_1415ec240(UI_element* self, u32 mode /* src: GUESS (high) */) {
     *(void**)&self->viewport = g_MenuManager_UpdateViewportLayout_vector_4;
-    Struct_1415ec240_panel* panel = (Struct_1415ec240_panel*)new Panel(((char*)self));  // src: GUESS (medium)
+    UI_Button3* panel = (UI_Button3*)new Panel(((char*)self));  // src: GUESS (medium)
     (((Struct_1415ec240_self_2*)self)->frameButton) = panel;
-    if ((u32)panel->color != 0xffaaaaaa) {
-        panel->color = 0xffaaaaaa;
+    if ((u32)panel->normalImageColor != 0xffaaaaaa) {
+        panel->normalImageColor = 0xffaaaaaa;
         if (panel->image3) UI_Button3_SetFromRgba(panel, 0xffaaaaaa);
     }
     (((Struct_1415ec240_self_2*)self)->image) = new Image(((char*)self));

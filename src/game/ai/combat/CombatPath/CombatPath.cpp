@@ -37,7 +37,7 @@
 #include "types/MovementParameters.h"
 #include <math.h>
 #include <string.h>
-#include "types/Struct_1408ae960.h"
+#include "types/CombatPath.h"
 
 namespace {
 // Struct_RelGuard_p: the fields this code uses; src: SHAPE (1 accesses, class not known)
@@ -632,7 +632,7 @@ struct RefGuard_1408d8da0 {
     __forceinline ~RefGuard_1408d8da0() {
         if (p) {
             char* c = (char*)&((Struct_Held_p*)p)->unk20[0];
-            if ((((unsigned)_InterlockedExchangeAdd((long*)&((NiRefObject*)c)->_refCount, -1) - 1u) & 0x3ffu) == 0)
+            if ((((unsigned)_InterlockedExchangeAdd(&((NiRefObject*)c)->_refCount, -1) - 1u) & 0x3ffu) == 0)
                 ((NiRefObject*)c)->DeleteThis();
         }
     }
@@ -696,7 +696,7 @@ struct ActorHandleRef {
     __forceinline ~ActorHandleRef() {
         if (p) {
             char* rc = (char*)&((MovementParameters*)p)->angleAcceleration;
-            if ((_InterlockedDecrement((volatile long*)&((NiRefObject*)rc)->_refCount) & 0x3FF) == 0) {
+            if ((_InterlockedDecrement(&((NiRefObject*)rc)->_refCount) & 0x3FF) == 0) {
                 ((NiRefObject*)rc)->DeleteThis();
             }
         }
@@ -878,7 +878,7 @@ CombatPath* CombatPath::DeletingDtor(unsigned int deleteFlags /* src: GUESS (hig
 CombatPath* CombatPath::Construct(Actor* src /* src: GUESS (medium) (source actor passed to CombatPath ctor) */) {
     SKD_FN(1408d8ba0);
     CombatPath* self = this;
-    new (self) CombatPath_1408d8ba0((void*)src);
+    new (self) CombatPath_1408d8ba0(src);
     return self;
 }
 
@@ -907,7 +907,7 @@ void CombatPath::Destruct(void* lockCtx /* src: GUESS (low) */, void* lockArg3 /
             do {
                 if ((CombatPath*)bucket->key == this) {
                     Struct_1408d8c20_bucket* nxt = (Struct_1408d8c20_bucket*)bucket->nxt;  // src: GUESS (medium) (next node in chain)
-                    if ((long long*)nxt == (long long*)registry->nxt) {
+                    if (nxt == registry->nxt) {
                         if (prev != 0)
                             prev->nxt = (long long)registry->nxt;
                         bucket->nxt = 0;
@@ -939,12 +939,12 @@ void CombatPath::Destruct(void* lockCtx /* src: GUESS (low) */, void* lockArg3 /
                 }
                 prev = bucket;
                 bucket = (Struct_1408d8c20_bucket*)bucket->nxt;
-            } while ((long long*)bucket != (long long*)registry->nxt);
+            } while (bucket != registry->nxt);
         }
     }
     CombatProjectileAimController* path = this->pathController;  // src: GUESS (medium) (owned path object)
     if (path != 0) {
-        int old = _InterlockedExchangeAdd((long*)&path->_refCount, -1);  // src: GUESS (medium) (refcount before decrement)
+        int old = _InterlockedExchangeAdd(&path->_refCount, -1);  // src: GUESS (medium) (refcount before decrement)
         if (old == 1)
             path->DeleteThis();
     }
@@ -980,7 +980,7 @@ void CombatPath::Start() {
                     s64* h = Actor_QMovementControllerNPC(nodeRef);  // src: GUESS (low)
                     s64* handler = ((VfLookup)(*(const IMovementControllerRegisterInterface_vtbl**)((void*)(*h)))->GetInterface_3)((void*)(*h), &IMovementSetGoal_TypeString);  // src: GUESS (low); class: RECORDED (receiver seen in the original game)
                     if (handler != 0) {
-                        ((IMovementSetGoal*)handler)->SetPath((void*)&taskData, (void*)&pathData);
+                        ((IMovementSetGoal*)handler)->SetPath(&taskData, &pathData);
                         long long* n = Actor_QMovementControllerNPC((long long)node);  // src: GUESS (low)
                         ((void (*)(void*, bool))(*(const MovementControllerNPC_vtbl**)(*n))->SetSprinting)((void*)*n, (int)this->speed == 4);  // class: RECORDED (receiver seen in the original game)
                     }
@@ -1045,20 +1045,20 @@ long long CombatPath::AddPathRecord(unsigned* record /* src: GUESS (medium) */) 
                 holder = 0;
             }
             if (holder)
-                _InterlockedIncrement((volatile long*)&holder->refCount);
+                _InterlockedIncrement(&holder->refCount);
             Struct_1407a9f20* oldHolder = (Struct_1407a9f20*)ownerRef->pathRecords;  // src: GUESS (medium) [retyped oldHolder -> Struct_1407a9f20: GUESS (confidence: low), read off the code]
             if (oldHolder != holder) {
                 if (holder)
-                    _InterlockedIncrement((volatile long*)&holder->refCount);
+                    _InterlockedIncrement(&holder->refCount);
                 ownerRef->pathRecords = (char*)holder;
                 // drop the owner's previous holder ref; free it when the last ref goes
-                if (oldHolder && _InterlockedExchangeAdd((volatile long*)&oldHolder->refCount, -1) == 1) {
+                if (oldHolder && _InterlockedExchangeAdd(&oldHolder->refCount, -1) == 1) {
                     BSTArray_dtor_6cf60((long long*)oldHolder);
                     ((void (*)(void*, unsigned long long))operator_delete_sized)(oldHolder, 0x20);  // retail frees (p, size); this was sub_1415a743c() with no arguments
                 }
             }
             // release the local ref taken above
-            if (holder && _InterlockedExchangeAdd((volatile long*)&holder->refCount, -1) == 1) {
+            if (holder && _InterlockedExchangeAdd(&holder->refCount, -1) == 1) {
                 BSTArray_dtor_6cf60((long long*)holder);
                 ((void (*)(void*, unsigned long long))operator_delete_sized)(holder, 0x20);  // retail frees (p, size); this was sub_1415a743c() with no arguments
             }
@@ -1209,11 +1209,11 @@ void CombatPath::LoadGame(BGSLoadGameBuffer* buf) {
     AITimer_LoadGame(&this->retryTimer, buf);
     CombatProjectileAimController* newPtr = (CombatProjectileAimController*)ReadTaggedObject_55090(buf);  // src: GUESS (low) ref-counted object read from buffer
     CombatProjectileAimController* oldPtr = this->pathController;  // src: GUESS (medium) previously held ref-counted object
-    if ((char*)oldPtr != (char*)newPtr) {
-        if (newPtr) _InterlockedIncrement((volatile long*)&newPtr->_refCount);
+    if (oldPtr != newPtr) {
+        if (newPtr) _InterlockedIncrement(&newPtr->_refCount);
         this->pathController = newPtr;
         if (oldPtr) {
-            if (_InterlockedExchangeAdd((volatile long*)&oldPtr->_refCount, -1) == 1)
+            if (_InterlockedExchangeAdd(&oldPtr->_refCount, -1) == 1)
                 oldPtr->DeleteThis();
         }
     }
@@ -1303,7 +1303,7 @@ void CombatPath::Update() {
         if (holder != 0) {
             CombatPathingRequest* target = sub_1408ede90(this);  // src: GUESS (medium) object locked with inc/dec
             if (target != 0) {
-                _InterlockedIncrement((long*)&target->_refCount);
+                _InterlockedIncrement(&target->_refCount);
                 holder = (Opaque_1408d8da0_holder*)ref.p;
             }
             IMovementControllerRegisterInterface* resolver = (IMovementControllerRegisterInterface*)*((void** (*)(void*))Actor_QMovementControllerNPC)(holder);  // src: GUESS (medium) verdict resolver
@@ -1342,7 +1342,7 @@ void CombatPath::Update() {
                 }
             }
             if (target != 0) {
-                if (_InterlockedExchangeAdd((long*)&target->_refCount, -1) == 1)
+                if (_InterlockedExchangeAdd(&target->_refCount, -1) == 1)
                     ((void (*)(void*, int))(*(const CombatPathingRequest_vtbl**)target)->__vecDelDtor)(target, 1);
             }
         }
@@ -1393,7 +1393,7 @@ void CombatPath::SetSpeed(float f) {
     }
     if (object) {
         // release the reference taken by the lookup
-        unsigned int old = _InterlockedExchangeAdd((volatile long*)&object->_refCount, -1);  // src: GUESS (medium) previous refcount
+        unsigned int old = _InterlockedExchangeAdd(&object->_refCount, -1);  // src: GUESS (medium) previous refcount
         unsigned int v = old - 1;  // src: GUESS (medium) new refcount
         if ((v & 0x3FF) == 0)
             static_cast<BSHandleRefObject&>(*object).DeleteThis();  // src: COMMONLIB (NiRefObject::DeleteThis, slot 1)
@@ -1435,7 +1435,7 @@ void CombatPath::SetNormalizedSpeed(float newF10 /* src: GUESS (low) */) {
         }
     }
 
-    ActorHandleRef ref((unsigned*)&this->actor);
+    ActorHandleRef ref(&this->actor);
     float scale1 = fCombatPathingAccelerationMult;  // src: GUESS (low)
     Actor* actor = (Actor*)(ref.p);  // src: GUESS (medium)
     float val1 = Actor_GetNormalizedAcceleration(actor) * scale1;  // src: GUESS (low)
@@ -1480,7 +1480,7 @@ void* CombatPath::SetSearchRadius(float value /* src: GUESS (medium) */) {
         target->searchRadius = value;
         // Drop the reference taken above; delete via vslot 0 when it was the last one.
         if (_InterlockedExchangeAdd((volatile long*)&target->refCount, -1) == 1)
-            return (void*)((PolymorphicObject*)target)->DeletingDtor(1);
+            return ((PolymorphicObject*)target)->DeletingDtor(1);
     }
     return target;  // src: GUESS (low)
 }
@@ -1670,9 +1670,9 @@ void CombatPath::GetSpeedName(char* outBuf /* src: GUESS (medium) */, unsigned i
 // sub_1408d95e0: sets state index at +0x1C and updates float value from table DAT_1420b9f58
 void CombatPath::SetSpeed_1408d95e0(int speedIndex /* src: GUESS (medium) */) {
     SKD_FN(1408d95e0);
-    Struct_1408ae960* pathState = (Struct_1408ae960*)this;
-    if (pathState->unk1C != speedIndex) {
-        pathState->unk1C = speedIndex;
+    CombatPath* pathState = this;
+    if (pathState->speed != speedIndex) {
+        pathState->speed = speedIndex;
         CombatPath_SetNormalizedSpeed(pathState, ((Struct_1408d95e0_a2*)g_pSettingT_8[speedIndex])->normalizedSpeed);
     }
 }

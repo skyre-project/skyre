@@ -1,6 +1,7 @@
 // name: GFxShapeBase::PreTessellateImpl<GFxPathData>  // src: SCALEFORM_SDK (the callees / constants / strings it shares with a function of a neighbour's object 0.467, 2 matched callees agree; declared void GFxShapeBase::PreTessellateImpl<GFxPathData>(float,GFxRenderConfig const &,float))
 // sub_140e22ec0: Scaleform GFx shape tessellation / mesh builder
 #include "types/GMemoryHeap.h"
+#include "types/GFxRenderConfig.h"
 #include <stdint.h>
 #include <string.h>
 #include "types/GFxMeshSet.h"
@@ -39,18 +40,6 @@ struct Struct_140e22ec0_tess {
     unsigned char unk78;                // 78
 };
 static_assert(sizeof(Struct_140e22ec0_tess) == 0x79, "Struct_140e22ec0_tess layout");
-}
-
-namespace {
-// Struct_140e22ec0_a3: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
-struct Struct_140e22ec0_a3 {
-    unsigned char _pad_0[0x20];
-    float curveError;                        // 20  src: GUESS (low)
-    unsigned char stateFlags;                // 24  src: GUESS (low)
-    unsigned char _pad_25[0x7];
-    unsigned int configFlags;  // 2C  src: GUESS (low)
-};
-static_assert(sizeof(Struct_140e22ec0_a3) == 0x30, "Struct_140e22ec0_a3 layout");
 }
 
 extern "C" float DAT_1417ed69c;
@@ -92,13 +81,13 @@ struct PathIter {
 }  // namespace
 
 // locals: src: GUESS (confidence: medium) (named from their use)
-extern "C" void sub_140e22ec0(Struct_140e22ec0_a1* shape /* src: GUESS (low) */, float masterScale /* src: GUESS (low) */, Struct_140e22ec0_a3* config /* src: GUESS (low) */, float maxStrokeExtent /* src: GUESS (low) */) {
+extern "C" void sub_140e22ec0(Struct_140e22ec0_a1* shape /* src: GUESS (low) */, float masterScale /* src: GUESS (low) */, GFxRenderConfig* config /* src: GUESS (low) */, float maxStrokeExtent /* src: GUESS (low) */) {
     if (shape->mesh != nullptr)
         return;
 
     bool flag = true;
-    if ((config->stateFlags & 0x10) != 0) {
-        uint32_t configFlags = config->configFlags;
+    if ((config->RenderFlags & 0x10) != 0) {
+        uint32_t configFlags = config->RendererCapBits;
         if ((configFlags & 0x100) != 0 && (((configFlags >> 9) & 1) != 0 || (shape->flags & 1) == 0))
             flag = false;
     }
@@ -114,7 +103,7 @@ extern "C" void sub_140e22ec0(Struct_140e22ec0_a1* shape /* src: GUESS (low) */,
     info.tag = 0x83;
     info.obj = tess;
 
-    float tol = invScale * kFloat_0p75 * config->curveError;
+    float tol = invScale * kFloat_0p75 * config->MaxCurvePixelError;
     GMemoryHeap* heap2 = GMemory_pGlobalHeap;
     char* mesh = (char*)heap2->vtbl->AllocAutoHeap_E(heap2, shape, 0xc8, &info);
     if (mesh)

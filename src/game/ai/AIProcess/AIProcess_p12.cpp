@@ -21,7 +21,7 @@
 #include "types/TESBoundObject.h"
 #include "types/TESObjectCELL.h"
 #include "types/InventoryChanges.h"
-#include "types/Struct_1406eb9f0.h"
+#include "types/InventoryEntryData.h"
 #include "types/MemoryManager.h"
 #include <stddef.h>
 #include <new>
@@ -213,7 +213,7 @@ namespace {
 
 __forceinline void ReleaseRef(char* p) {
     char* rcObj = p + 0x20;
-    if (((_InterlockedExchangeAdd((volatile long*)&((NiRefObject*)rcObj)->_refCount, -1) - 1) & 0x3FF) == 0) {
+    if (((_InterlockedExchangeAdd(&((NiRefObject*)rcObj)->_refCount, -1) - 1) & 0x3FF) == 0) {
         ((NiRefObject*)rcObj)->DeleteThis();
     }
 }
@@ -405,7 +405,7 @@ __forceinline void relCell(char* base) {
     // form ref released through its embedded cell at +0x20 (count at +0x28, mask 0x3ff)
     if (base) {
         char* c = base + 0x20;
-        long old = _InterlockedExchangeAdd((volatile long*)&((NiRefObject*)c)->_refCount, -1);
+        long old = _InterlockedExchangeAdd(&((NiRefObject*)c)->_refCount, -1);
         if (((old - 1) & 0x3ff) == 0)
             ((NiRefObject*)c)->DeleteThis();
     }
@@ -740,7 +740,7 @@ static __forceinline void Assign(void** dst, char* nw) {
     if (nw) _InterlockedIncrement((volatile long*)&((Struct_Assign_a1*)nw)->unk08[0]);
     *dst = nw;
     if (old) {
-      if (_InterlockedExchangeAdd((volatile long*)&((NiRefObject*)old)->_refCount, -1) - 1 == 0)
+      if (_InterlockedExchangeAdd(&((NiRefObject*)old)->_refCount, -1) - 1 == 0)
         ((NiRefObject*)old)->DeleteThis();
     }
   }
@@ -1067,7 +1067,7 @@ void* AIProcess::Construct_1406e66a0() {
   ((Struct_1406e66a0_self*)self)->middleLow = 0;
   ((Struct_1406e66a0_self*)self)->middleHigh = 0;
   ((Struct_1406e66a0_self*)self)->high = 0;
-  EH(sub_1406e01a0((char*)&((AIProcess*)self)->currentPackage.packageLock.owningThread));
+  EH(sub_1406e01a0(&((AIProcess*)self)->currentPackage.packageLock.owningThread));
   ((Struct_1406e66a0_self*)self)->hourLastProcessed = 0xBF800000u;
   ((Struct_1406e66a0_self*)self)->dateLastProcessed = 0;
   ((Struct_1406e66a0_self*)self)->cachedValues = 0;
@@ -1080,10 +1080,10 @@ void* AIProcess::Construct_1406e66a0() {
   ((Struct_1406e66a0_self*)self)->savedAcquireObject = 0;
   ((Struct_1406e66a0_self*)self)->essentialDownTimer = 0;
   ((Struct_1406e66a0_self*)self)->trackedDamage = 0;
-  EH(BSTArrayHeapAllocator_ctor((char*)&((AIProcess*)self)->equippedForms.data));
-  EH(BSTArrayBase_ctor((char*)&((AIProcess*)self)->equippedForms.size));
+  EH(BSTArrayHeapAllocator_ctor(&((AIProcess*)self)->equippedForms.data));
+  EH(BSTArrayBase_ctor(&((AIProcess*)self)->equippedForms.size));
   ((Struct_1406e66a0_self*)self)->listHead = 0;
-  ((Struct_1406e66a0_self*)self)->listTail = (long long)((char*)&((AIProcess*)self)->modelHandles);
+  ((Struct_1406e66a0_self*)self)->listTail = (long long)(&((AIProcess*)self)->modelHandles);
   ((Struct_1406e66a0_self*)self)->unkC8 = 0;
   ((Struct_1406e66a0_self*)self)->unkD0 = 0;
   ((Struct_1406e66a0_self*)self)->unkD8 = 0;
@@ -1101,7 +1101,7 @@ void* AIProcess::Construct_1406e66a0() {
   *(unsigned*)((Struct_1406e66a0_self*)self)->lowProcessFlags = 0x300;  // unaligned store, keep as-is
   ((Struct_1406e66a0_self*)self)->endAlarmOnActor = 0;
   // sub_1406e0300 is AIConversationSlot::Reset, called on the +0x18 sub-object
-  EH(ActorPackage_NullOut((char*)&((AIProcess*)self)->currentPackage.packageLock.owningThread));
+  EH(ActorPackage_NullOut(&((AIProcess*)self)->currentPackage.packageLock.owningThread));
   return self;
 }
 
@@ -1145,7 +1145,7 @@ void AIProcess::SetCurrentPackage(TESPackage* target /* src: GUESS (low) */, Act
     char* self = (char*)this;
   TESObjectREFR* derived = 0;  // src: GUESS (low) -- result of sub_140499c30 when target is set
   if (target) derived = target->ComputeInitialTarget(ctx);
-  ActorPackage_InitFromPackage((char*)&((AIProcess*)self)->currentPackage.packageLock.owningThread, target, derived, ctx);
+  ActorPackage_InitFromPackage(&((AIProcess*)self)->currentPackage.packageLock.owningThread, target, derived, ctx);
   ExtraDataList_RemovePackageStartLocation(&ctx->extraList);
   AIProcess_SetSandboxLocation(self, 0);
 }
@@ -1595,8 +1595,8 @@ void AIProcess::ClearEquippedItem(TESBoundObject* key /* src: GUESS (medium) */,
         if (typeForm->CheckForSlotConflict((BGSEquipSlot*)((void* (*)())BGSEquipSlot_GetLeftHandSlot)())) self->slotF0 = 0;
         if (typeForm->CheckForSlotConflict((BGSEquipSlot*)((void* (*)())BGSEquipSlot_GetRightHandSlot)())) self->slotF8 = 0;
     } else {
-        if (((void*)key) == self->slotF0) self->slotF0 = 0;
-        if (((void*)key) == self->slotF8) self->slotF8 = 0;
+        if ((key) == self->slotF0) self->slotF0 = 0;
+        if ((key) == self->slotF8) self->slotF8 = 0;
     }
 }
 
@@ -1633,8 +1633,8 @@ void AIProcess::BuildMultiTargetObjectList(Actor* actor /* src: GUESS (medium) *
                 int idx = 0;  // src: GUESS (high) loop index
                 if (count > 0) {
                     do {
-                        Struct_1406eb9f0* entry = (Struct_1406eb9f0*)inv->GetInventoryItemAt(idx);  // src: GUESS (medium) inventory entry at idx
-                        char* form = (char*)entry->unk00;  // src: GUESS (medium) form held by entry
+                        InventoryEntryData* entry = (InventoryEntryData*)inv->GetInventoryItemAt(idx);  // src: GUESS (medium) inventory entry at idx
+                        char* form = (char*)entry->object;  // src: GUESS (medium) form held by entry
                         if (form) {
                             unsigned char formType = form[0x1A];  // src: GUESS (medium) form type byte
                             char* weap = (formType == 0x29) ? form : nullptr;  // src: GUESS (medium) weapon form or null
@@ -1658,7 +1658,7 @@ void AIProcess::BuildMultiTargetObjectList(Actor* actor /* src: GUESS (medium) *
                             }
                             if (match) {
                                 ItemEntry* item = new ItemEntry();  // src: GUESS (medium) new result item
-                                item->form = entry->unk00;
+                                item->form = entry->object;
                                 item->count = InventoryEntryData_GetCountDelta((char*)entry);
                                 unsigned int handle;  // src: GUESS (low) reference handle of container
                                 if ((container->_refCount & 0x3FF) == 0) {
@@ -1669,7 +1669,7 @@ void AIProcess::BuildMultiTargetObjectList(Actor* actor /* src: GUESS (medium) *
                                 item->unk00 = handle;
                                 item->unk20 = 2;
                                 if (this->objects.item) {
-                                    ListNode* node = new ListNode((void*)this->objects.item);  // src: GUESS (medium) list node
+                                    ListNode* node = new ListNode(this->objects.item);  // src: GUESS (medium) list node
                                     node->next = this->objects.next;
                                     *(unsigned long long*)&this->objects.next = (unsigned long long)node;
                                 }
@@ -1699,7 +1699,7 @@ void AIProcess::BuildMultiTargetObjectList(Actor* actor /* src: GUESS (medium) *
 
     float radius = 0.0f;  // src: GUESS (medium) search radius
     TESPackage* runOncePkg = (TESPackage*)AIProcess_GetRunOncePackage(this);  // src: GUESS (low) search manager
-    TESPackage* v25_or_a1_4 = (TESPackage*)(runOncePkg ? (char*)this->currentPackage.package : (char*)this->currentPackage.package);  // src: GUESS (low) search target
+    TESPackage* v25_or_a1_4 = (runOncePkg ? this->currentPackage.package : this->currentPackage.package);  // src: GUESS (low) search target
     if (!runOncePkg) {
         runOncePkg = this->currentPackage.package;
     }
@@ -1720,7 +1720,7 @@ void AIProcess::BuildMultiTargetObjectList(Actor* actor /* src: GUESS (medium) *
             r = fAIAcquireObjectDistance;
         }
         radius = r;
-        TESDataHandler_EnumReferencesCloseToPoint(g_pTESDataHandler, searchCell, pos, r, pos, r, (void*)&AIProcessPriv_EvaluateReferenceforAcquire, &ctx);
+        TESDataHandler_EnumReferencesCloseToPoint(g_pTESDataHandler, searchCell, pos, r, pos, r, &AIProcessPriv_EvaluateReferenceforAcquire, &ctx);
     } else {
         TESPackage* currentPkg = this->currentPackage.package;  // src: GUESS (low) search target
         float r;  // src: GUESS (low) effective radius
@@ -1730,7 +1730,7 @@ void AIProcess::BuildMultiTargetObjectList(Actor* actor /* src: GUESS (medium) *
             r = fAIAcquireObjectDistance;
             radius = r;
         }
-        TESDataHandler_EnumReferencesCloseToPoint(g_pTESDataHandler, cell, pos, r, a2_pos, r, (void*)&AIProcessPriv_EvaluateReferenceforAcquire, &ctx);
+        TESDataHandler_EnumReferencesCloseToPoint(g_pTESDataHandler, cell, pos, r, a2_pos, r, &AIProcessPriv_EvaluateReferenceforAcquire, &ctx);
     }
 
     if (this->high || this->middleHigh) {
@@ -2502,7 +2502,7 @@ void AIProcess::Revert(Struct_1406fc830* loadData /* src: GUESS (medium) */) {
                 do {
                     NiRefObject* refObject = (NiRefObject*)*unk08;
                     if (refObject) {
-                        if (_InterlockedExchangeAdd((volatile long*)&refObject->_refCount, -1) == 1) {
+                        if (_InterlockedExchangeAdd(&refObject->_refCount, -1) == 1) {
                             refObject->DeleteThis();
                         }
                     }
@@ -2538,7 +2538,7 @@ void AIProcess::Revert(Struct_1406fc830* loadData /* src: GUESS (medium) */) {
         BGSAttackData* attackData = attackHigh->attackData;
         if (attackData) {
             attackHigh->attackData = nullptr;
-            if (_InterlockedExchangeAdd((volatile long*)&attackData->_refCount, -1) == 1) {
+            if (_InterlockedExchangeAdd(&attackData->_refCount, -1) == 1) {
                 attackData->DeleteThis();
             }
         }
@@ -2883,7 +2883,7 @@ TESObjectREFR* AIProcess::GetReanimateCaster() {
     if (smartObj) {
         // Release the reference taken by GetSmartPointer; free via vtable slot 1 when it hits zero.
         BSHandleRefObject* handleRefObj = &static_cast<BSHandleRefObject&>(*smartObj);  // src: GUESS (medium)
-        long prevRefCount = _InterlockedExchangeAdd((volatile long*)&smartObj->_refCount, -1);  // src: GUESS (medium)
+        long prevRefCount = _InterlockedExchangeAdd(&smartObj->_refCount, -1);  // src: GUESS (medium)
         if (((prevRefCount - 1) & 0x3ff) == 0)
             handleRefObj->DeleteThis();
     }
@@ -3041,7 +3041,7 @@ void AIProcess::DetectDoorsForPathing(void* actor__p) {
                             WorldLockGuard lockGuard((char*)lockObj);  // src: GUESS (high)
 
                             Struct_1407029e0_collideNode* collideNode = ((Struct_1407029e0_unk1E8*)self->innerObject->phantom)->worldObject;  // src: GUESS (low)
-                            void* collidable = collideNode ? (char*)&collideNode->collidable : nullptr;  // src: GUESS (low)
+                            void* collidable = collideNode ? &collideNode->collidable : nullptr;  // src: GUESS (low)
                             hkpWorld_getPenetrations(hkWorld, collidable, (hkpCollisionInput*)hkWorld->collisionInput, &collector);
                         }
 
@@ -3162,9 +3162,9 @@ void AIProcess::ClearCachedPathingLocation() {
                 if (lockRec->lockCount == 1) {
                     lockRec->owningThread = 0;
                     _mm_mfence();
-                    _InterlockedCompareExchange((volatile long*)&lockRec->lockCount, 0, 1);
+                    _InterlockedCompareExchange(&lockRec->lockCount, 0, 1);
                 } else {
-                    _InterlockedDecrement((volatile long*)&lockRec->lockCount);
+                    _InterlockedDecrement(&lockRec->lockCount);
                 }
             }
         }

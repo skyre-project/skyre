@@ -70,7 +70,7 @@
 #include "types/ExtraDataListNode.h"
 #include "types/Struct_140676610.h"
 #include "types/Struct_1402f3330.h"
-#include "types/Struct_1402edbb0.h"
+#include "types/BSCurrent__ActionArray.h"
 #include "types/Struct_1402ddd00.h"
 #include "types/NiControllerManager.h"
 #include "types/BSAnimationGraphEvent.h"
@@ -299,8 +299,6 @@ struct Struct_140350a40_child {
 struct Struct_1402da3d0;
 extern "C" void bhkNiCollisionObject_ResetSim(void*, bool);  // 14106b550
 extern "C" void TESObjectREFR_SetAngleOnReferenceY(void* node /* src: GUESS (medium) */, float rad /* src: GUESS (medium) */);  // 1402f0da0
-// Opaque_1403595b0_holder: an object the code only passes on; src: SHAPE (class not known)
-struct Opaque_1403595b0_holder;
 struct TES;
 extern "C" char* DAT_143230778;
 struct NiUpdateData;
@@ -659,7 +657,7 @@ char Script::IsInInteriorConditionFunction(TESObjectREFR* self, void* arg2 /* sr
     *outBits = 0;
     if (self) {
         TESObjectCELL* cell = self->parentCell;  // src: GUESS (low)
-        if (cell && (*((unsigned char*)&cell->cellFlags) & 1)) {
+        if (cell && (*(&cell->cellFlags) & 1)) {
             interiorValue = 1.0;
             *outBits = 0x3FF0000000000000ULL;  // IEEE-754 bit pattern of 1.0
         }
@@ -937,7 +935,7 @@ void Script::SetScaleBase(TESObjectREFR* self, float scale /* src: GUESS (high) 
 void Script::MoveToFunctionBase(TESObjectREFR* self, char* targetRef /* src: GUESS (medium) */, float offX /* src: GUESS (medium) */, float offY /* src: GUESS (medium) */, float offZ /* src: GUESS (medium) */) {
     SKD_FN(1403595b0);
     PlayerCharacter* playerRef = (PlayerCharacter*)g_pPlayer;  // src: GUESS (medium)
-    if (((char*)self) == (char*)playerRef) {
+    if ((self) == playerRef) {
         if (playerRef->IsDead(0))
             return;
     }
@@ -950,7 +948,7 @@ void Script::MoveToFunctionBase(TESObjectREFR* self, char* targetRef /* src: GUE
     RefGuard_1403595b0 movedGuard;  // src: GUESS (medium)
     BSPointerHandleManagerInterface_GetSmartPointer(&movedHandle, (Struct_14017be10*)&movedGuard.p);
     if (movedGuard.p) {
-        Opaque_1403595b0_holder* holder = (Opaque_1403595b0_holder*)((long long** (*)(char* a))TESObjectREFR_GetInventoryChanges)(movedGuard.p);  // src: GUESS (low)
+        InventoryChanges* holder = (InventoryChanges*)((long long** (*)(char* a))TESObjectREFR_GetInventoryChanges)(movedGuard.p);  // src: GUESS (low)
         if (holder) {
             InventoryChanges_RemoveReference((long long**)holder, (char*)self, 0, 1);
         }

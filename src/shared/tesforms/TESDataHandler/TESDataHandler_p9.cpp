@@ -349,8 +349,6 @@ struct Struct_1401beba0_self {
 };
 static_assert(sizeof(Struct_1401beba0_self) == 0xD68, "Struct_1401beba0_self layout");
 }
-// Opaque_1401beba0_item: an object the code only passes on; src: SHAPE (class not known)
-struct Opaque_1401beba0_item;
 namespace {
 // Struct_1401beba0_node: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
 struct Struct_1401beba0_node {
@@ -583,7 +581,7 @@ __forceinline bool TakeFromContainer(TESObjectREFR* container, InventoryEntryDat
         wanted = extra;
     unsigned droppedHandle[2];  // src: GUESS (high)
     const int kSelling = 2;  // src: GUESS (medium)
-    container->RemoveItem(droppedHandle, (TESForm*)entry->object, count, kSelling, (long long)wanted, (long long)g_pPlayer, 0, 0);
+    container->RemoveItem(droppedHandle, entry->object, count, kSelling, (long long)wanted, (long long)g_pPlayer, 0, 0);
 
     const bool isInContainer = IsHeldBy(container, entry->object, extra);  // src: GUESS (high)
     const bool isWithPlayer = IsHeldBy(g_pPlayer, entry->object, extra);  // src: GUESS (high)
@@ -1089,7 +1087,7 @@ int TESDataHandler::CountCheckedFiles(int mode /* src: GUESS (medium) */) {
     Struct_1401beba0_node* node = (Struct_1401beba0_node*)&self->listFiles;  // src: GUESS (medium) list head stored at self+0xd60
     if (node == 0) return 0;
     do {
-        Opaque_1401beba0_item* item = (Opaque_1401beba0_item*)node->file;  // src: GUESS (medium) value field of the list node
+        TESFile* item = (TESFile*)node->file;  // src: GUESS (medium) value field of the list node
         if (item == 0) return matchCount;
         char passed = 0;  // src: GUESS (medium) result of the mode's predicate
         if (mode == 0) {
@@ -1121,7 +1119,7 @@ int TESDataHandler::CountCheckedFiles(int mode /* src: GUESS (medium) */) {
 char TESDataHandler::CheckModsLoaded(char checkFlag /* src: GUESS (medium) */) {
     SKD_FN(1401bfa00);
     char outByte = 0;  // src: GUESS (medium)
-    if (checkFlag && g_pPlayer && (*((unsigned char*)&g_pPlayer->playerFlags.dragonRideTargetLocked) & 8))
+    if (checkFlag && g_pPlayer && (*(&g_pPlayer->playerFlags.dragonRideTargetLocked) & 8))
         return 1;
     Opaque_1401bfa00_outPtr* outPtr = (Opaque_1401bfa00_outPtr*)&outByte;  // src: GUESS (medium)
     Struct_1401bfa00_subObj* subObj = (Struct_1401bfa00_subObj*)&this->compiledFileCollection;  // src: GUESS (medium)

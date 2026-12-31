@@ -313,9 +313,6 @@ struct Struct_140e2fcd0_shape {
 static_assert(sizeof(Struct_140e2fcd0_shape) == 0x3C, "Struct_140e2fcd0_shape layout");
 }
 
-// Opaque_140e2fcd0_heap: an object the code only passes on; src: SHAPE (class not known)
-struct Opaque_140e2fcd0_heap;
-
 // Opaque_140e2fcd0_is: an object the code only passes on; src: SHAPE (class not known)
 struct Opaque_140e2fcd0_is;
 
@@ -876,7 +873,7 @@ extern "C" void sub_140e2fcd0(Struct_140e2fcd0_self* self, Struct_140e323a0* ctx
         if (self->cache) {
             li.hl = (char*)hl;
             char* gh = *(char**)GMemory_pGlobalHeap;
-            Opaque_140e2fcd0_heap* heap = (Opaque_140e2fcd0_heap*)((VFn2)((const GMemoryHeap_vtbl*)(vtbl(gh)))->GetAllocHeap)(gh, (char*)self);  // class: GUESS (confidence: medium) (read, not recorded)
+            GMemoryHeap* heap = (GMemoryHeap*)((VFn2)((const GMemoryHeap_vtbl*)(vtbl(gh)))->GetAllocHeap)(gh, (char*)self);  // class: GUESS (confidence: medium) (read, not recorded)
             *pBatch = GFxFontCacheManagerImpl_CreateBatchPackage(self->cache, (char*)heap, *pBatch, &li, ctx, offset, (char*)&self->index, &param, numGlyphs);
         }
         self->lastTransX = matrix[2];

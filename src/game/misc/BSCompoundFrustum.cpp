@@ -236,8 +236,6 @@ struct Pair19 {
 };
 }
 struct Opaque_140ff7350_result;
-// Opaque_140ff7350_mem: an object the code only passes on; src: SHAPE (class not known)
-struct Opaque_140ff7350_mem;
 extern "C" volatile long DAT_14332fd80;
 extern "C" char DAT_14332e470;
 extern "C" unsigned DAT_1420cfb70;
@@ -675,7 +673,7 @@ void BSCompoundFrustum::EndGroup() {
         BSTArray_SetSize_f99b0(&this->functionOperators, (int)this->functionOperators.size + 10);
         entryCount = this->freeOp;
     }
-    *((char*)&this->prethreaded) = 0;
+    *(&this->prethreaded) = 0;
     ((Struct_140ff7ce0_data_el*)this->functionOperators.data)[(unsigned long long)entryCount].operatorType = 6;
     *(int*)&this->freeOp += 1;
 }
@@ -716,7 +714,7 @@ void* BSCompoundFrustum::Allocate() {
     unsigned freeBits = 0;  // src: GUESS (medium)
     if (BSCompoundFrustum_bAllocateFromCache != 0) freeBits = BSCompoundFrustum_uiCompoundFrustumCacheFreeFlags;
     if (freeBits == 0) {
-        Opaque_140ff7350_mem* mem = (Opaque_140ff7350_mem*)MMAlloc(200);  // src: GUESS (medium)
+        BSCompoundFrustum* mem = (BSCompoundFrustum*)MMAlloc(200);  // src: GUESS (medium)
         result = 0;
         if (mem != 0) result = (Opaque_140ff7350_result*)(BSCompoundFrustum_ctor(mem));
     } else {
@@ -846,10 +844,10 @@ bool BSCompoundFrustum::ProcessPlane(BSPortal* apPlane /* name src: FO4_PDB */) 
         char passed = 0;  // src: GUESS (medium) test result for type 7 / 8
         if (type == 7) {
             unsigned int entryIdx = *(unsigned int*)&((Struct_140ff79c0_unk18_el*)records)[(recIdx + 1)].unk00;  // src: GUESS (medium) table index
-            passed = BSOcclusionPlane_WithinFrustum(apPlane, (char*)&((Struct_140ff79c0_unk00_el*)table)[(unsigned long long)entryIdx], 0, ((char*)NiPoint3_ZERO));
+            passed = BSOcclusionPlane_WithinFrustum(apPlane, &((Struct_140ff79c0_unk00_el*)table)[(unsigned long long)entryIdx], 0, NiPoint3_ZERO);
         } else if (type == 8) {
             unsigned int entryIdx = *(unsigned int*)&((Struct_140ff79c0_unk18_el*)records)[(recIdx + 1)].unk00;  // src: GUESS (medium) table index
-            passed = (BSOcclusionPlane_CompletelyWithinFrustum(apPlane, (char*)&((Struct_140ff79c0_unk00_el*)table)[(unsigned long long)entryIdx]) == 0);
+            passed = (BSOcclusionPlane_CompletelyWithinFrustum(apPlane, &((Struct_140ff79c0_unk00_el*)table)[(unsigned long long)entryIdx]) == 0);
         }
         records = (char*)self->operators;
         unsigned int nextIdx = (passed == 0) ? ((Struct_140ff79c0_unk18_el*)records)[recIdx].unk08 : ((Struct_140ff79c0_unk18_el*)records)[recIdx].unk04;  // src: GUESS (medium) next index
@@ -878,10 +876,10 @@ bool BSCompoundFrustum::ProcessMultiBound(BSMultiBoundOBB* visitor /* src: GUESS
         // type 7 uses the visitor result directly; type 8 uses its negation
         if (type == 7) {
             unsigned int target = *(unsigned int*)&((Struct_140ff79c0_unk18_el*)recordList)[(curIdx + 1)].unk00;  // src: GUESS (medium)
-            result = visitor->WithinFrustum((void*)&((Struct_140ff79c0_unk00_el*)recordBase)[(unsigned long long)target]);
+            result = visitor->WithinFrustum(&((Struct_140ff79c0_unk00_el*)recordBase)[(unsigned long long)target]);
         } else if (type == 8) {
             unsigned int target = *(unsigned int*)&((Struct_140ff79c0_unk18_el*)recordList)[(curIdx + 1)].unk00;  // src: GUESS (medium)
-            result = visitor->CompletelyWithinFrustum((void*)&((Struct_140ff79c0_unk00_el*)recordBase)[(unsigned long long)target]);
+            result = visitor->CompletelyWithinFrustum(&((Struct_140ff79c0_unk00_el*)recordBase)[(unsigned long long)target]);
             result = (result == 0);
         }
         recordList = (char*)self->operators;
@@ -1289,7 +1287,7 @@ unsigned long long BSCompoundFrustum::MakeIntoIntersection() {
 // gate), then run the same in-place compaction as sub_140ff9280. Translated from decomp.
 void BSCompoundFrustum::BuildForPortal(Struct_140ff79c0* src /* src: GUESS (medium) */, BSPortal* ctx /* src: GUESS (medium) */) {
     SKD_FN(140ff8e30);
-    BSCompoundFrustum* dst /* src: GUESS (medium) */ = (BSCompoundFrustum*)this;
+    BSCompoundFrustum* dst /* src: GUESS (medium) */ = this;
     int recCount = src->freeOp;  // src: GUESS (medium) (record count at +0xBC)
     ((char (*)(void* list, unsigned int count))BSTArray_SetSize_f99b0)((long long*)dst + 3, recCount);
     ((void (*)(void* dst, int n))BSTArray_NiFrustumPlanes_BSTArrayHeapAllocator_SetSize)(dst, *(long long*)&src->freePlane);

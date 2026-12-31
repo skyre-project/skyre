@@ -2,6 +2,7 @@
 // Layout: types/BGSProcedurePatrol.h
 #include <math.h>
 #include "polymorphic_object.h"
+#include "types/PackageTarget.h"
 #include "types/AutoRegisterCreator.h"
 #include "ref_release.h"
 #include "types/BGSDefaultObjectManager.h"
@@ -200,17 +201,11 @@ struct Struct_14047ae70_node2 {
 static_assert(sizeof(Struct_14047ae70_node2) == 0xC4, "Struct_14047ae70_node2 layout");
 }
 
-// Opaque_140479550_v21: an object the code only passes on; src: SHAPE (class not known)
-struct Opaque_140479550_v21;
-
 // Opaque_140479550_v19: an object the code only passes on; src: SHAPE (class not known)
 struct Opaque_140479550_v19;
 
 // Opaque_14047a550_mgr: an object the code only passes on; src: SHAPE (class not known)
 struct Opaque_14047a550_mgr;
-
-// Opaque_14047a550_subObj: an object the code only passes on; src: SHAPE (class not known)
-struct Opaque_14047a550_subObj;
 
 namespace {
 // Struct_1404792c0_found2: a record only this function uses, as far as it is known; src: SHAPE (class not known)
@@ -444,7 +439,7 @@ struct HandleRef {
     __forceinline ~HandleRef() {
         if (p) {
             char* rcObj = (char*)&((Struct_NiPtr_p*)p)->unk20[0];
-            if ((_InterlockedExchangeAdd((volatile long*)&((NiRefObject*)rcObj)->_refCount, -1) - 1 & 0x3FF) == 0) {
+            if ((_InterlockedExchangeAdd(&((NiRefObject*)rcObj)->_refCount, -1) - 1 & 0x3FF) == 0) {
                 ((NiRefObject*)rcObj)->DeleteThis();
             }
         }
@@ -455,7 +450,7 @@ struct NiPtr {
     char* p;
     __forceinline NiPtr(char* init) : p(init) {
         if (init)
-            _InterlockedIncrement((volatile long*)&((PathingRequest*)init)->_refCount);
+            _InterlockedIncrement(&((PathingRequest*)init)->_refCount);
     }
     __forceinline ~NiPtr() {
         if (p && _InterlockedExchangeAdd((volatile long*)&((Struct_NiPtr_p*)p)->unk08[0], -1) == 1) {
@@ -551,7 +546,7 @@ struct HandleRefGuard {
     __forceinline ~HandleRefGuard() {
         if (p) {
             char* sub = p + 0x20;
-            if ((_InterlockedDecrement((volatile long*)&((NiRefObject*)sub)->_refCount) & 0x3FF) == 0) {
+            if ((_InterlockedDecrement(&((NiRefObject*)sub)->_refCount) & 0x3FF) == 0) {
                 ((NiRefObject*)sub)->DeleteThis();
             }
         }
@@ -694,7 +689,7 @@ struct RefHandleGuard {
     __forceinline ~RefHandleGuard() {
         if (p) {
             char* rcObj = (char*)&((Struct_NiPtr_14047a880_p*)p)->unk20[0];
-            int prev = _InterlockedExchangeAdd((volatile long*)&((NiRefObject*)rcObj)->_refCount, -1);
+            int prev = _InterlockedExchangeAdd(&((NiRefObject*)rcObj)->_refCount, -1);
             if (((prev - 1) & 0x3FF) == 0) {
                 ((NiRefObject*)rcObj)->DeleteThis();
             }
@@ -761,7 +756,7 @@ __forceinline void DropRequest(BGSProcedurePatrolExecState* state) {
     if (!old)
         return;
     state->pathRequest = nullptr;
-    if (_InterlockedExchangeAdd((volatile long*)&old->_refCount, -1) == 1)
+    if (_InterlockedExchangeAdd(&old->_refCount, -1) == 1)
         ((PolymorphicObject*)old)->DeletingDtor(1);
 }
 
@@ -823,7 +818,7 @@ struct RequestPointer {  // BSTSmartPointer<PathingRequest>
     PathingRequest* p;
     __forceinline RequestPointer() : p(nullptr) {}
     __forceinline ~RequestPointer() {
-        if (p && _InterlockedExchangeAdd((volatile long*)&p->_refCount, -1) == 1)
+        if (p && _InterlockedExchangeAdd(&p->_refCount, -1) == 1)
             (*(PathingRequest_vtbl**)p)->__vecDelDtor(p, 1);
     }
 };
@@ -1090,7 +1085,7 @@ unsigned char BGSProcedurePatrol::InitActorAnimPose(Struct_140479550* context /*
                         if (stateCreator)
                             newState = (long long)stateCreator->CreateImpl();
                         *(long long*)&patrolState->sitSleepState = newState;
-                        Opaque_140479550_v21* targetHolder = (Opaque_140479550_v21*)patrolState->targetHolder;
+                        PackageTarget* targetHolder = (PackageTarget*)patrolState->targetHolder;
                         PackageTarget_SetTargType((unsigned char*)targetHolder, 0);
                         PackageTarget_SetTargReference((char*)targetHolder, patrolTarget);
                         bool canSleep = TESFurniture_CanSleepOn(furniture);
@@ -1147,7 +1142,7 @@ void BGSProcedurePatrol::TravelingToNextRef(__int64** pkgData /* src: GUESS (low
     RefGuard refGuard;
     Actor_GetCurrentPathingRequest(actor, &refGuard.p);
 
-    if ((char*)state->pathingRequest == refGuard.p && Actor_DidPathingFail(actor)) {
+    if (state->pathingRequest == refGuard.p && Actor_DidPathingFail(actor)) {
         this->StartTravelToRef((Struct_1404797c0*)pkgData, flag, false);
         return;
     }
@@ -1187,7 +1182,7 @@ void BGSProcedurePatrol::TravelingToNextRef(__int64** pkgData /* src: GUESS (low
                     created = ((long long (*)(unsigned long long))(*(const AutoRegisterCreator_vtbl**)fac)->Create)(fac);
                 }
                 *(long long*)&state->sitSleepExecState = created;
-                Opaque_14047a550_subObj* subObj = (Opaque_14047a550_subObj*)state->unk40;
+                PackageTarget* subObj = (PackageTarget*)state->unk40;
                 PackageTarget_SetTargType((unsigned char*)subObj, 0);
                 PackageTarget_SetTargReference((char*)subObj, (TESObjectREFR*)objGuard.p);
                 bool isType = TESFurniture_CanSleepOn((TESFurniture*)furniture);
@@ -1235,7 +1230,7 @@ void BGSProcedurePatrol::TravelingToNextRef(__int64** pkgData /* src: GUESS (low
 // sub_14047ae70: initializes and attaches projectile/beam effect node and controller on target actor
 void BGSProcedurePatrol::StartTravelToRefLow(char** ctx /* src: GUESS (low) */, char flag /* src: GUESS (low) */) {
     SKD_FN(14047ae70);
-    (void)((void*)this);
+    (void)(this);
     Struct_1404799e0* effectData = (Struct_1404799e0*)ctx[1];  // src: GUESS (medium)
     Actor* actor = (Actor*)*(char**)(*ctx);  // src: GUESS (medium)
     AIProcess* process = (AIProcess*)(*(char**)&actor->currentProcess);  // src: GUESS (medium)
@@ -1275,7 +1270,7 @@ void BGSProcedurePatrol::StartTravelToRefLow(char** ctx /* src: GUESS (low) */, 
 
         if (flagSet) {
             PathingRequestFly* rawMem = (PathingRequestFly*)MemoryManager_Allocate_0b9f0(0x128);  // src: GUESS (medium)
-            PathingRequestFly* effectNode = (PathingRequestFly*)(rawMem ? (char*)rawMem->Construct_1404f5230() : nullptr);  // src: GUESS (medium)
+            PathingRequestFly* effectNode = (rawMem ? rawMem->Construct_1404f5230() : nullptr);  // src: GUESS (medium)
             NiPtr effectNodePtr(((char*)effectNode));  // src: GUESS (low)
 
             unsigned outHandle;  // src: GUESS (low)
@@ -1284,7 +1279,7 @@ void BGSProcedurePatrol::StartTravelToRefLow(char** ctx /* src: GUESS (low) */, 
             nodeSlot = &effectData->pathingRequest;
             Struct_14047ae70_oldNode* oldNode = (Struct_14047ae70_oldNode*)*nodeSlot;  // src: GUESS (medium)
             if (effectNode)
-                _InterlockedIncrement((volatile long*)&effectNode->_refCount);
+                _InterlockedIncrement(&effectNode->_refCount);
             *nodeSlot = effectNode;
             if (oldNode && _InterlockedExchangeAdd((volatile long*)&oldNode->refCount, -1) == 1) {
                 ((PolymorphicObject*)oldNode)->DeletingDtor(1);
@@ -1322,7 +1317,7 @@ void BGSProcedurePatrol::StartTravelToRefLow(char** ctx /* src: GUESS (low) */, 
             node->angleTolerance = mult * kFloat_0p01745329;
             node->rot = rot;
             node->flags = newFlags;
-        } else if ((char*)cell == (char*)pXMarkerHeading) {
+        } else if (cell == pXMarkerHeading) {
             float mult = fHeadingMarkerAngleTolerance;  // src: GUESS (low)
             float rot = ((Struct_14047ae70_p_2*)ref1.p)->angleZ;  // src: GUESS (low)
             Struct_14047ae70_node* node = (Struct_14047ae70_node*)*nodeSlot;  // src: GUESS (low)
@@ -1427,7 +1422,7 @@ float BGSProcedurePatrol::TravelingToNextRefLow(char** context /* src: GUESS (lo
         }
         // release the target reference (intrusive refcount at +0x28, destroy via vtable slot 1 of the sub-object at +0x20)
         BSHandleRefObject* rc = &static_cast<BSHandleRefObject&>(*target);
-        int old = _InterlockedExchangeAdd((volatile long*)&rc->_refCount, -1);
+        int old = _InterlockedExchangeAdd(&rc->_refCount, -1);
         if (((old - 1) & 0x3ff) == 0) ((NiRefObject*)rc)->DeleteThis();
     }
     return result;
@@ -1483,7 +1478,7 @@ struct RequestPointer {
     PathingRequest* p;
     __forceinline RequestPointer(Actor* actor) : p(nullptr) { Actor_GetCurrentPathingRequest(actor, &p); }
     __forceinline ~RequestPointer() {
-        if (p && _InterlockedExchangeAdd((volatile long*)&p->_refCount, -1) == 1)
+        if (p && _InterlockedExchangeAdd(&p->_refCount, -1) == 1)
             (*(PathingRequest_vtbl**)p)->__vecDelDtor(p, 1);
     }
 };
@@ -1526,7 +1521,7 @@ __forceinline bool ChangesHeight(Actor* actor, PatrolActorPackageData* patrolDat
     patrolData->state = kSettingOut;
     if (now == kCruising || now == kHovering) {
         bool isSet = false;
-        if ((void*)place == TESObjectREFR_pPlayerRefr) {
+        if (place == TESObjectREFR_pPlayerRefr) {
             const BGSDefaultObjectManager* const defaults = BGSDefaultObjectManager_func();
             isSet = actor->HasKeywordHelper(defaults->objectInit[kLandsAtPlayer] ? (BGSKeyword*)defaults->objects[kLandsAtPlayer] : nullptr);
         }
@@ -1616,7 +1611,7 @@ struct ReferencePointer {
 };
 
 __forceinline void Release(PathingRequest* request) {
-    if (request && _InterlockedExchangeAdd((volatile long*)&request->_refCount, -1) == 1)
+    if (request && _InterlockedExchangeAdd(&request->_refCount, -1) == 1)
         (*(PathingRequest_vtbl**)request)->__vecDelDtor(request, 1);
 }
 
@@ -1624,7 +1619,7 @@ struct RequestPointer {
     PathingRequest* p;
     __forceinline explicit RequestPointer(PathingRequest* request) : p(request) {
         if (request)
-            _InterlockedIncrement((volatile long*)&request->_refCount);
+            _InterlockedIncrement(&request->_refCount);
     }
     __forceinline ~RequestPointer() { Release(p); }
 };
@@ -1677,12 +1672,12 @@ __forceinline PathingRequest* NewRequest() {
 __forceinline void MakeFlyingRequest(Actor* actor, PathingRequest*& request) {
     void* const memory = MemoryManager_Allocate_0b9f0(0x128);
     PathingRequestFly* const made = memory ? PathingRequestFly_ctor_f5230((PathingRequestFly*)memory) : nullptr;
-    RequestPointer held((PathingRequest*)made);
+    RequestPointer held(made);
     unsigned int handle;
     made->refHandle = *actor->GetHandle(&handle);
     PathingRequest* const old = request;
     if (held.p)
-        _InterlockedIncrement((volatile long*)&held.p->_refCount);
+        _InterlockedIncrement(&held.p->_refCount);
     request = held.p;
     Release(old);
 }
@@ -1692,7 +1687,7 @@ __forceinline void BuildRequest(Actor* actor, PathingRequest* request, TESObject
         RequestPointer held(request);
         TESObjectCELL* const cell = place->parentCell;
         TESWorldSpace* const world = place->GetWorldSpace();
-        actor->BuildRequest(&held.p, &place->data.location, cell, (TESForm*)world, radius, nullptr);
+        actor->BuildRequest(&held.p, &place->data.location, cell, world, radius, nullptr);
     }
     unsigned char& flags = ((GoalView*)request)->flags;
     flags = (flags & ~(GoalView::kUnk1 | GoalView::kUnk2)) | GoalView::kUnk2;
@@ -1702,17 +1697,17 @@ __forceinline void BuildRequest(Actor* actor, PathingRequest* request, TESObject
 __forceinline bool SetHeadingAtMarker(Actor* actor, PathingRequest* request, TESObjectREFR* place) {
     const unsigned char kIdleMarker = 0x2F;  // src: COMMONLIB (FormType)
     const float kRadiansPerDegree = kFloat_0p01745329;
-    const TESForm* const base = (const TESForm*)place->data.objectReference;
+    const TESForm* const base = place->data.objectReference;
     const bool looksAtNothing = AIProcess_GetCurrentHeadTrackType(actor->currentProcess) == 0;
     const bool isIdleMarker = base->formType == kIdleMarker;
-    const bool isHeadingMarker = !isIdleMarker && (const void*)base == pXMarkerHeading;
+    const bool isHeadingMarker = !isIdleMarker && base == pXMarkerHeading;
     if (looksAtNothing && (isIdleMarker || isHeadingMarker)) {
         GoalView& goal = *(GoalView*)request;
         goal.flags = (goal.flags & ~(GoalView::kHasHeading | GoalView::kUnk8)) | GoalView::kHasHeading;
         goal.heading = place->data.angle.z;
         goal.headingTolerance = (isIdleMarker ? fIdleMarkerAngleTolerance : fHeadingMarkerAngleTolerance) * kRadiansPerDegree;
     }
-    return isIdleMarker || isHeadingMarker || (const void*)base == pXMarker;
+    return isIdleMarker || isHeadingMarker || base == pXMarker;
 }
 
 // The place says how long to wait, or the package has something to do while waiting.
@@ -2025,7 +2020,7 @@ char BGSProcedurePatrol::ProcessStaticPath(Struct_1404797c0* context /* src: GUE
     {
         RequestPointer request;
         Actor_GetCurrentPathingRequest(actor, &request.p);
-        Walk(((BGSProcedureBase*)this), context, actor, state, request);
+        Walk(this, context, actor, state, request);
         if (actor->currentProcess) actor->currentProcess->SetActorsAnimation(actor, 0x41, true);
     }
     return false;

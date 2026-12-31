@@ -1,6 +1,7 @@
 // ExtraRagDollData: the methods of the class, one per function of the original (docs/code-layout.md).
 // Layout: types/ExtraRagDollData.h
 #include "types/ExtraRagDollData.h"
+#include "types/RagDollData.h"
 #include "types/BSExtraData.h"
 #include "global_names.h"  // global names
 
@@ -12,7 +13,6 @@ struct Struct_140181e30_self {
 };
 static_assert(sizeof(Struct_140181e30_self) == 0x18, "Struct_140181e30_self layout");
 }
-struct Opaque_140181dc0_owned;
 extern "C" void operator_delete_sized(void*, unsigned long long);  // 1415a743c
 extern "C" char DAT_1417e9d58[];
 extern "C" char DAT_1417e5f20[];
@@ -35,7 +35,7 @@ void* ExtraRagDollData::DeletingDtor(unsigned int flags /* src: GUESS (medium) *
 void** ExtraRagDollData::Destruct() {
     SKD_FN(140181dc0);
     ExtraRagDollData* self = this;
-    Opaque_140181dc0_owned* owned = (Opaque_140181dc0_owned*)(self->ragDollData);  // src: GUESS (medium)
+    RagDollData* owned = (self->ragDollData);  // src: GUESS (medium)
     ((void**)self)[0] = ExtraRagDollData_vftable_2;  // slot 0 = vtable pointer, set to the base vtable
     if (owned) {
         RagDollData_dtor(owned);

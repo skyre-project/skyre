@@ -155,8 +155,6 @@ struct Struct_1403011f0_obj {
 };
 static_assert(sizeof(Struct_1403011f0_obj) == 0x78, "Struct_1403011f0_obj layout");
 }
-// Opaque_1403011f0_holder: an object the code only passes on; src: SHAPE (class not known)
-struct Opaque_1403011f0_holder;
 extern "C" void* ExtraDataList_GetLock(void* self);  // 140164480
 extern "C" void ExtraDataList_RemoveLockPtr(char* a);  // 14016e7d0
 extern "C" unsigned* TESObjectREFR_GetHandle_f60c0(char* src, unsigned* out);  // 1402f60c0
@@ -169,7 +167,7 @@ struct RefRel_140301580 {
     ~RefRel_140301580() {
         // Drop the reference taken by the resolver; release via BSHandleRefObject vtable slot 1 at zero
         if (refObj) {
-            long old = _InterlockedExchangeAdd((volatile long*)&refObj->_refCount, -1);
+            long old = _InterlockedExchangeAdd(&refObj->_refCount, -1);
             if (((old - 1) & 0x3ff) == 0)
                 ((NiRefObject*)(&(((Struct_RefRel_140301580_refObj*)refObj)->unk20)))->DeleteThis();
         }
@@ -755,7 +753,7 @@ struct RefGuard_140869540 {
     __forceinline ~RefGuard_140869540() {
         if (p) {
             char* rc = (char*)&((Struct_p_p_19*)p)->unk20[0];
-            if ((_InterlockedExchangeAdd((volatile long*)&((NiRefObject*)rc)->_refCount, -1) - 1 & 0x3FF) == 0) {
+            if ((_InterlockedExchangeAdd(&((NiRefObject*)rc)->_refCount, -1) - 1 & 0x3FF) == 0) {
                 ((NiRefObject*)rc)->DeleteThis();
             }
         }
@@ -952,7 +950,7 @@ char TESObjectREFR::RemoveLock() {
     char* heldRef;  // src: GUESS (medium) ref obtained from sub_14017ed00
     Struct_1403011f0_heldObj* heldObj;  // src: GUESS (medium) ref obtained from sub_14017ed00
     unsigned* handle;  // src: GUESS (medium) handle returned by sub_1402f60c0
-    Opaque_1403011f0_holder* holder;  // src: GUESS (low) singleton returned by sub_1401da8f0
+    ScriptEventSourceHolder* holder;  // src: GUESS (low) singleton returned by sub_1401da8f0
     long long result;  // src: GUESS (low) return value accumulator
     Struct_1403011f0_obj* obj;  // src: GUESS (medium) ref held across the second branch
     Struct_1403011f0_holderSub* holderSub;  // src: GUESS (low) holder + 0x6e0 subobject base
@@ -967,7 +965,7 @@ char TESObjectREFR::RemoveLock() {
         handle = TESObjectREFR_GetHandle_f60c0((char*)self, &handleOut);
         heldObj = 0;
         ((bool (*)(unsigned* handle, char** out))BSPointerHandleManagerInterface_GetSmartPointer_7ed00)(handle, (char**)&heldObj);
-        holder = (Opaque_1403011f0_holder*)ScriptEventSourceHolder::GetSingleton();
+        holder = (ScriptEventSourceHolder*)ScriptEventSourceHolder::GetSingleton();
         ScriptEventSourceHolder_SendLockChangedEvent((char*)holder, (char**)&heldObj);
         if (heldObj) {
             subobj = (char*)&heldObj->refObjectBase;
@@ -1174,7 +1172,7 @@ char TESObjectREFR::QWithinMultibound(void* target__p, char notify /* src: GUESS
 float* TESObjectREFR::GetMultiBoundHalfExtent() {
     SKD_FN(140301a50);
     Struct_140301a50_placement* placement = 0;  // src: GUESS (medium) (placement record, +0x10 holds the fallback triple)
-    if ((void*)this->data.objectReference == pBoundMarker || (void*)this->data.objectReference == pRoomMarker)
+    if (this->data.objectReference == pBoundMarker || this->data.objectReference == pRoomMarker)
         placement = (Struct_140301a50_placement*)BaseExtraList_GetExtraByType_0x5f(&this->extraList);
     BGSPrimitiveBox* primitive = ExtraDataList_GetPrimitive(&this->extraList);  // src: GUESS (medium) (result of GetPrimitive)
     if (primitive) {
@@ -1253,7 +1251,7 @@ char TESObjectREFR::AreRefLinksCircular() {
     TESObjectREFR* next = (TESObjectREFR*)ExtraDataList_GetLinkedRef((char*)&this->extraList, 0);  // src: GUESS (medium)
     if (!next)
         return 0;
-    while (this != (TESObjectREFR*)next) {
+    while (this != next) {
         next = (TESObjectREFR*)ExtraDataList_GetLinkedRef((char*)&next->extraList, 0);
         if (!next)
             return 0;
@@ -1279,7 +1277,7 @@ long long TESObjectREFR::RemoveLinkLines() {
                 if (((char**)*(char**)&node->children.data)[i]) {
                     pendingFixedStr |= 1;
                     Struct_1403020c0_linkLineKey* linkLineKey = (Struct_1403020c0_linkLineKey*)BSFixedString_ctor_b0f90((char**)&linkLineName, "LinkLine");  // src: GUESS (medium)
-                    if (*(char**)(((char**)*(char**)&node->children.data)[i] + 0x10) == (char*)linkLineKey->nameString)
+                    if (*(char**)(((char**)*(char**)&node->children.data)[i] + 0x10) == linkLineKey->nameString)
                         isLinkLine = true;
                 }
                 if (pendingFixedStr & 1) {
@@ -1436,7 +1434,7 @@ __int64 TESObjectREFR::RebuildEnableLine(char skipAttach /* src: GUESS (medium) 
 // sub_140302bc0: returns (float at this+0x70 as read by sub_140169100) > 0.
 bool TESObjectREFR::IsActivatingChildren() {
     SKD_FN(140302bc0);
-    float timer = ExtraDataList_GetActivateChildrenTimer((void*)&this->extraList);
+    float timer = ExtraDataList_GetActivateChildrenTimer(&this->extraList);
     return 0.0f < timer;
 }
 
@@ -2051,12 +2049,12 @@ bool TESObjectREFR::CheckActorSegmentSweepCollision(float* segStart /* src: GUES
         RefGuard_140869540 guard(((char*)target));
         if (hasTemp && tempRef) {
             BSHandleRefObject* rc = &static_cast<BSHandleRefObject&>(*tempRef);
-            if ((_InterlockedExchangeAdd((volatile long*)&rc->_refCount, -1) - 1 & 0x3FF) == 0) {
+            if ((_InterlockedExchangeAdd(&rc->_refCount, -1) - 1 & 0x3FF) == 0) {
                 ((NiRefObject*)rc)->DeleteThis();
             }
         }
 
-        if (target && (char*)target != (char*)this) {
+        if (target && target != this) {
             if (!((TESObjectREFR*)target)->IsDead(true)) {
                 float relZ = target->data.location.z - this->data.location.z;
                 float relY = target->data.location.y - this->data.location.y;
@@ -2151,7 +2149,7 @@ char TESObjectREFR::RemoveAddonNodes(BSFadeNode* self) {
                     NiRefObject* obj = (NiRefObject*)slot->child;  // src: GUESS (medium)
                     if (obj) {
                         slot->child = 0;
-                        if (_InterlockedExchangeAdd((volatile long*)&obj->_refCount, -1) == 1)
+                        if (_InterlockedExchangeAdd(&obj->_refCount, -1) == 1)
                             obj->DeleteThis();
                     }
                     ++slotIdx;
@@ -2223,7 +2221,7 @@ float TESObjectREFR::GetHeight() {
     SKD_FN(1408668e0);
     Actor* self /* src: GUESS (medium) */ = (Actor*)this;
     // Only objects whose type byte at +0x1A (formType) is 0x3E take the controller path.
-    Actor* ref = (Actor*)((self && self->formType == 0x3E) ? ((char*)self) : nullptr);  // src: GUESS (medium)
+    Actor* ref = ((self && self->formType == 0x3E) ? (self) : nullptr);  // src: GUESS (medium)
     if (ref) {
         using Fn675310 = char* (*)(char*);
         Struct_1408668e0_controller* controller = (Struct_1408668e0_controller*)((Fn675310)(void*)&Actor_GetCharController)((char*)ref);  // src: GUESS (medium)

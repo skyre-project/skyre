@@ -7,15 +7,6 @@
 struct ExtraRoomRefDataBlock;
 
 namespace {
-// Struct_140186480_payload: a record only this function uses, as far as it is known; src: SHAPE (class not known)
-struct Struct_140186480_payload {
-    unsigned char _pad_0[0x10];
-    unsigned char nodeList[0x8];  // 10  src: SHAPE (embedded object: address only); name src: GUESS (low)
-};
-static_assert(sizeof(Struct_140186480_payload) == 0x18, "Struct_140186480_payload layout");
-}
-
-namespace {
 // Struct_1401864f0_rhs: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_1401864f0_rhs {
     unsigned char _pad_0[0x10];
@@ -77,11 +68,11 @@ void* ExtraRoomRefData::DeletingDtor(unsigned int flags /* src: GUESS (medium) *
 void** ExtraRoomRefData::Destruct() {
     SKD_FN(140186480);
     ExtraRoomRefData* self /* src: GUESS (high) */ = this;
-    Struct_140186480_payload* payload = (Struct_140186480_payload*)self->data;  // src: GUESS (medium) owned payload pointer at +0x10
+    ExtraRoomRefDataBlock* payload = (ExtraRoomRefDataBlock*)self->data;  // src: GUESS (medium) owned payload pointer at +0x10
     (*(void**)self) = ExtraRoomRefData_vftable;
     if (payload) {
-        ExtraRoomRefDataBlock_BSSimpleList_ClearNodes((ExtraRoomRefDataBlock*)&payload->nodeList);
-        ExtraRoomRefDataBlock_BSSimpleList_ClearNodes((ExtraRoomRefDataBlock*)payload);
+        ExtraRoomRefDataBlock_BSSimpleList_ClearNodes((ExtraRoomRefDataBlock*)&payload->linkedRooms);
+        ExtraRoomRefDataBlock_BSSimpleList_ClearNodes(payload);
         operator_delete_sized(payload, 0x38);
     }
     self->data = 0;

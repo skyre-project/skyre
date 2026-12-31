@@ -1,6 +1,8 @@
 // name: CombatPathingRequestBuilder::BuildPath  // src: FO4_PDB (order: between 1408e5be0 and 1408e5ef0; position, no other candidate close, 1 direct neighbour paired; FO4 size 307, here 332)
 // sub_1408e5cd0: refcounted cache lookup/insert keyed on *a2 with vtable dispatch; returns bool.
 #include "types/IPathBuilder.h"
+#include "types/BSPathingSolution.h"
+#include "types/CombatPathBuilderT.h"
 #include "types/CombatPathingRequest.h"
 #include "polymorphic_object.h"
 #include "types/Struct_1411f2e50.h"
@@ -18,15 +20,6 @@ struct Struct_1408e5cd0_heldRef {
 }
 
 namespace {
-// Struct_1408e5cd0_entry: a record only this function uses, as far as it is known; src: SHAPE (class not known)
-struct Struct_1408e5cd0_entry {
-    unsigned char _pad_0[0x10];
-    void* solution;  // 10  src: GUESS (medium)
-};
-static_assert(sizeof(Struct_1408e5cd0_entry) == 0x18, "Struct_1408e5cd0_entry layout");
-}
-
-namespace {
 // Struct_1408e5cd0_ref: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_1408e5cd0_ref {
     unsigned char _pad_0[0x8];
@@ -34,9 +27,6 @@ struct Struct_1408e5cd0_ref {
 };
 static_assert(sizeof(Struct_1408e5cd0_ref) == 0xC, "Struct_1408e5cd0_ref layout");
 }
-
-// Opaque_1408e5cd0_cachedValue: an object the code only passes on; src: SHAPE (class not known)
-struct Opaque_1408e5cd0_cachedValue;
 
 namespace {
 // Struct_1408e5cd0_key: a record only this function uses, as far as it is known; src: SHAPE (class not known)
@@ -66,14 +56,14 @@ extern "C" unsigned char sub_1408e5cd0(void* unusedCtx /* src: GUESS (high) */, 
         if (ref)
             _InterlockedIncrement((volatile long*)&ref->refCount);
         Struct_1411f2e50* cacheMgr = (Struct_1411f2e50*)BSPathManager_GetSingleton();  // src: GUESS (low) cache manager singleton
-        Struct_1408e5cd0_entry* entry = (Struct_1408e5cd0_entry*)sub_1411f3ed0(cacheMgr, &ref);  // src: GUESS (medium) cache lookup result
+        CombatPathBuilderT* entry = (CombatPathBuilderT*)sub_1411f3ed0(cacheMgr, &ref);  // src: GUESS (medium) cache lookup result
         void** refToRelease = (void**)ref;  // src: GUESS (medium) same object, released below
         // Drop the temporary reference; destroy the object if it was the last one.
         if (ref && _InterlockedExchangeAdd((volatile long*)&ref->refCount, -1) == 1)
             ((PolymorphicObject*)refToRelease)->DeletingDtor(1);
         if (!entry) {
             // Cache miss: build the entry via the key's vtable and insert it into the cache.
-            entry = (Struct_1408e5cd0_entry*)((void* (*)(void*, void*))(*(const CombatPathingRequest_vtbl**)key->ref)->CreateBuilder)(key->ref, outValue);
+            entry = (CombatPathBuilderT*)((void* (*)(void*, void*))(*(const CombatPathingRequest_vtbl**)key->ref)->CreateBuilder)(key->ref, outValue);
             heldRef[0] = key->ref;
             if (heldRef[0])
                 _InterlockedIncrement((volatile long*)&((Struct_1408e5cd0_heldRef*)heldRef[0])->refCount[0]);
@@ -85,7 +75,7 @@ extern "C" unsigned char sub_1408e5cd0(void* unusedCtx /* src: GUESS (high) */, 
         }
         unsigned char found = ((unsigned char (*)(void*))(*(const IPathBuilder_vtbl**)entry)->BuildPath)(entry);  // src: GUESS (medium) bool result from entry
         if (found) {
-            Opaque_1408e5cd0_cachedValue* cachedValue = (Opaque_1408e5cd0_cachedValue*)entry->solution;  // src: GUESS (medium) value stored in entry
+            BSPathingSolution* cachedValue = (BSPathingSolution*)entry->solution;  // src: GUESS (medium) value stored in entry
             if (outValue->ref != cachedValue)
                 BSPathingSolution_CopyTo(cachedValue, outValue->ref);
         }

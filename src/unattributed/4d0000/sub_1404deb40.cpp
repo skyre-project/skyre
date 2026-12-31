@@ -1,7 +1,7 @@
 // name: AddUniqueRefToArray  // src: GUESS (confidence: medium) (linear search of owner's BSTArray for ptr, appends via ReserveSlot if absent, refcounts with Interlo)
 // sub_1404deb40: find ptr in BSTArray at *a1+8 (or append via allocator); refcount-managed release of temp.
 #include "polymorphic_object.h"
-#include "types/Struct_1404dcf90.h"
+#include "types/BSNavmeshInfo.h"
 #include <windows.h>
 #include <intrin.h>
 #include "global_names.h"  // global names
@@ -43,7 +43,7 @@ extern "C" unsigned int BSTArrayBase_AddUninitialized(void* size, void* alloc, u
 extern "C" bool BSNavmeshInfo_GetNavMesh(void* self, void* out);  // 1411eaa10
 extern "C" char DAT_1417efb40[];
 
-extern "C" unsigned sub_1404deb40(void** owner /* src: GUESS (medium) */, Struct_1404dcf90* form /* src: GUESS (low) */) {
+extern "C" unsigned sub_1404deb40(void** owner /* src: GUESS (medium) */, BSNavmeshInfo* form /* src: GUESS (low) */) {
     unsigned added = 0;  // src: GUESS (medium)
     unsigned foundIndex;  // src: GUESS (medium)
     unsigned count;  // src: GUESS (medium)

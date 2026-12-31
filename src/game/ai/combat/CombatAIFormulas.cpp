@@ -138,7 +138,7 @@
 #include "types/InventoryEntryData.h"
 #include "types/Struct_14068c5e0.h"
 #include "types/Struct_14067f1d0.h"
-#include "types/Struct_14105df40.h"
+#include "types/DecalCaster.h"
 #include "types/Struct_1407f1040.h"
 #include "types/Projectile.h"
 #include "types/BGSImpactData.h"

@@ -1,6 +1,7 @@
 // CombatFormulas: the methods of the class, one per function of the original (docs/code-layout.md).
 // Layout: types/CombatFormulas.h
 #include "types/CombatFormulas.h"
+#include "types/BSRandom.h"
 #include "types/ActorValueOwner.h"
 #include "types/TESObjectWEAP.h"
 #include <math.h>
@@ -134,8 +135,6 @@ extern "C" float DAT_1420a7ef8, DAT_1420a7ee0, DAT_1420a7f10, DAT_1420a7be0, DAT
 extern "C" TESObjectWEAP* DAT_1431df2c0;
 extern "C" TESObjectWEAP* Actor_GetCurrentWeapon(Actor*, unsigned long long);  // 1406ca140
 extern "C" void BGSEntryPoint_HandleEntryPoint(int, void*, void*, void*);  // 14038cff0
-// Opaque_14041f890_rngState: an object the code only passes on; src: SHAPE (class not known)
-struct Opaque_14041f890_rngState;
 extern "C" void* GetSharedRandomGenerator();  // 1401ea850
 extern "C" unsigned int BSRandom_UnsignedInt(void* rng, unsigned int n);  // 140ce44e0
 extern "C" float DAT_1420a7940;
@@ -176,12 +175,8 @@ extern "C" float DAT_1420a7568;
 extern "C" float DAT_1420a7580;
 extern "C" float DAT_1420a7598;
 extern "C" float DAT_1420a75b0;
-// Opaque_140420060_rng: an object the code only passes on; src: SHAPE (class not known)
-struct Opaque_140420060_rng;
 extern "C" int DAT_1420a7988;
 extern "C" int DAT_1420a7970;
-// Opaque_140420770_rngState: an object the code only passes on; src: SHAPE (class not known)
-struct Opaque_140420770_rngState;
 extern "C" float DAT_1420a6e78;
 extern "C" float DAT_1420a6e30;
 extern "C" float DAT_1420a6e60;
@@ -367,14 +362,14 @@ void CombatFormulas::CalcBashDamage(ActorValueOwner* hitRef /* src: GUESS (low) 
     float scale;  // src: GUESS (low)
     float base;  // src: GUESS (low)
     if (equippedShield) {
-        if (((char*)actor) == (char*)TESObjectREFR_pPlayerRefr)
+        if ((actor) == TESObjectREFR_pPlayerRefr)
             scale = BashScale_14041f0a0(hitRef, fShieldBashPCMin, fShieldBashPCMax);
         else
             scale = BashScale_14041f0a0(hitRef, fShieldBashMin, fShieldBashMax);
         base = (float)*(unsigned short*)&equippedShield->armorRating * (*(float*)&kFloat_0p01_copy3);
     } else {
         TESObjectWEAP* currentWeapon = actor->GetCurrentWeapon(0);  // src: GUESS (medium) (callee is Actor::GetCurrentWeapon)
-        if (((char*)actor) == (char*)TESObjectREFR_pPlayerRefr)
+        if ((actor) == TESObjectREFR_pPlayerRefr)
             scale = BashScale_14041f0a0(hitRef, fWeaponBashPCMin, fWeaponBashPCMax);
         else
             scale = BashScale_14041f0a0(hitRef, fWeaponBashMin, fWeaponBashMax);
@@ -509,7 +504,7 @@ bool CombatFormulas::CheckKnockdown(char* self /* src: GUESS (high) */, int coun
         return false;
     float scaled = ((amount * fKnockdownDamageMult) + fKnockdownDamageBase) / ((fKnockdownAgilMult * kFloat_50) + fKnockdownAgilBase);  // src: GUESS (low)
     float clamped = (scaled < fKnockdownChance) ? scaled : fKnockdownChance;  // src: GUESS (medium) clamped to upper bound
-    Opaque_14041f890_rngState* rngState = (Opaque_14041f890_rngState*)GetSharedRandomGenerator();  // src: GUESS (medium) RNG source getter
+    BSRandom* rngState = (BSRandom*)GetSharedRandomGenerator();  // src: GUESS (medium) RNG source getter
     unsigned roll = BSRandom_UnsignedInt(rngState, 0xFFFFFFFFu);  // src: GUESS (medium) random draw
     return (int)(roll % 1000u) < (int)(clamped * kFloat_1000);
 }
@@ -587,7 +582,7 @@ long long CombatFormulas::CheckDismemberOrExplode(void* unusedCtx /* src: GUESS 
     unsigned threshold;  // src: GUESS (medium)
     *outSuccess = 0;
     *outFail = 0;
-    Opaque_140420060_rng* rng = (Opaque_140420060_rng*)GetSharedRandomGenerator();  // src: GUESS (medium)
+    BSRandom* rng = (BSRandom*)GetSharedRandomGenerator();  // src: GUESS (medium)
     int roll = BSRandom_UnsignedInt(rng, 0xFFFFFFFFu) % 100u;  // src: GUESS (medium)
     if (useDirectThreshold) {
         threshold = baseChance + modifier;
@@ -642,7 +637,7 @@ int CombatFormulas::GetScreenSplatterCount(float input /* src: GUESS (low) */) {
     const float scaledInput = fBloodSplatterCountDamageMult * input + fBloodSplatterCountDamageBase;  // src: GUESS (medium) (a*x+b term)
     const float halfRange = fBloodSplatterCountRandomMargin;  // src: GUESS (medium) (symmetric range, lo = -hi)
     const float negHalfRange = -halfRange;  // src: GUESS (medium) (lower bound of the range)
-    Opaque_140420770_rngState* rngState = (Opaque_140420770_rngState*)GetSharedRandomGenerator();  // src: GUESS (low) (RNG source handle)
+    BSRandom* rngState = (BSRandom*)GetSharedRandomGenerator();  // src: GUESS (low) (RNG source handle)
     const float fraction = (float)BSRandom_UnsignedInt(rngState, 0xffffffffu) * kFloat_2p328306em10;  // src: GUESS (medium) (raw random draw, scaled to [0, 1))
     const float variation = fraction * (halfRange - negHalfRange) + negHalfRange;
     const int result = (int)(variation + (scaledInput + offset));  // src: GUESS (medium) (biased random value)

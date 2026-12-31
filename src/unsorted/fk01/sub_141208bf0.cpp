@@ -1,6 +1,7 @@
 // name: BSPathBuilder::FindExitPoint  // src: LE_MAP (?FindExitPoint@BSPathBuilder@@AAE_NPAVBSVirtualPathingNode@@0AAVBSPathingLocation@@@Z, matched by unique string "Searching through the list of Portals from navme...")
 // Reconstruct sub_141208bf0: finds a valid navmesh portal or closest edge triangle and populates out location
 #include "types/PathingRequest.h"
+#include "types/IPathBuilderTracker.h"
 #include "types/BSNavmesh.h"
 #include "types/Struct_141207fd0.h"
 #include "types/BSPathBuilder.h"
@@ -15,12 +16,6 @@ struct Struct_NavMesh_triangles_el {
     unsigned int unk0C;                 // 0C
 };
 }
-
-// Opaque_141208bf0_log2: an object the code only passes on; src: SHAPE (class not known)
-struct Opaque_141208bf0_log2;
-
-// Opaque_141208bf0_logger: an object the code only passes on; src: SHAPE (class not known)
-struct Opaque_141208bf0_logger;
 
 struct ScrapArray;
 struct Rec;
@@ -178,7 +173,7 @@ extern "C" char sub_141208bf0(BSPathBuilder* pathState /* src: GUESS (low) */, S
 
     unsigned int targetNavId = *(unsigned int*)BSPathingLocation_GetBestNavMeshInfo((char*)goalPos);
     unsigned int srcNavId = ((BSNavmesh*)pcurrentMesh)->QNavmeshID();
-    Opaque_141208bf0_logger* logger = (Opaque_141208bf0_logger*)pathState->GetNullPathTracker();
+    IPathBuilderTracker* logger = (IPathBuilderTracker*)pathState->GetNullPathTracker();
     IPathBuilderTracker_Message(logger, (long long)"Searching through the list of Portals from navmesh %08x to navmesh %08x", srcNavId, targetNavId);
 
     ScrapArrayU32 portals;
@@ -219,7 +214,7 @@ extern "C" char sub_141208bf0(BSPathBuilder* pathState /* src: GUESS (low) */, S
         } while (n != 0);
 
         if (bestTri != 0xFFFF) {
-            Opaque_141208bf0_log2* log2 = (Opaque_141208bf0_log2*)pathState->GetNullPathTracker();
+            IPathBuilderTracker* log2 = (IPathBuilderTracker*)pathState->GetNullPathTracker();
             IPathBuilderTracker_Message(log2, (long long)"Found valid portal");
 
             unsigned short bTri = bestTri;

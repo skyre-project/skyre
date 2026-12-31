@@ -1,6 +1,7 @@
 // name: StopMagicEffectVisuals_Execute  // src: EXE (script command table entry 142084670 "StopMagicEffectVisuals": its execute function)
 // sub_14035de50 — script command handler to stop/remove a visual effect from a reference
 #include "types/SCRIPT_FUNCTION__ScriptData.h"
+#include "types/TESEffectShader.h"
 #include "types/ScriptLocals.h"
 #include "types/Script.h"
 #include "types/SCRIPT_PARAMETER.h"
@@ -13,9 +14,6 @@ struct BGSArtObject;
 struct ProcessLists;
 struct TESEffectShader;
 struct TESObjectREFR;
-
-// Opaque_14035de50_effectB: an object the code only passes on; src: SHAPE (class not known)
-struct Opaque_14035de50_effectB;
 
 namespace {
 // Struct_14035de50_effectBase: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
@@ -61,7 +59,7 @@ extern "C" bool sub_14035de50(SCRIPT_PARAMETER* apParameters /* name src: FO4_PD
     TESObjectREFR* target = (TESObjectREFR*)(apRefObject ? ((char*)apRefObject) : g_pPlayer);  // src: GUESS (high)
     Struct_14035de50_effectBase* effectBase = (Struct_14035de50_effectBase*)peffect->effectBase;  // src: GUESS (medium)
     BGSArtObject* effectA = (BGSArtObject*)(effectBase ? *(char**)&effectBase->artObject : *(char**)&peffect->artObject);  // src: GUESS (low)
-    Opaque_14035de50_effectB* effectB = (Opaque_14035de50_effectB*)(effectBase ? *(char**)&effectBase->effectShader : *(char**)&peffect->effectShader);  // src: GUESS (low)
+    TESEffectShader* effectB = (TESEffectShader*)(effectBase ? *(char**)&effectBase->effectShader : *(char**)&peffect->effectShader);  // src: GUESS (low)
 
     // remove both effect slots when present
     if (effectA)

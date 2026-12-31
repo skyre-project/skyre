@@ -289,10 +289,6 @@ struct ShadowSceneNode;
 // Opaque_1407e6850_tmpOut: an object the code only passes on; src: SHAPE (class not known)
 struct Opaque_1407e6850_tmpOut;
 
-// Opaque_1407e86d0_vres: an object the code only passes on; src: SHAPE (class not known)
-struct Opaque_1407e86d0_vres;
-
-
 namespace {
 // Struct_1407e5a70_procEntry: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_1407e5a70_procEntry {
@@ -2204,7 +2200,7 @@ void Explosion::CheckLimbTarget(unsigned* refHandle /* src: GUESS (medium) */, v
                     return;
             }
 
-            Opaque_1407e86d0_vres* vres = (Opaque_1407e86d0_vres*)((NiObject*)provider)->AsNode();  // src: GUESS (medium)
+            NiNode* vres = (NiNode*)((NiObject*)provider)->AsNode();  // src: GUESS (medium)
             int key = Actor_GetDamageLocation((char*)form, (char*)vres);  // src: GUESS (medium)
             if (key != -1) {
                 TagScope_1407e86d0 tag(0x60);

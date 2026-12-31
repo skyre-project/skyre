@@ -1,15 +1,13 @@
 // name: `anonymous namespace'::ModifyMapMarkerFunctor::operator()  // src: FO4_PDB (??RModifyMapMarkerFunctor@?A0x0abe1857@@QEAA?AW4ForEachResult@BSContainer@@PEAVTESForm@@@Z, matched within its source file (tools: small pool), confidence: medium: score 10.1, gap 6.7)
 // sub_14036ce90: updates fade node visibility flags across cell references
 #include "types/NiRefObject.h"
+#include "types/TESWorldSpace.h"
 #include "types/TESForm.h"
 #include "types/TESFile.h"
 #include <stdint.h>
 #include <intrin.h>
 struct TESFullName;
 struct TESObjectREFR;
-
-// Opaque_14036ce90_elem: an object the code only passes on; src: SHAPE (class not known)
-struct Opaque_14036ce90_elem;
 
 namespace {
 // Struct_14036ce90_entry: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
@@ -70,7 +68,7 @@ extern "C" void sub_14036ce90(char* owner /* src: GUESS (low) */, unsigned char 
         if (elemIt == elemEnd)
             break;
 
-        Opaque_14036ce90_elem* elem = (Opaque_14036ce90_elem*)*elemIt;  // src: GUESS (medium)
+        TESWorldSpace* elem = (TESWorldSpace*)*elemIt;  // src: GUESS (medium)
         if (scratch->data) {
             BSScrapArrayAllocator_Deallocate(scratch);
             scratch->size = 0;

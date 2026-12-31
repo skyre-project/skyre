@@ -14,8 +14,6 @@ struct Opaque_141572390_ctxA;
 struct Opaque_141572390_ctxB;
 // Opaque_141572390_ctxC: an object the code only passes on; src: SHAPE (class not known)
 struct Opaque_141572390_ctxC;
-// Opaque_141572390_factory: an object the code only passes on; src: SHAPE (class not known)
-struct Opaque_141572390_factory;
 extern "C" char DAT_141b4c318[];
 extern "C" void BSShapeConstructor_dtor(BSShapeConstructor* a);  // 14158fb70
 extern "C" void BSGeometryConstructor_AddShape(void* factory /* src: GUESS (low) */, void* ctorObj /* src: GUESS (low) */, void* ctxA /* src: GUESS (low) */, void* ctxB /* src: GUESS (low) */, void* ctxC /* src: GUESS (low) */);  // 141572e80
@@ -35,8 +33,6 @@ struct Opaque_1415723f0_arg3;
 struct Opaque_1415723f0_arg4;
 // Opaque_1415723f0_arg5: an object the code only passes on; src: SHAPE (class not known)
 struct Opaque_1415723f0_arg5;
-// Opaque_1415723f0_ctx: an object the code only passes on; src: SHAPE (class not known)
-struct Opaque_1415723f0_ctx;
 extern "C" void BSGeometryConstructor_AddWireShape(void* self, void* a2, void* a3, void* a4, void* a5);  // 141572fd0
 // 141572fd0
 namespace {
@@ -249,8 +245,6 @@ namespace {
 struct Slot { unsigned long long lo, hi; int c; int pad; int arr[4]; };
 }
 extern "C" __int64 sub_14158ed40(__int64 self, int count, void* a3, __int64 srcVec);
-namespace {
-}
 extern "C" void* BSNiLinesConstructor_AddLines(unsigned int* buf, unsigned int addCount, const void* a3, const void* a4, void* Src);  // 14158f6f0
 namespace {
 // 16 bytes kept at a 4/8-aligned offset by retail: __m128 & co would force 16-byte alignment and shift the
@@ -275,8 +269,6 @@ struct FlagBuf5 {
     int f0_3;
     char f4;
 };
-}
-namespace {
 }
 extern "C" __int64 BSNiLinesConstructor_AddLine(unsigned int* table, int* rec12a, int* rec12b, __m128* entry16);  // 14158f5b0
 extern "C" float DAT_141b4c410;
@@ -384,7 +376,7 @@ extern "C" void* DAT_14331d7c0;
 // Builds a sphere-constructor object on the stack, forwards it to sub_141572e80, then destroys it via sub_14158fb70.
 void BSGeometryConstructor::AddSphere(float radius /* src: GUESS (medium) */, void* ctxA__p, void* ctxB__p, void* ctxC__p, int extra /* src: GUESS (low) */) {
     SKD_FN(141572390);
-    Opaque_141572390_factory* factory /* src: GUESS (low) */ = (Opaque_141572390_factory*)this;
+    BSGeometryConstructor* factory /* src: GUESS (low) */ = this;
     Opaque_141572390_ctxA* ctxA /* src: GUESS (low) */ = (Opaque_141572390_ctxA*)ctxA__p;
     Opaque_141572390_ctxB* ctxB /* src: GUESS (low) */ = (Opaque_141572390_ctxB*)ctxB__p;
     Opaque_141572390_ctxC* ctxC /* src: GUESS (low) */ = (Opaque_141572390_ctxC*)ctxC__p;
@@ -401,7 +393,7 @@ void BSGeometryConstructor::AddSphere(float radius /* src: GUESS (medium) */, vo
 // Builds a sphere-constructor object on the stack, forwards it to sub_141572fd0, then destroys it via sub_14158fb70.
 void BSGeometryConstructor::AddWireSphere(float radius /* src: GUESS (medium) */, void* arg3__p, void* arg4__p, void* arg5__p, int flags /* src: GUESS (low) */) {
     SKD_FN(1415723f0);
-    Opaque_1415723f0_ctx* ctx /* src: GUESS (low) */ = (Opaque_1415723f0_ctx*)this;
+    BSGeometryConstructor* ctx /* src: GUESS (low) */ = this;
     Opaque_1415723f0_arg3* center /* src: GUESS (low) */ = (Opaque_1415723f0_arg3*)arg3__p;
     Opaque_1415723f0_arg4* color /* src: GUESS (low) */ = (Opaque_1415723f0_arg4*)arg4__p;
     Opaque_1415723f0_arg5* rotation /* src: GUESS (low) */ = (Opaque_1415723f0_arg5*)arg5__p;
@@ -555,7 +547,7 @@ void BSGeometryConstructor::AddDisk(float value /* src: GUESS (low) */, long lon
 // sub_141572e80: builds three scrap arrays, calls vtable+8 on a2, then conditionally runs the merge helpers and releases the arrays.
 void BSGeometryConstructor::AddShape(void* arShapeConstructor /* name src: FO4_PDB */, void* arCenter /* name src: FO4_PDB */, void* arColor /* name src: FO4_PDB */, void* arOrientation__p) {
     SKD_FN(141572e80);
-    void* ctx /* src: GUESS (low) */ = (void*)this;
+    void* ctx /* src: GUESS (low) */ = this;
     Opaque_141572e80_arg5* arOrientation /* name src: FO4_PDB */ = (Opaque_141572e80_arg5*)arOrientation__p;
     ScrapArray arrA;  // src: GUESS (low)
     ScrapArray arrB;  // src: GUESS (low)
@@ -576,11 +568,11 @@ void BSGeometryConstructor::AddWireShape(long long filter /* src: GUESS (low) */
     long long self /* src: GUESS (low) */ = (long long)this;
     Slot arrA, arrB, arrC;  // src: GUESS (low) scrap arrays, order matches original temporaries
     arrA.lo = 0; arrA.hi = 0; arrA.c = 0;
-    EH(BSTArrayBase_ctor((char*)arrA.arr));
+    EH(BSTArrayBase_ctor(arrA.arr));
     arrB.lo = 0; arrB.hi = 0; arrB.c = 0;
-    EH(BSTArrayBase_ctor((char*)arrB.arr));
+    EH(BSTArrayBase_ctor(arrB.arr));
     arrC.lo = 0; arrC.hi = 0; arrC.c = 0;
-    EH(BSTArrayBase_ctor((char*)arrC.arr));
+    EH(BSTArrayBase_ctor(arrC.arr));
     unsigned char ok;  // src: GUESS (medium) filter result
     // filter is an object whose vtable slot 0x10 tests the three arrays
     ok = (*(unsigned char (**)(long long, void*, void*, void*))(*(char**)filter + 0x10))(filter, &arrA, &arrB, &arrC);
@@ -592,17 +584,17 @@ void BSGeometryConstructor::AddWireShape(long long filter /* src: GUESS (low) */
     }
     // release each array: clear it if it holds data, then free its buffer
     if (arrC.hi) {
-        EH(BSScrapArrayAllocator_Deallocate((ScrapArray_141572fd0*)&arrC));
+        EH(BSScrapArrayAllocator_Deallocate(&arrC));
         arrC.arr[0] = 0;
     }
     EH(BSTArrayBase_dtor_e0ca0(arrC.arr));
     if (arrB.hi) {
-        EH(BSScrapArrayAllocator_Deallocate((ScrapArray_141572fd0*)&arrB));
+        EH(BSScrapArrayAllocator_Deallocate(&arrB));
         arrB.arr[0] = 0;
     }
     EH(BSTArrayBase_dtor_e0ca0(arrB.arr));
     if (arrA.hi) {
-        EH(BSScrapArrayAllocator_Deallocate((ScrapArray_141572fd0*)&arrA));
+        EH(BSScrapArrayAllocator_Deallocate(&arrA));
         arrA.arr[0] = 0;
     }
     EH(BSTArrayBase_dtor_e0ca0(arrA.arr));
@@ -675,7 +667,7 @@ void* BSGeometryConstructor::AddWireQuad(const float* pts /* src: GUESS (low) */
 __int64 BSGeometryConstructor::AddAxisArrows(float* origin /* src: GUESS (medium) */, float scale /* src: GUESS (medium) */) {
     SKD_FN(1415732a0);
     BSGeometryConstructor* self /* src: GUESS (medium) */ = this;
-    unsigned int* ctx = reinterpret_cast<unsigned int*>((char*)&self->linesConstructor);  // src: GUESS (medium) ctx sits at +0x28 of self
+    unsigned int* ctx = reinterpret_cast<unsigned int*>(&self->linesConstructor);  // src: GUESS (medium) ctx sits at +0x28 of self
     float pEnd[3];  // src: GUESS (medium) line end point
     float pStart[3];  // src: GUESS (medium) line start point
     __m128 colorVec;  // src: GUESS (medium) RGBA color for the line
@@ -853,7 +845,7 @@ unsigned long long BSGeometryConstructor::AppendRecord(unsigned count /* src: GU
         if (newRef)
           _InterlockedIncrement((volatile long*)&newRef->refCount);
         node->shaderProperty = newRef;
-        if (oldRef && _InterlockedExchangeAdd((volatile long*)&oldRef->_refCount, 0xFFFFFFFF) == 1)
+        if (oldRef && _InterlockedExchangeAdd(&oldRef->_refCount, 0xFFFFFFFF) == 1)
           oldRef->DeleteThis();
       }
     }

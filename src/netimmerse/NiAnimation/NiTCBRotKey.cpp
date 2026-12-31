@@ -1,6 +1,7 @@
 // NiTCBRotKey: the methods of the class, one per function of the original (docs/code-layout.md).
 // Layout: types/NiTCBRotKey.h
 #include "types/NiTCBRotKey.h"
+#include "types/NiQuaternion.h"
 #include "types/NiBinaryStream.h"
 #include "types/MemoryManager.h"
 #include "types/NiStream.h"
@@ -110,8 +111,6 @@ struct Struct_140f96400_srcBlock {
 };
 static_assert(sizeof(Struct_140f96400_srcBlock) == 0x24, "Struct_140f96400_srcBlock layout");
 }
-// Opaque_140f96400_ctx: an object the code only passes on; src: SHAPE (class not known)
-struct Opaque_140f96400_ctx;
 extern "C" void NiQuaternion_Squad(void*, float, float*, float*, float*, float*);  // 140ef8f90
 struct NiQuaternion;
 extern "C" char* NiQuaternion_ctor_f8a30(void* a, float b, float c, float d, float e);  // 140ef8a30
@@ -320,7 +319,7 @@ void NiTCBRotKey::Interpolate(float weight /* src: GUESS (low) */, void* srcBloc
     SKD_FN(140f96400);
     Struct_140f96400_srcBlock* srcBlock /* src: GUESS (low) */ = (Struct_140f96400_srcBlock*)srcBlock__p;
     Struct_140f96400_dstBlock* dstBlock /* src: GUESS (low) */ = (Struct_140f96400_dstBlock*)dstBlock__p;
-    Opaque_140f96400_ctx* ctx /* src: GUESS (low) */ = (Opaque_140f96400_ctx*)ctx__p;
+    NiQuaternion* ctx /* src: GUESS (low) */ = (NiQuaternion*)ctx__p;
     // Pass pointers into the two blocks at fixed field offsets; no conversion happens here.
     NiQuaternion_Squad(ctx, weight, &srcBlock->rotation, &srcBlock->outTangent, &dstBlock->inTangent, &dstBlock->rotation);
 }

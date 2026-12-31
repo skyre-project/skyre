@@ -2,17 +2,10 @@
 // locals: src: GUESS (confidence: medium) (named from their use)
 // sub_140dbc400: evaluates up to 7 numeric fields into a double result stored in the record at a1+8 (tag 3).
 #include "types/GASFnCall.h"
+#include "types/GASValue.h"
 #include "global_names.h"  // global names
 #pragma float_control(precise, on)  // Scaleform was compiled with the default float setting
 
-namespace {
-// Struct_140dbc400_p: the part of an object this function uses; src: SHAPE (a view, class not known)
-struct Struct_140dbc400_p {
-    unsigned char _pad_0[0x8];
-    long long numberValue;  // 08  src: GUESS (medium)
-};
-static_assert(sizeof(Struct_140dbc400_p) == 0x10, "Struct_140dbc400_p layout");
-}
 struct Val;
 extern "C" void GASValue_DropRefs(unsigned char* self);  // 140d0cd70
 extern "C" double GASValue_ToNumber(Val* v, char* env);  // 140d0e090
@@ -23,10 +16,10 @@ extern "C" int DAT_141a34d80[];
 // locals: src: GUESS (confidence: medium) (named from their use)
 extern "C" void sub_140dbc400(GASFnCall* fnCall) {
     if (fnCall->NArgs < 2) {
-        Struct_140dbc400_p* p = (Struct_140dbc400_p*)fnCall->Result;
+        GASValue* p = fnCall->Result;
         if (*(unsigned char*)p >= 5u)
             GASValue_DropRefs((unsigned char*)p);
-        p->numberValue = 0;
+        p->payload = 0;
         *(unsigned char*)p = 3;
     } else {
         char* argumentSlot = GASFnCall_Arg((char*)fnCall, 0);
@@ -72,10 +65,10 @@ extern "C" void sub_140dbc400(GASFnCall* fnCall) {
             char* millisecondsArgument = GASFnCall_Arg((char*)fnCall, 6);
             millisecondsInDay = millisecondsInDay + GASValue_ToNumber((Val*)millisecondsArgument, (char*)fnCall->Env);
         }
-        Struct_140dbc400_p* p = (Struct_140dbc400_p*)fnCall->Result;
+        GASValue* p = fnCall->Result;
         if (*(unsigned char*)p >= 5u)
             GASValue_DropRefs((unsigned char*)p);
-        *(double*)&p->numberValue = dayNumber * 86400000.0 + millisecondsInDay;
+        *(double*)&p->payload = dayNumber * 86400000.0 + millisecondsInDay;
         *(unsigned char*)p = 3;
     }
 }

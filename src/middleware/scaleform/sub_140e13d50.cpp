@@ -2,10 +2,9 @@
 // locals: src: GUESS (confidence: medium) (named from their use)
 // sub_140e13d50: lazy-init singleton (alloc'd object + critical section + mutex/semaphore + thread id), then wait-lock and dispatch.
 #include "types/GMemoryHeap.h"
+#include "types/GThread.h"
 #include <windows.h>
 #include "global_names.h"  // global names
-// Opaque_140e13d50_a1: an object the code only passes on; src: SHAPE (class not known)
-struct Opaque_140e13d50_a1;
 // Opaque_140e13d50_v11: an object the code only passes on; src: SHAPE (class not known)
 struct Opaque_140e13d50_v11;
 
@@ -59,21 +58,21 @@ extern "C" char DAT_141a3dc58[];
 extern "C" char DAT_141a3dce0[];
 
 // locals: src: GUESS (confidence: medium) (named from their use)
-extern "C" long long sub_140e13d50(Opaque_140e13d50_a1* thread /* src: GUESS (medium) */) {
+extern "C" long long sub_140e13d50(GThread* thread /* src: GUESS (medium) */) {
     Struct_140e13d50_p* newList;
     if (!GThreadList_pRunningThreads) {
         Struct_140e13d50_p* p = (Struct_140e13d50_p*)GMemory_pGlobalHeap->vtbl->Alloc_A(GMemory_pGlobalHeap, 0x40, 0);
         newList = p;
         if (p) {
             p->threadSet = 0;
-            GWaitable_ctor((void**)&p->waitable, 0);
+            GWaitable_ctor(&p->waitable, 0);
             p->waitable = DAT_141a3dc40;
             p->unk20 = DAT_141a3dc58;
             Struct_140e13d50_v5* mutexMemory = (Struct_140e13d50_v5*)GMemory_pGlobalHeap->vtbl->Alloc_A(GMemory_pGlobalHeap, 0x20, 0);
             if (mutexMemory) {
                 mutexMemory->unk10 = DAT_141a3dce0;
                 mutexMemory->isRecursive = 1;
-                mutexMemory->waitable = (char*)&p->waitable;
+                mutexMemory->waitable = &p->waitable;
                 mutexMemory->lockCount = 0;
                 if (mutexMemory->isRecursive)
                     mutexMemory->handle = CreateMutexW(nullptr, 0, nullptr);
@@ -105,5 +104,5 @@ extern "C" long long sub_140e13d50(Opaque_140e13d50_a1* thread /* src: GUESS (me
     if (!WaitForSingleObject((HANDLE)unk28->handle, 0xFFFFFFFF))
         ++unk28->lockCount;
     GHashSetBase_GThread_Set(object, object, &threadRef);
-    return GMutexImpl_Unlock(object->mutexMemory, (char*)&object->waitable);
+    return GMutexImpl_Unlock(object->mutexMemory, &object->waitable);
 }

@@ -2,6 +2,7 @@
 // Layout: types/LockpickingMenu.h
 // Part 2: methods whose helper headers / declarations cannot share a translation unit with LockpickingMenu.cpp.
 #include "types/BSResourceEntry.h"
+#include "types/BSRandom.h"
 #include "types/UI3DSceneManager.h"
 #include "types/MenuControls.h"
 #include "types/Struct_14094d980.h"
@@ -124,9 +125,6 @@ struct Opaque_14094dde0_model;
 
 // Opaque_14094f0c0_picks: an object the code only passes on; src: SHAPE (class not known)
 struct Opaque_14094f0c0_picks;
-
-// Opaque_14094f0c0_rng: an object the code only passes on; src: SHAPE (class not known)
-struct Opaque_14094f0c0_rng;
 
 namespace {
 // Struct_14094d980_event: a record only this function uses, as far as it is known; src: SHAPE (class not known)
@@ -473,8 +471,6 @@ struct Struct_14094e3d0_out {
 };
 static_assert(sizeof(Struct_14094e3d0_out) == 0x10, "Struct_14094e3d0_out layout");
 }
-namespace {
-}
 extern "C" __m128 DAT_141b5c730;
 struct TESObjectREFR;
 extern "C" ProcessLists* DAT_14219e570;
@@ -728,7 +724,7 @@ void LockpickingMenu::SendLockInfoToMenu() {
     resp.AddVal(RawGFxValue((double)skillVal));
 
     if (prog == total) {
-        resp.AddVal(RawGFxValue((const char*)emptyStr));
+        resp.AddVal(RawGFxValue(emptyStr));
     } else {
         resp.AddVal(RawGFxValue((double)(skillVal + 1.0f)));
     }
@@ -753,7 +749,7 @@ void LockpickingMenu::SendLockInfoToMenu() {
 long long LockpickingMenu::ResetLock() {
     SKD_FN(14094ef90);
     LockpickingMenu_fPickHealth_S = kFloat_100;
-    *((unsigned char*)&this->turningLock) = 0;
+    *(&this->turningLock) = 0;
     this->PlayPickIntroAnimation();
     LockpickingMenu_UpdateAnimations(this);
     this->RotateLockpickModel(this->pickAngle);
@@ -802,7 +798,7 @@ void LockpickingMenu::OnLockOpen() {
         if (lockItem) {
             chance = 0.0f;
             BGSEntryPoint_HandleEntryPoint(0x5A, g_pPlayer, LockpickingMenu_pLockTarget_S, &chance);
-            Opaque_14094f0c0_rng* rng = (Opaque_14094f0c0_rng*)GetSharedRandomGenerator();  // src: GUESS (low)
+            BSRandom* rng = (BSRandom*)GetSharedRandomGenerator();  // src: GUESS (low)
             unsigned roll = BSRandom_UnsignedInt((unsigned*)rng, 0xFFFFFFFFu);  // src: GUESS (medium)
             // Percent roll against the chance computed above.
             if (roll % 100u < (unsigned)chance) {
@@ -922,7 +918,7 @@ void LockpickingMenu::OnAnimationFinished(char* key /* src: GUESS (medium) */) {
         NiControllerSequence_Activate((char*)this->lockRotate, 0, 1, kFloat_1_copy10, 0.0f, 0, 0);
         int enabled = BSInputManager_QUsingGamepad(g_Main_ctor_ptr) != 0;  // src: GUESS (low)
         TutorialMenu_OpenTutorialMenu(enabled + 0xED);
-        *((char*)&this->tutorialMenuOpening) = 1;
+        *(&this->tutorialMenuOpening) = 1;
         // Slot at +0xA8: play the second cached sequence only.
     } else if (key == (char*)this->pickIntro) {
         NiControllerSequence_Activate((char*)this->pickDamage, 0, 1, kFloat_1_copy10, 0.0f, 0, 0);

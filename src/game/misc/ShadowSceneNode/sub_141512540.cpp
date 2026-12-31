@@ -13,6 +13,7 @@
 //     0x208), then each light in the set is cross-linked with geom (geom+0xd8/+0xf0/+0x108 arrays,
 //     light+0x180, the light's portal/room nodes at +0x138), and the shadow lights are added.
 #include "types/_nested.h"
+#include "types/NiAVObject.h"
 #include "types/BSMultiBoundNode.h"
 #include "types/BSPortalGraphEntry.h"
 #include "types/BSCullingProcess.h"
@@ -76,15 +77,6 @@ struct Struct_141512540_set {
     unsigned char _pad_131[0x7];
 };
 static_assert(sizeof(Struct_141512540_set) == 0x138, "Struct_141512540_set layout");
-}
-
-namespace {
-// Struct_141512540_l: the part of an object this function uses; src: SHAPE (a view, class not known)
-struct Struct_141512540_l {
-    unsigned char _pad_0[0x30];
-    void* parent;  // 30  src: GUESS (low)
-};
-static_assert(sizeof(Struct_141512540_l) == 0x38, "Struct_141512540_l layout");
 }
 
 namespace {
@@ -240,7 +232,7 @@ extern "C" void sub_141512540(char* scene, BSLight* geom, Struct_140222820* outL
         *(unsigned int*)&cam->world.translate.x = w->positionX;
         *(unsigned int*)&cam->world.translate.y = w->positionY;
         *(unsigned int*)&cam->world.translate.z = w->positionZ;
-        if (((void* (*)(void*))(*(const BSCullingProcess_vtbl**)((char*)list))->GetRTTI)((char*)list) == (void*)BSParabolicCullingProcess_ms_RTTI)
+        if (((void* (*)(void*))(*(const BSCullingProcess_vtbl**)(list))->GetRTTI)(list) == BSParabolicCullingProcess_ms_RTTI)
             sub_141586c90(list, (char*)cam, ((NiLight*)geom->light)->radius.x, 0);
         else
             list->camera = cam;
@@ -472,7 +464,7 @@ extern "C" void sub_141512540(char* scene, BSLight* geom, Struct_140222820* outL
         if (lights && BSPortalGraph_GetAlwaysRenderArrayCount(lights)) {
             unsigned i = 0;
             do {
-                Struct_141512540_l* l = (Struct_141512540_l*)BSPortalGraph_GetAlwaysRenderAt((char*)self_->portalGraph, i);
+                NiAVObject* l = (NiAVObject*)BSPortalGraph_GetAlwaysRenderAt((char*)self_->portalGraph, i);
                 if (l && !l->parent)
                     PushRef((char*)outLights, (char*)l);
                 ++i;

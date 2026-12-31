@@ -1,6 +1,7 @@
 // TESRegionObjectList: the methods of the class, one per function of the original (docs/code-layout.md).
 // Layout: types/TESRegionObjectList.h
 #include "polymorphic_object.h"
+#include "types/TESRegionObject.h"
 #include "types/TESRegionObjectList.h"
 #include "types/Struct_1402589f0.h"
 #include <windows.h>
@@ -15,8 +16,6 @@
 // Opaque_1402590e0_a3: an object the code only passes on; src: SHAPE (class not known)
 struct Opaque_1402590e0_a3;
 
-// Opaque_140258d90_item: an object the code only passes on; src: SHAPE (class not known)
-struct Opaque_140258d90_item;
 extern "C" void* ClearSinglyLinkedList_590e0(Struct_1402589f0* head, void* (*destroyFn)(void*, void*), Opaque_1402590e0_a3* ctx);
 extern "C" void operator_delete_sized(void* block, unsigned long long size);  // 1415a743c
 #include <stdint.h>
@@ -113,7 +112,7 @@ struct TESRegionObjectList_140259000 {
     uint32_t count;
 
     __forceinline ~TESRegionObjectList_140259000() noexcept {
-        vtbl = ((void**)vtbl_14180a4a8);
+        vtbl = vtbl_14180a4a8;
         for (RegionObj* cur = head.item; cur; cur = head.item) {
             ListNode* nextNode = head.next;
             if (nextNode) {
@@ -265,7 +264,7 @@ TESRegionObjectList* TESRegionObjectList::Copy(TESRegionObjectList* apCopyInto /
         }
     }
     for (; node; node = (Struct_140258d90_node*)node->next) {
-        Opaque_140258d90_item* item = (Opaque_140258d90_item*)node->regionObject;  // list entry payload (src: GUESS (medium))
+        TESRegionObject* item = (TESRegionObject*)node->regionObject;  // list entry payload (src: GUESS (medium))
         if (!item)
             break;
         if (result->ownsTESRegionObjectMemory) {
@@ -392,7 +391,7 @@ char TESRegionObjectList::RemoveObject(void (***item)(void*, int) /* src: GUESS 
     cur = head;
     if (!head)
         return 0;
-    while ((void*)cur->key != (void*)item) {
+    while (cur->key != item) {
         cur = cur->next;
         if (!cur)
             return 0;
@@ -401,7 +400,7 @@ char TESRegionObjectList::RemoveObject(void (***item)(void*, int) /* src: GUESS 
     if (first || head->key) {
         node = head;
         prev = head;
-        while ((void*)node->key != (void*)item) {
+        while (node->key != item) {
             prev = node;
             node = node->next;
             if (!node)

@@ -4,7 +4,7 @@
 #include "types/ahkpWorld.h"
 #include "types/hkpCdBodyPairCollector.h"
 #include "types/hkpAllCdPointCollector.h"
-#include "types/Struct_14105df40.h"
+#include "types/DecalCaster.h"
 #include "types/bhkWorld.h"
 #include "types/hkpWorld.h"
 #include "types/hkContainerHeapAllocator__Allocator.h"

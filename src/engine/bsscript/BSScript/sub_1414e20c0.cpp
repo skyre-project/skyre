@@ -2,6 +2,7 @@
 // sub_1414e20c0: Iterate 0x10-byte entries in type record and parent chain via sub_1414e23c0
 #include <stdint.h>
 #include "skd_ints.h"
+#include "types/BSScript__ObjectTypeInfo.h"
 #include "global_names.h"  // global names
 
 namespace {
@@ -13,33 +14,22 @@ static_assert(sizeof(Struct_1414e20c0_ctx) == 0x8, "Struct_1414e20c0_ctx layout"
 }
 
 namespace {
-// Struct_1414e20c0_self: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
+// BSScript__ObjectTypeInfo: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
 // field names: those of BSScript::ObjectTypeInfo at the same offsets
-struct Struct_1414e20c0_self {
-    unsigned char _pad_0[0x10];
-    void* parentTypeInfo;  // 10
-    unsigned char _pad_18[0x8];
-    unsigned int linkedValid;                 // 20
-    unsigned int initialValueCount;                 // 24
-    unsigned int emptyStateMemberFunctionCount;                 // 28
-    unsigned char _pad_2C[0x4];
-    void* data;  // 30
-};
-static_assert(sizeof(Struct_1414e20c0_self) == 0x38, "Struct_1414e20c0_self layout");
 }
 
 extern "C" unsigned int BSScript_ObjectTypeInfo_ForEachStateFunction_e23c0(void* self, const void* key, void* a3, unsigned int a4);  // 1414e23c0
-extern "C" unsigned int sub_1414e20c0(Struct_1414e20c0_self* self /* src: GUESS (medium) */, Struct_1414e20c0_ctx* ctx /* src: GUESS (medium) */, unsigned int pass /* src: GUESS (medium) */);
+extern "C" unsigned int sub_1414e20c0(BSScript__ObjectTypeInfo* self /* src: GUESS (medium) */, Struct_1414e20c0_ctx* ctx /* src: GUESS (medium) */, unsigned int pass /* src: GUESS (medium) */);
 extern "C" const char* DAT_1433d3b50;
 
 // locals: src: GUESS (confidence: medium) (named from their use)
-extern "C" unsigned int sub_1414e20c0(Struct_1414e20c0_self* self /* src: GUESS (medium) */, Struct_1414e20c0_ctx* ctx /* src: GUESS (medium) */, unsigned int pass /* src: GUESS (medium) */) {
+extern "C" unsigned int sub_1414e20c0(BSScript__ObjectTypeInfo* self /* src: GUESS (medium) */, Struct_1414e20c0_ctx* ctx /* src: GUESS (medium) */, unsigned int pass /* src: GUESS (medium) */) {
     if ((self->linkedValid & 3) != 3)
         return 1;
 
     // Walk the parent chain first on the initial pass.
     if (pass == 0) {
-        Struct_1414e20c0_self* parent = (Struct_1414e20c0_self*)self->parentTypeInfo;  // src: GUESS (high) [retyped parent -> Struct_1414e20c0_self: GUESS (confidence: low), read off the code]
+        BSScript__ObjectTypeInfo* parent = (BSScript__ObjectTypeInfo*)self->parentTypeInfo;  // src: GUESS (high) [retyped parent -> BSScript__ObjectTypeInfo: GUESS (confidence: low), read off the code]
         if (parent)
             sub_1414e20c0(parent, ctx, pass);
     }
@@ -63,7 +53,7 @@ extern "C" unsigned int sub_1414e20c0(Struct_1414e20c0_self* self /* src: GUESS 
 
     // Second pass continues up the parent chain while still successful.
     if (pass == 2) {
-        Struct_1414e20c0_self* parent = (Struct_1414e20c0_self*)self->parentTypeInfo;
+        BSScript__ObjectTypeInfo* parent = (BSScript__ObjectTypeInfo*)self->parentTypeInfo;
         if (parent && res == 1)
             return sub_1414e20c0(parent, ctx, pass);
     }

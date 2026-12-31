@@ -25,7 +25,7 @@
 #include "types/BSTriShape.h"
 #include "types/Struct_1415205c0.h"
 #include "types/BSSpinLockState.h"
-#include "types/Struct_141555820.h"
+#include "types/BSRenderPass.h"
 #include "global_names.h"  // global names
 #include "array_element.h"
 #include "types/BSFadeNode.h"
@@ -573,7 +573,7 @@ char BSShaderAccumulator::ProcessGeometry(BSGeometry* geometry /* src: GUESS (hi
     SKD_FN(14151e2f0);
     BSShaderAccumulator* accumulator /* src: GUESS (medium) */ = this;
     Struct_14151e2f0_skin* skin = (Struct_14151e2f0_skin*)geometry->skinInstance;  // src: GUESS (medium)
-    if (skin && (char*)((NiObject*)skin)->GetRTTI() == BSDismemberSkinInstance_ms_RTTI && !skin->visiblePartitions)
+    if (skin && ((NiObject*)skin)->GetRTTI() == BSDismemberSkinInstance_ms_RTTI && !skin->visiblePartitions)
         return 1;
     BSShaderProperty* shader = geometry->shaderProperty;  // src: GUESS (medium)
     if (!shader || (!geometry->rendererData && !geometry->skinInstance && !geometry->AsParticlesGeom() && geometry->type != 0xB)) {
@@ -748,7 +748,7 @@ char BSShaderAccumulator::RegisterObject_LocalMap(void* ref /* src: GUESS (low) 
         return 1;
     unsigned long long nodeFlags = nodeBytes->nodeFlags;  // src: GUESS (medium)
     Struct_14151e9c0_subject* subject = 0;  // src: GUESS (low)
-    if ((nodeFlags & 0x4000000000000ULL) == 0 && (((nodeFlags & 0x4000000) == 0 && (nodeFlags & 0x8000000) == 0) || ((char*)this)[0x12c] || (((char*)this)[0x12d] && (nodeFlags & 0x100000000ULL) != 0 && (nodeFlags & 0x40000) != 0 && (subject = refBytes->alphaProperty) != 0 && (subject->flags & 1) != 0)) && (!((char*)this)[0x128] || (char*)(*(void* (**)(void*))(*(char**)node + 0x10))(node) != g_SetShaderPropertyValueRecursive_data)) {
+    if ((nodeFlags & 0x4000000000000ULL) == 0 && (((nodeFlags & 0x4000000) == 0 && (nodeFlags & 0x8000000) == 0) || ((char*)this)[0x12c] || (((char*)this)[0x12d] && (nodeFlags & 0x100000000ULL) != 0 && (nodeFlags & 0x40000) != 0 && (subject = refBytes->alphaProperty) != 0 && (subject->flags & 1) != 0)) && (!((char*)this)[0x128] || (*(void* (**)(void*))(*(char**)node + 0x10))(node) != g_SetShaderPropertyValueRecursive_data)) {
         char savedFlag = 0;  // src: GUESS (low)
         BSMultiIndexTriShape* childObj = ((BSGeometry*)ref)->AsMultiIndexTriShape();  // src: GUESS (low)
         if (childObj) {
@@ -792,7 +792,7 @@ char BSShaderAccumulator::FinishAccumulatingAppendWaterFogPasses_1eba0(void* unu
     Struct_14151eba0_nodeList* nodeList;  // src: GUESS (medium)
     Struct_14151eba0_node* node;  // src: GUESS (medium)
     // Early out unless the flag at +0x129 is set.
-    if (!*((char*)&this->unk129))
+    if (!*(&this->unk129))
         return 1;
     nodeList = (Struct_14151eba0_nodeList*)(*(void* (**)(void*))(*(char**)source + 0x1c0))(source);
     if (!nodeList)
@@ -811,7 +811,7 @@ char BSShaderAccumulator::FinishAccumulatingAppendPasses_1ec10(BSGeometry* geome
     NiAlphaProperty* alphaProp;  // src: GUESS (low)
     Struct_14151ec10_renderPasses* renderPasses;  // src: GUESS (medium)
     Struct_14151ec10_node* node;  // src: GUESS (medium)
-    if (((propFlags & 0x4000000ULL) <= 0 && (propFlags & 0x8000000ULL) <= 0) || *((char*)&this->drawDecals) || (*((char*)&this->drawBlendedDecals) && (propFlags & 0x100000000ULL) > 0 && (propFlags & 0x40000ULL) > 0 && (alphaProp = geometry->alphaProperty) != 0 && (*(unsigned char*)&alphaProp->alphaFlags & 1) != 0)) {
+    if (((propFlags & 0x4000000ULL) <= 0 && (propFlags & 0x8000000ULL) <= 0) || *(&this->drawDecals) || (*(&this->drawBlendedDecals) && (propFlags & 0x100000000ULL) > 0 && (propFlags & 0x40000ULL) > 0 && (alphaProp = geometry->alphaProperty) != 0 && (*(unsigned char*)&alphaProp->alphaFlags & 1) != 0)) {
         renderPasses = (Struct_14151ec10_renderPasses*)shaderProp->GetRenderPasses_ShadowMapOrMask(geometry, this->renderMode, this);
         shaderProp->lastAccumulatedFrameCount = g_BSGraphics_Renderer_End_count;
         if (renderPasses) {
@@ -1012,7 +1012,7 @@ __int64 BSShaderAccumulator::FinishAccumulating_Standard_PostResolveDepth(Struct
     DWORD threadId;  // src: GUESS (high) current thread id used as lock owner
     unsigned int spinCount;  // src: GUESS (medium) spin iterations before giving up on the lock
     DWORD sleepMs;  // src: GUESS (low) backoff delay for Sleep
-    Struct_141555820* renderPass;  // src: GUESS (medium) pass created by sub_141555820 and cleared after use
+    BSRenderPass* renderPass;  // src: GUESS (medium) pass created by sub_141555820 and cleared after use
     __int64 nextCount;  // src: GUESS (medium) pending count re-read after a pop
     Struct_1415215b0_next* freeNode;  // src: GUESS (medium) free-list node being released
     Struct_1415215b0_next* next;  // src: GUESS (medium) next node in the free list
@@ -1029,17 +1029,17 @@ __int64 BSShaderAccumulator::FinishAccumulating_Standard_PostResolveDepth(Struct
             threadId = GetCurrentThreadId();
             _mm_lfence();
             if ((DWORD)lock->owningThread == threadId) {
-                _InterlockedIncrement((volatile long*)&lock->lockCount);
+                _InterlockedIncrement(&lock->lockCount);
             } else {
                 spinCount = 0;
-                if (_InterlockedCompareExchange((volatile long*)&lock->lockCount, 1, 0)) {
+                if (_InterlockedCompareExchange(&lock->lockCount, 1, 0)) {
                     _mm_pause();
-                    if (_InterlockedCompareExchange((volatile long*)&lock->lockCount, 1, 0)) {
+                    if (_InterlockedCompareExchange(&lock->lockCount, 1, 0)) {
                     LABEL_7:
                         ++spinCount;
                         for (sleepMs = 0;; sleepMs = 1) {
                             Sleep(sleepMs);
-                            if (!_InterlockedCompareExchange((volatile long*)&lock->lockCount, 1, 0))
+                            if (!_InterlockedCompareExchange(&lock->lockCount, 1, 0))
                                 break;
                             if (spinCount < 0x2710)
                                 goto LABEL_7;
@@ -1050,9 +1050,9 @@ __int64 BSShaderAccumulator::FinishAccumulating_Standard_PostResolveDepth(Struct
                 lock->owningThread = threadId;
                 _mm_sfence();
             }
-            renderPass = (Struct_141555820*)BSShader_MakeRenderPass(0, item, node, 0x5C006075, 0, 0);
-            BSBatchRenderer_RenderPassImmediately((BSRenderPass*)renderPass, renderPass->unk18, 1, 0);
-            BSRenderPass_ClearRenderPass((BSRenderPass*)renderPass);
+            renderPass = (BSRenderPass*)BSShader_MakeRenderPass(0, item, node, 0x5C006075, 0, 0);
+            BSBatchRenderer_RenderPassImmediately(renderPass, renderPass->passEnum, 1, 0);
+            BSRenderPass_ClearRenderPass(renderPass);
             nextCount = self->remainingCount;
             if ((int)nextCount) {
                 self->remainingCount = (int)nextCount - 1;
@@ -1065,9 +1065,9 @@ __int64 BSShaderAccumulator::FinishAccumulating_Standard_PostResolveDepth(Struct
                 if ((long)lock->lockCount == 1) {
                     lock->owningThread = 0;
                     _mm_mfence();
-                    _InterlockedCompareExchange((volatile long*)&lock->lockCount, 0, 1);
+                    _InterlockedCompareExchange(&lock->lockCount, 0, 1);
                 } else {
-                    _InterlockedDecrement((volatile long*)&lock->lockCount);
+                    _InterlockedDecrement(&lock->lockCount);
                 }
             }
         }
@@ -1137,7 +1137,7 @@ char BSShaderAccumulator::ProcessEntryList(void* arg2__p, char* target /* src: G
             if (entry->accumulationHint == 7) {
                 mode = 1;
             LABEL_8:
-                BSBatchRenderer_RegisterPassGeometryGroup((BSBatchRenderer*)self->batchRenderer, entry, mode, 0);
+                BSBatchRenderer_RegisterPassGeometryGroup(self->batchRenderer, entry, mode, 0);
             }
         }
         entry = (Struct_14151ed40_entry*)entry->next;

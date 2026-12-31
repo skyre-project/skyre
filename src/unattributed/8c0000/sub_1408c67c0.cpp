@@ -1,6 +1,7 @@
 // name: ProcessPeriodicDispatch  // src: GUESS (confidence: low) (float timer gate resets to 0.25s; resolves a handle via BSPointerHandle::get, then dispatches)
 // sub_1408c67c0: periodic timer check and dispatch via TLS context +0x6a0
 #include "types/NiRefObject.h"
+#include "types/CombatGroup.h"
 #include "types/Struct_1408c78c0.h"
 #include <stdint.h>
 #include <intrin.h>
@@ -22,9 +23,6 @@ static_assert(sizeof(Struct_1408c67c0_unk158) == 0x28, "Struct_1408c67c0_unk158 
 namespace {
 struct Struct_1408c67c0_ctx;
 }
-
-// Opaque_1408c67c0_disp: an object the code only passes on; src: SHAPE (class not known)
-struct Opaque_1408c67c0_disp;
 
 namespace {
 // Struct_1408c67c0_ctx: a record only this function uses, as far as it is known; src: SHAPE (class not known)
@@ -131,7 +129,7 @@ extern "C" unsigned int sub_1408c67c0(Struct_1408c67c0_timerState* timerState /*
         }
         (void)resolved;
 
-        Opaque_1408c67c0_disp* disp = (Opaque_1408c67c0_disp*)*(char**)ctx->combatController->unk20;  // src: GUESS (low) dispatcher
+        CombatGroup* disp = (CombatGroup*)*(char**)ctx->combatController->unk20;  // src: GUESS (low) dispatcher
         res = (CombatGroup_FindSearchLocation(disp, (Actor*)target, *(int*)((float*)timerState + 2), lastTime) == nullptr);
         timerState->lastTime = AITimer_fTimer;
         timerState->interval = 0.25f;

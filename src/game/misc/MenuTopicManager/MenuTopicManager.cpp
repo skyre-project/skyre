@@ -163,15 +163,6 @@ static_assert(sizeof(Struct_1405f1110_validRef) == 0x100, "Struct_1405f1110_vali
 }
 
 namespace {
-// Struct_1405f1560_key: the part of an object this function uses; src: SHAPE (a view, class not known)
-struct Struct_1405f1560_key {
-    unsigned char _pad_0[0x1A];
-    char formType;  // 1A  src: GUESS (medium)
-};
-static_assert(sizeof(Struct_1405f1560_key) == 0x1B, "Struct_1405f1560_key layout");
-}
-
-namespace {
 // Struct_1405ee360_self: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_1405ee360_self {
     void* vtbl;  // 00  src: GUESS (medium)
@@ -369,7 +360,7 @@ struct HandleRef {
     ~HandleRef() {
         if (p) {
             char* r = p + 0x20;
-            if (((unsigned)_InterlockedDecrement((volatile long*)&((NiRefObject*)r)->_refCount) & 0x3ff) == 0)
+            if (((unsigned)_InterlockedDecrement(&((NiRefObject*)r)->_refCount) & 0x3ff) == 0)
                 ((NiRefObject*)r)->DeleteThis();
         }
     }
@@ -618,7 +609,7 @@ struct Ref {
     ~Ref() {
         if (p) {
             char* s = (char*)&((Struct_RefGuard_1405f0820_p*)p)->unk20[0];
-            if (((_InterlockedExchangeAdd((volatile long*)&((NiRefObject*)s)->_refCount, -1) - 1) & 0x3FF) == 0)
+            if (((_InterlockedExchangeAdd(&((NiRefObject*)s)->_refCount, -1) - 1) & 0x3FF) == 0)
                 ((NiRefObject*)s)->DeleteThis();
         }
     }
@@ -702,7 +693,7 @@ struct RefGuard_1405ee6d0 {
     __forceinline RefGuard_1405ee6d0(char* q) : p(q) {}
     __forceinline ~RefGuard_1405ee6d0() {
         if (p) {
-            if (((_InterlockedExchangeAdd((volatile long*)&((TESObjectREFR*)p)->_refCount, -1) - 1) & 0x3FF) == 0)
+            if (((_InterlockedExchangeAdd(&((TESObjectREFR*)p)->_refCount, -1) - 1) & 0x3FF) == 0)
                 ((NiRefObject*)(p + 0x20))->DeleteThis();
         }
     }
@@ -725,7 +716,7 @@ struct Rel {
     __forceinline ~Rel() {
         if (p) {
             const NiRefObject_vtbl* vt = *(const NiRefObject_vtbl**)&static_cast<BSHandleRefObject&>(*(TESObjectREFR*)p);  // src: GUESS (low) vtable of the held object
-            if (((_InterlockedExchangeAdd((volatile long*)&((TESObjectREFR*)p)->_refCount, -1) - 1) & 0x3ff) == 0)
+            if (((_InterlockedExchangeAdd(&((TESObjectREFR*)p)->_refCount, -1) - 1) & 0x3ff) == 0)
                 ((void (*)(void*))vt->DeleteThis)(&static_cast<BSHandleRefObject&>(*(TESObjectREFR*)p));  // class: GUESS (confidence: medium) (read, not recorded)
         }
     }
@@ -764,7 +755,7 @@ struct RefPtr {
     __forceinline ~RefPtr() {
         if (p) {
             char* rc = p + 0x20;
-            if (((_InterlockedExchangeAdd((volatile long*)&((NiRefObject*)rc)->_refCount, -1) - 1) & 0x3FF) == 0) {
+            if (((_InterlockedExchangeAdd(&((NiRefObject*)rc)->_refCount, -1) - 1) & 0x3FF) == 0) {
                 ((NiRefObject*)rc)->DeleteThis();
             }
         }
@@ -915,7 +906,7 @@ MenuTopicManager* MenuTopicManager::ctor() {
 long long MenuTopicManager::ProcessEvent(MenuOpenCloseEvent* request /* src: GUESS (low) */) {
     SKD_FN(1405ee850);
     try {
-        if (*(char**)request == g_pInterfaceStrings->dialogueMenu.data && !*((char*)&request->opening)) {
+        if (*(char**)request == g_pInterfaceStrings->dialogueMenu.data && !*(&request->opening)) {
             Struct_1405ee850_outObj* outObj = 0;  // src: GUESS (medium) out param of lookup
             // resolve the speaker handle at +0x68 (BSPointerHandle::GetAndInvalidate)
             BSPointerHandleManagerInterface_GetSmartPointer(&this->speaker, (Struct_14017be10*)&outObj);
@@ -1061,7 +1052,7 @@ void MenuTopicManager::UpdateDialogueQueue(bool skipSort /* src: GUESS (low) */,
     char* actorRef = actor.p;  // src: GUESS (medium)
     if (actorRef) {
         this->isGreetingPlayer = false;
-        Visitor vis(actorRef, skipSort, (void*)context);  // src: GUESS (medium)
+        Visitor vis(actorRef, skipSort, context);  // src: GUESS (medium)
         {
             SpinLock lock(&(g_MenuTopicManager_data));
             sub_1405f18b0(&this->blockingBranches, &vis);
@@ -1081,7 +1072,7 @@ void MenuTopicManager::UpdateDialogueQueue(bool skipSort /* src: GUESS (low) */,
                 count = nextCount;
             } while (cur);
             if (count > 1) {
-                BSSimpleList_Sort(head, (void*)&MenuTopicManager_SortDialogueByPriority);
+                BSSimpleList_Sort(head, &MenuTopicManager_SortDialogueByPriority);
             }
         }
         actorRef = actor.p;
@@ -1158,8 +1149,8 @@ long long MenuTopicManager::PopDialogueList() {
 // sub_1405efdf0: conditional pop/tail-call on object at +0x38/+0x70, else release via sub_1403f2bb0.
 long long MenuTopicManager::AdvanceCurrentResponse(char flag /* src: GUESS (low) */, long long arg3 /* src: GUESS (low) */, long long arg4 /* src: GUESS (low) */) {
     SKD_FN(1405efdf0);
-    DialogueSpeakerRecord* child = (DialogueSpeakerRecord*)(long long*)this->lastSelectedDialogue;  // src: GUESS (medium)
-    DialogueResponseNode* parent = (DialogueResponseNode*)(long long*)this->selectedResponseNode;  // src: GUESS (medium)
+    DialogueSpeakerRecord* child = this->lastSelectedDialogue;  // src: GUESS (medium)
+    DialogueResponseNode* parent = this->selectedResponseNode;  // src: GUESS (medium)
     if (parent)
         parent = parent->parent;
     if (!flag) {
@@ -1351,7 +1342,7 @@ long long MenuTopicManager::LoadNextTopicList() {
     Struct_1405f04b0_ret* ret;  // src: GUESS (medium)
     ((void (*)(MenuTopicManager* self, long long* l, bool flag))::sub_1405eec80)(this, (long long*)this->dialogueList, true);
     Struct_1405f04b0_refObj* refObj = refHandle;  // src: GUESS (medium)
-    if (*((char*)&this->isGreetingPlayer) && refObj)
+    if (*(&this->isGreetingPlayer) && refObj)
         ret = (Struct_1405f04b0_ret*)((TESObjectREFR*)refObj)->SetExclusiveBranch(nullptr);
     if (cur) {
         g_MenuTopicManager_flag = 1;
@@ -1520,7 +1511,7 @@ long long MenuTopicManager::SetTargetFromHandle(TESTopic* other /* src: GUESS (l
 // non-zero a4 / table flag asks for it. Duplicates are rejected. Returns the object or 0.
 void* MenuTopicManager::CreateMenuTopic(TESTopic* topic /* src: GUESS (medium) */, Opaque_1405f1560_extra* extra /* src: GUESS (low) */, char tailFlag /* src: GUESS (low) */) {
     SKD_FN(1405f1560);
-    Struct_1405f1560_key* key = 0;  // src: GUESS (low) -- out value of sub_14017ebe0 on this+0x68
+    Actor* key = 0;  // src: GUESS (low) -- out value of sub_14017ebe0 on this+0x68
     BSPointerHandleManagerInterface_GetSmartPointer(&this->speaker, (Struct_14017be10*)&key);
     BGSDialogueBranch* branch = topic->ownerBranch;  // src: GUESS (medium) -- owner branch of topic
     Ref ref(((long long)key));
@@ -1877,7 +1868,7 @@ void MenuTopicManager::UpdateSpeaker() {
 // sub_1405f0ad0 -- MenuTopicManager dialogue end / walkaway handler for the current speaker.
 void MenuTopicManager::SpeakerShutMenu(TESForm* target, bool closeMenu) {
     SKD_FN(1405f0ad0);
-    RefPtr sp((unsigned*)&this->speaker);
+    RefPtr sp(&this->speaker);
     TESObjectREFR* s = (TESObjectREFR*)sp.p;
     if (!s) return;
     ((TESObjectREFR*)s)->SetDialogueWithPlayer(false, false, nullptr);
@@ -2054,15 +2045,15 @@ bool MenuTopicManager::IsTargetReferenced(TESQuest* target) {
     SKD_FN(1405f1250);
     Owner* self = (Owner*)this;
     SlotWrapper* primarySlot = self->slot30;
-    bool notFound = (!primarySlot || !primarySlot->sub || primarySlot->sub->target != (void*)target);
+    bool notFound = (!primarySlot || !primarySlot->sub || primarySlot->sub->target != target);
 
     SlotWrapper* secondarySlot = self->slot70;
     SlotSub* sub70 = secondarySlot ? secondarySlot->sub : nullptr;
-    notFound = notFound && (!sub70 || sub70->target != (void*)target);
+    notFound = notFound && (!sub70 || sub70->target != target);
 
     SlotWrapper* tertiarySlot = self->slot78;
     SlotSub* sub78 = tertiarySlot ? tertiarySlot->sub : nullptr;
-    if (notFound && (!sub78 || sub78->target != (void*)target)) {
+    if (notFound && (!sub78 || sub78->target != target)) {
         OuterNode* outer = &self->outerList;
         notFound = true;
         if (outer) {
@@ -2082,7 +2073,7 @@ bool MenuTopicManager::IsTargetReferenced(TESQuest* target) {
                             break;
                         InnerItem* item = inner->item;
                         inner = nextInner;
-                        notFound = (item->target != (void*)target);
+                        notFound = (item->target != target);
                     } while (inner);
                 }
                 outer = nextOuter;

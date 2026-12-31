@@ -90,8 +90,6 @@ struct Entry16 {
 
 }
 struct TESObjectCELL;
-// Opaque_140290cd0_emitCtx: an object the code only passes on; src: SHAPE (class not known)
-struct Opaque_140290cd0_emitCtx;
 // One 0x20-byte stack object (retail rsp+0x28): scrap-array {heap@0, data@8, cap@0x10, size@0x18}.
 // sub_1402f59b0 fills data and writes the element count at +0x18; sub_140ce0970 inits that count field.
 struct ScrapArray {
@@ -209,7 +207,7 @@ void BGSLargeRefData::AddOverlapData(unsigned int formId /* src: GUESS (high) */
     SKD_FN(1402908b0);
     Struct_1402908b0_largeRefs* self = (Struct_1402908b0_largeRefs*)this;
     game::AllocationTag tag(kAllocationTag);  // src: GUESS (high)
-    auto* const lists = (clib::BSTScatterTableBody*)&self->cellFormIDMap.pad08;  // src: GUESS (high)
+    auto* const lists = &self->cellFormIDMap.pad08;  // src: GUESS (high)
 
     const scatter::NumberEntry<unsigned int*>* entry = scatter::FindNumber<unsigned int*>(self->cellFormIDMap, cell);  // src: GUESS (high)
     unsigned int* const oldList = entry ? entry->value : nullptr;  // src: GUESS (high)
@@ -309,7 +307,7 @@ void BGSLargeRefData::ClearAllOverlapData() {
 // Walks a2's scrap-array of records, resolving each via 1402bc660 and emitting per-entry 1402908b0 calls under TLS tag 0x6b.
 void BGSLargeRefData::AddOverlapDataForRef(TESObjectREFR* ref /* src: GUESS (medium) */) {
     SKD_FN(140290cd0);
-    Opaque_140290cd0_emitCtx* emitCtx /* src: GUESS (low) */ = (Opaque_140290cd0_emitCtx*)this;
+    BGSLargeRefData* emitCtx /* src: GUESS (low) */ = this;
     TagScope_140290cd0 tag;
     int packedHi;  // src: GUESS (medium) sub_1402bc660 writes full dwords into both out slots
     int packedLo;  // src: GUESS (medium) second out slot of sub_1402bc660
@@ -387,7 +385,7 @@ void BGSLargeRefData::DecrementQueuedRefTimer(TESObjectREFR* refr /* src: GUESS 
             if (buckets) {
                 Struct_140290f90_entry* entry = &buckets[(unsigned long long)(hash & (((Struct_140290f90_self*)this)->capacity - 1))];  // src: GUESS (high)
                 bool done = entry->next == nullptr;  // src: GUESS (medium)
-                for (; !done; done = (char*)entry == (char*)((Struct_140290f90_self*)this)->sentinel) {
+                for (; !done; done = entry == ((Struct_140290f90_self*)this)->sentinel) {
                     if (entry->key == key) {
                         unsigned long long val = *(unsigned long long*)((Struct_140290f90_entry_2*)entry)->timerValue;  // src: GUESS (medium)
                         unsigned timer = val >> 32;  // src: GUESS (high)

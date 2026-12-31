@@ -1,6 +1,8 @@
 // name: GFxASCharacter::GetStandardMember  // src: SCALEFORM_SDK (the callees / constants / strings it shares with a function of a neighbour's object 0.347, 11 matched callees agree; declared bool GFxASCharacter::GetStandardMember(GFxASCharacter::StandardMember,GASValue *,bool)const)
 // sub_140d346e0: GFx display object GetStandardMember property query switch
 #include "types/GString__DataDesc.h"
+#include "types/GASObject.h"
+#include "types/GASEnvironment.h"
 #include "types/GVClass_141a2c670.h"
 #include "types/GMemoryHeap.h"
 #include "types/Struct_140d346e0.h"
@@ -56,15 +58,6 @@ static_assert(sizeof(Struct_140d346e0_cur) == 0xD8, "Struct_140d346e0_cur layout
 }
 
 namespace {
-// Struct_140d346e0_d8: the part of an object this function uses; src: SHAPE (a view, class not known)
-struct Struct_140d346e0_d8 {
-    unsigned char _pad_0[0xF0];
-    long long globalContext;  // F0  src: GUESS (medium)
-};
-static_assert(sizeof(Struct_140d346e0_d8) == 0xF8, "Struct_140d346e0_d8 layout");
-}
-
-namespace {
 // Struct_140d346e0_unkF0: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_140d346e0_unkF0 {
     unsigned char _pad_0[0x4F8];
@@ -110,15 +103,6 @@ struct Struct_140d346e0_cd8 {
     Struct_140d346e0_v37* pathHandle;  // F0  src: GUESS (low)
 };
 static_assert(sizeof(Struct_140d346e0_cd8) == 0xF8, "Struct_140d346e0_cd8 layout");
-}
-
-namespace {
-// Struct_140d346e0_item: a record only this function uses, as far as it is known; src: SHAPE (class not known)
-struct Struct_140d346e0_item {
-    unsigned char _pad_0[0x10];
-    int refCount;  // 10  src: GUESS (medium)
-};
-static_assert(sizeof(Struct_140d346e0_item) == 0x14, "Struct_140d346e0_item layout");
 }
 
 namespace {
@@ -355,8 +339,8 @@ extern "C" bool sub_140d346e0(GFxASCharacter* self /* src: GUESS (medium) */, in
             if (!nameHandle) {
                 nameHandle = (Struct_140d346e0_v25*)GFxASCharacter_CreateCharacterHandle((GFxASCharacter*)cur);
                 if (!nameHandle) {
-                    Struct_140d346e0_d8* d8 = (Struct_140d346e0_d8*)(*(char* (**)(char*))(*(char**)cur + 0xD8))((char*)cur);
-                    nameHandle = (Struct_140d346e0_v25*)d8->globalContext;
+                    GASEnvironment* d8 = (GASEnvironment*)(*(char* (**)(char*))(*(char**)cur + 0xD8))((char*)cur);
+                    nameHandle = (Struct_140d346e0_v25*)d8->StringContext_pContext;
                 }
             }
             GStringBuffer_Insert(sb, *(char**)nameHandle->name, 0, -1);
@@ -367,8 +351,8 @@ extern "C" bool sub_140d346e0(GFxASCharacter* self /* src: GUESS (medium) */, in
         }
         const char* str = sb[0] ? (const char*)sb[0] : "";
         unsigned long long len = sb[1];
-        Struct_140d346e0_d8* d8 = (Struct_140d346e0_d8*)((char* (*)(GFxASCharacter*))(*(const GFxASCharacter_vtbl**)self)->vf1B)(self);
-        long long mgr = ((Struct_140d346e0_unkF0_2*)d8->globalContext)->stringManager;
+        GASEnvironment* d8 = (GASEnvironment*)((char* (*)(GFxASCharacter*))(*(const GFxASCharacter_vtbl**)self)->vf1B)(self);
+        long long mgr = ((Struct_140d346e0_unkF0_2*)d8->StringContext_pContext)->stringManager;
         Obj* node = (Obj*)GASStringManager_CreateStringNode_0a130(mgr, const_cast<char*>(str), len);
         AssignStringNode(outValue, node);
         if (stop)
@@ -381,8 +365,8 @@ extern "C" bool sub_140d346e0(GFxASCharacter* self /* src: GUESS (medium) */, in
         if (!handleRef) {
             handleRef = GFxASCharacter_CreateCharacterHandle(self);
             if (!handleRef) {
-                Struct_140d346e0_d8* d8 = (Struct_140d346e0_d8*)((char* (*)(GFxASCharacter*))(*(const GFxASCharacter_vtbl**)self)->vf1B)(self);
-                handleRef = d8->globalContext;
+                GASEnvironment* d8 = (GASEnvironment*)((char* (*)(GFxASCharacter*))(*(const GFxASCharacter_vtbl**)self)->vf1B)(self);
+                handleRef = (long long)d8->StringContext_pContext;
             }
         }
         GASValue_SetString(outValue, (long long*)&((GFxCharacterHandle*)handleRef)->Name);
@@ -443,9 +427,9 @@ extern "C" bool sub_140d346e0(GFxASCharacter* self /* src: GUESS (medium) */, in
         unsigned long long strObj = 0;
         GString_ctor_fc9d0(&strObj);
         sub_140d1f2f0(dst, (char*)len, (char*)&strObj);
-        Struct_140d346e0_d8* d8 = (Struct_140d346e0_d8*)((char* (*)(GFxASCharacter*))(*(const GFxASCharacter_vtbl**)self)->vf1B)(self);
+        GASEnvironment* d8 = (GASEnvironment*)((char* (*)(GFxASCharacter*))(*(const GFxASCharacter_vtbl**)self)->vf1B)(self);
         unsigned long long sptr = strObj & ~3ull;
-        long long mgr = ((Struct_140d346e0_unkF0_2*)d8->globalContext)->stringManager;
+        long long mgr = ((Struct_140d346e0_unkF0_2*)d8->StringContext_pContext)->stringManager;
         Obj* node = (Obj*)GASStringManager_CreateStringNode_0a130(mgr, (char*)&((GString__DataDesc*)sptr)->Data[0], *(unsigned long long*)sptr & 0x7FFFFFFFFFFFFFFFull);
         AssignStringNode(outValue, node);
         unsigned long long sptr2 = strObj & ~3ull;
@@ -480,9 +464,9 @@ extern "C" bool sub_140d346e0(GFxASCharacter* self /* src: GUESS (medium) */, in
         return true;
     }
     case 19: {
-        Struct_140d346e0_d8* d8 = (Struct_140d346e0_d8*)((char* (*)(GFxASCharacter*))(*(const GFxASCharacter_vtbl**)self)->vf1B)(self);
+        GASEnvironment* d8 = (GASEnvironment*)((char* (*)(GFxASCharacter*))(*(const GFxASCharacter_vtbl**)self)->vf1B)(self);
         const char* s = "HIGH";
-        long long mgr = ((Struct_140d346e0_unkF0_2*)d8->globalContext)->stringManager;
+        long long mgr = ((Struct_140d346e0_unkF0_2*)d8->StringContext_pContext)->stringManager;
         Obj* node = GASStringManager_CreateStringNode_09c80(mgr, s);
         AssignStringNode(outValue, node);
         return true;
@@ -526,15 +510,15 @@ extern "C" bool sub_140d346e0(GFxASCharacter* self /* src: GUESS (medium) */, in
     case 23: {
         int idx = ((int (*)(GFxASCharacter*))(*(const GFxASCharacter_vtbl**)self)->vf5)(self);
         const char* s = DAT_1420cd7f0[idx];
-        Struct_140d346e0_d8* d8 = (Struct_140d346e0_d8*)((char* (*)(GFxASCharacter*))(*(const GFxASCharacter_vtbl**)self)->vf1B)(self);
-        long long mgr = ((Struct_140d346e0_unkF0_2*)d8->globalContext)->stringManager;
+        GASEnvironment* d8 = (GASEnvironment*)((char* (*)(GFxASCharacter*))(*(const GFxASCharacter_vtbl**)self)->vf1B)(self);
+        long long mgr = ((Struct_140d346e0_unkF0_2*)d8->StringContext_pContext)->stringManager;
         Obj* node = GASStringManager_CreateStringNode_09c80(mgr, s);
         AssignStringNode(outValue, node);
         return true;
     }
     case 25: {
-        Struct_140d346e0_d8* d8 = (Struct_140d346e0_d8*)((char* (*)(GFxASCharacter*))(*(const GFxASCharacter_vtbl**)self)->vf1B)(self);
-        void* heap = ((Struct_140d346e0_unkF0_2*)d8->globalContext)->heap;
+        GASEnvironment* d8 = (GASEnvironment*)((char* (*)(GFxASCharacter*))(*(const GFxASCharacter_vtbl**)self)->vf1B)(self);
+        void* heap = ((Struct_140d346e0_unkF0_2*)d8->StringContext_pContext)->heap;
         char* mem = (*(char* (**)(void*, unsigned long long, unsigned long long))(*(char**)heap + 0x50))(heap, 0x98, 0);
         GVClass_141a2c670* arrObj = (GVClass_141a2c670*)(mem ? (char*)GASArrayObject_ctor_6aaf0(mem, (char*)d8) : nullptr);
         Struct_140d346e0* filt = (Struct_140d346e0*)self->pFilters;
@@ -543,15 +527,15 @@ extern "C" bool sub_140d346e0(GFxASCharacter* self /* src: GUESS (medium) */, in
             if (filt->unk19)
                 --count;
             for (unsigned int i = 0; i < count; ++i) {
-                Struct_140d346e0_item* item = (Struct_140d346e0_item*)GASBitmapFilterObject_CreateFromDesc((char*)d8, (char*)((Struct_140d346e0_unk00_el*)filt->unk00)[(unsigned long long)i].unk00);
+                GASObject* item = (GASObject*)GASBitmapFilterObject_CreateFromDesc((char*)d8, (char*)((Struct_140d346e0_unk00_el*)filt->unk00)[(unsigned long long)i].unk00);
                 if (item) {
                     unsigned char valTmp[40];
                     GASValue_ctor_0bb00(valTmp, (char*)item);
                     GASArrayObject_PushBack_6cd40((char*)arrObj, (char*)valTmp);
                     GASValue_dtor((char*)valTmp);
-                    int rc = item->refCount;
+                    int rc = item->RefCount;
                     if (rc & 0x3FFFFFF) {
-                        item->refCount = rc - 1;
+                        item->RefCount = rc - 1;
                         GRefCountBaseGC_323_ReleaseInternal((char*)item);
                     }
                 }

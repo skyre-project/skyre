@@ -1,6 +1,7 @@
 // name: GFxButtonCharacter::RecreateCharacters  // src: SCALEFORM_SDK (between matched neighbours of the same object 0.635, 10 matched callees agree; declared void GFxButtonCharacter::RecreateCharacters(void))
 // sub_140dda760: Scaleform GFx display list / timeline frame object instantiation and update
 #include "types/Struct_140dda760.h"
+#include "types/GFxMovieRoot.h"
 #include "types/GASObjectInterface.h"
 #include "types/GFxCharacter.h"
 #include "types/GFxCharacterDef.h"
@@ -64,15 +65,6 @@ struct Struct_140dda760_v53_p1 {
     int refCount;  // 10  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_140dda760_v53_p1) == 0x14, "Struct_140dda760_v53_p1 layout");
-}
-
-namespace {
-// Struct_140dda760_ctx: a record only this function uses, as far as it is known; src: SHAPE (class not known)
-struct Struct_140dda760_ctx {
-    unsigned char _pad_0[0x2510];
-    unsigned char actionQueue[0x8];  // 2510  src: SHAPE (embedded object: address only); name src: GUESS (medium)
-};
-static_assert(sizeof(Struct_140dda760_ctx) == 0x2518, "Struct_140dda760_ctx layout");
 }
 
 namespace {
@@ -249,8 +241,8 @@ extern "C" Struct_140dda760* sub_140dda760(GFxButtonCharacter* buttonHost /* src
                     obj->unk64 = entry2->d24;
                     obj->unk68 = entry2->d28;
                     obj->unk6C = entry2->d2c;
-                    *reinterpret_cast<__m128i*>((char*)&obj->unk38) = _mm_loadu_si128(&entry2->m30);
-                    *reinterpret_cast<__m128i*>((char*)&obj->unk48) = _mm_loadu_si128(&entry2->m40);
+                    *reinterpret_cast<__m128i*>(&obj->unk38) = _mm_loadu_si128(&entry2->m30);
+                    *reinterpret_cast<__m128i*>(&obj->unk48) = _mm_loadu_si128(&entry2->m40);
 
                     ((void (*)(char*))((const GFxCharacter_vtbl*)obj->unk00)->Unk_01)((char*)obj);  // class: GUESS (confidence: low) (read, not recorded)
                     ((void (*)(char*, uint32_t))((const GFxCharacter_vtbl*)obj->unk00)->Unk_09)(  // class: GUESS (confidence: low) (read, not recorded)
@@ -269,7 +261,7 @@ extern "C" Struct_140dda760* sub_140dda760(GFxButtonCharacter* buttonHost /* src
 
                     GFxSprite* target = (GFxSprite*)(((*(uint8_t*)&obj->boolFlags >> 7) & 1) ? (char*)obj : nullptr);
                     if (target) {
-                        Struct_140dda760_ctx* ctx = (Struct_140dda760_ctx*)((char* (*)(long long))(*(const GFxButtonCharacter_vtbl**)buttonHost)->GetMovieRoot)((__int64)buttonHost);  // class: GUESS (confidence: medium) (read, not recorded)
+                        GFxMovieRoot* ctx = (GFxMovieRoot*)((char* (*)(long long))(*(const GFxButtonCharacter_vtbl**)buttonHost)->GetMovieRoot)((__int64)buttonHost);  // class: GUESS (confidence: medium) (read, not recorded)
                         char* sub = (char*)&target->unk98;
                         if (((unsigned int (*)(char*))(*(const GASObjectInterface_vtbl**)sub)->GASObjectInterface_02)(sub) == 2) {  // class: GUESS (confidence: medium) (read, not recorded)
                             Opaque_140dda760_mgr* mgr = (Opaque_140dda760_mgr*)((void* (*)(long long))(*(const GFxButtonCharacter_vtbl**)buttonHost)->GetGC)((__int64)buttonHost);  // class: GUESS (confidence: medium) (read, not recorded)
@@ -294,7 +286,7 @@ extern "C" Struct_140dda760* sub_140dda760(GFxButtonCharacter* buttonHost /* src
                                     char* protoRef = fnRef.p0 ? (char*)((Struct_140dda760_v53_p0*)fnRef.p0)->prototypeSource : nullptr;
                                     GFxASCharacter_SetProtoToPrototypeOf((char*)target, protoRef);
 
-                                    GFxDisplayListEntry* cmd1 = (GFxDisplayListEntry*)GFxMovieRoot_ActionQueueType_InsertEntry((char*)&ctx->actionQueue, 3);
+                                    GFxDisplayListEntry* cmd1 = (GFxDisplayListEntry*)GFxMovieRoot_ActionQueueType_InsertEntry((char*)&ctx->ActionQueue, 3);
                                     if (cmd1) {
                                         cmd1->depth = 2;
                                         int rc = target->RefCount + 1;
@@ -312,10 +304,10 @@ extern "C" Struct_140dda760* sub_140dda760(GFxButtonCharacter* buttonHost /* src
                                             GRefCountNTSImpl_Release(old2);
                                         __m128i v = _mm_loadu_si128(reinterpret_cast<const __m128i*>(tmp));
                                         cmd1->name = 0;
-                                        _mm_storeu_si128(reinterpret_cast<__m128i*>((char*)&cmd1->unk20), v);
+                                        _mm_storeu_si128(reinterpret_cast<__m128i*>(&cmd1->unk20), v);
                                     }
 
-                                    GFxDisplayListEntry* cmd2 = (GFxDisplayListEntry*)GFxMovieRoot_ActionQueueType_InsertEntry((char*)&ctx->actionQueue, 3);
+                                    GFxDisplayListEntry* cmd2 = (GFxDisplayListEntry*)GFxMovieRoot_ActionQueueType_InsertEntry((char*)&ctx->ActionQueue, 3);
                                     if (cmd2) {
                                         cmd2->depth = 3;
                                         ++target->RefCount;
@@ -327,7 +319,7 @@ extern "C" Struct_140dda760* sub_140dda760(GFxButtonCharacter* buttonHost /* src
                                         if (old2)
                                             GRefCountNTSImpl_Release(old2);
                                         cmd2->name = 0;
-                                        GASFunctionRefBase_Assign(reinterpret_cast<long long*>((char*)&cmd2->unk30), reinterpret_cast<long long*>(&fnRef));
+                                        GASFunctionRefBase_Assign(reinterpret_cast<long long*>(&cmd2->unk30), reinterpret_cast<long long*>(&fnRef));
                                     }
                                 } else {
                                     Val59 strValue;
@@ -342,14 +334,14 @@ extern "C" Struct_140dda760* sub_140dda760(GFxButtonCharacter* buttonHost /* src
                                     GASValue_ctor_0b700(reinterpret_cast<char*>(&((unsigned char(*)[0x20])argList.data)[argList.size - 1]), reinterpret_cast<char*>(&strValue));
                                     GASValue_dtor(reinterpret_cast<char*>(&strValue));
 
-                                    Struct_140dda760_cmd3* cmd3 = (Struct_140dda760_cmd3*)static_cast<char*>(GFxMovieRoot_ActionQueueType_InsertEntry((char*)&ctx->actionQueue, 3));
+                                    Struct_140dda760_cmd3* cmd3 = (Struct_140dda760_cmd3*)static_cast<char*>(GFxMovieRoot_ActionQueueType_InsertEntry((char*)&ctx->ActionQueue, 3));
                                     if (cmd3) {
                                         cmd3->kind = 4;
                                         ++target->RefCount;
                                         RefCountObj* old1 = (RefCountObj*)cmd3->character;
                                         if (old1)
                                             GRefCountNTSImpl_Release(old1);
-                                        cmd3->character = (char*)target;
+                                        cmd3->character = target;
                                         RefCountObj* old2 = (RefCountObj*)cmd3->name;
                                         if (old2)
                                             GRefCountNTSImpl_Release(old2);

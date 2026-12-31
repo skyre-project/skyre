@@ -2,6 +2,7 @@
 // Layout: types/BSResourceFaceGenBinaryFile.h
 // Part 2: methods whose helper headers / declarations cannot share a translation unit with BSResourceFaceGenBinaryFile.cpp.
 #include "types/BSResource__Stream.h"
+#include "types/BSResourceNiBinaryStream.h"
 #include "types/Struct_1404271e0.h"
 #include "types/MemoryManager.h"
 #include "types/BSResourceFaceGenBinaryFile.h"
@@ -23,8 +24,6 @@ struct Struct_1404271e0_name {
 static_assert(sizeof(Struct_1404271e0_name) == 0x18, "Struct_1404271e0_name layout");
 }
 
-// Opaque_1404271e0_mem: an object the code only passes on; src: SHAPE (class not known)
-struct Opaque_1404271e0_mem;
 typedef unsigned long long u64;
 extern "C" void __declspec(noreturn) _invalid_parameter_noinfo_noreturn(void);
 #include <stdint.h>
@@ -74,7 +73,7 @@ unsigned char BSResourceFaceGenBinaryFile::openForRead(unsigned long long* srcNa
             src = (const void*)srcName[0];
         std_string_assign_0d1b0(name, src, ((Struct_1415a0260*)srcName)->unk10);
     }
-    Opaque_1404271e0_mem* mem = (Opaque_1404271e0_mem*)MemoryManager::Instance().Allocate(0x38, 0, false);  // src: GUESS (medium) raw allocation
+    BSResourceNiBinaryStream* mem = (BSResourceNiBinaryStream*)MemoryManager::Instance().Allocate(0x38, 0, false);  // src: GUESS (medium) raw allocation
     long long* stream = nullptr;  // src: GUESS (medium) stream object stored at this+0x50
     if (mem)
         stream = (long long*)BSResourceNiBinaryStream_ctor_012f0((BSResourceNiBinaryStream*)mem, owner, 1, 0);

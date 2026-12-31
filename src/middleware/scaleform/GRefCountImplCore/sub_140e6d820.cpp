@@ -1,8 +1,7 @@
 // name: GFxFontCacheManager::GFxFontCacheManager  // src: SCALEFORM_SDK (between matched neighbours of the same object 0.903; declared GFxFontCacheManager::GFxFontCacheManager(GFxFontCacheManager::TextureConfig const &,bool,bool))
-// Opaque_140e6d820_a2: an object the code only passes on; src: SHAPE (class not known)
 #include "types/GFxFontCacheManager.h"
+#include "types/GFxFontCacheManager__TextureConfig.h"
 #include "global_names.h"  // global names
-struct Opaque_140e6d820_a2;
 // sub_140e6d820: GRefCountImpl-style object init (field table + sub_140e6fd00 call), returns this.
 
 namespace {
@@ -39,10 +38,10 @@ extern "C" char DAT_1418ef390[];
 extern "C" char DAT_141a3fd58[];
 extern "C" void GFxFontCacheManager_InitManager(void* self, void* config, unsigned char debugHeap);  // 140e6fd00
 
-extern "C" void* sub_140e6d820(GFxFontCacheManager* self, Opaque_140e6d820_a2* config, bool enableDynamicCache, unsigned char debugHeap) {
+extern "C" void* sub_140e6d820(GFxFontCacheManager* self, GFxFontCacheManager__TextureConfig* config, bool enableDynamicCache, unsigned char debugHeap) {
     GFxFontCacheManager* p = self;
     p->SType = 0x12;
-    *(void* volatile*)&(*(void**)p) = (void*)GRefCountImplCore_vftable;
+    *(void* volatile*)&(*(void**)p) = GRefCountImplCore_vftable;
     p->RefCount = 1;
     (*(void**)p) = GFxFontCacheManager_vftable;
     (*(int*)&p->CacheTextureConfig) = 0x800;

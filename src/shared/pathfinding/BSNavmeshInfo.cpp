@@ -16,7 +16,7 @@
 #include "types/Struct_1404c5d80.h"
 #include "global_names.h"  // global names
 #include "types/Struct_1404c3b90.h"
-#include "types/Struct_1404dd150.h"
+#include "types/BSNavmeshInfo.h"
 #include "types/Struct_1404c4160.h"
 
 namespace {
@@ -423,7 +423,7 @@ void BSNavmeshInfo::Read(PathingStreamMasterFileRead* arc /* src: GUESS (medium)
     } else {
         rec->bounds = 0;
     }
-    BSTPathingFactoryManager_Read(arc, (void**)&rec->cell);
+    BSTPathingFactoryManager_Read(arc, &rec->cell);
 
     void** doorCursor = (void**)doorArray[1];
     if (doorArray[1]) {
@@ -690,7 +690,7 @@ void BSNavmeshInfo::SetNavMesh(unsigned long long b) {
 // sub_1411eaad0  name: BSNavmeshInfo::GetBounds  // src: FO4_PDB (order: between 1411ea0e0 and 1411eacf0; bytes alike, no other candidate close, callees or strings agree, 2 direct neighbours paired; FO4 size 34, here 35)
 bool BSNavmeshInfo::GetBounds(void* context__p) {
     SKD_FN(1411eaad0);
-    Struct_1404dd150* self /* src: GUESS (medium) */ = (Struct_1404dd150*)this;
+    BSNavmeshInfo* self /* src: GUESS (medium) */ = this;
     Struct_1411eaad0_context* context /* src: GUESS (low) */ = (Struct_1411eaad0_context*)context__p;
     Opaque_1411eaad0_child* child = (Opaque_1411eaad0_child*)((Struct_1411eaad0_self*)self)->bounds;  // src: GUESS (medium)
     bool hasChild = child != 0;  // src: GUESS (high)

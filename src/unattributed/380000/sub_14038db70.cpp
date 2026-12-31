@@ -1,6 +1,7 @@
 // name: MagicCaster::HandleCastEvent  // src: GUESS (confidence: low) (phase-2 gate, form-type-4 check, calls ProcessQuickRelease, queues entries or appends to a BSTArray)
 // sub_14038db70: processes type-4 form/item with ref-counted queue entry or array append
 #include "types/BGSEntryPointFunctionData.h"
+#include "types/MagicCaster.h"
 #include "types/NiRefObject.h"
 #include "types/PlayerCharacter.h"
 #include <stdint.h>
@@ -24,9 +25,6 @@ struct Struct_14038db70_unk00 {
 };
 static_assert(sizeof(Struct_14038db70_unk00) == 0x10, "Struct_14038db70_unk00 layout");
 }
-
-// Opaque_14038db70_mgr: an object the code only passes on; src: SHAPE (class not known)
-struct Opaque_14038db70_mgr;
 
 namespace {
 // Struct_14038db70_info: a record only this function uses, as far as it is known; src: SHAPE (class not known)
@@ -187,7 +185,7 @@ extern "C" void sub_14038db70(RefObj* ownerRef /* src: GUESS (low) */, int phase
         long long* ptr18 = (long long*)item->spell;  // src: GUESS (medium)
         if (ptr18 && objB) {
             PlayerCharacter* g = g_pPlayer;  // src: GUESS (low)
-            Opaque_14038db70_mgr* mgr = (Opaque_14038db70_mgr*)((long long* (*)(void*, unsigned int))(*(const PlayerCharacter_vtbl**)(g))->GetMagicCaster)(g, 3);  // src: GUESS (low)
+            MagicCaster* mgr = (MagicCaster*)((long long* (*)(void*, unsigned int))(*(const PlayerCharacter_vtbl**)(g))->GetMagicCaster)(g, 3);  // src: GUESS (low)
             MagicCaster_ProcessQuickRelease((long long*)mgr, ptr18, (long long*)objB, nullptr, 0);
         }
     } else {

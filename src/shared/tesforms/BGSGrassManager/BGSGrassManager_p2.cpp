@@ -90,14 +90,6 @@ struct Struct_140206d40_e {
 static_assert(sizeof(Struct_140206d40_e) == 0x18, "Struct_140206d40_e layout");
 }
 namespace {
-// Struct_140206d40_ref: the part of an object this function uses; src: SHAPE (a view, class not known)
-struct Struct_140206d40_ref {
-    unsigned char _pad_0[0x128];
-    char* shaderProperty;  // 128  src: GUESS (low)
-};
-static_assert(sizeof(Struct_140206d40_ref) == 0x130, "Struct_140206d40_ref layout");
-}
-namespace {
 // Struct_140206d40_rb: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_140206d40_rb {
     unsigned char _pad_0[0x38];
@@ -254,7 +246,7 @@ Struct_140206b80* BGSGrassManager::Construct() {
     else
         node = 0;
     NiNode* oldNode = self->grassNode;  // src: GUESS (medium)
-    if ((volatile int*)oldNode != (volatile int*)node) {
+    if (oldNode != node) {
         if (node) _InterlockedIncrement((volatile long*)&node->_refCount);
         self->grassNode = node;
         if (oldNode && _InterlockedExchangeAdd((volatile long*)&oldNode->_refCount, -1) == 1)
@@ -425,7 +417,7 @@ unsigned BGSGrassManager::AddCellGrass(TESObjectCELL* arCell /* name src: FO4_PD
                                                             Struct_140206d40* m = (Struct_140206d40*)MemoryManager::Instance().Allocate(0x48, 0, false);
                                                             Struct_140206d40* grassEntry = (Struct_140206d40*)(m ? (char*)CellGrassData_ctor(m) : 0);
                                                             NiRefObject* oldShape = (NiRefObject*)grassEntry->unk10;
-                                                            if (((char*)oldShape) != (char*)grassShape) {
+                                                            if ((oldShape) != grassShape) {
                                                                 _InterlockedIncrement((volatile long*)&grassShape->_refCount);
                                                                 grassEntry->unk10 = grassShape;
                                                                 if (oldShape) {
@@ -537,7 +529,7 @@ unsigned BGSGrassManager::AddCellGrass(TESObjectCELL* arCell /* name src: FO4_PD
                                     ++len;
                                 while (sname[len + 7]);
                                 unsigned nameLength = (unsigned)len + 1;
-                                Struct_140206d40_ref* ref = (Struct_140206d40_ref*)*(char**)(((char**)grassArray->data)[k] + 0x10);
+                                BSMultiStreamInstanceTriShape* ref = (BSMultiStreamInstanceTriShape*)*(char**)(((char**)grassArray->data)[k] + 0x10);
                                 Struct_140206d40_rb* rb = (Struct_140206d40_rb*)ref->shaderProperty;
                                 wr(writer, &nameLength, 4);
                                 BSIOStreamTraits_Write(writer + 8, (long long)(sname + 7), nameLength);
@@ -600,7 +592,7 @@ unsigned BGSGrassManager::AddCellGrass(TESObjectCELL* arCell /* name src: FO4_PD
                                     ++len;
                                 while (sname[len + 7]);
                                 unsigned nameLength = (unsigned)len + 1;
-                                Struct_140206d40_ref* ref = (Struct_140206d40_ref*)*(char**)&e->instanceShape;
+                                BSMultiStreamInstanceTriShape* ref = (BSMultiStreamInstanceTriShape*)*(char**)&e->instanceShape;
                                 Struct_140206d40_rb* rb = (Struct_140206d40_rb*)ref->shaderProperty;
                                 t = _byteswap_ulong(nameLength);
                                 wr(bigEndianWriter, &t, 4);

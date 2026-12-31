@@ -1,6 +1,7 @@
 // name: GASLocalFrame::ForEachChild_GC<GRefCountBaseGC<323>::MarkInCycleFunctor>  // src: GUESS (confidence: medium) (visits the frame's variables, callee, caller and previous frame; ExecuteForEachChild_GC calls it for operation 1)
 // sub_140d1a910: walk live 0x30-stride entries of list at a1+0x20 calling sub_140d0b530, release a1+0x28 (relink into a2+0x58 list), then visit a1+0x48 and a1+0x68.
 #include "types/Struct_140d1a910.h"
+#include "types/GRefCountCollector_323.h"
 #include <intrin.h>
 
 namespace {
@@ -91,15 +92,6 @@ struct Struct_140d1a910_a1 {
 static_assert(sizeof(Struct_140d1a910_a1) == 0x30, "Struct_140d1a910_a1 layout");
 }
 
-namespace {
-// Struct_140d1a910_a2: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
-struct Struct_140d1a910_a2 {
-    unsigned char _pad_0[0x58];
-    void* lastRootNode;  // 58  src: GUESS (low)
-};
-static_assert(sizeof(Struct_140d1a910_a2) == 0x60, "Struct_140d1a910_a2 layout");
-}
-
 extern "C" long long GASValue_ForEachChild_GC_GRefCountBaseGC_323_MarkInCycleFunctor(void* p, void* q);  // 140d0b530
 
 namespace {
@@ -113,7 +105,7 @@ union CurPair {
 }
 
 // locals: src: GUESS (confidence: medium) (named from their use)
-extern "C" long long sub_140d1a910(Struct_140d1a910_a1* owner /* src: GUESS (medium) */, Struct_140d1a910_a2* collector /* src: GUESS (medium) */) {
+extern "C" long long sub_140d1a910(Struct_140d1a910_a1* owner /* src: GUESS (medium) */, GRefCountCollector_323* collector /* src: GUESS (medium) */) {
     CurPair cur;
     Struct_140d1a910_node* node = owner->memberTable;
     if (node) {
@@ -138,7 +130,7 @@ extern "C" long long sub_140d1a910(Struct_140d1a910_a1* owner /* src: GUESS (med
         Struct_140d1a910_c* c = (Struct_140d1a910_c*)*(char**)w.s.p;
         if (!c || walkIdx > c->sizeMask)
             break;
-        GASValue_ForEachChild_GC_GRefCountBaseGC_323_MarkInCycleFunctor((char*)&((Struct_140d1a910_a0_el*)(((Struct_140d1a910_c_2*)c)->entryValues))[walkIdx], collector);
+        GASValue_ForEachChild_GC_GRefCountBaseGC_323_MarkInCycleFunctor(&((Struct_140d1a910_a0_el*)(((Struct_140d1a910_c_2*)c)->entryValues))[walkIdx], collector);
         unsigned long long lastIdx = ((Struct_140d1a910_p*)(*(char**)w.s.p))->sizeMask;
         if (walkIdx <= lastIdx && ++walkIdx <= lastIdx) {
             unsigned long long* p = (unsigned long long*)&((Struct_140d1a910_p_el*)(*(char**)w.s.p))[walkIdx].chainIndex[0];
@@ -155,11 +147,11 @@ extern "C" long long sub_140d1a910(Struct_140d1a910_a1* owner /* src: GUESS (med
         int v = (int)obj->refCountAndFlags - 1;
         obj->refCountAndFlags = v;
         if (((unsigned)v & 0x8000000u) == 0) {
-            *(unsigned long long*)&obj->unk18 = ((Struct_140d1a910_unk08*)(((Struct_140d1a910_unk58*)collector->lastRootNode)->lastRoot))->nextRoot;
-            obj->unk08 = ((Struct_140d1a910_unk58*)collector->lastRootNode)->lastRoot;
-            *(char**)&((Struct_140d1a910_unk08*)(((Struct_140d1a910_unk58*)collector->lastRootNode)->lastRoot))->nextRoot = (char*)obj;
-            ((Struct_140d1a910_unk58*)collector->lastRootNode)->lastRoot = (char*)obj;
-            collector->lastRootNode = obj;
+            *(unsigned long long*)&obj->unk18 = ((Struct_140d1a910_unk08*)(((Struct_140d1a910_unk58*)collector->pLastPtr)->lastRoot))->nextRoot;
+            obj->unk08 = ((Struct_140d1a910_unk58*)collector->pLastPtr)->lastRoot;
+            *(char**)&((Struct_140d1a910_unk08*)(((Struct_140d1a910_unk58*)collector->pLastPtr)->lastRoot))->nextRoot = (char*)obj;
+            ((Struct_140d1a910_unk58*)collector->pLastPtr)->lastRoot = (char*)obj;
+            collector->pLastPtr = (GRefCountBaseGC_323*)obj;
             *(int*)&obj->refCountAndFlags |= 0x8000000;
         }
     }

@@ -16,8 +16,6 @@
 struct MemoryManager;
 // Opaque_14023d080_boundObj: an object the code only passes on; src: SHAPE (class not known)
 struct Opaque_14023d080_boundObj;
-// Opaque_14023d080_chosen: an object the code only passes on; src: SHAPE (class not known)
-struct Opaque_14023d080_chosen;
 // Opaque_14023d080_levItem: an object the code only passes on; src: SHAPE (class not known)
 struct Opaque_14023d080_levItem;
 namespace {
@@ -494,7 +492,7 @@ void InventoryChanges::CreateCopyofList(void* a2__p, TESObjectREFR* targetRef /*
                 char* it = i->item;
                 bool r;
                 {
-                    LockGuard lg((unsigned*)&((ExtraDataList*)it)->_lock._writerThread);
+                    LockGuard lg(&((ExtraDataList*)it)->_lock._writerThread);
                     r = BaseExtraList_HasExtra(it, 0x9Fu);
                 }
                 has9F = r;
@@ -523,11 +521,11 @@ void InventoryChanges::CreateCopyofList(void* a2__p, TESObjectREFR* targetRef /*
             }
         } else if (srcEntry->list) {
             int sum = 0;
-            Opaque_14023d080_chosen* chosen = nullptr;
+            ExtraDataList* chosen = nullptr;
             for (ListNode* i = srcEntry->list; i && i->item; i = i->next) {
                 if (chosen)
                     break;
-                chosen = (Opaque_14023d080_chosen*)i->item;
+                chosen = (ExtraDataList*)i->item;
                 sum += (short)ExtraDataList_GetCount_648f0(chosen);
                 if (ExtraDataList_IsInventoryStackable((char*)chosen, true))
                     chosen = nullptr;

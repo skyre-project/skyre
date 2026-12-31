@@ -45,15 +45,6 @@ static_assert(sizeof(Struct_14026f900_markerRef) == 0x10, "Struct_14026f900_mark
 }
 
 namespace {
-// Struct_14026f900_newNode: a record only this function uses, as far as it is known; src: SHAPE (class not known)
-struct Struct_14026f900_newNode {
-    unsigned char _pad_0[0x8];
-    int refCount;  // 08  src: GUESS (medium)
-};
-static_assert(sizeof(Struct_14026f900_newNode) == 0xC, "Struct_14026f900_newNode layout");
-}
-
-namespace {
 // Struct_14026f900_entryList: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_14026f900_entryList {
     unsigned char _pad_0[0x28];
@@ -281,7 +272,7 @@ unsigned TESFurniture::SetEntryPointValue(unsigned key /* src: GUESS (high) */, 
         e.key = key;
         e.aux = 0;
         e.val = val;
-        Functor f((char*)&this->entryPointDataArray);  // src: GUESS (high) allocator functor over the array
+        Functor f(&this->entryPointDataArray);  // src: GUESS (high) allocator functor over the array
         result = BSTArrayBase_AddUninitialized(sizep, &f, this->entryPointDataArray.capacity, 0x10);
         if (result != 0xFFFFFFFF) {
             Entry* data = (Entry*)this->entryPointDataArray.data;  // src: GUESS (medium)
@@ -337,7 +328,7 @@ unsigned TESFurniture::SetEntryAuxByKey(unsigned key /* src: GUESS (medium) */, 
         e.key = key;
         e.aux = aux;
         e.val = 0;
-        Functor_14026efc0 f((char*)&this->entryPointDataArray);  // src: GUESS (medium) allocator functor for grow
+        Functor_14026efc0 f(&this->entryPointDataArray);  // src: GUESS (medium) allocator functor for grow
         result = BSTArrayBase_AddUninitialized(sizep, &f, this->entryPointDataArray.capacity, 0x10);
         if (result != 0xFFFFFFFF) {
             Entry_14026efc0* data = (Entry_14026efc0*)this->entryPointDataArray.data;  // src: GUESS (medium) entry array base after grow
@@ -443,11 +434,11 @@ void TESFurniture::Visualize(NiObjectNET* modelRoot /* src: GUESS (medium) */) {
                                         _InterlockedIncrement((volatile long*)&existing->_refCount);
                                         holder = (Struct_14026f900_holder*)existing;
                                     } else {
-                                        Struct_14026f900_newNode* newNode = (Struct_14026f900_newNode*)MemoryManager_Allocate_0b9f0(0x128);  // src: GUESS (medium)
+                                        NiNode* newNode = (NiNode*)MemoryManager_Allocate_0b9f0(0x128);  // src: GUESS (medium)
                                         if (newNode)
-                                            newNode = (Struct_14026f900_newNode*)NiNode_Ctor(newNode, 0);
+                                            newNode = (NiNode*)NiNode_Ctor(newNode, 0);
                                         if (newNode) {
-                                            _InterlockedIncrement((volatile long*)&newNode->refCount);
+                                            _InterlockedIncrement((volatile long*)&newNode->_refCount);
                                             holder = (Struct_14026f900_holder*)newNode;
                                         }
                                         (*(VFn2*)(*(char**)holder + 0x1A8))(holder, holderSrc, true);

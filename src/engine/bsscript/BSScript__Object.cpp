@@ -1,6 +1,8 @@
 // BSScript__Object: the methods of the class, one per function of the original (docs/code-layout.md).
 // Layout: types/BSScript__Object.h
 #include "array_element.h"
+#include "types/BSScript__Internal__ReadableTypeTable.h"
+#include "types/BSScript__Internal__WritableStringTable.h"
 #include "types/BSScript__IObjectHandlePolicy.h"
 #include <intrin.h>
 #include <stddef.h>
@@ -126,8 +128,6 @@ struct Struct_14148e360_type_info {
 };
 static_assert(sizeof(Struct_14148e360_type_info) == 0x10, "Struct_14148e360_type_info layout");
 }
-// Opaque_14148e360_unk: an object the code only passes on; src: SHAPE (class not known)
-struct Opaque_14148e360_unk;
 namespace {
 struct Stream;
 }
@@ -213,8 +213,6 @@ struct Struct_14148e8a0_unk08 {
 };
 static_assert(sizeof(Struct_14148e8a0_unk08) == 0x10, "Struct_14148e8a0_unk08 layout");
 }
-// Opaque_14148e8a0_tbl: an object the code only passes on; src: SHAPE (class not known)
-struct Opaque_14148e8a0_tbl;
 namespace {
 struct ScrapArray {
     void* vtbl;
@@ -728,7 +726,7 @@ long long BSScript__Object::PreSave(BSScript__IVMSaveLoadInterface* akSaveLoadIn
 // Reconstructed sub_14148e360 (BSScript::Internal::Object save game writer)
 bool BSScript__Object::SaveObject(BSMemStorage* storage /* src: GUESS (medium) */, BSScript__IVMSaveLoadInterface* obj /* src: GUESS (medium) */, BSScript__IVirtualMachine* writer /* src: GUESS (medium) */) {
     SKD_FN(14148e360);
-    BSScript__Object* saveRec /* src: GUESS (low) */ = (BSScript__Object*)this;
+    BSScript__Object* saveRec /* src: GUESS (low) */ = this;
     uint64_t rdi_val = (*(unsigned long long*)&saveRec->lockStructure);
     uint64_t r15_val = rdi_val;
     unsigned int ebx_val = *(unsigned int*)saveRec;
@@ -759,7 +757,7 @@ bool BSScript__Object::SaveObject(BSMemStorage* storage /* src: GUESS (medium) *
     }
 
     {
-        Opaque_14148e360_unk* unk = (Opaque_14148e360_unk*)((void* (*)(char*))(*(BSScript__IVMSaveLoadInterface_vtbl**)obj)->GetWritableStringTable)((char*)obj);
+        BSScript__Internal__WritableStringTable* unk = (BSScript__Internal__WritableStringTable*)((void* (*)(char*))(*(BSScript__IVMSaveLoadInterface_vtbl**)obj)->GetWritableStringTable)((char*)obj);
         if (BSScript_Internal_WritableStringTable_WriteStringCI(unk, storage, (void* const*)((unsigned int*)saveRec + 4)) && !BSStream_WriteUInt32((char*)storage, *(unsigned int*)saveRec >> 3)) {
             ok = true;
             goto after_basic;
@@ -791,7 +789,7 @@ after_basic:
             buffer,
             0x400,
             "Failed to write basic script data for %s attached to %s",
-            (const char*)type_info->name,
+            type_info->name,
             str29.data);
         writer->PostErrorToLogger_3(buffer, 2);
     }
@@ -826,7 +824,7 @@ check_bit0:
                 0x400,
                 "Failed to write variable %s on script %s attached to %s to save game",
                 str28.data,
-                (const char*)type_info->name,
+                type_info->name,
                 str29.data);
             writer->PostErrorToLogger_3(buffer, 2);
         }
@@ -997,7 +995,7 @@ bool BSScript__Object::LoadObject(void* scriptState__p, void* reader__p, BSScrip
             buf1,
             0x400,
             "Failed to read basic script data for %s attached to %s",
-            (const char*)((Struct_14148e8a0_unk08*)(*(unsigned long long*)&scriptState->type))->name,
+            ((Struct_14148e8a0_unk08*)(*(unsigned long long*)&scriptState->type))->name,
             errStr.data);
         ((void (*)(void*, char*, uint64_t))(*(BSScript__Internal__VirtualMachine_vtbl**)reporter)->PostErrorToLogger_3)(reporter, buf1, 2);  // class: GUESS (confidence: medium) (read, not recorded)
     }
@@ -1019,7 +1017,7 @@ bool BSScript__Object::LoadObject(void* scriptState__p, void* reader__p, BSScrip
         uint8_t foundType = 0;
         if (scriptState) {
             Struct_14148e8a0_ti* ti = (Struct_14148e8a0_ti*)(*(unsigned long long*)&scriptState->type);
-            Opaque_14148e8a0_tbl* tbl = (Opaque_14148e8a0_tbl*)vm->GetReadableTypeTable();
+            BSScript__Internal__ReadableTypeTable* tbl = (BSScript__Internal__ReadableTypeTable*)vm->GetReadableTypeTable();
             foundType = BSScript_Internal_ReadableTypeTable_GetTypeIndexArray((void**)tbl, &ti->name, &idxArr);
             if (!foundType) {
                 BSFixedString_14148e8a0 errStr;
@@ -1029,7 +1027,7 @@ bool BSScript__Object::LoadObject(void* scriptState__p, void* reader__p, BSScrip
                     buf2,
                     0x400,
                     "Could not find type %s in the type table in save",
-                    (const char*)((Struct_14148e8a0_unk08*)(*(unsigned long long*)&scriptState->type))->name);
+                    ((Struct_14148e8a0_unk08*)(*(unsigned long long*)&scriptState->type))->name);
                 ((void (*)(void*, char*, uint64_t))(*(BSScript__Internal__VirtualMachine_vtbl**)reporter)->PostErrorToLogger_3)(reporter, buf2, 1);  // class: GUESS (confidence: medium) (read, not recorded)
             }
         }
@@ -1053,7 +1051,7 @@ bool BSScript__Object::LoadObject(void* scriptState__p, void* reader__p, BSScrip
                                     0x400,
                                     "Variable index %u from variable index table on script %s loaded from save is out of range. Variable NOT loaded.",
                                     idx,
-                                    (const char*)((Struct_14148e8a0_unk08*)(*(unsigned long long*)&scriptState->type))->name);
+                                    ((Struct_14148e8a0_unk08*)(*(unsigned long long*)&scriptState->type))->name);
                                 ((void (*)(void*, char*, uint64_t))(*(BSScript__Internal__VirtualMachine_vtbl**)reporter)->PostErrorToLogger_3)(reporter, buf3, 1);  // class: GUESS (confidence: medium) (read, not recorded)
                             }
                         }
@@ -1067,7 +1065,7 @@ bool BSScript__Object::LoadObject(void* scriptState__p, void* reader__p, BSScrip
                         0x400,
                         "Failed to read variable data for variable %u on script %s attached to %s from save",
                         i,
-                        (const char*)((Struct_14148e8a0_unk08*)(*(unsigned long long*)&scriptState->type))->name,
+                        ((Struct_14148e8a0_unk08*)(*(unsigned long long*)&scriptState->type))->name,
                         errStr.data);
                     ((void (*)(void*, char*, uint64_t))(*(BSScript__Internal__VirtualMachine_vtbl**)reporter)->PostErrorToLogger_3)(reporter, buf4, 2);  // class: GUESS (confidence: medium) (read, not recorded)
                 }
@@ -1087,7 +1085,7 @@ bool BSScript__Object::LoadObject(void* scriptState__p, void* reader__p, BSScrip
                 buf5,
                 0x400,
                 "Failed to read variable count for script %s attached to %s from save",
-                (const char*)((Struct_14148e8a0_unk08*)(*(unsigned long long*)&scriptState->type))->name,
+                ((Struct_14148e8a0_unk08*)(*(unsigned long long*)&scriptState->type))->name,
                 errStr.data);
             ((void (*)(void*, char*, uint64_t))(*(BSScript__Internal__VirtualMachine_vtbl**)reporter)->PostErrorToLogger_3)(reporter, buf5, 2);  // class: GUESS (confidence: medium) (read, not recorded)
         }
@@ -1224,8 +1222,8 @@ void BSScript__Object::Construct() {
             }
         } while (cur.p);
     }
-    if ((*(unsigned char*)((ScriptObjectHandleEntry*)this) & 4) != 0) {
-        BSScript_ObjectTypeInfo_ConstructObjectMemberVars(((ScriptObjectHandleEntry*)this)->object, ((Struct_14148f420_self*)((ScriptObjectHandleEntry*)this))->variables);
+    if ((*(unsigned char*)(this) & 4) != 0) {
+        BSScript_ObjectTypeInfo_ConstructObjectMemberVars(((ScriptObjectHandleEntry*)this)->object, ((Struct_14148f420_self*)(this))->variables);
         ((ScriptObjectHandleEntry*)this)->handle |= 1u;
     }
 }

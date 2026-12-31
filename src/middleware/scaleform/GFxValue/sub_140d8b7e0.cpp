@@ -1,6 +1,7 @@
 // name: GFxEditTextCharacter::PasteFromClipboard  // src: GUESS (confidence: medium) (ActionScript pasteFromClipboard: puts the clipboard over the selection or a given range)
 // sub_140d8b7e0: resolves a node chain, picks up to 3 sub-values via helpers, calls sub_140e53160 and flags the vtbl+0xa8 result with 0x400.
 #include "types/GASFnCall.h"
+#include "types/GASEnvironment.h"
 #include "types/GFxTextEditorKit.h"
 #include "types/GFxTextDocView.h"
 #include "types/Struct_140d0c7f0.h"
@@ -65,17 +66,17 @@ extern "C" void sub_140d8b7e0(GASFnCall* fnCall /* src: GUESS (medium) */) {
             if (rcx > rbp) ebp = rcx;
             if (eax >= 1) {
                 char* t = GASFnCall_Arg(fnCall, 0);
-                r14 = GASValue_ToBool(t, (long long)(Struct_140d192f0*)fnCall->Env);
+                r14 = GASValue_ToBool(t, (long long)fnCall->Env);
                 eax = (fnCall->NArgs);
             }
             if (eax >= 2) {
                 char* t = GASFnCall_Arg(fnCall, 1);
-                r15 = ((unsigned long long (*)(char*, long long))GASValue_ToUInt32)(t, (long long)(Struct_140d192f0*)fnCall->Env);
+                r15 = ((unsigned long long (*)(char*, long long))GASValue_ToUInt32)(t, (long long)fnCall->Env);
                 eax = (fnCall->NArgs);
             }
             if (eax >= 3) {
                 char* t = GASFnCall_Arg(fnCall, 2);
-                ebp = ((unsigned long long (*)(char*, long long))GASValue_ToUInt32)(t, (long long)(Struct_140d192f0*)fnCall->Env);
+                ebp = ((unsigned long long (*)(char*, long long))GASValue_ToUInt32)(t, (long long)fnCall->Env);
             }
             GFxTextEditorKit_PasteFromClipboard(rsi, r15, ebp, r14 != 0);
             Struct_140d8b7e0_r* r = (Struct_140d8b7e0_r*)(*(char* (**)(char*))(*(char**)rdi + 0xa8))((char*)rdi);

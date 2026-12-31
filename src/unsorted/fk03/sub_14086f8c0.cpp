@@ -3,7 +3,7 @@
 // (thread local +0x6a0) state (+0x148) is not 1 and the index is below the active node's (+0x138) child count
 // (+0x20), descend into that child (sub_140872ff0), otherwise return to the parent (sub_140872fa0).
 // Written 2026-11-12 from the retail binary (was a PHASE1 stub returning 0).
-#include "types/Struct_1408d42a0.h"
+#include "types/CombatBehaviorThread.h"
 
 namespace {
 // Struct_14086f8c0_currentThread: the part of an object this function uses; src: SHAPE (a view, class not known)
@@ -31,8 +31,8 @@ extern "C" void sub_14086f8c0(unsigned* counter /* src: GUESS (medium) */) {
     unsigned n = *counter + 1;
     Struct_14086f8c0_node* node = (Struct_14086f8c0_node*)((Struct_14086f8c0_currentThread*)tls_currentThread)->currentNode;
     *counter = n;
-    Struct_1408d42a0* ctx = (Struct_1408d42a0*)tls_currentThread;
-    if (ctx->unk148 != 1 && n < node->childCount)
+    CombatBehaviorThread* ctx = (CombatBehaviorThread*)tls_currentThread;
+    if (ctx->status != 1 && n < node->childCount)
         CombatBehaviorThread_Descend((char*)ctx, n);
     else
         CombatBehaviorThread_Ascend(ctx);

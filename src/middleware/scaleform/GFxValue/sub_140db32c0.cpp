@@ -2,6 +2,7 @@
 // sub_140db32c0: allocate 0x70-byte object, construct it, run vfunc init chain, return it (or null path)
 #include <windows.h>
 #include "global_names.h"
+#include "types/GASEnvironment.h"
 #include "types/GASObject.h"
 
 namespace {
@@ -12,15 +13,6 @@ struct Struct_140db32c0_v2 {
     unsigned char _pad_18[0x508];
     char* heap;  // 520  src: GUESS (medium)
 };
-}
-
-namespace {
-// Struct_140db32c0_a2: a record only this function uses, as far as it is known; src: SHAPE (class not known)
-struct Struct_140db32c0_a2 {
-    unsigned char _pad_0[0xF0];
-    unsigned char globalContext[0x8];  // F0  src: SHAPE (embedded object: address only); name src: GUESS (medium)
-};
-static_assert(sizeof(Struct_140db32c0_a2) == 0xF8, "Struct_140db32c0_a2 layout");
 }
 
 namespace {
@@ -51,8 +43,8 @@ extern "C" unsigned long long GASGlobalContext_GetPrototype(char* self, int key)
 extern "C" void GASValue_dtor(char* a);  // 140d0be30
 
 // locals: src: GUESS (confidence: medium) (named from their use)
-extern "C" void** sub_140db32c0(void* a1, Struct_140db32c0_a2* environment /* src: GUESS (medium) */) {
-    void** contextSlot = (void**)&environment->globalContext;
+extern "C" void** sub_140db32c0(void* a1, GASEnvironment* environment /* src: GUESS (medium) */) {
+    void** contextSlot = (void**)&environment->StringContext_pContext;
     GASObject* stringObject;
     if (*(void**)0 == 0) {
     }

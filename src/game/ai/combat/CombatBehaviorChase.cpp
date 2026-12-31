@@ -1,6 +1,7 @@
 // CombatBehaviorChase: the methods of the class, one per function of the original (docs/code-layout.md).
 // Layout: types/CombatBehaviorChase.h
 #include "types/CombatBehaviorChase.h"
+#include "types/CombatBehaviorContextFlankingMovement.h"
 #include "types/CombatTargetLocationSearchResult.h"
 #include "types/CombatPath.h"
 #include "types/CombatApproachTargetSpeedController.h"
@@ -197,8 +198,6 @@ struct Struct_1408980d0_params {
 };
 static_assert(sizeof(Struct_1408980d0_params) == 0x6C, "Struct_1408980d0_params layout");
 }
-// Opaque_1408980d0_target: an object the code only passes on; src: SHAPE (class not known)
-struct Opaque_1408980d0_target;
 namespace {
 struct Struct_1408980d0_ctx;
 }
@@ -460,7 +459,7 @@ void CombatBehaviorChase::Update() {
         (*(unsigned char*)&ctx->pathController->unk2C & 1) != 0) {
         Struct_1408980d0_params* params = (Struct_1408980d0_params*)args->targetLocationSearch;  // src: GUESS (medium) float at +0x60 read here
         Pair16 tmp = *(Pair16*)((Struct_1408980d0_currentThread*)tls_currentThread)->currentContext;  // src: GUESS (low) TLS slot descriptor
-        Opaque_1408980d0_target* target = (Opaque_1408980d0_target*)(tmp.base ? (void*)(*tmp.base + tmp.offset) : nullptr);  // src: GUESS (medium) object passed to ValidateFlankPath
+        CombatBehaviorContextFlankingMovement* target = (CombatBehaviorContextFlankingMovement*)(tmp.base ? (void*)(*tmp.base + tmp.offset) : nullptr);  // src: GUESS (medium) object passed to ValidateFlankPath
         if (CombatBehaviorContextFlankingMovement_CheckShouldStop(target, params->unreachableDistance)) {
             CombatPath_Stop((long long*)args->path);
         }
@@ -543,9 +542,9 @@ __int64 CombatBehaviorChase::LoadGame(BGSLoadGameBuffer* source /* src: GUESS (l
     oldSlot0 = (NiRefObject*)*slots;
     if (*slots != (volatile signed __int32*)newSlot0) {
         if (newSlot0)
-            _InterlockedIncrement((volatile long*)&newSlot0->_refCount);
+            _InterlockedIncrement(&newSlot0->_refCount);
         *slots = (volatile signed __int32*)newSlot0;
-        if (oldSlot0 && _InterlockedExchangeAdd((volatile long*)&oldSlot0->_refCount, -1L) == 1)
+        if (oldSlot0 && _InterlockedExchangeAdd(&oldSlot0->_refCount, -1L) == 1)
             oldSlot0->DeleteThis();
     }
 
@@ -553,9 +552,9 @@ __int64 CombatBehaviorChase::LoadGame(BGSLoadGameBuffer* source /* src: GUESS (l
     oldSlot3 = (NiRefObject*)slots[3];
     if ((volatile signed __int32*)oldSlot3 != (volatile signed __int32*)newSlot3) {
         if (newSlot3)
-            _InterlockedIncrement((volatile long*)&newSlot3->_refCount);
+            _InterlockedIncrement(&newSlot3->_refCount);
         slots[3] = (volatile signed __int32*)newSlot3;
-        if (oldSlot3 && _InterlockedExchangeAdd((volatile long*)&oldSlot3->_refCount, -1L) == 1)
+        if (oldSlot3 && _InterlockedExchangeAdd(&oldSlot3->_refCount, -1L) == 1)
             oldSlot3->DeleteThis();
     }
 
@@ -563,9 +562,9 @@ __int64 CombatBehaviorChase::LoadGame(BGSLoadGameBuffer* source /* src: GUESS (l
     oldSlot1 = (NiRefObject*)slots[1];
     if ((volatile signed __int32*)oldSlot1 != (volatile signed __int32*)newSlot1) {
         if (newSlot1)
-            _InterlockedIncrement((volatile long*)&newSlot1->_refCount);
+            _InterlockedIncrement(&newSlot1->_refCount);
         slots[1] = (volatile signed __int32*)newSlot1;
-        if (oldSlot1 && _InterlockedExchangeAdd((volatile long*)&oldSlot1->_refCount, -1L) == 1)
+        if (oldSlot1 && _InterlockedExchangeAdd(&oldSlot1->_refCount, -1L) == 1)
             oldSlot1->DeleteThis();
     }
 
@@ -573,7 +572,7 @@ __int64 CombatBehaviorChase::LoadGame(BGSLoadGameBuffer* source /* src: GUESS (l
     oldSlot2 = (Struct_1408983c0_oldSlot2*)slots[2];
     if (&oldSlot2->unk00 != (volatile signed __int32*)result) {
         if (result)
-            _InterlockedIncrement((volatile long*)&result->_refCount);
+            _InterlockedIncrement(&result->_refCount);
         slots[2] = (volatile signed __int32*)result;
         // Last release returns the destructor's result, as in the original.
         if (oldSlot2) {

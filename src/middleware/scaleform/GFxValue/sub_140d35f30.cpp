@@ -11,8 +11,6 @@ struct Struct_140d35f30_proot {
     unsigned char focusGroupIndexes;  // 2B4C  src: GUESS (medium)
 };
 }
-// Opaque_140d35f30_v6: an object the code only passes on; src: SHAPE (class not known)
-struct Opaque_140d35f30_v6;
 extern "C" unsigned short GFxASCharacter_GetFocusGroupMask_33990(void*);  // 140d33990
 
 // retwiden.py: returns a zero-extended 32-bit value like retail (it sets the whole eax on every return path and this is a
@@ -21,7 +19,7 @@ extern "C" unsigned int sub_140d35f30(GFxASCharacter* self, s64 proot, unsigned 
     unsigned int focusGroupIndex = ((Struct_140d35f30_proot*)((char*)proot + (unsigned long long)controllerIdx))->focusGroupIndexes;
     unsigned short focusGroupMask = self->FocusGroupMask;
     if (!focusGroupMask) {
-        Opaque_140d35f30_v6* parent = (Opaque_140d35f30_v6*)(self->pParent);
+        GFxASCharacter* parent = (GFxASCharacter*)(self->pParent);
         focusGroupMask = 0;
         if (parent) {
             focusGroupMask = GFxASCharacter_GetFocusGroupMask_33990(parent);

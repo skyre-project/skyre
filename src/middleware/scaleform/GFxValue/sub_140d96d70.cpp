@@ -1,6 +1,7 @@
 // name: GFxEditTextCharacter::ProceedImageSubstitution  // src: SCALEFORM_SDK (the callees / constants / strings it shares with a function of a neighbour's object 0.605, 4 matched callees agree; declared void GFxEditTextCharacter::ProceedImageSubstitution(GASFnCall const &,int,GASValue const *))
 // sub_140d96d70: Scaleform GFx TextField setImageSubstitutions element handler
 #include "types/GASFnCall.h"
+#include "types/GFxImageResource.h"
 #include "types/GASValue.h"
 #include "types/GFxEditTextCharacter.h"
 #include "types/GFxCharacterHandle.h"
@@ -69,15 +70,6 @@ static_assert(sizeof(Struct_140d96d70_pImageDesc) == 0x30, "Struct_140d96d70_pIm
 }
 
 namespace {
-// Struct_140d96d70_bmpRes: a record only this function uses, as far as it is known; src: SHAPE (class not known)
-struct Struct_140d96d70_bmpRes {
-    unsigned char _pad_0[0x18];
-    void* imgBase;  // 18  src: GUESS (low)
-};
-static_assert(sizeof(Struct_140d96d70_bmpRes) == 0x20, "Struct_140d96d70_bmpRes layout");
-}
-
-namespace {
 // Struct_140d96d70_d: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_140d96d70_d {
     unsigned char _pad_0[0x30];
@@ -122,7 +114,7 @@ struct Struct_140d96d70_imgObj {
     unsigned char _pad_0[0x20];
     long long objectInterface;  // 20  src: GUESS (medium)
     unsigned char _pad_28[0x40];
-    Struct_140d96d70_bmpRes* bmpRes;  // 68  src: GUESS (low)
+    GFxImageResource* bmpRes;  // 68  src: GUESS (low)
 };
 static_assert(sizeof(Struct_140d96d70_imgObj) == 0x70, "Struct_140d96d70_imgObj layout");
 }
@@ -221,7 +213,7 @@ extern "C" void sub_140d96d70(GFxEditTextCharacter* textField /* src: GUESS (med
     }
 
     long long subStrObj;
-    GASValue_ToStringImpl(val, &subStrObj, (long long)(void*)call->Env, -1, 0);
+    GASValue_ToStringImpl(val, &subStrObj, (long long)call->Env, -1, 0);
     unsigned int len = GASString_GetLength(&subStrObj);
     size_t copyLen = 0x13;
     if (len < 0x13ULL)
@@ -254,15 +246,15 @@ extern "C" void sub_140d96d70(GFxEditTextCharacter* textField /* src: GUESS (med
     if (GetMemberBuiltin(obj20, (char*)(void*)call->Env, "image", 5, &sImage, val)) {
         Struct_140d96d70_imgObj* imgObj = (Struct_140d96d70_imgObj*)GASValue_ToObject(val, (long long*)(void*)call->Env);
         if (imgObj && (*(unsigned int (**)(long long))(imgObj->objectInterface + 0x10))((long long)&imgObj->objectInterface) == 0x1A) {
-            Struct_140d96d70_bmpRes* bmpRes = imgObj->bmpRes;
-            void* heap = ((Struct_140d96d70_xF0*)(((Struct_140d96d70_unk30*)(void*)call->Env)->globalContext))->heap;
+            GFxImageResource* bmpRes = imgObj->bmpRes;
+            void* heap = ((Struct_140d96d70_xF0*)(((Struct_140d96d70_unk30*)call->Env)->globalContext))->heap;
             void* mem = (*(void* (**)(void*, size_t, size_t))(*(long long*)heap + 0x50))(heap, 0xD0, 0);
             if (mem)
                 imgRes = GFxShapeWithStyles_ctor_249e0(mem, 0x1FF0);
             GFxShapeWithStyles_SetToImage(imgRes, (char*)bmpRes, 1);
 
             int rect[4];
-            void* imgBase = bmpRes->imgBase;
+            void* imgBase = bmpRes->pImageInfo;
             (*(void (**)(void*, int*))(*(long long*)imgBase + 0x28))(imgBase, rect);
             screenW = (rect[2] - rect[0]) * 20;
             screenH = (rect[3] - rect[1]) * 20;
@@ -318,12 +310,12 @@ extern "C" void sub_140d96d70(GFxEditTextCharacter* textField /* src: GUESS (med
     unsigned long long* sId;
     if (GetMemberBuiltin(obj20, (char*)(void*)call->Env, "id", 2, &sId, val)) {
         long long idStrObj;
-        GASValue_ToStringImpl(val, &idStrObj, (long long)(void*)call->Env, -1, 0);
+        GASValue_ToStringImpl(val, &idStrObj, (long long)call->Env, -1, 0);
         idStr = *(const char**)idStrObj;
         ReleaseGASString((unsigned long long*)idStrObj);
     }
 
-    void* heap = ((Struct_140d96d70_xF0*)(((Struct_140d96d70_unk30*)(void*)call->Env)->globalContext))->heap;
+    void* heap = ((Struct_140d96d70_xF0*)(((Struct_140d96d70_unk30*)call->Env)->globalContext))->heap;
     Struct_140d96d70_desc* desc = (Struct_140d96d70_desc*)(*(void* (**)(void*, size_t, size_t))(*(long long*)heap + 0x50))(heap, 0x48, 0);
     if (desc) {
         desc->vtbl = vtbl_1418ef390;

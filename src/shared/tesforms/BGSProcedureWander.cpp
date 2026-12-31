@@ -1,6 +1,6 @@
 // BGSProcedureWander: the methods of the class, one per function of the original (docs/code-layout.md).
 // Layout: types/BGSProcedureWander.h
-#include "types/Struct_140469c20.h"
+#include "types/BGSProcedureFleeExecState.h"
 #include "types/Struct_1404696e0.h"
 #include "types/Struct_140494b80.h"
 #include "types/Struct_140494aa0.h"
@@ -200,7 +200,7 @@ void BGSProcedureWander::InitActorLocation(Struct_140494b80* arContext /* name s
 // Conditional flag refresh on a node, then float field copy from lookup result (sub_140494c00).
 void* BGSProcedureWander::InitExecState(void* arContext /* name src: FO4_PDB */) {
     SKD_FN(140494c00);
-    Struct_140469c20* state = ((Struct_1404696e0*)arContext)->execState;  // src: GUESS (low) [retyped member Struct_1404696e0: GUESS (confidence: low), read off the code]
+    BGSProcedureFleeExecState* state = ((Struct_1404696e0*)arContext)->execState;  // src: GUESS (low) [retyped member Struct_1404696e0: GUESS (confidence: low), read off the code]
     char* child = (char*)state->location;  // src: GUESS (low)
     // Refresh the cached flag when there is no active child node.
     if (!child || !((unsigned char (*)(void*))(*(IAIWorldLocation_vtbl**)child)->IsValid)(child)) {

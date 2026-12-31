@@ -1,7 +1,7 @@
 // GFxDrawingContext: the methods of the class, one per function of the original (docs/code-layout.md).
 // Layout: types/GFxDrawingContext.h
 #include "types/GFxDrawingContext.h"
-#include "types/Struct_140e06d70.h"
+#include "types/GFxDrawingContext.h"
 #include "types/Struct_140e323a0.h"
 #include "skd_ints.h"
 #include "types/Struct_140e06ae0.h"
@@ -89,9 +89,9 @@ static_assert(sizeof(Struct_140e074e0_a1) == 0x20, "Struct_140e074e0_a1 layout")
 // sub_140e06d70: forwards sub-object at +0x18 and fields of *(+0x10) to sub_140e29220 when count at +0x50 is non-zero.
 void GFxDrawingContext::PackPath() {
     SKD_FN(140e06d70);
-    Struct_140e06d70* object /* src: GUESS (low) */ = (Struct_140e06d70*)this;
-    Struct_140e06d70_v1* unk10 = (Struct_140e06d70_v1*)object->unk10;
-    Struct_140e06d70_v2* unk18 = (Struct_140e06d70_v2*)&object->pathPacker;
+    GFxDrawingContext* object /* src: GUESS (low) */ = this;
+    Struct_140e06d70_v1* unk10 = (Struct_140e06d70_v1*)object->Shapes;
+    Struct_140e06d70_v2* unk18 = (Struct_140e06d70_v2*)&object->PathPacker_Fill0;
     if (unk18->count != 0)
         GFxPathPacker_Pack(unk18, &unk10->unk40, &unk10->unk58);
 }
@@ -153,9 +153,9 @@ char GFxDrawingContext::Display(Struct_140e323a0* arg /* src: GUESS (low) */, vo
 // sub_140e07070: converts two float args to int, calls sub_140e291b0(this+0x18, x, y), clears byte this+0xB9.
 void GFxDrawingContext::LineTo(float x /* src: GUESS (low) */, float y /* src: GUESS (low) */) {
     SKD_FN(140e07070);
-    Struct_140e06d70* self = (Struct_140e06d70*)this;
-    sub_140e291b0((char*)&self->pathPacker, (char*)(uintptr_t)(unsigned)(int)x, (char*)(uintptr_t)(unsigned)(int)y);
-    self->unkB9 = 0;  // clear flag byte at +0xB9
+    GFxDrawingContext* self = this;
+    sub_140e291b0((char*)&self->PathPacker_Fill0, (char*)(uintptr_t)(unsigned)(int)x, (char*)(uintptr_t)(unsigned)(int)y);
+    self->FreshLineStyle = 0;  // clear flag byte at +0xB9
 }
 
 // sub_140e070a0  name: GFxDrawingContext::MoveTo  // src: LE_MAP (matched by hand, confidence: medium: body, callers; GFxDrawingContext::MoveTo: starts a new path at a point in the drawing's path packer; the drawing functions of a sprite call it)
@@ -163,8 +163,8 @@ void GFxDrawingContext::LineTo(float x /* src: GUESS (low) */, float y /* src: G
 // sub_140e070a0: offsets pointer by +0x18, truncates two floats to int, and tail-calls sub_140e2b620
 void GFxDrawingContext::MoveTo(float x /* src: GUESS (medium) */, float y /* src: GUESS (medium) */) {
     SKD_FN(140e070a0);
-    Struct_140e06d70* context = (Struct_140e06d70*)this;
-    GFxPathPacker_SetMoveTo(&context->pathPacker, x, y, 0);
+    GFxDrawingContext* context = this;
+    GFxPathPacker_SetMoveTo(&context->PathPacker_Fill0, x, y, 0);
 }
 
 // sub_140e07220  name: GFxDrawingContext::GRenderer_ClearPointer18_Stub  // src: GUESS (confidence: low) (clears the pointer at +0x18 and returns 0)
@@ -172,7 +172,7 @@ void GFxDrawingContext::MoveTo(float x /* src: GUESS (medium) */, float y /* src
 // Clears offset +0x18 of the passed object and returns 0.
 uint64_t GFxDrawingContext::GRenderer_ClearPointer18_Stub() {
     SKD_FN(140e07220);
-    void* object = (void*)this;
+    void* object = this;
     *reinterpret_cast<uint64_t*>(static_cast<char*>(object) + 0x18) = 0;
     return 0;
 }

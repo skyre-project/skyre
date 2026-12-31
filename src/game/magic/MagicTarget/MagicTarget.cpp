@@ -1,6 +1,7 @@
 // MagicTarget: the methods of the class, one per function of the original (docs/code-layout.md).
 // Layout: types/MagicTarget.h
 #include "types/NiRefObject.h"
+#include "types/MagicCaster.h"
 #include "types/MagicTarget__ForEachActiveEffectVisitor.h"
 #include "types/Character.h"
 #include "skd_ints.h"
@@ -118,9 +119,6 @@ namespace {
 struct Struct_1405d0e30_head;
 struct Struct_1405d1da0_inner;
 }
-
-// Opaque_1405ca4c0_owner: an object the code only passes on; src: SHAPE (class not known)
-struct Opaque_1405ca4c0_owner;
 
 // Opaque_1405d1390_nextNode: an object the code only passes on; src: SHAPE (class not known)
 struct Opaque_1405d1390_nextNode;
@@ -279,7 +277,7 @@ struct RefPtr {
     __forceinline ~RefPtr() {
         if (p) {
             char* rc = (char*)&((Struct_p_a0_14*)p)->unk20[0];
-            if (((_InterlockedExchangeAdd((volatile long*)&((NiRefObject*)rc)->_refCount, -1) - 1) & 0x3FF) == 0) {
+            if (((_InterlockedExchangeAdd(&((NiRefObject*)rc)->_refCount, -1) - 1) & 0x3FF) == 0) {
                 ((NiRefObject*)rc)->DeleteThis();
             }
         }
@@ -592,7 +590,7 @@ void** MagicTarget::Destruct() {
     ((void**)this)[0] = MagicTarget_vftable;
     if (!listEmpty) {
         do {
-            MagicTargetEffectNode* node = (MagicTargetEffectNode*)this->postUpdateDispelList;  // src: GUESS (high)
+            MagicTargetEffectNode* node = this->postUpdateDispelList;  // src: GUESS (high)
             this->postUpdateDispelList = node->next;  // next pointer at +0x18
             returnValue = ((void** (*)(void*, unsigned))operator_delete_sized)(node, 0x20);  // sized free
         } while (this->postUpdateDispelList);
@@ -632,7 +630,7 @@ bool MagicTarget::Dispel(SpellItem* key /* src: GUESS (medium) */, int* id /* sr
         n = n->next;
         if (e == 0) continue;
         if (Bit12(e)) continue;
-        if (e->spell != (void*)key) continue;
+        if (e->spell != key) continue;
         if (*id != BSUntypedPointerHandle_16_10_hNull && (int)e->caster != *id) continue;
         if (other != 0) {
             // same source and an equivalent effect means `e` is excluded from this dispel
@@ -994,7 +992,7 @@ void MagicTarget::UpdateTarget(float delta) {
                 (void*)eff->magicItem == spell &&
                 (handle == (BSUntypedPointerHandle_16_10_hNull) || eff->caster == handle)) {
                 if (!source ||
-                    ((void*)source->source == eff->source &&
+                    (source->source == eff->source &&
                      (keepGoing = EffectItem_Compare((Effect*)*(char**)&eff->effect, source->effect), !keepGoing))) {
                     if ((this->flags & 1u) != 0) {
                         unsigned int handleCopy = handle;  // src: GUESS (medium) (by-pointer copy of handle)
@@ -1094,7 +1092,7 @@ bool MagicTarget::CheckAddiction(char* spell /* src: GUESS (medium) */) {
     }
 
     bool doImod = false;
-    if ((void*)actor == TESObjectREFR_pPlayerRefr) {
+    if (actor == TESObjectREFR_pPlayerRefr) {
         EffectNode* node = (EffectNode*)this->GetActiveEffectList();
         bool found = false;
         if (node) {
@@ -1131,7 +1129,7 @@ bool MagicTarget::CheckAddiction(char* spell /* src: GUESS (medium) */) {
         }
     }
 
-    Opaque_1405ca4c0_owner* caster = (Opaque_1405ca4c0_owner*)((void* (*)(char*, unsigned int))(*(const Actor_vtbl**)actor)->GetMagicCaster)((char*)actor, 3);  // class: GUESS (confidence: medium) (read, not recorded)
+    MagicCaster* caster = (MagicCaster*)((void* (*)(char*, unsigned int))(*(const Actor_vtbl**)actor)->GetMagicCaster)((char*)actor, 3);  // class: GUESS (confidence: medium) (read, not recorded)
     if (caster) {
         MagicCaster_CastAddiction(caster, ((Struct_1405d2750_spell*)spell)->addictionSpell, 0);
     }
@@ -1198,10 +1196,10 @@ void MagicTarget::RemoveActiveEffect(void** obj /* src: GUESS (high) */, char fl
         Struct_14017f550* nx = (Struct_14017f550*)head->next;  // src: GUESS (medium)
         Struct_14017f550* cur = head;  // src: GUESS (medium)
         void** prev = (void**)head;  // src: GUESS (medium)
-        if (nx == 0 && (void*)head->item == 0) goto done;
+        if (nx == 0 && head->item == 0) goto done;
         for (;;) {
             if ((void**)cur->item == obj) {
-                if ((void**)cur == (void**)head) {
+                if (cur == head) {
                     // matched the list head: pull the next node into head's slot
                     if (nx == 0) {
                         *(void**)&head->item = 0;
@@ -1258,7 +1256,7 @@ void MagicTarget::DispelQueuedSpells() {
             activeEffect = (ActiveEffect*)effectNode->activeEffect;
             effectNode = effectNode->postUpdateDispelList;
             if (activeEffect && (activeEffect->flags & 0x40000) == 0 && (char*)activeEffect->spell == ownerRef && (dispelFormId == BSUntypedPointerHandle_16_10_hNull || (int)activeEffect->caster == dispelFormId)) {
-                if (!matchRef || ((char*)matchRef->source == (char*)activeEffect->source && (cmpRet = EffectItem_Compare(activeEffect->effect, matchRef->effect), keepScanning = cmpRet != 0, !cmpRet))) {
+                if (!matchRef || (matchRef->source == activeEffect->source && (cmpRet = EffectItem_Compare(activeEffect->effect, matchRef->effect), keepScanning = cmpRet != 0, !cmpRet))) {
                     // Flag bit 0 selects the deferred path, otherwise dispel directly.
                     if (this->flags & 1) {
                         formIdOut = dispelFormId;
@@ -1312,7 +1310,7 @@ long long MagicTarget::Dispel_1405d0ff0(char* matchAt48 /* src: GUESS (low) */, 
 // Scans the list from vfunc+0x38 for entries matching owner (at +0x40) and returns true if none qualify.
 bool MagicTarget::IsLastEffect(void* owner__p, void* excluded /* src: GUESS (medium) */) {
     SKD_FN(1405d1570);
-    void* self /* src: GUESS (low) */ = (void*)this;
+    void* self /* src: GUESS (low) */ = this;
     Opaque_1405d1570_owner* owner /* src: GUESS (medium) */ = (Opaque_1405d1570_owner*)owner__p;
     if (EffectItem_IsUsageMonitorEffect(((Struct_1405d1570_excluded*)excluded)->effect))
         return false;
@@ -1464,7 +1462,7 @@ bool MagicTarget::ResetEffectElapsedTime(char* key /* src: GUESS (low) */, Actor
 // sub_1405d2710: walk list from vfunc+0x38, call item vfunc+0x28 (bool=1, float=0) on each non-null entry
 long long MagicTarget::EvaluateSpellConditions() {
     SKD_FN(1405d2710);
-    void* self /* src: GUESS (medium) */ = (void*)this;
+    void* self /* src: GUESS (medium) */ = this;
     long long retval = (long long)(*(void* (**)(void*))(*(char**)self + 0x38))(self);  // src: GUESS (low)
     Struct_1405d2710_node* node = (Struct_1405d2710_node*)retval;  // src: GUESS (low)
     while (node) {
@@ -1481,7 +1479,7 @@ long long MagicTarget::EvaluateSpellConditions() {
 // sub_1405d2ca0: conditional dispatch via vtable+0x38 of a1/a3, stores a3 into a2+0x50, calls 1405d5070 and 1405d4c00.
 void MagicTarget::TransferEffect(ActiveEffect* ctx /* src: GUESS (low) */, MagicTarget* other /* src: GUESS (low) */) {
     SKD_FN(1405d2ca0);
-    void* source /* src: GUESS (low) */ = (void*)this;
+    void* source /* src: GUESS (low) */ = this;
     if (!ctx)
         return;
     ActiveEffect* ctxCopy = ctx;  // src: GUESS (medium) copy whose address is passed to 1405d5070
@@ -1493,7 +1491,7 @@ void MagicTarget::TransferEffect(ActiveEffect* ctx /* src: GUESS (low) */, Magic
         if (otherObj) {
             sub_1405d5070(sourceObj, &ctxCopy, 0, 0);
             ctx->target = other;  // stores the other target pair at ctx+0x50
-            MagicTarget_AddTargetData_CheckAddEffect_d4c00(otherObj, ctx, (void*)sub_1405d3e00, 0, 0);
+            MagicTarget_AddTargetData_CheckAddEffect_d4c00(otherObj, ctx, sub_1405d3e00, 0, 0);
         }
     }
 }

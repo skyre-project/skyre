@@ -1,7 +1,7 @@
 // name: CombatMagicCasterParalyze::CombatMagicCasterParalyze  // src: GUESS (confidence: high) (Sets vtable pointers in base-chain order, addrefs the stored ref, returns this; the comment names th)
 #include "types/CombatInventoryItemMagic.h"
 #include "types/CombatMagicCaster.h"
-#include "types/Struct_14084caf0.h"
+#include "types/CombatMagicCaster.h"
 #include <intrin.h>
 #include "global_names.h"  // global names
 // CombatMagicCasterParalyze ctor(this, refobj): builds NiRefObject/CombatMagicCaster base chain, stores ref + vfunc result.

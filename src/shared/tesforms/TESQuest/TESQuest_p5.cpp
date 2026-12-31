@@ -2,6 +2,7 @@
 // Layout: types/TESQuest.h
 // Part 5: methods whose helper headers / declarations cannot share a translation unit with TESQuest.cpp.
 #include "types/Actor.h"
+#include "types/BGSQuestInstanceText.h"
 #include "slot_call.h"
 #include "types/Struct_1403d7b90.h"
 #include "types/ExtraDataListEntry.h"
@@ -420,7 +421,7 @@ __forceinline void ReleaseRef(char* r) {
 
 __forceinline void ReleaseRefNN(char* r) {
     char* h = (char*)&((Struct_ReleaseRef_a0_12*)r)->unk20[0];
-    if ((_InterlockedDecrement((volatile long*)&((NiRefObject*)h)->_refCount) & 0x3ff) == 0)
+    if ((_InterlockedDecrement(&((NiRefObject*)h)->_refCount) & 0x3ff) == 0)
         ((NiRefObject*)h)->DeleteThis();
 }
 
@@ -1057,8 +1058,6 @@ struct Struct_1403d1b30_a2 {
 };
 static_assert(sizeof(Struct_1403d1b30_a2) == 0x20, "Struct_1403d1b30_a2 layout");
 }
-// Opaque_1403d1b30_elem: an object the code only passes on; src: SHAPE (class not known)
-struct Opaque_1403d1b30_elem;
 struct BGSSaveGameBuffer;
 extern "C" void BGSQuestInstanceText_SaveGame(char* self, BGSSaveGameBuffer* saveBuf);  // 140398f10
 extern "C" void TESQuest_SaveAliasReferenceMap(void* refTable, void* saveBuffer);  // 1403dc880
@@ -1345,7 +1344,7 @@ unsigned* TESQuest::FillRefAlias(unsigned* outHandle /* src: GUESS (medium) */, 
             return outHandle;
         while (*(unsigned*)e != key) {
             e = (Struct_1403d5ef0_e*)e->next;
-            if ((char*)e == (char*)this->aliasedLocMap.sentinel)
+            if (e == this->aliasedLocMap.sentinel)
                 return outHandle;
         }
         BGSLocation* loc = (BGSLocation*)e->unk08;
@@ -1416,7 +1415,7 @@ unsigned* TESQuest::FillRefAlias(unsigned* outHandle /* src: GUESS (medium) */, 
                 void* mem = MemoryManager_Allocate_0b9f0(0xa0);
                 char* r = mem ? TESObjectREFR_ctor(mem) : 0;
                 if (r)
-                    _InterlockedIncrement((volatile long*)&((TESObjectREFR*)r)->_refCount);
+                    _InterlockedIncrement(&((TESObjectREFR*)r)->_refCount);
                 TESForm_SetTemporary(r);
                 ((void (*)(char*, char*))(*(const TESObjectREFR_vtbl**)r)->SetObjectReference)(r, *(char**)pXMarker);  // class: GUESS (confidence: medium) (read, not recorded)
                 ((void (*)(char*, unsigned, bool))(*(const TESObjectREFR_vtbl**)r)->SetFormID)(r, *(unsigned*)&((Struct_1403d5ef0_data_el*)arr.data)[(unsigned long long)idx].refID, true);  // class: GUESS (confidence: medium) (read, not recorded)
@@ -1472,7 +1471,7 @@ unsigned* TESQuest::FillRefAlias(unsigned* outHandle /* src: GUESS (medium) */, 
                         break;
                     }
                     e = (Struct_1403d5ef0_e*)e->unk08;
-                    if ((char*)e == (char*)this->refAliasMap.sentinel)
+                    if (e == this->refAliasMap.sentinel)
                         break;
                 }
             }
@@ -1588,7 +1587,7 @@ unsigned* TESQuest::FillRefAlias(unsigned* outHandle /* src: GUESS (medium) */, 
                         break;
                     }
                     e = (Struct_1403d5ef0_e*)e->unk08;
-                    if ((char*)e == (char*)this->refAliasMap.sentinel)
+                    if (e == this->refAliasMap.sentinel)
                         break;
                 }
             }
@@ -1625,7 +1624,7 @@ unsigned* TESQuest::FillRefAlias(unsigned* outHandle /* src: GUESS (medium) */, 
                 if (mem)
                     r = TESObjectREFR_ctor(mem);
                 if (r)
-                    _InterlockedIncrement((volatile long*)&((TESObjectREFR*)r)->_refCount);
+                    _InterlockedIncrement(&((TESObjectREFR*)r)->_refCount);
                 TESForm_SetTemporary(r);
                 ((void (*)(char*, char*))(*(const TESObjectREFR_vtbl**)r)->SetObjectReference)(r, (char*)base);  // class: GUESS (confidence: medium) (read, not recorded)
                 ExtraDataList_SetLinkedRef(&((TESObjectREFR*)r)->extraList, (long long)ref, 0);
@@ -1648,7 +1647,7 @@ unsigned* TESQuest::FillRefAlias(unsigned* outHandle /* src: GUESS (medium) */, 
         TESNPC* npc = (TESNPC*)(aliasDef->fillType == 6 ? *(char**)&aliasDef->fillData : 0);
         char* actor = (char*)npc->GetUniqueActor();
         if (actor)
-            _InterlockedIncrement((volatile long*)&((Actor*)actor)->_refCount);
+            _InterlockedIncrement(&((Actor*)actor)->_refCount);
         if (actor) {
             if (!(((TESForm*)actor)->formFlags & 0x20)) {
                 if ((aliasDef->flags & 0x10) || !((bool (*)(char*, bool))VFn(actor, SlotOf(Actor, IsDead)))(actor, true)) {  // class: GUESS (confidence: medium) (read, not recorded)
@@ -1681,7 +1680,7 @@ unsigned* TESQuest::FillRefAlias(unsigned* outHandle /* src: GUESS (medium) */, 
                 void* mem = MemoryManager_Allocate_0b9f0(0x2b8);
                 char* r = mem ? Character_ctor_39280(mem, 0) : 0;
                 if (r)
-                    _InterlockedIncrement((volatile long*)&((TESObjectREFR*)r)->_refCount);
+                    _InterlockedIncrement(&((TESObjectREFR*)r)->_refCount);
                 TESForm_SetTemporary(r);
                 ((void (*)(char*, char*))(*(const TESObjectREFR_vtbl**)r)->SetObjectReference)(r, uf.form);  // class: GUESS (confidence: medium) (read, not recorded)
                 ((void (*)(char*, unsigned, bool))(*(const TESObjectREFR_vtbl**)r)->SetFormID)(r, uf.id, true);  // class: GUESS (confidence: medium) (read, not recorded)
@@ -1744,7 +1743,7 @@ unsigned* TESQuest::FillRefAlias(unsigned* outHandle /* src: GUESS (medium) */, 
             if (form) {
                 char* r = ((char* (*)(char*))VFn((char*)form, SlotOf(TESForm, AsReference2)))((char*)form);
                 if (r) {
-                    _InterlockedIncrement((volatile long*)&((TESObjectREFR*)r)->_refCount);
+                    _InterlockedIncrement(&((TESObjectREFR*)r)->_refCount);
                     ref = r;
                 }
             }
@@ -1907,7 +1906,7 @@ unsigned* TESQuest::FillRefAlias(unsigned* outHandle /* src: GUESS (medium) */, 
                 void* mem = MemoryManager_Allocate_0b9f0(0x2b8);
                 char* r = mem ? Character_ctor_39280(mem, 0) : 0;
                 if (r)
-                    _InterlockedIncrement((volatile long*)&((TESObjectREFR*)r)->_refCount);
+                    _InterlockedIncrement(&((TESObjectREFR*)r)->_refCount);
                 TESForm_SetTemporary(r);
                 ((void (*)(char*, char*))(*(const TESObjectREFR_vtbl**)r)->SetObjectReference)(r, e->unk08);  // class: GUESS (confidence: medium) (read, not recorded)
                 ((void (*)(char*, unsigned, bool))(*(const TESObjectREFR_vtbl**)r)->SetFormID)(r, *(unsigned*)e, true);  // class: GUESS (confidence: medium) (read, not recorded)
@@ -1922,7 +1921,7 @@ unsigned* TESQuest::FillRefAlias(unsigned* outHandle /* src: GUESS (medium) */, 
                 unsigned size = ((ConditionCheckParams*)f)->unloadedRefCount;
                 unsigned rem = size - j - 1;
                 unsigned c = rem < 1 ? rem : 1;
-                BSTArrayBase_MoveItems((char*)&((Struct_1403d5ef0_f_v*)f)->unloadedRefCount[0], ((ConditionCheckParams*)f)->unloadedRefs, j, size - c, c, 0x20);
+                BSTArrayBase_MoveItems(&((Struct_1403d5ef0_f_v*)f)->unloadedRefCount[0], ((ConditionCheckParams*)f)->unloadedRefs, j, size - c, c, 0x20);
                 --((ConditionCheckParams*)f)->unloadedRefCount;
                 --n;
             }
@@ -2367,7 +2366,7 @@ void TESQuest::DestroyAliasTestCharacter() {
             // refcount lives at srcObj+0x28; release when the count drops to zero
             NiRefObject* refBlock = &static_cast<BSHandleRefObject&>(*srcObj);  // src: GUESS (medium)
             // low 10 bits of the decremented count are checked; upper bits are not part of the refcount
-            if ((_InterlockedDecrement((volatile long*)&refBlock->_refCount) & 0x3FF) == 0)
+            if ((_InterlockedDecrement(&refBlock->_refCount) & 0x3FF) == 0)
                 refBlock->DeleteThis();
         }
     }
@@ -2667,7 +2666,7 @@ void TESQuest::GetQuestLog(void* outList__p, void* filterQuest, bool matchFlag, 
                     for (Node_1403d0f00* i = outList->next; i; i = i->next)
                         tail = i;
                     if (tail->item) {
-                        tail->next = new Node_1403d0f00(((char*)entry));
+                        tail->next = new Node_1403d0f00(entry);
                     } else {
                         tail->item = entry;
                     }
@@ -2699,19 +2698,19 @@ void TESQuest::SaveGame_1403d1b30(BGSSaveGameBuffer* writer /* src: GUESS (mediu
     SKD_FN(1403d1b30);
     this->TESForm::SaveGame((BGSSaveFormBuffer*)writer);
 
-    uint32_t flags = *reinterpret_cast<uint32_t*>((char*)((Struct_1403d1b30_a2*)writer)->changeFlags);
+    uint32_t flags = *reinterpret_cast<uint32_t*>(((Struct_1403d1b30_a2*)writer)->changeFlags);
     if (test_bit(flags, 1)) {
         SaveBytes((char*)writer, &this->data.flags, 2);
-        flags = *reinterpret_cast<uint32_t*>((char*)((Struct_1403d1b30_a2*)writer)->changeFlags);
+        flags = *reinterpret_cast<uint32_t*>(((Struct_1403d1b30_a2*)writer)->changeFlags);
     }
     if (test_bit(flags, 2)) {
         SaveBytes((char*)writer, &this->data, 4);
-        flags = *reinterpret_cast<uint32_t*>((char*)((Struct_1403d1b30_a2*)writer)->changeFlags);
+        flags = *reinterpret_cast<uint32_t*>(((Struct_1403d1b30_a2*)writer)->changeFlags);
     }
     if (static_cast<int32_t>(flags) < 0) {
         unsigned count = 0;
         unsigned offset = writer->StartVariableSizedValue();
-        ListNode_1403d1b30* node = reinterpret_cast<ListNode_1403d1b30*>((char*)&this->executedStages);
+        ListNode_1403d1b30* node = reinterpret_cast<ListNode_1403d1b30*>(&this->executedStages);
         if (node) {
             do {
                 char* item = node->item;
@@ -2726,12 +2725,12 @@ void TESQuest::SaveGame_1403d1b30(BGSSaveGameBuffer* writer /* src: GUESS (mediu
             } while (node);
         }
         BGSSaveGameBuffer_WriteVariableSizedInt(writer, count, offset, 0);
-        flags = *reinterpret_cast<uint32_t*>((char*)((Struct_1403d1b30_a2*)writer)->changeFlags);
+        flags = *reinterpret_cast<uint32_t*>(((Struct_1403d1b30_a2*)writer)->changeFlags);
     }
     if (test_bit(flags, 29)) {
         unsigned count = 0;
         unsigned offset = writer->StartVariableSizedValue();
-        ListNode_1403d1b30* node = reinterpret_cast<ListNode_1403d1b30*>((char*)&this->objectives);
+        ListNode_1403d1b30* node = reinterpret_cast<ListNode_1403d1b30*>(&this->objectives);
         if (node) {
             do {
                 char* item = node->item;
@@ -2748,10 +2747,10 @@ void TESQuest::SaveGame_1403d1b30(BGSSaveGameBuffer* writer /* src: GUESS (mediu
             } while (node);
         }
         BGSSaveGameBuffer_WriteVariableSizedInt(writer, count, offset, 0);
-        flags = *reinterpret_cast<uint32_t*>((char*)((Struct_1403d1b30_a2*)writer)->changeFlags);
+        flags = *reinterpret_cast<uint32_t*>(((Struct_1403d1b30_a2*)writer)->changeFlags);
     }
     if (test_bit(flags, 28)) {
-        SpinLockGuard guard(reinterpret_cast<unsigned*>((char*)&this->aliasAccessLock));
+        SpinLockGuard guard(reinterpret_cast<unsigned*>(&this->aliasAccessLock));
 
         bool has248 = this->promoteTask != nullptr;
         SaveBytes((char*)writer, &has248, 1);
@@ -2760,7 +2759,7 @@ void TESQuest::SaveGame_1403d1b30(BGSSaveGameBuffer* writer /* src: GUESS (mediu
         SaveBytes((char*)writer, &count1, 4);
         if (count1) {
             BGSSaveGameBuffer* ctx = writer;
-            TESQuest_SaveAliasReferenceMap((char*)SCATTER_BODY(&this->refAliasMap), &ctx);
+            TESQuest_SaveAliasReferenceMap(SCATTER_BODY(&this->refAliasMap), &ctx);
         }
 
         uint32_t count2 = this->aliasedLocMap.capacity - this->aliasedLocMap.free;
@@ -2806,7 +2805,7 @@ void TESQuest::SaveGame_1403d1b30(BGSSaveGameBuffer* writer /* src: GUESS (mediu
             SaveBytes((char*)writer, &has240, 1);
         }
     }
-    if (test_bit(*reinterpret_cast<uint32_t*>((char*)((Struct_1403d1b30_a2*)writer)->changeFlags), 27)) {
+    if (test_bit(*reinterpret_cast<uint32_t*>(((Struct_1403d1b30_a2*)writer)->changeFlags), 27)) {
         SaveBytes((char*)writer, &this->currentInstanceID, 4);
         char* arr = (char*)&this->instanceData;
         uint32_t cnt = arr ? this->instanceData.size : 0;
@@ -2815,14 +2814,14 @@ void TESQuest::SaveGame_1403d1b30(BGSSaveGameBuffer* writer /* src: GUESS (mediu
             size_t off = 0;
             u64 rem = cnt;
             do {
-                Opaque_1403d1b30_elem* elem = (Opaque_1403d1b30_elem*)*reinterpret_cast<char**>(*reinterpret_cast<char**>(arr) + off);
+                BGSQuestInstanceText* elem = (BGSQuestInstanceText*)*reinterpret_cast<char**>(*reinterpret_cast<char**>(arr) + off);
                 BGSQuestInstanceText_SaveGame((char*)elem, writer);
                 off += 8;
                 --rem;
             } while (rem);
         }
     }
-    if (test_bit(*reinterpret_cast<uint32_t*>((char*)((Struct_1403d1b30_a2*)writer)->changeFlags), 26)) {
+    if (test_bit(*reinterpret_cast<uint32_t*>(((Struct_1403d1b30_a2*)writer)->changeFlags), 26)) {
         SaveBytes((char*)writer, &this->alreadyRun, 1);
     }
 }
@@ -2988,7 +2987,7 @@ void** TESQuest::GetGoodLocationsTestCharacter(void* outRef__p) {
             curObj = (TESObjectREFR*)newObj;
             TESQuest_pLocationsTestCharacter = (char*)newObj;
             if (oldObj) {
-                if ((((unsigned)_InterlockedExchangeAdd((volatile long*)&oldObj->_refCount, -1) - 1) & 0x3FFu) == 0)
+                if ((((unsigned)_InterlockedExchangeAdd(&oldObj->_refCount, -1) - 1) & 0x3FFu) == 0)
                     static_cast<BSHandleRefObject&>(*oldObj).DeleteThis();
                 curObj = (TESObjectREFR*)TESQuest_pLocationsTestCharacter;
             }
@@ -2999,7 +2998,7 @@ void** TESQuest::GetGoodLocationsTestCharacter(void* outRef__p) {
     }
     outRef->refr = cachedObj;
     if (cachedObj)
-        _InterlockedIncrement((volatile long*)&cachedObj->_refCount);  // AddRef for the caller
+        _InterlockedIncrement(&cachedObj->_refCount);  // AddRef for the caller
     outRef->refr = cachedObj;
     return (void**)outRef;  // src: GUESS (low)
 }
@@ -3042,7 +3041,7 @@ void TESQuest::RemoveBranch(int tableIndex /* src: GUESS (medium) */, unsigned l
     while (cur->key != key) {
         prev = cur;
         cur = cur->next;
-        if (cur == (EntryNode*)table->sentinel)  // sentinel node ends the chain
+        if (cur == table->sentinel)  // sentinel node ends the chain
             return;
     }
 
@@ -3115,7 +3114,7 @@ bool TESQuest::DoGetAliasedRef(int* key, int* out) {
             int wantedKey = *key;  // src: GUESS (low) key copy used in chain walk
             while (entry->key != wantedKey) {
                 entry = entry->next;
-                if (entry == (Entry*)self->sentinel) return found;
+                if (entry == self->sentinel) return found;
             }
             found = true;
             *out = entry->val;

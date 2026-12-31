@@ -1,6 +1,7 @@
 // name: Lock_Execute  // src: EXE (script command table entry 142080e30 "Lock": its execute function)
 // sub_140358c70: lock helper; calls lock routines and logs "Locked %s with lock level %d" when TLS flag set.
 #include "types/REFR_LOCK.h"
+#include "types/DoorTeleportData.h"
 #include "types/SCRIPT_FUNCTION__ScriptData.h"
 #include "types/SCRIPT_PARAMETER.h"
 #include "types/ScriptLocals.h"
@@ -11,9 +12,6 @@
 #include "global_names.h"  // global names
 struct REFR_LOCK;
 struct TESObjectREFR;
-
-// Opaque_140358c70_linked: an object the code only passes on; src: SHAPE (class not known)
-struct Opaque_140358c70_linked;
 
 extern "C" unsigned char REFR_LOCK_SetLocked(REFR_LOCK* self, char on);  // 140180d30
 extern "C" bool BGSOpenCloseForm_SetOpenState(void* self, char a, char b);  // 1401d9eb0
@@ -49,7 +47,7 @@ extern "C" char sub_140358c70(SCRIPT_PARAMETER* self /* src: GUESS (medium) */, 
         REFR_LOCK_SetLocked(lockObj, 1);
         form->AddLockChange();
         if (extraCount > 0) {
-            Opaque_140358c70_linked* linked = (Opaque_140358c70_linked*)TESObjectREFR_GetTeleport(form);  // src: GUESS (low) (returned by helper)
+            DoorTeleportData* linked = (DoorTeleportData*)TESObjectREFR_GetTeleport(form);  // src: GUESS (low) (returned by helper)
             if (linked)
                 DoorTeleportData_SetConnectedCellsPublic(linked, form, 0);
         }

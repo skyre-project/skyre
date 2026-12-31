@@ -2,6 +2,7 @@
 // Layout: types/BSPathBuilder.h
 // Part 3: methods whose helper headers / declarations cannot share a translation unit with BSPathBuilder.cpp.
 #include "types/PathingRequest.h"
+#include "types/IPathBuilderTracker.h"
 #include "types/BSPathBuilder.h"
 #include <intrin.h>
 #include "types/Struct_1411b6ab0.h"
@@ -22,8 +23,6 @@ struct Struct_141204a20_unk90_el {
 };
 static_assert(sizeof(Struct_141204a20_unk90_el) == 0x48, "Struct_141204a20_unk90_el layout");
 }
-// Opaque_141204a20_logSink: an object the code only passes on; src: SHAPE (class not known)
-struct Opaque_141204a20_logSink;
 namespace {
 struct Rec {
     unsigned data[14];
@@ -72,7 +71,7 @@ int BSPathBuilder::UpdatePathStartingAtVirtualNode(unsigned int startNodeIdx /* 
     SKD_FN(141204a20);
     Struct_141204a20* pathData = this->solution;  // src: GUESS (medium)
     int totalNodes = pathData->virtualNodeCount;  // src: GUESS (medium)
-    Opaque_141204a20_logSink* logSink = (Opaque_141204a20_logSink*)this->GetNullPathTracker();  // src: GUESS (medium)
+    IPathBuilderTracker* logSink = (IPathBuilderTracker*)this->GetNullPathTracker();  // src: GUESS (medium)
     IPathBuilderTracker_Message(logSink, (long long)"Update Path starting at virtual node %d (total node count %d)", startNodeIdx, totalNodes - 1);
 
     unsigned int outVirtIdx = 0xFFFFFFFF;  // src: GUESS (medium)

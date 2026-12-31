@@ -237,7 +237,7 @@ namespace {
 inline void releaseRef(char* o) {
     if (o) {
         char* rc = o + 0x20;
-        long old = _InterlockedExchangeAdd((volatile long*)&((NiRefObject*)rc)->_refCount, -1);
+        long old = _InterlockedExchangeAdd(&((NiRefObject*)rc)->_refCount, -1);
         if (((old - 1) & 0x3ff) == 0) ((NiRefObject*)rc)->DeleteThis();
     }
 }
@@ -334,13 +334,9 @@ struct RefGuard {
     }
 };
 }
-// Opaque_1406f0370_raw50: an object the code only passes on; src: SHAPE (class not known)
-struct Opaque_1406f0370_raw50;
 extern "C" Struct_140732de0* MiddleHighProcessData_ctor(Struct_140732de0* p);
 extern "C" void* HighProcessData_ctor(void* p);  // 14071b5f0
 extern "C" void* CachedValues_ctor(void* p);  // 140738640
-// Opaque_1406f04f0_raw60: an object the code only passes on; src: SHAPE (class not known)
-struct Opaque_1406f04f0_raw60;
 namespace {
 // Struct_1406f04f0_handle: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_1406f04f0_handle {
@@ -410,10 +406,10 @@ struct LockGuard {
                 if (((clib::BSSpinLock*)lockState)->lockCount == 1) {
                     ((clib::BSSpinLock*)lockState)->owningThread = 0;
                     _mm_mfence();
-                    _InterlockedCompareExchange((volatile long*)&((clib::BSSpinLock*)lockState)->lockCount, 0, 1);
+                    _InterlockedCompareExchange(&((clib::BSSpinLock*)lockState)->lockCount, 0, 1);
                     return;
                 }
-                _InterlockedDecrement((volatile long*)&((clib::BSSpinLock*)lockState)->lockCount);
+                _InterlockedDecrement(&((clib::BSSpinLock*)lockState)->lockCount);
             }
         }
     }
@@ -475,9 +471,9 @@ struct LockGuard_1406f2c20 {
                 if (v[1] == 1) {
                     *v = 0;
                     _mm_mfence();
-                    _InterlockedCompareExchange((volatile long*)(v + 1), 0, 1);
+                    _InterlockedCompareExchange((v + 1), 0, 1);
                 } else {
-                    _InterlockedDecrement((volatile long*)(v + 1));
+                    _InterlockedDecrement((v + 1));
                 }
             }
         }
@@ -557,9 +553,9 @@ struct LockGuard_1406f2ed0 {
                 if (((clib::BSSpinLock*)v19)->lockCount == 1) {
                     *(unsigned long*)v19 = 0;
                     _mm_mfence();
-                    _InterlockedCompareExchange((volatile long*)((unsigned long*)v19 + 1), 0, 1);
+                    _InterlockedCompareExchange(((unsigned long*)v19 + 1), 0, 1);
                 } else {
-                    _InterlockedDecrement((volatile long*)((unsigned long*)v19 + 1));
+                    _InterlockedDecrement(((unsigned long*)v19 + 1));
                 }
             }
         }
@@ -581,7 +577,7 @@ namespace {
 struct Functor {
     void* vt;
     unsigned* p;
-    __forceinline Functor(unsigned* q) : vt((void*)BSTArrayAllocatorFunctor_BSTSmallArrayHeapAllocator_8_vftable), p(q) {}
+    __forceinline Functor(unsigned* q) : vt(BSTArrayAllocatorFunctor_BSTSmallArrayHeapAllocator_8_vftable), p(q) {}
     ~Functor() {}
 };
 }
@@ -891,9 +887,9 @@ void AIProcess::Update(Actor* actor) {
             _mm_lfence();
             bool held = false;
             if (actor->referenceLock.owningThread == tid) {
-                _InterlockedIncrement((volatile long*)&actor->referenceLock.lockCount);
+                _InterlockedIncrement(&actor->referenceLock.lockCount);
                 held = true;
-            } else if (_InterlockedCompareExchange((volatile long*)&actor->referenceLock.lockCount, 1, 0) == 0) {
+            } else if (_InterlockedCompareExchange(&actor->referenceLock.lockCount, 1, 0) == 0) {
                 actor->referenceLock.owningThread = tid;
                 _mm_sfence();
                 held = true;
@@ -905,9 +901,9 @@ void AIProcess::Update(Actor* actor) {
                     if (actor->referenceLock.lockCount == 1) {
                         actor->referenceLock.owningThread = 0;
                         _mm_mfence();
-                        _InterlockedCompareExchange((volatile long*)&actor->referenceLock.lockCount, 0, 1);
+                        _InterlockedCompareExchange(&actor->referenceLock.lockCount, 0, 1);
                     } else {
-                        _InterlockedDecrement((volatile long*)&actor->referenceLock.lockCount);
+                        _InterlockedDecrement(&actor->referenceLock.lockCount);
                     }
                 }
             }
@@ -932,17 +928,17 @@ void AIProcess::Update(Actor* actor) {
     int sel;
     long long pk;
     int idx;
-    if (old) _InterlockedIncrement((volatile long*)&old->refCount);
+    if (old) _InterlockedIncrement(&old->refCount);
     if (AIProcess_CheckforNewPackage(this, actor, 0)) {
         force = 1;
         AIProcess_ClearCurrentDataforProcess(this, actor);
         Actor_AlertAccompanyToPackageChange(actor);
         AIProcess_SetLocationForPackage(this, actor, 0);
         TESPackage* nw = this->currentPackage.package;
-        if ((char*)old != (char*)nw) {
-            if (nw) _InterlockedIncrement((volatile long*)&nw->refCount);
+        if (old != nw) {
+            if (nw) _InterlockedIncrement(&nw->refCount);
             cur = nw;
-            if (old) _InterlockedDecrement((volatile long*)&old->refCount);
+            if (old) _InterlockedDecrement(&old->refCount);
         }
         if (cur) {
             char* t = (char*)cur->packTarg;
@@ -972,7 +968,7 @@ void AIProcess::Update(Actor* actor) {
                     arrestCopy = (Struct_1406e67c0_b0*)arrestRef;
                 }
                 if (((unsigned char (*)(void*, void*, long long, float, unsigned char))(*(const TESPackage_vtbl**)cur)->IsActorAtLocation)(cur, actor, 0, negOne, 0)) {
-                    if ((arrestCopy && (char*)arrestCopy->baseForm == pXMarkerHeading) ||
+                    if ((arrestCopy && arrestCopy->baseForm == pXMarkerHeading) ||
                         (cur->packLoc && PackageLocation_GetLocType((char*)cur->packLoc) == 3)) {
                         float v;
                         if (arrestCopy)
@@ -992,7 +988,7 @@ void AIProcess::Update(Actor* actor) {
                 if ((int)actor->Actor::GetProcessLevel() != 3) break;
                 if (!((unsigned char (*)(void*, void*, long long, float, unsigned char))(*(const TESPackage_vtbl**)cur)->IsActorAtLocation)(cur, actor, 0, negOne, 0)) break;
                 this->AddToProcedureIndexRunning(actor, 1);
-                if ((arrestCopy && (char*)arrestCopy->baseForm == pXMarkerHeading) ||
+                if ((arrestCopy && arrestCopy->baseForm == pXMarkerHeading) ||
                     (cur->packLoc && PackageLocation_GetLocType((char*)cur->packLoc) == 3)) {
                     if (arrestCopy)
                         actor->SetHeading(arrestCopy->angleZ);
@@ -1063,9 +1059,9 @@ void AIProcess::Update(Actor* actor) {
             case 0x30: {
                 char* held = 0;
                 if (targetRef) {
-                    TESObjectREFR* p = (TESObjectREFR*)((targetRef->formType == 0x3e) ? (char*)targetRef : 0);
+                    TESObjectREFR* p = ((targetRef->formType == 0x3e) ? targetRef : 0);
                     if (p) {
-                        _InterlockedIncrement((volatile long*)(int*)&p->_refCount);
+                        _InterlockedIncrement(&p->_refCount);
                         held = (char*)p;
                         bool run = true;
                         if (TESPackage_GetPackageSecondLocation((char*)cur)) {
@@ -1109,7 +1105,7 @@ postSwitch:
                 releaseRef((char*)targetRef);
                 releaseRef((char*)arrestRef);
                 releaseRef((char*)arrestCopy);
-                _InterlockedDecrement((long*)&cur->refCount);
+                _InterlockedDecrement(&cur->refCount);
                 return;
             }
             if (this->currentPackage.package && TESPackage_GetOncePerDay((char*)this->currentPackage.package)) {
@@ -1168,13 +1164,13 @@ postSwitch:
                     AIProcess_CheckforNewPackage_Priv(this, actor, true);
                 }
                 TESPackage* nw = this->currentPackage.package;
-                if ((char*)cur != (char*)nw) {
-                    if (nw) _InterlockedIncrement((volatile long*)&nw->refCount);
+                if (cur != nw) {
+                    if (nw) _InterlockedIncrement(&nw->refCount);
                     TESPackage* prevCur = cur;
                     cur = nw;
-                    if (prevCur) _InterlockedDecrement((volatile long*)&prevCur->refCount);
+                    if (prevCur) _InterlockedDecrement(&prevCur->refCount);
                 }
-                if ((char*)rdi != (char*)this->currentPackage.package) this->SetProcedureIndexRunning(0);
+                if (rdi != this->currentPackage.package) this->SetProcedureIndexRunning(0);
             }
         }
     }
@@ -1191,7 +1187,7 @@ tail:
         a->dateLastProcessed = (((unsigned)g_ProcessLists_UpdateProcessLists_int_2 << 4) | (unsigned)g_ProcessLists_UpdateProcessLists_int) << 9 | (unsigned)(int)g_ProcessLists_UpdateProcessLists_flag;
         this->skippedTimeStampForPathing = 0;
     }
-    if (cur) _InterlockedDecrement((long*)&cur->refCount);
+    if (cur) _InterlockedDecrement(&cur->refCount);
 }
 
 // sub_1406e7560  name: AIProcess::Update  // src: FO4_PDB (order: between 1406e2ac0 and 1406e81d0; bytes alike, no other candidate close, callees or strings agree, 1 direct neighbour paired; FO4 size 89, here 88)
@@ -1494,7 +1490,7 @@ bool AIProcess::ProcessActivate_Low(Actor* subjectActor /* src: GUESS (low) */, 
     SKD_FN(1406ed650);
     AIProcess* const self_ = this;
     TESPackage* pkg = self_->currentPackage.package;
-    RefGuard targetGuard((unsigned*)&this->target);
+    RefGuard targetGuard(&this->target);
     TESObjectREFR* targetRef = (TESObjectREFR*)targetGuard.p;
     if (!targetRef || (targetRef->formFlags & 0x20) != 0) {
         self_->SetTargetForPackage(subjectActor);
@@ -1671,7 +1667,7 @@ void AIProcess::MoveToHigh() {
         this->high = (HighProcessData*)obj10;
     }
     if (!this->cachedValues) {
-        Opaque_1406f0370_raw50* raw50 = (Opaque_1406f0370_raw50*)MemoryManager::Instance().Allocate(0x60, 0, false);  // src: GUESS (medium)
+        CachedValues* raw50 = (CachedValues*)MemoryManager::Instance().Allocate(0x60, 0, false);  // src: GUESS (medium)
         if (raw50)
             result = (CachedValues*)CachedValues_ctor(raw50);
         this->cachedValues = result;
@@ -1709,7 +1705,7 @@ void AIProcess::MoveToMiddleHigh() {
             obj338 = 0;
         *(void**)&this->middleHigh = obj338;
         if (!this->cachedValues) {
-            Opaque_1406f04f0_raw60* raw60 = (Opaque_1406f04f0_raw60*)MemoryManager::Instance().Allocate(0x60, 0, false);  // src: GUESS (medium) (0x60-byte block)
+            CachedValues* raw60 = (CachedValues*)MemoryManager::Instance().Allocate(0x60, 0, false);  // src: GUESS (medium) (0x60-byte block)
             if (raw60)
                 subObj = (CachedValues*)CachedValues_ctor(raw60);
             this->cachedValues = subObj;
@@ -1817,9 +1813,9 @@ unsigned char AIProcess::PerformInstantInteractionAnimationIfQueued(Actor* targe
                 if (lockObj[1] == 1) {
                     lockObj[0] = 0;
                     _mm_mfence();
-                    _InterlockedCompareExchange((volatile long*)(lockObj + 1), 0, 1);
+                    _InterlockedCompareExchange((lockObj + 1), 0, 1);
                 } else {
-                    _InterlockedDecrement((volatile long*)(lockObj + 1));
+                    _InterlockedDecrement((lockObj + 1));
                 }
             }
         }
@@ -2016,7 +2012,7 @@ void AIProcess::ClearUnusedWeaponAnimationSet(bool resetSlots /* src: GUESS (med
             WeaponAnimationLoadedCallback* oldPtr = (WeaponAnimationLoadedCallback*)mhFinal->weaponAnimationCallback;  // src: GUESS (medium) [retyped oldPtr -> WeaponAnimationLoadedCallback: GUESS (confidence: medium), read off the code]
             if (oldPtr) {
                 mhFinal->weaponAnimationCallback = 0;
-                if (_InterlockedExchangeAdd((volatile long*)&oldPtr->_refCount, -1) == 1)
+                if (_InterlockedExchangeAdd(&oldPtr->_refCount, -1) == 1)
                     ((void (*)(void*, int))(*(WeaponAnimationLoadedCallback_vtbl**)oldPtr)->__vecDelDtor)(oldPtr, 1);
             }
             *(short*)&((MiddleHighProcessData*)this->middleHigh)->requestedLeftHandEquipType = -1;
@@ -2303,7 +2299,7 @@ volatile long** AIProcess::GetGreetingInfo(volatile long** outRef /* src: GUESS 
 namespace {
 
 void ReleaseAvoidArea(Struct_1407a9f20* area) {
-    if (area && _InterlockedDecrement((volatile long*)&area->refCount) == 0) {
+    if (area && _InterlockedDecrement(&area->refCount) == 0) {
         BSTArray_dtor_6cf60((long long*)area);
         operator_delete_sized(area, sizeof(*area));
     }
@@ -2339,10 +2335,10 @@ void StepBackFromEvent(Actor* actor, SpectatorPackage* package, clib::NiPoint3& 
     path->goal.goalRadius = 64.0f;
 
     Struct_1407a9f20* const fighters = (Struct_1407a9f20*)package->CreateAvoidNodeArray();
-    if (fighters) _InterlockedIncrement((volatile long*)&fighters->refCount);
+    if (fighters) _InterlockedIncrement(&fighters->refCount);
     Struct_1407a9f20* const oldArea = (Struct_1407a9f20*)path->restrictions.avoidNodeArray;
     if (oldArea != fighters) {
-        if (fighters) _InterlockedIncrement((volatile long*)&fighters->refCount);
+        if (fighters) _InterlockedIncrement(&fighters->refCount);
         path->restrictions.avoidNodeArray = fighters;
         ReleaseAvoidArea(oldArea);
     }

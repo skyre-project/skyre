@@ -15,29 +15,17 @@ struct Opaque_140a6e170_v10;
 // Opaque_140a6e170_v19: an object the code only passes on; src: SHAPE (class not known)
 struct Opaque_140a6e170_v19;
 
-// Opaque_140a6e170_v24: an object the code only passes on; src: SHAPE (class not known)
-struct Opaque_140a6e170_v24;
-
 // Opaque_140a6e170_v25: an object the code only passes on; src: SHAPE (class not known)
 struct Opaque_140a6e170_v25;
 
-// Opaque_140a6e170_v26: an object the code only passes on; src: SHAPE (class not known)
-struct Opaque_140a6e170_v26;
-
 // Opaque_140a6e170_v27: an object the code only passes on; src: SHAPE (class not known)
 struct Opaque_140a6e170_v27;
-
-// Opaque_140a6e170_v28: an object the code only passes on; src: SHAPE (class not known)
-struct Opaque_140a6e170_v28;
 
 // Opaque_140a6e170_v29: an object the code only passes on; src: SHAPE (class not known)
 struct Opaque_140a6e170_v29;
 
 // Opaque_140a6e170_v31: an object the code only passes on; src: SHAPE (class not known)
 struct Opaque_140a6e170_v31;
-
-// Opaque_140a6e170_v6: an object the code only passes on; src: SHAPE (class not known)
-struct Opaque_140a6e170_v6;
 
 namespace {
 // Struct_140a6e170_a2: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
@@ -159,7 +147,7 @@ extern "C" void sub_140a6e170(void* a1, Struct_140a6e170_a2* info /* src: GUESS 
     for (unsigned int i = 0; i < count; ++i) {
         TempVal tmp;
         const char* s = ((const char**)(info->fileNames))[i];
-        Opaque_140a6e170_v6* fileNode = (Opaque_140a6e170_v6*)Json_Value_ctor_7be00(tmp.buf, s);
+        JsonValueNode* fileNode = (JsonValueNode*)Json_Value_ctor_7be00(tmp.buf, s);
         Value** filesArray = (Value**)Json_Value_at_7d8b0((void**)document.buf, "Files");
         Value* fileSlot = Json_Value_at_7d610(filesArray, i);
         Json_Value_assign((char*)fileSlot, (char*)fileNode);
@@ -232,21 +220,21 @@ extern "C" void sub_140a6e170(void* a1, Struct_140a6e170_a2* info /* src: GUESS 
         if (info->title) {
             title = (const char*)info->title;
         }
-        Opaque_140a6e170_v24* titleNode = (Opaque_140a6e170_v24*)Json_Value_ctor_7be00(holderJson.buf, title);
+        JsonValueNode* titleNode = (JsonValueNode*)Json_Value_ctor_7be00(holderJson.buf, title);
         Opaque_140a6e170_v25* titleSlot = (Opaque_140a6e170_v25*)Json_Value_at_7d8b0((void**)document.buf, "Title");
         Json_Value_assign((char*)titleSlot, (char*)titleNode);
     }
 
     {
         TempVal holderJson;
-        Opaque_140a6e170_v26* timestampNode = (Opaque_140a6e170_v26*)Json_Value_ctor_7bf80(holderJson.buf, (char*)info->timestamp);
+        JsonValueNode* timestampNode = (JsonValueNode*)Json_Value_ctor_7bf80(holderJson.buf, (char*)info->timestamp);
         Opaque_140a6e170_v27* timestampSlot = (Opaque_140a6e170_v27*)Json_Value_at_7d8b0((void**)document.buf, "Timestamp");
         Json_Value_assign((char*)timestampSlot, (char*)timestampNode);
     }
 
     {
         TempVal holderJson;
-        Opaque_140a6e170_v28* achievementNode = (Opaque_140a6e170_v28*)Json_Value_ctor_7bfa0(holderJson.buf, (char*)(uintptr_t)(info->isAchievementSafe));
+        JsonValueNode* achievementNode = (JsonValueNode*)Json_Value_ctor_7bfa0(holderJson.buf, (char*)(uintptr_t)(info->isAchievementSafe));
         Opaque_140a6e170_v29* achievementSlot = (Opaque_140a6e170_v29*)Json_Value_at_7d8b0((void**)document.buf, "AchievementSafe");
         Json_Value_assign((char*)achievementSlot, (char*)achievementNode);
     }

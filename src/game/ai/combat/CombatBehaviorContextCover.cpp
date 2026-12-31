@@ -1,6 +1,7 @@
 // CombatBehaviorContextCover: the methods of the class, one per function of the original (docs/code-layout.md).
 // Layout: types/CombatBehaviorContextCover.h
 #include "types/CombatBehaviorContextCover.h"
+#include "types/Actor.h"
 #include "types/CombatController.h"
 #include "types/NiRefObject.h"
 #include "types/CombatCoverLocation.h"
@@ -18,8 +19,6 @@ static_assert(sizeof(Struct_1408d3180_unk158) == 0x28, "Struct_1408d3180_unk158 
 }
 // Opaque_140875d90_mgr3: an object the code only passes on; src: SHAPE (class not known)
 struct Opaque_140875d90_mgr3;
-// Opaque_1408d3180_ptr0: an object the code only passes on; src: SHAPE (class not known)
-struct Opaque_1408d3180_ptr0;
 // Opaque_1408d3180_ref0: an object the code only passes on; src: SHAPE (class not known)
 struct Opaque_1408d3180_ref0;
 namespace {
@@ -105,10 +104,10 @@ unsigned int CombatBehaviorContextCover::CheckCoverLocation() {
         HandleOrPtr firstSlotPair = GetSlot0((CombatController*)proc0);
 
         Opaque_1408d3180_ref0* ref0 = nullptr;
-        Opaque_1408d3180_ptr0* ptr0;
+        Actor* ptr0;
         RefPairGuard firstSlotGuard(firstSlotPair);
         ref0 = (Opaque_1408d3180_ref0*)firstSlotGuard.ref;
-        ptr0 = (Opaque_1408d3180_ptr0*)firstSlotGuard.ptr;
+        ptr0 = (Actor*)firstSlotGuard.ptr;
 
         tlsObj = (Struct_1408d3180_tlsObj*)tls_currentThread;
         Opaque_140875d90_mgr3* proc1 = (Opaque_140875d90_mgr3*)(tlsObj->controller)->unk20;

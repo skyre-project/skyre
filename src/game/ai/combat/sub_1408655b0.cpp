@@ -3,9 +3,7 @@
 #include <stdint.h>
 #include <math.h>
 #include "global_names.h"  // global names
-
-// Opaque_1408655b0_itemPtr: an object the code only passes on; src: SHAPE (class not known)
-struct Opaque_1408655b0_itemPtr;
+#include "types/CombatThreat.h"
 
 // Opaque_1408655b0_target: an object the code only passes on; src: SHAPE (class not known)
 struct Opaque_1408655b0_target;
@@ -136,7 +134,7 @@ extern "C" bool sub_1408655b0(ScatterTable* scatter /* src: GUESS (medium) */, F
                 // half-angle cone test; DAT_1420a3760 is a cone-angle setting in degrees
                 if (fabsf(angle) < fCombatThreatViewCone * 0.017453292f * 0.5f) {
                     float radius = ctx->radius;  // src: GUESS (medium) (filter radius)
-                    Opaque_1408655b0_itemPtr* itemPtr = (Opaque_1408655b0_itemPtr*)cur->value;  // src: GUESS (medium) (entry object passed to the bounds check)
+                    CombatThreat* itemPtr = (CombatThreat*)cur->value;  // src: GUESS (medium) (entry object passed to the bounds check)
                     Opaque_1408655b0_target* target = (Opaque_1408655b0_target*)ctx->boundsTarget;  // src: GUESS (medium) (bounds comparison target)
                     uint8_t buf[64];  // src: GUESS (low) (scratch output for the bounds query)
                     buf[0] = 0xFF;

@@ -2,7 +2,7 @@
 // Layout: types/BSSubIndexTriShape.h
 // Part 2: methods whose helper headers / declarations cannot share a translation unit with BSSubIndexTriShape.cpp.
 #include "types/BSSubIndexTriShape.h"
-#include "types/Struct_140518fa0.h"
+#include "types/BSSubIndexTriShape.h"
 #include "types/Struct_BSSubIndexTriShape_segmentData_el.h"
 
 namespace {

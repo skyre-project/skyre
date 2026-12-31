@@ -2,7 +2,7 @@
 // locals: src: GUESS (confidence: medium) (named from their use)
 // sub_140d84b90: resolve child node, refcount it, rebind via sub_140d41da0, set tag bytes.
 #include "types/GASFnCall.h"
-#include "types/Struct_140d192f0.h"
+#include "types/GASEnvironment.h"
 #include "types/GFxASCharacter.h"
 #include "types/Struct_140d0f5e0.h"
 #include "global_names.h"  // global names
@@ -50,20 +50,20 @@ extern "C" char sub_140d84b90(GASFnCall* object /* src: GUESS (low) */) {
     resultValue->valueType = 2;
     resultValue->boolValue = 0;
     char r;
-    if ((*(int*)(uint32_t*)&object->NArgs) >= 1) {
+    if ((*(int*)&object->NArgs) >= 1) {
         Struct_140d84b90_v5* target;
         if (*GASFnCall_Arg(object, 0) == 7) {
             char* characterArgument = GASFnCall_Arg(object, 0);
-            target = (Struct_140d84b90_v5*)GASValue_ToASCharacter(characterArgument, (Struct_140d192f0*)object->Env);
+            target = (Struct_140d84b90_v5*)GASValue_ToASCharacter(characterArgument, (GASEnvironment*)object->Env);
             if (target)
                 ++target->RefCount;
         } else {
             char* targetArgument = GASFnCall_Arg(object, 0);
-            Struct_140d192f0* unk30 = (Struct_140d192f0*)object->Env;
+            GASEnvironment* unk30 = object->Env;
             if ((unsigned char)(*targetArgument - 3) <= 1) {
                 char* levelArgument = GASFnCall_Arg(object, 0);
                 int key = GASValue_ToInt32((Val*)levelArgument, (char*)unk30);
-                void* movieRoot = ((RetFn)GASEnvironment_GetMovieRoot)((char*)(Struct_140d192f0*)object->Env);
+                void* movieRoot = ((RetFn)GASEnvironment_GetMovieRoot)((char*)(GASEnvironment*)object->Env);
                 target = (Struct_140d84b90_v5*)GFxMovieRoot_GetLevelMovie(movieRoot, key);
                 if (target)
                     ++target->RefCount;
@@ -71,7 +71,7 @@ extern "C" char sub_140d84b90(GASFnCall* object /* src: GUESS (low) */) {
                 char* pathArgument = GASFnCall_Arg(object, 0);
                 Struct_140d84b90_v17* path;
                 GASValue_ToStringImpl(pathArgument, (long long*)&path, (long long)unk30, -1, 0);
-                target = (Struct_140d84b90_v5*)GASEnvironment_FindTarget((Struct_140d192f0*)object->Env, (long long*)&path, 0);
+                target = (Struct_140d84b90_v5*)GASEnvironment_FindTarget((GASEnvironment*)object->Env, (long long*)&path, 0);
                 if (target)
                     ++target->RefCount;
                 if (--path->refCount == 0)
@@ -79,7 +79,7 @@ extern "C" char sub_140d84b90(GASFnCall* object /* src: GUESS (low) */) {
             }
         }
         if (target) {
-            char* v14 = (char*)((RetFn)GASEnvironment_GetMovieRoot)((char*)(Struct_140d192f0*)object->Env);
+            char* v14 = (char*)((RetFn)GASEnvironment_GetMovieRoot)((char*)(GASEnvironment*)object->Env);
             GFxMovieRoot_AddLoadQueueEntry(v14, target, str_Empty_19, 0, 0);
             Struct_140d0f5e0* secondResult = (Struct_140d0f5e0*)(*(char**)(uint64_t*)&object->Result);
             GASValue_DropRefs((unsigned char*)secondResult);

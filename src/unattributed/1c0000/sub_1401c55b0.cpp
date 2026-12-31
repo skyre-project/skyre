@@ -1,6 +1,7 @@
 // name: BSTArray<TESFile *,BSTArrayHeapAllocator>::ForEach<<lambda_cdd531773f32ff55273e9e324ed2d19e> >  // src: FO4_PDB (??$ForEach@V<lambda_cdd531773f32ff55273e9e324ed2d19e>@@@?$BSTArray@PEAVTESFile@@VBSTArrayHeapAllocator@@@@QEBA?AW4ForEachResult@BSContainer@@AEBV<lambda_cdd531773f32ff55273e9e324ed2d19e>@@@Z, best candidate within its source file (tools: small pool), confidence: low: score 13.2, 4.5 above the next one)
 // sub_1401c55b0 (SkyrimSE.exe 1.7.104.0): scan list (count u32 at +0x10, base self[0]); flag byte at *p2[0] set to 1 when any entry passes the filter; return flag == 0
 #include "global_names.h"  // global names
+#include "types/TESFile.h"
 struct TESFile;
 
 namespace {
@@ -19,9 +20,6 @@ struct Struct_1401c55b0_flagPtr {
 };
 static_assert(sizeof(Struct_1401c55b0_flagPtr) == 0x8, "Struct_1401c55b0_flagPtr layout");
 }
-
-// Opaque_1401c55b0_obj: an object the code only passes on; src: SHAPE (class not known)
-struct Opaque_1401c55b0_obj;
 
 namespace {
 // Struct_1401c55b0_self: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
@@ -44,8 +42,8 @@ extern "C" int sub_1401c55b0(Struct_1401c55b0_self* self /* src: GUESS (medium) 
     void** entryEnd = entry + self->count;  // src: GUESS (medium) one past last element
     if (entry == entryEnd) return true;
     do {
-        Opaque_1401c55b0_obj* obj = (Opaque_1401c55b0_obj*)*entry;  // src: GUESS (medium) current list item
-        if (obj != 0 && TESFile_IsCompiledFile((TESFile*)obj) != 0 && TESFile_GetCompileIndex(obj) != 0 &&
+        TESFile* obj = (TESFile*)*entry;  // src: GUESS (medium) current list item
+        if (obj != 0 && TESFile_IsCompiledFile(obj) != 0 && TESFile_GetCompileIndex(obj) != 0 &&
             BSGameDataSystemUtility_IsDLCMasterOrCCFile((const char*)((Struct_1401c55b0_obj*)obj)->fileName) == 0 && sub_140a69260(g_Main_Init_ptr, ((Struct_1401c55b0_obj*)obj)->fileName) == 0) {
             // item passes the filter: mark the output flag
             *(char*)flagPtr->foundFlag = 1;

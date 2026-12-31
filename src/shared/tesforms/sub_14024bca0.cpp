@@ -1,7 +1,7 @@
 // name: RagDollData::CreateRagDollBoneArray  // src: FO4_PDB (order: between 14024b180 and 14024c2d0; bytes partly alike, no other candidate close, callees or strings agree, 1 direct neighbour paired; FO4 size 220, here 298)
 // sub_14024bca0 -- reset: free the old slot table, then for an object with a (virtual +0x380) sub-object compute a slot count,
 // allocate a zero-initialised table of 0x1c-byte slots and hand it to the filler.
-#include "types/Struct_14024b4e0.h"
+#include "types/RagDollData.h"
 #include "types/MemoryManager.h"
 #include <intrin.h>
 #include "skd_ints.h"
@@ -47,7 +47,7 @@ static_assert(sizeof(Struct_14024bca0_subObj) == 0x8, "Struct_14024bca0_subObj l
 extern "C" unsigned char RagDollData_CountRagDollBones(void*);  // 14024bbe0
 extern "C" void* MemoryManager_Allocate_0ba30(unsigned long long);  // 14010ba30
 extern "C" unsigned char RagDollData_UpdateRagDollDataFromNode(void*, void*, void*, char);  // 14024bdd0
-extern "C" void sub_14024bca0(Struct_14024b4e0* self /* src: GUESS (medium) */, void** obj /* src: GUESS (medium) */, Opaque_14024bca0_unusedA* unusedA /* src: GUESS (low) unused by this body */, char unusedB /* src: GUESS (low) unused by this body */) {
+extern "C" void sub_14024bca0(RagDollData* self /* src: GUESS (medium) */, void** obj /* src: GUESS (medium) */, Opaque_14024bca0_unusedA* unusedA /* src: GUESS (low) unused by this body */, char unusedB /* src: GUESS (low) unused by this body */) {
     self->boneCount = 0;
     void* oldTable = self->boneArray;  // src: GUESS (medium) previous slot table, freed below
     MemoryManager::Instance().Deallocate(oldTable, 0);

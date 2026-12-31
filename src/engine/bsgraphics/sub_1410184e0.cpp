@@ -13,9 +13,6 @@ struct BSLines;
 // Opaque_1410184e0_bitangents: an object the code only passes on; src: SHAPE (class not known)
 struct Opaque_1410184e0_bitangents;
 
-// Opaque_1410184e0_block: an object the code only passes on; src: SHAPE (class not known)
-struct Opaque_1410184e0_block;
-
 // Opaque_1410184e0_boneIndices: an object the code only passes on; src: SHAPE (class not known)
 struct Opaque_1410184e0_boneIndices;
 
@@ -68,11 +65,11 @@ extern "C" BSLines* sub_1410184e0(unsigned lineCount, const uint16_t* indices, u
     ScrapHeap* heap = MemoryManager_GetThreadScrapHeap_dd7e0(game::Memory(), nullptr);
     packVertices(nullptr);  // only asks for the size
     Opaque_1410184e0_vertices* vertices = (Opaque_1410184e0_vertices*)heap->Allocate(vertexBytes, 8);
-    uint64_t vertexLayout = packVertices((void*)vertices);
+    uint64_t vertexLayout = packVertices(vertices);
     BSGraphicsBufferPairRecord* buffers = sub_14100cfb0(&BSGraphics_gRenderer, vertices, vertexBytes, vertexLayout, vertexCount, (void*)indices, 2 * lineCount);
     heap->Deallocate((unsigned long long)vertices);
 
-    Opaque_1410184e0_block* block = (Opaque_1410184e0_block*)game::Allocate(sizeof(BSLines));
+    BSLines* block = (BSLines*)game::Allocate(sizeof(BSLines));
     BSLines* lines = block ? BSLines_ctor_70bc0(block, buffers, (void*)vertexLayout, vertexCount, lineCount) : nullptr;
     NiBound_ComputeFromData(&lines->modelBound, vertexCount, (void*)positions);
     return lines;

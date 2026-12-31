@@ -1,6 +1,7 @@
 // BGSPackageDataRef: the methods of the class, one per function of the original (docs/code-layout.md).
 // Layout: types/BGSPackageDataRef.h
 #include "module_tls.h"
+#include "types/BGSAIWorldLocationRefRadius.h"
 #include "types/BSHandleRefObject.h"
 #include "types/NiRefObject.h"
 #include "tls_block.h"  // ModuleTlsBlock: typing view of the module TLS block
@@ -92,9 +93,6 @@ static_assert(sizeof(Struct_140453cc0_entry) == 0x10, "Struct_140453cc0_entry la
 
 // Opaque_140453d40_unused: an object the code only passes on; src: SHAPE (class not known)
 struct Opaque_140453d40_unused;
-
-// Opaque_1404539e0_dataPtr: an object the code only passes on; src: SHAPE (class not known)
-struct Opaque_1404539e0_dataPtr;
 
 // Opaque_1404539e0_inRef: an object the code only passes on; src: SHAPE (class not known)
 struct Opaque_1404539e0_inRef;
@@ -247,7 +245,7 @@ __int64 BGSPackageDataRef::AllocateLocation(Struct_1404539e0* refs /* src: GUESS
             chosen = target;
         }
     }
-    Opaque_1404539e0_dataPtr* dataPtr = (Opaque_1404539e0_dataPtr*)(chosen ? (void**)&target : (void**)&ref0);  // src: GUESS (low)
+    BGSAIWorldLocationRefRadius* dataPtr = (BGSAIWorldLocationRefRadius*)(chosen ? (void**)&target : (void**)&ref0);  // src: GUESS (low)
     __int64 result = BGSAIWorldLocationRefRadius_Allocate((void**)dataPtr, value);
 
     if (target) {
@@ -389,10 +387,10 @@ long long BGSPackageDataRef::InternalLoad(TESFile* tesFile /* src: GUESS (medium
         B12 ptdaChunk;  // src: GUESS (medium) (PTDA tag, 12-byte payload)
         ptdaChunk.q = 0;
         ptdaChunk.d = 0;
-        if (*((char*)&tesFile->isBigEndian) && tesFile->actualChunkSize < 0xC)
+        if (*(&tesFile->isBigEndian) && tesFile->actualChunkSize < 0xC)
             ByteSwapWordPair(&ptdaChunk);
         tesFile->ReadData(&ptdaChunk, 0xC);
-        if (*((char*)&tesFile->isBigEndian))
+        if (*(&tesFile->isBigEndian))
             ByteSwapWordPair(&ptdaChunk);
         tesFile->NextChunk();
         recordData = (Struct_140453f60_recordData*)PackageTarget_ctor_a5930(resultBuf, &ptdaChunk);
@@ -402,10 +400,10 @@ long long BGSPackageDataRef::InternalLoad(TESFile* tesFile /* src: GUESS (medium
         B16 ptdtChunk;  // src: GUESS (medium) (PTDT tag, 16-byte payload)
         ptdtChunk.a = 0;
         ptdtChunk.b = 0;
-        if (*((char*)&tesFile->isBigEndian) && tesFile->actualChunkSize < 0x10)
+        if (*(&tesFile->isBigEndian) && tesFile->actualChunkSize < 0x10)
             PACK_TARG_FILE_Endian(&ptdtChunk);
         tesFile->ReadData(&ptdtChunk, 0x10);
-        if (*((char*)&tesFile->isBigEndian))
+        if (*(&tesFile->isBigEndian))
             PACK_TARG_FILE_Endian(&ptdtChunk);
         tesFile->NextChunk();
         recordData = (Struct_140453f60_recordData*)TESPackage_CopyPackageTarget(resultBuf, &ptdtChunk);
@@ -447,7 +445,7 @@ void BGSPackageDataRef::AddTagEntry() {
         if (node->next) {
             while (node->key != kPackageDataRef2TypeName) {
                 node = (Struct_140454090_node*)node->next;
-                if ((char*)node == (char*)manager->endMarker)
+                if (node == manager->endMarker)
                     goto done;
             }
             {

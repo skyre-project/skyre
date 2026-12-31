@@ -34,9 +34,6 @@ struct Struct_140485e60_smartPtr {
 }
 
 namespace {
-}
-
-namespace {
 // Struct_140486000_arContext: the fields this code uses; src: SHAPE (1 accesses, class not known)
 struct Struct_140486000_arContext {
     unsigned char _pad_0[0x10];
@@ -51,15 +48,6 @@ struct Struct_140485e10_unk00 {
     void* packageData;  // 10  src: GUESS (low)
 };
 static_assert(sizeof(Struct_140485e10_unk00) == 0x18, "Struct_140485e10_unk00 layout");
-}
-
-namespace {
-// Struct_140485e60_actor: the part of an object this function uses; src: SHAPE (a view, class not known)
-struct Struct_140485e60_actor {
-    unsigned char _pad_0[0xF8];
-    long long currentProcess;  // F8  src: GUESS (medium)
-};
-static_assert(sizeof(Struct_140485e60_actor) == 0x100, "Struct_140485e60_actor layout");
 }
 
 namespace {
@@ -313,7 +301,7 @@ char BGSProcedureSit::InitActorLocation(void** ownerPair /* src: GUESS (low) */,
     SKD_FN(140485e60);
     long long status;  // src: GUESS (medium)
     char* furnitureEntry;  // src: GUESS (low)
-    Struct_140485e60_actor* actor;  // src: GUESS (medium)
+    Actor* actor;  // src: GUESS (medium)
     long long secondaryArg;  // src: GUESS (low)
     int* smartHandle;  // src: GUESS (medium)
     Struct_140485e60_heldRef* heldRef;  // src: GUESS (low)
@@ -333,7 +321,7 @@ char BGSProcedureSit::InitActorLocation(void** ownerPair /* src: GUESS (low) */,
             furnitureEntry = (char*)(status - 8);
             if (status != 8) {
                 BGSVisitProceduresInitActorLocation_SetInitialTarget((char*)outBuf, furnitureEntry);
-                actor = (Struct_140485e60_actor*)*(long long*)(*ownerPair);
+                actor = (Actor*)*(long long*)(*ownerPair);
                 status = Actor_DoesFly((char*)actor);
                 if ((char)status) {
                     secondaryArg = (((long long*)(*ownerPair)))[1];
@@ -343,7 +331,7 @@ char BGSProcedureSit::InitActorLocation(void** ownerPair /* src: GUESS (low) */,
                     smartPtr = 0;
                     BSPointerHandleManagerInterface_GetSmartPointer_7ed00((unsigned*)smartHandle, (char**)&smartPtr);
                     heldRef = smartPtr;
-                    if (!smartPtr || (status = ((IAITarget*)furnitureEntry)->IsValidTarget_7((void*)callArgs, (void*)smartPtr),  // class: GUESS (confidence: medium) (read, not recorded)
+                    if (!smartPtr || (status = ((IAITarget*)furnitureEntry)->IsValidTarget_7(callArgs, smartPtr),  // class: GUESS (confidence: medium) (read, not recorded)
                                       !(char)status)) {
                         ((IAITarget*)furnitureEntry)->GetObjectA(&handleVal, callArgs);
                         lookupOut[0] = 0;

@@ -2,6 +2,7 @@
 // locals: src: GUESS (confidence: medium) (named from their use)
 // Computes atan2 of two projected components of a1, stores the angle in the state object and sets its tag to 3.
 #include "types/GASFnCall.h"
+#include "types/GASEnvironment.h"
 #include "types/Struct_140d0c7f0.h"
 
 namespace {
@@ -23,9 +24,9 @@ extern "C" double atan2_a9aa4(double y, double x);  // 1415a9aa4
 // locals: src: GUESS (confidence: high) (named from their use)
 extern "C" void sub_140db6dd0(GASFnCall* self /* src: GUESS (medium) */) {
     char* firstArgument = (char*)GASFnCall_Arg(self, 0);
-    double argumentY = GASValue_ToNumber((Val*)firstArgument, (char*)(Struct_140d192f0*)self->Env);
+    double argumentY = GASValue_ToNumber((Val*)firstArgument, (char*)(GASEnvironment*)self->Env);
     char* secondArgument = (char*)GASFnCall_Arg(self, 1);
-    double argumentX = GASValue_ToNumber((Val*)secondArgument, (char*)(Struct_140d192f0*)self->Env);
+    double argumentX = GASValue_ToNumber((Val*)secondArgument, (char*)(GASEnvironment*)self->Env);
     double unk08 = atan2_a9aa4(argumentY, argumentX);
     Struct_140db6dd0_v7* resultValue = (Struct_140db6dd0_v7*)(*(char**)(uint64_t*)&self->Result);
     if (resultValue->T >= 5)

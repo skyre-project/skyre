@@ -598,9 +598,6 @@ struct Opaque_1407121d0_old;
 // Opaque_1407121d0_owner: an object the code only passes on; src: SHAPE (class not known)
 struct Opaque_1407121d0_owner;
 
-// Opaque_1407182a0_v22: an object the code only passes on; src: SHAPE (class not known)
-struct Opaque_1407182a0_v22;
-
 namespace {
 // Struct_1406eddf0_chr_unkF8: a record only this function uses, as far as it is known; src: SHAPE (pointee of Struct_1406eddf0_chr::unkF8; class not known)
 struct Struct_1406eddf0_chr_unkF8 {
@@ -737,7 +734,7 @@ struct RefGuard {
         TESObjectREFR* block = (TESObjectREFR*)refBlock;  // src: GUESS (medium) local copy of the guarded block
         if (block) {
             // release: drop the count at +0x28, destroy the +0x20 object when it hits zero
-            if (((_InterlockedExchangeAdd((volatile long*)&block->_refCount, -1) - 1) & 0x3FF) == 0)
+            if (((_InterlockedExchangeAdd(&block->_refCount, -1) - 1) & 0x3FF) == 0)
                 ((NiRefObject*)(&static_cast<BSHandleRefObject&>(*block)))->DeleteThis();
         }
     }
@@ -773,7 +770,7 @@ struct RefPtr {
     __forceinline ~RefPtr() {
         if (p) {
             char* h = p + 0x20;  // src: GUESS (medium) (smart-pointer control block)
-            if (((_InterlockedExchangeAdd((volatile long*)&((NiRefObject*)h)->_refCount, -1) - 1) & 0x3ff) == 0)
+            if (((_InterlockedExchangeAdd(&((NiRefObject*)h)->_refCount, -1) - 1) & 0x3ff) == 0)
                 ((NiRefObject*)h)->DeleteThis();
         }
     }
@@ -980,7 +977,7 @@ struct Ref28_1406f5b00 {
     long long p;
     __forceinline ~Ref28_1406f5b00() {
         if (p) {
-            int o = _InterlockedExchangeAdd((long*)&((TESObjectREFR*)p)->_refCount, -1);
+            int o = _InterlockedExchangeAdd(&((TESObjectREFR*)p)->_refCount, -1);
             if (((unsigned)(o - 1) & 0x3ff) == 0)
                 ((NiRefObject*)(&static_cast<BSHandleRefObject&>(*(TESObjectREFR*)p)))->DeleteThis();  // retail: rcx = the object
         }
@@ -1670,7 +1667,7 @@ struct RefrPtr {
     __forceinline ~RefrPtr() {
         if (p) {
             char* rc = (char*)&((Struct_p_p_3*)p)->unk20[0];
-            if (((_InterlockedExchangeAdd((volatile long*)&((NiRefObject*)rc)->_refCount, -1) - 1) & 0x3FF) == 0)
+            if (((_InterlockedExchangeAdd(&((NiRefObject*)rc)->_refCount, -1) - 1) & 0x3FF) == 0)
                 ((NiRefObject*)rc)->DeleteThis();
         }
     }
@@ -1835,7 +1832,7 @@ long long AIProcess::ProcessGreet(Actor* actorRef /* src: GUESS (low) */, TESTop
         }
     }
     Actor_DialogueConversationCallBack(actorRef->formID, 1);
-    ((VF)(*(const TESObjectREFR_vtbl**)((long long*)actorRef))->UpdateSoundCallBack)((long long*)actorRef);  // class: RECORDED (receiver seen in the original game)
+    ((VF)(*(const TESObjectREFR_vtbl**)(actorRef))->UpdateSoundCallBack)(actorRef);  // class: RECORDED (receiver seen in the original game)
 
     if (heldRef != 0) {
         int newRefCount = _InterlockedExchangeAdd((long*)&((Struct_1406e9d90_heldRef_b*)heldRef)->refCount[0], -1);
@@ -1859,7 +1856,7 @@ void AIProcess::SavePackageToExtraData(Actor* other) {
     SKD_FN(1406eab20);
     if (this->currentPackage.package != nullptr) {
         if (TESPackage_GetIsCreated(this->currentPackage.package) == 0) {
-            RefGuard guard((void*)&this->target);  // guards the target handle
+            RefGuard guard(&this->target);  // guards the target handle
             unsigned char flagBits = this->lowProcessFlags;  // src: GUESS (medium) flag byte from +0x136
             unsigned targetId = this->target;  // src: GUESS (medium) copy of target handle at +0x114
             ExtraDataList_SetPackageExtra(&other->extraList, (long long)this->currentPackage.package, this->currentPackage.currentProcedureIndex, &targetId,
@@ -1887,7 +1884,7 @@ void AIProcess::LoadPackageFromExtraData(Actor* actor /* src: GUESS (high) */) {
     SKD_FN(1406eac50);
     ExtraDataList* mid = (ExtraDataList*)&actor->extraList;  // src: COMMONLIB (TESObjectREFR::extraList; the saved middle-process data lives in its extras)
     if (ExtraDataList_GetPackageExtra(mid)) {
-        if ((actor->formType == FormType::kActorCharacter ? ((char*)actor) : 0) != 0) AIProcess_ClearCurrentDataforProcess(this, actor);
+        if ((actor->formType == FormType::kActorCharacter ? (actor) : 0) != 0) AIProcess_ClearCurrentDataforProcess(this, actor);
         {
             char tmp[8];  // src: GUESS (low) (out buffer for handle lookup)
             RefPtr ref;  // src: GUESS (medium) (owner ref resolved from handle)
@@ -2165,7 +2162,7 @@ void AIProcess::ProcessAlarm_Low(Actor* actorArg /* src: GUESS (medium) */) {
         if (actor->GetDistanceSqFromReference((TESObjectREFR*)g_pPlayer, 0, 0) > 12250000.0f) {
             if (((TESObjectREFR*)g_pPlayer)->GetWorldSpace()) {
                 TESWorldSpace* playerWorld = ((TESObjectREFR*)g_pPlayer)->GetWorldSpace();  // src: GUESS (medium)
-                if (((void*)playerWorld) == actor->GetWorldSpace())
+                if ((playerWorld) == actor->GetWorldSpace())
                     actor->EndInterruptPackage(0);
             }
         }
@@ -2176,7 +2173,7 @@ void AIProcess::ProcessAlarm_Low(Actor* actorArg /* src: GUESS (medium) */) {
 void AIProcess::RemoveSpokenToActor(Actor* key /* src: GUESS (medium) */) {
     SKD_FN(1406f3840);
     if (this->high != 0 && key != 0) {
-        SpinG g((char*)&this->high->lastSpokenToLock);  // src: GUESS (medium) lock guarding high-process list
+        SpinG g(&this->high->lastSpokenToLock);  // src: GUESS (medium) lock guarding high-process list
         char buf[8];  // src: GUESS (low) scratch for key conversion
         unsigned* keyPtr = key->GetHandle((unsigned*)buf);  // src: GUESS (medium) key handle via TESObjectREFR::GetHandle
         HighProcessData* highList = this->high;  // src: GUESS (medium)
@@ -2275,7 +2272,7 @@ void AIProcess::CallforHelp(TESObjectREFR* actor /* src: GUESS (medium) */, Stru
     if (actor->GetInterior())
         TESObjectCELL_EnumReferencesCloseToPointFromInterior((QNode*)actor->parentCell, &actor->data.location, (float)iCrimeAlarmRecDistance, &actor->data.location, (float)iCrimeAlarmRecDistance, (void*)sub_14071a570, &arr);
     else
-        sub_140296e70(pLoadedReferenceCollection, &actor->data.location, (float)iCrimeAlarmRecDistance, &actor->data.location, (float)iCrimeAlarmRecDistance, (void*)sub_14071a570, &arr);
+        sub_140296e70(pLoadedReferenceCollection, &actor->data.location, (float)iCrimeAlarmRecDistance, &actor->data.location, (float)iCrimeAlarmRecDistance, sub_14071a570, &arr);
     Msg_1406f5820 m((char*)ev, &arr);  // src: GUESS (medium) -- message wrapping event and results
     Actor_ProcessNearbyCombatants(ProcessLists_pInstance, &m);
 }
@@ -2315,7 +2312,7 @@ void AIProcess::SetActorsAnimation(Actor* pathHandle /* src: GUESS (medium) */, 
         bool allocNew = (existingParams == 0);  // src: GUESS (medium)
         if (!allocNew) {
             addref8((Struct_140528cd0*)existingParams);
-            int typeId = ((VF)(*(const IMovementParameters_vtbl**)((long long*)existingParams))->GetType)((long long*)existingParams);  // src: GUESS (low)
+            int typeId = ((VF)(*(const IMovementParameters_vtbl**)(existingParams))->GetType)(existingParams);  // src: GUESS (low)
             if (typeId != MovementParameters::GetClassType())
                 allocNew = true;
         }
@@ -2395,8 +2392,8 @@ void AIProcess::InitLoadGame(BGSLoadGameBuffer* saveBuf /* src: GUESS (medium) *
         Actor* target = BGSLoadFormData_GetActor((char*)&static_cast<BGSLoadFormBuffer*>(saveBuf)->formID);  // src: GUESS (medium)
         ActorPackage_InitLoadGame((char*)&self_->middleHigh->runOncePackage, saveBuf);
 
-        HandleRef ref1((unsigned*)&this->target);
-        HandleRef ref2((unsigned*)&self_->middleHigh->occupiedFurniture);
+        HandleRef ref1(&this->target);
+        HandleRef ref2(&self_->middleHigh->occupiedFurniture);
 
         TESObjectREFR* refTarget = (TESObjectREFR*)(ref2.p);  // src: GUESS (medium)
         if (refTarget) {
@@ -2419,7 +2416,7 @@ void AIProcess::InitLoadGame(BGSLoadGameBuffer* saveBuf /* src: GUESS (medium) *
         } else if (Actor_IsInSittingSleepingState(target, 0)) {
             ActorState* subObj = &static_cast<ActorState&>(*target);  // src: GUESS (low)
             (*(void (**)(void*, void*))(*(char**)subObj + 0xA0))(subObj, nullptr);
-            if (((char*)target) == (char*)(*(PlayerCharacter**)&g_pPlayer)) {
+            if ((target) == (*(PlayerCharacter**)&g_pPlayer)) {
                 *(int*)&((PlayerCharacter*)g_pPlayer)->sitHeadingDelta = 0;
             }
         }
@@ -2543,7 +2540,7 @@ long long* AIProcess::CreateActorKnowledge(Actor* refAddr /* src: GUESS (medium)
         void* allocFunctor[2];  // src: GUESS (medium)
         allocFunctor[0] = BSTArrayAllocatorFunctor_BSTArrayHeapAllocator_vftable;
         allocFunctor[1] = entryArray;
-        char grown = BSTArrayBase_InsertUninitialized((void*)&highObj->knowledgeArray.size, allocFunctor, *entryArray,  // src: GUESS (low)
+        char grown = BSTArrayBase_InsertUninitialized(&highObj->knowledgeArray.size, allocFunctor, *entryArray,  // src: GUESS (low)
                                                       highObj->knowledgeArray.capacity, insertIdx, 0x10, highLock);  // src: GUESS (medium)
         if (grown != 0) {
             Struct_1406ff550_slot* slot = (Struct_1406ff550_slot*)&((Struct_1406ff550_entryArray_el*)(*entryArray))[(unsigned long long)insertIdx];
@@ -2794,7 +2791,7 @@ __forceinline bool DefendsVictim(Actor* witness, Actor* criminal, Actor* victim,
 __forceinline void DefendVictim(AIProcess* self, Actor* witness, Actor* criminal, TESObjectREFR* victim) {
     StartFight(witness, criminal);
     if (CombatController* controller = witness->combatController) {
-        CombatGroup* tracker = (CombatGroup*)controller->combatGroup;
+        CombatGroup* tracker = controller->combatGroup;
         unsigned int place[24];
         CombatGroup_AddSearchLocation(tracker, (Entry*)TESObjectREFR_GetWorldLocation(criminal, place), kFloat_40, *(const float*)kFloat_NegMax);
     }
@@ -2953,7 +2950,7 @@ void AIProcess::PickPackageIdles(Actor* actor /* src: GUESS (medium) */) {
     }
     if (holder) {
         BSHandleRefObject* refBase = &static_cast<BSHandleRefObject&>(*holder);  // src: GUESS (medium)
-        if (((_InterlockedExchangeAdd((volatile long*)&refBase->_refCount, -1) - 1) & 0x3ff) == 0)
+        if (((_InterlockedExchangeAdd(&refBase->_refCount, -1) - 1) & 0x3ff) == 0)
             ((NiRefObject*)refBase)->DeleteThis();
     }
 }
@@ -2976,7 +2973,7 @@ char AIProcess::ProcessFollowOneHour_High(TESObjectREFR* target /* src: GUESS (m
         TESPackage_SetWaiting((char*)package, 0);
     }
 
-    RefGuard_140709000 handleGuard((unsigned*)&this->target);  // src: GUESS (medium)
+    RefGuard_140709000 handleGuard(&this->target);  // src: GUESS (medium)
     TESObjectREFR* targetRef = (TESObjectREFR*)handleGuard.p;  // src: GUESS (medium) [retyped targetRef -> TESObjectREFR: GUESS (confidence: medium), read off the code]
     if (!targetRef) {
         this->SetTargetForPackage((Actor*)target);
@@ -3030,7 +3027,7 @@ char AIProcess::ProcessFollowOneHour_High(TESObjectREFR* target /* src: GUESS (m
 
     float radius = TESPackage_GetPackageRadiusActorToRefTarget(package, (long long*)target, 0);  // src: GUESS (medium)
     if (target->GetDistanceSqFromReference(targetRef, false, false) > (radius * radius) &&
-        ((char*)targetRef != (char*)(*(void**)&g_pPlayer) || !((Actor*)target)->IsPathing())) {
+        (targetRef != (*(void**)&g_pPlayer) || !((Actor*)target)->IsPathing())) {
         TESWorldSpace* locA = TESPackage_GetLocationWorld(package, (long long)target);  // src: GUESS (low)
         TESObjectCELL* locB = TESPackage_GetLocationCell(package, (long long)target);  // src: GUESS (low)
         unsigned pathData[6];  // src: GUESS (low)
@@ -3652,7 +3649,7 @@ void AIProcess::ProcessAlarm_High(Actor* actor) {
             ReleaseRef(r);
     }
     PlayerCharacter* player = (PlayerCharacter*)g_pPlayer;  // src: GUESS (medium)
-    if ((char*)target == ((char*)player) && player->jailSentence != 0)
+    if (target == player && player->jailSentence != 0)
         player->SetEscaping(true, 0);
     if (target) {
         if (char* tproc = (char*)target->currentProcess) {  // src: GUESS (medium)
@@ -3858,7 +3855,7 @@ void AIProcess::ProcessAmbushWait_High(Actor* actor /* src: GUESS (high) */) {
             PathingRequestCoverTemp req;
             Pathing* mgr = Pathing_pInstance;
             char* arg = (char*)pkg->GetSecondLocationWorld(actor);
-            TempRec tr((void*)mgr, pos, arg);
+            TempRec tr(mgr, pos, arg);
             BSPathingLocation_assign(&req.rec, &tr.r);
             req.fB4 = kFloat_1024;
             req.fAC = coverParam;
@@ -3895,7 +3892,7 @@ void AIProcess::ProcessAmbushWait_High(Actor* actor /* src: GUESS (high) */) {
         }
         if (ok && coverTarget) {
             PlayerCharacter* player = (PlayerCharacter*)g_pPlayer;  // src: GUESS (medium) player reference
-            if ((char*)target != ((char*)player) || (*(unsigned char*)&player->playerFlags.escaping & 2) == 0) {
+            if (target != player || (*(unsigned char*)&player->playerFlags.escaping & 2) == 0) {
                 Actor_IsPathingComplete(actor);
                 if (!actor->IsHostileToActorWithThreshold(coverTarget, 0xFF)) {
                     actor->StartCombat(coverTarget, nullptr);
@@ -3958,7 +3955,7 @@ void AIProcess::ProcessEscort_High(Actor* actor /* src: GUESS (high) */) {
         Actor* tgt = nullptr;
         if (target && target->formType == 0x3E)
             tgt = (Actor*)target;
-        if (tgt && (char*)tgt != (char*)actor) {
+        if (tgt && tgt != actor) {
             TESPackage* tp = (TESPackage*)(*(char**)&tgt->currentProcess->currentPackage.package);
             if ((char*)tgt != g_pPlayer &&
                 (!tp || (tp->packData.packType != 1 && !((bool (*)(char* pkg))TESPackage_GetIsCreated)((char*)tp)))) {
@@ -4174,13 +4171,13 @@ void AIProcess::ProcessEscort_High(Actor* actor /* src: GUESS (high) */) {
         {
             float r = pkg->GetPackageRadiusActorToLocation(actor, 0);
             PathingRequest* mem = (PathingRequest*)MemoryManager_Allocate_0b9f0(0x100);
-            PathingRequest* act = (PathingRequest*)(mem ? (char*)mem->Construct_1404e3260() : nullptr);
+            PathingRequest* act = (mem ? mem->Construct_1404e3260() : nullptr);
             PathingRequest* keep = act;  // rbp-0x30
             if (act)
-                _InterlockedIncrement((volatile long*)&act->_refCount);
+                _InterlockedIncrement(&act->_refCount);
             BSPathingRequest* arg = act;  // rbp-0x68
             if (act)
-                _InterlockedIncrement((volatile long*)&act->_refCount);
+                _InterlockedIncrement(&act->_refCount);
             TESForm* c = (TESForm*)((void* (*)(TESPackage* pkg, Actor* actor))TESPackage_GetLocationWorld)(pkg, actor);
             TESObjectCELL* f = (TESObjectCELL*)((void* (*)(TESPackage* pkg, Actor* actor))TESPackage_GetLocationCell)(pkg, actor);
             char buf[0x18];
@@ -4193,7 +4190,7 @@ void AIProcess::ProcessEscort_High(Actor* actor /* src: GUESS (high) */) {
             else
                 keep->actorAttributes.data &= ~0x80u;
             BSPathingRequest* pathRequestTwo = keep;
-            _InterlockedIncrement((volatile long*)&keep->_refCount);
+            _InterlockedIncrement(&keep->_refCount);
             Actor_SetPathfindingGoal_a56b0(actor, (char**)&pathRequestTwo);
             if (pathRequestTwo)
                 ReleaseObj((char*)pathRequestTwo);
@@ -4566,7 +4563,7 @@ bool AIProcess::ProcessDialogueActivate_High(char* actor) {
                 ((Actor*)actor)->InitiateGetUpPackage();
             } else {
                 PathingRequest* mem = (PathingRequest*)MemoryManager_Allocate_0b9f0(0x100);
-                PathingRequest* req = (PathingRequest*)(mem ? (char*)mem->Construct_1404e3260() : nullptr);
+                PathingRequest* req = (mem ? mem->Construct_1404e3260() : nullptr);
                 NiPtrNoNullRelease reqRef((char*)req);
                 PathLocation loc(Pathing_pInstance, speaker.p);
                 {
@@ -4593,7 +4590,7 @@ bool AIProcess::ProcessDialogueActivate_High(char* actor) {
                     p.z = lis->data.location.z;
                     Actor_RequestRotate_a5bf0(spk, &p.x, speed);
                 }
-                if ((lis->actorState1.lifeState & 0x3C000) == 0 && (char*)lis != (char*)spk) {
+                if ((lis->actorState1.lifeState & 0x3C000) == 0 && lis != spk) {
                     NiPoint3 p;
                     p.x = spk->data.location.x;
                     p.y = spk->data.location.y;
@@ -4891,7 +4888,7 @@ void AIProcess::ProcessTakeBackItem_High(Actor* actor /* src: GUESS (medium) */)
             long long* stolenContainer = merchantFaction ? (long long*)merchantFaction->vendorData.merchantContainer : (long long*)actor;
             long long stolenFormId = item->stolenFormId;
             PlayerCharacter* playerChar = (PlayerCharacter*)(*(long long*)&g_pPlayer);
-            Opaque_1407182a0_v22* seedIndexPtr = (Opaque_1407182a0_v22*)ExtraDataList_GetInventoryChanges((char*)playerChar + 0x70);
+            InventoryChanges* seedIndexPtr = (InventoryChanges*)ExtraDataList_GetInventoryChanges((char*)playerChar + 0x70);
             InventoryChanges_RemoveStolenItems((long long*)seedIndexPtr, playerChar, stolenContainer, stolenFormId, 0, 1);
 
             ListNode_1407182a0* next = list->next;
@@ -5006,7 +5003,7 @@ void AIProcess::SetCharController(volatile long** newRef /* src: GUESS (medium) 
     }
     // Release the caller's reference after the swap.
     NiRefObject* pendingRef = (NiRefObject*)*newRef;  // src: GUESS (low)
-    if (pendingRef && _InterlockedExchangeAdd((volatile long*)&pendingRef->_refCount, -1) == 1)
+    if (pendingRef && _InterlockedExchangeAdd(&pendingRef->_refCount, -1) == 1)
         pendingRef->DeleteThis();
 }
 
@@ -5023,7 +5020,7 @@ void AIProcess::SetRagdollPenetrationUtil(long long* newRef /* src: GUESS (mediu
             if (newObj) _InterlockedIncrement((volatile long*)&((Struct_1407221c0_newRef*)newObj)->refCount[0]);
             *(long long*)&middleHigh->penetrationDetectUtil = newObj;
             if (oldObj) {
-                if (_InterlockedExchangeAdd((volatile long*)&((bhkRagdollPenetrationUtil*)oldObj)->_refCount, -1) == 1)
+                if (_InterlockedExchangeAdd(&((bhkRagdollPenetrationUtil*)oldObj)->_refCount, -1) == 1)
                     ((PolymorphicObject*)oldObj)->DeletingDtor(1);
             }
         }

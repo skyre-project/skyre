@@ -1,7 +1,7 @@
 // TESRegionDataGrass: the methods of the class, one per function of the original (docs/code-layout.md).
 // Layout: types/TESRegionDataGrass.h
 #include "polymorphic_object.h"
-#include "types/Struct_1402546b0.h"
+#include "types/TESRegionGrassObjectList.h"
 #include "types/MemoryManager.h"
 #include "types/TESRegionData.h"
 #include "types/TESRegionDataGrass.h"
@@ -24,12 +24,6 @@ static_assert(sizeof(Struct_140250040_src) == 0x18, "Struct_140250040_src layout
 // Opaque_140250130_target: an object the code only passes on; src: SHAPE (class not known)
 struct Opaque_140250130_target;
 
-// Opaque_1402503d0_recA: an object the code only passes on; src: SHAPE (class not known)
-struct Opaque_1402503d0_recA;
-
-// Opaque_1402503d0_srcRec: an object the code only passes on; src: SHAPE (class not known)
-struct Opaque_1402503d0_srcRec;
-
 // Opaque_1402503d0_srcSub: an object the code only passes on; src: SHAPE (class not known)
 #include <stdint.h>
 #include "global_names.h"  // global names
@@ -48,7 +42,7 @@ extern "C" void TESRegionData_dtor_4fec0(void** a);  // 14024fec0
 extern "C" void TESRegionGrassObjectList_AddTailSimple(char* self, void** payload);  // 1402547c0
 extern "C" void ByteSwapUInt32Pair(void* slot);  // 140253f40
 extern "C" void TESRegionGrassObjectList_Clear(void*);  // 140254b60
-extern "C" void TESRegionGrassObjectList_MergeLists(Struct_1402546b0*, float, Opaque_1402503d0_srcSub*, float);  // 140254de0
+extern "C" void TESRegionGrassObjectList_MergeLists(TESRegionGrassObjectList*, float, Opaque_1402503d0_srcSub*, float);  // 140254de0
 extern "C" void TESRegionData_SetPriority(void*, int);  // 14024ff10
 extern "C" void operator_delete_sized(void* block, unsigned int size);  // 1415a743c
 
@@ -183,11 +177,11 @@ TESRegionDataGrass* TESRegionDataGrass::Blend_140250390(TESRegionData* apRegionD
 void TESRegionDataGrass::BlendInto(TESRegionData* src__p /* src: GUESS (medium) */, int doMerge /* src: GUESS (low) */) {
     TESRegionData* src = src__p;
     SKD_FN(1402503d0);
-    Opaque_1402503d0_recA* recA;  // src: GUESS (low)
+    TESRegionGrassObjectList* recA;  // src: GUESS (low)
     TESRegionGrassObjectList* recB;  // src: GUESS (low)
-    Opaque_1402503d0_srcRec* srcRec;  // src: GUESS (low)
+    TESRegionGrassObjectList* srcRec;  // src: GUESS (low)
     Opaque_1402503d0_srcSub* srcSub;  // src: GUESS (low)
-    Struct_1402546b0* selfSub;  // src: GUESS (low)
+    TESRegionGrassObjectList* selfSub;  // src: GUESS (low)
     unsigned char srcState;  // src: GUESS (low)
     int selfWeight, srcWeight, partA, partB, partC, rounded;  // src: GUESS (low)
     float srcWeightF, selfWeightF, weighted;  // src: GUESS (low)
@@ -208,7 +202,7 @@ void TESRegionDataGrass::BlendInto(TESRegionData* src__p /* src: GUESS (medium) 
             srcWeightF = (float)(int)(unsigned char)(char)src->dataHeader.priority;
             srcSub = (Opaque_1402503d0_srcSub*)(*(void* (**)(void*))(*(char**)src + 0x48))(src);
             selfWeightF = (float)(int)(unsigned char)((char*)this)[10];
-            selfSub = (Struct_1402546b0*)((void* (*)(void*))(*(const TESRegionDataGrass_vtbl**)this)->GetObjectList)(this);
+            selfSub = (TESRegionGrassObjectList*)((void* (*)(void*))(*(const TESRegionDataGrass_vtbl**)this)->GetObjectList)(this);
             TESRegionGrassObjectList_MergeLists(selfSub, selfWeightF, srcSub, srcWeightF);
             selfWeight = (unsigned char)((char*)this)[10];
             srcWeight = (unsigned char)(char)src->dataHeader.priority;
@@ -231,11 +225,11 @@ L10:
     ((char*)this)[8] = srcState;
 L11:
     TESRegionData_SetPriority(this, (unsigned char)(char)src->dataHeader.priority);
-    recA = (Opaque_1402503d0_recA*)((void* (*)(void*))(*(const TESRegionDataGrass_vtbl**)this)->GetObjectList)(this);
+    recA = (TESRegionGrassObjectList*)((void* (*)(void*))(*(const TESRegionDataGrass_vtbl**)this)->GetObjectList)(this);
     TESRegionGrassObjectList_Clear(recA);
     recB = (TESRegionGrassObjectList*)((void* (*)(void*))(*(const TESRegionDataGrass_vtbl**)this)->GetObjectList)(this);
-    srcRec = (Opaque_1402503d0_srcRec*)(*(void* (**)(void*))(*(char**)src + 0x48))(src);
-    TESRegionGrassObjectList_Copy((TESRegionGrassObjectList*)srcRec, recB);
+    srcRec = (TESRegionGrassObjectList*)(*(void* (**)(void*))(*(char**)src + 0x48))(src);
+    TESRegionGrassObjectList_Copy(srcRec, recB);
     return;
 }
 

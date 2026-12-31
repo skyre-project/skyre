@@ -1,6 +1,7 @@
 // TeleportDoorSearch: the methods of the class, one per function of the original (docs/code-layout.md).
 // Layout: types/TeleportDoorSearch.h
 #include "scatter_table_erase.h"
+#include "types/TESWorldSpace.h"
 #include "polymorphic_object.h"
 #include "types/AStarSearch.h"
 #include "types/BSWin32TaskletManager.h"
@@ -124,9 +125,6 @@ struct Struct_1404e6460_popped {
 };
 static_assert(sizeof(Struct_1404e6460_popped) == 0x58, "Struct_1404e6460_popped layout");
 }
-
-// Opaque_1404e51f0_form: an object the code only passes on; src: SHAPE (class not known)
-struct Opaque_1404e51f0_form;
 
 namespace {
 // Struct_1404e4cf0_next: a record only this function uses, as far as it is known; src: SHAPE (class not known)
@@ -360,7 +358,7 @@ extern "C" void operator_delete_sized(void* block, unsigned int size);  // 1415a
 // construct the +0x168 member and the trailing {A,B} pair at +0x1c0.
 TeleportDoorSearch* TeleportDoorSearch::Construct() {
     SKD_FN(1404e4720);
-    new ((char*)this) TDS;
+    new (this) TDS;
     return this;
 }
 
@@ -609,7 +607,7 @@ char TeleportDoorSearch::GetNodeConnections(Struct_1404e4cf0* ctx /* src: GUESS 
 
                     float costPenalty = 0.0f;
                     PathingLockData* filter = (PathingLockData*)this->lockData;
-                    if (filter && filter->CanTraverse_3((void*)&doorPtr)) {
+                    if (filter && filter->CanTraverse_3(&doorPtr)) {
                         costPenalty = 0.0f;
                     } else {
                         int dMode = this->doorLockDisposition;
@@ -748,7 +746,7 @@ char TeleportDoorSearch::GetNodeConnections(Struct_1404e4cf0* ctx /* src: GUESS 
 char TeleportDoorSearch::IsGoalNode(Struct_1404e51f0* query /* src: GUESS (low) */) {
     SKD_FN(1404e51f0);
     if (this->restrictions == 3) {
-        Opaque_1404e51f0_form* form = (Opaque_1404e51f0_form*)query->unk10;  // src: GUESS (low)
+        TESWorldSpace* form = (TESWorldSpace*)query->unk10;  // src: GUESS (low)
         unsigned* counts;  // src: GUESS (low)
         if (form)
             counts = (unsigned*)TESWorldSpace_GetWorldMapData(form);
@@ -836,7 +834,7 @@ bool TeleportDoorSearch::AdvanceBucketQueue() {
                     *node = *link;
                     link = (float*)((long long*)this)[0x24];
                 }
-                if ((float*)((Struct_1404e6460_link*)link)->parent == node) {
+                if (((Struct_1404e6460_link*)link)->parent == node) {
                     ((long long*)this)[0x24] = 0;
                     break;
                 }

@@ -1,6 +1,7 @@
 // DialogueItem: the methods of the class, one per function of the original (docs/code-layout.md).
 // Layout: types/DialogueItem.h
 #include "types/MemoryManager.h"
+#include "types/DialogueResponse.h"
 #include "types/TESTopicInfo.h"
 #include "types/TESTopic.h"
 #include "types/TESQuest.h"
@@ -28,9 +29,6 @@ namespace {
 struct Struct_1405ec490_cursor;
 struct Struct_1405ec490_entry;
 }
-
-// Opaque_1405ec490_record: an object the code only passes on; src: SHAPE (class not known)
-struct Opaque_1405ec490_record;
 
 namespace {
 // Struct_1405ec490_cursor: a record only this function uses, as far as it is known; src: SHAPE (class not known)
@@ -182,7 +180,7 @@ DialogueItem* DialogueItem::Ctor(TESQuest* ownerForm /* src: GUESS (low) */, TES
         guard.p = 0;
         TESTopicInfo_GetResponseList_Thunk(srcContainer, &guard.p);
         for (Struct_1405ec490_entry* entry = (Struct_1405ec490_entry*)guard.p; entry; entry = entry->next) {  // src: GUESS (medium) walks result list
-            Opaque_1405ec490_record* record = (Opaque_1405ec490_record*)MemoryManager::Instance().Allocate(0x40, 0, 0);  // src: GUESS (medium) 0x40-byte record
+            DialogueResponse* record = (DialogueResponse*)MemoryManager::Instance().Allocate(0x40, 0, 0);  // src: GUESS (medium) 0x40-byte record
             void* item;  // src: GUESS (medium) built record
             if (record)
                 item = DialogueResponse_ctor(record, this->topic, srcContainer, (TESObjectREFR*)ctxData, entry);

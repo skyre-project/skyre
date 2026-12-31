@@ -2,6 +2,7 @@
 // Layout: types/MovementAgentPathFollowerStandard.h
 // Part 2: methods whose helper headers / declarations cannot share a translation unit with MovementAgentPathFollowerStandard.cpp.
 #include "types/MemoryManager.h"
+#include "types/BSPathingNode.h"
 #include "types/MovementControllerAI.h"
 #include "placeholder_slots.h"
 #include "types/ICheckEndReachedFunctorMapper.h"
@@ -182,9 +183,6 @@ struct Opaque_1411cf220_outRec__p;
 // Opaque_1411cd150_v22: an object the code only passes on; src: SHAPE (class not known)
 struct Opaque_1411cd150_v22;
 
-// Opaque_1411cf220_record: an object the code only passes on; src: SHAPE (class not known)
-struct Opaque_1411cf220_record;
-
 namespace {
 // Struct_1411cd150_path: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_1411cd150_path {
@@ -321,7 +319,7 @@ struct RefObject {
     }
 
     __forceinline uint32_t DecRef() {
-        return ((uint32_t (*)(RefObject*))((const EndReachedTests_vtbl*)((char*)vtbl))->Slot_03)(this);  // class: GUESS (confidence: low) (placeholder: class not known)
+        return ((uint32_t (*)(RefObject*))((const EndReachedTests_vtbl*)(vtbl))->Slot_03)(this);  // class: GUESS (confidence: low) (placeholder: class not known)
     }
 
     __forceinline void Destroy() {
@@ -404,7 +402,7 @@ struct Blk {
 void MovementAgentPathFollowerStandard::UpdateSmallDelta(float* deltaTime /* src: GUESS (medium) */, float* turnRecord /* src: GUESS (medium) */) {
     SKD_FN(1411cd150);
     MovementAgentPathFollowerStandard* follower = this;
-    LockGuard guard(((char*)&follower->lastPointOnPathY));
+    LockGuard guard((&follower->lastPointOnPathY));
 
     if (!follower->registerInterface)
         return;
@@ -436,7 +434,7 @@ void MovementAgentPathFollowerStandard::UpdateSmallDelta(float* deltaTime /* src
     }
 
     alignas(16) char req[0x50];  // src: GUESS (high) follow request buffer
-    PathFollowerStateUpdateData_ctor(req, (long long*)&follower->registerInterface, pathPtrAddr, *(void**)&((Struct_1411cd150_a1_b*)follower)[-1].owner, *(char**)&follower->lastMovementEulerZ, ((Struct_1411cd150_a1_2*)follower)->closestPoint, clampedCursor, *deltaTime);
+    PathFollowerStateUpdateData_ctor(req, &follower->registerInterface, pathPtrAddr, *(void**)&((Struct_1411cd150_a1_b*)follower)[-1].owner, *(char**)&follower->lastMovementEulerZ, ((Struct_1411cd150_a1_2*)follower)->closestPoint, clampedCursor, *deltaTime);
 
     const float zero = 0.0f;  // src: GUESS (high) constant 0
     for (;;) {
@@ -784,7 +782,7 @@ unsigned int MovementAgentPathFollowerStandard::GetNextAction(void** ctx /* src:
     unsigned recordIndex = outer->nextNodeWithAction;  // src: GUESS (medium)
     if (recordIndex >= recordCount)
         return 0;
-    Opaque_1411cf220_record* record = (Opaque_1411cf220_record*)((Struct_1411cf220_unk90_el*)pathData->pathNodes.data)[(unsigned long long)recordIndex].location;  // src: GUESS (medium)
+    BSPathingNode* record = (BSPathingNode*)((Struct_1411cf220_unk90_el*)pathData->pathNodes.data)[(unsigned long long)recordIndex].location;  // src: GUESS (medium)
     char ok = BSPathingNode_GetActionAtNode(record, ctx);  // src: GUESS (medium)
     if (ok) {
         // Publish the index only when the record was accepted.

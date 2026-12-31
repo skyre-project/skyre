@@ -1,6 +1,7 @@
 // name: VisitTextChunkRange  // src: GUESS (confidence: low) (binary-searches chunk table by position at +0x38, walks chunks to end, calls visitor per chunk, wide)
 // sub_140e45510 -- locate chunk containing position a3 in a sorted chunk table (binary search), then walk chunks from there, visiting each (offset 0 => visit helper) until a4-a3 units are consumed.
 #include "types/StyledTextBuffer.h"
+#include "types/GFxTextParagraphFormat.h"
 #include <stddef.h>
 #include <stdint.h>
 #include "skd_ints.h"
@@ -13,9 +14,6 @@ struct Struct_140e45510_idx {
 };
 }
 struct StyledTextBuffer;
-
-// Opaque_140e45510_visitCtx: an object the code only passes on; src: SHAPE (class not known)
-struct Opaque_140e45510_visitCtx;
 
 namespace {
 // Struct_140e45510_self: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
@@ -30,7 +28,7 @@ static_assert(sizeof(Struct_140e45510_self) == 0x28, "Struct_140e45510_self layo
 extern "C" void GFxTextParagraph_SetFormat_45450(StyledTextBuffer*, void*, void*);  // 140e45450
 extern "C" void sub_140e45510(
     Struct_140e45510_self* self,
-    Opaque_140e45510_visitCtx* visitCtx /* src: GUESS (low) */,
+    GFxTextParagraphFormat* visitCtx /* src: GUESS (low) */,
     u64 pos /* src: GUESS (medium) */,
     s64 end /* src: GUESS (medium) */) {
     long long** tbl = (long long**)&self->paragraphs;  // src: GUESS (medium) chunk pointer table

@@ -5,7 +5,7 @@
 #include "types/TESWorldSpace.h"
 #include "types/TESObjectCELL.h"
 #include "types/MemoryManager.h"
-#include "types/Struct_1402b7ce0.h"
+#include "types/TESObjectCELL.h"
 #include <intrin.h>
 #include "types/BGSLocation.h"
 #include <stdint.h>
@@ -192,7 +192,7 @@ TESObjectCELL* TESWorldSpace::CreatePersistentCell() {
     int* tagSlot = (int*)(*(char**)(threadLocal + (unsigned long long)g_tls_index * 8) + 0x768);  // src: GUESS (medium) (per-thread tag word)
     TagScope_140310830 g(tagSlot);
     if (!this->persistentCell) {
-        Struct_1402b7ce0* alloc = (Struct_1402b7ce0*)MemoryManager::Instance().Allocate(0x148, 0, false);  // src: GUESS (medium) (raw allocation before construction)
+        TESObjectCELL* alloc = (TESObjectCELL*)MemoryManager::Instance().Allocate(0x148, 0, false);  // src: GUESS (medium) (raw allocation before construction)
         TESObjectCELL* obj;  // src: GUESS (low) (0x148-byte object stored in persistentCell)
         if (alloc)
             obj = (TESObjectCELL*)TESObjectCELL_ctor((void**)alloc);
@@ -376,7 +376,7 @@ void* TESWorldSpace::CreateOffsetData(TESFile* apFile /* name src: FO4_PDB */) {
     if (table) {
         unsigned int mask = this->offsetDataMap.capacity - 1;
         Entry_1403130e0* e = &table[hash[0] & mask];
-        for (bool done = (e->next == nullptr); !done; done = (e == (Entry_1403130e0*)this->offsetDataMap.sentinel)) {
+        for (bool done = (e->next == nullptr); !done; done = (e == this->offsetDataMap.sentinel)) {
             if (e->key == (unsigned long long)cur) {
                 void** existing = (void**)e->val;
                 if (existing)

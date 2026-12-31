@@ -2,6 +2,7 @@
 // locals: src: GUESS (confidence: medium) (named from their use)
 // sub_140d2d340: builds a disassembly-text buffer for the object at a2 and emits each line via sub_140d2b7d0.
 #include "types/GMemoryHeap.h"
+#include "types/GFxLoadProcess.h"
 #include <intrin.h>
 #include "global_names.h"  // global names
 
@@ -31,16 +32,6 @@ struct Struct_140d2d340_a1 {
     void* bufferData;  // 08  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_140d2d340_a1) == 0x10, "Struct_140d2d340_a1 layout");
-}
-
-namespace {
-// Struct_140d2d340_a2: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
-struct Struct_140d2d340_a2 {
-    unsigned char _pad_0[0x48];
-    unsigned char mainStream[0x3A0];         // 48  src: SHAPE (embedded object: address only); name src: GUESS (medium)
-    void* altStream;                       // 3E8  src: GUESS (medium)
-};
-static_assert(sizeof(Struct_140d2d340_a2) == 0x3F0, "Struct_140d2d340_a2 layout");
 }
 
 namespace {
@@ -92,9 +83,9 @@ struct DisasmLogCtx {
 }
 
 // locals: src: GUESS (confidence: medium) (named from their use)
-extern "C" long long sub_140d2d340(Struct_140d2d340_a1* actionBuffer /* src: GUESS (medium) */, Struct_140d2d340_a2* loadProcess /* src: GUESS (medium) */) {
-    char* unk3E8 = (char*)loadProcess->altStream;
-    char* unk48 = (char*)&loadProcess->mainStream;
+extern "C" long long sub_140d2d340(Struct_140d2d340_a1* actionBuffer /* src: GUESS (medium) */, GFxLoadProcess* loadProcess /* src: GUESS (medium) */) {
+    char* unk3E8 = (char*)loadProcess->pAltStream;
+    char* unk48 = (char*)&loadProcess->ProcessInfo;
     if (!unk3E8)
         unk3E8 = unk48;
     GMemoryHeap* mgr = GMemory_pGlobalHeap;
@@ -115,11 +106,11 @@ extern "C" long long sub_140d2d340(Struct_140d2d340_a1* actionBuffer /* src: GUE
     if (unk08)
         RefCountImpl_Release(unk08);
     actionBuffer->bufferData = bufferData;
-    char* tagStream = (char*)loadProcess->altStream;
+    char* tagStream = (char*)loadProcess->pAltStream;
     if (!tagStream)
         tagStream = unk48;
     int tagEndPosition = GFxStream_GetTagEndPosition(tagStream);
-    Struct_140d2d340_v12* stream = (Struct_140d2d340_v12*)loadProcess->altStream;
+    Struct_140d2d340_v12* stream = (Struct_140d2d340_v12*)loadProcess->pAltStream;
     Struct_140d2d340_v13* bufferHolder = (Struct_140d2d340_v13*)actionBuffer->bufferData;
     if (!stream)
         stream = (Struct_140d2d340_v12*)unk48;

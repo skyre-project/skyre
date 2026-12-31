@@ -8,7 +8,7 @@
 #include "types/BGSPlayerMusicChanger.h"
 #include "types/BSTempEffect.h"
 #include "types/_nested.h"
-#include "types/Struct_140310ea0.h"
+#include "types/TESWorldSpace.h"
 #include "types/TESDataHandler.h"
 #include "types/TESAudio__ScriptedMusicState.h"
 #include "types/BGSSaveGameBuffer.h"
@@ -323,7 +323,7 @@ unsigned long BGSSaveGameBuffer::sub_140442410() {
             this->WriteTag3((unsigned long long)smartPtr);
             if (ref) {
                 // Drop the reference taken by GetSmartPointer; free when the count hits zero.
-                long old = _InterlockedExchangeAdd((long*)&ref->_refCount, -1);  // src: GUESS (high) (refcount value before decrement)
+                long old = _InterlockedExchangeAdd(&ref->_refCount, -1);  // src: GUESS (high) (refcount value before decrement)
                 if (((old - 1) & 0x3ff) == 0)
                     static_cast<BSHandleRefObject&>(*ref).DeleteThis();
             }

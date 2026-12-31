@@ -24,7 +24,7 @@
 #include "types/ExtraPresenceBits.h"
 #include "types/BGSWaterCollisionManager__bhkWaterfall.h"
 #include "types/_enums.h"
-#include "types/Struct_1402edbb0.h"
+#include "types/BSCurrent__ActionArray.h"
 #include "types/Character.h"
 #include "types/MapMarkerData.h"
 #include "global_names.h"  // global names
@@ -396,7 +396,7 @@ void* ExtraDataList::SetSmartPtr2778Extra(Opaque_14015f6a0_src__p* src__p) {
     SKD_FN(14015f6a0);
     const SmartPtr2778* src /* src: GUESS (medium) */ = (const SmartPtr2778*)src__p;
     TagScope tag(0x61);
-    WriteGuard guard((char*)&this->_lock);  // 0x18 = ExtraDataList::_lock
+    WriteGuard guard(&this->_lock);  // 0x18 = ExtraDataList::_lock
     X_140180980* extra = (X_140180980*)BaseExtraList_GetExtraByType(this, 0x11);  // src: GUESS (medium)
     if (extra) {
         extra->ptr = *src;
@@ -421,7 +421,7 @@ char* ExtraDataList::SetLightPtr(Struct_14015f7f0* val /* src: GUESS (medium) */
         if (old != 0) {
             long long* q = (long long*)(*old);  // src: GUESS (medium) -- payload's refcounted object
             if (q != 0) {
-                if (_InterlockedExchangeAdd((long*)&((NiRefObject*)q)->_refCount, -1) == 1) ((NiRefObject*)q)->DeleteThis();
+                if (_InterlockedExchangeAdd(&((NiRefObject*)q)->_refCount, -1) == 1) ((NiRefObject*)q)->DeleteThis();
             }
             operator_delete_sized(old, 0x10);
         }
@@ -447,7 +447,7 @@ void ExtraDataList::AddFollowersUnchecked(void* src__p) {
     SKD_FN(140162a50);
     X_14017b260* src /* src: GUESS (medium) */ = (X_14017b260*)src__p;
     TagScope tag(0x61);  // src: GUESS (low)
-    WriteGuard guard((char*)&this->_lock);  // src: GUESS (low)
+    WriteGuard guard(&this->_lock);  // src: GUESS (low)
     X_14017b260* x = (X_14017b260*)BaseExtraList_GetExtraByType(this, 0x1d);  // src: GUESS (medium)
     if (!x) {
         X_14017b260* nx = new X_14017b260();  // src: GUESS (medium)
@@ -496,7 +496,7 @@ bool ExtraDataList::HasOnlyBenignExtrasWithType21() {
 void* ExtraDataList::SetMapMarkerPtr(TESFullName* payload /* src: GUESS (medium) */) {
     SKD_FN(14015fb70);
     TagScope tag(0x61);  // src: GUESS (medium)
-    WriteGuard guard((char*)&this->_lock);  // src: GUESS (medium)
+    WriteGuard guard(&this->_lock);  // src: GUESS (medium)
     X_140181130* extra = (X_140181130*)BaseExtraList_GetExtraByType(this, 0x2c);  // src: GUESS (high)
     if (extra) {
         if (!payload) {
@@ -511,7 +511,7 @@ void* ExtraDataList::SetMapMarkerPtr(TESFullName* payload /* src: GUESS (medium)
             extra->obj = payload;
         }
     } else if (payload) {
-        extra = new X_140181130((void*)payload);
+        extra = new X_140181130(payload);
         this->Add(extra);  // src: GUESS (low)
     }
     return extra;  // src: GUESS (low)
@@ -523,7 +523,7 @@ void* ExtraDataList::SetMapMarkerPtr(TESFullName* payload /* src: GUESS (medium)
 void ExtraDataList::SetWorn(bool worn /* src: GUESS (high) */, bool leftHand /* src: GUESS (high) */) {
     SKD_FN(1401600d0);
     TagScope tag(0x61);  // src: GUESS (medium)
-    WriteGuard guard((char*)&this->_lock);  // src: GUESS (medium)
+    WriteGuard guard(&this->_lock);  // src: GUESS (medium)
     if (leftHand) {
         bool has = ListHasType((char*)this, 0x17);  // src: GUESS (high)
         if (worn) {
@@ -549,7 +549,7 @@ void ExtraDataList::SetWeaponAttackSound(void* sound__p) {
     SKD_FN(1401612a0);
     const SoundHandle* sound /* src: GUESS (medium) */ = (const SoundHandle*)sound__p;
     TagScope tag(0x61);  // tag: TLS alloc tag 0x61 (src: GUESS (medium))
-    WriteGuard guard((char*)&this->_lock);  // list->_lock lives at 0x18 (src: GUESS (medium))
+    WriteGuard guard(&this->_lock);  // list->_lock lives at 0x18 (src: GUESS (medium))
     ExtraWeaponAttackSoundT* existing = (ExtraWeaponAttackSoundT*)BaseExtraList_GetExtraByType(this, 0x82);  // src: GUESS (high)
     if (existing) {
         if (sound->id == -1) {
@@ -571,7 +571,7 @@ void ExtraDataList::SetWeaponAttackSound(void* sound__p) {
 // write lock with the TLS alloc tag set to 0x68 (guard object -> spilled for unwinding).
 void ExtraDataList::CheckRemoveRunOnceDayPackage(char flag /* src: GUESS (medium) */) {
     SKD_FN(1401652a0);
-    WriteGuard guard((char*)&this->_lock);  // src: GUESS (low) (RAII lock over the list's write lock)
+    WriteGuard guard(&this->_lock);  // src: GUESS (low) (RAII lock over the list's write lock)
     Extra1B* extra = (Extra1B*)BaseExtraList_GetExtraByType(this, 0x1b);  // src: GUESS (medium)
     if (!extra) return;
     TagScope tag(0x68);  // src: GUESS (low) (TLS alloc tag scope, restored on exit)
@@ -629,7 +629,7 @@ void ExtraDataList::GetAttachRef(void* outRef__p) {
 bool ExtraDataList::RestoreSavedAnimation(TESObjectREFR* out /* src: GUESS (low) */) {
     SKD_FN(14016fec0);
     TagScope tag(0x61);  // src: GUESS (low) (alloc tag scope for the extra list)
-    WriteGuard guard((char*)&this->_lock);  // src: GUESS (low) (list write lock)
+    WriteGuard guard(&this->_lock);  // src: GUESS (low) (list write lock)
     bool found;  // src: GUESS (high) (result flag returned to caller)
     Struct_14016fec0_e* e = (Struct_14016fec0_e*)BaseExtraList_GetExtraByType(this, 0x41);  // src: GUESS (medium) (entry for extra type 0x41)
     if (e) {
@@ -648,7 +648,7 @@ void ExtraDataList::SetTextData(BGSMessage* valueA /* src: GUESS (low) */, TESQu
     TagScope tag(0x61);
     ExtraTextDisplayDataT* textData = (ExtraTextDisplayDataT*)ExtraDataList_GetTextData(((BaseExtraList*)this));  // src: GUESS (medium)
     if (!textData) {
-        ExtraTextDisplayDataT* newData = new ExtraTextDisplayDataT((void*)valueA, (void*)valueB, valueC);  // src: GUESS (medium)
+        ExtraTextDisplayDataT* newData = new ExtraTextDisplayDataT(valueA, valueB, valueC);  // src: GUESS (medium)
         Struct_140162f60_handleRef* handleRef = (Struct_140162f60_handleRef*)((BaseExtraList*)this)->GetExtraByType(0x1c);  // src: GUESS (medium)
         uint32_t refHandle = handleRef ? handleRef->unk10 : (*(unsigned*)&BSUntypedPointerHandle_16_10_hNull);  // src: GUESS (medium)
         RefrPtr owner;  // src: GUESS (medium)
@@ -684,7 +684,7 @@ int* ExtraDataList::GetHorse(int* out /* src: GUESS (medium) */) {
     BaseExtraList* self = (BaseExtraList*)this;
     Struct_140172130_extra* extra = (Struct_140172130_extra*)self->GetExtraByType(0x7b);  // src: GUESS (medium)
     // Missing extra data falls back to the default global instead of a null read.
-    const int* valuePtr = extra ? (const int*)&extra->horse : &BSUntypedPointerHandle_16_10_hNull;  // src: GUESS (medium)
+    const int* valuePtr = extra ? &extra->horse : &BSUntypedPointerHandle_16_10_hNull;  // src: GUESS (medium)
     *out = *valuePtr;
     return out;
 }
@@ -694,7 +694,7 @@ int* ExtraDataList::GetForcedTarget(int* out /* src: GUESS (high) */) {
     SKD_FN(140172410);
     BaseExtraList* self = (BaseExtraList*)this;
     Struct_140172410_extra* extra = (Struct_140172410_extra*)self->GetExtraByType(0x9d);  // src: GUESS (medium) extra entry of type 0x9d, null if absent
-    const int* valuePtr = extra ? (const int*)&extra->forcedTarget : &BSUntypedPointerHandle_16_10_hNull;  // src: GUESS (medium) falls back to default global
+    const int* valuePtr = extra ? &extra->forcedTarget : &BSUntypedPointerHandle_16_10_hNull;  // src: GUESS (medium) falls back to default global
     *out = *valuePtr;
     return out;
 }
@@ -764,8 +764,8 @@ void ExtraDataList::FinishLoadGame(char* apLoadGameBuffer /* name src: FO4_PDB *
 void ExtraDataList::CompareList(ExtraDataList* src) {
     SKD_FN(140159ec0);
     TagScope tag(0x61);  // src: GUESS (medium)
-    ReadGuard srcGuard((char*)&src->_lock);  // src: GUESS (medium)
-    WriteGuard dstGuard((char*)&this->_lock);  // src: GUESS (medium)
+    ReadGuard srcGuard(&src->_lock);  // src: GUESS (medium)
+    WriteGuard dstGuard(&this->_lock);  // src: GUESS (medium)
     PurgeFiltered((char*)this);
     if (src) {
         for (BSExtraData* x = ListHead((char*)src); x; x = x->next)  // src: GUESS (medium)
@@ -782,8 +782,8 @@ void ExtraDataList::CopyListForContainer(BaseExtraList* src /* src: GUESS (high)
     SKD_FN(14015a0b0);
     BaseExtraList* self = (BaseExtraList*)this;
     TagScope tag(0x61);  // src: GUESS (medium) debug/TLS tag for this transfer
-    ReadGuard srcGuard((char*)&((ExtraDataList*)src)->_lock);  // src: GUESS (medium) read lock on src
-    WriteGuard dstGuard((char*)&((ExtraDataList*)self)->_lock);  // src: GUESS (medium) write lock on dst
+    ReadGuard srcGuard(&((ExtraDataList*)src)->_lock);  // src: GUESS (medium) read lock on src
+    WriteGuard dstGuard(&((ExtraDataList*)self)->_lock);  // src: GUESS (medium) write lock on dst
     BSExtraData* extra = ListHead((char*)src);  // src: GUESS (medium) current extra in src's list
     while (extra) {
         bool advance = true;  // src: GUESS (high) false when the list was restarted
@@ -811,7 +811,7 @@ void ExtraDataList::CopyListForContainer(BaseExtraList* src /* src: GUESS (high)
             if (!keepSrc) {
                 {
                     // remove from src; the list may have changed, so restart at head
-                    WriteGuard g((char*)&((ExtraDataList*)src)->_lock);  // src: GUESS (medium) write lock for removal
+                    WriteGuard g(&((ExtraDataList*)src)->_lock);  // src: GUESS (medium) write lock for removal
                     src->Remove(extra, true);
                 }
                 extra = ListHead((char*)src);
@@ -850,7 +850,7 @@ void ExtraDataList::AddToPlayerCrimeList(void* item /* src: GUESS (medium) */) {
     SKD_FN(140161c50);
     ExtraDataList* list /* src: GUESS (medium) */ = this;
     TagScope tag(0x61);  // src: GUESS (medium) -- TLS tag scope guard
-    WriteGuard guard((char*)&list->_lock);  // src: GUESS (medium) -- write lock at +0x18
+    WriteGuard guard(&list->_lock);  // src: GUESS (medium) -- write lock at +0x18
     X_140181c40* x = (X_140181c40*)BaseExtraList_GetExtraByType(list, 0x34);  // src: GUESS (medium) -- list-extra of type 0x34
     if (!x) {
         ExtraDataList_Add(list, new X_140181c40(item));
@@ -870,7 +870,7 @@ void ExtraDataList::SetHeadTrackTargetExtra(void* handle__p) {
     SKD_FN(140163e30);
     const RefHandle* handle /* src: GUESS (high) */ = (const RefHandle*)handle__p;
     TagScope tag(0x61);  // src: GUESS (low)
-    WriteGuard guard((char*)&this->_lock);  // src: GUESS (high)
+    WriteGuard guard(&this->_lock);  // src: GUESS (high)
     ExtraHeadingTargetT* headingTarget = (ExtraHeadingTargetT*)BaseExtraList_GetExtraByType(this, 0x45);  // src: GUESS (medium)
     RefrPtr ref;  // src: GUESS (high)
     BSPointerHandleManagerInterface_GetSmartPointer(handle, &ref);
@@ -895,7 +895,7 @@ void ExtraDataList::SetType96Byte(bool set /* src: GUESS (high) */, char value /
     SKD_FN(1401602c0);
     Struct_1401602c0_list* list /* src: GUESS (medium) */ = (Struct_1401602c0_list*)this;
     TagScope tag(0x61);  // src: GUESS (medium)
-    WriteGuard guard((char*)&list->_lock);  // src: GUESS (high)
+    WriteGuard guard(&list->_lock);  // src: GUESS (high)
     bool has = ListHasType((char*)list, 0x96);  // src: GUESS (high)
     if (set) {
         if (!has) {

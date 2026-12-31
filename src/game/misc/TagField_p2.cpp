@@ -23,15 +23,6 @@ struct Struct_14160b470_str {
 static_assert(sizeof(Struct_14160b470_str) == 0x20, "Struct_14160b470_str layout");
 }
 
-namespace {
-// Struct_14160b470_node: a record only this function uses, as far as it is known; src: SHAPE (class not known)
-struct Struct_14160b470_node {
-    unsigned char _pad_0[0x58];
-    char* subsystem;  // 58  src: GUESS (low)
-};
-static_assert(sizeof(Struct_14160b470_node) == 0x60, "Struct_14160b470_node layout");
-}
-
 // Opaque_14160b470_prev: an object the code only passes on; src: SHAPE (class not known)
 struct Opaque_14160b470_prev;
 struct Vec4 {
@@ -77,15 +68,15 @@ long long TagField::AddTaggedNode(char* str) {
         text = *(char**)str;
     UI_tag* mem = (UI_tag*)MemoryManager::Instance().Allocate(0x68, 0, 0);  // src: GUESS (medium) (raw allocation for the node)
     unsigned long long nodeKey = (unsigned long long)mem;  // src: GUESS (low) (saved node address, later used as list value)
-    Struct_14160b470_node* node;  // src: GUESS (medium) (constructed node, or null on allocation failure)
+    UI_tag* node;  // src: GUESS (medium) (constructed node, or null on allocation failure)
     if (mem)
-        node = (Struct_14160b470_node*)UI_tag_ctor(mem, this);
+        node = (UI_tag*)UI_tag_ctor(mem, this);
     else
         node = 0;
     nodeKey = (unsigned long long)node;
     Vec4 initVec = *(Vec4*)kVec4_0_0_1200_80;  // src: GUESS (low) (default vector copied into node)
-    UI_tag_SetRect((UI_tag*)node, &initVec);
-    Struct_14160b470* subsystem = (Struct_14160b470*)node->subsystem;  // src: GUESS (low) (sub-object at node+0x58)
+    UI_tag_SetRect(node, &initVec);
+    Struct_14160b470* subsystem = (Struct_14160b470*)node->label;  // src: GUESS (low) (sub-object at node+0x58)
     if (subsystem->fontSize != *(float*)kFloat_60) {
         Opaque_14160b470_prev* prev = (Opaque_14160b470_prev*)subsystem->cachedLayout;  // src: GUESS (low) (previously held pointer, freed before reset)
         if (prev)
@@ -93,10 +84,10 @@ long long TagField::AddTaggedNode(char* str) {
         subsystem->cachedLayout = 0;
         *(unsigned int*)&subsystem->fontSize = 0x42700000u;
     }
-    UI_tag_SetText((UI_tag*)node, text);
+    UI_tag_SetText(node, text);
     long long result = 0;  // src: GUESS (high) (return value, 0 unless list insert path fails)
     char* end = (char*)this->tagsEnd;  // src: GUESS (medium) (end-of-list slot)
-    if ((char*)this->tagsCapacityEnd == end) {
+    if (this->tagsCapacityEnd == end) {
         result = std_vector_EmplaceReallocate_391c0(&this->tagsBegin, end, &nodeKey);
     } else {
         *(char**)end = (char*)node;

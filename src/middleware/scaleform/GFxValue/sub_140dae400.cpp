@@ -3,7 +3,7 @@
 // Builds a 2D vector pair from a1's angle/length fields via callee helpers and dispatches a1+8 with the result.
 #include "types/GASEnvironment.h"
 #include "types/GASFnCall.h"
-#include "types/Struct_140d192f0.h"
+#include "types/GASEnvironment.h"
 #include "types/Struct_140dad2b0.h"
 #include "types/GVClass_141a327d8.h"
 #include <math.h>
@@ -55,20 +55,20 @@ extern "C" void sub_140dae400(GASFnCall* fnCall) {
     if (fnCall->NArgs <= 1) {
         char propertyFlags;
         Struct_140dad2b0* unk20 = (Struct_140dad2b0*)pointObject->objectInterface;
-        Struct_140d192f0* environment = (Struct_140d192f0*)fnCall->Env;
+        GASEnvironment* environment = fnCall->Env;
         propertyFlags = 0;
         (((void (*)(char*, char*, char*, char*, char*))unk20->unk50))(
             (char*)&pointObject->objectInterface,
-            (char*)&environment->stringContext,
-            (char*)((Struct_140dae400_unkF0*)environment->stringContext)->xName,
+            (char*)&environment->StringContext_pContext,
+            (char*)((Struct_140dae400_unkF0*)environment->StringContext_pContext)->xName,
             g_StaticInit_CachedDoublePair_byte,
             &propertyFlags);
-        Struct_140dae400_v12* unkF0 = (Struct_140dae400_v12*)environment->stringContext;
+        Struct_140dae400_v12* unkF0 = (Struct_140dae400_v12*)environment->StringContext_pContext;
         Struct_140dad2b0* pointVtable = (Struct_140dad2b0*)pointObject->objectInterface;
         propertyFlags = 0;
         (((void (*)(char*, char*, char*, char*, char*))pointVtable->unk50))(
             (char*)&pointObject->objectInterface,
-            (char*)&environment->stringContext,
+            (char*)&environment->StringContext_pContext,
             (char*)&unkF0->yName,
             g_StaticInit_CachedDoublePair_byte_2,
             &propertyFlags);

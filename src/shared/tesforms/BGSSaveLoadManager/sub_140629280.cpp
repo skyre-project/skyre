@@ -10,7 +10,7 @@
 // (null for a name that is not ".ess"). Runs under alloc tag 0x5B.
 #include "types/Struct_140629280.h"
 #include "types/MemoryManager.h"
-#include "types/Struct_140614490.h"
+#include "types/BGSSaveLoadFileEntry.h"
 #include "types/ScrapHeap.h"
 #include "types/BGSSaveLoadManager.h"
 #include "types/BSSaveDataSystemUtility__Entry.h"
@@ -96,7 +96,7 @@ extern "C" Struct_140629280* sub_140629280(BGSSaveLoadManager* mgr /* src: GUESS
 
     if (len > 4 && !_stricmp(&name[len - 4], ".ess")) {
         name[len - 4] = 0;
-        Struct_140614490* obj = (Struct_140614490*)MemoryManager::Instance().Allocate(0x78, 0, false);  // src: GUESS (medium)
+        BGSSaveLoadFileEntry* obj = (BGSSaveLoadFileEntry*)MemoryManager::Instance().Allocate(0x78, 0, false);  // src: GUESS (medium)
         if (obj)
             entry = BGSSaveLoadFileEntry_ctor((char*)obj, name, entryFlags);
         else

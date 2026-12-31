@@ -1,13 +1,12 @@
 // name: Papyrus_ObjectReference_Lock  // src: EXE (Papyrus native registration "ObjectReference"."Lock")
 // Conditional state update on a0 with optional post-processing and a final virtual dispatch (sub_140a46370).
 #include "types/BSScript__Internal__VirtualMachine.h"
+#include "types/DoorTeleportData.h"
 #include "types/TESForm.h"
 #include "types/TESObjectREFR.h"
 struct REFR_LOCK;
 struct TESObjectREFR;
 
-// Opaque_140a46370_attached: an object the code only passes on; src: SHAPE (class not known)
-struct Opaque_140a46370_attached;
 extern "C" unsigned char REFR_LOCK_SetLocked(REFR_LOCK* self, char on);  // 140180d30
 extern "C" bool BGSOpenCloseForm_SetOpenState(void* self, char a, char b);  // 1401d9eb0
 extern "C" bool TESObjectREFR_GetAction(TESObjectREFR* a, unsigned int b);  // 1402e7a20
@@ -26,7 +25,7 @@ extern "C" long long sub_140a46370(BSScript__Internal__VirtualMachine* apVM /* n
         REFR_LOCK_SetLocked((REFR_LOCK*)lockData, lockOn);  // src: GUESS (low)
         apSelf->AddLockChange();
         if (notifyAttached) {
-            Opaque_140a46370_attached* attached = (Opaque_140a46370_attached*)TESObjectREFR_GetTeleport(apSelf);  // src: GUESS (low)
+            DoorTeleportData* attached = (DoorTeleportData*)TESObjectREFR_GetTeleport(apSelf);  // src: GUESS (low)
             if (attached) DoorTeleportData_SetConnectedCellsPublic(attached, apSelf, lockOn ^ 1);
         }
         // vtbl slot 024 = SetAltered(self, set); result is passed through unchanged.

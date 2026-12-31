@@ -75,7 +75,7 @@ struct FixedStr {
     const char* data;
     __forceinline FixedStr() : data(nullptr) {}
     __forceinline ~FixedStr() {
-        ((void (*)(FixedStr*))((void*)BSFixedString_Release))(this);
+        ((void (*)(FixedStr*))(BSFixedString_Release))(this);
     }
 };
 
@@ -132,14 +132,6 @@ struct Opaque_1407b1260_context;
 extern "C" bool BSPointerHandleManagerInterface_GetSmartPointer_676c0(void* handle, void* out);  // 1402676c0
 extern "C" void* SpellAttack_QEventSource();  // 1407b4740
 extern "C" long long BSTEventSource_SendEvent_b4500(void* self, void* p);  // 1407b4500
-namespace {
-// Struct_1407b20d0_a3: a record only this function uses, as far as it is known; src: SHAPE (class not known)
-struct Struct_1407b20d0_a3 {
-    unsigned char _pad_0[0x18];
-    unsigned char userEvent[0x8];  // 18  src: SHAPE (embedded object: address only)  // src: FO4_PDB (confidence: medium) (IDEvent::strUserEvent)
-};
-static_assert(sizeof(Struct_1407b20d0_a3) == 0x20, "Struct_1407b20d0_a3 layout");
-}
 extern "C" void* InputEvent_QUserEvent_7eed0(void);  // 14017eed0
 extern "C" char** ButtonEvent_Init(char* self, int deviceType, int buttonCode, float a4, float a5);  // 140cfb060
 extern "C" void* BSFixedString_ctor_b1040(void* dst, void* src);  // 140eb1040
@@ -173,7 +165,7 @@ struct ButtonEvent_1407b20d0 {
 // Constructs PlayerInputHandler-like object: 10 sub-object ctors, vtable store, optional sized delete (0xC0).
 void* AttackBlockHandler::DeletingDtor(unsigned int freeFlag /* src: GUESS (medium) */) {
     SKD_FN(1407b19c0);
-    AttackBlockHandler* p = (AttackBlockHandler*)this;  // src: GUESS (high) raw byte view of this for sub-object offsets
+    AttackBlockHandler* p = this;  // src: GUESS (high) raw byte view of this for sub-object offsets
     callCtor(&p->powerAttackState[12]);
     callCtor(&p->awaitedReleaseEvent);
     callCtor(&p->gestureDropShield);
@@ -252,7 +244,7 @@ void AttackBlockHandler::ProcessButton(float* buttonEvent /* src: GUESS (medium)
     if (this->isAwaitingAttackRelease != 0) {
         if (buttonEvent[10] == 0.0f && buttonEvent[11] >= 0.0f) {
             const char** ev = (const char**)((ButtonEvent*)buttonEvent)->QUserEvent();  // src: GUESS (medium) [retyped vcall ButtonEvent: GUESS (confidence: medium), read off the code]
-            if (*ev == (const char*)this->awaitedReleaseEvent.data) {
+            if (*ev == this->awaitedReleaseEvent.data) {
                 this->isAwaitingAttackRelease = 0;
             }
         }
@@ -261,7 +253,7 @@ void AttackBlockHandler::ProcessButton(float* buttonEvent /* src: GUESS (medium)
 
     UserEvents* strHolder = g_pUserEvents;  // src: GUESS (medium) (cached global event-name table)
     const char** ev = (const char**)((ButtonEvent*)buttonEvent)->QUserEvent();  // src: GUESS (medium)
-    if (*ev == (const char*)strHolder->forceRelease.data) {
+    if (*ev == strHolder->forceRelease.data) {
         ButtonEventLocal tmp;  // src: GUESS (low)
         AttackBlockHandler_CheckForDualAttackInput(this, buttonEvent, &tmp);
         this->HandleDualAttackEvent((ButtonEvent*)buttonEvent);
@@ -279,7 +271,7 @@ void AttackBlockHandler::ProcessButton(float* buttonEvent /* src: GUESS (medium)
             this->dualAttackStartTime != 0) {
             AttackBlockHandler_CheckForDualAttackInput(this, buttonEvent, &tmp);
         }
-        if (tmp.userEvent.data == ((const char*)g_pUserEvents->dualAttack.data)) {
+        if (tmp.userEvent.data == (g_pUserEvents->dualAttack.data)) {
             bool active = (tmp.value != 0.0f || tmp.heldDownSecs < 0.0f);  // src: GUESS (low)
             this->isRightAttackHeld = active;
             this->leftAttackButtonHeld = active;
@@ -289,7 +281,7 @@ void AttackBlockHandler::ProcessButton(float* buttonEvent /* src: GUESS (medium)
                 UserEvents* sh = g_pUserEvents;  // src: GUESS (low)
                 const char** eventName = (const char**)((ButtonEvent*)buttonEvent)->QUserEvent();  // src: GUESS (medium)
                 char** srcStr;  // src: GUESS (low)
-                if (*eventName == (const char*)sh->leftAttack.data) {
+                if (*eventName == sh->leftAttack.data) {
                     srcStr = (char**)&g_pUserEvents->rightAttack;
                 } else {
                     srcStr = (char**)&g_pUserEvents->leftAttack;
@@ -297,12 +289,12 @@ void AttackBlockHandler::ProcessButton(float* buttonEvent /* src: GUESS (medium)
                 BSFixedString_assign_b11e0((char**)&this->awaitedReleaseEvent, srcStr);
             }
         }
-        if (tmp.userEvent.data == ((const char*)g_pUserEvents->leftAttack.data)) {
+        if (tmp.userEvent.data == (g_pUserEvents->leftAttack.data)) {
             bool active = (tmp.value != 0.0f || tmp.heldDownSecs < 0.0f);  // src: GUESS (low)
             this->leftAttackButtonHeld = active;
             this->ProcessButtonEvent_1407b3c80((ButtonEvent*)&tmp);
         }
-        if (tmp.userEvent.data == ((const char*)g_pUserEvents->rightAttack.data)) {
+        if (tmp.userEvent.data == (g_pUserEvents->rightAttack.data)) {
             bool active = (tmp.value != 0.0f || tmp.heldDownSecs < 0.0f);  // src: GUESS (low)
             this->isRightAttackHeld = active;
             this->ProcessButtonEvent((ButtonEvent*)&tmp);
@@ -525,7 +517,7 @@ void AttackBlockHandler::ProcessButtonEvent(ButtonEvent* input /* src: GUESS (me
             PlayerControls_pInstance->DoAction(0x31, 2);
             if (*(int*)&this->powerAttackState[32] == 0) {
                 void* labelA = Setting_fSubsequentPowerAttackDelay_Controls;  // src: GUESS (low) default label pointer
-                if ((*(unsigned*)(g_pPlayer == 0 ? (char*)ctl : (char*)g_pPlayer) + 0) == 0) {}
+                if ((*(unsigned*)(g_pPlayer == 0 ? ctl : g_pPlayer) + 0) == 0) {}
                 if ((g_pPlayer->actorState2.weaponState & 0x100) != 0)
                     labelA = Setting_fSubsequentPowerBashDelay_Controls;
                 void* labelB = Setting_fInitialPowerAttackDelay_Controls;  // src: GUESS (low) alternate label pointer
@@ -605,7 +597,7 @@ long long AttackBlockHandler::CastSpell(MagicCaster* caster /* src: GUESS (high)
     long long ret = BSTEventSource_SendEvent_b4500(manager, &ptrCopy);  // src: GUESS (low)
     // drop the reference taken on refObj; destroy it when the count reaches zero
     if (refObj) {
-        ret = (unsigned)_InterlockedExchangeAdd((volatile long*)&refObj->_refCount, -1) - 1;
+        ret = (unsigned)_InterlockedExchangeAdd(&refObj->_refCount, -1) - 1;
         if ((ret & 0x3ff) == 0)
             static_cast<BSHandleRefObject&>(*refObj).DeleteThis();
     }
@@ -619,7 +611,7 @@ void AttackBlockHandler::CheckForDualAttackInput(void* a2__p, void* a3__p) {
     SKD_FN(1407b20d0);
     AttackBlockHandler* attackHandler = this;
     ButtonEvent_1407b20d0* buttonEvent = (ButtonEvent_1407b20d0*)a2__p;
-    Struct_1407b20d0_a3* outEvent = (Struct_1407b20d0_a3*)a3__p;
+    ButtonEvent* outEvent = (ButtonEvent*)a3__p;
     if (AttackBlockHandler_CheckForDualAttackInput_guard > _Init_thread_epoch) {
         crt_Init_thread_header(&AttackBlockHandler_CheckForDualAttackInput_guard);
         if (AttackBlockHandler_CheckForDualAttackInput_guard == -1) {

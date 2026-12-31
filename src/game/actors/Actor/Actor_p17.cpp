@@ -2,6 +2,7 @@
 // Layout: types/Actor.h
 // Part 17: methods whose helper headers / declarations cannot share a translation unit with Actor.cpp.
 #include "types/MagicTarget.h"
+#include "types/InventoryChanges.h"
 #include "types/IMovementQueryDeltas.h"
 #include "types/IMovementControllerRegisterInterface.h"
 #include "types/TES.h"
@@ -321,7 +322,7 @@ struct RefGuard {
         char* r = p;
         if (r) {
             char* rc = r + 0x20;
-            if (((_InterlockedExchangeAdd((volatile long*)&((NiRefObject*)rc)->_refCount, -1) - 1) & 0x3FF) == 0) {
+            if (((_InterlockedExchangeAdd(&((NiRefObject*)rc)->_refCount, -1) - 1) & 0x3FF) == 0) {
                 ((NiRefObject*)rc)->DeleteThis();  // class: GUESS (confidence: medium) (read, not recorded)
             }
         }
@@ -383,8 +384,6 @@ struct Struct_140677c90_p {
 };
 static_assert(sizeof(Struct_140677c90_p) == 0x10, "Struct_140677c90_p layout");
 }
-// Opaque_140677c90_actorInv: an object the code only passes on; src: SHAPE (class not known)
-struct Opaque_140677c90_actorInv;
 // Opaque_140677c90_biped1: an object the code only passes on; src: SHAPE (class not known)
 struct Opaque_140677c90_biped1;
 // Opaque_140677c90_biped2: an object the code only passes on; src: SHAPE (class not known)
@@ -604,7 +603,7 @@ unsigned char Actor::MatchScrapName(TESIdleForm* source /* src: GUESS (medium) *
     Grow(&scrap.h, AF(&scrap.a));
     unsigned idx = Find(&scrap.h, AF(&scrap.a), scrap.a.size);  // src: GUESS (medium) â€” index of the new entry
     if (idx != 0xFFFFFFFFu)
-        BSFixedString_ctor_b1040((char*)&((Struct_1403b98d0_data_el*)scrap.a.data)[(size_t)idx], &source->animEventName);  // +0x50 is the BSFixedString name field
+        BSFixedString_ctor_b1040(&((Struct_1403b98d0_data_el*)scrap.a.data)[(size_t)idx], &source->animEventName);  // +0x50 is the BSFixedString name field
     return AnimationSystemUtils_GetClipInfoFromEvent_47910(this, &scrap.a, flags, ctx);
 }
 
@@ -663,7 +662,7 @@ bool Actor::IsFightingOrAlarmed() {
     bool r = false;
     if (this->IsInCombat()) return true;
     if (this->currentProcess != 0) {
-        TESPackage* l = (TESPackage*)this->currentProcess->currentPackage.package;
+        TESPackage* l = this->currentProcess->currentPackage.package;
         if (l != 0) {
             if ((char)l->packData.packType == 0x15) r = true;
             return r;
@@ -776,7 +775,7 @@ bool Actor::CalculateIsFacingActor(TESObjectREFR* target /* src: GUESS (medium) 
             outA = 0;
             outB = 0;
             auxAngle = 0.0f;
-            NiMatrix3_ToEulerAnglesZXY((void*)&subject->world.rotate.entry[0][0], &auxAngle, &outA, &outB);
+            NiMatrix3_ToEulerAnglesZXY(&subject->world.rotate.entry[0][0], &auxAngle, &outA, &outB);
             float headingError = NiPoint3_GetUnclampedZAngleFromVector(delta);  // src: GUESS (medium)
             float threshold = fAIMinAngleRangeToStartSceneDialogue;  // src: GUESS (medium)
             headingError = headingError - auxAngle;
@@ -1061,7 +1060,7 @@ void Actor::DropAddOnObjects() {
     if (!this->currentProcess)
         return;
 
-    Opaque_140677c90_actorInv* actorInv = (Opaque_140677c90_actorInv*)TESObjectREFR_GetInventoryChanges((char*)this);  // src: GUESS (low)
+    InventoryChanges* actorInv = (InventoryChanges*)TESObjectREFR_GetInventoryChanges((char*)this);  // src: GUESS (low)
     EquippedItemEntry* held1;  // src: GUESS (low)
     if (actorInv) {
         unsigned int handKind = TESObjectREFR_GetRaceShieldBipedObject((char*)this);  // src: GUESS (low)
@@ -1361,7 +1360,7 @@ unsigned int Actor::InitializeChairBedQuickPosition() {
                     if (ownerForm && (unsigned char)(char)ownerForm->cellState >= 2) res = 2;
                 }
             }
-            if (formRef && (_InterlockedDecrement((volatile long*)&formRef->_refCount) & 0x3FF) == 0) {
+            if (formRef && (_InterlockedDecrement(&formRef->_refCount) & 0x3FF) == 0) {
                 BSHandleRefObject* refHolder = &static_cast<BSHandleRefObject&>(*formRef);  // src: GUESS (low)
                 refHolder->DeleteThis();  // src: COMMONLIB (NiRefObject::DeleteThis, slot 1); class: GUESS (confidence: medium) (read, not recorded)
             }
@@ -1445,7 +1444,7 @@ void Actor::StartFurnitureScaleAnim(float magnitude /* src: GUESS (medium) */) {
             if (newObj == 0)
                 effect = 0;
             else
-                effect = (BSSimpleScaleController*)newObj->Construct();  // src: GUESS (low)
+                effect = newObj->Construct();  // src: GUESS (low)
             ((void (*)(void*, void*))(*(const NiTimeController_vtbl**)effect)->SetTarget)(effect, owner);  // class: RECORDED (receiver seen in the original game)
         }
         NiAVObject* ownerAgain = this->Get3D2();  // src: GUESS (medium)
@@ -1453,7 +1452,7 @@ void Actor::StartFurnitureScaleAnim(float magnitude /* src: GUESS (medium) */) {
         effect->refScale = magnitude;
         effect->loKeyTime = fCellAppTime;
         float baseValue = fFurnitureScaleAnimDurationNPC;  // src: GUESS (low)
-        if (((void**)this) == ((void*)g_pPlayer)) baseValue = fFurnitureScaleAnimDurationPlayer;
+        if ((this) == g_pPlayer) baseValue = fFurnitureScaleAnimDurationPlayer;
         effect->scaleAnimDuration = baseValue + fCellAppTime;
         ((void (*)(void*, float))(*(const NiTimeController_vtbl**)effect)->Start)(effect, fCellAppTime);  // class: RECORDED (receiver seen in the original game)
     }
@@ -1581,7 +1580,7 @@ long long Actor::ClearAttackStates() {
 char Actor::UpdateQueuedScenegraph() {
     SKD_FN(14067e300);
     // boolBits is read as a byte here; keep the byte access to preserve the emitted code
-    if (!(*((unsigned char*)&this->boolBits) & 1))
+    if (!(*(&this->boolBits) & 1))
         return 0;
     Actor_UpdateSceneGraph(this);
     this->boolBits &= ~1u;

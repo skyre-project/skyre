@@ -3,6 +3,7 @@
 #include <windows.h>
 #include <intrin.h>
 #include "global_names.h"  // global names
+#include "types/BPlusTreeCursorState.h"
 struct BPlusTreeCursorState;
 
 namespace {
@@ -52,9 +53,6 @@ struct Struct_14042dbd0_outEntry {
 };
 static_assert(sizeof(Struct_14042dbd0_outEntry) == 0x8, "Struct_14042dbd0_outEntry layout");
 }
-
-// Opaque_14042dbd0_resolved: an object the code only passes on; src: SHAPE (class not known)
-struct Opaque_14042dbd0_resolved;
 
 extern "C" char DAT_1420b06a0[];
 extern "C" char* BSResource_FindEntrySlot(char* self, void* key, void* sentinel);  // 140430500
@@ -113,7 +111,7 @@ extern "C" bool sub_14042dbd0(Struct_14042dbd0_self* self /* src: GUESS (high) *
         _InterlockedDecrement((volatile long*)&table->lock);
         if (!found) {
             Guard guard;  // src: GUESS (high)
-            Opaque_14042dbd0_resolved* resolved = 0;  // src: GUESS (low)
+            BPlusTreeCursorState* resolved = 0;  // src: GUESS (low)
             int status = 0;  // src: GUESS (medium)
             if (BSResource_BPlusTree_Cursor_RefreshEntry((BPlusTreeCursorState*)(guard.d + 8), key, &resolved)) {
                 found = (Struct_14042dbd0_found*)BSResource_EntryDB_GetOrCreateEntry_2b810(table, key);

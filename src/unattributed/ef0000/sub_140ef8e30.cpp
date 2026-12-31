@@ -1,13 +1,11 @@
 // name: NiQuaternion::Intermediate  // src: LE_MAP (?Intermediate@NiQuaternion@@SA?AV1@ABV1@00@Z, matched within its source file (tools: small pool), confidence: high: second source: the FO4 pair found the same way)
 #include "skd_ints.h"
+#include "types/NiQuaternion.h"
 struct NiQuaternion;
 // sub_140ef8e30: conjugate a3 (xyzw), combine two products via sub_140ef96e0/8d70, scale by -0.25, write result into a1.
 
 // Opaque_140ef8e30_other: an object the code only passes on; src: SHAPE (class not known)
 struct Opaque_140ef8e30_other;
-
-// Opaque_140ef8e30_quat: an object the code only passes on; src: SHAPE (class not known)
-struct Opaque_140ef8e30_quat;
 
 // Opaque_140ef8e30_result: an object the code only passes on; src: SHAPE (class not known)
 struct Opaque_140ef8e30_result;
@@ -19,7 +17,7 @@ extern "C" void* NiQuaternion_Log(void* out, const NiQuaternion* in);  // 140ef8
 extern "C" char* NiQuaternion_Exp(void* out, void* in);  // 140f0a820
 
 // locals: src: GUESS (confidence: medium) (named from their use)
-extern "C" void* sub_140ef8e30(Opaque_140ef8e30_result* result /* src: GUESS (medium) */, Opaque_140ef8e30_rhs* rhs /* src: GUESS (low) */, Opaque_140ef8e30_quat* quat /* src: GUESS (medium) */, Opaque_140ef8e30_other* other /* src: GUESS (low) */) {
+extern "C" void* sub_140ef8e30(Opaque_140ef8e30_result* result /* src: GUESS (medium) */, Opaque_140ef8e30_rhs* rhs /* src: GUESS (low) */, NiQuaternion* quat /* src: GUESS (medium) */, Opaque_140ef8e30_other* other /* src: GUESS (low) */) {
     float conj[4];  // src: GUESS (medium) conjugate of quat
     float rotVec[4];  // src: GUESS (medium) input to NiQuaternion_FromRotationVector
     char rotQuat[16];  // src: GUESS (medium) quaternion from sub_140f0a820

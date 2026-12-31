@@ -43,7 +43,7 @@
 #include "types/ExtraWaterData.h"
 #include "types/BGSWaterCollisionManager__bhkPlaceableWater.h"
 #include "types/BGSWaterCollisionManager__bhkAutoWater.h"
-#include "types/Struct_1402edbb0.h"
+#include "types/BSCurrent__ActionArray.h"
 #include "global_names.h"  // global names
 
 namespace {
@@ -474,7 +474,7 @@ extern "C" char DAT_14331c460[];
 extern "C" void* ExtraDataList_GetWaterCurrentActionArray(BaseExtraList* self, bool flag, unsigned int n);  // 140174330
 extern "C" void* BSCurrent_ActionArray_GetFirstActionOfType(void* p, unsigned int a, unsigned int b);  // 140fcc8a0
 extern "C" void* BSCurrent_Velocities_SetVel(float* v, void* p);  // 140fcb7c0
-extern "C" void* BSCurrent_ActionArray_Add_cc5a0(Struct_1402edbb0* p, void* out, float* v);  // 140fcc5a0
+extern "C" void* BSCurrent_ActionArray_Add_cc5a0(BSCurrent__ActionArray* p, void* out, float* v);  // 140fcc5a0
 namespace {
 // Struct_1401742a0_node: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_1401742a0_node {
@@ -579,7 +579,7 @@ void BaseExtraList::AddToValueSet(int* value /* src: GUESS (medium) */, long lon
 void BaseExtraList::SetExtraDataValue(BGSLightingTemplate* value /* src: GUESS (medium) */) {
     SKD_FN(14016bbf0);
     TagScope_14016bbf0 allocTag(0x61);  // src: GUESS (low)
-    AutoLock listLock((char*)&((ExtraDataList*)this)->_lock);  // src: GUESS (low)
+    AutoLock listLock(&((ExtraDataList*)this)->_lock);  // src: GUESS (low)
     if (value != nullptr) {
         ExtraRoomRefData* node = (ExtraRoomRefData*)this->GetExtraByType(0x77);  // src: GUESS (medium) type-0x77 extra node
         if (node == 0 || node->data == nullptr) {
@@ -610,7 +610,7 @@ void BaseExtraList::SetExtraDataValue(BGSLightingTemplate* value /* src: GUESS (
 void BaseExtraList::SetLightValue(float lightValue /* src: GUESS (low) */, long long param_3 /* src: GUESS (low) */, long long param_4 /* src: GUESS (low) */) {
     SKD_FN(14016c670);
     TagScope tag(0x61);
-    LockGuard lock((char*)&((ExtraDataList*)this)->_lock);
+    LockGuard lock(&((ExtraDataList*)this)->_lock);
 
     ExtraLightData* lightData;  // src: GUESS (medium)
     // Clear the holder when every field is at its default.
@@ -715,7 +715,7 @@ unsigned long long BaseExtraList::GetKeyedRecordValue_14016efc0() {
 void BaseExtraList::SetExtraRef(bhkWorld* newRef /* src: GUESS (medium) */) {
     SKD_FN(14016f000);
     TagScope tag(0x61);
-    LockGuard lock((char*)&((ExtraDataList*)this)->_lock);
+    LockGuard lock(&((ExtraDataList*)this)->_lock);
 
     ExtraPersistentCell* holder = (ExtraPersistentCell*)this->GetExtraByType(1);  // src: GUESS (medium)
     if (newRef == 0) {
@@ -738,7 +738,7 @@ void BaseExtraList::SetExtraRef(bhkWorld* newRef /* src: GUESS (medium) */) {
 void BaseExtraList::SetEditorIDExtra(long long handle /* src: GUESS (low) */) {
     SKD_FN(140170390);
     TagScope tag(0x61);
-    LockGuard lock((char*)&((ExtraDataList*)this)->_lock);
+    LockGuard lock(&((ExtraDataList*)this)->_lock);
 
     // holder-6 slot; 0 means no extra exists yet
     ExtraPersistentCell* extraHolder = (ExtraPersistentCell*)this->GetExtraByType(6);  // src: GUESS (medium)
@@ -792,7 +792,7 @@ float BaseExtraList::GetExtraFloatOrDefault() {
 void BaseExtraList::SetHeadTrackingWeight(float weight /* src: GUESS (medium) */, long long unused_3 /* src: GUESS (low) */, long long unused_4 /* src: GUESS (low) */) {
     SKD_FN(140171bb0);
     TagScope tag(0x61);
-    LockGuard lock((char*)&((ExtraDataList*)this)->_lock);
+    LockGuard lock(&((ExtraDataList*)this)->_lock);
 
     char* weightExtra = (char*)this->GetExtraByType(0x94);  // src: GUESS (medium)
     if (weight == 1.0f) {
@@ -819,7 +819,7 @@ void BaseExtraList::SetHeadTrackingWeight(float weight /* src: GUESS (medium) */
 void BaseExtraList::SetFavorCost(float favorCost /* src: GUESS (high) */, long long unk3 /* src: GUESS (low) */, long long unk4 /* src: GUESS (low) */) {
     SKD_FN(140171d20);
     TagScope tag(0x61);  // src: GUESS (low)
-    LockGuard lock((char*)&((ExtraDataList*)this)->_lock);  // src: GUESS (medium)
+    LockGuard lock(&((ExtraDataList*)this)->_lock);  // src: GUESS (medium)
 
     ExtraFavorCost* holder = (ExtraFavorCost*)this->GetExtraByType(0x97);  // existing ExtraFavorCost, if any   // src: GUESS (medium)
     if (favorCost == 0.0f) {
@@ -868,7 +868,7 @@ long long BaseExtraList::GetAliasInstanceForQuest(Actor* arg /* src: GUESS (low)
 // string param_2 (under TLS tag 0x65); clear the holder when the name is empty. lock on self+0x18.
 void BaseExtraList::SetCellWaterEnvMapName(char* envMapName /* src: GUESS (medium) */) {
     SKD_FN(140173380);
-    LockGuard lock((char*)&((ExtraDataList*)this)->_lock);  // src: GUESS (medium)
+    LockGuard lock(&((ExtraDataList*)this)->_lock);  // src: GUESS (medium)
 
     BSExtraData* existing = this->GetExtraByType(0xa6);  // src: GUESS (medium)
     if (envMapName == 0 || *envMapName == 0) {
@@ -916,7 +916,7 @@ void BaseExtraList::ReleaseAndRemoveExtraA7() {
 void BaseExtraList::SetRef(BGSWaterCollisionManager__bhkPlaceableWater* newRef /* src: GUESS (medium) */) {
     SKD_FN(140173bb0);
     TagScope tag(0x61);
-    LockGuard lock((char*)&((ExtraDataList*)this)->_lock);
+    LockGuard lock(&((ExtraDataList*)this)->_lock);
 
     Struct_140173bb0_waterHolder* waterHolder = (Struct_140173bb0_waterHolder*)this->GetExtraByType(0xaa);  // src: GUESS (medium)
     if (newRef == nullptr) {
@@ -951,7 +951,7 @@ void BaseExtraList::SetRef(BGSWaterCollisionManager__bhkPlaceableWater* newRef /
 void BaseExtraList::SetWaterData(BGSWaterCollisionManager__bhkAutoWater* waterData /* src: GUESS (medium) */) {
     SKD_FN(140173f10);
     TagScope tag(0x61);  // src: GUESS (high)
-    LockGuard lock((char*)&((ExtraDataList*)this)->_lock);  // src: GUESS (high)
+    LockGuard lock(&((ExtraDataList*)this)->_lock);  // src: GUESS (high)
 
     ExtraWaterData* holder = (ExtraWaterData*)this->GetExtraByType(0xaa);  // src: GUESS (medium)
     if (waterData == nullptr) {
@@ -993,7 +993,7 @@ void* BaseExtraList::ProcessVec3AgainstDefaultBuffer(float* vec /* src: GUESS (m
     void* buf = ExtraDataList_GetWaterCurrentActionArray(this, differs, 0x400);  // src: GUESS (medium)
     if (!buf)
         return buf;  // src: GUESS (low)
-    Struct_1402edbb0* bufCopy = (Struct_1402edbb0*)buf;  // src: GUESS (medium)
+    BSCurrent__ActionArray* bufCopy = (BSCurrent__ActionArray*)buf;  // src: GUESS (medium)
     Struct_140174140_sub* sub = (Struct_140174140_sub*)BSCurrent_ActionArray_GetFirstActionOfType(buf, 0, 0);  // src: GUESS (low)
     float vec4[4];  // src: GUESS (medium)
     vec4[0] = vec[0];

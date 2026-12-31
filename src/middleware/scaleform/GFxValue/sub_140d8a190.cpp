@@ -3,7 +3,7 @@
 // sub_140d8a190: guarded actor-value/vector update via sub_140e4d140 with /20 scaling; else-path resets state byte.
 #include "types/GASFnCall.h"
 #include <stdint.h>
-#include "types/Struct_140d192f0.h"
+#include "types/GASEnvironment.h"
 #pragma float_control(precise, on)  // Scaleform was compiled with the default float setting
 
 namespace {
@@ -51,10 +51,10 @@ extern "C" void sub_140d8a190(GASFnCall* self /* src: GUESS (medium) */) {
     if ((*(unsigned (**)(char*))(*(char**)unk10 + 0x10))(unk10) != 4)
         return;
     Struct_140d8a190_v3* textField = (Struct_140d8a190_v3*)(void*)self->ThisPtr;
-    if ((*(int*)(uint32_t*)&self->NArgs) < 1)
+    if ((*(int*)&self->NArgs) < 1)
         return;
     char* indexArgument = GASFnCall_Arg(self, 0);
-    unsigned int indexOfChar = ((unsigned long long (*)(char*, char*))GASValue_ToUInt32)(indexArgument, (char*)(Struct_140d192f0*)self->Env);
+    unsigned int indexOfChar = ((unsigned long long (*)(char*, char*))GASValue_ToUInt32)(indexArgument, (char*)(GASEnvironment*)self->Env);
     char* p = (char*)&textField->documentView;
     float charRect[4];
     charRect[0] = 0.0f;
@@ -64,14 +64,14 @@ extern "C" void sub_140d8a190(GASFnCall* self /* src: GUESS (medium) */) {
     if (!textField)
         p = (char*)(uintptr_t)0x118;
     if (Scaleform_Render_Text_DocView_GetExactCharBoundaries(*(char**)p, charRect, indexOfChar)) {
-        char* heap = ((Struct_140d8a190_unkF0*)((Struct_140d192f0*)self->Env)->stringContext)->heap;
+        char* heap = ((Struct_140d8a190_unkF0*)((GASEnvironment*)self->Env)->StringContext_pContext)->heap;
         char* rectMemory = (*(char* (**)(char*, unsigned int, unsigned int))(*(char**)heap + 0x50))(heap, 0x68u, 0u);
         Struct_140d8a190_v9* rectangleObject;
         if (rectMemory)
-            rectangleObject = (Struct_140d8a190_v9*)GASRectangleObject_ctor(rectMemory, (char*)(Struct_140d192f0*)self->Env);
+            rectangleObject = (Struct_140d8a190_v9*)GASRectangleObject_ctor(rectMemory, (char*)(GASEnvironment*)self->Env);
         else
             rectangleObject = 0;
-        char* unk30 = (char*)(Struct_140d192f0*)self->Env;
+        char* unk30 = (char*)(GASEnvironment*)self->Env;
         double rect[4];
         rect[0] = (double)charRect[0] / 20.0;
         rect[2] = (double)charRect[2] / 20.0;

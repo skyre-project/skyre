@@ -83,16 +83,6 @@ struct Struct_1401b6ea0_node {
 };
 static_assert(sizeof(Struct_1401b6ea0_node) == 0x70, "Struct_1401b6ea0_node layout");
 }
-namespace {
-// Struct_1401b6ea0_cell: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
-struct Struct_1401b6ea0_cell {
-    unsigned char _pad_0[0x40];
-    unsigned char cellFlags;  // 40  src: GUESS (medium)
-    unsigned char _pad_41[0xE7];
-    void* worldSpace;  // 128  src: GUESS (medium)
-};
-static_assert(sizeof(Struct_1401b6ea0_cell) == 0x130, "Struct_1401b6ea0_cell layout");
-}
 using namespace h11;
 extern "C" void EffectSettingCollection_RemoveEffect(void* effect);  // 14014d330
 extern "C" void BSTArrayBase_RemoveFirstMatch(void* bucket, void** pItem);  // 1401c5a20
@@ -494,7 +484,7 @@ void TESDataHandler::ReleaseForm(TESForm* pKill /* name src: FO4_PDB */) {
         break;
     case 0x3c: {
         TagScope inner(0x6a);  // src: GUESS (high) -- cell removal tag scope
-        Struct_1401b6ea0_cell* cell = (Struct_1401b6ea0_cell*)FormCast(pKill, desc_1420de160);  // src: GUESS (medium) -- cell form
+        TESObjectCELL* cell = (TESObjectCELL*)FormCast(pKill, desc_1420de160);  // src: GUESS (medium) -- cell form
         if (cell != 0) {
             if (((byte)cell->cellFlags & 1) == 0) {
                 // not in the ring: detach from owner if one is set
@@ -771,7 +761,7 @@ void TESDataHandler::CreateBarterContainer(TESObjectREFR* ref /* src: GUESS (med
                             if (owner != 0)
                                 owner->EnumReferencesCloseToPoint(pos, radius, pos, radius, (Opaque_140312810_visitor*)TESDataHandler_FillBarterContainer, ref);
                         } else {
-                            TESObjectCELL_EnumReferencesCloseToPoint(cell, pos, radius, pos, radius, (void*)TESDataHandler_FillBarterContainer, ref);
+                            TESObjectCELL_EnumReferencesCloseToPoint(cell, pos, radius, pos, radius, TESDataHandler_FillBarterContainer, ref);
                         }
                     }
                 }
@@ -784,7 +774,7 @@ void TESDataHandler::CreateBarterContainer(TESObjectREFR* ref /* src: GUESS (med
                     if (world != 0)
                         world->EnumReferencesCloseToPoint(pos, 10000.0f, pos, 10000.0f, (Opaque_140312810_visitor*)TESDataHandler_FillBarterContainer, ref);
                 } else {
-                    TESObjectCELL_EnumReferencesCloseToPointFromInterior(cell, pos, 10000.0f, pos, 10000.0f, (void*)TESDataHandler_FillBarterContainer, ref);
+                    TESObjectCELL_EnumReferencesCloseToPointFromInterior(cell, pos, 10000.0f, pos, 10000.0f, TESDataHandler_FillBarterContainer, ref);
                 }
             }
         }

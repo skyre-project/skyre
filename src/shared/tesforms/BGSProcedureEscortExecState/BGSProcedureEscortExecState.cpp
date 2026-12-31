@@ -48,17 +48,6 @@ struct Struct_140467540_vt {
 static_assert(sizeof(Struct_140467540_vt) == 0x70, "Struct_140467540_vt layout");
 }
 
-namespace {
-// Struct_1404678e0_ref: the part of an object this function uses; src: SHAPE (a view, class not known)
-struct Struct_1404678e0_ref {
-    unsigned char _pad_0[0x10];
-    unsigned int formFlags;  // 10  src: GUESS (low) (field of Actor)
-    unsigned char _pad_14[0xE4];
-    char* refExtra;  // F8  src: GUESS (low)
-};
-static_assert(sizeof(Struct_1404678e0_ref) == 0x100, "Struct_1404678e0_ref layout");
-}
-
 // Opaque_140467290_key: an object the code only passes on; src: SHAPE (class not known)
 struct Opaque_140467290_key;
 
@@ -353,7 +342,7 @@ void BGSProcedureEscortExecState::LoadGame(BGSLoadGameBuffer* stream /* src: GUE
             if (entry->next) {
                 while (entry->key != str.data) {
                     entry = entry->next;
-                    if ((unsigned long long*)entry == (unsigned long long*)mgr->sentinel)
+                    if (entry == mgr->sentinel)
                         goto found_done;
                 }
                 void* fac = (void*)entry->fac;
@@ -491,11 +480,11 @@ int BGSProcedureEscortExecState::CleanUp(void** owner /* src: GUESS (low) */) {
         end = cur + count;
     }
     for (; cur != end; ++cur) {
-        Struct_1404678e0_ref* ref = 0;  // src: GUESS (medium) entry object
+        Actor* ref = 0;  // src: GUESS (medium) entry object
         BSPointerHandleManagerInterface_GetSmartPointer_8ff80(cur, (char**)&ref);
         RefHold guard(((char*)ref));  // src: GUESS (low)
         if (ref && !((ref->formFlags >> 11) & 1)) {
-            AIProcess* refExtra = (AIProcess*)ref->refExtra;  // src: GUESS (low)
+            AIProcess* refExtra = ref->currentProcess;  // src: GUESS (low)
             if (refExtra) {
                 long long refInfo = (long long)refExtra->GetPackageThatIsRunning();  // src: GUESS (low)
                 if (refInfo) {
@@ -575,7 +564,7 @@ void** BGSProcedureEscortExecState::Destruct() {
 void* BGSProcedureEscortExecState::Construct_140467130() {
     SKD_FN(140467130);
     __assume(this != nullptr);
-    return new ((void*)this) EscortExecState();
+    return new (this) EscortExecState();
 }
 
 // sub_140467310  name: BGSProcedureEscortExecState::SaveGame  // src: LE_MAP (?SaveGame@BGSProcedureEscortExecState@@UAEXPAVBGSSaveFormBuffer@@PAVCustomActorPackageData@@@Z, matched by vtable slot 0x6 of BGSProcedureEscortExecState)

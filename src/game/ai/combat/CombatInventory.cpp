@@ -23,7 +23,7 @@
 #include "types/MagicItem.h"
 #include "types/_enums.h"
 #include "types/TESObjectWEAP.h"
-#include "types/Struct_140825340.h"
+#include "types/CombatInventory.h"
 #include "types/BGSSaveGameBuffer.h"
 #include "types/BGSLoadGameBuffer.h"
 #include "types/CombatProjectileAimController.h"
@@ -579,7 +579,7 @@ struct Struct_140825300_out {
 };
 static_assert(sizeof(Struct_140825300_out) == 0x10, "Struct_140825300_out layout");
 }
-extern "C" int CombatInventory_GetSlot(Struct_140825340* a1, BGSEquipSlot* a2, long long a3);
+extern "C" int CombatInventory_GetSlot(CombatInventory* a1, BGSEquipSlot* a2, long long a3);
 extern "C" float CombatInventoryItem_GetMinEquipTime(void* self);  // 14082ce60
 namespace {
 struct Item {
@@ -1945,7 +1945,7 @@ void CombatInventory::ForceEquipmentUpdate() {
 // Calls sub_140825340, stores a2 (qword) and the result (dword at +8) into *a3, returns result != 0.
 bool CombatInventory::CreateSlot(BGSEquipSlot* value /* src: GUESS (medium) */, void* out__p) {
     SKD_FN(140825300);
-    Struct_140825340* ctx /* src: GUESS (low) */ = (Struct_140825340*)this;
+    CombatInventory* ctx /* src: GUESS (low) */ = (CombatInventory*)this;
     Struct_140825300_out* out /* src: GUESS (medium) */ = (Struct_140825300_out*)out__p;
     int found = CombatInventory_GetSlot(ctx, value, (long long)out);  // src: GUESS (medium) (helper result, nonzero means a target was found)
     out->equipSlot = (long long)value;
@@ -3008,7 +3008,7 @@ __int64 CombatInventory::AddArmor(TESObjectARMO* target /* src: GUESS (medium) *
 // sub_140827b50: resolves a per-actor/ref handle, invokes the dispatch helpers, and releases the temp ref.
 char CombatInventory::AddTorch(TESObjectLIGH* target /* src: GUESS (low) */) {
     SKD_FN(140827b50);
-    Struct_140825340* self /* src: GUESS (medium) */ = (Struct_140825340*)this;
+    CombatInventory* self /* src: GUESS (medium) */ = (CombatInventory*)this;
     TmpRef tmp;  // src: GUESS (medium) temp ref released on exit
     tmp.p = 0;
     BGSEquipSlot* targetObj = (BGSEquipSlot*)(((void* (*)(void*))BGSEquipType_GetEquipSlotForForm)(target));  // src: GUESS (low) object behind target
@@ -3051,7 +3051,7 @@ char CombatInventory::AddTorch(TESObjectLIGH* target /* src: GUESS (low) */) {
 // Magic item traversal: resolves a target via vfunc 0x298, gathers functor state, and dispatches with a refcounted release guard.
 unsigned char CombatInventory::AddSpell(MagicItem* target /* src: GUESS (medium) */) {
     SKD_FN(140827cd0);
-    Struct_140825340* magicItem /* src: GUESS (medium) */ = (Struct_140825340*)this;
+    CombatInventory* magicItem /* src: GUESS (medium) */ = (CombatInventory*)this;
     unsigned char result = 0;  // src: GUESS (medium)
     // vfunc 0x298 is slot 053 (GetSpellType) in MagicItem_vtbl
     int resolveKind = ((int (*)(char*))(*(const MagicItem_vtbl**)(target))->GetSpellType)((char*)target);  // src: GUESS (medium)
@@ -3112,7 +3112,7 @@ char CombatInventory::AddShout(TESShout* owner /* src: GUESS (low) */) {
 // sub_140827fb0: resolve a form pair via helpers, call 140828180/1408269a0 on match, release a refcounted holder.
 bool CombatInventory::AddStaff(TESObjectWEAP* target /* src: GUESS (medium) */) {
     SKD_FN(140827fb0);
-    Struct_140825340* owner /* src: GUESS (low) */ = (Struct_140825340*)this;
+    CombatInventory* owner /* src: GUESS (low) */ = (CombatInventory*)this;
     bool result = false;  // src: GUESS (high) returned to caller
     Struct_140827b50* holder = (Struct_140827b50*)owner->combatController;  // src: GUESS (low) deref of first arg
     char* resolved = 0;  // src: GUESS (medium) helper output held by RefHold_140827fb0

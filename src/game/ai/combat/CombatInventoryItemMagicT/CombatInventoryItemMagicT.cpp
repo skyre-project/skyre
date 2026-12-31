@@ -19,12 +19,12 @@
 #include <stdint.h>
 #include <stddef.h>
 #include "types/CombatInventoryItem.h"
-#include "types/Struct_14084caf0.h"
+#include "types/CombatMagicCaster.h"
 #include "types/CombatMagicCasterArmor.h"
 #include <new>
 #include "types/Struct_14084c990.h"
-#include "types/Struct_14084cbd0.h"
-#include "types/Struct_14084cd20.h"
+#include "types/CombatMagicCaster.h"
+#include "types/CombatMagicCasterWard.h"
 #include "types/CombatMagicCasterOffensive.h"
 #include "types/CombatMagicCasterTargetEffect.h"
 #include "types/CombatMagicCasterDisarm.h"
@@ -42,36 +42,6 @@ struct Opaque_14083eaa0_obj;
 
 // Opaque_14083ed20_block: an object the code only passes on; src: SHAPE (class not known)
 struct Opaque_14083ed20_block;
-
-// Opaque_14083f390_block: an object the code only passes on; src: SHAPE (class not known)
-struct Opaque_14083f390_block;
-
-// Opaque_14083f720_mem: an object the code only passes on; src: SHAPE (class not known)
-struct Opaque_14083f720_mem;
-
-// Opaque_14083fda0_block: an object the code only passes on; src: SHAPE (class not known)
-struct Opaque_14083fda0_block;
-
-// Opaque_1408412a0_alloc: an object the code only passes on; src: SHAPE (class not known)
-struct Opaque_1408412a0_alloc;
-
-// Opaque_140841550_allocated: an object the code only passes on; src: SHAPE (class not known)
-struct Opaque_140841550_allocated;
-
-// Opaque_1408417f0_alloc: an object the code only passes on; src: SHAPE (class not known)
-struct Opaque_1408417f0_alloc;
-
-// Opaque_140841ad0_block: an object the code only passes on; src: SHAPE (class not known)
-struct Opaque_140841ad0_block;
-
-// Opaque_140844ee0_alloc: an object the code only passes on; src: SHAPE (class not known)
-struct Opaque_140844ee0_alloc;
-
-// Opaque_1408451e0_obj: an object the code only passes on; src: SHAPE (class not known)
-struct Opaque_1408451e0_obj;
-
-// Opaque_140845900_obj: an object the code only passes on; src: SHAPE (class not known)
-struct Opaque_140845900_obj;
 
 // Opaque_140847270_alloc: an object the code only passes on; src: SHAPE (class not known)
 struct Opaque_140847270_alloc;
@@ -699,7 +669,7 @@ CombatInventoryItemMagicT* CombatInventoryItemMagicT::DeletingDtor_CombatInvento
 // sub_14083d580: lazy-init MM singleton, allocate 0x20 bytes, construct via sub_14084caf0 (or return 0).
 __int64 CombatInventoryItemMagicT::CreateCaster_CombatInventoryItemPotion_CombatMagicCasterParalyze() {
     SKD_FN(14083d580);
-    Struct_14084caf0* mem = (Struct_14084caf0*)MemoryManager::Instance().Allocate(0x20, 0, false);  // src: GUESS (medium) (allocated 0x20-byte object)
+    CombatMagicCaster* mem = (CombatMagicCaster*)MemoryManager::Instance().Allocate(0x20, 0, false);  // src: GUESS (medium) (allocated 0x20-byte object)
     if (mem)
         return CombatMagicCasterParalyze_ctor_4caf0((CombatMagicCaster*)mem, (CombatInventoryItemMagic*)this);
     return 0;
@@ -733,7 +703,7 @@ __int64 CombatInventoryItemMagicT::CreateCaster_CombatInventoryItemStaff_CombatM
     try {
         // MemoryManager::OneTimeInit runs once; the guard value 2 means already initialised
         // 0x20-byte block from the memory manager (MemoryManager::GetThreadScrapHeap per known names)
-        Struct_14084caf0* block = (Struct_14084caf0*)MemoryManager::Instance().Allocate(0x20, 0, false);  // src: GUESS (medium)
+        CombatMagicCaster* block = (CombatMagicCaster*)MemoryManager::Instance().Allocate(0x20, 0, false);  // src: GUESS (medium)
         if (block)
             return CombatMagicCasterParalyze_ctor_4caf0((CombatMagicCaster*)block, (CombatInventoryItemMagic*)this);
         return 0;
@@ -779,7 +749,7 @@ CombatInventoryItemMagicT* CombatInventoryItemMagicT::DeletingDtor_CombatInvento
 long long CombatInventoryItemMagicT::CreateCaster_CombatInventoryItemShout_CombatMagicCasterParalyze() {
     SKD_FN(14083db00);
     try {
-        Struct_14084caf0* obj = (Struct_14084caf0*)MemoryManager::Instance().Allocate(0x20, 0, 0);  // src: GUESS (medium)
+        CombatMagicCaster* obj = (CombatMagicCaster*)MemoryManager::Instance().Allocate(0x20, 0, 0);  // src: GUESS (medium)
         if (obj)
             return CombatMagicCasterParalyze_ctor_4caf0((CombatMagicCaster*)obj, (CombatInventoryItemMagic*)this);
         return 0;
@@ -829,7 +799,7 @@ long long CombatInventoryItemMagicT::CreateCaster_CombatInventoryItemMagic_Comba
     SKD_FN(14083dda0);
     try {
         // One-time MM init; state 2 means already initialised.
-        Struct_14084caf0* obj = (Struct_14084caf0*)MemoryManager::Instance().Allocate(0x20, 0, false);  // src: GUESS (medium)
+        CombatMagicCaster* obj = (CombatMagicCaster*)MemoryManager::Instance().Allocate(0x20, 0, false);  // src: GUESS (medium)
         if (obj)
             return CombatMagicCasterParalyze_ctor_4caf0((CombatMagicCaster*)obj, (CombatInventoryItemMagic*)this);
         return 0;
@@ -1169,7 +1139,7 @@ CombatInventoryItemMagicT* CombatInventoryItemMagicT::DeletingDtor_CombatInvento
 long long CombatInventoryItemMagicT::CreateCaster_CombatInventoryItemPotion_CombatMagicCasterTargetEffect() {
     SKD_FN(14083f390);
     try {
-        Opaque_14083f390_block* block = (Opaque_14083f390_block*)MemoryManager::Instance().Allocate(0x20, 0, 0);  // src: GUESS (medium) 0x20-byte allocation from MM
+        CombatMagicCaster* block = (CombatMagicCaster*)MemoryManager::Instance().Allocate(0x20, 0, 0);  // src: GUESS (medium) 0x20-byte allocation from MM
         if (block)
             return ((long long)CombatMagicCasterTargetEffect_ctor((CombatMagicCaster*)block, (volatile long*)this));  // CombatMagicCasterTargetEffect ctor
         return 0;
@@ -1229,7 +1199,7 @@ long long CombatInventoryItemMagicT::CreateCaster_CombatInventoryItemStaff_Comba
     SKD_FN(14083f720);
     try {
         // MemoryManager::GetThreadScrapHeap: allocates the 0x20-byte block
-        Opaque_14083f720_mem* mem = (Opaque_14083f720_mem*)MemoryManager::Instance().Allocate(0x20, 0, 0);  // src: GUESS (medium)
+        CombatMagicCaster* mem = (CombatMagicCaster*)MemoryManager::Instance().Allocate(0x20, 0, 0);  // src: GUESS (medium)
         if (mem)
             return ((long long)CombatMagicCasterTargetEffect_ctor((CombatMagicCaster*)mem, (volatile long*)this));
         return 0;
@@ -1330,7 +1300,7 @@ long long CombatInventoryItemMagicT::CreateCaster_CombatInventoryItemMagic_Comba
     SKD_FN(14083fda0);
     Guard g = {((long long)this)};
     // one-time init of the MM singleton; state 2 means already initialised
-    Opaque_14083fda0_block* block = (Opaque_14083fda0_block*)MemoryManager::Instance().Allocate(0x20, 0, false);  // src: GUESS (medium)
+    CombatMagicCaster* block = (CombatMagicCaster*)MemoryManager::Instance().Allocate(0x20, 0, false);  // src: GUESS (medium)
     if (block)
         return ((long long)CombatMagicCasterTargetEffect_ctor((CombatMagicCaster*)block, (volatile long*)this));
     return 0;
@@ -1621,7 +1591,7 @@ CombatInventoryItemMagicT* CombatInventoryItemMagicT::DeletingDtor_CombatInvento
 // Allocates a 0x20-byte object from the MemoryManager and constructs it via sub_14084c840(obj, a1).
 void* CombatInventoryItemMagicT::CreateCaster_CombatInventoryItemScroll_CombatMagicCasterBoundItem() {
     SKD_FN(140841050);
-    return new Obj_14084c840((void*)this);
+    return new Obj_14084c840(this);
 }
 
 // sub_1408410e0  name: CombatInventoryItemMagicT<CombatInventoryItemScroll,CombatMagicCasterBoundItem>::Clone  // src: LE_MAP (?Clone@?$CombatInventoryItemMagicT@VCombatInventoryItemScroll@@VCombatMagicCasterBoundItem@@@@UBEPAV1@XZ, matched by vtable slot 0xd of ?$CombatInventoryItemMagicT@VCombatInventoryItemScroll@@VCombatMagicCasterBoundItem@@)
@@ -1666,7 +1636,7 @@ unsigned long long* CombatInventoryItemMagicT::DeletingDtor_CombatInventoryItemS
 long long CombatInventoryItemMagicT::CreateCaster_CombatInventoryItemPotion_CombatMagicCasterBoundItem() {
     SKD_FN(1408412a0);
     try {
-        Opaque_1408412a0_alloc* alloc = (Opaque_1408412a0_alloc*)MemoryManager::Instance().Allocate(0x20, 0, false);  // src: GUESS (medium) MemoryManager allocation of 0x20 bytes
+        CombatMagicCaster* alloc = (CombatMagicCaster*)MemoryManager::Instance().Allocate(0x20, 0, false);  // src: GUESS (medium) MemoryManager allocation of 0x20 bytes
         if (alloc)
             return ((long long)CombatMagicCasterBoundItem_ctor((CombatMagicCaster*)alloc, (volatile long*)this));
         return 0;
@@ -1724,7 +1694,7 @@ CombatInventoryItemMagicT* CombatInventoryItemMagicT::DeletingDtor_CombatInvento
 long long CombatInventoryItemMagicT::CreateCaster_CombatInventoryItemStaff_CombatMagicCasterBoundItem() {
     SKD_FN(140841550);
     try {
-        Opaque_140841550_allocated* allocated = (Opaque_140841550_allocated*)MemoryManager::Instance().Allocate(0x20, 0, false);  // src: GUESS (medium)
+        CombatMagicCaster* allocated = (CombatMagicCaster*)MemoryManager::Instance().Allocate(0x20, 0, false);  // src: GUESS (medium)
         if (allocated)
             return ((long long)CombatMagicCasterBoundItem_ctor((CombatMagicCaster*)allocated, (volatile long*)this));
         return 0;
@@ -1776,7 +1746,7 @@ CombatInventoryItemMagicT* CombatInventoryItemMagicT::DeletingDtor_CombatInvento
 __int64 CombatInventoryItemMagicT::CreateCaster_CombatInventoryItemShout_CombatMagicCasterBoundItem() {
     SKD_FN(1408417f0);
     try {
-        Opaque_1408417f0_alloc* alloc = (Opaque_1408417f0_alloc*)MemoryManager::Instance().Allocate(0x20, 0, false);  // src: GUESS (medium) 0x20-byte allocation from MM
+        CombatMagicCaster* alloc = (CombatMagicCaster*)MemoryManager::Instance().Allocate(0x20, 0, false);  // src: GUESS (medium) 0x20-byte allocation from MM
         if (alloc)
             return ((__int64)CombatMagicCasterBoundItem_ctor((CombatMagicCaster*)alloc, (volatile long*)this));
         return 0;
@@ -1827,7 +1797,7 @@ __int64 CombatInventoryItemMagicT::CreateCaster_CombatInventoryItemMagic_CombatM
     SKD_FN(140841ad0);
     try {
         // Run MM singleton init once; the flag is checked against 2.
-        Opaque_140841ad0_block* block = (Opaque_140841ad0_block*)MemoryManager::Instance().Allocate(0x20, 0, 0);  // src: GUESS (medium)
+        CombatMagicCaster* block = (CombatMagicCaster*)MemoryManager::Instance().Allocate(0x20, 0, 0);  // src: GUESS (medium)
         if (block)
             return ((__int64)CombatMagicCasterBoundItem_ctor((CombatMagicCaster*)block, (volatile long*)this));
         return 0;
@@ -2801,7 +2771,7 @@ CombatInventoryItemMagicT* CombatInventoryItemMagicT::DeletingDtor_CombatInvento
 long long CombatInventoryItemMagicT::CreateCaster_CombatInventoryItemShout_CombatMagicCasterDisarm() {
     SKD_FN(140844ee0);
     try {
-        Opaque_140844ee0_alloc* alloc = (Opaque_140844ee0_alloc*)MemoryManager::Instance().Allocate(0x20, 0, 0);  // src: GUESS (medium)
+        CombatMagicCaster* alloc = (CombatMagicCaster*)MemoryManager::Instance().Allocate(0x20, 0, 0);  // src: GUESS (medium)
         if (alloc)
             return ((long long)CombatMagicCasterDisarm_ctor((CombatMagicCaster*)alloc, (volatile long*)this));
         return 0;
@@ -2848,7 +2818,7 @@ long long CombatInventoryItemMagicT::CreateCaster_CombatInventoryItemMagic_Comba
     SKD_FN(1408451e0);
     try {
         // 0x20-byte block that the caster constructor is run on
-        Opaque_1408451e0_obj* obj = (Opaque_1408451e0_obj*)MemoryManager::Instance().Allocate(0x20, 0, 0);  // src: GUESS (medium) 0x20-byte allocation
+        CombatMagicCaster* obj = (CombatMagicCaster*)MemoryManager::Instance().Allocate(0x20, 0, 0);  // src: GUESS (medium) 0x20-byte allocation
         if (obj)
             return ((long long)CombatMagicCasterDisarm_ctor((CombatMagicCaster*)obj, (volatile long*)this));
         return 0;
@@ -2944,7 +2914,7 @@ __int64 CombatInventoryItemMagicT::CreateCaster_CombatInventoryItemPotion_Combat
     try {
         // Run the one-time init unless the once-flag already reads 2.
         // Allocate the 0x20-byte object block from the MemoryManager singleton.
-        Struct_14084cbd0* block = (Struct_14084cbd0*)MemoryManager::Instance().Allocate(0x20, 0, false);  // src: GUESS (medium) (0x20-byte allocation)
+        CombatMagicCaster* block = (CombatMagicCaster*)MemoryManager::Instance().Allocate(0x20, 0, false);  // src: GUESS (medium) (0x20-byte allocation)
         if (block)
             return ((__int64)CombatMagicCasterStagger_ctor((CombatMagicCaster*)block, (volatile long*)this));
         return 0;
@@ -2979,9 +2949,9 @@ bool CombatInventoryItemMagicT::CheckShouldEquip_CombatInventoryItemPotion_Comba
 long long CombatInventoryItemMagicT::CreateCaster_CombatInventoryItemStaff_CombatMagicCasterStagger() {
     SKD_FN(140845900);
     try {
-        Opaque_140845900_obj* obj;  // src: GUESS (medium) (32-byte allocation passed to sub_14084cbd0)
+        CombatMagicCaster* obj;  // src: GUESS (medium) (32-byte allocation passed to sub_14084cbd0)
         // one-time MemoryManager init; the guard value 2 means already initialised
-        obj = (Opaque_140845900_obj*)MemoryManager::Instance().Allocate(0x20, 0, false);
+        obj = (CombatMagicCaster*)MemoryManager::Instance().Allocate(0x20, 0, false);
         if (obj)
             return ((long long)CombatMagicCasterStagger_ctor((CombatMagicCaster*)obj, (volatile long*)this));
         return 0;
@@ -3027,7 +2997,7 @@ CombatInventoryItemMagicT* CombatInventoryItemMagicT::DeletingDtor_CombatInvento
 long long CombatInventoryItemMagicT::CreateCaster_CombatInventoryItemShout_CombatMagicCasterStagger() {
     SKD_FN(140845b80);
     try {
-        Struct_14084cbd0* block = (Struct_14084cbd0*)MemoryManager::Instance().Allocate(0x20, 0, 0);  // 0x20-byte allocation  // src: GUESS (medium)
+        CombatMagicCaster* block = (CombatMagicCaster*)MemoryManager::Instance().Allocate(0x20, 0, 0);  // 0x20-byte allocation  // src: GUESS (medium)
         if (block)
             return ((long long)CombatMagicCasterStagger_ctor((CombatMagicCaster*)block, (volatile long*)this));
         return 0;
@@ -3613,7 +3583,7 @@ long long CombatInventoryItemMagicT::CreateCaster_CombatInventoryItemScroll_Comb
     SKD_FN(140847d40);
     try {
         // Run the one-time init unless the singleton is already marked ready (2).
-        Struct_14084cd20* mem = (Struct_14084cd20*)MemoryManager::Instance().Allocate(0x28, 0, false);  // src: GUESS (medium) (allocates 0x28-byte object)
+        CombatMagicCasterWard* mem = (CombatMagicCasterWard*)MemoryManager::Instance().Allocate(0x28, 0, false);  // src: GUESS (medium) (allocates 0x28-byte object)
         if (mem)
             // sub_14084cd20 is the CombatMagicCasterWard constructor (known name, comment only)
             return CombatMagicCasterWard_ctor(mem, (long long)this);
@@ -3666,7 +3636,7 @@ CombatInventoryItemMagicT* CombatInventoryItemMagicT::DeletingDtor_CombatInvento
 long long CombatInventoryItemMagicT::CreateCaster_CombatInventoryItemPotion_CombatMagicCasterWard() {
     SKD_FN(140848050);
     try {
-        Struct_14084cd20* alloc = (Struct_14084cd20*)MemoryManager::Instance().Allocate(0x28, 0, false);  // src: GUESS (medium) 0x28-byte object from MM
+        CombatMagicCasterWard* alloc = (CombatMagicCasterWard*)MemoryManager::Instance().Allocate(0x28, 0, false);  // src: GUESS (medium) 0x28-byte object from MM
         if (alloc)
             return CombatMagicCasterWard_ctor(alloc, (long long)this);
         return 0;
@@ -3713,7 +3683,7 @@ long long CombatInventoryItemMagicT::CreateCaster_CombatInventoryItemStaff_Comba
     SKD_FN(1408482f0);
     try {
         // Run the memory manager's one-time init until the guard reads 2.
-        Struct_14084cd20* allocated = (Struct_14084cd20*)MemoryManager::Instance().Allocate(0x28, 0, 0);  // src: GUESS (medium)
+        CombatMagicCasterWard* allocated = (CombatMagicCasterWard*)MemoryManager::Instance().Allocate(0x28, 0, 0);  // src: GUESS (medium)
         // Fresh 0x28-byte block is initialised by sub_14084cd20 (CombatMagicCasterWard ctor).
         if (allocated)
             return CombatMagicCasterWard_ctor(allocated, (long long)this);
@@ -3760,7 +3730,7 @@ CombatInventoryItemMagicT* CombatInventoryItemMagicT::DeletingDtor_CombatInvento
 long long CombatInventoryItemMagicT::CreateCaster_CombatInventoryItemShout_CombatMagicCasterWard() {
     SKD_FN(140848600);
     try {
-        Struct_14084cd20* obj = (Struct_14084cd20*)MemoryManager::Instance().Allocate(0x28, 0, 0);  // src: GUESS (medium) allocated 0x28-byte object
+        CombatMagicCasterWard* obj = (CombatMagicCasterWard*)MemoryManager::Instance().Allocate(0x28, 0, 0);  // src: GUESS (medium) allocated 0x28-byte object
         if (obj)
             return CombatMagicCasterWard_ctor(obj, (long long)this);
         return 0;
@@ -3806,7 +3776,7 @@ CombatInventoryItemMagicT* CombatInventoryItemMagicT::DeletingDtor_CombatInvento
 long long CombatInventoryItemMagicT::CreateCaster_CombatInventoryItemMagic_CombatMagicCasterWard() {
     SKD_FN(140848870);
     try {
-        Struct_14084cd20* obj = (Struct_14084cd20*)MemoryManager::Instance().Allocate(0x28, 0, 0);  // src: GUESS (medium)
+        CombatMagicCasterWard* obj = (CombatMagicCasterWard*)MemoryManager::Instance().Allocate(0x28, 0, 0);  // src: GUESS (medium)
         if (obj)
             return CombatMagicCasterWard_ctor(obj, (long long)this);
         return 0;

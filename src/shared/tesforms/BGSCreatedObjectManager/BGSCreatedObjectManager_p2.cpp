@@ -5,7 +5,7 @@
 #include "types/NiRefObject.h"
 #include "types/TESWorldSpace.h"
 #include "types/Struct_14036efb0.h"
-#include "types/Struct_140310ea0.h"
+#include "types/TESWorldSpace.h"
 #include "types/Struct_1401e6d60.h"
 #include "types/TESDataHandler.h"
 #include "types/TESObjectREFR.h"

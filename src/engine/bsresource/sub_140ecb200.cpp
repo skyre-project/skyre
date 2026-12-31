@@ -5,6 +5,7 @@
 // level fallbacks sub_140eca980 / sub_140ecb460. p5 selects the swap mode (exchange the stored value with *p4).
 // Partial: transcribed from the decompiled control flow, not diff-verified.
 #include "types/BTreeBlockNode.h"
+#include "types/BPlusTreeCursorState.h"
 
 namespace {
 // Struct_140ecb200_shiftSrc: the fields this code uses; src: SHAPE (1 accesses, class not known)
@@ -40,15 +41,6 @@ struct Struct_140ecb200_lowerBlock_2 {
     unsigned char children[0x8];  // 258  src: SHAPE (embedded object: address only); name src: GUESS (medium)
 };
 static_assert(sizeof(Struct_140ecb200_lowerBlock_2) == 0x260, "Struct_140ecb200_lowerBlock_2 layout");
-}
-
-namespace {
-// Struct_140ecb200_blockList: a record only this function uses, as far as it is known; src: SHAPE (class not known)
-struct Struct_140ecb200_blockList {
-    unsigned char _pad_0[0xA0];
-    int slotCount;  // A0  src: GUESS (low)
-};
-static_assert(sizeof(Struct_140ecb200_blockList) == 0xA4, "Struct_140ecb200_blockList layout");
 }
 
 namespace {
@@ -96,11 +88,11 @@ extern "C" void BTree_AppendNode(BTreeBlockNode* a, void* b, void* c);  // 140ec
 extern "C" char BTree_AllocateNodeBlock(void* a, void* b, void* c);  // 140ed76d0
 
 extern "C" unsigned long long sub_140ecb200(BTreeBlockNode* owner /* src: GUESS (medium) */,
-                                            Struct_140ecb200_blockList* blockList /* src: GUESS (medium) */,
+                                            BPlusTreeCursorState* blockList /* src: GUESS (medium) */,
                                             void** value /* src: GUESS (medium) */,
                                             Struct_140ecb200_swapOut* swapOut /* src: GUESS (medium) */,
                                             unsigned char swapMode /* src: GUESS (medium) */) {
-    int slotCount = blockList->slotCount;  // src: GUESS (medium)
+    int slotCount = blockList->entryIndex;  // src: GUESS (medium)
     if (slotCount != owner->flags) return ((unsigned long long)((unsigned int)slotCount >> 8)) << 8;
     unsigned int topIndex = (unsigned int)slotCount - 1;  // src: GUESS (medium)
     unsigned int insertPos = ((unsigned int*)(((Struct_140ecb200_blockList_2*)blockList)->slotIndices))[(unsigned long long)topIndex];  // src: GUESS (low)
@@ -118,11 +110,11 @@ extern "C" unsigned long long sub_140ecb200(BTreeBlockNode* owner /* src: GUESS 
             unsigned int shiftBytes = (blockCount - insertPos) * 8;  // src: GUESS (low)
             char* shiftSrc = (char*)&((void**)topBlock)[insertIdx];  // src: GUESS (low)
             if (shiftBytes != 0) {
-                if ((char*)&((Struct_140ecb200_shiftSrc*)shiftSrc)->nextSlot[0] == 0 || shiftSrc == 0) {
+                if (&((Struct_140ecb200_shiftSrc*)shiftSrc)->nextSlot[0] == 0 || shiftSrc == 0) {
                     *_errno() = 0x16;
                     _invalid_parameter_noinfo();
                 } else {
-                    memmove((char*)&((Struct_140ecb200_shiftSrc*)shiftSrc)->nextSlot[0], shiftSrc, shiftBytes);
+                    memmove(&((Struct_140ecb200_shiftSrc*)shiftSrc)->nextSlot[0], shiftSrc, shiftBytes);
                 }
             }
         }

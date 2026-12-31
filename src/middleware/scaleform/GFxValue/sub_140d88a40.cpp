@@ -2,19 +2,9 @@
 // sub_140d88a40: AS2 TextField method: takes the style category named by argument 0, parses the style object of argument 1
 // into that slot of the text field's IME composition styles and stores the styles back on the text field.
 #include <cstddef>
+#include "types/GASFnCall.h"
 
 namespace {
-// Struct_140d88a40_fnCall: the AS2 function call record (GASFnCall view); src: SHAPE (unk<offset>)
-struct Struct_140d88a40_fnCall {
-    unsigned char _pad_0[0x10];
-    void* thisObject;  // 10  // src: GUESS (confidence: high) (object interface, vtable slot 2 = object type)
-    unsigned char _pad_18[0x18];
-    void* env;                          // 30  // src: GUESS (confidence: high) (passed as environment to ToStringImpl)
-    int argCount;                       // 38  // src: GUESS (confidence: high) (compared >= 1 before reading argument 0)
-    unsigned char _pad_3c[0x4];
-};
-static_assert(sizeof(Struct_140d88a40_fnCall) == 0x40, "Struct_140d88a40_fnCall layout");
-static_assert(offsetof(Struct_140d88a40_fnCall, argCount) == 0x38, "argCount");
 
 // Struct_140d88a40_textField: GC ref-counted text field object; src: SHAPE (unk<offset>)
 struct Struct_140d88a40_textField {
@@ -94,16 +84,16 @@ extern "C" void* GASFnCall_Arg(void* fn, int index);  // 140d0c7f0
 extern "C" void GASValue_ToStringImpl(void* value, Struct_140d88a40_stringNode** out, void* env, int base, char noMeta);  // 140d0ead0
 extern "C" int GFx_StringToIMEStyleCategory(Struct_140d88a40_stringNode** name);  // 140d91c20
 extern "C" Struct_140d88a40_imeStyle* GASTextFieldObject_GetIMECompositionStringStyles(Struct_140d88a40_textField* textField);  // 140d922c0
-extern "C" Struct_140d88a40_highlight* GASTextFieldProto_ParseStyle(Struct_140d88a40_highlight* out, Struct_140d88a40_fnCall* fn, int argIndex, const Struct_140d88a40_highlight* current);  // 140d967b0
+extern "C" Struct_140d88a40_highlight* GASTextFieldProto_ParseStyle(Struct_140d88a40_highlight* out, GASFnCall* fn, int argIndex, const Struct_140d88a40_highlight* current);  // 140d967b0
 extern "C" long long GASTextFieldObject_SetIMECompositionStringStyles(Struct_140d88a40_textField* textField, Struct_140d88a40_imeStyle* styles);  // 140d996a0
 
-extern "C" void sub_140d88a40(Struct_140d88a40_fnCall* fn /* src: GUESS (high) */) {
-    if (!fn->thisObject)
+extern "C" void sub_140d88a40(GASFnCall* fn /* src: GUESS (high) */) {
+    if (!fn->ThisPtr)
         return;
 
     Struct_140d88a40_textField* textField = nullptr;
-    if (ObjectType(fn->thisObject) == 4) {
-        void* thisObject = fn->thisObject;
+    if (ObjectType(fn->ThisPtr) == 4) {
+        void* thisObject = fn->ThisPtr;
         Struct_140d88a40_character* character =
             thisObject ? (Struct_140d88a40_character*)((char*)thisObject - kCharacterInterfaceOffset) : nullptr;
         Struct_140d88a40_textField** slot = &character->asObject;
@@ -112,9 +102,9 @@ extern "C" void sub_140d88a40(Struct_140d88a40_fnCall* fn /* src: GUESS (high) *
         AddRef(*slot);
         textField = *slot;
     } else {
-        if (ObjectType(fn->thisObject) != 0xD)
+        if (ObjectType(fn->ThisPtr) != 0xD)
             return;
-        void* thisObject = fn->thisObject;
+        void* thisObject = fn->ThisPtr;
         textField = thisObject ? (Struct_140d88a40_textField*)((char*)thisObject - kObjectInterfaceOffset) : nullptr;
         if (!textField)
             return;
@@ -123,8 +113,8 @@ extern "C" void sub_140d88a40(Struct_140d88a40_fnCall* fn /* src: GUESS (high) *
     if (!textField)
         return;
 
-    if (fn->argCount >= 1) {
-        void* env = fn->env;
+    if (fn->NArgs >= 1) {
+        void* env = fn->Env;
         Struct_140d88a40_stringNode* name;
         GASValue_ToStringImpl(GASFnCall_Arg(fn, 0), &name, env, -1, 0);
         long long category = GFx_StringToIMEStyleCategory(&name);

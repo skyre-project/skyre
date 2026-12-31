@@ -159,9 +159,6 @@ struct Struct_140525b10_globalSub;
 struct Struct_140527440_inner;
 }
 
-// Opaque_140525280_collidable: an object the code only passes on; src: SHAPE (class not known)
-struct Opaque_140525280_collidable;
-
 // Opaque_140525b10_notifyArg: an object the code only passes on; src: SHAPE (class not known)
 struct Opaque_140525b10_notifyArg;
 
@@ -465,7 +462,7 @@ struct TempCollector {
         vftable = vtbl_141867f78;
         size = 0;
         if (capacityAndFlags >= 0) {
-            ((hkMemoryAllocator*)&hkContainerTempAllocator_s_alloc)->bufFree((void*)data, (capacityAndFlags & 0x3FFFFFFF) << 5);  // class: GUESS (confidence: medium) (read, not recorded)
+            ((hkMemoryAllocator*)&hkContainerTempAllocator_s_alloc)->bufFree(data, (capacityAndFlags & 0x3FFFFFFF) << 5);  // class: GUESS (confidence: medium) (read, not recorded)
         }
     }
 };
@@ -695,7 +692,7 @@ void BGSWaterCollisionManager__BGSWaterUpdateI::ProcessWaterCollisions(float del
                         char* shapeArray = (char*)&entry->shapeArray;  // src: GUESS (low)
                         if (entry->capacityBits >= 0)
                             shapeArray = (char*)entry->shapeArray;
-                        Opaque_140525280_collidable* collidable = (Opaque_140525280_collidable*)((Struct_140525280_shapeArray_el*)shapeArray)[(size_t)i].collidable;  // src: GUESS (medium)
+                        TESObjectREFR* collidable = (TESObjectREFR*)((Struct_140525280_shapeArray_el*)shapeArray)[(size_t)i].collidable;  // src: GUESS (medium)
                         if (ref->ProcessInWater((char*)collidable, levelValue, deltaTime)) {
                             anyHit = 1;
                             if (callbackCtx)
@@ -993,7 +990,7 @@ unsigned int BGSWaterCollisionManager__BGSWaterUpdateI::RemoveCollisionEntry(cha
                     --this->collisionEntries.size;
                     ReleaseRefObjArray(record);
                     operator_delete_sized(record, 0x28);
-                    if (ref && (_InterlockedDecrement((volatile long*)&ref->_refCount) & 0x3FF) == 0)
+                    if (ref && (_InterlockedDecrement(&ref->_refCount) & 0x3FF) == 0)
                         static_cast<BSHandleRefObject&>(*ref).DeleteThis();
                 }
                 result = 1;

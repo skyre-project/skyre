@@ -4,7 +4,7 @@
 #include "types/NiCloningProcess.h"
 #include "types/MemoryManager.h"
 #include "types/NiRefObject.h"
-#include "types/Struct_140fe1390.h"
+#include "types/BSPSysArrayEmitter.h"
 #include "types/BSPSysArrayEmitter.h"
 #include <intrin.h>
 #include "types/NiPSysVolumeEmitter.h"
@@ -166,7 +166,7 @@ struct HoldRef {
 // Refreshes per-thread refcounted slot table of object a1 (TLS-indexed) and returns the slot block of a new/cached record.
 char* BSPSysArrayEmitter::CreateClone(Opaque_140fe0960_srcRecord* srcRecord /* src: GUESS (low) */) {
     SKD_FN(140fe0960);
-    Struct_140fe1390* block = (Struct_140fe1390*)MemoryManager::Instance().Allocate(0x98, 0, 0);  // src: GUESS (medium)
+    BSPSysArrayEmitter* block = (BSPSysArrayEmitter*)MemoryManager::Instance().Allocate(0x98, 0, 0);  // src: GUESS (medium)
     Struct_140fe0960_slots* slots;  // src: GUESS (medium) (slot table record)
     if (block)
         slots = (Struct_140fe0960_slots*)BSPSysArrayEmitter_ctor_e1390(block);  // src: GUESS (low)
@@ -211,9 +211,9 @@ char* BSPSysArrayEmitter::CreateClone(Opaque_140fe0960_srcRecord* srcRecord /* s
             NiRefObject* newRef = (NiRefObject*)*(char**)(srcTable + offset);  // src: GUESS (medium)
             if (oldRef != newRef) {
                 if (newRef)
-                    _InterlockedIncrement((volatile long*)&newRef->_refCount);
+                    _InterlockedIncrement(&newRef->_refCount);
                 slot->ref = newRef;
-                if (oldRef && _InterlockedExchangeAdd((volatile long*)&oldRef->_refCount, -1) == 1)
+                if (oldRef && _InterlockedExchangeAdd(&oldRef->_refCount, -1) == 1)
                     oldRef->DeleteThis();
             }
         } while (count);
@@ -243,7 +243,7 @@ void BSPSysArrayEmitter::ProcessClone(NiCloningProcess* arCloneData /* name src:
 
     while (bucket->key != (unsigned long long)this) {
         bucket = (Struct_140fe0f10_bucket*)bucket->next;
-        if ((uint64_t*)bucket == (uint64_t*)arCloneData->cloneMap.sentinel) {
+        if (bucket == arCloneData->cloneMap.sentinel) {
             return;
         }
     }
@@ -314,7 +314,7 @@ void BSPSysArrayEmitter::ProcessClone(NiCloningProcess* arCloneData /* name src:
                             goto next_iter;
                         }
                         entry = (Struct_140fe0f10_bucket*)entry->next;
-                        if ((uint64_t*)entry == (uint64_t*)arCloneData->cloneMap.sentinel) {
+                        if (entry == arCloneData->cloneMap.sentinel) {
                             break;
                         }
                     }
@@ -363,7 +363,7 @@ BSPSysArrayEmitter* BSPSysArrayEmitter::DeletingDtor(unsigned int freeFlags /* s
 // sub_140fe11c0  name: BSPSysArrayEmitter::SetupArray  // src: LE_MAP (?SetupArray@BSPSysArrayEmitter@@QAEXXZ, matched within its source file (tools: small pool), confidence: high: second source: the FO4 pair found the same way)
 void* BSPSysArrayEmitter::SetupArray() {
     SKD_FN(140fe11c0);
-    NiPSysVolumeEmitter* self /* src: GUESS (high) */ = (NiPSysVolumeEmitter*)this;
+    NiPSysVolumeEmitter* self /* src: GUESS (high) */ = this;
     NiNode* found = 0;  // src: GUESS (low)
     ReleaseRefCountedEntries_e1df0(((Struct_140fe11c0_self*)self)->objects);
     NiNode* obj = self->emitterObj;  // src: GUESS (medium) (field at 0x70, run-time NiNode)
@@ -393,13 +393,13 @@ void* BSPSysArrayEmitter::SetupArray() {
 __int64 BSPSysArrayEmitter::Construct_140fe1390() {
     SKD_FN(140fe1390);
     __int64 obj /* src: GUESS (high) */ = (__int64)this;
-    Struct_140fe1390* const self_ = (Struct_140fe1390*)obj;  // src: GUESS (medium)
+    BSPSysArrayEmitter* const self_ = (BSPSysArrayEmitter*)obj;  // src: GUESS (medium)
     NiPSysVolumeEmitter* self = (NiPSysVolumeEmitter*)obj;  // src: GUESS (high)
     try {
         self->Construct_140fc05f0();
     } catch (...) { throw; }
     *(void**)self = BSPSysArrayEmitter_vftable;
-    self_->unk78 = 2;
+    self_->type = 2;
     Struct_140fe1390_arr* arr = (Struct_140fe1390_arr*)((Struct_140fe1390_self*)self)->objects;  // src: GUESS (medium) embedded array at +0x80
     arr->capacityAndSize = 0;
     arr->countAndGrowth = 0x10000;
@@ -427,7 +427,7 @@ void* BSPSysArrayEmitter::Create() {
 // sub_140fe1440: conditional ref-held insert into a1+0x80 container, then recurse over child list of a2's sub-object.
 void BSPSysArrayEmitter::CollectHeldSceneChildren(NiObjectNET* child /* src: GUESS (medium) */) {
     SKD_FN(140fe1440);
-    BSPSysArrayEmitter* self /* src: GUESS (medium) */ = (BSPSysArrayEmitter*)this;
+    BSPSysArrayEmitter* self /* src: GUESS (medium) */ = this;
     NiNode* parent;  // src: GUESS (low)
     int mode;  // src: GUESS (medium)
     bool needHold;  // src: GUESS (medium)

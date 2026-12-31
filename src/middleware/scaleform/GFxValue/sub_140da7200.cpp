@@ -1,18 +1,10 @@
 // name: GASRectangleProto::OffsetPoint  // src: SCALEFORM_SDK (similar code, object vote 0.766, 14 matched callees agree; declared void GASRectangleProto::OffsetPoint(GASFnCall const &))
 // sub_140da7200: GFx ActionScript Rectangle offset method
 #include "types/GASEnvironment.h"
+#include "types/GASObject.h"
 #include "types/Struct_140d16dc0.h"
 #include "types/GASFnCall.h"
 #include <stdint.h>
-
-namespace {
-// Struct_140da7200_ptObj: a record only this function uses, as far as it is known; src: SHAPE (class not known)
-struct Struct_140da7200_ptObj {
-    unsigned char _pad_0[0x20];
-    unsigned char objectInterface[0x8];  // 20  src: SHAPE (embedded object: address only); name src: GUESS (medium)
-};
-static_assert(sizeof(Struct_140da7200_ptObj) == 0x28, "Struct_140da7200_ptObj layout");
-}
 
 namespace {
 struct Val {
@@ -64,7 +56,7 @@ extern "C" void sub_140da7200(GASFnCall* fnCall /* src: GUESS (medium) */) {
     char* obj = p ? (p - 0x20) : nullptr;
 
     char* pointArg = GASFnCall_Arg(fnCall, 0);
-    Struct_140da7200_ptObj* ptObj = (Struct_140da7200_ptObj*)GASValue_ToObject(pointArg, (long long*)fnCall->Env);
+    GASObject* ptObj = (GASObject*)GASValue_ToObject(pointArg, (long long*)fnCall->Env);
     GASEnvironment* env = fnCall->Env;
 
     GASVal rect[4];
@@ -79,7 +71,7 @@ extern "C" void sub_140da7200(GASFnCall* fnCall /* src: GUESS (medium) */) {
     GASVal pt[2];
     GFxObject_GetPointProperties_af0a0((char*)env, (char*)ptObj, (char*)pt);
 
-    unsigned int objType = (*(unsigned int (**)(char*))(*(uintptr_t*)&ptObj->objectInterface + 0x10))((char*)&ptObj->objectInterface);
+    unsigned int objType = (*(unsigned int (**)(char*))(*(uintptr_t*)&ptObj->objectInterfaceVtable + 0x10))((char*)&ptObj->objectInterfaceVtable);
     if (objType != 0x10 &&
         (pt[0].v.type == 0 || pt[0].v.type == 0xA || pt[1].v.type == 0 || pt[1].v.type == 0xA)) {
         GASRectangleObject_GetProperties_a8f10(obj, (char*)&fnCall->Env->StringContext_pContext, (char*)rect);

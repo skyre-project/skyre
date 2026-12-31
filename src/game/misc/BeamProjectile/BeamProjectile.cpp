@@ -1,6 +1,7 @@
 // BeamProjectile: the methods of the class, one per function of the original (docs/code-layout.md).
 // Layout: types/BeamProjectile.h
 #include "types/NiRefObject.h"
+#include "types/Actor.h"
 #include "types/Struct_1408002d0.h"
 #include "types/Projectile.h"
 #include "types/BGSLoadFormBuffer.h"  // sigunify retype: slot parameter type
@@ -75,14 +76,6 @@ struct Struct_1407dffe0_refPtr {
 static_assert(sizeof(Struct_1407dffe0_refPtr) == 0x1B, "Struct_1407dffe0_refPtr layout");
 }
 
-namespace {
-// Struct_1407dffe0_actorTarget: the part of an object this function uses; src: SHAPE (a view, class not known)
-struct Struct_1407dffe0_actorTarget {
-    unsigned char _pad_0[0x1F8];
-    char* targetData;  // 1F8  src: GUESS (low)
-};
-static_assert(sizeof(Struct_1407dffe0_actorTarget) == 0x200, "Struct_1407dffe0_actorTarget layout");
-}
 struct PlayerCamera;
 struct PlayerCharacter;
 
@@ -126,7 +119,7 @@ struct RefGuard {
     __forceinline ~RefGuard() {
         if (p) {
             char* ref = p + 0x20;
-            if (((_InterlockedExchangeAdd((volatile long*)&((NiRefObject*)ref)->_refCount, -1) - 1) & 0x3FF) == 0) {
+            if (((_InterlockedExchangeAdd(&((NiRefObject*)ref)->_refCount, -1) - 1) & 0x3FF) == 0) {
                 ((NiRefObject*)ref)->DeleteThis();
             }
         }
@@ -260,9 +253,9 @@ void BeamProjectile::Process3D() {
         *(__m128*)(&this->followOffset) = *(__m128*)xformResult;
         *(__m128*)&this->followOffset.rotate.entry[1][1] = *(__m128*)xformResult->rotationMiddleRow;
         *(int*)&this->followOffset.rotate.entry[2][2] = xformResult->unk20;
-        return (void)((void*)BeamProjectile_FindBeamLength(this, node3D));
+        return (void)(BeamProjectile_FindBeamLength(this, node3D));
     }
-    return (void)(((void*)visual3D));
+    return (void)((visual3D));
 }
 
 // sub_1407dffe0  name: BeamProjectile::UpdateImpl  // src: COMMONLIB (vtable slot 0xab: void UpdateImpl(float a_delta) override)
@@ -287,7 +280,7 @@ void BeamProjectile::UpdateImpl() {
     }
 
     unsigned int handle = this->shooter;  // src: GUESS (medium) (shooter handle passed to lookup)
-    Struct_1407dffe0_actorTarget* actorTarget = nullptr;  // src: GUESS (low) (actor-type ref, type byte 0x3E)
+    Actor* actorTarget = nullptr;  // src: GUESS (low) (actor-type ref, type byte 0x3E)
     RefGuard guard;
     guard.p = nullptr;
     BSPointerHandleManagerInterface_GetSmartPointer_7ed00(&handle, &guard.p);
@@ -317,10 +310,10 @@ void BeamProjectile::UpdateImpl() {
 
         if (refPtr) {
             if (refPtr->formType == 0x3E) {
-                actorTarget = (Struct_1407dffe0_actorTarget*)refPtr;
+                actorTarget = (Actor*)refPtr;
             }
             if (actorTarget && !test_bit29(this->flags)) {
-                Struct_1407dffe0_targetData* targetData = (Struct_1407dffe0_targetData*)actorTarget->targetData;  // src: GUESS (low) (sub-object of actor)
+                Struct_1407dffe0_targetData* targetData = (Struct_1407dffe0_targetData*)actorTarget->race;  // src: GUESS (low) (sub-object of actor)
                 if ((targetData && (targetData->stateFlags & 1) != 0 && fireNode) ||
                     this->ShouldUseDesiredTarget()) {
                     this->SetProjectileOrientation((float*)&mat);
@@ -512,7 +505,7 @@ BeamProjectile* BeamProjectile::DeletingDtor(unsigned int freeFlags /* src: GUES
 // sub_1407e0700: scales a node parameter by the "BeamEnd" object float property and applies it via sub_1407e08a0.
 void BeamProjectile::FindBeamLength(NiAVObject* scaleNode /* src: GUESS (low) */) {
     SKD_FN(1407e0700);
-    Projectile* self = (Projectile*)this;
+    Projectile* self = this;
     // one-time init of the "BeamEnd" key string (static guard)
     if (BeamProjectile_GetBeamEndValue_guard > _Init_thread_epoch) {
         crt_Init_thread_header(&BeamProjectile_GetBeamEndValue_guard);

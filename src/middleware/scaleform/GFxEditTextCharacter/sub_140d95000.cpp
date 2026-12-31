@@ -1,6 +1,7 @@
 // name: GFxEditTextCharacter::KeyProcessing  // src: SCALEFORM_SDK (between matched neighbours of the same object 0.670, 1 matched callees agree; declared void GFxEditTextCharacter::KeyProcessing(GASFnCall const &))
 // sub_140d95000: resolves a 16-bit action code for the object at a1 via callee lookups and a vtable slot +0x310 fallback.
 #include "types/GASFnCall.h"
+#include "types/GASEnvironment.h"
 #include "types/Struct_140d0c7f0.h"
 
 namespace {
@@ -53,22 +54,22 @@ extern "C" short sub_140d95000(GASFnCall* owner /* src: GUESS (low) */) {
     short actionCode = 0;  // src: GUESS (medium)
     if (target) {
         if (!(*(char*)&target->editorFlags & 1) || (target->editorFlags & 2)) {
-            int lookup = GASValue_ToInt32(GASFnCall_Arg(owner, 0), (unsigned long long)(Struct_140d192f0*)self->Env);  // src: GUESS (medium)
+            int lookup = GASValue_ToInt32(GASFnCall_Arg(owner, 0), (unsigned long long)self->Env);  // src: GUESS (medium)
             if (lookup) {
                 int caseIdx = lookup - 1;  // src: GUESS (low)
                 if (caseIdx) {
                     if (caseIdx == 1) {
                         char* reloaded = (char*)root->documentView->unk180;  // src: GUESS (medium)
-                        int rawCode = GASValue_ToInt32(GASFnCall_Arg(owner, 1), (unsigned long long)(Struct_140d192f0*)self->Env);  // src: GUESS (medium)
+                        int rawCode = GASValue_ToInt32(GASFnCall_Arg(owner, 1), (unsigned long long)self->Env);  // src: GUESS (medium)
                         return GFxTextEditorKit_OnChar(reloaded, (unsigned short)rawCode);
                     }
                 } else {
-                    int rawCode = GASValue_ToInt32(GASFnCall_Arg(owner, 1), (unsigned long long)(Struct_140d192f0*)self->Env);  // src: GUESS (medium)
+                    int rawCode = GASValue_ToInt32(GASFnCall_Arg(owner, 1), (unsigned long long)self->Env);  // src: GUESS (medium)
                     char flagByte = ((rawCode >> 16) & 0xff) | 0x80;  // src: GUESS (medium)
                     actionCode = GFxTextEditorKit_OnKeyUp(root->documentView->unk180, (unsigned short)rawCode, &flagByte);  // src: GUESS (low)
                 }
             } else {
-                int rawCode = GASValue_ToInt32(GASFnCall_Arg(owner, 1), (unsigned long long)(Struct_140d192f0*)self->Env);  // src: GUESS (medium)
+                int rawCode = GASValue_ToInt32(GASFnCall_Arg(owner, 1), (unsigned long long)self->Env);  // src: GUESS (medium)
                 unsigned short actionId = rawCode;  // src: GUESS (medium)
                 char flagByte = ((rawCode >> 16) & 0xff) | 0x80;  // src: GUESS (medium)
                 actionCode = BSScaleformEditorKit_HandleKeyCommand(root->documentView->unk180, actionId, &flagByte);  // src: GUESS (low)

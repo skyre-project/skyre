@@ -1,19 +1,11 @@
 // name: SkyrimScript_LookupOrCreateEntry  // src: GUESS (confidence: low) (guarded table lookup at self+0x98, creates refcounted entry if missing, then dispatches callback)
 // Guarded lookup/insert of a refcounted entry in a1's tables, then optional callback dispatch.
 #include "polymorphic_object.h"
+#include "types/BSScript__IVirtualMachine.h"
 #include "tls_block.h"  // ModuleTlsBlock: typing view of the module TLS block
 #include "types/MemoryManager.h"
 #include <windows.h>
 #include <intrin.h>
-
-namespace {
-// Struct_1409c81a0_callback: a record only this function uses, as far as it is known; src: SHAPE (class not known)
-struct Struct_1409c81a0_callback {
-    unsigned char _pad_0[0x8];
-    int refCount;  // 08  src: GUESS (medium)
-};
-static_assert(sizeof(Struct_1409c81a0_callback) == 0xC, "Struct_1409c81a0_callback layout");
-}
 
 namespace {
 // Struct_1409c81a0_payload: a record only this function uses, as far as it is known; src: SHAPE (class not known)
@@ -131,7 +123,7 @@ struct RecGuard {
 extern "C" unsigned int sub_1409c81a0(Struct_1409c81a0_self* self /* src: GUESS (medium) */,
                                       int key /* src: GUESS (medium) */,
                                       int tag /* src: GUESS (low) */,
-                                      Struct_1409c81a0_callback* callback /* src: GUESS (low) */) {
+                                      BSScript__IVirtualMachine* callback /* src: GUESS (low) */) {
     unsigned int prevState;  // src: GUESS (medium)
     unsigned int* threadState;  // src: GUESS (medium)
     volatile Struct_1409c81a0_fresh* fresh;  // src: GUESS (medium)
@@ -201,7 +193,7 @@ extern "C" unsigned int sub_1409c81a0(Struct_1409c81a0_self* self /* src: GUESS 
             recTag = tag;
             recCallback = (char*)callback;
             if (callback)
-                _InterlockedIncrement((volatile long*)&callback->refCount);
+                _InterlockedIncrement(&callback->_refCount);
             ScriptEventQueue_PushEntry((char*)&entry->events, recBuf);
             if (recCallback && _InterlockedExchangeAdd((volatile long*)(recCallback + 8), -1) == 1)
                 ((PolymorphicObject*)recCallback)->DeletingDtor(1);

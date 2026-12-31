@@ -2,6 +2,7 @@
 // Layout: types/AIProcess.h
 // Part 8: methods whose helper headers / declarations cannot share a translation unit with AIProcess.cpp.
 #include "types/_nested.h"
+#include "types/Actor.h"
 #include "types/AIProcess.h"
 #include "types/NiRefObject.h"
 #include "polymorphic_object.h"
@@ -117,8 +118,6 @@ struct Struct_1406f72c0_d {
 };
 static_assert(sizeof(Struct_1406f72c0_d) == 0x18, "Struct_1406f72c0_d layout");
 }
-// Opaque_1406f72c0_owner: an object the code only passes on; src: SHAPE (class not known)
-struct Opaque_1406f72c0_owner;
 namespace {
 // Struct_1406f72c0_e: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_1406f72c0_e {
@@ -180,7 +179,7 @@ struct RefPtr {
     ~RefPtr() {
         if (p) {
             char* rc = p + 0x20;
-            if (((_InterlockedExchangeAdd((volatile long*)&((NiRefObject*)rc)->_refCount, -1) - 1) & 0x3ff) == 0)
+            if (((_InterlockedExchangeAdd(&((NiRefObject*)rc)->_refCount, -1) - 1) & 0x3ff) == 0)
                 ((NiRefObject*)rc)->DeleteThis();
         }
     }
@@ -197,9 +196,9 @@ struct SpinGuard {
                 if (l[1] == 1) {
                     l[0] = 0;
                     _mm_mfence();
-                    _InterlockedCompareExchange((volatile long*)(l + 1), 0, 1);
+                    _InterlockedCompareExchange((l + 1), 0, 1);
                 } else {
-                    _InterlockedDecrement((volatile long*)(l + 1));
+                    _InterlockedDecrement((l + 1));
                 }
             }
         }
@@ -300,7 +299,7 @@ void AIProcess::SaveGame(BGSSaveGameBuffer* buf) {
     if (!*(char**)self) return;
     W((char*)buf, *(char**)self, 4);
 
-    MiddleHighProcessData* mid = (MiddleHighProcessData*)((AIProcess*)self)->middleHigh;
+    MiddleHighProcessData* mid = ((AIProcess*)self)->middleHigh;
     if (!mid) return;
 
 #define MID ((*(char**)&((AIProcess*)self)->middleHigh))
@@ -519,12 +518,12 @@ void AIProcess::SaveGame(BGSSaveGameBuffer* buf) {
         writeActor((char*)buf, ((HighProcessData*)HIGH)->lastExtDoorActivated);
 
         {
-            BGSAttackData* p = (BGSAttackData*)((HighProcessData*)HIGH)->attackData;
+            BGSAttackData* p = ((HighProcessData*)HIGH)->attackData;
             char** name = p ? (char**)&p->event : GetEmptyUserEvent();
             BGSSaveGameBuffer_SaveString((char*)buf, *name, 0);
         }
 
-        Opaque_1406f72c0_owner* owner = (Opaque_1406f72c0_owner*)buf->GetActor();
+        Actor* owner = buf->GetActor();
         if (owner && Actor_ShouldSaveAnimationData((char*)owner)) {
             W((char*)buf, &kTrue, 1);
             SpinGuard guard;
@@ -533,7 +532,7 @@ void AIProcess::SaveGame(BGSSaveGameBuffer* buf) {
                 W((char*)buf, &kTrue, 1);
             } else {
                 W((char*)buf, &kFalse, 1);
-                dropRefObject((char**)&((Struct_1406f72c0_MID*)MID)->weaponAnimationCallback);
+                dropRefObject(&((Struct_1406f72c0_MID*)MID)->weaponAnimationCallback);
             }
             W((char*)buf, HIGH + 0x455, 1);
             if ((*(char**)&((HighProcessData*)HIGH)->animationSetCallbackFunctor) && ((Struct_1406f72c0_unk1B8*)(((Struct_1406f72c0_MID*)MID)->subGraphSlots))->subGraphHandle) {
@@ -542,7 +541,7 @@ void AIProcess::SaveGame(BGSSaveGameBuffer* buf) {
                 W((char*)buf, (*(char**)&((HighProcessData*)HIGH)->animationSetCallbackFunctor) + 0x48, 4);
             } else {
                 W((char*)buf, &kFalse, 1);
-                dropRefObject((char**)&(*(char**)&((HighProcessData*)HIGH)->animationSetCallbackFunctor));
+                dropRefObject(&(*(char**)&((HighProcessData*)HIGH)->animationSetCallbackFunctor));
             }
             if (((Struct_1406f72c0_MID*)MID)->instantInteractionCallback && ((Struct_1406f72c0_unk1B8*)(((Struct_1406f72c0_MID*)MID)->subGraphSlots))->interactionHandle) {
                 W((char*)buf, &kTrue, 1);

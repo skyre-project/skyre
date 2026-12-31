@@ -107,17 +107,6 @@ struct Struct_140e23da0_rsi {
 static_assert(sizeof(Struct_140e23da0_rsi) == 0x80, "Struct_140e23da0_rsi layout");
 }
 
-namespace {
-// Struct_140e23da0_v57: a record only this function uses, as far as it is known; src: SHAPE (class not known)
-struct Struct_140e23da0_v57 {
-    unsigned char Type;  // 00  src: GUESS (low) (field of GFxFillStyle)
-    unsigned char _pad_1[0x1F];
-    unsigned char ImageMatrix_M_[0x10];          // 20  src: SHAPE (embedded object: address only); name src: GUESS (low) (field of GFxFillStyle)
-    float scaleY;                        // 30  src: GUESS (medium)
-    float translateY;                        // 34  src: GUESS (medium)
-};
-static_assert(sizeof(Struct_140e23da0_v57) == 0x38, "Struct_140e23da0_v57 layout");
-}
 extern "C" unsigned int GCompoundShape_ctor(char* a);  // 140e62ae0
 extern "C" void GCompoundShape_SetCurveTolerance(char* a, float f);  // 140e636a0
 extern "C" void ComputeQuantizationScale(void* sink, void* mat, float f);  // 140e68470
@@ -148,7 +137,7 @@ void pushPt(char* r, float x, float y) {
     unsigned long long cnt = ((Struct_pushPt_a0*)r)->unk18;
     unsigned long long blk = cnt >> 8;
     if (blk >= ((Struct_pushPt_a0*)r)->unk20) {
-        GArrayPagedBase_allocatePage_2bf20((char*)&((Struct_pushPt_a0*)r)->unk18, cnt >> 8);
+        GArrayPagedBase_allocatePage_2bf20(&((Struct_pushPt_a0*)r)->unk18, cnt >> 8);
         cnt = ((Struct_pushPt_a0*)r)->unk18;
     }
     unsigned long long idx = (unsigned char)cnt;
@@ -244,7 +233,7 @@ extern "C" void sub_140e23da0(GFxShapeBase* self, GFxMeshSet* meshSet, float tol
                                 } fillTex;
                                 float* textureMatrix = fillTex.m;
                                 GFxMatrix2D_SetIdentity(textureMatrix);
-                                Struct_140e23da0_v57* object = (Struct_140e23da0_v57*)&((GFxFillStyle*)imageFillStyles)[(long long)lStyle];
+                                GFxFillStyle* object = &((GFxFillStyle*)imageFillStyles)[(long long)lStyle];
                                 sub_140e05000((char*)object, &fillTex, renderInfo, 1.0f, 0);
                                 float adjustedBounds[6];
                                 adjustedBounds[0] = textureMatrix[0];
@@ -259,15 +248,15 @@ extern "C" void sub_140e23da0(GFxShapeBase* self, GFxMeshSet* meshSet, float tol
                                     !(fabs(boundsOut[1]) > 9.999999974752427e-07)) {
                                     GFxMatrix2D_SetIdentity(adjustedBounds);
                                     const float k = 0.0099999998f;
-                                    float* dst = (float*)&object->ImageMatrix_M_;
+                                    float* dst = &object->ImageMatrix_M_;
                                     dst[0] = adjustedBounds[0] * k;
                                     dst[1] = adjustedBounds[1] * k;
                                     dst[2] = adjustedBounds[2] * k;
                                     dst[3] = adjustedBounds[3] * k;
                                     float t1 = adjustedBounds[4] * k;
                                     float t2 = adjustedBounds[5] * k;
-                                    object->scaleY = t1;
-                                    object->translateY = t2;
+                                    object->imageScaleY = t1;
+                                    object->imageTranslateY = t2;
                                     unsigned int ty = object->Type;
                                     if (ty == 0x42)
                                         ty = 0x43;

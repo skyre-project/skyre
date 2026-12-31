@@ -2,6 +2,7 @@
 // locals: src: GUESS (confidence: medium) (named from their use)
 // sub_140db6d80: tan() of a sub_140d0e090 result stored into *(self->+8)+8, tag byte 3
 #include "types/GASFnCall.h"
+#include "types/GASEnvironment.h"
 #include "types/Struct_140d0c7f0.h"
 #include <math.h>
 
@@ -25,7 +26,7 @@ extern "C" void GASValue_DropRefs(unsigned char* self);  // 140d0cd70
 // locals: src: GUESS (confidence: high) (named from their use)
 extern "C" void sub_140db6d80(GASFnCall* self /* src: GUESS (medium) */) {
     char* argumentSlot = GASFnCall_Arg(self, 0);
-    double argument = GASValue_ToNumber((Val*)argumentSlot, (char*)(Struct_140d192f0*)self->Env);
+    double argument = GASValue_ToNumber((Val*)argumentSlot, (char*)(GASEnvironment*)self->Env);
     double unk08 = tan(argument);
     Struct_140db6d80_v5* resultValue = (Struct_140db6d80_v5*)(*(unsigned char**)(uint64_t*)&self->Result);
     if (resultValue->T >= 5u)

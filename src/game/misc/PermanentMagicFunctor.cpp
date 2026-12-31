@@ -11,14 +11,6 @@
 struct MagicItem;
 struct TESObjectREFR;
 
-namespace {
-// Struct_1405cfde0_actor: a record only this function uses, as far as it is known; src: SHAPE (class not known)
-struct Struct_1405cfde0_actor {
-    unsigned char _pad_0[0x28];
-    unsigned int refCount;  // 28  src: GUESS (medium)
-};
-static_assert(sizeof(Struct_1405cfde0_actor) == 0x2C, "Struct_1405cfde0_actor layout");
-}
 extern "C" int DAT_14219e55c;
 extern "C" bool MagicItem_IsPermanent(MagicItem*);  // 140150310
 extern "C" unsigned int* CreateRefHandle(void*, TESObjectREFR*);  // 14017e640
@@ -43,16 +35,16 @@ long long PermanentMagicFunctor::func(TESForm* object /* src: GUESS (medium) */)
         if (objClass == allowedNotSpell) return 1;
     }
     MagicCaster* controller = this->caster;  // src: GUESS (high)
-    Struct_1405cfde0_actor* actor = (Struct_1405cfde0_actor*)this->actor;  // src: GUESS (medium)
+    TESObjectREFR* actor = (TESObjectREFR*)this->actor;  // src: GUESS (medium)
     unsigned char flags = this->flags;
     controller->currentSpell = (MagicItem*)object;
     controller->SetCastingTimerForCharge();
     controller->state = 0;
     controller->SetCurrentSpellImpl((MagicItem*)object);
     int handle = BSUntypedPointerHandle_16_10_hNull;  // src: GUESS (low)
-    if (actor != 0 && (actor->refCount & 0x3ff) != 0) {
+    if (actor != 0 && (actor->_refCount & 0x3ff) != 0) {
         int tmp;  // src: GUESS (low)
-        CreateRefHandle(&tmp, (TESObjectREFR*)actor);
+        CreateRefHandle(&tmp, actor);
         handle = tmp;
     }
     controller->desiredTarget = handle;
@@ -63,7 +55,7 @@ long long PermanentMagicFunctor::func(TESForm* object /* src: GUESS (medium) */)
         MagicTarget* candidate = 0;  // src: GUESS (low)
         if (actor != 0 ||
             (((MagicItem*)object)->GetDelivery() == 0 &&
-             (actor = (Struct_1405cfde0_actor*)controller->GetCasterStatsObject()) != 0)) {
+             (actor = controller->GetCasterStatsObject()) != 0)) {
             candidate = (MagicTarget*)((TESObjectREFR*)actor)->GetMagicTarget();
             if (candidate != 0 && candidate->IsSpellTarget((SpellItem*)object) == 0) {
                 int tmp = 0;  // src: GUESS (low)

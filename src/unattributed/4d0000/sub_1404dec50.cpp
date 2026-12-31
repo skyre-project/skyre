@@ -1,7 +1,7 @@
 // name: AddUniqueRefToArray  // src: GUESS (confidence: medium) (linear scan for existing entry, inserts via ReserveSlot if absent, refcount inc/dec on the pointer)
 // sub_1404dec50: find-or-insert refcounted ptr into BSTArray (*a1); returns 1 on insert, releases temp ref.
 #include "polymorphic_object.h"
-#include "types/Struct_1404dd070.h"
+#include "types/BSNavmeshInfo.h"
 #include <windows.h>
 #include <intrin.h>
 #include "global_names.h"  // global names
@@ -38,7 +38,7 @@ struct AllocF {
     ~AllocF() {}
 };
 }
-extern "C" unsigned sub_1404dec50(void** arrayRef /* src: GUESS (medium) */, Struct_1404dd070* source /* src: GUESS (low) */) {
+extern "C" unsigned sub_1404dec50(void** arrayRef /* src: GUESS (medium) */, BSNavmeshInfo* source /* src: GUESS (low) */) {
     unsigned insertedFlag = 0;  // src: GUESS (high) returned as insert flag
     char* refObj = 0;  // src: GUESS (medium) refcounted pointer resolved from source
     Struct_1404dec50_releaseRef* releaseRef;  // src: GUESS (medium) same ref, released at done
@@ -59,7 +59,7 @@ extern "C" unsigned sub_1404dec50(void** arrayRef /* src: GUESS (medium) */, Str
             } while (scanIdx < entryCount);
         }
         if (foundIdx == 0xFFFFFFFF) {
-            AllocF allocFunctor(BSTArrayAllocatorFunctor_BSTArrayHeapAllocator_vftable, (char*)arr);  // src: GUESS (medium) allocator functor for grow
+            AllocF allocFunctor(BSTArrayAllocatorFunctor_BSTArrayHeapAllocator_vftable, arr);  // src: GUESS (medium) allocator functor for grow
             unsigned slotIdx = BSTArrayBase_AddUninitialized(&arr->entryCount, &allocFunctor, arr->capacity, 8);  // src: GUESS (medium) index of inserted slot
             if (slotIdx != 0xFFFFFFFF) {
                 *(char**)(*(char**)arr + 8 * (size_t)slotIdx) = refObj;

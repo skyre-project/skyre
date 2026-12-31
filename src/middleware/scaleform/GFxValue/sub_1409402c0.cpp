@@ -1,17 +1,9 @@
 // name: ItemList_FindSelectedItem  // src: GUESS (confidence: medium) (goes through the list for the kept item and notes its index, by form and extra list)
 #include "types/ExtraDataListNode.h"
+#include "types/ContainerMenuItemEntry.h"
 #include "types/ContainerItemEntry.h"
 #include "types/ItemList.h"
 #include <stdint.h>
-
-namespace {
-// Struct_1409402c0_elem: a record only this function uses, as far as it is known; src: SHAPE (class not known)
-struct Struct_1409402c0_elem {
-    unsigned char _pad_0[0x8];
-    void* entry;  // 08  src: GUESS (medium)
-};
-static_assert(sizeof(Struct_1409402c0_elem) == 0x10, "Struct_1409402c0_elem layout");
-}
 
 namespace {
 // Struct_1409402c0_inner: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
@@ -79,11 +71,11 @@ extern "C" void sub_1409402c0(SearchCtx* search /* src: GUESS (medium) */, void*
                 char** cur = (char**)itemList->items.data;
                 char** end = cur + num;
                 while (cur != end) {
-                    Struct_1409402c0_elem* elem = (Struct_1409402c0_elem*)*cur;
-                    ContainerItemEntry* inner = (ContainerItemEntry*)elem->entry;
+                    ContainerMenuItemEntry* elem = (ContainerMenuItemEntry*)*cur;
+                    ContainerItemEntry* inner = elem->inventoryEntry;
                     if (inner->boundObject == search->item) {
                         ExtraDataListNode* extraList = inner->extraList;
-                        void* extra = extraList ? (void*)extraList->next : 0;
+                        void* extra = extraList ? extraList->next : 0;
                         if (extra == search->extra) {
                             if (ItemList_Item_GetFilterFlag((char*)elem) == search->count) {
                                 search->found = true;

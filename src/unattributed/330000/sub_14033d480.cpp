@@ -1,6 +1,7 @@
 // name: GetPathingTargetSpeedAngle_Condition  // src: EXE (script command table entry 14208acf0 "GetPathingTargetSpeedAngle": its condition function)
 // GetPathingTargetSpeedAngle: compute axis angle (deg, [0,360)) of actor's pathing target into *out.
 #include "tls_block.h"  // ModuleTlsBlock: typing view of the module TLS block
+#include "types/NiPoint3.h"
 #include "types/TESForm.h"
 #include "types/AIProcess.h"
 #include "types/Actor.h"
@@ -14,9 +15,6 @@
 
 // Opaque_14033d480_unused: an object the code only passes on; src: SHAPE (class not known)
 struct Opaque_14033d480_unused;
-
-// Opaque_14033d480_vecPtr: an object the code only passes on; src: SHAPE (class not known)
-struct Opaque_14033d480_vecPtr;
 
 namespace {
 __forceinline float fsqrt(float x) { return _mm_cvtss_f32(_mm_sqrt_ss(_mm_set_ss(x))); }
@@ -55,7 +53,7 @@ extern "C" char sub_14033d480(TESObjectREFR* self /* src: GUESS (medium) */, uns
                         angleRad = -angleRad;
                     angleDeg = angleRad * 57.295776f;
                 } else if (axis == 'Z') {
-                    Opaque_14033d480_vecPtr* vecPtr = (Opaque_14033d480_vecPtr*)AIProcess_QPathingDesiredMovementSpeed(process);  // src: GUESS (medium)
+                    NiPoint3* vecPtr = (NiPoint3*)AIProcess_QPathingDesiredMovementSpeed(process);  // src: GUESS (medium)
                     float angleRad = NiPoint3_GetZAngleFromVector(vecPtr);  // src: GUESS (medium)
                     angleDeg = angleRad * 57.295776f;
                 } else {

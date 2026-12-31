@@ -2,6 +2,7 @@
 // Layout: types/CombatGroup.h
 // Part 3: methods whose helper headers / declarations cannot share a translation unit with CombatGroup.cpp.
 #include "slot_call.h"
+#include "types/BSRandom.h"
 #include "types/CombatGroup.h"
 #include "types/NiRefObject.h"
 #include "types/Actor.h"
@@ -188,8 +189,6 @@ struct Struct_14081bc10_unk20_el {
 };
 static_assert(sizeof(Struct_14081bc10_unk20_el) == 0xC, "Struct_14081bc10_unk20_el layout");
 }
-// Opaque_14081bc10_rngState: an object the code only passes on; src: SHAPE (class not known)
-struct Opaque_14081bc10_rngState;
 extern "C" char DAT_1417efb40[];
 extern "C" char DAT_1417e1408[];
 struct IAllocatorFunctor;
@@ -274,7 +273,7 @@ unsigned long long CombatGroup::AddMember(TESObjectREFR* newObj /* src: GUESS (m
         void* vt;
         unsigned* arr;
     } functor = {vtbl_1417e16e8, (unsigned int*)&((Struct_140818d00*)this)->members};  // src: GUESS (medium) -- array allocator functor
-    unsigned newIndex = BSTArrayBase_AddUninitialized(&((Struct_140818d00*)this)->unk30, &functor, ((unsigned*)((Struct_140818d00*)this))[10], 0xc);  // src: GUESS (medium) -- appended slot
+    unsigned newIndex = BSTArrayBase_AddUninitialized(&((Struct_140818d00*)this)->unk30, &functor, ((unsigned*)(this))[10], 0xc);  // src: GUESS (medium) -- appended slot
     long long entries = (long long)((Struct_140818d00*)this)->members;  // src: GUESS (medium) -- record array base
     unsigned long long slot = newIndex;  // src: GUESS (medium)
     *(unsigned*)&((Struct_140818d00_unk20_el*)entries)[slot].unk00 = handle;
@@ -285,7 +284,7 @@ unsigned long long CombatGroup::AddMember(TESObjectREFR* newObj /* src: GUESS (m
     if (bDebugCombatGroups_Combat != 0) {
         long long node = (long long)newObj->Get3D2();  // src: GUESS (medium)
         if (node != 0) {
-            long long paletteOff = (long long)(*(unsigned*)((Struct_140818d00*)this) % 10) * 0x10;  // src: GUESS (medium) -- palette entry
+            long long paletteOff = (long long)(*(unsigned*)(this) % 10) * 0x10;  // src: GUESS (medium) -- palette entry
             unsigned tintA = *(unsigned*)(BSTestObjects_pColorA + paletteOff);  // src: GUESS (medium)
             unsigned tintB = ((Struct_140818f00_BSTestObjects_pColorA*)((char*)BSTestObjects_pColorA + paletteOff))->green;  // src: GUESS (medium)
             unsigned tintC = ((Struct_140818f00_BSTestObjects_pColorA*)((char*)BSTestObjects_pColorA + paletteOff))->blue;  // src: GUESS (medium)
@@ -364,7 +363,7 @@ void CombatGroup::AddSearchLocation(void* pos__p, float dur /* src: GUESS (mediu
     SKD_FN(14081ec40);
     CombatGroup* self = this;
     Entry* pos /* src: GUESS (medium) */ = (Entry*)pos__p;
-    Lock lock((char*)((Struct_14081ec40_self*)self)->lock);  // src: GUESS (medium)  guard for the entry array
+    Lock lock(((Struct_14081ec40_self*)self)->lock);  // src: GUESS (medium)  guard for the entry array
     float scale[3];  // src: GUESS (high)  per-axis distance weights {1,1,0.25}
     scale[0] = 1.0f;
     scale[1] = 1.0f;
@@ -487,7 +486,7 @@ Actor* CombatGroup::FindRandomMember(TESObjectREFR* skipRef /* src: GUESS (low) 
             RcRelease(ref);
     }
     unsigned matchCount = f.cnt;  // src: GUESS (medium)
-    Opaque_14081bc10_rngState* rngState = (Opaque_14081bc10_rngState*)GetSharedRandomGenerator();  // src: GUESS (medium)
+    BSRandom* rngState = (BSRandom*)GetSharedRandomGenerator();  // src: GUESS (medium)
     unsigned pickIndex = BSRandom_UnsignedInt(rngState, matchCount);  // src: GUESS (medium)
     if (f.cnt)
         result = (Actor*)((void**)f.data)[pickIndex];

@@ -257,12 +257,8 @@ struct UIMessageQueue;
 struct Opaque_140669920_hand;
 // Opaque_140669920_handler: an object the code only passes on; src: SHAPE (class not known)
 struct Opaque_140669920_handler;
-// Opaque_140669920_mem2: an object the code only passes on; src: SHAPE (class not known)
-struct Opaque_140669920_mem2;
 // Opaque_140669920_p38: an object the code only passes on; src: SHAPE (class not known)
 struct Opaque_140669920_p38;
-// Opaque_140669920_p40: an object the code only passes on; src: SHAPE (class not known)
-struct Opaque_140669920_p40;
 // Opaque_140669920_ref2: an object the code only passes on; src: SHAPE (class not known)
 struct Opaque_140669920_ref2;
 // Opaque_140669920_x160: an object the code only passes on; src: SHAPE (class not known)
@@ -457,13 +453,13 @@ __forceinline void* VF(char* obj, unsigned off) {
 // BSHandleRefObject release (refcount +0x28, DeleteThis = vslot 1 of the +0x20 sub-object)
 __forceinline void HRelease(char* r) {
     char* h = r + 0x20;
-    if ((_InterlockedDecrement((volatile long*)&((BSHandleRefObject*)h)->_refCount) & 0x3ff) == 0)
+    if ((_InterlockedDecrement(&((BSHandleRefObject*)h)->_refCount) & 0x3ff) == 0)
         ((void (*)(char*))(*(const BSHandleRefObject_vtbl**)h)->DeleteThis)(h);  // class: GUESS (confidence: medium) (read, not recorded)
 }
 
 // NiRefObject release (refcount +8, DeleteThis = vslot 1)
 __forceinline void NiRelease(char* p) {
-    if (_InterlockedExchangeAdd((volatile long*)&((BSHandleRefObject*)p)->_refCount, -1) == 1)
+    if (_InterlockedExchangeAdd(&((BSHandleRefObject*)p)->_refCount, -1) == 1)
         ((void (*)(char*))(*(const BSHandleRefObject_vtbl**)p)->DeleteThis)(p);  // class: GUESS (confidence: medium) (read, not recorded)
 }
 
@@ -480,9 +476,9 @@ __forceinline void SpinUnlock(char* g) {
         if (((volatile clib::BSSpinLock*)g)->lockCount == 1) {
             ((volatile clib::BSSpinLock*)g)->owningThread = 0;
             _mm_mfence();
-            _InterlockedCompareExchange((volatile long*)&((clib::BSSpinLock*)g)->lockCount, 0, 1);
+            _InterlockedCompareExchange(&((clib::BSSpinLock*)g)->lockCount, 0, 1);
         } else {
-            _InterlockedDecrement((volatile long*)&((clib::BSSpinLock*)g)->lockCount);
+            _InterlockedDecrement(&((clib::BSSpinLock*)g)->lockCount);
         }
     }
 }
@@ -533,9 +529,9 @@ struct Guard {
                 if (w[1] == 1) {
                     w[0] = 0;
                     _mm_mfence();
-                    _InterlockedCompareExchange((volatile long*)&w[1], 0, 1);
+                    _InterlockedCompareExchange(&w[1], 0, 1);
                 } else {
-                    _InterlockedDecrement((volatile long*)&w[1]);
+                    _InterlockedDecrement(&w[1]);
                 }
             }
         }
@@ -646,7 +642,7 @@ unsigned TaskQueueInterface::TaskUnpackFunc(ShaderReferenceEffect* a1) {
     case 0x3e: {
         char* obj = (*(char**)&a1->_refCount);
         if (obj) {
-            BSVisit_TraverseScenegraphAVObjects_057a0(obj, (void*)sub_14066c310);
+            BSVisit_TraverseScenegraphAVObjects_057a0(obj, sub_14066c310);
             g_pMainShadowSceneNode->RemoveObject((NiNode*)obj, false, true);
             NiNode_DetachAllChildren(obj);
         }
@@ -761,7 +757,7 @@ unsigned TaskQueueInterface::TaskUnpackFunc(ShaderReferenceEffect* a1) {
             unsigned otherHandle = actor->otherHandle;
             Opaque_140669920_ref2* ref2 = 0;
             BSPointerHandleManagerInterface_GetSmartPointer_676c0(&otherHandle, (char**)&ref2);
-            ((void (*)(char*, char*, float, unsigned char, unsigned char))(*(const Actor_vtbl**)((char*)actor))->KillImpl)(  // class: GUESS (confidence: medium) (read, not recorded)
+            ((void (*)(char*, char*, float, unsigned char, unsigned char))(*(const Actor_vtbl**)(actor))->KillImpl)(  // class: GUESS (confidence: medium) (read, not recorded)
                 (char*)actor, (char*)ref2, f10, a1->finished, (*(unsigned char*)&a1->textureRequests.data));
             if (ref2)
                 HRelease((char*)ref2);
@@ -794,7 +790,7 @@ unsigned TaskQueueInterface::TaskUnpackFunc(ShaderReferenceEffect* a1) {
         char* actor = (char*)TESForm_GetFormByNumericID(a1->_refCount);
         char* src = (*(char**)&a1->lifetime);
         if (actor) {
-            _InterlockedIncrement((volatile long*)&((TESObjectREFR*)actor)->_refCount);
+            _InterlockedIncrement(&((TESObjectREFR*)actor)->_refCount);
             if (src) {
                 float amt;
                 if (((bool (*)(char*))VF(src, SlotOf(IAIWorldLocation, GetPathingShouldOrientAtEnd)))(src))  // class: GUESS (confidence: medium) (read, not recorded)
@@ -802,7 +798,7 @@ unsigned TaskQueueInterface::TaskUnpackFunc(ShaderReferenceEffect* a1) {
                 else
                     amt = ((float (*)(char*, int))VF(actor, SlotOf(Actor, GetHeading)))(actor, 0);  // class: GUESS (confidence: medium) (read, not recorded)
                 TESWorldSpace* worldSpace = (TESWorldSpace*)((void* (*)(char*))VF(src, SlotOf(IAIWorldLocation, GetWorldSpace)))(src);  // class: GUESS (confidence: medium) (read, not recorded)
-                Opaque_140669920_p40* placementCell = (Opaque_140669920_p40*)((void* (*)(char*))VF(src, SlotOf(IAIWorldLocation, GetParentCell)))(src);  // class: GUESS (confidence: medium) (read, not recorded)
+                TESObjectCELL* placementCell = (TESObjectCELL*)((void* (*)(char*))VF(src, SlotOf(IAIWorldLocation, GetParentCell)))(src);  // class: GUESS (confidence: medium) (read, not recorded)
                 Opaque_140669920_p38* locationCoord = (Opaque_140669920_p38*)((char* (*)(char*))VF(src, SlotOf(IAIWorldLocation, GetLocationCoord)))(src);  // class: GUESS (confidence: medium) (read, not recorded)
                 Actor_WarpTo(actor, (char*)locationCoord, amt, 0.0f, placementCell, worldSpace, 0);
                 HRelease(actor);
@@ -971,7 +967,7 @@ unsigned TaskQueueInterface::TaskUnpackFunc(ShaderReferenceEffect* a1) {
             ExtraDataList_SetWorn(xlist, true, (*(unsigned char*)&a1->cell) != 0);
             if (cur)
                 AIProcess_SetCurrentWeapon(actor->proc, 0, false, 0);
-            Opaque_140669920_mem2* mem2 = (Opaque_140669920_mem2*)MemoryManager_Allocate_0b9f0(0x18);
+            InventoryEntryData* mem2 = (InventoryEntryData*)MemoryManager_Allocate_0b9f0(0x18);
             InventoryEntryData* entry = (InventoryEntryData*)(mem2 ? InventoryEntryData_ctor(mem2, item, 1) : 0);
             Struct_140228200* list = (Struct_140228200*)entry->extraLists;
             if (xlist) {
@@ -1620,7 +1616,7 @@ unsigned TaskQueueInterface::TaskUnpackFunc(ShaderReferenceEffect* a1) {
         unsigned char flag = *(unsigned char*)&a1->addonObjects.size;
         NiNode* nodeA = (NiNode*)(refA ? TESObjectREFR_Get3D2(refA) : 0);
         if (nodeA)
-            _InterlockedIncrement((volatile long*)&nodeA->_refCount);
+            _InterlockedIncrement(&nodeA->_refCount);
         Struct_140669920_nodeB* nodeB = (Struct_140669920_nodeB*)(refB ? TESObjectREFR_Get3D2(refB) : 0);
         if (nodeB)
             _InterlockedIncrement((volatile long*)&nodeB->refCount);
@@ -1828,7 +1824,7 @@ unsigned TaskQueueInterface::QueueUpdateNiObject(NiPointLight* niObject /* src: 
             unsigned allocIndex = BSTArrayBase_AddUninitialized(g_TaskQueueInterface_Shutdown_BSTArrayBase, &f, g_TaskQueueInterface_QueueUpdateNiObject_int, 8);  // src: GUESS (medium)
             if (allocIndex != 0xFFFFFFFFu) {
                 ((void**)g_StaticDeinit_ReleaseRefCountedGlobalArray_BSTArrayHeapAllocator)[allocIndex] = niObject;
-                _InterlockedIncrement((volatile long*)&niObject->_refCount);
+                _InterlockedIncrement(&niObject->_refCount);
             }
         } else {
             PairF pr = {0.0f, 0u};

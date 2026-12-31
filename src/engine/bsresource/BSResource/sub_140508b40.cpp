@@ -4,6 +4,7 @@
 #include <intrin.h>
 #include <stdint.h>
 #include "global_names.h"  // global names
+#include "types/BPlusTreeCursorState.h"
 struct BPlusTreeCursorState;
 
 namespace {
@@ -43,9 +44,6 @@ struct Struct_140508b40_outEntry {
 };
 static_assert(sizeof(Struct_140508b40_outEntry) == 0x8, "Struct_140508b40_outEntry layout");
 }
-
-// Opaque_140508b40_sub: an object the code only passes on; src: SHAPE (class not known)
-struct Opaque_140508b40_sub;
 
 namespace {
 // Struct_140508b40_node: a record only this function uses, as far as it is known; src: SHAPE (class not known)
@@ -120,7 +118,7 @@ extern "C" bool sub_140508b40(Struct_140508b40_self* self /* src: GUESS (medium)
         _InterlockedDecrement((volatile long*)&table->lock);
         if (!entry) {
             Guard16 g;  // src: GUESS (medium)
-            Opaque_140508b40_sub* sub = nullptr;  // src: GUESS (low)
+            BPlusTreeCursorState* sub = nullptr;  // src: GUESS (low)
             int status;  // src: GUESS (low)
             if (BSResource_BPlusTree_Cursor_RefreshEntry((BPlusTreeCursorState*)(g.buf + 8), key, &sub)) {
                 entry = (Struct_140508b40_entry*)BSResource_EntryDB_GetOrCreateEntry_074e0(table, key);

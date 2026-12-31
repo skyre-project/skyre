@@ -123,7 +123,7 @@ struct RefPtr {
     __forceinline ~RefPtr() {
         if (p) {
             char* rcObj = p + 0x20;
-            if (((_InterlockedExchangeAdd((volatile long*)&((NiRefObject*)rcObj)->_refCount, -1) - 1) & 0x3FF) == 0) {
+            if (((_InterlockedExchangeAdd(&((NiRefObject*)rcObj)->_refCount, -1) - 1) & 0x3FF) == 0) {
                 ((NiRefObject*)rcObj)->DeleteThis();
             }
         }
@@ -543,8 +543,6 @@ extern "C" unsigned char TESAIForm_GetConfidence(char* a);  // 1401dead0
 extern "C" float crt_powf(float x, float y);  // 1415a98ca
 extern "C" void BGSEntryPoint_HandleEntryPoint(int id_, Obj_1406885e0* obj, ...);  // 14038cff0
 extern "C" float GetDifficultyMultiplier(unsigned, unsigned, bool);  // 140421cc0
-// Opaque_14068a6c0_weightChanges: an object the code only passes on; src: SHAPE (class not known)
-struct Opaque_14068a6c0_weightChanges;
 namespace {
 // Struct_14068a6c0_head: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
 struct Struct_14068a6c0_head {
@@ -996,15 +994,15 @@ __forceinline void TellWitnesses(Actor* victim, Actor* attacker, CrimeRecord* cr
         if (witness->IsHostileToActorWithThreshold(victim, 0xFF) || !witness->HasFactionThatCaresAboutCrime(faction) || !IsNoticedBy(witness, (Actor*)g_pPlayer))
             continue;
         result.areOfFaction = true;
-        TESFaction* const own = (TESFaction*)witness->GetCrimeTrackingFaction();
+        TESFaction* const own = witness->GetCrimeTrackingFaction();
         if (otherFaction || !own || own == faction || !own->crimeData.crimevalues.assaultCrimeGold)
             continue;
         if (IsGuard(witness)) {
-            faction = (TESFaction*)witness->GetCrimeTrackingFaction();
+            faction = witness->GetCrimeTrackingFaction();
             crime->faction = faction;
             isFactionOfGuard = true;
         } else {
-            otherFaction = (TESFaction*)witness->GetCrimeTrackingFaction();
+            otherFaction = witness->GetCrimeTrackingFaction();
         }
     }
     if (otherFaction && !isFactionOfGuard)
@@ -1158,7 +1156,7 @@ bool Actor::CollectFollowers(void* scrap__p) {
     Struct_140684f20_scrap* scrap /* src: GUESS (high) */ = (Struct_140684f20_scrap*)scrap__p;
     if (scrap->entries) scrap->count = 0;
     {
-        Functor fn(((char*)scrap));  // src: GUESS (low)
+        Functor fn(scrap);  // src: GUESS (low)
         unsigned slot = BSTArrayBase_AddUninitialized(&scrap->count, &fn, scrap->capacity, 8);  // src: GUESS (low)
         ((char**)scrap->entries)[slot] = (char*)this;
     }
@@ -1173,7 +1171,7 @@ bool Actor::CollectFollowers(void* scrap__p) {
                 unsigned childIdx = 0;  // src: GUESS (high)
                 if (children->followerCount) {
                     do {
-                        Ref child((char*)&((unsigned long long*)children->followers)[childIdx], 0);  // src: GUESS (medium)
+                        Ref child(&((unsigned long long*)children->followers)[childIdx], 0);  // src: GUESS (medium)
                         if (child.p && ((Struct_140684f20_p*)child.p)->unkF8) {
                             unsigned foundIdx = 0xFFFFFFFFu;  // src: GUESS (medium)
                             unsigned size = scrap->count;  // src: GUESS (medium)
@@ -1191,7 +1189,7 @@ bool Actor::CollectFollowers(void* scrap__p) {
                             add:
                                 Ref tmp(child.p);  // src: GUESS (low)
                                 Ref copy(tmp);  // src: GUESS (low)
-                                Functor appendFunctor(((char*)scrap));  // src: GUESS (low)
+                                Functor appendFunctor(scrap);  // src: GUESS (low)
                                 unsigned slot2 = BSTArrayBase_AddUninitialized(&scrap->count, &appendFunctor, scrap->capacity, 8);  // src: GUESS (medium)
                                 if (slot2 != 0xFFFFFFFFu) {
                                     Ref copy2(copy);  // src: GUESS (low)
@@ -1364,7 +1362,7 @@ float Actor::GetThresholdExcessRatio(float threshold /* src: GUESS (medium) */, 
     SKD_FN(140685c30);
     TESObjectREFR* self /* src: GUESS (high) */ = this;
     float value;  // src: GUESS (medium)
-    if (target != nullptr && ((void*)target) != (void*)self->parentCell) {
+    if (target != nullptr && (target) != self->parentCell) {
         value = TESObjectCELL_GetExteriorWaterHeight(target);
     } else {
         value = self->GetRelevantWaterHeight();
@@ -1834,7 +1832,7 @@ void Actor::PutItemInReference(TESBoundObject* item /* src: GUESS (medium) */, B
         Struct_14068a6c0_head* head = (Struct_14068a6c0_head*)changes->entryList;  // src: GUESS (low)
         if (!head->next && !head->entry) BaseExtraList_RemoveExtraByType_0x15(&self->extraList);
     }
-    Opaque_14068a6c0_weightChanges* weightChanges = (Opaque_14068a6c0_weightChanges*)ExtraDataList_GetInventoryChanges(&self->extraList);  // src: GUESS (low)
+    InventoryChanges* weightChanges = (InventoryChanges*)ExtraDataList_GetInventoryChanges(&self->extraList);  // src: GUESS (low)
     float weight = 0.0f;  // src: GUESS (medium)
     if (weightChanges) {
         InventoryEntryData* weightEntry = (InventoryEntryData*)InventoryChanges_GetBestWeapon(weightChanges, self->data.objectReference, &weight, 5, -1, false);  // src: GUESS (medium)
@@ -2065,7 +2063,7 @@ long long Actor::CleanUpOtherMobileObjects() {
             char* handles = (char*)handleTable->highActorHandles.data;  // src: GUESS (medium) handle array
             BSPointerHandleManagerInterface_GetSmartPointer_676c0((unsigned*)(handles + (size_t)i * 4), &rg.p);
             Actor* refr = (Actor*)rg.p;  // src: GUESS (low) object resolved from handle, assumed Actor
-            if (refr && refr != (Actor*)self)
+            if (refr && refr != self)
                 AIProcess_RemoveHeadTrackTarget(refr->currentProcess, self);
         }
         ++i;
@@ -2242,7 +2240,7 @@ int Actor::GetProcessLevel_140675520() {
 // sub_140675bc0  name: Actor::GetSex  // src: GUESS (confidence: high) (sex of the actor's base form (+0x40))
 int Actor::GetSex() {
     SKD_FN(140675bc0);
-    TESObjectREFR* self = (TESObjectREFR*)this;
+    TESObjectREFR* self = this;
     return TESActorBase_GetSex(self->data.objectReference);
 }
 
@@ -2284,7 +2282,7 @@ void Actor::SetLifeStateByIndex(unsigned char idx) {
 // sub_140692ea0  name: Actor::GetAngleX  // src: GUESS (confidence: high) (data.angle.x (+0x48))
 float Actor::GetAngleX() {
     SKD_FN(140692ea0);
-    TESObjectREFR* self = (TESObjectREFR*)this;
+    TESObjectREFR* self = this;
     return self->data.angle.x;
 }
 
@@ -2396,7 +2394,7 @@ void Actor::FixupPositionAfter3DLoad() {
     if ((long long)this == (*(long long*)&TESObjectREFR_pPlayerRefr)) PlayerCharacter_Reset((*(long long*)&g_pPlayer));
     this->actorState2.weaponState &= ~0x100u;
     RefrInteraction* linkedRefObj = (RefrInteraction*)linkedRefHandle;  // src: GUESS (medium)
-    if (linkedRefObj && _InterlockedExchangeAdd((volatile long*)&linkedRefObj->_refCount, -1) == 1) ((PolymorphicObject*)((char*)linkedRefObj))->DeletingDtor(1);
+    if (linkedRefObj && _InterlockedExchangeAdd(&linkedRefObj->_refCount, -1) == 1) ((PolymorphicObject*)(linkedRefObj))->DeletingDtor(1);
 }
 
 // sub_1407361e0  name: Actor::IsHandleValid  // src: GUESS (confidence: medium) (Checks handle index, generation bits and live flag in a 16-byte handle table, returns validity boole)

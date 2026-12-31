@@ -21,7 +21,6 @@
 #include "global_names.h"  // global names
 #include "types/MiscStatIncrementer.h"
 #include "types/BSTEventSource.h"
-struct Opaque_1406d3bf0_source;
 #pragma pack(push, 1)
 #pragma pack(pop)
 extern "C" void* SoulsTrapped_GetEventSource(void* self);  // 1406db5e0
@@ -55,7 +54,7 @@ extern "C" void DestroySoulsTrappedEventSource(void);  // 141799bb0
 // static
 long long SoulsTrapped::UnregisterSink(Actor* self) {
     SKD_FN(1406d3bf0);
-    Opaque_1406d3bf0_source* eventSource = (Opaque_1406d3bf0_source*)SoulsTrapped_GetEventSource(self);  // src: GUESS (medium) (result of SoulsTrapped::GetEventSource)
+    BSTEventSource* eventSource = (BSTEventSource*)SoulsTrapped_GetEventSource(self);  // src: GUESS (medium) (result of SoulsTrapped::GetEventSource)
     return BSTEventSource_SoulsTrapped_Event_UnregisterSink(eventSource, self);
 }
 

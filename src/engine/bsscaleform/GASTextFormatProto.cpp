@@ -1,12 +1,13 @@
 // GASTextFormatProto: the methods of the class, one per function of the original (docs/code-layout.md).
 // Layout: types/GASTextFormatProto.h
 #include "types/GASTextFormatProto.h"
+#include "types/GFxFontManager.h"
 #include "types/GFxTextDocView__DocumentText.h"
 #include "types/Struct_140dc7270.h"
 #include "types/Struct_140d4fb80.h"
 #include "types/Struct_140d403b0.h"
 #include "types/GFxMovieRoot.h"
-#include "types/Struct_140d19180.h"
+#include "types/GASValue.h"
 #include "types/GFxTextDocView.h"
 #include "types/GASEnvironment.h"
 #include "types/GASObject.h"
@@ -57,10 +58,6 @@ struct Struct_140dc7270_movieRoot {
 };
 static_assert(sizeof(Struct_140dc7270_movieRoot) == 0xC, "Struct_140dc7270_movieRoot layout");
 }
-// Opaque_140dc7270_fontMgr: an object the code only passes on; src: SHAPE (class not known)
-struct Opaque_140dc7270_fontMgr;
-// Opaque_140dc7270_rawDoc: an object the code only passes on; src: SHAPE (class not known)
-struct Opaque_140dc7270_rawDoc;
 namespace {
 // Struct_140dc7270_strHandle: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
 struct Struct_140dc7270_strHandle {
@@ -156,9 +153,9 @@ extern "C" unsigned char GFxTextDocView_SetWordWrap(GFxTextDocView* target);  //
 // static
 void GASTextFormatProto::GetTextExtent(GASFnCall* fnCall /* src: GUESS (medium) */) {
     SKD_FN(140dc7270);
-    Struct_140d19180* res = (Struct_140d19180*)fnCall->Result;
+    GASValue* res = fnCall->Result;
     GASValue_DropRefs((unsigned char*)res);
-    res->unk00 = 0;
+    res->T = 0;
     if ((unsigned int)fnCall->NArgs == 0)
         return;
 
@@ -185,10 +182,10 @@ void GASTextFormatProto::GetTextExtent(GASFnCall* fnCall /* src: GUESS (medium) 
     GASValue_ToStringImpl(firstInput, (long long*)&strHandle, (long long)env2, -1, 0);
 
     char* gstate2 = *(char**)(((char*)fnCall->Env->StringContext_pContext) + 0x520);
-    Opaque_140dc7270_rawDoc* rawDoc = (Opaque_140dc7270_rawDoc*)(*(char* (**)(char*, size_t, uint64_t))(*(uint64_t*)gstate2 + 0x50))(gstate2, 0x1D0, 0);
+    GFxTextDocView* rawDoc = (GFxTextDocView*)(*(char* (**)(char*, size_t, uint64_t))(*(uint64_t*)gstate2 + 0x50))(gstate2, 0x1D0, 0);
     GFxTextDocView* docView;
     if (rawDoc) {
-        Opaque_140dc7270_fontMgr* fontMgr = (Opaque_140dc7270_fontMgr*)(*(char* (**)(char*))(*(uint64_t*)movieRoot + 0xC0))((char*)movieRoot);
+        GFxFontManager* fontMgr = (GFxFontManager*)(*(char* (**)(char*))(*(uint64_t*)movieRoot + 0xC0))((char*)movieRoot);
         GFxMovieRoot* rootMovie = (GFxMovieRoot*)GASEnvironment_GetMovieRoot((char*)fnCall->Env);
         long long doc = sub_140d48da0(rootMovie);
         docView = (GFxTextDocView*)GFxTextDocView_ctor((char*)rawDoc, (void*)doc, (char*)fontMgr, nullptr);

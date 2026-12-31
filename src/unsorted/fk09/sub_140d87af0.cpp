@@ -1,6 +1,7 @@
 // name: LoadVars_Load  // src: GUESS (confidence: medium) (type-check 0x1B, string arguments, then invokes an "onLoad" callback on the result)
 // sub_140d87af0: GFx LoadVars.load method handler
 #include "types/Struct_140da1da0.h"
+#include "types/GASStringManager.h"
 #include "types/GASPagedStack_GASValue_32.h"
 #include "types/Struct_140d5f5e0.h"
 #include "types/GASFnCall.h"
@@ -29,9 +30,6 @@ static_assert(sizeof(Struct_140d87af0_env) == 0x18, "Struct_140d87af0_env layout
 
 // Opaque_140d87af0_buf1: an object the code only passes on; src: SHAPE (class not known)
 struct Opaque_140d87af0_buf1;
-
-// Opaque_140d87af0_pool: an object the code only passes on; src: SHAPE (class not known)
-struct Opaque_140d87af0_pool;
 
 namespace {
 // Struct_140d87af0_onLoadStr: a record only this function uses, as far as it is known; src: SHAPE (class not known)
@@ -127,11 +125,11 @@ extern "C" void sub_140d87af0(GASFnCall* call /* src: GUESS (medium) */) {
     slot->type = 2;
 
     int idx = static_cast<int>(((long long)stack->pCurrent - (long long)stack->pPageStart) >> 5) + (env->unk38 << 5) - 0x20;
-    Opaque_140d87af0_pool* pool = (Opaque_140d87af0_pool*)*reinterpret_cast<char**>((char*)&env->stringContext->unk4F8);
+    GASStringManager* pool = (GASStringManager*)*reinterpret_cast<char**>(&env->stringContext->unk4F8);
     Struct_140d87af0_onLoadStr* onLoadStr = (Struct_140d87af0_onLoadStr*)GASStringManager_CreateConstStringNode((char*)pool, "onLoad", 6, 0);
     ++onLoadStr->refCount;
 
-    GASAsBroadcaster_BroadcastMessage(env, baseObj ? (char*)&baseObj->objectPart : nullptr, &onLoadStr, 1, idx);
+    GASAsBroadcaster_BroadcastMessage(env, baseObj ? &baseObj->objectPart : nullptr, &onLoadStr, 1, idx);
 
     if ((onLoadStr->refCount)-- == 1)
         GASStringNode_ReleaseNode(reinterpret_cast<Obj*>(onLoadStr));

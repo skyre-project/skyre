@@ -6,7 +6,7 @@
 #include "types/MemoryManager.h"
 #include <stdint.h>
 #include "tls_block.h"  // ModuleTlsBlock: typing view of the module TLS block
-#include "types/Struct_14086d870.h"
+#include "types/CombatBehaviorThread.h"
 #include "global_names.h"  // global names
 namespace {
 // Struct_14086d700_ctxBlock_unk00: a record only this function uses, as far as it is known; src: SHAPE (pointee of Struct_14086d700_ctxBlock::unk00; class not known)
@@ -193,7 +193,7 @@ char* CombatBehavior::CreateChildThread(unsigned index /* src: GUESS (high) */, 
 }
 
 // sub_14086d870  name: CombatBehavior::StartChildThread  // src: COMMONLIB (CommonLibSSE-po3)
-long long CombatBehavior::StartChildThread(Struct_14086d870* context /* src: GUESS (medium) */, unsigned int index /* src: GUESS (medium) */, char flag /* src: GUESS (medium) */) {
+long long CombatBehavior::StartChildThread(CombatBehaviorThread* context /* src: GUESS (medium) */, unsigned int index /* src: GUESS (medium) */, char flag /* src: GUESS (medium) */) {
     SKD_FN(14086d870);
     char* unused /* src: GUESS (high) */ = (char*)this;
     (void)unused;

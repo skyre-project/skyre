@@ -1,7 +1,7 @@
 // name: bhkRigidBody::GetScaledValue  // src: GUESS (confidence: low) (walks self+0x220 controller chain to a float at +0x20, multiplies by a global scale constant)
 // sub_14105df40: reads scaled float at +0x20 through nested physics/controller pointers
 #include "types/hkpAllCdPointCollector.h"
-#include "types/Struct_14105df40.h"
+#include "types/DecalCaster.h"
 #include <stdint.h>
 #include "global_names.h"  // global names
 

@@ -13,7 +13,7 @@
 #include "types/Struct_1411b6600.h"
 #include "types/MemoryManager.h"
 #include <intrin.h>
-#include "types/Struct_1411bf0c0.h"
+#include "types/BSPathingNode.h"
 #include "skd_ints.h"
 #include "types/Struct_141204080.h"
 #include "types/Struct_1412040c0.h"
@@ -173,14 +173,14 @@ Struct_1411b6600* BSPathingNode::Copy() {
 // sub_141204030: intrusive-ref assignment: this+0x30 = *a2 (refcount at +8), releasing the old object (vtbl slot 0, flag 1).
 void BSPathingNode::SetActionAtNode(s64* srcRef /* src: GUESS (medium) */) {
     SKD_FN(141204030);
-    Struct_1411bf0c0* self /* src: GUESS (medium) */ = (Struct_1411bf0c0*)this;
+    BSPathingNode* self /* src: GUESS (medium) */ = this;
     long long newObj = *srcRef;  // src: GUESS (medium)
-    long long oldObj = self->unk30;  // src: GUESS (medium)
+    long long oldObj = (long long)self->actionAtNode;  // src: GUESS (medium)
     if (newObj != oldObj) {
         // Take a reference on the new object before dropping the old one.
         if (newObj)
             _InterlockedIncrement((volatile long*)&((Struct_141204030_srcRef*)newObj)->refCount[0]);
-        self->unk30 = newObj;
+        self->actionAtNode = (void*)newObj;
         if (oldObj) {
             // Last reference released: call the object's vtbl slot 0 with flag 1.
             if (_InterlockedExchangeAdd((volatile long*)&((Struct_1411bf0c0_unk30*)oldObj)->unk08[0], -1) == 1)

@@ -1,12 +1,11 @@
 // name: GFxMovieRoot::ActivateFocusCapture  // src: SCALEFORM_SDK (between matched neighbours of the same object 0.635; declared void GFxMovieRoot::ActivateFocusCapture(unsigned int))
 // sub_140d41770: builds a 0x3a-byte request block at rsp+0x20, calls 140d4cae0 and 140d47b50, then tail-calls 140cf3270 on the returned pointer.
 #include "skd_ints.h"
+#include "types/GFxMovieRoot.h"
 #include <windows.h>
 #include <intrin.h>
 #include <string.h>
 #include <stdint.h>
-// Opaque_140d41770_a1: an object the code only passes on; src: SHAPE (class not known)
-struct Opaque_140d41770_a1;
 
 extern "C" void GFxMovieRoot_ProcessFocusKey(void* a, int b, void* c, void* d);  // 140d4cae0
 extern "C" __int64 GFxMovieRoot_FinalizeProcessFocusKey(void* a, void* b);  // 140d47b50
@@ -28,7 +27,7 @@ struct Req {
 };
 }
 
-extern "C" __int64 sub_140d41770(Opaque_140d41770_a1* self /* src: GUESS (medium) */, unsigned char idx /* src: GUESS (low) */) {
+extern "C" __int64 sub_140d41770(GFxMovieRoot* self /* src: GUESS (medium) */, unsigned char idx /* src: GUESS (low) */) {
     Req f;
     f.a2 = idx;
     f.v11 = 0;

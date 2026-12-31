@@ -8,7 +8,7 @@
 #include <intrin.h>
 #include "mem_tag_ref_rwlock_guards.h"
 #include "types/Struct_141492310.h"
-#include "types/Struct_141492230.h"
+#include "types/BSScript__ObjectTypeInfo.h"
 #include <windows.h>
 #include "types/BSScriptHashChainNode.h"
 #include "types/Struct_141492010.h"
@@ -539,10 +539,10 @@ unsigned long long BSScript__ObjectTypeInfo::ReleaseData(char keepLive /* src: G
 // sub_141492270: conditional visit of a2 via sub_141496600/sub_1414964b0 gated on a1->flags&3 and a4; returns a2.
 void* BSScript__ObjectTypeInfo::GetProperty(void* visited /* src: GUESS (medium) */, void** link /* src: GUESS (low) */, char deferred /* src: GUESS (medium) */) {
     SKD_FN(141492270);
-    Struct_141492230* self /* src: GUESS (medium) */ = (Struct_141492230*)this;
+    BSScript__ObjectTypeInfo* self /* src: GUESS (medium) */ = (BSScript__ObjectTypeInfo*)this;
     G guard(visited);  // src: GUESS (low)
     // flags at +0x20; low two bits select the visit mode
-    int flags = (int)self->packedLinkState & 3;  // src: GUESS (medium)
+    int flags = (int)self->linkedValid & 3;  // src: GUESS (medium)
     if (flags == 3 || (!deferred && flags == 2)) {
         // sub_141496600 = ObjectTypeInfo::FindLinkedProperty (lookup by name)
         Struct_141492310* found = (Struct_141492310*)BSScript_ObjectTypeInfo_FindLinkedProperty(self, (const char*)*link);  // src: GUESS (low)
@@ -1340,13 +1340,13 @@ LABEL_12: {
 // sub_141496600: binary-search 0x48-byte records in a type-info node by name
 const char* BSScript__ObjectTypeInfo::FindLinkedProperty(const char* name /* src: GUESS (medium) */) {
     SKD_FN(141496600);
-    const Struct_141492230* node /* src: GUESS (medium) */ = (const Struct_141492230*)this;
-    unsigned word20 = node->packedLinkState;  // src: GUESS (low) packed index word at +0x20
-    unsigned word24 = node->unk24;  // src: GUESS (low) packed count word at +0x24
+    const BSScript__ObjectTypeInfo* node /* src: GUESS (medium) */ = (const BSScript__ObjectTypeInfo*)this;
+    unsigned word20 = node->linkedValid;  // src: GUESS (low) packed index word at +0x20
+    unsigned word24 = node->initialValueCount;  // src: GUESS (low) packed count word at +0x24
     const char* found = nullptr;  // src: GUESS (medium) matched record, null if not found
 
     size_t offset = ((word20 >> 2) & 0x3F) + 3 * (size_t)(word24 & 0x3FF) + 2 * (size_t)((word20 >> 8) & 0x3FF);  // src: GUESS (low)
-    const char* base = (char*)&((Struct_141496600_unk30_el*)node->unk30)[offset];  // src: GUESS (low) record array start
+    const char* base = (char*)&((Struct_141496600_unk30_el*)node->data)[offset];  // src: GUESS (low) record array start
 
     unsigned hi = (word24 >> 10) & 0x3FF;  // src: GUESS (medium) record count
     if (hi) {
@@ -1401,11 +1401,11 @@ __int64 BSScript__ObjectTypeInfo::FindEntryByName(const char* name /* src: GUESS
 // body: MUDCRAB (unmapped/support/Obj1492230.cpp)
 bool BSScript__ObjectTypeInfo::HasResolvedHandle(void* handle__p, bool noPartial /* src: GUESS (low) */) {
     SKD_FN(141492230);
-    Struct_141492230* self /* src: GUESS (medium) */ = (Struct_141492230*)this;
+    BSScript__ObjectTypeInfo* self /* src: GUESS (medium) */ = (BSScript__ObjectTypeInfo*)this;
     Struct_141492230_handle* handle /* src: GUESS (low) */ = (Struct_141492230_handle*)handle__p;
-    if ((self->packedLinkState & 3) != 3) {
+    if ((self->linkedValid & 3) != 3) {
         // a partial match counts only when the caller allows it
-        if (!noPartial && (self->packedLinkState & 3) == 2) {
+        if (!noPartial && (self->linkedValid & 3) == 2) {
             const char* entry = BSScript_ObjectTypeInfo_FindLinkedProperty(self, (const char*)handle->name);
             if (entry != 0)
                 return true;

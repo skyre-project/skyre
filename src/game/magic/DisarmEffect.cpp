@@ -15,7 +15,6 @@
 #include <intrin.h>
 #include <stdint.h>
 #include "global_names.h"  // global names
-struct Opaque_1405c5a10_result;
 struct Obj;
 extern "C" Actor* MagicTarget_GetTargetAsActor(Obj* p);  // 1405d26e0
 extern "C" void* Actor_CanBeDisarmed(char* self);  // 14068b6b0
@@ -47,13 +46,13 @@ struct TagScope {
 void DisarmEffect::Start() {
     SKD_FN(1405c5a10);
     this->flags |= 0x40u;
-    Opaque_1405c5a10_result* result;  // src: GUESS (medium)
-    result = (Opaque_1405c5a10_result*)(MagicTarget_GetTargetAsActor((Obj*)this->target));
+    Actor* result;  // src: GUESS (medium)
+    result = (Actor*)(MagicTarget_GetTargetAsActor((Obj*)this->target));
     if (result) {
-        result = (Opaque_1405c5a10_result*)(Actor_CanBeDisarmed((char*)result));
+        result = (Actor*)(Actor_CanBeDisarmed((char*)result));
         if (result) {
             *(unsigned*)&this->magnitude = 0x3F800000u;
-            result = (Opaque_1405c5a10_result*)(StaggerEffect_Start(this));
+            result = (Actor*)(StaggerEffect_Start(this));
             *(unsigned*)&this->duration = 0x41200000u;
         }
     }

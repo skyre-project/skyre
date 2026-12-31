@@ -14,7 +14,7 @@
 #include "types/TESObjectREFR.h"
 #include "types/_enums.h"
 #include "types/TESForm.h"
-#include "types/Struct_1402edbb0.h"
+#include "types/BSCurrent__ActionArray.h"
 #include "types/ExtraDataList.h"
 #include "types/Character.h"
 #include "types/TESQuest.h"
@@ -218,7 +218,7 @@ extern "C" float DAT_14331c460;
 extern "C" void* ExtraDataList_GetWaterCurrentActionArray(BaseExtraList* self, bool createIfMissing, unsigned int a3);  // 140174330
 extern "C" void* BSCurrent_ActionArray_GetFirstActionOfType(void* self, int key, int start);  // 140fcc8a0
 extern "C" void* BSCurrent_Velocities_SetVel(void* a1, void* a2);  // 140fcb7c0
-extern "C" void* BSCurrent_ActionArray_Add_cc5a0(Struct_1402edbb0* self, Opaque_140fcc5a0_vecA* a2, Opaque_140fcc5a0_vecB* a3);
+extern "C" void* BSCurrent_ActionArray_Add_cc5a0(BSCurrent__ActionArray* self, Opaque_140fcc5a0_vecA* a2, Opaque_140fcc5a0_vecB* a3);
 extern "C" void* BSCurrent_ActionArray_ctor_cc280(void* p, unsigned int index);  // 140fcc280
 extern "C" unsigned DAT_142076f74;
 extern "C" unsigned DAT_142076e78;
@@ -355,7 +355,7 @@ void BaseExtraList::Remove(BSExtraData* entry /* src: GUESS (high) */, bool dest
 unlinked:
     ++GlobalStateCounter;
     ++h4_tlsExtraEpoch;
-    if (((char*)this) == h4_tlsExtraCacheList && (unsigned)extraType <= 0xb5) h4_tlsExtraCache[extraType] = 0;
+    if ((this) == h4_tlsExtraCacheList && (unsigned)extraType <= 0xb5) h4_tlsExtraCache[extraType] = 0;
     if (destroy)
         ExtraDelete(entry);
     else
@@ -389,7 +389,7 @@ void BaseExtraList::RemoveExtra(int type /* src: GUESS (medium) */) {
                 this->data = entry->next;
             ++GlobalStateCounter;
             ++h4_tlsExtraEpoch;
-            if (((char*)this) == h4_tlsExtraCacheList && (unsigned)type <= 0xb5) h4_tlsExtraCache[type] = 0;
+            if ((this) == h4_tlsExtraCacheList && (unsigned)type <= 0xb5) h4_tlsExtraCache[type] = 0;
             ExtraDelete(entry);
             break;
         }
@@ -461,7 +461,7 @@ BaseExtraList* BaseExtraList::Destruct_14017c090(unsigned int flags /* src: GUES
 void BaseExtraList::SetRagDollData(Character* src /* src: GUESS (medium) (payload block to copy into the kRagDollData extra; null means remove) */) {
     SKD_FN(140161fb0);
     TagScope allocTag(0x61);  // src: GUESS (medium) (allocation tag for the extra's memory)
-    WriteGuard guard((char*)&((ExtraDataList*)this)->_lock);  // src: GUESS (high) (write lock on the list's lock member)
+    WriteGuard guard(&((ExtraDataList*)this)->_lock);  // src: GUESS (high) (write lock on the list's lock member)
     ExtraRagDollDataT* ragDoll = (ExtraRagDollDataT*)this->GetExtraByType(0x14);  // src: GUESS (medium) (existing kRagDollData extra, if any)
     if (ragDoll) {
         if (!src)

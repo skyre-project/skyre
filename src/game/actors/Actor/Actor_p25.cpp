@@ -309,13 +309,13 @@ struct BGSActionData_140678560 : ActionInput_140678560 {
         field_58 = 0;
     }
     __forceinline ~BGSActionData_140678560() {
-        vtbl = ((void**)vtbl_1418058c0);
+        vtbl = vtbl_1418058c0;
     }
 };
 
 struct TESActionData_140678560 : BGSActionData_140678560 {
     __forceinline TESActionData_140678560(char* actor, void* target) : BGSActionData_140678560(actor, target) {
-        vtbl = ((void**)vtbl_1418058f8);
+        vtbl = vtbl_1418058f8;
     }
 };
 
@@ -657,7 +657,7 @@ __forceinline void PutWeaponsAway(Actor* actor) {
 
 __forceinline void* DefaultAction(unsigned int number) {
     const BGSDefaultObjectManager* const defaults = ((BGSDefaultObjectManager * (*)()) BGSDefaultObjectManager_func)();
-    return defaults->objectInit[number] ? (void*)defaults->objects[number] : nullptr;
+    return defaults->objectInit[number] ? defaults->objects[number] : nullptr;
 }
 
 __forceinline void DrawOther(Actor* actor, unsigned int leftBefore, unsigned int rightBefore, unsigned int right) {
@@ -1214,7 +1214,7 @@ struct SizePart {
         BSTArrayBase_ctor((char*)this);
     }
     __forceinline ~SizePart() {
-        ((FnCe0ca0)(void*)&BSTArrayBase_dtor_e0ca0)(this);
+        ((FnCe0ca0)&BSTArrayBase_dtor_e0ca0)(this);
     }
 };
 
@@ -1279,8 +1279,6 @@ struct Struct_1406a1d70_actor {
 };
 static_assert(sizeof(Struct_1406a1d70_actor) == 0x27C, "Struct_1406a1d70_actor layout");
 }
-// Opaque_1406a1d70_apContext: an object the code only passes on; src: SHAPE (class not known)
-struct Opaque_1406a1d70_apContext;
 extern "C" TESForm* TESForm_GetFormByNumericID(unsigned int);  // 1401e5860
 namespace {
 // Struct_1406a1e50_target: the part of an object this function uses; src: SHAPE (a view, class not known)
@@ -1562,7 +1560,7 @@ __forceinline bool IsBashing(const Actor* actor) {
     const unsigned kAttackState = 0xF0000000, kBashing = 6u << 28;  // src: COMMONLIB (ATTACK_STATE_ENUM)
     return (*(const volatile unsigned*)&actor->actorState1 & kAttackState) == kBashing;
 }
-__forceinline TESForm* ItemOf(const InventoryEntryData* entry) { return entry ? (TESForm*)entry->object : nullptr; }
+__forceinline TESForm* ItemOf(const InventoryEntryData* entry) { return entry ? entry->object : nullptr; }
 
 // Which hand hits: as wished, or as the attack says. Without a weapon in the left hand it may be one for both hands in the right one.
 __forceinline InventoryEntryData* FindWeapon(Actor* self, bool wantsLeft, bool* isLeft) {
@@ -1571,9 +1569,9 @@ __forceinline InventoryEntryData* FindWeapon(Actor* self, bool wantsLeft, bool* 
     BGSAttackData* const attack = (BGSAttackData*)*attackPlace;  // BGSAttackData
     const unsigned kLeftAttack = 1 << 3;
     *isLeft = wantsLeft || (attack && (attack->data.flags & kLeftAttack));
-    InventoryEntryData* const weapon = (InventoryEntryData*)self->currentProcess->GetCurrentWeapon(*isLeft);
+    InventoryEntryData* const weapon = self->currentProcess->GetCurrentWeapon(*isLeft);
     if (!wantsLeft || weapon) return weapon;
-    InventoryEntryData* const right = (InventoryEntryData*)self->currentProcess->GetCurrentWeapon(0);
+    InventoryEntryData* const right = self->currentProcess->GetCurrentWeapon(0);
     const TESObjectWEAP* const form = (const TESObjectWEAP*)ItemOf(right);
     if (!form) return nullptr;
     const unsigned char type = *(const unsigned char*)&form->weaponData.animationType;
@@ -1601,7 +1599,7 @@ __forceinline void PractiseAttack(Actor* self, Actor* target, const Hit& hit, TE
 __forceinline void PractiseDefence(Actor* target, const Hit& hit) {
     if (hit.flags & kBlocked) {
         TESForm* with = target->GetEquippedShieldObject();
-        if (!with && target->currentProcess) with = ItemOf((InventoryEntryData*)target->currentProcess->GetCurrentWeapon(0));
+        if (!with && target->currentProcess) with = ItemOf(target->currentProcess->GetCurrentWeapon(0));
         Practise(target, kBlock, (hit.physicalDamage - hit.totalDamage) * fWeaponBlockSkillUseMult + fWeaponBlockSkillUseBase, with, 0);
         return;
     }
@@ -1654,8 +1652,6 @@ static_assert(sizeof(Struct_1406d3f70_v23) == 0x1B, "Struct_1406d3f70_v23 layout
 namespace {
 struct Struct_1406d3f70_base;
 }
-// Opaque_1406d3f70_v22: an object the code only passes on; src: SHAPE (class not known)
-struct Opaque_1406d3f70_v22;
 namespace {
 // Struct_1406d3f70_base: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_1406d3f70_base {
@@ -1862,14 +1858,14 @@ struct BGSActionData_1406d7f70 : ActionInputWrap {
         v48 = 0;
     }
     __forceinline ~BGSActionData_1406d7f70() {
-        base.vtbl = ((void**)vtbl_1418058c0);
+        base.vtbl = vtbl_1418058c0;
     }
 };
 
 struct TESActionData_1406d7f70 : BGSActionData_1406d7f70 {
     __forceinline TESActionData_1406d7f70(unsigned int a2, char* a3, void* a4)
         : BGSActionData_1406d7f70(a2, a3, a4) {
-        base.vtbl = ((void**)vtbl_1418058f8);
+        base.vtbl = vtbl_1418058f8;
     }
 };
 
@@ -1878,14 +1874,14 @@ struct NiPointer {
     __forceinline NiPointer() : p(nullptr) {}
     __forceinline NiPointer(char* ptr) : p(ptr) {
         if (ptr) {
-            _InterlockedIncrement(reinterpret_cast<volatile long*>((volatile long*)&((Struct_p_a0_6*)ptr)->unk28[0]));
+            _InterlockedIncrement(reinterpret_cast<volatile long*>(&((Struct_p_a0_6*)ptr)->unk28[0]));
         }
     }
     __forceinline ~NiPointer() {
         char* c = p;
         if (c) {
             char* rc = c + 0x20;
-            if (((_InterlockedExchangeAdd(reinterpret_cast<volatile long*>((volatile long*)&((BSHandleRefObject*)rc)->_refCount), -1) - 1) & 0x3FF) == 0) {
+            if (((_InterlockedExchangeAdd(reinterpret_cast<volatile long*>(&((BSHandleRefObject*)rc)->_refCount), -1) - 1) & 0x3FF) == 0) {
                 ((void (*)(char*))(*(const BSHandleRefObject_vtbl**)rc)->DeleteThis)(rc);  // class: GUESS (confidence: medium) (read, not recorded)
             }
         }
@@ -2071,7 +2067,7 @@ __int64 Actor::Jump() {
             resultRef = (__int64)formOut;
             if ((formOut->boolFlags & 8) != 0)
                 goto LABEL_19;
-            if ((void*)formOut == TESObjectREFR_pPlayerRefr) {
+            if (formOut == TESObjectREFR_pPlayerRefr) {
                 actionOk = PlayerControls_pInstance->DoAction(0x38, 2);
                 if (!actionOk)
                     actionOk = (hkpCharacterContext_getState(&process->context) == 5);
@@ -2103,7 +2099,7 @@ __int64 Actor::Jump() {
 LABEL_19:
     if (resultRef) {
         refBase = (NiRefObject*)(resultRef + 0x20);
-        resultRef = (unsigned)(_InterlockedExchangeAdd((volatile long*)&((TESObjectREFR*)resultRef)->_refCount, -1) - 1);
+        resultRef = (unsigned)(_InterlockedExchangeAdd(&((TESObjectREFR*)resultRef)->_refCount, -1) - 1);
         if ((resultRef & 0x3FF) == 0)
             return ((long long (*)(long long))(*(const NiRefObject_vtbl**)refBase)->DeleteThis)((__int64)refBase);
     }
@@ -2125,7 +2121,7 @@ void Actor::DrawWeaponMagicHands(bool isDrawing /* src: GUESS (high) */) {
             if (!subObj || !sub_1406f30f0(subObj)) {
                 Struct_140675930_mgr* mgr = (Struct_140675930_mgr*)BGSDefaultObjectManager_func();  // src: GUESS (low) (default object manager)
                 void* action = mgr->hasDrawAction ? mgr->drawAction : nullptr;  // src: GUESS (low) (action from manager slot)
-                TESActionData_140675930 actionData(1, (char*)this, action, nullptr);  // src: GUESS (medium) (action data for equip)
+                TESActionData_140675930 actionData(1, this, action, nullptr);  // src: GUESS (medium) (action data for equip)
                 res = ((bool (*)(void* a))TESActionData_Process)(&actionData);
             }
             this->actorState2.weaponState &= ~0xE0u;
@@ -2141,7 +2137,7 @@ void Actor::DrawWeaponMagicHands(bool isDrawing /* src: GUESS (high) */) {
         } else if ((flags & 0xE0) != 0xA0 && (flags & 0xE0) != 0) {
             Struct_140675930_mgr* mgr = (Struct_140675930_mgr*)BGSDefaultObjectManager_func();  // src: GUESS (low) (default object manager)
             void* action = mgr->hasSheatheAction ? mgr->sheatheAction : nullptr;  // src: GUESS (low) (action from manager slot)
-            TESActionData_140675930 actionData(1, (char*)this, action, nullptr);  // src: GUESS (medium) (action data for draw-off)
+            TESActionData_140675930 actionData(1, this, action, nullptr);  // src: GUESS (medium) (action data for draw-off)
             bool res = ((bool (*)(void* a))TESActionData_Process)(&actionData);  // src: GUESS (medium) (result of draw-off action)
             this->actorState2.weaponState &= ~0xE0u;
             this->actorState2.weaponState |= res ? 0xA0u : 0x80u;
@@ -2284,7 +2280,7 @@ void Actor::Resurrect_140678560(bool resetInventory /* src: GUESS (high) */) {
     if (((baseForm->actorFlags >> 5) & 1) != 0) {
         TESForm* extra = ExtraDataList_GetLevCreaOriginalBase(&this->extraList);  // src: GUESS (low) extra object [retyped extra -> TESForm: GUESS (confidence: medium), read off the code]
         if (!extra) {
-            extra = (TESForm*)this->data.objectReference;
+            extra = this->data.objectReference;
         }
         TES_AddDeadCount(g_tes, (uint64_t)extra, 0xFFFFFFFFu);
     }
@@ -2557,7 +2553,7 @@ L800:
     L9c2:
         if (rbx) {
             char* o = (char*)&rbx->handleRefObject;
-            int old = _InterlockedExchangeAdd((volatile long*)&((BSHandleRefObject*)o)->_refCount, -1);
+            int old = _InterlockedExchangeAdd(&((BSHandleRefObject*)o)->_refCount, -1);
             if (((old - 1) & 0x3ff) == 0) ((void (*)(char*))(*(const BSHandleRefObject_vtbl**)o)->DeleteThis)(o);  // class: GUESS (confidence: medium) (read, not recorded)
         }
     }
@@ -2566,12 +2562,12 @@ L9e3:
 L9e8:
     if (riderRec) {
         if (_InterlockedExchangeAdd((volatile long*)&riderRec->refCount, -1) == 1)
-            ((PolymorphicObject*)((char*)riderRec))->DeletingDtor(1);
+            ((PolymorphicObject*)(riderRec))->DeletingDtor(1);
     }
 La05:
     if (animGraphRef) {
         if (_InterlockedExchangeAdd((volatile long*)&animGraphRef->refCount, -1) == 1)
-            ((PolymorphicObject*)((char*)animGraphRef))->DeletingDtor(1);
+            ((PolymorphicObject*)(animGraphRef))->DeletingDtor(1);
     }
 La25: {
     TESObjectCELL* rp = this->parentCell;
@@ -2647,7 +2643,7 @@ Lc2a: {
 Lc43:
     if (mountedBy) {
         char* o = (char*)&mountedBy->handleRefObject;
-        int old = _InterlockedExchangeAdd((volatile long*)&((BSHandleRefObject*)o)->_refCount, -1);
+        int old = _InterlockedExchangeAdd(&((BSHandleRefObject*)o)->_refCount, -1);
         if (((old - 1) & 0x3ff) == 0) ((void (*)(char*))(*(const BSHandleRefObject_vtbl**)o)->DeleteThis)(o);  // class: GUESS (confidence: medium) (read, not recorded)
     }
 Lc65:
@@ -2751,7 +2747,7 @@ void Actor::UpdateAnimation_14067d590(float deltaTime /* src: GUESS (medium) */)
 
     VATS* vats = (VATS*)VATS_pInstance;
     float dt = appTimer_2;
-    if (vats->mode == 4 && (void*)this == (void*)vats->target) {
+    if (vats->mode == 4 && this == vats->target) {
         dt *= vats->GetTargetUpdateMult();
     }
 
@@ -2787,7 +2783,7 @@ void Actor::UpdateAnimation_14067d590(float deltaTime /* src: GUESS (medium) */)
         if (cell &&
             ((cell->formFlags >> 13) & 1) != 0 &&
             (npc = (Struct_14067d590_npc*)this->data.objectReference, (outfit = (TESBoundObject*)npc->farSkin) != nullptr) &&
-            !this->IsMountedBy((Actor*)(*(PlayerCharacter**)&g_pPlayer)) &&
+            !this->IsMountedBy((*(PlayerCharacter**)&g_pPlayer)) &&
             (camPos = (float*)Main_WorldRootCamera(),
              dx = camPos[0x28] - this->data.location.x,
              dy = camPos[0x29] - this->data.location.y,
@@ -3048,7 +3044,7 @@ void Actor::InitiateKeepAnEyeOnPackage(Actor* target /* src: GUESS (low) */, BGS
     SKD_FN(140681560);
     TagScope_140681560 tag(0x70);
     AIProcess* parentObj = this->currentProcess;  // src: GUESS (medium)
-    TESPackage* parentData = (TESPackage*)(parentObj ? (char*)parentObj->currentPackage.package : nullptr);  // src: GUESS (medium)
+    TESPackage* parentData = (parentObj ? parentObj->currentPackage.package : nullptr);  // src: GUESS (medium)
     TESPackage* pkg = (TESPackage*)TESPackage::CreatePackage(0x12, target, firstLocation, secondLocation);  // src: GUESS (medium)
     pkg->SetPackType(0x12);
     uint32_t flags = pkg->packData.packFlags | 6u;  // src: GUESS (medium)
@@ -3078,7 +3074,7 @@ TESPackage* Actor::InitiateEscortFollowerPackage(TESForm* targetForm /* src: GUE
     SKD_FN(1406816a0);
     ModuleTlsBlock** tlsBlock = (ModuleTlsBlock**)__readgsqword(0x58);  // src: GUESS (high)
     Struct_1406816a0_threadCtx* threadCtx = (Struct_1406816a0_threadCtx*)tlsBlock[(*(unsigned int*)&g_tls_index)];  // src: GUESS (medium)
-    TagScope_1406816a0 tag((unsigned*)&threadCtx->memContext, 0x70);  // src: GUESS (low)
+    TagScope_1406816a0 tag(&threadCtx->memContext, 0x70);  // src: GUESS (low)
     AIProcess* ownerProcess = this->currentProcess;  // src: GUESS (medium)
     TESPackage* childPackage = 0;  // src: GUESS (medium)
     if (ownerProcess) {
@@ -3118,7 +3114,7 @@ TESPackage* Actor::InitiateEscortFollowerPackage(TESForm* targetForm /* src: GUE
 bool Actor::IsinSpectator() {
     SKD_FN(140681d20);
     Actor* self = this;
-    AIProcess* child = (AIProcess*)self->currentProcess;  // src: GUESS (low)
+    AIProcess* child = self->currentProcess;  // src: GUESS (low)
     if (child) {
         TESPackage* info = child->GetPackageThatIsRunning();  // src: GUESS (low)
         if (info) {
@@ -3134,7 +3130,7 @@ bool Actor::IsinSpectator() {
 // sub_140687450: returns float value from actor/process sub-struct (+0xF8 -> +0x50 -> +0x14) or falls back to getter
 float Actor::GetEyeLevel() {
     SKD_FN(140687450);
-    if (((void*)this) == TESObjectREFR_pPlayerRefr)
+    if ((this) == TESObjectREFR_pPlayerRefr)
         return sub_1408f8c70((PlayerCamera*)(*(char**)&PlayerCamera_pInstance));
 
     AIProcess* process = this->currentProcess;
@@ -3234,7 +3230,7 @@ bool Actor::Disarm(TESObjectCELL* cell /* src: GUESS (medium) */) {
                 }
 
                 result = true;
-                if (actor == (char*)TESObjectREFR_pPlayerRefr) {
+                if (actor == TESObjectREFR_pPlayerRefr) {
                     SendHUDMessage_ShowHUDMessage(sPlayerDisarmedMessage, nullptr, true);
                 }
 
@@ -3375,7 +3371,7 @@ unsigned int Actor::GetFactionReaction(void* actor2__p, int* outFlag /* src: GUE
 // sub_14069dcd0  name: Actor::GetActorBase  // src: FO4_PDB (data.objectReference (+0x40), used as TESNPC; FO4 has Actor::GetActorBase with the same size in the class)
 TESBoundObject* Actor::GetActorBase() {
     SKD_FN(14069dcd0);
-    TESObjectREFR* self = (TESObjectREFR*)this;
+    TESObjectREFR* self = this;
     return self->data.objectReference;
 }
 
@@ -3390,7 +3386,7 @@ char Actor::IsRagdollAtRest() {
     float fallbackValue = 0.0f;  // src: GUESS (low)
     BGSBodyPartData* lookupKey = (BGSBodyPartData*)(*(void**)&BGSBodyPartData_pPlayerBodyPartData);  // src: GUESS (low)
     bool hasKey = false;  // src: GUESS (medium)
-    if (lookupKey && (char*)this == (char*)TESObjectREFR_pPlayerRefr) {
+    if (lookupKey && this == TESObjectREFR_pPlayerRefr) {
         hasKey = true;
     } else {
         TESRace* race = this->race;
@@ -3461,7 +3457,7 @@ bool Actor::HasFollower(TESObjectREFR* ref) {
 // static
 void Actor::SayToCallBack_1406a1d70(void* apContext__p, char abSucceeded /* name src: FO4_PDB */) {
     SKD_FN(1406a1d70);
-    Opaque_1406a1d70_apContext* apContext /* name src: FO4_PDB */ = (Opaque_1406a1d70_apContext*)apContext__p;
+    TESForm* apContext /* name src: FO4_PDB */ = (TESForm*)apContext__p;
     TESForm* form = TESForm_GetFormByNumericID((unsigned int)apContext);  // src: GUESS (medium)
     if (form != 0) {
         Struct_1406a1d70_actor* actor = 0;  // src: GUESS (medium) -- actor-type form, layout beyond TESForm not in headers
@@ -3526,7 +3522,7 @@ int Actor::SoundFileCallBack(unsigned formKey /* src: GUESS (medium) */, char se
     // obj+0x1a holds a type byte; 0x3e selects the object we operate on
     Struct_1406a1ef0_self* self = 0;  // src: GUESS (medium)
     if (((char*)obj)[0x1a] == 0x3e) self = (Struct_1406a1ef0_self*)obj;
-    if (!self) return (int)(long long)((char*)obj);
+    if (!self) return (int)(long long)(obj);
     if (((char*)self)[0xcc] & 1) {
         ((Actor*)self)->SetSpeakingDone(1);
     }
@@ -3706,7 +3702,7 @@ float Actor::GetSpeedBaseFromMoveMode(unsigned char a, unsigned char b) {
 // sub_1406b6590: returns true if *(uint8_t*)(*(void**)((char*)this + 0xF8) + 0x137) == 0
 unsigned int Actor::ShouldSaveAnimationOnSaving_1406b6590() {
     SKD_FN(1406b6590);
-    TESObjectREFR* self = (TESObjectREFR*)this;
+    TESObjectREFR* self = this;
     return (unsigned int)(bool)(get_val(self) == 0);
 }
 
@@ -3866,7 +3862,7 @@ bool Actor::RemoveSpell(MagicItem* spell /* src: GUESS (medium) */) {
         if (curr) {
             while (true) {
                 ListNode* next = curr->next;
-                if ((char*)curr->item == (char*)spell)
+                if (curr->item == spell)
                     break;
                 prev = curr;
                 curr = next;
@@ -3890,9 +3886,9 @@ bool Actor::RemoveSpell(MagicItem* spell /* src: GUESS (medium) */) {
             *slot = nullptr;
             clearedSlot = true;
             sub_14067e340(this, spell);
-            Opaque_1406d3f70_v22* magicCaster = (Opaque_1406d3f70_v22*)((long long* (*)(char*, unsigned int))(*(const Actor_vtbl**)(self_))->GetMagicCaster)((char*)this, idx);  // src: GUESS (confidence: medium)
+            MagicCaster* magicCaster = (MagicCaster*)((long long* (*)(char*, unsigned int))(*(const Actor_vtbl**)(self_))->GetMagicCaster)((char*)this, idx);  // src: GUESS (confidence: medium)
             if (magicCaster)
-                MagicCaster_DeselectSpell((MagicCaster*)magicCaster);
+                MagicCaster_DeselectSpell(magicCaster);
         }
     }
 
@@ -3900,7 +3896,7 @@ bool Actor::RemoveSpell(MagicItem* spell /* src: GUESS (medium) */) {
     if (!powerForm || powerForm->formType != 0x16)
         powerForm = nullptr;
 
-    if ((char*)powerForm == (char*)spell) {
+    if (powerForm == spell) {
         self_->selectedPower = nullptr;
         MagicItem_Unload(spell);
     } else if (clearedSlot) {
@@ -4191,7 +4187,7 @@ bool Actor::CheckWardPower(char* source /* src: GUESS (low) */, MagicItem* magic
 
                 float negDmg = -dmg;
                 ((ActorValueOwner*)avOwner)->ModActorValue(2, 0x3F, negDmg);  // class: GUESS (confidence: low) (read, not recorded)
-                ((void (*)(int id_, Obj_1406d7f70* obj, ...))BGSEntryPoint_HandleEntryPoint)(0x47, reinterpret_cast<Obj_1406d7f70*>(this), (char*)magicItem, &mult);
+                ((void (*)(int id_, Obj_1406d7f70* obj, ...))BGSEntryPoint_HandleEntryPoint)(0x47, reinterpret_cast<Obj_1406d7f70*>(this), magicItem, &mult);
                 mult = -(negDmg * mult);
                 ((ActorValueOwner*)avOwner)->ModActorValue(2, 0x19, mult);  // class: GUESS (confidence: low) (read, not recorded)
 
@@ -4285,10 +4281,10 @@ bool Actor::TrapSoul(Actor* target /* src: GUESS (medium) */) {
         }
 
         if (TESSoulGem_GetSoulLevelValue(soulLevel)) {
-            bool isPlayer = ((char*)self == (char*)TESObjectREFR_pPlayerRefr);  // src: GUESS (high)
+            bool isPlayer = (self == TESObjectREFR_pPlayerRefr);  // src: GUESS (high)
             Opaque_1406d95d0_changes* changes = (Opaque_1406d95d0_changes*)ExtraDataList_GetInventoryChanges(&self->extraList);  // src: GUESS (medium)
             if (changes) {
-                SoulGemVisitor visitor((char*)target);  // src: GUESS (medium)
+                SoulGemVisitor visitor(target);  // src: GUESS (medium)
                 InventoryChanges_VisitInventory((void**)changes, &visitor);
                 Struct_1406d95d0_gem* gem = (Struct_1406d95d0_gem*)visitor.bestGem;  // src: GUESS (medium)
                 if (gem) {

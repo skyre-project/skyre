@@ -3,7 +3,7 @@
 // sub_140dada00: builds/updates a Point-state record on a1 and releases it (refcount dec + tail release).
 #include "types/GASEnvironment.h"
 #include "types/Struct_140d67b60.h"
-#include "types/Struct_140d57e90.h"
+#include "types/GASEnvironment.h"
 #include "types/GASFnCall.h"
 #include "types/GVClass_141a327d8.h"
 #include "global_names.h"  // global names
@@ -65,21 +65,21 @@ extern "C" void sub_140dada00(GASFnCall* fnCall) {
         differenceY = differenceY + (-otherCoordinates[1]);
         GASPointObject_SetProperties_af960((char*)pointObject, environment, &differenceX);
     } else {
-        Struct_140d57e90* environment = (Struct_140d57e90*)fnCall->Env;
+        GASEnvironment* environment = fnCall->Env;
         char* unk20 = (char*)pointObject->objectInterface;
         char propertyFlags = 0;
         (*(void (**)(char*, char*, long long, char*, char*))((Struct_140dada00_unk20*)pointObject->objectInterface)->unk50)(
             (char*)&pointObject->objectInterface,
-            (char*)&environment->stringContext,
-            (long long)environment->stringContext + 0x418,
+            (char*)&environment->StringContext_pContext,
+            (long long)environment->StringContext_pContext + 0x418,
             g_StaticInit_CachedDoublePair_byte,
             &propertyFlags);
         (void)unk20;
-        Struct_140d67b60* unkF0 = environment->stringContext;
+        Struct_140d67b60* unkF0 = (Struct_140d67b60*)environment->StringContext_pContext;
         propertyFlags = 0;
         (*(void (**)(char*, char*, long long, char*, char*))((Struct_140dada00_unk20*)pointObject->objectInterface)->unk50)(
             (char*)&pointObject->objectInterface,
-            (char*)&environment->stringContext,
+            (char*)&environment->StringContext_pContext,
             (long long)unkF0 + 0x420,
             g_StaticInit_CachedDoublePair_byte_2,
             &propertyFlags);

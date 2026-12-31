@@ -1,6 +1,7 @@
 // name: GFxEditTextCharacter::Display  // src: SCALEFORM_SDK (slot 29 of GFxEditTextCharacter's vtable 141a2fd20 in the GFx 3.3.94 library)
 // sub_140d90880: Scaleform GFx display object render/cull/filter pass
 #include "types/GFxMovieRoot.h"
+#include "types/GFxTextDocView.h"
 #include "types/GRenderer.h"
 #include "types/Struct_140d8e180.h"
 #include "types/GFxEditTextCharacter.h"
@@ -58,15 +59,6 @@ struct Struct_140d90880_unk198 {
     unsigned long long textOffsetCount;  // 30  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_140d90880_unk198) == 0x38, "Struct_140d90880_unk198 layout");
-}
-
-namespace {
-// Struct_140d90880_p118: the part of an object this function uses; src: SHAPE (a view, class not known)
-struct Struct_140d90880_p118 {
-    unsigned char _pad_0[0x180];
-    void* textEditor;  // 180  src: GUESS (medium)
-};
-static_assert(sizeof(Struct_140d90880_p118) == 0x188, "Struct_140d90880_p118 layout");
 }
 
 namespace {
@@ -366,9 +358,9 @@ extern "C" void sub_140d90880(GFxEditTextCharacter* self /* src: GUESS (medium) 
         GFxTextDocView_Display(self->textDocView, pass, &mat39, &colorTransform, bit6);
     }
 
-    Struct_140d90880_p118* docView = (Struct_140d90880_p118*)self->textDocView;
-    if (docView->textEditor != nullptr && GFxMovieRoot_IsFocused((char*)boundsObj, (char*)self)) {
-        sub_140e515e0(((Struct_140d90880_p118*)self->textDocView)->textEditor, pass, &mat39, &colorTransform);
+    GFxTextDocView* docView = (GFxTextDocView*)self->textDocView;
+    if (docView->pEditorKit != nullptr && GFxMovieRoot_IsFocused((char*)boundsObj, (char*)self)) {
+        sub_140e515e0(((GFxTextDocView*)self->textDocView)->pEditorKit, pass, &mat39, &colorTransform);
     }
 
     if (pass->isThreeD) {

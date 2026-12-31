@@ -77,7 +77,7 @@
 #include "types/TESObjectWEAP.h"
 #include "types/BGSShaderParticleGeometryData.h"
 #include "types/TESImageSpaceModifier.h"
-#include "types/Struct_1402b7ce0.h"
+#include "types/TESObjectCELL.h"
 #include "types/TESWeather.h"
 #include "types/BGSFootstepSet.h"
 #include "types/BGSImpactDataSet.h"
@@ -859,39 +859,39 @@ struct Obj27bb90 {
         Struct_140154580_Obj27bb90_p* p = (Struct_140154580_Obj27bb90_p*)reinterpret_cast<char*>(this);
         TESObject_ctor(reinterpret_cast<void**>(p));
         TESRaceForm_ctor((char*)p->unk20);
-        BGSBipedObjectForm_ctor((char*)p->unk30);
-        *reinterpret_cast<void**>((char*)p->unk00) = vtbl_141815c88;
-        *reinterpret_cast<void**>((char*)p->unk20) = vtbl_141815ed0;
-        *reinterpret_cast<void**>((char*)p->unk30) = vtbl_141815ef8;
-        *reinterpret_cast<uint32_t*>((char*)p->unk40) = 0;
-        *reinterpret_cast<uint16_t*>((char*)p->unk44) = 0;
-        *reinterpret_cast<uint8_t*>((char*)p->unk46) = 0;
-        *reinterpret_cast<uint32_t*>((char*)p->unk48) = 0;
-        EHVectorConstructorIterator((char*)&p->unk50, 0x38, 2,
+        BGSBipedObjectForm_ctor(p->unk30);
+        *reinterpret_cast<void**>(p->unk00) = vtbl_141815c88;
+        *reinterpret_cast<void**>(p->unk20) = vtbl_141815ed0;
+        *reinterpret_cast<void**>(p->unk30) = vtbl_141815ef8;
+        *reinterpret_cast<uint32_t*>(p->unk40) = 0;
+        *reinterpret_cast<uint16_t*>(p->unk44) = 0;
+        *reinterpret_cast<uint8_t*>(p->unk46) = 0;
+        *reinterpret_cast<uint32_t*>(p->unk48) = 0;
+        EHVectorConstructorIterator(&p->unk50, 0x38, 2,
                                     reinterpret_cast<void(__cdecl*)(void*)>(BGSModelMaterialSwap_ctor),
                                     reinterpret_cast<void(__cdecl*)(void*)>(BGSModelMaterialSwap_dtor));
-        EHVectorConstructorIterator((char*)&p->unkC0, 0x38, 2,
+        EHVectorConstructorIterator(&p->unkC0, 0x38, 2,
                                     reinterpret_cast<void(__cdecl*)(void*)>(BGSModelMaterialSwap_ctor),
                                     reinterpret_cast<void(__cdecl*)(void*)>(BGSModelMaterialSwap_dtor));
         BSTArrayHeapAllocator_ctor((char*)p->unk150);
         BSTArrayBase_ctor((char*)p->unk160);
-        *reinterpret_cast<uint8_t*>((char*)p->unk1A) = 0x66;
-        *reinterpret_cast<uint64_t*>((char*)p->unk40) = 0;
-        *reinterpret_cast<uint32_t*>((char*)p->unk48) = 0;
-        ((void (*)(void*))(*(const BaseFormComponent_vtbl**)&p->unk50)->InitializeDataComponent)((char*)&p->unk50);  // class: GUESS (confidence: medium) (read, not recorded)
-        ((void (*)(void*))(*(const BaseFormComponent_vtbl**)&p->unk88)->InitializeDataComponent)((char*)&p->unk88);  // class: GUESS (confidence: medium) (read, not recorded)
-        ((void (*)(void*))(*(const BaseFormComponent_vtbl**)&p->unkC0)->InitializeDataComponent)((char*)&p->unkC0);  // class: GUESS (confidence: medium) (read, not recorded)
-        ((void (*)(void*))(*(const BaseFormComponent_vtbl**)&p->unkF8)->InitializeDataComponent)((char*)&p->unkF8);  // class: GUESS (confidence: medium) (read, not recorded)
-        *reinterpret_cast<uint64_t*>((char*)p->unk130) = 0;
-        *reinterpret_cast<uint64_t*>((char*)p->unk138) = 0;
-        *reinterpret_cast<uint64_t*>((char*)p->unk140) = 0;
-        *reinterpret_cast<uint64_t*>((char*)p->unk148) = 0;
-        if (*reinterpret_cast<void**>((char*)p->unk150) != nullptr) {
-            BSTArrayHeapAllocator_Deallocate((char*)p->unk150);
-            *reinterpret_cast<uint32_t*>((char*)p->unk160) = 0;
+        *reinterpret_cast<uint8_t*>(p->unk1A) = 0x66;
+        *reinterpret_cast<uint64_t*>(p->unk40) = 0;
+        *reinterpret_cast<uint32_t*>(p->unk48) = 0;
+        ((void (*)(void*))(*(const BaseFormComponent_vtbl**)&p->unk50)->InitializeDataComponent)(&p->unk50);  // class: GUESS (confidence: medium) (read, not recorded)
+        ((void (*)(void*))(*(const BaseFormComponent_vtbl**)&p->unk88)->InitializeDataComponent)(&p->unk88);  // class: GUESS (confidence: medium) (read, not recorded)
+        ((void (*)(void*))(*(const BaseFormComponent_vtbl**)&p->unkC0)->InitializeDataComponent)(&p->unkC0);  // class: GUESS (confidence: medium) (read, not recorded)
+        ((void (*)(void*))(*(const BaseFormComponent_vtbl**)&p->unkF8)->InitializeDataComponent)(&p->unkF8);  // class: GUESS (confidence: medium) (read, not recorded)
+        *reinterpret_cast<uint64_t*>(p->unk130) = 0;
+        *reinterpret_cast<uint64_t*>(p->unk138) = 0;
+        *reinterpret_cast<uint64_t*>(p->unk140) = 0;
+        *reinterpret_cast<uint64_t*>(p->unk148) = 0;
+        if (*reinterpret_cast<void**>(p->unk150) != nullptr) {
+            BSTArrayHeapAllocator_Deallocate(p->unk150);
+            *reinterpret_cast<uint32_t*>(p->unk160) = 0;
         }
-        *reinterpret_cast<uint64_t*>((char*)p->unk168) = 0;
-        *reinterpret_cast<uint64_t*>((char*)p->unk170) = 0;
+        *reinterpret_cast<uint64_t*>(p->unk168) = 0;
+        *reinterpret_cast<uint64_t*>(p->unk170) = 0;
     }
 };
 }
@@ -1350,7 +1350,7 @@ struct TESWordOfPower_local : Base1, Base2 {
     __forceinline TESWordOfPower_local() : Base1(), Base2() {
         *(void**)this = vtbl_141852700;
         *(void**)&static_cast<TESFullName&>(*(TESWordOfPower*)this) = vtbl_1418528e0;
-        *((uint8_t*)&((TESWordOfPower*)this)->formType) = 0x76;
+        *(&((TESWordOfPower*)this)->formType) = 0x76;
     }
 };
 }
@@ -1448,7 +1448,7 @@ struct BGSPerk_tu : Base1_140395670, Base2_140395670, Base3, Base4 {
         *(void**)&static_cast<TESFullName&>(*(BGSPerk*)this) = vtbl_1418574c8;
         *(void**)&static_cast<TESDescription&>(*(BGSPerk*)this) = vtbl_141857500;
         *(void**)&static_cast<TESIcon&>(*(BGSPerk*)this) = vtbl_141857528;
-        *((uint8_t*)&((BGSPerk*)this)->formType) = 0x5c;
+        *(&((BGSPerk*)this)->formType) = 0x5c;
         f50 = 0x1010000;
         f54 = 0;
         f78 = 0;
@@ -3014,7 +3014,7 @@ ConcreteFormFactory* ConcreteFormFactory::DeletingDtor_BGSLightingTemplate(unsig
     // final vtable for this class
     *((void**)this) = IFormFactory_vftable;
     if ((freeOnDestroy & 1) != 0)
-        ((void (*)(void*, unsigned long long))operator_delete_sized)((void**)this, 0x10);  // src: GUESS (low)
+        ((void (*)(void*, unsigned long long))operator_delete_sized)(this, 0x10);  // src: GUESS (low)
     return this;  // src: GUESS (low)
 }
 
@@ -3261,7 +3261,7 @@ ConcreteFormFactory* ConcreteFormFactory::DeletingDtor_TESImageSpaceModifier(uns
         *((void**)this) = IFormFactory_vftable;
         // bit 0 of flags requests destruction of the object
         if (flags & 1)
-            ((void (*)(void*, unsigned long long))operator_delete_sized)((void**)this, 0x10);  // src: GUESS (low)
+            ((void (*)(void*, unsigned long long))operator_delete_sized)(this, 0x10);  // src: GUESS (low)
     } catch (...) {
         throw;
     }
@@ -3321,7 +3321,7 @@ ConcreteFormFactory* ConcreteFormFactory::DeletingDtor_TESObjectLAND(unsigned in
         ((void**)this)[0] = IFormFactory_vftable;
         // bit0 requests the deleting variant of the destructor
         if ((flags & 1) != 0)
-            ((void (*)(void*, unsigned long long))operator_delete_sized)((void**)this, 0x10);  // src: GUESS (low)
+            ((void (*)(void*, unsigned long long))operator_delete_sized)(this, 0x10);  // src: GUESS (low)
     } catch (...) {
         throw;
     }
@@ -3360,7 +3360,7 @@ void** ConcreteFormFactory::CreateImpl_TESObjectCELL() {
     try {
         // Run the MemoryManager one-time init unless the once-flag already reads 2.
         // 0x148-byte cell object; the allocation is handed to the TESObjectCELL constructor wrapper.
-        Struct_1402b7ce0* allocation = (Struct_1402b7ce0*)MemoryManager::Instance().Allocate(0x148, 0, false);  // src: GUESS (medium)
+        TESObjectCELL* allocation = (TESObjectCELL*)MemoryManager::Instance().Allocate(0x148, 0, false);  // src: GUESS (medium)
         if (allocation)
             return TESObjectCELL_ctor((void**)allocation);
         return 0;
@@ -3421,7 +3421,7 @@ ConcreteFormFactory* ConcreteFormFactory::DeletingDtor_TESWaterForm(unsigned int
         *((void**)this) = IFormFactory_vftable;
         // bit 0 set: deleting dtor, free the object after teardown
         if ((flags & 1) != 0)
-            ((void (*)(void*, unsigned long long))operator_delete_sized)((void**)this, 0x10);  // src: GUESS (low)
+            ((void (*)(void*, unsigned long long))operator_delete_sized)(this, 0x10);  // src: GUESS (low)
         return this;  // src: GUESS (low)
     } catch (...) {
         throw;
@@ -4738,7 +4738,7 @@ TESForm* ConcreteFormFactory::CreateImpl_TESClass() {
 // sub_1403b2650: ConcreteFormFactory<TESClass,10> scalar ctor/deleting-dtor (vptr set, register idx 10, optional free of 0x10 bytes)
 ConcreteFormFactory* ConcreteFormFactory::DeletingDtor_TESClass(unsigned int flags /* src: GUESS (medium) */) {
     SKD_FN(1403b2650);
-    FFGuard g((void*)this);
+    FFGuard g(this);
     *(void**)this = ConcreteFormFactory_TESClass_10_vftable;
     IFormFactory_UnregisterFormFactory(10);
     *(void**)this = IFormFactory_vftable;

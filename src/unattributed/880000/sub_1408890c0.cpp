@@ -1,6 +1,7 @@
 // name: CombatBehaviorThread::TraverseToBehavior  // src: GUESS (confidence: low) (TLS-fetched thread object; looks up a child by name, descends if found, else calls the Ascend callee)
 #include <intrin.h>
 #include "global_names.h"  // global names
+#include "types/CombatBehaviorThread.h"
 
 namespace {
 // Struct_1408890c0_self: a record only this function uses, as far as it is known; src: SHAPE (class not known)
@@ -28,9 +29,6 @@ struct Struct_1408890c0_threadSlot {
 static_assert(sizeof(Struct_1408890c0_threadSlot) == 0x8, "Struct_1408890c0_threadSlot layout");
 }
 
-// Opaque_1408890c0_obj: an object the code only passes on; src: SHAPE (class not known)
-struct Opaque_1408890c0_obj;
-
 extern "C" unsigned int DAT_14369a278;
 extern "C" unsigned int CombatBehaviorTreeNode_SelectWeightedChild(void* a, void* b, unsigned int c);  // 14086fba0
 extern "C" void CombatBehaviorThread_Ascend(void* a);  // 140872fa0
@@ -41,7 +39,7 @@ extern "C" void sub_1408890c0(Struct_1408890c0_self* self /* src: GUESS (medium)
     // Per-thread slot (TLS index DAT_14369a278) holding the current combat thread pointer
     Struct_1408890c0_threadSlot* threadSlot = (Struct_1408890c0_threadSlot*)((char*)((char**)__readgsqword(0x58))[g_tls_index] + 0x6a0);  // src: GUESS (low)
     unsigned int lookupResult = CombatBehaviorTreeNode_SelectWeightedChild(&self->childWeights, threadSlot->currentThread->unk138, 0xFFFFFFFFu);  // src: GUESS (low)
-    Opaque_1408890c0_obj* obj = (Opaque_1408890c0_obj*)threadSlot->currentThread;  // src: GUESS (medium)
+    CombatBehaviorThread* obj = (CombatBehaviorThread*)threadSlot->currentThread;  // src: GUESS (medium)
     if (lookupResult != 0xFFFFFFFFu) {
         return CombatBehaviorThread_Descend(obj, (char*)(unsigned long long)lookupResult);
     }

@@ -1,6 +1,8 @@
 // name: BarterMenu::RefreshContainerItemList  // src: GUESS (confidence: medium) (clears the list and adds the items that the trader's container and the trader sell)
 // Updates UI/camera target state from handle DAT_143255bc4 and player/camera singletons.
 #include "types/ItemList.h"
+#include "types/TESObjectREFR.h"
+#include "types/InventoryChanges.h"
 #include "types/BarterMenu.h"
 #include <intrin.h>
 #include <stdint.h>
@@ -38,10 +40,6 @@ struct Struct_RefCtx_subObj2 {
     unsigned char unk08[0x8];  // 08
 };
 }
-// Opaque_1409026a0_rbx: an object the code only passes on; src: SHAPE (class not known)
-struct Opaque_1409026a0_rbx;
-// Opaque_1409026a0_v2: an object the code only passes on; src: SHAPE (class not known)
-struct Opaque_1409026a0_v2;
 
 extern "C" char* DAT_143230778;
 extern "C" char* DAT_14219ded8;
@@ -60,7 +58,7 @@ namespace {
 __forceinline void ReleaseRef(char* p) {
     if (p) {
         char* rcObj = p + 0x20;
-        long old = _InterlockedExchangeAdd(reinterpret_cast<volatile long*>((volatile long*)&((Struct_ReleaseRef_rcObj*)rcObj)->unk08[0]), -1);
+        long old = _InterlockedExchangeAdd(reinterpret_cast<volatile long*>(&((Struct_ReleaseRef_rcObj*)rcObj)->unk08[0]), -1);
         if (((old - 1) & 0x3ff) == 0) {
             using Fn = void (*)(char*);
             Fn fn = *(Fn*)&((Struct_ReleaseRef_rcObj_b*)(*reinterpret_cast<char**>(rcObj)))->unk08[0];
@@ -108,12 +106,12 @@ extern "C" void sub_1409026a0(BarterMenu* menu /* src: GUESS (high) */) {
     RefCtx ctx(BarterMenu_hVendorRef);
     ItemList_ClearItems(menu->itemList);
     ctx.flag0 = false;
-    Opaque_1409026a0_v2* changes = (Opaque_1409026a0_v2*)(sub_14022b2c0_ptr(g_pPlayer));
+    InventoryChanges* changes = (InventoryChanges*)(sub_14022b2c0_ptr(g_pPlayer));
     ItemList_AddItemsOfContainer((char*)menu->itemList, (char*)changes, reinterpret_cast<char*>(&ctx));
 
     RefPtr tmp;
     BSPointerHandleManagerInterface_GetSmartPointer_8ff80(&BarterMenu_hVendorRef, &tmp.p);
-    Opaque_1409026a0_rbx* rbx = (Opaque_1409026a0_rbx*)(tmp.p);
+    TESObjectREFR* rbx = (TESObjectREFR*)(tmp.p);
     TESDataHandler_CreateBarterContainer(g_pTESDataHandler, (char*)rbx);
     ctx.flag0 = true;
     ItemList_AddItemsOfContainer(

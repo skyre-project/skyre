@@ -1,9 +1,7 @@
 #include "types/Struct_140e339a0.h"
+#include "types/GFxFontCacheManagerImpl.h"
 #include "types/GMemoryHeap.h"
 #include "global_names.h"  // global names
-
-// Opaque_140e2f6f0_child: an object the code only passes on; src: SHAPE (class not known)
-struct Opaque_140e2f6f0_child;
 
 // Opaque_140e2f6f0_extra: an object the code only passes on; src: SHAPE (class not known)
 struct Opaque_140e2f6f0_extra;
@@ -34,7 +32,7 @@ extern "C" GMemoryHeap* DAT_143275ae0;
 
 extern "C" long long sub_140e2f6f0(Struct_140e339a0* owner /* src: GUESS (medium) */) {
     Struct_140e2f6f0_self* self = (Struct_140e2f6f0_self*)owner;  // src: GUESS (medium)
-    Opaque_140e2f6f0_child* child = (Opaque_140e2f6f0_child*)self->fontCacheManager;  // src: GUESS (low)
+    GFxFontCacheManagerImpl* child = (GFxFontCacheManagerImpl*)self->fontCacheManager;  // src: GUESS (low)
     if (child)
         GFxFontCacheManagerImpl_ReleaseBatchPackage(child, self->batchPackage);
     self->flags |= 1;

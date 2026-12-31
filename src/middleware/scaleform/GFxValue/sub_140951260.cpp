@@ -1,7 +1,6 @@
 // name: MagicFavorites_GetHotkeyIndex  // src: GUESS (confidence: medium) (the index of a form in the hot key array at +0x28, or -1)
 // sub_140951260: find pointer a2 in array at self+0x28 (count at self+0x38); returns index or (char)-1
-// Opaque_140951260_a2: an object the code only passes on; src: SHAPE (class not known)
-struct Opaque_140951260_a2;
+#include "types/TESForm.h"
 
 namespace {
 // Struct_140951260_s: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
@@ -14,7 +13,7 @@ struct Struct_140951260_s {
 };
 static_assert(sizeof(Struct_140951260_s) == 0x40, "Struct_140951260_s layout");
 }
-extern "C" char sub_140951260(Struct_140951260_s* self, Opaque_140951260_a2* form /* src: GUESS (medium) */) {
+extern "C" char sub_140951260(Struct_140951260_s* self, TESForm* form /* src: GUESS (medium) */) {
     Struct_140951260_s* s = self;
     unsigned n = s->hotkeyCount;
     unsigned i = 0;

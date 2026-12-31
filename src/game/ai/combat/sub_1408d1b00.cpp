@@ -2,7 +2,7 @@
 // Updates a bound object's float field (+0x98) from a looked-up value and releases a refcounted temp.
 #include "types/NiRefObject.h"
 #include "types/Actor.h"
-#include "types/Struct_1408b3f80.h"
+#include "types/CombatInventoryItemMagicT.h"
 #include "types/Struct_14055f110.h"
 #include <intrin.h>
 #include "skd_ints.h"
@@ -115,7 +115,7 @@ extern "C" Struct_14055f110* sub_1408d1b00(void** base /* src: GUESS (low) */, S
         lookupArg = *ptr + key[2];
     // retail: call [r15]; mov rbx,[rax] -- ONE dereference of the returned pointer (cover3, 2026-11-22: a second
     // `v11 = *v11` handed sub_1408b3f80 a garbage node -> read of -1 in sub_1401536e0 on the dragon fight)
-    Struct_1408b3f80* node = (Struct_1408b3f80*)(*(*resolver)((void*)lookupArg));  // src: GUESS (low)
+    CombatInventoryItemMagicT* node = (CombatInventoryItemMagicT*)(*(*resolver)((void*)lookupArg));  // src: GUESS (low)
     CombatBehaviorContextMagic_ctor(target, node);
     target->shout = node->item;
     if (target->shoutState) {

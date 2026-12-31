@@ -7,17 +7,11 @@
 #include <stdint.h>
 #include <stddef.h>
 #include "global_names.h"
+#include "types/GASEnvironment.h"
 
 namespace {
-// Struct_140d2bd90_a1: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
+// GASEnvironment: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
 // field names: those of GASEnvironment at the same offsets
-struct Struct_140d2bd90_a1 {
-    unsigned char _pad_0[0xE8];
-    void* Target;  // E8
-    unsigned char _pad_F0[0x50];
-    void* pASLogger;  // 140
-};
-static_assert(sizeof(Struct_140d2bd90_a1) == 0x148, "Struct_140d2bd90_a1 layout");
 }
 
 namespace {
@@ -37,7 +31,7 @@ extern "C" void crt_security_check_cookie(unsigned long long cookie);  // 1415a8
 extern "C" void G_Format(void* a, const void* fmt, void* args, void* ctx);  // 140d1ad40
 extern "C" char str_141a28e88[];
 
-extern "C" void sub_140d2bd90(Struct_140d2bd90_a1* self, const char* pfmt /* src: GUESS (medium) */, ...) {
+extern "C" void sub_140d2bd90(GASEnvironment* self, const char* pfmt /* src: GUESS (medium) */, ...) {
     char* va = (char*)&pfmt + 8;
     unsigned long long formatArgs[2];
     // splitlocal_fix: retail stack record rsp+0x30..0x48 {v10 +0x0, v11 +0x8, v12 +0x10} as ONE object (were separate locals)

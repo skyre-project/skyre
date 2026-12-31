@@ -175,9 +175,6 @@ struct Opaque_14073cd00_holder;
 // Opaque_14073cd00_item: an object the code only passes on; src: SHAPE (class not known)
 struct Opaque_14073cd00_item;
 
-// Opaque_14073d930_animData: an object the code only passes on; src: SHAPE (class not known)
-struct Opaque_14073d930_animData;
-
 namespace {
 // Struct_14073cd00_v13: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_14073cd00_v13 {
@@ -415,9 +412,9 @@ unsigned int MountInteraction::BeginInteractionImpl(char* callbackObj /* src: GU
             } else {
                 refrCopy = this;
                 if (this)
-                    _InterlockedIncrement((volatile long*)&this->_refCount);  // manual AddRef before handing off
+                    _InterlockedIncrement(&this->_refCount);  // manual AddRef before handing off
                 ProcessLists_AddToSyncQueue(ProcessLists_pInstance, (char**)&refrCopy);
-                if (refrCopy && _InterlockedExchangeAdd((volatile long*)&refrCopy->_refCount, -1) == 1)
+                if (refrCopy && _InterlockedExchangeAdd(&refrCopy->_refCount, -1) == 1)
                     ((PolymorphicObject*)refrCopy)->DeletingDtor(1);
                 result = 1;
             }
@@ -428,7 +425,7 @@ unsigned int MountInteraction::BeginInteractionImpl(char* callbackObj /* src: GU
         } else {
             holder[0] = (long long)this;
             if (this)
-                _InterlockedIncrement((volatile long*)&this->_refCount);  // manual AddRef before handing off
+                _InterlockedIncrement(&this->_refCount);  // manual AddRef before handing off
             RefrInteraction_EndInteraction(holder, 2);
             if (holder[0] && _InterlockedExchangeAdd((volatile long*)(holder[0] + 8), -1) == 1)
                 ((PolymorphicObject*)holder[0])->DeletingDtor(1);
@@ -436,7 +433,7 @@ unsigned int MountInteraction::BeginInteractionImpl(char* callbackObj /* src: GU
     }
     if (auxPtr) {
         char* releasee = (char*)&static_cast<BSHandleRefObject&>(*auxPtr);  // src: GUESS (low) -- sub-object released via vtbl slot 1
-        if (((_InterlockedExchangeAdd((volatile long*)&auxPtr->_refCount, -1) - 1) & 0x3FF) == 0)
+        if (((_InterlockedExchangeAdd(&auxPtr->_refCount, -1) - 1) & 0x3FF) == 0)
             (*(void (**)(char*))(*(char**)releasee + 8))(releasee);
     }
     if (targetPtr) {
@@ -530,7 +527,7 @@ unsigned int MountInteraction::EndInteractionImpl(char* callback /* src: GUESS (
             target = (Struct_14073cd00_target*)targetPtr;
         }
         if (refB) {
-            if (_InterlockedExchangeAdd((volatile long*)&refB->_refCount, -1) == 1)
+            if (_InterlockedExchangeAdd(&refB->_refCount, -1) == 1)
                 ((PolymorphicObject*)refB)->DeletingDtor(1);
             target = (Struct_14073cd00_target*)targetPtr;
         }
@@ -561,10 +558,10 @@ unsigned MountInteraction::ProcessMountRequest() {
         } else {
             MountInteraction* selfRef = this;  // src: GUESS (medium) this reference passed to sub_140788650
             if (this)
-                _InterlockedIncrement((volatile long*)&this->_refCount);
+                _InterlockedIncrement(&this->_refCount);
             ProcessLists_AddToSyncQueue(ProcessLists_pInstance, (char**)&selfRef);
             result = 1;
-            if (selfRef && _InterlockedExchangeAdd((volatile long*)&selfRef->_refCount, neg) == 1) {
+            if (selfRef && _InterlockedExchangeAdd(&selfRef->_refCount, neg) == 1) {
                 MountInteraction* refHeld = selfRef;  // src: GUESS (medium) object to release
                 ((void (*)(void*, int))(*(const MountInteraction_vtbl**)refHeld)->__vecDelDtor)(refHeld, 1);
             }
@@ -578,7 +575,7 @@ unsigned MountInteraction::ProcessMountRequest() {
     }
     if (targetPtr) {
         char* obj = (char*)&static_cast<BSHandleRefObject&>(*targetPtr);  // src: GUESS (medium) embedded object at +0x20
-        long prev = _InterlockedExchangeAdd((volatile long*)&targetPtr->_refCount, neg);  // src: GUESS (medium) refcount before decrement
+        long prev = _InterlockedExchangeAdd(&targetPtr->_refCount, neg);  // src: GUESS (medium) refcount before decrement
         if (((prev - 1) & 0x3ff) == 0)
             (*(void (**)(void*))(*(char**)obj + 8))(obj);
     }
@@ -651,7 +648,7 @@ int MountInteraction::AssignInteractionImpl(void** ctx /* src: GUESS (low) */) {
     }
     if (obj) {
         // release the reference; destroy the sub-object when the low count bits reach zero
-        long prevCount = _InterlockedExchangeAdd((volatile long*)&obj->_refCount, -1);  // src: GUESS (medium)
+        long prevCount = _InterlockedExchangeAdd(&obj->_refCount, -1);  // src: GUESS (medium)
         long newCount = prevCount - 1;  // src: GUESS (medium)
         ret = newCount;
         if ((newCount & 0x3ff) == 0)
@@ -673,11 +670,11 @@ unsigned MountInteraction::Process() {
     if (target && (int)Actor_GetProcessLevel_af250((char*)target) <= 1 && this->GetTargetAsActor((void**)&holder)) {
         if ((((obj->stateFlags) & 0x3C000) - 0xC000) & 0xFFFEFFFF) {
             MountInteraction* selfRef = this;  // src: GUESS (medium) temporary ref to this
-            _InterlockedIncrement((volatile long*)&this->_refCount);
+            _InterlockedIncrement(&this->_refCount);
             RefrInteraction_EndInteraction((long long*)&selfRef, 2);
             char** tmpRef = (char**)selfRef;  // src: GUESS (medium) ref taken by sub_14078cce0
             // release the temporary ref; destroy the object when the count drops to zero
-            if (selfRef && _InterlockedExchangeAdd((volatile long*)&selfRef->_refCount, -1) == 1)
+            if (selfRef && _InterlockedExchangeAdd(&selfRef->_refCount, -1) == 1)
                 ((PolymorphicObject*)tmpRef)->DeletingDtor(1);
             obj = target;
         } else {
@@ -719,7 +716,7 @@ char MountInteraction::UpdateMountedWeaponAnimVars() {
             collisionLayer = *(unsigned short*)((char*)rider->GetCollisionFilter(&collisionOut) + 2);
             refHandleTmp = this;
             if (this)
-                _InterlockedIncrement((volatile long*)&this->_refCount);
+                _InterlockedIncrement(&this->_refCount);
             ExtraDataList_SetInteraction((char*)&rider->extraList, (long long*)&refHandleTmp);
             if (refHandleTmp) {
                 char* obj = (char*)refHandleTmp;  // src: GUESS (medium) ref released below
@@ -744,7 +741,7 @@ char MountInteraction::UpdateMountedWeaponAnimVars() {
         result = (char)(size_t)rider;
         if (rider) {
             char* obj = (char*)&static_cast<BSHandleRefObject&>(*rider);  // src: GUESS (low)
-            long newRefCount = _InterlockedExchangeAdd((volatile long*)&rider->_refCount, -1) - 1;  // src: GUESS (medium) refcount after decrement
+            long newRefCount = _InterlockedExchangeAdd(&rider->_refCount, -1) - 1;  // src: GUESS (medium) refcount after decrement
             result = newRefCount;
             if ((newRefCount & 0x3ff) == 0)
                 result = ((char (*)(void*))(*(const NiRefObject_vtbl**)obj)->DeleteThis)(obj);
@@ -778,7 +775,7 @@ char MountInteraction::BeginMountState() {
             unsigned char mountedFlag = Actor_IsHorse((Actor*)actor);  // src: GUESS (low) (nonzero selects value 1)
             IAnimationGraphManagerHolder_SetGraphVariableInt(refr + 0x38, &intSettingName, 2 - (unsigned int)(mountedFlag != 0));
             BSFixedString_Release((clib::BSFixedString*)&intSettingName);  // retail 0x14073da07: rcx = &intSettingName
-            Opaque_14073d930_animData* animData = (Opaque_14073d930_animData*)((Character*)refr)->currentProcess;  // src: GUESS (low) (anim data at +0xF8) [retyped member Character: GUESS (confidence: medium), read off the code]
+            AIProcess* animData = ((Character*)refr)->currentProcess;  // src: GUESS (low) (anim data at +0xF8) [retyped member Character: GUESS (confidence: medium), read off the code]
             if (animData)
                 sub_140701cf0((AIProcess*)animData, (Actor*)refr);
             if (!Actor_DoesFly(actor)) {

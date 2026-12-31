@@ -1,14 +1,12 @@
 // name: `anonymous namespace'::ForEachConnectedNavmeshWithinRadiusRecursive<`anonymous namespace'::FetchConnectedNavmeshinfoFunctor<BSTArrayHeapAllocator> >  // src: FO4_PDB (`anonymous namespace'::ForEachConnectedNavmeshWithinRadiusRecursive<`anonymous namespace'::FetchConnectedNavmeshinfoFunctor<BSTArrayHeapAllocator> >, confidence: medium; stands at the same place in 1 paired function; 5 neighbours of the same source file paired; size 0.96; callees same 5, other 0)
 // Recursive walk over child entries: resolves each via helpers, recurses, returns aggregate bool.
 #include "types/BSNavmeshInfoMap.h"
+#include "types/BSNavmeshInfo.h"
 #include "types/BSNavmesh.h"
 #include <windows.h>
 #include <intrin.h>
 #include "global_names.h"  // global names
 struct BSNavmesh;
-
-// Opaque_1404dd910_child: an object the code only passes on; src: SHAPE (class not known)
-struct Opaque_1404dd910_child;
 
 // Opaque_1404dd910_ctxA: an object the code only passes on; src: SHAPE (class not known)
 struct Opaque_1404dd910_ctxA;
@@ -55,7 +53,7 @@ extern "C" bool sub_1404dd910(Struct_1404dd910_node* node /* src: GUESS (medium)
                 childId = *(unsigned int*)(childArray + 4 * index);
             else
                 childId = 0;
-            Opaque_1404dd910_child* child = (Opaque_1404dd910_child*)((BSNavmeshInfoMap*)BSNavmeshInfoMap_pInstance)->GetNavmeshInfo(childId);  // src: GUESS (medium)
+            BSNavmeshInfo* child = (BSNavmeshInfo*)((BSNavmeshInfoMap*)BSNavmeshInfoMap_pInstance)->GetNavmeshInfo(childId);  // src: GUESS (medium)
             if (child) {
                 // ONE 0x30 object (retail rsp0-0x60): entryBuf (+0x0) and entryTail (+0xc); sub_1411ebd20 initialises it to +0x28
                 struct {
@@ -97,7 +95,7 @@ extern "C" bool sub_1404dd910(Struct_1404dd910_node* node /* src: GUESS (medium)
                         }
                     }
                     // drop our reference on the resolved object; the last reference releases it
-                    if (resolved && _InterlockedExchangeAdd((volatile long*)&resolved->_refCount, -1) == 1)
+                    if (resolved && _InterlockedExchangeAdd(&resolved->_refCount, -1) == 1)
                         ((void (*)(void*, int))(*(BSNavmesh_vtbl**)resolved)->__vecDelDtor)(resolved, 1);
                 }
                 BSNavmeshBounds_dtor(entryBuf);

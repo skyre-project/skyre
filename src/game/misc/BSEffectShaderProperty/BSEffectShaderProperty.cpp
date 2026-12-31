@@ -125,9 +125,6 @@ static_assert(sizeof(Struct_1415295f0_newRef2) == 0xC, "Struct_1415295f0_newRef2
 }
 struct BSEffectShader;
 
-// Opaque_141529450_mem: an object the code only passes on; src: SHAPE (class not known)
-struct Opaque_141529450_mem;
-
 namespace {
 // Struct_1415295f0_curMaterial: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
 struct Struct_1415295f0_curMaterial {
@@ -346,7 +343,7 @@ void BSEffectShaderProperty::LoadBinary(NiStream* stream /* src: GUESS (high) */
         unsigned int n;
     } scratch;  // src: GUESS (low) heap pointer, then read count
     unsigned int flags;  // src: GUESS (medium) 32-bit flag/size word read from the stream
-    Opaque_141529450_mem* mem;  // src: GUESS (medium) raw allocation for the material
+    BSEffectShaderMaterial* mem;  // src: GUESS (medium) raw allocation for the material
     BSEffectShaderMaterial* material;  // src: GUESS (medium) BSEffectShaderMaterial built from mem
     NiBinaryStream* readerA;  // src: GUESS (low) stream->iStr
     NiBinaryStream* readerB;  // src: GUESS (low) stream->iStr
@@ -355,7 +352,7 @@ void BSEffectShaderProperty::LoadBinary(NiStream* stream /* src: GUESS (high) */
     unsigned char flagsHigh;  // src: GUESS (medium) second byte of flags
 
     scratch.p = MemoryManager::Instance().GetThreadScrapHeap(0);
-    mem = (Opaque_141529450_mem*)scratch.p->Allocate(0x88, 8);
+    mem = (BSEffectShaderMaterial*)scratch.p->Allocate(0x88, 8);
     if (mem)
         material = (BSEffectShaderMaterial*)BSEffectShaderMaterial_ctor(mem);
     else
@@ -410,14 +407,14 @@ void BSEffectShaderProperty::LinkObject(NiStream* kStream /* name src: FO4_PDB *
             if (newRef) {
                 NiSourceTexture* oldRef = curMaterial->sourceTexture;  // src: GUESS (medium) (previous refcounted value at +0x58)
                 if ((volatile long*)oldRef != newRef) {
-                    _InterlockedIncrement((volatile long*)&((NiRefObject*)newRef)->_refCount);
+                    _InterlockedIncrement(&((NiRefObject*)newRef)->_refCount);
                     *(volatile long**)&curMaterial->sourceTexture = (volatile long*)ref;
-                    if (oldRef && _InterlockedExchangeAdd((volatile long*)&oldRef->_refCount, 0xFFFFFFFF) == 1)
+                    if (oldRef && _InterlockedExchangeAdd(&oldRef->_refCount, 0xFFFFFFFF) == 1)
                         ((NiRefObject*)oldRef)->DeleteThis();
                     ref = (NiRefObject*)newRef;
                 }
             }
-            if (ref && _InterlockedExchangeAdd((volatile long*)&ref->_refCount, 0xFFFFFFFF) == 1)
+            if (ref && _InterlockedExchangeAdd(&ref->_refCount, 0xFFFFFFFF) == 1)
                 ref->DeleteThis();
         }
         if (BSFixedString_NotEqual((const char**)&curMaterial->greyscaleTexturePath.data, 0)) {
@@ -429,12 +426,12 @@ void BSEffectShaderProperty::LinkObject(NiStream* kStream /* name src: FO4_PDB *
                 if ((volatile long*)oldRef2 != &newRef2->unk00) {
                     _InterlockedIncrement((volatile long*)&newRef2->_refCount);
                     *(volatile long**)&curMaterial->greyscaleTexture = (volatile long*)ref2;
-                    if (oldRef2 && _InterlockedExchangeAdd((volatile long*)&oldRef2->_refCount, 0xFFFFFFFF) == 1)
+                    if (oldRef2 && _InterlockedExchangeAdd(&oldRef2->_refCount, 0xFFFFFFFF) == 1)
                         ((NiRefObject*)oldRef2)->DeleteThis();
                     ref2 = (NiRefObject*)newRef2;
                 }
             }
-            if (ref2 && _InterlockedExchangeAdd((volatile long*)&ref2->_refCount, 0xFFFFFFFF) == 1)
+            if (ref2 && _InterlockedExchangeAdd(&ref2->_refCount, 0xFFFFFFFF) == 1)
                 ref2->DeleteThis();
         }
     }
@@ -457,7 +454,7 @@ void BSEffectShaderProperty::SaveBinary(NiStream* stream /* src: GUESS (high) */
     NiBinaryStream* outStream2 = streamBase->oStr;  // src: GUESS (medium)
     // odd-looking null-check expression on material+0x38 is kept verbatim (codegen-sensitive)
     *(int*)&outStream2->_absoluteCurrentPos += (((int (*)(void*, void*, unsigned int, int*, int))outStream2->_writeFn))(
-        outStream2, *(char**)this->material + 0x38 - 0 == 0 ? 0 : (char*)((Struct_141529790_material_2*)this->material)->texCoord, 0x10, &dataSize, 1);
+        outStream2, *(char**)this->material + 0x38 - 0 == 0 ? 0 : ((Struct_141529790_material_2*)this->material)->texCoord, 0x10, &dataSize, 1);
     NiColorA_SaveBinary_f32b0(((Struct_141529790_material*)this->material)->baseColor, stream);
     matBytes = (Struct_141529790_matBytes*)this->material;
     NiBinaryStream* outStream3 = streamBase->oStr;  // src: GUESS (medium)
@@ -540,7 +537,7 @@ unsigned int BSEffectShaderProperty::SetupGeometry_141529b40(BSGeometry* geometr
         if (!matA->sourceTexture) {
             NiSourceTexture* refA = g_pNiSourceTexture_12;  // src: GUESS (low)
             if (refA) {
-                _InterlockedIncrement((volatile long*)(&refA->_refCount));
+                _InterlockedIncrement((&refA->_refCount));
                 matA->sourceTexture = refA;
             }
         }
@@ -550,7 +547,7 @@ unsigned int BSEffectShaderProperty::SetupGeometry_141529b40(BSGeometry* geometr
         if (!matB->greyscaleTexture) {
             NiSourceTexture* refB = g_pNiSourceTexture_12;  // src: GUESS (low)
             if (refB) {
-                _InterlockedIncrement((volatile long*)(&refB->_refCount));
+                _InterlockedIncrement((&refB->_refCount));
                 matB->greyscaleTexture = refB;
             }
         }
@@ -804,16 +801,16 @@ int BSEffectShaderProperty::SetBaseColorAlphaRecurse(BSFadeNode* self /* src: GU
 // sub_14152a2b0: computes a composite status/capability bitmask from shader/material and object state flags
 uint32_t BSEffectShaderProperty::DetermineTechniqueID(BSGeometry* object /* src: GUESS (low) */, NiAlphaProperty* alphaProp /* src: GUESS (medium) */) {
     SKD_FN(14152a2b0);
-    BSShaderProperty* self /* src: GUESS (high) */ = (BSShaderProperty*)this;
+    BSShaderProperty* self /* src: GUESS (high) */ = this;
     uint64_t flagBit37 = self->flags & 0x2000000000ULL;  // src: GUESS (low)
     bool materialCheck70 = ((bool (*)(const void* self, const char* other))BSFixedString_NotEqual)(&((BSEffectShaderMaterial*)self->material)->sourceTexturePath, nullptr);  // src: GUESS (low)
     uint64_t flagsSnapshot = self->flags;  // src: GUESS (low)
     bool objStateA = (flagsSnapshot & 2ULL) > 0 && (object->vertexDesc.desc & 0x1004000000000000ULL) != 0;  // src: GUESS (low)
     bool flagBit6 = (flagsSnapshot & 0x40ULL) > 0;  // src: GUESS (low)
     bool objNotDefault = object != nullptr  // src: GUESS (low)
-                         && ((NiObject*)object)->AsParticlesGeom() != nullptr && ((NiObject*)object)->GetRTTI() != (void*)BSStripParticleSystem_ms_RTTI;  // src: GUESS (low)
+                         && ((NiObject*)object)->AsParticlesGeom() != nullptr && ((NiObject*)object)->GetRTTI() != BSStripParticleSystem_ms_RTTI;  // src: GUESS (low)
     bool objIsDefault = object != nullptr  // src: GUESS (low)
-                        && ((NiObject*)object)->GetRTTI() == (void*)BSStripParticleSystem_ms_RTTI;  // src: GUESS (low)
+                        && ((NiObject*)object)->GetRTTI() == BSStripParticleSystem_ms_RTTI;  // src: GUESS (low)
     uint64_t flags2 = self->flags;  // src: GUESS (low)
     bool flagBit62Dbg = (flags2 & 0x4000000000000000ULL) > 0 && BSEffectShaderProperty_bLightingEnabled != 0;  // src: GUESS (low)
     bool noAlphaBits = false;  // src: GUESS (low)
@@ -885,7 +882,7 @@ uint32_t BSEffectShaderProperty::DetermineTechniqueID(BSGeometry* object /* src:
 // sub_14152adf0: stores max(value, 0) into the float at (*(this+0x78))+0x54.
 void BSEffectShaderProperty::SetMaterialAlpha(float value /* src: GUESS (medium) */) {
     SKD_FN(14152adf0);
-    BSShaderProperty* self = (BSShaderProperty*)this;
+    BSShaderProperty* self = this;
     ((Struct_14152adf0_material*)self->material)->alpha = value > 0.0f ? value : 0.0f;
 }
 

@@ -1,6 +1,6 @@
 // BSPathBuilder: the methods of the class, one per function of the original (docs/code-layout.md).
 // Layout: types/BSPathBuilder.h
-#include "types/Struct_1411bf0c0.h"
+#include "types/BSPathingNode.h"
 #include "types/Struct_141204a20.h"
 #include "types/BSPathBuilder.h"
 #include <windows.h>
@@ -111,18 +111,18 @@ char BSPathBuilder::BuildStraightPathForVirtualNodes(unsigned firstIdx /* src: G
     char* tailEntries = (char*)&tail->virtualNodes;  // src: GUESS (low) inline vs heap storage
     if (tail->virtualNodeCapacity >= 0)
         tailEntries = (char*)tail->virtualNodes;
-    if (BSVirtualPathingNode_IsVirtualTeleportDoorNode((char*)&((Struct_1408e0290_a1_el*)tailEntries)[last])) {
+    if (BSVirtualPathingNode_IsVirtualTeleportDoorNode(&((Struct_1408e0290_a1_el*)tailEntries)[last])) {
         Struct_141204a20* tailStore = this->solution;  // src: GUESS (medium) container base for tail fixup
         char* tailBase = (char*)&tailStore->virtualNodes;  // src: GUESS (low) inline vs heap storage
         if (tailStore->virtualNodeCapacity >= 0)
             tailBase = (char*)tailStore->virtualNodes;
         unsigned count = tailStore->pathNodeCount;  // src: GUESS (medium) element count
-        Struct_1411bf0c0* lastSlot;  // src: GUESS (medium) last allocated element or null
+        BSPathingNode* lastSlot;  // src: GUESS (medium) last allocated element or null
         if (count)
-            lastSlot = (Struct_1411bf0c0*)((Struct_141207430_unk90_el*)tailStore->pathNodes)[(unsigned)(count - 1)].pathNode;
+            lastSlot = (BSPathingNode*)((Struct_141207430_unk90_el*)tailStore->pathNodes)[(unsigned)(count - 1)].pathNode;
         else
             lastSlot = 0;
-        BSPathingNode_SetActionAtNode(lastSlot, (char*)&((Struct_141204a20_unk10_el_3*)tailBase)[last].unk30[0]);
+        BSPathingNode_SetActionAtNode(lastSlot, &((Struct_141204a20_unk10_el_3*)tailBase)[last].unk30[0]);
     }
     return 1;
 }

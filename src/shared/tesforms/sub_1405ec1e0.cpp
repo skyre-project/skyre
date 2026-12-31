@@ -1,6 +1,7 @@
 // name: ReadIndexedEntryList  // src: GUESS (confidence: low) (reads a count and builds 0x48-byte entries from the stream, appends them to a list, then selects the)
 // Builds per-entry 0x48-byte records from a count, links them into a list, then locates the node matching a 16-bit index and stores it at list_head[2].
 #include "types/MemoryManager.h"
+#include "types/DialogueItem.h"
 #include "types/BGSLoadGameBuffer.h"
 #include <windows.h>
 #include <intrin.h>
@@ -12,9 +13,6 @@
 struct BGSLoadGameBuffer;
 struct MemoryManager;
 struct TESObjectREFR;
-
-// Opaque_1405ec1e0_raw_record: an object the code only passes on; src: SHAPE (class not known)
-struct Opaque_1405ec1e0_raw_record;
 
 namespace {
 // Struct_1405ec1e0_next_after: a record only this function uses, as far as it is known; src: SHAPE (class not known)
@@ -36,7 +34,7 @@ extern "C" void sub_1405ec1e0(Struct_1405ec1e0_next_after* list_head /* src: GUE
     if (count) {
         u64 remaining = count;  // src: GUESS (medium)
         do {
-            Opaque_1405ec1e0_raw_record* raw_record = (Opaque_1405ec1e0_raw_record*)MemoryManager::Instance().Allocate(0x48, 0, 0);  // src: GUESS (medium)
+            DialogueItem* raw_record = (DialogueItem*)MemoryManager::Instance().Allocate(0x48, 0, 0);  // src: GUESS (medium)
             char* entry;  // src: GUESS (medium)
             if (raw_record)
                 entry = DialogueItem_ctor(raw_record);

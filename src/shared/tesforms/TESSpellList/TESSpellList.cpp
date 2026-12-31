@@ -50,9 +50,6 @@ struct Opaque_1401f1440_freeRet;
 // Opaque_1401f1740_item: an object the code only passes on; src: SHAPE (class not known)
 struct Opaque_1401f1740_item;
 
-// Opaque_1401f1ab0_shout: an object the code only passes on; src: SHAPE (class not known)
-struct Opaque_1401f1ab0_shout;
-
 // Opaque_1401f1ab0_spellItem: an object the code only passes on; src: SHAPE (class not known)
 struct Opaque_1401f1ab0_spellItem;
 extern "C" char DAT_1417fbdf8[];
@@ -729,7 +726,7 @@ char TESSpellList::AddSpellOrShoutForm(void* form /* src: GUESS (medium) */) {
     Opaque_1401f1740_item* levSpell = (Opaque_1401f1740_item*)RTDynamicCast_a97da(form, 0, TESForm_TypeDescriptor, TESLevSpell_TypeDescriptor, 0);  // src: GUESS (medium)
     if (levSpell)
         return TESSpellList_AddSpell_f1740(this, levSpell);
-    Opaque_1401f1ab0_shout* shout = (Opaque_1401f1ab0_shout*)RTDynamicCast_a97da(form, 0, TESForm_TypeDescriptor, TESShout_TypeDescriptor, 0);  // src: GUESS (medium)
+    TESShout* shout = (TESShout*)RTDynamicCast_a97da(form, 0, TESForm_TypeDescriptor, TESShout_TypeDescriptor, 0);  // src: GUESS (medium)
     if (!shout)
         return 1;
     return ::TESSpellList_AddSpell_f18e0(this, shout);

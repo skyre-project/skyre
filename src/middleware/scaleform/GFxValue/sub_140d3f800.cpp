@@ -1,7 +1,7 @@
 // name: GFxLoadQueueEntryMT_LoadVars::~GFxLoadQueueEntryMT_LoadVars  // src: GUESS (confidence: medium) (sets the vtable, drops the task and the character and destroys the queue entry)
 // sub_140d3f800: class teardown; sets vtables, releases members +0x30/+0x28, tail-frees +0x20 with flag 1.
 #include <windows.h>
-#include "types/Struct_140d40be0.h"
+#include "types/GFxLoadQueueEntry.h"
 #include "global_names.h"
 // Opaque_140d3f800_result: an object the code only passes on; src: SHAPE (class not known)
 struct Opaque_140d3f800_result;
@@ -28,7 +28,7 @@ static_assert(sizeof(Struct_140d3f800_a1) == 0x38, "Struct_140d3f800_a1 layout")
 extern "C" char DAT_141a2ad70[];
 extern "C" char DAT_141a2ad10[];
 extern "C" void RefCountImpl_Release(void*);  // 140cf3250
-extern "C" Struct_140d40be0* GFxLoadStates_delete_40be0(void*, int);
+extern "C" GFxLoadQueueEntry* GFxLoadStates_delete_40be0(void*, int);
 
 extern "C" void* sub_140d3f800(Struct_140d3f800_a1* self) {
     self->__vftable = GFxLoadQueueEntryMT_LoadVars_vftable;

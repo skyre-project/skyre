@@ -2,6 +2,7 @@
 // locals: src: GUESS (confidence: medium) (named from their use)
 // sub_140d8a300: if a1->[0x10] vcall(4) and a1->[0x38]>=2, accumulate two scaled values and forward to sub_140d2e430.
 #include "types/GASFnCall.h"
+#include "types/GASEnvironment.h"
 #include "types/Struct_140d0c7f0.h"
 #include <stdint.h>
 #include "global_names.h"  // global names
@@ -30,12 +31,12 @@ extern "C" void sub_140d8a300(GASFnCall* self /* src: GUESS (medium) */) {
     if ((*(int (**)(char*))(*(char**)unk10 + 0x10))(unk10) != 4)
         return;
     Struct_140d8a300_v3* textField = (Struct_140d8a300_v3*)(void*)self->ThisPtr;
-    if ((*(int*)(uint32_t*)&self->NArgs) < 2)
+    if ((*(int*)&self->NArgs) < 2)
         return;
     char* xArgument = GASFnCall_Arg(self, 0);
-    double r1 = GASValue_ToNumber((Val*)xArgument, (char*)(Struct_140d192f0*)self->Env);
+    double r1 = GASValue_ToNumber((Val*)xArgument, (char*)(GASEnvironment*)self->Env);
     char* pointArg = GASFnCall_Arg(self, 1);
-    double r2 = GASValue_ToNumber((Val*)pointArg, (char*)(Struct_140d192f0*)self->Env);
+    double r2 = GASValue_ToNumber((Val*)pointArg, (char*)(GASEnvironment*)self->Env);
     r2 = r2 * kDouble_20;
     r1 = r1 * kDouble_20;
     char* unk80 = (char*)&textField->documentView;

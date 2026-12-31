@@ -1,7 +1,7 @@
 // name: GASTextFieldProto::ParseStyle  // src: SCALEFORM_SDK (the callees / constants / strings it shares with a function of a neighbour's object 0.852, 3 matched callees agree; declared static GFxTextHighlightInfo GASTextFieldProto::ParseStyle(GASFnCall const &,unsigned int,GFxTextHighlightInfo const &))
 // sub_140d967b0: parses custom text selection colors and underline style from an AS2 object
 #include "types/GASFnCall.h"
-#include "types/Struct_140d192f0.h"
+#include "types/GASEnvironment.h"
 #include <stdint.h>
 #include <stddef.h>
 #include <string.h>
@@ -87,11 +87,11 @@ extern "C" char* sub_140d967b0(Struct_140d967b0_a1* styleOut /* src: GUESS (medi
     styleOut->underlineColor = current->underlineColor;
     styleOut->flags = current->flags;
 
-    if ((*(int32_t*)(uint32_t*)&fnCall->NArgs) < 1)
+    if ((*(int32_t*)&fnCall->NArgs) < 1)
         return (char*)styleOut;
 
     char* argVal = GASFnCall_Arg(fnCall, depth);
-    Struct_140d967b0_obj* obj = (Struct_140d967b0_obj*)GASValue_ToObject(argVal, (long long*)(Struct_140d192f0*)fnCall->Env);
+    Struct_140d967b0_obj* obj = (Struct_140d967b0_obj*)GASValue_ToObject(argVal, (long long*)(GASEnvironment*)fnCall->Env);
     if (!obj)
         return (char*)styleOut;
 
@@ -108,13 +108,13 @@ extern "C" char* sub_140d967b0(Struct_140d967b0_a1* styleOut /* src: GUESS (medi
 
     using GetMemberFn = bool(__fastcall*)(char*, char*, void*, char*);
 
-    Struct_140d192f0* env = (Struct_140d192f0*)fnCall->Env;
-    char* pool = ((Struct_140d967b0_unkF0*)env->stringContext)->stringManager;
+    GASEnvironment* env = fnCall->Env;
+    char* pool = ((Struct_140d967b0_unkF0*)env->StringContext_pContext)->stringManager;
     tmp.strObj = (Obj*)GASStringManager_CreateConstStringNode(pool, "textColor", 9u, 0);
     ++tmp.strObj->refCount;
     bool hasProp = (*(GetMemberFn*)(obj->objectInterface)->unk20)(
         (char*)&obj->objectInterface,
-        (char*)(Struct_140d192f0*)fnCall->Env,
+        (char*)(GASEnvironment*)fnCall->Env,
         &tmp,
         val.data);
     Obj* s = tmp.strObj;
@@ -122,7 +122,7 @@ extern "C" char* sub_140d967b0(Struct_140d967b0_a1* styleOut /* src: GUESS (medi
         GASStringNode_ReleaseNode(s);
 
     if (hasProp) {
-        GASValue_ToStringImpl(val.data, &tmp.ll, (long long)(Struct_140d192f0*)fnCall->Env, -1, 0);
+        GASValue_ToStringImpl(val.data, &tmp.ll, (long long)fnCall->Env, -1, 0);
         s = tmp.strObj;
         int cmp = strcmp(s->pStr, "none");
         if (--s->refCount == 0)
@@ -130,22 +130,22 @@ extern "C" char* sub_140d967b0(Struct_140d967b0_a1* styleOut /* src: GUESS (medi
         if (cmp == 0) {
             styleOut->flags &= ~0x10u;
         } else {
-            tmp.d = GASValue_ToNumber(&val, (char*)(Struct_140d192f0*)fnCall->Env);
+            tmp.d = GASValue_ToNumber(&val, (char*)(GASEnvironment*)fnCall->Env);
             if ((tmp.u & 0x7FF0000000000000ULL) != 0x7FF0000000000000ULL) {
-                uint32_t col = GASValue_ToUInt32(val.data, (char*)(Struct_140d192f0*)fnCall->Env);
+                uint32_t col = GASValue_ToUInt32(val.data, (char*)(GASEnvironment*)fnCall->Env);
                 styleOut->flags |= 0x10u;
                 styleOut->textColor = col | 0xFF000000u;
             }
         }
     }
 
-    env = (Struct_140d192f0*)fnCall->Env;
-    pool = ((Struct_140d967b0_unkF0*)env->stringContext)->stringManager;
+    env = fnCall->Env;
+    pool = ((Struct_140d967b0_unkF0*)env->StringContext_pContext)->stringManager;
     tmp.strObj = (Obj*)GASStringManager_CreateConstStringNode(pool, "backgroundColor", 15u, 0);
     ++tmp.strObj->refCount;
     hasProp = (*(GetMemberFn*)(obj->objectInterface)->unk20)(
         (char*)&obj->objectInterface,
-        (char*)(Struct_140d192f0*)fnCall->Env,
+        (char*)(GASEnvironment*)fnCall->Env,
         &tmp,
         val.data);
     s = tmp.strObj;
@@ -153,7 +153,7 @@ extern "C" char* sub_140d967b0(Struct_140d967b0_a1* styleOut /* src: GUESS (medi
         GASStringNode_ReleaseNode(s);
 
     if (hasProp) {
-        GASValue_ToStringImpl(val.data, &tmp.ll, (long long)(Struct_140d192f0*)fnCall->Env, -1, 0);
+        GASValue_ToStringImpl(val.data, &tmp.ll, (long long)fnCall->Env, -1, 0);
         s = tmp.strObj;
         int cmp = strcmp(s->pStr, "none");
         if (--s->refCount == 0)
@@ -161,22 +161,22 @@ extern "C" char* sub_140d967b0(Struct_140d967b0_a1* styleOut /* src: GUESS (medi
         if (cmp == 0) {
             styleOut->flags &= ~0x08u;
         } else {
-            tmp.d = GASValue_ToNumber(&val, (char*)(Struct_140d192f0*)fnCall->Env);
+            tmp.d = GASValue_ToNumber(&val, (char*)(GASEnvironment*)fnCall->Env);
             if ((tmp.u & 0x7FF0000000000000ULL) != 0x7FF0000000000000ULL) {
-                uint32_t col = GASValue_ToUInt32(val.data, (char*)(Struct_140d192f0*)fnCall->Env);
+                uint32_t col = GASValue_ToUInt32(val.data, (char*)(GASEnvironment*)fnCall->Env);
                 styleOut->flags |= 0x08u;
                 styleOut->backgroundColor = col | 0xFF000000u;
             }
         }
     }
 
-    env = (Struct_140d192f0*)fnCall->Env;
-    pool = ((Struct_140d967b0_unkF0*)env->stringContext)->stringManager;
+    env = fnCall->Env;
+    pool = ((Struct_140d967b0_unkF0*)env->StringContext_pContext)->stringManager;
     tmp.strObj = (Obj*)GASStringManager_CreateConstStringNode(pool, "underlineColor", 14u, 0);
     ++tmp.strObj->refCount;
     hasProp = (*(GetMemberFn*)(obj->objectInterface)->unk20)(
         (char*)&obj->objectInterface,
-        (char*)(Struct_140d192f0*)fnCall->Env,
+        (char*)(GASEnvironment*)fnCall->Env,
         &tmp,
         val.data);
     s = tmp.strObj;
@@ -184,7 +184,7 @@ extern "C" char* sub_140d967b0(Struct_140d967b0_a1* styleOut /* src: GUESS (medi
         GASStringNode_ReleaseNode(s);
 
     if (hasProp) {
-        GASValue_ToStringImpl(val.data, &tmp.ll, (long long)(Struct_140d192f0*)fnCall->Env, -1, 0);
+        GASValue_ToStringImpl(val.data, &tmp.ll, (long long)fnCall->Env, -1, 0);
         s = tmp.strObj;
         int cmp = strcmp(s->pStr, "none");
         if (--s->refCount == 0)
@@ -192,22 +192,22 @@ extern "C" char* sub_140d967b0(Struct_140d967b0_a1* styleOut /* src: GUESS (medi
         if (cmp == 0) {
             styleOut->flags &= ~0x20u;
         } else {
-            tmp.d = GASValue_ToNumber(&val, (char*)(Struct_140d192f0*)fnCall->Env);
+            tmp.d = GASValue_ToNumber(&val, (char*)(GASEnvironment*)fnCall->Env);
             if ((tmp.u & 0x7FF0000000000000ULL) != 0x7FF0000000000000ULL) {
-                uint32_t col = GASValue_ToUInt32(val.data, (char*)(Struct_140d192f0*)fnCall->Env);
+                uint32_t col = GASValue_ToUInt32(val.data, (char*)(GASEnvironment*)fnCall->Env);
                 styleOut->flags |= 0x20u;
                 styleOut->underlineColor = col | 0xFF000000u;
             }
         }
     }
 
-    env = (Struct_140d192f0*)fnCall->Env;
-    pool = ((Struct_140d967b0_unkF0*)env->stringContext)->stringManager;
+    env = fnCall->Env;
+    pool = ((Struct_140d967b0_unkF0*)env->StringContext_pContext)->stringManager;
     tmp.strObj = (Obj*)GASStringManager_CreateConstStringNode(pool, "underlineStyle", 14u, 0);
     ++tmp.strObj->refCount;
     hasProp = (*(GetMemberFn*)(obj->objectInterface)->unk20)(
         (char*)&obj->objectInterface,
-        (char*)(Struct_140d192f0*)fnCall->Env,
+        (char*)(GASEnvironment*)fnCall->Env,
         &tmp,
         val.data);
     s = tmp.strObj;
@@ -215,7 +215,7 @@ extern "C" char* sub_140d967b0(Struct_140d967b0_a1* styleOut /* src: GUESS (medi
         GASStringNode_ReleaseNode(s);
 
     if (hasProp) {
-        GASValue_ToStringImpl(val.data, &tmp.ll, (long long)(Struct_140d192f0*)fnCall->Env, -1, 0);
+        GASValue_ToStringImpl(val.data, &tmp.ll, (long long)fnCall->Env, -1, 0);
         Obj* styleObj = tmp.strObj;
         const char* cstr = styleObj->pStr;
         uint8_t flags;

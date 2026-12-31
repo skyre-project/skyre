@@ -330,8 +330,6 @@ struct Struct_140336600_container {
 }
 // Opaque_140336600_ctx: an object the code only passes on; src: SHAPE (class not known)
 struct Opaque_140336600_ctx;
-// Opaque_140336600_equipList: an object the code only passes on; src: SHAPE (class not known)
-struct Opaque_140336600_equipList;
 struct LNode;
 extern "C" unsigned long long TESObjectREFR_GetInventoryChanges(char* a);  // 14022b2c0
 extern "C" BaseExtraList* InventoryChanges_WearingObject(LNode** list, TESBoundObject* key, unsigned char flagA, unsigned char flagB);  // 140234260
@@ -874,7 +872,7 @@ char Script::GetInFactionConditionFunction(TESForm* self_1403339f0, TESFaction* 
     if (factionForm && factionForm->formType == 0xb)
         candidate = factionForm;
     // Cache hit: same owner and candidate as last call, reuse stored result.
-    if (((void*)self) == g_pCharacter && candidate == (TESFaction*)g_pTESFaction) {
+    if ((self) == g_pCharacter && candidate == g_pTESFaction) {
         result = g_Script_GetInFaction_Condition_float;
         *outResult = result;
     } else {
@@ -990,7 +988,7 @@ char Script::GetWeaponAnimTypeConditionFunction(TESForm* self_140334ff0, void* p
             AIProcess* process = actor->currentProcess;
             if (process) {
                 InventoryEntryData* weaponHandle = process->GetCurrentWeapon(0);  // src: GUESS (medium)
-                TESBoundObject* weapon = (TESBoundObject*)(weaponHandle ? (char*)weaponHandle->object : 0);  // src: GUESS (medium)
+                TESBoundObject* weapon = (weaponHandle ? weaponHandle->object : 0);  // src: GUESS (medium)
                 if (weapon && (char)weapon->formType == 0x29) {
                     value = *(signed char*)&((TESObjectWEAP*)weapon)->weaponData.animationType;
                     *outValue = value;
@@ -1324,7 +1322,7 @@ char Script::GetEquippedConditionFunction(TESForm* self_140336600, TESForm* cont
             target = self;
         if (target) {
             if (container) {
-                Opaque_140336600_equipList* equipList = (Opaque_140336600_equipList*)TESObjectREFR_GetInventoryChanges((char*)target);  // src: GUESS (medium)
+                InventoryChanges* equipList = (InventoryChanges*)TESObjectREFR_GetInventoryChanges((char*)target);  // src: GUESS (medium)
                 if (equipList) {
                     if (container->formType == 0x5b) {
                         unsigned int count = ((Struct_140336600_container*)container)->formCount;  // src: GUESS (medium)

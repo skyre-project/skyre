@@ -2,6 +2,7 @@
 // Layout: types/TESObjectCELL.h
 // Part 3: methods whose helper headers / declarations cannot share a translation unit with TESObjectCELL.cpp.
 #include "types/BGSSaveLoadGame.h"
+#include "types/TESRegionObjectList.h"
 #include "types/NiNode.h"
 #include "types/LOADED_CELL_DATA.h"
 #include "types/Struct_1401ace20.h"
@@ -248,7 +249,7 @@ __forceinline void unlockRecursive(volatile long* lk) {
 __forceinline void dropRef(char* o) {
     if (o) {
         char* sub = o + 0x20;
-        if (((_InterlockedExchangeAdd((volatile long*)&((NiRefObject*)sub)->_refCount, -1) - 1) & 0x3ff) == 0)
+        if (((_InterlockedExchangeAdd(&((NiRefObject*)sub)->_refCount, -1) - 1) & 0x3ff) == 0)
             ((NiRefObject*)sub)->DeleteThis();
     }
 }
@@ -291,7 +292,7 @@ struct ScopeGuard {
     ~ScopeGuard() { dtor_140205810(this); }
 };
 __forceinline void ReleaseObj(TESObjectREFR* p) {  // refcount at +0x28, low-10-bit zero -> vfunc 1
-    if (((_InterlockedExchangeAdd((volatile long*)&p->_refCount, -1) - 1) & 0x3ff) == 0)
+    if (((_InterlockedExchangeAdd(&p->_refCount, -1) - 1) & 0x3ff) == 0)
         ((NiRefObject*)(&static_cast<BSHandleRefObject&>(*p)))->DeleteThis();
 }
 struct Arr {  // temp array of ref-counted children
@@ -603,16 +604,6 @@ struct Entry_1402db4f0 {
 };
 }
 namespace {
-// Struct_1402c4690_v9: a record only this function uses, as far as it is known; src: SHAPE (class not known)
-struct Struct_1402c4690_v9 {
-    unsigned char _pad_0[0x8];
-    unsigned char _listHead[0x8];  // 08  src: SHAPE (embedded object: address only); name src: GUESS (low) (field of TESRegionList)
-};
-static_assert(sizeof(Struct_1402c4690_v9) == 0x10, "Struct_1402c4690_v9 layout");
-}
-// Opaque_1402c4690_v23: an object the code only passes on; src: SHAPE (class not known)
-struct Opaque_1402c4690_v23;
-namespace {
 // Struct_1402c4690_p: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_1402c4690_p {
     unsigned char _pad_0[0x14];
@@ -741,7 +732,7 @@ void TESObjectCELL::ClearReference3D() {
     entryStop = bucket ? (long long*)&((Struct_TESObjectCELL_references_entries_el*)bucket)[(*(clib::BSTScatterTable*)&this->navMeshes).good] : 0;
     while (entry != entryStop) {
         TESObjectREFR* entryObj = (TESObjectREFR*)*entry;  // src: GUESS (medium) ref-counted entry object
-        if (entryObj) _InterlockedIncrement((volatile long*)&entryObj->_refCount);
+        if (entryObj) _InterlockedIncrement(&entryObj->_refCount);
         TESObjectREFR* ref = entryObj;  // src: GUESS (medium) owned reference for this iteration [retyped ref -> TESObjectREFR: GUESS (confidence: medium), read off the code]
         RefGuard g((void**)&ref);
         if (entryObj && (long long)entryObj != TESObjectREFR_pPlayerRefr)
@@ -762,7 +753,7 @@ void TESObjectCELL::ClearReference3D() {
             NiRefObject* owner = (NiRefObject*)(templ->cell3D);  // src: GUESS (medium) back-reference being dropped
             if (owner) {
                 templ->cell3D = 0;
-                if (_InterlockedExchangeAdd((volatile long*)&owner->_refCount, -1) == 1)
+                if (_InterlockedExchangeAdd(&owner->_refCount, -1) == 1)
                     owner->DeleteThis();
             }
         }
@@ -787,7 +778,7 @@ void TESObjectCELL::ClearReference3D() {
     entryStop2 = bucket2 ? (long long*)&((Struct_TESObjectCELL_references_entries_el*)bucket2)[(*(clib::BSTScatterTable*)&this->navMeshes).good] : 0;
     while (entry2 != entryStop2) {
         TESObjectREFR* entryObj2 = (TESObjectREFR*)(*entry2);  // src: GUESS (medium) ref-counted entry object
-        if (entryObj2) _InterlockedIncrement((volatile long*)&entryObj2->_refCount);
+        if (entryObj2) _InterlockedIncrement(&entryObj2->_refCount);
         void* ref = entryObj2;  // src: GUESS (medium) owned reference for this iteration
         RefGuard g(&ref);
         if (entryObj2 && (long long)entryObj2 != TESObjectREFR_pPlayerRefr) {
@@ -861,7 +852,7 @@ unsigned TESObjectCELL::AttachModels(char flag /* src: GUESS (medium) */) {
             do {
                 char* entry = *(char**)cursor;  // src: GUESS (medium) (ref-counted entry)
                 if (entry)
-                    _InterlockedIncrement((volatile long*)&((TESObjectREFR*)entry)->_refCount);
+                    _InterlockedIncrement(&((TESObjectREFR*)entry)->_refCount);
                 BSFadeNode* record = (BSFadeNode*)sub_1402db5e0((char*)this, entry, 0);  // src: GUESS (medium) (per-entry state)
                 if (record) {
                     *(unsigned int*)&record->currentFade = 0;
@@ -884,7 +875,7 @@ unsigned TESObjectCELL::AttachModels(char flag /* src: GUESS (medium) */) {
         else
             pass = 1;
         do {
-            void* passCtx[3] = {&pass, &probe, ((char*)this)};  // src: GUESS (medium) (context for sub_1402d1fe0)
+            void* passCtx[3] = {&pass, &probe, (this)};  // src: GUESS (medium) (context for sub_1402d1fe0)
             char* tableBase = (char*)this->references.entries;  // src: GUESS (medium) (entry table)
             Struct_1402c1f60_cursor* cursor = 0;  // src: GUESS (medium) (current table entry)
             char* tableEnd = 0;  // src: GUESS (medium) (one past last entry)
@@ -908,7 +899,7 @@ unsigned TESObjectCELL::AttachModels(char flag /* src: GUESS (medium) */) {
                         break;
                     char* entry = *(char**)cursor;  // src: GUESS (medium) (ref-counted entry)
                     if (entry)
-                        _InterlockedIncrement((volatile long*)&((TESObjectREFR*)entry)->_refCount);
+                        _InterlockedIncrement(&((TESObjectREFR*)entry)->_refCount);
                     long long heldRef = (long long)entry;  // src: GUESS (low) (entry handed to callee)
                     status = TESObjectCELL_AttachReferenceModelInPass((int**)passCtx, &heldRef);
                     unsigned char found = 0;
@@ -953,7 +944,7 @@ unsigned TESObjectCELL::UnLoadAllTempData() {
     {
         ScopeGuard sg;  // src: GUESS (low)
         Arr arr;  // src: GUESS (medium)
-        void* functor[2] = {&arr, ((char*)this)};  // src: GUESS (medium)
+        void* functor[2] = {&arr, (this)};  // src: GUESS (medium)
         sub_1402d00d0(this, functor);
         unsigned i = 0;  // src: GUESS (high)
         while (i < arr.size) {
@@ -1055,7 +1046,7 @@ unsigned char TESObjectCELL::CheckOwnership(TESForm* apOwner /* name src: FO4_PD
     if (apOwner && apActorBase) {
         if ((char)apOwner->formType == 0x2b) {
             // target is a special form type; match self directly or via the player's root
-            if ((char*)apOwner == (char*)apActorBase) {
+            if (apOwner == apActorBase) {
                 result = 1;
             } else if ((char*)apActorBase == (char*)g_pPlayer->data.objectReference) {
                 TESNPC* playerRoot = (TESNPC*)Actor_GetActorBase((char*)g_pPlayer);  // src: GUESS (medium)
@@ -1224,9 +1215,9 @@ void TESObjectCELL::VisitEntries(u64* visitCtx /* src: GUESS (low) */) {
         if (spinLock[1] == 1) {
             spinLock[0] = 0;
             _mm_mfence();
-            _InterlockedCompareExchange((volatile long*)(spinLock + 1), 0, 1);
+            _InterlockedCompareExchange((spinLock + 1), 0, 1);
         } else {
-            _InterlockedDecrement((volatile long*)(spinLock + 1));
+            _InterlockedDecrement((spinLock + 1));
         }
     }
 }
@@ -1265,11 +1256,11 @@ long long TESObjectCELL::CullChildrenOfMultibounds(char enable /* src: GUESS (hi
                                         TESObjectREFR* refr = (TESObjectREFR*)TESObjectREFR_FindReferenceFor3D(leaf);  // src: GUESS (medium)
                                         RefGuard_1402cacc0 guard((char*)refr);  // src: GUESS (medium)
                                         if (refr) {
-                                            _InterlockedIncrement((volatile long*)&refr->_refCount);
+                                            _InterlockedIncrement(&refr->_refCount);
                                             if (mode) {
                                                 if (mode == 4) {
                                                     char* base = (char*)refr->data.objectReference;  // src: GUESS (medium)
-                                                    if (base[0x1A] != 0x1F && (!base || !((TESObject*)base)->IsMarker()) && !ExtraDataList_GetPrimitive(&refr->extraList) && base != (char*)pPlaneMarker) {
+                                                    if (base[0x1A] != 0x1F && (!base || !((TESObject*)base)->IsMarker()) && !ExtraDataList_GetPrimitive(&refr->extraList) && base != pPlaneMarker) {
                                                         NiAVObject* node3D = refr->Get3D2();  // src: GUESS (medium)
                                                         if (enable)
                                                             node3D->flags |= 1u;
@@ -1361,7 +1352,7 @@ void TESObjectCELL::AddSkyActorRef(TESObjectREFR* key) {
     if (this->loadedData != nullptr && key != 0) {
         char keyOut[8];  // src: GUESS (medium) scratch buffer passed as out-param to sub_1402f60c0
         Opaque_1402d9a90_resolved* resolved = (Opaque_1402d9a90_resolved*)key->GetHandle((unsigned*)keyOut);  // src: GUESS (medium) result of key resolution
-        BSTArray_int_PushBackUnique((char*)&this->loadedData->skyActors, resolved);
+        BSTArray_int_PushBackUnique(&this->loadedData->skyActors, resolved);
     }
 }
 
@@ -1369,7 +1360,7 @@ void TESObjectCELL::AddSkyActorRef(TESObjectREFR* key) {
 void TESObjectCELL::RemoveWaterRef(int* key /* src: GUESS (high) */) {
     SKD_FN(1402da010);
     ModuleTlsBlock* tlsBlock = (ModuleTlsBlock*)*(char**)(__readgsqword(0x58) + (unsigned long long)g_tls_index * 8);  // src: GUESS (low)
-    TagScope_1402da010 tagScope((unsigned*)&tlsBlock->memContext);  // src: GUESS (medium)
+    TagScope_1402da010 tagScope(&tlsBlock->memContext);  // src: GUESS (medium)
     Struct_1402da010_subObject* subObject = (Struct_1402da010_subObject*)(*(BGSLightingTemplate**)&this->loadedData);  // src: GUESS (low)
     if (subObject) {
         LNode* idListHead = (LNode*)&subObject->waterRefs;  // src: GUESS (medium)
@@ -1442,7 +1433,7 @@ unsigned TESObjectCELL::ProcessEntries() {
             }
             if (entryObj) {
                 NiRefObject* base = (NiRefObject*)&entryObj->handleRef;  // src: GUESS (medium) refcount block inside the object
-                if (((_InterlockedExchangeAdd((volatile long*)&base->_refCount, -1) - 1) & 0x3FF) == 0) {
+                if (((_InterlockedExchangeAdd(&base->_refCount, -1) - 1) & 0x3FF) == 0) {
                     base->DeleteThis();
                 }
             }
@@ -1499,15 +1490,15 @@ unsigned TESObjectCELL::RefreshAllEntries() {
 // Reconstruct sub_1402c4690 (evaluate polygon/region influence factor across linked entries)
 float TESObjectCELL::GetScaleBasedOnLocation(float* position /* src: GUESS (medium) */, int regionKey /* src: GUESS (medium) */, TESRegionGrassObject* regionGrassObject) {
     SKD_FN(1402c4690);
-    Struct_1402c4690_v9* regionList;
+    TESRegionList* regionList;
     {
         TagScope_1402c4690 tag(0x65);
         if ((*(unsigned char*)&this->cellFlags & 1) != 0) {
             regionList = nullptr;
         } else {
-            regionList = (Struct_1402c4690_v9*)ExtraDataList_GetRegionList(&this->extraList);
+            regionList = (TESRegionList*)ExtraDataList_GetRegionList(&this->extraList);
             if (!regionList) {
-                regionList = (Struct_1402c4690_v9*)(new AllocObj());
+                regionList = (TESRegionList*)(new AllocObj());
                 ExtraDataList_SetRegionList(&this->extraList, (long long)regionList);
             }
         }
@@ -1580,7 +1571,7 @@ float TESObjectCELL::GetScaleBasedOnLocation(float* position /* src: GUESS (medi
                 ((unsigned int (*)(void*))(*(TESRegionGrassObject_vtbl**)regionGrassObject)->GetID)(regionGrassObject) == 0) {
                 void* mgr = g_pTESDataHandler->regionDataManager;
                 void* objectsData = ((TESRegionDataManager*)mgr)->AsRegionDataObjects(regionDataList);
-                Opaque_1402c4690_v23* objectList = (Opaque_1402c4690_v23*)(*(char* (**)(void*))(*(char**)objectsData + 0x50))(objectsData);
+                TESRegionObjectList* objectList = (TESRegionObjectList*)(*(char* (**)(void*))(*(char**)objectsData + 0x50))(objectsData);
                 ok = TESRegionObjectList_IsInListTOL((char*)objectList, regionGrassObject, 1, 0) != 0;
             } else if (((unsigned int (*)(void*))(*(TESRegionData_vtbl**)regionDataList)->GetType)(regionDataList) == 6 &&
                        regionGrassObject &&

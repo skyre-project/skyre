@@ -21,9 +21,6 @@ struct Struct_1416107d0_DAT_14369acb8 {
 static_assert(sizeof(Struct_1416107d0_DAT_14369acb8) == 0xA0, "Struct_1416107d0_DAT_14369acb8 layout");
 }
 
-// Opaque_1416107d0_rcx_unused: an object the code only passes on; src: SHAPE (class not known)
-struct Opaque_1416107d0_rcx_unused;
-
 namespace {
 // Struct_1416107d0_vec: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_1416107d0_vec {
@@ -50,12 +47,12 @@ extern "C" void* std_vector_EmplaceReallocate_2f9c0(void* a, void* b, void* c); 
 extern "C" UI_DialogDownloadCC* sub_1416107d0(float* outPos /* src: GUESS (low) */, unsigned char* outFlags /* src: GUESS (low) */) {
     char* stored;  // src: GUESS (medium)
     UI_DialogDownloadCC* listItem;  // src: GUESS (medium)
-    Opaque_1416107d0_rcx_unused* rcx_unused = nullptr;  // src: GUESS (low) (HARMLESS: sub_14160fea0 only home-spills rcx and overwrites the slot before any read)
+    UI_DialogDownloadCC* rcx_unused = nullptr;  // src: GUESS (low) (HARMLESS: sub_14160fea0 only home-spills rcx and overwrites the slot before any read)
     UI_DialogDownloadCC* dialog = (UI_DialogDownloadCC*)MemoryManager::Instance().Allocate(0xd8, 0, false);  // src: GUESS (medium)
     stored = (char*)dialog;
-    listItem = (UI_DialogDownloadCC*)dialog;
+    listItem = dialog;
     if (dialog) {
-        UI_Dialog_ctor((UI_Dialog*)dialog);
+        UI_Dialog_ctor(dialog);
         (*(void**)dialog) = UI_DialogDownloadCC_vftable;
         (*(long long*)&dialog->textWidget) = 0;
         (*(long long*)&dialog->imageWidget) = 0;
@@ -74,7 +71,7 @@ extern "C" UI_DialogDownloadCC* sub_1416107d0(float* outPos /* src: GUESS (low) 
     listItem = r;
     Struct_1416107d0_vec* vec = (Struct_1416107d0_vec*)(g_MemoryManager_Shutdown_bb9b0_pGlobalMgr + 0x90);  // src: GUESS (medium)
     char* end = ((Struct_1416107d0_DAT_14369acb8*)g_MemoryManager_Shutdown_bb9b0_pGlobalMgr)->dialogsEnd;  // src: GUESS (medium)
-    if ((char*)vec->capacityEnd == end) {
+    if (vec->capacityEnd == end) {
         std_vector_EmplaceReallocate_2f9c0(vec, end, &listItem);
         return (UI_DialogDownloadCC*)g_UI_DialogDownloadCC_pUI_DialogDownloadCC;
     }

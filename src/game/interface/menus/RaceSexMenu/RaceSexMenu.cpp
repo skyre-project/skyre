@@ -566,7 +566,7 @@ struct ResponseArgsScope {
         ((long long (*)(void* a1, long long a2))ReleaseGFxValueArray)(prov.p0, prov.p1);
         void* heap = GMemory_pGlobalHeap;
         ((GMemoryHeap*)heap)->vtbl->Free((GMemoryHeap*)heap, prov.p0);
-        prov.vt = ((char*)vtbl_14196f398);
+        prov.vt = vtbl_14196f398;
     }
 };
 }
@@ -792,10 +792,10 @@ struct CallbackPtr_140969ea0 {
     ConfirmDestructiveChangesCallback* p;
     __forceinline CallbackPtr_140969ea0(ConfirmDestructiveChangesCallback* callback) : p(callback) {
         if (callback)
-            _InterlockedIncrement((volatile long*)&callback->_refCount);
+            _InterlockedIncrement(&callback->_refCount);
     }
     __forceinline ~CallbackPtr_140969ea0() {
-        if (p && _InterlockedExchangeAdd((volatile long*)&p->_refCount, -1) == 1)
+        if (p && _InterlockedExchangeAdd(&p->_refCount, -1) == 1)
             ((PolymorphicObject*)p)->DeletingDtor(1);
     }
 };
@@ -1198,17 +1198,6 @@ struct Struct_140969c10_entryBase_el {
 };
 }
 namespace {
-// Struct_140969c10_menu: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
-struct Struct_140969c10_menu {
-    unsigned char _pad_0[0x188];
-    unsigned int entryIndex;  // 188  src: GUESS (low)
-    unsigned char _pad_18C[0xC];
-    unsigned int tableIndex;  // 198  src: GUESS (low)
-    unsigned char _pad_19C[0x4];
-};
-static_assert(sizeof(Struct_140969c10_menu) == 0x1A0, "Struct_140969c10_menu layout");
-}
-namespace {
 // Struct_140969c10_req: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
 struct Struct_140969c10_req {
     unsigned char _pad_0[0x10];
@@ -1275,16 +1264,6 @@ struct Struct_14096a120_sliderGroups_el {
     char* sliders;                        // 08  src: GUESS (medium)
     unsigned char _pad_10[0x18];        // 10
 };
-}
-namespace {
-// Struct_14096a120_owner: the part of an object this function uses; src: SHAPE (a view, class not known)
-struct Struct_14096a120_owner {
-    unsigned char _pad_0[0x188];
-    unsigned int innerIndex;  // 188  src: GUESS (low)
-    unsigned char _pad_18C[0xC];
-    unsigned int outerIndex;  // 198  src: GUESS (low)
-};
-static_assert(sizeof(Struct_14096a120_owner) == 0x19C, "Struct_14096a120_owner layout");
 }
 namespace {
 // Struct_14096a120_eventArgs: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
@@ -1596,7 +1575,7 @@ __int64 RaceSexMenu::ProcessMessage(UIMessage* msg /* src: GUESS (high) */) {
             return res;
         }
 
-        if (evStr != ((void*)g_pUserEvents->accept.data) && evStr != cancelStr)
+        if (evStr != (g_pUserEvents->accept.data) && evStr != cancelStr)
             return res;
 
         const char* name1 = (const char*)g_pPlayer->GetDisplayFullName();
@@ -1837,7 +1816,7 @@ void RaceSexMenu::AdvanceMovie(double interval /* src: GUESS (medium) */, unsign
 
         ThumbstickEventLocal evt;
         MenuEventHandler* sink = &static_cast<MenuEventHandler&>(*this);
-        sink->ProcessThumbstick((ButtonEvent*)&evt);
+        sink->ProcessThumbstick(&evt);
 
         BSFaceGenManager_ClearModelCache(BSFaceGenManager_pInstance);
 
@@ -1861,26 +1840,26 @@ void RaceSexMenu::AdvanceMovie(double interval /* src: GUESS (medium) */, unsign
 void RaceSexMenu::Accept(FxDelegateHandler__CallbackProcessor* processor__p) {
     SKD_FN(140968c50);
     CallbackProcessor* processor /* src: GUESS (high) */ = (CallbackProcessor*)processor__p;
-    (void)((void*)this);
-    processor->vtbl->Process(processor, GStr(str_PlaySound), (void*)PlayMenuAcceptSound);
-    processor->vtbl->Process(processor, GStr(str_ZoomPC), (void*)RaceSexMenu_ZoomPC);
-    processor->vtbl->Process(processor, GStr(str_ShowVirtualKeyboard), (void*)RaceSexMenu_ShowVirtualKeyboard);
-    processor->vtbl->Process(processor, GStr(str_ChangeName), (void*)RaceSexMenu_ChangeName_69430);
-    processor->vtbl->Process(processor, GStr(str_ChangeRace), (void*)RaceSexMenu_ChangeRace);
-    processor->vtbl->Process(processor, GStr(str_ChangeSex), (void*)RaceSexMenu_ChangeSex);
-    processor->vtbl->Process(processor, GStr(str_ChangeWeight), (void*)RaceSexMenu_ChangeWeight);
-    processor->vtbl->Process(processor, GStr(str_ChangeFaceDetails), (void*)RaceSexMenu_ChangeFaceDetails);
-    processor->vtbl->Process(processor, GStr(str_ChangeMorph), (void*)RaceSexMenu_ChangeMorph);
-    processor->vtbl->Process(processor, GStr(str_ChangeDoubleMorph), (void*)RaceSexMenu_ChangeDoubleMorph);
-    processor->vtbl->Process(processor, GStr(str_ChangePreset), (void*)RaceSexMenu_ChangePreset_69d80);
-    processor->vtbl->Process(processor, GStr(str_ChangeHeadPreset), (void*)RaceSexMenu_ChangeHeadPreset_69ea0);
-    processor->vtbl->Process(processor, GStr(str_ChangeHeadPart), (void*)RaceSexMenu_ChangeHeadPart);
-    processor->vtbl->Process(processor, GStr(str_ChangeHairColorPreset), (void*)RaceSexMenu_ChangeHairColorPreset);
-    processor->vtbl->Process(processor, GStr(str_ChangeTintingMask), (void*)RaceSexMenu_ChangeTintingMask);
-    processor->vtbl->Process(processor, GStr(str_ChangeMask), (void*)RaceSexMenu_ChangeMask);
-    processor->vtbl->Process(processor, GStr(str_ChangeMaskColor), (void*)RaceSexMenu_ChangeMaskColor);
-    processor->vtbl->Process(processor, GStr(str_SetAllowTextInput), (void*)RaceSexMenu_AcceptCallback);
-    processor->vtbl->Process(processor, GStr(str_ConfirmDone), (void*)RaceSexMenu_ConfirmDone);
+    (void)(this);
+    processor->vtbl->Process(processor, GStr(str_PlaySound), PlayMenuAcceptSound);
+    processor->vtbl->Process(processor, GStr(str_ZoomPC), RaceSexMenu_ZoomPC);
+    processor->vtbl->Process(processor, GStr(str_ShowVirtualKeyboard), RaceSexMenu_ShowVirtualKeyboard);
+    processor->vtbl->Process(processor, GStr(str_ChangeName), RaceSexMenu_ChangeName_69430);
+    processor->vtbl->Process(processor, GStr(str_ChangeRace), RaceSexMenu_ChangeRace);
+    processor->vtbl->Process(processor, GStr(str_ChangeSex), RaceSexMenu_ChangeSex);
+    processor->vtbl->Process(processor, GStr(str_ChangeWeight), RaceSexMenu_ChangeWeight);
+    processor->vtbl->Process(processor, GStr(str_ChangeFaceDetails), RaceSexMenu_ChangeFaceDetails);
+    processor->vtbl->Process(processor, GStr(str_ChangeMorph), RaceSexMenu_ChangeMorph);
+    processor->vtbl->Process(processor, GStr(str_ChangeDoubleMorph), RaceSexMenu_ChangeDoubleMorph);
+    processor->vtbl->Process(processor, GStr(str_ChangePreset), RaceSexMenu_ChangePreset_69d80);
+    processor->vtbl->Process(processor, GStr(str_ChangeHeadPreset), RaceSexMenu_ChangeHeadPreset_69ea0);
+    processor->vtbl->Process(processor, GStr(str_ChangeHeadPart), RaceSexMenu_ChangeHeadPart);
+    processor->vtbl->Process(processor, GStr(str_ChangeHairColorPreset), RaceSexMenu_ChangeHairColorPreset);
+    processor->vtbl->Process(processor, GStr(str_ChangeTintingMask), RaceSexMenu_ChangeTintingMask);
+    processor->vtbl->Process(processor, GStr(str_ChangeMask), RaceSexMenu_ChangeMask);
+    processor->vtbl->Process(processor, GStr(str_ChangeMaskColor), RaceSexMenu_ChangeMaskColor);
+    processor->vtbl->Process(processor, GStr(str_SetAllowTextInput), RaceSexMenu_AcceptCallback);
+    processor->vtbl->Process(processor, GStr(str_ConfirmDone), RaceSexMenu_ConfirmDone);
 }
 
 // sub_14096b0d0  name: RaceSexMenu::CanProcess  // src: GUESS (confidence: high) (by vtable slot: slot 0x1 of MenuEventHandler; 15 of 15 other functions with a known name in this slot have it)
@@ -2387,14 +2366,14 @@ void RaceSexMenu::ResetPlayer3D() {
     RefGuard g;
     g.p = 0;
     // Lookup on the global object returns the object used for the +0x50 call.
-    TESForm* lookupObj = (TESForm*)((TESActorBase * (*)(Actor * a)) Actor_GetActorBase)(g_pPlayer);  // src: GUESS (low) (result of lookup on global object)
+    TESForm* lookupObj = ((TESActorBase * (*)(Actor * a)) Actor_GetActorBase)(g_pPlayer);  // src: GUESS (low) (result of lookup on global object)
     lookupObj->AddChange(0x800);
     PlayerCharacter* menuObj = g_pPlayer;  // src: GUESS (medium) (same global object used above)
     menuObj->DoReset3D(true);
     IAnimationGraphManagerHolder* subObj = &static_cast<IAnimationGraphManagerHolder&>(*menuObj);  // src: GUESS (low) (sub-object at +0x38)
     // Out-param is filled through a locked ref-released interface call.
     if (subObj->GetAnimationGraphManagerImpl(&g.p))
-        BSAnimationGraphManager_ForEachAnimationGraph_723f0(g.p, (void*)sub_140972150);
+        BSAnimationGraphManager_ForEachAnimationGraph_723f0(g.p, sub_140972150);
 }
 
 // sub_14096be70  name: RaceSexMenu::OnTintingDataChanged  // src: LE_MAP (?OnTintingDataChanged@RaceSexMenu@@IAEXXZ, matched within its source file (tools: small pool), confidence: medium: score 10.3, gap 3.3)
@@ -2439,7 +2418,7 @@ long long RaceSexMenu::OnTintingDataChanged() {
             if (baseRec) {
                 BSShaderProperty* tintSrc = baseRec->shaderProperty;  // src: GUESS (low)
                 if (tintSrc) {
-                    if ((void*)tintSrc->GetRTTI() == (void*)BSLightingShaderProperty_ms_RTTI) {
+                    if (tintSrc->GetRTTI() == BSLightingShaderProperty_ms_RTTI) {
                         Struct_14096be70_faceRec* faceRec = (Struct_14096be70_faceRec*)*(char**)((char*)((Struct_14096be70_match_2*)match)->unk78 - 0x78 + 0x78);  // src: GUESS (low)
                         faceRec = (Struct_14096be70_faceRec*)tintSrc->material;
                         Struct_14043c530* tintSlot = (Struct_14043c530*)GetActiveTintingTextureArray(&g_pPlayer->tintMasks);  // src: GUESS (medium)
@@ -2447,12 +2426,12 @@ long long RaceSexMenu::OnTintingDataChanged() {
                             char* texName;  // src: GUESS (medium) BSFixedString built from literal (its own slot in retail, rsp+0x70)
                             NiSourceTexture* sourceTex = NiSourceTexture_Create_f3b40(BSFixedString_ctor_b0f90(&texName, str_PlayerFaceTint));  // src: GUESS (high) NiSourceTexture::Create
                             NiRefObject* oldTex = (NiRefObject*)faceRec->tintTexture;  // src: GUESS (medium)
-                            if ((volatile long*)oldTex != (volatile long*)sourceTex) {
+                            if (oldTex != sourceTex) {
                                 if (sourceTex)
-                                    _InterlockedIncrement((volatile long*)&sourceTex->_refCount);
+                                    _InterlockedIncrement(&sourceTex->_refCount);
                                 faceRec->tintTexture = sourceTex;
                                 // drop the reference on the previous texture, freeing it at zero
-                                if (oldTex && _InterlockedExchangeAdd((volatile long*)&oldTex->_refCount, -1) == 1)
+                                if (oldTex && _InterlockedExchangeAdd(&oldTex->_refCount, -1) == 1)
                                     oldTex->DeleteThis();
                             }
                             BSFixedString_Release((clib::BSFixedString*)&texName);
@@ -2476,7 +2455,7 @@ long long RaceSexMenu::OnTintingDataChanged() {
 // sub_1409713a0: resolves preset index and option/weight index for a character customization entry
 void RaceSexMenu::FindTintIndex(TESNPC* targetNpc /* src: GUESS (medium) */, unsigned int tintType /* src: GUESS (medium) */, float* outPresetIndex /* src: GUESS (medium) */, float* outWeightIndex /* src: GUESS (medium) */) {
     SKD_FN(1409713a0);
-    void* menuSelf = (void*)this;
+    void* menuSelf = this;
     (void)menuSelf;
     *outPresetIndex = -1.0f;
     bool found = false;
@@ -2691,17 +2670,17 @@ __int64 RaceSexMenu::ChangeMorph() {
 long long RaceSexMenu::ChangeDoubleMorph() {
     SKD_FN(140969c10);
     FxDelegateArgs* self /* src: GUESS (medium) */ = (FxDelegateArgs*)this;
-    Struct_140969c10_menu* menu = (Struct_140969c10_menu*)*(char**)&self->_handler;  // src: GUESS (low)
+    RaceSexMenu* menu = (RaceSexMenu*)*(char**)&self->_handler;  // src: GUESS (low)
     long long entryBase;  // src: GUESS (low)
     if (menu && self->_numArgs == 2) {
-        unsigned tableIdx = menu->tableIndex;  // src: GUESS (low)
-        unsigned entryIdx = menu->entryIndex;  // src: GUESS (low)
+        unsigned tableIdx = menu->sex;  // src: GUESS (low)
+        unsigned entryIdx = menu->raceIndex;  // src: GUESS (low)
         Struct_140969c10_req* req = (Struct_140969c10_req*)*(char**)&self->_args;  // src: GUESS (low)
         unsigned idx = (unsigned)(long long)req->index;  // src: GUESS (medium)
         if (idx < *(unsigned*)&ARRAY_ELEMENT(Struct_140969c10_unk00_el, (*(char**)&ARRAY_ELEMENT(Struct_140969c10_menu_a_e140, ((RaceSexMenu*)menu)->racesBySex, tableIdx)->sliderGroups), entryIdx)->optionCount) {
-            RaceSexMenu_SetOptionSliderValue((RaceSexMenu*)menu, req->sliderValue, idx);
-            tableIdx = menu->tableIndex;
-            entryIdx = menu->entryIndex;
+            RaceSexMenu_SetOptionSliderValue(menu, req->sliderValue, idx);
+            tableIdx = menu->sex;
+            entryIdx = menu->raceIndex;
         }
         entryBase = *(long long*)&ARRAY_ELEMENT(Struct_140969c10_menu_a_e140, ((RaceSexMenu*)menu)->racesBySex, tableIdx)->sliderGroups;
         ARRAY_ELEMENT(Struct_140969c10_entryBase_el, entryBase, entryIdx)->isDirty = 1;
@@ -2737,20 +2716,20 @@ void RaceSexMenu::ChangeHeadPart() {
 void RaceSexMenu::ChangeHairColorPreset() {
     SKD_FN(14096a120);
     FxDelegateArgs* self /* src: GUESS (medium) */ = (FxDelegateArgs*)this;
-    Struct_14096a120_owner* owner = (Struct_14096a120_owner*)*(char**)&self->_handler;  // src: GUESS (low)
+    RaceSexMenu* owner = (RaceSexMenu*)*(char**)&self->_handler;  // src: GUESS (low)
     if (owner && self->_numArgs == 2) {
         Struct_14096a120_eventArgs* eventArgs = (Struct_14096a120_eventArgs*)*(char**)&self->_args;  // src: GUESS (medium)
-        uint32_t outerIdx = owner->outerIndex;  // src: GUESS (low)
-        uint32_t innerIdx = owner->innerIndex;  // src: GUESS (low)
+        uint32_t outerIdx = owner->sex;  // src: GUESS (low)
+        uint32_t innerIdx = owner->raceIndex;  // src: GUESS (low)
         uint32_t subIndex = (uint32_t)(int64_t)eventArgs->subIndex;  // src: GUESS (low)
         uint32_t index = (uint32_t)(int64_t)eventArgs->index;  // src: GUESS (low)
         char* sliderGroups = *(char**)&((Struct_14096a120_owner_a*)owner)->racesBySex[outerIdx].unk00;  // src: GUESS (low)
         char* entry = ((Struct_14096a120_sliderGroups_el*)sliderGroups)[innerIdx].sliders;  // src: GUESS (low)
         // Only invoke the update when the stored float differs from the incoming value
         if ((float)(uint64_t)index != ((Struct_14096a120_entry_el*)entry)[subIndex].sliderValue) {
-            sub_14096ca90((RaceSexMenu*)owner, index, subIndex);
-            outerIdx = owner->outerIndex;
-            innerIdx = owner->innerIndex;
+            sub_14096ca90(owner, index, subIndex);
+            outerIdx = owner->sex;
+            innerIdx = owner->raceIndex;
         }
         char* sliderGroupsRefresh = *(char**)&((Struct_14096a120_owner_a*)owner)->racesBySex[outerIdx].unk00;  // src: GUESS (low)
         // Mark the entry dirty so the menu redraws it

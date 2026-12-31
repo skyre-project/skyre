@@ -2,7 +2,7 @@
 // Layout: types/IAnimationGraphManagerHolder.h
 // Part 2: methods whose helper headers / declarations cannot share a translation unit with IAnimationGraphManagerHolder.cpp.
 #include "polymorphic_object.h"
-#include "types/Struct_1405561a0.h"
+#include "types/RagdollSystemUtils__SetRagdollGraphSyncFunctor.h"
 #include "types/IAnimationGraphManagerHolder.h"
 #include <windows.h>
 #include <intrin.h>
@@ -209,11 +209,11 @@ void IAnimationGraphManagerHolder::HasRagdoll(void* arg) {
         char* p;
     } holder;  // src: GUESS (medium)
     holder.p = 0;
-    char acquired = this->GetAnimationGraphManagerImpl((void*)&holder.p);  // src: GUESS (medium)
+    char acquired = this->GetAnimationGraphManagerImpl(&holder.p);  // src: GUESS (medium)
     if (acquired) {
         Struct_1406b7c40_container* container = (Struct_1406b7c40_container*)holder.p;  // src: GUESS (medium)
         TagScope tag(0x3a);
-        LockGuard g((char*)&container->updateLock);
+        LockGuard g(&container->updateLock);
         unsigned idx = 0;  // src: GUESS (medium)
         int callResult = 1;  // src: GUESS (medium)
         if (idx < container->graphCount) {
@@ -221,7 +221,7 @@ void IAnimationGraphManagerHolder::HasRagdoll(void* arg) {
                 if (callResult != 1) break;
                 char* base = (char*)&container->graphs;
                 if (container->graphCapacity >= 0) base = (char* volatile)container->graphs;
-                callResult = RagdollSystemUtils_HasRagdollFunctor_call(arg, (char*)&((Struct_1406b7c40_a1_el*)base)[(unsigned long long)idx]);
+                callResult = RagdollSystemUtils_HasRagdollFunctor_call(arg, &((Struct_1406b7c40_a1_el*)base)[(unsigned long long)idx]);
                 idx = idx + 1;
             } while (idx < container->graphCount);
         }
@@ -283,17 +283,17 @@ __int64 IAnimationGraphManagerHolder::VisitChildRefs(void* ctx /* src: GUESS (lo
 // sub_1406b8080 -- fetch a ref-counted container via self->vfn[0x10](&holder); if ok, under alloc-tag 0x3a and a scoped
 // recursive lock (obj+0xa0) call sub_1405561a0(arg, &elem[i]) over the container's elements (obj+0x48 inline / ptr if +0x40>=0,
 // count at +0x50) while each call returns 1; then release the holder (xadd -1 -> vfn[0](p,1)).
-void IAnimationGraphManagerHolder::ForEachContainerElement(Struct_1405561a0* callbackArg /* src: GUESS (low) */) {
+void IAnimationGraphManagerHolder::ForEachContainerElement(RagdollSystemUtils__SetRagdollGraphSyncFunctor* callbackArg /* src: GUESS (low) */) {
     SKD_FN(1406b8080);
     struct {
         char* ptr;
     } holder;  // src: GUESS (medium)
     holder.ptr = 0;
-    char acquired = this->GetAnimationGraphManagerImpl((void*)&holder.ptr);  // src: GUESS (medium)
+    char acquired = this->GetAnimationGraphManagerImpl(&holder.ptr);  // src: GUESS (medium)
     if (acquired) {
         Struct_1406b7c40_container* container = (Struct_1406b7c40_container*)holder.ptr;  // src: GUESS (medium)
         TagScope tag(0x3a);
-        LockGuard lock((char*)&container->updateLock);  // src: GUESS (medium)
+        LockGuard lock(&container->updateLock);  // src: GUESS (medium)
         unsigned idx = 0;  // src: GUESS (medium)
         int status = 1;  // src: GUESS (low)
         if (idx < container->graphCount) {
@@ -324,11 +324,11 @@ void IAnimationGraphManagerHolder::InitRagdoll(void* context /* src: GUESS (low)
         char* p;
     } holder;  // src: GUESS (medium) out-param of vfn[0x10]
     holder.p = 0;
-    char hasRef = this->GetAnimationGraphManagerImpl((void*)&holder.p);  // src: GUESS (medium)
+    char hasRef = this->GetAnimationGraphManagerImpl(&holder.p);  // src: GUESS (medium)
     if (hasRef) {
         Struct_1406b8190_container* container = (Struct_1406b8190_container*)holder.p;  // src: GUESS (medium)
         TagScope scope(0x3a);  // src: GUESS (medium) alloc tag
-        LockGuard lock((char*)&container->updateLock);  // src: GUESS (medium) recursive lock
+        LockGuard lock(&container->updateLock);  // src: GUESS (medium) recursive lock
         unsigned index = 0;  // src: GUESS (high)
         int result = 1;  // src: GUESS (high) callback status
         if (index < container->graphCount) {

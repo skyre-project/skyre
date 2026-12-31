@@ -2,6 +2,7 @@
 // Layout: types/Projectile.h
 // Part 5: methods whose helper headers / declarations cannot share a translation unit with Projectile.cpp.
 #include "types/hkMemoryAllocator.h"
+#include "types/TESObjectLIGH.h"
 #include "types/BSHandleRefObject.h"
 #include "polymorphic_object.h"
 #include "types/ShadowSceneNode.h"
@@ -113,9 +114,6 @@ struct TESDataHandler;
 
 // Opaque_1407fc9e0_state__p: an object the code only passes on; src: SHAPE (class not known)
 struct Opaque_1407fc9e0_state__p;
-
-// Opaque_1407fc140_sourceNode: an object the code only passes on; src: SHAPE (class not known)
-struct Opaque_1407fc140_sourceNode;
 
 // Opaque_1407fc140_target3D: an object the code only passes on; src: SHAPE (class not known)
 struct Opaque_1407fc140_target3D;
@@ -236,9 +234,9 @@ struct RecLockGuard {
                 if (p[1] == 1) {
                     *p = 0;
                     _mm_mfence();
-                    _InterlockedCompareExchange((volatile long*)(p + 1), 0, 1);
+                    _InterlockedCompareExchange((p + 1), 0, 1);
                 } else {
-                    _InterlockedDecrement((volatile long*)(p + 1));
+                    _InterlockedDecrement((p + 1));
                 }
             }
         }
@@ -854,7 +852,7 @@ __int64 Projectile::AttachLight() {
     __int64 ret = (__int64)this->Get3D2();  // src: GUESS (low) (Get3D2 result, reused as return value)
     if (ret) {
         ret = (long long)this->data.objectReference;
-        Opaque_1407fc140_sourceNode* sourceNode = (Opaque_1407fc140_sourceNode*)*(long long**)&((Struct_1407fc140_ret*)ret)->light;  // src: GUESS (low) (first arg to refresh call)
+        TESObjectLIGH* sourceNode = (TESObjectLIGH*)*(long long**)&((Struct_1407fc140_ret*)ret)->light;  // src: GUESS (low) (first arg to refresh call)
         if (sourceNode) {
             ret = this->formFlags >> 5;
             if (((this->formFlags >> 5) & 1) == 0) {
@@ -866,7 +864,7 @@ __int64 Projectile::AttachLight() {
                         _InterlockedIncrement((volatile long*)((Struct_1407fc140_ret*)ret)->refCount);
                     *(__int64*)&this->light = ret;
                     if (oldLight) {
-                        ret = (unsigned int)_InterlockedExchangeAdd((volatile long*)&oldLight->_refCount, 0xFFFFFFFF);
+                        ret = (unsigned int)_InterlockedExchangeAdd(&oldLight->_refCount, 0xFFFFFFFF);
                         if ((int)ret == 1)
                             return ((__int64 (*)(char*))(*(BSLight_vtbl**)(oldLight))->DeleteThis)((char*)oldLight);
                     }
@@ -889,7 +887,7 @@ long long Projectile::DetachLight() {
         if (holder) {
             // drop the owning ref; the refcount lives at +8 of the holder
             this->light = nullptr;
-            prevRefCount = (unsigned int)_InterlockedExchangeAdd((volatile long*)&holder->_refCount, -1);
+            prevRefCount = (unsigned int)_InterlockedExchangeAdd(&holder->_refCount, -1);
             if ((int)prevRefCount == 1)
                 return ((long long (*)(volatile int*))(*(const NiRefObject_vtbl**)holder)->DeleteThis)((volatile signed int*)holder);
         }
@@ -1070,7 +1068,7 @@ void Projectile::ComputeLinearVelocity() {
         v.x = 0;
         v.y = 0;
         v.z = 0;
-        ((PlayerCharacter*)g_pPlayer)->GetLinearVelocity((void*)&v);
+        ((PlayerCharacter*)g_pPlayer)->GetLinearVelocity(&v);
         this->linearVelocity.x = v.x + this->linearVelocity.x;
         this->linearVelocity.y = v.y + this->linearVelocity.y;
     }
@@ -1208,7 +1206,7 @@ void Projectile::AimProjectile() {
     if ((fl & 4) == 0 || (fl & 8) != 0 || ((Struct_1407ffec0_DAT_1431a5720*)VATS_pInstance)->mode == 4 || (fl & 0x20000) != 0) {
         typedef char*(__fastcall * Fn)(void*);
         typedef char(__fastcall * FnB)(void*);
-        NiNode* baseForm = (NiNode*)((char*)this->GetFireNode());  // src: GUESS (medium) base-form pointer from vfunc 0x458
+        NiNode* baseForm = (this->GetFireNode());  // src: GUESS (medium) base-form pointer from vfunc 0x458
         if (baseForm) {
             if ((this->TargetsWholeBody() || (this->flags & 4) == 0) &&
                 ((Struct_1407ffec0_DAT_1431a5720*)VATS_pInstance)->mode == 4) {
@@ -1222,7 +1220,7 @@ void Projectile::AimProjectile() {
             }
             if (!this->pickCache && (this->flags & 0x200000) && this->shooter == hPlayer) {
                 float facing = Actor_GetAngleX(g_pPlayer);  // src: GUESS (medium) current yaw
-                if ((void*)PlayerCamera_pInstance->currentState == (void*)PlayerCamera_pInstance->cameraStates[0] || ((Struct_1407ffec0_DAT_1431a5720*)VATS_pInstance)->mode == 4) {
+                if (PlayerCamera_pInstance->currentState == PlayerCamera_pInstance->cameraStates[0] || ((Struct_1407ffec0_DAT_1431a5720*)VATS_pInstance)->mode == 4) {
                     TESAmmo* n = this->ammoSource;  // src: GUESS (low) ammo-related object
                     float angleRate;  // src: GUESS (low) per-mode turn rate
                     if (!n || (n->data_110.flags & 4) != 0)
@@ -1352,7 +1350,7 @@ unsigned char Projectile::CheckExplosionProximity() {
 // Recursive-lock acquire/notify sequence with owner-thread release (sub_1407f85d0).
 unsigned int Projectile::RemoveFromManagers() {
     SKD_FN(1407f85d0);
-    Hold g((char*)&this->data.angle.z);  // src: GUESS (low)
+    Hold g(&this->data.angle.z);  // src: GUESS (low)
     char notifyFlag;  // src: GUESS (low)
     Projectile_RemoveDeadHandles(&static_cast<IAnimationGraphManagerHolder&>(*this), &notifyFlag, true);
     Projectile* selfHandle = this;  // src: GUESS (low)
@@ -1508,7 +1506,7 @@ void Projectile::SetSpell(MagicItem* spell /* src: GUESS (high) */) {
 // sub_140800160  name: Projectile::AimAtPoint  // src: FO4_PDB (order: between 1407ffec0 and 140800410; position, no other candidate close, callees or strings agree, 1 direct neighbour paired; FO4 size 441, here 352)
 void Projectile::AimAtPoint(float* tgt /* src: GUESS (medium) target position xyz */) {
     SKD_FN(140800160);
-    TESObjectREFR* self = (TESObjectREFR*)this;
+    TESObjectREFR* self = this;
     float dx = tgt[0] - self->data.location.x;  // src: GUESS (medium) offset to target
     float dy = tgt[1] - self->data.location.y;  // src: GUESS (medium) offset to target
     float dz = tgt[2] - self->data.location.z;  // src: GUESS (medium) offset to target
@@ -1625,7 +1623,7 @@ float Projectile::GetPowerSpeedMult() {
 void Projectile::SetActorCause_1407fc040(ActorCause* ptr) {
     SKD_FN(1407fc040);
     ActorCause* old = this->actorCause;
-    if ((char*)old != (char*)ptr) {
+    if (old != ptr) {
         if (ptr)
             _InterlockedIncrement((volatile long*)&ptr->refCount);
         this->actorCause = ptr;
@@ -1681,7 +1679,7 @@ void Projectile::GetConeEndpoints(float* outPoints /* src: GUESS (medium) */, in
 // sub_1407fc640 — returns 1.0f if flag bit 17 at [*(this+0x40)+0x80] is set, else float at +0x84
 float Projectile::GetGravity() {
     SKD_FN(1407fc640);
-    TESObjectREFR* self = (TESObjectREFR*)this;
+    TESObjectREFR* self = this;
     Struct_1407fc640_p* p = (Struct_1407fc640_p*)self->data.objectReference;
     if (test_bit17(p->flags)) {
         return 1.0f;
@@ -1718,7 +1716,7 @@ NiAVObject* Projectile::PickSceneGraph(BSFadeNode* self, void* b__p, void* c__p,
 // Clamps float argument v to [DAT_14192afdc, DAT_14192afd0] before tail-calling sub_1402f0d20.
 void Projectile::SetLooking(float v) {
     SKD_FN(1407fe3c0);
-    TESObjectREFR* self = (TESObjectREFR*)this;
+    TESObjectREFR* self = this;
     float limit = (*(float*)&kFloat_Neg1p553343);
     if (v >= limit) {
         limit = (*(float*)&kFloat_1p553343);

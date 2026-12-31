@@ -1,6 +1,7 @@
 // name: EquipItem_Execute  // src: EXE (script command table entry 1420834f0 "EquipItem": its execute function)
 // Reconstruct sub_14035c2d0: Actor equip/unequip script command handler
 #include "types/TESBoundObject.h"
+#include "types/Actor.h"
 #include "types/InventoryChanges.h"
 #include "types/MemoryManager.h"
 #include "types/SCRIPT_FUNCTION__ScriptData.h"
@@ -15,15 +16,6 @@
 #include "global_names.h"  // global names
 struct Actor;
 struct TESBoundObject;
-
-namespace {
-// Struct_14035c2d0_actor: a record only this function uses, as far as it is known; src: SHAPE (class not known)
-struct Struct_14035c2d0_actor {
-    unsigned char _pad_0[0x70];
-    unsigned char extraList[0x8];  // 70  src: SHAPE (embedded object: address only); name src: GUESS (low) (field of Actor)
-};
-static_assert(sizeof(Struct_14035c2d0_actor) == 0x78, "Struct_14035c2d0_actor layout");
-}
 
 namespace {
 struct Owner;
@@ -99,7 +91,7 @@ extern "C" bool sub_14035c2d0(SCRIPT_PARAMETER* self /* src: GUESS (medium) */, 
     }
 
     if (refr) {
-        Struct_14035c2d0_actor* actor = (Struct_14035c2d0_actor*)RTDynamicCast_a97da(refr, 0, desc_1420de278, desc_1420df628, 0);  // src: GUESS (medium)
+        Actor* actor = (Actor*)RTDynamicCast_a97da(refr, 0, desc_1420de278, desc_1420df628, 0);  // src: GUESS (medium)
         bool bFlag1 = flag1 > 0;  // src: GUESS (low)
         unsigned int count = 1;  // src: GUESS (low)
 
@@ -136,7 +128,7 @@ extern "C" bool sub_14035c2d0(SCRIPT_PARAMETER* self /* src: GUESS (medium) */, 
             }
 
             long long equipSlot = (slot == 0) ? BGSEquipSlot_GetLeftHandSlot() : BGSEquipSlot_GetRightHandSlot();  // src: GUESS (medium)
-            ActorEquipManager_EquipObject_dc310(ActorEquipManager_pInstance, (Actor*)actor, form, 0, count, equipSlot, 1, bFlag1, 1, 0);
+            ActorEquipManager_EquipObject_dc310(ActorEquipManager_pInstance, actor, form, 0, count, equipSlot, 1, bFlag1, 1, 0);
 
             if ((char*)actor == g_pPlayer && flag2 == 0) {
                 TempBSString msg;

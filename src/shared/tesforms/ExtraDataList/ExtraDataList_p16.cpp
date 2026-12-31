@@ -2,6 +2,7 @@
 // Layout: types/ExtraDataList.h
 // Part 16: methods whose helper headers / declarations cannot share a translation unit with ExtraDataList.cpp.
 #include "types/NiRefObject.h"
+#include "types/BSCurrent__ActionArray.h"
 #include "types/BSHandleRefObject.h"
 #include "polymorphic_object.h"
 #include "types/ExtraPresenceBits.h"
@@ -439,7 +440,7 @@ struct RefRelease {
     char* p;
     ~RefRelease() {
         if (p) {
-            if ((_InterlockedExchangeAdd((volatile long*)&((TESObjectREFR*)p)->_refCount, -1) - 1) & 0x3FF)
+            if ((_InterlockedExchangeAdd(&((TESObjectREFR*)p)->_refCount, -1) - 1) & 0x3FF)
                 return;
             void (**vt)(void*) = *(void (***)(void*))(&static_cast<BSHandleRefObject&>(*(TESObjectREFR*)p));
             ((void (*)(void*))(*(const BSHandleRefObject_vtbl**)&static_cast<BSHandleRefObject&>(*(TESObjectREFR*)p))->DeleteThis)(&static_cast<BSHandleRefObject&>(*(TESObjectREFR*)p));  // class: GUESS (confidence: medium) (read, not recorded)
@@ -447,8 +448,6 @@ struct RefRelease {
     }
 };
 }
-// Opaque_140174460_child: an object the code only passes on; src: SHAPE (class not known)
-struct Opaque_140174460_child;
 extern "C" void BSCurrent_ActionArray_dtor(void* obj);  // 140fcc500
 
 // sub_140167450  name: ExtraDataList::GetLinkedRef  // src: LE_MAP (?GetLinkedRef@ExtraDataList@@QBEPAVTESObjectREFR@@PAVBGSKeyword@@@Z, matched within its source file (tools: small pool), confidence: medium: score 12.5, gap 5.0)
@@ -585,7 +584,7 @@ void ExtraDataList::SetOpenCloseActivateRef(unsigned* handle /* src: GUESS (low)
     SKD_FN(140169170);
     BaseExtraList* self = (BaseExtraList*)this;
     TagScope tag(0x61);  // src: GUESS (low) scope tag for type 0x61
-    LockGuard lock((char*)&((ExtraDataList*)self)->_lock);  // src: GUESS (low) lock on self+0x18
+    LockGuard lock(&((ExtraDataList*)self)->_lock);  // src: GUESS (low) lock on self+0x18
 
     long long ref = 0;  // src: GUESS (medium) resolved live ref
     BSPointerHandleManagerInterface_GetSmartPointer(handle, &ref);
@@ -663,7 +662,7 @@ void ExtraDataList::SetPortalLinkedRoomRef(int slotIndex /* src: GUESS (medium) 
                 *node = 0;
                 arg = node;
             }
-            ExtraDataList_SetPortalLinkedRefData(((BaseExtraList*)this), arg);
+            ExtraDataList_SetPortalLinkedRefData(this, arg);
         }
     }
     Struct_14016b220_holder* holder73 = (Struct_14016b220_holder*)((BaseExtraList*)this)->GetExtraByType(0x73);  // src: GUESS (medium)
@@ -902,7 +901,7 @@ void ExtraDataList::SetLightFOV(float fade /* src: GUESS (high) */, long long un
     SKD_FN(14016c330);
     BaseExtraList* self = (BaseExtraList*)this;
     TagScope tag(0x61);
-    LockGuard lock((char*)&((ExtraDataList*)self)->_lock);
+    LockGuard lock(&((ExtraDataList*)self)->_lock);
 
     // Remove ExtraLightData (0x91) if fade is zero and secondary fields are unset
     Struct_14016c330_checkData* checkData;  // src: GUESS (medium)
@@ -949,7 +948,7 @@ void ExtraDataList::SetLightFade(float radius /* src: GUESS (medium) */, long lo
     SKD_FN(14016c4d0);
     TESObjectREFR* self = (TESObjectREFR*)this;
     TagScope tag(0x61);
-    LockGuard lock((char*)&self->inGameFormFlags);
+    LockGuard lock(&self->inGameFormFlags);
 
     Struct_14016c4d0_light* light;  // src: GUESS (medium)
     // Radius is zero and the existing light has no remaining effect: drop the holder.
@@ -1048,7 +1047,7 @@ void ExtraDataList::SetReflectsRef(int* value /* src: GUESS (medium) */, char ad
     SKD_FN(14016cd90);
     TESObjectREFR* self = (TESObjectREFR*)this;
     TagScope tag(0x61);
-    LockGuard lock((char*)&self->inGameFormFlags);
+    LockGuard lock(&self->inGameFormFlags);
 
     ExtraReflectedRefs* holder = (ExtraReflectedRefs*)((BSExtraData * (*)(void*, int)) BaseExtraList_GetExtraByType)(self, 0x61);  // src: GUESS (medium)
     int index;  // src: GUESS (medium)
@@ -1089,7 +1088,7 @@ void ExtraDataList::SetLitWaterRef(long long ref /* src: GUESS (medium) */, char
     SKD_FN(14016d310);
     TESObjectREFR* self = (TESObjectREFR*)this;
     TagScope tag(0x61);
-    LockGuard lock((char*)&self->inGameFormFlags);
+    LockGuard lock(&self->inGameFormFlags);
 
     // holder 0x81 = ExtraLitWaterRefs; lVar6 points at its extra entry
     Struct_14016d310_holder* holder = (Struct_14016d310_holder*)((BSExtraData * (*)(void*, int)) BaseExtraList_GetExtraByType)(self, 0x81);  // src: GUESS (medium)
@@ -1204,7 +1203,7 @@ void ExtraDataList::RemoveTrespassPackage() {
 void ExtraDataList::RemovePlayerCrimeListExtra(Actor* actor /* src: GUESS (medium) */, Actor* arg3 /* src: GUESS (low) */, long long arg4 /* src: GUESS (low) */) {
     SKD_FN(14016eaf0);
     BaseExtraList* self = (BaseExtraList*)this;
-    LockGuard lock((char*)&((ExtraDataList*)self)->_lock);  // src: GUESS (medium)
+    LockGuard lock(&((ExtraDataList*)self)->_lock);  // src: GUESS (medium)
 
     ExtraPersistentCell* targetList = (ExtraPersistentCell*)self->GetExtraByType(0x34);  // src: GUESS (medium)
     if (targetList != nullptr) {
@@ -1297,7 +1296,7 @@ void ExtraDataList::SetActorCauseExtra(ActorCause* causeRef /* src: GUESS (mediu
     SKD_FN(140171400);
     BaseExtraList* self = (BaseExtraList*)this;
     TagScope tag(0x61);  // src: GUESS (medium)
-    LockGuard lock((char*)&((ExtraDataList*)self)->_lock);  // src: GUESS (medium)
+    LockGuard lock(&((ExtraDataList*)self)->_lock);  // src: GUESS (medium)
 
     if (causeRef == 0) {
         self->RemoveExtraByType(0x5d);
@@ -1349,7 +1348,7 @@ void ExtraDataList::ClearWaterCurrentActionArray() {
     TESObjectREFR* self = (TESObjectREFR*)this;
     ExtraWaterData* entry = (ExtraWaterData*)((BaseExtraList*)self)->GetExtraByType(0xaa);  // src: GUESS (medium)
     if (entry != nullptr) {
-        Opaque_140174460_child* child = (Opaque_140174460_child*)entry->currentArray;  // src: GUESS (low)
+        BSCurrent__ActionArray* child = (BSCurrent__ActionArray*)entry->currentArray;  // src: GUESS (low)
         if (child != nullptr) {
             BSCurrent_ActionArray_dtor(child);
             ((void (*)(void* p, unsigned int sz))operator_delete_sized)(child, 0x18);

@@ -1,6 +1,6 @@
 // BSScript__UnlinkedTypes___A0xe61fef15__UnpackInstructionsFunctor: the methods of the class, one per function of the original (docs/code-layout.md).
 // Layout: types/BSScript__UnlinkedTypes___A0xe61fef15__UnpackInstructionsFunctor.h
-#include "types/Struct_1414a2300.h"
+#include "types/BSScript__ByteCode__Argument.h"
 #include "types/ScrapHeap.h"
 #include "types/Struct_1414d8fc0.h"
 #include "types/BSScript__UnlinkedTypes___A0xe61fef15__UnpackInstructionsFunctor.h"
@@ -82,7 +82,6 @@ struct TailPair {
 extern "C" void BSCRC32_CRC_4Bytes(void* out /* src: GUESS (low) */, unsigned long long key /* src: GUESS (low) */);  // 140ce2570
 extern "C" void BSFixedString_Release(void* str);  // 140eb1100
 extern "C" void BSScript_Variable_GetInt(void* in /* src: GUESS (low) */, void* out /* src: GUESS (low) */);  // 1414a21c0
-struct Struct_1414a2300;
 extern "C" void InstructionStream_AppendArg(void* cur /* src: GUESS (low) */, void* value /* src: GUESS (low) */);  // 1414d91b0
 extern "C" void* BSScript_ByteCode_Argument_CreateIntLiteral(void* self, int val);  // 1414a2300
 extern "C" char DAT_141b2d280[];
@@ -146,7 +145,7 @@ long long BSScript__UnlinkedTypes___A0xe61fef15__UnpackInstructionsFunctor::sub_
             if (buckets) {
                 Struct_1414dbe90_entry* entry = &((Struct_1414dbe90_entry*)buckets)[((unsigned long long)(map->capacity - 1) & (unsigned long long)hash)];  // src: GUESS (medium)
                 bool atEnd = entry->next == nullptr;  // src: GUESS (medium)
-                for (; !atEnd; atEnd = (char*)entry == (char*)map->sentinel) {
+                for (; !atEnd; atEnd = entry == map->sentinel) {
                     if (entry->key == formKey) {
                         value = entry->targetIndex;
                         goto LABEL_11;
@@ -158,7 +157,7 @@ long long BSScript__UnlinkedTypes___A0xe61fef15__UnpackInstructionsFunctor::sub_
         LABEL_11:
             int status;  // src: GUESS (low)
             char buf[28];  // src: GUESS (low)
-            Struct_1414a2300* result = (Struct_1414a2300*)BSScript_ByteCode_Argument_CreateIntLiteral(&status, value - self->instructionCount + 1);  // src: GUESS (low)
+            BSScript__ByteCode__Argument* result = (BSScript__ByteCode__Argument*)BSScript_ByteCode_Argument_CreateIntLiteral(&status, value - self->instructionCount + 1);  // src: GUESS (low)
             InstructionStream_AppendArg(self->instructionBuilder, result);
             if ((unsigned)(status - 1) <= 1)
                 BSFixedString_Release(buf);

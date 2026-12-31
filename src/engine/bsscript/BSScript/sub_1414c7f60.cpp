@@ -1,6 +1,7 @@
 // name: BSScript::Stack::CopyAssign  // src: GUESS (confidence: medium) (copies two refcounted pointer pairs, releases old values)
 // Copy-assign two refcounted pointer pairs (a1 <- a2), returns a1.
 #include "types/BSScript__Internal__RawFuncCallQuery.h"
+#include "types/BSScript__Stack.h"
 #include <intrin.h>
 struct BSScript__Stack;
 
@@ -12,9 +13,6 @@ struct Struct_1414c7f60_srcSecondary {
 };
 static_assert(sizeof(Struct_1414c7f60_srcSecondary) == 0xC, "Struct_1414c7f60_srcSecondary layout");
 }
-
-// Opaque_1414c7f60_dstPrimary: an object the code only passes on; src: SHAPE (class not known)
-struct Opaque_1414c7f60_dstPrimary;
 
 namespace {
 // Struct_1414c7f60_dst: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
@@ -29,14 +27,14 @@ extern "C" void BSScript_Stack_Dtor(BSScript__Stack* self);  // 14149e350
 extern "C" void operator_delete_sized(void* block, unsigned long long size);  // 1415a743c
 
 extern "C" char* sub_1414c7f60(Struct_1414c7f60_dst* dst /* src: GUESS (high) */, Struct_1414c7f60_dst* src /* src: GUESS (high) */) {
-    Opaque_1414c7f60_dstPrimary* srcPrimary = (Opaque_1414c7f60_dstPrimary*)src->primary;  // src: GUESS (medium)
-    Opaque_1414c7f60_dstPrimary* dstPrimary = (Opaque_1414c7f60_dstPrimary*)dst->primary;  // src: GUESS (medium)
+    BSScript__Stack* srcPrimary = (BSScript__Stack*)src->primary;  // src: GUESS (medium)
+    BSScript__Stack* dstPrimary = (BSScript__Stack*)dst->primary;  // src: GUESS (medium)
     if (srcPrimary != dstPrimary) {
         if (srcPrimary)
             _InterlockedIncrement((volatile long*)srcPrimary);
         dst->primary = srcPrimary;
         if (dstPrimary && _InterlockedExchangeAdd((volatile long*)dstPrimary, -1) == 1) {
-            BSScript_Stack_Dtor((BSScript__Stack*)dstPrimary);
+            BSScript_Stack_Dtor(dstPrimary);
             operator_delete_sized(dstPrimary, 0xa0);
         }
     }

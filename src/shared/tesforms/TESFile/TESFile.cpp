@@ -407,14 +407,6 @@ __forceinline bool ReadWholeFile(TESFile* self) {
 
 }
 extern "C" bool TESFile_OpenTES_ca490(TESFile* handle, const char* folder, const char* name, unsigned mode, unsigned char isForWriting);  // 1401ca490
-namespace {
-// Struct_1401cbfe0_owner: a record only this function uses, as far as it is known; src: SHAPE (class not known)
-struct Struct_1401cbfe0_owner {
-    unsigned char _pad_0[0x440];
-    unsigned char listMasters[0x8];  // 440  src: SHAPE (embedded object: address only)  // src: FO4_PDB (confidence: medium) (TESFile::listMasters)
-};
-static_assert(sizeof(Struct_1401cbfe0_owner) == 0x448, "Struct_1401cbfe0_owner layout");
-}
 extern "C" void TESFile_AddMaster(void* self, const char* path);  // 1401cbd60
 // 1401cbd60
 namespace {
@@ -581,7 +573,7 @@ char TESFile::IsHigherVersionThanSupported_cb8e0() {
     if (count < 0)
         count = 0;
     g_TESDataHandler_CompileFiles_int = count;
-    crt_sprintf_s_18990(buf, 0x104u, str_FileSIsAHigherVersionFThanThisEXECanLoadF, (char*)this->fileName,
+    crt_sprintf_s_18990(buf, 0x104u, str_FileSIsAHigherVersionFThanThisEXECanLoadF, this->fileName,
                         this->version, *(double*)kDouble_1p71);
     _InterlockedIncrement(&g_TESDataHandler_CompileFiles_int);
     long countAfter = g_TESDataHandler_CompileFiles_int;  // src: GUESS (medium) counter re-read after increment, clamped
@@ -768,7 +760,7 @@ void TESFile::StartGroup(int flags /* src: GUESS (low) */) {
     if (!FileListContains1401cc840((TESDataHandler*)g_pTESDataHandler, this))
         ListInsertAt((char*)&((TESDataHandler*)g_pTESDataHandler)->files, (char*)this, flags, 0, 0);
     if (*(unsigned char*)&this->recordFlags & 4)
-        TESDataHandler_AddCompiledFile((char*)g_pTESDataHandler, this);
+        TESDataHandler_AddCompiledFile(g_pTESDataHandler, this);
 }
 
 // sub_1401cd400  name: TESFile::SeekNextForm  // src: COMMONLIB (CommonLibSSE-po3)
@@ -997,7 +989,7 @@ void TESFile::RemoveFromOwnedIDMap() {
         } while (!cur);
         Struct_1401d0240_next* next = (Struct_1401d0240_next*)cur->next;  // src: GUESS (medium) (chain link)
         if (next) {
-            if ((char*)next == (char*)reg->chainEnd) {
+            if (next == reg->chainEnd) {
                 unsigned hash;  // src: GUESS (medium) (hash of entry key)
                 BSCRC32_CRC_4Bytes(&hash, *(unsigned*)cur);
                 Struct_1401d0240_head* head = &((Struct_1401d0240_head*)reg->entries)[(hash & (reg->tableCapacity - 1))];  // src: GUESS (medium) (bucket head)
@@ -1089,7 +1081,7 @@ BGSTypedItem* TESFile::LoadNamedFormSubrecord() {
     scrapData[1] = 0;
     unsigned(&scrapSize)[4] = scrapArr.sz;  // src: GUESS (medium) (alias of scrapArr.sz)
     BSTArrayBase_ctor((char*)scrapSize);
-    ScrapGuard guard = {(void*)scrapSize};  // src: GUESS (medium) (RAII release of scrap array)
+    ScrapGuard guard = {scrapSize};  // src: GUESS (medium) (RAII release of scrap array)
     void* callArgs[2];  // src: GUESS (low) (two-slot argument block)
     callArgs[0] = BSTArrayAllocatorFunctor_BSScrapArrayAllocator_vftable;
     callArgs[1] = &scrapArr;
@@ -1148,8 +1140,8 @@ void TESFile::DecompressCurrentForm() {
             this->decompressedFormBufferSize = outLen;
             char zstate[0x1C30];  // src: GUESS (high) (zlib inflate state, handed through z_stream.state)
             ZStream zs;  // src: GUESS (high) (z_stream used by inflateInit_/inflate)
-            zs.zalloc = (void*)zlibZallocCallback;
-            zs.zfree = (void*)scrapFree_d04c0;
+            zs.zalloc = zlibZallocCallback;
+            zs.zfree = scrapFree_d04c0;
             zs.opaque = 0;
             zs.avail_in = 0;
             zs.next_in = 0;
@@ -1218,7 +1210,7 @@ bool TESFile::OpenTES_1401ca490(const char* folder /* src: GUESS (high) */, cons
 // Iterates a BSSimpleList of objects and adds missing entries by name via sub_1401cbd60.
 bool TESFile::AddMasters(void* list__p) {
     SKD_FN(1401cbfe0);
-    Struct_1401cbfe0_owner* owner /* src: GUESS (low) */ = (Struct_1401cbfe0_owner*)this;
+    TESFile* owner /* src: GUESS (low) */ = this;
     Node* list /* src: GUESS (medium) */ = (Node*)list__p;
     TagScope_1401cbfe0 scope(0x64);  // src: GUESS (medium) (RAII tag restored on return)
     bool added = false;  // src: GUESS (high) (returned to caller)
@@ -1229,7 +1221,7 @@ bool TESFile::AddMasters(void* list__p) {
                 break;  // end-of-list sentinel
             char* obj = list->item;  // src: GUESS (medium)
             if ((obj[0x438] & 1) != 0 && obj != (char*)owner) {
-                Node* entry = (Node*)&owner->listMasters;  // src: GUESS (medium)
+                Node* entry = (Node*)&owner->masters;  // src: GUESS (medium)
                 if (entry) {
                     do {
                         Node** entryNext = &entry->next;  // src: GUESS (low)
@@ -1377,7 +1369,7 @@ bool TESFile::GetTempIDCanLoadFromFile(uint32_t id /* src: GUESS (medium) */, TE
         return true;
     while (e->key != id) {
         e = e->next;
-        if (e == (Entry*)reg->chainEnd)
+        if (e == reg->chainEnd)
             return true;
     }
     char* owner = e->val;  // src: GUESS (medium) registered owner file
@@ -1411,7 +1403,7 @@ unsigned long long TESFile::GetFileForTempID(unsigned int key /* src: GUESS (med
         return 0;
     while (node->tempID != key) {
         node = node->next;
-        if ((char*)node == (char*)table->chainEnd)  // end-of-chain sentinel
+        if (node == table->chainEnd)  // end-of-chain sentinel
             return 0;
     }
     return node->file;

@@ -1,5 +1,5 @@
 // name: GFxLoadQueueEntryMT_LoadCSS::~GFxLoadQueueEntryMT_LoadCSS  // src: GUESS (confidence: medium) (the closest library function by code (stage gap, score 0.750))
-#include "types/Struct_140d40be0.h"
+#include "types/GFxLoadQueueEntry.h"
 #include "global_names.h"
 // Opaque_140d3f730_result: an object the code only passes on; src: SHAPE (class not known)
 struct Opaque_140d3f730_result;
@@ -26,7 +26,7 @@ static_assert(sizeof(Struct_140d3f730_p) == 0x38, "Struct_140d3f730_p layout");
 extern "C" char DAT_141a2add0[];
 extern "C" char DAT_141a2ad10[];
 extern "C" void RefCountImpl_Release(void* p);  // 140cf3250
-extern "C" Struct_140d40be0* GFxLoadStates_delete_40be0(void* p, int flag);
+extern "C" GFxLoadQueueEntry* GFxLoadStates_delete_40be0(void* p, int flag);
 
 extern "C" void* sub_140d3f730(Struct_140d3f730_p* self) {
     Struct_140d3f730_p* p = self;

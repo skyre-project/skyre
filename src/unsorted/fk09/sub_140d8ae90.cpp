@@ -1,6 +1,7 @@
 // name: MovieClip::AttachAudio  // src: GUESS (confidence: medium) (Scaleform AS2 attachAudio: looks up the sprite's name table, sets an audio object on the target, and)
 // sub_140d8ae90: Scaleform GFx AS2 MovieClip.attachAudio implementation
 #include "types/GMemoryHeap.h"
+#include "types/GFxTextImageDesc.h"
 #include "types/Struct_140d0c7f0.h"
 #include "types/Struct_140d0f5e0.h"
 #include <stdint.h>
@@ -31,15 +32,6 @@ struct Struct_140d8ae90_a1_val1 {
     unsigned char _pad_1[0x7];
 };
 static_assert(sizeof(Struct_140d8ae90_a1_val1) == 0x8, "Struct_140d8ae90_a1_val1 layout");
-}
-
-namespace {
-// Struct_140d8ae90_val: a record only this function uses, as far as it is known; src: SHAPE (class not known)
-struct Struct_140d8ae90_val {
-    unsigned char _pad_0[0x10];
-    void* audio;  // 10  src: GUESS (medium)
-};
-static_assert(sizeof(Struct_140d8ae90_val) == 0x18, "Struct_140d8ae90_val layout");
 }
 
 namespace {
@@ -183,7 +175,7 @@ extern "C" void sub_140d8ae90(Struct_140d0c7f0* call /* src: GUESS (medium) */) 
         }
 
         if (valPtr) {
-            Struct_140d8ae90_val* val = (Struct_140d8ae90_val*)*valPtr;
+            GFxTextImageDesc* val = (GFxTextImageDesc*)*valPtr;
             if (((*(int*)&call->argumentCount)) >= 2) {
                 Struct_140d8ae90_a1_val1* a1_val1 = (Struct_140d8ae90_a1_val1*)GASFnCall_Arg(call, 1);
                 unsigned char typeTag = a1_val1->typeTag;
@@ -275,10 +267,10 @@ extern "C" void sub_140d8ae90(Struct_140d0c7f0* call /* src: GUESS (medium) */) 
                             GFxShapeWithStyles_SetToImage(audio, netStream, 1);
                             if (audio)
                                 GFxResource_AddRef_26370(audio);
-                            void* oldAudio = val->audio;
+                            void* oldAudio = val->pImageShape;
                             if (oldAudio)
                                 GFxResource_Release_2b2b0(oldAudio);
-                            val->audio = audio;
+                            val->pImageShape = (GFxShapeWithStyles*)audio;
                             Struct_140d8ae90_root* root = (Struct_140d8ae90_root*)(*(char* (**)(char*))((uintptr_t)sprite->unk00 + 0xA8))((char*)sprite);
                             if (root)
                                 root->flags |= 0x400;

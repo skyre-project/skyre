@@ -2,6 +2,7 @@
 // locals: src: GUESS (confidence: medium) (named from their use)
 // sub_140d8b350: guarded lookup via sub_140d0c7f0/sub_140d0ead0, then flag update and refcount release.
 #include "types/GASFnCall.h"
+#include "types/GASEnvironment.h"
 #include "types/Struct_140d0c7f0.h"
 
 namespace {
@@ -59,8 +60,8 @@ extern "C" void sub_140d8b350(GASFnCall* self /* src: GUESS (medium) */) {
         Struct_140d8b350_v4* textCharacter = (Struct_140d8b350_v4*)(thisObject - 0x98);
         if (!thisObject) textCharacter = 0;
         char* unk170 = (char*)textCharacter->cssHolder;
-        if ((!unk170 || !*(long long*)unk170) && (*(int*)(uint32_t*)&self->NArgs) >= 1) {
-            long long ctx = (long long)(Struct_140d192f0*)self->Env;
+        if ((!unk170 || !*(long long*)unk170) && (*(int*)&self->NArgs) >= 1) {
+            long long ctx = (long long)self->Env;
             char* argValue = GASFnCall_Arg(self, 0);
             Struct_140d8b350_v11* object;
             GASValue_ToStringImpl(argValue, (long long*)&object, ctx, -1, 0);

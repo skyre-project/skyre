@@ -1,6 +1,7 @@
 // CombatBehaviorFlank: the methods of the class, one per function of the original (docs/code-layout.md).
 // Layout: types/CombatBehaviorFlank.h
 #include "types/CombatBehaviorFlank.h"
+#include "types/CombatBehaviorContextFlankingMovement.h"
 #include <float.h>
 #include <intrin.h>
 #include <new>
@@ -137,7 +138,7 @@ struct Fighter {
 struct RefPointer {
     NiRefObject* object;
     __forceinline explicit RefPointer(NiRefObject* itsObject) : object(itsObject) {
-        if (object) _InterlockedIncrement((volatile long*)&object->_refCount);
+        if (object) _InterlockedIncrement(&object->_refCount);
     }
     __forceinline ~RefPointer() {
         if (object) refs::Release(object);
@@ -219,7 +220,7 @@ __forceinline NiRefObject* MakeSpeedController(float range) {
     controller->updateTimerStart = 0.0f;
     controller->updateTimerDelay = 0.0f;
     controller->isSlowingDown = 0;
-    return (NiRefObject*)controller;
+    return controller;
 }
 
 #pragma pack(push, 4)
@@ -247,7 +248,7 @@ __forceinline NiRefObject* MakeAimController() {
     controller->Construct_140809ee0((CombatController*)CurrentController(), 2);
     *(const void**)controller = vtbl_141943fa8;
     *(unsigned*)&controller->ownerID |= 0x11;
-    return (NiRefObject*)controller;
+    return controller;
 }
 
 struct NodeData {
@@ -278,8 +279,6 @@ static_assert(sizeof(Struct_140897870_unk10) == 0x64, "Struct_140897870_unk10 la
 }
 // Opaque_140897870_combatObj: an object the code only passes on; src: SHAPE (class not known)
 struct Opaque_140897870_combatObj;
-// Opaque_140897870_slotObj: an object the code only passes on; src: SHAPE (class not known)
-struct Opaque_140897870_slotObj;
 namespace {
 // Struct_140897870_ownerObj: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_140897870_ownerObj {
@@ -374,7 +373,7 @@ char CombatBehaviorFlank::Update() {
     SKD_FN(140897870);
     Struct_140897870_state* state /* src: GUESS (low) */ = (Struct_140897870_state*)this;
     Ref ref;  // src: GUESS (medium) holds the shared ref swapped below
-    Opaque_140897870_slotObj* slotObj = 0;  // src: GUESS (medium) TLS slot object for the float check
+    CombatBehaviorContextFlankingMovement* slotObj = 0;  // src: GUESS (medium) TLS slot object for the float check
     char result;  // src: GUESS (low) return flag, set only on the dispatch path
     unsigned int tlsIdx = g_tls_index;  // src: GUESS (medium) TLS index global
 
@@ -393,7 +392,7 @@ char CombatBehaviorFlank::Update() {
                 if (ref.p)
                     _InterlockedIncrement(ref.p + 2);
                 *slotPtr = ref.p;
-                if (oldRef && _InterlockedExchangeAdd((volatile long*)&oldRef->_refCount, -1) == 1)
+                if (oldRef && _InterlockedExchangeAdd(&oldRef->_refCount, -1) == 1)
                     oldRef->DeleteThis();
             }
         }
@@ -404,7 +403,7 @@ char CombatBehaviorFlank::Update() {
         (((Struct_140897870_unk30*)(((Struct_140897870_unk00*)state->ownerObj)->request))->flags & 1) != 0) {  // src: GUESS (confidence: low) (read off the code: member Struct_140897870_ownerObj)
         Ptr2 slot2 = *(Ptr2*)&((Struct_140897870_ret*)(tlsObj(tlsIdx)))->currentContext[0];  // src: GUESS (medium)
         if (slot2.base)
-            slotObj = (Opaque_140897870_slotObj*)(*slot2.base + slot2.off);
+            slotObj = (CombatBehaviorContextFlankingMovement*)(*slot2.base + slot2.off);
         if (CombatBehaviorContextFlankingMovement_CheckShouldStop(slotObj, state->targetLocationSearch->unk60))
             CombatPath_Stop((CombatPath*)(state == 0 ? 0 : (long long*)state->ownerObj));
     }
@@ -433,7 +432,7 @@ __int64 CombatBehaviorFlank::LoadGame(BGSLoadGameBuffer* stream /* src: GUESS (m
     if (oldRef0 != (volatile signed __int32*)newRef0) {
         // take a reference on the new object before storing it
         if (newRef0)
-            _InterlockedIncrement((volatile long*)&newRef0->_refCount);
+            _InterlockedIncrement(&newRef0->_refCount);
         slots[0] = (volatile signed __int32*)newRef0;
         // drop the slot's old reference; vtbl slot 1 destroys it at zero
         if (oldRef0 && _InterlockedExchangeAdd((volatile long*)(oldRef0 + 2), -1) == 1)
@@ -443,7 +442,7 @@ __int64 CombatBehaviorFlank::LoadGame(BGSLoadGameBuffer* stream /* src: GUESS (m
     volatile signed __int32* oldRef1 = slots[1];  // src: GUESS (medium)
     if (oldRef1 != (volatile signed __int32*)newRef1) {
         if (newRef1)
-            _InterlockedIncrement((volatile long*)&newRef1->_refCount);
+            _InterlockedIncrement(&newRef1->_refCount);
         slots[1] = (volatile signed __int32*)newRef1;
         if (oldRef1 && _InterlockedExchangeAdd((volatile long*)(oldRef1 + 2), -1) == 1)
             (*(void(__fastcall**)(volatile signed __int32*))(*(__int64*)oldRef1 + 8))(oldRef1);
@@ -452,7 +451,7 @@ __int64 CombatBehaviorFlank::LoadGame(BGSLoadGameBuffer* stream /* src: GUESS (m
     volatile signed __int32* oldRef2 = slots[2];  // src: GUESS (medium)
     if (oldRef2 != (volatile signed __int32*)newRef2) {
         if (newRef2)
-            _InterlockedIncrement((volatile long*)&newRef2->_refCount);
+            _InterlockedIncrement(&newRef2->_refCount);
         slots[2] = (volatile signed __int32*)newRef2;
         if (oldRef2 && _InterlockedExchangeAdd((volatile long*)(oldRef2 + 2), -1) == 1)
             (*(void(__fastcall**)(volatile signed __int32*))(*(__int64*)oldRef2 + 8))(oldRef2);
@@ -461,7 +460,7 @@ __int64 CombatBehaviorFlank::LoadGame(BGSLoadGameBuffer* stream /* src: GUESS (m
     volatile signed __int32* oldRef3 = slots[3];  // src: GUESS (medium)
     if (oldRef3 != (volatile signed __int32*)newRef3) {
         if (newRef3)
-            _InterlockedIncrement((volatile long*)&newRef3->_refCount);
+            _InterlockedIncrement(&newRef3->_refCount);
         slots[3] = (volatile signed __int32*)newRef3;
         if (oldRef3) {
             // last reference released: destroy the old object

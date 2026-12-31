@@ -2,6 +2,7 @@
 // Layout: types/MovementAgentPathFollowerStandard.h
 // Part 3: methods whose helper headers / declarations cannot share a translation unit with MovementAgentPathFollowerStandard.cpp.
 #include "array_element.h"
+#include "types/BSPathingNode.h"
 #include "types/MovementAgent.h"
 #include "types/IMovementControllerRegisterInterface.h"
 #include "types/IMovementQueryActorAvoidance.h"
@@ -154,9 +155,6 @@ struct Opaque_1411d1c80_queryCtx;
 // Opaque_1411da7e0_query_ctx: an object the code only passes on; src: SHAPE (class not known)
 struct Opaque_1411da7e0_query_ctx;
 
-// Opaque_1411d0080_entry: an object the code only passes on; src: SHAPE (class not known)
-struct Opaque_1411d0080_entry;
-
 // Opaque_1411d0ee0_nodeB: an object the code only passes on; src: SHAPE (class not known)
 struct Opaque_1411d0ee0_nodeB;
 
@@ -270,7 +268,7 @@ struct RefGuard {
     void* p;  // src: GUESS (low)  (held ref, released in destructor)
     ~RefGuard() {
         if (p) {
-            if (_InterlockedExchangeAdd((volatile long*)&((NiRefObject*)p)->_refCount, -1) == 1)
+            if (_InterlockedExchangeAdd(&((NiRefObject*)p)->_refCount, -1) == 1)
                 ((PolymorphicObject*)p)->DeletingDtor(1);
         }
     }
@@ -417,17 +415,17 @@ unsigned long long MovementAgentPathFollowerStandard::StartMovingTowardsHalfwayP
     MovementPathRecord* container = this->path;  // src: GUESS (low)
     unsigned int entryIndex = this->nextNodeWithAction;  // src: GUESS (high)
     if (entryIndex < container->pathNodes.size) {
-        Opaque_1411d0080_entry* entry = (Opaque_1411d0080_entry*)ARRAY_ELEMENT(Struct_MovementPathRecord_unk90_el, container->pathNodes.data, entryIndex);  // src: GUESS (medium)
+        BSPathingNode* entry = (BSPathingNode*)ARRAY_ELEMENT(Struct_MovementPathRecord_unk90_el, container->pathNodes.data, entryIndex);  // src: GUESS (medium)
         entryRef = 0;
         if (BSPathingNode_GetActionAtNode(entry, (void**)&entryRef)) {
             // slot 0x28 yields the path object for this entry
             char* pathQuery = (char*)entryRef->GetPathFollowerActionInterface();  // src: GUESS (low)
             if (pathQuery) {
-                ((IPathFollowerAction*)pathQuery)->Init((void*)target, this->nextNodeWithAction, &blend);
+                ((IPathFollowerAction*)pathQuery)->Init(target, this->nextNodeWithAction, &blend);
             }
         }
         // drop the reference taken on entryRef; destroy it when this was the last one
-        if (entryRef && _InterlockedExchangeAdd((volatile long*)&entryRef->_refCount, -1) == 1)
+        if (entryRef && _InterlockedExchangeAdd(&entryRef->_refCount, -1) == 1)
             ((PolymorphicObject*)entryRef)->DeletingDtor(1);
     }
     *(float*)&this->parameterReachedFunctorParameter = blend;
@@ -449,7 +447,7 @@ long long MovementAgentPathFollowerStandard::StartPlayStartIdleState(long long s
         ((IMovementPlayIdleResult*)subobj38)->SelectIdleResultIncRef();
     long long ret = PathFollowerStatePlayIdle_Init_457d0(&this->playIdleState, stateArg, &this->storedIdle, (void**)&subobjRef);  // src: GUESS (medium) (return of the setup call)
     this->state = 2;
-    this->currentState = reinterpret_cast<IPathFollowerState*>((char*)&this->playIdleState);
+    this->currentState = reinterpret_cast<IPathFollowerState*>(&this->playIdleState);
     void** subobjCopy = (void**)subobjRef;  // src: GUESS (medium) (reloaded ref for the conditional release)
     if (subobjRef) {
         unsigned int released = ((IMovementPlayIdleResult*)subobjRef)->SelectIdleResultDecRef();  // src: GUESS (low) (nonzero means keep)
@@ -504,7 +502,7 @@ bool MovementAgentPathFollowerStandard::PickPathStartIdle() {
     float scaleA = 0.0f;  // src: GUESS (low)
 
     if (startParameter < endParameter) {
-        blendRadius = ((BSPathingSolution*)((MovementAgentPathFollowerStandard*)this->path))->ComputeDistanceBetweenParameters(startParameter, endParameter);
+        blendRadius = ((BSPathingSolution*)(this->path))->ComputeDistanceBetweenParameters(startParameter, endParameter);
         startParameter = this->lastParameter;
     }
 
@@ -719,7 +717,7 @@ void MovementAgentPathFollowerStandard::UpdateGoalValue(Opaque_1411d1c80_queryCt
         BSPathingNode_GetActionAtNode(&((Struct_1411d1c80_rec*)recordTable->pathNodes.data)[recordIndex], (void**)&ref)) {
         IPathFollowerAction* query = (IPathFollowerAction*)((void* (*)(void*))(*(MovementMessage_vtbl**)ref)->GetPathFollowerActionInterface)(ref);  // src: GUESS (medium)
         float outValue = 0.0f;  // src: GUESS (medium)
-        if (query && ((IPathFollowerAction*)query)->Prepare((void*)queryCtx, (void*)&outValue)) {
+        if (query && ((IPathFollowerAction*)query)->Prepare(queryCtx, &outValue)) {
             this->nextActionSpeed = outValue;
         } else {
             // no usable query result: fall back to the configured default
@@ -752,7 +750,7 @@ void MovementAgentPathFollowerStandard::UpdateGoalValue(Opaque_1411d1c80_queryCt
     }
     // release the reference taken above; destroy when the count drops to zero
     if (ref) {
-        if (_InterlockedExchangeAdd((volatile long*)&ref->_refCount, -1) == 1)
+        if (_InterlockedExchangeAdd(&ref->_refCount, -1) == 1)
             ((void (*)(void*, int))(*(MovementMessage_vtbl**)ref)->vf0)(ref, 1);
     }
 }
@@ -764,7 +762,7 @@ long long MovementAgentPathFollowerStandard::PlayActionAtNode(char* queryArg /* 
     RefGuard g;  // src: GUESS (medium)
     g.p = 0;
     char* recordBase = (char*)this->path->pathNodes.data;  // src: GUESS (medium)
-    unsigned char found = BSPathingNode_GetActionAtNode((char*)&((Struct_MovementPathRecord_unk90_el*)recordBase)[(size_t)index], &g.p);  // src: GUESS (low)
+    unsigned char found = BSPathingNode_GetActionAtNode(&((Struct_MovementPathRecord_unk90_el*)recordBase)[(size_t)index], &g.p);  // src: GUESS (low)
     long long result = found;  // src: GUESS (medium)
     if (found) {
         MovementControllerNPC* controls = this->registerInterface;  // src: GUESS (medium)
@@ -772,10 +770,10 @@ long long MovementAgentPathFollowerStandard::PlayActionAtNode(char* queryArg /* 
             void* ctrlIface = ((void* (*)(void*, void*))(*(MovementControllerNPC_vtbl**)(controls))->GetInterface_3)(controls, IMovementMessageInterface_TypeString);  // src: GUESS (low)
             result = (long long)ctrlIface;
             if (ctrlIface) {
-                IPathFollowerAction* followerIface = (IPathFollowerAction*)((MovementMessage*)g.p)->GetPathFollowerActionInterface();  // src: GUESS (low) [retyped followerIface -> IPathFollowerAction: GUESS (confidence: medium), read off the code]
+                IPathFollowerAction* followerIface = ((MovementMessage*)g.p)->GetPathFollowerActionInterface();  // src: GUESS (low) [retyped followerIface -> IPathFollowerAction: GUESS (confidence: medium), read off the code]
                 if (followerIface) {
                     float queryValue = 0.0f;  // src: GUESS (medium)
-                    if (followerIface->Execute((void*)queryArg, (void*)&queryValue)) {
+                    if (followerIface->Execute(queryArg, &queryValue)) {
                         this->lastParameter = queryValue;
                         int lastIndex = (int)this->path->pathNodes.size - 1;  // src: GUESS (medium)
                         float clampLimit = (float)(unsigned int)lastIndex;  // src: GUESS (medium)

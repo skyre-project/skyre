@@ -3,7 +3,7 @@
 #include "types/CombatBehaviorContextShout.h"
 #include "types/NiRefObject.h"
 #include "types/Struct_1408d0b00.h"
-#include "types/Struct_1408b3f80.h"
+#include "types/CombatInventoryItemMagicT.h"
 #include <intrin.h>
 #include "global_names.h"  // global names
 struct Actor;
@@ -75,10 +75,10 @@ struct RefRel {
 }
 
 // sub_1408d0b00  name: CombatBehaviorContextShout::CombatBehaviorContextShout  // src: LE_MAP (??0CombatBehaviorContextShout@@QAE@PAVCombatInventoryItem@@@Z, best candidate within its source file (tools: small pool), confidence: low: score 7.5, 2.0 above the next one)
-long long* CombatBehaviorContextShout::Construct_1408d0b00(Struct_1408b3f80* src /* src: GUESS (medium) */) {
+long long* CombatBehaviorContextShout::Construct_1408d0b00(CombatInventoryItemMagicT* src /* src: GUESS (medium) */) {
     SKD_FN(1408d0b00);
     Struct_1408d0b00* dst /* src: GUESS (medium) */ = (Struct_1408d0b00*)this;
-    CombatBehaviorContextMagic_ctor(dst, (CombatInventoryItemMagicT*)src);  // src: GUESS (low)
+    CombatBehaviorContextMagic_ctor(dst, src);  // src: GUESS (low)
     long long cached = (long long)src->item;  // src: GUESS (low)
     *(long long*)&dst->unk20 = cached;
     if (dst->unk18) {

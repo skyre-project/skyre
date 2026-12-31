@@ -213,8 +213,6 @@ extern "C" float BGSWorldLocation_GetDistanceSquared(const void*, const void*); 
 struct Opaque_14086a770_other;
 extern "C" float Actor_GetHeight(Actor* self);  // 140685a30
 extern "C" char* DAT_1431a5728;
-// Opaque_14086afe0_params: an object the code only passes on; src: SHAPE (class not known)
-struct Opaque_14086afe0_params;
 extern "C" void CombatUtilities_CalculateItemRanges(Actor* self, void* form, float* outFloor, float* outClamp, void* extraForm);  // 14086aca0
 struct MagicItem;
 struct MagicItemTraversalFunctor;
@@ -451,7 +449,7 @@ float* CombatUtilities::GetAngleToProjectedTarget(float* out /* src: GUESS (medi
         frameOrigin[0] = 0;
         frameOrigin[1] = 0;
         frameOrigin[2] = 0;
-        obj->GetLinearVelocity((void*)frameOrigin);
+        obj->GetLinearVelocity(frameOrigin);
         // sub_140866d90 = GetObjectWorldPosition
         CombatUtilities_GetTargetAttackLocation(scratchA, obj, boneIndex);
         float vx = targetPos[0], vy = targetPos[1], vz = targetPos[2];  // src: GUESS (low)
@@ -953,7 +951,7 @@ bool CombatUtilities::CheckEncounterZoneBoundary(char* zoneOwner /* src: GUESS (
 // static
 float CombatUtilities::CalculateItemMaxRange(Actor* self /* src: GUESS (low) */, TESBoundObject* query /* src: GUESS (low) */, void* params__p) {
     SKD_FN(14086afe0);
-    Opaque_14086afe0_params* params /* src: GUESS (low) */ = (Opaque_14086afe0_params*)params__p;
+    TESAmmo* params /* src: GUESS (low) */ = (TESAmmo*)params__p;
     float extra[6];  // src: GUESS (medium) out-array, only extra[0] is written here
     float result;  // src: GUESS (medium) out-value returned to the caller
     extra[0] = 0.0f;

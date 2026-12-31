@@ -1,9 +1,8 @@
 // name: ReleaseOwnedEntries  // src: GUESS (confidence: medium) (loops over count-bearing pointer array, frees each owned item via sub_1415a743c, zeroes count, then )
 // sub_14091bb10: release loop over 16-byte-stride owned-pointer array at a1[0] (count at +0x10), then tail-call sub_140ce0f30.
 #include "types/_nested.h"
+#include "types/InventoryEntryData.h"
 
-// Opaque_14091bb10_item: an object the code only passes on; src: SHAPE (class not known)
-struct Opaque_14091bb10_item;
 struct Owner;
 extern "C" void InventoryEntryData_dtor(void* self);  // 140228110
 extern "C" void BSTArrayBase_dtor_e0ca0(void* self);  // 140ce0ca0
@@ -18,7 +17,7 @@ extern "C" void sub_14091bb10(clib::BSTArray<void>* holder /* src: GUESS (medium
         if (*countPtr) {
             unsigned long long remaining = *countPtr;  // src: GUESS (high)
             do {
-                Opaque_14091bb10_item* item = (Opaque_14091bb10_item*)*entries;  // src: GUESS (medium)
+                InventoryEntryData* item = (InventoryEntryData*)*entries;  // src: GUESS (medium)
                 if (item) {
                     InventoryEntryData_dtor(item);  // destroys the owned entry before freeing its storage
                     operator_delete_sized(item, 0x18);

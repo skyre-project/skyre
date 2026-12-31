@@ -377,16 +377,6 @@ static_assert(sizeof(Struct_1411e1af0_cell) == 0x18, "Struct_1411e1af0_cell layo
 }
 
 namespace {
-// Struct_1411e1ee0_cell: a record only this function uses, as far as it is known; src: SHAPE (class not known)
-struct Struct_1411e1ee0_cell {
-    unsigned char _pad_0[0x10];
-    unsigned int count;  // 10  src: GUESS (low)
-    unsigned char _pad_14[0x4];
-};
-static_assert(sizeof(Struct_1411e1ee0_cell) == 0x18, "Struct_1411e1ee0_cell layout");
-}
-
-namespace {
 // Struct_1411e3050_candidateList: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_1411e3050_candidateList {
     long long triangleIndices;  // 00  src: GUESS (medium)
@@ -520,9 +510,9 @@ inline void destroyArray(clib::BSTArray<void>* a /* src: GUESS (medium) */) {
         BSTArrayHeapAllocator_Deallocate(a);
         a->size = 0;
     } else {
-        BSTArrayBase_dtor_e0ca0((char*)&a->size);
+        BSTArrayBase_dtor_e0ca0(&a->size);
     }
-    BSTArrayHeapAllocator_dtor((char*)a);
+    BSTArrayHeapAllocator_dtor(a);
 }
 // drop one reference; the last release calls the object's virtual destructor
 inline void releaseRef(char* refObj /* src: GUESS (medium) */) {
@@ -1035,12 +1025,12 @@ bool BSNavmesh::ResolveAndSetRef(unsigned short key /* src: GUESS (low) */, unsi
         return false;
     long long ref = newRef;  // src: GUESS (medium)
     if (ref)
-        _InterlockedIncrement((volatile long*)&((BSNavmesh*)ref)->_refCount);
+        _InterlockedIncrement(&((BSNavmesh*)ref)->_refCount);
     ref = newRef;
     Struct_1411dfcf0_oldRef* oldRef = (Struct_1411dfcf0_oldRef*)*targetRef;  // src: GUESS (medium)
     if (ref != (long long)oldRef) {
         if (ref)
-            _InterlockedIncrement((volatile long*)&((BSNavmesh*)ref)->_refCount);
+            _InterlockedIncrement(&((BSNavmesh*)ref)->_refCount);
         ref = newRef;
         *targetRef = ref;
         if (oldRef) {
@@ -1052,7 +1042,7 @@ bool BSNavmesh::ResolveAndSetRef(unsigned short key /* src: GUESS (low) */, unsi
     }
     if (ref) {
         // drop the temporary reference taken above
-        if (_InterlockedExchangeAdd((volatile long*)&((BSNavmesh*)ref)->_refCount, -1) == 1)
+        if (_InterlockedExchangeAdd(&((BSNavmesh*)ref)->_refCount, -1) == 1)
             ((PolymorphicObject*)newRef)->DeletingDtor(1);
     }
     return found;  // src: GUESS (low)
@@ -1092,7 +1082,7 @@ bool BSNavmesh::GetNeighborFaceAndEdge(unsigned short faceIdx /* src: GUESS (med
                 Struct_1411dfdd0_curLink* linkRec;  // src: GUESS (medium)
                 s64 linkMesh;  // src: GUESS (medium)
                 if (edgeIdx < 3 &&
-                    (nbFace = F_(unsigned short, (char*)this->triangles.data, 6 + ((long long)(int)edgeIdx + (unsigned long long)faceIdx * 8) * 2)) <
+                    (nbFace = F_(unsigned short, this->triangles.data, 6 + ((long long)(int)edgeIdx + (unsigned long long)faceIdx * 8) * 2)) <
                         this->extraEdgeInfo.size &&
                     (linkRec = (Struct_1411dfdd0_curLink*)&((clib::BSNavmeshEdgeExtraInfo*)this->extraEdgeInfo.data)[(unsigned long long)nbFace]) != 0 && linkRec->navmeshId != 0) {
                     Opaque_1411dfdd0_resolver* resolver = (Opaque_1411dfdd0_resolver*)((BSNavmeshInfoMap*)BSNavmeshInfoMap_pInstance)->GetNavmeshInfo(linkRec->navmeshId);  // +0x9d edx = rec[4] (src: GUESS (low))
@@ -1316,8 +1306,8 @@ char BSNavmesh::RemoveTrianglesFromGrid(unsigned short firstTri /* src: GUESS (h
                 for (unsigned cx = cellMinX; cx <= (unsigned)cellMaxX; ++cx) {
                     char* cells = (char*)this->meshGrid.gridData;  // src: GUESS (medium) cell array base
                     unsigned cellIdx = cy * this->meshGrid.gridSize + cx;  // src: GUESS (medium) flattened cell index
-                    Struct_1411e1ee0_cell* cell = (Struct_1411e1ee0_cell*)&((Struct_1412014f0*)cells)[cellIdx];  // src: GUESS (medium) cell record
-                    unsigned count = cell->count;  // src: GUESS (medium) triangles stored in cell
+                    BSNavmeshObstacleUndoData* cell = (BSNavmeshObstacleUndoData*)&((Struct_1412014f0*)cells)[cellIdx];  // src: GUESS (medium) cell record
+                    unsigned count = cell->applyState;  // src: GUESS (medium) triangles stored in cell
                     unsigned found = 0xFFFFFFFFu;  // src: GUESS (medium) position of triIdx in cell, or -1
                     unsigned i = 0;  // src: GUESS (high) search index
                     if (count) {
@@ -1331,8 +1321,8 @@ char BSNavmesh::RemoveTrianglesFromGrid(unsigned short firstTri /* src: GUESS (h
                     unsigned rest = count - found - 1;  // src: GUESS (low) elements after found
                     unsigned n = rest < 1u ? rest : 1u;  // src: GUESS (low) elements to move, at most one
                     // swap-remove: move the last element over the found slot
-                    BSTArrayBase_MoveItems(&cell->count, *(char**)&((Struct_1412014f0*)cells)[cellIdx].triangleIndices, found, count - n, n, 2);
-                    cell->count += 0xFFFFFFFFu;
+                    BSTArrayBase_MoveItems(&cell->applyState, *(char**)&((Struct_1412014f0*)cells)[cellIdx].triangleIndices, found, count - n, n, 2);
+                    cell->applyState += 0xFFFFFFFFu;
                 }
             }
             ++triIdx;
@@ -1749,8 +1739,8 @@ char BSNavmesh::RemoveObstacle(unsigned int index /* src: GUESS (medium) */, voi
                 unsigned int stop = index - 1;  // src: GUESS (medium)
                 if (j != stop) {
                     do {
-                        Struct_1411e1ee0_cell* item = (Struct_1411e1ee0_cell*)((char**)this->obstacles.data)[j];  // src: GUESS (medium)
-                        if (item->count == 1) {
+                        BSNavmeshObstacleUndoData* item = (BSNavmeshObstacleUndoData*)((char**)this->obstacles.data)[j];  // src: GUESS (medium)
+                        if (item->applyState == 1) {
                             BSNavmeshObstacleCutter_UndoNavMeshFromObstacleUndoData(helper.buf, (char*)this, (char*)item, ctx);
                             if (j > index) {
                                 Struct_1411e6050_item2* item2 = (Struct_1411e6050_item2*)((char**)this->obstacles.data)[j];  // src: GUESS (medium)
@@ -1763,8 +1753,8 @@ char BSNavmesh::RemoveObstacle(unsigned int index /* src: GUESS (medium) */, voi
                     } while (j != stop);
                 }
                 while (j != 0xFFFFFFFFu) {
-                    Struct_1411e1ee0_cell* cur = (Struct_1411e1ee0_cell*)((char**)this->obstacles.data)[j];  // src: GUESS (medium)
-                    if (cur->count != 3) {
+                    BSNavmeshObstacleUndoData* cur = (BSNavmeshObstacleUndoData*)((char**)this->obstacles.data)[j];  // src: GUESS (medium)
+                    if (cur->applyState != 3) {
                         break;
                     }
                     BSNavmeshObstacleCutter_ResetNavMeshFromObstacleUndoData(helper.buf, this, (char*)cur);
@@ -1799,7 +1789,7 @@ unsigned BSNavmesh::RemoveObstacleUndoData(unsigned index /* src: GUESS (medium)
     unsigned remaining = this->obstacles.size - index - 1;  // src: GUESS (medium)
     int moveCount = (remaining < 1u) ? (int)remaining : 1;  // src: GUESS (medium)
     NiRefObject* entry = (NiRefObject*)((char**)this->obstacles.data)[(size_t)index];  // src: GUESS (medium)
-    if (entry && _InterlockedExchangeAdd((volatile long*)&entry->_refCount, -1) == 1)
+    if (entry && _InterlockedExchangeAdd(&entry->_refCount, -1) == 1)
         entry->DeleteThis();  // last reference: release object
     BSTArrayBase_MoveItems(&this->obstacles.size, (char*)this->obstacles.data, index,
                            this->obstacles.size - moveCount, moveCount, 8);
@@ -1823,7 +1813,7 @@ bool BSNavmesh::sub_1411e6810(unsigned short key /* src: GUESS (medium) */, void
             // walk the collision chain until the key matches or the chain sentinel is hit
             while (entry->key != key) {
                 entry = (Struct_1411e6810_entry*)entry->next;
-                if ((char*)entry == (char*)table->data)
+                if (entry == table->data)
                     return false;
             }
             NiRefObject* oldObj = (NiRefObject*)*outRef;  // src: GUESS (medium)
@@ -1831,11 +1821,11 @@ bool BSNavmesh::sub_1411e6810(unsigned short key /* src: GUESS (medium) */, void
             if (oldObj != newObj) {
                 // take a reference on the new object before dropping the old one
                 if (newObj)
-                    _InterlockedIncrement((volatile long*)&newObj->_refCount);
+                    _InterlockedIncrement(&newObj->_refCount);
                 *outRef = newObj;
                 if (oldObj) {
                     // refcount hit zero: call the object's virtual release (vtbl slot 1)
-                    if (_InterlockedExchangeAdd((volatile long*)&oldObj->_refCount, -1) == 1)
+                    if (_InterlockedExchangeAdd(&oldObj->_refCount, -1) == 1)
                         oldObj->DeleteThis();
                 }
             }
@@ -1979,7 +1969,7 @@ char BSNavmesh::RemoveClosedDoor(int wantedResult /* src: GUESS (low) */) {
             unsigned oldCount = 0;  // src: GUESS (medium)
             if (entries) {
                 Struct_1411e6bc0_bucket* bucket = (Struct_1411e6bc0_bucket*)&((Struct_1411e6bc0_unk08_el*)entries)[(keyHash & (tableCap - 1))];  // src: GUESS (low)
-                for (bool chainEnd = bucket->next == nullptr; !chainEnd; chainEnd = ((char*)bucket == (char*)scatter.sentinel)) {  // src: GUESS (low)
+                for (bool chainEnd = bucket->next == nullptr; !chainEnd; chainEnd = (bucket == scatter.sentinel)) {  // src: GUESS (low)
                     if ((u16)bucket->triangleIndex == entryKey) {
                         oldCount = bucket->count;
                         value = oldCount;
@@ -2252,7 +2242,7 @@ unsigned BSNavmesh::AppendRecord(unsigned* record /* src: GUESS (medium) */) {
     void* allocFunctor[4];  // src: GUESS (medium) (inline heap functor: vtbl, array ptr)
     allocFunctor[0] = BSTArrayAllocatorFunctor_BSTArrayHeapAllocator_vftable;
     allocFunctor[1] = recordArray;
-    unsigned idx = BSTArrayBase_AddUninitialized((unsigned*)&recordArray->size, allocFunctor, recordArray->capacity, 0xc);  // src: GUESS (medium) (slot index from grow/append call)
+    unsigned idx = BSTArrayBase_AddUninitialized(&recordArray->size, allocFunctor, recordArray->capacity, 0xc);  // src: GUESS (medium) (slot index from grow/append call)
     if (idx != 0xFFFFFFFFu) {
         Opaque_1411df2c0_data* data = (Opaque_1411df2c0_data*)recordArray->data;  // src: GUESS (medium) (array data pointer)
         unsigned long long off = 3ull * idx;  // src: GUESS (medium) (dword offset of the 3-dword slot)

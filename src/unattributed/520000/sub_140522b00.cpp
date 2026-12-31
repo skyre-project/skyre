@@ -1,6 +1,7 @@
 // name: AcquireSharedObject  // src: GUESS (confidence: low) (lazily allocates 0x60-byte object into slot, bumps refcount at +0x10, then calls sub_140ff6f10 twice)
 // sub_140522b00: lazily create the 0x60-byte shared object in *a1 (refcount at +0x10), then drop a ref and run two sub_140ff6f10 calls and tail-call sub_140522c10.
 #include "types/Struct_140522b00.h"
+#include "types/BSGeometryListCullingProcess.h"
 #include "types/MemoryManager.h"
 #include <windows.h>
 #include <intrin.h>
@@ -23,18 +24,6 @@ static_assert(sizeof(Struct_140522b00_shared) == 0x50, "Struct_140522b00_shared 
 // Opaque_140522b00_mem: an object the code only passes on; src: SHAPE (class not known)
 struct Opaque_140522b00_mem;
 
-namespace {
-// Struct_140522b00_cur: a record only this function uses, as far as it is known; src: SHAPE (class not known)
-struct Struct_140522b00_cur {
-    unsigned char _pad_0[0x10];
-    int refCount;  // 10  src: GUESS (medium)
-    unsigned char _pad_14[0x4];
-    int unk18;  // 18
-    unsigned char _pad_1C[0x4];
-};
-static_assert(sizeof(Struct_140522b00_cur) == 0x20, "Struct_140522b00_cur layout");
-}
-
 extern "C" char DAT_1420b3530[];
 extern "C" char DAT_1420b3540[];
 extern "C" char DAT_1420b3550[];
@@ -50,7 +39,7 @@ extern "C" long long TESWaterSystem_CreateWaterNode(Struct_140522b00* a);  // 14
 
 extern "C" long long sub_140522b00(Struct_140522b00* slot /* src: GUESS (medium) */, long long arg /* src: GUESS (low) */) {
     Struct_140522b00_shared* shared = (Struct_140522b00_shared*)slot->waterGeometry;  // src: GUESS (medium)
-    Struct_140522b00_cur* cur = (Struct_140522b00_cur*)shared;  // src: GUESS (medium)
+    BSGeometryListCullingProcess* cur = (BSGeometryListCullingProcess*)shared;  // src: GUESS (medium)
     if (!shared) {
         Opaque_140522b00_mem* mem = (Opaque_140522b00_mem*)MemoryManager::Instance().Allocate(0x60, 0, false);  // src: GUESS (medium)
         shared = (Struct_140522b00_shared*)mem;
@@ -66,12 +55,12 @@ extern "C" long long sub_140522b00(Struct_140522b00* slot /* src: GUESS (medium)
             shared = 0;
         }
         slot->waterGeometry = shared;
-        cur = (Struct_140522b00_cur*)shared;
+        cur = (BSGeometryListCullingProcess*)shared;
     }
     int refCount = shared->refCount;  // src: GUESS (high) refcount at +0x10
     if (refCount > 2) {
         shared->refCount = refCount - 1;
-        cur = (Struct_140522b00_cur*)slot->waterGeometry;
+        cur = (BSGeometryListCullingProcess*)slot->waterGeometry;
     }
     BSGeometryListCullingProcess_AppendVirtual(cur, (void*)arg);
     BSGeometryListCullingProcess_AppendVirtual(slot->waterGeometry, (void*)arg);

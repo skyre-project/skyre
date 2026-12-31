@@ -1,6 +1,7 @@
 // name: MapMarker::MapMarker  // src: LE_MAP (matched by reading the code, confidence: high: fills quest, reference handle, name, class and scope of a 0x38-byte marker; fits the LE map constructor)
 // Constructs a 0x30-byte name-resolve record at a1 from (name ptr, flags, a3, a4) and resolves the name via refcounted lookups.
 #include "types/NiRefObject.h"
+#include "types/DoorTeleportData.h"
 #include "types/TESObjectREFR.h"
 #include <intrin.h>
 
@@ -16,9 +17,6 @@ struct TESObjectREFR;
 
 // Opaque_1402846b0_listA: an object the code only passes on; src: SHAPE (class not known)
 struct Opaque_1402846b0_listA;
-
-// Opaque_140999200_target: an object the code only passes on; src: SHAPE (class not known)
-struct Opaque_140999200_target;
 
 namespace {
 // Struct_140999200_record: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
@@ -75,7 +73,7 @@ extern "C" char* sub_140999200(Struct_140999200_record* record /* src: GUESS (me
         char* resolved = name;  // src: GUESS (medium)
         RelGuard g(resolved);
         if (resolved) {
-            Opaque_140999200_target* target = (Opaque_140999200_target*)((void* (*)(char*))TESObjectREFR_GetTeleport)(resolved);  // src: GUESS (medium)
+            DoorTeleportData* target = (DoorTeleportData*)((void* (*)(char*))TESObjectREFR_GetTeleport)(resolved);  // src: GUESS (medium)
             if (target) {
                 Opaque_1402846b0_listA* entry = (Opaque_1402846b0_listA*)ExtraDataList_GetTeleportName((char*)&((TESObjectREFR*)resolved)->extraList);  // src: GUESS (low)
                 BSFixedString_assign_b11e0(&record->name, entry);  // src: GUESS (low)

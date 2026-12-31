@@ -1,6 +1,7 @@
 // BSScript__UnlinkedTypes__InstructionStream: the methods of the class, one per function of the original (docs/code-layout.md).
 // Layout: types/BSScript__UnlinkedTypes__InstructionStream.h
 #include "types/BSScript__UnlinkedTypes__InstructionStream.h"
+#include "types/BSScript__Variable.h"
 #include "types/_nested.h"
 #include "types/MemoryManager.h"
 #include "types/ScrapHeap.h"
@@ -293,8 +294,6 @@ struct WriteInstrFunctor {  // src: GUESS (low)
     unsigned char e;  // flag, starts at 1 and is returned, src: GUESS (medium)
 };
 }
-// Opaque_1414d8e40_result: an object the code only passes on; src: SHAPE (class not known)
-struct Opaque_1414d8e40_result;
 // Opaque_1414d8e40_value: an object the code only passes on; src: SHAPE (class not known)
 struct Opaque_1414d8e40_value;
 namespace {
@@ -407,7 +406,7 @@ unsigned char BSScript__UnlinkedTypes__InstructionStream::Clear() {
     SKD_FN(1414d7570);
     Struct_1414d7570* rec /* src: GUESS (medium) record swapped with the local block */ = (Struct_1414d7570*)this;
     ModuleTlsBlock** tls = (ModuleTlsBlock**)__readgsqword(0x58);  // src: GUESS (medium) TLS slot array
-    TagScope_1414d7570 tg((unsigned*)&tls[g_tls_index]->memContext);  // src: GUESS (medium) tag scope guard
+    TagScope_1414d7570 tg(&tls[g_tls_index]->memContext);  // src: GUESS (medium) tag scope guard
     unsigned long long tmp[9];  // src: GUESS (low) local swap buffer
     tmp[0] = (unsigned long long)MemoryManager::Instance().GetThreadScrapHeap(nullptr);
     tmp[1] = 0;
@@ -488,8 +487,8 @@ unsigned long long BSScript__UnlinkedTypes__InstructionStream::LookupVariables(v
                                     char* buckets = (char*)classMap->entries;  // src: GUESS (medium)
                                     if (buckets) {
                                         Struct_1414d76c0_bucket* bucket = &((Struct_1414d76c0_bucket*)buckets)[(hash & (unsigned)(classMap->capacity - 1))];  // src: GUESS (medium)
-                                        for (bool done = bucket->next == nullptr; !done; done = (char*)bucket == (char*)classMap->sentinel) {  // src: GUESS (medium)
-                                            if ((const char*)bucket->key == fixName.p) {
+                                        for (bool done = bucket->next == nullptr; !done; done = bucket == classMap->sentinel) {  // src: GUESS (medium)
+                                            if (bucket->key == fixName.p) {
                                                 unsigned need = bucket->varIndex + 2;  // src: GUESS (medium)
                                                 unsigned newMax = need;  // src: GUESS (medium)
                                                 if (maxFixCount > need) newMax = maxFixCount;
@@ -846,9 +845,9 @@ void* BSScript__UnlinkedTypes__InstructionStream::AddArgument(void* arArgument__
     }
     if (!self->head) self->head = block;
     unsigned used = block->used;  // src: GUESS (medium)
-    Opaque_1414d8e40_result* slot = (Opaque_1414d8e40_result*)ARRAY_ELEMENT(Struct_1414d8e40_unk18_el, block->entries, used);  // src: GUESS (high)
+    BSScript__Variable* slot = (BSScript__Variable*)ARRAY_ELEMENT(Struct_1414d8e40_unk18_el, block->entries, used);  // src: GUESS (high)
     block->used = used + 1;
-    Opaque_1414d8e40_result* result = (Opaque_1414d8e40_result*)BSScript_Variable_ctor(slot, arArgument);  // src: GUESS (low)
+    BSScript__Variable* result = (BSScript__Variable*)BSScript_Variable_ctor(slot, arArgument);  // src: GUESS (low)
     ++self->numArguments;
     return result;
 }

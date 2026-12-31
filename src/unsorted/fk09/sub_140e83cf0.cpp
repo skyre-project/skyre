@@ -1,11 +1,9 @@
 // name: TessellateCompoundShapePaths  // src: GUESS (confidence: medium) (iterates compound shape subpaths, filters by style, joins contiguous ones into a paged vertex buffer)
 // sub_140e83cf0: joins and tessellates sub-paths from a compound shape into a paged path buffer
 #include <stdint.h>
+#include "types/GCompoundShape.h"
 #include <math.h>
 #pragma float_control(precise, on)  // Scaleform was compiled with the default float setting
-
-// Opaque_140e83cf0_a4: an object the code only passes on; src: SHAPE (class not known)
-struct Opaque_140e83cf0_a4;
 
 struct PagedPath;
 
@@ -94,7 +92,7 @@ __forceinline void PushVertex(PagedVerts* path, float x, float y) {
 
 }  // namespace
 
-extern "C" void sub_140e83cf0(TessContext* context /* src: GUESS (low) */, CompoundShape* shape /* src: GUESS (low) */, int styleFilter /* src: GUESS (low) */, Opaque_140e83cf0_a4* outline /* src: GUESS (low) */, char forceBoth /* src: GUESS (medium) */) {
+extern "C" void sub_140e83cf0(TessContext* context /* src: GUESS (low) */, CompoundShape* shape /* src: GUESS (low) */, int styleFilter /* src: GUESS (low) */, GCompoundShape* outline /* src: GUESS (low) */, char forceBoth /* src: GUESS (medium) */) {
     PagedVerts* path = &context->path;
     path->size = 0;
     path->flag20 = 0;

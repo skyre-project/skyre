@@ -120,8 +120,6 @@ static_assert(sizeof(Struct_140851a00_cursor) == 0x18, "Struct_140851a00_cursor 
 }
 // Opaque_140851910_arr: an object the code only passes on; src: SHAPE (class not known)
 struct Opaque_140851910_arr;
-// Opaque_140851a00_entry: an object the code only passes on; src: SHAPE (class not known)
-struct Opaque_140851a00_entry;
 extern "C" void CombatGroup_dtor_18310(void* e);  // 140818310
 extern "C" void operator_delete_sized(void* e);  // 1415a743c
 extern "C" void crt_NiFree(const char* mem);  // 140eaca30
@@ -194,7 +192,7 @@ namespace {
 static __forceinline void ReleaseRef(char* p) {
     if (p) {
         char* rc = p + 0x20;
-        if (((_InterlockedExchangeAdd((volatile long*)&((NiRefObject*)rc)->_refCount, -1) - 1) & 0x3FF) == 0) {
+        if (((_InterlockedExchangeAdd(&((NiRefObject*)rc)->_refCount, -1) - 1) & 0x3FF) == 0) {
             ((NiRefObject*)rc)->DeleteThis();
         }
     }
@@ -226,7 +224,6 @@ struct RefGuard {
 };
 
 }
-struct Opaque_140852060_childHandle;
 extern "C" unsigned char CombatGroup_AddTarget(void*, void*);  // 140818870
 extern "C" void* CombatManager_CreateCombatGroup(void*);  // 140854230
 extern "C" void CombatGroup_AddMember(void*, void*);  // 140818f00
@@ -281,7 +278,7 @@ struct RefGuard_140852560 {
     __forceinline ~RefGuard_140852560() {
         if (p) {
             char* rcObj = p + 0x20;
-            if (((_InterlockedExchangeAdd((volatile long*)&((NiRefObject*)rcObj)->_refCount, -1) - 1) & 0x3FF) == 0) {
+            if (((_InterlockedExchangeAdd(&((NiRefObject*)rcObj)->_refCount, -1) - 1) & 0x3FF) == 0) {
                 ((NiRefObject*)rcObj)->DeleteThis();
             }
         }
@@ -388,7 +385,7 @@ struct RefGuard_140852df0 {
         char* v = p;
         if (v) {
             char* rc = v + 0x20;
-            if (((_InterlockedExchangeAdd((volatile long*)&((NiRefObject*)rc)->_refCount, -1) - 1) & 0x3FF) == 0) {
+            if (((_InterlockedExchangeAdd(&((NiRefObject*)rc)->_refCount, -1) - 1) & 0x3FF) == 0) {
                 ((NiRefObject*)rc)->DeleteThis();
             }
         }
@@ -708,8 +705,6 @@ struct Struct_140854120_found {
 static_assert(sizeof(Struct_140854120_found) == 0x28, "Struct_140854120_found layout");
 }
 struct BSMusicManager;
-// Opaque_140854120_entry: an object the code only passes on; src: SHAPE (class not known)
-struct Opaque_140854120_entry;
 extern "C" void CombatGroup_StopCombat(void* p);  // 1408195c0
 extern "C" void CombatManager_ClearData(NiTPrimitiveArray* p);  // 1408514f0
 extern "C" __declspec(thread) int _Init_thread_epoch;
@@ -772,8 +767,6 @@ struct Struct_140852450_self {
 };
 static_assert(sizeof(Struct_140852450_self) == 0x14, "Struct_140852450_self layout");
 }
-// Opaque_140852450_element: an object the code only passes on; src: SHAPE (class not known)
-struct Opaque_140852450_element;
 extern "C" float CombatGroup_GetTargetStealthPoints(void* elem, Actor* key);  // 14081a870
 extern "C" float DAT_1420a37f0;
 namespace {
@@ -866,7 +859,7 @@ inline void WriteDword(void* buf, unsigned v) {
 void CombatManager::AddSpectatorForCombatGroup(Actor* actor /* src: GUESS (medium) */, Actor* target /* src: GUESS (medium) */) {
     SKD_FN(1408524d0);
     NiTPrimitiveArray* self = (NiTPrimitiveArray*)this;
-  if (((char*)actor) == (char*)target) return;
+  if ((actor) == target) return;
   AIProcess* process = actor->currentProcess;  // src: GUESS (low)
   TESPackage* controller /* src: GUESS (low) */ = process->currentPackage.package;
   if (!controller || controller->packData.packType != 0x18) {
@@ -933,7 +926,7 @@ void CombatManager::UpdateMainThread(char skipExtra /* src: GUESS (low) */) {
   if (count) {
     unsigned i = 0;  // src: GUESS (medium)
     do {
-      Opaque_140851a00_entry* entry = (Opaque_140851a00_entry*)*ARRAY_ELEMENT(void*, self->combatGroupsBase, i);  // src: GUESS (medium)
+      CombatGroup* entry = (CombatGroup*)*ARRAY_ELEMENT(void*, self->combatGroupsBase, i);  // src: GUESS (medium)
       if (entry && ((bool (*)(void* e))sub_1408197f0)(entry)) {
         CombatGroup_dtor_18310(entry);
         operator_delete_sized(entry);
@@ -1094,7 +1087,7 @@ void* CombatManager::AddCombatant(Actor* actor /* src: GUESS (high) */, Actor* c
     CombatGroup_AddTarget(existingChild->combatGroup, checkParam);
     result = existingChild;
   } else if (actor->CanAttackActor(checkParam)) {
-    Opaque_140852060_childHandle* childHandle = (Opaque_140852060_childHandle*)(CombatManager_CreateCombatGroup(ctx));  // src: GUESS (low)
+    CombatGroup* childHandle = (CombatGroup*)(CombatManager_CreateCombatGroup(ctx));  // src: GUESS (low)
     CombatGroup_AddMember(childHandle, actor);
     Node* node = new Node(actor, childHandle);  // src: GUESS (medium)
     if (CombatGroup_AddTarget(childHandle, checkParam)) {
@@ -1156,7 +1149,7 @@ void CombatManager::StopCombatWithActor(TESObjectREFR* apActor /* name src: FO4_
 // sub_140852560: checks actor/object association and iterates two handle arrays on a sub-object (+0x6a0)
 bool CombatManager::GetWanttoHelpGroup(Actor* actor /* src: GUESS (medium) */, Actor* groupOwner /* src: GUESS (medium) */) {
     SKD_FN(140852560);
-    (void)((void*)this);
+    (void)(this);
     if (!Actor_GetShouldHelp(actor, groupOwner))
         return false;
     if (!actor || !groupOwner)
@@ -1598,13 +1591,13 @@ void CombatManager::LoadGame(BGSLoadGameBuffer* buf /* src: GUESS (medium) */) {
     }
 
     AITimeStamp_LoadGame(&self->combatMusicStartedTimeStamp, buf);
-    AITimer_LoadGame((float*)&self->combatMusicStopTimer.startTime, buf);
-    AITimer_LoadGame((float*)&self->combatMusicUpdateTimer.startTime, buf);
+    AITimer_LoadGame(&self->combatMusicStopTimer.startTime, buf);
+    AITimer_LoadGame(&self->combatMusicUpdateTimer.startTime, buf);
 
     if (self->combatMusicStartedTimeStamp != kFloat_NegMax) {
         TESForm* p = BGSDefaultObjectManager_GetDefaultObject(9);
         EventData ev;
-        ev.ptr = p ? ((char*)((Struct_140853c70_p*)p)->musicType) : nullptr;
+        ev.ptr = p ? (((Struct_140853c70_p*)p)->musicType) : nullptr;
         ev.flag = 0;
         BSMusicManager* listener = (*(BSMusicManager**)&g_pBSMusicManager);
         ((void (*)(void*, EventData*, void*))(*(BSMusicManager_vtbl**)(listener))->ProcessEvent)(listener, &ev, nullptr);
@@ -1637,7 +1630,7 @@ long long CombatManager::Revert() {
     float negMax = *(float*)&bits;  // src: GUESS (medium) sentinel for float field +0x48
     if (((Struct_140854120_self*)self)->combatMusicStartedTimeStamp != negMax) {
         TESForm* found = BGSDefaultObjectManager_GetDefaultObject(9);  // src: GUESS (low) looked-up object, may be null
-        void* slotPtr = found ? (void*)((Struct_140854120_found*)found)->musicType : (void*)0;  // src: GUESS (low) subobject at +0x20
+        void* slotPtr = found ? ((Struct_140854120_found*)found)->musicType : (void*)0;  // src: GUESS (low) subobject at +0x20
         // splitlocal_fix: retail stack record rsp+0x20..0x2c {v7 +0x0, v8 +0x8} as ONE object (were separate locals)
         alignas(16) unsigned char slf_v7[0x0 + 0x10];  // src: GUESS (low) retail stack record for call args
         using slf_v7_t0 = long long;
@@ -1657,7 +1650,7 @@ long long CombatManager::Revert() {
     ((void (*)(void*, int))(*(PlayerCharacter_vtbl**)g_pPlayer)->SetCombatGroup)(g_pPlayer, 0);
     if (((Struct_140854120_self*)self)->groupCount) {
         do {
-            Opaque_140854120_entry* entry = (Opaque_140854120_entry*)*(void**)(((Struct_140854120_self*)self)->combatGroupsBase + 8 * (size_t)index);  // src: GUESS (medium) element of pointer array at +0x8
+            CombatGroup* entry = (CombatGroup*)*(void**)(((Struct_140854120_self*)self)->combatGroupsBase + 8 * (size_t)index);  // src: GUESS (medium) element of pointer array at +0x8
             if (entry)
                 CombatGroup_StopCombat(entry);
             ++index;
@@ -1732,7 +1725,7 @@ float CombatManager::GetStealthPoints(Actor* apTarget /* name src: FO4_PDB */) {
   float minScore = fCombatStealthPointMax;  // src: GUESS (medium) (running minimum, seeded from global default)
   if (((Struct_140852450_self*)self)->groupCount != 0) {
     do {
-      Opaque_140852450_element* element = (Opaque_140852450_element*)((void**)self->sourceFiles.array)[(unsigned long long)index];  // src: GUESS (medium) (array element)
+      CombatGroup* element = (CombatGroup*)((void**)self->sourceFiles.array)[(unsigned long long)index];  // src: GUESS (medium) (array element)
       if (element != 0) {
         float score = CombatGroup_GetTargetStealthPoints(element, apTarget);  // src: GUESS (medium) (score of this element)
         if (score <= minScore) minScore = score;  // keep the smallest score seen so far
@@ -1828,7 +1821,7 @@ long long CombatManager::SaveGame(BGSSaveGameBuffer* saveBuf /* src: GUESS (medi
     TESObjectREFR* out = 0;  // src: GUESS (medium)
     ((bool (*)(unsigned* handle, char** out))BSPointerHandleManagerInterface_GetSmartPointer_8ff80)(&key, (char**)&out);
     BGSSaveGameBuffer_SaveFormID_39b00(saveBuf, out, 0);
-    if (out && ((_InterlockedExchangeAdd((volatile long*)&out->_refCount, -1) - 1) & 0x3FF) == 0)
+    if (out && ((_InterlockedExchangeAdd(&out->_refCount, -1) - 1) & 0x3FF) == 0)
       (*(void(__fastcall**)(void*))(*(long long*)&static_cast<BSHandleRefObject&>(*out) + 8))(&static_cast<BSHandleRefObject&>(*out));
     do {
       ++cur;

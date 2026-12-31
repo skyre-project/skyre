@@ -64,14 +64,6 @@ struct Struct_140eb5600_newRef {
 };
 static_assert(sizeof(Struct_140eb5600_newRef) == 0x18C, "Struct_140eb5600_newRef layout");
 }
-namespace {
-// Struct_140eb5600_arc: a record only this function uses, as far as it is known; src: SHAPE (class not known)
-struct Struct_140eb5600_arc {
-    unsigned char _pad_0[0x1B0];
-    unsigned short archiveType;  // 1B0  src: GUESS (low) (field of Archive)
-};
-static_assert(sizeof(Struct_140eb5600_arc) == 0x1B2, "Struct_140eb5600_arc layout");
-}
 // Archive in sub_140eb5600: the class is the one whose methods it is passed to; src: GUESS (confidence: medium)
 extern "C" {
 char* ArchiveManager_TrimFileName(char*);
@@ -199,7 +191,7 @@ bool ArchiveManager::OpenMasterArchives() {
         char* pstring /* name src: FO4_PDB */ = (char*)MemoryManager::Instance().Allocate(len + 1, 0, 0);
         strcpy_s(pstring, len + 1, ArchiveManager_sMasterArchiveList);
         char fileName[0x140];
-        crt_sprintf_s_18990(fileName, 0x104, str_SPluginsTxt, ((char*)str_Empty_19));
+        crt_sprintf_s_18990(fileName, 0x104, str_SPluginsTxt, str_Empty_19);
         FILE* fp = 0;
         fopen_s(&fp, fileName, str_r);
         if (fp && !feof(fp)) {
@@ -300,8 +292,8 @@ char* ArchiveManager::GetArchiveForFile(char* path /* src: GUESS (high) */, unsi
                     do {
                         if (found)
                             break;
-                        Struct_140eb5600_arc* arc = (Struct_140eb5600_arc*)*arcIt;  // src: GUESS (medium) (archive being tested)
-                        if (arc && (char*)arc != (char*)cached && ((unsigned short)mask & arc->archiveType) &&
+                        Archive* arc = (Archive*)*arcIt;  // src: GUESS (medium) (archive being tested)
+                        if (arc && arc != cached && ((unsigned short)mask & arc->archiveType) &&
                             Archive_FindDirectory(arc, &nameKey, &fileIndex, fullPath) &&
                             Archive_FindFileInDirectory(arc, fileIndex, &nameHash, tmp, fullPath, 0)) {
                             Struct_140eb5600_newRef* newRef = (Struct_140eb5600_newRef*)*arcIt;  // src: GUESS (medium) (new cached archive)

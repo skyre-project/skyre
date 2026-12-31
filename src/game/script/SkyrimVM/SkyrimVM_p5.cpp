@@ -290,9 +290,9 @@ struct SpinLockGuard {
                 if (lock[1] == 1) {
                     *lock = 0;
                     _mm_mfence();
-                    _InterlockedCompareExchange((volatile long*)(lock + 1), 0, 1);
+                    _InterlockedCompareExchange((lock + 1), 0, 1);
                 } else {
-                    _InterlockedDecrement((volatile long*)(lock + 1));
+                    _InterlockedDecrement((lock + 1));
                 }
             }
         }
@@ -356,7 +356,7 @@ struct ActorPtr {
         char* c = p;  // src: GUESS (medium) (actor pointer copy for release)
         if (c) {
             char* base = c + 0x20;  // src: GUESS (medium) (refcount block inside actor)
-            if (((_InterlockedExchangeAdd((volatile long*)&((NiRefObject*)base)->_refCount, -1) - 1) & 0x3FF) == 0) {
+            if (((_InterlockedExchangeAdd(&((NiRefObject*)base)->_refCount, -1) - 1) & 0x3FF) == 0) {
                 ((NiRefObject*)base)->DeleteThis();
             }
         }
@@ -431,7 +431,7 @@ struct RefMember {
         char* p = ptr;
         if (p) {
             char* refObj = (char*)&((Struct_RefMember_a0*)p)->unk20[0];
-            if (((_InterlockedExchangeAdd((volatile long*)&((NiRefObject*)refObj)->_refCount, -1) - 1) & 0x3FF) == 0) {
+            if (((_InterlockedExchangeAdd(&((NiRefObject*)refObj)->_refCount, -1) - 1) & 0x3FF) == 0) {
                 ((NiRefObject*)refObj)->DeleteThis();
             }
         }
@@ -634,9 +634,9 @@ struct SpinLockGuard_1409df470 {
                 if (l[1] == 1) {
                     l[0] = 0;
                     _mm_mfence();
-                    _InterlockedCompareExchange((volatile long*)&l[1], 0, 1);
+                    _InterlockedCompareExchange(&l[1], 0, 1);
                 } else {
-                    _InterlockedDecrement((volatile long*)&l[1]);
+                    _InterlockedDecrement(&l[1]);
                 }
             }
         }
@@ -820,7 +820,7 @@ struct SmartPtr_1409e0000 {
     __forceinline ~SmartPtr_1409e0000() {
         if (ptr) {
             char* ctrlBlock = ptr + 0x20;  // src: GUESS (medium) refcount block at +0x20
-            if ((_InterlockedExchangeAdd((volatile long*)&((NiRefObject*)ctrlBlock)->_refCount, -1) - 1 & 0x3FF) == 0) {
+            if ((_InterlockedExchangeAdd(&((NiRefObject*)ctrlBlock)->_refCount, -1) - 1 & 0x3FF) == 0) {
                 ((NiRefObject*)ctrlBlock)->DeleteThis();
             }
         }
@@ -892,7 +892,7 @@ struct SmartPtr_1409e01a0 {
     __forceinline ~SmartPtr_1409e01a0() {
         if (ptr) {
             char* refBlock /* src: GUESS (low) */ = ptr + 0x20;
-            if ((_InterlockedExchangeAdd((volatile long*)&((NiRefObject*)refBlock)->_refCount, -1) - 1 & 0x3FF) == 0) {
+            if ((_InterlockedExchangeAdd(&((NiRefObject*)refBlock)->_refCount, -1) - 1 & 0x3FF) == 0) {
                 ((NiRefObject*)refBlock)->DeleteThis();
             }
         }
@@ -965,7 +965,7 @@ struct SmartPtr_1409e0340 {
     __forceinline ~SmartPtr_1409e0340() {
         if (ptr) {
             char* sub = ptr + 0x20;
-            if ((_InterlockedExchangeAdd((volatile long*)&((NiRefObject*)sub)->_refCount, -1) - 1 & 0x3FF) == 0) {
+            if ((_InterlockedExchangeAdd(&((NiRefObject*)sub)->_refCount, -1) - 1 & 0x3FF) == 0) {
                 ((NiRefObject*)sub)->DeleteThis();
             }
         }
@@ -1030,8 +1030,6 @@ extern "C" void sub_1409f2470(char* queue, long long member);
 extern "C" void sub_1409f2300(char* queue, long long member);
 extern "C" void sub_1409f4580(char* queue, long long member);
 extern "C" void sub_1409f32d0(char* queue, long long member);
-// Opaque_1409e3870_targetRef: an object the code only passes on; src: SHAPE (class not known)
-struct Opaque_1409e3870_targetRef;
 extern "C" bool Actor_HasLineOfSight_d19f0(void* self, void* reference, bool* outFlag);  // 1409d19f0
 extern "C" void BSFixedString_Release_On_ae1c0();  // 1417ae1c0
 extern "C" void BSFixedString_Release_On_ae220();  // 1417ae220
@@ -1230,9 +1228,9 @@ struct SpinLockGuard_1409e6610 {
                 if (l[1] == 1) {
                     l[0] = 0;
                     _mm_mfence();
-                    _InterlockedCompareExchange((volatile long*)&l[1], 0, 1);
+                    _InterlockedCompareExchange(&l[1], 0, 1);
                 } else {
-                    _InterlockedDecrement((volatile long*)&l[1]);
+                    _InterlockedDecrement(&l[1]);
                 }
             }
         }
@@ -1340,7 +1338,7 @@ bool SkyrimVM::LogToUserLog(u64* key /* src: GUESS (medium) */, void* context__p
             // Walk the chain until the key matches or the chain wraps back to the sentinel.
             while (entry->logName != *key) {
                 entry = (Struct_1409d8d40_entry*)entry->next;
-                if ((char*)entry == (char*)this->userLogMap.sentinel)
+                if (entry == this->userLogMap.sentinel)
                     goto L8;
             }
             {
@@ -1360,9 +1358,9 @@ L8:
             if (lock[1] == 1) {
                 lock[0] = 0;
                 _mm_mfence();
-                _InterlockedCompareExchange((volatile long*)(lock + 1), 0, 1);
+                _InterlockedCompareExchange((lock + 1), 0, 1);
             } else {
-                _InterlockedDecrement((volatile long*)(lock + 1));
+                _InterlockedDecrement((lock + 1));
             }
         }
     }
@@ -1420,7 +1418,7 @@ long long SkyrimVM::WaitMenuModeTime(float timeoutSec /* src: GUESS (medium) */,
 unsigned SkyrimVM::UnregisterForUpdateGameTime(__int64 handle /* src: GUESS (low) */) {
     SKD_FN(1409d9990);
     ModuleTlsBlock* tls = (ModuleTlsBlock*)*((char**)__readgsqword(0x58) + (g_tls_index));  // src: GUESS (medium) per-thread storage base
-    TagScope_1409d9990 g((unsigned*)&tls->memContext);  // src: GUESS (low) RAII tag restore
+    TagScope_1409d9990 g(&tls->memContext);  // src: GUESS (low) RAII tag restore
 
     unsigned* lock = (unsigned*)&this->queuedOnUpdateEventLock;  // src: GUESS (medium) owner lock
     BSRecursiveLock_Lock(lock, 0);
@@ -1436,9 +1434,9 @@ unsigned SkyrimVM::UnregisterForUpdateGameTime(__int64 handle /* src: GUESS (low
         if (lock[1] == 1) {
             lock[0] = 0;
             _mm_mfence();
-            _InterlockedCompareExchange((volatile long*)(lock + 1), 0, 1);
+            _InterlockedCompareExchange((lock + 1), 0, 1);
         } else {
-            _InterlockedDecrement((volatile long*)(lock + 1));
+            _InterlockedDecrement((lock + 1));
         }
         return g.old;
     }
@@ -1540,7 +1538,7 @@ int SkyrimVM::UnregisterForTrackedStatsEvent(unsigned long long key /* src: GUES
                     break;
                 }
                 entry = (Struct_1409da4d0_entry*)entry->next;
-            } while ((unsigned long long*)entry != (unsigned long long*)(*(clib::BSTScatterTable*)&this->registeredSleepEvents.entries).entries);
+            } while (entry != (*(clib::BSTScatterTable*)&this->registeredSleepEvents.entries).entries);
         }
     }
     return result;
@@ -1860,7 +1858,7 @@ BSEventNotifyControl SkyrimVM::ProcessEvent_1409dfc80(void* a2__p) {
     int mode = event->eventType;
     if (mode == 0) {
         void* v = vmBase->virtualMachine;
-        TrapHitArguments args(((char*)event), v);
+        TrapHitArguments args(event, v);
         ((BSScript__IVirtualMachine*)v)->SendEvent((uint64_t)handle, &g_strOnTrapHitStart, &args);
         ((SkyrimVM*)((char*)vmBase - 0x150))->RelayEvent(handle, &g_strOnTrapHitStart, &args, 0);
     } else if (mode == 1) {
@@ -1871,7 +1869,7 @@ BSEventNotifyControl SkyrimVM::ProcessEvent_1409dfc80(void* a2__p) {
         ((SkyrimVM*)((char*)vmBase - 0x150))->RelayEvent(handle, &g_strOnTrapHitStop, &args, 0);
     } else if (mode == 2) {
         void* v = vmBase->virtualMachine;
-        TrapHitArguments args(((char*)event), v);
+        TrapHitArguments args(event, v);
         ((BSScript__IVirtualMachine*)v)->SendEvent((uint64_t)handle, &g_strOnTrapHit, &args);
         ((SkyrimVM*)((char*)vmBase - 0x150))->RelayEvent(handle, &g_strOnTrapHit, &args, 0);
     }
@@ -2337,9 +2335,9 @@ void SkyrimVM::UpdateLOSEvents() {
         if (entry) {
             TESForm* viewerForm = TESForm_GetFormByNumericID(entry->viewerFormID);  // src: GUESS (medium) form lookup by viewer ID
             TESForm* targetForm = TESForm_GetFormByNumericID(entry->targetFormID);  // src: GUESS (medium) form lookup by target ID
-            Opaque_1409e3870_targetRef* targetRef = (Opaque_1409e3870_targetRef*)(targetForm ? (void*)targetForm->AsReference2() : nullptr);
+            TESObjectREFR* targetRef = (targetForm ? targetForm->AsReference2() : nullptr);
             if (viewerForm) {
-                void* viewerActor = (viewerForm->formType == FormType::kActorCharacter) ? ((void*)viewerForm) : nullptr;
+                void* viewerActor = (viewerForm->formType == FormType::kActorCharacter) ? (viewerForm) : nullptr;
                 if (viewerActor && targetRef) {
                     // Actor::CalculateLOS; also reports completion through `done`.
                     bool hasLOS = Actor_HasLineOfSight_d19f0(viewerActor, targetRef, &done);
@@ -2350,7 +2348,7 @@ void SkyrimVM::UpdateLOSEvents() {
                         char** eventName = hasLOS ? &g_SkyrimVM_UpdateLOSEvents_data : &g_strOnLostLOS;
                         BSScript__IVirtualMachine* vm = this->impl;  // src: GUESS (medium) script VM pointer
                         {
-                            LOSEventArguments args(viewerActor, (void*)targetRef, (void*)vm);
+                            LOSEventArguments args(viewerActor, targetRef, vm);
                             vm->SendEvent(entry->handle, eventName, &args);
                         }
                         removeEntry = (entry->mode <= 1);
@@ -2533,8 +2531,8 @@ bool SkyrimVM::Load(BSScript__IHandleReaderWriter* reader /* src: GUESS (low) */
             clib::BSTArray<void>* itemArray = (clib::BSTArray<void>*)&this->queuedLOSEventChecks;  // src: GUESS (medium)
             unsigned int slot;  // src: GUESS (low)
             {
-                IAllocatorFunctor allocFunctor(((char*)itemArray));  // src: GUESS (medium)
-                slot = BSTArrayBase_AddUninitialized((unsigned*)&itemArray->size, &allocFunctor, itemArray->capacity, 8);
+                IAllocatorFunctor allocFunctor(itemArray);  // src: GUESS (medium)
+                slot = BSTArrayBase_AddUninitialized(&itemArray->size, &allocFunctor, itemArray->capacity, 8);
             }
             if (slot != 0xFFFFFFFFu) {
                 ((RefItem**)((*(unsigned long long*)&itemArray->data)))[slot] = itemRef.p;

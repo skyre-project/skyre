@@ -4,6 +4,7 @@
 // vertex (scaled by a4), +0x20 / +0x28 set the two colour slots, derived from the style table at a1+0xF8
 // (0x38-byte entries, count a1+0x100) and a1+0x10C. Then the triangle index triples (3 x u16 per record,
 // a1+0xD0 pages, count a1+0xB8) are appended to the u16 array at a3+0x18.
+#include "types/GFxVertexArray.h"
 
 namespace {
 // Struct_140e96cd0_unkF8_el: the fields this code uses; src: SHAPE (4 accesses, class not known)
@@ -22,16 +23,6 @@ struct Struct_140e96cd0_a3 {
     unsigned char indices[0x8];  // 18  src: SHAPE (embedded object: address only); name src: GUESS (medium)
 };
 static_assert(sizeof(Struct_140e96cd0_a3) == 0x20, "Struct_140e96cd0_a3 layout");
-}
-
-namespace {
-// Struct_140e96cd0_a2: the part of an object this function uses; src: SHAPE (a view, class not known)
-struct Struct_140e96cd0_a2 {
-    unsigned char _pad_0[0x8];
-    unsigned long long vertices;           // 08  src: GUESS (medium)
-    void* vertexFormat;                        // 10  src: GUESS (medium)
-};
-static_assert(sizeof(Struct_140e96cd0_a2) == 0x18, "Struct_140e96cd0_a2 layout");
 }
 
 namespace {
@@ -115,17 +106,17 @@ inline void pushU16(void** v, unsigned short value) {
 }  // namespace
 
 // locals: src: GUESS (confidence: medium) (named from their use)
-extern "C" char sub_140e96cd0(Struct_140e96cd0_a1* shapeData /* src: GUESS (medium) */, Struct_140e96cd0_a2* vertexArray /* src: GUESS (medium) */, Struct_140e96cd0_a3* indexArray /* src: GUESS (medium) */, float scale /* src: GUESS (medium) */) {
+extern "C" char sub_140e96cd0(Struct_140e96cd0_a1* shapeData /* src: GUESS (medium) */, GFxVertexArray* vertexArray /* src: GUESS (medium) */, Struct_140e96cd0_a3* indexArray /* src: GUESS (medium) */, float scale /* src: GUESS (medium) */) {
     GFxVertexArray_Resize((unsigned int*)vertexArray, shapeData->vertexCount);
-    int type = *(int*)vertexArray->vertexFormat;
+    int type = *(int*)vertexArray->pVertexDesc;
     int styleCount = shapeData->fills ? shapeData->fillCount : 0;
     unsigned int i = 0;
     if (shapeData->vertexCount) {
         do {
             char* page = ((char**)shapeData->vertexPages)[i >> 8];
             Struct_140e96cd0_rec* rec = &((Struct_140e96cd0_rec*)page)[(unsigned char)i];
-            Struct_140e96cd0_info* info = (Struct_140e96cd0_info*)*(char**)&vertexArray->vertexFormat;
-            char* ptr = (char*)(vertexArray->vertices) + (unsigned int)(info->vertexSize * i);
+            Struct_140e96cd0_info* info = (Struct_140e96cd0_info*)*(char**)&vertexArray->pVertexDesc;
+            char* ptr = (char*)(vertexArray->pData) + (unsigned int)(info->vertexSize * i);
             void* obj = info->vertexWriter;
             Struct_140e96cd0_vt* vt = (Struct_140e96cd0_vt*)*(void***)obj;
             ((EmitFn)vt->unk08)(obj, ptr, scale * *(float*)rec, scale * rec->y, 0);

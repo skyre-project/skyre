@@ -6,7 +6,7 @@
 #include "types/BGSAttackDataMap.h"
 #include <intrin.h>
 #include <stdint.h>
-#include "types/Struct_140449d80.h"
+#include "types/BGSAttackData.h"
 #include "types/TESFile.h"
 #include <stddef.h>
 #include "types/TESForm.h"
@@ -285,7 +285,7 @@ extern "C" char desc_1420de438[];
 namespace {
 // drop one reference of a {vtable*, long refcount} object; slot 1 of the vtable destroys it
 __forceinline void Release(char* obj) {
-    if (_InterlockedExchangeAdd((volatile long*)&((NiRefObject*)obj)->_refCount, -1) == 1)
+    if (_InterlockedExchangeAdd(&((NiRefObject*)obj)->_refCount, -1) == 1)
         ((NiRefObject*)obj)->DeleteThis();
 }
 
@@ -328,7 +328,7 @@ __forceinline char* Acquire(Struct_14044a060_Acquire_entry* entry) {
         char* p = entry->unk08;
         if (p) {
             v = p;
-            _InterlockedIncrement((volatile long*)&((NiRefObject*)p)->_refCount);
+            _InterlockedIncrement(&((NiRefObject*)p)->_refCount);
         }
     }
     return v;
@@ -350,11 +350,11 @@ struct RefRel {
 }
 namespace {
 __forceinline void ref_release(char* obj /* src: GUESS (medium) */) {
-    if (_InterlockedExchangeAdd((volatile long*)&((NiRefObject*)obj)->_refCount, -1) == 1)
+    if (_InterlockedExchangeAdd(&((NiRefObject*)obj)->_refCount, -1) == 1)
         ((NiRefObject*)obj)->DeleteThis();
 }
 __forceinline void ref_add(char* obj /* src: GUESS (medium) */) {
-    _InterlockedIncrement((volatile long*)&((NiRefObject*)obj)->_refCount);
+    _InterlockedIncrement(&((NiRefObject*)obj)->_refCount);
 }
 }
 extern "C" void operator_delete_sized(void* block, unsigned int size);  // 1415a743c
@@ -408,7 +408,7 @@ void BGSAttackDataMap::Clear() {
                     NiRefObject* refHandle = (NiRefObject*)*(volatile long**)&entry->attackData;  // src: GUESS (low) (refcounted object held by entry)
                     if (refHandle) {
                         // Drop the reference; release the object when this was the last one.
-                        if (_InterlockedExchangeAdd((volatile long*)&refHandle->_refCount, -1) == 1)
+                        if (_InterlockedExchangeAdd(&refHandle->_refCount, -1) == 1)
                             refHandle->DeleteThis();
                     }
                     BSFixedString_Release((clib::BSFixedString*)entry);
@@ -432,7 +432,7 @@ void BGSAttackDataMap::Load(void* /*a2*/, TESFile* stream /* src: GUESS (high) *
     // 0x444B5441 = 'ATKD', 0x524B5441 = 'ATKR' (little-endian FourCC)
     unsigned sig /* src: GUESS (high) */ = stream->GetCurrentSubRecordType();
     if (sig == 0x444B5441) {
-        Struct_140449d80* mem = (Struct_140449d80*)MemoryManager::Instance().Allocate(0x50, 0, false);
+        BGSAttackData* mem = (BGSAttackData*)MemoryManager::Instance().Allocate(0x50, 0, false);
         void* allocMem /* src: GUESS (medium) */ = mem;
         AttackDataObj* obj = mem ? (AttackDataObj*)BGSAttackData_ctor((BGSAttackData*)mem) : nullptr;
         SmartPtr sp(obj);
@@ -509,7 +509,7 @@ void BGSAttackDataMap::InitItem(TESForm* loadFile /* src: GUESS (medium) */) {
         return;
     BGSAttackDataMap* raceMap = race->attackDataMap;  // src: GUESS (medium)
     if (raceMap)
-        _InterlockedIncrement((volatile long*)&raceMap->_refCount);
+        _InterlockedIncrement(&raceMap->_refCount);
 
     Iter entryIterator = Begin((char*)this);
     unsigned long long range[2] = {(unsigned long long)entryIterator.cur, (unsigned long long)entryIterator.end};  // src: GUESS (low)
@@ -609,11 +609,11 @@ void BGSAttackDataMap::Copy(Struct_14044a880* other /* src: GUESS (medium) */) {
         do {
             ++cur;
         } while ((char*)cur < end && !cur->next);
-        Struct_140449d80* mem = (Struct_140449d80*)MemoryManager::Instance().Allocate(0x50, 0, 0);  // src: GUESS (medium) (raw allocation)
+        BGSAttackData* mem = (BGSAttackData*)MemoryManager::Instance().Allocate(0x50, 0, 0);  // src: GUESS (medium) (raw allocation)
         BGSAttackData* newObj = (BGSAttackData*)(mem ? (char*)BGSAttackData_ctor((BGSAttackData*)mem) : 0);  // src: GUESS (medium) (new clone)
         BGSAttackData* newObjOwned = newObj;  // src: GUESS (medium)
         if (newObj)
-            _InterlockedIncrement((volatile long*)&newObj->_refCount);
+            _InterlockedIncrement(&newObj->_refCount);
         RefRel newGuard(((char*)newObj));  // src: GUESS (low)
         BSFixedString_assign_b11e0((char**)&newObj->event, (char**)&srcEntry->event);
         Struct_14044a880_dst* dst = (Struct_14044a880_dst*)&newObj->data;  // src: GUESS (medium)
@@ -641,7 +641,7 @@ void BGSAttackDataMap::Copy(Struct_14044a880* other /* src: GUESS (medium) */) {
             _invalid_parameter_noinfo();
         }
         char insertedFlag;  // src: GUESS (low) (out-param for sub_14044ade0)
-        ((void (*)(void* a, void* b, void* c, void* d))BSTHashMap_Insert_4ade0)((char*)SCATTER_BODY(&this->attackDataMap), &newObj->event, &newObjOwned, &insertedFlag);
+        ((void (*)(void* a, void* b, void* c, void* d))BSTHashMap_Insert_4ade0)(SCATTER_BODY(&this->attackDataMap), &newObj->event, &newObjOwned, &insertedFlag);
     }
 }
 
@@ -712,7 +712,7 @@ namespace {
 struct ScatterOwner_14044b030 {
     BGSAttackDataMap* owner;
     ~ScatterOwner_14044b030() {
-        BGSAttackDataMap_ReleaseEntries((char*)SCATTER_BODY(&owner->attackDataMap), (void (*)(void*, void*))(void (*)())EmptyFunction_4b170, true);
+        BGSAttackDataMap_ReleaseEntries(SCATTER_BODY(&owner->attackDataMap), (void (*)(void*, void*))(void (*)())EmptyFunction_4b170, true);
     }
 };
 }

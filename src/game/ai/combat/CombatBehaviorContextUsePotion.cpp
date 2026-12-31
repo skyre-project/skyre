@@ -9,7 +9,7 @@
 #include "types/TESForm.h"
 #include "global_names.h"  // global names
 #include "types/Struct_1408d0b00.h"
-#include "types/Struct_1408b3f80.h"
+#include "types/CombatInventoryItemMagicT.h"
 struct BGSSaveGameBuffer;
 struct TESForm;
 extern "C" void CombatBehaviorContextMagic_SaveGame(void* self, BGSSaveGameBuffer* x);
@@ -51,10 +51,10 @@ AlchemyItem* CombatBehaviorContextUsePotion::LoadGame(BGSLoadGameBuffer* form /*
 
 // sub_1408d7c70  name: CombatBehaviorContextUsePotion::CombatBehaviorContextUsePotion  // src: LE_MAP (??0CombatBehaviorContextUsePotion@@QAE@PAVCombatInventoryItem@@@Z, best candidate within its source file (tools: small pool), confidence: low: score 7.2, 3.5 above the next one)
 // sub_1408d7c70: calls sub_1408b3f80(a1,a2), stores a2[2] into a1[4], returns a1
-Struct_1408d0b00* CombatBehaviorContextUsePotion::Construct_1408d7c70(Struct_1408b3f80* src /* src: GUESS (medium) */) {
+Struct_1408d0b00* CombatBehaviorContextUsePotion::Construct_1408d7c70(CombatInventoryItemMagicT* src /* src: GUESS (medium) */) {
     SKD_FN(1408d7c70);
     Struct_1408d0b00* self /* src: GUESS (medium) */ = (Struct_1408d0b00*)this;
-    CombatBehaviorContextMagic_ctor(self, (CombatInventoryItemMagicT*)src);  // src: GUESS (low)
+    CombatBehaviorContextMagic_ctor(self, src);  // src: GUESS (low)
     // copy the source's slot 2 into self's slot 4 after InitState
     self->unk20 = src->item;
     return self;  // src: GUESS (low)

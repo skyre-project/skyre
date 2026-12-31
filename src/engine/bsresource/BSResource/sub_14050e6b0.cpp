@@ -1,6 +1,7 @@
 // name: BSResource::GlobalTree::FindEntry  // src: GUESS (confidence: medium) (lock-guarded bucket lookup by key, ref-count bump on hit, falls back to OpenRecordStream on miss)
 // sub_14050e6b0: locked (or unlocked when R9B set) lookup of a keyed entry; stores result to *out and returns non-null flag.
 #include "types/Struct_140ec9c20.h"
+#include "types/BPlusTreeCursorState.h"
 #include <windows.h>
 #include <intrin.h>
 #include "global_names.h"  // global names
@@ -31,9 +32,6 @@ struct Struct_14050e6b0_out {
 };
 static_assert(sizeof(Struct_14050e6b0_out) == 0x8, "Struct_14050e6b0_out layout");
 }
-
-// Opaque_14050e6b0_entryPtr: an object the code only passes on; src: SHAPE (class not known)
-struct Opaque_14050e6b0_entryPtr;
 
 namespace {
 // Struct_14050e6b0_entry: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
@@ -114,7 +112,7 @@ extern "C" bool sub_14050e6b0(Struct_14050e6b0_self* self /* src: GUESS (high) (
         _InterlockedDecrement((volatile long*)&lock->lock);
         if (!result) {
             Guard16 g;  // src: GUESS (medium) (resolver guard object, ctor/dtor bracket the lookup)
-            Opaque_14050e6b0_entryPtr* entryPtr = nullptr;  // src: GUESS (low) (out-param filled by sub_140ec8700)
+            BPlusTreeCursorState* entryPtr = nullptr;  // src: GUESS (low) (out-param filled by sub_140ec8700)
             int status = 0;  // src: GUESS (low) (out-param for sub_140ec87d0)
             if (BSResource_BPlusTree_Cursor_RefreshEntry((BPlusTreeCursorState*)(g.buf + 8), key, &entryPtr)) {
                 result = (Struct_14050e6b0_result*)BSResource_EntryDB_FindOrInsertEntry(lock, key);

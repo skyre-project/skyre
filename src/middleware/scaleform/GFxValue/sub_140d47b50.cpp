@@ -1,6 +1,7 @@
 // name: GFxMovieRoot::FinalizeProcessFocusKey  // src: GUESS (confidence: medium) (takes over the character found by the focus key as the new focus of its group)
 // locals: src: GUESS (confidence: medium) (named from their use)
 // sub_140d47b50: indexed record lookup, handle swap, field copy and flag update.
+#include "types/GFxMovieRoot.h"
 
 namespace {
 // Struct_140d47b50_self: the fields this code uses; src: SHAPE (1 accesses, class not known)
@@ -27,15 +28,6 @@ struct Struct_140d47b50_self_b {
     float unk2690;                      // 2690
     unsigned char isFocusRectShown;              // 2694  src: GUESS (low)
 };
-}
-
-namespace {
-// Struct_140d47b50_a1: a record only this function uses, as far as it is known; src: SHAPE (class not known)
-struct Struct_140d47b50_a1 {
-    unsigned char _pad_0[0x25E0];
-    unsigned int movieFlags;  // 25E0  src: GUESS (low)
-};
-static_assert(sizeof(Struct_140d47b50_a1) == 0x25E4, "Struct_140d47b50_a1 layout");
 }
 
 namespace {
@@ -70,7 +62,7 @@ extern "C" char GRefCountNTSImpl_Release(void* p);  // 140cf3270
 extern "C" void GFxMovieRoot_QueueSetFocusTo(char* self, void* p, int z, unsigned int b, int two);  // 140d4f710
 
 // locals: src: GUESS (confidence: medium) (named from their use)
-extern "C" char sub_140d47b50(Struct_140d47b50_a1* self, Struct_140d47b50_a2* pfocusInfo /* src: GUESS (medium) */) {
+extern "C" char sub_140d47b50(GFxMovieRoot* self, Struct_140d47b50_a2* pfocusInfo /* src: GUESS (medium) */) {
     size_t unk26 = pfocusInfo->controllerIndex;
     size_t groupOffset = 0x50 * (size_t)((Struct_140d47b50_self*)((char*)self + unk26))->focusGroupIndex;
     char r = unk26;
@@ -101,7 +93,7 @@ extern "C" char sub_140d47b50(Struct_140d47b50_a1* self, Struct_140d47b50_a2* pf
                     else
                         f = (*(int (**)(void*))(*(char**)ch + 0x160))(ch) != 4;
                     ((Struct_140d47b50_self_b*)((char*)self + groupOffset))->isFocusRectShown = f;
-                    self->movieFlags |= 0x400u;
+                    self->Flags |= 0x400u;
                     r = f;
                 }
                 if (newCharacter)

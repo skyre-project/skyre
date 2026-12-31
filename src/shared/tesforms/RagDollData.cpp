@@ -16,7 +16,7 @@
 #include "types/NiAVObject.h"
 #include "types/bhkWorld.h"
 #include <windows.h>
-#include "types/Struct_14024b4e0.h"
+#include "types/RagDollData.h"
 #include "types/bhkNiCollisionObject.h"
 #include "types/bhkSPCollisionObject.h"
 #include "types/NiCollisionObject.h"
@@ -246,7 +246,7 @@ __forceinline char visitChildren(char* a2Arg, VisitFn fn) {
                 char* base = (char*)&((Struct_14024b620_visitChildren_obj*)obj)->unk48;
                 if (((Struct_14024b620_visitChildren_obj*)obj)->unk40 >= 0)
                     base = ((Struct_14024b620_visitChildren_obj*)obj)->unk48;
-                r = fn(&flag, (char*)&((Struct_visitChildren_base_el*)base)[(unsigned long long)i]);
+                r = fn(&flag, &((Struct_visitChildren_base_el*)base)[(unsigned long long)i]);
                 ++i;
             }
         }
@@ -655,8 +655,8 @@ bool RagDollData::UpdateReferenceFromData(TESObjectREFR* ref /* src: GUESS (high
     if (ref) {
         if (TESObjectREFR_Get3D2(ref) && settings->boneCount) {
             NiAVObject* node = TESObjectREFR_Get3D2(ref);  // src: GUESS (medium) (ref's 3D node)
-            NiAVObject* node3d = (NiAVObject*)(node ? (void*)node->AsNode() : 0);  // src: GUESS (medium) (node3d from node vtbl +0x18)
-            TESObjectREFR* actor = (TESObjectREFR*)(((char)ref->formType == 0x3e) ? (char*)ref : 0);  // src: GUESS (medium) (type tag 0x3e check)
+            NiAVObject* node3d = (node ? node->AsNode() : 0);  // src: GUESS (medium) (node3d from node vtbl +0x18)
+            TESObjectREFR* actor = (((char)ref->formType == 0x3e) ? ref : 0);  // src: GUESS (medium) (type tag 0x3e check)
             if (actor) {
                 BSFadeNode* rootObj = (BSFadeNode*)ref->Get3D2();  // src: GUESS (low) (ref vtbl +0x380 result) [retyped vcall BSFadeNode: GUESS (confidence: medium), read off the code]
                 float dx = settings->bip01Rot, dy = settings->bip01RotY, dz = settings->bip01RotZ;  // src: GUESS (high) (rotation delta components)
@@ -752,7 +752,7 @@ unsigned char RagDollData::CountRagDollBones(void* self__p) {
 // sub_14024bdd0  name: RagDollData::UpdateRagDollDataFromNode  // src: FO4_PDB (order: between 14024bca0 and 14024c2d0; position, no other candidate close, callees or strings agree, 1 direct neighbour paired; FO4 size 433, here 271)
 unsigned char RagDollData::UpdateRagDollDataFromNode(void* node__p, unsigned* index /* src: GUESS (medium) */, char mode /* src: GUESS (medium) */) {
     SKD_FN(14024bdd0);
-    Struct_14024b4e0* ctx /* src: GUESS (low) */ = (Struct_14024b4e0*)this;
+    RagDollData* ctx /* src: GUESS (low) */ = this;
     Struct_14024bdd0_node* node /* src: GUESS (medium) */ = (Struct_14024bdd0_node*)node__p;
     unsigned char result = 1;  // src: GUESS (medium)
     if (node != 0 && *index < (unsigned)ctx->boneCount) {
@@ -916,7 +916,7 @@ void RagDollData::UpdateBip01NodeFromRagdollData(TESObjectREFR* obj /* src: GUES
         if (candidate) nested = (char*)obj->Get3D2();
     }
     // compare key against the cached 3-float value at ((char*)DAT_14331c458)/460
-    if (key[4] != *(float*)((char*)NiPoint3_ZERO) || ((Struct_14024c1e0_DAT_14331c458*)((char*)NiPoint3_ZERO))->y != key[5] || *(float*)g_HighProcessData_ctor_float_2 != key[6]) {
+    if (key[4] != *(float*)(NiPoint3_ZERO) || ((Struct_14024c1e0_DAT_14331c458*)(NiPoint3_ZERO))->y != key[5] || *(float*)g_HighProcessData_ctor_float_2 != key[6]) {
         if (nested) {
             Tmp tmp;  // src: GUESS (low)
             ((void (*)(void* out, float a2, float a3, float a4))NiMatrix3_FromEulerAnglesXYZ)(tmp.v8, key[4], key[5], key[6]);

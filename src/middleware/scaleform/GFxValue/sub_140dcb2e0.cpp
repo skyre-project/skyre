@@ -3,6 +3,7 @@
 
 #include <cstdint>
 #include "global_names.h"
+#include "types/GASObject.h"
 
 namespace {
 // Struct_140dcb2e0_loader: the part of the loader the native reads; src: SHAPE (class not known)
@@ -28,12 +29,6 @@ struct Struct_140dcb2e0_shared {
 };
 static_assert(sizeof(Struct_140dcb2e0_shared) == 0x78, "Struct_140dcb2e0_shared layout");
 
-// Struct_140dcb2e0_object: a value made by the environment; src: SHAPE (class not known)
-struct Struct_140dcb2e0_object {
-    unsigned char _pad_0[0x10];
-    unsigned int refBits;  // 10  src: GUESS (medium) (low 26 bits are the count, the rest are flags)
-};
-static_assert(sizeof(Struct_140dcb2e0_object) == 0x14, "Struct_140dcb2e0_object layout");
 
 // Struct_140dcb2e0_manager: the manager the environment returns; src: SHAPE (class not known)
 struct Struct_140dcb2e0_manager {
@@ -94,7 +89,7 @@ extern "C" char sub_140dcb2e0(Struct_140dcb2e0_call* self /* src: GUESS (high) *
 
     Struct_140dcb2e0_env* env = self->env;
     Struct_140dcb2e0_loader* loader = env->loader;
-    Struct_140dcb2e0_object* object = static_cast<Struct_140dcb2e0_object*>(
+    GASObject* object = static_cast<GASObject*>(
         GASEnvironment_OperatorNew_2c5e0(env, loader->packageName, loader->className, 0, -1));
     GASSharedObject_SetDataObject(shared, env, object);
 
@@ -112,9 +107,9 @@ extern "C" char sub_140dcb2e0(Struct_140dcb2e0_call* self /* src: GUESS (high) *
     }
 
     if (object) {
-        unsigned int refBits = object->refBits;
+        unsigned int refBits = object->RefCount;
         if (refBits & 0x3FFFFFF) {
-            object->refBits = refBits - 1;
+            object->RefCount = refBits - 1;
             result = GRefCountBaseGC_323_ReleaseInternal(object);
         } else {
             result = refBits;

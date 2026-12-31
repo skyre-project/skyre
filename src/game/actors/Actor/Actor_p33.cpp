@@ -12,8 +12,6 @@
 #include <stdint.h>
 #include "global_names.h"  // global names
 
-// Opaque_1406d8eb0_timeoutCaster: an object the code only passes on; src: SHAPE (class not known)
-struct Opaque_1406d8eb0_timeoutCaster;
 extern "C" FixedStrings* FixedStrings_GetSingleton(void);  // 1401544f0
 extern "C" void MagicCaster_FinishCast(long long* self);  // 1405cd6b0
 extern "C" void MagicCaster_PrepareCastingSounds(ActorMagicCaster* self, void* arg);  // 1405cd900
@@ -81,7 +79,7 @@ void Actor::UpdateShout(float deltaTime /* src: GUESS (medium) */) {
 
     case 1:
         if (updatedTime < fShoutTime1) {
-            if ((void*)this != TESObjectREFR_pPlayerRefr || PlayerControls_IsShoutButtonHeld(PlayerControls_pInstance)) {
+            if (this != TESObjectREFR_pPlayerRefr || PlayerControls_IsShoutButtonHeld(PlayerControls_pInstance)) {
                 return;
             }
         }
@@ -101,7 +99,7 @@ void Actor::UpdateShout(float deltaTime /* src: GUESS (medium) */) {
 
     case 2: {
         if (updatedTime < fShoutTime2) {
-            if ((void*)this != TESObjectREFR_pPlayerRefr || PlayerControls_IsShoutButtonHeld(PlayerControls_pInstance)) {
+            if (this != TESObjectREFR_pPlayerRefr || PlayerControls_IsShoutButtonHeld(PlayerControls_pInstance)) {
                 return;
             }
         }
@@ -118,7 +116,7 @@ void Actor::UpdateShout(float deltaTime /* src: GUESS (medium) */) {
             AIProcess_SetHigh_CurrentShoutVariation((char*)this->currentProcess, (char*)(uintptr_t)shoutLevel);
         }
     LABEL_24:
-        if ((void*)this == TESObjectREFR_pPlayerRefr && (unsigned int)(stageId - 0x33) <= 1) {
+        if (this == TESObjectREFR_pPlayerRefr && (unsigned int)(stageId - 0x33) <= 1) {
             this->StopCurrentDialogue();
             this->boolBits |= 0x100u;
         }
@@ -154,7 +152,7 @@ void Actor::UpdateShout(float deltaTime /* src: GUESS (medium) */) {
                 char byteFlag = (char)(uintptr_t)shoutWord;  // src: GUESS (low)
                 FixedStrings* form = FixedStrings_GetSingleton();  // src: GUESS (low)
                 static_cast<IAnimationGraphManagerHolder&>(*this).GetGraphVariableImpl3(&form->isShouting, &byteFlag);
-                if ((void*)this == TESObjectREFR_pPlayerRefr) {
+                if (this == TESObjectREFR_pPlayerRefr) {
                     ActorEquipManager_ClearEquipSlot(g_MainInitializeAfterDataLoad_ptr);
                 }
                 if (byteFlag == (char)(uintptr_t)shoutWord) {
@@ -166,7 +164,7 @@ void Actor::UpdateShout(float deltaTime /* src: GUESS (medium) */) {
         if (updatedTime <= fShoutTimeout) {
             return;
         }
-        Opaque_1406d8eb0_timeoutCaster* timeoutCaster = (Opaque_1406d8eb0_timeoutCaster*)((long long* (*)(void*, int))(*(const Actor_vtbl**)(this))->GetMagicCaster)(this, 2);  // src: GUESS (medium)
+        MagicCaster* timeoutCaster = (MagicCaster*)((long long* (*)(void*, int))(*(const Actor_vtbl**)(this))->GetMagicCaster)(this, 2);  // src: GUESS (medium)
         MagicCaster_FinishCast((long long*)timeoutCaster);
         proc = this->currentProcess;
         ((void (*)(char*, char, const char*))AIProcess_FinishCurrentShout)(
@@ -175,7 +173,7 @@ void Actor::UpdateShout(float deltaTime /* src: GUESS (medium) */) {
     }
 
     case 5:
-        if ((void*)this == TESObjectREFR_pPlayerRefr && PlayerControls_IsShoutButtonHeld(PlayerControls_pInstance)) {
+        if (this == TESObjectREFR_pPlayerRefr && PlayerControls_IsShoutButtonHeld(PlayerControls_pInstance)) {
             return;
         }
     LABEL_43:

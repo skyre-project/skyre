@@ -1,6 +1,7 @@
 // InventoryMenu: the methods of the class, one per function of the original (docs/code-layout.md).
 // Layout: types/InventoryMenu.h
 #include "types/GFxMovieView.h"
+#include "types/GFxValue.h"
 #include "types/NiRefObject.h"
 #include "types/InventoryChanges.h"
 #include "types/BSScaleformManager.h"
@@ -68,14 +69,6 @@ struct Struct_1409452b0_v7 {
 static_assert(sizeof(Struct_1409452b0_v7) == 0x1B, "Struct_1409452b0_v7 layout");
 }
 
-// Opaque_1409451e0_p: an object the code only passes on; src: SHAPE (class not known)
-struct Opaque_1409451e0_p;
-
-// Opaque_1409452b0_v9: an object the code only passes on; src: SHAPE (class not known)
-struct Opaque_1409452b0_v9;
-
-// Opaque_1409458f0_obj: an object the code only passes on; src: SHAPE (class not known)
-struct Opaque_1409458f0_obj;
 struct VObj;
 extern "C" char DAT_141978208[];
 extern "C" char DAT_141978250[];
@@ -614,8 +607,6 @@ struct InventoryChanges;
 struct TESBoundObject;
 // Opaque_140228c60_found: an object the code only passes on; src: SHAPE (class not known)
 struct Opaque_140228c60_found;
-namespace {
-}
 struct Owner_140945ae0;
 struct SrcRecord;
 extern "C" void* DAT_1420aecc0;
@@ -852,70 +843,70 @@ long long InventoryMenu::PostDisplay() {
 void InventoryMenu::Accept(FxDelegateHandler__CallbackProcessor* a2__p) {
     SKD_FN(140943850);
     FxDelegateArgsProcessor* a2 = (FxDelegateArgsProcessor*)a2__p;
-    (void)((void*)this);
+    (void)(this);
     {
         GFxString s(str_PlaySound);
-        a2->Process(&s, (void*)PlayMenuAcceptSound);
+        a2->Process(&s, PlayMenuAcceptSound);
     }
     {
         GFxString s(str_UpdateItem3D);
-        a2->Process(&s, (void*)InventoryMenu_UpdateItem3D);
+        a2->Process(&s, InventoryMenu_UpdateItem3D);
     }
     {
         GFxString s(str_RequestItemCardInfo);
-        a2->Process(&s, (void*)InventoryMenu_RequestItemCardInfo);
+        a2->Process(&s, InventoryMenu_RequestItemCardInfo);
     }
     {
         GFxString s(str_CloseMenu);
-        a2->Process(&s, (void*)UIMessageQueue_AddMessage_On_43e70);
+        a2->Process(&s, UIMessageQueue_AddMessage_On_43e70);
     }
     {
         GFxString s(str_ShowTweenMenu);
-        a2->Process(&s, (void*)UIMessageQueue_AddMessage_On_43ea0);
+        a2->Process(&s, UIMessageQueue_AddMessage_On_43ea0);
     }
     {
         GFxString s(str_CloseTweenMenu);
-        a2->Process(&s, (void*)InventoryMenu_CloseTweenMenu);
+        a2->Process(&s, InventoryMenu_CloseTweenMenu);
     }
     {
         GFxString s(str_ItemSelect);
-        a2->Process(&s, (void*)InventoryMenu_ItemSelect);
+        a2->Process(&s, InventoryMenu_ItemSelect);
     }
     {
         GFxString s(str_ItemDrop);
-        a2->Process(&s, (void*)InventoryMenu_ItemDrop);
+        a2->Process(&s, InventoryMenu_ItemDrop);
     }
     {
         GFxString s(str_ShowSoulGemList);
-        a2->Process(&s, (void*)InventoryMenu_ShowSoulGemList);
+        a2->Process(&s, InventoryMenu_ShowSoulGemList);
     }
     {
         GFxString s(str_ItemCardListCallback);
-        a2->Process(&s, (void*)InventoryMenu_ItemCardListCallback);
+        a2->Process(&s, InventoryMenu_ItemCardListCallback);
     }
     {
         GFxString s(str_QuantitySliderOpen);
-        a2->Process(&s, (void*)InventoryMenu_QuantitySliderOpen);
+        a2->Process(&s, InventoryMenu_QuantitySliderOpen);
     }
     {
         GFxString s(str_SaveIndices);
-        a2->Process(&s, (void*)InventoryMenu_SaveIndices);
+        a2->Process(&s, InventoryMenu_SaveIndices);
     }
     {
         GFxString s(str_StartMouseRotation);
-        a2->Process(&s, (void*)MenuConfirm_SetTrue);
+        a2->Process(&s, MenuConfirm_SetTrue);
     }
     {
         GFxString s(str_StopMouseRotation);
-        a2->Process(&s, (void*)MenuConfirm_SetFalse);
+        a2->Process(&s, MenuConfirm_SetFalse);
     }
     {
         GFxString s(str_ZoomItemModel);
-        a2->Process(&s, (void*)InventoryMenu_ZoomItemModel);
+        a2->Process(&s, InventoryMenu_ZoomItemModel);
     }
     {
         GFxString s(str_CheckForMouseEquip);
-        a2->Process(&s, (void*)InventoryMenu_CheckForMouseEquip);
+        a2->Process(&s, InventoryMenu_CheckForMouseEquip);
     }
 }
 
@@ -938,7 +929,7 @@ void InventoryMenu::RefreshBottomBar() {
     slotCount = 1;
     InventoryMenu_PopulatePlayerStats(this->bottomBar);
     if (slotCount <= 1) {
-        Opaque_1409451e0_p* p = (Opaque_1409451e0_p*)&slots[3 * slotCount];
+        GFxValue* p = (GFxValue*)&slots[3 * slotCount];
         slotCount++;
         GFxValue_assign((long long*)p, (long long*)this->bottomBar);
     }
@@ -977,7 +968,7 @@ void InventoryMenu::RefreshItemList() {
                     InventoryChanges_RefreshEnchantedWeapons(ownerActor, (char**)inventoryChanges);
                 }
             }
-            Opaque_1409452b0_v9* inventoryItemAt = (Opaque_1409452b0_v9*)inventoryChanges->GetInventoryItemAt(0);
+            InventoryEntryData* inventoryItemAt = (InventoryEntryData*)inventoryChanges->GetInventoryItemAt(0);
             unsigned int i = 1;
             while (inventoryItemAt) {
                 if (InventoryEntryData_IsPlayable((char*)inventoryItemAt)) {
@@ -987,7 +978,7 @@ void InventoryMenu::RefreshItemList() {
                     InventoryEntryData_dtor(inventoryItemAt);
                     operator_delete_sized(inventoryItemAt, 0x18);
                 }
-                inventoryItemAt = (Opaque_1409452b0_v9*)inventoryChanges->GetInventoryItemAt(i);
+                inventoryItemAt = (InventoryEntryData*)inventoryChanges->GetInventoryItemAt(i);
                 ++i;
             }
         }
@@ -1190,7 +1181,7 @@ void InventoryMenu::FlushPendingUpdates() {
                     Struct_1409458f0_res* res = (Struct_1409458f0_res*)Menu_AddListEntry((char*)itemListRaw, *cur, &key);  // src: GUESS (low) lookup result
                     ItemList_WriteSoulLevel((long long*)*cur, (char*)&res->movieObject);
                 } else {
-                    Opaque_1409458f0_obj* obj = (Opaque_1409458f0_obj*)*cur;  // src: GUESS (medium) entry to free
+                    InventoryEntryData* obj = (InventoryEntryData*)*cur;  // src: GUESS (medium) entry to free
                     if (obj) {
                         InventoryEntryData_dtor(obj);
                         typedef void (*FreeFn)(void*, size_t);
@@ -1216,7 +1207,7 @@ void InventoryMenu::FlushPendingUpdates() {
 // InventoryMenu teardown: resets vtable, releases members, optionally frees self (size 0x88).
 InventoryMenu* InventoryMenu::DeletingDtor(unsigned int freeFlags /* src: GUESS (medium) */) {
     SKD_FN(140946460);
-    Guard g = {((void*)this)};
+    Guard g = {(this)};
     (*(void**)this) = vtbl_141978208;  // reset to the base-class vtable first
     UIBlurManager_DecrementBlurCount((char*)g_pUIBlurManager);
     SendHUDMessage_PopHUDMode(str_14196f478);
@@ -1482,7 +1473,7 @@ void InventoryMenu::ItemCardListCallback(FxDelegateArgs* self) {
                 InventoryEntryData* inventoryEntryData = (InventoryEntryData*)soulGem->extraLists;
                 if (!has_kw) {
                     PlayerCharacter* p = (*(PlayerCharacter**)&g_pPlayer);
-                    void* targetObject = inventoryEntryData ? (void*)inventoryEntryData->object : nullptr;
+                    void* targetObject = inventoryEntryData ? inventoryEntryData->object : nullptr;
                     p->RemoveItem((unsigned int*)&removeHandle, (TESForm*)gemObject, 1, 0, (long long)targetObject, (long long)nullptr, (long long)nullptr, (long long)nullptr);
                 } else {
                     ExtraDataList* extraDataList = (ExtraDataList*)(inventoryEntryData ? (char*)inventoryEntryData->object : nullptr);
@@ -1542,7 +1533,7 @@ void InventoryMenu::SetCategoriesList() {
 InventoryEntryData* InventoryMenu::ToggleFavorite() {
     SKD_FN(140945ae0);
     InventoryMenu* listItem /* src: GUESS (low) */ = this;
-    InventoryEntryData* rawEntry = ItemList_GetSelectedEntry((ItemList*)listItem->itemList);  // src: GUESS (medium)
+    InventoryEntryData* rawEntry = ItemList_GetSelectedEntry(listItem->itemList);  // src: GUESS (medium)
     InventoryEntryData* entry = rawEntry;  // src: GUESS (medium)
     if (rawEntry) {
         if (InventoryListUtils_CanFavorite(entry->object)) {

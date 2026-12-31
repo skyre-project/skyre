@@ -1,6 +1,7 @@
 // name: `anonymous namespace'::ActivateChoiceMenuCallbackFunctor::Run  // src: COMMONLIB (by vtable slot, confidence: high: slot 0x1 of IMessageBoxCallback; the name our header has for it from CommonLib; LE: operator())
 // sub_140769000: dialogue / actor response handler with refcounted actor handles and event dispatch
 #include "types/NiRefObject.h"
+#include "types/MagicCaster.h"
 #include "types/ScriptEventSourceHolder.h"
 #include "types/ActivateChoiceMenuCallbackFunctor.h"
 #include <intrin.h>
@@ -17,9 +18,6 @@ struct Struct_140769000_manager {
 };
 static_assert(sizeof(Struct_140769000_manager) == 0x9A8, "Struct_140769000_manager layout");
 }
-
-// Opaque_140769000_caster: an object the code only passes on; src: SHAPE (class not known)
-struct Opaque_140769000_caster;
 
 // Opaque_140769000_handler: an object the code only passes on; src: SHAPE (class not known)
 struct Opaque_140769000_handler;
@@ -124,8 +122,8 @@ extern "C" void sub_140769000(ActivateChoiceMenuCallbackFunctor* self /* src: GU
             char* p = sp.p;  // src: GUESS (low)
             if (handler && p) {
                 char* player = g_pPlayer;  // src: GUESS (medium)
-                Opaque_140769000_caster* caster = (Opaque_140769000_caster*)(*(long long* (**)(void*, int))(*(uintptr_t*)player + 0x2E0))(player, 3);  // src: GUESS (low)
-                MagicCaster_ProcessQuickRelease((MagicCaster*)caster, handler, p, nullptr, 0);
+                MagicCaster* caster = (MagicCaster*)(*(long long* (**)(void*, int))(*(uintptr_t*)player + 0x2E0))(player, 3);  // src: GUESS (low)
+                MagicCaster_ProcessQuickRelease(caster, handler, p, nullptr, 0);
             }
         }
     }

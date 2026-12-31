@@ -1,6 +1,7 @@
 // NativeFunction2: the methods of the class, one per function of the original (docs/code-layout.md).
 // Layout: types/NativeFunction2.h
 #include "types/BSScript__IObjectHandlePolicy.h"
+#include "types/BSScript__Stack.h"
 #include "types/SkyrimScript__HandlePolicy.h"
 #include "types/BSScript__StackFrame.h"
 #include "types/BSScript__NF_util__NativeFunctionBase.h"
@@ -14,9 +15,6 @@
 #include "types/BSScript__Object.h"
 #include "skd_ints.h"
 #include "global_names.h"  // global names
-
-// Opaque_140a2ca20_owner: an object the code only passes on; src: SHAPE (class not known)
-struct Opaque_140a2ca20_owner;
 
 // Opaque_140a323e0_result: an object the code only passes on; src: SHAPE (class not known)
 struct Opaque_140a323e0_result;
@@ -288,7 +286,7 @@ char NativeFunction2::InvokeIntObjectArgs(void* reserved /* src: GUESS (low) */,
     BSScript__StackFrame* callArgs = (BSScript__StackFrame*)callArgs__p;
     SKD_FN(140a2ca20);
     unsigned long long wrapped[6];  // src: GUESS (medium) temporary Variant
-    Opaque_140a2ca20_owner* owner = (Opaque_140a2ca20_owner*)callArgs->parent;  // src: GUESS (medium) owner object of the call
+    BSScript__Stack* owner = callArgs->parent;  // src: GUESS (medium) owner object of the call
     unsigned argIndex = BSScript_Stack_GetPageForFrame((Struct_14149c7d0*)owner, (unsigned long long)callArgs);  // src: GUESS (medium) stack-variable index
     unsigned argCount = callArgs->size;  // src: GUESS (medium) number of arguments
     unsigned intArg = 0;  // src: GUESS (medium) clamped Int argument

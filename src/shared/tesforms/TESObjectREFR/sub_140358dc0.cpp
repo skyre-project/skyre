@@ -1,6 +1,7 @@
 // name: UnLock_Execute  // src: EXE (script command table entry 142080e80 "UnLock": its execute function)
 // sub_140358dc0: call sub_140344ca0 gate, unlock-with-ref-drop path, then optional debug log under TLS flag
 #include "tls_block.h"  // ModuleTlsBlock: typing view of the module TLS block
+#include "types/DoorTeleportData.h"
 #include "types/SCRIPT_PARAMETER.h"
 #include "types/ScriptLocals.h"
 #include "types/Script.h"
@@ -12,9 +13,6 @@
 #include <intrin.h>
 #include "global_names.h"  // global names
 struct TESObjectREFR;
-
-// Opaque_140358dc0_linkedRef: an object the code only passes on; src: SHAPE (class not known)
-struct Opaque_140358dc0_linkedRef;
 
 extern "C" unsigned char REFR_LOCK_SetLocked(REFR_LOCK* self, char on);  // 140180d30
 extern "C" void* TESObjectREFR_GetBaseFullName(void* a);  // 1402f0b30
@@ -38,7 +36,7 @@ extern "C" char sub_140358dc0(SCRIPT_PARAMETER* paramInfo /* src: GUESS (medium)
         targetRef->AddLockChange();
         if (iUnlockAsOwner > 0) {
             // also unlock the linked reference when the script asked for it
-            Opaque_140358dc0_linkedRef* linkedRef = (Opaque_140358dc0_linkedRef*)((char* (*)(char*))TESObjectREFR_GetTeleport)((char*)targetRef);  // src: GUESS (low)
+            DoorTeleportData* linkedRef = (DoorTeleportData*)((char* (*)(char*))TESObjectREFR_GetTeleport)((char*)targetRef);  // src: GUESS (low)
             if (linkedRef)
                 DoorTeleportData_SetConnectedCellsPublic(linkedRef, targetRef, 1);
         }

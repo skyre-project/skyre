@@ -1,6 +1,7 @@
 // name: TESWorldSpace::GetMapNameForLocation  // src: FO4_PDB (order: between 14030e3b0 and 14030f620; position, no other candidate close, callees or strings agree, 1 direct neighbour paired; FO4 size 904, here 841)
 // sub_14030e510: resolves weather/region string for a worldspace and position, caching last query
 #include "types/TESRegionData.h"
+#include "types/TESRegionPointList.h"
 #include "types/TESRegionDataManager.h"
 #include "types/TESWorldSpace.h"
 #include "types/TESRegionList.h"
@@ -46,9 +47,6 @@ struct Struct_14030e510_regionEntry {
 };
 static_assert(sizeof(Struct_14030e510_regionEntry) == 0xB, "Struct_14030e510_regionEntry layout");
 }
-
-// Opaque_14030e510_poly: an object the code only passes on; src: SHAPE (class not known)
-struct Opaque_14030e510_poly;
 
 namespace {
 // Struct_14030e510_cur: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
@@ -123,7 +121,7 @@ extern "C" char** sub_14030e510(TESWorldSpace* self /* src: GUESS (low) */, floa
         return sub_140314a60();
     }
 
-    if (g_TESWorldSpace_GetMapNameForLocation_ptr != ((char*)self) ||
+    if (g_TESWorldSpace_GetMapNameForLocation_ptr != (self) ||
         g_TESWorldSpace_GetMapNameForLocation_float != pos[0] ||
         g_TESWorldSpace_GetMapNameForLocation_float_2 != pos[1] ||
         g_TESWorldSpace_GetMapNameForLocation_float_3 != pos[2]) {
@@ -144,7 +142,7 @@ extern "C" char** sub_14030e510(TESWorldSpace* self /* src: GUESS (low) */, floa
                 long long arg = TESRegionList_GetDerivedData_55840(rgnList, 4u, pos, (long long)self);
                 char* regionEntry = ((char* (*)(void*, long long))((const TESRegionDataManager_vtbl*)vtbl)->AsRegionDataMap)(unkDb0, arg);  // src: GUESS (low); class: GUESS (confidence: medium) (read, not recorded)
                 if (regionEntry) {
-                    BSFixedString_assign_b11e0(&TESWorldSpace_GetMapNameForLocation_lastMapName, (char**)&((Struct_14030e510_regionEntry_2*)regionEntry)->mapName);
+                    BSFixedString_assign_b11e0(&TESWorldSpace_GetMapNameForLocation_lastMapName, &((Struct_14030e510_regionEntry_2*)regionEntry)->mapName);
                 } else {
                     BSFixedString_assign_b11e0(&TESWorldSpace_GetMapNameForLocation_lastMapName, (char**)&cell->fullName);
                 }
@@ -166,7 +164,7 @@ extern "C" char** sub_14030e510(TESWorldSpace* self /* src: GUESS (low) */, floa
                     if (!item) {
                         break;
                     }
-                    if (((item->formFlags >> 5) & 1) == 0 && (char*)item->worldSpace == (char*)self) {
+                    if (((item->formFlags >> 5) & 1) == 0 && item->worldSpace == self) {
                         Struct_14030e510_cur* subList = (Struct_14030e510_cur*)item->subList;
                         if (subList && (subList->next != nullptr || subList->poly != nullptr)) {
                             void* unkDb0 = g_pTESDataHandler->regionDataManager;
@@ -177,7 +175,7 @@ extern "C" char** sub_14030e510(TESWorldSpace* self /* src: GUESS (low) */, floa
                                 Struct_14030e510_cur* cur = (Struct_14030e510_cur*)item->subList;
                                 if (cur) {
                                     while (true) {
-                                        Opaque_14030e510_poly* poly = (Opaque_14030e510_poly*)cur->poly;
+                                        TESRegionPointList* poly = (TESRegionPointList*)cur->poly;
                                         if (!poly) {
                                             goto next_item;
                                         }

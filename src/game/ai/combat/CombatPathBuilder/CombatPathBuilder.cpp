@@ -5,7 +5,7 @@
 #include "types/BSPathingDoor.h"
 #include "ref_release.h"
 #include "types/Struct_1408df670.h"
-#include "types/Struct_1411bf0c0.h"
+#include "types/BSPathingNode.h"
 #include "types/BSPathingCellManager.h"
 #include "types/_nested.h"
 #include "types/CombatNavmeshSearch.h"
@@ -175,7 +175,7 @@ extern "C" void CombatPathingRequest_FinishedBuilding(void* a, void* b);  // 140
 extern "C" void BSPathing_AdjustPathStartTangent(void* g, void* a, void* b);  // 1411be520
 extern "C" void BSPathing_AdjustPathEndTangent(void* g, void* a, void* b);  // 1411be5f0
 extern "C" void sub_1411be7d0(void* g, void* a, float f);
-extern "C" void BSPathingNode_SetActionAtNode(Struct_1411bf0c0* a, void* b);  // 141204030
+extern "C" void BSPathingNode_SetActionAtNode(BSPathingNode* a, void* b);  // 141204030
 extern "C" void BSPathingGoal_SetPointToFace(void* a, void* b, float f, bool c);  // 1411cb430
 extern "C" void* DAT_1431ec8d8;
 extern "C" float DAT_1420a0e98;
@@ -576,14 +576,14 @@ CombatPathBuilder* CombatPathBuilder::Construct(void** srcRef /* src: GUESS (med
 void CombatPathBuilder::Destruct() {
     SKD_FN(1408decc0);
     *((void**)this) = CombatPathBuilder_vftable;
-    BSPathingLocation_dtor_b6ab0((char*)&this->startLocation[0]);
+    BSPathingLocation_dtor_b6ab0(&this->startLocation[0]);
     volatile long* ctrlBlock = (volatile long*)this->solution;  // src: GUESS (low) refcount block at +0x10
     if (ctrlBlock && _InterlockedExchangeAdd(ctrlBlock, -1) == 1) {
         BSPathingSolution_dtor((char*)ctrlBlock);
         operator_delete_sized((void*)ctrlBlock, 0xb0);
     }
-    CombatPathingRequest* refObj = (CombatPathingRequest*)this->request;  // src: GUESS (low) second owned object at +0x8
-    if (refObj && _InterlockedExchangeAdd((volatile long*)&refObj->_refCount, -1) == 1)
+    CombatPathingRequest* refObj = this->request;  // src: GUESS (low) second owned object at +0x8
+    if (refObj && _InterlockedExchangeAdd(&refObj->_refCount, -1) == 1)
         ((void (*)(void*, int))(*(const CombatPathingRequest_vtbl**)refObj)->__vecDelDtor)(refObj, 1);
     IPathBuilder_dtor((void**)this);
 }
@@ -599,7 +599,7 @@ bool CombatPathBuilder::UpdatePathState() {
         state = 1;
         this->state = 1;
     }
-    Struct_1411bf0c0* elem = 0;  // src: GUESS (low)
+    BSPathingNode* elem = 0;  // src: GUESS (low)
     while (state < 2) {
         while (1) {
             this->BuildPathStep();
@@ -637,7 +637,7 @@ bool CombatPathBuilder::UpdatePathState() {
                 }
                 int count = comp2->nodeCount;  // src: GUESS (low)
                 if (count)
-                    elem = (Struct_1411bf0c0*)ARRAY_ELEMENT(Struct_1408ded50_unk90_el, comp2->nodes, (unsigned)(count - 1));
+                    elem = (BSPathingNode*)ARRAY_ELEMENT(Struct_1408ded50_unk90_el, comp2->nodes, (unsigned)(count - 1));
                 BSPathingNode_SetActionAtNode(elem, &elemPtr2->action);
             }
             CombatPathingRequest* node = this->request;  // src: GUESS (low)
@@ -1001,7 +1001,7 @@ bool CombatPathBuilder::ConstructVirtualPath(Opaque_1408dfd20_input__p* input__p
                     Struct_1408dfd20_arr* arr = (Struct_1408dfd20_arr*)&mgr->virtualNodeCapacity;  // src: GUESS (medium)
                     unsigned idx;  // src: GUESS (medium)
                     {
-                        AllocFunctor fn(((char*)arr));  // src: GUESS (medium)
+                        AllocFunctor fn(arr);  // src: GUESS (medium)
                         unsigned cap = *(unsigned*)arr & 0x7FFFFFFFu;  // src: GUESS (medium)
                         idx = BSTArrayBase_AddUninitialized(&((Struct_1408dfd20_arr_2*)arr)->nodeCount, (IAllocatorFunctor*)&fn, cap, 0x38);
                     }
@@ -1026,7 +1026,7 @@ bool CombatPathBuilder::ConstructVirtualPath(Opaque_1408dfd20_input__p* input__p
                     Struct_1408dfd20_arr* arr = (Struct_1408dfd20_arr*)&mgr->virtualNodeCapacity;  // src: GUESS (medium)
                     unsigned idx;  // src: GUESS (medium)
                     {
-                        AllocFunctor fn(((char*)arr));  // src: GUESS (medium)
+                        AllocFunctor fn(arr);  // src: GUESS (medium)
                         unsigned cap = *(unsigned*)arr & 0x7FFFFFFFu;  // src: GUESS (medium)
                         idx = BSTArrayBase_AddUninitialized(&((Struct_1408dfd20_arr_2*)arr)->nodeCount, (IAllocatorFunctor*)&fn, cap, 0x38);
                     }
@@ -1045,7 +1045,7 @@ bool CombatPathBuilder::ConstructVirtualPath(Opaque_1408dfd20_input__p* input__p
                 Struct_1408dfd20_arr* arr = (Struct_1408dfd20_arr*)&mgr->virtualNodeCapacity;  // src: GUESS (medium)
                 unsigned idx;  // src: GUESS (medium)
                 {
-                    AllocFunctor fn(((char*)arr));  // src: GUESS (medium)
+                    AllocFunctor fn(arr);  // src: GUESS (medium)
                     unsigned cap = *(unsigned*)arr & 0x7FFFFFFFu;  // src: GUESS (medium)
                     idx = BSTArrayBase_AddUninitialized(&((Struct_1408dfd20_arr_2*)arr)->nodeCount, (IAllocatorFunctor*)&fn, cap, 0x38);
                 }

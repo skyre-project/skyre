@@ -1,6 +1,7 @@
 // name: TESForm::InitializeWithItems  // src: GUESS (confidence: low) (drains global node list twice, zeroes eight qword fields, then initializes each item from an array)
 // Drains global node list (calling 1402166e0 + 1415a743c per node), resets 8 qword fields, optionally runs 140213f10, inits items via 1402143a0, then drains the list again.
 #include "types/Struct_140214180.h"
+#include "types/BSSimpleListNode.h"
 #include <windows.h>
 #include "global_names.h"  // global names
 
@@ -18,12 +19,6 @@ struct Struct_140214220_fields {
     void* unk40;                        // 40
 };
 static_assert(sizeof(Struct_140214220_fields) == 0x48, "Struct_140214220_fields layout");
-// Struct_140214220_node: a record only this function uses (one 0x10-byte node of the global list at DAT_1421a3f00: payload, next); fields as it accesses them (unk<offset>), size is the known prefix; src: SHAPE (class not known)
-struct Struct_140214220_node {
-    unsigned char unk00[0x8];           // 00  src: SHAPE (embedded object: address only)
-    Struct_140214220_node* next;       // 08  next  src: GUESS (medium)
-};
-static_assert(sizeof(Struct_140214220_node) == 0x10, "Struct_140214220_node layout");
 // Opaque_140214220_item: an object the code only passes on, never accesses (each item handed to sub_1402143a0); src: SHAPE (opaque placeholder, class not known)
 struct Opaque_140214220_item;
 // Opaque_140214220_ctx: an object the code only passes on, never accesses (what sub_1402165f0 returns); src: SHAPE (opaque placeholder, class not known)
@@ -44,12 +39,12 @@ extern "C" Struct_140214180* sub_140214220(Struct_140214180* self /* src: GUESS 
     Struct_140214180* fields = self;  // src: GUESS (medium)
     unsigned count = itemCount;  // src: GUESS (medium)
     // First pass: drain the global node list.
-    Struct_140214220_node* node;  // src: GUESS (medium)
-    for (node = (Struct_140214220_node*)g_pListNode; node; g_pListNode = node) {
-        Struct_140214220_node** next = &node->next;  // src: GUESS (medium)
+    BSSimpleListNode* node;  // src: GUESS (medium)
+    for (node = (BSSimpleListNode*)g_pListNode; node; g_pListNode = node) {
+        BSSimpleListNode** next = &node->next;  // src: GUESS (medium)
         node = *next;
         *next = 0;
-        Struct_140214220_node* head = (Struct_140214220_node*)g_pListNode;  // src: GUESS (medium)
+        BSSimpleListNode* head = (BSSimpleListNode*)g_pListNode;  // src: GUESS (medium)
         if (head) {
             BSSimpleList_ClearWithCallback((char*)head, 0, 0);
             operator_delete_sized(head, 0x10);
@@ -77,12 +72,12 @@ extern "C" Struct_140214180* sub_140214220(Struct_140214180* self /* src: GUESS 
     Opaque_140214220_ctx* ctx = (Opaque_140214220_ctx*)sub_1402165f0();  // src: GUESS (low)
     NiTMap_RemoveAll_168f0(ctx);
     // Second pass: drain the global node list again.
-    Struct_140214220_node* node2;  // src: GUESS (medium)
-    for (node2 = (Struct_140214220_node*)g_pListNode; node2; g_pListNode = node2) {
-        Struct_140214220_node** next = &node2->next;  // src: GUESS (medium)
+    BSSimpleListNode* node2;  // src: GUESS (medium)
+    for (node2 = (BSSimpleListNode*)g_pListNode; node2; g_pListNode = node2) {
+        BSSimpleListNode** next = &node2->next;  // src: GUESS (medium)
         node2 = *next;
         *next = 0;
-        Struct_140214220_node* head = (Struct_140214220_node*)g_pListNode;  // src: GUESS (medium)
+        BSSimpleListNode* head = (BSSimpleListNode*)g_pListNode;  // src: GUESS (medium)
         if (head) {
             BSSimpleList_ClearWithCallback((char*)head, 0, 0);
             operator_delete_sized(head, 0x10);

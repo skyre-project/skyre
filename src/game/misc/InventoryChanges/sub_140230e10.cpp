@@ -19,9 +19,6 @@ struct PlayerCharacter;
 // Opaque_140230e10_ctx: an object the code only passes on; src: SHAPE (class not known)
 struct Opaque_140230e10_ctx;
 
-// Opaque_140230e10_extraParams: an object the code only passes on; src: SHAPE (class not known)
-struct Opaque_140230e10_extraParams;
-
 namespace {
 struct M3 {
     float m[3][3];
@@ -67,7 +64,7 @@ extern "C" unsigned* sub_140230e10(
     TESObjectREFR* anchorRef /* src: GUESS (medium) */,
     TESBoundObject* spawnCtx /* src: GUESS (low) */,
     int count /* src: GUESS (high) */,
-    Opaque_140230e10_extraParams* extraParams /* src: GUESS (low) */,
+    TESObjectREFR* extraParams /* src: GUESS (low) */,
     Vec3* posOverride /* src: GUESS (medium) */,
     Vec3* rotOverride /* src: GUESS (medium) */) {
     Vec3 spawnPos;  // src: GUESS (low)

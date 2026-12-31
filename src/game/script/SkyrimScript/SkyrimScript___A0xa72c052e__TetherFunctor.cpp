@@ -1,6 +1,7 @@
 // SkyrimScript___A0xa72c052e__TetherFunctor: the methods of the class, one per function of the original (docs/code-layout.md).
 // Layout: types/SkyrimScript___A0xa72c052e__TetherFunctor.h
 #include "polymorphic_object.h"
+#include "types/TESObjectREFR.h"
 #include "types/NiRefObject.h"
 #include "types/SkyrimScript__DelayFunctor.h"
 #include "types/SkyrimScript___A0xa72c052e__TetherFunctor.h"
@@ -22,9 +23,6 @@ static_assert(sizeof(Struct_140a51630_heldObj) == 0x10, "Struct_140a51630_heldOb
 
 // Opaque_140a51500_cartLive: an object the code only passes on; src: SHAPE (class not known)
 struct Opaque_140a51500_cartLive;
-
-// Opaque_140a51500_horseHeld: an object the code only passes on; src: SHAPE (class not known)
-struct Opaque_140a51500_horseHeld;
 
 // Opaque_140a51500_record: an object the code only passes on; src: SHAPE (class not known)
 struct Opaque_140a51500_record;
@@ -95,9 +93,9 @@ unsigned long long* SkyrimScript___A0xa72c052e__TetherFunctor::BindCartAndHorse(
     RefHold guard;  // src: GUESS (medium) releases refs on every exit path
     Opaque_140a51500_cartLive* cartRef = 0;  // src: GUESS (medium) first handle from this+0x10
     BSPointerHandleManagerInterface_GetSmartPointer((unsigned*)&this->cartHandle[0], (char**)&cartRef);
-    Opaque_140a51500_horseHeld* horseRef = 0;  // src: GUESS (medium) second handle from this+0x14
+    TESObjectREFR* horseRef = 0;  // src: GUESS (medium) second handle from this+0x14
     BSPointerHandleManagerInterface_GetSmartPointer((unsigned*)&this->horseHandle[0], (char**)&horseRef);
-    Opaque_140a51500_horseHeld* horseHeld = horseRef;  // src: GUESS (medium) kept for release after bind
+    TESObjectREFR* horseHeld = horseRef;  // src: GUESS (medium) kept for release after bind
     Opaque_140a51500_cartLive* cartLive = cartRef;  // src: GUESS (low) working copy of cart ref
     if (cartRef && horseRef) {
         bhkCartTether_Create(cartRef, horseRef);

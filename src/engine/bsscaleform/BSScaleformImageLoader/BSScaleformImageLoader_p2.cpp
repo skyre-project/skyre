@@ -2,6 +2,7 @@
 // Layout: types/BSScaleformImageLoader.h
 // Part 2: methods whose helper headers / declarations cannot share a translation unit with BSScaleformImageLoader.cpp.
 #include "polymorphic_object.h"
+#include "types/GImageInfo.h"
 #include "types/BSScaleformImageLoader.h"
 #include <intrin.h>
 #include <stdint.h>
@@ -12,8 +13,6 @@
 // Opaque_141172d90_image: an object the code only passes on; src: SHAPE (class not known)
 struct Opaque_141172d90_image;
 
-// Opaque_141172d90_wrapper: an object the code only passes on; src: SHAPE (class not known)
-struct Opaque_141172d90_wrapper;
 extern "C" __declspec(thread) unsigned tls_memContext;
 extern "C" GMemoryHeap* DAT_143275ae0;
 extern "C" __declspec(dllimport) int tolower(int c);
@@ -108,7 +107,7 @@ void* BSScaleformImageLoader::LoadImageA(const char* url /* src: GUESS (high) */
 
     if (BSScaleformImageLoader_FindTexture(&this->textures, &hash, &entry)) {
         GMemoryHeap* heap = GMemory_pGlobalHeap;  // src: GUESS (medium)
-        Opaque_141172d90_wrapper* wrapper = (Opaque_141172d90_wrapper*)((char* (*)(void*, uint64_t, uint64_t))heap->vtbl->Alloc_A)(heap, 0x40, 0);  // src: GUESS (medium)
+        GImageInfo* wrapper = (GImageInfo*)((char* (*)(void*, uint64_t, uint64_t))heap->vtbl->Alloc_A)(heap, 0x40, 0);  // src: GUESS (medium)
         if (wrapper) {
             image = (Opaque_141172d90_image*)GImageInfo_ctor(wrapper, entry.obj, 0x40, 0x40);  // src: GUESS (low)
         }

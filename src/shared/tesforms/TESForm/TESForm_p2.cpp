@@ -4,7 +4,7 @@
 #include "types/NiRefObject.h"
 #include "types/TESWorldSpace.h"
 #include "types/Struct_14036efb0.h"
-#include "types/Struct_140310ea0.h"
+#include "types/TESWorldSpace.h"
 #include "types/Struct_1401e6d60.h"
 #include "types/TESDataHandler.h"
 #include "types/TESObjectREFR.h"
@@ -810,7 +810,7 @@ void TESForm::RemoveFromDataStructures(bool force /* src: GUESS (medium) */) {
                         break;
                     }
                     e = e->next;
-                    if (e == (Entry*)m->unk18) break;
+                    if (e == m->unk18) break;
                 }
             }
         }
@@ -934,13 +934,13 @@ __int64 TESForm::ReleaseRootHandleAndChildren(Opaque_140310d90_a2* visitor /* sr
             result = count ? (__int64)holder->formArrays[71].data + 8 * (__int64)count : 0;
             if ((__int64)cur == result)
                 break;
-            Struct_140310ea0* other = (Struct_140310ea0*)*cur;  // src: GUESS (medium) candidate object
+            TESWorldSpace* other = (TESWorldSpace*)*cur;  // src: GUESS (medium) candidate object
             if (other) {
-                __int64 chainRoot = other->unk158;  // src: GUESS (medium)
+                __int64 chainRoot = (long long)other->parentWorld;  // src: GUESS (medium)
                 if (chainRoot && (other->parentUseFlags & 4) == 0)
                     chainRoot = 0;
                 if (chainRoot == (__int64)form) {
-                    TESObjectCELL* otherHandle = (TESObjectCELL*)other->unk88;  // src: GUESS (medium)
+                    TESObjectCELL* otherHandle = other->persistentCell;  // src: GUESS (medium)
                     if (otherHandle)
                         sub_1402c1720(otherHandle, visitor);
                 }
@@ -1227,7 +1227,7 @@ int TESForm::ComputeFilteredMatchWeight(InventoryChanges* args /* src: GUESS (me
         if (!node) return result;
         if (!searching) break;
         InventoryEntryData* entry = node->item;  // src: GUESS (medium)
-        if (entry && entry->object == (void*)this)
+        if (entry && entry->object == this)
             searching = false;
         else
             node = node->next;  // src: GUESS (low)
@@ -1723,7 +1723,7 @@ unsigned char TESForm::CombatTarget_TrySelect(Actor* second /* src: GUESS (low) 
         else
             inCombatWith = 0;
     }
-    if ((char*)chosen == (char*)second)
+    if (chosen == second)
         return 0;
     if ((void*)second == ((void*)TESObjectREFR_pPlayerRefr))
         return 0;

@@ -1,6 +1,7 @@
 // BGSProcedureAcquire: the methods of the class, one per function of the original (docs/code-layout.md).
 // Layout: types/BGSProcedureAcquire.h
 #include "types/BGSPackageDataRef.h"
+#include "types/PackageTarget.h"
 #include "ref_release.h"
 #include "types/IProcedureTreeExecState.h"
 #include "types/AutoRegisterCreator.h"
@@ -206,8 +207,6 @@ struct QueryBlock {
     uint8_t byte5A;
 };
 }
-// Opaque_14045e000_list: an object the code only passes on; src: SHAPE (class not known)
-struct Opaque_14045e000_list;
 // Opaque_14045e000_mgr: an object the code only passes on; src: SHAPE (class not known)
 struct Opaque_14045e000_mgr;
 namespace {
@@ -378,7 +377,7 @@ void BGSProcedureAcquire::ProcessHigh(unsigned long long* actionData /* src: GUE
                     BGSProcedureAcquire_SubProcessSneakAndActivate((char*)ctx, actionData);
                 }
             } else if (state - 4 <= 1u) {
-                Actor* refTarget = (Actor*)(((char)refObj->formType == 0x3E) ? (char*)refObj : nullptr);  // src: GUESS (low)
+                Actor* refTarget = (((char)refObj->formType == 0x3E) ? refObj : nullptr);  // src: GUESS (low)
                 if (!refTarget || ((bool (*)(char*, u64))(*(Actor_vtbl**)refObj)->IsDead)((char*)refObj, 0)) {
                     BGSProcedureAcquire_SubProcessActivate((char*)ctx, actionData);
                 } else {
@@ -415,7 +414,7 @@ namespace {
 // a temporary BSFixedString; the constructor and the move assignment take it as a whole object
 struct ProcName14045da70 {
     char* data;
-    ~ProcName14045da70() { BSFixedString_Release((void*)&data); }
+    ~ProcName14045da70() { BSFixedString_Release(&data); }
 };
 }
 extern "C" char vtbl_1418c8e50[];
@@ -489,7 +488,7 @@ void BGSProcedureAcquire::SubProcessActivate(Struct_14045df30* args /* src: GUES
         char* obj = rawResult ? (rawResult - 8) : nullptr;  // src: GUESS (low)
         unsigned flagsRaw = (*reinterpret_cast<unsigned (**)(char*)>(*reinterpret_cast<char**>(obj) + 0x50))(obj);  // src: GUESS (low)
         BGSProcedureActivateExecState_Init((char*)state->unk20, (char*)&state->unk28, reinterpret_cast<char*>(static_cast<uintptr_t>(flagsRaw)), (char*)state->unk18, keyVal, 0);
-        if ((_InterlockedExchangeAdd(reinterpret_cast<volatile long*>((char*)&refPtr->refCount), -1) - 1 & 0x3FF) == 0) {
+        if ((_InterlockedExchangeAdd(reinterpret_cast<volatile long*>(&refPtr->refCount), -1) - 1 & 0x3FF) == 0) {
             char* rcObj = (char*)&refPtr->handleRefObject;  // src: GUESS (medium)
             ((NiRefObject*)rcObj)->DeleteThis();
         }
@@ -521,7 +520,7 @@ void BGSProcedureAcquire::SubProcedureComplete(u64* arContext /* name src: FO4_P
     char* keyOut;  // src: GUESS (low)
     Opaque_14045e000_mgr* mgr;  // src: GUESS (low)
     u64 entry;  // src: GUESS (low)
-    Opaque_14045e000_list* list;  // src: GUESS (low)
+    PackageTarget* list;  // src: GUESS (low)
     unsigned int stamp;  // src: GUESS (low)
 
     state = (Struct_14045e000_state*)((Struct_14045e000_a1*)arContext)->execState;
@@ -555,7 +554,7 @@ LABEL_10:
             ((void (*)(char*, char*))(*(const AutoRegisterCreator_vtbl**)entry)->Destroy)((char*)entry, handler);  // class: GUESS (confidence: medium) (read, not recorded)
     }
     state->acquireRefHandle = BSUntypedPointerHandle_16_10_hNull;
-    list = (Opaque_14045e000_list*)state->list;
+    list = (PackageTarget*)state->list;
     state->acquireObject = 0;
     state->acquireType = 0;
     state->handler = 0;
@@ -568,7 +567,7 @@ LABEL_10:
 // Reconstructed sub_14045df30 (SkyrimSE 1.7.104.0)
 void BGSProcedureAcquire::SubProcessSneakAndActivate(Struct_14045df30* args /* src: GUESS (low) */) {
     SKD_FN(14045df30);
-    char* obj = *reinterpret_cast<char**>((char*)args->params);  // src: GUESS (medium)
+    char* obj = *reinterpret_cast<char**>(args->params);  // src: GUESS (medium)
     // Set flag bit 2 for the duration of the call; cleared again at the end.
     *reinterpret_cast<unsigned*>(obj + 0xCC) |= 4u;
     if (ActorState_DoGetMoveModeBits((ActorState*)(obj + 0xC0), reinterpret_cast<char*>(0x200))) {
@@ -578,7 +577,7 @@ void BGSProcedureAcquire::SubProcessSneakAndActivate(Struct_14045df30* args /* s
                 bool found;  // src: GUESS (medium)
                 {
                     // Hold the sub-object's read lock only around the query.
-                    SpinLockGuard guard(reinterpret_cast<unsigned*>((char*)&((ExtraDataList*)subObj)->_lock));
+                    SpinLockGuard guard(reinterpret_cast<unsigned*>(&((ExtraDataList*)subObj)->_lock));
                     found = BaseExtraList_HasExtra(subObj, 0xA9u);
                 }
                 if (!found) {

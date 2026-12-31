@@ -1,6 +1,8 @@
 // CombatController: the methods of the class, one per function of the original (docs/code-layout.md).
 // Layout: types/CombatController.h
 #include "types/BSHandleRefObject.h"
+#include "types/CombatBehaviorController.h"
+#include "types/CombatState.h"
 #include "types/CombatArea.h"
 #include "types/CombatAreaStandard.h"
 #include "types/Struct_1408c78c0.h"
@@ -30,7 +32,7 @@
 #include "types/CombatBehaviorContext.h"
 #include "types/MemoryManager.h"
 #include "global_names.h"  // global names
-#include "types/Struct_1408366c0.h"
+#include "types/CombatInventory.h"
 #include "types/AIProcess.h"
 #include "types/CombatTargetSelectorStandard.h"
 #include <new>
@@ -105,7 +107,7 @@ struct HandleGuard {
     __forceinline ~HandleGuard() {
         if (p) {
             char* refBase = p + 0x20;  // src: GUESS (medium)
-            if ((_InterlockedDecrement((volatile long*)&((NiRefObject*)refBase)->_refCount) & 0x3FF) == 0) {
+            if ((_InterlockedDecrement(&((NiRefObject*)refBase)->_refCount) & 0x3FF) == 0) {
                 ((NiRefObject*)refBase)->DeleteThis();  // class: GUESS (confidence: high) (read, not recorded)
             }
         }
@@ -125,9 +127,9 @@ struct LockGuard {
                 if (b[1] == 1) {
                     b[0] = 0;
                     _mm_mfence();
-                    _InterlockedCompareExchange((volatile long*)&b[1], 0, 1);
+                    _InterlockedCompareExchange(&b[1], 0, 1);
                 } else {
-                    _InterlockedDecrement((volatile long*)&b[1]);
+                    _InterlockedDecrement(&b[1]);
                 }
             }
         }
@@ -140,14 +142,6 @@ struct LookupPair {
     char* ptr;
     __forceinline ~LookupPair() {}
 };
-}
-namespace {
-// Struct_1405609e0_refA: a record only this function uses, as far as it is known; src: SHAPE (class not known)
-struct Struct_1405609e0_refA {
-    unsigned char _pad_0[0x70];
-    unsigned char extraList[0x8];  // 70  src: SHAPE (embedded object: address only); name src: GUESS (low) (field of Actor)
-};
-static_assert(sizeof(Struct_1405609e0_refA) == 0x78, "Struct_1405609e0_refA layout");
 }
 namespace {
 // Struct_1405609e0_unk20: the part of an object this function uses; src: SHAPE (a view, class not known)
@@ -217,7 +211,7 @@ struct RefGuard {
     __forceinline ~RefGuard() {
         if (p) {
             char* rc = p + 0x20;  // src: GUESS (medium) (refcount block inside the object)
-            if (((_InterlockedExchangeAdd((volatile long*)&((NiRefObject*)rc)->_refCount, -1) - 1) & 0x3FF) == 0) {
+            if (((_InterlockedExchangeAdd(&((NiRefObject*)rc)->_refCount, -1) - 1) & 0x3FF) == 0) {
                 ((NiRefObject*)rc)->DeleteThis();  // class: GUESS (confidence: high) (read, not recorded)
             }
         }
@@ -303,7 +297,7 @@ struct SpinLockGuard {
 
 __forceinline void WriteBuf(BGSSaveGameBuffer* buf, const void* src, unsigned int n) {
     typedef void (*Fn)(BGSSaveGameBuffer*, const void*, unsigned int, unsigned int, unsigned int);
-    ((Fn)(void*)&BGSSaveGameBuffer_SaveDataEndian)(buf, src, n, n, 0);
+    ((Fn)&BGSSaveGameBuffer_SaveDataEndian)(buf, src, n, n, 0);
 }
 
 __forceinline unsigned int GetArraySize(PtrArray* arr) {
@@ -656,14 +650,6 @@ struct Struct_140563b50_curTarget {
 static_assert(sizeof(Struct_140563b50_curTarget) == 0x44, "Struct_140563b50_curTarget layout");
 }
 namespace {
-// Struct_140563b50_target: a record only this function uses, as far as it is known; src: SHAPE (class not known)
-struct Struct_140563b50_target {
-    unsigned char _pad_0[0x1F8];
-    char* race;  // 1F8  src: GUESS (low) (field of Actor)
-};
-static_assert(sizeof(Struct_140563b50_target) == 0x200, "Struct_140563b50_target layout");
-}
-namespace {
 // Struct_140563b50_subObj: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_140563b50_subObj {
     unsigned char _pad_0[0x154];
@@ -696,9 +682,9 @@ struct SpinLockGuard_140563b50 {
                 if (l[1] == 1) {
                     l[0] = 0;
                     _mm_mfence();
-                    _InterlockedCompareExchange((volatile long*)&l[1], 0, 1);
+                    _InterlockedCompareExchange(&l[1], 0, 1);
                 } else {
-                    _InterlockedDecrement((volatile long*)&l[1]);
+                    _InterlockedDecrement(&l[1]);
                 }
             }
         }
@@ -765,12 +751,8 @@ struct Struct_14055fee0_sub18 {
 };
 static_assert(sizeof(Struct_14055fee0_sub18) == 0x28, "Struct_14055fee0_sub18 layout");
 }
-// Opaque_14055fee0_p0: an object the code only passes on; src: SHAPE (class not known)
-struct Opaque_14055fee0_p0;
 // Opaque_14055fee0_p2: an object the code only passes on; src: SHAPE (class not known)
 struct Opaque_14055fee0_p2;
-// Opaque_14055fee0_p3: an object the code only passes on; src: SHAPE (class not known)
-struct Opaque_14055fee0_p3;
 extern "C" unsigned* BSPointerHandleManager_GetHandle(unsigned* outHandle, TESObjectREFR* ref);  // 14017e4b0
 extern "C" void CombatController_SetInactive(char* self, char v);  // 140562740
 extern "C" void CombatController_StartBehaviorController(char* self);  // 140563850
@@ -861,7 +843,7 @@ struct RefGuard_14055fee0 {
     __forceinline ~RefGuard_14055fee0() {
         if (p) {
             char* rc = p + 0x20;
-            if (((_InterlockedExchangeAdd((volatile long*)&((NiRefObject*)rc)->_refCount, -1) - 1) & 0x3FF) == 0) {
+            if (((_InterlockedExchangeAdd(&((NiRefObject*)rc)->_refCount, -1) - 1) & 0x3FF) == 0) {
                 ((NiRefObject*)rc)->DeleteThis();
             }
         }
@@ -1132,7 +1114,7 @@ struct RefGuard_140560bf0 {
     __forceinline ~RefGuard_140560bf0() {
         if (p) {
             char* base = p + 0x20;
-            if (((_InterlockedExchangeAdd((volatile long*)&((NiRefObject*)base)->_refCount, -1) - 1) & 0x3FF) == 0) {
+            if (((_InterlockedExchangeAdd(&((NiRefObject*)base)->_refCount, -1) - 1) & 0x3FF) == 0) {
                 ((NiRefObject*)base)->DeleteThis();
             }
         }
@@ -1223,7 +1205,7 @@ struct HandleGuard_140562e80 {
     ~HandleGuard_140562e80() {
         if (p) {
             char* rc = p + 0x20;
-            if (((_InterlockedExchangeAdd((volatile long*)&((NiRefObject*)rc)->_refCount, -1) - 1) & 0x3FF) == 0) {
+            if (((_InterlockedExchangeAdd(&((NiRefObject*)rc)->_refCount, -1) - 1) & 0x3FF) == 0) {
                 ((NiRefObject*)rc)->DeleteThis();
             }
         }
@@ -1253,7 +1235,7 @@ struct HandleSlot {
 struct RefRelease_1405631b0 {
     char* p;
     ~RefRelease_1405631b0() {
-        if (p && ((_InterlockedExchangeAdd((volatile long*)&((TESObjectREFR*)p)->_refCount, -1) - 1) & 0x3FF) == 0)
+        if (p && ((_InterlockedExchangeAdd(&((TESObjectREFR*)p)->_refCount, -1) - 1) & 0x3FF) == 0)
             ((NiRefObject*)(&static_cast<BSHandleRefObject&>(*(TESObjectREFR*)p)))->DeleteThis();
     }
 };
@@ -1405,9 +1387,9 @@ char CombatController::UpdateLow() {
         }
         int altMode = this->cacheCount;  // src: GUESS (medium)
         unsigned handleA;  // src: GUESS (medium)
-        Struct_1405609e0_refA* refA;  // src: GUESS (medium)
+        TESObjectREFR* refA;  // src: GUESS (medium)
         if (altMode) {
-            refA = (Struct_1405609e0_refA*)this->cachedAttacker;
+            refA = this->cachedAttacker;
             handleA = 0;
         } else {
             handleA = this->attackerHandle;
@@ -1426,7 +1408,7 @@ char CombatController::UpdateLow() {
         if (handleA) {
             BSPointerHandleManagerInterface_GetSmartPointer_676c0(&handleA, &heldRefA);
             heldA = (Struct_1405609e0_heldA*)heldRefA;
-            refA = (Struct_1405609e0_refA*)heldRefA;
+            refA = (TESObjectREFR*)heldRefA;
             refAOut = heldRefA;
             altMode = this->cacheCount;
         } else {
@@ -1612,7 +1594,7 @@ void CombatController::UpdateCombatTarget() {
             CombatTargetSelector* elem = (CombatTargetSelector*)((char**)(*(void**)&this->targetSelectors.capacity))[idx];  // src: GUESS (medium) (array element at this+0xA0)
             if (((*(unsigned char*)&elem->flags) & 1) && not_bit1(elem->flags)) {
                 unsigned tmp;  // src: GUESS (low) (out-param for virtual call)
-                unsigned* pHandle = (unsigned int*)elem->SelectTarget((unsigned*)&tmp);  // src: GUESS (low) (handle pointer returned by slot 0x30)
+                unsigned* pHandle = elem->SelectTarget(&tmp);  // src: GUESS (low) (handle pointer returned by slot 0x30)
                 handle = *pHandle;
                 if (handle != 0) {
                     (*(void**)&this->handleCount) = ((char**)(*(void**)&this->targetSelectors.capacity))[idx];
@@ -1637,7 +1619,7 @@ void CombatController::UpdateCombatTarget() {
 void CombatController::AddTargetSelector(CombatTargetSelector* apTargetSelector /* name src: FO4_PDB */) {
     SKD_FN(140561900);
     Struct_140561900_arr* arr = (Struct_140561900_arr*)&this->targetSelectors.capacity;  // src: GUESS (medium) BSTArray header embedded at this+0xa0
-    Functor f(((char*)arr));
+    Functor f(arr);
     unsigned slot;  // src: GUESS (medium) index returned by ReserveSlot
     try {
         slot = BSTArrayBase_AddUninitialized(&arr->count, &f, arr->capacity, 8);
@@ -1807,9 +1789,9 @@ struct Guard_140562620 {
         if (held->unk04 == 1) {
             held->unk00 = 0;
             _mm_mfence();
-            _InterlockedCompareExchange((volatile long*)&held->unk04, 0, 1);
+            _InterlockedCompareExchange(&held->unk04, 0, 1);
         } else {
-            _InterlockedDecrement((volatile long*)&held->unk04);
+            _InterlockedDecrement(&held->unk04);
         }
     }
 };
@@ -1848,9 +1830,9 @@ unsigned CombatController::AddAimController(CombatAimController* apAimController
             if (lockRecord->lockCount == 1) {
                 lockRecord->ownerThread = 0;
                 _mm_mfence();
-                return _InterlockedCompareExchange((volatile long*)&lockRecord->lockCount, 0, 1);
+                return _InterlockedCompareExchange(&lockRecord->lockCount, 0, 1);
             } else {
-                _InterlockedDecrement((volatile long*)&lockRecord->lockCount);
+                _InterlockedDecrement(&lockRecord->lockCount);
             }
         }
     }
@@ -1906,9 +1888,9 @@ unsigned* CombatController::GetAimTarget(unsigned* out /* src: GUESS (medium) */
             if (lock[1] == 1) {
                 lock[0] = 0;
                 _mm_mfence();
-                _InterlockedCompareExchange((volatile long*)&lock[1], 0, 1);
+                _InterlockedCompareExchange(&lock[1], 0, 1);
             } else {
-                _InterlockedDecrement((volatile long*)&lock[1]);
+                _InterlockedDecrement(&lock[1]);
             }
         }
     }
@@ -1952,12 +1934,12 @@ bool CombatController::SetupPath(float slotValue /* src: GUESS (medium) */) {
             Struct_140563320_node* node = &((Struct_140563320_node*)bucketArray)[(hashKey & (unsigned)(table->capacity - 1))];  // src: GUESS (medium)
             bool atEnd = node->next == 0;  // src: GUESS (medium)
             while (!atEnd) {
-                if (node->key == (void*)TargetUnreachableDistanceKey) {
+                if (node->key == TargetUnreachableDistanceKey) {
                     slotOffset = node->slotOffset;
                     goto LABEL_24;
                 }
                 node = (Struct_140563320_node*)node->next;
-                atEnd = (char*)node == (char*)table->sentinel;
+                atEnd = node == table->sentinel;
             }
         }
         {
@@ -2008,12 +1990,12 @@ bool CombatController::IsTargetReachable(float threshold /* src: GUESS (medium) 
         Struct_140563540_node* node = (Struct_140563540_node*)(entries + 0x18 * (size_t)(keyBuf[2] & (unsigned)(table->capacity - 1)));  // src: GUESS (medium)
         if (node->next) {
             for (;;) {
-                if (node->key == (void*)TargetUnreachableDistanceKey) {
+                if (node->key == TargetUnreachableDistanceKey) {
                     cachedValue = *(float*)(node->valueOffset + (char*)table->valueStorage);
                     break;
                 }
                 node = (Struct_140563540_node*)node->next;
-                if ((char*)node == (char*)table->sentinel)
+                if (node == table->sentinel)
                     break;
             }
         }
@@ -2075,9 +2057,9 @@ unsigned int CombatController::UpdateAimControllers() {
             if (guardCopy->lockCount == 1) {
                 guardCopy->ownerThread = 0;
                 _mm_mfence();
-                return _InterlockedCompareExchange((volatile long*)&guardCopy->lockCount, 0, 1);
+                return _InterlockedCompareExchange(&guardCopy->lockCount, 0, 1);
             } else {
-                _InterlockedDecrement((volatile long*)&guardCopy->lockCount);
+                _InterlockedDecrement(&guardCopy->lockCount);
             }
         }
     }
@@ -2121,10 +2103,10 @@ void CombatController::UpdateAimLocation() {
     Struct_140563b50_curTarget* curTarget = (Struct_140563b50_curTarget*)this->areas.data;  // src: GUESS (medium)
     if (prevTarget != (char*)curTarget || (curTarget && curTarget->updateTime == AITimer_fTimer)) {
         HandlePair handlePair;  // src: GUESS (low)
-        Struct_140563b50_target* target;  // src: GUESS (medium)
+        Actor* target;  // src: GUESS (medium)
         unsigned int handle;  // src: GUESS (medium)
         if (this->cacheCount != 0) {
-            target = (Struct_140563b50_target*)this->cachedAttacker;
+            target = this->cachedAttacker;
             handle = 0;
         } else {
             handle = this->attackerHandle;
@@ -2138,7 +2120,7 @@ void CombatController::UpdateAimLocation() {
         if (handle != 0) {
             BSPointerHandleManagerInterface_GetSmartPointer_676c0(&handlePair.handle, &resolvedRef.p);
             resolved = resolvedRef.p;
-            target = (Struct_140563b50_target*)resolved;
+            target = (Actor*)resolved;
         } else {
             resolved = (char*)target;
         }
@@ -2147,7 +2129,7 @@ void CombatController::UpdateAimLocation() {
             CombatAimController* curEntry = (CombatAimController*)this->areas.data;  // src: GUESS (medium)
             unsigned int curFlags;  // src: GUESS (medium)
             if (!curEntry || (curFlags = curEntry->ownerID, test_bit(curFlags, 4))) {
-                Actor_ClearLookAtTarget((Actor*)target);
+                Actor_ClearLookAtTarget(target);
             } else {
                 Struct_140563b50_subObj* subObj = (Struct_140563b50_subObj*)target->race;  // src: GUESS (medium)
                 float threshold = _mm_cvtss_f32(_mm_max_ss(_mm_set_ss(subObj->aimAngleTolerance), _mm_set_ss(fCombatAngleTolerance))) * kFloat_0p01745329;  // src: GUESS (low)
@@ -2176,27 +2158,27 @@ CombatController* CombatController::Construct_14055fee0(Actor* actor /* src: GUE
     this->previousTargetHandle = 0;
     *(uint64_t*)&this->updateTimer.startTime = 0;
 
-    new ((char*)&this->aimControllers) SubPair();
+    new (&this->aimControllers) SubPair();
     (*(unsigned long long*)&this->aimControllerLock.owningThread) = 0;
 
-    new ((char*)&this->areas.capacity) SubPair();
-    new ((char*)&this->targetSelectors.capacity) SubPair();
+    new (&this->areas.capacity) SubPair();
+    new (&this->targetSelectors.capacity) SubPair();
 
     this->previousTargetSelector = nullptr;
     this->cachedAttacker = nullptr;
     this->cachedTarget = nullptr;
     *(void**)&this->combatGroup = owner;
 
-    Opaque_14055fee0_p0* stateBlock = (Opaque_14055fee0_p0*)ObjC0::operator new(0xC0);
+    CombatState* stateBlock = (CombatState*)ObjC0::operator new(0xC0);
     *(void**)&this->state = stateBlock ? CombatState_ctor(stateBlock, this) : nullptr;
 
-    Struct_1408366c0* inventoryBlock = (Struct_1408366c0*)Obj1C8::operator new(0x1C8);
+    CombatInventory* inventoryBlock = (CombatInventory*)Obj1C8::operator new(0x1C8);
     *(void**)&this->inventory = inventoryBlock ? CombatInventory_ctor(inventoryBlock, this) : nullptr;
 
     Opaque_14055fee0_p2* blackboardBlock = (Opaque_14055fee0_p2*)Obj48::operator new(0x48);
     *(void**)&this->blackboard = blackboardBlock ? sub_1408102f0(blackboardBlock) : nullptr;
 
-    Opaque_14055fee0_p3* behaviorBlock = (Opaque_14055fee0_p3*)Obj78::operator new(0x78);
+    CombatBehaviorController* behaviorBlock = (CombatBehaviorController*)Obj78::operator new(0x78);
     *(void**)&this->behaviorController = behaviorBlock ? CombatBehaviorController_ctor((char*)behaviorBlock, this) : nullptr;
 
     this->previousAimController = nullptr;
@@ -2275,7 +2257,7 @@ CombatController* CombatController::Construct_14055fee0(Actor* actor /* src: GUE
                 _InterlockedIncrement((volatile long*)&newB8->refCount);
             }
             *(void**)&this->previousTargetSelector = newB8;
-            if (oldB8 && _InterlockedExchangeAdd((volatile long*)&oldB8->_refCount, -1) == 1) {
+            if (oldB8 && _InterlockedExchangeAdd(&oldB8->_refCount, -1) == 1) {
                 oldB8->DeleteThis();
             }
         }
@@ -2585,7 +2567,7 @@ void CombatController::StartBehaviorController() {
         }
         if (entry) CombatBehaviorController_Start((((Struct_140563850_self*)self)->behaviorController), entry->root);
         if (holder) {  // only a reference that came from the handle is given back
-            if (((_InterlockedExchangeAdd((long*)&holderRef->_refCount, -1) - 1) & 0x3ff) == 0) {
+            if (((_InterlockedExchangeAdd(&holderRef->_refCount, -1) - 1) & 0x3ff) == 0) {
                 BSHandleRefObject* subObj = &static_cast<BSHandleRefObject&>(*holderRef);  // src: GUESS (low) (embedded object at +0x20) [retyped subObj -> BSHandleRefObject: GUESS (confidence: low), read off the code]
                 subObj->DeleteThis();
             }
@@ -2637,9 +2619,9 @@ char CombatController::UpdateActiveAimController() {
             if (lk[1] == 1) {
                 lk[0] = 0;
                 _mm_mfence();
-                cur = _InterlockedCompareExchange((volatile long*)(lk + 1), 0, 1);
+                cur = _InterlockedCompareExchange((lk + 1), 0, 1);
             } else {
-                _InterlockedDecrement((volatile long*)(lk + 1));
+                _InterlockedDecrement((lk + 1));
             }
         }
     }

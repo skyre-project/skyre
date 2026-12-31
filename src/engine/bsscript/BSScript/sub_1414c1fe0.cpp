@@ -1,6 +1,7 @@
 // name: BSScript::Internal::VirtualMachine::LoadSuspendQueue  // src: LE_MAP (?LoadSuspendQueue@VirtualMachine@Internal@BSScript@@AAE_NABVBSStorage@@AAV?$BSTCommonStaticMessageQueue@USuspendedStack@Internal@BSScript@@$0IA@@@AAV?$BSTArray@USuspendedStack@Internal@BSScript@@VBSTArrayHeapAllocator@@@@AA_N@Z, matched by unique string "Failed to read suspended stack from save game")
 // sub_1414c1fe0: reads suspended stacks from save game stream and cleans up failed stacks from the VM table
 #include "types/BSScript__IVMSaveLoadInterface.h"
+#include "types/BSScript__Object.h"
 #include "polymorphic_object.h"
 #include "types/_nested.h"
 #include "types/BSScript__IVirtualMachine.h"
@@ -70,9 +71,6 @@ struct Struct_1414c1fe0_prev {
 };
 static_assert(sizeof(Struct_1414c1fe0_prev) == 0x18, "Struct_1414c1fe0_prev layout");
 }
-
-// Opaque_1414c1fe0_obj: an object the code only passes on; src: SHAPE (class not known)
-struct Opaque_1414c1fe0_obj;
 
 namespace {
 // Struct_1414c1fe0_node: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
@@ -183,9 +181,9 @@ struct SpinLockGuard {
                 if (l[1] == 1) {
                     l[0] = 0;
                     _mm_mfence();
-                    _InterlockedCompareExchange((volatile long*)(l + 1), 0, 1);
+                    _InterlockedCompareExchange((l + 1), 0, 1);
                 } else {
-                    _InterlockedDecrement((volatile long*)(l + 1));
+                    _InterlockedDecrement((l + 1));
                 }
             }
         }
@@ -324,7 +322,7 @@ extern "C" bool sub_1414c1fe0(BSScript__Internal__VirtualMachine* vm /* src: GUE
                                 stackPtr.p = (char*)val;
 
                                 for (Struct_1414c1fe0_frame* frame = (Struct_1414c1fe0_frame*)*(char**)&val->topFrame; frame;) {
-                                    Opaque_1414c1fe0_obj* obj = (Opaque_1414c1fe0_obj*)*(void**)BSScript_Variable_AsObjectReference((unsigned*)&frame->variable);
+                                    BSScript__Object* obj = (BSScript__Object*)*(void**)BSScript_Variable_AsObjectReference((unsigned*)&frame->variable);
                                     if (obj) {
                                         BSScript_Object_UnlockForRunning(obj, val);
                                     }
@@ -344,7 +342,7 @@ extern "C" bool sub_1414c1fe0(BSScript__Internal__VirtualMachine* vm /* src: GUE
                                         while (cur->stackID != key) {
                                             prev = (Struct_1414c1fe0_prev*)cur;
                                             cur = (Struct_1414c1fe0_cur*)cur->next;
-                                            if ((char*)cur == (char*)vm->allRunningStacks.sentinel) {
+                                            if (cur == vm->allRunningStacks.sentinel) {
                                                 found = false;
                                                 break;
                                             }

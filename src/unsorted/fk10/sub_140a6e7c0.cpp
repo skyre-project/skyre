@@ -1,6 +1,7 @@
 // name: WriteJsonValueToFile  // src: GUESS (confidence: medium) (builds a StreamWriterBuilder with commentStyle/indentation, writes Json::Value to ostringstream, the)
 // sub_140a6e7c0: serializes a Json::Value via StreamWriterBuilder into an ostringstream and writes it to a stream/file
 #include "types/Struct_140ec0600.h"
+#include "types/JsonValueNode.h"
 #include <intrin.h>
 #include <stdint.h>
 #include <stddef.h>
@@ -11,14 +12,8 @@
 // Opaque_140a6e7c0_a2: an object the code only passes on; src: SHAPE (class not known)
 struct Opaque_140a6e7c0_a2;
 
-// Opaque_140a6e7c0_v5: an object the code only passes on; src: SHAPE (class not known)
-struct Opaque_140a6e7c0_v5;
-
 // Opaque_140a6e7c0_v6: an object the code only passes on; src: SHAPE (class not known)
 struct Opaque_140a6e7c0_v6;
-
-// Opaque_140a6e7c0_v7: an object the code only passes on; src: SHAPE (class not known)
-struct Opaque_140a6e7c0_v7;
 
 extern "C" long long* std_string_assign_0d1b0(long long* self, const void* src, unsigned long long n);  // 14010d1b0
 extern "C" void std_basic_stringbuf_char_dtor(char* p);  // 14013ab60
@@ -137,7 +132,7 @@ extern "C" bool sub_140a6e7c0(void* a1, Opaque_140a6e7c0_a2* document /* src: GU
     char jsonTemp[72];
     StdString key;
 
-    Opaque_140a6e7c0_v5* styleNode = (Opaque_140a6e7c0_v5*)Json_Value_ctor_7be00(jsonTemp, "None");
+    JsonValueNode* styleNode = (JsonValueNode*)Json_Value_ctor_7be00(jsonTemp, "None");
     key.size = 0;
     key.res = 0xF;
     key.buf[0] = 0;
@@ -145,7 +140,7 @@ extern "C" bool sub_140a6e7c0(void* a1, Opaque_140a6e7c0_a2* document /* src: GU
     Opaque_140a6e7c0_v6* styleSlot = (Opaque_140a6e7c0_v6*)Json_StreamWriterBuilder_at(builder.p, &key);
     Json_Value_assign((char*)styleSlot, (char*)styleNode);
 
-    Opaque_140a6e7c0_v7* indentNode = (Opaque_140a6e7c0_v7*)Json_Value_ctor_7be00(jsonTemp, "  ");
+    JsonValueNode* indentNode = (JsonValueNode*)Json_Value_ctor_7be00(jsonTemp, "  ");
     key.size = 0;
     key.res = 0xF;
     key.buf[0] = 0;

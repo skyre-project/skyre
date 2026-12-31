@@ -62,7 +62,7 @@ __forceinline void SetArgMember(
     char* memberTarget = tfObj + 0x20;
     void* vtbl = *(void**)memberTarget;
     void* val = GASFnCall_Arg(fnCall, argIdx);
-    char* env = *(char**)(Struct_140d192f0**)&((GASFnCall*)fnCall)->Env;
+    char* env = *(char**)&((GASFnCall*)fnCall)->Env;
     (*(void (**)(char*, char*, GASStringNode**, void*, char*))((char*)vtbl + 0x18))(
         memberTarget, env, pStr, val, pFlags);
 
@@ -75,7 +75,7 @@ __forceinline void SetArgMember(
 }  // namespace
 
 extern "C" void sub_140dc8c40(GASFnCall* fnCall /* src: GUESS (high) */) {
-    GASObjectInterface* thisPtr = (GASObjectInterface*)fnCall->ThisPtr;
+    GASObjectInterface* thisPtr = fnCall->ThisPtr;
     Struct_140dc8c40_tfObj* tfObj;
     if (thisPtr &&
         ((unsigned int (*)(GASObjectInterface*))thisPtr->vtbl->GASObjectInterface_02)(thisPtr) == 0x1E &&
@@ -88,7 +88,7 @@ extern "C" void sub_140dc8c40(GASFnCall* fnCall /* src: GUESS (high) */) {
     } else {
         GASEnvironment* env = fnCall->Env;
         GASGlobalContext* ctx = env->StringContext_pContext;
-        GMemoryHeap* heap = (GMemoryHeap*)((void*)ctx->pHeap);
+        GMemoryHeap* heap = (ctx->pHeap);
         char* mem = (char*)heap->vtbl->Alloc_A(heap, 0xD0, 0);
         if (mem) {
             tfObj = (Struct_140dc8c40_tfObj*)GASTextFormatObject_ctor(mem, (char*)fnCall->Env);

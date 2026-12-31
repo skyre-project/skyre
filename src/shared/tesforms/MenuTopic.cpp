@@ -1,6 +1,7 @@
 // MenuTopic: the methods of the class, one per function of the original (docs/code-layout.md).
 // Layout: types/MenuTopic.h
 #include "types/MenuTopic.h"
+#include "types/DialogueResponse.h"
 #include "types/TESFullName.h"
 #include "types/TESObjectREFR.h"
 #include "types/Struct_1403ec8a0.h"
@@ -35,8 +36,6 @@ static_assert(sizeof(Struct_1405ed830_e) == 0x10, "Struct_1405ed830_e layout");
 namespace {
 struct Struct_1405ed830_it;
 }
-// Opaque_1405ed830_mem: an object the code only passes on; src: SHAPE (class not known)
-struct Opaque_1405ed830_mem;
 namespace {
 // Struct_1405ed830_it: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_1405ed830_it {
@@ -213,7 +212,7 @@ DialogueResponseEntry* MenuTopic::Construct_1405ed830(TESQuest* sourceStream /* 
         if (node) {
             do {
                 if (BGSLocalizedStringIL_QLength((char*)&node->responseText[0]) && (!record->flags || !childCount)) {
-                    Opaque_1405ed830_mem* mem = (Opaque_1405ed830_mem*)MemoryManager::Instance().Allocate(0x40, 0, false);  // src: GUESS (low)
+                    DialogueResponse* mem = (DialogueResponse*)MemoryManager::Instance().Allocate(0x40, 0, false);  // src: GUESS (low)
                     long long child = 0;  // src: GUESS (low)
                     if (mem)
                         child = (long long)DialogueResponse_ctor(mem, topic, listOwner, (char*)parentRec, (long long)node);
@@ -292,7 +291,7 @@ void MenuTopic::FillResponseList(TESTopic* ctx /* src: GUESS (low) */, TESTopicI
 // sub_1405edf30: emits a name string (or default) plus flag/pointer fields into a2 via callee routines.
 void MenuTopic::SaveGame(BGSSaveGameBuffer* buf /* src: GUESS (high) */) {
     SKD_FN(1405edf30);
-    MenuTopic* self /* src: GUESS (medium) */ = (MenuTopic*)this;
+    MenuTopic* self /* src: GUESS (medium) */ = this;
     char* name = self->unk00;  // src: GUESS (medium) name pointer at offset 0
     const char* text = name ? name : str_Empty_19;  // src: GUESS (low)
     // sub_140639b90 = BGSSaveGameBuffer::SaveString

@@ -2,6 +2,7 @@
 // Layout: types/ConeProjectile.h
 // Part 3: methods whose helper headers / declarations cannot share a translation unit with ConeProjectile.cpp.
 #include "types/hkpShapeContainer.h"
+#include "types/ProjectileImpactRecord.h"
 #include "types/hkMemoryAllocator.h"
 #include "types/NiRefObject.h"
 #include "types/Struct_1407e2e50.h"
@@ -64,8 +65,6 @@ struct Struct_1407e2e50_unk20 {
 static_assert(sizeof(Struct_1407e2e50_unk20) == 0x18, "Struct_1407e2e50_unk20 layout");
 }
 
-// Opaque_1407e2e50_body: an object the code only passes on; src: SHAPE (class not known)
-struct Opaque_1407e2e50_body;
 namespace {
 // Struct_1407e2e50_hit: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
 struct Struct_1407e2e50_hit {
@@ -234,7 +233,7 @@ void ConeProjectile::CheckEnvironment(float delta /* src: GUESS (high) */) {
     if (world->PickObject(&pick)) {
         Struct_1407e2e50_hit* hit = collector.hits;  // src: GUESS (high) the first hit: normal +0, fraction +0x10, root collidable +0x50
         __m128 n = _mm_loadu_ps((const float*)hit);  // src: GUESS (high)
-        Opaque_1407e2e50_body* body = (Opaque_1407e2e50_body*)hit->body;  // src: GUESS (medium)
+        ProjectileImpactRecord* body = (ProjectileImpactRecord*)hit->body;  // src: GUESS (medium)
         float hitPos[3];  // src: GUESS (high)
         hitPos[0] = pos[0];
         hitPos[1] = pos[1];

@@ -1,15 +1,13 @@
 // name: AppendNode  // src: GUESS (confidence: medium) (appends new node to self's array via grow helper; sets node+0x38 offset from previous tail's length )
 // sub_140e3c060: append a node to the a1 array (grow via sub_140e44f80) and set its +0x38 offset from the previous tail.
 #include "types/Struct_140e426f0.h"
+#include "types/Scaleform__Render__Text__Paragraph.h"
 #include "types/Struct_140e3c060.h"
 #include "types/Struct_140e3b390.h"
 #include "types/GFxStyledText.h"
 #include "types/StyledTextContextRecord.h"
 #include <windows.h>
 struct StyledTextContextRecord;
-
-// Opaque_140e3c060_node: an object the code only passes on; src: SHAPE (class not known)
-struct Opaque_140e3c060_node;
 
 namespace {
 // Struct_140e3c060_prevNode: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
@@ -49,7 +47,7 @@ extern "C" void* sub_140e3c060(GFxStyledText* self, Struct_140e426f0* payload /*
     StyledTextContextRecord* ctx = GFxStyledText_GetAllocator(self);  // src: GUESS (low) (context used by node init)
     void* allocator = ctx->textBuffer;  // src: GUESS (low) (allocator object at ctx+0x30)
     // Alloc(size=0x48, info=0) through the allocator's vtable slot 0x50
-    Opaque_140e3c060_node* node = (Opaque_140e3c060_node*)(*(void* (**)(void*, unsigned long long, void*))(*(char**)allocator + 0x50))(allocator, 0x48, 0);  // src: GUESS (low) (new node allocated from allocator)
+    Scaleform__Render__Text__Paragraph* node = (Scaleform__Render__Text__Paragraph*)(*(void* (**)(void*, unsigned long long, void*))(*(char**)allocator + 0x50))(allocator, 0x48, 0);  // src: GUESS (low) (new node allocated from allocator)
     if (node)
         appended = (Struct_140e3b390*)Scaleform_Render_Text_Paragraph_ctor(node, payload, ctx);  // src: GUESS (low)
     GArrayDataBase_ResizeNoConstruct(&(self->Paragraphs), &(self->Paragraphs), (unsigned long long)((self->Paragraphs_Size)) + 1);

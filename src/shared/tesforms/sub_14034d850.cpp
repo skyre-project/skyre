@@ -1,6 +1,7 @@
 // name: RemoveMe_Execute  // src: EXE (script command table entry 142081e20 "RemoveMe": its execute function)
 // sub_14034d850: script-call wrapper; on success resolves a dynamic-cast actor, invokes vfunc +0x2B0 and cleanup calls.
 #include "types/SCRIPT_FUNCTION__ScriptData.h"
+#include "types/InventoryChanges.h"
 #include "types/BaseExtraList.h"
 #include "types/SCRIPT_PARAMETER.h"
 #include "types/ScriptLocals.h"
@@ -15,8 +16,6 @@ struct TESBoundObject;
 struct TESObjectREFR;
 struct PlayerCharacter;
 
-// Opaque_14034d850_list: an object the code only passes on; src: SHAPE (class not known)
-struct Opaque_14034d850_list;
 struct LNode;
 extern "C" char DAT_1420de278[];
 extern "C" char DAT_1420df628[];
@@ -37,9 +36,9 @@ extern "C" char sub_14034d850(SCRIPT_PARAMETER* self /* src: GUESS (low) */, SCR
             long long found = 0;  // src: GUESS (low) list lookup result
             char resultBuf[8];  // src: GUESS (low) buffer passed to vfunc
             if (scriptActor && scriptActor->WearingObject((TESBoundObject*)*(void**)&ref->data.objectReference)) {
-                Opaque_14034d850_list* list = (Opaque_14034d850_list*)TESObjectREFR_GetInventoryChanges((char*)actor);  // src: GUESS (low) list head
+                InventoryChanges* list = (InventoryChanges*)TESObjectREFR_GetInventoryChanges((char*)actor);  // src: GUESS (low) list head
                 if (list)
-                    found = (long long)InventoryChanges_WearingObject((InventoryChanges*)list, ref->data.objectReference, 0, 0);
+                    found = (long long)InventoryChanges_WearingObject(list, ref->data.objectReference, 0, 0);
             }
             actor->RemoveItem((unsigned int*)resultBuf, (TESForm*)(*(long long*)&ref->data.objectReference), 1, 4, found, parsedValue, 0, 0);
             PlayerCharacter_CheckForQuestTargetUpdate(g_pPlayer, ref);

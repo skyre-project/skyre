@@ -1,6 +1,7 @@
 // BGSDynamicPersistenceManager: the methods of the class, one per function of the original (docs/code-layout.md).
 // Layout: types/BGSDynamicPersistenceManager.h
 #include "array_element.h"
+#include "types/InventoryChanges.h"
 #include "types/TESObjectCELL.h"
 #include "types/BSScript__ObjectBindPolicy.h"
 #include "types/BSHandleRefObject.h"
@@ -91,7 +92,7 @@ struct KeyRef {
     char* p;  // src: GUESS (low) (refcounted object pointer, release via vtbl slot 1)
     ~KeyRef() {
         if (p) {
-            if ((_InterlockedDecrement((volatile long*)&((TESObjectREFR*)p)->_refCount) & 0x3ff) == 0)
+            if ((_InterlockedDecrement(&((TESObjectREFR*)p)->_refCount) & 0x3ff) == 0)
                 ((void (*)(void*))(*(const BSHandleRefObject_vtbl**)(&static_cast<BSHandleRefObject&>(*(TESObjectREFR*)p)))->DeleteThis)(&static_cast<BSHandleRefObject&>(*(TESObjectREFR*)p));  // class: GUESS (confidence: medium) (read, not recorded)
         }
     }
@@ -153,8 +154,6 @@ struct Struct_14062eb90_cur {
 };
 static_assert(sizeof(Struct_14062eb90_cur) == 0x18, "Struct_14062eb90_cur layout");
 }
-// Opaque_14062eb90_ai: an object the code only passes on; src: SHAPE (class not known)
-struct Opaque_14062eb90_ai;
 // Opaque_14062eb90_linked: an object the code only passes on; src: SHAPE (class not known)
 struct Opaque_14062eb90_linked;
 struct IAllocatorFunctor {
@@ -378,9 +377,9 @@ __forceinline void Unlock(char* lockArg) {
         if (lock->lockCount == 1) {
             *(unsigned*)lock = 0;
             _mm_mfence();
-            _InterlockedCompareExchange((volatile long*)&lock->lockCount, 0, 1);
+            _InterlockedCompareExchange(&lock->lockCount, 0, 1);
         } else {
-            _InterlockedDecrement((volatile long*)&lock->lockCount);
+            _InterlockedDecrement(&lock->lockCount);
         }
     }
 }
@@ -547,7 +546,7 @@ unsigned char BGSDynamicPersistenceManager::DemoteReference(long long* ref__p /*
         void* functor[2];  // src: GUESS (medium) allocator functor for the deferred array
         functor[0] = BSTArrayAllocatorFunctor_BSTArrayHeapAllocator_vftable;
         functor[1] = &(*(long long*)&g_BGSDynamicPersistenceManager_BSTArrayHeapAllocator);
-        unsigned int slot = BSTArrayBase_AddUninitialized(&((char*)g_BGSDynamicPersistenceManager_BSTArrayBase), functor, g_BGSDynamicPersistenceManager_DemoteReference_int, 0x10);  // src: GUESS (medium) slot index
+        unsigned int slot = BSTArrayBase_AddUninitialized(&(g_BGSDynamicPersistenceManager_BSTArrayBase), functor, g_BGSDynamicPersistenceManager_DemoteReference_int, 0x10);  // src: GUESS (medium) slot index
         if (slot != 0xffffffff) {
             unsigned int v = *rec;  // src: GUESS (low) record word
             Struct_140204ba0_dst* dst = &((Struct_140204ba0_dst*)(*(long long*)&g_BGSDynamicPersistenceManager_BSTArrayHeapAllocator))[(unsigned long long)slot];  // src: GUESS (medium) new entry
@@ -562,7 +561,7 @@ unsigned char BGSDynamicPersistenceManager::DemoteReference(long long* ref__p /*
             PromoteLock = 0;
             g_BGSDynamicPersistenceManager_int = 0;
         } else {
-            _InterlockedExchangeAdd((long*)&(*(unsigned int*)&g_BGSDynamicPersistenceManager_int), -1);
+            _InterlockedExchangeAdd(&(*(unsigned int*)&g_BGSDynamicPersistenceManager_int), -1);
         }
     }
     tls->memContext = savedTag;
@@ -589,7 +588,7 @@ void BGSDynamicPersistenceManager::DemoteQueuedActors() {
                 this->DemoteReference((long long*)entryObj, (TESForm*)((Struct_140204dd0_g_BGSDynamicPersistenceManager_BSTArrayHeapAllocator*)((char*)(*(void**)&g_BGSDynamicPersistenceManager_BSTArrayHeapAllocator) + entryOffset))->owner, 1);
             }
             // Last reference dropped: release the object through its vtable.
-            if (refObj && ((_InterlockedExchangeAdd((volatile long*)&refObj->_refCount, -1) - 1) & 0x3ff) == 0) {
+            if (refObj && ((_InterlockedExchangeAdd(&refObj->_refCount, -1) - 1) & 0x3ff) == 0) {
                 BSHandleRefObject* refTarget = &static_cast<BSHandleRefObject&>(*refObj);  // src: GUESS (low)
                 refTarget->DeleteThis();
             }
@@ -603,9 +602,9 @@ void BGSDynamicPersistenceManager::DemoteQueuedActors() {
             if ((g_BGSDynamicPersistenceManager_int) == 1) {
                 PromoteLock = 0;
                 _mm_mfence();
-                _InterlockedCompareExchange((volatile long*)&(*(unsigned*)&g_BGSDynamicPersistenceManager_int), 0, 1);
+                _InterlockedCompareExchange(&(*(unsigned*)&g_BGSDynamicPersistenceManager_int), 0, 1);
             } else {
-                _InterlockedDecrement((volatile long*)&(*(unsigned*)&g_BGSDynamicPersistenceManager_int));
+                _InterlockedDecrement(&(*(unsigned*)&g_BGSDynamicPersistenceManager_int));
             }
         }
     }
@@ -634,9 +633,9 @@ unsigned long BGSDynamicPersistenceManager::QueuePausedTasks() {
         if ((long)this->taskArrayLock.lockCount == 1) {
             this->taskArrayLock.owningThread = 0;
             _mm_mfence();
-            return _InterlockedCompareExchange((volatile long*)&this->taskArrayLock.lockCount, 0, 1);
+            return _InterlockedCompareExchange(&this->taskArrayLock.lockCount, 0, 1);
         } else {
-            _InterlockedDecrement((volatile long*)&this->taskArrayLock.lockCount);
+            _InterlockedDecrement(&this->taskArrayLock.lockCount);
         }
     }
     return threadId;  // src: GUESS (low)
@@ -685,14 +684,14 @@ void BGSDynamicPersistenceManager::CleanupUnusedReferences() {
                 ++cur;
             } while ((char*)cur < end && !cur->next);
 
-            TESObjectREFR* ref = (TESObjectREFR*)(cell ? (char*)((TESForm*)cell)->AsReference2() : nullptr);
+            TESObjectREFR* ref = (cell ? ((TESForm*)cell)->AsReference2() : nullptr);
             RefPtr refGuard((char*)ref);
             if (!ref || !TESForm_IsCreated((char*)ref))
                 continue;
 
             unsigned flags = ref->formFlags;
             if ((flags & 0x20) == 0) {
-                TESObjectREFR* asChr = (TESObjectREFR*)((ref->formType == 0x3E) ? ((char*)ref) : nullptr);
+                TESObjectREFR* asChr = ((ref->formType == 0x3E) ? (ref) : nullptr);
                 if (!asChr || (flags & 0x800) == 0)
                     continue;
             }
@@ -731,7 +730,7 @@ void BGSDynamicPersistenceManager::CleanupUnusedReferences() {
                 goto check_scripts;
             }
             {
-                Opaque_14062eb90_ai* ai = (Opaque_14062eb90_ai*)TESObjectREFR_GetInventoryChanges((char*)linked);
+                InventoryChanges* ai = (InventoryChanges*)TESObjectREFR_GetInventoryChanges((char*)linked);
                 if (!ai || !(unsigned char)sub_140230bf0((unsigned long long**)ai, ref)) {
                 check_scripts:
                     if ((ref->formFlags & 0x20) != 0) {
@@ -795,7 +794,7 @@ void BGSDynamicPersistenceManager::Destroy() {
 // sub_140204f00: lock-guarded slot insert of a refcounted object, then release and optional vfunc dispatch.
 __int64 BGSDynamicPersistenceManager::QueueTask(void* item__p) {
     SKD_FN(140204f00);
-    BGSDynamicPersistenceManager* self /* src: GUESS (medium) */ = (BGSDynamicPersistenceManager*)this;
+    BGSDynamicPersistenceManager* self /* src: GUESS (medium) */ = this;
     Struct_140204f00_item* item /* src: GUESS (medium) */ = (Struct_140204f00_item*)item__p;
     // BSRecursiveLock::Lock on the lock word at +0x18
     ((void (*)(void* lock, unsigned int spins))BSRecursiveLock_Lock)(&self->taskArrayLock.owningThread, 0);
@@ -817,9 +816,9 @@ __int64 BGSDynamicPersistenceManager::QueueTask(void* item__p) {
         if (self->taskArrayLock.lockCount == 1) {
             self->taskArrayLock.owningThread = 0;
             _mm_mfence();
-            _InterlockedCompareExchange((volatile long*)&self->taskArrayLock.lockCount, 0, 1);
+            _InterlockedCompareExchange(&self->taskArrayLock.lockCount, 0, 1);
         } else {
-            _InterlockedDecrement((volatile long*)&self->taskArrayLock.lockCount);
+            _InterlockedDecrement(&self->taskArrayLock.lockCount);
         }
     }
     unsigned state = (*(unsigned int*)&self->pauseCount);  // src: GUESS (low) cached result; zero means dispatch below
@@ -857,7 +856,7 @@ unsigned BGSDynamicPersistenceManager::Pause() {
     }
 
     // Lock the owner's pending list while taking the snapshot.
-    BSRecursiveLock_Lock((unsigned*)&((BGSDynamicPersistenceManager*)owner)->taskArrayLock.owningThread, 0);
+    BSRecursiveLock_Lock(&((BGSDynamicPersistenceManager*)owner)->taskArrayLock.owningThread, 0);
     SA snapshot;  // src: GUESS (medium) SA2, snapshot of pending list
     BSTArray_ctor((char*)&snapshot, owner);
     Unlock((char*)&((BGSDynamicPersistenceManager*)owner)->taskArrayLock.owningThread);
@@ -892,10 +891,10 @@ unsigned BGSDynamicPersistenceManager::Pause() {
                         }
                     } else {
                         // Reset the state so the entry can be re-queued.
-                        _InterlockedCompareExchange((volatile long*)&obj->taskState, 0, state);
+                        _InterlockedCompareExchange(&obj->taskState, 0, state);
                         _mm_mfence();
                         char* lock = (char*)&((BGSDynamicPersistenceManager*)owner)->taskArrayLock.owningThread;  // src: GUESS (medium)
-                        BSRecursiveLock_Lock((unsigned*)&((BGSDynamicPersistenceManager*)owner)->taskArrayLock.owningThread, 0);
+                        BSRecursiveLock_Lock(&((BGSDynamicPersistenceManager*)owner)->taskArrayLock.owningThread, 0);
                         {
                             Functor f;
                             f.vt = vtbl_1417e16e8;
@@ -1010,7 +1009,7 @@ unsigned BGSDynamicPersistenceManager::Release() {
     SKD_FN(140205410);
     Struct_1402050e0* self /* src: GUESS (medium) */ = (Struct_1402050e0*)this;
     // Previous recursion count; 1 means this call is the final release.
-    unsigned prevLockCount = _InterlockedExchangeAdd((volatile long*)&self->unk20, -1);  // src: GUESS (medium)
+    unsigned prevLockCount = _InterlockedExchangeAdd(&self->unk20, -1);  // src: GUESS (medium)
     unsigned status = prevLockCount;
     if (status == 1) {
         ((void (*)(void* lock /* src: GUESS (medium) */, unsigned int spins /* src: GUESS (medium) */))BSRecursiveLock_Lock)(&self->lockOwnerThread, 0);
@@ -1035,9 +1034,9 @@ unsigned BGSDynamicPersistenceManager::Release() {
             if (self->lockCount == 1) {
                 self->lockOwnerThread = 0;
                 _mm_mfence();
-                return _InterlockedCompareExchange((volatile long*)&self->lockCount, 0, 1);
+                return _InterlockedCompareExchange(&self->lockCount, 0, 1);
             } else {
-                _InterlockedDecrement((volatile long*)&self->lockCount);
+                _InterlockedDecrement(&self->lockCount);
             }
         }
     }
