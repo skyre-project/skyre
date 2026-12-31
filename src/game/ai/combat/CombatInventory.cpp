@@ -580,7 +580,7 @@ struct Struct_140825300_out {
 };
 static_assert(sizeof(Struct_140825300_out) == 0x10, "Struct_140825300_out layout");
 }
-extern "C" int CombatInventory_GetSlot(CombatInventory* a1, BGSEquipSlot* a2, long long a3);
+extern "C" int CombatInventory_GetSlot(CombatInventory* a1, BGSEquipSlot* a2, long long a3);  // 140825340
 extern "C" float CombatInventoryItem_GetMinEquipTime(void* self);  // 14082ce60
 namespace {
 struct Item {
@@ -1325,7 +1325,7 @@ extern "C" void CombatController_ScoreAndSortCandidates(void* source, void* scra
 extern "C" void CombatInventory_BuildSortedItemList(void* list, void* container, void* ctxPtr);  // 14082ac10
 extern "C" void BSTScatterTableHolder_ctor(void* self, void* src);  // 14082b1e0
 extern "C" char* sub_14082b370(char* self);
-extern "C" void sub_14082b850(char* self);
+extern "C" void BSScrapArray_dtor_2b850(char* self);  // 14082b850
 extern "C" float CombatUtilities_GetAttackerTargetExtents(char* p1, char* p2);  // 1408669a0
 extern "C" float CombatUtilities_GetAttackerTargetExtents_66a70(void* a1, void* a2);  // 140866a70
 extern "C" float CombatUtilities_CalculateAttackRange(char* a1, char* a2);  // 14086b240
@@ -3330,7 +3330,7 @@ void CombatInventory::DetermineEquipment() {
     func2.vtbl = vtbl_1417e1408;
 
     char buffer[224];
-    EHVectorConstructorIterator(buffer, 0x20, 7, (void(__cdecl*)(void*))sub_14082b370, (void(__cdecl*)(void*))sub_14082b850);
+    EHVectorConstructorIterator(buffer, 0x20, 7, (void(__cdecl*)(void*))sub_14082b370, (void(__cdecl*)(void*))BSScrapArray_dtor_2b850);
 
     CombatInventory* combatAgentState = (CombatInventory*)object;
     for (int k = 0; k < 7; ++k) {
@@ -3602,7 +3602,7 @@ void CombatInventory::DetermineEquipment() {
     }
     ((void (*)())BSTArrayBase_dtor_e0ca0)();
 
-    ((void (*)(void* ptr, unsigned long long size, unsigned long long count, void (*dtor)(void*)))CRT_EHVectorDestructorIterator)(buffer, 0x20, 7, (void (*)(void*))sub_14082b850);
+    ((void (*)(void* ptr, unsigned long long size, unsigned long long count, void (*dtor)(void*)))CRT_EHVectorDestructorIterator)(buffer, 0x20, 7, (void (*)(void*))BSScrapArray_dtor_2b850);
 
     if (arr2.data) {
         ((void (*)(ScrapArray_1408283a0* arr))BSScrapArrayAllocator_Deallocate)(&arr2);

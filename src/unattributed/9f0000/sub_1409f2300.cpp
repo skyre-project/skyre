@@ -8,7 +8,7 @@
 
 extern "C" void BSRecursiveLock_Lock(void* lock, unsigned int spins);  // 1401b4d80
 extern "C" void BSTArrayBase_MoveItems(void* self, void* base, int dstIdx, int srcIdx, int count, int elemSize);  // 140ce0980
-extern "C" void BSTArray_Append_f0f80(void* self, void* pv);  // 1409f0f80
+extern "C" void BSTArray_push_back_f0f80(void* self, void* pv);  // 1409f0f80
 
 namespace {
 struct LockRel {
@@ -83,7 +83,7 @@ extern "C" void sub_1409f2300(BSTEventSource* self /* src: GUESS (medium) */, BS
         target = self;
     }
 L17:
-    BSTArray_Append_f0f80(target, &itemArg);  // src: GUESS (low)
+    BSTArray_push_back_f0f80(target, &itemArg);  // src: GUESS (low)
 L18:
     foundIdxC = 0xFFFFFFFFu;
     count = self->pendingUnregisters.size;

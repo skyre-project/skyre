@@ -36,9 +36,9 @@ extern "C" void sub_140ed3290(BSTEventSource* self, Opaque_140ed3290_item* item 
     LockGuard g(((char*)&self->lock));  // src: GUESS (medium)
     if (self->notifying) {
         Struct_140ed3290_arr* arr = (Struct_140ed3290_arr*)&self->pendingRegisters;  // src: GUESS (medium)
-        if (FindIdx(*(void***)arr, arr->count, item) == 0xFFFFFFFFu) BSTArray_void_Push_d0ea0(arr, &item);
+        if (FindIdx(*(void***)arr, arr->count, item) == 0xFFFFFFFFu) BSTArray_push_back_d0ea0(arr, &item);
     } else {
-        if (FindIdx(self->sinks.items, self->sinks.size, item) == 0xFFFFFFFFu) BSTArray_void_Push_d0ea0(self, &item);
+        if (FindIdx(self->sinks.items, self->sinks.size, item) == 0xFFFFFFFFu) BSTArray_push_back_d0ea0(self, &item);
     }
     unsigned n = self->pendingUnregisters.size;  // src: GUESS (medium)
     unsigned idx = FindIdx(self->pendingUnregisters.items, n, item);  // src: GUESS (medium)

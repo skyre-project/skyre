@@ -21,7 +21,7 @@ static_assert(sizeof(Struct_140736a30_self) == 0x54, "Struct_140736a30_self layo
 }
 
 extern "C" void BSRecursiveLock_Lock(void* lock, unsigned int spins);  // 1401b4d80
-extern "C" long long BSTArray_PushBackPtr_35a80(char* self, unsigned long long* a2);  // 140735a80
+extern "C" long long BSTArray_push_back_35a80(char* self, unsigned long long* a2);  // 140735a80
 extern "C" void BSTArrayBase_MoveItems(void* self, void* base, int dstIdx, int srcIdx, int count, int elemSize);  // 140ce0980
 
 namespace {
@@ -77,12 +77,12 @@ extern "C" void sub_140736a30(Struct_140736a30_self* self /* src: GUESS (medium)
         Arr* a = (Arr*)&self->pendingRegisters;  // src: GUESS (low)
         slot = FindIdx(a, entry);
         if (slot == 0xFFFFFFFF)
-            BSTArray_PushBackPtr_35a80((char*)a, &key);
+            BSTArray_push_back_35a80((char*)a, &key);
     } else {
         Arr* a = (Arr*)self;  // src: GUESS (low)
         slot = FindIdx(a, entry);
         if (slot == 0xFFFFFFFF)
-            BSTArray_PushBackPtr_35a80((char*)a, &key);
+            BSTArray_push_back_35a80((char*)a, &key);
     }
     Arr* b = (Arr*)&self->pendingUnregisters;  // src: GUESS (medium)
     unsigned pos = FindIdx(b, entry);  // src: GUESS (medium)

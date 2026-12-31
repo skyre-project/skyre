@@ -28,7 +28,7 @@ struct Struct_140ceb720_a0 {
 struct Opaque_140ceb720_ev;
 
 extern "C" void* BSAutoLock_BSSpinLock_ctor(void* guard /* src: GUESS (high) */, void* lock /* src: GUESS (high) */);  // 140199fa0
-extern "C" void BSTArray_Push_eb670(void* arr /* src: GUESS (high) */, void* item /* src: GUESS (high) */);  // 140ceb670
+extern "C" void BSTArray_push_back_eb670(void* arr /* src: GUESS (high) */, void* item /* src: GUESS (high) */);  // 140ceb670
 extern "C" void BSTArrayBase_MoveItems(void* arr /* src: GUESS (high) */, void* data /* src: GUESS (high) */, int idx /* src: GUESS (high) */, int a /* src: GUESS (high) */, int n /* src: GUESS (high) */, int esz /* src: GUESS (high) */);  // 140ce0980
 
 namespace {
@@ -89,7 +89,7 @@ extern "C" void sub_140ceb720(char* self /* src: GUESS (high) */, Opaque_140ceb7
         void** p = adds->data;  // src: GUESS (medium)
         void** e = p + adds->size;  // src: GUESS (medium)
         for (; p != e; ++p) {
-            if (IndexOf(sinks, p) == 0xFFFFFFFFu) BSTArray_Push_eb670(self, p);
+            if (IndexOf(sinks, p) == 0xFFFFFFFFu) BSTArray_push_back_eb670(self, p);
         }
         if (adds->data) adds->size = 0;
     }

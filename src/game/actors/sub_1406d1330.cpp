@@ -18,7 +18,7 @@ extern char vtbl_1417e1408[];  // BSTArrayBase::IAllocatorFunctor
 void BSAutoLock_BSSpinLock_ctor(void*, void*);
 unsigned BSTArrayBase_AddUninitialized(void*, void*, unsigned, unsigned);
 void BSTArrayBase_MoveItems(void*, void*, unsigned, unsigned, unsigned, unsigned);
-void BSTArray_PushBack_d0aa0(void*, void*);
+void BSTArray_push_back_d0aa0(void*, void*);
 }
 
 namespace {
@@ -87,7 +87,7 @@ extern "C" void sub_1406d1330(Source* src /* src: GUESS (high) (source object th
             Sink** it = src->pendingReg.data;  // src: GUESS (medium) (iterator over pending register list)
             Sink** end = it + src->pendingReg.size;  // src: GUESS (medium) (one past last pending register)
             for (; it != end; ++it) {
-                if (Find(src->sinks, *it) == 0xffffffff) BSTArray_PushBack_d0aa0(src, it);
+                if (Find(src->sinks, *it) == 0xffffffff) BSTArray_push_back_d0aa0(src, it);
             }
         }
         if (src->pendingReg.data) src->pendingReg.size = 0;

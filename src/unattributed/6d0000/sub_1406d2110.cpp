@@ -7,7 +7,7 @@
 #include "skd_ints.h"
 
 extern "C" void* BSAutoLock_BSSpinLock_ctor(void* guard, void* lock);  // 140199fa0
-extern "C" void BSTArray_Push_d09c0(char* arr, long long* val);  // 1406d09c0
+extern "C" void BSTArray_push_back_d09c0(char* arr, long long* val);  // 1406d09c0
 extern "C" void BSTArrayBase_MoveItems(void* self, void* base, int dstIdx, int srcIdx, int count, int elemSize);  // 140ce0980
 extern "C" void BSTArray_RemoveRange_d1dd0(BSTEventSource* self, int idx, unsigned int flag);  // 1406d1dd0
 
@@ -54,7 +54,7 @@ extern "C" void sub_1406d2110(BSTEventSource* self /* src: GUESS (medium) */, lo
         }
         // not present in the pointer-array: append it
         if (foundIdx == 0xFFFFFFFFu)
-            BSTArray_Push_d09c0((char*)entries, &valCopy);
+            BSTArray_push_back_d09c0((char*)entries, &valCopy);
     } else {
         unsigned int count = self->sinks.size;  // src: GUESS (medium)
         unsigned int i = 0;  // src: GUESS (high)

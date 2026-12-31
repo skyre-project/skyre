@@ -7,7 +7,7 @@
 
 extern "C" void* BSAutoLock_BSSpinLock_ctor(void* guard, void* lock);  // 140199fa0
 extern "C" void BSTArrayBase_MoveItems(void* self, void* base, int dstIdx, int srcIdx, int count, int elemSize);  // 140ce0980
-extern "C" unsigned int BSTArray_PushBack_696a0(void* self, void* p);  // 1407696a0
+extern "C" unsigned int BSTArray_push_back_696a0(void* self, void* p);  // 1407696a0
 
 namespace {
 struct LockRel {
@@ -85,7 +85,7 @@ extern "C" void sub_14076f860(BSTEventSource* owner /* src: GUESS (medium) */, v
         self = (char*)owner;
     }
 L17:
-    BSTArray_PushBack_696a0(self, &entryPtr);
+    BSTArray_push_back_696a0(self, &entryPtr);
 L18:
     idx30 = 0xFFFFFFFF;
     count40 = owner->pendingUnregisters.size;

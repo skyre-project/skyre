@@ -6,7 +6,7 @@
 #include <intrin.h>
 
 extern "C" void BSRecursiveLock_Lock(void* lock, unsigned int spins);  // 1401b4d80: BSRecursiveLock::Lock
-extern "C" void BSTArray_Push_dad70(char* arr, long long* val);  // 1406dad70: BSTArray::Push
+extern "C" void BSTArray_push_back_dad70(char* arr, long long* val);  // 1406dad70: BSTArray::Push
 extern "C" void BSTArrayBase_MoveItems(void* self, void* base, int dstIdx, int srcIdx, int count, int elemSize);  // 140ce0980: ArrayBase::MoveElements
 extern "C" void TArray_RemoveRange(BSTEventSource* self, int idx, unsigned flag);  // 1409f6b90: TArray_RemoveRange
 
@@ -69,7 +69,7 @@ extern "C" void sub_1409f93b0(BSTEventSource* self /* src: GUESS (medium) */, BS
             }
         } else {
         LABEL_9:
-            BSTArray_Push_dad70((char*)&self->pendingUnregisters, (long long*)&targetCopy);
+            BSTArray_push_back_dad70((char*)&self->pendingUnregisters, (long long*)&targetCopy);
         }
     } else {
         // flag clear: search the +0x00 array and remove the match if found

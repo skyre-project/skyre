@@ -6,7 +6,7 @@
 extern "C" char* BSTArrayHeapAllocator_ctor(char* a);  // 140ce0cb0
 extern "C" char* BSTArrayBase_ctor(char* a);  // 140ce0970
 extern "C" void BSTArrayHeapAllocator_dtor(char* a);  // 140ce0f30
-extern "C" void sub_1415964e0(char* a);
+extern "C" void BSTArray_dtor_964e0(char* a);  // 1415964e0
 extern "C" int atexit(void (__cdecl *)(void));
 extern "C" void __cdecl dtor_1417c71c0();
 extern "C" char DAT_143699210[];
@@ -19,7 +19,7 @@ struct Pair : A {
     char pad[0x10];
     B b;
     Pair() {}
-    ~Pair() { sub_1415964e0((char*)this); }
+    ~Pair() { BSTArray_dtor_964e0((char*)this); }
 };
 }
 extern "C" int sub_14010a5d0() {

@@ -9,7 +9,7 @@
 struct Opaque_1402411a0_evn;
 extern "C" {
 void BSAutoLock_BSSpinLock_ctor(void*, void*);  // BSSpinLockGuard ctor (locks)
-void BSTArray_PushBackPtr_40830(void*, void*);  // sinks.push_back(const T&)
+void BSTArray_push_back_40830(void*, void*);  // sinks.push_back(const T&)
 void BSTArrayBase_MoveItems(void*, void*, unsigned, unsigned, unsigned, unsigned);  // BSTArrayBase::move
 __declspec(dllimport) unsigned long __stdcall GetCurrentThreadId();
 }
@@ -76,7 +76,7 @@ extern "C" void sub_1402411a0(Source* self /* src: GUESS (high) */, const Opaque
         _ReadWriteBarrier();
         if (unsigned n = self->pendingRegister.size) {  // src: GUESS (high)
             for (Sink **it = self->pendingRegister.data, **end = it + n; it != end; ++it) {  // src: GUESS (medium) it/end
-                if (self->sinks.find(*it) == -1) BSTArray_PushBackPtr_40830(self, it);
+                if (self->sinks.find(*it) == -1) BSTArray_push_back_40830(self, it);
             }
         }
         if (self->pendingRegister.data) self->pendingRegister.size = 0;

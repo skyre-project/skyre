@@ -8,7 +8,7 @@
 
 extern "C" void* BSAutoLock_BSSpinLock_ctor(void* guard, void* lock);  // 140199fa0
 extern "C" void BSTArrayBase_MoveItems(void* self, void* base, int dstIdx, int srcIdx, int count, int elemSize);  // 140ce0980
-extern "C" unsigned int BSTArray_PushBack_9cd80(void* self, void* p);  // 14029cd80
+extern "C" unsigned int BSTArray_push_back_9cd80(void* self, void* p);  // 14029cd80
 
 namespace {
 struct LockRel {
@@ -87,7 +87,7 @@ extern "C" void sub_14029d390(BSTEventSource* owner /* src: GUESS (medium) */, M
     }
 L17:
     // Item not present in the add-target array: append it.
-    BSTArray_PushBack_9cd80(self, &itemCopy);
+    BSTArray_push_back_9cd80(self, &itemCopy);
 L18:
     // Remove the item from the +0x30 array if it is there, shifting the tail down by one.
     idx30 = 0xFFFFFFFF;

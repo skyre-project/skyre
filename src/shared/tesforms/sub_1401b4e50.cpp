@@ -10,7 +10,7 @@
 struct Opaque_1401b4e50_evn;
 using namespace h11;
 
-extern "C" unsigned int BSTArray_PushBackPointer_b46a0(void* src, void* sink);  // 1401b46a0: append sink
+extern "C" unsigned int BSTArray_push_back(void* src, void* sink);  // 1401b46a0: append sink
 
 namespace {
 typedef unsigned long long (*SinkFn)(void* sink, void* evn, void* src);
@@ -27,7 +27,7 @@ extern "C" ulonglong sub_1401b4e50(EventSource* self, Opaque_1401b4e50_evn* evn 
         void** end = self->pendingAdd.data + self->pendingAdd.size;  // src: GUESS (high) (end of pendingAdd range)
         for (void** it = self->pendingAdd.data; it != end; ++it)  // src: GUESS (high) (iterator over pendingAdd)
             if (IndexOf(self->sinks, *it) == -1)
-                BSTArray_PushBackPointer_b46a0(self, it);  // retail passes the element's address
+                BSTArray_push_back(self, it);  // retail passes the element's address
         if (self->pendingAdd.data != 0) self->pendingAdd.size = 0;
     }
 

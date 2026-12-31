@@ -33,7 +33,7 @@ struct Struct_140ed2ac0_self {
 };
 static_assert(sizeof(Struct_140ed2ac0_self) == 0x58, "Struct_140ed2ac0_self layout");
 }
-extern "C" unsigned int BSTArray_void_Push_d0ea0(void* arr, void* pVal);  // 140ed0ea0
+extern "C" unsigned int BSTArray_push_back_d0ea0(void* arr, void* pVal);  // 140ed0ea0
 
 typedef unsigned (*Slot1)(void*, void*, void*);
 
@@ -62,7 +62,7 @@ extern "C" void sub_140ed2ac0(Struct_140ed2ac0_self* self, Opaque_140ed2ac0_even
                     }
                 } else {
                 push1:
-                    BSTArray_void_Push_d0ea0(self, entry);
+                    BSTArray_push_back_d0ea0(self, entry);
                 }
             }
         }

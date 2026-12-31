@@ -8,7 +8,7 @@
 
 extern "C" void* BSAutoLock_BSSpinLock_ctor(void* guard, void* lock);  // 140199fa0
 extern "C" void BSTArrayBase_MoveItems(void* self, void* base, int dstIdx, int srcIdx, int count, int elemSize);  // 140ce0980
-extern "C" unsigned int BSTArray_PushBack_44bb0(void* self, void* pv);  // 140644bb0
+extern "C" unsigned int BSTArray_push_back_44bb0(void* self, void* pv);  // 140644bb0
 
 namespace {
 struct LockScope {
@@ -86,7 +86,7 @@ extern "C" void sub_140644f40(Struct_140644f40* self /* src: GUESS (medium) */, 
         arr = self;
     }
 LABEL_17:
-    BSTArray_PushBack_44bb0(arr, &entryArg);
+    BSTArray_push_back_44bb0(arr, &entryArg);
 LABEL_18:
     idxC = 0xFFFFFFFF;
     countC = self->pendingUnregisterCount;

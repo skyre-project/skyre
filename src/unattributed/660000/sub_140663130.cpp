@@ -7,7 +7,7 @@
 #include <stdint.h>
 
 extern "C" void** BSAutoLock_BSSpinLock_ctor(void** guard, volatile unsigned long* lock);  // 140199fa0
-extern "C" unsigned BSTArray_AppendQword(char* array, unsigned long long* value);  // 140662060
+extern "C" unsigned BSTArray_push_back_62060(char* array, unsigned long long* value);  // 140662060
 extern "C" void BSTArrayBase_MoveItems(void* self, char* base, int dstIdx, int srcIdx, int count, int elemSize);  // 140ce0980
 
 namespace {
@@ -88,7 +88,7 @@ extern "C" void sub_140663130(BSTEventSource* owner /* src: GUESS (low) */, BSWi
         listField = self;
     }
 LABEL_17:
-    BSTArray_AppendQword((char*)listField, (unsigned long long*)&itemCopy);  // src: GUESS (low)
+    BSTArray_push_back_62060((char*)listField, (unsigned long long*)&itemCopy);  // src: GUESS (low)
 LABEL_18:
     foundIdx2 = 0xFFFFFFFF;
     count2 = self->pendingUnregisters.size;

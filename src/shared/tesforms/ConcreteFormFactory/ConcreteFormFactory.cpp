@@ -629,7 +629,7 @@ extern "C" char DAT_141811490[];
 extern "C" char DAT_1418114c8[];
 extern "C" char DAT_141810f38[];
 extern "C" void TESObjectACTI_dtor_79690(void*);  // 140279690
-extern "C" void sub_14026fd80(void*);
+extern "C" void BSTArray_dtor_6fd80(void*);  // 14026fd80
 extern "C" char vtbl_141811840[];
 extern "C" char vtbl_141811ae0[];
 extern "C" char vtbl_141811b18[];
@@ -665,7 +665,7 @@ struct ArrB_14026dd40 {
 struct Arr_14026dd40 : ArrA_14026dd40 {
     ArrB_14026dd40 b;
     Arr_14026dd40() {}
-    ~Arr_14026dd40() { sub_14026fd80(this); }
+    ~Arr_14026dd40() { BSTArray_dtor_6fd80(this); }
 };
 struct Furniture : FormVt_14026dd40 {
     Arr_14026dd40 items;

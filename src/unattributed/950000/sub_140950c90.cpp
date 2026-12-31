@@ -8,7 +8,7 @@
 #include <intrin.h>
 
 extern "C" void* BSAutoLock_BSSpinLock_ctor(void* guard, void* lock);  // 140199fa0
-extern "C" void BSTArray_PushBack_50830(BSTEventSource* self, void** item);  // 140950830
+extern "C" void BSTArray_push_back_50830(BSTEventSource* self, void** item);  // 140950830
 extern "C" void BSTArrayBase_MoveItems(void* self, void* base, int dstIdx, int srcIdx, int count, int elemSize);  // 140ce0980
 
 namespace {
@@ -88,7 +88,7 @@ extern "C" void sub_140950c90(BSTEventSource* self /* src: GUESS (medium) */, Mi
         arrayBase = self;
     }
 L17:
-    BSTArray_PushBack_50830(arrayBase, (void**)&targetCopy);  // BSTArray_PushBack
+    BSTArray_push_back_50830(arrayBase, (void**)&targetCopy);  // BSTArray_PushBack
 L18:
     foundIdxC = 0xFFFFFFFF;
     countC = self->pendingUnregisters.size;

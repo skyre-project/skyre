@@ -6,7 +6,7 @@
 #include <intrin.h>
 
 extern "C" void* BSAutoLock_BSSpinLock_ctor(void* guard, void* lock);  // 140199fa0: BSAutoLock<BSSpinLock>::BSAutoLock
-extern "C" void BSTArray_Push_35af0(long long* self, unsigned long long* v);  // 140735af0
+extern "C" void BSTArray_push_back_35af0(long long* self, unsigned long long* v);  // 140735af0
 extern "C" void BSTArrayBase_MoveItems(void* self, void* base, int dstIdx, int srcIdx, int count, int elemSize);  // 140ce0980
 
 namespace {
@@ -86,7 +86,7 @@ extern "C" void sub_1407b49d0(BSTEventSource* object /* src: GUESS (medium) */, 
         removeTarget = self;
     }
 LABEL_17:
-    BSTArray_Push_35af0((long long*)removeTarget, &key);
+    BSTArray_push_back_35af0((long long*)removeTarget, &key);
 LABEL_18:
     foundIdx3 = 0xFFFFFFFF;
     count2 = self->pendingUnregisters.size;

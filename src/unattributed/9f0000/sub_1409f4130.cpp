@@ -7,7 +7,7 @@
 extern "C" __declspec(dllimport) unsigned long __stdcall GetCurrentThreadId(void);
 extern "C" void BSRecursiveLock_Lock(void* lock /* src: GUESS (medium) */, unsigned int spins /* src: GUESS (low) */);  // 1401b4d80: BSRecursiveLock::Lock
 extern "C" void BSTArrayBase_MoveItems(void* self /* src: GUESS (medium) */, void* base /* src: GUESS (medium) */, int dstIdx /* src: GUESS (medium) */, int srcIdx /* src: GUESS (medium) */, int count /* src: GUESS (medium) */, int elemSize /* src: GUESS (medium) */);  // 140ce0980: ArrayBase::MoveElements
-extern "C" unsigned int BSTArray_Append_d3ca0(void* self /* src: GUESS (medium) */, void* arg /* src: GUESS (medium) */);  // 1402d3ca0: BSTArray::Append
+extern "C" unsigned int BSTArray_push_back_d3ca0(void* self /* src: GUESS (medium) */, void* arg /* src: GUESS (medium) */);  // 1402d3ca0: BSTArray::Append
 
 namespace {
 struct LockRel {
@@ -51,7 +51,7 @@ extern "C" void sub_1409f4130(BSTEventSource* self, BSTEventSink* entry /* src: 
             }
         }
         if (foundA == 0xFFFFFFFFu)
-            BSTArray_Append_d3ca0(tableA, &entryRef);
+            BSTArray_push_back_d3ca0(tableA, &entryRef);
     } else {
         unsigned foundB = 0xFFFFFFFFu;  // src: GUESS (medium)
         unsigned countB = base->sinks.size;  // src: GUESS (medium)
@@ -66,7 +66,7 @@ extern "C" void sub_1409f4130(BSTEventSource* self, BSTEventSink* entry /* src: 
             }
         }
         if (foundB == 0xFFFFFFFFu)
-            BSTArray_Append_d3ca0(self, &entryRef);
+            BSTArray_push_back_d3ca0(self, &entryRef);
     }
     unsigned foundC = 0xFFFFFFFFu;  // src: GUESS (medium)
     unsigned countC = base->pendingUnregisters.size;  // src: GUESS (medium)

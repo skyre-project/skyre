@@ -24,7 +24,7 @@ struct Struct_140ecd110_self {
 static_assert(sizeof(Struct_140ecd110_self) == 0x51, "Struct_140ecd110_self layout");
 }
 extern "C" void* BSAutoLock_BSSpinLock_ctor(void*, void*);  // 140199fa0
-extern "C" unsigned int BSTArray_Push_ca890(void*, void*);  // 140eca890
+extern "C" unsigned int BSTArray_push_back_ca890(void*, void*);  // 140eca890
 extern "C" void BSTArrayBase_Erase_cca20(void*, unsigned int, unsigned int);  // 140ecca20
 extern "C" void BSTArrayBase_MoveItems(void*, void*, int, int, int, int);  // 140ce0980
 namespace {
@@ -80,7 +80,7 @@ extern "C" void sub_140ecd110(Struct_140ecd110_self* self, BSTEventSink* p /* sr
     LockGuard g((char*)((Struct_140ecd110_self_2*)self)->lock);  // src: GUESS (high) -- RAII guard over the lock at +0x48
     if (self->notifying) {
         Arr* q = (Arr*)((Struct_140ecd110_self_2*)self)->pendingRemoves;  // src: GUESS (medium) -- pending-remove list
-        if (Find(q, p) == 0xFFFFFFFFu) BSTArray_Push_ca890(q, &sinkRef);
+        if (Find(q, p) == 0xFFFFFFFFu) BSTArray_push_back_ca890(q, &sinkRef);
     } else {
         unsigned idx = Find((Arr*)self, p);  // src: GUESS (medium) -- index in active list
         if (idx != 0xFFFFFFFFu) BSTArrayBase_Erase_cca20(self, idx, 1);

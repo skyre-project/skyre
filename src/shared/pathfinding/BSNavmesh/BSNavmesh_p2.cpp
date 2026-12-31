@@ -64,9 +64,9 @@ extern "C" char DAT_1420d3fec[];
 extern "C" void BSTArrayHeapAllocator_ctor(void*);  // 140ce0cb0
 extern "C" void BSTArrayBase_ctor(void*);  // 140ce0970
 extern "C" void BSTArrayHeapAllocator_dtor(void*);  // 140ce0f30
-extern "C" void sub_1411e9540(void*);
-extern "C" void sub_1411e9440(void*);
-extern "C" void sub_1411e93e0(void*);
+extern "C" void BSTArray_dtor_e9540(void*);  // 1411e9540
+extern "C" void BSTArray_dtor_e9440(void*);  // 1411e9440
+extern "C" void BSTArray_dtor_e93e0(void*);  // 1411e93e0
 extern "C" void ReleaseRefCountedEntries_e94a0(void*);  // 1411e94a0
 extern "C" void sub_1411e9340(void*);
 extern "C" void BSTArray_dtor_de8a0(void*);  // 1411de8a0
@@ -126,9 +126,9 @@ struct Node {
     }
 };
 struct Navmesh : Hdr {
-    Pair<sub_1411e9540> p10;  // src: GUESS (low) (+0x10 pair slot)
-    Pair<sub_1411e9440> p28;  // src: GUESS (low) (+0x28 pair slot)
-    Pair<sub_1411e93e0> p40;  // src: GUESS (low) (+0x40 pair slot)
+    Pair<BSTArray_dtor_e9540> p10;  // src: GUESS (low) (+0x10 pair slot)
+    Pair<BSTArray_dtor_e9440> p28;  // src: GUESS (low) (+0x28 pair slot)
+    Pair<BSTArray_dtor_e93e0> p40;  // src: GUESS (low) (+0x40 pair slot)
     Pair<ReleaseRefCountedEntries_e94a0> p58;  // src: GUESS (low) (+0x58 pair slot)
     Pair<sub_1411e9340> p70;  // src: GUESS (low) (+0x70 pair slot)
     Pair<BSTArray_dtor_de8a0> p88;  // src: GUESS (low) (+0x88 pair slot)

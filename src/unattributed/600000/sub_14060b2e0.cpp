@@ -27,7 +27,7 @@ struct Struct_14060b2e0_self {
 static_assert(sizeof(Struct_14060b2e0_self) == 0x51, "Struct_14060b2e0_self layout");
 }
 extern "C" void* BSAutoLock_BSSpinLock_ctor(void*, void*);  // 140199fa0
-extern "C" void BSTArray_PushQword(void*, void*);  // 14060af70
+extern "C" void BSTArray_push_back_0af70(void*, void*);  // 14060af70
 extern "C" void sub_14060b280(void*, unsigned, unsigned);
 extern "C" void BSTArrayBase_MoveItems(void*, void*, int, int, int, int);  // 140ce0980
 namespace {
@@ -83,7 +83,7 @@ extern "C" void sub_14060b2e0(Struct_14060b2e0_self* self /* src: GUESS (high) *
     LockGuard g((char*)((Struct_14060b2e0_self_2*)self)->lock);
     if (self->notifying) {
         Arr* q = (Arr*)((Struct_14060b2e0_self_2*)self)->pendingRemove;  // src: GUESS (medium)
-        if (Find(q, p) == 0xFFFFFFFFu) BSTArray_PushQword(q, &p);
+        if (Find(q, p) == 0xFFFFFFFFu) BSTArray_push_back_0af70(q, &p);
     } else {
         unsigned idx = Find((Arr*)self, p);  // src: GUESS (medium)
         if (idx != 0xFFFFFFFFu) sub_14060b280(self, idx, 1);

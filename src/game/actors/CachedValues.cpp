@@ -13,7 +13,7 @@
 extern "C" unsigned int sub_1404431d0(unsigned int i);
 extern "C" unsigned int sub_140443260(unsigned int i);
 extern "C" bool BSTArray_CachedValueData_BSTArrayHeapAllocator_SetSize(void* a, unsigned int b);  // 1407390c0
-extern "C" void sub_140739020(void* a);
+extern "C" void BSTArray_dtor_39020(void* a);  // 140739020
 extern "C" unsigned int DAT_1431e7758;
 extern "C" unsigned int DAT_1431e775c;
 extern "C" unsigned char DAT_143244380;
@@ -33,7 +33,7 @@ struct Pair {
     SubA a;
     SubB b;
     __forceinline Pair() : a(), b() {}
-    __forceinline ~Pair() { sub_140739020(this); }
+    __forceinline ~Pair() { BSTArray_dtor_39020(this); }
 };
 struct FullObj {
     unsigned int f[6];
@@ -73,10 +73,10 @@ static_assert(sizeof(Struct_140738870_self) == 0x60, "Struct_140738870_self layo
 struct BGSSaveGameBuffer;
 namespace {
 }
-extern "C" void BGSSaveGameBuffer_SaveDataEndian(BGSSaveGameBuffer*, const void*, unsigned int, int, int);
-extern "C" long long SaveMappedEntryArray(BGSSaveGameBuffer* buf, const char* src, const void* fn);
+extern "C" void BGSSaveGameBuffer_SaveDataEndian(BGSSaveGameBuffer*, const void*, unsigned int, int, int);  // 140639f00
+extern "C" long long SaveMappedEntryArray(BGSSaveGameBuffer* buf, const char* src, const void* fn);  // 140738f60
 extern "C" __int64 sub_140443200(int a1);
-extern "C" void FindEntryIndexById();
+extern "C" void FindEntryIndexById();  // 140443290
 namespace {
 // Struct_140738a90_obj: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_140738a90_obj {
@@ -86,7 +86,7 @@ struct Struct_140738a90_obj {
 };
 static_assert(sizeof(Struct_140738a90_obj) == 0x28, "Struct_140738a90_obj layout");
 }
-extern "C" long long LoadCachedActorValues(BGSLoadGameBuffer* s, char* dst, unsigned int (*fn)(char*));
+extern "C" long long LoadCachedActorValues(BGSLoadGameBuffer* s, char* dst, unsigned int (*fn)(char*));  // 140738e80
 
 // sub_140738640  name: CachedValues::CachedValues  // src: FO4_PDB (CachedValues::CachedValues, grow rv6 G1)
 // sub_140738640: constructor -- six -1.0f floats, three zeroed qwords, then two sub-objects at +0x30 and +0x48

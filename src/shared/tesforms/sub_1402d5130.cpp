@@ -17,7 +17,7 @@ static_assert(sizeof(Struct_1402d5130_obj) == 0x8, "Struct_1402d5130_obj layout"
 
 extern "C" void BSRecursiveLock_Lock(void* lock, unsigned int spins);  // 1401b4d80: BSRecursiveLock::Lock
 extern "C" void BSTArrayBase_MoveItems(void* arr, void* data, int idx, int tail, int count, int elem);  // 140ce0980: ArrayBase::MoveElements
-extern "C" unsigned int BSTArray_Append_d3ca0(void* self, void* item);  // 1402d3ca0: BSTArray::Append
+extern "C" unsigned int BSTArray_push_back_d3ca0(void* self, void* item);  // 1402d3ca0: BSTArray::Append
 extern "C" __declspec(dllimport) unsigned long __stdcall GetCurrentThreadId();
 
 namespace {
@@ -83,7 +83,7 @@ extern "C" void sub_1402d5130(Obj* self, Opaque_1402d5130_ctx* ctx /* src: GUESS
         void** e = p + self->add.size;  // src: GUESS (medium)
         for (; p != e; ++p) {
             if (Find(&self->a, *p) == 0xFFFFFFFF)
-                BSTArray_Append_d3ca0(self, p);
+                BSTArray_push_back_d3ca0(self, p);
         }
         if (self->add.data)
             self->add.size = 0;

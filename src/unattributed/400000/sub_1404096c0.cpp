@@ -5,7 +5,7 @@
 // Opaque_1404096c0_ctx: an object the code only passes on; src: SHAPE (class not known)
 struct Opaque_1404096c0_ctx;
 extern "C" void* BSAutoLock_BSSpinLock_ctor(void* outGuard /* src: GUESS (medium) */, void* lock /* src: GUESS (medium) */);  // 140199fa0
-extern "C" void BSTArray_Push_08d40(void* self /* src: GUESS (medium) */, void* elem /* src: GUESS (medium) */);  // 140408d40
+extern "C" void BSTArray_push_back_08d40(void* self /* src: GUESS (medium) */, void* elem /* src: GUESS (medium) */);  // 140408d40
 extern "C" void BSTArrayBase_MoveItems(void* arr /* src: GUESS (medium) */, void* data /* src: GUESS (medium) */, int idx /* src: GUESS (medium) */, int a /* src: GUESS (low) */, int b /* src: GUESS (low) */, int c /* src: GUESS (low) */);  // 140ce0980
 extern "C" __declspec(dllimport) unsigned long __stdcall GetCurrentThreadId(void);
 
@@ -82,7 +82,7 @@ extern "C" void sub_1404096c0(Self* self, Opaque_1404096c0_ctx* ctx /* src: GUES
             void** pendEnd = pendIt + pendCount;  // src: GUESS (medium)
             for (; pendIt != pendEnd; ++pendIt) {
                 unsigned idx = FindIdx(&self->A, *pendIt);  // src: GUESS (medium)
-                if (idx == 0xFFFFFFFFu) BSTArray_Push_08d40(self, pendIt);
+                if (idx == 0xFFFFFFFFu) BSTArray_push_back_08d40(self, pendIt);
             }
         }
         if (pend) cntP = 0;

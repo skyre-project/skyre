@@ -1,28 +1,6 @@
-// name: BSScrapArray::Reserve  // src: GUESS (confidence: medium) (builds scrap-allocator functor on stack, forwards capacity at +0x10 and size at +0x18 to ReserveSlot)
-// sub_14124aaf0: builds a scrap-array allocator functor on the stack and forwards to sub_140ce0a20.
-#include "types/_nested.h"
-#include <stdint.h>
-#include "global_names.h"  // global names
+// name: BSScrapArray::AddUninitialized  // src: GUESS (confidence: high) (room for one more item at the end, returns its index or -1)
+#include "bst_array.h"
 
-extern "C" char DAT_1417efb40[];
-struct IAllocatorFunctor;
-extern "C" unsigned int BSTArrayBase_AddUninitialized(void* size, void* alloc, unsigned int cap, unsigned int arg);  // 140ce0a20
-
-namespace {
-struct ScrapAllocFunctor {
-    void* vt;
-    void* owner;
-};
-}
-
-extern "C" unsigned long long sub_14124aaf0(clib::BSScrapArray<void>* self /* src: GUESS (medium) */) {
-    try {
-        ScrapAllocFunctor allocator;  // src: GUESS (medium)
-        allocator.vt = BSTArrayAllocatorFunctor_BSScrapArrayAllocator_vftable;
-        allocator.owner = self;
-        // capacity at +0x10, size slot at +0x18, arg 8
-        return BSTArrayBase_AddUninitialized(&self->size, &allocator, self->capacity, 8u);
-    } catch (...) {
-        throw;
-    }
+extern "C" unsigned int sub_14124aaf0(bst_array::ScrapArray<void*>* array) throw(...) {
+    return array->AddUninitialized();
 }

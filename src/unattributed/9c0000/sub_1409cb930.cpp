@@ -23,7 +23,7 @@ static_assert(sizeof(Struct_1409cb930_self) == 0x58, "Struct_1409cb930_self layo
 
 extern "C" void** BSAutoLock_BSSpinLock_ctor(void** guard, volatile unsigned long* lock);  // 140199fa0
 extern "C" void BSTArrayBase_MoveItems(void* self, char* base, int dstIdx, int srcIdx, int count, int elemSize);  // 140ce0980
-extern "C" void BSTArray_PushBack_dee60(void* self, void* key);  // 1403dee60
+extern "C" void BSTArray_push_back_dee60(void* self, void* key);  // 1403dee60
 
 namespace {
 struct LockRec {
@@ -82,11 +82,11 @@ extern "C" void sub_1409cb930(Struct_1409cb930_self* self /* src: GUESS (medium)
     if (self->isNotifying) {
         Arr* arr = (Arr*)&self->pendingRegisters;  // src: GUESS (medium)
         if (FindIdx(arr, key) == 0xFFFFFFFFu)
-            BSTArray_PushBack_dee60(arr, &keyVal);
+            BSTArray_push_back_dee60(arr, &keyVal);
     } else {
         Arr* arr = (Arr*)self;  // src: GUESS (medium)
         if (FindIdx(arr, key) == 0xFFFFFFFFu)
-            BSTArray_PushBack_dee60(arr, &keyVal);
+            BSTArray_push_back_dee60(arr, &keyVal);
     }
     {
         unsigned listSize = self->listSize;  // src: GUESS (medium)

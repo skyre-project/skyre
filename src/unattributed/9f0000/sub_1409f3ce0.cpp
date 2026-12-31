@@ -24,7 +24,7 @@ static_assert(sizeof(Struct_1409f3ce0_queue) == 0x58, "Struct_1409f3ce0_queue la
 // sub_1401b4d80 = BSRecursiveLock::Lock
 extern "C" void BSRecursiveLock_Lock(void* lock /* src: GUESS (medium) */, unsigned int spins /* src: GUESS (low) */);  // 1401b4d80
 // sub_1406dad70 = BSTArray::Push
-extern "C" unsigned BSTArray_Push_dad70(void* arr /* src: GUESS (medium) */, void* key /* src: GUESS (medium) */);  // 1406dad70
+extern "C" unsigned BSTArray_push_back_dad70(void* arr /* src: GUESS (medium) */, void* key /* src: GUESS (medium) */);  // 1406dad70
 // sub_140ce0980 = ArrayBase::MoveElements
 extern "C" void BSTArrayBase_MoveItems(void* self /* src: GUESS (medium) */, void* base /* src: GUESS (medium) */, int dstIdx /* src: GUESS (medium) */, int srcIdx /* src: GUESS (medium) */, int count /* src: GUESS (medium) */, int elemSize /* src: GUESS (medium) */);  // 140ce0980
 
@@ -79,11 +79,11 @@ extern "C" void sub_1409f3ce0(Struct_1409f3ce0_queue* queue /* src: GUESS (mediu
     if (queue->isNotifying) {
         Arr* activeArr = (Arr*)&queue->pendingRegisters;  // src: GUESS (medium)
         if (FindIdx(activeArr, item) == 0xFFFFFFFFu)
-            BSTArray_Push_dad70(activeArr, &itemCopy);
+            BSTArray_push_back_dad70(activeArr, &itemCopy);
     } else {
         Arr* activeArr = (Arr*)queue;  // src: GUESS (medium)
         if (FindIdx(activeArr, item) == 0xFFFFFFFFu)
-            BSTArray_Push_dad70(activeArr, &itemCopy);
+            BSTArray_push_back_dad70(activeArr, &itemCopy);
     }
     {
         unsigned count = queue->count;  // src: GUESS (medium)

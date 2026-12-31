@@ -7,7 +7,7 @@
 #include <intrin.h>
 
 extern "C" void BSRecursiveLock_Lock(void* lock, unsigned int spins);  // 1401b4d80
-extern "C" void BSTArray_Push_8e540(void* arr, void* val);  // 14028e540
+extern "C" void BSTArray_push_back_8e540(void* arr, void* val);  // 14028e540
 extern "C" void BSTArrayBase_MoveItems(void* self, void* base, int dstIdx, int srcIdx, int count, int elemSize);  // 140ce0980
 extern "C" void BSTArrayBase_RemoveRange_f6e30(BSTEventSource* self, int idx, unsigned flag);  // 1409f6e30
 
@@ -55,7 +55,7 @@ extern "C" void sub_1409f9e30(BSTEventSource* self /* src: GUESS (medium) */, lo
             }
             // Not found in this array: append a copy of the entry.
             if (idx == 0xFFFFFFFF)
-                BSTArray_Push_8e540(arr, &entryCopy);
+                BSTArray_push_back_8e540(arr, &entryCopy);
         } else {
             unsigned cnt = self->sinks.size;  // src: GUESS (medium)
             unsigned idx = 0xFFFFFFFF;  // src: GUESS (medium)

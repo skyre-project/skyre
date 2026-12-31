@@ -26,7 +26,7 @@ static_assert(sizeof(Struct_1406c1df0_self) == 0x58, "Struct_1406c1df0_self layo
 }
 
 extern "C" void* BSAutoLock_BSSpinLock_ctor(void* guard, void* lock);  // 140199fa0
-extern "C" void BSTArray_PushBack_bcdc0(void* arr, void* val);  // 1406bcdc0
+extern "C" void BSTArray_push_back_bcdc0(void* arr, void* val);  // 1406bcdc0
 extern "C" void BSTArrayBase_MoveItems(void* self, void* base, int dstIdx, int srcIdx, int count, int elemSize);  // 140ce0980
 
 namespace {
@@ -81,10 +81,10 @@ extern "C" void sub_1406c1df0(Struct_1406c1df0_self* self, long long item /* src
 
     if (self->isNotifying) {
         if (FindIdx((clib::BSTArray<void>*)&self->pendingAdds, item) == 0xFFFFFFFF)
-            BSTArray_PushBack_bcdc0(&self->pendingAdds, &itemVal);
+            BSTArray_push_back_bcdc0(&self->pendingAdds, &itemVal);
     } else {
         if (FindIdx((clib::BSTArray<void>*)self, item) == 0xFFFFFFFF)
-            BSTArray_PushBack_bcdc0(self, &itemVal);
+            BSTArray_push_back_bcdc0(self, &itemVal);
     }
 
     // Remove the item from the second array, shifting the tail down by up to one element.

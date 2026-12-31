@@ -8,7 +8,7 @@
 
 extern "C" void* BSAutoLock_BSSpinLock_ctor(void* guard, void* lock);  // 140199fa0: BSAutoLock<BSSpinLock>::BSAutoLock
 extern "C" void BSTArrayBase_MoveItems(void* self, void* base, int dstIdx, int srcIdx, int count, int elemSize);  // 140ce0980: ArrayBase::MoveElements
-extern "C" void BSTArray_PushQword(void* self, unsigned long long* item);  // 14060af70: BSTArray_PushQword
+extern "C" void BSTArray_push_back_0af70(void* self, unsigned long long* item);  // 14060af70: BSTArray_PushQword
 
 namespace {
 struct Guard {
@@ -84,7 +84,7 @@ extern "C" void sub_14060b0a0(BSTEventSource* self /* src: GUESS (medium) */, un
         keyArr = self;
     }
 L17:
-    BSTArray_PushQword(keyArr, (unsigned long long*)&item);
+    BSTArray_push_back_0af70(keyArr, (unsigned long long*)&item);
 L18:
     // Remove key from the +0x30 array: shift the tail down over its slot.
     foundIdx2 = 0xFFFFFFFF;

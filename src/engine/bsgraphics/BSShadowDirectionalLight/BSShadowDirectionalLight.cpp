@@ -246,7 +246,7 @@ extern "C" void* BSTArrayHeapAllocator_ctor(void* a);  // 140ce0cb0
 extern "C" char* BSTArrayBase_ctor(char* self);  // 140ce0970
 extern "C" void BSTArrayHeapAllocator_dtor(void* self);  // 140ce0f30
 extern "C" void ReleaseSmartPtr(void* a);  // 140202410
-extern "C" void sub_141581e30(void* a);
+extern "C" void BSTArray_dtor_81e30(void* a);  // 141581e30
 extern "C" void operator_delete_sized(void* block, unsigned int size);  // 1415a743c
 extern "C" char vtbl_141b4e5f8[];
 extern "C" char vtbl_141868af8[];
@@ -333,7 +333,7 @@ struct CullArr {
     ArrData d;
     ArrSize n;
     __forceinline CullArr() {}
-    __forceinline ~CullArr() { sub_141581e30(this); }
+    __forceinline ~CullArr() { BSTArray_dtor_81e30(this); }
 };
 struct Light : LightVt {
     Dir dir;

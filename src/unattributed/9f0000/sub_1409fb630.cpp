@@ -6,7 +6,7 @@
 #include <intrin.h>
 
 extern "C" void BSRecursiveLock_Lock(void* lock, unsigned int spins);  // 1401b4d80
-extern "C" void BSTArray_Push_08d40(long long* self, long long* val);  // 140408d40
+extern "C" void BSTArray_push_back_08d40(long long* self, long long* val);  // 140408d40
 extern "C" void BSTArrayBase_MoveItems(void* self, void* base, int dstIdx, int srcIdx, int count, int elemSize);  // 140ce0980
 extern "C" void BSTArrayBase_RemoveRange_f7430(BSTEventSource* self, int idx, unsigned flag);  // 1409f7430
 extern "C" __declspec(dllimport) DWORD GetCurrentThreadId(void);
@@ -37,12 +37,12 @@ extern "C" void sub_1409fb630(BSTEventSource* self /* src: GUESS (high) */, BSTE
                         i = i + 1;
                         if (i >= countA) {
                             if (foundA != 0xFFFFFFFFu) break;
-                            BSTArray_Push_08d40(arr, &key);
+                            BSTArray_push_back_08d40(arr, &key);
                             goto LABEL_17;
                         }
                     }
                 } else {
-                    BSTArray_Push_08d40(arr, &key);
+                    BSTArray_push_back_08d40(arr, &key);
                 }
             } else {
                 int foundB = -1;  // src: GUESS (medium)

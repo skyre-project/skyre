@@ -6,7 +6,7 @@
 // Opaque_1402d4c90_arg: an object the code only passes on; src: SHAPE (class not known)
 struct Opaque_1402d4c90_arg;
 extern "C" void BSRecursiveLock_Lock(void*, unsigned int);  // 1401b4d80
-extern "C" void BSTArray_Push_d3bc0(void*, void*);  // 1402d3bc0
+extern "C" void BSTArray_push_back_d3bc0(void*, void*);  // 1402d3bc0
 extern "C" void BSTArrayBase_MoveItems(void*, void*, int, int, int, int);  // 140ce0980
 extern "C" __declspec(dllimport) unsigned long __stdcall GetCurrentThreadId(void);
 
@@ -77,7 +77,7 @@ extern "C" void sub_1402d4c90(Obj* self /* src: GUESS (high) */, Opaque_1402d4c9
             if (cur != end) {
                 do {
                     if (Find(&self->main, *cur) == 0xFFFFFFFFu) {
-                        BSTArray_Push_d3bc0(self, cur);
+                        BSTArray_push_back_d3bc0(self, cur);
                     }
                     ++cur;
                 } while (cur != end);

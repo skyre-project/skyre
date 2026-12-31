@@ -16,7 +16,7 @@ static_assert(sizeof(Struct_140663430_threadOwner) == 0x8, "Struct_140663430_thr
 }
 
 extern "C" void* BSAutoLock_BSSpinLock_ctor(void* guard, void* lock);  // 140199fa0
-extern "C" unsigned BSTArray_Push_62140(char* array, unsigned long long* value);  // 140662140
+extern "C" unsigned BSTArray_push_back_62140(char* array, unsigned long long* value);  // 140662140
 extern "C" void BSTArrayBase_MoveItems(void* self, void* base, int dstIdx, int srcIdx, int count, int elemSize);  // 140ce0980
 
 extern "C" void sub_140663430(BSTEventSource* self, unsigned long long item) {
@@ -63,7 +63,7 @@ extern "C" void sub_140663430(BSTEventSource* self, unsigned long long item) {
 L16:
     arr = obj;
 L17:
-    BSTArray_Push_62140((char*)arr, (unsigned long long*)&itemKey);
+    BSTArray_push_back_62140((char*)arr, (unsigned long long*)&itemKey);
 L18:
     foundIdx30 = 0xFFFFFFFFu;
     count40 = obj->pendingUnregisters.size;

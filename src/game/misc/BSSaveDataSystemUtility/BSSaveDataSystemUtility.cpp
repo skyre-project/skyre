@@ -13,7 +13,7 @@ extern "C" bool BSResource_LooseFileLocation_BSResource_GetFileSize(const char* 
 extern "C" char* BSTArrayHeapAllocator_ctor(void* self);  // 140ce0cb0
 extern "C" void BSTArrayHeapAllocator_dtor(void* self);  // 140ce0f30
 extern "C" char* BSTArrayBase_ctor(void* self);  // 140ce0970
-extern "C" void sub_14159b200(void* self);
+extern "C" void BSTArray_dtor_9b200(void* self);  // 14159b200
 extern "C" char DAT_141b51dd0[];
 // BSSaveDataSystemUtility_14159b0c0::Entry::`vftable'
 namespace {
@@ -30,7 +30,7 @@ struct Count {
 struct Slot : Buf {  // 0x18
     Count c;
     __forceinline Slot() {}
-    __forceinline ~Slot() { sub_14159b200(this); }
+    __forceinline ~Slot() { BSTArray_dtor_9b200(this); }
 };
 struct Slots {  // +0x08, 0x58
     Slot s0, s1, s2;  // +0x00/+0x18/+0x30

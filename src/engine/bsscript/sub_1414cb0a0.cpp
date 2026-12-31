@@ -6,7 +6,7 @@
 #include <intrin.h>
 
 extern "C" void BSRecursiveLock_Lock(void* lock, unsigned int spins);  // 1401b4d80
-extern "C" unsigned int BSTArray_Push_c8b30(void* array, void* value);  // 1414c8b30
+extern "C" unsigned int BSTArray_push_back_c8b30(void* array, void* value);  // 1414c8b30
 extern "C" void BSTArrayBase_MoveItems(void* self, void* base, int dstIdx, int srcIdx, int count, int elemSize);  // 140ce0980
 
 namespace {
@@ -63,12 +63,12 @@ extern "C" void sub_1414cb0a0(BSTEventSource* self /* src: GUESS (high) */, unsi
         Arr* listA = (Arr*)&self->pendingRegisters;  // src: GUESS (low) (array selected by flag at +0x50)
         idx = FindIdx(listA, item);
         if (idx == 0xFFFFFFFF)
-            BSTArray_Push_c8b30(listA, &itemCopy);
+            BSTArray_push_back_c8b30(listA, &itemCopy);
     } else {
         Arr* listA = (Arr*)self;  // src: GUESS (low) (array selected by flag at +0x50)
         idx = FindIdx(listA, item);
         if (idx == 0xFFFFFFFF)
-            BSTArray_Push_c8b30(listA, &itemCopy);
+            BSTArray_push_back_c8b30(listA, &itemCopy);
     }
     Arr* listB = (Arr*)&self->pendingUnregisters;  // src: GUESS (low) (second pointer array)
     unsigned bIdx = FindIdx(listB, item);  // src: GUESS (medium) (index into second array)

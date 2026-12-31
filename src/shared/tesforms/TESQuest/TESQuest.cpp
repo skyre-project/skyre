@@ -518,7 +518,7 @@ extern "C" void __cdecl EHVectorConstructorIterator(void* ptr, unsigned long lon
 extern "C" void __cdecl BSTScatterTable_ctor_ddd60(void* p);  // 1403ddd60
 extern "C" void __cdecl sub_1403de570(void* p);
 extern "C" void __cdecl sub_1403ddc50(void* p);
-extern "C" void __cdecl sub_1403de380(void* p);
+extern "C" void __cdecl BSTArray_dtor_de380(void* p);  // 1403de380
 extern "C" char DAT_1417f5db0[];
 extern "C" char DAT_1417e1430[];
 extern "C" char DAT_141860910[];
@@ -1092,7 +1092,7 @@ TESQuest* TESQuest::Construct() {
     TESCondition_ctor((char*)&obj->objConditions);  // src: GUESS (low)
     TESCondition_ctor((char*)&obj->storyManagerConditions);  // src: GUESS (low)
     EHVectorConstructorIterator(&obj->branchedDialogue[0], 0x30, 2, BSTScatterTable_ctor_ddd60, sub_1403de570);  // EHVectorConstructorIterator array; src: GUESS (low)
-    EHVectorConstructorIterator(&obj->topics[0], 0x18, 6, sub_1403ddc50, sub_1403de380);  // EHVectorConstructorIterator array (TESForm / BSResourceRecordA dtors); src: GUESS (low)
+    EHVectorConstructorIterator(&obj->topics[0], 0x18, 6, sub_1403ddc50, BSTArray_dtor_de380);  // EHVectorConstructorIterator array (TESForm / BSResourceRecordA dtors); src: GUESS (low)
     sub = (Struct_1403cdf70_sub*)&obj->scenes;
     BSTArrayHeapAllocator_ctor((char*)sub);
     BSTArrayBase_ctor((char*)&sub->count);

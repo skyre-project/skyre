@@ -9,7 +9,7 @@
 #include <intrin.h>
 
 extern "C" void BSRecursiveLock_Lock(void* lock, unsigned int spins);  // 1401b4d80
-extern "C" void BSTArray_Push_d60d0(void* arr, long long* val);  // 1405d60d0
+extern "C" void BSTArray_push_back_d60d0(void* arr, long long* val);  // 1405d60d0
 extern "C" void BSTArrayBase_MoveItems(void* self, void* base, int dstIdx, int srcIdx, int count, int elemSize);  // 140ce0980
 extern "C" __declspec(dllimport) unsigned long GetCurrentThreadId(void);
 
@@ -58,11 +58,11 @@ extern "C" void sub_1409f5270(BSTEventSource* self /* src: GUESS (medium) */, BS
     if (self->notifying) {
         void* arr = &self->pendingRegisters;  // src: GUESS (medium) active array when flag set
         if (FindPtr(arr, self->pendingRegisters.size, (long long)value) == 0xFFFFFFFFu)
-            BSTArray_Push_d60d0(arr, (long long*)&value);
+            BSTArray_push_back_d60d0(arr, (long long*)&value);
     } else {
         void* arr = self;  // src: GUESS (medium) active array when flag clear
         if (FindPtr(arr, self->sinks.size, (long long)value) == 0xFFFFFFFFu)
-            BSTArray_Push_d60d0(arr, (long long*)&value);
+            BSTArray_push_back_d60d0(arr, (long long*)&value);
     }
 
     unsigned count = self->pendingUnregisters.size;  // src: GUESS (high) pending count

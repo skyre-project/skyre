@@ -25,7 +25,7 @@ static_assert(sizeof(Struct_1402fabd0_self) == 0x51, "Struct_1402fabd0_self layo
 // Opaque_1402fabd0_event: an object the code only passes on; src: SHAPE (class not known)
 struct Opaque_1402fabd0_event;
 
-extern "C" void BSTArray_PushBack_f9930(char*, void*);  // 1402f9930
+extern "C" void BSTArray_push_back_f9930(char*, void*);  // 1402f9930
 extern "C" void BSTArrayBase_MoveItems(void*, void*, int, int, int, int);  // 140ce0980
 
 namespace {
@@ -58,7 +58,7 @@ extern "C" int sub_1402fabd0(Struct_1402fabd0_self* self, Opaque_1402fabd0_event
     if (!wasNotifying && adds->size) {
         if (u32 n = adds->size) {  // src: GUESS (medium) (pending register count)
             for (void **it = adds->data, **e = it + n; it != e; ++it)  // src: GUESS (medium) (iterator)
-                if (Find(sinks, *it) == 0xffffffff) BSTArray_PushBack_f9930((char*)self, it);
+                if (Find(sinks, *it) == 0xffffffff) BSTArray_push_back_f9930((char*)self, it);
         }
         if (adds->data) adds->size = 0;
     }

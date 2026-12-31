@@ -184,9 +184,9 @@ extern "C" char* BSTArrayBase_ctor(char* a);  // 140ce0970
 extern "C" char* BSTArrayHeapAllocator_ctor(char* a);  // 140ce0cb0
 extern "C" void* TESForm_dtor_e3350(TESForm* self);  // 1401e3350
 extern "C" void BSTArrayHeapAllocator_dtor(void* self);  // 140ce0f30
-extern "C" void sub_1403aa380(void*);
+extern "C" void BSTArray_dtor_aa380(void*);  // 1403aa380
 extern "C" void BSTArray_dtor_0aa40(void*);  // 14020aa40
-extern "C" void sub_1403aa320(void*);
+extern "C" void BSTArray_dtor_aa320(void*);  // 1403aa320
 extern "C" void* vtbl_1418592f8[];
 namespace {
 struct BasePart {
@@ -227,11 +227,11 @@ struct ArrMember {
 };
 
 struct BGSSceneLayout : BasePart {
-    ArrMember<sub_1403aa380> a0;
+    ArrMember<BSTArray_dtor_aa380> a0;
     ArrMember<BSTArray_dtor_0aa40> a1;
     ArrMember<BSTArray_dtor_0aa40> a2;
     ArrMember<BSTArray_dtor_0aa40> a3;
-    ArrMember<sub_1403aa320> a4;
+    ArrMember<BSTArray_dtor_aa320> a4;
     uint64_t f98;
     uint32_t fa0;
     uint32_t fa4;

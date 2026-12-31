@@ -22,7 +22,7 @@ static_assert(sizeof(Struct_1409f49d0_self) == 0x58, "Struct_1409f49d0_self layo
 }
 
 extern "C" void BSRecursiveLock_Lock(void* lock /* src: GUESS (medium) */, unsigned int spins /* src: GUESS (medium) */);  // 1401b4d80
-extern "C" long long BSTArray_PushBack_d3d10(void* arr /* src: GUESS (medium) */, void* key /* src: GUESS (medium) */);  // 1402d3d10
+extern "C" long long BSTArray_push_back_d3d10(void* arr /* src: GUESS (medium) */, void* key /* src: GUESS (medium) */);  // 1402d3d10
 extern "C" void BSTArrayBase_MoveItems(void* self /* src: GUESS (medium) */, void* base /* src: GUESS (medium) */, int dstIdx /* src: GUESS (medium) */, int srcIdx /* src: GUESS (medium) */, int count /* src: GUESS (medium) */, int elemSize /* src: GUESS (medium) */);  // 140ce0980
 
 namespace {
@@ -76,11 +76,11 @@ extern "C" void sub_1409f49d0(Struct_1409f49d0_self* self /* src: GUESS (high) *
     if (self->isNotifying) {
         Arr* activeArr = (Arr*)&self->pendingRegisters;  // src: GUESS (medium)
         if (FindIdx(activeArr, entry) == 0xFFFFFFFFu)
-            BSTArray_PushBack_d3d10(activeArr, &key);
+            BSTArray_push_back_d3d10(activeArr, &key);
     } else {
         Arr* activeArr = (Arr*)self;  // src: GUESS (medium)
         if (FindIdx(activeArr, entry) == 0xFFFFFFFFu)
-            BSTArray_PushBack_d3d10(activeArr, &key);
+            BSTArray_push_back_d3d10(activeArr, &key);
     }
     {
         unsigned count = self->count;  // src: GUESS (medium)

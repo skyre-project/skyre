@@ -8,7 +8,7 @@
 
 extern "C" void* BSAutoLock_BSSpinLock_ctor(void* guard, void* lock);  // 140199fa0
 extern "C" void BSTArrayBase_MoveItems(void* self, void* base, int dstIdx, int srcIdx, int count, int elemSize);  // 140ce0980
-extern "C" void BSTArray_Push_14ec0(void* self, long long* v);  // 140914ec0
+extern "C" void BSTArray_push_back_14ec0(void* self, long long* v);  // 140914ec0
 
 namespace {
 struct LockGuard {
@@ -86,7 +86,7 @@ extern "C" void sub_140915800(BSTEventSource* self /* src: GUESS (medium) */, lo
     }
 L17:
     // not yet present in the array: append it
-    BSTArray_Push_14ec0(targetArr, (long long*)&itemArg);
+    BSTArray_push_back_14ec0(targetArr, (long long*)&itemArg);
 L18:
     // remove the item from the 0x30 array if it is there
     removeFound = 0xFFFFFFFF;

@@ -8,7 +8,7 @@
 // Opaque_1402fae10_arg: an object the code only passes on; src: SHAPE (class not known)
 struct Opaque_1402fae10_arg;
 extern "C" void BSAutoLock_BSSpinLock_ctor(void* out, void* lock);  // 140199fa0
-extern "C" void BSTArray_PushBack_f99a0(void* self, void* item);  // 1402f99a0
+extern "C" void BSTArray_push_back_f99a0(void* self, void* item);  // 1402f99a0
 extern "C" void BSTArrayBase_MoveItems(void* cnt, void* data, unsigned idx, unsigned tail, unsigned n, int sz);  // 140ce0980
 namespace {
 struct AutoLk {
@@ -19,7 +19,7 @@ struct AutoLk {
 #define FIND_IN(DATAOFF, CNTOFF, E, R, MISS)                           R = 0xFFFFFFFFu;                                                      cnt = F_(unsigned, self, CNTOFF);                                     i = 0;                                                                if (cnt) {                                                              while (R == 0xFFFFFFFFu) {                                              R = i;                                                                if (F_(void**, self, DATAOFF)[i] != (E)) R = 0xFFFFFFFFu;             ++i;                                                                  if (i >= cnt) {                                                         if (R != 0xFFFFFFFFu) break;                                          goto MISS;                                                          }                                                                   }                                                                   } else {                                                                goto MISS;                                                          }
 // Opaque_1403985e0_arg: an object the code only passes on; src: SHAPE (class not known)
 struct Opaque_1403985e0_arg;
-extern "C" void BSTArray_PushBack_983b0(void* self, void* item);  // 1403983b0
+extern "C" void BSTArray_push_back_983b0(void* self, void* item);  // 1403983b0
 namespace {
 struct AutoLk_1403985e0 {
   RLockRel r;  // src: GUESS (low) (lock release helper, only its storage is known)
@@ -35,7 +35,7 @@ static_assert(sizeof(Struct_1402413e0_listener) == 0x8, "Struct_1402413e0_listen
 }
 // Opaque_1402413e0_arg: an object the code only passes on; src: SHAPE (class not known)
 struct Opaque_1402413e0_arg;
-extern "C" void BSTArray_PushBack_408a0(void* self, void* entry);  // 1402408a0
+extern "C" void BSTArray_push_back_408a0(void* self, void* entry);  // 1402408a0
 // 140ce0980
 namespace {
 struct LockGuard {
@@ -67,7 +67,7 @@ __forceinline unsigned findIdx(void** data /* src: GUESS (high) array to scan */
 }
 // Opaque_1409744e0_lockHolder: an object the code only passes on; src: SHAPE (class not known)
 struct Opaque_1409744e0_lockHolder;
-extern "C" long long BSTArray_PushBack_731a0(void* self, void** item);  // 1409731a0
+extern "C" long long BSTArray_push_back_731a0(void* self, void** item);  // 1409731a0
 // 140ce0980
 namespace {
 struct LockRel {
@@ -117,7 +117,7 @@ void BSTEventSource::Dispatch_1402fae10(void* arg__p) {
         FIND_IN(0, 0x10, *pending, hitIdx, add1)
         if (0) {
         add1:
-          BSTArray_PushBack_f99a0(self, pending);
+          BSTArray_push_back_f99a0(self, pending);
         }
       }
     }
@@ -192,7 +192,7 @@ void BSTEventSource::Notify(void* arg__p) {
         FIND_IN(0, 0x10, *p, r, add1)
         if (0) {
         add1:
-          BSTArray_PushBack_983b0(self, p);
+          BSTArray_push_back_983b0(self, p);
         }
       }
     }
@@ -259,7 +259,7 @@ void BSTEventSource::SendEvent_1402413e0(void* arg__p) {
     for (; pendingAdd != pendingAddEnd; ++pendingAdd) {
       unsigned listenerCount = this->sinks.size;  // src: GUESS (high)
       if (listenerCount == 0 || findIdx(this->sinks.items, listenerCount, *pendingAdd) == ~0u)
-        BSTArray_PushBack_408a0(this, pendingAdd);
+        BSTArray_push_back_408a0(this, pendingAdd);
     }
     if (this->pendingRegisters.data) this->pendingRegisters.size = 0;
   }
@@ -356,7 +356,7 @@ L16:
         addTarget = (char*)self;
     }
 L17:
-    BSTArray_PushBack_731a0(addTarget, (void**)&sinkCopy);
+    BSTArray_push_back_731a0(addTarget, (void**)&sinkCopy);
 L18:
     removeIdx = 0xFFFFFFFF;
     removeCount = self->pendingUnregisters.size;

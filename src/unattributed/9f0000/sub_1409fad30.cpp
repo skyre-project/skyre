@@ -6,7 +6,7 @@
 #include "skd_ints.h"
 
 extern "C" void BSRecursiveLock_Lock(void* lock, unsigned int spins);  // 1401b4d80
-extern "C" unsigned int BSTArray_PushBack_62290(void* arr, void* pv);  // 140662290
+extern "C" unsigned int BSTArray_push_back_62290(void* arr, void* pv);  // 140662290
 extern "C" void sub_1409f71f0(BSTEventSource* self, int idx, unsigned flag);
 extern "C" void BSTArrayBase_MoveItems(void* self, void* base, int dstIdx, int srcIdx, int count, int elemSize);  // 140ce0980
 
@@ -63,7 +63,7 @@ extern "C" void sub_1409fad30(BSTEventSource* self /* src: GUESS (high) */, long
             }
         } else {
         LABEL_9:
-            BSTArray_PushBack_62290(&self->pendingUnregisters, &key);
+            BSTArray_push_back_62290(&self->pendingUnregisters, &key);
         }
     } else {
         foundIdx0 = 0xFFFFFFFF;

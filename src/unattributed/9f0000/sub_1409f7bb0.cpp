@@ -6,7 +6,7 @@
 #include <intrin.h>
 
 extern "C" void BSRecursiveLock_Lock(void* lock, unsigned int spins);  // 1401b4d80
-extern "C" unsigned int BSTArray_Push_08a80(void* array, void* value);  // 140908a80
+extern "C" unsigned int BSTArray_push_back_08a80(void* array, void* value);  // 140908a80
 extern "C" void sub_1409f6590(BSTEventSource* self, int a2, unsigned int count);
 extern "C" void BSTArrayBase_MoveItems(void* self, void* base, int dstIdx, int srcIdx, int count, int elemSize);  // 140ce0980
 
@@ -63,7 +63,7 @@ extern "C" void sub_1409f7bb0(BSTEventSource* self /* src: GUESS (medium) */, __
             }
         } else {
         LABEL_9:
-            BSTArray_Push_08a80(&self->pendingUnregisters, &itemCopy);
+            BSTArray_push_back_08a80(&self->pendingUnregisters, &itemCopy);
         }
     } else {
         foundIdx2 = 0xFFFFFFFF;

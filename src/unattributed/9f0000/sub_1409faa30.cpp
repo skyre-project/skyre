@@ -5,7 +5,7 @@
 #include <intrin.h>
 
 extern "C" void BSRecursiveLock_Lock(void* lock, unsigned int spins);  // 1401b4d80
-extern "C" void BSTArray_PushBack_40910(void* arr, void* val);  // 140240910
+extern "C" void BSTArray_push_back_40910(void* arr, void* val);  // 140240910
 extern "C" void sub_1409f7130(BSTEventSource* self, unsigned idx, unsigned flag);
 extern "C" void BSTArrayBase_MoveItems(void* self, void* base, int dstIdx, int srcIdx, int count, int elemSize);  // 140ce0980
 
@@ -49,7 +49,7 @@ extern "C" void sub_1409faa30(BSTEventSource* objp /* src: GUESS (medium) */, lo
                 if (foundIdx == -1) needAppend = true;
             }
             if (needAppend)
-                BSTArray_PushBack_40910(&self->pendingUnregisters, &itemCopy);
+                BSTArray_push_back_40910(&self->pendingUnregisters, &itemCopy);
         } else {
             unsigned foundIdx = 0xFFFFFFFF;  // src: GUESS (medium)
             unsigned listCount = self->sinks.size;  // src: GUESS (medium)

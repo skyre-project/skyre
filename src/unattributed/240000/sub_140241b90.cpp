@@ -7,7 +7,7 @@
 #include "skd_ints.h"
 
 extern "C" void* BSAutoLock_BSSpinLock_ctor(void* guard, void* lock);  // 140199fa0
-extern "C" void BSTArray_PushBackPtr_40830(long long* arr, long long* val);  // 140240830
+extern "C" void BSTArray_push_back_40830(long long* arr, long long* val);  // 140240830
 extern "C" void BSTArrayBase_MoveItems(void* self, void* base, int dstIdx, int srcIdx, int count, int elemSize);  // 140ce0980
 
 namespace {
@@ -51,7 +51,7 @@ extern "C" void sub_140241b90(BSTEventSource* self /* src: GUESS (medium) contai
             }
         }
         if (idx == 0xFFFFFFFFu)
-            BSTArray_PushBackPtr_40830((long long*)&self->pendingRegisters, &targetSlot);
+            BSTArray_push_back_40830((long long*)&self->pendingRegisters, &targetSlot);
     } else {
         long long* d = (long long*)self->sinks.data;  // src: GUESS (medium) first array
         unsigned n = self->sinks.size;  // src: GUESS (medium) count of first array
@@ -62,7 +62,7 @@ extern "C" void sub_140241b90(BSTEventSource* self /* src: GUESS (medium) contai
             }
         }
         if (idx == 0xFFFFFFFFu)
-            BSTArray_PushBackPtr_40830((long long*)self, &targetSlot);
+            BSTArray_push_back_40830((long long*)self, &targetSlot);
     }
 
     unsigned idx2 = 0xFFFFFFFFu;  // src: GUESS (medium) found index in second array, or -1

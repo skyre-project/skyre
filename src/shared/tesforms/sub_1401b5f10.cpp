@@ -7,7 +7,7 @@
 #include "undefined_types.h"
 using namespace h11;
 
-extern "C" unsigned int BSTArray_Append_b4780(void* arr, void* pItem);  // 1401b4780: BSTArray<T*>::push_back
+extern "C" unsigned int BSTArray_push_back_b4780(void* arr, void* pItem);  // 1401b4780: BSTArray<T*>::push_back
 extern "C" void sub_1401b5660(void* self, int idx, unsigned int n);  // erase sinks[idx]
 
 extern "C" void sub_1401b5f10(EventSource* self, BSTEventSink* sink) {
@@ -21,7 +21,7 @@ extern "C" void sub_1401b5f10(EventSource* self, BSTEventSink* sink) {
             sub_1401b5660(self, idx, 1);
     } else {
         if (IndexOf(self->pendingDel, sink) == -1)
-            BSTArray_Append_b4780(&self->pendingDel, &item);
+            BSTArray_push_back_b4780(&self->pendingDel, &item);
     }
 
     int idx = IndexOf(self->pendingAdd, sink);  // src: GUESS (medium) -- index in pending adds

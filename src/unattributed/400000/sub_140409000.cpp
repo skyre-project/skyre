@@ -9,7 +9,7 @@
 struct Opaque_140409000_callbackArg;
 
 extern "C" void* BSAutoLock_BSSpinLock_ctor(void* guard, void* lock);  // 140199fa0
-extern "C" unsigned BSTArray_PushBack8_08bf0(char* arr, unsigned long long* value);  // 140408bf0
+extern "C" unsigned BSTArray_push_back_08bf0(char* arr, unsigned long long* value);  // 140408bf0
 extern "C" void BSTArrayBase_MoveItems(void* self, void* base, int dstIdx, int srcIdx, int count, int elemSize);  // 140ce0980
 
 namespace {
@@ -59,7 +59,7 @@ extern "C" int sub_140409000(BSTEventSource* self, Opaque_140409000_callbackArg*
                 for (unsigned i = 0; i < cnt && idx == 0xFFFFFFFF; ++i)
                     if (data0[i] == *pending) idx = i;
                 if (idx == 0xFFFFFFFF)
-                    BSTArray_PushBack8_08bf0((char*)base, (unsigned long long*)pending);
+                    BSTArray_push_back_08bf0((char*)base, (unsigned long long*)pending);
             }
         }
         if (base->pendingRegisters.data)

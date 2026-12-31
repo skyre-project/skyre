@@ -20,7 +20,7 @@ static_assert(sizeof(Struct_1406dbb80_self_2) == 0x50, "Struct_1406dbb80_self_2 
 }
 
 extern "C" void* BSAutoLock_BSSpinLock_ctor(void*, void*);  // 140199fa0
-extern "C" void BSTArray_Push_dac90(void*, void*);  // 1406dac90
+extern "C" void BSTArray_push_back_dac90(void*, void*);  // 1406dac90
 extern "C" void BSTArrayBase_RemoveRange_dbac0(void*, unsigned, unsigned);  // 1406dbac0
 extern "C" void BSTArrayBase_MoveItems(void*, void*, int, int, int, int);  // 140ce0980
 namespace {
@@ -74,7 +74,7 @@ extern "C" void sub_1406dbb80(BSTEventSource* self /* src: GUESS (high) */, Acto
     LockGuard g((char*)((Struct_1406dbb80_self_2*)self)->lock);  // src: GUESS (medium)
     if (self->notifying) {
         Arr* pendingRemove = (Arr*)((Struct_1406dbb80_self_2*)self)->pendingRemove;  // src: GUESS (medium)
-        if (Find(pendingRemove, p) == 0xFFFFFFFFu) BSTArray_Push_dac90(pendingRemove, &p);
+        if (Find(pendingRemove, p) == 0xFFFFFFFFu) BSTArray_push_back_dac90(pendingRemove, &p);
     } else {
         unsigned idx = Find((Arr*)self, p);  // src: GUESS (medium)
         if (idx != 0xFFFFFFFFu) BSTArrayBase_RemoveRange_dbac0(self, idx, 1);

@@ -185,7 +185,7 @@ extern "C" void* RTDynamicCast_a97da(void* inptr, long VfDelta, void* SrcType, v
 extern "C" void EffectSettingCollection_AddEffect(EffectSetting* p);  // 14014d290
 extern "C" unsigned long long TES_GetWorldSpace(char* a);  // 1401a2610
 extern "C" void* TESDataHandler_GetCellFromWorldCoord(TESDataHandler* mgr, float x, float y, TESWorldSpace* zone, char flag);  // 1401bb480
-extern "C" unsigned BSTArray_PushBack_c73b0(char* self, unsigned long long* val);  // 1401c73b0
+extern "C" unsigned BSTArray_push_back_c73b0(char* self, unsigned long long* val);  // 1401c73b0
 extern "C" unsigned NiTPrimitiveArray_T_AddFirstEmpty_c7590(char* a, u64* pv);  // 1401c7590
 extern "C" unsigned NiTPrimitiveArray_T_SetAtGrow(char* a, unsigned index, u64* pv);  // 1401c9540
 extern "C" unsigned PtrArray16_StoreSlot(PtrArray16* a, unsigned idx, unsigned long long* pv);  // 1401c96c0
@@ -1295,7 +1295,7 @@ char TESDataHandler::AddFormToDataHandler(BGSExplosion* form /* src: GUESS (high
     BGSExplosion* slot = form;  // src: GUESS (medium)
     switch (type) {
     case 0x12: {
-        BSTArray_PushBack_c73b0((char*)&this->formArrays[18], (unsigned long long*)&slot);
+        BSTArray_push_back_c73b0((char*)&this->formArrays[18], (unsigned long long*)&slot);
         EffectSetting* castResult = (EffectSetting*)RTDynamicCast_a97da(form, 0, desc_1420db9f8, desc_1420dc078, 0);  // src: GUESS (low)
         if (castResult != 0) EffectSettingCollection_AddEffect(castResult);
         break;
@@ -1314,7 +1314,7 @@ char TESDataHandler::AddFormToDataHandler(BGSExplosion* form /* src: GUESS (high
             regionList->next = newNode;
         }
         *(char**)&regionList->_listHead = (char*)form;
-        BSTArray_PushBack_c73b0((char*)&this->formArrays[58], (unsigned long long*)&slot);
+        BSTArray_push_back_c73b0((char*)&this->formArrays[58], (unsigned long long*)&slot);
         break;
     }
     case 0x3c: {
@@ -1369,7 +1369,7 @@ char TESDataHandler::AddFormToDataHandler(BGSExplosion* form /* src: GUESS (high
         break;
     }
     case 0x4f:
-        BSTArray_PushBack_c73b0((char*)&this->formArrays[79], (unsigned long long*)&slot);
+        BSTArray_push_back_c73b0((char*)&this->formArrays[79], (unsigned long long*)&slot);
         break;
     case 0x5e: {
         {

@@ -42,7 +42,7 @@ static_assert(sizeof(Struct_140663bb0_base) == 0x58, "Struct_140663bb0_base layo
 
 extern "C" void* BSAutoLock_BSSpinLock_ctor(void* guard /* src: GUESS (low) */, void* lock /* src: GUESS (low) */);  // 140199fa0
 extern "C" void BSTArrayBase_MoveItems(void* self /* src: GUESS (low) */, void* base /* src: GUESS (low) */, int dstIdx /* src: GUESS (low) */, int srcIdx /* src: GUESS (low) */, int count /* src: GUESS (low) */, int elemSize /* src: GUESS (low) */);  // 140ce0980
-extern "C" unsigned int BSTArray_Append_62300(void* self /* src: GUESS (low) */, void* pv /* src: GUESS (low) */);  // 140662300
+extern "C" unsigned int BSTArray_push_back_62300(void* self /* src: GUESS (low) */, void* pv /* src: GUESS (low) */);  // 140662300
 
 namespace {
 
@@ -105,7 +105,7 @@ extern "C" void sub_140663bb0(Struct_140663bb0_base* self, Opaque_140663bb0_item
         s = (Arr*)base;
     unsigned idx = findIdx(s, item);  // src: GUESS (medium)
     if (idx == 0xFFFFFFFF)
-        BSTArray_Append_62300(s, &itemSlot);  // append item when it is absent
+        BSTArray_push_back_62300(s, &itemSlot);  // append item when it is absent
     Arr* t = (Arr*)((Struct_140663bb0_base_3*)base)->pendingUnregisters;  // src: GUESS (medium) list removed from
     idx = findIdx(t, item);
     unsigned count = t->count;  // src: GUESS (medium) element count of list t

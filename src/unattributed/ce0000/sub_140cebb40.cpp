@@ -11,7 +11,7 @@
 struct Opaque_140cebb40_item;
 
 extern "C" void* BSAutoLock_BSSpinLock_ctor(void* guard, void* lock);  // 140199fa0
-extern "C" void BSTArray_Push_eb670(void* arr, void** item);  // 140ceb670
+extern "C" void BSTArray_push_back_eb670(void* arr, void** item);  // 140ceb670
 extern "C" void BSTArray_T_Erase(void* self, unsigned idx, unsigned n);  // 140cebae0
 extern "C" void BSTArrayBase_MoveItems(void* arr, void* data, int idx, int a, int n, int esz);  // 140ce0980
 
@@ -58,7 +58,7 @@ extern "C" void sub_140cebb40(BSTEventSource* self /* src: GUESS (medium) */, Op
         } else {
         append:
             // item not present in the array: append it
-            BSTArray_Push_eb670(arr, (void**)&item_slot);
+            BSTArray_push_back_eb670(arr, (void**)&item_slot);
         }
     } else {
         n = self->sinks.size;

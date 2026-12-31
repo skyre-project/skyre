@@ -9,7 +9,7 @@
 struct Opaque_14063e1e0_entry;
 
 extern "C" void* BSAutoLock_BSSpinLock_ctor(void* guard, void* lock);  // 140199fa0
-extern "C" unsigned long long BSTArray_PushBack_3ce90(void* array, void* value);  // 14063ce90
+extern "C" unsigned long long BSTArray_push_back_3ce90(void* array, void* value);  // 14063ce90
 extern "C" void BSTArrayBase_RemoveRange_3e180(void* self, int a2, unsigned int count);  // 14063e180
 extern "C" void BSTArrayBase_MoveItems(void* self, void* base, int dstIdx, int srcIdx, int count, int elemSize);  // 140ce0980
 
@@ -69,7 +69,7 @@ extern "C" void sub_14063e1e0(BSTEventSource* selfPtr /* src: GUESS (medium) */,
             }
         } else {
         LABEL_9:
-            BSTArray_PushBack_3ce90(firstArr, &entryArg);
+            BSTArray_push_back_3ce90(firstArr, &entryArg);
         }
     } else {
         foundIdx0 = 0xFFFFFFFF;

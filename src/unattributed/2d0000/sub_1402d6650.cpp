@@ -8,7 +8,7 @@
 #include <intrin.h>
 
 extern "C" void BSRecursiveLock_Lock(void* lock, unsigned int spins);  // 1401b4d80
-extern "C" unsigned long long BSTArray_Push_d3c30(void* arr, void* val);  // 1402d3c30
+extern "C" unsigned long long BSTArray_push_back_d3c30(void* arr, void* val);  // 1402d3c30
 extern "C" void BSTArrayBase_MoveItems(void* self, void* base, int dstIdx, int srcIdx, int count, int elemSize);  // 140ce0980
 extern "C" void NiTObjectArray_RemoveRange_d5fa0(BSTEventSource* self, int idx, unsigned flag);  // 1402d5fa0
 
@@ -54,7 +54,7 @@ extern "C" void sub_1402d6650(BSTEventSource* self /* src: GUESS (medium) */, lo
                 }
             }
             if (foundIdx == 0xFFFFFFFF)
-                BSTArray_Push_d3c30(listBase, &entryVal);
+                BSTArray_push_back_d3c30(listBase, &entryVal);
         } else {
             unsigned count = self->sinks.size;  // src: GUESS (medium)
             unsigned foundIdx = 0xFFFFFFFF;  // src: GUESS (medium)

@@ -27,7 +27,7 @@ static_assert(sizeof(Struct_1403ae2b0_obj) == 0x8, "Struct_1403ae2b0_obj layout"
 }
 
 extern "C" void* BSAutoLock_BSSpinLock_ctor(void*, void*);  // 140199fa0
-extern "C" void BSTArray_Push_ae200(void*, void*);  // 1403ae200
+extern "C" void BSTArray_push_back_ae200(void*, void*);  // 1403ae200
 extern "C" void BSTArrayBase_MoveItems(void*, void*, int, int, int, int);  // 140ce0980
 extern "C" __declspec(dllimport) unsigned long __stdcall GetCurrentThreadId(void);
 
@@ -86,7 +86,7 @@ extern "C" void sub_1403ae2b0(Struct_1403ae2b0_self* self, Opaque_1403ae2b0_arg*
             void* volatile* entry = addQueue->data;  // src: GUESS (high)
             void* volatile* entryEnd = entry + addCount;  // src: GUESS (high)
             for (; entry != entryEnd; ++entry) {
-                if (Find(primary, entry) == 0xFFFFFFFFu) BSTArray_Push_ae200(self, (void*)entry);
+                if (Find(primary, entry) == 0xFFFFFFFFu) BSTArray_push_back_ae200(self, (void*)entry);
             }
         }
         if (addQueue->data) addQueue->size = 0;

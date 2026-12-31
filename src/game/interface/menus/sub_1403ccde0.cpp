@@ -39,7 +39,7 @@ static_assert(sizeof(Struct_1403ccde0_base) == 0x50, "Struct_1403ccde0_base layo
 
 extern "C" void* BSAutoLock_BSSpinLock_ctor(void* guard, void* lock);  // 140199fa0
 extern "C" void BSTArrayBase_MoveItems(void* self, void* base, int dstIdx, int srcIdx, int count, int elemSize);  // 140ce0980
-extern "C" unsigned int BSTArray_AppendValue_cbf60(void* p, void* pv);  // 1403cbf60
+extern "C" unsigned int BSTArray_push_back_cbf60(void* p, void* pv);  // 1403cbf60
 
 namespace {
 struct LockGuard {
@@ -118,7 +118,7 @@ extern "C" void sub_1403ccde0(MenuTopicManager* self, MenuTopicManager* item /* 
         arr = (void**)base;
     }
 L17:
-    BSTArray_AppendValue_cbf60(arr, &itemCopy);
+    BSTArray_push_back_cbf60(arr, &itemCopy);
 L18:
     foundC = 0xFFFFFFFF;
     count = (*(unsigned int*)&base->criticalSection);

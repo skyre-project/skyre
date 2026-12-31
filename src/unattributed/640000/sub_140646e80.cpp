@@ -18,7 +18,7 @@ static_assert(sizeof(Struct_140646e80_g) == 0x8, "Struct_140646e80_g layout");
 }
 
 extern "C" void* BSAutoLock_BSSpinLock_ctor(void* guard, void* lock);  // 140199fa0
-extern "C" void BSTArray_PushBack_46dd0(void* self, void** item);  // 140646dd0
+extern "C" void BSTArray_push_back_46dd0(void* self, void** item);  // 140646dd0
 extern "C" void BSTArrayBase_MoveItems(void* self, void* base, int dstIdx, int srcIdx, int count, int elemSize);  // 140ce0980
 
 extern "C" int sub_140646e80(BSTEventSource* owner /* src: GUESS (low) */, Opaque_140646e80_arg* arg /* src: GUESS (low) */) {
@@ -52,7 +52,7 @@ extern "C" int sub_140646e80(BSTEventSource* owner /* src: GUESS (low) */, Opaqu
                 } else {
                     needAdd = true;
                 }
-                if (needAdd) BSTArray_PushBack_46dd0(self, pendIt);
+                if (needAdd) BSTArray_push_back_46dd0(self, pendIt);
             }
         }
         if (self->pendingRegisters.data) self->pendingRegisters.size = 0;

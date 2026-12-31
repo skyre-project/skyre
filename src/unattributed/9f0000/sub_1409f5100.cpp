@@ -9,7 +9,7 @@
 #include <intrin.h>
 
 extern "C" void BSRecursiveLock_Lock(void* lock, unsigned int spins);  // 1401b4d80
-extern "C" void BSTArray_PushBack_40910(void* arr, void* val);  // 140240910
+extern "C" void BSTArray_push_back_40910(void* arr, void* val);  // 140240910
 extern "C" void BSTArrayBase_MoveItems(void* self, void* base, int dstIdx, int srcIdx, int count, int elemSize);  // 140ce0980
 extern "C" __declspec(dllimport) unsigned long GetCurrentThreadId(void);
 
@@ -59,11 +59,11 @@ extern "C" void sub_1409f5100(BSTEventSource* self /* src: GUESS (high) */, BSTE
     if (self->notifying) {
         void* arr = &self->pendingRegisters;  // src: GUESS (medium) active array when flag +0x50 set
         if (FindPtr(arr, self->pendingRegisters.size, (long long)val) == 0xFFFFFFFFu)
-            BSTArray_PushBack_40910(arr, &val);
+            BSTArray_push_back_40910(arr, &val);
     } else {
         void* arr = self;  // src: GUESS (medium) active array at +0x00
         if (FindPtr(arr, self->sinks.size, (long long)val) == 0xFFFFFFFFu)
-            BSTArray_PushBack_40910(arr, &val);
+            BSTArray_push_back_40910(arr, &val);
     }
 
     unsigned pendingCount = self->pendingUnregisters.size;  // src: GUESS (medium)

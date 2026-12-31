@@ -11,7 +11,7 @@ struct Opaque_1409242d0_ctx;
 
 extern "C" void* BSAutoLock_BSSpinLock_ctor(void* guard, void* lock);  // 140199fa0
 extern "C" void BSTArrayBase_MoveItems(void* self, void* base, int dstIdx, int srcIdx, int count, int elemSize);  // 140ce0980
-extern "C" unsigned int BSTArray_PushBack_QWord(void* self, void* item);  // 14091e6e0
+extern "C" unsigned int BSTArray_push_back_1e6e0(void* self, void* item);  // 14091e6e0
 
 namespace {
 struct LockGuard {
@@ -59,9 +59,9 @@ extern "C" int sub_1409242d0(BSTEventSource* self /* src: GUESS (medium) */, Opa
                         scanIdx = (unsigned)(scanIdx + 1);
                         if ((unsigned)scanIdx >= listCount) break;
                     }
-                    if (matchIdx == 0xFFFFFFFF) BSTArray_PushBack_QWord(self, it);  // retail passes the element's address
+                    if (matchIdx == 0xFFFFFFFF) BSTArray_push_back_1e6e0(self, it);  // retail passes the element's address
                 } else {
-                    BSTArray_PushBack_QWord(self, it);
+                    BSTArray_push_back_1e6e0(self, it);
                 }
             }
         }

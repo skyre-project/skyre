@@ -18,7 +18,7 @@ static_assert(sizeof(Struct_14093d020_primaryArr) == 0x18, "Struct_14093d020_pri
 }
 
 extern "C" void* BSAutoLock_BSSpinLock_ctor(void* guard, void* lock);  // 140199fa0
-extern "C" unsigned int BSTArrayBase_PushBackPtr(void* arr, void* pp);  // 14093c300
+extern "C" unsigned int BSTArray_push_back_3c300(void* arr, void* pp);  // 14093c300
 extern "C" void BSTArray_RemoveRange_8(BSTEventSource* tEventSource, int idx, unsigned int count);  // 14093ce10
 extern "C" void BSTArrayBase_MoveItems(void* self, void* base, int dstIdx, int srcIdx, int count, int elemSize);  // 140ce0980
 
@@ -59,12 +59,12 @@ extern "C" void sub_14093d020(BSTEventSource* self /* src: GUESS (medium) */, ch
                     foundIdx = i;
                 if (++i >= primaryCount) {
                     if (foundIdx == 0xFFFFFFFF)
-                        BSTArrayBase_PushBackPtr(primaryArr, &item);  // append item when not found
+                        BSTArray_push_back_3c300(primaryArr, &item);  // append item when not found
                     break;
                 }
             }
         } else {
-            BSTArrayBase_PushBackPtr(primaryArr, &item);  // empty array: append item
+            BSTArray_push_back_3c300(primaryArr, &item);  // empty array: append item
         }
     } else {
         unsigned foundIdx2 = 0xFFFFFFFF;  // src: GUESS (medium) index of item in self's first array

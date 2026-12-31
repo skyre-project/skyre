@@ -6,7 +6,7 @@
 // Opaque_1402fa750_arg: an object the code only passes on; src: SHAPE (class not known)
 struct Opaque_1402fa750_arg;
 extern "C" void* BSAutoLock_BSSpinLock_ctor(void*, void*);  // 140199fa0
-extern "C" void BSTArray_PushBack_f9850(void*, void*);  // 1402f9850
+extern "C" void BSTArray_push_back_f9850(void*, void*);  // 1402f9850
 extern "C" void BSTArrayBase_MoveItems(void*, void*, int, int, int, int);  // 140ce0980
 extern "C" __declspec(dllimport) unsigned long __stdcall GetCurrentThreadId(void);
 
@@ -79,7 +79,7 @@ extern "C" void sub_1402fa750(Obj* o /* src: GUESS (medium) */, Opaque_1402fa750
             if (b != e) {
                 do {
                     if (Find(&o->main, *b) == 0xFFFFFFFFu) {
-                        BSTArray_PushBack_f9850(o, b);
+                        BSTArray_push_back_f9850(o, b);
                     }
                     ++b;
                 } while (b != e);

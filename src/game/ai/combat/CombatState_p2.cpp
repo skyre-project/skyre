@@ -134,7 +134,7 @@ extern "C" void BSTArrayHeapAllocator_ctor(void*);  // 140ce0cb0
 extern "C" void BSTArrayBase_ctor(void*);  // 140ce0970
 extern "C" void BSTArrayHeapAllocator_dtor(void*);  // 140ce0f30
 extern "C" void ReleaseRefCountedEntries_57e10(void*);  // 140857e10
-extern "C" void sub_140857eb0(void*);
+extern "C" void BSTArray_dtor_57eb0(void*);  // 140857eb0
 extern "C" float BSRandom_Float(float, float);  // 1401d6e40
 extern "C" extern float DAT_14331c458[3];
 extern "C" extern float DAT_1420a51e0;
@@ -160,7 +160,7 @@ struct Pk1 : A {
 struct Pk2 : A {
     B b;
     __forceinline Pk2() {}
-    __forceinline ~Pk2() { sub_140857eb0(this); }
+    __forceinline ~Pk2() { BSTArray_dtor_57eb0(this); }
 };
 struct S0 {
     char d[0x50];

@@ -6,7 +6,7 @@
 #include <intrin.h>
 
 extern "C" void BSRecursiveLock_Lock(void* lock, unsigned int spins);  // 1401b4d80
-extern "C" void BSTArray_PushBackPtr_f9a80(void* self, void* val);  // 1402f9a80
+extern "C" void BSTArray_push_back_f9a80(void* self, void* val);  // 1402f9a80
 extern "C" void BSTArrayBase_MoveItems(void* self, void* base, int dstIdx, int srcIdx, int count, int elemSize);  // 140ce0980
 
 namespace {
@@ -75,7 +75,7 @@ extern "C" void sub_1409f3a00(BSTEventSource* self /* src: GUESS (medium) */, BS
         arr = self;
     }
 LABEL_17:
-    BSTArray_PushBackPtr_f9a80(arr, &elemCopy);
+    BSTArray_push_back_f9a80(arr, &elemCopy);
 LABEL_18: {
     unsigned foundTailIdx = 0xFFFFFFFFu;  // src: GUESS (medium) index of elem in the +0x30 array, -1 if none
     unsigned tailCount = self->pendingUnregisters.size;  // src: GUESS (medium) element count of the +0x30 array

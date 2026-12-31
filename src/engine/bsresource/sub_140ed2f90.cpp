@@ -28,7 +28,7 @@ static_assert(sizeof(Struct_140ed2f90_self) == 0x51, "Struct_140ed2f90_self layo
 // Opaque_140ed2f90_listener: an object the code only passes on; src: SHAPE (class not known)
 struct Opaque_140ed2f90_listener;
 extern "C" void* BSAutoLock_BSSpinLock_ctor(void*, void*);  // 140199fa0
-extern "C" void BSTArray_PushBack_d0dc0(void*, void*);  // 140ed0dc0
+extern "C" void BSTArray_push_back_d0dc0(void*, void*);  // 140ed0dc0
 extern "C" void BSTArrayBase_MoveItems(void*, void*, int, int, int, int);  // 140ce0980
 namespace {
 struct LockGuard {
@@ -89,7 +89,7 @@ extern "C" void sub_140ed2f90(Struct_140ed2f90_self* self, Opaque_140ed2f90_list
         if (Find((Arr*)self, listener) != 0xFFFFFFFFu) goto skip;
         target = (Arr*)self;
     }
-    BSTArray_PushBack_d0dc0(target, &listener);
+    BSTArray_push_back_d0dc0(target, &listener);
 skip:
     // Drop the listener from the pending-remove list if it is queued there.
     Arr* removeList = (Arr*)((Struct_140ed2f90_self_2*)self)->pendingRemoves;  // src: GUESS (medium)

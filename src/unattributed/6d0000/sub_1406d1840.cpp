@@ -2,6 +2,6 @@
 // Registers a sink with an event source, unless it is registered already.
 #include "bst_event_source_add.h"
 
-extern "C" void BSTArray_PushBack_d0950(clib::BSTArray<void*>* array, void* const* item);  // 1406d0950: BSTArray::Push
+extern "C" void BSTArray_push_back_d0950(clib::BSTArray<void*>* array, void* const* item);  // 1406d0950: BSTArray::Push
 
-extern "C" void sub_1406d1840(clib::BSTEventSource* self, void* sink) { bsevent::AddSink(self, sink, BSTArray_PushBack_d0950); }
+extern "C" void sub_1406d1840(clib::BSTEventSource* self, void* sink) { bsevent::AddSink(self, sink, BSTArray_push_back_d0950); }

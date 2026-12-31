@@ -17,7 +17,7 @@ static_assert(sizeof(Struct_1409f2020_listA) == 0x18, "Struct_1409f2020_listA la
 }
 
 extern "C" void BSRecursiveLock_Lock(void* lock, unsigned int spins);  // 1401b4d80: BSRecursiveLock::Lock
-extern "C" void BSTArray_PushBack_bed00(char* arr, long long* val);  // 1405bed00: BSTArray_PushBack
+extern "C" void BSTArray_push_back_bed00(char* arr, long long* val);  // 1405bed00: BSTArray_PushBack
 extern "C" void BSTArrayBase_MoveItems(void* self, void* base, int dstIdx, int srcIdx, int count, int elemSize);  // 140ce0980: ArrayBase::MoveElements
 
 namespace {
@@ -58,7 +58,7 @@ extern "C" void sub_1409f2020(BSTEventSource* self, s64 entry /* src: GUESS (med
                 foundIdx = (items[i] == entry) ? i : foundIdx;
             if (foundIdx != 0xFFFFFFFFu) goto stage2;
         }
-        BSTArray_PushBack_bed00((char*)listA, &entryCopy);
+        BSTArray_push_back_bed00((char*)listA, &entryCopy);
     } else {
         unsigned count = self->sinks.size;  // src: GUESS (medium)
         long long* items = (long long*)self->sinks.data;  // src: GUESS (medium)
@@ -67,7 +67,7 @@ extern "C" void sub_1409f2020(BSTEventSource* self, s64 entry /* src: GUESS (med
                 foundIdx = (items[i] == entry) ? i : foundIdx;
             if (foundIdx != 0xFFFFFFFFu) goto stage2;
         }
-        BSTArray_PushBack_bed00((char*)self, &entryCopy);
+        BSTArray_push_back_bed00((char*)self, &entryCopy);
     }
 stage2: {
     unsigned size = self->pendingUnregisters.size;  // src: GUESS (medium)

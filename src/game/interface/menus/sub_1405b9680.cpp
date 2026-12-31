@@ -7,7 +7,7 @@
 
 extern "C" void* BSAutoLock_BSSpinLock_ctor(void* guard /* src: GUESS (medium) */, void* lock /* src: GUESS (medium) */);  // 140199fa0: BSAutoLock<BSSpinLock>::BSAutoLock
 extern "C" void BSTArrayBase_MoveItems(void* self /* src: GUESS (medium) */, void* base /* src: GUESS (medium) */, int dstIdx /* src: GUESS (low) */, int srcIdx /* src: GUESS (low) */, int count /* src: GUESS (low) */, int elemSize /* src: GUESS (medium) */);  // 140ce0980: ArrayBase::MoveElements
-extern "C" unsigned int BSTArray_Push_b93c0(void* self /* src: GUESS (medium) */, void* out /* src: GUESS (medium) */);  // 1405b93c0: BSTArray::Push
+extern "C" unsigned int BSTArray_push_back_b93c0(void* self /* src: GUESS (medium) */, void* out /* src: GUESS (medium) */);  // 1405b93c0: BSTArray::Push
 
 namespace {
 struct LockGuard {
@@ -75,7 +75,7 @@ extern "C" void sub_1405b9680(Struct_1405b9680* self /* src: GUESS (medium) */, 
         target = self;
     }
 L17:
-    BSTArray_Push_b93c0(target, &itemPtr);
+    BSTArray_push_back_b93c0(target, &itemPtr);
 L18: {
     unsigned idxC = 0xFFFFFFFF;  // src: GUESS (low) search index in third array
     unsigned countC = self->pendingUnregisterCount;  // src: GUESS (medium) third array count

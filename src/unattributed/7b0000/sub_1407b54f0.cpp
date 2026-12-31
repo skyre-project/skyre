@@ -13,7 +13,7 @@ struct Opaque_1407b54f0_guard;
 extern "C" __declspec(dllimport) unsigned long __stdcall GetCurrentThreadId(void);
 
 extern "C" void* BSAutoLock_BSSpinLock_ctor(void* guard, void* lock);  // 140199fa0
-extern "C" unsigned BSTArrayBase_PushItem(char* array /* src: GUESS (medium) */, void** item /* src: GUESS (medium) */);  // 1407b1e40
+extern "C" unsigned BSTArray_push_back_b1e40(char* array /* src: GUESS (medium) */, void** item /* src: GUESS (medium) */);  // 1407b1e40
 extern "C" void BSTArrayBase_RemoveRange_b4c50(BSTEventSource* self, int index /* src: GUESS (high) */, unsigned int count /* src: GUESS (medium) */);  // 1407b4c50
 extern "C" void BSTArrayBase_MoveItems(void* self, void* base, int dstIdx, int srcIdx, int count, int elemSize);  // 140ce0980
 
@@ -55,7 +55,7 @@ extern "C" void sub_1407b54f0(BSTEventSource* self /* src: GUESS (medium) */, BS
             if (found != 0xFFFFFFFF) miss = false;
         }
         // append when the entry was not found in the pending array
-        if (miss) BSTArrayBase_PushItem((char*)&self->pendingUnregisters, (void**)&item);
+        if (miss) BSTArray_push_back_b1e40((char*)&self->pendingUnregisters, (void**)&item);
     } else {
         int found = -1;  // src: GUESS (medium)
         unsigned n = self->sinks.size;  // src: GUESS (medium)

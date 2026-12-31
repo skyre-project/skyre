@@ -8,7 +8,7 @@
 
 extern "C" void* BSAutoLock_BSSpinLock_ctor(void* guard, void* lock);  // 140199fa0
 extern "C" void BSTArrayBase_MoveItems(void* self, void* base, int dstIdx, int srcIdx, int count, int elemSize);  // 140ce0980
-extern "C" void BSTArray_AddItemGetIndex(char* self, void** key);  // 1404b8760
+extern "C" void BSTArray_push_back_b8760(char* self, void** key);  // 1404b8760
 
 namespace {
 struct LockGuard {
@@ -47,7 +47,7 @@ extern "C" void sub_1404b8a50(BSTEventSource* self /* src: GUESS (high) */, Move
             i++;
         } while (i < count1);
     }
-    if (foundIdx == 0xFFFFFFFF) BSTArray_AddItemGetIndex((char*)list, (void**)&keyCopy);  // src: GUESS (low)
+    if (foundIdx == 0xFFFFFFFF) BSTArray_push_back_b8760((char*)list, (void**)&keyCopy);  // src: GUESS (low)
 
     unsigned removeIdx = 0xFFFFFFFF;  // src: GUESS (medium)
     unsigned count2 = self->pendingUnregisters.size;  // src: GUESS (medium)

@@ -190,9 +190,9 @@ namespace {
 // unwind actions (retail EH map): base dtor, array-allocator dtor, member-array dtors, sized delete
 extern "C" void TESForm_dtor_e3350(void*);  // 1401e3350: ~BaseForm
 extern "C" void BSTArrayHeapAllocator_dtor(void*);  // 140ce0f30: ~ArrA (partially built member)
-extern "C" void sub_1403aa380(void*);  // ~member +0x20
+extern "C" void BSTArray_dtor_aa380(void*);  // 1403aa380: ~member +0x20
 extern "C" void BSTArray_dtor_0aa40(void*);  // 14020aa40: ~member +0x38/+0x50/+0x68
-extern "C" void sub_1403aa320(void*);  // ~member +0x80
+extern "C" void BSTArray_dtor_aa320(void*);  // 1403aa320: ~member +0x80
 extern "C" void operator_delete_sized(void* p, unsigned long long size);  // 1415a743c: sized operator delete
 
 struct BaseForm {
@@ -224,11 +224,11 @@ struct ArrPair : ArrA {
 };
 
 struct BGSSceneObj : MidScene {
-    ArrPair<sub_1403aa380> a0;
+    ArrPair<BSTArray_dtor_aa380> a0;
     ArrPair<BSTArray_dtor_0aa40> a1;
     ArrPair<BSTArray_dtor_0aa40> a2;
     ArrPair<BSTArray_dtor_0aa40> a3;
-    ArrPair<sub_1403aa320> a4;
+    ArrPair<BSTArray_dtor_aa320> a4;
     uint64_t f98;
     uint32_t fa0;
     uint32_t fa4;

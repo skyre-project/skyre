@@ -37,7 +37,7 @@ struct Struct_14053d760_obj {
 static_assert(sizeof(Struct_14053d760_obj) == 0x8, "Struct_14053d760_obj layout");
 }
 extern "C" void** BSAutoLock_BSSpinLock_ctor(void** guard, volatile unsigned long* lock);  // 140199fa0
-extern "C" void BSTArray_Push_808e0(void* self, void* elem);  // 1402808e0
+extern "C" void BSTArray_push_back_808e0(void* self, void* elem);  // 1402808e0
 extern "C" void BSTArrayBase_MoveItems(void* self, char* base, int dstIdx, int srcIdx, int count, int elemSize);  // 140ce0980
 extern "C" __declspec(dllimport) unsigned long GetCurrentThreadId(void);
 namespace {
@@ -66,7 +66,7 @@ struct LockScope {
 typedef int (*CbFn)(void*, void*, char*);
 }
 extern "C" void BSRecursiveLock_Lock(unsigned* lock, unsigned spins);  // 1401b4d80
-extern "C" void BSTArray_PushBack_3d1c0(void* self, void* elem);  // 14053d1c0
+extern "C" void BSTArray_push_back_3d1c0(void* self, void* elem);  // 14053d1c0
 namespace {
 struct EhFrame {
     char* p;
@@ -104,7 +104,7 @@ struct Struct_1402fb050_guard {
 };
 static_assert(sizeof(Struct_1402fb050_guard) == 0x8, "Struct_1402fb050_guard layout");
 }
-extern "C" void BSTArray_Push_f9a10(long long* self, long long* val);  // 1402f9a10
+extern "C" void BSTArray_push_back_f9a10(long long* self, long long* val);  // 1402f9a10
 namespace {
 // Struct_1402fbf50_owner: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
 struct Struct_1402fbf50_owner {
@@ -113,7 +113,7 @@ struct Struct_1402fbf50_owner {
 };
 static_assert(sizeof(Struct_1402fbf50_owner) == 0x8, "Struct_1402fbf50_owner layout");
 }
-extern "C" void BSTArray_PushBack_f9850(long long* self, long long* val);  // 1402f9850
+extern "C" void BSTArray_push_back_f9850(long long* self, long long* val);  // 1402f9850
 extern "C" void BSTArray_RemoveFast_fbca0(BSTEventSource* self, unsigned int idx, unsigned int flag);  // 1402fbca0
 extern "C" void BSTArray_Add_1bd90(void* self, void** key);  // 14031bd90
 namespace {
@@ -167,7 +167,7 @@ struct Guard {
 }
 // Opaque_1403dfc60_context: an object the code only passes on; src: SHAPE (class not known)
 struct Opaque_1403dfc60_context;
-extern "C" void BSTArray_PushBack_dee60(void* self, void* elem);  // 1403dee60
+extern "C" void BSTArray_push_back_dee60(void* self, void* elem);  // 1403dee60
 namespace {
 struct LockRel_1403dfc60 {
     void* p;
@@ -187,7 +187,7 @@ struct LockRel_1403dfc60 {
     }
 };
 }
-extern "C" void BSTArray_PushBack_dedf0(void* self, long long* v);  // 1403dedf0
+extern "C" void BSTArray_push_back_dedf0(void* self, long long* v);  // 1403dedf0
 namespace {
 // Recursive lock: owner thread id at +0, recursion count at +4; released on scope exit.
 struct LockGuard {
@@ -210,7 +210,7 @@ struct LockGuard {
     }
 };
 }
-extern "C" void BSTArray_PushBack_85460(void* arr, long long* val);  // 140485460
+extern "C" void BSTArray_push_back_85460(void* arr, long long* val);  // 140485460
 namespace {
 // recursive owner/count lock guard (acquire = sub_140199fa0)
 struct LockHold {
@@ -261,7 +261,7 @@ struct Struct_1405eb300_guard {
 };
 static_assert(sizeof(Struct_1405eb300_guard) == 0x8, "Struct_1405eb300_guard layout");
 }
-extern "C" void BSTArray_Append_eb030(void* self, void** out);  // 1405eb030
+extern "C" void BSTArray_push_back_eb030(void* self, void** out);  // 1405eb030
 namespace {
 // recursive owner/count lock guard (acquire = sub_140199fa0)
 struct LockHold_140485650 {
@@ -343,7 +343,7 @@ struct LockGuard_1403e0040 {
     }
 };
 }
-extern "C" unsigned int BSTArray_AppendValue_cbf60(void* self /* src: GUESS (medium) */, void* key /* src: GUESS (medium) */);  // 1403cbf60
+extern "C" unsigned int BSTArray_push_back_cbf60(void* self /* src: GUESS (medium) */, void* key /* src: GUESS (medium) */);  // 1403cbf60
 extern "C" void ArrayBase_RemoveRange_cd7f0(BSTEventSource* self /* src: GUESS (medium) */, int idx /* src: GUESS (medium) */, unsigned int n /* src: GUESS (medium) */);  // 1403cd7f0
 // 140ce0980
 namespace {
@@ -479,7 +479,7 @@ __forceinline void EraseOne(Arr* c /* src: GUESS (medium) */, unsigned idx /* sr
     --c->size;
 }
 }
-extern "C" unsigned int BSTArray_PushBack_69b00(void*, void*);  // 140769b00
+extern "C" unsigned int BSTArray_push_back_69b00(void*, void*);  // 140769b00
 extern "C" void BSTArrayBase_RemoveRange_726e0(void*, unsigned, unsigned);  // 1407726e0
 // 140ce0980
 namespace {
@@ -528,7 +528,7 @@ __forceinline void EraseOne_1407741f0(Arr_1407741f0* c /* src: GUESS (medium) */
     --c->size;
 }
 }
-extern "C" void BSTArray_Push_14ec0(void*, void*);  // 140914ec0
+extern "C" void BSTArray_push_back_14ec0(void*, void*);  // 140914ec0
 extern "C" void BSTArray_RemoveRange_15b60(void*, unsigned, unsigned);  // 140915b60
 // 140ce0980
 namespace {
@@ -577,7 +577,7 @@ __forceinline void EraseOne_140915c20(Arr_140915c20* arr /* src: GUESS (medium) 
     --arr->size;
 }
 }
-extern "C" void BSTArray_PushBack_731a0(void*, void*);  // 1409731a0
+extern "C" void BSTArray_push_back_731a0(void*, void*);  // 1409731a0
 extern "C" void BSTArrayBase_RemoveRange_74660(void*, unsigned, unsigned);  // 140974660
 // 140ce0980
 namespace {
@@ -729,7 +729,7 @@ int BSTEventSource::SendEvent(Opaque_140280990_callbackArg* callbackArg /* src: 
                     }
                 } else {
                 LABEL_11:
-                    BSTArray_Push_808e0(this, cur);
+                    BSTArray_push_back_808e0(this, cur);
                 }
             }
         }
@@ -838,7 +838,7 @@ unsigned BSTEventSource::SendEvent_14053d760(Opaque_14053d760_ctx* ctx /* src: G
                     }
                 } else {
                 LABEL_11:
-                    BSTArray_PushBack_3d1c0(this, p);
+                    BSTArray_push_back_3d1c0(this, p);
                 }
             }
         }
@@ -954,7 +954,7 @@ int BSTEventSource::ProcessDeferredListsAndVisit(void* visitor__p) {
                     } while (idx < size && matchIdx == 0xFFFFFFFF);
                 }
                 if (matchIdx == 0xFFFFFFFF)
-                    BSTArray_Push_f9a10((long long*)this, (long long*)entry);
+                    BSTArray_push_back_f9a10((long long*)this, (long long*)entry);
             }
         }
         if (this->pendingRegisters.data)
@@ -1060,7 +1060,7 @@ void BSTEventSource::RemoveEntryFromLists(s64 entry /* src: GUESS (high) */) {
             }
         }
         if (altIdx == 0xFFFFFFFFu)
-            BSTArray_PushBack_f9850((long long*)altList, &entryCopy);
+            BSTArray_push_back_f9850((long long*)altList, &entryCopy);
     } else {
         unsigned int primaryIdx = 0xFFFFFFFFu;  // src: GUESS (medium)
         unsigned int primaryCount = this->sinks.size;  // src: GUESS (medium)
@@ -1294,7 +1294,7 @@ int BSTEventSource::Notify_dfc60(void* context__p) {
                     }
                 } else {
                 LABEL_11:
-                    BSTArray_PushBack_dee60(this, addBegin);  // retail passes the element's address
+                    BSTArray_push_back_dee60(this, addBegin);  // retail passes the element's address
                 }
             }
         }
@@ -1489,7 +1489,7 @@ void BSTEventSource::RemovePointerFromLockedLists(PlayerRegionState* item /* src
         }
     }
 L17:
-    BSTArray_Append_eb030(arrBase, (void**)&itemRef);  // src: GUESS (low)
+    BSTArray_push_back_eb030(arrBase, (void**)&itemRef);  // src: GUESS (low)
 L18:
     foundIdx3 = 0xFFFFFFFF;
     count3 = this->pendingUnregisters.size;
@@ -1541,11 +1541,11 @@ void BSTEventSource::RegisterSink_85650(BSTEventSink* val /* src: GUESS (high) *
     if (this->notifying) {
         void* arr = &this->pendingRegisters;  // src: GUESS (medium)
         if (FindPtr_140485650(arr, this->pendingRegisters.size, (long long)val) == 0xFFFFFFFFu)
-            BSTArray_PushBack_85460(arr, (long long*)&val);
+            BSTArray_push_back_85460(arr, (long long*)&val);
     } else {
         void* arr = this;  // src: GUESS (medium)
         if (FindPtr_140485650(arr, this->sinks.size, (long long)val) == 0xFFFFFFFFu)
-            BSTArray_PushBack_85460(arr, (long long*)&val);
+            BSTArray_push_back_85460(arr, (long long*)&val);
     }
 
     // pending array: find val, then compact the tail over it
@@ -1579,9 +1579,9 @@ void BSTEventSource::RemoveForm(long long item /* src: GUESS (medium) */) {
                     i++;
                 } while (i < count);
                 if (foundIdx == 0xFFFFFFFFu)
-                    BSTArray_Push_808e0(&this->pendingUnregisters, &item);
+                    BSTArray_push_back_808e0(&this->pendingUnregisters, &item);
             } else {
-                BSTArray_Push_808e0(&this->pendingUnregisters, &item);
+                BSTArray_push_back_808e0(&this->pendingUnregisters, &item);
             }
         } else {
             int foundIdx = -1;  // src: GUESS (medium) index of item, -1 if absent
@@ -1680,7 +1680,7 @@ void BSTEventSource::UpdateItemListMembership(long long item /* src: GUESS (low)
         arrayBase = this;
     }
 L17:
-    BSTArray_PushBack_dedf0(arrayBase, &itemCopy);
+    BSTArray_push_back_dedf0(arrayBase, &itemCopy);
 L18:
     removeIdx = 0xFFFFFFFF;
     removeCount = this->pendingUnregisters.size;
@@ -1769,7 +1769,7 @@ void BSTEventSource::UnregisterSink(BSTEventSink* entry /* src: GUESS (low) */) 
         } else {
         LABEL_9:
             // no owner match: insert entry via helper
-            BSTArray_AppendValue_cbf60(&this->pendingUnregisters, &entry);
+            BSTArray_push_back_cbf60(&this->pendingUnregisters, &entry);
         }
     } else {
         listFound = 0xFFFFFFFF;
@@ -1837,7 +1837,7 @@ void BSTEventSource::RemoveEventSink(void* entry /* src: GUESS (medium) */) {
                 }
             } else {
             LABEL_9:
-                ((unsigned int (*)(void* self, void* key))BSTArray_Append_eb030)(listA, &entryCopy);
+                ((unsigned int (*)(void* self, void* key))BSTArray_push_back_eb030)(listA, &entryCopy);
             }
         } else {
             // fallback array at this+0x00 / this+0x10
@@ -1942,7 +1942,7 @@ void BSTEventSource::RemoveEventSink_1407741f0(BSTEventSink* listener /* src: GU
     if (this->notifying) {
         // iterating: defer the removal to the pending-remove list
         Arr_1407741f0* pendingRemove = (Arr_1407741f0*)&this->pendingUnregisters;  // src: GUESS (medium)
-        if (Find_1407741f0(pendingRemove, listener) == 0xFFFFFFFFu) BSTArray_PushBack_69b00(pendingRemove, &listener);
+        if (Find_1407741f0(pendingRemove, listener) == 0xFFFFFFFFu) BSTArray_push_back_69b00(pendingRemove, &listener);
     } else {
         unsigned idx = Find_1407741f0((Arr_1407741f0*)this, listener);  // src: GUESS (medium)
         if (idx != 0xFFFFFFFFu) BSTArrayBase_RemoveRange_726e0(this, idx, 1);
@@ -1963,7 +1963,7 @@ void BSTEventSource::RemoveListener_140915c20(void* entry /* src: GUESS (medium)
     LockGuard_140915c20 guard(&this->lock);  // src: GUESS (high)
     if (this->notifying) {
         Arr_140915c20* pendingRemove = (Arr_140915c20*)&this->pendingUnregisters;  // src: GUESS (medium)
-        if (Find_140915c20(pendingRemove, entry) == 0xFFFFFFFFu) BSTArray_Push_14ec0(pendingRemove, &entry);
+        if (Find_140915c20(pendingRemove, entry) == 0xFFFFFFFFu) BSTArray_push_back_14ec0(pendingRemove, &entry);
     } else {
         unsigned idx = Find_140915c20((Arr_140915c20*)this, entry);  // src: GUESS (medium)
         if (idx != 0xFFFFFFFFu) BSTArray_RemoveRange_15b60(this, idx, 1);
@@ -1984,7 +1984,7 @@ void BSTEventSource::RemoveListener_1409746c0(BGSSaveLoadManager* listener /* sr
     LockGuard_1409746c0 g(&this->lock.owningThread);  // src: GUESS (medium) (RAII guard over lock at +0x48)
     if (this->notifying) {
         Arr_1409746c0* pendingRemove = (Arr_1409746c0*)&this->pendingUnregisters;  // src: GUESS (medium) (pending-remove list)
-        if (Find_1409746c0(pendingRemove, listener) == 0xFFFFFFFFu) BSTArray_PushBack_731a0(pendingRemove, &listener);
+        if (Find_1409746c0(pendingRemove, listener) == 0xFFFFFFFFu) BSTArray_push_back_731a0(pendingRemove, &listener);
     } else {
         unsigned idx = Find_1409746c0((Arr_1409746c0*)this, listener);  // src: GUESS (medium)
         if (idx != 0xFFFFFFFFu) BSTArrayBase_RemoveRange_74660(this, idx, 1);

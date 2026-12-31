@@ -27,7 +27,7 @@ struct Struct_1407b5680_self {
 static_assert(sizeof(Struct_1407b5680_self) == 0x51, "Struct_1407b5680_self layout");
 }
 extern "C" void* BSAutoLock_BSSpinLock_ctor(void*, void*);  // 140199fa0
-extern "C" void BSTArray_Push_35af0(void*, void*);  // 140735af0
+extern "C" void BSTArray_push_back_35af0(void*, void*);  // 140735af0
 extern "C" void sub_1407b4cb0(void*, unsigned, unsigned);
 extern "C" void BSTArrayBase_MoveItems(void*, void*, int, int, int, int);  // 140ce0980
 namespace {
@@ -81,7 +81,7 @@ extern "C" void sub_1407b5680(Struct_1407b5680_self* self /* src: GUESS (high) *
     LockGuard guard((char*)((Struct_1407b5680_self_2*)self)->lock);  // src: GUESS (high) -- RAII recursive-lock release
     if (self->notifying) {
         Arr* pendingRemove = (Arr*)((Struct_1407b5680_self_2*)self)->pendingRemove;  // src: GUESS (medium) -- queue used while iterating
-        if (Find(pendingRemove, listener) == 0xFFFFFFFFu) BSTArray_Push_35af0(pendingRemove, &listener);
+        if (Find(pendingRemove, listener) == 0xFFFFFFFFu) BSTArray_push_back_35af0(pendingRemove, &listener);
     } else {
         unsigned idx = Find((Arr*)self, listener);  // src: GUESS (medium) -- index in active list
         if (idx != 0xFFFFFFFFu) sub_1407b4cb0(self, idx, 1);

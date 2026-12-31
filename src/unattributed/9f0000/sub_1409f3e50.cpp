@@ -22,7 +22,7 @@ static_assert(sizeof(Struct_1409f3e50_self) == 0x58, "Struct_1409f3e50_self layo
 }
 
 extern "C" void BSRecursiveLock_Lock(void* lock, unsigned int spins);  // 1401b4d80
-extern "C" void BSTArray_Push_f9af0(void* arr, void* key);  // 1402f9af0
+extern "C" void BSTArray_push_back_f9af0(void* arr, void* key);  // 1402f9af0
 extern "C" void BSTArrayBase_MoveItems(void* self, void* base, int dstIdx, int srcIdx, int count, int elemSize);  // 140ce0980
 
 namespace {
@@ -76,11 +76,11 @@ extern "C" void sub_1409f3e50(Struct_1409f3e50_self* self /* src: GUESS (medium)
     if (self->isNotifying) {
         Arr* arr = (Arr*)&self->pendingRegisters;  // src: GUESS (medium)
         if (FindIdx(arr, item) == 0xFFFFFFFFu)
-            BSTArray_Push_f9af0(arr, &itemVal);
+            BSTArray_push_back_f9af0(arr, &itemVal);
     } else {
         Arr* arr = (Arr*)self;  // src: GUESS (medium)
         if (FindIdx(arr, item) == 0xFFFFFFFFu)
-            BSTArray_Push_f9af0(arr, &itemVal);
+            BSTArray_push_back_f9af0(arr, &itemVal);
     }
     // erase item from the second list at +0x30
     {

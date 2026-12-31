@@ -7,7 +7,7 @@
 
 extern "C" void BSRecursiveLock_Lock(void* lock, unsigned int spins);  // 1401b4d80
 extern "C" void BSTArrayBase_MoveItems(void* self, void* base, int dstIdx, int srcIdx, int count, int elemSize);  // 140ce0980
-extern "C" unsigned int BSTArray_PushBackQword_64990(void* self, void* p);  // 140564990
+extern "C" unsigned int BSTArray_push_back_64990(void* self, void* p);  // 140564990
 extern "C" void BSTArray_RemoveRange_f66b0(void* self, unsigned idx, unsigned flag);  // 1409f66b0
 
 namespace {
@@ -55,7 +55,7 @@ extern "C" void sub_1409f8030(BSTEventSource* self /* src: GUESS (high) */, BSTE
             }
         } else {
         LABEL_9:
-            BSTArray_PushBackQword_64990(ptrArray, &itemSlot);
+            BSTArray_push_back_64990(ptrArray, &itemSlot);
         }
     } else {
         unsigned foundIdxB = 0xFFFFFFFF;  // src: GUESS (medium)

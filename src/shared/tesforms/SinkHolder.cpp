@@ -4,7 +4,7 @@
 #include <windows.h>
 #include <intrin.h>
 extern "C" void* BSAutoLock_BSSpinLock_ctor(void* guard, void* lock);  // 140199fa0
-extern "C" void BSTArray_PushBack_f9850(void* self, void* val);  // 1402f9850
+extern "C" void BSTArray_push_back_f9850(void* self, void* val);  // 1402f9850
 extern "C" void BSTArrayBase_MoveItems(void* self, void* base, int dstIdx, int srcIdx, int count, int elemSize);  // 140ce0980
 // 140ce0980
 namespace {
@@ -94,10 +94,10 @@ void SinkHolder::RegisterSink(long long val) {
 
     if (self->flag50) {
         if (self->arr1.Find(val) == 0xFFFFFFFF)
-            BSTArray_PushBack_f9850(&self->arr1, &val);
+            BSTArray_push_back_f9850(&self->arr1, &val);
     } else {
         if (self->arr0.Find(val) == 0xFFFFFFFF)
-            BSTArray_PushBack_f9850(&self->arr0, &val);
+            BSTArray_push_back_f9850(&self->arr0, &val);
     }
 
     unsigned int idx = self->arr2.Find(val);

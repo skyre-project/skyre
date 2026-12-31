@@ -158,7 +158,7 @@ extern "C" void BSTArrayBase_dtor_e0ca0(void* base);  // 140ce0ca0
 extern "C" void BSTArrayBase_InitialReserve(void* base, void* functor, unsigned n, unsigned elemSize);  // 140ce09f0
 extern "C" void sub_14010fd00(void* functor);
 extern "C" void BSTArray_Clear_50110(void*);  // 140650110
-extern "C" void sub_1406500b0(void*);
+extern "C" void BSTArray_dtor_500b0(void*);  // 1406500b0
 extern "C" void sub_14029c850(void*);
 extern "C" void BSTSmartPointerArray_dtor_22980(void*);  // 140222980
 extern "C" void GarbageCollector_ReleaseRefCountedEntries(void*);  // 1406501b0
@@ -204,7 +204,7 @@ struct Arr : HeapAlloc {
 struct Obj {
     void* head;                                                   // +0x00
     Arr<0x32, 8, BSTArray_Clear_50110> a08;                       // +0x08
-    Arr<0x32, 8, sub_1406500b0> a20;                              // +0x20
+    Arr<0x32, 8, BSTArray_dtor_500b0> a20;                              // +0x20
     Arr<0x3e8, 4, sub_14029c850> a38;                             // +0x38
     Arr<0x32, 8, BSTSmartPointerArray_dtor_22980> a50;            // +0x50
     Arr<0x32, 8, GarbageCollector_ReleaseRefCountedEntries> a68;  // +0x68

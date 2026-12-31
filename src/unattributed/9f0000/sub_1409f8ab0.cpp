@@ -9,7 +9,7 @@
 struct BSTEventSource;
 
 extern "C" void BSRecursiveLock_Lock(void* lock, unsigned int spins);  // 1401b4d80
-extern "C" void BSTArray_PushBack_f99a0(BSTEventSource* arr, void* val);  // 1402f99a0
+extern "C" void BSTArray_push_back_f99a0(BSTEventSource* arr, void* val);  // 1402f99a0
 extern "C" void BSTArrayBase_MoveItems(void* self, void* base, int dstIdx, int srcIdx, int count, int elemSize);  // 140ce0980
 extern "C" void sub_1409f6950(BSTEventSource* self, int idx, unsigned flag);
 
@@ -55,7 +55,7 @@ extern "C" void sub_1409f8ab0(BSTEventSource* self /* src: GUESS (medium) */, s6
                 }
             }
             if (foundIdx == 0xFFFFFFFF)
-                BSTArray_PushBack_f99a0((BSTEventSource*)list, &entryCopy);
+                BSTArray_push_back_f99a0((BSTEventSource*)list, &entryCopy);
         } else {
             unsigned count = self->sinks.size;  // src: GUESS (medium)
             unsigned foundIdx = 0xFFFFFFFF;  // src: GUESS (high) sentinel for not found

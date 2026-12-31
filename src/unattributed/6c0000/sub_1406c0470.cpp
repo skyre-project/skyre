@@ -12,7 +12,7 @@
 struct Opaque_1406c0470_evt;
 
 extern "C" void* BSAutoLock_BSSpinLock_ctor(void* guard, void* lock);  // 140199fa0
-extern "C" void BSTArray_PushBack_bcdc0(void* arr, void* val);  // 1406bcdc0
+extern "C" void BSTArray_push_back_bcdc0(void* arr, void* val);  // 1406bcdc0
 extern "C" void BSTArrayBase_MoveItems(void* self, void* base, int dstIdx, int srcIdx, int count, int elemSize);  // 140ce0980
 
 namespace {
@@ -69,7 +69,7 @@ extern "C" unsigned int sub_1406c0470(BSTEventSource* self, Opaque_1406c0470_evt
                 do {
                     unsigned cnt = disp->sinks.size;  // src: GUESS (low)
                     if (!cnt || findIdx((void***)disp, cnt, *p) == 0xFFFFFFFFu)
-                        BSTArray_PushBack_bcdc0(disp, p);  // src: GUESS (low)
+                        BSTArray_push_back_bcdc0(disp, p);  // src: GUESS (low)
                     ++p;
                 } while (p != end);
             }

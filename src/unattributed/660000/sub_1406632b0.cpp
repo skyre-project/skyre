@@ -8,7 +8,7 @@
 
 extern "C" void* BSAutoLock_BSSpinLock_ctor(void* guard, void* lock);  // 140199fa0
 extern "C" void BSTArrayBase_MoveItems(void* self, void* base, int dstIdx, int srcIdx, int count, int elemSize);  // 140ce0980
-extern "C" void BSTArray_Append_620d0(void* self, void* p);  // 1406620d0
+extern "C" void BSTArray_push_back_620d0(void* self, void* p);  // 1406620d0
 
 namespace {
 struct LockHold {
@@ -85,7 +85,7 @@ extern "C" void sub_1406632b0(BSTEventSource* self /* src: GUESS (high) */, BSMu
         listBase = self;
     }
 L17:
-    BSTArray_Append_620d0(listBase, &keyCopy);
+    BSTArray_push_back_620d0(listBase, &keyCopy);
 L18:
     foundIdx3 = 0xFFFFFFFFu;
     count3 = self->pendingUnregisters.size;

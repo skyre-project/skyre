@@ -10,7 +10,7 @@ struct Opaque_1401ee3e0_harvestedEvent;
 
 extern "C" void* BSAutoLock_BSSpinLock_ctor(void* guard, void* lock);  // 140199fa0
 extern "C" void BSTArrayBase_MoveItems(void* self, void* base, int dstIdx, int srcIdx, int count, int elemSize);  // 140ce0980
-extern "C" unsigned int BSTArray_PushBack8_eee70(void* self, void* p);  // 1401eee70
+extern "C" unsigned int BSTArray_push_back_eee70(void* self, void* p);  // 1401eee70
 
 namespace {
 struct LockRel {
@@ -91,7 +91,7 @@ extern "C" void sub_1401ef250(BSTEventSource* list /* src: GUESS (low) */, Opaqu
     }
 L17:
     // Item was not found in the selected array, so it is appended there.
-    BSTArray_PushBack8_eee70(slot, &itemPtr);
+    BSTArray_push_back_eee70(slot, &itemPtr);
 L18:
     // Remove the item from the list+0x30 array if present.
     foundIdx = 0xFFFFFFFF;
