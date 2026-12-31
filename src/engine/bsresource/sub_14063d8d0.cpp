@@ -7,7 +7,7 @@
 #include "skd_ints.h"
 
 extern "C" void* BSAutoLock_BSSpinLock_ctor(void* guard, void* lock);  // 140199fa0
-extern "C" unsigned long long BSTArray_PushBack_3ce90(void* self, void* item);  // 14063ce90
+extern "C" unsigned long long BSTArray_push_back_3ce90(void* self, void* item);  // 14063ce90
 extern "C" void BSTArrayBase_MoveItems(void* self, void* base, int dstIdx, int srcIdx, int count, int elemSize);  // 140ce0980
 
 namespace {
@@ -82,7 +82,7 @@ extern "C" void sub_14063d8d0(Struct_1401c81a0* self /* src: GUESS (high) */, lo
         target = self;
     }
 L17:
-    BSTArray_PushBack_3ce90(target, &itemCopy);
+    BSTArray_push_back_3ce90(target, &itemCopy);
 L18:
     foundIdxC = 0xFFFFFFFF;
     countC = self->pendingUnregisterCount;

@@ -8,7 +8,7 @@
 
 extern "C" void* BSAutoLock_BSSpinLock_ctor(void* guard /* src: GUESS (low) */, void* lock /* src: GUESS (low) */);  // 140199fa0
 extern "C" void BSTArrayBase_MoveItems(void* self /* src: GUESS (low) */, void* base /* src: GUESS (low) */, int dstIdx /* src: GUESS (low) */, int srcIdx /* src: GUESS (low) */, int count /* src: GUESS (low) */, int elemSize /* src: GUESS (low) */);  // 140ce0980
-extern "C" void BSTArray_Push_dac90(void* self /* src: GUESS (low) */, long long* v /* src: GUESS (low) */);  // 1406dac90
+extern "C" void BSTArray_push_back_dac90(void* self /* src: GUESS (low) */, long long* v /* src: GUESS (low) */);  // 1406dac90
 
 namespace {
 struct LockGuard {
@@ -87,7 +87,7 @@ extern "C" void sub_1406db7c0(BSTEventSource* self /* src: GUESS (high) */, long
         listField = self;
     }
 L17:
-    BSTArray_Push_dac90(listField, (long long*)&itemCopy);
+    BSTArray_push_back_dac90(listField, (long long*)&itemCopy);
 L18:
     foundIdx3 = 0xFFFFFFFF;
     count3 = self->pendingUnregisters.size;

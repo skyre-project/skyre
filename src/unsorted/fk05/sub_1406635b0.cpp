@@ -34,7 +34,7 @@ static_assert(sizeof(Struct_1406635b0_a1) == 0x51, "Struct_1406635b0_a1 layout")
 }
 
 extern "C" void* BSAutoLock_BSSpinLock_ctor(void* guard, void* lock);  // 140199fa0
-extern "C" long long BSTArray_PushBack_qword(void* array, void* value);  // 1406621b0
+extern "C" long long BSTArray_push_back_621b0(void* array, void* value);  // 1406621b0
 extern "C" void BSTArrayBase_MoveItems(void* self, void* base, int dstIdx, int srcIdx, int count, int elemSize);  // 140ce0980
 
 namespace {
@@ -98,11 +98,11 @@ extern "C" void sub_1406635b0(Struct_1406635b0_a1_2* listOwner /* src: GUESS (me
     if ((((Struct_1406635b0_a1_3*)listOwner)->isNotifying)) {
         PtrArray* arr = (PtrArray*)listOwner->pendingAdd;
         if (FindInArray(arr, &item) == 0xFFFFFFFF)
-            BSTArray_PushBack_qword(arr, &item);
+            BSTArray_push_back_621b0(arr, &item);
     } else {
         PtrArray* arr = (PtrArray*)listOwner;
         if (FindInArray(arr, &item) == 0xFFFFFFFF)
-            BSTArray_PushBack_qword(arr, &item);
+            BSTArray_push_back_621b0(arr, &item);
     }
 
     PtrArray* rem = (PtrArray*)listOwner->pendingRemove;

@@ -8,7 +8,7 @@
 #include "skd_ints.h"
 
 extern "C" void BSRecursiveLock_Lock(void* lock, unsigned int spins);  // 1401b4d80
-extern "C" void BSTArray_PushBackPtr_f9a80(void* arr, void* val);  // 1402f9a80
+extern "C" void BSTArray_push_back_f9a80(void* arr, void* val);  // 1402f9a80
 extern "C" void BSTArrayBase_MoveItems(void* self, void* base, int dstIdx, int srcIdx, int count, int elemSize);  // 140ce0980
 extern "C" void BSTArray_RemoveElements_f6ad0(BSTEventSource* self, int idx, unsigned flag);  // 1409f6ad0
 
@@ -56,7 +56,7 @@ extern "C" void sub_1409f90b0(BSTEventSource* self /* src: GUESS (medium) */, s6
             }
             // not found in this list: append
             if (idx == 0xFFFFFFFF)
-                BSTArray_PushBackPtr_f9a80(arr, &entryCopy);
+                BSTArray_push_back_f9a80(arr, &entryCopy);
         } else {
             unsigned cnt = self->sinks.size;  // src: GUESS (medium)
             unsigned idx = 0xFFFFFFFF;  // src: GUESS (medium)

@@ -6,7 +6,7 @@
 #include "skd_ints.h"
 
 extern "C" void BSRecursiveLock_Lock(void* lock /* src: GUESS (medium) */, unsigned int spins /* src: GUESS (low) */);  // 1401b4d80
-extern "C" void BSTArray_Push_f9a10(void* self /* src: GUESS (medium) */, void* val /* src: GUESS (medium) */);  // 1402f9a10
+extern "C" void BSTArray_push_back_f9a10(void* self /* src: GUESS (medium) */, void* val /* src: GUESS (medium) */);  // 1402f9a10
 extern "C" void BSTArrayBase_MoveItems(void* self /* src: GUESS (medium) */, void* base /* src: GUESS (medium) */, int dstIdx /* src: GUESS (low) */, int srcIdx /* src: GUESS (low) */, int count /* src: GUESS (low) */, int elemSize /* src: GUESS (low) */);  // 140ce0980
 
 namespace {
@@ -49,9 +49,9 @@ extern "C" void sub_1409f3890(BSTEventSource* self /* src: GUESS (medium) */, lo
                 ++idx;
             } while (idx < count);
             if (matchIdx == 0xFFFFFFFFu)
-                BSTArray_Push_f9a10(&self->pendingRegisters, &valueCopy);
+                BSTArray_push_back_f9a10(&self->pendingRegisters, &valueCopy);
         } else {
-            BSTArray_Push_f9a10(&self->pendingRegisters, &valueCopy);
+            BSTArray_push_back_f9a10(&self->pendingRegisters, &valueCopy);
         }
     } else {
         unsigned count = self->sinks.size;  // src: GUESS (medium)
@@ -62,7 +62,7 @@ extern "C" void sub_1409f3890(BSTEventSource* self /* src: GUESS (medium) */, lo
             ++idx;
         }
         if (matchIdx == 0xFFFFFFFFu)
-            BSTArray_Push_f9a10(self, &valueCopy);
+            BSTArray_push_back_f9a10(self, &valueCopy);
     }
 
     unsigned removeIdx = 0xFFFFFFFFu;  // 0xFFFFFFFF = not found (src: GUESS (low))

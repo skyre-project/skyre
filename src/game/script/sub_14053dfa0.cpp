@@ -5,7 +5,7 @@
 
 extern "C" void BSRecursiveLock_Lock(void* lock, unsigned int spins);  // 1401b4d80: BSRecursiveLock::Lock
 extern "C" void sub_14053de60(BSTEventSource* self, int idx, unsigned int flag);  // BSTArrayBase::RemoveRange
-extern "C" unsigned int BSTArray_Push_e23d0(void* self, void* key);  // 1403e23d0: BSTArray_Push
+extern "C" unsigned int BSTArray_push_back_e23d0(void* self, void* key);  // 1403e23d0: BSTArray_Push
 extern "C" void BSTArrayBase_MoveItems(void* self, void* base, int dstIdx, int srcIdx, int count, int elemSize);  // 140ce0980: ArrayBase::MoveElements
 extern "C" __declspec(dllimport) unsigned long GetCurrentThreadId(void);
 
@@ -57,7 +57,7 @@ extern "C" void sub_14053dfa0(BSTEventSource* self, SkyrimScript__QuestCallbackM
                 }
             }
             if (foundIdx == 0xFFFFFFFF)
-                BSTArray_Push_e23d0(&self->pendingUnregisters, &keyCopy);
+                BSTArray_push_back_e23d0(&self->pendingUnregisters, &keyCopy);
         } else {
             foundIdx2 = 0xFFFFFFFF;
             count2 = self->sinks.size;

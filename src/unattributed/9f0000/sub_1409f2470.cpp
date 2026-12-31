@@ -22,7 +22,7 @@ static_assert(sizeof(Struct_1409f2470_self) == 0x58, "Struct_1409f2470_self layo
 }
 
 extern "C" void BSRecursiveLock_Lock(void* lock, unsigned int spins);  // 1401b4d80: BSRecursiveLock::Lock
-extern "C" unsigned int BSTArray_Push_84d80(void* arr, void* key);  // 140384d80: BSTArray::Push
+extern "C" unsigned int BSTArray_push_back_84d80(void* arr, void* key);  // 140384d80: BSTArray::Push
 extern "C" void BSTArrayBase_MoveItems(void* self, void* base, int dstIdx, int srcIdx, int count, int elemSize);  // 140ce0980: ArrayBase::MoveElements
 
 namespace {
@@ -75,11 +75,11 @@ extern "C" void sub_1409f2470(Struct_1409f2470_self* self /* src: GUESS (medium)
     if (self->isNotifying) {
         Arr* arr = (Arr*)&self->pendingRegisters;  // src: GUESS (low) first list when flag set
         if (FindIdx(arr, entry) == 0xFFFFFFFFu)
-            BSTArray_Push_84d80(arr, &entryKey);  // append entry if not already present
+            BSTArray_push_back_84d80(arr, &entryKey);  // append entry if not already present
     } else {
         Arr* arr = (Arr*)self;  // src: GUESS (low) first list when flag clear
         if (FindIdx(arr, entry) == 0xFFFFFFFFu)
-            BSTArray_Push_84d80(arr, &entryKey);  // append entry if not already present
+            BSTArray_push_back_84d80(arr, &entryKey);  // append entry if not already present
     }
     {
         unsigned count = self->count;  // src: GUESS (medium) element count of second list

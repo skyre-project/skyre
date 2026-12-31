@@ -9,7 +9,7 @@
 #include <intrin.h>
 
 extern "C" void* BSAutoLock_BSSpinLock_ctor(void* guard, void* lock);  // 140199fa0
-extern "C" unsigned int BSTArray_Push_69b70(void* array, void* value);  // 140769b70
+extern "C" unsigned int BSTArray_push_back_69b70(void* array, void* value);  // 140769b70
 extern "C" void BSTArrayBase_MoveItems(void* self, void* base, int dstIdx, int srcIdx, int count, int elemSize);  // 140ce0980
 
 namespace {
@@ -84,7 +84,7 @@ extern "C" void sub_1407708e0(BSTEventSource* self /* src: GUESS (high) */, Misc
     }
 L17:
     // entry was not in the first array: append it there
-    BSTArray_Push_69b70(container, &entryCopy);
+    BSTArray_push_back_69b70(container, &entryCopy);
 L18:
     // remove entry from the pointer array at +0x30 (shift the tail down by one)
     foundC = 0xFFFFFFFF;

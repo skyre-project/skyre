@@ -9,7 +9,7 @@
 struct Opaque_1414e9ae0_trunkNode;
 
 extern "C" char* BSstristr(const char* obj, void* name);  // 140226a70
-extern "C" unsigned int BSTArray_PushBack_e9e00(void* p, void* pp);  // 1414e9e00
+extern "C" unsigned int BSTArray_push_back_e9e00(void* p, void* pp);  // 1414e9e00
 extern "C" unsigned int sub_1414e9ae0(BSTreeNode* node, void** list);
 
 extern "C" unsigned int sub_1414e9ae0(BSTreeNode* node /* src: GUESS (medium) */, void** list /* src: GUESS (low) */) {
@@ -31,7 +31,7 @@ extern "C" unsigned int sub_1414e9ae0(BSTreeNode* node /* src: GUESS (medium) */
                     goto LABEL_10;
                 target = list[1];
             }
-            BSTArray_PushBack_e9e00(target, &cursor);
+            BSTArray_push_back_e9e00(target, &cursor);
         }
     }
 LABEL_10: {

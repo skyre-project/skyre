@@ -20,7 +20,7 @@ static_assert(sizeof(Struct_1409a36d0_objRef) == 0x8, "Struct_1409a36d0_objRef l
 // Opaque_1409a36d0_items: an object the code only passes on; src: SHAPE (class not known)
 struct Opaque_1409a36d0_items;
 extern "C" void BSTArrayBase_MoveItems(void* self, void* base, int dstIdx, int srcIdx, int count, int elemSize);  // 140ce0980
-extern "C" unsigned int BSTArray_Push_a4b10(void* self, void* obj);  // 1409a4b10
+extern "C" unsigned int BSTArray_push_back_a4b10(void* self, void* obj);  // 1409a4b10
 
 // sub_1407ad400  name: FavoriteSpellHandler::RemoveSink  // src: GUESS (confidence: low) (takes a listener out of the event source of GetStaticManagerInstance; FavoriteSpellHandler's destructor calls it)
 // sub_1407ad400: forwards a1 through sub_1407b4740, then tail-calls sub_1407b54f0(result, a1).
@@ -52,7 +52,7 @@ BSEventNotifyControl FavoriteSpellHandler::ProcessEvent(void* objRef__p) {
                     --*(int32_t*)&self->recentSpells.size;
                 }
             }
-            BSTArray_Push_a4b10(&self->recentSpells, objRef);
+            BSTArray_push_back_a4b10(&self->recentSpells, objRef);
         }
     }
     return BSEventNotifyControl::kContinue;

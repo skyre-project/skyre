@@ -6,7 +6,7 @@
 #include "skd_ints.h"
 
 extern "C" void BSRecursiveLock_Lock(void* lock, unsigned int spins);  // 1401b4d80
-extern "C" unsigned long long BSTArray_Push_d3c30(void* array, void* value);  // 1402d3c30
+extern "C" unsigned long long BSTArray_push_back_d3c30(void* array, void* value);  // 1402d3c30
 extern "C" void BSTArrayBase_MoveItems(void* self, void* base, int dstIdx, int srcIdx, int count, int elemSize);  // 140ce0980
 
 namespace {
@@ -78,7 +78,7 @@ extern "C" void sub_1402d57d0(BSTEventSource* self /* src: GUESS (medium) */, s6
         insertArr = self;
     }
 L17:
-    BSTArray_Push_d3c30(insertArr, &itemCopy);
+    BSTArray_push_back_d3c30(insertArr, &itemCopy);
 L18:
     queueFound = 0xFFFFFFFF;
     queueCount = self->pendingUnregisters.size;

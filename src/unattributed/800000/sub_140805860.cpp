@@ -18,7 +18,7 @@ struct Struct_140805860_self {
 static_assert(sizeof(Struct_140805860_self) == 0x51, "Struct_140805860_self layout");
 }
 extern "C" void* BSAutoLock_BSSpinLock_ctor(void*, void*);  // 140199fa0
-extern "C" unsigned int BSTArray_PushValue8(void*, void*);  // 140804de0
+extern "C" unsigned int BSTArray_push_back_04de0(void*, void*);  // 140804de0
 extern "C" void BSTArrayBase_RemoveRange_05730(void*, unsigned, unsigned);  // 140805730
 extern "C" void BSTArrayBase_MoveItems(void*, void*, int, int, int, int);  // 140ce0980
 namespace {
@@ -72,7 +72,7 @@ extern "C" void sub_140805860(Struct_140805860_self* self, void* p /* src: GUESS
     LockGuard g((char*)&self->lock);
     if (self->notifying) {
         Arr* q = (Arr*)&self->pendingUnregisters;  // src: GUESS (medium) pending-remove list
-        if (Find(q, p) == 0xFFFFFFFFu) BSTArray_PushValue8(q, &p);
+        if (Find(q, p) == 0xFFFFFFFFu) BSTArray_push_back_04de0(q, &p);
     } else {
         unsigned idx = Find((Arr*)self, p);  // src: GUESS (medium) index in active list
         if (idx != 0xFFFFFFFFu) BSTArrayBase_RemoveRange_05730(self, idx, 1);

@@ -21,7 +21,7 @@ struct Struct_1406c0230_self {
 };
 static_assert(sizeof(Struct_1406c0230_self) == 0x58, "Struct_1406c0230_self layout");
 }
-extern "C" void BSTArray_PushBack_bcce0(void*, void*);  // 1406bcce0
+extern "C" void BSTArray_push_back_bcce0(void*, void*);  // 1406bcce0
 
 namespace {
 struct Arr {
@@ -62,7 +62,7 @@ extern "C" int sub_1406c0230(Struct_1406c0230_self* self, Opaque_1406c0230_event
             unsigned long long* end = p + addCount;
             for (; p != end; ++p) {
                 // promote pending adds that are not already registered
-                if (Find(listeners, *p) == 0xFFFFFFFF) BSTArray_PushBack_bcce0(self, p);
+                if (Find(listeners, *p) == 0xFFFFFFFF) BSTArray_push_back_bcce0(self, p);
             }
         }
         if (added->data) added->size = 0;

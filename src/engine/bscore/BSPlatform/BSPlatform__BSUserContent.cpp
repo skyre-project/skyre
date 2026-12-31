@@ -31,10 +31,10 @@ extern "C" void BSTArrayBase_ctor(void*) throw(...);  // 140ce0970
 extern "C" void BSTArrayHeapAllocator_dtor(void*);  // 140ce0f30
 extern "C" void SharedPtr_Release_75850(void*);  // 140575850
 extern "C" void BSTArray_BSTSmartPointer_dtor(void*);  // 140575650
-extern "C" void sub_140585720(void*);
+extern "C" void BSTArray_dtor_85720(void*);  // 140585720
 extern "C" void BSTArray_BSString_dtor(void*);  // 140144690
 extern "C" void BSTArray_Destroy_85610(void*);  // 140585610
-extern "C" void sub_140585780(void*);
+extern "C" void BSTArray_dtor_85780(void*);  // 140585780
 extern "C" void sub_140585550(void*);
 extern "C" void BSPlatform_BSUserContent_Reset_5e550(void*) throw(...);  // 14125e550
 namespace user_content {
@@ -128,10 +128,10 @@ struct Obj : Base {  // the members of BSPlatform__BSUserContent, with their con
     Z16 previewImage;                               // 190
     Z16 coverImage;                                 // 1A0
     Pair<BSTArray_BSTSmartPointer_dtor> screenshots;  // 1B0
-    Pair<sub_140585720> categoryFlags;              // 1C8
+    Pair<BSTArray_dtor_85720> categoryFlags;              // 1C8
     Pair<BSTArray_BSString_dtor> categoryNames;     // 1E0
     Pair<BSTArray_Destroy_85610> contentItems;      // 1F8
-    Pair<sub_140585780> requiredDLC;                // 210
+    Pair<BSTArray_dtor_85780> requiredDLC;                // 210
     Pair<sub_140585550> unk228;                     // 228
     Pair<BSTArray_Destroy_85610> bundleContents;    // 240
     Price price;                                    // 258

@@ -26,7 +26,7 @@ struct Struct_140950e70_self {
 static_assert(sizeof(Struct_140950e70_self) == 0x51, "Struct_140950e70_self layout");
 }
 extern "C" void* BSAutoLock_BSSpinLock_ctor(void*, void*);  // 140199fa0
-extern "C" void BSTArray_PushBack_50830(void*, void*);  // 140950830
+extern "C" void BSTArray_push_back_50830(void*, void*);  // 140950830
 extern "C" void sub_140950e10(void*, unsigned, unsigned);
 extern "C" void BSTArrayBase_MoveItems(void*, void*, int, int, int, int);  // 140ce0980
 namespace {
@@ -80,7 +80,7 @@ extern "C" void sub_140950e70(Struct_140950e70_self* self, void* listener /* src
     LockGuard guard((char*)((Struct_140950e70_self_2*)self)->lock);  // src: GUESS (medium) -- recursive lock at +0x48
     if (self->notifying) {
         Arr* pendingRemove = (Arr*)((Struct_140950e70_self_2*)self)->pendingRemove;  // src: GUESS (medium)
-        if (Find(pendingRemove, listener) == 0xFFFFFFFFu) BSTArray_PushBack_50830(pendingRemove, &listener);
+        if (Find(pendingRemove, listener) == 0xFFFFFFFFu) BSTArray_push_back_50830(pendingRemove, &listener);
     } else {
         unsigned idx = Find((Arr*)self, listener);  // src: GUESS (medium)
         if (idx != 0xFFFFFFFFu) sub_140950e10(self, idx, 1);

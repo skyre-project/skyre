@@ -11,7 +11,7 @@
 struct Opaque_140ceb960_item;
 
 extern "C" void* BSAutoLock_BSSpinLock_ctor(void* guard, void* lock);  // 140199fa0: BSAutoLock<BSSpinLock>::BSAutoLock; acquire -> guard holds lock ptr
-extern "C" void BSTArray_Push_eb670(void* arr, void** item);  // 140ceb670: BSTArray_Push; append
+extern "C" void BSTArray_push_back_eb670(void* arr, void** item);  // 140ceb670: BSTArray_Push; append
 extern "C" void BSTArrayBase_MoveItems(void* arr, void* data, int idx, int a, int n, int esz);  // 140ce0980: ArrayBase::MoveElements
 
 namespace {
@@ -61,7 +61,7 @@ extern "C" void sub_140ceb960(BSTEventSource* self, Opaque_140ceb960_item* item 
     }
     goto found;
 append:
-    BSTArray_Push_eb670(arr, (void**)&item_slot);
+    BSTArray_push_back_eb670(arr, (void**)&item_slot);
 found: {
     int j = -1;  // src: GUESS (medium)  -- index of item in the removal array
     unsigned m = self->pendingUnregisters.size;  // src: GUESS (medium)  -- removal array count

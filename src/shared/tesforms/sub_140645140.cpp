@@ -7,7 +7,7 @@
 
 extern "C" void* BSAutoLock_BSSpinLock_ctor(void* guard /* src: GUESS (medium) */, void* lock /* src: GUESS (medium) */);  // 140199fa0
 extern "C" void BSTArrayBase_MoveItems(void* self /* src: GUESS (medium) */, void* base /* src: GUESS (medium) */, int dstIdx /* src: GUESS (medium) */, int srcIdx /* src: GUESS (medium) */, int count /* src: GUESS (medium) */, int elemSize /* src: GUESS (medium) */);  // 140ce0980
-extern "C" unsigned int BSTArray_PushBack_44bb0(void* arr /* src: GUESS (medium) */, void* key /* src: GUESS (medium) */);  // 140644bb0
+extern "C" unsigned int BSTArray_push_back_44bb0(void* arr /* src: GUESS (medium) */, void* key /* src: GUESS (medium) */);  // 140644bb0
 extern "C" void BSTArray_RemoveRange_450c0(void* arr /* src: GUESS (medium) */, int start /* src: GUESS (medium) */, unsigned int count /* src: GUESS (medium) */);  // 1406450c0
 
 namespace {
@@ -50,7 +50,7 @@ extern "C" void sub_140645140(Struct_140644f40* self /* src: GUESS (high) */, He
         BSAutoLock_BSSpinLock_ctor(&g.p, &self->unk48[0]);
         if (self->unk50) {
             if (FindPtr(&self->pendingUnregisters, self->pendingUnregisterCount, entry) == 0xFFFFFFFFu)
-                BSTArray_PushBack_44bb0((char*)&self->pendingUnregisters, &((void*)entry));
+                BSTArray_push_back_44bb0((char*)&self->pendingUnregisters, &((void*)entry));
         } else {
             unsigned idx = FindPtr(self, self->sinkCount, entry);  // src: GUESS (medium) index of entry in first array
             if (idx != 0xFFFFFFFFu)

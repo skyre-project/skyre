@@ -5,7 +5,7 @@
 #include <windows.h>
 #include <intrin.h>
 
-extern "C" unsigned int BSTArray_Append_c8ba0(void* self, void* p);  // 1414c8ba0
+extern "C" unsigned int BSTArray_push_back_c8ba0(void* self, void* p);  // 1414c8ba0
 extern "C" void BSRecursiveLock_Lock(void* lock, unsigned int spins);  // 1401b4d80
 extern "C" void BSTArrayBase_MoveItems(void* self, void* base, int dstIdx, int srcIdx, int count, int elemSize);  // 140ce0980
 
@@ -80,7 +80,7 @@ extern "C" void sub_1414cb210(BSTEventSource* self /* src: GUESS (medium) */, BS
         arrayBase = self;
     }
 LABEL_17:
-    BSTArray_Append_c8ba0(arrayBase, &itemCopy);
+    BSTArray_push_back_c8ba0(arrayBase, &itemCopy);
 LABEL_18: {
     int handlerIdx = -1;  // src: GUESS (medium) -- index of item in the 0x30 array
     unsigned listCount = self->pendingUnregisters.size;  // src: GUESS (medium)

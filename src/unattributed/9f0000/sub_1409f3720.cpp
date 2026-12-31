@@ -6,7 +6,7 @@
 #include <intrin.h>
 
 extern "C" void BSRecursiveLock_Lock(void* lock, unsigned int spins);  // 1401b4d80
-extern "C" void BSTArray_PushBack_d0aa0(void* arr, void* val);  // 1406d0aa0
+extern "C" void BSTArray_push_back_d0aa0(void* arr, void* val);  // 1406d0aa0
 extern "C" void BSTArrayBase_MoveItems(void* self, void* base, int dstIdx, int srcIdx, int count, int elemSize);  // 140ce0980
 
 namespace {
@@ -51,7 +51,7 @@ extern "C" void sub_1409f3720(BSTEventSource* self /* src: GUESS (medium) */, BS
             } while (i < count);
             if (foundIdx != 0xFFFFFFFF) goto second;
         }
-        BSTArray_PushBack_d0aa0(arr, &targetCopy);
+        BSTArray_push_back_d0aa0(arr, &targetCopy);
     } else {
         arr = self;
         unsigned count = self->sinks.size;  // src: GUESS (medium) (element count)
@@ -65,7 +65,7 @@ extern "C" void sub_1409f3720(BSTEventSource* self /* src: GUESS (medium) */, BS
             } while (i < count);
             if (foundIdx != 0xFFFFFFFF) goto second;
         }
-        BSTArray_PushBack_d0aa0(arr, &targetCopy);
+        BSTArray_push_back_d0aa0(arr, &targetCopy);
     }
 
 second: {

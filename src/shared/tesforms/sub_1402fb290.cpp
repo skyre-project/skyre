@@ -27,7 +27,7 @@ static_assert(sizeof(Struct_1402fb290_o) == 0x8, "Struct_1402fb290_o layout");
 }
 
 extern "C" void* BSAutoLock_BSSpinLock_ctor(void*, void*);  // 140199fa0
-extern "C" void BSTArray_PushBackPtr_f9a80(void*, void*);  // 1402f9a80
+extern "C" void BSTArray_push_back_f9a80(void*, void*);  // 1402f9a80
 extern "C" void BSTArrayBase_MoveItems(void*, void*, int, int, int, int);  // 140ce0980
 extern "C" __declspec(dllimport) unsigned long __stdcall GetCurrentThreadId(void);
 
@@ -86,7 +86,7 @@ extern "C" void sub_1402fb290(Struct_1402fb290_self* self, Opaque_1402fb290_ctx*
             void* volatile* it = addq->data;  // src: GUESS (low) iterator
             void* volatile* end = it + n;  // src: GUESS (low) end iterator
             for (; it != end; ++it) {
-                if (Find(list, it) == 0xFFFFFFFFu) BSTArray_PushBackPtr_f9a80(self, (void*)it);
+                if (Find(list, it) == 0xFFFFFFFFu) BSTArray_push_back_f9a80(self, (void*)it);
             }
         }
         if (addq->data) addq->size = 0;

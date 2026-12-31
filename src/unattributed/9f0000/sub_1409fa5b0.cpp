@@ -7,7 +7,7 @@
 // Callees by known name: sub_1401b4d80 = BSRecursiveLock::Lock, sub_1403ad430 = BSTArray_AppendPointerSlot,
 // sub_1409f7010 = Array_RemoveRange, sub_140ce0980 = ArrayBase::MoveElements.
 extern "C" void BSRecursiveLock_Lock(void* lock /* src: GUESS (medium) */, unsigned int spins /* src: GUESS (medium) */);  // 1401b4d80
-extern "C" unsigned BSTArray_AppendPointerSlot(char* list /* src: GUESS (medium) */, void** item /* src: GUESS (medium) */);  // 1403ad430
+extern "C" unsigned BSTArray_push_back_ad430(char* list /* src: GUESS (medium) */, void** item /* src: GUESS (medium) */);  // 1403ad430
 extern "C" void Array_RemoveRange_f7010(BSTEventSource* self, int index /* src: GUESS (medium) */, unsigned int count /* src: GUESS (low) */);  // 1409f7010
 extern "C" void BSTArrayBase_MoveItems(void* self, void* base, int dstIdx, int srcIdx, int count, int elemSize);  // 140ce0980
 extern "C" __declspec(dllimport) unsigned long GetCurrentThreadId(void);
@@ -52,7 +52,7 @@ extern "C" void sub_1409fa5b0(BSTEventSource* owner /* src: GUESS (medium) */, B
     if (owner->notifying) {
         unsigned idx = FindIdx((long long*)owner->pendingUnregisters.data, owner->pendingUnregisters.size, (long long)entry);  // src: GUESS (medium)
         if (idx == 0xFFFFFFFF)
-            BSTArray_AppendPointerSlot((char*)&owner->pendingUnregisters, (void**)&entryCopy);
+            BSTArray_push_back_ad430((char*)&owner->pendingUnregisters, (void**)&entryCopy);
     } else {
         unsigned idx = FindIdx((long long*)owner->sinks.data, owner->sinks.size, (long long)entry);  // src: GUESS (medium)
         if (idx != 0xFFFFFFFF)

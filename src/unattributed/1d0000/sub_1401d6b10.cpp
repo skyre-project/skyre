@@ -5,7 +5,7 @@
 // Opaque_1401d6b10_arg: an object the code only passes on; src: SHAPE (class not known)
 struct Opaque_1401d6b10_arg;
 extern "C" void* BSAutoLock_BSSpinLock_ctor(void* outGuard, void* lock);  // 140199fa0
-extern "C" void BSTArray_Push_d6940(void* self, void* pElem);  // 1401d6940
+extern "C" void BSTArray_push_back_d6940(void* self, void* pElem);  // 1401d6940
 extern "C" void BSTArrayBase_MoveItems(void* arr, void* data, int idx, int tail, int n, int elemSize);  // 140ce0980
 extern "C" __declspec(dllimport) unsigned long __stdcall GetCurrentThreadId();
 
@@ -85,7 +85,7 @@ extern "C" void sub_1401d6b10(Obj* self, Opaque_1401d6b10_arg* arg /* src: GUESS
         long long* end = cur + self->Bsize;  // src: GUESS (medium) one past last pending B entry
         for (; cur != end; ++cur) {
             if (findIdx(&self->A, self->Asize, *cur) == 0xFFFFFFFF)
-                BSTArray_Push_d6940(self, cur);
+                BSTArray_push_back_d6940(self, cur);
         }
         if (self->B) self->Bsize = 0;
     }

@@ -7,7 +7,7 @@
 #include "skd_ints.h"
 
 extern "C" void BSRecursiveLock_Lock(void* lock /* src: GUESS (medium) */, unsigned int spins /* src: GUESS (low) */);  // 1401b4d80: BSRecursiveLock::Lock
-extern "C" void BSTArray_PushBackPtr_35a80(char* arr /* src: GUESS (medium) */, long long* val /* src: GUESS (medium) */);  // 140735a80: BSTArray_PushBackPtr
+extern "C" void BSTArray_push_back_35a80(char* arr /* src: GUESS (medium) */, long long* val /* src: GUESS (medium) */);  // 140735a80: BSTArray_PushBackPtr
 extern "C" void BSTArrayBase_MoveItems(void* self /* src: GUESS (medium) */, void* base /* src: GUESS (medium) */, int dstIdx /* src: GUESS (medium) */, int srcIdx /* src: GUESS (medium) */, int count /* src: GUESS (medium) */, int elemSize /* src: GUESS (medium) */);  // 140ce0980: ArrayBase::MoveElements
 extern "C" void sub_140736ba0(BSTEventSource* self /* src: GUESS (medium) */, int idx /* src: GUESS (medium) */, unsigned flag /* src: GUESS (low) */);  // BSTArrayBase::RemoveRange
 
@@ -55,7 +55,7 @@ extern "C" void sub_140736c00(BSTEventSource* self /* src: GUESS (medium) */, s6
             }
             // Entry not found in this array: append it.
             if (idx == 0xFFFFFFFF)
-                BSTArray_PushBackPtr_35a80(arr, &entryVal);
+                BSTArray_push_back_35a80(arr, &entryVal);
         } else {
             unsigned cnt = self->sinks.size;  // src: GUESS (medium)
             unsigned idx = 0xFFFFFFFF;  // src: GUESS (medium)

@@ -8,7 +8,7 @@
 #include <intrin.h>
 
 extern "C" unsigned long long BSAutoLock_BSSpinLock_ctor(DWORD**, void*);  // 140199fa0
-extern "C" void BSTArray_PushBackPtr_fe350(void*, void*);  // 1402fe350
+extern "C" void BSTArray_push_back_fe350(void*, void*);  // 1402fe350
 extern "C" unsigned long long BSTArrayBase_MoveItems(void*, long long, int, unsigned int, unsigned int, int);  // 140ce0980
 
 extern "C" unsigned long long sub_1402fe580(BSTEventSource* self /* src: GUESS (high) */, long long sink /* src: GUESS (high) */) {
@@ -32,9 +32,9 @@ extern "C" unsigned long long sub_1402fe580(BSTEventSource* self /* src: GUESS (
                 index = next;
             } while ((unsigned int)index < self->sinks.size);
             if (found != -1) goto afterSearch;
-            BSTArray_PushBackPtr_fe350(arr, &sinkSlot);
+            BSTArray_push_back_fe350(arr, &sinkSlot);
         } else {
-            BSTArray_PushBackPtr_fe350(arr, &sinkSlot);  // empty sink array: the sink becomes the first entry
+            BSTArray_push_back_fe350(arr, &sinkSlot);  // empty sink array: the sink becomes the first entry
         }
     } else {
         arr = (long long*)&self->pendingRegisters;
@@ -47,9 +47,9 @@ extern "C" unsigned long long sub_1402fe580(BSTEventSource* self /* src: GUESS (
                 index = next;
             } while ((unsigned int)index < self->pendingRegisters.size);
             if (found != -1) goto afterSearch;
-            BSTArray_PushBackPtr_fe350(arr, &sinkSlot);
+            BSTArray_push_back_fe350(arr, &sinkSlot);
         } else {
-            BSTArray_PushBackPtr_fe350(arr, &sinkSlot);
+            BSTArray_push_back_fe350(arr, &sinkSlot);
         }
     }
 

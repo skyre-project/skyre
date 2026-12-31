@@ -21,7 +21,7 @@ static_assert(sizeof(Struct_1409f56c0_self) == 0x54, "Struct_1409f56c0_self layo
 }
 
 extern "C" void BSRecursiveLock_Lock(void* lock, unsigned int spins);  // 1401b4d80
-extern "C" long long BSTArray_AppendPointer_08c60(char* array, unsigned long long* value);  // 140408c60
+extern "C" long long BSTArray_push_back_08c60(char* array, unsigned long long* value);  // 140408c60
 extern "C" void BSTArrayBase_MoveItems(void* self, void* base, int dstIdx, int srcIdx, int count, int elemSize);  // 140ce0980
 
 namespace {
@@ -76,12 +76,12 @@ extern "C" void sub_1409f56c0(Struct_1409f56c0_self* self /* src: GUESS (high) *
         Arr* arr = (Arr*)&self->pendingRegisters;  // src: GUESS (medium) first array, selected by flag at +0x50
         slotIdx = FindIdx(arr, removed);
         if (slotIdx == 0xFFFFFFFF)
-            BSTArray_AppendPointer_08c60((char*)arr, &key);
+            BSTArray_push_back_08c60((char*)arr, &key);
     } else {
         Arr* arr = (Arr*)self;  // src: GUESS (medium) default array
         slotIdx = FindIdx(arr, removed);
         if (slotIdx == 0xFFFFFFFF)
-            BSTArray_AppendPointer_08c60((char*)arr, &key);
+            BSTArray_push_back_08c60((char*)arr, &key);
     }
     Arr* listB = (Arr*)&self->pendingUnregisters;  // src: GUESS (medium) second array
     unsigned listIdx = FindIdx(listB, removed);  // src: GUESS (medium) index in second array

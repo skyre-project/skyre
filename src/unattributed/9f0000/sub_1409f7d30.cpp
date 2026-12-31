@@ -7,7 +7,7 @@
 #include "skd_ints.h"
 
 extern "C" void BSRecursiveLock_Lock(void* lock, unsigned int spins);  // 1401b4d80: BSRecursiveLock::Lock
-extern "C" void BSTArray_Push_d3bc0(void* self, void* val);  // 1402d3bc0: BSTArray_Push
+extern "C" void BSTArray_push_back_d3bc0(void* self, void* val);  // 1402d3bc0: BSTArray_Push
 extern "C" void BSTArrayBase_RemoveRange_f65f0(BSTEventSource* container, int dstIdx, unsigned int removeCount);  // 1409f65f0: BSTArrayBase::RemoveRange
 extern "C" void BSTArrayBase_MoveItems(void* self, void* base, int dstIdx, int srcIdx, int count, int elemSize);  // 140ce0980: ArrayBase::MoveElements
 
@@ -52,7 +52,7 @@ extern "C" void sub_1409f7d30(BSTEventSource* self /* src: GUESS (high) */, s64 
                 }
             } else {
             LABEL_9:
-                BSTArray_Push_d3bc0(&self->pendingUnregisters, &itemCopy);
+                BSTArray_push_back_d3bc0(&self->pendingUnregisters, &itemCopy);
             }
         } else {
             unsigned int idx = 0xFFFFFFFFu;  // src: GUESS (medium) - found slot, sentinel = not found

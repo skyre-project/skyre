@@ -8,7 +8,7 @@
 struct BSTEventSource;
 
 extern "C" void BSRecursiveLock_Lock(void* lock, unsigned int spins);  // 1401b4d80
-extern "C" unsigned int BSTArray_Append_c8ba0(void* arr, void* val);  // 1414c8ba0
+extern "C" unsigned int BSTArray_push_back_c8ba0(void* arr, void* val);  // 1414c8ba0
 extern "C" void BSTArrayBase_MoveItems(void* self, void* base, int dstIdx, int srcIdx, int count, int elemSize);  // 140ce0980
 extern "C" void BSTArray_RemoveRange_cd270(BSTEventSource* self, int idx, unsigned int flag);  // 1414cd270
 
@@ -54,7 +54,7 @@ extern "C" void sub_1414cdb90(BSTEventSource* self /* src: GUESS (medium) */, lo
                 }
             }
             if (idx == 0xFFFFFFFF)
-                BSTArray_Append_c8ba0(arr, &entryCopy);
+                BSTArray_push_back_c8ba0(arr, &entryCopy);
         } else {
             unsigned cnt = self->sinks.size;  // src: GUESS (medium) element count of the base array
             unsigned idx = 0xFFFFFFFF;  // src: GUESS (high) 0xFFFFFFFF is the not-found sentinel

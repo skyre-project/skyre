@@ -10,7 +10,7 @@ struct Opaque_14027f4c0_self;
 
 extern "C" void* BSAutoLock_BSSpinLock_ctor(void* guard, void* lock);  // 140199fa0
 extern "C" void BSTArrayBase_MoveItems(void* self, void* base, int dstIdx, int srcIdx, int count, int elemSize);  // 140ce0980
-extern "C" void BSTArray_Push_808e0(void* self, void* p);  // 1402808e0
+extern "C" void BSTArray_push_back_808e0(void* self, void* p);  // 1402808e0
 
 namespace {
 struct LockRel {
@@ -88,7 +88,7 @@ extern "C" void sub_140280cc0(BSTEventSource* list /* src: GUESS (low) */, Opaqu
         self = (char*)list;
     }
 L17:
-    BSTArray_Push_808e0(self, &itemCopy);
+    BSTArray_push_back_808e0(self, &itemCopy);
 L18:
     foundIdx30 = 0xFFFFFFFF;
     count30 = list->pendingUnregisters.size;

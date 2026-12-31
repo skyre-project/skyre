@@ -9,7 +9,7 @@
 // Opaque_14076b6d0_evt: an object the code only passes on; src: SHAPE (class not known)
 struct Opaque_14076b6d0_evt;
 extern "C" void** BSAutoLock_BSSpinLock_ctor(void** guard, volatile unsigned long* lock);  // 140199fa0
-extern "C" unsigned BSTArray_PushBack_696a0(char* owner /* src: GUESS (medium) */, void** item /* src: GUESS (medium) */);  // 1407696a0
+extern "C" unsigned BSTArray_push_back_696a0(char* owner /* src: GUESS (medium) */, void** item /* src: GUESS (medium) */);  // 1407696a0
 extern "C" void BSTArrayBase_MoveItems(void* self, char* base, int dstIdx, int srcIdx, int count, int elemSize);  // 140ce0980
 namespace {
 // Holds the re-entrant lock at base+0x48 for the duration of the dispatch.
@@ -95,7 +95,7 @@ unsigned int BSTEventSource::Dispatch(void* evt__p) {
                 do {
                     unsigned cnt = base->sinks.size;  // src: GUESS (medium)
                     if (!cnt || findIdx((void***)base, cnt, *p) == 0xFFFFFFFFu)
-                        BSTArray_PushBack_696a0((char*)base, p);
+                        BSTArray_push_back_696a0((char*)base, p);
                     ++p;
                 } while (p != end);
             }

@@ -145,7 +145,7 @@ extern "C" void UI_element_dtor(void*);  // 1415e7980
 extern "C" void BSTArrayHeapAllocator_ctor(void*);  // 140ce0cb0
 extern "C" void BSTArrayBase_ctor(void*);  // 140ce0970
 extern "C" void BSTArrayHeapAllocator_dtor(void*);  // 140ce0f30
-extern "C" void sub_140137220(void*);
+extern "C" void BSTArray_dtor_37220(void*);  // 140137220
 extern "C" void LoadOrderBox_Initialize(void*);  // 1416021f0
 extern "C" char vtbl_141b5a720[];
 namespace {
@@ -190,7 +190,7 @@ struct S2 {
 struct Cnt {
     S1 a;
     S2 b;
-    ~Cnt() { sub_140137220(this); }
+    ~Cnt() { BSTArray_dtor_37220(this); }
 };
 struct Box : Base {
     Fields f;

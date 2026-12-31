@@ -10,7 +10,7 @@
 struct Opaque_14073af80_eventSink;
 
 extern "C" void* BSAutoLock_BSSpinLock_ctor(void* guard, void* lock);  // 140199fa0
-extern "C" void BSTArray_PushBack_3b220(void* self, void** value);  // 14073b220
+extern "C" void BSTArray_push_back_3b220(void* self, void** value);  // 14073b220
 extern "C" void BSTArrayBase_MoveItems(void* self, void* base, int dstIdx, int srcIdx, int count, int elemSize);  // 140ce0980
 
 namespace {
@@ -94,7 +94,7 @@ extern "C" void sub_14073b9e0(BSTEventSource* self /* src: GUESS (medium) */, Op
         arr = self;
     }
 L17:
-    BSTArray_PushBack_3b220(arr, (void**)&itemSlot);
+    BSTArray_push_back_3b220(arr, (void**)&itemSlot);
 L18:
     // Second stage: remove the item from the pointer array at +0x30 (count at +0x40).
     foundIdx3 = 0xFFFFFFFF;

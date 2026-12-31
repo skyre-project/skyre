@@ -20,7 +20,7 @@ static_assert(sizeof(Struct_1406dbd10_self_2) == 0x50, "Struct_1406dbd10_self_2 
 }
 
 extern "C" void* BSAutoLock_BSSpinLock_ctor(void*, void*);  // 140199fa0
-extern "C" void BSTArray_Push_dad00(void*, void*);  // 1406dad00
+extern "C" void BSTArray_push_back_dad00(void*, void*);  // 1406dad00
 extern "C" void BSTArrayBase_RemoveRange_dbb20(void*, unsigned, unsigned);  // 1406dbb20
 extern "C" void BSTArrayBase_MoveItems(void*, void*, int, int, int, int);  // 140ce0980
 namespace {
@@ -74,7 +74,7 @@ extern "C" void sub_1406dbd10(BSTEventSource* self, Actor* p /* src: GUESS (medi
     LockGuard g((char*)((Struct_1406dbd10_self_2*)self)->lock);  // src: GUESS (medium) (scope guard for the lock)
     if (self->notifying) {
         Arr* q = (Arr*)((Struct_1406dbd10_self_2*)self)->pendingRemove;  // src: GUESS (medium) (pending-remove list)
-        if (Find(q, p) == 0xFFFFFFFFu) BSTArray_Push_dad00(q, &p);
+        if (Find(q, p) == 0xFFFFFFFFu) BSTArray_push_back_dad00(q, &p);
     } else {
         unsigned idx = Find((Arr*)self, p);  // src: GUESS (high) (index in active list)
         if (idx != 0xFFFFFFFFu) BSTArrayBase_RemoveRange_dbb20(self, idx, 1);

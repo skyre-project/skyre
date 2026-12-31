@@ -14,7 +14,7 @@ static_assert(sizeof(Struct_1406638b0_lockGuard) == 0x8, "Struct_1406638b0_lockG
 }
 
 extern "C" void* BSAutoLock_BSSpinLock_ctor(void* guard /* src: GUESS (medium) */, void* lock /* src: GUESS (medium) */);  // 140199fa0
-extern "C" long long BSTArray_PushBack_62220(void* list /* src: GUESS (low) */, void* key /* src: GUESS (low) */);  // 140662220
+extern "C" long long BSTArray_push_back_62220(void* list /* src: GUESS (low) */, void* key /* src: GUESS (low) */);  // 140662220
 extern "C" void BSTArrayBase_MoveItems(void* self /* src: GUESS (low) */, void* base /* src: GUESS (low) */, int dstIdx /* src: GUESS (low) */, int srcIdx /* src: GUESS (low) */, int count /* src: GUESS (low) */, int elemSize /* src: GUESS (low) */);  // 140ce0980
 
 extern "C" void sub_1406638b0(BSTEventSource* self /* src: GUESS (medium) */, s64 entry /* src: GUESS (medium) */) {
@@ -72,7 +72,7 @@ extern "C" void sub_1406638b0(BSTEventSource* self /* src: GUESS (medium) */, s6
         searchBase = (char*)self;
     }
 LABEL_17:
-    BSTArray_PushBack_62220(searchBase, &key);
+    BSTArray_push_back_62220(searchBase, &key);
 LABEL_18:
     idxC = 0xFFFFFFFF;
     countC = self->pendingUnregisters.size;

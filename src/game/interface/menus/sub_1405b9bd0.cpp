@@ -8,7 +8,7 @@
 
 extern "C" void* BSAutoLock_BSSpinLock_ctor(void* guard, void* lock);  // 140199fa0
 extern "C" void BSTArrayBase_MoveItems(void* self, void* base, int dstIdx, int srcIdx, int count, int elemSize);  // 140ce0980
-extern "C" long long BSTArray_Push_b9430(void* self, void* p);  // 1405b9430
+extern "C" long long BSTArray_push_back_b9430(void* self, void* p);  // 1405b9430
 extern "C" void BSTArrayBase_RemoveRange_b99e0(void* self, int idx, unsigned int count);  // 1405b99e0
 
 namespace {
@@ -73,7 +73,7 @@ extern "C" void sub_1405b9bd0(Struct_1405b9bd0_self* self /* src: GUESS (medium)
     if (self->notifying) {
         PtrArr* arrC = &self->pendingRemoves;  // src: GUESS (medium)
         if (arrC->size == 0 || FindIdx(arrC, item) == 0xFFFFFFFF)
-            BSTArray_Push_b9430(arrC, &itemCopy);
+            BSTArray_push_back_b9430(arrC, &itemCopy);
     } else {
         PtrArr* arrA = &self->entries;  // src: GUESS (medium)
         if (arrA->size) {

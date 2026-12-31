@@ -8,7 +8,7 @@
 #include <intrin.h>
 
 extern "C" void* BSAutoLock_BSSpinLock_ctor(void*, void*);  // 140199fa0
-extern "C" void BSTArray_Push_1d340(void*, void*);  // 14071d340
+extern "C" void BSTArray_push_back_1d340(void*, void*);  // 14071d340
 extern "C" void BSTArrayBase_MoveItems(void*, void*, int, int, int, int);  // 140ce0980
 
 __declspec(dllimport) unsigned long __stdcall GetCurrentThreadId(void);
@@ -64,7 +64,7 @@ extern "C" void sub_14071e7c0(BSTEventSource* set /* src: GUESS (medium) */, lon
             long long* pendingAddEnd = pendingAdd + pendingAddCount;  // src: GUESS (medium)
             for (; pendingAdd != pendingAddEnd; ++pendingAdd) {
                 if (findIdx((long long)set->sinks.data, set->sinks.size, *pendingAdd) == 0xFFFFFFFFu)
-                    BSTArray_Push_1d340(set, pendingAdd);
+                    BSTArray_push_back_1d340(set, pendingAdd);
             }
         }
         if (set->pendingRegisters.data)

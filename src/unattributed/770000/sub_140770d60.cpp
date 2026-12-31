@@ -10,7 +10,7 @@
 struct Opaque_140770d60_item;
 
 extern "C" void* BSAutoLock_BSSpinLock_ctor(void* guard, void* lock);  // 140199fa0: BSAutoLock<BSSpinLock>::BSAutoLock
-extern "C" unsigned int BSTArray_Push_69cc0(void* array, void* value);  // 140769cc0
+extern "C" unsigned int BSTArray_push_back_69cc0(void* array, void* value);  // 140769cc0
 extern "C" void BSTArrayBase_MoveItems(void* self, void* base, int dstIdx, int srcIdx, int count, int elemSize);  // 140ce0980
 
 namespace {
@@ -91,7 +91,7 @@ extern "C" void sub_140770d60(BSTEventSource* self /* src: GUESS (medium) */, Op
         slotBase = self;
     }
 L17:
-    BSTArray_Push_69cc0(slotBase, &itemCopy);
+    BSTArray_push_back_69cc0(slotBase, &itemCopy);
 L18:
     foundIdx2 = 0xFFFFFFFF;
     count2 = self->pendingUnregisters.size;

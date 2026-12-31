@@ -5,7 +5,7 @@
 #include <intrin.h>
 
 extern "C" void BSRecursiveLock_Lock(void* lock, unsigned int spins);  // 1401b4d80: BSRecursiveLock::Lock
-extern "C" void BSTArray_Push_1d340(void* self, void* v);  // 14071d340: BSTArray::Push
+extern "C" void BSTArray_push_back_1d340(void* self, void* v);  // 14071d340: BSTArray::Push
 extern "C" void BSTArrayBase_RemoveRange_f6d70(BSTEventSource* self, int idx, unsigned flag);  // 1409f6d70: BSTArrayBase::RemoveRange
 extern "C" void BSTArrayBase_MoveItems(void* self, void* base, int dstIdx, int srcIdx, int count, int elemSize);  // 140ce0980: ArrayBase::MoveElements
 
@@ -53,7 +53,7 @@ extern "C" void sub_1409f9b30(BSTEventSource* self /* src: GUESS (high) */, unsi
             } else {
             LABEL_9:
                 // not found in list +0x30: push target onto it
-                BSTArray_Push_1d340(&self->pendingUnregisters, &targetSlot);
+                BSTArray_push_back_1d340(&self->pendingUnregisters, &targetSlot);
             }
         } else {
             int foundIdx10 = -1;  // src: GUESS (medium) index found in list at +0x10

@@ -58,7 +58,7 @@ extern "C" void sub_140ed3110(Struct_140ed3110_self* self, unsigned long long ob
         active = (PArr*)self;
     }
 add:
-    BSTArray_void_Push_d0e30(active, &copy);
+    BSTArray_push_back_d0e30(active, &copy);
 have:
     PArr* pending = (PArr*)&self->pendingRemoves;  // src: GUESS (medium) (pending array at +0x30)
     found = PArrFind(pending, obj);

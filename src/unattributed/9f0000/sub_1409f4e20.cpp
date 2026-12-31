@@ -9,7 +9,7 @@
 #include <intrin.h>
 
 extern "C" void BSRecursiveLock_Lock(void* lock /* src: GUESS (medium) */, unsigned int spins /* src: GUESS (low) */);  // 1401b4d80: BSRecursiveLock::Lock
-extern "C" void BSTArray_Push_aa5a0(void* arr /* src: GUESS (medium) */, void* val /* src: GUESS (medium) */);  // 1403aa5a0: BSTArray::Push
+extern "C" void BSTArray_push_back_aa5a0(void* arr /* src: GUESS (medium) */, void* val /* src: GUESS (medium) */);  // 1403aa5a0: BSTArray::Push
 extern "C" void BSTArrayBase_MoveItems(void* self /* src: GUESS (medium) */, void* base /* src: GUESS (medium) */, int dstIdx /* src: GUESS (medium) */, int srcIdx /* src: GUESS (medium) */, int count /* src: GUESS (medium) */, int elemSize /* src: GUESS (medium) */);  // 140ce0980: ArrayBase::MoveElements
 extern "C" __declspec(dllimport) unsigned long GetCurrentThreadId(void);
 
@@ -58,11 +58,11 @@ extern "C" void sub_1409f4e20(BSTEventSource* self /* src: GUESS (medium) */, BS
     if (self->notifying) {
         void* arr = &self->pendingRegisters;  // src: GUESS (medium) active array when flag at +0x50 is set
         if (FindPtr(arr, self->pendingRegisters.size, (long long)ptr) == 0xFFFFFFFFu)
-            BSTArray_Push_aa5a0(arr, &ptr);
+            BSTArray_push_back_aa5a0(arr, &ptr);
     } else {
         void* arr = self;  // src: GUESS (medium) active array when flag at +0x50 is clear
         if (FindPtr(arr, self->sinks.size, (long long)ptr) == 0xFFFFFFFFu)
-            BSTArray_Push_aa5a0(arr, &ptr);
+            BSTArray_push_back_aa5a0(arr, &ptr);
     }
 
     unsigned pendingCount = self->pendingUnregisters.size;  // src: GUESS (medium) pending array element count

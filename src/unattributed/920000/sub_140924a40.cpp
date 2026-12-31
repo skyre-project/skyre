@@ -12,7 +12,7 @@ struct Opaque_140915fe0_itemCrafted;
 struct Opaque_140924a40_guard;
 
 extern "C" void* BSAutoLock_BSSpinLock_ctor(void* guard, void* lock);  // 140199fa0
-extern "C" unsigned int BSTArray_PushBack_QWord(void* self, void* item);  // 14091e6e0
+extern "C" unsigned int BSTArray_push_back_1e6e0(void* self, void* item);  // 14091e6e0
 extern "C" void BSTArrayBase_MoveItems(void* self, void* base, int dstIdx, int srcIdx, int count, int elemSize);  // 140ce0980
 
 namespace {
@@ -87,7 +87,7 @@ extern "C" void sub_140924a40(BSTEventSource* obj /* src: GUESS (high) */, Opaqu
         listBase = (char*)self;
     }
 L17:
-    BSTArray_PushBack_QWord(listBase, &sinkItem);
+    BSTArray_push_back_1e6e0(listBase, &sinkItem);
 L18:
     removeIdx = 0xFFFFFFFF;
     removeCount = self->pendingUnregisters.size;

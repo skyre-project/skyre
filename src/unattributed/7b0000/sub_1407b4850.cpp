@@ -6,7 +6,7 @@
 
 extern "C" void** BSAutoLock_BSSpinLock_ctor(void** guard, volatile unsigned long* lock);  // 140199fa0: BSAutoLock<BSSpinLock>::BSAutoLock
 extern "C" void BSTArrayBase_MoveItems(void* self, char* base, int dstIdx, int srcIdx, int count, int elemSize);  // 140ce0980
-extern "C" void BSTArrayBase_PushItem(void* self, void** out);  // 1407b1e40
+extern "C" void BSTArray_push_back_b1e40(void* self, void** out);  // 1407b1e40
 
 namespace {
 struct LockRelease {
@@ -77,7 +77,7 @@ extern "C" void sub_1407b4850(BSTEventSource* self /* src: GUESS (medium) */, vo
         arr = self;
     }
 LABEL_17:
-    BSTArrayBase_PushItem(arr, &holder);  // src: GUESS (low)
+    BSTArray_push_back_b1e40(arr, &holder);  // src: GUESS (low)
 LABEL_18:
     foundIdx3 = 0xFFFFFFFF;
     count3 = self->pendingUnregisters.size;

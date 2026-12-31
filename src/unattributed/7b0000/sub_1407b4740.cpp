@@ -20,7 +20,7 @@ extern "C" void crt_Init_thread_footer(void* guard);  // 1415a7cac
 extern "C" void crt_Init_thread_header(void* guard);  // 1415a7d0c
 
 extern "C" void BSTArrayHeapAllocator_dtor(void* p);  // 140ce0f30
-extern "C" void sub_1407b1470(void* p);
+extern "C" void BSTArray_dtor_b1470(void* p);  // 1407b1470
 namespace {
 struct A {
     char d[16];
@@ -35,7 +35,7 @@ struct Pair {
     A a;
     Bm b;
     Pair() {}
-    ~Pair() { sub_1407b1470(this); }
+    ~Pair() { BSTArray_dtor_b1470(this); }
 };
 }
 

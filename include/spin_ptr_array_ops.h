@@ -5,7 +5,7 @@
 extern "C" void BSAutoLock_BSSpinLock_ctor(void* outLock, void* lockAddr);  // 140199fa0
 extern "C" __declspec(dllimport) unsigned long __stdcall GetCurrentThreadId(void);
 extern "C" void BSTArrayBase_MoveItems(void*, void*, unsigned int, unsigned int, unsigned int, unsigned int);  // 140ce0980
-extern "C" void BSTArray_void_Push_d0e30(void* arr, void* pElem);  // 140ed0e30
+extern "C" void BSTArray_push_back_d0e30(void* arr, void* pElem);  // 140ed0e30
 
 namespace {
 // scoped recursive lock: sub_140199fa0 acquires and yields the lock record {owner tid, depth};

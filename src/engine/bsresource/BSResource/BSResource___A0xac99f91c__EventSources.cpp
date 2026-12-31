@@ -9,7 +9,7 @@ extern "C" void* DAT_14331b538;
 extern "C" char* BSTArrayHeapAllocator_ctor(void*);  // 140ce0cb0
 extern "C" char* BSTArrayBase_ctor(void*);  // 140ce0970
 extern "C" void BSTArrayHeapAllocator_dtor(void*);  // 140ce0f30
-extern "C" void sub_140ed0370(void*);
+extern "C" void BSTArray_dtor_d0370(void*);  // 140ed0370
 extern "C" void BSResource_RecordA_dtor_d02b0(void*);  // 140ed02b0
 extern "C" void BSResourceRecord_dtor(void*);  // 140ed0310
 extern "C" void BSTEventSource_dtor_d05b0(void*);  // 140ed05b0
@@ -52,7 +52,7 @@ struct Base8 {
 struct Reg {
     void* vt;
     Base8 base;
-    Group<sub_140ed0370, BSTEventSource_dtor_d05b0> g1;
+    Group<BSTArray_dtor_d0370, BSTEventSource_dtor_d05b0> g1;
     Group<BSResource_RecordA_dtor_d02b0, BSTEventSource_BSResource_NameFoundEvent_dtor> g2;
     char g3[0x58];
 };
@@ -71,7 +71,7 @@ BSResource___A0xac99f91c__EventSources* BSResource___A0xac99f91c__EventSources::
     g_BSResource_pPolymorphicObject = pb ? (void*)(pb - 8) : 0;
     Reg* r = (Reg*)this;  // src: GUESS (low) (registry view of this)
     r->vt = vtbl_141a44e10;
-    new (&r->g1) Group<sub_140ed0370, BSTEventSource_dtor_d05b0>();
+    new (&r->g1) Group<BSTArray_dtor_d0370, BSTEventSource_dtor_d05b0>();
     new (&r->g2) Group<BSResource_RecordA_dtor_d02b0, BSTEventSource_BSResource_NameFoundEvent_dtor>();
     new (r->g3) Group<BSResourceRecord_dtor, BSTEventSource_dtor_d05b0>();
     return this;

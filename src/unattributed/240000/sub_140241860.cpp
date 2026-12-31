@@ -10,7 +10,7 @@ extern "C" __declspec(dllimport) unsigned long __stdcall GetCurrentThreadId();
 #include <intrin.h>
 
 extern "C" void* BSAutoLock_BSSpinLock_ctor(void*, void*);  // 140199fa0
-extern "C" void BSTArray_Push_40980(void*, void*);  // 140240980
+extern "C" void BSTArray_push_back_40980(void*, void*);  // 140240980
 extern "C" void BSTArrayBase_MoveItems(void*, void*, int, int, int, int);  // 140ce0980
 
 namespace {
@@ -85,7 +85,7 @@ extern "C" void sub_140241860(Hub* hub /* src: GUESS (medium) */, long long msg 
         for (; addIt != addEnd; ++addIt) {
             unsigned listN = hub->listCount;  // src: GUESS (medium)
             if (listN == 0 || findIdx(hub->list, listN, *addIt) == 0xffffffffu)
-                BSTArray_Push_40980(hub, addIt);
+                BSTArray_push_back_40980(hub, addIt);
         }
         if (hub->pendAdd)
             hub->addCount = 0;

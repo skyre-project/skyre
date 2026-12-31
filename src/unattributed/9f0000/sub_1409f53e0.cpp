@@ -22,7 +22,7 @@ static_assert(sizeof(Struct_1409f53e0_self) == 0x58, "Struct_1409f53e0_self layo
 }
 
 extern "C" void BSRecursiveLock_Lock(void* lock, unsigned int spins);  // 1401b4d80
-extern "C" void BSTArray_PushPointer(void* arr, void* key);  // 1403f4690
+extern "C" void BSTArray_push_back_f4690(void* arr, void* key);  // 1403f4690
 extern "C" void BSTArrayBase_MoveItems(void* self, void* base, int dstIdx, int srcIdx, int count, int elemSize);  // 140ce0980
 
 namespace {
@@ -75,11 +75,11 @@ extern "C" void sub_1409f53e0(Struct_1409f53e0_self* self /* src: GUESS (medium)
     if (self->isNotifying) {
         Arr* a = (Arr*)&self->pendingRegisters;  // src: GUESS (medium)
         if (FindIdx(a, key) == 0xFFFFFFFFu)
-            BSTArray_PushPointer(a, &keyCopy);
+            BSTArray_push_back_f4690(a, &keyCopy);
     } else {
         Arr* a = (Arr*)self;  // src: GUESS (medium)
         if (FindIdx(a, key) == 0xFFFFFFFFu)
-            BSTArray_PushPointer(a, &keyCopy);
+            BSTArray_push_back_f4690(a, &keyCopy);
     }
     {
         unsigned count = self->count;  // src: GUESS (medium)

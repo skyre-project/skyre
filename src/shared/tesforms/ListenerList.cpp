@@ -5,7 +5,7 @@
 // Opaque_1403aa810_evt: an object the code only passes on; src: SHAPE (class not known)
 struct Opaque_1403aa810_evt;
 extern "C" void* BSAutoLock_BSSpinLock_ctor(void*, void*);  // 140199fa0
-extern "C" void BSTArray_Push_aa5a0(void*, void*);  // 1403aa5a0
+extern "C" void BSTArray_push_back_aa5a0(void*, void*);  // 1403aa5a0
 extern "C" void BSTArrayBase_MoveItems(void*, void*, int, int, int, int);  // 140ce0980
 // 140ce0980
 __declspec(dllimport) unsigned long __stdcall GetCurrentThreadId(void);
@@ -92,7 +92,7 @@ int ListenerList::Dispatch(void* evt__p) {
             Listener** end = it + n;  // src: GUESS (high)
             for (; it != end; ++it) {
                 if (findIn((void**)self->act, self->actSize, *it) == 0xFFFFFFFF)
-                    BSTArray_Push_aa5a0(self, it);
+                    BSTArray_push_back_aa5a0(self, it);
             }
         }
         if (self->addList)

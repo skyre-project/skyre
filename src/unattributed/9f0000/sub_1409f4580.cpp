@@ -5,7 +5,7 @@
 #include <intrin.h>
 
 extern "C" void BSRecursiveLock_Lock(void* lock /* src: GUESS (medium) */, unsigned int spins /* src: GUESS (low) */);  // 1401b4d80
-extern "C" void BSTArray_Push_8e540(void* self /* src: GUESS (medium) */, void* val /* src: GUESS (medium) */);  // 14028e540
+extern "C" void BSTArray_push_back_8e540(void* self /* src: GUESS (medium) */, void* val /* src: GUESS (medium) */);  // 14028e540
 extern "C" void BSTArrayBase_MoveItems(void* self /* src: GUESS (medium) */, void* base /* src: GUESS (medium) */, int dstIdx /* src: GUESS (low) */, int srcIdx /* src: GUESS (low) */, int count /* src: GUESS (low) */, int elemSize /* src: GUESS (medium) */);  // 140ce0980
 
 namespace {
@@ -82,7 +82,7 @@ extern "C" void sub_1409f4580(BSTEventSource* self /* src: GUESS (high) */, BSTE
         arr = self;
     }
 LABEL_17:
-    BSTArray_Push_8e540(arr, &itemCopy);
+    BSTArray_push_back_8e540(arr, &itemCopy);
 LABEL_18:
     idxC = 0xFFFFFFFFu;
     countC = self->pendingUnregisters.size;

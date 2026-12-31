@@ -7,7 +7,7 @@
 #include <intrin.h>
 
 extern "C" void* BSAutoLock_BSSpinLock_ctor(void* guard, void* lock);  // 140199fa0
-extern "C" unsigned int BSTArray_PushBack_69c50(void* arr, void* value);  // 140769c50
+extern "C" unsigned int BSTArray_push_back_69c50(void* arr, void* value);  // 140769c50
 extern "C" void BSTArrayBase_MoveItems(void* self, void* base, int dstIdx, int srcIdx, int count, int elemSize);  // 140ce0980
 
 namespace {
@@ -90,7 +90,7 @@ extern "C" void sub_140770be0(BSTEventSource* self /* src: GUESS (medium) */, vo
         slotArray = self;
     }
 L17:
-    BSTArray_PushBack_69c50(slotArray, &targetCopy);
+    BSTArray_push_back_69c50(slotArray, &targetCopy);
 L18:
     // Second pass: remove the target from the pointer array at +0x30 (count at +0x40).
     matchIdx2 = 0xFFFFFFFF;

@@ -5,7 +5,7 @@
 #include <intrin.h>
 #include "skd_ints.h"
 
-extern "C" void BSTArray_Push_b4710(void* arr, void* val);  // 1401b4710
+extern "C" void BSTArray_push_back_b4710(void* arr, void* val);  // 1401b4710
 extern "C" void BSRecursiveLock_Lock(void* lock, unsigned int spins);  // 1401b4d80
 extern "C" void BSTArray_RemoveRange_f6c50(BSTEventSource* self, int index, unsigned int removeCount);  // 1409f6c50
 extern "C" void BSTArrayBase_MoveItems(void* self, void* base, int dstIdx, int srcIdx, int count, int elemSize);  // 140ce0980
@@ -66,7 +66,7 @@ extern "C" void sub_1409f96b0(BSTEventSource* self /* src: GUESS (medium) */, lo
             } else {
             LABEL_9:
                 // BSTArray::Push: no match found, append the pointer
-                BSTArray_Push_b4710(&self->pendingUnregisters, &savedPtr);
+                BSTArray_push_back_b4710(&self->pendingUnregisters, &savedPtr);
             }
         } else {
             foundB = 0xFFFFFFFFu;

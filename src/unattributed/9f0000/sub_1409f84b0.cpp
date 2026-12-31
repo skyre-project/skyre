@@ -8,7 +8,7 @@
 #include "skd_ints.h"
 
 extern "C" void BSRecursiveLock_Lock(void* lock, unsigned int spins);  // 1401b4d80: BSRecursiveLock::Lock
-extern "C" void BSTArray_Push_d6940(clib::BSTArray<void>* arr, long long* val);  // 1401d6940: BSTArray::Push
+extern "C" void BSTArray_push_back_d6940(clib::BSTArray<void>* arr, long long* val);  // 1401d6940: BSTArray::Push
 extern "C" void BSTArrayBase_MoveItems(void* self, void* base, int dstIdx, int srcIdx, int count, int elemSize);  // 140ce0980: ArrayBase::MoveElements
 extern "C" void Array_RemoveRange_f67d0(BSTEventSource* self, int idx, unsigned flag);  // 1409f67d0: Array_RemoveRange
 
@@ -54,7 +54,7 @@ extern "C" void sub_1409f84b0(BSTEventSource* self /* src: GUESS (medium) */, lo
                 }
             }
             if (idx == 0xFFFFFFFF)
-                BSTArray_Push_d6940(arr, &entryVal);
+                BSTArray_push_back_d6940(arr, &entryVal);
         } else {
             unsigned cnt = self->sinks.size;  // src: GUESS (medium) (element count)
             unsigned idx = 0xFFFFFFFF;  // src: GUESS (medium) (found index, -1 if absent)

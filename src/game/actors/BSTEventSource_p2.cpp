@@ -4,7 +4,7 @@
 #include "types/BSTEventSource.h"
 #include "tag_ref8_spin_array_move.h"
 struct BSTEventSource;
-extern "C" void BSTArray_PushBack_bcd50(void*, void*);  // 1406bcd50
+extern "C" void BSTArray_push_back_bcd50(void*, void*);  // 1406bcd50
 extern "C" void sub_1406c28e0(BSTEventSource*, int, unsigned int);
 namespace {
 struct Arr {
@@ -25,7 +25,7 @@ static __forceinline unsigned Find(Arr* a, unsigned long long v) {
     return f;
 }
 }
-extern "C" void BSTArray_PushBack_bcdc0(void*, void*);  // 1406bcdc0
+extern "C" void BSTArray_push_back_bcdc0(void*, void*);  // 1406bcdc0
 extern "C" void Buffer_RemoveRange(void*, int, unsigned int);  // 1406c2940
 namespace {
 struct Arr_1406c3be0 {
@@ -58,7 +58,7 @@ void BSTEventSource::UnregisterSink_c3a50(unsigned long long item /* src: GUESS 
     // take the container's recursive lock before touching either array
     BSAutoLock_BSSpinLock_ctor(&g.l, &this->lock);
     if (this->notifying) {
-        if (Find((Arr*)&this->pendingUnregisters, item) == 0xFFFFFFFF) BSTArray_PushBack_bcd50(&this->pendingUnregisters, &key);
+        if (Find((Arr*)&this->pendingUnregisters, item) == 0xFFFFFFFF) BSTArray_push_back_bcd50(&this->pendingUnregisters, &key);
     } else {
         unsigned slot = Find((Arr*)this, item);  // src: GUESS (medium)
         if (slot != 0xFFFFFFFF) sub_1406c28e0(this, slot, 1);
@@ -84,7 +84,7 @@ void BSTEventSource::UnregisterSink_c3be0(unsigned long long item /* src: GUESS 
     BSAutoLock_BSSpinLock_ctor(&g.l, &this->lock);
     // Flag at +0x50 selects which array holds the entry.
     if (this->notifying) {
-        if (Find_1406c3be0((Arr_1406c3be0*)&this->pendingUnregisters, item) == 0xFFFFFFFF) BSTArray_PushBack_bcdc0(&this->pendingUnregisters, &key);
+        if (Find_1406c3be0((Arr_1406c3be0*)&this->pendingUnregisters, item) == 0xFFFFFFFF) BSTArray_push_back_bcdc0(&this->pendingUnregisters, &key);
     } else {
         unsigned f = Find_1406c3be0((Arr_1406c3be0*)this, item);  // src: GUESS (medium) (index in primary array)
         if (f != 0xFFFFFFFF) Buffer_RemoveRange(this, f, 1);

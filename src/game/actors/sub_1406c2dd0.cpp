@@ -6,7 +6,7 @@
 // erased from the list at +0x18 (shift-down via sub_140ce0980, size--).
 #include "spin_lock_raii_guard.h"
 
-extern "C" void BSTArray_PushBackPtr_fe350(void*, void*);  // 1402fe350
+extern "C" void BSTArray_push_back_fe350(void*, void*);  // 1402fe350
 extern "C" void sub_1406c25e0(void*, int, unsigned int);
 extern "C" void BSTArrayBase_MoveItems(void*, void*, int, int, int, int);  // 140ce0980
 
@@ -46,7 +46,7 @@ extern "C" void sub_1406c2dd0(Registry* self, void* x /* src: GUESS (medium) */)
     void* v = x;  // src: GUESS (low)
     AutoLock g(&self->lock);  // src: GUESS (medium)
     if (self->deferred) {
-        if (self->pending.Find(x) == -1) BSTArray_PushBackPtr_fe350(&self->pending, &v);
+        if (self->pending.Find(x) == -1) BSTArray_push_back_fe350(&self->pending, &v);
     } else {
         int i = self->active.Find(x);  // src: GUESS (medium)
         if (i != -1) sub_1406c25e0(self, i, 1);

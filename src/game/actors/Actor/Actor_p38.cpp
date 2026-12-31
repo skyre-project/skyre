@@ -92,7 +92,7 @@ struct Struct_140671ed0_obj {
 };
 static_assert(sizeof(Struct_140671ed0_obj) == 0x130, "Struct_140671ed0_obj layout");
 }
-extern "C" unsigned long long Actor_FadeSkins(Actor* ctx, void* node, float delta);
+extern "C" unsigned long long Actor_FadeSkins(Actor* ctx, void* node, float delta);  // 140671ed0
 extern "C" void TESDataHandler_FindCrimeWitness(long long self, unsigned char idx, long long* cur);  // 1406b83b0
 extern "C" long long DAT_14219ded8;
 struct NiNode;
@@ -530,7 +530,7 @@ struct Struct_1406c17f0_a1 {
 };
 static_assert(sizeof(Struct_1406c17f0_a1) == 0x51, "Struct_1406c17f0_a1 layout");
 }
-extern "C" unsigned long long BSTArray_PushBack_bcab0(void* arr, void* value);  // 1406bcab0
+extern "C" unsigned long long BSTArray_push_back_bcab0(void* arr, void* value);  // 1406bcab0
 extern "C" void BSTArrayBase_MoveItems(void* self, void* base, int dstIdx, int srcIdx, int count, int elemSize);  // 140ce0980
 // 140ce0980
 namespace {
@@ -582,7 +582,7 @@ __forceinline unsigned int Find(Arr* a, unsigned long long* pv) {
 
 __forceinline void AddUnique(Arr* a, unsigned long long* pv) {
     if (Find(a, pv) == 0xFFFFFFFF)
-        BSTArray_PushBack_bcab0(a, pv);
+        BSTArray_push_back_bcab0(a, pv);
 }
 
 }
@@ -604,7 +604,7 @@ struct Struct_1406c1df0_self {
 };
 static_assert(sizeof(Struct_1406c1df0_self) == 0x58, "Struct_1406c1df0_self layout");
 }
-extern "C" void BSTArray_PushBack_bcdc0(void* arr, void* val);  // 1406bcdc0
+extern "C" void BSTArray_push_back_bcdc0(void* arr, void* val);  // 1406bcdc0
 // 140ce0980
 namespace {
 

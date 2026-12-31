@@ -18,7 +18,7 @@ static_assert(sizeof(Struct_1407749c0_self) == 0x51, "Struct_1407749c0_self layo
 
 extern "C" void* BSAutoLock_BSSpinLock_ctor(void* guard, void* lock);  // 140199fa0
 // BSTArray_PushBack (known name, comment only)
-extern "C" unsigned int BSTArray_PushBack_4a730(void* arr /* src: GUESS (medium) */, void* item /* src: GUESS (medium) */);  // 14024a730
+extern "C" unsigned int BSTArray_push_back_4a730(void* arr /* src: GUESS (medium) */, void* item /* src: GUESS (medium) */);  // 14024a730
 // BSTArrayBase::RemoveRange (known name, comment only)
 extern "C" void BSTArrayBase_RemoveRange_728c0(char* arr /* src: GUESS (medium) */, int startIdx /* src: GUESS (medium) */, unsigned int count /* src: GUESS (medium) */);  // 1407728c0
 // ArrayBase::MoveElements (known name, comment only)
@@ -84,7 +84,7 @@ extern "C" void sub_1407749c0(Struct_1407749c0_self* self /* src: GUESS (medium)
     if (self->isNotifying) {
         Arr* queueArr = (Arr*)&self->pendingRemove;  // src: GUESS (low)
         if (FindIndex(queueArr, (unsigned long long*)&key) == 0xFFFFFFFF) {
-            BSTArray_PushBack_4a730(queueArr, &key);
+            BSTArray_push_back_4a730(queueArr, &key);
         }
     } else {
         Arr* primaryArr = (Arr*)self;  // src: GUESS (low)

@@ -10,7 +10,7 @@ struct Opaque_140662fb0_guard;
 
 extern "C" void* BSAutoLock_BSSpinLock_ctor(void* guard, void* lock);  // 140199fa0
 extern "C" void BSTArrayBase_MoveItems(void* self, void* base, int dstIdx, int srcIdx, int count, int elemSize);  // 140ce0980
-extern "C" void BSTArray_PushBack_61ff0(void* self, void** pkey);  // 140661ff0
+extern "C" void BSTArray_push_back_61ff0(void* self, void** pkey);  // 140661ff0
 
 extern "C" void sub_140662fb0(BSTEventSource* self, BGSImpactManager* key) {
     if (!key)
@@ -65,7 +65,7 @@ extern "C" void sub_140662fb0(BSTEventSource* self, BGSImpactManager* key) {
         slots = self;
     }
 LABEL_17:
-    BSTArray_PushBack_61ff0(slots, (void**)&keyCopy);
+    BSTArray_push_back_61ff0(slots, (void**)&keyCopy);
 LABEL_18:
     foundIdxC = 0xFFFFFFFFu;
     countC = self->pendingUnregisters.size;

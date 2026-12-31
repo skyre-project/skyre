@@ -7,7 +7,7 @@
 
 // Opaque_140ed2640_registry: an object the code only passes on; src: SHAPE (class not known)
 struct Opaque_140ed2640_registry;
-extern "C" void BSTArray_PushBack_d0dc0(void* self, void* pval);  // 140ed0dc0
+extern "C" void BSTArray_push_back_d0dc0(void* self, void* pval);  // 140ed0dc0
 
 namespace {
 // first index of v in data[0..n), or -1 (retail's early-exit scan)
@@ -36,7 +36,7 @@ extern "C" int sub_140ed2640(BSTEventSource* self, Opaque_140ed2640_registry* re
             void** p = self->pendingRegisters.items;  // src: GUESS (low)
             void** end = p + n;  // src: GUESS (medium)
             for (; p != end; ++p) {
-                if (FindIdx(self->sinks.items, self->sinks.size, *p) == 0xFFFFFFFFu) BSTArray_PushBack_d0dc0(self, p);
+                if (FindIdx(self->sinks.items, self->sinks.size, *p) == 0xFFFFFFFFu) BSTArray_push_back_d0dc0(self, p);
             }
         }
         if (self->pendingRegisters.data) self->pendingRegisters.size = 0;

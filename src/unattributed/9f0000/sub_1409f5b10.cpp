@@ -8,7 +8,7 @@
 #include <intrin.h>
 
 extern "C" void BSRecursiveLock_Lock(void* lock, unsigned int spin);  // 1401b4d80: recursive lock acquire
-extern "C" void BSTArray_Push_40980(void* list, void* pitem);  // 140240980: append
+extern "C" void BSTArray_push_back_40980(void* list, void* pitem);  // 140240980: append
 extern "C" void BSTArrayBase_MoveItems(void* arr, void* data, int dst, int src, int count, int elemSize);  // 140ce0980
 extern "C" __declspec(dllimport) unsigned long __stdcall GetCurrentThreadId(void);
 
@@ -86,7 +86,7 @@ extern "C" void sub_1409f5b10(BSTEventSource* self /* src: GUESS (high) */, BSTE
         list = self;
     }
 LABEL_17:
-    BSTArray_Push_40980(list, &itemCopy);
+    BSTArray_push_back_40980(list, &itemCopy);
 LABEL_18:
     foundArr = 0xFFFFFFFF;
     arrCount = self->pendingUnregisters.size;

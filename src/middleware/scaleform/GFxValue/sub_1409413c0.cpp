@@ -56,7 +56,7 @@ extern "C" bool sub_140ce0d50(void** arr, unsigned want, unsigned front, unsigne
 extern "C" void operator_delete_sized(void* p, size_t size);  // 1415a743c
 
 extern "C" void BSTArrayBase_dtor_e0ca0(void*);  // 140ce0ca0
-extern "C" void sub_140942660(void*);
+extern "C" void BSTArray_dtor_42660(void*);  // 140942660
 
 extern "C" char* DAT_143230778;
 extern "C" const float DAT_141b5be14;
@@ -79,7 +79,7 @@ struct SizeBase {
 
 struct ArrayObj : AllocBase, SizeBase {
     __forceinline ArrayObj() {}
-    __forceinline ~ArrayObj() { sub_140942660(this); }
+    __forceinline ~ArrayObj() { BSTArray_dtor_42660(this); }
 };
 
 struct FullObj {

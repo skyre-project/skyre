@@ -116,8 +116,8 @@ extern "C" void BSTArray_SetSize_f99b0(void*, int);  // 140ff99b0
 extern "C" char* BSTArrayHeapAllocator_ctor(void*);  // 140ce0cb0
 extern "C" char* BSTArrayBase_ctor(void*);  // 140ce0970
 extern "C" void BSTArrayHeapAllocator_dtor(void*) throw(...);  // 140ce0f30
-extern "C" void sub_140ff98d0(void*);
-extern "C" void sub_140ff9870(void*);
+extern "C" void BSTArray_dtor_f98d0(void*);  // 140ff98d0
+extern "C" void BSTArray_dtor_f9870(void*);  // 140ff9870
 extern "C" void* NiPlane_ctor_f7430(void*);  // 140ef7430
 extern "C" bool BSTArrayHeapAllocator_Allocate(void*, unsigned int, int);  // 140ce0cd0
 extern "C" bool BSTArrayHeapAllocator_Reallocate(void*, unsigned int, unsigned int, unsigned int, unsigned int, unsigned int);  // 140ce0d50
@@ -135,7 +135,7 @@ struct ArrBase {
     __forceinline ArrBase() { BSTArrayBase_ctor(this); }
 };
 struct ArrA : HeapAlloc, ArrBase {
-    __forceinline ~ArrA() { sub_140ff98d0(this); }
+    __forceinline ~ArrA() { BSTArray_dtor_f98d0(this); }
     __forceinline void resize(unsigned n) {
         unsigned cur = size;
         if (n != cur) {
@@ -157,7 +157,7 @@ struct ArrA : HeapAlloc, ArrBase {
     }
 };
 struct ArrB : HeapAlloc, ArrBase {
-    __forceinline ~ArrB() { sub_140ff9870(this); }
+    __forceinline ~ArrB() { BSTArray_dtor_f9870(this); }
     __forceinline void resize(unsigned n) {
         if (n != size && cap < n) {
             char c;

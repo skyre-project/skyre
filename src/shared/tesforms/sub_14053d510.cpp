@@ -18,7 +18,7 @@ static_assert(sizeof(Struct_14053d510_entry) == 0x8, "Struct_14053d510_entry lay
 
 extern "C" void BSRecursiveLock_Lock(void* lock, unsigned int spins);  // 1401b4d80: BSRecursiveLock::Lock
 extern "C" void BSTArrayBase_MoveItems(void* arr, void* data, int idx, int tail, int count, int elem);  // 140ce0980: ArrayBase::MoveElements
-extern "C" void clib_BSTArray_void_Push(void* self, void* item);  // 14053d150: clib::BSTArray<void*>::Push
+extern "C" void BSTArray_push_back_3d150(void* self, void* item);  // 14053d150: clib::BSTArray<void*>::Push
 extern "C" __declspec(dllimport) unsigned long __stdcall GetCurrentThreadId();
 
 namespace {
@@ -84,7 +84,7 @@ extern "C" void sub_14053d510(Obj* self, Opaque_14053d510_ctx* ctx /* src: GUESS
         for (; addIt != addEnd; ++addIt) {
             // append pending adds that are not already in the main list
             if (Find(&self->a, *addIt) == 0xFFFFFFFF)
-                clib_BSTArray_void_Push(self, addIt);
+                BSTArray_push_back_3d150(self, addIt);
         }
         if (self->add.data)
             self->add.size = 0;

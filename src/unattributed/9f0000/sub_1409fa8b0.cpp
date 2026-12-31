@@ -15,7 +15,7 @@ static_assert(sizeof(Struct_1409fa8b0_lock) == 0x8, "Struct_1409fa8b0_lock layou
 }
 
 extern "C" void BSRecursiveLock_Lock(unsigned* lock, unsigned spins);  // 1401b4d80
-extern "C" void BSTArray_Push_ae200(long long* self, long long* val);  // 1403ae200
+extern "C" void BSTArray_push_back_ae200(long long* self, long long* val);  // 1403ae200
 extern "C" void BSTArrayBase_MoveItems(void* self, char* base, int dstIdx, int srcIdx, int count, int elemSize);  // 140ce0980
 extern "C" void TrackedArray_RemoveRange(BSTEventSource* self, unsigned idx, unsigned flag);  // 1409f70d0
 
@@ -36,7 +36,7 @@ extern "C" void sub_1409fa8b0(BSTEventSource* self /* src: GUESS (high) */, long
                 if (i >= cnt) break;
             }
         }
-        if (idx == 0xFFFFFFFF) BSTArray_Push_ae200((long long*)arrayField, &val);
+        if (idx == 0xFFFFFFFF) BSTArray_push_back_ae200((long long*)arrayField, &val);
     } else {
         unsigned idx = 0xFFFFFFFF;  // src: GUESS (medium) found index, sentinel means not found
         unsigned cnt = self->sinks.size;  // src: GUESS (medium) element count

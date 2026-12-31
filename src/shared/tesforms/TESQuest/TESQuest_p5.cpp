@@ -778,7 +778,7 @@ extern "C" void TESQuest_ClearData(char* self);  // 1403ce450
 extern "C" long long sub_1403dd070(void*, void*);
 extern "C" void* sub_1403de100(void* list);
 extern "C" void* sub_1403de180(void* a1arg);
-extern "C" void sub_1403de380(void* self);
+extern "C" void BSTArray_dtor_de380(void* self);  // 1403de380
 extern "C" void sub_1403de570(void* a);
 extern "C" void EmptyFunction_dfa10(void*, void*);  // 1403dfa10
 extern "C" void TESCondition_dtor(void* list);  // 1404a6810
@@ -887,7 +887,7 @@ struct Elem30 {
 struct Elem18 {
     char data[0x18];
     ~Elem18() {
-        sub_1403de380(data);
+        BSTArray_dtor_de380(data);
     }
 };
 

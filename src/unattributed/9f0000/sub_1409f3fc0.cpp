@@ -6,7 +6,7 @@
 #include <windows.h>
 #include <intrin.h>
 
-extern "C" void BSTArray_Push_b4710(void* arr, void* val);  // 1401b4710
+extern "C" void BSTArray_push_back_b4710(void* arr, void* val);  // 1401b4710
 extern "C" void BSRecursiveLock_Lock(void* lock, unsigned int spins);  // 1401b4d80
 extern "C" void BSTArrayBase_MoveItems(void* self, void* base, int dstIdx, int srcIdx, int count, int elemSize);  // 140ce0980
 
@@ -79,7 +79,7 @@ extern "C" void sub_1409f3fc0(BSTEventSource* self /* src: GUESS (medium) */, BS
         arrBase = self;
     }
 LABEL_17:
-    BSTArray_Push_b4710(arrBase, &ptrCopy);  // BSTArray::Push
+    BSTArray_push_back_b4710(arrBase, &ptrCopy);  // BSTArray::Push
 LABEL_18:
     foundIdxC = 0xFFFFFFFFu;
     countC = self->pendingUnregisters.size;

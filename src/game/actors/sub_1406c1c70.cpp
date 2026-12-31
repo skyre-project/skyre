@@ -3,7 +3,7 @@
 // (when a dispatch is in progress, +0x50 set) or straight to the sink list, unless already present; then drop it from the
 // pending-remove list if it was queued there.
 #include "event_source_array_find.h"
-extern "C" void BSTArray_PushBack_bcd50(void*, void*);  // 1406bcd50
+extern "C" void BSTArray_push_back_bcd50(void*, void*);  // 1406bcd50
 extern "C" void sub_1406c1c70(Src* s /* src: GUESS (high) */, unsigned long long sink /* src: GUESS (medium) */) {
     if (!sink) return;
     unsigned long long sinkSlot = sink;  // copy whose address is passed to the append helper  // src: GUESS (low)
@@ -17,7 +17,7 @@ extern "C" void sub_1406c1c70(Src* s /* src: GUESS (high) */, unsigned long long
         tgt = &s->sinks;
         if (FindZ(tgt, sink) != 0xFFFFFFFF) goto after;
     }
-    BSTArray_PushBack_bcd50(tgt, &sinkSlot);
+    BSTArray_push_back_bcd50(tgt, &sinkSlot);
 after:
     unsigned remIdx = FindZ(&s->rems, sink);  // src: GUESS (medium)
     if (remIdx != 0xFFFFFFFF) {

@@ -8,7 +8,7 @@
 
 extern "C" void* BSAutoLock_BSSpinLock_ctor(void* guard, void* lock);  // 140199fa0: BSAutoLock<BSSpinLock>::BSAutoLock
 extern "C" void BSTArrayBase_MoveItems(void* self, void* base, int dstIdx, int srcIdx, int count, int elemSize);  // 140ce0980: ArrayBase::MoveElements
-extern "C" long long BSTArray_Push_b9430(void* self, void* item);  // 1405b9430: BSTArray_Push
+extern "C" long long BSTArray_push_back_b9430(void* self, void* item);  // 1405b9430: BSTArray_Push
 
 namespace {
 struct LockGuard {
@@ -50,7 +50,7 @@ extern "C" void sub_1405b9800(BSTEventSource* owner /* src: GUESS (low) */, BSTE
             }
         }
         if (n == 0 || found == 0xFFFFFFFF)
-            BSTArray_Push_b9430(&owner->pendingRegisters, &itemCopy);  // src: GUESS (low)
+            BSTArray_push_back_b9430(&owner->pendingRegisters, &itemCopy);  // src: GUESS (low)
     } else {
         unsigned int found = 0xFFFFFFFF;  // src: GUESS (medium) index of item, or -1
         unsigned int n = owner->sinks.size;
@@ -64,7 +64,7 @@ extern "C" void sub_1405b9800(BSTEventSource* owner /* src: GUESS (low) */, BSTE
             }
         }
         if (n == 0 || found == 0xFFFFFFFF)
-            BSTArray_Push_b9430(owner, &itemCopy);  // src: GUESS (low)
+            BSTArray_push_back_b9430(owner, &itemCopy);  // src: GUESS (low)
     }
     unsigned int secondIdx = 0xFFFFFFFF;  // src: GUESS (medium) index of item in second array
     unsigned int secondCount = owner->pendingUnregisters.size;  // src: GUESS (medium) element count

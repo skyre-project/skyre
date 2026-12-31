@@ -1,27 +1,6 @@
-// name: BSTArray::Reserve  // src: GUESS (confidence: medium) (builds allocator functor on stack, forwards arr+0x10 and capacity to ReserveSlot with elem size 0x18)
-// Builds a BSTArray heap-allocator functor (vtable + owner) on the stack and forwards to sub_140ce0a20 (array grow, elem size 0x18).
-#include "types/_nested.h"
-#include <stddef.h>
-#include "global_names.h"  // global names
+// name: BSTArray::AddUninitialized  // src: GUESS (confidence: high) (room for one more item at the end, returns its index or -1)
+#include "bst_array.h"
 
-extern "C" char DAT_1417e16e8[];
-
-extern "C" unsigned BSTArrayBase_AddUninitialized(unsigned* size, void* alloc, unsigned cap, unsigned arg);  // 140ce0a20
-
-namespace {
-struct AllocFunctor {
-    void* vt;
-    void* owner;
-};
-}
-
-extern "C" unsigned sub_140fe43e0(clib::BSTArray<void>* arr /* src: GUESS (medium) */) {
-    try {
-        AllocFunctor f;  // src: GUESS (medium) allocator functor passed to the grow call
-        f.vt = BSTArrayAllocatorFunctor_BSTArrayHeapAllocator_vftable;
-        f.owner = arr;
-        return BSTArrayBase_AddUninitialized(&arr->size, &f, arr->capacity, 0x18u);
-    } catch (...) {
-        throw;
-    }
+extern "C" unsigned int sub_140fe43e0(bst_array::HeapArray<bst_array::Item<0x18>>* array) throw(...) {
+    return array->AddUninitialized();
 }

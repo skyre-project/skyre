@@ -34,7 +34,7 @@ static_assert(sizeof(Struct_1406471b0_self) == 0x58, "Struct_1406471b0_self layo
 }
 
 extern "C" void* BSAutoLock_BSSpinLock_ctor(void* guard, void* lock);  // 140199fa0
-extern "C" unsigned BSTArray_PushBack_46dd0(char* arr, unsigned long long* item);  // 140646dd0
+extern "C" unsigned BSTArray_push_back_46dd0(char* arr, unsigned long long* item);  // 140646dd0
 extern "C" void BSTArrayBase_MoveItems(void* self, void* base, int dstIdx, int srcIdx, int count, int elemSize);  // 140ce0980
 extern "C" __declspec(dllimport) unsigned long __stdcall GetCurrentThreadId(void);
 
@@ -76,7 +76,7 @@ extern "C" void sub_1406471b0(Struct_140645c20* self /* src: GUESS (high) */, u6
     LockGuard g((volatile unsigned long*)&self->unk48);  // src: GUESS (medium)
     char* arr = (self->unk50) ? (char*)&(*(unsigned char(*)[24])((Struct_1406471b0_self_2*)self)->pendingRegisters) : (char*)self;  // src: GUESS (medium) selected pointer array
     if (findPtr(arr, item) == 0xFFFFFFFFu)
-        BSTArray_PushBack_46dd0(arr, &item);
+        BSTArray_push_back_46dd0(arr, &item);
 
     unsigned n = self->entryCount;  // src: GUESS (high) element count
     unsigned idx = 0xFFFFFFFFu;  // src: GUESS (medium) index of item in +0x30 array

@@ -27,7 +27,7 @@ struct Struct_1404b8c50_self {
 static_assert(sizeof(Struct_1404b8c50_self) == 0x51, "Struct_1404b8c50_self layout");
 }
 extern "C" void* BSAutoLock_BSSpinLock_ctor(void*, void*);  // 140199fa0
-extern "C" void BSTArray_AddItemGetIndex(void*, void*);  // 1404b8760
+extern "C" void BSTArray_push_back_b8760(void*, void*);  // 1404b8760
 extern "C" void BSTArray_RemoveFast_b8bd0(void*, unsigned, unsigned);  // 1404b8bd0
 extern "C" void BSTArrayBase_MoveItems(void*, void*, int, int, int, int);  // 140ce0980
 namespace {
@@ -81,7 +81,7 @@ extern "C" void sub_1404b8c50(Struct_1404b8c50_self* self, BSTerrainEffect* p /*
     LockGuard g((char*)((Struct_1404b8c50_self_2*)self)->lock);  // src: GUESS (medium) scope guard for recursive lock
     if (self->notifying) {
         Arr* q = (Arr*)((Struct_1404b8c50_self_2*)self)->pendingRemove;  // src: GUESS (medium) pending-remove list
-        if (Find(q, p) == 0xFFFFFFFFu) BSTArray_AddItemGetIndex(q, &p);
+        if (Find(q, p) == 0xFFFFFFFFu) BSTArray_push_back_b8760(q, &p);
     } else {
         unsigned idx = Find((Arr*)self, p);  // src: GUESS (medium) index in active list
         if (idx != 0xFFFFFFFFu) BSTArray_RemoveFast_b8bd0(self, idx, 1);

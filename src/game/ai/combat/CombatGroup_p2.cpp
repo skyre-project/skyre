@@ -210,11 +210,11 @@ extern "C" char* BSTArrayBase_ctor(void*);  // 140ce0970
 extern "C" void BSTArrayHeapAllocator_dtor(void*);  // 140ce0f30
 struct MemoryManager;
 extern "C" unsigned int* BSReadWriteLock_ctor(void*);  // 140ce3230
-extern "C" void sub_140822910(void*);
+extern "C" void BSTArray_dtor_22910(void*);  // 140822910
 extern "C" void CombatGroup_dtor_228b0(void*);  // 1408228b0
 extern "C" void sub_140822980(void*);
 extern "C" void BSTSmartPointer_Release_f8730(void*);  // 1404f8730
-extern "C" void sub_140822850(void*);
+extern "C" void BSTArray_dtor_22850(void*);  // 140822850
 extern "C" void CombatGroup_dtor_227f0(void*);  // 1408227f0
 extern "C" long DAT_14331c620;
 extern "C" char vtbl_1417fffb8[];
@@ -239,9 +239,9 @@ struct Base2 {
         Base2 b2; \
         ~NAME() { DTOR(this); } \
     };
-ARRAY_MEMBER(ArrA, sub_140822910)
+ARRAY_MEMBER(ArrA, BSTArray_dtor_22910)
 ARRAY_MEMBER(ArrB, CombatGroup_dtor_228b0)
-ARRAY_MEMBER(ArrE, sub_140822850)
+ARRAY_MEMBER(ArrE, BSTArray_dtor_22850)
 ARRAY_MEMBER(ArrF, CombatGroup_dtor_227f0)
 
 struct SlotRef {

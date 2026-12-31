@@ -8,7 +8,7 @@
 #include <intrin.h>
 
 extern "C" void* BSAutoLock_BSSpinLock_ctor(void* guardSlot /* src: GUESS (low) */, void* lock /* src: GUESS (low) */);  // 140199fa0: lock guard: acquire lock, store it in *guardSlot
-extern "C" unsigned int BSTArray_PushBack_4a730(void* list /* src: GUESS (low) */, void* pitem /* src: GUESS (low) */);  // 14024a730: append
+extern "C" unsigned int BSTArray_push_back_4a730(void* list /* src: GUESS (low) */, void* pitem /* src: GUESS (low) */);  // 14024a730: append
 extern "C" void BSTArrayBase_MoveItems(void* arr /* src: GUESS (low) */, void* data /* src: GUESS (low) */, int dst /* src: GUESS (low) */, int src /* src: GUESS (low) */, int count /* src: GUESS (low) */, int elemSize /* src: GUESS (low) */);  // 140ce0980
 extern "C" __declspec(dllimport) unsigned long __stdcall GetCurrentThreadId(void);
 
@@ -83,7 +83,7 @@ extern "C" void sub_140770ee0(BSTEventSource* self /* src: GUESS (medium) */, BS
         list = self;
     }
 LABEL_17:
-    BSTArray_PushBack_4a730(list, &itemSlot);
+    BSTArray_push_back_4a730(list, &itemSlot);
 LABEL_18:
     arrIdx = 0xFFFFFFFF;
     arrCount = self->pendingUnregisters.size;

@@ -27,7 +27,7 @@ static_assert(sizeof(Struct_1402fa990_o) == 0x8, "Struct_1402fa990_o layout");
 struct Opaque_1402fa990_ctx;
 
 extern "C" void* BSAutoLock_BSSpinLock_ctor(void*, void*);  // 140199fa0
-extern "C" void BSTArray_Push_f98c0(void*, void*);  // 1402f98c0
+extern "C" void BSTArray_push_back_f98c0(void*, void*);  // 1402f98c0
 extern "C" void BSTArrayBase_MoveItems(void*, void*, int, int, int, int);  // 140ce0980
 extern "C" __declspec(dllimport) unsigned long __stdcall GetCurrentThreadId(void);
 
@@ -86,7 +86,7 @@ extern "C" void sub_1402fa990(Struct_1402fa990_self* self /* src: GUESS (medium)
             void* volatile* it = addq->data;  // src: GUESS (high) iterator over adds
             void* volatile* end = it + n;  // src: GUESS (high) one past last add
             for (; it != end; ++it) {
-                if (Find(list, it) == 0xFFFFFFFFu) BSTArray_Push_f98c0(self, (void*)it);
+                if (Find(list, it) == 0xFFFFFFFFu) BSTArray_push_back_f98c0(self, (void*)it);
             }
         }
         if (addq->data) addq->size = 0;  // clear adds once applied

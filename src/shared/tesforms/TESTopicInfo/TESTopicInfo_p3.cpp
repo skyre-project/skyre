@@ -517,7 +517,7 @@ struct LockGuard_1405ed570 {
 }
 // Opaque_1403f4800_ctx: an object the code only passes on; src: SHAPE (class not known)
 struct Opaque_1403f4800_ctx;
-extern "C" void BSTArray_PushPointer(void* self, void* elem);  // 1403f4690
+extern "C" void BSTArray_push_back_f4690(void* self, void* elem);  // 1403f4690
 extern "C" void BSTArrayBase_MoveItems(void* arr, void* data, int idx, int a, int b, int c);  // 140ce0980
 extern "C" __declspec(dllimport) unsigned long __stdcall GetCurrentThreadId(void);
 namespace {
@@ -1500,7 +1500,7 @@ void TESTopicInfo::StartScene(void* ctx__p) {
             void** end = p + n;  // src: GUESS (medium) - end iterator
             for (; p != end; ++p) {
                 unsigned idx = FindIdx(&self->A, *p);  // src: GUESS (medium) - index in main list
-                if (idx == 0xFFFFFFFFu) BSTArray_PushPointer(self, p);
+                if (idx == 0xFFFFFFFFu) BSTArray_push_back_f4690(self, p);
             }
         }
         if (pend) cntP = 0;

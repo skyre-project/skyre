@@ -27,7 +27,7 @@ struct Opaque_1414ca970_ctx;
 
 extern "C" void BSRecursiveLock_Lock(void* lock, unsigned int spins);  // 1401b4d80
 extern "C" void BSTArrayBase_MoveItems(void* arr, void* data, int idx, int tail, int count, int elem);  // 140ce0980
-extern "C" unsigned int BSTArray_Append_c8ba0(void* self, void* item);  // 1414c8ba0
+extern "C" unsigned int BSTArray_push_back_c8ba0(void* self, void* item);  // 1414c8ba0
 extern "C" __declspec(dllimport) unsigned long __stdcall GetCurrentThreadId();
 
 namespace {
@@ -93,7 +93,7 @@ extern "C" void sub_1414ca970(Obj* self, Opaque_1414ca970_ctx* ctx /* src: GUESS
         void** addEnd = addCur + self->add.size;  // src: GUESS (medium) end of pending-add list
         for (; addCur != addEnd; ++addCur) {
             if (Find(&self->a, *addCur) == 0xFFFFFFFF)
-                BSTArray_Append_c8ba0(self, addCur);
+                BSTArray_push_back_c8ba0(self, addCur);
         }
         if (self->add.data)
             self->add.size = 0;

@@ -8,7 +8,7 @@
 #include "skd_ints.h"
 
 extern "C" void* BSAutoLock_BSSpinLock_ctor(void* guard, void* lock);  // 140199fa0
-extern "C" unsigned BSTArray_Push_e1110(char* arr /* src: GUESS (medium) */, unsigned long long* handle /* src: GUESS (medium) */);  // 1407e1110
+extern "C" unsigned BSTArray_push_back_e1110(char* arr /* src: GUESS (medium) */, unsigned long long* handle /* src: GUESS (medium) */);  // 1407e1110
 extern "C" void BSTArrayBase_MoveItems(void* self, void* base, int dstIdx, int srcIdx, int count, int elemSize);  // 140ce0980
 
 namespace {
@@ -72,11 +72,11 @@ extern "C" void sub_1407e1460(BSTEventSource* self /* src: GUESS (medium) */, u6
     if (self->notifying) {
         Arr* arr = (Arr*)&self->pendingRegisters;  // src: GUESS (medium)
         if (FindInArr(arr, &handle) == 0xFFFFFFFF)
-            BSTArray_Push_e1110((char*)arr, &handle);
+            BSTArray_push_back_e1110((char*)arr, &handle);
     } else {
         Arr* arr = (Arr*)self;  // src: GUESS (medium)
         if (FindInArr(arr, &handle) == 0xFFFFFFFF)
-            BSTArray_Push_e1110((char*)arr, &handle);
+            BSTArray_push_back_e1110((char*)arr, &handle);
     }
 
     Arr* arr2 = (Arr*)&self->pendingUnregisters;  // src: GUESS (medium)

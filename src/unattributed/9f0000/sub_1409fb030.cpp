@@ -8,7 +8,7 @@
 #include "skd_ints.h"
 
 extern "C" void BSRecursiveLock_Lock(void* lock /* src: GUESS (medium) */, unsigned int spins /* src: GUESS (medium) */);  // 1401b4d80
-extern "C" void BSTArray_PushPointer(void* arr /* src: GUESS (medium) */, void* val /* src: GUESS (medium) */);  // 1403f4690
+extern "C" void BSTArray_push_back_f4690(void* arr /* src: GUESS (medium) */, void* val /* src: GUESS (medium) */);  // 1403f4690
 extern "C" void BSTArrayBase_MoveItems(void* self /* src: GUESS (medium) */, void* base /* src: GUESS (medium) */, int dstIdx /* src: GUESS (medium) */, int srcIdx /* src: GUESS (medium) */, int count /* src: GUESS (medium) */, int elemSize /* src: GUESS (medium) */);  // 140ce0980
 extern "C" void BSTArray_RemoveRange_f72b0(BSTEventSource* self /* src: GUESS (medium) */, int idx /* src: GUESS (medium) */, unsigned flag /* src: GUESS (medium) */);  // 1409f72b0
 
@@ -54,7 +54,7 @@ extern "C" void sub_1409fb030(BSTEventSource* self /* src: GUESS (medium) */, s6
                 }
             }
             if (idx == 0xFFFFFFFF)
-                BSTArray_PushPointer(arr, &entryCopy);
+                BSTArray_push_back_f4690(arr, &entryCopy);
         } else {
             unsigned cnt = self->sinks.size;  // src: GUESS (medium) element count
             unsigned idx = 0xFFFFFFFF;  // src: GUESS (high) not-found sentinel

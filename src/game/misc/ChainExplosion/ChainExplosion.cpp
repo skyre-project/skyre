@@ -48,7 +48,7 @@ extern "C" float DAT_1420aaf28;
 extern "C" void Explosion_ReleaseMembers(void*);  // 1407e4090
 extern "C" void sub_14064c650(void*);
 extern "C" void BSTArrayHeapAllocator_dtor(void* self);  // 140ce0f30
-extern "C" void sub_1402855f0(void*);
+extern "C" void BSTArray_dtor_855f0(void*);  // 1402855f0
 namespace {
 
 struct BasePart {
@@ -83,7 +83,7 @@ struct SubPair {
     SubM2 m2;
     __forceinline SubPair() : m1(), m2() {}
     __forceinline ~SubPair() {
-        sub_1402855f0(this);
+        BSTArray_dtor_855f0(this);
     }
 };
 

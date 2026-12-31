@@ -20,7 +20,7 @@ static_assert(sizeof(Struct_1409f1eb0_self) == 0x54, "Struct_1409f1eb0_self layo
 }
 
 extern "C" void BSRecursiveLock_Lock(void* lock, unsigned int spins);  // 1401b4d80: BSRecursiveLock::Lock
-extern "C" void BSTArray_Push_f98c0(long long* self, long long* val);  // 1402f98c0: BSTArray::Push
+extern "C" void BSTArray_push_back_f98c0(long long* self, long long* val);  // 1402f98c0: BSTArray::Push
 extern "C" void BSTArrayBase_MoveItems(void* self, void* base, int dstIdx, int srcIdx, int count, int elemSize);  // 140ce0980: ArrayBase::MoveElements
 
 namespace {
@@ -75,7 +75,7 @@ extern "C" void sub_1409f1eb0(Struct_1409f1eb0_self* self /* src: GUESS (medium)
         a = (Arr*)self;
         if (Find(a, (long long)val) != 0xFFFFFFFF) goto skip;
     }
-    BSTArray_Push_f98c0((long long*)a, (long long*)&val);
+    BSTArray_push_back_f98c0((long long*)a, (long long*)&val);
 skip: {
     Arr* r = (Arr*)&self->pendingUnregisters;  // src: GUESS (medium) array being pruned
     unsigned m = r->size;  // src: GUESS (medium) element count before removal

@@ -30,7 +30,7 @@ static_assert(sizeof(Struct_140ed2880_self) == 0x51, "Struct_140ed2880_self layo
 // Opaque_140ed2880_setArg: an object the code only passes on; src: SHAPE (class not known)
 struct Opaque_140ed2880_setArg;
 extern "C" void* BSAutoLock_BSSpinLock_ctor(void*, void*);  // 140199fa0
-extern "C" unsigned int BSTArray_void_Push_d0e30(void*, void*);  // 140ed0e30
+extern "C" unsigned int BSTArray_push_back_d0e30(void*, void*);  // 140ed0e30
 extern "C" void BSTArrayBase_MoveItems(void*, void*, int, int, int, int);  // 140ce0980
 namespace {
 struct LockGuard {
@@ -90,7 +90,7 @@ extern "C" void sub_140ed2880(Struct_140ed2880_self* self, Opaque_140ed2880_setA
         if (n) {
             void** e = padd->data;  // src: GUESS (medium)
             for (void** end = e + n; e != end; ++e) {  // src: GUESS (medium)
-                if (Find(act, *e) == 0xFFFFFFFFu) BSTArray_void_Push_d0e30(act, e);
+                if (Find(act, *e) == 0xFFFFFFFFu) BSTArray_push_back_d0e30(act, e);
             }
         }
         if (padd->data) padd->size = 0;

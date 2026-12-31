@@ -144,7 +144,7 @@ extern "C" void operator_delete_sized(void* p, unsigned n);  // 1415a743c
 // Opaque_14071f010_item: an object the code only passes on; src: SHAPE (class not known)
 struct Opaque_14071f010_item;
 extern "C" void BSAutoLock_BSSpinLock_ctor(void*, void*);  // 140199fa0
-extern "C" void clib_BSTArray_void_Push(void*, void*);  // 14053d150
+extern "C" void BSTArray_push_back_3d150(void*, void*);  // 14053d150
 extern "C" void BSTArrayBase_MoveItems(void*, void*, unsigned, unsigned, unsigned, unsigned);  // 140ce0980
 namespace {
 struct LockG {
@@ -898,7 +898,7 @@ void HighProcessData::RemoveFromLastSpokenTo(void* item__p) {
     Opaque_14071f010_item* itemCopy /* src: GUESS (medium) */ = item;
     LockG lk((char*)&this->lastSpokenToLock);  // src: GUESS (low)
     Arr* activeArr /* src: GUESS (medium) */ = *(char*)&this->animSequencer.numSequences ? (Arr*)&this->voiceRecoveryTime : (Arr*)this;
-    if (Find(activeArr, item) == 0xFFFFFFFF) clib_BSTArray_void_Push(activeArr, &itemCopy);
+    if (Find(activeArr, item) == 0xFFFFFFFF) BSTArray_push_back_3d150(activeArr, &itemCopy);
     Arr* eraseArr /* src: GUESS (medium) */ = (Arr*)&this->lastSpokenToArray;
     unsigned idx = Find(eraseArr, item);  // src: GUESS (low)
     if (idx != 0xFFFFFFFF) {

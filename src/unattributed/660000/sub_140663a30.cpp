@@ -21,7 +21,7 @@ static_assert(sizeof(Struct_140663a30_list) == 0x51, "Struct_140663a30_list layo
 struct Opaque_140663a30_item;
 
 extern "C" void* BSAutoLock_BSSpinLock_ctor(void* guard, void* lock);  // 140199fa0: BSAutoLock<BSSpinLock>::BSAutoLock
-extern "C" unsigned int BSTArray_PushBack_62290(void* arr /* src: GUESS (low) */, void* value /* src: GUESS (low) */);  // 140662290: BSTArray_PushBack
+extern "C" unsigned int BSTArray_push_back_62290(void* arr /* src: GUESS (low) */, void* value /* src: GUESS (low) */);  // 140662290: BSTArray_PushBack
 extern "C" void BSTArrayBase_MoveItems(void* self, void* base, int dstIdx, int srcIdx, int count, int elemSize);  // 140ce0980: ArrayBase::MoveElements
 
 namespace {
@@ -110,7 +110,7 @@ extern "C" void sub_140663a30(Struct_140663a30_list* list /* src: GUESS (medium)
         s = b;
     }
 LABEL_17:
-    BSTArray_PushBack_62290(s, &key);
+    BSTArray_push_back_62290(s, &key);
 LABEL_18:
     t = (Arr*)&list->pendingUnregisters;
     foundT = 0xFFFFFFFF;

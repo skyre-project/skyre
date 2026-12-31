@@ -10,7 +10,7 @@ struct Opaque_14073e540_arg;
 
 extern "C" void* BSAutoLock_BSSpinLock_ctor(void* guard, void* lock);  // 140199fa0
 extern "C" void BSTArrayBase_MoveItems(void* self, void* base, int dstIdx, int srcIdx, int count, int elemSize);  // 140ce0980
-extern "C" unsigned int BSTArray_PushBackPointer_69710(void* self, void* p);  // 140769710
+extern "C" unsigned int BSTArray_push_back_69710(void* self, void* p);  // 140769710
 
 namespace {
 struct LockRel {
@@ -87,7 +87,7 @@ extern "C" void sub_14076f9e0(BSTEventSource* owner /* src: GUESS (medium) */, O
         self = (char*)owner;
     }
 L17:
-    BSTArray_PushBackPointer_69710(self, &itemArg);
+    BSTArray_push_back_69710(self, &itemArg);
 L18:
     idxInRemove = 0xFFFFFFFF;
     removeCount = owner->pendingUnregisters.size;

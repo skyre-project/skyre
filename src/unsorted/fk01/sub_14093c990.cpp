@@ -4,7 +4,7 @@
 #include <intrin.h>
 
 extern "C" void* BSAutoLock_BSSpinLock_ctor(void* guard, void* lock);  // 140199fa0
-extern "C" unsigned int BSTArrayBase_PushBackPtr(void* array, void* item);  // 14093c300
+extern "C" unsigned int BSTArray_push_back_3c300(void* array, void* item);  // 14093c300
 extern "C" void BSTArrayBase_MoveItems(void* self, void* base, int dstIdx, int srcIdx, int count, int elemSize);  // 140ce0980
 
 namespace {
@@ -62,7 +62,7 @@ struct PtrArray {
     }
 
     __forceinline void PushBack(void* const* val) {
-        BSTArrayBase_PushBackPtr(this, (void*)val);
+        BSTArray_push_back_3c300(this, (void*)val);
     }
 
     __forceinline void RemoveAtFast(unsigned int idx, unsigned int count) {

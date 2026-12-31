@@ -39,7 +39,7 @@ extern "C" void sub_140ed3a50(BSTEventSource* self, Opaque_140ed3a50_entry* entr
     LockGuard g(((char*)&self->lock));  // src: GUESS (medium) scope lock on the registry mutex
     if (self->notifying) {
         Struct_140ed3a50_deferredRemove* deferredRemove = (Struct_140ed3a50_deferredRemove*)&self->pendingUnregisters;  // src: GUESS (medium) deferred-remove list
-        if (FindIdx(*(void***)deferredRemove, deferredRemove->count, entry) == 0xFFFFFFFFu) BSTArray_void_Push_d0ea0(deferredRemove, &entry);
+        if (FindIdx(*(void***)deferredRemove, deferredRemove->count, entry) == 0xFFFFFFFFu) BSTArray_push_back_d0ea0(deferredRemove, &entry);
     } else {
         unsigned idx = FindIdx(self->sinks.items, self->sinks.size, entry);  // src: GUESS (medium) index in live list
         if (idx != 0xFFFFFFFFu) BSTArray_void_Erase_d36d0(self, idx, 1);

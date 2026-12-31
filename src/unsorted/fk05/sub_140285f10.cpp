@@ -4,7 +4,7 @@
 #include <intrin.h>
 
 extern "C" void* BSAutoLock_BSSpinLock_ctor(void* guard, void* lock);  // 140199fa0
-extern "C" unsigned int BSTArray_Push_85980(void* arr, void* value);  // 140285980
+extern "C" unsigned int BSTArray_push_back_85980(void* arr, void* value);  // 140285980
 extern "C" void BSTArrayBase_MoveItems(void* self, void* base, int dstIdx, int srcIdx, int count, int elemSize);  // 140ce0980
 
 namespace {
@@ -63,7 +63,7 @@ struct Arr {
 
     __forceinline void Push(unsigned long long& val) {
         if (Find(val) == 0xFFFFFFFF)
-            BSTArray_Push_85980(this, &val);
+            BSTArray_push_back_85980(this, &val);
     }
 
     __forceinline void EraseSwap(const unsigned long long& val) {

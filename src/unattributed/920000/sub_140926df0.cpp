@@ -7,7 +7,7 @@
 #include <windows.h>
 #include <intrin.h>
 extern "C" void* BSAutoLock_BSSpinLock_ctor(void*, void*);  // 140199fa0
-extern "C" unsigned int BSTArray_PushBack_QWord(void*, void*);  // 14091e6e0
+extern "C" unsigned int BSTArray_push_back_1e6e0(void*, void*);  // 14091e6e0
 extern "C" void ListenerSet_RemoveRange_24ec0(void*, unsigned, unsigned);  // 140924ec0
 extern "C" void BSTArrayBase_MoveItems(void*, void*, int, int, int, int);  // 140ce0980
 namespace {
@@ -61,7 +61,7 @@ extern "C" void sub_140926df0(BSTEventSource* self /* src: GUESS (high) */, void
     LockGuard g(((char*)&self->lock));  // src: GUESS (medium) (recursive lock at +0x48)
     if (self->notifying) {  // "iterating" flag
         Arr* q = (Arr*)&self->pendingUnregisters;  // src: GUESS (medium) (pending-remove list)
-        if (Find(q, listener) == 0xFFFFFFFFu) BSTArray_PushBack_QWord(q, &listener);
+        if (Find(q, listener) == 0xFFFFFFFFu) BSTArray_push_back_1e6e0(q, &listener);
     } else {
         unsigned idx = Find((Arr*)self, listener);  // src: GUESS (medium)
         if (idx != 0xFFFFFFFFu) ListenerSet_RemoveRange_24ec0(self, idx, 1);

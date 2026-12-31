@@ -21,7 +21,7 @@ static_assert(sizeof(Struct_140975e10_self) == 0x51, "Struct_140975e10_self layo
 // Opaque_140974c50_input: an object the code only passes on; src: SHAPE (class not known)
 struct Opaque_140974c50_input;
 extern "C" void* BSAutoLock_BSSpinLock_ctor(void*, void*);  // 140199fa0
-extern "C" unsigned int BSTArray_PushBack_75700(void*, void*);  // 140975700
+extern "C" unsigned int BSTArray_push_back_75700(void*, void*);  // 140975700
 extern "C" void BSTArrayBase_RemoveRange_75db0(void*, int, unsigned int);  // 140975db0
 extern "C" void BSTArrayBase_MoveItems(void*, void*, int, int, int, int);  // 140ce0980
 namespace {
@@ -78,7 +78,7 @@ extern "C" void sub_140975e10(Struct_140975e10_self* self, Opaque_140974c50_inpu
     if (self->notifying) {
         // Iterating: defer the removal through the pending-remove list.
         Arr* pendingRemove = (Arr*)&self->pendingUnregisters;  // src: GUESS (medium)
-        if (Find(pendingRemove, listener) == 0xFFFFFFFFu) BSTArray_PushBack_75700(pendingRemove, &listener);
+        if (Find(pendingRemove, listener) == 0xFFFFFFFFu) BSTArray_push_back_75700(pendingRemove, &listener);
     } else {
         unsigned idx = Find((Arr*)self, listener);  // src: GUESS (medium)
         if (idx != 0xFFFFFFFFu) BSTArrayBase_RemoveRange_75db0(self, idx, 1);

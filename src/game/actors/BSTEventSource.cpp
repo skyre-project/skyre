@@ -19,7 +19,7 @@ struct Struct_140241620_listener {
 };
 static_assert(sizeof(Struct_140241620_listener) == 0x8, "Struct_140241620_listener layout");
 }
-extern "C" void BSTArray_PushBack_40910(void* self, void* entry);  // 140240910
+extern "C" void BSTArray_push_back_40910(void* self, void* entry);  // 140240910
 extern "C" void BSTArrayBase_MoveItems(void* self, char* base, int dstIdx, int srcIdx, int count, int elemSize);  // 140ce0980
 namespace {
 struct LockGuard {
@@ -52,7 +52,7 @@ __forceinline unsigned findIdx(void** data /* src: GUESS (medium) */, unsigned n
     return r;
 }
 }
-extern "C" void BSTArray_Append_eb0a0(void* self, long long* key);  // 1405eb0a0
+extern "C" void BSTArray_push_back_eb0a0(void* self, long long* key);  // 1405eb0a0
 namespace {
 struct Rel {
     void** pp;
@@ -75,17 +75,17 @@ struct Rel {
     }
 };
 }
-extern "C" void BSTArray_Push_bc8f0(void* self, long long* v);  // 1406bc8f0
+extern "C" void BSTArray_push_back_bc8f0(void* self, long long* v);  // 1406bc8f0
 
-extern "C" void BSTArray_Append_bc960(void* self, long long* v);  // 1406bc960
+extern "C" void BSTArray_push_back_bc960(void* self, long long* v);  // 1406bc960
 
-extern "C" void BSTArray_Push_bc9d0(void* self, long long* v);  // 1406bc9d0
+extern "C" void BSTArray_push_back_bc9d0(void* self, long long* v);  // 1406bc9d0
 
-extern "C" void BSTArray_PushBack_bca40(void* self, long long* v);  // 1406bca40
+extern "C" void BSTArray_push_back_bca40(void* self, long long* v);  // 1406bca40
 
-extern "C" void BSTArray_PushBackValue(void* self, long long* v);  // 1406bcb20
+extern "C" void BSTArray_push_back_bcb20(void* self, long long* v);  // 1406bcb20
 
-extern "C" void BSTArray_PushBack_bcb90(void* self, long long* v);  // 1406bcb90
+extern "C" void BSTArray_push_back_bcb90(void* self, long long* v);  // 1406bcb90
 
 namespace {
 // Struct_1406c2f60_lockOwner: a record only this function uses, as far as it is known; src: SHAPE (class not known)
@@ -269,7 +269,7 @@ void BSTEventSource::SendEvent_140241620(Opaque_140241620_arg* arg /* src: GUESS
         void** end = cur + pendingAddCount;  // src: GUESS (high) (end of pending-add list)
         for (; cur != end; ++cur) {
             unsigned listenerCount = this->sinks.size;  // src: GUESS (high) (listener count)
-            if (listenerCount == 0 || findIdx(this->sinks.items, listenerCount, *cur) == ~0u) BSTArray_PushBack_40910(this, cur);
+            if (listenerCount == 0 || findIdx(this->sinks.items, listenerCount, *cur) == ~0u) BSTArray_push_back_40910(this, cur);
         }
         if (this->pendingRegisters.data) this->pendingRegisters.size = 0;
     }
@@ -364,7 +364,7 @@ void BSTEventSource::RemoveFromTrackedArrays(long long item /* src: GUESS (mediu
                 i++;
             } while (i < n);
         }
-        if (idx == -1) ((void (*)(char* arr /* src: GUESS (medium) */, long long* val /* src: GUESS (medium) */))BSTArray_Push_bc8f0)((char*)&this->pendingUnregisters, &item);
+        if (idx == -1) ((void (*)(char* arr /* src: GUESS (medium) */, long long* val /* src: GUESS (medium) */))BSTArray_push_back_bc8f0)((char*)&this->pendingUnregisters, &item);
     } else {
         long long* data = (long long*)this->sinks.data;
         unsigned int n = this->sinks.size;  // src: GUESS (low)
@@ -462,7 +462,7 @@ void BSTEventSource::RegisterSink(long long key /* src: GUESS (medium) */) {
         arr = this;
     }
 L17:
-    BSTArray_Append_eb0a0(arr, &keyCopy);
+    BSTArray_push_back_eb0a0(arr, &keyCopy);
 L18: {
     unsigned found2 = 0xFFFFFFFF;  // src: GUESS (medium) index in second array
     unsigned j = 0;  // src: GUESS (low) loop index
@@ -544,7 +544,7 @@ void BSTEventSource::TransferItemBetweenLists(long long item /* src: GUESS (medi
         addTarget = this;
     }
 L17:
-    BSTArray_Push_bc8f0(addTarget, &itemVal);
+    BSTArray_push_back_bc8f0(addTarget, &itemVal);
 L18:
     removeIdx = 0xFFFFFFFF;
     removeCount = this->pendingUnregisters.size;
@@ -623,7 +623,7 @@ void BSTEventSource::MoveToPrimaryList(long long item /* src: GUESS (medium) */)
         target = this;
     }
 L17:
-    BSTArray_Append_bc960(target, &itemCopy);
+    BSTArray_push_back_bc960(target, &itemCopy);
 L18:
     listFound = 0xFFFFFFFF;
     listCount = this->pendingUnregisters.size;
@@ -704,7 +704,7 @@ void BSTEventSource::AddToPrimaryAndRemoveFromList(long long elem /* src: GUESS 
     }
 L17:
     // element not found in the primary array: append it
-    BSTArray_Push_bc9d0(arrHeader, (long long*)&value);
+    BSTArray_push_back_bc9d0(arrHeader, (long long*)&value);
 L18:
     // remove elem from the a1+0x30 array if present
     idx = 0xFFFFFFFF;
@@ -784,7 +784,7 @@ void BSTEventSource::MoveFromPendingToPrimary(long long item /* src: GUESS (low)
         arr = this;
     }
 L17:
-    BSTArray_PushBack_bca40(arr, &itemCopy);
+    BSTArray_push_back_bca40(arr, &itemCopy);
 L18:
     foundIdxC = 0xFFFFFFFF;
     countC = this->pendingUnregisters.size;
@@ -865,7 +865,7 @@ void BSTEventSource::UpdateActorListMembership(MiscStatIncrementer* item /* src:
     }
 L17:
     // not present yet: append to the chosen array
-    BSTArray_PushBackValue(targetArray, (long long*)&itemCopy);
+    BSTArray_push_back_bcb20(targetArray, (long long*)&itemCopy);
 L18:
     listFound = 0xFFFFFFFF;
     listCount = this->pendingUnregisters.size;
@@ -945,7 +945,7 @@ void BSTEventSource::MoveToActiveList(long long item /* src: GUESS (medium) */) 
         dstArr = this;
     }
 L17:
-    BSTArray_PushBack_bcb90(dstArr, (long long*)&itemCopy);
+    BSTArray_push_back_bcb90(dstArr, (long long*)&itemCopy);
 L18:
     // Remove the item from the this+0x30 array if it is present.
     foundIdx3 = 0xFFFFFFFF;

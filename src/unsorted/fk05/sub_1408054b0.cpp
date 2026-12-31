@@ -35,7 +35,7 @@ static_assert(sizeof(Struct_1408054b0_a1) == 0x51, "Struct_1408054b0_a1 layout")
 }
 
 extern "C" void* BSAutoLock_BSSpinLock_ctor(void* guard, void* lock);  // 140199fa0
-extern "C" unsigned int BSTArray_PushValue8(void* arr, void* value);  // 140804de0
+extern "C" unsigned int BSTArray_push_back_04de0(void* arr, void* value);  // 140804de0
 extern "C" void BSTArrayBase_MoveItems(void* self, void* base, int dstIdx, int srcIdx, int count, int elemSize);  // 140ce0980
 
 namespace {
@@ -103,12 +103,12 @@ extern "C" void sub_1408054b0(Struct_1408054b0_a1_2* owner /* src: GUESS (medium
     if ((((Struct_1408054b0_a1_3*)owner)->isDeferring)) {
         PtrArray* arr = (PtrArray*)owner->pendingItems;
         if (FindInArray(arr, item) == 0xFFFFFFFF) {
-            BSTArray_PushValue8(arr, &item);
+            BSTArray_push_back_04de0(arr, &item);
         }
     } else {
         PtrArray* arr = (PtrArray*)owner;
         if (FindInArray(arr, item) == 0xFFFFFFFF) {
-            BSTArray_PushValue8(arr, &item);
+            BSTArray_push_back_04de0(arr, &item);
         }
     }
 

@@ -24,7 +24,7 @@ struct Struct_140ecc8a0_self {
 static_assert(sizeof(Struct_140ecc8a0_self) == 0x51, "Struct_140ecc8a0_self layout");
 }
 extern "C" void* BSAutoLock_BSSpinLock_ctor(void*, void*);  // 140199fa0
-extern "C" unsigned int BSTArray_Push_ca890(void*, void*);  // 140eca890
+extern "C" unsigned int BSTArray_push_back_ca890(void*, void*);  // 140eca890
 extern "C" void BSTArrayBase_MoveItems(void*, void*, int, int, int, int);  // 140ce0980
 namespace {
 struct LockGuard {
@@ -78,10 +78,10 @@ extern "C" void sub_140ecc8a0(Struct_140ecc8a0_self* self, BSTEventSink* sink /*
     LockGuard guard((char*)((Struct_140ecc8a0_self_2*)self)->lock);  // src: GUESS (medium) (RAII lock over the listener set)
     if (self->notifying) {
         Arr* pendingAdd = (Arr*)((Struct_140ecc8a0_self_2*)self)->pendingAdds;  // src: GUESS (medium) (pending-add list used while iterating)
-        if (Find(pendingAdd, sink) == 0xFFFFFFFFu) BSTArray_Push_ca890(pendingAdd, &sinkValue);
+        if (Find(pendingAdd, sink) == 0xFFFFFFFFu) BSTArray_push_back_ca890(pendingAdd, &sinkValue);
     } else {
         Arr* active = (Arr*)self;  // src: GUESS (medium) (active listener list)
-        if (Find(active, sink) == 0xFFFFFFFFu) BSTArray_Push_ca890(active, &sinkValue);
+        if (Find(active, sink) == 0xFFFFFFFFu) BSTArray_push_back_ca890(active, &sinkValue);
     }
     Arr* pendingRemove = (Arr*)((Struct_140ecc8a0_self_2*)self)->pendingRemoves;  // src: GUESS (medium) (pending-remove list)
     unsigned removeIdx = Find(pendingRemove, sink);  // src: GUESS (medium) (index of sink in pending-remove)

@@ -22,7 +22,7 @@ static_assert(sizeof(Struct_1409f2750_self) == 0x58, "Struct_1409f2750_self layo
 }
 
 extern "C" void BSRecursiveLock_Lock(void* lock, unsigned int spins);  // 1401b4d80: BSRecursiveLock::Lock
-extern "C" void BSTArray_Push_d3bc0(void* arr, void* key);  // 1402d3bc0: BSTArray_Push
+extern "C" void BSTArray_push_back_d3bc0(void* arr, void* key);  // 1402d3bc0: BSTArray_Push
 extern "C" void BSTArrayBase_MoveItems(void* self, void* base, int dstIdx, int srcIdx, int count, int elemSize);  // 140ce0980: ArrayBase::MoveElements
 
 namespace {
@@ -76,11 +76,11 @@ extern "C" void sub_1409f2750(Struct_1409f2750_self* self /* src: GUESS (high) *
     if (self->isNotifying) {
         Arr* arr = (Arr*)&self->pendingRegisters;  // src: GUESS (medium)
         if (FindIdx(arr, entry) == 0xFFFFFFFFu)
-            BSTArray_Push_d3bc0(arr, &entryKey);  // append if not already active
+            BSTArray_push_back_d3bc0(arr, &entryKey);  // append if not already active
     } else {
         Arr* arr = (Arr*)self;  // src: GUESS (medium)
         if (FindIdx(arr, entry) == 0xFFFFFFFFu)
-            BSTArray_Push_d3bc0(arr, &entryKey);  // append if not already active
+            BSTArray_push_back_d3bc0(arr, &entryKey);  // append if not already active
     }
     {
         // second list: find entry, then erase it by shifting the tail down

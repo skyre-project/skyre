@@ -10,7 +10,7 @@
 
 extern "C" void* BSAutoLock_BSSpinLock_ctor(void* guard, void* lock);  // 140199fa0
 extern "C" void BSTArrayBase_MoveItems(void* self, void* base, int dstIdx, int srcIdx, int count, int elemSize);  // 140ce0980
-extern "C" unsigned BSTArray_PushBack_04d80(char* arr, unsigned long long* value);  // 140904d80
+extern "C" unsigned BSTArray_push_back_04d80(char* arr, unsigned long long* value);  // 140904d80
 extern "C" __declspec(dllimport) unsigned long __stdcall GetCurrentThreadId(void);
 
 namespace {
@@ -55,7 +55,7 @@ extern "C" void sub_140905990(BSTEventSource* self /* src: GUESS (medium) */, Mi
             break;
         }
     }
-    if (!found) BSTArray_PushBack_04d80((char*)pendingArr, (unsigned long long*)&itemAddr);
+    if (!found) BSTArray_push_back_04d80((char*)pendingArr, (unsigned long long*)&itemAddr);
 
     unsigned activeCount = self->pendingUnregisters.size;  // src: GUESS (medium)
     unsigned foundIdx = 0xFFFFFFFF;  // src: GUESS (medium)
