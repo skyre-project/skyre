@@ -35,7 +35,7 @@ extern "C" long long sub_140d3f470(long long* tableRef /* src: GUESS (high) */) 
             if (((Struct_140d3f470_base*)((char*)base + i))->nextInChain != -2) {
                 int* p = ((Struct_140d3f470_base*)((char*)base + i))->paragraphFormat;
                 if (p) {
-                    if ((*p)-- == 1) {
+                    if (--*p == 0) {
                         GFxTextParagraphFormat_FreeTabStops((char*)p);
                         GMemory_pGlobalHeap->vtbl->Free(GMemory_pGlobalHeap, p);
                     }

@@ -1,21 +1,14 @@
 // name: bhkRagdollController::Update  // src: GUESS (confidence: low) (per-frame update on self, root transform, scratch lifo buffer, sim helper calls)
 // sub_14106cbc0: updates cloth/sim object state, transforms, and temporary lifo buffer
-#include "types/Struct_14106cbc0.h"
-#include "types/Struct_141075be0.h"
+#include "types/NiAVObject.h"
+#include "types/NiNode.h"
+#include "types/bhkRagdollController.h"
+#include "types/hkaRagdollInstance.h"
+#include "types/hkaSkeleton.h"
 #include <windows.h>
 #include <intrin.h>
 #include <stdint.h>
-#include "types/Struct_14106fbe0.h"
 #include "global_names.h"  // global names
-
-namespace {
-// Struct_14106cbc0_unk50: the part of an object this function uses; src: SHAPE (a view, class not known)
-struct Struct_14106cbc0_unk50 {
-    unsigned char _pad_0[0x40];
-    char* skeleton;  // 40  src: GUESS (low)
-};
-static_assert(sizeof(Struct_14106cbc0_unk50) == 0x48, "Struct_14106cbc0_unk50 layout");
-}
 
 // Opaque_14106cbc0_arg2: an object the code only passes on; src: SHAPE (class not known)
 struct Opaque_14106cbc0_arg2;
@@ -32,7 +25,7 @@ struct Lifo {
 }
 
 extern "C" float* NiTransform_times(void* A, void* out, void* B);  // 1403059a0
-extern "C" void hkaPose_setToReferencePose(Struct_14106fbe0* self);  // 140aa0150
+extern "C" void hkaPose_setToReferencePose(havok::Pose* self);  // 140aa0150
 extern "C" void* hkLifoAllocator_allocateFromNewSlab(void* self, int n0);  // 140aa31a0
 extern "C" void hkLifoAllocator_slowBlockFree(void* self, void* p, int n);  // 140aa3430
 extern "C" void bhkRagdollController_UpdateLook(void* self, const void* worldFromModel, float seconds);  // 14106e000
@@ -95,50 +88,47 @@ struct LocalMat {
 }
 
 // locals: src: GUESS (confidence: medium) (named from their use)
-extern "C" void sub_14106cbc0(Struct_141075be0* self /* src: GUESS (high) */, float dt /* src: GUESS (low) */) {
-    if (self->unk372 && !self->unk391 && !self->unk383 && !self->unk388 && !self->unk378) {
+extern "C" void sub_14106cbc0(bhkRagdollController* self /* src: GUESS (high) */, float dt /* src: GUESS (low) */) {
+    if (self->unk372 && !self->isLooking && !self->isFootIkOn && !self->isGrabbing && !self->isRagdollEnabled) {
         self->unk372 = 0;
         self->unk370 = 0;
     }
     if (bRagdollAnim_RagdollAnim && self->unk370) {
         LocalMat mat;  // src: GUESS (medium)
-        Struct_14106cbc0* root = self->rootNode;  // src: GUESS (low)
-        NiTransform_times((char*)root->unk30 + 0x7C, mat.m, &root->unk48);
+        NiAVObject* root = self->rootNode;  // src: GUESS (high)
+        NiTransform_times(&root->parent->world, mat.m, &root->local);
         mat.extra = kFloat_1_copy10;
         // ComputeHavokCapsuleParams (sub_14107b950) fills the capsule params from the matrix
-        NI2HK(&self->worldTransform[0], (const char*)&mat);
-        if (!self->unk394) {
+        NI2HK(&self->worldFromModel, (const char*)&mat);
+        if (!self->isFullyDynamic) {
             bhkRagdollController_ReadPoseFromNodes(self);
-            if (bFootIK_RagdollAnim && (self->unk383 || self->unk384)) {
-                bhkRagdollController_UpdateFootIk(self, &self->worldTransform[0]);
+            if (bFootIK_RagdollAnim && (self->isFootIkOn || self->isFootIkReset)) {
+                bhkRagdollController_UpdateFootIk(self, &self->worldFromModel);
             }
-            if (bGrabIK_RagdollAnim && self->unk388) {
-                bhkRagdollController_DoGrabIK(self, &self->worldTransform[0]);
+            if (bGrabIK_RagdollAnim && self->isGrabbing) {
+                bhkRagdollController_DoGrabIK(self, &self->worldFromModel);
             }
-            if (bLookIK_RagdollAnim && self->unk391) {
-                bhkRagdollController_UpdateLook(self, &self->worldTransform[0], dt);
-                Struct_14106fbe0* sim = (Struct_14106fbe0*)self->unk60;  // src: GUESS (low)
-                if (sim) {
-                    // hkaAnimationControl::InitializeBuffers
-                    hkaPose_setToReferencePose(sim);
-                }
+            if (bLookIK_RagdollAnim && self->isLooking) {
+                bhkRagdollController_UpdateLook(self, &self->worldFromModel, dt);
+                if (self->bodyPose)
+                    hkaPose_setToReferencePose(self->bodyPose);
             }
         }
         unsigned char hasResult = 0;  // src: GUESS (medium)
-        int count = *(int*)(((Struct_14106cbc0_unk50*)self->ragdollInstance)->skeleton + 0x30);  // src: GUESS (low)
+        int count = self->ragdollInstance->skeleton->bones.size;  // src: GUESS (low)
         LifoBuf buf(count);  // src: GUESS (medium)
         Opaque_14106cbc0_arg2* trackedPose = nullptr;  // src: GUESS (medium)
-        if (bPoseMatching_RagdollAnim && self->unk37B) {
+        if (bPoseMatching_RagdollAnim && self->isPoseMatchingActive) {
             // bhkRagdollController::UpdateTargetTracking
-            bhkRagdollController_UpdateTargetTracking(self, &self->worldTransform[0], buf.ptr, &hasResult);
+            bhkRagdollController_UpdateTargetTracking(self, &self->worldFromModel, buf.ptr, &hasResult);
             if (hasResult) {
                 trackedPose = (Opaque_14106cbc0_arg2*)buf.ptr;
             }
         }
         float f = g_UpdateSimulationTimeStep_float_2;  // src: GUESS (low)
-        if (!bRagdollFeedback_RagdollAnim || !self->unk378 || f <= 0.0f) {
+        if (!bRagdollFeedback_RagdollAnim || !self->isRagdollEnabled || f <= 0.0f) {
             bhkRagdollController_Update(self, (const char*)trackedPose, f);
-            if (!self->unk394) {
+            if (!self->isFullyDynamic) {
                 bhkRagdollController_WritePoseToNodes(self);
             }
         }

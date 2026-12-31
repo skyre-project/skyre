@@ -3,7 +3,7 @@
 #pragma once
 #include <stddef.h>
 
-extern "C" void operator_delete_sized(void* block);  // 1415a743c: operator delete (the size retail passes is ignored by the game's allocator)
+extern "C" void operator_delete_sized(void* block, size_t size);  // 1415a743c: operator delete; the game's allocator ignores the size
 extern "C" __declspec(dllimport) __declspec(noreturn) void __cdecl _invalid_parameter_noinfo_noreturn(void);
 
 namespace msvc {
@@ -12,12 +12,15 @@ namespace msvc {
 // stored just below it. A stored address that is out of range means the heap was overwritten.
 __forceinline void Deallocate(void* block, size_t bytes) {
     if (bytes >= 0x1000) {
-        char* allocated = ((char**)block)[-1];
-        if ((size_t)((char*)block - allocated - 8) > 31)
+        const size_t kExtra = 39;
+        bytes += kExtra;
+        const size_t allocated = ((size_t*)block)[-1];
+        const size_t shift = (size_t)block - allocated;
+        if (shift < sizeof(void*) || shift > kExtra)
             _invalid_parameter_noinfo_noreturn();
-        block = allocated;
+        block = (void*)allocated;
     }
-    operator_delete_sized(block);
+    operator_delete_sized(block, bytes);
 }
 
 // std::basic_string<char>: up to 15 characters live inside the object, longer ones on the heap.

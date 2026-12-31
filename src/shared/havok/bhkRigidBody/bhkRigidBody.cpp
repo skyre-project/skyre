@@ -1,5 +1,6 @@
 // bhkRigidBody: the methods of the class, one per function of the original (docs/code-layout.md).
 // Layout: types/bhkRigidBody.h
+#include "havok_rigid_body_cinfo.h"
 #include "types/hkpShapeContainer.h"
 #include "types/hkError.h"
 #include "types/hkMemoryAllocator.h"
@@ -36,95 +37,6 @@
 #include "types/hkpRigidBody.h"
 #include "types/MemoryManager.h"
 #include "ni_ref_inc_dec.h"
-
-namespace {
-// Struct_copyBlock_d_h: the fields this code uses; src: SHAPE (1 accesses, class not known)
-struct Struct_copyBlock_d_h {
-    unsigned char _pad_0[0x50];
-    unsigned char unk50[0x8];  // 50
-};
-}
-
-namespace {
-// Struct_copyBlock_B_h: the fields this code uses; src: SHAPE (1 accesses, class not known)
-struct Struct_copyBlock_B_h {
-    unsigned char _pad_0[0x50];
-    unsigned char unk50[0x8];  // 50
-};
-}
-
-namespace {
-// Struct_copyBlock_d_el: the fields this code uses; src: SHAPE (1 accesses, class not known)
-struct Struct_copyBlock_d_el {
-    unsigned char unk00[0x10];  // 00
-};
-}
-
-namespace {
-// Struct_copyBlock_B_el: the fields this code uses; src: SHAPE (1 accesses, class not known)
-struct Struct_copyBlock_B_el {
-    unsigned char unk00[0x10];  // 00
-};
-}
-
-namespace {
-// Struct_1402f7c40_freeArray_B: the fields this code uses; src: SHAPE (3 accesses, class not known)
-struct Struct_1402f7c40_freeArray_B {
-    unsigned char _pad_0[0x18];
-    void* unk18;                        // 18
-    int unk20;                          // 20
-    int capacity;                          // 24  src: GUESS (low)
-};
-static_assert(sizeof(Struct_1402f7c40_freeArray_B) == 0x28, "Struct_1402f7c40_freeArray_B layout");
-}
-
-namespace {
-// Struct_1402f7c40_initCommon_B: the fields this code uses; src: SHAPE (8 accesses, class not known)
-struct Struct_1402f7c40_initCommon_B {
-    unsigned int unk00;  // 00
-    unsigned char _pad_4[0x4];
-    long long unk08;                    // 08
-    unsigned char unk10;                // 10
-    unsigned char _pad_11[0x7];
-    long long unk18;                    // 18
-    int unk20;                          // 20
-    unsigned int unk24;                 // 24
-    unsigned char unk28;                // 28
-    unsigned char _pad_29[0x1];
-    unsigned short unk2A;  // 2A
-};
-static_assert(sizeof(Struct_1402f7c40_initCommon_B) == 0x30, "Struct_1402f7c40_initCommon_B layout");
-}
-
-namespace {
-// Struct_1402f7c40_initDefaults_B: the fields this code uses; src: SHAPE (17 accesses, class not known)
-struct Struct_1402f7c40_initDefaults_B {
-    unsigned char _pad_0[0x30];
-    unsigned int unk30;  // 30
-    unsigned char _pad_34[0x4];
-    long long unk38;                    // 38
-    long long unk40;                    // 40
-    unsigned char unk48;                // 48
-    unsigned char _pad_49[0x1];
-    unsigned short unk4A;  // 4A
-    unsigned char _pad_4C[0x4];
-    unsigned char unk50[0x10];          // 50
-    unsigned char unk60[0x10];          // 60
-    unsigned char unk70[0x10];          // 70
-    unsigned char unk80[0x10];          // 80
-    unsigned int unk90;                 // 90
-    unsigned char _pad_94[0xC];
-    unsigned char unkA0[0x4];           // A0
-    unsigned int unkA4;                 // A4
-    unsigned char _pad_A8[0x8];
-    unsigned char unkB0[0x8];           // B0
-    unsigned int unkB8;                 // B8
-    unsigned char _pad_BC[0x4];
-    unsigned char unkC0[0x10];          // C0
-    unsigned char unkD0[0x8];           // D0
-};
-static_assert(sizeof(Struct_1402f7c40_initDefaults_B) == 0xD8, "Struct_1402f7c40_initDefaults_B layout");
-}
 
 namespace {
 // Struct_1402f7c40_ownerFlags_flagsBase: the fields this code uses; src: SHAPE (1 accesses, class not known)
@@ -268,36 +180,6 @@ static_assert(sizeof(Struct_141056a60_refObj) == 0x168, "Struct_141056a60_refObj
 }
 
 namespace {
-// Struct_1410575c0_B: the part of an object this function uses; src: SHAPE (a view, class not known)
-struct Struct_1410575c0_B {
-    unsigned char _pad_0[0x38];
-    long long unk38;                    // 38
-    unsigned char unk40[0x2];           // 40  src: SHAPE (embedded object: address only)
-    unsigned short unk42;               // 42
-    unsigned char _pad_44[0x6];
-    unsigned short unk4A;  // 4A
-    unsigned char _pad_4C[0x84];
-    unsigned int unkD0;                 // D0
-    unsigned int unkD4;                 // D4
-    unsigned int unkD8;                 // D8
-    unsigned int unkDC;                 // DC
-    unsigned int unkE0;                 // E0
-    unsigned int unkE4;                 // E4
-    unsigned char _pad_E8[0x4];
-    unsigned char unkEC[0x4];  // +EC
-    unsigned int unkF0;                 // F0
-    unsigned int unkF4;                 // F4
-    unsigned short unkF8;               // F8
-    unsigned char unkFA;                // FA
-    unsigned char _pad_FB[0x1];
-    unsigned int unkFC;                 // FC
-    unsigned int unk100;                // 100
-    unsigned char _pad_104[0x4];
-};
-static_assert(sizeof(Struct_1410575c0_B) == 0x108, "Struct_1410575c0_B layout");
-}
-
-namespace {
 // Struct_141058280_state: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_141058280_state {
     unsigned char _pad_0[0x68];
@@ -387,68 +269,6 @@ namespace {
 }
 
 namespace {
-// Struct_141058280_target: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
-struct Struct_141058280_target {
-    unsigned char _pad_0[0x40];
-    unsigned long long localFrame;  // 40  src: GUESS (medium)
-    unsigned char _pad_48[0xB4];
-    char unkFC;  // FC
-    unsigned char _pad_FD[0x3];
-};
-static_assert(sizeof(Struct_141058280_target) == 0x100, "Struct_141058280_target layout");
-}
-
-namespace {
-// Struct_1410568d0_record: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
-struct Struct_1410568d0_record {
-    int collisionFilterInfo;  // 00  src: GUESS (medium)
-    unsigned char _pad_4[0xCC];
-    float mass;  // D0  src: GUESS (low)
-    unsigned char _pad_D4[0x8];
-    int unkDC;  // DC
-    unsigned char _pad_E0[0x8];
-    int unkE8;  // E8
-    unsigned char _pad_EC[0x4];
-    float unkF0;  // F0
-    unsigned char _pad_F4[0x8];
-    char motionType;  // FC  src: GUESS (low)
-    unsigned char _pad_FD[0x3];
-};
-static_assert(sizeof(Struct_1410568d0_record) == 0x100, "Struct_1410568d0_record layout");
-}
-
-namespace {
-// Struct_1410575c0_cinfo: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
-struct Struct_1410575c0_cinfo {
-    unsigned int unk00;  // 00
-    unsigned char _pad_4[0x2C];
-    unsigned int unk30;  // 30
-    unsigned char _pad_34[0x4];
-    long long unk38;                    // 38
-    long long unk40;                    // 40
-    unsigned char unk48;                // 48
-    unsigned char _pad_49[0x1];
-    unsigned short unk4A;  // 4A
-    unsigned char _pad_4C[0x84];
-    unsigned int unkD0;                 // D0
-    unsigned int unkD4;                 // D4
-    unsigned int unkD8;                 // D8
-    unsigned char _pad_DC[0x4];
-    unsigned int unkE0;                 // E0
-    unsigned int unkE4;                 // E4
-    unsigned char _pad_E8[0x4];
-    unsigned char unkEC[0x10];          // EC
-    unsigned char unkFC;                // FC
-    unsigned char unkFD;                // FD
-    unsigned char unkFE;                // FE
-    unsigned char unkFF;                // FF
-    unsigned char unk100;               // 100
-    unsigned char _pad_101[0x7];
-};
-static_assert(sizeof(Struct_1410575c0_cinfo) == 0x108, "Struct_1410575c0_cinfo layout");
-}
-
-namespace {
 // Struct_1410583d0_rec: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
 struct Struct_1410583d0_rec {
     unsigned char _pad_0[0x28];
@@ -529,87 +349,133 @@ extern "C" char DAT_141b58020[];
 extern "C" char DAT_14325a898[];
 extern "C" char DAT_1420bce08[];
 extern "C" int BSString_Format_c9390(char* self0, const char* fmt, ...);  // 1401c9390
-extern "C" void sub_14105b160(char* desc, BSStream* reader);
-extern "C" unsigned int bhkRigidBody_ReadCInfo(char* dst, char* reader);  // 14105a9b0
+extern "C" void sub_14105b160(bhkRigidBodyCinfo* cinfo, BSStream* reader);
+extern "C" unsigned int bhkRigidBody_ReadCInfo(havok::OldRigidBodyCinfo* cinfo, char* reader);  // 14105a9b0
 typedef int (*StreamRead)(void* s, void* dst, int n, void* p4, int p5);
 typedef void (*LogFn)(void* self, int a, unsigned id, const char* msg, const char* file, int line);
 namespace {
 
 __forceinline unsigned char convEnum(signed char b) {
-    int e = b;
-    if ((unsigned)e < 5) {
-        if ((unsigned)e >= 3)
-            e = e - 1;
-    } else {
-        e = e - 2;
-    }
+    unsigned e = b;
+    if (e >= 5)
+        e -= 2;
+    else if (e >= 3)
+        --e;
     return e;
 }
 
+// Havok keeps an enumeration in one byte.
+__forceinline int GetEnum(int8_t storage) { return storage; }
+__forceinline void SetEnum(int8_t& storage, int value) { storage = (int8_t)value; }
+
 __forceinline void copy16(char* d, const char* s) { memcpy(d, s, 16); }
 
-// copies B+0x50 .. B+0xcf (8 x 16 bytes)
-__forceinline void copyBlock(char* d, const char* B) {
+// From the position to the middle of the mass: these 0x80 bytes are the same in all versions.
+template <class Read>
+__forceinline void copyMotion(bhkRigidBodyCinfo* cinfo, const Read* read) {
+    char* d = (char*)&cinfo->hk.position;
+    const char* s = (const char*)&read->position;
     for (int i = 0; i < 8; ++i)
-        copy16((char*)ARRAY_ELEMENT(Struct_copyBlock_d_el, ((Struct_copyBlock_d_h*)d)->unk50, i), (char*)ARRAY_ELEMENT(Struct_copyBlock_B_el, ((Struct_copyBlock_B_h*)B)->unk50, i));
+        copy16(d + i * 16, s + i * 16);
 }
 
-__forceinline void initCommon(char* BArg) {
-    Struct_1402f7c40_initCommon_B* B = (Struct_1402f7c40_initCommon_B*)BArg;
-    B->unk00 = 0;
-    B->unk08 = 0;
-    B->unk10 = 1;
-    B->unk18 = 0;
-    B->unk20 = 0;
-    B->unk24 = 0x80000000u;
-    B->unk28 = 1;
-    B->unk2A = 0xffff;
+// In files before version 0x3B.
+struct alignas(16) VeryOldRigidBodyCinfo : hkEntityCinfo {
+    alignas(16) uint32_t collisionFilterInfo;    // 30  // src: HAVOK_SDK (hkpRigidBodyCinfo)
+    hkpShape* shape;                             // 38  // src: HAVOK_SDK (hkpRigidBodyCinfo)
+    union {
+        struct {  // before version 0x23: no localFrame
+            int8_t collisionResponse;            // 40  // src: HAVOK_SDK (hkpRigidBodyCinfo)
+            uint16_t contactPointCallbackDelay;  // 42  // src: HAVOK_SDK (hkpRigidBodyCinfo)
+        } first;
+        struct {
+            hkLocalFrame* localFrame;            // 40  // src: HAVOK_SDK (hkpRigidBodyCinfo)
+            int8_t collisionResponse;            // 48  // src: HAVOK_SDK (hkpRigidBodyCinfo)
+            uint16_t contactPointCallbackDelay;  // 4A  // src: HAVOK_SDK (hkpRigidBodyCinfo)
+        };
+    };
+    clib::hkVector4f position;                   // 50  // src: HAVOK_SDK (hkpRigidBodyCinfo)
+    clib::hkQuaternionf rotation;                // 60  // src: HAVOK_SDK (hkpRigidBodyCinfo)
+    clib::hkVector4f linearVelocity;             // 70  // src: HAVOK_SDK (hkpRigidBodyCinfo)
+    clib::hkVector4f angularVelocity;            // 80  // src: HAVOK_SDK (hkpRigidBodyCinfo)
+    clib::hkMatrix3f inertiaTensor;              // 90  // src: HAVOK_SDK (hkpRigidBodyCinfo)
+    clib::hkVector4f centerOfMass;               // C0  // src: HAVOK_SDK (hkpRigidBodyCinfo)
+    float mass;                                  // D0  // src: HAVOK_SDK (hkpRigidBodyCinfo)
+    float linearDamping;                         // D4  // src: HAVOK_SDK (hkpRigidBodyCinfo)
+    float angularDamping;                        // D8  // src: HAVOK_SDK (hkpRigidBodyCinfo)
+    float friction;                              // DC  // src: HAVOK_SDK (hkpRigidBodyCinfo)
+    float restitution;                           // E0  // src: HAVOK_SDK (hkpRigidBodyCinfo)
+    float maxLinearVelocity;                     // E4  // src: HAVOK_SDK (hkpRigidBodyCinfo)
+    float maxAngularVelocity;                    // E8  // src: HAVOK_SDK (hkpRigidBodyCinfo)
+    float allowedPenetrationDepth;               // EC  // src: HAVOK_SDK (hkpRigidBodyCinfo)
+    int8_t motionType;                           // F0  // src: HAVOK_SDK (hkpRigidBodyCinfo)
+    int8_t deactivatorType;                      // F1  // src: GUESS (confidence: medium) (2: the body may be deactivated)
+    int8_t solverDeactivation;                   // F2  // src: HAVOK_SDK (hkpRigidBodyCinfo)
+    int8_t qualityType;                          // F3  // src: HAVOK_SDK (hkpRigidBodyCinfo)
+};
+static_assert(offsetof(VeryOldRigidBodyCinfo, position) == 0x50 && offsetof(VeryOldRigidBodyCinfo, qualityType) == 0xF3, "VeryOldRigidBodyCinfo layout");
+
+// What the versions from 0x3B on have in common.
+__forceinline void initDefaults(hkpRigidBodyCinfo* cinfo) {
+    const __m128 zero = _mm_setzero_ps();
+    _mm_store_ps(&cinfo->position.x, zero);
+    _mm_store_ps(&cinfo->rotation.x, _mm_setr_ps(0.0f, 0.0f, 0.0f, 1.0f));
+    _mm_store_ps(&cinfo->linearVelocity.x, zero);
+    _mm_store_ps(&cinfo->angularVelocity.x, zero);
+    _mm_store_ps(&cinfo->inertiaTensor.col0.x, zero);
+    _mm_store_ps(&cinfo->inertiaTensor.col1.x, zero);
+    _mm_store_ps(&cinfo->inertiaTensor.col2.x, zero);
+    cinfo->inertiaTensor.col0.x = 1.0f;
+    cinfo->inertiaTensor.col1.y = 1.0f;
+    cinfo->inertiaTensor.col2.z = 1.0f;
+    _mm_store_ps(&cinfo->centerOfMass.x, zero);
+    cinfo->mass = 1.0f;
+    cinfo->linearDamping = 0.0f;
+    cinfo->angularDamping = 0.05f;
+    cinfo->timeFactor = 1.0f;  // before version 0x4D gravityFactor
+}
+__forceinline void initHead(hkpRigidBodyCinfo* cinfo) {
+    cinfo->collisionResponse = 1;
+    cinfo->contactPointCallbackDelay = 0xffff;
+    cinfo->collisionFilterInfo = 0;
+    cinfo->shape = nullptr;
+    cinfo->localFrame = nullptr;
 }
 
-// defaults of the newer layouts (versions >= 0x3b)
-__forceinline void initDefaults(char* BArg) {
-    Struct_1402f7c40_initDefaults_B* B = (Struct_1402f7c40_initDefaults_B*)BArg;
-    memset(B->unk50, 0, 16);
-    copy16((char*)B->unk60, kVec4_0_0_0_1_copy2);
-    memset(B->unk70, 0, 16);
-    memset(B->unk80, 0, 16);
-    memset(&B->unk90, 0, 16);
-    memset(B->unkA0, 0, 16);
-    memset(B->unkB0, 0, 16);
-    B->unk90 = 0x3f800000;
-    B->unkA4 = 0x3f800000;
-    B->unkB8 = 0x3f800000;
-    memset(B->unkC0, 0, 16);
-    copy16((char*)B->unkD0, kVec4_1_0_0p05_1);
-    B->unk48 = 1;
-    B->unk4A = 0xffff;
-    B->unk30 = 0;
-    B->unk38 = 0;
-    B->unk40 = 0;
-}
-
-// frees the array {data B+0x18, size B+0x20, cap B+0x24} through the global heap vtable +0x20
-__forceinline void freeArray(char* BArg) {
-    Struct_1402f7c40_freeArray_B* B = (Struct_1402f7c40_freeArray_B*)BArg;
-    B->unk20 = 0;
-    int cap = B->capacity;
-    if (cap >= 0)
-        ((void (*)(void*, void*, unsigned int))(*(const hkMemoryAllocator_vtbl**)hkContainerHeapAllocator_s_alloc)->bufFree)(hkContainerHeapAllocator_s_alloc, B->unk18, 8 * (unsigned)(cap & 0x3fffffff));
-}
+// A description of one of the versions, as it is in the file.
+template <class Cinfo>
+struct ReadCinfo : Cinfo {
+    __forceinline ReadCinfo() {
+        this->properties.data = nullptr;
+        this->properties.size = 0;
+        this->properties.capacityAndFlags = 0x80000000;
+        this->hkEntityCinfo::collisionFilterInfo = 0;
+        this->hkEntityCinfo::shape = nullptr;
+        this->broadPhaseType = 1;
+        this->hkEntityCinfo::collisionResponse = 1;
+        this->hkEntityCinfo::contactPointCallbackDelay = 0xffff;
+    }
+    __forceinline ~ReadCinfo() {
+        this->properties.size = 0;
+        int cap = this->properties.capacityAndFlags;
+        if (cap >= 0)
+            ((hkMemoryAllocator*)hkContainerHeapAllocator_s_alloc)->bufFree(this->properties.data, (cap & 0x3fffffff) * sizeof(void*));
+    }
+};
 
 __forceinline void readRaw(char* a2, char* B) {
     NiBinaryStream* s = (NiBinaryStream*)((BSStream*)a2)->iStr;
     s->_absoluteCurrentPos += (*(StreamRead*)&s->_readFn)(s, B, 0x100, 0, 0);
 }
 
-__forceinline void warnOld(char* a2, char* BArg) {
-    Struct_1402f7c40_warnOld_B* B = (Struct_1402f7c40_warnOld_B*)BArg;
-    B->message = nullptr;
-    B->unk110 = 0;
-    BSString_Format_c9390((char*)B, "File %s contains an old hkpRigidBody! Converting cinfo at runtime is slow and should be done by the build process.", (char*)&((BSStream*)a2)->inputFilePath);
+__forceinline void warnOld(char* a2) {
+    Struct_1402f7c40_warnOld_B text;
+    text.message = nullptr;
+    text.unk110 = 0;
+    BSString_Format_c9390((char*)&text, "File %s contains an old hkpRigidBody! Converting cinfo at runtime is slow and should be done by the build process.", (char*)&((BSStream*)a2)->inputFilePath);
     const char* msg = str_Empty_19;
-    if (B->message)
-        msg = B->message;
+    if (text.message)
+        msg = text.message;
     char* obj = *(char**)hkSingleton_hkError_s_instance;
     ((void (*)(void*, int, unsigned int, const char*, const char*, int))(*(const hkError_vtbl**)obj)->message)(obj, 0, 0x234F2250u, msg,  // class: GUESS (confidence: low) (read, not recorded)
                                                                                                                "e:\\buildagent\\work\\f683c548f9575350\\scripts\\_workspace\\code\\bshavok\\bhkrigidbody.cpp", 0x316);
@@ -846,16 +712,16 @@ void* bhkRigidBody::LoadBinary_1410568d0(NiStream* stream) {
     int count;  // src: GUESS (medium) record count passed to stream read
     int size;  // src: GUESS (low) byte size passed to stream read
     this->LoadBinary_141083110(stream);
-    Struct_1410568d0_record* record = (Struct_1410568d0_record*)this->CreateCinfo((bool*)&slotFlag);  // src: GUESS (medium)
+    bhkRigidBodyCinfo* record = (bhkRigidBodyCinfo*)this->CreateCinfo((bool*)&slotFlag);  // src: GUESS (medium)
     if (stream->sourceIsLittleEndian != 1)
         bhkRigidBody_EndianSwap((char*)record);
     if (stream->header.version < 0x50u) {
-        record->unkDC = 0x3f800000;
-        record->unkE8 = 0;
+        record->hk.timeFactor = 1.0f;
+        record->hk.rollingFrictionMultiplier = 0.0f;
     }
-    if (kFloat_100 < record->unkF0)
-        *(int*)&record->unkF0 = 0x42c80000;
-    if (record->mass == 0.0f) {
+    if (kFloat_100 < record->hk.maxLinearVelocity)
+        record->hk.maxLinearVelocity = 100.0f;
+    if (record->hk.mass == 0.0f) {
         hkReferencedObject* refObj = this->referencedObject;  // src: GUESS (low)
         hkpMotion* target = 0;  // src: GUESS (low) [retyped target -> hkpMotion: GUESS (confidence: medium), read off the code]
         int skip = 0;  // src: GUESS (low) early-out flag
@@ -871,9 +737,9 @@ void* bhkRigidBody::LoadBinary_1410568d0(NiStream* stream) {
         if (!skip) {
             int formType = record->collisionFilterInfo & 0x7f;  // src: GUESS (medium) low 7 bits of record type word
             if (formType != 2 && formType != 0x1c)
-                record->motionType = 5;
+                record->hk.motionType = 5;
             if (formType == 0xe || formType == 0x1d)
-                record->motionType = 4;
+                record->hk.motionType = 4;
         }
     }
     NiStream_ReadMultipleLinkIDs(stream);
@@ -1027,183 +893,195 @@ void* bhkRigidBody::dtor() {
 // sub_1410575c0  name: bhkRigidBody::LoadCInfo  // src: LE_MAP (?LoadCInfo@bhkRigidBody@@UAEHAAVNiStream@@@Z, matched by unique string "File %s contains an old hkpRigidBody! Converting...")
 // sub_1410575c0: bhkRigidBody -- read the rigid-body cinfo from the stream a2 (version at a2+8, stream object at
 // a2+0x298 whose read fn pointer sits at +0x10) into the cinfo block returned by vfunc +0x178 of `this`.
-// A 0x120-byte stack buffer B holds the raw cinfo (and, afterwards, the BSStaticString for the "old hkpRigidBody"
-// warning). Version ranges: <0x23, <0x25, <0x3b, <0x3d read 0x100 raw bytes and convert (and then log the warning
+// Version ranges: <0x23, <0x25, <0x3b, <0x3d read 0x100 raw bytes and convert (and then log the warning
 // "File %s contains an old hkpRigidBody!..."); <0x4d uses sub_14105a9b0; 0x4d..0x64 uses sub_14105b160;
 // >0x64 forwards to sub_141082b10. Returns vfunc +0x160 of this (the u32 from sub_14105a9b0 for the <0x4d path).
 unsigned int bhkRigidBody::LoadCInfo(NiStream* inStream__p /* src: GUESS (low) */) {
     SKD_FN(1410575c0);
     BSStream* inStream = (BSStream*)inStream__p;
-    alignas(16) char B[0x120];
     unsigned long long outSlot;
     unsigned retVal = ((unsigned (*)(char*))(*(const bhkRigidBody_vtbl**)this)->QCinfoSize)((char*)this);  // src: GUESS (low) value of vfunc +0x160
-    Struct_1410575c0_cinfo* cinfo = (Struct_1410575c0_cinfo*)this->CreateCinfo((bool*)&outSlot);  // src: GUESS (medium) cinfo block from vfunc +0x178
+    bhkRigidBodyCinfo* cinfo = (bhkRigidBodyCinfo*)this->CreateCinfo((bool*)&outSlot);  // src: GUESS (medium) cinfo block from vfunc +0x178
     unsigned version = inStream->header.version;  // src: GUESS (high) version word at stream+8
 
+    bool isOld = true;
     if (version < 0x23) {
-        initCommon(B);
-        readRaw((char*)inStream, B);
-        cinfo->unk40 = 0;
-        cinfo->unk00 = *(unsigned*)B;
-        cinfo->unk30 = *(unsigned*)B;
-        cinfo->unk38 = ((Struct_1410575c0_B*)B)->unk38;
-        cinfo->unk48 = B[0x40];
-        cinfo->unk4A = ((Struct_1410575c0_B*)B)->unk42;
-        copyBlock((char*)cinfo, B);
-        cinfo->unkD0 = ((Struct_1410575c0_B*)B)->unkD0;
-        cinfo->unkD4 = ((Struct_1410575c0_B*)B)->unkD4;
-        cinfo->unkD8 = ((Struct_1410575c0_B*)B)->unkD8;
-        cinfo->unkE4 = ((Struct_1410575c0_B*)B)->unkDC;
-        copy16((char*)&cinfo->unkEC, (char*)&((Struct_1410575c0_B*)B)->unkE0);
-        cinfo->unkFC = convEnum(B[0xf0]);
-        cinfo->unkFD = (B[0xf1] == 2);
-        cinfo->unkFE = B[0xf2];
-        cinfo->unkFF = B[0xf3];
-        freeArray(B);
-        warnOld((char*)inStream, B);
-        return retVal;  // src: GUESS (low)
-    }
-    if (version < 0x25) {
-        initCommon(B);
-        readRaw((char*)inStream, B);
-        cinfo->unkE0 = 0x3f800000;
-        cinfo->unk40 = *(long long*)((Struct_1410575c0_B*)B)->unk40;
-        cinfo->unk00 = *(unsigned*)B;
-        cinfo->unk30 = *(unsigned*)B;
-        cinfo->unk38 = ((Struct_1410575c0_B*)B)->unk38;
-        cinfo->unk48 = B[0x48];
-        cinfo->unk4A = ((Struct_1410575c0_B*)B)->unk4A;
-        copyBlock((char*)cinfo, B);
-        cinfo->unkD0 = ((Struct_1410575c0_B*)B)->unkD0;
-        cinfo->unkD4 = ((Struct_1410575c0_B*)B)->unkD4;
-        cinfo->unkD8 = ((Struct_1410575c0_B*)B)->unkD8;
-        cinfo->unkE4 = ((Struct_1410575c0_B*)B)->unkDC;
-        copy16((char*)&cinfo->unkEC, (char*)&((Struct_1410575c0_B*)B)->unkE0);
-        cinfo->unkFC = convEnum(B[0xf0]);
-        cinfo->unkFD = (B[0xf1] == 2);
-        cinfo->unkFE = B[0xf2];
-        cinfo->unkFF = B[0xf3];
-        freeArray(B);
-        warnOld((char*)inStream, B);
-        return retVal;  // src: GUESS (low)
-    }
-    if (version < 0x3b) {
-        initCommon(B);
-        readRaw((char*)inStream, B);
-        cinfo->unk00 = *(unsigned*)B;
-        cinfo->unk30 = *(unsigned*)B;
-        cinfo->unk38 = ((Struct_1410575c0_B*)B)->unk38;
-        cinfo->unk40 = *(long long*)((Struct_1410575c0_B*)B)->unk40;
-        cinfo->unk48 = B[0x48];
-        cinfo->unk4A = ((Struct_1410575c0_B*)B)->unk4A;
-        copyBlock((char*)cinfo, B);
-        cinfo->unkD0 = ((Struct_1410575c0_B*)B)->unkD0;
-        cinfo->unkD4 = ((Struct_1410575c0_B*)B)->unkD4;
-        cinfo->unkD8 = ((Struct_1410575c0_B*)B)->unkD8;
-        cinfo->unkE0 = ((Struct_1410575c0_B*)B)->unkDC;
-        cinfo->unkE4 = ((Struct_1410575c0_B*)B)->unkE0;
-        copy16((char*)&cinfo->unkEC, (char*)&((Struct_1410575c0_B*)B)->unkE4);
-        cinfo->unkFC = convEnum(B[0xf4]);
-        cinfo->unkFD = (B[0xf5] == 2);
-        cinfo->unkFE = B[0xf6];
-        cinfo->unkFF = B[0xf7];
-        freeArray(B);
-        warnOld((char*)inStream, B);
-        return retVal;  // src: GUESS (low)
-    }
-    if (version < 0x3d) {
-        initCommon(B);
-        initDefaults(B);
-        copy16((char*)&((Struct_1410575c0_B*)B)->unkE0, kVec4_0p5_0p4_200_200);
-        ((Struct_1410575c0_B*)B)->unkF0 = *(unsigned*)kFloat_Neg1;
-        ((Struct_1410575c0_B*)B)->unkF4 = 0xff020101u;
-        ((Struct_1410575c0_B*)B)->unkF8 = 0;
-        ((Struct_1410575c0_B*)B)->unkFA = 0;
-        readRaw((char*)inStream, B);
-        cinfo->unk00 = *(unsigned*)B;
-        cinfo->unk30 = *(unsigned*)B;
-        cinfo->unk38 = ((Struct_1410575c0_B*)B)->unk38;
-        cinfo->unk40 = *(long long*)((Struct_1410575c0_B*)B)->unk40;
-        cinfo->unk48 = B[0x48];
-        cinfo->unk4A = ((Struct_1410575c0_B*)B)->unk4A;
-        copyBlock((char*)cinfo, B);
-        cinfo->unkD0 = ((Struct_1410575c0_B*)B)->unkD0;
-        cinfo->unkD4 = ((Struct_1410575c0_B*)B)->unkD4;
-        cinfo->unkD8 = ((Struct_1410575c0_B*)B)->unkD8;
-        cinfo->unkE0 = ((Struct_1410575c0_B*)B)->unkDC;
-        cinfo->unkE4 = ((Struct_1410575c0_B*)B)->unkE0;
-        copy16((char*)&cinfo->unkEC, (char*)&((Struct_1410575c0_B*)B)->unkE4);
-        cinfo->unkFC = B[0xf4];
-        cinfo->unkFD = B[0xf5];
-        cinfo->unkFE = B[0xf6];
-        cinfo->unkFF = B[0xf7];
-        cinfo->unk100 = B[0xf8];
-        freeArray(B);
-        warnOld((char*)inStream, B);
-        return retVal;  // src: GUESS (low)
-    }
-    if (version < 0x4d) {
-        initCommon(B);
-        initDefaults(B);
-        copy16((char*)&((Struct_1410575c0_B*)B)->unkE0, kVec4_0p5_0p4_200_200);
-        ((Struct_1410575c0_B*)B)->unkF0 = *(unsigned*)kFloat_Neg1;
-        ((Struct_1410575c0_B*)B)->unkF4 = 0xff020101u;
-        *(unsigned*)&((Struct_1410575c0_B*)B)->unkF8 = 0;
-        unsigned ret = bhkRigidBody_ReadCInfo(B, (char*)inStream);  // src: GUESS (medium) result of the <0x4d reader
-        cinfo->unk00 = *(unsigned*)B;
-        cinfo->unk30 = *(unsigned*)B;
-        cinfo->unk38 = ((Struct_1410575c0_B*)B)->unk38;
-        cinfo->unk40 = *(long long*)((Struct_1410575c0_B*)B)->unk40;
-        cinfo->unk48 = B[0x48];
-        cinfo->unk4A = ((Struct_1410575c0_B*)B)->unk4A;
-        copyBlock((char*)cinfo, B);
-        cinfo->unkD0 = ((Struct_1410575c0_B*)B)->unkD0;
-        cinfo->unkD4 = ((Struct_1410575c0_B*)B)->unkD4;
-        cinfo->unkD8 = ((Struct_1410575c0_B*)B)->unkD8;
-        cinfo->unkE0 = ((Struct_1410575c0_B*)B)->unkDC;
-        cinfo->unkE4 = ((Struct_1410575c0_B*)B)->unkE0;
-        copy16((char*)&cinfo->unkEC, (char*)&((Struct_1410575c0_B*)B)->unkE4);
-        cinfo->unkFC = B[0xf4];
-        cinfo->unkFD = B[0xf5];
-        cinfo->unkFE = B[0xf6];
-        cinfo->unkFF = B[0xf7];
-        cinfo->unk100 = B[0xf8];
-        freeArray(B);
+        ReadCinfo<VeryOldRigidBodyCinfo> read;
+        readRaw((char*)inStream, (char*)&read);
+        cinfo->hk.localFrame = nullptr;
+        cinfo->collisionFilterInfo = read.hkEntityCinfo::collisionFilterInfo;
+        cinfo->hk.collisionFilterInfo = read.hkEntityCinfo::collisionFilterInfo;
+        cinfo->hk.shape = read.shape;
+        SetEnum(cinfo->hk.collisionResponse, GetEnum(read.first.collisionResponse));
+        cinfo->hk.contactPointCallbackDelay = read.first.contactPointCallbackDelay;
+        copyMotion(cinfo, &read);
+        cinfo->hk.mass = read.mass;
+        cinfo->hk.linearDamping = read.linearDamping;
+        cinfo->hk.angularDamping = read.angularDamping;
+        cinfo->hk.friction = read.friction;
+        copy16((char*)&cinfo->hk.restitution, (char*)&read.restitution);
+        cinfo->hk.motionType = convEnum(read.motionType);
+        cinfo->hk.enableDeactivation = (read.deactivatorType == 2);
+        SetEnum(cinfo->hk.solverDeactivation, GetEnum(read.solverDeactivation));
+        SetEnum(cinfo->hk.qualityType, GetEnum(read.qualityType));
+    } else if (version < 0x25) {
+        ReadCinfo<VeryOldRigidBodyCinfo> read;
+        readRaw((char*)inStream, (char*)&read);
+        cinfo->hk.gravityFactor = 1.0f;
+        cinfo->hk.localFrame = read.localFrame;
+        cinfo->collisionFilterInfo = read.hkEntityCinfo::collisionFilterInfo;
+        cinfo->hk.collisionFilterInfo = read.hkEntityCinfo::collisionFilterInfo;
+        cinfo->hk.shape = read.shape;
+        SetEnum(cinfo->hk.collisionResponse, GetEnum(read.collisionResponse));
+        cinfo->hk.contactPointCallbackDelay = read.contactPointCallbackDelay;
+        copyMotion(cinfo, &read);
+        cinfo->hk.mass = read.mass;
+        cinfo->hk.linearDamping = read.linearDamping;
+        cinfo->hk.angularDamping = read.angularDamping;
+        cinfo->hk.friction = read.friction;
+        copy16((char*)&cinfo->hk.restitution, (char*)&read.restitution);
+        cinfo->hk.motionType = convEnum(read.motionType);
+        cinfo->hk.enableDeactivation = (read.deactivatorType == 2);
+        SetEnum(cinfo->hk.solverDeactivation, GetEnum(read.solverDeactivation));
+        SetEnum(cinfo->hk.qualityType, GetEnum(read.qualityType));
+    } else if (version < 0x3b) {
+        ReadCinfo<havok::OldRigidBodyCinfo> read;
+        readRaw((char*)inStream, (char*)&read);
+        cinfo->collisionFilterInfo = read.hkEntityCinfo::collisionFilterInfo;
+        cinfo->hk.collisionFilterInfo = read.hkEntityCinfo::collisionFilterInfo;
+        cinfo->hk.shape = read.shape;
+        cinfo->hk.localFrame = read.localFrame;
+        SetEnum(cinfo->hk.collisionResponse, GetEnum(read.collisionResponse));
+        cinfo->hk.contactPointCallbackDelay = read.contactPointCallbackDelay;
+        copyMotion(cinfo, &read);
+        cinfo->hk.mass = read.mass;
+        cinfo->hk.linearDamping = read.linearDamping;
+        cinfo->hk.angularDamping = read.angularDamping;
+        cinfo->hk.gravityFactor = read.gravityFactor;
+        cinfo->hk.friction = read.friction;
+        copy16((char*)&cinfo->hk.restitution, (char*)&read.restitution);
+        cinfo->hk.motionType = convEnum(read.motionType);
+        cinfo->hk.enableDeactivation = (*(unsigned char*)&read.enableDeactivation == 2);
+        SetEnum(cinfo->hk.solverDeactivation, GetEnum(read.solverDeactivation));
+        SetEnum(cinfo->hk.qualityType, GetEnum(read.qualityType));
+    } else if (version < 0x3d) {
+        ReadCinfo<havok::OldRigidBodyCinfo> read;
+        initDefaults((hkpRigidBodyCinfo*)&read.collisionFilterInfo);
+        read.friction = 0.5f;
+        read.restitution = 0.4f;
+        read.maxLinearVelocity = 200.0f;
+        read.maxAngularVelocity = 200.0f;
+        read.allowedPenetrationDepth = -1.0f;
+        read.motionType = 1;
+        read.enableDeactivation = true;
+        read.solverDeactivation = 2;
+        read.qualityType = -1;
+        initHead((hkpRigidBodyCinfo*)&read.collisionFilterInfo);
+        read.autoRemoveLevel = 0;
+        read.responseModifierFlags = 0;
+        read.numShapeKeysInContactPointProperties = 0;
+        readRaw((char*)inStream, (char*)&read);
+        cinfo->collisionFilterInfo = read.hkEntityCinfo::collisionFilterInfo;
+        cinfo->hk.collisionFilterInfo = read.hkEntityCinfo::collisionFilterInfo;
+        cinfo->hk.shape = read.shape;
+        cinfo->hk.localFrame = read.localFrame;
+        SetEnum(cinfo->hk.collisionResponse, GetEnum(read.collisionResponse));
+        cinfo->hk.contactPointCallbackDelay = read.contactPointCallbackDelay;
+        copyMotion(cinfo, &read);
+        cinfo->hk.mass = read.mass;
+        cinfo->hk.linearDamping = read.linearDamping;
+        cinfo->hk.angularDamping = read.angularDamping;
+        cinfo->hk.gravityFactor = read.gravityFactor;
+        cinfo->hk.friction = read.friction;
+        copy16((char*)&cinfo->hk.restitution, (char*)&read.restitution);
+        SetEnum(cinfo->hk.motionType, GetEnum(read.motionType));
+        cinfo->hk.enableDeactivation = read.enableDeactivation;
+        SetEnum(cinfo->hk.solverDeactivation, GetEnum(read.solverDeactivation));
+        SetEnum(cinfo->hk.qualityType, GetEnum(read.qualityType));
+        cinfo->hk.autoRemoveLevel = read.autoRemoveLevel;
+    } else if (version < 0x4d) {
+        ReadCinfo<havok::OldRigidBodyCinfo> read;
+        initDefaults((hkpRigidBodyCinfo*)&read.collisionFilterInfo);
+        read.friction = 0.5f;
+        read.restitution = 0.4f;
+        read.maxLinearVelocity = 200.0f;
+        read.maxAngularVelocity = 200.0f;
+        read.allowedPenetrationDepth = -1.0f;
+        read.motionType = 1;
+        read.enableDeactivation = true;
+        read.solverDeactivation = 2;
+        read.qualityType = -1;
+        initHead((hkpRigidBodyCinfo*)&read.collisionFilterInfo);
+        read.autoRemoveLevel = 0;
+        read.responseModifierFlags = 0;
+        read.numShapeKeysInContactPointProperties = 0;
+        read.forceCollideOntoPpu = false;
+        unsigned ret = bhkRigidBody_ReadCInfo(&read, (char*)inStream);  // src: GUESS (medium) result of the <0x4d reader
+        cinfo->collisionFilterInfo = read.hkEntityCinfo::collisionFilterInfo;
+        cinfo->hk.collisionFilterInfo = read.hkEntityCinfo::collisionFilterInfo;
+        cinfo->hk.shape = read.shape;
+        cinfo->hk.localFrame = read.localFrame;
+        SetEnum(cinfo->hk.collisionResponse, GetEnum(read.collisionResponse));
+        cinfo->hk.contactPointCallbackDelay = read.contactPointCallbackDelay;
+        copyMotion(cinfo, &read);
+        cinfo->hk.mass = read.mass;
+        cinfo->hk.linearDamping = read.linearDamping;
+        cinfo->hk.angularDamping = read.angularDamping;
+        cinfo->hk.gravityFactor = read.gravityFactor;
+        cinfo->hk.friction = read.friction;
+        copy16((char*)&cinfo->hk.restitution, (char*)&read.restitution);
+        SetEnum(cinfo->hk.motionType, GetEnum(read.motionType));
+        cinfo->hk.enableDeactivation = read.enableDeactivation;
+        SetEnum(cinfo->hk.solverDeactivation, GetEnum(read.solverDeactivation));
+        SetEnum(cinfo->hk.qualityType, GetEnum(read.qualityType));
+        cinfo->hk.autoRemoveLevel = read.autoRemoveLevel;
         return ret;  // src: GUESS (low)
-    }
-    if (version > 0x64) {
+    } else if (version <= 0x64) {
+        isOld = false;
+        ReadCinfo<bhkRigidBodyCinfo> read;
+        initDefaults(&read.hk);
+        read.hk.gravityFactor = 1.0f;
+        read.hk.friction = 0.5f;
+        read.hk.rollingFrictionMultiplier = 0.0f;
+        read.hk.restitution = 0.4f;
+        read.hk.maxLinearVelocity = 200.0f;
+        read.hk.maxAngularVelocity = 200.0f;
+        read.hk.allowedPenetrationDepth = -1.0f;
+        read.hk.motionType = 1;
+        read.hk.enableDeactivation = true;
+        read.hk.solverDeactivation = 2;
+        read.hk.qualityType = -1;
+        initHead(&read.hk);
+        read.hk.autoRemoveLevel = 0;
+        read.hk.responseModifierFlags = 0;
+        read.hk.numShapeKeysInContactPointProperties = 0;
+        read.hk.forceCollideOntoPpu = false;
+        sub_14105b160(&read, inStream);
+        cinfo->collisionFilterInfo = read.hkEntityCinfo::collisionFilterInfo;
+        cinfo->hk.collisionFilterInfo = read.hkEntityCinfo::collisionFilterInfo;
+        cinfo->hk.shape = read.hk.shape;
+        cinfo->hk.localFrame = read.hk.localFrame;
+        SetEnum(cinfo->hk.collisionResponse, GetEnum(read.hk.collisionResponse));
+        cinfo->hk.contactPointCallbackDelay = read.hk.contactPointCallbackDelay;
+        copyMotion(cinfo, &read.hk);
+        cinfo->hk.mass = read.hk.mass;
+        cinfo->hk.linearDamping = read.hk.linearDamping;
+        cinfo->hk.angularDamping = read.hk.angularDamping;
+        cinfo->hk.gravityFactor = read.hk.gravityFactor;
+        cinfo->hk.friction = read.hk.friction;
+        copy16((char*)&cinfo->hk.restitution, (char*)&read.hk.restitution);
+        SetEnum(cinfo->hk.motionType, GetEnum(read.hk.motionType));
+        cinfo->hk.enableDeactivation = read.hk.enableDeactivation;
+        SetEnum(cinfo->hk.solverDeactivation, GetEnum(read.hk.solverDeactivation));
+        SetEnum(cinfo->hk.qualityType, GetEnum(read.hk.qualityType));
+        cinfo->hk.autoRemoveLevel = read.hk.autoRemoveLevel;
+    } else {
+        isOld = false;
         this->bhkSerializable::LoadCInfo(inStream);
-        return retVal;  // src: GUESS (low)
     }
-    initCommon(B);
-    initDefaults(B);
-    copy16((char*)&((Struct_1410575c0_B*)B)->unkE0, kVec4_1_0p5_0_0p4);
-    ((Struct_1410575c0_B*)B)->unkF0 = 0x43480000;
-    ((Struct_1410575c0_B*)B)->unkF4 = 0x43480000;
-    *(unsigned*)&((Struct_1410575c0_B*)B)->unkF8 = *(unsigned*)kFloat_Neg1;
-    ((Struct_1410575c0_B*)B)->unkFC = 0xff020101u;
-    ((Struct_1410575c0_B*)B)->unk100 = 0;
-    sub_14105b160(B, inStream);
-    cinfo->unk00 = *(unsigned*)B;
-    cinfo->unk30 = *(unsigned*)B;
-    cinfo->unk38 = ((Struct_1410575c0_B*)B)->unk38;
-    cinfo->unk40 = *(long long*)((Struct_1410575c0_B*)B)->unk40;
-    cinfo->unk48 = B[0x48];
-    cinfo->unk4A = ((Struct_1410575c0_B*)B)->unk4A;
-    copyBlock((char*)cinfo, B);
-    cinfo->unkD0 = ((Struct_1410575c0_B*)B)->unkD0;
-    cinfo->unkD4 = ((Struct_1410575c0_B*)B)->unkD4;
-    cinfo->unkD8 = ((Struct_1410575c0_B*)B)->unkD8;
-    cinfo->unkE0 = ((Struct_1410575c0_B*)B)->unkE0;
-    cinfo->unkE4 = ((Struct_1410575c0_B*)B)->unkE4;
-    copy16((char*)&cinfo->unkEC, (char*)&((Struct_1410575c0_B*)B)->unkEC[0]);
-    cinfo->unkFC = B[0xfc];
-    cinfo->unkFD = B[0xfd];
-    cinfo->unkFE = B[0xfe];
-    cinfo->unkFF = B[0xff];
-    cinfo->unk100 = B[0x100];
-    freeArray(B);
-    return retVal;  // src: GUESS (low)
+    if (isOld)
+        warnOld((char*)inStream);
+    return retVal;
 }
 
 // sub_141058280  name: bhkRigidBody::CloneNodeHierarchy  // src: GUESS (confidence: low) (called from CreateClone; copies flags and state to dst, then recursively clones each child into dst)
@@ -1212,14 +1090,14 @@ void bhkRigidBody::CloneNodeHierarchy(char* dstNode /* src: GUESS (medium) */, c
     SKD_FN(141058280);
     char scratch;  // src: GUESS (low)
     // vtbl slot 0x178 (index 0x2F, Unk_2F in bhkRigidBody_vtbl): returns the target node for srcNode
-    Struct_141058280_target* target = (Struct_141058280_target*)this->CreateCinfo((bool*)&scratch);  // src: GUESS (medium)
+    bhkRigidBodyCinfo* target = (bhkRigidBodyCinfo*)this->CreateCinfo((bool*)&scratch);  // src: GUESS (medium)
     if ((*(unsigned short*)&this->world >> 9) & 1)
-        target->unkFC = 1;
+        target->hk.motionType = 1;
     float stateValue = ((Struct_141058280_state*)state)->scale;  // src: GUESS (medium)
     float zeroF = kFloat_1_copy10;  // src: GUESS (medium)
     if (stateValue != zeroF)
         bhkRigidBody_ApplyScale(target, stateValue);
-    target->localFrame = (unsigned long long)((hkpEntity*)this->referencedObject)->localFrame;
+    target->hk.localFrame = (hkLocalFrame*)((hkpEntity*)this->referencedObject)->localFrame;
     bhkWorldObject_CopyMembers(this, dstNode, state);
     ((Struct_141058280_dstNode*)dstNode)->flags =
         (((Struct_141058280_dstNode*)dstNode)->flags | *(unsigned short*)&this->world) & 0xFC07;

@@ -5,7 +5,7 @@
 #include "types/GFxSprite.h"
 #include "types/Struct_140d3ddb0.h"
 #include "types/GFxASCharacter.h"
-#include "types/Struct_140d3db60.h"
+#include "types/GFxLoadQueueEntry.h"
 #include <intrin.h>
 #include <stdint.h>
 #include "types/GMemoryHeap.h"
@@ -49,7 +49,7 @@ extern "C" GFxASCharacter* GASEnvironment_FindTarget(GASEnvironment* self, char*
 extern "C" void GFxCharacterHandle_dtor(char* p);  // 140d30920
 extern "C" GFxCharacterHandle* GFxASCharacter_CreateCharacterHandle(GFxASCharacter* p);  // 140d31c90
 extern "C" void* GFxCharacter_GetVersion(void* self);  // 140d35710
-extern "C" long long GFxMovieRoot_AddMovieLoadQueueEntry(Struct_140d3ddb0* self, Struct_140d3db60* pentry);  // 140d42820
+extern "C" long long GFxMovieRoot_AddMovieLoadQueueEntry(Struct_140d3ddb0* self, GFxLoadQueueEntry* pentry);  // 140d42820
 extern "C" int GFxMovieRoot_ParseLevelName(char* textCursor, char** endOut, char isCaseSensitive);  // 140d4c9c0
 
 // locals: src: GUESS (confidence: medium) (named from their use)
@@ -94,7 +94,7 @@ extern "C" void sub_140d42010(Struct_140d3ddb0* movieRoot /* src: GUESS (medium)
     }
 
     int frameIdx;
-    Struct_140d3db60* node;
+    GFxLoadQueueEntry* node;
     unsigned long long strVal;
 
     if (target) {
@@ -106,7 +106,7 @@ extern "C" void sub_140d42010(Struct_140d3ddb0* movieRoot /* src: GUESS (medium)
         }
 
         void* heap = movieRoot->unk38;
-        node = (Struct_140d3db60*)(*(char* (**)(void*, size_t, long long))(*(char**)heap + 0x50))(heap, 0xD0, 0);
+        node = (GFxLoadQueueEntry*)(*(char* (**)(void*, size_t, long long))(*(char**)heap + 0x50))(heap, 0xD0, 0);
         if (!node)
             return;
 
@@ -115,20 +115,20 @@ extern "C" void sub_140d42010(Struct_140d3ddb0* movieRoot /* src: GUESS (medium)
         if (!objD0)
             objD0 = (int*)GFxASCharacter_CreateCharacterHandle(target);
 
-        GString_ctor_fc9d0((void**)&node->url);
-        node->characterHandle = nullptr;
-        node->clipLoader = 0;
-        node->variablesTarget = 0;
-        node->xmlTarget = 0;
-        node->xmlLoader = nullptr;
-        node->cssTarget = 0;
-        node->cssLoader = nullptr;
-        node->loadType = ((str1 & ~3ULL) + 0xC) == 0;
+        GString_ctor_fc9d0((void**)&node->URL);
+        node->pCharacter = nullptr;
+        node->MovieClipLoaderHolder = 0;
+        node->LoadVarsHolder = 0;
+        node->XMLHolder = 0;
+        node->XMLHolder_Loader = nullptr;
+        node->CSSHolder = 0;
+        node->CSSHolder_Loader = nullptr;
+        node->Type = ((str1 & ~3ULL) + 0xC) == 0;
 
         if (objD0)
             ++*objD0;
 
-        int* old20 = (int*)node->characterHandle;
+        int* old20 = (int*)node->pCharacter;
         if (old20) {
             if (--*old20 <= 0) {
                 GFxCharacterHandle_dtor((char*)old20);
@@ -137,14 +137,14 @@ extern "C" void sub_140d42010(Struct_140d3ddb0* movieRoot /* src: GUESS (medium)
             }
         }
 
-        node->characterHandle = objD0;
-        node->loadMethod = method;
-        *(int*)&node->level = -1;
-        node->next = nullptr;
-        GString_assign_fd1f0(&node->url, &str1);
-        node->isQuietOpen = 0;
-        node->entryNumber = -1;
-        node->isCanceled = 0;
+        node->pCharacter = (GFxCharacterHandle*)objD0;
+        node->Method = method;
+        *(int*)&node->Level = -1;
+        node->pNext = nullptr;
+        GString_assign_fd1f0(&node->URL, &str1);
+        node->QueitOpen = 0;
+        node->EntryTime = -1;
+        node->Canceled = 0;
         strVal = str1;
     } else {
         GFxSprite* sprite = (GFxSprite*)movieRoot->unk58;
@@ -156,22 +156,22 @@ extern "C" void sub_140d42010(Struct_140d3ddb0* movieRoot /* src: GUESS (medium)
 
     alloc_frame:
         void* heap = movieRoot->unk38;
-        node = (Struct_140d3db60*)(*(char* (**)(void*, size_t, long long))(*(char**)heap + 0x50))(heap, 0xD0, 0);
+        node = (GFxLoadQueueEntry*)(*(char* (**)(void*, size_t, long long))(*(char**)heap + 0x50))(heap, 0xD0, 0);
         if (!node)
             return;
 
         GString_ctor_fc860((void**)&str2, url);
-        GString_ctor_fc9d0((void**)&node->url);
-        node->characterHandle = nullptr;
-        node->clipLoader = 0;
-        node->variablesTarget = 0;
-        node->xmlTarget = 0;
-        node->xmlLoader = nullptr;
-        node->cssTarget = 0;
-        node->cssLoader = nullptr;
-        node->loadType = (((str2 & ~3ULL) + 0xC) != 0) ? 2 : 3;
+        GString_ctor_fc9d0((void**)&node->URL);
+        node->pCharacter = nullptr;
+        node->MovieClipLoaderHolder = 0;
+        node->LoadVarsHolder = 0;
+        node->XMLHolder = 0;
+        node->XMLHolder_Loader = nullptr;
+        node->CSSHolder = 0;
+        node->CSSHolder_Loader = nullptr;
+        node->Type = (((str2 & ~3ULL) + 0xC) != 0) ? 2 : 3;
 
-        int* old20 = (int*)node->characterHandle;
+        int* old20 = (int*)node->pCharacter;
         if (old20) {
             if (--*old20 <= 0) {
                 GFxCharacterHandle_dtor((char*)old20);
@@ -180,14 +180,14 @@ extern "C" void sub_140d42010(Struct_140d3ddb0* movieRoot /* src: GUESS (medium)
             }
         }
 
-        node->characterHandle = nullptr;
-        node->loadMethod = method;
-        node->level = frameIdx;
-        node->next = nullptr;
-        GString_assign_fd1f0(&node->url, &str2);
-        node->isQuietOpen = 0;
-        node->entryNumber = -1;
-        node->isCanceled = 0;
+        node->pCharacter = nullptr;
+        node->Method = method;
+        node->Level = frameIdx;
+        node->pNext = nullptr;
+        GString_assign_fd1f0(&node->URL, &str2);
+        node->QueitOpen = 0;
+        node->EntryTime = -1;
+        node->Canceled = 0;
         strVal = str2;
     }
 
@@ -198,7 +198,7 @@ extern "C" void sub_140d42010(Struct_140d3ddb0* movieRoot /* src: GUESS (medium)
     }
 
     if (node) {
-        GASValue_SetAsObject(&node->clipLoader, (char*)listener);
+        GASValue_SetAsObject(&node->MovieClipLoaderHolder, (char*)listener);
         GFxMovieRoot_AddMovieLoadQueueEntry(movieRoot, node);
     }
 }

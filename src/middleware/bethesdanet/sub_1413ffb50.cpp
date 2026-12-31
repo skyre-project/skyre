@@ -43,24 +43,26 @@ static __forceinline void Assign(bnet::FixedString<0x800>* string, const char* t
 }
 
 extern "C" void sub_1413ffb50(const void* json, CuratedList* list, long long* error, const void* request) {
-    JsonReadContext context = BeginJson("ConvertGetCuratedListResponse", json, error, request);
-    if (!ReadJsonString_eeae0(&context, "id", &list->id, false, false) ||
-        !ReadJsonString_edc60(&context, "name", &list->name, false, false) ||
-        !ReadJsonString_edc60(&context, "description", &list->description, false, false) ||
-        !bnet_Json_ReadString(&context, "product", &list->product, false, false) ||
-        !ReadJsonString_eeae0(&context, "used_by", &list->usedBy, false, false) ||
-        !ReadJsonList_e9450(&context, "hardware_platforms", ConvertHardwarePlatforms, list->hardwarePlatforms, false, false))
+    const JsonReadContext lists = {"ConvertGetCuratedListResponse", json, error, request};
+    const JsonReadContext texts = {"ConvertGetCuratedListResponse", json, error, request};
+    *error = 0;
+    if (!ReadJsonString_eeae0(&texts, "id", &list->id, false, false) ||
+        !ReadJsonString_edc60(&texts, "name", &list->name, false, false) ||
+        !ReadJsonString_edc60(&texts, "description", &list->description, false, false) ||
+        !bnet_Json_ReadString(&texts, "product", &list->product, false, false) ||
+        !ReadJsonString_eeae0(&texts, "used_by", &list->usedBy, false, false) ||
+        !ReadJsonList_e9450(&lists, "hardware_platforms", ConvertHardwarePlatforms, list->hardwarePlatforms, false, false))
         return;
     {
         bnet::LocalFixedString<1000> customData;
         if (bnet_JsonNode_ReadFixedString(json, "custom_data", &customData) == bnet::kJsonFound)
             Assign(&list->customData, customData.Get());
     }
-    bnet_Json_ReadArray_eafb0(&context, "content", ConvertCuratedListContentData, list->contents, true, true);
+    bnet_Json_ReadArray_eafb0(&lists, "content", ConvertCuratedListContentData, list->contents, true, true);
     if (*error != 0)
         return;
-    bnet_Json_ReadArray_ea720(&context, "collection", ConvertCuratedListCollectionData, list->collections, true, true);
+    bnet_Json_ReadArray_ea720(&lists, "collection", ConvertCuratedListCollectionData, list->collections, true, true);
     if (*error != 0)
         return;
-    bnet_Json_ReadArray_ea190(&context, "bundles", bnet_Mods_ConvertCuratedListBundleData, list->bundles, true, true);
+    bnet_Json_ReadArray_ea190(&lists, "bundles", bnet_Mods_ConvertCuratedListBundleData, list->bundles, true, true);
 }

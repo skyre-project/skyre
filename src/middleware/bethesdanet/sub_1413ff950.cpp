@@ -7,6 +7,7 @@ extern "C" bool bnet_Json_ReadArray_e9bf0(const JsonReadContext* context, const 
 extern "C" void bnet_Mods_ConvertAuthorStatsBucket(const void* json, void* stats, long long* error, const void* request);  // 1413fc940: converts one entry
 
 extern "C" void sub_1413ff950(const void* json, void* stats, long long* error, const void* request) {
-    JsonReadContext context = BeginJson("ConvertGetAuthorContentStatsResponse", json, error, request);
+    const JsonReadContext context = {"ConvertGetAuthorContentStatsResponse", json, error, request};
+    *error = 0;
     bnet_Json_ReadArray_e9bf0(&context, kJsonRoot, bnet_Mods_ConvertAuthorStatsBucket, stats, false, false);
 }

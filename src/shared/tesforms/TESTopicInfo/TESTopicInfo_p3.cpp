@@ -302,7 +302,7 @@ extern "C" MemoryManager DAT_14369a810;
 extern "C" int DAT_14369ac98;
 extern "C" void BSPointerHandleManagerInterface_GetSmartPointer(void*, long long*);  // 14017ebe0
 extern "C" int* TESObjectREFR_GetHandle_f60c0(long long, void*);  // 1402f60c0
-extern "C" void sub_1403f5960(long long, unsigned, long long*, int, void*);
+extern "C" void ScriptEventSourceHolder_SendTopicInfoEvent(long long, unsigned, long long*, int, void*);  // 1403f5960
 extern "C" void* MemoryManager_Allocate_size_align_aligned(MemoryManager* memoryManager, size_t size, unsigned align, bool aligned);  // 140cde250
 extern "C" void sub_1403f4800(long long, void*);
 namespace {
@@ -747,7 +747,7 @@ void TESTopicInfo::NotifyTopicInfoChanged(int mode /* src: GUESS (low) */, Opaqu
             void** taskCb = 0;  // src: GUESS (medium)
             unsigned formId = this->formID;  // src: GUESS (low)
             long long manager = (long long)ScriptEventSourceHolder::GetSingleton();  // src: GUESS (medium)
-            sub_1403f5960(manager, formId, &topic, mode != 0, &taskCb);  // src: GUESS (low)
+            ScriptEventSourceHolder_SendTopicInfoEvent(manager, formId, &topic, mode != 0, &taskCb);  // src: GUESS (low)
         } else {
             unsigned savedTlsTag = tls_memContext;  // src: GUESS (high)
             tls_memContext = 0x5a;

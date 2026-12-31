@@ -5,26 +5,16 @@
 #pragma once
 #include <stddef.h>
 #include <stdint.h>
-#include "types/_nested.h"
-#include "types/_hk.h"
 
 struct GFxASCharacter;
 
 struct GFxMovieRoot__DragState {
-    GFxASCharacter* pCharacter;               // 00
-    bool LockCenter;                          // 08
-    bool Bound;                               // 09
-    unsigned char _pad_A[0x2];
-    unsigned char BoundLT[0x8];                       // 0C
-    unsigned char BoundRB[0x8];                       // 14
-    unsigned char CenterDelta[0x8];                   // 1C
-    unsigned char _pad_24[0x4];
+    GFxASCharacter* pCharacter;  // 00
+    bool LockCenter;             // 08
+    bool Bound;                  // 09
+    float BoundLT[2];            // 0C  (GPointF)
+    float BoundRB[2];            // 14  (GPointF)
+    float CenterDelta[2];        // 1C  (GPointF)
 };
-
-static_assert(sizeof(GFxMovieRoot__DragState) == 0x28, "GFxMovieRoot__DragState layout");
-static_assert(offsetof(GFxMovieRoot__DragState, pCharacter) == 0x00, "GFxMovieRoot__DragState layout");
-static_assert(offsetof(GFxMovieRoot__DragState, LockCenter) == 0x08, "GFxMovieRoot__DragState layout");
-static_assert(offsetof(GFxMovieRoot__DragState, Bound) == 0x09, "GFxMovieRoot__DragState layout");
-static_assert(offsetof(GFxMovieRoot__DragState, BoundLT) == 0x0C, "GFxMovieRoot__DragState layout");
-static_assert(offsetof(GFxMovieRoot__DragState, BoundRB) == 0x14, "GFxMovieRoot__DragState layout");
-static_assert(offsetof(GFxMovieRoot__DragState, CenterDelta) == 0x1C, "GFxMovieRoot__DragState layout");
+static_assert(sizeof(GFxMovieRoot__DragState) == 0x28 && offsetof(GFxMovieRoot__DragState, BoundLT) == 0x0C && offsetof(GFxMovieRoot__DragState, CenterDelta) == 0x1C,
+              "GFxMovieRoot::DragState layout");

@@ -1,7 +1,7 @@
 // name: GFxEditTextCharacter::OnKeyEvent  // src: SCALEFORM_SDK (slot 37 of GFxEditTextCharacter's vtable 141a2fd20 in the GFx 3.3.94 library)
 // locals: src: GUESS (confidence: medium) (named from their use)
 // sub_140d95fd0: processes an input event and queues a 2-arg callback with sub_140d95000
-#include "types/Struct_140d8f0a0.h"
+#include "types/GFxTextDocView.h"
 #include "types/GMemoryHeap.h"
 #include "types/Struct_140d4aca0.h"
 #include "types/GFxEditTextCharacter.h"
@@ -99,8 +99,8 @@ extern "C" char sub_140d95fd0(GFxEditTextCharacter* self, int* eventData /* src:
     if (((eventType - 0x40) & 0xFFFFFFBF) != 0)
         return 0;
 
-    Struct_140d8f0a0* docViewRef = (Struct_140d8f0a0*)self->textDocView;
-    if (docViewRef->editorKit != nullptr && (!sub_140d94d30(self) || GFxEditTextCharacter_IsSelectable(self))) {
+    GFxTextDocView* docViewRef = (GFxTextDocView*)self->textDocView;
+    if (docViewRef->pEditorKit != nullptr && (!sub_140d94d30(self) || GFxEditTextCharacter_IsSelectable(self))) {
         int32_t keyData = ((int32_t)((uint8_t*)eventData)[0xD] << 16) | (int32_t)((int16_t*)eventData)[4];
         Array24 arr;
         arr.data = nullptr;

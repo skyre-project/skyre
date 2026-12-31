@@ -9,7 +9,7 @@ extern "C" void sub_140a7c890(Json::Reader* self) {
     self->commentsBefore.Tidy();
     self->document.Tidy();
     std_deque_Json_OurReader_ErrorInfo_Tidy(&self->errors);
-    operator_delete_sized(self->errors.proxy);
+    operator_delete_sized(self->errors.proxy, 0x10);
     self->errors.proxy = nullptr;
     std_stack_Json_Value_dtor(self->nodes);
 }

@@ -2,7 +2,7 @@
 // sub_140d8b7e0: resolves a node chain, picks up to 3 sub-values via helpers, calls sub_140e53160 and flags the vtbl+0xa8 result with 0x400.
 #include "types/GASFnCall.h"
 #include "types/GFxTextEditorKit.h"
-#include "types/Struct_140e51400.h"
+#include "types/GFxTextDocView.h"
 #include "types/Struct_140d0c7f0.h"
 
 namespace {
@@ -54,9 +54,9 @@ extern "C" void sub_140d8b7e0(GASFnCall* fnCall /* src: GUESS (medium) */) {
         Struct_140d8b7e0_rdi* rdi = (Struct_140d8b7e0_rdi*)(thisObject ? thisObject - 0x98 : 0);
         GFxTextEditorKit* rsi = (GFxTextEditorKit*)(rdi->docView)->unk180;
         if (rsi) {
-            Struct_140e51400* rax = *(Struct_140e51400**)&rsi->pDocView;
-            unsigned long long rbp = rax->unk40;
-            unsigned long long rcx = rax->unk38;
+            GFxTextDocView* rax = rsi->pDocView;
+            unsigned long long rbp = rax->EndSelection;
+            unsigned long long rcx = rax->BeginSelection;
             int eax = (fnCall->NArgs);
             unsigned char r14 = (rsi->Flags >> 2) & 1;
             unsigned int ebp = rbp;

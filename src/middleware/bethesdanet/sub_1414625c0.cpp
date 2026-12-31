@@ -38,7 +38,7 @@ extern "C" void bnet_Subscription_Detach(char* self);  // 14130a840
 extern "C" void bnet_Buffer_dtor_ac4f0(char* self);  // 1413ac4f0
 extern "C" void std_shared_ptr_dtor_84e80(void** self);  // 141284e80
 
-extern "C" void* sub_1414625c0(Struct_1414625c0_self* self) {
+extern "C" void* sub_1414625c0(Struct_1414625c0_self* self) noexcept {
     self->vtbl = DAT_141b1cc68;
     self->observable = DAT_141b1cca0;
     bnet_Subscription_Detach((char*)&self->observable);

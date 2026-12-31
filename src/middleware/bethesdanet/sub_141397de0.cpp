@@ -106,7 +106,7 @@ __forceinline void BuildCallback(bnet::MessageCallback* callback, Subscription* 
 
 __forceinline TextView TopicOf(const Subscription* self) {
     TextView view;
-    view.text = self->topic.first != self->topic.last ? self->topic.first : self->topic.text;
+    view.text = self->topic.heap.first != self->topic.heap.last ? self->topic.heap.first : self->topic.text;
     view.length = self->topic.length;
     return view;
 }
@@ -149,12 +149,7 @@ __forceinline void Subscribe(Subscription* self, void* session, unsigned short s
     }
     Release(&socket);
     std_shared_ptr_dtor_84e80(&operation.link);
-    if (callback.params.message.first) {
-        bnet::Free(callback.params.message.first);
-        callback.params.message.first = nullptr;
-        callback.params.message.last = nullptr;
-        callback.params.message.end = nullptr;
-    }
+    callback.params.message.heap.FreeBlock();
     if (callback.callable.deleter)
         callback.callable.deleter(callback.callable.object);
 }

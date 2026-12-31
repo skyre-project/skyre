@@ -55,7 +55,7 @@ extern "C" long long sub_140dccb20(long long* entryHandle /* src: GUESS (medium)
             Struct_140dccb20_e* e = (Struct_140dccb20_e*)(off + *entryHandle);
             if (e->nextIndex != -2) {
                 Struct_140dccb20_rc* rc = e->name;
-                if ((rc->refCount)-- == 1)
+                if (--rc->refCount == 0)
                     GASStringNode_ReleaseNode((Obj*)rc);
                 (*(void (**)(void*))(e->memberValue)->unk08)(&e->memberValue);
                 e->nextIndex = -2;

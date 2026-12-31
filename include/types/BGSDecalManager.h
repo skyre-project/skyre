@@ -14,8 +14,7 @@ struct BSGeometry;  // classhdr: method type
 struct TESObjectCELL;  // classhdr: method type
 struct BGSSaveGameBuffer;  // classhdr: method type
 struct Struct_1401fee00;  // classhdr: method type
-struct Struct_1401ff100;  // classhdr: method type
-struct Struct_1401ff3d0;  // classhdr: method type
+struct DECAL_CREATION_DATA;  // classhdr: method type
 struct BSTriShape;  // classhdr: method type
 struct BGSLoadGameBuffer;  // classhdr: method type
 struct BGSDecalManager {
@@ -32,12 +31,12 @@ struct BGSDecalManager {
     SKD_METHOD void* UpdateDecalEmitters();             // sub_1402005e0
     SKD_METHOD void UpdateDecalNodeA();                 // sub_1402009f0
     SKD_METHOD Struct_1401fee00* Construct_1401feba0(); // sub_1401feba0
-    SKD_METHOD void AddDecal(float* src /* src: GUESS (high) */, bool force /* src: GUESS (high) */, unsigned long long extra /* src: GUESS (medium) */); // sub_1401fef30
-    SKD_METHOD int InitializeNonSkinnedDecal(Struct_1401ff100* obj /* src: GUESS (medium) */, char noRangeCheck /* src: GUESS (low) */); // sub_1401ff100
+    SKD_METHOD void AddDecal(DECAL_CREATION_DATA* data /* src: LE_MAP (type) */, bool force /* src: GUESS (high) */, unsigned long long extra /* src: GUESS (medium) */); // sub_1401fef30
+    SKD_METHOD int InitializeNonSkinnedDecal(DECAL_CREATION_DATA* data /* src: LE_MAP (type) */, char noRangeCheck /* src: GUESS (low) */); // sub_1401ff100
     SKD_METHOD BGSDecalNode* CreateDecalNode(NiNode* parent /* src: GUESS (medium) */, unsigned char flag /* src: GUESS (low) */); // sub_1401ff7e0
-    SKD_METHOD void InitializeSkinnedDecal(Struct_1401ff3d0* entry /* src: GUESS (medium) */, NiNode* parent /* src: GUESS (medium) */, BSTriShape* ctx /* src: GUESS (low) */); // sub_140200700
+    SKD_METHOD void InitializeSkinnedDecal(DECAL_CREATION_DATA* data /* src: LE_MAP (type) */, NiNode* parent /* src: GUESS (medium) */, BSTriShape* ctx /* src: GUESS (low) */); // sub_140200700
     SKD_METHOD long long ReleaseSharedStateAndSubObjects(); // sub_1401fee00
-    SKD_METHOD char FindOrCreateHandleRecord(Struct_1401ff3d0* decalEntry /* src: GUESS (medium) */); // sub_1401ff3d0
+    SKD_METHOD char FindOrCreateHandleRecord(DECAL_CREATION_DATA* data /* src: GUESS (high) */); // sub_1401ff3d0
     SKD_METHOD void* ProcessDeferredReleases();         // sub_1401ff5e0
     SKD_METHOD void BGSDecalManager_LoadDecalsFromLoadBuffer(BGSLoadGameBuffer* loadBuffer /* src: GUESS (medium) */); // sub_140200160
 

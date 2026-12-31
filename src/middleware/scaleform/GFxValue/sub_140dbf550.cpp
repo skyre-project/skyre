@@ -1,9 +1,13 @@
 // name: GASKeyCtorFunction::OnKeyDown  // src: SCALEFORM_SDK (identical code 1.000, 1 matched callees agree; declared void GASKeyCtorFunction::OnKeyDown(GASStringContext *,int,unsigned char,unsigned long,unsigned char))
-// sub_140dbf550: thunk adjusting a1 by -0x70 and forwarding to sub_140dbf3e0 with flag 0x40.
-#include "types/GASStringContext.h"
 #include "types/GASKeyCtorFunction.h"
-extern "C" char GASKeyCtorFunction_NotifyListeners(char* a1, void* a2, int a3, char a4, int a5, unsigned int a6, unsigned char a7);  // 140dbf3e0
 
-extern "C" char sub_140dbf550(GASKeyCtorFunction* self, GASStringContext* stringContext, int code, char ascii, int wcharCode, unsigned char keyboardIndex) {
-    return GASKeyCtorFunction_NotifyListeners((char*)self - 0x70, stringContext, code, ascii, wcharCode, 0x40u, keyboardIndex);
+namespace gfx {
+struct StringContext;
+}
+extern "C" void GASKeyCtorFunction_NotifyListeners(GASKeyCtorFunction* self, gfx::StringContext* strings, int code, unsigned char asciiCode, int wideCharCode,
+                                                   unsigned eventId, unsigned char keyboard);  // 140dbf3e0
+
+extern "C" void sub_140dbf550(char* listener, gfx::StringContext* strings, int code, unsigned char asciiCode, int wideCharCode, unsigned char keyboard) {
+    constexpr unsigned kKeyDown = 0x40;  // GASEventId
+    GASKeyCtorFunction_NotifyListeners((GASKeyCtorFunction*)(listener - GASKeyCtorFunction::kListenerOffset), strings, code, asciiCode, wideCharCode, kKeyDown, keyboard);
 }

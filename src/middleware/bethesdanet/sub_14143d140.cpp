@@ -1,84 +1,26 @@
 // name: bnet::Catalog::Category::Category_Move  // src: GUESS (confidence: medium) (Move-constructs an object at a1 from a2: three small-buffer containers (+0, +0xA0, +0x1C0), two sub-objects (+0x200, +0x260), two optional qwords (+0x2C0))
-// Move-constructs an object at a1 from a2: three small-buffer containers (+0, +0xA0, +0x1C0), two
-// sub-objects (+0x200, +0x260), two optional qwords (+0x2C0, +0x2D0) and trailing scalars.
-#include <intrin.h>
+// The move constructor of a category on the way to another one. The other's texts are empty afterwards.
+#include "bnet_b_fixed_string_move.h"
+#include "bnet_b_member_move.h"
+#include "bnet_catalog.h"
 
-namespace {
-// Struct_14143d140_a1: the part of an object this function uses; src: SHAPE (a view, class not known)
-struct Struct_14143d140_a1 {
-    unsigned char _pad_0[0x2C0];
-    unsigned long long unk2C0;          // 2C0
-    unsigned char unk2C8;               // 2C8
-    unsigned char _pad_2C9[0x7];
-    unsigned long long unk2D0;          // 2D0
-    unsigned char unk2D8;               // 2D8
-    unsigned char _pad_2D9[0x7];
-    unsigned long long unk2E0;          // 2E0
-    unsigned char unk2E8;               // 2E8
-    unsigned char _pad_2E9[0x3];
-    unsigned int unk2EC;                // 2EC
-};
-static_assert(sizeof(Struct_14143d140_a1) == 0x2F0, "Struct_14143d140_a1 layout");
-}
+using bnet::Catalog::CategoryPathItem;
 
-extern "C" void FixedString_Append_fb060(void* dst, void* src, unsigned long long n);  // 1412fb060
-extern "C" void FixedString_Append_18560(void* dst, void* src, unsigned long long n);  // 141318560
-extern "C" void FixedString_Append_ae090(void* dst, void* src, unsigned long long n);  // 1412ae090
-extern "C" void FixedString_FixedString_Move_7c470(void* dst, void* src);  // 14137c470
+extern "C" void FixedString_Append_fb060(bnet::FixedString<128>* self, const char* text, size_t length) throw(...);  // 1412fb060: Append
+extern "C" void FixedString_Append_18560(bnet::FixedString<256>* self, const char* text, size_t length) throw(...);  // 141318560
+extern "C" void FixedString_Append_ae090(bnet::FixedString<32>* self, const char* text, size_t length) throw(...);  // 1412ae090
+extern "C" void FixedString_FixedString_Move_7c470(bnet::FixedString<64>* self, bnet::FixedString<64>* other) throw(...);  // 14137c470: move constructor
 
-namespace {
-struct Buf {
-    unsigned long long begin, cur, end, size;
-    unsigned char flag;
-};
-#define MOVE_BUF(OFF, FN)                                                             \
-    {                                                                                 \
-        Buf* d = (Buf*)(a1 + (OFF));                                                  \
-        Buf* s = (Buf*)(a2 + (OFF));                                                  \
-        d->begin = 0;                                                                 \
-        d->cur = 0;                                                                   \
-        d->end = 0;                                                                   \
-        d->size = 0;                                                                  \
-        d->flag = 0;                                                                  \
-        _ReadWriteBarrier();                                                          \
-        d->cur = d->begin;                                                            \
-        if (s->end == s->begin) {                                                     \
-            try { FN(d, a2 + (OFF) + 0x20, s->size); } catch (...) { throw; }         \
-        } else {                                                                      \
-            if (d != s) {                                                             \
-                d->begin = s->begin;                                                  \
-                d->cur = s->cur;                                                      \
-                d->end = s->end;                                                      \
-                s->begin = 0;                                                         \
-                s->cur = 0;                                                           \
-                s->end = 0;                                                           \
-            }                                                                         \
-            d->size = s->size;                                                        \
-        }                                                                             \
-        s->size = 0;                                                                  \
-        s->flag = 0;                                                                  \
-        s->cur = s->begin;                                                            \
-    }
-}
-
-extern "C" void* sub_14143d140(char* a1, char* a2) {
-    MOVE_BUF(0, FixedString_Append_fb060)
-    MOVE_BUF(0xA0, FixedString_Append_18560)
-    MOVE_BUF(0x1C0, FixedString_Append_ae090)
-    try { FixedString_FixedString_Move_7c470(a1 + 0x200, a2 + 0x200); } catch (...) { throw; }
-    try { FixedString_FixedString_Move_7c470(a1 + 0x260, a2 + 0x260); } catch (...) { throw; }
-    ((Struct_14143d140_a1*)a1)->unk2C8 = ((Struct_14143d140_a1*)a2)->unk2C8;
-    if (((Struct_14143d140_a1*)a2)->unk2C8) {
-        ((Struct_14143d140_a1*)a1)->unk2C0 = ((Struct_14143d140_a1*)a2)->unk2C0;
-        ((Struct_14143d140_a1*)a2)->unk2C8 = 0;
-    }
-    ((Struct_14143d140_a1*)a1)->unk2D8 = ((Struct_14143d140_a1*)a2)->unk2D8;
-    if (((Struct_14143d140_a1*)a2)->unk2D8) {
-        ((Struct_14143d140_a1*)a1)->unk2D0 = ((Struct_14143d140_a1*)a2)->unk2D0;
-        ((Struct_14143d140_a1*)a2)->unk2D8 = 0;
-    }
-    ((Struct_14143d140_a1*)a1)->unk2E0 = ((Struct_14143d140_a1*)a2)->unk2E0;
-    ((Struct_14143d140_a1*)a1)->unk2E8 = ((Struct_14143d140_a1*)a2)->unk2E8;
-    ((Struct_14143d140_a1*)a1)->unk2EC = ((Struct_14143d140_a1*)a2)->unk2EC;
-    return a1;
+extern "C" CategoryPathItem* sub_14143d140(CategoryPathItem* self, CategoryPathItem* other) {
+    bnet::MoveConstruct(&self->description, &other->description, FixedString_Append_fb060);
+    bnet::MoveConstruct(&self->imageUrl, &other->imageUrl, FixedString_Append_18560);
+    bnet::MoveConstruct(&self->imageLabel, &other->imageLabel, FixedString_Append_ae090);
+    FixedString_FixedString_Move_7c470(&self->name, &other->name);
+    FixedString_FixedString_Move_7c470(&self->alias, &other->alias);
+    bnet::MoveConstruct(&self->parentId, &other->parentId);
+    bnet::MoveConstruct(&self->rootId, &other->rootId);
+    self->id = other->id;
+    self->isRoot = other->isRoot;
+    self->depth = other->depth;
+    return self;
 }

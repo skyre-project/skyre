@@ -67,7 +67,7 @@ static __forceinline void LogSetupError(Request* request, const long long& error
     const char* const format = "Setup error %s in request [%ls %ls]";
     if (bnet_Logger_IsMuted(g_bnet_WebSocketJob_CheckReceiveFrame_index, kInformation))
         return;
-    if (bnet::IsLogged(g_bnet_WebSocketJob_CheckReceiveFrame_index, kInformation)) {
+    if (bnet_Logger_IsStarted() && bnet_Logger_GetCategoryLevel(g_bnet_WebSocketJob_CheckReceiveFrame_index) <= kInformation) {
         const wchar_t* method = g_HttpMethodNames[request->method];
         long long reported = error;
         const wchar_t* url = request->vtbl->GetUrl(request);

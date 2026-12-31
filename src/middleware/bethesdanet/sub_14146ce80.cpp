@@ -19,7 +19,7 @@ struct LockedOperation {
 extern "C" void bnet_SharedState_Lock_67070(void* self, LockedOperation* result);  // 141467070
 extern "C" void bnet_CriticalSection_Unlock(void* lock);  // 1412ed4a0: LeaveCriticalSection
 
-extern "C" void sub_14146ce80(void* self) {
+extern "C" void sub_14146ce80(void* self) noexcept {
     LockedOperation locked;
     bnet_SharedState_Lock_67070(self, &locked);
     if (locked.operation)

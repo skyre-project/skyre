@@ -58,7 +58,7 @@ struct Struct_140d99480_a1 {
 static_assert(sizeof(Struct_140d99480_a1) == 0x120, "Struct_140d99480_a1 layout");
 }
 extern "C" long long GRefCountNTSImpl_Release(void* p);  // 140cf3270
-extern "C" void sub_140e53830(void* p, long long);
+extern "C" void GFxTextCompositionString_SetCursorPosition(void* p, long long);  // 140e53830
 
 extern "C" long long sub_140d99480(Struct_140d99480_a1* character /* src: GUESS (medium) */, long long styledText /* src: GUESS (medium) */) {
     Struct_140d99480_a1* self = character;
@@ -68,7 +68,7 @@ extern "C" long long sub_140d99480(Struct_140d99480_a1* character /* src: GUESS 
         Struct_140d99480_v4* unk28 = (Struct_140d99480_v4*)unk180->compositionString;
         if (unk28) {
             ++unk28->refCount;
-            sub_140e53830(unk28, styledText);
+            GFxTextCompositionString_SetCursorPosition(unk28, styledText);
             Struct_140d99480_v5* movieRoot = (Struct_140d99480_v5*)(*(char* (**)(void*))(character->vtbl)->unkA8)(character);
             if (movieRoot)
                 movieRoot->flags |= 0x400u;

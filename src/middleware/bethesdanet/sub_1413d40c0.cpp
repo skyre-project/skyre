@@ -10,7 +10,7 @@ extern "C" const char* bnet_GetLanguageTag_Thunk(int language);  // 14128f360: i
 extern "C" void bnet_Request_AddHeader_FixedString(HttpRequest* request, const wchar_t* const* name, const char* const* value);  // 1413d32b0: adds a header
 extern "C" const wchar_t* DAT_1420d61e0;  // L"Accept-Language"
 
-extern "C" void sub_1413d40c0(HttpRequest* request, msvc::SharedPointer* session) {
+extern "C" void sub_1413d40c0(HttpRequest* request, msvc::SharedPointer* session) noexcept {
     const int language = bnet_User_GetLanguage_Locked(session->object);
     if (sub_14128f330(language)) {
         const char* languageName = bnet_GetLanguageTag_Thunk(language);

@@ -12,14 +12,14 @@ struct Player {
 };
 static_assert(sizeof(Player) == 0x150, "Player layout");
 extern "C" int DAT_1420d5040;  // the log channel's number, "BDK Mods"
-extern "C" void bnet_Log_BDK_Internal(int level, const char* text, ...);  // 1412d7c70: log
-extern "C" void bnet_ReportLog_bdk_internal(int level, const char* text, ...);  // 1412d7cb0: report, the same channel
+extern "C" void bnet_Log_BDK_Internal(int level, const char* text, ...) throw(...);  // 1412d7c70: log
+extern "C" void bnet_ReportLog_bdk_internal(int level, const char* text, ...) throw(...);  // 1412d7cb0: report, the same channel
 extern "C" char DAT_141ae7aa8[];  // vtables of the base class and of Player
 extern "C" char DAT_141ae7ab0[];
 extern "C" volatile long long DAT_1433513f8;  // the number of players
-extern "C" void operator_delete_sized(void* block, size_t bytes);  // 1415a743c: operator delete
+extern "C" void operator_delete_sized(void* block, size_t bytes) throw(...);  // 1415a743c: operator delete
 
-extern "C" Player* sub_141304440(Player* self, unsigned flags) {
+extern "C" Player* sub_141304440(Player* self, unsigned flags) noexcept {
     self->vtbl = bnet_Player_vftable;
     bnet::Log(g_bnet_LogCategory_BdkInternal, bnet_Log_BDK_Internal, bnet_ReportLog_bdk_internal, 0, "Player was destroyed (%zu left)", g_bnet_PlayerCount - 1);
     if (self->unk010.count)

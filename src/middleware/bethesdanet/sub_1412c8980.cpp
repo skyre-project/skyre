@@ -37,7 +37,7 @@ extern "C" void bnet_OptionalBuffer_Reset(void* buffer);  // 1412c8720
 extern "C" void* bnet_Buffer_Close_6dff0(void* self);  // 14126dff0: destructor
 
 template <size_t kRoom>
-static __forceinline void Destroy(bnet::FixedString<kRoom>* text) {
+static __forceinline void Destroy(bnet::FixedString<kRoom>* text) noexcept {
     ((bnet::Vector<char>*)text)->FreeBlock();
 }
 
@@ -49,7 +49,7 @@ static __forceinline void Reset(Optional<bnet::FixedString<kRoom>>* text) {
     text->hasValue = false;
 }
 
-extern "C" void sub_1412c8980(Parameters* self) {
+extern "C" void sub_1412c8980(Parameters* self) noexcept {
     if (self->hasUnka70)
         bnet_Optional_Reset_ca3e0(self->unka70);
     if (self->hasUnk7c8)

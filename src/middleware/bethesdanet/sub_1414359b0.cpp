@@ -28,7 +28,7 @@ extern "C" char DAT_141b164c8[];  // vtables of the class
 extern "C" char DAT_141b16500[];
 
 // `session` is a parameter that the caller passes by value: its share ends here.
-extern "C" SessionOperation* sub_1414359b0(SessionOperation* self, msvc::SharedPointer* session, void* const* unk50, const Callback* callback) {
+extern "C" SessionOperation* sub_1414359b0(SessionOperation* self, msvc::SharedPointer* session, void* const* unk50, const Callback* callback) noexcept {
     bnet::ConstructBase(&self->base);
     bnet::Construct(&self->base.async);
     self->base.vtbl = bnet_TerminateNotificationsOperation_vftable;

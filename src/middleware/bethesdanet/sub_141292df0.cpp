@@ -22,7 +22,7 @@ extern "C" void FreeBlockAndNull(void** pp);  // 14010d6a0
 extern "C" void FreeBlockAndNull_Member08(char* a);  // 140ce7b10
 extern "C" void BSPlatform_ContentId_dtor(char* self);  // 14125ad10
 
-extern "C" void sub_141292df0(Struct_141292df0_self* self) {
+extern "C" void sub_141292df0(Struct_141292df0_self* self) noexcept {
     try {
         self->vtbl = BSPlatform_BSBNETFile_download_vftable;
         BSPlatform_BSBNETFile_download_Clear((char*)self);

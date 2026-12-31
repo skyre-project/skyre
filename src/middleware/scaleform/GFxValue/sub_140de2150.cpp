@@ -1,7 +1,7 @@
 // name: GASBlurFilterProto::`scalar deleting destructor'  // src: SCALEFORM_SDK (slot 2 of GASBlurFilterProto's vtable 141a3a860 in the GFx 3.3.94 library)
 // sub_140de2150: ctor for 0x148-byte object (3 vtables, base inits); optional virtual dispatch or sized free on flags.
+#include "gfx_delete.h"
 #include "types/GMemoryHeap.h"
-#include <windows.h>
 #include "global_names.h"  // global names
 
 namespace {
@@ -35,9 +35,8 @@ extern "C" GMemoryHeap* DAT_143275ae0;
 
 extern "C" void GASPrototypeBase_dtor(Rec* r);  // 140d11840
 extern "C" void GASBitmapFilterObject_dtor(char* a);  // 140ddd750
-extern "C" void crt_global_delete();  // 141177a80
 
-extern "C" void* sub_140de2150(Struct_140de2150_self* prototype /* src: GUESS (medium) */, char flags) {
+extern "C" void* sub_140de2150(Struct_140de2150_self* prototype /* src: GUESS (medium) */, unsigned flags) {
     Struct_140de2150_self* self = prototype;
     self->vtbl = GASPrototype_GASBlurFilterObject_GASEnvironment_vftable;
     self->unk20 = GASPrototype_GASBlurFilterObject_GASEnvironment_vftable_20;
@@ -47,13 +46,6 @@ extern "C" void* sub_140de2150(Struct_140de2150_self* prototype /* src: GUESS (m
     self->vtbl = GASBlurFilterObject_vftable;
     self->unk20 = GASBlurFilterObject_vftable_GASObjectInterface;
     GASBitmapFilterObject_dtor((char*)self);
-    if (flags & 1) {
-        if (!(flags & 4)) {
-            GMemoryHeap* g = GMemory_pGlobalHeap;
-            g->vtbl->Free(g, self);
-            return self;
-        }
-        ((void (*)(void*, unsigned))crt_global_delete)(self, 0x148);
-    }
+    gfx::FinishDelete(self, flags, 0x148);
     return self;
 }

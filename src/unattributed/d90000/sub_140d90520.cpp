@@ -52,7 +52,7 @@ extern "C" char* GRefCountNTSImpl_Release(char* a);  // 140cf3270
 extern "C" char* GASTextFieldObject_GetIMECompositionStringStyles(char* a);  // 140d922c0
 extern "C" char* GFxTextEditorKit_CreateCompositionString(char* a);  // 140e51500
 extern "C" void CopyMaskedEntries(char* a, char* b);  // 140e53ae0
-extern "C" void Initialize_53920(char* a, char* b, unsigned long long c);  // 140e53920
+extern "C" void GFxTextCompositionString_SetText(char* a, char* b, unsigned long long c);  // 140e53920
 extern "C" unsigned long long GFxTextEditorKit_GetCursorPos(char* a);  // 140e51d30
 extern "C" void sub_140e538a0(char* a, char* b);
 extern "C" char DAT_141a273a8[];
@@ -74,7 +74,7 @@ extern "C" char* sub_140d90520(GFxEditTextCharacter* self /* src: GUESS (medium)
             if (name)
                 CopyMaskedEntries((char*)handle, name);
         }
-        Initialize_53920((char*)handle, str_Empty_15, 0xFFFFFFFFFFFFFFFFull);
+        GFxTextCompositionString_SetText((char*)handle, str_Empty_15, 0xFFFFFFFFFFFFFFFFull);
         Opaque_140d90520_id* id = (Opaque_140d90520_id*)GFxTextEditorKit_GetCursorPos(((Struct_140d90520_unk118*)self->textDocView)->editorKit);  // src: GUESS (low) (key derived from owner+0x180)
         sub_140e538a0((char*)handle, (char*)id);
         owner = (Struct_140d90520_owner*)((char* (*)(char*))(*(const GFxEditTextCharacter_vtbl**)((char*)self))->GetMovieRoot)((char*)self);  // vtable slot +0xa8 on self; class: GUESS (confidence: medium) (read, not recorded)

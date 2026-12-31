@@ -11,7 +11,8 @@ static_assert(offsetof(CollectionMedia, collectionId) == 0x5A8, "CollectionMedia
 extern "C" void bnet_Mods_ConvertMediaItem(const void* json, void* image, long long* error, const void* request);  // 141400a60: converts an image
 
 extern "C" void sub_1413fe710(const void* json, CollectionMedia* media, long long* error, const void* request) {
-    JsonReadContext context = {"ConvertCollectionMediaUploadStatusResponse", json, error, request};
-    if (bnet_Json_ReadString_Required(&context, "response.collection_id", &media->collectionId, false, false))
-        bnet::ReadWith(&context, "response", bnet_Mods_ConvertMediaItem, media->image, FindJsonMemberDefault);
+    const JsonReadContext texts = {"ConvertCollectionMediaUploadStatusResponse", json, error, request};
+    const JsonReadContext texts2 = {"ConvertCollectionMediaUploadStatusResponse", json, error, request};
+    if (bnet_Json_ReadString_Required(&texts, "response.collection_id", &media->collectionId, false, false))
+        bnet::ReadWith(&texts2, "response", bnet_Mods_ConvertMediaItem, media->image, FindJsonMemberDefault);
 }

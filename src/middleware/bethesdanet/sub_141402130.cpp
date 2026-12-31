@@ -10,7 +10,7 @@ struct Struct_141402130_self {
 };
 static_assert(sizeof(Struct_141402130_self) == 0x18, "Struct_141402130_self layout");
 }
-extern "C" void Entry_dtor_6e8c0(void* p);  // 14126e8c0
+extern "C" void BinaryReleaseInfo_dtor(void* p);  // 14126e8c0
 extern "C" long long DAT_143356368;
 extern "C" void* DAT_143356370;
 
@@ -21,7 +21,7 @@ extern "C" long long sub_141402130(Struct_141402130_self* self, char* buf, long 
         if (p != end) {
             do {
                 if (p)
-                    Entry_dtor_6e8c0(p);
+                    BinaryReleaseInfo_dtor(p);
                 p += 0x108;
             } while (p != end);
             p = self->buffer;

@@ -31,7 +31,7 @@ extern "C" void sub_140d8dd60(GASPrototype_GASTextFieldObject_GASEnvironment* se
     GMemory_pGlobalHeap->vtbl->Free(GMemory_pGlobalHeap, dataBuf);
     int* p = (int*)self->unk68;
     if (p) {
-        if ((*p)-- == 1)
+        if (--*p == 0)
             GMemory_pGlobalHeap->vtbl->Free(GMemory_pGlobalHeap, p);
     }
     GASObject_dtor((char*)self);

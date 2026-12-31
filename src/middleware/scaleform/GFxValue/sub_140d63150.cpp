@@ -64,7 +64,7 @@ extern "C" bool sub_140d63150(char* movieRoot /* src: GUESS (medium) */, GFxButt
             GRefCountNTSImpl_Release(unk08);
             GRefCountNTSImpl_Release(unk08);
         } else {
-            if ((weakProxy->refCount)-- == 1) {
+            if (--weakProxy->refCount == 0) {
                 void* obj = GMemory_pGlobalHeap;
                 (*(void (**)(void*, void*))(*(char**)obj + 0x60))(obj, weakProxy);
             }

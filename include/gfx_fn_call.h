@@ -70,10 +70,13 @@ enum PropertyFlags : unsigned char {  // src: GUESS (confidence: medium) (the bi
     kReadOnly = 4,
 };
 
+__forceinline bool SetMemberRaw(void* objectInterface, StringContext* strings, const void* name, const void* value, const unsigned char* flags) {
+    using Function = bool (*)(void*, StringContext*, const void* name, const void* value, const unsigned char* flags);
+    return ((Function)(*(const GASObjectSlots_vtbl**)objectInterface)->SetMemberRaw)(objectInterface, strings, name, value, flags);
+}
 __forceinline bool SetMemberRaw(void* objectInterface, StringContext* strings, const void* name, const void* value,
                                 unsigned char flags = kPropertyNormal) {
-    using Function = bool (*)(void*, StringContext*, const void* name, const void* value, const unsigned char* flags);
-    return ((Function)(*(const GASObjectSlots_vtbl**)objectInterface)->SetMemberRaw)(objectInterface, strings, name, value, &flags);
+    return SetMemberRaw(objectInterface, strings, name, value, &flags);
 }
 
 __forceinline bool GetMemberRaw(void* objectInterface, StringContext* strings, const void* name, void* value) {

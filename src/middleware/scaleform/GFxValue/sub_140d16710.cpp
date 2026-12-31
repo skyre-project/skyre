@@ -1,8 +1,8 @@
 // name: GASSuperObject::`scalar deleting destructor'  // src: SCALEFORM_SDK (slot 2 of GASSuperObject's vtable 141a288b0 in the GFx 3.3.94 library)
 // sub_140d16710: release four refcounted members of self, reset slots, then vcall-0x60 or free(self, 0x98) per flags.
+#include "gfx_delete.h"
 #include "types/GMemoryHeap.h"
 #include "types/GVClass_141a288b0.h"
-#include <windows.h>
 #include <intrin.h>
 #include <string.h>
 #include <stdint.h>
@@ -19,7 +19,6 @@ struct Struct_relobj_a0 {
 
 extern "C" void GRefCountBaseGC_323_ReleaseInternal(char* self);  // 140cf6c80
 extern "C" void GASObject_dtor(char* self);  // 140d116d0
-extern "C" void crt_global_delete();  // 141177a80
 extern "C" GMemoryHeap* DAT_143275ae0;
 
 namespace {
@@ -34,7 +33,7 @@ __forceinline void relobj(char* o) {
 }
 }
 
-extern "C" GVClass_141a288b0* sub_140d16710(GVClass_141a288b0* self, unsigned char flags /* src: GUESS (medium) */) {
+extern "C" GVClass_141a288b0* sub_140d16710(GVClass_141a288b0* self, unsigned flags /* src: GUESS (medium) */) {
     unsigned char f0 = self->weakFlags;
     if (!(f0 & 2)) {
         relobj((char*)self->function);
@@ -47,13 +46,6 @@ extern "C" GVClass_141a288b0* sub_140d16710(GVClass_141a288b0* self, unsigned ch
     relobj((char*)self->savedPrototype);
     relobj((char*)self->superPrototype);
     GASObject_dtor((char*)self);
-    if (flags & 1) {
-        if (!(flags & 4)) {
-            GMemoryHeap* g = GMemory_pGlobalHeap;
-            g->vtbl->Free(g, self);
-            return self;
-        }
-        ((void (*)(char*, int))crt_global_delete)((char*)self, 0x98);
-    }
+    gfx::FinishDelete((char*)self, flags, 0x98);
     return self;
 }

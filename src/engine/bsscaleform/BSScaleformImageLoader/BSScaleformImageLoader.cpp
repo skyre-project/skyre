@@ -1,5 +1,6 @@
 // BSScaleformImageLoader: the methods of the class, one per function of the original (docs/code-layout.md).
 // Layout: types/BSScaleformImageLoader.h
+#include "gfx_delete.h"
 #include "public_slots.h"
 #include "engine_slots.h"
 #include "types/BSResource__StreamBase.h"
@@ -14,7 +15,6 @@
 #include <stdint.h>
 #include <stddef.h>
 #include <new>
-#include <windows.h>
 #include "types/Struct_14117acc0.h"
 #include <math.h>
 #include "skd_ints.h"
@@ -138,7 +138,6 @@ extern "C" bool BSScaleformImageLoader_FindTexture(clib::BSTScatterTable* self, 
 extern "C" long long GImage_ReadPng_863d0(long long* a1, long long a2);  // 1411863d0
 extern "C" void* DAT_1418ef390[];
 extern "C" void* DAT_141a9aed0[];
-extern "C" void* DAT_143275ae0;
 extern "C" char DAT_143331f40[];
 extern "C" BSScaleformManager* DAT_14369b060;
 namespace {
@@ -258,7 +257,6 @@ struct RefSlot {
 }
 extern "C" void BSScaleformImageLoader_ClearEntries(void* p);  // 1411738a0
 extern "C" void GRefCountImplCore_dtor_f3100(void** a);  // 140cf3100
-extern "C" void crt_global_delete(void* block, unsigned int size);  // 141177a80
 extern "C" char DAT_141a9af88[];
 extern "C" char DAT_141a9a998[];
 namespace {
@@ -494,22 +492,14 @@ long long BSScaleformImageLoader::RemoveTexture(char* name /* src: GUESS (low) *
 
 // sub_141173a50  name: BSScaleformImageLoader::~BSScaleformImageLoader  // src: COMMONLIB (vtable slot 0x0: virtual ~BSScaleformImageLoader())
 // BSScaleformImageLoader scalar deleting dtor (sub_141173a50)
-BSScaleformImageLoader* BSScaleformImageLoader::DeletingDtor(unsigned int flags /* src: GUESS (high) */) {
+BSScaleformImageLoader* BSScaleformImageLoader::DeletingDtor(unsigned flags /* src: GUESS (high) */) {
     SKD_FN(141173a50);
     ((void**)this)[0] = BSScaleformImageLoader_vftable;
     BSScaleformImageLoader_ClearEntries(((void**)this) + 4);  // BSScaleformImageLoader::ClearEntries  // src: GUESS (low)
     ((void**)this)[0] = GFxState_vftable;
     GRefCountImplCore_dtor_f3100((void**)this);  // src: GUESS (low)
-    if (flags & 1) {
-        if (!(flags & 4)) {
-            // Deleting path: hand the object to the global manager's vtable slot 0x60 (free).
-            void* manager = GMemory_pGlobalHeap;  // src: GUESS (medium)
-            ((GMemoryHeap*)manager)->vtbl->Free((GMemoryHeap*)manager, this);
-            return this;  // src: GUESS (low)
-        }
-        crt_global_delete(this, 0x48);
-    }
-    return this;  // src: GUESS (low)
+    gfx::FinishDelete(this, flags, 0x48);
+    return this;
 }
 
 // sub_14117b660  name: BSScaleformImageLoader::LoadProtocolImage  // src: FO4_PDB (?LoadProtocolImage@BSScaleformImageLoader@@UEAAPEAVImage@Render@Scaleform@@AEBVImageCreateInfo@GFx@4@AEBVString@4@@Z, best candidate within its source file (tools: small pool), confidence: medium: score 8.8, 2.8 above the next one)
@@ -531,7 +521,7 @@ long long BSScaleformImageLoader::LoadProtocolImage(Struct_14117acc0* ctx /* src
         TblGuard g;  // src: GUESS (medium) (holds the new table being built)
         g.p = 0;
         int alloc_flags = 2;  // src: GUESS (low)
-        g.p = (long long*)((void* (*)(void*, unsigned long long, int*))(*(GMemoryHeap**)&GMemory_pGlobalHeap)->vtbl->Alloc_A)((*(GMemoryHeap**)&GMemory_pGlobalHeap), 0x28 * capacity + 0x10, &alloc_flags);  // class: GUESS (confidence: medium) (read, not recorded)
+        g.p = (long long*)((void* (*)(void*, unsigned long long, int*))GMemory_pGlobalHeap->vtbl->Alloc_A)(GMemory_pGlobalHeap, 0x28 * capacity + 0x10, &alloc_flags);  // class: GUESS (confidence: medium) (read, not recorded)
         g.p[0] = 0;
         g.p[1] = capacity - 1;
         if (capacity) {
@@ -558,13 +548,13 @@ long long BSScaleformImageLoader::LoadProtocolImage(Struct_14117acc0* ctx /* src
                     void* o = ent->image;  // src: GUESS (medium) (value object)
                     if (o) ((void (*)(void*))RefCountImpl_Release)(o);
                     if (_InterlockedExchangeAdd((volatile long*)&obj->refCount, -1) == 1)
-                        (*(GMemoryHeap**)&GMemory_pGlobalHeap)->vtbl->Free((*(GMemoryHeap**)&GMemory_pGlobalHeap), obj);
+                        GMemory_pGlobalHeap->vtbl->Free(GMemory_pGlobalHeap, obj);
                     ent->nextInChain = -2;
                 }
                 entry_off += 0x28;
                 --remaining;
             } while (remaining);
-            (*(GMemoryHeap**)&GMemory_pGlobalHeap)->vtbl->Free((*(GMemoryHeap**)&GMemory_pGlobalHeap), (void*)table_slot->table);
+            GMemory_pGlobalHeap->vtbl->Free(GMemory_pGlobalHeap, (void*)table_slot->table);
         }
         table_slot->table = (long long)g.p;
         g.p = 0;
@@ -580,13 +570,13 @@ long long BSScaleformImageLoader::LoadProtocolImage(Struct_14117acc0* ctx /* src
                     void* o = ((Struct_14117b660_base*)((char*)base + entry_off))->image;  // src: GUESS (medium) (value object)
                     if (o) ((void (*)(void*))RefCountImpl_Release)(o);
                     if (_InterlockedExchangeAdd((volatile long*)&((Struct_14117b660_ULL*)(((Struct_14117b660_base_b*)((char*)base + entry_off))->keyString & ~3ULL))->refCount[0], -1) == 1)
-                        (*(GMemoryHeap**)&GMemory_pGlobalHeap)->vtbl->Free((*(GMemoryHeap**)&GMemory_pGlobalHeap), (void*)(((Struct_14117b660_base*)((char*)base + entry_off))->keyString & ~3ULL));
+                        GMemory_pGlobalHeap->vtbl->Free(GMemory_pGlobalHeap, (void*)(((Struct_14117b660_base*)((char*)base + entry_off))->keyString & ~3ULL));
                     ((Struct_14117b660_base*)((char*)base + entry_off))->nextInChain = -2;
                 }
                 entry_off += 0x28;
                 --remaining;
             } while (remaining);
-            result = (Struct_14117b660_result*)((long long (*)(void*, long long))(*(GMemoryHeap**)&GMemory_pGlobalHeap)->vtbl->Free)((*(GMemoryHeap**)&GMemory_pGlobalHeap), table_slot->table);
+            result = (Struct_14117b660_result*)((long long (*)(void*, long long))GMemory_pGlobalHeap->vtbl->Free)(GMemory_pGlobalHeap, table_slot->table);
             table_slot->table = 0;
         }
         return (long long)result;

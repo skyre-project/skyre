@@ -8,11 +8,16 @@ struct Vec3 {
     char* last;
     char* cap;
 };
+// std::_Deallocate: whether the distance between a block that was aligned by hand and the allocated address below it is impossible.
+static __forceinline bool IsBadShift(unsigned long long shift) {
+    return shift < 8 || shift > 39;
+}
+
 static __forceinline void VecFree(char* p, unsigned long long bytes) {
     if (bytes >= 0x1000) {
         bytes += 0x27;
         char* h = *(char**)(p - 8);
-        if ((unsigned long long)(p - h - 8) <= 0x1f)
+        if (!IsBadShift((unsigned long long)(p - h)))
             p = h;
         else
             _invalid_parameter_noinfo_noreturn();

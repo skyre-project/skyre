@@ -1,12 +1,8 @@
-// GFxGlyphParam -- Scaleform class: a Scaleform library class (src: SCALEFORM_SDK): names, offsets and types: SCALEFORM_SDK,
-// inherited members flattened into the class; named by the declarations of retail functions (mwsdk.py); a function takes it only when its retail accesses fit this layout (mwsdk rows) and its object code stays identical (asttype).
-// Layout from the accesses in the code and the names' source (docs/naming.md).
-// First generated from CommonLib-based layout data; hand-maintained since
+// GFxGlyphParam -- what a glyph in the cache looks like; the key of its place in the textures.
+// Names, offsets and types: src: SCALEFORM_SDK (GFxGlyphParam.h)
 #pragma once
 #include <stddef.h>
 #include <stdint.h>
-#include "types/_nested.h"
-#include "types/_hk.h"
 
 struct GFxFontResource;
 
@@ -19,14 +15,24 @@ struct GFxGlyphParam {
     uint8_t BlurY;                            // 0D
     uint8_t BlurStrength;                     // 0E
     uint8_t FlagsEx;                          // 0F
-};
 
+    __forceinline void Clear() {
+        pFont = nullptr;
+        GlyphIndex = 0;
+        FontSize = 0;
+        Flags = 0;
+        BlurX = 0;
+        BlurY = 0;
+        BlurStrength = 16;  // 16ths
+        FlagsEx = 0;
+    }
+    __forceinline bool operator==(const GFxGlyphParam& other) const {
+        return pFont == other.pFont && GlyphIndex == other.GlyphIndex && FontSize == other.FontSize && Flags == other.Flags &&
+               BlurX == other.BlurX && BlurY == other.BlurY && BlurStrength == other.BlurStrength && FlagsEx == other.FlagsEx;
+    }
+    __forceinline size_t Hash() const {
+        const size_t address = (size_t)pFont;
+        return address ^ address >> 6 ^ GlyphIndex ^ FontSize ^ Flags ^ BlurX ^ (size_t)BlurY << 1 ^ BlurStrength ^ FlagsEx;
+    }
+};
 static_assert(sizeof(GFxGlyphParam) == 0x10, "GFxGlyphParam layout");
-static_assert(offsetof(GFxGlyphParam, pFont) == 0x00, "GFxGlyphParam layout");
-static_assert(offsetof(GFxGlyphParam, GlyphIndex) == 0x08, "GFxGlyphParam layout");
-static_assert(offsetof(GFxGlyphParam, FontSize) == 0x0A, "GFxGlyphParam layout");
-static_assert(offsetof(GFxGlyphParam, Flags) == 0x0B, "GFxGlyphParam layout");
-static_assert(offsetof(GFxGlyphParam, BlurX) == 0x0C, "GFxGlyphParam layout");
-static_assert(offsetof(GFxGlyphParam, BlurY) == 0x0D, "GFxGlyphParam layout");
-static_assert(offsetof(GFxGlyphParam, BlurStrength) == 0x0E, "GFxGlyphParam layout");
-static_assert(offsetof(GFxGlyphParam, FlagsEx) == 0x0F, "GFxGlyphParam layout");

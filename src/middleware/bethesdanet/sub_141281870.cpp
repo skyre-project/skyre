@@ -2,7 +2,7 @@
 // locals: src: GUESS (confidence: medium) (named from their use)
 // sub_141281870: release two callback slots (+0x88/+0x80 and +0x10/+0x8), return second callback result
 #include "types/Struct_141281810.h"
-extern "C" void* sub_141281870(Struct_141281810* self) {
+extern "C" void* sub_141281870(Struct_141281810* self) noexcept {
     void* r;
     try {
         void (*function)(void*) = *(void (**)(void*))(&self->resultDeleter);

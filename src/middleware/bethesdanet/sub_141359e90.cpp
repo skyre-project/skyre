@@ -22,13 +22,13 @@ struct Item {
     void* unkab50;                      // ab50
 };
 static_assert(offsetof(Item, unkaa18) == 0xAA18 && offsetof(Item, groups) == 0xAB38 && sizeof(Item) == 0xAB58, "Item layout");
-extern "C" void std_vector_dtor_6e6c0(PartList* self);  // 14126e6c0: destructors of the members
-extern "C" void std_vector_dtor_6e7a0(void* self);  // 14126e7a0
-extern "C" void bnet_FixedVector_dtor_6dfc0(void* self);  // 14126dfc0
-extern "C" void bnet_FixedVector_dtor_6df90(void* self);  // 14126df90
-extern "C" void bnet_AccountRecord_dtor(void* self);  // 14126ee30
-extern "C" void bnet_Mods_ContentBase_dtor(Item* self);  // 14126eab0: the one of the base class
-extern "C" void CRT_EHVectorDestructorIterator(void* array, size_t size, size_t count, void (*destroy)(void* item));  // 1415a7e5c: destroys an array
+extern "C" void std_vector_dtor_6e6c0(PartList* self) throw(...);  // 14126e6c0: destructors of the members
+extern "C" void std_vector_dtor_6e7a0(void* self) throw(...);  // 14126e7a0
+extern "C" void bnet_FixedVector_dtor_6dfc0(void* self) throw(...);  // 14126dfc0
+extern "C" void bnet_FixedVector_dtor_6df90(void* self) throw(...);  // 14126df90
+extern "C" void bnet_AccountRecord_dtor(void* self) throw(...);  // 14126ee30
+extern "C" void bnet_Mods_ContentBase_dtor(Item* self) throw(...);  // 14126eab0: the one of the base class
+extern "C" void CRT_EHVectorDestructorIterator(void* array, size_t size, size_t count, void (*destroy)(void* item)) throw(...);  // 1415a7e5c: destroys an array
 
 static __forceinline void DestroyGroups(bnet::Vector<Group>* groups) {
     if (!groups->first)
@@ -49,7 +49,7 @@ static __forceinline void Destroy(Item* item) {
     bnet_Mods_ContentBase_dtor(item);
 }
 
-extern "C" void sub_141359e90(bnet::Vector<Item>* self) {
+extern "C" void sub_141359e90(bnet::Vector<Item>* self) noexcept {
     if (!self->first)
         return;
     bnet::DestroyItems(self->first, self->last, [](Item* item) { Destroy(item); });

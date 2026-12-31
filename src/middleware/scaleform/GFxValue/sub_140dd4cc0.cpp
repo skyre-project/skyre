@@ -219,13 +219,13 @@ extern "C" GFxASCharacter* sub_140dd4cc0(GFxIMEManager* imeManager /* src: GUESS
                     if ((curFlags & 2) != 0) {
                         Obj* o = (Obj*)strStatus;
                         curFlags &= ~2u;
-                        if ((((Struct_140dd4cc0_o*)o)->RefCount)-- == 1)
+                        if (--((Struct_140dd4cc0_o*)o)->RefCount == 0)
                             GASStringNode_ReleaseNode(o);
                     }
                     {
                         Obj* o = (Obj*)strLang;
                         flags = curFlags & ~1u;
-                        if ((((Struct_140dd4cc0_o*)o)->RefCount)-- == 1)
+                        if (--((Struct_140dd4cc0_o*)o)->RefCount == 0)
                             GASStringNode_ReleaseNode(o);
                     }
                     if (matched) {

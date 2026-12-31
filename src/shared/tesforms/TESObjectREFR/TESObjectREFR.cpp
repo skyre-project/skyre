@@ -1,3 +1,4 @@
+#include "types/bhkRigidBodyCinfo.h"
 #include "types/BGSDestructibleObjectForm.h"
 #include "slot_call.h"
 #include "types/BGSLargeRefData.h"
@@ -638,26 +639,6 @@ static_assert(sizeof(Struct_1402ebd20_c) == 0x28, "Struct_1402ebd20_c layout");
 }
 
 // hkpBvShape in sub_1402ebd20: the class is the one whose methods it is passed to; src: GUESS (confidence: medium)
-
-namespace {
-// Struct_1402ebd20_cinfo: the part of an object this function uses; src: SHAPE (a view, class not known)
-struct Struct_1402ebd20_cinfo {
-    unsigned char _pad_0[0x8];
-    void* shape;                        // 08  src: GUESS (medium)
-    unsigned char _pad_10[0x8];
-    void* entries;                        // 18  src: GUESS (medium)
-    unsigned char entryCount[0x4];  // +20  src: GUESS (medium)
-    unsigned char capacity[0xC];  // +24  src: GUESS (medium)
-    unsigned int collisionFilterInfo;                 // 30  src: GUESS (medium)
-    unsigned char _pad_34[0x1C];
-    unsigned char position[0x10];  // +50  src: GUESS (medium)
-    unsigned char rotation[0x9C];  // +60  src: GUESS (medium)
-    char motionType;                         // FC  src: GUESS (medium)
-    unsigned char _pad_FD[0x2];
-    char qualityType;                         // FF  src: GUESS (low)
-};
-static_assert(sizeof(Struct_1402ebd20_cinfo) == 0x100, "Struct_1402ebd20_cinfo layout");
-}
 
 namespace {
 // Struct_1402eefc0_outVec: the part of an object this function uses; src: SHAPE (a view, class not known)
@@ -6192,27 +6173,27 @@ void TESObjectREFR::InitHavokForPlaceableWater() {
         m->memSizeAndFlags = 0x38;
         void* shape = hkpBvShape_ctor(m, shapeEntry, placeableWater);
         hkReferencedObject_RemoveReference(placeableWater);
-        alignas(16) char cinfo[0x180];
-        bhkRigidBodyCinfo_ctor(cinfo);
-        ((Struct_1402ebd20_cinfo*)cinfo)->shape = shape;
+        bhkRigidBodyCinfo cinfo;
+        bhkRigidBodyCinfo_ctor(&cinfo);
+        cinfo.shape = (hkpShape*)shape;
         char hasKeyword = this->HasKeywordHelper((BGSKeyword*)(BGSDefaultObjectManager_GetDefaultObject(0xcb)));
         char motionType;
         if (hasKeyword) {
-          ((Struct_1402ebd20_cinfo*)cinfo)->qualityType = 9;
+          cinfo.hk.qualityType = 9;
           motionType = 4;
         } else {
           motionType = 5;
         }
-        ((Struct_1402ebd20_cinfo*)cinfo)->motionType = motionType;
-        _mm_store_ps((float*)&((Struct_1402ebd20_cinfo*)cinfo)->position[0], _mm_load_ps(positionScaled));
-        _mm_store_ps((float*)&((Struct_1402ebd20_cinfo*)cinfo)->rotation[0], _mm_load_ps((float*)rotationBits));
-        *(unsigned*)cinfo = 0x2000b;
-        ((Struct_1402ebd20_cinfo*)cinfo)->collisionFilterInfo = 0x2000b;
+        cinfo.hk.motionType = motionType;
+        _mm_store_ps((float*)&cinfo.hk.position, _mm_load_ps(positionScaled));
+        _mm_store_ps((float*)&cinfo.hk.rotation, _mm_load_ps((float*)rotationBits));
+        cinfo.collisionFilterInfo = 0x2000b;
+        cinfo.hk.collisionFilterInfo = 0x2000b;
         unsigned previousTag = tls_memContext;
         tls_memContext = 0x33;
         Struct_1402ebd20_v62* rigidBody = (Struct_1402ebd20_v62*)MemoryManager_Allocate_0b9f0(0x40);
         if (rigidBody)
-          rigidBody = (Struct_1402ebd20_v62*)bhkRigidBody_ctor_f7c40(rigidBody, cinfo);
+          rigidBody = (Struct_1402ebd20_v62*)bhkRigidBody_ctor_f7c40(rigidBody, &cinfo);
         if (rigidBody) {
           _InterlockedIncrement((volatile long*)&rigidBody->refCount);
           body = (bhkSerializable*)rigidBody;
@@ -6235,7 +6216,7 @@ void TESObjectREFR::InitHavokForPlaceableWater() {
           *(unsigned short*)&waterCollision->flags &= 0xff7f;
         waterCollision->SetBody((bhkSimpleShapePhantom*)body);
         tls_memContext = entryTag;
-        FreeArr((int*)&((Struct_1402ebd20_cinfo*)cinfo)->entryCount[0], (int*)&((Struct_1402ebd20_cinfo*)cinfo)->capacity[0], ((Struct_1402ebd20_cinfo*)cinfo)->entries);
+        FreeArr(&cinfo.properties.size, &cinfo.properties.capacityAndFlags, cinfo.properties.data);
         hkReferencedObject_RemoveReference(placeableWater);
         tls_memContext = outerTag;
         waterNode = rootNode;

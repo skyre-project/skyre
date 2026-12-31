@@ -2110,7 +2110,7 @@ BSEventNotifyControl TESNPC::ProcessEvent_1403beed0(MenuOpenCloseEvent* a_event 
         void* sink = nullptr;
         if ((char*)self - 0x188)
             sink = (void*)dispatchArg;
-        BSTEventSource_UnregisterSink((char*)&((UI*)UI_pInstance)->sinks.data, sink);  // BSTEventSource::RemoveSink
+        BSTEventSource_UnregisterSink((char*)&((UI*)UI_pInstance)->menuOpenClose, sink);  // BSTEventSource::RemoveSink
     }
     return BSEventNotifyControl::kContinue;
 }

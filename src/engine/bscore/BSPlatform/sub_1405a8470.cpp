@@ -96,8 +96,8 @@ __forceinline void OnContentChanged(SharedEvent* event, int kind) {
     if (kind == 0xDC)
         return;
     ContentData content;
-    BSPlatform_ContentId_ContentId_Copy(&content, &changed->content.unk0D0);
-    BSPlatform_BSBethesdaPlatform_Mods_Telemetry_SendBundleViewEvent(g_pBSPlatform_BSBethesdaPlatform, &content, TextOf(changed->content.unk0B0.text), TextOf(changed->content.unk048.text), changed->content.unk259);
+    BSPlatform_ContentId_ContentId_Copy(&content, &changed->content.contentId);
+    BSPlatform_BSBethesdaPlatform_Mods_Telemetry_SendBundleViewEvent(g_pBSPlatform_BSBethesdaPlatform, &content, TextOf(changed->content.unk0B0.text), TextOf(changed->content.authorId.text), changed->content.price.isBundle);
 }
 
 // Kind 0xD5: a list of Creations, each one asked for again.
@@ -106,7 +106,7 @@ __forceinline void OnContentList(SharedEvent* event) {
     for (unsigned i = 0; i < list->contents.size; ++i) {
         UserContent* content = &list->contents.data[i];
         MarketplaceContent_AddOrUpdate((MarketplaceContentRecord*)content);
-        const long long request = BNETRequester_StartRequest_f4ee0(g_pRequester, 0xD6, TextOf(content->unk0D0.unk18.text), false);
+        const long long request = BNETRequester_StartRequest_f4ee0(g_pRequester, 0xD6, TextOf(content->contentId.unk18.text), false);
         BNETRequester_SetRequestText(g_pRequester, request, TextOf(event->object->name.text));
     }
 }

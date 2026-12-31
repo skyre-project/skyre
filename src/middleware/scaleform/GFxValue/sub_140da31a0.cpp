@@ -81,7 +81,7 @@ __forceinline void Slot(char* a1, char* v4, char** v7, int k, const char* s, siz
     ++((Struct_Slot_v35*)v35)->unk10;
     (*(void (**)(void*, char**, unsigned long long**, char*, char*))(*(char**)&((GASMatrixObject*)v4)->objectInterface + 0x50))(
         (char*)&((GASMatrixObject*)v4)->objectInterface, v7, &v35, v8, &v34);
-    if ((((Struct_Slot_v35*)v35)->unk10)-- == 1)
+    if (--((Struct_Slot_v35*)v35)->unk10 == 0)
         GASStringNode_ReleaseNode((Obj*)v35);
 }
 }

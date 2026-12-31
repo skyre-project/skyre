@@ -16,7 +16,7 @@ extern "C" void BSTArrayBase_dtor_e0ca0(void* p);  // 140ce0ca0
 extern "C" void BSTArrayHeapAllocator_Deallocate(void** holder);  // 140ce0ed0
 extern "C" void BSTArrayHeapAllocator_dtor(void* p);  // 140ce0f30
 
-extern "C" void sub_141250d40(Struct_141250d40_a1* self /* src: GUESS (high) */) {
+extern "C" void sub_141250d40(Struct_141250d40_a1* self /* src: GUESS (high) */) noexcept {
     try {
         if (*(void**)self) {
             BSTArrayHeapAllocator_Deallocate((void**)self);

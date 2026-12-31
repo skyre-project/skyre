@@ -11,7 +11,7 @@ struct Callback {
 
 }  // namespace
 
-extern "C" void sub_1414310d0(Callback* callback) {
+extern "C" void sub_1414310d0(Callback* callback) noexcept {
     if (!callback)
         return;
     callback->arguments.FreeBlock();

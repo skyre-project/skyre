@@ -1694,7 +1694,7 @@ bool TESNPC::Activate(TESObjectREFR* targetRef, TESObjectREFR* activatorRef, Opa
                     BGSAudio_PlayOneShot_598c0(raceTemplate, 0, (float*)&targetRef->data.location, nullptr);
             }
             ContainerMenu_OpenContainerMenu((char*)target, 0);
-            ::BSTEventSource_MenuOpenCloseEvent_RegisterSink((char*)&((UI*)UI_pInstance)->sinks.data, &(*(void**)&static_cast<BSTEventSink&>(*this)));
+            ::BSTEventSource_MenuOpenCloseEvent_RegisterSink((char*)&((UI*)UI_pInstance)->menuOpenClose, &(*(void**)&static_cast<BSTEventSink&>(*this)));
             return true;
         }
         if (object && !RTDynamicCast_a97da(object, 0, desc_1420dba80, desc_1420df758, 0)) {

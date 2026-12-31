@@ -25,6 +25,11 @@ template <size_t kRoom> struct InlineString {
 };
 static_assert(sizeof(InlineString<512>) == 0x210, "bnet inline string layout");
 
+// The same text as the library's classes have it: it starts empty.
+template <size_t kRoom> struct InlineText : InlineString<kRoom> {
+    __forceinline InlineText() { this->Clear(); }
+};
+
 struct HttpResponseInfo {
     int status;                               // 000
     int code;                                 // 004
@@ -42,6 +47,14 @@ template <class Answer> struct CallbackParams {
     long long error;
     HttpResponseInfo response;
     void* userData;
+
+    CallbackParams() = default;
+    // The move constructor; construct is the one of the answer's class.
+    template <class Construct>
+    __forceinline CallbackParams(CallbackParams& other, Construct* construct) : operationId(other.operationId), answer(other.answer, construct), error(other.error) {
+        bnet_DownloadParams_DownloadParams_Move(&response, &other.response);
+        userData = other.userData;
+    }
 };
 static_assert(sizeof(CallbackParams<OwnedPointer>) == 0x450, "bnet CallbackParams layout");
 static_assert(offsetof(CallbackParams<OwnedPointer>, error) == 0x18, "bnet CallbackParams layout");
@@ -120,9 +133,7 @@ using MoveString512 = InlineString<512>*(InlineString<512>* self, InlineString<5
 // The move constructor of the result of a request.
 __forceinline CallbackParams<OwnedPointer>* MoveConstruct(CallbackParams<OwnedPointer>* self, CallbackParams<OwnedPointer>* other, MoveString512* moveString) {
     self->operationId = other->operationId;
-    self->answer = other->answer;
-    other->answer.object = nullptr;
-    other->answer.deleter = nullptr;
+    other->answer.MoveTo(&self->answer);
     self->error = other->error;
     self->response.status = other->response.status;
     self->response.code = other->response.code;
@@ -157,12 +168,12 @@ template <size_t kRoom> using TextCallback = Callback<FixedString<kRoom>>;
 // The empty parameters: no operation yet, no text, no error.
 template <size_t kRoom> __forceinline void ClearParams(CallbackParams<FixedString<kRoom>>* params) {
     params->operationId = ~0ull;
-    params->answer.first = nullptr;
-    params->answer.last = nullptr;
-    params->answer.end = nullptr;
+    params->answer.heap.first = nullptr;
+    params->answer.heap.last = nullptr;
+    params->answer.heap.endOfBlock = nullptr;
     params->answer.length = 0;
     params->answer.text[0] = 0;
-    params->answer.last = params->answer.first;
+    params->answer.heap.Clear();
     params->error = 0;
     ClearResponse(&params->response);
 }

@@ -50,11 +50,11 @@ namespace {
 __forceinline void release_slot(char* p) {
     if ((int)--*(int*)p <= 0) {
         char* v6 = ((Struct_release_slot_a0*)p)->unk20;
-        if ((((Struct_release_slot_v6*)v6)->unk10)-- == 1) GASStringNode_ReleaseNode((Obj*)v6);
+        if (--((Struct_release_slot_v6*)v6)->unk10 == 0) GASStringNode_ReleaseNode((Obj*)v6);
         char* v8 = ((Struct_release_slot_a0*)p)->unk18;
-        if ((((Struct_release_slot_v8*)v8)->unk10)-- == 1) GASStringNode_ReleaseNode((Obj*)v8);
+        if (--((Struct_release_slot_v8*)v8)->unk10 == 0) GASStringNode_ReleaseNode((Obj*)v8);
         char* v9 = ((Struct_release_slot_a0*)p)->unk10;
-        if ((((Struct_release_slot_v9*)v9)->unk10)-- == 1) GASStringNode_ReleaseNode((Obj*)v9);
+        if (--((Struct_release_slot_v9*)v9)->unk10 == 0) GASStringNode_ReleaseNode((Obj*)v9);
         GMemory_pGlobalHeap->vtbl->Free(GMemory_pGlobalHeap, p);
     }
 }

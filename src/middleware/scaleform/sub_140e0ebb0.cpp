@@ -1,22 +1,26 @@
 // name: GFxLogBase<GFxLoadProcess>::LogError  // src: SCALEFORM_SDK (called from a matched function 0.718; declared void GFxLogBase<GFxLoadProcess>::LogError(char const *,...)const)
-// Variadic log forwarder: resolves sub-object via a1-8 (or 0x18 if a1 null), calls its vtable slot +8 with (0x10, fmt, &va).
+// Writes an error to the log of the load states. `owner' is the second base class of a GFxLoadProcess, which has no fields of its own.
+#include <stdarg.h>
+#include "types/GFxLoadProcess.h"
+#include "types/GFxLoadStates.h"
 
 namespace {
-// Struct_140e0ebb0_subObject: a record only this function uses, as far as it is known; src: SHAPE (class not known)
-struct Struct_140e0ebb0_subObject {
-    unsigned char _pad_0[0x18];
-    long long logger;  // 18  src: GUESS (low)
+struct Log {  // GFxLog
+    virtual void Destroy(unsigned flags);
+    virtual void LogMessageVarg(int messageType, const char* format, va_list arguments);  // 08
 };
-static_assert(sizeof(Struct_140e0ebb0_subObject) == 0x20, "Struct_140e0ebb0_subObject layout");
+constexpr int kLogError = 0x10;  // src: SCALEFORM_SDK (GFxLogConstants::Log_Error)
+}  // namespace
+
+static __forceinline GFxLog* LogOfOwner(void* owner) {
+    GFxLoadProcess* process = owner ? (GFxLoadProcess*)((char*)owner - offsetof(GFxLoadProcess, unk20)) : nullptr;
+    return process->pLoadStates->pLog;
 }
-extern "C" long long sub_140e0ebb0(long long owner /* src: GUESS (low) */, const char* fmt /* src: GUESS (medium) */, ...) {
-    char* varargs = (char*)&fmt + 8;  // src: GUESS (medium) va_list start past fmt
-    long long slotPtr = owner - 8;  // src: GUESS (low) back-offset from owner
-    if (!owner)
-        slotPtr = 0x18;
-    Struct_140e0ebb0_subObject* subObject = (Struct_140e0ebb0_subObject*)(*(long long*)slotPtr);  // src: GUESS (low) pointer loaded from slot
-    long long logger = subObject->logger;  // src: GUESS (low) sub-object at +0x18
-    if (logger)
-        return (*(long long (**)(long long, int, const char*, void*))(*(long long*)logger + 8))(logger, 0x10, fmt, varargs);
-    return (long long)subObject;  // src: GUESS (low)
+
+extern "C" void sub_140e0ebb0(void* owner /* src: GUESS (low) */, const char* fmt /* src: GUESS (medium) */, ...) {
+    va_list arguments;
+    va_start(arguments, fmt);
+    if (GFxLog* log = LogOfOwner(owner))
+        ((Log*)log)->LogMessageVarg(kLogError, fmt, arguments);
+    va_end(arguments);
 }

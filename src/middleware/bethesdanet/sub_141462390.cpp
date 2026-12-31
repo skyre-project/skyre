@@ -7,7 +7,7 @@ extern "C" char DAT_141ae8920[];
 extern "C" char DAT_141afd3e0[];
 
 // locals: src: GUESS (confidence: medium) (named from their use)
-extern "C" void* sub_141462390(void** self /* src: GUESS (medium) */) {
+extern "C" void* sub_141462390(void** self /* src: GUESS (medium) */) noexcept {
     self[0] = DAT_141b1cd40;
     self[3] = DAT_141b1cd78;
     bnet_Subscription_Detach((char*)(self + 3));

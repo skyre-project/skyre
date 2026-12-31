@@ -4,7 +4,7 @@
 #include "bnet_containers.h"
 #include "msvc_shared_ptr.h"
 
-extern "C" void sub_141348bb0(msvc::RefCount* self) {
+extern "C" void sub_141348bb0(msvc::RefCount* self) noexcept {
     HMODULE* library = (HMODULE*)self->object;
     if (!library)
         return;

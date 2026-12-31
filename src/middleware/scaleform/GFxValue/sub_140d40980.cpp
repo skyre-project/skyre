@@ -1,5 +1,6 @@
 // name: GFxMovieRoot::ActionEntry::`scalar deleting destructor'  // src: GUESS (confidence: medium) (destroys the arguments, drops the function, session and action buffer and by the flags frees the entry)
 // sub_140d40980: teardown of two refcounted members at +0x30/+0x38, clears slots, optional virtual/free dispatch on a2 flags; returns this.
+#include "gfx_delete.h"
 #include "types/Struct_140d42df0.h"
 #include "types/GMemoryHeap.h"
 #include "types/Struct_140d40980.h"
@@ -26,11 +27,10 @@ static_assert(sizeof(Struct_140d40980_q) == 0x18, "Struct_140d40980_q layout");
 extern "C" void GArray_GASValue_2_GArrayDefaultPolicy_dtor(void* p);  // 140d3f180
 extern "C" void GRefCountNTSImpl_Release(void* p);  // 140cf3270
 extern "C" void GRefCountBaseGC_323_ReleaseInternal(char* self);  // 140cf6c80
-extern "C" void crt_global_delete();  // 141177a80
 extern "C" GMemoryHeap* DAT_143275ae0;
 
 // locals: src: GUESS (confidence: high) (named from their use)
-extern "C" Struct_140d40980* sub_140d40980(Struct_140d40980* self, char flags /* src: GUESS (medium) */) {
+extern "C" Struct_140d40980* sub_140d40980(Struct_140d40980* self, unsigned flags /* src: GUESS (medium) */) {
     GArray_GASValue_2_GArrayDefaultPolicy_dtor(((Struct_140d40980_self*)self)->argArray);
     unsigned char ownFlags = self->weakRefFlags;
     if ((ownFlags & 2) == 0) {
@@ -62,13 +62,6 @@ extern "C" Struct_140d40980* sub_140d40980(Struct_140d40980* self, char flags /*
     char* s = (char*)self->character;
     if (s)
         GRefCountNTSImpl_Release(s);
-    if ((flags & 1) != 0) {
-        if ((flags & 4) == 0) {
-            GMemoryHeap* g = GMemory_pGlobalHeap;
-            g->vtbl->Free(g, self);
-            return self;
-        }
-        ((void (*)(char*, int))crt_global_delete)((char*)self, 0x70);
-    }
+    gfx::FinishDelete((char*)self, flags, 0x70);
     return self;
 }

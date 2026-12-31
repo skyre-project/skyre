@@ -11,7 +11,9 @@ static_assert(offsetof(CuratedContent, order) == 0xAB50, "CuratedContent layout"
 extern "C" void bnet_Mods_ConvertContent(const void* json, void* content, long long* error, const void* request);  // 1413fe850: converts a content
 
 extern "C" void sub_1413ff800(const void* json, CuratedContent* entry, long long* error, const void* request) {
-    JsonReadContext context = BeginJson("ConvertCuratedListContentData", json, error, request);
-    if (ReadJsonUInt64(&context, "order", &entry->order, false, false))
-        bnet::ReadWith(&context, "data", bnet_Mods_ConvertContent, entry->content, FindJsonMemberDefault);
+    const JsonReadContext ids = {"ConvertCuratedListContentData", json, error, request};
+    const JsonReadContext texts = {"ConvertCuratedListContentData", json, error, request};
+    *error = 0;
+    if (ReadJsonUInt64(&ids, "order", &entry->order, false, false))
+        bnet::ReadWith(&texts, "data", bnet_Mods_ConvertContent, entry->content, FindJsonMemberDefault);
 }

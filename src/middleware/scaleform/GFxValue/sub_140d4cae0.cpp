@@ -258,7 +258,7 @@ extern "C" void sub_140d4cae0(GFxMovieRoot* self, int event, const KeyEntry* key
     const unsigned short keyCode = key->keyCode;
     const bool isTab = keyCode == kKeyTab;
     if (!isTab) {
-        if (!gfx::FocusGroupOf(self, key->keyboard).isFocusRectShown && !info->isManualFocus)
+        if (!gfx::FocusGroupOf(self, key->keyboard).FocusRectShown && !info->isManualFocus)
             return;
         if (keyCode < kLeft || keyCode > kDown)
             return;

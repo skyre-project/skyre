@@ -6,11 +6,11 @@ struct Item {
     char bytes[0x20];
 };
 using List = bnet::SmallVector<Item, 1>;
-extern "C" void bnet_SmallVector_DestroyInline30_93d70(List* self);  // 141393d70: destroys the items in the buffer
-extern "C" void std_vector_0x20_clear(bnet::Vector<Item>* self);  // 141309440: std::vector::clear
-extern "C" void std_Destroy_range_0x20(bnet::Vector<Item>* self, Item* first, Item* last);  // 1413093e0: destroys a range
+extern "C" void bnet_SmallVector_DestroyInline30_93d70(List* self) throw(...);  // 141393d70: destroys the items in the buffer
+extern "C" void std_vector_0x20_clear(bnet::Vector<Item>* self) throw(...);  // 141309440: std::vector::clear
+extern "C" void std_Destroy_range_0x20(bnet::Vector<Item>* self, Item* first, Item* last) throw(...);  // 1413093e0: destroys a range
 
-extern "C" void sub_141390bc0(List* self) {
+extern "C" void sub_141390bc0(List* self) noexcept {
     if (self->IsInline())
         bnet_SmallVector_DestroyInline30_93d70(self);
     else

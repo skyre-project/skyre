@@ -1,21 +1,13 @@
 // name: bhkRagdollController::UpdateTargetTracking  // src: GUESS (confidence: medium) (Gates on target distance and a timer, copies target position into self, then dispatches pose updates)
 // sub_141079490: distance/timer-gated update with TLS bump-allocation and callee dispatch (size 640).
 #include "types/hkMemoryRouter.h"
-#include "types/Struct_141079490.h"
-#include "types/Struct_14106cbc0.h"
-#include "types/Struct_141075be0.h"
+#include "types/NiAVObject.h"
+#include "types/bhkRagdollController.h"
+#include "types/hkaRagdollInstance.h"
+#include "types/hkaSkeleton.h"
 #include <intrin.h>
 #include <windows.h>
 #include "global_names.h"  // global names
-
-namespace {
-// Struct_141079490_unk50: the part of an object this function uses; src: SHAPE (a view, class not known)
-struct Struct_141079490_unk50 {
-    unsigned char _pad_0[0x40];
-    void* skeleton;  // 40  src: GUESS (low)
-};
-static_assert(sizeof(Struct_141079490_unk50) == 0x48, "Struct_141079490_unk50 layout");
-}
 
 // Opaque_141079490_ctx: an object the code only passes on; src: SHAPE (class not known)
 struct Opaque_141079490_ctx;
@@ -32,31 +24,6 @@ struct Struct_141079490_doneFlag {
 static_assert(sizeof(Struct_141079490_doneFlag) == 0x8, "Struct_141079490_doneFlag layout");
 }
 
-namespace {
-// Struct_141079490_tls: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
-struct Struct_141079490_tls {
-    unsigned char _pad_0[0x10];
-    int unk10;  // 10
-    unsigned char _pad_14[0x4];
-    void* unk18;                        // 18
-    unsigned long long unk20;           // 20
-};
-static_assert(sizeof(Struct_141079490_tls) == 0x28, "Struct_141079490_tls layout");
-}
-
-namespace {
-// Struct_141079490_tlsAfter: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
-struct Struct_141079490_tlsAfter {
-    unsigned char _pad_0[0x10];
-    int unk10;  // 10
-    unsigned char _pad_14[0x4];
-    void* unk18;  // 18
-    unsigned char _pad_20[0x8];
-    void* unk28;  // 28
-};
-static_assert(sizeof(Struct_141079490_tlsAfter) == 0x30, "Struct_141079490_tlsAfter layout");
-}
-
 struct Lifo;
 extern "C" void* hkLifoAllocator_allocateFromNewSlab(Lifo* self, int n0);  // 140aa31a0
 extern "C" long long BSPrecisionTimer_GetTimer();  // 140ce43d0
@@ -69,24 +36,24 @@ extern "C" unsigned long DAT_14325a844;
 extern "C" float DAT_1420d1a78;
 extern "C" float DAT_1420ccad4;
 
-extern "C" long long sub_141079490(Struct_141075be0* self /* src: GUESS (medium) */, Opaque_141079490_ctx* ctx /* src: GUESS (low) */, Opaque_141079490_outBuf* outBuf /* src: GUESS (low) */, Struct_141079490_doneFlag* doneFlag /* src: GUESS (medium) */) {
-    Struct_14106cbc0* target = self->rootNode;  // src: GUESS (medium)
-    float dx = self->unk320 - target->translateX;  // src: GUESS (medium)
-    float dy = self->unk324 - target->translateY;  // src: GUESS (medium)
-    float dz = self->unk328 - target->translateZ;  // src: GUESS (medium)
+extern "C" long long sub_141079490(bhkRagdollController* self /* src: GUESS (medium) */, Opaque_141079490_ctx* ctx /* src: GUESS (low) */, Opaque_141079490_outBuf* outBuf /* src: GUESS (low) */, Struct_141079490_doneFlag* doneFlag /* src: GUESS (medium) */) {
+    NiAVObject* target = self->rootNode;  // src: GUESS (medium)
+    float dx = self->lastRootPosition.x - target->world.translate.x;  // src: GUESS (medium)
+    float dy = self->lastRootPosition.y - target->world.translate.y;  // src: GUESS (medium)
+    float dz = self->lastRootPosition.z - target->world.translate.z;  // src: GUESS (medium)
     float sum = dx * dx + dy * dy + dz * dz;  // src: GUESS (high)
     float distance = _mm_cvtss_f32(_mm_sqrt_ss(_mm_set_ss(sum)));  // src: GUESS (medium)
     // GetPerfCounterTicks elapsed since last update
-    long long result = BSPrecisionTimer_GetTimer() - (long long)self->unk310;  // src: GUESS (medium)
-    if (result > (long long)self->unk318 || (self->unk395 && distance > self->unk32C) || self->pendingPoseIndex != -1) {
+    long long result = BSPrecisionTimer_GetTimer() - self->lastPoseMatchTime;  // src: GUESS (medium)
+    if (result > self->poseMatchInterval || (self->unk395 && distance > self->maxRootDistance) || self->pendingPoseIndex != -1) {
         int pendingIdx = self->pendingPoseIndex;  // src: GUESS (medium)
         if (pendingIdx == -1) {
-            Struct_14106cbc0* targetCopy = self->rootNode;  // src: GUESS (medium)
-            self->unk320 = targetCopy->translateX;
-            self->unk324 = targetCopy->translateY;
-            self->unk328 = targetCopy->translateZ;
-            Struct_141079490* bodies = (Struct_141079490*)((Struct_141079490_unk50*)self->ragdollInstance)->skeleton;  // src: GUESS (medium)
-            int count = bodies->boneCount;  // src: GUESS (medium)
+            NiAVObject* targetCopy = self->rootNode;  // src: GUESS (medium)
+            self->lastRootPosition.x = targetCopy->world.translate.x;
+            self->lastRootPosition.y = targetCopy->world.translate.y;
+            self->lastRootPosition.z = targetCopy->world.translate.z;
+            hkaSkeleton* bodies = self->ragdollInstance->skeleton;  // src: GUESS (high)
+            int count = bodies->bones.size;  // src: GUESS (medium)
             // per-thread bump allocator scratch buffer
             hkMemoryRouter* tls = (hkMemoryRouter*)TlsGetValue(hkMemoryRouter_s_memoryRouter);  // src: GUESS (medium)
             int size = (0x30 * count + 0x7F) & 0xFFFFFF80;  // src: GUESS (medium)
@@ -97,8 +64,8 @@ extern "C" long long sub_141079490(Struct_141075be0* self /* src: GUESS (medium)
             else
                 *(unsigned long long*)&tls->stack.cur = bufEnd;
             hkaRagdollInstance_getPoseModelSpace(self->ragdollInstance, buf, ctx);
-            unsigned int newIdx = hkaPoseMatchingUtility_findBestCandidatePoseIndex(self->unk2F0, buf, &self->unk0C);  // src: GUESS (medium)
-            if (g_bhkRagdollController_UpdateTargetTracking_float <= self->unk0C || newIdx == self->currentPoseIndex || (self->currentPoseIndex = newIdx, newIdx == 0xFFFFFFFF)) {
+            unsigned int newIdx = hkaPoseMatchingUtility_findBestCandidatePoseIndex(self->poseMatching, buf, &self->poseMatchError);  // src: GUESS (medium)
+            if (g_bhkRagdollController_UpdateTargetTracking_float <= self->poseMatchError || newIdx == self->currentPoseIndex || (self->currentPoseIndex = newIdx, newIdx == 0xFFFFFFFF)) {
                 if (!doneFlag->isPoseCreated) {
                     self->driveMode = 0;
                     doneFlag->isPoseCreated = 0;
@@ -106,7 +73,7 @@ extern "C" long long sub_141079490(Struct_141075be0* self /* src: GUESS (medium)
                 }
             } else {
                 // dispatch pose update (bhkPoseArray::CreatePoseForRagdoll)
-                bhkPoseArray_CreatePoseForRagdoll(self->unk300, outBuf, bodies, newIdx);
+                bhkPoseArray_CreatePoseForRagdoll(self->poseArray, outBuf, bodies, newIdx);
                 self->driveMode = 3;
                 doneFlag->isPoseCreated = 1;
             }
@@ -117,17 +84,17 @@ extern "C" long long sub_141079490(Struct_141075be0* self /* src: GUESS (medium)
             else
                 tlsAfter->stack.cur = buf;
         } else {
-            bhkPoseArray_CreatePoseForRagdoll(self->unk300, outBuf,
-                                              ((Struct_141079490_unk50*)self->ragdollInstance)->skeleton, pendingIdx);
+            bhkPoseArray_CreatePoseForRagdoll(self->poseArray, outBuf,
+                                              self->ragdollInstance->skeleton, pendingIdx);
             self->driveMode = 3;
             doneFlag->isPoseCreated = 1;
             self->currentPoseIndex = self->pendingPoseIndex;
             self->pendingPoseIndex = -1;
         }
-        float timeStep = self->unk330;  // src: GUESS (medium)
-        self->unk310 = BSPrecisionTimer_GetTimer();
+        float timeStep = self->poseMatchIntervalMs;  // src: GUESS (medium)
+        self->lastPoseMatchTime = BSPrecisionTimer_GetTimer();
         result = (long long)(unsigned int)(int)(timeStep * BSPrecisionTimer_fFrequencyMS);
-        self->unk318 = result;
+        self->poseMatchInterval = result;
     }
     return result;
 }

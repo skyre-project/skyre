@@ -11,8 +11,8 @@ struct Struct_1413084b0_a1 {
 static_assert(sizeof(Struct_1413084b0_a1) == 0x20, "Struct_1413084b0_a1 layout");
 }
 
-extern "C" void bnet_SharedMutex_lock();  // 1413821f0
-extern "C" void bnet_SharedMutex_unlock();  // 141382250
+extern "C" void bnet_SharedMutex_lock() throw(...);  // 1413821f0
+extern "C" void bnet_SharedMutex_unlock() throw(...);  // 141382250
 
 namespace {
 struct LockRelease {
@@ -23,7 +23,7 @@ struct LockRelease {
 };
 }
 
-extern "C" unsigned char sub_1413084b0(Struct_1413084b0_a1* self /* src: GUESS (medium) */) {
+extern "C" unsigned char sub_1413084b0(Struct_1413084b0_a1* self /* src: GUESS (medium) */) throw(...) {
     PSRWLOCK l = (PSRWLOCK)&self->lock;
     if (l) ((void (*)(PSRWLOCK))bnet_SharedMutex_lock)(l);
     LockRelease g{l};

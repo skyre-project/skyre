@@ -25,18 +25,6 @@ struct Struct_141617420_mod {
 };
 static_assert(sizeof(Struct_141617420_mod) == 0x28, "Struct_141617420_mod layout");
 
-// Struct_141617420_item: MarketplaceItem with two more members; src: SHAPE (unk<offset>)
-struct Struct_141617420_item {
-    unsigned char _pad_0[0x80];
-    BSStringRaw unk80;  // 80  its id
-    unsigned char _pad_90[0x4E];
-    bool unkDE;  // DE  installed
-    unsigned char _pad_DF[0x2];
-    bool unkE1;  // E1  switched on
-    unsigned char _pad_E2[0x8E];
-};
-static_assert(sizeof(Struct_141617420_item) == 0x170, "Struct_141617420_item layout");
-
 struct ModArray;
 
 }  // namespace
@@ -81,7 +69,7 @@ using Texts = msvc::Vector<const char*>;
 
 extern "C" void sub_140123780(MarketplaceVector* contents);  // std::vector::clear
 extern "C" unsigned int CopyEntryArrayToBSTArray(const NamedObjectRecord* order, ModArray* mods);  // 1415bf240: the creations of a load order
-extern "C" Struct_141617420_item* FindMarketplaceItem_e2cc0(BSStringRaw* id);  // 1415e2cc0: the menu's entry with this id; frees the string
+extern "C" MarketplaceItem* FindMarketplaceItem_e2cc0(BSStringRaw* id);  // 1415e2cc0: the menu's entry with this id; frees the string
 extern "C" void sub_141618230(Struct_141617420_archive* archive, const BSStringRaw* id);  // makes it the next mod of the load order
 extern "C" void LoadOrderArchive_ApplyOrder(Struct_141617420_archive* archive);  // 141618410: puts the installed mods into the loaded order
 extern "C" void SubmitLoadOrder(MarketplaceVector* contents);  // 1415e14c0: the installed contents are these
@@ -104,7 +92,7 @@ __forceinline void Append(Texts* texts, const char* text, void* (*grow)(Texts*, 
         *texts->last++ = text;
 }
 
-__forceinline void Append(MarketplaceVector* contents, const Struct_141617420_item* item) {
+__forceinline void Append(MarketplaceVector* contents, const MarketplaceItem* item) {
     if (contents->endOfBlock == contents->last) {
         vector_Emplace_reallocate_1de30(contents, contents->last, (const MarketplaceContent*)item);
     } else {
@@ -121,7 +109,7 @@ __forceinline char* CopyText(const char* text) {
     return copy;
 }
 
-__forceinline Struct_141617420_item* FindItem(const BSStringRaw& id) {
+__forceinline MarketplaceItem* FindItem(const BSStringRaw& id) {
     BSStringRaw copy;
     copy.Construct(id.data);
     return FindMarketplaceItem_e2cc0(&copy);
@@ -131,13 +119,13 @@ __forceinline Struct_141617420_item* FindItem(const BSStringRaw& id) {
 __forceinline void CollectMod(Struct_141617420_archive* archive, const Struct_141617420_mod& mod, Texts* missing, Texts* copies) {
     BSStringRaw id;
     id.Construct(mod.unk00.data);
-    if (Struct_141617420_item* item = FindItem(id)) {
+    if (MarketplaceItem* item = FindItem(id)) {
         Append(&archive->creations, item);
-        if (item->unkDE) {
-            item->unkE1 = true;
+        if (item->isInstalled) {
+            item->isEnabled = true;
             sub_141618230(archive, &id);
         } else {
-            Append(missing, BSStringRaw::OrEmpty(item->unk80.data), std_vector_void_Reallocate_insert_16fe0);
+            Append(missing, BSStringRaw::OrEmpty(item->id.data), std_vector_void_Reallocate_insert_16fe0);
         }
     } else {
         const char* copy = CopyText(BSStringRaw::OrEmpty(id.data));

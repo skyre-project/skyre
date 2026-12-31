@@ -32,7 +32,8 @@ struct GFxFontResource {
     uint8_t HandlerArrayFlag;                 // 40  // src: SCALEFORM_SDK +0x40 (old: unk40)
     unsigned char _pad_41[0x7];
     void* pHandler;                           // 48  // src: SCALEFORM_SDK +0x48 (old: unk48)
-    int32_t LowerCaseTop;                     // 50  // src: SCALEFORM_SDK +0x50 (old: unk50)
+    int16_t LowerCaseTop;                     // 50  // src: SCALEFORM_SDK +0x50 (old: unk50)  0: not measured yet, -1: no letters
+    int16_t UpperCaseTop;                     // 52  // src: SCALEFORM_SDK
     unsigned char _pad_54[0x4];
 };
 
@@ -47,3 +48,4 @@ static_assert(offsetof(GFxFontResource, resourceKey) == 0x30, "GFxFontResource l
 static_assert(offsetof(GFxFontResource, HandlerArrayFlag) == 0x40, "GFxFontResource layout");
 static_assert(offsetof(GFxFontResource, pHandler) == 0x48, "GFxFontResource layout");
 static_assert(offsetof(GFxFontResource, LowerCaseTop) == 0x50, "GFxFontResource layout");
+static_assert(offsetof(GFxFontResource, UpperCaseTop) == 0x52, "GFxFontResource layout");

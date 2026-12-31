@@ -3,9 +3,9 @@
 #include "bnet_containers.h"
 
 struct Item;
-extern "C" void std_Destroy_range_02db0(Item* first, Item* last, void* allocator);  // 141302db0
+extern "C" void std_Destroy_range_02db0(Item* first, Item* last, void* allocator) throw(...);  // 141302db0
 
-extern "C" void sub_141303e10(bnet::Vector<Item>* self) {
+extern "C" void sub_141303e10(bnet::Vector<Item>* self) noexcept {
     if (!self->first)
         return;
     std_Destroy_range_02db0(self->first, self->last, self);

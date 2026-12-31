@@ -1,8 +1,9 @@
 // name: bhkRagdollController::UpdateAnimatedPose  // src: GUESS (confidence: low) (samples anim pose, blends with cached pose at self+0x98, then applies result via sub_141075be0)
 // sub_141074d10: hkaAnimatedSkeleton pose sampling, blending, and skinning transform update
 #include "types/hkMemoryAllocator.h"
-#include "types/Struct_141079490.h"
-#include "types/Struct_141075be0.h"
+#include "types/bhkRagdollController.h"
+#include "types/hkaRagdollInstance.h"
+#include "types/hkaSkeleton.h"
 #include <windows.h>
 #include <intrin.h>
 #include <stdint.h>
@@ -10,24 +11,6 @@
 #include <new>
 #include "skd_ints.h"
 #include "global_names.h"  // global names
-
-namespace {
-// Struct_141074d10_unk50: the part of an object this function uses; src: SHAPE (a view, class not known)
-struct Struct_141074d10_unk50 {
-    unsigned char _pad_0[0x40];
-    char* skeleton;  // 40  src: GUESS (medium)
-};
-static_assert(sizeof(Struct_141074d10_unk50) == 0x48, "Struct_141074d10_unk50 layout");
-}
-
-namespace {
-// Struct_141074d10_unk358: the part of an object this function uses; src: SHAPE (a view, class not known)
-struct Struct_141074d10_unk358 {
-    unsigned char _pad_0[0x20];
-    long long mapper;  // 20  src: GUESS (medium)
-};
-static_assert(sizeof(Struct_141074d10_unk358) == 0x28, "Struct_141074d10_unk358 layout");
-}
 
 namespace {
 // Struct_141074d10_animCtx: a record only this function uses, as far as it is known; src: SHAPE (class not known)
@@ -62,7 +45,7 @@ extern "C" __int64 hkaSkeletonUtils_transformLocalPoseToModelPose(int numTransfo
 extern "C" long long hkaSkeletonUtils_transformModelPoseToLocalPose(int numTransforms, long long parentIndices, long long poseWorld, long long poseLocalOut);  // 140bf1410
 extern "C" void hkaSkeletonUtils_blendPoses(unsigned int n, long long poseA, long long poseB, float t, __m128* out);  // 140bf1d70
 extern "C" __m128* hkaRagdollInstance_getPoseModelSpace(long long self, long long poseModelSpace, __m128* worldFromModel);  // 140bf4090
-extern "C" void bhkRagdollController_Update(Struct_141075be0* self, void* poseOverride, float deltaTime);
+extern "C" void bhkRagdollController_Update(bhkRagdollController* self, void* poseOverride, float deltaTime);
 
 namespace {
 
@@ -152,11 +135,11 @@ struct hkArrayTransform {
 
 }  // namespace
 
-extern "C" void sub_141074d10(Struct_141075be0* self /* src: GUESS (high) */, float deltaTime /* src: GUESS (low) */, int updateCache /* src: GUESS (low) */, float blendWeight /* src: GUESS (medium) */) {
+extern "C" void sub_141074d10(bhkRagdollController* self /* src: GUESS (high) */, float deltaTime /* src: GUESS (low) */, int updateCache /* src: GUESS (low) */, float blendWeight /* src: GUESS (medium) */) {
     TagScope tag(0x36);
 
-    Struct_141079490* skel = (Struct_141079490*)((Struct_141074d10_unk50*)self->ragdollInstance)->skeleton;  // src: GUESS (medium)
-    int numBones = skel->boneCount;  // src: GUESS (medium)
+    const hkaSkeleton* skel = self->ragdollInstance->skeleton;  // src: GUESS (high)
+    int numBones = skel->bones.size;  // src: GUESS (medium)
     int rawBytes = numBones * 0x30;  // src: GUESS (medium)
     int alignedBytes = (rawBytes + 0x7F) & ~0x7F;  // src: GUESS (medium)
 
@@ -164,13 +147,13 @@ extern "C" void sub_141074d10(Struct_141075be0* self /* src: GUESS (high) */, fl
 
     if (!updateCache) {
         LocalArray arr2(numBones, alignedBytes);  // src: GUESS (medium)
-        hkaRagdollInstance_getPoseModelSpace((long long)self->ragdollInstance, (long long)arr1.m_data, (__m128*)&self->worldTransform[0]);
-        hkaSkeletonUtils_transformModelPoseToLocalPose(numBones, (long long)skel->parentIndices, (long long)arr1.m_data, (long long)arr2.m_data);
+        hkaRagdollInstance_getPoseModelSpace((long long)self->ragdollInstance, (long long)arr1.m_data, (__m128*)&self->worldFromModel);
+        hkaSkeletonUtils_transformModelPoseToLocalPose(numBones, (long long)skel->parentIndices.data, (long long)arr1.m_data, (long long)arr2.m_data);
 
         hkArrayTransform* cached = (hkArrayTransform*)self->cachedLocalPose;  // src: GUESS (medium)
         if (!cached) {
             cached = new hkArrayTransform(numBones, &rawBytes);
-            self->cachedLocalPose = cached;
+            self->cachedLocalPose = (clib::hkArrayOf<clib::hkQsTransformf>*)cached;
         }
 
         Transform* dst = cached->m_data;  // src: GUESS (medium)
@@ -189,11 +172,11 @@ extern "C" void sub_141074d10(Struct_141075be0* self /* src: GUESS (high) */, fl
     }
 
     LocalArray arr3(numBones, alignedBytes);  // src: GUESS (medium)
-    hkaSkeletonUtils_transformLocalPoseToModelPose(numBones, (long long)skel->parentIndices, skel->referencePose, (__int64)arr1.m_data);
-    __int64 refPose = skel->referencePose;  // src: GUESS (medium)
-    Struct_141074d10_animCtx* animCtx = (Struct_141074d10_animCtx*)hkaPose_getSyncedPoseModelSpace(self->unk78);  // src: GUESS (low)
-    hkaSkeletonMapper_mapPose_ecaa0(((Struct_141074d10_unk358*)self->unk358)->mapper, (long long)animCtx->poseTransforms, refPose, arr1.m_data, 2);
-    hkaSkeletonUtils_transformModelPoseToLocalPose(numBones, (long long)skel->parentIndices, (long long)arr1.m_data, (long long)arr3.m_data);
+    hkaSkeletonUtils_transformLocalPoseToModelPose(numBones, (long long)skel->parentIndices.data, (__int64)skel->referencePose.data, (__int64)arr1.m_data);
+    __int64 refPose = (__int64)skel->referencePose.data;  // src: GUESS (medium)
+    Struct_141074d10_animCtx* animCtx = (Struct_141074d10_animCtx*)hkaPose_getSyncedPoseModelSpace(self->animationPose);  // src: GUESS (low)
+    hkaSkeletonMapper_mapPose_ecaa0((long long)self->shareData->toRagdollMapper, (long long)animCtx->poseTransforms, refPose, arr1.m_data, 2);
+    hkaSkeletonUtils_transformModelPoseToLocalPose(numBones, (long long)skel->parentIndices.data, (long long)arr1.m_data, (long long)arr3.m_data);
 
     Transform* finalPose = arr3.m_data;  // src: GUESS (medium)
     if (blendWeight < 1.0f) {

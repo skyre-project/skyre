@@ -3,7 +3,7 @@
 #include "types/MemoryManager.h"
 #include "types/Struct_14085bd20.h"
 #include "types/CombatThreat.h"
-#include "types/Struct_140812110.h"
+#include "types/CombatCoverMap.h"
 #include <intrin.h>
 
 #include <stdint.h>
@@ -77,7 +77,7 @@ extern "C" void* sub_1408512d0(void** self /* src: GUESS (medium) */) {
     if (MemoryManager_Instance_uiinitFence != 2)
         MemoryManager_Instance_cbuffer.OneTimeInit(&MemoryManager_Instance_uiinitFence);
     {
-        Struct_140812110* alloc0 = (Struct_140812110*)MemoryManager_Allocate_size_align_aligned(&MemoryManager_Instance_cbuffer, 0x38, 0, false);  // src: GUESS (medium)
+        CombatCoverMap* alloc0 = (CombatCoverMap*)MemoryManager_Allocate_size_align_aligned(&MemoryManager_Instance_cbuffer, 0x38, 0, false);  // src: GUESS (medium)
         if (alloc0)
             subObj = CombatCoverMap_ctor(alloc0);
         else

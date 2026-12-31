@@ -23,7 +23,7 @@ static_assert(sizeof(EqualRange) == 0x10, "EqualRange layout");
 
 extern "C" int CompareStrings_8ec10(const char* first, const char* second);  // 14128ec10: strcmp
 extern "C" void std_Med3_c0d20(AccountRecord* first, AccountRecord* second, AccountRecord* third);  // 1413c0d20: std::_Med3
-extern "C" void* bnet_Account_ExternalAccount_ExternalAccount_Move(AccountRecord* self, AccountRecord* other);  // 1413c1f20: move constructor
+extern "C" AccountRecord bnet_Account_ExternalAccount_ExternalAccount_Move(AccountRecord* other);  // 1413c1f20: move constructor
 extern "C" void* bnet_Account_ExternalAccount_assign(AccountRecord* self, AccountRecord* other);  // 1413c24f0: move assignment
 extern "C" void std_vector_dtor_c23e0(AccountRecord* self);  // 1413c23e0: destructor
 
@@ -32,19 +32,13 @@ __forceinline bool IsLess(const AccountRecord* first, const AccountRecord* secon
     return CompareStrings_8ec10(first->name.Get(), second->name.Get()) < 0;
 }
 
-// the destructor where retail inlined it
-__forceinline void DestroyHere(AccountRecord* record) {
-    if (record->name.first)
-        bnet::Free(record->name.first);
-    if (record->value.first)
-        bnet::Free(record->value.first);
-}
+// where retail inlined the destructor: held gives its blocks back itself
+__forceinline void DestroyHere(AccountRecord*) {}
 
 // std::iter_swap
 template <class Destroy>
 __forceinline void Swap(AccountRecord* first, AccountRecord* second, Destroy destroy) {
-    AccountRecord held;
-    bnet_Account_ExternalAccount_ExternalAccount_Move(&held, first);
+    AccountRecord held = bnet_Account_ExternalAccount_ExternalAccount_Move(first);
     bnet_Account_ExternalAccount_assign(first, second);
     bnet_Account_ExternalAccount_assign(second, &held);
     destroy(&held);

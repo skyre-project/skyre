@@ -19,7 +19,7 @@ extern "C" void bnet_Request_dtor_283c0(char* self);  // 1413283c0
 extern "C" void* DAT_143356368;
 extern "C" void* DAT_143356370;
 
-extern "C" void sub_141378ad0(Struct_141378ad0_self* self) {
+extern "C" void sub_141378ad0(Struct_141378ad0_self* self) noexcept {
     try {
         void (*function)(void*) = *(void (**)(void*))(&self->deleter);
         if (function)

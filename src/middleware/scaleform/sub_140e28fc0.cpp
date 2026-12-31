@@ -20,43 +20,20 @@ struct Struct_140e28fc0_unk00 {
 static_assert(sizeof(Struct_140e28fc0_unk00) == 0x50, "Struct_140e28fc0_unk00 layout");
 }
 
-namespace {
-// Struct_140e28fc0_p: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
-struct Struct_140e28fc0_p {
-    void* unk00;  // 00
-    unsigned char _pad_8[0x30];
-    unsigned char unk38;  // 38
-    unsigned char _pad_39[0x7];
-};
-static_assert(sizeof(Struct_140e28fc0_p) == 0x40, "Struct_140e28fc0_p layout");
-}
-
-namespace {
-// Struct_140e28fc0_rdx: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
-struct Struct_140e28fc0_rdx {
-    unsigned char _pad_0[0x10];
-    int leftStyle;                          // 10  src: GUESS (medium)
-    int rightStyle;                          // 14  src: GUESS (medium)
-    int lineStyle;                          // 18  src: GUESS (medium)
-    unsigned char _pad_1C[0x4];
-};
-static_assert(sizeof(Struct_140e28fc0_rdx) == 0x20, "Struct_140e28fc0_rdx layout");
-}
 // locals: src: GUESS (confidence: medium) (named from their use)
 extern "C" int sub_140e28fc0(GFxShapeBase* shape /* src: GUESS (medium) */, GCompoundShape* compound /* src: GUESS (medium) */) {
     GFxShapeBase* p = shape;
     int m1 = -1;
-    if (!(p->shapeFlags & 0x40))
+    if (!(p->Flags & 0x40))
         return m1;
-    if ((int)compound->Paths != 1)
+    if ((int)compound->Paths.size != 1)
         return m1;
-    char* pathsPages = (char*)compound->Paths_Pages;
-    Struct_140e28fc0_rdx* rdx = (Struct_140e28fc0_rdx*)*(char**)pathsPages;
-    int ebx = rdx->leftStyle;
-    int r8d = rdx->rightStyle;
+    const GCompoundShape__SPath* path = compound->Paths.pages[0];
+    int ebx = path->LStyle;
+    int r8d = path->RStyle;
     if ((ebx ^ r8d) >= 0)
         return m1;
-    if (rdx->lineStyle >= 0)
+    if (path->LineStyle >= 0)
         return m1;
     int styleCount = 0;
     ebx = (ebx < 0) ? r8d : ebx;

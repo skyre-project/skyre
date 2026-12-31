@@ -100,7 +100,7 @@ extern "C" char sub_140dc51b0(GASFnCall* fnCall) {
                         focusedCharacter->refCount = ++unk08->refCount + 1;
                         GRefCountNTSImpl_Release(focusedCharacter);
                     } else {
-                        if ((focusedProxy->refCount)-- == 1)
+                        if (--focusedProxy->refCount == 0)
                             GMemory_pGlobalHeap->vtbl->Free(GMemory_pGlobalHeap, focusedProxy);
                         *focusedSlot = focusedCharacter;
                     }

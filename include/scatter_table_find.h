@@ -19,17 +19,18 @@ template <class Value> __forceinline NumberEntry<Value>* FindNumber(const clib::
     typedef NumberEntry<Value> Entry;
     unsigned int hash;
     BSCRC32_CRC_4Bytes(&hash, key);
-    if (!table.entries)
+    Entry* entry = (Entry*)table.entries;
+    if (!entry)
         return nullptr;
-    Entry* entry = (Entry*)table.entries + (hash & (table.capacity - 1));
+    entry += hash & (table.capacity - 1);
     if (!entry->next)
         return nullptr;
-    while (entry->key != key) {
+    do {
+        if (entry->key == key)
+            return entry;
         entry = entry->next;
-        if (entry == table.sentinel)
-            return nullptr;
-    }
-    return entry;
+    } while (entry != table.sentinel);
+    return nullptr;
 }
 
 // Calls function(entry) for each entry until it returns false.

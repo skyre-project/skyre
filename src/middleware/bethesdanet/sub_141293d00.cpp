@@ -10,7 +10,7 @@ struct Element {
 
 extern "C" void* bnet_ChunkInfo_delete(Element* element, bool freeMemory);  // 141294480: the element's deleting destructor
 
-extern "C" void sub_141293d00(bnet::Vector<Element>* self) {
+extern "C" void sub_141293d00(bnet::Vector<Element>* self) noexcept {
     self->Destroy([](Element* element) {
         if (element)
             bnet_ChunkInfo_delete(element, false);

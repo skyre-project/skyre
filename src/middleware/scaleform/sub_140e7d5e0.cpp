@@ -1,5 +1,6 @@
 // name: GFxFontCompactor::`scalar deleting destructor'  // src: GUESS (confidence: medium) (the destructor's work, then by the flags frees the object)
 // Object cleanup: resets vptr, releases three slot arrays via global allocator vtbl+0x60, sub-dtors, optional free (flags&1; &4 selects sized delete sub_141177a80).
+#include "gfx_delete.h"
 #include "types/GMemoryHeap.h"
 #include "global_names.h"  // global names
 
@@ -38,7 +39,6 @@ extern "C" void GArrayPagedBase_ClearAndRelease_7d260(void*);  // 140e7d260
 extern "C" void GArrayPagedBase_ClearAndRelease_7d380(void*);  // 140e7d380
 extern "C" void GArrayPagedBase_ClearAndRelease_7d1d0(void*);  // 140e7d1d0
 extern "C" void GRefCountImplCore_dtor_f3100(void** a);  // 140cf3100
-extern "C" void crt_global_delete();  // 141177a80
 
 namespace {
 __forceinline void SlotsRelease(char* self, size_t off, size_t stride) {
@@ -60,7 +60,7 @@ __forceinline void SlotsRelease(char* self, size_t off, size_t stride) {
 }
 }
 
-extern "C" void* sub_140e7d5e0(Struct_140e7d5e0_a1* self, char flags) {
+extern "C" void* sub_140e7d5e0(Struct_140e7d5e0_a1* self, unsigned flags) {
     *(void**)self = DAT_141a405e8;
     GArrayPagedBase_ClearAndRelease_7d2f0(&self->unkB8);
     GArrayPagedBase_ClearAndRelease_7d260(&self->unk98);
@@ -71,13 +71,6 @@ extern "C" void* sub_140e7d5e0(Struct_140e7d5e0_a1* self, char flags) {
     SlotsRelease((char*)self, 0x28, 0x20);
     SlotsRelease((char*)self, 0x20, 0x20);
     GRefCountImplCore_dtor_f3100((void**)self);
-    if (flags & 1) {
-        if (!(flags & 4)) {
-            GMemoryHeap* obj = GMemory_pGlobalHeap;
-            GMemory_pGlobalHeap->vtbl->Free(GMemory_pGlobalHeap, self);
-            return self;
-        }
-        ((void (*)(void*, unsigned))crt_global_delete)(self, 0xE8);
-    }
+    gfx::FinishDelete(self, flags, 0xE8);
     return self;
 }

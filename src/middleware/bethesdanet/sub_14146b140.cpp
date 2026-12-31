@@ -49,7 +49,7 @@ constexpr long long kAborted = 0x2000000000012;
 
 }  // namespace
 
-extern "C" Message* FixedString_ctor_90280(Message* self, const char* text);  // 141390280: constructor
+extern "C" Message FixedString_ctor_90280(const char* text);  // 141390280: constructor
 extern "C" void bnet_WebSocketJob_Fail(InitJob* self, long long error, const Message* message);  // 14146a160: ends the operation with an error
 extern "C" size_t bnet_StringLength(const char* text);  // 14128eb90: strlen
 extern "C" void FixedString_512_Append(Message* self, const char* text, size_t length);  // 1413049c0: Append
@@ -60,12 +60,10 @@ extern "C" void bnet_DeleteObject_8be50(void* operation);  // 14138be50: its del
 
 extern "C" void sub_14146b140(InitJob* self, const Result* result) {
     if (result->error) {
-        Message message;
-        FixedString_ctor_90280(&message, result->message.Get());
+        Message message = FixedString_ctor_90280(result->message.Get());
         const long long error = result->error;
         self->callback->params.operationId = result->operationId;
         bnet_WebSocketJob_Fail(self, error, &message);
-        bnet::FreeText(&message);
         return;
     }
 
@@ -78,16 +76,14 @@ extern "C" void sub_14146b140(InitJob* self, const Result* result) {
     }
 
     bnet::LocalFixedString<0x80> first;
-    FixedString_127_Assign_Wide(&first, self->unk180.Get(), self->unk180.length);
+    FixedString_127_Assign_Wide(&first, self->unk180.Get(), self->unk180.Length());
     bnet::FixedString<0x80> second;
-    bnet::SetEmpty(&second);
-    FixedString_127_Assign_Wide(&second, self->unk2A0.Get(), self->unk2A0.length);
+    FixedString_127_Assign_Wide(&second, self->unk2A0.Get(), self->unk2A0.Length());
     InitJob* job = self;
     void* none = nullptr;
-    const TextView third = {self->unk9C8.Get(), self->unk9C8.length};
-    const TextView secondView = {second.Get(), second.length};
-    const TextView firstView = {first.Get(), first.length};
+    const TextView third = {self->unk9C8.Get(), self->unk9C8.Length()};
+    const TextView secondView = {second.Get(), second.Length()};
+    const TextView firstView = {first.Get(), first.Length()};
     bnet::OwnedPointer child = {sub_14145f040(self->factory, self->settings, &firstView, &secondView, &third, &none, &job), bnet_DeleteObject_8be50};
     self->children.vtbl->Add(&self->children, &child);
-    ((bnet::Vector<char>*)&second)->FreeBlock();
 }

@@ -16,6 +16,10 @@ struct GFxPathAllocator {
     uint16_t FreeBytes;                       // 10  // src: SCALEFORM_SDK +0x10 (old: unk10)
     uint16_t DefaultPageSize;                 // 12  // src: SCALEFORM_SDK +0x12 (old: unk12)
     unsigned char _pad_14[0x4];
+
+    enum { kDefaultPageSize = 8192 - 0x10 };
+    __forceinline explicit GFxPathAllocator(uint16_t pageSize = kDefaultPageSize)
+        : pFirstPage(nullptr), pLastPage(nullptr), FreeBytes(0), DefaultPageSize(pageSize) {}
 };
 
 static_assert(sizeof(GFxPathAllocator) == 0x18, "GFxPathAllocator layout");

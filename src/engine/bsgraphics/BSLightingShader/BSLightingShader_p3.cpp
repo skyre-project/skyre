@@ -7,7 +7,8 @@
 #include <stdint.h>
 #include <stddef.h>
 #include "global_names.h"  // global names
-#include "types/Struct_14154c370.h"
+#include "types/BSShaderProgramData.h"
+#include "bs_shader_constants.h"
 struct Opaque_14154afb0_mgr;
 namespace {
 struct IAllocatorFunctor {
@@ -201,11 +202,11 @@ unsigned int BSLightingShader::TechniqueSetupConstantHighDetailRange(void* owner
     Struct_14154c370_owner* owner /* src: GUESS (low) */ = (Struct_14154c370_owner*)owner__p;
     float deltas[6];  // src: GUESS (medium) four used, two unused
     deltas[0] = g_BSShaderManager_SetLoadedRange_float - g_BSGraphics_UpdateCameraState_float;
-    Struct_14154c370* cfg = (Struct_14154c370*)BSGraphics_pDefaultContext;  // src: GUESS (medium) global config block
+    BSShaderProgramData* cfg = (BSShaderProgramData*)BSGraphics_pDefaultContext;  // src: GUESS (medium) the vertex shader in use
     deltas[1] = g_BSShaderManager_SetLoadedRange_float_2 - g_BSGraphics_UpdateCameraState_float_2;
     deltas[2] = g_BSShaderManager_SetLoadedRange_float_3 - kFloat_15_copy2;
     deltas[3] = g_BSShaderManager_SetLoadedRange_float_4 - kFloat_15_copy2;
-    unsigned char entryIndex = cfg->unk5C;  // src: GUESS (medium) byte index into table
+    unsigned char entryIndex = cfg->constantOffsets[renderstate::lightingconstants::kHighDetailRange];  // src: GUESS (medium) byte index into table
     // owner+8 is read as a pointer here; the header's BSLightingShader::_refCount at 8 is not used for this
     char* table = (char*)owner->table;  // src: GUESS (medium) pointer table base
     return CopyFloat4(table + entryIndex * 4, (char*)deltas);

@@ -1,5 +1,6 @@
 // name: GASPrototype<GASObject,GASEnvironment>::`scalar deleting destructor'  // src: GUESS (confidence: medium) (the closest library function by code (stage gap, score 0.645))
 // sub_140d11b80: ctor-style init of 3 vtables + sub-init, then conditional virtual call or sized free (0xA8); returns this.
+#include "gfx_delete.h"
 #include "types/GASObject.h"
 #include "types/GMemoryHeap.h"
 #include "global_names.h"  // global names
@@ -30,23 +31,15 @@ extern "C" GMemoryHeap* DAT_143275ae0;
 struct Rec;
 extern "C" void GASObject_dtor(GASObject* self);  // 140d116d0
 extern "C" void GASPrototypeBase_dtor(Rec* r);  // 140d11840
-extern "C" void crt_global_delete();  // 141177a80
 
 // locals: src: GUESS (confidence: high) (named from their use)
-extern "C" GASObject* sub_140d11b80(GASObject* self /* src: GUESS (medium) */, char flags) {
+extern "C" GASObject* sub_140d11b80(GASObject* self /* src: GUESS (medium) */, unsigned flags) {
     self->__vftable = GASPrototype_GASObject_GASEnvironment_vftable;
     self->objectInterfaceVtable = GASPrototype_GASObject_GASEnvironment_vftable_20;
     char* subObject = (char*)((Struct_140d11b80_a1_2*)self)->prototypeBase;
     *(void**)subObject = GASPrototype_GASObject_GASEnvironment_vftable_68;
     GASPrototypeBase_dtor((Rec*)subObject);
     GASObject_dtor(self);
-    if ((flags & 1) != 0) {
-        if ((flags & 4) == 0) {
-            GMemoryHeap* obj = GMemory_pGlobalHeap;
-            obj->vtbl->Free(obj, self);
-            return self;
-        }
-        ((void (*)(void*, unsigned int))crt_global_delete)(self, 0xA8);
-    }
+    gfx::FinishDelete(self, flags, 0xA8);
     return self;
 }

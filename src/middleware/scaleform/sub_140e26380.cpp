@@ -9,8 +9,7 @@
 #include "types/GFxFillStyle.h"
 #include "types/GFxDisplayContext.h"
 #include "types/Struct_140dee560.h"
-#include "types/GVClass_141a3e7f0.h"
-#include "array_element.h"
+#include "types/GFxShapeWithStyles.h"
 #include <math.h>
 #include <string.h>
 
@@ -19,13 +18,6 @@ namespace {
 struct Struct_140e26380_fillStyles_el {
     unsigned char fillType;                // 00  src: GUESS (medium)
     unsigned char _pad_1[0x37];         // 01
-};
-}
-
-namespace {
-// Struct_140e26380_unk20_el: the fields this code uses; src: SHAPE (1 accesses, class not known)
-struct Struct_140e26380_unk20_el {
-    unsigned char position[0x8];  // 00  src: GUESS (low)
 };
 }
 
@@ -56,7 +48,7 @@ struct __declspec(align(16)) ClipRec {  // one stack object (&v34 goes to sub_14
 }  // namespace
 
 // locals: src: GUESS (confidence: medium) (named from their use)
-extern "C" long long sub_140e26380(GVClass_141a3e7f0* self, GFxMeshSet* meshSet, GCompoundShape* object /* src: GUESS (low) */, GFxDisplayContext* context, Struct_140dee560* src /* src: GUESS (medium) */) {
+extern "C" long long sub_140e26380(GFxShapeWithStyles* self, GFxMeshSet* meshSet, GCompoundShape* object /* src: GUESS (low) */, GFxDisplayContext* context, Struct_140dee560* src /* src: GUESS (medium) */) {
     GFxDisplayContext* displayContext = context;
     // One stack record (retail rsp+0x78 .. +0xa0): texture pointer +0 (Hex-Rays v30), matrix +8 (v31, built here),
     // wrap / sample modes +0x20 / +0x24; sub_140e05000 fills it through its `out` argument.
@@ -72,18 +64,18 @@ extern "C" long long sub_140e26380(GVClass_141a3e7f0* self, GFxMeshSet* meshSet,
     float bounds[4] = {0, 0, 0, 0};
     unsigned int fillStylesNum = 0;
     char* pfillStyles = 0;
-    unsigned char unk38 = (unsigned char)(char)self->shapeFlags;
+    unsigned char unk38 = (unsigned char)(char)self->Flags;
     unsigned int index = 0;
     if (unk38 & 0x40) {
         pfillStyles = ((char* (*)(void*, void*))(*(void***)self)[0x48 / 8])(self, &fillStylesNum);
-        unk38 = (unsigned char)(char)self->shapeFlags;
+        unk38 = (unsigned char)(char)self->Flags;
     }
     if ((unk38 & 0xc0) != 0 && src) {
-        if (src->unk64 && (unk38 & 0x40) && (int)object->Paths == 1) {
-            int* pathRecord = *(int**)object->Paths_Pages;
-            int rightStyle = pathRecord[5];
-            int innerIndex = pathRecord[4];
-            if ((innerIndex ^ rightStyle) < 0 && (int)pathRecord[6] < 0) {
+        if (src->unk64 && (unk38 & 0x40) && (int)object->Paths.size == 1) {
+            const GCompoundShape__SPath* path = object->Paths.pages[0];
+            int rightStyle = path->RStyle;
+            int innerIndex = path->LStyle;
+            if ((innerIndex ^ rightStyle) < 0 && path->LineStyle < 0) {
                 int fillStyleCount = 0;
                 if (innerIndex < 0)
                     innerIndex = rightStyle;
@@ -114,12 +106,12 @@ extern "C" long long sub_140e26380(GVClass_141a3e7f0* self, GFxMeshSet* meshSet,
     if ((unk38 & 0xc0) == 0 || src) {
         if (src) {
             GFxScale9GridInfo_ComputeImgAdjustRects(src, object, pfillStyles, fillStylesNum);
-            if (*(uint32_t*)&object->Vertices) {
+            if ((uint32_t)object->Vertices.size) {
                 do {
-                    float* p = (float*)&((Struct_140e26380_unk20_el*)(*ARRAY_ELEMENT(char*, object->Vertices_Pages, (index >> 8))))[(unsigned char)index];
-                    GFxScale9GridInfo_Scale9Grid_TransformPoint((char*)src, p, p + 1);
+                    GPointF& point = object->Vertices[index];
+                    GFxScale9GridInfo_Scale9Grid_TransformPoint((char*)src, &point.x, &point.y);
                     ++index;
-                } while (index < *(uint32_t*)&object->Vertices);
+                } while (index < (uint32_t)object->Vertices.size);
             }
         }
     }

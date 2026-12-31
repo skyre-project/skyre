@@ -8,16 +8,6 @@
 #include "global_names.h"  // global names
 struct BSTreeNode;
 
-namespace {
-// Struct_1414e8c40_pDest: the part of an object this function uses; src: SHAPE (a view, class not known)
-struct Struct_1414e8c40_pDest {
-    unsigned char _pad_0[0x170];
-    unsigned int distanceBetweenLODTrees;                // 170  src: GUESS (low) (field of BSTreeNode)
-    unsigned int branchAnimationRangeStart;                // 174  src: GUESS (low) (field of BSTreeNode)
-    unsigned int numBranchesToAnimate;                // 178  src: GUESS (low) (field of BSTreeNode)
-};
-static_assert(sizeof(Struct_1414e8c40_pDest) == 0x17C, "Struct_1414e8c40_pDest layout");
-}
 extern "C" char sub_1414e8810(BSTreeNode*, BSTreeNode*, void*);
 extern "C" char BSTArray_BSTreeBone_Assign(void* dst, void* src);  // 1414e9930
 extern "C" int DAT_14369ac98;
@@ -44,13 +34,13 @@ struct Node {
 unsigned int BSTreeNode::CopyMembers(char* pDest /* name src: FO4_PDB */, long long arCloneData /* name src: FO4_PDB */ /* src: GUESS (low) */) {
     SKD_FN(1414e8c40);
     // base-class copy runs first, then the per-field copies below
-    ((void (*)(char*, char*, long long))sub_1414e8810)((char*)this, pDest, arCloneData);
-    BSTArray_BSTreeBone_Assign(&this->trunkBones, pDest + 0x188);
-    BSTArray_BSTreeBone_Assign(&this->branchBones, pDest + 0x1a0);
-    ((Struct_1414e8c40_pDest*)pDest)->distanceBetweenLODTrees = this->distanceBetweenLODTrees;
-    ((Struct_1414e8c40_pDest*)pDest)->branchAnimationRangeStart = this->branchAnimationRangeStart;
+    sub_1414e8810(this, (BSTreeNode*)pDest, (void*)arCloneData);
+    BSTArray_BSTreeBone_Assign(&this->trunkBones, &((BSTreeNode*)pDest)->trunkBones);
+    BSTArray_BSTreeBone_Assign(&this->branchBones, &((BSTreeNode*)pDest)->branchBones);
+    ((BSTreeNode*)pDest)->distanceBetweenLODTrees = this->distanceBetweenLODTrees;
+    ((BSTreeNode*)pDest)->branchAnimationRangeStart = this->branchAnimationRangeStart;
     unsigned int fieldValue = this->numBranchesToAnimate;  // src: GUESS (low)
-    ((Struct_1414e8c40_pDest*)pDest)->numBranchesToAnimate = fieldValue;
+    ((BSTreeNode*)pDest)->numBranchesToAnimate = fieldValue;
     return fieldValue;  // src: GUESS (low)
 }
 

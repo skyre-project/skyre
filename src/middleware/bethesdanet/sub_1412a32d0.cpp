@@ -12,7 +12,7 @@ struct Entry {
 static_assert(sizeof(Entry) == 0x60, "Entry layout");
 
 extern "C" void sub_1412a32d0(void* allocator, Entry* first, Entry* last) {
-    bnet::DestroyItems(first, last, [](Entry* entry) {
+    bnet::DestroyItems(first, last, [](Entry* entry) noexcept {
         if (entry->hasValue)
             entry->hasValue = false;
         entry->data.FreeBlock();

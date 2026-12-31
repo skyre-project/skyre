@@ -1,23 +1,10 @@
 // name: ConvertBundleBase::FromJson  // src: GUESS (confidence: medium) (deserializes many named JSON fields into bundle struct offsets, returns status; "ConvertBundleBase" )
 // sub_1413fd330: ConvertBundleBase JSON deserializer
 #include <stdint.h>
+#include "bnet_mods.h"
 #include "global_names.h"  // global names
 
-namespace {
-// Struct_1413fd330_a2: the part of an object this function uses; src: SHAPE (a view, class not known)
-struct Struct_1413fd330_a2 {
-    unsigned char _pad_0[0x58];
-    int defaultLanguage;  // 58  src: GUESS (medium)
-    unsigned char _pad_5C[0x744];
-    char* publishTime;                       // 7A0  src: GUESS (medium)
-    char hasPublishTime;                        // 7A8  src: GUESS (medium)
-    unsigned char _pad_7A9[0x7];
-    char* deleteTime;                       // 7B0  src: GUESS (medium)
-    char hasDeleteTime;                        // 7B8  src: GUESS (medium)
-    unsigned char _pad_7B9[0x7];
-};
-static_assert(sizeof(Struct_1413fd330_a2) == 0x7C0, "Struct_1413fd330_a2 layout");
-}
+using bnet::Mods::BundleBase;
 
 struct Buf;
 struct JsonCtx;
@@ -25,9 +12,6 @@ struct OutVec;
 struct ParseContext;
 struct TargetVec;
 struct StatusResult;
-
-extern "C" void* DAT_143356368;
-extern "C" void (*DAT_143356370)(void*);
 
 extern "C" long long std_vector_dtor_6dbf0(long long* self);  // 14126dbf0
 extern "C" long long std_vector_dtor_6e430(long long* self);  // 14126e430
@@ -151,7 +135,7 @@ extern "C" char sub_1413fd330(const char* jsonObject /* src: GUESS (low) */, __i
         const char* s = defLocale.sso;
         if (defLocale.p2 != defLocale.p0)
             s = defLocale.p0;
-        ((Struct_1413fd330_a2*)item)->defaultLanguage = bnet_ParseLanguage(s);
+        ((BundleBase*)item)->defaultLocale = bnet_ParseLanguage(s);
     }
 
     if (!ReadJsonList_e9750(
@@ -221,18 +205,18 @@ extern "C" char sub_1413fd330(const char* jsonObject /* src: GUESS (low) */, __i
 
     sv.ptr = nullptr;
     if (ReadJsonTime((void**)ctx_time, "ptime", (unsigned long long*)&sv.ptr, 1, 1)) {
-        bool z = ((Struct_1413fd330_a2*)item)->hasPublishTime == 0;
-        ((Struct_1413fd330_a2*)item)->publishTime = sv.ptr;
+        bool z = ((BundleBase*)item)->publishTime.hasValue == 0;
+        ((BundleBase*)item)->publishTime.value = (long long)sv.ptr;
         if (z)
-            ((Struct_1413fd330_a2*)item)->hasPublishTime = 1;
+            ((BundleBase*)item)->publishTime.hasValue = 1;
     }
 
     sv.ptr = nullptr;
     if (ReadJsonTime((void**)ctx_time, "dtime", (unsigned long long*)&sv.ptr, 1, 1)) {
-        bool z = ((Struct_1413fd330_a2*)item)->hasDeleteTime == 0;
-        ((Struct_1413fd330_a2*)item)->deleteTime = sv.ptr;
+        bool z = ((BundleBase*)item)->deleteTime.hasValue == 0;
+        ((BundleBase*)item)->deleteTime.value = (long long)sv.ptr;
         if (z)
-            ((Struct_1413fd330_a2*)item)->hasDeleteTime = 1;
+            ((BundleBase*)item)->deleteTime.hasValue = 1;
     }
 
     if (!ReadJsonBool((void**)ctx_bool, "achievement_friendly", (char*)(item + 0x7C0), 0, 0))

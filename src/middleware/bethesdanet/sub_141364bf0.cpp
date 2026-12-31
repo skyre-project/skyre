@@ -17,8 +17,6 @@ extern "C" bnet::JsonConverter bnet_ConvertMediaUploadInitiateResponse;
 
 struct LocalAnswer : Answer {
     __forceinline LocalAnswer() : Answer{} {
-        bnet::SetEmpty(&uploadId);
-        bnet::SetEmpty(&presignedUrl);
     }
     __forceinline ~LocalAnswer() { sub_1413647d0(this); }
 };

@@ -7,7 +7,7 @@ extern "C" void std_Destroy_range_0x20(void*, void*, void*);  // 1413093e0
 extern "C" long long DAT_143356368;
 extern "C" void* DAT_143356370;
 
-extern "C" void sub_141390c40(__int64* self /* src: GUESS (medium) */) {
+extern "C" void sub_141390c40(__int64* self /* src: GUESS (medium) */) noexcept {
     if (*self == self[1])
         bnet_SmallVector_DestroyInline30_93de0(self);
     else

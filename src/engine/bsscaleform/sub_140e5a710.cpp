@@ -1,3 +1,4 @@
+#include "gfx_delete.h"
 #include "types/GMemoryHeap.h"
 #include "global_names.h"  // global names
 
@@ -52,11 +53,10 @@ static_assert(sizeof(Struct_140e5a710_self) == 0x140, "Struct_140e5a710_self lay
 }
 extern "C" void RefCountImpl_Release(void* p);  // 140cf3250
 extern "C" void GRefCountImplCore_dtor_f3100(void* a);  // 140cf3100
-extern "C" void crt_global_delete(void* block, int size);  // 141177a80
 extern "C" GMemoryHeap* DAT_143275ae0;
 
 // Teardown: releases owned refs and arrays, then optionally frees self.
-extern "C" void** sub_140e5a710(Struct_140e5a710_self* self /* src: GUESS (medium) */, char flags /* src: GUESS (high) */) {
+extern "C" void** sub_140e5a710(Struct_140e5a710_self* self /* src: GUESS (medium) */, unsigned flags /* src: GUESS (high) */) {
     Opaque_140e5a710_primaryRef* primaryRef = (Opaque_140e5a710_primaryRef*)self->primaryRef;  // src: GUESS (low)
     if (primaryRef)
         RefCountImpl_Release(primaryRef);
@@ -104,12 +104,6 @@ extern "C" void** sub_140e5a710(Struct_140e5a710_self* self /* src: GUESS (mediu
     }
     GMemory_pGlobalHeap->vtbl->Free(GMemory_pGlobalHeap, arrayDataA);
     GRefCountImplCore_dtor_f3100(self);  // src: GUESS (low)
-    if (flags & 1) {
-        // bit2 selects the sized free path; otherwise the global's dispatch frees self.
-        if (flags & 4)
-            crt_global_delete(self, 0x140);
-        else
-            GMemory_pGlobalHeap->vtbl->Free(GMemory_pGlobalHeap, self);
-    }
-    return (void**)self;  // src: GUESS (low)
+    gfx::FinishDelete(self, flags, 0x140);
+    return (void**)self;
 }

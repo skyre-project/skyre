@@ -19,7 +19,7 @@
 #include "types/NiAVObject.h"
 #include "types/NiRefObject.h"
 #include "global_names.h"  // global names
-#include "types/Struct_1401ff3d0.h"
+#include "types/DECAL_CREATION_DATA.h"
 
 namespace {
 // Struct_1404aae60_StoreVec3_p: the fields this code uses; src: SHAPE (2 accesses, class not known)
@@ -43,15 +43,6 @@ struct Struct_1404aaed0_node {
 static_assert(sizeof(Struct_1404aaed0_node) == 0xA8, "Struct_1404aaed0_node layout");
 }
 
-namespace {
-// Struct_1404aaed0_request: the part of an object this function uses; src: SHAPE (a view, class not known)
-struct Struct_1404aaed0_request {
-    unsigned char _pad_0[0x38];
-    unsigned long long texSet;           // 38  src: GUESS (medium)
-    unsigned long long altTexSet;           // 40  src: GUESS (low)
-};
-static_assert(sizeof(Struct_1404aaed0_request) == 0x48, "Struct_1404aaed0_request layout");
-}
 
 namespace {
 // Struct_1404aaed0_target: the part of an object this function uses; src: SHAPE (a view, class not known)
@@ -92,7 +83,7 @@ struct RefObj {
 
 __forceinline __m128 LoadVec3(const void* p) {
     __m128 lo = _mm_castpd_ps(_mm_load_sd((const double*)p));
-    __m128 hi = _mm_load_ss((const float*)&((Struct_1401ff3d0*)p)->unk08);
+    __m128 hi = _mm_load_ss((const float*)p + 2);
     return _mm_movelh_ps(lo, hi);
 }
 
@@ -221,8 +212,8 @@ BSTempEffectGeometryDecal* BSTempEffectGeometryDecal::Construct_1404aaed0(TESObj
     this->attachedGeometryParent = nullptr;
     this->decalNode = nullptr;
     this->queuedDecal = nullptr;
-    *(uint64_t*)&this->texSet = ((Struct_1404aaed0_request*)request)->texSet;
-    *(uint64_t*)&this->texSet2 = ((Struct_1404aaed0_request*)request)->altTexSet;
+    *(BGSTextureSet**)&this->texSet = ((DECAL_CREATION_DATA*)request)->textureSet;
+    *(BGSTextureSet**)&this->texSet2 = ((DECAL_CREATION_DATA*)request)->textureSet2;
     *(uint64_t*)&this->origin.x = 0;  // src: GUESS (confidence: medium) (read off the code: member none)
     *(uint64_t*)&this->origin.z = 0;
     *(uint64_t*)&this->direction.y = 0;
@@ -246,7 +237,7 @@ BSTempEffectGeometryDecal* BSTempEffectGeometryDecal::Construct_1404aaed0(TESObj
     __m128 scratch[11];  // src: GUESS (low) retail [rsp+0x70]: the determinant out slot
     Mat4 inv = InvertMatrix4(scratch, m);  // src: GUESS (medium)
 
-    __m128 v = LoadVec3((char*)&((Struct_1401ff3d0*)request)->unk0C);  // src: GUESS (low)
+    __m128 v = LoadVec3(&((DECAL_CREATION_DATA*)request)->direction);  // src: GUESS (low)
     __m128 scaledRowZ = _mm_mul_ps(_mm_shuffle_ps(v, v, 0xAA), inv.r2);  // src: GUESS (low)
     __m128 scaledRowY = _mm_mul_ps(_mm_shuffle_ps(v, v, 0x55), inv.r1);  // src: GUESS (low)
     __m128 scaledRowX = _mm_mul_ps(_mm_shuffle_ps(v, v, 0x00), inv.r0);  // src: GUESS (low)
@@ -255,9 +246,9 @@ BSTempEffectGeometryDecal* BSTempEffectGeometryDecal::Construct_1404aaed0(TESObj
 
     __declspec(align(16)) __m128 bMat[4];  // src: GUESS (low)
     bMat[3] = kVec4_0_0_0_1_copy4;
-    bMat[0] = LoadVec3((char*)&((Struct_1401ff3d0*)request)->rotation[0]);
-    bMat[1] = LoadVec3((char*)&((Struct_1401ff3d0*)request)->rotation[12]);
-    bMat[2] = LoadVec3((char*)&((Struct_1401ff3d0*)request)->rotation[24]);
+    bMat[0] = LoadVec3(&((DECAL_CREATION_DATA*)request)->projection.entry[0]);
+    bMat[1] = LoadVec3(&((DECAL_CREATION_DATA*)request)->projection.entry[1]);
+    bMat[2] = LoadVec3(&((DECAL_CREATION_DATA*)request)->projection.entry[2]);
 
     Mat a;  // src: GUESS (low)
     a.r[0] = inv.r0;

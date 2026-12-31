@@ -29,9 +29,7 @@ extern "C" void* bnet_Catalog_ListCategoryPathRequest_ctor_3d4b0(void* self, con
 extern "C" void bnet_DeleteObject_d7f70(void* request);  // 1413d7f70: deletes it
 extern "C" void bnet_Network_StartRequest(void* requests, OperationProxy* result, bnet::OwnedPointer* request);  // 1413485b0: puts it into the queue
 
-struct Text : bnet::FixedString<64> {
-    __forceinline ~Text() { ((bnet::Vector<char>*)this)->FreeBlock(); }
-};
+using Text = bnet::FixedString<64>;
 
 extern "C" OperationProxy* sub_1413d9900(OperationProxy* result, const char* text, const RequestCallback* callback) {
     bnet::TemporaryPointer copy;

@@ -4,16 +4,8 @@
 // with it, so every Scaleform menu with vector art reaches it.
 #include <stddef.h>
 #include "types/GFxConstShapeNoStyles.h"
-#include "types/GFxShapeNoStyles.h"
 
 namespace {
-// ConstShapePaths: GFxConstShapeNoStyles' packed SWF path data (pPaths) after the GFxShapeBase part; src: SHAPE (name SCALEFORM_SDK)
-struct ConstShapePaths {
-    unsigned char shapeBase[0x40];      // 00  GFxShapeBase
-    const unsigned char* pPaths;        // 40
-};
-static_assert(offsetof(GFxShapeNoStyles, PathAllocator) == offsetof(ConstShapePaths, pPaths), "ConstShapePaths layout");
-
 // The packed data starts with a header byte: bits 3-4 = byte size - 1 of the data length that follows it, bits 5-6 =
 // byte size - 1 of the shape and path counts stored at the end of the data.
 unsigned int LengthFieldSize(unsigned char header) { return ((header >> 3) & 3) + 1; }
@@ -24,7 +16,7 @@ unsigned int ReadPackedUInt(const unsigned char* bytes, unsigned int size) {
     unsigned int value = 0;
     unsigned int shift = 0;
     for (unsigned int i = 0; i < size; ++i) {
-        value |= (unsigned int)bytes[i] << shift;
+        value |= (unsigned int)*bytes++ << shift;
         shift += 8;
     }
     return value;
@@ -32,10 +24,11 @@ unsigned int ReadPackedUInt(const unsigned char* bytes, unsigned int size) {
 }  // namespace
 
 extern "C" unsigned int sub_140e270d0(const GFxConstShapeNoStyles* self) {
-    const unsigned char* data = reinterpret_cast<const ConstShapePaths*>(self)->pPaths;
-    unsigned int length = ReadPackedUInt(data + 1, LengthFieldSize(data[0]));
+    const unsigned char* data = self->pPaths;
     unsigned int hash = 0;
-    for (unsigned int i = length; i != 0; --i)
-        hash = (hash * 33) ^ data[i - 1];
+    unsigned int length = ReadPackedUInt(data + 1, LengthFieldSize(data[0]));
+    while (length > 0) {
+        hash = (hash * 33) ^ data[--length];
+    }
     return hash;
 }

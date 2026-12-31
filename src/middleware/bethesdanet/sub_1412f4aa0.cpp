@@ -2,7 +2,7 @@
 // Uninitialized copy loop of 0x38-byte elements via sub_1412f4070
 #include <stdint.h>
 
-extern "C" bool sub_1412f4070(void* self, char* a2, char* source);
+extern "C" bool CatalogMedia_ConstructByMove(void* self, char* a2, char* source);  // 1412f4070
 
 namespace {
 struct Backout {
@@ -16,7 +16,7 @@ struct Backout {
 extern "C" char* sub_1412f4aa0(void* object /* src: GUESS (low) */, char* begin /* src: GUESS (medium) */, char* end /* src: GUESS (medium) */, char* dest /* src: GUESS (medium) */) {
     Backout b{dest, dest, object};
     for (char* i = begin; i != end; i += 0x38) {
-        sub_1412f4070(object, b.cur, i);
+        CatalogMedia_ConstructByMove(object, b.cur, i);
         b.cur += 0x38;
     }
     return b.cur;

@@ -1,7 +1,7 @@
 // Scaleform__Render__Text__HighlighterPosIterator: the methods of the class, one per function of the original (docs/code-layout.md).
 // Layout: types/Scaleform__Render__Text__HighlighterPosIterator.h
 #include "types/Scaleform__Render__Text__HighlighterPosIterator.h"
-#include "types/Struct_140e77090.h"
+#include "types/GFxTextHighlighter.h"
 #include "types/Struct_140e75ee0.h"
 
 namespace {
@@ -49,14 +49,14 @@ void Scaleform__Render__Text__HighlighterPosIterator::InitCurDesc() {
     Struct_140e75ee0* self /* src: GUESS (low) */ = (Struct_140e75ee0*)this;
     unsigned long long cur = self->currentPos;  // src: GUESS (medium)
     if (cur < self->endPos) {
-        Struct_140e77090* ranges = (Struct_140e77090*)self->unk00;  // src: GUESS (low)
+        GFxTextHighlighter* ranges = (GFxTextHighlighter*)self->unk00;  // src: GUESS (low)
         unsigned char flags = 0;  // src: GUESS (medium)
         int valA = 0;  // src: GUESS (low)
         int valB = 0;  // src: GUESS (low)
-        unsigned long long count = ranges->unk08;  // src: GUESS (medium)
+        unsigned long long count = ranges->Highlighters_Size;  // src: GUESS (medium)
         int valC = 0;  // src: GUESS (low)
         if (count) {
-            Struct_140e770e0_entry* entry = (Struct_140e770e0_entry*)((Struct_140e770e0_unk00*)ranges->unk00)->rangeEntries;  // src: GUESS (low)
+            Struct_140e770e0_entry* entry = (Struct_140e770e0_entry*)((Struct_140e770e0_unk00*)ranges->Highlighters)->rangeEntries;  // src: GUESS (low)
             do {
                 unsigned long long size = ((Struct_140e770e0_entry_b*)entry)[-1].length;  // src: GUESS (medium)
                 unsigned long long start /* src: GUESS (medium) */;

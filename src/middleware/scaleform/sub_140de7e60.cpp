@@ -1,4 +1,5 @@
 // name: GFxAmpViewStats_ObjectWithName::`scalar deleting destructor'_140de7e60  // src: GUESS (confidence: low) (drops the name it holds, destroys the counted base and frees the object by the flags)
+#include "gfx_delete.h"
 #include "types/GString__DataDesc.h"
 #include "types/GMemoryHeap.h"
 #include "types/GVClass_141a3b348.h"
@@ -7,7 +8,6 @@
 
 // deleting-destructor style: release refcounted payload, run base dtor, optionally free self
 extern "C" void GRefCountImplCore_dtor_f3100(void** a);  // 140cf3100
-extern "C" void crt_global_delete(void* p, unsigned n);  // 141177a80
 extern "C" GMemoryHeap* DAT_143275ae0;
 
 extern "C" GVClass_141a3b348* sub_140de7e60(GVClass_141a3b348* self, unsigned flags) {
@@ -17,13 +17,6 @@ extern "C" GVClass_141a3b348* sub_140de7e60(GVClass_141a3b348* self, unsigned fl
         ((GMemoryHeap*)mm)->vtbl->Free((GMemoryHeap*)mm, obj);
     }
     GRefCountImplCore_dtor_f3100((void**)self);
-    if (flags & 1) {
-        if (!(flags & 4)) {
-            void* mm = GMemory_pGlobalHeap;
-            ((GMemoryHeap*)mm)->vtbl->Free((GMemoryHeap*)mm, self);
-            return self;
-        }
-        crt_global_delete(self, 0x20);
-    }
+    gfx::FinishDelete(self, flags, 0x20);
     return self;
 }

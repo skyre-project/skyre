@@ -72,7 +72,7 @@ extern "C" void sub_140dcd7e0(GASSharedObject* self, GASEnvironment* environment
         Struct_140dcd7e0_v18* constStringNode = (Struct_140dcd7e0_v18*)GASStringManager_CreateConstStringNode(((Struct_140dcd7e0_unkF0*)(*(void**)&environment->StringContext_pContext))->stringManager, "data", 4, 0);
         ++constStringNode->refCount;
         GASObjectInterface_GetMember((char*)&self->objectInterface, (char*)environment);
-        if ((constStringNode->refCount)-- == 1)
+        if (--constStringNode->refCount == 0)
             GASStringNode_ReleaseNode((Obj*)constStringNode);
         Struct_140dcd7e0_v9* dataObject = (Struct_140dcd7e0_v9*)GASValue_ToObject(buffer, (long long*)environment);
         char* writerVtable = *(char**)writer;

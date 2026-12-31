@@ -50,7 +50,7 @@ extern "C" void sub_140da0630(GASFnCall* fnCall) {
             unsigned* unk68 = (unsigned int*)colorObject->proxy;
             Struct_140d8e120* savedProxy = weakProxy;
             if (unk68) {
-                if ((*unk68)-- == 1) {
+                if (--*unk68 == 0) {
                     char* mm = (char*)GMemory_pGlobalHeap;
                     ((GMemoryHeap*)mm)->vtbl->Free((GMemoryHeap*)mm, unk68);
                 }
@@ -59,7 +59,7 @@ extern "C" void sub_140da0630(GASFnCall* fnCall) {
         } else {
             unsigned* unk68 = (unsigned int*)colorObject->proxy;
             if (unk68) {
-                if ((*unk68)-- == 1) {
+                if (--*unk68 == 0) {
                     char* mm = (char*)GMemory_pGlobalHeap;
                     ((GMemoryHeap*)mm)->vtbl->Free((GMemoryHeap*)mm, unk68);
                 }

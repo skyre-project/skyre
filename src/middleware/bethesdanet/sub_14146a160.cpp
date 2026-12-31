@@ -23,6 +23,6 @@ extern "C" void sub_14146a160(Operation* self, long long error, const bnet::Fixe
     self->callback->params.error = error;
     bnet::FixedString<512>* text = &self->callback->params.message;
     bnet::ClearString(text);
-    FixedString_512_Append(text, message->end == message->first ? message->text : message->first, message->length);
+    FixedString_512_Append(text, message->heap.endOfBlock == message->heap.first ? message->text : message->heap.first, message->length);
     self->hasFailed = true;
 }

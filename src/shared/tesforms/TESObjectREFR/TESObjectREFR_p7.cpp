@@ -1,6 +1,7 @@
 // TESObjectREFR: the methods of the class, one per function of the original (docs/code-layout.md).
 // Layout: types/TESObjectREFR.h
 // Part 7: methods whose helper headers / declarations cannot share a translation unit with TESObjectREFR.cpp.
+#include "types/bhkRigidBodyCinfo.h"
 #include "types/TESObjectREFR.h"
 #include "types/hkpConvexShape.h"
 #include "types/hkMemoryAllocator.h"
@@ -154,26 +155,6 @@ struct Struct_1402edbb0_v19 {
     unsigned char rotation[0x8];  // 48  src: SHAPE (embedded object: address only); name src: GUESS (medium)
 };
 static_assert(sizeof(Struct_1402edbb0_v19) == 0x50, "Struct_1402edbb0_v19 layout");
-}
-namespace {
-// Struct_1402edbb0_cinfo: the part of an object this function uses; src: SHAPE (a view, class not known)
-struct Struct_1402edbb0_cinfo {
-    unsigned int collisionFilter;  // 00  src: GUESS (medium)
-    unsigned char _pad_4[0x4];
-    void* shape;  // 08  src: GUESS (medium)
-    unsigned char _pad_10[0x8];
-    void* entries;                        // 18  src: GUESS (medium)
-    unsigned int entryCount;                 // 20  src: GUESS (medium)
-    int capacity;                          // 24  src: GUESS (medium)
-    unsigned char _pad_28[0x8];
-    unsigned int bodyFilterInfo;  // 30  src: GUESS (low)
-    unsigned char _pad_34[0x4];
-    unsigned char _pad_38[0x18];
-    unsigned char position[0x8];  // 50  src: GUESS (medium)
-    unsigned char _pad_58[0x8];
-    unsigned char rotation[0x8];  // 60  src: GUESS (medium)
-};
-static_assert(sizeof(Struct_1402edbb0_cinfo) == 0x68, "Struct_1402edbb0_cinfo layout");
 }
 namespace {
 // Struct_1402edbb0_item: a record only this function uses, as far as it is known; src: SHAPE (class not known)
@@ -418,22 +399,22 @@ void TESObjectREFR::InitHavokForWaterfall() {
                     rbShape->memSize = 0x38;
                     hkpBvShape* bvShape = hkpBvShape_ctor(rbShape, boxShape, phantom);
 
-                    alignas(16) char cinfo[0x110];
-                    bhkRigidBodyCinfo_ctor(cinfo);
-                    ((Struct_1402edbb0_cinfo*)cinfo)->shape = bvShape;
-                    cinfo[0xfc] = 5;
-                    _mm_store_ps((float*)&((Struct_1402edbb0_cinfo*)cinfo)->position[0], pos);
-                    _mm_store_ps((float*)&((Struct_1402edbb0_cinfo*)cinfo)->rotation[0], quat);
+                    bhkRigidBodyCinfo cinfo;
+                    bhkRigidBodyCinfo_ctor(&cinfo);
+                    cinfo.shape = (hkpShape*)bvShape;
+                    cinfo.hk.motionType = 5;
+                    _mm_store_ps((float*)&cinfo.hk.position, pos);
+                    _mm_store_ps((float*)&cinfo.hk.rotation, quat);
                     bhkSimpleShapePhantom* bodyRef = 0;
                     bhkRigidBody* bodyRaw = 0;
-                    ((Struct_1402edbb0_cinfo*)cinfo)->collisionFilter = 0x2000b;
-                    ((Struct_1402edbb0_cinfo*)cinfo)->bodyFilterInfo = 0x2000b;
+                    cinfo.collisionFilterInfo = 0x2000b;
+                    cinfo.hk.collisionFilterInfo = 0x2000b;
 
                     unsigned oldTag33 = tls_memContext;
                     tls_memContext = 0x33;
                     Struct_1402edbb0_bmem* bmem = (Struct_1402edbb0_bmem*)MemoryManager_Allocate_0b9f0(0x40);
                     if (bmem)
-                        bmem = (Struct_1402edbb0_bmem*)bhkRigidBody_ctor_f7c40(bmem, cinfo);
+                        bmem = (Struct_1402edbb0_bmem*)bhkRigidBody_ctor_f7c40(bmem, &cinfo);
                     if (bmem) {
                         _InterlockedIncrement((volatile long*)&bmem->refCount);
                         bodyRef = (bhkSimpleShapePhantom*)bmem;
@@ -555,11 +536,11 @@ void TESObjectREFR::InitHavokForWaterfall() {
                         if (_InterlockedExchangeAdd((volatile long*)&bodyRef->_refCount, -1) == 1)
                             CallSlot<void>(&bhkRigidBody_vtbl::DeleteThis, bodyRaw);
                     }
-                    ((Struct_1402edbb0_cinfo*)cinfo)->entryCount = 0;
-                    int cap = ((Struct_1402edbb0_cinfo*)cinfo)->capacity;
+                    cinfo.properties.size = 0;
+                    int cap = cinfo.properties.capacityAndFlags;
                     if (cap >= 0) {
                         hkContainerHeapAllocator__Allocator* ar = (hkContainerHeapAllocator__Allocator*)hkContainerHeapAllocator_s_alloc;
-                        ar->bufFree(((Struct_1402edbb0_cinfo*)cinfo)->entries, (unsigned)(cap & 0x3fffffff) * 8);
+                        ar->bufFree(cinfo.properties.data, (unsigned)(cap & 0x3fffffff) * 8);
                     }
                     tls_memContext = oldTag35;
                 }

@@ -3,6 +3,7 @@
 #include "bnet_b_json_readers.h"
 
 extern "C" void sub_141400da0(const void* json, bnet::FixedString<0x28>* mediaId, long long* error, const void* request) {
-    JsonReadContext context = BeginJson("ConvertMediaUploadCompleteResponse", json, error, request);
+    const JsonReadContext context = {"ConvertMediaUploadCompleteResponse", json, error, request};
+    *error = 0;
     bnet_Json_ReadString_Required(&context, "media_id", mediaId, false, false);
 }

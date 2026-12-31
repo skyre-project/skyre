@@ -7,12 +7,6 @@
 #include <stdint.h>
 #include "global_names.h"  // global names
 #include "types/UI_Manager.h"
-// sub_141169070 -- UIManager singleton constructor. Publishes the instance
-//   (DAT_14219e5c0), default-inits its many BSTArray/lock members
-//   (sub_140ce0cb0/sub_140ce0970 pairs) and scalar fields, then under the TLS
-//   alloc-tag scope (0x46) lazily constructs the two global static queues:
-//   the UIMessage queue (DAT_1421a05c0, 0x40-entry ehvec array) and the fade
-//   params (DAT_143210e38, defaults 1.0/0.5/3.0). -2 EH frame.
 extern "C" void* BSTArrayHeapAllocator_ctor(void* self) throw(...);  // 140ce0cb0
 extern "C" void* BSTArrayBase_ctor(void* self) throw(...);  // 140ce0970
 extern "C" void BSTArrayHeapAllocator_dtor(void* self);
@@ -168,7 +162,7 @@ struct UserInterfaceInstance {  // BSTSingletonSDM: publishes the object
 struct UserInterface : UserInterfaceInstance {  // UI: the registered menus and the stack of the open ones
     EventSource menuOpenClose;                  // 08  src: COMMONLIB (UI: BSTEventSource<MenuOpenCloseEvent>)
     EventSource menuModeChange;                 // 60  src: COMMONLIB (UI: BSTEventSource<MenuModeChangeEvent>)
-    EventSource thirdSource;                    // B8  src: COMMONLIB (UI: the third event source)
+    EventSource thirdSource;                    // B8  src: COMMONLIB (UI: the third event source); customRenderingChange in types/UI.h
     Array menuStack;                            // 110  src: COMMONLIB (UI::menuStack)
     Map menuMap;                                // 128  src: COMMONLIB (UI::menuMap)
     SpinLock processMessagesLock;               // 158  src: COMMONLIB (UI::processMessagesLock)
@@ -267,7 +261,7 @@ __declspec(noinline) UserInterface::UserInterface()
 }  // namespace user_interface
 using namespace user_interface;
 
-// sub_141169070  name: UIManager::UIManager  // src: GUESS (confidence: medium) (singleton ctor publishing instance)
+// sub_141169070  name: UI::UI  // src: COMMONLIB (UI, confidence: high: makes every member of the class UI at its offset and publishes the object as its one instance)
 // The constructor of the user interface: it publishes itself, empties its event sources, menu stack and menu map,
 // and makes the queue of menu messages and the menu cursor when they do not exist yet.
 long long UIManager::Construct_141169070() {

@@ -11,10 +11,21 @@
 #include <stdint.h>
 #include "types/_nested.h"
 #include "skd.h"
+#include "types/_hk.h"
 #include "types/hkaRaycastInterface.h"
 
-struct Struct_14106df60;
+struct NiAVObject;
+struct bhkPoseArray;
+struct hkaFootPlacementIkSolver;
+struct hkaPoseMatchingUtility;
+struct hkaRagdollInstance;
+struct hkaRagdollRigidBodyController;
+struct hkaSkeleton;
+struct hkaSkeletonMapper;
+struct hkpCachingShapePhantom;
+struct hkpRigidBody;
 struct bhkRagdollController;
+namespace havok { struct Pose; }
 
 struct NiNode;  // classhdr: method type
 struct bhkRagdollController_vtbl {
@@ -32,140 +43,174 @@ struct bhkRagdollController : public hkaRaycastInterface {
 
     // flat union member was: const bhkRagdollController_vtbl* vtbl;        // classhdr: vtable access
 
-    uint8_t unk08;                            // 08  std::uint8_t
-    unsigned char _pad_9[0x3];
-    uint32_t unk0C;                           // 0C  std::uint32_t
-    uint32_t unk10;                           // 10  std::uint32_t
-    unsigned char _pad_14[0xC];
-    void* unk20;                              // 20  // src: SHAPE (gap member: 1 accesses in 1 functions, width from our code; no class evidence)
-    unsigned char _pad_28[0x8];
-    void* unk30;                              // 30  // src: SHAPE (gap member: 2 accesses in 1 functions, width from our code; no class evidence)
-    uint16_t unk38;                           // 38  std::uint16_t
-    unsigned char _pad_3A[0x6];
-    void* unk40;                              // 40  // src: SHAPE (gap member: 1 accesses in 1 functions, width from our code; no class evidence)
-    unsigned char _pad_48[0x2];
-    uint8_t unk4A;                            // 4A  std::uint8_t
-    unsigned char _pad_4B[0x5];
-    Struct_14106df60* ragdollInstance;        // 50  (retail code: Struct_14106df60)  // src: GUESS (confidence: high) (Init stores the result of createRagdollInstanceFromSkeleton here)
-    uint64_t rigidBodyController;             // 58  std::uint64_t  // src: GUESS (confidence: high) (holds the new hkaRagdollRigidBodyController; gains written through it)
-    uint64_t unk60;                           // 60  std::uint64_t
-    uint64_t rootNode;                        // 68  std::uint64_t  // src: GUESS (confidence: medium) (parent of the collision node found in Init; its world position is tracked)
-    uint32_t unk70;                           // 70  std::uint32_t
-    unsigned char _pad_74[0x4];
-    uint64_t animationPose;                   // 78  std::uint64_t  // src: GUESS (confidence: medium) (pose built on the share data skeleton, mapped onto the ragdoll skeleton)
-    void* unk80;                              // 80
-    uint64_t boneTransforms;                  // 88  std::uint64_t  // src: GUESS (confidence: medium) (array of 0x30-byte transforms sized to the animation skeleton bone count)
-    uint32_t boneTransformCount;              // 90  std::uint32_t  // src: GUESS (confidence: medium) (size of that array, set to the skeleton bone count)
-    uint32_t boneTransformCapacity;           // 94  std::uint32_t  // src: GUESS (confidence: medium) (capacity and flags word of the transform array, masked before growing)
-    uint64_t unk98;                           // 98  std::uint64_t
-    uint8_t boneNodes[16];                    // A0  std::uint8_t [0x10]  // src: GUESS (confidence: high) (array filled from the queue that CollectBoneNodes produces)
-    uint8_t boneNodeCount[72];                // B0  std::uint8_t [0x48]  // src: GUESS (confidence: medium) (read as node count: bone indices are bounds-checked against it in the foot leg records)
-    uint32_t unkF8;                           // F8  std::uint32_t
-    unsigned char _pad_FC[0x4];
-    uint8_t unk100[16];                       // 100  std::uint8_t [0x10]  // src: SHAPE (embedded object: its address taken at 1 sites in 1 functions, never read at +0; extent up to the next offset our code touches; no type evidence)
-    uint8_t unk110[16];                       // 110  std::uint8_t [0x10]  // src: SHAPE (embedded object: its address taken at 1 sites in 1 functions, never read at +0; extent up to the next offset our code touches; no type evidence)
-    uint8_t unk120[16];                       // 120  std::uint8_t [0x10]  // src: SHAPE (embedded object: its address taken at 1 sites in 1 functions, never read at +0; extent up to the next offset our code touches; no type evidence)
-    uint64_t unk130;                          // 130  std::uint64_t
-    uint32_t unk138;                          // 138  std::uint32_t
-    uint16_t unk13C;                          // 13C  std::uint16_t
-    unsigned char _pad_13E[0xA];
-    uint32_t unk148;                          // 148  std::uint32_t
-    unsigned char _pad_14C[0x4];
-    uint8_t unk150[16];                       // 150  std::uint8_t [0x10]  // src: SHAPE (embedded object: its address taken at 1 sites in 1 functions, never read at +0; extent up to the next offset our code touches; no type evidence)
-    uint8_t unk160;                           // 160  std::uint8_t  // src: SHAPE (gap member: 2 accesses in 2 functions, width from our code; no class evidence)
-    unsigned char _pad_161[0xF];
-    uint8_t unk170[16];                       // 170  std::uint8_t [0x10]  // src: SHAPE (embedded object: its address taken at 1 sites in 1 functions, never read at +0; extent up to the next offset our code touches; no type evidence)
-    uint64_t unk180;                          // 180  std::uint64_t
-    uint32_t unk188;                          // 188  std::uint32_t
-    uint16_t unk18C;                          // 18C  std::uint16_t
-    unsigned char _pad_18E[0x2];
-    uint32_t unk190;                          // 190  std::uint32_t
-    uint32_t unk194;                          // 194  std::uint32_t
-    unsigned char _pad_198[0x8];
-    uint8_t unk1A0[16];                       // 1A0  std::uint8_t [0x10]  // src: SHAPE (embedded object: its address taken at 1 sites in 1 functions, never read at +0; extent up to the next offset our code touches; no type evidence)
-    uint8_t unk1B0[16];                       // 1B0  std::uint8_t [0x10]  // src: SHAPE (embedded object: its address taken at 1 sites in 1 functions, never read at +0; extent up to the next offset our code touches; no type evidence)
-    uint8_t unk1C0[16];                       // 1C0  std::uint8_t [0x10]  // src: SHAPE (embedded object: its address taken at 1 sites in 1 functions, never read at +0; extent up to the next offset our code touches; no type evidence)
-    uint8_t unk1D0[16];                       // 1D0  std::uint8_t [0x10]  // src: SHAPE (embedded object: its address taken at 1 sites in 1 functions, never read at +0; extent up to the next offset our code touches; no type evidence)
-    uint8_t unk1E0[16];                       // 1E0  std::uint8_t [0x10]  // src: SHAPE (embedded object: its address taken at 1 sites in 1 functions, never read at +0; extent up to the next offset our code touches; no type evidence)
-    uint8_t unk1F0[16];                       // 1F0  std::uint8_t [0x10]  // src: SHAPE (embedded object: its address taken at 1 sites in 1 functions, never read at +0; extent up to the next offset our code touches; no type evidence)
-    uint8_t unk200[16];                       // 200  std::uint8_t [0x10]  // src: SHAPE (embedded object: its address taken at 1 sites in 1 functions, never read at +0; extent up to the next offset our code touches; no type evidence)
-    uint8_t unk210[16];                       // 210  std::uint8_t [0x10]  // src: SHAPE (embedded object: its address taken at 1 sites in 1 functions, never read at +0; extent up to the next offset our code touches; no type evidence)
-    uint8_t unk220[16];                       // 220  std::uint8_t [0x10]  // src: SHAPE (embedded object: its address taken at 1 sites in 1 functions, never read at +0; extent up to the next offset our code touches; no type evidence)
-    uint64_t unk230;                          // 230  std::uint64_t
-    unsigned char _pad_238[0x4];
-    uint32_t unk23C;                          // 23C  std::uint32_t
-    uint64_t unk240;                          // 240  std::uint64_t
-    uint64_t unk248;                          // 248  std::uint64_t
-    unsigned char _pad_250[0x20];
-    uint8_t unk270;                           // 270  std::uint8_t
-    uint8_t unk271;                           // 271  std::uint8_t
-    unsigned char _pad_272[0xE];
-    uint64_t unk280;                          // 280  std::uint64_t
-    uint64_t unk288;                          // 288  std::uint64_t
-    unsigned char _pad_290[0x20];
-    uint8_t unk2B0;                           // 2B0  std::uint8_t
-    uint8_t unk2B1;                           // 2B1  std::uint8_t
-    unsigned char _pad_2B2[0xE];
-    uint16_t leftUpperArmBoneIndex;           // 2C0  std::uint16_t  // src: GUESS (confidence: high) (skeleton bone index found by the name Bip01 L UpperArm)
-    uint16_t leftForearmBoneIndex;            // 2C2  std::uint16_t  // src: GUESS (confidence: high) (skeleton bone index found by the name Bip01 L ForeArm)
-    uint16_t leftHandBoneIndex;               // 2C4  std::uint16_t  // src: GUESS (confidence: high) (skeleton bone index found by the name Bip01 L Hand)
-    uint16_t rightUpperArmBoneIndex;          // 2C6  std::uint16_t  // src: GUESS (confidence: high) (skeleton bone index found by the name Bip01 R UpperArm)
-    uint16_t rightForearmBoneIndex;           // 2C8  std::uint16_t  // src: GUESS (confidence: high) (skeleton bone index found by the name Bip01 R ForeArm)
-    uint16_t rightHandBoneIndex;              // 2CA  std::uint16_t  // src: GUESS (confidence: high) (skeleton bone index found by the name Bip01 R Hand)
-    uint32_t unk2CC;                          // 2CC  std::uint32_t
-    uint64_t footIkLegs;                      // 2D0  std::uint64_t  // src: GUESS (confidence: medium) (0xD0-byte entries built by InitFootIK, each with bone node indices)
-    uint32_t footIkLegCount;                  // 2D8  std::uint32_t  // src: GUESS (confidence: medium) (entry count of the InitFootIK array, loop bound over its records)
-    uint32_t unk2DC;                          // 2DC  std::uint32_t
-    uint16_t unk2E0;                          // 2E0  std::uint16_t
-    uint16_t unk2E2;                          // 2E2  std::uint16_t
-    unsigned char _pad_2E4[0x4];
-    uint32_t unk2E8;                          // 2E8  std::uint32_t
-    unsigned char _pad_2EC[0x4];
-    uint64_t unk2F0;                          // 2F0  std::uint64_t
-    uint64_t unk2F8;                          // 2F8  std::uint64_t
-    uint64_t unk300;                          // 300  std::uint64_t
-    uint32_t unk308;                          // 308  std::uint32_t
-    unsigned char _pad_30C[0x4];
-    uint64_t unk310;                          // 310  std::uint64_t
-    uint64_t unk318;                          // 318  std::uint64_t
-    uint64_t lastRootPositionX;               // 320  std::uint64_t  // src: GUESS (confidence: medium) (copied from the root node world X, later compared by distance)
-    uint32_t lastRootPositionZ;               // 328  std::uint32_t  // src: GUESS (confidence: medium) (copied from the root node world Z, later compared by distance)
-    uint32_t unk32C;                          // 32C  std::uint32_t
-    uint32_t unk330;                          // 330  std::uint32_t
-    uint32_t unk334;                          // 334  std::uint32_t
-    uint64_t poseBlendWeight;                 // 338  std::uint64_t  // src: GUESS (confidence: medium) (float, reset to 1.0; weights ragdoll pose against mapped animation pose)
-    uint32_t unk340;                          // 340  std::uint32_t
+    enum Side { kLeft = 0, kRight = 1 };  // of an arm
+    enum LookJointIndex { kBody = 0, kHead = 1 };
+    enum DriveMode {  // src: GUESS (confidence: medium) (what Update does with the pose)
+        kPowerMotors = 0,
+        kSetPose = 1,
+        kDriveBodies = 2,
+        kPowerMotorsToMatchedPose = 3,  // src: GUESS (confidence: low) (set when a pose was found that is like the one of the bodies)
+    };
+
+    struct LookJoint {  // a bone that turns towards a target  // src: GUESS (confidence: medium) (what the code does)
+        havok::Pose* pose;              // 00
+        float limitAngle;               // 08
+        unsigned _pad_C;
+        clib::hkVector4f forward;       // 10  in the space of the bone
+        clib::hkVector4f limitAxis;     // 20  the middle of the cone, in the space of the bone below
+        clib::hkQuaternionf lastRotation;  // 30
+        float limits[2];                // 40  how far it goes to both sides, in radians
+        short bone;                     // 48  -1: none
+        short limitBone;                // 4A  -1: none
+        bool hasRotation;               // 4C
+        bool isOutOfReach;              // 4D
+        unsigned short _pad_4E;
+    };
+    struct Limb {  // an arm that holds on to a body  // src: GUESS (confidence: medium) (what DoGrabIK does)
+        const NiAVObject* body;         // 00  src: SHAPE (its world translation is read)
+        float rate;                     // 08  src: GUESS (medium)
+        float weight;                   // 0C  src: GUESS (high)
+        float position[4];              // 10
+        float direction[4];             // 20
+        bool isActive;                  // 30  src: GUESS (high)
+        bool isEnding;                  // 31  src: GUESS (high)
+        unsigned char _pad_32[0xE];
+    };
+    struct LimbBones {  // 0xFFFF: not found  // src: GUESS (confidence: high) (the names that they are looked up by)
+        unsigned short upperArm;        // 00
+        unsigned short forearm;         // 02
+        unsigned short hand;            // 04
+    };
+    struct CachedRay {  // src: GUESS (confidence: medium) (castRay keeps its answers here)
+        clib::hkVector4f from;          // 00
+        clib::hkVector4f to;            // 10
+        clib::hkVector4f normal;        // 20
+        float fraction;                 // 30  -1: nothing was hit
+        unsigned char _pad_34[0xC];
+    };
+    struct Leg {  // src: GUESS (confidence: medium) (what the foot placement does)
+        hkaFootPlacementIkSolver* solver;  // 00
+        float verticalError;            // 08
+        unsigned char _pad_C[4];
+        CachedRay rays[2];              // 10
+        clib::hkQsTransformf lastFoot;  // 90
+        short ragdollBone;              // C0
+        unsigned char _pad_C2[0xE];
+    };
+    struct FeedbackBones {  // src: SHAPE
+        unsigned char _pad_0[0x40];
+        clib::BSTArray<unsigned short> bones;  // 40  src: GUESS (confidence: medium) (searched for the index of a bone)
+    };
+    struct ShareData {  // what all controllers with the same shareDataName use  // src: GUESS (confidence: medium) (what Init puts there)
+        void* vtable;                   // 00
+        uint32_t referenceCount;        // 08
+        unsigned _pad_C;
+        hkaSkeleton* ragdollSkeleton;   // 10
+        hkaSkeleton* skeleton;          // 18  of the animations
+        hkaSkeletonMapper* toRagdollMapper;     // 20
+        hkaSkeletonMapper* toAnimationMapper;   // 28
+        FeedbackBones* feedbackBones;   // 30  src: GUESS (confidence: medium) (only their bodies become dynamic while the ragdoll is enabled)
+        unsigned long long unk38;       // 38
+    };
+
+    bool isMotorResetPending;                 // 08  // src: GUESS (confidence: medium) (when set, update resets the constraint motors and clears it)
+    float poseMatchError;                     // 0C  // src: GUESS (confidence: medium) (the search for the best pose writes it, compared with a limit)
+    int driveMode;                            // 10  // src: GUESS (confidence: medium) (selects setting the pose, driving bodies or powering motors)
+    clib::hkQsTransformf worldFromModel;      // 20  // src: GUESS (confidence: medium) (converted node transform used to place the model space pose)
+    hkaRagdollInstance* ragdollInstance;      // 50  // src: GUESS (confidence: high) (Init stores the result of createRagdollInstanceFromSkeleton here)
+    hkaRagdollRigidBodyController* rigidBodyController;  // 58  // src: GUESS (confidence: high) (holds the new hkaRagdollRigidBodyController; gains written through it)
+    havok::Pose* bodyPose;                    // 60  // src: GUESS (confidence: medium) (the pose that looking at a target turns the body in)
+    NiAVObject* rootNode;                     // 68  // src: GUESS (confidence: medium) (parent of the collision node found in Init; its world position is tracked)
+    unsigned collisionGroup;                  // 70  // src: GUESS (confidence: medium) (castRay puts it into the filter of the ray)
+    havok::Pose* animationPose;               // 78  // src: GUESS (confidence: medium) (pose built on the share data skeleton, mapped onto the ragdoll skeleton)
+    hkpCachingShapePhantom* phantom;          // 80  // src: GUESS (confidence: high) (castRay casts its ray in it)
+    clib::hkArrayOf<clib::hkQsTransformf> boneTransforms;  // 88  // src: GUESS (confidence: medium) (one for each bone of the animation skeleton)
+    clib::hkArrayOf<clib::hkQsTransformf>* cachedLocalPose;  // 98  // src: GUESS (confidence: medium) (stored local pose, blended with the new pose later)
+    clib::BSTArray<NiAVObject*> boneNodes;    // A0  // src: GUESS (confidence: high) (array filled from the queue that CollectBoneNodes produces)
+    clib::hkQuaternionf extraHeadRotation;    // C0  // src: GUESS (confidence: medium) (for the head, once)
+    clib::hkVector4f lookTarget;              // D0  // src: GUESS (confidence: medium) (in the world)
+    clib::hkVector4f unkE0;                   // E0
+    LookJoint lookJoints[2];                  // F0  // src: GUESS (confidence: medium) (body and head)
+    int activeLookJoint;                      // 190  // src: GUESS (confidence: medium) (index into them)
+    int unk194;                               // 194
+    clib::hkQsTransformf unk1A0[2];           // 1A0
+    clib::hkQsTransformf headOffset;          // 200  // src: GUESS (confidence: medium) (added to the head's own pose)
+    float bodyAngles[2];                      // 230  // src: GUESS (confidence: medium) (of the body to both sides)
+    float lookDegreesPerSecond;               // 238  // src: GUESS (confidence: medium) (limits how fast a joint turns)
+    int unk23C;                               // 23C
+    Limb limbs[2];                            // 240  // src: GUESS (confidence: medium) (by Side)
+    LimbBones limbBones[2];                   // 2C0  // src: GUESS (confidence: high) (by Side; found by the names Bip01 L UpperArm and so on)
+    int footEndingFrames;                     // 2CC  // src: GUESS (confidence: medium) (counts while the foot placement ends)
+    clib::hkArrayOf<Leg> footIkLegs;          // 2D0  // src: GUESS (confidence: medium) (entries built by InitFootIK)
+    unsigned short currentRay;                // 2E0  // src: GUESS (confidence: medium) (the ray of the leg that castRay is asked for)
+    unsigned short currentLeg;                // 2E2  // src: GUESS (confidence: medium)
+    float bodyHeight;                         // 2E4  // src: GUESS (confidence: medium) (how far the body is moved up)
+    float raycastDistanceDown;                // 2E8  // src: GUESS (confidence: medium) (given to the solver of each leg)
+    hkaPoseMatchingUtility* poseMatching;     // 2F0  // src: GUESS (confidence: medium) (made by InitPoseMatching)
+    clib::BSFixedString poseArrayName;        // 2F8  // src: GUESS (confidence: medium) (key that the poses are looked up by)
+    bhkPoseArray* poseArray;                  // 300  // src: GUESS (confidence: medium) (the poses to compare with; reference counted)
+    unsigned currentPoseIndex;                // 308  // src: GUESS (confidence: medium) (last matched pose, compared with the new best one)
+    long long lastPoseMatchTime;              // 310  // src: GUESS (confidence: medium) (timer ticks, set after each comparison)
+    long long poseMatchInterval;              // 318  // src: GUESS (confidence: medium) (timer ticks until the next one)
+    clib::NiPoint3 lastRootPosition;          // 320  // src: GUESS (confidence: medium) (copied from the root node's world translation, later compared by distance)
+    float maxRootDistance;                    // 32C  // src: GUESS (confidence: medium) (a longer way of the root node starts a comparison early)
+    float poseMatchIntervalMs;                // 330  // src: GUESS (confidence: medium) (multiplied with the timer's ticks per millisecond)
+    int pendingPoseIndex;                     // 334  // src: GUESS (confidence: medium) (requested pose, minus one when there is none)
+    float poseBlendWeight;                    // 338  // src: GUESS (confidence: medium) (reset to 1.0; weights ragdoll pose against mapped animation pose)
+    float feedbackGain;                       // 33C  // src: GUESS (confidence: medium) (weight while the feedback blends in)
+    int unk340;                               // 340
     unsigned char _pad_344[0xC];
-    uint64_t shareDataName;                   // 350  std::uint64_t  // src: GUESS (confidence: medium) (string set from Init's name argument or node name; key of the share data map)
-    uint64_t shareData;                       // 358  std::uint64_t  // src: GUESS (confidence: medium) (ref-counted object cached by name in a map; holds the skeleton and mappers)
-    uint64_t feedbackStartTime;               // 360  std::uint64_t  // src: GUESS (confidence: medium) (set to the timer when feedback starts; elapsed time is measured from it)
-    uint64_t feedbackDuration;                // 368  std::uint64_t  // src: GUESS (confidence: high) (timer ticks; ragdoll is disabled once the time since feedbackStartTime exceeds it)
-    uint64_t unk370;                          // 370  std::uint64_t
-    uint32_t isRagdollEnabled;                // 378  std::uint32_t  // src: GUESS (confidence: medium) (stores the enable flag after constraints are added or removed)
-    uint32_t unk37C;                          // 37C  std::uint32_t
-    bool unk380;                              // 380
-    unsigned char _pad_381[0x3];
-    uint8_t unk384;                           // 384  std::uint8_t
-    uint8_t unk385;                           // 385  std::uint8_t
-    uint8_t hasArms;                          // 386  std::uint8_t  // src: SHAPE (gap member: 1 accesses in 1 functions, width from our code; no class evidence)  // src: GUESS (confidence: high) (Init stores hasArms, cleared when an arm or hand bone is not found by name)
-    unsigned char _pad_387[0x5];
-    uint32_t unk38C;                          // 38C  std::uint32_t
-    unsigned char _pad_390[0x3];
-    uint8_t unk393[1];                        // 393  std::uint8_t [0x1]  // src: SHAPE (embedded object: its address taken at 1 sites in 1 functions, never read at +0; extent up to the next offset our code touches; no type evidence)
-    uint16_t isFullyDynamic;                  // 394  std::uint16_t  // src: GUESS (confidence: medium) (SetFullyDynamic stores its argument; when set, poses are not read from nodes)
-    uint8_t unk396;                           // 396  std::uint8_t
-    unsigned char _pad_397[0x1];
+    clib::BSFixedString shareDataName;        // 350  // src: GUESS (confidence: medium) (string set from Init's name argument or node name; key of the share data map)
+    ShareData* shareData;                     // 358  // src: GUESS (confidence: medium) (ref-counted object cached by name in a map; holds the skeleton and mappers)
+    long long feedbackStartTime;              // 360  // src: GUESS (confidence: medium) (set to the timer when feedback starts; elapsed time is measured from it)
+    long long feedbackDuration;               // 368  // src: GUESS (confidence: high) (timer ticks; ragdoll is disabled once the time since feedbackStartTime exceeds it)
+    bool unk370;                              // 370
+    bool isInitialized;                       // 371  // src: GUESS (confidence: medium) (set by Init; the other parts do nothing without it)
+    bool unk372;                              // 372
+    bool isPoseSetForced;                     // 373  // src: GUESS (confidence: medium) (forces setting the pose for one update, then cleared)
+    bool unk374;                              // 374
+    bool isControllerResetPending;            // 375  // src: GUESS (confidence: medium) (set after a direct pose set; controller reset next update)
+    bool unk376;                              // 376
+    bool unk377;                              // 377
+    bool isRagdollEnabled;                    // 378  // src: GUESS (confidence: medium) (stores the enable flag after constraints are added or removed)
+    bool isPoseMatchingAvailable;             // 379  // src: GUESS (confidence: medium) (the poses fit the skeleton's bones)
+    bool unk37A;                              // 37A
+    bool isPoseMatchingActive;                // 37B  // src: GUESS (confidence: medium) (UpdateTargetTracking is only called when set)
+    bool isFootBlended;                       // 37C  // src: GUESS (confidence: medium) (with the foot of the frame before; the normal of the ground is kept)
+    bool hasFootEnds;                         // 37D  // src: GUESS (confidence: medium) (an own placement for the end of the foot)
+    bool isFirstFootFrame;                    // 37E  // src: GUESS (confidence: medium) (there is no frame before)
+    bool isOnLowerFoot;                       // 37F  // src: GUESS (confidence: medium) (the body goes down until the lower foot stands)
+    bool hasFootIk;                           // 380  // src: GUESS (confidence: medium) (InitFootIK found all bones)
+    bool unk381;                              // 381
+    bool isFootIkEnding;                      // 382  // src: GUESS (confidence: medium) (counts footEndingFrames, then isFootIkOn is cleared)
+    bool isFootIkOn;                          // 383  // src: GUESS (confidence: medium)
+    bool isFootIkReset;                       // 384  // src: GUESS (confidence: medium) (the feet are placed at once, cleared after the update)
+    bool usePhantom;                          // 385  // src: GUESS (confidence: medium) (castRay asks the phantom and not the world)
+    bool hasArms;                             // 386  // src: GUESS (confidence: high) (Init stores hasArms, cleared when an arm or hand bone is not found by name)
+    bool unk387;                              // 387
+    bool isGrabbing;                          // 388  // src: GUESS (confidence: medium) (DoGrabIK is called while set and clears it when no limb is active)
+    bool isTargetBehind;                      // 389  // src: GUESS (confidence: medium)
+    bool unk38A;                              // 38A
+    bool isHeadReturning;                     // 38B  // src: GUESS (confidence: medium) (the head comes back from a turn that it shared with the body)
+    bool unk38C;                              // 38C
+    bool hasHeadArrived;                      // 38D  // src: GUESS (confidence: medium)
+    bool unk38E;                              // 38E
+    bool unk38F;                              // 38F
+    bool isLookEnding;                        // 390  // src: GUESS (confidence: medium) (looks ahead again and then stops)
+    bool isLooking;                           // 391  // src: GUESS (confidence: medium)
+    bool unk392;                              // 392
+    bool hasBodyJoint;                        // 393  // src: GUESS (confidence: medium) (the body helps the head)
+    bool isFullyDynamic;                      // 394  // src: GUESS (confidence: medium) (SetFullyDynamic stores its argument; when set, poses are not read from nodes)
+    bool unk395;                              // 395
+    bool unk396;                              // 396
 
     // ---- class methods (classhdr.py) ----
     SKD_METHOD bhkRagdollController* Construct_14106c040(NiNode* source /* src: GUESS (low) */, void* actor /* src: GUESS (low) */, void* extra /* src: GUESS (low) */) throw(...); // sub_14106c040
     SKD_METHOD bhkRagdollController* DeletingDtor(unsigned flags /* src: GUESS (medium) */);       // sub_14107b110
     SKD_METHOD void ActivateBodies();                   // sub_141072ae0
-    SKD_METHOD void SetDynamicWithoutCollisions();                  // sub_141073500
-    SKD_METHOD bhkRagdollController* Construct_141073930(void* src /* src: GUESS (medium) */, unsigned short value /* src: GUESS (low) */); // sub_141073930
-    SKD_METHOD void SetFullyDynamic(unsigned char mode /* src: GUESS (medium) */); // sub_141074bc0
-    SKD_METHOD void UpdateConstraintsWorld(char enable /* src: GUESS (medium) */); // sub_141076180
+    SKD_METHOD void SetFullyDynamic(bool mode /* src: GUESS (medium) */); // sub_141074bc0
+    SKD_METHOD void UpdateConstraintsWorld(bool enable /* src: GUESS (medium) */); // sub_141076180
     SKD_METHOD unsigned int Init(NiNode* ownerNode /* src: GUESS (medium) */, const char* shareKey /* src: GUESS (medium) */); // sub_141076280
-    SKD_METHOD void ResetConstraintMotors();            // sub_1410778d0
     SKD_METHOD unsigned char InitGrabIK();              // sub_1410792c0
     SKD_METHOD void DoRagdollAnimPostPhysics();         // sub_14106ce30
     static SKD_METHOD unsigned int FindBones(BSFadeNode* self /* src: GUESS (medium) */, unsigned long long descWord2 /* src: GUESS (low) */, unsigned long long descWord1 /* src: GUESS (low) */); // sub_14106d6f0
@@ -175,108 +220,37 @@ struct bhkRagdollController : public hkaRaycastInterface {
     SKD_METHOD void InitPoseMatching(const char* name /* src: GUESS (low) */, short boneNonAccum /* src: GUESS (medium) */, short boneHead /* src: GUESS (medium) */, short boneUpperArm /* src: GUESS (medium) */); // sub_1410723d0
     SKD_METHOD bool IsPoweredRagdoll();                 // sub_141072b50
     SKD_METHOD bool CheckMappersForWarnings();          // sub_1410747e0
-    SKD_METHOD void* EnableRagdollConstraints(char flag /* src: GUESS (medium) */); // sub_141074b40
+    SKD_METHOD void EnableRagdollConstraints(bool flag /* src: GUESS (medium) */); // sub_141074b40
     SKD_METHOD void Destruct_14106c670();               // sub_14106c670
-    SKD_METHOD bool* castRay_141071ad0(bool* result /* src: GUESS (high) */, const clib::hkVector4f* from /* src: HAVOK_SDK */, const clib::hkVector4f* to /* src: HAVOK_SDK */, float* hitFraction /* src: HAVOK_SDK */, clib::hkVector4f* normal /* src: HAVOK_SDK */); // sub_141071ad0
+    SKD_METHOD bool* castRay_141071ad0(bool* result /* src: GUESS (high) */, const clib::hkVector4f* from /* src: HAVOK_SDK */, const clib::hkVector4f* to /* src: HAVOK_SDK */, float* hitFraction /* src: HAVOK_SDK */, clib::hkVector4f* normal /* src: HAVOK_SDK */) throw(...); // sub_141071ad0
     SKD_METHOD void DoGrabIK(const clib::hkQsTransformf* root); // sub_141072160
     SKD_METHOD void UpdateConstraintsWorld_14106d290(bool enable /* src: GUESS (low) */); // sub_14106d290
     SKD_METHOD void Update(const char* poseOverride /* src: GUESS (medium) */, float deltaTime /* src: GUESS (medium) */);   // sub_141075be0
 };
 
-static_assert(sizeof(bhkRagdollController) == 0x398, "bhkRagdollController layout");
-static_assert(offsetof(bhkRagdollController, unk08) == 0x08, "bhkRagdollController layout");
-static_assert(offsetof(bhkRagdollController, unk0C) == 0x0C, "bhkRagdollController layout");
-static_assert(offsetof(bhkRagdollController, unk10) == 0x10, "bhkRagdollController layout");
-static_assert(offsetof(bhkRagdollController, unk20) == 0x20, "bhkRagdollController layout");
-static_assert(offsetof(bhkRagdollController, unk30) == 0x30, "bhkRagdollController layout");
-static_assert(offsetof(bhkRagdollController, unk38) == 0x38, "bhkRagdollController layout");
-static_assert(offsetof(bhkRagdollController, unk40) == 0x40, "bhkRagdollController layout");
-static_assert(offsetof(bhkRagdollController, unk4A) == 0x4A, "bhkRagdollController layout");
+static_assert(sizeof(bhkRagdollController) == 0x3A0, "bhkRagdollController layout");
 static_assert(offsetof(bhkRagdollController, ragdollInstance) == 0x50, "bhkRagdollController layout");
-static_assert(offsetof(bhkRagdollController, rigidBodyController) == 0x58, "bhkRagdollController layout");
-static_assert(offsetof(bhkRagdollController, unk60) == 0x60, "bhkRagdollController layout");
-static_assert(offsetof(bhkRagdollController, rootNode) == 0x68, "bhkRagdollController layout");
-static_assert(offsetof(bhkRagdollController, unk70) == 0x70, "bhkRagdollController layout");
-static_assert(offsetof(bhkRagdollController, animationPose) == 0x78, "bhkRagdollController layout");
-static_assert(offsetof(bhkRagdollController, unk80) == 0x80, "bhkRagdollController layout");
 static_assert(offsetof(bhkRagdollController, boneTransforms) == 0x88, "bhkRagdollController layout");
-static_assert(offsetof(bhkRagdollController, boneTransformCount) == 0x90, "bhkRagdollController layout");
-static_assert(offsetof(bhkRagdollController, boneTransformCapacity) == 0x94, "bhkRagdollController layout");
-static_assert(offsetof(bhkRagdollController, unk98) == 0x98, "bhkRagdollController layout");
 static_assert(offsetof(bhkRagdollController, boneNodes) == 0xA0, "bhkRagdollController layout");
-static_assert(offsetof(bhkRagdollController, boneNodeCount) == 0xB0, "bhkRagdollController layout");
-static_assert(offsetof(bhkRagdollController, unkF8) == 0xF8, "bhkRagdollController layout");
-static_assert(offsetof(bhkRagdollController, unk100) == 0x100, "bhkRagdollController layout");
-static_assert(offsetof(bhkRagdollController, unk110) == 0x110, "bhkRagdollController layout");
-static_assert(offsetof(bhkRagdollController, unk120) == 0x120, "bhkRagdollController layout");
-static_assert(offsetof(bhkRagdollController, unk130) == 0x130, "bhkRagdollController layout");
-static_assert(offsetof(bhkRagdollController, unk138) == 0x138, "bhkRagdollController layout");
-static_assert(offsetof(bhkRagdollController, unk13C) == 0x13C, "bhkRagdollController layout");
-static_assert(offsetof(bhkRagdollController, unk148) == 0x148, "bhkRagdollController layout");
-static_assert(offsetof(bhkRagdollController, unk150) == 0x150, "bhkRagdollController layout");
-static_assert(offsetof(bhkRagdollController, unk160) == 0x160, "bhkRagdollController layout");
-static_assert(offsetof(bhkRagdollController, unk170) == 0x170, "bhkRagdollController layout");
-static_assert(offsetof(bhkRagdollController, unk180) == 0x180, "bhkRagdollController layout");
-static_assert(offsetof(bhkRagdollController, unk188) == 0x188, "bhkRagdollController layout");
-static_assert(offsetof(bhkRagdollController, unk18C) == 0x18C, "bhkRagdollController layout");
-static_assert(offsetof(bhkRagdollController, unk190) == 0x190, "bhkRagdollController layout");
-static_assert(offsetof(bhkRagdollController, unk194) == 0x194, "bhkRagdollController layout");
-static_assert(offsetof(bhkRagdollController, unk1A0) == 0x1A0, "bhkRagdollController layout");
-static_assert(offsetof(bhkRagdollController, unk1B0) == 0x1B0, "bhkRagdollController layout");
-static_assert(offsetof(bhkRagdollController, unk1C0) == 0x1C0, "bhkRagdollController layout");
-static_assert(offsetof(bhkRagdollController, unk1D0) == 0x1D0, "bhkRagdollController layout");
-static_assert(offsetof(bhkRagdollController, unk1E0) == 0x1E0, "bhkRagdollController layout");
-static_assert(offsetof(bhkRagdollController, unk1F0) == 0x1F0, "bhkRagdollController layout");
-static_assert(offsetof(bhkRagdollController, unk200) == 0x200, "bhkRagdollController layout");
-static_assert(offsetof(bhkRagdollController, unk210) == 0x210, "bhkRagdollController layout");
-static_assert(offsetof(bhkRagdollController, unk220) == 0x220, "bhkRagdollController layout");
-static_assert(offsetof(bhkRagdollController, unk230) == 0x230, "bhkRagdollController layout");
-static_assert(offsetof(bhkRagdollController, unk23C) == 0x23C, "bhkRagdollController layout");
-static_assert(offsetof(bhkRagdollController, unk240) == 0x240, "bhkRagdollController layout");
-static_assert(offsetof(bhkRagdollController, unk248) == 0x248, "bhkRagdollController layout");
-static_assert(offsetof(bhkRagdollController, unk270) == 0x270, "bhkRagdollController layout");
-static_assert(offsetof(bhkRagdollController, unk271) == 0x271, "bhkRagdollController layout");
-static_assert(offsetof(bhkRagdollController, unk280) == 0x280, "bhkRagdollController layout");
-static_assert(offsetof(bhkRagdollController, unk288) == 0x288, "bhkRagdollController layout");
-static_assert(offsetof(bhkRagdollController, unk2B0) == 0x2B0, "bhkRagdollController layout");
-static_assert(offsetof(bhkRagdollController, unk2B1) == 0x2B1, "bhkRagdollController layout");
-static_assert(offsetof(bhkRagdollController, leftUpperArmBoneIndex) == 0x2C0, "bhkRagdollController layout");
-static_assert(offsetof(bhkRagdollController, leftForearmBoneIndex) == 0x2C2, "bhkRagdollController layout");
-static_assert(offsetof(bhkRagdollController, leftHandBoneIndex) == 0x2C4, "bhkRagdollController layout");
-static_assert(offsetof(bhkRagdollController, rightUpperArmBoneIndex) == 0x2C6, "bhkRagdollController layout");
-static_assert(offsetof(bhkRagdollController, rightForearmBoneIndex) == 0x2C8, "bhkRagdollController layout");
-static_assert(offsetof(bhkRagdollController, rightHandBoneIndex) == 0x2CA, "bhkRagdollController layout");
-static_assert(offsetof(bhkRagdollController, unk2CC) == 0x2CC, "bhkRagdollController layout");
+static_assert(offsetof(bhkRagdollController, lookJoints) == 0xF0, "bhkRagdollController layout");
+static_assert(offsetof(bhkRagdollController, activeLookJoint) == 0x190, "bhkRagdollController layout");
+static_assert(offsetof(bhkRagdollController, headOffset) == 0x200, "bhkRagdollController layout");
+static_assert(offsetof(bhkRagdollController, limbs) == 0x240, "bhkRagdollController layout");
+static_assert(offsetof(bhkRagdollController, limbBones) == 0x2C0, "bhkRagdollController layout");
 static_assert(offsetof(bhkRagdollController, footIkLegs) == 0x2D0, "bhkRagdollController layout");
-static_assert(offsetof(bhkRagdollController, footIkLegCount) == 0x2D8, "bhkRagdollController layout");
-static_assert(offsetof(bhkRagdollController, unk2DC) == 0x2DC, "bhkRagdollController layout");
-static_assert(offsetof(bhkRagdollController, unk2E0) == 0x2E0, "bhkRagdollController layout");
-static_assert(offsetof(bhkRagdollController, unk2E2) == 0x2E2, "bhkRagdollController layout");
-static_assert(offsetof(bhkRagdollController, unk2E8) == 0x2E8, "bhkRagdollController layout");
-static_assert(offsetof(bhkRagdollController, unk2F0) == 0x2F0, "bhkRagdollController layout");
-static_assert(offsetof(bhkRagdollController, unk2F8) == 0x2F8, "bhkRagdollController layout");
-static_assert(offsetof(bhkRagdollController, unk300) == 0x300, "bhkRagdollController layout");
-static_assert(offsetof(bhkRagdollController, unk308) == 0x308, "bhkRagdollController layout");
-static_assert(offsetof(bhkRagdollController, unk310) == 0x310, "bhkRagdollController layout");
-static_assert(offsetof(bhkRagdollController, unk318) == 0x318, "bhkRagdollController layout");
-static_assert(offsetof(bhkRagdollController, lastRootPositionX) == 0x320, "bhkRagdollController layout");
-static_assert(offsetof(bhkRagdollController, lastRootPositionZ) == 0x328, "bhkRagdollController layout");
-static_assert(offsetof(bhkRagdollController, unk32C) == 0x32C, "bhkRagdollController layout");
-static_assert(offsetof(bhkRagdollController, unk330) == 0x330, "bhkRagdollController layout");
-static_assert(offsetof(bhkRagdollController, unk334) == 0x334, "bhkRagdollController layout");
-static_assert(offsetof(bhkRagdollController, poseBlendWeight) == 0x338, "bhkRagdollController layout");
-static_assert(offsetof(bhkRagdollController, unk340) == 0x340, "bhkRagdollController layout");
+static_assert(offsetof(bhkRagdollController, poseMatching) == 0x2F0, "bhkRagdollController layout");
+static_assert(offsetof(bhkRagdollController, lastPoseMatchTime) == 0x310, "bhkRagdollController layout");
+static_assert(offsetof(bhkRagdollController, lastRootPosition) == 0x320, "bhkRagdollController layout");
 static_assert(offsetof(bhkRagdollController, shareDataName) == 0x350, "bhkRagdollController layout");
-static_assert(offsetof(bhkRagdollController, shareData) == 0x358, "bhkRagdollController layout");
-static_assert(offsetof(bhkRagdollController, feedbackStartTime) == 0x360, "bhkRagdollController layout");
-static_assert(offsetof(bhkRagdollController, feedbackDuration) == 0x368, "bhkRagdollController layout");
-static_assert(offsetof(bhkRagdollController, unk370) == 0x370, "bhkRagdollController layout");
+static_assert(offsetof(bhkRagdollController, isInitialized) == 0x371, "bhkRagdollController layout");
 static_assert(offsetof(bhkRagdollController, isRagdollEnabled) == 0x378, "bhkRagdollController layout");
-static_assert(offsetof(bhkRagdollController, unk37C) == 0x37C, "bhkRagdollController layout");
-static_assert(offsetof(bhkRagdollController, unk384) == 0x384, "bhkRagdollController layout");
-static_assert(offsetof(bhkRagdollController, unk385) == 0x385, "bhkRagdollController layout");
-static_assert(offsetof(bhkRagdollController, hasArms) == 0x386, "bhkRagdollController layout");
-static_assert(offsetof(bhkRagdollController, unk38C) == 0x38C, "bhkRagdollController layout");
-static_assert(offsetof(bhkRagdollController, unk393) == 0x393, "bhkRagdollController layout");
-static_assert(offsetof(bhkRagdollController, isFullyDynamic) == 0x394, "bhkRagdollController layout");
+static_assert(offsetof(bhkRagdollController, hasFootIk) == 0x380, "bhkRagdollController layout");
+static_assert(offsetof(bhkRagdollController, isGrabbing) == 0x388, "bhkRagdollController layout");
+static_assert(offsetof(bhkRagdollController, isLooking) == 0x391, "bhkRagdollController layout");
 static_assert(offsetof(bhkRagdollController, unk396) == 0x396, "bhkRagdollController layout");
+static_assert(sizeof(bhkRagdollController::LookJoint) == 0x50, "LookJoint layout");
+static_assert(sizeof(bhkRagdollController::Limb) == 0x40, "Limb layout");
+static_assert(sizeof(bhkRagdollController::LimbBones) == 0x6, "LimbBones layout");
+static_assert(sizeof(bhkRagdollController::CachedRay) == 0x40, "CachedRay layout");
+static_assert(sizeof(bhkRagdollController::Leg) == 0xD0, "Leg layout");
+static_assert(sizeof(bhkRagdollController::ShareData) == 0x40, "ShareData layout");

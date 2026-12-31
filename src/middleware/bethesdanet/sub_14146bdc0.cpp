@@ -107,10 +107,6 @@ extern "C" void sub_14146bdc0(Struct_14146bdc0_socket* self /* src: GUESS (high)
     callback.params.operationId = ~0ull;
     callback.params.answer = {};
     callback.params.error = 0;
-    callback.params.message.first = nullptr;
-    callback.params.message.last = nullptr;
-    callback.params.message.end = nullptr;
-    bnet::ClearString(&callback.params.message);
     callback.params.userData = nullptr;
     callback.hasAnswer = false;
     callback.vtbl = vtbl_141b1cae8;
@@ -125,11 +121,6 @@ extern "C" void sub_14146bdc0(Struct_14146bdc0_socket* self /* src: GUESS (high)
     reader->vtbl->Read(reader, &operation, into, &runner, &callback, &job);
     std_shared_ptr_dtor_84e80(&operation.link);
 
-    if (callback.params.message.first) {
-        bnet::Free(callback.params.message.first);
-        callback.params.message.first = nullptr;
-        callback.params.message.last = nullptr;
-        callback.params.message.end = nullptr;
-    }
+    callback.params.message.heap.FreeBlock();
     callback.callable.Reset();
 }

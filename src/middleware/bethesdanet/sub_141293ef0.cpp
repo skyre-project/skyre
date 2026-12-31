@@ -9,6 +9,6 @@ extern "C" int crt_memcpy_s_96c70(void* to, size_t room, const void* from, size_
 extern "C" String* sub_141293ef0(String* self, const String* other) {
     constexpr bool kWarnsOfGrowth = false;
     bnet::ClearString(self);
-    bnet::AppendText(self, other->Get(), other->length, kWarnsOfGrowth, {FixedString_WarnUnless_71e50, crt_memcpy_s_96c70});
+    bnet::AppendText(self, other->Get(), other->Length(), kWarnsOfGrowth, {FixedString_WarnUnless_71e50, crt_memcpy_s_96c70});
     return self;
 }

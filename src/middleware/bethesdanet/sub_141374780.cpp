@@ -16,9 +16,9 @@ struct CallbackType {
     const Vtbl* vtbl;
 };
 extern "C" char DAT_141afaba8[];  // vtable
-extern "C" void bnet_HttpTransportBase_ctor_dba50(SmallRequest* self, int unk10, const char* host, unsigned short port, const char* path, void* unk28, bool isSecure);  // 1413dba50: base class
+extern "C" void bnet_HttpTransportBase_ctor_dba50(SmallRequest* self, int unk10, const char* host, unsigned short port, const char* path, void* unk28, bool isSecure) throw(...);  // 1413dba50: base class
 
-extern "C" SmallRequest* sub_141374780(SmallRequest* self, const char* host, unsigned short port, const char* path, void* unk28, const CallbackType* callback, bool isSecure) {
+extern "C" SmallRequest* sub_141374780(SmallRequest* self, const char* host, unsigned short port, const char* path, void* unk28, const CallbackType* callback, bool isSecure) noexcept {
     bnet_HttpTransportBase_ctor_dba50(self, 0, host, port, path, unk28, isSecure);
     self->vtbl = DAT_141afaba8;
     callback->vtbl->Clone(callback, &self->callback);

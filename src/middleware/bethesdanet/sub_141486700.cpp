@@ -19,7 +19,7 @@ static_assert(offsetof(HandshakeOperation, lock) == 0x38, "HandshakeOperation la
 
 extern "C" void bnet_SharedMutex_lock_shared(void* lock);  // 141382200: AcquireSRWLockShared
 extern "C" void bnet_SharedMutex_unlock_shared(void* lock);  // 141382260: ReleaseSRWLockShared
-extern "C" bnet::FixedString<512>* FixedString_ctor_90280(bnet::FixedString<512>* self, const char* text);  // 141390280: constructor
+extern "C" bnet::FixedString<512> FixedString_ctor_90280(const char* text);  // 141390280: constructor
 extern "C" void FixedString_512_Append(bnet::FixedString<512>* self, const char* text, size_t length);  // 1413049c0: Append
 
 struct ReadLock {
@@ -38,16 +38,13 @@ extern "C" void sub_141486700(HandshakeOperation* self, long long error, const c
     if (_InterlockedCompareExchange64(&self->error, error, 0) != 0)
         return;
     bnet::Finish((bnet::Operation*)self);
-    bnet::FixedString<512> text;
-    FixedString_ctor_90280(&text, message);
+    bnet::FixedString<512> text = FixedString_ctor_90280(message);
     {
         ReadLock lock(self->lock);
         if (self->callback) {
             bnet::FixedString<512>* target = &self->callback->params.message;
             bnet::ClearString(target);
-            FixedString_512_Append(target, text.Get(), text.length);
+            FixedString_512_Append(target, text.Get(), text.Length());
         }
     }
-    if (text.first)
-        bnet::Free(text.first);
 }

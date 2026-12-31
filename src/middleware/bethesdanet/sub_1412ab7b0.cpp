@@ -6,9 +6,7 @@ extern "C" bnet::DocumentStatus* bnet_DocumentStatus_ctor_abbe0(bnet::DocumentSt
 
 extern "C" bnet::DocumentsParams* sub_1412ab7b0(bnet::DocumentsParams* self, bnet::DocumentsParams* other) {
     self->operationId = other->operationId;
-    self->answer = other->answer;
-    other->answer.object = nullptr;
-    other->answer.deleter = nullptr;
+    other->answer.MoveTo(&self->answer);
     self->error = other->error;
     bnet_DocumentStatus_ctor_abbe0(self->documents, other->documents);
     bnet::MoveResponse(&self->response, &other->response);

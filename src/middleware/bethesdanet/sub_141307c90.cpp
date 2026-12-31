@@ -37,7 +37,7 @@ static __forceinline void DestroyHandlers(HandlerList* handlers) {
     }
 }
 
-extern "C" void sub_141307c90(EventList* events) {
+extern "C" void sub_141307c90(EventList* events) noexcept {
     const auto destroyEvent = [](Event* event) { bnet_HandlerList_delete(event, 0); };
     if (events->IsInline()) {
         for (size_t i = 0; i < events->size; ++i)

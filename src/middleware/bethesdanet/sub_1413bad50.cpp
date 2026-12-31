@@ -4,7 +4,7 @@
 extern "C" void* DAT_143356368;
 extern "C" void* DAT_143356370;
 
-extern "C" void sub_1413bad50(long long* ownedSlot /* src: GUESS (medium) */) {
+extern "C" void sub_1413bad50(long long* ownedSlot /* src: GUESS (medium) */) noexcept {
     try {
         long long v = *ownedSlot;
         if (v) {

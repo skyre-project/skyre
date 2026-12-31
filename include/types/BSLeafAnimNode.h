@@ -129,11 +129,11 @@ struct BSLeafAnimNode : public BSFadeNode {
 
     // flat union member was: const BSLeafAnimNode_vtbl* vtbl;              // classhdr: vtable access
 
-    unsigned char _pad_158[0x4];
-    uint32_t leafAmplitudeRefr;               // 15C  std::uint32_t  // src: FO4_PDB (confidence: high) BSLeafAnimNode::fLeafAmplitudeRefr (AddTree and AddSkinnedTree copy the tree form's leaf amplitude here)
-    uint32_t leafFrequency;                   // 160  std::uint32_t  // src: FO4_PDB (confidence: high) BSLeafAnimNode::fLeafFrequency (AddTree and AddSkinnedTree copy the tree form's leaf frequency here)
+    float sqrDistanceToCamera;                // 158  // src: FO4_PDB (confidence: high) (BSLeafAnimNode::fSqrDistanceToCamera; the shaders take its square root)
+    float leafAmplitudeRefr;                  // 15C  // src: FO4_PDB (confidence: high) BSLeafAnimNode::fLeafAmplitudeRefr (AddTree and AddSkinnedTree copy the tree form's leaf amplitude here)
+    float leafFrequency;                      // 160  // src: FO4_PDB (confidence: high) BSLeafAnimNode::fLeafFrequency (AddTree and AddSkinnedTree copy the tree form's leaf frequency here)
     float runningTime;                        // 164  // src: FO4_PDB (confidence: high) BSLeafAnimNode::fRunningTime (added to a table value and scaled for branch wind noise in both games)
-    float unk168;                             // 168
+    float previousTimer;                      // 168  // src: FO4_PDB (confidence: high) (BSLeafAnimNode::fPreviousTimer)
     unsigned char _pad_16C[0x4];
 
     // ---- class methods (classhdr.py) ----
@@ -190,4 +190,4 @@ static_assert(offsetof(BSLeafAnimNode, unk156) == 0x156, "BSLeafAnimNode layout"
 static_assert(offsetof(BSLeafAnimNode, leafAmplitudeRefr) == 0x15C, "BSLeafAnimNode layout");
 static_assert(offsetof(BSLeafAnimNode, leafFrequency) == 0x160, "BSLeafAnimNode layout");
 static_assert(offsetof(BSLeafAnimNode, runningTime) == 0x164, "BSLeafAnimNode layout");
-static_assert(offsetof(BSLeafAnimNode, unk168) == 0x168, "BSLeafAnimNode layout");
+static_assert(offsetof(BSLeafAnimNode, previousTimer) == 0x168, "BSLeafAnimNode layout");

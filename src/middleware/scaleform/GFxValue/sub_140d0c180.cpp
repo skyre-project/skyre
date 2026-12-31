@@ -1,21 +1,14 @@
 // name: GASRefCountBase::`scalar deleting destructor'_140d0c180  // src: GUESS (confidence: medium) (sets the base vtable 141a27c18 and by the flags frees the object)
 // sub_140d0c180: scalar deleting dtor (vptr store; conditional free via singleton vfunc+0x60 or sized delete 0x20).
+#include "gfx_delete.h"
 #include "types/GMemoryHeap.h"
 #include "types/GVClass_141a27c18.h"
 #include "global_names.h"  // global names
 extern "C" char DAT_141a27c18[];
 extern "C" GMemoryHeap* DAT_143275ae0;
-extern "C" void crt_global_delete();  // 141177a80
 
-extern "C" void* sub_140d0c180(GVClass_141a27c18* self /* src: EXE (the objects of vtable 141a27c18 this stores) */, char flags) {
+extern "C" void* sub_140d0c180(GVClass_141a27c18* self /* src: EXE (the objects of vtable 141a27c18 this stores) */, unsigned flags) {
     self->__vftable = GRefCountBaseGC_323_vftable;
-    if (flags & 1) {
-        if (!(flags & 4)) {
-            GMemoryHeap* obj = GMemory_pGlobalHeap;
-            obj->vtbl->Free(obj, self);
-            return self;
-        }
-        ((void (*)(void*, int))crt_global_delete)(self, 0x20);
-    }
+    gfx::FinishDelete(self, flags, 0x20);
     return self;
 }

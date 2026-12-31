@@ -118,7 +118,7 @@ extern "C" void sub_14058ddc0(MarketplaceContent* content /* src: GUESS (low) */
                 void** vtbl = *(void***)item;
                 if (!((bool (*)(void*))vtbl[4])(item)) {
                     flagDE = 0;
-                    totalSize += item->totalSize;
+                    totalSize += item->fileSize;
                 }
                 vtbl = *(void***)item;
                 if (!((bool (*)(void*))vtbl[1])(item)) {
@@ -135,10 +135,10 @@ extern "C" void sub_14058ddc0(MarketplaceContent* content /* src: GUESS (low) */
         } while (i < content->bundleEntries.size);
     }
 
-    bool changed = ((content->totalSize) != totalSize);
+    bool changed = ((content->fileSize) != totalSize);
     if (changed) {
         MarketplaceContentEntry_SetSize((MarketplaceContentEntry*)target, totalSize);
-        (content->totalSize) = totalSize;
+        (content->fileSize) = totalSize;
     }
     if (flagDE != (uint8_t)target[0xDE]) {
         MarketplaceContentEntry_SetInstalled((MarketplaceContentEntry*)target, flagDE);

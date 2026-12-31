@@ -32,7 +32,7 @@ static __forceinline Record* EraseOnHeap(Records* self, const Record* first, con
     return begin + (from - self->first);
 }
 
-extern "C" Record* sub_14139bae0(Records* self, const Record* first, const Record* last) {
+extern "C" Record* sub_14139bae0(Records* self, const Record* first, const Record* last) noexcept {
     if (!self->IsInline())
         return EraseOnHeap(self, first, last);
 

@@ -31,52 +31,7 @@ extern "C" const clib::NiMatrix3 DAT_1420ced98;  // the identity matrix
 extern "C" const clib::NiPoint3 DAT_14331c458;  // NiPoint3::Zero
 extern "C" unsigned int DAT_14219e55c;  // the null handle
 
-// How to make a decal; src: COMMONLIB (name and most members). sub_140201780 has the same.
-struct DECAL_CREATION_DATA {
-    clib::NiPoint3 origin = NiPoint3_ZERO;                     // 00
-    clib::NiPoint3 direction = NiPoint3_ZERO;                  // 0C
-    clib::NiPoint3 surfaceNormal = NiPoint3_ZERO;              // 18
-    unsigned int objRef = BSUntypedPointerHandle_16_10_hNull;  // 24
-    NiAVObject* avObj = nullptr;                               // 28
-    NiNode* clone = nullptr;                                   // 30
-    BGSTextureSet* texSet = nullptr;                           // 38
-    BGSTextureSet* texSet2 = nullptr;                          // 40
-    int unk48 = -1;                                            // 48
-    float width = 0.0f;                                        // 4C  // src: GUESS (confidence: medium) (Explosion sets it to the size of the decal)
-    float height = 0.0f;                                       // 50  // src: GUESS (confidence: medium) (Explosion sets it to the size of the decal)
-    float depth = 0.0f;                                        // 54  // src: GUESS (confidence: medium) (Explosion sets it to the depth of the impact data's decal)
-    clib::NiMatrix3 rotation = NiMatrix3_IDENTITY;             // 58  // src: GUESS (confidence: medium)
-    unsigned int _pad_7C;
-    TESObjectCELL* parentCell = nullptr;  // 80
-    unsigned int unk88 = 0;               // 88
-    unsigned int _pad_8C;
-    unsigned long long unk90 = 0;                       // 90
-    float unk98 = 4.0f;                                 // 98
-    float unk9C = 15.0f;                                // 9C
-    float unkA0 = 16.0f;                                // A0
-    float unkA4[3] = {1.0f, 1.0f, 1.0f};                // A4
-    unsigned int unkB0 = 0;                             // B0
-    unsigned char unkB4[4] = {0, 0, 1, 0};              // B4
-    unsigned char unkB8[8] = {1, 0, 0, 0, 0, 0, 0, 0};  // B8
-    unsigned int unkC0 = 0;                             // C0
-    unsigned int _pad_C4;
-
-    __forceinline ~DECAL_CREATION_DATA() {
-        if (avObj)
-            refs::Release(avObj);
-    }
-    __forceinline void SetObject(NiAVObject* object) {
-        NiAVObject* old = avObj;
-        if (old == object)
-            return;
-        if (object)
-            _InterlockedIncrement((volatile long*)&object->_refCount);
-        avObj = object;
-        if (old)
-            refs::Release(old);
-    }
-};
-static_assert(sizeof(DECAL_CREATION_DATA) == 0xC8, "DECAL_CREATION_DATA layout");
+#include "decal_creation_data.h"
 
 extern "C" clib::NiMatrix3* NiMatrix3_times(const clib::NiMatrix3* self, clib::NiMatrix3* result, const clib::NiMatrix3* other);  // 1401d6580: NiMatrix3::operator*
 extern "C" void* GetSharedRandomGenerator();  // 1401ea850: the random number generator
@@ -136,28 +91,28 @@ __forceinline void AddDecal(DECAL_CREATION_DATA* decal, TESObjectREFR* reference
         return;
     NiAVObject* model = reference->Get3D2();
     const BGSImpactData* impact = FindImpact(reference);
-    decal->texSet = TextureOf(impact);
+    decal->textureSet = TextureOf(impact);
     if (AsActor(reference))
-        decal->unkB0 |= kOnActor;
-    decal->unk48 = -1;
+        decal->bodyParts |= kOnActor;
+    decal->index = -1;
 
     const clib::NiMatrix3& view = camera->world.rotate;
     clib::NiPoint3 direction = {view.entry[0][0], view.entry[1][0], view.entry[2][0]};
     if (!HasBones(model) && !AsActor(reference))
         direction = ni_math::operator-(direction);
-    decal->rotation = RandomRotation(direction);
-    decal->unkB4[0] = (unsigned char)(int)RandomFloat(kSubTextures);
+    decal->projection = RandomRotation(direction);
+    decal->subTexture = (unsigned char)(int)RandomFloat(kSubTextures);
     const clib::DECAL_DATA_DATA& size = impact->dData.data;
     decal->width = decal->height = RandomFloat(size.decalMinWidth, size.decalMaxWidth);
     decal->depth = 1000.0f;
-    decal->unk9C = 90.0f;
+    decal->epsilonAngle = 90.0f;
     decal->direction = direction;
 
     if (!HasBones(model) && !AsActor(reference)) {
-        decal->SetObject(reference->Get3D2());
+        decal::SetObject(decal, reference->Get3D2());
     } else {
         unsigned int handle;
-        decal->objRef = *reference->GetHandle(&handle);
+        decal->objectReference = *reference->GetHandle(&handle);
     }
     TESObjectCELL_AddDecal(cell, decal, true);
 }
@@ -166,7 +121,7 @@ __forceinline void AddDecal(DECAL_CREATION_DATA* decal, TESObjectREFR* reference
 extern "C" bool sub_140370270(const SCRIPT_PARAMETER* /*parameters*/, const char* /*data*/, TESObjectREFR* reference /* src: GUESS (high) */,
                               TESObjectREFR* /*container*/, Script* /*script*/, ScriptLocals* /*locals*/, double* /*result*/, unsigned int* /*offset*/) {
     const NiCamera* camera = Main_spWorldRoot->camera;  // src: GUESS (high)
-    DECAL_CREATION_DATA decal;  // src: GUESS (high)
+    decal::CreationData decal;  // src: GUESS (high)
     decal.origin = camera->world.translate;
     if (reference)
         AddDecal(&decal, reference, camera);

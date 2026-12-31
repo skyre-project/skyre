@@ -7,7 +7,7 @@ struct Handler {
     bnet::OwnedPointer function;        // 10
 };
 
-extern "C" void sub_141307970(Handler* handler) {
+extern "C" void sub_141307970(Handler* handler) noexcept {
     if (handler)
         handler->function.Reset();
 }

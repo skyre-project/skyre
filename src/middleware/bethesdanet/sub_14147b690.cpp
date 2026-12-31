@@ -20,15 +20,13 @@ struct Operation {
 };
 static_assert(offsetof(Operation, callback) == 0x50, "Operation layout");
 
-extern "C" void FixedString_ctor_90280(String* self, const void* text);  // 141390280: makes a string
+extern "C" String FixedString_ctor_90280(const void* text);  // 141390280: makes a string
 extern "C" String* FixedString_assign_79d10(String* self, String* other);  // 141479d10: move assignment
 
 extern "C" void sub_14147b690(Operation* self, void* /*error*/, const void* text) {
     if (self->error)
         return;
     self->vtbl->BeforeResult(self);
-    String message;
-    FixedString_ctor_90280(&message, text);
+    String message = FixedString_ctor_90280(text);
     FixedString_assign_79d10(&self->callback->message, &message);
-    bnet::FreeText(&message);
 }

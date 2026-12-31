@@ -30,17 +30,20 @@ extern "C" __declspec(noreturn) void std_vector_Xlen_74340(const void* array);  
 extern "C" void sub_1414013a0(const char* name, const void* json, ReleaseNotes* notes, long long* error, const void* request) {
     constexpr long long kNoPlatform = 0;
     Elements elements;
-    if (ReadJsonArray_f1f30(json, name, &elements) != bnet::kJsonFound)
-        return;
-    const void* const* last = elements.last;
-    for (const void* const* element = elements.first; element != last; ++element) {
-        const JsonReadContext context = {"ConvertReleaseNotesPerHardware", *element, error, request};
-        long long platform;
-        if (!ReadJsonEnum_ecab0(&context, "hardware_platform", PlatformFromText, &platform, false) || platform == kNoPlatform)
-            continue;
-        if ((size_t)platform >= kPlatforms)
-            std_vector_Xlen_74340(notes);
-        if (!bnet_Json_ReadArray_ec400(&context, "release_notes", ConvertReleaseNote, &notes[platform], false, false))
-            break;
+    if (ReadJsonArray_f1f30(json, name, &elements) == bnet::kJsonFound) {
+        const void* const* element = elements.first;
+        const void* const* const last = elements.last;
+        for (; element != last; ++element) {
+            const void* const item = *element;
+            const JsonReadContext enums = {"ConvertReleaseNotesPerHardware", item, error, request};
+            const JsonReadContext lists = {"ConvertReleaseNotesPerHardware", item, error, request};
+            long long platform;
+            if (!ReadJsonEnum_ecab0(&enums, "hardware_platform", PlatformFromText, &platform, false) || platform == kNoPlatform)
+                continue;
+            if ((size_t)platform >= kPlatforms)
+                std_vector_Xlen_74340(notes);
+            if (!bnet_Json_ReadArray_ec400(&lists, "release_notes", ConvertReleaseNote, &notes[platform], false, false))
+                break;
+        }
     }
 }

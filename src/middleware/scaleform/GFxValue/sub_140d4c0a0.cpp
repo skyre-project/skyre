@@ -4,7 +4,7 @@
 #include "types/GString.h"
 #include "types/GFxLoadStates.h"
 #include "types/GFxSprite.h"
-#include "types/Struct_140d3f930.h"
+#include "types/GFxLoadQueueEntry.h"
 #include "types/GFxMovieRoot.h"
 #include "types/GString__DataDesc.h"
 #include "types/GASLoadVarsObject.h"
@@ -71,9 +71,9 @@ extern "C" char* GASLoadVarsObject_NotifyOnData(char* self, char* environment, c
 extern "C" void GRefCountNTSImpl_Release(void* self);  // 140cf3270
 
 // locals: src: GUESS (confidence: high) (named from their use)
-extern "C" void sub_140d4c0a0(GFxMovieRoot* self, Struct_140d3f930* pentry, GFxLoadStates* pls, GString* data, int fileLen) {
-    if (GASValue_ToObject((char*)&pentry->loadVarsTarget, nullptr)) {
-        GASLoadVarsObject* object = (GASLoadVarsObject*)GASValue_ToObject((char*)&pentry->loadVarsTarget, nullptr);
+extern "C" void sub_140d4c0a0(GFxMovieRoot* self, GFxLoadQueueEntry* pentry, GFxLoadStates* pls, GString* data, int fileLen) {
+    if (GASValue_ToObject((char*)&pentry->LoadVarsHolder, nullptr)) {
+        GASLoadVarsObject* object = (GASLoadVarsObject*)GASValue_ToObject((char*)&pentry->LoadVarsHolder, nullptr);
         void* obj58 = self->pLevel0Movie;
         Struct_140d4c0a0_v10* environment = (Struct_140d4c0a0_v10*)((char* (*)(GFxSprite*))((GFxSprite*)obj58)->vtbl->vf1C)((GFxSprite*)obj58);
 
@@ -92,16 +92,16 @@ extern "C" void sub_140d4c0a0(GFxMovieRoot* self, Struct_140d3f930* pentry, GFxL
         object->BytesLoadedCurrent = unk68;
         object->BytesLoadedTotal = unk70 + unk68;
         GASLoadVarsObject_NotifyOnData((char*)object, (char*)environment, (char**)&stringNode);
-        if (stringNode->refCount-- == 1) {
+        if (--stringNode->refCount == 0) {
             GASStringNode_ReleaseNode(stringNode);
         }
         return;
     }
 
-    uint32_t id = pentry->levelIndex;
+    uint32_t id = pentry->Level;
     Struct_140d4c0a0_v18* character = nullptr;
     if (id == 0xFFFFFFFF) {
-        character = (Struct_140d4c0a0_v18*)GFxCharacterHandle_ResolveCharacter(pentry->characterHandle, self);
+        character = (Struct_140d4c0a0_v18*)GFxCharacterHandle_ResolveCharacter(pentry->pCharacter, self);
         if (character) {
             ++character->refCount;
         }
@@ -127,7 +127,7 @@ extern "C" void sub_140d4c0a0(GFxMovieRoot* self, Struct_140d3f930* pentry, GFxL
     NOT_FOUND:
         if (!character) {
         CREATE_NEW:
-            character = (Struct_140d4c0a0_v18*)GFxMovieRoot_CreateEmptySprite(self, pls, pentry->levelIndex);
+            character = (Struct_140d4c0a0_v18*)GFxMovieRoot_CreateEmptySprite(self, pls, pentry->Level);
             if (!character) {
                 return;
             }

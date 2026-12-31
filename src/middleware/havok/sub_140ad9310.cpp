@@ -6,20 +6,9 @@
 #include "types/hkMemoryRouter.h"
 #include "global_names.h"  // global names
 
-namespace {
-// Struct_140ad9310_s: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
-struct Struct_140ad9310_s {
-    void* entries;                        // 00  src: GUESS (medium)
-    int unk08;                          // 08
-    int count;                          // 0C  src: GUESS (low)
-    unsigned char criticalSection[0x8];           // 10  src: SHAPE (embedded object: address only); name src: GUESS (medium)
-};
-static_assert(sizeof(Struct_140ad9310_s) == 0x18, "Struct_140ad9310_s layout");
-}
-
 struct RefObj;
 extern "C" void hkReferencedObject_RemoveReference(RefObj* obj);  // 140aa2770
-extern "C" void hkLocalNamedMap_dtor(long long* a);  // 140adb640
+extern "C" void hkbSymbolLinker_dtor(hkbSymbolLinker* self);  // 140adb640
 extern "C" void hkbWorld_removeCharacter(void* self, void* elem, bool b);  // 140ad9640
 extern "C" void hkbAttachmentManager_dtor(void* p);  // 140afc0d0
 extern "C" char DAT_1419c1000[];
@@ -58,24 +47,24 @@ extern "C" void** sub_140ad9310(hkbWorld* self) {
     if (o)
         (*(void (**)(void*, int))(*(char**)o))(o, 1);
 
-    Struct_140ad9310_s* s = (Struct_140ad9310_s*)self->unk150;
+    hkbSharedEventQueue* s = self->sharedEventQueue;
     if (s) {
-        DeleteCriticalSection((LPCRITICAL_SECTION)&s->criticalSection);
-        int cnt = s->count;
-        s->unk08 = 0;
+        DeleteCriticalSection((LPCRITICAL_SECTION)s->criticalSection);
+        int cnt = s->queue.capacityAndFlags;
+        s->queue.size = 0;
         if (cnt >= 0)
-            FreeMem(s->entries, (unsigned int)((unsigned int)cnt & 0x3fffffff) << 5);
-        s->entries = 0;
-        s->count = 0x80000000;
+            FreeMem(s->queue.data, (cnt & 0x3fffffff) * hkbSharedEventQueue::kEntryBytes);
+        s->queue.data = 0;
+        s->queue.capacityAndFlags = 0x80000000;
         hkMemoryRouter* tls = (hkMemoryRouter*)TlsGetValue(hkMemoryRouter_s_memoryRouter);
         hkMemoryAllocator* mm = tls->heap;
         mm->blockFree(s, 0x38);
     }
 
-    hkLocalNamedMap_dtor((long long*)&self->unkE8);
-    hkLocalNamedMap_dtor((long long*)&self->unkB0);
-    hkLocalNamedMap_dtor((long long*)&self->unk78);
-    hkLocalNamedMap_dtor((long long*)&self->unk40);
+    hkbSymbolLinker_dtor(&self->characterPropertyLinker);
+    hkbSymbolLinker_dtor(&self->attributeLinker);
+    hkbSymbolLinker_dtor(&self->variableLinker);
+    hkbSymbolLinker_dtor(&self->eventLinker);
 
     int c3 = self->listenerCapacity;
     self->listenerCount = 0;

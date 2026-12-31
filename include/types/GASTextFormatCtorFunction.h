@@ -59,7 +59,7 @@ struct GASTextFormatCtorFunction {
     void* unk20;                              // 20
 
     // ---- class methods (classhdr.py) ----
-    SKD_METHOD char* sub_140dc8880(char flags /* src: GUESS (medium) */); // sub_140dc8880
+    SKD_METHOD char* sub_140dc8880(unsigned flags /* src: GUESS (medium) */); // sub_140dc8880
 };
 
 static_assert(sizeof(GASTextFormatCtorFunction) == 0x28, "GASTextFormatCtorFunction layout");

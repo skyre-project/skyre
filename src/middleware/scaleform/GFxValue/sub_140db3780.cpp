@@ -119,7 +119,7 @@ extern "C" long long sub_140db3780(GASFnCall* fnCall) {
             result = (Struct_140db3780_result*)stringNode;
             ++stringNode->refCount;
             Struct_140db3780_v16* nodeHandle = (Struct_140db3780_v16*)stringNode;
-            if ((nodeHandle->refCount)-- == 1)
+            if (--nodeHandle->refCount == 0)
                 GASStringNode_ReleaseNode((Obj*)nodeHandle);
         } else {
             GASValue* emptyResult = fnCall->Result;

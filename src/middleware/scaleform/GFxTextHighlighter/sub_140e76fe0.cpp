@@ -1,7 +1,7 @@
 // name: GFxTextHighlighter::GetPosIterator  // src: SCALEFORM_SDK (between matched neighbours of the same object 0.791; declared GFxTextHighlighterPosIterator GFxTextHighlighter::GetPosIterator(unsigned __int64,unsigned __int64)const)
 // sub_140e76fe0: init 0x50-byte object (vptr-like a1, a3, a4, -1 sentinels), call sub_140e770e0, return obj
 #include "types/Struct_140e75ee0.h"
-#include "types/Struct_140e77090.h"
+#include "types/GFxTextHighlighter.h"
 // Opaque_140e76fe0_handle: an object the code only passes on; src: SHAPE (class not known)
 struct Opaque_140e76fe0_handle;
 // Opaque_140e76fe0_owner: an object the code only passes on; src: SHAPE (class not known)
@@ -27,7 +27,7 @@ static_assert(sizeof(Struct_140e76fe0_self) == 0x58, "Struct_140e76fe0_self layo
 }
 extern "C" void Scaleform_Render_Text_HighlighterPosIterator_InitCurDesc(Struct_140e75ee0* obj);  // 140e770e0
 
-extern "C" void* sub_140e76fe0(Struct_140e77090* vtbl /* src: GUESS (medium) */, Struct_140e75ee0* self /* src: GUESS (high) object base is the second argument */, Opaque_140e76fe0_owner* owner /* src: GUESS (low) */, Opaque_140e76fe0_handle* handle /* src: GUESS (low) */) {
+extern "C" void* sub_140e76fe0(GFxTextHighlighter* vtbl /* src: GUESS (medium) */, Struct_140e75ee0* self /* src: GUESS (high) object base is the second argument */, Opaque_140e76fe0_owner* owner /* src: GUESS (low) */, Opaque_140e76fe0_handle* handle /* src: GUESS (low) */) {
     self->unk00 = vtbl;
     *(void**)&self->currentPos = owner;
     *(void**)&self->endPos = handle;

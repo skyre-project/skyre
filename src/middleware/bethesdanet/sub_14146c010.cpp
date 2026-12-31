@@ -24,10 +24,10 @@ struct Reference {
     Owner* owner;                       // 08
 };
 
-extern "C" void bnet_CriticalSection_Lock(void* lock);  // 1412ed490: EnterCriticalSection
-extern "C" void bnet_CriticalSection_Unlock(void* lock);  // 1412ed4a0: LeaveCriticalSection
+extern "C" void bnet_CriticalSection_Lock(void* lock) throw(...);  // 1412ed490: EnterCriticalSection
+extern "C" void bnet_CriticalSection_Unlock(void* lock) throw(...);  // 1412ed4a0: LeaveCriticalSection
 
-extern "C" void sub_14146c010(Reference* self) {
+extern "C" void sub_14146c010(Reference* self) noexcept {
     if (!self->owner)
         return;
     char* lock = self->owner->lock;

@@ -29,31 +29,12 @@ struct Struct_1410ea6e0_srcBase {
 }
 
 namespace {
-// Struct_1410ea6e0_unk38_el: the part of an object this function uses; src: SHAPE (a view, class not known)
-struct Struct_1410ea6e0_unk38_el {
-    unsigned char _pad_0[0x10];
-    int vertexIndex;  // 10  src: GUESS (medium)
-    unsigned char _pad_14[0x3C];
-};
-static_assert(sizeof(Struct_1410ea6e0_unk38_el) == 0x50, "Struct_1410ea6e0_unk38_el layout");
-}
-
-namespace {
 // Struct_1410ea6e0_data_el: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_1410ea6e0_data_el {
     unsigned char unk00[0x8];  // 00  src: SHAPE (embedded object: address only)
     unsigned char _pad_8[0xC];
 };
 static_assert(sizeof(Struct_1410ea6e0_data_el) == 0x14, "Struct_1410ea6e0_data_el layout");
-}
-
-namespace {
-// Struct_1410ea6e0_a1: the part of an object this function uses; src: SHAPE (a view, class not known)
-struct Struct_1410ea6e0_a1 {
-    unsigned char _pad_0[0xE8];
-    unsigned char triangles[0x8];  // E8  src: SHAPE (embedded object: address only); name src: GUESS (medium)
-};
-static_assert(sizeof(Struct_1410ea6e0_a1) == 0xF0, "Struct_1410ea6e0_a1 layout");
 }
 
 namespace {
@@ -117,8 +98,8 @@ extern "C" void sub_1410ea6e0(hkpCompressedMeshShapeBuilder* builder /* src: GUE
     remap.size = 0;
     remap.capAndFlags = 0x80000000;
 
-    if (builder->unk0D != 0) {
-        int numVerts = builder->unkE0;
+    if (builder->preserveTjunctions != 0) {
+        int numVerts = builder->geometry.vertices.size;
         if (numVerts > 0) {
             int req = numVerts < 0 ? 0 : numVerts;
             hkArrayUtil_reserve((void***)(&hkContainerHeapAllocator_s_alloc), &remap, req, 4);
@@ -127,13 +108,13 @@ extern "C" void sub_1410ea6e0(hkpCompressedMeshShapeBuilder* builder /* src: GUE
         for (int i = 0; i < remap.size; ++i) {
             *((int*)remap.data + i) = 0;
         }
-        for (int i = builder->unk100; i < builder->unk40; ++i) {
-            int idx = ((Struct_1410ea6e0_unk38_el*)builder->unk38)[(int64_t)i].vertexIndex;
+        for (int i = builder->TjunctionsBase; i < builder->Tjunctions.size; ++i) {
+            int idx = builder->Tjunctions.items[i].index;
             *((int*)remap.data + idx) = -1;
         }
     }
 
-    ArrData* tris = (ArrData*)((Struct_1410ea6e0_a1*)builder)->triangles;
+    ArrData* tris = (ArrData*)&builder->geometry.triangles;
     ArrData extraOut;
     extraOut.data = nullptr;
     __m128* triWrite = (__m128*)tris->data;
@@ -141,12 +122,12 @@ extern "C" void sub_1410ea6e0(hkpCompressedMeshShapeBuilder* builder /* src: GUE
     extraOut.capAndFlags = 0x80000000;
 
     int triIdx = 0;
-    if (builder->geometryTriangleCount > 0) {
+    if (builder->geometry.triangles.size > 0) {
         int64_t triByteOff = 0;
         int64_t extraByteOff = 0;
         float maxScale = DAT_141a9714c;
         do {
-            char* verts = (char*)builder->geometryVertices;
+            char* verts = (char*)builder->geometry.vertices.items;
             Struct_1410ea6e0_triBase* triBase = (Struct_1410ea6e0_triBase*)((char*)tris->data + triByteOff);
             int64_t i0 = triBase->indexA;
             int64_t i1 = triBase->indexB;
@@ -158,11 +139,11 @@ extern "C" void sub_1410ea6e0(hkpCompressedMeshShapeBuilder* builder /* src: GUE
 
             char degenResult;
             if (*hkpTriangleUtil_isDegenerate(&degenResult, vertA, vertexB, vertexC, hkDefaultTriangleDegeneracyTolerance) != 0) {
-                ++builder->unk8C;
+                ++builder->statistics.numDegenerate;
             } else {
                 char* extraElem = extraSrc ? ((char*)&((Struct_1410ea6e0_a2_el*)(*extraSrc))[(int64_t)triIdx]) : nullptr;
                 int* rdata = (int*)remap.data;
-                if (builder->unk0D != 0 && (rdata[i0] == -1 || rdata[i1] == -1 || rdata[i2] == -1)) {
+                if (builder->preserveTjunctions != 0 && (rdata[i0] == -1 || rdata[i1] == -1 || rdata[i2] == -1)) {
                     int triData = ((Struct_1410ea6e0_data*)((char*)tris->data + triByteOff))->material;
                     hkpCompressedMeshShapeBuilder_addLeftOverTriangle(builder, vertA, (__int64)vertexB, (__int64)vertexC, triData, extraElem);
                 } else {
@@ -174,7 +155,7 @@ extern "C" void sub_1410ea6e0(hkpCompressedMeshShapeBuilder* builder /* src: GUE
                     __m128 m2 = _mm_max_ps(m1, _mm_shuffle_ps(m1, m1, 0xB1));
                     int mask = _mm_movemask_ps(_mm_cmple_ps(m2, masked));
                     int axis = (0xAA50 >> (mask * 2)) & 3;
-                    float threshold = builder->quantizationError * maxScale;
+                    float threshold = builder->error * maxScale;
 
                     alignas(16) float diffArr[4];
                     _mm_store_ps(diffArr, diff);
@@ -203,7 +184,7 @@ extern "C" void sub_1410ea6e0(hkpCompressedMeshShapeBuilder* builder /* src: GUE
             triByteOff += 0x10;
             extraByteOff += 0x14;
             ++triIdx;
-        } while (triIdx < builder->geometryTriangleCount);
+        } while (triIdx < builder->geometry.triangles.size);
     }
 
     int newTriCount = ((__int64)triWrite - (__int64)tris->data) >> 4;
@@ -219,8 +200,8 @@ extern "C" void sub_1410ea6e0(hkpCompressedMeshShapeBuilder* builder /* src: GUE
         sub_1410ec100((char*)extraSrc, (char*)&extraOut);
     }
 
-    if (builder->unk0D != 0) {
-        ArrData* vertsArr = (ArrData*)&builder->geometryVertices;
+    if (builder->preserveTjunctions != 0) {
+        ArrData* vertsArr = (ArrData*)&builder->geometry;
         __m128* vertWrite = (__m128*)vertsArr->data;
         int outVertIdx = 0;
         int inVertIdx = 0;

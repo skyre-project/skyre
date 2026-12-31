@@ -56,7 +56,7 @@ extern "C" long long GFxLoaderImpl_LoadMovieImage(const char* url, void* loader,
 
 namespace {
 __forceinline void ReleaseASStr(__int64 s) {
-    if ((((Struct_ReleaseASStr_a0*)s)->unk10)-- == 1)
+    if (--((Struct_ReleaseASStr_a0*)s)->unk10 == 0)
         GASStringNode_ReleaseNode((Obj*)s);
 }
 }

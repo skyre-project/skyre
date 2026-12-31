@@ -9,9 +9,9 @@ struct Struct_1412fc140_a1 {
 };
 static_assert(sizeof(Struct_1412fc140_a1) == 0xE8, "Struct_1412fc140_a1 layout");
 }
-extern "C" void bnet_SharedMutex_lock_shared();  // 141382200
-extern "C" void bnet_SharedMutex_unlock_shared();  // 141382260
-extern "C" unsigned char bnet_Task_IsFinished(void* self);  // 141382d00
+extern "C" void bnet_SharedMutex_lock_shared() throw(...);  // 141382200
+extern "C" void bnet_SharedMutex_unlock_shared() throw(...);  // 141382260
+extern "C" unsigned char bnet_Task_IsFinished(void* self) throw(...);  // 141382d00
 
 namespace {
 struct SharedLockGuard {
@@ -27,7 +27,7 @@ struct SharedLockGuard {
 
 // retwiden.py: returns a zero-extended 32-bit value like retail (it sets the whole eax on every return path and this is a
 // virtual: its callers may test eax). The value in al is unchanged.
-extern "C" unsigned int sub_1412fc140(Struct_1412fc140_a1* task /* src: GUESS (medium) */) {
+extern "C" unsigned int sub_1412fc140(Struct_1412fc140_a1* task /* src: GUESS (medium) */) throw(...) {
     unsigned char v;
     {
         SharedLockGuard g((char*)&task->lock);

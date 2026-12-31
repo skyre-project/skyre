@@ -5,7 +5,7 @@ extern "C" void* bnet_JsonNode_ClearChildren(void*);  // 141343410
 extern "C" void* DAT_143356368;
 extern "C" void* DAT_143356370;
 
-extern "C" long long sub_1413dff00(void** self /* src: GUESS (medium) */) {
+extern "C" long long sub_1413dff00(void** self /* src: GUESS (medium) */) noexcept {
     long long result = (long long)bnet_JsonNode_ClearChildren(self + 0x2F7);
     if (self[0]) {
         if (g_bnet_ModDetails_dtor_pItem) {

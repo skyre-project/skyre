@@ -12,11 +12,11 @@ static_assert(offsetof(ItemVector, inlineItems) == 0x20, "small vector layout");
 
 }  // namespace
 
-extern "C" void bnet_FixedVector_clear_747a0(ItemVector* self);  // 1412747a0: destroys all items
-extern "C" void std_vector_dtor_73ee0(ItemVector* self);  // 141273ee0: destroys the heap part
-extern "C" void move_constructor_fb6b0(Item* self, Item* other);  // 1413fb6b0: move constructor of an item
+extern "C" void bnet_FixedVector_clear_747a0(ItemVector* self) throw(...);  // 1412747a0: destroys all items
+extern "C" void std_vector_dtor_73ee0(ItemVector* self) throw(...);  // 141273ee0: destroys the heap part
+extern "C" void move_constructor_fb6b0(Item* self, Item* other) throw(...);  // 1413fb6b0: move constructor of an item
 
-extern "C" ItemVector* sub_1414531e0(ItemVector* self, ItemVector* other) {
+extern "C" ItemVector* sub_1414531e0(ItemVector* self, ItemVector* other) noexcept {
     bnet::SetEmpty(self);
     self->size = 0;
     bnet_FixedVector_clear_747a0(self);

@@ -3,6 +3,7 @@
 // Water.hlsl, Effect.hlsl). (our file, GPL-3.0-or-later)
 #pragma once
 #include "bs_render_state.h"
+#include "bs_shader_constants.h"
 #include "types/NiSourceTexture.h"
 
 namespace renderstate {
@@ -57,23 +58,5 @@ extern "C" char* DAT_1420cff50;  // the pixel shader in use
 namespace renderstate {
 __forceinline VertexShader& CurrentVertexShader() { return *(VertexShader*)DAT_1420cff48; }
 __forceinline PixelShader& CurrentPixelShader() { return *(PixelShader*)DAT_1420cff50; }
-
-namespace waterconstants {
-enum Vertex { kQPosAdjust = 3, kNormalsScroll0 = 5, kNormalsScroll1 = 6, kNormalsScale = 7, kVSFogParam = 8, kVSFogNearColor = 9, kVSFogFarColor = 10 };
-enum Pixel {
-    kShallowColor = 1, kDeepColor = 2, kReflectionColor = 3, kFresnelRI = 4, kBlendRadius = 5, kPosAdjust = 6, kCameraDataWater = 8, kVarAmounts = 10, kFogParam = 11,
-    kFogNearColor = 12, kFogFarColor = 13, kSunDir = 14, kSunColor = 15, kWaterParams = 19, kDepthControl = 20, kSSRParams = 21, kSSRParams2 = 22, kNormalsAmplitude = 23, kVPOSOffset = 24,
-};
-}  // namespace waterconstants
-
-namespace utilityconstants {
-enum Vertex { kTexcoordOffset = 1 };
-enum Pixel { kRefractionPower = 1, kBaseColor = 3 };
-}  // namespace utilityconstants
-
-namespace effectconstants {
-enum Vertex { kFogParam = 4, kFogNearColor = 5, kFogFarColor = 6, kFalloffData = 7, kSoftMaterialVSParams = 8, kTexcoordOffset = 9 };
-enum Pixel { kVPOSOffset = 12, kCameraDataEffect = 13, kFilteringParam = 14, kBaseColor = 15, kBaseColorScale = 16, kLightingInfluence = 17 };
-}  // namespace effectconstants
 
 }  // namespace renderstate

@@ -49,21 +49,15 @@ extern "C" const char* EPublishedFileStatus_ToString(long long status);  // 1413
 
 template <size_t kRoom>
 static __forceinline void SetEmpty(bnet::FixedString<kRoom>* self) {
-    self->first = nullptr;
-    self->last = nullptr;
-    self->end = nullptr;
+    self->heap.first = nullptr;
+    self->heap.last = nullptr;
+    self->heap.endOfBlock = nullptr;
     self->length = 0;
     self->text[0] = 0;
 }
-static __forceinline void FreeHeapText(void* text) {
-    if (text)
-        bnet::Free(text);
-}
-
 // Writes the items of a list with `addItem`, and adds them to the address if there are any.
 template <class T, size_t kInline, class AddItem>
 static __forceinline void WriteList(ListWriter* writer, Address* address, const char* name, const bnet::SmallVector<T, kInline>* items, AddItem addItem) {
-    SetEmpty(&writer->text);
     writer->depth = 0;
     writer->isFirstItem = true;
     writer->hasBrackets = false;
@@ -80,7 +74,6 @@ static __forceinline void AppendIds(Address* address, const Filter* filter) {
         ListWriter list;
         WriteList(&list, address, "content_ids", &filter->contentIds,
                   [](ListWriter* writer, const char* const* id) { bnet_Url_AppendListItem(writer, *id, kInt8_0_copy11); });
-        FreeHeapText(list.text.first);
     }
     if (filter->legacyContentIds.size) {
         ListWriter list;
@@ -88,7 +81,6 @@ static __forceinline void AppendIds(Address* address, const Filter* filter) {
             bnet::InlineString<32> digits;
             ListWriter_AddItem_063b0(writer, FixedString_ctor_55310(&digits, "%llu", *id)->text, false);
         });
-        FreeHeapText(list.text.first);
     }
 }
 
@@ -97,10 +89,8 @@ template <size_t kRoom>
 static __forceinline void AppendText(Address* address, const char* name, const bnet::FixedString<kRoom>* value,
                                      void (*append)(bnet::FixedString<kRoom>* self, const char* text, size_t length)) {
     bnet::FixedString<kRoom> text;
-    SetEmpty(&text);
-    append(&text, value->Get(), value->length);
+    append(&text, value->Get(), value->Length());
     bnet_Url_AppendParameter(address, name, text.Get());
-    FreeHeapText(text.first);
 }
 
 extern "C" Address* sub_1413694e0(Address* self, const Filter* filter) {

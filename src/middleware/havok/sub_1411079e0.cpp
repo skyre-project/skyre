@@ -3,37 +3,13 @@
 // island. Jobs that cover a range (of islands, of items, of task blocks or buffer pages) give the copy the first part
 // and keep the rest queued; the 0xB job turns into a 0xA job when its items are done; the 0xC job is handled by
 // sub_141124570. Returns 1 when the queued job stays (hkJobQueue::DO_NOT_POP_QUEUE_ENTRY), else 0.
+#include "havok_dynamics_jobs.h"
+#include "types/hkpMtThreadStructure.h"
+#include "types/hkpWorld.h"
+
+using Job = havok::jobs::QueueEntry;
+
 namespace {
-struct Struct_1411079e0_island;
-
-struct Struct_1411079e0_islands {  // hkArray<hkpSimulationIsland*>
-    Struct_1411079e0_island** data;     // 00
-    int size;                           // 08
-    int capacityAndFlags;               // 0C
-};
-
-struct Struct_1411079e0_world {  // hkpWorld
-    unsigned char _pad_0[0x40];
-    Struct_1411079e0_islands activeSimulationIslands;  // 40
-};
-static_assert(sizeof(Struct_1411079e0_world) == 0x50, "Struct_1411079e0_world layout");
-
-struct Struct_1411079e0_threadStructure {  // hkpMtThreadStructure
-    Struct_1411079e0_world* world;  // 00
-};
-
-struct Struct_1411079e0_job {  // hkpDynamicsJob; every job is 0x100 bytes, what follows +0x30 depends on the sub type
-    unsigned char subType;  // 00
-    unsigned char _pad_1[0xF];
-    unsigned short islandIndex;  // 10
-    unsigned char _pad_12[0x6];
-    Struct_1411079e0_island* island;  // 18
-    unsigned char _pad_20[0x8];
-    Struct_1411079e0_threadStructure* mtThreadStructure;  // 28
-    unsigned char kindData[0xD0];                         // 30
-};
-static_assert(sizeof(Struct_1411079e0_job) == 0x100, "Struct_1411079e0_job layout");
-
 // The views of the sub types on the job; src: GUESS (low) for the field names.
 struct Struct_1411079e0_islandRangeJob {  // sub type 0: one island per task
     unsigned char _pad_0[0x30];
@@ -77,15 +53,15 @@ const unsigned short kItemsPerTask = 0x80;
 const long long kBufferPageBytes = 0x4000;
 }
 
-extern "C" int sub_141124570(Struct_1411079e0_job* job, const Struct_1411079e0_islands* activeIslands, Struct_1411079e0_job* taken);  // the 0xC job
+extern "C" int sub_141124570(Job* job, const void* activeIslands, Job* taken);  // the 0xC job
 
-extern "C" int sub_1411079e0(void* queue /* src: GUESS (medium) */, void* data /* src: GUESS (medium) */, Struct_1411079e0_job* job /* src: GUESS (high) */,
-                             Struct_1411079e0_job* taken /* src: GUESS (high) */) {
+extern "C" int sub_1411079e0(void* queue /* src: GUESS (medium) */, void* data /* src: GUESS (medium) */, Job* job /* src: GUESS (high) */,
+                             Job* taken /* src: GUESS (high) */) {
     (void)queue;
     (void)data;
     *taken = *job;
-    const Struct_1411079e0_islands& islands = job->mtThreadStructure->world->activeSimulationIslands;
-    taken->island = islands.data[taken->islandIndex];
+    const auto& islands = job->mtThreadStructure->world->activeSimulationIslands;
+    taken->island = islands.items[taken->islandIndex];
     switch (job->subType) {
     case 0: {
         Struct_1411079e0_islandRangeJob* range = (Struct_1411079e0_islandRangeJob*)job;

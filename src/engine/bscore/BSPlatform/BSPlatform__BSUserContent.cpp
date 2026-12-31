@@ -1,6 +1,7 @@
 // BSPlatform__BSUserContent: the methods of the class, one per function of the original (docs/code-layout.md).
 // Layout: types/BSPlatform__BSUserContent.h
 #include "types/BSPlatform__BSUserContent.h"
+#include "bnet_mods.h"
 #include <new>
 #include <windows.h>
 #include <stdint.h>
@@ -10,21 +11,7 @@
 #include "msvc_shared_ptr.h"
 #include "global_names.h"  // global names
 
-namespace user_content {
-// Struct_14125cf90_src: the part of the library's record of a mod this function uses
-struct Struct_14125cf90_src {
-    unsigned char _pad_0[0x7C1];
-    unsigned char beta;                 // 7C1  src: EXE (JSON member beta)
-    unsigned char _pad_7C2[0x1];
-    unsigned char maintenance;          // 7C3  src: EXE (JSON member maintenance)
-    unsigned char _pad_7C4[0x3];
-    unsigned char liked;                // 7C7  src: EXE (JSON member liked)
-    unsigned char subscribed;           // 7C8  src: EXE (JSON member subscribed)
-    unsigned char _pad_7C9[0x4F7F];
-    unsigned long long legacyContentId;  // 5748  src: EXE (JSON member legacy_content_id)
-};
-static_assert(sizeof(Struct_14125cf90_src) == 0x5750, "Struct_14125cf90_src layout");
-}  // namespace user_content
+namespace user_content {}
 using namespace user_content;
 // sub_140585a10: scalar deleting destructor for a 0x2a8-byte object (dtor, then optional sized free); returns this.
 struct UserContent;
@@ -348,13 +335,13 @@ BSPlatform__BSUserContent* BSPlatform__BSUserContent::BSUserContentCollection(lo
 ContentFromEntry::ContentFromEntry(char* src /* src: GUESS (medium) */) {
     SKD_FN(14125cf90);
     BSPlatform__BSUserContent* self = (BSPlatform__BSUserContent*)this;  // src: GUESS (high)
-    const Struct_14125cf90_src* entry = (const Struct_14125cf90_src*)src;  // src: GUESS (high)
+    const bnet::Mods::ContentBase* entry = (const bnet::Mods::ContentBase*)src;  // src: GUESS (high)
     *(void**)this = BSPlatform_BSUserContent_vftable;
     sub_14126ae70(self, src);
-    self->unk10C = entry->liked;
-    self->beta = entry->beta;
-    self->maintenance = entry->maintenance;
-    self->isOwned = entry->subscribed;
+    self->isLiked = entry->flags.isLiked;
+    self->isBeta = entry->flags.isBeta;
+    self->isInMaintenance = entry->flags.isMaintenance;
+    self->isSubscribed = entry->flags.isSubscribed;
     self->unkF8 = entry->legacyContentId;
     GetDownloadInfo_92260(src, &self->downloadFilePath, &self->version, &self->unkB0, &self->fileSize);
 }
@@ -382,25 +369,25 @@ BSPlatform__BSUserContent* BSPlatform__BSUserContent::BSUserContentCollection_14
 void BSPlatform__BSUserContent::Reset() {
     SKD_FN(14125e550);
     this->unk100 = 0;
-    SetText(this->unk08, "");
-    SetText(this->unk18, "");
+    SetText(this->title, "");
+    SetText(this->description, "");
     SetText(this->overview, "");
-    SetText(this->unk38, "");
+    SetText(this->authorName, "");
     SetText(this->authorId, "");
     SetText(this->unk58, "");
     BSPlatform_ContentId_Clear(&this->contentId);
 
     this->unkF8 = 0;
     this->unkC8 = 0;
-    this->unk101 = 0;
+    this->isPublished = 0;
     this->unk102 = 0;
     this->unk103 = 0;
-    this->isOwned = 0;
-    this->unk105 = 0;
-    this->unk106 = 0;
-    this->unk107 = 0;
+    this->isSubscribed = 0;
+    this->isPurchased = 0;
+    this->isAuthorOfficial = 0;
+    this->isAuthorVerified = 0;
     this->unk108 = 0;
-    SetText(this->timeText, "");
+    SetText(this->lastUpdated, "");
 
     this->unk140 = ~0ULL;
     this->unk148 = ~0ULL;
@@ -408,42 +395,42 @@ void BSPlatform__BSUserContent::Reset() {
 
     this->fileSize = 0;
     *(uint64_t*)&this->unk150 = 0;
-    this->unk158 = 0;
-    this->unk160 = 0;
+    this->likes = 0;
+    this->bookmarks = 0;
     this->unk168 = 0;
-    ResetSharedPointer(this->unk190, this->unk198);
-    ResetSharedPointer(this->unk1A0, this->unk1A8);
-    BSTArray_ReleaseRefEntries(&this->unk1B0, true);
+    ResetSharedPointer(this->previewImage, this->unk198);
+    ResetSharedPointer(this->coverImage, this->unk1A8);
+    BSTArray_ReleaseRefEntries(&this->detailedImages, true);
 
-    if (this->categoryFlags.data)
-        FreeBlock(this->categoryFlags);
+    if (this->platforms.data)
+        FreeBlock(this->platforms);
 
-    if (this->categoryNames.data) {
-        clib::BSString* name = (clib::BSString*)this->categoryNames.data;
-        const uint32_t count = this->categoryNames.size;
+    if (this->categories.data) {
+        clib::BSString* name = (clib::BSString*)this->categories.data;
+        const uint32_t count = this->categories.size;
         for (uint32_t i = 0; i < count; ++i)
             FreeBlockAndNull(name + i);
-        FreeBlock(this->categoryNames);
+        FreeBlock(this->categories);
     }
 
-    if (this->contentItems.data) {
-        Struct_140599c40_rec* item = (Struct_140599c40_rec*)this->contentItems.data;
-        const uint32_t count = this->contentItems.size;
+    if (this->requiredMods.data) {
+        Struct_140599c40_rec* item = (Struct_140599c40_rec*)this->requiredMods.data;
+        const uint32_t count = this->requiredMods.size;
         for (uint32_t i = 0; i < count; ++i)
             BSPlatform_ContentId_dtor(item + i);
-        FreeBlock(this->contentItems);
+        FreeBlock(this->requiredMods);
     }
 
-    if (this->requiredDLC.data)
-        FreeBlock(this->requiredDLC);
+    if (this->requiredDlc.data)
+        FreeBlock(this->requiredDlc);
 
-    if (this->unk228.data) {
-        msvc::SharedPointer* pointer = (msvc::SharedPointer*)this->unk228.data;
-        const uint32_t count = this->unk228.size;
+    if (this->releaseNotes.data) {
+        msvc::SharedPointer* pointer = (msvc::SharedPointer*)this->releaseNotes.data;
+        const uint32_t count = this->releaseNotes.size;
         for (uint32_t i = 0; i < count; ++i)
             if (msvc::RefCount* counter = pointer[i].count)
                 counter->Release();
-        FreeBlock(this->unk228);
+        FreeBlock(this->releaseNotes);
     }
 
     SetText(this->downloadFilePath, "");
@@ -454,28 +441,28 @@ void BSPlatform__BSUserContent::Reset() {
     this->unk178 = 0;
     SetText(this->unk120, "");
 
-    this->deleted = 0;
-    this->moderated = 0;
-    this->unk10B = 0;
-    this->unk10C = 0;
-    this->beta = 0;
-    this->maintenance = 0;
-    this->unk10F = 0;
-    this->editable = 0;
-    this->isOwned = 0;
-    this->unk105 = 0;
-    this->marketplace = 0;
-    this->unk112 = 0;
-    this->unk258 = 0;
+    this->isDeleted = 0;
+    this->isModerated = 0;
+    this->isBookmarked = 0;
+    this->isLiked = 0;
+    this->isBeta = 0;
+    this->isInMaintenance = 0;
+    this->isAuthor = 0;
+    this->isEditable = 0;
+    this->isSubscribed = 0;
+    this->isPurchased = 0;
+    this->isMarketplace = 0;
+    this->isAchievementFriendly = 0;
+    this->isPriceSet = 0;
     this->isBundle = 0;
     SetText(this->catalogExternalId, "");
     SetText(this->catalogItemExternalId, "");
 
-    this->unk280 = 0;
+    this->isOnSale = 0;
     this->catalogItemId = 0;
     this->priceId = 0;
-    this->unk298 = 0;
-    this->unk2A0 = 0;
+    this->originalAmount = 0;
+    this->amount = 0;
 }
 
 // sub_140599c40  name: BSPlatform::BSUserContent::~BSUserContent  // src: FO4_PDB (??1BSUserContent@BSPlatform@@QEAA@XZ, best candidate within its source file (tools: small pool), confidence: medium: score 14.3, 2.1 above the next one)

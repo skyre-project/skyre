@@ -76,7 +76,7 @@ template <class Write>
 static __forceinline void LogEngine(int level, Write write) {
     if (bnet_Logger_IsMuted(g_bnet_LogCategory_BdkEngineState, level))
         return;
-    if (bnet::IsLogged(g_bnet_LogCategory_BdkEngineState, level))
+    if (bnet_Logger_IsStarted() && bnet_Logger_GetCategoryLevel(g_bnet_LogCategory_BdkEngineState) <= level)
         write(bnet_Log_BDK_Engine_State);
     if (bnet_Logger_GoesToReport(level, g_bnet_LogCategory_BdkEngineState))
         write(bnet_ReportLog_bdk_engine_state);
@@ -113,7 +113,7 @@ static __forceinline bool IsExpected(int loggingPlatform) {
 
 // The game may name another platform for the log than the one it runs on, but it has to make sense.
 static __forceinline void CheckLoggingPlatform(LibraryStartInfo* info) {
-    int& loggingPlatform = info->options.unk0008;
+    int& loggingPlatform = info->options.loggingPlatform;
     if (loggingPlatform == 0)
         return;
     const int expected = sub_1412f6320(info->product.unk2c8);
@@ -139,10 +139,10 @@ static __forceinline void CheckLoggingPlatform(LibraryStartInfo* info) {
 
 static __forceinline StartResult CheckProduct(const LibraryStartInfo* info) {
     const bnet::ProductInfo* product = &info->product;
-    const bnet::MoreOptions* more = bnet::MoreOf(&info->options);
+    const bnet::NetworkOptions* network = &info->options.network;
     if (product->unk1e8 == kNoServers)
         return StartResult::kNoEnvironment;
-    if (product->unk1e8 == kOwnServers && (more->unk0270 == 0 || (product->unk3f8 && more->unk0a80 == 0)))
+    if (product->unk1e8 == kOwnServers && (network->unk0268.length == 0 || (product->unk3f8 && network->unk0a78.length == 0)))
         return StartResult::kNoEnvironment;
     return product->unk2c8 == 0 ? StartResult::kNoPlatform : StartResult::kStarted;
 }
@@ -209,9 +209,9 @@ extern "C" StartResult sub_1412fe2d0(Engine* self, LibraryStartInfo* info) {
         return StartResult::kNoUnk2d0;
     if (info->product.unk3f8 && info->product.unk380.length == 0)
         return StartResult::kNoUnk380;
-    SetGlobal_8d6a0(bnet::MoreOf(&info->options)->unk1458);
+    SetGlobal_8d6a0(info->options.network.unk1458);
     if (NeedsCertificate(info->product.unk1e8)) {
-        if (bnet::MoreOf(&info->options)->certificateNameLength == 0) {
+        if (info->options.network.certificateName.length == 0) {
             bnet::Log(g_bnet_WebSocketJob_CheckReceiveFrame_index, bnet_Log_BDK_Network_f8170, bnet_ReportLog_bdk_network_f81e0, kError, "Certificate name not specified");
             return StartResult::kNoCertificate;
         }

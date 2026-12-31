@@ -69,7 +69,7 @@ extern "C" GMemoryHeap* DAT_143275ae0;
 
 namespace {
 inline void DecStr(long long p) {
-    if ((((Struct_DecStr_a0_3*)p)->unk10)-- == 1) GASStringNode_ReleaseNode((void*)p);
+    if (--((Struct_DecStr_a0_3*)p)->unk10 == 0) GASStringNode_ReleaseNode((void*)p);
 }
 }  // namespace
 

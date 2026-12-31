@@ -4,7 +4,7 @@
 extern "C" void* DAT_143356368;
 extern "C" void* DAT_143356370;
 
-extern "C" void* sub_14130ca20(void** a) {
+extern "C" void* sub_14130ca20(void** a) noexcept {
     void* block = a[16];
     void* result;
     if (block) {

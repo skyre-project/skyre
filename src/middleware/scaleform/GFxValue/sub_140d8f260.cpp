@@ -31,7 +31,7 @@ extern "C" long long sub_140d8f260(GASFnCall* self /* src: GUESS (medium) */) {
         self->NArgs - 1,
         0x20 * environment->Stack_Pages_Size - 0x21 + (int)(((long long)(int64_t)environment->Stack - (long long)(int64_t)environment->Stack_pPageStart) >> 5));
     Struct_140d8f260_v5* eventNameNode = (Struct_140d8f260_v5*)eventName;
-    if ((eventNameNode->refCount)-- == 1)
+    if (--eventNameNode->refCount == 0)
         return reinterpret_cast<long long (*)(Obj*)>(GASStringNode_ReleaseNode)((Obj*)eventNameNode);
     return result;
 }

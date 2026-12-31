@@ -104,7 +104,7 @@ extern "C" unsigned char sub_140d53b30(GFxMovieRoot* self, void* pathToCharacter
     varname = (Struct_140d53b30_v25*)GASStringManager_CreateStringNode_09c80(environmentOwner->globalContext->unk4F8, pathToCharacter);
     ++varname->refCount;
     variable = GASEnvironment_GetVariable(charEnv, &varname, presult, 0, 0, 0, 0);
-    if ((varname->refCount)-- == 1)
+    if (--varname->refCount == 0)
         GASStringNode_ReleaseNode(varname);
     if (variable && (targetCharacter = (char*)GASValue_ToASCharacter(presult, charEnv)) != 0) {
         twipsPoint[0] = localPoint[0] * 20.0f;

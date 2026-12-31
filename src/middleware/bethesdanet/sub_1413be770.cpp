@@ -30,7 +30,7 @@ extern "C" bnet::OwnedPointer* sub_1413be770(LinkRequest* self, bnet::OwnedPoint
     Append(&name, "account.authentications.");
     FixedString_Assign_OrWarn_70950(&name, sub_141430b50(self->service));
     Append(&name, ".service_account_id");
-    bnet::JsonText id = {};
+    bnet::JsonText id;
     const char* path = name.Get();
     const bool isLinked = bnet_JsonNode_ReadStringView(bnet_HttpResponse_GetJson(response), path, &id) == bnet::kJsonFound && id.length > 0;
     bnet::StoreFlag(self, isLinked);

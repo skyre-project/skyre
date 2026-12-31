@@ -11,6 +11,7 @@
 #include <string.h>
 #include "types/GASGlobalContext.h"
 #include "types/GFxKeyboardState.h"
+#include "types/GFxMovieRoot.h"
 #include "types/GFxMovieRoot__MemoryContextImpl.h"
 #include "types/GMemoryHeap.h"
 #include "global_names.h"  // global names
@@ -144,29 +145,14 @@ struct Color {  // GColor
         Alpha = alpha;
     }
 };
-struct MouseState {  // GFxMouseState
-    void*    TopmostEntity;                 // 00
-    void*    PrevTopmostEntity;             // 08
-    void*    ActiveEntity;                  // 10
-    unsigned CurButtonsState;               // 18
-    unsigned PrevButtonsState;              // 1C
-    struct {
-        float x, y;
-    } LastPosition;                         // 20
-    unsigned CursorType;                    // 28
-    bool     TopmostEntityIsNull : 1;       // 2C
-    bool     PrevTopmostEntityWasNull : 1;
-    bool     MouseInsideEntityLast : 1;
-    bool     MouseMoved : 1;
-    bool     Activated : 1;
-    MouseState() : TopmostEntity(nullptr), PrevTopmostEntity(nullptr), ActiveEntity(nullptr) {
-        CursorType = 0;
-        PrevButtonsState = CurButtonsState = 0;
-        LastPosition.x = LastPosition.y = 0.0f;
-        TopmostEntityIsNull = PrevTopmostEntityWasNull = MouseInsideEntityLast = MouseMoved = Activated = false;
+struct MouseState : GFxMouseState {
+    MouseState() {
+        TopmostEntity = nullptr;
+        PrevTopmostEntity = nullptr;
+        ActiveEntity = nullptr;
+        Reset();
     }
 };
-static_assert(sizeof(MouseState) == 0x30, "GFxMouseState layout");
 struct KeyboardState {  // GFxKeyboardState
     char    unk000[0x664];  // 000
     uint8_t KeyboardIndex;  // 664
@@ -179,13 +165,15 @@ struct ScriptValue {  // GASValue
     char    unk01[31];  // 01  not set here
     ScriptValue() : Type(0) {}
 };
-struct DragState {
-    void* pCharacter = nullptr;  // 00
-    bool  LockCenter = false;    // 08
-    bool  Bound = false;         // 09
-    Point BoundLT;               // 0C
-    Point BoundRB;               // 14
-    Point CenterDelta;           // 1C
+struct DragState : GFxMovieRoot__DragState {
+    DragState() {
+        pCharacter = nullptr;
+        LockCenter = false;
+        Bound = false;
+        BoundLT[0] = BoundLT[1] = 0.0f;
+        BoundRB[0] = BoundRB[1] = 0.0f;
+        CenterDelta[0] = CenterDelta[1] = 0.0f;
+    }
 };
 struct ActionQueueEntry {
     void* pActionRoot;   // 00

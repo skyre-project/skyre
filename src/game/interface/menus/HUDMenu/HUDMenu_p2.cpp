@@ -1,6 +1,7 @@
 // HUDMenu: the methods of the class, one per function of the original (docs/code-layout.md).
 // Layout: types/HUDMenu.h
 // Part 2: methods whose helper headers / declarations cannot share a translation unit with HUDMenu.cpp.
+#include "types/CompassMarkers.h"
 #include "types/NiRefObject.h"
 #include "types/HUDObject.h"
 #include "types/GFxMovieView.h"
@@ -100,15 +101,6 @@ struct Struct_140933180_DAT_1432566b0 {
 static_assert(sizeof(Struct_140933180_DAT_1432566b0) == 0x8, "Struct_140933180_DAT_1432566b0 layout");
 }
 
-namespace {
-// Struct_140933180_pt: the part of an object this function uses; src: SHAPE (a view, class not known)
-struct Struct_140933180_pt {
-    float unk00;                        // 00
-    float unk04;                        // 04
-    float unk08;                        // 08
-};
-static_assert(sizeof(Struct_140933180_pt) == 0xC, "Struct_140933180_pt layout");
-}
 
 namespace {
 // Struct_140933180_DAT_1420bac68: the part of an object this function uses; src: SHAPE (a view, class not known)
@@ -378,16 +370,16 @@ unsigned HUDMenu::ProcessMessage_140933180(UIMessage* msg) {
         if (!(((UI*)(*(char**)UI_pInstance))->numPausesGame > 0))
             HelpMessageManager_UpdateTimedEntries(*(char**)g_UIMessageQueue_QueueLocationMessage_ptr);
         GFxValue* g = (GFxValue*)g_FloatingQuestMarker_Update_pGFxValue;
-        Struct_140933180_pt* pt = (Struct_140933180_pt*)(g_FloatingQuestMarker_Update_pGFxValue + 0x1260);
+        NiPoint3* pt = ((CompassMarkers*)g_FloatingQuestMarker_Update_pGFxValue)->positions;
         for (int k = 0x30; k; --k) {
             if ((g->type >> 6) & 1) {
                 GFxValue_ObjectInterface_ObjectRelease(g->obj, g, g->value);
                 g->obj = 0;
             }
             g->type = 0;
-            pt->unk00 = ((Struct_140933180_pt*)NiPoint3_ZERO)->unk00;
-            pt->unk04 = ((Struct_140933180_pt*)NiPoint3_ZERO)->unk04;
-            pt->unk08 = ((Struct_140933180_pt*)NiPoint3_ZERO)->unk08;
+            pt->x = ((NiPoint3*)NiPoint3_ZERO)->x;
+            pt->y = ((NiPoint3*)NiPoint3_ZERO)->y;
+            pt->z = ((NiPoint3*)NiPoint3_ZERO)->z;
             ++g;
             ++pt;
         }

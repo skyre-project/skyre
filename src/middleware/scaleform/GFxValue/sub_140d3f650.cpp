@@ -31,7 +31,7 @@ extern "C" __int64 sub_140d3f650(Struct_140d3f650_a1* self) {
     }
     int* unk28 = (int*)self->LastFocused;
     if (unk28) {
-        if ((*unk28)-- == 1)
+        if (--*unk28 == 0)
             GMemory_pGlobalHeap->vtbl->Free(GMemory_pGlobalHeap, unk28);
     }
     __int64 unk10 = self->count;

@@ -714,13 +714,13 @@ void AIProcess::HandleDetectionActivation(Actor* obj /* src: GUESS (medium) */) 
 }
 
 // sub_1406f2210  name: AIProcess::GetSandboxLocation  // src: FO4_PDB (AIProcess::GetSandboxLocation, confidence: medium; stands at the same place in 1 paired function; 6 neighbours of the same source file paired; size 1.0; callees same 0, other 0)
-// sub_1406f2210: *(this->[0x10] + 0x28), or null when this+0x10 is null.
-long long AIProcess::GetSandboxLocation() {
+// Null when the actor has no data for high processing.
+IAIWorldLocation* AIProcess::GetSandboxLocation() {
     SKD_FN(1406f2210);
     HighProcessData* high = this->high;
     if (high)
-        return *(long long*)&high->sandboxLocation;
-    return 0;
+        return high->sandboxLocation;
+    return nullptr;
 }
 
 // sub_1406f2750  name: AIProcess::InitDialogueHighData  // src: GUESS (confidence: low) (reads self->high, copies a global float into its +0x290 field, returns high; caller is InitiateDialo)

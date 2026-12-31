@@ -2,6 +2,6 @@
 // Deletes the object that the pointer owns.
 #include "bnet_containers.h"
 
-extern "C" void sub_1413891a0(bnet::OwnedPointer* self) {
+extern "C" void sub_1413891a0(bnet::OwnedPointer* self) noexcept {
     self->Reset();
 }

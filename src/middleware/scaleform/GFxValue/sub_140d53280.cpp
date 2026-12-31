@@ -151,13 +151,13 @@ L17:
                 return result;
         }
         if (((Struct_140d53280_movieLevels_el*)movieLevels)[levelIndex].sprite) {
-            Struct_140d53280_v18* unk25A8 = (Struct_140d53280_v18*)self->ActionQueue_pFreeEntry;
+            Struct_140d53280_v18* unk25A8 = (Struct_140d53280_v18*)self->ActionQueue.pFreeEntry;
             if (unk25A8) {
-                *(long long*)&self->ActionQueue_pFreeEntry = unk25A8->nextEntry;
+                *(long long*)&self->ActionQueue.pFreeEntry = unk25A8->nextEntry;
                 unk25A8->nextEntry = 0;
                 --((Struct_140d53280_a1*)self)->freeEntryCount;
             } else {
-                void* heap = self->ActionQueue_pHeap;
+                void* heap = self->ActionQueue.pHeap;
                 Struct_140d53280_n* n = (Struct_140d53280_n*)(*(AllocFn*)(*(char**)heap + 0x50))(heap, 0x70, 0);
                 unk25A8 = (Struct_140d53280_v18*)n;
                 result = (long long)n;
@@ -182,20 +182,21 @@ L17:
                 unk25A8->priorHandle = 0;
                 unk25A8->sessionId = 0;
             }
-            Struct_140d53280_v18* unk2578 = (Struct_140d53280_v18*)self->lastInsertedAction;
+            constexpr int kFramePriority = 4;  // GFxActionPriority: AP_Frame
+            Struct_140d53280_v18* unk2578 = (Struct_140d53280_v18*)self->ActionQueue.Entries[kFramePriority].pInsertEntry;
             if (unk2578) {
                 unk25A8->nextEntry = unk2578->nextEntry;
-                *(long long*)self->lastInsertedAction = (long long)unk25A8;
+                *(long long*)self->ActionQueue.Entries[kFramePriority].pInsertEntry = (long long)unk25A8;
             } else {
-                unk25A8->nextEntry = self->actionListHead;
-                self->actionListHead = (long long)unk25A8;
+                unk25A8->nextEntry = (long long)self->ActionQueue.Entries[kFramePriority].pActionRoot;
+                self->ActionQueue.Entries[kFramePriority].pActionRoot = (GFxMovieRoot__ActionEntry*)unk25A8;
             }
-            self->lastInsertedAction = unk25A8;
+            self->ActionQueue.Entries[kFramePriority].pInsertEntry = (GFxMovieRoot__ActionEntry*)unk25A8;
             if (!unk25A8->nextEntry)
-                self->unk2580 = (long long)unk25A8;
+                self->ActionQueue.Entries[kFramePriority].pLastEntry = (GFxMovieRoot__ActionEntry*)unk25A8;
             unsigned innerIndex = 0;
-            unk25A8->sessionId = *(int*)&self->ActionQueue_CurrentSessionId;
-            ++self->ActionQueue_ModId;
+            unk25A8->sessionId = self->ActionQueue.CurrentSessionId;
+            ++self->ActionQueue.ModId;
             unsigned long long levelCount = self->MovieLevels_Size;
             Struct_140d53280_v25* rootSprite;
             if (levelCount) {

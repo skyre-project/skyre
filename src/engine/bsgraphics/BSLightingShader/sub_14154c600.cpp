@@ -5,7 +5,10 @@
 #include "types/Struct_14154c600.h"
 #include "types/LightingConstantBuffer.h"
 #include "types/BSPixelShaderState.h"
+#include "bs_shader_constants.h"
 #include "global_names.h"  // global names
+
+namespace constants = renderstate::lightingconstants;
 
 namespace {
 // Struct_14154c600_outBuf: the fields this code uses; src: SHAPE (3 accesses, class not known)
@@ -45,12 +48,12 @@ extern "C" long long sub_14154c600(LightingConstantBuffer* ctx /* src: GUESS (lo
     char* outBuf = (char*)ctx->data;  // buffer pointer stored at ctx+8 // src: GUESS (medium)
     BSPixelShaderState* globals = (BSPixelShaderState*)g_BSGraphics_SetPixelShader_pBSPixelShaderState;  // src: GUESS (medium)
     float* src = srcRecA ? (float*)&srcRecA->materialParams : (float*)&srcRecB->projectedUVParams;  // src: GUESS (medium)
-    unsigned long long slotA = (unsigned char)(char)globals->unk4C;  // src: GUESS (medium)
+    unsigned long long slotA = (unsigned char)(char)globals->constantOffsets[constants::kProjectedUVParams];  // src: GUESS (medium)
     float span = kFloat_1_copy10 - src[3];  // src: GUESS (low)
     ((Struct_14154c600_outBuf*)(&((unsigned int*)outBuf)[slotA]))->unk00 = span * src[0];
     ((Struct_14154c600_outBuf*)(&((unsigned int*)outBuf)[slotA]))->unk08 = *(unsigned int*)&src[2];
     ((Struct_14154c600_outBuf*)(&((unsigned int*)outBuf)[slotA]))->unk0C = (span * src[1]) + src[3];
-    unsigned long long slotB = (unsigned char)(char)globals->unk4D;  // src: GUESS (medium)
+    unsigned long long slotB = (unsigned char)(char)globals->constantOffsets[constants::kProjectedUVParams2];  // src: GUESS (medium)
     if (srcRecA) {
         ((Struct_14154c600_outBuf_b*)(&((unsigned int*)outBuf)[slotB]))->unk00 = *(unsigned int*)&srcRecA->normalDampener;
         ((Struct_14154c600_outBuf_b*)(&((unsigned int*)outBuf)[slotB]))->unk04 = *(unsigned int*)&srcRecA->materialScale;
@@ -60,7 +63,7 @@ extern "C" long long sub_14154c600(LightingConstantBuffer* ctx /* src: GUESS (lo
         ((Struct_14154c600_outBuf_b*)(&((unsigned int*)outBuf)[slotB]))->unk08 = *(uint32_t*)&srcRecB->projectedUVColor.blue;
         ((Struct_14154c600_outBuf_b*)(&((unsigned int*)outBuf)[slotB]))->unk0C = *(uint32_t*)&srcRecB->projectedUVColor.alpha;
     }
-    unsigned long long slotResult = (unsigned char)(char)globals->projectedUVTilingParamsOffset;  // src: GUESS (medium)
+    unsigned long long slotResult = (unsigned char)(char)globals->constantOffsets[constants::kProjectedUVParams3];  // src: GUESS (medium)
     ((Struct_14154c600_outBuf_c*)(&((unsigned int*)outBuf)[slotResult]))->diffuseNormalTilingScale = fProjectedUVDiffuseNormalTilingScale_Display;
     ((Struct_14154c600_outBuf_c*)(&((unsigned int*)outBuf)[slotResult]))->normalDetailTilingScale = fProjectedUVNormalDetailTilingScale_Display;
     ((Struct_14154c600_outBuf_c*)(&((unsigned int*)outBuf)[slotResult]))->unk08 = 0;

@@ -13,6 +13,6 @@ extern "C" NamedVectorPair* sub_14011c6a0(NamedVectorPair* self) {
     self->second.Tidy();
     self->first.Tidy();
     self->name.Tidy();
-    operator_delete_sized(self);
+    operator_delete_sized(self, 0x68);
     return self;
 }

@@ -1,38 +1,7 @@
 // name: GArrayPagedBase<GTessellator::PendingEndType, 4, 16, GAllocatorPagedLH_POD<GTessellator::PendingEndType, 133> >::ClearAndRelease  // src: SCALEFORM_SDK (called from a matched function 0.831; declared void GArrayPagedBase<GTessellator::PendingEndType,4,16,GAllocatorPagedLH_POD<GTessellator::PendingEndType,133> >::ClearAndRelease(void))
-// locals: src: GUESS (confidence: medium) (named from their use)
-#include "types/GMemoryHeap.h"
-#include <stdint.h>
-#include "global_names.h"  // global names
+// Frees the pages of the array, from the last to the first, and the list of them.
+#include "gfx_paged_array.h"
 
-namespace {
-// Struct_140e69010_a1: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
-struct Struct_140e69010_a1 {
-    unsigned long long size;           // 00  src: GUESS (low)
-    unsigned long long pageCount;           // 08  src: GUESS (medium)
-    unsigned long long unk10;           // 10
-    unsigned long long pages;           // 18  src: GUESS (medium)
-};
-static_assert(sizeof(Struct_140e69010_a1) == 0x20, "Struct_140e69010_a1 layout");
-}
+struct GTessellator__PendingEndType;
 
-extern "C" GMemoryHeap* DAT_143275ae0;
-
-extern "C" __int64 sub_140e69010(Struct_140e69010_a1* self) {
-    Struct_140e69010_a1* savedSelf = self;
-    if (savedSelf->pageCount) {
-        uint64_t* cursor = &((uint64_t*)savedSelf->pages)[(savedSelf->pageCount - 1)];
-        do {
-            --savedSelf->pageCount;
-            GMemory_pGlobalHeap->vtbl->Free(GMemory_pGlobalHeap, (void*)(*cursor));
-            cursor -= 1; /* was += 0xFFFFFFFF: a 4G-element step on a pointer */
-        } while (savedSelf->pageCount);
-        uint64_t unk18 = savedSelf->pages;
-        savedSelf->pageCount = 0xFFFFFFFFFFFFFFFFull;
-        GMemory_pGlobalHeap->vtbl->Free(GMemory_pGlobalHeap, (void*)unk18);
-    }
-    savedSelf->unk10 = 0;
-    savedSelf->pageCount = 0;
-    savedSelf->size = 0;
-    savedSelf->pages = 0;
-    return 0;
-}
+extern "C" void sub_140e69010(gfx::PagedArray<GTessellator__PendingEndType, 4>* self) { gfx::ReleasePages(self); }

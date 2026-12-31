@@ -79,7 +79,6 @@ extern "C" Step* sub_14145f040(msvc::SharedPointer* factory /* src: GUESS (high)
 
     if (share.count)
         share.count->Release();
-    ((bnet::Vector<char>*)&callback.params.message)->FreeBlock();
     if (callback.callable.deleter)
         callback.callable.deleter(callback.callable.object);
     return step;

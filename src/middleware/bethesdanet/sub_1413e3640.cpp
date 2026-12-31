@@ -6,7 +6,7 @@ extern "C" void* DAT_143356370;
 extern "C" char DAT_141b0d0c8[];
 extern "C" char DAT_141af1a50[];
 
-extern "C" void** sub_1413e3640(void** self /* src: GUESS (high) */) {
+extern "C" void** sub_1413e3640(void** self /* src: GUESS (high) */) noexcept {
     self[0] = bnet_FreeLessHeap_vftable;
     if (g_bnet_ModDetails_dtor_pItem && g_bnet_ModDetails_dtor_ptr) {
         ((void (*)(void*))g_bnet_ModDetails_dtor_ptr)(self[1]);

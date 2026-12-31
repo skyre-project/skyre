@@ -129,7 +129,7 @@ static __forceinline void AddHeader(Text* text, const Header* header, bool shows
     bnet::WideString<48> name;
     bnet::SetEmpty(&name);
     name.Clear();
-    FixedStringW_48_Append(&name, header->name.Get(), header->name.length);
+    FixedStringW_48_Append(&name, header->name.Get(), header->name.Length());
     const char* const format = "\n\tHeader: %ls: %ls";
     if (showsSecrets || !IsSecret(&name)) {
         Line line;
@@ -152,19 +152,17 @@ static __forceinline void AddHeader(Text* text, const Header* header, bool shows
 
 static __forceinline void AddBinaryBody(Text* text, const HttpRequest* self) {
     bnet::FixedString<2048> line;
-    bnet::SetEmpty(&line);
     const bnet::FixedString<2048>* written = FixedString_FixedString_Format_d7200(&line, "\n\tBody: <binary: %zu bytes>", self->vtbl->GetBodySize(self));
-    FixedString_Append_d4ab0(text, written->Get(), written->length);
+    FixedString_Append_d4ab0(text, written->Get(), written->Length());
     std_vector_dtor_6e430(&line);
 }
 
 static __forceinline void AddTextBody(Text* text, const HttpRequest* self) {
     const int size = (int)self->vtbl->GetBodySize(self);
     bnet::FixedString<2048> line;
-    bnet::SetEmpty(&line);
     const int shown = size > kMaxBodyLength ? kMaxBodyLength : size;
     const bnet::FixedString<2048>* written = FixedString_FixedString_Format_d7200(&line, "\n\tBody: %.*s", shown, self->vtbl->GetBody(self));
-    FixedString_Append_d4ab0(text, written->Get(), written->length);
+    FixedString_Append_d4ab0(text, written->Get(), written->Length());
     std_vector_dtor_6e430(&line);
 }
 
@@ -182,7 +180,7 @@ extern "C" void sub_1413d5910(const HttpRequest* self, Text* text) {
 
     bool isJson = false;
     bool isBinary = false;
-    const bool isEverythingLogged = bnet::IsLogged(g_bnet_WebSocketJob_CheckReceiveFrame_index, kLogAlways);
+    const bool isEverythingLogged = bnet_Logger_IsStarted() && bnet_Logger_GetCategoryLevel(g_bnet_WebSocketJob_CheckReceiveFrame_index) <= kLogAlways;
     const Header* header = self->headers.IsInline() ? self->headers.inlineItems : self->headers.first;
     const Header* const end = header + self->headers.size;
     for (; header != end; ++header) {

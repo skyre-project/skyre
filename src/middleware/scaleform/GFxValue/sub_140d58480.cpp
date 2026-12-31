@@ -14,6 +14,6 @@ extern "C" void sub_140d58480(const GASFnCall& call) {
         return;
     auto getMovieRoot = *(GFxMovieRoot * (**)(GFxSprite*))(*(char**)sprite + 0xA8);
     GFxMovieRoot* root = getMovieRoot(sprite);
-    root->CurrentDragState = 0;
+    root->CurrentDragState.pCharacter = nullptr;
     GFxASCharacter_ModifyOptimizedPlayList_599d0(sprite, root);
 }

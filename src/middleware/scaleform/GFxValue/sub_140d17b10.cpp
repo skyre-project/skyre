@@ -478,7 +478,7 @@ extern "C" void sub_140d17b10(long long* callFrame /* src: GUESS (medium) */) {
                     ++((Struct_140d17b10_stringNode*)stringNode)->refCount;
                     Struct_140d17b10_v70* owner = (Struct_140d17b10_v70*)GASObjectInterface_FindOwner((char*)&thisHolder->objectInterfaceVtable, (char*)callFrame[1] + 0xF0, &stringNode);
                     if (owner) addRef((char*)owner);
-                    if ((((Struct_140d17b10_stringNode*)stringNode)->refCount)-- == 1) GASStringNode_ReleaseNode(stringNode);
+                    if (--((Struct_140d17b10_stringNode*)stringNode)->refCount == 0) GASStringNode_ReleaseNode(stringNode);
                     if (owner) {
                         unsigned unk10 = (owner->refCount + 1) & 0x8FFFFFFF;
                         owner->refCount = unk10;

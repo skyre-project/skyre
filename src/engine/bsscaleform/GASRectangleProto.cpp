@@ -61,7 +61,7 @@ struct GASStr {
     __forceinline GASStr() {}
     __forceinline ~GASStr() {
         Obj* p = pNode;
-        if (p->refCount-- == 1)
+        if (--p->refCount == 0)
             GASStringNode_ReleaseNode(p);
     }
 };

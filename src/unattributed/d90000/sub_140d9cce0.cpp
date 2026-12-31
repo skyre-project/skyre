@@ -1,7 +1,7 @@
 // name: GFxEditTextCharacter::SetSelection  // src: SCALEFORM_SDK (between matched neighbours of the same object 0.807, 2 matched callees agree; declared void GFxEditTextCharacter::SetSelection(__int64,__int64))
 // Gated range update: clamps [a2,a3] to the size from sub_140e40800, applies it, then sets flag 0x400 on the vcall result.
-#include "types/Struct_140d956a0.h"
-#include "types/Struct_140d8f0a0.h"
+#include "types/GFxTextDocView__DocumentText.h"
+#include "types/GFxTextDocView.h"
 #include "types/GFxEditTextCharacter.h"
 
 namespace {
@@ -26,11 +26,11 @@ extern "C" long long StyledText_GetTextLength(void* p);  // 140e40800
 extern "C" void GFxTextEditorKit_SetSelection(void* obj, long long a, long long b);  // 140e538b0
 
 extern "C" long long sub_140d9cce0(GFxEditTextCharacter* self /* src: GUESS (high) */, long long rangeStart /* src: GUESS (medium) */, long long rangeEnd /* src: GUESS (medium) */) {
-    Struct_140d8f0a0* ctx = (Struct_140d8f0a0*)self->textDocView;  // src: GUESS (low)
+    GFxTextDocView* ctx = (GFxTextDocView*)self->textDocView;  // src: GUESS (low)
     Struct_140d9cce0_result* result;  // src: GUESS (low)
-    if (ctx->editorKit != nullptr ||
-        (result = (Struct_140d9cce0_result*)GFxEditTextCharacter_CreateEditorKit(self), ctx = (Struct_140d8f0a0*)self->textDocView, ctx->editorKit != nullptr)) {
-        Struct_140d956a0* owner = ctx->styledText;  // src: GUESS (low)
+    if (ctx->pEditorKit != nullptr ||
+        (result = (Struct_140d9cce0_result*)GFxEditTextCharacter_CreateEditorKit(self), ctx = (GFxTextDocView*)self->textDocView, ctx->pEditorKit != nullptr)) {
+        GFxTextDocView__DocumentText* owner = ctx->pDocument;  // src: GUESS (low)
         if (rangeStart < 0) rangeStart = 0;
         if (rangeEnd < 0) rangeEnd = 0;
         long long size = StyledText_GetTextLength(owner);  // src: GUESS (medium)

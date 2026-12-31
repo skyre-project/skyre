@@ -125,7 +125,7 @@ extern "C" long long sub_140d105d0(void** self, long long pmemAddr /* src: GUESS
             Struct_140d105d0* keyNode = key->name;
             ++keyNode->refCount;
             Struct_140d105d0* oldString = (Struct_140d105d0*)unk00->name;
-            if ((oldString->refCount)-- == 1)
+            if (--oldString->refCount == 0)
                 GASStringNode_ReleaseNode(oldString);
             unk00->name = keyNode;
             GASValue_assign((char*)((Struct_140d105d0_v9_2*)unk00)->memberValue, (char*)&key->memberValue);

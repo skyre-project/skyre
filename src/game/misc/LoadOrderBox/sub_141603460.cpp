@@ -110,7 +110,7 @@ __forceinline Struct_141603460_view* NewView(const Struct_141603460_box* box) {
 // All rows share one view.
 __forceinline void RemoveRows(Struct_141603460_box* box) {
     if (box->unk80.size) {
-        operator_delete_sized(box->unk80.items[0]->unk20);
+        operator_delete_sized(box->unk80.items[0]->unk20, 0x34);
         for (unsigned int i = 0; i < box->unk80.size; ++i) {
             ui::Slots(box)->RemoveChild((UI_element*)box->unk80.items[i]);
             if (box->unk80.items[i])

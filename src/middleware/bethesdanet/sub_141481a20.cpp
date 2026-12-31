@@ -24,7 +24,7 @@ extern "C" char DAT_141afd3e0[];
 extern "C" void bnet_Subscription_Detach(char* self);  // 14130a840
 extern "C" void std_shared_ptr_dtor_84e80(void** self);  // 141284e80
 
-extern "C" void* sub_141481a20(Struct_141481a20_self* self) {
+extern "C" void* sub_141481a20(Struct_141481a20_self* self) noexcept {
     self->vtbl = DAT_141b20bd8;
     self->observable = DAT_141b20c10;
     bnet_Subscription_Detach((char*)&self->observable);

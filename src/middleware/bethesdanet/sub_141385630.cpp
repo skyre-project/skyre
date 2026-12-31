@@ -14,7 +14,7 @@ struct Thread {
     HANDLE handle;                      // 08
 };
 
-extern "C" void sub_141385630(Thread* self) {
+extern "C" void sub_141385630(Thread* self) noexcept {
     if (self->handle) {
         WaitForSingleObject(self->handle, INFINITE);
         CloseHandle(self->handle);

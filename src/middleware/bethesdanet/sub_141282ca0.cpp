@@ -7,7 +7,7 @@ extern "C" void operator_delete_sized(void* block, size_t size);  // 1415a743c: 
 
 using Callback = bnet::Callback<bnet::OwnedPointer>;
 
-extern "C" Callback* sub_141282ca0(Callback* self, unsigned int flags) {
+extern "C" Callback* sub_141282ca0(Callback* self, unsigned int flags) noexcept {
     self->params.answer.Reset();
     self->callable.Reset();
     if (flags & 1)

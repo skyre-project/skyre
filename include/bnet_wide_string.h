@@ -25,6 +25,7 @@ template <size_t kRoom> struct WideString : Vector<wchar_t> {
         text[0] = 0;
         last = first;
     }
+    __forceinline size_t Length() const { return length; }
     __forceinline const wchar_t* Get() const { return endOfBlock != first ? first : text; }
 };
 static_assert(offsetof(WideString<8>, text) == 0x20, "bnet wide string layout");

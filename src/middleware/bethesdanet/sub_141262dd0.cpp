@@ -11,7 +11,7 @@ static_assert(sizeof(Struct_141262dd0_p) == 0x20, "Struct_141262dd0_p layout");
 }
 extern "C" void std_vector_dtor_73c80(void*);  // 141273c80
 
-extern "C" void sub_141262dd0(Struct_141262dd0_p* p) {
+extern "C" void sub_141262dd0(Struct_141262dd0_p* p) noexcept {
     if (p) {
         try {
             std_vector_dtor_73c80(&p->unk18);

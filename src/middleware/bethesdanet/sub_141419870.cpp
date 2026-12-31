@@ -16,11 +16,11 @@ static_assert(offsetof(Struct_141419870_item, unk48) == 0x48 && offsetof(Struct_
               "Struct_141419870_item layout");
 }  // namespace
 
-extern "C" void FixedString_39_Append(bnet::FixedString<0x28>* self, const char* text, size_t length);  // 141270740: FixedString::Append, one per size
-extern "C" void FixedString_Append_70a00(bnet::FixedString<0x40>* self, const char* text, size_t length);  // 141270a00
+extern "C" void FixedString_39_Append(bnet::FixedString<0x28>* self, const char* text, size_t length) throw(...);  // 141270740: FixedString::Append, one per size
+extern "C" void FixedString_Append_70a00(bnet::FixedString<0x40>* self, const char* text, size_t length) throw(...);  // 141270a00
 
 extern "C" Struct_141419870_item* sub_141419870(Struct_141419870_item* first /* src: GUESS (high) */, Struct_141419870_item* last /* src: GUESS (high) */,
-                                                Struct_141419870_item* to /* src: GUESS (high) */) {
+                                                Struct_141419870_item* to /* src: GUESS (high) */) noexcept {
     for (; first != last; ++first, ++to) {
         bnet::MoveAssign(&to->unk00, &first->unk00, FixedString_39_Append);
         bnet::MoveAssign(&to->unk48, &first->unk48, FixedString_Append_70a00);

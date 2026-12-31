@@ -37,7 +37,7 @@ __forceinline void DestroyPrototypePart(void* object, size_t baseSize, const voi
 struct ActionStringNode {
     const char* text;    // 00
     ActionStringNode* lowerCase;  // 08  the same text in lower case, made when it is needed
-    int refCount;        // 10
+    unsigned refCount;   // 10
     unsigned hashFlags;  // 14  the hash, and in the upper byte what is known about the text
     unsigned size;       // 18  in bytes, without the final zero
 };

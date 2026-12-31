@@ -24,7 +24,7 @@ extern "C" bool sub_14059b400(char* self /* src: GUESS (medium) */) {
         Struct_14059b400* vtbl = (Struct_14059b400*)*(char**)queried;  // src: GUESS (medium)
         unsigned char flag;  // src: GUESS (low)
         // Pick the virtual test based on whether the object at +0x68 is set.
-        if (queried->unk68)
+        if (queried->priceId)
             flag = (((unsigned char (*)(char*))vtbl->unk08))((char*)queried);
         else
             flag = (((unsigned char (*)(char*))vtbl->unk10))((char*)queried);

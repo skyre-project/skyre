@@ -6,7 +6,7 @@ extern "C" void std_Destroy_range_64f50(void* a, void* b, void* c);  // 141264f5
 extern "C" void* DAT_143356368;
 extern "C" void* DAT_143356370;
 
-extern "C" long long sub_14126df30(void** self /* src: GUESS (medium) */) {
+extern "C" long long sub_14126df30(void** self /* src: GUESS (medium) */) noexcept {
     long long result = bnet_FixedVector_clear_74520(self);
     if (self[0]) {
         std_Destroy_range_64f50(self[0], self[1], self);

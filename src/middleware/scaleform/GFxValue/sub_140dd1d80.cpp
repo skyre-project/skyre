@@ -157,7 +157,7 @@ extern "C" void sub_140dd1d80(GASEnvironment* environment, GASEnvironment* strin
                     ++constStringNode->refCount;
                     GASAsBroadcaster_BroadcastMessage((char*)environment, pthis, (long long*)&constStringNode, 1, firstArgBottomIndex);
                     long long eventName = (long long)constStringNode;
-                    if ((constStringNode->refCount)-- == 1)
+                    if (--constStringNode->refCount == 0)
                         GASStringNode_ReleaseNode((Obj*)eventName);
                     GASValue_dtor((char*)(void*)environment->Stack);
                     *(long long*)&environment->Stack -= 0x20;
@@ -168,7 +168,7 @@ extern "C" void sub_140dd1d80(GASEnvironment* environment, GASEnvironment* strin
         }
     }
     long long releasedSystem = (long long)systemNode;
-    if ((systemNode->refCount)-- == 1)
+    if (--systemNode->refCount == 0)
         GASStringNode_ReleaseNode((Obj*)releasedSystem);
     GASValue_dtor(valueBuffer);
     GASValue_dtor(buffer);

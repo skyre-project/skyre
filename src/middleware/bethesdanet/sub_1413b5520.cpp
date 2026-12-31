@@ -12,7 +12,7 @@ extern "C" char DAT_141b05610[];
 extern "C" char DAT_141ae8920[];
 extern "C" char DAT_141ae63e8[];
 
-extern "C" void sub_1413b5520(Struct_14130a390* self) {
+extern "C" void sub_1413b5520(Struct_14130a390* self) noexcept {
     self->unk00 = DAT_141b055b0;
     self->unk18 = DAT_141b05600;
     self->unk120 = DAT_141b05610;

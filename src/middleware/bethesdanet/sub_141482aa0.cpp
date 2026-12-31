@@ -35,7 +35,7 @@ extern "C" void bnet_TaskList_dtor(void** self) noexcept;  // 1413825b0
 extern "C" void operator_delete_sized();  // 1415a743c
 extern "C" void CRT_EHVectorDestructorIterator(void* ptr, unsigned long long size, unsigned long long count, void (*dtor)(void*));  // 1415a7e5c
 
-extern "C" void* sub_141482aa0(Struct_141482aa0_self* self, int flags /* src: GUESS (medium) */) {
+extern "C" void* sub_141482aa0(Struct_141482aa0_self* self, int flags /* src: GUESS (medium) */) noexcept {
     *(void**)self = bnet_SecureSocket_ReceiveOp_vftable;
     self->jobCollectionVtable = bnet_SecureSocket_ReceiveOp_vftable_for_IJobCollection;
     self->observable = bnet_SecureSocket_ReceiveOp_vftable_for_Observable;

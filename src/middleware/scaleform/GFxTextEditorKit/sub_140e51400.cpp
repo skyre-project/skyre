@@ -1,7 +1,7 @@
 // name: GFxTextEditorKit::CopyToClipboard  // src: SCALEFORM_SDK (between matched neighbours of the same object 0.701, 1 matched callees agree; declared void GFxTextEditorKit::CopyToClipboard(unsigned __int64,unsigned __int64,bool))
 // sub_140e51400: orders a2/a3 into a range, queries sub_140e41530, then updates or clears a 0x18-owned object.
 #include "types/GFxTextEditorKit.h"
-#include "types/Struct_140e51400.h"
+#include "types/GFxTextDocView.h"
 #include <stddef.h>
 #include <stdint.h>
 #include <windows.h>
@@ -25,8 +25,8 @@ extern "C" void sub_140e51400(GFxTextEditorKit* self, unsigned long long bound1 
     unsigned long long hi = bound1;  // src: GUESS (low)
     if (((void*)self->pClipboard) == 0)
         return;
-    Struct_140e51400* taskData = *(Struct_140e51400**)&self->pDocView;  // src: GUESS (medium)
-    if (taskData->unk1C6 & 0x10)
+    GFxTextDocView* taskData = self->pDocView;  // src: GUESS (medium)
+    if (taskData->Flags & 0x10)
         return;
     unsigned long long lo = bound2;  // src: GUESS (low)
     if (bound2 >= bound1) {
@@ -38,9 +38,9 @@ extern "C" void sub_140e51400(GFxTextEditorKit* self, unsigned long long bound1 
     buf.n = 0;
     buf.pad[0] = 0;
     buf.pad[1] = 0;
-    GStyledText_GetText(taskData->styledText, (void**)&buf, lo, hi);
+    GStyledText_GetText(taskData->pDocument, (void**)&buf, lo, hi);
     if (useAltPath) {
-        void* ctx = Create_3dac0((*(Struct_140e51400**)&self->pDocView)->styledText, lo, hi);  // src: GUESS (low)
+        void* ctx = Create_3dac0(self->pDocView->pDocument, lo, hi);  // src: GUESS (low)
         const char* name = "";  // src: GUESS (low)
         if (buf.p)
             name = (const char*)buf.p;

@@ -4,27 +4,14 @@
 #include "slots.h"
 #include "gfx_value_set.h"
 #include "gfx_weak_ptr.h"
+#include "types/GFxMovieRoot.h"
 
-struct GFxMovieRoot;
 
 namespace gfx {
 
-struct FocusGroup {              // GFxMovieRoot::FocusGroupDescr
-    WeakPtrProxy* lastFocused;   // 00  a weak pointer to a character
-    char unk08[8];               // 08
-    short lastFocusKey;          // 10
-    char unk12[0x12];            // 12
-    bool isFocusRectShown;       // 24
-    char unk25[0x2B];            // 25
-};
-static_assert(sizeof(FocusGroup) == 0x50 && offsetof(FocusGroup, isFocusRectShown) == 0x24, "GFxMovieRoot::FocusGroupDescr layout");
+using FocusGroup = GFxMovieRoot__FocusGroupDescr;
 
-__forceinline FocusGroup& FocusGroupOf(GFxMovieRoot* root, unsigned controller) {
-    constexpr size_t kFocusGroups = 0x2670;             // in the movie's root
-    constexpr size_t kFocusGroupOfController = 0x2B4C;  // there, too: one byte for each controller
-    const unsigned char index = ((const unsigned char*)root + kFocusGroupOfController)[controller];
-    return ((FocusGroup*)((char*)root + kFocusGroups))[index];
-}
+__forceinline FocusGroup& FocusGroupOf(GFxMovieRoot* root, unsigned controller) { return root->FocusGroups[root->FocusGroupIndexes[controller]]; }
 
 enum FocusEvent { kKillFocus, kSetFocus };  // GFxASCharacter::FocusEventType
 struct FocusedCharacter {  // GFxASCharacter
@@ -33,6 +20,11 @@ struct FocusedCharacter {  // GFxASCharacter
     void* parent;          // 30
 
     __forceinline int GetType() { return ((int (*)(FocusedCharacter*))((const GFxStageSlots_vtbl*)vtbl)->GetType)(this); }
+    __forceinline void OnGettingKeyboardFocus(unsigned controller) { ((void (*)(FocusedCharacter*, unsigned))vtbl[0x3B])(this, controller); }
+    // Returns false if the character keeps the focus.
+    __forceinline bool OnLosingKeyboardFocus(FocusedCharacter* newFocus, unsigned controller, int movedType) {
+        return ((bool (*)(FocusedCharacter*, FocusedCharacter*, unsigned, int))vtbl[0x3C])(this, newFocus, controller, movedType);
+    }
     __forceinline void OnFocus(FocusEvent event, FocusedCharacter* other, unsigned controller, int movedType) {
         ((void (*)(FocusedCharacter*, FocusEvent, FocusedCharacter*, unsigned, int))((const GFxStageSlots_vtbl*)vtbl)->OnFocus)(this, event, other, controller, movedType);
     }
@@ -67,7 +59,7 @@ template <size_t kGetIndex> __forceinline void ReturnIndexInFocusedText(const Fu
         return;
 
     const unsigned controller = ControllerOfCall(call, 0);
-    auto* focused = (FocusedCharacter*)LockWeakPtr(&FocusGroupOf(GASEnvironment_GetMovieRoot(call->environment), controller).lastFocused);
+    auto* focused = (FocusedCharacter*)LockWeakPtr(&FocusGroupOf(GASEnvironment_GetMovieRoot(call->environment), controller).LastFocused);
     if (!focused)
         return;
     if (focused->GetType() == kTextField) {

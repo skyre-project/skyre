@@ -65,7 +65,7 @@ extern "C" void** sub_140dc25f0(GVClass_141a36470* self, void** stringContext) {
     ++constStringNode->refCount;
     (*(void (**)(void*, void*, void*, char*, char*))((Struct_140dc25f0_unk20*)self->unk20)->unk50)(&self->unk20, stringContext, &constStringNode, buffer, &propertyFlags);
     Struct_140dc25f0_v4* stringNodeRef = (Struct_140dc25f0_v4*)constStringNode;
-    if ((stringNodeRef->refCount)-- == 1)
+    if (--stringNodeRef->refCount == 0)
         GASStringNode_ReleaseNode((Obj*)stringNodeRef);
     GASValue_dtor(buffer);
     GASNameFunction_AddConstMembers(&self->unk20, (long long*)stringContext, (long long*)DAT_141a36140, 7);

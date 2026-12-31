@@ -149,7 +149,6 @@ constexpr float kByteToUnit = 1.0f / 255.0f;
 extern "C" const Uniforms* DAT_1420d3520[];  // the constants of each pixel shader
 extern "C" int DAT_141aafc58[];  // blend mode -> the blend state of a filter's last pass
 extern "C" char DAT_1420cce50[];  // the identity matrix
-extern "C" void GRenderer_Cxform_ctor(float* colorTransform);  // 140d6dcf0: Cxform::SetIdentity
 extern "C" void GRendererD3D1xImpl_ApplyMatrix(Renderer* self, const void* matrix);  // 1411884f0: sets the matrix of the vertex shader
 extern "C" Vertex* D3D1xRenderer_LockVertices(Struct_14118a100_vertices* self, int count, int stride);  // 14118d6b0: locks vertices; null if it fails
 
@@ -215,30 +214,22 @@ extern "C" void sub_14118a100(Renderer* self /* src: GUESS (high) */, Texture* s
         AddRef(original);
     }
     Texture* current = original;  // src: GUESS (high)
-    unsigned passCount = params->passes;  // src: GUESS (high)
+    unsigned passCount = params->Passes;  // src: GUESS (high)
 
     gfx::BlurFilterParams passes[3];  // src: GUESS (high)
-    for (gfx::BlurFilterParams& pass : passes) {
-        pass.mode = 0;
-        pass.blurX = 5.0f;
-        pass.blurY = 5.0f;
-        pass.passes = 1;
-        pass.offsetX = 0.0f;
-        pass.offsetY = 0.0f;
-        pass.strength = 1.0f;
-        GRenderer_Cxform_ctor(pass.colorTransform);
-    }
+    for (gfx::BlurFilterParams& pass : passes)
+        gfx::Initialize(&pass);
     for (gfx::BlurFilterParams& pass : passes)
         pass = *params;
 
-    const unsigned mode = params->mode;  // src: GUESS (high)
+    const unsigned mode = params->Mode;  // src: GUESS (high)
     const bool multiplies = self->blendMode == kBlendMultiply || self->blendMode == kBlendDarken;  // src: GUESS (high)
     int shaders[3] = {kBlurShader, kBlurShader, LastPassShader(mode, multiplies)};  // src: GUESS (high)
-    if (params->blurX * params->blurY > kBigBlur) {
+    if (params->BlurX * params->BlurY > kBigBlur) {
         passCount *= 2;
-        passes[0].blurY = 1.0f;
-        passes[1].blurX = 1.0f;
-        passes[2].blurX = 1.0f;
+        passes[0].BlurY = 1.0f;
+        passes[1].BlurX = 1.0f;
+        passes[2].BlurX = 1.0f;
         shaders[0] = kOneWayBlurShader;
         shaders[1] = kOneWayBlurShader;
         if (shaders[2] == kBlurShader)
@@ -300,7 +291,7 @@ extern "C" void sub_14118a100(Renderer* self /* src: GUESS (high) */, Texture* s
         const Uniforms* const uniforms = g_GRendererD3D1x_PixelShaderUniforms[shader];  // src: GUESS (high)
         if (uniforms->colorAdd >= 0) {
             if (pass == lastPass) {
-                const float* transform = params->colorTransform;  // src: GUESS (high)
+                const float* transform = params->cxform.M_[0];  // src: GUESS (high)
                 const float alpha = transform[6];  // src: GUESS (high)
                 float* multiply = &constants[uniforms->colorMultiply];  // src: GUESS (high)
                 multiply[0] = alpha * transform[0];
@@ -320,8 +311,8 @@ extern "C" void sub_14118a100(Renderer* self /* src: GUESS (high) */, Texture* s
             }
         }
 
-        const float blurX = passes[kind].blurX;  // src: GUESS (high)
-        const float blurY = passes[kind].blurY;  // src: GUESS (high)
+        const float blurX = passes[kind].BlurX;  // src: GUESS (high)
+        const float blurY = passes[kind].BlurY;  // src: GUESS (high)
         const float radiusX = (float)(unsigned)(blurX - 1.0f) * 0.5f;  // src: GUESS (high)
         const float radiusY = (float)(unsigned)(blurY - 1.0f) * 0.5f;  // src: GUESS (high)
         float* blur = &constants[uniforms->blur];  // src: GUESS (high)
@@ -344,15 +335,15 @@ extern "C" void sub_14118a100(Renderer* self /* src: GUESS (high) */, Texture* s
         constants[uniforms->texelSize] = texelWidth;
         constants[uniforms->texelSize + 1] = texelHeight;
         if (uniforms->offset >= 0) {
-            constants[uniforms->offset] = -params->offsetX;
-            constants[uniforms->offset + 1] = -params->offsetY;
+            constants[uniforms->offset] = -params->Offset.x;
+            constants[uniforms->offset + 1] = -params->Offset.y;
             constants[uniforms->sourceScale] = (float)current->width / (float)original->width;
             constants[uniforms->sourceScale + 1] = (float)current->height / (float)original->height;
         }
         if (uniforms->color >= 0) {
-            SetColor(constants, uniforms->color, params->color);
+            SetColor(constants, uniforms->color, params->Color);
             if (uniforms->color2 >= 0)
-                SetColor(constants, uniforms->color2, params->color2);
+                SetColor(constants, uniforms->color2, params->Color2);
         }
         UpdateConstants(self->context, self->pixelConstants, constants);
         UpdateConstants(self->context, self->vertexConstants, self->vertexConstantData);

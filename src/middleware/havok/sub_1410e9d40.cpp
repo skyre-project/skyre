@@ -5,6 +5,7 @@
 #include "havok_mesh_builder.h"
 #include "havok_tjunctions.h"
 #include "types/hkpCompressedMeshShape.h"
+#include "types/hkpCompressedMeshShapeBuilder.h"
 #include "types/hkpCompressedMeshShape__Chunk.h"
 
 using Chunk = hkpCompressedMeshShape__Chunk;
@@ -12,12 +13,7 @@ using IntArray = clib::hkArrayOf<int>;
 using Mapping = clib::hkArrayOf<havok::TriangleMapping>;
 
 namespace {
-struct Builder {  // hkpCompressedMeshShapeBuilder  src: HAVOK_SDK
-    float error;  // 00
-    unsigned char _pad_4[0xF4];
-    hkpCompressedMeshShape* mesh;  // F8
-};
-static_assert(offsetof(Builder, mesh) == 0xF8, "mesh builder layout");
+using Builder = hkpCompressedMeshShapeBuilder;
 struct IndexedMesh {  // hkgpIndexedMesh  src: SHAPE
     unsigned char unk00[0x80];
 };

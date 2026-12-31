@@ -168,27 +168,27 @@ extern "C" NamedObjectRecord* sub_1415be800(Struct_1415be800_namePtr* namePtr /*
             Struct_1415bf9b0* rec = (Struct_1415bf9b0*)MemoryManager_Allocate_size_align_aligned(&MemoryManager_Instance_cbuffer, 0xF8, 0, false);  // src: GUESS (medium)
             if (rec) {
                 BSStrGuard tmp(namePtr->buffer ? (char*)namePtr->buffer : str_Empty_19);
-                rec->unk10 = 0;
-                rec->unk18 = 0xF;
-                ((char*)rec)[0] = 0;
-                rec->unk30 = 0;
-                rec->unk38 = 0xF;
-                *(char*)&rec->unk20 = 0;
-                rec->unk50 = 0;
-                rec->unk58 = 0xF;
-                *(char*)&rec->unk40 = 0;
-                BSStr* ns = (BSStr*)&rec->contentName;
+                rec->title.size = 0;
+                rec->title.capacity = 0xF;
+                rec->title.inlineChars[0] = 0;
+                rec->description.size = 0;
+                rec->description.capacity = 0xF;
+                rec->description.inlineChars[0] = 0;
+                rec->authorName.size = 0;
+                rec->authorName.capacity = 0xF;
+                rec->authorName.inlineChars[0] = 0;
+                BSStr* ns = (BSStr*)&rec->name;
                 ns->p = nullptr;
                 ns->len = 0;
                 BSString_Set_0d710(ns, tmp.b.p ? tmp.b.p : str_Empty_19, 0);
-                BSPlatform_ContentVersion_ctor(&rec->contentVersion[0], 0, nullptr, nullptr);
-                BSTArrayHeapAllocator_ctor(&rec->arrayB0);
-                BSTArrayBase_ctor(&rec->arrayB0.size);
-                *(void**)&rec->unkC8 = nullptr;
-                *(void**)&rec->unkD0 = nullptr;
-                rec->unkD8 = nullptr;
-                BSTArrayHeapAllocator_ctor(&rec->arrayE0);
-                BSTArrayBase_ctor(&rec->arrayE0.size);
+                BSPlatform_ContentVersion_ctor(&rec->versionNumber, 0, nullptr, nullptr);
+                BSTArrayHeapAllocator_ctor(&rec->images);
+                BSTArrayBase_ctor(&rec->images.size);
+                rec->categories.first = nullptr;
+                rec->categories.last = nullptr;
+                rec->categories.endOfBlock = nullptr;
+                BSTArrayHeapAllocator_ctor(&rec->items);
+                BSTArrayBase_ctor(&rec->items.size);
                 rec->Construct();
             } else {
                 rec = nullptr;

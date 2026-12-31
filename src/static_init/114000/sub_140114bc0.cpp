@@ -24,7 +24,7 @@ extern "C" msvc::TreeNode** sub_140114bc0(void* /*map*/, msvc::TreeNode** next, 
     msvc::TreeNode* following = msvc::NextNode(where);
     Node* removed = std_Tree_Extract_14d70(&g_pNode_3, where);
     removed->value.Tidy();
-    operator_delete_sized(removed);
+    operator_delete_sized(removed, sizeof(Node));
     *next = following;
     return next;
 }

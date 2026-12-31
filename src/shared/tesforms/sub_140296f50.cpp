@@ -70,7 +70,7 @@ struct Held {
 }
 
 extern "C" bool TESContainer_ContainerCanHoldType(char formType);  // 1401e0bf0: whether references can have such a base
-extern "C" char* GetFormTypeSlot(void* self, int formType);  // 1402967b0: the set for the type, if it has one
+extern "C" char* BGSLoadedReferenceCollection_GetMapForFormType(void* self, int formType);  // 1402967b0: the set for the type, if it has one
 extern "C" bool BSPointerHandleManagerInterface_GetSmartPointer(void* handle, void* reference);  // 14017ebe0: looks a handle up
 extern "C" bool TESObjectREFR_GetQuestObject(void* reference);  // 1402e5a50
 extern "C" void* TESObjectREFR_GetInventoryChanges(VisitedReference* reference);  // 14022b2c0: its InventoryChanges
@@ -93,7 +93,7 @@ extern "C" int sub_140296f50(ReferenceLists* self, unsigned formType, const Base
     if (!TESContainer_ContainerCanHoldType(formType))
         return 0;
     int count = 0;
-    const ReferenceSet* ofType = (const ReferenceSet*)GetFormTypeSlot(self, formType);
+    const ReferenceSet* ofType = (const ReferenceSet*)BGSLoadedReferenceCollection_GetMapForFormType(self, formType);
     const ReferenceSet& set = ofType ? *ofType : self->all;
     const Entry* end = (const Entry*)set.table.entries + (set.table.entries ? set.table.capacity : 0);
     for (const Entry* entry = SkipFree((const Entry*)set.table.entries, end); entry != end;) {

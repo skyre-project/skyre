@@ -25,7 +25,7 @@ struct MemberGuard {
 };
 }
 
-extern "C" void sub_14134a320(Struct_14134a320_self* self) {
+extern "C" void sub_14134a320(Struct_14134a320_self* self) noexcept {
     void (*fn)(void*);
     *(void**)self = bnet_HttpRequest_void_t_vftable;
     fn = *(void (**)(void*))self->callbackDeleter;

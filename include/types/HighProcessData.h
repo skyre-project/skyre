@@ -29,6 +29,7 @@ struct TESTopicInfo;
 
 struct Actor;  // classhdr: method type
 struct BSFaceGenAnimationData;  // classhdr: method type
+struct IAIWorldLocation;
 struct HighProcessData {
     // virtual functions in retail slot order (implicit vtable pointer at 00)
 
@@ -41,8 +42,7 @@ struct HighProcessData {
     float healthRegenDelay;                   // 1C
     float staminaRegenDelay;                  // 20
     float magickaRegenDelay;                  // 24
-    float sandboxLocation;                    // 28  // src: GUESS (confidence: medium) (8-byte pointer returned by GetSandboxLocation)
-    uint32_t unk02C;                          // 2C  std::uint32_t
+    IAIWorldLocation* sandboxLocation;        // 28  src: FO4_PDB (HighProcessData::pSandBoxLocation)
     clib::BSTArray<uint32_t> lastSpokenToArray; // 30  BSTArray<ActorHandle>
     uint64_t lastSpokenToLock;                // 48  std::uint64_t  // src: GUESS (confidence: high) (spin lock held around every change of lastSpokenToArray)
     clib::BGSAnimationSequencer animSequencer; // 50  BGSAnimationSequencer
@@ -242,7 +242,6 @@ static_assert(offsetof(HighProcessData, healthRegenDelay) == 0x1C, "HighProcessD
 static_assert(offsetof(HighProcessData, staminaRegenDelay) == 0x20, "HighProcessData layout");
 static_assert(offsetof(HighProcessData, magickaRegenDelay) == 0x24, "HighProcessData layout");
 static_assert(offsetof(HighProcessData, sandboxLocation) == 0x28, "HighProcessData layout");
-static_assert(offsetof(HighProcessData, unk02C) == 0x2C, "HighProcessData layout");
 static_assert(offsetof(HighProcessData, lastSpokenToArray) == 0x30, "HighProcessData layout");
 static_assert(offsetof(HighProcessData, lastSpokenToLock) == 0x48, "HighProcessData layout");
 static_assert(offsetof(HighProcessData, animSequencer) == 0x50, "HighProcessData layout");

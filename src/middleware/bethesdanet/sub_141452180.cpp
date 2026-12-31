@@ -22,10 +22,10 @@ struct Struct_141452180_item {
 static_assert(offsetof(Struct_141452180_item, entries) == 0x1598 && sizeof(Struct_141452180_item) == 0x1938, "Struct_141452180_item layout");
 }  // namespace
 
-extern "C" void move_constructor_52cc0(Struct_141452180_part* self, Struct_141452180_part* other);  // 141452cc0: move constructors
-extern "C" void FixedString_ctor_52650(Struct_141452180_entry* self, Struct_141452180_entry* other);  // 141452650
-extern "C" void bnet_FixedVector_0x70_Destroy_Inline(Entries* self);  // 141453bb0: destroys the items inside the vector
-extern "C" void std_Destroy_range_0x70_50310(Struct_141452180_entry* first, Struct_141452180_entry* last, Entries* allocator);  // 141450310: std::_Destroy_range
+extern "C" void move_constructor_52cc0(Struct_141452180_part* self, Struct_141452180_part* other) throw(...);  // 141452cc0: move constructors
+extern "C" void FixedString_ctor_52650(Struct_141452180_entry* self, Struct_141452180_entry* other) throw(...);  // 141452650
+extern "C" void bnet_FixedVector_0x70_Destroy_Inline(Entries* self) throw(...);  // 141453bb0: destroys the items inside the vector
+extern "C" void std_Destroy_range_0x70_50310(Struct_141452180_entry* first, Struct_141452180_entry* last, Entries* allocator) throw(...);  // 141450310: std::_Destroy_range
 
 namespace {
 // clear(): destroys the items; size is set by the caller
@@ -48,7 +48,7 @@ __forceinline void Tidy(Entries* entries) {
 }  // namespace
 
 extern "C" Struct_141452180_item* sub_141452180(Struct_141452180_item* first /* src: GUESS (high) */, Struct_141452180_item* last /* src: GUESS (high) */,
-                                                Struct_141452180_item* to /* src: GUESS (high) */, void* allocator /* src: GUESS (high) */) {
+                                                Struct_141452180_item* to /* src: GUESS (high) */, void* allocator /* src: GUESS (high) */) noexcept {
     for (; first != last; ++first, ++to) {
         move_constructor_52cc0(&to->unk0000, &first->unk0000);
         bnet::MoveConstruct(&to->entries, &first->entries, DestroyItems, FixedString_ctor_52650, Tidy);

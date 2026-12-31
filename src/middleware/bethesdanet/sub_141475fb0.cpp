@@ -23,7 +23,7 @@ extern "C" char DAT_141b18de8[];
 extern "C" char DAT_141ae8920[];
 extern "C" char DAT_141afd3e0[];
 
-extern "C" void* sub_141475fb0(Struct_141475fb0_self* self) {
+extern "C" void* sub_141475fb0(Struct_141475fb0_self* self) noexcept {
     typedef void (*fn_t)(void*);
     self->vtbl = DAT_141b18d90;
     self->observable = DAT_141b18de8;

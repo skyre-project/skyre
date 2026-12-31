@@ -39,7 +39,7 @@ extern "C" void std_shared_ptr_dtor_84e80(void** self);  // 141284e80
 extern "C" void bnet_Subscription_Detach(char* self);  // 14130a840
 extern "C" void bnet_Buffer_dtor_21e30(char* self);  // 141421e30
 
-extern "C" void* sub_141421ed0(Struct_141421ed0_p* p) {
+extern "C" void* sub_141421ed0(Struct_141421ed0_p* p) noexcept {
     try {
         *(void**)p = DAT_141b133f8;
         p->observable = DAT_141b13430;

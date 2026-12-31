@@ -93,7 +93,7 @@ extern "C" char* sub_140d95550(GFxEditTextCharacter* self) {
     Struct_140d95550_v15* constStringNode = (Struct_140d95550_v15*)GASStringManager_CreateConstStringNode(environment->globalContext->unk4F8, "onChanged", 9, 0);
     ++constStringNode->refCount;
     GASAsBroadcaster_BroadcastMessage((char*)environment, (char*)&self->unk98, (unsigned long long**)&constStringNode, count, firstArgBottomIndex);
-    if ((constStringNode->refCount)-- == 1)
+    if (--constStringNode->refCount == 0)
         GASStringNode_ReleaseNode((Obj*)constStringNode);
     char* result;
     do {

@@ -91,7 +91,7 @@ __forceinline void RegisterProp(char* a1, long long* a2, const char* name, size_
     ++*(uint32_t*)&((Struct_RegisterProp_RegisterProp*)s)->unk10;
     (*(SetMemberRawFn*)(((Struct_RegisterProp_a0*)a1)->unk20 + 0x50))((char*)&((Struct_RegisterProp_a0*)a1)->unk20, a2, &strObj, valBuf, &flags);
     unsigned long long* s2 = strObj;
-    if ((*(uint32_t*)&((Struct_RegisterProp_RegisterProp*)s2)->unk10)-- == 1)
+    if (--*(uint32_t*)&((Struct_RegisterProp_RegisterProp*)s2)->unk10 == 0)
         GASStringNode_ReleaseNode((Obj*)s2);
     GASValue_dtor(valBuf);
 }

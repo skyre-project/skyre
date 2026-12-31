@@ -28,22 +28,19 @@ extern "C" void JsonWriter_EndArray(JsonWriter* self);  // 141300d40: ends it
 extern "C" void JsonWriter_BeginMember(JsonWriter* self);  // 1413006c0: a comma, if needed
 extern "C" void JsonWriter_WriteKey(JsonWriter* self, const char* name);  // 1413005b0: the name of a value
 extern "C" void FixedString_Append_8b8d0(JsonWriter* self, const char* text);  // 14128b8d0: Append
-extern "C" ValueText* JsonText_FromString(ValueText* self, const char* text);  // 141300150: a text in quotes
-extern "C" ValueText* JsonText_FromUInt64(ValueText* self, unsigned long long value);  // 1413003d0: formats the value
+static_assert(sizeof(ValueText) == 0x730, "ValueText");
+extern "C" ValueText JsonText_FromString(const char* text);  // 141300150: a text in quotes
+extern "C" ValueText JsonText_FromUInt64(unsigned long long value);  // 1413003d0: formats the value
 
 static __forceinline void WriteText(JsonWriter* json, const char* name, const char* text) {
     JsonWriter_BeginMember(json);
     JsonWriter_WriteKey(json, name);
-    ValueText value;
-    FixedString_Append_8b8d0(json, JsonText_FromString(&value, text)->Get());
-    bnet::FreeText(&value);
+    FixedString_Append_8b8d0(json, JsonText_FromString(text).Get());
 }
 static __forceinline void WriteNumber(JsonWriter* json, const char* name, unsigned long long number) {
     JsonWriter_BeginMember(json);
     JsonWriter_WriteKey(json, name);
-    ValueText value;
-    FixedString_Append_8b8d0(json, JsonText_FromUInt64(&value, number)->Get());
-    bnet::FreeText(&value);
+    FixedString_Append_8b8d0(json, JsonText_FromUInt64(number).Get());
 }
 
 extern "C" void sub_141362c90(Request* self, const MediumList* media) {

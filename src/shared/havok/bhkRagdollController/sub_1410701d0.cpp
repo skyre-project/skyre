@@ -1,6 +1,7 @@
 // name: bhkRagdollController::UpdateFootIk  // src: GUESS (confidence: medium) (calls hkaFootPlacementIkSolver::doFootPlacement for each leg)
 // Puts a character's feet onto the ground under them, and moves the body up or down so that both can reach it.
 #include "havok_pose_access.h"
+#include "types/bhkRagdollController.h"
 #include "types/hkaRagdollInstance.h"
 #include "global_names.h"  // global names
 
@@ -39,6 +40,9 @@ struct FootPlacementOutput {  // hkaFootPlacementIkSolver::Output  src: HAVOK_SD
     bool hitSomething;                  // 14
 };
 
+using Controller = bhkRagdollController;
+using Leg = bhkRagdollController::Leg;
+
 struct ConstraintData {  // hkpConstraintData  src: SHAPE
     virtual void slot000();
     virtual void slot001();
@@ -65,42 +69,6 @@ struct Constraint {  // hkpConstraintInstance  src: SHAPE
     ConstraintData* data;  // 18
 };
 
-struct Leg {  // src: SHAPE
-    FootPlacementSolver* solver;        // 00
-    float verticalError;                // 08
-    unsigned char _pad_C[0x84];
-    clib::hkQsTransformf lastFoot;      // 90
-    short ragdollBone;                  // C0
-    unsigned char _pad_C2[0xE];
-};
-static_assert(sizeof(Leg) == 0xD0, "leg layout");
-
-struct Controller {  // bhkRagdollController  src: SHAPE
-    unsigned char _pad_0[0x50];
-    hkaRagdollInstance* ragdoll;  // 050
-    unsigned char _pad_58[0x20];
-    Pose* pose;  // 078
-    unsigned char _pad_80[0x24C];
-    int endingFrames;                   // 2CC
-    Leg* legs;                          // 2D0
-    int legCount;                       // 2D8
-    unsigned _pad_2DC;
-    short currentRay;                   // 2E0
-    short currentLeg;                   // 2E2
-    float bodyHeight;                   // 2E4  how far the body is moved up
-    float raycastDistanceDown;          // 2E8
-    unsigned char _pad_2EC[0x90];
-    bool isBlended;                     // 37C  with the foot of the frame before
-    bool hasFootEnds;                   // 37D
-    bool isFirstFrame;                  // 37E  there is no frame before
-    bool isOnLowerFoot;                 // 37F  the body goes down until the lower foot stands
-    unsigned char _pad_380[2];
-    bool isEnding;                      // 382
-    bool isOn;                          // 383
-    bool isReset;                       // 384
-};
-static_assert(offsetof(Controller, endingFrames) == 0x2CC && offsetof(Controller, isBlended) == 0x37C && offsetof(Controller, isReset) == 0x384,
-              "foot controller prefix layout");
 
 // Settings.
 extern "C" const float DAT_1420d1d10;  // the solver's gain for on and off
@@ -125,7 +93,7 @@ extern "C" void hkQuaternion_setAxisAngle(__m128* rotation, const __m128* axis, 
 namespace {
 // The body's height goes into the model's root and into the place of the model in the world.
 __forceinline void MoveBody(Controller* self, clib::hkQsTransformf* worldFromModel) {
-    Pose* pose = self->pose;
+    Pose* pose = self->animationPose;
     QsValue root = Load(*BoneModelSpace(pose, 0));
     const float height = hksimd::Z(root.translation);
     const float full = self->bodyHeight + height;
@@ -154,8 +122,8 @@ __forceinline void KeepOnHinge(Controller* self, const Leg& leg, __m128* rotatio
            kMalleable = 13 };  // hkpConstraintData::ConstraintType  src: HAVOK_SDK
     if (leg.ragdollBone == -1)
         return;
-    const int index = self->ragdoll->boneToRigidBodyMap.items[leg.ragdollBone] - 1;
-    const Constraint* constraint = index < 0 ? nullptr : (const Constraint*)self->ragdoll->constraints.items[index];
+    const int index = self->ragdollInstance->boneToRigidBodyMap.items[leg.ragdollBone] - 1;
+    const Constraint* constraint = index < 0 ? nullptr : (const Constraint*)self->ragdollInstance->constraints.items[index];
     ConstraintData* data = constraint->data;
     if (data->GetType() == kMalleable)
         data = hkpMalleableConstraintData_getWrappedConstraintData(data);
@@ -189,35 +157,35 @@ __forceinline QsValue Blend(const QsValue& a, const QsValue& b) {
 }
 
 __forceinline void PlaceFoot(Controller* self, int index, FootPlacementInput* input) {
-    Leg& leg = self->legs[index];
-    const __m128 footEnd = hksimd::Vec(leg.solver->footEndLS);
-    leg.solver->raycastDistanceDown = self->raycastDistanceDown;
+    Leg& leg = self->footIkLegs.items[index];
+    const __m128 footEnd = hksimd::Vec(((FootPlacementSolver*)leg.solver)->footEndLS);
+    ((FootPlacementSolver*)leg.solver)->raycastDistanceDown = self->raycastDistanceDown;
     if (!self->hasFootEnds)
-        hksimd::Vec(leg.solver->footEndLS) = _mm_setzero_ps();
-    const int bone = leg.solver->ankleIndex;
-    QsValue foot = GetBoneLocalSpace<true>(self->pose, bone);
-    Store(input->originalAnkleTransformMS, Load(*BoneModelSpace(self->pose, leg.solver->ankleIndex)));
+        hksimd::Vec(((FootPlacementSolver*)leg.solver)->footEndLS) = _mm_setzero_ps();
+    const int bone = ((FootPlacementSolver*)leg.solver)->ankleIndex;
+    QsValue foot = GetBoneLocalSpace<true>(self->animationPose, bone);
+    Store(input->originalAnkleTransformMS, Load(*BoneModelSpace(self->animationPose, ((FootPlacementSolver*)leg.solver)->ankleIndex)));
     self->currentLeg = index;
     self->currentRay = 0;
 
     const float begin = GetElapsedSeconds();
     FootPlacementOutput output;
-    hkaFootPlacementIkSolver_doFootPlacement(leg.solver, input, &output, self->pose);
+    hkaFootPlacementIkSolver_doFootPlacement((FootPlacementSolver*)leg.solver, input, &output, self->animationPose);
     const float end = GetElapsedSeconds();
     leg.verticalError = output.verticalError;
     g_Main_OnIdle_float_2 += (end - begin) * 1000.0f;
 
     // Without blending retail puts the foot back to where it was; only what the solver did to the leg above it stays.
-    QsValue placed = GetBoneLocalSpace(self->pose, bone);
-    if (self->isBlended) {
-        if (self->isFirstFrame)
+    QsValue placed = GetBoneLocalSpace(self->animationPose, bone);
+    if (self->isFootBlended) {
+        if (self->isFirstFootFrame)
             Store(leg.lastFoot, placed);
         KeepOnHinge(self, leg, &placed.rotation);
         foot = Blend(placed, Load(leg.lastFoot));
         Store(leg.lastFoot, foot);
     }
-    SetBoneLocalSpace(self->pose, bone, foot);
-    hksimd::Vec(leg.solver->footEndLS) = footEnd;
+    SetBoneLocalSpace(self->animationPose, bone, foot);
+    hksimd::Vec(((FootPlacementSolver*)leg.solver)->footEndLS) = footEnd;
 }
 }
 
@@ -225,35 +193,35 @@ extern "C" void sub_1410701d0(Controller* self, const clib::hkQsTransformf* worl
     FootPlacementInput input;
     hkaFootPlacementIkSolver_Input_ctor(&input);
     Store(input.worldFromModel, Load(*worldFromModel));
-    input.onOffGain = self->isReset ? 1.0f : fOnOffGain_FootIK;
+    input.onOffGain = self->isFootIkReset ? 1.0f : fOnOffGain_FootIK;
     input.groundAscendingGain = fGroundAscendingGain_FootIK;
     input.groundDescendingGain = fGroundDescendingGain_FootIK;
     input.footRaisedGain = fFootRaisedGain_FootIK;
     input.footPlantedGain = fFootPlantedGain_FootIK;
-    input.footPlacementOn = !self->isReset && !self->isEnding;
+    input.footPlacementOn = !self->isFootIkReset && !self->isFootIkEnding;
     input.raycastInterface = self;
     MoveBody(self, &input.worldFromModel);
-    for (int i = 0; i < self->legCount; ++i) PlaceFoot(self, i, &input);
-    self->isFirstFrame = false;
+    for (int i = 0; i < self->footIkLegs.size; ++i) PlaceFoot(self, i, &input);
+    self->isFirstFootFrame = false;
 
     const float lowerPart = self->isOnLowerFoot ? 1.0f : fPelvisUpDownBias_FootIK;
-    const float first = self->legs[0].verticalError, second = self->legs[1].verticalError;
+    const float first = self->footIkLegs.items[0].verticalError, second = self->footIkLegs.items[1].verticalError;
     float height = self->bodyHeight;
-    if (!self->isEnding) {
+    if (!self->isFootIkEnding) {
         const float higher = first > second ? first : second, lower = first < second ? first : second;
         height += (higher * (1.0f - lowerPart) + lower * lowerPart) * fPelvisOffsetDamping_FootIK;
     }
     height = height > -0.5f ? height : -0.5f;
     height = height < 0.5f ? height : 0.5f;
     self->bodyHeight = height;
-    if (self->isEnding) {
+    if (self->isFootIkEnding) {
         self->bodyHeight = height * 0.8f;
-        if (iNumFramesFootEaseOut_FootIK == ++self->endingFrames) {
-            self->endingFrames = 0;
-            self->isEnding = false;
-            self->isOn = false;
-            self->isFirstFrame = true;
+        if (iNumFramesFootEaseOut_FootIK == ++self->footEndingFrames) {
+            self->footEndingFrames = 0;
+            self->isFootIkEnding = false;
+            self->isFootIkOn = false;
+            self->isFirstFootFrame = true;
         }
     }
-    self->isReset = false;
+    self->isFootIkReset = false;
 }

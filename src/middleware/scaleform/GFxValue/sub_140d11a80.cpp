@@ -32,7 +32,7 @@ extern "C" char* sub_140d11a80(Struct_140d11a80_a1* self /* src: GUESS (medium) 
     Struct_140d105d0* unk00 = object->name;
     ++unk00->refCount;
     Struct_140d11a80_v5* oldName = (Struct_140d11a80_v5*)self->name;
-    if ((oldName->refCount)-- == 1)
+    if (--oldName->refCount == 0)
         GASStringNode_ReleaseNode((Obj*)oldName);
     self->name = unk00;
     GASValue_assign((unsigned char*)&self->memberValue, (unsigned char*)&object->memberValue);

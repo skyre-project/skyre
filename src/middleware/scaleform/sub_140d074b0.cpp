@@ -1,5 +1,6 @@
 // name: GFxResourceWeakLib::`scalar deleting destructor'  // src: SCALEFORM_SDK (slot 0 of GFxResourceWeakLib's vtable 141a27a18 in the GFx 3.3.94 library)
 // locals: src: GUESS (confidence: medium) (named from their use)
+#include "gfx_delete.h"
 #include "types/GFxResourceWeakLib.h"
 #include "types/GMemoryHeap.h"
 #include <intrin.h>
@@ -99,7 +100,6 @@ extern "C" GMemoryHeap* DAT_143275ae0;
 
 extern "C" void GRefCountImplCore_dtor_f3100(void** a);  // 140cf3100
 extern "C" void GLock_dtor(LPCRITICAL_SECTION cs);  // 140d6eb90: DeleteCriticalSection thunk (jmp [iat])
-extern "C" void crt_global_delete(void*, unsigned int size);  // 141177a80
 
 namespace {
 union alignas(16) SlotPair {
@@ -111,7 +111,7 @@ union alignas(16) SlotPair {
 };
 }
 
-extern "C" void* sub_140d074b0(GFxResourceWeakLib* weakLib /* src: GUESS (medium) */, int flags) {
+extern "C" void* sub_140d074b0(GFxResourceWeakLib* weakLib /* src: GUESS (medium) */, unsigned flags) {
     Struct_140d074b0_self_2* self = (Struct_140d074b0_self_2*)weakLib;
     *(void**)self = GFxResourceWeakLib_vftable;
     EnterCriticalSection((LPCRITICAL_SECTION)((Struct_140d074b0_self_3*)self)->lock);
@@ -174,12 +174,6 @@ extern "C" void* sub_140d074b0(GFxResourceWeakLib* weakLib /* src: GUESS (medium
     GLock_dtor((LPCRITICAL_SECTION)((Struct_140d074b0_self_3*)self)->lock);
     GRefCountImplCore_dtor_f3100((void**)self);
 
-    if (flags & 1) {
-        if (flags & 4) {
-            crt_global_delete(weakLib, 0x50);
-        } else {
-            GMemory_pGlobalHeap->vtbl->Free(GMemory_pGlobalHeap, self);
-        }
-    }
+    gfx::FinishDelete(weakLib, flags, 0x50);
     return weakLib;
 }

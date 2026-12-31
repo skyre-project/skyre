@@ -3,15 +3,13 @@
 #include "types/bhkRagdollController.h"
 extern "C" void bhkRagdollController_SetRagdollEnabled(void*, bool);  // 14106d290
 
-// Byte offsets 0x376-0x378 are not in the bhkRagdollController header yet, so the object stays char*.
 extern "C" void sub_141074920(bhkRagdollController* self /* src: GUESS (medium) */, char flag /* src: GUESS (medium) */) {
-    if (((char*)self)[0x376] && flag) {
-        ((char*)self)[0x377] = 1;
-    } else if (((char*)self)[0x378]) {
-        // +0x378 set: deactivate the ragdoll before clearing the active byte.
+    if (self->unk376 && flag) {
+        self->unk377 = true;
+    } else if (self->isRagdollEnabled) {
         bhkRagdollController_SetRagdollEnabled(self, 0);
-        ((char*)self)[0x377] = 0;
+        self->unk377 = false;
     } else {
-        ((char*)self)[0x377] = 0;
+        self->unk377 = false;
     }
 }

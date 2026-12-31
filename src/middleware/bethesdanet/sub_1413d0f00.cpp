@@ -4,9 +4,9 @@
 
 using String = bnet::FixedString<36>;
 
-extern "C" void FixedString_Append_7d9d0(String* self, const char* text, size_t length);  // 14137d9d0: Append
+extern "C" void FixedString_Append_7d9d0(String* self, const char* text, size_t length) throw(...);  // 14137d9d0: Append
 
-extern "C" String* sub_1413d0f00(String* self, String* other) {
+extern "C" String* sub_1413d0f00(String* self, String* other) noexcept {
     bnet::MoveAssign(self, other, FixedString_Append_7d9d0);
     return self;
 }

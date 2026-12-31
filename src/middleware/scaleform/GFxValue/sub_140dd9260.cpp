@@ -157,7 +157,7 @@ extern "C" bool sub_140dd9260(GFxButtonCharacter* self, Struct_140dd9260_a2* obj
     }
 
     Obj* stringRef = (Obj*)keyString;
-    if ((keyString->refCount)-- == 1)
+    if (--keyString->refCount == 0)
         GASStringNode_ReleaseNode(stringRef);
 
     return true;

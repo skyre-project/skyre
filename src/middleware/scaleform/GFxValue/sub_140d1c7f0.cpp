@@ -72,7 +72,7 @@ extern "C" char sub_140d1c7f0(Struct_140d1c7f0_self* self) {
     }
     self->localFrame = 0;
     Obj* o = (Obj*)self->nameNode;
-    if ((((Struct_140d1c7f0_o*)o)->refCount)-- == 1)
+    if (--((Struct_140d1c7f0_o*)o)->refCount == 0)
         GASStringNode_ReleaseNode(o);
     return rawFlags;
 }

@@ -45,12 +45,11 @@ struct Rec {
 };
 }
 
-// sub_1405bf000  name: ScriptEventSourceHolder::SendRefPairEvent  // src: GUESS (confidence: low) (builds a record of two addref'd refs plus short and byte, then passes it to SendEvent on this+0xb0)
-void ScriptEventSourceHolder::SendRefPairEvent(void* refA__p, void* refB__p, short shortVal /* src: GUESS (low) */, char byteVal /* src: GUESS (low) */) {
+// sub_1405bf000  name: ScriptEventSourceHolder::SendActiveEffectApplyRemoveEvent  // src: GUESS (confidence: high) (sends the record through the source of TESActiveEffectApplyRemoveEvent; builds a record of two addref'd refs plus short and byte, then passes it to SendEvent on this+0xb0)
+void ScriptEventSourceHolder::SendActiveEffectApplyRemoveEvent(void* refA__p, void* refB__p, short shortVal /* src: GUESS (low) */, char byteVal /* src: GUESS (low) */) {
     SKD_FN(1405bf000);
-    ScriptEventSourceHolder* self = this;
     Struct_1405bf000_refA* refA /* src: GUESS (medium) */ = (Struct_1405bf000_refA*)refA__p;
     Struct_1405bf000_refA* refB /* src: GUESS (medium) */ = (Struct_1405bf000_refA*)refB__p;
     Rec rec = {SP28((char*)refA->reference), SP28((char*)refB->reference), shortVal, byteVal};  // src: GUESS (medium)
-    BSTEventSource_Event_SendEvent_bedc0(&self->__vftable_BSTEventSource__B0, &rec);
+    BSTEventSource_Event_SendEvent_bedc0(&static_cast<BSTEventSourceT<TESActiveEffectApplyRemoveEvent>&>(*this), &rec);
 }

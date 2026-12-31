@@ -50,7 +50,7 @@ extern "C" void sub_140d18b00(GASFnCall* object /* src: GUESS (low) */) {
         unk08->quietNaN = quietNaN;
         unk08->T = 3;
         Struct_140d18b00_v10* textRef = textValue;
-        if ((textRef->refCount)-- == 1)
+        if (--textRef->refCount == 0)
             GASStringNode_ReleaseNode((Obj*)textRef);
     }
 }

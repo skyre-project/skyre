@@ -7,7 +7,7 @@ struct Answer {
     bnet::Vector<char> unk10;           // 10
 };
 
-extern "C" void sub_141372b50(Answer* answer) {
+extern "C" void sub_141372b50(Answer* answer) noexcept {
     if (!answer)
         return;
     answer->unk10.FreeBlock();

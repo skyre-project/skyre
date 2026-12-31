@@ -180,17 +180,11 @@ __forceinline void Listen(User* user) {
     callback.callable.deleter = DestroyObject_abee0;
     callback.params.operationId = ~0ull;
     callback.params.error = 0;
-    bnet::SetEmpty(&callback.params.message);
     callback.params.userData = nullptr;
     callback.hasAnswer = false;
     callback.vtbl = bnet_Callback_void_t_Message_vftable;
     void* operation = ListenOperation_ctor(memory, user->session, unk180, &topic, &callback);
-    if (callback.params.message.first) {
-        bnet::Free(callback.params.message.first);
-        callback.params.message.first = nullptr;
-        callback.params.message.last = nullptr;
-        callback.params.message.end = nullptr;
-    }
+    callback.params.message.heap.FreeBlock();
     if (callback.callable.deleter)
         callback.callable.deleter(callback.callable.object);
     alignas(16) bnet::OwnedPointer task;
@@ -206,7 +200,6 @@ __forceinline void SendTelemetryEvent(User* user) {
     callback.callable.object = functor;
     callback.callable.deleter = bnet_std_detail_FunctionImpl_DestroyInBuffer_abe90;
     callback.params.operationId = ~0ull;
-    bnet::SetEmpty(&callback.params.answer.text);
     callback.params.error = 0;
     bnet::ClearResponse(&callback.params.response);
     callback.params.userData = nullptr;

@@ -1,7 +1,10 @@
 // name: move constructor  // src: GUESS (confidence: high) (moves every member in turn; the other object is left with empty texts and lists and without optional values)
 // The move constructor of a large answer of the server with texts and three lists.
+#include "bnet_catalog.h"
 #include "bnet_b_fixed_string_move.h"
 #include "bnet_b_member_move.h"
+
+using bnet::Catalog::LocalizedText;
 
 struct Head {
     char unk000[0x720];  // 000
@@ -17,14 +20,9 @@ static_assert(sizeof(NumberedText) == 0x60, "NumberedText size");
 struct Entry {
     char unk000[0x298];  // 000
 };
-struct NamedText {
-    Name name;                          // 000
-    LongText text;                      // 048
-};
-static_assert(sizeof(NamedText) == 0x1F8, "NamedText size");
 using NumberedTexts = bnet::SmallVector<NumberedText, 1>;
 using Entries = bnet::SmallVector<Entry, 1>;
-using NamedTexts = bnet::SmallVector<NamedText, 3>;
+using NamedTexts = bnet::SmallVector<LocalizedText, 3>;
 struct Answer {
     Head unk0000;                       // 0000
     void* unk0720[2];                   // 0720
@@ -72,13 +70,13 @@ extern "C" void bnet_FixedVector_bnet_Catalog_PriceInfo_Destroy_Inline_53e60(Ent
 extern "C" void std_Destroy_range_50490(Entry* first, Entry* last);  // 141450490
 extern "C" void std_vector_dtor_563f0(bnet::Vector<Entry>* self);  // 1414563f0
 extern "C" void bnet_FixedVector_clear_566a0(NamedTexts* self);  // 1414566a0: clear
-extern "C" void std_vector_dtor_56370(bnet::Vector<NamedText>* self);  // 141456370: the destructor of std::vector
+extern "C" void std_vector_dtor_56370(bnet::Vector<LocalizedText>* self);  // 141456370: the destructor of std::vector
 
 static __forceinline void MoveNumberedText(NumberedText* self, NumberedText* other) {
     self->number = other->number;
     FixedString_FixedString_Move_525a0(&self->text, &other->text);
 }
-static __forceinline void MoveNamedText(NamedText* self, NamedText* other) {
+static __forceinline void MoveNamedText(LocalizedText* self, LocalizedText* other) {
     FixedString_FixedString_Move_0c6e0(&self->name, &other->name);
     FixedString_FixedString_Move_524f0(&self->text, &other->text);
 }

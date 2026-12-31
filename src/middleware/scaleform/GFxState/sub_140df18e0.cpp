@@ -77,7 +77,7 @@ extern "C" GMemoryHeap* DAT_143275ae0;
 
 // locals: src: GUESS (confidence: high) (named from their use)
 extern "C" unsigned int sub_140df18e0(GFxMeshCache* self, GFxShapeBase* ownerShape /* src: GUESS (medium) */, char* meshSet /* src: GUESS (medium) */) {
-    Struct_140df18e0_v3* unk28 = (Struct_140df18e0_v3*)(void*)ownerShape->cachedMeshSets;
+    Struct_140df18e0_v3* unk28 = (Struct_140df18e0_v3*)(void*)ownerShape->pMeshSetBag;
     if (!unk28) {
         unk28 = (Struct_140df18e0_v3*)self->freeBags;
         if (unk28) {
@@ -105,8 +105,8 @@ extern "C" unsigned int sub_140df18e0(GFxMeshCache* self, GFxShapeBase* ownerSha
         unk28->meshHead = (char*)&unk28->meshList;
         unk28->meshTail = (char*)&unk28->meshList;
         unk28->ownerShape = (char*)ownerShape;
-        *(void**)&ownerShape->cachedMeshSets = unk28;
-        ownerShape->meshCache = self;
+        *(void**)&ownerShape->pMeshSetBag = unk28;
+        ownerShape->pMeshCache = self;
     }
     *(void**)&self->pSafetyBag = unk28;
     Struct_140df18e0_v10* unk50 = (Struct_140df18e0_v10*)self->freeMeshSets;

@@ -162,7 +162,7 @@ extern "C" uint64_t sub_140599ee0(Struct_140588f30* idVector /* src: GUESS (low)
                     MarketplaceContent* obj = FindMarketplaceContent((char*)&tmp);
                     if (obj && !obj->vf5()) {
                         uint8_t r;
-                        if (obj->unk68)
+                        if (obj->priceId)
                             r = (*(uint8_t(__fastcall**)(void*))(*(uintptr_t*)obj + 0x08))(obj);
                         else
                             r = (*(uint8_t(__fastcall**)(void*))(*(uintptr_t*)obj + 0x10))(obj);

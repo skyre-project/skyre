@@ -1,6 +1,6 @@
 // name: BSScaleform::GFxObjectArray::~GFxObjectArray  // src: GUESS (confidence: low) (releases owned pointer array and refcounted handle, then conditionally frees self on flag bit 1, a s)
 // sub_140e5a4a0: release owned pointer array + refcounted handle, then conditional free/vfunc on flags (a2&1, a2&4); returns this.
-#include <windows.h>
+#include "gfx_delete.h"
 #include <intrin.h>
 #include <stdint.h>
 #include <stddef.h>
@@ -21,11 +21,10 @@ static_assert(sizeof(Struct_140e5a4a0_self) == 0x40, "Struct_140e5a4a0_self layo
 }
 
 extern "C" void RefCountImpl_Release(void* p);  // 140cf3250
-extern "C" void crt_global_delete(void* block, int size);  // 141177a80
 extern "C" void GRefCountImplCore_dtor_f3100(void* a);  // 140cf3100
 extern "C" GMemoryHeap* DAT_143275ae0;
 
-extern "C" void** sub_140e5a4a0(Struct_140e5a4a0_self* self /* src: GUESS (high) */, char flags /* src: GUESS (medium) */) {
+extern "C" void** sub_140e5a4a0(Struct_140e5a4a0_self* self /* src: GUESS (high) */, unsigned flags /* src: GUESS (medium) */) {
     size_t count = (size_t)self->count;  // src: GUESS (medium) element count
     void** items = (void**)self->items;  // src: GUESS (medium) owned pointer array
     void** cur = items + (count - 1);  // src: GUESS (medium) walks array backwards
@@ -53,13 +52,6 @@ extern "C" void** sub_140e5a4a0(Struct_140e5a4a0_self* self /* src: GUESS (high)
         }
     }
     GRefCountImplCore_dtor_f3100(self);  // src: GUESS (low)
-    if (flags & 1) {
-        if (flags & 4) {
-            crt_global_delete(self, 0x48);
-        } else {
-            void* obj = GMemory_pGlobalHeap;  // src: GUESS (medium) allocator/heap singleton
-            ((GMemoryHeap*)obj)->vtbl->Free((GMemoryHeap*)obj, self);
-        }
-    }
-    return (void**)self;  // src: GUESS (low)
+    gfx::FinishDelete(self, flags, 0x48);
+    return (void**)self;
 }

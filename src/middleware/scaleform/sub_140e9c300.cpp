@@ -1,5 +1,6 @@
 // name: GFxGlyphRasterCache::recursiveBlurHorizontal  // src: GUESS (confidence: low) (recursive Gaussian blur along the rows of an 8-bit image)
 // sub_140e9c300: Horizontal Young-van Vliet recursive Gaussian blur pass
+#include "gfx_glyph_cache.h"
 #include "skd_ints.h"
 #include <math.h>
 #include <string.h>
@@ -9,33 +10,9 @@
 extern "C" void GArrayUnsafeBase_unsigned_char_Reserve(unsigned long long* self, unsigned long long capacity, unsigned long long extraTail);  // 140e9f630
 extern "C" void GArrayUnsafeBase_float_Reserve(void* self, unsigned long long capacity, unsigned long long extraTail);  // 140e9f6d0
 
-namespace {
-struct ImageData {
-    char pad0[0x1c];
-    unsigned int stride;
-    unsigned char* pixels;
-};
-
-struct BlurRegion {
-    ImageData* img;
-    unsigned int x;
-    unsigned int y;
-    int width;
-    int height;
-};
-
-struct FloatArray {
-    float* data;
-};
-
-struct ByteArray {
-    unsigned char* data;
-};
-}  // namespace
-
-extern "C" void sub_140e9c300(BlurRegion* pack /* src: GUESS (low) */, float blurRadius /* src: GUESS (medium) */, FloatArray* floatBuf /* src: GUESS (medium) */, ByteArray* byteBuf /* src: GUESS (medium) */) {
-    int height = pack->height;
-    int width = pack->width;
+extern "C" void sub_140e9c300(const GFxImageRegion* region /* src: GUESS (low) */, float blurRadius /* src: GUESS (medium) */, gfx::Array<float>* floatBuf /* src: GUESS (medium) */, gfx::Array<uint8_t>* byteBuf /* src: GUESS (medium) */) {
+    int height = region->h;
+    int width = region->w;
 
     float s = (0.62f > blurRadius) ? 0.62f : blurRadius;
     int pad = (int)ceilf(s) + 3;
@@ -74,15 +51,15 @@ extern "C" void sub_140e9c300(BlurRegion* pack /* src: GUESS (low) */, float blu
         float w3 = 0.0f;
 
         for (long long i = 0; i < pad; ++i) {
-            floatBuf->data[i] = 0.0f;
+            floatBuf->items[i] = 0.0f;
         }
 
         for (int x = 0; x < width; ++x) {
-            unsigned char px = pack->img->pixels[(unsigned int)(x + pack->x) + (unsigned long long)(unsigned int)(pack->img->stride * (y + pack->y))];
+            unsigned char px = region->image->pData[(unsigned int)(x + region->x) + (unsigned long long)(unsigned int)(region->image->Pitch * (y + region->y))];
             float val = (float)px * B + w1 * b1 + w2 * b2 + w3 * b3;
             w3 = w2;
             w2 = w1;
-            floatBuf->data[pad + x] = val;
+            floatBuf->items[pad + x] = val;
             w1 = val;
         }
 
@@ -90,7 +67,7 @@ extern "C" void sub_140e9c300(BlurRegion* pack /* src: GUESS (low) */, float blu
             float val = w2 * b2 + w1 * b1 + w3 * b3;
             w3 = w2;
             w2 = w1;
-            floatBuf->data[width + pad + i] = val;
+            floatBuf->items[width + pad + i] = val;
             w1 = val;
         }
 
@@ -99,16 +76,16 @@ extern "C" void sub_140e9c300(BlurRegion* pack /* src: GUESS (low) */, float blu
         w1 = 0.0f;
 
         for (long long i = width - 1 + 2LL * pad; i >= pad; --i) {
-            float val = B * floatBuf->data[i] + w1 * b1 + w2 * b2 + w3 * b3;
+            float val = B * floatBuf->items[i] + w1 * b1 + w2 * b2 + w3 * b3;
             w3 = w2;
             w2 = w1;
             w1 = val;
-            byteBuf->data[i] = (unsigned char)(int)(val + 0.5f);
+            byteBuf->items[i] = (unsigned char)(int)(val + 0.5f);
         }
 
         memcpy(
-            &pack->img->pixels[(unsigned int)pack->x + (unsigned long long)(unsigned int)(pack->img->stride * (y + pack->y))],
-            &byteBuf->data[pad],
+            &region->image->pData[(unsigned int)region->x + (unsigned long long)(unsigned int)(region->image->Pitch * (y + region->y))],
+            &byteBuf->items[pad],
             (unsigned int)width);
     }
 }

@@ -15,7 +15,7 @@ extern "C" void bnet_CriticalSection_Unlock();  // 1412ed4a0
 extern "C" long long sub_14146c010(void* self);
 
 // locals: src: GUESS (confidence: medium) (named from their use)
-extern "C" long long sub_141462140(void* self) {
+extern "C" long long sub_141462140(void* self) noexcept {
     Struct_141462140_a1* state = (Struct_141462140_a1*)self;
     void* out[2];
     bnet_SharedState_Lock_67070(self, out);

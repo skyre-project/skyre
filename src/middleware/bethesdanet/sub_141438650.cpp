@@ -11,7 +11,7 @@ extern "C" void FixedString_WarnUnless_5a220(String* self, bool condition, const
 extern "C" int crt_memcpy_s_3b740(void* to, size_t room, const void* from, size_t size);  // 14143b740: memcpy_s
 
 extern "C" bool sub_141438650(const JsonReadContext* context, const char* name, String* out, bool optional, bool nullable) {
-    bnet::JsonText json = {};
+    bnet::JsonText json;
     const int lookup = bnet_JsonNode_ReadStringView(context->json, name, &json);
     if (lookup != bnet::kJsonFound)
         return bnet::FailLookup(context, name, lookup, optional, nullable);

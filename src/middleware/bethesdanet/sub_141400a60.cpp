@@ -1,25 +1,11 @@
+#include "bnet_mods.h"
 #include "global_names.h"
+
+using bnet::Mods::MediaInfo;
+
 // name: bnet::Mods::ConvertMediaItem  // src: GUESS (confidence: high) (ConvertMediaItem: zero out-slot, validate a1+0x30, parse media fields into a2 via chained callees)
 // locals: src: GUESS (confidence: medium) (named from their use)
 // ConvertMediaItem: zero out-slot, validate a1+0x30, parse media fields into a2 via chained callees.
-
-namespace {
-// Struct_141400a60_a2: a record only this function uses, as far as it is known; src: SHAPE (class not known)
-struct Struct_141400a60_a2 {
-    unsigned char _pad_0[0x48];
-    unsigned long long classification;           // 48  src: GUESS (medium)
-    unsigned long long mediaStatus;           // 50  src: GUESS (medium)
-    unsigned char storageBucket[0x60];          // 58  src: SHAPE (embedded object: address only); name src: GUESS (medium)
-    unsigned char storageKey[0x420];         // B8  src: SHAPE (embedded object: address only); name src: GUESS (medium)
-    unsigned char fileName[0x88];         // 4D8  src: SHAPE (embedded object: address only); name src: GUESS (medium)
-    unsigned char fileType[0x30];         // 560  src: SHAPE (embedded object: address only); name src: GUESS (medium)
-    unsigned char width[0x4];          // 590  src: SHAPE (embedded object: address only); name src: GUESS (medium)
-    unsigned char height[0x4];          // 594  src: SHAPE (embedded object: address only); name src: GUESS (medium)
-    unsigned char sortOrder[0x8];          // 598  src: SHAPE (embedded object: address only); name src: GUESS (medium)
-    unsigned char isDraftDeleted[0x8];          // 5A0  src: SHAPE (embedded object: address only); name src: GUESS (medium)
-};
-static_assert(sizeof(Struct_141400a60_a2) == 0x5A8, "Struct_141400a60_a2 layout");
-}
 
 namespace {
 // Struct_141400a60_a1: a record only this function uses, as far as it is known; src: SHAPE (class not known)
@@ -30,8 +16,8 @@ struct Struct_141400a60_a1 {
 static_assert(sizeof(Struct_141400a60_a1) == 0x38, "Struct_141400a60_a1 layout");
 }
 extern "C" unsigned long long bnet_Json_ReadString_Required(unsigned long long* context, unsigned long long memberName, unsigned long long out, char optional, char nullable);  // 1413ee540
-extern "C" char ReadJsonEnum_eccb0(unsigned long long* context, unsigned long long name, unsigned long long convert, unsigned long long*, char optional);  // 1413eccb0
-extern "C" char ReadJsonEnum_eceb0(unsigned long long* context, unsigned long long name, unsigned long long convert, unsigned long long*, char optional);  // 1413eceb0
+extern "C" char ReadJsonEnum_eccb0(unsigned long long* context, unsigned long long name, unsigned long long convert, long long*, char optional);  // 1413eccb0
+extern "C" char ReadJsonEnum_eceb0(unsigned long long* context, unsigned long long name, unsigned long long convert, long long*, char optional);  // 1413eceb0
 extern "C" char ReadJsonString_ee900(unsigned long long* context, unsigned long long name, unsigned long long out, char optional, char nullable);  // 1413ee900
 extern "C" char ReadJsonString_eecc0(unsigned long long* context, unsigned long long name, unsigned long long out, char optional, char nullable);  // 1413eecc0
 extern "C" char ReadJsonString_ef1e0(unsigned long long* context, unsigned long long name, unsigned long long out, char optional, char nullable);  // 1413ef1e0
@@ -44,7 +30,7 @@ extern "C" __int64 MediaStatusFromText(__int64 result, const char* name);  // 14
 extern "C" char DAT_141b0fae0[];
 
 // locals: src: GUESS (confidence: medium) (named from their use)
-extern "C" char sub_141400a60(Struct_141400a60_a1* self /* src: GUESS (medium) */, Struct_141400a60_a2* object /* src: GUESS (low) */, unsigned long long* out /* src: GUESS (medium) */, unsigned long long* request /* src: GUESS (medium) */) {
+extern "C" char sub_141400a60(Struct_141400a60_a1* self /* src: GUESS (medium) */, MediaInfo* object /* src: GUESS (low) */, unsigned long long* out /* src: GUESS (medium) */, unsigned long long* request /* src: GUESS (medium) */) {
     unsigned long long mediaContext[4], sizeContext[4], urlContext[4], typeContext[4], idContext[4];
     char r = 0;
     *out = 0;
@@ -89,7 +75,7 @@ extern "C" char sub_141400a60(Struct_141400a60_a1* self /* src: GUESS (medium) *
     if (!r) return r;
     r = ReadJsonInt(urlContext, (unsigned long long)"height", (unsigned long long)&object->height, 0, 0);
     if (!r) return r;
-    r = bnet_Json_ReadNumberMember(typeContext, (unsigned long long)"order", (unsigned long long)&object->sortOrder, 0, 0);
+    r = bnet_Json_ReadNumberMember(typeContext, (unsigned long long)"order", (unsigned long long)&object->order, 0, 0);
     if (!r) return r;
     r = ReadJsonBool(idContext, (unsigned long long)"draft_deleted", (unsigned long long)&object->isDraftDeleted, 0, 0);
     return r;

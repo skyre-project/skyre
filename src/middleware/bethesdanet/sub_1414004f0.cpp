@@ -7,6 +7,7 @@ extern "C" bool bnet_Json_ReadArray_ea450(const JsonReadContext* context, const 
 extern "C" void bnet_Mods_ConvertCategoryCount(const void* json, void* category, long long* error, const void* request);  // 1413fdcb0: converts one entry
 
 extern "C" void sub_1414004f0(const void* json, void* categories, long long* error, const void* request) {
-    JsonReadContext context = BeginJson("ConvertListCategoriesResponse", json, error, request);
+    const JsonReadContext context = {"ConvertListCategoriesResponse", json, error, request};
+    *error = 0;
     bnet_Json_ReadArray_ea450(&context, "categories", bnet_Mods_ConvertCategoryCount, categories, false, false);
 }

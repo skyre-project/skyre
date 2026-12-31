@@ -31,8 +31,9 @@ static_assert(offsetof(EntitlementOptions, category) == 0x1D8 && offsetof(Entitl
 static_assert(offsetof(EntitlementOptions, pageNumber) == 0x2D8 && offsetof(EntitlementOptions, pageSize) == 0x2E0, "EntitlementOptions layout");
 }
 
-extern "C" bnet::FixedString<0x20>* FixedString_FixedString_Format_9deb0(bnet::FixedString<0x20>* self, const char* format, ...);  // 14139deb0: these two make a text
-extern "C" bnet::FixedString<0x20>* FixedString_FixedString_Format_7eb20(bnet::FixedString<0x20>* self, const char* format, ...);  // 14137eb20
+static_assert(sizeof(bnet::FixedString<0x20>) == 0x40, "bnet::FixedString<0x20>");
+extern "C" bnet::FixedString<0x20> FixedString_FixedString_Format_9deb0(const char* format, ...);  // 14139deb0: these two make a text
+extern "C" bnet::FixedString<0x20> FixedString_FixedString_Format_7eb20(const char* format, ...);  // 14137eb20
 extern "C" void bnet_Url_AppendParameter(bnet::Url* self, const char* name, const char* value);  // 1413e5fe0: adds a parameter
 extern "C" const char* GetPlatformName_3c120(int platform);  // 14143c120: its name
 
@@ -44,14 +45,12 @@ __forceinline void Add(bnet::Url* url, const char* name, const Optional<bool>& v
 __forceinline void Add(bnet::Url* url, const char* name, const Optional<long long>& number) {
     if (!number.hasValue)
         return;
-    bnet::LocalFixedString<0x20> text;
-    bnet_Url_AppendParameter(url, name, FixedString_FixedString_Format_9deb0(&text, "%lli", number.value)->Get());
+    bnet_Url_AppendParameter(url, name, FixedString_FixedString_Format_9deb0("%lli", number.value).Get());
 }
 __forceinline void Add(bnet::Url* url, const char* name, const Optional<int>& number) {
     if (!number.hasValue)
         return;
-    bnet::LocalFixedString<0x20> text;
-    bnet_Url_AppendParameter(url, name, FixedString_FixedString_Format_7eb20(&text, "%d", number.value)->Get());
+    bnet_Url_AppendParameter(url, name, FixedString_FixedString_Format_7eb20("%d", number.value).Get());
 }
 template <size_t kRoom>
 __forceinline void Add(bnet::Url* url, const char* name, const Optional<bnet::InlineString<kRoom>>& text) {

@@ -8,7 +8,7 @@ using FixedVector = bnet::SmallVector<Item, 1>;  // how many items fit into it d
 extern "C" void bnet_FixedVector_0x70_Destroy_Inline(FixedVector* self);  // 141453bb0: destroys the items inside the vector
 extern "C" void std_Destroy_range_0x70_50310(Item* first, Item* last, FixedVector* self);  // 141450310: destroys the items of a range
 
-extern "C" void sub_1414532d0(FixedVector* self) {
+extern "C" void sub_1414532d0(FixedVector* self) noexcept {
     if (self->IsInline()) {
         bnet_FixedVector_0x70_Destroy_Inline(self);
     } else {

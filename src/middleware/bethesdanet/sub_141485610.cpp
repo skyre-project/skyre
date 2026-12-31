@@ -4,16 +4,18 @@
 #include "bnet_b_operation.h"
 #include "bnet_callable.h"
 
-extern "C" bnet::FixedString<512>* FixedString_FixedString_Move_60320(bnet::FixedString<512>* self, const bnet::FixedString<512>* other);  // 141460320: copy constructor
-extern "C" void bnet_SSPIChannelHandler_ReportError(void* operation, long long error, const char* message);  // 1414868d0: the request failed
+extern "C" void bnet_SSPIChannelHandler_ReportError(void* operation, long long error, const char* message) throw(...);  // 1414868d0: the request failed
 
-extern "C" void sub_141485610(const bnet::PointerCallable* self, const bnet::MessageResult* result) {
+// The lambda takes the result by value.
+static __forceinline void Report(bnet::Operation* operation, bnet::MessageResult result) {
     constexpr size_t kHasResultOffset = 0x1250;
-    bnet::MessageParameter parameter(result, FixedString_FixedString_Move_60320);
-    bnet::Operation* operation = (bnet::Operation*)self->target;
-    if (parameter.error != 0)
-        bnet_SSPIChannelHandler_ReportError(operation, parameter.error, parameter.message.Get());
+    if (result.error != 0)
+        bnet_SSPIChannelHandler_ReportError(operation, result.error, result.message.Get());
     else
         bnet::Finish(operation);
     _InterlockedExchange8((volatile char*)operation + kHasResultOffset, 1);
+}
+
+extern "C" void sub_141485610(const bnet::PointerCallable* self, const bnet::MessageResult* result) throw(...) {
+    Report((bnet::Operation*)self->target, bnet::MessageResult(*result, FixedString_FixedString_Move_60320));
 }

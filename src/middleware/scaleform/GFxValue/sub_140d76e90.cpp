@@ -53,7 +53,7 @@ extern "C" Struct_140d41ae0* sub_140d76e90(Struct_140d41ae0* self, char flags) {
         GASStringNode_ReleaseNode((Obj*)unk28);
     Struct_140cf31f0* unk20 = (Struct_140cf31f0*)self->targetCharacterProxy;
     if (unk20) {
-        if ((unk20->unk00)-- == 1) {
+        if (--unk20->unk00 == 0) {
             void* mm = GMemory_pGlobalHeap;
             ((GMemoryHeap*)mm)->vtbl->Free((GMemoryHeap*)mm, unk20);
         }

@@ -2,7 +2,7 @@
 // sub_14058c8b0: keyed lookup of an object from a1's fields; on miss, allocates a 0x48-byte record, copies a name and registers it.
 #include "types/MarketplaceContent.h"
 #include "types/MemoryManager.h"
-#include "types/Struct_140588720.h"
+#include "types/BSPlatform__BSUserContentCollection.h"
 #include "types/MarketplaceContentCollection.h"
 #include "skd_ints.h"
 
@@ -41,8 +41,8 @@ extern "C" void BSPlatform_ContentId_dtor(void* self);  // 14125ad10
 extern "C" void* crt_Tree_Insert_nohint(void* g, void* out, bool flags, void* str, void* obj);  // 14058e5b0
 
 // locals: src: GUESS (confidence: low) (named from their use)
-extern "C" long long sub_14058c8b0(Struct_140588720* item /* src: GUESS (low) */) {
-    Struct_140588720* const self_ = item;
+extern "C" long long sub_14058c8b0(BSPlatform__BSUserContentCollection* item /* src: GUESS (low) */) {
+    BSPlatform__BSUserContentCollection* const self_ = item;
     struct alignas(8) v13_frame {  // frame_fix: retail frame object outSlot (outSlot), class 20
         char v13;  // 00
         unsigned char _pad_1[0xF];
@@ -64,8 +64,8 @@ extern "C" long long sub_14058c8b0(Struct_140588720* item /* src: GUESS (low) */
     static_assert(sizeof(keyRec) == 0x28, "retail size");
     int& keyA = keyRec.v14;  // src: GUESS (low) (first int of key, from item+0xB0)
     int& keyB = keyRec.v15;  // src: GUESS (low) (second int of key, from item+0xB4)
-    keyA = self_->contentKind;
-    keyB = self_->hasInnerFolder;
+    keyA = self_->id.kind;
+    keyB = self_->id.hasInnerFolder;
     auto& v16_s = keyRec.s16;
     v16_s.a = 0;
     v16_s.b = 0;
@@ -73,7 +73,7 @@ extern "C" long long sub_14058c8b0(Struct_140588720* item /* src: GUESS (low) */
     int& keyLength = v16_s.b;
     char* insertText = str_Empty_19;
     char* firstText = str_Empty_19;
-    if (self_->contentName) firstText = (char*)self_->contentName;
+    if (self_->id.name.data) firstText = self_->id.name.data;
     BSString_Set_0d710(&keyBuffer, firstText, 0);
     // splitlocal_fix: retail stack record rsp+0x60..0x6c {Src +0x0, srcTail +0x8} as ONE object (were separate locals)
     unsigned char(&slf_Src)[0x10] = keyRec.src;
@@ -86,7 +86,7 @@ extern "C" long long sub_14058c8b0(Struct_140588720* item /* src: GUESS (low) */
     Src = nullptr;
     srcTail = 0;
     char* secondText = str_Empty_19;
-    if (self_->contentPath) secondText = (char*)self_->contentPath;
+    if (self_->id.path.data) secondText = self_->id.path.data;
     BSString_Set_0d710(&Src, secondText, 0);
     MarketplaceContent* found = FindMarketplaceContent(&keyRec);  // src: GUESS (medium) (cache hit object or null)
     BSPlatform_ContentId_dtor(&keyRec);
@@ -100,17 +100,17 @@ extern "C" long long sub_14058c8b0(Struct_140588720* item /* src: GUESS (low) */
             found = memBlock->Construct((long long)item);
         else
             found = nullptr;
-        keyA = self_->contentKind;
-        keyB = self_->hasInnerFolder;
+        keyA = self_->id.kind;
+        keyB = self_->id.hasInnerFolder;
         keyBuffer = 0;
         keyLength = 0;
         char* firstTextCopy = str_Empty_19;
-        if (self_->contentName) firstTextCopy = (char*)self_->contentName;
+        if (self_->id.name.data) firstTextCopy = self_->id.name.data;
         BSString_Set_0d710(&keyBuffer, firstTextCopy, 0);
         Src = nullptr;
         srcTail = 0;
         char* secondTextCopy = str_Empty_19;
-        if (self_->contentPath) secondTextCopy = (char*)self_->contentPath;
+        if (self_->id.path.data) secondTextCopy = self_->id.path.data;
         BSString_Set_0d710(&Src, secondTextCopy, 0);
         if (Src) insertText = (char*)Src;
         Struct_14058c8b0_allocRaw* allocRaw = (Struct_14058c8b0_allocRaw*)MemoryManager_AllocAligned_0ec50(0x48);  // src: GUESS (medium) (0x48-byte record allocation)

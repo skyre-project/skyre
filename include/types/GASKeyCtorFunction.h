@@ -1,33 +1,30 @@
-// GASKeyCtorFunction -- Scaleform class: a Scaleform library class (src: SCALEFORM_SDK), vtable 141a359e0: 2 of 4 slots are functions the Scaleform code matches (matched by code and call graph) to GASKeyCtorFunction's vftable slots (??_7GASKeyCtorFunction@@6B@), 2 of them GASKeyCtorFunction's own methods, 0 conflicts;
-// fields as its 4-slot vtable's functions and constructors access `this` (unk<offset>), sizeof is the known prefix.
-// First generated from CommonLib-based layout data; hand-maintained since
+// GASKeyCtorFunction -- ActionScript's Key object: the function object of the class, which hears about the keys of all keyboards and
+// remembers the last one of each. Vtables 141a358b0, 141a35938 (its GASObjectInterface) and 141a359e0 (its key listener).
 #pragma once
 #include <stddef.h>
-#include <stdint.h>
-#include "types/_nested.h"
-#include "types/_hk.h"
 
-struct GASKeyCtorFunction;
-
-struct GASKeyCtorFunction_vtbl {
-    /* 000 */ void* __vecDelDtor;  // src: SCALEFORM_SDK
-    /* 001 */ void* OnKeyDown;  // src: SCALEFORM_SDK
-    /* 002 */ void* OnKeyUp;  // src: SCALEFORM_SDK
-    /* 003 */ void* Update;  // src: SCALEFORM_SDK
-};
-static_assert(sizeof(GASKeyCtorFunction_vtbl) == 0x20, "GASKeyCtorFunction vtable");
+struct GFxMovieRoot;
 
 struct GASKeyCtorFunction {
-    union {
-    void* __vftable;                          // 00
-    const GASKeyCtorFunction_vtbl* vtbl;
-    };
-    unsigned char _pad_8[0x18];
-    unsigned char unk20[0x118];               // 20
-    void* pMovieRoot;                         // 138  // src: SCALEFORM_SDK +0x138 (old: unk138)
-};
+    struct LastKey {
+        int code;                 // 0  src: GUESS (high) (Key.getCode returns it)
+        unsigned char asciiCode;  // 4  src: GUESS (high) (Key.getAscii returns it)
+        int wideCharCode;         // 8  src: GUESS (medium) (the third value of a key event)
 
-static_assert(sizeof(GASKeyCtorFunction) == 0x140, "GASKeyCtorFunction layout");
-static_assert(offsetof(GASKeyCtorFunction, __vftable) == 0x00, "GASKeyCtorFunction layout");
-static_assert(offsetof(GASKeyCtorFunction, unk20) == 0x20, "GASKeyCtorFunction layout");
-static_assert(offsetof(GASKeyCtorFunction, pMovieRoot) == 0x138, "GASKeyCtorFunction layout");
+        __forceinline LastKey() : code(0), asciiCode(0), wideCharCode(0) {}
+    };
+    static constexpr int kNumKeyboards = 16;
+    static constexpr size_t kListenerOffset = 0x70;  // of listenerVtbl
+
+    const void* vtbl;                 // 000
+    char unk08[0x18];                 // 008
+    const void* interfaceVtbl;        // 020  GASObjectInterface
+    char unk28[0x48];                 // 028
+    const void* listenerVtbl;         // 070  src: GUESS (high) (GFxKeyboardState::IListener)
+    LastKey lastKeys[kNumKeyboards];  // 078  src: GUESS (high) (one for every keyboard)
+    GFxMovieRoot* movieRoot;          // 138  src: SCALEFORM_SDK
+};
+static_assert(sizeof(GASKeyCtorFunction::LastKey) == 0xC && sizeof(GASKeyCtorFunction) == 0x140 &&
+                  offsetof(GASKeyCtorFunction, interfaceVtbl) == 0x20 && offsetof(GASKeyCtorFunction, listenerVtbl) == 0x70 &&
+                  offsetof(GASKeyCtorFunction, lastKeys) == 0x78 && offsetof(GASKeyCtorFunction, movieRoot) == 0x138,
+              "GASKeyCtorFunction layout");

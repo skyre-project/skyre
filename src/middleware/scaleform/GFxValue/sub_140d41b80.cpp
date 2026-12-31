@@ -153,7 +153,7 @@ extern "C" char sub_140d41b80(GFxMovieRoot* self, long long* alias /* src: GUESS
         // holder v10 (was: v10 + 0x38*idx -> re-registering a name wrote past the holder and kept the old callback)
         foundEntry = (Struct_140d41b80_v19*)((Struct_140d41b80_v12_el*)aliasTable)[unk00].unk00;
         unk18 = (Struct_140d41b80_v20*)foundEntry->aliasName;
-        if ((unk18->refCount)-- == 1) GASStringNode_ReleaseNode((Obj*)unk18);
+        if (--unk18->refCount == 0) GASStringNode_ReleaseNode((Obj*)unk18);
         foundEntry->aliasName = (long long)obj;
         GFxMovieRoot_InvokeAliasInfo_assign((long long*)&foundEntry->aliasInfo, invokeAliasInfo);
     } else {

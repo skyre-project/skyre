@@ -34,7 +34,7 @@ struct Struct_1415c9d80_page {
 };
 static_assert(sizeof(Struct_1415c9d80_page) == 0x98, "Struct_1415c9d80_page layout");
 
-__forceinline int Price(const MarketplaceItem* item) { return item->unkE8 ? item->unkD0 : item->unkC8; }
+__forceinline int Price(const MarketplaceItem* item) { return item->unkE8 ? item->bundlePrice : item->unkC8; }
 
 __forceinline void CheckPrice(Struct_1415c9d80_page* page, const MarketplaceItem* item) {
     if (page->shownPrice == Price(item)) {

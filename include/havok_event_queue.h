@@ -8,24 +8,18 @@
 #include "types/hkbContext.h"
 #include "types/hkbCharacter.h"
 #include "types/hkbBehaviorGraph.h"
+#include "types/hkbSymbolIdMap.h"
 
 struct hkbEventQueue;
 extern "C" void hkbEventQueue_Reserve(hkbEventQueue* queue, int capacity);  // 140acb130: makes the ring larger
 extern "C" void* hkbBehaviorGraph_getNodeClone_ce660(const hkbBehaviorGraph* graph, const void* node);  // 140ace660: the node as the event's sender
 
-struct hkbSymbolIdMapFields {  // hkbSymbolIdMap
-    unsigned char header[0x10];                         // 00
-    clib::hkArrayOf<int> internalToExternalMap;         // 10
-    clib::hkMapOf externalToInternalMap;                // 20
-};
-static_assert(sizeof(hkbSymbolIdMapFields) == 0x30, "hkbSymbolIdMap layout");
-
 namespace havok {
 constexpr int kNoEvent = -1;
 
-__forceinline int ToExternal(const hkbSymbolIdMapFields& map, int id) { return id >= 0 ? map.internalToExternalMap.items[id] : id; }
+__forceinline int ToExternal(const hkbSymbolIdMap& map, int id) { return id >= 0 ? map.internalToExternalMap.items[id] : id; }
 // The map has the numbers plus one as keys.
-__forceinline int ToInternal(const hkbSymbolIdMapFields& map, int id) { return id >= 0 ? Lookup(&map.externalToInternalMap, id + 1, -1) : id; }
+__forceinline int ToInternal(const hkbSymbolIdMap& map, int id) { return id >= 0 ? Lookup(&map.externalToInternalMap, id + 1, -1) : id; }
 }  // namespace havok
 
 struct hkbEventQueue {
@@ -34,7 +28,7 @@ struct hkbEventQueue {
     int head;                     // 0C
     int tail;                     // 10
     int count;                    // 14
-    hkbSymbolIdMapFields* idMap;  // 18
+    hkbSymbolIdMap* idMap;  // 18
     bool toExternal;              // 20  which way the numbers are turned
 
     __forceinline int TranslateId(int id) const {

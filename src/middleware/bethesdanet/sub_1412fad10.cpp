@@ -9,9 +9,9 @@ struct Entry {
     char unk60[0x50];                   // 60
 };
 static_assert(sizeof(Entry) == 0xB0, "Entry layout");
-extern "C" void operator_delete_sized(void* block, size_t bytes);  // 1415a743c: operator delete
+extern "C" void operator_delete_sized(void* block, size_t bytes) throw(...);  // 1415a743c: operator delete
 
-extern "C" Entry* sub_1412fad10(Entry* self, unsigned flags) {
+extern "C" Entry* sub_1412fad10(Entry* self, unsigned flags) noexcept {
     self->unk48.FreeBlock();
     self->unk00.FreeBlock();
     if (flags & 1)

@@ -3,15 +3,13 @@
 // that had to wait (adding and removing constraints) and frees the memory of the jobs. Returns the status of the queue.
 #include "havok_object.h"
 #include "havok_timer_lists.h"
+#include "types/hkpMtThreadStructure.h"
 #include "types/hkpSimulationIsland.h"
 
 struct hkJobQueue;
 struct hkpWorld;
 
 namespace {
-struct MtThreadStructure {  // hkpMtThreadStructure
-    hkpWorld* world;  // 00
-};
 struct SectorResult {  // the results of the collisions of one sector
     clib::hkpConstraintInfo info;       // 00
     unsigned int commandsOffset;        // 10  from here
@@ -42,7 +40,7 @@ extern "C" void hkPhysicsCommandMachineProcess(hkpWorld* world, const void* comm
 extern "C" void hkpAgentSectorHeader_deallocate(AgentSectorHeader* self);  // 141107950: deallocate
 extern "C" int hkJobQueue_finishJobAndGetNextJob(hkJobQueue* self, const PostCollideJob* oldJob, PostCollideJob* newJob, int waitPolicy);  // 140bf9980: finishJobAndGetNextJob
 
-extern "C" int sub_14110c490(MtThreadStructure* threads, hkJobQueue* queue, PostCollideJob* job) {
+extern "C" int sub_14110c490(hkpMtThreadStructure* threads, hkJobQueue* queue, PostCollideJob* job) {
     constexpr int kAllJobsFinished = 2;  // hkJobQueue::JobStatus
     constexpr int kPrefetchDistance = 4;
     constexpr int kEntryBytes = 0x10;

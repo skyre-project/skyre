@@ -26,7 +26,7 @@ __forceinline MarketplaceItem* FindItem(const BSStringRaw& id) {
 }
 
 __forceinline MarketplaceItem* FindOrAddItem(const MarketplaceContent* content) {
-    const BSStringRaw& id = ((const MarketplaceItem*)content)->id;
+    const BSStringRaw& id = (const BSStringRaw&)((const MarketplaceItem*)content)->id;
     MarketplaceItem* item = FindMarketplaceItem(&id);  // src: GUESS (high)
     if (!item) {
         BSStringRaw copy;  // src: GUESS (high)
@@ -61,7 +61,7 @@ extern "C" void sub_1415d0a20(MarketplaceCategory* category /* src: GUESS (high)
         MarketplaceItem* item = FindItem(id);  // src: GUESS (high)
         if (!item)
             item = FindOrAddItem(&contents->first[i]);
-        if (item && !MarketplaceCategory_Contains(category, item) && (!item->unkE7 || item->unkDC)) {
+        if (item && !MarketplaceCategory_Contains(category, item) && (!item->isWorkInProgress || item->isAuthor)) {
             Append(category, item);
             added = true;
         }

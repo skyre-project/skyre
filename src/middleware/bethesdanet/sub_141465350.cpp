@@ -4,10 +4,10 @@
 #include "global_names.h"  // global names
 
 extern "C" char DAT_141b1d878[];  // the callable's vtable
-extern "C" void bnet_DeleteObject_5d000(void* callable);  // 14145d000: deletes the copy
-extern "C" void sub_14145cfa0(bnet::PointerCallable* temporary);  // deletes what is left of a temporary: nothing
+extern "C" void bnet_DeleteObject_5d000(void* callable) throw(...);  // 14145d000: deletes the copy
+extern "C" void sub_14145cfa0(bnet::PointerCallable* temporary) throw(...);  // deletes what is left of a temporary: nothing
 
-extern "C" bnet::OwnedPointer* sub_141465350(const bnet::PointerCallable* self, bnet::OwnedPointer* result) {
+extern "C" bnet::OwnedPointer* sub_141465350(const bnet::PointerCallable* self, bnet::OwnedPointer* result) noexcept {
     bnet::PointerCallable* copy = (bnet::PointerCallable*)g_bnet_ModDetails_dtor_pItem(sizeof(bnet::PointerCallable));
     copy->vtbl = bnet_std_Functional_IsFrameHeaderComplete_vftable;
     copy->target = self->target;

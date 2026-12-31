@@ -6,7 +6,10 @@
 // a3 = error-code out (u64), a4 = message buffer.
 #include <stddef.h>
 #include <stdint.h>
+#include "bnet_mods.h"
 #include "global_names.h"  // global names
+
+using bnet::Mods::Stats;
 
 namespace {
 // Struct_1414016b0_a2_3: the part of an object this function uses; src: SHAPE (a view, class not known)
@@ -25,16 +28,6 @@ struct Struct_1414016b0_a2_2 {
     unsigned long long platformStats;  // 2A0  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_1414016b0_a2_2) == 0x2A8, "Struct_1414016b0_a2_2 layout");
-}
-
-namespace {
-// Struct_1414016b0_a2: a record only this function uses, as far as it is known; src: SHAPE (class not known)
-struct Struct_1414016b0_a2 {
-    unsigned char _pad_0[0x2A0];
-    unsigned char unk2A0[0x38];         // 2A0  src: SHAPE (embedded object: address only)
-    unsigned char unk2D8[0x8];          // 2D8  src: SHAPE (embedded object: address only)
-};
-static_assert(sizeof(Struct_1414016b0_a2) == 0x2E0, "Struct_1414016b0_a2 layout");
 }
 
 namespace {
@@ -64,16 +57,10 @@ extern "C" void FixedString_Append_fb060(void* s, const char* p, unsigned long l
 extern "C" void* PlatformFromText(void* result, const char* name);  // 141400120
 extern "C" bool bnet_Mods_ConvertStatsData(void* json, char* stats, long long* out, void* request);  // 141401980
 extern "C" char* FixedText512_Format(char* buf, const char* fmt, ...);  // 1413a06d0
-extern "C" bool bnet_Logger_IsMuted(int a1, int level);  // 14128c360
-extern "C" bool bnet_Logger_IsStarted();  // 14128c380
-extern "C" unsigned int bnet_Logger_GetCategoryLevel(char* a);  // 14128c340
-extern "C" bool bnet_Logger_GoesToReport(int level, int a2);  // 14128c1a0
 extern "C" void bnet_Log_BDK_Internal(void* a, const char* fmt, ...);  // 1412d7c70
 extern "C" void bnet_ReportLog_bdk_internal(void* a, const char* fmt, ...);  // 1412d7cb0
 extern "C" char DAT_141b58020[];
 extern "C" int DAT_1420d5040;
-extern "C" long long DAT_143356368;
-extern "C" long long DAT_143356370;
 
 namespace {
 // bnet string: data, len, end, cap, local_buf[16]
@@ -148,7 +135,7 @@ extern "C" void sub_1414016b0(long long json /* src: GUESS (medium) */, Struct_1
             FixedText512_Format((char*)buf, "%s: \"%s\" not found in JSON", "ConvertStats", str_Empty_19);
             *error = 0x1000000010001LL;
             if (!bnet_Logger_IsMuted(g_bnet_LogCategory_BdkInternal, 1)) {
-                if (bnet_Logger_IsStarted() && (int)bnet_Logger_GetCategoryLevel((char*)(uintptr_t)(unsigned)g_bnet_LogCategory_BdkInternal) <= 1)
+                if (bnet_Logger_IsStarted() && bnet_Logger_GetCategoryLevel((unsigned)g_bnet_LogCategory_BdkInternal) <= 1)
                     bnet_Log_BDK_Internal((void*)1, "JSON response error in %s: \"%s\" not found", "ConvertStats", str_Empty_19);
                 if (bnet_Logger_GoesToReport(1, g_bnet_LogCategory_BdkInternal))
                     bnet_ReportLog_bdk_internal((void*)1, "JSON response error in %s: \"%s\" not found", "ConvertStats", str_Empty_19);

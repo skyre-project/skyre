@@ -2,6 +2,7 @@
 // name: pad::ReadInputReport  // src: GUESS (confidence: medium) (turns the report of a DualShock 4 into the numbers that games read)
 // Takes a report of a DualShock 4 apart: buttons, sticks, movement and the fingers on the touch pad.
 #include <stddef.h>
+#include "sce_pad_state.h"
 
 namespace {
 // Struct_DAT_14327f870_el: the fields this code uses; src: SHAPE (1 accesses, class not known)
@@ -62,33 +63,6 @@ struct InputReport {  // after the number of the report
 static_assert(offsetof(InputReport, time) == 0x09 && offsetof(InputReport, battery) == 0x1D && offsetof(InputReport, touches) == 0x21 &&
                   sizeof(InputReport::Touch) == 9,
               "layout");
-struct InputData {  // what the library keeps
-    unsigned char unk00[8];             // 00
-    unsigned char counter;              // 08
-    unsigned char battery;              // 09
-    unsigned char unk0A[2];             // 0A
-    unsigned buttons;                   // 0C  Button
-    unsigned char leftX;                // 10
-    unsigned char leftY;                // 11
-    unsigned char rightX;               // 12
-    unsigned char rightY;               // 13
-    unsigned char l2;                   // 14
-    unsigned char r2;                   // 15
-    unsigned short time;                // 16
-    unsigned char unk18;                // 18
-    unsigned char unk19;                // 19
-    unsigned short angularSpeed[3];     // 1A
-    unsigned short acceleration[3];     // 20
-    unsigned char unk26;                // 26
-    unsigned char touchId1;             // 27
-    unsigned char touchId2;             // 28
-    unsigned char unk29;                // 29
-    unsigned short touch1X;             // 2A
-    unsigned short touch1Y;             // 2C
-    unsigned short touch2X;             // 2E
-    unsigned short touch2Y;             // 30
-};
-static_assert(offsetof(InputData, buttons) == 0x0C && offsetof(InputData, angularSpeed) == 0x1A && offsetof(InputData, touch1X) == 0x2A, "layout");
 struct DeviceInfo {
     char unk00[0x24];                   // 00
     int version;                        // 24
@@ -139,7 +113,7 @@ static __forceinline unsigned ReadButtons(const InputReport* report, unsigned bu
     return buttons;
 }
 
-extern "C" void sub_140ea9830(const DeviceInfo* device, const unsigned char* bytes, void* /* unused */, unsigned char headerPairs, InputData* data) {
+extern "C" void sub_140ea9830(const DeviceInfo* device, const unsigned char* bytes, void* /* unused */, unsigned char headerPairs, pad::InputData* data) {
     auto* report = (const InputReport*)&ARRAY_ELEMENT(Struct_DAT_14327f870_el, bytes, headerPairs)->unk01[0];
     data->buttons = ReadButtons(report, data->buttons, device);
     data->leftX = report->leftX;
@@ -150,7 +124,7 @@ extern "C" void sub_140ea9830(const DeviceInfo* device, const unsigned char* byt
     data->r2 = report->r2;
     data->counter = report->counter >> 2;
     data->battery = report->battery & 0x7F;
-    data->time = libScePad_ReadUInt16(report->time);
+    data->deviceTime = libScePad_ReadUInt16(report->time);
     for (int i = 0; i < 3; ++i)
         data->angularSpeed[i] = libScePad_ReadUInt16(&report->angularSpeed[2 * i]);
     for (int i = 0; i < 3; ++i)
@@ -160,10 +134,10 @@ extern "C" void sub_140ea9830(const DeviceInfo* device, const unsigned char* byt
     const bool hasNewerTouch = report->numTouches == 2 || report->numTouches == 3;
     const InputReport::Touch& touch = report->touches[hasNewerTouch ? report->numTouches - 1 : 0];
     data->unk26 = 0;
-    data->touchId1 = touch.id1;
-    data->touchId2 = touch.id2;
-    data->touch1X = ExtractBits(&touch.position1[0], 0, 12, false);
-    data->touch1Y = ExtractBits(&touch.position1[1], 4, 12, false);
-    data->touch2X = ExtractBits(&touch.position2[0], 0, 12, false);
-    data->touch2Y = ExtractBits(&touch.position2[1], 4, 12, false);
+    data->touchIds[0] = touch.id1;
+    data->touchIds[1] = touch.id2;
+    data->touchPositions[0].x = ExtractBits(&touch.position1[0], 0, 12, false);
+    data->touchPositions[0].y = ExtractBits(&touch.position1[1], 4, 12, false);
+    data->touchPositions[1].x = ExtractBits(&touch.position2[0], 0, 12, false);
+    data->touchPositions[1].y = ExtractBits(&touch.position2[1], 4, 12, false);
 }

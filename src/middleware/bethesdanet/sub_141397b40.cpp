@@ -39,7 +39,8 @@ extern "C" char DAT_141b00900[];  // "WebSocket received unknown Notification me
 extern "C" char DAT_14199e2c8[];  // "Notification"
 
 extern "C" const char* BNetErrorCodeToString(long long error);  // 141326980: the name of an error
-extern "C" bnet::FixedString<0x80>* FixedString_FixedString_Format_9c0a0(bnet::FixedString<0x80>* self, const char* format, ...);  // 14139c0a0: FixedString::Format
+static_assert(sizeof(Text) == 0xA0, "Text");
+extern "C" Text FixedString_FixedString_Format_9c0a0(const char* format, ...);  // 14139c0a0: FixedString::Format
 extern "C" void bnet_UserData_ReportError(Opaque_141397b40_owner* self, long long error, const char* message);  // 141397680: reports an error
 extern "C" void bnet_NotificationUser_NotifyError(Opaque_141397b40_owner* self, const char* system, unsigned short messageId, long long error, const char* message);  // 1413972d0: reports a notification's error
 extern "C" void bnet_NotificationUser_NotifySystem(Opaque_141397b40_owner* self, unsigned short systemId, unsigned short messageId, Struct_141397b40_span* payload);  // 141397090: hands a notification on
@@ -48,8 +49,8 @@ extern "C" void sub_141397b40(Opaque_141397b40_owner* self /* src: GUESS (high) 
     if (result->error == kAborted || result->error == kClosed)
         return;
     if (result->error) {
-        Text text;  // src: GUESS (high)
-        const char* formatted = FixedString_FixedString_Format_9c0a0(&text, str_WebSocketReceivedInvalidFrameErrorStatus, BNetErrorCodeToString(result->error), result->message.Get())->Get();  // src: GUESS (high)
+        const Text text = FixedString_FixedString_Format_9c0a0(str_WebSocketReceivedInvalidFrameErrorStatus, BNetErrorCodeToString(result->error), result->message.Get());
+        const char* formatted = text.Get();  // src: GUESS (high)
         bnet_UserData_ReportError(self, result->error, formatted);
         return;
     }
@@ -64,12 +65,11 @@ extern "C" void sub_141397b40(Opaque_141397b40_owner* self /* src: GUESS (high) 
         return;
     }
     const char* data = result->answer.payload.Get();  // src: GUESS (high)
-    Text text;  // src: GUESS (high)
     if (result->answer.messageId == kNotificationError) {
-        const char* formatted = FixedString_FixedString_Format_9c0a0(&text, str_WebSocketReceivedNotificationError, (int)result->answer.payload.length, data, result->message.Get())->Get();  // src: GUESS (high)
-        bnet_NotificationUser_NotifyError(self, str_Notification, kNotificationError, result->error, formatted);
+        const Text text = FixedString_FixedString_Format_9c0a0(str_WebSocketReceivedNotificationError, (int)result->answer.payload.length, data, result->message.Get());  // src: GUESS (high)
+        bnet_NotificationUser_NotifyError(self, str_Notification, kNotificationError, result->error, text.Get());
     } else {
-        const char* formatted = FixedString_FixedString_Format_9c0a0(&text, str_WebSocketReceivedUnknownNotification, data, result->message.Get())->Get();  // src: GUESS (high)
-        bnet_NotificationUser_NotifyError(self, str_Notification, result->answer.messageId, result->error, formatted);
+        const Text text = FixedString_FixedString_Format_9c0a0(str_WebSocketReceivedUnknownNotification, data, result->message.Get());  // src: GUESS (high)
+        bnet_NotificationUser_NotifyError(self, str_Notification, result->answer.messageId, result->error, text.Get());
     }
 }

@@ -2,7 +2,7 @@
 // Fills the creation data of a decal from an existing one, so that the same decal can be placed again: its texture sets, place, size,
 // projection and the settings of its material. It is attached to the 3D of the object the mesh belongs to, or to the mesh itself.
 #include <intrin.h>
-#include "decal_creation_data.h"
+#include "types/DECAL_CREATION_DATA.h"
 #include "types/BSTempEffectSimpleDecal.h"
 #include "types/BSTriShape.h"
 #include "types/NiAVObject.h"
@@ -70,7 +70,7 @@ __forceinline void Copy(clib::NiPoint3& to, const clib::NiPoint3& from) {
 extern "C" TESObjectREFR* TESObjectREFR_FindReferenceFor3D(NiAVObject* object) throw(...);  // 1402eece0
 extern "C" float DAT_1420b2f14;
 
-extern "C" void sub_1404b3be0(BSTempEffectSimpleDecal* decal /* src: GUESS (high) */, DecalCreationData* data /* src: GUESS (high) */) throw(...) {
+extern "C" void sub_1404b3be0(BSTempEffectSimpleDecal* decal /* src: GUESS (high) */, DECAL_CREATION_DATA* data /* src: GUESS (high) */) throw(...) {
     TESObjectREFR* reference = TESObjectREFR_FindReferenceFor3D((NiAVObject*)decal->avShape);  // src: GUESS (high)
     ReferencePointer hold(reference);  // src: GUESS (medium)
 

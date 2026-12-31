@@ -103,21 +103,12 @@ extern "C" bnet::AsyncOperationProxy* sub_141484ec0(Struct_141484ec0_connection*
     callback.callable.deleter = DestroyObject_86bc0;
     callback.params.operationId = ~0ull;
     callback.params.error = 0;
-    callback.params.message.first = nullptr;
-    callback.params.message.last = nullptr;
-    callback.params.message.end = nullptr;
-    bnet::ClearString(&callback.params.message);
     callback.params.userData = nullptr;
     callback.hasAnswer = false;
     callback.vtbl = vtbl_141b1ca78;
 
     void* made = bnet_SecureSocket_ConnectTask_ctor(memory, &self->unk01A0, unk1B0, &self->unk01C0, &self->unk01D8, &self->unk01F0, value, kind, &runner, &callback);  // src: GUESS (high)
-    if (callback.params.message.first) {
-        bnet::Free(callback.params.message.first);
-        callback.params.message.first = nullptr;
-        callback.params.message.last = nullptr;
-        callback.params.message.end = nullptr;
-    }
+    callback.params.message.heap.FreeBlock();
     callback.callable.Reset();
 
     bnet::OwnedPointer request;  // src: GUESS (high)

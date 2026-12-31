@@ -33,7 +33,7 @@ struct Struct_140e92f80_v2 {
 static_assert(sizeof(Struct_140e92f80_v2) == 0x20, "Struct_140e92f80_v2 layout");
 }
 
-extern "C" void GArrayPaged_AllocPage_8f040(void* self, unsigned long long blk);  // 140e8f040
+extern "C" void GArrayPagedBase_allocatePage_8f040(void* self, unsigned long long blk);  // 140e8f040
 
 namespace {
 struct Q2 {
@@ -55,7 +55,7 @@ extern "C" char* sub_140e92f80(Struct_140e92f80_a1* self, int style /* src: GUES
     unsigned long long unk00 = unk278->count;
     unsigned long long page = unk00 >> 6;
     if (page >= unk278->pageCount) {
-        GArrayPaged_AllocPage_8f040(unk278, page);
+        GArrayPagedBase_allocatePage_8f040(unk278, page);
         unk00 = unk278->count;
     }
     unsigned long long pageOffset = 0x20ULL * (unk00 & 0x3F);

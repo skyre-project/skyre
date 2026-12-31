@@ -24,7 +24,7 @@ extern "C" char DAT_141ae8920[];
 extern "C" char DAT_141afd3e0[];
 
 // Scalar deleting destructor: resets vtables, runs member cleanups, optionally frees (size 0xA0).
-extern "C" char* sub_141482780(Struct_141482780_a1* self, int flags) {
+extern "C" char* sub_141482780(Struct_141482780_a1* self, int flags) noexcept {
     self->vtbl = DAT_141b20bd8;
     self->observable = DAT_141b20c10;
     bnet_Subscription_Detach((char*)&self->observable);

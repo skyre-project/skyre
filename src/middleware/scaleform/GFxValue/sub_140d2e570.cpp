@@ -85,7 +85,7 @@ extern "C" void sub_140d2e570(GASExecutionContext* self) {
         ((Struct_140d2e570_v17*)topVal)->stringNode = *targetText;
         ++((Struct_140d2e570_unk08*)(((Struct_140d2e570_v17*)topVal)->stringNode))->refCount;
         targetNode = varname;
-        if ((targetNode->refCount)-- == 1)
+        if (--targetNode->refCount == 0)
             GASStringNode_ReleaseNode((Obj*)targetNode);
         ch = topVal[0];
     }
@@ -93,7 +93,7 @@ extern "C" void sub_140d2e570(GASExecutionContext* self) {
     L11:
         GASValue_ToStringImpl(topVal, (long long*)&varname, (long long)self->environment, -1, 0);
         unk18 = varname->length;
-        if ((varname->refCount)-- == 1)
+        if (--varname->refCount == 0)
             GASStringNode_ReleaseNode((Obj*)varname);
         if (!unk18) {
             unk08 = self->originalTarget;
@@ -107,7 +107,7 @@ extern "C" void sub_140d2e570(GASExecutionContext* self) {
             GASValue_ToStringImpl((char*)frameEnv->unk10, (long long*)&varname, (long long)frameEnv, -1, 0);
             GASEnvironment_GetVariable((long long)self->environment, (long long*)&varname, (char*)presult, (long long**)pwithStack, (long long**)&ppnewTarget, 0, 0);
             nameNode = varname;
-            if ((nameNode->refCount)-- == 1)
+            if (--nameNode->refCount == 0)
                 GASStringNode_ReleaseNode((Obj*)nameNode);
             GASValue_dtor((char*)presult);
         }

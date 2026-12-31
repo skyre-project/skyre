@@ -25,7 +25,7 @@ extern "C" AsyncOperationProxy* bnet_Network_StartRequest(RequestQueue* self, As
 
 constexpr size_t kRequestSize = 0x23048;
 
-extern "C" AsyncOperationProxy* sub_1413892f0(AsyncOperationProxy* result, msvc::SharedPointer* session, const Callback* onResult) {
+extern "C" AsyncOperationProxy* sub_1413892f0(AsyncOperationProxy* result, msvc::SharedPointer* session, const Callback* onResult) noexcept {
     const char* token = bnet_Session_GetText_Locked_08c10(session->object);
     bnet::OwnedPointer callback;
     bnet::OwnedPointer* clone = onResult->vtbl->Clone(onResult, &callback);

@@ -1,90 +1,57 @@
 // name: hkpCompressedMeshShapeBuilder::addBigTriangles  // src: HAVOK_SDK (matching code by its callees, constants and strings (score 0.500))
-// sub_1410ea560: appends geometry vertices and indices to target buffers and resets source counts
-#include "types/hkpCompressedMeshShapeBuilder.h"
-#include "types/hkpCompressedMeshShape.h"
-#include <stdint.h>
-#include <intrin.h>
+// Adds the triangles that did not fit into a chunk to the mesh and returns the index of the first.
 #include <new>
-#include "global_names.h"
+#include "havok_object.h"
+#include "types/hkpCompressedMeshShape.h"
+#include "types/hkpCompressedMeshShapeBuilder.h"
+#include "types/hkpCompressedMeshShape__BigTriangle.h"
 
 namespace {
-struct ArrData {
-    void* data;
-    int size;
-    int capAndFlags;
-};
-
-struct Elem16 {
-    uint16_t v0;
-    uint16_t v1;
-    uint16_t v2;
-    uint16_t pad;
-    uint32_t f8;
-    uint32_t fC;
-    Elem16() : f8(0), fC(0xFFFF0000u) {}
+struct BigTriangle : hkpCompressedMeshShape__BigTriangle {  // the constructor of the class
+    __forceinline BigTriangle() {
+        material = 0;
+        weldingInfo = 0;
+        transformIndex = 0xFFFF;
+    }
 };
 }
 
-extern "C" float DAT_141b5bdc4;
-extern "C" void** DAT_1420bce08[];
+extern "C" void hkGeometryUtils_weldVertices_NoMaps(hkGeometry* geometry, float threshold);  // 14110d420
+extern "C" void hkArray_append_ebf20(clib::hkArrayOf<clib::hkVector4f>* self, hkMemoryAllocator* heap, const clib::hkVector4f* source, int count);  // 1410ebf20
 
-extern "C" void hkArrayUtil_reserve(void*** alloc, ArrData* d, int count, int elemSize);  // 140aa36f0
-extern "C" __m128* hkArray_append_ebf20(char* self, void*** allocator, long long source, int count);  // 1410ebf20
-extern "C" __int64 hkGeometryUtils_weldVertices_NoMaps(void* geometry, float threshold);  // 14110d420
+extern "C" int sub_1410ea560(hkpCompressedMeshShapeBuilder* self, hkpCompressedMeshShape* mesh /* src: GUESS (medium) */) {
+    hkGeometryUtils_weldVertices_NoMaps(&self->leftOver, 0.001f);
 
-extern "C" unsigned int sub_1410ea560(hkpCompressedMeshShapeBuilder* builder /* src: GUESS (medium) */, hkpCompressedMeshShape* meshOut /* src: GUESS (medium) */) {
-    typedef __int64 (*fn_14110d420_t)(void*, float);
-    ((fn_14110d420_t)(void*)&hkGeometryUtils_weldVertices_NoMaps)(&builder->bigVertices, kFloat_0p001);
+    const int firstVertex = mesh->bigVertices.size;
+    hkArray_append_ebf20(&mesh->bigVertices, havok::ContainerHeap(), self->leftOver.vertices.items, self->leftOver.vertices.size);
 
-    int baseVert = meshOut->bigVertices.size;
-    hkArray_append_ebf20((char*)&meshOut->bigVertices, hkContainerHeapAllocator_s_alloc, builder->bigVertices, builder->bigVertexCount);
+    const int firstTriangle = mesh->bigTriangles.size;
+    const int count = self->leftOver.triangles.size;
+    clib::hkArrayOf<hkpCompressedMeshShape__BigTriangle>& array = mesh->bigTriangles;
+    const int oldSize = array.size;
+    const int capacity = array.capacityAndFlags & havok::kArrayCapacityMask;
+    const int needed = oldSize + count;
+    if (capacity < needed)
+        hkArrayUtil_reserve(havok::ContainerHeap(), &array, needed < 2 * capacity ? 2 * capacity : needed, sizeof(BigTriangle));
+    BigTriangle* added = (BigTriangle*)&array.items[array.size];
+    for (int i = 0; i < count; ++i, ++added)
+        if (added) new (added) BigTriangle;
+    array.size += count;
 
-    unsigned int ret = meshOut->bigTriangles.size;
-    ArrData* arr = (ArrData*)&meshOut->bigTriangles;
-    intptr_t addCount = builder->bigTriangleCount;
-    intptr_t oldSize = arr->size;
-    int cap = arr->capAndFlags & 0x3FFFFFFF;
-    int needed = (int)oldSize + (int)addCount;
-    if (cap < needed) {
-        int doubleCap = cap * 2;
-        if (needed < doubleCap)
-            needed = doubleCap;
-        hkArrayUtil_reserve(hkContainerHeapAllocator_s_alloc, arr, needed, 0x10);
+    BigTriangle* triangles = (BigTriangle*)&array.items[oldSize];
+    for (int i = 0; i < self->leftOver.triangles.size; ++i) {
+        const hkGeometry__Triangle& source = self->leftOver.triangles.items[i];
+        BigTriangle triangle;
+        triangle.a = (uint16_t)(source.a + firstVertex);
+        triangle.b = (uint16_t)(source.b + firstVertex);
+        triangle.c = (uint16_t)(source.c + firstVertex);
+        triangle.material = (uint16_t)source.material;
+        triangles[i] = triangle;
     }
 
-    intptr_t cnt = addCount;
-    if ((int)addCount > 0) {
-        Elem16* p = (Elem16*)arr->data + arr->size;
-        do {
-            new ((void*)p) Elem16();
-            ++p;
-            --cnt;
-        } while (cnt);
-    }
-    arr->size += (int)addCount;
-
-    int i = 0;
-    Elem16* dst = (Elem16*)arr->data + oldSize;
-    if (builder->bigTriangleCount > 0) {
-        intptr_t byteOff = 0;
-        do {
-            char* src = (char*)builder->bigTriangles;
-            ++dst;
-            ++i;
-            byteOff += 0x10;
-            Elem16 tmp;
-            tmp.v0 = *(uint16_t*)(src + byteOff - 0x10) + (uint16_t)baseVert;
-            tmp.v1 = *(uint16_t*)(src + byteOff - 0x0C) + (uint16_t)baseVert;
-            tmp.v2 = *(uint16_t*)(src + byteOff - 0x08) + (uint16_t)baseVert;
-            tmp.f8 = *(uint16_t*)(src + byteOff - 0x04);
-            tmp.fC = 0xFFFF0000u;
-            dst[-1] = tmp;
-        } while (i < builder->bigTriangleCount);
-    }
-
-    builder->unk6C += builder->bigTriangleCount;
-    builder->unk70 += builder->bigVertexCount;
-    builder->bigVertexCount = 0;
-    builder->bigTriangleCount = 0;
-    return ret;
+    self->statistics.numBigTriangles += self->leftOver.triangles.size;
+    self->statistics.numBigVertices += self->leftOver.vertices.size;
+    self->leftOver.vertices.size = 0;
+    self->leftOver.triangles.size = 0;
+    return firstTriangle;
 }

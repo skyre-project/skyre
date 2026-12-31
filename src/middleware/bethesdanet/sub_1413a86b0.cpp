@@ -18,7 +18,7 @@ extern "C" void std_vector_dtor_0a340(void* p);  // 14130a340
 extern "C" void bnet_TaskList_dtor(void** self) noexcept;  // 1413825b0
 extern "C" void CRT_EHVectorDestructorIterator(void* ptr, unsigned long long size, unsigned long long count, void (*dtor)(void*));  // 1415a7e5c
 
-extern "C" void sub_1413a86b0(Struct_1413a86b0_self* self) {
+extern "C" void sub_1413a86b0(Struct_1413a86b0_self* self) noexcept {
     try {
         bnet_Operation_dtor_03f90((void**)self + 0x2B);
         ((void**)self)[0x24] = bnet_impl_Observable_AsyncOperation_vftable;

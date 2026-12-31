@@ -14,7 +14,7 @@ struct ClearOnExit {
 };
 }
 
-extern "C" void sub_141390f00(HandlePair* p) {
+extern "C" void sub_141390f00(HandlePair* p) noexcept {
     ClearOnExit g{&p->handle};
     if (p->deleter)
         p->deleter(p->handle);

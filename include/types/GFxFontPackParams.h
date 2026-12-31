@@ -5,17 +5,28 @@
 #pragma once
 #include <stddef.h>
 #include <stdint.h>
+#include "gfx_containers.h"
 #include "types/_nested.h"
 #include "types/_hk.h"
 
 
 struct GFxFontPackParams {
+    struct TextureConfig {   // names src: SCALEFORM_SDK
+        int32_t NominalSize;    // 0  the size of the glyphs in the texture
+        int32_t PadPixels;      // 4  around each glyph
+        int32_t TextureWidth;   // 8
+        int32_t TextureHeight;  // C
+
+        __forceinline TextureConfig() : NominalSize(48), PadPixels(3), TextureWidth(1024), TextureHeight(1024) {}
+        __forceinline explicit TextureConfig(gfx::SetLater) {}
+    };
+
     void* __vftable;                          // 00
     int32_t RefCount;                         // 08
     unsigned char _pad_C[0x4];
     uint32_t SType;                           // 10
     unsigned char _pad_14[0x4];
-    unsigned char PackTextureConfig[0x10];             // 18
+    TextureConfig PackTextureConfig;          // 18
     bool SeparateTextures;                    // 28
     unsigned char _pad_29[0x3];
     int32_t GlyphCountLimit;                  // 2C

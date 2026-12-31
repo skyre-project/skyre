@@ -3,6 +3,7 @@
 #pragma once
 #include "havok_b_pose.h"
 #include "ni_math.h"
+#include "types/bhkRagdollController.h"
 
 namespace ragdoll {
 
@@ -37,23 +38,6 @@ struct ParentNode : SceneNode {  // NiNode  src: SHAPE
 };
 static_assert(sizeof(ParentNode) == 0x128, "NiNode prefix layout");
 
-struct SkeletonData {  // src: SHAPE
-    unsigned char _pad_0[0x18];
-    const hkaSkeleton* skeleton;  // 18
-};
-
-struct Controller {  // bhkRagdollController  src: SHAPE
-    unsigned char _pad_0[0x68];
-    SceneNode* root;            // 068
-    unsigned long long unk70;
-    havok::Pose* pose;          // 078
-    unsigned long long unk80;
-    clib::hkQsTransformf* localPose;  // 088
-    unsigned char _pad_90[0x10];
-    SceneNode** boneNodes;      // 0A0  a node for each bone
-    unsigned char _pad_A8[0x2B0];
-    SkeletonData* skeletonData;  // 358
-};
-static_assert(sizeof(Controller) == 0x360, "ragdoll controller prefix layout");
+using Controller = bhkRagdollController;
 
 }  // namespace ragdoll

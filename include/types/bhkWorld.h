@@ -162,7 +162,7 @@ struct bhkWorld : public bhkSerializable {
     float damping;                            // C6FC
     uint8_t added;                            // C700  std::uint8_t  // src: FO4_PDB (confidence: high) bhkWorld::bAdded (set to 1 by AddObjects)
     bool toggleCollision;                     // C701
-    int8_t unkC702;                           // C702  std::int8_t
+    int8_t toiPenetrationOverridden;          // C702  std::int8_t  // src: GUESS (confidence: medium) (set while the world uses the special numToisTillAllowedPenetrationToiForced of four cells, sub_1402cd350)
     unsigned char _pad_C703[0x1];
     uint16_t unkC704;                         // C704  std::uint16_t
     uint16_t unkC706;                         // C706  std::uint16_t
@@ -264,6 +264,6 @@ static_assert(offsetof(bhkWorld, tau) == 0xC6F8, "bhkWorld layout");
 static_assert(offsetof(bhkWorld, damping) == 0xC6FC, "bhkWorld layout");
 static_assert(offsetof(bhkWorld, added) == 0xC700, "bhkWorld layout");
 static_assert(offsetof(bhkWorld, toggleCollision) == 0xC701, "bhkWorld layout");
-static_assert(offsetof(bhkWorld, unkC702) == 0xC702, "bhkWorld layout");
+static_assert(offsetof(bhkWorld, toiPenetrationOverridden) == 0xC702, "bhkWorld layout");
 static_assert(offsetof(bhkWorld, unkC704) == 0xC704, "bhkWorld layout");
 static_assert(offsetof(bhkWorld, unkC706) == 0xC706, "bhkWorld layout");

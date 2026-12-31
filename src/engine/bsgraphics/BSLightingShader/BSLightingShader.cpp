@@ -8,7 +8,6 @@
 #include "types/BSLightingShaderProperty.h"
 #include "types/NiDirectionalLight.h"
 #include "slot_call.h"
-#include "types/Struct_14154c370.h"
 #include "types/BSMultiIndexTriShape.h"
 #include "types/BSLightingShaderMaterialSnow.h"
 #include "types/BSLightingShaderMaterialParallaxOcc.h"
@@ -25,6 +24,7 @@
 #include "types/LightingConstantBuffer.h"
 #include "types/Struct_14154b6a0.h"
 #include "types/BSPixelShaderState.h"
+#include "bs_shader_constants.h"
 #include "types/BSShaderProgramData.h"
 #include "types/Struct_1407f7ce0.h"
 #include "types/BSRenderPass.h"
@@ -43,6 +43,8 @@
 #include "global_names.h"  // global names
 #include <stdlib.h>
 #include <errno.h>
+
+namespace constants = renderstate::lightingconstants;
 namespace {
 // Struct_BSLightingShader_vertexShader: the fields this code uses; src: SHAPE (class not known)
 struct Struct_BSLightingShader_vertexShader {
@@ -199,9 +201,6 @@ struct Struct_141547210_slotTable {
     unsigned long long next;  // 08  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_141547210_slotTable) == 0x10, "Struct_141547210_slotTable layout");
-}
-
-namespace {
 }
 
 namespace {
@@ -1001,7 +1000,7 @@ unsigned int BSLightingShader::SetupTechnique(int rawTechnique /* src: GUESS (me
             g_BSGraphics_Renderer_int_4 = extraFlag;
             g_BSGraphics_Renderer_Init_07b70_int |= 0x4000;
         }
-        unsigned slotIdx2 = cbSetB->unk4B;  // src: GUESS (low)
+        unsigned slotIdx2 = cbSetB->constantOffsets[constants::kVPOSOffset];  // src: GUESS (low)
         char* constData2 = (char*)cbSetB->perTechniqueData;  // src: GUESS (low)
         ((Struct_141547d20_constData2*)(&((unsigned int*)constData2)[slotIdx2]))->invWidth = 1.0f / (float)(long long)g_BSGraphics_ApplyImageSpacePostPass_int;
         unsigned screenH = g_BSGraphics_ApplyImageSpacePostPass_int_2;  // src: GUESS (low)
@@ -1072,7 +1071,7 @@ void BSLightingShader::SetupMaterial(BSShaderMaterial* material) {
 
     case 5:
     case 6: {
-        unsigned int idx = psBytes->tintColorOffset;
+        unsigned int idx = psBytes->constantOffsets[constants::kTintColor];
         float* buf = (float*)psState->perMaterialData;
         float thirdComp = ((Struct_141548820_material*)material)->tintBlue;
         float secondComp = ((Struct_141548820_material*)material)->tintGreen;
@@ -1098,7 +1097,7 @@ void BSLightingShader::SetupMaterial(BSShaderMaterial* material) {
     case 8:
     case 19: {
         float thirdComp = g_BSLightingShader_SetupMaterial_flag ? one : 0.0f;
-        unsigned int idx = psBytes->terrainTexParamsOffset;
+        unsigned int idx = psBytes->constantOffsets[constants::kLODTexParams];
         float* buf = (float*)psState->perMaterialData;
         float firstComp = static_cast<BSLightingShaderMaterialLandscape*>(material)->terrainTexOffsetX;
         float fourthComp = static_cast<BSLightingShaderMaterialLandscape*>(material)->terrainTexFade;
@@ -1229,7 +1228,7 @@ void BSLightingShader::SetupMaterial(BSShaderMaterial* material) {
     case 18: {
         float thirdComp = g_BSLightingShader_SetupMaterial_flag ? one : 0.0f;
         float firstComp = static_cast<BSLightingShaderMaterialLODLandscape*>(material)->terrainTexOffsetY;
-        unsigned int idx = psBytes->terrainTexParamsOffset;
+        unsigned int idx = psBytes->constantOffsets[constants::kLODTexParams];
         float* buf = (float*)psState->perMaterialData;
         float fourthComp = (*(float*)&static_cast<BSLightingShaderMaterialLODLandscape*>(material)->unkC0);
         float secondComp = static_cast<BSLightingShaderMaterialLODLandscape*>(material)->terrainTexFade;
@@ -1285,7 +1284,7 @@ void BSLightingShader::SetupMaterial(BSShaderMaterial* material) {
         break;
 
     case 14: {
-        unsigned int idx = psBytes->sparkleParamsOffset;
+        unsigned int idx = psBytes->constantOffsets[constants::kSparkleParams];
         float* buf = (float*)psState->perMaterialData;
         float fourthComp = static_cast<BSLightingShaderMaterialSnow*>(material)->sparkleParams.alpha;
         float thirdComp = static_cast<BSLightingShaderMaterialSnow*>(material)->sparkleParams.blue;
@@ -1382,7 +1381,7 @@ void BSLightingShader::SetupMaterial(BSShaderMaterial* material) {
 
     if ((this->currentRawTechnique & 0x20000) != 0) {
         char* pbuf = (char*)psState->perMaterialData;
-        unsigned int cidx = psState->unk46;
+        unsigned int cidx = psState->constantOffsets[constants::kAmbientSpecularTintAndFresnelPower];
         _mm_storeu_si128((__m128i*)&((Struct_141548820_pbuf*)(&((unsigned int*)pbuf)[cidx]))->unk00[0], _mm_loadu_si128(&_mm_loadu_si128((const __m128i*)g_BSShaderManager_SetDirectionalAmbientColors_float_14)));
     }
 
@@ -1398,7 +1397,7 @@ void BSLightingShader::SetupMaterial(BSShaderMaterial* material) {
             g_BSGraphics_Renderer_Init_07b70_int_17 = smp;
             (g_BSGraphics_Renderer_Init_07b70_int) |= 0x1000u;
         }
-        unsigned int cidx = psState->lightingEffectParamsOffset;
+        unsigned int cidx = psState->constantOffsets[constants::kLightingEffectParams];
         unsigned int* pbuf = (unsigned int*)psState->perMaterialData;
         pbuf[cidx] = ((Struct_141548820_material*)material)->firstLightingParam;
         pbuf[cidx + 1] = ((Struct_141548820_material*)material)->secondLightingParam;
@@ -1512,7 +1511,7 @@ void BSLightingShader::SetupMaterial(BSShaderMaterial* material) {
             }
         }
         __m128i val = g_CharacterLight_Execute_flag ? _mm_loadu_si128(&_mm_loadu_si128((const __m128i*)g_CharacterLight_Execute_float)) : _mm_setzero_si128();
-        unsigned int cidx = psState->characterLightParamsOffset;
+        unsigned int cidx = psState->constantOffsets[constants::kCharacterLightParams];
         char* pbuf = (char*)psState->perMaterialData;
         _mm_storeu_si128((__m128i*)&((Struct_141548820_pbuf*)(&((unsigned int*)pbuf)[cidx]))->unk00[0], val);
     }
@@ -1545,21 +1544,8 @@ enum LightingTechnique {
 };
 constexpr int kTechniqueShift = 24;
 
-// The constants of the lighting shader; src: COMMUNITY (Community Shaders, GPL-3.0: names and numbers of the constants)
-enum LightingVertexConstant { kEyePosition = 2, kLandBlendParams = 3, kTreeParams = 4, kWindTimers = 5, kTextureProj = 6, kWorldMapOverlayParameters = 8 };
-enum LightingPixelConstant {
-    kNumLightNumShadowLight = 0, kPointLightPosition = 1, kPointLightColor = 2, kDirLightDirection = 3, kDirLightColor = 4, kDirectionalAmbient = 5, kMaterialData = 7,
-    kEmitColor = 8, kSSRParams = 16, kWorldMapOverlayParametersPS = 17,
-};
 constexpr int kPointLightBytes = 7 * 4 * sizeof(float);  // seven lights
 
-struct TreeWind {  // the floats of BSLeafAnimNode
-    unsigned char unk000[0x158];
-    float distanceSquared;  // 158  src: GUESS (low) (its square root is compared with a range)
-    float leafAmplitude;    // 15C  src: FO4_PDB (BSLeafAnimNode::fLeafAmplitudeRefr)
-    float leafFrequency;    // 160  src: FO4_PDB (BSLeafAnimNode::fLeafFrequency)
-};
-static_assert(offsetof(TreeWind, leafAmplitude) == offsetof(BSLeafAnimNode, leafAmplitudeRefr), "TreeWind layout");
 }  // namespace
 
 // sub_141549550  name: BSLightingShader::SetupGeometry  // src: COMMONLIB (vtable slot 0x6: virtual void SetupGeometry(BSRenderPass* a_currentPass, std::uint32_t a_flags) = 0)
@@ -1571,6 +1557,7 @@ static_assert(offsetof(TreeWind, leafAmplitude) == offsetof(BSLeafAnimNode, leaf
 long long BSLightingShader::SetupGeometry(char* pass__p /* src: COMMONLIB (a_currentPass) */, unsigned int flags /* src: COMMONLIB (a_flags) */) {
     BSShaderPassData* pass = (BSShaderPassData*)pass__p;
     SKD_FN(141549550);
+    using namespace constants;
     BSMultiIndexTriShape* geom = (BSMultiIndexTriShape*)pass->geometry;  // src: GUESS (medium)
     renderstate::VertexShader* vertexShader = &renderstate::CurrentVertexShader();  // src: GUESS (medium)
     renderstate::PixelShader* pixelShader = &renderstate::CurrentPixelShader();  // src: GUESS (medium)
@@ -1656,7 +1643,7 @@ long long BSLightingShader::SetupGeometry(char* pass__p /* src: COMMONLIB (a_cur
         o[1] = g_pMainShadowSceneNode->windMagnitude;
         float len;  // src: GUESS (low)
         if (tree) {
-            float x = ((const TreeWind*)tree)->distanceSquared;  // src: GUESS (low)
+            float x = ((const BSLeafAnimNode*)tree)->sqrDistanceToCamera;  // src: GUESS (low)
             float half = x * kFloat_0p5_copy3;  // src: GUESS (low)
             union {  // src: GUESS (low)
                 float f;
@@ -1671,18 +1658,18 @@ long long BSLightingShader::SetupGeometry(char* pass__p /* src: COMMONLIB (a_cur
         }
         float lo = g_BSShaderManager_Initialize_float;  // src: GUESS (low)
         float hi = g_BSShaderManager_Initialize_float_2;  // src: GUESS (low)
-        float s = tree ? ((const TreeWind*)tree)->leafAmplitude : one;  // src: GUESS (low)
+        float s = tree ? ((const BSLeafAnimNode*)tree)->leafAmplitudeRefr : one;  // src: GUESS (low)
         float v = (one - (len - lo) / (hi - lo)) * s;  // src: GUESS (low)
         v = v > zero ? v : zero;
         v = v < s ? v : s;
         o[2] = v;
-        o[3] = tree ? ((const TreeWind*)tree)->leafFrequency : one;
+        o[3] = tree ? ((const BSLeafAnimNode*)tree)->leafFrequency : one;
         float six = kFloat_6_copy2;  // src: GUESS (low)
         unsigned long long j = renderstate::CurrentVertexShader().constantOffsets[kWindTimers];  // src: GUESS (low)
         float* windTimers = (float*)((float*)vcb->mappedConstants + j);  // src: GUESS (low)
         windTimers[0] = tree ? tree->runningTime * six : 0.0f;
-        windTimers[1] = tree ? tree->unk168 * six : 0.0f;
-        if (tree) tree->unk168 = tree->runningTime;
+        windTimers[1] = tree ? tree->previousTimer * six : 0.0f;
+        if (tree) tree->previousTimer = tree->runningTime;
         break;
     }
     default:
@@ -2318,9 +2305,9 @@ void BSLightingShader::FindLoadedTechniqueID(void* dstParams__p) {
         }
         char* dstBase = (char*)dstConstants->constantData;  // src: GUESS (low)
         BSShaderProgramData* settings = (BSShaderProgramData*)BSGraphics_pDefaultContext;  // src: GUESS (low)
-        Opaque_14154c010_dstSlot0* dstSlot0 = (Opaque_14154c010_dstSlot0*)&((Struct_14154c010_dstBase_el*)dstBase)[(size_t)(unsigned char)(char)settings->unk5D];  // src: GUESS (low)
-        Opaque_14154c010_dstSlot1* dstSlot1 = (Opaque_14154c010_dstSlot1*)&((Struct_14154c010_dstBase_el*)dstBase)[(size_t)(unsigned char)settings->unk5E];  // src: GUESS (low)
-        Opaque_14154c010_dstSlot2* dstSlot2 = (Opaque_14154c010_dstSlot2*)&((Struct_14154c010_dstBase_el*)dstBase)[(size_t)(unsigned char)settings->unk5F];  // src: GUESS (low)
+        Opaque_14154c010_dstSlot0* dstSlot0 = (Opaque_14154c010_dstSlot0*)&((Struct_14154c010_dstBase_el*)dstBase)[(size_t)(unsigned char)(char)settings->constantOffsets[constants::kFogParam]];  // src: GUESS (low)
+        Opaque_14154c010_dstSlot1* dstSlot1 = (Opaque_14154c010_dstSlot1*)&((Struct_14154c010_dstBase_el*)dstBase)[(size_t)(unsigned char)settings->constantOffsets[constants::kFogNearColor]];  // src: GUESS (low)
+        Opaque_14154c010_dstSlot2* dstSlot2 = (Opaque_14154c010_dstSlot2*)&((Struct_14154c010_dstBase_el*)dstBase)[(size_t)(unsigned char)settings->constantOffsets[constants::kFogFarColor]];  // src: GUESS (low)
         char* dstBase2 = (char*)dstParams->constantData;  // src: GUESS (low)
         Opaque_14154c010_dstSlot3* dstSlot3 = (Opaque_14154c010_dstSlot3*)&((Struct_14154c010_dstBase_el*)dstBase2)[(size_t)(unsigned char)g_BSGraphics_SetPixelShader_pBSPixelShaderState[0x53]];  // src: GUESS (low)
         if (dstSlot0) {

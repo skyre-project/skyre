@@ -184,7 +184,7 @@ L6:
             Struct_140d10950_o2* o2 = (Struct_140d10950_o2*)*(long long*)pair->name;
             ++o2->refCount;
             Struct_140d10950_old* old = (Struct_140d10950_old*)unk00->name;
-            if ((old->refCount)-- == 1)
+            if (--old->refCount == 0)
                 GASStringNode_ReleaseNode((Obj*)old);
             unk00->name = (char*)o2;
             unsigned char* src = (unsigned char*)pair->memberValue;

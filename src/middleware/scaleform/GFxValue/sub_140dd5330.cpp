@@ -103,7 +103,7 @@ extern "C" char sub_140dd5330(Struct_140dd5330_a1* self /* src: GUESS (medium) *
             heldCharacter->refCount = t;
             GRefCountNTSImpl_Release(heldCharacter);
         } else {
-            if ((object->refCount)-- == 1)
+            if (--object->refCount == 0)
                 GMemory_pGlobalHeap->vtbl->Free(GMemory_pGlobalHeap, object);
             *s1 = 0;
         }
@@ -130,7 +130,7 @@ extern "C" char sub_140dd5330(Struct_140dd5330_a1* self /* src: GUESS (medium) *
                     r = 1;
                 }
             } else {
-                if ((weakProxy->refCount)-- == 1)
+                if (--weakProxy->refCount == 0)
                     GMemory_pGlobalHeap->vtbl->Free(GMemory_pGlobalHeap, weakProxy);
                 *s2 = 0;
             }

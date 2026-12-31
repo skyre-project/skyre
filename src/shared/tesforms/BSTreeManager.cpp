@@ -26,6 +26,7 @@
 #include "global_names.h"  // global names
 #include "tls_block.h"  // ModuleTlsBlock: typing view of the module TLS block
 #include "types/BSLeafAnimNode.h"
+#include "types/BSTreeNode.h"
 #include "types/BSProceduralLightningTasklet.h"
 #include "types/SynchronizedMap.h"
 #include "types/hkbBlenderGenerator.h"
@@ -78,18 +79,6 @@ struct TreeData {  // BaseTreeData; shared, counted
 };
 static_assert(sizeof(TreeData) == 0x38, "tree data layout");
 
-struct Tree {  // BSTreeNode
-    NiNode node;
-    unsigned char _pad_128[0x34];
-    float leafAmplitude;                // 15C
-    float leafFrequency;                // 160
-    unsigned char _pad_164[0x3C];
-    NiAVObject** bones;  // 1A0  a BSTArray
-    unsigned _pad_1A8[2];
-    unsigned boneCount;  // 1B0
-};
-static_assert(offsetof(Tree, leafAmplitude) == 0x15C && offsetof(Tree, bones) == 0x1A0, "tree node layout");
-
 struct TreeManager {  // BGSTreeManager; src: GUESS (medium)
     bool unk00;
     bool isOn;                          // 01
@@ -97,7 +86,7 @@ struct TreeManager {  // BGSTreeManager; src: GUESS (medium)
     unsigned char _pad_3[0xD];
     clib::BSSpinLock lock;  // 10
     unsigned char _pad_18[8];
-    clib::BSTArray<Tree*> trees;  // 20
+    clib::BSTArray<BSTreeNode*> trees;  // 20
 };
 
 __forceinline void Construct(void* array, unsigned* size) {
@@ -149,12 +138,12 @@ __forceinline int AddOnce(clib::BSTArray<clib::NiMatrix3>& rotations, const NiNo
     return place;
 }
 
-__forceinline TreeData* ReadBones(const Tree* tree) {
-    const unsigned count = tree->boneCount;
+__forceinline TreeData* ReadBones(const BSTreeNode* tree) {
+    const unsigned count = tree->branchBones.size;
     TreeData* const data = MakeTreeData(count);
     for (unsigned i = 0; i < count; ++i) {
         BoneData& bone = data->bones.items[i];
-        const NiAVObject* const& object = tree->bones[i];
+        const NiAVObject* const& object = tree->branchBones.items[i];
         bone.rotation = object->local.rotate;
         bone.parentRotation = AddOnce(data->parentRotations, object->parent);
         const auto& world = object->world.rotate.entry;
@@ -668,13 +657,13 @@ void BSTreeManager::AddSkinnedTree(void* treeNode__p) {
     Struct_14043e630_owner* treeManager /* src: GUESS (medium) */ = (Struct_14043e630_owner*)this;
     Struct_14043e630_effect* treeNode /* src: GUESS (medium) */ = (Struct_14043e630_effect*)treeNode__p;
     TreeManager* const manager = (TreeManager*)treeManager;
-    Tree* const tree = (Tree*)treeNode;
+    BSTreeNode* const tree = (BSTreeNode*)treeNode;
     if (!manager->isOn || !tree) return;
-    TESObjectREFR* const reference = *(TESObjectREFR**)&tree->node.userData;
+    TESObjectREFR* const reference = *(TESObjectREFR**)&tree->userData;
     TESObjectTREE* const form = reference ? (TESObjectTREE*)reference->data.objectReference : nullptr;
     const int kUnk4 = 4;
     BSFadeNode_SetLODMultType((char*)tree, kUnk4);
-    if (tree->boneCount > 1) ArrayPartitionRecursive(&tree->bones, (void*)sub_14043f170, 0, tree->boneCount - 1);
+    if (tree->branchBones.size > 1) ArrayPartitionRecursive(&tree->branchBones, (void*)sub_14043f170, 0, tree->branchBones.size - 1);
 
     if (TreeData* const known = form ? (TreeData*)form->baseData : nullptr) {
         _InterlockedIncrement(&known->referenceCount);
@@ -684,14 +673,14 @@ void BSTreeManager::AddSkinnedTree(void* treeNode__p) {
         SetMovement(&form->data);
         *(TreeData**)&form->baseData = data;
     }
-    tree->leafAmplitude = manager->leavesMove ? form->data.leafAmplitude : 0.0f;
+    tree->leafAmplitudeRefr = manager->leavesMove ? form->data.leafAmplitude : 0.0f;
     tree->leafFrequency = manager->leavesMove ? form->data.leafFrequency : 0.0f;
 
     SpinLock lock(&manager->lock);
     unsigned index;
     {
         bstarray::AllocatorFunctor allocator(vtbl_1417e16e8, &manager->trees);
-        index = BSTArrayBase_AddUninitialized(&manager->trees.size, &allocator, manager->trees.capacity, sizeof(Tree*));
+        index = BSTArrayBase_AddUninitialized(&manager->trees.size, &allocator, manager->trees.capacity, sizeof(BSTreeNode*));
     }
     if (index == bstarray::kNoMemory) return;
     manager->trees.items[index] = tree;
@@ -1095,8 +1084,8 @@ void BSTreeManager::AddTree(BSLeafAnimNode* target /* src: GUESS (medium) */) {
         if (skeleton) {
             TESObjectTREE* bone = (TESObjectTREE*)skeleton->data.objectReference;  // src: GUESS (low)
             ((void (*)(void* a, void* b))BSFadeNode_SetLODMultType)(target, (char*)4);
-            *(float*)&target->leafAmplitudeRefr = bone->data.leafAmplitude;
-            *(float*)&target->leafFrequency = bone->data.leafFrequency;
+            target->leafAmplitudeRefr = bone->data.leafAmplitude;
+            target->leafFrequency = bone->data.leafFrequency;
             Struct_14043eb50_lockOwner* guard;  // src: GUESS (medium)
             ((void* (*)(void* guard, void* lock))BSAutoLock_BSSpinLock_ctor)(&guard, &owner->lock);
             Struct_14043eb50_list* list = (Struct_14043eb50_list*)&owner->trees;  // src: GUESS (low)

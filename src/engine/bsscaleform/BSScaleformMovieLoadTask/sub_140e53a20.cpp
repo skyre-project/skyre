@@ -1,17 +1,14 @@
-// name: ResolveOffset  // src: GUESS (confidence: low) (adds a mapping base to x when x exceeds a threshold at +0x60, else returns x unchanged)
+// name: GFxTextEditorKit::TextPos2GlyphPos  // src: SCALEFORM_SDK (a function of this name with these parameters is in the GFx 3.3.94 library; the code does what the name says)
 // sub_140e53a20 -- if the mapping at this+0x28 is valid and x lies beyond its base, return base' + x, else x
-#include "types/GFxTextEditorKit.h"
-#include "skd_ints.h"
 #include "types/GFxTextCompositionString.h"
+#include "types/GFxTextEditorKit.h"
 
-extern "C" unsigned long long GetWideStringLength_40870(const void*);  // 140e40870
-extern "C" unsigned long long sub_140e53a20(GFxTextEditorKit* self, u64 x) {
-    if ((self->pComposStr) != nullptr) {
-        long long mappingBase = GetWideStringLength_40870(((char*)self->pComposStr) + 0x28);  // src: GUESS (low)
-        if (mappingBase != 0 && *(unsigned long long*)&self->pComposStr->String_StartIndex < x) {
-            mappingBase = GetWideStringLength_40870(((char*)self->pComposStr) + 0x28);
-            return mappingBase + x;
-        }
+extern "C" size_t GetWideStringLength_40870(const GFxTextParagraph* text);  // 140e40870
+
+extern "C" size_t sub_140e53a20(const GFxTextEditorKit* self, size_t position /* src: GUESS (high) */) {
+    if (self->pComposStr && GetWideStringLength_40870(&self->pComposStr->String) != 0) {
+        if (position > self->pComposStr->String.StartIndex)
+            return position + GetWideStringLength_40870(&self->pComposStr->String);
     }
-    return x;
+    return position;
 }

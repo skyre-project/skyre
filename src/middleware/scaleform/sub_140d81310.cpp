@@ -140,7 +140,7 @@ static_assert(offsetof(Local27, m0) == 0x18 && offsetof(Local27, u2) == 0x5c && 
 }  // namespace
 
 extern "C" void sub_140d81310(GFxMovieDataDef__LoadTaskData* self /* src: GUESS (medium) */, int fileInfo /* src: GUESS (low) */, void* pres, bool isBilinear /* src: GUESS (low) */) {
-    *(int32_t*)self->Header = fileInfo;
+    self->Header_FileLength = fileInfo;
     unsigned int rid = 0;
     GFxMovieDataDef_LoadTaskData_AddResource(self, &rid, pres);
 

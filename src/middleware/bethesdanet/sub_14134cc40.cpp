@@ -16,7 +16,7 @@ extern "C" void bnet_AccountRecord_dtor(char* self) noexcept;  // 14126ee30
 extern "C" void* DAT_143356368;
 extern "C" void (*DAT_143356370)(void*);
 
-extern "C" void sub_14134cc40(Struct_14134cc40_self* self) {
+extern "C" void sub_14134cc40(Struct_14134cc40_self* self) noexcept {
     try {
         void* v = self->entriesBegin;
         if (v) {

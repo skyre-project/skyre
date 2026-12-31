@@ -5,19 +5,7 @@
 #include <cstddef>
 #pragma float_control(precise, on)  // Scaleform was compiled with the default float setting
 
-namespace {
-// One 0x30-byte entry of the table that starts at +0x9C0; src: SHAPE (class not known)
-struct Struct_140d48740_entry {
-    unsigned int id;  // 00  // src: GUESS (confidence: low) (32-bit value copied out as is)
-    unsigned char _pad_4[0x4];
-    float x;                            // 08  // src: GUESS (confidence: low) (divided by 20, twips)
-    float y;                            // 0C  // src: GUESS (confidence: low) (divided by 20, twips)
-    unsigned char _pad_10[0x20];
-};
-static_assert(sizeof(Struct_140d48740_entry) == 0x30, "Struct_140d48740_entry layout");
-
-const float kTwipsPerPixel = 20.0f;  // retail divides by this constant (DAT_141b5be8c)
-}
+static const float kTwipsPerPixel = 20.0f;  // retail divides by this constant (DAT_141b5be8c)
 
 extern "C" void sub_140d48740(GFxMovieRoot* self /* src: GUESS (high) */,
                               unsigned int index /* src: GUESS (high) */,
@@ -27,14 +15,14 @@ extern "C" void sub_140d48740(GFxMovieRoot* self /* src: GUESS (high) */,
     if (index >= self->MouseCursorCount)
         return;
 
-    const Struct_140d48740_entry& entry = ((Struct_140d48740_entry*)&self->mouseButtons)[index];
-    const float x = (entry.x / kTwipsPerPixel - self->ViewOffsetX) / self->ViewScaleX;
-    const float y = (entry.y / kTwipsPerPixel - self->ViewOffsetY) / self->ViewScaleY;
+    const GFxMouseState& mouse = self->mouseStates[index];
+    const float x = (mouse.LastPosition[0] / kTwipsPerPixel - self->ViewOffsetX) / self->ViewScaleX;
+    const float y = (mouse.LastPosition[1] / kTwipsPerPixel - self->ViewOffsetY) / self->ViewScaleY;
 
     if (outX)
         *outX = x;
     if (outY)
         *outY = y;
     if (outId)
-        *outId = entry.id;
+        *outId = mouse.CurButtonsState;
 }

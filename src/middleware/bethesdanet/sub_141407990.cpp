@@ -2,19 +2,18 @@
 // Makes a string the text of a number.
 #include "bnet_b_fixed_string.h"
 
-struct ValueText : bnet::FixedString<1800> {
-    __forceinline ~ValueText() { bnet::FreeText(this); }
-};
+using ValueText = bnet::FixedString<1800>;
 using String = bnet::FixedString<0x1000>;
 
-extern "C" bnet::FixedString<1800>* FixedString_FixedString_Format_fff60(bnet::FixedString<1800>* result, int value);  // 1412fff60
+static_assert(sizeof(bnet::FixedString<1800>) == 0x728, "bnet::FixedString<1800>");
+extern "C" bnet::FixedString<1800> FixedString_FixedString_Format_fff60(int value);  // 1412fff60
 extern "C" void bnet_FixedString_Append_00740(String* self, const char* text);  // 141300740: Append
 
 extern "C" void sub_141407990(String* self, int value) {
-    ValueText buffer;
-    const char* newText = FixedString_FixedString_Format_fff60(&buffer, value)->Get();
+    const ValueText& buffer = FixedString_FixedString_Format_fff60(value);
+    const char* newText = buffer.Get();
     self->length = 0;
     self->text[0] = 0;
-    self->last = self->first;
+    self->heap.last = self->heap.first;
     bnet_FixedString_Append_00740(self, newText);
 }

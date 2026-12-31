@@ -18,7 +18,7 @@ namespace bnet {
 
 using LogFunction = void(int level, const char* text, ...);
 
-__forceinline bool IsLogged(int channel, int level) {
+__forceinline bool IsLogged(const int& channel, int level) {
     return bnet_Logger_IsStarted() && bnet_Logger_GetCategoryLevel(channel) <= level;
 }
 
@@ -27,7 +27,7 @@ template <class... Args>
 __forceinline void Log(const int& channel, LogFunction* log, LogFunction* report, int level, const char* text, Args... args) {
     if (bnet_Logger_IsMuted(channel, level))
         return;
-    if (IsLogged(channel, level))
+    if (bnet_Logger_IsStarted() && bnet_Logger_GetCategoryLevel(channel) <= level)
         log(level, text, args...);
     if (bnet_Logger_GoesToReport(level, channel))
         report(level, text, args...);
@@ -70,7 +70,7 @@ template <class T, class Destroy>
 __forceinline void ReplaceStorage(Vector<T>* vector, T* items, size_t size, size_t capacity, Destroy destroy) {
     if (vector->first) {
         DestroyItems(vector->first, vector->last, destroy);
-        Free(vector->first);
+        Deallocate(vector->first);
     }
     SetStorage(vector, items, size, capacity);
 }
@@ -78,21 +78,62 @@ __forceinline void ReplaceStorage(Vector<T>* vector, T* items, size_t size, size
 // A vector that keeps its first items inside itself: while they fit, the heap part stays empty.
 template <class T, size_t kInline> struct SmallVector : Vector<T> {
     size_t size;
-    T inlineItems[kInline];
+    union {
+        T inlineItems[kInline];  // raw memory until an item is put there
+    };
+    __forceinline SmallVector() {}
+    __forceinline ~SmallVector() {}
     __forceinline bool IsInline() const { return this->first == this->last; }
+};
+
+// The same list as the library's classes have it: it starts empty.
+template <class T, size_t kInline> struct FixedVector : SmallVector<T, kInline> {
+    __forceinline FixedVector() {
+        SetEmpty<T>(this);
+        this->size = 0;
+    }
 };
 
 // ---- fixed string ---------------------------------------------------------------------------------------------------
 
 // A text that moves to the heap when it outgrows its own buffer.
 template <size_t kRoom> struct FixedString {
-    char* first;  // 00  heap storage, or null
-    char* last;   // 08
-    char* end;    // 10
-    size_t length;  // 18
-    char text[kRoom];  // 20
-    __forceinline const char* Get() const { return end != first ? first : text; }
+    using AppendFunction = void(FixedString* self, const char* text, size_t length);
+
+    HeapVector<char> heap;  // 00  the text with its zero, once it is too long for the buffer
+    size_t length;          // 18
+    char text[kRoom];       // 20
+
+    __forceinline FixedString() : length(0) {
+        text[0] = 0;
+        heap.Clear();
+    }
+    explicit __forceinline FixedString(Uninitialized raw) : heap(raw) {}
+    // The copy constructor; append is the function that retail has for this size.
+    __forceinline FixedString(const FixedString& other, AppendFunction* append) : length(0) {
+        text[0] = 0;
+        heap.Clear();
+        append(this, other.Get(), other.Length());
+    }
+    // The constructor from a text; measure is the library's strlen. A null text only gives a warning.
+    template <class Measure> __forceinline FixedString(const char* newText, Measure* measure, AppendFunction* append) : length(0) {
+        text[0] = 0;
+        heap.Clear();
+        if (!newText)
+            LogMemory(3, "FixedString Warning: %s\nAdd BNET_FIXED_STRING_ASSERTS preprocessor flag to trigger assert.", "Appending FixedString with nullptr");
+        else
+            append(this, newText, measure(newText));
+    }
+    // The object that one of the library's own constructors makes; retail has a copy and a move constructor for each size.
+    template <class Result, class Other>
+    __forceinline FixedString(Other& other, Result* (*construct)(FixedString* self, Other* other)) : heap((construct(this, &other), Uninitialized())) {}
+    template <class Other>
+    __forceinline FixedString(Other& other, void (*construct)(FixedString* self, Other* other)) : heap((construct(this, &other), Uninitialized())) {}
+    FixedString(FixedString&& other);  // only for functions that return the object
+    __forceinline size_t Length() const { return length; }
+    __forceinline const char* Get() const { return heap.Capacity() != 0 ? heap.First() : text; }
 };
+static_assert(sizeof(FixedString<40>) == 0x48, "bnet fixed string layout");
 
 // ---- bnet_std::Functional -------------------------------------------------------------------------------------------
 

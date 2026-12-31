@@ -2,7 +2,7 @@
 // Deletes an object whose only member with a destructor is the vector at its beginning.
 #include "bnet_containers.h"
 
-extern "C" void sub_1413c3b80(bnet::Vector<char>* object) {
+extern "C" void sub_1413c3b80(bnet::Vector<char>* object) noexcept {
     if (!object)
         return;
     object->FreeBlock();

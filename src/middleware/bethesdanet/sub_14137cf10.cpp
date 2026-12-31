@@ -7,7 +7,7 @@ extern "C" void* DAT_143356368;
 extern "C" void* DAT_143356370;
 
 // locals: src: GUESS (confidence: medium) (named from their use)
-extern "C" void sub_14137cf10(void** ownedSlot /* src: GUESS (medium) */) {
+extern "C" void sub_14137cf10(void** ownedSlot /* src: GUESS (medium) */) noexcept {
     try {
         void* heldObject = ownedSlot[0];
         if (heldObject) {

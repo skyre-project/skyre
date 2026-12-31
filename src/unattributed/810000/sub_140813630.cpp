@@ -1,7 +1,7 @@
 // name: CombatCoverEdge::Init  // src: GUESS (confidence: high) (copies the navmesh edge handle, cover key, both edge vertices, direction, length and normal; result goes to CheckCoverLocation)
 // sub_140813630: fill output record from object lookups; compute normalized direction and derived vectors.
 #include "types/BSNavmesh.h"
-#include "types/Struct_140811630.h"
+#include "types/CombatCoverEdge.h"
 #include "types/Struct_141237d20.h"
 #include <windows.h>
 #include <intrin.h>
@@ -23,33 +23,6 @@ struct Struct_140813630_queryBase {
 static_assert(sizeof(Struct_140813630_queryBase) == 0x18, "Struct_140813630_queryBase layout");
 }
 
-namespace {
-// Struct_140813630_out: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
-struct Struct_140813630_out {
-    unsigned char _pad_0[0x8];
-    long long unk08;                    // 08
-    unsigned short unk10;               // 10
-    unsigned char _pad_12[0x6];
-    int unk18;  // 18
-    unsigned char _pad_1C[0x4];
-    int unk20;                          // 20
-    float unk24;                        // 24
-    float unk28;                        // 28
-    float unk2C;                        // 2C
-    float unk30;                        // 30
-    float unk34;                        // 34
-    float unk38;                        // 38
-    float unk3C;                        // 3C
-    float unk40;                        // 40
-    float unk44;                        // 44
-    float unk48;                        // 48
-    float unk4C;                        // 4C
-    float unk50;                        // 50
-    float unk54;                        // 54
-};
-static_assert(sizeof(Struct_140813630_out) == 0x58, "Struct_140813630_out layout");
-}
-
 struct V3_1411df7f0 {
     float x, y, z;
 };
@@ -65,21 +38,21 @@ extern "C" float DAT_1420ced6c;
 extern "C" float DAT_1420ced70;
 
 // locals: src: GUESS (confidence: medium) (named from their use)
-extern "C" bool sub_140813630(Struct_140811630* out /* src: GUESS (medium) */, unsigned short* query /* src: GUESS (medium) */) {
+extern "C" bool sub_140813630(CombatCoverEdge* out /* src: GUESS (high) */, unsigned short* query /* src: GUESS (medium) */) {
     char lookupBuf[32];  // src: GUESS (medium) scratch for lookup result
     Struct_141237d20* found = BSNavmeshEdgeHandle_ctor(lookupBuf, query);  // src: GUESS (medium)
-    out->navmesh = (long long)found->unk00;
-    out->triangleIndex = found->unk08;
-    out->edgeIndex = (int)found->unk10;
+    out->edgeHandle.navmeshInfo = (BSNavmeshInfo*)found->unk00;
+    out->edgeHandle.triangle = found->unk08;
+    out->edgeHandle.edgeIndex = (int)found->unk10;
     Struct_140813630_queryBase* queryBase = (Struct_140813630_queryBase*)query;  // src: GUESS (low)
     BSNavmesh* owner = (BSNavmesh*)queryBase->navmesh;  // src: GUESS (low)
     int ownerId = owner->QNavmeshID();  // src: GUESS (low)
-    out->locationKey = PathingCoverLocation_ComputeKey(ownerId, query[4], queryBase->edgeIndex);
+    out->coverKey = PathingCoverLocation_ComputeKey(ownerId, query[4], queryBase->edgeIndex);
     bool hitOk = BSNavmesh_GetEdgeVertices_df7f0((BSNavmesh*)queryBase->navmesh, query[4], *(unsigned*)&queryBase->edgeIndex,  // src: GUESS (low)
-                                                 &((*(float*)&out->endX)), &((*(float*)&out->startX)));  // src: GUESS (medium)
-    float deltaX = ((*(float*)&out->endY)) - ((*(float*)&out->startY));  // src: GUESS (low) delta component
-    float deltaY = ((*(float*)&out->endX)) - ((*(float*)&out->startX));  // src: GUESS (low) delta component
-    float deltaZ = ((*(float*)&out->endZ)) - ((*(float*)&out->startZ));  // src: GUESS (low) delta component
+                                                 &out->vertices[1].x, &out->vertices[0].x);  // src: GUESS (medium)
+    float deltaX = out->vertices[1].y - out->vertices[0].y;  // src: GUESS (low) delta component
+    float deltaY = out->vertices[1].x - out->vertices[0].x;  // src: GUESS (low) delta component
+    float deltaZ = out->vertices[1].z - out->vertices[0].z;  // src: GUESS (low) delta component
     float dirLen = _mm_cvtss_f32(_mm_sqrt_ss(_mm_set_ss(deltaX * deltaX + deltaY * deltaY + deltaZ * deltaZ)));  // src: GUESS (medium) vector length
     float unitY, n2, n3;  // src: GUESS (low) normalized direction
     if (dirLen > kFloat_1em6_copy2) {
@@ -94,16 +67,16 @@ extern "C" bool sub_140813630(Struct_140811630* out /* src: GUESS (medium) */, u
         n2 = 0.0f;
         n3 = 0.0f;
     }
-    *(float*)&out->directionX = unitY;
-    *(float*)&out->directionY = n2;
-    *(float*)&out->directionZ = n3;
-    *(float*)&out->length = dirLen;
-    float dirY = *(float*)&out->directionX;  // src: GUESS (low) reloaded direction
-    float dirX = *(float*)&out->directionY;  // src: GUESS (low) reloaded direction
-    float dirZ = *(float*)&out->directionZ;  // src: GUESS (low) reloaded direction
+    out->edgeVector.x = unitY;
+    out->edgeVector.y = n2;
+    out->edgeVector.z = n3;
+    out->length = dirLen;
+    float dirY = out->edgeVector.x;  // src: GUESS (low) reloaded direction
+    float dirX = out->edgeVector.y;  // src: GUESS (low) reloaded direction
+    float dirZ = out->edgeVector.z;  // src: GUESS (low) reloaded direction
     // derived perpendicular vectors (cross products with constants)
-    *(float*)&out->normalX = dirX * g_BSCubeMapCamera_SetFace_float_8 - dirZ * g_BSCubeMapCamera_SetFace_float_7;
-    *(float*)&out->normalZ = dirY * g_BSCubeMapCamera_SetFace_float_7 - dirX * g_BSCubeMapCamera_SetFace_float_6;
-    *(float*)&out->normalY = dirZ * g_BSCubeMapCamera_SetFace_float_6 - dirY * g_BSCubeMapCamera_SetFace_float_8;
+    out->normal.x = dirX * g_BSCubeMapCamera_SetFace_float_8 - dirZ * g_BSCubeMapCamera_SetFace_float_7;
+    out->normal.z = dirY * g_BSCubeMapCamera_SetFace_float_7 - dirX * g_BSCubeMapCamera_SetFace_float_6;
+    out->normal.y = dirZ * g_BSCubeMapCamera_SetFace_float_6 - dirY * g_BSCubeMapCamera_SetFace_float_8;
     return hitOk;  // src: GUESS (low)
 }

@@ -39,12 +39,6 @@ namespace {
 // Skyrim's build has three tracks more before the hand IK controls than the 2013 SDK (where they start at 14).
 constexpr int kHandIkControlsTrack0 = 17;  // src: GUESS (confidence: high) (the tracks this function reads: one per hand of the info)
 
-struct PoseWithFloatSlots {  // hkaPose as this build has it: the float slot values after the bones
-    havok::Pose pose;                        // 00
-    clib::hkArrayOf<float> floatSlotValues;  // 40  src: HAVOK_SDK (hkaPose::m_floatSlotValues)
-};
-static_assert(offsetof(PoseWithFloatSlots, floatSlotValues) == 0x40 && sizeof(PoseWithFloatSlots) == 0x50, "hkaPose layout");
-
 struct ErrorString {  // what hkbHandIkDriverInfo::isValid writes its complaint into
     unsigned char storage[0x10];
 };
@@ -188,8 +182,7 @@ __forceinline void EmptyArray(clib::hkArrayOf<T>& array) {
 }
 
 // hkaPose::hkaPose(skeleton): room for the bones rounded up to four, then as many as the skeleton has, the float slots zero.
-__forceinline void ConstructPose(PoseWithFloatSlots& full, const hkaSkeleton* skeleton) {
-    havok::Pose& pose = full.pose;
+__forceinline void ConstructPose(havok::Pose& pose, const hkaSkeleton* skeleton) {
     pose.skeleton = skeleton;
     clib::hkArrayOf<clib::hkQsTransformf>& local = *(clib::hkArrayOf<clib::hkQsTransformf>*)&pose.localPose;
     clib::hkArrayOf<clib::hkQsTransformf>& model = *(clib::hkArrayOf<clib::hkQsTransformf>*)&pose.modelPose;
@@ -199,7 +192,7 @@ __forceinline void ConstructPose(PoseWithFloatSlots& full, const hkaSkeleton* sk
     EmptyArray(flags);
     pose.isModelInSync = false;
     pose.isLocalInSync = false;
-    EmptyArray(full.floatSlotValues);
+    EmptyArray(pose.floatSlotValues);
     const int numBones = skeleton->bones.size;
     const int rounded = (numBones + 3) & ~3;
     ReserveExactly<0x30>(model, rounded);
@@ -209,13 +202,13 @@ __forceinline void ConstructPose(PoseWithFloatSlots& full, const hkaSkeleton* sk
     SetSize<0x30>(local, numBones);
     SetSize<4>(flags, numBones);
     const int numSlots = skeleton->floatSlots.size;
-    ReserveExactly<4>(full.floatSlotValues, (numSlots + 3) & ~3);
-    const int capacity = full.floatSlotValues.capacityAndFlags & kArrayCapacityMask;
+    ReserveExactly<4>(pose.floatSlotValues, (numSlots + 3) & ~3);
+    const int capacity = pose.floatSlotValues.capacityAndFlags & kArrayCapacityMask;
     if (capacity < numSlots)
-        hkArrayUtil_reserve(ContainerHeap(), &full.floatSlotValues, numSlots < 2 * capacity ? 2 * capacity : numSlots, 4);
-    float* added = full.floatSlotValues.items + full.floatSlotValues.size;
-    for (int left = numSlots - full.floatSlotValues.size; left > 0; --left) *added++ = 0.0f;
-    full.floatSlotValues.size = numSlots;
+        hkArrayUtil_reserve(ContainerHeap(), &pose.floatSlotValues, numSlots < 2 * capacity ? 2 * capacity : numSlots, 4);
+    float* added = pose.floatSlotValues.items + pose.floatSlotValues.size;
+    for (int left = numSlots - pose.floatSlotValues.size; left > 0; --left) *added++ = 0.0f;
+    pose.floatSlotValues.size = numSlots;
 }
 }  // namespace
 
@@ -232,9 +225,9 @@ extern "C" void sub_140af9bc0(hkbHandIkDriver* self /* src: LE_MAP */, const hkb
         Driver* const driver = (Driver*)self;
         if (!driver->isSetUp) hkbHandIkDriver_resetInternal(self, context, info);
         const hkaSkeleton* skeleton = context->character->setup->animationSkeleton;
-        PoseWithFloatSlots full;
-        ConstructPose(full, skeleton);
-        havok::Pose* const pose = &full.pose;
+        havok::Pose storage;
+        ConstructPose(storage, skeleton);
+        havok::Pose* const pose = &storage;
         hkbGeneratorOutputUtils_getPoseLocalSpace(output, skeleton, *hkaPose_accessUnsyncedPoseLocalSpace(pose));
 
         for (int handIndex = 0; handIndex < info->hands.size; ++handIndex) {

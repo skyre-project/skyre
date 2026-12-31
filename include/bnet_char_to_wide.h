@@ -22,7 +22,7 @@ template <size_t kRoom> __forceinline void LogFailedConversion(const FixedString
     const char* const format = "FixedString Error: StringUtil::CharToWChar() failed: Dump: %s";
     if (bnet_Logger_IsMuted(DAT_1420d5024, kError))
         return;
-    if (IsLogged(DAT_1420d5024, kError))
+    if (bnet_Logger_IsStarted() && bnet_Logger_GetCategoryLevel(DAT_1420d5024) <= kError)
         bnet_Logger_Log_bnet_BdkMemoryLogT(kError, format, get(text));
     if (bnet_Logger_GoesToReport(kError, DAT_1420d5024))
         bnet_ReportLog_bdk_memory(kError, format, text->Get());

@@ -29,8 +29,12 @@ struct hkbSymbolIdMap : public hkReferencedObject {
 
     // flat union member was: const hkbSymbolIdMap_vtbl* vtbl;              // classhdr: vtable access
 
+    clib::hkArrayOf<int> internalToExternalMap;  // 10  // src: HAVOK_SDK (hkbSymbolIdMap::m_internalToExternalMap)
+    clib::hkMapOf externalToInternalMap;      // 20  // src: HAVOK_SDK (hkbSymbolIdMap::m_externalToInternalMap) (the keys are the numbers plus one)
 };
 
-static_assert(sizeof(hkbSymbolIdMap) == 0x10, "hkbSymbolIdMap layout");
+static_assert(sizeof(hkbSymbolIdMap) == 0x30, "hkbSymbolIdMap layout");
 static_assert(offsetof(hkbSymbolIdMap, memSizeAndFlags) == 0x08, "hkbSymbolIdMap layout");
 static_assert(offsetof(hkbSymbolIdMap, referenceCount) == 0x0A, "hkbSymbolIdMap layout");
+static_assert(offsetof(hkbSymbolIdMap, internalToExternalMap) == 0x10, "hkbSymbolIdMap layout");
+static_assert(offsetof(hkbSymbolIdMap, externalToInternalMap) == 0x20, "hkbSymbolIdMap layout");

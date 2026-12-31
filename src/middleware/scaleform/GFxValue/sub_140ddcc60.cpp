@@ -207,7 +207,7 @@ L43yes: {
     GASValue_assign(value, (unsigned char*)&var);
     GASValue_dtor((char*)&var);
     int* rc = &stringNode->refCount;
-    if ((*rc)-- == 1)
+    if (--*rc == 0)
         GASStringNode_ReleaseNode(stringNode);
     return 1;
 }

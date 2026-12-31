@@ -1,27 +1,42 @@
-// GFxFilterDesc -- Scaleform class: a Scaleform library class (src: SCALEFORM_SDK): names, offsets and types: SCALEFORM_SDK,
-// inherited members flattened into the class; named by the declarations of retail functions (mwsdk.py); a function takes it only when its retail accesses fit this layout (mwsdk rows) and its object code stays identical (asttype).
-// Layout from the accesses in the code and the names' source (docs/naming.md).
-// First generated from CommonLib-based layout data; hand-maintained since
+// GFxFilterDesc -- one filter that a character is drawn with: a shadow, a glow, blur or other colours.
+// Names, offsets and types: src: SCALEFORM_SDK (GFxFilterDesc.h, GRenderer.h)
 #pragma once
 #include <stddef.h>
 #include <stdint.h>
-#include "types/_nested.h"
-#include "types/_hk.h"
 
+struct GRenderer__BlurFilterParams {
+    struct Point {  // GPointF
+        float x, y;
+
+        __forceinline void SetPoint(float newX, float newY) {
+            x = newX;
+            y = newY;
+        }
+        __forceinline Point& operator=(const Point& other) {
+            SetPoint(other.x, other.y);
+            return *this;
+        }
+    };
+    struct ColorTransform {  // GRenderer::Cxform
+        float M_[4][2];      // for each channel a factor and what is added
+    };
+
+    uint32_t Mode;          // 00  GRenderer::FilterModes
+    float BlurX, BlurY;     // 04
+    uint32_t Passes;        // 0C
+    Point Offset;           // 10  in pixels
+    uint32_t Color;         // 18  0xAARRGGBB
+    uint32_t Color2;        // 1C  the second colour of a bevel
+    float Strength;         // 20
+    ColorTransform cxform;  // 24
+};
+static_assert(sizeof(GRenderer__BlurFilterParams) == 0x44, "GRenderer::BlurFilterParams layout");
 
 struct GFxFilterDesc {
-    uint8_t Flags;                            // 00
-    unsigned char _pad_1[0x1];
-    int16_t Angle;                            // 02
-    int16_t Distance;                         // 04
-    unsigned char _pad_6[0x2];
-    unsigned char Blur[0x44];                          // 08
-    unsigned char ColorMatrix[0x50];                   // 4C
+    uint8_t Flags;                     // 00  the kind in the low four bits, above them how it is drawn
+    int16_t Angle;                     // 02  in tenths of a degree
+    int16_t Distance;                  // 04  in twips
+    GRenderer__BlurFilterParams Blur;  // 08
+    float ColorMatrix[20];             // 4C  kAdjustColor: four rows with a factor for each channel, then what is added
 };
-
-static_assert(sizeof(GFxFilterDesc) == 0x9C, "GFxFilterDesc layout");
-static_assert(offsetof(GFxFilterDesc, Flags) == 0x00, "GFxFilterDesc layout");
-static_assert(offsetof(GFxFilterDesc, Angle) == 0x02, "GFxFilterDesc layout");
-static_assert(offsetof(GFxFilterDesc, Distance) == 0x04, "GFxFilterDesc layout");
-static_assert(offsetof(GFxFilterDesc, Blur) == 0x08, "GFxFilterDesc layout");
-static_assert(offsetof(GFxFilterDesc, ColorMatrix) == 0x4C, "GFxFilterDesc layout");
+static_assert(sizeof(GFxFilterDesc) == 0x9C && offsetof(GFxFilterDesc, Blur) == 0x08 && offsetof(GFxFilterDesc, ColorMatrix) == 0x4C, "GFxFilterDesc layout");

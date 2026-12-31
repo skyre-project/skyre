@@ -1,6 +1,5 @@
 // name: MenuManager::Update  // src: GUESS (confidence: low) (calls MenuManager::ProcessMessages on the global manager, gates on UI busy flags, then dispatches ev)
 // sub_14095f9d0: checks the global UI/input state and, if idle, fires a ButtonEvent-style dispatch via vtable slot 0x38 or tail-calls helper routines.
-#include "types/Struct_141169070.h"
 #include "types/Struct_140352f10.h"
 #include <windows.h>
 #include "types/UserEvents.h"
@@ -21,7 +20,7 @@ static_assert(sizeof(Struct_14095f9d0_self) == 0x70, "Struct_14095f9d0_self layo
 }
 
 extern "C" char* DAT_1432303b8;
-extern "C" char* DAT_14219e5c0;
+extern "C" UI* DAT_14219e5c0;
 extern "C" InterfaceStrings* DAT_1421a05c8;  // class: InterfaceStrings (src: COMMONLIB InterfaceStrings::Singleton; layout checked against the original constructor)
 extern "C" char* DAT_1421a05c0;
 extern "C" UserEvents* DAT_1432048d0;  // class: UserEvents (qw1: typed_globals.csv)
@@ -64,8 +63,8 @@ extern "C" Struct_140352f10* sub_14095f9d0(Struct_14095f9d0_self* self /* src: G
     UI_AdvanceMenus(UI_pInstance);
     Struct_140992a70* handle = (Struct_140992a70*)GetConsoleCommandQueue();  // src: GUESS (low)
     Console_ProcessConsoleCommandQueue(handle);
-    Struct_141169070* target = (Struct_141169070*)UI_pInstance;  // src: GUESS (medium)
-    if ((unsigned)((UI*)UI_pInstance)->numPausesGame == 0) {
+    UI* ui = UI_pInstance;
+    if (ui->numPausesGame == 0) {
         if (!UI_GetMenuOpen_69530(UI_pInstance, &g_pInterfaceStrings->faderMenu)) {
             // Build an event record and dispatch it through the handler's vtable.
             Ev evt;  // src: GUESS (medium)
@@ -81,9 +80,9 @@ extern "C" Struct_140352f10* sub_14095f9d0(Struct_14095f9d0_self* self /* src: G
             (*(void (**)(void*, void*))(*(char**)handler + 0x38))(handler, &evt);
             return (Struct_140352f10*)(((long long (*)(void*))BSFixedString_Release)(&evt.hi));
         }
-        target = (Struct_141169070*)UI_pInstance;
+        ui = UI_pInstance;
     }
-    bool ok = UI_GetMenuOpen_69530(target, &g_pInterfaceStrings->journalMenu);  // src: GUESS (low)
+    bool ok = UI_GetMenuOpen_69530(ui, &g_pInterfaceStrings->journalMenu);  // src: GUESS (low)
     if (ok) {
         if (g_pUIMessageQueue)
             return (Struct_140352f10*)(((long long (*)(char*, void*, int, void*))UIMessageQueue_AddMessage)(g_pUIMessageQueue, &g_pInterfaceStrings->journalMenu, 2, nullptr));

@@ -26,7 +26,7 @@ static __forceinline void LogDisconnect(const UserData* self) {
     const char* text = "Notification User %s - UserData::ForceInternalDisconnect()";
     if (bnet_Logger_IsMuted(g_bnet_WebSocketJob_CheckReceiveFrame_index, 0))
         return;
-    if (bnet::IsLogged(g_bnet_WebSocketJob_CheckReceiveFrame_index, 0))
+    if (bnet_Logger_IsStarted() && bnet_Logger_GetCategoryLevel(g_bnet_WebSocketJob_CheckReceiveFrame_index) <= 0)
         bnet_Log_BDK_Network_f8170(0, text, bnet_Session_GetText_Locked_08740(self->user));
     if (bnet_Logger_GoesToReport(0, g_bnet_WebSocketJob_CheckReceiveFrame_index))
         bnet_ReportLog_bdk_network_f81e0(0, text, bnet_Session_GetText_Locked_08740(self->user));
@@ -42,7 +42,7 @@ static __forceinline msvc::SharedPointer LoadShared(const msvc::SharedPointer* s
     return copy;
 }
 
-extern "C" void sub_141395af0(UserData* self) {
+extern "C" void sub_141395af0(UserData* self) noexcept {
     LogDisconnect(self);
     _InterlockedExchange8(&self->isConnected, 0);
     msvc::SharedPointer connection = LoadShared(&self->connection);

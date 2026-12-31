@@ -143,7 +143,7 @@ extern "C" void* sub_140d3d120(unsigned long long* self, void* pmemAddr /* src: 
         Struct_140d3d120_v18* keyNode = (Struct_140d3d120_v18*)key[0];
         ++keyNode->refCount;
         Struct_140d3d120_v19* dropNodeA = (Struct_140d3d120_v19*)occupiedEntry->key;
-        if ((dropNodeA->refCount)-- == 1)
+        if (--dropNodeA->refCount == 0)
             GASStringNode_ReleaseNode((Obj*)dropNodeA);
         occupiedEntry->key = (uint64_t)keyNode;
         void* res = GFxMovieRoot_InvokeAliasInfo_assign((long long*)((uint64_t)occupiedEntry + 0x20), key + 1);
@@ -162,7 +162,7 @@ extern "C" void* sub_140d3d120(unsigned long long* self, void* pmemAddr /* src: 
         Struct_140d3d120_v24* reloadedKeyNode = (Struct_140d3d120_v24*)key[0];
         ++reloadedKeyNode->refCount;
         Struct_140d3d120_v25* dropNodeB = (Struct_140d3d120_v25*)occupiedEntry->key;
-        if ((dropNodeB->refCount)-- == 1)
+        if (--dropNodeB->refCount == 0)
             GASStringNode_ReleaseNode((Obj*)dropNodeB);
         occupiedEntry->key = (uint64_t)reloadedKeyNode;
         void* res = GFxMovieRoot_InvokeAliasInfo_assign((long long*)((uint64_t)occupiedEntry + 0x20), key + 1);

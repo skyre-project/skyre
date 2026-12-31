@@ -7,6 +7,7 @@
 #include "gfx_resource.h"
 #include "gfx_stream.h"
 #include "gfx_text.h"
+#include "types/GFxMovieDataDef__LoadTaskData.h"
 #include "global_names.h"  // global names
 
 namespace {
@@ -61,18 +62,6 @@ struct Struct_140e0d350_glyphPtrs {
     size_t capacity;                    // 10
 };
 
-// Struct_140e0d350_dataDef: GFxMovieDataDef; src: SHAPE
-struct Struct_140e0d350_dataDef {
-    unsigned char _pad_00[0x38];
-    GMemoryHeap* heap;  // 38
-};
-
-// Struct_140e0d350_process: GFxLoadProcess; src: SHAPE
-struct Struct_140e0d350_process {
-    unsigned char _pad_00[0x38];
-    Struct_140e0d350_dataDef* dataDef;  // 38
-};
-
 // Struct_140e0d350_tagInfo: GFxTagInfo; src: SHAPE
 struct Struct_140e0d350_tagInfo {
     int tagType;  // 00
@@ -81,7 +70,6 @@ struct Struct_140e0d350_tagInfo {
 using TexGlyph = Struct_140e0d350_texGlyph;
 using GlyphData = Struct_140e0d350_glyphData;
 using GlyphPtrs = Struct_140e0d350_glyphPtrs;
-using Process = Struct_140e0d350_process;
 
 // a new GFxTextureGlyphData
 constexpr int kDefaultNominalSize = 0x30;
@@ -96,39 +84,18 @@ extern "C" char DAT_141b58020[];  // ""
 
 extern "C" void GFxLogBase_LogParse_634c0(void* stream, const char* format, ...);  // 140d634c0: GFxStream::LogParse (compiled out)
 extern "C" bool GFxStream_ReadStringWithLength_79810(gfx::Stream* stream, gfx::String* text);  // 140d79810: GFxStream::ReadStringWithLength
-extern "C" gfx::ResourceHandle* GFx_AddImageFileResource(gfx::ResourceHandle* result, Process* process, const unsigned* resourceId, const char* fileName,
+extern "C" gfx::ResourceHandle* GFx_AddImageFileResource(gfx::ResourceHandle* result, GFxLoadProcess* process, const unsigned* resourceId, const char* fileName,
                                                          const char* exportName, unsigned short format, unsigned short targetWidth,
                                                          unsigned short targetHeight, unsigned char flags);  // adds an image file to the movie's resources
-extern "C" gfx::Font* GFxMovieDataDef_LoadTaskData_GetFontData(Struct_140e0d350_dataDef* dataDef, const unsigned* fontId);  // 140d7fde0: the font with this id; null if there is none
+extern "C" gfx::Font* GFxMovieDataDef_LoadTaskData_GetFontData(GFxMovieDataDef__LoadTaskData* dataDef, const unsigned* fontId);  // 140d7fde0: the font with this id; null if there is none
 extern "C" void sub_140e0ed70(GlyphPtrs* array, GlyphPtrs* heapOwner, size_t capacity);  // GArray<GPtr<GFxTextureGlyph>>::Reserve
 extern "C" void GArrayDataBase_Reserve_0ee10(Struct_140e0d350_texGlyphs* array, Struct_140e0d350_texGlyphs* heapOwner, size_t capacity);  // 140e0ee10: GArray<GFxTextureGlyph>::Reserve
 extern "C" void GFxTextureGlyphData_AddTexture_19400(GlyphData* self, const unsigned* textureId, const gfx::ResourceHandle* image);  // 140e19400: GFxTextureGlyphData::AddTexture
 extern "C" void ArrayData_SetElement(GlyphData* self, unsigned glyphIndex, TexGlyph* glyph);  // 140e19500: GFxTextureGlyphData::AddTextureGlyph
 
 namespace {
-__forceinline unsigned short ReadU16(gfx::Stream* stream) {
-    const int bytesLeft = stream->dataSize - (int)stream->position;
-    stream->Align();
-    if (bytesLeft < 2)
-        GFxStream_PopulateBuffer(stream, 2);
-    const unsigned char* bytes = stream->buffer + stream->position;
-    stream->position += 2;
-    return bytes[0] | bytes[1] << 8;
-}
-
-__forceinline unsigned ReadU32(gfx::Stream* stream) {
-    const int bytesLeft = stream->dataSize - (int)stream->position;
-    stream->Align();
-    if (bytesLeft < 4)
-        GFxStream_PopulateBuffer(stream, 4);
-    const unsigned position = stream->position;
-    const unsigned char* buffer = stream->buffer;
-    stream->position = position + 4;
-    return buffer[position] | (buffer[position + 1] | (buffer[position + 2] | buffer[position + 3] << 8) << 8) << 8;
-}
-
 __forceinline float ReadFloat(gfx::Stream* stream) {
-    const unsigned bits = ReadU32(stream);
+    const unsigned bits = stream->ReadU32();
     return *(const float*)&bits;
 }
 
@@ -202,19 +169,19 @@ __forceinline GlyphData* NewGlyphData(GMemoryHeap* heap, gfx::Font* font) {
 }
 }  // namespace
 
-extern "C" void sub_140e0d350(Process* process /* src: GUESS (high) */, const Struct_140e0d350_tagInfo* tagInfo /* src: GUESS (high) */) {
-    gfx::Stream* const stream = gfx::StreamOf((GFxLoadProcess*)process);  // src: GUESS (high)
-    GMemoryHeap* const heap = process->dataDef->heap;  // src: GUESS (high)
+extern "C" void sub_140e0d350(GFxLoadProcess* process /* src: GUESS (high) */, const Struct_140e0d350_tagInfo* tagInfo /* src: GUESS (high) */) {
+    gfx::Stream* const stream = gfx::StreamOf(process);  // src: GUESS (high)
+    GMemoryHeap* const heap = process->pLoadData->pHeap;  // src: GUESS (high)
 
-    const unsigned textureId = ReadU32(stream);  // src: GUESS (high)
-    const unsigned short format = ReadU16(stream);  // src: GUESS (high)
+    const unsigned textureId = stream->ReadU32();  // src: GUESS (high)
+    const unsigned short format = stream->ReadU16();  // src: GUESS (high)
     gfx::LocalString fileName;  // src: GUESS (high)
     GFxStream_ReadStringWithLength_79810(stream, &fileName);
     Struct_140e0d350_config config;  // src: GUESS (high)
-    config.textureWidth = ReadU16(stream);
-    config.textureHeight = ReadU16(stream);
+    config.textureWidth = stream->ReadU16();
+    config.textureHeight = stream->ReadU16();
     config.padPixels = stream->ReadU8();
-    config.nominalSize = ReadU16(stream);
+    config.nominalSize = stream->ReadU16();
     GFxLogBase_LogParse_634c0(stream, "  FontTextureInfo: tagInfo.TagType = %d, id = 0x%X, fmt = %d, name = '%s', w = %d, h = %d\n", tagInfo->tagType, textureId,
                               (int)format, fileName.Data()->text, config.textureWidth, config.textureHeight);
     unsigned imageId = textureId;  // src: GUESS (high)
@@ -223,7 +190,7 @@ extern "C" void sub_140e0d350(Process* process /* src: GUESS (high) */, const St
                              config.textureHeight, 1);
 
     GlyphPtrs glyphs = {};  // src: GUESS (high)
-    const unsigned glyphCount = ReadU16(stream);  // src: GUESS (high)
+    const unsigned glyphCount = stream->ReadU16();  // src: GUESS (high)
     GFxLogBase_LogParse_634c0(stream, "  PadPixels = %d, nominal glyph size = %d, numTexGlyphs = %d\n", config.padPixels, config.nominalSize, glyphCount);
     for (unsigned i = 0; i < glyphCount; ++i) {
         float bounds[4];  // src: GUESS (high)
@@ -250,11 +217,11 @@ extern "C" void sub_140e0d350(Process* process /* src: GUESS (high) */, const St
         gfx::ReleaseLocal(glyph);
     }
 
-    const unsigned fontCount = ReadU16(stream);  // src: GUESS (high)
+    const unsigned fontCount = stream->ReadU16();  // src: GUESS (high)
     GFxLogBase_LogParse_634c0(stream, "  NumFonts = %d\n", fontCount);
     for (size_t fontsLeft = fontCount; fontsLeft; --fontsLeft) {
-        unsigned fontId = ReadU16(stream);  // src: GUESS (high)
-        gfx::Font* const font = GFxMovieDataDef_LoadTaskData_GetFontData(process->dataDef, &fontId);  // src: GUESS (high)
+        unsigned fontId = stream->ReadU16();  // src: GUESS (high)
+        gfx::Font* const font = GFxMovieDataDef_LoadTaskData_GetFontData(process->pLoadData, &fontId);  // src: GUESS (high)
         if (!font)
             continue;
         auto* data = (GlyphData*)font->GetTextureGlyphData();  // src: GUESS (high)
@@ -271,9 +238,9 @@ extern "C" void sub_140e0d350(Process* process /* src: GUESS (high) */, const St
             unsigned id = textureId;  // src: GUESS (high)
             GFxTextureGlyphData_AddTexture_19400(data, &id, &image);
         }
-        for (unsigned indicesLeft = ReadU16(stream); indicesLeft; --indicesLeft) {
-            const unsigned glyphIndex = ReadU16(stream);  // src: GUESS (high)
-            const unsigned texGlyphIndex = ReadU16(stream);  // src: GUESS (high)
+        for (unsigned indicesLeft = stream->ReadU16(); indicesLeft; --indicesLeft) {
+            const unsigned glyphIndex = stream->ReadU16();  // src: GUESS (high)
+            const unsigned texGlyphIndex = stream->ReadU16();  // src: GUESS (high)
             if (data)
                 ArrayData_SetElement(data, glyphIndex, glyphs.data[texGlyphIndex]);
         }

@@ -1,8 +1,7 @@
 // name: GFxEditTextCharacter::ReplaceTextA  // src: SCALEFORM_SDK (between matched neighbours of the same object 0.914, 2 matched callees agree; declared void GFxEditTextCharacter::ReplaceTextA(wchar_t const *,unsigned __int64,unsigned __int64,unsigned __int64))
 // locals: src: GUESS (confidence: medium) (named from their use)
 // sub_140d98ec0: conditional post-update chain on this->+0x118 (no EH frame)
-#include "types/Struct_140d96270.h"
-#include "types/Struct_140d8f0a0.h"
+#include "types/GFxTextDocView.h"
 #include "types/GFxEditTextCharacter.h"
 
 namespace {
@@ -22,12 +21,12 @@ extern "C" void GFxEditTextCharacter_NotifyChanged(GFxEditTextCharacter* p);  //
 
 // fwdwidth fix: retail forwards rdx/r8/r9 untouched (no 32-bit op) into sub_140e4f8e0 -> sub_140e429a0 (UTF-16 text pointer + u64 positions), which uses it as a 64-bit pointer -- widened from int.
 extern "C" void sub_140d98ec0(GFxEditTextCharacter* self, const unsigned short* text /* src: GUESS (medium) */, unsigned long long startPos /* src: GUESS (medium) */, unsigned long long endPos /* src: GUESS (medium) */, long long strLen /* src: GUESS (medium) */) {
-    Struct_140d96270* unk118 = (Struct_140d96270*)self->textDocView;
-    if (unk118->editor) {
+    GFxTextDocView* unk118 = (GFxTextDocView*)self->textDocView;
+    if (unk118->pEditorKit) {
         GDocView_ReplaceTextA((char*)unk118, text, startPos, endPos, strLen);
-        Struct_140d8f0a0* documentView = (Struct_140d8f0a0*)self->textDocView;
-        if (documentView->editorKit) {
-            unsigned long long textLength = StyledText_GetTextLength((char*)documentView->styledText);
+        GFxTextDocView* documentView = (GFxTextDocView*)self->textDocView;
+        if (documentView->pEditorKit) {
+            unsigned long long textLength = StyledText_GetTextLength((char*)documentView->pDocument);
             if (GFxTextEditorKit_GetCursorPos(((Struct_140d98ec0_unk118*)self->textDocView)->editorKit) > textLength)
                 GFxTextEditorKit_SetCursorPos(((Struct_140d98ec0_unk118*)self->textDocView)->editorKit, textLength, 0);
         }

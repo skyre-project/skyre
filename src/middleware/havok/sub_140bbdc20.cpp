@@ -241,9 +241,9 @@ extern "C" void sub_140bbdc20(BSDirectAtModifier* self /* src: GUESS (medium) */
     }
 
     uint8_t hasTarget = self->hasTarget;
-    __m128 targetPos = *(__m128*)&self->unk70;
+    __m128 targetPos = *(__m128*)&self->targetLocation;
     if (hasTarget)
-        targetPos = *(__m128*)&self->targetLocation;
+        targetPos = *(__m128*)&self->directAtTargetLocation;
 
     __m128 zero = _mm_setzero_ps();
     if (self->directAtCamera) {
@@ -334,7 +334,7 @@ extern "C" void sub_140bbdc20(BSDirectAtModifier* self /* src: GUESS (medium) */
     }
 
     if (self->currentHeadingOffset != 0.0f || self->currentPitchOffset != 0.0f) {
-        int32_t chainLen = self->boneChainIndicesSize;
+        int32_t chainLen = self->boneChainIndices.size;
         if (chainLen > 0) {
             __m128 curRot = kVec4_0_0_0_1_copy3;
             int16_t* parents = (int16_t*)a2->parentIndices.data;
@@ -428,7 +428,7 @@ extern "C" void sub_140bbdc20(BSDirectAtModifier* self /* src: GUESS (medium) */
                 __m128 qW = _mm_sub_ps(q12, _mm_shuffle_ps(qDot, qDot, 0));
                 __m128 deltaQ = _mm_shuffle_ps(qVec, _mm_unpackhi_ps(qVec, qW), 0xC4);
 
-                int16_t* chainBones = (int16_t*)self->boneChainIndicesData;
+                int16_t* chainBones = self->boneChainIndices.items;
                 int64_t bIdx = chainBones[i];
                 Xf* localXf;
                 if (pose.boneFlags[bIdx * 4] & 1) {
@@ -523,7 +523,7 @@ extern "C" void sub_140bbdc20(BSDirectAtModifier* self /* src: GUESS (medium) */
                 __m128 lrW = _mm_sub_ps(lr_dq, _mm_shuffle_ps(lrDot, lrDot, 0));
                 __m128 newLocalRot = _mm_shuffle_ps(lrVec, _mm_unpackhi_ps(lrVec, lrW), 0xC4);
 
-                Struct_140bbdc20_wSlot* wSlot = (Struct_140bbdc20_wSlot*)hkaPose_accessBoneLocalSpace(&pose, ((int16_t*)self->boneChainIndicesData)[i]);
+                Struct_140bbdc20_wSlot* wSlot = (Struct_140bbdc20_wSlot*)hkaPose_accessBoneLocalSpace(&pose, self->boneChainIndices.items[i]);
                 *(__m128*)&wSlot->rotation = newLocalRot;
 
                 __m128 crw2 = _mm_shuffle_ps(curRot, curRot, 0xFF);

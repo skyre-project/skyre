@@ -3,5 +3,5 @@
 #include "bnet_support.h"
 
 extern "C" void sub_1412ea250(void* allocator, bnet::OwnedPointer* first, bnet::OwnedPointer* last) {
-    bnet::DestroyItems(first, last, [](bnet::OwnedPointer* item) { item->Reset(); });
+    bnet::DestroyItems(first, last, [](bnet::OwnedPointer* item) noexcept { item->Reset(); });
 }

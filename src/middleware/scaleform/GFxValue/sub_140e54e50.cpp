@@ -82,7 +82,7 @@ extern "C" char sub_140e54e50(Struct_140e54e50_a1* fnCall /* src: GUESS (medium)
     resultValue->valueType = 2;
     resultValue->css = css;
     Struct_140e54e50_v13* cssCopy = cssNode;
-    if ((cssCopy->refCount)-- == 1)
+    if (--cssCopy->refCount == 0)
         GASStringNode_ReleaseNode((Obj*)cssCopy);
     GASValue_dtor(buffer);
     return r;

@@ -13,5 +13,5 @@ static_assert(sizeof(Item) == 0x88, "item size");
 }  // namespace
 
 extern "C" void sub_1412bb990(Item* first, Item* last) {
-    bnet::DestroyItems(first, last, [](Item* item) { item->data.FreeBlock(); });
+    bnet::DestroyItems(first, last, [](Item* item) noexcept { item->data.FreeBlock(); });
 }

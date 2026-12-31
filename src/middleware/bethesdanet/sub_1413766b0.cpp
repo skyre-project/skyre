@@ -13,9 +13,9 @@ extern "C" void FixedStringW_Append(bnet::WideString<0xFD0>* self, const wchar_t
 extern "C" Header* sub_1413766b0(const Header* first, const Header* last, Header* to) {
     for (; first != last; ++first, ++to) {
         to->name.Clear();
-        FixedStringW_48_Append(&to->name, first->name.Get(), first->name.length);
+        FixedStringW_48_Append(&to->name, first->name.Get(), first->name.Length());
         to->value.Clear();
-        FixedStringW_Append(&to->value, first->value.Get(), first->value.length);
+        FixedStringW_Append(&to->value, first->value.Get(), first->value.Length());
     }
     return to;
 }

@@ -38,7 +38,7 @@ __forceinline void TakeBlock(Callbacks* self, Callbacks* other) {
 }
 }
 
-extern "C" Callbacks* sub_1413916e0(Callbacks* self, Callbacks* other) {
+extern "C" Callbacks* sub_1413916e0(Callbacks* self, Callbacks* other) noexcept {
     DestroyItems(self);
     self->size = 0;
     if (other->IsInline()) {

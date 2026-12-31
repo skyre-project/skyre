@@ -13,7 +13,7 @@ struct Struct_1412ac3d0_a1 {
 static_assert(sizeof(Struct_1412ac3d0_a1) == 0x18, "Struct_1412ac3d0_a1 layout");
 }
 
-extern "C" void* sub_1412ac3d0(Struct_141299bd0* self) {
+extern "C" void* sub_1412ac3d0(Struct_141299bd0* self) noexcept {
     try {
         void (*function)(void*) = *(void (**)(void*))(&self->releaseFunction);
         if (function)

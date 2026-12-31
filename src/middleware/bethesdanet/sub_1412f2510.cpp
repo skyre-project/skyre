@@ -48,7 +48,7 @@ struct Record {
 };
 static_assert(offsetof(Record, unk088) == 0x88 && offsetof(Record, time) == 0xE0, "Record layout");
 static_assert(offsetof(Record, unk130) == 0x130 && offsetof(Record, unk148) == 0x148, "Record layout");
-extern "C" void* ModTime_ctor(Time* self, const TimeSource* source);  // 1412869a0: constructor
+extern "C" void* PurchaseLimit_ctor(Time* self, const TimeSource* source);  // 1412869a0: constructor
 
 static __forceinline void Construct(msvc::String* text) {
     text->size = 0;
@@ -85,7 +85,7 @@ extern "C" Record* sub_1412f2510(Record* self) {
     nothing.kind = 0;
     nothing.hasOffset = false;
     nothing.has20 = false;
-    ModTime_ctor(&self->time, &nothing);
+    PurchaseLimit_ctor(&self->time, &nothing);
     Construct(&self->unk0f8);
     Construct(&self->unk110);
     self->unk128 = false;

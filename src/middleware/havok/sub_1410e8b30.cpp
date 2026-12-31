@@ -3,31 +3,12 @@
 #include "havok_array_copy.h"
 #include "havok_mesh_builder.h"
 #include "havok_tjunctions.h"
+#include "types/hkpCompressedMeshShapeBuilder.h"
 
 using namespace havok;
 
 namespace {
-struct Builder {  // hkpCompressedMeshShapeBuilder  src: HAVOK_SDK
-    float error;                        // 00
-    float overlapRatio;                 // 04
-    int stripperPasses;                 // 08
-    bool weldVertices;                  // 0C
-    bool preserveTjunctions;            // 0D
-    float TjunctionTolerance;           // 10
-    float weldTolerance;                // 14
-    unsigned char _pad_18[0x20];
-    clib::hkArrayOf<ProximityInfo> Tjunctions;         // 38
-    clib::hkArrayOf<clib::hkVector4f> weldedVertices;  // 48
-    unsigned char _pad_58[0x34];
-    int numDegenerate;  // 8C  in the statistics
-    unsigned char _pad_90[0x48];
-    Geometry geometry;  // D8
-    unsigned char _pad_F8[8];
-    int TjunctionsBase;  // 100
-};
-static_assert(offsetof(Builder, numDegenerate) == 0x8C && offsetof(Builder, geometry) == 0xD8 && offsetof(Builder, TjunctionsBase) == 0x100,
-              "mesh builder prefix layout");
-
+using Builder = hkpCompressedMeshShapeBuilder;
 using Mapping = clib::hkArrayOf<TriangleMapping>;
 }
 
@@ -50,7 +31,7 @@ extern "C" void sub_1410e8b30(Builder* self, Mapping* mapping) {
             hkGeometryUtils_weldVertices_0d4e0(&self->geometry, self->weldTolerance, false, &vertexMap, &triangleMap);
             for (int i = 0; i < triangleMap.size; ++i) {
                 if (triangleMap.items[i] == -1) {
-                    ++self->numDegenerate;
+                    ++self->statistics.numDegenerate;
                     continue;
                 }
                 const TriangleMapping& triangle = mapping->items[i];

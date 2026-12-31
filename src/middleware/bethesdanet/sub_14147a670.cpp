@@ -14,9 +14,9 @@ struct Struct_14147a670_self {
 static_assert(sizeof(Struct_14147a670_self) == 0x1C0, "Struct_14147a670_self layout");
 }
 
-extern "C" void bnet_SharedMutex_lock_shared();  // 141382200
-extern "C" void bnet_SharedMutex_unlock_shared();  // 141382260
-extern "C" bool bnet_Task_IsFinished(void* self);  // 141382d00
+extern "C" void bnet_SharedMutex_lock_shared() throw(...);  // 141382200
+extern "C" void bnet_SharedMutex_unlock_shared() throw(...);  // 141382260
+extern "C" bool bnet_Task_IsFinished(void* self) throw(...);  // 141382d00
 
 namespace {
 struct SharedLockGuard {
@@ -31,7 +31,7 @@ struct SharedLockGuard {
 }
 
 // locals: src: GUESS (confidence: medium) (named from their use)
-extern "C" bool sub_14147a670(Struct_14147a670_self* self) {
+extern "C" bool sub_14147a670(Struct_14147a670_self* self) throw(...) {
     bool finished;
     {
         SharedLockGuard g((char*)&self->lock);

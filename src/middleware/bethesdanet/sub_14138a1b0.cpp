@@ -22,7 +22,8 @@ extern "C" void JsonWriter_BeginObject(JsonWriter* self);  // 141301070: begins 
 extern "C" void JsonWriter_EndObject(JsonWriter* self);  // 1413010b0: ends it
 extern "C" void JsonWriter_BeginMember(JsonWriter* self);  // 1413006c0: the separator between two members
 extern "C" void JsonWriter_WriteKey(JsonWriter* self, const char* name);  // 1413005b0: the name in quotes and a colon
-extern "C" String* JsonText_FromString(String* self, const char* text);  // 141300150: the text in quotes
+static_assert(sizeof(String) == 0x728, "String");
+extern "C" String JsonText_FromString(const char* text);  // 141300150: the text in quotes
 extern "C" void FixedString_Append_8b8d0(JsonWriter* self, const char* text);  // 14128b8d0: Append
 extern "C" const char* bnet_GetLanguageTag_Thunk(int language);  // 14128f360: its name
 extern "C" Connection* bnet_Session_GetNotifications(void* session);  // 141308a40: its connection to the notification service
@@ -34,9 +35,7 @@ constexpr unsigned short kSetLanguage = 2;
 static __forceinline void WriteText(JsonWriter* json, const char* name, const char* value) {
     JsonWriter_BeginMember(json);
     JsonWriter_WriteKey(json, name);
-    String text;
-    FixedString_Append_8b8d0(json, JsonText_FromString(&text, value)->Get());
-    ((bnet::Vector<char>*)&text)->FreeBlock();
+    FixedString_Append_8b8d0(json, JsonText_FromString(value).Get());
 }
 
 extern "C" AsyncOperationProxy* sub_14138a1b0(AsyncOperationProxy* result, msvc::SharedPointer* session, int language, void* unk4, void* unk5, void* unk6) {
@@ -45,10 +44,9 @@ extern "C" AsyncOperationProxy* sub_14138a1b0(AsyncOperationProxy* result, msvc:
     JsonWriter_BeginObject(&json);
     WriteText(&json, "language", bnet_GetLanguageTag_Thunk(language));
     JsonWriter_EndObject(&json);
-    TextView body = {json.text.Get(), json.text.length};
+    TextView body = {json.text.Get(), json.text.Length()};
     bnet_Connection_SendText_Locked(bnet_Session_GetNotifications(session->object), result, 0, kSetLanguage, unk4, &body, unk5, unk6);
     bnet_Buffer_dtor_89b60(json.unk1020);
-    ((bnet::Vector<char>*)&json.text)->FreeBlock();
     if (session->count)
         session->count->Release();
     return result;

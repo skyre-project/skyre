@@ -11,12 +11,11 @@
 #include "types/GFxDisplayContext.h"
 #include "types/GFxFontCacheManagerImpl.h"
 #include "types/GFxGlyphNode.h"
-#include "types/GFxShapeBase.h"
 #include "types/GImageInfoBase.h"
 #include "types/Struct_140e6d4d0.h"
-#include "types/Struct_140ea11b0.h"
+#include "types/GFxGlyphDynaSlot.h"
+#include "types/GFxShapeBase.h"
 #include "types/Struct_140e6ed20.h"
-#include "types/Struct_140e9ef80.h"
 #include <math.h>
 #include <string.h>
 #include "global_names.h"
@@ -163,14 +162,6 @@ struct Struct_140e71250_a0_3 {
 }
 
 namespace {
-// Struct_140e71250_x10: the fields this code uses; src: SHAPE (3 accesses, class not known)
-struct Struct_140e71250_x10 {
-    unsigned char _pad_0[0x40];
-    unsigned short textureFlags;  // 40  src: GUESS (medium)
-};
-}
-
-namespace {
 // Struct_140e71250_lines: the fields this code uses; src: SHAPE (2 accesses, class not known)
 struct Struct_140e71250_lines {
     unsigned char _pad_0[0x8];
@@ -200,7 +191,7 @@ struct Struct_140e71250_140e71250 {
     unsigned char styleFlags;                // 0B  src: GUESS (medium)
     unsigned char blurX;                // 0C  src: GUESS (medium)
     unsigned char _pad_D[0x3];
-    char* slot;                        // 10  src: GUESS (medium)
+    GFxGlyphNode* slot;                        // 10  src: GUESS (medium)
     unsigned short scaledSize;               // 18  src: GUESS (medium)
     unsigned short rasterScale;               // 1A  src: GUESS (low)
     unsigned char _pad_1C[0x4];
@@ -413,7 +404,7 @@ static_assert(sizeof(GlyphKey) == 0x10, "GlyphKey");
 
 struct GlyphRec {  // 0x30 batch entry (array at a2+0x20)
     GlyphKey key;                       // +0x00
-    char* slot;                         // +0x10 raster cache slot
+    GFxGlyphNode* slot;                         // +0x10 raster cache slot
     u16 w18;                            // +0x18
     u16 w1a;                            // +0x1a
     u32 pad1c;                          // +0x1c
@@ -645,7 +636,7 @@ extern "C" void sub_140e71250(GFxFontCacheManagerImpl* cache /* src: GUESS (medi
                         if (k.glyph >= 0xffff)
                             k.glyph = 0xffff;
 
-                        Struct_140ea11b0* gl = 0;
+                        GFxShapeBase* gl = 0;
                         bool cachedHit = false;
                         float sz = (float)(int)(r[2] & 0xfff);
                         if (r[3] & 0x10)
@@ -677,16 +668,16 @@ extern "C" void sub_140e71250(GFxFontCacheManagerImpl* cache /* src: GUESS (medi
                             u32 f10 = *(u32*)&((Struct_140e71250_fmtObj*)fmtObj)->formatFlags;
                             char b5 = ((u8)(f10 >> 1) | (u8)(sf >> 3)) & 1;
                             char b6 = ((u8)(sf >> 4) | *(u8*)&((Struct_140e71250_fmtObj*)fmtObj)->formatFlags) & 1;
-                            gl = (Struct_140ea11b0*)GFxFontCacheManagerImpl_GetGlyphShape_NoLock((char*)cache, k.font, k.glyph, rsz, b5, b6, sx, sy, (*(u8*)&((Struct_140e71250_a5_2*)style)->outlineFlags >> 1) & 0xf,
+                            gl = GFxFontCacheManagerImpl_GetGlyphShape_NoLock((char*)cache, k.font, k.glyph, rsz, b5, b6, sx, sy, (*(u8*)&((Struct_140e71250_a5_2*)style)->outlineFlags >> 1) & 0xf,
                                                                                                  (char*)(void*)a4->pLog);
                             if (gl) {
                                 raster = true;
                                 float gr[4] = {0.0f, 0.0f, 0.0f, 0.0f};
-                                if ((u8)gl->unk38 & 0x10) {
-                                    gr[0] = gl->unk08;
-                                    gr[2] = gl->unk10;
-                                    gr[1] = gl->unk0C;
-                                    gr[3] = gl->unk14;
+                                if (gl->Flags & GFxShapeBase::kValidBounds) {
+                                    gr[0] = gl->Bound.Left;
+                                    gr[2] = gl->Bound.Right;
+                                    gr[1] = gl->Bound.Top;
+                                    gr[3] = gl->Bound.Bottom;
                                 } else {
                                     u32 gi = r[0];
                                     if (r[0] >= 0xffff)
@@ -711,7 +702,7 @@ extern "C" void sub_140e71250(GFxFontCacheManagerImpl* cache /* src: GUESS (medi
                                                                    &rec.w18, &rec.w1a);
                                 sfl = *(u8*)&((Struct_140e71250_a5_2*)style)->styleFlags;
                                 kfl = k.flags;
-                                if ((sfl & 1) && !(*(u8*)&((Struct_140e71250_a5_2*)style)->outlineFlags & 1) && (u8)gl->designSize == 0 && !cachedHit &&
+                                if ((sfl & 1) && !(*(u8*)&((Struct_140e71250_a5_2*)style)->outlineFlags & 1) && gl->HintedGlyphSize == 0 && !cachedHit &&
                                     *(u8*)&((Struct_140e71250_a5_2*)style)->blurX == 0) {
                                     float need = (gr[2] - gr[0]) * (float)(int)k.size * 0.0009765625f * 3.0f;
                                     float avail = (float)(u32)((u32)cache->Cache_MaxSlotHeight - 2 * (u32)cache->Cache_SlotPadding);
@@ -779,13 +770,13 @@ extern "C" void sub_140e71250(GFxFontCacheManagerImpl* cache /* src: GUESS (medi
                                 rec.wce = (*(u64(__fastcall**)(char*))(F_(char*, obj, 0) + 0x10))(obj);
                             }
                         } else {
-                            char* slot = (char*)GFxGlyphRasterCache_GetGlyph((char*)&cache->glyphRasterCache, ((Struct_140e71250_unk68*)(*(char**)(void**)&a4->pRenderConfig))->renderer, &k, cachedHit,
+                            GFxGlyphNode* slot = GFxGlyphRasterCache_GetGlyph((char*)&cache->glyphRasterCache, ((Struct_140e71250_unk68*)(*(char**)(void**)&a4->pRenderConfig))->renderer, &k, cachedHit,
                                                                              gl, w18, (void*)a4->pLog);
                             rec.slot = slot;
                             if (slot) {
-                                u64 si = *(u16*)&((Struct_140e71250_x10*)(*(char**)&((Struct_140e9ef80*)slot)->textureSlot))->textureFlags & 0x3fff;
+                                u64 si = slot->pSlot->TextureId & 0x3fff;
                                 rec.tex = F_(u64, cache, si * 0x28 + 0xe8);
-                                *(u16*)&((Struct_140e71250_x10*)(*(char**)&((Struct_140e9ef80*)slot)->textureSlot))->textureFlags |= 0x8000;
+                                slot->pSlot->TextureId |= 0x8000;
                             } else {
                                 if (gl) {
                                     Struct_140e71250_log* log = (Struct_140e71250_log*)(void*)a4->pLog;
@@ -1031,28 +1022,28 @@ extern "C" void sub_140e71250(GFxFontCacheManagerImpl* cache /* src: GUESS (medi
                     glyphIdx = gi + 1;
                     char* e = F_(char*, recArr, 0) + 0x30 * (u64)gi;
                     BucketVal* bv = findBucket((char*)pmemAddr->batchTable, *(u64*)&((Struct_140e71250_140e71250*)e)->texture, layer);
-                    char* slot = ((Struct_140e71250_140e71250*)e)->slot;
+                    GFxGlyphNode* slot = ((Struct_140e71250_140e71250*)e)->slot;
                     bool snap = false;
                     float* q = (float*)((Struct_140e71250_unk08_el*)pmemAddr->glyphRects)[(u64)(u32)(bv->used + bv->start)].quad;
                     if (slot) {
                         if ((u8)cache->LockAllInFrame == 0) {
-                            *(u16*)&((Struct_140e71250_x10*)(*(char**)&((Struct_140e9ef80*)slot)->textureSlot))->textureFlags &= 0x7fff;
+                            slot->pSlot->TextureId &= 0x7fff;
                             slot = ((Struct_140e71250_140e71250*)e)->slot;
                         }
-                        float u0 = (float)(int)(*(u16*)&((Struct_140e9ef80*)slot)->unk28 + 1) * cache->Cache_ScaleU;
+                        float u0 = (float)(int)(slot->Rect.x + 1) * cache->Cache_ScaleU;
                         q[4] = u0;
-                        float v0 = (float)(int)(*(u16*)&((Struct_140e9ef80*)slot)->unk2A + 1) * cache->Cache_ScaleV;
+                        float v0 = (float)(int)(slot->Rect.y + 1) * cache->Cache_ScaleV;
                         q[5] = v0;
-                        q[6] = (float)(int)(*(u16*)&((Struct_140e9ef80*)slot)->unk2C - 2) * cache->Cache_ScaleU + u0;
-                        q[7] = (float)(int)(*(u16*)&((Struct_140e9ef80*)slot)->unk2E - 2) * cache->Cache_ScaleV + v0;
+                        q[6] = (float)(int)(slot->Rect.w - 2) * cache->Cache_ScaleU + u0;
+                        q[7] = (float)(int)(slot->Rect.h - 2) * cache->Cache_ScaleV + v0;
                         u32 div = ((*(u8*)&((Struct_140e71250_140e71250*)e)->styleFlags & 4) | 2u) >> 1;
                         float fdiv = div;
-                        float x0 = (float)(int)(*(u16*)&((Struct_140e9ef80*)slot)->unk28 - *(short*)&((Struct_140e9ef80*)slot)->unk30 + 1) * 20.0f / fdiv;
+                        float x0 = (float)(int)(slot->Rect.x - slot->Origin.x + 1) * 20.0f / fdiv;
                         q[0] = x0;
-                        float y0 = (float)(int)(*(u16*)&((Struct_140e9ef80*)slot)->unk2A - *(short*)&((Struct_140e9ef80*)slot)->unk32 + 1) * 20.0f;
+                        float y0 = (float)(int)(slot->Rect.y - slot->Origin.y + 1) * 20.0f;
                         q[1] = y0;
-                        q[2] = (float)(int)(*(u16*)&((Struct_140e9ef80*)slot)->unk2C - 2) * 20.0f / fdiv + x0;
-                        q[3] = (float)(int)(*(u16*)&((Struct_140e9ef80*)slot)->unk2E - 2) * 20.0f + y0;
+                        q[2] = (float)(int)(slot->Rect.w - 2) * 20.0f / fdiv + x0;
+                        q[3] = (float)(int)(slot->Rect.h - 2) * 20.0f + y0;
                         if (div == 1 && !nonDegenerate && *(u8*)&((Struct_140e71250_140e71250*)e)->blurX == 0)
                             snap = true;
                         float sc;

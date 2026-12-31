@@ -47,7 +47,7 @@ extern "C" __int64 sub_140d11640(long long* self) {
             Struct_140d11640_v5* hashEntry = (Struct_140d11640_v5*)(offset + *self);
             if (hashEntry->nextIndex != (__int64)0xFFFFFFFFFFFFFFFEull) {
                 Struct_140d11640_v6* unk18 = (Struct_140d11640_v6*)hashEntry->name;
-                if ((unk18->refCount)-- == 1)
+                if (--unk18->refCount == 0)
                     GASStringNode_ReleaseNode((Obj*)unk18);
                 GASValue_DropRefs_IfNeeded(&hashEntry->memberValue);
                 hashEntry->nextIndex = 0xFFFFFFFFFFFFFFFEull;

@@ -14,7 +14,7 @@ static_assert(sizeof(Struct_1412d1950_cb) == 0x10, "Struct_1412d1950_cb layout")
 }
 typedef void* (*FnCb)(void*);
 typedef void (*VFn)(void*);
-extern "C" void* sub_1412d1950(void** callable /* src: GUESS (medium) */) {
+extern "C" void* sub_1412d1950(void** callable /* src: GUESS (medium) */) noexcept {
     try {
         Struct_1412d1950_cb* cb = (Struct_1412d1950_cb*)callable[0x11];
         if (cb) {

@@ -15,7 +15,9 @@ extern "C" void ConvertPageInfo(const void* json, void* pageInfo, long long* err
 extern "C" void bnet_Mods_ConvertListContent(const void* json, void* content, long long* error, const void* request);  // 141400670: converts one entry
 
 extern "C" void sub_1414006e0(const void* json, ContentList* list, long long* error, const void* request) {
-    JsonReadContext context = BeginJson("ConvertListContentResponse", json, error, request);
-    if (ReadJsonObject_ec890(&context, kJsonRoot, ConvertPageInfo, list->pageInfo))
-        bnet_Json_ReadArray_ec100(&context, "data", bnet_Mods_ConvertListContent, list->contents, false, false);
+    const JsonReadContext lists = {"ConvertListContentResponse", json, error, request};
+    const JsonReadContext objects = {"ConvertListContentResponse", json, error, request};
+    *error = 0;
+    if (ReadJsonObject_ec890(&objects, kJsonRoot, ConvertPageInfo, list->pageInfo))
+        bnet_Json_ReadArray_ec100(&lists, "data", bnet_Mods_ConvertListContent, list->contents, false, false);
 }

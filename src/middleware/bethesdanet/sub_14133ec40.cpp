@@ -57,7 +57,7 @@ extern "C" DigestText* sub_14133ec40(DigestText* result, const char* path) {
         bnet::SetEmpty((bnet::Vector<char>*)result);
         result->length = 0;
         result->text[0] = 0;
-        result->last = result->first;
+        result->heap.last = result->heap.first;
     } else {
         Digest digest;
         sub_1413db3f0(&digest);

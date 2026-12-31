@@ -30,9 +30,9 @@ extern "C" void** sub_1409c6380(SkyrimScript__QuestCallbackMgr* self /* src: GUE
     ((void**)self)[1] = SkyrimScript_QuestCallbackMgr_vftable_BSTEventSink;
     ((void**)self)[2] = SkyrimScript_QuestCallbackMgr_vftable_BSTEventSink_2;
     ScriptEventSourceHolder* holder1 = (ScriptEventSourceHolder*)ScriptEventSourceHolder::GetSingleton();  // src: GUESS (low) singleton pointer
-    BSTEventSource_TESQuestStageItemDoneEvent_RemoveEventSink(&holder1->__vftable_BSTEventSource__AA8, self);
+    BSTEventSource_TESQuestStageItemDoneEvent_RemoveEventSink(&static_cast<BSTEventSourceT<TESQuestStageItemDoneEvent>&>(*holder1), self);
     ScriptEventSourceHolder* holder2 = (ScriptEventSourceHolder*)ScriptEventSourceHolder::GetSingleton();  // src: GUESS (low) singleton pointer
-    ListenerSet_Remove_ccaa0(&holder2->__vftable_BSTEventSource__B00, (void**)self + 1);
+    ListenerSet_Remove_ccaa0(&static_cast<BSTEventSourceT<TESQuestStartStopEvent>&>(*holder2), (void**)self + 1);
     Opaque_1409c6380_holder3* holder3 = (Opaque_1409c6380_holder3*)ScriptEventSourceHolder::GetSingleton();  // src: GUESS (low) singleton pointer
     BSTEventSource_RemoveListener_cc910(holder3, (void**)self + 2);
     SkyrimScript_QuestCallbackMgr_ClearEventProcessedCallbacks((char*)self + 0xa0, (void*)EmptyFunction_cb8f0, true);

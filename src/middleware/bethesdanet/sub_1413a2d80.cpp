@@ -12,7 +12,7 @@ extern "C" void operator_delete_sized();  // 1415a743c
 extern "C" void sub_1415a743c_sized(void* self, unsigned int size);
 #pragma comment(linker, "/alternatename:sub_1415a743c_sized=sub_1415a743c")
 
-extern "C" void* sub_1413a2d80(Struct_14134b620* self, unsigned int flags /* src: GUESS (medium) */) {
+extern "C" void* sub_1413a2d80(Struct_14134b620* self, unsigned int flags /* src: GUESS (medium) */) noexcept {
     self->unk00 = bnet_Wallet_ServerlessRequest_Base_vftable;
     void (*fn)(void*) = *(void (**)(void*))(&self->callbackDeleter);
     if (fn)

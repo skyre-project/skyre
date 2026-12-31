@@ -3,80 +3,18 @@
 // against the world, either through the broad phase or, without one, against the job's trees (two AABB trees and a
 // kd-tree); then the job is finished and the next one taken.
 #include "havok_object.h"
+#include "havok_ray_cast_jobs.h"
 #include "havok_stack_memory.h"
 #include "havok_timer.h"
+#include "types/hkpProcessCollisionInput.h"
 #include "global_names.h"  // global names
 
 using namespace havok;
 
 namespace {
-struct Struct_141126b40_input {  // hkpCollisionInput (the part used here)  src: GUESS (confidence: medium)
-    unsigned char unk00[0x18];
-    void* filter;  // 18 the world's collision filter
-};
-static_assert(sizeof(Struct_141126b40_input) == 0x20, "Struct_141126b40_input layout");
-
-// hkpWorldRayCastCommand  src: HAVOK_SDK (names only)
-struct Struct_141126b40_command {
-    __m128 from;                                // 00 rayInput
-    __m128 to;                                  // 10
-    unsigned char enableShapeCollectionFilter;  // 20
-    unsigned char unk21[3];
-    unsigned int filterInfo;  // 24
-    unsigned char unk28[8];
-    void* results;                      // 30
-    int resultsCapacity;                // 38
-    int numResultsOut;                  // 3C
-    unsigned char useCollector;         // 40  src: GUESS (confidence: low)
-    unsigned char unk41;                // 41
-    unsigned char unk42[0xE];
-};
-static_assert(sizeof(Struct_141126b40_command) == 0x50, "Struct_141126b40_command layout");
-using RayCastCommand = Struct_141126b40_command;
-
-// One ray of a bundle command (hkpWorldRayCastInput)  src: HAVOK_SDK (names only)
-struct Struct_141126b40_ray_input {
-    __m128 from;                                // 00
-    __m128 to;                                  // 10
-    unsigned char enableShapeCollectionFilter;  // 20
-    unsigned char unk21[3];
-    unsigned int filterInfo;  // 24
-    unsigned char unk28[8];
-};
-static_assert(sizeof(Struct_141126b40_ray_input) == 0x30, "Struct_141126b40_ray_input layout");
-
-// hkpWorldRayCastBundleCommand  src: HAVOK_SDK (names only)
-struct Struct_141126b40_bundle {
-    Struct_141126b40_ray_input rays[4];  // 00
-    int numActiveRays;                   // C0
-    unsigned char unkC4[4];
-    void* results[4];  // C8
-    unsigned char unkE8[8];
-    int numResultsOut[4];               // F0
-    unsigned char useCollector;         // 100  src: GUESS (confidence: low)
-    unsigned char unk101[0xF];
-};
-static_assert(sizeof(Struct_141126b40_bundle) == 0x110, "Struct_141126b40_bundle layout");
-using BundleCommand = Struct_141126b40_bundle;
-
-// hkpWorldRayCastJob  src: HAVOK_SDK (names only)
-struct Struct_141126b40_job {
-    unsigned char unk00[0x28];
-    const Struct_141126b40_input* collisionInput;  // 28
-    unsigned char unk30[8];
-    RayCastCommand* commands;           // 38
-    int numCommands;                    // 40
-    unsigned char unk44[4];
-    BundleCommand* bundleCommands;      // 48
-    int numBundleCommands;              // 50
-    unsigned char unk54[4];
-    void* broadphase;                   // 58
-    void* aabbTree16;                   // 60  src: GUESS (confidence: low)
-    void* aabbTree;                     // 68  src: GUESS (confidence: low)
-    void* kdTree;                       // 70  src: GUESS (confidence: medium)
-};
-static_assert(sizeof(Struct_141126b40_job) == 0x78, "Struct_141126b40_job layout");
-using RayCastJob = Struct_141126b40_job;
+using RayCastCommand = hkpWorldRayCastCommand;
+using BundleCommand = hkpWorldRayCastBundleCommand;
+using RayCastJob = hkpWorldRayCastJob;
 
 // hkpFixedBufferRayHitCollector, built in place  src: HAVOK_SDK (names only)
 struct Struct_141126b40_fixed_collector {
@@ -142,13 +80,13 @@ extern "C" char vtbl_141a98718[];  // hkAabbTreeQueryUtils<hkAabbTreeData::hkAab
 extern "C" char vtbl_141a98640[];  // hkAabbTreeQueryUtils<hkAabbTreeData::hkAabbTreeAabb16, unsigned short>::Collector
 
 extern "C" unsigned int hkJobQueue_finishJobAndGetNextJob(void* queue, void* finishedJob, void* nextJob, int waitStatus);  // 140bf9980: hkJobQueue::finishJobAndGetNextJob
-extern "C" void sub_14115d0b0(void* tree, Ray* rays, RayCastCommand* commands, void* filter, CpuCollector* collectors, void* scratch, int count);
-extern "C" void sub_14115cc00(void* tree, Ray* rays, RayCastCommand* commands, void* filter, CpuCollector* collectors, void* scratch, int count);
-extern "C" void hkTreeRayCastJobUtil_castRayKdTree(void* kdTree, RayCastCommand* command, void* filter, FixedCollector* collector, void* a5, void* a6, void* a7, void* a8);  // 14115bd20: hkTreeRayCastJobUtil::castRayKdTree
-extern "C" void sub_14115c620(void* tree, BundleCommand* bundle, void* filter, __m128* fractions, void* a5, void* a6, void* a7, void* a8, void* a9);
-extern "C" void sub_14115c1f0(void* tree, BundleCommand* bundle, void* filter, __m128* fractions, void* a5, void* a6, void* a7, void* a8, void* a9);
-extern "C" void hkTreeRayCastJobUtil_castRayBundleKdTree(void* kdTree, BundleCommand* bundle, void* filter, __m128* fractions, void* a5, void* a6, void* a7, void* a8, void* a9);  // 14115be60
-extern "C" long long hkCpuWorldRayCastJob_CastOne(void* broadphase, RayCastCommand* command, CpuCollector* collector, FixedCollector* fixedCollector);  // 1411272a0
+extern "C" void sub_14115d0b0(const void* tree, Ray* rays, RayCastCommand* commands, void* filter, CpuCollector* collectors, void* scratch, int count);
+extern "C" void sub_14115cc00(const void* tree, Ray* rays, RayCastCommand* commands, void* filter, CpuCollector* collectors, void* scratch, int count);
+extern "C" void hkTreeRayCastJobUtil_castRayKdTree(const void* kdTree, RayCastCommand* command, void* filter, FixedCollector* collector, void* a5, void* a6, void* a7, void* a8);  // 14115bd20: hkTreeRayCastJobUtil::castRayKdTree
+extern "C" void sub_14115c620(const void* tree, BundleCommand* bundle, void* filter, __m128* fractions, void* a5, void* a6, void* a7, void* a8, void* a9);
+extern "C" void sub_14115c1f0(const void* tree, BundleCommand* bundle, void* filter, __m128* fractions, void* a5, void* a6, void* a7, void* a8, void* a9);
+extern "C" void hkTreeRayCastJobUtil_castRayBundleKdTree(const void* kdTree, BundleCommand* bundle, void* filter, __m128* fractions, void* a5, void* a6, void* a7, void* a8, void* a9);  // 14115be60
+extern "C" long long hkCpuWorldRayCastJob_CastOne(const void* broadphase, RayCastCommand* command, CpuCollector* collector, FixedCollector* fixedCollector);  // 1411272a0
 
 namespace {
 __forceinline void InitCpuCollector(CpuCollector& collector) {
@@ -176,8 +114,8 @@ __forceinline void InitFixedCollector(FixedCollector& collector) {
 // The ray of a command: its start, and 1 / its direction (nearly FLT_MAX where it does not move).
 __forceinline Ray MakeRay(const RayCastCommand& command) {
     Ray ray;
-    ray.origin = command.from;
-    const __m128 direction = _mm_sub_ps(command.to, command.from);
+    ray.origin = *(const __m128*)&command.rayInput.from;
+    const __m128 direction = _mm_sub_ps(*(const __m128*)&command.rayInput.to, *(const __m128*)&command.rayInput.from);
     const __m128 still = _mm_cmpeq_ps(direction, _mm_setzero_ps());
     __m128 safe = _mm_or_ps(_mm_and_ps(still, _mm_set1_ps(1.0f)), _mm_andnot_ps(still, direction));
     safe = _mm_shuffle_ps(safe, _mm_unpackhi_ps(safe, _mm_set1_ps(1.0f)), 0xC4);
@@ -219,8 +157,8 @@ extern "C" unsigned int sub_141126b40(void* queue /* src: GUESS (high) */, RayCa
             collectors[i].unk90 = _mm_set1_ps(1.0f);
             collectors[i].filter = filter;
         }
-        sub_14115d0b0(job->aabbTree16, rays.data, commands, filter, collectors, scratch, count);
-        sub_14115cc00(job->aabbTree, rays.data, commands, filter, collectors, scratch, count);
+        sub_14115d0b0(job->aabbTree, rays.data, commands, filter, collectors, scratch, count);
+        sub_14115cc00(job->aabbTree16, rays.data, commands, filter, collectors, scratch, count);
         StackFree(scratch, kScratchBytes);
         for (int i = kCollectors - 1; i >= 0; --i) {  // the collectors' destructors: down to the bases
             collectors[i].vtbls[3] = vtbl_141a98640;
@@ -238,15 +176,15 @@ extern "C" unsigned int sub_141126b40(void* queue /* src: GUESS (high) */, RayCa
 
         FixedCollector fixedCollector;
         InitFixedCollector(fixedCollector);
-        void* kdTree = job->kdTree;
+        const void* kdTree = job->kdTree;
         RayCastCommand* command = job->commands;
         for (int i = job->numCommands; i > 0; --i, ++command)
             hkTreeRayCastJobUtil_castRayKdTree(kdTree, command, filter, &fixedCollector, nullptr, nullptr, nullptr, nullptr);
         BundleCommand* bundle = job->bundleCommands;
         for (int i = job->numBundleCommands; i > 0; --i, ++bundle) {
             alignas(16) __m128 fractions = _mm_set1_ps(1.0f);
-            sub_14115c620(job->aabbTree16, bundle, filter, &fractions, nullptr, nullptr, nullptr, nullptr, nullptr);
-            sub_14115c1f0(job->aabbTree, bundle, filter, &fractions, nullptr, nullptr, nullptr, nullptr, nullptr);
+            sub_14115c620(job->aabbTree, bundle, filter, &fractions, nullptr, nullptr, nullptr, nullptr, nullptr);
+            sub_14115c1f0(job->aabbTree16, bundle, filter, &fractions, nullptr, nullptr, nullptr, nullptr, nullptr);
             hkTreeRayCastJobUtil_castRayBundleKdTree(kdTree, bundle, filter, &fractions, nullptr, nullptr, nullptr, nullptr, nullptr);
         }
     } else {
@@ -265,15 +203,15 @@ extern "C" unsigned int sub_141126b40(void* queue /* src: GUESS (high) */, RayCa
         BundleCommand* bundle = job->bundleCommands;
         for (int i = job->numBundleCommands; i > 0; --i, ++bundle) {
             for (int k = 0; k < bundle->numActiveRays; ++k) {
-                const Struct_141126b40_ray_input& input = bundle->rays[k];
+                const hkpWorldRayCastInput& input = bundle->rays[k];
                 RayCastCommand single;
-                single.enableShapeCollectionFilter = input.enableShapeCollectionFilter;
-                single.filterInfo = input.filterInfo;
+                single.rayInput.enableShapeCollectionFilter = input.enableShapeCollectionFilter;
+                single.rayInput.filterInfo = input.filterInfo;
                 single.results = bundle->results[k];
                 single.useCollector = bundle->useCollector;
-                single.unk41 = 0;
-                single.from = input.from;
-                single.to = input.to;
+                single.stopAfterFirstHit = 0;
+                single.rayInput.from = input.from;
+                single.rayInput.to = input.to;
                 single.resultsCapacity = 1;
                 single.numResultsOut = 0;
                 collector.earlyOutHitFraction = 1.0f;

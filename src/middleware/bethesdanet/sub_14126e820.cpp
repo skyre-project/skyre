@@ -2,6 +2,6 @@
 // Frees the vector's storage, if it has any.
 #include "bnet_support.h"
 
-extern "C" void sub_14126e820(bnet::Vector<char>* vector) {
+extern "C" void sub_14126e820(bnet::Vector<char>* vector) noexcept {
     vector->FreeBlock();
 }

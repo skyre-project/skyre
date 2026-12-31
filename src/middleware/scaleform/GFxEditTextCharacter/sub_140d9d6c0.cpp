@@ -5,8 +5,8 @@
 #include "types/GString__DataDesc.h"
 #include "types/GFxCharacterHandle.h"
 #include "types/Struct_140d93fc0.h"
-#include "types/Struct_140d8f7e0.h"
-#include "types/Struct_140d8f0a0.h"
+#include "types/GFxTextEditorKit.h"
+#include "types/GFxTextDocView.h"
 #include "types/GFxEditTextCharacter.h"
 #include "types/Struct_140d9d6c0.h"
 #include <intrin.h>
@@ -340,11 +340,11 @@ extern "C" long long sub_140d9d6c0(GFxEditTextCharacter* self, char* text /* src
             GFxTextDocView_SetText_4ffd0((char*)self->textDocView, putf8str, -1);
         }
     }
-    Struct_140d8f0a0* unk118 = (Struct_140d8f0a0*)self->textDocView;
-    Struct_140d8f7e0* unk180 = unk118->editorKit;
+    GFxTextDocView* unk118 = (GFxTextDocView*)self->textDocView;
+    GFxTextEditorKit* unk180 = unk118->pEditorKit;
     if (unk180) {
-        if ((unk180->editorFlags & 1) == 0) {
-            unsigned long long textLength = StyledText_GetTextLength((char*)unk118->styledText);
+        if ((unk180->Flags & 1) == 0) {
+            unsigned long long textLength = StyledText_GetTextLength((char*)unk118->pDocument);
             if (GFxTextEditorKit_GetCursorPos(((Struct_140d9d6c0_x118*)(*(char**)&self->textDocView))->editorKit) > textLength) GFxTextEditorKit_SetCursorPos(((Struct_140d9d6c0_x118*)(*(char**)&self->textDocView))->editorKit, textLength, 0);
         }
     }

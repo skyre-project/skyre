@@ -226,7 +226,7 @@ void AIProcess::PackageDone(Actor* actor /* src: GUESS (medium) */, TESPackage* 
         unsigned id = item->formID;  // src: GUESS (medium)
         ScriptEventSourceHolder* hub = (ScriptEventSourceHolder*)ScriptEventSourceHolder::GetSingleton();  // src: GUESS (medium)  -- ScriptEventSourceHolder singleton
         Event ev(ref, id);  // src: GUESS (medium)
-        BSTEventSource_TESPackageEvent_Notify(&hub->__vftable_BSTEventSource__948, &ev);  // the event source at +0x948
+        BSTEventSource_TESPackageEvent_Notify(&static_cast<BSTEventSourceT<TESPackageEvent>&>(*hub), &ev);  // the event source at +0x948
     }
     bool owned = false;  // src: GUESS (medium)  -- set when the actor has an owner (+0x10)
     if (this->high) {

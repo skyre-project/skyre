@@ -14,7 +14,7 @@ extern "C" int bnet_JsonNode_ReadStringView(const void* json, const char* name, 
 extern "C" void bnet_JsonValue_FreeCallback(void* text);  // 1414261c0: deletes a text
 extern "C" bnet::OwnedPointer* bnet_OwnedPointer_assign_289c0(bnet::OwnedPointer* self, bnet::OwnedPointer* other);  // 1414289c0: move assignment
 
-extern "C" bnet::JsonResult sub_141429aa0(const void* const* const* self, const char* name, bnet::OwnedPointer* value) {
+extern "C" bnet::JsonResult sub_141429aa0(const void* const* const* self, const char* name, bnet::OwnedPointer* value) noexcept {
     Text text = {};
     const bnet::JsonResult result = bnet::JsonResultOf(bnet_JsonNode_ReadStringView(**self, name, &text));
     if (value) {

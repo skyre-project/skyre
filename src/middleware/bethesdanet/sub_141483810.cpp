@@ -164,7 +164,6 @@ __forceinline void SendToken(HandshakeOperation* self) {
     callback.callable.deleter = bnet_std_detail_FunctionImpl_DestroyInBuffer_86c40;
     callback.params.operationId = ~0ull;
     callback.params.error = 0;
-    bnet::SetEmpty(&callback.params.message);
     callback.params.userData = nullptr;
     callback.hasAnswer = false;
     callback.vtbl = vtbl_141b1ca78;

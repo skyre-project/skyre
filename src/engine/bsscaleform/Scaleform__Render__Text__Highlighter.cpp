@@ -1,26 +1,12 @@
 // Scaleform__Render__Text__Highlighter: the methods of the class, one per function of the original (docs/code-layout.md).
 // Layout: types/Scaleform__Render__Text__Highlighter.h
 #include "types/Scaleform__Render__Text__Highlighter.h"
+#include "gfx_highlight.h"
 #include "types/GFxTextHighlightDesc.h"
-#include "types/Struct_140e76030.h"
-#include "types/Struct_140e77090.h"
 #include <stdint.h>
 #include "gfx_array.h"
-#include "types/BSScaleformMovieLoadRecord.h"
 #include "skd_ints.h"
-struct GFxTextHighlightDesc;
-extern "C" GFxTextHighlightDesc* GFxTextHighlighter_CreateNewHighlighter(void* self, GFxTextHighlightDesc* range);
-namespace {
-// Struct_140e77090_a1: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
-struct Struct_140e77090_a1 {
-    unsigned long long unk00;           // 00
-    unsigned long long unk08;           // 08
-    unsigned char _pad_10[0x21];
-    unsigned char unk31;  // 31
-    unsigned char _pad_32[0x6];
-};
-static_assert(sizeof(Struct_140e77090_a1) == 0x38, "Struct_140e77090_a1 layout");
-}
+extern "C" GFxTextHighlightDesc* GFxTextHighlighter_CreateNewHighlighter(GFxTextHighlighter* self, GFxTextHighlightDesc* range);
 struct Struct_140e77a20;
 extern "C" void GArrayDataBase_Reserve_77980(gfx::ArrayData* records, void* heapOwner, size_t capacity);
 extern "C" void GArrayData_Resize_77ac0(void* records, unsigned long long size);
@@ -88,25 +74,18 @@ static __forceinline bool inRange(unsigned long long lim /* src: GUESS (medium) 
     return true;
 }
 }
-namespace {
-struct Arr {
-    char* data;
-    long long count;
-};
-}
-
 // sub_140e76030  name: Scaleform::Render::Text::Highlighter::Add  // src: FO4_PDB (?Add@Highlighter@Text@Render@Scaleform@@QEAAXAEAUHighlightDesc@234@@Z, matched within its source file (tools: small pool), confidence: medium: score 11.6, gap 3.3)
 // sub_140e76030: highlights a range of text. Records that touch or overlap the range grow to hold it; if none had to grow, a
 // new record is made.
 void Scaleform__Render__Text__Highlighter::Add(GFxTextHighlightDesc* range /* src: GUESS (high) */) {
     SKD_FN(140e76030);
-    Struct_140e76030* self = (Struct_140e76030*)this;
+    GFxTextHighlighter* self = (GFxTextHighlighter*)this;
     const unsigned long long rangeEnd = range->StartPos + range->Length;  // src: GUESS (high)
     bool extended = false;  // src: GUESS (high)
 
-    const unsigned long long count = self->unk08;  // src: GUESS (high) number of records
+    const unsigned long long count = self->Highlighters_Size;  // src: GUESS (high) number of records
     for (unsigned long long i = 0; i < count; ++i) {
-        GFxTextHighlightDesc& record = ((GFxTextHighlightDesc*)self->unk00)[i];  // src: GUESS (high)
+        GFxTextHighlightDesc& record = self->Highlighters[i];  // src: GUESS (high)
         const unsigned long long recordEnd = record.StartPos + record.Length;  // src: GUESS (high)
         if (record.StartPos <= range->StartPos && range->StartPos <= recordEnd) {
             if (rangeEnd <= recordEnd)
@@ -123,7 +102,7 @@ void Scaleform__Render__Text__Highlighter::Add(GFxTextHighlightDesc* range /* sr
         }
         record.GlyphNum = record.Length;
         extended = true;
-        self->unk30 = 0;  // the sorted view of the records is out of date
+        gfx::Invalidate(self);
     }
     if (!extended)
         GFxTextHighlighter_CreateNewHighlighter(self, range);
@@ -134,28 +113,17 @@ void Scaleform__Render__Text__Highlighter::Add(GFxTextHighlightDesc* range /* sr
 // sub_140e77090: checks and caches whether any element in the array at [rcx] has low 3 bits of byte +0x38 set
 bool Scaleform__Render__Text__Highlighter::HasUnderlineHighlight() {
     SKD_FN(140e77090);
-    Struct_140e77090* highlighter = (Struct_140e77090*)this;
-    uint8_t state = highlighter->underlineState;
-    if (!state) {
-        uint64_t count = highlighter->unk08;
-        size_t idx = 0;
-        highlighter->underlineState = 0xFF;
-        state = 0xFF;
-        if (count) {
-            uint8_t* ptr = (uint8_t*)((uintptr_t)highlighter->unk00 + 0x38);
-            while ((*ptr & 7) == 0) {
-                ++idx;
-                ptr += 0x40;
-                if (idx >= count) {
-                    state = 0xFF;
-                    return state == 1;
-                }
+    GFxTextHighlighter* const self = (GFxTextHighlighter*)this;
+    if (self->UnderlineState == 0) {
+        self->UnderlineState = 0xFF;
+        for (size_t i = 0; i < self->Highlighters_Size; ++i) {
+            if (self->Highlighters[i].Info.Flags & 7) {
+                self->UnderlineState = 1;
+                break;
             }
-            highlighter->underlineState = 1;
-            state = 1;
         }
     }
-    return state == 1;
+    return self->UnderlineState == 1;
 }
 
 // sub_140e77720  name: Scaleform::Render::Text::Highlighter::Remove  // src: FO4_PDB (?Remove@Highlighter@Text@Render@Scaleform@@QEAAXAEBUHighlightDesc@234@@Z, matched within its source file (tools: small pool), confidence: medium: score 11.6, gap 5.1)
@@ -163,7 +131,7 @@ bool Scaleform__Render__Text__Highlighter::HasUnderlineHighlight() {
 // are cut, and one that goes past both ends is split in two.
 void Scaleform__Render__Text__Highlighter::Remove(const GFxTextHighlightDesc* range /* src: GUESS (high) */) {
     SKD_FN(140e77720);
-    Struct_140e76030* self = (Struct_140e76030*)this;
+    GFxTextHighlighter* self = (GFxTextHighlighter*)this;
     const size_t rangeEnd = range->StartPos + range->Length;  // src: GUESS (high)
     gfx::ArrayData* const records = (gfx::ArrayData*)self;  // src: GUESS (high) its first member
     gfx::ArrayData splitOff = {};  // src: GUESS (high)
@@ -189,7 +157,7 @@ void Scaleform__Render__Text__Highlighter::Remove(const GFxTextHighlightDesc* ra
         } else {
             continue;
         }
-        self->unk30 = 0;  // the sorted view of the records is out of date
+        gfx::Invalidate(self);
     }
 
     for (size_t i = 0; i < splitOff.size; ++i)  // src: GUESS (high)
@@ -246,25 +214,7 @@ void Scaleform__Render__Text__Highlighter::UpdateGlyphIndices(void* other__p) {
 // sub_140e76f30  name: Scaleform::Render::Text::Highlighter::GetHighlighterPtr  // src: GUESS (confidence: high) (binary search of the sorted highlight descriptors by id, returns the exact match or null)
 // sub_140e76f30: lower_bound over the sorted array {data,count} of 0x40-byte records keyed by the int at +0x28;
 // returns the exact match or null.
-BSScaleformMovieLoadRecord* Scaleform__Render__Text__Highlighter::GetHighlighterPtr_76f30(int target /* src: GUESS (medium) */) {
+GFxTextHighlightDesc* Scaleform__Render__Text__Highlighter::GetHighlighterPtr_76f30(int target /* src: GUESS (medium) */) {
     SKD_FN(140e76f30);
-    Arr* arr /* src: GUESS (medium) */ = (Arr*)this;
-    s64 cnt = arr->count;  // src: GUESS (medium)
-    u64 lo = 0;  // src: GUESS (medium)
-    s64 n = cnt;  // src: GUESS (medium)
-    while (n > 0) {
-        s64 half = n >> 1;  // src: GUESS (high)
-        u64 mid = lo + half;  // src: GUESS (high)
-        int recKey = *(int*)&((BSScaleformMovieLoadRecord*)arr->data)[mid].unk28;  // src: GUESS (medium)
-        if (recKey - target >= 0) {
-            n = half;
-        } else {
-            lo = mid + 1;
-            n += -1LL - half;
-        }
-    }
-    if (lo >= (unsigned long long)cnt) return nullptr;
-    BSScaleformMovieLoadRecord* rec = &((BSScaleformMovieLoadRecord*)arr->data)[lo];  // src: GUESS (medium)
-    if (rec->unk28 != target) return nullptr;
-    return rec;  // src: GUESS (low)
+    return gfx::FindHighlighter((const GFxTextHighlighter*)this, target);
 }

@@ -21,8 +21,8 @@ struct Operation {
 };
 static_assert(offsetof(Operation, lock) == 0x190, "Operation layout");
 
-extern "C" void bnet_SetStepResult(void* results, int step, long long error, const bnet::HttpResponseInfo* response);  // 1414250e0: stores a step's result
-extern "C" bnet::OwnedPointer* bnet_OwnedPointer_assign_246a0(bnet::OwnedPointer* self, bnet::OwnedPointer* other);  // 1414246a0: move assignment
+extern "C" void bnet_SetStepResult(void* results, int step, long long error, const bnet::HttpResponseInfo* response) throw(...);  // 1414250e0: stores a step's result
+extern "C" bnet::OwnedPointer* bnet_OwnedPointer_assign_246a0(bnet::OwnedPointer* self, bnet::OwnedPointer* other) throw(...);  // 1414246a0: move assignment
 
 static __forceinline void StoreResult(void* object, bnet::CallbackParams<bnet::OwnedPointer>* result) {
     constexpr int kSecondStep = 1;
@@ -34,6 +34,6 @@ static __forceinline void StoreResult(void* object, bnet::CallbackParams<bnet::O
     operation->progress += operation->stepWeight;
 }
 
-extern "C" void sub_141433850(const bnet::PointerCallable* self, bnet::CallbackParams<bnet::OwnedPointer>* result) {
+extern "C" void sub_141433850(const bnet::PointerCallable* self, bnet::CallbackParams<bnet::OwnedPointer>* result) throw(...) {
     bnet::CallWithResult(StoreResult, self->target, result);
 }

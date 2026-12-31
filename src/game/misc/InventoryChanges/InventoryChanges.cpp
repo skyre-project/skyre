@@ -1289,7 +1289,7 @@ void InventoryChanges::SendContainerChangedEvent(BaseExtraList* srcRef /* src: G
     eventRec.d = extra;
     eventRec.e = resultId;
     eventRec.f = shortField;
-    BSTEventSource_SendEvent_413e0(&eventSource->__vftable_BSTEventSource__318, &eventRec);
+    BSTEventSource_SendEvent_413e0(&static_cast<BSTEventSourceT<TESContainerChangedEvent>&>(*eventSource), &eventRec);
 }
 
 // sub_140236360  name: InventoryChanges::GetBestArmor  // src: LE_MAP (?GetBestArmor@InventoryChanges@@QAEPAVItemChange@@PAVTESObjectREFR@@W4BIPED_OBJECT@@_N@Z, matched within its source file (tools: small pool), confidence: medium: score 14.7, gap 4.0)

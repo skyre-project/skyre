@@ -206,7 +206,7 @@ extern "C" void sub_140d57860(GASFnCall* fnCall /* src: GUESS (medium) */) {
                     target = (char*)GASObjectInterface_ToSprite_14810((void**)(ch + 0x98));
             }
             GASValue_dtor((char*)valBuf);
-            if ((strNode->refCount)-- == 1)
+            if (--strNode->refCount == 0)
                 GASStringNode_ReleaseNode((Obj*)strNode);
         }
 

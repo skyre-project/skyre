@@ -9,7 +9,7 @@ extern "C" void FixedString_WarnUnless_71f50(FixedString* self, bool fits, const
 extern "C" int crt_memcpy_s_96c70(char* to, size_t room, const char* from, size_t size);  // 141296c70: memcpy_s
 
 static __forceinline size_t MaxLength(const FixedString* string) {
-    size_t heapRoom = string->end - string->first;
+    size_t heapRoom = string->heap.endOfBlock - string->heap.first;
     return heapRoom ? heapRoom - 1 : sizeof(string->text) - 1;
 }
 
@@ -28,11 +28,11 @@ static __forceinline void AppendOnHeap(FixedString* string, const char* source, 
     size_t newLength = oldLength + length;
     FixedString_resize_68070(string, newLength + 1);
     if (wasInline) {
-        crt_memcpy_s_96c70(string->first, string->end - string->first, string->text, oldLength);
+        crt_memcpy_s_96c70(string->heap.first, string->heap.endOfBlock - string->heap.first, string->text, oldLength);
         string->text[0] = 0;
     }
-    crt_memcpy_s_96c70(string->first + oldLength, string->end - string->first - oldLength, source, length);
-    string->first[newLength] = 0;
+    crt_memcpy_s_96c70(string->heap.first + oldLength, string->heap.endOfBlock - string->heap.first - oldLength, source, length);
+    string->heap.first[newLength] = 0;
     string->length = newLength;
 }
 
@@ -40,7 +40,7 @@ extern "C" FixedString* sub_1412940b0(FixedString* self, const FixedString* othe
     const int kWarning = 3;
     self->length = 0;
     self->text[0] = 0;
-    self->last = self->first;
+    self->heap.last = self->heap.first;
 
     const char* source = other->Get();
     size_t length = other->length;
@@ -51,7 +51,7 @@ extern "C" FixedString* sub_1412940b0(FixedString* self, const FixedString* othe
                         "Appending FixedString with nullptr");
         return self;
     }
-    bool isInline = self->end == self->first;
+    bool isInline = self->heap.endOfBlock == self->heap.first;
     if (isInline && self->length + length < sizeof(self->text))
         AppendInline(self, source, length);
     else

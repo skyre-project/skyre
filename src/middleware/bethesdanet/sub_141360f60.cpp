@@ -9,7 +9,7 @@ extern "C" void bnet_Request_dtor_283c0(char* self);  // 1413283c0
 extern "C" char DAT_141af6960[];
 
 // locals: src: GUESS (confidence: medium) (named from their use)
-extern "C" void sub_141360f60(Struct_14134b620* self /* src: GUESS (medium) */) {
+extern "C" void sub_141360f60(Struct_14134b620* self /* src: GUESS (medium) */) noexcept {
     try {
         self->unk00 = bnet_Mods_DownloadCollectionRequest_Base_vftable;
         void (*releaseFn)(void*) = *(void (**)(void*))(&self->callbackDeleter);

@@ -26,7 +26,7 @@ extern "C" char DAT_141b034a0[];
 extern "C" char DAT_141b034f0[];
 extern "C" char DAT_141b03500[];
 
-extern "C" void sub_1413a8880(Struct_1413a8880_self* self) {
+extern "C" void sub_1413a8880(Struct_1413a8880_self* self) noexcept {
     *(void**)self = bnet_Legal_AcceptDocumentRequest_vftable;
     self->jobCollectionVtable = bnet_Legal_AcceptDocumentRequest_vftable_for_IJobCollection;
     char* p = (char*)&self->observable;

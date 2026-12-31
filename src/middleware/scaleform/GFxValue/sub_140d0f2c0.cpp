@@ -104,5 +104,5 @@ extern "C" void sub_140d0f2c0(GASFnCall* fnCall /* src: GUESS (medium) */) {
     }
     ReleasePair(handler, true);
     Struct_140d0f2c0_nm* nm = (Struct_140d0f2c0_nm*)nameKey;
-    if ((nm->refCount)-- == 1) GASStringNode_ReleaseNode(nm);
+    if (--nm->refCount == 0) GASStringNode_ReleaseNode(nm);
 }

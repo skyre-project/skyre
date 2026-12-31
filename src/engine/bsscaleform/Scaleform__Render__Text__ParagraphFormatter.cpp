@@ -215,7 +215,7 @@ inline int rnd(float f) {
 using GlyphEntry = GFxTextLineBuffer__GlyphEntry;
 using gfx::CharacterInfo;
 using Formatter = gfx::ParagraphFormatter;
-using State = gfx::FormattingState;
+using State = GFxLineCursor;
 using gfx::DocView;
 using gfx::kAsksListener;
 using gfx::kGoesBack;
@@ -231,11 +231,11 @@ extern "C" void GFxLogBase_LogError_FromSubobject(void* log, const char* format,
 extern "C" gfx::FontHandle* GFxFontManager_CreateFontHandle(void* manager, const char* name, unsigned flags, bool allowsFontsOfMovie, void* searchLog);  // 140dfb120
 extern "C" const gfx::String* GFxTextFormat_GetFontList(const gfx::TextFormat* format);  // 140dfebb0
 extern "C" const int* GFxTextParagraphFormat_GetTabStops(const gfx::ParagraphFormat* format, unsigned* count);  // 140dff010
-extern "C" const CharacterInfo* GFxTextParagraph_CharactersIterator_times(CharacterInfo* iterator);  // 140e3b880: operator*
-extern "C" void sub_140e3bc70(CharacterInfo* iterator, size_t count);  // operator+=
+extern "C" const CharacterInfo* GFxTextParagraph_CharactersIterator_times(gfx::CharactersIterator* iterator);  // 140e3b880: operator*
+extern "C" void sub_140e3bc70(gfx::CharactersIterator* iterator, size_t count);  // operator+=
 extern "C" StyledTextContextRecord* GFxStyledText_GetAllocator(char* self);  // 140e3e8f0
 extern "C" size_t GetWideStringLength_40870(const gfx::Paragraph* paragraph);  // 140e40870: GFxTextParagraph::GetLength
-extern "C" const wchar_t* GParagraph_CharactersIterator_GetRemainingTextPtr(CharacterInfo* iterator, size_t* length);  // 140e41390
+extern "C" const wchar_t* GParagraph_CharactersIterator_GetRemainingTextPtr(gfx::CharactersIterator* iterator, size_t* length);  // 140e41390
 extern "C" void ScaleformTextBlock_assign(State* self, const State* source);  // 140e47e10
 extern "C" const CharacterInfo* GFxLineCursor_times(State* self);  // 140e48020: operator*
 extern "C" bool GFxParagraphFormatter_CheckWordWrap(Formatter* self);  // 140e488e0
@@ -401,7 +401,7 @@ extern "C" void GFxTextLineBuffer_GlyphInserter_ResetTo(gfx::GlyphInserter* self
 extern "C" State* Scaleform_Render_Text_GFxLineCursor_ctor(State* self);  // 140e472c0
 extern "C" const State* GFxTextFormattingState_assign(State* self, const State* source);  // 140e47c00
 // 140e47e10: the same
-static __forceinline gfx::Font* FontOf(const State& state) { return state.font->resource->font; }
+static __forceinline gfx::Font* FontOf(const State& state) { return state.lastFont->resource->font; }
 static __forceinline int Round(float value) { return value > 0.0f ? value + 0.5 : value - 0.5; }
 static __forceinline float AdvanceOf(const GlyphEntry& glyph) {
     return (glyph.Flags & kNegativeAdvance) ? -(int)glyph.Advance : (int)glyph.Advance;
@@ -422,8 +422,8 @@ static __forceinline uint8_t AlignmentOf(const gfx::ParagraphFormat* format) {
 // Fills in the width of the line before each of its characters. Glyphs at the start that stand for no character, such as the mark of
 // a list, belong to the margin.
 static __forceinline void MeasureCharacters(const Formatter* self, LineFormatDesc* desc) {
-    const GlyphEntry* glyphs = self->current.inserter.glyphs;
-    const unsigned numGlyphs = self->current.inserter.index;
+    const GlyphEntry* glyphs = self->current.glyphs.glyphs;
+    const unsigned numGlyphs = self->current.glyphs.index;
     float margin = 0.0f;
     unsigned first = 0;
     for (; first < numGlyphs && LengthOf(glyphs[first]) == 0; ++first)
@@ -451,11 +451,11 @@ static __forceinline void MeasureCharacters(const Formatter* self, LineFormatDes
 // Goes back to the last state that was saved before the place that the listener has chosen.
 static __forceinline void GoBack(Formatter* self, size_t wordWrapPoint) {
     const State* state = &self->atWordWrap;
-    if (!self->atHyphenation.IsAtEnd() && wordWrapPoint > self->atHyphenation.numCharsInLine)
+    if (!self->atHyphenation.characters.IsFinished() && wordWrapPoint > self->atHyphenation.numChars)
         state = &self->atHyphenation;
-    else if (!self->atWordWrap2.IsAtEnd() && wordWrapPoint > self->atWordWrap2.numCharsInLine)
+    else if (!self->atWordWrap2.characters.IsFinished() && wordWrapPoint > self->atWordWrap2.numChars)
         state = &self->atWordWrap2;
-    GFxTextLineBuffer_GlyphInserter_ResetTo(&self->current.inserter, &state->inserter);
+    GFxTextLineBuffer_GlyphInserter_ResetTo(&self->current.glyphs, &state->glyphs);
     ScaleformTextBlock_assign(&self->current, state);
     self->numCharsTaken = 0;
     self->mode = kGoesBack;
@@ -466,22 +466,22 @@ static __forceinline bool AskListener(Formatter* self) {
     constexpr size_t kNumWidthsOnStack = 256;
     float widthsOnStack[kNumWidthsOnStack];
     const State& current = self->current;
-    const State& wrapped = self->atHyphenation.IsAtEnd() ? current : self->atHyphenation;
+    const State& wrapped = self->atHyphenation.characters.IsFinished() ? current : self->atHyphenation;
 
     LineFormatDesc desc;
     desc.paragraphText = self->text;
     desc.paragraphTextLength = self->textLength;
     desc.lineStart = self->line->TextPosition() - self->paragraph->start;
-    desc.numCharsInLine = current.numCharsInLine;
+    desc.numCharsInLine = current.numChars;
     desc.visibleWidth = self->visibleWidth;
     desc.lineWidth = current.lineWidth;
     desc.lineWidthBeforeWordWrap = wrapped.lineWidth;
     desc.alignment = AlignmentOf(self->format);
-    const gfx::FontResource* resource = wrapped.font->resource;
+    const gfx::FontResource* resource = wrapped.lastFont->resource;
     const int hyphen = resource->font->GetGlyphIndex(kHyphen);
     if (hyphen > 0)
         desc.dashWidth = resource->font->GetGlyphWidth(hyphen);
-    const size_t proposed = wrapped.numCharsInLine;
+    const size_t proposed = wrapped.numChars;
     desc.wordWrapPoint = proposed;
     float* widths = widthsOnStack;
     if (desc.numCharsInLine + 1 > kNumWidthsOnStack) {
@@ -541,12 +541,12 @@ static __forceinline void SetFontSize(GlyphEntry* glyph, float size) {
 static __forceinline void AddHyphen(Formatter* self) {
     constexpr float kMargin = 20.0f;  // a pixel
     State& current = self->current;
-    GlyphEntry* glyph = &current.inserter.glyphs[current.inserter.index];
+    GlyphEntry* glyph = &current.glyphs.glyphs[current.glyphs.index];
     glyph->LenAndFontSize = 0;
     glyph->Flags = 0;
     const int lastAdvance = Round(current.lastAdvance);
-    if (current.lastGlyph)
-        SetAdvance(current.lastGlyph, lastAdvance);
+    if (current.prevGlyph)
+        SetAdvance(current.prevGlyph, lastAdvance);
 
     const unsigned hyphen = FontOf(current)->GetGlyphIndex(kHyphen);
     glyph->Index = hyphen;
@@ -558,14 +558,14 @@ static __forceinline void AddHyphen(Formatter* self) {
     const float right = self->fontResource->font->GetGlyphBounds(hyphen, &bounds)->right * self->scale + kMargin;
     const int width = Round(right > advance ? right : advance);
     FontOf(current)->GetGlyphWidth(hyphen);  // retail does nothing with it
-    current.numTrailingSpaces = 0;
-    current.lastAdvanceInt = width;
+    current.numOfTrailingSpaces = 0;
+    current.lastGlyphWidth = width;
     current.lastGlyphIndex = hyphen;
-    current.lineWidthWithoutSpaces = width + self->position;
+    current.lineWidthWithoutTrailingSpaces = width + self->position;
     self->needsHyphen = false;
-    current.lastGlyph = glyph;
+    current.prevGlyph = glyph;
     current.lastAdvance = width;
-    current.inserter.Next();
+    current.glyphs.Next();
 }
 
 // sub_140e49670  name: Scaleform::Render::Text::ParagraphFormatter::FinalizeLine  // src: FO4_PDB (?FinalizeLine@ParagraphFormatter@Text@Render@Scaleform@@QEAAXXZ, matched within its source file (tools: small pool), confidence: medium: score 14.3, gap 8.9)
@@ -871,7 +871,7 @@ static __forceinline gfx::FontHandle* FindFont(Formatter* self, bool isEndOfText
 static __forceinline void AddBullet(Formatter* self) {
     constexpr int kBullet = 0x2022;
     constexpr uint16_t kBulletAdvance = 300;
-    GlyphEntry* const glyph = &self->current.inserter.Current();
+    GlyphEntry* const glyph = &self->current.glyphs.Current();
     glyph->LenAndFontSize = 0;
     glyph->Flags = 0;
     self->fontSearch.format = GFxLineCursor_times(&self->current)->format;
@@ -885,12 +885,12 @@ static __forceinline void AddBullet(Formatter* self) {
     Scaleform_Render_Text_LineBuffer_GlyphEntry_SetFontSize(glyph, (size + size) / 3.0f);
     glyph->LenAndFontSize &= kFontSizeMask;
     const unsigned color = self->fontSearch.format->color;
-    AddFont(&self->current.inserter, font);
-    AddColor(&self->current.inserter, color);
-    self->current.inserter.Next();
+    AddFont(&self->current.glyphs, font);
+    AddColor(&self->current.glyphs, color);
+    self->current.glyphs.Next();
     ++font->refCount;
-    SetFont(&self->current.font, font);
-    self->current.color = color;
+    SetFont(&self->current.lastFont, font);
+    self->current.lastColor = color;
     GFxFontHandle_Release(font);
 }
 
@@ -902,7 +902,7 @@ static __forceinline void SaveState(Formatter* self, const CharacterInfo* charac
     constexpr unsigned char kNotAtEndOfLine = 2;
     if (self->mode == kAsksListener) {
         if ((self->view->flags & DocView::kWordWrap) && !lastImage) {
-            const uint16_t last = self->current.lastCharacter;
+            const uint16_t last = self->current.lastCharCode;
             const uint16_t next = character->character;
             if (last &&
                 (IsBreakingSpace(last) || Scaleform_Render_Text_WordWrapHelper_IsAsianChar(kAllLanguages, next) ||
@@ -913,9 +913,9 @@ static __forceinline void SaveState(Formatter* self, const CharacterInfo* charac
         }
         if (self->mode == kAsksListener && self->asksListener) {
             const float visibleWidth = self->visibleWidth;
-            if (!self->current.lineWidth && !self->atWordWrap.unk48)
+            if (!self->current.lineWidth && !self->atWordWrap.docView)
                 ScaleformTextBlock_assign(&self->atWordWrap, &self->current);
-            if ((float)self->current.lineWidth > visibleWidth * 0.5f && !self->atWordWrap2.unk48)
+            if ((float)self->current.lineWidth > visibleWidth * 0.5f && !self->atWordWrap2.docView)
                 ScaleformTextBlock_assign(&self->atWordWrap2, &self->current);
         }
     }
@@ -927,7 +927,7 @@ static __forceinline TextImage* FindImage(Formatter* self, const CharacterInfo* 
     if (self->view->imageSubstitutor) {
         size_t length;
         size_t lengthReplaced;
-        const wchar_t* const text = GParagraph_CharactersIterator_GetRemainingTextPtr(&self->current.character, &length);
+        const wchar_t* const text = GParagraph_CharactersIterator_GetRemainingTextPtr(&self->current.characters, &length);
         image = (TextImage*)Scaleform_Render_Text_DocView_ImageSubstitutor_FindImageDesc(self->view->imageSubstitutor, text, length, &lengthReplaced);
         if (image) {
             ++image->refCount;
@@ -1015,10 +1015,10 @@ static __forceinline bool MeasureCharacter(Formatter* self, const CharacterInfo*
     }
     self->advance = advance;
     float lastAdvance = self->current.lastAdvance;
-    if (self->current.lastGlyph) {
+    if (self->current.prevGlyph) {
         float kerning = 0.0f;
-        if (self->current.usesKerning)
-            kerning = self->current.font->resource->font->GetKerningAdjustment(self->current.lastCharacter, character->character) * self->scale;
+        if (self->current.lastKerning)
+            kerning = self->current.lastFont->resource->font->GetKerningAdjustment(self->current.lastCharCode, character->character) * self->scale;
         lastAdvance = kerning + self->current.lastAdvance;
     }
     self->lastAdvance = Round(lastAdvance);
@@ -1039,22 +1039,22 @@ static __forceinline void MeasureImage(Formatter* self, const CharacterInfo* cha
 }
 
 static __forceinline void EndTrailingSpaces(Formatter* self) {
-    self->current.numTrailingSpaces = 0;
-    self->current.lineWidthWithoutSpaces = self->position + self->visibleAdvance;
+    self->current.numOfTrailingSpaces = 0;
+    self->current.lineWidthWithoutTrailingSpaces = self->position + self->visibleAdvance;
 }
 
 static __forceinline void AddImageGlyph(Formatter* self, GlyphEntry* glyph, TextImage* image) {
-    AddImage(&self->current.inserter, image);
+    AddImage(&self->current.glyphs, image);
     SetLength(glyph, self->numCharsTaken);
-    self->current.usesKerning = false;
+    self->current.lastKerning = false;
     const float origin[2] = {0.0f, 0.0f};
     float place[2];
     GMatrix2D_Transform(image->matrix, place, origin);
     const float ascent = -place[1];
-    self->current.imageAscent = self->current.imageAscent > ascent ? self->current.imageAscent : ascent;
+    self->current.maxFontAscent = self->current.maxFontAscent > ascent ? self->current.maxFontAscent : ascent;
     EndTrailingSpaces(self);
     const float descent = (float)image->height - ascent;
-    self->current.imageDescent = self->current.imageDescent > descent ? self->current.imageDescent : descent;
+    self->current.maxFontDescent = self->current.maxFontDescent > descent ? self->current.maxFontDescent : descent;
     SetFlag(glyph, kHasUrl, HasUrl(self->fontSearch.format));
 }
 static __forceinline void AddCharacterGlyph(Formatter* self, GlyphEntry* glyph, const CharacterInfo* character) {
@@ -1069,10 +1069,10 @@ static __forceinline void AddCharacterGlyph(Formatter* self, GlyphEntry* glyph, 
         size = (long long)self->fontSize;
     }
     glyph->LenAndFontSize ^= ((uint16_t)size ^ glyph->LenAndFontSize) & kFontSizeMask;
-    if (self->font != self->current.font)
-        AddFont(&self->current.inserter, self->font);
-    if (color != self->current.color)
-        AddColor(&self->current.inserter, color);
+    if (self->font != self->current.lastFont)
+        AddFont(&self->current.glyphs, self->font);
+    if (color != self->current.lastColor)
+        AddColor(&self->current.glyphs, color);
 
     if (character->character != NewlineOf(self->view) && character->character) {
         if (self->isSpace || self->isNoBreakSpace) {
@@ -1085,9 +1085,9 @@ static __forceinline void AddCharacterGlyph(Formatter* self, GlyphEntry* glyph, 
             } else {
                 glyph->Flags |= kIsInvisible;
             }
-            ++self->current.numSpaces;
+            ++self->current.numOfSpaces;
             if (self->isSpace)
-                ++self->current.numTrailingSpaces;
+                ++self->current.numOfTrailingSpaces;
             else
                 EndTrailingSpaces(self);
         } else {
@@ -1103,7 +1103,7 @@ static __forceinline void AddCharacterGlyph(Formatter* self, GlyphEntry* glyph, 
         glyph->LenAndFontSize = length;
         glyph->Flags |= kIsNewline | kIsInvisible;
         self->advanceInt = 0;
-        self->current.hasNewline = true;
+        self->current.lineHasNewLine = true;
         if (!character->index)
             Scaleform_Render_Text_GFxLineCursor_TrackFontParams(&self->current, self->fontResource, self->scale);
     }
@@ -1111,11 +1111,11 @@ static __forceinline void AddCharacterGlyph(Formatter* self, GlyphEntry* glyph, 
     SetFlag(glyph, kHasUrl, HasUrl(self->fontSearch.format));
     if (self->font)
         ++self->font->refCount;
-    if (self->current.font)
-        GFxFontHandle_Release(self->current.font);
-    self->current.font = self->font;
-    self->current.color = color;
-    self->current.usesKerning = (self->fontSearch.format->unk40 & kKerning) != 0;
+    if (self->current.lastFont)
+        GFxFontHandle_Release(self->current.lastFont);
+    self->current.lastFont = self->font;
+    self->current.lastColor = color;
+    self->current.lastKerning = (self->fontSearch.format->unk40 & kKerning) != 0;
 }
 
 // After the last tab stop there is one after every eight spaces.
@@ -1135,27 +1135,27 @@ static __forceinline void GoToTabStop(Formatter* self, const int* tabStops) {
 // Goes on in the text. At the place of the composition string its characters come first.
 static __forceinline void SkipCharacters(Formatter* self) {
     size_t count = self->numCharsTaken;
-    if (self->current.composition && GetWideStringLength_40870(&self->current.composition->text)) {
-        const size_t position = self->current.source->start + self->current.textIndex;
-        const size_t place = self->current.composition->text.start;
+    if (self->current.composition && GetWideStringLength_40870(gfx::TextOf(self->current.composition))) {
+        const size_t position = self->current.paragraph->start + self->current.characters.currentTextIndex;
+        const size_t place = self->current.composition->String.StartIndex;
         if (position <= place && position + count >= place) {
             const size_t all = count;
             if (place - position < count)
                 count = place - position;
-            size_t index = self->current.compositionIndex - count + all;
-            if (index > GetWideStringLength_40870(&self->current.composition->text)) {
-                count = self->current.compositionIndex - GetWideStringLength_40870(&self->current.composition->text) + all;
-                index = GetWideStringLength_40870(&self->current.composition->text);
-                self->current.numCharsInLine += index;
+            size_t index = self->current.compositionCurrent - count + all;
+            if (index > GetWideStringLength_40870(gfx::TextOf(self->current.composition))) {
+                count = self->current.compositionCurrent - GetWideStringLength_40870(gfx::TextOf(self->current.composition)) + all;
+                index = GetWideStringLength_40870(gfx::TextOf(self->current.composition));
+                self->current.numChars += index;
             } else {
-                self->current.numCharsInLine += all - count;
+                self->current.numChars += all - count;
             }
-            self->current.compositionIndex = index;
+            self->current.compositionCurrent = index;
         }
     }
     if ((unsigned)count) {
-        sub_140e3bc70(&self->current.character, (unsigned)count);
-        self->current.numCharsInLine += (unsigned)count;
+        sub_140e3bc70(&self->current.characters, (unsigned)count);
+        self->current.numChars += (unsigned)count;
     }
 }
 
@@ -1182,7 +1182,7 @@ uint64_t Scaleform__Render__Text__ParagraphFormatter::Format(u64* paragraph /* s
     const int* const tabStops = GFxTextParagraphFormat_GetTabStops(self->format, &self->numTabStops);
 
     TextImage* image = nullptr;
-    while (!self->current.IsAtEnd()) {
+    while (!self->current.characters.IsFinished()) {
         const CharacterInfo* const character = GFxLineCursor_times(&self->current);
         SaveState(self, character, image);
         self->numCharsTaken = 1;
@@ -1202,16 +1202,16 @@ uint64_t Scaleform__Render__Text__ParagraphFormatter::Format(u64* paragraph /* s
             hasGlyph = !GFxParagraphFormatter_CheckWordWrap(self);
         }
         if (hasGlyph) {
-            if (self->current.lastGlyph)
-                SetAdvance(self->current.lastGlyph, self->lastAdvance);
-            GlyphEntry* const glyph = &self->current.inserter.Current();
+            if (self->current.prevGlyph)
+                SetAdvance(self->current.prevGlyph, self->lastAdvance);
+            GlyphEntry* const glyph = &self->current.glyphs.Current();
             glyph->LenAndFontSize = 0;
             glyph->Flags = 0;
             glyph->Index = self->glyphIndex;
-            if (self->current.composition && GetWideStringLength_40870(&self->current.composition->text)) {
-                const CharacterInfo* const place = GFxTextParagraph_CharactersIterator_times(&self->current.character);
-                if (self->current.source->start + place->index >= self->current.composition->text.start &&
-                    self->current.compositionIndex < GetWideStringLength_40870(&self->current.composition->text))
+            if (self->current.composition && GetWideStringLength_40870(gfx::TextOf(self->current.composition))) {
+                const CharacterInfo* const place = GFxTextParagraph_CharactersIterator_times(&self->current.characters);
+                if (self->current.paragraph->start + place->index >= self->current.composition->String.StartIndex &&
+                    self->current.compositionCurrent < GetWideStringLength_40870(gfx::TextOf(self->current.composition)))
                     glyph->Flags |= kIsComposed;
             }
             if (image)
@@ -1222,15 +1222,15 @@ uint64_t Scaleform__Render__Text__ParagraphFormatter::Format(u64* paragraph /* s
                 GoToTabStop(self, tabStops);
 
             self->current.lineLength += LengthOf(*glyph);
-            self->current.lastGlyph = glyph;
-            self->current.lastCharacter = character->character;
+            self->current.prevGlyph = glyph;
+            self->current.lastCharCode = character->character;
             self->current.lineWidth = self->position;
             self->current.lastGlyphIndex = self->glyphIndex;
             self->current.lastAdvance = self->advance;
             if (self->fontSearch.format->presence & kLetterSpacing)
                 self->current.lastAdvance = (float)(int16_t)self->fontSearch.format->unk3C / kTwipsPerPixel * kTwipsPerPixel + self->advance;
-            self->current.lastAdvanceInt = self->advanceInt;
-            self->current.inserter.Next();
+            self->current.lastGlyphWidth = self->advanceInt;
+            self->current.glyphs.Next();
         }
         SkipCharacters(self);
     }
@@ -1265,7 +1265,7 @@ float Scaleform__Render__Text__ParagraphFormatter::GetActualFontSize() {
 // the result is true. Then adds a hyphen to the line if one is needed.
 bool Scaleform__Render__Text__ParagraphFormatter::HandleCustomWordWrap() {
     SKD_FN(140e4df70);
-    if (!((Formatter*)this)->current.font)
+    if (!((Formatter*)this)->current.lastFont)
         return false;
     if (((Formatter*)this)->mode == kAsksListener) {
         if (((Formatter*)this)->asksListener && AskListener(((Formatter*)this)))

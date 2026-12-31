@@ -121,7 +121,7 @@ __forceinline void InsertName(NameSet* set, const char* text, InsertResult* resu
 // The id a Creation has in the store: the text of the second string of its content data.
 __forceinline void StoreId(BSString* id, const UserContent* content) {
     ContentData copy;
-    BSPlatform_ContentId_ContentId_Copy(&copy, &content->unk0D0);
+    BSPlatform_ContentId_ContentId_Copy(&copy, &content->contentId);
     BSString_Set_0d710(id, TextOf(copy.unk18.text), 0);
     BSPlatform_ContentId_dtor(&copy);
 }
@@ -168,7 +168,7 @@ extern "C" void sub_140586f30(BSTArray<UserContent>* contents /* src: GUESS (hig
 
     for (UserContent* content = contents->begin(); content != contents->end(); ++content) {
         ContentData copy;
-        CopyContentData(&copy, &content->unk0D0);
+        CopyContentData(&copy, &content->contentId);
         const bool isNew = FindMarketplaceContent(&copy) == nullptr;
         BSPlatform_ContentId_dtor(&copy);
 

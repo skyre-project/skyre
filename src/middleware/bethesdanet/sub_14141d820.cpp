@@ -6,7 +6,7 @@
 extern "C" void* DAT_143356368;
 extern "C" void* DAT_143356370;
 
-extern "C" void sub_14141d820(void** p) {
+extern "C" void sub_14141d820(void** p) noexcept {
     try {
         if (p[0]) {
             if (g_bnet_ModDetails_dtor_pItem) {

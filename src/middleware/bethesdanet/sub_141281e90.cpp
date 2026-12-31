@@ -1,6 +1,6 @@
 // name: bnet::CriticalSectionGuard::~CriticalSectionGuard  // src: GUESS (confidence: high) (if (*a1) LeaveCriticalSection((char*)*a1 + 0x10), via RAII guard (EH frame))
 // sub_141281e90: if (*a1) LeaveCriticalSection((char*)*a1 + 0x10), via RAII guard (EH frame)
-extern "C" void bnet_CriticalSection_Unlock();  // 1412ed4a0
+extern "C" void bnet_CriticalSection_Unlock() throw(...);  // 1412ed4a0
 
 namespace {
 struct LeaveGuard {
@@ -12,7 +12,7 @@ struct LeaveGuard {
 };
 }
 
-extern "C" void sub_141281e90(char** source /* src: GUESS (low) */) {
+extern "C" void sub_141281e90(char** source /* src: GUESS (low) */) throw(...) {
     LeaveGuard g;
     g.p = *source;
 }

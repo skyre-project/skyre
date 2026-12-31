@@ -20,13 +20,13 @@ struct UserSession {
     char lock[0x28];                    // 13c0  a critical section
 };
 static_assert(offsetof(UserSession, handlers) == 0x1360 && offsetof(UserSession, lock) == 0x13C0, "UserSession layout");
-extern "C" void NotificationUser_Terminate(UserSession* self);  // 14139ae70: ends what still runs
-extern "C" void bnet_CriticalSection_dtor(void* lock);  // 1412ed480: DeleteCriticalSection
-extern "C" void std_vector_0x20_clear(bnet::Vector<Handler>* self);  // 141309440: clear
-extern "C" void std_Destroy_range_0x20(bnet::Vector<Handler>* allocator, Handler* first, Handler* last);  // 1413093e0: destroys a range
-extern "C" void SmallVector_dtor_07c90(EventList* self);  // 141307c90: destructor
+extern "C" void NotificationUser_Terminate(UserSession* self) throw(...);  // 14139ae70: ends what still runs
+extern "C" void bnet_CriticalSection_dtor(void* lock) throw(...);  // 1412ed480: DeleteCriticalSection
+extern "C" void std_vector_0x20_clear(bnet::Vector<Handler>* self) throw(...);  // 141309440: clear
+extern "C" void std_Destroy_range_0x20(bnet::Vector<Handler>* allocator, Handler* first, Handler* last) throw(...);  // 1413093e0: destroys a range
+extern "C" void SmallVector_dtor_07c90(EventList* self) throw(...);  // 141307c90: destructor
 
-static __forceinline void Destroy(Handlers* handlers) {
+static __forceinline void Destroy(Handlers* handlers) noexcept {
     if (handlers->IsInline()) {
         for (size_t i = 0; i < handlers->size; ++i)
             handlers->inlineItems[i].callable.Reset();

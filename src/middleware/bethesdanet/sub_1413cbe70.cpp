@@ -1,8 +1,9 @@
 // name: std::vector::_Emplace_reallocate  // src: GUESS (confidence: high) (the runtime's growth step: 1.5 times the size, the new item first, then the old ones around it)
 // Adds a copy of an item to a full vector of 0x530-byte items, in front of `place`. Returns its address.
+#include "bnet_entitlements.h"
 #include "bnet_b_vector.h"
 
-using Item = bnet::Item<0x530>;
+using bnet::Entitlements::Item;
 
 extern "C" __declspec(noreturn) void std_vector_Xlen_cd6d0();  // _Xlength
 extern "C" void bnet_Entitlements_Item_Item_Move(Item* self, const Item* other);  // 1413cc1f0: copy constructor

@@ -11,7 +11,7 @@ struct OptionalNames {
 };
 static_assert(offsetof(OptionalNames, unk68) == 0x68 && offsetof(OptionalNames, hasData) == 0xD8, "OptionalNames layout");
 
-extern "C" void sub_1412725f0(OptionalNames* self) {
+extern "C" void sub_1412725f0(OptionalNames* self) noexcept {
     bnet::AssertBeforeReset(self->hasData);
     ((bnet::Vector<char>*)&self->unk68)->FreeBlock();
     ((bnet::Vector<char>*)&self->unk30)->FreeBlock();

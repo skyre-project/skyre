@@ -72,13 +72,13 @@ struct NetworkOptions {
     bool unk1458 = false;               // 1458
     __forceinline NetworkOptions() {}
 };
-static_assert(offsetof(NetworkOptions, queueThread) == 0x138 && offsetof(NetworkOptions, unk0268) == 0x268, "NetworkOptions layout");
-static_assert(offsetof(NetworkOptions, certificateName) == 0x1288 && offsetof(NetworkOptions, unk1438) == 0x1438, "NetworkOptions layout");
+static_assert(offsetof(NetworkOptions, queueThread) == offsetof(bnet::NetworkOptions, queueThread) && offsetof(NetworkOptions, unk0268) == offsetof(bnet::NetworkOptions, unk0268), "NetworkOptions layout");
+static_assert(offsetof(NetworkOptions, certificateName) == offsetof(bnet::NetworkOptions, certificateName) && sizeof(NetworkOptions) == sizeof(bnet::NetworkOptions), "NetworkOptions layout");
 
 struct Options {  // bnet::LibraryOptions with its constructor
     int unk0000 = 1;                    // 0000
     bool unk0004 = true;                // 0004
-    int unk0008 = 0;                    // 0008
+    int loggingPlatform = 0;                    // 0008
     int threadCount = 4;                // 000C  src: GUESS (medium) (bnet::ThreadPlacement makes a mask and a priority for so many threads)
     NetworkOptions network;             // 0010  src: GUESS (medium)
     char unk1470;                       // 1470

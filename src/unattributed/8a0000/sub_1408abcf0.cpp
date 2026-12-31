@@ -42,18 +42,6 @@ static_assert(sizeof(Struct_1408abcf0_actor) == 0x160, "Struct_1408abcf0_actor l
 }
 
 namespace {
-// Struct_1408abcf0_scrapMgr: a record only this function uses, as far as it is known; src: SHAPE (class not known)
-struct Struct_1408abcf0_scrapMgr {
-    unsigned char _pad_0[0x1C8];
-    unsigned char references[0x4];          // 1C8  src: SHAPE (embedded object: address only); name src: GUESS (low)
-    unsigned int unk1CC;                // 1CC
-    unsigned int unk1D0;                // 1D0
-    unsigned char _pad_1D4[0x4];
-};
-static_assert(sizeof(Struct_1408abcf0_scrapMgr) == 0x1D8, "Struct_1408abcf0_scrapMgr layout");
-}
-
-namespace {
 // Struct_1408abcf0_searchCtx: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_1408abcf0_searchCtx {
     unsigned char _pad_0[0x19C];
@@ -121,6 +109,7 @@ extern "C" void AtExit_FixedStrings();  // 14173cf60
 extern "C" char DAT_14219df30[];
 extern "C" char DAT_14219e1d8[];
 extern "C" int DAT_14219e520;
+#include "types/BGSLoadedReferenceCollection.h"
 extern "C" char* DAT_1431a5730;
 extern "C" float DAT_14324430c;
 extern "C" unsigned _tls_index;
@@ -214,9 +203,9 @@ extern "C" void sub_1408abcf0(Struct_1408abcf0_result* result /* src: GUESS (med
     }
     guard2.copy = (char*)ref2Ptr;
 
-    Struct_1408abcf0_scrapMgr* scrapMgr = (Struct_1408abcf0_scrapMgr*)pLoadedReferenceCollection;  // src: GUESS (medium) scrap manager global
-    char* scrapList = (char*)&scrapMgr->references;  // src: GUESS (medium) list inside manager
-    if (scrapMgr->unk1CC != scrapMgr->unk1D0) {
+    clib::BSTScatterTable& furniture = ((BGSLoadedReferenceCollection*)pLoadedReferenceCollection)->furniture.references;
+    char* scrapList = (char*)&furniture.pad08;
+    if (furniture.capacity != furniture.free) {
         Struct_1408abcf0_searchCtx* searchCtx = (Struct_1408abcf0_searchCtx*)*(char**)(*(char**)(((Struct_1408abcf0_unk6A0*)tlsBlock->currentThread)->treeState + 0x20) + 0x10);  // src: GUESS (low) holds max distance at +0x19c
         ScrapArray scrapArr;  // src: GUESS (medium) candidate array
         Opaque_1408abcf0_arrRef* arrRef = (Opaque_1408abcf0_arrRef*)&scrapArr;  // src: GUESS (low) out-param for fill

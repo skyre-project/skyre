@@ -32,7 +32,7 @@ extern "C" long long sub_140d16340(Struct_140d16340_a1* self) {
         long long* cursor = (long long*)(unk00 + 0x10 * self->count - 8);
         do {
             char* oldName = (char*)(*cursor);
-            if ((((Struct_140d16340_cursor*)(*cursor))->refCount)-- == 1)
+            if (--((Struct_140d16340_cursor*)(*cursor))->refCount == 0)
                 GASStringNode_ReleaseNode((Obj*)oldName);
             cursor += -2;
             --unk08;

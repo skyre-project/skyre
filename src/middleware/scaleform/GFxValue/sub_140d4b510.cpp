@@ -25,7 +25,7 @@ extern "C" char sub_140d4b510(GFxMovieRoot* self, void* ppathToVar) {
     char isAvailable = GASEnvironment_IsAvailable(environment, &varname, 0);
     void** pathNode = varname;
     char result = isAvailable;
-    if (((int*)pathNode)[4]-- == 1)
+    if (--((int*)pathNode)[4] == 0)
         GASStringNode_ReleaseNode((Obj*)pathNode);
     return result;
 }

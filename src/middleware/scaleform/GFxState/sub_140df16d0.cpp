@@ -1,4 +1,5 @@
 // name: GFxMeshCacheManager::`scalar deleting destructor'  // src: GUESS (confidence: low) (sets the vtable 141a3bc70, drops caches and limit handler, then frees the object by the flags)
+#include "gfx_delete.h"
 #include "types/GMemoryHeap.h"
 #include "global_names.h"  // global names
 
@@ -17,12 +18,11 @@ static_assert(sizeof(Struct_140df16d0_self) == 0x38, "Struct_140df16d0_self layo
 extern "C" void ListNode_Remove(void* p);  // 140d6e8b0
 extern "C" void GRefCountNTSImpl_Release(void* p);  // 140cf3270
 extern "C" void GRefCountImplCore_dtor_f3100(void** a);  // 140cf3100
-extern "C" void crt_global_delete();  // 141177a80
 extern "C" char DAT_141a3bc70[];
 extern "C" char DAT_141a9a998[];
 extern "C" GMemoryHeap* DAT_143275ae0;
 
-extern "C" void* sub_140df16d0(Struct_140df16d0_self* manager /* src: GUESS (high) */, char flags /* src: GUESS (medium) */) {
+extern "C" void* sub_140df16d0(Struct_140df16d0_self* manager /* src: GUESS (high) */, unsigned flags /* src: GUESS (medium) */) {
     Struct_140df16d0_self* self = manager;
     self->vtbl = GFxMeshCacheManager_vftable;
     void* p = self->meshCache;
@@ -40,12 +40,6 @@ extern "C" void* sub_140df16d0(Struct_140df16d0_self* manager /* src: GUESS (hig
     }
     self->vtbl = GFxState_vftable;
     GRefCountImplCore_dtor_f3100((void**)manager);
-    if (flags & 1) {
-        if (!(flags & 4)) {
-            GMemory_pGlobalHeap->vtbl->Free(GMemory_pGlobalHeap, manager);
-            return manager;
-        }
-        ((void (*)(void*, int))&crt_global_delete)(manager, 0x38);
-    }
+    gfx::FinishDelete(manager, flags, 0x38);
     return manager;
 }

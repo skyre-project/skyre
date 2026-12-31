@@ -17,7 +17,7 @@ extern "C" GRefCountWeakSupportImpl* sub_140cf3170(GRefCountWeakSupportImpl* sel
     if (weakProxy) {
         weakProxy->unk08 = 0;
         int* proxyCount = (int*)(*(void**)&self->pWeakProxy);
-        if ((*proxyCount)-- == 1) {
+        if (--*proxyCount == 0) {
             GMemoryHeap* m = GMemory_pGlobalHeap;
             m->vtbl->Free(m, proxyCount);
         }

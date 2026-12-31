@@ -16,7 +16,7 @@ struct Struct_1412bbf00_p {
 static_assert(sizeof(Struct_1412bbf00_p) == 0x18, "Struct_1412bbf00_p layout");
 }
 
-extern "C" void sub_1412bbf00(Struct_1412bbf00_p* p) {
+extern "C" void sub_1412bbf00(Struct_1412bbf00_p* p) noexcept {
     try {
         void (*f)(void*) = *(void (**)(void*))(&p->deleter);
         if (f) {

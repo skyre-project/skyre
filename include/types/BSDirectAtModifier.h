@@ -46,7 +46,6 @@ struct BSDirectAtModifier_vtbl {
 };
 static_assert(sizeof(BSDirectAtModifier_vtbl) == 0xC8, "BSDirectAtModifier vtable");
 
-struct Struct_140adbd30;  // classhdr: method type
 struct BSDirectAtModifier : public hkbModifier {
     // virtual functions in retail slot order (implicit vtable pointer at 00)
     virtual ~BSDirectAtModifier();               // slot 000
@@ -58,9 +57,9 @@ struct BSDirectAtModifier : public hkbModifier {
 
     // flat union member was: const BSDirectAtModifier_vtbl* vtbl;          // classhdr: vtable access
 
-    uint8_t directAtTarget;                   // 50  std::uint8_t  // src: EXE +0x50 (old: unk50)
-    unsigned char _pad_51[0x1];
-    uint16_t sourceBoneIndex;                 // 52  std::uint16_t  // src: EXE +0x52 (old: unk52)
+    bool directAtTarget;                      // 50  // src: EXE (the class's list of members)
+    unsigned char _pad_51;
+    int16_t sourceBoneIndex;                  // 52  // src: EXE (the class's list of members)
     int16_t startBoneIndex;                   // 54  std::int16_t  // src: EXE +0x54 (old: unk54)
     int16_t endBoneIndex;                     // 56  std::int16_t  // src: EXE +0x56 (old: unk56)
     float limitHeadingDegrees;                // 58  // src: EXE +0x58 (old: unk58)
@@ -69,26 +68,24 @@ struct BSDirectAtModifier : public hkbModifier {
     float offsetPitchDegrees;                 // 64  // src: EXE +0x64 (old: unk64)
     float onGain;                             // 68  // src: EXE +0x68 (old: unk68)
     float offGain;                            // 6C  // src: EXE +0x6C (old: unk6C)
-    void* unk70;                              // 70  // src: SHAPE (gap member: 1 accesses in 1 functions, width from our code; no class evidence)
-    unsigned char _pad_78[0x8];
-    int32_t userInfo;                         // 80  std::int32_t  // src: EXE +0x80 (old: unk80)
-    uint8_t directAtCamera;                   // 84  std::uint8_t  // src: EXE +0x84 (old: unk84)
+    clib::hkVector4f targetLocation;          // 70  // src: EXE (the class's list of members)
+    uint32_t userInfo;                        // 80  // src: EXE (the class's list of members)
+    bool directAtCamera;                      // 84  // src: EXE (the class's list of members)
     unsigned char _pad_85[0x3];
     float directAtCameraX;                    // 88  // src: EXE +0x88 (old: unk88)
     float directAtCameraY;                    // 8C  // src: EXE +0x8C (old: unk8C)
     float directAtCameraZ;                    // 90  // src: EXE +0x90 (old: unk90)
-    unsigned char _pad_94[0x4];
+    bool active;                              // 94  // src: EXE (the class's list of members)
+    unsigned char _pad_95[0x3];
     float currentHeadingOffset;               // 98  // src: EXE +0x98 (old: unk98)
     float currentPitchOffset;                 // 9C  // src: EXE +0x9C (old: unk9C)
     float timeStep;                           // A0  // src: EXE +0xA0 (old: unkA0)
     unsigned char _pad_A4[0x4];
-    uint64_t skeletonMemory;                  // A8  std::uint64_t  // src: EXE +0xA8 (old: unkA8)
-    uint8_t hasTarget;                        // B0  std::uint8_t  // src: EXE +0xB0 (old: unkB0)
+    void* skeletonMemory;                     // A8  // src: EXE (the class's list of members)
+    bool hasTarget;                           // B0  // src: EXE (the class's list of members)
     unsigned char _pad_B1[0xF];
-    uint8_t targetLocation[16];               // C0  std::uint8_t [0x10]  // src: GUESS (confidence: medium) (point written by GetTargetInfoImpl together with hasTarget)
-    uint64_t boneChainIndicesData;            // D0  std::uint64_t  // src: EXE +0xD0 (old: unkD0)
-    int32_t boneChainIndicesSize;             // D8  std::int32_t  // src: EXE +0xD8 (old: unkD8)
-    unsigned char _pad_DC[0x4];
+    clib::hkVector4f directAtTargetLocation;  // C0  // src: EXE (the class's list of members)
+    clib::hkArrayOf<int16_t> boneChainIndices;  // D0  // src: EXE (the class's list of members)
 
     // ---- class methods (classhdr.py) ----
     SKD_METHOD BSDirectAtModifier* Construct();           // sub_140bb6680
@@ -97,7 +94,7 @@ struct BSDirectAtModifier : public hkbModifier {
     SKD_METHOD void* modify(__int64* ctx /* src: GUESS (low) */, __int64 extra /* src: GUESS (low) */);  // sub_140bb6830
     SKD_METHOD BSDirectAtModifier* DeletingDtor(unsigned int flagBits /* src: GUESS (high) destructor flag argument */);       // sub_140bb6ad0
     SKD_METHOD uint64_t Activate_140bb66f0();           // sub_140bb66f0
-    SKD_METHOD void* Construct_140bb6920(Struct_140adbd30* mod /* name src: FO4_PDB */); // sub_140bb6920
+    SKD_METHOD void* Construct_140bb6920(const BSDirectAtModifier* mod /* name src: FO4_PDB */); // sub_140bb6920
     SKD_METHOD void Destruct_140bb6a60();               // sub_140bb6a60
     SKD_METHOD char* Construct_140bb6570();             // sub_140bb6570
 };
@@ -123,7 +120,7 @@ static_assert(offsetof(BSDirectAtModifier, offsetHeadingDegrees) == 0x60, "BSDir
 static_assert(offsetof(BSDirectAtModifier, offsetPitchDegrees) == 0x64, "BSDirectAtModifier layout");
 static_assert(offsetof(BSDirectAtModifier, onGain) == 0x68, "BSDirectAtModifier layout");
 static_assert(offsetof(BSDirectAtModifier, offGain) == 0x6C, "BSDirectAtModifier layout");
-static_assert(offsetof(BSDirectAtModifier, unk70) == 0x70, "BSDirectAtModifier layout");
+static_assert(offsetof(BSDirectAtModifier, targetLocation) == 0x70, "BSDirectAtModifier layout");
 static_assert(offsetof(BSDirectAtModifier, userInfo) == 0x80, "BSDirectAtModifier layout");
 static_assert(offsetof(BSDirectAtModifier, directAtCamera) == 0x84, "BSDirectAtModifier layout");
 static_assert(offsetof(BSDirectAtModifier, directAtCameraX) == 0x88, "BSDirectAtModifier layout");
@@ -134,6 +131,6 @@ static_assert(offsetof(BSDirectAtModifier, currentPitchOffset) == 0x9C, "BSDirec
 static_assert(offsetof(BSDirectAtModifier, timeStep) == 0xA0, "BSDirectAtModifier layout");
 static_assert(offsetof(BSDirectAtModifier, skeletonMemory) == 0xA8, "BSDirectAtModifier layout");
 static_assert(offsetof(BSDirectAtModifier, hasTarget) == 0xB0, "BSDirectAtModifier layout");
-static_assert(offsetof(BSDirectAtModifier, targetLocation) == 0xC0, "BSDirectAtModifier layout");
-static_assert(offsetof(BSDirectAtModifier, boneChainIndicesData) == 0xD0, "BSDirectAtModifier layout");
-static_assert(offsetof(BSDirectAtModifier, boneChainIndicesSize) == 0xD8, "BSDirectAtModifier layout");
+static_assert(offsetof(BSDirectAtModifier, directAtTargetLocation) == 0xC0, "BSDirectAtModifier layout");
+static_assert(offsetof(BSDirectAtModifier, boneChainIndices) == 0xD0, "BSDirectAtModifier layout");
+static_assert(offsetof(BSDirectAtModifier, active) == 0x94 && sizeof(BSDirectAtModifier) == 0xE0, "BSDirectAtModifier layout");

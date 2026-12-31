@@ -2,7 +2,7 @@
 // sub_14093c540: per-target radar/compass entry builder. Resolves the handle a4, computes
 // world-relative position/heading, writes the position triple to a3 and four fx values to a2.
 #include "types/TESObjectREFR.h"
-#include "types/Struct_14093b0b0.h"
+#include "types/CompassMarkers.h"
 #include "types/NiRefObject.h"
 #include "types/PlayerCharacter.h"
 #include <intrin.h>
@@ -48,11 +48,11 @@ struct Ref {
 };
 }
 
-extern "C" bool sub_14093c540(Struct_14093b0b0* self /* src: GUESS (medium) */, char* entries /* src: GUESS (medium) */,
+extern "C" bool sub_14093c540(CompassMarkers* self /* src: GUESS (medium) */, char* entries /* src: GUESS (medium) */,
                               float* outPos /* src: GUESS (medium) */, int* handle /* src: GUESS (medium) */,
                               unsigned refType /* src: GUESS (low) */) {
     bool added = false;  // src: GUESS (medium)
-    if (self->markerCount >= 0x30)
+    if (self->markerCount >= CompassMarkers::kMaxMarkers)
         return added;  // src: GUESS (low)
     float rangeSq = iMapMarkerFadeStartDistance * iMapMarkerFadeStartDistance;  // src: GUESS (low)
     Ref ref;  // src: GUESS (medium)

@@ -1110,9 +1110,9 @@ SkyrimScript__QuestCallbackMgr* SkyrimScript__QuestCallbackMgr::Construct(char f
     this->__vftable_BSTEventSink = SkyrimScript_QuestCallbackMgr_vftable_BSTEventSink;
     this->__vftable_BSTEventSink_10 = SkyrimScript_QuestCallbackMgr_vftable_BSTEventSink_2;
     ScriptEventSourceHolder* scriptHolder = (ScriptEventSourceHolder*)ScriptEventSourceHolder::GetSingleton();  // src: GUESS (high) (ScriptEventSourceHolder::GetSingleton)
-    BSTEventSource_TESQuestStageItemDoneEvent_RemoveEventSink(&scriptHolder->__vftable_BSTEventSource__AA8, this);  // src: GUESS (low)
+    BSTEventSource_TESQuestStageItemDoneEvent_RemoveEventSink(&static_cast<BSTEventSourceT<TESQuestStageItemDoneEvent>&>(*scriptHolder), this);  // src: GUESS (low)
     ScriptEventSourceHolder* holderB = (ScriptEventSourceHolder*)ScriptEventSourceHolder::GetSingleton();  // src: GUESS (medium) (second singleton fetch)
-    ListenerSet_Remove_ccaa0(&holderB->__vftable_BSTEventSource__B00, (void**)this + 1);  // src: GUESS (low)
+    ListenerSet_Remove_ccaa0(&static_cast<BSTEventSourceT<TESQuestStartStopEvent>&>(*holderB), (void**)this + 1);  // src: GUESS (low)
     Opaque_1409cb120_holderC* holderC = (Opaque_1409cb120_holderC*)ScriptEventSourceHolder::GetSingleton();  // src: GUESS (medium) (third singleton fetch)
     BSTEventSource_RemoveListener_cc910(holderC, (void**)this + 2);  // src: GUESS (low)
     // register sub-listeners embedded in the object

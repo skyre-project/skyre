@@ -57,7 +57,7 @@ static __forceinline void LogSetupError(const HttpOperation* self) {
     };
     if (bnet_Logger_IsMuted(g_bnet_WebSocketJob_CheckReceiveFrame_index, 0))
         return;
-    if (bnet::IsLogged(g_bnet_WebSocketJob_CheckReceiveFrame_index, 0))
+    if (bnet_Logger_IsStarted() && bnet_Logger_GetCategoryLevel(g_bnet_WebSocketJob_CheckReceiveFrame_index) <= 0)
         write(bnet_Log_BDK_Network_f8170);
     if (bnet_Logger_GoesToReport(0, g_bnet_WebSocketJob_CheckReceiveFrame_index))
         write(bnet_ReportLog_bdk_network_f81e0);

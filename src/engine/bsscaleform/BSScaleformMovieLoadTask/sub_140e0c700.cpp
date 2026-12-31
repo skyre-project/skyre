@@ -5,7 +5,7 @@
 #include "types/GMemoryHeap.h"
 #include "types/Struct_140d271d0.h"
 #include "types/GFxDataAllocator.h"
-#include "types/Struct_140df8650.h"
+#include "types/GFxLoadProcess.h"
 #include <intrin.h>
 #include "skd_ints.h"
 #include "global_names.h"  // global names
@@ -82,7 +82,7 @@ extern "C" void BSFixedString_Set(long long* s, char* data);  // 140cfd440
 extern "C" void GArrayDataBase_Reserve_0ecd0(void* arr, void* arr2, unsigned long long n);  // 140e0ecd0
 extern "C" void GString_ctor_fc640(void* dst, long long* src);  // 140cfc640
 extern "C" void GFxResource_Release_07fb0(void* p);  // 140d07fb0
-extern "C" void GFxLoadProcess_AddImportData(Struct_140df8650* self, void* rec);
+extern "C" void GFxLoadProcess_AddImportData(GFxLoadProcess* self, void* rec);
 extern "C" void GArrayDataBase_unsigned_char_Reserve_2d810(void* arr, void* arr2, unsigned long long n);  // 140d2d810
 extern "C" void* DAT_143275ae0;
 extern "C" char str_141a3d240[];
@@ -125,10 +125,10 @@ struct Look {
 };
 }
 
-extern "C" void sub_140e0c700(Struct_140df8650* loader /* src: GUESS (medium) */, unsigned* tagPtr /* src: GUESS (medium) */) {
-    Struct_140d271d0* stream = (Struct_140d271d0*)loader->unk3E8;  // src: GUESS (medium) read stream, falls back to inline buffer
+extern "C" void sub_140e0c700(GFxLoadProcess* loader /* src: GUESS (medium) */, unsigned* tagPtr /* src: GUESS (medium) */) {
+    Struct_140d271d0* stream = (Struct_140d271d0*)loader->pAltStream;  // src: GUESS (medium) read stream, falls back to inline buffer
     if (!stream)
-        stream = (Struct_140d271d0*)&loader->unk48;
+        stream = (Struct_140d271d0*)loader->ProcessInfo.Stream;
     long long sourceUrl;  // src: GUESS (medium) URL string handle
     GString_ctor_fc9d0(&sourceUrl);
     GFxStream_ReadString((char*)stream, &sourceUrl);
@@ -136,11 +136,11 @@ extern "C" void sub_140e0c700(Struct_140df8650* loader /* src: GUESS (medium) */
     const char* msgFmt = str_ImportAssets2SourceUrlSCountD;  // src: GUESS (medium) ImportAssets2 vs ImportAssets message
     if (*tagPtr != 0x47)
         msgFmt = str_ImportAssetsSourceUrlSCountD;
-    GFxLogBase_LogParse_2b8b0(&loader->unk20[0], msgFmt, (char*)(sourceUrl & 0xFFFFFFFFFFFFFFFCll) + 0xc, importCount);
+    GFxLogBase_LogParse_2b8b0(&loader->unk20, msgFmt, (char*)(sourceUrl & 0xFFFFFFFFFFFFFFFCll) + 0xc, importCount);
     if (*tagPtr == 0x47)
         GFxLoadProcess_ReadU16(loader);
 
-    GFxDataAllocator* recPool = (GFxDataAllocator*)((Struct_140e0c700_unk38*)loader->loadTaskData)->dataAllocator;  // src: GUESS (medium) allocator for import records
+    GFxDataAllocator* recPool = (GFxDataAllocator*)((Struct_140e0c700_unk38*)loader->pLoadData)->dataAllocator;  // src: GUESS (medium) allocator for import records
     unsigned long long recPoolLeft = recPool->BytesLeft;  // src: GUESS (medium) free bytes in pool
     unsigned long long* importRec;  // src: GUESS (medium) new import record
     if (recPoolLeft < 0x30) {
@@ -156,7 +156,7 @@ extern "C" void sub_140e0c700(Struct_140df8650* loader /* src: GUESS (medium) */
     GStringLH_ctor_fd1b0(importRec + 3);
     ((Struct_140e0c700*)importRec)->unk20 = 0;
     ((Struct_140e0c700*)importRec)->unk28 = 0;
-    ((Struct_140e0c700_importRec*)importRec)->unk20 = ((Struct_140e0c700_unk38*)loader->loadTaskData)->unkD8;
+    ((Struct_140e0c700_importRec*)importRec)->unk20 = ((Struct_140e0c700_unk38*)loader->pLoadData)->unkD8;
     GString_assign_fd1f0(importRec + 3, &sourceUrl);
 
     if (importCount) {
@@ -166,10 +166,10 @@ extern "C" void sub_140e0c700(Struct_140df8650* loader /* src: GUESS (medium) */
             GString_ctor_fc9d0(&importName);
             unsigned importId = ReadU16((char*)stream);  // src: GUESS (medium) import id
             GFxStream_ReadString((char*)stream, &importName);
-            GFxLogBase_LogParse_2b8b0(&loader->unk20[0], str_ImportIdDNameS, importId, (char*)(importName & 0xFFFFFFFFFFFFFFFCll) + 0xc);
+            GFxLogBase_LogParse_2b8b0(&loader->unk20, str_ImportIdDNameS, importId, (char*)(importName & 0xFFFFFFFFFFFFFFFCll) + 0xc);
             unsigned lookupKey = importId;  // src: GUESS (medium) key for the resolve table
             Look lookup;  // src: GUESS (medium) resolve result
-            GFxMovieDataDef_LoadTaskData_AddNewResourceHandle(loader->loadTaskData, &lookup, &lookupKey);
+            GFxMovieDataDef_LoadTaskData_AddNewResourceHandle(loader->pLoadData, &lookup, &lookupKey);
             int lookupAux = lookup.ptr;  // src: GUESS (medium) resolved auxiliary value
             s64 nameStr;  // src: GUESS (medium) name string copy
             GString_ctor_fc9d0(&nameStr);
@@ -212,7 +212,7 @@ extern "C" void sub_140e0c700(Struct_140df8650* loader /* src: GUESS (medium) */
     }
     GFxLoadProcess_AddImportData(loader, importRec);
 
-    GFxDataAllocator* nodePool = (GFxDataAllocator*)((Struct_140e0c700_unk38*)loader->loadTaskData)->dataAllocator;  // src: GUESS (medium) allocator for import nodes
+    GFxDataAllocator* nodePool = (GFxDataAllocator*)((Struct_140e0c700_unk38*)loader->pLoadData)->dataAllocator;  // src: GUESS (medium) allocator for import nodes
     unsigned long long nodePoolLeft = nodePool->BytesLeft;  // src: GUESS (medium) free bytes in node pool
     Struct_140e0c700_importNode* importNode;  // src: GUESS (medium) new import-node
     if (nodePoolLeft < 0x10) {
@@ -226,7 +226,7 @@ extern "C" void sub_140e0c700(Struct_140df8650* loader /* src: GUESS (medium) */
     importNode->vtbl = vtbl_141a3cdd8;
     importNode->importIndex = ((Struct_140e0c700_importRec*)importRec)->importIndex;
 
-    Struct_140e0c700_imports* imports = (Struct_140e0c700_imports*)&loader->unk3D0;  // src: GUESS (medium) loader's import-node array
+    Struct_140e0c700_imports* imports = (Struct_140e0c700_imports*)&loader->InitActionTags.Data;  // src: GUESS (medium) loader's import-node array
     unsigned long long impCount = imports->impCount;  // src: GUESS (medium) nodes before append
     unsigned long long impCap = imports->impCapacity;  // src: GUESS (medium) array capacity
     u64 impCount1 = impCount + 1;  // src: GUESS (medium) nodes after append

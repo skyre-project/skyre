@@ -32,7 +32,7 @@ static __forceinline hkaAnimation* AnimationOf(const hkbClipGenerator* clip) {
 // Two lowest bits of an hkStringPtr: the lowest one says who owns the text.
 static __forceinline const char* TextOf(const clib::hkStringPtr& text) { return (const char*)(*(const size_t*)&text & ~(size_t)1); }
 
-extern "C" void sub_140b2b690(hkbClipGenerator* clip, const EventNames* eventOfText, const hkbSymbolIdMapFields* idMap) {
+extern "C" void sub_140b2b690(hkbClipGenerator* clip, const EventNames* eventOfText, const hkbSymbolIdMap* idMap) {
     if (eventOfText->numElements <= 0)
         return;
     const hkaAnimation* animation = AnimationOf(clip);

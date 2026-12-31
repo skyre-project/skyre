@@ -1,11 +1,14 @@
-// name: bnet::Messages::EntryVideo::EntryVideo  // src: GUESS (confidence: low) (memset(obj, 0, 0x970); Init4InlineBuffers(obj); return obj)
+// name: bnet::Messages::EntryImage::EntryImage  // src: GUESS (confidence: medium) (constructor of the 0x970-byte items of the list that the entry converter reads from "images")
+// An empty image of a message.
 #include <string.h>
-// sub_14140ef30: memset(obj, 0, 0x970); sub_141410540(obj); return obj;
-extern "C" void* crt_memset(void*, int, unsigned long long);  // 1415a97f8
-extern "C" void bnet_Messages_MessagePart_ctor(void*);  // 141410540
+#include "bnet_messages.h"
 
-extern "C" void* sub_14140ef30(void* dest /* src: GUESS (medium) */) {
-    crt_memset(dest, 0, 0x970);
-    bnet_Messages_MessagePart_ctor(dest);
-    return dest;
+using bnet::Messages::EntryImage;
+
+extern "C" bnet::Messages::MessagePart* bnet_Messages_MessagePart_ctor(bnet::Messages::MessagePart* self);  // 141410540
+
+extern "C" EntryImage* sub_14140ef30(EntryImage* self) {
+    memset(self, 0, sizeof(EntryImage));
+    bnet_Messages_MessagePart_ctor(self);
+    return self;
 }

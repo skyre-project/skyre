@@ -2,7 +2,6 @@
 // sub_140e53160: flag-gated range/notify helper; returns offset-plus-length or ~0ull on failure.
 #include "types/GFxTextClipboard.h"
 #include "types/GFxTextEditorKit.h"
-#include "types/Struct_140e52460.h"
 #include <windows.h>
 #include <stddef.h>
 #include <stdint.h>
@@ -57,7 +56,7 @@ extern "C" unsigned long long sub_140e53160(GFxTextEditorKit* self /* src: GUESS
             // take a reference on the object while it is in use
             ++ref->refCount;
             if (StyledText_GetTextLength((char*)ref)) {
-                char* queue = (char*)*(Struct_140e51400**)&self->pDocView;  // src: GUESS (low)
+                char* queue = (char*)self->pDocView;  // src: GUESS (low)
                 *(unsigned short*)&self->Flags &= (unsigned short)~0x40u;
                 unsigned long long* arr;
                 int count;  // src: GUESS (low)
@@ -85,7 +84,7 @@ extern "C" unsigned long long sub_140e53160(GFxTextEditorKit* self /* src: GUESS
             char* defaultName = str_Empty_15;  // src: GUESS (low)
             unsigned long long spanLen = span->spanLength;  // src: GUESS (low)
             char* spanPtr = (char*)span->spanPtr;  // src: GUESS (low)
-            char* queue = (char*)*(Struct_140e51400**)&self->pDocView;  // src: GUESS (low)
+            char* queue = (char*)self->pDocView;  // src: GUESS (low)
             if (minOffset == maxOffset) {
                 buf3b[2] = spanLen;
                 buf3b[0] = minOffset;

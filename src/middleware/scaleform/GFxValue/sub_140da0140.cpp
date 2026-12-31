@@ -1,7 +1,7 @@
 // name: GASPrototype<GASColorObject,GASEnvironment>::`scalar deleting destructor'  // src: SCALEFORM_SDK (slot 2 of GASPrototype<GASColorObject,GASEnvironment>'s vtable 141a30950 in the GFx 3.3.94 library)
 // sub_140da0140: scalar deleting destructor (sets vtables, releases +0x68 refcount, frees per flags bit0/bit2)
+#include "gfx_delete.h"
 #include "types/GMemoryHeap.h"
-#include <windows.h>
 #include "global_names.h"  // global names
 
 namespace {
@@ -22,10 +22,9 @@ extern "C" char DAT_141a30998[];
 extern "C" char DAT_141a30a40[];
 extern "C" GMemoryHeap* DAT_143275ae0;
 extern "C" void GASPrototypeBase_dtor(Rec* r);  // 140d11840
-extern "C" void crt_global_delete();  // 141177a80
 extern "C" void GASObject_dtor(char* self);  // 140d116d0
 
-extern "C" void* sub_140da0140(Struct_140da0140_p* self, char flags /* src: GUESS (medium) */) {
+extern "C" void* sub_140da0140(Struct_140da0140_p* self, unsigned flags /* src: GUESS (medium) */) {
     Struct_140da0140_p* p = self;
     p->vtbl = GASPrototype_GASColorObject_GASEnvironment_vftable;
     p->gasPrototypeGASColorObjectGASEnvironmentVtbl = GASPrototype_GASColorObject_GASEnvironment_vftable_20;
@@ -34,19 +33,12 @@ extern "C" void* sub_140da0140(Struct_140da0140_p* self, char flags /* src: GUES
     GASPrototypeBase_dtor((Rec*)sub);
     int* rc = (int*)p->targetProxy;
     if (rc) {
-        if ((*rc)-- == 1) {
+        if (--*rc == 0) {
             void* mm = GMemory_pGlobalHeap;
             ((GMemoryHeap*)mm)->vtbl->Free((GMemoryHeap*)mm, rc);
         }
     }
     GASObject_dtor((char*)self);
-    if (flags & 1) {
-        if (!(flags & 4)) {
-            void* mm = GMemory_pGlobalHeap;
-            ((GMemoryHeap*)mm)->vtbl->Free((GMemoryHeap*)mm, self);
-            return self;
-        }
-        ((void (*)(void*, unsigned int))crt_global_delete)(self, 0xB0);
-    }
+    gfx::FinishDelete(self, flags, 0xB0);
     return self;
 }

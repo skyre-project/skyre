@@ -19,7 +19,7 @@ extern "C" void GFxStream_PopulateBuffer(void*, int);  // 140d78540
 
 extern "C" unsigned short sub_140d4faa0(GFxLoadProcess* self) {
     Struct_140d4faa0_stream* stream = (Struct_140d4faa0_stream*)self->pAltStream;  // src: GUESS (medium) override stream at +0x3e8, else inline stream
-    if (!stream) stream = (Struct_140d4faa0_stream*)&self->ProcessInfo_Stream___vftable;
+    if (!stream) stream = (Struct_140d4faa0_stream*)&self->ProcessInfo.Stream;
     unsigned readPos = stream->readPos;  // src: GUESS (medium) read cursor at +0x4c
     ((char*)stream)[0x29] = 0;
     if ((int)(stream->dataSize - readPos) < 2) {  // +0x50 is the end-of-data mark

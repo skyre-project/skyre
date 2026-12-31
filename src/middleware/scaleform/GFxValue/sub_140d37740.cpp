@@ -233,11 +233,11 @@ extern "C" char sub_140d37740(GFxASCharacter* character /* src: GUESS (medium) *
         GASString_ToLower((long long*)nameStr, (void**)&lowerRaw);
         Struct_140d37740_v11* lowerNode = (Struct_140d37740_v11*)lowerRaw;
         if ((lowerNode->hashFlags & 0x10000000) == 0) {
-            if ((lowerNode->refCount)-- == 1)
+            if (--lowerNode->refCount == 0)
                 GASStringNode_ReleaseNode((Obj*)lowerNode);
             goto LABEL_84;
         }
-        if ((lowerNode->refCount)-- == 1)
+        if (--lowerNode->refCount == 0)
             GASStringNode_ReleaseNode((Obj*)lowerNode);
     }
 

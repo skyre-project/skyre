@@ -69,22 +69,22 @@ struct Struct_1413cb3d0_sub_e0 {
 static_assert(sizeof(Struct_1413cb3d0_sub_e0) == 0x18, "Struct_1413cb3d0_sub_e0 layout");
 }
 
-extern "C" void* bnet_CriticalSection_ctor(void* cs);  // 1412ed460
-extern "C" void** bnet_Operation_ctor(void** self, void** session);  // 141303b60
-extern "C" void* std_shared_ptr_shared_ptr_FromAt18(void* self, void* out_sp);  // 141305a30
-extern "C" bool bnet_SharedState_HasObject_AtOffset_0x40(char* a);  // 1413084a0
-extern "C" bool sub_141309000(char* a);
-extern "C" char* std_vector_ctor_09fe0(char* a);  // 141309fe0
-extern "C" void std_vector_dtor_0a340();  // 14130a340
-extern "C" void* bnet_AsyncOperation_ctor(void* self);  // 1413744b0
-extern "C" void* bnet_TaskList_ctor(void* self);  // 141382570
-extern "C" char bnet_TaskList_CancelAll(long long* self);  // 141382c70
+extern "C" void* bnet_CriticalSection_ctor(void* cs) throw(...);  // 1412ed460
+extern "C" void** bnet_Operation_ctor(void** self, void** session) throw(...);  // 141303b60
+extern "C" void* std_shared_ptr_shared_ptr_FromAt18(void* self, void* out_sp) throw(...);  // 141305a30
+extern "C" bool bnet_SharedState_HasObject_AtOffset_0x40(char* a) throw(...);  // 1413084a0
+extern "C" bool sub_141309000(char* a) throw(...);
+extern "C" char* std_vector_ctor_09fe0(char* a) throw(...);  // 141309fe0
+extern "C" void std_vector_dtor_0a340() throw(...);  // 14130a340
+extern "C" void* bnet_AsyncOperation_ctor(void* self) throw(...);  // 1413744b0
+extern "C" void* bnet_TaskList_ctor(void* self) throw(...);  // 141382570
+extern "C" char bnet_TaskList_CancelAll(long long* self) throw(...);  // 141382c70
 extern "C" void __cdecl EHVectorConstructorIterator(
     void* ptr,
     unsigned long long size,
     unsigned long long count,
     void(__cdecl* ctor)(void*),
-    void(__cdecl* dtor)(void*));
+    void(__cdecl* dtor)(void*)) throw(...);
 
 extern "C" char vtbl_141ae87c8[];
 extern "C" char vtbl_141ae8830[];
@@ -96,7 +96,7 @@ extern "C" char vtbl_141ae8920[];
 extern "C" char vtbl_141b09b40[];
 extern "C" char vtbl_141b09b90[];
 extern "C" char vtbl_141b09ba0[];
-extern "C" void*(__fastcall* DAT_143356368)(size_t);
+extern "C" void*(__fastcall* DAT_143356368)(size_t) throw(...);
 
 namespace {
 
@@ -141,7 +141,7 @@ struct TempSharedPtr {
 
 }  // namespace
 
-extern "C" void* sub_1413cb3d0(Struct_1413cb3d0_a1* self /* src: GUESS (medium) */, SharedPtr* pair /* src: GUESS (low) */, void** a3, SharedPtr* source /* src: GUESS (medium) */) {
+extern "C" void* sub_1413cb3d0(Struct_1413cb3d0_a1* self /* src: GUESS (medium) */, SharedPtr* pair /* src: GUESS (low) */, void** a3, SharedPtr* source /* src: GUESS (medium) */) throw(...) {
     ScopedArgSharedPtr arg2_guard{pair};
 
     bnet_TaskList_ctor(self);

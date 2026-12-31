@@ -22,12 +22,12 @@ extern "C" void sub_1411089b0(const DynamicsJob* job /* src: LE_MAP */, TaskHead
     (void)queue;
     (void)data;
     if (BuildJacobiansJob* const next = (BuildJacobiansJob*)&newJob->job) {
-        InitJob(next, kBuildJacobians, kSpuDisabled, sizeof(BuildJacobiansJob), *job);
+        InitJob(next, kBuildJacobians, kSpuEnabled, sizeof(BuildJacobiansJob), *job);
         next->constraintQueries = taskHeader->constraintQueries;
         next->solveInSingleThread = taskHeader->solveInSingleThread;
         next->tasks = taskHeader->buildJacobianTasks;
     }
     taskHeader->openJobs = taskHeader->numAllEquiJobs;
     newJob->jobPriority = kHighPriority;
-    newJob->job.spuType = kSpuDisabled;
+    newJob->job.spuType = kSpuEnabled;
 }

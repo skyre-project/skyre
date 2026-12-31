@@ -3,7 +3,7 @@
 // Constructs object at a1: vtables, fields, sub-object at +0x20, zeroed tail, two 0x48-byte allocations stored at +0xF0/+0xF8.
 #include "types/GMemoryHeap.h"
 #include "types/GFxMorphCharacterDef.h"
-#include "types/GFxShapeBase.h"
+#include "types/GFxConstShapeNoStyles.h"
 #include "global_names.h"  // global names
 
 // GFxShapeBase in sub_140e78050: the class is the one whose methods it is passed to; src: GUESS (confidence: medium)
@@ -40,22 +40,22 @@ extern "C" GFxMorphCharacterDef* sub_140e78050(GFxMorphCharacterDef* self) {
     self->Paths = 0;
     self->Paths_Size = 0;
     self->Paths_Policy_Capacity = 0;
-    GFxShapeBase* p = (GFxShapeBase*)GMemory_pGlobalHeap->vtbl->AllocAutoHeap_E(GMemory_pGlobalHeap, self, 0x48, &allocInfo);
+    GFxConstShapeNoStyles* p = (GFxConstShapeNoStyles*)GMemory_pGlobalHeap->vtbl->AllocAutoHeap_E(GMemory_pGlobalHeap, self, 0x48, &allocInfo);
     if (p) {
         GFxShapeBase_ctor(p);
         p->__vftable = DAT_141a3e130;
-        p->pathData = 0;
+        p->pPaths = 0;
     } else {
         p = 0;
     }
-    *(void**)&self->pShape1 = p;
+    self->pShape1 = p;
     int statId = 0x102;
-    GFxShapeBase* q = (GFxShapeBase*)GMemory_pGlobalHeap->vtbl->AllocAutoHeap_E(GMemory_pGlobalHeap, self, 0x48, &statId);
+    GFxConstShapeNoStyles* q = (GFxConstShapeNoStyles*)GMemory_pGlobalHeap->vtbl->AllocAutoHeap_E(GMemory_pGlobalHeap, self, 0x48, &statId);
     if (q) {
         GFxShapeBase_ctor(q);
         q->__vftable = DAT_141a3e130;
-        q->pathData = 0;
-        *(void**)&self->pShape2 = q;
+        q->pPaths = 0;
+        self->pShape2 = q;
     } else {
         self->pShape2 = 0;
     }

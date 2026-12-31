@@ -16,7 +16,7 @@ static_assert(sizeof(Struct_1413909c0_self) == 0x38, "Struct_1413909c0_self layo
 extern "C" char DAT_141b006c0[];
 extern "C" char DAT_141afd3e0[];
 
-extern "C" void* sub_1413909c0(Struct_1413909c0_self* self) {
+extern "C" void* sub_1413909c0(Struct_1413909c0_self* self) noexcept {
     try {
         *(void**)self = bnet_BaseCallbackJob_Job_vftable;
         void (*fn)(void*) = *(void (**)(void*))self->deleter;

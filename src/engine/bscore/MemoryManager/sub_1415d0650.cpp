@@ -4,19 +4,6 @@
 #include "types/NamedObjectRecord.h"
 #include "marketplace_category.h"
 #include "msvc_string_make.h"
-struct NamedObjectRecord;
-
-namespace {
-// Struct_1415d0650_group: NamedObjectRecord with the members this function uses; src: SHAPE (unk<offset>)
-struct Struct_1415d0650_group {
-    unsigned char _pad_0[0x60];
-    BSStringRaw name;  // 60  its name  src: GUESS (medium)
-    unsigned char _pad_70[0x58];
-    msvc::Vector<msvc::String> tags;  // C8  its tags  src: GUESS (low)
-    unsigned char _pad_E0[0x18];
-};
-static_assert(sizeof(Struct_1415d0650_group) == 0xF8, "Struct_1415d0650_group layout");
-}
 
 extern "C" void* std_vector_std_string_Emplace_reallocate_0e5e0(void* strings, void* place, void* string);  // 14010e5e0: std::vector::_Emplace_reallocate
 extern "C" void* vector_EmplaceReallocate(void* groups, void* place, void* group);  // 14011da00: the same
@@ -34,12 +21,12 @@ __forceinline bool HasTag(const msvc::Vector<msvc::String>& tags, const char* ta
     return false;
 }
 
-__forceinline void AddTag(Struct_1415d0650_group* group, const char* tag) {
-    if (!tag || !tag[0] || HasTag(group->tags, tag))
+__forceinline void AddTag(NamedObjectRecord* group, const char* tag) {
+    if (!tag || !tag[0] || HasTag(group->categories, tag))
         return;
     msvc::String copy;  // src: GUESS (high)
     msvc::ConstructString(&copy, tag);
-    msvc::Vector<msvc::String>& tags = group->tags;
+    msvc::Vector<msvc::String>& tags = group->categories;
     if (tags.endOfBlock == tags.last) {
         std_vector_std_string_Emplace_reallocate_0e5e0(&tags, tags.last, &copy);
     } else {
@@ -63,7 +50,7 @@ __forceinline NamedObjectRecord* FindGroup(const BSStringRaw& name) {
     return group;
 }
 
-__forceinline NamedObjectRecord* FindOrAddGroup(const Struct_1415d0650_group* source) {
+__forceinline NamedObjectRecord* FindOrAddGroup(const NamedObjectRecord* source) {
     BSStringRaw name;  // src: GUESS (high)
     name.Construct(source->name.data);
     NamedObjectRecord* group = FindMarketplaceCollection(&name);  // src: GUESS (high)
@@ -78,7 +65,7 @@ __forceinline NamedObjectRecord* FindOrAddGroup(const Struct_1415d0650_group* so
 
 }  // namespace
 
-extern "C" void sub_1415d0650(MarketplaceCategory* category /* src: GUESS (high) */, msvc::Vector<Struct_1415d0650_group>* groups /* src: GUESS (high) */) {
+extern "C" void sub_1415d0650(MarketplaceCategory* category /* src: GUESS (high) */, msvc::Vector<NamedObjectRecord>* groups /* src: GUESS (high) */) {
     for (size_t i = 0; i < (size_t)(groups->last - groups->first); ++i) {
         AddTag(&groups->first[i], category->tag.Data());
 

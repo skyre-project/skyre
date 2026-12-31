@@ -4,7 +4,7 @@
 #include <windows.h>
 typedef void* (*FnT)(void*);
 // locals: src: GUESS (confidence: medium) (named from their use)
-extern "C" void* sub_1412819a0(Struct_141281810* self) {
+extern "C" void* sub_1412819a0(Struct_141281810* self) noexcept {
     void* result = 0;
     try {
         FnT destroyFn = *(FnT*)&self->resultDeleter;

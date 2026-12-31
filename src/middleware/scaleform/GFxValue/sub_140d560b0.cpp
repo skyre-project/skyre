@@ -215,7 +215,7 @@ extern "C" long long sub_140d560b0(GASFnCall* fnCall) {
                 if (newCharacter)
                     ++newCharacter->refCount;
                 int* rc = (int*)(newNameNode + 0x10);
-                if ((*rc)-- == 1)
+                if (--*rc == 0)
                     GASStringNode_ReleaseNode((void*)newNameNode);
                 if (heldCharacter) {
                     (*(Vf40*)(*(char**)heldCharacter + 0x40))(heldCharacter, 0);
@@ -238,7 +238,7 @@ extern "C" long long sub_140d560b0(GASFnCall* fnCall) {
         if (pdata.a)
             GFxResource_Release_07fb0((void**)pdata.a);
         int* rc2 = (int*)((long long)nameNode + 0x10);
-        if ((*rc2)-- == 1) {
+        if (--*rc2 == 0) {
             GASStringNode_ReleaseNode(nameNode);
             return result;
         }

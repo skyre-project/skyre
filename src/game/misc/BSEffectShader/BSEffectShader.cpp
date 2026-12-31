@@ -15,6 +15,7 @@
 #include "types/BSEffectShaderConstantBuffer.h"
 #include "types/BSEffectShaderGeometryState.h"
 #include "types/BSPixelShaderState.h"
+#include "bs_shader_constants.h"
 #include "types/BSShaderProgramData.h"
 #include "types/BSShader.h"
 #include "types/BSEffectShader.h"
@@ -29,6 +30,8 @@
 #include "types/ImageSpaceManager.h"
 #include "tls_block.h"  // ModuleTlsBlock: typing view of the module TLS block
 #include "global_names.h"  // global names
+
+namespace constants = renderstate::effectconstants;
 
 namespace {
 // Struct_141556730_RaceSexMenu_spFaceTintTexture_h: the fields this code uses; src: SHAPE (1 accesses, class not known)
@@ -611,8 +614,8 @@ int64_t BSEffectShader::SetupGeometry(char* a2__p) {
             g_BSGraphics_UpdateCameraState_float_2 = savedCameraY;
             g_BSGraphics_UpdateCameraState_float_3 = savedCameraZ;
         }
-        D3DXMatrixTranspose_a9c78(&((unsigned int*)vsCB->buffer)[programData->unk50], cameraRelativeMatrix);
-        D3DXMatrixTranspose_a9c78(&((unsigned int*)vsCB->buffer)[programData->unk51], previousRelativeMatrix);
+        D3DXMatrixTranspose_a9c78(&((unsigned int*)vsCB->buffer)[programData->constantOffsets[constants::kWorld]], cameraRelativeMatrix);
+        D3DXMatrixTranspose_a9c78(&((unsigned int*)vsCB->buffer)[programData->constantOffsets[constants::kPreviousWorld]], previousRelativeMatrix);
         techniqueFlags = this->currentTechniqueID;
     }
 
@@ -623,7 +626,7 @@ int64_t BSEffectShader::SetupGeometry(char* a2__p) {
         float colorBlue = 1.0f;
         if ((techniqueFlags & 0x10000) != 0 && passData->numLights != 0) {
             float* psBuf = (float*)psCB->mappedConstants;
-            size_t dIdx = pixelShaderState->unk4B;
+            size_t dIdx = pixelShaderState->constantOffsets[constants::kDLightColor];
             Struct_141549550* dLight = (Struct_141549550*)((Struct_141557090_unk38*)(*(char**)passData->lights))->light;
             float dScale = ImageSpaceManager_pInstance->data.baseData.hdr.sunlightScale * dLight->unk134;
             psBuf[dIdx + 0] = dScale * dLight->unk14C;
@@ -631,13 +634,13 @@ int64_t BSEffectShader::SetupGeometry(char* a2__p) {
             psBuf[dIdx + 2] = dScale * dLight->unk154;
 
             float* pBase = (float*)psCB->mappedConstants;
-            float* pColR = pBase + pixelShaderState->pointLightColorROffset;
-            float* pColG = pBase + pixelShaderState->unk49;
-            float* pColB = pBase + pixelShaderState->unk4A;
-            float* pPosX = pBase + pixelShaderState->unk44;
-            float* pPosY = pBase + pixelShaderState->unk45;
-            float* pPosZ = pBase + pixelShaderState->unk46;
-            size_t radOff = pixelShaderState->unk47;
+            float* pColR = pBase + pixelShaderState->constantOffsets[constants::kPLightColorR];
+            float* pColG = pBase + pixelShaderState->constantOffsets[constants::kPLightColorG];
+            float* pColB = pBase + pixelShaderState->constantOffsets[constants::kPLightColorB];
+            float* pPosX = pBase + pixelShaderState->constantOffsets[constants::kPLightPositionX];
+            float* pPosY = pBase + pixelShaderState->constantOffsets[constants::kPLightPositionY];
+            float* pPosZ = pBase + pixelShaderState->constantOffsets[constants::kPLightPositionZ];
+            size_t radOff = pixelShaderState->constantOffsets[constants::kPLightingRadiusInverseSquared];
             float* pRad = pBase + radOff;
 
             uint8_t rawCount = passData->numLights;
@@ -714,7 +717,7 @@ int64_t BSEffectShader::SetupGeometry(char* a2__p) {
         }
 
         float* colorTriple = (float*)shaderState->color;
-        size_t constantOffset = pixelShaderState->unk40;
+        size_t constantOffset = pixelShaderState->constantOffsets[constants::kPropertyColor];
         float* constantBuffer = (float*)psCB->mappedConstants;
         if (colorTriple) {
             constantBuffer[constantOffset + 0] = colorTriple[0];
@@ -729,7 +732,7 @@ int64_t BSEffectShader::SetupGeometry(char* a2__p) {
 
         uint32_t techniqueBits = this->currentTechniqueID;
         if ((techniqueBits & 0x4000) != 0) {
-            size_t perGeometryOffset = pixelShaderState->unk41;
+            size_t perGeometryOffset = pixelShaderState->constantOffsets[constants::kAlphaTestRef];
             float* perGeometryFloats = (float*)pixelShaderState->perGeometryData;
             NiAlphaProperty* prop = (NiAlphaProperty*)BSRenderPass_GetAlphaProperty((char*)passData);
             perGeometryFloats[perGeometryOffset + 0] = (float)prop->alphaThreshold * (1.0f / 255.0f);
@@ -739,7 +742,7 @@ int64_t BSEffectShader::SetupGeometry(char* a2__p) {
         }
 
         if ((techniqueBits & 0x20000) != 0) {
-            D3DXMatrixTranspose_a9c78(&((unsigned int*)programData->perGeometryData)[programData->unk5D], &(*(unsigned char(*)[1])((Struct_141557090_v137_2*)shapeGeometry)->projectionMatrix));
+            D3DXMatrixTranspose_a9c78(&((unsigned int*)programData->perGeometryData)[programData->constantOffsets[constants::kMatProj]], &(*(unsigned char(*)[1])((Struct_141557090_v137_2*)shapeGeometry)->projectionMatrix));
             Struct_141557090_tex* tex = (Struct_141557090_tex*)*(char**)&g_BSGraphics_State->rendererTexture;
             void* srv = tex ? tex->resourceView : nullptr;
             if (((void*)g_BSGraphics_Renderer_Init_07b70_ptr_3) != srv) {

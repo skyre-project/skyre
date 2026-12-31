@@ -10,7 +10,7 @@ struct Object {
 };
 static_assert(sizeof(Object) == 0x80, "Object layout");
 
-extern "C" void sub_1412a2010(Object* self) {
+extern "C" void sub_1412a2010(Object* self) noexcept {
     self->unk68.FreeBlock();
     self->unk08.FreeBlock();
 }

@@ -1,5 +1,6 @@
 // name: std::_Ref_count_obj::_Ref_count_obj  // src: GUESS (confidence: medium) (constructor of a block with counters and an object; the object owns a client and the time of its start)
 // Constructs the object inside the block that belongs to its shared pointers: its client is made here and the time is taken.
+#include <new>
 #include <stddef.h>
 #include <string.h>
 #include "bnet_callback.h"
@@ -55,7 +56,7 @@ static __forceinline void Construct(Session* self) {
     self->unk30 = nullptr;
     self->unk38 = nullptr;
     sub_141386700(self->unk40);
-    self->text = {};
+    new (&self->text) bnet::FixedString<40>();
     self->startTime = 0;
     self->unkb0 = false;
     self->client.object = nullptr;

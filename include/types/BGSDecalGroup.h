@@ -13,7 +13,7 @@ struct BGSDecalGroup {
     SKD_METHOD void RemoveAllDecals();                  // sub_1402015f0
     SKD_METHOD void SaveDecalGroup(BGSSaveGameBuffer* saveBuf /* src: GUESS (medium) */); // sub_140201670
     SKD_METHOD void FlushPendingDecals();               // sub_140201a10
-    SKD_METHOD void Load(BGSLoadFormBuffer* buffer /* src: GUESS (high) */); // sub_140201780
+    __declspec(noinline) void Load(BGSLoadFormBuffer* buffer /* src: GUESS (high) */); // sub_140201780
 
     // members: what the methods of the class use; offsets from the original's code, the end of the class is not known
     uint8_t permanentGroup;                  // 00  // src: FO4_PDB (confidence: high) BGSDecalGroup::bPermanentGroup (passed to the decal removal for each id in RemoveAllDecals)

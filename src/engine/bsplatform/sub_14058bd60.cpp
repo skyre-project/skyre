@@ -6,15 +6,15 @@
 #include "global_names.h"  // global names
 #include "msvc_shared_ptr.h"
 #include "msvc_std.h"
+#include "types/BSPlatform__BSUserContentCollection.h"
+#include "types/NamedObjectRecord.h"
 
 namespace {
 struct TextStorage;
 struct ContentId;
 struct ContentVersion;
 struct String;
-struct ContentDetails;
 struct ListedContent;
-struct MarketplaceCollection;
 }  // namespace
 
 extern "C" char DAT_141b58020[];  // an empty text
@@ -29,13 +29,13 @@ extern "C" void BSTArrayHeapAllocator_dtor(void* self);  // 140ce0f30
 extern "C" ContentVersion* Rec_ctor_e7ac0(ContentVersion* self, const ContentVersion* other) throw(...);  // 140ce7ac0: copy constructor
 extern "C" void FreeBlockAndNull_Member08(ContentVersion* self);  // 140ce7b10: destructor
 extern "C" void BSPlatform_ContentId_dtor(ContentId* self);  // 14125ad10
-extern "C" void BSPlatform_BSContentDetails_GetRecords150(const ContentDetails* self, void* records) throw(...);  // 1412760c0
-extern "C" void BSPlatform_BSContentDetails_GetNamePairs180(const ContentDetails* self, void* pairs) throw(...);  // 1412766f0
-extern "C" void sub_1415bf470(MarketplaceCollection* self, const char* name) throw(...);  // adds an image
-extern "C" void sub_1415bf520(MarketplaceCollection* self, const char* name) throw(...);  // sets the cover image
-extern "C" void sub_1415bf550(MarketplaceCollection* self, const char* name) throw(...);  // sets the preview image
-extern "C" void AddUniqueStringEntry(MarketplaceCollection* self, const ListedContent* content) throw(...);  // 1415bf5f0
-extern "C" void AddStringIfUnique(MarketplaceCollection* self, const char* tag) throw(...);  // 1415bf850
+extern "C" void BSPlatform_BSContentDetails_GetRecords150(const BSPlatform__BSUserContentCollection* self, void* records) throw(...);  // 1412760c0
+extern "C" void BSPlatform_BSContentDetails_GetNamePairs180(const BSPlatform__BSUserContentCollection* self, void* pairs) throw(...);  // 1412766f0
+extern "C" void sub_1415bf470(NamedObjectRecord* self, const char* name) throw(...);  // adds an image
+extern "C" void sub_1415bf520(NamedObjectRecord* self, const char* name) throw(...);  // sets the cover image
+extern "C" void sub_1415bf550(NamedObjectRecord* self, const char* name) throw(...);  // sets the preview image
+extern "C" void AddUniqueStringEntry(NamedObjectRecord* self, const ListedContent* content) throw(...);  // 1415bf5f0
+extern "C" void AddStringIfUnique(NamedObjectRecord* self, const char* tag) throw(...);  // 1415bf850
 
 namespace {
 struct TextStorage {  // a BSString that others free
@@ -145,31 +145,6 @@ struct ImagePointer {  // std::shared_ptr<Image>
     __forceinline bool Check() const { return image && image->vtbl->unk00(image); }
 };
 
-struct ContentDetails {  // BSPlatform::BSContentDetails, as far as this function uses it
-    void* vtbl;                         // 000
-    Text name;                          // 008  src: GUESS (medium) (from the library's title)
-    Text description;                   // 018  src: GUESS (medium) (from the library's description)
-    Text overview;                      // 028  src: GUESS (medium) (from the library's overview)
-    Text authorName;                    // 038  src: GUESS (medium) (from the library's author_displayname)
-    unsigned char _pad_48[0x40];
-    ContentVersion version;             // 088  src: GUESS (medium)
-    unsigned char _pad_A0[0x10];
-    ContentId contentId;                // 0B0  src: GUESS (medium)
-    unsigned char _pad_D8[0x3];
-    bool isSubscribed;                  // 0DB  src: GUESS (medium) (from the library's subscribed)
-    bool isAuthorOfficial;              // 0DC  src: GUESS (medium) (from the library's author_official)
-    bool isAuthorVerified;              // 0DD  src: GUESS (medium) (from the library's author_verified)
-    unsigned char _pad_DE[0x6];
-    bool isAuthor;                      // 0E4  src: GUESS (medium) (from the library's is_author)
-    unsigned char _pad_E5[0xB];
-    long long updateTime;               // 0F0  src: GUESS (medium) (from the library's utime)
-    long long publishTime;              // 0F8  src: GUESS (medium) (from the library's ptime)
-    ImagePointer previewImage;          // 100  src: GUESS (medium) (from the library's preview_image)
-    ImagePointer coverImage;            // 110  src: GUESS (medium) (from the library's cover_image)
-    Array<ImagePointer> screenshotImages;  // 120  src: GUESS (medium) (from the library's screenshot_images)
-};
-static_assert(offsetof(ContentDetails, contentId) == 0xB0 && offsetof(ContentDetails, updateTime) == 0xF0 && sizeof(ContentDetails) == 0x138, "ContentDetails layout");
-
 struct ListedContent {
     Text path;                          // 00  src: GUESS (medium)
     unsigned long long loadOrder;       // 10  src: GUESS (medium)
@@ -178,49 +153,30 @@ struct ListedContent {
 };
 static_assert(sizeof(ListedContent) == 0x28, "ListedContent layout");
 
-struct MarketplaceCollection {  // the entry of the menu
-    String name;                        // 00  src: GUESS (medium)
-    String description;                 // 20  src: GUESS (medium)
-    String authorName;                  // 40  src: GUESS (medium)
-    unsigned char _pad_60[0x10];
-    unsigned versionNumber;             // 70  src: GUESS (medium)
-    Text versionText;                   // 78  src: GUESS (medium)
-    bool isAuthorOfficial;              // 88  src: GUESS (medium)
-    bool isAuthorVerified;              // 89  src: GUESS (medium)
-    unsigned char _pad_8A[0x1];
-    bool isSubscribed;                  // 8B  src: GUESS (medium)
-    bool isAuthor;                      // 8C  src: GUESS (medium)
-    long long updateTime;               // 90  src: GUESS (medium)
-    long long publishTime;              // 98  src: GUESS (medium)
-    unsigned long long previewImage;    // A0  src: GUESS (medium) (the key of a registered image)
-    unsigned long long coverImage;      // A8  src: GUESS (medium) (the key of a registered image)
-    Array<unsigned long long> images;   // B0  src: GUESS (medium) (keys of registered images)
-    msvc::Vector<msvc::String> tags;    // C8  src: GUESS (medium) (the translated categories)
-    Array<ListedContent> contents;      // E0  src: GUESS (medium)
-
-    __forceinline void SetVersion(ContentVersion version) {
-        versionNumber = version.number;
-        versionText.Set(version.text.Get());
-    }
-};
-static_assert(offsetof(MarketplaceCollection, versionText) == 0x78 && offsetof(MarketplaceCollection, updateTime) == 0x90, "MarketplaceCollection layout");
-static_assert(offsetof(MarketplaceCollection, contents) == 0xE0 && sizeof(MarketplaceCollection) == 0xF8, "MarketplaceCollection layout");
-
 enum ImageKind : unsigned char {  // smaller numbers are those of the screenshots
     kCoverImage = 'B',
     kPreviewImage = 'P',
 };
+
+// The members of the two records as the types of this file.
+__forceinline const TextStorage& TextOf(const clib::BSString& text) { return (const TextStorage&)text; }
+__forceinline String& StringOf(msvc::String& text) { return (String&)text; }
+__forceinline const ImagePointer& ImageOf(const uint64_t& image) { return (const ImagePointer&)image; }
+__forceinline void SetVersion(NamedObjectRecord* record, ContentVersion version) {
+    record->versionNumber = version.number;
+    ((TextStorage&)record->versionName).Set(version.text.Get());
+}
 }  // namespace
 
 extern "C" void MakeContentImageName(ContentId id, unsigned char kind, String* name) throw(...);  // 14058a840: destroys id itself
 
-extern "C" void sub_14058bd60(const ContentDetails* source /* src: GUESS (high) */, MarketplaceCollection* dest /* src: GUESS (high) */) throw(...) {
-    dest->name = source->name.Get();
-    dest->description = source->description.Get();
-    dest->authorName = source->authorName.Get();
+extern "C" void sub_14058bd60(const BSPlatform__BSUserContentCollection* source /* src: GUESS (high) */, NamedObjectRecord* dest /* src: GUESS (high) */) throw(...) {
+    StringOf(dest->title) = TextOf(source->title).Get();
+    StringOf(dest->description) = TextOf(source->description).Get();
+    StringOf(dest->authorName) = TextOf(source->authorName).Get();
     dest->updateTime = source->updateTime;
     dest->publishTime = source->publishTime;
-    dest->SetVersion(source->version);
+    SetVersion(dest, (const ContentVersion&)source->version);
     dest->isAuthor = source->isAuthor;
     dest->isSubscribed = source->isSubscribed;
 
@@ -229,19 +185,19 @@ extern "C" void sub_14058bd60(const ContentDetails* source /* src: GUESS (high) 
     for (unsigned i = 0; i < categories.size; ++i)
         AddStringIfUnique(dest, categories.data[i].translation.Get());
 
-    ContentId id(source->contentId);
+    ContentId id((const ContentId&)source->id);
     String imageName;
-    const unsigned screenshotCount = source->screenshotImages.size;
+    const unsigned screenshotCount = source->detailedImages.size;
     for (unsigned i = 0; i < screenshotCount; ++i) {
         MakeContentImageName(id, (unsigned char)i, &imageName);
         sub_1415bf470(dest, imageName.Data());
     }
-    ImagePointer previewImage(source->previewImage);
+    ImagePointer previewImage(ImageOf(source->previewImage));
     if (previewImage.Check() || screenshotCount) {
         MakeContentImageName(id, kPreviewImage, &imageName);
         sub_1415bf550(dest, imageName.Data());
     }
-    ImagePointer coverImage(source->coverImage);
+    ImagePointer coverImage(ImageOf(source->coverImage));
     if (coverImage.Check()) {
         MakeContentImageName(id, kCoverImage, &imageName);
         sub_1415bf520(dest, imageName.Data());
@@ -252,7 +208,7 @@ extern "C" void sub_14058bd60(const ContentDetails* source /* src: GUESS (high) 
 
     Array<CollectionItem> items;
     BSPlatform_BSContentDetails_GetRecords150(source, &items);
-    dest->contents.Clear();
+    ((Array<ListedContent>&)dest->items).Clear();
     for (unsigned i = 0; i < items.size; ++i) {
         Text path(items.data[i].contentId.path.Get());
         ListedContent content(path, items.data[i].loadOrder, items.data[i].noteId.Get());

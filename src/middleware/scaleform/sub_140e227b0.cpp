@@ -168,7 +168,7 @@ static __forceinline StrokeTest* CreateStrokeTest() {
     void* block = gfx::AllocateIn(GMemory_pGlobalHeap, sizeof(StrokeTest));
     StrokeTest* strokes = block ? GFxRenderGenStroker_ctor(block) : nullptr;
     GCompoundShape_SetCurveTolerance(&strokes->lines, kTwipsPerPixel);
-    GCompoundShape_SetCurveTolerance(&strokes->outline, strokes->lines.curveTolerance);
+    GCompoundShape_SetCurveTolerance(&strokes->outline, strokes->lines.CurveTolerance);
     return strokes;
 }
 
@@ -251,9 +251,9 @@ static __forceinline void SetStyle(Stroker* stroker, const LineStyle& style) {
 }
 
 static __forceinline bool TestStrokes(StrokeTest* strokes, const LineStyle* styles, float x, float y) {
-    for (unsigned i = 0; i < (unsigned)strokes->lines.paths.size; ++i) {
-        const gfx::ShapePath& path = strokes->lines.paths[i];
-        SetStyle(&strokes->stroker, styles[path.lineStyle]);
+    for (unsigned i = 0; i < (unsigned)strokes->lines.Paths.size; ++i) {
+        const gfx::ShapePath& path = strokes->lines.Paths[i];
+        SetStyle(&strokes->stroker, styles[path.LineStyle]);
         GCompoundShape_ctor(&strokes->outline);
         sub_140e84130(&strokes->stroker, &path, &strokes->outline, true);
         if (GCompoundShape_PointInShape(&strokes->outline, x, y, true))

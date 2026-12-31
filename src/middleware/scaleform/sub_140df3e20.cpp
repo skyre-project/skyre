@@ -1,6 +1,7 @@
 // name: GFxLoaderImpl::`scalar deleting destructor'  // src: GUESS (confidence: medium) (the destructor's work, then by the flags frees the object)
 // locals: src: GUESS (confidence: medium) (named from their use)
 // Class teardown: resets vtables, drains a locked intrusive list, releases members, optionally frees self.
+#include "gfx_delete.h"
 #include "types/GMemoryHeap.h"
 #include "types/GFxLoaderImpl.h"
 #include <windows.h>
@@ -37,7 +38,6 @@ static_assert(sizeof(Struct_140df3e20_i) == 0x18, "Struct_140df3e20_i layout");
 
 extern "C" void GRefCountImplCore_dtor_f3100(void** a);  // 140cf3100
 extern "C" void GLock_dtor();  // 140d6eb90
-extern "C" void crt_global_delete();  // 141177a80
 extern "C" void RefCountImpl_Release(void* p);  // 140cf3250
 extern "C" char DAT_141a3be38[];
 extern "C" char DAT_141a3be40[];
@@ -46,7 +46,7 @@ extern "C" char DAT_141a3be28[];
 extern "C" char DAT_141a2a6e0[];
 extern "C" GMemoryHeap* DAT_143275ae0;
 
-extern "C" GFxLoaderImpl* sub_140df3e20(GFxLoaderImpl* loaderImpl, unsigned int flags) {
+extern "C" GFxLoaderImpl* sub_140df3e20(GFxLoaderImpl* loaderImpl, unsigned flags) {
     *(void**)loaderImpl = GFxLoaderImpl_vftable;
     loaderImpl->unk10 = GFxLoaderImpl_vftable_GFxStateBag;
     loaderImpl->unk20 = GFxLoaderImpl_vftable_GFxLogBase;
@@ -73,12 +73,6 @@ extern "C" GFxLoaderImpl* sub_140df3e20(GFxLoaderImpl* loaderImpl, unsigned int 
     loaderImpl->unk20 = GFxLogBase_GFxLoaderImpl_vftable;
     loaderImpl->unk10 = GFxStateBag_vftable;
     GRefCountImplCore_dtor_f3100((void**)loaderImpl);
-    if ((flags & 1) != 0) {
-        if ((flags & 4) == 0) {
-            GMemory_pGlobalHeap->vtbl->Free(GMemory_pGlobalHeap, loaderImpl);
-            return loaderImpl;
-        }
-        ((void (*)(void*, unsigned int))crt_global_delete)(loaderImpl, 0x78);
-    }
+    gfx::FinishDelete(loaderImpl, flags, 0x78);
     return loaderImpl;
 }

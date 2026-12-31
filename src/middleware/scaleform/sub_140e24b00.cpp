@@ -6,7 +6,7 @@
 // 4-bit bit-reader (byte cursor +0x18, nibble phase +0x20) into +0x58/+0x5C and, unless the owner has no
 // data (flag +0x34 == 1), pumps sub_140e2a5f0 while +0x34 == 3.
 #include "types/GFxSwfPathData__PathsIterator.h"
-#include "types/GFxShapeBase.h"
+#include "types/GFxConstShapeNoStyles.h"
 
 namespace {
 // Struct_140e2a5f0_a0: the fields this code uses; src: SHAPE (29 accesses, class not known)
@@ -109,9 +109,9 @@ __forceinline unsigned nibble(char* a1) {
 }
 }
 
-extern "C" char* sub_140e24b00(GFxSwfPathData__PathsIterator* self, GFxShapeBase* shapeBase) {
-    *(void**)&self->pShapeDef = shapeBase;
-    char* unk40 = (char*)shapeBase->pathData;
+extern "C" char* sub_140e24b00(GFxSwfPathData__PathsIterator* self, GFxConstShapeNoStyles* shape) {
+    *(void**)&self->pShapeDef = shape;
+    char* unk40 = (char*)shape->pPaths;
     self->Stream_pData = unk40;
     self->Stream_DataSize = 0xFFFFFFFFFFFFFFFFull;
     self->Stream_CurByteIndex = 0;
@@ -123,7 +123,7 @@ extern "C" char* sub_140e24b00(GFxSwfPathData__PathsIterator* self, GFxShapeBase
         self->Stream_CurByteIndex = 1;
         self->PathFlags = ch;
         unsigned unk80;
-        if (shapeBase->shapeFlags & 2) {
+        if (shape->Flags & 2) {
             unk80 = 0x3D4CCCCD;
             self->PathFlags = ch | 0x80;
         } else {

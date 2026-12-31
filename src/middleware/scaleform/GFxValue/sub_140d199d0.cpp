@@ -48,10 +48,10 @@ extern "C" void sub_140d199d0(GASFnCall* fnCall) {
             GASValue_ToStringImpl(windowArgument, (long long*)&windowText, reloadedEnvironment, -1, 0);
             (*(void (**)(void*, void*, long long, long long))(*(char**)imeManager + 0xc8))(imeManager, owner, windowText->chars, unk00);
             Struct_140d199d0_v11* windowNode = windowText;
-            if ((windowNode->refCount)-- == 1)
+            if (--windowNode->refCount == 0)
                 GASStringNode_ReleaseNode((Obj*)windowNode);
             Struct_140d199d0_v11* commandNode = commandText;
-            if ((commandNode->refCount)-- == 1)
+            if (--commandNode->refCount == 0)
                 GASStringNode_ReleaseNode((Obj*)commandNode);
             RefCountImpl_Release(imeManager);
         }

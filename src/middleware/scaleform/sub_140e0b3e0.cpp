@@ -1,6 +1,6 @@
 // name: GFx_DefineShapeLoader  // src: SCALEFORM_SDK (same string literals 0.624, 2 matched callees agree; declared void GFx_DefineShapeLoader(GFxLoadProcess *,GFxTagInfo const &))
 // sub_140e0b3e0: ShapeLoader debug dump; allocates a 0x98 record and calls the bound-rect helpers.
-#include "types/Struct_140e05a40.h"
+#include "types/GFxLoadProcess.h"
 #include <windows.h>
 #include "global_names.h"  // global names
 
@@ -84,14 +84,14 @@ extern "C" char DAT_141a9a998[];
 extern "C" void GFxMovieDataDef_LoadTaskData_AddResource(void*, unsigned int*, void*);  // 140d7da90
 extern "C" void RefCountImpl_Release(void*);  // 140cf3250
 extern "C" void sub_140e77d60(void*, unsigned int, unsigned int, unsigned int);
-extern "C" void GFxConstShapeWithStyles_Read(void*, Struct_140e05a40*, int, int, bool);  // 140e2a4b0
+extern "C" void GFxConstShapeWithStyles_Read(void*, GFxLoadProcess*, int, int, bool);  // 140e2a4b0
 extern "C" void GFxConstShapeWithStyles_ctor(void*);  // 140e24710
 extern "C" void GFxResource_Release_07fb0(void**);  // 140d07fb0
 extern "C" void GRefCountImplCore_dtor_f3100(void**);  // 140cf3100
 extern "C" void GFxLogBase_LogParse_2b8b0(void*, void*, ...);  // 140d2b8b0
 extern "C" unsigned short GFxLoadProcess_ReadU16(char* self);  // 140d4faa0
 
-extern "C" void sub_140e0b3e0(Struct_140e05a40* self /* src: GUESS (medium) */, int* params /* src: GUESS (medium) */) {
+extern "C" void sub_140e0b3e0(GFxLoadProcess* self /* src: GUESS (medium) */, int* params /* src: GUESS (medium) */) {
     unsigned int packedRect;  // src: GUESS (low)  -- unsigned short result of sub_140d4faa0
     Struct_140e0b3e0_record* record;  // src: GUESS (medium)  -- 0x98 allocation
     int* rectSource;  // src: GUESS (low)  -- falls back to self+0x48 when self+0x3E8 is null
@@ -103,8 +103,8 @@ extern "C" void sub_140e0b3e0(Struct_140e05a40* self /* src: GUESS (medium) */, 
     packedRect = (unsigned short)GFxLoadProcess_ReadU16((char*)self);
     GFxLogBase_LogParse_2b8b0(((Struct_140e0b3e0_self*)self)->logBase, str_ShapeLoaderId, (int)packedRect);
 
-    record = (Struct_140e0b3e0_record*)(*(void* (**)(void*, unsigned int, unsigned int))(*(char**)(((Struct_140e0b3e0_unk38*)self->loadTaskData)->bindHeap) + 0x50))(
-        ((Struct_140e0b3e0_unk38*)self->loadTaskData)->bindHeap, 0x98, 0);
+    record = (Struct_140e0b3e0_record*)(*(void* (**)(void*, unsigned int, unsigned int))(*(char**)(((Struct_140e0b3e0_unk38*)self->pLoadData)->bindHeap) + 0x50))(
+        ((Struct_140e0b3e0_unk38*)self->pLoadData)->bindHeap, 0x98, 0);
     if (record) {
         record->pLib = 0;
         record->__vftable = GFxResource_vftable;
@@ -116,7 +116,7 @@ extern "C" void sub_140e0b3e0(Struct_140e05a40* self /* src: GUESS (medium) */, 
         record = 0;
     }
 
-    rectSource = (int*)self->overrideStream;
+    rectSource = (int*)self->pAltStream;
     if (!rectSource)
         rectSource = (int*)((Struct_140e0b3e0_self*)self)->stream;
     GFxConstShapeWithStyles_Read(&record->shape, self, params[0], params[2] + params[3] + rectSource[0x14] - rectSource[0x15] - rectSource[0x13], true);
@@ -134,7 +134,7 @@ extern "C" void sub_140e0b3e0(Struct_140e05a40* self /* src: GUESS (medium) */, 
     GFxLogBase_LogParse_2b8b0(((Struct_140e0b3e0_self*)self)->logBase, str_boundRect);
     if (!(((Struct_140e0b3e0_self*)self)->loadState)) {
         rectCopy = packedRect;
-        GFxMovieDataDef_LoadTaskData_AddResource(self->loadTaskData, &rectCopy, record);
+        GFxMovieDataDef_LoadTaskData_AddResource(self->pLoadData, &rectCopy, record);
     }
     if (record)
         GFxResource_Release_07fb0((void**)record);

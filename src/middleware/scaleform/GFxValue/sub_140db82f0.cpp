@@ -51,7 +51,7 @@ extern "C" void sub_140db82f0(GASFnCall* fnCall) {
         GASValue_DropRefs(resultValue);
         *resultValue = 0;
         Struct_140db82f0_v8* eventNode = (Struct_140db82f0_v8*)eventName;
-        if ((eventNode->refCount)-- == 1)
+        if (--eventNode->refCount == 0)
             GASStringNode_ReleaseNode((Obj*)eventNode);
     }
 }

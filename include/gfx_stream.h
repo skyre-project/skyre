@@ -3,6 +3,7 @@
 #pragma once
 #include <stddef.h>
 #include "gfx_file.h"
+#include "types/GFxLoadProcess.h"
 
 namespace gfx {
 
@@ -12,8 +13,9 @@ struct Stream;
 
 extern "C" void GFxStream_PopulateBuffer1(gfx::Stream* stream);  // 140d78530: fills the buffer again
 extern "C" bool GFxStream_PopulateBuffer(gfx::Stream* stream, int byteCount);  // 140d78540: makes sure that the buffer has so many bytes
+extern "C" void GFxStream_SyncFileStream(gfx::Stream* stream);  // 140d79d80: GFxStream::SyncFileStream
 extern "C" int GFxStream_GetTagEndPosition(gfx::Stream* stream);  // 140d78120: where the current tag ends
-extern "C" unsigned short GFxLoadProcess_ReadU16(struct GFxLoadProcess* process);  // 140d4faa0: GFxLoadProcess::ReadU16
+extern "C" unsigned short GFxLoadProcess_ReadU16(GFxLoadProcess* process);  // 140d4faa0: GFxLoadProcess::ReadU16
 
 namespace gfx {
 
@@ -51,25 +53,47 @@ struct Stream {                  // GFxStream
             GFxStream_PopulateBuffer(this, 1);
         return buffer[position++];
     }
+    __forceinline unsigned short ReadU16() {
+        const int bytesLeft = dataSize - (int)position;
+        Align();
+        if (bytesLeft < 2)
+            GFxStream_PopulateBuffer(this, 2);
+        const unsigned start = position;
+        const unsigned char* bytes = buffer;
+        const unsigned short value = bytes[start + 1] << 8 | bytes[start];
+        position = start + 2;
+        return value;
+    }
+    __forceinline unsigned ReadU32() {
+        const int bytesLeft = dataSize - (int)position;
+        Align();
+        if (bytesLeft < 4)
+            GFxStream_PopulateBuffer(this, 4);
+        const unsigned start = position;
+        const unsigned char* bytes = buffer;
+        const unsigned value = bytes[start] | (bytes[start + 1] | (bytes[start + 2] | bytes[start + 3] << 8) << 8) << 8;
+        position = start + 4;
+        return value;
+    }
+    // The file behind the stream, for code that reads from it directly: the stream has to look for its position afterwards.
+    __forceinline File* GetUnderlyingFile() {
+        GFxStream_SyncFileStream(this);
+        File* underlying = file;
+        isFileMoved = true;
+        return underlying;
+    }
     __forceinline int Tell() const { return filePosition - dataSize + (int)position; }
 };
 static_assert(offsetof(Stream, unusedBits) == 0x29 && offsetof(Stream, position) == 0x4C && offsetof(Stream, buffer) == 0x60,
               "GFxStream layout");
 
-struct LoadProcessFields {              // GFxLoadProcess; src: SHAPE
-    unsigned char _pad_0[0x20];
-    unsigned char log[0x28];            // 20  the base class that writes to the log
-    unsigned char stream[0x3A0];        // 48  Stream
-    Stream* otherStream;                // 3E8
-};
-
 // A load process has a stream of its own, but may be told to read from another one.
 __forceinline Stream* StreamOf(GFxLoadProcess* process) {
-    Stream* other = ((LoadProcessFields*)process)->otherStream;
-    return other ? other : (Stream*)((LoadProcessFields*)process)->stream;
+    Stream* other = (Stream*)process->pAltStream;
+    return other ? other : (Stream*)process->ProcessInfo.Stream;
 }
 
 // The base class of the load process that writes to the log.
-__forceinline void* LogOf(GFxLoadProcess* process) { return ((LoadProcessFields*)process)->log; }
+__forceinline void* LogOf(GFxLoadProcess* process) { return process->GetLog(); }
 
 }  // namespace gfx

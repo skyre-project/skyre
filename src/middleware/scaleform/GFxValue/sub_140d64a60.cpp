@@ -4,6 +4,8 @@
 // array, then runs the tag loop: for each tag it logs through the loader's log target, dispatches to the tag
 // loader table (types < 0x55 and 0x3e8..0x3f1) and handles ShowFrame (type 1) by growing the frame array when an
 // extra frame shows up. Finishes with a trailing ShowFrame if the stream ended inside a frame.
+#include "types/GFxLoadProcess.h"
+#include "types/GFxLoadStates.h"
 #include "types/GString__DataDesc.h"
 #include "types/Struct_140d271d0.h"
 #include "types/Struct_140d654e0.h"
@@ -27,46 +29,7 @@ struct Struct_ResizeInline_ResizeInline {
 };
 }
 
-namespace {
-// Struct_140d64a60_a2_el: the part of an object this function uses; src: SHAPE (a view, class not known)
-struct Struct_140d64a60_a2_el {
-    unsigned long long unk00;  // 00
-    unsigned char _pad_8[0x10];
-};
-static_assert(sizeof(Struct_140d64a60_a2_el) == 0x18, "Struct_140d64a60_a2_el layout");
-}
-
 // GFxMovieDataDef::LoadTaskData in sub_140d64a60: the class is taken from the objects it is assigned from or passed to; src: GUESS (confidence: medium)
-
-namespace {
-// Struct_140d64a60_a2_unk18: a record only this function uses, as far as it is known; src: SHAPE (pointee of Struct_140d64a60_a2::unk18; class not known)
-struct Struct_140d64a60_a2_unk18 {
-    unsigned char _pad_0[0x28];
-    void* unk28;  // 28
-};
-static_assert(sizeof(Struct_140d64a60_a2_unk18) == 0x30, "Struct_140d64a60_a2_unk18 layout");
-}
-
-namespace {
-// Struct_140d64a60_a2: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
-// field names: those of GFxLoadProcess at the same offsets
-struct Struct_140d64a60_a2 {
-    unsigned char _pad_0[0x18];
-    Struct_140d64a60_a2_unk18* pLoadStates;  // 18  src: GUESS (medium)
-    unsigned char _pad_20[0x18];
-    GFxMovieDataDef__LoadTaskData* loadData;  // 38  src: GUESS (low)
-    unsigned char _pad_40[0x8];
-    unsigned char mainStream[0x348];         // 48  src: SHAPE (embedded object: address only); name src: GUESS (medium)
-    unsigned int loadState;                // 390  src: GUESS (low)
-    unsigned char _pad_394[0x4];
-    void* spriteDef;  // 398  src: GUESS (low)
-    unsigned char _pad_3A0[0x38];
-    unsigned long long unk3D8;  // 3D8
-    unsigned char _pad_3E0[0x8];
-    void* altStream;  // 3E8  src: GUESS (medium)
-};
-static_assert(sizeof(Struct_140d64a60_a2) == 0x3F0, "Struct_140d64a60_a2 layout");
-}
 
 extern "C" unsigned GFxStream_GetTagEndPosition(char* stream);  // 140d78120
 extern "C" void GFxStream_PopulateBuffer(Struct_140d271d0* stream, int need);  // 140d78540
@@ -129,13 +92,13 @@ set:
 }
 
 // locals: src: GUESS (confidence: medium) (named from their use)
-extern "C" void sub_140d64a60(unsigned* spriteDef /* src: GUESS (medium) */, Struct_140d64a60_a2* loader /* src: GUESS (medium) */, unsigned short* characterId /* src: GUESS (medium) */) {
-    Struct_140d271d0* s = (Struct_140d271d0*)loader->altStream;
+extern "C" void sub_140d64a60(unsigned* spriteDef /* src: GUESS (medium) */, GFxLoadProcess* loader /* src: GUESS (medium) */, unsigned short* characterId /* src: GUESS (medium) */) {
+    Struct_140d271d0* s = (Struct_140d271d0*)loader->pAltStream;
     if (!s)
-        s = (Struct_140d271d0*)&loader->mainStream;
+        s = (Struct_140d271d0*)&loader->ProcessInfo.Stream;
     unsigned end = GFxStream_GetTagEndPosition((char*)s);
-    loader->loadState = 1;
-    loader->spriteDef = spriteDef;
+    loader->LoadState = 1;
+    loader->pTimelineDef = (GFxTimelineIODef*)spriteDef;
     unsigned pos = s->bufferPosition;
     int avail = s->bufferedSize - (int)pos;
     s->unusedBitCount = 0;
@@ -163,8 +126,8 @@ extern "C" void sub_140d64a60(unsigned* spriteDef /* src: GUESS (medium) */, Str
             unsigned tagFields[4];
             unsigned tag = GFxStream_OpenTag_782e0(s, tagFields);
             unsigned long long name;
-            GString_ctor_fc860(&name, ((GString__DataDesc*)(loader->loadData->FileURL & ~3ULL))->Data);
-            void* sink = loader->pLoadStates->unk28;
+            GString_ctor_fc860(&name, ((GString__DataDesc*)(loader->pLoadData->FileURL & ~3ULL))->Data);
+            void* sink = loader->pLoadStates->pProgressHandler;
             if (sink) {
                 unsigned r3 = tagFields[3], r2 = tagFields[2], r1 = tagFields[1], r0 = tagFields[0];
                 TagRec rec;
@@ -204,8 +167,8 @@ extern "C" void sub_140d64a60(unsigned* spriteDef /* src: GUESS (medium) */, Str
         } while ((unsigned)Tell((char*)s) < end);
     }
 
-    long long mode = (int)loader->loadState;
-    if (((Struct_140d64a60_a2_el*)loader)[mode + 0x27].unk00 || (!mode && loader->unk3D8)) {
+    long long mode = (int)loader->LoadState;
+    if (loader->FrameTags[mode].Size || (!mode && loader->InitActionTags.Size)) {
         if (spriteDef[0xD] == spriteDef[0x10]) {
             GArrayData_Resize_65620(frameArr, frameArr->entryCount + 1);
             GFxLogBase_GFxStream_LogError((char*)s, "An extra frame is found for sprite id = %d, framecnt = %d, actual frames = %d\n",
@@ -213,7 +176,7 @@ extern "C" void sub_140d64a60(unsigned* spriteDef /* src: GUESS (medium) */, Str
         }
         GFxLoadProcess_CommitFrameTags((char*)loader);
     }
-    loader->loadState = 0;
-    loader->spriteDef = 0;
+    loader->LoadState = 0;
+    loader->pTimelineDef = nullptr;
     GFxLogBase_LogParse_634c0((char*)s, "  -- sprite END, char id = %d --\n", (int)*characterId);
 }

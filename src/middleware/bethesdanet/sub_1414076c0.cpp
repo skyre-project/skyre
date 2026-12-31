@@ -12,11 +12,12 @@ struct TransactionResult {
 static_assert(offsetof(TransactionResult, totalSpent) == 0xC8, "TransactionResult layout");
 
 extern "C" void sub_1414076c0(const void* json, TransactionResult* result, long long* error, const void* request) {
-    JsonReadContext context = {"ConvertServerlessTransactionResult", json, error, request};
-    if (ReadJsonString_06510(&context, "transaction_id", &result->transactionId, false, false) &&
-        ReadJsonUInt64(&context, "currency_id", &result->currencyId, false, false) &&
-        ReadJsonString_066f0(&context, "currency_external_id", &result->currencyExternalId, false, false) &&
-        ReadJsonUInt64(&context, "balance", &result->balance, false, false) &&
-        ReadJsonUInt64(&context, "total_spent", &result->totalSpent, false, false))
+    const JsonReadContext texts = {"ConvertServerlessTransactionResult", json, error, request};
+    const JsonReadContext amounts = {"ConvertServerlessTransactionResult", json, error, request};
+    if (ReadJsonString_06510(&texts, "transaction_id", &result->transactionId, false, false) &&
+        bnet::ReadJsonId("ConvertServerlessTransactionResult", json, "currency_id", &result->currencyId, error, request, false, false) &&
+        ReadJsonString_066f0(&texts, "currency_external_id", &result->currencyExternalId, false, false) &&
+        ReadJsonUInt64(&amounts, "balance", &result->balance, false, false) &&
+        ReadJsonUInt64(&amounts, "total_spent", &result->totalSpent, false, false))
         *error = 0;
 }

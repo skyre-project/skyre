@@ -3,10 +3,10 @@
 #include "bnet_support.h"
 
 using List = bnet::SmallVector<unsigned long long, 1>;
-extern "C" void std_vector_vector_Copy_35270(bnet::Vector<unsigned long long>* self, const bnet::Vector<unsigned long long>* other);  // 141335270: std::vector's copy constructor
-extern "C" void std_vector_unsigned_long_long_assign_37760(bnet::Vector<unsigned long long>* self, const bnet::Vector<unsigned long long>* other);  // 141337760: std::vector::operator=
+extern "C" void std_vector_vector_Copy_35270(bnet::Vector<unsigned long long>* self, const bnet::Vector<unsigned long long>* other) throw(...);  // 141335270: std::vector's copy constructor
+extern "C" void std_vector_unsigned_long_long_assign_37760(bnet::Vector<unsigned long long>* self, const bnet::Vector<unsigned long long>* other) throw(...);  // 141337760: std::vector::operator=
 
-extern "C" List* sub_141334e60(List* self, const List* other) {
+extern "C" List* sub_141334e60(List* self, const List* other) noexcept {
     std_vector_vector_Copy_35270(self, other);
     self->size = 0;
     if (self->first != self->last)

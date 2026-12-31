@@ -15,7 +15,9 @@ extern "C" void ConvertPageInfo(const void* json, void* pageInfo, long long* err
 extern "C" void sub_141400450(const void* json, void* bundle, long long* error, const void* request);  // converts one entry
 
 extern "C" void sub_141400460(const void* json, BundleList* list, long long* error, const void* request) {
-    JsonReadContext context = BeginJson("ConvertListBundlesResponse", json, error, request);
-    if (ReadJsonObject_ec890(&context, kJsonRoot, ConvertPageInfo, list->pageInfo))
-        bnet_Json_ReadArray_ebb50(&context, "data", sub_141400450, list->bundles, false, false);
+    const JsonReadContext lists = {"ConvertListBundlesResponse", json, error, request};
+    const JsonReadContext objects = {"ConvertListBundlesResponse", json, error, request};
+    *error = 0;
+    if (ReadJsonObject_ec890(&objects, kJsonRoot, ConvertPageInfo, list->pageInfo))
+        bnet_Json_ReadArray_ebb50(&lists, "data", sub_141400450, list->bundles, false, false);
 }

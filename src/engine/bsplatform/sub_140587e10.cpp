@@ -1,50 +1,11 @@
 // name: BSPlatform::DispatchDeviceListEvent  // src: GUESS (confidence: low) (builds a 0xF8-entry array from a 0x198-stride table, then passes it to DispatchListenerEvent with a )
 // Reconstruct sub_140587e10: builds an array of 0xF8-byte entries from a 0x198-stride table and dispatches via sub_1415bb460.
-#include "types/Struct_140588720.h"
+#include "types/BSPlatform__BSUserContentCollection.h"
 #include <stdint.h>
 #include <stddef.h>
 #include <intrin.h>
 #include "skd_ints.h"
 #include "global_names.h"  // global names
-
-namespace {
-// Struct_140587e10_i_2: the part of an object this function uses; src: SHAPE (a view, class not known)
-struct Struct_140587e10_i_2 {
-    unsigned char _pad_0[0x58];
-    unsigned char predicate[0x8];  // 58  src: SHAPE (embedded object: address only); name src: GUESS (medium)
-};
-static_assert(sizeof(Struct_140587e10_i_2) == 0x60, "Struct_140587e10_i_2 layout");
-}
-
-namespace {
-// Struct_140587e10_base: a record only this function uses, as far as it is known; src: SHAPE (class not known)
-struct Struct_140587e10_base {
-    unsigned char _pad_0[0xB8];
-    unsigned char firstText[0x8];  // B8  src: SHAPE (embedded object: address only); name src: GUESS (low)
-};
-static_assert(sizeof(Struct_140587e10_base) == 0xC0, "Struct_140587e10_base layout");
-}
-
-namespace {
-// Struct_140587e10_unk00_el: the part of an object this function uses; src: SHAPE (a view, class not known)
-struct Struct_140587e10_unk00_el {
-    unsigned char unk00[0x8];  // 00  src: SHAPE (embedded object: address only)
-    unsigned char _pad_8[0x190];
-};
-static_assert(sizeof(Struct_140587e10_unk00_el) == 0x198, "Struct_140587e10_unk00_el layout");
-}
-
-namespace {
-// Struct_140587e10_i: the part of an object this function uses, size is the step of its loop; src: SHAPE (a view, class not known)
-struct Struct_140587e10_i {
-    unsigned char _pad_0[0x10];
-    char* secondText;  // 10  src: GUESS (low)
-    unsigned char _pad_18[0x48];
-    void* predicateRefs;  // 60  src: GUESS (low)
-    unsigned char _pad_68[0x130];
-};
-static_assert(sizeof(Struct_140587e10_i) == 0x198, "Struct_140587e10_i layout");
-}
 
 namespace {
 // Struct_140587e10_v9: the part of an object this function uses; src: SHAPE (a view, class not known)
@@ -61,7 +22,7 @@ struct Opaque_140587e10_pstr;
 namespace {
 // Struct_140587e10_a2: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
 struct Struct_140587e10_a2 {
-    Struct_140587e10_unk00_el* records;  // 00  src: GUESS (medium)
+    BSPlatform__BSUserContentCollection* records;  // 00  src: GUESS (medium)
     unsigned char _pad_8[0x8];
     unsigned int count;  // 10  src: GUESS (low)
     unsigned char _pad_14[0x4];
@@ -264,28 +225,20 @@ extern "C" void sub_140587e10(unsigned int eventCode /* src: GUESS (low) */, Str
     AutoVec vec;
 
     unsigned int count = recordList->count;
-    Struct_140587e10_base* base = (Struct_140587e10_base*)(count ? (char*)recordList->records : nullptr);
-
-    for (Struct_140587e10_i* i = (Struct_140587e10_i*)&base->firstText;; ++i) {
-        unsigned int c = recordList->count;
-        char* end = c ? (char*)(recordList->records)[c].unk00 : nullptr;
-        Struct_140588720* item = (Struct_140588720*)((char*)i - 0xB8);  // src: GUESS (confidence: low) (read off the code: item -> Struct_140588720)
-        if ((char*)item == end)
-            break;
-
+    for (BSPlatform__BSUserContentCollection* item = count ? recordList->records : nullptr; item != (recordList->count ? recordList->records + recordList->count : nullptr); ++item) {
         Struct_140587e10_v9* resolved = (Struct_140587e10_v9*)MarketplaceContentCollection_GetOrCreate(item);
 
         Rec entryRecord;
-        entryRecord.d0 = *(unsigned int*)((char*)i - 8);
-        entryRecord.d1 = *(unsigned int*)((char*)i - 4);
+        entryRecord.d0 = item->id.kind;
+        entryRecord.d1 = item->id.hasInnerFolder;
         entryRecord.s1.data = nullptr;
         entryRecord.s1.size = 0;
-        const char* src1 = *(const char**)i ? *(const char**)i : str_Empty_19;
+        const char* src1 = item->id.name.data ? item->id.name.data : str_Empty_19;
         BSString_Set_0d710(&entryRecord.s1, src1, 0);
 
         entryRecord.s2.data = nullptr;
         entryRecord.s2.size = 0;
-        const char* src2 = i->secondText ? (const char*)i->secondText : str_Empty_19;
+        const char* src2 = item->id.path.data ? item->id.path.data : str_Empty_19;
         BSString_Set_0d710(&entryRecord.s2, src2, 0);
 
         AutoBSStr nameCopy(entryRecord.s2.data);
@@ -307,17 +260,17 @@ extern "C" void sub_140587e10(unsigned int eventCode /* src: GUESS (low) */, Str
         SharedCheck chk1{*(unsigned char (****)(void*))((long long)resolved + 0xB8), r14_ref};
 
         if (chk1.ptr && (**chk1.ptr)(chk1.ptr)) {
-            RefBlock* rsi_ref = (RefBlock*)i->predicateRefs;
+            RefBlock* rsi_ref = (RefBlock*)item->unk118;
             if (rsi_ref) {
                 _InterlockedIncrement(&rsi_ref->uses);
-                rsi_ref = (RefBlock*)i->predicateRefs;
+                rsi_ref = (RefBlock*)item->unk118;
             }
-            SharedCheck chk2{*(unsigned char (****)(void*))((Struct_140587e10_i_2*)i)->predicate, rsi_ref};
+            SharedCheck chk2{(unsigned char (***)(void*))item->coverImage, rsi_ref};
 
             if (!chk2.ptr || !(**chk2.ptr)(chk2.ptr)) {
                 StdStr str;
                 TempRec recordCopy;
-                BSPlatform_ContentId_ContentId_Copy(&recordCopy.r, (char*)i - 8);
+                BSPlatform_ContentId_ContentId_Copy(&recordCopy.r, &item->id);
                 MakeContentImageName(&recordCopy.r, 0x42, &str.s);
                 Opaque_140587e10_pstr* pstr = (Opaque_140587e10_pstr*)((str.s.cap >= 0x10) ? (void*)str.s.u.ptr : (void*)&str.s);
                 sub_1415bf520(entryHolder.buf, pstr);

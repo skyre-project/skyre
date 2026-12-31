@@ -135,12 +135,12 @@ struct Struct_1412fa190_s4 {
 static_assert(sizeof(Struct_1412fa190_s4) == 0x18, "Struct_1412fa190_s4 layout");
 }
 
-extern "C" void FixedString_Append_59dd0(char* self, const char* text, unsigned long long length);  // 141259dd0
-extern "C" void FixedString_Append_59ee0(char* self, const char* from, size_t a3);  // 141259ee0
-extern "C" void FixedString_159_Append(char* self, const char* from, unsigned long long length);  // 141259ff0
-extern "C" void FixedString_Append_5a110(void* a1, const char* from, size_t len);  // 14125a110
-extern "C" void* sub_1412fa3c0(void* self, void* other);
-extern "C" void std_Tree_Erase_ff3f0(void* self, void* node_in);  // 1412ff3f0
+extern "C" void FixedString_Append_59dd0(char* self, const char* text, unsigned long long length) throw(...);  // 141259dd0
+extern "C" void FixedString_Append_59ee0(char* self, const char* from, size_t a3) throw(...);  // 141259ee0
+extern "C" void FixedString_159_Append(char* self, const char* from, unsigned long long length) throw(...);  // 141259ff0
+extern "C" void FixedString_Append_5a110(void* a1, const char* from, size_t len) throw(...);  // 14125a110
+extern "C" void* bnet_NetworkOptions_assign(void* self, void* other) throw(...);  // 1412fa3c0
+extern "C" void std_Tree_Erase_ff3f0(void* self, void* node_in) throw(...);  // 1412ff3f0
 
 namespace {
 struct EhGuard {
@@ -154,7 +154,7 @@ struct EhGuard {
 };
 }  // namespace
 
-extern "C" char* sub_1412fa190(Struct_1412fa190_a1* dest /* src: GUESS (high) */, Struct_1412fa190_a2* source /* src: GUESS (high) */) {
+extern "C" char* sub_1412fa190(Struct_1412fa190_a1* dest /* src: GUESS (high) */, Struct_1412fa190_a2* source /* src: GUESS (high) */) noexcept {
     EhGuard g;
 
     dest->firstLength = 0;
@@ -201,7 +201,7 @@ extern "C" char* sub_1412fa190(Struct_1412fa190_a1* dest /* src: GUESS (high) */
     dest->unk408 = source->unk408;
     dest->unk40C = source->unk40C;
 
-    sub_1412fa3c0(&dest->unk410, &source->unk410);
+    bnet_NetworkOptions_assign(&dest->unk410, &source->unk410);
 
     dest->unk1871 = source->unk1871;
     dest->unk1872 = source->unk1872;

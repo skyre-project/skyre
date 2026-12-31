@@ -3,7 +3,7 @@
 // sub_140d7f5e0: allocate/link a record into a->list (a1+0xf0/0xf8), set state a1+0xd4, return flag.
 #include "types/GFxLoadUpdateSync.h"
 #include "types/GFxMovieDataDef__LoadTaskData.h"
-#include "types/Struct_140d7f5e0.h"
+#include "types/GFxLoadProcess.h"
 #include <stdint.h>
 
 namespace {
@@ -35,13 +35,13 @@ struct Struct_140d7f5e0_v8 {
 static_assert(sizeof(Struct_140d7f5e0_v8) == 0x58, "Struct_140d7f5e0_v8 layout");
 }
 
-extern "C" void GFxLoadProcess_CommitFrameTags(Struct_140d7f5e0* self);  // 140df8b30
+extern "C" void GFxLoadProcess_CommitFrameTags(GFxLoadProcess* self);  // 140df8b30
 extern "C" void* GFxLoadProcess_CreateFrameBindData(char* self);  // 140df8be0
 extern "C" void GMutex_Lock(char* self);  // 140e14600
 extern "C" void GWaitConditionImpl_NotifyAll(char** self);  // 140e14720
 extern "C" void GMutex_Unlock(char* a);  // 140e14e40
 
-extern "C" unsigned char sub_140d7f5e0(GFxMovieDataDef__LoadTaskData* self, Struct_140d7f5e0* plp, char finished) {
+extern "C" unsigned char sub_140d7f5e0(GFxMovieDataDef__LoadTaskData* self, GFxLoadProcess* plp, char finished) {
     unsigned char result;
     int* frameBindData;
     Struct_140d7f5e0_v8* unk3E8;
@@ -52,10 +52,10 @@ extern "C" unsigned char sub_140d7f5e0(GFxMovieDataDef__LoadTaskData* self, Stru
     frameBindData = (int*)GFxLoadProcess_CreateFrameBindData((char*)plp);
     if (frameBindData) {
         *frameBindData = (int32_t)self->LoadingFrame;
-        unk3E8 = (Struct_140d7f5e0_v8*)plp->unk3E8;
+        unk3E8 = (Struct_140d7f5e0_v8*)plp->pAltStream;
         if (!unk3E8)
             unk3E8 = (Struct_140d7f5e0_v8*)((Struct_140d7f5e0_a2*)plp)->stream;
-        frameBindData[1] = ((unk3E8->dataSize - unk3E8->position) - plp->unk2B8) + unk3E8->filePos;
+        frameBindData[1] = ((unk3E8->dataSize - unk3E8->position) - plp->ProcessInfo.FileStartPos) + unk3E8->filePos;
     }
     unkE8 = (GFxLoadUpdateSync*)(void*)self->pFrameUpdate;
     GMutex_Lock((char*)&unkE8->Mutex);

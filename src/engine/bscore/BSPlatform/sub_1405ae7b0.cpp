@@ -123,8 +123,8 @@ extern "C" void sub_1405ae7b0(clib::BSTArray<void>* outList /* src: GUESS (mediu
         BSString_Set_0d710(&k.s2, orDefault((char*)e->contentPath), 0);
         if (!BSPlatform_ContentId_IsSet_AndRelease(&k)) continue;
         MarketplaceContent* owner = FindMarketplaceContent(e);  // src: GUESS (medium) resolved owner of record
-        if (owner && !IsStringBlank(orDefault((char*)owner->unk78))) {
-            const char* nm = orDefault((char*)owner->unk78);  // src: GUESS (medium) owner name
+        if (owner && !IsStringBlank(orDefault(owner->releaseNote.data))) {
+            const char* nm = orDefault(owner->releaseNote.data);  // src: GUESS (medium) owner name
             Rec40 r;  // src: GUESS (medium) output entry
             BSPlatform_ContentId_ContentId_Copy(r.key, BSPlatform_ContentId_ContentId_Copy(&k, e));
             BSPlatform_ContentId_dtor(&k);

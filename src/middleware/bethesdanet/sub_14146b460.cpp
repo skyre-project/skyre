@@ -41,7 +41,7 @@ extern "C" void bnet_ReportLog_bdk_network_f81e0(int level, const char* text, ..
 extern "C" const char* BNetErrorCodeToString(long long error);  // 141326980: the name of an error
 extern "C" void bnet_CriticalSection_Lock(void* lock);  // 1412ed490: EnterCriticalSection
 extern "C" void bnet_CriticalSection_Unlock(void* lock);  // 1412ed4a0: LeaveCriticalSection
-extern "C" bnet::FixedString<512>* FixedString_ctor_90280(bnet::FixedString<512>* self, const char* text);  // 141390280: constructor
+extern "C" bnet::FixedString<512> FixedString_ctor_90280(const char* text);  // 141390280: constructor
 extern "C" void FixedString_FixedString_Copy_627a0(bnet::FixedString<512>* self, bnet::FixedString<512>* other);  // 1414627a0: move assignment
 extern "C" void bnet_JobQueueSet_Push_dd9e0(void** queue, bnet::OwnedPointer* callback);  // 1412dd9e0: puts a callback into the queue
 
@@ -66,7 +66,7 @@ struct LockGuard {
 
 extern "C" void sub_14146b460(Struct_14146b460_socket* self /* src: GUESS (high) */, bnet::MessageResult* result /* src: GUESS (high) */) {
     if (!bnet_Logger_IsMuted(g_bnet_WebSocketJob_CheckReceiveFrame_index, 1)) {
-        if (bnet::IsLogged(g_bnet_WebSocketJob_CheckReceiveFrame_index, 1))
+        if (bnet_Logger_IsStarted() && bnet_Logger_GetCategoryLevel(g_bnet_WebSocketJob_CheckReceiveFrame_index) <= 1)
             LogTerminated(bnet_Log_BDK_Network_f8170, self, result);
         if (bnet_Logger_GoesToReport(1, g_bnet_WebSocketJob_CheckReceiveFrame_index))
             LogTerminated(bnet_ReportLog_bdk_network_f81e0, self, result);
@@ -84,10 +84,8 @@ extern "C" void sub_14146b460(Struct_14146b460_socket* self /* src: GUESS (high)
         return;
     ((bnet::MessageCallback*)self->callback.object)->params.operationId = result->operationId;
     ((bnet::MessageCallback*)self->callback.object)->params.error = result->error;
-    bnet::FixedString<512> message;  // src: GUESS (high)
-    FixedString_ctor_90280(&message, result->message.Get());
+    bnet::FixedString<512> message = FixedString_ctor_90280(result->message.Get());
     FixedString_FixedString_Copy_627a0(&((bnet::MessageCallback*)self->callback.object)->params.message, &message);
-    bnet::FreeText(&message);
 
     bnet::OwnedPointer callback = self->callback;  // src: GUESS (high)
     self->callback.object = nullptr;

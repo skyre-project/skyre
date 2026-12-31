@@ -1,6 +1,7 @@
 // name: bhkRagdollController::ApplyBoneTransformWithUndo  // src: GUESS (confidence: low) (looks up a node by key, pushes its old transform into a paged queue, then writes new transform value)
 // Reconstructs sub_14107ae80 (RVA 0x107ae80): records previous node transform state into a paged undo/command list and applies new transform values.
-#include "types/bhkRagdollController.h"
+#include "types/NiAVObject.h"
+#include "types/NiNode.h"
 #include <stdint.h>
 #include <intrin.h>
 #include "global_names.h"  // global names
@@ -104,22 +105,6 @@ struct Struct_14107ae80_entry2 {
 static_assert(sizeof(Struct_14107ae80_entry2) == 0x78, "Struct_14107ae80_entry2 layout");
 }
 
-namespace {
-// Struct_14107ae80_srcState: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
-struct Struct_14107ae80_srcState {
-    unsigned char _pad_0[0x30];
-    void* replacement;  // 30  src: GUESS (low)
-    unsigned char _pad_38[0x10];
-    unsigned char rotation[0x10];          // 48  src: GUESS (low)
-    unsigned char rotationMiddle[0x10];          // 58  src: GUESS (low)
-    int rotationTail;                          // 68  src: GUESS (low)
-    int translateX;                          // 6C  src: GUESS (low)
-    int translateY;                          // 70  src: GUESS (low)
-    int translateZ;                          // 74  src: GUESS (low)
-};
-static_assert(sizeof(Struct_14107ae80_srcState) == 0x78, "Struct_14107ae80_srcState layout");
-}
-
 typedef uint64_t u64;
 
 extern "C" u64* ScrapHeap_Allocate(char* heap, u64 size, u64 align);  // 140cdf660
@@ -200,11 +185,11 @@ struct Context {
 
 }  // namespace
 
-extern "C" __int64 __fastcall sub_14107ae80(Context* ctx /* src: GUESS (high) */, bhkRagdollController* request /* src: GUESS (medium) */) {
-    Struct_14107ae80_srcState* srcState = (Struct_14107ae80_srcState*)request;  // src: GUESS (medium)
-    StringGuard key((void* const*)&request->unk10);
+extern "C" __int64 __fastcall sub_14107ae80(Context* ctx /* src: GUESS (high) */, NiAVObject* request /* src: GUESS (high) */) {
+    const NiAVObject* srcState = request;  // src: GUESS (high)
+    StringGuard key((void* const*)&request->name);
     if (key.ptr == ctx->specialKey) {
-        srcState = (Struct_14107ae80_srcState*)srcState->replacement;
+        srcState = srcState->parent;
     }
 
     NodeRefUnion ref;
@@ -271,17 +256,17 @@ extern "C" __int64 __fastcall sub_14107ae80(Context* ctx /* src: GUESS (high) */
 
         Struct_14107ae80_node1* node1 = (Struct_14107ae80_node1*)ref.s.ptr;  // src: GUESS (medium)
         if (node1) {
-            __m128 savedPos = _mm_loadu_ps((const float*)&srcState->rotation);  // src: GUESS (low)
+            __m128 savedPos = _mm_loadu_ps((const float*)&srcState->local.rotate);  // src: GUESS (low)
             int idx1 = ref.s.idx;  // src: GUESS (medium)
             Struct_14107ae80_entry1* entry1;  // src: GUESS (medium)
             if (idx1 < 0 || (entry1 = (Struct_14107ae80_entry1*)(node1->bones + ((int64_t)idx1 << 7)), (node1 = (Struct_14107ae80_node1*)entry1->node) != nullptr)) {
                 _mm_storeu_ps((float*)&node1->rotation, savedPos);
-                _mm_storeu_ps((float*)&node1->rotationMiddle, _mm_loadu_ps((const float*)&srcState->rotationMiddle));
-                node1->rotationTail = srcState->rotationTail;
+                _mm_storeu_ps((float*)&node1->rotationMiddle, _mm_loadu_ps((const float*)((const char*)&srcState->local.rotate + 0x10)));
+                node1->rotationTail = ((const int*)&srcState->local.rotate)[8];
             } else {
                 _mm_storeu_ps((float*)entry1, savedPos);
-                _mm_storeu_ps(&entry1->rotationMiddle, _mm_loadu_ps((const float*)&srcState->rotationMiddle));
-                entry1->rotationTail = srcState->rotationTail;
+                _mm_storeu_ps(&entry1->rotationMiddle, _mm_loadu_ps((const float*)((const char*)&srcState->local.rotate + 0x10)));
+                entry1->rotationTail = ((const int*)&srcState->local.rotate)[8];
             }
 
             _ReadWriteBarrier();
@@ -290,21 +275,21 @@ extern "C" __int64 __fastcall sub_14107ae80(Context* ctx /* src: GUESS (high) */
                 int idx2 = ref.s.idx;  // src: GUESS (medium)
                 int val0;  // src: GUESS (low)
                 if (idx2 < 0) {
-                    val0 = srcState->translateX;
+                    val0 = ((const int*)&srcState->local.translate)[0];
                 } else {
                     Struct_14107ae80_entry2* entry2 = (Struct_14107ae80_entry2*)(node2->bones + ((int64_t)idx2 << 7));  // src: GUESS (medium)
                     node2 = (Struct_14107ae80_node2*)entry2->node;
-                    val0 = srcState->translateX;
+                    val0 = ((const int*)&srcState->local.translate)[0];
                     if (!node2) {
                         entry2->translateX = val0;
-                        entry2->translateY = srcState->translateY;
-                        entry2->translateZ = srcState->translateZ;
+                        entry2->translateY = ((const int*)&srcState->local.translate)[1];
+                        entry2->translateZ = ((const int*)&srcState->local.translate)[2];
                         return 0;
                     }
                 }
                 node2->translateX = val0;
-                node2->translateY = srcState->translateY;
-                node2->translateZ = srcState->translateZ;
+                node2->translateY = ((const int*)&srcState->local.translate)[1];
+                node2->translateZ = ((const int*)&srcState->local.translate)[2];
             }
         }
     }

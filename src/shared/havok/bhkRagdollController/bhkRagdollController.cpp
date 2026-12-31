@@ -6,6 +6,9 @@
 #include "types/MemoryManager.h"
 #include "types/NiNode.h"
 #include "types/bhkRagdollController.h"
+#include "types/ahkpWorld.h"
+#include "types/hkaRagdollInstance.h"
+#include "havok_b_pose.h"
 #include <windows.h>
 #include <intrin.h>
 #include <stdint.h>
@@ -101,39 +104,6 @@ struct SharedPointer {  // BSTSmartPointer
     __forceinline bool IsLastUser() const { return object && object->_refCount == 2; }
 };
 
-struct Bone {
-    void* reference;  // 00  // src: GUESS (confidence: medium) (a counted Havok object)
-    unsigned char unk08[0xC8];
-};
-
-// bhkRagdollController; src: SHAPE
-// field names: those of bhkRagdollController at the same offsets
-struct Struct_14106c670_controller {
-    const void* vtable;                 // 00
-    unsigned char unk08[0x48];          // 08
-    void* ragdollInstance;                        // 50  a counted Havok object
-    void* rigidBodyController;                        // 58
-    void* unk60;                        // 60
-    unsigned char rootNode[0x10];          // 68  src: GUESS (low) (field of bhkRagdollController)
-    void* animationPose;                        // 78
-    unsigned char unk80[8];             // 80
-    Array boneTransforms;                        // 88
-    Array* transformArray;                       // 98  src: GUESS (low)
-    clib::BSTArray<void> boneNodes;         // A0
-    unsigned char unkB8[0x218];         // B8
-    Array bones;                        // 2D0  // src: GUESS (confidence: low)
-    unsigned char unk2E0[0x10];         // 2E0
-    Array* unk2F0;                      // 2F0
-    clib::BSFixedString firstName;      // 2F8
-    SharedPointer firstShared;          // 300
-    unsigned char unk308[0x48];         // 308
-    clib::BSFixedString secondName;     // 350
-    SharedPointer secondShared;         // 358
-
-    __forceinline Struct_14106c670_controller() = delete;
-};
-static_assert(sizeof(Struct_14106c670_controller) == 0x360, "Struct_14106c670_controller layout");
-
 struct TakeValue {  // what the table calls with the entry that it removes
     SharedPointer* result;
 };
@@ -175,10 +145,10 @@ struct ArrayWithRoom : Array {  // hkInplaceArray
     unsigned char local[0x20];
 };
 
-__forceinline void FreeBones(Array& bones) {
-    for (int i = 0, count = bones.size; i < count; ++i)
-        hkReferencedObject_RemoveReference(((Bone*)bones.items)[i].reference);
-    bones.size = 0;
+__forceinline void FreeLegs(clib::hkArrayOf<bhkRagdollController::Leg>& legs) {
+    for (int i = 0, count = legs.size; i < count; ++i)
+        hkReferencedObject_RemoveReference(legs.items[i].solver);
+    legs.size = 0;
 }
 }
 struct bhkCollisionFilter;
@@ -186,9 +156,8 @@ struct bhkWorld;
 struct hkpCachingShapePhantom;
 extern "C" bhkCollisionFilter* DAT_1421a3e00;
 extern "C" void bhkCollisionFilter_SetLayerCollisionMask(bhkCollisionFilter* self, int layer, unsigned long long mask);  // 14107cb70
-extern "C" void bhkWorld_LockForRead(bhkWorld* self);  // 14104fca0
-extern "C" void bhkWorld_UnlockForRead(bhkWorld* self);  // 14104fcc0
-extern "C" clib::hkQsTransformf* hkaPose_calculateBoneModelSpace(void* pose, int bone);  // 140aa0650
+extern "C" void bhkWorld_LockForRead(bhkWorld* self) throw(...);  // 14104fca0
+extern "C" void bhkWorld_UnlockForRead(bhkWorld* self) throw(...);  // 14104fcc0
 extern "C" void hkVector4_setTransformedPos_a7390(__m128* result, const clib::hkQsTransformf* transform, const void* point);  // 140aa7390
 // 140aa7390: hkVector4::setTransformedPos
 namespace {
@@ -200,68 +169,6 @@ const float kSteepNormal = 0.2f;  // src: GUESS (confidence: medium) (up of the 
 const float kStepHeight = 2.0f;  // src: GUESS (confidence: medium)
 const int kLayer = 0x2B;  // src: GUESS (confidence: medium) (a collision layer of rays of the ragdoll)
 const unsigned long long kLayerMask = 0x10002200E;
-const unsigned char kModelDirty = 2;  // hkaPose::F_BONE_MODEL_DIRTY
-
-struct CachedRay {
-    clib::hkVector4f from;              // 00
-    clib::hkVector4f to;                // 10
-    clib::hkVector4f normal;            // 20
-    float fraction;                     // 30  kNoHit: nothing was hit
-    unsigned char _pad_34[0xC];
-};
-static_assert(sizeof(CachedRay) == 0x40, "CachedRay layout");
-
-struct CachedLimb {  // src: GUESS (confidence: medium) (one per foot or hand, with up to three rays)
-    void* unk00;
-    unsigned char unk08[8];
-    CachedRay rays[3];  // 10
-};
-static_assert(sizeof(CachedLimb) == 0xD0, "CachedLimb layout");
-
-// hkaPose; src: HAVOK_SDK (hkaPose: m_modelPose at 18, m_boneFlags at 28), SHAPE (the rest)
-struct Struct_141071ad0_pose {
-    unsigned char unk00[0x18];
-    clib::hkQsTransformf* modelPose;  // 18
-    unsigned char unk20[8];
-    unsigned char* boneFlags;  // 28
-};
-static_assert(sizeof(Struct_141071ad0_pose) == 0x30, "Struct_141071ad0_pose layout");
-
-// the world of the ragdoll: hkaRagdollInstance -> first rigid body -> hkpWorld -> bhkWorld; src: SHAPE
-struct Struct_141071ad0_world {
-    unsigned char unk000[0x430];
-    bhkWorld* userData;  // 430
-};
-struct Struct_141071ad0_body {
-    unsigned char unk00[0x10];
-    Struct_141071ad0_world* world;  // 10
-};
-struct Struct_141071ad0_ragdoll {
-    unsigned char unk00[0x10];
-    Struct_141071ad0_body** rigidBodies;  // 10
-};
-
-// bhkRagdollController; src: SHAPE
-struct Struct_141071ad0_controller {
-    unsigned char unk000[0x20];
-    clib::hkQsTransformf worldFromModel;  // 20
-    Struct_141071ad0_ragdoll* ragdoll;    // 50
-    unsigned char unk058[0x18];
-    unsigned int collisionGroup;  // 70  // src: GUESS (confidence: medium)
-    unsigned int _pad_74;
-    Struct_141071ad0_pose* pose;        // 78
-    hkpCachingShapePhantom* phantom;    // 80
-    unsigned char unk088[0x248];
-    clib::hkArrayOf<CachedLimb> limbs;  // 2D0
-    unsigned short ray;                 // 2E0  // src: GUESS (confidence: medium) (the ray of the limb that is asked now)
-    unsigned short limb;                // 2E2
-    unsigned char unk2E4[0x98];
-    bool keepNormal;  // 37C  // src: GUESS (confidence: low)
-    unsigned char unk37D[8];
-    bool usePhantom;  // 385  // src: GUESS (confidence: medium)
-    unsigned char unk386[0xA];
-};
-static_assert(sizeof(Struct_141071ad0_controller) == 0x390, "Struct_141071ad0_controller layout");
 
 // bhkPickData; src: COMMONLIB (name and members)
 struct PickData {
@@ -290,9 +197,9 @@ __forceinline void SetRay(hkpWorldRayCastInput& input, unsigned int filterInfo, 
     input.to = to;
 }
 
-extern "C" void hkpCachingShapePhantomRay_castRay_96bd0(hkpCachingShapePhantom* self, const hkpWorldRayCastInput* input, hkpWorldRayCastOutput* output);  // 141096bd0: hkpCachingShapePhantom::castRay
+extern "C" void hkpCachingShapePhantomRay_castRay_96bd0(hkpCachingShapePhantom* self, const hkpWorldRayCastInput* input, hkpWorldRayCastOutput* output) throw(...);  // 141096bd0: hkpCachingShapePhantom::castRay
 
-__forceinline CachedRay& CurrentRay(Struct_141071ad0_controller* self) { return self->limbs.items[self->limb].rays[self->ray]; }
+__forceinline bhkRagdollController::CachedRay& CurrentRay(bhkRagdollController* self) { return self->footIkLegs.items[self->currentLeg].rays[self->currentRay]; }
 
 __forceinline bool Near(const clib::hkVector4f& a, const clib::hkVector4f& b) {
     return (_mm_movemask_ps(_mm_cmple_ps(Abs(_mm_sub_ps(Vec(a), Vec(b))), _mm_set1_ps(kSameRay))) & 7) == 7;
@@ -303,20 +210,18 @@ __forceinline __m128 Lerp(__m128 from, __m128 to, float fraction) {
     return _mm_add_ps(_mm_mul_ps(_mm_sub_ps(_mm_set1_ps(1.0f), t), from), _mm_mul_ps(to, t));
 }
 
-__forceinline bhkWorld* WorldOf(const Struct_141071ad0_controller* self) {
-    Struct_141071ad0_ragdoll* ragdoll = self->ragdoll;
+__forceinline bhkWorld* WorldOf(const bhkRagdollController* self) {
+    hkaRagdollInstance* ragdoll = self->ragdollInstance;
     if (!ragdoll)
         return nullptr;
-    Struct_141071ad0_body* body = ragdoll->rigidBodies[0];
+    hkpRigidBody* body = ragdoll->rigidBodies.items[0];
     if (!body || !body->world)
         return nullptr;
-    return body->world->userData;
+    return ((ahkpWorld*)body->world)->userData;
 }
 
-__forceinline const clib::hkQsTransformf& RootBone(Struct_141071ad0_pose* pose) {
-    if (pose->boneFlags[0] & kModelDirty)
-        return *hkaPose_calculateBoneModelSpace(pose, 0);
-    return pose->modelPose[0];
+__forceinline const clib::hkQsTransformf& RootBone(havok::Pose* pose) {
+    return *havok::BoneModelSpace(pose, 0);
 }
 
 __forceinline __m128 Normalized3(__m128 v) {
@@ -325,27 +230,43 @@ __forceinline __m128 Normalized3(__m128 v) {
     return _mm_mul_ps(_mm_set1_ps(FastReciprocalSqrt(length)), v);
 }
 
-// A cast that hits sets the fraction and the normal.
-__forceinline bool CastInWorld(Struct_141071ad0_controller* self, unsigned int filterInfo, const clib::hkVector4f& from, const clib::hkVector4f& to,
-                               float& fraction, __m128& normal) {
-    PickData pick;  // src: GUESS (high)
+__forceinline void Prepare(PickData& pick, unsigned int filterInfo, const clib::hkVector4f& from, const clib::hkVector4f& to) {
     pick.rayInput.enableShapeCollectionFilter = false;
     Clear(pick.rayOutput);
-    pick.collectors[0] = pick.collectors[1] = pick.collectors[2] = pick.collectors[3] = nullptr;
+    _mm_store_ps((float*)&pick.collectors[0], _mm_setzero_ps());
+    _mm_store_ps((float*)&pick.collectors[2], _mm_setzero_ps());
     pick.unkC0 = false;
     pick.rayInput.filterInfo = filterInfo;
     pick.rayInput.from = from;
     Vec(pick.ray) = _mm_setzero_ps();
     pick.rayInput.to = to;
+}
+
+// A cast that hits sets the fraction and the normal.
+__forceinline bool CastInWorld(bhkRagdollController* self, PickData& pick, float& fraction, __m128& normal) {
     bhkWorld* world = WorldOf(self);  // src: GUESS (high)
-    if (!((bool (*)(bhkWorld*, PickData*))(*(void***)world)[0x33])(world, &pick))
+    if (!((bool (*)(bhkWorld*, PickData*) throw(...))(*(void***)world)[0x33])(world, &pick))
         return false;
     fraction = pick.rayOutput.hitFraction;
     normal = Vec(pick.rayOutput.normal);
     return true;
 }
 
-__forceinline bool CastInPhantom(Struct_141071ad0_controller* self, unsigned int filterInfo, const clib::hkVector4f& from, const clib::hkVector4f& to,
+struct ReadLock {
+    ahkpWorld* world;
+    int isForWriting;  // src: GUESS (confidence: medium)
+    __forceinline explicit ReadLock(bhkWorld* owner) : isForWriting(0) {
+        world = owner ? ((ahkpWorld * (*)(bhkWorld*) throw(...))(*(void***)owner)[0x28])(owner) : nullptr;
+        if (world && world->userData)
+            bhkWorld_LockForRead(world->userData);
+    }
+    __forceinline ~ReadLock() {
+        if (world && world->userData)
+            bhkWorld_UnlockForRead(world->userData);
+    }
+};
+
+__forceinline bool CastInPhantom(bhkRagdollController* self, unsigned int filterInfo, const clib::hkVector4f& from, const clib::hkVector4f& to,
                                  float& fraction, __m128& normal) {
     if (!self->phantom)
         return false;
@@ -354,15 +275,10 @@ __forceinline bool CastInPhantom(Struct_141071ad0_controller* self, unsigned int
     input.enableShapeCollectionFilter = false;
     Clear(output);
     SetRay(input, filterInfo, from, to);
-    Struct_141071ad0_world* havokWorld = nullptr;  // src: GUESS (high)
-    if (bhkWorld* world = WorldOf(self)) {
-        havokWorld = ((Struct_141071ad0_world * (*)(bhkWorld*))(*(void***)world)[0x28])(world);
-        if (havokWorld && havokWorld->userData)
-            bhkWorld_LockForRead(havokWorld->userData);
+    {
+        ReadLock lock(WorldOf(self));
+        hkpCachingShapePhantomRay_castRay_96bd0(self->phantom, &input, &output);
     }
-    hkpCachingShapePhantomRay_castRay_96bd0(self->phantom, &input, &output);
-    if (havokWorld && havokWorld->userData)
-        bhkWorld_UnlockForRead(havokWorld->userData);
     if (!output.rootCollidable)
         return false;
     fraction = output.hitFraction;
@@ -397,34 +313,6 @@ struct Setup {  // hkaTwoJointsIkSolver::Setup  names src: HAVOK_SDK (hkaTwoJoin
 };
 static_assert(sizeof(Setup) == 0x90, "hkaTwoJointsIkSolver::Setup layout");
 
-struct Body {  // src: SHAPE
-    unsigned char _pad_0[0xA0];
-    float position[3];  // A0
-};
-struct Limb {  // src: SHAPE
-    const Body* body;                   // 00
-    float rate;                         // 08  src: GUESS (medium)
-    float weight;                       // 0C  src: GUESS (high)
-    float position[4];                  // 10
-    float direction[4];                 // 20
-    bool isActive;                      // 30  src: GUESS (high)
-    bool isEnding;                      // 31  src: GUESS (high)
-    unsigned char _pad_32[0xE];
-};
-static_assert(sizeof(Limb) == 0x40, "limb layout");
-struct LimbBones {
-    short first, second, end;
-};
-struct Controller {  // bhkRagdollController  src: SHAPE
-    unsigned char _pad_0[0x78];
-    void* pose;  // 78
-    unsigned char _pad_80[0x1C0];
-    Limb limbs[2];                      // 240
-    LimbBones bones[2];                 // 2C0
-    unsigned char _pad_2CC[0xBC];
-    bool hasLimbs;  // 388  src: GUESS (medium)
-};
-static_assert(sizeof(Controller) == 0x390, "controller prefix layout");
 }
 
 namespace {
@@ -465,87 +353,71 @@ struct FixedString {  // BSFixedString
     __forceinline ~FixedString() { BSFixedString_Release((clib::BSFixedString*)this); }
 };
 
-struct BoneFollower {  // src: SHAPE  a pose, one of its bones, and a rotation for it
-    void* pose;                         // 00  src: GUESS (medium) (the first one is used as an hkaPose)
-    float maxAngle;                     // 08  src: GUESS (low) (60 degrees)
-    unsigned char _pad_0C[4];
-    clib::hkVector4f unk10;             // 10
-    clib::hkVector4f unk20;             // 20
-    clib::hkVector4f rotation;          // 30  src: GUESS (medium) (starts as no rotation)
-    unsigned long long unk40;           // 40
-    short boneIndex;                    // 48  src: GUESS (medium) (-1: none)
-    short unk4A;                        // 4A
-    bool unk4C;                         // 4C
-    bool unk4D;                         // 4D
-    unsigned char _pad_4E[2];
-
-    __forceinline void Reset() {
-        boneIndex = -1;
-        unk4A = -1;
-        maxAngle = 1.0471976f;
-        _mm_storeu_ps((float*)&unk10, _mm_setzero_ps());
-        _mm_storeu_ps((float*)&unk20, _mm_setzero_ps());
-        unk4C = true;
-        unk4D = false;
-        _mm_storeu_ps((float*)&rotation, kVec4_0_0_0_1_copy2);
-        unk40 = 0;
-    }
-};
-static_assert(sizeof(BoneFollower) == 0x50, "BoneFollower layout");
+__forceinline void Reset(bhkRagdollController::LookJoint& joint) {
+    joint.bone = -1;
+    joint.limitBone = -1;
+    joint.limitAngle = 1.0471976f;
+    _mm_storeu_ps((float*)&joint.forward, _mm_setzero_ps());
+    _mm_storeu_ps((float*)&joint.limitAxis, _mm_setzero_ps());
+    joint.hasRotation = true;
+    joint.isOutOfReach = false;
+    _mm_storeu_ps((float*)&joint.lastRotation, kVec4_0_0_0_1_copy2);
+    *(unsigned long long*)joint.limits = 0;
+}
 
 struct RaycastInterface {  // hkaRaycastInterface
     const void* vtable;  // 00
     __forceinline RaycastInterface() : vtable(vtbl_141a82090) {}
 };
 struct RagdollState : RaycastInterface {  // bhkRagdollController; field names: those of the class at the same offsets
-    bool unk08 = false;                 // 008
-    int unk0C = 0;                      // 00C
-    int unk10 = 2;                      // 010
+    bool isMotorResetPending = false;                 // 008
+    int poseMatchError = 0;                      // 00C
+    int driveMode = 2;                      // 010
     unsigned char _pad_14[0xC];
     IdentityTransform worldFromModel;   // 020  src: GUESS (medium) (castRay takes points of the pose to the world with it)
     void* ragdollInstance = nullptr;    // 050
     void* rigidBodyController = nullptr;  // 058
-    void* unk60 = nullptr;              // 060
+    void* bodyPose = nullptr;              // 060
     void* rootNode = nullptr;           // 068
     unsigned collisionGroup = 0;        // 070  src: GUESS (medium) (castRay puts it into the filter of the ray)
     void* animationPose = nullptr;      // 078
     void* phantom = nullptr;            // 080  src: GUESS (high) (castRay casts its ray in it, an hkpCachingShapePhantom)
     HavokArray boneTransforms;          // 088
-    void* transformArray = nullptr;     // 098  src: GUESS (low)
+    void* cachedLocalPose = nullptr;     // 098  src: GUESS (low)
     NodeArray boneNodes;                // 0A0
     unsigned char _pad_B8[8];
-    __m128 unkC0 = kVec4_0_0_0_1_copy3;  // 0C0
-    __m128 unkD0 = kVec4_Zero_copy2;    // 0D0
+    __m128 extraHeadRotation = kVec4_0_0_0_1_copy3;  // 0C0
+    __m128 lookTarget = kVec4_Zero_copy2;    // 0D0
     __m128 unkE0 = kVec4_Zero_copy2;    // 0E0
-    BoneFollower followers[2];          // 0F0  src: GUESS (low)
-    int unk190 = 0;                     // 190
+    bhkRagdollController::LookJoint lookJoints[2];          // 0F0
+    int activeLookJoint = 0;                     // 190
     int unk194 = -1;                    // 194
     unsigned char _pad_198[8];
     clib::hkQsTransformf unk1A0[2];     // 1A0
-    IdentityTransform unk200;           // 200
-    void* unk230 = nullptr;             // 230
+    IdentityTransform headOffset;           // 200
+    void* bodyAngles = nullptr;             // 230
     unsigned char _pad_238[4];
     int unk23C = 0;                     // 23C
-    Limb limbs[2];                      // 240
-    LimbBones limbBones[2];             // 2C0
-    int unk2CC = 0;                     // 2CC
+    bhkRagdollController::Limb limbs[2];                      // 240
+    bhkRagdollController::LimbBones limbBones[2];             // 2C0
+    int footEndingFrames = 0;                     // 2CC
     HavokArray footIkLegs;              // 2D0
-    unsigned short ray = 0;             // 2E0  src: GUESS (medium) (the ray of the leg that castRay asks for)
-    unsigned short leg = 0;             // 2E2  src: GUESS (medium)
-    int unk2E4 = 0;                     // 2E4
-    int unk2E8 = 0;                     // 2E8
-    void* unk2F0 = nullptr;             // 2F0
-    FixedString firstName;              // 2F8  src: GUESS (medium)
-    SharedPointer firstShared;          // 300  src: GUESS (medium)
-    int unk308 = -1;                    // 308
-    void* unk310 = nullptr;             // 310
-    void* unk318 = nullptr;             // 318
+    unsigned short currentRay = 0;             // 2E0  src: GUESS (medium) (the ray of the currentLeg that castRay asks for)
+    unsigned short currentLeg = 0;             // 2E2  src: GUESS (medium)
+    int bodyHeight = 0;                     // 2E4
+    int raycastDistanceDown = 0;                     // 2E8
+    void* poseMatching = nullptr;             // 2F0
+    FixedString poseArrayName;              // 2F8  src: GUESS (medium)
+    SharedPointer poseArray;          // 300  src: GUESS (medium)
+    int currentPoseIndex = -1;                    // 308
+    void* lastPoseMatchTime = nullptr;             // 310
+    void* poseMatchInterval = nullptr;             // 318
     clib::NiPoint3 lastRootPosition = {0.0f, 0.0f, 0.0f};  // 320  src: GUESS (medium) (compared with the place of the root node)
-    float unk32C = 20.0f;               // 32C
-    float unk330 = 10000.0f;            // 330
-    int unk334 = -1;                    // 334
+    float maxRootDistance = 20.0f;               // 32C
+    float poseMatchIntervalMs = 10000.0f;            // 330
+    int pendingPoseIndex = -1;                    // 334
     float poseBlendWeight = 1.0f;       // 338
-    float unk33C = 0.0f;                // 33C
+    float feedbackGain = 0.0f;                // 33C
     int unk340 = 0;                     // 340
     unsigned char _pad_344[0xC];
     FixedString shareDataName;          // 350
@@ -553,48 +425,48 @@ struct RagdollState : RaycastInterface {  // bhkRagdollController; field names: 
     long long feedbackStartTime = 0;    // 360
     long long feedbackDuration = 0;     // 368
     bool unk370 = false;                // 370
-    bool unk371 = false;                // 371
+    bool isInitialized = false;                // 371
     bool unk372 = false;                // 372
-    bool unk373 = false;                // 373
+    bool isPoseSetForced = false;                // 373
     bool unk374 = false;                // 374
-    bool unk375 = false;                // 375
+    bool isControllerResetPending = false;                // 375
     bool unk376 = false;                // 376
     bool unk377 = false;                // 377
     bool isRagdollEnabled = false;      // 378
-    bool unk379 = false;                // 379
+    bool isPoseMatchingAvailable = false;                // 379
     bool unk37A = false;                // 37A
-    bool unk37B = false;                // 37B
-    bool keepNormal = false;            // 37C  src: GUESS (low)
-    bool unk37D = true;                 // 37D
-    bool unk37E = true;                 // 37E
-    bool unk37F = false;                // 37F
-    bool unk380 = false;                // 380
+    bool isPoseMatchingActive = false;                // 37B
+    bool isFootBlended = false;            // 37C  src: GUESS (low)
+    bool hasFootEnds = true;                 // 37D
+    bool isFirstFootFrame = true;                 // 37E
+    bool isOnLowerFoot = false;                // 37F
+    bool hasFootIk = false;                // 380
     bool unk381 = false;                // 381
-    bool unk382 = false;                // 382
-    bool unk383 = false;                // 383
-    bool unk384 = false;                // 384
+    bool isFootIkEnding = false;                // 382
+    bool isFootIkOn = false;                // 383
+    bool isFootIkReset = false;                // 384
     bool usePhantom = true;             // 385  src: GUESS (medium)
     bool hasArms = false;               // 386
     bool unk387 = false;                // 387
-    bool hasLimbs = false;              // 388  src: GUESS (medium)
-    bool unk389 = false;                // 389
+    bool isGrabbing = false;              // 388  src: GUESS (medium)
+    bool isTargetBehind = false;                // 389
     bool unk38A = false;                // 38A
-    bool unk38B = false;                // 38B
+    bool isHeadReturning = false;                // 38B
     bool unk38C = false;                // 38C
-    bool unk38D = false;                // 38D
+    bool hasHeadArrived = false;                // 38D
     bool unk38E = false;                // 38E
     bool unk38F = false;                // 38F
-    bool unk390 = false;                // 390
-    bool unk391 = false;                // 391
+    bool isLookEnding = false;                // 390
+    bool isLooking = false;                // 391
     bool unk392 = false;                // 392
-    bool unk393 = false;                // 393
+    bool hasBodyJoint = false;                // 393
     bool isFullyDynamic = false;        // 394
     bool unk395 = true;                 // 395
     bool unk396 = false;                // 396
 
     __forceinline RagdollState(NiNode* source, NiAVObject* actor, const char* shareKey) throw(...);
 };
-static_assert(offsetof(RagdollState, followers) == 0xF0 && offsetof(RagdollState, limbs) == 0x240 && offsetof(RagdollState, footIkLegs) == 0x2D0, "RagdollState layout");
+static_assert(offsetof(RagdollState, lookJoints) == 0xF0 && offsetof(RagdollState, limbs) == 0x240 && offsetof(RagdollState, footIkLegs) == 0x2D0, "RagdollState layout");
 static_assert(offsetof(RagdollState, shareData) == 0x358 && sizeof(RagdollState) == 0x3A0, "RagdollState layout");
 
 struct BoneTransform {  // src: SHAPE  a bone and the local transform that it had
@@ -732,8 +604,8 @@ __forceinline RagdollState::RagdollState(NiNode* source, NiAVObject* actor, cons
     ScopedLock lock((SpinLock*)&g_bhkRagdollController_ctor_6c040_data);
     limbs[0].isEnding = false;
     limbs[1].isEnding = false;
-    followers[0].Reset();
-    followers[1].Reset();
+    Reset(lookJoints[0]);
+    Reset(lookJoints[1]);
     SetIdentity(unk1A0[0]);
     SetIdentity(unk1A0[1]);
 
@@ -807,75 +679,78 @@ bhkRagdollController* bhkRagdollController::DeletingDtor(unsigned flags /* src: 
 // takes them out of the tables where they are found by name.
 void bhkRagdollController::Destruct_14106c670() {
     SKD_FN(14106c670);
-    auto* self = (Struct_14106c670_controller*)this;  // src: GUESS (high)
-    havok::SetVtbl(self, ((void**)vtbl_141a82090));
+    // Both are counted pointers.
+    SharedPointer& poses = (SharedPointer&)poseArray;  // src: GUESS (high)
+    SharedPointer& shared = (SharedPointer&)shareData;  // src: GUESS (high)
+    havok::SetVtbl(this, ((void**)vtbl_141a82090));
     {
         game::AllocationTag tag(kAllocationTag);
-        FreeBones(self->bones);
-        if (self->rigidBodyController) {
-            void* object = self->rigidBodyController;  // src: GUESS (high)
+        FreeLegs(footIkLegs);
+        if (rigidBodyController) {
+            void* object = rigidBodyController;  // src: GUESS (high)
             hkaRagdollRigidBodyController_dtor(object);
             havok::ThreadRouter()->heap->blockFree(object, 0x70);
         }
-        if (self->ragdollInstance)
-            hkReferencedObject_RemoveReference(self->ragdollInstance);
-        if (self->unk60)
-            Obj14107b2e0_dtor(self->unk60, havok::kFreeMemory);
-        if (self->animationPose)
-            Obj14107b2e0_dtor(self->animationPose, havok::kFreeMemory);
+        if (ragdollInstance)
+            hkReferencedObject_RemoveReference(ragdollInstance);
+        if (bodyPose)
+            Obj14107b2e0_dtor(bodyPose, havok::kFreeMemory);
+        if (animationPose)
+            Obj14107b2e0_dtor(animationPose, havok::kFreeMemory);
 
-        if (const Entry* entry = Find(g_bhkRagdollController_dtor_6c670_data, self->firstName.data))
-            self->firstShared.Set(entry->value);
-        if (self->firstShared.IsLastUser())
-            Remove(g_bhkRagdollController_dtor_6c670_data, self->firstName.data, sub_141079790);
-        if (self->secondShared.IsLastUser())
-            Remove(g_bhkRagdollController_data, self->secondName.data, sub_141079900);
-        self->secondShared.Reset();
-        self->firstShared.Reset();
+        if (const Entry* entry = Find(g_bhkRagdollController_dtor_6c670_data, poseArrayName.data))
+            poses.Set(entry->value);
+        if (poses.IsLastUser())
+            Remove(g_bhkRagdollController_dtor_6c670_data, poseArrayName.data, sub_141079790);
+        if (shared.IsLastUser())
+            Remove(g_bhkRagdollController_data, shareDataName.data, sub_141079900);
+        shared.Reset();
+        poses.Reset();
 
-        if (auto* array = (ArrayWithRoom*)self->unk2F0) {  // src: GUESS (high)
+        if (auto* array = (ArrayWithRoom*)poseMatching) {  // src: GUESS (high)
             havok::FreeArray<0x20>(*array);
             havok::ThreadRouter()->heap->blockFree(array, sizeof(ArrayWithRoom));
         }
-        DeleteArray<0x30>(self->transformArray);
+        DeleteArray<0x30>((Array*)cachedLocalPose);
     }
-    self->secondShared.~SharedPointer();
-    BSFixedString_Release(&self->secondName);
-    self->firstShared.~SharedPointer();
-    BSFixedString_Release(&self->firstName);
-    havok::FreeArray<sizeof(Bone)>(self->bones);
-    if (self->boneNodes.items) {
-        BSTArrayHeapAllocator_Deallocate(&self->boneNodes);
-        self->boneNodes.size = 0;
+    shared.~SharedPointer();
+    BSFixedString_Release(&shareDataName);
+    poses.~SharedPointer();
+    BSFixedString_Release(&poseArrayName);
+    havok::FreeArray<sizeof(Leg)>(footIkLegs);
+    if (boneNodes.items) {
+        BSTArrayHeapAllocator_Deallocate(&boneNodes);
+        boneNodes.size = 0;
     }
-    BSTArrayBase_dtor_e0ca0(&self->boneNodes.size);
-    BSTArrayHeapAllocator_dtor(&self->boneNodes);
-    havok::FreeArray<0x30>(self->boneTransforms);
-    havok::SetVtbl(self, vtbl_1418e9d00);
+    BSTArrayBase_dtor_e0ca0(&boneNodes.size);
+    BSTArrayHeapAllocator_dtor(&boneNodes);
+    havok::FreeArray<0x30>(boneTransforms);
+    havok::SetVtbl(this, vtbl_1418e9d00);
 }
 
 // sub_141071ad0  name: bhkRagdollController::castRay  // src: EXE (slot 2 of the vtable of bhkRagdollController, which overrides hkaRaycastInterface::castRay)
 // sub_141071ad0: the foot placement of a ragdoll asks where a ray down from a foot meets the ground. The answer of the last frame is used
 // again while the ray has hardly moved; otherwise the world (or the actor's phantom) is asked. Each answer is kept for the next frame.
-bool* bhkRagdollController::castRay_141071ad0(bool* result /* src: GUESS (high) */, const clib::hkVector4f* from /* src: HAVOK_SDK */, const clib::hkVector4f* to /* src: HAVOK_SDK */, float* hitFraction /* src: HAVOK_SDK */, clib::hkVector4f* normal /* src: HAVOK_SDK */) {
+bool* bhkRagdollController::castRay_141071ad0(bool* result /* src: GUESS (high) */, const clib::hkVector4f* from /* src: HAVOK_SDK */, const clib::hkVector4f* to /* src: HAVOK_SDK */, float* hitFraction /* src: HAVOK_SDK */, clib::hkVector4f* normal /* src: HAVOK_SDK */) throw(...) {
     SKD_FN(141071ad0);
-    Struct_141071ad0_controller* self /* src: GUESS (high) */ = (Struct_141071ad0_controller*)this;
     bool hit = false;  // src: GUESS (high)
     float fraction;  // src: GUESS (high)
-    const CachedRay& kept = CurrentRay(self);  // src: GUESS (high)
-    if (CurrentRay(self).fraction != kNoHit && Near(kept.from, *from) && Near(kept.to, *to)) {
+    const bhkRagdollController::CachedRay& kept = CurrentRay(this);  // src: GUESS (high)
+    if (CurrentRay(this).fraction != kNoHit && Near(kept.from, *from) && Near(kept.to, *to)) {
         *normal = kept.normal;
-        const __m128 point = Lerp(Vec(CurrentRay(self).from), Vec(CurrentRay(self).to), CurrentRay(self).fraction);
+        const __m128 point = Lerp(Vec(CurrentRay(this).from), Vec(CurrentRay(this).to), CurrentRay(this).fraction);
         *hitFraction = (from->z - Z(point)) / (from->z - to->z);
         fraction = *hitFraction;
         hit = true;
     } else {
-        const unsigned int group = self->collisionGroup;  // src: GUESS (high)
+        const unsigned int group = collisionGroup;  // src: GUESS (high)
         bhkCollisionFilter_SetLayerCollisionMask(bhkCollisionFilter_pInstance, kLayer, kLayerMask);
         const unsigned int filterInfo = group << 16 | kLayer;  // src: GUESS (high)
+        PickData pick;  // src: GUESS (high)
+        Prepare(pick, filterInfo, *from, *to);
         __m128 hitNormal;  // src: GUESS (high)
-        if (self->usePhantom ? CastInPhantom(self, filterInfo, *from, *to, fraction, hitNormal)
-                             : CastInWorld(self, filterInfo, *from, *to, fraction, hitNormal)) {
+        if (!usePhantom ? CastInWorld(this, pick, fraction, hitNormal)
+                        : CastInPhantom(this, filterInfo, *from, *to, fraction, hitNormal)) {
             *hitFraction = fraction;
             Vec(*normal) = Normalized3(hitNormal);
             fraction = *hitFraction;
@@ -888,20 +763,20 @@ bool* bhkRagdollController::castRay_141071ad0(bool* result /* src: GUESS (high) 
     const __m128 point = Lerp(Vec(*from), Vec(*to), fraction);  // src: GUESS (high)
     if (hit) {
         __m128 root;  // src: GUESS (high)
-        hkVector4_setTransformedPos_a7390(&root, &self->worldFromModel, &RootBone(self->pose));
-        const __m128 up = RotateBy(Vec(RootBone(self->pose).rotation), _mm_set_ps(0.0f, 1.0f, 0.0f, 0.0f));  // src: GUESS (medium)
-        if (self->limbs.size == 2 && fabsf(Z(up)) > kSteepNormal && Z(point) > Z(root) - kStepHeight)
+        hkVector4_setTransformedPos_a7390(&root, &worldFromModel, &RootBone(animationPose));
+        const __m128 up = RotateBy(Vec(RootBone(animationPose).rotation), _mm_set_ps(0.0f, 1.0f, 0.0f, 0.0f));  // src: GUESS (medium)
+        if (footIkLegs.size == 2 && fabsf(Z(up)) > kSteepNormal && Z(point) > Z(root) - kStepHeight)
             *hitFraction = (from->z - Z(point) + kStepHeight) / (from->z - to->z);
-        if (!self->keepNormal)
+        if (!isFootBlended)
             Vec(*normal) = _mm_set_ps(0.0f, 1.0f, 0.0f, 0.0f);
-        CurrentRay(self).from = *from;
-        CurrentRay(self).to = *to;
-        CurrentRay(self).normal = *normal;
-        CurrentRay(self).fraction = *hitFraction;
+        CurrentRay(this).from = *from;
+        CurrentRay(this).to = *to;
+        CurrentRay(this).normal = *normal;
+        CurrentRay(this).fraction = *hitFraction;
     } else {
-        CurrentRay(self).fraction = kNoHit;
+        CurrentRay(this).fraction = kNoHit;
     }
-    ++self->ray;
+    ++currentRay;
     *result = hit;
     return result;
 }
@@ -910,15 +785,14 @@ bool* bhkRagdollController::castRay_141071ad0(bool* result /* src: GUESS (high) 
 // Pulls two limbs of the pose towards the bodies they hold on to, more so the longer they hold.
 void bhkRagdollController::DoGrabIK(const clib::hkQsTransformf* root) {
     SKD_FN(141072160);
-    Controller* self = (Controller*)this;
     constexpr float kHavokScale = 0.0142875f;
     for (int i = 0; i < 2; ++i) {
-        Limb& limb = self->limbs[i];
+        Limb& limb = limbs[i];
         if (!limb.isActive)
             continue;
         float wantedWeight = 0.0f;
         if (!limb.isEnding) {
-            const float* place = limb.body->position;
+            const float* place = &limb.body->world.translate.x;
             const __m128 position = _mm_setr_ps(place[0] * kHavokScale, place[1] * kHavokScale, place[2] * kHavokScale, 0.0f);
             const __m128 direction = _mm_setr_ps(0.0f, 1.0f, 0.0f, 0.0f);
             if (limb.weight > 0.0f) {
@@ -941,9 +815,9 @@ void bhkRagdollController::DoGrabIK(const clib::hkQsTransformf* root) {
         }
         Setup setup;
         hkQuaternion_RotatePointAboutAxis(&setup.endTargetMS, (void*)root, limb.position);
-        setup.firstJointIdx = self->bones[i].first;
-        setup.secondJointIdx = self->bones[i].second;
-        setup.endBoneIdx = self->bones[i].end;
+        setup.firstJointIdx = limbBones[i].upperArm;
+        setup.secondJointIdx = limbBones[i].forearm;
+        setup.endBoneIdx = limbBones[i].hand;
         setup.hingeAxisLS = _mm_setr_ps(0.0f, 0.0f, 1.0f, 0.0f);
         setup.firstJointIkGain = limb.weight;
         setup.secondJointIkGain = limb.weight;
@@ -951,8 +825,8 @@ void bhkRagdollController::DoGrabIK(const clib::hkQsTransformf* root) {
         setup.endBoneOffsetLS = _mm_setzero_ps();
         setup.endBoneRotationOffsetLS = _mm_setr_ps(0.0f, 0.0f, 0.0f, 1.0f);
         bool isReached;
-        hkaTwoJointsIkSolver_solve(&isReached, &setup, self->pose);
+        hkaTwoJointsIkSolver_solve(&isReached, &setup, animationPose);
     }
-    if (!self->limbs[0].isActive && !self->limbs[1].isActive)
-        self->hasLimbs = false;
+    if (!limbs[0].isActive && !limbs[1].isActive)
+        isGrabbing = false;
 }

@@ -5,6 +5,7 @@
 extern "C" bool ReadJsonString_066f0(const JsonReadContext* context, const char* member, void* out, bool optional, bool nullAllowed);  // 1414066f0
 
 extern "C" bool sub_141453f80(const void* json, void* item, long long* error, const void* request) {
-    JsonReadContext context = BeginJson("ConvertBundleItem", json, error, request);
+    const JsonReadContext context = {"ConvertBundleItem", json, error, request};
+    *error = 0;
     return ReadJsonString_066f0(&context, "", item, false, false);
 }

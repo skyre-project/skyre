@@ -1,217 +1,107 @@
 // name: BSPlatform::BSUserCollection::SetFromMods  // src: GUESS (confidence: medium) (initializes collection data and populates entries from source array)
-// locals: src: GUESS (confidence: medium) (named from their use)
-// sub_141277a60: initializes collection data and populates entries from source array
-#include "types/MemoryManager.h"
-#include <stdint.h>
-#include <stddef.h>
-#include "global_names.h"  // global names
+// sub_141277a60: fills the library's "create collection" request from a list of mods: the title is the name of the account, the platforms
+// are those the game runs on, and there is one entry per mod.
+#include "bnet_inline_string.h"
+#include "bnet_mods.h"
+#include "bs_user_collection.h"
+
+using bnet::Mods::ContentVersionParameters;
+using bnet::Mods::CreateCollectionParameters;
+using usercontent::CollectionItem;
+
+extern "C" int FormatString_27190(BSString* result, const char* format, ...);  // 140127190
+extern "C" void BSTArrayHeapAllocator_ctor(void* allocator);                   // 140ce0cb0: constructors of a BSTArray's two parts
+extern "C" void BSTArrayBase_ctor(unsigned* size);                             // 140ce0970
+extern "C" void BSTArrayBase_dtor_e0ca0(unsigned* size);                       // 140ce0ca0: and their destructors
+extern "C" void BSTArrayHeapAllocator_dtor(void* allocator);                   // 140ce0f30
+extern "C" void MemoryManager_Deallocate_de6a0(void* manager, void* block, bool aligned);  // 140cde6a0
+extern "C" const char* BSPlatform_ContentId_GetText(const ContentData* id);    // 14125b070
+extern "C" void FixedString_Assign_OrWarn_70450(bnet::FixedString<256>* self, const char* text);   // 141270450: FixedString::Append, up to the zero
+extern "C" void FixedString_Assign_OrWarn_70690(bnet::InlineString<256>* self, const char* text);  // 141270690
+extern "C" void FixedString_Append_70c10(bnet::FixedString<64>* self, const char* text);           // 141270c10
+extern "C" int* bnet_Optional_Get_Checked4(bnet::Optional<int>* self);         // 14127a8a0: Optional::Value
+extern "C" void FixedVector_push_back_7ad30(bnet::FixedVector<ContentVersionParameters, 4>* self, const ContentVersionParameters* item);  // 14127ad30
+extern "C" void bnet_FixedVector_push_back_7af60(bnet::FixedVector<unsigned long long, 9>* self, const unsigned long long* item);         // 14127af60
+extern "C" const char* BSPlatform_GetAccountText_8fc90(void* context);         // 14128fc90: the name of the account
+extern "C" void BSPlatform_GetPlatformTags(int platform, BSTArray<unsigned long long>* tags);  // 1412b4590
+extern "C" const char* sub_1412b4b20();                                        // the name of the product
+extern "C" int BSPlatform_GetPlatformKind();                                   // 1412b4b50
+extern "C" int BSPlatform_GetUserLanguage();                                   // 1412b4d00
+extern "C" void** sub_1412b71c0();                                             // the library's context
 
 namespace {
-// Struct_141277a60_a1: a record only this function uses, as far as it is known; src: SHAPE (class not known)
-struct Struct_141277a60_a1 {
-    unsigned char _pad_0[0x10];
-    unsigned int count;  // 10  src: GUESS (medium)
+struct Text : BSString {
+    __forceinline Text() {
+        text = nullptr;
+        length = 0;
+        capacity = 0;
+    }
+    __forceinline ~Text() {
+        if (text)
+            MemoryManager_Deallocate_de6a0(MemoryManager(), text, false);
+    }
 };
-static_assert(sizeof(Struct_141277a60_a1) == 0x14, "Struct_141277a60_a1 layout");
-}
-
-namespace {
-// Struct_141277a60_a2: a record only this function uses, as far as it is known; src: SHAPE (class not known)
-struct Struct_141277a60_a2 {
-    unsigned char _pad_0[0x8];
-    unsigned long long length;           // 08  src: GUESS (low)
-    unsigned char chars;                // 10  src: GUESS (low)
-    unsigned char _pad_11[0xFF];
-    unsigned char collectionTitle[0x60];         // 110  src: SHAPE (embedded object: address only); name src: GUESS (medium)
-    unsigned char unk170[0x120];        // 170  src: SHAPE (embedded object: address only)
-    unsigned char unk290[0x120];        // 290  src: SHAPE (embedded object: address only)
-    unsigned char platformTags[0x68];         // 3B0  src: SHAPE (embedded object: address only); name src: GUESS (medium)
-    unsigned char contentEntries[0x208];        // 418  src: SHAPE (embedded object: address only); name src: GUESS (medium)
-    int userLanguage;                         // 620  src: GUESS (low)
-    unsigned char hasUserLanguage;               // 624  src: GUESS (medium)
-    unsigned char _pad_625[0x3];
-};
-static_assert(sizeof(Struct_141277a60_a2) == 0x628, "Struct_141277a60_a2 layout");
-}
-
-namespace {
-// Struct_141277a60_elem: a record only this function uses, as far as it is known; src: SHAPE (class not known)
-struct Struct_141277a60_elem {
-    unsigned char _pad_0[0x28];
-    unsigned long long unk28;  // 28
-};
-static_assert(sizeof(Struct_141277a60_elem) == 0x30, "Struct_141277a60_elem layout");
-}
-
-extern "C" int FormatString_27190(void* a, const char* fmt, ...);  // 140127190
-extern "C" char* BSTArrayBase_ctor(char* a);  // 140ce0970
-extern "C" void BSTArrayBase_dtor_e0ca0();  // 140ce0ca0
-extern "C" char* BSTArrayHeapAllocator_ctor(char* a);  // 140ce0cb0
-extern "C" void BSTArrayHeapAllocator_Deallocate(void** holder);  // 140ce0ed0
-extern "C" void BSTArrayHeapAllocator_dtor();  // 140ce0f30
-extern "C" char* BSPlatform_ContentId_GetText(char* a);  // 14125b070
-extern "C" long long FixedString_Assign_OrWarn_70450(void* self, const char* text);  // 141270450
-extern "C" void FixedString_Assign_OrWarn_70690(char* a1, char* text);  // 141270690
-extern "C" long long FixedString_Append_70c10(void* self, void* text);  // 141270c10
-extern "C" void* bnet_Optional_Get_Checked4(void* self);  // 14127a8a0
-extern "C" void FixedVector_push_back_7ad30(void* vector, void* item);  // 14127ad30
-extern "C" long long bnet_FixedVector_push_back_7af60(long long* self, long long* item);  // 14127af60
-extern "C" const char* BSPlatform_GetAccountText_8fc90(void* a1);  // 14128fc90
-extern "C" long long BSPlatform_GetPlatformTags(int variant, long long a2);  // 1412b4590
-extern "C" unsigned long long sub_1412b4b20();
-extern "C" int BSPlatform_GetPlatformKind();  // 1412b4b50
-extern "C" __int64 BSPlatform_GetUserLanguage();  // 1412b4d00
-extern "C" void sub_1412b71c0();
-
-extern "C" char DAT_14369a810[];
-extern "C" int DAT_14369ac98;
-extern "C" char DAT_141b58020[];
-
-namespace {
-
-struct BSString {
+struct Allocator {
     void* data;
-    unsigned int lenCap;
-
-    __forceinline BSString() : data(nullptr), lenCap(0) {}
-    __forceinline ~BSString() {
-        if (data) {
-            if (MemoryManager_Instance_uiinitFence != 2) {
-                ((MemoryManager*)MemoryManager_Instance_cbuffer)->OneTimeInit(&MemoryManager_Instance_uiinitFence);
-            }
-            ((MemoryManager*)MemoryManager_Instance_cbuffer)->Deallocate(data, false);
+    unsigned capacity;
+    __forceinline Allocator() { BSTArrayHeapAllocator_ctor(this); }
+    __forceinline ~Allocator() { BSTArrayHeapAllocator_dtor(this); }
+};
+struct Size {
+    unsigned size;
+    __forceinline Size() { BSTArrayBase_ctor(&size); }
+    __forceinline ~Size() { BSTArrayBase_dtor_e0ca0(&size); }
+};
+struct PlatformTags {  // a BSTArray<unsigned long long> of its own
+    Allocator allocator;
+    alignas(8) Size count;
+    __forceinline ~PlatformTags() {
+        if (allocator.data) {
+            BSTArrayHeapAllocator_Deallocate(this);
+            count.size = 0;
         }
     }
+    __forceinline BSTArray<unsigned long long>* Get() { return (BSTArray<unsigned long long>*)this; }
 };
+static_assert(sizeof(PlatformTags) == sizeof(BSTArray<unsigned long long>), "PlatformTags layout");
 
-struct ArrayAlloc {
-    void* data;
-    uint64_t cap;
-
-    __forceinline ArrayAlloc() {
-        BSTArrayHeapAllocator_ctor((char*)this);
-    }
-    __forceinline ~ArrayAlloc() {
-        BSTArrayHeapAllocator_dtor();
-    }
-};
-
-struct ArraySize {
-    unsigned int size;
-    unsigned int pad;
-
-    __forceinline ArraySize() {
-        BSTArrayBase_ctor((char*)this);
-    }
-    __forceinline ~ArraySize() {
-        BSTArrayBase_dtor_e0ca0();
-    }
-};
-
-struct TempArray : ArrayAlloc, ArraySize {
-    __forceinline TempArray() : ArrayAlloc(), ArraySize() {}
-    __forceinline ~TempArray() {
-        if (data) {
-            BSTArrayHeapAllocator_Deallocate(&data);
-            size = 0;
-        }
-    }
-};
-
-struct ItemEntry {
-    uint64_t f0;
-    uint8_t f8;
-    uint8_t pad9[7];
-    const char* f10;
-    uint8_t f18;
-    uint8_t pad19[7];
-    uint64_t f20;
-    const char* f28;
-};
-
-__forceinline void ResetField(char* base) {
-    *(uint64_t*)(base + 0x18) = 0;
-    *(uint8_t*)(base + 0x20) = 0;
-    *(uint64_t*)(base + 0x8) = *(uint64_t*)base;
+__forceinline const char* MakeTitle(Text* title, const char* account) {
+    if (!account)
+        return DAT_141b58020;
+    FormatString_27190(title, " %s's Collection", account);
+    return TextOf(title->text);
 }
-
 }  // namespace
 
-// locals: src: GUESS (confidence: medium) (named from their use)
-extern "C" void sub_141277a60(Struct_141277a60_a1* self /* src: GUESS (medium) */, Struct_141277a60_a2* object /* src: GUESS (low) */) {
-    unsigned long long text = sub_1412b4b20();
-    object->length = 0;
-    object->chars = 0;
-    FixedString_Assign_OrWarn_70690((char*)object, (char*)text);
-
-    BSString str;
-    void* data = nullptr;
-
-    typedef void** (*GetSingletonFn)();
-    void** globalContext = ((GetSingletonFn)&sub_1412b71c0)();
-    const char* accountText = BSPlatform_GetAccountText_8fc90(*globalContext);
-    const char* titleText;
-    if (!accountText || (FormatString_27190(&str, " %s's Collection", accountText), data = str.data, (titleText = (const char*)data) == nullptr)) {
-        titleText = str_Empty_19;
+extern "C" void sub_141277a60(const BSTArray<CollectionItem>* mods, CreateCollectionParameters* parameters) {
+    const char* product = sub_1412b4b20();
+    parameters->product.Clear();
+    FixedString_Assign_OrWarn_70690(&parameters->product, product);
+    Text title;
+    const char* titleText = MakeTitle(&title, BSPlatform_GetAccountText_8fc90(*sub_1412b71c0()));
+    bnet::ClearString(&parameters->title);
+    FixedString_Append_70c10(&parameters->title, titleText);
+    bnet::ClearString(&parameters->description);
+    FixedString_Assign_OrWarn_70450(&parameters->description, DAT_141b58020);
+    bnet::ClearString(&parameters->overview);
+    FixedString_Assign_OrWarn_70450(&parameters->overview, DAT_141b58020);
+    PlatformTags tags;
+    BSPlatform_GetPlatformTags(BSPlatform_GetPlatformKind(), tags.Get());
+    for (const unsigned long long* tag = tags.Get()->begin(); tag != tags.Get()->end(); ++tag)
+        bnet_FixedVector_push_back_7af60(&parameters->hardwarePlatforms, tag);
+    for (unsigned i = 0; i < mods->size; ++i) {
+        ContentVersionParameters item;
+        item.loadOrder = mods->data[i].loadOrder;
+        item.contentId = BSPlatform_ContentId_GetText(&mods->data[i].id);
+        item.clientNoteId.value = TextOf(mods->data[i].noteId.text);
+        item.clientNoteId.hasValue = true;
+        FixedVector_push_back_7ad30(&parameters->contentVersions, &item);
     }
-
-    ResetField((char*)&object->collectionTitle);
-    FixedString_Append_70c10(&object->collectionTitle, (void*)titleText);
-
-    ResetField((char*)&object->unk170);
-    FixedString_Assign_OrWarn_70450(&object->unk170, str_Empty_19);
-
-    ResetField((char*)&object->unk290);
-    FixedString_Assign_OrWarn_70450(&object->unk290, str_Empty_19);
-
-    TempArray arr;
-    int platformKind = BSPlatform_GetPlatformKind();
-    BSPlatform_GetPlatformTags(platformKind, (long long)&arr);
-
-    long long* itemsBegin = (long long*)arr.data;
-    long long* cursor = itemsBegin;
-    unsigned int size = arr.size;
-    if (!size) {
-        cursor = nullptr;
-    }
-    while (true) {
-        long long* itemsEnd = size ? (itemsBegin + size) : nullptr;
-        if (cursor == itemsEnd) {
-            break;
-        }
-        bnet_FixedVector_push_back_7af60((long long*)&object->platformTags, cursor);
-        ++cursor;
-        size = arr.size;
-        itemsBegin = (long long*)arr.data;
-    }
-
-    unsigned int i = 0;
-    if (self->count > 0) {
-        do {
-            ItemEntry entry;
-            entry.f8 = 0;
-            entry.f18 = 0;
-            entry.f28 = nullptr;
-
-            uint64_t offset = (uint64_t)i << 6;
-            Struct_141277a60_elem* elem = (Struct_141277a60_elem*)(*(char**)self + offset);
-            entry.f20 = elem->unk28;
-            entry.f28 = BSPlatform_ContentId_GetText((char*)elem);
-
-            const char* s = *(const char**)(*(char**)self + offset + 0x30);
-            entry.f10 = s ? s : str_Empty_19;
-            entry.f18 = 1;
-
-            FixedVector_push_back_7ad30(&object->contentEntries, &entry);
-            ++i;
-        } while (i < self->count);
-    }
-
-    int userLanguage = BSPlatform_GetUserLanguage();
-    if (object->hasUserLanguage != 0) {
-        *(int*)bnet_Optional_Get_Checked4(&object->userLanguage) = userLanguage;
+    const int language = BSPlatform_GetUserLanguage();
+    if (parameters->language.hasValue) {
+        *bnet_Optional_Get_Checked4(&parameters->language) = language;
     } else {
-        object->userLanguage = userLanguage;
-        object->hasUserLanguage = 1;
+        parameters->language.value = language;
+        parameters->language.hasValue = true;
     }
 }

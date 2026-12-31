@@ -47,7 +47,7 @@ __forceinline Value::~Value() {
 struct StrPtr {
     Obj* p;
     __forceinline ~StrPtr() {
-        if (p->refCount-- == 1)
+        if (--p->refCount == 0)
             GASStringNode_ReleaseNode(p);
     }
 };

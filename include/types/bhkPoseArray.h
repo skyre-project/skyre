@@ -37,7 +37,7 @@ struct bhkRigidBody;
 struct bhkPoseArray;
 
 struct Struct_140bf2450;  // classhdr: method type
-struct Struct_141079490;  // classhdr: method type
+struct hkaSkeleton;  // classhdr: method type
 struct bhkPoseArray_vtbl {
     /* 000 */ void* (*__vecDelDtor)(bhkPoseArray* self, unsigned int flags);
     /* 001 */ void (*DeleteThis)(bhkPoseArray* self);
@@ -104,7 +104,7 @@ struct bhkPoseArray : public NiObject {
     SKD_METHOD bhkPoseArray* Construct();               // sub_1410c2ef0
     SKD_METHOD void Destruct();                         // sub_1410c2fa0
     SKD_METHOD bool BoneMatch(Struct_140bf2450* nameList /* src: GUESS (low) (only the a2 shape is known: count at +0x30, entries at +0x28) */);         // sub_1410c3100
-    SKD_METHOD void CreatePoseForRagdoll(char* dst /* src: GUESS (low) */, Struct_141079490* poseSet /* src: GUESS (low) */, unsigned poseIndex /* src: GUESS (medium) */);         // sub_1410c3200
+    SKD_METHOD void CreatePoseForRagdoll(char* dst /* src: GUESS (low) */, hkaSkeleton* skeleton /* src: GUESS (low) */, unsigned poseIndex /* src: GUESS (medium) */);         // sub_1410c3200
     static SKD_METHOD bhkPoseArray* Create();           // sub_1410c2c30
     static SKD_METHOD bhkPoseArray* Create_1410c3310(); // sub_1410c3310
     SKD_METHOD void* Destruct_1410c33d0(unsigned int flags); // sub_1410c33d0

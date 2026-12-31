@@ -34,38 +34,28 @@ struct Struct_140deeb40_unk168_el {
 static_assert(sizeof(Struct_140deeb40_unk168_el) == 0x28, "Struct_140deeb40_unk168_el layout");
 }
 
-namespace {
-// Struct_140deeb40_v10: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
-struct Struct_140deeb40_v10 {
-    unsigned char _pad_0[0x10];
-    int leftStyle;                          // 10  src: GUESS (medium)
-    int rightStyle;                          // 14  src: GUESS (medium)
-};
-static_assert(sizeof(Struct_140deeb40_v10) == 0x18, "Struct_140deeb40_v10 layout");
-}
 extern "C" void GArrayData_Resize_eef40(long long* self, unsigned long long size);  // 140deef40
 extern "C" void GCompoundShape_ExpandPathBounds(char* a1, float* a2, float* a3, float* a4, float* a5);  // 140e62d40
 
 // sub_140deeb40: iterate entries of a2 and dispatch per-index fixups via sub_140e62d40.
 extern "C" void sub_140deeb40(Struct_140dee560* self, GCompoundShape* shape /* src: GUESS (medium) */, GFxFillStyle* pfillStyles, unsigned long long fillStylesNum) {
     unsigned int i;
-    for (i = 0; i < shape->Paths; ++i) {
-        char** tbl = (char**)shape->Paths_Pages;
-        Struct_140deeb40_v10* path = (Struct_140deeb40_v10*)(tbl[(unsigned long long)i >> 6] + ((unsigned long long)(i & 0x3f) << 5));
-        long long unk10 = path->leftStyle;
+    for (i = 0; i < shape->Paths.size; ++i) {
+        const GCompoundShape__SPath* path = &shape->Paths[i];
+        long long unk10 = path->LStyle;
         if ((int)unk10 >= 0 && (((char*)pfillStyles)[unk10 * 0x38] & 0x50) != 0) {
             if ((long long)self->unk170 == 0) {
                 GArrayData_Resize_eef40((long long*)&self->imgAdjustments, fillStylesNum);
-                unk10 = path->leftStyle;
+                unk10 = path->LStyle;
             }
             Struct_140deeb40_v12* unk00 = (Struct_140deeb40_v12*)((Struct_140deeb40_unk168_el*)self->imgAdjustments)[(int)unk10].bounds;
             GCompoundShape_ExpandPathBounds((char*)path, (float*)unk00, &unk00->boundsTop, &unk00->boundsRight, &unk00->boundsBottom);
         }
-        long long unk14 = path->rightStyle;
+        long long unk14 = path->RStyle;
         if ((int)unk14 >= 0 && (((char*)pfillStyles)[unk14 * 0x38] & 0x50) != 0) {
             if ((long long)self->unk170 == 0) {
                 GArrayData_Resize_eef40((long long*)&self->imgAdjustments, fillStylesNum);
-                unk14 = path->rightStyle;
+                unk14 = path->RStyle;
             }
             Struct_140deeb40_v14* unk00 = (Struct_140deeb40_v14*)((Struct_140deeb40_unk168_el*)self->imgAdjustments)[(int)unk14].bounds;
             GCompoundShape_ExpandPathBounds((char*)path, (float*)unk00, &unk00->boundsTop, &unk00->boundsRight, &unk00->boundsBottom);

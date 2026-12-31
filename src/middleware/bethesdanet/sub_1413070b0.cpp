@@ -7,6 +7,6 @@ struct PlayerRefCount {
     bnet::Player player;                // 10
 };
 
-extern "C" void sub_1413070b0(PlayerRefCount* self) {
+extern "C" void sub_1413070b0(PlayerRefCount* self) noexcept {
     bnet::DestroyPlayer(&self->player);
 }

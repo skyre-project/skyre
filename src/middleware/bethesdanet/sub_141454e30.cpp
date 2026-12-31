@@ -13,7 +13,11 @@ extern "C" bool ReadJsonTime(const JsonReadContext* context, const char* member,
 extern "C" void DeserializeConvertBundlePreview(const void* json, void* out, long long* error, const void* request);  // 141453fd0: ConvertBundlePreview
 
 extern "C" bool sub_141454e30(const void* json, BundlePreviewList* list, long long* error, const void* request) {
-    JsonReadContext context = BeginJson("ConvertGetBundlePreviewList", json, error, request);
-    return bnet_Json_ReadArray_4df90(&context, "bundles", DeserializeConvertBundlePreview, list->bundles, false, false) &&
-           ReadJsonTime(&context, "lto_viewer_time", &list->viewerTime, true, false);
+    const JsonReadContext lists = {"ConvertGetBundlePreviewList", json, error, request};
+    const JsonReadContext times = {"ConvertGetBundlePreviewList", json, error, request};
+    *error = 0;
+    bool isRead = bnet_Json_ReadArray_4df90(&lists, "bundles", DeserializeConvertBundlePreview, list->bundles, false, false);
+    if (isRead)
+        isRead = ReadJsonTime(&times, "lto_viewer_time", &list->viewerTime, true, false);
+    return isRead;
 }

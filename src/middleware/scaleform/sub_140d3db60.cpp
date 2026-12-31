@@ -3,7 +3,7 @@
 #include "types/GFxMovieDefImpl.h"
 #include "types/GFxMovieRoot.h"
 #include "types/GMemoryHeap.h"
-#include "types/Struct_140d3db60.h"
+#include "types/GFxLoadQueueEntry.h"
 #include "types/GFxLoadQueueEntryMT_LoadCSS.h"
 #include <intrin.h>
 #include "types/GFxLoadStates.h"
@@ -62,7 +62,7 @@ extern "C" void RefCountImpl_AddRef(void* p);  // 140cf31e0
 extern "C" void RefCountImpl_Release(void* p);  // 140cf3250
 
 // locals: src: GUESS (confidence: medium) (named from their use)
-extern "C" unsigned long long* sub_140d3db60(GFxLoadQueueEntryMT_LoadCSS* self, Struct_140d3db60* pqueueEntry, char* pmovieRoot) {
+extern "C" unsigned long long* sub_140d3db60(GFxLoadQueueEntryMT_LoadCSS* self, GFxLoadQueueEntry* pqueueEntry, char* pmovieRoot) {
     unsigned long long fileName;
     char buffer[32];
     void* unkC0;
@@ -105,11 +105,11 @@ extern "C" unsigned long long* sub_140d3db60(GFxLoadQueueEntryMT_LoadCSS* self, 
 
     styleSheetLoader = (Struct_140d3db60_v13*)GMemory_pGlobalHeap->vtbl->Alloc_A(GMemory_pGlobalHeap, 0x40, 0);
     if (styleSheetLoader) {
-        GASValue_ctor_0b700(buffer, &pqueueEntry->cssTarget);
-        unkC0 = pqueueEntry->cssLoader;
+        GASValue_ctor_0b700(buffer, &pqueueEntry->CSSHolder);
+        unkC0 = pqueueEntry->CSSHolder_Loader;
         if (unkC0) {
             RefCountImpl_AddRef(unkC0);
-            unkC0 = pqueueEntry->cssLoader;
+            unkC0 = pqueueEntry->CSSHolder_Loader;
         }
         GFxLoadStates* loadStates = self->pLoadStates;
         *(void* volatile*)&styleSheetLoader->vtbl = GRefCountImplCore_vftable;
@@ -122,7 +122,7 @@ extern "C" unsigned long long* sub_140d3db60(GFxLoadQueueEntryMT_LoadCSS* self, 
             RefCountImpl_AddRef(loadStates);
         styleSheetLoader->loadStates = loadStates;
         GString_ctor_fc640(&styleSheetLoader->basePath, &fileName);
-        GString_ctor_fc640(&styleSheetLoader->url, &pqueueEntry->url);
+        GString_ctor_fc640(&styleSheetLoader->url, &pqueueEntry->URL);
         if (unkC0)
             RefCountImpl_AddRef(unkC0);
         styleSheetLoader->styleSheet = unkC0;

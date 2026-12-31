@@ -47,6 +47,5 @@ extern "C" Address* sub_14136a5e0(Address* result, const CuratedContentQuery* qu
         bnet_Url_AppendListItem(&list, GetPlatformName_d2850(platforms[i]), kInt8_0_copy11);
     ListWriter_EndList(&list);
     bnet_Url_AppendQuery(result, "hardware_platforms", &list);
-    bnet::FreeText(&list.text);
     return result;
 }

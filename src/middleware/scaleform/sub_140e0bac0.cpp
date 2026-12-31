@@ -1,57 +1,36 @@
 // name: GFx_PlaceObject3Loader  // src: SCALEFORM_SDK (same string literals 0.627, 3 matched callees agree; declared void GFx_PlaceObject3Loader(GFxLoadProcess *,GFxTagInfo const &))
-// locals: src: GUESS (confidence: medium) (named from their use)
-// sub_140e0bac0: trace "PlaceObject3" and bump-allocate a PlaceObject3 record, then forward to sub_140e0e8c0.
-#include "types/GFxSwfLoadContext.h"
-#include "types/Struct_140d7fde0.h"
-#include "global_names.h"
+// The loader of the tag PlaceObject3. The bytes of the tag stay as they are until the action is used.
+#include "gfx_load_process.h"
+#include "gfx_stream.h"
 
 namespace {
-// Struct_140e0bac0_v8: a record only this function uses, as far as it is known; src: SHAPE (class not known)
-struct Struct_140e0bac0_v8 {
-    void* unk00;                        // 00
-    unsigned char eventHandlers[0x8];           // 08  src: SHAPE (embedded object: address only); name src: GUESS (low)
-    unsigned char tagBytes[0x8];           // 10  src: SHAPE (embedded object: address only); name src: GUESS (low)
+struct PlaceObject : gfx::FrameTag {  // GFxPlaceObject2
+    unsigned char data[8];              // 08  the bytes of the tag; with event handlers a pointer comes first
 };
-static_assert(sizeof(Struct_140e0bac0_v8) == 0x18, "Struct_140e0bac0_v8 layout");
-}
+constexpr size_t kPointerSize = 8;
+}  // namespace
 
 extern "C" char str_141a3d120[];
-extern "C" char DAT_141a2abc0[];
-extern "C" void GFxLogBase_LogParse_2b8b0(void*, void*, ...);  // 140d2b8b0
-extern "C" unsigned long long sub_140d456b0(void*);
-extern "C" long long GFxPlaceObject2_HasEventHandlers(char* stream);  // 140d4a1f0
-extern "C" void* GFxDataAllocator_OverflowAlloc(void*, unsigned long long);  // 140d818b0
-extern "C" void GFxStream_ReadToBuffer(void*, void*, unsigned int);  // 140d798a0
-extern "C" unsigned int sub_140d51b30(char* a);
-extern "C" long long BSScaleform_AppendArrayElement(void*, void*);  // 140e0e8c0
+extern "C" char DAT_141a2abc0[];  // vtable of GFxPlaceObject3
+extern "C" bool GFxPlaceObject2_HasEventHandlers(gfx::Stream* stream);  // 140d4a1f0: GFxPlaceObject2::HasEventHandlers
+extern "C" size_t sub_140d456b0(gfx::Stream* stream);  // the size of the tag's data
+extern "C" int GFxStream_ReadToBuffer(gfx::Stream* stream, void* buffer, unsigned size);  // 140d798a0: GFxStream::ReadToBuffer
+extern "C" void sub_140d51b30(unsigned char* data);  // makes the event handlers from the bytes behind the pointer
 
-// locals: src: GUESS (confidence: medium) (named from their use)
-extern "C" long long sub_140e0bac0(GFxSwfLoadContext* swfLoadContext) {
-    GFxLogBase_LogParse_2b8b0(&swfLoadContext->parseLog, str_PlaceObject3);
-    char* pin = (char*)swfLoadContext->overrideStream;
-    if (!pin)
-        pin = (char*)swfLoadContext->ownStream;
-    unsigned long long dataSize = sub_140d456b0(pin);
-    bool hasEventHandlers = GFxPlaceObject2_HasEventHandlers(pin);
+extern "C" void sub_140e0bac0(GFxLoadProcess* process) {
+    GFxLogBase_LogParse_2b8b0(process->GetLog(), str_PlaceObject3);
+    gfx::Stream* stream = (gfx::Stream*)process->GetStream();
+    size_t size = sub_140d456b0(stream);
+    const bool hasEventHandlers = GFxPlaceObject2_HasEventHandlers(stream);
     if (hasEventHandlers)
-        dataSize += 8;
-    char** unk10 = (char**)&swfLoadContext->inputStream->nextFree;
-    unsigned long long bytes = (dataSize + 0x16) & 0xFFFFFFFFFFFFFFF8ULL;
-    unsigned long long blockEnd = swfLoadContext->inputStream->freeBytes;
-    Struct_140e0bac0_v8* object;
-    if (bytes > blockEnd) {
-        object = (Struct_140e0bac0_v8*)GFxDataAllocator_OverflowAlloc(unk10, bytes);
-    } else {
-        object = (Struct_140e0bac0_v8*)*unk10;
-        swfLoadContext->inputStream->freeBytes = blockEnd - bytes;
-        *unk10 = (char*)object + bytes;
-    }
-    object->unk00 = DAT_141a2abc0;
+        size += kPointerSize;
+    auto* tag = gfx::AllocateFrameTag<PlaceObject>(process, size);
+    tag->vtbl = DAT_141a2abc0;
     if (hasEventHandlers) {
-        GFxStream_ReadToBuffer(pin, &object->tagBytes, dataSize - 8);
-        sub_140d51b30((char*)&object->eventHandlers);
+        GFxStream_ReadToBuffer(stream, tag->data + kPointerSize, (unsigned)(size - kPointerSize));
+        sub_140d51b30(tag->data);
     } else {
-        GFxStream_ReadToBuffer(pin, &object->eventHandlers, dataSize);
+        GFxStream_ReadToBuffer(stream, tag->data, (unsigned)size);
     }
-    return BSScaleform_AppendArrayElement(swfLoadContext, object);
+    GFxLoadProcess_AddExecuteTag(process, tag);
 }

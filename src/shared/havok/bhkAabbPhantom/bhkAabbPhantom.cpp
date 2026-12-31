@@ -1,5 +1,6 @@
 // bhkAabbPhantom: the methods of the class, one per function of the original (docs/code-layout.md).
 // Layout: types/bhkAabbPhantom.h
+#include "types/hkEntityCinfo.h"
 #include "types/MemoryManager.h"
 #include "types/hkMemoryRouter.h"
 #include "types/hkContainerHeapAllocator__Allocator.h"
@@ -91,7 +92,7 @@ extern "C" long long bhkWorldObject_SaveBinary(bhkWorldObject* self, NiStream* s
 struct MemoryManager;
 extern "C" __m128 DAT_1419ba670;
 extern "C" ScrapHeap* MemoryManager_GetThreadScrapHeap_dd7e0(MemoryManager* self, const char* name);  // 140cdd7e0
-extern "C" unsigned long long bhkWorldObject_GetCollisionFilterInfo(bhkRefObject* self, char* out);  // 1410484b0
+extern "C" unsigned long long bhkWorldObject_GetCollisionFilterInfo(bhkRefObject* self, hkWorldObjectCinfo* out);  // 1410484b0
 extern "C" void bhkWorld_LockForRead(char* a);  // 14104fca0
 extern "C" void bhkWorld_UnlockForRead(char* a);  // 14104fcc0
 namespace {
@@ -280,7 +281,7 @@ bhkSerializable* bhkAabbPhantom::GetOrCreateCinfo(bool* created /* src: GUESS (h
         }
         *(char**)&this->serializable = (char*)ci;
         if (this->referencedObject != nullptr) {
-            bhkWorldObject_GetCollisionFilterInfo(this, (char*)ci);
+            bhkWorldObject_GetCollisionFilterInfo(this, (hkWorldObjectCinfo*)ci);
             Struct_141083610_phantom* phantom = (Struct_141083610_phantom*)this->referencedObject;  // src: GUESS (medium)
             __m128 mn, mx;  // src: GUESS (medium)
             if (phantom) {

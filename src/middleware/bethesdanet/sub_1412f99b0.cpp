@@ -11,7 +11,7 @@ using Items = bnet::SmallVector<Item, 1>;
 extern "C" Item* bnet_SystemModel_dtor(Item* self, unsigned flags);  // 1412fad10: scalar deleting destructor
 extern "C" void std_vector_dtor_f9c40(bnet::Vector<Item>* self);  // 1412f9c40: destructor of the heap part
 
-extern "C" void sub_1412f99b0(Items* self) {
+extern "C" void sub_1412f99b0(Items* self) noexcept {
     if (self->IsInline()) {
         for (size_t i = 0; i < self->size; ++i) {
             ((bnet::Vector<char>*)&self->inlineItems[i].unk48)->FreeBlock();

@@ -2,6 +2,7 @@
 // Makes an operation for the session and gives it to the queue. The caller gets a proxy, which can still cancel it.
 // The session is passed by value and released here.
 #include "bnet_shared_ptr.h"
+#include "bnet_service.h"
 #include "bs_bnet_operation.h"
 #include "global_names.h"  // global names
 
@@ -26,16 +27,6 @@ struct OperationProxy {
     } link;
 };
 static_assert(sizeof(OperationProxy) == 0x20, "OperationProxy layout");
-struct OperationTarget {
-    struct Vtbl {
-        void (*Add)(OperationTarget* self, bnet::OwnedPointer* operation);  // 00
-    };
-    const Vtbl* vtbl;
-};
-struct OperationQueue {
-    char unk00[0x18];                   // 00
-    OperationTarget target;             // 18
-};
 extern "C" char DAT_141afdfb0[];  // vtable of the proxy
 extern "C" Operation* bnet_UserProcessor_ctor_86490(void* memory, msvc::SharedPointer* session);  // 141386490: constructor
 extern "C" void bnet_DeleteTask_860c0(void* operation);  // 1413860c0: deletes it
@@ -52,14 +43,14 @@ static __forceinline void Construct(OperationProxy* self, LinkedPart* target) {
     }
 }
 
-extern "C" OperationProxy* sub_141386f00(OperationQueue* self, OperationProxy* result, msvc::SharedPointer* session) {
+extern "C" OperationProxy* sub_141386f00(bnet::CompositeJob* self, OperationProxy* result, msvc::SharedPointer* session) {
     void* memory = g_bnet_ModDetails_dtor_pItem(sizeof(Operation));
     msvc::SharedPointer share;
     bnet::CopyShared(&share, session);
     Operation* operation = bnet_UserProcessor_ctor_86490(memory, &share);
     Construct(result, operation ? &operation->linked : nullptr);
     bnet::OwnedPointer owner = {operation, bnet_DeleteTask_860c0};
-    self->target.vtbl->Add(&self->target, &owner);
+    self->collection.vtbl->Add(&self->collection, &owner);
     if (session->count)
         session->count->Release();
     return result;

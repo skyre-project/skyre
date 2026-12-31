@@ -1,20 +1,15 @@
 // name: std::_Uninitialized_move<0x5768>  // src: GUESS (confidence: high) (move-construct loop over 0x5768-byte records (a1..a2 -> a3), returns advanced dest)
 // sub_1413f8c80: move-construct loop over 0x5768-byte records (a1..a2 -> a3), returns advanced dest
+#include "bnet_mods.h"
 
-namespace {
-// Struct_1413f8c80_a1: a record only this function uses, as far as it is known; src: SHAPE (class not known)
-struct Struct_1413f8c80_a1 {
-    unsigned char _pad_0[0x5760];
-    unsigned char unk5760[0x8];  // 5760  src: SHAPE (embedded object: address only)
-};
-static_assert(sizeof(Struct_1413f8c80_a1) == 0x5768, "Struct_1413f8c80_a1 layout");
-}
+using bnet::Mods::ListContent;
+
 extern "C" void bnet_Mods_ContentInfo_ContentInfo_Move(void* dst, void* src);  // 1413fadc0
 
-extern "C" long long sub_1413f8c80(Struct_1413f8c80_a1* self /* src: GUESS (medium) */, long long* last /* src: GUESS (high) */, long long dest /* src: GUESS (high) */) {
+extern "C" long long sub_1413f8c80(ListContent* self /* src: GUESS (medium) */, long long* last /* src: GUESS (high) */, long long dest /* src: GUESS (high) */) {
     long long d = dest;
     if ((long long*)self != last) {
-        char* s = (char*)&self->unk5760;
+        char* s = (char*)&self->download.endOfBlock;
         long long off = dest - (long long)self;
         do {
             bnet_Mods_ContentInfo_ContentInfo_Move((void*)d, s - 0x5760);

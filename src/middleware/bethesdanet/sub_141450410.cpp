@@ -10,5 +10,5 @@ struct Item {
 static_assert(sizeof(Item) == 0x60, "Item size");
 
 extern "C" void sub_141450410(Item* first, Item* last) {
-    bnet::DestroyItems(first, last, [](Item* item) { item->data.FreeBlock(); });
+    bnet::DestroyItems(first, last, [](Item* item) noexcept { item->data.FreeBlock(); });
 }

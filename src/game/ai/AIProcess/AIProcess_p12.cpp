@@ -2574,7 +2574,7 @@ void AIProcess::Revert(Struct_1406fc830* loadData /* src: GUESS (medium) */) {
             this->high->cachedPathingLocationNavmesh = 0;
         }
 
-        *(uint64_t*)&this->high->sandboxLocation = 0;
+        this->high->sandboxLocation = nullptr;
         *(uint8_t*)&this->middleHigh->stopIdleFailed = 0;
         this->high->dialogueTopic = 0;
         *(uint8_t*)&this->high->forceGreeting = 0;

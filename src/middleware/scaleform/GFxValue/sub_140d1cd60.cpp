@@ -42,7 +42,7 @@ extern "C" long long sub_140d1cd60(Struct_140d1cd60_a1* self /* src: GUESS (medi
     Struct_140d1b680* unk00 = (Struct_140d1b680*)*(long long*)object->unk00;
     ++unk00->unk10;
     Struct_140d1b680* oldName = (Struct_140d1b680*)self->name;
-    if ((oldName->unk10)-- == 1)
+    if (--oldName->unk10 == 0)
         GASStringNode_ReleaseNode((Obj*)oldName);
     self->name = (long long)unk00;
     Struct_140d1cd60_v7* unk08 = (Struct_140d1cd60_v7*)object->unk08;

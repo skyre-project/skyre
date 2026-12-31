@@ -1,51 +1,33 @@
-// name: hkLocalNamedMap::addPairs  // src: GUESS (confidence: medium) (copies each entry into the array and enters it with its index in the table at +0x20)
-// sub_140c01260: for each of a3 entries, build a handle from a2[i], grow/append into the array at a1, and insert into the table at a1+0x20
-#include "types/Struct_140c00dd0.h"
-#include <stddef.h>
-#include "global_names.h"  // global names
+// name: hkbSymbolLinker::addNames  // src: GUESS (confidence: medium) (copies each name into idToNameMap and enters it with its index in nameToIdMap; a constructor of the class calls it)
+#include "havok_object.h"
+#include "types/hkbSymbolLinker.h"
 
-namespace {
-// Struct_140c01260_self: the part of an object this function uses; src: SHAPE (a view, class not known)
-struct Struct_140c01260_self {
-    unsigned char _pad_0[0x20];
-    unsigned char nameMap[0x8];  // 20  src: SHAPE (embedded object: address only); name src: GUESS (medium)
-};
-static_assert(sizeof(Struct_140c01260_self) == 0x28, "Struct_140c01260_self layout");
+extern "C" void hkStringPtr_ctor_a76e0(clib::hkStringPtr* self, const char* text);  // 140aa76e0
+extern "C" void hkStringPtr_ctor_a7740(clib::hkStringPtr* self, const clib::hkStringPtr* other);  // 140aa7740
+extern "C" void hkStringPtr_dtor(clib::hkStringPtr* self);  // 140aa77d0
+extern "C" void hkCachedHashMap_insert_b5b10(clib::hkMapOf* map, const char* key, long long value);  // 140ab5b10
+
+static __forceinline const char* Text(const clib::hkStringPtr& string) {
+    constexpr long long kOwned = 1;  // a flag in the lowest bit of the address
+    return (const char*)((long long)string._data & ~kOwned);
 }
 
-struct ArrData;
-struct Tab140ab5b10;
+static __forceinline void AddCopy(clib::hkArrayOf<clib::hkStringPtr>& array, const clib::hkStringPtr& string) {
+    if (array.size == (array.capacityAndFlags & havok::kArrayCapacityMask))
+        hkArrayUtil_reserveMore(havok::ContainerHeap(), &array, sizeof(clib::hkStringPtr));
+    clib::hkStringPtr* place = array.items + array.size;
+    if (place)
+        hkStringPtr_ctor_a7740(place, &string);
+    ++array.size;
+}
 
-extern "C" char DAT_1420bce08[];
-
-extern "C" void hkStringPtr_ctor_a76e0(void* out, unsigned long long src);  // 140aa76e0
-extern "C" void hkArrayUtil_reserveMore(void*** alloc, ArrData* d, int elemSize);  // 140aa3780
-extern "C" void* hkStringPtr_ctor_a7740(unsigned long long* out, unsigned long long* src);  // 140aa7740
-extern "C" void hkStringPtr_dtor(void* p);  // 140aa77d0
-extern "C" void hkCachedHashMap_insert_b5b10(Tab140ab5b10* t, const char* key, void* val);
-
-extern "C" long long sub_140c01260(Struct_140c00dd0* namedMap /* src: GUESS (medium) */, unsigned long long* a2, int nameCount /* src: GUESS (medium) */, long long a4) {
-    Struct_140c00dd0* self = (Struct_140c00dd0*)namedMap;
-    long long result = 0;
-    if (nameCount > 0) {
-        long long i = 0;
-        long long n = nameCount;
-        do {
-            long long idx = self->nameCount;
-            unsigned long long tmp;
-            hkStringPtr_ctor_a76e0(&tmp, a2[i] & 0xFFFFFFFFFFFFFFFEULL);
-            if (self->nameCount == ((int)self->nameCapacity & 0x3FFFFFFF))
-                hkArrayUtil_reserveMore((void***)hkContainerHeapAllocator_s_alloc, (ArrData*)self, 8);
-            unsigned long long* p = (unsigned long long*)(self->names) + self->nameCount;
-            if (p)
-                hkStringPtr_ctor_a7740(p, &tmp);
-            ++self->nameCount;
-            hkStringPtr_dtor(&tmp);
-            hkCachedHashMap_insert_b5b10((Tab140ab5b10*)((Struct_140c01260_self*)self)->nameMap,
-                                         (const char*)(((unsigned long long*)(self->names))[idx] & 0xFFFFFFFFFFFFFFFEULL),
-                                         (void*)idx);
-            ++i;
-        } while (i < n);
+extern "C" void sub_140c01260(hkbSymbolLinker* self /* src: GUESS (high) */, const clib::hkStringPtr* names /* src: GUESS (medium) */, int numNames /* src: GUESS (medium) */) {
+    for (int i = 0; i < numNames; ++i) {
+        const int id = self->idToNameMap.size;
+        clib::hkStringPtr name;
+        hkStringPtr_ctor_a76e0(&name, Text(names[i]));
+        AddCopy(self->idToNameMap, name);
+        hkStringPtr_dtor(&name);
+        hkCachedHashMap_insert_b5b10(&self->nameToIdMap, Text(self->idToNameMap.items[id]), id);
     }
-    return result;
 }

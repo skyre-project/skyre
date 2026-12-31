@@ -101,7 +101,7 @@ extern "C" long long sub_140dd5f30(Struct_140dd5f30_a1* controlArgs /* src: GUES
                 }
                 return GRefCountNTSImpl_Release(candidateRef);
             } else {
-                if ((childRecord->refCount)-- == 1)
+                if (--childRecord->refCount == 0)
                     result = ((long long (*)(void*, void*))GMemory_pGlobalHeap->vtbl->Free)(GMemory_pGlobalHeap, childRecord);
                 *slotRef = 0;
             }

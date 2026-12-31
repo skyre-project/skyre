@@ -13,7 +13,7 @@ struct MemberGuard {
 };
 }
 
-extern "C" void sub_1413b7bb0(Struct_141328320* self) {
+extern "C" void sub_1413b7bb0(Struct_141328320* self) noexcept {
     self->unk00 = bnet_Account_CheckDisplayNameRequest_Base_vftable;
     void (*cb)(void*) = *(void (**)(void*))(&self->callbackDeleter);
     if (cb) {

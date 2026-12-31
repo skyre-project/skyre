@@ -10,9 +10,9 @@ struct Struct_1413092b0_p {
 };
 static_assert(sizeof(Struct_1413092b0_p) == 0xB0, "Struct_1413092b0_p layout");
 }
-extern "C" void bnet_SharedMutex_lock();  // 1413821f0
-extern "C" void bnet_SharedMutex_unlock();  // 141382250
-extern "C" unsigned long long crt_Xtime_get_ticks();  // 1415a6ede
+extern "C" void bnet_SharedMutex_lock() throw(...);  // 1413821f0
+extern "C" void bnet_SharedMutex_unlock() throw(...);  // 141382250
+extern "C" unsigned long long crt_Xtime_get_ticks() throw(...);  // 1415a6ede
 
 namespace {
 struct LockGuard {

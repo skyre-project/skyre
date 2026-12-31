@@ -36,7 +36,7 @@ extern "C" char sub_140d0f930(GASFnCall* fnCall) {
         *(uint8_t*)&object->payload = unk08;
         object->T = 2;
         Struct_140d0f930_v8* nameNode = (Struct_140d0f930_v8*)propertyName;
-        if ((nameNode->refCount)-- == 1)
+        if (--nameNode->refCount == 0)
             GASStringNode_ReleaseNode((Obj*)nameNode);
         return result;
     }

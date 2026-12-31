@@ -5,29 +5,25 @@
 #pragma once
 #include <stddef.h>
 #include <stdint.h>
-#include "types/_nested.h"
-#include "types/_hk.h"
 
 struct GFxCharacterHandle;
+namespace gfx {
+struct WeakPtrProxy;
+}
 
 struct GFxMovieRoot__FocusGroupDescr {
-    uint8_t TabableArrayStatus;               // 00
+    uint8_t TabableArrayStatus;      // 00
     unsigned char _pad_1[0x7];
-    unsigned char TabableArray[0x20];                  // 08
-    unsigned char LastFocused[0x8];                   // 28
-    GFxCharacterHandle* ModalClip;            // 30
-    int16_t LastFocusKeyCode;                 // 38
+    unsigned char TabableArray[0x20];  // 08
+    gfx::WeakPtrProxy* LastFocused;  // 28  // src: SCALEFORM_SDK (GWeakPtr<GFxASCharacter>)
+    GFxCharacterHandle* ModalClip;   // 30
+    int16_t LastFocusKeyCode;        // 38
     unsigned char _pad_3A[0x2];
-    unsigned char LastFocusedRect[0x10];               // 3C
-    bool FocusRectShown;                      // 4C
+    float LastFocusedRect[4];        // 3C  (GRectF)
+    bool FocusRectShown;             // 4C
     unsigned char _pad_4D[0x3];
 };
-
-static_assert(sizeof(GFxMovieRoot__FocusGroupDescr) == 0x50, "GFxMovieRoot__FocusGroupDescr layout");
-static_assert(offsetof(GFxMovieRoot__FocusGroupDescr, TabableArrayStatus) == 0x00, "GFxMovieRoot__FocusGroupDescr layout");
-static_assert(offsetof(GFxMovieRoot__FocusGroupDescr, TabableArray) == 0x08, "GFxMovieRoot__FocusGroupDescr layout");
-static_assert(offsetof(GFxMovieRoot__FocusGroupDescr, LastFocused) == 0x28, "GFxMovieRoot__FocusGroupDescr layout");
-static_assert(offsetof(GFxMovieRoot__FocusGroupDescr, ModalClip) == 0x30, "GFxMovieRoot__FocusGroupDescr layout");
-static_assert(offsetof(GFxMovieRoot__FocusGroupDescr, LastFocusKeyCode) == 0x38, "GFxMovieRoot__FocusGroupDescr layout");
-static_assert(offsetof(GFxMovieRoot__FocusGroupDescr, LastFocusedRect) == 0x3C, "GFxMovieRoot__FocusGroupDescr layout");
-static_assert(offsetof(GFxMovieRoot__FocusGroupDescr, FocusRectShown) == 0x4C, "GFxMovieRoot__FocusGroupDescr layout");
+static_assert(sizeof(GFxMovieRoot__FocusGroupDescr) == 0x50 && offsetof(GFxMovieRoot__FocusGroupDescr, LastFocused) == 0x28 &&
+                  offsetof(GFxMovieRoot__FocusGroupDescr, LastFocusKeyCode) == 0x38 && offsetof(GFxMovieRoot__FocusGroupDescr, LastFocusedRect) == 0x3C &&
+                  offsetof(GFxMovieRoot__FocusGroupDescr, FocusRectShown) == 0x4C,
+              "GFxMovieRoot::FocusGroupDescr layout");

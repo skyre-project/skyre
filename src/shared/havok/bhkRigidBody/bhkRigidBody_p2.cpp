@@ -1,12 +1,13 @@
 // bhkRigidBody: the methods of the class, one per function of the original (docs/code-layout.md).
 // Layout: types/bhkRigidBody.h
 // Part 2: methods whose helper headers / declarations cannot share a translation unit with bhkRigidBody.cpp.
+#include "types/hkpWorldObject.h"
+#include "types/bhkRigidBodyCinfo.h"
 #include "types/hkpEntity.h"
 #include "types/ahkpWorld.h"
 #include "types/MemoryManager.h"
 #include "types/hkContainerHeapAllocator__Allocator.h"
 #include "types/NiCloningProcess.h"
-#include "types/HavokCachedTransform.h"
 #include "types/hkMemoryAllocator.h"
 #include "types/hkpShape.h"
 #include "types/hkpMotion.h"
@@ -29,30 +30,6 @@
 #include "global_names.h"  // global names
 
 namespace {
-// Struct_141056e80_StateObj_p: the fields this code uses; src: SHAPE (12 accesses, class not known)
-struct Struct_141056e80_StateObj_p {
-    unsigned int unk00;  // 00
-    unsigned char _pad_4[0x4];
-    unsigned long long unk08;           // 08
-    unsigned char unk10;                // 10
-    unsigned char _pad_11[0x7];
-    unsigned long long unk18;           // 18
-    unsigned int unk20;                 // 20
-    unsigned int unk24;                 // 24
-    unsigned char unk28;                // 28
-    unsigned char _pad_29[0x1];
-    unsigned short unk2A;  // 2A
-    unsigned char _pad_2C[0x4];
-    unsigned char unk30[0xC0];          // 30
-    unsigned int unkF0;                 // F0
-    unsigned int unkF4;                 // F4
-    unsigned char _pad_F8[0x7];
-    unsigned char unkFF;  // FF
-};
-static_assert(sizeof(Struct_141056e80_StateObj_p) == 0x100, "Struct_141056e80_StateObj_p layout");
-}
-
-namespace {
 // Struct_141056e80_cloneRef: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_141056e80_cloneRef {
     unsigned char _pad_0[0x20];
@@ -68,15 +45,6 @@ struct Struct_141056e80_refObj {
     unsigned char collidable[0x8];  // 20  src: SHAPE (embedded object: address only); name src: GUESS (medium)
 };
 static_assert(sizeof(Struct_141056e80_refObj) == 0x28, "Struct_141056e80_refObj layout");
-}
-
-namespace {
-// Struct_141057090_refObjThird: a record only this function uses, as far as it is known; src: SHAPE (class not known)
-struct Struct_141057090_refObjThird {
-    unsigned char _pad_0[0x20];
-    unsigned char collidable[0x8];  // 20  src: SHAPE (embedded object: address only); name src: GUESS (medium)
-};
-static_assert(sizeof(Struct_141057090_refObjThird) == 0x28, "Struct_141057090_refObjThird layout");
 }
 
 namespace {
@@ -134,59 +102,12 @@ static_assert(sizeof(Struct_141056e80_referencedObject) == 0x2B8, "Struct_141056
 }
 
 namespace {
-// Struct_141057090_state: the part of an object this function uses; src: SHAPE (a view, class not known)
-struct Struct_141057090_state {
-    unsigned char _pad_0[0x30];
-    unsigned char rigidBodyCinfo[0x60];          // 30  src: SHAPE (embedded object: address only); name src: GUESS (medium)
-    unsigned char inertiaTensor[0x30];          // 90  src: SHAPE (embedded object: address only); name src: GUESS (medium)
-    unsigned char unkC0[0x8];           // C0  src: SHAPE (embedded object: address only)
-};
-static_assert(sizeof(Struct_141057090_state) == 0xC8, "Struct_141057090_state layout");
-}
-
-namespace {
-// Struct_1410572a0_stateRecord: the part of an object this function uses; src: SHAPE (a view, class not known)
-struct Struct_1410572a0_stateRecord {
-    unsigned char _pad_0[0x8];
-    long long unk08;  // 08
-    unsigned char _pad_10[0x20];
-    unsigned int unk30;  // 30
-    unsigned char _pad_34[0x4];
-    long long unk38;  // 38
-    unsigned char _pad_40[0x90];
-    float mass;  // D0  src: GUESS (medium)
-    unsigned char _pad_D4[0x18];
-    float unkEC;                        // EC
-    float unkF0;                        // F0
-    unsigned char _pad_F4[0x4];
-    float unkF8;                        // F8
-    char motionType;                         // FC  src: GUESS (medium)
-    unsigned char _pad_FD[0x2];
-    char qualityType;  // FF  src: GUESS (low)
-    unsigned char _pad_100[0x2];
-    char unk102;  // 102
-    unsigned char _pad_103[0x5];
-};
-static_assert(sizeof(Struct_1410572a0_stateRecord) == 0x108, "Struct_1410572a0_stateRecord layout");
-}
-
-namespace {
 // Struct_1410572a0_target: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_1410572a0_target {
     unsigned char _pad_0[0x21A];
     unsigned char deactivationClass;  // 21A  src: GUESS (low)
 };
 static_assert(sizeof(Struct_1410572a0_target) == 0x21B, "Struct_1410572a0_target layout");
-}
-
-namespace {
-// Struct_141058180_obj: the part of an object this function uses; src: SHAPE (a view, class not known)
-struct Struct_141058180_obj {
-    unsigned char _pad_0[0x20];
-    int count;                          // 20  src: GUESS (medium)
-    int capacityAndFlags;                          // 24  src: GUESS (medium)
-};
-static_assert(sizeof(Struct_141058180_obj) == 0x28, "Struct_141058180_obj layout");
 }
 
 namespace {
@@ -217,17 +138,6 @@ struct Struct_141056e80_refExtra {
     unsigned int refFlags;  // 2C  src: GUESS (low)
 };
 static_assert(sizeof(Struct_141056e80_refExtra) == 0x30, "Struct_141056e80_refExtra layout");
-}
-
-namespace {
-// Struct_141057090_collision: a record only this function uses, as far as it is known; src: SHAPE (class not known)
-struct Struct_141057090_collision {
-    unsigned char _pad_0[0xA0];
-    unsigned char unkA0[0x24];          // A0  src: SHAPE (embedded object: address only)
-    short unkC4;                        // C4
-    short unkC6;                        // C6
-};
-static_assert(sizeof(Struct_141057090_collision) == 0xC8, "Struct_141057090_collision layout");
 }
 
 namespace {
@@ -283,9 +193,9 @@ __forceinline bool bit(unsigned v, int n) { return ((unsigned char)(v >> n) & 1)
 struct MemoryManager;
 using u64 = uint64_t;
 extern "C" ScrapHeap* MemoryManager_GetThreadScrapHeap_dd7e0(MemoryManager* self, const char* name);  // 140cdd7e0
-extern "C" char* hkpRigidBodyCinfo_ctor(char* self);  // 140b69bd0
-extern "C" void bhkWorldObject_GetCollisionFilterInfo(bhkRefObject* self, char* out);  // 1410484b0
-extern "C" int hkpRigidBody_getCinfo(char* body, char* snapshot);  // 140b4cbd0
+extern "C" hkpRigidBodyCinfo* hkpRigidBodyCinfo_ctor(hkpRigidBodyCinfo* self);  // 140b69bd0
+extern "C" void bhkWorldObject_GetCollisionFilterInfo(bhkRefObject* self, hkWorldObjectCinfo* out);  // 1410484b0
+extern "C" void hkpRigidBody_getCinfo(const hkReferencedObject* body, hkpRigidBodyCinfo* cinfo);  // 140b4cbd0
 extern "C" hkpMotion* hkpRigidBody_getStoredDynamicMotion(void* self);  // 140b4d460
 extern "C" float bhkRigidBody_GetInverseMass(char* self);  // 140b4f4b0
 extern "C" float bhkRigidBody_GethkMaxLinearVelocity(bhkRefObject* self);  // 14105ca70
@@ -301,9 +211,7 @@ struct TagScope_141057090 {
     }
 };
 
-struct StateObj {
-    char pad[0x110];
-
+struct StateObj : bhkRigidBodyCinfo {
     static void* operator new(size_t sz) {
         if ((*(volatile int*)&MemoryManager_Instance_uiinitFence) != 2)
             MemoryManager_Instance_cbuffer.OneTimeInit(&(*(volatile int*)&MemoryManager_Instance_uiinitFence));
@@ -313,19 +221,18 @@ struct StateObj {
     static void operator delete(void*, size_t) noexcept {}
 
     __forceinline StateObj() {
-        Struct_141056e80_StateObj_p* p = (Struct_141056e80_StateObj_p*)this;
-        p->unk18 = 0;
-        p->unk20 = 0;
-        p->unk24 = 0x80000000u;
-        p->unk00 = 0;
-        p->unk08 = 0;
-        p->unk10 = 1;
-        p->unk28 = 1;
-        p->unk2A = 0xFFFFu;
-        hkpRigidBodyCinfo_ctor((char*)p->unk30);
-        p->unkF0 = 0x42C80000u;
-        p->unkF4 = 0x41FB53C4u;
-        p->unkFF = 0xFFu;
+        this->properties.data = nullptr;
+        this->properties.size = 0;
+        this->properties.capacityAndFlags = 0x80000000;
+        this->collisionFilterInfo = 0;
+        this->shape = nullptr;
+        this->broadPhaseType = 1;
+        this->collisionResponse = 1;
+        this->contactPointCallbackDelay = 0xFFFF;
+        hkpRigidBodyCinfo_ctor(&this->hk);
+        this->hk.maxLinearVelocity = 100.0f;
+        this->hk.maxAngularVelocity = 31.415901f;
+        this->hk.qualityType = -1;
     }
 };
 }
@@ -473,32 +380,32 @@ long long bhkRigidBody::CreateCinfo(bool* wasNull /* src: GUESS (high) */) {
     bhkSerializable* existing = this->serializable;
     *wasNull = (existing == nullptr);
     if (!existing) {
-        HavokCachedTransform* state = (HavokCachedTransform*)(new StateObj());  // src: GUESS (medium)
+        bhkRigidBodyCinfo* state = new StateObj();  // src: GUESS (medium)
         this->serializable = (bhkSerializable*)state;
         if (this->referencedObject) {
-            bhkWorldObject_GetCollisionFilterInfo(this, (char*)state);
+            bhkWorldObject_GetCollisionFilterInfo(this, state);
             hkReferencedObject* refObj = this->referencedObject;  // src: GUESS (medium)
             if (refObj) {
-                hkpRigidBody_getCinfo((char*)refObj, (char*)((Struct_141057090_state*)state)->rigidBodyCinfo);
+                hkpRigidBody_getCinfo(refObj, &state->hk);
                 hkReferencedObject* refObjAgain = this->referencedObject;  // src: GUESS (medium)
                 if (refObjAgain) {
-                    Struct_141057090_collision* collision = (Struct_141057090_collision*)hkpRigidBody_getStoredDynamicMotion(refObjAgain);  // src: GUESS (low)
+                    hkpMotion* collision = hkpRigidBody_getStoredDynamicMotion(refObjAgain);  // src: GUESS (low)
                     if (collision) {
-                        state->pos.x = bhkRigidBody_GetInverseMass((char*)collision);
-                        *(__m128*)((Struct_141057090_state*)state)->unkC0 = *(__m128*)&collision->unkA0;
-                        int32_t packedA = (int32_t)((int16_t)collision->unkC4) << 16;  // src: GUESS (low)
-                        *(int32_t*)&state->pos.y = packedA;
-                        int32_t packedB = (int32_t)((int16_t)collision->unkC6) << 16;  // src: GUESS (low)
-                        *(int32_t*)&state->pos.z = packedB;
-                        ((hkpMotion*)collision)->getInertiaLocal(((Struct_141057090_state*)state)->inertiaTensor);
-                        *(__m128*)((Struct_141057090_state*)state)->unkC0 = *(__m128*)&collision->unkA0;
+                        state->hk.mass = bhkRigidBody_GetInverseMass((char*)collision);
+                        *(__m128*)&state->hk.centerOfMass = *(__m128*)&collision->motionState.sweptTransform.centerOfMassLocal;
+                        int32_t packedA = (int32_t)*(int16_t*)&collision->motionState.linearDamping << 16;  // src: GUESS (low)
+                        *(int32_t*)&state->hk.linearDamping = packedA;
+                        int32_t packedB = (int32_t)*(int16_t*)&collision->motionState.angularDamping << 16;  // src: GUESS (low)
+                        *(int32_t*)&state->hk.angularDamping = packedB;
+                        collision->getInertiaLocal((unsigned char*)&state->hk.inertiaTensor);
+                        *(__m128*)&state->hk.centerOfMass = *(__m128*)&collision->motionState.sweptTransform.centerOfMassLocal;
                     }
                 }
-                Struct_141057090_refObjThird* refObjThird = (Struct_141057090_refObjThird*)this->referencedObject;  // src: GUESS (medium)
+                hkpWorldObject* refObjThird = (hkpWorldObject*)this->referencedObject;  // src: GUESS (medium)
                 char* refBase = refObjThird ? (char*)&refObjThird->collidable : nullptr;  // src: GUESS (low)
                 if (refBase) {
-                    state->scaleX = bhkRigidBody_GethkMaxLinearVelocity(this);
-                    state->scaleY = bhkRigidBody_GetMaxAngularVelocity(this);
+                    state->hk.maxLinearVelocity = bhkRigidBody_GethkMaxLinearVelocity(this);
+                    state->hk.maxAngularVelocity = bhkRigidBody_GetMaxAngularVelocity(this);
                 }
             }
         }
@@ -515,39 +422,40 @@ long long bhkRigidBody::Init(char* stateRecord /* src: GUESS (medium) */) {
     SKD_FN(1410572a0);
     TagScope_1410572a0 tag;
     int savedMode = 8;  // src: GUESS (medium) (initial 8 = no mode override)
-    float tuning = ((Struct_1410572a0_stateRecord*)stateRecord)->unkF8;  // src: GUESS (low)
+    bhkRigidBodyCinfo* cinfo = (bhkRigidBodyCinfo*)stateRecord;
+    float tuning = cinfo->hk.allowedPenetrationDepth;  // src: GUESS (low)
     if (tuning <= kFloat_1p192093em7 || tuning > kFloat_0p2_copy3)
-        *(unsigned*)&((Struct_1410572a0_stateRecord*)stateRecord)->unkF8 = 0x3e19999a;
-    if (kFloat_100 < ((Struct_1410572a0_stateRecord*)stateRecord)->unkF0)
-        *(unsigned*)&((Struct_1410572a0_stateRecord*)stateRecord)->unkF0 = 0x42c80000;
-    if (!(kFloat_1p99 > ((Struct_1410572a0_stateRecord*)stateRecord)->unkEC))
-        *(unsigned*)&((Struct_1410572a0_stateRecord*)stateRecord)->unkEC = 0x3ffd70a4;
+        cinfo->hk.allowedPenetrationDepth = 0.15f;
+    if (kFloat_100 < cinfo->hk.maxLinearVelocity)
+        cinfo->hk.maxLinearVelocity = 100.0f;
+    if (!(kFloat_1p99 > cinfo->hk.restitution))
+        cinfo->hk.restitution = 1.98f;
     float tolerance = 0.0f;  // src: GUESS (low)
-    if (((Struct_1410572a0_stateRecord*)stateRecord)->mass == 0.0f) {
-        if (((Struct_1410572a0_stateRecord*)stateRecord)->motionType == 5)
-            ((Struct_1410572a0_stateRecord*)stateRecord)->qualityType = 0;
-    } else if ((unsigned char)(((Struct_1410572a0_stateRecord*)stateRecord)->motionType - 4) > 1u) {
-        if (((Struct_1410572a0_stateRecord*)stateRecord)->qualityType == (char)0xff)
-            ((Struct_1410572a0_stateRecord*)stateRecord)->qualityType = 4;
+    if (cinfo->hk.mass == 0.0f) {
+        if (cinfo->hk.motionType == 5)
+            cinfo->hk.qualityType = 0;
+    } else if ((unsigned char)(cinfo->hk.motionType - 4) > 1u) {
+        if (cinfo->hk.qualityType == (char)0xff)
+            cinfo->hk.qualityType = 4;
     } else {
-        savedMode = ((Struct_1410572a0_stateRecord*)stateRecord)->motionType;
-        ((Struct_1410572a0_stateRecord*)stateRecord)->motionType = 1;
-        ((Struct_1410572a0_stateRecord*)stateRecord)->qualityType = 4;
+        savedMode = cinfo->hk.motionType;
+        cinfo->hk.motionType = 1;
+        cinfo->hk.qualityType = 4;
     }
-    ((Struct_1410572a0_stateRecord*)stateRecord)->unk102 = 3;
-    ((Struct_1410572a0_stateRecord*)stateRecord)->unk30 = *(unsigned*)stateRecord;
-    ((Struct_1410572a0_stateRecord*)stateRecord)->unk38 = ((Struct_1410572a0_stateRecord*)stateRecord)->unk08;
+    cinfo->hk.numShapeKeysInContactPointProperties = 3;
+    cinfo->hk.collisionFilterInfo = cinfo->collisionFilterInfo;
+    cinfo->hk.shape = cinfo->shape;
     hkMemoryAllocator* stateAlloc = *(hkMemoryAllocator**)((char*)TlsGetValue(hkMemoryRouter_s_memoryRouter) + 0x58);  // src: GUESS (low)
     hkReferencedObject* stateMem = (hkReferencedObject*)stateAlloc->blockAlloc(0x2d0);  // src: GUESS (medium)
     stateMem->memSizeAndFlags = 0x2d0;
-    hkReferencedObject* stateObj = (hkReferencedObject*)hkpRigidBody_ctor(stateMem, (char*)&((Struct_1410572a0_stateRecord*)stateRecord)->unk30);  // src: GUESS (medium)
+    hkReferencedObject* stateObj = (hkReferencedObject*)hkpRigidBody_ctor(stateMem, (char*)&cinfo->hk);  // src: GUESS (medium)
     if (savedMode != 8) {
-        ((Struct_1410572a0_stateRecord*)stateRecord)->motionType = savedMode;
+        cinfo->hk.motionType = savedMode;
         hkpRigidBody_setMotionType(stateObj, savedMode, 1, 0);
     }
     this->SetReferencedObject(stateObj);
     hkReferencedObject_RemoveReference(stateObj);
-    char ctrlMode = ((Struct_1410572a0_stateRecord*)stateRecord)->motionType;  // src: GUESS (medium)
+    char ctrlMode = cinfo->hk.motionType;  // src: GUESS (medium)
     if ((unsigned char)(ctrlMode - 1) <= 2u || ctrlMode == 6) {
         HavokCollidableRecord* ctrl = this->GetCollidable();  // src: GUESS (low)
         if (ctrl) {
@@ -587,10 +495,10 @@ long long bhkRigidBody::Init(char* stateRecord /* src: GUESS (medium) */) {
             }
             if (limited) {
                 ctrl->unk2A = 2;
-                ((Struct_1410572a0_stateRecord*)stateRecord)->qualityType = 2;
-            } else if (((Struct_1410572a0_stateRecord*)stateRecord)->qualityType == 2) {
+                cinfo->hk.qualityType = 2;
+            } else if (cinfo->hk.qualityType == 2) {
                 ctrl->unk2A = 4;
-                ((Struct_1410572a0_stateRecord*)stateRecord)->qualityType = 4;
+                cinfo->hk.qualityType = 4;
             }
             if (maxSpan * kFloat_0p5_copy3 < ctrl->unk68)
                 ctrl->unk68 = maxSpan * kFloat_0p3333333;
@@ -607,17 +515,17 @@ void bhkRigidBody::KillCinfo(char releaseBuffer /* src: GUESS (medium) */) {
     int* tlsTag = (int*)(((char**)__readgsqword(0x58))[threadSlot] + 0x768);  // src: GUESS (low)
     TagScope_141058180 tagScope(tlsTag);  // src: GUESS (medium)  // restores the TLS tag on scope exit
     if (releaseBuffer) {
-        bhkSerializable* obj = this->serializable;  // src: GUESS (low)
+        bhkRigidBodyCinfo* obj = (bhkRigidBodyCinfo*)this->serializable;  // src: GUESS (low)
         if (obj) {
-            ((Struct_141058180_obj*)obj)->count = 0;
-            int packedSize = ((Struct_141058180_obj*)obj)->capacityAndFlags;  // src: GUESS (low)
+            obj->properties.size = 0;
+            int packedSize = obj->properties.capacityAndFlags;  // src: GUESS (low)
             if (packedSize >= 0) {
                 // low 30 bits hold the element count; scale to bytes and free via allocator vtable
                 ((void (*)(void*, void*, unsigned))(*(hkContainerHeapAllocator__Allocator_vtbl**)hkContainerHeapAllocator_s_alloc)->bufFree)(
-                    hkContainerHeapAllocator_s_alloc, obj->serializable, (packedSize & 0x3fffffff) * 8);
+                    hkContainerHeapAllocator_s_alloc, obj->properties.data, (packedSize & 0x3fffffff) * 8);
             }
-            obj->serializable = nullptr;
-            ((Struct_141058180_obj*)obj)->capacityAndFlags = 0x80000000u;  // mark buffer as released
+            obj->properties.data = nullptr;
+            obj->properties.capacityAndFlags = 0x80000000u;  // mark buffer as released
             if ((*(volatile int*)&MemoryManager_Instance_uiinitFence) != 2)
                 MemoryManager_Instance_cbuffer.OneTimeInit(&(*(volatile int*)&MemoryManager_Instance_uiinitFence));
             ScrapHeap* heap = MemoryManager_GetThreadScrapHeap_dd7e0(&MemoryManager_Instance_cbuffer, nullptr);  // src: GUESS (medium)

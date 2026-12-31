@@ -9,7 +9,7 @@ extern "C" unsigned int GFxStream_ReadUInt(char* self, int numBits);  // 140d79a
 
 namespace {
 
-struct GFxStream {
+struct Stream {  // GFxStream
     char pad00[0x29];
     uint8_t unusedBits;
     char pad2A[0x22];
@@ -19,7 +19,7 @@ struct GFxStream {
     uint8_t* buf;
 };
 
-__forceinline uint16_t ReadU16(GFxStream* s) {
+__forceinline uint16_t ReadU16(Stream* s) {
     int avail = s->end - s->pos;
     s->unusedBits = 0;
     if (avail < 2) {
@@ -32,7 +32,7 @@ __forceinline uint16_t ReadU16(GFxStream* s) {
     return val;
 }
 
-__forceinline uint8_t ReadU8(GFxStream* s) {
+__forceinline uint8_t ReadU8(Stream* s) {
     int avail = s->end - s->pos;
     s->unusedBits = 0;
     if (avail < 1) {
@@ -44,7 +44,7 @@ __forceinline uint8_t ReadU8(GFxStream* s) {
     return val;
 }
 
-__forceinline void Skip4(GFxStream* s) {
+__forceinline void Skip4(Stream* s) {
     int avail = s->end - s->pos;
     s->unusedBits = 0;
     if (avail < 4) {
@@ -53,7 +53,7 @@ __forceinline void Skip4(GFxStream* s) {
     s->pos += 4;
 }
 
-__forceinline void Skip2(GFxStream* s) {
+__forceinline void Skip2(Stream* s) {
     int avail = s->end - s->pos;
     s->unusedBits = 0;
     if (avail < 2) {
@@ -65,15 +65,9 @@ __forceinline void Skip2(GFxStream* s) {
 }  // namespace
 
 extern "C" void sub_140ddb830(GFxLoadProcess* loadProcess /* src: GUESS (medium) */) {
-    GFxStream* s = (GFxStream*)loadProcess->pAltStream;
-    if (!s) {
-        s = (GFxStream*)&loadProcess->ProcessInfo_Stream___vftable;
-    }
+    Stream* s = (Stream*)loadProcess->GetStream();
     for (int i = 0; i < 4; ++i) {
-        GFxStream* s2 = (GFxStream*)loadProcess->pAltStream;
-        if (!s2) {
-            s2 = (GFxStream*)&loadProcess->ProcessInfo_Stream___vftable;
-        }
+        Stream* s2 = (Stream*)loadProcess->GetStream();
         if (ReadU16(s2) != 0) {
             GFxStream_ReadUInt((char*)s, 2);
             GFxStream_ReadUInt((char*)s, 1);

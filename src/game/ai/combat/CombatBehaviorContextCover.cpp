@@ -3,7 +3,7 @@
 #include "types/CombatBehaviorContextCover.h"
 #include "types/CombatController.h"
 #include "types/NiRefObject.h"
-#include "types/Struct_140815060.h"
+#include "types/CombatCoverLocation.h"
 #include "types/TESObjectREFR.h"
 #include <intrin.h>
 #include <stdint.h>
@@ -117,10 +117,10 @@ unsigned int CombatBehaviorContextCover::CheckCoverLocation() {
         RefPairGuard secondSlotGuard(secondSlotPair);
         TESObjectREFR* ptr1 = (TESObjectREFR*)(secondSlotGuard.ptr);
 
-        Struct_140815060* target = (Struct_140815060*)*coverBase;
-        float dz = ptr1->data.location.z - target->unk74;
-        float dy = ptr1->data.location.y - target->unk70;
-        float dx = ptr1->data.location.x - target->locationX;
+        CombatCoverLocation* target = (CombatCoverLocation*)*coverBase;
+        float dz = ptr1->data.location.z - target->coverLocation.z;
+        float dy = ptr1->data.location.y - target->coverLocation.y;
+        float dx = ptr1->data.location.x - target->coverLocation.x;
         float distSq = (dx * dx + dy * dy) + dz * dz;
 
         float minDist = 0.0f;
@@ -129,7 +129,7 @@ unsigned int CombatBehaviorContextCover::CheckCoverLocation() {
 
         if ((minDist * minDist) > distSq ||
             (maxDist * maxDist) < distSq ||
-            (Actor_IsPointInViewCone((Actor*)ptr1, (char*)*coverBase + 0x6C, 1.5707964f) &&
+            (Actor_IsPointInViewCone((Actor*)ptr1, (char*)&((CombatCoverLocation*)*coverBase)->coverLocation, 1.5707964f) &&
              !CombatCoverUtilities_CheckCoverSafe(*coverBase, &ptr1->data.location))) {
             result = false;
         }

@@ -33,7 +33,7 @@ extern "C" char DAT_141b13240[];
 extern "C" char DAT_141ae8920[];  // vtables of its members' base classes
 extern "C" char DAT_141ae63e8[];
 
-extern "C" void sub_141421460(Operation* self) {
+extern "C" void sub_141421460(Operation* self) noexcept {
     self->vtbl = bnet_RetryRequestTask_vftable;
     self->secondVtbl = bnet_RetryRequestTask_vftable_for_IJobCollection;
     self->tracked.vtbl = bnet_RetryRequestTask_vftable_for_Observable;

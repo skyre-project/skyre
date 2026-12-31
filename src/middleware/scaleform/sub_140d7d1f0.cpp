@@ -1,7 +1,7 @@
 // name: GFxMovieDataDefFileKeyData::`scalar deleting destructor'  // src: SCALEFORM_SDK (between matched neighbours of the same object 0.814; declared void * GFxMovieDataDefFileKeyData::`scalar deleting destructor'(unsigned int))
 // sub_140d7d1f0: release child refs + refcount drop + dtor, conditional free/hook (a2 bit0/bit2)
+#include "gfx_delete.h"
 #include "types/GMemoryHeap.h"
-#include <windows.h>
 #include <intrin.h>
 #include <stdint.h>
 #include "global_names.h"  // global names
@@ -21,10 +21,9 @@ static_assert(sizeof(Struct_140d7d1f0_p) == 0x38, "Struct_140d7d1f0_p layout");
 
 extern "C" void RefCountImpl_Release(void* p);  // 140cf3250
 extern "C" void GRefCountImplCore_dtor_f3100(void** a);  // 140cf3100
-extern "C" void crt_global_delete();  // 141177a80
 extern "C" GMemoryHeap* DAT_143275ae0;
 
-extern "C" void** sub_140d7d1f0(void** self /* src: GUESS (medium) */, char flags /* src: GUESS (medium) */) {
+extern "C" void** sub_140d7d1f0(void** self /* src: GUESS (medium) */, unsigned flags /* src: GUESS (medium) */) {
     Struct_140d7d1f0_p* p = (Struct_140d7d1f0_p*)self;
     void* v = p->unk30;
     if (v)
@@ -39,12 +38,6 @@ extern "C" void** sub_140d7d1f0(void** self /* src: GUESS (medium) */, char flag
     if (_InterlockedExchangeAdd(rc, -1) == 1)
         GMemory_pGlobalHeap->vtbl->Free(GMemory_pGlobalHeap, (char*)rc - 8);
     GRefCountImplCore_dtor_f3100(self);
-    if (flags & 1) {
-        if (!(flags & 4)) {
-            GMemory_pGlobalHeap->vtbl->Free(GMemory_pGlobalHeap, self);
-            return self;
-        }
-        ((void (*)(void*, int))crt_global_delete)(self, 0x38);
-    }
+    gfx::FinishDelete(self, flags, 0x38);
     return self;
 }

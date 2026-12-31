@@ -36,7 +36,7 @@ extern "C" void sub_140e336e0(char* descs /* src: GUESS (medium) */, unsigned co
         if (flags & 0x4000) {
             if (flags & 0x2000) {
                 u64* obj = (u64*)*slots;  // src: GUESS (medium)
-                if ((*(u32*)obj)-- == 1) {
+                if (--*(u32*)obj == 0) {
                     u64 owner = ((Struct_140d4fb80*)obj)->fontManager;  // src: GUESS (low)
                     if (owner)
                         GFxFontManager_RemoveFontHandle((char*)owner, obj);

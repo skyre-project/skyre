@@ -19,8 +19,9 @@ extern "C" bool DAT_143351350;  // messages are reported
 extern "C" Engine* bnet_GetGlobalContext();  // 1412fc5f0
 extern "C" int bnet_FormatText_Thunk(char* to, size_t room, const char* format, char* arguments);  // 14128f170: vsnprintf
 extern "C" const char* GetLogLevelName(int level);  // 14128d700: the level's name
-extern "C" EventName* FixedString_FixedString_Format_8d8b0(EventName* self, const char* format, ...);  // 14128d8b0: Format
-extern "C" Metadata* FixedString_FixedString_Format_8d990(Metadata* self, const char* format, ...);  // 14128d990: Format
+static_assert(sizeof(EventName) == 0x60 && sizeof(Metadata) == 0x820, "text sizes");
+extern "C" EventName FixedString_FixedString_Format_8d8b0(const char* format, ...);  // 14128d8b0: Format
+extern "C" Metadata FixedString_FixedString_Format_8d990(const char* format, ...);  // 14128d990: Format
 extern "C" void bnet_SendLogEvent(int level, const char* eventName, const char* metadata);  // 14128cb80: sends the event
 
 extern "C" void sub_14128c7b0(int level, const char* channel, const char* format, char* arguments) {
@@ -31,9 +32,7 @@ extern "C" void sub_14128c7b0(int level, const char* channel, const char* format
         return;
     char message[2048];
     bnet_FormatText_Thunk(message, sizeof(message), format, arguments);
-    EventName eventName;
-    FixedString_FixedString_Format_8d8b0(&eventName, "%s_%s", channel, GetLogLevelName(level));
-    Metadata metadata;
-    FixedString_FixedString_Format_8d990(&metadata, "\"message\": \"%s\"", message);
+    EventName eventName = FixedString_FixedString_Format_8d8b0("%s_%s", channel, GetLogLevelName(level));
+    Metadata metadata = FixedString_FixedString_Format_8d990("\"message\": \"%s\"", message);
     bnet_SendLogEvent(level, eventName.Get(), metadata.Get());
 }

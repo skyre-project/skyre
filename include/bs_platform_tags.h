@@ -57,5 +57,5 @@ template <class MoveToHeap> __forceinline void AddPlatforms(ServerPlatforms* sel
 template <size_t kRoom> __forceinline void ClearText(bnet::FixedString<kRoom>* text) {
     text->length = 0;
     text->text[0] = 0;
-    text->last = text->first;
+    text->heap.last = text->heap.first;
 }

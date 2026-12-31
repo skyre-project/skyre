@@ -155,9 +155,9 @@ static __forceinline bool AreNineImages(Shape* self) {
 static __forceinline bool IsOneRectangle(const gfx::CompoundShape* shape, Box* box) {
     constexpr float kTolerance = 1600;
     float area = 0;
-    for (unsigned i = 0; i < (unsigned)shape->paths.size; ++i) {
+    for (unsigned i = 0; i < (unsigned)shape->Paths.size; ++i) {
         *box = Box();
-        GCompoundShape_ExpandPathBounds(&shape->paths[i], &box->minX, &box->minY, &box->maxX, &box->maxY);
+        GCompoundShape_ExpandPathBounds(&shape->Paths[i], &box->minX, &box->minY, &box->maxX, &box->maxY);
         area += box->Area();
     }
     GCompoundShape_PerceiveBounds(shape, &box->minX, &box->minY, &box->maxX, &box->maxY);
@@ -185,13 +185,13 @@ static __forceinline bool AddNineImagesAsOne(Shape* self, GFxMeshSet* meshSet, g
         }
     }
     Box box;
-    if ((unsigned)shape->paths.size != 9 || !IsOneRectangle(shape, &box))
+    if ((unsigned)shape->Paths.size != 9 || !IsOneRectangle(shape, &box))
         return false;
-    const gfx::ShapePath& first = shape->paths[0];
-    if ((first.leftStyle < 0) == (first.rightStyle < 0) || first.lineStyle >= 0)
+    const gfx::ShapePath& first = shape->Paths[0];
+    if ((first.LStyle < 0) == (first.RStyle < 0) || first.LineStyle >= 0)
         return false;
 
-    const int style = first.leftStyle < 0 ? first.rightStyle : first.leftStyle;
+    const int style = first.LStyle < 0 ? first.RStyle : first.LStyle;
     GCompoundShape_ctor(shape);
     GCompoundShape_BeginPath_628b0(shape, style, -1, -1);
     gfx::AddShapePoint(shape, box.minX, box.minY);
@@ -228,7 +228,7 @@ extern "C" void sub_140e235f0(Shape* self, GFxMeshSet* meshSet, float tolerance,
     gfx::CompoundShape* shape = &context->meshCacheManager->originalShape->shape;
     GCompoundShape_ctor(shape);
     GCompoundShape_SetCurveTolerance(shape, tolerance);
-    shape->isNonZeroFill = (self->flags & gfx::kNonZeroFill) != 0;
+    shape->NonZeroFill = (self->flags & gfx::kNonZeroFill) != 0;
     if (self->flags & gfx::kValidBounds)
         ComputeQuantizationScale(meshSet, self->bounds, unk);
     if (grid) {

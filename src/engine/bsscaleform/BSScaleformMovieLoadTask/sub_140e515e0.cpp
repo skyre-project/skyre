@@ -3,8 +3,8 @@
 // locals: src: GUESS (confidence: high) (named from their use)
 #include <math.h>
 #include "gfx_text.h"
-#include "types/Struct_140e52100.h"
-#include "types/Struct_140e77090.h"
+#include "types/GFxTextEditorKit.h"
+#include "types/GFxTextHighlighter.h"
 #pragma float_control(precise, on)  // Scaleform was compiled with the default float setting
 
 namespace {
@@ -16,7 +16,7 @@ struct Struct_140e515e0_FindCursor_composition {
 static_assert(sizeof(Struct_140e515e0_FindCursor_composition) == 0x78, "Struct_140e515e0_FindCursor_composition layout");
 }
 
-extern "C" bool GFxTextEditorKit_HasCompositionString(Struct_140e52100* self);
+extern "C" bool GFxTextEditorKit_HasCompositionString(GFxTextEditorKit* self);
 extern "C" bool sub_140e50e80(unsigned long long textCtx, unsigned long long targetPos, float* outRect, unsigned int* outLineIdx, unsigned int* outGlyphIdx, bool a6, unsigned int* outFlags);  // where a letter stands
 extern "C" void* GFxTextHighlighter_GetPosIterator(void* vtbl, void* self, void* a3, void* a4);  // 140e76fe0
 extern "C" unsigned int GFxTextLineBuffer_GetVScrollOffsetInTwips(const void* self);  // 140e332c0: how far the text is scrolled down
@@ -43,7 +43,7 @@ struct Document {  // GFxTextDocView; src: SCALEFORM_SDK (the class's name)
         const TextFormat* defaultFormat;  // 38
     }* text;                              // 10
     unsigned char _pad_18[0x10];
-    Struct_140e77090* highlights;  // 28
+    GFxTextHighlighter* highlights;  // 28
     unsigned char _pad_30[0x18];
     unsigned char lines[0x2C];          // 48
     gfx::Rect view;                     // 74  the part of the field where the text is
@@ -126,7 +126,7 @@ __forceinline int FindCursor(Editor* editor) {
     unsigned letter = 0;
     size_t position = editor->cursor;
     alignas(16) gfx::Rect place = {0.0f, 0.0f, 0.0f, 0.0f};
-    if (GFxTextEditorKit_HasCompositionString((Struct_140e52100*)editor)) position += ((Struct_140e515e0_FindCursor_composition*)editor->composition)->unk70;
+    if (GFxTextEditorKit_HasCompositionString((GFxTextEditorKit*)editor)) position += ((Struct_140e515e0_FindCursor_composition*)editor->composition)->unk70;
     if (sub_140e50e80((unsigned long long)editor, position, &place.left, (unsigned*)&line, &letter, false, nullptr)) {
         const Document* const document = editor->document;
         const TextFormat* const format = document->text->defaultFormat;
@@ -205,7 +205,7 @@ struct Struct_140e515e0_movie;
 
 }  // namespace
 
-extern "C" void sub_140e515e0(Struct_140e52100* textEditor /* src: GUESS (high) */, Struct_140e515e0_movie* context /* src: GUESS (medium) */,
+extern "C" void sub_140e515e0(GFxTextEditorKit* textEditor /* src: GUESS (high) */, Struct_140e515e0_movie* context /* src: GUESS (medium) */,
                               float* fieldMatrix /* src: GUESS (high) */, float* colorTransform /* src: GUESS (high) */) {
     Editor* const editor = (Editor*)textEditor;
     const Movie* const movie = (const Movie*)context;

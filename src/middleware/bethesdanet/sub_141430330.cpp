@@ -64,9 +64,9 @@ extern "C" bnet::OwnedPointer* sub_141430330(bnet::OwnedPointer* result /* src: 
 
     const void* authentications;  // src: GUESS (high)
     const void* twitch;  // src: GUESS (high)
-    bnet::JsonText id = {};  // src: GUESS (high)
-    bnet::JsonText username = {};  // src: GUESS (high)
-    bnet::JsonText email = {};  // src: GUESS (high)
+    bnet::JsonText id;  // src: GUESS (high)
+    bnet::JsonText username;  // src: GUESS (high)
+    bnet::JsonText email;  // src: GUESS (high)
     if (FindJsonMemberDefault(account, "authentications", &authentications) != bnet::kJsonFound || FindJsonMemberDefault(authentications, "twitch", &twitch) != bnet::kJsonFound ||
         bnet_JsonNode_ReadStringView(twitch, "service_account_id", &id) != bnet::kJsonFound || bnet_JsonNode_ReadStringView(twitch, "service_username", &username) != bnet::kJsonFound ||
         bnet_JsonNode_ReadStringView(twitch, "service_email", &email) != bnet::kJsonFound) {

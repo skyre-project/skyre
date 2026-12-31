@@ -35,7 +35,7 @@ static __forceinline void Release(SharedState* state) {
     }
 }
 
-extern "C" void sub_141290b50(Connection* self) {
+extern "C" void sub_141290b50(Connection* self) noexcept {
     if (!self->state)
         return;
     void* lock = self->state->lock;

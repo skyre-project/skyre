@@ -6,7 +6,7 @@
 extern "C" void* DAT_143356368;
 extern "C" void (*DAT_143356370)(void*);
 
-extern "C" void sub_141367470(void** ownedSlot /* src: GUESS (medium) */) {
+extern "C" void sub_141367470(void** ownedSlot /* src: GUESS (medium) */) noexcept {
     try {
         void* v = *ownedSlot;
         if (v) {

@@ -21,7 +21,7 @@ extern "C" long long sub_140e21fd0(GFxShapeBase* self, Struct_140e21fd0_a2* out 
     long long result;
     GCompoundShape_ctor((char*)out);
     GCompoundShape_SetCurveTolerance((char*)out, tolerance);
-    out->isNonZeroFill = (self->shapeFlags >> 3) & 1;
+    out->isNonZeroFill = (self->Flags >> 3) & 1;
     result = GFxSwfPathData_PathsIterator_ctor(buffer, self);
     while (buffer[52] != 1) {
         result = GFxSwfPathData_PathsIterator_AddForTessellation(buffer, (char*)out);

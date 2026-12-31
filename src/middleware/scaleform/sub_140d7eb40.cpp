@@ -3,13 +3,13 @@
 // sub_140d7eb40: build/initialise a 0x2bf0-sized object via vtable factory; returns it or null.
 #include "types/GMemoryHeap.h"
 #include "types/GFxMovieDefImpl__BindTaskData.h"
-#include "types/Struct_140d51380.h"
+#include "types/GFxMovieRoot__MemoryContextImpl.h"
 #include "types/GFxMovieRoot.h"
 #include "types/GFxMovieDefImpl.h"
 #include "types/GFxSprite.h"
 
-extern "C" GFxMovieRoot* sub_140d7eb40(GFxMovieDefImpl* self, Struct_140d51380* memContext, bool initFirstFrame);
-extern "C" GFxMovieRoot* GFxMovieRoot_ctor(void* a, Struct_140d51380* b);  // 140d3e830
+extern "C" GFxMovieRoot* sub_140d7eb40(GFxMovieDefImpl* self, GFxMovieRoot__MemoryContextImpl* memContext, bool initFirstFrame);
+extern "C" GFxMovieRoot* GFxMovieRoot_ctor(void* a, GFxMovieRoot__MemoryContextImpl* b);  // 140d3e830
 extern "C" GFxSprite* GFxSprite_ctor(void* a, void* b, void* c, GFxMovieRoot* d, void* e, unsigned* f, bool g);  // 140d5a340
 extern "C" void GFxSprite_SetLevel(void* a, int b);  // 140d65cc0
 extern "C" void GFxMovieRoot_SetLevelMovie(void* a, int b, void* c);  // 140d52090
@@ -17,8 +17,8 @@ extern "C" void sub_140d4fb10(GFxMovieRoot* a);
 extern "C" void GFxAmpViewStats_SetMovieDef(void* a, void* b);  // 140deb9d0
 extern "C" void GRefCountNTSImpl_Release(void* a);  // 140cf3270
 
-extern "C" GFxMovieRoot* sub_140d7eb40(GFxMovieDefImpl* self, Struct_140d51380* memContext /* src: GUESS (medium) */, bool initFirstFrame) {
-    void* obj = memContext->heap;
+extern "C" GFxMovieRoot* sub_140d7eb40(GFxMovieDefImpl* self, GFxMovieRoot__MemoryContextImpl* memContext /* src: GUESS (medium) */, bool initFirstFrame) {
+    void* obj = memContext->Heap;
     void* rootMemory = (*(void* (**)(void*, unsigned, int))(*(char**)obj + 0x50))(obj, 0x2bf0, 0);
     if (!rootMemory)
         return 0;

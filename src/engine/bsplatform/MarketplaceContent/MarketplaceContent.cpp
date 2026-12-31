@@ -11,7 +11,6 @@
 #include <new>
 #include "types/_nested.h"
 #include "types/MarketplaceContentEntry.h"
-#include "types/Struct_1415bdb80.h"
 #include "skd_ints.h"
 #include "global_names.h"  // global names
 
@@ -257,7 +256,6 @@ struct Key {
 static_assert(sizeof(Key) == 0x28, "retail size");
 __forceinline const char* Str_14058d370(const char* s /* src: GUESS (high) */) { return s ? s : str_Empty_19; }
 }
-extern "C" void operator_delete_sized(void* block, unsigned int size);  // 1415a743c
 struct MemoryManager;
 struct Opaque_140586410_a2;
 namespace {
@@ -602,17 +600,6 @@ __forceinline Entry::~Entry() noexcept {
 }
 }
 extern "C" __declspec(dllimport) __declspec(noreturn) void __cdecl _invalid_parameter_noinfo_noreturn(void);
-namespace {
-// Struct_1415bdb80_self: the part of an object this function uses; src: SHAPE (a view, class not known)
-struct Struct_1415bdb80_self {
-    unsigned char _pad_0[0x140];
-    unsigned char primaryPool[0x10];         // 140  src: SHAPE (embedded object: address only); name src: GUESS (low)
-    unsigned char primaryEntries[0x8];          // 150  src: SHAPE (embedded object: address only); name src: GUESS (low)
-    unsigned char secondaryPool[0x10];         // 158  src: SHAPE (embedded object: address only); name src: GUESS (low)
-    unsigned char secondaryEntries[0x8];          // 168  src: SHAPE (embedded object: address only); name src: GUESS (low)
-};
-static_assert(sizeof(Struct_1415bdb80_self) == 0x170, "Struct_1415bdb80_self layout");
-}
 // Opaque_1415bdb80_pooled: an object the code only passes on; src: SHAPE (class not known)
 struct Opaque_1415bdb80_pooled;
 // Opaque_1415bdb80_vecBegin: an object the code only passes on; src: SHAPE (class not known)
@@ -638,40 +625,6 @@ __forceinline void tidy(char* str /* src: GUESS (high) */) {
     *(unsigned long long*)(str + 0x18) = 0xf;
     *str = 0;
 }
-}
-namespace {
-// Struct_1415bde20_self: a record only this function uses, as far as it is known; src: SHAPE (class not known)
-struct Struct_1415bde20_self {
-    unsigned char _pad_0[0x10];
-    long long firstLength;                    // 10  src: GUESS (medium)
-    long long firstCapacity;                    // 18  src: GUESS (medium)
-    unsigned char _pad_20[0x10];
-    long long secondLength;                    // 30  src: GUESS (medium)
-    long long secondCapacity;                    // 38  src: GUESS (medium)
-    unsigned char _pad_40[0x10];
-    long long thirdLength;                    // 50  src: GUESS (medium)
-    long long thirdCapacity;                    // 58  src: GUESS (medium)
-    unsigned char _pad_60[0x10];
-    long long totalSize;                    // 70  src: GUESS (low) (field of MarketplaceContent)
-    long long unk78;                    // 78
-    long long unk80;                    // 80
-    unsigned int unk88;                 // 88
-    unsigned char _pad_8C[0x4];
-    unsigned char contentVersion[0x40];          // 90  src: SHAPE (embedded object: address only); name src: GUESS (medium)
-    unsigned int unkD0;                 // D0
-    unsigned char _pad_D4[0x3C];
-    long long unk110;                   // 110
-    long long unk118;                   // 118
-    long long unk120;                   // 120
-    long long unk128;                   // 128
-    long long unk130;                   // 130
-    long long unk138;                   // 138
-    unsigned char unk140[0x10];         // 140  src: SHAPE (embedded object: address only)
-    unsigned char unk150[0x8];          // 150  src: SHAPE (embedded object: address only)
-    unsigned char unk158[0x10];         // 158  src: SHAPE (embedded object: address only)
-    unsigned char unk168[0x8];          // 168  src: SHAPE (embedded object: address only)
-};
-static_assert(sizeof(Struct_1415bde20_self) == 0x170, "Struct_1415bde20_self layout");
 }
 extern "C" void std_basic_string_Tidy_0cad0(void* p);  // 14010cad0
 extern "C" void VectorPtr_Tidy_0c7d0(void* p);  // 14010c7d0
@@ -750,32 +703,32 @@ void MarketplaceContent::Destruct() {
     SKD_FN(140586790);
     // reset vtable to the base class before tearing down members
     *(char**)this = MarketplaceContent_vftable;
-    BSTArray_ReleaseRefEntries(&this->screenshots, true);  // BSTArray_ReleaseRefEntries
+    BSTArray_ReleaseRefEntries(&this->detailedImages, true);  // BSTArray_ReleaseRefEntries
     this->previewImage = 0;
     RcObj* rc = (RcObj*)this->previewImageControl;  // src: GUESS (medium) refcounted member
     this->previewImageControl = 0;
     if (rc)
         RcRelease(rc);
-    this->bannerImage = 0;
-    rc = (RcObj*)this->bannerImageControl;
-    this->bannerImageControl = 0;
+    this->coverImage = 0;
+    rc = (RcObj*)this->coverImageControl;
+    this->coverImageControl = 0;
     if (rc)
         RcRelease(rc);
     BSTArray_Destroy_85610(&this->bundleEntries);  // BSTArray_Destroy
-    BSTArray_ReleaseRefEntries(&this->screenshots, true);  // BSTArray_ReleaseRefEntries
-    BSTArrayBase_dtor_e0ca0(&this->screenshotCount);
-    BSTArrayHeapAllocator_dtor(&this->screenshots);
-    rc = (RcObj*)this->bannerImageControl;
+    BSTArray_ReleaseRefEntries(&this->detailedImages, true);  // BSTArray_ReleaseRefEntries
+    BSTArrayBase_dtor_e0ca0(&this->detailedImageCount);
+    BSTArrayHeapAllocator_dtor(&this->detailedImages);
+    rc = (RcObj*)this->coverImageControl;
     if (rc)
         RcRelease(rc);
     rc = (RcObj*)this->previewImageControl;
     if (rc)
         RcRelease(rc);
-    FreeBlockAndNull((void**)&this->unk98);  // FreeBlockAndNull
-    FreeBlockAndNull((void**)&this->unk78);  // FreeBlockAndNull
-    FreeBlockAndNull_Member08((char*)&this->unk50);
-    FreeBlockAndNull((void**)&this->title);  // FreeBlockAndNull
-    FreeBlockAndNull((void**)&this->description);  // FreeBlockAndNull
+    FreeBlockAndNull((void**)&this->downloadFilePath);  // FreeBlockAndNull
+    FreeBlockAndNull((void**)&this->releaseNote);  // FreeBlockAndNull
+    FreeBlockAndNull_Member08((char*)&this->versionNumber);
+    FreeBlockAndNull((void**)&this->catalogItemExternalId);  // FreeBlockAndNull
+    FreeBlockAndNull((void**)&this->catalogExternalId);  // FreeBlockAndNull
     BSPlatform_ContentId_dtor((char*)&this->contentId[0]);  // base dtor tail
 }
 
@@ -1025,7 +978,7 @@ void MarketplaceContent::SetContentFlag(unsigned char flag /* src: GUESS (medium
         char* p;
         ~Holder() { MarketplaceContent_dtor_bdb80(p); }  // releases buf on scope exit
     } holder = {buf};  // src: GUESS (low)
-    this->unk8A = flag;
+    this->isOwned = flag;
     const char* p = (const char*)this->contentIdText;  // src: GUESS (medium)
     const char* src = p ? p : str_Empty_19;  // src: GUESS (medium)
     struct {
@@ -1125,7 +1078,7 @@ void MarketplaceContent::SetFlag(unsigned char flag /* src: GUESS (medium) */) {
     int& nameLen = nameStr_s.b;  // src: GUESS (medium)
     Opaque_14058afd0_ctx3* ctx3;  // src: GUESS (low) passed through uninitialised
     Opaque_14058afd0_ctx4* ctx4;  // src: GUESS (low) passed through uninitialised
-    this->isOwned = flag;
+    this->isAvailable = flag;
     if (this->contentIdText)
         name = (const char*)this->contentIdText;
     nameData = 0;
@@ -1151,7 +1104,7 @@ void MarketplaceContent::UpdateBundles() {
         Key nameKey;  // src: GUESS (medium) key built from self->+0x80
         BSPlatform_ContentId_ctor_5ac80(&nameKey);
         {
-            FS t(Str_14058d370(*(const char**)&this->unk80));  // src: GUESS (low) scratch string holder
+            FS t(Str_14058d370(*(const char**)&this->releaseNote.size));  // src: GUESS (low) scratch string holder
             BSPlatform_ContentId_SetFromPath(&nameKey, Str_14058d370(t.p));
         }
         unsigned long long byteOff = (unsigned long long)i * 8;  // src: GUESS (medium) entry pointer offset
@@ -1159,7 +1112,7 @@ void MarketplaceContent::UpdateBundles() {
         Key entryKey;  // src: GUESS (medium) key used for sub-list match
         BSPlatform_ContentId_ctor_5ac80(&entryKey);
         {
-            FS t(Str_14058d370(*(const char**)&this->unk80));  // src: GUESS (low) scratch string holder
+            FS t(Str_14058d370(*(const char**)&this->releaseNote.size));  // src: GUESS (low) scratch string holder
             BSPlatform_ContentId_SetFromPath(&entryKey, Str_14058d370(t.p));
         }
         MarketplaceContent* arg;  // src: GUESS (low) dispatch argument
@@ -1285,36 +1238,36 @@ void MarketplaceContent::PopulateScrapArray(clib::BSScrapArray<void>* scrapArray
 // (_Tidy) members at +0x60, +0x40, +0x20, +0x00 (ptr/SSO buf, size @+0x10, cap @+0x18).
 void MarketplaceContent::Destruct_1415bdb80() noexcept {
     SKD_FN(1415bdb80);
-    Struct_1415bdb80* self = (Struct_1415bdb80*)this;
+    MarketplaceContentEntry* self = (MarketplaceContentEntry*)this;
     MarketplaceContent_InitFields(self);
-    ClearRecordPool(((Struct_1415bdb80_self*)self)->secondaryPool, true);
-    BSTArrayBase_dtor_e0ca0(((Struct_1415bdb80_self*)self)->secondaryEntries);
-    BSTArrayHeapAllocator_dtor(((Struct_1415bdb80_self*)self)->secondaryPool);
-    ClearRecordPool(((Struct_1415bdb80_self*)self)->primaryPool, true);
-    BSTArrayBase_dtor_e0ca0(((Struct_1415bdb80_self*)self)->primaryEntries);
-    BSTArrayHeapAllocator_dtor(((Struct_1415bdb80_self*)self)->primaryPool);
-    vector_Tidy_0cf70(&self->unk128);
-    Opaque_1415bdb80_vecBegin* vecBegin = (Opaque_1415bdb80_vecBegin*)self->entriesBegin;  // src: GUESS (medium)
+    ClearRecordPool(&self->unk158, true);
+    BSTArrayBase_dtor_e0ca0(&self->unk158.size);
+    BSTArrayHeapAllocator_dtor(&self->unk158);
+    ClearRecordPool(&self->unk140, true);
+    BSTArrayBase_dtor_e0ca0(&self->unk140.size);
+    BSTArrayHeapAllocator_dtor(&self->unk140);
+    vector_Tidy_0cf70(&self->tags);
+    Opaque_1415bdb80_vecBegin* vecBegin = (Opaque_1415bdb80_vecBegin*)self->images.first;  // src: GUESS (medium)
     if (vecBegin) {
-        long long count = ((long long)self->unk120 - (long long)vecBegin) >> 3;  // src: GUESS (medium)
+        long long count = ((long long)self->images.endOfBlock - (long long)vecBegin) >> 3;  // src: GUESS (medium)
         _ReadWriteBarrier();
         u64 bytes = (unsigned long long)count * 8;  // src: GUESS (medium)
         big_free((char*)vecBegin, bytes);
-        self->entriesBegin = 0;
-        self->unk118 = 0;
-        self->unk120 = 0;
+        self->images.first = nullptr;
+        self->images.last = nullptr;
+        self->images.endOfBlock = nullptr;
     }
-    ((void (*)(void*))FreeBlockAndNull_Member08)(&self->unk90[0]);
-    Opaque_1415bdb80_pooled* pooled = (Opaque_1415bdb80_pooled*)self->unk80;  // src: GUESS (medium)
+    ((void (*)(void*))FreeBlockAndNull_Member08)(&self->versionNumber);
+    Opaque_1415bdb80_pooled* pooled = (Opaque_1415bdb80_pooled*)self->id.data;  // src: GUESS (medium)
     if (pooled) {
         if (MemoryManager_Instance_uiinitFence != 2) MemoryManager_Instance_cbuffer.OneTimeInit(&MemoryManager_Instance_uiinitFence);
         MemoryManager_Instance_cbuffer.Deallocate(pooled, 0);
-        self->unk80 = 0;
+        self->id.data = nullptr;
     }
-    tidy(&self->unk60);
-    tidy(&self->unk40);
-    tidy(&self->unk20);
-    tidy(&self->unk00);
+    tidy((char*)&self->unk60);
+    tidy((char*)&self->authorName);
+    tidy((char*)&self->description);
+    tidy((char*)&self->title);
 }
 
 // sub_1415bde20  name: MarketplaceContent::MarketplaceContent  // src: GUESS (confidence: medium) (directory name and constructor shape)
@@ -1324,35 +1277,35 @@ void MarketplaceContent::Destruct_1415bdb80() noexcept {
 //   releases the pooled object *p2 (guard DAT_14369ac98). -2 EH frame (members).
 void* MarketplaceContent::Construct_1415bde20(s64* pooled /* src: GUESS (medium) */) {
     SKD_FN(1415bde20);
-    Struct_1415bde20_self* self /* src: GUESS (medium) */ = (Struct_1415bde20_self*)this;  // retail reads rcx and rdx only (r8 is set before its first use, r9 never read); callers that pass four are harmless
-    self->firstLength = 0;
-    self->firstCapacity = 0xf;
-    *(char*)self = 0;
-    self->secondLength = 0;
-    self->secondCapacity = 0xf;
-    ((char*)self)[0x20] = 0;
-    self->thirdLength = 0;
-    self->thirdCapacity = 0xf;
-    ((char*)self)[0x40] = 0;
-    self->totalSize = 0;
-    self->unk78 = 0xf;
-    ((char*)self)[0x60] = 0;
-    self->unk80 = 0;
-    self->unk88 = 0;
+    MarketplaceContentEntry* self /* src: GUESS (medium) */ = (MarketplaceContentEntry*)this;  // retail reads rcx and rdx only (r8 is set before its first use, r9 never read); callers that pass four are harmless
+    self->title.size = 0;
+    self->title.capacity = 0xf;
+    self->title.inlineChars[0] = 0;
+    self->description.size = 0;
+    self->description.capacity = 0xf;
+    self->description.inlineChars[0] = 0;
+    self->authorName.size = 0;
+    self->authorName.capacity = 0xf;
+    self->authorName.inlineChars[0] = 0;
+    self->unk60.size = 0;
+    self->unk60.capacity = 0xf;
+    self->unk60.inlineChars[0] = 0;
+    self->id.data = nullptr;
+    *(unsigned int*)&self->id.size = 0;
     unsigned char* src /* src: GUESS (medium) */ = (*pooled != 0) ? (unsigned char*)(*pooled) : ((unsigned char*)str_Empty_19);
-    BSString_Set_0d710(&self->unk80, (const char*)src, 0);  // src: GUESS (low)
-    ((void (*)(void*, int))BSPlatform_ContentVersion_ctor)(&self->contentVersion, 0);  // src: GUESS (low)
-    self->unkD0 = 0;
-    self->unk110 = 0;
-    self->unk118 = 0;
-    self->unk120 = 0;
-    self->unk128 = 0;
-    self->unk130 = 0;
-    self->unk138 = 0;
+    BSString_Set_0d710(&self->id, (const char*)src, 0);  // src: GUESS (low)
+    ((void (*)(void*, int))BSPlatform_ContentVersion_ctor)(&self->versionNumber, 0);  // src: GUESS (low)
+    self->bundlePrice = 0;
+    self->images.first = nullptr;
+    self->images.last = nullptr;
+    self->images.endOfBlock = nullptr;
+    self->tags.first = nullptr;
+    self->tags.last = nullptr;
+    self->tags.endOfBlock = nullptr;
     BSTArrayHeapAllocator_ctor(&self->unk140);  // src: GUESS (low)
-    BSTArrayBase_ctor(&self->unk150);  // src: GUESS (low)
+    BSTArrayBase_ctor(&self->unk140.size);  // src: GUESS (low)
     BSTArrayHeapAllocator_ctor(&self->unk158);  // src: GUESS (low)
-    BSTArrayBase_ctor(&self->unk168);  // src: GUESS (low)
+    BSTArrayBase_ctor(&self->unk158.size);  // src: GUESS (low)
     MarketplaceContent_InitFields(self);  // src: GUESS (low)
     long long obj /* src: GUESS (medium) */ = *pooled;
     if (obj != 0) {

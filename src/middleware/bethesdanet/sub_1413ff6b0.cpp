@@ -11,7 +11,9 @@ static_assert(offsetof(CuratedCollection, order) == 0x2B38, "CuratedCollection l
 extern "C" void ConvertCollection(const void* json, void* collection, long long* error, const void* request);  // 1413fddc0: ConvertCollection
 
 extern "C" void sub_1413ff6b0(const void* json, CuratedCollection* entry, long long* error, const void* request) {
-    JsonReadContext context = BeginJson("ConvertCuratedListCollectionData", json, error, request);
-    if (ReadJsonUInt64(&context, "order", &entry->order, false, false))
-        bnet::ReadWith(&context, "data", ConvertCollection, entry->collection, FindJsonMemberDefault);
+    const JsonReadContext ids = {"ConvertCuratedListCollectionData", json, error, request};
+    const JsonReadContext texts = {"ConvertCuratedListCollectionData", json, error, request};
+    *error = 0;
+    if (ReadJsonUInt64(&ids, "order", &entry->order, false, false))
+        bnet::ReadWith(&texts, "data", ConvertCollection, entry->collection, FindJsonMemberDefault);
 }

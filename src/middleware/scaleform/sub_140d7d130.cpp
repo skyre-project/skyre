@@ -1,7 +1,7 @@
 // name: GFxMovieDataDef::`scalar deleting destructor'  // src: SCALEFORM_SDK (slot 0 of GFxMovieDataDef's vtable 141a2ddb8 in the GFx 3.3.94 library)
 // sub_140d7d130: multi-vtable teardown; conditional virtual release or sized delete (flags bit 0/2); returns this.
+#include "gfx_delete.h"
 #include "types/GMemoryHeap.h"
-#include <windows.h>
 #include <stdint.h>
 #include "global_names.h"  // global names
 
@@ -36,9 +36,8 @@ extern "C" char DAT_141a2b938[];
 extern "C" GMemoryHeap* DAT_143275ae0;
 
 extern "C" void RefCountImpl_Release(void*);  // 140cf3250
-extern "C" void crt_global_delete();  // 141177a80
 
-extern "C" void* sub_140d7d130(Struct_140d7d130_self* p, char flags /* src: GUESS (medium) */) {
+extern "C" void* sub_140d7d130(Struct_140d7d130_self* p, unsigned flags /* src: GUESS (medium) */) {
     Struct_140d7d130_self* self = p;
     self->__vftable = GFxMovieDataDef_vftable;
     self->__vftable_GFxResourceReport = GFxMovieDataDef_vftable_GFxResourceReport;
@@ -54,12 +53,6 @@ extern "C" void* sub_140d7d130(Struct_140d7d130_self* p, char flags /* src: GUES
         (*(void (**)(void*, void*))(*(char**)v + 0x10))(v, self->resourceKeyData);
     self->__vftable_GFxResourceReport = GFxResourceReport_vftable;
     self->__vftable = GFxResource_vftable;
-    if (flags & 1) {
-        if (!(flags & 4)) {
-            GMemory_pGlobalHeap->vtbl->Free(GMemory_pGlobalHeap, p);
-            return p;
-        }
-        ((void (*)(void*, unsigned int))crt_global_delete)(p, 0x48);
-    }
+    gfx::FinishDelete(p, flags, 0x48);
     return p;
 }

@@ -6,7 +6,7 @@ extern "C" char DAT_141b084f8[];
 extern "C" void bnet_TextBuffers_Clear(void** self);  // 14128b600
 extern "C" void bnet_Request_dtor_283c0(char* self);  // 1413283c0
 
-extern "C" void sub_1413c4330(Struct_14134b620* self) {
+extern "C" void sub_1413c4330(Struct_14134b620* self) noexcept {
     self->unk00 = bnet_Account_UpgradeAnonymousRequest_Base_vftable;
     try {
         void (*f)(void*) = *(void (**)(void*))(&self->callbackDeleter);

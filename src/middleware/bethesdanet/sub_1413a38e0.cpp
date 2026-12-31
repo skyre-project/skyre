@@ -25,7 +25,6 @@ extern "C" Number* JsonText_FromUInt64(Number* result, long long value);  // 141
 extern "C" void FixedString_assign_Move_28600(Number* self, Number* other);  // 141328600: FixedString's move
 
 struct Temporary : Number {
-    __forceinline ~Temporary() { bnet::FreeText(this); }
 };
 
 static __forceinline void WriteAsText(void* writer, long long value) {

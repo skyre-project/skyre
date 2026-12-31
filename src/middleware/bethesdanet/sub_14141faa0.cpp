@@ -51,14 +51,14 @@ struct Opaque_14141faa0_operation;
 
 extern "C" const char DAT_141b130a8[];  // vtable of the lambda
 extern "C" const char vtbl_141b12e60[];  // bnet::Callback<...> of the lambda
-extern "C" void DestroyObject_1fa90(void* callable);  // 14141fa90: destroys the lambda in its buffer
-extern "C" void bnet_ReceivedMessage_dtor(Params* self);  // 14141d410: destructor
+extern "C" void DestroyObject_1fa90(void* callable) throw(...);  // 14141fa90: destroys the lambda in its buffer
+extern "C" void bnet_ReceivedMessage_dtor(Params* self) throw(...);  // 14141d410: destructor
 extern "C" Opaque_14141faa0_operation* bnet_Connection_Start_Forward_18970(Opaque_14141faa0_receiver* receiver, Opaque_14141faa0_operation* result, Struct_14141faa0_span* bytes,
-                                                                           void** options, Callback* callback);  // the async read; takes `bytes` by value
+                                                                           void** options, Callback* callback) throw(...);  // the async read; takes `bytes` by value
 
 extern "C" Opaque_14141faa0_operation* sub_14141faa0(Opaque_14141faa0_receiver* receiver /* src: GUESS (high) */, Opaque_14141faa0_operation* result /* src: GUESS (high) */,
                                                      Struct_14141faa0_span* bytes /* src: GUESS (high) */, void** runner /* src: GUESS (high) */,
-                                                     Struct_14141faa0_callback* callback /* src: GUESS (high) */) {
+                                                     Struct_14141faa0_callback* callback /* src: GUESS (high) */) noexcept {
     void* const runnerValue = *runner;  // src: GUESS (high)
     bnet::OwnedPointer next;  // src: GUESS (high)
     callback->vtbl->Clone(callback, &next);
@@ -66,9 +66,7 @@ extern "C" Opaque_14141faa0_operation* sub_14141faa0(Opaque_14141faa0_receiver* 
     Callback wrapping;  // src: GUESS (high)
     Struct_14141faa0_lambda* lambda = (Struct_14141faa0_lambda*)wrapping.callableBuffer;  // src: GUESS (high)
     lambda->runner = runnerValue;
-    lambda->next = next;
-    next.object = nullptr;
-    next.deleter = nullptr;
+    next.MoveTo(&lambda->next);
     lambda->vtbl = DAT_141b130a8;
     wrapping.callable.object = lambda;
     wrapping.callable.deleter = DestroyObject_1fa90;
@@ -78,7 +76,6 @@ extern "C" Opaque_14141faa0_operation* sub_14141faa0(Opaque_14141faa0_receiver* 
     wrapping.params.answer.unk10 = 0;
     bnet::SetEmpty(&wrapping.params.answer.unk18);
     wrapping.params.error = 0;
-    bnet::SetEmpty(&wrapping.params.message);
     wrapping.params.userData = nullptr;
     wrapping.hasAnswer = false;
     wrapping.vtbl = vtbl_141b12e60;

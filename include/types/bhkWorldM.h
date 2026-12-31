@@ -157,7 +157,7 @@ static_assert(offsetof(bhkWorldM, tau) == 0xC6F8, "bhkWorldM layout");
 static_assert(offsetof(bhkWorldM, damping) == 0xC6FC, "bhkWorldM layout");
 static_assert(offsetof(bhkWorldM, added) == 0xC700, "bhkWorldM layout");
 static_assert(offsetof(bhkWorldM, toggleCollision) == 0xC701, "bhkWorldM layout");
-static_assert(offsetof(bhkWorldM, unkC702) == 0xC702, "bhkWorldM layout");
+static_assert(offsetof(bhkWorldM, toiPenetrationOverridden) == 0xC702, "bhkWorldM layout");
 static_assert(offsetof(bhkWorldM, unkC704) == 0xC704, "bhkWorldM layout");
 static_assert(offsetof(bhkWorldM, unkC706) == 0xC706, "bhkWorldM layout");
 static_assert(offsetof(bhkWorldM, worldTotalSize) == 0xC710, "bhkWorldM layout");

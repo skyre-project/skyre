@@ -421,7 +421,7 @@ extern "C" void ReleaseGlobalRefObject_6d150(void);  // 14026d150
 extern "C" void LipSynchAnimDB_KillSDM();  // 1402428a0
 extern "C" void MiscStatManager_KillSDM();  // 14024a0f0
 extern "C" void sub_14024c890(char* self);
-extern "C" void sub_1402965b0();
+extern "C" void BGSLoadedReferenceCollection_destroy_the_only_one();  // 1402965b0
 extern "C" __int64 sub_1402a6f30();
 extern "C" void TESObjectLAND_KillStatics(void);  // 1402b2a50
 extern "C" void sub_1402cb780(void);
@@ -1700,7 +1700,7 @@ void Main::Shutdown() {
         VCall0(g_pMainCullingCamera, 0);
         g_pMainCullingCamera = nullptr;
     }
-    sub_1402965b0();
+    BGSLoadedReferenceCollection_destroy_the_only_one();
     EffectSettingCollection_DestroyEffectSettings();
     if (BGSGrassManager_pInstance) {
         GrassManager_dtor(BGSGrassManager_pInstance);

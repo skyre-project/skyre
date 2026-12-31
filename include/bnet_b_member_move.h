@@ -22,7 +22,7 @@ template <class T, class Construct> __forceinline void MoveConstruct(Optional<T>
     }
 }
 
-__forceinline void MoveConstruct(Vector<char>* self, Vector<char>* other) {
+template <class T> __forceinline void MoveConstruct(Vector<T>* self, Vector<T>* other) {
     *self = *other;
     SetEmpty(other);
 }

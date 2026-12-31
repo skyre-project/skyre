@@ -49,7 +49,7 @@ extern "C" void bnet_TaskList_dtor(void** self) noexcept;  // 1413825b0
 extern "C" void CRT_EHVectorDestructorIterator(void* ptr, unsigned long long size, unsigned long long count, void (*dtor)(void*));  // 1415a7e5c
 extern "C" void bnet_JobShard_dtor_f9f20(void* p);  // 1412f9f20
 
-extern "C" void sub_141386a00(void** self) {
+extern "C" void sub_141386a00(void** self) noexcept {
     Struct_141386a00_p* p = (Struct_141386a00_p*)self;
     p->vtbl = bnet_UserProcessor_vftable;
     p->jobCollectionVtable = bnet_UserProcessor_vftable_for_IJobCollection;

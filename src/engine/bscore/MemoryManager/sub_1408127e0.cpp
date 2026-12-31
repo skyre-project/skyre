@@ -1,29 +1,11 @@
 // name: MemoryManager::FindOrInsertLockedEntry  // src: GUESS (confidence: low) (takes write lock, hashes key from request+0x30, allocates 0x70 node on miss, inserts, unlocks)
 // sub_1408127e0: lock this+0x30, look up key a2->+0x30 in hash table this+0x28, create+insert on miss, call sub_140811d10, unlock.
-#include "types/Struct_140811630.h"
+#include "types/CombatCoverLocation.h"
+#include "types/CombatCoverMap.h"
+#include "types/CombatCoverReservation.h"
 #include "types/MemoryManager.h"
 #include "types/_nested.h"
 #include <windows.h>
-
-namespace {
-// Struct_1408127e0_self: the part of an object this function uses; src: SHAPE (a view, class not known)
-struct Struct_1408127e0_self {
-    unsigned char _pad_0[0x8];
-    unsigned char reservations[0x28];          // 08  src: SHAPE (embedded object: address only); name src: GUESS (medium)
-    unsigned char lock[0x8];           // 30  src: SHAPE (embedded object: address only); name src: GUESS (medium)
-};
-static_assert(sizeof(Struct_1408127e0_self) == 0x38, "Struct_1408127e0_self layout");
-}
-
-namespace {
-// Struct_1408127e0_request: a record only this function uses, as far as it is known; src: SHAPE (class not known)
-struct Struct_1408127e0_request {
-    unsigned char _pad_0[0x10];
-    unsigned char unk10[0x20];          // 10  src: SHAPE (embedded object: address only)
-    unsigned int key;                 // 30  src: GUESS (medium)
-};
-static_assert(sizeof(Struct_1408127e0_request) == 0x34, "Struct_1408127e0_request layout");
-}
 
 namespace {
 struct Struct_1408127e0_entry;
@@ -65,16 +47,16 @@ struct LockGuard {
 };
 }
 
-extern "C" bool sub_1408127e0(clib::BSTScatterTable* self /* src: GUESS (medium) */, Struct_1408127e0_request* request /* src: GUESS (low) */) {
-    LockGuard g((char*)((Struct_1408127e0_self*)self)->lock);
-    unsigned key = request->key;  // src: GUESS (medium)
-    clib::BSTScatterTableBody* tableBase = (clib::BSTScatterTableBody*)((Struct_1408127e0_self*)self)->reservations;  // src: GUESS (low) [retyped tableBase -> clib::BSTScatterTableBody: GUESS (confidence: medium), read off the code]
-    Struct_140811630* hashOrAlloc;  // src: GUESS (low) reused for hash value, then new allocation
+extern "C" bool sub_1408127e0(CombatCoverMap* self /* src: GUESS (high) */, CombatCoverLocation* request /* src: GUESS (high) */) {
+    LockGuard g((char*)self->lock);
+    unsigned key = request->coverEdge.coverKey;  // src: GUESS (medium)
+    clib::BSTScatterTableBody* tableBase = (clib::BSTScatterTableBody*)&self->reservations.pad08;  // src: GUESS (low) [retyped tableBase -> clib::BSTScatterTableBody: GUESS (confidence: medium), read off the code]
+    CombatCoverReservation* hashOrAlloc;  // src: GUESS (low) reused for hash value, then new allocation
     BSCRC32_CRC_4Bytes(&hashOrAlloc, key);
     char* found = 0;  // src: GUESS (medium)
-    Opaque_1408127e0_bucketArray* bucketArray = (Opaque_1408127e0_bucketArray*)self->entries;  // src: GUESS (medium)
+    Opaque_1408127e0_bucketArray* bucketArray = (Opaque_1408127e0_bucketArray*)self->reservations.entries;  // src: GUESS (medium)
     if (bucketArray) {
-        unsigned long long bucketIndex = (self->capacity - 1) & *(unsigned*)&hashOrAlloc;  // src: GUESS (low)
+        unsigned long long bucketIndex = (self->reservations.capacity - 1) & *(unsigned*)&hashOrAlloc;  // src: GUESS (low)
         Struct_1408127e0_entry* entry = &((Struct_1408127e0_entry*)bucketArray)[bucketIndex];  // src: GUESS (low)
         while (entry->next != nullptr) {
             if (entry->key == key) {
@@ -82,19 +64,19 @@ extern "C" bool sub_1408127e0(clib::BSTScatterTable* self /* src: GUESS (medium)
                 goto LABEL_13;
             }
             entry = entry->next;
-            if ((char*)entry == (char*)self->sentinel) break;
+            if ((char*)entry == (char*)self->reservations.sentinel) break;
         }
     }
     // Lazily initialise the global once-flag before allocating a new node.
     if (MemoryManager_Instance_uiinitFence != 2)
         MemoryManager_Instance_cbuffer.OneTimeInit(&MemoryManager_Instance_uiinitFence);
-    hashOrAlloc = (Struct_140811630*)MemoryManager_Allocate_size_align_aligned(&MemoryManager_Instance_cbuffer, 0x70, 0, false);
+    hashOrAlloc = (CombatCoverReservation*)MemoryManager_Allocate_size_align_aligned(&MemoryManager_Instance_cbuffer, 0x70, 0, false);
     if (hashOrAlloc)
-        found = (char*)CombatCoverReservation_ctor(hashOrAlloc, &request->unk10);
+        found = (char*)CombatCoverReservation_ctor(hashOrAlloc, &request->coverEdge);
     else
         found = 0;
-    Struct_140811630* foundCopy = (Struct_140811630*)found;  // src: GUESS (low)
-    unsigned keyCopy = request->key;  // src: GUESS (low)
+    CombatCoverReservation* foundCopy = (CombatCoverReservation*)found;  // src: GUESS (low)
+    unsigned keyCopy = request->coverEdge.coverKey;  // src: GUESS (low)
     BSTHashMap_Insert_12900(tableBase, &keyCopy, (char**)&foundCopy, (void**)&hashOrAlloc);
 LABEL_13:
     bool result = CombatCoverReservation_ReserveCover(found, (char*)request);  // src: GUESS (medium)

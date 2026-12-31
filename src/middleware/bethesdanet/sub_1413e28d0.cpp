@@ -26,7 +26,7 @@ extern "C" int sub_1413e28d0(String* self, const char* format, va_list arguments
         Reserve(self, (size_t)measured + 1);
 
     const size_t heapRoom = bnet::HeapRoom(self);
-    const int length = bnet_FormatText_Thunk(heapRoom ? self->first : self->text, heapRoom ? heapRoom : sizeof(self->text), format, arguments);
+    const int length = bnet_FormatText_Thunk(heapRoom ? self->heap.first : self->text, heapRoom ? heapRoom : sizeof(self->text), format, arguments);
     if (length < 0 || (size_t)length > bnet::MaxLength(self)) {
         self->length = bnet::MaxLength(self);
         return -1;

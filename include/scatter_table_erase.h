@@ -37,13 +37,13 @@ template <class Entry, class IsWanted> __forceinline Place<Entry> Find(const cli
     if (!entry->next)
         return {};
     Entry* previous = nullptr;
-    while (!isWanted(*entry)) {
+    do {
+        if (isWanted(*entry))
+            return {entry, previous};
         previous = entry;
         entry = entry->next;
-        if (entry == table->sentinel)
-            return {};
-    }
-    return {entry, previous};
+    } while (entry != table->sentinel);
+    return {};
 }
 
 // Removes the entry at a place. destroy(entry) releases its key and value.

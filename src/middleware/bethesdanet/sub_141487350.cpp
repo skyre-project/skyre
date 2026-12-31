@@ -104,10 +104,6 @@ extern "C" void sub_141487350(Handshake* self /* src: GUESS (high) */) {
     callback.params.answer.unk00 = 0;
     callback.params.answer.unk08 = 0;
     callback.params.error = 0;
-    callback.params.message.first = nullptr;
-    callback.params.message.last = nullptr;
-    callback.params.message.end = nullptr;
-    bnet::ClearString(&callback.params.message);
     callback.params.userData = nullptr;
     callback.hasAnswer = false;
     callback.vtbl = bnet_Callback_size_t_Message_vftable;
@@ -120,12 +116,7 @@ extern "C" void sub_141487350(Handshake* self /* src: GUESS (high) */) {
     sub_14147b8a0(self->socket, &reading, &bytes, &options, &callback, &handler);
     std_shared_ptr_dtor_84e80(&reading.link);
 
-    if (callback.params.message.first) {
-        bnet::Free(callback.params.message.first);
-        callback.params.message.first = nullptr;
-        callback.params.message.last = nullptr;
-        callback.params.message.end = nullptr;
-    }
+    callback.params.message.heap.FreeBlock();
     callback.callable.Reset();
     if (handler.deleter)
         handler.deleter(handler.object);

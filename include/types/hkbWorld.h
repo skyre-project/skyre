@@ -13,6 +13,8 @@
 #include "skd.h"
 #include "types/_hk.h"
 #include "types/hkReferencedObject.h"
+#include "types/hkbSharedEventQueue.h"
+#include "types/hkbSymbolLinker.h"
 
 struct hkbWorld;
 
@@ -38,41 +40,17 @@ struct hkbWorld : public hkReferencedObject {
     void* listeners;                          // 30  // src: GUESS (confidence: medium) (each one is called for every raised event)
     int32_t listenerCount;                    // 38  // src: GUESS (confidence: medium) (loop limit over the listeners)
     uint32_t listenerCapacity;                // 3C  // src: GUESS (confidence: medium) (capacity and flags of the listener array)
-    void* unk40;                              // 40
-    int32_t unk48;                            // 48
-    uint32_t unk4C;                           // 4C
-    void* unk50;                              // 50
-    int32_t unk58;                            // 58
-    unsigned char _pad_5C[0x4];
-    unsigned char unk60[0x18];                // 60
-    void* unk78;                              // 78
-    int32_t unk80;                            // 80
-    uint32_t unk84;                           // 84
-    void* unk88;                              // 88
-    int32_t unk90;                            // 90
-    unsigned char _pad_94[0x4];
-    unsigned char unk98[0x18];                // 98
-    void* unkB0;                              // B0
-    int32_t unkB8;                            // B8
-    uint32_t unkBC;                           // BC
-    void* unkC0;                              // C0
-    int32_t unkC8;                            // C8
-    unsigned char _pad_CC[0x4];
-    unsigned char unkD0[0x18];                // D0
-    void* unkE8;                              // E8
-    int32_t unkF0;                            // F0
-    uint32_t unkF4;                           // F4
-    void* unkF8;                              // F8
-    int32_t unk100;                           // 100
-    unsigned char _pad_104[0x4];
-    unsigned char unk108[0x18];               // 108
-    unsigned char unk120[0x10];               // 120
+    hkbSymbolLinker eventLinker;              // 40  // src: FO4_PDB (hkbWorld::m_eventLinker)
+    hkbSymbolLinker variableLinker;           // 78  // src: FO4_PDB (hkbWorld::m_variableLinker)
+    hkbSymbolLinker attributeLinker;          // B0  // src: FO4_PDB (hkbWorld::m_attributeLinker)
+    hkbSymbolLinker characterPropertyLinker;  // E8  // src: FO4_PDB (hkbWorld::m_characterPropertyLinker)
+    clib::hkVector4f up;                      // 120  // src: FO4_PDB (hkbWorld::m_up)
     void* attachmentManager;                  // 130  // src: GUESS (confidence: medium) (destroyed as attachment manager, given to attachment modifiers)
     void* physicsInterface;                   // 138  // src: GUESS (confidence: medium) (stored from the construction info's physics interface)
     void* workingData;                        // 140  // src: GUESS (confidence: medium) (per step input and output arrays with count and lock)
     void* raycastInterface;                   // 148  // src: GUESS (confidence: medium) (default raycast interface built from the physics interface)
-    void* unk150;                             // 150
-    uint8_t unk158;                           // 158
+    hkbSharedEventQueue* sharedEventQueue;    // 150  // src: FO4_PDB (hkbWorld::m_sharedEventQueue)
+    bool enableMultithreadedUpdate;           // 158  // src: FO4_PDB (hkbWorld::m_enableMultithreadedUpdate)
     unsigned char _pad_159[0x7];
 };
 
@@ -88,34 +66,14 @@ static_assert(offsetof(hkbWorld, characterCapacity) == 0x2C, "hkbWorld layout");
 static_assert(offsetof(hkbWorld, listeners) == 0x30, "hkbWorld layout");
 static_assert(offsetof(hkbWorld, listenerCount) == 0x38, "hkbWorld layout");
 static_assert(offsetof(hkbWorld, listenerCapacity) == 0x3C, "hkbWorld layout");
-static_assert(offsetof(hkbWorld, unk40) == 0x40, "hkbWorld layout");
-static_assert(offsetof(hkbWorld, unk48) == 0x48, "hkbWorld layout");
-static_assert(offsetof(hkbWorld, unk4C) == 0x4C, "hkbWorld layout");
-static_assert(offsetof(hkbWorld, unk50) == 0x50, "hkbWorld layout");
-static_assert(offsetof(hkbWorld, unk58) == 0x58, "hkbWorld layout");
-static_assert(offsetof(hkbWorld, unk60) == 0x60, "hkbWorld layout");
-static_assert(offsetof(hkbWorld, unk78) == 0x78, "hkbWorld layout");
-static_assert(offsetof(hkbWorld, unk80) == 0x80, "hkbWorld layout");
-static_assert(offsetof(hkbWorld, unk84) == 0x84, "hkbWorld layout");
-static_assert(offsetof(hkbWorld, unk88) == 0x88, "hkbWorld layout");
-static_assert(offsetof(hkbWorld, unk90) == 0x90, "hkbWorld layout");
-static_assert(offsetof(hkbWorld, unk98) == 0x98, "hkbWorld layout");
-static_assert(offsetof(hkbWorld, unkB0) == 0xB0, "hkbWorld layout");
-static_assert(offsetof(hkbWorld, unkB8) == 0xB8, "hkbWorld layout");
-static_assert(offsetof(hkbWorld, unkBC) == 0xBC, "hkbWorld layout");
-static_assert(offsetof(hkbWorld, unkC0) == 0xC0, "hkbWorld layout");
-static_assert(offsetof(hkbWorld, unkC8) == 0xC8, "hkbWorld layout");
-static_assert(offsetof(hkbWorld, unkD0) == 0xD0, "hkbWorld layout");
-static_assert(offsetof(hkbWorld, unkE8) == 0xE8, "hkbWorld layout");
-static_assert(offsetof(hkbWorld, unkF0) == 0xF0, "hkbWorld layout");
-static_assert(offsetof(hkbWorld, unkF4) == 0xF4, "hkbWorld layout");
-static_assert(offsetof(hkbWorld, unkF8) == 0xF8, "hkbWorld layout");
-static_assert(offsetof(hkbWorld, unk100) == 0x100, "hkbWorld layout");
-static_assert(offsetof(hkbWorld, unk108) == 0x108, "hkbWorld layout");
-static_assert(offsetof(hkbWorld, unk120) == 0x120, "hkbWorld layout");
 static_assert(offsetof(hkbWorld, attachmentManager) == 0x130, "hkbWorld layout");
 static_assert(offsetof(hkbWorld, physicsInterface) == 0x138, "hkbWorld layout");
 static_assert(offsetof(hkbWorld, workingData) == 0x140, "hkbWorld layout");
 static_assert(offsetof(hkbWorld, raycastInterface) == 0x148, "hkbWorld layout");
-static_assert(offsetof(hkbWorld, unk150) == 0x150, "hkbWorld layout");
-static_assert(offsetof(hkbWorld, unk158) == 0x158, "hkbWorld layout");
+static_assert(offsetof(hkbWorld, eventLinker) == 0x40, "hkbWorld layout");
+static_assert(offsetof(hkbWorld, variableLinker) == 0x78, "hkbWorld layout");
+static_assert(offsetof(hkbWorld, attributeLinker) == 0xB0, "hkbWorld layout");
+static_assert(offsetof(hkbWorld, characterPropertyLinker) == 0xE8, "hkbWorld layout");
+static_assert(offsetof(hkbWorld, up) == 0x120, "hkbWorld layout");
+static_assert(offsetof(hkbWorld, sharedEventQueue) == 0x150, "hkbWorld layout");
+static_assert(offsetof(hkbWorld, enableMultithreadedUpdate) == 0x158, "hkbWorld layout");

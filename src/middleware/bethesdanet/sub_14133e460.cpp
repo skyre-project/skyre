@@ -11,7 +11,7 @@ struct LockedList {
 static_assert(sizeof(LockedList) == 0x60, "LockedList layout");
 extern "C" void bnet_CriticalSection_dtor(void* lock);  // 1412ed480: DeleteCriticalSection
 
-extern "C" void sub_14133e460(LockedList* self) {
+extern "C" void sub_14133e460(LockedList* self) noexcept {
     self->items.FreeBlock();
     bnet_CriticalSection_dtor(self->lock);
 }

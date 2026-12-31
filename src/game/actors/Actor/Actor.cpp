@@ -13119,7 +13119,7 @@ unsigned long long Actor::UnequipItem(long long unusedArg2 /* src: GUESS (low) *
     ScriptEventSourceHolder* holder = (ScriptEventSourceHolder*)ScriptEventSourceHolder::GetSingleton();  // src: GUESS (medium)
     {
         EntryData entry(actorRef.p, objFormId, formId, entryRecordId);
-        BSTEventSource_TESEquipEvent_Notify(&holder->__vftable_BSTEventSource__478, &entry);
+        BSTEventSource_TESEquipEvent_Notify(&static_cast<BSTEventSourceT<TESEquipEvent>&>(*holder), &entry);
     }
 
     return ActorEquipManager_UnequipObject((Struct_1406de5c0*)ActorEquipManager_pInstance, this, object, extra, unequipFlags, 0, 0, 0, 0, 0, 0);

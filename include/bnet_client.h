@@ -30,8 +30,10 @@ struct ThreadPlacement {
 };
 static_assert(sizeof(ThreadPlacement) == 0x70, "ThreadPlacement layout");
 struct Thread {
-    char unk00[0x18];        // 00
-    long long startResult;   // 18  an error, or 0
+    void* work;             // 00  src: GUESS (high) (what the thread does; 141385700 gives it to the new thread)
+    void* handle;           // 08  src: GUESS (high) (141385700 keeps the handle and the id)
+    int id;                 // 10  src: GUESS (high)
+    long long startResult;  // 18  an error, or 0
 };
 static_assert(sizeof(Thread) == 0x20, "Thread layout");
 struct JobQueue {
@@ -88,9 +90,9 @@ struct Client {
     bool unkb658;                      // b658
     bool unkb659;                      // b659
     char padb65a[6];                   // b65a
-    unsigned long long unkb660;        // b660
-    unsigned long long unkb668;        // b668
-    unsigned long long unkb670[2];     // b670
+    double unkb660;                    // b660
+    double unkb668;                    // b668
+    double unkb670[2];                 // b670
     void* unkb680[2];                  // b680
     char unkb690[0x100];               // b690
     CriticalSection unkb790;           // b790
@@ -106,13 +108,17 @@ struct Engine {
     char unk0000[0xE0];           // 0000
     bnet::OwnedPointer callable;  // 00e0  a functional, with its buffer
     char callableBuffer[0x60];    // 00f0
-    char unk0150[0x70];           // 0150
+    bnet::OwnedPointer onStopped;  // 0150  src: GUESS (high) (1412fef40 keeps the functional to call at the end), with its buffer
+    char onStoppedBuffer[0x60];   // 0160
     LibrarySettings settings;     // 01c0
-    bool isConstructed;           // 1a50
+    volatile char isConstructed;  // 1a50
     volatile char isStarting;     // 1a51
     volatile char isStarted;      // 1a52
-    char unk1a53[0x1D];           // 1a53
+    volatile char isStopping;     // 1a53  src: GUESS (high) (1412fef40)
+    volatile char isStopped;      // 1a54  src: GUESS (medium) (1412fbd80 waits for it)
+    char unk1a55[0x1B];           // 1a55
     bnet::OwnedPointer service;   // 1a70  a NetworkService
 };
 static_assert(offsetof(Engine, callable) == 0xE0 && offsetof(Engine, settings) == 0x1C0, "Engine layout");
+static_assert(offsetof(Engine, onStopped) == 0x150 && offsetof(Engine, isStopping) == 0x1A53, "Engine layout");
 static_assert(offsetof(Engine, isConstructed) == 0x1A50 && offsetof(Engine, service) == 0x1A70, "Engine layout");

@@ -37,6 +37,6 @@ extern "C" void sub_14133dff0(Md5* self, HashFormat format) {
         base64_encode_bhvr(digest, (char*)self->text.Get(), kDigestSize, 0);
     } else {
         FixedString_FixedString_Format_3e180(&self->text, "%08x%08x%08x%08x", digest[3], digest[2], digest[1], digest[0]);
-        ReversePairs((char*)self->text.Get(), self->text.length);
+        ReversePairs((char*)self->text.Get(), self->text.Length());
     }
 }

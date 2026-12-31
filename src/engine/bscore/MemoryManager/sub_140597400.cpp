@@ -28,11 +28,11 @@ extern "C" int sub_140597400(Struct_1405869a0* owner /* src: GUESS (low) */, lon
     } nameOut = {0, 0};  // src: GUESS (medium)
     (*(void (**)(void*, void*))(*(char**)target + 0x18))(target, &nameOut);
     Rec rec;  // src: GUESS (medium)
-    Rec_ctor_e7ac0(&rec, &target->unk50);
+    Rec_ctor_e7ac0(&rec, &target->versionNumber);
     const char* displayName = str_Empty_19;  // src: GUESS (medium)
     if (nameOut.p)
         displayName = nameOut.p;
-    int result = InstalledContent_AddEntry((InstalledContent*)g_pInstalledContent, (void*)reqCtx, owner, &rec, displayName, target->unk8F);  // src: GUESS (medium)
+    int result = InstalledContent_AddEntry((InstalledContent*)g_pInstalledContent, (void*)reqCtx, owner, &rec, displayName, target->isAchievementFriendly);  // src: GUESS (medium)
     if (result > 0) {
         // Map the callee's error range onto the status codes this function returns.
         if (result <= 3)

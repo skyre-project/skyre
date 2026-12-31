@@ -5,6 +5,7 @@
 extern "C" bool ReadJsonString_ee900(const JsonReadContext* context, const char* member, void* out, bool optional, bool nullAllowed);  // 1413ee900: reads a string
 
 extern "C" bool sub_14144b590(const void* json, void* businessID, long long* error, const void* request) {
-    JsonReadContext context = BeginJson("ConvertEligibilityEntitlement", json, error, request);
+    const JsonReadContext context = {"ConvertEligibilityEntitlement", json, error, request};
+    *error = 0;
     return ReadJsonString_ee900(&context, "business_id", businessID, false, false);
 }

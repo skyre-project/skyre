@@ -17,7 +17,7 @@ struct Struct_141391370_a1 {
 static_assert(sizeof(Struct_141391370_a1) == 0x38, "Struct_141391370_a1 layout");
 }
 
-extern "C" void sub_141391370(Struct_141391370_a1* self) {
+extern "C" void sub_141391370(Struct_141391370_a1* self) noexcept {
     try {
         typedef void (*CbFn)(void*);
         CbFn cb = *(CbFn*)&self->deleter;

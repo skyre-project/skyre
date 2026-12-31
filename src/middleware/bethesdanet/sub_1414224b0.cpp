@@ -112,9 +112,7 @@ extern "C" void sub_1414224b0(Struct_1414224b0_handler* self /* src: GUESS (high
     callback.callable.deleter = DestroyObject_224a0;
     callback.params.operationId = ~0ull;
     callback.params.answer.unk00 = -1;
-    bnet::SetEmpty(&callback.params.answer.text);
     callback.params.error = 0;
-    bnet::SetEmpty(&callback.params.message);
     callback.params.userData = nullptr;
     callback.hasAnswer = false;
     callback.vtbl = vtbl_141b00418;

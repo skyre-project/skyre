@@ -5,8 +5,8 @@
 #include "types/GString__DataDesc.h"
 #include "types/GFxSprite.h"
 #include "types/GMemoryHeap.h"
-#include "types/Struct_140d3e830.h"
-#include "types/Struct_140d3f930.h"
+#include "types/GFxMovieRoot__ReturnValueHolder.h"
+#include "types/GFxLoadQueueEntry.h"
 #include "types/GFxMovieRoot.h"
 #include <intrin.h>
 #include "global_names.h"  // global names
@@ -357,13 +357,13 @@ extern "C" void sub_140d3f930(GFxMovieRoot* self /* src: GUESS (medium) */) {
     }
     GHashSetBase_Clear_45370((long long*)&self->StickyVariables);
 
-    Struct_140d3e830* o = (Struct_140d3e830*)self->pRetValHolder;
+    GFxMovieRoot__ReturnValueHolder* o = (GFxMovieRoot__ReturnValueHolder*)self->pRetValHolder;
     if (o) {
-        if (o->unk00) HFree(o->unk00);
-        Struct_140d3f930_rcobj* rcobj = (Struct_140d3f930_rcobj*)o->unk28;
+        if (o->CharBuffer) HFree(o->CharBuffer);
+        Struct_140d3f930_rcobj* rcobj = (Struct_140d3f930_rcobj*)o->pEmptyString;
         int old = (rcobj->refCount)--;
         if (old == 1) GASStringNode_ReleaseNode(rcobj);
-        GArrayDataCC_dtor((void**)&o->strings);
+        GArrayDataCC_dtor((void**)&o->StringArray);
         HFree(o);
     }
 
@@ -387,16 +387,16 @@ extern "C" void sub_140d3f930(GFxMovieRoot* self /* src: GUESS (medium) */) {
         }
     }
 
-    for (Struct_140d3f930* j = (Struct_140d3f930*)(*(void**)&self->pLoadQueueHead); j; j = (Struct_140d3f930*)(*(void**)&self->pLoadQueueHead)) {
-        *(void**)&self->pLoadQueueHead = j->unk00;
-        if (j->cssLoader) RefCountImpl_Release(j->cssLoader);
+    for (GFxLoadQueueEntry* j = (GFxLoadQueueEntry*)(*(void**)&self->pLoadQueueHead); j; j = (GFxLoadQueueEntry*)(*(void**)&self->pLoadQueueHead)) {
+        *(void**)&self->pLoadQueueHead = j->pNext;
+        if (j->CSSHolder_Loader) RefCountImpl_Release(j->CSSHolder_Loader);
         GASValue_dtor((char*)((Struct_140d3f930_j*)j)->unkA0);
-        if (j->xmlLoader) RefCountImpl_Release(j->xmlLoader);
+        if (j->XMLHolder_Loader) RefCountImpl_Release(j->XMLHolder_Loader);
         GASValue_dtor((char*)((Struct_140d3f930_j*)j)->unk78);
-        GASValue_dtor((char*)&j->loadVarsTarget);
+        GASValue_dtor((char*)&j->LoadVarsHolder);
         GASValue_dtor((char*)((Struct_140d3f930_j*)j)->unk30);
-        ReleaseRc((char*)j->characterHandle);
-        GString__DataDesc* shared = (GString__DataDesc*)(j->url & ~3ULL);
+        ReleaseRc((char*)j->pCharacter);
+        GString__DataDesc* shared = (GString__DataDesc*)(j->URL & ~3ULL);
         if (_InterlockedExchangeAdd((volatile long*)(int*)&shared->RefCount, -1) == 1) HFree(shared);
         HFree(j);
     }

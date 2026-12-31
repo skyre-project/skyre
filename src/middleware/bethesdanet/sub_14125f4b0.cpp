@@ -32,10 +32,10 @@ struct AllocatorFunctor {
     BSTArray<ContentData>* array;       // 08
 };
 extern "C" char DAT_1417e16e8[];  // vtable of the functor
-extern "C" void sub_14126a3a0(ModDownload* self, const ModDetails* details);  // copies the other values
-extern "C" ContentData* BSPlatform_ContentId_ctor_5b430(ContentData* self, const char* text);  // 14125b430: constructor from a text
-extern "C" unsigned BSTArrayBase_AddUninitialized(unsigned* size, const AllocatorFunctor* allocator, unsigned capacity, unsigned itemSize);  // 140ce0a20: adds an item
-extern "C" void BSPlatform_BSBNETFile_ExecuteMarketplaceDownload(const ModDetails* details, void* unk088, void* unk098, void* unk0b0, void* unk138);  // 1412925d0
+extern "C" void sub_14126a3a0(ModDownload* self, const ModDetails* details) throw(...);  // copies the other values
+extern "C" ContentData* BSPlatform_ContentId_ctor_5b430(ContentData* self, const char* text) throw(...);  // 14125b430: constructor from a text
+extern "C" unsigned BSTArrayBase_AddUninitialized(unsigned* size, const AllocatorFunctor* allocator, unsigned capacity, unsigned itemSize) throw(...);  // 140ce0a20: adds an item
+extern "C" void BSPlatform_BSBNETFile_ExecuteMarketplaceDownload(const ModDetails* details, void* unk088, void* unk098, void* unk0b0, void* unk138) throw(...);  // 1412925d0
 
 struct TemporaryContent : ContentData {
     __forceinline ~TemporaryContent() { BSPlatform_ContentId_dtor(this); }
@@ -56,7 +56,7 @@ static __forceinline void Add(BSTArray<ContentData>* array, const ContentData* c
     BSPlatform_ContentId_ContentId_Copy(&array->data[index], content);
 }
 
-extern "C" void sub_14125f4b0(ModDownload* self, const ModDetails* details) {
+extern "C" void sub_14125f4b0(ModDownload* self, const ModDetails* details) throw(...) {
     self->vtbl->Reset(self);
     sub_14126a3a0(self, details);
     self->hasDetails = true;

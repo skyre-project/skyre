@@ -1,5 +1,6 @@
 // FloatingQuestMarker: the methods of the class, one per function of the original (docs/code-layout.md).
 // Layout: types/FloatingQuestMarker.h
+#include "types/CompassMarkers.h"
 #include "types/PlayerCharacter.h"
 #include "types/Struct_14093a090.h"
 #include "types/TESObjectREFR.h"
@@ -9,22 +10,6 @@
 #include <stdint.h>
 #include "types/HUDObject.h"
 #include "global_names.h"  // global names
-
-namespace {
-// Struct_140939480_DAT_1432567b0_el: the fields this code uses; src: SHAPE (2 accesses, class not known)
-struct Struct_140939480_DAT_1432567b0_el {
-    unsigned char unk00[0xC];  // 00
-};
-}
-
-namespace {
-// Struct_140939480_DAT_1432567b0_el_2: the fields this code uses; src: SHAPE (1 accesses, class not known)
-struct Struct_140939480_DAT_1432567b0_el_2 {
-    unsigned char _pad_0[0x40];
-    double markerFrame;                       // 40  src: GUESS (medium)
-    unsigned char _pad_48[0x18];        // 48
-};
-}
 
 namespace {
 // Struct_14093a090_unk28: the part of an object this function uses; src: SHAPE (a view, class not known)
@@ -194,10 +179,10 @@ void FloatingQuestMarker::Update() {
         if (!bShowFloatingQuestMarkers_GamePlay)
             continue;
 
-        float* marker = (float*)&((Struct_140939480_DAT_1432567b0_el*)g_FloatingQuestMarker_Update_pGFxValue)[(size_t)markerIndex];  // src: GUESS (medium) marker position block
-        if (NiPoint3_ZERO == marker[0x498] &&
-            g_HighProcessData_ctor_float == marker[0x499] &&
-            g_HighProcessData_ctor_float_2 == marker[0x49A]) {
+        NiPoint3& marker = ((CompassMarkers*)g_FloatingQuestMarker_Update_pGFxValue)->positions[markerIndex];  // src: GUESS (medium)
+        if (NiPoint3_ZERO == marker.x &&
+            g_HighProcessData_ctor_float == marker.y &&
+            g_HighProcessData_ctor_float_2 == marker.z) {
             continue;
         }
 
@@ -210,7 +195,7 @@ void FloatingQuestMarker::Update() {
             NiCamera_WorldPtToScreenPt3(
                 g_UIMessageQueue_CaptureSharedState_vector,
                 g_UIMessageQueue_CaptureSharedState_vector_2,
-                marker + 0x498,
+                &marker.x,
                 &outXY[0],
                 &outXY[1],
                 &outZ,
@@ -218,10 +203,10 @@ void FloatingQuestMarker::Update() {
         }
 
         PlayerCharacter* cam = g_pPlayer;  // src: GUESS (medium) camera reference
-        float* pos = (float*)&((Struct_140939480_DAT_1432567b0_el*)g_FloatingQuestMarker_Update_pGFxValue)[(size_t)markerIndex];  // src: GUESS (medium) marker position
-        float dz = pos[0x49A] - cam->data.location.z;  // src: GUESS (medium) offset to camera
-        float dy = pos[0x499] - cam->data.location.y;  // src: GUESS (medium) offset to camera
-        float dx = pos[0x498] - cam->data.location.x;  // src: GUESS (medium) offset to camera
+        const NiPoint3& pos = ((CompassMarkers*)g_FloatingQuestMarker_Update_pGFxValue)->positions[markerIndex];  // src: GUESS (medium)
+        float dz = pos.z - cam->data.location.z;  // src: GUESS (medium) offset to camera
+        float dy = pos.y - cam->data.location.y;  // src: GUESS (medium) offset to camera
+        float dx = pos.x - cam->data.location.x;  // src: GUESS (medium) offset to camera
         float dist = _mm_cvtss_f32(_mm_sqrt_ss(_mm_set_ss(dx * dx + dy * dy + dz * dz)));  // src: GUESS (medium) distance to camera
 
         float screenY = (this->screenBottom - this->screenTop) * (kFloat_1_copy10 - outXY[1]) + this->screenTop;  // src: GUESS (medium) screen Y
@@ -235,7 +220,7 @@ void FloatingQuestMarker::Update() {
             GFxValue* arr = (GFxValue*)(*(void**)&this->markerClips);  // src: GUESS (medium) GFxValue array of markers
             if ((arr[visibleIndex].type & 0x8F) == 8) {
                 GFxValue val(arr[visibleIndex]);  // src: GUESS (medium) copy of marker value
-                int frame = (int)(long long)((Struct_140939480_DAT_1432567b0_el_2*)g_FloatingQuestMarker_Update_pGFxValue)[(size_t)markerIndex].markerFrame;  // src: GUESS (medium) frame index from marker data
+                int frame = (int)(long long)((CompassMarkers*)g_FloatingQuestMarker_Update_pGFxValue)->markers.values[markerIndex][2].number;  // src: GUESS (medium) frame index from marker data
                 GFxValue_ObjectInterface_GotoAndPlay_f5dc0((void**)val.objManager, val.value, frame, 1);
 
                 GFxDisplayInfo dinfo;  // src: GUESS (medium) display info for update

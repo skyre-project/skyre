@@ -24,9 +24,9 @@ struct Struct_141433f70_self {
 static_assert(sizeof(Struct_141433f70_self) == 0x190, "Struct_141433f70_self layout");
 }
 
-extern "C" void bnet_SharedMutex_lock();  // 1413821f0
-extern "C" void bnet_SharedMutex_unlock();  // 141382250
-extern "C" void bnet_SetStepResult_25170(void*, unsigned int, void*, void*);  // 141425170
+extern "C" void bnet_SharedMutex_lock() throw(...);  // 1413821f0
+extern "C" void bnet_SharedMutex_unlock() throw(...);  // 141382250
+extern "C" void bnet_SetStepResult_25170(void*, unsigned int, void*, void*) throw(...);  // 141425170
 
 namespace {
 struct LockGuard {
@@ -40,7 +40,7 @@ struct LockGuard {
 };
 }
 
-extern "C" void sub_141433f70(Struct_141433f70_self* self, Struct_141433f70_a2* result /* src: GUESS (medium) */) {
+extern "C" void sub_141433f70(Struct_141433f70_self* self, Struct_141433f70_a2* result /* src: GUESS (medium) */) throw(...) {
     LockGuard g((char*)&self->lock);
     bnet_SetStepResult_25170(self->operation, 5u, result->unk10, &result->unk18);
     self->progress = self->progressStep + self->progress;

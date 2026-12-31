@@ -13,6 +13,6 @@ extern "C" void sub_140a7e770(Json::ObjectValues* map, Json::Node* branch) {
         Json_Value_dtor(&node->value);
         if (node->key.text && node->key.policy == Json::CZString::duplicate)
             free(node->key.text);
-        operator_delete_sized(node);
+        operator_delete_sized(node, sizeof(Json::Node));
     }
 }

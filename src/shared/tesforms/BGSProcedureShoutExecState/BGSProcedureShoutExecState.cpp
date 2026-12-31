@@ -151,7 +151,7 @@ BGSProcedureShoutExecState* BGSProcedureShoutExecState::Construct() {
         this->shouterHandle = BSUntypedPointerHandle_16_10_hNull;
         ScriptEventSourceHolder* holder = (ScriptEventSourceHolder*)ScriptEventSourceHolder::GetSingleton();  // src: GUESS (medium) (ScriptEventSourceHolder singleton)
         // registers the event sink with the holder's event-source sub-object at +0xe18
-        ::BSTEventSource_TESSpellCastEvent_RegisterSink(&holder->__vftable_BSTEventSource__E18, &(*(void**)&static_cast<BSTEventSinkT<TESSpellCastEvent>&>(*this)));
+        ::BSTEventSource_TESSpellCastEvent_RegisterSink(&static_cast<BSTEventSourceT<TESSpellCastEvent>&>(*holder), &(*(void**)&static_cast<BSTEventSinkT<TESSpellCastEvent>&>(*this)));
     } catch (...) {
         throw;
     }

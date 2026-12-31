@@ -7,7 +7,7 @@
 #include "types/GImage.h"
 #include "public_slots.h"
 #include "types/GMemoryHeap.h"
-#include "types/Struct_140dda710.h"
+#include "types/GFxLoadProcess.h"
 #include "types/GFxRasterImage.h"
 #include "skd_ints.h"
 #include "global_names.h"  // global names
@@ -113,11 +113,11 @@ __forceinline void Read(char* zs, char* a1, char* buf, unsigned size, int fmt, i
 }
 
 // locals: src: GUESS (confidence: low) (named from their use)
-extern "C" void sub_140e0bbb0(Struct_140dda710* loader /* src: GUESS (medium) */, unsigned* tagInfo /* src: GUESS (medium) */) {
+extern "C" void sub_140e0bbb0(GFxLoadProcess* loader /* src: GUESS (medium) */, unsigned* tagInfo /* src: GUESS (medium) */) {
     unsigned short tagId = GFxLoadProcess_ReadU16((char*)loader);  // src: GUESS (medium)
-    Struct_140e0bbb0_stream* stream = (Struct_140e0bbb0_stream*)loader->unk3E8;  // src: GUESS (medium)
+    Struct_140e0bbb0_stream* stream = (Struct_140e0bbb0_stream*)loader->pAltStream;  // src: GUESS (medium)
     if (!stream)
-        stream = (Struct_140e0bbb0_stream*)&loader->unk48;
+        stream = (Struct_140e0bbb0_stream*)loader->ProcessInfo.Stream;
     unsigned readPos = stream->readPos;  // src: GUESS (medium)
     int avail = stream->dataSize - (int)readPos;  // src: GUESS (medium)
     stream->unusedBits = 0;
@@ -130,21 +130,21 @@ extern "C" void sub_140e0bbb0(Struct_140dda710* loader /* src: GUESS (medium) */
     long long width = (unsigned short)GFxLoadProcess_ReadU16((char*)loader);  // src: GUESS (medium)
     int height = (unsigned short)GFxLoadProcess_ReadU16((char*)loader);  // src: GUESS (medium)
     unsigned savedId = tagId;  // src: GUESS (medium)
-    GFxLogBase_LogParse_2b8b0(&loader->unk20[0], "  DefBitsLossless2: tagInfo.TagType = %d, id = %d, fmt = %d, w = %d, h = %d\n",
+    GFxLogBase_LogParse_2b8b0(&loader->unk20, "  DefBitsLossless2: tagInfo.TagType = %d, id = %d, fmt = %d, w = %d, h = %d\n",
                               *tagInfo, (unsigned)tagId, format, (int)width, height);
-    Struct_140e0bbb0_zlibOwner* zlibOwner = (Struct_140e0bbb0_zlibOwner*)loader->unk18;  // src: GUESS (medium)
+    Struct_140e0bbb0_zlibOwner* zlibOwner = (Struct_140e0bbb0_zlibOwner*)loader->pLoadStates;  // src: GUESS (medium)
     GFxRasterImage* image = nullptr;  // src: GUESS (medium)
     void* heap;  // src: GUESS (medium)
     Opaque_140e0bbb0_zlibState* zlibState = (Opaque_140e0bbb0_zlibState*)zlibOwner->zlibState;  // src: GUESS (medium)
     if (!zlibState) {
-        GFxLogBase_GFxLoadProcess_LogError((long long)&loader->unk20[0], "Error: GFxZlibState is not set - can't load zipped image data\n");
+        GFxLogBase_GFxLoadProcess_LogError((long long)&loader->unk20, "Error: GFxZlibState is not set - can't load zipped image data\n");
         goto LABEL_67;
     }
 
-    if (GFxLoadStates_GetBindImageCreator((char*)zlibOwner, loader->unk340))
+    if (GFxLoadStates_GetBindImageCreator((char*)zlibOwner, loader->LoadFlags))
         heap = GMemory_pGlobalHeap;
     else
-        heap = GFxMovieDataDef_LoadTaskData_GetImageHeap((char*)loader->unk38);
+        heap = GFxMovieDataDef_LoadTaskData_GetImageHeap((char*)loader->pLoadData);
     if (*tagInfo == 0x14) {
         image = (GFxRasterImage*)GImage_CreateImage(2, (int)(unsigned)width, (int)(unsigned)height, heap);
         switch ((unsigned char)format) {

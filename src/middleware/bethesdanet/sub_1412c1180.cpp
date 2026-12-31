@@ -19,7 +19,7 @@ struct IAllocatorFunctor {
     void* alloc;
 };
 
-extern "C" unsigned BSTArrayBase_AddUninitialized(unsigned* size, IAllocatorFunctor* alloc, unsigned cap, unsigned arg);  // 140ce0a20
+extern "C" unsigned BSTArrayBase_AddUninitialized(unsigned* size, IAllocatorFunctor* alloc, unsigned cap, unsigned arg) throw(...);  // 140ce0a20
 
 namespace {
 struct Functor : IAllocatorFunctor {
@@ -38,7 +38,7 @@ struct PtrArray {
 };
 }  // namespace
 
-extern "C" void sub_1412c1180(Struct_1412c1180_a1* self /* src: GUESS (medium) */, void* item /* src: GUESS (medium) */) {
+extern "C" void sub_1412c1180(Struct_1412c1180_a1* self /* src: GUESS (medium) */, void* item /* src: GUESS (medium) */) noexcept {
     PtrArray* arr = (PtrArray*)&self->elements;
     {
         Functor func(arr);

@@ -1,13 +1,9 @@
 // name: ConvertCollectionDownloadInfo  // src: EXE (the name it gives itself in its messages)
 // Reads where a collection can be downloaded for one platform: the release for the client and the one for the server.
+#include "bnet_mods.h"
 #include "bnet_b_json_readers.h"
 
-struct CollectionDownloadInfo {
-    char client[0xA8];                  // 000
-    char server[0xA8];                  // 0A8
-    long long hardwarePlatform;         // 150
-};
-static_assert(offsetof(CollectionDownloadInfo, hardwarePlatform) == 0x150, "CollectionDownloadInfo layout");
+using bnet::Mods::CollectionDownloadInfo;
 
 using PlatformResult = bnet::Optional<long long>;
 
@@ -22,7 +18,7 @@ extern "C" void sub_1413fe640(const void* json, CollectionDownloadInfo* info, lo
         return;
     const void* release;
     if (FindJsonMemberDefault(json, "client", &release) == bnet::kJsonFound)
-        ConvertBinaryCollectionReleaseInfo(release, info->client, error, request);
+        ConvertBinaryCollectionReleaseInfo(release, &info->client, error, request);
     if (FindJsonMemberDefault(json, "server", &release) == bnet::kJsonFound)
-        ConvertBinaryCollectionReleaseInfo(release, info->server, error, request);
+        ConvertBinaryCollectionReleaseInfo(release, &info->server, error, request);
 }

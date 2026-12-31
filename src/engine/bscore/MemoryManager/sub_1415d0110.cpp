@@ -20,15 +20,6 @@ struct Struct_1415d0110_container {
 static_assert(sizeof(Struct_1415d0110_container) == 0x48, "Struct_1415d0110_container layout");
 }
 
-namespace {
-// Struct_1415d0110_entry: a record only this function uses, as far as it is known; src: SHAPE (class not known)
-struct Struct_1415d0110_entry {
-    unsigned char _pad_0[0x60];
-    void* entryName;  // 60  src: GUESS (low)
-};
-static_assert(sizeof(Struct_1415d0110_entry) == 0x68, "Struct_1415d0110_entry layout");
-}
-
 struct BSStr {
     void* p;
     int n;
@@ -59,7 +50,7 @@ extern "C" char sub_1415d0110(Struct_1415d0110_container* container /* src: GUES
     BSStr& keyStorage = keyStorage_s.a;  // src: GUESS (medium)
     keyStorage.p = nullptr;
     keyStorage.n = 0;
-    const char* keyName = (const char*)query->name;  // src: GUESS (medium)
+    const char* keyName = query->name.data;  // src: GUESS (medium)
     if (!keyName)
         keyName = str_Empty_19;
     BSString_Set_0d710(&keyStorage, keyName, 0);
@@ -75,10 +66,10 @@ extern "C" char sub_1415d0110(Struct_1415d0110_container* container /* src: GUES
         if (keyData)
             entrySrc = (const char*)keyData;
         BSString_Set_0d710(&entryStr, entrySrc, 0);
-        Struct_1415d0110_entry* entry = (Struct_1415d0110_entry*)((char**)container->entries)[idx];  // src: GUESS (medium)
+        NamedObjectRecord* entry = (NamedObjectRecord*)((char**)container->entries)[idx];  // src: GUESS (medium)
         const char* entryName = str_Empty_19;  // src: GUESS (medium)
-        if (entry->entryName)
-            entryName = (const char*)entry->entryName;
+        if (entry->name.data)
+            entryName = entry->name.data;
         const char* entryChars = str_Empty_19;  // src: GUESS (medium)
         char* entryData = (char*)entryStr.p;  // src: GUESS (medium)
         if (entryData)

@@ -1,6 +1,7 @@
 // name: BSPlatform::Mods_CreateCollection  // src: GUESS (confidence: medium) (writes the text "bnet::Mods::CreateCollection" to the log for the service call it makes)
 // sub_1412c51e0: bnet::Mods::CreateCollection
-#include "types/MemoryManager.h"
+#include "bnet_mods.h"
+#include "bs_user_collection.h"
 #include <stdint.h>
 #include <stddef.h>
 #include <intrin.h>
@@ -16,55 +17,31 @@ struct Struct_1412c51e0_a1 {
 static_assert(sizeof(Struct_1412c51e0_a1) == 0x10, "Struct_1412c51e0_a1 layout");
 }
 
-extern "C" void* MemoryManager_Allocate_size_align_aligned(char* mm, unsigned long long size, unsigned align, bool aligned);  // 140cde250
 extern "C" char BSPlatform_BSBethesdaPlatform_IsAvailable(char* self);  // 141252f90
-extern "C" void BSPlatform_BSUserCollection_SetFromMods(void* src, void* dst);  // 141277a60
+extern "C" void BSPlatform_BSUserCollection_SetFromMods(const BSTArray<usercontent::CollectionItem>* mods, bnet::Mods::CreateCollectionParameters* parameters);  // 141277a60
 extern "C" void std_shared_ptr_dtor_84e80(void** self);  // 141284e80
 extern "C" void BSPlatform_BSAsyncRequestMap_SetRequestName(void* a, const char* name, unsigned long long unused3, unsigned long long unused4);  // 1412b1d50
 extern "C" unsigned char BSPlatform_BSAsyncRequestMap_Add(long long a, unsigned long long b);  // 1412b2ab0
 extern "C" void sub_1412b71c0();
 extern "C" void* BSPlatform_BSAsyncRequest_ctor_c8280(void* self, void* res, void* cb);  // 1412c8280
-extern "C" void bnet_Mods_CreateCollectionParameters_dtor(void* self);  // 1412c8820
+extern "C" void bnet_Mods_CreateCollectionParameters_dtor(bnet::Mods::CreateCollectionParameters* self);  // 1412c8820
 extern "C" void DestroyObject_cbb70(void*** a);  // 1412cbb70
-extern "C" void* sub_1412dfc70(void* out, void* ctx, void* req, void* cb);
+extern "C" void* sub_1412dfc70(void* out, void* ctx, const bnet::Mods::CreateCollectionParameters* parameters, void* cb);
 
 extern "C" void* vtbl_141adfda8[];
 extern "C" void* vtbl_141ae0340[];
-extern "C" char DAT_14369a810[];
-extern "C" int DAT_14369ac98;
 
 namespace {
 
-struct ReqData {
-    unsigned char buf[0x7D0];
-    __forceinline ReqData(void* a2) {
-        *(uint64_t*)(buf + 0x008) = 0;
-        *(uint8_t*)(buf + 0x010) = 0;
-        *(uint64_t*)(buf + 0x110) = 0;
-        _mm_storeu_si128((__m128i*)(buf + 0x120), _mm_setzero_si128());
-        *(uint8_t*)(buf + 0x130) = 0;
-        *(uint64_t*)(buf + 0x118) = 0;
-        *(uint64_t*)(buf + 0x170) = 0;
-        _mm_storeu_si128((__m128i*)(buf + 0x180), _mm_setzero_si128());
-        *(uint8_t*)(buf + 0x190) = 0;
-        *(uint64_t*)(buf + 0x178) = 0;
-        *(uint64_t*)(buf + 0x290) = 0;
-        _mm_storeu_si128((__m128i*)(buf + 0x2A0), _mm_setzero_si128());
-        *(uint8_t*)(buf + 0x2B0) = 0;
-        *(uint64_t*)(buf + 0x298) = 0;
-        _mm_storeu_si128((__m128i*)(buf + 0x3B0), _mm_setzero_si128());
-        _mm_storeu_si128((__m128i*)(buf + 0x3C0), _mm_setzero_si128());
-        *(uint64_t*)(buf + 0x418) = 0;
-        _mm_storeu_si128((__m128i*)(buf + 0x420), _mm_setzero_si128());
-        *(uint64_t*)(buf + 0x430) = 0;
-        *(uint8_t*)(buf + 0x618) = 0;
-        *(uint8_t*)(buf + 0x624) = 0;
-        *(uint8_t*)(buf + 0x7C8) = 0;
-        BSPlatform_BSUserCollection_SetFromMods(a2, buf);
+struct Parameters {  // the values of the new collection
+    union {
+        bnet::Mods::CreateCollectionParameters value;
+    };
+    __forceinline explicit Parameters(const BSTArray<usercontent::CollectionItem>* mods) {
+        new (&value) bnet::Mods::CreateCollectionParameters;
+        BSPlatform_BSUserCollection_SetFromMods(mods, &value);
     }
-    __forceinline ~ReqData() {
-        bnet_Mods_CreateCollectionParameters_dtor(buf);
-    }
+    __forceinline ~Parameters() { bnet_Mods_CreateCollectionParameters_dtor(&value); }
 };
 
 struct ResultObj {
@@ -111,10 +88,7 @@ struct CallbackObj {
 struct AllocTask {
     unsigned char pad[0x88];
     static void* operator new(size_t sz) {
-        if (MemoryManager_Instance_uiinitFence != 2) {
-            ((MemoryManager*)MemoryManager_Instance_cbuffer)->OneTimeInit(&MemoryManager_Instance_uiinitFence);
-        }
-        return MemoryManager_Allocate_size_align_aligned(MemoryManager_Instance_cbuffer, sz, 0, false);
+        return GameAllocate(sz);
     }
     static void operator delete(void*, size_t) noexcept {}
     __forceinline AllocTask(void* res, void* a3) {
@@ -136,16 +110,16 @@ struct Arg3Guard {
 }  // namespace
 
 // locals: src: GUESS (confidence: medium) (named from their use)
-extern "C" uint64_t sub_1412c51e0(Struct_1412c51e0_a1* owner /* src: GUESS (medium) */, void* collection /* src: GUESS (low) */, char* onResult /* src: GUESS (low) */) {
+extern "C" uint64_t sub_1412c51e0(Struct_1412c51e0_a1* owner /* src: GUESS (medium) */, const BSTArray<usercontent::CollectionItem>* mods, char* onResult /* src: GUESS (low) */) {
     Arg3Guard g3{onResult};
     uint64_t result = 0xFFFFFFFFFFFFFFFFULL;
     if (BSPlatform_BSBethesdaPlatform_IsAvailable(owner->platform)) {
-        ReqData req(collection);
+        Parameters parameters(mods);
         ResultObj res;
         {
             CallbackObj cb;
             void** context = ((void** (*)())sub_1412b71c0)();
-            sub_1412dfc70(&res, *context, req.buf, cb.buf);
+            sub_1412dfc70(&res, *context, &parameters.value, cb.buf);
         }
         result = res.handle;
         if (result != 0xFFFFFFFFFFFFFFFFULL) {

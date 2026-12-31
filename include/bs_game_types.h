@@ -23,7 +23,7 @@ template <class T> struct BSTArray {
 static_assert(sizeof(BSTArray<BSString>) == 0x18, "BSTArray layout");
 
 extern "C" char DAT_141b58020[];                                                                     // an empty text
-extern "C" bool BSString_Set_0d710(BSString* self, const char* text, unsigned length);  // 14010d710: Set; 0: measure the text
+extern "C" bool BSString_Set_0d710(BSString* self, const char* text, unsigned length) throw(...);  // 14010d710: Set; 0: measure the text
 extern "C" void FreeBlockAndNull(BSString* self);  // 14010d6a0: destructor
 extern "C" void BSTArrayHeapAllocator_Deallocate(void* array);  // 140ce0ed0: gives the array's block back
 extern "C" void BSTArrayBase_MoveItems(void* size, void* data, unsigned to, unsigned from, unsigned count, unsigned itemSize);  // 140ce0980: moves items
@@ -37,7 +37,7 @@ extern "C" void* ScrapHeap_Allocate(void* scrapHeap, size_t bytes, size_t alignm
 extern "C" void ScrapHeap_Deallocate(void* scrapHeap, void* block);  // 140cdfc60
 
 __forceinline const char* TextOf(const char* text) {
-    return text ? text : DAT_141b58020;
+    return text ? text : "";
 }
 
 __forceinline void* MemoryManager() {

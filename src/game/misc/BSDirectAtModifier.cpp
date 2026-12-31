@@ -11,37 +11,6 @@
 #include "types/hkbCharacter.h"
 
 namespace {
-// BSDirectAtModifier with all its members; src: EXE (the class's list of members: names, types and offsets)
-struct DirectAtModifier : hkbModifier {
-    bool directAtTarget;                // 50
-    int16_t sourceBoneIndex;            // 52
-    int16_t startBoneIndex;             // 54
-    int16_t endBoneIndex;               // 56
-    float limitHeadingDegrees;          // 58
-    float limitPitchDegrees;            // 5C
-    float offsetHeadingDegrees;         // 60
-    float offsetPitchDegrees;           // 64
-    float onGain;                       // 68
-    float offGain;                      // 6C
-    __m128 targetLocation;              // 70
-    uint32_t userInfo;                  // 80
-    bool directAtCamera;                // 84
-    float directAtCameraX;              // 88
-    float directAtCameraY;              // 8C
-    float directAtCameraZ;              // 90
-    bool active;                        // 94
-    float currentHeadingOffset;         // 98
-    float currentPitchOffset;           // 9C
-    float timeStep;                     // A0
-    void* pSkeletonMemory;              // A8
-    bool hasTarget;                     // B0
-    __m128 directAtTargetLocation;      // C0
-    clib::hkArrayOf<int16_t> boneChainIndices;  // D0
-};
-static_assert(sizeof(DirectAtModifier) == 0xE0, "DirectAtModifier layout");
-}
-
-namespace {
 // Struct_140bb6830_x50: the fields this code uses; src: SHAPE (1 accesses, class not known)
 struct Struct_140bb6830_x50 {
     unsigned char _pad_0[0x20];
@@ -127,7 +96,7 @@ extern "C" __int64 hkbContext_getWorldUpWS(__int64* self);  // 140acaea0
 extern "C" void BSDirectAtModifierUtils_modifyInternal(long long self, __int64 a2, __int64 refFrame, __int64 forwardDir, __int64 output);  // 140bbdc20
 extern "C" void crt_global_delete(void* block, unsigned int size);  // 141177a80
 extern "C" void BSDirectAtModifier_dtor(void*, unsigned int);  // 140bb6a60
-extern "C" void* hkbNode_ctor(void** self, Struct_140adbd30* src);
+extern "C" void* hkbNode_ctor(void** self, const void* src);
 extern "C" char DAT_1419de6c8[];
 struct Obj;
 extern "C" char DAT_1420bce08[];
@@ -146,8 +115,8 @@ BSDirectAtModifier* BSDirectAtModifier::Construct() {
     this->areBindablesCached = 0;
     *(void**)self = hkbNode_vftable;
     hkStringPtr_ctor_a77c0((char*)&self->name);  // embedded subobject init, src: GUESS (low)
-    this->skeletonMemory = 0;
-    this->id = 0xFFFF;
+    this->skeletonMemory = nullptr;
+    (int16_t&)this->id = -1;
     *(void**)self = BSDirectAtModifier_vftable;
     return self;  // ctor convention: returns this, src: GUESS (low)
 }
@@ -172,14 +141,14 @@ void BSDirectAtModifier::Update(void** context /* name src: FO4_PDB */, float ti
     this->hasTarget = this->directAtTarget;
     this->timeStep = timestep;
     if (BSIDirectAtModifierSingleton_pInstanceS)
-        ((BSIDirectAtModifierSingleton*)BSIDirectAtModifierSingleton_pInstanceS)->GetTargetInfoImpl((hkbContext*)context, &this->hasTarget, &this->targetLocation[0], this->userInfo);
+        ((BSIDirectAtModifierSingleton*)BSIDirectAtModifierSingleton_pInstanceS)->GetTargetInfoImpl((hkbContext*)context, &this->hasTarget, (uint8_t*)&this->directAtTargetLocation, this->userInfo);
     Struct_140bb6790_obj* character = (Struct_140bb6790_obj*)*context;  // src: GUESS (low)
     Opaque_140bb6790_graph* graph = (Opaque_140bb6790_graph*)character->setup->unk20;  // src: GUESS (medium)
     if (graph) {
         short to = this->startBoneIndex;  // src: GUESS (medium)
         short from = this->endBoneIndex;  // src: GUESS (medium)
-        this->boneChainIndicesSize = 0;
-        hkaSkeletonUtils_getBoneChain(&ok, (char*)graph, to, from, (ShortArr*)&this->boneChainIndicesData);
+        this->boneChainIndices.size = 0;
+        hkaSkeletonUtils_getBoneChain(&ok, (char*)graph, to, from, (ShortArr*)&this->boneChainIndices);
     }
 }
 
@@ -218,10 +187,13 @@ BSDirectAtModifier* BSDirectAtModifier::DeletingDtor(unsigned int flagBits /* sr
     BSDirectAtModifier_dtor(this, flagBits);
     if ((flags & 1) == 0)
         return this;
-    if ((flags & 4) != 0) {
-        crt_global_delete(this, 0xE0);
+    if ((flags & 4) == 0) {
+        const unsigned size = this->memSizeAndFlags == 0xFFFF ? 0xE0 : this->memSizeAndFlags;
+        ((hkMemoryRouter*)TlsGetValue(hkMemoryRouter_s_memoryRouter))->heap->blockFree(this, size);
         return this;
     }
+    crt_global_delete(this, 0xE0);
+    return this;
     unsigned short rawUnk08 = this->memSizeAndFlags;  // src: GUESS (low) value of unk08 as read
     unsigned int index;  // src: GUESS (low) 0xFFFF maps to 0xE0 default
     if (rawUnk08 == 0xFFFF)
@@ -238,7 +210,7 @@ BSDirectAtModifier* BSDirectAtModifier::DeletingDtor(unsigned int flagBits /* sr
 // Starts from no turn at all.
 uint64_t BSDirectAtModifier::Activate_140bb66f0() {
     SKD_FN(140bb66f0);
-    DirectAtModifier* const self = (DirectAtModifier*)this;
+    BSDirectAtModifier* const self = this;
     self->active = self->enable;
     self->currentHeadingOffset = 0.0f;
     self->currentPitchOffset = 0.0f;
@@ -247,10 +219,10 @@ uint64_t BSDirectAtModifier::Activate_140bb66f0() {
 
 // sub_140bb6920  name: BSDirectAtModifier::BSDirectAtModifier  // src: LE_MAP (??0BSDirectAtModifier@@IAE@ABV0@@Z, matched by the vtables it references: BSDirectAtModifier,hkbModifier)
 // sub_140bb6920: BSDirectAtModifier copy constructor (hkbModifier base copy, then field copy)
-void* BSDirectAtModifier::Construct_140bb6920(Struct_140adbd30* mod /* name src: FO4_PDB */) {
+void* BSDirectAtModifier::Construct_140bb6920(const BSDirectAtModifier* mod /* name src: FO4_PDB */) {
     SKD_FN(140bb6920);
-    DirectAtModifier* const self = (DirectAtModifier*)this;
-    const DirectAtModifier* const source = (const DirectAtModifier*)mod;
+    BSDirectAtModifier* const self = this;
+    const BSDirectAtModifier* const source = mod;
     hkbNode_ctor((void**)self, mod);
     *(void**)self = hkbModifier_vftable;
     self->enable = source->enable;
@@ -275,7 +247,7 @@ void* BSDirectAtModifier::Construct_140bb6920(Struct_140adbd30* mod /* name src:
     self->currentHeadingOffset = source->currentHeadingOffset;
     self->currentPitchOffset = source->currentPitchOffset;
     self->timeStep = source->timeStep;
-    self->pSkeletonMemory = nullptr;  // not copied, nor are the bones
+    self->skeletonMemory = nullptr;  // not copied, nor are the bones
     self->hasTarget = source->hasTarget;
     self->directAtTargetLocation = source->directAtTargetLocation;
     self->boneChainIndices.data = nullptr;
@@ -287,7 +259,7 @@ void* BSDirectAtModifier::Construct_140bb6920(Struct_140adbd30* mod /* name src:
 // sub_140bb6a60  name: BSDirectAtModifier::~BSDirectAtModifier  // src: LE_MAP (??1BSDirectAtModifier@@UAE@XZ, Diaphora SE-LE pick (sharded run), its LE name = the FO4 name (exact key); FO4 side agrees: Diaphora SE-FO4 run 1)
 void BSDirectAtModifier::Destruct_140bb6a60() {
     SKD_FN(140bb6a60);
-    DirectAtModifier* const self = (DirectAtModifier*)this;
+    BSDirectAtModifier* const self = this;
     const int capacityAndFlags = self->boneChainIndices.capacityAndFlags;
     self->boneChainIndices.size = 0;
     if (capacityAndFlags >= 0)  // the array owns its memory
@@ -301,7 +273,7 @@ void BSDirectAtModifier::Destruct_140bb6a60() {
 // sub_140bb6570  name: BSDirectAtModifier::BSDirectAtModifier  // src: FO4_PDB (??0BSDirectAtModifier@@QEAA@XZ, best candidate within its source file (tools: small pool), confidence: low: score 7.8, 3.4 above the next one)
 char* BSDirectAtModifier::Construct_140bb6570() {
     SKD_FN(140bb6570);
-    DirectAtModifier* const self = (DirectAtModifier*)this;
+    BSDirectAtModifier* const self = this;
     self->memSizeAndFlags = 0xFFFF;
     self->referenceCount = 1;
     self->variableBindingSet = nullptr;
@@ -326,7 +298,7 @@ char* BSDirectAtModifier::Construct_140bb6570() {
     self->offsetPitchDegrees = 0.0f;
     self->onGain = 0.05f;
     self->offGain = 0.05f;
-    self->targetLocation = _mm_setzero_ps();
+    _mm_storeu_ps(&self->targetLocation.x, _mm_setzero_ps());
     self->userInfo = 0;
     self->directAtCamera = false;
     self->directAtCameraX = 0.0f;
@@ -336,9 +308,9 @@ char* BSDirectAtModifier::Construct_140bb6570() {
     self->currentHeadingOffset = 0.0f;
     self->currentPitchOffset = 0.0f;
     self->timeStep = 0.0f;
-    self->pSkeletonMemory = nullptr;
+    self->skeletonMemory = nullptr;
     self->hasTarget = false;
-    self->directAtTargetLocation = _mm_setzero_ps();
+    _mm_storeu_ps(&self->directAtTargetLocation.x, _mm_setzero_ps());
     self->boneChainIndices.data = nullptr;
     self->boneChainIndices.size = 0;
     self->boneChainIndices.capacityAndFlags = 0x80000000;

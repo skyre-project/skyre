@@ -4,6 +4,7 @@
 #pragma once
 #include "bnet_b_fixed_string.h"
 #include "bnet_json.h"
+#include "bnet_optional.h"
 
 extern "C" int DAT_1420d5040;                                                  // the number of the "BDK Internal" log channel
 extern "C" void bnet_Log_BDK_Internal(int level, const char* text, ...);  // 1412d7c70: log, that channel
@@ -27,6 +28,8 @@ constexpr long long kJsonErrorInvalid = 0x1000000010002;
 struct JsonText {
     const char* text;  // 00
     size_t length;     // 08
+
+    __forceinline JsonText() : text(nullptr), length(0) {}
 };
 
 // Logs on the channel "BDK Internal", as errors.
@@ -34,14 +37,19 @@ template <class... Args> __forceinline void LogJsonError(const char* text, Args.
     Log(DAT_1420d5040, bnet_Log_BDK_Internal, bnet_ReportLog_bdk_internal, 1, text, args...);
 }
 
+// The text of the message that a request carries.
+__forceinline const char* RequestMessage(const void* request) {
+    return (const char*)request + 0x10;
+}
+
 // Logs the message that the request already has.
-__forceinline void LogJsonMessage(const JsonReadContext* context) {
-    if (bnet_Logger_IsMuted(DAT_1420d5040, 1))
-        return;
-    if (IsLogged(DAT_1420d5040, 1))
-        bnet_Log_BDK_Internal(1, "JSON response error in %s", (const char*)context->request + 0x10);
-    if (bnet_Logger_GoesToReport(1, DAT_1420d5040))
-        bnet_ReportLog_bdk_internal(1, "JSON response error in %s", (const char*)context->request + 0x10);
+__forceinline void LogJsonMessage(const void* request) {
+    if (!bnet_Logger_IsMuted(DAT_1420d5040, 1)) {
+        if (bnet_Logger_IsStarted() && bnet_Logger_GetCategoryLevel(DAT_1420d5040) <= 1)
+            bnet_Log_BDK_Internal(1, "JSON response error in %s", RequestMessage(request));
+        if (bnet_Logger_GoesToReport(1, DAT_1420d5040))
+            bnet_ReportLog_bdk_internal(1, "JSON response error in %s", RequestMessage(request));
+    }
 }
 
 // The three ways a member can be wrong. They return false, the result of a failed conversion.
@@ -50,7 +58,7 @@ __forceinline bool FailMissing(const JsonReadContext* context, const char* name)
     *context->error = kJsonErrorMissing;
     if (bnet_Logger_IsMuted(DAT_1420d5040, 1))
         return false;
-    if (IsLogged(DAT_1420d5040, 1))
+    if (bnet_Logger_IsStarted() && bnet_Logger_GetCategoryLevel(DAT_1420d5040) <= 1)
         bnet_Log_BDK_Internal(1, "JSON response error in %s: \"%s\" not found", context->converter, name);
     if (bnet_Logger_GoesToReport(1, DAT_1420d5040))
         bnet_ReportLog_bdk_internal(1, "JSON response error in %s: \"%s\" not found", context->converter, name);
@@ -60,14 +68,14 @@ __forceinline bool FailMissing(const JsonReadContext* context, const char* name)
 __forceinline bool FailNull(const JsonReadContext* context, const char* name) {
     FixedText512_Format(context->request, "%s: \"%s\" was null in JSON", context->converter, name);
     *context->error = kJsonErrorInvalid;
-    LogJsonMessage(context);
+    LogJsonMessage(context->request);
     return false;
 }
 
 __forceinline bool FailInvalid(const JsonReadContext* context, const char* name) {
     FixedText512_Format(context->request, "%s: \"%s\" was invalid in JSON", context->converter, name);
     *context->error = kJsonErrorInvalid;
-    LogJsonMessage(context);
+    LogJsonMessage(context->request);
     return false;
 }
 
@@ -81,27 +89,28 @@ __forceinline bool FailLookup(const JsonReadContext* context, const char* name, 
 }
 
 // A value that is there but makes no sense. The format and its arguments say what is wrong.
-template <class... Args> __forceinline void FailValue(const JsonReadContext* context, const char* format, Args... args) {
-    *context->error = kJsonErrorInvalid;
-    FixedText512_Format(context->request, format, args...);
-    LogJsonMessage(context);
+template <class... Args> __forceinline void FailValue(long long* error, const void* request, const char* format, Args... args) {
+    *error = kJsonErrorInvalid;
+    FixedText512_Format(request, format, args...);
+    LogJsonMessage(request);
 }
 
 // Gives a member to a converter, which reports its own errors. The only error here is that there is no such member.
 __forceinline bool ReadWith(const JsonReadContext* context, const char* name, JsonConvertFunction convert, void* out,
                             int (*find)(const void* json, const char* name, const void** value)) {
     const void* value;
-    if (find(context->json, name, &value) != kJsonFound)
-        return FailMissing(context, name);
-    convert(value, out, context->error, context->request);
-    return true;
+    if (find(context->json, name, &value) == kJsonFound) {
+        convert(value, out, context->error, context->request);
+        return true;
+    }
+    return FailMissing(context, name);
 }
 
 // Reads a member that is a text, and converts it.
 __forceinline bool ReadText(const JsonReadContext* context, const char* name, void* out, bool optional, bool nullable,
                             int (*lookUp)(const void* json, const char* name, JsonText* text),
                             void (*convert)(const JsonText* text, void* out)) {
-    JsonText text = {};
+    JsonText text;
     const int lookup = lookUp(context->json, name, &text);
     if (lookup != kJsonFound)
         return FailLookup(context, name, lookup, optional, nullable);
@@ -117,12 +126,6 @@ __forceinline bool ReadValue(const JsonReadContext* context, const char* name, T
     return lookup == kJsonFound || FailLookup(context, name, lookup, optional, nullable);
 }
 
-// std::optional as the converters of enumerations return it. Moving it empties the source.
-template <class T> struct Optional {
-    T value;
-    bool hasValue;
-};
-
 // Reads a member that is a text and stands for a value of an enumeration.
 template <class T>
 __forceinline bool ReadEnumeration(const JsonReadContext* context, const char* name, T* out, bool optional,
@@ -133,13 +136,13 @@ __forceinline bool ReadEnumeration(const JsonReadContext* context, const char* n
     if (!readString(&textContext, name, &text, optional, false))
         return false;
 
-    Optional<T> result;
-    Optional<T>* converted = convert(&result, text.Get());
+    alignas(Optional<T>) char result[sizeof(Optional<T>)];
+    Optional<T>* converted = convert((Optional<T>*)result, text.Get());
     if (!converted->hasValue) {
         *context->error = kJsonErrorInvalid;
         FixedText512_Format(context->request, "%s: \"%s\": \"%s\" could not be converted to a valid enumeration value", context->converter, name,
                       text.Get());
-        LogJsonMessage(context);
+        LogJsonMessage(context->request);
         return false;
     }
     *out = converted->value;

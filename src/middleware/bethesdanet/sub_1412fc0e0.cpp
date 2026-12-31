@@ -9,9 +9,9 @@ struct Struct_1412fc0e0_a1 {
 };
 static_assert(sizeof(Struct_1412fc0e0_a1) == 0xE8, "Struct_1412fc0e0_a1 layout");
 }
-extern "C" void bnet_SharedMutex_lock();  // 1413821f0
-extern "C" void bnet_SharedMutex_unlock();  // 141382250
-extern "C" void bnet_TaskList_CancelAll(void*);  // 141382c70
+extern "C" void bnet_SharedMutex_lock() throw(...);  // 1413821f0
+extern "C" void bnet_SharedMutex_unlock() throw(...);  // 141382250
+extern "C" void bnet_TaskList_CancelAll(void*) throw(...);  // 141382c70
 
 namespace {
 struct LockGuard {
@@ -25,7 +25,7 @@ struct LockGuard {
 };
 }
 
-extern "C" void sub_1412fc0e0(Struct_1412fc0e0_a1* self /* src: GUESS (medium) */) {
+extern "C" void sub_1412fc0e0(Struct_1412fc0e0_a1* self /* src: GUESS (medium) */) throw(...) {
     LockGuard g((char*)&self->lock);
     bnet_TaskList_CancelAll(self);
 }

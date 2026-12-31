@@ -1,6 +1,7 @@
 // name: std::vector<0x60>::~vector  // src: GUESS (confidence: high) (Tears down a 0x60-stride element array: destroys members per element, frees the buffer, zeroes begin/end/cap)
 // Tears down a 0x60-stride element array: destroys members per element, frees the buffer, zeroes begin/end/cap.
 #include <stddef.h>
+#include "msvc_std.h"
 
 namespace {
 // Struct_1412a1ba0_self: a record only this function uses, as far as it is known; src: SHAPE (class not known)
@@ -13,8 +14,6 @@ static_assert(sizeof(Struct_1412a1ba0_self) == 0x18, "Struct_1412a1ba0_self layo
 }
 
 extern "C" void FreeBlockAndNull(void** pp);  // 14010d6a0
-extern "C" void operator_delete_sized();  // 1415a743c
-extern "C" void _invalid_parameter_noinfo_noreturn();
 
 // locals: src: GUESS (confidence: medium) (named from their use)
 extern "C" void sub_1412a1ba0(Struct_1412a1ba0_self* self) {
@@ -32,12 +31,7 @@ extern "C" void sub_1412a1ba0(Struct_1412a1ba0_self* self) {
         }
         ptrdiff_t diff = self->capacityEnd - cursor;
         unsigned long long sz = 0x60 * (diff / 0x60);
-        if (sz >= 0x1000) {
-            if ((unsigned long long)cursor - *(unsigned long long*)(cursor - 8) - 8 > 0x1f)
-                _invalid_parameter_noinfo_noreturn();
-            cursor = *(char**)(cursor - 8);
-        }
-        ((void (*)(void*))operator_delete_sized)(cursor);
+        msvc::Deallocate((void*)cursor, sz);
         self->begin = 0;
         self->end = 0;
         self->capacityEnd = 0;

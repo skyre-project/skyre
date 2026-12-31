@@ -36,7 +36,7 @@ extern "C" char TriggerEntry_HandleCollidableInTrigger(char* self, char* a2, cha
 extern "C" __int64 sub_1404072e0(Struct_1404066c0* list);
 extern "C" void BSTArrayBase_dtor_086e0(void* self);  // 1404086e0
 extern "C" void BSTEventSource_SendEvent_09240(void* src, void* evt);  // 140409240
-extern "C" void sub_140409900(void* self, char** a2, char** a3);
+extern "C" void ScriptEventSourceHolder_SendTriggerLeaveEvent(void* self, char** a2, char** a3);  // 140409900
 extern "C" __int64 Actor_HandleMustStopTrigger(__int64 self);  // 1406d70b0
 extern "C" void* MemoryManager_Allocate_size_align_aligned(MemoryManager* memoryManager, size_t size, unsigned align, bool aligned);  // 140cde250
 extern "C" long long BSPrecisionTimer_GetTimer();  // 140ce43d0
@@ -233,7 +233,7 @@ __forceinline void TellLeave(ReferencePointer& trigger, TESObjectREFR* visitor) 
     unsigned int handle;
     ReferencePointer held;
     BSPointerHandleManagerInterface_GetSmartPointer_7ed00(visitor->GetHandle(&handle), (char**)&held.p);
-    sub_140409900(ScriptEventSourceHolder::GetSingleton(), (char**)&trigger.p, (char**)&held.p);
+    ScriptEventSourceHolder_SendTriggerLeaveEvent(ScriptEventSourceHolder::GetSingleton(), (char**)&trigger.p, (char**)&held.p);
 }
 
 }  // namespace trigger_update

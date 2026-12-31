@@ -22,19 +22,21 @@ extern "C" bool bnet_Json_ReadArray_Messages(const JsonReadContext* context, con
 extern "C" void bnet_Messages_ConvertEntries(const void* json, void* entry, long long* error, const void* request);  // 141410d60: converts one entry
 
 extern "C" bool sub_141411800(const void* json, MultiMessage* message, long long* error, const void* request) {
-    JsonReadContext context = {"ConvertMultiMessage", json, error, request};
-    if (!ReadJsonString_ee900(&context, "game_name", &message->gameName, false, false) ||
-        !ReadJsonString_0dac0(&context, "game_uuid", &message->gameUuid, false, false) ||
-        !ReadJsonString_0d700(&context, "language", &message->languageName, false, false))
+    const JsonReadContext texts = {"ConvertMultiMessage", json, error, request};
+    const JsonReadContext ids = {"ConvertMultiMessage", json, error, request};
+    const JsonReadContext lists = {"ConvertMultiMessage", json, error, request};
+    if (!ReadJsonString_ee900(&texts, "game_name", &message->gameName, false, false) ||
+        !ReadJsonString_0dac0(&texts, "game_uuid", &message->gameUuid, false, false) ||
+        !ReadJsonString_0d700(&texts, "language", &message->languageName, false, false))
         return false;
     message->language = bnet_ParseLanguage(message->languageName.Get());
 
-    if (!ReadJsonUInt64(&context, "total", &message->total, false, false) ||
-        !ReadJsonUInt64(&context, "page", &message->page, false, false) ||
-        !ReadJsonUInt64(&context, "size", &message->size, false, false) ||
-        !ReadJsonUInt64(&context, "from", &message->from, false, false) ||
-        !ReadJsonUInt64(&context, "to", &message->to, false, false) ||
-        !bnet_Json_ReadArray_Messages(&context, "entries", bnet_Messages_ConvertEntries, message->entries, false, false))
+    if (!ReadJsonUInt64(&ids, "total", &message->total, false, false) ||
+        !ReadJsonUInt64(&ids, "page", &message->page, false, false) ||
+        !ReadJsonUInt64(&ids, "size", &message->size, false, false) ||
+        !ReadJsonUInt64(&ids, "from", &message->from, false, false) ||
+        !ReadJsonUInt64(&ids, "to", &message->to, false, false) ||
+        !bnet_Json_ReadArray_Messages(&lists, "entries", bnet_Messages_ConvertEntries, message->entries, false, false))
         return false;
     *error = 0;
     return true;

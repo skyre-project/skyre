@@ -12,6 +12,7 @@
 #include <string.h>
 #include "sce_pad_devices.h"
 #include "sce_pad_hid.h"
+#include "sce_pad_state.h"
 #include "global_names.h"
 
 namespace {
@@ -52,16 +53,6 @@ struct ValueCaps {  // HIDP_VALUE_CAPS (hidpi.h; field names from its documentat
 };
 static_assert(sizeof(ValueCaps) == 0x48 && offsetof(ValueCaps, usage) == 0x38, "HIDP_VALUE_CAPS layout");
 
-struct InputData {  // what 140ea9830 makes of a report; src: SHAPE
-    unsigned long long time;            // 00  microseconds (140ea43d0)
-    unsigned char unk08[0x30];          // 08
-};
-static_assert(sizeof(InputData) == 0x38, "layout");
-
-struct Calibration {  // from feature report 2 (140ea9b20); src: SHAPE
-    unsigned char unk00[0x24];  // 00
-};
-
 // The adapters that were there when the devices were listed first; src: SHAPE (140ea8ab0 fills them, 140ea9800 reads them)
 struct FirstAdapter {
     bool isUsed;                        // 00
@@ -96,13 +87,13 @@ extern "C" unsigned scePad_SendControlReport(HANDLE file, bool isOn);  // 140ea5
 extern "C" unsigned short libScePad_ReadUInt16(const unsigned char* bytes);  // 140ea3ab0: a number of two bytes, the lower one first
 extern "C" void* scePad_AddDevice(const PadInfo* info, const void* path, bool isBehindAdapter);  // 140ea7b40: opens a pad::Device like `info`
 extern "C" void libScePad_SwitchOrDeletePad(void* pad);  // 140eaa200: the pad goes on by its other path
-extern "C" void pad_ReadCalibration(Calibration* calibration, const unsigned char* report, bool isByRadio);  // 140ea9b20
+extern "C" void pad_ReadCalibration(pad::Calibration* calibration, const unsigned char* report, bool isByRadio);  // 140ea9b20
 extern "C" int crt_libpadCreateDevice(int handle, unsigned versionNumber, const char* serialNumber, const unsigned char* firmwareDate,
-                                      int isByRadio, const Calibration* calibration, bool unk);  // registers the pad; < 0 on failure
+                                      int isByRadio, const pad::Calibration* calibration, bool unk);  // registers the pad; < 0 on failure
 extern "C" int scePad_IsInitialized(void);  // 140e7b0d0: jediIsInitialized: the library still runs
 extern "C" unsigned long long scePad_GetTimeInMicroseconds(void);  // 140ea43d0: _libpadGetSystemTime: microseconds
-extern "C" void pad_ReadInputReport(const void* pad, const unsigned char* report, unsigned size, bool isByRadio, InputData* data);  // 140ea9830
-extern "C" long long sub_140ea3ae0(int handle, InputData* data);  // _libpadAppendReceiveData
+extern "C" void pad_ReadInputReport(const void* pad, const unsigned char* report, unsigned size, bool isByRadio, pad::InputData* data);  // 140ea9830
+extern "C" void sub_140ea3ae0(int handle, pad::InputData* data);  // _libpadAppendReceiveData
 
 namespace {
 
@@ -299,9 +290,9 @@ extern "C" void sub_140ea6a80(PadInfo* device /* src: GUESS (high) (a pad::Devic
                     const unsigned char* reportOfPad = (const unsigned char*)input;
                     long long age = (int)(count * kReportInterval - kReportInterval);  // of the first one
                     for (unsigned long long i = 1; i <= count; ++i, reportOfPad += kReportSize, age -= kReportInterval) {
-                        InputData data = {};
+                        pad::InputData data = {};
                         data.time = previous ? previous + (now - previous) * i / count : now - age;
-                        data.unk08[0] = 0;
+                        data.counter = 0;
                         pad_ReadInputReport(pad, reportOfPad, kReportSize, false, &data);
                         sub_140ea3ae0(pad->handle, &data);
                     }
@@ -377,7 +368,7 @@ extern "C" void sub_140ea6a80(PadInfo* device /* src: GUESS (high) (a pad::Devic
                             SleepAMoment();
                             continue;
                         }
-                        Calibration calibration = {};
+                        pad::Calibration calibration = {};
                         crt_memset(report, 0, featureSize);
                         report[0] = 2;  // the calibration report
                         if (!GetFeature(device->file, report, 0x25))

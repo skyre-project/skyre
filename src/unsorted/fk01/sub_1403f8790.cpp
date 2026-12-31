@@ -1,5 +1,6 @@
 // name: bhkCartTether::Init  // src: LE_MAP (?Init@bhkCartTether@@IAEXPAVNiAVObject@@0@Z, matched by call graph: the one unmatched caller of a matched callee)
 // sub_1403f8790: initializes horse-cart hitch physics (tilt prevent action, harness bones, hitch sphere rigid body)
+#include "types/bhkRigidBodyCinfo.h"
 #include "types/bhkRigidBody.h"
 #include "types/hkMemoryAllocator.h"
 #include "types/hkMemoryRouter.h"
@@ -99,24 +100,6 @@ struct Node1402fa190 {
 };
 struct Obj;
 struct RefObj;
-
-struct alignas(16) bhkRigidBodyCinfo {
-    uint32_t collisionFilterInfo;       // +0x00 (rbp-0x50)
-    uint32_t pad04;                     // +0x04
-    void* shape;                        // +0x08 (rbp-0x48)
-    void* unk10;                        // +0x10 (rbp-0x40)
-    void* arrData;                      // +0x18 (rbp-0x38)
-    int32_t arrSize;                    // +0x20 (rbp-0x30)
-    int32_t arrCapAndFlags;             // +0x24 (rbp-0x2c)
-    char pad28[0x28];                   // +0x28 .. +0x4f (rbp-0x28 .. rbp-0x01)
-    __m128 position;                    // +0x50 (rbp+0x00)
-    __m128 rotation;                    // +0x60 (rbp+0x10)
-    char pad70[0x60];                   // +0x70 .. +0xcf (rbp+0x20 .. rbp+0x7f)
-    float mass;                         // +0xd0 (rbp+0x80)
-    char padD4[0x28];                   // +0xd4 .. +0xfb (rbp+0x84 .. rbp+0xab)
-    uint8_t motionType;                 // +0xfc (rbp+0xac)
-    char padFD[0x53];                   // +0xfd .. +0x14f
-};
 }  // namespace
 
 extern "C" __declspec(thread) unsigned tls_memContext;
@@ -387,8 +370,8 @@ extern "C" void sub_1403f8790(bhkCartTether* cartLink /* src: GUESS (medium) */,
 
             bhkRigidBodyCinfo cinfo;
             bhkRigidBodyCinfo_ctor((char*)&cinfo);
-            cinfo.motionType = 4;
-            cinfo.mass = fMass_Cart;
+            cinfo.hk.motionType = 4;
+            cinfo.hk.mass = fMass_Cart;
 
             __m128 pos = _mm_setzero_ps();
             pos = _mm_move_ss(pos, _mm_set_ss(px));
@@ -398,8 +381,8 @@ extern "C" void sub_1403f8790(bhkCartTether* cartLink /* src: GUESS (medium) */,
             pos = _mm_move_ss(pos, _mm_set_ss(pz));
             pos = _mm_shuffle_ps(pos, pos, 0xC9);
 
-            cinfo.position = pos;
-            cinfo.rotation = qNorm;
+            *(__m128*)&cinfo.hk.position = pos;
+            *(__m128*)&cinfo.hk.rotation = qNorm;
 
             Node1402fa190* cartBody = bhkCollisionObject_func(a3Co);
             Struct_1403f8790_hk3* cartHavok = (Struct_1403f8790_hk3*)cartBody->field10;
@@ -410,7 +393,7 @@ extern "C" void sub_1403f8790(bhkCartTether* cartLink /* src: GUESS (medium) */,
 
             bhkWorld_SetCollisionGroup(mountNode, filterInfo >> 16, 1, 0);
             cinfo.collisionFilterInfo = (filterInfo & 0xFFFFFF80u) | 0x21u;
-            cinfo.shape = sphere->referencedObject;
+            cinfo.shape = (hkpShape*)sphere->referencedObject;
 
             Struct_1403f8790_newRb* newRb = (Struct_1403f8790_newRb*)MemoryManager_Allocate_0b9f0(0x40);
             if (newRb) {
@@ -454,10 +437,10 @@ extern "C" void sub_1403f8790(bhkCartTether* cartLink /* src: GUESS (medium) */,
                 }
             }
 
-            cinfo.arrSize = 0;
-            if (cinfo.arrCapAndFlags >= 0) {
-                uint32_t byteCap = (uint32_t)(cinfo.arrCapAndFlags & 0x3FFFFFFF) * 8;
-                ((hkMemoryAllocator*)&hkContainerHeapAllocator_s_alloc)->bufFree(cinfo.arrData, byteCap);
+            cinfo.properties.size = 0;
+            if (cinfo.properties.capacityAndFlags >= 0) {
+                uint32_t byteCap = (uint32_t)(cinfo.properties.capacityAndFlags & 0x3FFFFFFF) * 8;
+                ((hkMemoryAllocator*)&hkContainerHeapAllocator_s_alloc)->bufFree(cinfo.properties.data, byteCap);
             }
         }
     }

@@ -61,10 +61,10 @@ __forceinline TreeNode* LowerBound(const Tree& tree, const String& key) {
     return found;
 }
 
-// Frees a node that is already out of the tree.
+// Frees a node that is already out of the tree. After its key it has a value of 8 bytes.
 __forceinline void FreeNode(TreeNode* node) {
     node->key.Tidy();
-    operator_delete_sized(node);
+    operator_delete_sized(node, sizeof(TreeNode) + 8);
 }
 
 }  // namespace msvc

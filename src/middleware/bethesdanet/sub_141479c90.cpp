@@ -31,7 +31,7 @@ struct EhGuard {
 };
 }
 
-extern "C" void* sub_141479c90(Struct_141479c90_a1* self /* src: GUESS (high) */) {
+extern "C" void* sub_141479c90(Struct_141479c90_a1* self /* src: GUESS (high) */) noexcept {
     EhGuard g(((char*)self));
     *(void**)self = bnet_Socket_SendOperation_vftable;
     self->unk18 = bnet_Socket_SendOperation_vftable_for_Observable;

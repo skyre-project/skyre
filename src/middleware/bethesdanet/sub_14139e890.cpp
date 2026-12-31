@@ -7,7 +7,7 @@ struct Object {
     bnet::Vector<char> items;           // 08
 };
 
-extern "C" void sub_14139e890(Object* self) {
+extern "C" void sub_14139e890(Object* self) noexcept {
     if (self)
         self->items.FreeBlock();
 }

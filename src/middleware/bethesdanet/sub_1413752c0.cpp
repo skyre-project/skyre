@@ -45,7 +45,7 @@ static __forceinline void LogReading(const Request* self) {
     const wchar_t* text = L"Reading file: %ls";
     if (bnet_Logger_IsMuted(g_bnet_WebSocketJob_CheckReceiveFrame_index, 0))
         return;
-    if (bnet::IsLogged(g_bnet_WebSocketJob_CheckReceiveFrame_index, 0))
+    if (bnet_Logger_IsStarted() && bnet_Logger_GetCategoryLevel(g_bnet_WebSocketJob_CheckReceiveFrame_index) <= 0)
         bnet_Log_BDK_Network_74e30(0, text, self->file->vtbl->GetName(self->file));
     if (bnet_Logger_GoesToReport(0, g_bnet_WebSocketJob_CheckReceiveFrame_index))
         bnet_ReportLog_bdk_network_74e70(0, text, self->file->vtbl->GetName(self->file));

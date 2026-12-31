@@ -51,6 +51,17 @@ struct ResourceHandle {  // GFxResourceHandle
 };
 static_assert(sizeof(ResourceHandle) == 0x10, "GFxResourceHandle layout");
 
+struct ReturnedHandle {  // room for a ResourceHandle that a function gives back: nothing is written to it before the call
+    int type;                // 00
+    Resource* resource;      // 08
+
+    __forceinline ResourceHandle* Room() { return (ResourceHandle*)this; }
+    __forceinline void Release() {
+        if (type == ResourceHandle::kPointer)
+            ReleaseResource(resource);
+    }
+};
+
 struct LocalResourceHandle : ResourceHandle {
     __forceinline ~LocalResourceHandle() { Release(); }
 };

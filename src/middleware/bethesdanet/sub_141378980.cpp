@@ -25,7 +25,7 @@ struct Derived : Base {
 };
 }
 
-extern "C" void sub_141378980(char* p) {
+extern "C" void sub_141378980(char* p) noexcept {
     Derived* self = (Derived*)p;
     *(void**)p = bnet_DownloadRequest_Base_vftable;
     void (*f)(void*) = self->fn;

@@ -10,21 +10,16 @@ struct Point {
     float y;                            // 04
 };
 struct Character;
-struct MouseState {  // GFxMouseState
-    char unk00[0x20];                   // 00
-    Point position;                     // 20
-    char unk28[8];                      // 28
-};
 constexpr unsigned kMaxMice = 4;
 struct MovieRoot {  // GFxMovieRoot
     const void** vtbl;                  // 000
     char unk008[0x50];                  // 008
     Character* level0;                  // 058
     char unk060[0x948];                 // 060
-    MouseState mice[kMaxMice];          // 9A8
+    GFxMouseState mice[kMaxMice];       // 9A8
 
     __forceinline unsigned GetMouseCursorCount() { return ((unsigned (*)(MovieRoot*))vtbl[0x39])(this); }
-    __forceinline const MouseState* GetMouseState(unsigned index) const { return index < kMaxMice ? &mice[index] : nullptr; }
+    __forceinline const GFxMouseState* GetMouseState(unsigned index) const { return index < kMaxMice ? &mice[index] : nullptr; }
 };
 static_assert(offsetof(MovieRoot, level0) == 0x58 && offsetof(MovieRoot, mice) == 0x9A8, "GFxMovieRoot layout");
 constexpr double kTwipsPerPixel = 20.0;
@@ -61,7 +56,7 @@ static __forceinline bool GetPointOfArguments(const gfx::FunctionCall* call, con
 static __forceinline bool GetPointOfMouse(MovieRoot* root, unsigned controller, Point* point) {
     if (controller >= root->GetMouseCursorCount())
         return false;
-    *point = root->GetMouseState(controller)->position;
+    *point = *(const Point*)root->GetMouseState(controller)->LastPosition;
     return true;
 }
 

@@ -4,8 +4,8 @@
 
 using Item = bnet::Item<0xA8>;
 
-extern "C" void std_vector_dtor_c23e0(Item* item);  // 1413c23e0: the item's destructor
+extern "C" void std_vector_dtor_c23e0(Item* item) throw(...);  // 1413c23e0: the item's destructor
 
-extern "C" void sub_1413c2350(bnet::Vector<Item>* self) {
+extern "C" void sub_1413c2350(bnet::Vector<Item>* self) noexcept {
     bnet::DestroyVector(self, std_vector_dtor_c23e0);
 }

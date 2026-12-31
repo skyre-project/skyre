@@ -7,7 +7,7 @@ struct Answer {
 };
 static_assert(offsetof(bnet::Callback<Answer>, params.answer.items) == 0x80, "Callback layout");
 
-extern "C" void sub_1412d1870(bnet::Callback<Answer>* self) {
+extern "C" void sub_1412d1870(bnet::Callback<Answer>* self) noexcept {
     self->params.answer.items.FreeBlock();
     self->callable.Reset();
 }

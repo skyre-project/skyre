@@ -1,5 +1,6 @@
 // MovementHandlerAgentPlayerControls: the methods of the class, one per function of the original (docs/code-layout.md).
 // Layout: types/MovementHandlerAgentPlayerControls.h
+#include "types/ControllerInputTimedBuffer.h"
 #include "types/IMovementMessageInterface.h"
 #include "types/IMovementSelectIdle.h"
 #include "types/IMovementSetPlayerControls.h"
@@ -82,14 +83,6 @@ static_assert(sizeof(Struct_1407a3fd0_sub70) == 0x1C, "Struct_1407a3fd0_sub70 la
 }
 
 
-namespace {
-// Struct_1407a3fd0_steerSrc_el: the part of an object this function uses; src: SHAPE (a view, class not known)
-struct Struct_1407a3fd0_steerSrc_el {
-    float unk00;  // 00
-    unsigned char _pad_4[0xC];
-};
-static_assert(sizeof(Struct_1407a3fd0_steerSrc_el) == 0x10, "Struct_1407a3fd0_steerSrc_el layout");
-}
 
 
 namespace {
@@ -157,28 +150,7 @@ struct Struct_1407a3fd0_DAT_1420b80f0 {
 static_assert(sizeof(Struct_1407a3fd0_DAT_1420b80f0) == 0x9, "Struct_1407a3fd0_DAT_1420b80f0 layout");
 }
 
-namespace {
-// Struct_1407a3fd0_steerSrc: a record only this function uses, as far as it is known; src: SHAPE (class not known)
-struct Struct_1407a3fd0_steerSrc {
-    unsigned char _pad_0[0x204];
-    unsigned int nodeCount;  // 204  src: GUESS (low)
-};
-static_assert(sizeof(Struct_1407a3fd0_steerSrc) == 0x208, "Struct_1407a3fd0_steerSrc layout");
-}
 
-namespace {
-// Struct_1407a3c00_releasable: a record only this function uses, as far as it is known; src: SHAPE (class not known)
-struct Struct_1407a3c00_releasable {
-    unsigned char _pad_0[0x200];
-    unsigned int unk200;                // 200
-    unsigned int unk204;                // 204
-    unsigned long long unk208;          // 208
-    unsigned int unk210;                // 210
-    unsigned char unk214;               // 214
-    unsigned char _pad_215[0x3];
-};
-static_assert(sizeof(Struct_1407a3c00_releasable) == 0x218, "Struct_1407a3c00_releasable layout");
-}
 
 namespace {
 // Struct_1407a3fd0_path: a record only this function uses, as far as it is known; src: SHAPE (class not known)
@@ -194,37 +166,6 @@ struct Struct_1407a3fd0_path {
 static_assert(sizeof(Struct_1407a3fd0_path) == 0x218, "Struct_1407a3fd0_path layout");
 }
 
-namespace {
-// The movement input of the last moments. Name src: LE_MAP (ControllerInputTimedBuffer::AddSample = sub_1407a4e50); members: those that AddSample works on.
-struct ControllerInputTimedBuffer {
-    struct Sample {
-        float x;           // 00  src: GUESS (high)
-        float y;           // 04  src: GUESS (high)
-        float duration;    // 08  src: GUESS (high) (added to totalTime)
-        bool unk0C_0 : 1;  // 0C  five marks for events; AddSample hands them out
-        bool unk0C_1 : 1;
-        bool unk0C_2 : 1;
-        bool unk0C_3 : 1;
-        bool unk0C_4 : 1;
-        Sample() {
-            x = y = 0.0f;
-            duration = 0.0f;
-            unk0C_0 = unk0C_1 = unk0C_2 = unk0C_3 = unk0C_4 = false;
-        }
-    };
-    Sample samples[32];      // 000  src: GUESS (high)
-    unsigned firstSample;    // 200  src: GUESS (high)
-    unsigned nextSample;     // 204  src: GUESS (high)
-    int changeStart;         // 208  src: GUESS (medium) (sample where the input began to change quickly, -1: none)
-    int changeEnd;           // 20C  src: GUESS (medium)
-    float totalTime;         // 210  src: GUESS (high)
-    bool isChanging;         // 214  src: GUESS (medium)
-
-    ControllerInputTimedBuffer() : firstSample(0), nextSample(1), changeStart(-1), changeEnd(-1), totalTime(0.0f), isChanging(false) { samples[0] = Sample(); }
-};
-static_assert(sizeof(ControllerInputTimedBuffer::Sample) == 0x10, "input sample layout");
-static_assert(sizeof(ControllerInputTimedBuffer) == 0x218, "ControllerInputTimedBuffer layout");
-}
 
 namespace {
 // Struct_1407a3fd0_out: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
@@ -270,7 +211,7 @@ extern "C" bool sub_141234f40(void* a1, void* a2, void* a3, void* a4, void* a5, 
 extern "C" void BSTSmallArrayHeapAllocatorCore_Deallocate(int* rec);  // 140ce2900
 extern "C" char* BSTArrayBase_ctor(char* a);  // 140ce0970
 extern "C" void BSTArrayBase_dtor_e0ca0(void* p);  // 140ce0ca0
-extern "C" void sub_1407a4e50(char* obj, float* w, float a, float b, void* out);
+extern "C" void sub_1407a4e50(ControllerInputTimedBuffer* history, const ControllerInputTimedBuffer::InputFrameData* input, float directionLimit, float speedLimit, ControllerInputTimedBuffer::OutputFrameData* output);
 extern "C" void MovementUtils_DampenMovementVector_0f7e0(void* a, void* b, float c, float d, float e, void* out);  // 14120f7e0
 extern "C" float atan2f_a996c(float, float);  // 1415a996c
 extern "C" PlayerCamera* DAT_1431a5478;
@@ -298,16 +239,6 @@ struct RdGuard {
     }
 };
 
-// out block filled by sub_1407a4e50: two result floats followed by a BSTSmallArray<unsigned> (flag bit 31 of +8 = inline storage)
-struct SteerOut {
-    float r0;  // +0
-    float r1;  // +4
-    unsigned capFlags;  // +8
-    unsigned pad0;
-    unsigned inl[4];                    // +0x10 inline storage / data pointer at +0x10
-    unsigned size;                      // +0x20
-    unsigned pad1;
-};
 }
 extern "C" void BSReadWriteLock_LockForWrite(volatile unsigned long* lock);  // 140ce32d0
 extern "C" void BSReadWriteLock_UnlockForWrite(char* lock);  // 140ce3520
@@ -352,9 +283,9 @@ long long MovementHandlerAgentPlayerControls::Destruct_1407a3c00() {
         ((void (*)(void*, void*))(*(MovementControllerAI_vtbl**)subObj)->UnregisterInterface)(subObj, IMovementSetPlayerControls_TypeString);
         this->registerInterface = 0;
     }
-    Struct_1407a3c00_releasable* releasable = (Struct_1407a3c00_releasable*)this->inputHistory;  // src: GUESS (low)
-    if (releasable) {
-        operator_delete_sized(releasable, 0x218);
+    ControllerInputTimedBuffer* history = this->inputHistory;  // src: GUESS (medium)
+    if (history) {
+        operator_delete_sized(history, sizeof(*history));
         this->inputHistory = 0;
     }
     IMovementInterface_dtor_15fa0((void**)this + 4);
@@ -385,9 +316,9 @@ void MovementHandlerAgentPlayerControls::Shutdown() {
         ((IMovementControllerRegisterInterface*)ownedVirtual)->UnregisterInterface(IMovementSetPlayerControls_TypeString);
         this->registerInterface = 0;
     }
-    Struct_1407a3c00_releasable* ownedSized = (Struct_1407a3c00_releasable*)this->inputHistory;  // src: GUESS (low)
-    if (ownedSized) {
-        operator_delete_sized(ownedSized, 0x218u);
+    ControllerInputTimedBuffer* history = this->inputHistory;  // src: GUESS (medium)
+    if (history) {
+        operator_delete_sized(history, sizeof(*history));
         this->inputHistory = 0;
     }
 }
@@ -511,43 +442,40 @@ void MovementHandlerAgentPlayerControls::UpdateSmallDelta(Struct_1407a3fd0* io /
             steerP1 = steerLimit[1];
         }
         if (!(speed >= 5.0f)) {
-            Struct_1407a3fd0_steerSrc* steerSrc = (Struct_1407a3fd0_steerSrc*)handler->registerInterface;  // src: GUESS (low)
-            unsigned nodeCount = steerSrc->nodeCount;  // src: GUESS (low)
-            unsigned long long lastIdx = nodeCount ? (nodeCount - 1) : 0x1f;  // src: GUESS (low)
-            heading = ((Struct_1407a3fd0_steerSrc_el*)steerSrc)[lastIdx].unk00;
+            const ControllerInputTimedBuffer* history = (ControllerInputTimedBuffer*)handler->registerInterface;  // src: GUESS (high)
+            heading = history->samples[history->LastSample()].input.direction;
         }
-        float steerIn[3];  // src: GUESS (low)
-        steerIn[0] = heading;
-        steerIn[1] = speed;
-        steerIn[2] = ((Struct_1407a3fd0_unk00*)io->unk00)->deltaTime;
-        SteerOut steerOut;  // src: GUESS (medium)
-        steerOut.r0 = 0.0f;
-        steerOut.r1 = 0.0f;
-        steerOut.capFlags = 0x80000000u;
-        BSTArrayBase_ctor((char*)&steerOut.size);
-        sub_1407a4e50((char*)handler->registerInterface, steerIn, steerP0, steerP1, &steerOut);
+        ControllerInputTimedBuffer::InputFrameData steerIn;  // src: GUESS (medium)
+        steerIn.direction = heading;
+        steerIn.speed = speed;
+        steerIn.deltaTime = ((Struct_1407a3fd0_unk00*)io->unk00)->deltaTime;
+        ControllerInputTimedBuffer::OutputFrameData steerOut;  // src: GUESS (medium)
+        steerOut.direction = 0.0f;
+        steerOut.speed = 0.0f;
+        steerOut.events.capacity = (int)0x80000000;
+        BSTArrayBase_ctor((char*)&steerOut.events.size);
+        sub_1407a4e50((ControllerInputTimedBuffer*)handler->registerInterface, &steerIn, steerP0, steerP1, &steerOut);
 
         unsigned char reqA = 0, reqB = 0, reqC = 0;  // src: GUESS (low)
         IMovementControllerRegisterInterface* ownerA = (IMovementControllerRegisterInterface*)(*(void**)&handler->movementState);  // src: GUESS (medium)
         if (ownerA) {
             char* itf = (char*)ownerA->GetInterface_3(IMovementMessageInterface_TypeString);
             if (itf && handler->lock[4] != 0) {
-                for (unsigned i = 0; i < steerOut.size; ++i) {
-                    unsigned* arr = (steerOut.capFlags & 0x80000000u) ? steerOut.inl : *(unsigned**)steerOut.inl;
-                    unsigned val = arr[i];
-                    if (val == 0) {
+                for (unsigned i = 0; i < steerOut.events.size; ++i) {
+                    unsigned val = steerOut.events.Data()[i];
+                    if (val == ControllerInputTimedBuffer::kDirectionChangeStart) {
                         char tmp[0x30];
                         char* msg = MovementMessageFreezeDirection_ctor(tmp, 0);  // src: GUESS (low)
                         ((IMovementMessageInterface*)itf)->SendMessageA((void*)msg);  // class: GUESS (confidence: medium) (read, not recorded)
                         MovementMessageFreezeDirection_dtor((void**)tmp);
                         reqA = 1;
-                    } else if (val == 1) {
+                    } else if (val == ControllerInputTimedBuffer::kDirectionChangeEnd) {
                         char tmp[0x30];
                         char* msg = MovementMessageFreezeDirection_ctor(tmp, (char*)1);  // src: GUESS (low)
                         ((IMovementMessageInterface*)itf)->SendMessageA((void*)msg);  // class: GUESS (confidence: medium) (read, not recorded)
                         MovementMessageFreezeDirection_dtor((void**)tmp);
                         reqB = 1;
-                    } else if (val == 2) {
+                    } else if (val == ControllerInputTimedBuffer::kSpeedChangeStart) {
                         reqC = 1;
                     }
                 }
@@ -602,8 +530,8 @@ void MovementHandlerAgentPlayerControls::UpdateSmallDelta(Struct_1407a3fd0* io /
             }
         }
 
-        heading = steerOut.r0;
-        speed = steerOut.r1;
+        heading = steerOut.direction;
+        speed = steerOut.speed;
         if (handler->lock[4] && reqB) {
             speed = obj->DoGetMovementSpeed();
         } else {
@@ -632,11 +560,11 @@ void MovementHandlerAgentPlayerControls::UpdateSmallDelta(Struct_1407a3fd0* io /
                 speed = R4[3];
             }
         }
-        if ((int)steerOut.capFlags < 0 || *(void**)steerOut.inl) {
-            BSTSmallArrayHeapAllocatorCore_Deallocate((int*)&steerOut.capFlags);
-            steerOut.size = 0;
+        if (steerOut.events.capacity < 0 || steerOut.events.heap) {
+            BSTSmallArrayHeapAllocatorCore_Deallocate(&steerOut.events.capacity);
+            steerOut.events.size = 0;
         }
-        BSTArrayBase_dtor_e0ca0(&steerOut.size);
+        BSTArrayBase_dtor_e0ca0(&steerOut.events.size);
     }
 
     Struct_1407a3fd0_out* out = (Struct_1407a3fd0_out*)io->output;  // src: GUESS (medium)
@@ -724,10 +652,10 @@ MovementHandlerAgentPlayerControls* MovementHandlerAgentPlayerControls::Deleting
         ((void (*)(void*, void*))(*(MovementControllerAI_vtbl**)ownedObj)->UnregisterInterface)(ownedObj, IMovementSetPlayerControls_TypeString);
         this->registerInterface = 0;
     }
-    Struct_1407a3c00_releasable* ownedBuf = (Struct_1407a3c00_releasable*)this->inputHistory;  // src: GUESS (low)
-    if (ownedBuf) {
+    ControllerInputTimedBuffer* history = this->inputHistory;  // src: GUESS (medium)
+    if (history) {
         // 0x218-byte buffer released through the allocator
-        operator_delete_sized(ownedBuf, 0x218);
+        operator_delete_sized(history, sizeof(*history));
         this->inputHistory = 0;
     }
     IMovementInterface_dtor_15fa0((void**)this + 4);

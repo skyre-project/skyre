@@ -79,7 +79,7 @@ extern "C" void** sub_140dd1710(GVClass_141a387c0* self, long long* stringContex
             void** obj = &self->objectInterfaceVtable;
             (*(void (**)(void*, long long*, long long*, char*, unsigned char*))((char*)*obj + 0x50))(
                 obj, stringContext, (long long*)&constStringNode, frameBuffer, &propertyFlags);
-            if ((constStringNode->refCount)-- == 1)
+            if (--constStringNode->refCount == 0)
                 GASStringNode_ReleaseNode((struct Obj*)constStringNode);
             GASValue_dtor(frameBuffer);
             offset += 16;

@@ -13,7 +13,7 @@ namespace bnet {
 __forceinline void LogDestruction(const char* text, const volatile long long& count) {
     if (bnet_Logger_IsMuted(DAT_1420d5040, 0))
         return;
-    if (IsLogged(DAT_1420d5040, 0))
+    if (bnet_Logger_IsStarted() && bnet_Logger_GetCategoryLevel(DAT_1420d5040) <= 0)
         bnet_Log_BDK_Internal(0, text, count - 1);
     if (bnet_Logger_GoesToReport(0, DAT_1420d5040))
         bnet_ReportLog_bdk_internal(0, text, count - 1);

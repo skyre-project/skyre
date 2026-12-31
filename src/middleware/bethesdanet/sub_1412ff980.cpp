@@ -21,7 +21,7 @@ static_assert(sizeof(Struct_1412ff980_v2) == 0x10, "Struct_1412ff980_v2 layout")
 }
 extern "C" void std_Tree_Erase_ff3f0(void* a, void* b);  // 1412ff3f0
 
-extern "C" void* sub_1412ff980(void** object /* src: GUESS (low) */) {
+extern "C" void* sub_1412ff980(void** object /* src: GUESS (low) */) noexcept {
     try {
         Struct_1412ff980_v2* unk10 = (Struct_1412ff980_v2*)*object;
         std_Tree_Erase_ff3f0(object, unk10->parent);

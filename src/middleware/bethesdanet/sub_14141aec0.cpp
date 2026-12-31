@@ -10,7 +10,7 @@ struct Struct_14141aec0_a1 {
 };
 static_assert(sizeof(Struct_14141aec0_a1) == 0x20, "Struct_14141aec0_a1 layout");
 }
-extern "C" void* sub_14141aec0(Struct_14141aec0_a1* self /* src: GUESS (high) */) {
+extern "C" void* sub_14141aec0(Struct_14141aec0_a1* self /* src: GUESS (high) */) noexcept {
     try {
         void* r = self->deleter;
         if (r) {

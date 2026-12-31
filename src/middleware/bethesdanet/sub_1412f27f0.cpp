@@ -1,6 +1,7 @@
 // name: std::vector<0x38>::assign  // src: GUESS (confidence: high) (std::vector<56-byte>::assign(first, last))
 // sub_1412f27f0: std::vector<56-byte>::assign(first, last)
 #include <stdint.h>
+#include "msvc_std.h"
 
 namespace {
 // Struct_1412f27f0_a2_el: the part of an object this function uses; src: SHAPE (a view, class not known)
@@ -11,13 +12,11 @@ struct Struct_1412f27f0_a2_el {
 static_assert(sizeof(Struct_1412f27f0_a2_el) == 0x38, "Struct_1412f27f0_a2_el layout");
 }
 
-extern "C" __declspec(dllimport) __declspec(noreturn) void _invalid_parameter_noinfo_noreturn();
 extern "C" __declspec(noreturn) void std_vector_Xlen_8a7b0();
 extern "C" unsigned long long* std_Copy_0x38(unsigned long long* source, unsigned long long* sourceEnd, unsigned long long* dest);  // 1412f29c0
 extern "C" char* std_uninitialized_copy_f3e80(char* first, char* last, char* dst, void* al);  // 1412f3e80
-extern "C" void BSPlatform_StringRecord38_dtor(void* a1);  // 1412f4280
+extern "C" void CatalogMedia_dtor(void* a1);  // 1412f4280
 extern "C" char std_vector_Buy_f4390(unsigned long long* self, unsigned long long capacity);  // 1412f4390
-extern "C" void operator_delete_sized(__int64 aw1);  // 1415a743c
 
 namespace {
 struct Elem56 {
@@ -54,21 +53,14 @@ extern "C" void sub_1412f27f0(Vec56* self, Elem56* source /* src: GUESS (medium)
         if (oldBegin) {
             if (oldBegin != oldEnd) {
                 do {
-                    BSPlatform_StringRecord38_dtor(oldBegin);
+                    CatalogMedia_dtor(oldBegin);
                     ++oldBegin;
                 } while (oldBegin != oldEnd);
                 oldBegin = self->first;
             }
             char* raw = (char*)oldBegin;
             unsigned long long bytes = old_cap * 0x38;
-            if (bytes >= 0x1000) {
-                char* orig = *(char**)(raw - 8);
-                bytes += 0x27;
-                if ((unsigned long long)(raw - orig - 8) > 0x1F)
-                    _invalid_parameter_noinfo_noreturn();
-                raw = orig;
-            }
-            operator_delete_sized((__int64)raw);
+            msvc::Deallocate((void*)raw, bytes);
         }
         std_vector_Buy_f4390((unsigned long long*)self, new_cap);
         self->last = (Elem56*)std_uninitialized_copy_f3e80((char*)source, (char*)a3, (char*)self->first, self);
@@ -81,7 +73,7 @@ extern "C" void sub_1412f27f0(Vec56* self, Elem56* source /* src: GUESS (medium)
         std_Copy_0x38((unsigned long long*)source, (unsigned long long*)a3, (unsigned long long*)oldBegin);
         Elem56* cur_last = self->last;
         for (Elem56* p = new_last; p != cur_last; ++p)
-            BSPlatform_StringRecord38_dtor(p);
+            CatalogMedia_dtor(p);
         self->last = new_last;
     }
 }

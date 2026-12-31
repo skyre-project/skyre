@@ -65,11 +65,11 @@ extern "C" GFxMovieDataDef__LoadTaskData* sub_140d7b8b0(GFxMovieDataDef__LoadTas
     *(void**)&self->pHeap = pheap;
     self->pImageHeap = nullptr;
     GStringLH_ctor_fd010(&self->FileURL, purl);
-    *(int32_t*)self->Header = 0;
+    self->Header_FileLength = 0;
     self->Header_Version = -1;
     self->Header_FrameRect_Left = 0;
     self->Header_FrameRect_Right = 0;
-    self->Header_FPS = 0x3F800000;
+    self->Header_FPS = 1.0f;
     self->Header_SWFFlags = 0;
     GString_ctor_fc9d0(&self->Header_ExporterInfo_Prefix);
     GString_ctor_fc9d0(((Struct_140d7b8b0_a1*)self)->swfName);

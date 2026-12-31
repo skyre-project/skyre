@@ -9,7 +9,7 @@
 #include "types/GFxSprite.h"
 #include "types/GFxMovieRoot.h"
 #include "types/GFxASCharacter.h"
-#include "types/Struct_140d3db60.h"
+#include "types/GFxLoadQueueEntry.h"
 #include <intrin.h>
 #include "global_names.h"  // global names
 
@@ -39,7 +39,7 @@ extern "C" char* GASObjectInterface_ToSprite_14810(void* self);  // 140d14810
 extern "C" void GASStringNode_ReleaseNode(void* o);  // 140d0a7e0: GASStringNode release
 extern "C" void RefCountImpl_Release(void* p);  // 140cf3250: GRefCount release
 extern "C" char* GASStringManager_CreateStringNode_09c80(char* a, char* b);  // 140d09c80: GASStringManager::CreateString
-extern "C" long long GFxMovieRoot_AddLoadQueueEntryMT(GFxMovieRoot* pmovieRoot, Struct_140d3db60* pqueueEntry);  // 140d42390
+extern "C" long long GFxMovieRoot_AddLoadQueueEntryMT(GFxMovieRoot* pmovieRoot, GFxLoadQueueEntry* pqueueEntry);  // 140d42390
 extern "C" unsigned int GFxMovieRoot_ParseLevelName(char* textCursor, const char** endOut, char isCaseSensitive);  // 140d4c9c0
 extern "C" void* GASEnvironment_FindTarget(void* ctx, long long* out, int flags);  // 140d24cb0
 extern "C" void GFxCharacterHandle_dtor(void* p);  // 140d30920
@@ -58,18 +58,18 @@ inline void ReleaseString(void* data)  // GFxString dtor: lock dec of the data d
         ((GMemoryHeap*)GMemory_pGlobalHeap)->vtbl->Free((GMemoryHeap*)GMemory_pGlobalHeap, d);
 }
 inline void InitEntry(char* e, int type) {
-    GString_ctor_fc9d0((char*)&((Struct_140d3db60*)e)->url);
-    ((Struct_140d3db60*)e)->characterHandle = nullptr;
-    ((Struct_140d3db60*)e)->clipLoader = 0;
-    ((Struct_140d3db60*)e)->variablesTarget = 0;
-    ((Struct_140d3db60*)e)->xmlTarget = 0;
-    ((Struct_140d3db60*)e)->xmlLoader = nullptr;
-    ((Struct_140d3db60*)e)->cssTarget = 0;
-    ((Struct_140d3db60*)e)->cssLoader = nullptr;
-    *(int*)&((Struct_140d3db60*)e)->loadType = type;
+    GString_ctor_fc9d0((char*)&((GFxLoadQueueEntry*)e)->URL);
+    ((GFxLoadQueueEntry*)e)->pCharacter = nullptr;
+    ((GFxLoadQueueEntry*)e)->MovieClipLoaderHolder = 0;
+    ((GFxLoadQueueEntry*)e)->LoadVarsHolder = 0;
+    ((GFxLoadQueueEntry*)e)->XMLHolder = 0;
+    ((GFxLoadQueueEntry*)e)->XMLHolder_Loader = nullptr;
+    ((GFxLoadQueueEntry*)e)->CSSHolder = 0;
+    ((GFxLoadQueueEntry*)e)->CSSHolder_Loader = nullptr;
+    *(int*)&((GFxLoadQueueEntry*)e)->Type = type;
 }
 inline void SetHandle(char* e, int* handle) {
-    int* old = *(int**)&((Struct_140d3db60*)e)->characterHandle;
+    int* old = *(int**)&((GFxLoadQueueEntry*)e)->pCharacter;
     if (old) {
         --*old;
         if (*old <= 0) {
@@ -77,7 +77,7 @@ inline void SetHandle(char* e, int* handle) {
             ((GMemoryHeap*)GMemory_pGlobalHeap)->vtbl->Free((GMemoryHeap*)GMemory_pGlobalHeap, old);
         }
     }
-    *(int**)&((Struct_140d3db60*)e)->characterHandle = handle;
+    *(int**)&((GFxLoadQueueEntry*)e)->pCharacter = handle;
 }
 }
 
@@ -94,7 +94,7 @@ extern "C" void sub_140d437d0(GFxMovieRoot* root, char* target, const char* url,
     }
     if (--node->refCount == 0) GASStringNode_ReleaseNode(node);
 
-    Struct_140d3db60* entry;
+    GFxLoadQueueEntry* entry;
     unsigned level;
     bool levelEntry = false;
     if (ch) {
@@ -103,7 +103,7 @@ extern "C" void sub_140d437d0(GFxMovieRoot* root, char* target, const char* url,
             levelEntry = true;
         } else {
             char* heap = (char*)(void*)root->pHeap;
-            entry = (Struct_140d3db60*)(char*)((GMemoryHeap*)heap)->vtbl->Alloc_A((GMemoryHeap*)heap, 0xd0, 0);
+            entry = (GFxLoadQueueEntry*)(char*)((GMemoryHeap*)heap)->vtbl->Alloc_A((GMemoryHeap*)heap, 0xd0, 0);
             if (entry) {
                 void* s;
                 GString_ctor_fc860(&s, url);
@@ -112,13 +112,13 @@ extern "C" void sub_140d437d0(GFxMovieRoot* root, char* target, const char* url,
                 InitEntry((char*)entry, 4);
                 if (handle) ++*handle;
                 SetHandle((char*)entry, handle);
-                entry->loadMethod = method;
-                *(int*)&entry->level = -1;
-                entry->next = nullptr;
-                GString_assign_fd1f0(&entry->url, &s);
-                entry->isQuietOpen = 0;
-                entry->isCanceled = 0;
-                entry->entryNumber = -1;
+                entry->Method = method;
+                *(int*)&entry->Level = -1;
+                entry->pNext = nullptr;
+                GString_assign_fd1f0(&entry->URL, &s);
+                entry->QueitOpen = 0;
+                entry->Canceled = 0;
+                entry->EntryTime = -1;
                 ReleaseString(s);
             }
         }
@@ -133,19 +133,19 @@ extern "C" void sub_140d437d0(GFxMovieRoot* root, char* target, const char* url,
 
     if (levelEntry) {
         char* heap = (char*)(void*)root->pHeap;
-        entry = (Struct_140d3db60*)(char*)((GMemoryHeap*)heap)->vtbl->Alloc_A((GMemoryHeap*)heap, 0xd0, 0);
+        entry = (GFxLoadQueueEntry*)(char*)((GMemoryHeap*)heap)->vtbl->Alloc_A((GMemoryHeap*)heap, 0xd0, 0);
         if (entry) {
             void* s;
             GString_ctor_fc860(&s, url);
             InitEntry((char*)entry, 6);
             SetHandle((char*)entry, nullptr);
-            entry->loadMethod = method;
-            entry->level = level;
-            entry->next = nullptr;
-            GString_assign_fd1f0(&entry->url, &s);
-            entry->isQuietOpen = 0;
-            entry->isCanceled = 0;
-            entry->entryNumber = -1;
+            entry->Method = method;
+            entry->Level = level;
+            entry->pNext = nullptr;
+            GString_assign_fd1f0(&entry->URL, &s);
+            entry->QueitOpen = 0;
+            entry->Canceled = 0;
+            entry->EntryTime = -1;
             ReleaseString(s);
         }
     }
@@ -158,17 +158,17 @@ extern "C" void sub_140d437d0(GFxMovieRoot* root, char* target, const char* url,
         GFxMovieRoot_AddLoadQueueEntryMT(root, entry);
     } else {
         int id = ++*(int32_t*)&root->LastLoadQueueEntryCnt;
-        entry->entryNumber = id;
-        Struct_140d3db60* tail = (Struct_140d3db60*)(void*)root->pLoadQueueHead;
+        entry->EntryTime = id;
+        GFxLoadQueueEntry* tail = (GFxLoadQueueEntry*)(void*)root->pLoadQueueHead;
         if (!tail) {
             *(void**)&root->pLoadQueueHead = entry;
         } else {
-            char** next = (char**)tail->next;
+            char** next = (char**)tail->pNext;
             while (next) {
-                tail = (Struct_140d3db60*)next;
+                tail = (GFxLoadQueueEntry*)next;
                 next = (char**)*next;
             }
-            tail->next = entry;
+            tail->pNext = entry;
         }
     }
 }

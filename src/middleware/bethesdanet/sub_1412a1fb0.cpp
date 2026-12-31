@@ -16,7 +16,7 @@ extern "C" void sub_1412a2010(void* self);
 extern "C" long long DAT_143356368;
 extern "C" void* DAT_143356370;
 
-extern "C" void sub_1412a1fb0(Struct_1412a1fb0_self* self) {
+extern "C" void sub_1412a1fb0(Struct_1412a1fb0_self* self) noexcept {
     try {
         void* v = self->entriesBegin;
         if (v) {

@@ -31,16 +31,15 @@ extern "C" void JsonWriter_EndArray(JsonWriter* json);  // 141300d40: ends it
 extern "C" void JsonWriter_WriteTextMember(JsonWriter* json, const char* name, const char* value);  // 14128ab20
 extern "C" void JsonWriter_BeginMember(JsonWriter* json);  // 1413006c0: the comma between two items
 extern "C" JsonWriter* FixedString_Append_8b8d0(JsonWriter* json, const char* text);  // 14128b8d0: adds a text as it is
-extern "C" QuotedText* JsonText_FromString(QuotedText* result, const char* text);  // 141300150
+static_assert(sizeof(QuotedText) == 0x730, "QuotedText");
+extern "C" QuotedText JsonText_FromString(const char* text);  // 141300150
 extern "C" const unsigned long long* bnet_SmallVector_end_6d5c0(const Platforms* self);  // 14136d5c0: end()
 extern "C" const char* GetPlatformName_d2850(unsigned long long platform);  // 1413d2850: its name
 extern "C" const char* bnet_GetLanguageTag_Thunk(int language);  // 14128f360: its name
 
 static __forceinline void WriteItem(JsonWriter* json, const char* text) {
     JsonWriter_BeginMember(json);
-    QuotedText quoted;
-    FixedString_Append_8b8d0(json, JsonText_FromString(&quoted, text)->Get());
-    bnet::FreeText(&quoted);
+    FixedString_Append_8b8d0(json, JsonText_FromString(text).Get());
 }
 
 extern "C" void sub_14136fd30(ReleaseNotesRequest* self, const ReleaseNotes* notes) {

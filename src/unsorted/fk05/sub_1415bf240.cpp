@@ -1,6 +1,6 @@
 // name: CopyEntryArrayToBSTArray  // src: GUESS (confidence: medium) (loops over a1+0xE0 entries count at 0xF0, appends each deep copy into BSTArray a2 via ReserveSlot, r)
 // sub_1415bf240: copies array of 0x28-byte BSString-pair entries from a1+0xE0 into BSTArray at a2
-#include "types/Struct_1415bf9b0.h"
+#include "types/NamedObjectRecord.h"
 #include <stdint.h>
 #include <stddef.h>
 #include <new>
@@ -82,11 +82,11 @@ struct DstArray {
 
 }  // namespace
 
-extern "C" unsigned sub_1415bf240(const Struct_1415bf9b0* source /* src: GUESS (medium) */, DstArray* target /* src: GUESS (medium) */) {
+extern "C" unsigned sub_1415bf240(const NamedObjectRecord* source /* src: GUESS (medium) */, DstArray* target /* src: GUESS (medium) */) {
     unsigned i = 0;
-    if ((const unsigned int)source->arrayE0.size) {
+    if ((const unsigned int)source->items.size) {
         do {
-            const Entry* src = (const Entry* const)source->arrayE0.data + i;
+            const Entry* src = (const Entry* const)source->items.items + i;
             Entry tmp(*src);
             unsigned idx;
             {
@@ -97,7 +97,7 @@ extern "C" unsigned sub_1415bf240(const Struct_1415bf9b0* source /* src: GUESS (
             __assume(dst != nullptr);
             new (dst) Entry(tmp);
             ++i;
-        } while (i < (const unsigned int)source->arrayE0.size);
+        } while (i < (const unsigned int)source->items.size);
     }
     return target->size;
 }

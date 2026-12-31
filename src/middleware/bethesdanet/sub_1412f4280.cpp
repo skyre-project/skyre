@@ -1,4 +1,4 @@
-// name: BSPlatform::StringRecord38::~StringRecord38  // src: GUESS (confidence: medium) (frees the std::string at +0x18 when it is on the heap and the string before it)
+// name: CatalogMedia::~CatalogMedia  // src: GUESS (confidence: medium) (frees the std::string at +0x18 when it is on the heap, then the string before it)
 #include <stdint.h>
 
 namespace {

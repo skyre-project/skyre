@@ -310,7 +310,7 @@ struct TESForm : public BaseFormComponent {
     SKD_METHOD void RunGlobalTableCallbacks();          // sub_1401e2ea0
     SKD_METHOD unsigned int GetDataSizeAdded();         // sub_1401e50c0
     SKD_METHOD unsigned int GetFormTypeFromString();    // sub_1401e5c60
-    SKD_METHOD void CopyAllComponents(TESForm* inB /* src: GUESS (low) */); // sub_1401e6a10
+    __declspec(noinline) void CopyAllComponents(TESForm* inB /* src: GUESS (low) */); // sub_1401e6a10
     static SKD_METHOD void InitializeFormDataStructures(); // sub_1401e6eb0
     static SKD_METHOD void RegisterFormTable();         // sub_140213cd0
     SKD_METHOD int ComputeFilteredMatchWeight(InventoryChanges* args /* src: GUESS (medium) */, InventoryUtils__ItemFilter* visitor /* src: GUESS (medium) */); // sub_140240fe0
@@ -334,8 +334,8 @@ struct TESForm : public BaseFormComponent {
     static SKD_METHOD const char* GetFormTypeName(unsigned char index /* src: GUESS (medium) */);           // sub_1401e34d0
     SKD_METHOD void* Destruct();                        // sub_1401e3350
     SKD_METHOD const char* GetFormTypeName();           // sub_1401e3540
-    SKD_METHOD void InitializeDataAllComponents();      // sub_1401e35d0
-    SKD_METHOD void ClearDataAllComponents();           // sub_1401e36e0
+    __declspec(noinline) void InitializeDataAllComponents();      // sub_1401e35d0
+    __declspec(noinline) void ClearDataAllComponents();           // sub_1401e36e0
     SKD_METHOD TESForm* CreateDuplicateForm_1401e51a0(void* unused__p, void* map__p);           // sub_1401e51a0
     SKD_METHOD char* GetAsOpenCloseForm();                // sub_1401d93c0
     SKD_METHOD void SetInPlaceableWater(unsigned char set /* src: GUESS (medium) */); // sub_1401e5f90

@@ -3,16 +3,7 @@
 // sub_140e25f90: normalise emitter state, run helpers, drain record queue into a2 buffer.
 #include "types/GFxSwfPathData__PathsIterator.h"
 #include "types/GCompoundShape.h"
-#include "types/GCompoundShape__SPath.h"
 #include <intrin.h>
-
-namespace {
-// Struct_140e25f90_vertexPage_el: the fields this code uses; src: SHAPE (2 accesses, class not known)
-struct Struct_140e25f90_vertexPage_el {
-    float x;                        // 00  src: GUESS (medium)
-    float y;                        // 04  src: GUESS (medium)
-};
-}
 
 namespace {
 // Struct_140e25f90_self: the part of an object this function uses; src: SHAPE (a view, class not known)
@@ -70,19 +61,9 @@ extern "C" long long sub_140e25f90(GFxSwfPathData__PathsIterator* self, GCompoun
         if (out.flag) {
             GCompoundShape_AddCurve(compoundShape, out.v[0], out.v[1], out.v[2], out.w);
         } else {
-            unsigned long long vertices = compoundShape->Vertices;
-            unsigned long long pageIndex = vertices >> 8;
-            if (pageIndex >= compoundShape->Vertices_NumPages) {
-                GArrayPagedBase_allocatePage_2bf20(&compoundShape->Vertices, pageIndex);
-                vertices = compoundShape->Vertices;
-            }
-            float pointY = out.w;
-            unsigned long long savedVertices = (unsigned char)vertices;
-            char* vertexPage = (char*)((unsigned long long*)compoundShape->Vertices_Pages)[pageIndex];
-            ((Struct_140e25f90_vertexPage_el*)vertexPage)[savedVertices].x = out.v[2];
-            ((Struct_140e25f90_vertexPage_el*)vertexPage)[savedVertices].y = pointY;
-            ++compoundShape->Vertices;
-            ++*(int*)&compoundShape->CurrPath->NumVertices;
+            const GPointF point = {out.v[2], out.w};
+            compoundShape->Vertices.Append(point, GArrayPagedBase_allocatePage_2bf20);
+            ++compoundShape->CurrPath->NumVertices;
         }
     }
     return result;

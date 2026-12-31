@@ -2,6 +2,7 @@
 // Layout: types/BSParticleShader.h
 #include "d3d11_slots.h"
 #include "types/BSPixelShaderState.h"
+#include "bs_shader_constants.h"
 #include "types/BSShaderProgramData.h"
 #include "types/BSShader.h"
 #include "types/BSParticleShader.h"
@@ -16,6 +17,8 @@
 #include <stddef.h>
 #include "types/BSShaderProperty.h"
 #include "global_names.h"  // global names
+
+namespace constants = renderstate::particleconstants;
 
 // Opaque_141556840_data: an object the code only passes on; src: SHAPE (class not known)
 struct Opaque_141556840_data;
@@ -146,7 +149,7 @@ unsigned char BSParticleShader::UpdateSlot(unsigned slot /* src: GUESS (medium) 
         }
         int screenDivisor = g_BSGraphics_ApplyImageSpacePostPass_int_2;  // src: GUESS (low) integer divisor
         g_BSParticleShader_int = entry;
-        unsigned long long rowIndex = globals->unk5D;  // src: GUESS (low) row index byte
+        unsigned long long rowIndex = globals->constantOffsets[constants::kScaleAdjust];  // src: GUESS (low) row index byte
         Opaque_141556840_data* mappedData = (Opaque_141556840_data*)globals->pixelShader;  // src: GUESS (medium) mapped buffer
         float* cbData = (float*)mappedData + rowIndex;  // src: GUESS (low) constant buffer cursor
         cbData[0] = kFloat_1_copy10 / g_ComputeScaledTangent_float;

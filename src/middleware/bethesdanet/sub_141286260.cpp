@@ -89,12 +89,12 @@ const size_t kMaxEntries = 0x3FFFFFFFFFFFFFF;  // vector::max_size as retail com
 
 }  // namespace
 
-extern "C" void* std_string_assign_0d1b0(msvc::String* self, const char* text, size_t length);  // 14010d1b0: std::string::assign
-extern "C" DetailsEntry* sub_141285f10(DetailsEntry* self, const SourceEntry* entry);  // the game's copy of an entry
-extern "C" void std_vector_Reallocate_89ef0(msvc::Vector<DetailsEntry>* self, size_t capacity);  // 141289ef0: vector::_Reallocate
-extern "C" __declspec(noreturn) void std_vector_Xlen_8a790();  // vector::_Xlength
-extern "C" void BSPlatform_Vccs_BundlePreviewInfo_Item_ctor(msvc::Vector<DetailsEntry>* self, DetailsEntry* to, const DetailsEntry* value);  // 1412883d0: copies an entry into place
-extern "C" DetailsEntry* std_vector_Emplace_reallocate_880d0(msvc::Vector<DetailsEntry>* self, DetailsEntry* where, const DetailsEntry* value);  // 1412880d0: _Emplace_reallocate
+extern "C" void* std_string_assign_0d1b0(msvc::String* self, const char* text, size_t length) throw(...);  // 14010d1b0: std::string::assign
+extern "C" DetailsEntry* sub_141285f10(DetailsEntry* self, const SourceEntry* entry) throw(...);  // the game's copy of an entry
+extern "C" void std_vector_Reallocate_89ef0(msvc::Vector<DetailsEntry>* self, size_t capacity) throw(...);  // 141289ef0: vector::_Reallocate
+extern "C" __declspec(noreturn) void std_vector_Xlen_8a790() throw(...);  // vector::_Xlength
+extern "C" void BSPlatform_Vccs_BundlePreviewInfo_Item_ctor(msvc::Vector<DetailsEntry>* self, DetailsEntry* to, const DetailsEntry* value) throw(...);  // 1412883d0: copies an entry into place
+extern "C" DetailsEntry* std_vector_Emplace_reallocate_880d0(msvc::Vector<DetailsEntry>* self, DetailsEntry* where, const DetailsEntry* value) throw(...);  // 1412880d0: _Emplace_reallocate
 
 namespace {
 
@@ -120,7 +120,7 @@ __forceinline void Destroy(DetailsEntry* entry) {
 
 }  // namespace
 
-extern "C" ModDetails* sub_141286260(ModDetails* self, const LibraryDetails* details) {
+extern "C" ModDetails* sub_141286260(ModDetails* self, const LibraryDetails* details) noexcept {
     Construct(&self->text5618, details->text5618.Get());
     Construct(&self->text7A0, details->text7A0.Get());
     Construct(&self->text728, details->text728.Get());

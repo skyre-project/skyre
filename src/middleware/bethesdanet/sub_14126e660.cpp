@@ -15,7 +15,7 @@ extern "C" void std_Destroy_range_0x910(void*, void*, void*);  // 141264fd0
 extern "C" void* DAT_143356368;
 extern "C" void* DAT_143356370;
 
-extern "C" void sub_14126e660(void* self) {
+extern "C" void sub_14126e660(void* self) noexcept {
     Struct_14126e660_a* a = (Struct_14126e660_a*)self;
     void* p = a->begin;
     if (p) {

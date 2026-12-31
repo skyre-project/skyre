@@ -18,7 +18,7 @@ extern "C" char sub_141292b40(char* Source);
 extern "C" char DAT_141b58020[];
 
 extern "C" char sub_14125d340(BSPlatform__BSUserContent* content /* src: GUESS (low) */) {
-    if ((char)content->unk258 == 1)
+    if ((char)content->isPriceSet == 1)
         return 1;
     char* s = content->downloadFilePath.data;
     return sub_141292b40(s ? s : str_Empty_19);

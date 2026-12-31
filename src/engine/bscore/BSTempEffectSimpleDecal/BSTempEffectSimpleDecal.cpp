@@ -1,7 +1,6 @@
 // BSTempEffectSimpleDecal: the methods of the class, one per function of the original (docs/code-layout.md).
 // Layout: types/BSTempEffectSimpleDecal.h
 #include "types/BSShaderMaterial.h"
-#include "decal_creation_data.h"
 #include "ref_release.h"
 #include "types/ShadowSceneNode.h"
 #include "types/NiRefObject.h"
@@ -653,6 +652,7 @@ extern "C" char desc_1420de160[];
 extern "C" char desc_1420de278[];
 extern "C" char desc_1420e04b8[];
 extern "C" unsigned DAT_14219e55c;
+#include "decal_creation_data.h"
 namespace {
 
 struct RefrPtr {
@@ -672,18 +672,6 @@ __forceinline void* ReadForm(BGSLoadGameBuffer* stream, char* type) {
     int formId = 0;
     stream->ReadTag3(&formId);
     return RTDynamicCast_a97da(TESForm_GetFormByNumericID(formId), 0, desc_1420db9f8, type, 0);
-}
-
-// Gives the decal another object to be on, in place of the one it had.
-__forceinline void SetObject(DecalCreationData* decal, NiAVObject* object) {
-    NiAVObject* const old = (NiAVObject*)decal->avObject;
-    if (old == object)
-        return;
-    if (object)
-        _InterlockedIncrement((volatile long*)&object->_refCount);
-    decal->avObject = (BSTriShape*)object;
-    if (old && _InterlockedExchangeAdd((volatile long*)&old->_refCount, -1) == 1)
-        old->DeleteThis();
 }
 
 }
@@ -816,7 +804,7 @@ BSTempEffectSimpleDecal* BSTempEffectSimpleDecal::Construct_1404b06a0() {
 // A decal from its description. It is only laid over the shape later (Initialize); here it takes the settings over and keeps the shape alive.
 // locals: src: GUESS (confidence: high) (named from their use)
 BSTempEffectSimpleDecal* BSTempEffectSimpleDecal::Construct_1404b0900(BGSDecalNode* node /* src: GUESS (high) */, float decalLifetime /* src: GUESS (high) */,
-                                                                      const struct DecalCreationData* data /* src: GUESS (high) */) {
+                                                                      const DECAL_CREATION_DATA* data /* src: GUESS (high) */) {
     SKD_FN(1404b0900);
     __assume(this != nullptr);
     new ((char*)this) BaseSub_1404b0900(data->parentCell, decalLifetime);
@@ -849,7 +837,7 @@ BSTempEffectSimpleDecal* BSTempEffectSimpleDecal::Construct_1404b0900(BGSDecalNo
 
     this->decalNode = node;
     this->avShape = nullptr;
-    refs::Assign(this->avShape, data->avObject);
+    refs::Assign(this->avShape, (BSTriShape*)data->avObject);
     this->unk180 = 1.0f;
     this->emitterRotation = data->projection;
     this->unk1A8 = 0;
@@ -1376,11 +1364,11 @@ int BSTempEffectSimpleDecal::ClipPolygon(int seed /* src: GUESS (low) */, void* 
 // sub_1404b4240  name: BSTempEffectSimpleDecal::LoadDecal  // src: LE_MAP (?LoadDecal@BSTempEffectSimpleDecal@@SAXPAVBGSLoadGameBuffer@@AAVDECAL_CREATION_DATA@@@Z, matched within its source file (tools: small pool), confidence: medium: score 12.0, gap 4.6)
 // sub_1404b4240: reads a decal back from a save: what it is on, its texture sets and its measures
 // static
-void BSTempEffectSimpleDecal::LoadDecal(BGSLoadGameBuffer* stream /* src: GUESS (medium) */, DecalCreationData* decal) throw(...) {
+void BSTempEffectSimpleDecal::LoadDecal(BGSLoadGameBuffer* stream /* src: GUESS (medium) */, DECAL_CREATION_DATA* decal) throw(...) {
     SKD_FN(1404b4240);
     decal->preprocessed = true;
     decal->modelSpace = true;
-    decal->unkB6 = 0;
+    decal->allowOcclusionQuery = false;
 
     bool isOnLand = false;
     unsigned int geometryIndex = 0;
@@ -1393,7 +1381,7 @@ void BSTempEffectSimpleDecal::LoadDecal(BGSLoadGameBuffer* stream /* src: GUESS 
             TESObjectLAND* land = decal->parentCell->GetLand();
             NiAVObject* geometry = (NiAVObject*)TESObjectLAND_GetGeometry_b0fc0((char*)land, (char*)(uintptr_t)geometryIndex);
             if (geometry)
-                SetObject(decal, (NiAVObject*)geometry->parent);
+                decal::SetObject(decal, (NiAVObject*)geometry->parent);
         }
     } else {
         TESObjectREFR* refr = (TESObjectREFR*)ReadForm(stream, desc_1420de278);
@@ -1410,7 +1398,7 @@ void BSTempEffectSimpleDecal::LoadDecal(BGSLoadGameBuffer* stream /* src: GUESS 
         const RefrPtr reference(&decal->objectReference);
         TESObjectREFR* const target = reference.p;
         if (target && target->Get3D2())
-            SetObject(decal, target->Get3D2());
+            decal::SetObject(decal, target->Get3D2());
     }
 
     decal->textureSet = (BGSTextureSet*)ReadForm(stream, desc_1420e04b8);

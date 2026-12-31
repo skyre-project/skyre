@@ -3,8 +3,8 @@
 // sub_140d956a0: GFx asfunction: hyperlink event handler
 #include "types/GString__DataDesc.h"
 #include "types/GFxEventId.h"
-#include "types/Struct_140d956a0.h"
-#include "types/Struct_140d8f0a0.h"
+#include "types/GFxTextDocView__DocumentText.h"
+#include "types/GFxTextDocView.h"
 #include "types/GFxSprite.h"
 #include "types/GMemoryHeap.h"
 #include "types/GFxEditTextCharacter.h"
@@ -61,9 +61,9 @@ extern "C" char sub_140d956a0(GFxEditTextCharacter* self, const GFxEventId* even
         return 0;
 
     if (((*(unsigned char*)&self->textFieldFlags >> 1) & 1) != 0) {
-        Struct_140d8f0a0* v_118 = (Struct_140d8f0a0*)self->textDocView;
-        Struct_140d956a0* v_10 = v_118->styledText;
-        if ((v_10->unk40 & 1) != 0) {
+        GFxTextDocView* v_118 = (GFxTextDocView*)self->textDocView;
+        GFxTextDocView__DocumentText* v_10 = v_118->pDocument;
+        if ((v_10->RTFlags & 1) != 0) {
             float pt[2];
             if ((unsigned char)GFxEditTextCharacter_IsUrlUnderMouseCursor(self, (unsigned int)(int)((const char*)eventId)[0xB], pt, 0)) {
                 unsigned long long idx = Scaleform_Render_Text_DocView_GetCharIndexAtPoint(self->textDocView, pt[0], pt[1]);

@@ -12,7 +12,7 @@ struct Opaque_14103b290_self;
 
 extern "C" void BC6H_EncodeParams_ctor(void* ctx, void* arg, bool flag);  // 141043e60
 extern "C" float BC6H_RoughMSE(void* self, void* ctx);  // 14103e2f0
-extern "C" void sub_14103db30(Opaque_14103b290_self* self, void* ctx);
+extern "C" void BC6H_Refine(Opaque_14103b290_self* self, void* ctx);  // 14103db30
 
 extern "C" unsigned char DAT_1420d1511[];
 
@@ -77,7 +77,7 @@ extern "C" void sub_14103b290(Opaque_14103b290_self* self /* src: GUESS (high) *
             if (ctx.budget <= 0.0f)
                 break;
             ctx.candidate = indices[i];
-            sub_14103db30(self, &ctx);  // CompressBlockChooseBestEncoding-style apply step
+            BC6H_Refine(self, &ctx);  // CompressBlockChooseBestEncoding-style apply step
         }
 
         cat = ctx.category + 1;

@@ -3,7 +3,7 @@
 extern "C" void FixedVector_clear_2b8a0(void* p);  // 14142b8a0
 extern "C" void std_vector_dtor_2b6d0(void* p);  // 14142b6d0
 
-extern "C" void sub_141428450(void* self /* src: GUESS (high) */) {
+extern "C" void sub_141428450(void* self /* src: GUESS (high) */) noexcept {
     try {
         FixedVector_clear_2b8a0(self);
         std_vector_dtor_2b6d0(self);

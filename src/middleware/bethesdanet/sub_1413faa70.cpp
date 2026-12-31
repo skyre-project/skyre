@@ -4,7 +4,9 @@
 #include <stddef.h>
 #include <new>
 #include "bnet_inline_string.h"
+#include "bnet_optional.h"
 #include "bnet_support.h"
+#include "bnet_mods.h"
 
 namespace {
 struct Text40;
@@ -28,16 +30,16 @@ extern "C" void bnet_Mods_MediaInfo_MediaInfo_Move(MediaInfo* self, MediaInfo* o
 namespace {
 struct Text40 : bnet::FixedString<0x28> {
     __forceinline Text40() {}
-    __forceinline Text40(Text40&& other) { FixedString_FixedString_Move_0c6e0(this, &other); }
+    __forceinline Text40(Text40&& other) : bnet::FixedString<0x28>(bnet::Uninitialized()) { FixedString_FixedString_Move_0c6e0(this, &other); }
 };
 struct Text64 : bnet::FixedString<0x40> {
-    __forceinline Text64(Text64&& other) { FixedString_FixedString_Move_f9910(this, &other); }
+    __forceinline Text64(Text64&& other) : bnet::FixedString<0x40>(bnet::Uninitialized()) { FixedString_FixedString_Move_f9910(this, &other); }
 };
 struct Text256 : bnet::FixedString<0x100> {
-    __forceinline Text256(Text256&& other) { FixedString_FixedString_Move_f9700(this, &other); }
+    __forceinline Text256(Text256&& other) : bnet::FixedString<0x100>(bnet::Uninitialized()) { FixedString_FixedString_Move_f9700(this, &other); }
 };
 struct AuthorNameText : bnet::FixedString<0x40> {  // it has a move constructor of its own
-    __forceinline AuthorNameText(AuthorNameText&& other) { FixedString_FixedString_Move_7c470(this, &other); }
+    __forceinline AuthorNameText(AuthorNameText&& other) : bnet::FixedString<0x40>(bnet::Uninitialized()) { FixedString_FixedString_Move_7c470(this, &other); }
 };
 struct Product : bnet::InlineString<0x100> {
     __forceinline Product(Product&& other) {
@@ -55,20 +57,6 @@ struct PlatformList : bnet::SmallVector<unsigned long long, 9> {
 struct MediaInfo {  // an image; src: SHAPE
     unsigned long long data[0x5A8 / 8];
     __forceinline MediaInfo(MediaInfo&& other) { bnet_Mods_MediaInfo_MediaInfo_Move(this, &other); }
-};
-
-// bnet::Optional: a value and whether it is there
-template <class T> struct Optional {
-    union {
-        T value;                        // 00  src: GUESS (high)
-    };
-    bool hasValue;                      // src: GUESS (high)
-    __forceinline Optional(Optional&& other) : hasValue(other.hasValue) {
-        if (other.hasValue) {
-            new (&value) T(static_cast<T&&>(other.value));
-            other.hasValue = false;
-        }
-    }
 };
 
 template <class T> struct MovedVector : bnet::Vector<T> {
@@ -89,6 +77,7 @@ struct ModItem {  // one item of the library's collection; src: SHAPE
 };
 static_assert(offsetof(ModItem, loadOrder) == 0x90 && sizeof(ModItem) == 0xE0, "ModItem layout");
 
+// bnet::Mods::CollectionInfo with the move constructors of its parts.
 struct CollectionInfo {
     Text40 id;                          // 000  src: EXE (JSON member collection_id)
     Product product;                    // 048  src: EXE (JSON member product)
@@ -111,12 +100,12 @@ struct CollectionInfo {
     Text40 authorId;                    // 528  src: EXE (JSON member author_buid)
     AuthorNameText authorName;          // 570  src: EXE (JSON member author_displayname)
     Text40 updatedById;                 // 5D0  src: EXE (JSON member updated_buid)
-    Optional<Text40> publishedById;     // 618  src: EXE (JSON member published_buid)
-    Optional<Text40> deletedById;       // 668  src: EXE (JSON member deleted_buid)
+    bnet::Optional<Text40> publishedById;     // 618  src: EXE (JSON member published_buid)
+    bnet::Optional<Text40> deletedById;       // 668  src: EXE (JSON member deleted_buid)
     long long creationTime;             // 6B8  src: EXE (JSON member ctime; 100 ns ticks)
     long long updateTime;               // 6C0  src: EXE (JSON member utime; 100 ns ticks)
-    Optional<long long> publishTime;    // 6C8  src: EXE (JSON member ptime; 100 ns ticks)
-    Optional<long long> deletionTime;   // 6D8  src: EXE (JSON member dtime; 100 ns ticks)
+    bnet::Optional<long long> publishTime;    // 6C8  src: EXE (JSON member ptime; 100 ns ticks)
+    bnet::Optional<long long> deletionTime;   // 6D8  src: EXE (JSON member dtime; 100 ns ticks)
     CategoryList categories;            // 6E8  src: EXE (JSON member categories)
     PlatformList platforms;             // 888  src: EXE (JSON member hardware_platforms)
     MediaInfo previewImage;             // 8F0  src: EXE (JSON member preview_image)
@@ -128,7 +117,7 @@ struct CollectionInfo {
 };
 static_assert(offsetof(CollectionInfo, title) == 0x158 && offsetof(CollectionInfo, language) == 0x518 && offsetof(CollectionInfo, authorName) == 0x570, "CollectionInfo layout");
 static_assert(offsetof(CollectionInfo, publishTime) == 0x6C8 && offsetof(CollectionInfo, platforms) == 0x888 && offsetof(CollectionInfo, items) == 0xE98, "CollectionInfo layout");
-static_assert(sizeof(CollectionInfo) == 0xED0, "CollectionInfo layout");
+static_assert(sizeof(CollectionInfo) == sizeof(bnet::Mods::CollectionInfo), "CollectionInfo layout");
 }  // namespace
 
 extern "C" CollectionInfo* sub_1413faa70(CollectionInfo* self /* src: GUESS (medium) */, CollectionInfo* other /* src: GUESS (medium) */) noexcept {

@@ -24,8 +24,6 @@ extern "C" bnet::OwnedPointer* bnet_std_Functional_ctor_32b20(bnet::OwnedPointer
 extern "C" bnet::OwnedPointer* sub_14133b260(Callable* self, bnet::OwnedPointer* result, void* buffer, size_t room) {
     TemporaryFunctional temporary;
     bnet::OwnedPointer* source = bnet_std_Functional_ctor_32b20(&temporary, self->target, buffer, room);
-    *result = *source;
-    source->object = nullptr;
-    source->deleter = nullptr;
+    source->MoveTo(result);
     return result;
 }

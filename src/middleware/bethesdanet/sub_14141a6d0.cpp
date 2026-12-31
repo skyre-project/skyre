@@ -42,8 +42,6 @@ struct Value : Entry {
         number = from->number;
     }
     __forceinline ~Value() {
-        ((bnet::Vector<char>*)&second)->FreeBlock();
-        bnet::FreeText(&first);
     }
 };
 

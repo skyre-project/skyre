@@ -202,7 +202,7 @@ struct BSUserContent {
     bool isPublished;                     // 101  src: FO4_PDB (BSPlatform::BSUserContent::bIsPublished)
     bool unk102;                          // 102
     bool unk103;                          // 103
-    bool isOwned;                         // 104  src: GUESS (low) (handed to the marketplace entry as its owned state)
+    bool isOwned;                         // 104  src: GUESS (low) (handed to the marketplace entry as its owned state; the library's flag "subscribed", see sub_14125f020)
     bool isPurchased;                     // 105  src: EXE (JSON member "purchased_platform")
     bool isAuthorOfficial;                // 106  src: EXE (JSON member "author_official")
     bool isAuthorVerified;                // 107  src: EXE (JSON member "author_verified")
@@ -210,9 +210,9 @@ struct BSUserContent {
     bool isDeleted;                       // 109  src: EXE (JSON member "deleted")
     bool isModerated;                     // 10A  src: EXE (JSON member "moderated")
     bool isBookmarked;                    // 10B  src: EXE (JSON member "bookmarked")
-    bool unk10C;                          // 10C
-    bool unk10D;                          // 10D
-    bool unk10E;                          // 10E
+    bool unk10C;                          // 10C  the library's flag "liked"; src: GUESS (high) (sub_14125f020)
+    bool unk10D;                          // 10D  the library's flag "beta"; src: GUESS (high) (sub_14125f020)
+    bool unk10E;                          // 10E  the library's flag "maintenance"; src: GUESS (high) (sub_14125f020)
     bool isAuthor;                        // 10F  src: EXE (JSON member "is_author")
     bool isEditable;                      // 110  src: EXE (JSON member "editable")
     bool isMarketplace;                   // 111  src: EXE (JSON member "marketplace")

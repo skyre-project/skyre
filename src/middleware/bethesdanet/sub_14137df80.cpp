@@ -33,7 +33,8 @@ extern "C" void bnet_Url_AppendQuery(Address* self, const char* name, const Quer
 extern "C" void bnet_QueryArray_Open(QueryArray* self);  // 141406210: opens the list
 extern "C" void bnet_Url_AppendListItem(QueryArray* self, const char* text, unsigned char unk);  // 141406350: adds an item
 extern "C" void ListWriter_EndList(QueryArray* self);  // 1414061c0: closes the list
-extern "C" NumberText* FixedString_FixedString_Format_7eb20(NumberText* self, const char* format, ...);  // 14137eb20: Format
+static_assert(sizeof(NumberText) == 0x30, "NumberText");
+extern "C" NumberText FixedString_FixedString_Format_7eb20(const char* format, ...);  // 14137eb20: Format
 
 static __forceinline void AddTags(Address* address, const bnet::SmallVector<Tag, 1>& tags) {
     QueryArray list;
@@ -48,14 +49,12 @@ static __forceinline void AddTags(Address* address, const bnet::SmallVector<Tag,
         bnet_Url_AppendListItem(&list, tag->Get(), kInt8_0_copy11);
     ListWriter_EndList(&list);
     bnet_Url_AppendQuery(address, "channel_tags", &list);
-    bnet::FreeText(&list.text);
 }
 
 static __forceinline void AddNumber(Address* address, const char* name, const OptionalSize& number) {
     if (!number.hasValue)
         return;
-    bnet::LocalFixedString<16> text;
-    bnet_Url_AppendParameter(address, name, FixedString_FixedString_Format_7eb20(&text, "%zu", number.value)->Get());
+    bnet_Url_AppendParameter(address, name, FixedString_FixedString_Format_7eb20("%zu", number.value).Get());
 }
 
 extern "C" Address* sub_14137df80(Address* self, const MessageQuery* query) {

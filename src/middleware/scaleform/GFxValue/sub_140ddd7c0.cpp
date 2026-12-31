@@ -1,5 +1,6 @@
 // name: GASPrototype<GASBitmapFilterObject,GASEnvironment>::`scalar deleting destructor'  // src: SCALEFORM_SDK (slot 2 of GASPrototype<GASBitmapFilterObject,GASEnvironment>'s vtable 141a39a98 in the GFx 3.3.94 library)
 // Vtable-set ctor/dtor (multi-base): sets vptrs, calls base dtors, conditionally frees this (flag bits 0/2).
+#include "gfx_delete.h"
 #include "types/GASObject.h"
 #include "types/GMemoryHeap.h"
 #include "global_names.h"  // global names
@@ -39,9 +40,8 @@ extern "C" char DAT_141a399f0[];
 extern "C" GMemoryHeap* DAT_143275ae0;
 extern "C" void GASObject_dtor(GASObject* self);  // 140d116d0
 extern "C" void GASPrototypeBase_dtor(Rec* r);  // 140d11840
-extern "C" void crt_global_delete();  // 141177a80
 
-extern "C" void* sub_140ddd7c0(Struct_140ddd7c0_p* self, char flags) {
+extern "C" void* sub_140ddd7c0(Struct_140ddd7c0_p* self, unsigned flags) {
     GASObject* p = (GASObject*)self;
     p->__vftable = GASPrototype_GASBitmapFilterObject_GASEnvironment_vftable;
     p->objectInterfaceVtable = GASPrototype_GASBitmapFilterObject_GASEnvironment_vftable_20;
@@ -51,12 +51,6 @@ extern "C" void* sub_140ddd7c0(Struct_140ddd7c0_p* self, char flags) {
     p->__vftable = GASBitmapFilterObject_vftable;
     p->objectInterfaceVtable = GASBitmapFilterObject_vftable_GASObjectInterface;
     GASObject_dtor(p);
-    if (flags & 1) {
-        if (!(flags & 4)) {
-            GMemory_pGlobalHeap->vtbl->Free(GMemory_pGlobalHeap, self);
-            return self;
-        }
-        ((void (*)(void*, int))crt_global_delete)(self, 0x148);
-    }
+    gfx::FinishDelete(self, flags, 0x148);
     return self;
 }

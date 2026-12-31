@@ -127,7 +127,7 @@ extern "C" long long sub_140dd45a0(GFxIMEManager* self, char* string) {
         actionEntry->unk18 = 0;
         actionEntry->callback = (void*)&sub_140dd59d0;
         GArray_GASValue_assign((char*)&actionEntry->callArguments, &f.p);
-        if ((stringRef->refCount)-- == 1)
+        if (--stringRef->refCount == 0)
             GASStringNode_ReleaseNode((Obj*)stringRef);
     }
     return GArray_GASValue_2_GArrayDefaultPolicy_dtor(&f.p);

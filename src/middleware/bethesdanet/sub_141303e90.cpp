@@ -2,6 +2,6 @@
 // Destroys a player: tells the log, releases the session and counts one player less.
 #include "bnet_counted.h"
 
-extern "C" void sub_141303e90(bnet::Player* self) {
+extern "C" void sub_141303e90(bnet::Player* self) noexcept {
     bnet::DestroyPlayer(self);
 }

@@ -1,6 +1,7 @@
 // name: GFxASCharacter::`scalar deleting destructor'  // src: SCALEFORM_SDK (slot 0 of GFxASCharacter's vtable 141a29f00 in the GFx 3.3.94 library)
 // locals: src: GUESS (confidence: medium) (named from their use)
 // sub_140d30e50: teardown of object (vtable set, sub-objects released, optional free by flag a2 bit0/bit2); returns self.
+#include "gfx_delete.h"
 #include "types/GFxCharacterHandle.h"
 #include "types/GFxASCharacter__CharFilterDesc.h"
 #include "types/GFxASCharacter.h"
@@ -40,7 +41,6 @@ extern "C" void GFxCharacter_dtor(void* p);  // 140d30880
 extern "C" void GASObjectInterface_dtor(void* p);  // 140d117b0
 extern "C" void GFxResource_Release_07fb0(void** self);  // 140d07fb0
 extern "C" void GASStringNode_ReleaseNode(Obj* o);  // 140d0a7e0
-extern "C" void crt_global_delete();  // 141177a80
 
 namespace {
 __forceinline void MgrCall60(void* arg) {
@@ -50,7 +50,7 @@ __forceinline void MgrCall60(void* arg) {
 }
 
 // locals: src: GUESS (confidence: medium) (named from their use)
-extern "C" void* sub_140d30e50(GFxASCharacter* self, char flags) {
+extern "C" void* sub_140d30e50(GFxASCharacter* self, unsigned flags) {
     void** a = (void**)self;
     a[0] = GFxASCharacter_vftable;
     a[3] = GFxASCharacter_vftable_GFxLogBase;
@@ -98,11 +98,6 @@ extern "C" void* sub_140d30e50(GFxASCharacter* self, char flags) {
     GASObjectInterface_dtor(&self->objectInterface);
     GFxCharacter_dtor(self);
 
-    if ((flags & 1) != 0) {
-        if ((flags & 4) != 0)
-            ((void (*)(void*, unsigned))crt_global_delete)(self, 0x110);
-        else
-            MgrCall60(self);
-    }
+    gfx::FinishDelete(self, flags, 0x110);
     return self;
 }

@@ -1,4 +1,5 @@
 // name: Destruct_141180c10  // src: GUESS (confidence: medium) (resets vtable, releases owned members, optional delete when flags bit 1 set)
+#include "gfx_delete.h"
 #include "types/GMemoryHeap.h"
 #include "types/ScaleformMovieLoadState.h"
 #include "types/GVClass_141a9ca20.h"
@@ -49,16 +50,14 @@ struct Opaque_141180c10_field8;
 extern "C" char DAT_141a9ca20[];
 extern "C" char DAT_141a9ca28[];
 extern "C" char DAT_141a2a6e0[];
-extern "C" char DAT_143275ae0[];
 extern "C" void RefCountImpl_Release(void* a);  // 140cf3250
 extern "C" void GRefCountNTSImpl_Release(void* a);  // 140cf3270
 extern "C" long long GFxDisplayContext_dtor(GFxDisplayContext* a);  // 140def990
 extern "C" void GRefCountImplCore_dtor_f3100(void* a);  // 140cf3100
 extern "C" void GFxResource_Release_07fb0(void* self);  // 140d07fb0
-extern "C" void crt_global_delete(void* block, int size);  // 141177a80
 
 // locals: src: GUESS (confidence: low) (named from their use)
-extern "C" GVClass_141a9ca20* sub_141180c10(GVClass_141a9ca20* self, char flags /* src: GUESS (medium) */) {
+extern "C" GVClass_141a9ca20* sub_141180c10(GVClass_141a9ca20* self, unsigned flags /* src: GUESS (medium) */) {
     ScaleformMovieLoadState* loader = self->loadState;  // src: GUESS (low) owned object at +0x18
     ((((Struct_141180c10_self*)self)->unk00)) = GFxDrawTextImpl_vftable;
     self->unk10 = GFxDrawTextImpl_vftable_2;
@@ -67,8 +66,7 @@ extern "C" GVClass_141a9ca20* sub_141180c10(GVClass_141a9ca20* self, char flags 
         if (field368)
             RefCountImpl_Release(field368);
         if (_InterlockedExchangeAdd((volatile long*)&((Struct_141180c10_uintptr_t*)(loader->taggedText & ~(uintptr_t)3))->refCount[0], -1) == 1) {
-            void* heap = *(void**)GMemory_pGlobalHeap;  // src: GUESS (low) global allocator
-            ((GMemoryHeap*)heap)->vtbl->Free((GMemoryHeap*)heap, (void*)((uintptr_t)loader->taggedText & ~(uintptr_t)3));
+            gfx::Free((void*)((uintptr_t)loader->taggedText & ~(uintptr_t)3));
         }
         Opaque_141180c10_field328* field328 = (Opaque_141180c10_field328*)loader->unk328;  // src: GUESS (low)
         if (field328)
@@ -92,8 +90,7 @@ extern "C" GVClass_141a9ca20* sub_141180c10(GVClass_141a9ca20* self, char flags 
         Opaque_141180c10_field0* field0 = (Opaque_141180c10_field0*)loader->unk00;  // src: GUESS (low)
         if (field0)
             RefCountImpl_Release(field0);
-        void* heap2 = *(void**)GMemory_pGlobalHeap;  // src: GUESS (low)
-        ((GMemoryHeap*)heap2)->vtbl->Free((GMemoryHeap*)heap2, loader);
+        gfx::Free(loader);
     }
     if (self->unk28) {
         void* obj20 = (self->heap);  // src: GUESS (low)
@@ -101,13 +98,6 @@ extern "C" GVClass_141a9ca20* sub_141180c10(GVClass_141a9ca20* self, char flags 
     }
     self->unk10 = GFxStateBag_vftable;
     GRefCountImplCore_dtor_f3100(self);
-    if (flags & 1) {
-        if (!(flags & 4)) {
-            void* heap3 = *(void**)GMemory_pGlobalHeap;  // src: GUESS (low)
-            ((GMemoryHeap*)heap3)->vtbl->Free((GMemoryHeap*)heap3, self);
-            return self;
-        }
-        crt_global_delete(self, 0x30);
-    }
+    gfx::FinishDelete(self, flags, 0x30);
     return self;
 }

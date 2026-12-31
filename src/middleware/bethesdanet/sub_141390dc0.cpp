@@ -8,7 +8,7 @@ struct Clr {
     ~Clr() { *p = 0; }
 };
 }
-extern "C" Fn sub_141390dc0(void** ownedSlot /* src: GUESS (medium) */) {
+extern "C" Fn sub_141390dc0(void** ownedSlot /* src: GUESS (medium) */) noexcept {
     Clr g{ownedSlot};
     Fn result = (Fn)ownedSlot[1];
     if (result) {

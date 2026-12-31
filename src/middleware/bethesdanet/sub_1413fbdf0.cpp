@@ -8,9 +8,9 @@ struct Record {
 };
 static_assert(sizeof(Record) == 0x158, "Record size");
 
-extern "C" void sub_141361130(void* part);  // the destructor of either part
+extern "C" void sub_141361130(void* part) throw(...);  // the destructor of either part
 
-extern "C" void sub_1413fbdf0(bnet::Vector<Record>* self) {
+extern "C" void sub_1413fbdf0(bnet::Vector<Record>* self) noexcept {
     bnet::DestroyVector(self, [](Record* record) {
         sub_141361130(record->second);
         sub_141361130(record->first);

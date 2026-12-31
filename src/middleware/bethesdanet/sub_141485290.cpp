@@ -3,14 +3,17 @@
 #include "bnet_b_message_callback.h"
 #include "bnet_callable.h"
 
-extern "C" bnet::FixedString<512>* FixedString_FixedString_Move_60320(bnet::FixedString<512>* self, const bnet::FixedString<512>* other);  // 141460320: copy constructor
-extern "C" void bnet_SecureSocket_ReportError_Send(void* object, long long error, const char* message);  // 141486990: the request failed
-extern "C" void bnet_SecureSocket_SendNext(void* object);  // 141486f70: the request is finished
+extern "C" void bnet_SecureSocket_ReportError_Send(void* object, long long error, const char* message) throw(...);  // 141486990: the request failed
+extern "C" void bnet_SecureSocket_SendNext(void* object) throw(...);  // 141486f70: the request is finished
 
-extern "C" void sub_141485290(const bnet::PointerCallable* self, const bnet::MessageResult* result) {
-    bnet::MessageParameter parameter(result, FixedString_FixedString_Move_60320);
-    if (parameter.error != 0)
-        bnet_SecureSocket_ReportError_Send(self->target, parameter.error, parameter.message.Get());
+// The lambda takes the result by value.
+static __forceinline void Report(void* target, bnet::MessageResult result) {
+    if (result.error != 0)
+        bnet_SecureSocket_ReportError_Send(target, result.error, result.message.Get());
     else
-        bnet_SecureSocket_SendNext(self->target);
+        bnet_SecureSocket_SendNext(target);
+}
+
+extern "C" void sub_141485290(const bnet::PointerCallable* self, const bnet::MessageResult* result) throw(...) {
+    Report(self->target, bnet::MessageResult(*result, FixedString_FixedString_Move_60320));
 }

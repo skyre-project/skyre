@@ -4,8 +4,8 @@
 #include "types/GFxFillStyle.h"
 #include "types/GFxStream.h"
 #include "types/GMemoryHeap.h"
-#include "types/Struct_140e05f90.h"
-#include "types/Struct_140e05a40.h"
+#include "types/GFxMovieDataDef__LoadTaskData.h"
+#include "types/GFxLoadProcess.h"
 #include <intrin.h>
 #include "types/GFxGradientData.h"
 #include "global_names.h"  // global names
@@ -149,7 +149,7 @@ __forceinline void ReleaseHandle(const ResHandle& h) {
 }
 }
 
-extern "C" void sub_140e05a40(GFxFillStyle* fillStyleOut /* src: GUESS (low) */, Struct_140e05a40* parseContext /* src: GUESS (low) */, int tagLimit /* src: GUESS (low) */, void* a4) {
+extern "C" void sub_140e05a40(GFxFillStyle* fillStyleOut /* src: GUESS (low) */, GFxLoadProcess* parseContext /* src: GUESS (low) */, int tagLimit /* src: GUESS (low) */, void* a4) {
     (void)a4;
     char* s = Stream((char*)parseContext);
     unsigned char type = ReadU8(s);
@@ -201,13 +201,13 @@ extern "C" void sub_140e05a40(GFxFillStyle* fillStyleOut /* src: GUESS (low) */,
                     short fp = ReadS16(Stream((char*)parseContext));
                     ((Struct_140e05a40_unk08*)(char*)fillStyleOut->RawColor)->focalRatio = (float)fp * DAT_141a162d4;
                 }
-                Struct_140e05f90* tbl = (Struct_140e05f90*)parseContext->loadTaskData;
-                unsigned id = tbl->unk1E0;
-                tbl->unk1E0 = id + 1;
-                tbl = (Struct_140e05f90*)parseContext->loadTaskData;
+                GFxMovieDataDef__LoadTaskData* tbl = (GFxMovieDataDef__LoadTaskData*)parseContext->pLoadData;
+                unsigned id = *(unsigned*)tbl->GradientIdGenerator;
+                *(unsigned*)tbl->GradientIdGenerator = id + 1;
+                tbl = (GFxMovieDataDef__LoadTaskData*)parseContext->pLoadData;
                 Struct_140e05a40_ent* ent = 0;
-                if (tbl->unk78 != 0)
-                    ent = (Struct_140e05a40_ent*)&tbl->unk78;
+                if (tbl->Header_ExporterInfo_SI_Format != 0)
+                    ent = (Struct_140e05a40_ent*)&tbl->Header_ExporterInfo_SI_Format;
                 if (ent && (ent->flags & 2)) {
                     ResHandle h;
                     h.type = 0;
@@ -247,8 +247,8 @@ extern "C" void sub_140e05a40(GFxFillStyle* fillStyleOut /* src: GUESS (low) */,
         unsigned id = GFxLoadProcess_ReadU16((char*)parseContext);
         GFxLogBase_LogParse_2b8b0(log, "  BitmapChar = %d\n", id);
         key = id;
-        if (GFxMovieDataDef_LoadTaskData_GetResourceHandle((char*)parseContext->loadTaskData, (char*)&fillStyleOut->pImage, &key)) {
-            void* other = parseContext->unk348;
+        if (GFxMovieDataDef_LoadTaskData_GetResourceHandle((char*)parseContext->pLoadData, (char*)&fillStyleOut->pImage, &key)) {
+            void* other = parseContext->pTempBindData;
             if (other) {
                 if (((unsigned char)(((unsigned char*)fillStyleOut)[0] - 0x40) & 0xFD) == 0) {
                     key = *(unsigned int*)&fillStyleOut->imageResource;

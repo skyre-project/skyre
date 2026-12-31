@@ -8,7 +8,6 @@
 extern "C" void GArray_GFxFilterDesc_assign_30970(gfx::ArrayData* self, const gfx::ArrayData* other);  // 140d30970: operator= of a list of filters
 extern "C" void* GArray_GFxFilterDesc_ctor(gfx::ArrayData* self, const gfx::ArrayData* other);  // 140d301c0: and its copy constructor
 extern "C" void GArray_GFxFilterDesc_PushBack(gfx::ArrayData* self, const gfx::FilterDesc* filter);  // 140d36980: PushBack
-extern "C" void* GRenderer_Cxform_ctor(float* colorTransform);  // 140d6dcf0: sets one that changes nothing
 extern "C" void* crt_memset(void* destination, int value, size_t byteCount);  // 1415a97f8: memset
 
 namespace {
@@ -50,18 +49,11 @@ static_assert(offsetof(Character, flags) == 0xE8 && offsetof(Character, filters)
 
 struct NoChangeFilter : gfx::FilterDesc {
     __forceinline NoChangeFilter() {
-        blur.mode = 0;
-        blur.blurX = 5.0f;
-        blur.blurY = 5.0f;
-        blur.passes = 1;
-        blur.offsetX = 0.0f;
-        blur.offsetY = 0.0f;
-        blur.strength = 1.0f;
-        GRenderer_Cxform_ctor(blur.colorTransform);
-        flags = gfx::kAdjustColor;
-        crt_memset(&colorMatrix, 0, sizeof(colorMatrix));
+        gfx::Initialize(&Blur);
+        Flags = gfx::kAdjustColor;
+        crt_memset(ColorMatrix, 0, sizeof(ColorMatrix));
         for (int i = 0; i < 4; ++i)
-            colorMatrix.values[i * 5] = 1.0f;
+            ColorMatrix[i * 5] = 1.0f;
     }
 };
 }  // namespace
@@ -72,9 +64,9 @@ extern "C" void GFxMovieRoot_RemovePrePassCharacter(MovieRoot* root, Character* 
 // Blur and everything that is made from it is drawn in two passes, if it is wider than a pixel and the renderer says so.
 static __forceinline bool NeedsTwoPasses(const gfx::FilterDesc& filter, const RenderConfig* config) {
     constexpr unsigned kTwoPasses = 2;  // src: GUESS (confidence: low) (the bit of the renderer's answer)
-    if (filter.Type() > gfx::kGradientGlow || !(filter.blur.blurX > 1.0f || filter.blur.blurY > 1.0f))
+    if (gfx::TypeOf(filter) > gfx::kGradientGlow || !(filter.Blur.BlurX > 1.0f || filter.Blur.BlurY > 1.0f))
         return false;
-    return (config->CheckFilterSupport(&filter.blur) & kTwoPasses) != 0;
+    return (config->CheckFilterSupport(&filter.Blur) & kTwoPasses) != 0;
 }
 
 static __forceinline gfx::CharFilterDesc* NewFilterDesc(Character* self, const gfx::ArrayData* filters) {

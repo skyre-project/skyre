@@ -2,28 +2,24 @@
 // sub_141330360: the library has answered a request for a page of mods: each mod released for this platform (or every
 // mod, if the settings say so) becomes a BSPlatform::BSUserContent, up to the most the lambda allows, and the list goes
 // to the function that waits; then the request is forgotten and the answer let go of.
+#include "bnet_mods.h"
 #include "bnet_user_content_copy.h"
 #include "bs_async_request.h"
 #include "bs_string_list.h"
 #include "global_names.h"  // global names
 
+using bnet::Mods::ListContent;
+
 namespace {
 
 using Params = bnet::CallbackParams<bnet::OwnedPointer>;  // passed by value: this function lets go of the answer
 using usercontent::UserContent;
-using PlatformList = bnet::SmallVector<unsigned long long, 1>;  // the platforms it is released for; its inline room is not known
-
-struct Mod {  // a mod of the answer (0x5768 bytes, as in sub_14127da60); src: SHAPE
-    unsigned char _pad_0000[0xD58];
-    PlatformList platforms;  // D58
-    unsigned char _pad_0D80[0x5768 - 0xD80];
-};
-static_assert(offsetof(Mod, platforms) == 0xD58 && sizeof(Mod) == 0x5768, "Mod layout");
+using bnet::Mods::HardwarePlatforms;
 
 struct ModPage {  // the library's answer; src: SHAPE
     unsigned char _pad_00[0x28];
-    Mod* first;                         // 28
-    Mod* last;                          // 30
+    ListContent* first;                         // 28
+    ListContent* last;                          // 30
 };
 static_assert(offsetof(ModPage, first) == 0x28, "ModPage layout");
 
@@ -69,14 +65,14 @@ struct LocalContents : BSTArray<UserContent> {
 extern "C" char DAT_14217be20[];  // type descriptor of the request
 extern "C" void BSPlatform_LogOperationResult_Stripped(unsigned long long operation, long long error, const bnet::HttpResponseInfo* response);  // 1412b1ec0: does nothing
 extern "C" bool bnet_IsForThisPlatform(ReleasePlatforms* platforms);  // 1412b4760: IsForThisPlatform; takes the view by value
-extern "C" UserContent* BSPlatform_BSUserContent_ctor_5cf90(UserContent* self, const Mod* mod);  // 14125cf90: BSUserContent from a mod
+extern "C" UserContent* BSPlatform_BSUserContent_ctor_5cf90(UserContent* self, const ListContent* mod);  // 14125cf90: BSUserContent from a mod
 extern "C" UserContent* BSPlatform_BSUserContent_ctor_84ba0(UserContent* self, const UserContent* other);  // 140584ba0: copy constructor
 extern "C" void BSPlatform_BSUserContent_dtor_5d0f0(UserContent* self);  // 14125d0f0: ~BSUserContent
 
 namespace {
 
-__forceinline bool IsForThisPlatform(const Mod* mod) {
-    const PlatformList& platforms = mod->platforms;
+__forceinline bool IsForThisPlatform(const ListContent* mod) {
+    const HardwarePlatforms& platforms = mod->hardwarePlatforms;
     alignas(16) ReleasePlatforms view = {platforms.IsInline() ? platforms.inlineItems : platforms.first, platforms.size};
     return bnet_IsForThisPlatform(&view);
 }
@@ -86,7 +82,7 @@ __forceinline void Finish(const ModListLambda* self, AsyncRequest* request, unsi
     const BNetResult result = BSPlatform_GetBNetResultFromError(error);
     LocalContents list;
     if (result == (BNetResult)0 && answer) {
-        for (const Mod* mod = answer->first; mod != answer->first + (answer->last - answer->first); ++mod) {
+        for (const ListContent* mod = answer->first; mod != answer->first + (answer->last - answer->first); ++mod) {
             if (!self->owner->settings->allPlatforms && !IsForThisPlatform(mod))
                 continue;
             // retail makes the content twice: one is appended, the other only destroyed
@@ -114,7 +110,7 @@ __forceinline void Finish(const ModListLambda* self, AsyncRequest* request, unsi
 
 }  // namespace
 
-extern "C" void sub_141330360(const ModListLambda* self, Params* params) {
+extern "C" void sub_141330360(const ModListLambda* self, Params* params) throw(...) {
     const unsigned long long operation = params->operationId;
     const ModPage* answer = (const ModPage*)params->answer.object;
     const long long error = params->error;

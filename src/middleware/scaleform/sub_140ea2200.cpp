@@ -12,19 +12,17 @@ struct Pack2200 {
 extern "C" void sub_140e9c300(void* pack, float f, void* floatBuf, void* byteBuf);
 extern "C" long long sub_140e9cad0(void* pack, float f, void* floatBuf, void* byteBuf);
 extern "C" long long sub_140ea2200(GFxGlyphRasterCache* self, void* img, int left /* src: GUESS (medium) */, int top /* src: GUESS (medium) */, int right /* src: GUESS (medium) */, int bottom /* src: GUESS (medium) */, float blurX /* src: GUESS (medium) */, float blurY /* src: GUESS (medium) */) {
-    char* unk580 = (char*)&self->unk580;
-    char* unk598 = (char*)&self->unk598;
     Pack2200 v;
     v.p = img;
     v.a3 = left;
     v.a4 = top;
     v.a5 = right;
     v.a6 = bottom;
-    sub_140e9c300(&v, blurX, unk598, unk580);
+    sub_140e9c300(&v, blurX, &self->BlurSum, &self->BlurStack);
     v.p = img;
     v.a3 = left;
     v.a4 = top;
     v.a5 = right;
     v.a6 = bottom;
-    return sub_140e9cad0(&v, blurY, unk598, unk580);
+    return sub_140e9cad0(&v, blurY, &self->BlurSum, &self->BlurStack);
 }

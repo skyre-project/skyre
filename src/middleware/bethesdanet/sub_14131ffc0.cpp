@@ -7,7 +7,7 @@ struct ClearGuard {
     ~ClearGuard() { slot[0] = 0; }
 };
 }
-extern "C" void* sub_14131ffc0(void** self /* src: GUESS (high) */) {
+extern "C" void* sub_14131ffc0(void** self /* src: GUESS (high) */) noexcept {
     ClearGuard g{self};
     void* r = self[1];
     if (r)

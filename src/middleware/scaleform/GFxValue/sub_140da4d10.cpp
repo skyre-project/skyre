@@ -1,4 +1,5 @@
 // name: GASPrototype<GASColorTransformObject,GASEnvironment>::`scalar deleting destructor'  // src: SCALEFORM_SDK (slot 2 of GASPrototype<GASColorTransformObject,GASEnvironment>'s vtable 141a31360 in the GFx 3.3.94 library)
+#include "gfx_delete.h"
 #include "types/GMemoryHeap.h"
 #include "types/GVClass_141a31360.h"
 #include "global_names.h"  // global names
@@ -26,23 +27,15 @@ extern "C" char DAT_141a31450[];
 extern "C" GMemoryHeap* DAT_143275ae0;
 extern "C" void GASPrototypeBase_dtor(Rec* r);  // 140d11840
 extern "C" void GASObject_dtor(char* self);  // 140d116d0
-extern "C" void crt_global_delete();  // 141177a80
 
 // Constructs object at self (vtable setup, subobject init); flag bit0 triggers a virtual release, bit2 suppresses it.
-extern "C" GVClass_141a31360* sub_140da4d10(GVClass_141a31360* self, unsigned char flags) {
+extern "C" GVClass_141a31360* sub_140da4d10(GVClass_141a31360* self, unsigned flags) {
     *(void**)self = GASPrototype_GASColorTransformObject_GASEnvironment_vftable;
     self->unk20 = GASPrototype_GASColorTransformObject_vftable_20;
     Struct_140da4d10_r* r = (Struct_140da4d10_r*)((Struct_140da4d10_self*)self)->prototypeBase;
     r->vtbl = GASPrototype_GASColorTransformObject_vftable_88;
     GASPrototypeBase_dtor((Rec*)r);
     GASObject_dtor((char*)self);
-    if (flags & 1) {
-        if (!(flags & 4)) {
-            GMemoryHeap* o = GMemory_pGlobalHeap;
-            o->vtbl->Free(o, self);
-            return self;
-        }
-        ((void (*)(void*, unsigned int))crt_global_delete)(self, 0xC8);
-    }
+    gfx::FinishDelete(self, flags, 0xC8);
     return self;
 }

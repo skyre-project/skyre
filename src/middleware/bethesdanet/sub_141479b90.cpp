@@ -36,7 +36,7 @@ extern "C" void bnet_TaskList_dtor(void** self) noexcept;  // 1413825b0
 extern "C" void CRT_EHVectorDestructorIterator(void* ptr, unsigned long long size, unsigned long long count, void (*dtor)(void*));  // 1415a7e5c
 extern "C" void bnet_JobShard_dtor_f9f20(void* p);  // 1412f9f20
 
-extern "C" void sub_141479b90(Struct_141479b90_a1* self /* src: GUESS (high) */) {
+extern "C" void sub_141479b90(Struct_141479b90_a1* self /* src: GUESS (high) */) noexcept {
     *(void**)(self) = DAT_141b1f460;
     self->secondVtbl = DAT_141b1f4b0;
     self->async_vtbl = DAT_141b1f4c0;

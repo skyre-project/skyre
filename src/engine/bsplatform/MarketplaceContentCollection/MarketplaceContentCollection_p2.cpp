@@ -83,8 +83,8 @@ bool MarketplaceContentCollection::TryActivateContent() {
     } bstr = {};  // src: GUESS (medium) BSString {data, len|cap}: one object (callee reads +8..+0xb)
     long long& data = bstr.a;  // src: GUESS (low) string data pointer
     int& len = bstr.b;  // src: GUESS (low) string length/capacity word
-    if (*(char**)&this->unk58.size)
-        key = *(char**)&this->unk58.size;
+    if (((NamedObjectRecord*)this)->name.data)
+        key = ((NamedObjectRecord*)this)->name.data;
     BSString_Set_0d710(&data, key, 0);
     NamedObjectRecord* hit = (NamedObjectRecord*)FindMarketplaceCollection(&data);  // src: GUESS (medium) lookup result
     NamedObjectRecord* found = hit;  // src: GUESS (medium) kept for the return flag

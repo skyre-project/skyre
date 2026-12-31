@@ -7,7 +7,7 @@ struct ClrSlot {
 };
 }
 typedef void* (*Fn)(void*);
-extern "C" Fn sub_1413bc390(void** ownedSlot /* src: GUESS (medium) */) {
+extern "C" Fn sub_1413bc390(void** ownedSlot /* src: GUESS (medium) */) noexcept {
     ClrSlot g{ownedSlot};
     Fn r = (Fn)ownedSlot[1];
     if (r) {

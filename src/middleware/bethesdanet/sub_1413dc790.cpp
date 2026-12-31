@@ -42,7 +42,7 @@ extern "C" char DAT_141b0c788[];
 extern "C" char DAT_141b0c6d0[];  // vtables of the base classes
 extern "C" char DAT_141ae63e8[];
 
-extern "C" void sub_1413dc790(UploadOperation* self) {
+extern "C" void sub_1413dc790(UploadOperation* self) noexcept {
     self->vtbl = DAT_141b0c6d8;
     self->secondVtbl = DAT_141b0c750;
     self->async.vtbl = DAT_141b0c760;

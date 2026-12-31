@@ -18,12 +18,11 @@
 #include "types/BSTriShape.h"
 #include "types/BSTempEffectSimpleDecal.h"
 #include "types/NiObject.h"
-#include "types/Struct_1401ff100.h"
+#include "types/DECAL_CREATION_DATA.h"
 #include <stddef.h>
 #include "types/BGSDecalNode.h"
 #include "types/BSTempEffect.h"
 #include "types/BSTempEffectGeometryDecal.h"
-#include "types/Struct_1401ff3d0.h"
 #include "types/NiAVObject.h"
 extern "C" void* DAT_1421a3df8;
 extern "C" char DAT_1417e16e8[];
@@ -49,18 +48,6 @@ struct TagScope_1401feba0 {
     __forceinline TagScope_1401feba0(unsigned int* s, unsigned int v) : slot(s), old(*s) { *s = v; }
     __forceinline ~TagScope_1401feba0() { *slot = old; }
 };
-}
-namespace {
-// Struct_1401fef30_src: the fields this code uses; src: SHAPE (3 accesses, class not known)
-struct Struct_1401fef30_src {
-    unsigned char _pad_0[0x28];
-    char* owner;  // 28  src: GUESS (medium)
-    unsigned char _pad_30[0x8B];
-    signed char isAlwaysShown;  // BB  src: GUESS (low)
-    unsigned char _pad_BC[0x4];
-    unsigned int unkC0;  // C0
-};
-static_assert(sizeof(Struct_1401fef30_src) == 0xC8, "Struct_1401fef30_src layout");
 }
 struct NiObject;
 struct PlayerCharacter;
@@ -280,25 +267,25 @@ Struct_1401fee00* BGSDecalManager::Construct_1401feba0() {
 // the source is within DAT_142079318 of the player (DAT_143230778 +0x54..+0x5c), or it is flagged
 // (+0xbb) or forced: owner->vfunc(0x18)() yields the target that receives sub_140201d80(target, &req)
 // with req = {src, force|DAT_1420792e8, src+0xc0 > 0, self+0xc, self+0x10, self+8, self+4, 0, extra}.
-void BGSDecalManager::AddDecal(float* src /* src: GUESS (high) */, bool force /* src: GUESS (high) */, u64 extra /* src: GUESS (medium) */) {
+void BGSDecalManager::AddDecal(DECAL_CREATION_DATA* data /* src: LE_MAP (type) */, bool force /* src: GUESS (high) */, u64 extra /* src: GUESS (medium) */) {
     SKD_FN(1401fef30);
     Struct_1401fee00* self = (Struct_1401fee00*)this;
     TagScope tag(0x23);  // src: GUESS (low)
     self->unk14 = 1;
     if (bDecals_Decals) {
-        char* owner = ((Struct_1401fef30_src*)src)->owner;  // src: GUESS (medium)
+        char* owner = (char*)data->avObject;  // src: GUESS (medium)
         if (owner) {
-            float dz = src[2] - ((PlayerCharacter*)g_pPlayer)->data.location.z;  // src: GUESS (low)
-            float dy = src[1] - ((PlayerCharacter*)g_pPlayer)->data.location.y;  // src: GUESS (low)
-            float dx = src[0] - ((PlayerCharacter*)g_pPlayer)->data.location.x;  // src: GUESS (low)
+            float dz = data->origin.z - ((PlayerCharacter*)g_pPlayer)->data.location.z;  // src: GUESS (low)
+            float dy = data->origin.y - ((PlayerCharacter*)g_pPlayer)->data.location.y;  // src: GUESS (low)
+            float dx = data->origin.x - ((PlayerCharacter*)g_pPlayer)->data.location.x;  // src: GUESS (low)
             float dist = sqrtf(dx * dx + dy * dy + dz * dz);  // src: GUESS (medium)
-            if (dist <= fDecalLOD0_Display || ((Struct_1401fef30_src*)src)->isAlwaysShown || force) {
+            if (dist <= fDecalLOD0_Display || data->modelSpace || force) {
                 NiNode* target = (NiNode*)(((void* (*)(char*))(*(const NiObject_vtbl**)owner)->AsNode)(owner));  // src: GUESS (medium); class: GUESS (confidence: medium) (read, not recorded)
                 if (target) {
                     u32 c = self->unk08, b = self->skinnedDecalCount, a = self->simpleDecalCount;  // src: GUESS (low)
                     Req r;  // src: GUESS (medium)
-                    r.src = src;
-                    r.has = ((Struct_1401fef30_src*)src)->unkC0 > 0;
+                    r.src = (float*)data;
+                    r.has = data->sceneGraphIndex > 0;
                     r.a = a;
                     r.b = b;
                     r.c = c;
@@ -326,11 +313,10 @@ static_assert(sizeof(Struct_1401ff100_self) == 0x20, "Struct_1401ff100_self layo
 
 // sub_1401ff100  name: BGSDecalManager::InitializeNonSkinnedDecal  // src: LE_MAP (?InitializeNonSkinnedDecal@BGSDecalManager@@QAEIAAVDECAL_CREATION_DATA@@_N@Z, matched within its source file (tools: small pool), confidence: medium: score 10.1, gap 6.1)
 // sub_1401ff100: pick the active handler for an entry, create a record for it and queue it under a spin lock
-int BGSDecalManager::InitializeNonSkinnedDecal(Struct_1401ff100* obj /* src: GUESS (medium) */, char noRangeCheck /* src: GUESS (low) */) {
+int BGSDecalManager::InitializeNonSkinnedDecal(DECAL_CREATION_DATA* data /* src: LE_MAP (type) */, char noRangeCheck /* src: GUESS (low) */) {
     SKD_FN(1401ff100);
     Struct_1401ff100_self* self = (Struct_1401ff100_self*)this;
-    // obj+0x28 -> owner, +0x30 -> handler table
-    Struct_1401ff100_handlerTable* handlerTable = (Struct_1401ff100_handlerTable*)((BSTriShape*)obj->unk28)->parent;  // src: GUESS (medium)
+    Struct_1401ff100_handlerTable* handlerTable = (Struct_1401ff100_handlerTable*)((BSTriShape*)data->avObject)->parent;  // src: GUESS (medium)
     if (!handlerTable) return -1;
     Struct_1401ff100_activeHandler* activeHandler = 0;  // src: GUESS (medium)
     unsigned idx = 0;  // src: GUESS (medium)
@@ -350,7 +336,7 @@ int BGSDecalManager::InitializeNonSkinnedDecal(Struct_1401ff100* obj /* src: GUE
     char ok = 1;  // src: GUESS (low)
     // range check: skipped when noRangeCheck is set or no handler was picked
     if (!noRangeCheck && activeHandler) {
-        float reach = obj->unkA0;  // src: GUESS (low)
+        float reach = data->placementRadius;  // src: GUESS (low)
         if (reach > 0.0f) {
             int count = activeHandler->count;  // src: GUESS (medium)
             float** cursor = count ? (float**)(&((unsigned long long*)activeHandler->decals)[(unsigned)(count - 1)]) : 0;  // src: GUESS (medium)
@@ -359,12 +345,12 @@ int BGSDecalManager::InitializeNonSkinnedDecal(Struct_1401ff100* obj /* src: GUE
                 while (ok) {
                     float* target = *cursor;  // src: GUESS (low)
                     --cursor;
-                    float zTop = obj->unk50;  // src: GUESS (low)
-                    float zBottom = obj->unk4C;  // src: GUESS (low)
+                    float zTop = data->height;  // src: GUESS (low)
+                    float zBottom = data->width;  // src: GUESS (low)
                     float zMax = (zTop > zBottom) ? zTop : zBottom;  // src: GUESS (low)
-                    float dx = *(float*)obj - target[0x1A];  // src: GUESS (low)
-                    float dy = obj->unk04 - target[0x1B];  // src: GUESS (low)
-                    float dz = obj->unk08 - target[0x1C];  // src: GUESS (low)
+                    float dx = data->origin.x - target[0x1A];  // src: GUESS (low)
+                    float dy = data->origin.y - target[0x1B];  // src: GUESS (low)
+                    float dz = data->origin.z - target[0x1C];  // src: GUESS (low)
                     float reachRadius = zMax + target[0x6B];  // src: GUESS (low)
                     if (reachRadius * reachRadius / reach >= dx * dx + dy * dy + dz * dz)
                         ok = 0;
@@ -379,10 +365,10 @@ int BGSDecalManager::InitializeNonSkinnedDecal(Struct_1401ff100* obj /* src: GUE
     }
 L25:
     TagScope_1401ff100 tag(0x23);  // src: GUESS (low)
-    BSTempEffectSimpleDecal* rec = (BSTempEffectSimpleDecal*)new Rec(((char*)activeHandler), fDecalLifetime_Display, (char*)obj);  // src: GUESS (medium) [retyped rec -> BSTempEffectSimpleDecal: GUESS (confidence: medium), read off the code]
+    BSTempEffectSimpleDecal* rec = (BSTempEffectSimpleDecal*)new Rec(((char*)activeHandler), fDecalLifetime_Display, (char*)data);  // src: GUESS (medium) [retyped rec -> BSTempEffectSimpleDecal: GUESS (confidence: medium), read off the code]
     unsigned id = rec->effectID;  // src: GUESS (medium)
     // high-count entries with a flag set get a marker byte copied from self
-    if (((BSTriShape*)obj->unk28)->triangleCount > 0x3E8 && bDecalOcclusionQuery_Decals && obj->unkB6 && !TES_bLoadingMenuOpen) {
+    if (((BSTriShape*)data->avObject)->triangleCount > 0x3E8 && bDecalOcclusionQuery_Decals && data->allowOcclusionQuery && !TES_bLoadingMenuOpen) {
         rec->usesOcclusionQuery = 1;
         rec->finalize = self->finalize;
         self->finalize = 0;
@@ -428,13 +414,13 @@ BGSDecalNode* BGSDecalManager::CreateDecalNode(NiNode* parent /* src: GUESS (med
 
 // sub_140200700  name: BGSDecalManager::InitializeSkinnedDecal  // src: LE_MAP (?InitializeSkinnedDecal@BGSDecalManager@@AAEXAAVDECAL_CREATION_DATA@@PAVBGSDecalNode@@PAVNiTriBasedGeom@@@Z, matched within its source file (tools: small pool), confidence: high: second source: the FO4 pair found the same way)
 // sub_140200700: create + attach a child object for a source entry, binding its shared handle
-void BGSDecalManager::InitializeSkinnedDecal(Struct_1401ff3d0* entry /* src: GUESS (medium) */, NiNode* parent /* src: GUESS (medium) */, BSTriShape* ctx /* src: GUESS (low) */) {
+void BGSDecalManager::InitializeSkinnedDecal(DECAL_CREATION_DATA* data /* src: LE_MAP (type) */, NiNode* parent /* src: GUESS (medium) */, BSTriShape* ctx /* src: GUESS (low) */) {
     SKD_FN(140200700);
     float boundsOut[3];  // src: GUESS (low)
     float posOut[3];  // src: GUESS (low)
     BSTempEffectGeometryDecal* node;  // src: GUESS (medium) (object built from entry; holds the shared handle)
     {
-        Big* m = new Big(entry->unk80, fDecalLifetime_Display, (char*)entry, (void*)ctx, posOut, boundsOut, entry->unk4C, (char*)&entry->rotation, entry->unkB0);  // src: GUESS (medium)
+        Big* m = new Big(data->parentCell, fDecalLifetime_Display, (char*)data, (void*)ctx, posOut, boundsOut, data->width, (char*)&data->projection, data->bodyParts);  // src: GUESS (medium)
         node = (BSTempEffectGeometryDecal*)m;
     }
     (void)boundsOut;
@@ -442,16 +428,16 @@ void BGSDecalManager::InitializeSkinnedDecal(Struct_1401ff3d0* entry /* src: GUE
     Ref ref(((char*)node));  // src: GUESS (medium) (scoped refcount guard on node)
     node->Initialize();  // src: GUESS (confidence: medium) (read off the code: vcall BSTempEffectGeometryDecal)
     long long ownedRef = (long long)node->queuedDecal;  // src: GUESS (low)
-    // entry has a child slot at +0x90; create it on first use and attach to parent
+    // the node for skinned decals: create it on first use and attach to parent
     if ((int)node->numVerts > 0 || ownedRef) {
-        if (!entry->decalNode) {
+        if (!data->skinnedDecalNode) {
             Mid* o = new Mid(0);  // src: GUESS (medium)
-            entry->decalNode = (NiNode*)o;
-            NiObjectNET_SetName(entry->decalNode, (void*)(FixedStrings_GetSingleton() + 0x78));
-            parent->AttachChild(entry->decalNode, 1);
+            data->skinnedDecalNode = (NiNode*)o;
+            NiObjectNET_SetName(data->skinnedDecalNode, (void*)(FixedStrings_GetSingleton() + 0x78));
+            parent->AttachChild(data->skinnedDecalNode, 1);
             ++*(int*)&((Struct_1401fee00*)this)->skinnedDecalCount;
         }
-        NiNode* child = entry->decalNode;  // src: GUESS (medium)
+        NiNode* child = data->skinnedDecalNode;  // src: GUESS (medium)
         if (ownedRef) {
             NiNode* prevChild = node->decalNode;  // src: GUESS (medium)
             if ((char*)prevChild != (char*)child) {
@@ -463,8 +449,8 @@ void BGSDecalManager::InitializeSkinnedDecal(Struct_1401ff3d0* entry /* src: GUE
         } else {
             long long vt = *(long long*)child;  // src: GUESS (low)
             Opaque_140200700_updateArg* updateArg = (Opaque_140200700_updateArg*)node->Get3D();  // src: GUESS (low)
-            ((void (*)(void*, void*, char))((const NiNode_vtbl*)vt)->AttachChild)(entry->decalNode, updateArg, 1);
-            NiNode* newChild = entry->decalNode;  // src: GUESS (medium)
+            ((void (*)(void*, void*, char))((const NiNode_vtbl*)vt)->AttachChild)(data->skinnedDecalNode, updateArg, 1);
+            NiNode* newChild = data->skinnedDecalNode;  // src: GUESS (medium)
             char* prevChild = (char*)node->decalNode;  // src: GUESS (medium)
             if (prevChild != (char*)newChild) {
                 if (newChild) _InterlockedIncrement((volatile long*)&newChild->_refCount);

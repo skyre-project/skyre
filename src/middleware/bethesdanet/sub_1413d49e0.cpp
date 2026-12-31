@@ -15,12 +15,12 @@ struct HttpRequest {
 };
 static_assert(offsetof(HttpRequest::Vtbl, SetError) == 0x80, "HttpRequest vtable");
 
-extern "C" bool bnet_Session_HasText18_Locked(void* session);  // 141308e30: has a token
-extern "C" const char* bnet_Session_GetText_Locked_08c10(void* session);  // 141308c10: the token
-extern "C" void bnet_Request_AddHeader_Text(HttpRequest* request, const wchar_t* const* name, const char* const* value);  // 1413d3060: adds a header
+extern "C" bool bnet_Session_HasText18_Locked(void* session) throw(...);  // 141308e30: has a token
+extern "C" const char* bnet_Session_GetText_Locked_08c10(void* session) throw(...);  // 141308c10: the token
+extern "C" void bnet_Request_AddHeader_Text(HttpRequest* request, const wchar_t* const* name, const char* const* value) throw(...);  // 1413d3060: adds a header
 extern "C" const wchar_t* DAT_1420d61c8;  // L"X-Session-Token"
 
-extern "C" void sub_1413d49e0(HttpRequest* request, msvc::SharedPointer* session, bool isOptional) {
+extern "C" void sub_1413d49e0(HttpRequest* request, msvc::SharedPointer* session, bool isOptional) noexcept {
     constexpr long long kNoSessionToken = 0x3000000000001;
     if (bnet_Session_HasText18_Locked(session->object)) {
         const char* token = bnet_Session_GetText_Locked_08c10(session->object);

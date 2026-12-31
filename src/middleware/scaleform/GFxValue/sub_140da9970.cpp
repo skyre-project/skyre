@@ -51,7 +51,7 @@ extern "C" long long sub_140da9970(GASRectangleObject* rectangle /* src: GUESS (
         ++h->refCount;
         (*(VFn*)(*(char**)interfacePtr + 0x50))(interfacePtr, strings, (void**)&h, (char*)outputRect, &flag);
         int* rc = &h->refCount;
-        if ((*rc)-- == 1) GASStringNode_ReleaseNode((Obj*)h);
+        if (--*rc == 0) GASStringNode_ReleaseNode((Obj*)h);
     }
     {
         Struct_140da9970_p* p = (Struct_140da9970_p*)*strings;
@@ -60,7 +60,7 @@ extern "C" long long sub_140da9970(GASRectangleObject* rectangle /* src: GUESS (
         ++h->refCount;
         (*(VFn*)(*(char**)interfacePtr + 0x50))(interfacePtr, strings, (void**)&h, (char*)&outputRect->y, &flag);
         int* rc = &h->refCount;
-        if ((*rc)-- == 1) GASStringNode_ReleaseNode((Obj*)h);
+        if (--*rc == 0) GASStringNode_ReleaseNode((Obj*)h);
     }
     {
         Struct_140da9970_p* p = (Struct_140da9970_p*)*strings;
@@ -69,7 +69,7 @@ extern "C" long long sub_140da9970(GASRectangleObject* rectangle /* src: GUESS (
         ++h->refCount;
         (*(VFn*)(*(char**)interfacePtr + 0x50))(interfacePtr, strings, (void**)&h, (char*)&outputRect->width, &flag);
         int* rc = &h->refCount;
-        if ((*rc)-- == 1) GASStringNode_ReleaseNode((Obj*)h);
+        if (--*rc == 0) GASStringNode_ReleaseNode((Obj*)h);
     }
     {
         Struct_140da9970_p* p = (Struct_140da9970_p*)*strings;
@@ -78,7 +78,7 @@ extern "C" long long sub_140da9970(GASRectangleObject* rectangle /* src: GUESS (
         ++h->refCount;
         result = (*(VFn*)(*(char**)interfacePtr + 0x50))(interfacePtr, strings, (void**)&h, (char*)&outputRect->height, &flag);
         int* rc = &h->refCount;
-        if ((*rc)-- == 1) GASStringNode_ReleaseNode((Obj*)h);
+        if (--*rc == 0) GASStringNode_ReleaseNode((Obj*)h);
     }
     return result;
 }

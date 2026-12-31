@@ -15,52 +15,52 @@ __forceinline float Max(float a, float b) { return a > b ? a : b; }
 // sub_140e472c0: nothing is laid out yet, and there is no composition string
 void* Scaleform__Render__Text__GFxLineCursor::GFxLineCursor_140e472c0() {
     SKD_FN(140e472c0);
-    lastGlyph = nullptr;
-    font = nullptr;
-    lastCharacter = 0;
+    prevGlyph = nullptr;
+    lastFont = nullptr;
+    lastCharCode = 0;
     lastGlyphIndex = 0;
     lastAdvance = 0;
-    lastAdvanceInt = 0;
-    color = 0;
+    lastGlyphWidth = 0;
+    lastColor = 0;
     composition = nullptr;
-    unk38 = 0;
-    compositionIndex = 0;
-    unk48 = nullptr;
-    source = nullptr;
-    lineWidth = 0;
-    lineWidthWithoutSpaces = 0;
-    lineLength = 0;
-    imageAscent = 0;
-    imageDescent = 0;
-    unk6C = 0;
-    _ReadWriteBarrier();  // keeps the order of the stores
-    compositionPlace = -1;
-    character.format = nullptr;
-    character.index = 0;
-    character.character = 0;
-    unk88[0] = nullptr;
-    unk88[1] = nullptr;
-    unk98 = -1;
-    _ReadWriteBarrier();
+    compositionLength = 0;
+    compositionCurrent = 0;
+    docView = nullptr;
     paragraph = nullptr;
-    textIndex = 0;
-    unkB0.format = nullptr;
-    unkB0.index = 0;
-    unkB0.character = 0;
+    lineWidth = 0;
+    lineWidthWithoutTrailingSpaces = 0;
+    lineLength = 0;
+    maxFontAscent = 0;
+    maxFontDescent = 0;
+    maxFontLeading = 0;
+    _ReadWriteBarrier();  // keeps the order of the stores
+    compositionPosition = -1;
+    characters.placeHolder.format = nullptr;
+    characters.placeHolder.index = 0;
+    characters.placeHolder.character = 0;
+    characters.formatInfo = nullptr;
+    characters.formatIterator.array = nullptr;
+    characters.formatIterator.index = -1;
+    _ReadWriteBarrier();
+    characters.text = nullptr;
+    characters.currentTextIndex = 0;
+    currentCharacter.format = nullptr;
+    currentCharacter.index = 0;
+    currentCharacter.character = 0;
     indent = 0;
     leftMargin = 0;
     rightMargin = 0;
-    inserter.glyphs = nullptr;
-    inserter.formats = nullptr;
-    inserter.index = 0;
-    inserter.numGlyphs = 0;
-    inserter.formatIndex = 0;
-    numSpaces = 0;
-    numTrailingSpaces = 0;
-    usesKerning = false;
-    hasNewline = false;
-    numCharsInLine = 0;
-    unk100 = 1.0f;
+    glyphs.glyphs = nullptr;
+    glyphs.formats = nullptr;
+    glyphs.index = 0;
+    glyphs.numGlyphs = 0;
+    glyphs.formatIndex = 0;
+    numOfSpaces = 0;
+    numOfTrailingSpaces = 0;
+    lastKerning = false;
+    lineHasNewLine = false;
+    numChars = 0;
+    fontScaleFactor = 1.0f;
     return this;
 }
 
@@ -76,8 +76,8 @@ float* Scaleform__Render__Text__GFxLineCursor::TrackFontParams(Struct_140e50360*
         ascent = 960.0f;
     if (descent == 0.0f)
         descent = 64.0f;
-    imageAscent = Max(imageAscent, ascent * scale);
-    imageDescent = Max(imageDescent, descent * scale);
-    *(float*)&unk6C = Max(*(float*)&unk6C, font->Leading * scale);
+    maxFontAscent = Max(maxFontAscent, ascent * scale);
+    maxFontDescent = Max(maxFontDescent, descent * scale);
+    maxFontLeading = Max(maxFontLeading, font->Leading * scale);
     return (float*)font;
 }

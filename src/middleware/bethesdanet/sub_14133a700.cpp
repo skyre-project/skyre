@@ -19,7 +19,7 @@ extern "C" Params* bnet_CallbackParams_ctor_81040(Params* self, Params* other); 
 extern "C" void BSPlatform_OnUserContentListed_Filtered(bool unk1, int unk2, unsigned long long operationId, void* answer, long long error, const bnet::HttpResponseInfo* response,
                                                         const char* function);
 
-extern "C" void sub_14133a700(const Callable* self, Params* params) {
+extern "C" void sub_14133a700(const Callable* self, Params* params) noexcept {
     alignas(8) char room[sizeof(Params)];
     Params* result = bnet_CallbackParams_ctor_81040((Params*)room, params);
     BSPlatform_OnUserContentListed_Filtered(self->owner->platform->unk0b, 0, result->operationId, result->answer.object, result->error, &result->response, "GetFollowedContentListAsync");

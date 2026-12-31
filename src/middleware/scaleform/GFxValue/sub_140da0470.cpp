@@ -29,7 +29,7 @@ extern "C" long long sub_140da0470(Struct_140d125c0* self) {
     }
     int* unk68 = (int*)self->unk68;
     if (unk68) {
-        if ((*unk68)-- == 1)
+        if (--*unk68 == 0)
             GMemory_pGlobalHeap->vtbl->Free(GMemory_pGlobalHeap, unk68);
     }
     return GASObject_Finalize_GC(self);

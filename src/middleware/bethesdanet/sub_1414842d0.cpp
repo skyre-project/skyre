@@ -33,7 +33,7 @@ static __forceinline bool HasChildren(NetworkOperation* self) {
     return size + counter->vtbl->GetCount(counter) != 0;
 }
 
-extern "C" void sub_1414842d0(NetworkOperation* self) {
+extern "C" void sub_1414842d0(NetworkOperation* self) noexcept {
     bnet::UpdateAllChildren(self, self->lock);
     if (!self->isFinished || HasChildren(self))
         return;

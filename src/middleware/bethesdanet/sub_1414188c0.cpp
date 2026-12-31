@@ -2,7 +2,7 @@
 // sub_1414188c0: release-and-clear thunk over a {handle, callback} pair; returns callback result.
 extern "C" void sub_14146ce80(void*);
 
-extern "C" void* sub_1414188c0(void** self /* src: GUESS (high) */) {
+extern "C" void* sub_1414188c0(void** self /* src: GUESS (high) */) noexcept {
     try {
         sub_14146ce80(self[0]);
         void* r = self[1];

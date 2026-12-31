@@ -2,6 +2,7 @@
 // Constructs the request that tells the server that the game was started or stopped, that somebody has signed in or out, or that the game still runs.
 #include "bnet_b_request.h"
 #include "global_names.h"
+#include "bnet_service.h"
 
 struct JsonWriter;
 using ValueText = bnet::FixedString<0x710>;
@@ -14,16 +15,6 @@ struct EventValues {
     unsigned long long interval;        // 00
     unsigned long long reason;          // 08  or the kind of a heartbeat
 };
-struct Service {
-    char unk0000[0xD9D0];               // 0000
-    bnet::FixedString<64> sessionId;    // d9d0
-};
-static_assert(offsetof(Service, sessionId) == 0xD9D0, "Service layout");
-struct Engine {
-    char unk0000[0x1A70];               // 0000
-    Service* service;                   // 1a70
-};
-static_assert(offsetof(Engine, service) == 0x1A70, "Engine layout");
 constexpr int kTelemetryService = 6;
 constexpr int kPost = 1;
 
@@ -45,7 +36,8 @@ extern "C" void bnet_Telemetry_WideToJsonText(JsonWriter* self, const char* name
 extern "C" void JsonWriter_BeginMember(JsonWriter* self);  // 1413006c0: a comma, if needed
 extern "C" void JsonWriter_WriteKey(JsonWriter* self, const char* name);  // 1413005b0: the name of a value
 extern "C" void FixedString_Append_8b8d0(JsonWriter* self, const char* text);  // 14128b8d0: Append
-extern "C" ValueText* JsonText_FromNull(ValueText* self);  // 1412fff00: the text "null"
+static_assert(sizeof(ValueText) == 0x730, "ValueText");
+extern "C" ValueText JsonText_FromNull();  // 1412fff00: the text "null"
 extern "C" void bnet_Telemetry_WriteMetadata_ForEvent(JsonWriter* self, TelemetryEvent event, const char* unk2, const void* unk3);  // 1412f5890: the name and the time of an event
 extern "C" int bnet_Telemetry_GetPlatformId();  // 1412f6200: GetTelemetryStore
 extern "C" Engine* bnet_GetGlobalContext();  // 1412fc5f0
@@ -53,9 +45,7 @@ extern "C" Engine* bnet_GetGlobalContext();  // 1412fc5f0
 static __forceinline void WriteNull(JsonWriter* json, const char* name) {
     JsonWriter_BeginMember(json);
     JsonWriter_WriteKey(json, name);
-    ValueText text;
-    FixedString_Append_8b8d0(json, JsonText_FromNull(&text)->Get());
-    bnet::FreeText(&text);
+    FixedString_Append_8b8d0(json, JsonText_FromNull().Get());
 }
 
 static __forceinline void WriteValues(JsonWriter* json, TelemetryEvent event, const EventValues* values) {
@@ -82,7 +72,7 @@ static __forceinline void WriteBody(JsonWriter* json, TelemetryEvent event, cons
     JsonWriter_BeginObject_Named(json, "data");
     JsonWriter_WriteTextMember(json, "persistent_uuid", persistentUuid);
     bnet_Telemetry_WideToJsonText(json, "platform_id", bnet_Telemetry_GetPlatformId());
-    JsonWriter_WriteTextMember(json, "session_id", bnet_GetGlobalContext()->service->sessionId.Get());
+    JsonWriter_WriteTextMember(json, "session_id", bnet::ServiceOf(bnet_GetGlobalContext())->sessionId.Get());
     if (buid && buid[0])
         JsonWriter_WriteTextMember(json, "buid", buid);
     else

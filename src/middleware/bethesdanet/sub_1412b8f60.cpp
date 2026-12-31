@@ -1,19 +1,17 @@
 // name: bnet_std::detail::FunctionImpl<bnet_std::detail::attrib::Copyable,void __cdecl(bnet::CallbackParams<bnet::UniquePtr<bnet::Mods::ListContentResponse>,bnet::HttpResponseInfo> && __ptr64)>::CallableBase<bnet_std::detail::FunctionImpl<bnet_std::detail::attrib::Copyable,void __cdecl(bnet::CallbackParams<bnet::UniquePtr<bnet::Mods::ListContentResponse>,bnet::HttpResponseInfo> && __ptr64)>::ICopyableCallable,<lambda_a911d0f86e7b47fcd96773506be69108> >::Call  // src: GUESS (confidence: high) (by vtable slot: slot 0x1 of bnet_std::detail::FunctionImpl<bnet_std::detail::attrib::Copyable,void __cdecl(bnet::CallbackParams<bnet::UniquePtr<bnet::Mods::ListContentResponse>,bnet::HttpResponseInfo> && __ptr64)>::ICallableBase; 12 of 12 other sourced functions in this slot have the name)
 // The library calls this with a list of contents. Their ids are added to the list of the one who asked, who is then told.
 // After an error the next attempt has to wait for ten seconds.
+#include "bnet_mods.h"
 #include "bnet_callback.h"
 #include "bs_bnet_wait.h"
 #include "bs_game_types.h"
 
+using bnet::Mods::ListContent;
+
 using Params = bnet::CallbackParams<bnet::OwnedPointer>;
-struct Content {
-    bnet::FixedString<64> id;           // 0000  its real room is not known
-    char unk0060[0x5708];               // 0060
-};
-static_assert(sizeof(Content) == 0x5768, "Content layout");
 struct ListContentResponse {
     char unk00[0x28];                   // 00
-    bnet::Vector<Content> contents;     // 28
+    bnet::Vector<ListContent> contents;     // 28
 };
 struct ContentId {
     char bytes[0x28];
@@ -56,9 +54,9 @@ extern "C" void sub_1412b8f60(const Callable* self, Params* params) {
     if (moved->error != 0) {
         DelayNextAttempt(self->target);
     } else if (const ListContentResponse* response = (const ListContentResponse*)moved->answer.object) {
-        const Content* content = response->contents.first;
+        const ListContent* content = response->contents.first;
         for (size_t left = response->contents.last - content; left != 0; --left, ++content)
-            BSPlatform_BSBlacklist_AddContentId(self->target, content->id.Get());
+            BSPlatform_BSBlacklist_AddContentId(self->target, content->contentId.Get());
     }
     ContentIdList* list = self->target;
     if (list->ids.size == 0)

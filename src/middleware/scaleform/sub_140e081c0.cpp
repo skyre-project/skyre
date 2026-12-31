@@ -1,10 +1,10 @@
 // name: GFxStaticTextCharacter::`scalar deleting destructor'  // src: SCALEFORM_SDK (slot 0 of GFxStaticTextCharacter's vtable 141a3c9a0 in the GFx 3.3.94 library)
 // locals: src: GUESS (confidence: medium) (named from their use)
 // sub_140e081c0: vtable reset + sub-object teardown; conditional sub_141177a80(this,0x1f0) free path; returns this.
+#include "gfx_delete.h"
 #include "types/GMemoryHeap.h"
 #include "types/Struct_140e07ff0.h"
 #include "types/GFxStaticTextCharacter.h"
-#include <windows.h>
 #include <stdint.h>
 #include "global_names.h"  // global names
 
@@ -39,9 +39,8 @@ extern "C" void GFxResource_Release_2b2b0(void* a);  // 140e2b2b0
 extern "C" void GRefCountImplCore_dtor_f3100(void** a);  // 140cf3100
 extern "C" void GFxTextLineBuffer_dtor(void* a);  // 140e2f6f0
 extern "C" void GFxCharacter_dtor(void* a);  // 140d30880
-extern "C" void crt_global_delete();  // 141177a80
 
-extern "C" GFxStaticTextCharacter* sub_140e081c0(GFxStaticTextCharacter* self, char flags) {
+extern "C" GFxStaticTextCharacter* sub_140e081c0(GFxStaticTextCharacter* self, unsigned flags) {
     Struct_140e07ff0* object = (Struct_140e07ff0*)(*(void**)&self->pHighlight);
     *(void**)self = GFxStaticTextCharacter_vftable;
     self->logInterface = GFxStaticTextCharacter_vftable_GFxLogBase;
@@ -60,12 +59,6 @@ extern "C" GFxStaticTextCharacter* sub_140e081c0(GFxStaticTextCharacter* self, c
     GRefCountImplCore_dtor_f3100((void**)&self->Filter);
     GFxTextLineBuffer_dtor(((Struct_140e081c0_self*)self)->textLineBuffer);
     GFxCharacter_dtor(self);
-    if ((flags & 1) != 0) {
-        if ((flags & 4) == 0) {
-            GMemory_pGlobalHeap->vtbl->Free(GMemory_pGlobalHeap, self);
-            return self;
-        }
-        ((void (*)(void*, unsigned int))crt_global_delete)(self, 0x1f0);
-    }
+    gfx::FinishDelete(self, flags, 0x1f0);
     return self;
 }

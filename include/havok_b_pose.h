@@ -4,6 +4,7 @@
 #pragma once
 #include <stddef.h>
 #include "havok_qs_transform.h"
+#include "types/_hk.h"
 #include "types/hkaSkeleton.h"
 
 namespace havok {
@@ -26,8 +27,9 @@ struct Pose {  // hkaPose
     int capacityFlags;                   // 34
     bool isModelInSync;                  // 38
     bool isLocalInSync;                  // 39
+    clib::hkArrayOf<float> floatSlotValues;  // 40  src: HAVOK_SDK (m_floatSlotValues)
 };
-static_assert(offsetof(Pose, modelPose) == 0x18 && offsetof(Pose, boneFlags) == 0x28 && offsetof(Pose, isLocalInSync) == 0x39, "hkaPose layout");
+static_assert(offsetof(Pose, modelPose) == 0x18 && offsetof(Pose, boneFlags) == 0x28 && offsetof(Pose, isLocalInSync) == 0x39 && sizeof(Pose) == 0x50, "hkaPose layout");
 
 }  // namespace havok
 

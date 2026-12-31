@@ -19,8 +19,5 @@ extern "C" void sub_1413738d0(JsonWriter* self, unsigned long long priceId) {
     text.text[0] = 0;
     String formatted;
     FixedString_assign_Move_28600(&text, JsonText_FromUInt64(&formatted, priceId));
-    ((bnet::Vector<char>*)&formatted)->FreeBlock();
     FixedString_Append_8b8d0(self, text.Get());
-    if (text.first)
-        bnet::Free(text.first);
 }

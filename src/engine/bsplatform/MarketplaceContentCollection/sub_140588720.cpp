@@ -1,7 +1,7 @@
 // name: MarketplaceContentCollection::AddOrUpdateContent  // src: GUESS (confidence: medium) (keys from self+0xB0/B4, lookup then conditional add via sub_14058c8b0, then sub_1415bb460 event disp)
 // Builds a 0x100-byte keyed record from self's name fields, looks up/updates entries, then releases the record.
 #include "types/MarketplaceContent.h"
-#include "types/Struct_140588720.h"
+#include "types/BSPlatform__BSUserContentCollection.h"
 #include <windows.h>
 #include <stdint.h>
 #include "global_names.h"  // global names
@@ -39,7 +39,7 @@ struct RecGuard {
 };
 }
 
-extern "C" void sub_140588720(Struct_140588720* self /* src: GUESS (medium) */) {
+extern "C" void sub_140588720(BSPlatform__BSUserContentCollection* self /* src: GUESS (medium) */) {
     // two 0x28 records {ids; BSString @+8; BSString @+0x18} (retail rsp0-0x178 and rsp0-0x150), destroyed whole by
     // sub_14125ad10; the first slot is reused as a Vec later (rec10.vec)
     struct Rec28 {
@@ -68,34 +68,34 @@ extern "C" void sub_140588720(Struct_140588720* self /* src: GUESS (medium) */) 
     MarketplaceContent* found;  // src: GUESS (low)
     long long allocBase;  // src: GUESS (low)
 
-    rec10.k[0] = self->contentKind;
-    rec10.k[1] = self->hasInnerFolder;
+    rec10.k[0] = self->id.kind;
+    rec10.k[1] = self->id.hasInnerFolder;
     nameA.p = 0;
     nameA.n = 0;
     fallback = str_Empty_19;
     nameSrc = str_Empty_19;
-    if (self->contentName) nameSrc = (char*)self->contentName;
+    if (self->id.name.data) nameSrc = self->id.name.data;
     BSString_Set_0d710(&nameA, nameSrc, 0);
     nameB.p = 0;
     nameB.n = 0;
     nameSrc2 = str_Empty_19;
-    if (self->contentPath) nameSrc2 = (char*)self->contentPath;
+    if (self->id.path.data) nameSrc2 = self->id.path.data;
     BSString_Set_0d710(&nameB, nameSrc2, 0);
     found = FindMarketplaceContent(&rec10);
     BSPlatform_ContentId_dtor(&rec10);
     if (!found) MarketplaceContentCollection_GetOrCreate(self);
     keyPtr = &rec10;
-    keys14[0] = self->contentKind;
-    keys14[1] = self->hasInnerFolder;
+    keys14[0] = self->id.kind;
+    keys14[1] = self->id.hasInnerFolder;
     nameA2.p = 0;
     nameA2.n = 0;
     nameSrc = str_Empty_19;
-    if (self->contentName) nameSrc = (char*)self->contentName;
+    if (self->id.name.data) nameSrc = self->id.name.data;
     BSString_Set_0d710(&nameA2, nameSrc, 0);
     nameB2.p = 0;
     nameB2.n = 0;
     nameSrc3 = str_Empty_19;
-    if (self->contentPath) nameSrc3 = (char*)self->contentPath;
+    if (self->id.path.data) nameSrc3 = self->id.path.data;
     BSString_Set_0d710(&nameB2, nameSrc3, 0);
     if (nameB2.p) fallback = (char*)nameB2.p;
     rec10.vec.b = 0;

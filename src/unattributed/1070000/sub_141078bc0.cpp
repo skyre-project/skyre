@@ -21,15 +21,15 @@ __forceinline __m128 TurnBetween(__m128 from, __m128 to) {
 
 extern "C" float sub_141078bc0(Controller* self, int index, const __m128* wanted, float seconds) {
     using namespace hksimd;
-    Joint& joint = self->joints[index];
-    if (IsSame(*wanted, Vec(joint.lastRotation)) && !(self->isReturning && index == kHead))
+    Joint& joint = self->lookJoints[index];
+    if (IsSame(*wanted, Vec(joint.lastRotation)) && !(self->isHeadReturning && index == kHead))
         return 0.0f;
     __m128 turn = TurnBetween(Vec(joint.lastRotation), *wanted);
     const float cosine = Absolute(W(turn));
     float angle = cosine >= 1.0f ? 0.0f : acosf_a98fa(cosine);
     angle += angle;
     if (seconds > 0.0f) {
-        const float speed = self->isEnding ? fAngleMaxEase_LookIK : self->degreesPerSecond;
+        const float speed = self->isLookEnding ? fAngleMaxEase_LookIK : self->lookDegreesPerSecond;
         if (speed * kRadians < Absolute(angle / seconds)) {
             angle = angle / Absolute(angle) * (speed * seconds) * kRadians;
             __m128 axis = Normalized3(turn);

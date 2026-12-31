@@ -16,7 +16,7 @@ struct Rel {
     ~Rel() {}
 };
 }
-extern "C" long long sub_141343410(void* transport /* src: GUESS (medium) */) {
+extern "C" long long sub_141343410(void* transport /* src: GUESS (medium) */) noexcept {
     Rel g{(char*)transport};
     Struct_141343410_self* self = (Struct_141343410_self*)transport;
     char* unk10 = (char*)self->entries;

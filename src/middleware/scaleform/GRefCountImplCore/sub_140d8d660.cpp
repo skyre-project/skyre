@@ -6,10 +6,9 @@
 // placement record a2 (flags word at +0x70). Returns a1.
 #include "types/GASStringNode.h"
 #include "types/GFxMovieDefImpl.h"
-#include "types/Struct_140d8f0a0.h"
+#include "types/GFxTextDocView.h"
 #include "types/GFxValueStorage.h"
 #include "types/Struct_140d8d660.h"
-#include "types/GFxTextDocView.h"
 #include "types/GFxEditTextCharacter.h"
 #include <intrin.h>
 
@@ -268,7 +267,7 @@ extern "C" GFxEditTextCharacter* sub_140d8d660(GFxEditTextCharacter* self, Struc
         long long pfontMgr = (*(VFn0*)(*(char**)pparent + 0xC0))(pparent);
         textDocView = (GFxTextDocView*)GFxTextDocView_ctor(docViewMem, (long long)pallocator, pfontMgr, cachedLog);
     }
-    Struct_140d8f0a0* unk118 = (Struct_140d8f0a0*)self->textDocView;
+    GFxTextDocView* unk118 = (GFxTextDocView*)self->textDocView;
     if (unk118)
         GRefCountNTSImpl_Release(unk118);
     self->textDocView = textDocView;
@@ -290,11 +289,11 @@ extern "C" GFxEditTextCharacter* sub_140d8d660(GFxEditTextCharacter* self, Struc
         ((Struct_140d8d660_unk118*)self->textDocView)->Flags |= 0x40;
         definitionFlags = object->textFieldFlags;
     }
-    Struct_140d8f0a0* documentView = (Struct_140d8f0a0*)self->textDocView;
+    GFxTextDocView* documentView = (GFxTextDocView*)self->textDocView;
     if ((definitionFlags & 2) != 0)
-        documentView->unk1C6 |= 4;
+        documentView->Flags |= 4;
     else
-        documentView->unk1C6 &= ~4;
+        documentView->Flags &= ~4;
     short reloadedFlags = object->textFieldFlags;
     bool isMultiline = (reloadedFlags & 0x10) != 0;
     if ((reloadedFlags & 0x10) != 0 && (reloadedFlags & 3) != 3)

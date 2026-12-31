@@ -25,7 +25,7 @@ extern "C" void sub_140dfa120(GFxFontManager* self /* src: GUESS (high) */) {
 
     int* p = (int*)self->pIMECandidateFont;
     if (p) {
-        if ((*p)-- == 1) {
+        if (--*p == 0) {
             GFxFontHandle_dtor(p);
             void* mm = GMemory_pGlobalHeap;
             ((GMemoryHeap*)mm)->vtbl->Free((GMemoryHeap*)mm, p);
@@ -40,7 +40,7 @@ extern "C" void sub_140dfa120(GFxFontManager* self /* src: GUESS (high) */) {
 
     int* q = (int*)self->pEmptyFont;
     if (q) {
-        if ((*q)-- == 1) {
+        if (--*q == 0) {
             GFxFontHandle_dtor(q);
             void* mm = GMemory_pGlobalHeap;
             ((GMemoryHeap*)mm)->vtbl->Free((GMemoryHeap*)mm, q);

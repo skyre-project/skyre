@@ -22,7 +22,7 @@ extern "C" char DAT_141b006c0[];
 extern "C" char DAT_141afd3e0[];
 extern "C" void bnet_Subscription_Detach(char* self);  // 14130a840
 
-extern "C" void* sub_141391260(Struct_141391260_self* self) {
+extern "C" void* sub_141391260(Struct_141391260_self* self) noexcept {
     try {
         self->vtbl = bnet_FailedOperation_vftable;
         self->observable = bnet_FailedOperation_vftable_for_Observable;

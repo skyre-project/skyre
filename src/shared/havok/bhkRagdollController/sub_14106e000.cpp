@@ -39,7 +39,7 @@ __forceinline bool IsBodyTurned(Controller* self, bool isOn) {
     self->bodyAngles[1] = AngleToPlane(forward, bhkRagdollController_UpdateLook_static_vector_3);
     self->bodyAngles[0] = AngleToPlane(forward, bhkRagdollController_UpdateLook_static_vector);
     const float part = isOn ? 0.05f : 1.0f;
-    const Joint& body = self->joints[kBody];
+    const Joint& body = self->lookJoints[kBody];
     return Absolute(self->bodyAngles[1]) > part * body.limits[1] || Absolute(self->bodyAngles[0]) > part * body.limits[0];
 }
 
@@ -51,37 +51,37 @@ __forceinline void TurnBody(Controller* self, const clib::hkQsTransformf* worldF
     hkQuaternion_setMul_a2410(&Vec(inWorld.rotation), &Vec(worldFromModel->rotation), &Vec(inModel->rotation));
     Vec(inWorld.scale) = _mm_mul_ps(Vec(worldFromModel->scale), Vec(inModel->scale));
 
-    Joint& head = self->joints[kHead];
-    const bool wasTurned = bhkRagdollController_TurnJointToTarget(self, kBody, &inWorld, seconds) || self->activeJoint != kBody;
+    Joint& head = self->lookJoints[kHead];
+    const bool wasTurned = bhkRagdollController_TurnJointToTarget(self, kBody, &inWorld, seconds) || self->activeLookJoint != kBody;
     head.isOutOfReach = wasTurned;
     const bool isTurned = IsBodyTurned(self, wasTurned);
     head.isOutOfReach = isTurned;
     if (wasTurned && !isTurned) {
-        self->isReturning = true;
-        self->activeJoint = kBody;
+        self->isHeadReturning = true;
+        self->activeLookJoint = kBody;
     }
 }
 }
 
 extern "C" void sub_14106e000(Controller* self, const clib::hkQsTransformf* worldFromModel, float seconds) {
     using namespace hksimd;
-    Joint& head = self->joints[kHead];
+    Joint& head = self->lookJoints[kHead];
     havok::GetBoneLocalSpace<true>(head.pose, head.bone);
     bhkRagdollController_UpdateLookTarget(self);
     if (bAdditiveHeadAnim_LookIK)
         havok::SetBoneLocalSpace<true>(head.pose, head.bone, havok::Load(head.pose->skeleton->referencePose.items[head.bone]));
-    if (head.isOutOfReach || !self->hasBody) {
-        self->activeJoint = kHead;
+    if (head.isOutOfReach || !self->hasBodyJoint) {
+        self->activeLookJoint = kHead;
         self->hasHeadArrived = bhkRagdollController_TurnJointToTarget(self, kHead, worldFromModel, seconds);
-        self->isReturning = false;
-    } else if (self->isReturning) {
+        self->isHeadReturning = false;
+    } else if (self->isHeadReturning) {
         Vec(hkaPose_accessBoneLocalSpace(head.pose, head.bone)->rotation) = Vec(head.lastRotation);
     }
 
-    clib::hkQsTransformf* inModel = hkaPose_accessBoneModelSpace(self->pose, head.bone, 1);
-    hkQuaternion_setMul_a2410(&Vec(inModel->rotation), &Vec(inModel->rotation), &Vec(self->extraRotation));
-    havok::SetBoneModelSpace(self->pose, head.bone, havok::Load(*inModel));
-    Vec(self->extraRotation) = _mm_setr_ps(0.0f, 0.0f, 0.0f, 1.0f);
+    clib::hkQsTransformf* inModel = hkaPose_accessBoneModelSpace(self->animationPose, head.bone, 1);
+    hkQuaternion_setMul_a2410(&Vec(inModel->rotation), &Vec(inModel->rotation), &Vec(self->extraHeadRotation));
+    havok::SetBoneModelSpace(self->animationPose, head.bone, havok::Load(*inModel));
+    Vec(self->extraHeadRotation) = _mm_setr_ps(0.0f, 0.0f, 0.0f, 1.0f);
     if (bAdditiveHeadAnim_LookIK) {
         const havok::QsValue local = havok::GetBoneLocalSpace(head.pose, head.bone);
         const clib::hkQsTransformf& offset = self->headOffset;
@@ -92,6 +92,6 @@ extern "C" void sub_14106e000(Controller* self, const clib::hkQsTransformf* worl
         placed.scale = _mm_mul_ps(Vec(offset.scale), local.scale);
         havok::SetBoneLocalSpace(head.pose, head.bone, placed);
     }
-    if (self->hasBody)
+    if (self->hasBodyJoint)
         TurnBody(self, worldFromModel, seconds);
 }

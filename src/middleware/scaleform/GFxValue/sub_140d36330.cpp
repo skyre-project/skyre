@@ -34,8 +34,8 @@ extern "C" __int64 sub_140d36330(Struct_140d36330_self* object /* src: GUESS (lo
     self->characterFlags |= 0x100;
     GFxMovieRoot* movieRoot = (GFxMovieRoot*)(*(void* (**)(void*))(unk00 + 0xa8))(object);
     GFxASCharacter_RemoveFromPlaylist(object, movieRoot);
-    if ((char*)movieRoot->CurrentDragState == (char*)self)
-        movieRoot->CurrentDragState = 0;
+    if ((char*)movieRoot->CurrentDragState.pCharacter == (char*)self)
+        movieRoot->CurrentDragState.pCharacter = nullptr;
     unsigned short unk96 = self->characterFlags | 0x100;
     self->characterFlags = unk96;
     if (unk96 & 2) {

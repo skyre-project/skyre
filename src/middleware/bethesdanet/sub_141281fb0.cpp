@@ -43,7 +43,7 @@ static __forceinline void Reset(bool* hasValue) {
         *hasValue = false;
 }
 
-extern "C" void sub_141281fb0(SearchParams* self) {
+extern "C" void sub_141281fb0(SearchParams* self) noexcept {
     bnet_Buffer_Close_81d70(self->unk318);
     bnet_Buffer_Close_6dff0(self->unk2b0);
     Reset(&self->has2a8);

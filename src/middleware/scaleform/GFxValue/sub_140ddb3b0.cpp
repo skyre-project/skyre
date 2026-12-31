@@ -149,7 +149,7 @@ extern "C" unsigned int sub_140ddb3b0(GFxButtonCharacter* buttonCharacter /* src
             ++strNode->refCount;
             unsigned char changed = GASObject_InvokeWatchpoint(stateObject, (char*)env, (long long*)&strNode, val.data, newVal.data);
             Struct_140ddb3b0_node* node = (Struct_140ddb3b0_node*)strNode;
-            if ((*(int32_t*)&node->refCount)-- == 1) {
+            if (--*(int32_t*)&node->refCount == 0) {
                 GASStringNode_ReleaseNode((Obj*)node);
             }
             if (changed) {

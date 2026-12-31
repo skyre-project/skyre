@@ -2,6 +2,8 @@
 // sub_140b2ace0: initializes character data, bones, and ragdoll/behavior bindings across a character array
 #include "types/hkbBehaviorGraphData.h"
 #include "types/hkbBehaviorGraph.h"
+#include "types/hkbSequence.h"
+#include "types/hkbSymbolLinker.h"
 #include <stdint.h>
 #include "global_names.h"  // global names
 
@@ -28,15 +30,6 @@ struct Struct_140b2ace0_DAT_1420bce08 {
     unsigned char unk20[0x8];  // 20  src: SHAPE (embedded object: address only)
 };
 static_assert(sizeof(Struct_140b2ace0_DAT_1420bce08) == 0x28, "Struct_140b2ace0_DAT_1420bce08 layout");
-}
-
-namespace {
-// Struct_140b2ace0_item: a record only this function uses, as far as it is known; src: SHAPE (class not known)
-struct Struct_140b2ace0_item {
-    unsigned char _pad_0[0x98];
-    void* unk98;  // 98
-};
-static_assert(sizeof(Struct_140b2ace0_item) == 0xA0, "Struct_140b2ace0_item layout");
 }
 
 namespace {
@@ -69,15 +62,15 @@ extern "C" int hkMapBase_findKey(Map* m, unsigned long long key);  // 140aa6700
 extern "C" unsigned long long hkMapBase_insert_a6a60(Map* m, void* alloc, unsigned long long key, unsigned long long val);  // 140aa6a60
 extern "C" char* hkClass_isSuperClass(char* self, char* out, char* startClass);  // 140ab1720
 extern "C" void hkbUtils_collectNodesLeafFirst(void* node, long long graph, int flags, ArrData* nodeInfos, long long context);  // 140aef720
-extern "C" void hkbBehaviorLinkingUtils_linkBehaviorAttributes(hkbBehaviorGraph* self, void* a);  // 140b2b080
-extern "C" void hkbBehaviorLinkingUtils_linkBehaviorVariables(hkbBehaviorGraph* self, void* a);  // 140b2b0e0
-extern "C" void hkbBehaviorLinkingUtils_linkBehaviorEvents(hkbBehaviorGraph* self, void* a);  // 140b2b140
-extern "C" void hkbBehaviorLinkingUtils_linkSequenceVariables(char* sequence, char* variableLinker);  // 140b2b1a0
-extern "C" void sub_140b2b290(char* self, void* linker);
-extern "C" void hkbBehaviorLinkingUtils_linkBehaviorCharacterProperties(hkbBehaviorGraph* self, void* a);  // 140b2b360
-extern "C" void hkbBehaviorLinkingUtils_linkSubBehavior(hkbBehaviorGraph* self, hkbBehaviorGraph* other, void* eventLinker, char* variableLinker, void* attributeLinker, void* charPropLinker);  // 140b2cea0
+extern "C" void hkbBehaviorLinkingUtils_linkBehaviorAttributes(hkbBehaviorGraph* behavior, hkbSymbolLinker* linker);  // 140b2b080
+extern "C" void hkbBehaviorLinkingUtils_linkBehaviorVariables(hkbBehaviorGraph* behavior, hkbSymbolLinker* linker);  // 140b2b0e0
+extern "C" void hkbBehaviorLinkingUtils_linkBehaviorEvents(hkbBehaviorGraph* behavior, hkbSymbolLinker* linker);  // 140b2b140
+extern "C" void hkbBehaviorLinkingUtils_linkSequenceVariables(hkbSequence* sequence, hkbSymbolLinker* variableLinker);  // 140b2b1a0
+extern "C" void hkbBehaviorLinkingUtils_linkSequenceEvents(hkbSequence* sequence, hkbSymbolLinker* eventLinker);  // 140b2b290
+extern "C" void hkbBehaviorLinkingUtils_linkBehaviorCharacterProperties(hkbBehaviorGraph* behavior, hkbSymbolLinker* linker);  // 140b2b360
+extern "C" void hkbBehaviorLinkingUtils_linkSubBehavior(hkbBehaviorGraph* rootBehavior, hkbBehaviorGraph* subBehavior, hkbSymbolLinker* attributeLinker, hkbSymbolLinker* variableLinker, hkbSymbolLinker* eventLinker, hkbSymbolLinker* characterPropertyLinker);  // 140b2cea0
 
-extern "C" void sub_140b2ace0(ArrData* behaviorsToBeLinked /* name src: FO4_PDB */, void* attributeLinker /* name src: FO4_PDB */, char* variableLinker /* name src: FO4_PDB */, void* eventLinker /* name src: FO4_PDB */, void* characterPropertyLinker /* name src: FO4_PDB */) {
+extern "C" void sub_140b2ace0(ArrData* behaviorsToBeLinked /* name src: FO4_PDB */, hkbSymbolLinker* attributeLinker /* name src: FO4_PDB */, hkbSymbolLinker* variableLinker /* name src: FO4_PDB */, hkbSymbolLinker* eventLinker /* name src: FO4_PDB */, hkbSymbolLinker* characterPropertyLinker /* name src: FO4_PDB */) {
     char** items = (char**)behaviorsToBeLinked->data;
     int idx = 0;
     hkbBehaviorGraph* first = (hkbBehaviorGraph*)items[0];
@@ -179,10 +172,10 @@ extern "C" void sub_140b2ace0(ArrData* behaviorsToBeLinked /* name src: FO4_PDB 
         int k = 0;
         int64_t off = 0;
         do {
-            Struct_140b2ace0_item* item = (Struct_140b2ace0_item*)*(char**)((char*)defData + off);
-            if (item && item->unk98) {
-                hkbBehaviorLinkingUtils_linkSequenceVariables((char*)item, variableLinker);
-                sub_140b2b290((char*)item, eventLinker);
+            hkbSequence* item = *(hkbSequence**)((char*)defData + off);
+            if (item && item->stringData) {
+                hkbBehaviorLinkingUtils_linkSequenceVariables(item, variableLinker);
+                hkbBehaviorLinkingUtils_linkSequenceEvents(item, eventLinker);
                 defData = (char**)deferred.data;
             }
             ++k;

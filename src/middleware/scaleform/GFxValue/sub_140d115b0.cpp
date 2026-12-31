@@ -45,7 +45,7 @@ extern "C" long long sub_140d115b0(long long* tableRef /* src: GUESS (high) */) 
             Struct_140d115b0_rec* rec = (Struct_140d115b0_rec*)(i + *tableRef);
             if (rec->nextIndex != -2) {
                 Struct_140d115b0_obj* obj = (Struct_140d115b0_obj*)rec->name;
-                if ((obj->refCount)-- == 1)
+                if (--obj->refCount == 0)
                     GASStringNode_ReleaseNode((Obj*)obj);
                 GASValue_DropRefs_IfNeeded((void*)((long long)rec + 0x38));
                 rec->nextIndex = -2;
