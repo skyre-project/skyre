@@ -1,12 +1,13 @@
 // name: GASBlurFilterCtorFunction::GlobalCtor  // src: SCALEFORM_SDK (between matched neighbours of the same object 0.793, 3 matched callees agree; declared void GASBlurFilterCtorFunction::GlobalCtor(GASFnCall const &))
 // The function behind `new BlurFilter(blurX, blurY, quality)'.
+#include "global_names.h"
 #include "gfx_filter_object.h"
 #pragma float_control(precise, on)  // Scaleform was compiled with the default float setting
 
-extern "C" char vtbl_141a3a678[], vtbl_141a3a6c0[];  // GASBlurFilterObject
+extern "C" char DAT_141a3a678[], DAT_141a3a6c0[];  // GASBlurFilterObject
 
 extern "C" void sub_140de2560(const gfx::FunctionCall* call) {
-    const gfx::LocalObject<gfx::FilterObject> filter = {gfx::FilterOfCall(call, gfx::kBlurFilterObject, gfx::kBlur, gfx::kFilterBlur, vtbl_141a3a678, vtbl_141a3a6c0)};
+    const gfx::LocalObject<gfx::FilterObject> filter = {gfx::FilterOfCall(call, gfx::kBlurFilterObject, gfx::kBlur, gfx::kFilterBlur, GASBlurFilterObject_vftable, GASBlurFilterObject_vftable_GASObjectInterface)};
     GASValue_SetAsObject(call->result, filter.object);
     gfx::BlurFilterParams& blur = filter->Filter.Blur;
     gfx::FilterObject::SetAlpha(&blur.Color, 1.0f);

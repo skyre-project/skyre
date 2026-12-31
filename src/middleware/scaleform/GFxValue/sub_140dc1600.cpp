@@ -6,7 +6,7 @@
 #include "types/GASMouseCtorFunction.h"
 #include "types/GFxMovieRoot.h"
 
-extern "C" char vtbl_141a35eb0[], vtbl_141a35f38[], vtbl_141a35fe0[];  // GASMouseCtorFunction, the last one as GFxMouseListener  src: GUESS (medium)
+extern "C" char DAT_141a35eb0[], DAT_141a35f38[], DAT_141a35fe0[];  // GASMouseCtorFunction, the last one as GFxMouseListener  src: GUESS (medium)
 extern "C" char DAT_141a35b00[];  // the list of the functions of the class itself
 extern "C" void GASMouseCtorFunction_GlobalCtor(const gfx::FunctionCall* call);  // `new Mouse'
 extern "C" void GASMouseCtorFunction_SetCursorType_c1a10(const gfx::FunctionCall* call);  // 140dc1a10
@@ -20,9 +20,9 @@ static __forceinline GASMouseCtorFunction* ConstructMouseFunction(GASMouseCtorFu
     auto* const setCursorType = (gfx::FunctionRef*)&self->SetCursorTypeFunc_Function;
     GASCFunctionObject_ctor_16080(function, strings, GASMouseCtorFunction_GlobalCtor);
     void** const listener = &self->unk70;
-    self->__vftable = vtbl_141a35eb0;
-    self->unk20 = vtbl_141a35f38;
-    *listener = vtbl_141a35fe0;
+    self->__vftable = DAT_141a35eb0;
+    self->unk20 = DAT_141a35f38;
+    *listener = DAT_141a35fe0;
     new (&self->pListenersArray) gfx::NullPointer;
     gfx::ClearFunction(setCursorType);
     *(void**)&movieRoot->pASMouseListener = listener;

@@ -1,6 +1,7 @@
 // gfx_prototypes.h -- the constructors of the prototypes of ActionScript's classes, GAS..Proto. Scaleform has them inline: they are both
 // functions of their own and part of GAS..CtorFunction::Register (gfx_register.h). Names: src: SCALEFORM_SDK where not marked otherwise
 #pragma once
+#include "global_names.h"
 #include "gfx_prototype.h"
 #include "gfx_text.h"
 
@@ -41,20 +42,20 @@ __forceinline ColorPrototype* ConstructColorPrototype(ColorPrototype* self, Stri
 // ---- Matrix ----
 
 using MatrixPrototype = PrototypeOf<NoMembers>;
-extern "C" char vtbl_141a30df8[], vtbl_141a30e40[];  // GASMatrixObject
-extern "C" char vtbl_141a30ee8[], vtbl_141a30f30[], vtbl_141a30fd8[];  // GASPrototype<GASMatrixObject>
-extern "C" char vtbl_141a30fe0[], vtbl_141a31028[], vtbl_141a310d0[];  // GASMatrixProto
+extern "C" char DAT_141a30df8[], DAT_141a30e40[];  // GASMatrixObject
+extern "C" char DAT_141a30ee8[], DAT_141a30f30[], DAT_141a30fd8[];  // GASPrototype<GASMatrixObject>
+extern "C" char DAT_141a30fe0[], DAT_141a31028[], DAT_141a310d0[];  // GASMatrixProto
 extern "C" char DAT_141a30c90[];  // the list of its functions
 
 template <SetPrototypeKind kKind, bool kIsPartOfRegister = false>
 __forceinline MatrixPrototype* ConstructMatrixPrototype(MatrixPrototype* self, StringContext* strings, void* prototype, const FunctionRef* constructor) {
     unsigned char flags;
     GASObject_ctor_10ff0(self, strings);
-    self->SetObjectVtables(vtbl_141a30df8, vtbl_141a30e40);
+    self->SetObjectVtables(GASMatrixObject_vftable, GASMatrixObject_vftable_GASObjectInterface);
     SetFirstPrototype<kKind, kIsPartOfRegister>(&self->interfaceVtbl, strings, prototype, &flags);
-    InitPrototypeBase(self, strings, constructor, {vtbl_141a30ee8, vtbl_141a30f30, vtbl_141a30fd8});
+    InitPrototypeBase(self, strings, constructor, {GASPrototype_GASMatrixObject_GASEnvironment_vftable, GASPrototype_GASMatrixObject_GASEnvironment_vftable_20, GASPrototype_GASMatrixObject_GASEnvironment_vftable_68});
 
-    InitPrototype(self, strings, {vtbl_141a30fe0, vtbl_141a31028, vtbl_141a310d0}, DAT_141a30c90, kDontEnumerate, &flags);
+    InitPrototype(self, strings, {DAT_141a30fe0, DAT_141a31028, DAT_141a310d0}, DAT_141a30c90, kDontEnumerate, &flags);
     return self;
 }
 
@@ -133,21 +134,21 @@ struct StringMembers {  // of GASStringObject, after those of GASObject
 };
 using StringPrototype = PrototypeOf<StringMembers>;
 static_assert(offsetof(StringPrototype, part) == 0x70, "GASStringObject layout");
-extern "C" char vtbl_141a33310[], vtbl_141a33358[];  // GASStringObject
+extern "C" char DAT_141a33310[], DAT_141a33358[];  // GASStringObject
 extern "C" char vtbl_141a33400[], vtbl_141a33448[], vtbl_141a334f0[];  // GASPrototype<GASStringObject>
-extern "C" char vtbl_141a334f8[], vtbl_141a33540[], vtbl_141a335e8[];  // GASStringProto
+extern "C" char DAT_141a334f8[], DAT_141a33540[], DAT_141a335e8[];  // GASStringProto
 extern "C" char DAT_141a33190[];  // the list of its functions
 
 template <SetPrototypeKind kKind, bool kIsPartOfRegister = false>
 __forceinline StringPrototype* ConstructStringPrototype(StringPrototype* self, StringContext* strings, void* prototype, const FunctionRef* constructor) {
     unsigned char flags;
     GASObject_ctor_10ff0(self, strings);
-    self->SetObjectVtables(vtbl_141a33310, vtbl_141a33358);
+    self->SetObjectVtables(GASStringObject_vftable, GASStringObject_vftable_GASObjectInterface);
     new (&self->value) TextPointer(*(ActionStringNode* const*)strings->BuiltinName(0x10));
     SetFirstPrototype<kKind, kIsPartOfRegister>(&self->interfaceVtbl, strings, prototype, &flags);
     InitPrototypeBase(self, strings, constructor, {vtbl_141a33400, vtbl_141a33448, vtbl_141a334f0});
 
-    self->SetVtables({vtbl_141a334f8, vtbl_141a33540, vtbl_141a335e8});
+    self->SetVtables({DAT_141a334f8, DAT_141a33540, DAT_141a335e8});
     ActionStringNode* const empty = *(ActionStringNode* const*)strings->BuiltinName(0x2B0);
     ++empty->refCount;
     ReleaseString(self->value);
@@ -165,22 +166,22 @@ struct NumberMembers {  // of GASNumberObject, after those of GASObject
 };
 using NumberPrototype = PrototypeOf<NumberMembers>;
 static_assert(offsetof(NumberPrototype, part) == 0x78, "GASNumberObject layout");
-extern "C" char vtbl_141a33800[], vtbl_141a33848[];  // GASNumberObject
-extern "C" char vtbl_141a338f0[], vtbl_141a33938[], vtbl_141a339e0[];  // GASPrototype<GASNumberObject>
-extern "C" char vtbl_141a339e8[], vtbl_141a33a30[], vtbl_141a33ad8[];  // GASNumberProto
+extern "C" char DAT_141a33800[], DAT_141a33848[];  // GASNumberObject
+extern "C" char DAT_141a338f0[], DAT_141a33938[], DAT_141a339e0[];  // GASPrototype<GASNumberObject>
+extern "C" char DAT_141a339e8[], DAT_141a33a30[], DAT_141a33ad8[];  // GASNumberProto
 extern "C" char DAT_141a33720[];  // the list of its functions
 
 template <SetPrototypeKind kKind, bool kIsPartOfRegister = false>
 __forceinline NumberPrototype* ConstructNumberPrototype(NumberPrototype* self, StringContext* strings, void* prototype, const FunctionRef* constructor) {
     unsigned char flags;
     GASObject_ctor_10ff0(self, strings);
-    self->SetObjectVtables(vtbl_141a33800, vtbl_141a33848);
+    self->SetObjectVtables(GASNumberObject_vftable, GASNumberObject_vftable_GASObjectInterface);
     self->Value = 0.0;
     GStringLH_ctor_fd1b0(&self->StringValue);
     SetFirstPrototype<kKind, kIsPartOfRegister>(&self->interfaceVtbl, strings, prototype, &flags);
-    InitPrototypeBase(self, strings, constructor, {vtbl_141a338f0, vtbl_141a33938, vtbl_141a339e0});
+    InitPrototypeBase(self, strings, constructor, {GASPrototype_GASNumberObject_GASEnvironment_vftable, GASPrototype_GASNumberObject_GASEnvironment_vftable_20, GASPrototype_GASNumberObject_GASEnvironment_vftable_78});
 
-    InitPrototype(self, strings, {vtbl_141a339e8, vtbl_141a33a30, vtbl_141a33ad8}, DAT_141a33720, kDontEnumerate, &flags);
+    InitPrototype(self, strings, {DAT_141a339e8, DAT_141a33a30, DAT_141a33ad8}, DAT_141a33720, kDontEnumerate, &flags);
     return self;
 }
 
@@ -191,40 +192,40 @@ struct BooleanMembers {  // of GASBooleanObject, after those of GASObject
 };
 using BooleanPrototype = PrototypeOf<BooleanMembers>;
 static_assert(offsetof(BooleanPrototype, part) == 0x70, "GASBooleanObject layout");
-extern "C" char vtbl_141a33c40[], vtbl_141a33c88[];  // GASBooleanObject
-extern "C" char vtbl_141a33d30[], vtbl_141a33d78[], vtbl_141a33e20[];  // GASPrototype<GASBooleanObject>
-extern "C" char vtbl_141a33e28[], vtbl_141a33e70[], vtbl_141a33f18[];  // GASBooleanProto
+extern "C" char DAT_141a33c40[], DAT_141a33c88[];  // GASBooleanObject
+extern "C" char DAT_141a33d30[], DAT_141a33d78[], DAT_141a33e20[];  // GASPrototype<GASBooleanObject>
+extern "C" char DAT_141a33e28[], DAT_141a33e70[], DAT_141a33f18[];  // GASBooleanProto
 extern "C" char DAT_141a33c10[];  // the list of its functions
 
 template <SetPrototypeKind kKind, bool kIsPartOfRegister = false>
 __forceinline BooleanPrototype* ConstructBooleanPrototype(BooleanPrototype* self, StringContext* strings, void* prototype, const FunctionRef* constructor) {
     unsigned char flags;
     GASObject_ctor_10ff0(self, strings);
-    self->SetObjectVtables(vtbl_141a33c40, vtbl_141a33c88);
+    self->SetObjectVtables(GASBooleanObject_vftable, GASBooleanObject_vftable_GASObjectInterface);
     self->Value = false;
     SetFirstPrototype<kKind, kIsPartOfRegister>(&self->interfaceVtbl, strings, prototype, &flags);
-    InitPrototypeBase(self, strings, constructor, {vtbl_141a33d30, vtbl_141a33d78, vtbl_141a33e20});
+    InitPrototypeBase(self, strings, constructor, {GASPrototype_GASBooleanObject_GASEnvironment_vftable, GASPrototype_GASBooleanObject_GASEnvironment_vftable_20, GASPrototype_GASBooleanObject_GASEnvironment_vftable_70});
 
-    InitPrototype(self, strings, {vtbl_141a33e28, vtbl_141a33e70, vtbl_141a33f18}, DAT_141a33c10, kDontEnumerate, &flags);
+    InitPrototype(self, strings, {DAT_141a33e28, DAT_141a33e70, DAT_141a33f18}, DAT_141a33c10, kDontEnumerate, &flags);
     return self;
 }
 
 // ---- Math ----
 
 using MathPrototype = PrototypeOf<NoMembers>;
-extern "C" char vtbl_141a341b8[], vtbl_141a34200[];  // GASMathObject
-extern "C" char vtbl_141a342a8[], vtbl_141a342f0[], vtbl_141a34398[];  // GASPrototype<GASMathObject>
-extern "C" char vtbl_141a343a0[], vtbl_141a343e8[], vtbl_141a34490[];  // GASMathProto
+extern "C" char DAT_141a341b8[], DAT_141a34200[];  // GASMathObject
+extern "C" char DAT_141a342a8[], DAT_141a342f0[], DAT_141a34398[];  // GASPrototype<GASMathObject>
+extern "C" char DAT_141a343a0[], DAT_141a343e8[], DAT_141a34490[];  // GASMathProto
 
 template <SetPrototypeKind kKind, bool kIsPartOfRegister = false>
 __forceinline MathPrototype* ConstructMathPrototype(MathPrototype* self, StringContext* strings, void* prototype, const FunctionRef* constructor) {
     unsigned char flags;
     GASObject_ctor_10ff0(self, strings);
-    self->SetObjectVtables(vtbl_141a341b8, vtbl_141a34200);
+    self->SetObjectVtables(GASMath_vftable, GASMath_vftable_GASObjectInterface);
     SetFirstPrototype<kKind, kIsPartOfRegister>(&self->interfaceVtbl, strings, prototype, &flags);
-    InitPrototypeBase(self, strings, constructor, {vtbl_141a342a8, vtbl_141a342f0, vtbl_141a34398});
+    InitPrototypeBase(self, strings, constructor, {GASPrototype_GASMath_GASEnvironment_vftable, GASPrototype_GASMath_GASEnvironment_vftable_20, GASPrototype_GASMath_GASEnvironment_vftable_68});
 
-    self->SetVtables({vtbl_141a343a0, vtbl_141a343e8, vtbl_141a34490});
+    self->SetVtables({DAT_141a343a0, DAT_141a343e8, DAT_141a34490});
     return self;
 }
 
@@ -255,20 +256,20 @@ __forceinline DatePrototype* ConstructDatePrototype(DatePrototype* self, StringC
 // ---- Mouse ----
 
 using MousePrototype = PrototypeOf<NoMembers>;
-extern "C" char vtbl_141a35bc0[], vtbl_141a35c08[];  // GASMouseObject
-extern "C" char vtbl_141a35cb0[], vtbl_141a35cf8[], vtbl_141a35da0[];  // GASPrototype<GASMouseObject>
-extern "C" char vtbl_141a35da8[], vtbl_141a35df0[], vtbl_141a35e98[];  // GASMouseProto
+extern "C" char DAT_141a35bc0[], DAT_141a35c08[];  // GASMouseObject
+extern "C" char DAT_141a35cb0[], DAT_141a35cf8[], DAT_141a35da0[];  // GASPrototype<GASMouseObject>
+extern "C" char DAT_141a35da8[], DAT_141a35df0[], DAT_141a35e98[];  // GASMouseProto
 extern "C" char DAT_141a35b30[];  // the list of its functions
 
 template <SetPrototypeKind kKind, bool kIsPartOfRegister = false>
 __forceinline MousePrototype* ConstructMousePrototype(MousePrototype* self, StringContext* strings, void* prototype, const FunctionRef* constructor) {
     unsigned char flags;
     GASObject_ctor_10ff0(self, strings);
-    self->SetObjectVtables(vtbl_141a35bc0, vtbl_141a35c08);
+    self->SetObjectVtables(GASMouse_vftable, GASMouse_vftable_GASObjectInterface);
     SetFirstPrototype<kKind, kIsPartOfRegister>(&self->interfaceVtbl, strings, prototype, &flags);
-    InitPrototypeBase(self, strings, constructor, {vtbl_141a35cb0, vtbl_141a35cf8, vtbl_141a35da0});
+    InitPrototypeBase(self, strings, constructor, {GASPrototype_GASMouse_GASEnvironment_vftable, GASPrototype_GASMouse_GASEnvironment_vftable_20, GASPrototype_GASMouse_GASEnvironment_vftable_68});
 
-    InitPrototype(self, strings, {vtbl_141a35da8, vtbl_141a35df0, vtbl_141a35e98}, DAT_141a35b30, kDontEnumerate, &flags);
+    InitPrototype(self, strings, {DAT_141a35da8, DAT_141a35df0, DAT_141a35e98}, DAT_141a35b30, kDontEnumerate, &flags);
     return self;
 }
 
@@ -295,20 +296,20 @@ __forceinline ExternalInterfacePrototype* ConstructExternalInterfacePrototype(Ex
 // ---- Selection ----
 
 using SelectionPrototype = PrototypeOf<NoMembers>;
-extern "C" char vtbl_141a36760[], vtbl_141a367a8[];  // GASSelection
+extern "C" char DAT_141a36760[], DAT_141a367a8[];  // GASSelection
 extern "C" char vtbl_141a36850[], vtbl_141a36898[], vtbl_141a36940[];  // GASPrototype<GASSelection>
-extern "C" char vtbl_141a36948[], vtbl_141a36990[], vtbl_141a36a38[];  // GASSelectionProto
+extern "C" char DAT_141a36948[], DAT_141a36990[], DAT_141a36a38[];  // GASSelectionProto
 extern "C" char DAT_141a36660[];  // the list of its functions
 
 template <SetPrototypeKind kKind, bool kIsPartOfRegister = false>
 __forceinline SelectionPrototype* ConstructSelectionPrototype(SelectionPrototype* self, StringContext* strings, void* prototype, const FunctionRef* constructor) {
     unsigned char flags;
     GASObject_ctor_10ff0(self, strings);
-    self->SetObjectVtables(vtbl_141a36760, vtbl_141a367a8);
+    self->SetObjectVtables(GASSelection_vftable, GASSelection_vftable_GASObjectInterface);
     SetFirstPrototype<kKind, kIsPartOfRegister>(&self->interfaceVtbl, strings, prototype, &flags);
     InitPrototypeBase(self, strings, constructor, {vtbl_141a36850, vtbl_141a36898, vtbl_141a36940});
 
-    InitPrototype(self, strings, {vtbl_141a36948, vtbl_141a36990, vtbl_141a36a38}, DAT_141a36660, kDontEnumerate, &flags);
+    InitPrototype(self, strings, {DAT_141a36948, DAT_141a36990, DAT_141a36a38}, DAT_141a36660, kDontEnumerate, &flags);
     return self;
 }
 
@@ -476,21 +477,21 @@ struct MovieClipLoaderMembers {  // of GASMovieClipLoader, after those of GASObj
 };
 using MovieClipLoaderPrototype = PrototypeOf<MovieClipLoaderMembers>;
 static_assert(offsetof(MovieClipLoaderPrototype, part) == 0x70, "GASMovieClipLoader layout");
-extern "C" char vtbl_141a2e370[], vtbl_141a2e3e0[];  // GASMovieClipLoader
-extern "C" char vtbl_141a2e488[], vtbl_141a2e4f8[], vtbl_141a2e5a0[];  // GASPrototype<GASMovieClipLoader>
-extern "C" char vtbl_141a2e5a8[], vtbl_141a2e618[], vtbl_141a2e6c0[];  // GASMovieClipLoaderProto
+extern "C" char DAT_141a2e370[], DAT_141a2e3e0[];  // GASMovieClipLoader
+extern "C" char DAT_141a2e488[], DAT_141a2e4f8[], DAT_141a2e5a0[];  // GASPrototype<GASMovieClipLoader>
+extern "C" char DAT_141a2e5a8[], DAT_141a2e618[], DAT_141a2e6c0[];  // GASMovieClipLoaderProto
 extern "C" char DAT_141a2e300[];  // the list of its functions
 
 template <SetPrototypeKind kKind, bool kIsPartOfRegister = false>
 __forceinline MovieClipLoaderPrototype* ConstructMovieClipLoaderPrototype(MovieClipLoaderPrototype* self, StringContext* strings, void* prototype, const FunctionRef* constructor) {
     unsigned char flags;
     GASObject_ctor_10ff0(self, strings);
-    self->SetObjectVtables(vtbl_141a2e370, vtbl_141a2e3e0);
+    self->SetObjectVtables(GASMovieClipLoader_vftable, GASMovieClipLoader_vftable_GASObjectInterface);
     new (&self->progressByPath) NullPointer;
     SetFirstPrototype<kKind, kIsPartOfRegister>(&self->interfaceVtbl, strings, prototype, &flags);
-    InitPrototypeBase(self, strings, constructor, {vtbl_141a2e488, vtbl_141a2e4f8, vtbl_141a2e5a0});
+    InitPrototypeBase(self, strings, constructor, {GASPrototype_GASMovieClipLoader_GASEnvironment_vftable, GASPrototype_GASMovieClipLoader_GASEnvironment_vftable_20, GASPrototype_GASMovieClipLoader_GASEnvironment_vftable_70});
 
-    InitPrototype(self, strings, {vtbl_141a2e5a8, vtbl_141a2e618, vtbl_141a2e6c0}, DAT_141a2e300, kDontEnumerate, &flags);
+    InitPrototype(self, strings, {DAT_141a2e5a8, DAT_141a2e618, DAT_141a2e6c0}, DAT_141a2e300, kDontEnumerate, &flags);
     return self;
 }
 

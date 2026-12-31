@@ -1,4 +1,5 @@
 // name: GFxTextDocView::~GFxTextDocView  // src: SCALEFORM_SDK (a function of this name with these parameters is in the GFx 3.3.94 library; stores the vtable and releases what the view holds)
+#include "global_names.h"
 #include "gfx_object.h"
 #include "types/GFxDrawingContext.h"
 #include "types/GFxTextDocView.h"
@@ -12,8 +13,8 @@ extern "C" void GFxTextLineBuffer_dtor(GFxTextLineBuffer* self);  // 140e2f6f0
 extern "C" void sub_140d8dde0(void* imageSubstitutor);  // its destructor
 extern "C" void GFxLineStyle_dtor(void* self);  // 140e03ad0
 extern "C" void GFxFillStyle_dtor(void* self);  // 140e03a50
-extern "C" char vtbl_141a3f370[];
-extern "C" char vtbl_141a3c948[];
+extern "C" char DAT_141a3f370[];
+extern "C" char DAT_141a3c948[];
 
 namespace {
 
@@ -44,7 +45,7 @@ __forceinline void Close(GFxTextDocView* self) {
 }
 
 __forceinline void Destroy(GFxDrawingContext* self) {
-    *(void**)self = vtbl_141a3c948;
+    *(void**)self = GFxDrawingContext_vftable;
     GFxLineStyle_dtor(&self->LineStyle);
     GFxFillStyle_dtor(self->fillStyle);
     gfx::Free(self->unk38);
@@ -56,7 +57,7 @@ __forceinline void Destroy(GFxDrawingContext* self) {
 }  // namespace
 
 extern "C" void sub_140e47980(GFxTextDocView* self) {
-    *(void**)self = vtbl_141a3f370;
+    *(void**)self = Scaleform_vftable_with_ScalarDeletingDestructor_48370;
     Close(self);
     if (void* const substitutor = self->pImageSubstitutor) {
         sub_140d8dde0(substitutor);
