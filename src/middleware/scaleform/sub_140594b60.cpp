@@ -1,6 +1,7 @@
 // name: BSPlatform::RequestStudioContent  // src: GUESS (confidence: low) (builds a platform request for the studio "BethesdaGameStudios" and starts it with request id 4)
 // sub_140594b60: fills a platform request record (studio name "BethesdaGameStudios", a count taken from the item or a default),
 // hands it with a callback to the requester's start function, then destroys the record and the string the item owns.
+#include "types/MemoryManager.h"
 #include <cstdint>
 #include <cstddef>
 #include "global_names.h"  // global names
@@ -61,26 +62,16 @@ extern "C" int crt_memcpy_s_0c240(void* dst, unsigned long long dstSize, const v
 extern "C" void FreeBlockAndNull(void* pp);  // 14010d6a0
 extern "C" void BSTArray_BSString_dtor(void* self);  // 140144690
 extern "C" long long BNETRequester_StartRequestWithArgument(void* self, unsigned requestId, unsigned state, const void* argument, const void* request);  // 1405f4d20
-extern "C" void* MemoryManager_Allocate_size_align_aligned(char* mm, unsigned long long size, unsigned align, bool aligned);  // 140cde250
-extern "C" void MemoryManager_Deallocate_de6a0(char* mm, void* p, bool aligned);  // 140cde6a0
-extern "C" void MemoryManager_OneTimeInit(char* mm, volatile int* once);  // 140cde810
 extern "C" void BSTArrayBase_ctor(void* self);  // 140ce0970
 extern "C" void BSTArrayHeapAllocator_ctor(void* self);  // 140ce0cb0
 extern "C" long long BSPlatform_BSBethesdaPlatform_CallFirstProvider(void* platform, const void* argument, void* callback);  // 141255fc0
 
-extern "C" char DAT_14369a810[];  // the heap memory manager
-extern "C" int DAT_14369ac98;  // its init-once state (2 = ready)
 extern "C" int DAT_141acdecc;
 extern "C" unsigned int DAT_1420d4fe0;  // default count
 extern "C" void* DAT_1432049c0;  // the requester
 extern "C" const char DAT_1418f1f08[];  // "BethesdaGameStudios"
 
 namespace {
-__forceinline void EnsureHeap() {
-    if (MemoryManager_Instance_uiinitFence != 2)
-        MemoryManager_OneTimeInit(MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-}
-
 // BSString::Set, inlined
 __forceinline void SetString(Struct_140594b60_string* s, const char* text, unsigned textLength) {
     char* old = s->data;
@@ -89,8 +80,7 @@ __forceinline void SetString(Struct_140594b60_string* s, const char* text, unsig
     unsigned size = textLength + 1;
     unsigned length = textLength;
     if (size > (unsigned short)capacity) {
-        EnsureHeap();
-        data = (char*)MemoryManager_Allocate_size_align_aligned(MemoryManager_Instance_cbuffer, size, 0, false);
+        data = (char*)MemoryManager::Instance().Allocate(size, 0, false);
         s->data = data;
         unsigned newCapacity = data ? size : 0;
         capacity = newCapacity;
@@ -113,8 +103,7 @@ __forceinline void SetString(Struct_140594b60_string* s, const char* text, unsig
         s->length = length <= 0xFFFF ? length : 0xFFFF;
     }
     if (old != s->data && old) {
-        EnsureHeap();
-        MemoryManager_Deallocate_de6a0(MemoryManager_Instance_cbuffer, old, false);
+        MemoryManager::Instance().Deallocate(old, false);
     }
 }
 }
