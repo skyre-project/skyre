@@ -155,7 +155,7 @@ __forceinline void SetConstants(void* shader) {
     constants.marchingRadius = fReflectionMarchingRadius_Display;
     constants.inverseMarchingRadius = kFloat_1_copy10 / constants.marchingRadius;
     constants.alphaWeight = fAlphaWeight_Display;
-    const __m128* const camera = (const __m128* const)BSGraphics_State_FindCameraDataCache(g_BSGraphics_ShadowSampleSet, (NiCamera*)g_pNiCamera_3, 0);
+    const __m128* const camera = (const __m128* const)BSGraphics_State_FindCameraDataCache(g_BSGraphics_State, (NiCamera*)g_pNiCamera_3, 0);
     const __m128 up = Transform(kVec4_0_0_1_0, &camera[3]);
     constants.up[0] = _mm_cvtss_f32(up);
     constants.up[1] = _mm_cvtss_f32(_mm_shuffle_ps(up, up, 0x55));

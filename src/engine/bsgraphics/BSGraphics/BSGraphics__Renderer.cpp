@@ -876,7 +876,7 @@ int BSGraphics__Renderer::Init(void* initializationParameters__p, void* windowPr
     LimitLatency();
     CreateQueries();
     ResetStates();
-    BSShaderManager_GenerateNormalizationCubeMap(g_BSGraphics_ShadowSampleSet);
+    BSShaderManager_GenerateNormalizationCubeMap(g_BSGraphics_State);
     renderer->data.isInitialized = true;
     *(HWND*)window = renderer->data.windows[0].window;
     return CreateDirectorySafe("Data/ShaderCache", nullptr);

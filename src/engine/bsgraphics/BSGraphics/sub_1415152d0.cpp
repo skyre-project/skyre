@@ -15,7 +15,7 @@ extern "C" NiCamera* DAT_1433d3d28;
 extern "C" long long sub_1415152d0(NiCamera* camera /* src: GUESS (medium) */, BSShaderAccumulator* accumulator /* src: GUESS (medium) */, unsigned flags /* src: GUESS (medium) */) {
     if (!camera)
         return 0;
-    BSGraphics_State_SetCameraData((BSGraphics__State*)g_BSGraphics_ShadowSampleSet, camera, flags);
+    BSGraphics_State_SetCameraData((BSGraphics__State*)g_BSGraphics_State, camera, flags);
     // 0x400: extra viewport init
     if ((flags & 0x400) != 0)
         BSGraphics_Renderer_UpdateViewPort(BSGraphics_gRenderer, 0, 0, true);

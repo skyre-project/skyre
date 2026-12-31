@@ -1,4 +1,4 @@
-// name: BSGraphics::ShadowSampleSet::ShadowSampleSet  // src: GUESS (confidence: low) (zero-inits 0x130-byte object, fills 2D Halton-style sample table via sub_14101e400; class name is a )
+// name: BSGraphics::State::State  // src: GUESS (confidence: high) (sets up the global state of the renderer: an empty cache of camera data, full resolution, the eight sample positions for temporal anti-aliasing)
 // The constructor of BSGraphics::State: no textures, an empty cache of camera data with room for a few cameras, full
 // resolution, and the eight sample positions for temporal anti-aliasing from the Halton sequence.
 #include "types/BSGraphics__State.h"

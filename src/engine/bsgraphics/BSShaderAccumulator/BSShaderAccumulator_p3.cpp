@@ -364,7 +364,7 @@ long long BSShaderAccumulator::RenderPostComposite(unsigned passFlags /* src: GU
     }
     SetRenderTarget(1, kNoTarget);
     if (g_TESWaterSystem_UpdateWaterSystem_int) BSGraphics_RenderTargetManager_SetCurrentDepthStencilTarget(BSGraphics_gRenderTargetManager, GetDepthStencilTarget_MAIN(BSGraphics_gRenderTargetManager), 5, 0, 0);
-    ((BSGraphics__State*)g_BSGraphics_ShadowSampleSet)->SetCameraData(this->camera, passFlags);
+    ((BSGraphics__State*)g_BSGraphics_State)->SetCameraData(this->camera, passFlags);
 
     SetAlphaBlendWriteMode(0);
     RenderGroup(this, 11, passFlags);
@@ -815,7 +815,7 @@ char BSShaderAccumulator::RenderBatches_141520a10(NiCamera* cameraValue /* src: 
         Struct_141520a10_firstBatch* firstBatch = (Struct_141520a10_firstBatch*)this->batchRenderer->geometryGroups[6];  // src: GUESS (medium)
         if (firstBatch->passCount > 0) {
             BSGraphics_Renderer_SetRenderTarget(BSGraphics_gRenderTargetManager, 0, 0xD, 4, 1);
-            ((BSGraphics__State*)g_BSGraphics_ShadowSampleSet)->SetCameraData((NiCamera*)(*(uint64_t*)&this->camera), 0);
+            ((BSGraphics__State*)g_BSGraphics_State)->SetCameraData((NiCamera*)(*(uint64_t*)&this->camera), 0);
             Struct_14155dec0* firstBatchRef = (Struct_14155dec0*)this->batchRenderer->geometryGroups[6];  // src: GUESS (low)
             if (firstBatchRef) {
                 if ((uint8_t)(firstBatchRef->groupFlags & 1) > 0)
@@ -839,7 +839,7 @@ char BSShaderAccumulator::RenderBatches_141520a10(NiCamera* cameraValue /* src: 
             }
             BSGraphics_Renderer_SetRenderTarget(BSGraphics_gRenderTargetManager, 0, 0xD, ImageSpaceEffectRefraction_bClearedNormalsTexture ? 4 : 0, 1);
             ImageSpaceEffectRefraction_bClearedNormalsTexture = true;
-            ((BSGraphics__State*)g_BSGraphics_ShadowSampleSet)->SetCameraData((NiCamera*)(*(uint64_t*)&this->camera), 0);
+            ((BSGraphics__State*)g_BSGraphics_State)->SetCameraData((NiCamera*)(*(uint64_t*)&this->camera), 0);
         }
         BSShaderAccumulator_SetCurrentAccumulator((unsigned long long)this);
         Struct_14155dec0* secondBatchRef = (Struct_14155dec0*)this->batchRenderer->geometryGroups[5];  // src: GUESS (low)

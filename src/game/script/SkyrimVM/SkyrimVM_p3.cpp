@@ -815,7 +815,7 @@ struct SkyrimScript__ObjectBindPolicy;
 extern "C" unsigned char SkyrimVM_IsCompletelyFrozen(SkyrimVM* self);  // 1409dafe0
 extern "C" void BSScript_ErrorLogger_PostError_99d90(BSScript__ErrorLogger* self, void* a, unsigned int kind);  // 141499d90
 extern "C" unsigned long sub_1409bc300(SkyrimScript__ObjectBindPolicy* self);
-extern "C" long long RegisterScriptEventSinks(char* self);  // 1409e2e30
+extern "C" long long SkyrimVM_UnregisterScriptEventSinks(char* self);  // 1409e2e30
 extern "C" float DAT_141824814;
 extern "C" char DAT_141992300[];
 extern "C" unsigned char SkyrimVM_SaveGameImpl(SkyrimVM* self, void* a, unsigned char flag);  // 1409e4760
@@ -2180,7 +2180,7 @@ long long SkyrimVM::StartSaveLoad() {
         }
     }
     sub_1409bc300((SkyrimScript__ObjectBindPolicy*)&this->objectBindPolicy);
-    return RegisterScriptEventSinks((char*)this);
+    return SkyrimVM_UnregisterScriptEventSinks((char*)this);
 }
 
 // sub_1409e1b20  name: SkyrimVM::SaveGame  // src: LE_MAP (matched by hand, confidence: medium: object order, body, callers; SkyrimVM::SaveGame: saves the scripts if the VM stands still, else it reports the error by the string; the save of the global data calls it)
@@ -2447,7 +2447,7 @@ void SkyrimVM::ReloadScripts(void* reloadList__p, bool saveState /* src: GUESS (
             } while (!SkyrimVM_IsCompletelyFrozen(self));
         }
         ((DWORD(*)(char* a1))sub_1409bc300)((char*)&this->objectBindPolicy);
-        ((void (*)(char* a1))RegisterScriptEventSinks)((char*)this);
+        ((void (*)(char* a1))SkyrimVM_UnregisterScriptEventSinks)((char*)this);
         if (!SkyrimVM_IsCompletelyFrozen(self) || !self->saveLoadInterface) {
             goto done;
         }

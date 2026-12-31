@@ -61,7 +61,7 @@ struct ResourceID {  // BSResource::ID
 };
 
 struct Singleton {  // the manager notes itself as the one instance; no data of its own
-    __forceinline Singleton() throw(...) { *(void**)g_pBSTEventSink = this; }
+    __forceinline Singleton() throw(...) { *(void**)g_pAppResourceCaching_Manager = this; }
 };
 struct EventSinks : Singleton {  // the three event sinks the class starts with
     const void* vtable = AppResourceCaching_Manager_vftable;  // 00
@@ -105,6 +105,6 @@ struct ManagerSingleton {
 
 extern "C" void sub_14063bcf0() throw(...) {
     ResortPendingEntries_On();
-    ManagerSingleton* singleton = (ManagerSingleton*)g_pBSTEventSink;
+    ManagerSingleton* singleton = (ManagerSingleton*)g_pAppResourceCaching_Manager;
     if (!singleton->instance) singleton->instance = new (&singleton->manager) Manager;
 }

@@ -1,4 +1,4 @@
-// name: ReleaseEmbeddedMembers  // src: GUESS (confidence: low) (calls about 56 member destructors at fixed offsets in reverse order, with no owning class identified)
+// name: ScriptEventSourceHolder::~ScriptEventSourceHolder  // src: GUESS (confidence: high) (destroys its 56 event sources, the last one first)
 // Destroys the event sources, the last one first.
 #include "types/_nested.h"
 

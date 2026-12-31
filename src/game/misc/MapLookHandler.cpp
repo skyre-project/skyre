@@ -109,7 +109,7 @@ long long MapLookHandler::ProcessButton(float* vec /* src: GUESS (medium) */) {
                 goto L9;
             if (vec[11] == 0.0f) {
                 this->isLookModeHeld = 1;
-                Menu_CenterCursorAndHide(g_UIManager_ctor_pMenuCursorState);
+                Menu_CenterCursorAndHide(g_pMenuCursor);
                 goto L22;
             }
             if (stickX == 0.0f) {
@@ -117,7 +117,7 @@ long long MapLookHandler::ProcessButton(float* vec /* src: GUESS (medium) */) {
                 if (vec[11] >= 0.0f)
                     this->isLookModeHeld = 0;
             }
-            Menu_CenterCursorAndHide(g_UIManager_ctor_pMenuCursorState);
+            Menu_CenterCursorAndHide(g_pMenuCursor);
             goto L22;
         }
         state = g_pUserEvents;

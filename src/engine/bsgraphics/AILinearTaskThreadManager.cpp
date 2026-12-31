@@ -81,7 +81,7 @@ char AILinearTaskThreadManager::DisplayLoadingScreen() {
             Console_ProcessConsoleCommandQueue(t);
             BSGraphics_Renderer_Lock(self);
             dataIsZero = g_DynamicResolution_Execute_int == 0;
-            sub_14101e2d0(g_BSGraphics_ShadowSampleSet, false);
+            sub_14101e2d0(g_BSGraphics_State, false);
             BSGraphics_Renderer_Begin(self, 0);
             g_ToggleEarlyZ_Execute_flag = 1;
             BSGraphics_Renderer_SetClearColor(self, 0.0f, 0.0f, 0.0f, 0.0f);
@@ -96,7 +96,7 @@ char AILinearTaskThreadManager::DisplayLoadingScreen() {
             sub_14043c9d0();
             g_ToggleEarlyZ_Execute_flag = 0;
             BSGraphics_Renderer_End(self);
-            sub_14101e2d0(g_BSGraphics_ShadowSampleSet, dataIsZero);
+            sub_14101e2d0(g_BSGraphics_State, dataIsZero);
             BSGraphics_Renderer_Unlock(self);
         }
         if (g_pBSMusicManager)

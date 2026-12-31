@@ -16,7 +16,7 @@ extern "C" void* DAT_1431dfb70;
 extern "C" char sub_14037beb0() {
     // Renderer lock brackets the texture loads so they run as one batch.
     BSGraphics_Renderer_Lock(BSGraphics_gRenderer);
-    BSShaderManager_LoadTexture("Data\\Textures\\Effects\\ProjectedNoise.dds", g_BSGraphics_ShadowSampleSet);
+    BSShaderManager_LoadTexture("Data\\Textures\\Effects\\ProjectedNoise.dds", g_BSGraphics_State);
     BSShaderManager_LoadTexture("Data\\Textures\\Effects\\ProjectedDiffuse.dds", g_pNiSourceTexture_2);
     BSShaderManager_LoadTexture("Data\\Textures\\Effects\\ProjectedNormal.dds", &g_pNiSourceTexture_3);
     BSShaderManager_LoadTexture("Data\\Textures\\Effects\\ProjectedNormalDetail.dds", g_pNiSourceTexture_4);

@@ -55,7 +55,7 @@ extern "C" void sub_14095fb80(MenuControls* owner /* src: GUESS (low) */, Struct
         if (BSInputManager_IsGamepadConnected(g_Main_ctor_ptr))
             return;
         TagScope scope(0x46);  // src: GUESS (medium) restores tag on exit
-        float* cfg = g_UIManager_ctor_pMenuCursorState;  // src: GUESS (low) config floats
+        float* cfg = g_pMenuCursor;  // src: GUESS (low) config floats
         task = BSInputEventPool_AddMouseEvent(g_BSInputDeviceManager_ctor_ptr, 1, 0, cfg[1], cfg[2], 0.0f, 0);
     } else if (kind == 2) {
         if (ControlMap_pInstance->byTextEntryCount <= 0)

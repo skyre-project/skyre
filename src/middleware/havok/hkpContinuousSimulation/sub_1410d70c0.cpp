@@ -393,7 +393,7 @@ extern "C" void hkpWorld_executePendingOperations(char* a);  // 140b5c3e0
 extern "C" void hkpWorld_executePendingBodyOperations(char* a);  // 140b5c400
 extern "C" __int64 hkpConstraintSolverSetup_internalInitializeConstraintSolverResources(__int64 stepInfo, __int64 solverInfo, __int64 constraintQueryIn, __int64 buffer, int bufferSize, const void* priorityClassMap, float* priorityClassRatios, __int64* resources);  // 140b894b0
 extern "C" void EmptyFunction_89650(void* a1);  // 140b89650
-extern "C" void hkpToiEvent_assign(void* dst, void* src);  // 1410d9d10
+extern "C" void hkpSolverInfo_assign(void* dst, void* src);  // 1410d9d10
 extern "C" int hkLs_localizedSolveToi(void* limits, void* resources, Struct_1410d70c0* event, __int64 resourceManager, hkpWorld* world, void* activeEntities, void* states, float rotateNormal);  // 1410d7a70
 extern "C" void hkpContinuousSimulation_collideEntitiesBroadPhaseContinuous(__int64 a1, void* entities, unsigned int entityCount, hkpWorld* world, void* exportFlag);  // 1410d4790
 
@@ -433,7 +433,7 @@ extern "C" uint64_t* sub_1410d70c0(Struct_1410d70c0_a1* self, hkpWorld* world, S
     ts.invDeltaTime = invDt;
 
     SolverInfo sinfo;
-    hkpToiEvent_assign(&sinfo, (void*)&world->dynamicsStepInfo.solverInfo.one);
+    hkpSolverInfo_assign(&sinfo, (void*)&world->dynamicsStepInfo.solverInfo.one);
 
     float inverseDeltaTime = sinfo.f11c;
     StepParams sp;

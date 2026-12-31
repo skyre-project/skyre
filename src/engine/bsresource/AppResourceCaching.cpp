@@ -34,7 +34,7 @@ extern "C" void BSResource_CacheDrive_Exit(void* a);  // 140ed82a0
 long long AppResourceCaching::Enable(unsigned char enable /* src: GUESS (high) */) {
     SKD_FN(14063be60);
     long long flagValue = enable;  // src: GUESS (medium) (widened enable flag, also the return value)
-    Struct_14063be60_ctx* ctx = (Struct_14063be60_ctx*)g_pBSTEventSink;  // src: GUESS (medium) (global context pointer)
+    Struct_14063be60_ctx* ctx = (Struct_14063be60_ctx*)g_pAppResourceCaching_Manager;  // src: GUESS (medium) (global context pointer)
     if ((unsigned char)flagValue != (unsigned char)ctx->flagValue) {
         char* sub8 = (char*)ctx->nameFoundSink;  // src: GUESS (medium) (subobject passed to enable/disable helpers)
         char* sub10 = (char*)ctx->eventSink;  // src: GUESS (medium) (subobject passed to dispatch helpers)
@@ -89,9 +89,9 @@ void AppResourceCaching::Exit() {
 long long AppResourceCaching::KillSDM() {
     SKD_FN(14063bfd0);
     long long result;
-    if ((*(void**)&g_pBSTEventSink)) {
-        result = (long long)((PolymorphicObject*)(*(void**)&g_pBSTEventSink))->DeletingDtor(0);
-        (*(void**)&g_pBSTEventSink) = 0;
+    if ((*(void**)&g_pAppResourceCaching_Manager)) {
+        result = (long long)((PolymorphicObject*)(*(void**)&g_pAppResourceCaching_Manager))->DeletingDtor(0);
+        (*(void**)&g_pAppResourceCaching_Manager) = 0;
     }
     return result;
 }

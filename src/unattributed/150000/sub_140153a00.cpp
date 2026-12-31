@@ -1,4 +1,4 @@
-// name: DestroyMembersReverse  // src: GUESS (confidence: low) (unrolled loop tearing down 190 eight-byte members in reverse order via sub_140eb1100; owning class u)
+// name: FixedStrings::~FixedStrings  // src: GUESS (confidence: high) (releases the 190 strings of g_FixedStrings, the last one first)
 // sub_140153a00 -- destructor of FixedStrings, the table of the 190 names the game uses again and again;
 // it runs at exit on the global table g_FixedStrings and releases the strings in reverse order of declaration.
 #include "types/FixedStrings.h"

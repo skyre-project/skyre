@@ -26,7 +26,7 @@ extern "C" long long BSShaderAccumulator_ResetAccumulator(BSShaderAccumulator* v
 
 extern "C" long long sub_14153abb0() {
     // sub_14101c660 = BSGraphics::State::SetCameraData
-    BSGraphics_State_SetCameraData((BSGraphics__State*)g_BSGraphics_ShadowSampleSet, (NiCamera*)((Struct_14153abb0_DAT_1431a5000*)g_ScreenSplatter_Init_pScreenSplatter)->camera, 0);
+    BSGraphics_State_SetCameraData((BSGraphics__State*)g_BSGraphics_State, (NiCamera*)((Struct_14153abb0_DAT_1431a5000*)g_ScreenSplatter_Init_pScreenSplatter)->camera, 0);
     // sub_1410155b0 = BSGraphics::Renderer::SetRenderTarget
     BSGraphics_Renderer_SetRenderTarget(BSGraphics_gRenderTargetManager, 0, 0, 3, 0);
     return BSShaderAccumulator_ResetAccumulator((BSShaderAccumulator*)g_pBSShaderAccumulator_6);

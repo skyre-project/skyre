@@ -283,7 +283,7 @@ long long BSGraphics__Renderer::Begin(unsigned int slot /* src: GUESS (medium) *
         BSGraphics_Renderer_ResetWindow(self, 0);
     }
     g_BSGraphics_Renderer_Begin_flag = 1;
-    BSShaderManager_SetFlatAmbientColor(g_BSGraphics_ShadowSampleSet);
+    BSShaderManager_SetFlatAmbientColor(g_BSGraphics_State);
     ((void (*)(void*))(*(ID3D11DeviceContext_vtbl**)BSGraphics_pContext)->ClearState)(BSGraphics_pContext);
     BSGraphics_State_ResetCachedState(g_BSGraphics_RenderLocalMap_pStateCache);
     ((void (*)(void*, int, int, void*))(*(ID3D11DeviceContext_vtbl**)BSGraphics_pContext)->VSSetConstantBuffers)(BSGraphics_pContext, 0xC, 1, g_BSGraphics_Renderer_Shutdown_data_9);

@@ -110,7 +110,7 @@ struct CreditsMenuObj : BaseIMenu, BaseGFxFH {
         }
         // PostUIMessage (sub_14116ec00)
         PostUIMessage(&g_pInterfaceStrings->mainMenu, 0, 0xD);
-        float* f = g_UIManager_ctor_pMenuCursorState;  // src: GUESS (medium) float table holding layout values
+        float* f = g_pMenuCursor;  // src: GUESS (medium) float table holding layout values
         char* msg = BSInputEventPool_AddMouseEvent(g_BSInputDeviceManager_ctor_ptr, 3, 0, f[1], f[2], 0.0f, 0);  // src: GUESS (medium) message string
         // QueueUIMessage (sub_14116eca0)
         UIMessageQueue_AddScaleformEvent(&g_pInterfaceStrings->topMenu, msg);
@@ -395,8 +395,8 @@ CreditsMenu* CreditsMenu::DeletingDtor(unsigned int flags /* src: GUESS (medium)
         (*(void (**)(void*, const char*, int, int, int))(*(char**)view + 0xb8))(view, str_RootReleaseCodeObject, 0, 0, 0);
     }
     PostUIMessage(&g_pInterfaceStrings->mainMenu, 0, 0xd);
-    float sizeY = *(float*)((char*)(*(void**)&g_UIManager_ctor_pMenuCursorState) + 8);  // src: GUESS (low)
-    float sizeX = *(float*)((char*)(*(void**)&g_UIManager_ctor_pMenuCursorState) + 4);  // src: GUESS (low)
+    float sizeY = *(float*)((char*)(*(void**)&g_pMenuCursor) + 8);  // src: GUESS (low)
+    float sizeX = *(float*)((char*)(*(void**)&g_pMenuCursor) + 4);  // src: GUESS (low)
     void* handle = BSInputEventPool_AddMouseEvent(g_BSInputDeviceManager_ctor_ptr, 3, 0, sizeX, sizeY, 0.0f, 0);  // src: GUESS (low)
     UIMessageQueue_AddScaleformEvent(&g_pInterfaceStrings->topMenu, handle);
     this->__vftable_GFxFunctionHandler_ = GFxFunctionHandler_vftable;

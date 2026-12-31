@@ -2,7 +2,7 @@
 // sub_14173f650 -- atexit destructor for the static object DAT_14219f250: tail-calls its dtor sub_1401b2da0(&DAT_14219f250).
 #include "global_names.h"  // global names
 extern "C" char DAT_14219f250[];
-extern "C" void sub_1401b2da0(void*);
+extern "C" void ScriptEventSourceHolder_dtor(void*);  // 1401b2da0
 extern "C" void sub_14173f650() {
-    sub_1401b2da0(g_ScriptEventSourceHolder);
+    ScriptEventSourceHolder_dtor(g_ScriptEventSourceHolder);
 }

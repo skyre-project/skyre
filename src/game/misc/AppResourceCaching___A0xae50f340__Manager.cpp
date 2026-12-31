@@ -69,7 +69,7 @@ AppResourceCaching___A0xae50f340__Manager* AppResourceCaching___A0xae50f340__Man
     BSResourceEntryArray_Clear_3c8a0((char*)&this->unk88[0]);  // src: GUESS (low)
     BSResource_EntryDB_Clear_3c7e0((char*)&this->unk58[0]);  // src: GUESS (low)
     BSResource_ClearEntryArray_3c720((char*)&this->unk28[0]);  // src: GUESS (low)
-    g_pBSTEventSink = 0;
+    g_pAppResourceCaching_Manager = 0;
     this->__vftable_BSTEventSink_10 = BSTEventSink_TESDataHandlerPostBuildFileListEvent_vftable;
     this->__vftable_BSTEventSink = BSTEventSink_BSResource_ArchiveRegisteredEvent_vftable;
     *(void**)this = BSTEventSink_BSResource_NameFoundEvent_vftable;

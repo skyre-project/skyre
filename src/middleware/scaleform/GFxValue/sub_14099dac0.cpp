@@ -179,7 +179,7 @@ extern "C" void sub_14099dac0(MapMenu* menu /* src: GUESS (medium) */) {
     TESCamera_GetCameraRoot(camHolder, (void**)&camGuard.p);
     long long camNode = *(long long*)((Struct_14099dac0_p*)camGuard.p)->cameraNode;
 
-    Struct_140994c20* cursor = (Struct_140994c20*)g_UIManager_ctor_pMenuCursorState;
+    Struct_140994c20* cursor = (Struct_140994c20*)g_pMenuCursor;
     float normY = cursor->unk08 / (float)g_BSGraphics_Renderer_Init_07b70_int_34;
     float normX = cursor->unk04 / (float)g_BSGraphics_Renderer_Init_07b70_int_33;
 

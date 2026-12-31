@@ -669,8 +669,8 @@ __forceinline void ReleaseHeldButtons(PlayerControls* self) {
 
 // In a conversation with the mouse: the player looks around when the cursor is at the edge of the screen.
 __forceinline void LookWithCursor(clib::NiPoint2* look) {
-    const auto cursor = [] { return (const Cursor*)g_UIManager_ctor_pMenuCursorState; };
-    if (cursor()->screenWidthX == 0.0f) MenuCursor_SetCursorBounds(g_UIManager_ctor_pMenuCursorState, 0.0f, 0.0f, (float)(unsigned)g_BSGraphics_Renderer_Init_07b70_int_33, (float)(unsigned)g_BSGraphics_Renderer_Init_07b70_int_34);
+    const auto cursor = [] { return (const Cursor*)g_pMenuCursor; };
+    if (cursor()->screenWidthX == 0.0f) MenuCursor_SetCursorBounds(g_pMenuCursor, 0.0f, 0.0f, (float)(unsigned)g_BSGraphics_Renderer_Init_07b70_int_33, (float)(unsigned)g_BSGraphics_Renderer_Init_07b70_int_34);
     const Cursor& place = *cursor();
     const float edge = fPCDialogueLookStart_Controls;
     if (place.cursorPosX > place.screenWidthX - edge || place.cursorPosX < edge + place.safeZoneX || place.cursorPosY > place.screenWidthY - edge ||

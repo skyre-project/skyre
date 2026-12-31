@@ -188,7 +188,7 @@ struct MarketplaceMenu_14057f050 : Base1, Base2 {
             sub_140626e00(pSaveLoadManager);
         }
 
-        float* dims = g_UIManager_ctor_pMenuCursorState;  // src: GUESS (low) float pair used as width/height
+        float* dims = g_pMenuCursor;  // src: GUESS (low) float pair used as width/height
         void* result = BSInputEventPool_AddMouseEvent(g_BSInputDeviceManager_ctor_ptr, 3, 0, dims[1], dims[2], 0.0f, 0);  // src: GUESS (low) returned handle
         UIMessageQueue_AddScaleformEvent(&g_pInterfaceStrings->topMenu, result);
     }

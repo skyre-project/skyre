@@ -224,7 +224,7 @@ extern "C" void sub_140994c20(Struct_140994c20_a1* markers /* src: GUESS (medium
     }
 
     long long cam = markers->camera;
-    Struct_140994c20* cursor = (Struct_140994c20*)g_UIManager_ctor_pMenuCursorState;
+    Struct_140994c20* cursor = (Struct_140994c20*)g_pMenuCursor;
     float curY = cursor->unk08;
     float curX = cursor->unk04;
 

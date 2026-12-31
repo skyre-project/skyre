@@ -247,7 +247,7 @@ bool Movie::Update(long long a2 /* src: GUESS (low) */, char forceContinue /* sr
     }
     if (!skipBlit && g_Main_DrawWorldStandard_flag[0]) {
         Blob16 blob = *(Blob16*)g_Main_vector;  // src: GUESS (medium) clear colour / blob copied for call
-        BSGraphics_State_SetCameraViewport(g_BSGraphics_ShadowSampleSet, &blob);
+        BSGraphics_State_SetCameraViewport(g_BSGraphics_State, &blob);
     }
     BSGraphics_Renderer_SetRenderTarget(BSGraphics_gRenderTargetManager, 0, 0, 0, 1);
     int slot = GetDepthStencilTarget_MAIN();  // src: GUESS (medium) depth-stencil slot from getter

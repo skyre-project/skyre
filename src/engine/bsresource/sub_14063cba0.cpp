@@ -18,7 +18,7 @@ extern "C" long long AppResourceCaching_Manager_AddESMOp(void* a, void* b, void*
 extern "C" long long AppResourceCaching_Manager_AddOp(AppResourceCaching___A0xae50f340__Manager* a, void* b, void* c, unsigned int d);  // 14063d100
 
 extern "C" void sub_14063cba0(void* self /* src: GUESS (low) */, char* path /* src: GUESS (medium) */) {
-    Struct_14063cba0* dataBase = (Struct_14063cba0*)g_pBSTEventSink;  // src: GUESS (medium) (global base object)
+    Struct_14063cba0* dataBase = (Struct_14063cba0*)g_pAppResourceCaching_Manager;  // src: GUESS (medium) (global base object)
     if (dataBase->unk12D && path && *path) {
         long long pathHash = BSResource_SkipPrefix_cdfc0(path, str_Data_copy3);  // src: GUESS (low)
         int lookup[3];  // src: GUESS (medium) (three-int result out-param)

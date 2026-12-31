@@ -6,7 +6,7 @@
 #include "types/GMemoryHeap.h"
 #include "global_names.h"  // global names
 
-extern "C" void* sub_140e505a0(void*, BSTask*);
+extern "C" void* GFxTextCompositionString_ctor(void*, BSTask*);  // 140e505a0
 extern "C" void GRefCountNTSImpl_Release(void*);  // 140cf3270
 extern "C" GMemoryHeap* DAT_143275ae0;
 
@@ -15,7 +15,7 @@ extern "C" GFxTextCompositionString* sub_140e51500(GFxTextEditorKit* self /* src
     void* obj = GMemory_pGlobalHeap->vtbl->AllocAutoHeap_E(GMemory_pGlobalHeap, self, 0x100, &typeId);  // src: GUESS (medium)
     void* result;  // src: GUESS (medium)
     if (obj)
-        result = sub_140e505a0(obj, (BSTask*)self);
+        result = GFxTextCompositionString_ctor(obj, (BSTask*)self);
     else
         result = 0;
     void* oldObj = (self->pComposStr);  // src: GUESS (medium) previous value, released below

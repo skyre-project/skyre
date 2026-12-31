@@ -259,10 +259,10 @@ __declspec(noinline) UserInterface::UserInterface()
     SKD_FN(141169070);
     TagScope tag(0x46);
     if (!g_pUIMessageQueue) {
-        g_pUIMessageQueue = new (g_UIManager_ctor_data_4) MessageQueue;
+        g_pUIMessageQueue = new (g_UIMessageQueue) MessageQueue;
     }
-    if (!g_UIManager_ctor_pMenuCursorState)
-        g_UIManager_ctor_pMenuCursorState = new (g_UIManager_ctor_data_3) Cursor;
+    if (!g_pMenuCursor)
+        g_pMenuCursor = new (g_MenuCursor) Cursor;
 }
 }  // namespace user_interface
 using namespace user_interface;

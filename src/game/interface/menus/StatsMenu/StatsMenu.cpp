@@ -2102,7 +2102,7 @@ char StatsMenu::ProcessButton(float* inputEvent /* src: GUESS (medium) */) {
 
     int selIdx = *(int*)&this->treeLines[15].unk00;  // src: GUESS (medium) (selection state at +0x188)
     if (selIdx == 0 && ((Struct_140978580_a0*)this)->unk2EC == 0) {
-        MenuCursorState* rax_ptr = (MenuCursorState*)g_UIManager_ctor_pMenuCursorState;
+        MenuCursorState* rax_ptr = (MenuCursorState*)g_pMenuCursor;
         float xmm4 = rax_ptr->cursorY;
         float xmm3 = rax_ptr->cursorX;
         ((Struct_140978580_a0*)this)->isCursorMoving = 1;
@@ -2124,7 +2124,7 @@ char StatsMenu::ProcessButton(float* inputEvent /* src: GUESS (medium) */) {
             return 1;
         }
         float v_cmp = *(float*)&this->unk2D8.size * kFloat_0p5_copy3;
-        if (v_cmp >= ((Struct_140978580_DAT_143210e38*)g_UIManager_ctor_pMenuCursorState)->cursorX) {
+        if (v_cmp >= ((Struct_140978580_DAT_143210e38*)g_pMenuCursor)->cursorX) {
             StatsMenu_HandleMovement((StatsMenu*)&((Struct_140978580_this*)this)[-1].unk00[0], kFloat_Neg0p9, 0.0f);
             return 1;
         }
@@ -2152,7 +2152,7 @@ char StatsMenu::ProcessButton(float* inputEvent /* src: GUESS (medium) */) {
                 prevIndex %= trayCapacity;
             }
         }
-        MenuCursorState* menuCursorState = (MenuCursorState*)g_UIManager_ctor_pMenuCursorState;
+        MenuCursorState* menuCursorState = (MenuCursorState*)g_pMenuCursor;
         char* menuBase = (char*)&((Struct_140978580_this*)this)[-1].unk00[0];  // src: GUESS (medium) (object at ((char*)this)-0x30 passed to helpers)
         int tabId = StatsMenu_GetTreeActorValue(menuBase, prevIndex);
         int nextTab = StatsMenu_GetTreeActorValue(menuBase, innerIndex);
@@ -2192,7 +2192,7 @@ char StatsMenu::ProcessButton(float* inputEvent /* src: GUESS (medium) */) {
                     ++starIt;
                 } while (starIt != starEnd);
                 bestDist = sel.bestDist;
-                menuCursorState = (MenuCursorState*)g_UIManager_ctor_pMenuCursorState;
+                menuCursorState = (MenuCursorState*)g_pMenuCursor;
             }
         }
 

@@ -74,7 +74,7 @@ extern "C" long long sub_1411693c0(Struct_1411693c0* self /* src: GUESS (medium)
             ++entry;
         } while ((char*)entry < entryEnd && !entry->next);
     }
-    g_UIManager_ctor_pMenuCursorState = 0;
+    g_pMenuCursor = 0;
     BSTimer_dtor(&self->UITimer[0]);
     sub_14116c880((char*)&self->unk130[0]);
     sub_14116c400((char*)&self->menuStack);

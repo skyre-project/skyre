@@ -985,7 +985,7 @@ bool Main::Init_140652ab0() {
             g_Main_Init_int_6 = 0;
             g_pConsoleLog = g_Main_Init_data_5;
         }
-        MenuCursor_SetCursorBounds(g_UIManager_ctor_pMenuCursorState, 0.0f, 0.0f, (float)(unsigned long long)g_BSGraphics_Renderer_Init_07b70_int_35,
+        MenuCursor_SetCursorBounds(g_pMenuCursor, 0.0f, 0.0f, (float)(unsigned long long)g_BSGraphics_Renderer_Init_07b70_int_35,
                       (float)(unsigned long long)g_BSGraphics_Renderer_Init_07b70_int_36);
         tls_memContext = 0x59;
         if (!BSTSingletonSDMBase_QInstancePtr_pinstanceS_2) BSTSingletonSDMBase_QInstancePtr_pinstanceS_2 = sub_140ec19d0(g_Main_Init_data_18, 2);
@@ -1254,7 +1254,7 @@ long long Main::RenderShadowMap(char* self /* src: GUESS (medium) */, float** xf
     Opaque_140658270_bufPtr* bufPtr = (Opaque_140658270_bufPtr*)sub_141010670(BSGraphics_gRenderer);  // src: GUESS (medium)
     ((Struct_140658270_self*)self)->gpuEvent = bufPtr;
     sub_1410106b0(BSGraphics_gRenderer, bufPtr);
-    BSGraphics_State_SetScreenSpaceCamera(g_BSGraphics_ShadowSampleSet, (char*)*xformPtr + 0x174);
+    BSGraphics_State_SetScreenSpaceCamera(g_BSGraphics_State, (char*)*xformPtr + 0x174);
     *((long long*)*sharedRefs + 0x29) = g_pMainShadowSceneNode;
     *((int*)*sharedRefs + 0x54) = 0x1B;
     BSCullingProcess_CullingContext_ctor(&ctx);

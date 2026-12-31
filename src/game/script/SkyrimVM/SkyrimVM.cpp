@@ -1256,7 +1256,7 @@ extern "C" void SkyrimScript_Logger_dtor(void* self);  // 1409bbc30
 extern "C" void SkyrimScript_Profiler_dtor_c3200(void** a);  // 1409c3200
 extern "C" void SkyrimScript_Profiler_Clear_c3260(char* self);  // 1409c3260
 extern "C" void SkyrimScript_SavePatcher_dtor(void** a);  // 1409ccc30
-extern "C" void RegisterScriptEventSinks(void* sinkTable);  // 1409e2e30
+extern "C" void SkyrimVM_UnregisterScriptEventSinks(void* sinkTable);  // 1409e2e30
 extern "C" __int64 sub_1409eb710(char* self, __int64 (*releaseEntry)(__int64, __int64), bool freeBacking);
 extern "C" void BSTArray_SkyrimVM_WaitCall_BSTArrayHeapAllocator_dtor(void** array);  // 1409ec1f0
 extern "C" void ReleaseRefCountedArray_ec2a0(volatile long*** refArray);  // 1409ec2a0
@@ -2920,7 +2920,7 @@ void SkyrimVM::Destruct() {
             member5a0->Clear();
     }
 
-    RegisterScriptEventSinks(this);
+    SkyrimVM_UnregisterScriptEventSinks(this);
 
     BSScript__IVirtualMachine* vmRef = this->impl;  // src: GUESS (medium)
     ((void (*)(void*, void*))(*(BSScript__IVirtualMachine_vtbl**)vmRef)->UnregisterForStatsEvent)(vmRef, &(*(void**)&static_cast<BSTEventSinkT<BSScript__StatsEvent>&>(*this)));

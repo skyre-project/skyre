@@ -85,7 +85,7 @@ unsigned int BSShaderAccumulator::SetupDepth(BSGeometry* geometry /* src: GUESS 
             }
             if (cached) {
                 sub_1410106b0(BSGraphics_gRenderer, cached);
-                BSGraphics_State_SetCameraData((BSGraphics__State*)g_BSGraphics_ShadowSampleSet, cameraData, 0);
+                BSGraphics_State_SetCameraData((BSGraphics__State*)g_BSGraphics_State, cameraData, 0);
                 BSShaderProperty* shader = geometry->shaderProperty;  // src: GUESS (medium)
                 BSSpinLockState* lock = BSGraphics_GetThreadRenderContext();  // src: GUESS (low)
                 BSAutoLock_BSSpinLock_ctor(guard, lock);

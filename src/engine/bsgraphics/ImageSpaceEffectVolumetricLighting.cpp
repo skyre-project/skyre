@@ -313,7 +313,7 @@ __int64 ImageSpaceEffectVolumetricLighting::Init(char* ctx__p /* src: GUESS (low
 char ImageSpaceEffectVolumetricLighting::SetupConstantBuffer() {
     SKD_FN(141550010);
     ImageSpaceShaderParam* cb = (ImageSpaceShaderParam*)(*(void**)this->effectParams.data);
-    Opaque_141550010_camMat* camMat = (Opaque_141550010_camMat*)(BSGraphics_State_FindCameraDataCache(g_BSGraphics_ShadowSampleSet, g_ImageSpaceEffectVolumetricLighting_UpdateParams_qword, 0) + 0xB0);
+    Opaque_141550010_camMat* camMat = (Opaque_141550010_camMat*)(BSGraphics_State_FindCameraDataCache(g_BSGraphics_State, g_ImageSpaceEffectVolumetricLighting_UpdateParams_qword, 0) + 0xB0);
 
     Mat4x4 matA;
     Mat4x4 matB;

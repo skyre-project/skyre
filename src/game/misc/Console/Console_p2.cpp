@@ -229,7 +229,7 @@ void Console::CalculateConsolePickRefs() {
     float fval = PlayerCamera_pInstance->worldFOV;
     BSShaderUtil_SetCameraFOV(Main_spWorldRoot, fval, 0, nullptr, 0);
 
-    MenuCursorState* cursor = (MenuCursorState*)g_UIManager_ctor_pMenuCursorState;
+    MenuCursorState* cursor = (MenuCursorState*)g_pMenuCursor;
     NiCamera* cam = (NiCamera*)((Struct_14090a930_DAT_143230740*)Main_spWorldRoot)->camera;
     float h = (float)(int64_t)g_BSGraphics_Renderer_Init_07b70_int_34;
     float w = (float)(int64_t)g_BSGraphics_Renderer_Init_07b70_int_33;
